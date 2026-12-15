@@ -2560,7 +2560,8 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99"
+    "cn": "$9.99",
+    "jp": "¥980"
    },
    "buy": {
     "kr": {
@@ -2576,8 +2577,8 @@ window.STORE = {
      "url": "https://payhip.com/b/RKtvf"
     },
     "jp": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/RKtvf"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9401448"
     }
    },
    "facts": {
