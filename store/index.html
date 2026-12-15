@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoloBiz Tools — 한국어 · English · 日本語 · 中文 4개국어 스토어</title>
+<meta name="description" content="실무 키트 21종, 비즈니스·건강·요리 전자책 19종, 4개국어 동화 12종, 신작 5종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀝니다. 결제는 리틀리·Payhip·BOOTH에서.">
+<meta name="theme-color" content="#15170F">
+<meta property="og:title" content="SoloBiz Tools — one store, four languages">
+<meta property="og:description" content="21 business kits, 19 e-books, 12 four-language fairy tales, 5 new titles. Pick your language and the whole store follows.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#" id="brand">
+      <span class="brand__mark" aria-hidden="true">SB</span>
+      <span class="brand__text">
+        <strong>SoloBiz Tools</strong>
+        <small data-i18n="brand_sub">코렌아트 · 솔로비즈툴즈</small>
+      </span>
+    </a>
+    <nav class="langbar" id="langbar" aria-label="Language">
+      <button class="lang" data-lang="kr" type="button" aria-pressed="false"><span aria-hidden="true">🇰🇷</span> 한국어</button>
+      <button class="lang" data-lang="en" type="button" aria-pressed="false"><span aria-hidden="true">🇺🇸</span> English</button>
+      <button class="lang" data-lang="jp" type="button" aria-pressed="false"><span aria-hidden="true">🇯🇵</span> 日本語</button>
+      <button class="lang" data-lang="cn" type="button" aria-pressed="false"><span aria-hidden="true">🇨🇳</span> 中文</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="hero__kicker" data-i18n="hero_kicker">한국어 · English · 日本語 · 中文</p>
+      <h1 class="hero__title" data-i18n="hero_title">네 개 언어로 읽고, 한 번에 결제하는 스토어</h1>
+      <p class="hero__lede" data-i18n="hero_lede"></p>
+      <ul class="stats" id="stats"></ul>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#store" id="ctaStore" data-i18n="nav_store">스토어</a>
+        <a class="btn btn--ghost" href="#bundles" id="ctaBundles" data-i18n="nav_bundles">묶음팩</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bundles" id="bundles">
+    <div class="wrap">
+      <div class="sectionhead">
+        <h2 data-i18n="bundle_title">묶음팩 3종 — 한 번 결제로 전부</h2>
+        <p data-i18n="bundle_lede"></p>
+      </div>
+      <div class="bundlegrid" id="bundlegrid"></div>
+    </div>
+  </section>
+
+  <section class="store" id="store">
+    <div class="wrap">
+      <div class="toolbar" id="toolbar">
+        <div class="chips" id="chips" role="tablist"></div>
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+          <input type="search" id="search" data-i18n-ph="search_ph" autocomplete="off">
+        </div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="no_result"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__col">
+      <h3>SoloBiz Tools</h3>
+      <p data-i18n="footer_about"></p>
+      <p class="footer__contact" id="footerContact"></p>
+    </div>
+    <div class="footer__col">
+      <h3 data-i18n="footer_stores">판매처</h3>
+      <ul class="plainlist" id="storeLinks"></ul>
+    </div>
+    <div class="footer__col">
+      <h3 data-i18n="footer_policy">구매 안내</h3>
+      <p data-i18n="footer_currency"></p>
+      <p class="footer__offer" data-i18n="offer_short"></p>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p data-i18n="footer_rights"></p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal__close" type="button" data-close aria-label="Close">×</button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/data/catalog.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
