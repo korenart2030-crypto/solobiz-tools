@@ -4747,7 +4747,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
-    "en": "5 voices · 9 scenes · a 14-page printable picture book — in four languages",
+    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages",
     "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
     "cn": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言"
    },
@@ -4879,7 +4879,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 12 scenes · a 18-page printable picture book — in four languages",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
    },
@@ -5011,7 +5011,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 12 scenes · a 18-page printable picture book — in four languages",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
    },
@@ -5143,7 +5143,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 12 scenes · a 18-page printable picture book — in four languages",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
    },
@@ -5275,7 +5275,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 12 scenes · a 18-page printable picture book — in four languages",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
    },
@@ -5407,7 +5407,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 12 scenes · a 18-page printable picture book — in four languages",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
    },
@@ -5539,7 +5539,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 13 scenes · a 19-page printable picture book — in four languages",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
    },
@@ -5671,7 +5671,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 13 scenes · a 19-page printable picture book — in four languages",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
    },
@@ -5803,7 +5803,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 14 scenes · a 20-page printable picture book — in four languages",
+    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言"
    },
@@ -5935,7 +5935,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 14 scenes · a 20-page printable picture book — in four languages",
+    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言"
    },
@@ -6067,7 +6067,7 @@ window.STORE = {
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "6 voices · 13 scenes · a 19-page printable picture book — in four languages",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
     "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
    },
