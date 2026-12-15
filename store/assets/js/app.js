@@ -164,7 +164,7 @@
       var cover = p.cover[state.lang] || p.cover.en || p.cover.kr || "";
       var big = p.cover["big_" + state.lang] || p.cover.big_en || cover;
       var price = priceFor(p, state.lang);
-      return '<button class="card" type="button" data-id="' + p.id + '">' +
+      return '<button class="card' + (p.kind === 'kit' ? ' card--wide' : '') + '" type="button" data-id="' + p.id + '">' +
         '<span class="card__media"><img loading="lazy" src="' + esc(cover) + '" data-big="' + esc(big) +
         '" alt="' + esc(pick(p.title)) + '">' +
         '<span class="card__cat">' + esc(STORE.cats[p.cat][state.lang].label) + "</span></span>" +
