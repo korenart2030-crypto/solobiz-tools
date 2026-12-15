@@ -425,7 +425,7 @@ window.STORE = {
     "cn": "11 本配音童话、11 册可打印绘本、四种语言齐全"
    },
    "save": {
-    "ko": "단품 대비 44% 절약",
+    "kr": "단품 대비 44% 절약",
     "en": "44% off buying separately",
     "jp": "単品より44%お得",
     "cn": "比单买省 44%"
@@ -448,7 +448,7 @@ window.STORE = {
     "cn": "商业·金钱·健康·料理 19 本（10 本四语，9 本英韩）"
    },
    "save": {
-    "ko": "권당 2,050원 꼴",
+    "kr": "권당 2,050원 꼴",
     "en": "about $2.05 a book",
     "jp": "1冊あたり約2,000ウォン",
     "cn": "每本约 2 美元"
@@ -471,7 +471,7 @@ window.STORE = {
     "cn": "84 件离线 HTML 工具 · 无订阅 · 永久保存"
    },
    "save": {
-    "ko": "키트당 1,857원 꼴",
+    "kr": "키트당 1,857원 꼴",
     "en": "about $1.86 a kit",
     "jp": "1キットあたり約1,850ウォン",
     "cn": "每套约 1.9 美元"
@@ -902,8 +902,8 @@ window.STORE = {
     "en"
    ],
    "title": {
-    "kr": "이커머스·스마트스토어·쿠팡 셀러 마진 &amp; ROAS 키트",
-    "en": "Ecom &amp; Marketplace Profit &amp; ROAS Kit",
+    "kr": "이커머스·스마트스토어·쿠팡 셀러 마진 & ROAS 키트",
+    "en": "Ecom & Marketplace Profit & ROAS Kit",
     "jp": "EC・マーケットプレイス 利益率＆ROASキット",
     "cn": "电商·平台利润与 ROAS 计算器套装"
    },
@@ -921,10 +921,10 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Bundle &amp; Discount Promo Margin Calculator — Cost a bundle or a percent-off promotion: profit per bundle, your margin floor, the deepest safe discount, and bundle against sold separately.",
-     "Reorder Point &amp; Cash Conversion Cycle Calculator — Reorder point, economic order quantity, days of cover, inventory turns and the cash conversion cycle from your sales rate and supplier terms.",
-     "Reverse Price &amp; Margin Calculator — Profit, margin and markup from a selling price with marketplace fees, COGS, shipping and ad cost — or reverse it to the price a target margin needs.",
-     "Break-Even ROAS &amp; Ad Spend Simulator — Find the ROAS and cost per order where paid traffic stops losing money, from your own COGS, fees and shipping. Offline, no account."
+     "Bundle & Discount Promo Margin Calculator — Cost a bundle or a percent-off promotion: profit per bundle, your margin floor, the deepest safe discount, and bundle against sold separately.",
+     "Reorder Point & Cash Conversion Cycle Calculator — Reorder point, economic order quantity, days of cover, inventory turns and the cash conversion cycle from your sales rate and supplier terms.",
+     "Reverse Price & Margin Calculator — Profit, margin and markup from a selling price with marketplace fees, COGS, shipping and ad cost — or reverse it to the price a target margin needs.",
+     "Break-Even ROAS & Ad Spend Simulator — Find the ROAS and cost per order where paid traffic stops losing money, from your own COGS, fees and shipping. Offline, no account."
     ],
     "kr": [
      "묶음·할인 마진 계산기 — 묶음 판매와 % 할인의 1건 이익, 마진 하한선, 지킬 수 있는 최대 할인, 따로 팔 때와의 차이를 계산합니다.",
@@ -1008,7 +1008,7 @@ window.STORE = {
    ],
    "title": {
     "kr": "부동산 매매·전월세·주담대·수익률 비교 계산기",
-    "en": "Real Estate, Mortgage &amp; Rental Yield Kit",
+    "en": "Real Estate, Mortgage & Rental Yield Kit",
     "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種",
     "cn": "房产买卖·全租月租·房贷·收益率计算器 4 件"
    },
@@ -1027,7 +1027,7 @@ window.STORE = {
    "inside": {
     "en": [
      "Buy vs Rent Calculator — Compare buying, renting and a deposit lease over the years you stay: mortgage, taxes, maintenance, opportunity cost and the sale at the end.",
-     "Closing Costs &amp; Renovation Budget Calculator — Itemise closing costs as percentages or amounts, add a renovation budget with contingency, and see the total cash a purchase needs and what it costs against the price.",
+     "Closing Costs & Renovation Budget Calculator — Itemise closing costs as percentages or amounts, add a renovation budget with contingency, and see the total cash a purchase needs and what it costs against the price.",
      "Mortgage Amortisation Calculator — Monthly payment, total interest and payoff date for equal-payment and equal-principal loans, with extra monthly and one-off payments modelled month by month.",
      "Rental Yield Calculator — Net operating income, cap rate, cash flow, cash-on-cash and DSCR for a rental purchase, with a rent sensitivity table and the 1% rule check."
     ],
@@ -2699,7 +2699,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 44,
-    "chapters": 20
+    "chapters": 24
    },
    "spec": {
     "kr": "PDF 44쪽 + EPUB",
@@ -2816,7 +2816,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 49,
-    "chapters": 20
+    "chapters": 16
    },
    "spec": {
     "kr": "PDF 49쪽 + EPUB",
@@ -3050,7 +3050,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 59,
-    "chapters": 20
+    "chapters": 21
    },
    "spec": {
     "kr": "PDF 59쪽 + EPUB",
@@ -3167,7 +3167,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 57,
-    "chapters": 20
+    "chapters": 33
    },
    "spec": {
     "kr": "PDF 57쪽 + EPUB",
@@ -3208,28 +3208,55 @@ window.STORE = {
    "id": "one-line-biz",
    "cat": "biz",
    "kind": "book",
-   "langs": [],
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
    "title": {
-    "kr": "",
-    "en": "",
-    "jp": "",
-    "cn": ""
+    "kr": "상사·거래처·고객을 한 줄로 움직이는 비즈니스 글쓰기 & 템플릿 50",
+    "en": "One-Line Leverage",
+    "jp": "一行で人を動かすビジネス文章術 & テンプレート50",
+    "cn": "一行字让人行动 商务写作 & 模板50"
    },
    "sub": {
-    "kr": "",
-    "en": "",
-    "jp": "",
-    "cn": ""
+    "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
+    "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
+    "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
+    "cn": "请求、汇报、拒绝、提案、道歉、催款 — 今天就能照抄的聊天与邮件模板50"
    },
    "hook": {
-    "kr": "",
-    "en": "",
-    "jp": "",
-    "cn": ""
+    "kr": "이 책은 글을 잘 쓰는 법이 아니라, 일이 되게 쓰는 법이다.",
+    "en": "This is not a book about writing well. It's a book about writing so that things happen.",
+    "jp": "本書は文章をうまく書く方法ではなく、仕事が動くように書く方法だ。",
+    "cn": "本书讲的不是把文章写漂亮，而是让事情办成。"
    },
    "inside": {
-    "jp": [],
-    "cn": []
+    "kr": [
+     "요청과 보고 — 무엇을·언제까지·왜. 요청이 한 줄이 되면 회신이 두 배 빨라진다. 결론부터 쓰는 보고, 미리 하는 일정 변경, 대안이 있는 거절.",
+     "거래처와 고객 — 첫 제안은 상대의 문제로 시작하고, 가격 인상은 숫자와 날짜로, 사과는 사실과 대안으로, 독촉은 사실로 한다.",
+     "카톡과 메신저 — 메신저는 대화가 아니라 기록이다. 세 문장 규칙, 단체방 공지의 원본 하나, 부탁과 거절의 경계.",
+     "제안과 마무리 — 제안서 첫 문단은 진단, 팔로업은 세 번의 다른 각도, 마무리는 다음 일의 예약."
+    ],
+    "en": [
+     "Requests and reports — What, by when, why. A request in one line doubles the speed of a reply. Reports that open with the answer, schedule changes announced early, refusals with alternatives.",
+     "Clients and customers — First proposals start with their problem, price increases use numbers and dates, apologies are made of facts and options, and chasing money uses facts.",
+     "Chat and messenger — Work chat is a record, not a conversation. The three-sentence rule, one announcement in one place, and the boundary between favour and work.",
+     "Proposals and closing — A proposal's first paragraph is a diagnosis, follow-ups use three different angles, and the close books the next job."
+    ],
+    "jp": [
+     "依頼と報告 — 何を・いつまで・なぜ。依頼が一行になれば返信は二倍速くなる。結論から書く報告、先に出す日程変更、代案のある断り。",
+     "取引先と顧客 — 最初の提案は相手の問題から始め、値上げは数字と日付で、謝罪は事実と代案で、催促は事実で行う。",
+     "チャットとメッセンジャー — メッセンジャーは会話ではなく記録だ。三文の規則、グループへのお知らせは原本一つ、頼みと断りの境界。",
+     "提案と締めくくり — 提案書の最初の段落は診断、フォローアップは三つの違う角度、締めくくりは次の仕事の予約。"
+    ],
+    "cn": [
+     "请求与汇报 — 做什么、什么时候之前、为什么。请求变成一行，回信就快一倍。结论在前的汇报、提前说的改期、带替代方案的拒绝。",
+     "客户与合作方 — 第一次提案从对方的问题开始，涨价用数字和日期，道歉用事实和替代方案，催款只用事实。",
+     "聊天与即时通讯 — 即时通讯不是聊天而是记录。三句规则、群公告只有一个原本、帮忙与拒绝的边界。",
+     "提案与收尾 — 提案书第一段是诊断，跟进是三个不同角度，收尾是预约下一件事。"
+    ]
    },
    "price": {
     "kr": "₩7,900",
@@ -3257,7 +3284,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 38,
-    "chapters": null
+    "chapters": 14
    },
    "spec": {
     "kr": "PDF 38쪽 + EPUB",
@@ -3266,14 +3293,14 @@ window.STORE = {
     "cn": "PDF 38 页 ＋ EPUB"
    },
    "cover": {
-    "xkr": "assets/covers/one-line-biz-kr-card.webp",
-    "big_xkr": "assets/covers/one-line-biz-kr.webp",
-    "xen": "assets/covers/one-line-biz-en-card.webp",
-    "big_xen": "assets/covers/one-line-biz-en.webp",
-    "xjp": "assets/covers/one-line-biz-jp-card.webp",
-    "big_xjp": "assets/covers/one-line-biz-jp.webp",
-    "xcn": "assets/covers/one-line-biz-cn-card.webp",
-    "big_xcn": "assets/covers/one-line-biz-cn.webp"
+    "kr": "assets/covers/one-line-biz-kr-card.webp",
+    "big_kr": "assets/covers/one-line-biz-kr.webp",
+    "en": "assets/covers/one-line-biz-en-card.webp",
+    "big_en": "assets/covers/one-line-biz-en.webp",
+    "jp": "assets/covers/one-line-biz-jp-card.webp",
+    "big_jp": "assets/covers/one-line-biz-jp.webp",
+    "cn": "assets/covers/one-line-biz-cn-card.webp",
+    "big_cn": "assets/covers/one-line-biz-cn.webp"
    },
    "previews": {
     "kr": [
@@ -3300,24 +3327,25 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
+    "en",
     "jp",
     "cn"
    ],
    "title": {
     "kr": "가격 깎자고 할 때 웃으면서 방어하는 법",
-    "en": "",
+    "en": "The Quiet Closer",
     "jp": "値引きを求められたとき、笑顔で守る方法",
     "cn": "被要求降价时，微笑着守住价格的方法"
    },
    "sub": {
     "kr": "일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25",
-    "en": "",
+    "en": "25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice",
     "jp": "日常とビジネスの流れをひっくり返す実践心理交渉術25",
     "cn": "颠覆日常与商业局势的实战心理谈判术25"
    },
    "hook": {
     "kr": "이 책은 ‘센 사람’이 되는 법이 아니라, 같은 말을 다르게 하는 법을 다룬다.",
-    "en": "",
+    "en": "This book is not about becoming tougher. It is about saying the same thing differently.",
     "jp": "本書は「強い人」になる方法ではなく、同じことを別の言い方で伝える方法を扱う。",
     "cn": "本书讲的不是如何变成“强势的人”，而是如何把同一件事换个说法。"
    },
@@ -3327,6 +3355,12 @@ window.STORE = {
      "가격 앞에서 흔들리지 않기 — “좀 깎아 주세요”는 요청이 아니라 시작 신호다. 이 부에서는 가격을 지키는 구조 — 사다리, 상한선, 조건 교환, 가치 화법 — 를 다룬다.",
      "사람을 다루는 말 — 가격은 사람을 통해 움직인다. 이 부에서는 정체성, 질문, 권한, 사과, 구체성, 선택 설계 — 사람을 다루는 여섯 개의 문장을 다룬다.",
      "시간과 판을 쓰는 법 — 마감과 기다림, 문서와 마무리. 협상의 마지막 절반은 시간 위에서 결정된다. 이 부는 그 시간을 어떻게 쓸지를 다룬다."
+    ],
+    "en": [
+     "Read the Table First — Half of any negotiation is settled before the first exchange of numbers. The first figure, the first silence, the first flash of feeling. This part is about what you do before they mention a price.",
+     "Hold Your Price — “Can you do a little better?” is not a request. It is a starting gun. This part is the structure that protects a price: the ladder, the ceiling, the trade, the value line.",
+     "Words That Move People — Prices move through people. Six instruments for handling them: identity, questions, authority, apology, specificity, and the architecture of choice.",
+     "Play the Clock — Deadlines, waiting, writing things down, and the last five percent. The second half of every negotiation happens on the clock. This part is how to use it."
     ],
     "jp": [
      "まず流れを読む技術 — 交渉は言葉を交わす前に、すでに半分が決まっている。最初の数字、最初の沈黙、最初の感情 — 本書の第1部は、相手がまだ価格を口にする前に何をすべきかを扱う。",
@@ -3367,7 +3401,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 58,
-    "chapters": null
+    "chapters": 25
    },
    "spec": {
     "kr": "PDF 58쪽 + EPUB",
@@ -3378,8 +3412,8 @@ window.STORE = {
    "cover": {
     "kr": "assets/covers/quiet-closer-kr-card.webp",
     "big_kr": "assets/covers/quiet-closer-kr.webp",
-    "xen": "assets/covers/quiet-closer-en-card.webp",
-    "big_xen": "assets/covers/quiet-closer-en.webp",
+    "en": "assets/covers/quiet-closer-en-card.webp",
+    "big_en": "assets/covers/quiet-closer-en.webp",
     "jp": "assets/covers/quiet-closer-jp-card.webp",
     "big_jp": "assets/covers/quiet-closer-jp.webp",
     "cn": "assets/covers/quiet-closer-cn-card.webp",
@@ -3484,7 +3518,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 65,
-    "chapters": 20
+    "chapters": 24
    },
    "spec": {
     "kr": "PDF 65쪽 + EPUB",
@@ -3601,7 +3635,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 45,
-    "chapters": 20
+    "chapters": 25
    },
    "spec": {
     "kr": "PDF 45쪽 + EPUB",
@@ -3661,8 +3695,8 @@ window.STORE = {
     "cn": "先看图，再读说明的 32 张原创图解入门书。英语＋韩语版。"
    },
    "hook": {
-    "kr": "",
-    "en": "",
+    "kr": "예측을 위해서가 아니라, 지금 무슨 일이 일어났는지 알기 위해서다.",
+    "en": "Not to predict. To find out what actually happened.",
     "jp": "",
     "cn": ""
    },
@@ -3722,7 +3756,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 84,
-    "chapters": null
+    "chapters": 32
    },
    "spec": {
     "kr": "PDF 84쪽 + EPUB",
@@ -3841,7 +3875,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 48,
-    "chapters": 25
+    "chapters": 23
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
@@ -3960,7 +3994,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 48,
-    "chapters": 25
+    "chapters": 23
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
@@ -4079,7 +4113,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 46,
-    "chapters": 25
+    "chapters": 23
    },
    "spec": {
     "kr": "PDF 46쪽 + EPUB",
@@ -4198,7 +4232,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 46,
-    "chapters": 25
+    "chapters": 23
    },
    "spec": {
     "kr": "PDF 46쪽 + EPUB",
@@ -4313,7 +4347,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 48,
-    "chapters": 20
+    "chapters": 25
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
@@ -4428,7 +4462,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 47,
-    "chapters": 20
+    "chapters": 22
    },
    "spec": {
     "kr": "PDF 47쪽 + EPUB",
@@ -4539,7 +4573,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 47,
-    "chapters": 15
+    "chapters": 24
    },
    "spec": {
     "kr": "PDF 47쪽 + EPUB",
@@ -4658,7 +4692,7 @@ window.STORE = {
    },
    "facts": {
     "pages": 49,
-    "chapters": 15
+    "chapters": 25
    },
    "spec": {
     "kr": "PDF 49쪽 + EPUB",
@@ -4712,10 +4746,10 @@ window.STORE = {
     "cn": "三只小猪 · 四语分角色有声童话"
    },
    "sub": {
-    "kr": "5인 배역 · —장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
-    "en": "5 voices · — scenes · a 14-page printable picture book — in four languages",
-    "jp": "5役の声・—場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
-    "cn": "5 个角色配音 · — 个场景 · 14 页可打印绘本 —— 四种语言"
+    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
+    "en": "5 voices · 9 scenes · a 14-page printable picture book — in four languages",
+    "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
+    "cn": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言"
    },
    "hook": {
     "kr": "늑대가 문을 두드리는 소리, 아이가 웃음을 참지 못하는 가장 짧은 이야기.",
@@ -4726,28 +4760,28 @@ window.STORE = {
    "inside": {
     "kr": [
      "5인 배역 멀티보이스 구연 — 문장마다 그 배역의 목소리",
-     "—장면 —문장, 본문 —",
+     "9장면 32문장, 본문 2분 47초",
      "인쇄용 그림책 PDF 14쪽 + 색칠놀이 2장",
      "단어카드 · 배속 재생(0.8x/1.0x/1.15x) · 나이트모드",
      "오프라인 100% — 압축을 풀고 index.html만 열면 재생"
     ],
     "en": [
      "5-voice cast — every line spoken by the character who says it",
-     "— scenes · — lines · — read time",
+     "9 scenes · 32 lines · 2:40 read time",
      "Printable picture book PDF (14 pages) + 2 colouring pages",
      "Word cards · playback speed 0.8x/1.0x/1.15x · night mode",
      "100% offline — unzip and open index.html"
     ],
     "jp": [
      "5役のマルチボイス朗読 — 一行ごとにその役の声",
-     "—場面・—文・本編 —",
+     "9場面・32文・本編 3분 1초",
      "印刷用絵本PDF 14ページ＋ぬり絵2枚",
      "単語カード・再生速度0.8〜1.15倍・ナイトモード",
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
      "5 个角色分句配音 —— 每句都由说这句的角色来读",
-     "— 个场景 · — 句 · 全长 —",
+     "9 个场景 · 32 句 · 全长 2분 26초",
      "可打印绘本 PDF 14 页 ＋ 涂色 2 张",
      "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
      "100% 离线 —— 解压后打开 index.html 即可播放"
@@ -4786,7 +4820,7 @@ window.STORE = {
    "facts": {
     "voices": 5,
     "pages": 14,
-    "scenes": 0
+    "scenes": 9
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",

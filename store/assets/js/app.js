@@ -173,7 +173,7 @@
         '<span class="card__title">' + esc(pick(p.title)) + "</span>" +
         '<span class="card__sub">' + esc(pick(p.sub)) + "</span>" +
         '<span class="card__foot"><span class="card__price">' + esc(price) +
-        "<small>" + esc(t("card_more")) + "</small></span>" +
+        "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : "") + "</small></span>" +
         '<span class="card__go">' + esc(t("card_buy")) + "</span></span>" +
         "</span></button>";
     }).join("");
