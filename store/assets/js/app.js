@@ -6,11 +6,23 @@
   var UI = STORE.ui;
   var LANGS = ["kr", "en", "jp", "cn"];
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
-  var TITLES = {
-    kr: "SoloBiz Tools — 한국어 · English · 日本語 · 中文 4개국어 스토어",
-    en: "SoloBiz Tools — one store, four languages",
-    jp: "SoloBiz Tools — 4か国語で読めるストア",
-    cn: "SoloBiz Tools — 四种语言的商店"
+  var META = {
+    kr: {
+      title: "실무 키트·전자책·4개국어 동화 57종 — SoloBiz Tools | 1인 사업자 계산기·혈당 관리·영어 동화",
+      desc: "1인 사업자 계산기·프리랜서 단가 계산부터 혈당 관리·LDL 전자책, 아이와 읽는 4개국어(한국어·영어·일본어·중국어) 오디오 동화까지 57종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀌고, 결제는 리틀리·Payhip·BOOTH에서 바로 됩니다."
+    },
+    en: {
+      title: "Business kits, e-books & 4-language fairy tales (57 products) — SoloBiz Tools | freelance rate calculator, blood sugar, kids audiobooks",
+      desc: "Offline calculators for freelancers and one-person businesses, practical e-books on money, blood sugar and cooking, and multi-voice fairy tales in English, Korean, Japanese and Chinese. 57 products, real prices at Littly, Payhip and BOOTH."
+    },
+    jp: {
+      title: "実務キット・電子書籍・4か国語の童話 57点 — SoloBiz Tools | フリーランス単価・血糖値・読み聞かせ絵本",
+      desc: "フリーランスや1人事業者の計算ツール、お金・血糖値・料理の電子書籍、4か国語（日本語・英語・韓国語・中国語）のオーディオ童話まで57点。言語を選ぶと価格も表紙も切り替わり、決済はLittly・Payhip・BOOTHで完結します。"
+    },
+    cn: {
+      title: "实务工具·电子书·四语童话 57 件 — SoloBiz Tools | 自由职业报价·控糖·儿童有声书",
+      desc: "自由职业者与一人公司的离线计算工具、金钱·控糖·料理电子书，以及中·英·日·韩四语配音童话，共 57 件。切换语言后价格与封面一起变化，付款在 Littly、Payhip、BOOTH 完成。"
+    }
   };
 
   var state = { lang: "en", cat: "all", q: "", open: null };
@@ -49,6 +61,12 @@
       return '<span class="tag' + (on ? " tag--on" : "") + '">' + l.toUpperCase() + "</span>";
     }).join("");
   }
+  function kwChips(p, n) {
+    var kws = (p.kw && (p.kw[state.lang] || p.kw.en)) || [];
+    return kws.slice(0, n || 3).map(function (k) {
+      return '<span class="kwchip">' + esc(k) + "</span>";
+    }).join("");
+  }
   function langsText(p) {
     return p.langs.map(function (l) { return STORE.langName[l]; }).join(" · ");
   }
@@ -74,7 +92,14 @@
     state.lang = lang;
     try { localStorage.setItem("solobiz.lang", lang); } catch (e) {}
     document.documentElement.setAttribute("lang", HTML_LANG[lang]);
-    document.title = TITLES[lang] || TITLES.en;
+    var m = META[lang] || META.en;
+    document.title = m.title;
+    [["meta[name=description]", m.desc],
+     ["meta[property='og:title']", m.title],
+     ["meta[property='og:description']", m.desc]].forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      if (el) el.setAttribute("content", pair[1]);
+    });
     $$(".lang").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
     });
@@ -172,6 +197,7 @@
         '<span class="card__langs">' + langChips(p) + "</span>" +
         '<span class="card__title">' + esc(pick(p.title)) + "</span>" +
         '<span class="card__sub">' + esc(pick(p.sub)) + "</span>" +
+        '<span class="kwrow">' + kwChips(p, 2) + "</span>" +
         '<span class="card__foot"><span class="card__price">' + esc(price) +
         "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : "") + "</small></span>" +
         '<span class="card__go">' + esc(t("card_buy")) + "</span></span>" +
@@ -246,6 +272,7 @@
           '<div class="pd__cat">' + esc(STORE.cats[p.cat][lang].label) + " · " + esc(STORE.cats[p.cat][lang].blurb) + "</div>" +
           '<h2 id="mTitle">' + esc(pick(p.title)) + "</h2>" +
           '<p class="pd__sub">' + esc(pick(p.sub)) + "</p>" +
+          '<div class="kwrow">' + kwChips(p, 4) + "</div>" +
           '<div class="pd__meta">' + metaBits.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
           '<div class="pd__price"><b>' + esc(price) + "</b>" + (priceNote ? "<small>" + esc(priceNote) + "</small>" : "") + "</div>" +
           editionNotice +
@@ -274,9 +301,56 @@
         b.setAttribute("aria-current", "true");
       });
     }
+    injectProductJsonLd(p, lang, price);
     var url = new URL(location.href);
     url.hash = "#/p/" + id;
     history.replaceState(null, "", url.toString());
+  }
+
+  function injectProductJsonLd(p, lang, price) {
+    var offers = [];
+    var seen = {};
+    LANGS.forEach(function (l) {
+      var b = p.buy[l];
+      if (!b || seen[b.store]) return;
+      seen[b.store] = true;
+      var cur = b.store === "littly" ? "KRW" : b.store === "booth" ? "JPY" : "USD";
+      var num = String(priceFor(p, l)).replace(/[^0-9.]/g, "");
+      if (!num) return;
+      offers.push({ "@type": "Offer", price: num, priceCurrency: cur, url: b.url,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "SoloBiz Tools" } });
+    });
+    var data = {
+      "@context": "https://schema.org", "@type": "Product",
+      name: pick(p.title), description: (p.seoDesc && p.seoDesc[lang]) || pick(p.sub),
+      image: [new URL(p.cover["big_" + lang] || p.cover.big_en || p.cover.en, location.href).href],
+      url: location.href.split("#")[0] + "#/p/" + p.id,
+      inLanguage: HTML_LANG[lang], keywords: ((p.kw || {})[lang] || []).join(", "),
+      brand: { "@type": "Brand", name: "SoloBiz Tools" }, offers: offers
+    };
+    var el = document.getElementById("pdJsonLd");
+    if (!el) {
+      el = document.createElement("script");
+      el.type = "application/ld+json";
+      el.id = "pdJsonLd";
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(data);
+  }
+
+  function injectListJsonLd() {
+    var seg = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+    var items = STORE.products.map(function (p, i) {
+      return { "@type": "ListItem", position: i + 1,
+        url: "https://korenart.kr/store/p/" + seg[state.lang] + "/" + p.id + ".html",
+        name: p.title[state.lang] || p.title.en };
+    });
+    var el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList",
+      numberOfItems: items.length, itemListElement: items });
+    document.head.appendChild(el);
   }
 
   function closeModal() {
@@ -299,6 +373,13 @@
     $("#storeLinks").innerHTML = links.map(function (l) {
       return '<li><a target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + esc(l[0]) + "</a></li>";
     }).join("");
+    var pages = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+    var lp = $("#listPages");
+    if (lp) {
+      lp.innerHTML = '<li><a href="' + pages[state.lang] + '/">' +
+        esc({ kr: "전체 상품 목록 페이지", en: "All products (static page)", jp: "全商品リスト", cn: "全部商品列表" }[state.lang]) +
+        "</a></li>";
+    }
     $("#footerContact").innerHTML = esc(t("footer_contact")) + ': <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a>';
   }
 
@@ -349,6 +430,14 @@
     bind();
     var m = /^#\/p\/(.+)$/.exec(location.hash);
     setLang(detectLang(), { silent: true });
+    injectListJsonLd();
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) {
+      state.q = q;
+      var box = $("#search");
+      if (box) box.value = q;
+      renderGrid();
+    }
     if (m) openProduct(m[1]);
   }
 

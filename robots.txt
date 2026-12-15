@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://korenart.kr/sitemap.xml
+Sitemap: https://korenart.kr/store/sitemap.xml
