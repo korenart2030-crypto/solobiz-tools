@@ -496,8 +496,8 @@ window.STORE = {
    "sub": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
     "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。",
+    "cn": "5 件离线 HTML 工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -507,11 +507,11 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Freelance Rate Calculator — Turn a target take-home income into an hourly, day, week, month and project rate, with business costs and a tax buffer included. Works",
-     "Invoice & Quote Generator — Create a clean English invoice or quote in the browser: line items, discount, tax, autosave, and print-to-PDF. Works",
-     "Platform Fee & Payout Calculator — Compare Gumroad, Creem, Etsy, Payhip and Stripe fees on the same price, see your real payout, and price for a target payout. Works",
+     "Freelance Rate Calculator — Turn a target take-home income into an hourly, day, week, month and project rate, with business costs and a tax buffer included. Works offline.",
+     "Invoice & Quote Generator — Create a clean English invoice or quote in the browser: line items, discount, tax, autosave, and print-to-PDF. Works offline.",
+     "Platform Fee & Payout Calculator — Compare Gumroad, Creem, Etsy, Payhip and Stripe fees on the same price, see your real payout, and price for a target payout. Works offline.",
      "Profit Margin & Markup Calculator — Work out profit per unit, margin %, markup % and totals, or reverse-calculate the price needed for a target margin, markup or profit. Works offline, USD/EUR/GBP/KRW.",
-     "ROI & Break-even Calculator — Find break-even units and revenue from fixed costs, variable cost and price, then see profit and ROI at your expected volume, with a live chart. Works"
+     "ROI & Break-even Calculator — Find break-even units and revenue from fixed costs, variable cost and price, then see profit and ROI at your expected volume, with a live chart. Works offline."
     ],
     "kr": [
      "손익분기(BEP)·ROI 계산기 — 고정비·변동비·판매가로 손익분기 수량과 손익분기 매출을 계산하고, 예상 판매량에서의 이익과 투자수익률(ROI)을 그래프로 보여 줍니다. 오프라인 작동.",
@@ -612,13 +612,13 @@ window.STORE = {
     "en": [
      "Client CRM — A lightweight offline client CRM: contacts, pipeline status, project values, notes, search, filter and sort.",
      "Project Kanban — An offline Kanban board for client deliverables: four columns, due dates, priorities, estimates, drag and drop.",
-     "Scope & Handoff — Build a scope-of-work checklist with a confirmed-item count and a client sign-off sheet, printable to A4 PDF.",
+     "Scope & Handoff — Build a scope-of-work checklist with a confirmed-item count and a client sign-off sheet, printable to A4 PDF. Offline.",
      "Billable Hours — An offline time and billable hours tracker: live timer, manual entries, hourly rates, weekly totals, CSV timesheet."
     ],
     "kr": [
      "고객 관리 — 오프라인 고객 관리: 연락처, 문의·진행·완료 단계, 프로젝트 금액, 메모, 검색·필터·정렬.",
      "프로젝트 칸반 — 산출물을 네 칸으로 관리하는 오프라인 칸반 보드: 마감일, 우선순위, 예상 시간, 끌어서 옮기기.",
-     "작업 범위·인수인계 — 작업 범위 체크리스트와 확정 항목 수, 고객 서명란을 갖춘 확인서를 A4 PDF로 인쇄합니다.",
+     "작업 범위·인수인계 — 작업 범위 체크리스트와 확정 항목 수, 고객 서명란을 갖춘 확인서를 A4 PDF로 인쇄합니다. 오프라인.",
      "청구 시간 기록 — 오프라인 시간·청구 기록: 실시간 타이머, 직접 입력, 건별 시급, 주간 합계, CSV 작업 시간표."
     ]
    },
@@ -1129,13 +1129,13 @@ window.STORE = {
    "inside": {
     "en": [
      "Brand Deal Rate Calculator — Work out what a sponsorship is worth from views, engagement and niche, then add usage rights and exclusivity. Offline, printable quote.",
-     "Hook & Script Builder — Ten hook formulas filled with your topic, a seven-beat script outline with runtime, and an 18-point pre-publish checklist.",
+     "Hook & Script Builder — Ten hook formulas filled with your topic, a seven-beat script outline with runtime, and an 18-point pre-publish checklist. Offline.",
      "Content Calendar & Status Board — Plan a month of posts on a calendar grid, move each one through idea, scripted, filmed, scheduled and published. Offline, saves locally.",
      "Creator Revenue Simulator — Project ad, sponsor, affiliate, product, membership and tip income over 12 months, with costs, tax reserve and revenue per 1,000 views."
     ],
     "kr": [
      "협찬 단가 계산기 — 조회수·참여율·분야로 협찬 단가를 계산하고 2차 활용권과 독점료를 더합니다. 오프라인, 인쇄용 견적서 포함.",
-     "훅·스크립트 작성기 — 훅 공식 열 가지, 재생 시간이 계산되는 일곱 비트 대본 구성, 발행 전 점검 18항목.",
+     "훅·스크립트 작성기 — 훅 공식 열 가지, 재생 시간이 계산되는 일곱 비트 대본 구성, 발행 전 점검 18항목. 오프라인.",
      "콘텐츠 캘린더·상태 보드 — 달력 한 장에 한 달 콘텐츠를 놓고 아이디어·대본·촬영·예약·발행으로 옮겨 갑니다. 오프라인, 로컬 저장.",
      "크리에이터 수익 시뮬레이터 — 광고·협찬·제휴·상품·멤버십·후원 수익을 12개월 전망으로. 비용, 세금 적립, 조회 1,000회당 수익까지."
     ]
@@ -1234,13 +1234,13 @@ window.STORE = {
    "inside": {
     "en": [
      "Business Email Templates — 32 ready-to-use sales, follow-up, support, billing and internal emails with fill-in variables, live preview and one-click copy.",
-     "Prompt Builder — Build a prompt from twelve recipes with fill-in variables, copy it in one click, and save it to your library.",
+     "Prompt Builder — Build a prompt from twelve recipes with fill-in variables, copy it in one click, and save it to your library. Offline.",
      "Prompt Library — Keep your own prompts with tags, search and favourites. Saved in your browser, exported to JSON, imported anywhere.",
      "Prompt Scorer — Score a prompt out of 100 on ten checks — role, task, context, audience, format, length, tone, constraints, examples, specifics — and see what to add."
     ],
     "kr": [
      "비즈니스 메일 템플릿 — 영업·후속·고객지원·청구·사내 메일 32종. 변수만 채우면 미리보기가 완성되고 한 번에 복사됩니다.",
-     "프롬프트 작성기 — 변수형 레시피 12종으로 프롬프트를 만들고 한 번에 복사해 보관함에 저장합니다.",
+     "프롬프트 작성기 — 변수형 레시피 12종으로 프롬프트를 만들고 한 번에 복사해 보관함에 저장합니다. 오프라인.",
      "프롬프트 보관함 — 내 프롬프트를 태그·검색·즐겨찾기로 관리합니다. 브라우저에 저장하고 JSON으로 내보내 어디서든 불러옵니다.",
      "프롬프트 채점기 — 역할·작업·상황·대상·형식·분량·어조·제약·예시·구체성 10항목으로 프롬프트를 100점 만점에 채점하고 보완할 문장을 보여 줍니다."
     ]
@@ -1341,13 +1341,13 @@ window.STORE = {
      "Daily Meal & Water Intake Log — Log a day of eating and drinking against your calorie and macro targets, with a seven-day strip and CSV/JSON export. Saves in your browser only.",
      "Weight & Body Progress Tracker — Every weigh-in on one chart with a seven-day trend, the weekly rate, body fat and waist, plus JSON backup. Offline, stored in your browser.",
      "BMR, TDEE & Macro Split Calculator — Work out your resting burn, daily burn, goal calories and a protein / fat / carb split - offline, no sign-up.",
-     "Weekly Workout Volume & 1RM Calculator — Log sets, see tonnage and hard sets per muscle group for the week, and estimate your one-rep max with Epley, Brzycki and Lombardi."
+     "Weekly Workout Volume & 1RM Calculator — Log sets, see tonnage and hard sets per muscle group for the week, and estimate your one-rep max with Epley, Brzycki and Lombardi. Offline."
     ],
     "kr": [
      "하루 식단·물 섭취 기록 — 목표 대비 하루 먹고 마신 양을 기록하고 7일 요약과 CSV·JSON 내보내기를 제공합니다. 브라우저에만 저장됩니다.",
      "체중·신체 변화 기록 — 모든 체중 측정을 한 차트에, 7일 추세선과 주당 변화 속도, 체지방률·허리둘레, JSON 백업. 오프라인, 브라우저에 저장.",
      "BMR·TDEE·매크로 배분 계산기 — 기초대사량, 하루 소비 칼로리, 목표 칼로리와 단백질·지방·탄수화물 배분을 오프라인에서 계산합니다.",
-     "주간 운동 볼륨·1RM 계산기 — 세트를 기록해 부위별 주간 총 볼륨과 세트 수를 보고, Epley·Brzycki·Lombardi 공식으로 1RM을 추정합니다."
+     "주간 운동 볼륨·1RM 계산기 — 세트를 기록해 부위별 주간 총 볼륨과 세트 수를 보고, Epley·Brzycki·Lombardi 공식으로 1RM을 추정합니다. 오프라인."
     ]
    },
    "price": {
@@ -1439,16 +1439,16 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Booking & Confirmation Vault (local only) — Keep flight, hotel and ticket confirmation numbers in one list, masked by default, stored only in your browser.",
-     "Multi-Currency Travel Budget & Group Expense Splitter — Plan a trip budget in several currencies, convert it to your home currency, and split group expenses with the shortest set of payments.",
+     "Booking & Confirmation Vault (local only) — Keep flight, hotel and ticket confirmation numbers in one list, masked by default, stored only in your browser. Offline.",
+     "Multi-Currency Travel Budget & Group Expense Splitter — Plan a trip budget in several currencies, convert it to your home currency, and split group expenses with the shortest set of payments. Offline.",
      "Day-by-Day Travel Itinerary Builder (print a travel book) — Build a day-by-day itinerary and print it as a travel book: cover page, one page per day, times in a column. Offline, saved in your browser.",
-     "Smart Packing Checklist (carry-on vs checked) — Build a packing list for the climate and length of a trip, split into carry-on and checked with quantities. Tick it as you pack."
+     "Smart Packing Checklist (carry-on vs checked) — Build a packing list for the climate and length of a trip, split into carry-on and checked with quantities. Tick it as you pack. Offline."
     ],
     "kr": [
-     "예약·확인번호 보관함 (내 기기에만) — 항공·숙소·티켓 확인번호를 한 목록에, 기본은 가림 처리, 브라우저에만 저장됩니다.",
-     "다통화 여행 예산·그룹 더치페이 계산기 — 여러 통화로 여행 예산을 짜고 내 통화로 환산하며, 그룹 비용을 가장 적은 이체로 정산합니다.",
+     "예약·확인번호 보관함 (내 기기에만) — 항공·숙소·티켓 확인번호를 한 목록에, 기본은 가림 처리, 브라우저에만 저장됩니다. 오프라인.",
+     "다통화 여행 예산·그룹 더치페이 계산기 — 여러 통화로 여행 예산을 짜고 내 통화로 환산하며, 그룹 비용을 가장 적은 이체로 정산합니다. 오프라인.",
      "일자별 여행 일정 만들기 (여행책 인쇄) — 일자별 일정을 만들고 표지와 하루 한 장으로 된 여행책으로 인쇄합니다. 오프라인, 브라우저에 저장.",
-     "똑똑한 짐 싸기 체크리스트 (기내·위탁) — 여행 기후와 기간에 맞춰 수량까지 계산한 짐 목록을 기내용과 위탁용으로 나눠 만듭니다. 싸면서 체크하세요."
+     "똑똑한 짐 싸기 체크리스트 (기내·위탁) — 여행 기후와 기간에 맞춰 수량까지 계산한 짐 목록을 기내용과 위탁용으로 나눠 만듭니다. 싸면서 체크하세요. 오프라인."
     ]
    },
    "price": {
@@ -1792,16 +1792,16 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Contractor & Material Quote Comparison (3 quotes, true total) — Put three renovation quotes in the same table, add the extras each one leaves out, and rank them on the true total. Prints as an A4 scope sheet.",
-     "Furniture & Appliance Fit Checker and Purchase Budget — Measure the room once, add the pieces you are considering, and see what fits, what blocks the walkway, whether it goes through the door, and what it costs.",
-     "Moving D-Day Checklist & Address Change Tracker — A moving checklist counted back from your moving date, plus the address and utility changes nobody remembers. Tick, edit, print, keep.",
-     "Room-by-Room Renovation Budget & Contingency Calculator — Price a renovation room by room with a low and a high figure per line, set your own contingency, see the cost per square metre and print a one-page budget."
+     "Contractor & Material Quote Comparison (3 quotes, true total) — Put three renovation quotes in the same table, add the extras each one leaves out, and rank them on the true total. Prints as an A4 scope sheet. Offline.",
+     "Furniture & Appliance Fit Checker and Purchase Budget — Measure the room once, add the pieces you are considering, and see what fits, what blocks the walkway, whether it goes through the door, and what it costs. Offline.",
+     "Moving D-Day Checklist & Address Change Tracker — A moving checklist counted back from your moving date, plus the address and utility changes nobody remembers. Tick, edit, print, keep. Offline.",
+     "Room-by-Room Renovation Budget & Contingency Calculator — Price a renovation room by room with a low and a high figure per line, set your own contingency, see the cost per square metre and print a one-page budget. Offline."
     ],
     "kr": [
-     "시공업체·자재 견적 3사 비교표 (실제 총액 기준) — 업체 세 곳의 견적을 같은 표에 놓고, 각 견적이 빼먹은 추가 항목을 더해 실제 총액으로 순위를 냅니다. A4 비교표로 인쇄.",
-     "가구·가전 치수 점검과 구매 예산 계산기 — 방을 한 번 재고 사려는 가구를 넣으면, 들어가는지, 통로를 막는지, 문을 통과하는지, 얼마인지 확인합니다.",
-     "이사 D-day 체크리스트·주소 변경 점검표 — 이사 날짜에서 거꾸로 계산한 준비 일정과, 잊기 쉬운 주소·공과금 변경 목록. 체크하고 고치고 인쇄하세요.",
-     "방별 리모델링 견적·예비비 계산기 — 방마다 공사 종류별로 최소·최대 금액을 적고, 예비비를 직접 정해 전체 공사비와 ㎡당 단가를 확인한 뒤 A4 예산서로 인쇄합니다."
+     "시공업체·자재 견적 3사 비교표 (실제 총액 기준) — 업체 세 곳의 견적을 같은 표에 놓고, 각 견적이 빼먹은 추가 항목을 더해 실제 총액으로 순위를 냅니다. A4 비교표로 인쇄. 오프라인.",
+     "가구·가전 치수 점검과 구매 예산 계산기 — 방을 한 번 재고 사려는 가구를 넣으면, 들어가는지, 통로를 막는지, 문을 통과하는지, 얼마인지 확인합니다. 오프라인.",
+     "이사 D-day 체크리스트·주소 변경 점검표 — 이사 날짜에서 거꾸로 계산한 준비 일정과, 잊기 쉬운 주소·공과금 변경 목록. 체크하고 고치고 인쇄하세요. 오프라인.",
+     "방별 리모델링 견적·예비비 계산기 — 방마다 공사 종류별로 최소·최대 금액을 적고, 예비비를 직접 정해 전체 공사비와 ㎡당 단가를 확인한 뒤 A4 예산서로 인쇄합니다. 오프라인."
     ]
    },
    "price": {
@@ -1897,16 +1897,16 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Hourly Pay, Weekly Holiday Allowance & Overtime Calculator — Hourly rate to weekly, monthly and annual pay, with the weekly holiday allowance, overtime, night and holiday premiums shown line by line.",
-     "Interview Scorecard with Weighted Criteria — Score each candidate against weighted criteria, keep the notes, rank the shortlist and print one A4 scorecard.",
-     "Annual Leave Accrual & Remaining Days Tracker — Work out each person's holiday grant from their hire date, track days used, see what is left for the team and print an A4 leave status sheet.",
-     "Payroll, Deductions and Employer Cost Calculator — Turn gross pay into net pay and total employer cost for a small team, with every rate editable. Prints as an A4 payroll summary."
+     "Hourly Pay, Weekly Holiday Allowance & Overtime Calculator — Hourly rate to weekly, monthly and annual pay, with the weekly holiday allowance, overtime, night and holiday premiums shown line by line. Offline.",
+     "Interview Scorecard with Weighted Criteria — Score each candidate against weighted criteria, keep the notes, rank the shortlist and print one A4 scorecard. Offline.",
+     "Annual Leave Accrual & Remaining Days Tracker — Work out each person's holiday grant from their hire date, track days used, see what is left for the team and print an A4 leave status sheet. Offline.",
+     "Payroll, Deductions and Employer Cost Calculator — Turn gross pay into net pay and total employer cost for a small team, with every rate editable. Prints as an A4 payroll summary. Offline."
     ],
     "kr": [
-     "시급·주휴수당·초과근무 계산기 — 시급에서 주급·월급·연봉까지, 주휴수당과 연장·야간·휴일 가산을 줄마다 보여 주는 계산기.",
-     "면접 스코어카드 (가중치 기준) — 직무 기준에 가중치를 두고 후보자를 1~5점으로 평가해, 근거를 남기고 순위를 내고 A4 스코어카드로 인쇄합니다.",
-     "연차 발생·사용·잔여 트래커 — 입사일과 발생 기준으로 연차 발생일을 계산하고, 사용일과 잔여일을 한 화면에서 관리합니다. 팀 전체 현황을 A4로 인쇄합니다.",
-     "급여·공제·인건비 총액 계산기 — 세전 급여를 실수령액과 회사 부담 총액으로 바꿔 주는 계산기. 요율은 모두 수정 가능하고 A4 급여 요약으로 인쇄됩니다."
+     "시급·주휴수당·초과근무 계산기 — 시급에서 주급·월급·연봉까지, 주휴수당과 연장·야간·휴일 가산을 줄마다 보여 주는 계산기. 오프라인.",
+     "면접 스코어카드 (가중치 기준) — 직무 기준에 가중치를 두고 후보자를 1~5점으로 평가해, 근거를 남기고 순위를 내고 A4 스코어카드로 인쇄합니다. 오프라인.",
+     "연차 발생·사용·잔여 트래커 — 입사일과 발생 기준으로 연차 발생일을 계산하고, 사용일과 잔여일을 한 화면에서 관리합니다. 팀 전체 현황을 A4로 인쇄합니다. 오프라인.",
+     "급여·공제·인건비 총액 계산기 — 세전 급여를 실수령액과 회사 부담 총액으로 바꿔 주는 계산기. 요율은 모두 수정 가능하고 A4 급여 요약으로 인쇄됩니다. 오프라인."
     ]
    },
    "price": {
@@ -2002,16 +2002,16 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Title — Plan a month of posts by channel and status in a calendar grid, see the empty weeks before they happen, and print the month.",
-     "Subscriber Growth & Sponsorship Revenue Simulator — Project twelve months of list growth, opens and sponsorship revenue from your own numbers, with new and churned subscribers on separate lines.",
-     "SEO Keyword Clusters & Content Map — Turn a keyword list into clusters, rank them by volume over difficulty, plan the pillar page and supporting posts, and print the content map.",
-     "Title — Paste a draft: word and sentence counts, average sentence length, reading time, title length against search and social limits, and the editor's pre-publish checklist."
+     "Title — Plan a month of posts by channel and status in a calendar grid, see the empty weeks before they happen, and print the month. Offline.",
+     "Subscriber Growth & Sponsorship Revenue Simulator — Project twelve months of list growth, opens and sponsorship revenue from your own numbers, with new and churned subscribers on separate lines. Offline.",
+     "SEO Keyword Clusters & Content Map — Turn a keyword list into clusters, rank them by volume over difficulty, plan the pillar page and supporting posts, and print the content map. Offline.",
+     "Title — Paste a draft: word and sentence counts, average sentence length, reading time, title length against search and social limits, and the editor's pre-publish checklist. Offline."
     ],
     "kr": [
-     "제목 — 한 달 발행 계획을 채널·상태별로 달력에 배치해 빈 주를 미리 확인하고, 그 달을 A4로 인쇄합니다.",
-     "구독자 성장·스폰서십 수익 시뮬레이터 — 구독자 수, 성장률, 이탈률, 오픈율, CPM으로 12개월 성장과 스폰서 수익을 계산합니다. 신규와 이탈을 따로 보여 줍니다.",
-     "SEO 키워드 클러스터·콘텐츠 맵 — 키워드 목록을 클러스터로 묶고 검색량÷난이도로 순위를 내, 필러 페이지와 보조 글을 계획해 A4 콘텐츠 맵으로 인쇄합니다.",
-     "제목 — 원고를 붙여 넣으면 단어·문장 수, 평균 문장 길이, 읽는 시간, 검색·소셜 노출 기준 제목 길이, 발행 전 체크리스트를 확인합니다."
+     "제목 — 한 달 발행 계획을 채널·상태별로 달력에 배치해 빈 주를 미리 확인하고, 그 달을 A4로 인쇄합니다. 오프라인.",
+     "구독자 성장·스폰서십 수익 시뮬레이터 — 구독자 수, 성장률, 이탈률, 오픈율, CPM으로 12개월 성장과 스폰서 수익을 계산합니다. 신규와 이탈을 따로 보여 줍니다. 오프라인.",
+     "SEO 키워드 클러스터·콘텐츠 맵 — 키워드 목록을 클러스터로 묶고 검색량÷난이도로 순위를 내, 필러 페이지와 보조 글을 계획해 A4 콘텐츠 맵으로 인쇄합니다. 오프라인.",
+     "제목 — 원고를 붙여 넣으면 단어·문장 수, 평균 문장 길이, 읽는 시간, 검색·소셜 노출 기준 제목 길이, 발행 전 체크리스트를 확인합니다. 오프라인."
     ]
    },
    "price": {
@@ -2107,13 +2107,13 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Episode & Upload Checklist — Five stages per episode - plan, shoot, edit, upload, publish - with a publish date, days left, what is still open and what is late.",
+     "Episode & Upload Checklist — Five stages per episode - plan, shoot, edit, upload, publish - with a publish date, days left, what is still open and what is late. Offline.",
      "Shoot & Edit Quote Calculator (and the day rate you need) — Turn planning, shoot days, edit hours and revisions into a quote with overhead, rush, discount, tax and deposit - then check it against the day rate your target income needs.",
      "Sponsor, View Revenue & ROI Calculator — What a video earns from RPM, memberships and affiliate income, the break-even view count, a sponsor fee converted to CPM, and the sponsor's own return on the deal.",
      "Storyboard & Shot List Planner (A4 print) — One row per shot with size, angle, movement, seconds, action, line and props - running time, shot count and a printable A4 shot list with a sketch box."
     ],
     "kr": [
-     "회차·업로드 제작 체크리스트 — 회차마다 기획·촬영·편집·업로드·배포 다섯 단계, 공개일과 남은 날짜, 아직 열린 항목과 늦은 항목을 한 보드에서 봅니다.",
+     "회차·업로드 제작 체크리스트 — 회차마다 기획·촬영·편집·업로드·배포 다섯 단계, 공개일과 남은 날짜, 아직 열린 항목과 늦은 항목을 한 보드에서 봅니다. 오프라인.",
      "촬영·편집 견적·단가 계산기 — 기획·촬영 일수·편집 시간·수정 횟수를 간접비·급행·할인·부가세·계약금이 붙은 견적으로 만들고, 목표 소득에 필요한 일당과 비교합니다.",
      "스폰서·조회수 수익·ROI 계산기 — RPM·멤버십·제휴 수익으로 이 영상이 버는 돈과 손익분기 조회수, 스폰서 금액의 환산 CPM, 그리고 스폰서 쪽 수익까지 계산합니다.",
      "스토리보드·샷 리스트 플래너 (A4 인쇄) — 컷마다 샷 사이즈·앵글·무브·초·상황·대사·소품을 기록하고 총 러닝타임과 컷 수, 스케치 칸이 있는 A4 샷 리스트를 인쇄합니다."
@@ -2193,14 +2193,14 @@ window.STORE = {
     "en": [
      "Class Fee & Break-even Calculator — Fee, class size, room, materials and preparation hours into profit, the break-even headcount, the hourly rate the class pays and the fee a target hourly rate needs.",
      "Curriculum & Timetable Builder (A4 print) — Lay a class out in blocks of minutes, get real start times, see the total against the time you have, the balance of talk and practice, and print an A4 timetable.",
-     "Reviews, Repeat Rate & Revenue per Class — One row per class run: fill rate, revenue, profit, weighted review score, repeat rate and revenue per student, with CSV and JSON export.",
-     "Student Attendance & Completion Tracker — Mark present, late, absent or made up for every session, count assignments handed in, and see who completed against your own attendance and assignment rule."
+     "Reviews, Repeat Rate & Revenue per Class — One row per class run: fill rate, revenue, profit, weighted review score, repeat rate and revenue per student, with CSV and JSON export. Offline.",
+     "Student Attendance & Completion Tracker — Mark present, late, absent or made up for every session, count assignments handed in, and see who completed against your own attendance and assignment rule. Offline."
     ],
     "kr": [
      "수강료·정원 손익분기 계산기 — 수강료·정원·대관료·재료비·준비 시간을 이익, 손익분기 인원, 실제 시간당 수익, 목표 수익을 내는 수강료로 계산합니다.",
      "커리큘럼·타임테이블 빌더 (A4 인쇄) — 수업을 분 단위 블록으로 펼치면 실제 시작 시각이 나오고, 총 시간과 말하기·해보기 비율을 확인해 A4 타임테이블로 인쇄합니다.",
-     "수업 후기·재수강 전환율·매출 기록부 — 기수마다 등록률·매출·이익·가중 평점·재수강률·1인당 매출을 한 표에서 보고 CSV·JSON으로 내보냅니다.",
-     "수강생 출석·과제 트래커 — 회차마다 출석·지각·결석·보강을 표시하고 과제 제출 수를 세어, 내가 정한 출석·과제 기준으로 수료자를 판정합니다."
+     "수업 후기·재수강 전환율·매출 기록부 — 기수마다 등록률·매출·이익·가중 평점·재수강률·1인당 매출을 한 표에서 보고 CSV·JSON으로 내보냅니다. 오프라인.",
+     "수강생 출석·과제 트래커 — 회차마다 출석·지각·결석·보강을 표시하고 과제 제출 수를 세어, 내가 정한 출석·과제 기준으로 수료자를 판정합니다. 오프라인."
     ]
    },
    "price": {
@@ -2275,13 +2275,13 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Contract Deadlines & D-day Calculator — Deadlines saved as rules - 30 days before the end, 30 days after the invoice, the 5th of every month - with days left, working days, and what is overdue.",
+     "Contract Deadlines & D-day Calculator — Deadlines saved as rules - 30 days before the end, 30 days after the invoice, the 5th of every month - with days left, working days, and what is overdue. Offline.",
      "Unpaid Invoice: Evidence Timeline & Notice Prep — A timeline of what happened with the evidence for each entry, the balance, the days late, what is missing, and a formal notice prepared. Not legal advice.",
      "Lease & Deposit Safety Check — The checks before signing a lease, plus the arithmetic: what is already secured against the property, what you would recover at auction, and how much of the deposit is at risk. Not legal advice.",
      "Service & Freelance Contract Clause Check — Twenty-two clauses in four groups, weighted and scored, with a note on each - printed as an A4 checklist to take to the meeting. Not legal advice."
     ],
     "kr": [
-     "법정 기한·해지 통지일 D-day 계산기 — 기한을 날짜가 아니라 규칙으로 저장합니다. 종료 30일 전, 청구 후 30일, 매월 5일. 남은 날과 영업일, 이미 지난 기한을 함께 봅니다.",
+     "법정 기한·해지 통지일 D-day 계산기 — 기한을 날짜가 아니라 규칙으로 저장합니다. 종료 30일 전, 청구 후 30일, 매월 5일. 남은 날과 영업일, 이미 지난 기한을 함께 봅니다. 오프라인.",
      "분쟁·미수금 증빙 타임라인·내용증명 준비표 — 무슨 일이 있었는지와 항목별 증빙을 시간순으로 쌓고, 잔액·지연일·빠진 증빙·다음 단계와 내용증명 준비를 정리합니다. 법률 자문이 아닙니다.",
      "임대차·상가 계약·보증금 안전 점검표 — 계약 전 확인 항목과 함께, 건물에 이미 잡힌 채권 대비 내 보증금이 경매 시 실제로 얼마나 돌아오는지 계산합니다. 법률 자문이 아닙니다.",
      "용역·프리랜서 계약서 필수 조항 점검표 — 네 묶음 22개 조항을 무게를 매겨 점검하고, 항목마다 메모와 함께 A4 점검표로 인쇄합니다. 법률 자문이 아닙니다."
@@ -2359,14 +2359,14 @@ window.STORE = {
    },
    "inside": {
     "en": [
-     "Expense Ledger by Category and Receipt — Every expense with its category and the kind of receipt, which decides whether it is deductible. Totals, creditable input tax and CSV export.",
-     "Tax Set-aside & Filing Calendar — Monthly revenue, a set-aside rate, what has accumulated, whether the next bill is covered, and every filing date as a rule with the days left.",
+     "Expense Ledger by Category and Receipt — Every expense with its category and the kind of receipt, which decides whether it is deductible. Totals, creditable input tax and CSV export. Offline.",
+     "Tax Set-aside & Filing Calendar — Monthly revenue, a set-aside rate, what has accumulated, whether the next bill is covered, and every filing date as a rule with the days left. Offline.",
      "Sales Tax / VAT Calculator for a Period — Taxable, zero-rated and exempt sales against purchases by receipt type, with input tax credited and what is payable (or refundable) for the period. Not tax advice.",
      "Withholding & Net Pay Calculator (and the reverse) — A gross fee with the withheld tax, surcharge and net shown - and the reverse: the fee you must bill to receive a given amount. Rates are inputs."
     ],
     "kr": [
-     "월별 사업 경비·적격증빙 분류 장부 — 경비를 분류와 증빙 종류로 기록해 비용 인정 여부와 매입세액을 계산하고 CSV·JSON으로 내보냅니다.",
-     "세금 적립금·신고 일정 D-day 관리표 — 월 매출과 적립률로 매달 떼어 둘 금액과 누적 적립, 다음 부가세 충당 여부, 규칙으로 계산한 신고 일정과 남은 날을 봅니다.",
+     "월별 사업 경비·적격증빙 분류 장부 — 경비를 분류와 증빙 종류로 기록해 비용 인정 여부와 매입세액을 계산하고 CSV·JSON으로 내보냅니다. 오프라인.",
+     "세금 적립금·신고 일정 D-day 관리표 — 월 매출과 적립률로 매달 떼어 둘 금액과 누적 적립, 다음 부가세 충당 여부, 규칙으로 계산한 신고 일정과 남은 날을 봅니다. 오프라인.",
      "부가가치세 예상 납부액·매입세액 공제 계산기 — 과세·영세율·면세 매출과 증빙별 매입을 넣어 매입세액 공제 후 납부액(또는 환급·이월)을 계산합니다. 세무 자문이 아닙니다.",
      "프리랜서 3.3%·기타소득 8.8% 원천징수 실수령·역산 계산기 — 세전 금액에서 소득세·지방소득세를 뗀 실수령액과, 원하는 실수령액을 받기 위해 청구해야 하는 금액을 계산합니다. 세율은 직접 넣는 값입니다."
     ]
@@ -2444,15 +2444,15 @@ window.STORE = {
    "inside": {
     "en": [
      "Startup Capital, Burn Rate & Runway Calculator — Work out monthly burn, how many months your cash buys, the break-even revenue and a 12-month cash projection. Offline, in your browser.",
-     "Daily Target Revenue & Ticket Size Simulator — Work backwards from the profit you need to units per day, revenue per day and visitors per day, and see what each price does.",
-     "Launch & Compliance Checklist — The registrations, licences, policies and setup that stop a launch, grouped by stage, with progress saved.",
-     "Simple Monthly P&L Ledger (CSV/JSON export) — A twelve-month profit and loss ledger: revenue, cost of goods, gross profit, operating costs and net profit, with a chart and CSV export."
+     "Daily Target Revenue & Ticket Size Simulator — Work backwards from the profit you need to units per day, revenue per day and visitors per day, and see what each price does. Offline.",
+     "Launch & Compliance Checklist — The registrations, licences, policies and setup that stop a launch, grouped by stage, with progress saved. Offline.",
+     "Simple Monthly P&L Ledger (CSV/JSON export) — A twelve-month profit and loss ledger: revenue, cost of goods, gross profit, operating costs and net profit, with a chart and CSV export. Offline."
     ],
     "kr": [
-     "창업 초기자금·월 소진액·런웨이 계산기 — 월 소진액(burn), 현금으로 버티는 개월 수(런웨이), 손익분기 매출, 12개월 현금 전망을 계산합니다.",
-     "하루 매출 목표·객단가 시뮬레이터 — 필요한 이익에서 거꾸로 하루 판매 수량·하루 매출·하루 방문자 수를 계산하고 가격별 차이를 비교합니다.",
-     "창업·인허가 체크리스트 — 사업자등록부터 통신판매업 신고, 결제 연동, 전자상거래법 표시까지 단계별로 확인하고 진행률을 저장합니다.",
-     "월별 간이 손익 장부 (CSV·JSON 내보내기) — 12개월 매출·매출원가·매출총이익·판관비·순이익 장부와 차트, CSV 내보내기."
+     "창업 초기자금·월 소진액·런웨이 계산기 — 월 소진액(burn), 현금으로 버티는 개월 수(런웨이), 손익분기 매출, 12개월 현금 전망을 계산합니다. 오프라인.",
+     "하루 매출 목표·객단가 시뮬레이터 — 필요한 이익에서 거꾸로 하루 판매 수량·하루 매출·하루 방문자 수를 계산하고 가격별 차이를 비교합니다. 오프라인.",
+     "창업·인허가 체크리스트 — 사업자등록부터 통신판매업 신고, 결제 연동, 전자상거래법 표시까지 단계별로 확인하고 진행률을 저장합니다. 오프라인.",
+     "월별 간이 손익 장부 (CSV·JSON 내보내기) — 12개월 매출·매출원가·매출총이익·판관비·순이익 장부와 차트, CSV 내보내기. 오프라인."
     ]
    },
    "price": {
