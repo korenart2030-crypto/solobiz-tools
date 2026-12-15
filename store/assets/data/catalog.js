@@ -4905,7 +4905,7 @@ window.STORE = {
    "spec": {
     "kr": "PDF 44쪽 + EPUB",
     "en": "PDF 44 pages + EPUB",
-    "jp": "PDF 44ページ ＋ EPUB",
+    "jp": "PDF 45ページ ＋ EPUB",
     "cn": "PDF 44 页 ＋ EPUB"
    },
    "rawKw": {
@@ -5771,9 +5771,9 @@ window.STORE = {
    },
    "spec": {
     "kr": "PDF 57쪽 + EPUB",
-    "en": "PDF 57 pages + EPUB",
-    "jp": "PDF 57ページ ＋ EPUB",
-    "cn": "PDF 57 页 ＋ EPUB"
+    "en": "PDF 58 pages + EPUB",
+    "jp": "PDF 60ページ ＋ EPUB",
+    "cn": "PDF 56 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -6204,8 +6204,8 @@ window.STORE = {
    "spec": {
     "kr": "PDF 58쪽 + EPUB",
     "en": "PDF 58 pages + EPUB",
-    "jp": "PDF 58ページ ＋ EPUB",
-    "cn": "PDF 58 页 ＋ EPUB"
+    "jp": "PDF 60ページ ＋ EPUB",
+    "cn": "PDF 54 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -6422,7 +6422,7 @@ window.STORE = {
    },
    "spec": {
     "kr": "PDF 65쪽 + EPUB",
-    "en": "PDF 65 pages + EPUB",
+    "en": "PDF 66 pages + EPUB",
     "jp": "PDF 65ページ ＋ EPUB",
     "cn": "PDF 65 页 ＋ EPUB"
    },
@@ -6637,8 +6637,8 @@ window.STORE = {
    },
    "spec": {
     "kr": "PDF 45쪽 + EPUB",
-    "en": "PDF 45 pages + EPUB",
-    "jp": "PDF 45ページ ＋ EPUB",
+    "en": "PDF 46 pages + EPUB",
+    "jp": "PDF 46ページ ＋ EPUB",
     "cn": "PDF 45 页 ＋ EPUB"
    },
    "rawKw": {
@@ -6781,20 +6781,20 @@ window.STORE = {
    "title": {
     "kr": "주식 차트·단타 실전 32",
     "en": "Charts Without Jargon — 32 Visual Patterns",
-    "jp": "チャートは図で読む — ローソク足・出来高・仕掛け人の32パターン（英語＋韓国語版）",
-    "cn": "看图读盘：K 线·成交量·主力 32 种形态"
+    "jp": "超初心者でも一目で読める 株チャート・出来高・大口の足跡 実践入門",
+    "cn": "零基础也能一眼看懂：股票K线・成交量・主力痕迹实战入门"
    },
    "sub": {
     "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중",
     "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading",
-    "jp": "図が先、説明が後。32枚のオリジナル図で読む入門書。英語＋韓国語版。",
-    "cn": "先看图，再读说明的 32 张原创图解入门书。英语＋韩语版。"
+    "jp": "口座を守るテクニカル分析 32",
+    "cn": "守住账户的技术分析 32"
    },
    "hook": {
     "kr": "예측을 위해서가 아니라, 지금 무슨 일이 일어났는지 알기 위해서다.",
     "en": "Not to predict. To find out what actually happened.",
-    "jp": "",
-    "cn": ""
+    "jp": "予測のためではなく、いま何が起きたのかを知るために。",
+    "cn": "不是为了预测，而是为了知道此刻发生了什么。"
    },
    "inside": {
     "kr": [
@@ -6812,18 +6812,18 @@ window.STORE = {
      "Part Five — The first hour (8 chapters): trading inside one day"
     ],
     "jp": [
-     "Part One — Candles (6 chapters): four numbers in one bar, wick psychology",
-     "Part Two — Trend (6 chapters): direction and where to act",
-     "Part Three — Volume (6 chapters): footprints left by size",
-     "Part Four — Position and risk (6 chapters): protecting the account",
-     "Part Five — The first hour (8 chapters): trading inside one day"
+     "ローソク — 一日の記録を読む — チャートの最小単位であるローソク一本から何が読めるかを身につける。六章を過ぎればどのチャートを開いても「今日何が起きたか」を言えるようになる。",
+     "トレンド — 方向と位置を決める道具 — 移動平均線とトレンドライン、支持と抵抗は「どこを見ているか」を決める座標だ。同じローソクも座標の上で読んでこそ意味が生まれる。",
+     "出来高 — 大きな資金が残す足跡 — 市場で「大口」とは神秘的な集団ではなく、大きな注文を出す資金の流れを指す慣用的な表現だ。その流れは出来高と価格という確定データに痕跡を残す。六章はその痕跡を読む法を扱う。",
+     "分散とリスク — 口座を守る技術 — 当てる技術より長く残る技術がリスク管理だ。玉を分け、損切りを数字で決め、一度の失敗で口座が終わらないようにする手順を扱う。",
+     "デイトレ実践 — 一日のうちに終える取引 — デイトレは予測ではなく手順だ。寄り前の準備、始値と最初の30分、分足の読み方、二つのエントリーパターン、そして機械的な損切りまで — 一日の順序をそのまま身につける。教育目的の内容であり、特定の銘柄や利益を約束しない。"
     ],
     "cn": [
-     "Part One — Candles (6 chapters): four numbers in one bar, wick psychology",
-     "Part Two — Trend (6 chapters): direction and where to act",
-     "Part Three — Volume (6 chapters): footprints left by size",
-     "Part Four — Position and risk (6 chapters): protecting the account",
-     "Part Five — The first hour (8 chapters): trading inside one day"
+     "K线 — 读懂一天的记录 — 从图表最小的单位——一根K线——开始，学会能读出什么。过完六章，打开任何一张图都能说出“今天发生了什么”。",
+     "趋势 — 定方向和位置的工具 — 均线、趋势线、支撑与阻力，是决定“看哪里”的坐标。同一根K线，放在坐标上读才有意义。",
+     "成交量 — 大资金留下的脚印 — 市场里说的“主力”，不是神秘的团体，而是下大单的资金流向的习惯说法。这股流向会在成交量与价格这些确定的数字上留下痕迹。六章讲怎样读这些痕迹。",
+     "分散与风险 — 守住账户的技术 — 比猜得准更长久的技术是风险管理。分批建仓、用数字定止损、让一次失误不至于终结账户，这一部讲这套流程。",
+     "短线实战 — 一天之内做完的交易 — 短线不是预测，是流程。盘前准备、开盘价与头三十分钟、分时图的读法、两种进场形态，到机械止损——把一天的顺序照原样学下来。本书为教育内容，不承诺任何个股或收益。"
     ]
    },
    "price": {
@@ -6878,16 +6878,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "ビジネス書",
-     "交渉術",
-     "電子書籍",
-     "副業"
+     "株 初心者",
+     "チャート 見方",
+     "ローソク足",
+     "出来高"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "股票 入门",
+     "K线 怎么看",
+     "成交量",
+     "技术分析"
     ]
    },
    "why": {
@@ -6928,32 +6928,29 @@ window.STORE = {
      "day trading"
     ],
     "jp": [
-     "ビジネス書",
-     "交渉術",
-     "電子書籍",
-     "副業",
-     "チャートは図で読む"
+     "株 初心者",
+     "チャート 見方",
+     "ローソク足",
+     "出来高"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "看图读盘：K 线",
-     "成交量"
+     "股票 入门",
+     "K线 怎么看",
+     "成交量",
+     "技术分析"
     ]
    },
    "seoTitle": {
     "kr": "주식 차트·단타 실전 32 | 주식 차트 보는 법 · 캔들 차트",
     "en": "Charts Without Jargon — 32 Visual Patterns | stock chart patterns · candlestick",
-    "jp": "チャートは図で読む — ローソク足・出来高・仕掛け人の32パターン（英語＋韓国語版） | ビジネス書 · 交渉術",
-    "cn": "看图读盘：K 线·成交量·主力 32 种形态 | 商业书 · 谈判技巧"
+    "jp": "超初心者でも一目で読める 株チャート・出来高・大口の足跡 実践入門 | 株 初心者 · チャート 見方",
+    "cn": "零基础也能一眼看懂：股票K线・成交量・主力痕迹实战入门 | 股票 入门 · K线 怎么看"
    },
    "seoDesc": {
     "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중 — 주식 차트 보는 법 · 캔들 차트 · 거래량 분석. SoloBiz Tools.",
     "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading — stock chart patterns · candlestick · volume. SoloBiz Tools.",
-    "jp": "図が先、説明が後。32枚のオリジナル図で読む入門書。英語＋韓国語版。 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "先看图，再读说明的 32 张原创图解入门书。英语＋韩语版。 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "jp": "口座を守るテクニカル分析 32 — 株 初心者 · チャート 見方 · ローソク足. SoloBiz Tools.",
+    "cn": "守住账户的技术分析 32 — 股票 入门 · K线 怎么看 · 成交量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/stock-chart-starter-kr-card.webp",
@@ -6976,11 +6973,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/stock-chart-starter-jp-0.webp",
-     "assets/previews/stock-chart-starter-jp-1.webp"
+     "assets/previews/stock-chart-starter-jp-1.webp",
+     "assets/previews/stock-chart-starter-jp-2.webp"
     ],
     "cn": [
      "assets/previews/stock-chart-starter-cn-0.webp",
-     "assets/previews/stock-chart-starter-cn-1.webp"
+     "assets/previews/stock-chart-starter-cn-1.webp",
+     "assets/previews/stock-chart-starter-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6996,25 +6995,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "혈당 스파이크 잡는 식탁·운동·수치 루틴",
     "en": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers",
-    "jp": "血糖値を変える23の食卓・運動・数値ルーティン（英語＋韓国語版）",
-    "cn": "稳住血糖：餐桌·运动·数字的 23 个设计"
+    "jp": "血糖スパイクを抑える食卓・運動・数値ルーティン",
+    "cn": "稳住血糖峰值的餐桌、运动与数值流程"
    },
    "sub": {
     "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계",
     "en": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "餐序、走路与十二周的数值设计。英语＋韩语版。"
+    "jp": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計",
+    "cn": "从糖尿病前期到治疗中的人，12周改变数字的23个设计"
    },
    "hook": {
     "kr": "혈당 관리는 참는 일이 아니라 설계하는 일이다. 이 책은 그 설계를 23개의 장에 나눠 담았다.",
     "en": "Glucose management is not endurance. It is design. This book splits that design into twenty-three chapters.",
-    "jp": "Glucose management is not endurance. It is design. This book splits that design into twenty-three chapters.",
-    "cn": "Glucose management is not endurance. It is design. This book splits that design into twenty-three chapters."
+    "jp": "血糖管理は我慢する仕事ではなく設計する仕事だ。この本はその設計を23の章に分けて収めた。",
+    "cn": "血糖管理不是忍耐的工作，而是设计的工作。这本书把这个设计分成23章。"
    },
    "inside": {
     "kr": [
@@ -7032,18 +7033,18 @@ window.STORE = {
      "Unsteady days, and three months later — Travel, holidays, the family table, and the table you reopen every three months. Management is a loop, not a finish line. These three chapters build the loop."
     ],
     "jp": [
-     "Same rice, different curve — Not the food but the order, the amount and the speed. These five chapters are table design you can apply at today's lunch, with no new groceries bought.",
-     "Reading the numbers — HbA1c, fasting and post-meal glucose, continuous monitoring, and the markers a report hides. You cannot stop fearing numbers until you know what each one is answering.",
-     "Movement eats glucose — Ten minutes after eating, the muscle reservoir, the hours you sit, the paradox of hard training, and how to attach movement to a day that has no room. The cheapest part of the book.",
-     "Sleep, stress and the clinic — Sleep and cortisol, medication and supplements, three questions for the consulting room, and the twelve-week routine. This part is the floor that holds the other three.",
-     "Unsteady days, and three months later — Travel, holidays, the family table, and the table you reopen every three months. Management is a loop, not a finish line. These three chapters build the loop."
+     "同じご飯、違う血糖 — 食べ物ではなく、順番と量と速さ。この部の五章は今日の昼にすぐ当てはめられる食卓の設計だ。新しい食材を買わなくても山は低くなる。",
+     "数値を読む法 — HbA1c、空腹時血糖、食後血糖、CGM、そして健診票で見落としやすい指標。数値を恐れないためには、どの数字が何を語るのかを知る必要がある。",
+     "動きが血糖を食べる — 食後10分の散歩、筋肉という貯水池、座っている時間、高強度運動の逆説、そして運動を一日に差し込む方法。この部の五章が最も安い。",
+     "睡眠・ストレス・病院 — 睡眠とコルチゾール、薬とサプリ、診察室で聞くべき三つ、そして12週ルーティン。この部は残り三部を長く保たせる床になる。",
+     "揺れる日、そして三か月後 — 旅行・出張・祝日、家族の食卓、三か月ごとに見直す表。血糖管理は一度の成功ではなく循環だ。この部の三章がその循環をつくる。"
     ],
     "cn": [
-     "Same rice, different curve — Not the food but the order, the amount and the speed. These five chapters are table design you can apply at today's lunch, with no new groceries bought.",
-     "Reading the numbers — HbA1c, fasting and post-meal glucose, continuous monitoring, and the markers a report hides. You cannot stop fearing numbers until you know what each one is answering.",
-     "Movement eats glucose — Ten minutes after eating, the muscle reservoir, the hours you sit, the paradox of hard training, and how to attach movement to a day that has no room. The cheapest part of the book.",
-     "Sleep, stress and the clinic — Sleep and cortisol, medication and supplements, three questions for the consulting room, and the twelve-week routine. This part is the floor that holds the other three.",
-     "Unsteady days, and three months later — Travel, holidays, the family table, and the table you reopen every three months. Management is a loop, not a finish line. These three chapters build the loop."
+     "同样的饭，不同的血糖 — 不是食物，而是顺序、分量和速度。这一部的五章，是今天中午就能套用的餐桌设计。不必买新食材，峰值也会降下来。",
+     "读懂数字的方法 — 糖化血红蛋白、空腹血糖、餐后血糖、动态血糖监测，以及体检单上容易漏掉的指标。要做到不怕数字，就得知道哪个数字在说什么。",
+     "活动在吃掉血糖 — 餐后走10分钟、肌肉这个蓄水池、坐着的时间、高强度运动的悖论，以及把运动插进一天的方法。这一部的五章最便宜。",
+     "睡眠、压力、医院 — 睡眠与皮质醇、药与保健品、在诊室该问的三件事，还有12周流程。这一部是让前三部长期撑住的地板。",
+     "会摇晃的日子，以及三个月后 — 旅行、出差、节日，家人的餐桌，每三个月重看一次的表格。血糖管理不是一次成功，而是循环。这一部的三章造出那个循环。"
     ]
    },
    "price": {
@@ -7071,13 +7072,18 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 48,
+    "pages": {
+     "kr": 48,
+     "en": 49,
+     "jp": 49,
+     "cn": 48
+    },
     "chapters": 23
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
-    "en": "PDF 48 pages + EPUB",
-    "jp": "PDF 48ページ ＋ EPUB",
+    "en": "PDF 49 pages + EPUB",
+    "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 48 页 ＋ EPUB"
    },
    "rawKw": {
@@ -7098,16 +7104,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
      "血糖値",
-     "血圧",
-     "レシピ"
+     "糖尿病前段階",
+     "食後血糖",
+     "HbA1c"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "血糖",
+     "糖尿病前期",
+     "餐后血糖",
+     "糖化血红蛋白"
     ]
    },
    "why": {
@@ -7148,41 +7154,41 @@ window.STORE = {
      "lower A1c"
     ],
     "jp": [
-     "健康本",
      "血糖値",
-     "血圧",
-     "レシピ"
+     "糖尿病前段階",
+     "食後血糖",
+     "HbA1c"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱",
-     "稳住血糖：餐桌",
-     "运动"
+     "血糖",
+     "糖尿病前期",
+     "餐后血糖",
+     "糖化血红蛋白",
+     "稳住血糖峰值的餐桌",
+     "运动与数值流程"
     ]
    },
    "seoTitle": {
     "kr": "혈당 스파이크 잡는 식탁·운동·수치 루틴 | 혈당 관리 · 당뇨 전단계",
     "en": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers | blood sugar · prediabetes",
-    "jp": "血糖値を変える23の食卓・運動・数値ルーティン（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "稳住血糖：餐桌·运动·数字的 23 个设计 | 健康书 · 控糖"
+    "jp": "血糖スパイクを抑える食卓・運動・数値ルーティン | 血糖値 · 糖尿病前段階",
+    "cn": "稳住血糖峰值的餐桌、运动与数值流程 | 血糖 · 糖尿病前期"
    },
    "seoDesc": {
     "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계 — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
     "en": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management — blood sugar · prediabetes · glucose spike. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "餐序、走路与十二周的数值设计。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計 — 血糖値 · 糖尿病前段階 · 食後血糖. SoloBiz Tools.",
+    "cn": "从糖尿病前期到治疗中的人，12周改变数字的23个设计 — 血糖 · 糖尿病前期 · 餐后血糖. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-diabetes-kr-card.webp",
     "big_kr": "assets/covers/health-diabetes-kr.webp",
     "en": "assets/covers/health-diabetes-en-card.webp",
     "big_en": "assets/covers/health-diabetes-en.webp",
-    "xjp": "assets/covers/health-diabetes-jp-card.webp",
-    "big_xjp": "assets/covers/health-diabetes-jp.webp",
-    "xcn": "assets/covers/health-diabetes-cn-card.webp",
-    "big_xcn": "assets/covers/health-diabetes-cn.webp"
+    "jp": "assets/covers/health-diabetes-jp-card.webp",
+    "big_jp": "assets/covers/health-diabetes-jp.webp",
+    "cn": "assets/covers/health-diabetes-cn-card.webp",
+    "big_cn": "assets/covers/health-diabetes-cn.webp"
    },
    "previews": {
     "kr": [
@@ -7195,11 +7201,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/health-diabetes-jp-0.webp",
-     "assets/previews/health-diabetes-jp-1.webp"
+     "assets/previews/health-diabetes-jp-1.webp",
+     "assets/previews/health-diabetes-jp-2.webp"
     ],
     "cn": [
      "assets/previews/health-diabetes-cn-0.webp",
-     "assets/previews/health-diabetes-cn-1.webp"
+     "assets/previews/health-diabetes-cn-1.webp",
+     "assets/previews/health-diabetes-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -7215,25 +7223,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "약 줄이고 혈압 잡는 24시간 나트륨·수면·호흡 설계",
     "en": "Calm Pressure: 24-Hour Sodium, Sleep & Breath Playbook",
-    "jp": "血圧を下げる24時間のナトリウム・睡眠・呼吸設計（英語＋韓国語版）",
-    "cn": "24 小时降压设计：钠·睡眠·呼吸 23 法"
+    "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計",
+    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计"
    },
    "sub": {
     "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지",
     "en": "Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "一天的盐、睡和呼吸怎么排。英语＋韩语版。"
+    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法",
+    "cn": "改变一天的钠、睡眠、呼吸与测量，把血压的基准线降下来的23个方法"
    },
    "hook": {
     "kr": "한 번의 측정이 아니라 24시간의 반복이 혈압을 만든다. 이 책은 그 24시간을 23개의 장으로 나눴다.",
     "en": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book divides that day into twenty-three chapters.",
-    "jp": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book divides that day into twenty-three chapters.",
-    "cn": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book divides that day into twenty-three chapters."
+    "jp": "一度の測定ではなく、24時間の繰り返しが血圧をつくる。この本はその24時間を23の章に分けた。",
+    "cn": "不是一次测量，而是24小时的重复在造出血压。这本书把那24小时分成23章。"
    },
    "inside": {
     "kr": [
@@ -7251,18 +7261,18 @@ window.STORE = {
      "The 24 hours that wobble — Company dinners, seasons, travel, and the table you reopen every three months. Management is a loop, not a finish line."
     ],
     "jp": [
-     "What salt really is — Broth, noodles, kimchi, labels. Sodium spreads wider than saltiness. These five chapters find the points you can cut at today's table.",
-     "Measuring the 24 hours — Morning surge, how to measure at home, white-coat and masked hypertension, night pressure and apnea, devices and records. To trust a number you need its conditions.",
-     "Sleep, breath, movement — Seven hours of sleep, slow breathing, cortisol, caffeine and alcohol, aerobic and resistance training. Five devices that add to medication.",
-     "Medication and management — Why medication is never reduced alone, dose timing, side effects, complication screening, and the twelve-week routine. This part is the safety rail.",
-     "The 24 hours that wobble — Company dinners, seasons, travel, and the table you reopen every three months. Management is a loop, not a finish line."
+     "塩の正体 — スープ、ラーメン、キムチ、栄養表示。ナトリウムは塩味より広く広がっている。この部の五章は、今日の食卓ですぐ減らせる地点を探す。",
+     "24時間の測定 — 朝の血圧、家での測り方、白衣・仮面高血圧、夜間血圧と無呼吸、機器と記録。数字を信じるには条件を知る必要がある。",
+     "睡眠・呼吸・動き — 七時間の睡眠、ゆっくり呼吸、コルチゾール、カフェインと酒、有酸素と筋トレ。薬の効果を足す五つの生活装置。",
+     "薬と管理 — 薬を勝手に減らさない理由、服用の時間、副作用と相談、合併症の検査、12週ルーティン。この部がこの本の安全装置だ。",
+     "揺れる24時間 — 会食、季節、旅行、そして三か月ごとに見直す表。血圧管理は一度の成功ではなく循環だ。"
     ],
     "cn": [
-     "What salt really is — Broth, noodles, kimchi, labels. Sodium spreads wider than saltiness. These five chapters find the points you can cut at today's table.",
-     "Measuring the 24 hours — Morning surge, how to measure at home, white-coat and masked hypertension, night pressure and apnea, devices and records. To trust a number you need its conditions.",
-     "Sleep, breath, movement — Seven hours of sleep, slow breathing, cortisol, caffeine and alcohol, aerobic and resistance training. Five devices that add to medication.",
-     "Medication and management — Why medication is never reduced alone, dose timing, side effects, complication screening, and the twelve-week routine. This part is the safety rail.",
-     "The 24 hours that wobble — Company dinners, seasons, travel, and the table you reopen every three months. Management is a loop, not a finish line."
+     "盐的真相 — 汤、拉面、泡菜、营养标示。钠比咸味扩散得更广。这一部的五章，找的是今天餐桌上就能减掉的地方。",
+     "24小时的测量 — 早上血压、在家怎么测、白大衣与隐匿性高血压、夜间血压与呼吸暂停、机器与记录。要相信数字，先得知道条件。",
+     "睡眠、呼吸、活动 — 七小时睡眠、慢呼吸、皮质醇、咖啡因与酒、有氧与力量。给药物效果加分的五个生活装置。",
+     "用药与管理 — 为什么不能自己减药、服药时间、副作用与沟通、并发症检查、12周流程。这一部是这本书的安全装置。",
+     "会摇晃的24小时 — 应酬、季节、旅行，还有每三个月重看一次的表格。血压管理不是一次成功，而是循环。"
     ]
    },
    "price": {
@@ -7290,14 +7300,19 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 48,
+    "pages": {
+     "kr": 48,
+     "en": 48,
+     "jp": 49,
+     "cn": 46
+    },
     "chapters": 23
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
     "en": "PDF 48 pages + EPUB",
-    "jp": "PDF 48ページ ＋ EPUB",
-    "cn": "PDF 48 页 ＋ EPUB"
+    "jp": "PDF 49ページ ＋ EPUB",
+    "cn": "PDF 46 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -7317,16 +7332,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
      "血圧",
-     "レシピ"
+     "高血圧",
+     "減塩",
+     "家庭血圧"
     ],
     "cn": [
-     "健康书",
-     "控糖",
      "血压",
-     "食谱"
+     "高血压",
+     "减盐",
+     "家庭血压"
     ]
    },
    "why": {
@@ -7367,41 +7382,41 @@ window.STORE = {
      "home BP"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
      "血圧",
-     "レシピ"
+     "高血圧",
+     "減塩",
+     "家庭血圧"
     ],
     "cn": [
-     "健康书",
-     "控糖",
      "血压",
-     "食谱",
-     "24 小时降压设计：钠",
-     "睡眠"
+     "高血压",
+     "减盐",
+     "家庭血压",
+     "睡眠",
+     "呼吸的设计"
     ]
    },
    "seoTitle": {
     "kr": "약 줄이고 혈압 잡는 24시간 나트륨·수면·호흡 설계 | 혈압 낮추는 방법 · 고혈압 관리",
     "en": "Calm Pressure: 24-Hour Sodium, Sleep & Breath Playbook | lower blood pressure · hypertension",
-    "jp": "血圧を下げる24時間のナトリウム・睡眠・呼吸設計（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "24 小时降压设计：钠·睡眠·呼吸 23 法 | 健康书 · 控糖"
+    "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計 | 血圧 · 高血圧",
+    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计 | 血压 · 高血压"
    },
    "seoDesc": {
     "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
     "en": "Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement — lower blood pressure · hypertension · sodium. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "一天的盐、睡和呼吸怎么排。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法 — 血圧 · 高血圧 · 減塩. SoloBiz Tools.",
+    "cn": "改变一天的钠、睡眠、呼吸与测量，把血压的基准线降下来的23个方法 — 血压 · 高血压 · 减盐. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hypertension-kr-card.webp",
     "big_kr": "assets/covers/health-hypertension-kr.webp",
     "en": "assets/covers/health-hypertension-en-card.webp",
     "big_en": "assets/covers/health-hypertension-en.webp",
-    "xjp": "assets/covers/health-hypertension-jp-card.webp",
-    "big_xjp": "assets/covers/health-hypertension-jp.webp",
-    "xcn": "assets/covers/health-hypertension-cn-card.webp",
-    "big_xcn": "assets/covers/health-hypertension-cn.webp"
+    "jp": "assets/covers/health-hypertension-jp-card.webp",
+    "big_jp": "assets/covers/health-hypertension-jp.webp",
+    "cn": "assets/covers/health-hypertension-cn-card.webp",
+    "big_cn": "assets/covers/health-hypertension-cn.webp"
    },
    "previews": {
     "kr": [
@@ -7414,11 +7429,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/health-hypertension-jp-0.webp",
-     "assets/previews/health-hypertension-jp-1.webp"
+     "assets/previews/health-hypertension-jp-1.webp",
+     "assets/previews/health-hypertension-jp-2.webp"
     ],
     "cn": [
      "assets/previews/health-hypertension-cn-0.webp",
-     "assets/previews/health-hypertension-cn-1.webp"
+     "assets/previews/health-hypertension-cn-1.webp",
+     "assets/previews/health-hypertension-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -7434,25 +7451,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법",
     "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store",
-    "jp": "LDL・中性脂肪を変える買い物と油の23設計（英語＋韓国語版）",
-    "cn": "改变 LDL 与甘油三酯的 23 个设计"
+    "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ",
+    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养"
    },
    "sub": {
     "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지",
     "en": "Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "买什么油、怎么吃、何时复检。英语＋韩语版。"
+    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法",
+    "cn": "用购物车与烹调油、检查数值与12周流程改变血脂的23个方法"
    },
    "hook": {
     "kr": "지질은 약속이 아니라 장보기와 조리에서 바뀐다. 이 책은 그 경로를 23개의 장으로 따라간다.",
     "en": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in twenty-three chapters.",
-    "jp": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in twenty-three chapters.",
-    "cn": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in twenty-three chapters."
+    "jp": "脂質は約束ではなく、買い物と調理で変わる。この本はその道を23の章でたどる。",
+    "cn": "血脂不是靠承诺，而是靠买菜和做饭改变的。这本书用23章走完那条路。"
    },
    "inside": {
     "kr": [
@@ -7470,18 +7489,18 @@ window.STORE = {
      "The day the numbers stay changed — Holidays and repeated dinners, family history and test intervals, the table you reopen every three months. Maintenance comes from a table."
     ],
     "jp": [
-     "The cart changes LDL — Find saturated fat, avoid trans fat, swap the protein. What goes into the cart decides the week's table.",
-     "Kinds of fat — Cooking oil, nuts, oily fish, plant sterols, eggs. Why the same word 'fat' moves LDL in opposite directions.",
-     "Understanding the numbers — Risk sets the LDL target. Triglycerides come from alcohol and carbohydrate; there is no drug for HDL. Including testing conditions and the facts about statins.",
-     "The life that protects arteries — Soluble fibre, exercise, smoking and alcohol, 5% weight loss, the twelve-week routine. This part is everything you can do without a drug.",
-     "The day the numbers stay changed — Holidays and repeated dinners, family history and test intervals, the table you reopen every three months. Maintenance comes from a table."
+     "買い物がLDLを変える — 飽和脂肪を見つけ、トランス脂肪を避け、たんぱく質を置き換える。買い物かごに何が入るかが一週間の食卓を決める。",
+     "油の種類 — 調理油、ナッツ、青魚、植物ステロール、卵。同じ「油」が逆に働く理由を区別する。",
+     "数字を理解する — LDLの目標は危険度が決める。中性脂肪は酒と炭水化物、HDLには薬がない。検査の条件とスタチンの事実まで。",
+     "血管を守る生活 — 水溶性食物繊維、運動、禁煙と飲酒、体重5%、12週ルーティン。この部が薬なしでできることのすべてだ。",
+     "数字が保たれる24時間 — 祝日と外食の繰り返し、家族歴と検査周期、三か月ごとに見直す表。維持は記憶ではなく表から生まれる。"
     ],
     "cn": [
-     "The cart changes LDL — Find saturated fat, avoid trans fat, swap the protein. What goes into the cart decides the week's table.",
-     "Kinds of fat — Cooking oil, nuts, oily fish, plant sterols, eggs. Why the same word 'fat' moves LDL in opposite directions.",
-     "Understanding the numbers — Risk sets the LDL target. Triglycerides come from alcohol and carbohydrate; there is no drug for HDL. Including testing conditions and the facts about statins.",
-     "The life that protects arteries — Soluble fibre, exercise, smoking and alcohol, 5% weight loss, the twelve-week routine. This part is everything you can do without a drug.",
-     "The day the numbers stay changed — Holidays and repeated dinners, family history and test intervals, the table you reopen every three months. Maintenance comes from a table."
+     "买菜就能改变LDL — 找出饱和脂肪，避开反式脂肪，替换蛋白质。购物车里装什么，决定一周的餐桌。",
+     "油的种类 — 烹调油、坚果、青鱼、植物固醇、鸡蛋。同是“油”，作用相反的缘由要分清。",
+     "理解数字 — LDL目标由风险决定。甘油三酯看酒和碳水，HDL没有药。还有检查条件与他汀的事实。",
+     "保护血管的生活 — 水溶性纤维、运动、戒烟与饮酒、体重5%、12周流程。这一部是不用药能做到的全部。",
+     "数字能维持住的24小时 — 节日和外食的重复、家族史与检查周期、每三个月重看一次的表格。维持来自表格，不来自记忆。"
     ]
    },
    "price": {
@@ -7509,13 +7528,18 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 46,
+    "pages": {
+     "kr": 46,
+     "en": 47,
+     "jp": 49,
+     "cn": 46
+    },
     "chapters": 23
    },
    "spec": {
     "kr": "PDF 46쪽 + EPUB",
-    "en": "PDF 46 pages + EPUB",
-    "jp": "PDF 46ページ ＋ EPUB",
+    "en": "PDF 47 pages + EPUB",
+    "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 46 页 ＋ EPUB"
    },
    "rawKw": {
@@ -7536,16 +7560,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "LDL",
+     "中性脂肪",
+     "コレステロール",
+     "脂質異常症"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "低密度脂蛋白",
+     "甘油三酯",
+     "胆固醇",
+     "血脂"
     ]
    },
    "why": {
@@ -7586,39 +7610,40 @@ window.STORE = {
      "heart health"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "LDL",
+     "中性脂肪",
+     "コレステロール",
+     "脂質異常症"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "低密度脂蛋白",
+     "甘油三酯",
+     "胆固醇",
+     "血脂",
+     "用油与血管保养"
     ]
    },
    "seoTitle": {
     "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법 | LDL 낮추기 · 중성지방",
     "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store | lower LDL · triglycerides",
-    "jp": "LDL・中性脂肪を変える買い物と油の23設計（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "改变 LDL 与甘油三酯的 23 个设计 | 健康书 · 控糖"
+    "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ | LDL · 中性脂肪",
+    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养 | 低密度脂蛋白 · 甘油三酯"
    },
    "seoDesc": {
     "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지 — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
     "en": "Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine — lower LDL · triglycerides · cholesterol diet. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "买什么油、怎么吃、何时复检。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法 — LDL · 中性脂肪 · コレステロール. SoloBiz Tools.",
+    "cn": "用购物车与烹调油、检查数值与12周流程改变血脂的23个方法 — 低密度脂蛋白 · 甘油三酯 · 胆固醇. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hyperlipidemia-kr-card.webp",
     "big_kr": "assets/covers/health-hyperlipidemia-kr.webp",
     "en": "assets/covers/health-hyperlipidemia-en-card.webp",
     "big_en": "assets/covers/health-hyperlipidemia-en.webp",
-    "xjp": "assets/covers/health-hyperlipidemia-jp-card.webp",
-    "big_xjp": "assets/covers/health-hyperlipidemia-jp.webp",
-    "xcn": "assets/covers/health-hyperlipidemia-cn-card.webp",
-    "big_xcn": "assets/covers/health-hyperlipidemia-cn.webp"
+    "jp": "assets/covers/health-hyperlipidemia-jp-card.webp",
+    "big_jp": "assets/covers/health-hyperlipidemia-jp.webp",
+    "cn": "assets/covers/health-hyperlipidemia-cn-card.webp",
+    "big_cn": "assets/covers/health-hyperlipidemia-cn.webp"
    },
    "previews": {
     "kr": [
@@ -7631,11 +7656,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/health-hyperlipidemia-jp-0.webp",
-     "assets/previews/health-hyperlipidemia-jp-1.webp"
+     "assets/previews/health-hyperlipidemia-jp-1.webp",
+     "assets/previews/health-hyperlipidemia-jp-2.webp"
     ],
     "cn": [
      "assets/previews/health-hyperlipidemia-cn-0.webp",
-     "assets/previews/health-hyperlipidemia-cn-1.webp"
+     "assets/previews/health-hyperlipidemia-cn-1.webp",
+     "assets/previews/health-hyperlipidemia-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -7651,25 +7678,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "10년 천천히 늙는 근육·혈당·수면·염증 4대 설계",
     "en": "Slow Aging: Muscle, Glucose, Sleep & Inflammation Protocol",
-    "jp": "10年ゆっくり老いる筋力・血糖・睡眠・炎症の4設計（英語＋韓国語版）",
-    "cn": "10 年慢慢变老的四大设计"
+    "jp": "十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症の4大設計",
+    "cn": "十年慢慢变老 肌肉、血糖、睡眠、炎症四大设计"
    },
    "sub": {
     "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
     "en": "Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "肌力·血糖·睡眠·炎症，四条线一起管。英语＋韩语版。"
+    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
+    "cn": "肌肉、血糖、睡眠、炎症，每三周加一样，12周做出四样的低速度老化实践书"
    },
    "hook": {
     "kr": "노화는 멈출 수 없지만 속도는 바뀐다. 이 책은 그 속도를 만드는 네 가지를 다룬다.",
     "en": "Ageing cannot be stopped, but its speed can change. This book deals with the four things that set it.",
-    "jp": "Ageing cannot be stopped, but its speed can change. This book deals with the four things that set it.",
-    "cn": "Ageing cannot be stopped, but its speed can change. This book deals with the four things that set it."
+    "jp": "老化は止められないが、速度は変えられる。この本はその速度をつくる四つを扱う。",
+    "cn": "老化无法停止，速度却可以变。这本书处理造出速度的四样。"
    },
    "inside": {
     "kr": [
@@ -7687,18 +7716,18 @@ window.STORE = {
      "The habits that make ten years — A house that prevents falls, test intervals and muscle measurement, the ten-year graph. Not one success but forty twelve-week blocks."
     ],
     "jp": [
-     "Muscle slows the clock — Muscle after thirty, protein distribution, squats and grip, balance and falls, the sitting-rising test. This part comes first.",
-     "Glucose sets the pace — Muscle is the glucose tank. Post-meal walking, exercise order, night glucose, metabolic markers. Five chapters that matter without a diabetes diagnosis.",
-     "Sleep builds recovery — Seven hours, light and temperature, snoring and apnea, a twenty-minute nap, the caffeine cutoff. Sleep is the first item in ageing management.",
-     "Inflammation burns the years — Chronic inflammation, the Mediterranean table, gums and teeth, social connection, the twelve-week routine. The flame you cannot see.",
-     "The habits that make ten years — A house that prevents falls, test intervals and muscle measurement, the ten-year graph. Not one success but forty twelve-week blocks."
+     "筋肉が年齢を遅らせる — 三十歳からの筋肉、たんぱく質の分配、スクワットと握力、バランスと転倒、座って立ち上がるテスト。この部の五章が最初だ。",
+     "血糖が年齢をつくる — 筋肉は血糖の器だ。食後の散歩、運動の順番、夜の血糖、代謝指標。糖尿病がなくても見るべき五章。",
+     "睡眠が回復をつくる — 七時間、光と温度、いびきと無呼吸、20分の昼寝、カフェインの締め切り。睡眠は老化管理の第一項目だ。",
+     "炎症が年齢を燃やす — 慢性炎症、地中海式の食卓、歯ぐきと歯、社会的なつながり、12週ルーティン。目に見えない火を扱う。",
+     "十年をつくる習慣 — 転倒を防ぐ環境、検診の周期と筋肉の測定、十年のグラフ。一度の成功ではなく四十回の12週間。"
     ],
     "cn": [
-     "Muscle slows the clock — Muscle after thirty, protein distribution, squats and grip, balance and falls, the sitting-rising test. This part comes first.",
-     "Glucose sets the pace — Muscle is the glucose tank. Post-meal walking, exercise order, night glucose, metabolic markers. Five chapters that matter without a diabetes diagnosis.",
-     "Sleep builds recovery — Seven hours, light and temperature, snoring and apnea, a twenty-minute nap, the caffeine cutoff. Sleep is the first item in ageing management.",
-     "Inflammation burns the years — Chronic inflammation, the Mediterranean table, gums and teeth, social connection, the twelve-week routine. The flame you cannot see.",
-     "The habits that make ten years — A house that prevents falls, test intervals and muscle measurement, the ten-year graph. Not one success but forty twelve-week blocks."
+     "肌肉让年龄变慢 — 三十岁以后的肌肉、蛋白质分配、深蹲与握力、平衡与跌倒、坐立测试。这一部五章排在最先。",
+     "血糖在造年龄 — 肌肉是血糖的容器。餐后走路、运动顺序、夜间血糖、代谢指标。没有糖尿病也该看的五章。",
+     "睡眠造出恢复 — 七小时、光与温度、打呼与呼吸暂停、20分钟午睡、咖啡因截止。睡眠是抗老管理的第一项。",
+     "炎症在烧掉年龄 — 慢性炎症、地中海式餐桌、牙龈与牙齿、社会连接、12周流程。处理看不见的那簇火。",
+     "造出十年的习惯 — 防跌倒的环境、检查周期与肌肉测量、十年的曲线。不是一次成功，而是四十个12周。"
     ]
    },
    "price": {
@@ -7726,14 +7755,19 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 46,
+    "pages": {
+     "kr": 46,
+     "en": 46,
+     "jp": 47,
+     "cn": 45
+    },
     "chapters": 23
    },
    "spec": {
     "kr": "PDF 46쪽 + EPUB",
     "en": "PDF 46 pages + EPUB",
-    "jp": "PDF 46ページ ＋ EPUB",
-    "cn": "PDF 46 页 ＋ EPUB"
+    "jp": "PDF 47ページ ＋ EPUB",
+    "cn": "PDF 45 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -7753,16 +7787,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "アンチエイジング",
+     "筋力",
+     "睡眠の質",
+     "慢性炎症"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "抗衰老",
+     "肌力",
+     "睡眠质量",
+     "慢性炎症"
     ]
    },
    "why": {
@@ -7803,40 +7837,41 @@ window.STORE = {
      "prevent frailty"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "アンチエイジング",
+     "筋力",
+     "睡眠の質",
+     "慢性炎症"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱",
-     "10 年慢慢变老的四大设计"
+     "抗衰老",
+     "肌力",
+     "睡眠质量",
+     "慢性炎症",
+     "十年慢慢变老 肌肉",
+     "血糖"
     ]
    },
    "seoTitle": {
     "kr": "10년 천천히 늙는 근육·혈당·수면·염증 4대 설계 | 노화 늦추기 · 근력 운동",
     "en": "Slow Aging: Muscle, Glucose, Sleep & Inflammation Protocol | healthy aging · longevity",
-    "jp": "10年ゆっくり老いる筋力・血糖・睡眠・炎症の4設計（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "10 年慢慢变老的四大设计 | 健康书 · 控糖"
+    "jp": "十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症の4大設計 | アンチエイジング · 筋力",
+    "cn": "十年慢慢变老 肌肉、血糖、睡眠、炎症四大设计 | 抗衰老 · 肌力"
    },
    "seoDesc": {
     "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서 — 노화 늦추기 · 근력 운동 · 건강수명. SoloBiz Tools.",
     "en": "Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time — healthy aging · longevity · muscle strength. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "肌力·血糖·睡眠·炎症，四条线一起管。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書 — アンチエイジング · 筋力 · 睡眠の質. SoloBiz Tools.",
+    "cn": "肌肉、血糖、睡眠、炎症，每三周加一样，12周做出四样的低速度老化实践书 — 抗衰老 · 肌力 · 睡眠质量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-aging-kr-card.webp",
     "big_kr": "assets/covers/health-aging-kr.webp",
     "en": "assets/covers/health-aging-en-card.webp",
     "big_en": "assets/covers/health-aging-en.webp",
-    "xjp": "assets/covers/health-aging-jp-card.webp",
-    "big_xjp": "assets/covers/health-aging-jp.webp",
-    "xcn": "assets/covers/health-aging-cn-card.webp",
-    "big_xcn": "assets/covers/health-aging-cn.webp"
+    "jp": "assets/covers/health-aging-jp-card.webp",
+    "big_jp": "assets/covers/health-aging-jp.webp",
+    "cn": "assets/covers/health-aging-cn-card.webp",
+    "big_cn": "assets/covers/health-aging-cn.webp"
    },
    "previews": {
     "kr": [
@@ -7849,11 +7884,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/health-aging-jp-0.webp",
-     "assets/previews/health-aging-jp-1.webp"
+     "assets/previews/health-aging-jp-1.webp",
+     "assets/previews/health-aging-jp-2.webp"
     ],
     "cn": [
      "assets/previews/health-aging-cn-0.webp",
-     "assets/previews/health-aging-cn-1.webp"
+     "assets/previews/health-aging-cn-1.webp",
+     "assets/previews/health-aging-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -7869,25 +7906,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "한식의 맛을 결정하는 육수·양념·발효 황금비율 25",
     "en": "The Korean Kitchen Ratio",
-    "jp": "韓国料理の黄金比率25 — 出汁・薬味・発酵・おかず（英語＋韓国語版）",
-    "cn": "韩餐高汤与调味黄金比例 25"
+    "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25",
+    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25"
    },
    "sub": {
     "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
     "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "酱油、糖、芝麻油的比例，写清克数。英语＋韩语版。"
+    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
+    "cn": "水10：骨1、酱油1：水3：糖0.5、泡菜咸度2.5% — 用25个数字定住韩国料理的味道"
    },
    "hook": {
     "kr": "이 책은 ‘맛있게 하세요’라고 말하지 않는다. 몇 그램, 몇 도, 몇 분을 말한다.",
     "en": "This book never says “season to taste”. It says how many grams, how many degrees, how many minutes.",
-    "jp": "This book never says “season to taste”. It says how many grams, how many degrees, how many minutes.",
-    "cn": "This book never says “season to taste”. It says how many grams, how many degrees, how many minutes."
+    "jp": "この本は「おいしく作ってください」とは言わない。何グラム、何度、何分を言う。",
+    "cn": "这本书不说“做得好吃一点”。它说几克、几度、几分钟。"
    },
    "inside": {
     "kr": [
@@ -7903,16 +7942,16 @@ window.STORE = {
      "Everyday banchan, one finished bowl — Blanching greens, three stages of braising, a 200°C stir-fry, fifteen-minute soup, 170°C pancakes, the balance of bibimbap."
     ],
     "jp": [
-     "Broth is half the flavour — Water 10 : bones 1, kelp at 60°C, anchovy at 90°C, soup at 0.8% salt. Seven numbers that build the base.",
-     "Seasoning and pastes decide the taste — Braise soy 1 : water 3, gochujang 1 : chilli 0.3, doenjang 1 : water 10, vinegar 0.3%. Seasoning is a ratio, not a spoon.",
-     "Fermentation: salt and temperature make time — Kimchi at 2.5%, two days at 18°C, brine at 1.5%, jangajji 1 : 1 : 1, counting the salt in salted seafood.",
-     "Everyday banchan, one finished bowl — Blanching greens, three stages of braising, a 200°C stir-fry, fifteen-minute soup, 170°C pancakes, the balance of bibimbap."
+     "出汁が味の半分だ — 水10：骨1、昆布60℃、煮干し90℃、汁の塩分0.8%。汁の骨格を立てる七つの数字。",
+     "薬味と醤、比率が味を決める — 煮物の醤油1：水3、コチュジャン1：粉唐辛子0.3、テンジャン1：水10、酢0.3%。薬味は「さじ」ではなく比率だ。",
+     "発酵、塩と温度が時間をつくる — キムチ塩分2.5%、18℃で二日、汁の塩分1.5%、チャンアチ1：1：1、塩辛の塩分計算。",
+     "毎日の副菜、一食の完成 — ナムルのゆで方、煮物の三区間、炒め物200℃、汁の15分、チヂミ170℃、ビビンバの均衡。"
     ],
     "cn": [
-     "Broth is half the flavour — Water 10 : bones 1, kelp at 60°C, anchovy at 90°C, soup at 0.8% salt. Seven numbers that build the base.",
-     "Seasoning and pastes decide the taste — Braise soy 1 : water 3, gochujang 1 : chilli 0.3, doenjang 1 : water 10, vinegar 0.3%. Seasoning is a ratio, not a spoon.",
-     "Fermentation: salt and temperature make time — Kimchi at 2.5%, two days at 18°C, brine at 1.5%, jangajji 1 : 1 : 1, counting the salt in salted seafood.",
-     "Everyday banchan, one finished bowl — Blanching greens, three stages of braising, a 200°C stir-fry, fifteen-minute soup, 170°C pancakes, the balance of bibimbap."
+     "高汤是味道的一半 — 水10：骨1，昆布60℃，小鱼干90℃，汤的咸度0.8%。立起汤骨架的七个数字。",
+     "调味与酱，比例决定味道 — 炖菜酱油1：水3、辣椒酱1：辣椒粉0.3、大酱1：水10、醋0.3%。调味不是“几勺”，是比例。",
+     "发酵，盐与温度造出时间 — 泡菜咸度2.5%、18℃放两天、汤汁咸度1.5%、酱菜1：1：1、盐辛的咸度计算。",
+     "每天的小菜，一餐的完成 — 野菜焯水、炖菜三段、炒菜200℃、汤的15分钟、煎饼170℃、拌饭的平衡。"
     ]
    },
    "price": {
@@ -7940,14 +7979,19 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 48,
+    "pages": {
+     "kr": 48,
+     "en": 47,
+     "jp": 48,
+     "cn": 47
+    },
     "chapters": 25
    },
    "spec": {
     "kr": "PDF 48쪽 + EPUB",
-    "en": "PDF 48 pages + EPUB",
+    "en": "PDF 47 pages + EPUB",
     "jp": "PDF 48ページ ＋ EPUB",
-    "cn": "PDF 48 页 ＋ EPUB"
+    "cn": "PDF 47 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -7967,16 +8011,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "韓国料理",
+     "レシピ",
+     "黄金比率",
+     "キムチ"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "韩国料理",
+     "食谱",
+     "黄金比例",
+     "泡菜"
     ]
    },
    "why": {
@@ -8017,41 +8061,41 @@ window.STORE = {
      "banchan"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
+     "韓国料理",
      "レシピ",
-     "韓国料理の黄金比率25"
+     "黄金比率",
+     "キムチ"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
+     "韩国料理",
      "食谱",
-     "韩餐高汤与调味黄金比例 25"
+     "黄金比例",
+     "泡菜",
+     "决定韩国料理味道的高汤",
+     "调味"
     ]
    },
    "seoTitle": {
     "kr": "한식의 맛을 결정하는 육수·양념·발효 황금비율 25 | 한식 레시피 · 양념 비율",
     "en": "The Korean Kitchen Ratio | Korean recipes · sauce ratio",
-    "jp": "韓国料理の黄金比率25 — 出汁・薬味・発酵・おかず（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "韩餐高汤与调味黄金比例 25 | 健康书 · 控糖"
+    "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25 | 韓国料理 · レシピ",
+    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25 | 韩国料理 · 食谱"
    },
    "seoDesc": {
     "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다 — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
     "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5% — Korean recipes · sauce ratio · broth. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "酱油、糖、芝麻油的比例，写清克数。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める — 韓国料理 · レシピ · 黄金比率. SoloBiz Tools.",
+    "cn": "水10：骨1、酱油1：水3：糖0.5、泡菜咸度2.5% — 用25个数字定住韩国料理的味道 — 韩国料理 · 食谱 · 黄金比例. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-korean-kr-card.webp",
     "big_kr": "assets/covers/food-korean-kr.webp",
     "en": "assets/covers/food-korean-en-card.webp",
     "big_en": "assets/covers/food-korean-en.webp",
-    "xjp": "assets/covers/food-korean-jp-card.webp",
-    "big_xjp": "assets/covers/food-korean-jp.webp",
-    "xcn": "assets/covers/food-korean-cn-card.webp",
-    "big_xcn": "assets/covers/food-korean-cn.webp"
+    "jp": "assets/covers/food-korean-jp-card.webp",
+    "big_jp": "assets/covers/food-korean-jp.webp",
+    "cn": "assets/covers/food-korean-cn-card.webp",
+    "big_cn": "assets/covers/food-korean-cn.webp"
    },
    "previews": {
     "kr": [
@@ -8064,11 +8108,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/food-korean-jp-0.webp",
-     "assets/previews/food-korean-jp-1.webp"
+     "assets/previews/food-korean-jp-1.webp",
+     "assets/previews/food-korean-jp-2.webp"
     ],
     "cn": [
      "assets/previews/food-korean-cn-0.webp",
-     "assets/previews/food-korean-cn-1.webp"
+     "assets/previews/food-korean-cn-1.webp",
+     "assets/previews/food-korean-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -8084,25 +8130,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "집에서 불맛 내는 중식 화력·기름·소스 22가지 법칙",
     "en": "Wok Heat at Home",
-    "jp": "家で作る中華の火力・油・ソース22の法則（英語＋韓国語版）",
-    "cn": "中式火候·油·酱汁 22 法则"
+    "jp": "家庭で「火の香り」を出す 中華の火力・油・ソース22の法則",
+    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则"
    },
    "sub": {
     "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
     "en": "22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "为什么炒菜出水：预热、分量、下锅顺序。英语＋韩语版。"
+    "jp": "鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
+    "cn": "锅200℃、油炸175℃、水淀粉分两次 — 用家用火力的七分之一做出饭店味道的22条规则"
    },
    "hook": {
     "kr": "업소의 15kW를 가정의 2kW로 흉내 내는 방법은 하나뿐이다. 온도와 양과 순서를 바꾸는 것.",
     "en": "A restaurant has 15 kW, a home kitchen 2 kW. There is only one way to close that gap: change the temperature, the quantity and the order.",
-    "jp": "A restaurant has 15 kW, a home kitchen 2 kW. There is only one way to close that gap: change the temperature, the quantity and the order.",
-    "cn": "A restaurant has 15 kW, a home kitchen 2 kW. There is only one way to close that gap: change the temperature, the quantity and the order."
+    "jp": "店の15kWを家庭の2kWでまねる方法は一つだけ。温度と量と順序を変えることだ。",
+    "cn": "把饭店的15千瓦搬进家里的2千瓦，只有一个办法：改温度、改量、改顺序。"
    },
    "inside": {
     "kr": [
@@ -8118,16 +8166,16 @@ window.STORE = {
      "Five classic dishes — Mapo tofu, sweet and sour pork, fried rice, crispy chilli chicken, jajangmyeon — five recipes rewritten in numbers."
     ],
     "jp": [
-     "Heat — a hot pan fries — Three-minute preheat, 200°C surface, oil at 175/190°C, dry food, 400 g loads, five ways to beat a home burner.",
-     "Sauce — salt, savour, heat — Light and dark soy, the salt inside oyster sauce, two layers of chilli, slurry in two pours, aroma oil last.",
-     "Technique — meat and vegetables — Velveting for 20 minutes, double frying 160→190°C, blanching 30 seconds, steam, caramel for a red braise.",
-     "Five classic dishes — Mapo tofu, sweet and sour pork, fried rice, crispy chilli chicken, jajangmyeon — five recipes rewritten in numbers."
+     "火力 — 鍋が熱くなければ炒められない — 予熱3分、表面200℃、油175/190℃、水分0%、材料400g、火力補正の五つ。",
+     "ソース — 塩味とうま味と辛味 — 生抽と老抽、オイスターソース大さじ1の塩、豆板醤と唐辛子油の二層、水溶き片栗粉は二回、香り油は最後。",
+     "技法 — 肉と野菜を扱う — 上漿20分、二度揚げ160→190℃、下ゆで30秒、蒸しの蒸気量、紅焼のカラメル。",
+     "代表料理 五皿 — 麻婆豆腐、酢豚、チャーハン、鶏の唐辛子炒め、ジャージャー麺と湯麺。数字で書き直した五つのレシピ。"
     ],
     "cn": [
-     "Heat — a hot pan fries — Three-minute preheat, 200°C surface, oil at 175/190°C, dry food, 400 g loads, five ways to beat a home burner.",
-     "Sauce — salt, savour, heat — Light and dark soy, the salt inside oyster sauce, two layers of chilli, slurry in two pours, aroma oil last.",
-     "Technique — meat and vegetables — Velveting for 20 minutes, double frying 160→190°C, blanching 30 seconds, steam, caramel for a red braise.",
-     "Five classic dishes — Mapo tofu, sweet and sour pork, fried rice, crispy chilli chicken, jajangmyeon — five recipes rewritten in numbers."
+     "火力 — 锅热了才能炒 — 预热三分钟、表面200℃、油175/190℃、水分0%、材料400克、火力补偿五法。",
+     "酱汁 — 咸味、鲜味与辣味 — 生抽与老抽、蚝油一大匙的盐、豆瓣酱与辣椒油两层、水淀粉两次、香香油最后。",
+     "技法 — 处理肉和菜 — 上浆二十分钟、复炸160→190℃、焯水三十秒、蒸的蒸汽量、红烧的焦糖。",
+     "五道代表菜 — 麻婆豆腐、糖醋肉、炒饭、辣子鸡、炸酱面与汤面。用数字重写的五份食谱。"
     ]
    },
    "price": {
@@ -8155,14 +8203,19 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 47,
+    "pages": {
+     "kr": 47,
+     "en": 45,
+     "jp": 47,
+     "cn": 46
+    },
     "chapters": 22
    },
    "spec": {
     "kr": "PDF 47쪽 + EPUB",
-    "en": "PDF 47 pages + EPUB",
+    "en": "PDF 45 pages + EPUB",
     "jp": "PDF 47ページ ＋ EPUB",
-    "cn": "PDF 47 页 ＋ EPUB"
+    "cn": "PDF 46 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -8182,16 +8235,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "中華料理",
+     "レシピ",
+     "炒め物",
+     "強火"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "中餐",
+     "食谱",
+     "爆炒",
+     "火候"
     ]
    },
    "why": {
@@ -8232,41 +8285,41 @@ window.STORE = {
      "sauce"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "中華料理",
+     "レシピ",
+     "炒め物",
+     "強火"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
+     "中餐",
      "食谱",
-     "中式火候",
-     "酱汁 22 法则"
+     "爆炒",
+     "火候",
+     "在家做出“火香” 中餐火力",
+     "酱汁22条法则"
     ]
    },
    "seoTitle": {
     "kr": "집에서 불맛 내는 중식 화력·기름·소스 22가지 법칙 | 중식 레시피 · 볶음 요령",
     "en": "Wok Heat at Home | Chinese cooking · stir fry",
-    "jp": "家で作る中華の火力・油・ソース22の法則（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "中式火候·油·酱汁 22 法则 | 健康书 · 控糖"
+    "jp": "家庭で「火の香り」を出す 中華の火力・油・ソース22の法則 | 中華料理 · レシピ",
+    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则 | 中餐 · 食谱"
    },
    "seoDesc": {
     "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
     "en": "22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "为什么炒菜出水：预热、分量、下锅顺序。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. SoloBiz Tools.",
+    "cn": "锅200℃、油炸175℃、水淀粉分两次 — 用家用火力的七分之一做出饭店味道的22条规则 — 中餐 · 食谱 · 爆炒. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-chinese-kr-card.webp",
     "big_kr": "assets/covers/food-chinese-kr.webp",
     "en": "assets/covers/food-chinese-en-card.webp",
     "big_en": "assets/covers/food-chinese-en.webp",
-    "xjp": "assets/covers/food-chinese-jp-card.webp",
-    "big_xjp": "assets/covers/food-chinese-jp.webp",
-    "xcn": "assets/covers/food-chinese-cn-card.webp",
-    "big_xcn": "assets/covers/food-chinese-cn.webp"
+    "jp": "assets/covers/food-chinese-jp-card.webp",
+    "big_jp": "assets/covers/food-chinese-jp.webp",
+    "cn": "assets/covers/food-chinese-cn-card.webp",
+    "big_cn": "assets/covers/food-chinese-cn.webp"
    },
    "previews": {
     "kr": [
@@ -8279,11 +8332,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/food-chinese-jp-0.webp",
-     "assets/previews/food-chinese-jp-1.webp"
+     "assets/previews/food-chinese-jp-1.webp",
+     "assets/previews/food-chinese-jp-2.webp"
     ],
     "cn": [
      "assets/previews/food-chinese-cn-0.webp",
-     "assets/previews/food-chinese-cn-1.webp"
+     "assets/previews/food-chinese-cn-1.webp",
+     "assets/previews/food-chinese-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -8299,25 +8354,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "레스토랑 파스타·스테이크·소스 3대 원리 마스터",
     "en": "Western Classics",
-    "jp": "西洋料理の3大原理 熱・乳化・濃度（英語＋韓国語版）",
-    "cn": "西餐三大原理：热·乳化·浓度"
+    "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター",
+    "cn": "餐厅意面、牛排、酱汁三大原理"
    },
    "sub": {
     "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
     "en": "Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "煎、乳化和收汁，三步决定成败。英语＋韩语版。"
+    "jp": "熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
+    "cn": "热、乳化、浓度 — 中心54℃、盐1%、油面酱1：1。用24章讲清西餐的三条原理"
    },
    "hook": {
     "kr": "열, 유화, 농도. 이 셋을 알면 레시피를 외우지 않아도 된다.",
     "en": "Heat, emulsion, reduction. Know these three and you can stop memorising recipes.",
-    "jp": "Heat, emulsion, reduction. Know these three and you can stop memorising recipes.",
-    "cn": "Heat, emulsion, reduction. Know these three and you can stop memorising recipes."
+    "jp": "熱、乳化、濃度。この三つが分かればレシピを覚えなくていい。",
+    "cn": "热、乳化、浓度。懂这三条，就不用背食谱。"
    },
    "inside": {
     "kr": [
@@ -8331,14 +8388,14 @@ window.STORE = {
      "Reduction — the mother sauces — 1 : 1 roux, béchamel, velouté, espagnole, demi-glace, hollandaise, tomato, and the last three minutes."
     ],
     "jp": [
-     "Heat — the steak crust — 2.5 cm thick, 1% salt forty minutes ahead, pan at 230°C, a 54°C core, five minutes resting, pan sauce, reverse sear.",
-     "Emulsion — the pasta sauce — 10 g salt per litre, two spoons of pasta water, the shake of aglio e olio, carbonara at 70°C, cacio e pepe.",
-     "Reduction — the mother sauces — 1 : 1 roux, béchamel, velouté, espagnole, demi-glace, hollandaise, tomato, and the last three minutes."
+     "熱 — ステーキの殻 — 厚さ2.5cm、塩1%を40分前、鍋230℃、中心54℃、レスト5分、パンソース、逆シェアリング。",
+     "乳化 — パスタのソース — 水1Lに塩10g、ゆで湯大さじ2、アーリオ・オーリオの揺すり、カルボナーラ70℃、チーズソース。",
+     "濃度 — 五つのマザーソース — ルー1：1、ベシャメル、ブルーテ、エスパニョール、ドミグラス、オランデーズ、トマト、最後の3分。"
     ],
     "cn": [
-     "Heat — the steak crust — 2.5 cm thick, 1% salt forty minutes ahead, pan at 230°C, a 54°C core, five minutes resting, pan sauce, reverse sear.",
-     "Emulsion — the pasta sauce — 10 g salt per litre, two spoons of pasta water, the shake of aglio e olio, carbonara at 70°C, cacio e pepe.",
-     "Reduction — the mother sauces — 1 : 1 roux, béchamel, velouté, espagnole, demi-glace, hollandaise, tomato, and the last three minutes."
+     "热 — 牛排的壳 — 厚两厘米半、盐1%提前四十分钟、锅230℃、中心54℃、静置五分钟、锅底酱汁、反向煎。",
+     "乳化 — 意面的酱汁 — 水1升放盐10克、煮面水两大匙、蒜油意面的晃、培根蛋面70℃、芝士酱。",
+     "浓度 — 五大母酱 — 油面酱1：1、白酱、白汤酱、棕色高汤酱、半釉汁、荷兰酱、番茄酱、最后三分钟。"
     ]
    },
    "price": {
@@ -8366,14 +8423,19 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 47,
+    "pages": {
+     "kr": 47,
+     "en": 46,
+     "jp": 47,
+     "cn": 46
+    },
     "chapters": 24
    },
    "spec": {
     "kr": "PDF 47쪽 + EPUB",
-    "en": "PDF 47 pages + EPUB",
+    "en": "PDF 46 pages + EPUB",
     "jp": "PDF 47ページ ＋ EPUB",
-    "cn": "PDF 47 页 ＋ EPUB"
+    "cn": "PDF 46 页 ＋ EPUB"
    },
    "rawKw": {
     "kr": [
@@ -8393,16 +8455,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "パスタ",
+     "ステーキ",
+     "ソース",
+     "西洋料理"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "意大利面",
+     "牛排",
+     "酱汁",
+     "西餐"
     ]
    },
    "why": {
@@ -8443,41 +8505,40 @@ window.STORE = {
      "western cooking"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "パスタ",
+     "ステーキ",
+     "ソース",
+     "西洋料理"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱",
-     "西餐三大原理：热",
-     "乳化"
+     "意大利面",
+     "牛排",
+     "酱汁",
+     "西餐",
+     "餐厅意面"
     ]
    },
    "seoTitle": {
     "kr": "레스토랑 파스타·스테이크·소스 3대 원리 마스터 | 스테이크 굽기 · 파스타 소스",
     "en": "Western Classics | steak doneness · pasta sauce",
-    "jp": "西洋料理の3大原理 熱・乳化・濃度（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "西餐三大原理：热·乳化·浓度 | 健康书 · 控糖"
+    "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター | パスタ · ステーキ",
+    "cn": "餐厅意面、牛排、酱汁三大原理 | 意大利面 · 牛排"
    },
    "seoDesc": {
     "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
     "en": "Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "煎、乳化和收汁，三步决定成败。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. SoloBiz Tools.",
+    "cn": "热、乳化、浓度 — 中心54℃、盐1%、油面酱1：1。用24章讲清西餐的三条原理 — 意大利面 · 牛排 · 酱汁. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-western-kr-card.webp",
     "big_kr": "assets/covers/food-western-kr.webp",
     "en": "assets/covers/food-western-en-card.webp",
     "big_en": "assets/covers/food-western-en.webp",
-    "xjp": "assets/covers/food-western-jp-card.webp",
-    "big_xjp": "assets/covers/food-western-jp.webp",
-    "xcn": "assets/covers/food-western-cn-card.webp",
-    "big_xcn": "assets/covers/food-western-cn.webp"
+    "jp": "assets/covers/food-western-jp-card.webp",
+    "big_jp": "assets/covers/food-western-jp.webp",
+    "cn": "assets/covers/food-western-cn-card.webp",
+    "big_cn": "assets/covers/food-western-cn.webp"
    },
    "previews": {
     "kr": [
@@ -8490,11 +8551,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/food-western-jp-0.webp",
-     "assets/previews/food-western-jp-1.webp"
+     "assets/previews/food-western-jp-1.webp",
+     "assets/previews/food-western-jp-2.webp"
     ],
     "cn": [
      "assets/previews/food-western-cn-0.webp",
-     "assets/previews/food-western-cn-1.webp"
+     "assets/previews/food-western-cn-1.webp",
+     "assets/previews/food-western-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -8510,25 +8573,27 @@ window.STORE = {
    "kind": "book",
    "langs": [
     "kr",
-    "en"
+    "en",
+    "jp",
+    "cn"
    ],
    "title": {
     "kr": "집에서 떠나는 세계 미식 여행 — 일본·태국·인도·멕시코·이탈리아 25선",
     "en": "25 Iconic Dishes Around the World",
-    "jp": "世界の名物料理25 — 日本・タイ・インド・メキシコ・イタリア（英語＋韓国語版）",
-    "cn": "世界美食 25 选"
+    "jp": "家で巡る世界の美食旅行 — 日本・タイ・インド・メキシコ・イタリア25選",
+    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选"
    },
    "sub": {
     "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자",
     "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。",
-    "cn": "五国味道的底味公式，家里能复刻。英语＋韩语版。"
+    "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字",
+    "cn": "高汤1升配酱油15毫升、鱼露1：青柠1、洋葱二十分钟、莎莎250℃ — 五国餐桌的25个数字"
    },
    "hook": {
     "kr": "다섯 나라의 식탁을, 집에서 살 수 있는 재료와 우리 집 화력으로 다시 계산했다.",
     "en": "Five tables, recalculated with ingredients you can buy at home and the heat your kitchen actually has.",
-    "jp": "Five tables, recalculated with ingredients you can buy at home and the heat your kitchen actually has.",
-    "cn": "Five tables, recalculated with ingredients you can buy at home and the heat your kitchen actually has."
+    "jp": "五つの国の食卓を、家で買える材料とうちの火力で計算し直した。",
+    "cn": "五国的餐桌，用能买到的材料和自家的火力重算了一遍。"
    },
    "inside": {
     "kr": [
@@ -8546,18 +8611,18 @@ window.STORE = {
      "Italy — acidity and emulsion — Risotto 1:4 with stock at 60°C, pizza dough at 65% for twenty-four hours, tiramisu at 65°C, polpette, antipasto."
     ],
     "jp": [
-     "Japan — the balance of dashi and soy — Dashi with 15 ml soy, sushi rice at 6% vinegar, tonkotsu in eight hours, cold tempura batter, teriyaki 2:2:1.",
-     "Thailand — the salt, sour, sweet triangle — Fish sauce 1 : lime 1 : sugar 0.5, tom yum aromatics, splitting coconut milk, tamarind in pad thai.",
-     "India — spices open in oil — A thirty-second tadka, onions for twenty minutes, four hours of yoghurt marinade, naan at 250°C, biryani at 70%.",
-     "Mexico — roasting and moisture — Salsa at 250°C, masa 1:0.9, two tortillas and 60 g, twenty grams of chocolate in mole, lime in guacamole.",
-     "Italy — acidity and emulsion — Risotto 1:4 with stock at 60°C, pizza dough at 65% for twenty-four hours, tiramisu at 65°C, polpette, antipasto."
+     "日本 — だしと醤油の均衡 — だし1Lに醤油15ml、すし飯の酢6%、豚骨8時間、天ぷらの冷たい生地、照り焼き2：2：1。",
+     "タイ — 塩・酸・甘の三角形 — ナンプラー1：ライム1：砂糖0.5、トムヤムの香辛料、ココナッツミルクの油分離、パッタイのタマリンド。",
+     "インド — 香辛料は油の中で開く — タルカ30秒、玉ねぎ20分、ヨーグルトマリネ4時間、ナン250℃、ビリヤニ70%。",
+     "メキシコ — 焼くことと水分の均衡 — サルサ250℃で15分、マサ1：0.9、タコスは二枚に60g、モレのチョコ20g、ワカモレのライム。",
+     "イタリア — 酸と乳化 — リゾット1：4に60℃のだし、ピザは水65%で24時間、ティラミス65℃、ポルペッタのパン粉、アンティパスト3：1。"
     ],
     "cn": [
-     "Japan — the balance of dashi and soy — Dashi with 15 ml soy, sushi rice at 6% vinegar, tonkotsu in eight hours, cold tempura batter, teriyaki 2:2:1.",
-     "Thailand — the salt, sour, sweet triangle — Fish sauce 1 : lime 1 : sugar 0.5, tom yum aromatics, splitting coconut milk, tamarind in pad thai.",
-     "India — spices open in oil — A thirty-second tadka, onions for twenty minutes, four hours of yoghurt marinade, naan at 250°C, biryani at 70%.",
-     "Mexico — roasting and moisture — Salsa at 250°C, masa 1:0.9, two tortillas and 60 g, twenty grams of chocolate in mole, lime in guacamole.",
-     "Italy — acidity and emulsion — Risotto 1:4 with stock at 60°C, pizza dough at 65% for twenty-four hours, tiramisu at 65°C, polpette, antipasto."
+     "日本 — 高汤与酱油的平衡 — 高汤1升配酱油15毫升、寿司饭醋6%、豚骨八小时、天妇罗的冷面糊、照烧2：2：1。",
+     "泰国 — 咸、酸、甜的三角 — 鱼露1：青柠1：糖0.5、冬阴功的香料、椰奶出油、炒粉的罗望子。",
+     "印度 — 香料在油里才开 — 炝香三十秒、洋葱二十分钟、酸奶腌四小时、馕250℃、手抓饭七成。",
+     "墨西哥 — 烤与水分的平衡 — 莎莎250℃十五分钟、玉米粉1：0.9、塔可两张配60克、莫莱的巧克力20克、牛油果酱的青柠。",
+     "意大利 — 酸与乳化 — 炖饭1：4配60℃高汤、披萨水65%发二十四小时、提拉米苏65℃、肉丸的面包糠、前菜3：1。"
     ]
    },
    "price": {
@@ -8585,13 +8650,18 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 49,
+    "pages": {
+     "kr": 49,
+     "en": 50,
+     "jp": 51,
+     "cn": 49
+    },
     "chapters": 25
    },
    "spec": {
     "kr": "PDF 49쪽 + EPUB",
-    "en": "PDF 49 pages + EPUB",
-    "jp": "PDF 49ページ ＋ EPUB",
+    "en": "PDF 50 pages + EPUB",
+    "jp": "PDF 51ページ ＋ EPUB",
     "cn": "PDF 49 页 ＋ EPUB"
    },
    "rawKw": {
@@ -8612,16 +8682,16 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
-     "レシピ"
+     "世界の料理",
+     "レシピ",
+     "タイ料理",
+     "インド料理"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
-     "食谱"
+     "世界美食",
+     "食谱",
+     "泰国菜",
+     "印度菜"
     ]
    },
    "why": {
@@ -8662,41 +8732,42 @@ window.STORE = {
      "Mexican cooking"
     ],
     "jp": [
-     "健康本",
-     "血糖値",
-     "血圧",
+     "世界の料理",
      "レシピ",
-     "世界の名物料理25"
+     "タイ料理",
+     "インド料理",
+     "家で巡る世界の美食旅行"
     ],
     "cn": [
-     "健康书",
-     "控糖",
-     "血压",
+     "世界美食",
      "食谱",
-     "世界美食 25 选"
+     "泰国菜",
+     "印度菜",
+     "在家环游世界美食",
+     "日本"
     ]
    },
    "seoTitle": {
     "kr": "집에서 떠나는 세계 미식 여행 — 일본·태국·인도·멕시코·이탈리아 25선 | 세계 음식 · 태국 요리",
     "en": "25 Iconic Dishes Around the World | world recipes · Thai food",
-    "jp": "世界の名物料理25 — 日本・タイ・インド・メキシコ・イタリア（英語＋韓国語版） | 健康本 · 血糖値",
-    "cn": "世界美食 25 选 | 健康书 · 控糖"
+    "jp": "家で巡る世界の美食旅行 — 日本・タイ・インド・メキシコ・イタリア25選 | 世界の料理 · レシピ",
+    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选 | 世界美食 · 食谱"
    },
    "seoDesc": {
     "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 — 세계 음식 · 태국 요리 · 인도 커리. SoloBiz Tools.",
     "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C — world recipes · Thai food · Indian curry. SoloBiz Tools.",
-    "jp": "英語＋韓国語版のみ。PDF＋EPUB、オフラインで読めます。 — 健康本 · 血糖値 · 血圧. SoloBiz Tools.",
-    "cn": "五国味道的底味公式，家里能复刻。英语＋韩语版。 — 健康书 · 控糖 · 血压. SoloBiz Tools."
+    "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字 — 世界の料理 · レシピ · タイ料理. SoloBiz Tools.",
+    "cn": "高汤1升配酱油15毫升、鱼露1：青柠1、洋葱二十分钟、莎莎250℃ — 五国餐桌的25个数字 — 世界美食 · 食谱 · 泰国菜. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-world-kr-card.webp",
     "big_kr": "assets/covers/food-world-kr.webp",
     "en": "assets/covers/food-world-en-card.webp",
     "big_en": "assets/covers/food-world-en.webp",
-    "xjp": "assets/covers/food-world-jp-card.webp",
-    "big_xjp": "assets/covers/food-world-jp.webp",
-    "xcn": "assets/covers/food-world-cn-card.webp",
-    "big_xcn": "assets/covers/food-world-cn.webp"
+    "jp": "assets/covers/food-world-jp-card.webp",
+    "big_jp": "assets/covers/food-world-jp.webp",
+    "cn": "assets/covers/food-world-cn-card.webp",
+    "big_cn": "assets/covers/food-world-cn.webp"
    },
    "previews": {
     "kr": [
@@ -8709,11 +8780,13 @@ window.STORE = {
     ],
     "jp": [
      "assets/previews/food-world-jp-0.webp",
-     "assets/previews/food-world-jp-1.webp"
+     "assets/previews/food-world-jp-1.webp",
+     "assets/previews/food-world-jp-2.webp"
     ],
     "cn": [
      "assets/previews/food-world-cn-0.webp",
-     "assets/previews/food-world-cn-1.webp"
+     "assets/previews/food-world-cn-1.webp",
+     "assets/previews/food-world-cn-2.webp"
     ]
    },
    "catLabel": {
