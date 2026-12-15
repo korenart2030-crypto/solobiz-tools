@@ -8816,6 +8816,12 @@ window.STORE = {
     "pages": 14,
     "scenes": 9
    },
+   "taleName": {
+    "kr": "아기 돼지 삼형제",
+    "en": "The Three Little Pigs",
+    "jp": "三匹のこぶた",
+    "cn": "三只小猪"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -8874,13 +8880,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "아기 동화 4개국어 오디오북",
+     "아기 돼지 삼형제 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The audiobook 4 languages",
+     "The Three Little Pigs audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -8899,14 +8905,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "아기 돼지 삼형제 4개국어 오디오북 | 아기 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "The Three Little Pigs · 4-Language Multi-Voice Audiobook | The audiobook 4 languages · 4-language audiobook",
+    "kr": "아기 돼지 삼형제 4개국어 오디오북 | 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "The Three Little Pigs · 4-Language Multi-Voice Audiobook | The Three Little Pigs audiobook 4 languages · 4-la…",
     "jp": "三匹のこぶた — 4言語マルチボイス・オーディオブック | 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "三只小猪 · 四语分角色有声童话 | 三只小猪 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The Three Little Pigs audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語 — 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言 — 三只小猪 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -9042,6 +9048,12 @@ window.STORE = {
     "pages": 18,
     "scenes": 12
    },
+   "taleName": {
+    "kr": "빨간 모자",
+    "en": "Little Red Riding Hood",
+    "jp": "赤ずきん",
+    "cn": "小红帽"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -9100,13 +9112,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "빨간 동화 4개국어 오디오북",
+     "빨간 모자 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Little audiobook 4 languages",
+     "Little Red Riding Hood audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -9125,14 +9137,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "빨간 모자 4개국어 오디오북 | 빨간 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Little Red Riding Hood · 4-Language Multi-Voice Audiobook | Little audiobook 4 languages · 4-language audiobo…",
+    "kr": "빨간 모자 4개국어 오디오북 | 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "Little Red Riding Hood · 4-Language Multi-Voice Audiobook | Little Red Riding Hood audiobook 4 languages · 4-…",
     "jp": "赤ずきん — 4言語マルチボイス・オーディオブック | 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "小红帽 · 四语分角色有声童话 | 小红帽 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little Red Riding Hood audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 小红帽 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -9268,6 +9280,12 @@ window.STORE = {
     "pages": 18,
     "scenes": 12
    },
+   "taleName": {
+    "kr": "헨젤과 그레텔",
+    "en": "Hansel and Gretel",
+    "jp": "ヘンゼルとグレーテル",
+    "cn": "汉赛尔与格莱特"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -9326,13 +9344,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "헨젤과 동화 4개국어 오디오북",
+     "헨젤과 그레텔 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Hansel audiobook 4 languages",
+     "Hansel and Gretel audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -9351,14 +9369,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "헨젤과 그레텔 4개국어 오디오북 | 헨젤과 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Hansel and Gretel · 4-Language Multi-Voice Audiobook | Hansel audiobook 4 languages · 4-language audiobook",
+    "kr": "헨젤과 그레텔 4개국어 오디오북 | 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "Hansel and Gretel · 4-Language Multi-Voice Audiobook | Hansel and Gretel audiobook 4 languages · 4-language a…",
     "jp": "ヘンゼルとグレーテル — 4言語マルチボイス・オーディオブック | ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "汉赛尔与格莱特 · 四语分角色有声童话 | 汉赛尔与格莱特 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel and Gretel audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 汉赛尔与格莱特 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -9494,6 +9512,12 @@ window.STORE = {
     "pages": 18,
     "scenes": 12
    },
+   "taleName": {
+    "kr": "미운 오리 새끼",
+    "en": "The Ugly Duckling",
+    "jp": "みにくいアヒルの子",
+    "cn": "丑小鸭"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -9552,13 +9576,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "미운 동화 4개국어 오디오북",
+     "미운 오리 새끼 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The audiobook 4 languages",
+     "The Ugly Duckling audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -9577,14 +9601,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook | The audiobook 4 languages · 4-language audiobook",
+    "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook | The Ugly Duckling audiobook 4 languages · 4-language a…",
     "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック | みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "丑小鸭 · 四语分角色有声童话 | 丑小鸭 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Ugly Duckling audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 丑小鸭 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -9720,6 +9744,12 @@ window.STORE = {
     "pages": 18,
     "scenes": 12
    },
+   "taleName": {
+    "kr": "장화 신은 고양이",
+    "en": "Puss in Boots",
+    "jp": "長靴をはいた猫",
+    "cn": "穿靴子的猫"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -9778,13 +9808,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "장화 동화 4개국어 오디오북",
+     "장화 신은 고양이 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Puss audiobook 4 languages",
+     "Puss in Boots audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -9803,14 +9833,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Puss in Boots · 4-Language Multi-Voice Audiobook | Puss audiobook 4 languages · 4-language audiobook",
+    "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "Puss in Boots · 4-Language Multi-Voice Audiobook | Puss in Boots audiobook 4 languages · 4-language audiobook",
     "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック | 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "穿靴子的猫 · 四语分角色有声童话 | 穿靴子的猫 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss in Boots audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 穿靴子的猫 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -9946,6 +9976,12 @@ window.STORE = {
     "pages": 18,
     "scenes": 12
    },
+   "taleName": {
+    "kr": "브레멘 음악대",
+    "en": "The Bremen Town Musicians",
+    "jp": "ブレーメンの音楽隊",
+    "cn": "不来梅的音乐家"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -10004,13 +10040,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "브레멘 동화 4개국어 오디오북",
+     "브레멘 음악대 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The audiobook 4 languages",
+     "The Bremen Town Musicians audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -10029,14 +10065,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook | The audiobook 4 languages · 4-language audiobo…",
+    "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook | The Bremen Town Musicians audiobook 4 language…",
     "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック | ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "不来梅的音乐家 · 四语分角色有声童话 | 不来梅的音乐家 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Bremen Town Musicians audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 不来梅的音乐家 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -10172,6 +10208,12 @@ window.STORE = {
     "pages": 19,
     "scenes": 13
    },
+   "taleName": {
+    "kr": "벌거벗은 임금님",
+    "en": "The Emperor's New Clothes",
+    "jp": "裸の王様",
+    "cn": "皇帝的新装"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -10230,13 +10272,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "벌거벗은 동화 4개국어 오디오북",
+     "벌거벗은 임금님 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The audiobook 4 languages",
+     "The Emperor's New Clothes audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -10255,14 +10297,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook | The audiobook 4 languages · 4-language audiobo…",
+    "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook | The Emperor's New Clothes audiobook 4 language…",
     "jp": "裸の王様 — 4言語マルチボイス・オーディオブック | 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "皇帝的新装 · 四语分角色有声童话 | 皇帝的新装 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The Emperor's New Clothes audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言 — 皇帝的新装 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -10398,6 +10440,12 @@ window.STORE = {
     "pages": 19,
     "scenes": 13
    },
+   "taleName": {
+    "kr": "백설 공주",
+    "en": "Snow White",
+    "jp": "白雪姫",
+    "cn": "白雪公主"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -10456,13 +10504,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "백설 동화 4개국어 오디오북",
+     "백설 공주 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Snow audiobook 4 languages",
+     "Snow White audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -10481,14 +10529,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "백설 공주 4개국어 오디오북 | 백설 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Snow White · 4-Language Multi-Voice Audiobook | Snow audiobook 4 languages · 4-language audiobook",
+    "kr": "백설 공주 4개국어 오디오북 | 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "Snow White · 4-Language Multi-Voice Audiobook | Snow White audiobook 4 languages · 4-language audiobook",
     "jp": "白雪姫 — 4言語マルチボイス・オーディオブック | 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "白雪公主 · 四语分角色有声童话 | 白雪公主 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow White audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言 — 白雪公主 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -10623,6 +10671,12 @@ window.STORE = {
     "voices": 6,
     "pages": 20,
     "scenes": 14
+   },
+   "taleName": {
+    "kr": "신데렐라",
+    "en": "Cinderella",
+    "jp": "シンデレラ",
+    "cn": "灰姑娘"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
@@ -10850,6 +10904,12 @@ window.STORE = {
     "pages": 20,
     "scenes": 14
    },
+   "taleName": {
+    "kr": "잭과 콩나무",
+    "en": "Jack and the Beanstalk",
+    "jp": "ジャックと豆の木",
+    "cn": "杰克与豆茎"
+   },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
@@ -10908,13 +10968,13 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "잭과 동화 4개국어 오디오북",
+     "잭과 콩나무 동화 4개국어 오디오북",
      "4개국어 오디오북",
      "영어 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Jack audiobook 4 languages",
+     "Jack and the Beanstalk audiobook 4 languages",
      "4-language audiobook",
      "bedtime story for kids",
      "printable picture book"
@@ -10933,14 +10993,14 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook | Jack audiobook 4 languages · 4-language audiobook",
+    "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook | Jack and the Beanstalk audiobook 4 languages · 4-…",
     "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック | ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "杰克与豆茎 · 四语分角色有声童话 | 杰克与豆茎 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
+    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
+    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack and the Beanstalk audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
     "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言 — 杰克与豆茎 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
    },
@@ -11075,6 +11135,12 @@ window.STORE = {
     "voices": 6,
     "pages": 19,
     "scenes": 13
+   },
+   "taleName": {
+    "kr": "엄지공주",
+    "en": "Thumbelina",
+    "jp": "おやゆび姫",
+    "cn": "拇指姑娘"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
