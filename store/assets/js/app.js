@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화 83종 — SoloBiz Tools | 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리·영어 동화",
-      desc: "1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·면접·반려동물·구독 절약 오프라인 키트, 아이와 읽는 4개국어 오디오 동화까지 83종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀌고, 결제는 리틀리·Payhip·BOOTH·Pocketsflow·Whop에서 바로 됩니다."
+      title: "실무 키트·전자책·4개국어 동화 86종 — SoloBiz Tools | 무료 체험판 3종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "무료 체험판 3종(고정비 누수 진단 계산기·AI 프롬프트 15선·혈당 수면 7일 리셋)을 0원에 바로 받고, 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어 오디오 동화까지 총 86종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀝니다."
     },
     en: {
-      title: "81 business kits, e-books & 4-language fairy tales — SoloBiz Tools | freelance calculators, AI writing income, blood sugar, kids audiobooks",
-      desc: "Offline calculators for freelancers and one-person businesses, practical e-books on AI writing side hustles, blood tests, money, health and cooking, and multi-voice fairy tales in English, Korean, Japanese and Chinese. 83 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "3 free samples + 83 business kits, e-books & 4-language fairy tales — SoloBiz Tools | freelance calculators, AI writing income, blood sugar",
+      desc: "Take three complete samples for $0 — a fixed-cost leak check, fifteen AI prompts and a seven-day blood-sugar and sleep reset — alongside offline calculators for freelancers and one-person businesses, practical e-books on AI writing, blood tests, money, health and cooking, and multi-voice fairy tales in four languages. 86 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "実務キット・電子書籍・4か国語の童話 83点 — SoloBiz Tools | フリーランス単価・AIライティング副業・血糖値・読み聞かせ絵本",
-      desc: "フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、カフェ原価・面接・ペット・サブスク節約のオフラインキット、4か国語（日本語・英語・韓国語・中国語）のオーディオ童話まで83点。言語を選ぶと価格も表紙も切り替わり、決済はLittly・Payhip・BOOTH・Pocketsflow・Whopで完結します。"
+      title: "無料お試し3点＋実務キット・電子書籍・4か国語の童話 86点 — SoloBiz Tools | フリーランス単価・AIライティング副業・血糖値",
+      desc: "固定費のムダ診断・AIプロンプト15選・血糖と睡眠の7日リセットを0円ですぐに。さらにフリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話まで86点。言語を選ぶと価格も表紙も切り替わります。"
     },
     cn: {
-      title: "实务工具·电子书·四语童话 83 件 — SoloBiz Tools | 自由职业报价·AI 写作副业·血糖体检·儿童有声书",
-      desc: "自由职业者与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，咖啡店成本·面试·宠物·订阅省钱工具包，以及中·英·日·韩四语配音童话，共 83 件。切换语言后价格与封面一起变化，付款在 Littly、Payhip、BOOTH、Pocketsflow、Whop 完成。"
+      title: "免费试读 3 份＋实务工具·电子书·四语童话 86 件 — SoloBiz Tools | 自由职业报价·AI 写作副业·血糖体检",
+      desc: "固定支出漏损诊断、AI 提示词 15 选、血糖与睡眠 7 天重置，三份 $0 免费下载。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话，共 86 件。切换语言后价格与封面一起变化。"
     }
   };
 
@@ -41,7 +41,7 @@
     return obj[state.lang] || obj.en || obj.kr || "";
   }
   function storeLabel(store) {
-    return { littly: "Littly", payhip: "Payhip", booth: "BOOTH", whop: "Whop", pocketsflow: "Pocketsflow" }[store] || store;
+    return { littly: "Littly", payhip: "Payhip", booth: "BOOTH", whop: "Whop", pocketsflow: "Pocketsflow", free: "" }[store] || store;
   }
   function storeNote(store) {
     return (UI[state.lang] && UI[state.lang]["buy_note_" + store]) || UI.en["buy_note_" + store] || t("buy_note_payhip");
@@ -111,6 +111,7 @@
     var ph = $("#search");
     if (ph) ph.setAttribute("placeholder", t("search_ph"));
     renderStats();
+    renderFree();
     renderBundles();
     renderChips();
     renderGrid();
@@ -157,7 +158,7 @@
       (state.cat === "all") + '">' + esc(t("filter_all")) + "<em>" + c.all + "</em></button>";
     STORE.catOrder.forEach(function (key) {
       if (!c[key]) return;
-      html += '<button class="chip" role="tab" data-cat="' + key + '" aria-selected="' +
+      html += '<button class="chip' + (key === "free" ? " chip--free" : "") + '" role="tab" data-cat="' + key + '" aria-selected="' +
         (state.cat === key) + '">' + esc(STORE.cats[key][state.lang].label) +
         "<em>" + c[key] + "</em></button>";
     });
@@ -185,24 +186,35 @@
     var list = visibleProducts();
     $("#count").textContent = t("count").replace("{n}", list.length);
     $("#empty").hidden = list.length > 0;
-    $("#grid").innerHTML = list.map(function (p) {
-      var cover = p.cover[state.lang] || p.cover.en || p.cover.kr || "";
-      var big = p.cover["big_" + state.lang] || p.cover.big_en || cover;
-      var price = priceFor(p, state.lang);
-      return '<button class="card' + (p.kind === 'kit' ? ' card--wide' : '') + '" type="button" data-id="' + p.id + '">' +
-        '<span class="card__media"><img loading="lazy" src="' + esc(cover) + '" data-big="' + esc(big) +
-        '" alt="' + esc(pick(p.title)) + '">' +
-        '<span class="card__cat">' + esc(STORE.cats[p.cat][state.lang].label) + "</span></span>" +
-        '<span class="card__body">' +
-        '<span class="card__langs">' + langChips(p) + "</span>" +
-        '<span class="card__title">' + esc(pick(p.title)) + "</span>" +
-        '<span class="card__sub">' + esc(pick(p.sub)) + "</span>" +
-        '<span class="kwrow">' + kwChips(p, 2) + "</span>" +
-        '<span class="card__foot"><span class="card__price">' + esc(price) +
-        "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : "") + "</small></span>" +
-        '<span class="card__go">' + esc(t("card_buy")) + "</span></span>" +
-        "</span></button>";
-    }).join("");
+    $("#grid").innerHTML = list.map(cardHtml).join("");
+  }
+
+  function cardHtml(p) {
+    var cover = p.cover[state.lang] || p.cover.en || p.cover.kr || "";
+    var big = p.cover["big_" + state.lang] || p.cover.big_en || cover;
+    var price = priceFor(p, state.lang);
+    var isFree = p.cat === "free";
+    return '<button class="card' + (p.kind === 'kit' ? ' card--wide' : '') + (isFree ? ' card--free' : '') +
+      '" type="button" data-id="' + p.id + '">' +
+      '<span class="card__media"><img loading="lazy" src="' + esc(cover) + '" data-big="' + esc(big) +
+      '" alt="' + esc(pick(p.title)) + '">' +
+      '<span class="card__cat">' + esc(STORE.cats[p.cat][state.lang].label) + "</span>" +
+      (isFree ? '<span class="badge-free">' + esc(t("free_badge")) + '</span>' : '') + '</span>' +
+      '<span class="card__body">' +
+      '<span class="card__langs">' + langChips(p) + "</span>" +
+      '<span class="card__title">' + esc(pick(p.title)) + "</span>" +
+      '<span class="card__sub">' + esc(pick(p.sub)) + "</span>" +
+      '<span class="kwrow">' + kwChips(p, 2) + "</span>" +
+      '<span class="card__foot"><span class="card__price">' + esc(price) +
+      "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : (isFree ? t("free_badge") : "")) + "</small></span>" +
+      '<span class="card__go">' + esc(isFree ? t("free_section_cta") : t("card_buy")) + "</span></span>" +
+      "</span></button>";
+  }
+
+  function renderFree() {
+    var box = $("#freegrid");
+    if (!box) return;
+    box.innerHTML = STORE.products.filter(function (p) { return p.cat === "free"; }).map(cardHtml).join("");
   }
 
   /* ------------------------------------------------ modal */
@@ -261,6 +273,26 @@
     metaBits.push(esc(t("editions") + ": " + langsText(p)));
     if (p.langs.length === 4) metaBits.push(esc(t("all_langs")));
 
+    var freeHtml = "";
+    if (p.free) {
+      var dl = LANGS.map(function (l) {
+        if (!p.free[l]) return "";
+        return '<a class="dlbtn" target="_blank" rel="noopener" href="' + esc(p.free[l]) + '">' +
+          '<b>' + esc(STORE.langLabel[l]) + '</b><small>ZIP · ' + esc((p.freeSize || {})[l] || "") + "</small></a>";
+      }).join("");
+      freeHtml = '<div class="freedl"><h3>' + esc(t("free_dl_title")) + '</h3><div class="freedl__grid">' + dl +
+        "</div><p>" + esc(t("free_dl_note")) + "</p></div>";
+      if (p.paid && p.paid.length) {
+        var rows = p.paid.map(function (id) {
+          var t2 = STORE.products.filter(function (x) { return x.id === id; })[0];
+          if (!t2) return "";
+          return '<li><a href="#/p/' + id + '">' + esc(pick(t2.title)) + "</a> <span>" +
+            esc(priceFor(t2, lang)) + "</span></li>";
+        }).join("");
+        freeHtml += '<div class="paidnext"><h3>' + esc(t("free_paid_title")) + "</h3><ul>" + rows + "</ul></div>";
+      }
+    }
+
     var html =
       '<div class="pd">' +
         '<div class="pd__gallery">' +
@@ -277,6 +309,7 @@
           '<div class="pd__meta">' + metaBits.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
           '<div class="pd__price"><b>' + esc(price) + "</b>" + (priceNote ? "<small>" + esc(priceNote) + "</small>" : "") + "</div>" +
           editionNotice +
+          freeHtml +
           '<div class="section"><h3><i>1</i>' + esc(t("modal_s1")) + "</h3><p>" + esc(pick(p.hook)) + "</p></div>" +
           '<div class="section"><h3><i>2</i>' + esc(t("modal_s2")) + "</h3><p>" + esc((STORE.why[p.cat] || STORE.why.kit)[lang] || (STORE.why[p.cat] || STORE.why.kit).en) + "</p></div>" +
           '<div class="section"><h3><i>3</i>' + esc(t("modal_s3")) + "</h3><ul class='inside'>" +
@@ -408,6 +441,11 @@
       }, 120);
     });
     $("#grid").addEventListener("click", function (e) {
+      var card = e.target.closest(".card");
+      if (card) openProduct(card.dataset.id);
+    });
+    var fg = $("#freegrid");
+    if (fg) fg.addEventListener("click", function (e) {
       var card = e.target.closest(".card");
       if (card) openProduct(card.dataset.id);
     });

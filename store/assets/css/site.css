@@ -318,3 +318,44 @@ button{font:inherit;color:inherit;cursor:pointer}
   .pdone__media{position:sticky;top:80px}
   .pdone__media>img{max-height:70vh;object-fit:contain;margin:0 auto}
 }
+
+/* ---------------- free samples (2026-12-16) */
+.btn--free{background:linear-gradient(160deg,#1E8A70,#12574A);color:#F3FBF6;box-shadow:var(--shadow);border-color:#12574A}
+.btn--free:hover{background:linear-gradient(160deg,#22A083,#146653)}
+.freeshow{padding:10px 0 34px}
+.freeshow__badge{
+  align-self:flex-start;display:inline-block;background:#12574A;color:#F3FBF6;
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;
+}
+.grid--free{grid-template-columns:repeat(auto-fit,minmax(268px,1fr));margin-top:4px}
+.card--free{border-color:#BFD8CB;box-shadow:0 1px 2px rgba(18,87,74,.08),0 10px 26px rgba(18,87,74,.10)}
+.card--free:hover{border-color:#8FBFAA}
+.card--free .card__price{color:#12574A}
+.badge-free{
+  position:absolute;right:10px;top:10px;background:#12574A;color:#F3FBF6;
+  font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;
+  box-shadow:0 4px 14px rgba(18,87,74,.28);
+}
+.chip--free{background:#12574A;border-color:#12574A;color:#F3FBF6}
+.chip--free em{color:#BFE0D2!important}
+.chip--free[aria-selected="true"]{background:#0E4638;border-color:#0E4638}
+.freedl{
+  margin:18px 0 4px;padding:16px 16px 12px;border:1px solid #BFD8CB;border-radius:14px;
+  background:linear-gradient(160deg,#F2FAF6,#E6EFEA);
+}
+.freedl h3{margin:0 0 10px;font-size:14.5px;letter-spacing:-.01em;color:#12574A}
+.freedl__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.dlbtn{
+  display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:11px;
+  background:#fff;border:1px solid #CFE3D6;transition:transform .14s,border-color .16s;
+}
+.dlbtn:hover{transform:translateY(-1px);border-color:#12574A}
+.dlbtn b{font-size:13.5px;color:#12574A}
+.dlbtn small{font-size:11px;color:var(--muted)}
+.freedl p{margin:10px 0 0;font-size:12px;color:#3E5A50}
+.paidnext{margin:14px 0 6px}
+.paidnext h3{margin:0 0 8px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.paidnext ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.paidnext li{display:flex;gap:8px;align-items:baseline;font-size:13.2px}
+.paidnext li a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.paidnext li span{color:var(--muted);font-size:12px;white-space:nowrap}

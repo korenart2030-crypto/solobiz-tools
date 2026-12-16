@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 11편, 4개국어 생활회화 1종, 신작 7종 — 총 83종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "무료 체험판 3종(0원)부터 실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 11편, 4개국어 생활회화 1종, 신작 7종 — 총 86종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -54,7 +54,15 @@ window.STORE = {
    "conv_fmt": "4개 언어 오디오 + HTML 재생기",
    "close": "닫기",
    "prev": "이전",
-   "next": "다음"
+   "next": "다음",
+   "free_badge": "무료",
+   "free_section_title": "무료 체험판 3종 — 0원, 회원가입 없이 바로",
+   "free_section_lede": "유료 못지않게 만든 표본 3종을 값 없이 올렸습니다. 고정비 누수 진단 계산기(도구 2종·A4 6쪽), AI 프롬프트 15선(A4 37쪽), 혈당·수면 7일 리셋(A4 36쪽) — 네 언어 그대로, 인터넷 없이 열립니다.",
+   "free_section_cta": "무료 3종 보기",
+   "free_dl_title": "무료 다운로드 — 언어를 고르세요",
+   "free_dl_note": "회원가입도 결제도 없습니다. ZIP을 받아 압축을 풀면 바로 열립니다.",
+   "free_paid_title": "이 무료판 다음에 — 유료 본품",
+   "free_zero": "0원"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -63,7 +71,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 11 four-language fairy tales, the four-language conversation phrasebook and 7 new books — 83 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. Checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "Three free samples at $0, then 21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 11 four-language fairy tales, the four-language conversation phrasebook and 7 new books — 86 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -109,7 +117,15 @@ window.STORE = {
    "conv_fmt": "4 language audio + HTML player",
    "close": "Close",
    "prev": "Previous",
-   "next": "Next"
+   "next": "Next",
+   "free_badge": "FREE",
+   "free_section_title": "Three free samples — $0, no account, straight download",
+   "free_section_lede": "Three samples built to the same standard as the paid titles, at no price at all: the fixed-cost leak check (two tools, six A4 pages), fifteen AI prompts (37 A4 pages) and the seven-day blood-sugar and sleep reset (36 A4 pages) — in four languages, opening offline.",
+   "free_section_cta": "See the three free samples",
+   "free_dl_title": "Free download — pick a language",
+   "free_dl_note": "No sign-up and no checkout. Unzip and open.",
+   "free_paid_title": "After this sample — the paid editions",
+   "free_zero": "$0"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -118,7 +134,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話11編・4か国語の日常会話1種、新刊7種 — 計83点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "無料お試し3点（0円）から、実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話11編・4か国語の日常会話1種、新刊7種 — 計86点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -164,7 +180,15 @@ window.STORE = {
    "conv_fmt": "4言語音声 ＋ HTMLプレーヤー",
    "close": "閉じる",
    "prev": "前へ",
-   "next": "次へ"
+   "next": "次へ",
+   "free_badge": "無料",
+   "free_section_title": "無料お試し3種 — 0円、会員登録なしですぐ",
+   "free_section_lede": "有料版と同じ基準で作った見本3種を無料で公開しました。固定費のムダ診断ツール（2種・A4 6ページ）、AIプロンプト15選（A4 37ページ）、血糖と睡眠の7日リセット（A4 36ページ）— 4言語のまま、通信なしで開けます。",
+   "free_section_cta": "無料3種を見る",
+   "free_dl_title": "無料ダウンロード — 言語を選んでください",
+   "free_dl_note": "会員登録も決済もありません。ZIPを解凍すればすぐ開けます。",
+   "free_paid_title": "この無料版の次に — 有料版",
+   "free_zero": "0円"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -173,7 +197,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、11 种四语童话、四语日常会话 1 种、7 本新书——共 83 件。选择语言后，标题、说明、价格、封面都会切换到该语言。付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "3 份 $0 免费试读，加上 21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、11 种四语童话、四语日常会话 1 种、7 本新书——共 86 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -219,10 +243,36 @@ window.STORE = {
    "conv_fmt": "四种语言音频 ＋ HTML 播放器",
    "close": "关闭",
    "prev": "上一张",
-   "next": "下一张"
+   "next": "下一张",
+   "free_badge": "免费",
+   "free_section_title": "免费试读 3 份 —— $0，无需注册，直接下载",
+   "free_section_lede": "三份按有料版同样标准做的样本，免费发布：固定支出漏损诊断（2 个工具·A4 6 页）、AI 提示词 15 选（A4 37 页）、血糖与睡眠 7 天重置（A4 36 页）——四种语言，断网也能打开。",
+   "free_section_cta": "查看三份免费版",
+   "free_dl_title": "免费下载——选择语言",
+   "free_dl_note": "无需注册，也不用付款。下载 ZIP 解压即可打开。",
+   "free_paid_title": "这份免费版之后——有料版",
+   "free_zero": "$0"
   }
  },
  "cats": {
+  "free": {
+   "kr": {
+    "label": "무료 체험판 (0원)",
+    "blurb": "먼저 써 보고 결정하는 3종 — 회원가입 없이 바로 다운로드"
+   },
+   "en": {
+    "label": "Free samples ($0)",
+    "blurb": "Three full samples to try before you buy — download in one tap, no account"
+   },
+   "jp": {
+    "label": "無料お試し (0円)",
+    "blurb": "買う前にまず3冊を無料で — 会員登録なしでそのままダウンロード"
+   },
+   "cn": {
+    "label": "免费试读 ($0)",
+    "blurb": "先免费用三份再决定——无需注册，直接下载"
+   }
+  },
   "kit": {
    "kr": {
     "label": "실무 키트",
@@ -369,6 +419,7 @@ window.STORE = {
   }
  },
  "catOrder": [
+  "free",
   "kit",
   "hitkit",
   "biz",
@@ -379,6 +430,12 @@ window.STORE = {
   "new"
  ],
  "why": {
+  "free": {
+   "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+   "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
+   "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+   "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+  },
   "kit": {
    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
@@ -429,6 +486,12 @@ window.STORE = {
   }
  },
  "who": {
+  "free": {
+   "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
+   "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
+   "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
+   "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+  },
   "kit": {
    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
@@ -5036,19 +5099,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/calm-boundary-kr-0.webp",
-     "assets/previews/calm-boundary-kr-1.webp"
+     "assets/previews/calm-boundary-kr-1.webp",
+     "assets/previews/calm-boundary-kr-2.webp"
     ],
     "en": [
      "assets/previews/calm-boundary-en-0.webp",
-     "assets/previews/calm-boundary-en-1.webp"
+     "assets/previews/calm-boundary-en-1.webp",
+     "assets/previews/calm-boundary-en-2.webp"
     ],
     "jp": [
      "assets/previews/calm-boundary-jp-0.webp",
-     "assets/previews/calm-boundary-jp-1.webp"
+     "assets/previews/calm-boundary-jp-1.webp",
+     "assets/previews/calm-boundary-jp-2.webp"
     ],
     "cn": [
      "assets/previews/calm-boundary-cn-0.webp",
-     "assets/previews/calm-boundary-cn-1.webp"
+     "assets/previews/calm-boundary-cn-1.webp",
+     "assets/previews/calm-boundary-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -5253,19 +5320,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/contract-shield-kr-0.webp",
-     "assets/previews/contract-shield-kr-1.webp"
+     "assets/previews/contract-shield-kr-1.webp",
+     "assets/previews/contract-shield-kr-2.webp"
     ],
     "en": [
      "assets/previews/contract-shield-en-0.webp",
-     "assets/previews/contract-shield-en-1.webp"
+     "assets/previews/contract-shield-en-1.webp",
+     "assets/previews/contract-shield-en-2.webp"
     ],
     "jp": [
      "assets/previews/contract-shield-jp-0.webp",
-     "assets/previews/contract-shield-jp-1.webp"
+     "assets/previews/contract-shield-jp-1.webp",
+     "assets/previews/contract-shield-jp-2.webp"
     ],
     "cn": [
      "assets/previews/contract-shield-cn-0.webp",
-     "assets/previews/contract-shield-cn-1.webp"
+     "assets/previews/contract-shield-cn-1.webp",
+     "assets/previews/contract-shield-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -5468,19 +5539,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/digital-asset-playbook-kr-0.webp",
-     "assets/previews/digital-asset-playbook-kr-1.webp"
+     "assets/previews/digital-asset-playbook-kr-1.webp",
+     "assets/previews/digital-asset-playbook-kr-2.webp"
     ],
     "en": [
      "assets/previews/digital-asset-playbook-en-0.webp",
-     "assets/previews/digital-asset-playbook-en-1.webp"
+     "assets/previews/digital-asset-playbook-en-1.webp",
+     "assets/previews/digital-asset-playbook-en-2.webp"
     ],
     "jp": [
      "assets/previews/digital-asset-playbook-jp-0.webp",
-     "assets/previews/digital-asset-playbook-jp-1.webp"
+     "assets/previews/digital-asset-playbook-jp-1.webp",
+     "assets/previews/digital-asset-playbook-jp-2.webp"
     ],
     "cn": [
      "assets/previews/digital-asset-playbook-cn-0.webp",
-     "assets/previews/digital-asset-playbook-cn-1.webp"
+     "assets/previews/digital-asset-playbook-cn-1.webp",
+     "assets/previews/digital-asset-playbook-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -5685,19 +5760,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/everyday-defense-kr-0.webp",
-     "assets/previews/everyday-defense-kr-1.webp"
+     "assets/previews/everyday-defense-kr-1.webp",
+     "assets/previews/everyday-defense-kr-2.webp"
     ],
     "en": [
      "assets/previews/everyday-defense-en-0.webp",
-     "assets/previews/everyday-defense-en-1.webp"
+     "assets/previews/everyday-defense-en-1.webp",
+     "assets/previews/everyday-defense-en-2.webp"
     ],
     "jp": [
      "assets/previews/everyday-defense-jp-0.webp",
-     "assets/previews/everyday-defense-jp-1.webp"
+     "assets/previews/everyday-defense-jp-1.webp",
+     "assets/previews/everyday-defense-jp-2.webp"
     ],
     "cn": [
      "assets/previews/everyday-defense-cn-0.webp",
-     "assets/previews/everyday-defense-cn-1.webp"
+     "assets/previews/everyday-defense-cn-1.webp",
+     "assets/previews/everyday-defense-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -5903,19 +5982,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/first-year-numbers-kr-0.webp",
-     "assets/previews/first-year-numbers-kr-1.webp"
+     "assets/previews/first-year-numbers-kr-1.webp",
+     "assets/previews/first-year-numbers-kr-2.webp"
     ],
     "en": [
      "assets/previews/first-year-numbers-en-0.webp",
-     "assets/previews/first-year-numbers-en-1.webp"
+     "assets/previews/first-year-numbers-en-1.webp",
+     "assets/previews/first-year-numbers-en-2.webp"
     ],
     "jp": [
      "assets/previews/first-year-numbers-jp-0.webp",
-     "assets/previews/first-year-numbers-jp-1.webp"
+     "assets/previews/first-year-numbers-jp-1.webp",
+     "assets/previews/first-year-numbers-jp-2.webp"
     ],
     "cn": [
      "assets/previews/first-year-numbers-cn-0.webp",
-     "assets/previews/first-year-numbers-cn-1.webp"
+     "assets/previews/first-year-numbers-cn-1.webp",
+     "assets/previews/first-year-numbers-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6120,19 +6203,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/money-leaks-kr-0.webp",
-     "assets/previews/money-leaks-kr-1.webp"
+     "assets/previews/money-leaks-kr-1.webp",
+     "assets/previews/money-leaks-kr-2.webp"
     ],
     "en": [
      "assets/previews/money-leaks-en-0.webp",
-     "assets/previews/money-leaks-en-1.webp"
+     "assets/previews/money-leaks-en-1.webp",
+     "assets/previews/money-leaks-en-2.webp"
     ],
     "jp": [
      "assets/previews/money-leaks-jp-0.webp",
-     "assets/previews/money-leaks-jp-1.webp"
+     "assets/previews/money-leaks-jp-1.webp",
+     "assets/previews/money-leaks-jp-2.webp"
     ],
     "cn": [
      "assets/previews/money-leaks-cn-0.webp",
-     "assets/previews/money-leaks-cn-1.webp"
+     "assets/previews/money-leaks-cn-1.webp",
+     "assets/previews/money-leaks-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6335,19 +6422,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/one-line-biz-kr-0.webp",
-     "assets/previews/one-line-biz-kr-1.webp"
+     "assets/previews/one-line-biz-kr-1.webp",
+     "assets/previews/one-line-biz-kr-2.webp"
     ],
     "en": [
      "assets/previews/one-line-biz-en-0.webp",
-     "assets/previews/one-line-biz-en-1.webp"
+     "assets/previews/one-line-biz-en-1.webp",
+     "assets/previews/one-line-biz-en-2.webp"
     ],
     "jp": [
      "assets/previews/one-line-biz-jp-0.webp",
-     "assets/previews/one-line-biz-jp-1.webp"
+     "assets/previews/one-line-biz-jp-1.webp",
+     "assets/previews/one-line-biz-jp-2.webp"
     ],
     "cn": [
      "assets/previews/one-line-biz-cn-0.webp",
-     "assets/previews/one-line-biz-cn-1.webp"
+     "assets/previews/one-line-biz-cn-1.webp",
+     "assets/previews/one-line-biz-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6554,19 +6645,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/quiet-closer-kr-0.webp",
-     "assets/previews/quiet-closer-kr-1.webp"
+     "assets/previews/quiet-closer-kr-1.webp",
+     "assets/previews/quiet-closer-kr-2.webp"
     ],
     "en": [
      "assets/previews/quiet-closer-en-0.webp",
-     "assets/previews/quiet-closer-en-1.webp"
+     "assets/previews/quiet-closer-en-1.webp",
+     "assets/previews/quiet-closer-en-2.webp"
     ],
     "jp": [
      "assets/previews/quiet-closer-jp-0.webp",
-     "assets/previews/quiet-closer-jp-1.webp"
+     "assets/previews/quiet-closer-jp-1.webp",
+     "assets/previews/quiet-closer-jp-2.webp"
     ],
     "cn": [
      "assets/previews/quiet-closer-cn-0.webp",
-     "assets/previews/quiet-closer-cn-1.webp"
+     "assets/previews/quiet-closer-cn-1.webp",
+     "assets/previews/quiet-closer-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6769,19 +6864,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/two-hour-focus-kr-0.webp",
-     "assets/previews/two-hour-focus-kr-1.webp"
+     "assets/previews/two-hour-focus-kr-1.webp",
+     "assets/previews/two-hour-focus-kr-2.webp"
     ],
     "en": [
      "assets/previews/two-hour-focus-en-0.webp",
-     "assets/previews/two-hour-focus-en-1.webp"
+     "assets/previews/two-hour-focus-en-1.webp",
+     "assets/previews/two-hour-focus-en-2.webp"
     ],
     "jp": [
      "assets/previews/two-hour-focus-jp-0.webp",
-     "assets/previews/two-hour-focus-jp-1.webp"
+     "assets/previews/two-hour-focus-jp-1.webp",
+     "assets/previews/two-hour-focus-jp-2.webp"
     ],
     "cn": [
      "assets/previews/two-hour-focus-cn-0.webp",
-     "assets/previews/two-hour-focus-cn-1.webp"
+     "assets/previews/two-hour-focus-cn-1.webp",
+     "assets/previews/two-hour-focus-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -6984,19 +7083,23 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/zero-ad-regulars-kr-0.webp",
-     "assets/previews/zero-ad-regulars-kr-1.webp"
+     "assets/previews/zero-ad-regulars-kr-1.webp",
+     "assets/previews/zero-ad-regulars-kr-2.webp"
     ],
     "en": [
      "assets/previews/zero-ad-regulars-en-0.webp",
-     "assets/previews/zero-ad-regulars-en-1.webp"
+     "assets/previews/zero-ad-regulars-en-1.webp",
+     "assets/previews/zero-ad-regulars-en-2.webp"
     ],
     "jp": [
      "assets/previews/zero-ad-regulars-jp-0.webp",
-     "assets/previews/zero-ad-regulars-jp-1.webp"
+     "assets/previews/zero-ad-regulars-jp-1.webp",
+     "assets/previews/zero-ad-regulars-jp-2.webp"
     ],
     "cn": [
      "assets/previews/zero-ad-regulars-cn-0.webp",
-     "assets/previews/zero-ad-regulars-cn-1.webp"
+     "assets/previews/zero-ad-regulars-cn-1.webp",
+     "assets/previews/zero-ad-regulars-cn-2.webp"
     ]
    },
    "catLabel": {
@@ -7203,11 +7306,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/stock-chart-starter-kr-0.webp",
-     "assets/previews/stock-chart-starter-kr-1.webp"
+     "assets/previews/stock-chart-starter-kr-1.webp",
+     "assets/previews/stock-chart-starter-kr-2.webp"
     ],
     "en": [
      "assets/previews/stock-chart-starter-en-0.webp",
-     "assets/previews/stock-chart-starter-en-1.webp"
+     "assets/previews/stock-chart-starter-en-1.webp",
+     "assets/previews/stock-chart-starter-en-2.webp"
     ],
     "jp": [
      "assets/previews/stock-chart-starter-jp-0.webp",
@@ -7431,11 +7536,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/health-diabetes-kr-0.webp",
-     "assets/previews/health-diabetes-kr-1.webp"
+     "assets/previews/health-diabetes-kr-1.webp",
+     "assets/previews/health-diabetes-kr-2.webp"
     ],
     "en": [
      "assets/previews/health-diabetes-en-0.webp",
-     "assets/previews/health-diabetes-en-1.webp"
+     "assets/previews/health-diabetes-en-1.webp",
+     "assets/previews/health-diabetes-en-2.webp"
     ],
     "jp": [
      "assets/previews/health-diabetes-jp-0.webp",
@@ -7659,11 +7766,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/health-hypertension-kr-0.webp",
-     "assets/previews/health-hypertension-kr-1.webp"
+     "assets/previews/health-hypertension-kr-1.webp",
+     "assets/previews/health-hypertension-kr-2.webp"
     ],
     "en": [
      "assets/previews/health-hypertension-en-0.webp",
-     "assets/previews/health-hypertension-en-1.webp"
+     "assets/previews/health-hypertension-en-1.webp",
+     "assets/previews/health-hypertension-en-2.webp"
     ],
     "jp": [
      "assets/previews/health-hypertension-jp-0.webp",
@@ -7886,11 +7995,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/health-hyperlipidemia-kr-0.webp",
-     "assets/previews/health-hyperlipidemia-kr-1.webp"
+     "assets/previews/health-hyperlipidemia-kr-1.webp",
+     "assets/previews/health-hyperlipidemia-kr-2.webp"
     ],
     "en": [
      "assets/previews/health-hyperlipidemia-en-0.webp",
-     "assets/previews/health-hyperlipidemia-en-1.webp"
+     "assets/previews/health-hyperlipidemia-en-1.webp",
+     "assets/previews/health-hyperlipidemia-en-2.webp"
     ],
     "jp": [
      "assets/previews/health-hyperlipidemia-jp-0.webp",
@@ -8114,11 +8225,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/health-aging-kr-0.webp",
-     "assets/previews/health-aging-kr-1.webp"
+     "assets/previews/health-aging-kr-1.webp",
+     "assets/previews/health-aging-kr-2.webp"
     ],
     "en": [
      "assets/previews/health-aging-en-0.webp",
-     "assets/previews/health-aging-en-1.webp"
+     "assets/previews/health-aging-en-1.webp",
+     "assets/previews/health-aging-en-2.webp"
     ],
     "jp": [
      "assets/previews/health-aging-jp-0.webp",
@@ -8338,11 +8451,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/food-korean-kr-0.webp",
-     "assets/previews/food-korean-kr-1.webp"
+     "assets/previews/food-korean-kr-1.webp",
+     "assets/previews/food-korean-kr-2.webp"
     ],
     "en": [
      "assets/previews/food-korean-en-0.webp",
-     "assets/previews/food-korean-en-1.webp"
+     "assets/previews/food-korean-en-1.webp",
+     "assets/previews/food-korean-en-2.webp"
     ],
     "jp": [
      "assets/previews/food-korean-jp-0.webp",
@@ -8562,11 +8677,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/food-chinese-kr-0.webp",
-     "assets/previews/food-chinese-kr-1.webp"
+     "assets/previews/food-chinese-kr-1.webp",
+     "assets/previews/food-chinese-kr-2.webp"
     ],
     "en": [
      "assets/previews/food-chinese-en-0.webp",
-     "assets/previews/food-chinese-en-1.webp"
+     "assets/previews/food-chinese-en-1.webp",
+     "assets/previews/food-chinese-en-2.webp"
     ],
     "jp": [
      "assets/previews/food-chinese-jp-0.webp",
@@ -8781,11 +8898,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/food-western-kr-0.webp",
-     "assets/previews/food-western-kr-1.webp"
+     "assets/previews/food-western-kr-1.webp",
+     "assets/previews/food-western-kr-2.webp"
     ],
     "en": [
      "assets/previews/food-western-en-0.webp",
-     "assets/previews/food-western-en-1.webp"
+     "assets/previews/food-western-en-1.webp",
+     "assets/previews/food-western-en-2.webp"
     ],
     "jp": [
      "assets/previews/food-western-jp-0.webp",
@@ -9010,11 +9129,13 @@ window.STORE = {
    "previews": {
     "kr": [
      "assets/previews/food-world-kr-0.webp",
-     "assets/previews/food-world-kr-1.webp"
+     "assets/previews/food-world-kr-1.webp",
+     "assets/previews/food-world-kr-2.webp"
     ],
     "en": [
      "assets/previews/food-world-en-0.webp",
-     "assets/previews/food-world-en-1.webp"
+     "assets/previews/food-world-en-1.webp",
+     "assets/previews/food-world-en-2.webp"
     ],
     "jp": [
      "assets/previews/food-world-jp-0.webp",
@@ -18788,6 +18909,687 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
+   }
+  },
+  {
+   "id": "free-money-leak-kit",
+   "cat": "free",
+   "kind": "kit",
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
+   "title": {
+    "kr": "[무료] 월 고정비·구독·숨은 지출 3분 진단 & 절감 계산기 (2종)",
+    "en": "[FREE] Fixed costs, subscriptions & hidden charges — 3-minute check + savings calculator",
+    "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種）",
+    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具）"
+   },
+   "sub": {
+    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함.",
+    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet.",
+    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。",
+    "cn": "填八行，自动算出每月与每年白花的钱、5年机会成本、该先取消哪一个。离线HTML，手机电脑通用，附A4执行表。"
+   },
+   "hook": {
+    "kr": "구독이 열 개를 넘는데 어디에 얼마를 내는지 답하지 못하겠습니까. 이 무료판은 여덟 줄을 받아 월·연 낭비액과 5년 기회비용을 계산하고, 무엇부터 해지할지 순서까지 정해 줍니다. 설치도 회원가입도 없습니다.",
+    "en": "Ten subscriptions, and you could not say what each one costs. This free kit takes eight lines and returns the monthly and yearly leak, the five-year opportunity cost, and the order in which to cancel. No install, no account.",
+    "jp": "サブスクが10個を超え、どこにいくら払っているか答えられませんか。この無料版は8行から月・年のムダ額と5年の機会費用を出し、どれから解約するか順番まで決めます。インストールも会員登録も不要です。",
+    "cn": "订阅超过十个，却说不出每个多少钱？这份免费工具只要八行，就算出每月与每年白花的钱、5年机会成本，并排出先取消哪一个。不用安装，不用注册。"
+   },
+   "inside": {
+    "kr": [
+     "① 구독·고정비 누수 진단 계산기 — 월·연 낭비액, 5년 복리 기회비용, 해지 우선순위 자동 계산",
+     "② 통신비·보험·생활비 절감 시뮬레이터 — 줄일 수 있는 항목을 금액순으로 정렬",
+     "A4 인쇄용 실행표 6쪽 — 마지막 1쪽이 7·14·30일 체크표",
+     "오프라인 HTML — 입력한 숫자는 브라우저 밖으로 나가지 않습니다"
+    ],
+    "en": [
+     "① Subscription and fixed-cost leak check — monthly and yearly waste, five-year compound opportunity cost, cancel order",
+     "② Phone, insurance and living-cost simulator — the items you can cut, sorted by amount",
+     "Six A4 pages to print — the last one is a 7/14/30-day action checklist",
+     "Offline HTML — what you type never leaves your browser"
+    ],
+    "jp": [
+     "① サブスク・固定費のムダ診断 — 月・年のムダ額、5年の複利機会費用、解約の優先順位を自動計算",
+     "② 通信費・保険・生活費の節約シミュレーター — 減らせる項目を金額順に並べる",
+     "A4印刷用の実行表6ページ — 最後の1ページが7・14・30日のチェック表",
+     "オフラインHTML — 入力した数字はブラウザの外に出ません"
+    ],
+    "cn": [
+     "① 订阅与固定支出漏损诊断——每月与每年白花的钱、5年复利机会成本、取消顺序自动算出",
+     "② 通信、保险、生活开销节省模拟——按金额排出可以砍掉的项",
+     "A4 可打印执行表 6 页——最后一页是 7/14/30 天检查表",
+     "离线 HTML——输入的数字不会离开浏览器"
+    ]
+   },
+   "price": {
+    "kr": "₩0",
+    "en": "$0",
+    "jp": "¥0",
+    "cn": "$0"
+   },
+   "price_note": {
+    "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
+    "en": "Free ($0) · download now, no account needed",
+    "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
+    "cn": "免费发布（$0）· 无需注册，直接下载"
+   },
+   "buy": {},
+   "free": {
+    "kr": "https://korenart.kr/store/free/Free-Money-Leak-Kit-KR-v1.0.zip",
+    "en": "https://korenart.kr/store/free/Free-Money-Leak-Kit-EN-v1.0.zip",
+    "jp": "https://korenart.kr/store/free/Free-Money-Leak-Kit-JP-v1.0.zip",
+    "cn": "https://korenart.kr/store/free/Free-Money-Leak-Kit-CN-v1.0.zip"
+   },
+   "freeSize": {
+    "kr": "790 KB",
+    "en": "824 KB",
+    "jp": "839 KB",
+    "cn": "828 KB"
+   },
+   "facts": {
+    "tools": 2,
+    "pages": 6
+   },
+   "paid": [
+    "subscription-cut-kit",
+    "money-leaks",
+    "salary-split-plan"
+   ],
+   "rawKw": {
+    "kr": [
+     "구독 정리",
+     "고정비 절감",
+     "숨은 지출",
+     "절약 계산기"
+    ],
+    "en": [
+     "subscription audit",
+     "cut fixed costs",
+     "hidden charges",
+     "savings calculator"
+    ]
+   },
+   "spec": {
+    "kr": "ZIP · HTML 도구 2종 (오프라인) · A4 6쪽",
+    "en": "ZIP · HTML 도구 2종 (오프라인) · A4 6쪽",
+    "jp": "ZIP · HTML 도구 2종 (오프라인) · A4 6쪽",
+    "cn": "ZIP · HTML 도구 2종 (오프라인) · A4 6쪽"
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线"
+    ]
+   },
+   "why": {
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+   },
+   "who": {
+    "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
+    "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
+    "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
+    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+   },
+   "offer": {
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
+    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+   },
+   "kw": {
+    "kr": [
+     "구독 정리",
+     "고정비 절감",
+     "숨은 지출",
+     "절약 계산기"
+    ],
+    "en": [
+     "subscription audit",
+     "cut fixed costs",
+     "hidden charges",
+     "savings calculator"
+    ],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线",
+     "【免费】固定支出",
+     "订阅"
+    ]
+   },
+   "seoTitle": {
+    "kr": "[무료] 월 고정비·구독·숨은 지출 3분 진단 & 절감 계산기 (2종) | 구독 정리 · 고정비 절감",
+    "en": "[FREE] Fixed costs, subscriptions & hidden charges — 3-minute check + savings calculator | subscription audit…",
+    "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種） | 無料 · お試し",
+    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具） | 免费 · 试读"
+   },
+   "seoDesc": {
+    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절감 · 숨은 지출. SoloBiz Tools.",
+    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet. — subscription audit · cut fixed costs · hidden charges. SoloBiz Tools.",
+    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。 — 無料 · お試し · 節約. SoloBiz Tools.",
+    "cn": "填八行，自动算出每月与每年白花的钱、5年机会成本、该先取消哪一个。离线HTML，手机电脑通用，附A4执行表。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/free-money-leak-kit-kr-card.webp",
+    "big_kr": "assets/covers/free-money-leak-kit-kr.webp",
+    "en": "assets/covers/free-money-leak-kit-en-card.webp",
+    "big_en": "assets/covers/free-money-leak-kit-en.webp",
+    "jp": "assets/covers/free-money-leak-kit-jp-card.webp",
+    "big_jp": "assets/covers/free-money-leak-kit-jp.webp",
+    "cn": "assets/covers/free-money-leak-kit-cn-card.webp",
+    "big_cn": "assets/covers/free-money-leak-kit-cn.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/free-money-leak-kit-kr-0.webp",
+     "assets/previews/free-money-leak-kit-kr-1.webp",
+     "assets/previews/free-money-leak-kit-kr-2.webp"
+    ],
+    "en": [
+     "assets/previews/free-money-leak-kit-en-0.webp",
+     "assets/previews/free-money-leak-kit-en-1.webp",
+     "assets/previews/free-money-leak-kit-en-2.webp"
+    ],
+    "jp": [
+     "assets/previews/free-money-leak-kit-jp-0.webp",
+     "assets/previews/free-money-leak-kit-jp-1.webp",
+     "assets/previews/free-money-leak-kit-jp-2.webp"
+    ],
+    "cn": [
+     "assets/previews/free-money-leak-kit-cn-0.webp",
+     "assets/previews/free-money-leak-kit-cn-1.webp",
+     "assets/previews/free-money-leak-kit-cn-2.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "무료 체험판 (0원)",
+    "en": "Free samples ($0)",
+    "jp": "無料お試し (0円)",
+    "cn": "免费试读 ($0)"
+   }
+  },
+  {
+   "id": "free-ai-prompts-15",
+   "cat": "free",
+   "kind": "book",
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
+   "title": {
+    "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기",
+    "en": "[FREE] 15 AI Prompts You Can Paste Right Now — halve the work",
+    "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に",
+    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半"
+   },
+   "sub": {
+    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB.",
+    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB.",
+    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。",
+    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋EPUB。"
+   },
+   "hook": {
+    "kr": "AI에게 무엇을 물어야 할지 몰라서 검색창만 열었다 닫은 적이 있습니까. 이 무료판은 실제 업무 장면에서 쓴 프롬프트 15개를 전문 그대로 싣고, 같은 요청을 어떻게 쓰면 결과가 달라지는지를 Before/After 표로 붙였습니다.",
+    "en": "You opened the box, typed nothing, and closed it. This free book prints fifteen prompts exactly as they were used in real work, each next to a Before/After table that shows what changes when the request is written properly.",
+    "jp": "AIに何を聞けばいいか分からず、入力欄を開いて閉じたことはありませんか。この無料版は実際の仕事で使った15個を全文そのまま載せ、同じ依頼がどう書くと結果が変わるかをBefore/After表で並べました。",
+    "cn": "不知道让 AI 做什么，打开输入框又关掉过吗？这本免费书把真实工作场景里用过的 15 个提示词全文照登，并配上 Before/After 对照表，说明同一个请求换个写法结果会差多少。"
+   },
+   "inside": {
+    "kr": [
+     "프롬프트 15개 전문 + Before/After 표",
+     "되묻기 3회·템플릿 3칸 등 요청의 구조",
+     "7일 적용 캘린더와 점검 체크리스트",
+     "A4 PDF 37쪽 + EPUB · 4개국어(한국어·영어·일본어·중국어)"
+    ],
+    "en": [
+     "Fifteen full prompts with Before/After tables",
+     "The structure of a request: three follow-ups, three template fields",
+     "A seven-day calendar and checklist",
+     "A4 PDF, 37 pages + EPUB · four languages"
+    ],
+    "jp": [
+     "プロンプト15個の全文とBefore/After表",
+     "問い返し3回・テンプレート3欄という依頼の構造",
+     "7日間カレンダーとチェックリスト",
+     "A4 PDF 37ページ ＋ EPUB ・4か国語"
+    ],
+    "cn": [
+     "15个提示词全文与Before/After表",
+     "追问三次、模板三格的请求结构",
+     "七天应用日历与检查清单",
+     "A4 PDF 37 页 ＋ EPUB · 四种语言"
+    ]
+   },
+   "price": {
+    "kr": "₩0",
+    "en": "$0",
+    "jp": "¥0",
+    "cn": "$0"
+   },
+   "price_note": {
+    "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
+    "en": "Free ($0) · download now, no account needed",
+    "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
+    "cn": "免费发布（$0）· 无需注册，直接下载"
+   },
+   "buy": {},
+   "free": {
+    "kr": "https://korenart.kr/store/free/Free-AI-Prompts-15-KR-v1.0.zip",
+    "en": "https://korenart.kr/store/free/Free-AI-Prompts-15-EN-v1.0.zip",
+    "jp": "https://korenart.kr/store/free/Free-AI-Prompts-15-JP-v1.0.zip",
+    "cn": "https://korenart.kr/store/free/Free-AI-Prompts-15-CN-v1.0.zip"
+   },
+   "freeSize": {
+    "kr": "2.4 MB",
+    "en": "2.1 MB",
+    "jp": "3.4 MB",
+    "cn": "3.4 MB"
+   },
+   "facts": {
+    "pages": 37,
+    "prompts": 15
+   },
+   "paid": [
+    "ai-workflow",
+    "ai-writing-income",
+    "prompt-workbench-kit"
+   ],
+   "rawKw": {
+    "kr": [
+     "AI 프롬프트",
+     "챗GPT 업무 활용",
+     "회의록 자동화",
+     "무료 프롬프트"
+    ],
+    "en": [
+     "free AI prompts",
+     "ChatGPT prompts",
+     "meeting notes",
+     "productivity"
+    ]
+   },
+   "spec": {
+    "kr": "PDF 37쪽 + EPUB",
+    "en": "PDF 37 pages + EPUB",
+    "jp": "PDF 37ページ ＋ EPUB",
+    "cn": "PDF 37 页 ＋ EPUB"
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线"
+    ]
+   },
+   "why": {
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+   },
+   "who": {
+    "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
+    "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
+    "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
+    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+   },
+   "offer": {
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
+    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+   },
+   "kw": {
+    "kr": [
+     "AI 프롬프트",
+     "챗GPT 업무 활용",
+     "회의록 자동화",
+     "무료 프롬프트"
+    ],
+    "en": [
+     "free AI prompts",
+     "ChatGPT prompts",
+     "meeting notes",
+     "productivity"
+    ],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン",
+     "仕事の時間を半分に"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线",
+     "让工作时间减半"
+    ]
+   },
+   "seoTitle": {
+    "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기 | AI 프롬프트 · 챗GPT 업무 활용",
+    "en": "[FREE] 15 AI Prompts You Can Paste Right Now — halve the work | free AI prompts · ChatGPT prompts",
+    "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に | 無料 · お試し",
+    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半 | 免费 · 试读"
+   },
+   "seoDesc": {
+    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB. — AI 프롬프트 · 챗GPT 업무 활용 · 회의록 자동화. SoloBiz Tools.",
+    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB. — free AI prompts · ChatGPT prompts · meeting notes. SoloBiz Tools.",
+    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
+    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋EPUB。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/free-ai-prompts-15-kr-card.webp",
+    "big_kr": "assets/covers/free-ai-prompts-15-kr.webp",
+    "en": "assets/covers/free-ai-prompts-15-en-card.webp",
+    "big_en": "assets/covers/free-ai-prompts-15-en.webp",
+    "jp": "assets/covers/free-ai-prompts-15-jp-card.webp",
+    "big_jp": "assets/covers/free-ai-prompts-15-jp.webp",
+    "cn": "assets/covers/free-ai-prompts-15-cn-card.webp",
+    "big_cn": "assets/covers/free-ai-prompts-15-cn.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/free-ai-prompts-15-kr-0.webp",
+     "assets/previews/free-ai-prompts-15-kr-1.webp",
+     "assets/previews/free-ai-prompts-15-kr-2.webp"
+    ],
+    "en": [
+     "assets/previews/free-ai-prompts-15-en-0.webp",
+     "assets/previews/free-ai-prompts-15-en-1.webp",
+     "assets/previews/free-ai-prompts-15-en-2.webp"
+    ],
+    "jp": [
+     "assets/previews/free-ai-prompts-15-jp-0.webp",
+     "assets/previews/free-ai-prompts-15-jp-1.webp",
+     "assets/previews/free-ai-prompts-15-jp-2.webp"
+    ],
+    "cn": [
+     "assets/previews/free-ai-prompts-15-cn-0.webp",
+     "assets/previews/free-ai-prompts-15-cn-1.webp",
+     "assets/previews/free-ai-prompts-15-cn-2.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "무료 체험판 (0원)",
+    "en": "Free samples ($0)",
+    "jp": "無料お試し (0円)",
+    "cn": "免费试读 ($0)"
+   }
+  },
+  {
+   "id": "free-blood-sugar-sleep-reset",
+   "cat": "free",
+   "kind": "book",
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
+   "title": {
+    "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋",
+    "en": "[FREE] The 7-Day Blood Sugar & Sleep Reset",
+    "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット",
+    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置"
+   },
+   "sub": {
+    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB.",
+    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB.",
+    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。",
+    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋EPUB。"
+   },
+   "hook": {
+    "kr": "점심을 먹고 두 시간 뒤가 늘 무겁고, 새벽 세 시에 눈이 떠집니까. 이 무료판은 그 두 가지를 같은 뿌리에서 다룹니다 — 첫 세 젓가락의 순서, 한 접시의 비율, 식후 10분, 그리고 잠들기 전 90분의 빛과 온도.",
+    "en": "Two hours after lunch you are heavy again, and you wake at three. This free guide treats both from one root: the order of your first three bites, the ratio on the plate, ten minutes after eating, and the light and temperature of the last ninety minutes.",
+    "jp": "昼食の2時間後に必ず重く、明け方3時に目が覚める。この無料版はその二つを同じ根から扱います — 最初の三口の順番、一皿の比率、食後10分、そして寝る前90分の光と温度。",
+    "cn": "午饭后两小时总是发沉，凌晨三点又醒。这份免费指南把这两件事放在同一个根上处理——前三口的顺序、一盘的比例、饭后十分钟，以及睡前九十分钟的光和温度。"
+   },
+   "inside": {
+    "kr": [
+     "첫 세 젓가락·한 접시 비율·식후 10분",
+     "저녁 90분 루틴(빛·온도·카페인)과 7일 실행표",
+     "4개국 음식 조합표와 진료가 필요한 신호 5가지",
+     "A4 PDF 36쪽 + EPUB · 의료 면책과 진료 기준 명시"
+    ],
+    "en": [
+     "First three bites, one-plate ratio, ten-minute walk",
+     "The last ninety minutes: light, temperature, caffeine, plus a 7-day sheet",
+     "A four-cuisine food table and the five signals that need a doctor",
+     "A4 PDF, 36 pages + EPUB · with the medical disclaimer and referral criteria"
+    ],
+    "jp": [
+     "最初の三口・一皿の比率・食後10分",
+     "夜の90分ルーティン（光・温度・カフェイン）と7日実行表",
+     "4か国の食事組み合わせ表と受診が必要なサイン5つ",
+     "A4 PDF 36ページ ＋ EPUB ・医療免責と受診基準を明記"
+    ],
+    "cn": [
+     "前三口、一盘比例、饭后十分钟",
+     "睡前九十分钟（光·温度·咖啡因）与七天执行表",
+     "四国饮食搭配表与五条需要就医的信号",
+     "A4 PDF 36 页 ＋ EPUB · 已注明医疗免责与就医标准"
+    ]
+   },
+   "price": {
+    "kr": "₩0",
+    "en": "$0",
+    "jp": "¥0",
+    "cn": "$0"
+   },
+   "price_note": {
+    "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
+    "en": "Free ($0) · download now, no account needed",
+    "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
+    "cn": "免费发布（$0）· 无需注册，直接下载"
+   },
+   "buy": {},
+   "free": {
+    "kr": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-KR-v1.0.zip",
+    "en": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-EN-v1.0.zip",
+    "jp": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-JP-v1.0.zip",
+    "cn": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-CN-v1.0.zip"
+   },
+   "freeSize": {
+    "kr": "2.5 MB",
+    "en": "2.2 MB",
+    "jp": "3.4 MB",
+    "cn": "3.4 MB"
+   },
+   "facts": {
+    "pages": 36
+   },
+   "paid": [
+    "gut-health-reset",
+    "deep-sleep-routine",
+    "blood-test-decoder",
+    "burnout-reset-21"
+   ],
+   "rawKw": {
+    "kr": [
+     "혈당 스파이크",
+     "식곤증",
+     "새벽 각성",
+     "7일 리셋"
+    ],
+    "en": [
+     "blood sugar spike",
+     "food coma",
+     "wake at 3am",
+     "7-day reset"
+    ]
+   },
+   "spec": {
+    "kr": "PDF 36쪽 + EPUB",
+    "en": "PDF 36 pages + EPUB",
+    "jp": "PDF 36ページ ＋ EPUB",
+    "cn": "PDF 36 页 ＋ EPUB"
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线"
+    ]
+   },
+   "why": {
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+   },
+   "who": {
+    "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
+    "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
+    "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
+    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+   },
+   "offer": {
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
+    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+   },
+   "kw": {
+    "kr": [
+     "혈당 스파이크",
+     "식곤증",
+     "새벽 각성",
+     "7일 리셋"
+    ],
+    "en": [
+     "blood sugar spike",
+     "food coma",
+     "wake at 3am",
+     "7-day reset"
+    ],
+    "jp": [
+     "無料",
+     "お試し",
+     "節約",
+     "オフライン"
+    ],
+    "cn": [
+     "免费",
+     "试读",
+     "省钱",
+     "离线",
+     "【免费】血糖波动",
+     "饭后困倦"
+    ]
+   },
+   "seoTitle": {
+    "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋 | 혈당 스파이크 · 식곤증",
+    "en": "[FREE] The 7-Day Blood Sugar & Sleep Reset | blood sugar spike · food coma",
+    "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット | 無料 · お試し",
+    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置 | 免费 · 试读"
+   },
+   "seoDesc": {
+    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB. — 혈당 스파이크 · 식곤증 · 새벽 각성. SoloBiz Tools.",
+    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB. — blood sugar spike · food coma · wake at 3am. SoloBiz Tools.",
+    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
+    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋EPUB。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card.webp",
+    "big_kr": "assets/covers/free-blood-sugar-sleep-reset-kr.webp",
+    "en": "assets/covers/free-blood-sugar-sleep-reset-en-card.webp",
+    "big_en": "assets/covers/free-blood-sugar-sleep-reset-en.webp",
+    "jp": "assets/covers/free-blood-sugar-sleep-reset-jp-card.webp",
+    "big_jp": "assets/covers/free-blood-sugar-sleep-reset-jp.webp",
+    "cn": "assets/covers/free-blood-sugar-sleep-reset-cn-card.webp",
+    "big_cn": "assets/covers/free-blood-sugar-sleep-reset-cn.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/free-blood-sugar-sleep-reset-kr-0.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-kr-1.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-kr-2.webp"
+    ],
+    "en": [
+     "assets/previews/free-blood-sugar-sleep-reset-en-0.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-en-1.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-en-2.webp"
+    ],
+    "jp": [
+     "assets/previews/free-blood-sugar-sleep-reset-jp-0.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-jp-1.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-jp-2.webp"
+    ],
+    "cn": [
+     "assets/previews/free-blood-sugar-sleep-reset-cn-0.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-cn-1.webp",
+     "assets/previews/free-blood-sugar-sleep-reset-cn-2.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "무료 체험판 (0원)",
+    "en": "Free samples ($0)",
+    "jp": "無料お試し (0円)",
+    "cn": "免费试读 ($0)"
    }
   }
  ]
