@@ -631,7 +631,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/fXUbadh"
     },
     "en": {
      "store": "payhip",
@@ -832,7 +832,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/asw4U15"
     },
     "en": {
      "store": "payhip",
@@ -1035,7 +1035,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/HuhMRYk"
     },
     "en": {
      "store": "payhip",
@@ -1238,7 +1238,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/5ATTLh0"
     },
     "en": {
      "store": "payhip",
@@ -1445,7 +1445,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/6dygxIF"
     },
     "en": {
      "store": "payhip",
@@ -1649,7 +1649,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/gWk9HUc"
     },
     "en": {
      "store": "payhip",
@@ -1851,7 +1851,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/KHaoNOG"
     },
     "en": {
      "store": "payhip",
@@ -2055,7 +2055,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/aYPzAlx"
     },
     "en": {
      "store": "payhip",
@@ -2258,7 +2258,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/nUjh7hX"
     },
     "en": {
      "store": "payhip",
@@ -2459,7 +2459,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/VQKWP00"
     },
     "en": {
      "store": "payhip",
@@ -2660,7 +2660,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/6LxkUR6"
     },
     "en": {
      "store": "payhip",
@@ -2863,7 +2863,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/D1DiQxK"
     },
     "en": {
      "store": "payhip",
@@ -3065,7 +3065,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/TADKFz9"
     },
     "en": {
      "store": "payhip",
@@ -3267,7 +3267,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/XrSdL0s"
     },
     "en": {
      "store": "payhip",
@@ -3471,7 +3471,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/HbbbSE1"
     },
     "en": {
      "store": "payhip",
@@ -3676,7 +3676,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/Vp4rJSk"
     },
     "en": {
      "store": "payhip",
@@ -3881,7 +3881,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/gmUOidS"
     },
     "en": {
      "store": "payhip",
@@ -4082,7 +4082,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/0EhFiUV"
     },
     "en": {
      "store": "payhip",
@@ -4283,7 +4283,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/EDYOMin"
     },
     "en": {
      "store": "payhip",
@@ -4484,7 +4484,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/GW67cqP"
     },
     "en": {
      "store": "payhip",
@@ -4685,7 +4685,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/HStWrlA"
     },
     "en": {
      "store": "payhip",
@@ -4905,7 +4905,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/PkZ7lSj"
     },
     "en": {
      "store": "payhip",
@@ -5121,7 +5121,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/fVnCNGe"
     },
     "en": {
      "store": "payhip",
@@ -5338,7 +5338,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/NHXTIcd"
     },
     "en": {
      "store": "payhip",
@@ -5553,7 +5553,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/mOiZ4hn"
     },
     "en": {
      "store": "payhip",
@@ -5770,7 +5770,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/vWQunBV"
     },
     "en": {
      "store": "payhip",
@@ -5988,7 +5988,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/w3o0ZTj"
     },
     "en": {
      "store": "payhip",
@@ -6205,7 +6205,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/4llbdtQ"
     },
     "en": {
      "store": "payhip",
@@ -6420,7 +6420,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/X4WeBWl"
     },
     "en": {
      "store": "payhip",
@@ -6639,7 +6639,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/PUv8Fmt"
     },
     "en": {
      "store": "payhip",
@@ -6854,7 +6854,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/HVA0frl"
     },
     "en": {
      "store": "payhip",
@@ -7073,7 +7073,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/9BRAFHb"
     },
     "en": {
      "store": "payhip",
@@ -7294,7 +7294,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/PrNpd2f"
     },
     "en": {
      "store": "payhip",
@@ -7522,7 +7522,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/gtaSUzC"
     },
     "en": {
      "store": "payhip",
@@ -7750,7 +7750,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/9KNWrQt"
     },
     "en": {
      "store": "payhip",
@@ -7977,7 +7977,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/BkaBQMe"
     },
     "en": {
      "store": "payhip",
@@ -8201,7 +8201,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/wlnyc6I"
     },
     "en": {
      "store": "payhip",
@@ -8425,7 +8425,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/pIMDrmY"
     },
     "en": {
      "store": "payhip",
@@ -8645,7 +8645,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/UbocQgV"
     },
     "en": {
      "store": "payhip",
@@ -8872,7 +8872,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/K7JduUe"
     },
     "en": {
      "store": "payhip",
@@ -9339,7 +9339,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/TmFqF4Z"
     },
     "en": {
      "store": "payhip",
@@ -9803,7 +9803,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/luwsQ4X"
     },
     "en": {
      "store": "payhip",
@@ -10035,7 +10035,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/M9WzvJa"
     },
     "en": {
      "store": "payhip",
@@ -10267,7 +10267,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/E8XO6XW"
     },
     "en": {
      "store": "payhip",
@@ -10499,7 +10499,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/GaQgQLb"
     },
     "en": {
      "store": "payhip",
@@ -10731,7 +10731,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/HztZZCl"
     },
     "en": {
      "store": "payhip",
@@ -11195,7 +11195,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/aonVowG"
     },
     "en": {
      "store": "payhip",
@@ -11675,7 +11675,7 @@ window.STORE = {
    "buy": {
     "kr": {
      "store": "littly",
-     "url": "https://litt.ly/solobiztools"
+     "url": "https://litt.ly/solobiztools/sale/kHvaevs"
     },
     "en": {
      "store": "pocketsflow",
