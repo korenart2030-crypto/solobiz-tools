@@ -318,7 +318,7 @@
       }).join("") + "</div>" : "";
       sampleHtml = '<div class="smp" id="pdSample"><h3>' + esc(t("sample_title")) + '</h3>' +
         '<p class="smp__sub">' + esc(t("sample_note")) + '</p>' +
-        '<audio id="pdAudio" controls preload="none" src="' + esc(p.sample[cur]) + '"></audio>' +
+        '<audio id="pdAudio" controls preload="metadata" src="' + esc(p.sample[cur]) + '"></audio>' +
         sbtns +
         '<p class="smp__more"><a href="' + esc(STORE.samplesIndex || "samples/index.html") + '">' +
         esc(t("sample_all")) + " →</a></p></div>";
