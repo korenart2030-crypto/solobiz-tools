@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보너스 시트 — 플랫폼 수수료 요약표 + 가격 역산 워크시트 | SoloBiz Tools</title>
+<meta name="description" content="리틀리·크몽·Payhip·Gumroad·BOOTH·Whop·Creem 수수료를 한 장에. 내 가격에서 실수령을 계산하고, 목표 순이익에서 판매가를 역산하는 A4 워크시트. 무료.">
+<link rel="canonical" href="https://korenart.kr/store/free/bonus/">
+<style>
+:root{--ink:#15170F;--muted:#6C6F63;--line:#E2DAC7;--paper:#FBF8F0;--card:#FFFDF6;--green:#12574A;--gold:#B58420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR","Hiragino Sans","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--green)}
+.kicker{display:inline-block;background:#E6EFEA;color:var(--green);font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:999px}
+h1{font-size:clamp(24px,3.6vw,32px);margin:14px 0 6px;letter-spacing:-.02em}
+.lede{color:#3A3E33;margin:0 0 22px;max-width:64ch}
+h2{font-size:17px;margin:26px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13.4px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#F2EDDE;font-size:12px;color:#4A4E42}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12.4px;color:var(--muted);margin:8px 0 0}
+.ws td{border-bottom:1px dashed var(--line)}
+.ws input{border:0;border-bottom:1px dotted #C9C0A6;width:100%;font:inherit;font-size:13.4px;background:transparent;padding:2px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.box ol{margin:0;padding-left:18px;font-size:14px}
+.box li{margin-bottom:6px}
+.cta{background:var(--green);color:#F6F3E8;border-radius:14px;padding:20px 22px;margin:24px 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.cta a{background:#F0D49B;color:#2B2208;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:12.5px;color:var(--muted)}
+@media print{
+ body{background:#fff;font-size:10.5pt}.wrap{padding:0}
+ .cta,footer,.noprint{display:none}
+ table{font-size:9.5pt}th,td{padding:5px 6px}
+ h1{font-size:16pt}h2{font-size:11.5pt;margin:12pt 0 4pt}
+ .box{padding:8pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">무료 보너스 시트 · 2026-12-17 판</span>
+  <h1>플랫폼 수수료 요약표 + 가격 역산 워크시트</h1>
+  <p class="lede">같은 15,000원이라도 어디서 팔았느냐에 따라 손에 남는 돈이 다릅니다. 이 한 장을 인쇄해 두고, 가격을 정할 때마다 표에 숫자를 적어 보세요. 계산은 <a href="../fee-calculator/">무료 계산기</a>가 대신 해 줍니다.</p>
+
+  <h2>1. 플랫폼별 수수료 (2026-12-17 확인)</h2>
+  <table>
+    <thead><tr><th>플랫폼</th><th>플랫폼 수수료</th><th>결제 수수료</th><th class="r">15,000원 판매 시 실수령</th></tr></thead>
+    <tbody>
+      <tr><td>리틀리 (Littly)</td><td>5% + 부가세 10%</td><td>PG 2.9% + 부가세</td><td class="r">약 13,697원 (8.7%)</td></tr>
+      <tr><td>크몽 (Kmong)</td><td>16.4% (70만 원 이하) + 부가세</td><td>3.3% + 부가세</td><td class="r">약 11,750원 (21.7%)</td></tr>
+      <tr><td>Payhip (Free)</td><td>5%</td><td>2.9% + $0.30</td><td class="r">약 8.7%</td></tr>
+      <tr><td>Gumroad (직접 링크)</td><td>10% + $0.50</td><td>2.9% + $0.30</td><td class="r">12.9% + $0.80</td></tr>
+      <tr><td>Gumroad (디스커버)</td><td>30% 정액</td><td>포함</td><td class="r">30%</td></tr>
+      <tr><td>BOOTH (다운로드)</td><td>5.6% + 45엔</td><td>—</td><td class="r">엔화 기준 5.6% + ¥45</td></tr>
+      <tr><td>Whop</td><td>없음 (2026-08~)</td><td>2.7% + $0.30</td><td class="r">2.7% + $0.30</td></tr>
+      <tr><td>Creem</td><td>3.9% + $0.40 올인</td><td>포함</td><td class="r">3.9% + $0.40</td></tr>
+      <tr><td>Etsy (디지털)</td><td>$0.20 등록 + 6.5%</td><td>3% + $0.25</td><td class="r">약 9.5% + $0.45</td></tr>
+      <tr><td>itch.io</td><td>10% (조정 가능)</td><td>—</td><td class="r">10%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">요율은 바뀝니다. 결제 전에 각 플랫폼 공식 안내를 한 번 더 확인하세요. 부가세는 수수료에 붙는 10%를 뜻합니다.</p>
+
+  <h2>2. 내 가격 워크시트 (인쇄해서 직접 적기)</h2>
+  <table class="ws">
+    <thead><tr><th>항목</th><th class="r">A안</th><th class="r">B안</th><th class="r">C안</th></tr></thead>
+    <tbody>
+      <tr><td>표시가 (내가 정한 가격)</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td>플랫폼 수수료 (%)</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td>결제 수수료 (%) + 고정액</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td>수수료 합계 (원)</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td><b>실수령액</b></td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td>실효 수수료율 (%)</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td>월 판매 건수</td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+      <tr><td><b>월 순이익</b></td><td class="r"><input></td><td class="r"><input></td><td class="r"><input></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 역산 공식 (계산기가 쓰는 그 식)</h2>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>필요 판매가 = (목표 순이익 + 고정 수수료) ÷ (1 − 수수료율 합계)</b></p>
+    <p style="margin:0 0 8px;font-size:13.5px;color:#3A3E33">부가세가 수수료에 붙는 플랫폼(리틀리·크몽)은 수수료율에 1.1을 곱합니다. 예: 리틀리 (5% + 2.9%) × 1.1 = 8.69%.</p>
+    <p style="margin:0;font-size:13.5px;color:#3A3E33">예시: 리틀리에서 11,000원을 남기려면 → 11,000 ÷ (1 − 0.0869) = <b>12,047원</b> → 심리 가격 <b>12,900원</b>.</p>
+  </div>
+
+  <h2>4. 가격표를 쓰다가 자주 하는 실수</h2>
+  <div class="box"><ol>
+    <li>3,000원 이하 상품은 고정 수수료 때문에 실효 수수료율이 두 배가 됩니다. 저가 상품은 묶어서 파세요.</li>
+    <li>플랫폼을 바꾸면 같은 가격에도 실수령이 달라집니다. 옮기기 전에 표로 먼저 계산하세요.</li>
+    <li>목표 순이익을 먼저 정하고 가격을 역산하면, 쿠폰을 써도 마진이 무너지지 않습니다.</li>
+    <li>부가세 포함 가격에 수수료가 붙는지 확인하세요.</li>
+    <li>가격은 한 번에 올리지 말고, 리뷰가 쌓일 때 3%씩 올리세요.</li>
+  </ol></div>
+
+  <div class="cta noprint">
+    <div><b>이 표를 매번 계산하지 마세요.</b><br>무료 계산기에 숫자만 넣으면 실수령·필요 판매가·플랫폼 비교가 한 번에 나옵니다.</div>
+    <a href="../fee-calculator/">무료 계산기 열기 →</a>
+  </div>
+
+  <footer>
+    <p>SoloBiz Tools · KORENART (송중화) · <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a> · 개인·사업용 자유 사용, 재배포 시 출처 표기</p>
+    <p><a href="../">무료 자료 전체</a> · <a href="../../">스토어</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform">새 무료 툴 이메일로 받기</a></p>
+  </footer>
+</div>
+</body>
+</html>

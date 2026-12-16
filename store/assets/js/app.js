@@ -137,7 +137,7 @@
   function renderBundles() {
     $("#bundlegrid").innerHTML = STORE.bundles.map(function (b, i) {
       return '<article class="bundle' + (i === 0 ? " bundle--accent" : "") + '">' +
-        '<div class="bundle__price"><b>$' + b.usd + "</b><small>" + esc(t("bundle_currency")) + "</small></div>" +
+        '<div class="bundle__price"><b>' + (b.krw ? esc(b.krw) : "$" + b.usd) + "</b><small>$" + b.usd + " USD \u00b7 Payhip</small></div>" +
         "<h3>" + esc(pick(b.title)) + "</h3>" +
         "<p>" + esc(pick(b.sub)) + "</p>" +
         '<span class="save">' + esc(pick(b.save)) + "</span>" +

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>販売手数料・粗利の逆算計算機 — SoloBiz Tools</title>
+<meta name="description" content="手数料と粗利を逆算し、手取りと必要販売価格を出すオフライン計算機。11プラットフォームのプリセット、4言語対応。">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+ --ink:#14170F;--ink2:#33372C;--muted:#6F7367;--paper:#FAF7EE;--paper2:#F2EDDE;--card:#FFFDF7;
+ --line:#E3DBC6;--green:#12574A;--green2:#1B7A66;--soft:#E7EFEA;--gold:#A97A16;--goldsoft:#F1D9A2;
+ --bad:#A6301F;--badsoft:#F7E3DE;--radius:16px;--shadow:0 1px 2px rgba(20,23,15,.05),0 10px 30px rgba(20,23,15,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(18,87,74,.25)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDF7 0%,#FAF7EE 100%)}
+.badge{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px}
+.lede{color:var(--ink2);max-width:70ch;margin:0 0 16px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
+.chips li{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar label{font-size:13px;font-weight:700;color:var(--ink2)}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+select{width:auto;min-width:150px}
+button{font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--green);color:var(--green)}
+button.primary{background:var(--green);color:#F7F4E9;border-color:var(--green)}
+button.primary:hover{background:var(--green2);color:#fff}
+main{padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.field{display:flex;flex-direction:column;gap:5px}
+.field span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.fxbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fxbox summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+.fxbox p{font-size:12.5px;color:var(--muted);margin:8px 0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
+.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px}
+.kpi small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.kpi b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi.hot{background:var(--green);color:#F7F4E9}
+.kpi.hot small{color:rgba(247,244,233,.75)}
+.hook{margin:16px 0 0;padding:12px 14px;background:var(--badsoft);border-left:4px solid var(--bad);border-radius:0 10px 10px 0;font-size:14.5px;color:#5C1B11}
+.hook b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);font-weight:800;text-transform:none}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--paper2)}
+tr.sel{background:var(--soft)!important}
+tr.sel td{font-weight:700}
+tr.best td{color:var(--green)}
+tr.best td:first-child::after{content:" ★";color:var(--gold)}
+td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.out small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.out.accent{background:var(--green);border-color:var(--green);color:#F7F4E9}
+.out.accent small{color:rgba(247,244,233,.78)}
+.alt{margin-top:14px;font-size:14px;background:var(--soft);border-radius:10px;padding:11px 14px;color:#0E4438}
+.checklist{margin:14px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
+.checklist li{margin-bottom:7px}
+.cross{background:var(--paper2)}
+.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cross li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.cross li a{border:0}
+footer{padding:22px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:6px 0}
+.src{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.warn{color:var(--bad);font-weight:700}
+@media (max-width:560px){
+ h1{font-size:26px}.card{padding:17px}.kpi b,.out b{font-size:18px}
+ th,td{padding:7px 5px;font-size:13px}th:nth-child(2),td:nth-child(2){display:none}
+}
+@media print{
+ body{background:#fff;font-size:11pt}
+ .hero{background:#fff;border:0;padding:0 0 8pt}
+ .toolbar,.noprint,.cross,button{display:none!important}
+ .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:10pt;margin-bottom:8pt}
+ h1{font-size:18pt}h2{font-size:12.5pt}
+ .hook{background:#fff;border-left:3px solid #000}
+ .kpi,.out{background:#fff;border:1px solid #ccc}
+ .kpi.hot,.out.accent{background:#eee;color:#000}
+ table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="badge">無料配布・ツール完成版</span>
+  <h1>販売手数料・粗利の逆算計算機</h1>
+  <p class="lede">1,500円の商品を売って、口座にいくら残るでしょうか。Kmongは21.7%、Littlyは8.7%、Gumroadは12.9%＋$0.80を1件ごとに先に取ります。同じ商品・同じ価格でも、プラットフォームを変えるだけで1件あたりの手取りが千円以上変わります。この計算機は ①現在価格の手取り ②欲しい手取りから逆算した販売価格 ③プラットフォーム別の比較 ④月の目標利益に必要な価格 を1画面で出します。手数料率は自分で書き換えられ、インターネットなしで開きます。</p>
+  <ul class="chips"><li>オフライン動作</li><li>インストール・登録不要</li><li>スマホ・PC共用</li><li>A4印刷</li><li>11プラットフォーム</li></ul>
+  <div class="toolbar noprint">
+    <label for="cur">表示通貨</label>
+    <select id="cur"></select>
+    <button id="btnPrint" class="primary">A4印刷</button>
+    <button id="btnSave">書き出し</button>
+    <button id="btnLoad">読み込み</button>
+    <button id="btnReset">初期化</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>① 今の価格で、実際いくら残るか</h2>
+    <p class="hint">販売価格と月の販売数を入力してください。手数料は選んだプラットフォームの率で自動計算します。</p>
+    <div class="grid">
+      <label class="field"><span>販売価格</span><input type="number" id="price" step="any" min="0"></label>
+      <label class="field"><span>月の販売数</span><input type="number" id="monthly" step="1" min="0"></label>
+      <label class="field"><span>販売先</span><select id="pf"></select></label>
+      <label class="field"><span>税金・予備費 (%)</span><input type="number" id="taxPct" step="0.1" min="0"></label>
+    </div>
+    <p class="hint" id="presetNote" style="margin:10px 0 0"></p>
+    <details class="fxbox noprint" id="manual">
+      <summary>料率を自分で変更（手数料・固定費）</summary>
+      <div class="grid" style="margin-top:10px">
+        <label class="field"><span>プラットフォーム手数料 (%)</span><input type="number" id="mpf" step="0.1"></label>
+        <label class="field"><span>固定手数料</span><input type="number" id="mpfFix" step="0.01"></label>
+        <label class="field"><span>決済手数料 (%)</span><input type="number" id="mproc" step="0.1"></label>
+        <label class="field"><span>決済固定費</span><input type="number" id="mprocFix" step="0.01"></label>
+        <label class="field"><span>手数料の消費税 (%)</span><input type="number" id="mvat" step="0.1"></label>
+      </div>
+    </details>
+    <details class="fxbox noprint">
+      <summary>為替レート（固定手数料の換算用）</summary>
+      <p>ドル・円の固定手数料を表示通貨に直すときだけ使います。</p>
+      <div class="grid">
+        <label class="field"><span>1 USD = ? KRW</span><input type="number" id="fxUSD" step="1"></label>
+        <label class="field"><span>100 JPY = ? KRW</span><input type="number" id="fxJPY" step="1"></label>
+        <label class="field"><span>1 CNY = ? KRW</span><input type="number" id="fxCNY" step="1"></label>
+      </div>
+    </details>
+    <div class="kpis">
+      <div class="kpi hot"><small>1件の手取り</small><b id="k1">—</b></div>
+      <div class="kpi"><small>1件の手数料</small><b id="k2">—</b></div>
+      <div class="kpi"><small>実効手数料率</small><b id="k3">—</b></div>
+      <div class="kpi"><small>月の手取り</small><b id="k4">—</b></div>
+      <div class="kpi"><small>年間手数料</small><b id="k5">—</b></div>
+    </div>
+    <p class="hook" id="hook"></p>
+    <table><thead><tr><th>手数料の内訳</th><th></th><th></th></tr></thead><tbody id="bdBody"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>② 目標の手取りから販売価格を逆算</h2>
+    <p class="hint">残したい金額を先に決めてください。手数料を上乗せした表示価格が出ます。</p>
+    <div class="grid">
+      <label class="field"><span>1件あたり目標手取り</span><input type="number" id="target" step="any" min="0"></label>
+    </div>
+    <div class="outs">
+      <div class="out"><small>必要な販売価格（正確）</small><b id="p1">—</b></div>
+      <div class="out accent"><small>推奨表示価格</small><b id="p2">—</b></div>
+      <div class="out"><small>現在価格との差</small><b id="p3">—</b></div>
+      <div class="out"><small>その価格の手取り</small><b id="p4">—</b></div>
+    </div>
+    <p class="alt"><b>値上げしたくない場合</b> — <span id="altLine"></span></p>
+  </section>
+
+  <section class="card">
+    <h2>③ 同じ価格、プラットフォーム別の手取り</h2>
+    <p class="hint">行を押すとそのプラットフォームで計算し直します。固定手数料は下のレートで換算しています。</p>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>プラットフォーム</th><th>実効手数料</th><th>1件の手数料</th><th>1件の手取り</th><th>月の手取り</th></tr></thead>
+      <tbody id="cmpBody"></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>④ 月の目標利益に必要な価格</h2>
+    <p class="hint">目標を先に決め、1件でいくら残すべきかを逆算します。</p>
+    <div class="grid">
+      <label class="field"><span>月の目標利益</span><input type="number" id="goal" step="any" min="0"></label>
+      <label class="field"><span>月の販売数</span><input type="number" id="count" step="1" min="1"></label>
+    </div>
+    <div class="outs">
+      <div class="out"><small>1件に必要な手取り</small><b id="m1">—</b></div>
+      <div class="out"><small>必要な販売価格</small><b id="m2">—</b></div>
+      <div class="out accent"><small>推奨表示価格</small><b id="m3">—</b></div>
+      <div class="out"><small>今の価格での月利益</small><b id="m4">—</b></div>
+      <div class="out"><small>目標までの不足</small><b id="m5" class="warn">—</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⑤ 値上げすると、いくら残るか</h2>
+    <p class="hint">一度に上げず、5%ずつ。同じ販売数で月の利益がどう変わるかがその場で分かります。</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>価格の変化</th><th>販売価格</th><th>1件の手取り</th><th>月の利益</th><th>目標との差</th></tr></thead><tbody id="marginBody"></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>⑥ 印刷して貼っておく</h2>
+    <table><thead><tr><th>価格決定のまとめ</th><th></th></tr></thead><tbody id="sumBody"></tbody></table>
+    <h2 style="font-size:16px;margin:18px 0 0">このページが防ぐ5つの失敗</h2>
+    <ul class="checklist"><li>500円以下の商品は固定手数料で実効率が倍になります。安い商品はまとめて売りましょう。</li><li>同じ価格でもプラットフォームで手取りが変わります。移す前にこの表で計算してください。</li><li>目標手取りを先に決めて逆算すれば、クーポンを使っても予定した粗利が崩れません。</li><li>税込価格に手数料がかかるか確認してください。LittlyとKmongは手数料に消費税10%が加算されます。</li><li>値上げは一度にせず、レビューが増えるたびに3%ずつ。そのたびこの計算機で確認しましょう。</li></ul>
+  </section>
+
+  <section class="card cross noprint">
+    <h2>次のステップ — この数字を実際の商品に当てる</h2>
+    <ul>
+      <li><a href="https://korenart.kr/store/bundle/">オールインワン3種（9,900〜14,900ウォン）</a></li>
+      <li><a href="https://korenart.kr/store/">全86点を見る</a></li>
+      <li><a href="mailto:korenart2030@gmail.com?subject=無料ツール・ボーナスシート請求">無料ボーナスシートを請求</a></li>
+      <li><a href="https://korenart.kr/store/samples/">15秒試聴</a></li>
+    </ul>
+    <p class="hint" style="margin:12px 0 0">新しい無料ツールとボーナスシートをメールでお送りします。スパムは送りません。</p>
+  </section>
+
+  <p class="cap" style="font-size:12.5px;color:var(--muted)">無料版 · 自由に共有してください</p>
+</main>
+
+<footer><div class="wrap">
+  <p class="src">料率は2026-12-17時点 · Littly 5%＋PG2.9%＋消費税, Kmong 16.4%＋3.3%＋消費税, Payhip 5%/2%/0%, Gumroad 10%＋$0.50＋カード2.9%＋$0.30, BOOTH 5.6%＋45円, Whop 2.7%＋$0.30, Creem 3.9%＋$0.40, Etsy 6.5%＋3%＋$0.25＋$0.20, itch.io 10%。料率は変わります。価格を決める前に公式ページで確認してください。</p>
+  <p>SoloBiz Tools · KORENART（宋重和）· 韓国 清州 · 個人・事業用に自由に使えます。再配布時は出典を明記してください。</p>
+</div></footer>
+<input type="file" id="fileIn" accept="application/json" hidden>
+<script>window.__L={"badge": "無料配布・ツール完成版", "h1": "販売手数料・粗利の逆算計算機", "lede": "1,500円の商品を売って、口座にいくら残るでしょうか。Kmongは21.7%、Littlyは8.7%、Gumroadは12.9%＋$0.80を1件ごとに先に取ります。同じ商品・同じ価格でも、プラットフォームを変えるだけで1件あたりの手取りが千円以上変わります。この計算機は ①現在価格の手取り ②欲しい手取りから逆算した販売価格 ③プラットフォーム別の比較 ④月の目標利益に必要な価格 を1画面で出します。手数料率は自分で書き換えられ、インターネットなしで開きます。", "chips": ["オフライン動作", "インストール・登録不要", "スマホ・PC共用", "A4印刷", "11プラットフォーム"], "print": "A4印刷", "save": "書き出し", "load": "読み込み", "reset": "初期化", "currency": "表示通貨", "fxTitle": "為替レート（固定手数料の換算用）", "fxNote": "ドル・円の固定手数料を表示通貨に直すときだけ使います。", "s1": "① 今の価格で、実際いくら残るか", "s1h": "販売価格と月の販売数を入力してください。手数料は選んだプラットフォームの率で自動計算します。", "price": "販売価格", "monthly": "月の販売数", "platform": "販売先", "taxPct": "税金・予備費 (%)", "k1": "1件の手取り", "k2": "1件の手数料", "k3": "実効手数料率", "k4": "月の手取り", "k5": "年間手数料", "hook": "この設定では年間 <b>{annual}</b> が手数料で消えます。1件あたり手元に残るのは <b>{net}</b> です。", "bd": "手数料の内訳", "r1": "表示価格", "r2": "プラットフォーム手数料", "r3": "決済・PG手数料", "r4": "消費税（手数料分）", "r5": "税金・予備費", "r6": "合計", "r7": "手取り", "s2": "② 目標の手取りから販売価格を逆算", "s2h": "残したい金額を先に決めてください。手数料を上乗せした表示価格が出ます。", "tn": "1件あたり目標手取り", "p1": "必要な販売価格（正確）", "p2": "推奨表示価格", "p3": "現在価格との差", "p4": "その価格の手取り", "alt": "値上げしたくない場合", "altLine": "{cur} の代わりに <b>{best}</b> に移すと1件あたり <b>{gain}</b> 多く残ります。", "altNone": "今のプラットフォームが最も有利です。", "s3": "③ 同じ価格、プラットフォーム別の手取り", "s3h": "行を押すとそのプラットフォームで計算し直します。固定手数料は下のレートで換算しています。", "c1": "プラットフォーム", "c2": "実効手数料", "c3": "1件の手数料", "c4": "1件の手取り", "c5": "月の手取り", "s4": "④ 月の目標利益に必要な価格", "s4h": "目標を先に決め、1件でいくら残すべきかを逆算します。", "mg": "月の目標利益", "cnt": "月の販売数", "m1": "1件に必要な手取り", "m2": "必要な販売価格", "m3": "推奨表示価格", "m4": "今の価格での月利益", "m5": "目標までの不足", "s5": "⑤ 値上げすると、いくら残るか", "s5h": "一度に上げず、5%ずつ。同じ販売数で月の利益がどう変わるかがその場で分かります。", "u1": "価格の変化", "u2": "販売価格", "u3": "1件の手取り", "u4": "月の利益", "u5": "目標との差", "uNow": "現在", "s6": "⑥ 印刷して貼っておく", "printHead": "価格決定のまとめ", "chkTitle": "このページが防ぐ5つの失敗", "chk": ["500円以下の商品は固定手数料で実効率が倍になります。安い商品はまとめて売りましょう。", "同じ価格でもプラットフォームで手取りが変わります。移す前にこの表で計算してください。", "目標手取りを先に決めて逆算すれば、クーポンを使っても予定した粗利が崩れません。", "税込価格に手数料がかかるか確認してください。LittlyとKmongは手数料に消費税10%が加算されます。", "値上げは一度にせず、レビューが増えるたびに3%ずつ。そのたびこの計算機で確認しましょう。"], "cross": "次のステップ — この数字を実際の商品に当てる", "cb": "オールインワン3種（9,900〜14,900ウォン）", "cs": "全86点を見る", "cbonus": "無料ボーナスシートを請求", "csam": "15秒試聴", "src": "料率は2026-12-17時点 · Littly 5%＋PG2.9%＋消費税, Kmong 16.4%＋3.3%＋消費税, Payhip 5%/2%/0%, Gumroad 10%＋$0.50＋カード2.9%＋$0.30, BOOTH 5.6%＋45円, Whop 2.7%＋$0.30, Creem 3.9%＋$0.40, Etsy 6.5%＋3%＋$0.25＋$0.20, itch.io 10%。料率は変わります。価格を決める前に公式ページで確認してください。", "lic": "SoloBiz Tools · KORENART（宋重和）· 韓国 清州 · 個人・事業用に自由に使えます。再配布時は出典を明記してください。", "mailCta": "ボーナスシートを受け取る（メール）", "mailSubject": "無料ツール・ボーナスシート請求", "bonusNote": "新しい無料ツールとボーナスシートをメールでお送りします。スパムは送りません。", "cap": "無料版 · 自由に共有してください", "margins": [40, 50, 60, 70, 80], "customName": "手入力", "customNote": "入力した料率で計算しています。"};window.__P=[{"key": "littly", "name": "리틀리", "cur": "KRW", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0, "list": 0, "vat": 10, "note": "手数料5%＋PG2.9%＋消費税10%。累計1,000万ウォン超で4%。"}, {"key": "kmong", "name": "크몽", "cur": "KRW", "pf": 16.4, "pfFix": 0, "proc": 3.3, "procFix": 0, "list": 0, "vat": 10, "note": "サービス利用料16.4%＋決済3.3%＋消費税10%＝約21.7%。"}, {"key": "payhip_free", "name": "Payhip 무료", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "Payhip手数料5%＋Stripe/PayPal 2.9%＋$0.30。"}, {"key": "payhip_plus", "name": "Payhip Plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "月$29＋2%＋決済2.9%＋$0.30。"}, {"key": "gumroad", "name": "Gumroad 직접", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "10%＋$0.50＋カード2.9%＋$0.30＝12.9%＋$0.80。"}, {"key": "gumroad_discover", "name": "Gumroad 디스커버", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "マーケット経由は一律30%（決済込み）。"}, {"key": "booth", "name": "BOOTH", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "ダウンロード商品は5.6%＋45円（切り上げ）。無料配布は0円。"}, {"key": "whop", "name": "Whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "note": "プラットフォーム手数料なし（2026年8月〜）＋カード2.7%＋$0.30。"}, {"key": "creem", "name": "Creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "3.9%＋$0.40（税務も代行）。"}, {"key": "etsy", "name": "Etsy 디지털", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "note": "出品$0.20＋6.5%＋決済3%＋$0.25。"}, {"key": "itchio", "name": "itch.io", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "既定の分配10%（変更可）。"}, {"key": "stripe", "name": "Stripe 직판", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "プラットフォームなし、カード決済2.9%＋$0.30のみ。"}];window.__CURDEF="JPY";window.__DEF={"price": 1500, "target": 1100, "goal": 1000000, "count": 120};</script>
+<script>
+var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEFAULTS=window.__DEF;
+var LOC={KRW:'ko-KR',USD:'en-US',JPY:'ja-JP',CNY:'zh-CN'};
+var SYM={KRW:'\u20A9',USD:'$',JPY:'\u00A5',CNY:'\u00A5'};
+var RATES={KRW:1,USD:1450,JPY:9.4,CNY:199};
+var state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:'',taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
+var KEY='sbt-fee-calc-v1';
+
+function $(s){return document.querySelector(s);}
+function num(id){var v=parseFloat($('#'+id).value);return isFinite(v)?v:0;}
+function setv(id,v){var el=$('#'+id);if(el)el.value=v;}
+function money(v,c){
+  if(!isFinite(v))return '\u2014';
+  c=c||state.cur;
+  try{return new Intl.NumberFormat(LOC[c],{style:'currency',currency:c,minimumFractionDigits:c==='USD'?2:0,maximumFractionDigits:c==='USD'?2:0}).format(v);}
+  catch(e){return (SYM[c]||'')+Math.round(v).toLocaleString();}
+}
+function pct(v,d){if(!isFinite(v))return '\u2014';return v.toFixed(d===undefined?1:d)+'%';}
+function fx(v,from,to){if(from===to)return v;return v*RATES[from]/RATES[to];}
+function preset(key){for(var i=0;i<P.length;i++){if(P[i].key===key)return P[i];}return P[0];}
+function cfg(){
+  var p=preset(state.platform);
+  var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),
+         list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
+  var man=$('#manual');
+  if((man&&man.open)||state.platform==='custom'){
+    o.pf=num('mpf');o.pfFix=num('mpfFix');o.proc=num('mproc');o.procFix=num('mprocFix');o.vat=num('mvat');
+    var mp=$('#mpf');
+    if(state.platform!=='custom'&&mp&&mp.dataset.dirty==='1')o.key='custom';
+  }
+  return o;
+}
+function fees(o,price){
+  var p=(+o.pf||0)/100,q=(+o.proc||0)/100;
+  var pctAll=p+q;
+  var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
+  var gross=price*pctAll+F;
+  var vat=gross*((+o.vat||0)/100);
+  var tax=price*((+state.taxPct||0)/100);
+  var total=gross+vat+tax;
+  if(total>price&&price>0)total=price;
+  var net=price-total;
+  return {price:price,pf:price*p+(+o.pfFix||0),proc:price*q+(+o.procFix||0),list:(+o.list||0),vat:vat,tax:tax,total:total,net:net,
+          eff:price>0?total/price*100:0,pctAll:pctAll,fixed:F};
+}
+function priceForNet(o,target){
+  var v=(+o.vat||0)/100, t=(+state.taxPct||0)/100;
+  var pctAll=(+o.pf||0)/100+(+o.proc||0)/100;
+  var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
+  var denom=1-pctAll*(1+v)-t;
+  if(denom<=0.0001)return NaN;
+  return (target+F*(1+v))/denom;
+}
+function friendly(v,c){
+  if(!isFinite(v)||v<=0)return 0;
+  c=c||state.cur;
+  if(c==='USD'){var x=Math.ceil(v*100)/100-0.01;if(x<0.99)x=0.99;return Math.round(x*100)/100;}
+  if(c==='KRW'){if(v<1000)return Math.ceil(v/100)*100;return Math.ceil(v/1000)*1000-100;}
+  if(c==='JPY'){return Math.ceil(v/100)*100;}
+  return Math.ceil(v);
+}
+
+function renderTable(price){
+  var rows=P.map(function(p){
+    var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
+    var f=fees(o,price);
+    return {p:p,f:f};
+  });
+  var best=rows.slice().sort(function(a,b){return b.f.net-a.f.net;})[0];
+  var html=rows.map(function(r){
+    var cls=(r.p.key===state.platform?'sel ':'')+(best&&r.p.key===best.p.key?'best':'');
+    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+r.p.name+'<small>'+(r.p.note||'')+'</small></td>'+
+      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.monthly)+'</td></tr>';
+  }).join('');
+  $('#cmpBody').innerHTML=html;
+  $('#cmpBody').querySelectorAll('tr').forEach(function(tr){
+    tr.addEventListener('click',function(){choosePlatform(tr.dataset.key);});
+  });
+  return best;
+}
+
+function choosePlatform(key){
+  state.platform=key;
+  var p=preset(key);
+  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
+  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
+  $('#pf').value=key;
+  $('#presetNote').textContent=p.note||'';
+  render();
+}
+
+function render(){
+  var o=cfg(), price=state.price, f=fees(o,price);
+  $('#k1').textContent=money(f.net);
+  $('#k2').textContent=money(f.total);
+  $('#k3').textContent=pct(f.eff);
+  $('#k4').textContent=money(f.net*state.monthly);
+  $('#k5').textContent=money(f.total*state.monthly*12);
+  var annual=f.total*state.monthly*12;
+  $('#hook').innerHTML=L.hook.replace('{annual}',money(annual)).replace('{net}',money(f.net));
+
+  var bd=[[L.r1,money(price),''],[L.r2,'\u2212'+money(f.pf),pct(o.pf)],
+          [L.r3,'\u2212'+money(f.proc),pct(o.proc)+(o.procFix?' + '+money(o.procFix):'')],
+          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.taxPct,0)],
+          [L.r6,'\u2212'+money(f.total),pct(f.eff)],[L.r7,money(f.net),pct(price>0?f.net/price*100:0)]];
+  $('#bdBody').innerHTML=bd.map(function(r,i){
+    var last=(i>=bd.length-2)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+last+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+
+  var need=priceForNet(o,state.target);
+  var rec=friendly(need);
+  var fRec=fees(o,rec);
+  $('#p1').textContent=isFinite(need)?money(need):'\u2014';
+  $('#p2').textContent=isFinite(rec)?money(rec):'\u2014';
+  var diff=need-price;
+  $('#p3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
+  $('#p4').textContent=money(fRec.net);
+
+  var best=renderTable(price);
+  if(best&&best.p.key!==state.platform){
+    var gain=best.f.net-f.net;
+    $('#altLine').innerHTML=L.altLine.replace('{cur}',preset(state.platform).name).replace('{best}',best.p.name).replace('{gain}',money(gain));
+  }else{
+    $('#altLine').textContent=L.altNone;
+  }
+
+  var needPer=state.count>0?state.goal/state.count:0;
+  var need2=priceForNet(o,needPer);
+  $('#m1').textContent=money(needPer);
+  $('#m2').textContent=isFinite(need2)?money(need2):'\u2014';
+  $('#m3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
+  var nowNet=f.net*state.monthly;
+  $('#m4').textContent=money(nowNet);
+  var gap=state.goal-nowNet;
+  $('#m5').textContent=(gap>0?money(gap):'\u2014');
+  $('#m5').parentNode.classList.toggle('warnbox',gap>0);
+
+  var steps=[-10,0,5,10,15,20];
+  $('#marginBody').innerHTML=steps.map(function(st){
+    var pp=state.price*(1+st/100);
+    var ff=fees(o,pp);
+    var lab=(st>0?'+':'')+st+'%';
+    var mnet=ff.net*state.monthly;
+    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.goal?'\u2713':money(state.goal-mnet))+'</td></tr>';
+  }).join('');
+
+  $('#sumBody').innerHTML=
+    '<tr><td>'+L.c1+'</td><td>'+preset(state.platform).name+'</td></tr>'+
+    '<tr><td>'+L.price+'</td><td>'+money(price)+'</td></tr>'+
+    '<tr><td>'+L.r6+'</td><td>'+money(f.total)+' ('+pct(f.eff)+')</td></tr>'+
+    '<tr><td>'+L.r7+'</td><td><b>'+money(f.net)+'</b></td></tr>'+
+    '<tr><td>'+L.p2+' ('+L.tn+' '+money(state.target)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
+    '<tr><td>'+L.m3+' ('+L.mg+' '+money(state.goal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+  save();
+}
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.platform){state=Object.assign(state,s);}}catch(e){}
+}
+function rnd(v,c){if(!isFinite(v))return 0;if(c==='USD')return Math.round(v*100)/100;return Math.round(v);}
+function changeCur(next){
+  if(!next||next===state.cur)return;
+  var k=RATES[state.cur]/RATES[next];
+  state.price=rnd(state.price*k,next);
+  state.target=rnd(state.target*k,next);
+  state.goal=rnd(state.goal*k,next);
+  state.cur=next;
+  sync();render();
+}
+function bind(){
+  $('#cur').addEventListener('change',function(){changeCur(this.value);});
+  ['price','monthly','taxPct','target','goal','count'].forEach(function(id){
+    $('#'+id).addEventListener('input',function(){
+      var m={price:'price',monthly:'monthly',taxPct:'taxPct',target:'target',goal:'goal',count:'count'};
+      state[m[id]]=num(id);render();
+    });
+  });
+  $('#pf').addEventListener('change',function(){choosePlatform(this.value);});
+  ['mpf','mpfFix','mproc','mprocFix','mvat'].forEach(function(id){
+    $('#'+id).addEventListener('input',function(){this.dataset.dirty='1';state.platform='custom';$('#pf').value='custom';$('#presetNote').textContent=L.customNote||'';render();});
+  });
+  ['fxUSD','fxJPY','fxCNY'].forEach(function(id){
+    $('#'+id).addEventListener('input',function(){
+      RATES.USD=num('fxUSD')||1450;RATES.JPY=(num('fxJPY')||940)/100;RATES.CNY=num('fxCNY')||199;render();
+    });
+  });
+  $('#btnPrint').addEventListener('click',function(){window.print();});
+  $('#btnReset').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:window.__FIRST,taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
+    sync();render();
+  });
+  $('#btnSave').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fee-calc-backup.json';a.click();
+  });
+  $('#btnLoad').addEventListener('click',function(){$('#fileIn').click();});
+  $('#fileIn').addEventListener('change',function(){
+    var f=this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.platform){state=Object.assign(state,s);sync();render();}}catch(e){}};
+    r.readAsText(f);
+  });
+}
+function sync(){
+  $('#cur').value=state.cur;
+  setv('price',state.price);setv('monthly',state.monthly);setv('taxPct',state.taxPct);
+  setv('target',state.target);setv('goal',state.goal);setv('count',state.count);
+  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*100));setv('fxCNY',RATES.CNY);
+  var p=preset(state.platform);
+  $('#pf').value=state.platform;$('#presetNote').textContent=p.note||'';
+  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
+  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
+}
+function boot(){
+  load();
+  var opts=P.map(function(p){return '<option value="'+p.key+'">'+p.name+'</option>';}).join('')+'<option value="custom">'+(L.customName||'Custom')+'</option>';
+  $('#pf').innerHTML=opts;
+  $('#cur').innerHTML=['KRW','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+  window.__FIRST=state.platform||P[0].key;
+  if(!state.platform)state.platform=window.__FIRST;
+  bind();sync();render();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+</script>
+</body>
+</html>

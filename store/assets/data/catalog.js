@@ -1,5 +1,5 @@
 window.STORE = {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "ui": {
   "kr": {
    "brand_sub": "코렌아트 · 솔로비즈툴즈",
@@ -12,8 +12,8 @@ window.STORE = {
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
-   "bundle_title": "묶음팩 3종 — 한 번 결제로 전부",
-   "bundle_lede": "Payhip에서 USD로 결제합니다. 파일은 결제 즉시 내려받고, 평생 소장합니다.",
+   "bundle_title": "묶음팩 — 주제별 3종 + 전집",
+   "bundle_lede": "Payhip에서 USD로 결제하고, 파일은 결제 즉시 내려받아 평생 소장합니다. 원화는 환산 기준입니다.",
    "bundle_buy": "묶음팩 구매",
    "bundle_currency": "USD · Payhip",
    "search_ph": "상품명·키워드 검색 (예: 혈당, 동화, 계산기, negotiation)",
@@ -56,8 +56,8 @@ window.STORE = {
    "prev": "이전",
    "next": "다음",
    "free_badge": "무료",
-   "free_section_title": "무료 체험판 3종 — 0원, 회원가입 없이 바로",
-   "free_section_lede": "유료 못지않게 만든 표본 3종을 값 없이 올렸습니다. 고정비 누수 진단 계산기(도구 2종·A4 6쪽), AI 프롬프트 15선(A4 37쪽), 혈당·수면 7일 리셋(A4 36쪽) — 네 언어 그대로, 인터넷 없이 열립니다.",
+   "free_section_title": "무료 5종 — 0원, 회원가입 없이 바로",
+   "free_section_lede": "수수료 역산 계산기, 4개국어 동화 1편, 고정비 진단, AI 프롬프트, 혈당·수면 리셋 — 네 언어로 20개 파일. 이메일을 남기면 새 무료 툴과 보너스 시트도 받습니다.",
    "free_section_cta": "무료 3종 보기",
    "free_dl_title": "무료 다운로드 — 언어를 고르세요",
    "free_dl_note": "회원가입도 결제도 없습니다. ZIP을 받아 압축을 풀면 바로 열립니다.",
@@ -85,8 +85,8 @@ window.STORE = {
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
-   "bundle_title": "Three bundles — pay once, keep everything",
-   "bundle_lede": "Paid on Payhip in USD. Files arrive the moment you pay and stay yours.",
+   "bundle_title": "Bundles — three topic packs plus the full collections",
+   "bundle_lede": "Paid in USD on Payhip; files download the moment you pay and stay yours. KRW shown for reference.",
    "bundle_buy": "Buy bundle",
    "bundle_currency": "USD · Payhip",
    "search_ph": "Search titles and keywords (e.g. glucose, fairy tale, calculator, 交渉)",
@@ -129,8 +129,8 @@ window.STORE = {
    "prev": "Previous",
    "next": "Next",
    "free_badge": "FREE",
-   "free_section_title": "Three free samples — $0, no account, straight download",
-   "free_section_lede": "Three samples built to the same standard as the paid titles, at no price at all: the fixed-cost leak check (two tools, six A4 pages), fifteen AI prompts (37 A4 pages) and the seven-day blood-sugar and sleep reset (36 A4 pages) — in four languages, opening offline.",
+   "free_section_title": "Five free kits — $0, no signup",
+   "free_section_lede": "A fee calculator, one complete four-language picture-book audiobook, a fixed-cost audit, 15 AI prompts and a seven-day reset — 20 files in four languages. Leave an email for new free tools and the bonus sheet.",
    "free_section_cta": "See the three free samples",
    "free_dl_title": "Free download — pick a language",
    "free_dl_note": "No sign-up and no checkout. Unzip and open.",
@@ -158,8 +158,8 @@ window.STORE = {
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
-   "bundle_title": "セット3種 — 一度の決済でまとめて",
-   "bundle_lede": "PayhipでUSD決済します。ファイルは決済後すぐにダウンロードでき、永久に保持できます。",
+   "bundle_title": "セット — テーマ別3種＋全集",
+   "bundle_lede": "PayhipでUSD決済。支払い後すぐにダウンロードでき、永久に保持できます。ウォンは参考価格です。",
    "bundle_buy": "セットを買う",
    "bundle_currency": "USD · Payhip",
    "search_ph": "タイトル・キーワードで検索（例：血糖、童話、計算機、交渉）",
@@ -202,8 +202,8 @@ window.STORE = {
    "prev": "前へ",
    "next": "次へ",
    "free_badge": "無料",
-   "free_section_title": "無料お試し3種 — 0円、会員登録なしですぐ",
-   "free_section_lede": "有料版と同じ基準で作った見本3種を無料で公開しました。固定費のムダ診断ツール（2種・A4 6ページ）、AIプロンプト15選（A4 37ページ）、血糖と睡眠の7日リセット（A4 36ページ）— 4言語のまま、通信なしで開けます。",
+   "free_section_title": "無料5種 — 0円、登録なしですぐ",
+   "free_section_lede": "手数料逆算計算機、4か国語の童話1編、固定費診断、AIプロンプト15、血糖・睡眠リセット。4言語で20ファイル。メールを残すと新しい無料ツールとボーナスシートも届きます。",
    "free_section_cta": "無料3種を見る",
    "free_dl_title": "無料ダウンロード — 言語を選んでください",
    "free_dl_note": "会員登録も決済もありません。ZIPを解凍すればすぐ開けます。",
@@ -231,8 +231,8 @@ window.STORE = {
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
-   "bundle_title": "三款套装——付一次，全部带走",
-   "bundle_lede": "在 Payhip 以美元结算。付款后立即下载，文件永久保存。",
+   "bundle_title": "组合包 — 三款主题包＋全集",
+   "bundle_lede": "在 Payhip 以美元结算，付款后立即下载、永久保存。韩元为参考价。",
    "bundle_buy": "购买套装",
    "bundle_currency": "USD · Payhip",
    "search_ph": "搜索标题与关键词（例如：血糖、童话、计算器、谈判）",
@@ -275,8 +275,8 @@ window.STORE = {
    "prev": "上一张",
    "next": "下一张",
    "free_badge": "免费",
-   "free_section_title": "免费试读 3 份 —— $0，无需注册，直接下载",
-   "free_section_lede": "三份按有料版同样标准做的样本，免费发布：固定支出漏损诊断（2 个工具·A4 6 页）、AI 提示词 15 选（A4 37 页）、血糖与睡眠 7 天重置（A4 36 页）——四种语言，断网也能打开。",
+   "free_section_title": "免费 5 份 —— $0，无需注册",
+   "free_section_lede": "手续费反算计算器、一篇完整四语童话、固定支出诊断、15 条 AI 提示词、血糖·睡眠 7 日重置。四种语言共 20 个文件。留下邮箱可获取新免费工具与 bonus 表。",
    "free_section_cta": "查看三份免费版",
    "free_dl_title": "免费下载——选择语言",
    "free_dl_note": "无需注册，也不用付款。下载 ZIP 解压即可打开。",
@@ -614,26 +614,75 @@ window.STORE = {
  },
  "bundles": [
   {
-   "id": "fairy11",
-   "url": "https://payhip.com/b/RbSUa",
-   "usd": "19.99",
+   "id": "kit5",
+   "url": "https://payhip.com/b/sMR5E",
+   "usd": "11.99",
+   "krw": "14,900원",
    "title": {
-    "kr": "명작 동화 11편 전편 (4개국어)",
-    "en": "All 11 Favourite Tales",
-    "jp": "名作童話11編 全作（4か国語）",
-    "cn": "11 种经典童话全集（四语）"
+    "kr": "1인 사업자·프리랜서 올인원 키트 팩 · 5종",
+    "en": "Solo Business All-in-One Kit Pack · 5 kits",
+    "jp": "1人事業者・フリーランス オールインワンキット・5種",
+    "cn": "一人公司全能工具包 · 5 套"
    },
    "sub": {
-    "kr": "한 편에 배역 5~6목소리 · 그림책 PDF 11권 · 언어 4종 전부",
-    "en": "11 audiobooks, 5–6 voices each, 11 printable picture books, 4 languages",
-    "jp": "各編5〜6役の朗読・絵本PDF 11冊・4言語すべて",
-    "cn": "11 本配音童话、11 册可打印绘本、四种语言齐全"
+    "kr": "계산기·계약·세금·클라이언트·SEO — 개별 합계 $37.95",
+    "en": "Calculators, contracts, tax, client ops, SEO — $37.95 if bought separately",
+    "jp": "計算・契約・税務・顧客管理・SEO。単品合計$37.95",
+    "cn": "计算器·合同·税务·客户管理·SEO，单买合计 $37.95"
    },
    "save": {
-    "kr": "단품 대비 44% 절약",
-    "en": "44% off buying separately",
-    "jp": "単品より44%お得",
-    "cn": "比单买省 44%"
+    "kr": "68% 할인 · 14,900원 상당",
+    "en": "68% off · about ₩14,900",
+    "jp": "68%OFF・14,900ウォン相当",
+    "cn": "省 68% · 约 14,900 韩元"
+   }
+  },
+  {
+   "id": "health4",
+   "url": "https://payhip.com/b/a50J2",
+   "usd": "7.99",
+   "krw": "9,900원",
+   "title": {
+    "kr": "건강·수면·식단 4종 풀팩",
+    "en": "Health, Sleep & Nutrition 4-Pack",
+    "jp": "健康・睡眠・食事 4種フルパック",
+    "cn": "健康·睡眠·饮食 4 件套"
+   },
+   "sub": {
+    "kr": "수면 로그 · 칼로리·단식 · 장 건강 · 운동·매크로",
+    "en": "Sleep log, calorie & fasting, gut reset, fitness & macros",
+    "jp": "睡眠ログ・カロリー/断食・腸内リセット・運動/マクロ",
+    "cn": "睡眠记录·卡路里断食·肠道重置·运动/营养"
+   },
+   "save": {
+    "kr": "4종 한 번에 · 평생 소장",
+    "en": "Four titles, one payment",
+    "jp": "4種を一度に・永久保存",
+    "cn": "四件一次拥有"
+   }
+  },
+  {
+   "id": "fairy12",
+   "url": "https://payhip.com/b/RbSUa",
+   "usd": "9.99",
+   "krw": "12,900원",
+   "title": {
+    "kr": "4개국어 명작 동화 11편 + 생활회화 전집",
+    "en": "11 Bedtime Tales + Conversation Audio (4 languages)",
+    "jp": "4か国語 名作童話11編＋生活会話全集",
+    "cn": "四语经典童话 11 篇＋生活会话全集"
+   },
+   "sub": {
+    "kr": "오디오북 11편(배역 5~6목소리) + 생활회화 + 그림책 PDF · 4개 언어",
+    "en": "11 multi-voice audiobooks, conversation audio, picture-book PDFs — in four languages",
+    "jp": "5〜6役の朗読11編＋生活会話＋絵本PDF・4言語",
+    "cn": "11 篇多角色配音＋生活会话＋绘本 PDF·四种语言"
+   },
+   "save": {
+    "kr": "12종 한 번에 · 단품 합계 $76 이상",
+    "en": "12 titles · over $76 if bought separately",
+    "jp": "12種を一度に・単品合計$76以上",
+    "cn": "12 件一次拥有 · 单买超 $76"
    }
   },
   {
