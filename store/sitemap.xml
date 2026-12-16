@@ -2573,4 +2573,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/career-40-salary-negotiation.html"/>
   </url>
   <!-- guides:end -->
+  <url><loc>https://korenart.kr/store/free/bonus/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/store/free/fee-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/store/free/fee-calculator/en/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/store/free/fee-calculator/jp/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/store/free/fee-calculator/cn/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
