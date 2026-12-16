@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 12종, 신작 5종 — 총 81종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 12종, 신작 7종 — 총 83종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -63,7 +63,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 12 four-language fairy tales and 5 new books — 81 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. Checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 12 four-language fairy tales and 7 new books — 83 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. Checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -118,7 +118,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話12種、新刊5種 — 計81点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話12種、新刊7種 — 計83点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -173,7 +173,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、12 种四语童话、5 本新书——共 81 件。选择语言后，标题、说明、价格、封面都会切换到该语言。付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、12 种四语童话、7 本新书——共 83 件。选择语言后，标题、说明、价格、封面都会切换到该语言。付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -385,10 +385,10 @@ window.STORE = {
    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
   },
   "new": {
-   "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-   "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-   "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-   "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+   "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+   "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+   "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+   "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
   },
   "hitbook": {
    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
@@ -11912,10 +11912,10 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -12133,10 +12133,10 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -12356,10 +12356,10 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -12579,10 +12579,10 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -12801,10 +12801,10 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 다섯 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The five new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊5冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "五本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -12893,6 +12893,451 @@ window.STORE = {
      "assets/previews/deep-sleep-routine-cn-0.webp",
      "assets/previews/deep-sleep-routine-cn-1.webp",
      "assets/previews/deep-sleep-routine-cn-2.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·畅销"
+   }
+  },
+  {
+   "id": "gut-health-reset",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
+   "title": {
+    "kr": "장 건강·식단 리셋 21일",
+    "en": "Gut Health Reset: 21 Days",
+    "jp": "腸内環境・食リセット 21日",
+    "cn": "肠道健康·饮食重置21天"
+   },
+   "sub": {
+    "kr": "변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록",
+    "en": "The one-plate order and 21-day log that change constipation, bloating and the afternoon slump",
+    "jp": "便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録",
+    "cn": "改变便秘、腹胀和午后困倦的一盘顺序与21天记录"
+   },
+   "hook": {
+    "kr": "이 책은 ‘좋은 음식 목록’이 아니라 ‘바꾸는 순서’를 다룬다.",
+    "en": "This book is not a list of good foods. It is the order in which to change.",
+    "jp": "この本は「よい食品リスト」ではなく「変える順番」を扱います。",
+    "cn": "这本书不是“好食物清单”，而是“改变的顺序”。"
+   },
+   "inside": {
+    "kr": [
+     "장이 보내는 신호 — 배변 횟수, 복부팽만, 식후 졸림, 그리고 기록. 1부는 고치기 전에 읽는 네 가지다.",
+     "한 접시 리셋 — 접시 비율, 섬유 두 종류, 발효식품, 물. 2부는 오늘 저녁부터 바꿀 수 있는 네 가지다.",
+     "습관과 지속 — 식사 시간, 식후 걷기, 잠과 스트레스, 진료 기준. 3부는 21일을 유지하고 멈출 때를 아는 네 가지다."
+    ],
+    "en": [
+     "Signals your gut sends — Frequency, bloating, the afternoon dip, and the log. Four chapters to read before changing anything.",
+     "The one-plate reset — Plate ratio, two kinds of fibre, fermented foods, water. Four things you can change tonight.",
+     "Habits that hold — Meal timing, walking after eating, sleep and stress, and the clinic line. Four chapters for keeping 21 days and knowing when to stop."
+    ],
+    "jp": [
+     "腸が送るサイン — 排便の回数、腹部膨満、食後の眠気、そして記録。第1部は変える前に読む四章です。",
+     "一皿リセット — 皿の比率、二種類の食物繊維、発酵食品、水。第2部は今夜から変えられる四つです。",
+     "習慣と継続 — 食事の時刻、食後の歩行、睡眠とストレス、受診の基準。第3部は21日を保ち、やめる時を知る四章です。"
+    ],
+    "cn": [
+     "肠道发来的信号 — 排便次数、腹胀、餐后困倦，以及记录。第一部是改变之前要读的四章。",
+     "一盘重置 — 盘子比例、两种纤维、发酵食品、水。第二部是今晚就能动手的四件事。",
+     "习惯与坚持 — 吃饭时间、饭后走路、睡眠与压力、就诊标准。第三部是守住21天、也知道何时该停的四章。"
+    ]
+   },
+   "price": {
+    "kr": "¥1,000",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "price_note": {
+    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "en": "Paid on BOOTH (JPY) · four-language pack",
+    "jp": "BOOTH決済（JPY）・4か国語パック",
+    "cn": "BOOTH 结算（JPY）· 四语合集"
+   },
+   "buy": {
+    "kr": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9404995"
+    },
+    "en": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9404995"
+    },
+    "jp": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9404995"
+    },
+    "cn": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9404995"
+    }
+   },
+   "facts": {
+    "pages": 40,
+    "chapters": 12
+   },
+   "spec": {
+    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "en": "PDF 40 pages + EPUB",
+    "jp": "PDF 40ページ ＋ EPUB",
+    "cn": "PDF 40 页 ＋ EPUB"
+   },
+   "rawKw": {
+    "kr": [
+     "장 건강",
+     "변비 탈출",
+     "복부 팽만",
+     "식후 졸림"
+    ],
+    "en": [
+     "gut health",
+     "bloating",
+     "constipation relief",
+     "gut reset"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [
+     "新刊",
+     "AI仕事術",
+     "習慣術",
+     "電子書籍"
+    ],
+    "cn": [
+     "新书",
+     "AI 工作流",
+     "习惯养成",
+     "电子书"
+    ]
+   },
+   "why": {
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+   },
+   "who": {
+    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
+    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
+    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
+    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+   },
+   "offer": {
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
+    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+   },
+   "kw": {
+    "kr": [
+     "장 건강",
+     "변비 탈출",
+     "복부 팽만",
+     "식후 졸림"
+    ],
+    "en": [
+     "gut health",
+     "bloating",
+     "constipation relief",
+     "gut reset"
+    ],
+    "jp": [
+     "新刊",
+     "AI仕事術",
+     "習慣術",
+     "電子書籍",
+     "腸内環境・食リセット 21日"
+    ],
+    "cn": [
+     "新书",
+     "AI 工作流",
+     "习惯养成",
+     "电子书",
+     "肠道健康",
+     "饮食重置21天"
+    ]
+   },
+   "seoTitle": {
+    "kr": "장 건강·식단 리셋 21일 | 장 건강 · 변비 탈출",
+    "en": "Gut Health Reset: 21 Days | gut health · bloating",
+    "jp": "腸内環境・食リセット 21日 | 新刊 · AI仕事術",
+    "cn": "肠道健康·饮食重置21天 | 新书 · AI 工作流"
+   },
+   "seoDesc": {
+    "kr": "변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. SoloBiz Tools.",
+    "en": "The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. SoloBiz Tools.",
+    "jp": "便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
+    "cn": "改变便秘、腹胀和午后困倦的一盘顺序与21天记录 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/gut-health-reset-kr-card.webp",
+    "big_kr": "assets/covers/gut-health-reset-kr.webp",
+    "en": "assets/covers/gut-health-reset-en-card.webp",
+    "big_en": "assets/covers/gut-health-reset-en.webp",
+    "jp": "assets/covers/gut-health-reset-jp-card.webp",
+    "big_jp": "assets/covers/gut-health-reset-jp.webp",
+    "cn": "assets/covers/gut-health-reset-cn-card.webp",
+    "big_cn": "assets/covers/gut-health-reset-cn.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/gut-health-reset-kr-0.webp",
+     "assets/previews/gut-health-reset-kr-1.webp",
+     "assets/previews/gut-health-reset-kr-2.webp"
+    ],
+    "en": [
+     "assets/previews/gut-health-reset-en-0.webp",
+     "assets/previews/gut-health-reset-en-1.webp",
+     "assets/previews/gut-health-reset-en-2.webp"
+    ],
+    "jp": [
+     "assets/previews/gut-health-reset-jp-0.webp",
+     "assets/previews/gut-health-reset-jp-1.webp",
+     "assets/previews/gut-health-reset-jp-2.webp"
+    ],
+    "cn": [
+     "assets/previews/gut-health-reset-cn-0.webp",
+     "assets/previews/gut-health-reset-cn-1.webp",
+     "assets/previews/gut-health-reset-cn-2.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·畅销"
+   }
+  },
+  {
+   "id": "shortform-ops",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr",
+    "en",
+    "jp",
+    "cn"
+   ],
+   "title": {
+    "kr": "1인 사업자 숏폼 제작·수익화 30일",
+    "en": "Shortform for Solo Business: 30 Days",
+    "jp": "ひとり屋のショート動画 制作・収益化30日",
+    "cn": "一人企业的短视频制作与变现30天"
+   },
+   "sub": {
+    "kr": "혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화",
+    "en": "The 30-video calendar and three-stage monetisation for filming and posting alone",
+    "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化",
+    "cn": "一个人拍、一个人发，用30条日历把播放变成咨询的三阶段变现"
+   },
+   "hook": {
+    "kr": "이 책은 ‘잘 찍는 법’이 아니라 ‘30편을 끝내는 순서’를 다룬다.",
+    "en": "This book is not about filming beautifully. It is about finishing thirty.",
+    "jp": "この本は「きれいに撮る方法」ではなく「30本を終える順番」を扱います。",
+    "cn": "这本书不教“拍得好看”，只讲“走完三十条的顺序”。"
+   },
+   "inside": {
+    "kr": [
+     "기획 — 30편을 미리 정한다 — 시리즈, 주제, 첫 1.5초, 캘린더. 1부는 찍기 전에 끝내는 네 가지다.",
+     "제작 — 한 번에 열 편 — 촬영 세팅, 세 문장 대본, 자막과 컷, 배치 촬영. 2부는 적은 시간으로 많이 남기는 네 가지다.",
+     "운영과 수익화 — 지표 세 개, 3문장 응대, 3단 수익화, 30일 판정. 3부는 만든 것을 돈과 다음 결정으로 바꾸는 네 가지다."
+    ],
+    "en": [
+     "Plan — fix thirty in advance — Series, topics, the first 1.5 seconds, the calendar. Four things to finish before you film.",
+     "Produce — ten in one sitting — Setup, a three-sentence script, captions and cuts, batch filming. Four ways to get more for less time.",
+     "Run and monetise — Three metrics, three-sentence replies, three stages of selling, the day-30 test. Four ways to turn videos into money and decisions."
+    ],
+    "jp": [
+     "企画 — 30本を先に決める — シリーズ、テーマ、最初の1.5秒、カレンダー。第1部は撮る前に終える四つです。",
+     "制作 — 一度に10本 — 撮影設定、三文の台本、字幕とカット、バッチ撮影。第2部は短い時間で多く残す四つです。",
+     "運用と収益化 — 指標三つ、三文の対応、三段階の収益化、30日判定。第3部は作ったものをお金と次の判断に変える四つです。"
+    ],
+    "cn": [
+     "策划 — 先定下三十条 — 系列、主题、前1.5秒、日历。第一部是开拍之前要完成的四件事。",
+     "制作 — 一次拍十条 — 拍摄设置、三句脚本、字幕与切点、批量拍摄。第二部是用更少时间留下更多的四件事。",
+     "运营与变现 — 三个指标、三句回复、三阶段变现、30天判定。第三部是把内容换成钱和下一步决定的四件事。"
+    ]
+   },
+   "price": {
+    "kr": "¥1,000",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "price_note": {
+    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "en": "Paid on BOOTH (JPY) · four-language pack",
+    "jp": "BOOTH決済（JPY）・4か国語パック",
+    "cn": "BOOTH 结算（JPY）· 四语合集"
+   },
+   "buy": {
+    "kr": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9405010"
+    },
+    "en": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9405010"
+    },
+    "jp": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9405010"
+    },
+    "cn": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9405010"
+    }
+   },
+   "facts": {
+    "pages": 40,
+    "chapters": 12
+   },
+   "spec": {
+    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "en": "PDF 40 pages + EPUB",
+    "jp": "PDF 40ページ ＋ EPUB",
+    "cn": "PDF 40 页 ＋ EPUB"
+   },
+   "rawKw": {
+    "kr": [
+     "숏폼 제작",
+     "릴스 30일",
+     "1인 사업자 마케팅",
+     "숏폼 수익화"
+    ],
+    "en": [
+     "short-form video",
+     "reels content plan",
+     "shortform marketing",
+     "solo business content"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [
+     "新刊",
+     "AI仕事術",
+     "習慣術",
+     "電子書籍"
+    ],
+    "cn": [
+     "新书",
+     "AI 工作流",
+     "习惯养成",
+     "电子书"
+    ]
+   },
+   "why": {
+    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
+    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
+    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
+    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+   },
+   "who": {
+    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
+    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
+    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
+    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+   },
+   "offer": {
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
+    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+   },
+   "kw": {
+    "kr": [
+     "숏폼 제작",
+     "릴스 30일",
+     "1인 사업자 마케팅",
+     "숏폼 수익화"
+    ],
+    "en": [
+     "short-form video",
+     "reels content plan",
+     "shortform marketing",
+     "solo business content"
+    ],
+    "jp": [
+     "新刊",
+     "AI仕事術",
+     "習慣術",
+     "電子書籍"
+    ],
+    "cn": [
+     "新书",
+     "AI 工作流",
+     "习惯养成",
+     "电子书"
+    ]
+   },
+   "seoTitle": {
+    "kr": "1인 사업자 숏폼 제작·수익화 30일 | 숏폼 제작 · 릴스 30일",
+    "en": "Shortform for Solo Business: 30 Days | short-form video · reels content plan",
+    "jp": "ひとり屋のショート動画 制作・収益化30日 | 新刊 · AI仕事術",
+    "cn": "一人企业的短视频制作与变现30天 | 新书 · AI 工作流"
+   },
+   "seoDesc": {
+    "kr": "혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화 — 숏폼 제작 · 릴스 30일 · 1인 사업자 마케팅. SoloBiz Tools.",
+    "en": "The 30-video calendar and three-stage monetisation for filming and posting alone — short-form video · reels content plan · shortform marketing. SoloBiz Tools.",
+    "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
+    "cn": "一个人拍、一个人发，用30条日历把播放变成咨询的三阶段变现 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/shortform-ops-kr-card.webp",
+    "big_kr": "assets/covers/shortform-ops-kr.webp",
+    "en": "assets/covers/shortform-ops-en-card.webp",
+    "big_en": "assets/covers/shortform-ops-en.webp",
+    "jp": "assets/covers/shortform-ops-jp-card.webp",
+    "big_jp": "assets/covers/shortform-ops-jp.webp",
+    "cn": "assets/covers/shortform-ops-cn-card.webp",
+    "big_cn": "assets/covers/shortform-ops-cn.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/shortform-ops-kr-0.webp",
+     "assets/previews/shortform-ops-kr-1.webp",
+     "assets/previews/shortform-ops-kr-2.webp"
+    ],
+    "en": [
+     "assets/previews/shortform-ops-en-0.webp",
+     "assets/previews/shortform-ops-en-1.webp",
+     "assets/previews/shortform-ops-en-2.webp"
+    ],
+    "jp": [
+     "assets/previews/shortform-ops-jp-0.webp",
+     "assets/previews/shortform-ops-jp-1.webp",
+     "assets/previews/shortform-ops-jp-2.webp"
+    ],
+    "cn": [
+     "assets/previews/shortform-ops-cn-0.webp",
+     "assets/previews/shortform-ops-cn-1.webp",
+     "assets/previews/shortform-ops-cn-2.webp"
     ]
    },
    "catLabel": {
