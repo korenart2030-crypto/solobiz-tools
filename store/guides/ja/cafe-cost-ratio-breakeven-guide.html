@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>カフェ・小規模店舗の原価率・損益分岐点計算ガイド</title>
+<meta name="description" content="売上原価の正しい出し方、業態別の原価率の目安、1杯あたりの原価、限界利益と損益分岐点の公式を、席数30・客単価1,200円の店を例に計算。数字を1つ動かしたときの利益の変化まで表にしました。">
+<meta name="keywords" content="カフェ 原価率, 損益分岐点, 飲食店 原価率, 限界利益, FL比率, 客単価, メニュー 原価計算">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="KorenArt · SoloBiz Tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="カフェ・小規模店舗の原価率と損益分岐点 — 1日何人で黒字になるか">
+<meta property="og:description" content="売上原価の正しい出し方、業態別の原価率の目安、1杯あたりの原価、限界利益と損益分岐点の公式を、席数30・客単価1,200円の店を例に計算。数字を1つ動かしたときの利益の変化まで表にしました。">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cafe-cost-kit-jp-card.webp">
+<meta property="og:url" content="https://korenart.kr/store/guides/ja/cafe-cost-ratio-breakeven-guide.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-16T21:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T22:30:00+09:00">
+<meta property="article:section" content="店舗運営">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/store/guides/ja/cafe-cost-ratio-breakeven-guide.html">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cafe-cost-ratio-breakeven-guide.html">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/cafe-cost-ratio-breakeven-guide.html">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/cafe-cost-ratio-breakeven-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cafe-cost-ratio-breakeven-guide.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カフェ・小規模店舗の原価率と損益分岐点 — 1日何人で黒字になるか","description":"売上原価の正しい出し方、業態別の原価率の目安、1杯あたりの原価、限界利益と損益分岐点の公式を、席数30・客単価1,200円の店を例に計算。数字を1つ動かしたときの利益の変化まで表にしました。","image":["https://korenart.kr/store/assets/covers/cafe-cost-kit-jp-card.webp"],"datePublished":"2026-12-16T21:00:00+09:00","dateModified":"2026-12-16T22:30:00+09:00","author":{"@type":"Organization","name":"KorenArt","url":"https://korenart.kr/"},"publisher":{"@type":"Organization","name":"SoloBiz Tools","url":"https://korenart.kr/store/","logo":{"@type":"ImageObject","url":"https://korenart.kr/assets/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://korenart.kr/store/guides/ja/cafe-cost-ratio-breakeven-guide.html"},"inLanguage":"ja","articleSection":"店舗運営","keywords":"カフェ 原価率, 損益分岐点, 飲食店 原価率, 限界利益, FL比率, 客単価, メニュー 原価計算","isPartOf":{"@type":"CollectionPage","@id":"https://korenart.kr/store/guides/ja/","name":"SoloBiz Tools ガイド"},"about":[{"@type":"Thing","name":"カフェ・飲食店 原価率・損益分岐キット"},{"@type":"Thing","name":"1人事業者・フリーランス実務計算機5種キット"},{"@type":"Thing","name":"新人社長が最初の一年で必ず踏む21の罠と、生き残る数字の感覚"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ストア","item":"https://korenart.kr/store/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://korenart.kr/store/guides/ja/"},{"@type":"ListItem","position":3,"name":"カフェ・小規模店舗の原価率と損益分岐点 — 1日何人で黒字になるか","item":"https://korenart.kr/store/guides/ja/cafe-cost-ratio-breakeven-guide.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"原価率は何%を目標にすればいいですか？","acceptedAnswer":{"@type":"Answer","text":"ドリンク中心のカフェなら25〜30%、フードが中心なら30〜35%が目安です。ただし目標は原価率単体ではなく、FL比率55〜60%と営業利益率10%以上を同時に満たすことです。原価率を下げるために材料を落とすと、客単価と再来店が下がって逆効果になることがあります。"}},{"@type":"Question","name":"損益分岐点の客数が高すぎます。","acceptedAnswer":{"@type":"Answer","text":"固定費が重いか、限界利益率が低いかのどちらかです。家賃が売上の20%を超えていないか、人件費が30%を超えていないかを確認してください。どちらも適正なら、客単価を上げるか、席回転を上げるか、営業時間を短くして人件費を削るかの3択になります。"}},{"@type":"Question","name":"テイクアウトは原価率が低いので増やすべきですか？","acceptedAnswer":{"@type":"Answer","text":"材料原価は下がりますが、容器・人件費・手数料が増えます。デリバリーの場合、プラットフォーム手数料が30%前後かかることもあり、原価率が良くても限界利益が残らないことがあります。手数料込みで1件あたりの限界利益を計算してください。"}},{"@type":"Question","name":"値上げはどのくらいまで許されますか？","acceptedAnswer":{"@type":"Answer","text":"客単価を10%上げて客数が5%減るなら、利益は増えます。逆に客数が15%減ると、多くの場合で利益は減ります。値上げ前に、常連の来店頻度と、上げた場合に失う客数をざっくり想定し、シミュレーションしておくと判断しやすくなります。"}},{"@type":"Question","name":"開業1年目で損益分岐点を超えません。","acceptedAnswer":{"@type":"Answer","text":"開業初期は認知が足りず客数が読みにくい時期です。まずは固定費を変動費に近づけること（人件費のシフト調整、リースの見直し、営業日数の調整）を優先し、そのうえで客単価とリピート率を上げる施策を打ちます。3か月連続で安全余裕率がマイナスなら、家賃か業態の見直しを検討する段階です。"}}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../../ja/"><span class="brand__mark">SB</span><span class="brand__text">
+<strong>SoloBiz Tools</strong><small>KorenArt · SoloBiz Tools</small></span></a>
+<nav class="langbar" aria-label="Menu">
+<a class="lang" href="../../ja/"><span>ストア</span></a>
+<a class="lang" href="./" aria-current="page"><span>ガイド</span></a>
+<a class="lang" href="../"><span>한국어</span></a>
+<a class="lang" href="../en/"><span>English</span></a>
+<a class="lang" href="../ja/" aria-current="true"><span>日本語</span></a>
+</nav>
+</div></header>
+<main>
+<section class="ghero"><div class="gwrap">
+<nav class="crumbs"><a href="../../ja/">ストア</a> › <a href="./">ガイド</a> › <span>店舗運営</span></nav>
+<p class="ghero__kicker">店舗運営</p>
+<h1>カフェ・小規模店舗の原価率と損益分岐点 — 1日何人で黒字になるか</h1>
+<p class="ghero__lede">原価率が25%でも苦しい店はあり、35%でも回る店はあります。原価率は成績表ではなく体温計です。1杯の原価から、1日の損益分岐点客数まで、同じ式で計算します。</p>
+<ul class="gmeta"><li>2026年12月16日</li><li>約10分</li><li>KorenArt 編集</li><li>2026年（令和8年）制度基準</li></ul>
+</div></section>
+<div class="glayout"><article class="gwrap prose" id="article">
+<div class="callout callout--green"><div class="callout__tag">30秒まとめ</div><div>
+<p><strong>原価率は成績表ではなく体温計です。</strong>30%という数字そのものより、先月からどう動いたか、そして固定費を何日で回収しているかを見ます。</p>
+<p>損益分岐点は<b>固定費 ÷ 限界利益率</b>で出ます。限界利益率＝1−変動費率。変動費率には材料原価だけでなく消耗品と廃棄も入れます。この1本の式で「1日何人で黒字か」が決まります。</p>
+</div></div>
+
+<h2 id="thermometer">原価率が高くても潰れない店、低くても潰れる店</h2>
+
+<p>原価率25%の店が苦しく、35%の店が回っているのは珍しくありません。理由は単純で、原価率は<b>売上に対する材料費の割合</b>しか見ていないからです。家賃・人件費・光熱費という「売れても売れなくても出ていくお金」が重ければ、原価率がどれだけ低くても利益は残りません。</p>
+
+<p>だから最初に見るのは原価率ではなく、<b>限界利益（売上−変動費）</b>です。1杯売れるごとに手元に残る金額であり、これが固定費を積み上げて超えた分が営業利益になります。</p>
+
+<h2 id="cost3steps">売上原価を正しく出す3ステップ</h2>
+
+<p>原価率の計算式は<b>売上原価 ÷ 売上高</b>ですが、分母と分子を揃えないと数字がぶれます。売上は税抜、原価は「仕入れた金額」ではなく「売れた分の原価」で見ます。</p>
+
+<ol class="steps">
+<li><b>売上原価 ＝ 期首在庫 ＋ 今期仕入 − 期末在庫</b>月初の冷蔵庫と棚を数え、仕入を足し、月末の在庫を引きます。仕入額をそのまま原価にすると、在庫が増えた月に原価率が実際より高く出ます。</li>
+<li><b>廃棄とロスを原価に含める</b>売れ残り、作り直し、試作、まかないの原材費も原価です。ここを除くと原価率が2〜4ポイント良く見え、実際の利益とずれます。</li>
+<li><b>売上は税抜で揃える</b>店内飲食10%、持ち帰り8%と税率が違うため、税込で計算すると商品構成によって原価率が動きます。税抜で統一し、消費税は別枠で管理します。</li>
+</ol>
+
+<h2 id="benchmark">目安はどのくらいか</h2>
+
+<div class="gtable"><table>
+<caption>業態別の原価率の目安（材料費ベース）</caption>
+<thead><tr><th>業態</th><th>原価率の目安</th><th>補足</th></tr></thead>
+<tbody>
+<tr><td>カフェ・喫茶（ドリンク中心）</td><td>20〜30%</td><td>ドリンク単体は15〜22%。フードを増やすと上がる</td></tr>
+<tr><td>ベーカリー・サンドイッチ</td><td>30〜35%</td><td>粉・油脂の価格変動が大きい</td></tr>
+<tr><td>定食・食堂</td><td>30〜35%</td><td>ご飯ものは原価が読みやすい</td></tr>
+<tr><td>居酒屋・バル</td><td>30〜35%</td><td>ドリンクの原価率は低く、フードが高い</td></tr>
+<tr><td>ラーメン・うどん</td><td>30〜38%</td><td>スープとチャーシューが原価を押し上げる</td></tr>
+</tbody>
+</table></div>
+
+<p>この範囲はあくまで目安で、業態・立地・客単価で動きます。見るべきは範囲に収まっているかではなく、<b>FL比率（材料費＋人件費）が55〜60%に収まっているか</b>です。家賃を加えた合計が70%を超えると、利益を残す余地がかなり狭くなります。</p>
+
+<h2 id="per-cup">1杯の原価はこうやって出す</h2>
+
+<p>カフェラテ（テイクアウト600円）を例に、材料を1杯分に割り戻します。</p>
+
+<div class="gtable"><table>
+<thead><tr><th>材料</th><th>使用量</th><th>単価の考え方</th><th>1杯あたり</th></tr></thead>
+<tbody>
+<tr><td>コーヒー豆</td><td>18g</td><td>1kg 3,500円</td><td>63円</td></tr>
+<tr><td>牛乳</td><td>150ml</td><td>1L 230円</td><td>35円</td></tr>
+<tr><td>カップ・蓋・スリーブ</td><td>1式</td><td>ロット単価</td><td>28円</td></tr>
+<tr><td>氷・水道光熱</td><td>—</td><td>概算</td><td>6円</td></tr>
+<tr><td><b>合計</b></td><td></td><td></td><td><b>132円（原価率22%）</b></td></tr>
+</tbody>
+</table></div>
+
+<p>原価率22%は良い数字に見えますが、これは<i>材料費だけ</i>の話です。この1杯を出すために、バリスタの時給、家賃、機械のリース、洗浄、廃棄がかかっています。<b>原価率が低い商品ほど、席と人の時間を使う</b>という構造を忘れると、メニュー構成を間違えます。</p>
+
+<h2 id="breakeven">損益分岐点 — 1日何人で黒字か</h2>
+
+<div class="callout"><div class="callout__tag">公式</div><div>
+<p><b>限界利益率 ＝ 1 −（材料費＋消耗品＋廃棄）÷ 売上</b></p>
+<p><b>損益分岐点売上高 ＝ 固定費 ÷ 限界利益率</b></p>
+<p><b>損益分岐点客数 ＝ 損益分岐点売上高 ÷ 客単価</b></p>
+</div></div>
+
+<p>固定費と変動費の分け方は、次のとおりです。人件費は「売上に比例して増える」部分（アルバイトのシフト調整）もありますが、店舗運営では固定費として扱ったほうが安全です。</p>
+
+<div class="gtable"><table>
+<thead><tr><th>変動費（売上に比例）</th><th>固定費（売上に関係なく出る）</th></tr></thead>
+<tbody>
+<tr><td>材料費、消耗品（カップ・袋・紙ナプキン）、廃棄ロス</td><td>家賃、共益費、人件費、水道光熱費、通信費、POS・システム代、リース料、保険、広告費、減価償却費</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="case">事例 — 席数30、客単価1,200円、月26日営業</h2>
+
+<div class="example"><div class="example__head">前提</div><div class="example__body">
+<ul>
+<li>席数30席 × 回転3.0回 × 26日 ＝ 月810人（1日90人）</li>
+<li>売上 ＝ 810人 × 1,200円 ＝ <b>2,808,000円</b></li>
+<li>材料費30%（842,400円）＋消耗品3%（84,240円）＝ 変動費率33% → <b>限界利益率67%</b></li>
+<li>固定費：人件費700,000円、家賃450,000円、水道光熱120,000円、その他152,000円 ＝ <b>1,422,000円</b></li>
+</ul>
+</div></div>
+
+<div class="example"><div class="example__head">計算結果</div><div class="example__body">
+<ol>
+<li>損益分岐点売上高 ＝ 1,422,000 ÷ 0.67 ＝ <b>2,122,000円</b></li>
+<li>損益分岐点客数 ＝ 2,122,000 ÷ 26日 ÷ 1,200円 ＝ 1日約<b>68人</b></li>
+<li>営業利益 ＝ 2,808,000 × 0.67 − 1,422,000 ＝ <b>459,360円</b>（売上比16.4%）</li>
+<li>FL比率 ＝（842,400 ＋ 700,000）÷ 2,808,000 ＝ <b>54.9%</b></li>
+</ol>
+<p>1日90人のうち68人が「借金を返し、家賃を払うためだけの客数」で、22人が利益を生んでいます。この22人が雨の日に消えると、利益は一気に薄くなります。</p>
+</div></div>
+
+<h2 id="sensitivity">何を1つ動かすと、いくら変わるか</h2>
+
+<div class="gtable"><table>
+<caption>上の事例を1つだけ動かした場合</caption>
+<thead><tr><th>動かす数字</th><th>損益分岐点売上</th><th>営業利益</th><th>読み方</th></tr></thead>
+<tbody>
+<tr><td>原価率30% → 33%</td><td>2,122,000 → 2,222,000円</td><td>459,360 → 375,000円</td><td>3ポイントで利益が18%消える</td></tr>
+<tr><td>家賃 +50,000円</td><td>2,122,000 → 2,197,000円</td><td>459,360 → 409,360円</td><td>家賃5万円は1日約2人の売上に相当</td></tr>
+<tr><td>客単価 1,200 → 1,300円</td><td>変わらず</td><td>459,360 → 616,140円</td><td>客数が同じなら利益が34%増える</td></tr>
+<tr><td>1日客数 90 → 80人</td><td>変わらず</td><td>459,360 → 250,320円</td><td>売上11%減で利益は45%減</td></tr>
+</tbody>
+</table></div>
+
+<p>この表が示すのは、<b>客数を守りながら単価を上げる施策が最も効く</b>ということです。値上げは反発がありますが、セット化・サイズ展開・追加トッピングは客数を落とさずに単価を上げられます。反対に、客数が減る値上げは利益に直結します。</p>
+
+<h2 id="menu">メニュー別の貢献利益で見る</h2>
+
+<div class="gtable"><table>
+<thead><tr><th>メニュー</th><th>価格</th><th>材料費</th><th>原価率</th><th>1点あたり限界利益</th></tr></thead>
+<tbody>
+<tr><td>カフェラテ</td><td>600円</td><td>132円</td><td>22%</td><td><b>468円</b></td></tr>
+<tr><td>季節のドリンク</td><td>680円</td><td>150円</td><td>22%</td><td><b>530円</b></td></tr>
+<tr><td>サンドイッチ</td><td>750円</td><td>300円</td><td>40%</td><td><b>450円</b></td></tr>
+<tr><td>ケーキ</td><td>550円</td><td>210円</td><td>38%</td><td><b>340円</b></td></tr>
+</tbody>
+</table></div>
+
+<p>サンドイッチは原価率が高いのに、限界利益はラテとほぼ同じです。問題は<b>手間</b>です。仕込みに20分かかるサンドイッチと、1分で出せるラテが同じ450円なら、忙しい時間帯に出すべきはラテです。原価率だけでメニューを切ると、この判断を間違えます。</p>
+
+<h2 id="mistakes">よくある6つの誤り</h2>
+
+<ul>
+<li><strong>仕入額をそのまま原価にする。</strong>在庫が増えた月は原価率が高く出ます。期首・期末の棚卸しを挟んでください。</li>
+<li><strong>廃棄を原価に入れない。</strong>売れ残りはすでに払ったお金です。除くと原価率が良く見えるだけで、現金は増えません。</li>
+<li><strong>税込で計算する。</strong>持ち帰り8%と店内10%が混ざり、商品構成が変わると原価率が動きます。</li>
+<li><strong>人件費を変動費として扱う。</strong>売上が落ちても、翌月のシフトを組む前に払う義務は残ります。固定費に入れて計算したほうが安全です。</li>
+<li><strong>損益分岐点を月でだけ見る。</strong>1日・1時間帯に割ると、いつ人が足りないのか、いつ仕込みすぎかが見えます。</li>
+<li><strong>値下げで客数を取る。</strong>客単価10%下げて客数10%増では、限界利益はほぼ横ばいで、人件費と材料の手間だけ増えます。</li>
+</ul>
+
+<h2 id="checklist">月に10分で見る数字</h2>
+
+<ul class="checklist">
+<li>売上（税抜）・客数・客単価・回転率を先月と比較する。</li>
+<li>売上原価と廃棄額を出し、原価率を計算する。</li>
+<li>FL比率を出す。55%を超えていたら、原因を1つに絞る。</li>
+<li>損益分岐点売上と実績の差（安全余裕率）を確認する。10%を切っていたら危険域。</li>
+<li>メニュー別の売れ数×限界利益で、上位5品と下位5品を見る。</li>
+<li>来月の固定費（臨時シフト、修繕、リース更新）を先に書き出す。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+
+<div class="faq">
+<details><summary>原価率は何%を目標にすればいいですか？</summary><div class="faq__a"><p>ドリンク中心のカフェなら25〜30%、フードが中心なら30〜35%が目安です。ただし目標は原価率単体ではなく、FL比率55〜60%と営業利益率10%以上を同時に満たすことです。原価率を下げるために材料を落とすと、客単価と再来店が下がって逆効果になることがあります。</p></div></details>
+<details><summary>損益分岐点の客数が高すぎます。</summary><div class="faq__a"><p>固定費が重いか、限界利益率が低いかのどちらかです。家賃が売上の20%を超えていないか、人件費が30%を超えていないかを確認してください。どちらも適正なら、客単価を上げるか、席回転を上げるか、営業時間を短くして人件費を削るかの3択になります。</p></div></details>
+<details><summary>テイクアウトは原価率が低いので増やすべきですか？</summary><div class="faq__a"><p>材料原価は下がりますが、容器・人件費・手数料が増えます。デリバリーの場合、プラットフォーム手数料が30%前後かかることもあり、原価率が良くても限界利益が残らないことがあります。手数料込みで1件あたりの限界利益を計算してください。</p></div></details>
+<details><summary>値上げはどのくらいまで許されますか？</summary><div class="faq__a"><p>客単価を10%上げて客数が5%減るなら、利益は増えます。逆に客数が15%減ると、多くの場合で利益は減ります。値上げ前に、常連の来店頻度と、上げた場合に失う客数をざっくり想定し、シミュレーションしておくと判断しやすくなります。</p></div></details>
+<details><summary>開業1年目で損益分岐点を超えません。</summary><div class="faq__a"><p>開業初期は認知が足りず客数が読みにくい時期です。まずは固定費を変動費に近づけること（人件費のシフト調整、リースの見直し、営業日数の調整）を優先し、そのうえで客単価とリピート率を上げる施策を打ちます。3か月連続で安全余裕率がマイナスなら、家賃か業態の見直しを検討する段階です。</p></div></details>
+</div>
+
+
+
+<section class="gprod"><div class="gprod__head"><h2>このガイドと一緒に使うツール</h2><p>計算と記録を1つのファイルで終わらせるオフラインキットです。インストール不要、ブラウザで開けます。パソコンでもスマホでも同じように使えます。</p></div><div class="pgrid"><a class="pcard" href="../../p/ja/cafe-cost-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/cafe-cost-kit-jp-card.webp" alt="カフェ・飲食店 原価率・損益分岐キット" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">カフェ・飲食店 原価率・損益分岐キット</span><span class="pcard__sub">1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。</span><span class="pcard__foot"><b>¥1,000</b><span>カード・PayPal・BOOTH</span></span></span>
+</a>
+<a class="pcard" href="../../p/ja/bizcalc-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/bizcalc-kit-en-card.webp" alt="1人事業者・フリーランス実務計算機5種キット" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">1人事業者・フリーランス実務計算機5種キット</span><span class="pcard__sub">オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。</span><span class="pcard__foot"><b>$9.99</b><span>カード・PayPal・BOOTH</span></span></span>
+</a>
+<a class="pcard" href="../../p/ja/first-year-numbers.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/first-year-numbers-jp-card.webp" alt="新人社長が最初の一年で必ず踏む21の罠と、生き残る数字の感覚" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">新人社長が最初の一年で必ず踏む21の罠と、生き残る数字の感覚</span><span class="pcard__sub">売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21</span><span class="pcard__foot"><b>¥980</b><span>カード・PayPal・BOOTH</span></span></span>
+</a></div></section>
+<nav class="grel"><h2>あわせて読みたいガイド</h2><ul><li><a href="subscription-money-leak-checklist.html">サブスク・固定費の無駄を見つける10分チェックリスト<span>カード明細・口座・キャリア決済・アプリストアの4か所を10分で確認し、見落としやすい12の項目、残すか止めるかの3つの質問、解約の順番、月18,330円を6,940円にした事例…</span></a></li><li><a href="ai-workflow-prompt-formula.html">AI業務自動化のプロンプト公式<span>AIの出力が安定しない原因は頼み方です。役割・目的・前提・入力・制約・出力形式の6つの枠、議事録とExcel関数の実例、仕事で使う関数8つ、自動化の3段階をまとめました。…</span></a></li></ul></nav>
+<section class="gcta"><h2>ストアの全商品を見る</h2><p>このガイドで使った計算機・チェックリストを含め、86点のキットと電子書、4か国語の童話があります。日本語版の価格は各商品ページに記載しています。</p><div class="row"><a class="btn btn--primary" href="../../ja/">全86商品を見る →</a><a class="btn btn--ghost" href="./">ガイド一覧</a></div></section>
+<div class="sources"><h2>参考資料</h2><ol><li><a href="https://www.chusho.meti.go.jp/pamflet/hakusyo/" rel="nofollow noopener" target="_blank">中小企業庁 中小企業白書</a></li><li><a href="https://www.jfnet.or.jp/industry_report/" rel="nofollow noopener" target="_blank">日本フードサービス協会 市場動向調査</a></li><li><a href="https://www.maff.go.jp/j/shokusan/recycle/syoku_loss/" rel="nofollow noopener" target="_blank">農林水産省 食品ロス削減</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6361.htm" rel="nofollow noopener" target="_blank">国税庁 消費税の軽減税率制度</a></li></ol></div>
+</article>
+<aside class="gtoc" aria-label="目次"><h2>目次</h2><ol><li><a href="#thermometer">原価率が高くても潰れない店、低くても潰れる店</a></li><li><a href="#cost3steps">売上原価を正しく出す3ステップ</a></li><li><a href="#benchmark">目安はどのくらいか</a></li><li><a href="#per-cup">1杯の原価はこうやって出す</a></li><li><a href="#breakeven">損益分岐点 — 1日何人で黒字か</a></li><li><a href="#case">事例 — 席数30、客単価1,200円、月26日営業</a></li><li><a href="#sensitivity">何を1つ動かすと、いくら変わるか</a></li><li><a href="#menu">メニュー別の貢献利益で見る</a></li><li><a href="#mistakes">よくある6つの誤り</a></li><li><a href="#checklist">月に10分で見る数字</a></li><li><a href="#faq">よくある質問</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer__inner">
+<div class="footer__col"><h3>SoloBiz Tools</h3><p>コレンアートは韓国・清州の一人事業です。ひとりで働く人が毎月のサブスクなしで使える計算ツールとチェックリスト、そして夜に子どもと読む童話を作っています。</p>
+<p class="footer__contact">Contact: <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a></p></div>
+<div class="footer__col"><h3>ガイド</h3><ul class="plainlist"><li><a href="3-3-percent-withholding-tax-refund.html">副業の源泉徴収10.21%</a></li><li><a href="cafe-cost-ratio-breakeven-guide.html">カフェ・小規模店舗の原価率と損益分岐点</a></li><li><a href="blood-sugar-spike-meal-order-gut-routine.html">食後の眠気は食べる順番で変わる</a></li><li><a href="subscription-money-leak-checklist.html">サブスク・固定費の無駄を見つける10分チェックリスト</a></li><li><a href="ai-workflow-prompt-formula.html">AI業務自動化のプロンプト公式</a></li><li><a href="career-40-salary-negotiation.html">40代からのキャリアと年収交渉</a></li></ul></div>
+<div class="footer__col"><h3>ストア</h3><ul class="plainlist">
+<li><a href="../../ja/">全86商品</a></li>
+<li><a href="./">ガイド一覧</a></li>
+<li><a href="https://litt.ly/solobiztools" rel="noopener">Littly (KR)</a></li>
+<li><a href="https://payhip.com/KorenartTools" rel="noopener">Payhip (EN)</a></li>
+<li><a href="https://solobiztools.booth.pm/" rel="noopener">BOOTH (JP)</a></li></ul></div>
+</div><div class="wrap footer__base"><p>© 2026 KorenArt · SoloBiz Tools. この記事は一般的な情報です。税務・医療・法務の最終判断はご自身で、または専門家にご相談ください。</p></div></footer>
+</body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI業務自動化プロンプト公式＆Excel・資料作成の時短術</title>
+<meta name="description" content="AIの出力が安定しない原因は頼み方です。役割・目的・前提・入力・制約・出力形式の6つの枠、議事録とExcel関数の実例、仕事で使う関数8つ、自動化の3段階をまとめました。">
+<meta name="keywords" content="プロンプト 書き方, ChatGPT 仕事, AI 業務効率化, Excel 関数, スプレッドシート 自動化, 議事録 作成, 時短">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="KorenArt · SoloBiz Tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="AI業務自動化のプロンプト公式 — Excelと資料作成の時間を半分にする">
+<meta property="og:description" content="AIの出力が安定しない原因は頼み方です。役割・目的・前提・入力・制約・出力形式の6つの枠、議事録とExcel関数の実例、仕事で使う関数8つ、自動化の3段階をまとめました。">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/ai-workflow-jp-card.webp">
+<meta property="og:url" content="https://korenart.kr/store/guides/ja/ai-workflow-prompt-formula.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-16T21:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T22:30:00+09:00">
+<meta property="article:section" content="業務自動化">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/store/guides/ja/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI業務自動化のプロンプト公式 — Excelと資料作成の時間を半分にする","description":"AIの出力が安定しない原因は頼み方です。役割・目的・前提・入力・制約・出力形式の6つの枠、議事録とExcel関数の実例、仕事で使う関数8つ、自動化の3段階をまとめました。","image":["https://korenart.kr/store/assets/covers/ai-workflow-jp-card.webp"],"datePublished":"2026-12-16T21:00:00+09:00","dateModified":"2026-12-16T22:30:00+09:00","author":{"@type":"Organization","name":"KorenArt","url":"https://korenart.kr/"},"publisher":{"@type":"Organization","name":"SoloBiz Tools","url":"https://korenart.kr/store/","logo":{"@type":"ImageObject","url":"https://korenart.kr/assets/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://korenart.kr/store/guides/ja/ai-workflow-prompt-formula.html"},"inLanguage":"ja","articleSection":"業務自動化","keywords":"プロンプト 書き方, ChatGPT 仕事, AI 業務効率化, Excel 関数, スプレッドシート 自動化, 議事録 作成, 時短","isPartOf":{"@type":"CollectionPage","@id":"https://korenart.kr/store/guides/ja/","name":"SoloBiz Tools ガイド"},"about":[{"@type":"Thing","name":"AI仕事術 12のワークフロー"},{"@type":"Thing","name":"エクセル・スプレッドシート 仕事で使う関数・自動化30"},{"@type":"Thing","name":"AIプロンプト・ワークベンチ（オフライン4ツール）"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ストア","item":"https://korenart.kr/store/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://korenart.kr/store/guides/ja/"},{"@type":"ListItem","position":3,"name":"AI業務自動化のプロンプト公式 — Excelと資料作成の時間を半分にする","item":"https://korenart.kr/store/guides/ja/ai-workflow-prompt-formula.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料版でも同じように使えますか？","acceptedAnswer":{"@type":"Answer","text":"指示の組み立て方は同じです。違いは主に利用回数、使えるモデル、長い入力を扱える量です。まず無料版で型を作り、毎日使うようになった業務だけ有料版に移すのが無駄がありません。"}},{"@type":"Question","name":"AIが書いた文章をそのまま送ってもいいですか？","acceptedAnswer":{"@type":"Answer","text":"事実関係と数字を確認したうえで、自分の言葉に直すことをおすすめします。特に社外文書は、宛先の関係性や社内の言い回しがあり、そのままでは浮きます。「この文を、取引先向けに、断定を避けて、200字で」のように直させる使い方が現実的です。"}},{"@type":"Question","name":"社内でAI利用が禁止されています。","acceptedAnswer":{"@type":"Answer","text":"禁止の理由（情報漏えい、著作権、品質）を確認し、範囲を守ってください。禁止されている環境で使うと、自分の評価に関わります。許可されている範囲で型を作るだけでも効果は出ます。"}},{"@type":"Question","name":"プロンプトを保存する場所は？","acceptedAnswer":{"@type":"Answer","text":"テキストファイル1つで十分です。「用途／出力形式／本文」の3行構成で並べ、使った日と結果の良し悪しを1行添えます。整理しようとして作り込むより、追記だけ続く形のほうが長持ちします。"}},{"@type":"Question","name":"どのモデルを選べばいいですか？","acceptedAnswer":{"@type":"Answer","text":"文章の下書きと要約、表の整理、コードや数式。この3つで得意分野が分かれます。同じ指示を2つのモデルに出して、自分の用途で読みやすいほうを選ぶのが確実です。乗り換えても、6つの枠はそのまま使えます。"}}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../../ja/"><span class="brand__mark">SB</span><span class="brand__text">
+<strong>SoloBiz Tools</strong><small>KorenArt · SoloBiz Tools</small></span></a>
+<nav class="langbar" aria-label="Menu">
+<a class="lang" href="../../ja/"><span>ストア</span></a>
+<a class="lang" href="./" aria-current="page"><span>ガイド</span></a>
+<a class="lang" href="../"><span>한국어</span></a>
+<a class="lang" href="../en/"><span>English</span></a>
+<a class="lang" href="../ja/" aria-current="true"><span>日本語</span></a>
+</nav>
+</div></header>
+<main>
+<section class="ghero"><div class="gwrap">
+<nav class="crumbs"><a href="../../ja/">ストア</a> › <a href="./">ガイド</a> › <span>業務自動化</span></nav>
+<p class="ghero__kicker">業務自動化</p>
+<h1>AI業務自動化のプロンプト公式 — Excelと資料作成の時間を半分にする</h1>
+<p class="ghero__lede">AIが使えないのではなく、毎回違う聞き方をしているから結果が揺れます。6つの枠を埋めると、同じモデルでも出力が揃い、来週もそのまま使える道具になります。</p>
+<ul class="gmeta"><li>2026年12月16日</li><li>約10分</li><li>KorenArt 編集</li><li>2026年（令和8年）制度基準</li></ul>
+</div></section>
+<div class="glayout"><article class="gwrap prose" id="article">
+<div class="callout callout--green"><div class="callout__tag">30秒まとめ</div><div>
+<p><strong>AIの出力が毎回違うのは、モデルではなく頼み方が毎回違うからです。</strong>「役割・目的・前提・入力・制約・出力形式」の6つの枠を埋めると、同じモデルでも結果が揃い、使い回せるようになります。</p>
+<p>時短の効果が大きいのは、文章を書かせることより<b>「形式を固定して繰り返す仕事」</b>です。議事録、メールの下書き、表の整理、関数の組み立て。この4つで、週に数時間が戻ってきます。</p>
+</div></div>
+
+<h2 id="why-fail">「いい感じにまとめて」が失敗する理由</h2>
+
+<p>指示が短いと、AIは足りない情報を<b>もっともらしく補完</b>します。すると、出てくる文章は毎回少しずつ違う方向にずれます。悪いのは精度ではなく、再現性です。毎回違う結果が出る作業は、結局人が読み直すことになり、時短になりません。</p>
+
+<p>逆に、枠を埋めた指示は<b>使い捨ての質問ではなく、道具</b>になります。一度作れば、来週も来月も同じ品質で使えます。</p>
+
+<h2 id="six-slots">6つの枠</h2>
+
+<div class="gtable"><table>
+<thead><tr><th>枠</th><th>書くこと</th><th>例</th></tr></thead>
+<tbody>
+<tr><td><b>役割</b></td><td>誰として答えるか</td><td>「中小企業の経理担当として」</td></tr>
+<tr><td><b>目的</b></td><td>何のために使うか</td><td>「部内共有の議事録を作る」</td></tr>
+<tr><td><b>前提</b></td><td>読み手・状況・社内ルール</td><td>「読み手は営業部。専門用語は避ける。社外秘の情報は含めない」</td></tr>
+<tr><td><b>入力</b></td><td>材料そのもの</td><td>会議メモ、表の列名、メール原文</td></tr>
+<tr><td><b>制約</b></td><td>長さ・トーン・禁止事項</td><td>「400字以内。断定を避ける。数字は推測しない」</td></tr>
+<tr><td><b>出力形式</b></td><td>形を固定する</td><td>「見出し3つ、箇条書き、表形式で」</td></tr>
+</tbody>
+</table></div>
+
+<p>6つすべてを毎回書く必要はありません。効果が大きいのは<b>出力形式</b>と<b>制約</b>です。この2つを固定するだけで、読み直しの時間が半分になります。</p>
+
+<h2 id="example-minutes">例1 — 会議メモから議事録へ</h2>
+
+<div class="example"><div class="example__head">よくない指示</div><div class="example__body">
+<p>「この会議メモを議事録にしておいて。いい感じで。」</p>
+<p>結果：要約の粒度がばらばらで、決定事項と雑談が混ざり、誰が何をするのかが抜ける。</p>
+</div></div>
+
+<div class="example"><div class="example__head">枠を埋めた指示</div><div class="example__body">
+<p><b>役割：</b>議事録作成に慣れたプロジェクト事務局として。<br>
+<b>目的：</b>参加できなかったメンバーが、これだけで状況を把握できる議事録を作る。<br>
+<b>前提：</b>読み手は同じプロジェクトのメンバー。社外には出さない。<br>
+<b>入力：</b>（会議メモを貼る）<br>
+<b>制約：</b>メモにない情報は補わない。推測した箇所は「※要確認」と明記する。全体600字以内。<br>
+<b>出力形式：</b>①決定事項（箇条書き）②保留・論点（箇条書き）③アクション（担当／期限／内容の表）④次回日程。</p>
+<p>結果：足りない情報が「※要確認」として残るので、確認すべき点が一目で分かります。これが一番効きます。<b>AIに埋めさせない</b>ことが、議事録の信頼性を決めます。</p>
+</div></div>
+
+<h2 id="example-excel">例2 — 表の関数を正確に聞く</h2>
+
+<div class="example"><div class="example__head">よくない指示</div><div class="example__body">
+<p>「エクセルで売上を集計する関数を教えて」</p>
+<p>結果：列の位置も、シート名も、条件の形も分からないまま一般論が返ってくる。貼っても動かない。</p>
+</div></div>
+
+<div class="example"><div class="example__head">枠を埋めた指示</div><div class="example__body">
+<p><b>前提：</b>Excel 365。シート「売上」のA列＝日付、B列＝担当者、C列＝商品、D列＝数量、E列＝金額。1行目は見出し、データは2〜500行。<br>
+<b>目的：</b>シート「集計」のB2に、担当者名（A2）かつ4月（2026/4/1〜4/30）の金額合計を出したい。<br>
+<b>制約：</b>配列数式は使わない。空白やエラーがあっても止まらないようにする。<br>
+<b>出力形式：</b>①完成した数式のみ ②各引数の意味を1行ずつ ③よくある失敗（範囲のずれ、日付が文字列）と確認方法。</p>
+<p>結果：貼ってすぐ動く数式と、動かないときの原因がセットで返ってきます。<b>列名・シート名・行数・バージョン</b>の4つを書くのがコツです。</p>
+</div></div>
+
+<h2 id="functions">仕事で使う関数8つ</h2>
+
+<div class="gtable"><table>
+<thead><tr><th>関数</th><th>何ができるか</th><th>使う場面</th></tr></thead>
+<tbody>
+<tr><td><b>SUMIFS</b></td><td>複数条件で合計</td><td>担当者別・月別の売上集計</td></tr>
+<tr><td><b>COUNTIFS</b></td><td>複数条件で件数</td><td>問い合わせ件数、未処理の件数</td></tr>
+<tr><td><b>XLOOKUP</b></td><td>別表から値を引く</td><td>商品コードから単価を引く（VLOOKUPの上位互換）</td></tr>
+<tr><td><b>IFERROR</b></td><td>エラーを別の表示に</td><td>「#N/A」を空欄や「未登録」に</td></tr>
+<tr><td><b>TEXT</b></td><td>日付・数値の表示を整える</td><td>「2026/04/01」を「4月」に</td></tr>
+<tr><td><b>SUMPRODUCT</b></td><td>条件付きの掛け算合計</td><td>数量×単価の条件別集計</td></tr>
+<tr><td><b>UNIQUE／FILTER</b></td><td>重複を除く／条件で抽出</td><td>担当者リストの作成、明細の絞り込み</td></tr>
+<tr><td><b>QUERY</b>（スプレッドシート）</td><td>SQL風に集計</td><td>月別・担当者別のクロス集計を1本で</td></tr>
+</tbody>
+</table></div>
+
+<p>この8つで、日常の集計作業はほぼ足ります。覚える必要はありません。<b>「この表でこの集計をしたい」と伝えて数式をもらう</b>運用にすれば、関数名を暗記する時間は不要です。大事なのは、表の構造を正確に伝えることと、返ってきた数式を<b>1行だけ検算する</b>ことです。</p>
+
+<h2 id="three-stages">自動化は3段階で進める</h2>
+
+<ol class="steps">
+<li><b>型にする</b>うまくいった指示を、社内のテンプレートとして保存する。ファイル名は「用途_出力形式」。これだけで、毎回考え直す時間が消えます。</li>
+<li><b>まとめて処理する</b>1件ずつではなく、10件分の入力をまとめて渡し、表形式で返させる。件数が多い作業ほど効きます。</li>
+<li><b>つなぐ</b>フォーム→表→AI→定型文の下書き、までを自動化する。ここまで来ると、人がやるのは確認と送信だけになります。</li>
+</ol>
+
+<p>いきなり3段階目を目指すと失敗します。まず1つの業務で型を作り、週に何分戻ったかを測る。効果が見えた業務だけを次に進めます。</p>
+
+<h2 id="rules">使ってはいけない情報と、必ず確認すること</h2>
+
+<ul>
+<li><strong>個人情報・顧客名・契約条件は、必要性を判断してから。</strong>氏名、住所、マイナンバー、口座番号、未公開の契約情報は、原則として入力しません。必要な場合は、社内のルールと利用するサービスの規約を確認します。</li>
+<li><strong>数字は必ず検算する。</strong>AIは足し算を間違えることがあります。表計算に任せる範囲と、AIに文章化させる範囲を分けます。</li>
+<li><strong>事実と推測を分けて出力させる。</strong>「推測は※を付けて」と指示するだけで、確認作業が減ります。</li>
+<li><strong>出典が必要な文章は、原典を開く。</strong>存在しない文献やURLを作ることがあります。引用は必ず確認します。</li>
+<li><strong>著作権・肖像権。</strong>他社の文章や画像をそのまま入れて生成させるのは避けます。</li>
+</ul>
+
+<h2 id="checklist">今日から使うチェックリスト</h2>
+
+<ul class="checklist">
+<li>毎日やっている作業を1つ選ぶ（議事録・日報・メール返信など）。</li>
+<li>その作業の「出力形式」を決める（見出し・表・文字数）。</li>
+<li>6つの枠で指示を1本書き、テンプレートとして保存する。</li>
+<li>同じ指示で3回試し、結果が安定するか確認する。</li>
+<li>表の集計を1つ、関数で置き換える。</li>
+<li>1週間後に、実際に何分短くなったかを測る。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+
+<div class="faq">
+<details><summary>無料版でも同じように使えますか？</summary><div class="faq__a"><p>指示の組み立て方は同じです。違いは主に利用回数、使えるモデル、長い入力を扱える量です。まず無料版で型を作り、毎日使うようになった業務だけ有料版に移すのが無駄がありません。</p></div></details>
+<details><summary>AIが書いた文章をそのまま送ってもいいですか？</summary><div class="faq__a"><p>事実関係と数字を確認したうえで、自分の言葉に直すことをおすすめします。特に社外文書は、宛先の関係性や社内の言い回しがあり、そのままでは浮きます。「この文を、取引先向けに、断定を避けて、200字で」のように直させる使い方が現実的です。</p></div></details>
+<details><summary>社内でAI利用が禁止されています。</summary><div class="faq__a"><p>禁止の理由（情報漏えい、著作権、品質）を確認し、範囲を守ってください。禁止されている環境で使うと、自分の評価に関わります。許可されている範囲で型を作るだけでも効果は出ます。</p></div></details>
+<details><summary>プロンプトを保存する場所は？</summary><div class="faq__a"><p>テキストファイル1つで十分です。「用途／出力形式／本文」の3行構成で並べ、使った日と結果の良し悪しを1行添えます。整理しようとして作り込むより、追記だけ続く形のほうが長持ちします。</p></div></details>
+<details><summary>どのモデルを選べばいいですか？</summary><div class="faq__a"><p>文章の下書きと要約、表の整理、コードや数式。この3つで得意分野が分かれます。同じ指示を2つのモデルに出して、自分の用途で読みやすいほうを選ぶのが確実です。乗り換えても、6つの枠はそのまま使えます。</p></div></details>
+</div>
+
+
+
+<section class="gprod"><div class="gprod__head"><h2>このガイドと一緒に使うツール</h2><p>計算と記録を1つのファイルで終わらせるオフラインキットです。インストール不要、ブラウザで開けます。パソコンでもスマホでも同じように使えます。</p></div><div class="pgrid"><a class="pcard" href="../../p/ja/ai-workflow.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/ai-workflow-jp-card.webp" alt="AI仕事術 12のワークフロー" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI仕事術 12のワークフロー</span><span class="pcard__sub">プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践</span><span class="pcard__foot"><b>¥1,000</b><span>カード・PayPal・BOOTH</span></span></span>
+</a>
+<a class="pcard" href="../../p/ja/sheet-automation-30.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/sheet-automation-30-jp-card.webp" alt="エクセル・スプレッドシート 仕事で使う関数・自動化30" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">エクセル・スプレッドシート 仕事で使う関数・自動化30</span><span class="pcard__sub">半日かかった集計が3分に — コピペで使える関数30と自動化の手順</span><span class="pcard__foot"><b>¥700</b><span>カード・PayPal・BOOTH</span></span></span>
+</a>
+<a class="pcard" href="../../p/ja/prompt-workbench-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/prompt-workbench-kit-en-card.webp" alt="AIプロンプト・ワークベンチ（オフライン4ツール）" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AIプロンプト・ワークベンチ（オフライン4ツール）</span><span class="pcard__sub">オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。</span><span class="pcard__foot"><b>$6.99</b><span>カード・PayPal・BOOTH</span></span></span>
+</a></div></section>
+<nav class="grel"><h2>あわせて読みたいガイド</h2><ul><li><a href="cafe-cost-ratio-breakeven-guide.html">カフェ・小規模店舗の原価率と損益分岐点<span>売上原価の正しい出し方、業態別の原価率の目安、1杯あたりの原価、限界利益と損益分岐点の公式を、席数30・客単価1,200円の店を例に計算。数字を1つ動かしたときの利益の変化まで…</span></a></li><li><a href="career-40-salary-negotiation.html">40代からのキャリアと年収交渉<span>40代の転職で変わること、8週間のロードマップ、職務経歴書の書き換え例、市場価値の確かめ方、年収交渉の4段階と年収以外のカード、退職と保険・年金の手続きまでまとめました。…</span></a></li></ul></nav>
+<section class="gcta"><h2>ストアの全商品を見る</h2><p>このガイドで使った計算機・チェックリストを含め、86点のキットと電子書、4か国語の童話があります。日本語版の価格は各商品ページに記載しています。</p><div class="row"><a class="btn btn--primary" href="../../ja/">全86商品を見る →</a><a class="btn btn--ghost" href="./">ガイド一覧</a></div></section>
+<div class="sources"><h2>参考資料</h2><ol><li><a href="https://support.microsoft.com/ja-jp/excel" rel="nofollow noopener" target="_blank">Microsoft Excel ヘルプ・関数リファレンス</a></li><li><a href="https://support.google.com/docs/table/25273" rel="nofollow noopener" target="_blank">Google スプレッドシート関数リスト</a></li><li><a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/" rel="nofollow noopener" target="_blank">経済産業省 AI事業者ガイドライン検討会</a></li><li><a href="https://www.ppc.go.jp/" rel="nofollow noopener" target="_blank">個人情報保護委員会</a></li></ol></div>
+</article>
+<aside class="gtoc" aria-label="目次"><h2>目次</h2><ol><li><a href="#why-fail">「いい感じにまとめて」が失敗する理由</a></li><li><a href="#six-slots">6つの枠</a></li><li><a href="#example-minutes">例1 — 会議メモから議事録へ</a></li><li><a href="#example-excel">例2 — 表の関数を正確に聞く</a></li><li><a href="#functions">仕事で使う関数8つ</a></li><li><a href="#three-stages">自動化は3段階で進める</a></li><li><a href="#rules">使ってはいけない情報と、必ず確認すること</a></li><li><a href="#checklist">今日から使うチェックリスト</a></li><li><a href="#faq">よくある質問</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer__inner">
+<div class="footer__col"><h3>SoloBiz Tools</h3><p>コレンアートは韓国・清州の一人事業です。ひとりで働く人が毎月のサブスクなしで使える計算ツールとチェックリスト、そして夜に子どもと読む童話を作っています。</p>
+<p class="footer__contact">Contact: <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a></p></div>
+<div class="footer__col"><h3>ガイド</h3><ul class="plainlist"><li><a href="3-3-percent-withholding-tax-refund.html">副業の源泉徴収10.21%</a></li><li><a href="cafe-cost-ratio-breakeven-guide.html">カフェ・小規模店舗の原価率と損益分岐点</a></li><li><a href="blood-sugar-spike-meal-order-gut-routine.html">食後の眠気は食べる順番で変わる</a></li><li><a href="subscription-money-leak-checklist.html">サブスク・固定費の無駄を見つける10分チェックリスト</a></li><li><a href="ai-workflow-prompt-formula.html">AI業務自動化のプロンプト公式</a></li><li><a href="career-40-salary-negotiation.html">40代からのキャリアと年収交渉</a></li></ul></div>
+<div class="footer__col"><h3>ストア</h3><ul class="plainlist">
+<li><a href="../../ja/">全86商品</a></li>
+<li><a href="./">ガイド一覧</a></li>
+<li><a href="https://litt.ly/solobiztools" rel="noopener">Littly (KR)</a></li>
+<li><a href="https://payhip.com/KorenartTools" rel="noopener">Payhip (EN)</a></li>
+<li><a href="https://solobiztools.booth.pm/" rel="noopener">BOOTH (JP)</a></li></ul></div>
+</div><div class="wrap footer__base"><p>© 2026 KorenArt · SoloBiz Tools. この記事は一般的な情報です。税務・医療・法務の最終判断はご自身で、または専門家にご相談ください。</p></div></footer>
+</body></html>

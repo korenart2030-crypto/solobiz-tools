@@ -2,7 +2,8 @@
 :root{ --guide:760px; }
 
 /* ---------- guide top bar additions */
-.topbar .langbar a.lang[aria-current="page"]{background:var(--ink);color:#FFF8E7}
+.topbar .langbar a.lang[aria-current="page"],
+.topbar .langbar a.lang[aria-current="true"]{background:var(--ink);color:#FFF8E7}
 
 /* ---------- hero */
 .ghero{
