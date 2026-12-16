@@ -945,8 +945,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. SoloBiz Tools.",
     "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses. — client CRM · kanban board · billable hours tracker. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "客户与项目管理工具包（离线 4 件） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/client-ops-kit-kr-card.webp",
@@ -1152,8 +1152,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종. — 가계부 양식 · 구독 정리 · 빚 상환 계산. SoloBiz Tools.",
     "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker. — budget planner · subscription audit · debt payoff. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "家庭财务工具包——记账·订阅·债务·储蓄 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/finance-kit-kr-card.webp",
@@ -1355,8 +1355,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "90일 스프린트를 위한 오프라인 HTML 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄. — 90일 목표 관리 · 습관 트래커 · 타임블록. SoloBiz Tools.",
     "en": "Four offline HTML tools for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer. — 90 day plan · habit tracker · time blocking. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "90日スプリントキット — 目標・習慣・集中・時間術 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "90 天冲刺工具包——目标·习惯·专注·时间块 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/goal-sprint-kit-kr-card.webp",
@@ -1559,8 +1559,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음. — 스마트스토어 마진 · 쿠팡 수수료 계산 · ROAS 계산. SoloBiz Tools.",
     "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Offline HTML, no account, no spreadsheet. — ecommerce profit calculator · marketplace fees · ROAS. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "EC・マーケットプレイス 利益率＆ROASキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "电商·平台利润与 ROAS 计算器套装 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/ecom-profit-kit-kr-card.webp",
@@ -1764,8 +1764,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서. — 부동산 계산기 · 전세 월세 비교 · 주담대 이자 계산. SoloBiz Tools.",
     "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Offline HTML, no account, no spreadsheet. — real estate calculator · rent vs buy · mortgage calculator. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "房产买卖·全租月租·房贷·收益率计算器 4 件 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/realestate-kit-kr-card.webp",
@@ -1965,8 +1965,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 오프라인 HTML 도구 네 개. — 크리에이터 수익 · 협찬 단가 · 콘텐츠 캘린더. SoloBiz Tools.",
     "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four offline HTML tools for creators, YouTubers and newsletter writers. — creator income · sponsorship rate · content calendar. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "クリエイター収益化・コンテンツカレンダーキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "创作者变现与内容日历工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/creator-kit-kr-card.webp",
@@ -2168,8 +2168,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML. — AI 프롬프트 · 프롬프트 템플릿 · 비즈니스 이메일. SoloBiz Tools.",
     "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML. — AI prompt template · prompt builder · business email. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "AI 提示词工作台（离线 4 件工具） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/prompt-workbench-kit-kr-card.webp",
@@ -2373,8 +2373,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 오프라인 HTML 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다. — 식단 기록 · 칼로리 계산 · TDEE 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer. — macro calculator · TDEE · calorie tracker. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "食事・カロリー・TDEE＆運動ログキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "饮食·热量·TDEE 与训练记录工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fitness-kit-kr-card.webp",
@@ -2574,8 +2574,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 오프라인 HTML 도구 4종. — 여행 일정표 · 여행 예산 · 더치페이 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault. — travel itinerary · trip budget · expense split. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "智能旅行行程·预算·AA 分账与打包清单 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/travel-kit-kr-card.webp",
@@ -2777,8 +2777,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 스터디 플래너 · 복습 계획 · 시험 공부법. SoloBiz Tools.",
     "en": "Four offline study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "学習・試験オフラインキット — 計画・復習・成績管理 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/study-exam-kit-kr-card.webp",
@@ -2979,8 +2979,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 회의록 양식 · 아젠다 · 액션 아이템. SoloBiz Tools.",
     "en": "Four offline meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/meeting-notes-kit-kr-card.webp",
@@ -3181,8 +3181,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 결혼 준비 체크리스트 · 하객 명단 · 행사 예산. SoloBiz Tools.",
     "en": "Four offline event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "活动策划工具包——预算·宾客·时间表·供应商比价 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/wedding-event-kit-kr-card.webp",
@@ -3381,8 +3381,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 오프라인 HTML 도구 4종. — 인테리어 견적 · 리모델링 예산 · 이사 체크리스트. SoloBiz Tools.",
     "en": "Four offline HTML tools: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker. — renovation budget · contractor quote · moving checklist. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "リフォーム・引越し管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "装修·搬家管理工具包（离线 4 件） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/home-reno-kit-kr-card.webp",
@@ -3586,8 +3586,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 오프라인 HTML 도구 4종. — 급여 계산 · 연차 관리 · 근태 기록. SoloBiz Tools.",
     "en": "Four offline HTML tools: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards. — payroll · leave tracker · timesheet. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "小規模チームの人事・給与・勤怠キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "小团队人事·薪资·考勤工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/small-team-hr-kit-kr-card.webp",
@@ -3791,8 +3791,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 오프라인 HTML 도구 4종. — SEO 블로그 · 키워드 클러스터 · 뉴스레터 기획. SoloBiz Tools.",
     "en": "Four offline HTML tools: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector. — SEO content plan · keyword cluster · newsletter planning. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "博客·邮件通讯·SEO 内容规划工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/content-seo-kit-kr-card.webp",
@@ -3996,8 +3996,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "영상 작업용 오프라인 HTML 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기. — 유튜브 제작 · 영상 단가 · 촬영 견적. SoloBiz Tools.",
     "en": "Four offline HTML tools for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator. — YouTube production · video quote · shoot budget. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "動画・YouTube・ポッドキャスト制作キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "视频·YouTube·播客制作工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/video-prod-kit-kr-card.webp",
@@ -4197,8 +4197,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "수업 운영용 오프라인 HTML 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출. — 원데이클래스 · 강의 수익 · 수강료 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class. — class fee · workshop planning · attendance. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "講座・コーチング・ワークショップ運営キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "课程·教练·工作坊运营工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/coaching-class-kit-kr-card.webp",
@@ -4398,8 +4398,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "계약 점검용 오프라인 HTML 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산. — 계약서 체크리스트 · 임대차 계약 · 증빙 서류. SoloBiz Tools.",
     "en": "Four offline HTML tools for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator. — contract checklist · lease agreement · evidence. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "契約・賃貸・証憑チェックキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "合同·租赁·凭证核查工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/contract-check-kit-kr-card.webp",
@@ -4599,8 +4599,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 1인 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
     "en": "Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "一人公司税务·增值税·预扣·经费结算工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/tax-prep-kit-kr-card.webp",
@@ -4800,8 +4800,8 @@ window.STORE = {
    "seoDesc": {
     "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 오프라인 HTML 도구 4종. — 창업 초기비용 · 손익분기 · 런웨이 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger. — startup costs · burn rate · runway. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "jp": "起業初期費用・損益分岐・簡易帳簿キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "创业启动成本·盈亏平衡·简易账簿工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/startup-kit-kr-card.webp",
@@ -18383,8 +18383,8 @@ window.STORE = {
      "A4 print / save-as-PDF report and guide included (runs offline)"
     ],
     "jp": [
-     "① 3.3%源泉徴収",
-     "② 年間予想税額（万ウォン単位）",
+     "① 源泉徴収（10.21%）",
+     "② 年間予想税額（万円単位）",
      "③ 申告準備度チェック",
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
