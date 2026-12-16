@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 12종, 신작 7종 — 총 83종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "실무 키트 21종, 전자책 19종, 고수요 신작 24종(전자책 12·웹툴 키트 12), 4개국어 동화 11편, 4개국어 생활회화 1종, 신작 7종 — 총 83종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -63,7 +63,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 12 four-language fairy tales and 7 new books — 83 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. Checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "21 business kits, 19 e-books, 24 new high-demand titles (12 e-books + 12 offline tool kits), 11 four-language fairy tales, the four-language conversation phrasebook and 7 new books — 83 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. Checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -118,7 +118,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話12種、新刊7種 — 計83点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "実務キット21種、電子書籍19種、高需要の新作24種（電子書籍12＋オフラインHTMLツール12）、4か国語の童話11編・4か国語の日常会話1種、新刊7種 — 計83点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -173,7 +173,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、12 种四语童话、7 本新书——共 83 件。选择语言后，标题、说明、价格、封面都会切换到该语言。付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "21 套实务工具、19 本电子书、24 种高需求新作（12 本电子书＋12 套离线工具包）、11 种四语童话、四语日常会话 1 种、7 本新书——共 83 件。选择语言后，标题、说明、价格、封面都会切换到该语言。付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -295,6 +295,24 @@ window.STORE = {
     "blurb": "分角色配音的有声童话＋可打印绘本"
    }
   },
+  "conv": {
+   "kr": {
+    "label": "4개국어 생활회화",
+    "blurb": "여행·병원·전화에서 바로 쓰는 40문장, 네 언어 성우 음성"
+   },
+   "en": {
+    "label": "4-Language Everyday Conversation",
+    "blurb": "40 sentences for travel, clinics and phone calls, voiced in four languages"
+   },
+   "jp": {
+    "label": "4か国語 日常会話",
+    "blurb": "旅行・病院・電話ですぐ使う40文、4言語の音声"
+   },
+   "cn": {
+    "label": "四语日常会话",
+    "blurb": "旅行、医院、电话里立刻能用的 40 句，四种语言配音"
+   }
+  },
   "new": {
    "kr": {
     "label": "신작 베스트",
@@ -357,6 +375,7 @@ window.STORE = {
   "hitbook",
   "health",
   "fairy",
+  "conv",
   "new"
  ],
  "why": {
@@ -383,6 +402,12 @@ window.STORE = {
    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+  },
+  "conv": {
+   "kr": "회화는 단어를 아는 것으로 되지 않습니다. 문장이 입에 붙어야 하는데, 책으로 익힌 문장은 말할 때 나오지 않습니다. 여기서는 40문장을 네 언어 성우가 두 사람의 대화로 읽어 주고, 문장을 누르면 그 줄만 다시 들려줍니다. 8가지 상황마다 다섯 문장씩, 여행·병원·전화에서 그대로 꺼내 쓰는 문장입니다.",
+   "en": "Conversation does not come from knowing words. The sentence has to be in your mouth, and sentences learned from paper do not arrive when you speak. Here forty sentences are read as two-person exchanges by studio voices in four languages, and tapping a line replays just that line. Five sentences for each of eight situations — the ones you actually need when travelling, at a clinic, or on the phone.",
+   "jp": "会話は単語を知っているだけでは身につきません。文が口に残っていないと、いざ話すときに出てきません。ここでは40文を4言語の音声が二人の会話として読み、文を押せばその行だけを聞き直せます。8つの場面に5文ずつ、旅行・病院・電話でそのまま使う文です。",
+   "cn": "会话不是知道单词就行。句子得进了嘴，而只在纸上学会的句子，开口时说不出来。这里 40 句由四种语言的配音以两人对话的方式读出，点一句就只重读那一句。八个场景各五句，都是旅行、医院、电话里直接能用的句子。"
   },
   "new": {
    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
@@ -427,6 +452,12 @@ window.STORE = {
    "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
    "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+  },
+  "conv": {
+   "kr": "여행이나 출장을 앞두고 문장이 막히는 사람. 회화 학원에 시간을 내기 어려워 이동 시간에 귀로 익히려는 사람.",
+   "en": "Anyone who freezes on a sentence before a trip or a work visit, and would rather learn by ear on the commute than book a class.",
+   "jp": "旅行や出張を前に文が出てこない人。教室に通う時間がなく、移動中に耳で覚えたい人。",
+   "cn": "出差或旅行前卡在一句话上的人。没时间上会话班，想在路上用耳朵记住的人。"
   },
   "new": {
    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
@@ -11557,7 +11588,7 @@ window.STORE = {
   },
   {
    "id": "lang-daily-conversations",
-   "cat": "fairy",
+   "cat": "conv",
    "kind": "conv",
    "langs": [
     "kr",
@@ -11687,29 +11718,29 @@ window.STORE = {
     "kr": [],
     "en": [],
     "jp": [
-     "4か国語 絵本",
-     "オーディオブック",
-     "読み聞かせ",
-     "童話"
+     "4か国語 会話",
+     "旅行フレーズ",
+     "音声",
+     "英会話"
     ],
     "cn": [
-     "四语绘本",
-     "有声书",
-     "睡前故事",
-     "童话"
+     "四语会话",
+     "旅行常用句",
+     "有声",
+     "英语口语"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "kr": "회화는 단어를 아는 것으로 되지 않습니다. 문장이 입에 붙어야 하는데, 책으로 익힌 문장은 말할 때 나오지 않습니다. 여기서는 40문장을 네 언어 성우가 두 사람의 대화로 읽어 주고, 문장을 누르면 그 줄만 다시 들려줍니다. 8가지 상황마다 다섯 문장씩, 여행·병원·전화에서 그대로 꺼내 쓰는 문장입니다.",
+    "en": "Conversation does not come from knowing words. The sentence has to be in your mouth, and sentences learned from paper do not arrive when you speak. Here forty sentences are read as two-person exchanges by studio voices in four languages, and tapping a line replays just that line. Five sentences for each of eight situations — the ones you actually need when travelling, at a clinic, or on the phone.",
+    "jp": "会話は単語を知っているだけでは身につきません。文が口に残っていないと、いざ話すときに出てきません。ここでは40文を4言語の音声が二人の会話として読み、文を押せばその行だけを聞き直せます。8つの場面に5文ずつ、旅行・病院・電話でそのまま使う文です。",
+    "cn": "会话不是知道单词就行。句子得进了嘴，而只在纸上学会的句子，开口时说不出来。这里 40 句由四种语言的配音以两人对话的方式读出，点一句就只重读那一句。八个场景各五句，都是旅行、医院、电话里直接能用的句子。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
-    "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
-    "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "kr": "여행이나 출장을 앞두고 문장이 막히는 사람. 회화 학원에 시간을 내기 어려워 이동 시간에 귀로 익히려는 사람.",
+    "en": "Anyone who freezes on a sentence before a trip or a work visit, and would rather learn by ear on the commute than book a class.",
+    "jp": "旅行や出張を前に文が出てこない人。教室に通う時間がなく、移動中に耳で覚えたい人。",
+    "cn": "出差或旅行前卡在一句话上的人。没时间上会话班，想在路上用耳朵记住的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -11737,30 +11768,30 @@ window.STORE = {
      "audio phrasebook"
     ],
     "jp": [
-     "4か国語 絵本",
-     "オーディオブック",
-     "読み聞かせ",
-     "童話"
+     "4か国語 会話",
+     "旅行フレーズ",
+     "音声",
+     "英会話"
     ],
     "cn": [
-     "四语绘本",
-     "有声书",
-     "睡前故事",
-     "童话",
+     "四语会话",
+     "旅行常用句",
+     "有声",
+     "英语口语",
      "四语日常会话有声书 40"
     ]
    },
    "seoTitle": {
     "kr": "4개국어 생활회화 오디오북 40 | 생활 영어 회화 · 여행 영어",
     "en": "Hover-to-Listen Everyday Phrases — 4-Language Audio Phrasebook | everyday conversation · travel phrases",
-    "jp": "4言語 日常会話＆必須単語オーディオブック | 4か国語 絵本 · オーディオブック",
-    "cn": "四语日常会话有声书 40 | 四语绘本 · 有声书"
+    "jp": "4言語 日常会話＆必須単語オーディオブック | 4か国語 会話 · 旅行フレーズ",
+    "cn": "四语日常会话有声书 40 | 四语会话 · 旅行常用句"
    },
    "seoDesc": {
     "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
     "en": "Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages. — everyday conversation · travel phrases · 4-language phrasebook. SoloBiz Tools.",
-    "jp": "文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。 — 4か国語 絵本 · オーディオブック · 読み聞かせ. SoloBiz Tools.",
-    "cn": "把鼠标移到句子上，就地朗读的 40 句、8 个场景、四种语言。 — 四语绘本 · 有声书 · 睡前故事. SoloBiz Tools."
+    "jp": "文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。 — 4か国語 会話 · 旅行フレーズ · 音声. SoloBiz Tools.",
+    "cn": "把鼠标移到句子上，就地朗读的 40 句、8 个场景、四种语言。 — 四语会话 · 旅行常用句 · 有声. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/lang-daily-conversations-kr-card.webp",
@@ -11791,10 +11822,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "kr": "4개국어 생활회화",
+    "en": "4-Language Everyday Conversation",
+    "jp": "4か国語 日常会話",
+    "cn": "四语日常会话"
    }
   },
   {
