@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AI Prompt Formula That Cuts Document and Spreadsheet Work in Half</title>
+<meta name="description" content="A six-slot prompt formula (role, task, context, input, constraints, output format) with real meeting-notes and spreadsheet examples, a three-stage automation ladder, and eight formulas worth memorising.">
+<meta name="keywords" content="prompt formula, chatgpt for work, ai workflow, spreadsheet automation, excel formulas, google sheets, meeting notes prompt">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="KorenArt · SoloBiz Tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="The Prompt Formula That Halves Your Spreadsheet and Document Work">
+<meta property="og:description" content="A six-slot prompt formula (role, task, context, input, constraints, output format) with real meeting-notes and spreadsheet examples, a three-stage automation ladder, and eight formulas worth memorising.">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/ai-workflow-en-card.webp">
+<meta property="og:url" content="https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16T21:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T22:30:00+09:00">
+<meta property="article:section" content="Work Automation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Prompt Formula That Halves Your Spreadsheet and Document Work","description":"A six-slot prompt formula (role, task, context, input, constraints, output format) with real meeting-notes and spreadsheet examples, a three-stage automation ladder, and eight formulas worth memorising.","image":["https://korenart.kr/store/assets/covers/ai-workflow-en-card.webp"],"datePublished":"2026-12-16T21:00:00+09:00","dateModified":"2026-12-16T22:30:00+09:00","author":{"@type":"Organization","name":"KorenArt","url":"https://korenart.kr/"},"publisher":{"@type":"Organization","name":"SoloBiz Tools","url":"https://korenart.kr/store/","logo":{"@type":"ImageObject","url":"https://korenart.kr/assets/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html"},"inLanguage":"en","articleSection":"Work Automation","keywords":"prompt formula, chatgpt for work, ai workflow, spreadsheet automation, excel formulas, google sheets, meeting notes prompt","isPartOf":{"@type":"CollectionPage","@id":"https://korenart.kr/store/guides/en/","name":"SoloBiz Tools Guides"},"about":[{"@type":"Thing","name":"12 AI Workflows for Real Work"},{"@type":"Thing","name":"Excel & Google Sheets: 30 Formulas That Do the Work"},{"@type":"Thing","name":"AI Prompt Workbench"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Store","item":"https://korenart.kr/store/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://korenart.kr/store/guides/en/"},{"@type":"ListItem","position":3,"name":"The Prompt Formula That Halves Your Spreadsheet and Document Work","item":"https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Doesn't a longer prompt make results worse?","acceptedAnswer":{"@type":"Answer","text":"Structure matters more than length. Repetition and long backstory bury the instruction. One or two lines per slot is enough for most work."}},{"@type":"Question","name":"Same prompt, different answer every time. Why?","acceptedAnswer":{"@type":"Answer","text":"Generation is probabilistic. To stabilise it, fix the output format, include an example, and lower the temperature if your tool allows. For work use, “fixed format plus a verification rule” is more practical than chasing identical text."}},{"@type":"Question","name":"Can I trust AI with Excel formulas?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you give exact columns, row ranges and date formats. Test the formula on a small range first, and when it errors, check the ranges before the function."}},{"@type":"Question","name":"Is it OK to paste a meeting transcript?","acceptedAnswer":{"@type":"Answer","text":"Mask attendee names, client names and contract terms first. Follow your organisation's rules; some restrict external AI tools entirely."}},{"@type":"Question","name":"Which model should I use?","acceptedAnswer":{"@type":"Answer","text":"It depends on the task: strong spreadsheet reasoning for formulas, long context for document review. A well-structured prompt narrows the gap between models considerably."}}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../../en/"><span class="brand__mark">SB</span><span class="brand__text">
+<strong>SoloBiz Tools</strong><small>KorenArt · SoloBiz Tools</small></span></a>
+<nav class="langbar" aria-label="Menu">
+<a class="lang" href="../../en/"><span>Store</span></a>
+<a class="lang" href="./" aria-current="page"><span>Guides</span></a>
+<a class="lang" href="../"><span>한국어</span></a>
+</nav>
+</div></header>
+<main>
+<section class="ghero"><div class="gwrap">
+<nav class="crumbs"><a href="../../en/">Store</a> › <a href="./">Guides</a> › <span>Work Automation</span></nav>
+<p class="ghero__kicker">Work Automation</p>
+<h1>The Prompt Formula That Halves Your Spreadsheet and Document Work</h1>
+<p class="ghero__lede">The model is rarely the bottleneck — the request is. Fill six slots (role, task, context, input, constraints, output format) and the same model gives stable, reusable output. Two worked examples show the difference.</p>
+<ul class="gmeta"><li>16 December 2026</li><li>10 min read</li><li>KorenArt editorial</li><li>2026 rules</li></ul>
+</div></section>
+<div class="glayout"><article class="gwrap prose" id="article">
+<div class="callout callout--green"><div class="callout__tag">In 30 seconds</div><div>
+<p>Your results vary because of the <strong>slots you left empty</strong>, not because of the model. Fill six slots and the same model gives you steady output.</p>
+<p><strong>Role · task · context · input · constraints · output format.</strong> Build a prompt once, save it, and change only the input. Two worked examples — meeting notes and a spreadsheet formula — show the difference.</p>
+</div></div>
+
+<h2 id="why">Why “summarise this for me” fails</h2>
+
+<p>The most common request is also the emptiest: <em>“Summarise this.”</em> It contains no criterion for what to keep, no reader, no length and no format. The model fills those gaps by guessing, differently each time. That is the whole mystery.</p>
+
+<p>Ask a person the same way and you get the same problem. You would say: “Turn our weekly meeting notes into a four-column table — decision, owner, due date, risk — so the team lead can decide in three minutes.” The model needs exactly that information.</p>
+
+<h2 id="formula">The six-slot formula</h2>
+
+<ol class="steps">
+<li><b>Role</b>“You are a project manager with ten years' experience.” Role shifts vocabulary and judgement. Specific beats generic.</li>
+<li><b>Task</b>“Convert the meeting notes into actionable items.” One verb, one outcome.</li>
+<li><b>Context</b>“Three developers and one designer attended; release is next Friday; the purpose was finding the cause of the delay.”</li>
+<li><b>Input</b>Paste the raw text, table or numbers. Pasting a summary produces a summary of a summary.</li>
+<li><b>Constraints</b>“Do not add anything not in the source. Mark inferences as ‘assumed’. Keep under 300 words. No pleasantries.”</li>
+<li><b>Output format</b>“A four-column table (item, owner, due, status), then three bullets of risk.” Specify the shape and the reformatting work disappears.</li>
+</ol>
+
+<div class="callout"><div class="callout__tag">Copy-paste template</div><div>
+<p>“You are (role). (Task). Context: (context). Input: (source). Rules: (constraint 1), (constraint 2). Return only (format).”</p>
+<p>Six filled slots is five or six lines. The goal is not length — it is <strong>no empty slots</strong>.</p>
+</div></div>
+
+<h2 id="example-notes">Example 1 — meeting notes into actions</h2>
+
+<div class="pair">
+<div class="bad"><h4>Before</h4><p>“Summarise these meeting notes. Just the important bits.”<br><br>You get three lines, no owners, no dates, a different shape every week, and decisions sometimes missing. A human still has to rewrite it.</p></div>
+<div class="good"><h4>After</h4><p>“You are a senior PM. Convert the transcript below into action items. Attendees: three developers, one designer. Target: release next Friday. Do not add facts that are not in the transcript; mark inferences as ‘assumed’. Output a four-column table (task, owner, due, status), then three lines of ‘decided’ and three lines of ‘unresolved’.”</p></div>
+</div>
+
+<p>The second prompt is <strong>built once</strong>. Next week you change only the transcript. That is the point of treating prompts as assets: the time saved is not in writing the input, it is in <strong>not re-editing the output</strong>.</p>
+
+<h2 id="example-sheet">Example 2 — asking for a spreadsheet formula properly</h2>
+
+<div class="pair">
+<div class="bad"><h4>Before</h4><p>“How do I sum by month in Excel?”<br><br>You get SUMPRODUCT, SUMIFS and pivot tables mixed together, none matching your column layout, and pasting it breaks.</p></div>
+<div class="good"><h4>After</h4><p>“You are a spreadsheet practitioner. I need sales totals by month and by client. Column A is a date (2026-01-03 format), B is client, C is amount, rows 2–500. I want a cross-tab with months down F2 and clients across G1. Available functions: SUMIFS and XLOOKUP. Give exactly one formula for F2, then one line per argument explaining it. Also tell me which ranges to check first if it errors.”</p></div>
+</div>
+
+<p>With that, the answer narrows to one shape:</p>
+
+<pre class="code"><code>=SUMIFS($C$2:$C$500, $A$2:$A$500, "&gt;="&amp;$F2, $A$2:$A$500, "&lt;"&amp;EDATE($F2,1), $B$2:$B$500, G$1)</code></pre>
+
+<p>Read it as: sum column C where column A is on or after F2 (the first of the month), before EDATE(F2,1) (the same day next month), and column B matches G1. Comparing dates as “between this month start and next month start” avoids the classic mistake of matching a text month name.</p>
+
+<h2 id="functions">Eight functions that pay for themselves</h2>
+
+<div class="gtable"><table>
+<thead><tr><th>Function</th><th>When you reach for it</th><th>Key arguments</th></tr></thead>
+<tbody>
+<tr><td><b>SUMIFS</b></td><td>Totals across several conditions</td><td>sum range, criteria range 1, criteria 1, …</td></tr>
+<tr><td><b>COUNTIFS</b></td><td>Counts by condition</td><td>criteria range 1, criteria 1, …</td></tr>
+<tr><td><b>XLOOKUP</b></td><td>Pull a value from another table (365/2021)</td><td>lookup value, lookup array, return array, [if not found]</td></tr>
+<tr><td><b>INDEX + MATCH</b></td><td>The same job in older versions</td><td>return range, MATCH(value, range, 0)</td></tr>
+<tr><td><b>TEXTJOIN</b></td><td>Many cells into one line</td><td>delimiter, ignore empty, range</td></tr>
+<tr><td><b>IFERROR</b></td><td>Hide #N/A and #DIV/0!</td><td>formula, fallback</td></tr>
+<tr><td><b>LET</b></td><td>Tame a long formula (365)</td><td>name, value, …, calculation</td></tr>
+<tr><td><b>QUERY</b> (Sheets)</td><td>SQL-style aggregation</td><td>"select A, sum(C) group by A"</td></tr>
+</tbody>
+</table></div>
+
+<p>In Google Sheets, <code>=QUERY(A1:C500, "select B, sum(C) where A is not null group by B order by sum(C) desc label sum(C) 'Total'", 1)</code> returns clients ranked by total. In Excel, a pivot table gets there faster.</p>
+
+<h2 id="automation">The three-stage automation ladder</h2>
+
+<ol>
+<li><b>Standardise</b>Fix the shape of the document you produce every week: title, sections, table columns. Without a fixed shape there is nothing to automate.</li>
+<li><b>Assetise</b>Save prompts that worked. A naming rule like <code>meeting_actions_v2</code> is enough. Remember that only the <em>input</em> slot changes between runs.</li>
+<li><b>Connect</b>Wire output into a template: the action table feeds the “progress” section of the weekly report. The copy-paste step disappears.</li>
+</ol>
+
+<div class="callout callout--plain"><div class="callout__tag">Where the time actually goes</div><div>
+<p>AI produces <strong>drafts</strong> quickly. What shrinks is <strong>reformatting, rewriting someone else's tone, and tidying tables</strong> — which is why specifying the output format has the largest effect. Judgement and final responsibility stay with you.</p>
+</div></div>
+
+<h2 id="safety">What never to paste, and what always to check</h2>
+
+<ul>
+<li><strong>Personal and customer data</strong> — names, phone numbers, ID numbers, bank details. Same for company secrets and full contract text.</li>
+<li><strong>Numbers</strong> — totals, ratios and date arithmetic must be reconciled against the source. AI formulas are often plausible but use the wrong range.</li>
+<li><strong>Citations</strong> — verify every statistic and quotation. Models can invent sources that look real.</li>
+<li><strong>Policy</strong> — check your organisation's rules on generative AI before pasting anything internal.</li>
+</ul>
+
+<h2 id="checklist">Use-it-today checklist</h2>
+
+<ul class="checklist">
+<li>Pick one document you produce every week</li>
+<li>Fix its standard shape (title, sections, table columns)</li>
+<li>Write the prompt with all six slots</li>
+<li>Run it twice on the same input; compare the two outputs</li>
+<li>If the format drifts, make the format slot more concrete</li>
+<li>Save the prompt as a file</li>
+<li>Reuse it next week with a new input only</li>
+<li>Attach a verification step for numbers and quotes</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+
+<div class="faq">
+<details><summary>Doesn't a longer prompt make results worse?</summary><div class="faq__a"><p>Structure matters more than length. Repetition and long backstory bury the instruction. One or two lines per slot is enough for most work.</p></div></details>
+<details><summary>Same prompt, different answer every time. Why?</summary><div class="faq__a"><p>Generation is probabilistic. To stabilise it, fix the output format, include an example, and lower the temperature if your tool allows. For work use, “fixed format plus a verification rule” is more practical than chasing identical text.</p></div></details>
+<details><summary>Can I trust AI with Excel formulas?</summary><div class="faq__a"><p>Yes, if you give exact columns, row ranges and date formats. Test the formula on a small range first, and when it errors, check the ranges before the function.</p></div></details>
+<details><summary>Is it OK to paste a meeting transcript?</summary><div class="faq__a"><p>Mask attendee names, client names and contract terms first. Follow your organisation's rules; some restrict external AI tools entirely.</p></div></details>
+<details><summary>Which model should I use?</summary><div class="faq__a"><p>It depends on the task: strong spreadsheet reasoning for formulas, long context for document review. A well-structured prompt narrows the gap between models considerably.</p></div></details>
+</div>
+
+
+
+<section class="gprod"><div class="gprod__head"><h2>Tools that go with this guide</h2><p>Offline kits that turn the arithmetic in this guide into a two-minute job. Open in any browser, no install.</p></div><div class="pgrid"><a class="pcard" href="../../p/en/ai-workflow.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/ai-workflow-en-card.webp" alt="12 AI Workflows for Real Work" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">12 AI Workflows for Real Work</span><span class="pcard__sub">Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow</span><span class="pcard__foot"><b>¥1,000</b><span>Card / PayPal</span></span></span>
+</a>
+<a class="pcard" href="../../p/en/sheet-automation-30.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/sheet-automation-30-en-card.webp" alt="Excel &amp; Google Sheets: 30 Formulas That Do the Work" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">Excel &amp; Google Sheets: 30 Formulas That Do the Work</span><span class="pcard__sub">The half-day monthly report becomes three minutes — thirty formulas and the automations around them</span><span class="pcard__foot"><b>$6.99</b><span>Card / PayPal</span></span></span>
+</a>
+<a class="pcard" href="../../p/en/prompt-workbench-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../../assets/covers/prompt-workbench-kit-en-card.webp" alt="AI Prompt Workbench" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI Prompt Workbench</span><span class="pcard__sub">Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML.</span><span class="pcard__foot"><b>$6.99</b><span>Card / PayPal</span></span></span>
+</a></div></section>
+<nav class="grel"><h2>Guides worth reading next</h2><ul><li><a href="cafe-cost-ratio-breakeven-guide.html">Cafe and Small-Shop Cost Ratio and Break-Even Point, Worked Out<span>How to calculate food-and-cup cost ratio properly, what range is normal for a cafe, a pe…</span></a></li><li><a href="career-40-salary-negotiation.html">Career and Salary Negotiation in Your 40s: An 8-Week Checklist<span>How to repackage two decades of experience into outcomes, verify your market rate before…</span></a></li></ul></nav>
+<section class="gcta"><h2>See the whole store</h2><p>83 kits, workbooks and multi-language audio tales. Pay by card on Payhip, Pocketsflow, Whop or BOOTH.</p><div class="row"><a class="btn btn--primary" href="../../en/">Browse all 83 →</a><a class="btn btn--ghost" href="./">All guides</a></div></section>
+<div class="sources"><h2>Sources</h2><ol><li><a href="https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b" rel="nofollow noopener" target="_blank">Microsoft — SUMIFS function reference</a></li><li><a href="https://support.google.com/docs/answer/3093343" rel="nofollow noopener" target="_blank">Google Sheets — QUERY function</a></li></ol></div>
+</article>
+<aside class="gtoc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#why">Why “summarise this for me” fails</a></li><li><a href="#formula">The six-slot formula</a></li><li><a href="#example-notes">Example 1 — meeting notes into actions</a></li><li><a href="#example-sheet">Example 2 — asking for a spreadsheet formula properly</a></li><li><a href="#functions">Eight functions that pay for themselves</a></li><li><a href="#automation">The three-stage automation ladder</a></li><li><a href="#safety">What never to paste, and what always to check</a></li><li><a href="#checklist">Use-it-today checklist</a></li><li><a href="#faq">FAQ</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer__inner">
+<div class="footer__col"><h3>SoloBiz Tools</h3><p>KorenArt is a one-person business in Cheongju, Korea. We make calculators and checklists for people who work alone — no monthly subscription — and fairy tales to read with children at night.</p>
+<p class="footer__contact">Contact: <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a></p></div>
+<div class="footer__col"><h3>Guides</h3><ul class="plainlist"><li><a href="3-3-percent-withholding-tax-refund.html">The 3.3% Withholding Tax on Freelance Pay</a></li><li><a href="cafe-cost-ratio-breakeven-guide.html">Cafe and Small-Shop Cost Ratio and Break-Even Po</a></li><li><a href="blood-sugar-spike-meal-order-gut-routine.html">Sleepy After Lunch? Meal Order, Blood Sugar Spik</a></li><li><a href="subscription-money-leak-checklist.html">Find the Money Leaking Out of Your Subscriptions</a></li><li><a href="ai-workflow-prompt-formula.html">The Prompt Formula That Halves Your Spreadsheet </a></li><li><a href="career-40-salary-negotiation.html">Career and Salary Negotiation in Your 40s: An 8-</a></li></ul></div>
+<div class="footer__col"><h3>Store</h3><ul class="plainlist">
+<li><a href="../../en/">All 83 products</a></li>
+<li><a href="./">All guides</a></li>
+<li><a href="https://litt.ly/solobiztools" rel="noopener">Littly (KR)</a></li>
+<li><a href="https://payhip.com/KorenartTools" rel="noopener">Payhip (EN)</a></li>
+<li><a href="https://solobiztools.booth.pm/" rel="noopener">BOOTH (JP)</a></li></ul></div>
+</div><div class="wrap footer__base"><p>© 2026 KorenArt · SoloBiz Tools. General information only; tax, medical and financial decisions remain your own.</p></div></footer>
+</body></html>

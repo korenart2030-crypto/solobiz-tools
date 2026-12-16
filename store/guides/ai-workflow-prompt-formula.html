@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 업무 자동화 프롬프트 작성 공식과 엑셀·문서 시간 절반 줄이기</title>
+<meta name="description" content="AI 프롬프트 6요소 공식(역할·목표·맥락·입력·제약·출력 형식)과 회의록·엑셀 수식 실제 예시, 반복 업무 3단계 자동화, 자주 쓰는 엑셀·구글시트 함수 8개를 정리했습니다.">
+<meta name="keywords" content="AI 프롬프트 작성법, 챗GPT 업무 활용, 프롬프트 공식, 엑셀 자동화, 구글시트 함수, AI 업무 자동화, 회의록 정리">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="KorenArt · SoloBiz Tools">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="AI 프롬프트 작성 공식 — 엑셀·문서 작업 시간을 절반으로 줄이는 법">
+<meta property="og:description" content="AI 프롬프트 6요소 공식(역할·목표·맥락·입력·제약·출력 형식)과 회의록·엑셀 수식 실제 예시, 반복 업무 3단계 자동화, 자주 쓰는 엑셀·구글시트 함수 8개를 정리했습니다.">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/ai-workflow-kr-card.webp">
+<meta property="og:url" content="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-16T21:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T22:30:00+09:00">
+<meta property="article:section" content="업무 자동화">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/ai-workflow-prompt-formula.html">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ai-workflow-prompt-formula.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 작성 공식 — 엑셀·문서 작업 시간을 절반으로 줄이는 법","description":"AI 프롬프트 6요소 공식(역할·목표·맥락·입력·제약·출력 형식)과 회의록·엑셀 수식 실제 예시, 반복 업무 3단계 자동화, 자주 쓰는 엑셀·구글시트 함수 8개를 정리했습니다.","image":["https://korenart.kr/store/assets/covers/ai-workflow-kr-card.webp"],"datePublished":"2026-12-16T21:00:00+09:00","dateModified":"2026-12-16T22:30:00+09:00","author":{"@type":"Organization","name":"KorenArt","url":"https://korenart.kr/"},"publisher":{"@type":"Organization","name":"SoloBiz Tools","url":"https://korenart.kr/store/","logo":{"@type":"ImageObject","url":"https://korenart.kr/assets/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://korenart.kr/store/guides/ai-workflow-prompt-formula.html"},"inLanguage":"ko","articleSection":"업무 자동화","keywords":"AI 프롬프트 작성법, 챗GPT 업무 활용, 프롬프트 공식, 엑셀 자동화, 구글시트 함수, AI 업무 자동화, 회의록 정리","isPartOf":{"@type":"CollectionPage","@id":"https://korenart.kr/store/guides/","name":"SoloBiz Tools 가이드"},"about":[{"@type":"Thing","name":"AI 업무 자동화 12 워크플로"},{"@type":"Thing","name":"엑셀·구글시트 실무 함수·자동화 30"},{"@type":"Thing","name":"AI 프롬프트 워크벤치"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"스토어","item":"https://korenart.kr/store/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://korenart.kr/store/guides/"},{"@type":"ListItem","position":3,"name":"AI 프롬프트 작성 공식 — 엑셀·문서 작업 시간을 절반으로 줄이는 법","item":"https://korenart.kr/store/guides/ai-workflow-prompt-formula.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"프롬프트가 길면 오히려 결과가 나빠지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"길이보다 구성이 중요합니다. 같은 말을 반복하거나 배경 설명이 과하면 핵심 지시가 묻힙니다. 여섯 칸을 한두 줄씩 채우는 정도가 대부분의 업무에 충분합니다."}},{"@type":"Question","name":"같은 프롬프트인데 결과가 매번 다릅니다.","acceptedAnswer":{"@type":"Answer","text":"생성 모델은 확률적으로 답을 만듭니다. 완전히 같게 만들려면 출력 형식과 예시를 넣고, 가능하면 온도(temperature)를 낮춥니다. 업무용이라면 ‘형식 고정 + 검증 규칙’이 더 현실적입니다."}},{"@type":"Question","name":"엑셀 수식은 AI에게 물어봐도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 다만 열 위치·행 범위·날짜 형식을 정확히 알려줘야 합니다. 결과 수식은 작은 범위에 먼저 붙여 검증하고, 오류가 나면 범위부터 확인하세요."}},{"@type":"Question","name":"회의 녹취를 그대로 넣어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참석자 이름·고객사명·계약 조건이 들어 있다면 마스킹이 필요합니다. 사내 규정이 있으면 그 기준을 따르고, 외부 서비스 사용이 제한된 조직도 있습니다."}},{"@type":"Question","name":"어떤 모델을 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"업무 종류에 따라 다릅니다. 표·수식은 스프레드시트 기능이 강한 도구, 긴 문서 요약은 컨텍스트가 긴 모델이 유리합니다. 프롬프트가 잘 정리되어 있으면 모델을 바꿔도 결과 차이가 줄어듭니다."}}]}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../"><span class="brand__mark">SB</span><span class="brand__text">
+<strong>SoloBiz Tools</strong><small>KorenArt · SoloBiz Tools</small></span></a>
+<nav class="langbar" aria-label="Menu">
+<a class="lang" href="../"><span>스토어</span></a>
+<a class="lang" href="./" aria-current="page"><span>가이드</span></a>
+<a class="lang" href="en/"><span>English</span></a>
+</nav>
+</div></header>
+<main>
+<section class="ghero"><div class="gwrap">
+<nav class="crumbs"><a href="../">스토어</a> › <a href="./">가이드</a> › <span>업무 자동화</span></nav>
+<p class="ghero__kicker">업무 자동화</p>
+<h1>AI 프롬프트 작성 공식 — 엑셀·문서 작업 시간을 절반으로 줄이는 법</h1>
+<p class="ghero__lede">AI가 못하는 게 아니라 물어보는 방식이 매번 달라서 결과가 흔들립니다. 역할·목표·맥락·입력·제약·출력 형식 여섯 칸을 채우면 같은 모델에서도 결과가 안정됩니다. 회의록과 엑셀 수식 예시로 확인해 봅니다.</p>
+<ul class="gmeta"><li>2026년 12월 16일</li><li>10분 읽기</li><li>KorenArt 편집</li><li>2026년 기준</li></ul>
+</div></section>
+<div class="glayout"><article class="gwrap prose" id="article">
+<div class="callout callout--green"><div class="callout__tag">30초 요약</div><div>
+<p>AI 결과가 매번 달라지는 이유는 모델 성능이 아니라 <strong>요청에 빠진 칸</strong> 때문입니다. 여섯 칸만 채우면 같은 모델에서도 결과가 안정됩니다.</p>
+<p><strong>역할 · 목표 · 맥락 · 입력 · 제약 · 출력 형식.</strong> 이 여섯 칸을 채운 프롬프트는 한 번 만들어 저장해 두고, 입력만 바꿔 반복 사용합니다. 회의록 정리와 엑셀 수식에서 그 차이를 확인해 봅니다.</p>
+</div></div>
+
+<h2 id="why">“잘 정리해 줘”가 실패하는 이유</h2>
+
+<p>AI에게 일을 맡길 때 가장 흔한 요청은 “이 내용 정리해 줘”입니다. 이 문장에는 판단 기준이 없습니다. 무엇을 남기고 무엇을 버릴지, 누가 읽을지, 몇 줄로 쓸지, 표로 쓸지 문장으로 쓸지가 모두 비어 있습니다. 모델은 그 빈칸을 <strong>매번 다르게 추측</strong>합니다. 그래서 결과가 흔들립니다.</p>
+
+<p>반대로 생각하면 간단합니다. 사람에게 일을 맡길 때도 “우리 팀 주간회의록을, 팀장이 3분 안에 읽고 결정할 수 있게, 결정·담당·기한·리스크 네 칸 표로 정리해 줘”라고 말합니다. AI에도 같은 정보가 필요합니다.</p>
+
+<h2 id="formula">여섯 칸 공식</h2>
+
+<ol class="steps">
+<li><b>역할 (Role)</b>“너는 10년차 프로젝트 매니저다.” 역할은 어휘와 판단 기준을 바꿉니다. 직함이 구체적일수록 좋습니다.</li>
+<li><b>목표 (Task)</b>“회의록을 실행 가능한 액션 아이템으로 바꿔라.” 동사 하나로 끝나는 문장이 좋습니다.</li>
+<li><b>맥락 (Context)</b>“참석자는 개발 3명·디자인 1명, 다음 주 금요일 릴리스, 이 회의는 지연 원인 파악이 목적이다.”</li>
+<li><b>입력 (Input)</b>원문·표·숫자를 그대로 붙입니다. 요약본을 넣으면 요약의 요약이 됩니다.</li>
+<li><b>제약 (Constraints)</b>“원문에 없는 내용은 쓰지 말 것, 추측은 ‘추정’으로 표시, 출력은 300자 이내, 존댓말 금지.”</li>
+<li><b>출력 형식 (Format)</b>“표 4열(항목·담당·기한·상태), 표 아래에 리스크 3개를 불릿으로.” 형식을 지정하면 후처리 시간이 사라집니다.</li>
+</ol>
+
+<div class="callout"><div class="callout__tag">복붙용 템플릿</div><div>
+<p>“너는 (역할)이다. (목표)를 수행하라. 배경은 (맥락)이다. 입력은 아래와 같다: (원문). 지켜야 할 것: (제약 1), (제약 2). 출력은 (형식)으로만 하라.”</p>
+<p>여섯 칸을 다 채우면 5~6줄이 됩니다. 길게 쓰는 것이 아니라 <strong>빈칸 없이</strong> 쓰는 것이 핵심입니다.</p>
+</div></div>
+
+<h2 id="example-notes">예시 1 — 회의록을 액션 아이템으로</h2>
+
+<div class="pair">
+<div class="bad"><h4>Before</h4><p>“이 회의록 정리해 줘. 중요한 것만.”<br><br>결과: 3줄 요약이 나오지만 담당자도 기한도 없다. 매번 형식이 다르고, 결정 사항이 빠지기도 한다. 결국 사람이 다시 정리한다.</p></div>
+<div class="good"><h4>After</h4><p>“너는 10년차 PM이다. 아래 회의 녹취록을 실행 항목으로 바꿔라. 참석자는 개발 3명·디자인 1명, 다음 주 금요일 릴리스가 목표다. 원문에 없는 내용은 쓰지 말고, 추측은 ‘추정’으로 표시하라. 출력은 표 4열(할 일·담당·기한·상태)과 표 아래 ‘결정된 것’ 3줄, ‘미해결’ 3줄로 하라.”</p></div>
+</div>
+
+<p>두 번째 프롬프트는 <strong>한 번 만들어 저장</strong>하면 됩니다. 다음 주에는 녹취록만 바꿔 붙이면 같은 형식의 결과가 나옵니다. 이것이 ‘프롬프트 자산화’입니다. 시간이 줄어드는 지점은 입력을 쓰는 데가 아니라, <strong>출력을 다시 손보는 데</strong>서 옵니다.</p>
+
+<h2 id="example-sheet">예시 2 — 엑셀 수식을 AI에게 정확히 묻는 법</h2>
+
+<div class="pair">
+<div class="bad"><h4>Before</h4><p>“엑셀에서 월별 합계 구하는 수식 알려 줘.”<br><br>결과: SUMPRODUCT, SUMIFS, 피벗테이블이 뒤섞여 나온다. 내 표 구조와 열 위치가 달라 그대로 붙이면 오류가 난다.</p></div>
+<div class="good"><h4>After</h4><p>“너는 스프레드시트 실무자다. 아래 표에서 월별·거래처별 매출 합계를 구하려 한다. A열 날짜(2026-01-03 형식), B열 거래처, C열 금액, 데이터는 2행부터 500행까지다. 결과는 F2에 월, G1에 거래처를 둔 교차표로 만들고 싶다. 쓸 수 있는 함수는 SUMIFS·XLOOKUP이다. F2에 넣을 수식을 하나만 제시하고, 각 인자가 무엇을 뜻하는지 한 줄씩 설명하라. 오류가 나면 어떤 셀 범위를 먼저 확인해야 하는지도 알려라.”</p></div>
+</div>
+
+<p>이렇게 물으면 답이 하나로 좁혀집니다. 예를 들어 F2에 들어갈 수식은 다음과 같은 형태가 됩니다.</p>
+
+<pre class="code"><code>=SUMIFS($C$2:$C$500, $A$2:$A$500, "&gt;="&amp;$F2, $A$2:$A$500, "&lt;"&amp;EDATE($F2,1), $B$2:$B$500, G$1)</code></pre>
+
+<p>의미는 이렇습니다. <strong>C열 금액을 더하되</strong>, A열 날짜가 F2(월 시작일) 이상이고 EDATE(F2,1)(다음 달 같은 날) 미만이며, B열 거래처가 G1과 같은 행만 더합니다. 날짜 조건을 ‘월’로 비교하려면 이렇게 시작일과 다음 달 시작일 사이로 잡는 것이 안전합니다. F2에 2026-01-01을 넣고 오른쪽·아래로 채우면 교차표가 완성됩니다.</p>
+
+<h2 id="functions">외워 두면 시간이 줄어드는 함수 8개</h2>
+
+<div class="gtable"><table>
+<thead><tr><th>함수</th><th>쓰는 순간</th><th>핵심 인자</th></tr></thead>
+<tbody>
+<tr><td><b>SUMIFS</b></td><td>여러 조건 합계(월별·거래처별)</td><td>합계범위, 조건범위1, 조건1, …</td></tr>
+<tr><td><b>COUNTIFS</b></td><td>조건별 건수(미납 건수, 지역별 인원)</td><td>조건범위1, 조건1, …</td></tr>
+<tr><td><b>XLOOKUP</b></td><td>다른 표에서 값 찾기(365·2021)</td><td>찾을 값, 찾을 범위, 반환 범위, [없을 때]</td></tr>
+<tr><td><b>INDEX+MATCH</b></td><td>XLOOKUP이 없는 버전의 표준</td><td>반환범위, MATCH(값, 범위, 0)</td></tr>
+<tr><td><b>TEXTJOIN</b></td><td>여러 셀을 한 줄로(목록·태그)</td><td>구분자, 빈칸무시, 범위</td></tr>
+<tr><td><b>IFERROR</b></td><td>#N/A·#DIV/0! 감추기</td><td>수식, 오류일 때 값</td></tr>
+<tr><td><b>LET</b></td><td>긴 수식의 중간값 정리(365)</td><td>이름, 값, …, 계산식</td></tr>
+<tr><td><b>QUERY</b> (구글시트)</td><td>SQL처럼 표 집계</td><td>"select A, sum(C) group by A"</td></tr>
+</tbody>
+</table></div>
+
+<p>예를 들어 구글시트에서 <code>=QUERY(A1:C500, "select B, sum(C) where A is not null group by B order by sum(C) desc label sum(C) '합계'", 1)</code>은 거래처별 합계를 큰 순서로 뽑습니다. 엑셀에서는 같은 일을 피벗테이블로 하는 편이 빠릅니다.</p>
+
+<h2 id="automation">반복 업무를 줄이는 3단계</h2>
+
+<ol>
+<li><b>표준화</b>매주·매월 반복하는 문서의 형식을 먼저 고정합니다. 제목·섹션·표 열을 정해 두면 AI에게 요구할 것도 명확해집니다. 형식이 없으면 자동화할 대상도 없습니다.</li>
+<li><b>자산화</b>잘 된 프롬프트를 저장합니다. 파일명 규칙은 “업무_산출물_버전” 정도면 충분합니다(예: 회의록_액션아이템_v2). 여섯 칸 중 바뀌는 것은 ‘입력’뿐이라는 점을 기억하세요.</li>
+<li><b>연결</b>입력과 출력을 시트·문서 템플릿에 붙입니다. 예: 회의록 표준 양식에 액션 표를 붙이고, 그 표를 주간 보고서의 ‘진행 현황’ 섹션에 그대로 참조시킵니다. 복사·붙여넣기 단계가 사라집니다.</li>
+</ol>
+
+<div class="callout callout--plain"><div class="callout__tag">시간이 실제로 줄어드는 곳</div><div>
+<p>AI는 <strong>초안</strong>을 빠르게 만듭니다. 줄어드는 시간은 작성 시간이 아니라 <strong>형식 맞추기·번역투 고치기·표 정리</strong> 시간입니다. 그래서 출력 형식을 지정하는 것이 가장 큰 효과를 냅니다. 판단과 최종 책임은 여전히 사람에게 남습니다.</p>
+</div></div>
+
+<h2 id="safety">쓰면 안 되는 것과 반드시 확인할 것</h2>
+
+<ul>
+<li><strong>개인정보·고객정보</strong> — 이름·연락처·주민번호·계좌번호는 입력하지 않습니다. 회사 기밀이나 계약서 원문도 마찬가지입니다.</li>
+<li><strong>숫자 검증</strong> — 합계·비율·날짜 계산은 반드시 원본과 대조합니다. AI가 만든 수식은 ‘그럴듯하지만 범위가 어긋난’ 경우가 흔합니다.</li>
+<li><strong>출처</strong> — 인용·통계는 원문을 확인합니다. AI는 없는 출처를 만들 수 있습니다.</li>
+<li><strong>규정</strong> — 회사·학교·기관의 생성형 AI 사용 규정을 먼저 확인합니다.</li>
+</ul>
+
+<h2 id="checklist">오늘 바로 쓰는 체크리스트</h2>
+
+<ul class="checklist">
+<li>매주 반복하는 문서 1개를 고른다</li>
+<li>그 문서의 표준 형식(제목·섹션·표 열)을 정한다</li>
+<li>여섯 칸으로 프롬프트를 작성한다</li>
+<li>같은 입력으로 두 번 실행해 결과가 비슷한지 확인한다</li>
+<li>출력 형식이 어긋나면 ‘형식’ 칸을 더 구체적으로 고친다</li>
+<li>잘 된 프롬프트를 파일로 저장한다</li>
+<li>입력만 바꿔 다음 주에 재사용한다</li>
+<li>숫자·인용은 원본과 대조하는 검증 절차를 붙인다</li>
+</ul>
+
+<h2 id="faq">자주 묻는 질문</h2>
+
+<div class="faq">
+<details><summary>프롬프트가 길면 오히려 결과가 나빠지지 않나요?</summary><div class="faq__a"><p>길이보다 구성이 중요합니다. 같은 말을 반복하거나 배경 설명이 과하면 핵심 지시가 묻힙니다. 여섯 칸을 한두 줄씩 채우는 정도가 대부분의 업무에 충분합니다.</p></div></details>
+<details><summary>같은 프롬프트인데 결과가 매번 다릅니다.</summary><div class="faq__a"><p>생성 모델은 확률적으로 답을 만듭니다. 완전히 같게 만들려면 출력 형식과 예시를 넣고, 가능하면 온도(temperature)를 낮춥니다. 업무용이라면 ‘형식 고정 + 검증 규칙’이 더 현실적입니다.</p></div></details>
+<details><summary>엑셀 수식은 AI에게 물어봐도 되나요?</summary><div class="faq__a"><p>됩니다. 다만 열 위치·행 범위·날짜 형식을 정확히 알려줘야 합니다. 결과 수식은 작은 범위에 먼저 붙여 검증하고, 오류가 나면 범위부터 확인하세요.</p></div></details>
+<details><summary>회의 녹취를 그대로 넣어도 되나요?</summary><div class="faq__a"><p>참석자 이름·고객사명·계약 조건이 들어 있다면 마스킹이 필요합니다. 사내 규정이 있으면 그 기준을 따르고, 외부 서비스 사용이 제한된 조직도 있습니다.</p></div></details>
+<details><summary>어떤 모델을 써야 하나요?</summary><div class="faq__a"><p>업무 종류에 따라 다릅니다. 표·수식은 스프레드시트 기능이 강한 도구, 긴 문서 요약은 컨텍스트가 긴 모델이 유리합니다. 프롬프트가 잘 정리되어 있으면 모델을 바꿔도 결과 차이가 줄어듭니다.</p></div></details>
+</div>
+
+
+
+<section class="gprod"><div class="gprod__head"><h2>이 가이드와 함께 쓰는 도구</h2><p>계산과 기록을 파일 하나로 끝내는 오프라인 키트입니다. 설치 없이 브라우저에서 열립니다.</p></div><div class="pgrid"><a class="pcard" href="../p/ko/ai-workflow.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/ai-workflow-kr-card.webp" alt="AI 업무 자동화 12 워크플로" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI 업무 자동화 12 워크플로</span><span class="pcard__sub">프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로</span><span class="pcard__foot"><b>₩9,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+<a class="pcard" href="../p/ko/sheet-automation-30.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/sheet-automation-30-kr-card.webp" alt="엑셀·구글시트 실무 함수·자동화 30" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">엑셀·구글시트 실무 함수·자동화 30</span><span class="pcard__sub">매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차</span><span class="pcard__foot"><b>₩6,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+<a class="pcard" href="../p/ko/prompt-workbench-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/prompt-workbench-kit-kr-card.webp" alt="AI 프롬프트 워크벤치" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI 프롬프트 워크벤치</span><span class="pcard__sub">변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML.</span><span class="pcard__foot"><b>₩7,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a></div></section>
+<nav class="grel"><h2>함께 읽으면 좋은 가이드</h2><ul><li><a href="cafe-cost-ratio-breakeven-guide.html">카페·소규모 매장 원가율과 손익분기점<span>카페 원가율 계산식(사용액 기준), 업종별 적정 원가율 범위, 아메리카노·라떼 한 잔 원가 예시, 손익분기점 매출·잔수 공식과 가격·재료비·임대료 개선 효과까…</span></a></li><li><a href="career-40-salary-negotiation.html">40대 경력·연봉 협상<span>40대 이직에서 통하는 경력 재정리, 시장가 확인법, 연봉 협상 4단계와 카드(사이닝·성과급·직급·재택), 8주 준비 로드맵과 서류·면접·퇴사 체크리스트를 정…</span></a></li></ul></nav>
+<section class="gcta"><h2>스토어 전체 보기</h2><p>이 가이드에서 다룬 계산기·체크리스트를 포함해 83종이 있습니다. 한국어·영어·일본어·중국어로 읽고 결제는 리틀리·Payhip·BOOTH에서.</p><div class="row"><a class="btn btn--primary" href="../">83종 전체 보기 →</a><a class="btn btn--ghost" href="./">가이드 모아보기</a></div></section>
+<div class="sources"><h2>참고 자료</h2><ol><li><a href="https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b" rel="nofollow noopener" target="_blank">Microsoft — SUMIFS function reference</a></li><li><a href="https://support.google.com/docs/answer/3093343" rel="nofollow noopener" target="_blank">Google Sheets — QUERY function</a></li></ol></div>
+</article>
+<aside class="gtoc" aria-label="목차"><h2>목차</h2><ol><li><a href="#why">“잘 정리해 줘”가 실패하는 이유</a></li><li><a href="#formula">여섯 칸 공식</a></li><li><a href="#example-notes">예시 1 — 회의록을 액션 아이템으로</a></li><li><a href="#example-sheet">예시 2 — 엑셀 수식을 AI에게 정확히 묻는 법</a></li><li><a href="#functions">외워 두면 시간이 줄어드는 함수 8개</a></li><li><a href="#automation">반복 업무를 줄이는 3단계</a></li><li><a href="#safety">쓰면 안 되는 것과 반드시 확인할 것</a></li><li><a href="#checklist">오늘 바로 쓰는 체크리스트</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer__inner">
+<div class="footer__col"><h3>SoloBiz Tools</h3><p>코렌아트는 청주에서 문을 연 1인 사업체입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트, 그리고 밤에 아이와 함께 읽는 동화를 만듭니다.</p>
+<p class="footer__contact">Contact: <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a></p></div>
+<div class="footer__col"><h3>가이드</h3><ul class="plainlist"><li><a href="3-3-percent-withholding-tax-refund.html">3.3% 원천징수, 돌려받을 돈은 얼마일까</a></li><li><a href="cafe-cost-ratio-breakeven-guide.html">카페·소규모 매장 원가율과 손익분기점</a></li><li><a href="blood-sugar-spike-meal-order-gut-routine.html">점심 먹고 졸린 이유</a></li><li><a href="subscription-money-leak-checklist.html">구독료·고정비에서 새는 돈 찾는 10분 체크리스트</a></li><li><a href="ai-workflow-prompt-formula.html">AI 프롬프트 작성 공식</a></li><li><a href="career-40-salary-negotiation.html">40대 경력·연봉 협상</a></li></ul></div>
+<div class="footer__col"><h3>스토어</h3><ul class="plainlist">
+<li><a href="../">전체 상품 83종</a></li>
+<li><a href="./">가이드 전체</a></li>
+<li><a href="https://litt.ly/solobiztools" rel="noopener">Littly (KR)</a></li>
+<li><a href="https://payhip.com/KorenartTools" rel="noopener">Payhip (EN)</a></li>
+<li><a href="https://solobiztools.booth.pm/" rel="noopener">BOOTH (JP)</a></li></ul></div>
+</div><div class="wrap footer__base"><p>© 2026 KorenArt · SoloBiz Tools. 이 가이드는 일반 정보이며 세무·의료·투자 판단의 최종 책임은 본인에게 있습니다.</p></div></footer>
+</body></html>
