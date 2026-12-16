@@ -27,11 +27,45 @@
   });
 
   const button = document.querySelector('.listen');
-  if (!button || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
-  const reader = window.speechSynthesis;
+  if (!button) return;
   const status = document.querySelector('#voice-status');
   const label = button.querySelector('span');
   const startLabel = label.textContent;
+  function setPlaying(active) {
+    label.textContent = active ? button.dataset.stop : startLabel;
+    document.body.classList.toggle('reading', active);
+  }
+
+  // The Japanese and Mandarin recordings work even without a device voice pack.
+  if (button.dataset.narration) {
+    let currentAudio = null;
+    function stopAudio(audio, failed = false) {
+      if (!audio || audio !== currentAudio) return;
+      currentAudio = null;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setPlaying(false);
+      if (failed) status.textContent = button.dataset.error;
+    }
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (currentAudio) return stopAudio(currentAudio);
+      status.textContent = '';
+      const audio = new Audio();
+      currentAudio = audio;
+      audio.onended = () => stopAudio(audio);
+      audio.onerror = () => stopAudio(audio, true);
+      audio.src = button.dataset.narration;
+      setPlaying(true);
+      audio.play().catch(() => stopAudio(audio, true));
+    });
+    window.addEventListener('pagehide', () => stopAudio(currentAudio));
+    return;
+  }
+
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+  const reader = window.speechSynthesis;
   const lang = {ko:'ko-KR', en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN'}[root.lang];
   let session = 0;
   let speaking = false;
@@ -42,8 +76,7 @@
     clearTimeout(timer);
     speaking = false;
     reader.cancel();
-    label.textContent = startLabel;
-    document.body.classList.remove('reading');
+    setPlaying(false);
     if (failed) status.textContent = button.dataset.error;
   }
   function read(sentences, id) {
@@ -68,8 +101,7 @@
     status.textContent = '';
     const lines = Array.from(document.querySelectorAll('#guide .spoken'), el => el.textContent);
     speaking = true;
-    label.textContent = button.dataset.stop;
-    document.body.classList.add('reading');
+    setPlaying(true);
     read(lines, ++session);
   });
   window.addEventListener('pagehide', () => { if (speaking) reset(); });

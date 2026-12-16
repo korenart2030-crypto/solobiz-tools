@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://korenart.kr/voicenotes/icon.png"><meta property="og:url" content="https://korenart.kr/voicenotes/zh/">
 <meta name="theme-color" content="#105744"><link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../site.css">
-<script src="../site.js" defer></script>
+<script src="../site.js?v=audio1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -24,7 +24,7 @@
    <h1>开口说一说<br><em>发消息，记笔记</em></h1>
    <p class="lead">轻点大按钮，说出您想写的话。确认文字后，可以通过 KakaoTalk 或短信发送，也可以保存为笔记。</p>
    <div class="actions">
-    <button type="button" class="btn listen" hidden data-stop="停止朗读" data-error="此设备无法播放语音，请阅读下方步骤。"><svg class="ico speaker" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 010 8m3-11a10 10 0 010 14"/></svg><svg class="ico stop" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg><span>听使用说明</span></button>
+    <button type="button" class="btn listen" hidden data-narration="./guide.mp3" data-stop="停止朗读" data-error="此设备无法播放语音，请阅读下方步骤。"><svg class="ico speaker" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 010 8m3-11a10 10 0 010 14"/></svg><svg class="ico stop" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg><span>听使用说明</span></button>
     <a class="btn light" href="#guide">查看步骤<svg class="ico lower" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
    </div>
    <p id="voice-status" role="status"></p>
