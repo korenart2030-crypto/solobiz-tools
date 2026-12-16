@@ -17701,7 +17701,7 @@ window.STORE = {
     },
     "en": {
      "store": "pocketsflow",
-     "url": "https://solobiztools.pocketsflow.com/"
+     "url": "https://solobiztools.pocketsflow.com/6b224e20a2d5c25ca80cb32f"
     },
     "jp": {
      "store": "booth",
@@ -17926,7 +17926,7 @@ window.STORE = {
     },
     "en": {
      "store": "pocketsflow",
-     "url": "https://solobiztools.pocketsflow.com/"
+     "url": "https://solobiztools.pocketsflow.com/6b224e88a2d5c25ca80cdbcb"
     },
     "jp": {
      "store": "booth",
@@ -18151,7 +18151,7 @@ window.STORE = {
     },
     "en": {
      "store": "pocketsflow",
-     "url": "https://solobiztools.pocketsflow.com/"
+     "url": "https://solobiztools.pocketsflow.com/6b224ee9a2d5c25ca80cf57c"
     },
     "jp": {
      "store": "booth",
