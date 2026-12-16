@@ -125,7 +125,7 @@
 @media (min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 .pcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .18s}
 .pcard:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(21,23,15,.12)}
-.pcard__media{background:linear-gradient(160deg,#F2EBD9,#E8E0CB);aspect-ratio:5/8;overflow:hidden}
+.pcard__media{background:linear-gradient(160deg,#F2EBD9,#E8E0CB);aspect-ratio:4/5;max-height:300px;overflow:hidden}
 .pcard__media img{width:100%;height:100%;object-fit:contain;padding:8px 6px}
 .pcard__body{display:flex;flex-direction:column;gap:6px;padding:11px 12px 13px;flex:1}
 .pcard__title{font-size:14px;font-weight:750;line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
