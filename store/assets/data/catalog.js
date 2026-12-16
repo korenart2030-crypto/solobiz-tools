@@ -62,7 +62,16 @@ window.STORE = {
    "free_dl_title": "무료 다운로드 — 언어를 고르세요",
    "free_dl_note": "회원가입도 결제도 없습니다. ZIP을 받아 압축을 풀면 바로 열립니다.",
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
-   "free_zero": "0원"
+   "free_zero": "0원",
+   "top_title": "🔥 인기 TOP · 런칭 특가",
+   "top_lede": "가장 많이 찾는 5종을 런칭 기간에만 2,900원부터. 정가에서 최대 60% 내렸습니다 — 결제는 지금 쓰시는 판매처 그대로.",
+   "top_cta": "특가 상품 보기",
+   "launch_badge": "🔥 런칭 특가",
+   "launch_was": "정가",
+   "sample_title": "15초 미리 듣기",
+   "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
+   "sample_all": "샘플 전체 보기",
+   "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -125,7 +134,16 @@ window.STORE = {
    "free_dl_title": "Free download — pick a language",
    "free_dl_note": "No sign-up and no checkout. Unzip and open.",
    "free_paid_title": "After this sample — the paid editions",
-   "free_zero": "$0"
+   "free_zero": "$0",
+   "top_title": "🔥 Top Sellers · Launch Prices",
+   "top_lede": "The five most-requested titles at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use.",
+   "top_cta": "See the launch deals",
+   "launch_badge": "🔥 Launch price",
+   "launch_was": "List",
+   "sample_title": "Listen for 15 seconds",
+   "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
+   "sample_all": "All samples",
+   "launch_section_note": "Limited launch period · final amount shown at checkout"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -188,7 +206,16 @@ window.STORE = {
    "free_dl_title": "無料ダウンロード — 言語を選んでください",
    "free_dl_note": "会員登録も決済もありません。ZIPを解凍すればすぐ開けます。",
    "free_paid_title": "この無料版の次に — 有料版",
-   "free_zero": "0円"
+   "free_zero": "0円",
+   "top_title": "🔥 人気TOP・発売記念価格",
+   "top_lede": "いちばん売れている5点を発売期間だけ¥300台から。定価から最大60%OFF、決済は今お使いの販売先のままです。",
+   "top_cta": "セール商品を見る",
+   "launch_badge": "🔥 発売記念価格",
+   "launch_was": "定価",
+   "sample_title": "15秒試聴",
+   "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
+   "sample_all": "試聴サンプル一覧",
+   "launch_section_note": "期間限定・最終金額は決済ページでご確認ください"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -251,7 +278,16 @@ window.STORE = {
    "free_dl_title": "免费下载——选择语言",
    "free_dl_note": "无需注册，也不用付款。下载 ZIP 解压即可打开。",
    "free_paid_title": "这份免费版之后——有料版",
-   "free_zero": "$0"
+   "free_zero": "$0",
+   "top_title": "🔥 人气 TOP · 发售特价",
+   "top_lede": "最受欢迎的 5 款，发售期间 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。",
+   "top_cta": "查看特价商品",
+   "launch_badge": "🔥 发售特价",
+   "launch_was": "原价",
+   "sample_title": "15 秒试听",
+   "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
+   "sample_all": "全部试听",
+   "launch_section_note": "限时特价 · 最终金额以结账页面为准"
   }
  },
  "cats": {
@@ -643,6 +679,15 @@ window.STORE = {
    }
   }
  ],
+ "top": [
+  "lang-daily-conversations",
+  "fairy-three-little-pigs",
+  "bizcalc-kit",
+  "side-income-tracker",
+  "ai-workflow"
+ ],
+ "sampleBase": "samples",
+ "samplesIndex": "samples/index.html",
  "products": [
   {
    "id": "bizcalc-kit",
@@ -653,10 +698,10 @@ window.STORE = {
     "en"
    ],
    "title": {
-    "kr": "1인 사업자·프리랜서 실무 계산기 5종 키트",
-    "en": "SoloBiz & Freelance Micro-Tools Kit",
-    "jp": "1人事業者・フリーランス実務計算機5種キット",
-    "cn": "一人公司·自由职业实务计算器 5 件套"
+    "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트",
+    "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools",
+    "jp": "1人事業者・フリーランスの単価計算ツール 5種キット",
+    "cn": "一人公司计算器·自由职业报价 5 件套"
    },
    "sub": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
@@ -687,9 +732,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -717,6 +762,19 @@ window.STORE = {
     "en": "ZIP · 5 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール5種",
     "cn": "ZIP · 离线 HTML 工具 5 件"
+   },
+   "launch": true,
+   "rank": 3,
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "rawKw": {
     "kr": [
@@ -796,15 +854,15 @@ window.STORE = {
      "表格模板",
      "效率工具",
      "无需订阅",
-     "一人公司",
-     "自由职业实务计算器 5 件套"
+     "一人公司计算器",
+     "自由职业报价 5 件套"
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자·프리랜서 실무 계산기 5종 키트 | 1인 사업자 계산기 · 프리랜서 단가 계산",
-    "en": "SoloBiz & Freelance Micro-Tools Kit | freelance rate calculator · profit margin calculator",
-    "jp": "1人事業者・フリーランス実務計算機5種キット | オフライン計算ツール · テンプレート",
-    "cn": "一人公司·自由职业实务计算器 5 件套 | 离线计算工具 · 表格模板"
+    "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트 | 마진 계산기 · 부가세 계산",
+    "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools | freelance rate calculator · profit mar…",
+    "jp": "1人事業者・フリーランスの単価計算ツール 5種キット | オフライン計算ツール · テンプレート",
+    "cn": "一人公司计算器·自由职业报价 5 件套 | 离线计算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 1인 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. SoloBiz Tools.",
@@ -2020,7 +2078,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "크리에이터 수익화·콘텐츠 캘린더 키트 | 크리에이터 수익 · 협찬 단가",
+    "kr": "크리에이터 수익화·콘텐츠 캘린더 키트 | 협찬 단가 · 수익 시뮬레이터",
     "en": "Creator Monetization & Content Calendar Kit | creator income · sponsorship rate",
     "jp": "クリエイター収益化・コンテンツカレンダーキット | オフライン計算ツール · テンプレート",
     "cn": "创作者变现与内容日历工具包 | 离线计算工具 · 表格模板"
@@ -2223,7 +2281,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "AI 프롬프트 워크벤치 | AI 프롬프트 · 프롬프트 템플릿",
+    "kr": "AI 프롬프트 워크벤치 | 프롬프트 템플릿 · 비즈니스 이메일",
     "en": "AI Prompt Workbench | AI prompt template · prompt builder",
     "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） | オフライン計算ツール · テンプレート",
     "cn": "AI 提示词工作台（离线 4 件工具） | 离线计算工具 · 表格模板"
@@ -2630,7 +2688,7 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "스마트 여행 일정·예산·더치페이 & 짐 싸기 플래너 키트 - 오프라인 도구 4종 | 여행 일정표 · 여행 예산",
-    "en": "Smart Travel Itinerary, Budget & Split Kit - 4 offline tools | travel itinerary · trip budget",
+    "en": "Smart Travel Itinerary, Budget & Split Kit - 4 offline tools | trip budget · expense split",
     "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット | オフライン計算ツール · テンプレート",
     "cn": "智能旅行行程·预算·AA 分账与打包清单 | 离线计算工具 · 表格模板"
    },
@@ -3437,7 +3495,7 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "인테리어·리모델링·이사 관리 키트 - 오프라인 도구 4종 | 인테리어 견적 · 리모델링 예산",
-    "en": "Home Renovation, Move & Contractor Quote Kit - 4 offline tools | renovation budget · contractor quote",
+    "en": "Home Renovation, Move & Contractor Quote Kit - 4 offline tools | renovation budget · moving checklist",
     "jp": "リフォーム・引越し管理キット（オフライン4ツール） | オフライン計算ツール · テンプレート",
     "cn": "装修·搬家管理工具包（离线 4 件） | 离线计算工具 · 表格模板"
    },
@@ -3642,7 +3700,7 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "소규모 팀 인사·급여·근태 키트 - 오프라인 도구 4종 | 급여 계산 · 연차 관리",
-    "en": "Small Team Payroll, Leave, Hours & Interview Kit - 4 offline tools | payroll · leave tracker",
+    "en": "Small Team Payroll, Leave, Hours & Interview Kit - 4 offline tools | leave tracker · timesheet",
     "jp": "小規模チームの人事・給与・勤怠キット | オフライン計算ツール · テンプレート",
     "cn": "小团队人事·薪资·考勤工具包 | 离线计算工具 · 表格模板"
    },
@@ -3847,7 +3905,7 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "뉴스레터·블로그·SEO 콘텐츠 기획 키트 - 오프라인 도구 4종 | SEO 블로그 · 키워드 클러스터",
-    "en": "Newsletter, Blog & SEO Content Planning Kit - 4 offline tools | SEO content plan · keyword cluster",
+    "en": "Newsletter, Blog & SEO Content Planning Kit - 4 offline tools | keyword cluster · newsletter planning",
     "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット | オフライン計算ツール · テンプレート",
     "cn": "博客·邮件通讯·SEO 内容规划工具包 | 离线计算工具 · 表格模板"
    },
@@ -4252,7 +4310,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "강연·코칭·원데이클래스 운영 키트 - 오프라인 도구 4종 | 원데이클래스 · 강의 수익",
+    "kr": "강연·코칭·원데이클래스 운영 키트 - 오프라인 도구 4종 | 강의 수익 · 수강료 계산",
     "en": "Coaching, Class & Workshop Operations Kit - 4 offline tools | class fee · workshop planning",
     "jp": "講座・コーチング・ワークショップ運営キット | オフライン計算ツール · テンプレート",
     "cn": "课程·教练·工作坊运营工具包 | 离线计算工具 · 表格模板"
@@ -4654,8 +4712,8 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종 | 1인 사업자 세금 · 부가세 신고",
-    "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools | solo business tax · VAT return",
+    "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종 | 부가세 신고 · 3.3% 원천징수",
+    "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools | VAT return · withholding tax",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット | オフライン計算ツール · テンプレート",
     "cn": "一人公司税务·增值税·预扣·经费结算工具包 | 离线计算工具 · 表格模板"
    },
@@ -4855,7 +4913,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "소상공인·스타트업 창업 초기비용·손익분기·간이장부 키트 - 오프라인 도구 4종 | 창업 초기비용 · 손익분기",
+    "kr": "소상공인·스타트업 창업 초기비용·손익분기·간이장부 키트 - 오프라인 도구 4종 | 런웨이 계산",
     "en": "Startup Launch, Burn-Rate & P&L Kit - 4 offline tools | startup costs · burn rate",
     "jp": "起業初期費用・損益分岐・簡易帳簿キット | オフライン計算ツール · テンプレート",
     "cn": "创业启动成本·盈亏平衡·简易账簿工具包 | 离线计算工具 · 表格模板"
@@ -6180,7 +6238,7 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "내 돈 새는 구멍 33가지 | 돈 새는 곳 · 구독 정리",
-    "en": "33 Silent Money Leaks | money leaks · subscription audit",
+    "en": "33 Silent Money Leaks | subscription audit · cut expenses",
     "jp": "お金が漏れる穴 33 | ビジネス書 · 交渉術",
     "cn": "钱漏掉的33个洞 | 商业书 · 谈判技巧"
    },
@@ -6398,7 +6456,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "상사·거래처·고객을 한 줄로 움직이는 비즈니스 글쓰기 & 템플릿 50 | 비즈니스 글쓰기 · 이메일 템플릿",
+    "kr": "상사·거래처·고객을 한 줄로 움직이는 비즈니스 글쓰기 & 템플릿 50 | 이메일 템플릿 · 보고 문장",
     "en": "One-Line Leverage | business writing · email templates",
     "jp": "一行で人を動かすビジネス文章術 & テンプレート50 | ビジネス書 · 交渉術",
     "cn": "一行字让人行动 商务写作 & 模板50 | 商业书 · 谈判技巧"
@@ -7515,7 +7573,7 @@ window.STORE = {
     "kr": "혈당 스파이크 잡는 식탁·운동·수치 루틴 | 혈당 관리 · 당뇨 전단계",
     "en": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers | blood sugar · prediabetes",
     "jp": "血糖スパイクを抑える食卓・運動・数値ルーティン | 血糖値 · 糖尿病前段階",
-    "cn": "稳住血糖峰值的餐桌、运动与数值流程 | 血糖 · 糖尿病前期"
+    "cn": "稳住血糖峰值的餐桌、运动与数值流程 | 糖尿病前期 · 餐后血糖"
    },
    "seoDesc": {
     "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계 — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
@@ -7744,8 +7802,8 @@ window.STORE = {
    "seoTitle": {
     "kr": "약 줄이고 혈압 잡는 24시간 나트륨·수면·호흡 설계 | 혈압 낮추는 방법 · 고혈압 관리",
     "en": "Calm Pressure: 24-Hour Sodium, Sleep & Breath Playbook | lower blood pressure · hypertension",
-    "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計 | 血圧 · 高血圧",
-    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计 | 血压 · 高血压"
+    "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計 | 高血圧 · 減塩",
+    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计 | 高血压 · 减盐"
    },
    "seoDesc": {
     "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
@@ -7971,10 +8029,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법 | LDL 낮추기 · 중성지방",
-    "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store | lower LDL · triglycerides",
-    "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ | LDL · 中性脂肪",
-    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养 | 低密度脂蛋白 · 甘油三酯"
+    "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법 | LDL 낮추기 · 콜레스테롤 관리",
+    "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store | lower LDL · cholesterol diet",
+    "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ | コレステロール · 脂質異常症",
+    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养 | 低密度脂蛋白 · 胆固醇"
    },
    "seoDesc": {
     "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지 — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
@@ -8429,8 +8487,8 @@ window.STORE = {
    "seoTitle": {
     "kr": "한식의 맛을 결정하는 육수·양념·발효 황금비율 25 | 한식 레시피 · 양념 비율",
     "en": "The Korean Kitchen Ratio | Korean recipes · sauce ratio",
-    "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25 | 韓国料理 · レシピ",
-    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25 | 韩国料理 · 食谱"
+    "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25 | レシピ · キムチ",
+    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25 | 食谱 · 泡菜"
    },
    "seoDesc": {
     "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다 — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
@@ -8656,7 +8714,7 @@ window.STORE = {
     "kr": "집에서 불맛 내는 중식 화력·기름·소스 22가지 법칙 | 중식 레시피 · 볶음 요령",
     "en": "Wok Heat at Home | Chinese cooking · stir fry",
     "jp": "家庭で「火の香り」を出す 中華の火力・油・ソース22の法則 | 中華料理 · レシピ",
-    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则 | 中餐 · 食谱"
+    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则 | 食谱 · 爆炒"
    },
    "seoDesc": {
     "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
@@ -8876,8 +8934,8 @@ window.STORE = {
    "seoTitle": {
     "kr": "레스토랑 파스타·스테이크·소스 3대 원리 마스터 | 스테이크 굽기 · 파스타 소스",
     "en": "Western Classics | steak doneness · pasta sauce",
-    "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター | パスタ · ステーキ",
-    "cn": "餐厅意面、牛排、酱汁三大原理 | 意大利面 · 牛排"
+    "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター | 西洋料理",
+    "cn": "餐厅意面、牛排、酱汁三大原理 | 意大利面 · 西餐"
    },
    "seoDesc": {
     "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
@@ -9108,7 +9166,7 @@ window.STORE = {
     "kr": "집에서 떠나는 세계 미식 여행 — 일본·태국·인도·멕시코·이탈리아 25선 | 세계 음식 · 태국 요리",
     "en": "25 Iconic Dishes Around the World | world recipes · Thai food",
     "jp": "家で巡る世界の美食旅行 — 日本・タイ・インド・メキシコ・イタリア25選 | 世界の料理 · レシピ",
-    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选 | 世界美食 · 食谱"
+    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选 | 食谱 · 泰国菜"
    },
    "seoDesc": {
     "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 — 세계 음식 · 태국 요리 · 인도 커리. SoloBiz Tools.",
@@ -9166,10 +9224,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "아기 돼지 삼형제 4개국어 오디오북",
-    "en": "The Three Little Pigs · 4-Language Multi-Voice Audiobook",
-    "jp": "三匹のこぶた — 4言語マルチボイス・オーディオブック",
-    "cn": "三只小猪 · 四语分角色有声童话"
+    "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북",
+    "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook",
+    "jp": "英語の童話 三匹のこぶた — 4言語オーディオブック",
+    "cn": "英语童话 三只小猪 — 四语有声绘本"
    },
    "sub": {
     "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
@@ -9214,16 +9272,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -9259,6 +9317,20 @@ window.STORE = {
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+   },
+   "launch": true,
+   "rank": 2,
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "sample": {
+    "kr": "samples/fairy-three-little-pigs-kr.mp3",
+    "en": "samples/fairy-three-little-pigs-en.mp3",
+    "jp": "samples/fairy-three-little-pigs-jp.mp3",
+    "cn": "samples/fairy-three-little-pigs-cn.mp3"
    },
    "rawKw": {
     "kr": [],
@@ -9337,10 +9409,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "아기 돼지 삼형제 4개국어 오디오북 | 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "The Three Little Pigs · 4-Language Multi-Voice Audiobook | The Three Little Pigs audiobook 4 languages · 4-la…",
-    "jp": "三匹のこぶた — 4言語マルチボイス・オーディオブック | 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
-    "cn": "三只小猪 · 四语分角色有声童话 | 三只小猪 童话 四语有声书 · 四语有声书"
+    "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북 | 아기 돼지 삼형제 동화 4개국어 오디오북 · 영어 동화 들려주기",
+    "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook | The Three Little Pigs audiobook 4 languages · 4-…",
+    "jp": "英語の童話 三匹のこぶた — 4言語オーディオブック | 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
+    "cn": "英语童话 三只小猪 — 四语有声绘本 | 三只小猪 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
     "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
@@ -9398,10 +9470,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "빨간 모자 4개국어 오디오북",
-    "en": "Little Red Riding Hood · 4-Language Multi-Voice Audiobook",
-    "jp": "赤ずきん — 4言語マルチボイス・オーディオブック",
-    "cn": "小红帽 · 四语分角色有声童话"
+    "kr": "영어 동화 빨간 모자 — 4개국어 오디오북",
+    "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook",
+    "jp": "英語の童話 赤ずきん — 4言語オーディオブック",
+    "cn": "英语童话 小红帽 — 四语有声绘本"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
@@ -9446,16 +9518,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -9491,6 +9563,20 @@ window.STORE = {
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+   },
+   "launch": true,
+   "rank": 6,
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "sample": {
+    "kr": "samples/fairy-red-riding-hood-kr.mp3",
+    "en": "samples/fairy-red-riding-hood-en.mp3",
+    "jp": "samples/fairy-red-riding-hood-jp.mp3",
+    "cn": "samples/fairy-red-riding-hood-cn.mp3"
    },
    "rawKw": {
     "kr": [],
@@ -9569,10 +9655,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "빨간 모자 4개국어 오디오북 | 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Little Red Riding Hood · 4-Language Multi-Voice Audiobook | Little Red Riding Hood audiobook 4 languages · 4-…",
-    "jp": "赤ずきん — 4言語マルチボイス・オーディオブック | 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
-    "cn": "小红帽 · 四语分角色有声童话 | 小红帽 童话 四语有声书 · 四语有声书"
+    "kr": "영어 동화 빨간 모자 — 4개국어 오디오북 | 빨간 모자 동화 4개국어 오디오북 · 영어 동화 들려주기",
+    "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook | Little Red Riding Hood audiobook 4 languages ·…",
+    "jp": "英語の童話 赤ずきん — 4言語オーディオブック | 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
+    "cn": "英语童话 小红帽 — 四语有声绘本 | 小红帽 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
@@ -9630,10 +9716,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "헨젤과 그레텔 4개국어 오디오북",
-    "en": "Hansel and Gretel · 4-Language Multi-Voice Audiobook",
-    "jp": "ヘンゼルとグレーテル — 4言語マルチボイス・オーディオブック",
-    "cn": "汉赛尔与格莱特 · 四语分角色有声童话"
+    "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북",
+    "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook",
+    "jp": "英語の童話 ヘンゼルとグレーテル — 4言語オーディオブック",
+    "cn": "英语童话 汉赛尔与格莱特 — 四语有声绘本"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
@@ -9678,16 +9764,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -9723,6 +9809,20 @@ window.STORE = {
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+   },
+   "launch": true,
+   "rank": 7,
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "sample": {
+    "kr": "samples/fairy-hansel-gretel-kr.mp3",
+    "en": "samples/fairy-hansel-gretel-en.mp3",
+    "jp": "samples/fairy-hansel-gretel-jp.mp3",
+    "cn": "samples/fairy-hansel-gretel-cn.mp3"
    },
    "rawKw": {
     "kr": [],
@@ -9801,10 +9901,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "헨젤과 그레텔 4개국어 오디오북 | 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북",
-    "en": "Hansel and Gretel · 4-Language Multi-Voice Audiobook | Hansel and Gretel audiobook 4 languages · 4-language a…",
-    "jp": "ヘンゼルとグレーテル — 4言語マルチボイス・オーディオブック | ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
-    "cn": "汉赛尔与格莱特 · 四语分角色有声童话 | 汉赛尔与格莱特 童话 四语有声书 · 四语有声书"
+    "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북 | 헨젤과 그레텔 동화 4개국어 오디오북 · 영어 동화 들려주기",
+    "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook | Hansel and Gretel audiobook 4 languages · 4-language…",
+    "jp": "英語の童話 ヘンゼルとグレーテル — 4言語オーディオブック | ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
+    "cn": "英语童话 汉赛尔与格莱特 — 四语有声绘本 | 汉赛尔与格莱特 童话 四语有声书 · 四语有声书"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
@@ -10033,7 +10133,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 오리 새끼 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook | The Ugly Duckling audiobook 4 languages · 4-language a…",
     "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック | みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "丑小鸭 · 四语分角色有声童话 | 丑小鸭 童话 四语有声书 · 四语有声书"
@@ -10265,7 +10365,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 신은 고양이 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Puss in Boots · 4-Language Multi-Voice Audiobook | Puss in Boots audiobook 4 languages · 4-language audiobook",
     "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック | 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "穿靴子的猫 · 四语分角色有声童话 | 穿靴子的猫 童话 四语有声书 · 四语有声书"
@@ -10497,7 +10597,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 음악대 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook | The Bremen Town Musicians audiobook 4 language…",
     "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック | ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "不来梅的音乐家 · 四语分角色有声童话 | 不来梅的音乐家 童话 四语有声书 · 四语有声书"
@@ -10729,7 +10829,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 임금님 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook | The Emperor's New Clothes audiobook 4 language…",
     "jp": "裸の王様 — 4言語マルチボイス・オーディオブック | 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "皇帝的新装 · 四语分角色有声童话 | 皇帝的新装 童话 四语有声书 · 四语有声书"
@@ -10961,7 +11061,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "백설 공주 4개국어 오디오북 | 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "백설 공주 4개국어 오디오북 | 백설 공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Snow White · 4-Language Multi-Voice Audiobook | Snow White audiobook 4 languages · 4-language audiobook",
     "jp": "白雪姫 — 4言語マルチボイス・オーディオブック | 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "白雪公主 · 四语分角色有声童话 | 白雪公主 童话 四语有声书 · 四语有声书"
@@ -11193,7 +11293,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "신데렐라 4개국어 오디오북 | 신데렐라 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "신데렐라 4개국어 오디오북 | 신데렐라 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Cinderella · 4-Language Multi-Voice Audiobook | Cinderella audiobook 4 languages · 4-language audiobook",
     "jp": "シンデレラ — 4言語マルチボイス・オーディオブック | シンデレラ 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "灰姑娘 · 四语分角色有声童话 | 灰姑娘 童话 四语有声书 · 四语有声书"
@@ -11425,7 +11525,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 콩나무 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook | Jack and the Beanstalk audiobook 4 languages · 4-…",
     "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック | ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "杰克与豆茎 · 四语分角色有声童话 | 杰克与豆茎 童话 四语有声书 · 四语有声书"
@@ -11657,7 +11757,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "엄지공주 4개국어 오디오북 | 엄지공주 동화 4개국어 오디오북 · 4개국어 오디오북",
+    "kr": "엄지공주 4개국어 오디오북 | 엄지공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Thumbelina · 4-Language Multi-Voice Audiobook | Thumbelina audiobook 4 languages · 4-language audiobook",
     "jp": "おやゆび姫 — 4言語マルチボイス・オーディオブック | おやゆび姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック",
     "cn": "拇指姑娘 · 四语分角色有声童话 | 拇指姑娘 童话 四语有声书 · 四语有声书"
@@ -11718,10 +11818,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "4개국어 생활회화 오디오북 40",
-    "en": "Hover-to-Listen Everyday Phrases — 4-Language Audio Phrasebook",
-    "jp": "4言語 日常会話＆必須単語オーディオブック",
-    "cn": "四语日常会话有声书 40"
+    "kr": "생활 영어회화·여행 영어 4개국어 오디오북 40",
+    "en": "Everyday Conversation & Travel Phrases — 4-Language Audio Phrasebook (40)",
+    "jp": "旅行英会話・日常会話 4言語オーディオブック40",
+    "cn": "日常会话·旅行外语 四语有声书 40"
    },
    "sub": {
     "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어",
@@ -11782,16 +11882,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -11820,6 +11920,20 @@ window.STORE = {
     "en": "4 language audio + HTML player",
     "jp": "4言語音声 ＋ HTMLプレーヤー",
     "cn": "四种语言音频 ＋ HTML 播放器"
+   },
+   "launch": true,
+   "rank": 1,
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "sample": {
+    "kr": "samples/lang-daily-conversations-kr.mp3",
+    "en": "samples/lang-daily-conversations-en.mp3",
+    "jp": "samples/lang-daily-conversations-jp.mp3",
+    "cn": "samples/lang-daily-conversations-cn.mp3"
    },
    "rawKw": {
     "kr": [
@@ -11899,14 +12013,15 @@ window.STORE = {
      "旅行常用句",
      "有声",
      "英语口语",
-     "四语日常会话有声书 40"
+     "日常会话",
+     "旅行外语 四语有声书 40"
     ]
    },
    "seoTitle": {
-    "kr": "4개국어 생활회화 오디오북 40 | 생활 영어 회화 · 여행 영어",
-    "en": "Hover-to-Listen Everyday Phrases — 4-Language Audio Phrasebook | everyday conversation · travel phrases",
-    "jp": "4言語 日常会話＆必須単語オーディオブック | 4か国語 会話 · 旅行フレーズ",
-    "cn": "四语日常会话有声书 40 | 四语会话 · 旅行常用句"
+    "kr": "생활 영어회화·여행 영어 4개국어 오디오북 40 | 생활 영어 회화 · 4개국어 회화",
+    "en": "Everyday Conversation & Travel Phrases — 4-Language Audio Phrasebook (40) | 4-language phrasebook",
+    "jp": "旅行英会話・日常会話 4言語オーディオブック40 | 4か国語 会話 · 旅行フレーズ",
+    "cn": "日常会话·旅行外语 四语有声书 40 | 四语会话 · 旅行常用句"
    },
    "seoDesc": {
     "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
@@ -11960,10 +12075,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "AI 업무 자동화 12 워크플로",
-    "en": "12 AI Workflows for Real Work",
-    "jp": "AI仕事術 12のワークフロー",
-    "cn": "AI工作效率手册：12个工作流"
+    "kr": "AI 업무 자동화·엑셀 자동화 12 워크플로",
+    "en": "AI Workflow Automation — 12 ChatGPT & Excel Workflows",
+    "jp": "AI業務自動化・Excel自動化 12ワークフロー",
+    "cn": "AI 办公自动化·Excel 自动化 12 个工作流"
    },
    "sub": {
     "kr": "프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
@@ -12000,16 +12115,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩3,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -12038,6 +12153,14 @@ window.STORE = {
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
+   },
+   "launch": true,
+   "rank": 5,
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
    },
    "rawKw": {
     "kr": [
@@ -12116,14 +12239,15 @@ window.STORE = {
      "新书",
      "AI 工作流",
      "习惯养成",
-     "电子书"
+     "电子书",
+     "AI 办公自动化"
     ]
    },
    "seoTitle": {
-    "kr": "AI 업무 자동화 12 워크플로 | AI 업무 자동화 · ChatGPT 업무 활용",
-    "en": "12 AI Workflows for Real Work | AI workflow · ChatGPT for work",
-    "jp": "AI仕事術 12のワークフロー | 新刊 · AI仕事術",
-    "cn": "AI工作效率手册：12个工作流 | 新书 · AI 工作流"
+    "kr": "AI 업무 자동화·엑셀 자동화 12 워크플로 | ChatGPT 업무 활용 · 생산성",
+    "en": "AI Workflow Automation — 12 ChatGPT & Excel Workflows | ChatGPT for work · productivity",
+    "jp": "AI業務自動化・Excel自動化 12ワークフロー | 新刊 · AI仕事術",
+    "cn": "AI 办公自动化·Excel 自动化 12 个工作流 | 新书 · AI 工作流"
    },
    "seoDesc": {
     "kr": "프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. SoloBiz Tools.",
@@ -12566,7 +12690,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "자녀 공부 습관 12 설계 | 자녀 공부 습관 · 초등 공부 습관",
+    "kr": "자녀 공부 습관 12 설계 | 초등 공부 습관 · 스스로 공부",
     "en": "12 Study Habits for Your Child | study habits for kids · homework routine",
     "jp": "子どもの勉強習慣 12の設計 | 新刊 · AI仕事術",
     "cn": "孩子学习习惯的12个设计 | 新书 · AI 工作流"
@@ -13234,8 +13358,8 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "장 건강·식단 리셋 21일 | 장 건강 · 변비 탈출",
-    "en": "Gut Health Reset: 21 Days | gut health · bloating",
+    "kr": "장 건강·식단 리셋 21일 | 변비 탈출 · 복부 팽만",
+    "en": "Gut Health Reset: 21 Days | bloating · constipation relief",
     "jp": "腸内環境・食リセット 21日 | 新刊 · AI仕事術",
     "cn": "肠道健康·饮食重置21天 | 新书 · AI 工作流"
    },
@@ -13455,7 +13579,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자 숏폼 제작·수익화 30일 | 숏폼 제작 · 릴스 30일",
+    "kr": "1인 사업자 숏폼 제작·수익화 30일 | 릴스 30일 · 1인 사업자 마케팅",
     "en": "Shortform for Solo Business: 30 Days | short-form video · reels content plan",
     "jp": "ひとり屋のショート動画 制作・収益化30日 | 新刊 · AI仕事術",
     "cn": "一人企业的短视频制作与变现30天 | 新书 · AI 工作流"
@@ -14809,9 +14933,9 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "15분 밀프렙 30 — 1인 가구·맞벌이 장보기부터 담기까지 | 밀프렙 · 1인가구 반찬",
+    "kr": "15분 밀프렙 30 — 1인 가구·맞벌이 장보기부터 담기까지 | 1인가구 반찬 · 간단한 저녁",
     "en": "15-Minute Meal Prep: 30 Sets, Shopping List Included | meal prep for one · weekly meal plan",
-    "jp": "15分ミールプレップ30 — 買い物から詰めるまで | ミールプレップ · 作り置き レシピ",
+    "jp": "15分ミールプレップ30 — 買い物から詰めるまで | 作り置き レシピ · ひとり暮らし ごはん",
     "cn": "15分钟备餐30套：从采购到装盒 | 备餐食谱 · 一人食"
    },
    "seoDesc": {
@@ -15035,10 +15159,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "홈베이킹 실패 없는 황금레시피 25 | 홈베이킹 · 쿠키 레시피",
+    "kr": "홈베이킹 실패 없는 황금레시피 25 | 쿠키 레시피 · 베이킹 실패 이유",
     "en": "Home Baking Without Failures: 25 Recipes That Explain Why | home baking recipes · cookie recipe",
     "jp": "失敗しないホームベーキング黄金レシピ25 | お菓子 レシピ · クッキー 作り方",
-    "cn": "零失败家庭烘焙黄金配方25款 | 家庭烘焙 · 饼干配方"
+    "cn": "零失败家庭烘焙黄金配方25款 | 饼干配方 · 烘焙失败原因"
    },
    "seoDesc": {
     "kr": "왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. SoloBiz Tools.",
@@ -15488,9 +15612,9 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "월급 쪼개기 설계 — 비상금·고정비·연금 자동이체 | 월급 관리 · 비상금 만드는 법",
-    "en": "Split Your Salary: Emergency Fund, Fixed Costs, Pension on Autopilot | budget by paycheck · emergency fund",
-    "jp": "給料の分け方設計 — 生活防衛費・固定費・年金を自動化 | 給料 管理 · 生活防衛費",
-    "cn": "工资分配设计：应急金、固定支出、养老自动扣款 | 工资管理 · 应急金"
+    "en": "Split Your Salary: Emergency Fund, Fixed Costs, Pension on Autopilot | budget by paycheck · cut fixed costs",
+    "jp": "給料の分け方設計 — 生活防衛費・固定費・年金を自動化 | 給料 管理 · 固定費 見直し",
+    "cn": "工资分配设计：应急金、固定支出、养老自动扣款 | 工资管理 · 自动储蓄"
    },
    "seoDesc": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. SoloBiz Tools.",
@@ -15713,9 +15837,9 @@ window.STORE = {
    },
    "seoTitle": {
     "kr": "초보 ETF·배당주 적립식 투자 입문 25 | ETF 투자 초보 · 배당주 추천",
-    "en": "First ETF & Dividend Investing: 25 Rules for Beginners | ETF for beginners · dividend investing",
-    "jp": "はじめてのETF・配当株 積立投資25のルール | ETF 初心者 · 配当株",
-    "cn": "新手ETF与分红股定投入门25条 | ETF入门 · 分红股"
+    "en": "First ETF & Dividend Investing: 25 Rules for Beginners | ETF for beginners · dollar cost averaging",
+    "jp": "はじめてのETF・配当株 積立投資25のルール | ETF 初心者 · インデックス投資",
+    "cn": "新手ETF与分红股定投入门25条 | ETF入门 · 指数基金"
    },
    "seoDesc": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의 — ETF 투자 초보 · 배당주 추천 · 적립식 투자. SoloBiz Tools.",
@@ -16163,10 +16287,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "부모님 병원 동행·간병 실무 가이드 | 부모님 병원 동행 · 간병 보험 신청",
+    "kr": "부모님 병원 동행·간병 실무 가이드 | 간병 보험 신청 · 요양등급 신청",
     "en": "Caring for Aging Parents: Hospital, Nursing and Paperwork, Step by Step | aging parent care · hospital compan…",
     "jp": "親の病院付き添い・介護の実務ガイド | 親 入院 付き添い · 介護保険 申請",
-    "cn": "陪父母看病与照护实务指南 | 陪父母看病 · 长期护理保险"
+    "cn": "陪父母看病与照护实务指南 | 长期护理保险 · 照护清单"
    },
    "seoDesc": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. SoloBiz Tools.",
@@ -16224,10 +16348,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "카페·음식점 원가율·손익분기 키트",
-    "en": "Cafe & Restaurant Cost, Break-Even Kit",
-    "jp": "カフェ・飲食店 原価率・損益分岐キット",
-    "cn": "咖啡店与餐饮：成本率、盈亏平衡工具包"
+    "kr": "카페 원가율·손익분기 계산 키트",
+    "en": "Cafe Cost Ratio & Break-Even Calculator Kit",
+    "jp": "カフェ原価率・損益分岐点 計算キット",
+    "cn": "咖啡店成本率·盈亏平衡计算工具包"
    },
    "sub": {
     "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
@@ -16268,10 +16392,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "buy": {
     "kr": {
@@ -16329,6 +16453,20 @@ window.STORE = {
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
+   },
+   "launch": true,
+   "rank": 8,
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "catKw": {
     "kr": [],
@@ -16388,14 +16526,14 @@ window.STORE = {
      "盈亏平衡点",
      "菜单定价",
      "开店测算",
-     "咖啡店与餐饮：成本率"
+     "咖啡店成本率"
     ]
    },
    "seoTitle": {
-    "kr": "카페·음식점 원가율·손익분기 키트 | 카페 원가율 · 음식점 손익분기",
-    "en": "Cafe & Restaurant Cost, Break-Even Kit | restaurant food cost calculator · cafe margin",
-    "jp": "カフェ・飲食店 原価率・損益分岐キット | 飲食店 原価率 · カフェ 利益計算",
-    "cn": "咖啡店与餐饮：成本率、盈亏平衡工具包 | 餐饮成本率 · 咖啡店利润"
+    "kr": "카페 원가율·손익분기 계산 키트 | 음식점 손익분기 · 메뉴 원가 계산",
+    "en": "Cafe Cost Ratio & Break-Even Calculator Kit | restaurant food cost calculator · cafe margin",
+    "jp": "カフェ原価率・損益分岐点 計算キット | 飲食店 原価率 · カフェ 利益計算",
+    "cn": "咖啡店成本率·盈亏平衡计算工具包 | 餐饮成本率 · 咖啡店利润"
    },
    "seoDesc": {
     "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다. — 카페 원가율 · 음식점 손익분기 · 메뉴 원가 계산. SoloBiz Tools.",
@@ -16619,8 +16757,8 @@ window.STORE = {
    "seoTitle": {
     "kr": "면접·연봉 협상 시뮬레이터 키트 | 면접 예상질문 · 연봉 협상 방법",
     "en": "Interview & Salary Negotiation Kit | interview questions answers · salary negotiation script",
-    "jp": "面接・年収交渉シミュレーターキット | 面接 質問 答え方 · 年収交渉",
-    "cn": "面试与薪资谈判模拟工具包 | 面试常见问题 · 薪资谈判"
+    "jp": "面接・年収交渉シミュレーターキット | 面接 質問 答え方 · 自己PR",
+    "cn": "面试与薪资谈判模拟工具包 | 面试常见问题 · 自我介绍"
    },
    "seoDesc": {
     "kr": "총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다. — 면접 예상질문 · 연봉 협상 방법 · 자기소개 스크립트. SoloBiz Tools.",
@@ -16842,7 +16980,7 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "반려동물 병원비·예방접종·급여 관리 키트 | 강아지 예방접종 일정 · 반려동물 병원비",
+    "kr": "반려동물 병원비·예방접종·급여 관리 키트 | 강아지 예방접종 일정 · 사료 급여량",
     "en": "Pet Health, Vaccine and Food Kit | dog vaccination schedule · pet food portion calculator",
     "jp": "ペットの通院費・ワクチン・フード管理キット | 犬 ワクチン スケジュール · ペット 病院代",
     "cn": "宠物医疗费、疫苗与喂食管理工具包 | 狗狗疫苗时间表 · 宠物医疗费用"
@@ -16899,10 +17037,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "구독·고정비·공과금 절약 시뮬레이터",
-    "en": "Subscription, Fixed-Cost and Utility Savings Kit",
-    "jp": "サブスク・固定費・光熱費の節約シミュレーター",
-    "cn": "订阅与固定支出节省测算工具包"
+    "kr": "구독료 절약·고정비 점검 10분 계산기",
+    "en": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit",
+    "jp": "サブスク・固定費の見直し計算キット",
+    "cn": "订阅费·固定支出 10 分钟体检工具包"
    },
    "sub": {
     "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.",
@@ -16943,10 +17081,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -17004,6 +17142,20 @@ window.STORE = {
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
+   },
+   "launch": true,
+   "rank": 9,
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "catKw": {
     "kr": [],
@@ -17063,14 +17215,14 @@ window.STORE = {
      "通信费省钱",
      "水电费节省",
      "家庭预算",
-     "订阅与固定支出节省测算工具包"
+     "订阅费"
     ]
    },
    "seoTitle": {
-    "kr": "구독·고정비·공과금 절약 시뮬레이터 | 구독 정리 · 고정비 줄이기",
-    "en": "Subscription, Fixed-Cost and Utility Savings Kit | cancel subscriptions · cut monthly bills",
-    "jp": "サブスク・固定費・光熱費の節約シミュレーター | サブスク 見直し · 固定費 削減",
-    "cn": "订阅与固定支出节省测算工具包 | 订阅管理 · 降低固定支出"
+    "kr": "구독료 절약·고정비 점검 10분 계산기 | 구독 정리 · 고정비 줄이기",
+    "en": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit | cancel subscriptions · cut monthly bills",
+    "jp": "サブスク・固定費の見直し計算キット | サブスク 見直し · 固定費 削減",
+    "cn": "订阅费·固定支出 10 分钟体检工具包 | 订阅管理 · 降低固定支出"
    },
    "seoDesc": {
     "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다. — 구독 정리 · 고정비 줄이기 · 통신비 절약. SoloBiz Tools.",
@@ -17295,7 +17447,7 @@ window.STORE = {
     "kr": "뽀모도로 집중 타이머·주간 회고 보드 키트 | 뽀모도로 타이머 · 집중력 높이는 법",
     "en": "Pomodoro Focus Timer & Weekly Review Board | pomodoro timer · focus app",
     "jp": "ポモドーロ集中タイマー＆週次レビューキット | ポモドーロ タイマー · 集中力 上げる",
-    "cn": "番茄钟专注计时与周复盘工具包 | 番茄钟 · 提高专注力"
+    "cn": "番茄钟专注计时与周复盘工具包 | 提高专注力 · 时间管理"
    },
    "seoDesc": {
     "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다. — 뽀모도로 타이머 · 집중력 높이는 법 · 주간 회고. SoloBiz Tools.",
@@ -18473,10 +18625,10 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "부업 수입·3.3% 원천징수·종합소득세 준비 키트",
-    "en": "Side Income, Withholding Tax and Filing Prep Kit",
-    "jp": "副業収入・源泉徴収・確定申告準備キット",
-    "cn": "副业收入、代扣税与报税准备工具包"
+    "kr": "부업 3.3% 원천징수·종합소득세 환급 계산 키트",
+    "en": "Side Income Tax Kit — 3.3% Withholding & Income Tax Refund Calculator",
+    "jp": "副業の源泉徴収・確定申告 計算キット",
+    "cn": "副业 3.3% 预扣税·综合所得税退税计算工具包"
    },
    "sub": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
@@ -18517,10 +18669,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "buy": {
     "kr": {
@@ -18578,6 +18730,20 @@ window.STORE = {
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
+   },
+   "launch": true,
+   "rank": 4,
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "catKw": {
     "kr": [],
@@ -18637,14 +18803,14 @@ window.STORE = {
      "个税申报",
      "副业收入管理",
      "自由职业报税",
-     "副业收入"
+     "副业 3.3% 预扣税"
     ]
    },
    "seoTitle": {
-    "kr": "부업 수입·3.3% 원천징수·종합소득세 준비 키트 | 부업 세금 · 3.3% 원천징수",
-    "en": "Side Income, Withholding Tax and Filing Prep Kit | side income tax · freelance withholding",
-    "jp": "副業収入・源泉徴収・確定申告準備キット | 副業 税金 · 源泉徴収",
-    "cn": "副业收入、代扣税与报税准备工具包 | 副业交税 · 代扣税"
+    "kr": "부업 3.3% 원천징수·종합소득세 환급 계산 키트 | 부업 세금 · N잡 수입 관리",
+    "en": "Side Income Tax Kit — 3.3% Withholding & Income Tax Refund Calculator | freelance withholding · self employme…",
+    "jp": "副業の源泉徴収・確定申告 計算キット | 副業 税金 · 副業 収入 管理",
+    "cn": "副业 3.3% 预扣税·综合所得税退税计算工具包 | 副业交税 · 代扣税"
    },
    "seoDesc": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다. — 부업 세금 · 3.3% 원천징수 · 종합소득세. SoloBiz Tools.",
@@ -18865,10 +19031,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "실손보험 청구·병원비 점검 키트 | 실손보험 청구 · 병원비 돌려받기",
-    "en": "Health Insurance Claim and Medical Bill Check Kit | health insurance claim · medical reimbursement",
+    "kr": "실손보험 청구·병원비 점검 키트 | 병원비 돌려받기 · 보험금 청구 서류",
+    "en": "Health Insurance Claim and Medical Bill Check Kit | medical reimbursement · claim documents",
     "jp": "医療保険請求・病院代チェックキット | 医療保険 請求 · 高額療養費",
-    "cn": "医疗险理赔与看病花费核对工具包 | 医疗险理赔 · 住院报销"
+    "cn": "医疗险理赔与看病花费核对工具包 | 住院报销 · 理赔材料"
    },
    "seoDesc": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다. — 실손보험 청구 · 병원비 돌려받기 · 보험금 청구 서류. SoloBiz Tools.",
@@ -19103,8 +19269,8 @@ window.STORE = {
    "seoTitle": {
     "kr": "[무료] 월 고정비·구독·숨은 지출 3분 진단 & 절감 계산기 (2종) | 구독 정리 · 고정비 절감",
     "en": "[FREE] Fixed costs, subscriptions & hidden charges — 3-minute check + savings calculator | subscription audit…",
-    "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種） | 無料 · お試し",
-    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具） | 免费 · 试读"
+    "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種） | お試し · オフライン",
+    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具） | 试读 · 离线"
    },
    "seoDesc": {
     "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절감 · 숨은 지출. SoloBiz Tools.",
@@ -19341,10 +19507,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기 | AI 프롬프트 · 챗GPT 업무 활용",
+    "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기 | 챗GPT 업무 활용 · 회의록 자동화",
     "en": "[FREE] 15 AI Prompts You Can Paste Right Now — halve the work | free AI prompts · ChatGPT prompts",
-    "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に | 無料 · お試し",
-    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半 | 免费 · 试读"
+    "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に | お試し · 節約",
+    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半 | 试读 · 省钱"
    },
    "seoDesc": {
     "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB. — AI 프롬프트 · 챗GPT 업무 활용 · 회의록 자동화. SoloBiz Tools.",
@@ -19581,10 +19747,10 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋 | 혈당 스파이크 · 식곤증",
+    "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋 | 새벽 각성 · 7일 리셋",
     "en": "[FREE] The 7-Day Blood Sugar & Sleep Reset | blood sugar spike · food coma",
-    "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット | 無料 · お試し",
-    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置 | 免费 · 试读"
+    "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット | お試し · 節約",
+    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置 | 试读 · 省钱"
    },
    "seoDesc": {
     "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB. — 혈당 스파이크 · 식곤증 · 새벽 각성. SoloBiz Tools.",
