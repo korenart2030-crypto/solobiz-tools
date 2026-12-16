@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화 57종 — SoloBiz Tools | 1인 사업자 계산기·혈당 관리·영어 동화",
-      desc: "1인 사업자 계산기·프리랜서 단가 계산부터 혈당 관리·LDL 전자책, 아이와 읽는 4개국어(한국어·영어·일본어·중국어) 오디오 동화까지 57종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀌고, 결제는 리틀리·Payhip·BOOTH에서 바로 됩니다."
+      title: "실무 키트·전자책·4개국어 동화 81종 — SoloBiz Tools | 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리·영어 동화",
+      desc: "1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·면접·반려동물·구독 절약 오프라인 키트, 아이와 읽는 4개국어 오디오 동화까지 81종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀌고, 결제는 리틀리·Payhip·BOOTH·Pocketsflow·Whop에서 바로 됩니다."
     },
     en: {
-      title: "Business kits, e-books & 4-language fairy tales (57 products) — SoloBiz Tools | freelance rate calculator, blood sugar, kids audiobooks",
-      desc: "Offline calculators for freelancers and one-person businesses, practical e-books on money, blood sugar and cooking, and multi-voice fairy tales in English, Korean, Japanese and Chinese. 57 products, real prices at Littly, Payhip and BOOTH."
+      title: "81 business kits, e-books & 4-language fairy tales — SoloBiz Tools | freelance calculators, AI writing income, blood sugar, kids audiobooks",
+      desc: "Offline calculators for freelancers and one-person businesses, practical e-books on AI writing side hustles, blood tests, money, health and cooking, and multi-voice fairy tales in English, Korean, Japanese and Chinese. 81 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "実務キット・電子書籍・4か国語の童話 57点 — SoloBiz Tools | フリーランス単価・血糖値・読み聞かせ絵本",
-      desc: "フリーランスや1人事業者の計算ツール、お金・血糖値・料理の電子書籍、4か国語（日本語・英語・韓国語・中国語）のオーディオ童話まで57点。言語を選ぶと価格も表紙も切り替わり、決済はLittly・Payhip・BOOTHで完結します。"
+      title: "実務キット・電子書籍・4か国語の童話 81点 — SoloBiz Tools | フリーランス単価・AIライティング副業・血糖値・読み聞かせ絵本",
+      desc: "フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、カフェ原価・面接・ペット・サブスク節約のオフラインキット、4か国語（日本語・英語・韓国語・中国語）のオーディオ童話まで81点。言語を選ぶと価格も表紙も切り替わり、決済はLittly・Payhip・BOOTH・Pocketsflow・Whopで完結します。"
     },
     cn: {
-      title: "实务工具·电子书·四语童话 57 件 — SoloBiz Tools | 自由职业报价·控糖·儿童有声书",
-      desc: "自由职业者与一人公司的离线计算工具、金钱·控糖·料理电子书，以及中·英·日·韩四语配音童话，共 57 件。切换语言后价格与封面一起变化，付款在 Littly、Payhip、BOOTH 完成。"
+      title: "实务工具·电子书·四语童话 81 件 — SoloBiz Tools | 自由职业报价·AI 写作副业·血糖体检·儿童有声书",
+      desc: "自由职业者与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，咖啡店成本·面试·宠物·订阅省钱工具包，以及中·英·日·韩四语配音童话，共 81 件。切换语言后价格与封面一起变化，付款在 Littly、Payhip、BOOTH、Pocketsflow、Whop 完成。"
     }
   };
 
@@ -41,13 +41,13 @@
     return obj[state.lang] || obj.en || obj.kr || "";
   }
   function storeLabel(store) {
-    return { littly: "Littly", payhip: "Payhip", booth: "BOOTH", whop: "Whop" }[store] || store;
+    return { littly: "Littly", payhip: "Payhip", booth: "BOOTH", whop: "Whop", pocketsflow: "Pocketsflow" }[store] || store;
   }
   function storeNote(store) {
-    return t("buy_note_" + (store === "littly" ? "littly" : store === "booth" ? "booth" : "payhip"));
+    return (UI[state.lang] && UI[state.lang]["buy_note_" + store]) || UI.en["buy_note_" + store] || t("buy_note_payhip");
   }
   function storeCta(store) {
-    return t("buy_on_" + (store === "littly" ? "littly" : store === "booth" ? "booth" : "payhip"));
+    return (UI[state.lang] && UI[state.lang]["buy_on_" + store]) || UI.en["buy_on_" + store] || t("buy_on_payhip");
   }
   function priceFor(p, lang) {
     var price = p.price || {};
@@ -129,7 +129,7 @@
     $("#stats").innerHTML =
       "<li><b>" + STORE.products.length + "</b>" + esc(t("stat_products")) + "</li>" +
       "<li><b>" + langs + "</b>" + esc(t("stat_langs")) + "</li>" +
-      '<li><b>3</b>' + esc(t("stat_stores")) + "</li>";
+      "<li><b>5</b>" + esc(t("stat_stores")) + "</li>";
   }
 
   function renderBundles() {
@@ -368,6 +368,7 @@
       ["Littly", STORE.stores.littly],
       ["Payhip", STORE.stores.payhip],
       ["BOOTH", STORE.stores.booth],
+      ["Pocketsflow", STORE.stores.pocketsflow || "https://solobiztools.pocketsflow.com/"],
       ["Whop", STORE.stores.whop]
     ];
     $("#storeLinks").innerHTML = links.map(function (l) {
