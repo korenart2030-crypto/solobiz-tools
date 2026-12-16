@@ -401,3 +401,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .smp__more{margin:10px 0 2px;font-size:12.5px}
 .smp__more a{font-weight:700;text-decoration:underline;text-underline-offset:2px;color:#8A4A12}
 @media(max-width:560px){.smp__row{grid-template-columns:1fr;gap:2px}}
+.storewide{
+  margin:10px 0 0;padding:9px 13px;border-radius:11px;border:1px solid #EBCBA6;
+  background:linear-gradient(160deg,#FFF3E2,#FDEBDA);color:#8A4A12;
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+}

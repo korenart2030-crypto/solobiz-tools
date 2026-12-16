@@ -64,14 +64,15 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "가장 많이 찾는 5종을 런칭 기간에만 2,900원부터. 정가에서 최대 60% 내렸습니다 — 결제는 지금 쓰시는 판매처 그대로.",
+   "top_lede": "가장 많이 찾는 5종을 맨 위에 두었습니다. 아래 83종 전부가 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
    "sample_title": "15초 미리 듣기",
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
-   "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요"
+   "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 83종 전부 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -136,14 +137,15 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use.",
+   "top_lede": "The five most-requested titles sit at the top, and all 83 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
    "sample_title": "Listen for 15 seconds",
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
-   "launch_section_note": "Limited launch period · final amount shown at checkout"
+   "launch_section_note": "Limited launch period · final amount shown at checkout",
+   "storewide_note": "🔥 All 83 titles at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -208,14 +210,15 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を発売期間だけ¥300台から。定価から最大60%OFF、決済は今お使いの販売先のままです。",
+   "top_lede": "いちばん売れている5点をいちばん上に。有料83点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
    "sample_title": "15秒試聴",
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
-   "launch_section_note": "期間限定・最終金額は決済ページでご確認ください"
+   "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 全83点が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -280,14 +283,15 @@ window.STORE = {
    "free_paid_title": "这份免费版之后——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人气 TOP · 发售特价",
-   "top_lede": "最受欢迎的 5 款，发售期间 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。",
+   "top_lede": "最受欢迎的 5 款放在最上面，83 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。",
    "top_cta": "查看特价商品",
    "launch_badge": "🔥 发售特价",
    "launch_was": "原价",
    "sample_title": "15 秒试听",
    "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
    "sample_all": "全部试听",
-   "launch_section_note": "限时特价 · 最终金额以结账页面为准"
+   "launch_section_note": "限时特价 · 最终金额以结账页面为准",
+   "storewide_note": "🔥 83 款全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准"
   }
  },
  "cats": {
@@ -946,9 +950,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -977,6 +981,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "프리랜서 고객 관리",
@@ -1149,9 +1165,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -1180,6 +1196,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "가계부 양식",
@@ -1352,9 +1380,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -1383,6 +1411,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "90일 목표 관리",
@@ -1559,9 +1599,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -1590,6 +1630,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "스마트스토어 마진",
@@ -1763,9 +1815,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -1794,6 +1846,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "부동산 계산기",
@@ -1965,9 +2029,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -1996,6 +2060,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "크리에이터 수익",
@@ -2169,9 +2245,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -2200,6 +2276,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "AI 프롬프트",
@@ -2372,9 +2460,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -2403,6 +2491,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "식단 기록",
@@ -2573,9 +2673,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -2604,6 +2704,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "여행 일정표",
@@ -2774,9 +2886,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -2805,6 +2917,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "스터디 플래너",
@@ -2977,9 +3101,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -3008,6 +3132,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "회의록 양식",
@@ -3179,9 +3315,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -3210,6 +3346,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "결혼 준비 체크리스트",
@@ -3381,9 +3529,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -3412,6 +3560,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "인테리어 견적",
@@ -3585,9 +3745,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -3616,6 +3776,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "급여 계산",
@@ -3790,9 +3962,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -3821,6 +3993,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "SEO 블로그",
@@ -3995,9 +4179,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -4026,6 +4210,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "유튜브 제작",
@@ -4196,9 +4392,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -4227,6 +4423,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "원데이클래스",
@@ -4397,9 +4605,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99"
    },
    "buy": {
     "kr": {
@@ -4428,6 +4636,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "계약서 체크리스트",
@@ -4598,9 +4818,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -4629,6 +4849,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "1인 사업자 세금",
@@ -4799,9 +5031,9 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99"
    },
    "buy": {
     "kr": {
@@ -4830,6 +5062,18 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "창업 초기비용",
@@ -5018,10 +5262,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -5051,6 +5295,19 @@ window.STORE = {
     "jp": "PDF 68ページ ＋ EPUB",
     "cn": "PDF 68 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "협상 잘하는 법",
@@ -5238,10 +5495,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -5271,6 +5528,19 @@ window.STORE = {
     "jp": "PDF 45ページ ＋ EPUB",
     "cn": "PDF 44 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "견적서 쓰는 법",
@@ -5459,10 +5729,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -5492,6 +5762,19 @@ window.STORE = {
     "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 49 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "디지털 상품 판매",
@@ -5678,10 +5961,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -5711,6 +5994,19 @@ window.STORE = {
     "jp": "PDF 57ページ ＋ EPUB",
     "cn": "PDF 57 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "바가지 안 쓰는 법",
@@ -5899,10 +6195,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "$4.99",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -5932,6 +6228,19 @@ window.STORE = {
     "jp": "PDF 59ページ ＋ EPUB",
     "cn": "PDF 59 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "$9.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "첫해 사업",
@@ -6121,10 +6430,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99",
+    "jp": "¥400"
    },
    "buy": {
     "kr": {
@@ -6154,6 +6463,19 @@ window.STORE = {
     "jp": "PDF 61ページ ＋ EPUB",
     "cn": "PDF 56 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "돈 새는 곳",
@@ -6342,10 +6664,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99",
+    "jp": "¥400"
    },
    "buy": {
     "kr": {
@@ -6375,6 +6697,19 @@ window.STORE = {
     "jp": "PDF 38ページ ＋ EPUB",
     "cn": "PDF 38 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99",
+    "jp": "¥800"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "비즈니스 글쓰기",
@@ -6561,10 +6896,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99",
+    "jp": "¥400"
    },
    "buy": {
     "kr": {
@@ -6594,6 +6929,19 @@ window.STORE = {
     "jp": "PDF 60ページ ＋ EPUB",
     "cn": "PDF 54 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "가격 협상",
@@ -6784,10 +7132,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99",
+    "jp": "¥400"
    },
    "buy": {
     "kr": {
@@ -6817,6 +7165,19 @@ window.STORE = {
     "jp": "PDF 65ページ ＋ EPUB",
     "cn": "PDF 65 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99",
+    "jp": "¥800"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "시간 관리",
@@ -7003,10 +7364,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "cn": "$3.99",
+    "jp": "¥400"
    },
    "buy": {
     "kr": {
@@ -7036,6 +7397,19 @@ window.STORE = {
     "jp": "PDF 46ページ ＋ EPUB",
     "cn": "PDF 45 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$6.99",
+    "cn": "$6.99",
+    "jp": "¥980"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "단골 만들기",
@@ -7226,10 +7600,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥1,000",
-    "jp": "¥1,000"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -7259,6 +7633,19 @@ window.STORE = {
     "jp": "PDF 84ページ ＋ EPUB",
     "cn": "PDF 84 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥1,000",
+    "jp": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "주식 차트 보는 법",
@@ -7449,10 +7836,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -7487,6 +7874,19 @@ window.STORE = {
     "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 48 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "혈당 관리",
@@ -7679,10 +8079,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -7717,6 +8117,19 @@ window.STORE = {
     "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 46 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "혈압 낮추는 방법",
@@ -7909,10 +8322,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -7947,6 +8360,19 @@ window.STORE = {
     "jp": "PDF 49ページ ＋ EPUB",
     "cn": "PDF 46 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "LDL 낮추기",
@@ -8138,10 +8564,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -8176,6 +8602,19 @@ window.STORE = {
     "jp": "PDF 47ページ ＋ EPUB",
     "cn": "PDF 45 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "노화 늦추기",
@@ -8364,10 +8803,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -8402,6 +8841,19 @@ window.STORE = {
     "jp": "PDF 48ページ ＋ EPUB",
     "cn": "PDF 47 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "한식 레시피",
@@ -8590,10 +9042,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -8628,6 +9080,19 @@ window.STORE = {
     "jp": "PDF 47ページ ＋ EPUB",
     "cn": "PDF 46 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "중식 레시피",
@@ -8812,10 +9277,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -8850,6 +9315,19 @@ window.STORE = {
     "jp": "PDF 47ページ ＋ EPUB",
     "cn": "PDF 46 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "스테이크 굽기",
@@ -9041,10 +9519,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "cn": "¥500",
+    "jp": "¥500"
    },
    "buy": {
     "kr": {
@@ -9079,6 +9557,19 @@ window.STORE = {
     "jp": "PDF 51ページ ＋ EPUB",
     "cn": "PDF 49 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "cn": "¥900",
+    "jp": "¥900"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "세계 음식",
@@ -10010,16 +10501,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -10056,6 +10547,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -10242,16 +10740,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -10288,6 +10786,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -10474,16 +10979,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -10520,6 +11025,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -10706,16 +11218,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -10752,6 +11264,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -10938,16 +11457,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -10984,6 +11503,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -11170,16 +11696,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -11216,6 +11742,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -11402,16 +11935,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -11448,6 +11981,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -11634,16 +12174,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
+    "kr": "₩2,900~",
+    "en": "$2.99",
+    "jp": "¥500",
+    "cn": "$2.99"
    },
    "price_note": {
-    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
-    "en": "single language $4.99 · all four $7.99",
-    "jp": "4か国語パック ¥990",
-    "cn": "单语 $4.99 · 四语 $7.99"
+    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
+    "en": "Launch price — single language $2.99 · all four $4.99",
+    "jp": "発売記念価格 — 4か国語パック ¥500",
+    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
    },
    "buy": {
     "kr": {
@@ -11680,6 +12220,13 @@ window.STORE = {
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
     "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
    },
+   "list_price": {
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [],
     "en": []
@@ -12345,16 +12892,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -12384,6 +12931,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "거북목 스트레칭",
@@ -12568,16 +13122,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -12607,6 +13161,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "자녀 공부 습관",
@@ -12791,16 +13352,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -12830,6 +13391,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "40대 이직",
@@ -13013,16 +13581,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -13052,6 +13620,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "불면증 극복",
@@ -13235,16 +13810,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -13274,6 +13849,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "장 건강",
@@ -13459,16 +14041,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "¥1,000",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩3,900",
+    "en": "¥400",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "price_note": {
-    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
-    "en": "Paid on BOOTH (JPY) · four-language pack",
-    "jp": "BOOTH決済（JPY）・4か国語パック",
-    "cn": "BOOTH 结算（JPY）· 四语合集"
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
    },
    "buy": {
     "kr": {
@@ -13498,6 +14080,13 @@ window.STORE = {
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
    },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "¥1,000",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "rawKw": {
     "kr": [
      "숏폼 제작",
@@ -13680,10 +14269,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
+    "kr": "₩4,900",
+    "en": "$4.99",
+    "jp": "¥500",
+    "cn": "¥500"
    },
    "buy": {
     "kr": {
@@ -13743,6 +14332,19 @@ window.STORE = {
     "jp": "PDF 36ページ ＋ EPUB",
     "cn": "PDF 36 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "¥1,000"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -13905,10 +14507,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -13968,6 +14570,19 @@ window.STORE = {
     "jp": "PDF 37ページ ＋ EPUB",
     "cn": "PDF 37 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -14130,10 +14745,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "¥300"
    },
    "buy": {
     "kr": {
@@ -14193,6 +14808,19 @@ window.STORE = {
     "jp": "PDF 34ページ ＋ EPUB",
     "cn": "PDF 34 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩5,900",
+    "en": "$5.99",
+    "jp": "¥600",
+    "cn": "¥600"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -14356,10 +14984,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -14419,6 +15047,19 @@ window.STORE = {
     "jp": "PDF 34ページ ＋ EPUB",
     "cn": "PDF 34 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -14582,10 +15223,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -14645,6 +15286,19 @@ window.STORE = {
     "jp": "PDF 36ページ ＋ EPUB",
     "cn": "PDF 36 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -14808,10 +15462,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "¥300"
    },
    "buy": {
     "kr": {
@@ -14871,6 +15525,19 @@ window.STORE = {
     "jp": "PDF 38ページ ＋ EPUB",
     "cn": "PDF 38 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩5,900",
+    "en": "$5.99",
+    "jp": "¥600",
+    "cn": "¥600"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -15034,10 +15701,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "¥300"
    },
    "buy": {
     "kr": {
@@ -15097,6 +15764,19 @@ window.STORE = {
     "jp": "PDF 37ページ ＋ EPUB",
     "cn": "PDF 37 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩5,900",
+    "en": "$5.99",
+    "jp": "¥600",
+    "cn": "¥600"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -15260,10 +15940,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -15323,6 +16003,19 @@ window.STORE = {
     "jp": "PDF 37ページ ＋ EPUB",
     "cn": "PDF 37 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -15485,10 +16178,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -15548,6 +16241,19 @@ window.STORE = {
     "jp": "PDF 36ページ ＋ EPUB",
     "cn": "PDF 36 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -15712,10 +16418,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩4,400",
+    "en": "$4.49",
+    "jp": "¥450",
+    "cn": "¥450"
    },
    "buy": {
     "kr": {
@@ -15775,6 +16481,19 @@ window.STORE = {
     "jp": "PDF 37ページ ＋ EPUB",
     "cn": "PDF 37 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩8,900",
+    "en": "$8.99",
+    "jp": "¥900",
+    "cn": "¥900"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -15937,10 +16656,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩4,400",
+    "en": "$4.49",
+    "jp": "¥450",
+    "cn": "¥450"
    },
    "buy": {
     "kr": {
@@ -16000,6 +16719,19 @@ window.STORE = {
     "jp": "PDF 36ページ ＋ EPUB",
     "cn": "PDF 36 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩8,900",
+    "en": "$8.99",
+    "jp": "¥900",
+    "cn": "¥900"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -16162,10 +16894,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩4,400",
+    "en": "$4.49",
+    "jp": "¥450",
+    "cn": "¥450"
    },
    "buy": {
     "kr": {
@@ -16225,6 +16957,19 @@ window.STORE = {
     "jp": "PDF 36ページ ＋ EPUB",
     "cn": "PDF 36 页 ＋ EPUB"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩8,900",
+    "en": "$8.99",
+    "jp": "¥900",
+    "cn": "¥900"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -16631,10 +17376,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩4,400",
+    "en": "$4.49",
+    "jp": "¥450",
+    "cn": "¥450"
    },
    "buy": {
     "kr": {
@@ -16693,6 +17438,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩8,900",
+    "en": "$8.99",
+    "jp": "¥900",
+    "cn": "¥900"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -16856,10 +17614,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -16918,6 +17676,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -17320,10 +18091,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -17382,6 +18153,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -17545,10 +18329,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -17607,6 +18391,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -17770,10 +18567,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -17832,6 +18629,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -17995,10 +18805,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -18057,6 +18867,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -18219,10 +19042,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩3,400",
+    "en": "$3.49",
+    "jp": "¥350",
+    "cn": "¥350"
    },
    "buy": {
     "kr": {
@@ -18281,6 +19104,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩6,900",
+    "en": "$6.99",
+    "jp": "¥700",
+    "cn": "¥700"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -18444,10 +19280,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩3,900",
+    "en": "$3.99",
+    "jp": "¥400",
+    "cn": "¥400"
    },
    "buy": {
     "kr": {
@@ -18506,6 +19342,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩7,900",
+    "en": "$7.99",
+    "jp": "¥800",
+    "cn": "¥800"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
@@ -18908,10 +19757,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩4,400",
+    "en": "$4.49",
+    "jp": "¥450",
+    "cn": "¥450"
    },
    "buy": {
     "kr": {
@@ -18970,6 +19819,19 @@ window.STORE = {
     "jp": "ZIP · オフラインHTMLツール4種",
     "cn": "ZIP · 离线 HTML 工具 4 件"
    },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "list_price": {
+    "kr": "₩8,900",
+    "en": "$8.99",
+    "jp": "¥900",
+    "cn": "¥900"
+   },
+   "launch_all": true,
    "catKw": {
     "kr": [],
     "en": [],
