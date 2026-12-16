@@ -129,8 +129,15 @@ async function open(){
     const enc=new TextEncoder();
     const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveKey"]);
     const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode(window.LIB_SALT),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const buf=b64(window.LIB);
-    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+    let plain=null;
+    for (const blob of [window.LIB, window.LIBM]) {
+      try {
+        const buf=b64(blob);
+        plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+        break;
+      } catch(e) {}
+    }
+    if(!plain) throw new Error("code");
     state=JSON.parse(new TextDecoder().decode(plain));
     document.getElementById("gate").hidden=true;
     document.getElementById("lib").hidden=false;
@@ -150,13 +157,24 @@ function render(d){
     const box=sec.querySelector(".files");
     byGroup[g].forEach(f=>{
       const a=document.createElement("a"); a.className="dl"; a.href=f.url; a.target="_blank"; a.rel="noopener";
-      a.innerHTML=`<b>${lang==="ko"?"내려받기":lang==="ja"?"ダウンロード":lang==="zh"?"下载":"Download"} · ${f.lang}</b><span>${f.titles} ${lang==="ko"?"종":"titles"} · ${mb(f.bytes)}</span>`;
+      a.innerHTML = f.label
+        ? `<b>${f.label}</b><span>${mb(f.bytes)} · ZIP</span>`
+        : `<b>${lang==="ko"?"내려받기":lang==="ja"?"ダウンロード":lang==="zh"?"下载":"Download"} · ${f.lang}</b><span>${f.titles} ${lang==="ko"?"종":"titles"} · ${mb(f.bytes)}</span>`;
       box.appendChild(a);
     });
     wrap.appendChild(sec);
   });
   const tl=document.getElementById("titles"); tl.innerHTML="";
-  d.titles.forEach(t=>{const div=document.createElement("div");div.innerHTML=`${t.title}<em>${t.langs.join(" · ")}</em>`;tl.appendChild(div)});
+  if(d.tier==="monthly"){
+    const note=document.createElement("p"); note.className="hint";
+    note.textContent = lang==="ko"?"지금은 1개월 차 10종입니다. 매달 새 10종이 이 페이지에 추가되고, 추가되면 같은 코드로 바로 받을 수 있습니다."
+      : lang==="ja"?"現在は1か月目の10点です。毎月新しい10点がこのページに追加され、同じコードですぐに取得できます。"
+      : lang==="zh"?"当前为第 1 个月的 10 项。每月会在此页新增 10 项,用同一代码即可获取。"
+      : "This is your Month 1 set of 10 titles. Each month a new batch is added to this page and opens with the same code.";
+    wrap.appendChild(note);
+  }
+  (d.titles||[]).forEach(t=>{const div=document.createElement("div");div.innerHTML=`${t.title}<em>${t.langs.join(" · ")}</em>`;tl.appendChild(div)});
+  if(!(d.titles&&d.titles.length)){ return; }
   const f=document.createElement("div"); f.className="group";
   f.innerHTML=`<p class="hint">${lang==="ko"?"전체 폴더로 보기":lang==="ja"?"フォルダで見る":lang==="zh"?"打开文件夹":"Open the folder"} — <a href="${d.folder}" target="_blank" rel="noopener">Google Drive</a></p>`;
   wrap.appendChild(f);
