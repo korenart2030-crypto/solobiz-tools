@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Members library — SoloBiz Tools All-Access Pass</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#15170F">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{--ink:#15170F;--muted:#6C6F63;--paper:#FBF8F0;--card:#FFFDF6;--line:#E2DAC7;--gold:#B58420;--green:#12574A;--green-soft:#E6EFEA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:#15170F;color:#F4F1E4;padding:14px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.2px}
+.brand small{display:block;font-weight:500;font-size:12px;opacity:.7}
+.langs{display:flex;gap:6px}
+.langs button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#F4F1E4;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#B58420;border-color:#B58420;color:#15170F}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:34px 0 10px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(21,23,15,.05),0 8px 24px rgba(21,23,15,.05)}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password],input[type=text]{flex:1 1 240px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;letter-spacing:.06em}
+input:focus{outline:2px solid #B58420;outline-offset:1px}
+button.primary{background:var(--ink);color:#FBF8F0;border:0;border-radius:12px;padding:13px 22px;font-weight:800;cursor:pointer}
+button.primary:hover{background:#2C2F26}
+.err{color:#9B2C2C;font-size:14px;margin-top:10px;min-height:20px}
+.hint{color:var(--muted);font-size:13.5px;margin-top:14px}
+.hint code{background:#F4EFE2;padding:1px 6px;border-radius:6px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
+.group{margin-top:28px}
+.group h2{font-size:20px;margin:0 0 4px}
+.group p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.dl{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;transition:.15s}
+.dl:hover{border-color:#B58420;transform:translateY(-1px)}
+.dl b{display:block;font-size:16px}
+.dl span{color:var(--muted);font-size:13px}
+.titlelist{margin-top:30px;columns:2;column-gap:28px;font-size:14.5px}
+.titlelist div{break-inside:avoid;padding:5px 0;border-bottom:1px dashed #EDE6D5}
+.titlelist em{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:6px}
+footer{color:var(--muted);font-size:13px;padding:36px 0 60px;text-align:center}
+[hidden]{display:none!important}
+@media (max-width:640px){.titlelist{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">SoloBiz Tools<small>Members library · All-Access Pass</small></div>
+  <div class="langs" id="langs">
+    <button data-lang="ko" aria-pressed="true">한국어</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+    <button data-lang="ja" aria-pressed="false">日本語</button>
+    <button data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h1 data-i18n="h1"></h1>
+  <p class="lede" data-i18n="lede"></p>
+
+  <section class="panel" id="gate">
+    <label for="code" data-i18n="codeLabel"></label>
+    <div class="row">
+      <input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="ALLACCESS-…">
+      <button class="primary" id="open" data-i18n="openBtn"></button>
+    </div>
+    <div class="err" id="err"></div>
+    <p class="hint" data-i18n="hint"></p>
+  </section>
+
+  <section id="lib" hidden>
+    <div id="files"></div>
+    <div class="group">
+      <h2 data-i18n="titlesH"></h2>
+      <p data-i18n="titlesP"></p>
+      <div class="titlelist" id="titles"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span data-i18n="foot"></span> · korenart2030@gmail.com · <a href="https://korenart.kr/store/">korenart.kr/store</a></div>
+</footer>
+
+<script src="library-data.js"></script>
+<script>
+const T = {
+  ko:{h1:"올액세스 패스 — 내 도서관",lede:"결제해 주셔서 감사합니다. 아래 코드를 넣으면 83종 전권(한국어·영어·일본어·중국어)을 내려받는 도서관이 열립니다. 파일은 ZIP이며, 내려받은 파일은 평생 소장입니다.",
+    codeLabel:"접속 코드",openBtn:"도서관 열기",hint:"코드는 결제 확인서와 액세스 카드에 적혀 있습니다. 코드가 열리지 않으면 korenart2030@gmail.com 으로 알려 주세요.",
+    titlesH:"83종 전체 목록",titlesP:"구매하신 패스에는 아래 전권이 포함됩니다. 같은 파일은 위의 언어별 묶음에도 들어 있습니다.",foot:"SoloBiz Tools 도서관"},
+  en:{h1:"All-Access Pass — your library",lede:"Thank you for your purchase. Enter the code below to open the library with all 83 titles in English, Korean, Japanese and Chinese. Files are ZIP downloads and stay yours.",
+    codeLabel:"Access code",openBtn:"Open the library",hint:"Your code is on the receipt and on the Access Card. If the code does not open, write to korenart2030@gmail.com.",
+    titlesH:"The 83 titles",titlesP:"Your pass includes every title below. The same files are inside the language packs above.",foot:"SoloBiz Tools library"},
+  ja:{h1:"オールアクセスパス — マイライブラリ",lede:"ご購入ありがとうございます。下のコードを入力すると、83タイトル全点(英語・韓国語・日本語・中国語)のライブラリが開きます。ファイルはZIPで、ダウンロード後は永久にご利用いただけます。",
+    codeLabel:"アクセスコード",openBtn:"ライブラリを開く",hint:"コードは購入確認とアクセスカードに記載されています。開かない場合は korenart2030@gmail.com までご連絡ください。",
+    titlesH:"全83タイトル",titlesP:"パスには下記の全タイトルが含まれます。同じファイルは上の言語パックにも入っています。",foot:"SoloBiz Tools ライブラリ"},
+  zh:{h1:"全能通行证 — 我的资料库",lede:"感谢购买。输入下方代码即可打开资料库,取得全部 83 项(英文·韩文·日文·中文)。文件为 ZIP,下载后永久保存。",
+    codeLabel:"访问代码",openBtn:"打开资料库",hint:"代码见购买确认与通行卡。若无法打开,请来信 korenart2030@gmail.com。",
+    titlesH:"全部 83 项",titlesP:"通行证包含下列全部内容,同一批文件也在上方的语言包中。",foot:"SoloBiz Tools 资料库"}
+};
+const GROUPS = {
+  kits:{ko:"실무 키트 (HTML 계산기·서식)",en:"Business kits (offline HTML tools)",ja:"実務キット(オフラインHTMLツール)",zh:"实务工具包(离线 HTML)"},
+  ebooks:{ko:"전자책 (PDF + EPUB)",en:"E-books (PDF + EPUB)",ja:"電子書(PDF + EPUB)",zh:"电子书(PDF + EPUB)"},
+  fairy:{ko:"4개국어 오디오 동화",en:"4-language audio fairy tales",ja:"4言語オーディオ童話",zh:"四语有声童话"}
+};
+let lang = (navigator.language||"en").slice(0,2).toLowerCase();
+if(lang==="zh"){ } else if(!T[lang]) lang="en";
+function paint(){
+  document.documentElement.lang = lang==="zh"?"zh-Hans":lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T[lang][el.dataset.i18n]||""});
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang?"true":"false"));
+  if(state) render(state);
+}
+document.getElementById("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;paint()});
+let state=null;
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+async function open(){
+  const code=document.getElementById("code").value.trim().toUpperCase();
+  const err=document.getElementById("err");
+  err.textContent="";
+  if(!code){return}
+  try{
+    const enc=new TextEncoder();
+    const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode(window.LIB_SALT),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const buf=b64(window.LIB);
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+    state=JSON.parse(new TextDecoder().decode(plain));
+    document.getElementById("gate").hidden=true;
+    document.getElementById("lib").hidden=false;
+    render(state);
+  }catch(e){ err.textContent = lang==="ko"?"코드가 맞지 않습니다. 액세스 카드의 코드를 다시 확인해 주세요.":lang==="ja"?"コードが違います。アクセスカードのコードをご確認ください。":lang==="zh"?"代码不正确,请核对通行卡上的代码。":"That code did not work. Please check the code on your Access Card."; }
+}
+document.getElementById("open").addEventListener("click",open);
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")open()});
+function mb(b){return (b/1048576).toFixed(0)+" MB"}
+function render(d){
+  const wrap=document.getElementById("files"); wrap.innerHTML="";
+  const byGroup={};
+  d.files.forEach(f=>{(byGroup[f.group]=byGroup[f.group]||[]).push(f)});
+  Object.keys(byGroup).forEach(g=>{
+    const sec=document.createElement("div"); sec.className="group";
+    sec.innerHTML=`<h2>${GROUPS[g][lang]}</h2><p>${byGroup[g].map(f=>f.titles).reduce((a,b)=>Math.max(a,b),0)} titles · ZIP</p><div class="files"></div>`;
+    const box=sec.querySelector(".files");
+    byGroup[g].forEach(f=>{
+      const a=document.createElement("a"); a.className="dl"; a.href=f.url; a.target="_blank"; a.rel="noopener";
+      a.innerHTML=`<b>${lang==="ko"?"내려받기":lang==="ja"?"ダウンロード":lang==="zh"?"下载":"Download"} · ${f.lang}</b><span>${f.titles} ${lang==="ko"?"종":"titles"} · ${mb(f.bytes)}</span>`;
+      box.appendChild(a);
+    });
+    wrap.appendChild(sec);
+  });
+  const tl=document.getElementById("titles"); tl.innerHTML="";
+  d.titles.forEach(t=>{const div=document.createElement("div");div.innerHTML=`${t.title}<em>${t.langs.join(" · ")}</em>`;tl.appendChild(div)});
+  const f=document.createElement("div"); f.className="group";
+  f.innerHTML=`<p class="hint">${lang==="ko"?"전체 폴더로 보기":lang==="ja"?"フォルダで見る":lang==="zh"?"打开文件夹":"Open the folder"} — <a href="${d.folder}" target="_blank" rel="noopener">Google Drive</a></p>`;
+  wrap.appendChild(f);
+}
+paint();
+</script>
+</body>
+</html>

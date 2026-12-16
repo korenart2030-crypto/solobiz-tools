@@ -406,3 +406,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:linear-gradient(160deg,#FFF3E2,#FDEBDA);color:#8A4A12;
   font-size:13px;font-weight:700;letter-spacing:-.01em;
 }
+
+/* subscription passes */
+.subnote{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+.save--soft{background:#F4EFE2;color:var(--ink-2)}
+@media (max-width:640px){.subs .bundlegrid{grid-template-columns:1fr}}
