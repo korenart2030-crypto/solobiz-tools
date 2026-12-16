@@ -146,14 +146,15 @@ async function open(){
 }
 document.getElementById("open").addEventListener("click",open);
 document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")open()});
-function mb(b){return (b/1048576).toFixed(0)+" MB"}
+function mb(b){return b<1048576 ? Math.max(1,Math.round(b/1024))+" KB" : (b/1048576).toFixed(0)+" MB"}
 function render(d){
   const wrap=document.getElementById("files"); wrap.innerHTML="";
   const byGroup={};
   d.files.forEach(f=>{(byGroup[f.group]=byGroup[f.group]||[]).push(f)});
   Object.keys(byGroup).forEach(g=>{
     const sec=document.createElement("div"); sec.className="group";
-    sec.innerHTML=`<h2>${GROUPS[g][lang]}</h2><p>${byGroup[g].map(f=>f.titles).reduce((a,b)=>Math.max(a,b),0)} titles · ZIP</p><div class="files"></div>`;
+    const head = d.tier==="monthly" ? `${byGroup[g].length} files · ZIP` : `${byGroup[g].map(f=>f.titles).reduce((a,b)=>Math.max(a,b),0)} titles · ZIP`;
+    sec.innerHTML=`<h2>${GROUPS[g][lang]}</h2><p>${head}</p><div class="files"></div>`;
     const box=sec.querySelector(".files");
     byGroup[g].forEach(f=>{
       const a=document.createElement("a"); a.className="dl"; a.href=f.url; a.target="_blank"; a.rel="noopener";
@@ -165,6 +166,10 @@ function render(d){
     wrap.appendChild(sec);
   });
   const tl=document.getElementById("titles"); tl.innerHTML="";
+  const tlHead=tl.parentElement.querySelector("h2"), tlP=tl.parentElement.querySelector("p");
+  const showTitles = !!(d.titles&&d.titles.length);
+  if(tlHead) tlHead.hidden=!showTitles;
+  if(tlP) tlP.hidden=!showTitles;
   if(d.tier==="monthly"){
     const note=document.createElement("p"); note.className="hint";
     note.textContent = lang==="ko"?"지금은 1개월 차 10종입니다. 매달 새 10종이 이 페이지에 추가되고, 추가되면 같은 코드로 바로 받을 수 있습니다."
