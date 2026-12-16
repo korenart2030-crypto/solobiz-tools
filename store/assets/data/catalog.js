@@ -11879,21 +11879,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404664"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/WIZebkV"
     },
     "en": {
      "store": "booth",
@@ -11913,7 +11913,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -12100,21 +12100,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404718"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/A6qsGy3"
     },
     "en": {
      "store": "booth",
@@ -12134,7 +12134,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -12323,21 +12323,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404748"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/wfdmbUd"
     },
     "en": {
      "store": "booth",
@@ -12357,7 +12357,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -12546,21 +12546,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404902"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/HdQYzPr"
     },
     "en": {
      "store": "booth",
@@ -12580,7 +12580,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -12768,21 +12768,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404917"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/Cu4it1e"
     },
     "en": {
      "store": "booth",
@@ -12802,7 +12802,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -12990,21 +12990,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩9,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404995"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/F335Q8W"
     },
     "en": {
      "store": "booth",
@@ -13024,7 +13024,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"
@@ -13214,21 +13214,21 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "¥1,000",
+    "kr": "₩7,900",
     "en": "¥1,000",
     "jp": "¥1,000",
     "cn": "¥1,000"
    },
    "price_note": {
-    "kr": "BOOTH 결제 (JPY) · 4개국어 통합팩",
+    "kr": "4개국어 세트 (KR·EN·JP·CN) · 리틀리 결제 (KRW)",
     "en": "Paid on BOOTH (JPY) · four-language pack",
     "jp": "BOOTH決済（JPY）・4か国語パック",
     "cn": "BOOTH 结算（JPY）· 四语合集"
    },
    "buy": {
     "kr": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9405010"
+     "store": "littly",
+     "url": "https://litt.ly/solobiztools/sale/olrpAHd"
     },
     "en": {
      "store": "booth",
@@ -13248,7 +13248,7 @@ window.STORE = {
     "chapters": 12
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB · ¥1,000",
+    "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 页 ＋ EPUB"

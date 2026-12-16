@@ -243,7 +243,8 @@
         esc(storeNote(r.store)) + "</small></span>" +
         '<span class="buylink__price">' + esc(r.price) + "</span></a>";
     }).join("");
-    if (currentStore === "littly") {
+    if (currentStore === "littly" && p.buy[lang] &&
+        String(p.buy[lang].url).replace(/\/$/, "") === String(STORE.stores.littly).replace(/\/$/, "")) {
       buyHtml += '<p class="pd__sub" style="font-size:12.5px;color:var(--muted)">' + esc(t("littly_caveat")) + "</p>";
     }
 
