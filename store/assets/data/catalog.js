@@ -5749,9 +5749,9 @@ window.STORE = {
      "People, contracts, and the monthly look — When to make the first hire, the habit of starting without terms, what a bad customer really costs, the limit of doing everything yourself, and the routine of looking at the same five numbers on the same day."
     ],
     "jp": [
-     "開業前90日で決まる数字 — 一年目の半分は扉を開く前に決まる。損益分岐点、固定費、もつ期間、業種コード、そして最初の客五人目の言葉。この部は開業前に必ず紙に書くべき五つの数字を扱う。",
+     "開業前90日で決まる数字 — 一年目の半分は扉を開く前に決まる。損益分岐点、固定費、もつ期間、業種区分、そして最初の客五人目の言葉。この部は開業前に必ず紙に書くべき五つの数字を扱う。",
      "値をつける最初の一年 — 価格は勘ではなく構造だ。原価に自分の時間を入れる方法から、競合価格を追わない方法、値引きを条件に変える方法、値上げを通告する文まで — 一年目に最も多く漏れる地点を扱う。",
-     "現金が涸れる順番 — 潰れる会社は利益がないからではなく、口座が空になるから死ぬ。口座分離、付加価値税、在庫、売掛金、手数料 — 現金が漏れる五つの穴を扱う。",
+     "現金が涸れる順番 — 潰れる会社は利益がないからではなく、口座が空になるから死ぬ。口座分離、消費税、在庫、売掛金、手数料 — 現金が漏れる五つの穴を扱う。",
      "人と契約、そして毎月の点検 — 最初の従業員を採るタイミング、契約書なしで始める習慣、悪い客の原価、一人で全部やることの限界、そして毎月同じ日に数字を見るルーティンを扱う。"
     ],
     "cn": [
@@ -6010,7 +6010,7 @@ window.STORE = {
    "spec": {
     "kr": "PDF 57쪽 + EPUB",
     "en": "PDF 58 pages + EPUB",
-    "jp": "PDF 60ページ ＋ EPUB",
+    "jp": "PDF 61ページ ＋ EPUB",
     "cn": "PDF 56 页 ＋ EPUB"
    },
    "rawKw": {
