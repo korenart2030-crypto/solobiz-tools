@@ -552,7 +552,7 @@ window.STORE = {
    "save": {
     "kr": "권당 2,050원 꼴",
     "en": "about $2.05 a book",
-    "jp": "1冊あたり約2,000ウォン",
+    "jp": "1冊あたり約300円",
     "cn": "每本约 2 美元"
    }
   },
@@ -575,7 +575,7 @@ window.STORE = {
    "save": {
     "kr": "키트당 1,857원 꼴",
     "en": "about $1.86 a kit",
-    "jp": "1キットあたり約1,850ウォン",
+    "jp": "1キットあたり約290円",
     "cn": "每套约 1.9 美元"
    }
   }
@@ -5288,7 +5288,7 @@ window.STORE = {
    "title": {
     "kr": "매달 100만 원 더 버는 1인 디지털 상품·자동 수익 파이프라인 설계도",
     "en": "The Micro-Product Engine: Building and Selling Low-Maintenance Digital Assets That Compound",
-    "jp": "毎月100万ウォン多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図",
+    "jp": "毎月10万円多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図",
     "cn": "每月多赚100万韩元的个人数字产品与自动收入管道设计图"
    },
    "sub": {
@@ -5446,7 +5446,7 @@ window.STORE = {
    "seoTitle": {
     "kr": "매달 100만 원 더 버는 1인 디지털 상품·자동 수익 파이프라인 설계도 | 디지털 상품 판매 · 부업 아이디어",
     "en": "The Micro-Product Engine: Building and Selling Low-Maintenance Digital Assets That Compound | digital product…",
-    "jp": "毎月100万ウォン多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図 | ビジネス書 · 交渉術",
+    "jp": "毎月10万円多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図 | ビジネス書 · 交渉術",
     "cn": "每月多赚100万韩元的个人数字产品与自动收入管道设计图 | 商业书 · 谈判技巧"
    },
    "seoDesc": {
@@ -5509,7 +5509,7 @@ window.STORE = {
    "sub": {
     "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
     "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
-    "jp": "一言で数百万ウォンが変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
+    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
     "cn": "一句话决定几百万韩元的瞬间 — 要核对的文件、该问的问题、可以直接照读的句子60"
    },
    "hook": {
@@ -5669,7 +5669,7 @@ window.STORE = {
    "seoDesc": {
     "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60 — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. SoloBiz Tools.",
     "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances — avoid overpaying · negotiate price · consumer protection. SoloBiz Tools.",
-    "jp": "一言で数百万ウォンが変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
     "cn": "一句话决定几百万韩元的瞬间 — 要核对的文件、该问的问题、可以直接照读的句子60 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
    },
    "cover": {
