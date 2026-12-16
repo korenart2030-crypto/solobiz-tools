@@ -18977,7 +18977,20 @@ window.STORE = {
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
     "cn": "免费发布（$0）· 无需注册，直接下载"
    },
-   "buy": {},
+   "buy": {
+    "en": {
+     "store": "payhip",
+     "url": "https://payhip.com/b/Qkc49"
+    },
+    "cn": {
+     "store": "pocketsflow",
+     "url": "https://solobiztools.pocketsflow.com/6b229b912d5be85a0cd6aba4"
+    },
+    "jp": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9413540"
+    }
+   },
    "free": {
     "kr": "https://korenart.kr/store/free/Free-Money-Leak-Kit-KR-v1.0.zip",
     "en": "https://korenart.kr/store/free/Free-Money-Leak-Kit-EN-v1.0.zip",
@@ -19204,7 +19217,20 @@ window.STORE = {
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
     "cn": "免费发布（$0）· 无需注册，直接下载"
    },
-   "buy": {},
+   "buy": {
+    "en": {
+     "store": "payhip",
+     "url": "https://payhip.com/b/fYUAy"
+    },
+    "cn": {
+     "store": "pocketsflow",
+     "url": "https://solobiztools.pocketsflow.com/6b229c1b2d5be85a0cd6c457"
+    },
+    "jp": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9413554"
+    }
+   },
    "free": {
     "kr": "https://korenart.kr/store/free/Free-AI-Prompts-15-KR-v1.0.zip",
     "en": "https://korenart.kr/store/free/Free-AI-Prompts-15-EN-v1.0.zip",
@@ -19431,7 +19457,20 @@ window.STORE = {
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
     "cn": "免费发布（$0）· 无需注册，直接下载"
    },
-   "buy": {},
+   "buy": {
+    "en": {
+     "store": "payhip",
+     "url": "https://payhip.com/b/Rn9w3"
+    },
+    "cn": {
+     "store": "pocketsflow",
+     "url": "https://solobiztools.pocketsflow.com/6b229c9c2d5be85a0cd6dba4"
+    },
+    "jp": {
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9413569"
+    }
+   },
    "free": {
     "kr": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-KR-v1.0.zip",
     "en": "https://korenart.kr/store/free/Free-Blood-Sugar-Sleep-Reset-EN-v1.0.zip",
