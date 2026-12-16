@@ -12712,9 +12712,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩3,900",
-    "en": "¥500",
+    "en": "US$3.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$3.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -12728,16 +12728,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/WIZebkV"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404664"
+     "store": "payhip",
+     "url": "https://payhip.com/b/esGnb"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404664"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404664"
+     "store": "payhip",
+     "url": "https://payhip.com/b/esGnb"
     }
    },
    "facts": {
@@ -12942,9 +12942,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩4,900",
-    "en": "¥500",
+    "en": "US$4.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$4.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -12958,16 +12958,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/A6qsGy3"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404718"
+     "store": "payhip",
+     "url": "https://payhip.com/b/K8QpN"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404718"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404718"
+     "store": "payhip",
+     "url": "https://payhip.com/b/K8QpN"
     }
    },
    "facts": {
@@ -13172,9 +13172,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩4,900",
-    "en": "¥500",
+    "en": "US$4.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$4.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -13188,16 +13188,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/wfdmbUd"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404748"
+     "store": "payhip",
+     "url": "https://payhip.com/b/fdmDH"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404748"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404748"
+     "store": "payhip",
+     "url": "https://payhip.com/b/fdmDH"
     }
    },
    "facts": {
@@ -13402,9 +13402,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩4,900",
-    "en": "¥500",
+    "en": "US$4.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$4.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -13418,16 +13418,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/HdQYzPr"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404902"
+     "store": "payhip",
+     "url": "https://payhip.com/b/jLVQ7"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404902"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404902"
+     "store": "payhip",
+     "url": "https://payhip.com/b/jLVQ7"
     }
    },
    "facts": {
@@ -13631,9 +13631,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩4,900",
-    "en": "¥500",
+    "en": "US$4.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$4.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -13647,16 +13647,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/Cu4it1e"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404917"
+     "store": "payhip",
+     "url": "https://payhip.com/b/abzW3"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404917"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404917"
+     "store": "payhip",
+     "url": "https://payhip.com/b/abzW3"
     }
    },
    "facts": {
@@ -13860,9 +13860,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩4,900",
-    "en": "¥500",
+    "en": "US$4.99",
     "jp": "¥500",
-    "cn": "¥500"
+    "cn": "US$4.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -13876,16 +13876,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/F335Q8W"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404995"
+     "store": "payhip",
+     "url": "https://payhip.com/b/YTDPU"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9404995"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9404995"
+     "store": "payhip",
+     "url": "https://payhip.com/b/YTDPU"
     }
    },
    "facts": {
@@ -14091,9 +14091,9 @@ window.STORE = {
    },
    "price": {
     "kr": "₩3,900",
-    "en": "¥400",
+    "en": "US$3.99",
     "jp": "¥400",
-    "cn": "¥400"
+    "cn": "US$3.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -14107,16 +14107,16 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools/sale/olrpAHd"
     },
     "en": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9405010"
+     "store": "payhip",
+     "url": "https://payhip.com/b/4B1xT"
     },
     "jp": {
      "store": "booth",
      "url": "https://solobiztools.booth.pm/items/9405010"
     },
     "cn": {
-     "store": "booth",
-     "url": "https://solobiztools.booth.pm/items/9405010"
+     "store": "payhip",
+     "url": "https://payhip.com/b/4B1xT"
     }
    },
    "facts": {
