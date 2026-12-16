@@ -11630,10 +11630,16 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩12,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥1,200"
+    "kr": "₩5,500~",
+    "en": "$7.99",
+    "jp": "¥990",
+    "cn": "$7.99"
+   },
+   "price_note": {
+    "kr": "언어 단품 ₩5,500 · 4개국어 통합 ₩9,900",
+    "en": "single language $4.99 · all four $7.99",
+    "jp": "4か国語パック ¥990",
+    "cn": "单语 $4.99 · 四语 $7.99"
    },
    "buy": {
     "kr": {
@@ -11641,12 +11647,12 @@ window.STORE = {
      "url": "https://litt.ly/solobiztools"
     },
     "en": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/nuw3s"
+     "store": "pocketsflow",
+     "url": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/nuw3s"
+     "store": "pocketsflow",
+     "url": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb"
     },
     "jp": {
      "store": "booth",
