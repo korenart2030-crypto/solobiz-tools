@@ -6829,7 +6829,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥1,000",
     "jp": "¥1,000"
    },
    "buy": {
@@ -6842,8 +6842,8 @@ window.STORE = {
      "url": "https://payhip.com/b/7qTpK"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/7qTpK"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403222"
     },
     "jp": {
      "store": "booth",
@@ -7050,7 +7050,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -7063,8 +7063,8 @@ window.STORE = {
      "url": "https://payhip.com/b/wdOSv"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/wdOSv"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403029"
     },
     "jp": {
      "store": "booth",
@@ -7278,7 +7278,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -7291,8 +7291,8 @@ window.STORE = {
      "url": "https://payhip.com/b/d81Zx"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/d81Zx"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403046"
     },
     "jp": {
      "store": "booth",
@@ -7506,7 +7506,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -7519,8 +7519,8 @@ window.STORE = {
      "url": "https://payhip.com/b/kD6Yd"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/kD6Yd"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403066"
     },
     "jp": {
      "store": "booth",
@@ -7733,7 +7733,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -7746,8 +7746,8 @@ window.STORE = {
      "url": "https://payhip.com/b/Mwy92"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/Mwy92"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403090"
     },
     "jp": {
      "store": "booth",
@@ -7957,7 +7957,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -7970,8 +7970,8 @@ window.STORE = {
      "url": "https://payhip.com/b/VZXeB"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/VZXeB"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403131"
     },
     "jp": {
      "store": "booth",
@@ -8181,7 +8181,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -8194,8 +8194,8 @@ window.STORE = {
      "url": "https://payhip.com/b/lkhd2"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/lkhd2"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403167"
     },
     "jp": {
      "store": "booth",
@@ -8401,7 +8401,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -8414,8 +8414,8 @@ window.STORE = {
      "url": "https://payhip.com/b/TNCSz"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/TNCSz"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403190"
     },
     "jp": {
      "store": "booth",
@@ -8628,7 +8628,7 @@ window.STORE = {
    "price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99",
+    "cn": "¥900",
     "jp": "¥900"
    },
    "buy": {
@@ -8641,8 +8641,8 @@ window.STORE = {
      "url": "https://payhip.com/b/cFsdT"
     },
     "cn": {
-     "store": "payhip",
-     "url": "https://payhip.com/b/cFsdT"
+     "store": "booth",
+     "url": "https://solobiztools.booth.pm/items/9403206"
     },
     "jp": {
      "store": "booth",
