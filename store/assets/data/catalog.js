@@ -615,7 +615,7 @@ window.STORE = {
  "bundles": [
   {
    "id": "kit5",
-   "url": "https://payhip.com/b/sMR5E",
+   "url": "https://payhip.com/order?link=sMR5E",
    "usd": "11.99",
    "krw": "14,900원",
    "title": {
@@ -639,7 +639,7 @@ window.STORE = {
   },
   {
    "id": "health4",
-   "url": "https://payhip.com/b/a50J2",
+   "url": "https://payhip.com/order?link=a50J2",
    "usd": "7.99",
    "krw": "9,900원",
    "title": {
@@ -663,7 +663,7 @@ window.STORE = {
   },
   {
    "id": "fairy12",
-   "url": "https://payhip.com/b/RbSUa",
+   "url": "https://payhip.com/order?link=RbSUa",
    "usd": "9.99",
    "krw": "12,900원",
    "title": {
