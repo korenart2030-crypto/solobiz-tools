@@ -27,7 +27,7 @@ window.MONETIZE = {
     /* 쿠팡파트너스 ID (예: AF1234567) — partners.coupang.com 우측 상단에서 확인.
        넣으면 아래 도구 링크가 전부 내 제휴 링크(&lptag=)로 바뀝니다.
        비어 있으면 쿠팡 공식 검색 링크로만 연결됩니다(수수료 없음). */
-    afId: ""
+    afId: "AF2713959"
   },
   amazon: {
     /* Amazon Associates 태그. 예: korenart-20 (US) / korenart-22 (JP) */
@@ -134,7 +134,7 @@ window.MONETIZE = {
     { topic: "health",   re: "^(health-|blood-test-decoder$|gut-health-reset$|neck-back-reset$|diet-fasting-kit$|fitness-kit$|burnout-reset-21$|eldercare-guide$|medical-claim-kit$|free-blood-sugar)" },
     { topic: "game",     re: "^(go-(baduk|en|igo|zh)|poker-holdem)" },
     { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$)" },
-    { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-kit$|jeonse-shield-kit$)" },
+    { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$)" },
     { topic: "travel",   re: "^(travel-kit$|travel-japan-cheat$)" },
     { topic: "focus",    re: "^(focus-pomodoro-kit$|two-hour-focus$|goal-sprint-kit$)" },
     { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$)" },
