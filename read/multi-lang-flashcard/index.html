@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어·일본어·중국어 매일 10단어 플래시카드</title>
+<meta name="description" content="하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f5f6f8;--panel:#fff;--text:#141820;--muted:#5f6875;--line:#e2e6ec;
+ --accent:#7A3E9D;--accent2:#1E6E8A;--soft:#F1E8F8;--good:#0b7a53;--warn:#a2590b;--bad:#b3261e;
+ --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -18px rgba(16,24,40,.28)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Noto Sans SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+header.hero{padding:26px 0 14px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(23px,5.6vw,30px);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lede{margin:0;color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:18px;margin:16px 0}
+.card>h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+.card>h3{font-size:17px;margin:18px 0 8px;font-weight:750}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:650;font-size:16px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:15.5px;margin:2px 0 8px}
+.inp{display:flex;align-items:center;gap:8px}
+input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.unit{color:var(--muted);font-size:15.5px;white-space:nowrap;min-width:44px}
+.kpis{display:grid;grid-template-columns:1fr;gap:10px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .k{font-size:15.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;overflow-wrap:anywhere}
+.kpi .s{font-size:15.5px;color:var(--muted);margin-top:4px}
+.kpi.good .v{color:var(--good)}.kpi.warn .v{color:var(--warn)}.kpi.bad .v{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button,.btn{min-height:44px;font-size:16px;font-weight:700;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:active{transform:translateY(1px)}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line);padding:0}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin:0;font-weight:500;font-size:16px}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tscroll{max-width:100%;overflow-x:auto}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+footer{margin-top:26px;color:var(--muted);font-size:15.5px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;color:#26303f;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}.card{box-shadow:none;border-color:#ccc;break-inside:avoid}.btns,footer .noprint{display:none}
+ .wrap{max-width:none;padding:0}input,select{border:0;border-bottom:1px solid #999;border-radius:0}
+}
+</style><style>
+/*!──────────────────────────────────────────────────────────────────────────
+  MOBILE READABILITY LAYER v1.1 · added 2026-12-16
+  Phone-first reading rules only: everything below the neutral helpers lives
+  inside @media (max-width:720px), so the desktop layout is untouched.
+    · reading copy 16px, headlines scaled up, secondary labels 15.5px
+    · every control (button, input, select, chip, check row) at least 44px tall
+    · wide tables, print sheets and document previews scroll sideways
+      instead of being squeezed or silently cut off
+  ──────────────────────────────────────────────────────────────────────────*/
+img,video,canvas{max-width:100%;height:auto}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media print{.tscroll{overflow:visible!important}}
+@media screen and (max-width:720px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:16px!important;line-height:1.62!important}
+
+  /* 1 ─ type scale: reading text never drops below 16px on a phone */
+  h1{font-size:clamp(25px,7vw,31px)!important;line-height:1.22!important;letter-spacing:-.02em!important}
+  h2{font-size:17px!important;line-height:1.3!important}
+  h3{font-size:16.5px!important;line-height:1.34!important}
+  p,li,dt,dd,blockquote,figcaption,td,.lede,.note,.step,.result,.help,.tt,
+  .mini p,.chk .tt,.check .tt,.empty{font-size:16px!important;line-height:1.62!important}
+  label,.lbl,.switch,.check,.chk{font-size:16px!important}
+  .t,.lrow .t,.r .t{font-size:16px!important;line-height:1.45!important}
+  .hint,.sub,.tp,.calnote,.step small{font-size:16px!important;line-height:1.6!important}
+  .foot,.s,.meta,.toast{font-size:15.5px!important;line-height:1.55!important}
+  .card h2{font-size:14.5px!important}
+  .badge,.eyebrow,.k,.legend,.chk .tag,.chk .state{font-size:13.5px!important}
+  h2 .t,h3 .t{font-size:16px!important}
+  th,.tbl th{font-size:13.5px!important}
+  .v{font-size:17px!important;overflow-wrap:anywhere}
+  .kpi .v{font-size:19px!important;overflow-wrap:anywhere}
+
+  /* 2 ─ touch targets: nothing tappable smaller than 44px */
+  .btn,button,[role="button"]{min-height:44px!important;font-size:16px!important;padding:11px 16px!important;white-space:normal!important}
+  .btn-sm{min-height:44px!important;font-size:15.5px!important;padding:10px 13px!important}
+  .inp,input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea{min-height:44px!important;font-size:16px!important}
+  .inp,select.inp,input.inp{padding:11px 13px!important;min-width:0!important}
+  textarea,textarea.inp{min-height:120px!important;line-height:1.6!important}
+  .money .inp{padding-left:32px!important}
+  .chip,.tab{min-height:44px!important;font-size:14.5px!important;padding:10px 15px!important}
+  .seg{padding:4px!important;gap:6px!important}
+  .seg .btn,.seg button{min-height:42px!important}
+  input.cell,select.cell,.tbl input.cell,.tbl select.cell{min-height:44px!important;font-size:16px!important;padding:9px 8px!important}
+  .chk,.check,.switch,label.check,label.chk{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
+  label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){min-height:44px;display:flex;align-items:center;gap:9px;padding-top:8px;padding-bottom:8px}
+  .chk input,.check input,.switch input,label>input[type="checkbox"],label>input[type="radio"]{width:20px!important;height:20px!important;margin:0!important;flex:0 0 auto}
+  button.mini,.btn.mini{min-height:44px!important;font-size:15px!important;padding:8px 13px!important;flex:0 0 auto;white-space:normal!important}
+  span.mini,a.mini{font-size:15.5px!important;line-height:1.55!important}
+  .colordots{flex-wrap:wrap!important;gap:7px!important;flex:0 0 auto}
+  .colordots button,.dots button,.swatch button{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important}
+  .del{min-width:44px!important;min-height:44px!important;font-size:17px!important}
+  .tbl td.act{width:auto!important;min-width:50px!important}
+  input.cell,select.cell{min-width:64px!important;padding-left:6px!important;padding-right:6px!important}
+  .tbl .inp,.tbl input.inp,.tbl select.inp{min-width:58px!important;padding-left:8px!important;padding-right:8px!important}
+  a.toolcard{min-height:44px;padding:16px!important}
+  .btn-group{gap:10px!important;flex-wrap:wrap!important}
+  .nav-right{gap:10px!important}
+
+  /* 3 ─ layout: one column on a phone, and no grid column pinned to its
+        content width (that is what used to push cards past the screen) */
+  .wrap{max-width:100%;min-width:0}
+  .grid,.grid.wide,.two-col,.cols,.split,.board,.cards{grid-template-columns:minmax(0,1fr)!important}
+  .row,.row2,.row3,.row4,.kpis,.kpis.three,.tlrow{grid-template-columns:minmax(0,1fr)!important}
+  .tlrow{grid-template-columns:minmax(0,86px) minmax(0,1fr)!important}
+  .kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .item,.costrow,.item-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:8px!important;column-gap:8px!important}
+  .item>.del,.costrow>.del,.item-row>.del{justify-self:end}
+  .habitrow{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important}
+  .habitrow .msdel{justify-self:end}
+  .grid>*,.row>*,.row3>*,.row4>*,.kpis>*,.board>*,.cards>*,.stack>*,.field,.card{min-width:0}
+
+  /* 4 ─ scrolling instead of clipping */
+  .tw{overflow-x:auto!important;max-width:100%;-webkit-overflow-scrolling:touch}
+  .preview,.sheetwrap{overflow-x:auto!important;max-width:100%}
+  .preview{position:static!important}
+  .card:has(>table),.card:has(>.tbl),.card:has(>div>table){overflow-x:auto!important}
+}
+</style>
+<link rel="canonical" href="https://korenart.kr/read/multi-lang-flashcard/">
+<style id="krbar-css">
+.krbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:7px max(10px,calc((100% - 1140px)/2));font-size:12px!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ line-height:1.45!important;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.10)}
+.krbar a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2 !important;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 10px;order:1;font-size:12px!important}
+.krbar a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.krbar a.krbar__hub{background:#1D4E89;order:2}
+.krbar p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2 !important;font-weight:600;font-size:11.5px !important;line-height:1.5 !important;
+ word-break:keep-all;overflow-wrap:break-word}
+@media(min-width:760px){
+ .krbar{padding-top:8px;padding-bottom:8px;font-size:12.5px!important}
+ .krbar p{flex:1 1 auto;order:2;font-size:12.5px!important}
+ .krbar a{font-size:12.5px!important}
+ .krbar a.krbar__hub{order:3;margin-left:auto}
+}
+/* --- 폰(375px) 안전장치: 1fr 그리드·고정폭 표가 가로를 넘기지 않게 --- */
+@media(max-width:900px){
+ .kpis,.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+.tw-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw-wrap table{max-width:none}
+@media(max-width:560px){
+ .tbl th,.tbl td{padding:8px 7px}
+ .tbl .r,.tbl .c{white-space:nowrap}
+ .card,.kpi,header.hero,.wrap{max-width:100%}
+ input,select,textarea{max-width:100%}
+}
+.tblhint{font-size:11.5px;font-weight:700;color:#6B7280;margin:0 0 6px;letter-spacing:-.01em}
+</style>
+</head><body>
+<div class="krbar" role="navigation" aria-label="웹툴 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/multi-lang-flashcard.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../#new-kits">🛠 신작 웹툴 12종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 바로 열기 · 💻 PC는 ZIP</p></div>
+<script id="krbar-script">(function(){try{function wrap(){var ts=document.querySelectorAll("table");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.closest(".krbar"))continue;if(t.parentNode&&t.parentNode.className==="tw-wrap")continue;var d=document.createElement("div");d.className="tw-wrap";t.parentNode.insertBefore(d,t);d.appendChild(t);}}function run(){wrap();var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="\u2192 \ud45c\ub294 \uc606\uc73c\ub85c \ubc00\uc5b4 \uc11c \uc804\uccb4 \ubcf4\uae30";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
+<div class="wrap">
+<header class="hero"><span class="eyebrow">오프라인 · 설치 없음 · 모바일/PC 공용</span><h1>영어·일본어·중국어 매일 10단어 플래시카드</h1><p class="lede">하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.</p></header>
+<div class="card"><h2>사용법</h2><p>① 학습 일차(1~30)를 고르면 오늘의 10단어 카드가 나옵니다. ② 카드를 보고 뜻을 떠올린 뒤 ‘뒤집어 보기’, ‘알았어/몰랐어’로 표시합니다. ③ 아래 계산기로 하루 학습량을 설계하고, 시험지는 인쇄 버튼으로 A4에 뽑습니다.</p>
+<div class="tip">이 파일을 휴대폰 홈 화면에 저장하거나 즐겨찾기에 두면 인터넷 없이 씁니다.</div></div>
+<div class="card" id="deckWrap">
+<h2>오늘의 10단어 플래시카드</h2>
+<div class="field"><label for="deckDay">학습 일차 (1~30)</label><div class="inp"><input type="number" inputmode="numeric" id="deckDay" min="1" max="30" step="1" value="1"><span class="unit">30</span></div></div>
+<div class="kpis"><div class="kpi"><div class="k">오늘 학습한 단어</div><div class="v" id="deckDone">0</div></div><div class="kpi good"><div class="k">외운 단어</div><div class="v" id="deckKnown">0</div></div></div>
+<h3 id="deckPos" style="font-size:16px;color:#5f6875;margin:16px 0 4px">1 / 10</h3>
+<div class="kpi" style="text-align:center;padding:22px 12px"><div class="v" id="deckWord" style="font-size:30px;line-height:1.3">—</div><div id="deckBack" style="display:none;margin-top:14px"></div></div>
+<div class="btns"><button class="primary" id="deckFlip" type="button">뒤집어 보기</button><button id="deckKnow" type="button">알았어</button><button id="deckMiss" type="button">몰랐어</button></div>
+<p class="hint" id="deckHint">카드를 보고 뜻을 떠올린 뒤 ‘뒤집어 보기’를 누르세요. ‘알았어/몰랐어’는 이 기기에만 저장됩니다.</p>
+<h3 style="font-size:17px;margin:18px 0 8px">오늘의 10단어 목록 (인쇄용)</h3><div id="deckList"></div>
+</div>
+<div class="card">
+<h2>① 하루 학습량 설계</h2>
+<p class="hint">새 단어 수와 복습 단계 수를 넣으면 하루에 봐야 할 단어 수와 걸리는 시간이 나옵니다.</p>
+<div class="field"><label for="f_newpd">하루 새 단어</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_newpd" value="10" step="1" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_total">목표 단어 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_total" value="300" step="10" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_steps">복습 단계 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_steps" value="5" step="1" min="0"><span class="unit">단계</span></div></div>
+<div class="field"><label for="f_sec">단어당 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_sec" value="5" step="1" min="0"><span class="unit">초</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_days"><div class="k">완주까지 필요한 날</div><div class="v" id="o_days">—</div><div class="s" id="s_days"></div></div>
+<div class="kpi" id="k_review"><div class="k">하루 복습 단어</div><div class="v" id="o_review">—</div><div class="s" id="s_review"></div></div>
+<div class="kpi" id="k_daily"><div class="k">하루 총 단어</div><div class="v" id="o_daily">—</div><div class="s" id="s_daily"></div></div>
+<div class="kpi" id="k_minutes"><div class="k">하루 걸리는 시간</div><div class="v" id="o_minutes">—</div><div class="s" id="s_minutes"></div></div>
+</div></div>
+<div class="card">
+<h2>② 오늘 정답률·다음 복습</h2>
+<p class="hint">오늘 시도한 단어와 맞힌 단어를 넣으면 다음 복습 간격(1·3·7·14·30일)을 알려 줍니다.</p>
+<div class="field"><label for="f_tried">시도한 단어</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_tried" value="20" step="1" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_ok">맞힌 단어</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_ok" value="15" step="1" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_streak">연속 학습일</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_streak" value="7" step="1" min="0"><span class="unit">일</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_acc"><div class="k">정답률</div><div class="v" id="o_acc">—</div><div class="s" id="s_acc"></div></div>
+<div class="kpi" id="k_nextint"><div class="k">다음 복습 간격</div><div class="v" id="o_nextint">—</div><div class="s" id="s_nextint"></div></div>
+<div class="kpi" id="k_streak2"><div class="k">연속 학습일</div><div class="v" id="o_streak2">—</div><div class="s" id="s_streak2"></div></div>
+</div></div>
+<div class="card">
+<h2>③ 30일 완주 예상</h2>
+<p class="hint">지금까지 외운 단어 수와 학습한 날 수를 넣으면 완주 예상일이 나옵니다.</p>
+<div class="field"><label for="f_learned">학습한 단어</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_learned" value="120" step="10" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_used">학습한 날 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_used" value="12" step="1" min="0"><span class="unit">일</span></div></div>
+<div class="field"><label for="f_goal">목표 일수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_goal" value="30" step="1" min="0"><span class="unit">일</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_pace"><div class="k">하루 학습 속도</div><div class="v" id="o_pace">—</div><div class="s" id="s_pace"></div></div>
+<div class="kpi" id="k_remain"><div class="k">남은 단어 (300 기준)</div><div class="v" id="o_remain">—</div><div class="s" id="s_remain"></div></div>
+<div class="kpi" id="k_finish"><div class="k">완주 예상일</div><div class="v" id="o_finish">—</div><div class="s" id="s_finish"></div></div>
+</div></div>
+<div class="card"><h2>계산 예시</h2><p>예) 새 단어 10개/일·간격 5단계 → 하루 새 단어 10 + 복습 50 = 60단어, 단어당 5초면 하루 5분. 오늘 20단어 시도·15개 정답 → 정답률 75%, 다음 복습 7일 뒤. 12일 동안 120단어 → 하루 10단어, 목표 30일 완주.</p></div>
+<div class="card"><h2>간격 반복 복습 간격 (라이트너 상자)</h2><div class="tscroll"><table><tbody><tr><td>1단계</td><td>1일 뒤 복습 — 새 단어는 모두 여기서 시작</td></tr><tr><td>2단계</td><td>3일 뒤</td></tr><tr><td>3단계</td><td>7일 뒤</td></tr><tr><td>4단계</td><td>14일 뒤</td></tr><tr><td>5단계</td><td>30일 뒤 — 이 단계를 맞히면 장기 기억</td></tr><tr><td>틀린 단어</td><td>1단계로 되돌림 — 벌이 아니라 빠른 복습</td></tr></tbody></table></div></div>
+<div class="card"><h2>체크리스트</h2><ul class="chk"><li><label><input type="checkbox" data-k="0"><span>오늘의 10단어를 모두 뒤집어 보았다.</span></label></li><li><label><input type="checkbox" data-k="1"><span>모르는 단어에는 ‘몰랐어’를 눌러 1단계로 되돌렸다.</span></label></li><li><label><input type="checkbox" data-k="2"><span>뜻을 먼저 떠올린 뒤에 카드를 뒤집었다.</span></label></li><li><label><input type="checkbox" data-k="3"><span>3개 언어를 소리 내어 한 번씩 읽었다.</span></label></li><li><label><input type="checkbox" data-k="4"><span>어제 틀린 단어를 먼저 복습했다.</span></label></li><li><label><input type="checkbox" data-k="5"><span>오늘 정답률을 계산기에 넣어 다음 복습 간격을 확인했다.</span></label></li><li><label><input type="checkbox" data-k="6"><span>오늘의 10단어 시험지를 인쇄해 손으로 써 보았다.</span></label></li><li><label><input type="checkbox" data-k="7"><span>새 단어는 하루 10개를 넘기지 않았다.</span></label></li><li><label><input type="checkbox" data-k="8"><span>학습한 날 수와 단어 수를 적어 진도를 확인했다.</span></label></li><li><label><input type="checkbox" data-k="9"><span>내일 같은 시간에 앉을 자리를 정해 두었다.</span></label></li></ul></div>
+<div class="card"><div class="btns"><button class="primary" id="printBtn" type="button">인쇄 · PDF 저장</button><button id="copyBtn" type="button">결과 복사</button><button id="resetBtn" type="button">초기화</button><span class="hint" id="saved"></span></div><div class="hint">저장은 이 기기에만 됩니다. 인쇄로 보관하세요.</div></div>
+<footer>영어·일본어·중국어 매일 10단어 플래시카드 · © 2026 송중화 / Song Junghwa</footer></div>
+<script>window.KIT={"slug": "multi-lang-flashcard", "panels": [{"fields": [{"id": "newpd", "default": 10}, {"id": "total", "default": 300}, {"id": "steps", "default": 5}, {"id": "sec", "default": 5}], "outs": [{"id": "days", "label": "완주까지 필요한 날", "expr": "Math.ceil(v.total/Math.max(v.newpd,1))", "fmt": "int", "suffix": "", "bands": []}, {"id": "review", "label": "하루 복습 단어", "expr": "v.newpd*v.steps", "fmt": "int", "suffix": "", "bands": []}, {"id": "daily", "label": "하루 총 단어", "expr": "v.newpd + v.newpd*v.steps", "fmt": "int", "suffix": "", "bands": []}, {"id": "minutes", "label": "하루 걸리는 시간", "expr": "(v.newpd + v.newpd*v.steps)*v.sec/60", "fmt": "dec1", "suffix": "", "bands": [{"op": "<=", "v": 10, "tone": "good", "text": "5~10분이면 충분합니다. 매일 같은 시간에 하세요."}, {"op": "<", "v": 20, "tone": "warn", "text": "조금 빡빡합니다. 새 단어를 5개로 줄여 보세요."}, {"op": ">=", "v": 20, "tone": "bad", "text": "하루 20분을 넘습니다 — 새 단어를 절반으로 줄이세요."}]}]}, {"fields": [{"id": "tried", "default": 20}, {"id": "ok", "default": 15}, {"id": "streak", "default": 7}], "outs": [{"id": "acc", "label": "정답률", "expr": "Math.min(100, v.ok/Math.max(v.tried,1)*100)", "fmt": "pct", "suffix": "", "bands": []}, {"id": "nextint", "label": "다음 복습 간격", "expr": "v.ok/Math.max(v.tried,1)*100 >= 90 ? 30 : (v.ok/Math.max(v.tried,1)*100 >= 75 ? 7 : (v.ok/Math.max(v.tried,1)*100 >= 50 ? 3 : 1))", "fmt": "int", "suffix": " days", "bands": [{"op": ">=", "v": 14, "tone": "good", "text": "90% 이상 — 30일 뒤에 다시 보세요."}, {"op": ">=", "v": 7, "tone": "good", "text": "75% 이상 — 7일 뒤에 다시 보세요."}, {"op": ">=", "v": 3, "tone": "warn", "text": "50% 이상 — 3일 뒤에 다시 보고, 틀린 단어는 1단계로."}, {"op": "<", "v": 3, "tone": "bad", "text": "50% 미만 — 내일 다시. 새 단어는 잠시 멈추세요."}]}, {"id": "streak2", "label": "연속 학습일", "expr": "v.streak", "fmt": "int", "suffix": " days", "bands": []}]}, {"fields": [{"id": "learned", "default": 120}, {"id": "used", "default": 12}, {"id": "goal", "default": 30}], "outs": [{"id": "pace", "label": "하루 학습 속도", "expr": "v.learned/Math.max(v.used,1)", "fmt": "dec1", "suffix": " words", "bands": []}, {"id": "remain", "label": "남은 단어 (300 기준)", "expr": "Math.max(300 - v.learned, 0)", "fmt": "int", "suffix": "", "bands": []}, {"id": "finish", "label": "완주 예상일", "expr": "v.used + Math.max(300 - v.learned, 0)/Math.max(v.learned/Math.max(v.used,1), 0.1)", "fmt": "int", "suffix": " days", "bands": [{"op": "<=", "v": 30, "tone": "good", "text": "목표 30일 안에 완주합니다. 지금 속도를 유지하세요."}, {"op": "<=", "v": 45, "tone": "warn", "text": "조금 느립니다 — 하루 10단어를 꼭 채워 보세요."}, {"op": ">", "v": 45, "tone": "bad", "text": "하루 5단어로 줄이고, 끊기지 않게 먼저 만드세요."}]}]}]};window.STR={"reset": "초기화", "print": "인쇄 · PDF 저장", "copy": "결과 복사", "copied": "복사되었습니다", "saved": "저장됨"};
+
+(function(){
+  var K=window.KIT, S=window.STR, root=document;
+  function num(v){v=parseFloat(String(v).replace(/,/g,''));return isFinite(v)?v:0;}
+  function fmt(v,f){
+    if(!isFinite(v))v=0;
+    if(f==='pct')return (Math.round(v*10)/10)+'%';
+    if(f==='dec1')return (Math.round(v*10)/10).toFixed(1);
+    if(f==='dec2')return (Math.round(v*100)/100).toFixed(2);
+    if(f==='money')return Math.round(v).toLocaleString();
+    if(f==='int')return String(Math.round(v));
+    return String(v);
+  }
+  function vals(){
+    var o={};
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); o[f.id]= el?num(el.value):0;
+    });});
+    return o;
+  }
+  function paint(){
+    var v=vals();
+    K.panels.forEach(function(p){
+      p.outs.forEach(function(o){
+        var el=root.getElementById('o_'+o.id); if(!el)return;
+        var val; try{ val=new Function('v','with(Math){return ('+o.expr+')}')(v); }catch(e){ val=NaN; }
+        el.textContent=fmt(val,o.fmt||'int')+(o.suffix||'');
+        var box=root.getElementById('k_'+o.id);
+        if(box && o.bands){
+          box.className='kpi';
+          var chosen=null;
+          o.bands.forEach(function(b){
+            if(chosen)return;
+            var hit=false;
+            if(b.op==='<')hit=val<b.v; else if(b.op==='<=')hit=val<=b.v;
+            else if(b.op==='>')hit=val>b.v; else if(b.op==='>=')hit=val>=b.v;
+            else if(b.op==='==')hit=Math.abs(val-b.v)<1e-9;
+            if(hit)chosen=b;
+          });
+          if(chosen){ box.className='kpi '+(chosen.tone||'good');
+            var s=root.getElementById('s_'+o.id); if(s)s.textContent=chosen.text;
+          }
+        }
+      });
+    });
+    try{localStorage.setItem('kit24:'+K.slug,JSON.stringify(v));}catch(e){}
+    var st=root.getElementById('saved'); if(st){st.textContent=S.saved; setTimeout(function(){st.textContent='';},1200);}
+  }
+  K.panels.forEach(function(p){p.fields.forEach(function(f){
+    var el=root.getElementById('f_'+f.id); if(!el)return;
+    el.addEventListener('input',paint); el.addEventListener('change',paint);
+  });});
+  try{
+    var saved=localStorage.getItem('kit24:'+K.slug);
+    if(saved){var sv=JSON.parse(saved); for(var k in sv){var el=root.getElementById('f_'+k); if(el)el.value=sv[k];}}
+  }catch(e){}
+  var rb=root.getElementById('resetBtn');
+  if(rb)rb.addEventListener('click',function(){
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); if(el)el.value=f.default;
+    });});
+    root.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;});
+    try{localStorage.removeItem('kit24:'+K.slug);}catch(e){}
+    paint();
+  });
+  var pb=root.getElementById('printBtn');
+  if(pb)pb.addEventListener('click',function(){window.print();});
+  var cb=root.getElementById('copyBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var lines=[];
+    K.panels.forEach(function(p){p.outs.forEach(function(o){
+      var el=root.getElementById('o_'+o.id); if(el)lines.push(o.label+': '+el.textContent);
+    });});
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    cb.textContent=S.copied; setTimeout(function(){cb.textContent=S.copy;},1400);
+  });
+  root.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    var key='kit24:chk:'+K.slug+':'+c.getAttribute('data-k');
+    try{ if(localStorage.getItem(key)==='1')c.checked=true; }catch(e){}
+    c.addEventListener('change',function(){ try{localStorage.setItem(key,c.checked?'1':'0');}catch(e){} });
+  });
+  paint();
+})();
+</script><script>window.DECK={"slug": "multi-lang-flashcard", "words": [{"en": "hello", "ja": "こんにちは", "zh": "你好", "ko": "안녕하세요"}, {"en": "thank you", "ja": "ありがとう", "zh": "谢谢", "ko": "감사합니다"}, {"en": "sorry", "ja": "ごめんなさい", "zh": "对不起", "ko": "죄송합니다"}, {"en": "yes", "ja": "はい", "zh": "是", "ko": "네"}, {"en": "no", "ja": "いいえ", "zh": "不", "ko": "아니요"}, {"en": "please", "ja": "お願いします", "zh": "请", "ko": "부탁합니다"}, {"en": "excuse me", "ja": "すみません", "zh": "不好意思", "ko": "실례합니다"}, {"en": "good morning", "ja": "おはようございます", "zh": "早上好", "ko": "좋은 아침입니다"}, {"en": "good night", "ja": "おやすみなさい", "zh": "晚安", "ko": "안녕히 주무세요"}, {"en": "goodbye", "ja": "さようなら", "zh": "再见", "ko": "안녕히 가세요"}, {"en": "family", "ja": "家族", "zh": "家庭", "ko": "가족"}, {"en": "mother", "ja": "母", "zh": "母亲", "ko": "어머니"}, {"en": "father", "ja": "父", "zh": "父亲", "ko": "아버지"}, {"en": "brother", "ja": "兄", "zh": "哥哥", "ko": "형, 오빠"}, {"en": "sister", "ja": "姉", "zh": "姐姐", "ko": "누나, 언니"}, {"en": "friend", "ja": "友達", "zh": "朋友", "ko": "친구"}, {"en": "child", "ja": "子ども", "zh": "孩子", "ko": "아이"}, {"en": "husband", "ja": "夫", "zh": "丈夫", "ko": "남편"}, {"en": "wife", "ja": "妻", "zh": "妻子", "ko": "아내"}, {"en": "teacher", "ja": "先生", "zh": "老师", "ko": "선생님"}, {"en": "one", "ja": "一つ", "zh": "一", "ko": "하나"}, {"en": "two", "ja": "二つ", "zh": "二", "ko": "둘"}, {"en": "three", "ja": "三つ", "zh": "三", "ko": "셋"}, {"en": "four", "ja": "四つ", "zh": "四", "ko": "넷"}, {"en": "five", "ja": "五つ", "zh": "五", "ko": "다섯"}, {"en": "ten", "ja": "十", "zh": "十", "ko": "열"}, {"en": "hundred", "ja": "百", "zh": "百", "ko": "백"}, {"en": "thousand", "ja": "千", "zh": "千", "ko": "천"}, {"en": "first", "ja": "最初", "zh": "第一", "ko": "첫째"}, {"en": "half", "ja": "半分", "zh": "一半", "ko": "반"}, {"en": "now", "ja": "今", "zh": "现在", "ko": "지금"}, {"en": "today", "ja": "今日", "zh": "今天", "ko": "오늘"}, {"en": "tomorrow", "ja": "明日", "zh": "明天", "ko": "내일"}, {"en": "yesterday", "ja": "昨日", "zh": "昨天", "ko": "어제"}, {"en": "morning", "ja": "朝", "zh": "早上", "ko": "아침"}, {"en": "evening", "ja": "夜", "zh": "晚上", "ko": "저녁"}, {"en": "week", "ja": "週", "zh": "周", "ko": "주"}, {"en": "month", "ja": "月", "zh": "月", "ko": "달"}, {"en": "year", "ja": "年", "zh": "年", "ko": "해"}, {"en": "minute", "ja": "分", "zh": "分钟", "ko": "분"}, {"en": "water", "ja": "水", "zh": "水", "ko": "물"}, {"en": "coffee", "ja": "コーヒー", "zh": "咖啡", "ko": "커피"}, {"en": "tea", "ja": "お茶", "zh": "茶", "ko": "차"}, {"en": "rice", "ja": "ご飯", "zh": "米饭", "ko": "밥"}, {"en": "bread", "ja": "パン", "zh": "面包", "ko": "빵"}, {"en": "egg", "ja": "卵", "zh": "鸡蛋", "ko": "달걀"}, {"en": "meat", "ja": "肉", "zh": "肉", "ko": "고기"}, {"en": "fish", "ja": "魚", "zh": "鱼", "ko": "생선"}, {"en": "fruit", "ja": "果物", "zh": "水果", "ko": "과일"}, {"en": "vegetable", "ja": "野菜", "zh": "蔬菜", "ko": "채소"}, {"en": "menu", "ja": "メニュー", "zh": "菜单", "ko": "메뉴"}, {"en": "order", "ja": "注文", "zh": "点餐", "ko": "주문"}, {"en": "delicious", "ja": "おいしい", "zh": "好吃", "ko": "맛있다"}, {"en": "spicy", "ja": "辛い", "zh": "辣", "ko": "맵다"}, {"en": "sweet", "ja": "甘い", "zh": "甜", "ko": "달다"}, {"en": "bill", "ja": "お会計", "zh": "账单", "ko": "계산서"}, {"en": "table", "ja": "テーブル", "zh": "桌子", "ko": "테이블"}, {"en": "waiter", "ja": "店員", "zh": "服务员", "ko": "점원"}, {"en": "breakfast", "ja": "朝ごはん", "zh": "早餐", "ko": "아침밥"}, {"en": "lunch", "ja": "昼ごはん", "zh": "午餐", "ko": "점심"}, {"en": "station", "ja": "駅", "zh": "车站", "ko": "역"}, {"en": "airport", "ja": "空港", "zh": "机场", "ko": "공항"}, {"en": "ticket", "ja": "切符", "zh": "票", "ko": "표"}, {"en": "train", "ja": "電車", "zh": "火车", "ko": "기차"}, {"en": "bus", "ja": "バス", "zh": "公交车", "ko": "버스"}, {"en": "taxi", "ja": "タクシー", "zh": "出租车", "ko": "택시"}, {"en": "hotel", "ja": "ホテル", "zh": "酒店", "ko": "호텔"}, {"en": "passport", "ja": "パスポート", "zh": "护照", "ko": "여권"}, {"en": "map", "ja": "地図", "zh": "地图", "ko": "지도"}, {"en": "reservation", "ja": "予約", "zh": "预约", "ko": "예약"}, {"en": "left", "ja": "左", "zh": "左", "ko": "왼쪽"}, {"en": "right", "ja": "右", "zh": "右", "ko": "오른쪽"}, {"en": "straight", "ja": "まっすぐ", "zh": "直走", "ko": "직진"}, {"en": "near", "ja": "近い", "zh": "近", "ko": "가깝다"}, {"en": "far", "ja": "遠い", "zh": "远", "ko": "멀다"}, {"en": "entrance", "ja": "入口", "zh": "入口", "ko": "입구"}, {"en": "exit", "ja": "出口", "zh": "出口", "ko": "출구"}, {"en": "street", "ja": "通り", "zh": "街道", "ko": "거리"}, {"en": "corner", "ja": "角", "zh": "拐角", "ko": "모퉁이"}, {"en": "inside", "ja": "中", "zh": "里面", "ko": "안"}, {"en": "price", "ja": "値段", "zh": "价格", "ko": "가격"}, {"en": "cheap", "ja": "安い", "zh": "便宜", "ko": "싸다"}, {"en": "expensive", "ja": "高い", "zh": "贵", "ko": "비싸다"}, {"en": "money", "ja": "お金", "zh": "钱", "ko": "돈"}, {"en": "card", "ja": "カード", "zh": "卡", "ko": "카드"}, {"en": "receipt", "ja": "レシート", "zh": "小票", "ko": "영수증"}, {"en": "discount", "ja": "割引", "zh": "折扣", "ko": "할인"}, {"en": "size", "ja": "サイズ", "zh": "尺寸", "ko": "사이즈"}, {"en": "color", "ja": "色", "zh": "颜色", "ko": "색"}, {"en": "bag", "ja": "袋", "zh": "袋子", "ko": "가방"}, {"en": "house", "ja": "家", "zh": "房子", "ko": "집"}, {"en": "room", "ja": "部屋", "zh": "房间", "ko": "방"}, {"en": "kitchen", "ja": "キッチン", "zh": "厨房", "ko": "부엌"}, {"en": "door", "ja": "ドア", "zh": "门", "ko": "문"}, {"en": "window", "ja": "窓", "zh": "窗户", "ko": "창문"}, {"en": "bed", "ja": "ベッド", "zh": "床", "ko": "침대"}, {"en": "chair", "ja": "椅子", "zh": "椅子", "ko": "의자"}, {"en": "desk", "ja": "机", "zh": "书桌", "ko": "책상"}, {"en": "key", "ja": "鍵", "zh": "钥匙", "ko": "열쇠"}, {"en": "light", "ja": "電気", "zh": "灯", "ko": "불"}, {"en": "head", "ja": "頭", "zh": "头", "ko": "머리"}, {"en": "hand", "ja": "手", "zh": "手", "ko": "손"}, {"en": "eye", "ja": "目", "zh": "眼睛", "ko": "눈"}, {"en": "heart", "ja": "心臓", "zh": "心脏", "ko": "심장"}, {"en": "tired", "ja": "疲れた", "zh": "累", "ko": "피곤하다"}, {"en": "sick", "ja": "病気", "zh": "生病", "ko": "아프다"}, {"en": "medicine", "ja": "薬", "zh": "药", "ko": "약"}, {"en": "hospital", "ja": "病院", "zh": "医院", "ko": "병원"}, {"en": "sleep", "ja": "睡眠", "zh": "睡眠", "ko": "수면"}, {"en": "pain", "ja": "痛み", "zh": "疼", "ko": "통증"}, {"en": "weather", "ja": "天気", "zh": "天气", "ko": "날씨"}, {"en": "rain", "ja": "雨", "zh": "雨", "ko": "비"}, {"en": "snow", "ja": "雪", "zh": "雪", "ko": "눈"}, {"en": "wind", "ja": "風", "zh": "风", "ko": "바람"}, {"en": "hot", "ja": "暑い", "zh": "热", "ko": "덥다"}, {"en": "cold", "ja": "寒い", "zh": "冷", "ko": "춥다"}, {"en": "cloudy", "ja": "曇り", "zh": "阴天", "ko": "흐리다"}, {"en": "sunny", "ja": "晴れ", "zh": "晴", "ko": "맑다"}, {"en": "spring", "ja": "春", "zh": "春天", "ko": "봄"}, {"en": "winter", "ja": "冬", "zh": "冬天", "ko": "겨울"}, {"en": "work", "ja": "仕事", "zh": "工作", "ko": "일"}, {"en": "office", "ja": "会社", "zh": "办公室", "ko": "사무실"}, {"en": "meeting", "ja": "会議", "zh": "会议", "ko": "회의"}, {"en": "schedule", "ja": "予定", "zh": "日程", "ko": "일정"}, {"en": "email", "ja": "メール", "zh": "邮件", "ko": "이메일"}, {"en": "report", "ja": "報告", "zh": "报告", "ko": "보고"}, {"en": "deadline", "ja": "締め切り", "zh": "截止日期", "ko": "마감"}, {"en": "salary", "ja": "給料", "zh": "工资", "ko": "월급"}, {"en": "colleague", "ja": "同僚", "zh": "同事", "ko": "동료"}, {"en": "boss", "ja": "上司", "zh": "上司", "ko": "상사"}, {"en": "study", "ja": "勉強", "zh": "学习", "ko": "공부"}, {"en": "book", "ja": "本", "zh": "书", "ko": "책"}, {"en": "notebook", "ja": "ノート", "zh": "笔记本", "ko": "공책"}, {"en": "question", "ja": "質問", "zh": "问题", "ko": "질문"}, {"en": "answer", "ja": "答え", "zh": "答案", "ko": "대답"}, {"en": "test", "ja": "試験", "zh": "考试", "ko": "시험"}, {"en": "word", "ja": "単語", "zh": "单词", "ko": "단어"}, {"en": "practice", "ja": "練習", "zh": "练习", "ko": "연습"}, {"en": "mistake", "ja": "間違い", "zh": "错误", "ko": "실수"}, {"en": "easy", "ja": "簡単", "zh": "容易", "ko": "쉽다"}, {"en": "happy", "ja": "嬉しい", "zh": "高兴", "ko": "기쁘다"}, {"en": "sad", "ja": "悲しい", "zh": "难过", "ko": "슬프다"}, {"en": "angry", "ja": "怒る", "zh": "生气", "ko": "화나다"}, {"en": "afraid", "ja": "怖い", "zh": "害怕", "ko": "무섭다"}, {"en": "surprised", "ja": "驚く", "zh": "惊讶", "ko": "놀라다"}, {"en": "lonely", "ja": "寂しい", "zh": "孤单", "ko": "외롭다"}, {"en": "excited", "ja": "わくわく", "zh": "兴奋", "ko": "설레다"}, {"en": "calm", "ja": "落ち着く", "zh": "平静", "ko": "차분하다"}, {"en": "worried", "ja": "心配", "zh": "担心", "ko": "걱정"}, {"en": "grateful", "ja": "感謝", "zh": "感谢", "ko": "감사"}, {"en": "go", "ja": "行く", "zh": "去", "ko": "가다"}, {"en": "come", "ja": "来る", "zh": "来", "ko": "오다"}, {"en": "eat", "ja": "食べる", "zh": "吃", "ko": "먹다"}, {"en": "drink", "ja": "飲む", "zh": "喝", "ko": "마시다"}, {"en": "see", "ja": "見る", "zh": "看", "ko": "보다"}, {"en": "hear", "ja": "聞く", "zh": "听", "ko": "듣다"}, {"en": "speak", "ja": "話す", "zh": "说", "ko": "말하다"}, {"en": "read", "ja": "読む", "zh": "读", "ko": "읽다"}, {"en": "write", "ja": "書く", "zh": "写", "ko": "쓰다"}, {"en": "walk", "ja": "歩く", "zh": "走", "ko": "걷다"}, {"en": "buy", "ja": "買う", "zh": "买", "ko": "사다"}, {"en": "sell", "ja": "売る", "zh": "卖", "ko": "팔다"}, {"en": "wait", "ja": "待つ", "zh": "等", "ko": "기다리다"}, {"en": "help", "ja": "手伝う", "zh": "帮忙", "ko": "돕다"}, {"en": "open", "ja": "開ける", "zh": "开", "ko": "열다"}, {"en": "close", "ja": "閉める", "zh": "关", "ko": "닫다"}, {"en": "start", "ja": "始める", "zh": "开始", "ko": "시작하다"}, {"en": "finish", "ja": "終わる", "zh": "结束", "ko": "끝내다"}, {"en": "remember", "ja": "覚える", "zh": "记住", "ko": "기억하다"}, {"en": "forget", "ja": "忘れる", "zh": "忘记", "ko": "잊다"}, {"en": "big", "ja": "大きい", "zh": "大", "ko": "크다"}, {"en": "small", "ja": "小さい", "zh": "小", "ko": "작다"}, {"en": "fast", "ja": "速い", "zh": "快", "ko": "빠르다"}, {"en": "slow", "ja": "遅い", "zh": "慢", "ko": "느리다"}, {"en": "new", "ja": "新しい", "zh": "新", "ko": "새롭다"}, {"en": "old", "ja": "古い", "zh": "旧", "ko": "오래되다"}, {"en": "many", "ja": "多い", "zh": "多", "ko": "많다"}, {"en": "few", "ja": "少ない", "zh": "少", "ko": "적다"}, {"en": "beautiful", "ja": "きれい", "zh": "漂亮", "ko": "아름답다"}, {"en": "busy", "ja": "忙しい", "zh": "忙", "ko": "바쁘다"}, {"en": "phone", "ja": "電話", "zh": "电话", "ko": "전화"}, {"en": "message", "ja": "メッセージ", "zh": "消息", "ko": "메시지"}, {"en": "ask", "ja": "尋ねる", "zh": "问", "ko": "묻다"}, {"en": "invite", "ja": "誘う", "zh": "邀请", "ko": "초대하다"}, {"en": "promise", "ja": "約束", "zh": "约定", "ko": "약속"}, {"en": "secret", "ja": "秘密", "zh": "秘密", "ko": "비밀"}, {"en": "story", "ja": "話", "zh": "故事", "ko": "이야기"}, {"en": "news", "ja": "ニュース", "zh": "新闻", "ko": "뉴스"}, {"en": "photo", "ja": "写真", "zh": "照片", "ko": "사진"}, {"en": "voice", "ja": "声", "zh": "声音", "ko": "목소리"}, {"en": "school", "ja": "学校", "zh": "学校", "ko": "학교"}, {"en": "park", "ja": "公園", "zh": "公园", "ko": "공원"}, {"en": "bookstore", "ja": "本屋", "zh": "书店", "ko": "서점"}, {"en": "cafe", "ja": "カフェ", "zh": "咖啡馆", "ko": "카페"}, {"en": "market", "ja": "市場", "zh": "市场", "ko": "시장"}, {"en": "bank", "ja": "銀行", "zh": "银行", "ko": "은행"}, {"en": "post office", "ja": "郵便局", "zh": "邮局", "ko": "우체국"}, {"en": "library", "ja": "図書館", "zh": "图书馆", "ko": "도서관"}, {"en": "museum", "ja": "博物館", "zh": "博物馆", "ko": "박물관"}, {"en": "beach", "ja": "海", "zh": "海滩", "ko": "바다"}, {"en": "sky", "ja": "空", "zh": "天空", "ko": "하늘"}, {"en": "sea", "ja": "海", "zh": "海", "ko": "바다"}, {"en": "mountain", "ja": "山", "zh": "山", "ko": "산"}, {"en": "river", "ja": "川", "zh": "河", "ko": "강"}, {"en": "tree", "ja": "木", "zh": "树", "ko": "나무"}, {"en": "flower", "ja": "花", "zh": "花", "ko": "꽃"}, {"en": "grass", "ja": "草", "zh": "草", "ko": "풀"}, {"en": "moon", "ja": "月", "zh": "月亮", "ko": "달"}, {"en": "star", "ja": "星", "zh": "星星", "ko": "별"}, {"en": "sun", "ja": "太陽", "zh": "太阳", "ko": "해"}, {"en": "trip", "ja": "旅行", "zh": "旅行", "ko": "여행"}, {"en": "guide", "ja": "ガイド", "zh": "导游", "ko": "가이드"}, {"en": "luggage", "ja": "荷物", "zh": "行李", "ko": "짐"}, {"en": "gate", "ja": "ゲート", "zh": "登机口", "ko": "게이트"}, {"en": "seat", "ja": "席", "zh": "座位", "ko": "자리"}, {"en": "arrive", "ja": "着く", "zh": "到达", "ko": "도착하다"}, {"en": "leave", "ja": "出発する", "zh": "出发", "ko": "출발하다"}, {"en": "delay", "ja": "遅れ", "zh": "延误", "ko": "지연"}, {"en": "souvenir", "ja": "お土産", "zh": "纪念品", "ko": "기념품"}, {"en": "abroad", "ja": "海外", "zh": "国外", "ko": "해외"}, {"en": "account", "ja": "口座", "zh": "账户", "ko": "계좌"}, {"en": "cash", "ja": "現金", "zh": "现金", "ko": "현금"}, {"en": "change", "ja": "おつり", "zh": "零钱", "ko": "거스름돈"}, {"en": "tax", "ja": "税金", "zh": "税", "ko": "세금"}, {"en": "interest", "ja": "利息", "zh": "利息", "ko": "이자"}, {"en": "loan", "ja": "ローン", "zh": "贷款", "ko": "대출"}, {"en": "save", "ja": "貯金する", "zh": "存钱", "ko": "저축하다"}, {"en": "pay", "ja": "払う", "zh": "支付", "ko": "지불하다"}, {"en": "wallet", "ja": "財布", "zh": "钱包", "ko": "지갑"}, {"en": "coin", "ja": "硬貨", "zh": "硬币", "ko": "동전"}, {"en": "clean", "ja": "掃除", "zh": "打扫", "ko": "청소"}, {"en": "wash", "ja": "洗う", "zh": "洗", "ko": "씻다"}, {"en": "cook", "ja": "料理する", "zh": "做饭", "ko": "요리하다"}, {"en": "laundry", "ja": "洗濯", "zh": "洗衣", "ko": "빨래"}, {"en": "trash", "ja": "ゴミ", "zh": "垃圾", "ko": "쓰레기"}, {"en": "dish", "ja": "皿", "zh": "盘子", "ko": "접시"}, {"en": "towel", "ja": "タオル", "zh": "毛巾", "ko": "수건"}, {"en": "soap", "ja": "石けん", "zh": "肥皂", "ko": "비누"}, {"en": "floor", "ja": "床", "zh": "地板", "ko": "바닥"}, {"en": "wall", "ja": "壁", "zh": "墙", "ko": "벽"}, {"en": "clothes", "ja": "服", "zh": "衣服", "ko": "옷"}, {"en": "shirt", "ja": "シャツ", "zh": "衬衫", "ko": "셔츠"}, {"en": "pants", "ja": "ズボン", "zh": "裤子", "ko": "바지"}, {"en": "shoes", "ja": "靴", "zh": "鞋", "ko": "신발"}, {"en": "hat", "ja": "帽子", "zh": "帽子", "ko": "모자"}, {"en": "coat", "ja": "コート", "zh": "外套", "ko": "코트"}, {"en": "socks", "ja": "靴下", "zh": "袜子", "ko": "양말"}, {"en": "glasses", "ja": "眼鏡", "zh": "眼镜", "ko": "안경"}, {"en": "wear", "ja": "着る", "zh": "穿", "ko": "입다"}, {"en": "pocket", "ja": "ポケット", "zh": "口袋", "ko": "주머니"}, {"en": "music", "ja": "音楽", "zh": "音乐", "ko": "음악"}, {"en": "movie", "ja": "映画", "zh": "电影", "ko": "영화"}, {"en": "game", "ja": "ゲーム", "zh": "游戏", "ko": "게임"}, {"en": "sport", "ja": "スポーツ", "zh": "运动", "ko": "운동"}, {"en": "dance", "ja": "ダンス", "zh": "跳舞", "ko": "춤"}, {"en": "sing", "ja": "歌う", "zh": "唱歌", "ko": "노래하다"}, {"en": "draw", "ja": "描く", "zh": "画", "ko": "그리다"}, {"en": "camera", "ja": "カメラ", "zh": "相机", "ko": "카메라"}, {"en": "guitar", "ja": "ギター", "zh": "吉他", "ko": "기타"}, {"en": "hobby", "ja": "趣味", "zh": "爱好", "ko": "취미"}, {"en": "dog", "ja": "犬", "zh": "狗", "ko": "개"}, {"en": "cat", "ja": "猫", "zh": "猫", "ko": "고양이"}, {"en": "bird", "ja": "鳥", "zh": "鸟", "ko": "새"}, {"en": "horse", "ja": "馬", "zh": "马", "ko": "말"}, {"en": "cow", "ja": "牛", "zh": "牛", "ko": "소"}, {"en": "pig", "ja": "豚", "zh": "猪", "ko": "돼지"}, {"en": "rabbit", "ja": "うさぎ", "zh": "兔子", "ko": "토끼"}, {"en": "bear", "ja": "熊", "zh": "熊", "ko": "곰"}, {"en": "tiger", "ja": "虎", "zh": "老虎", "ko": "호랑이"}, {"en": "insect", "ja": "虫", "zh": "虫", "ko": "벌레"}, {"en": "always", "ja": "いつも", "zh": "总是", "ko": "항상"}, {"en": "often", "ja": "よく", "zh": "经常", "ko": "자주"}, {"en": "sometimes", "ja": "ときどき", "zh": "有时", "ko": "가끔"}, {"en": "never", "ja": "決して", "zh": "从不", "ko": "전혀"}, {"en": "before", "ja": "前に", "zh": "以前", "ko": "전에"}, {"en": "after", "ja": "後で", "zh": "以后", "ko": "후에"}, {"en": "early", "ja": "早く", "zh": "早", "ko": "일찍"}, {"en": "late", "ja": "遅く", "zh": "晚", "ko": "늦게"}, {"en": "soon", "ja": "まもなく", "zh": "马上", "ko": "곧"}, {"en": "already", "ja": "もう", "zh": "已经", "ko": "이미"}, {"en": "where", "ja": "どこ", "zh": "哪里", "ko": "어디"}, {"en": "when", "ja": "いつ", "zh": "什么时候", "ko": "언제"}, {"en": "who", "ja": "だれ", "zh": "谁", "ko": "누구"}, {"en": "what", "ja": "何", "zh": "什么", "ko": "무엇"}, {"en": "why", "ja": "なぜ", "zh": "为什么", "ko": "왜"}, {"en": "how", "ja": "どう", "zh": "怎么", "ko": "어떻게"}, {"en": "because", "ja": "なぜなら", "zh": "因为", "ko": "왜냐하면"}, {"en": "but", "ja": "しかし", "zh": "但是", "ko": "그러나"}, {"en": "so", "ja": "だから", "zh": "所以", "ko": "그래서"}, {"en": "also", "ja": "また", "zh": "也", "ko": "또한"}, {"en": "no problem", "ja": "大丈夫です", "zh": "没问题", "ko": "괜찮아요"}, {"en": "how much", "ja": "いくらですか", "zh": "多少钱", "ko": "얼마예요"}, {"en": "where is it", "ja": "どこですか", "zh": "在哪里", "ko": "어디예요"}, {"en": "I don't know", "ja": "分かりません", "zh": "我不知道", "ko": "모르겠어요"}, {"en": "one moment", "ja": "ちょっと待って", "zh": "等一下", "ko": "잠깐만요"}, {"en": "nice to meet you", "ja": "はじめまして", "zh": "很高兴认识你", "ko": "처음 뵙겠습니다"}, {"en": "see you later", "ja": "またね", "zh": "回头见", "ko": "또 만나요"}, {"en": "take care", "ja": "お大事に", "zh": "保重", "ko": "몸조심하세요"}, {"en": "congratulations", "ja": "おめでとう", "zh": "恭喜", "ko": "축하합니다"}, {"en": "good luck", "ja": "がんばって", "zh": "加油", "ko": "힘내세요"}], "per": 10, "head": "en", "show": ["ja", "zh", "ko"], "labels": {"en": "EN", "ja": "日本語", "zh": "中文", "ko": "한국어"}, "headLabel": "Word (EN)", "otherLabel": "Meaning", "finish": "오늘의 10단어를 모두 봤습니다."};
+
+(function(){
+  var D=window.DECK; if(!D||!D.words) return;
+  var W=D.words, PER=D.per||10, N=W.length;
+  var KEY='kit24:deck:'+D.slug;
+  var st={day:1, marks:{}};
+  try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.day)st=o;}}catch(e){}
+  if(!st.marks)st.marks={};
+  var dayEl=document.getElementById('deckDay');
+  var wordEl=document.getElementById('deckWord');
+  var backEl=document.getElementById('deckBack');
+  var posEl=document.getElementById('deckPos');
+  var flipEl=document.getElementById('deckFlip');
+  var knowEl=document.getElementById('deckKnow');
+  var missEl=document.getElementById('deckMiss');
+  var doneEl=document.getElementById('deckDone');
+  var knownEl=document.getElementById('deckKnown');
+  var listEl=document.getElementById('deckList');
+  var hintEl=document.getElementById('deckHint');
+  if(!dayEl||!wordEl) return;
+  var idx=0, order=[], day=1;
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} }
+  function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function startDay(){
+    day=Math.max(1, Math.min(Math.ceil(N/PER), parseInt(dayEl.value,10)||1));
+    dayEl.value=day; st.day=day;
+    order=[]; for(var i=(day-1)*PER;i<Math.min(day*PER,N);i++) order.push(i);
+    idx=0; renderList(); paint();
+  }
+  function marksOfDay(){ var k=0; for(var j=0;j<order.length;j++){ if(st.marks[order[j]]) k++; } return k; }
+  function knownOfDay(){ var k=0; for(var j=0;j<order.length;j++){ if(st.marks[order[j]]===2) k++; } return k; }
+  function renderList(){
+    if(!listEl) return;
+    var h='<div class="tscroll"><table><thead><tr><th>'+esc2(D.headLabel)+'</th><th>'+esc2(D.otherLabel)+'</th></tr></thead><tbody>';
+    for(var j=0;j<order.length;j++){ var w=W[order[j]];
+      h+='<tr><td><b>'+esc2(w[D.head])+'</b></td><td>'+esc2(D.show.map(function(f){return w[f];}).join(' · '))+'</td></tr>';
+    }
+    h+='</tbody></table></div>';
+    listEl.innerHTML=h;
+  }
+  function paint(){
+    doneEl.textContent=marksOfDay(); knownEl.textContent=knownOfDay();
+    backEl.style.display='none';
+    if(flipEl) flipEl.style.display='';
+    if(idx>=order.length){ wordEl.textContent=D.finish; posEl.textContent=order.length+' / '+order.length; return; }
+    var w=W[order[idx]];
+    posEl.textContent=(idx+1)+' / '+order.length;
+    wordEl.textContent=w[D.head];
+    var b=''; D.show.forEach(function(f){ b+='<tr><th style="width:26%">'+esc2(D.labels[f])+'</th><td>'+esc2(w[f])+'</td></tr>'; });
+    backEl.innerHTML='<table><tbody>'+b+'</tbody></table>';
+  }
+  function next(){ idx++; paint(); }
+  flipEl&&flipEl.addEventListener('click',function(){ backEl.style.display='block'; flipEl.style.display='none'; });
+  knowEl&&knowEl.addEventListener('click',function(){ if(idx<order.length){st.marks[order[idx]]=2; save(); next();} });
+  missEl&&missEl.addEventListener('click',function(){ if(idx<order.length){st.marks[order[idx]]=1; save(); next();} });
+  dayEl.addEventListener('change',startDay);
+  dayEl.addEventListener('input',function(){ var v=parseInt(dayEl.value,10); if(v>=1&&v<=Math.ceil(N/PER)){ startDay(); } });
+  startDay();
+})();
+</script><script>/*! table scroll helper v1.1 - wide tables scroll sideways on a phone */
+(function(){
+  function fix(t){
+    var p=t.parentNode; if(!p) return;
+    var tag=p.tagName?p.tagName.toLowerCase():'';
+    if(tag==='td'||tag==='th'||tag==='tr'||tag==='tbody'||tag==='thead') return;
+    var cl=p.classList;
+    if(!(cl&&(cl.contains('tw')||cl.contains('tscroll')||cl.contains('sheetwrap')))){
+      var d=document.createElement('div'); d.className='tscroll';
+      p.insertBefore(d,t); d.appendChild(t);
+    }
+    /* a table with four or more columns needs room: give it a floor and let
+       the scroll container above carry the overflow instead of squeezing cells */
+    try{
+      var cols=(t.rows&&t.rows[0])?t.rows[0].cells.length:0;
+      if(window.innerWidth<=720&&cols>=4){
+        var need=cols*86, cur=parseFloat(getComputedStyle(t).minWidth)||0;
+        if(cur<need) t.style.minWidth=Math.min(need,900)+'px';
+      }
+    }catch(e){}
+  }
+  function w(){var t=document.getElementsByTagName('table'),i;
+    for(i=0;i<t.length;i++) fix(t[i]);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',w);}else{w();}
+})();
+</script>
+
+
+
+
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">독자 전용 보너스 시트와 업데이트</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">이 책을 사신 분은 누구나 받습니다 — 리뷰를 썼는지와 상관없습니다.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>신청</b> — korenart2030@gmail.com 으로 메일 <span style="color:#5f6875">제목: BONUS · 영어·일본어·중국어 매일 10단어 플래시카드</span></li><li style="margin:6px 0"><b>내려받기</b> — korenart.kr/store/free/ <span style="color:#5f6875">무료 체험판 3종과 최신 안내</span></li><li style="margin:6px 0"><b>업데이트</b> — 새 판·수정 사항이 나오면 <span style="color:#5f6875">신청한 주소로만 발송</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">보내드리는 『주간 루틴 보드(A4 1장)』는 이 키트의 표와 체크리스트를 인쇄용 A4 한 장으로 다시 짠 것입니다. 옆에 두고 매일 표시할 수 있습니다. 영업일 2일 안에 보냅니다.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=%ED%95%9C%EA%B5%AD%EC%96%B4" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">무료 보너스 신청 폼</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">정직한 리뷰가 큰 힘이 됩니다</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">리뷰는 어떤 대가도 없이 남겨 주세요. 별점이 낮아도 괜찮습니다. 스토어 정책상 리뷰와 혜택은 연결하지 않습니다 — 보너스는 리뷰를 쓰지 않아도 신청만 하면 드립니다.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">여기서 끝내지 마세요 — 이어지는 거미줄</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">같은 분야에서 다음에 볼 세 가지, 그리고 한 번에 묶는 방법.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">자녀 공부 습관 12 설계</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/study-habit-kids.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/study-habit-kids.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">부부·가족 갈등 없이 말하는 대화 기술 24</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/family-talk-24.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/family-talk-24.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">스터디·시험 오프라인 키트</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/study-exam-kit.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/study-exam-kit.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">실무 키트 21종 전체 묶음팩 — $39.00 (키트당 약 $1.86) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">무료 체험판·무료 키트 3종: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15초 미리 듣기(4개국어 생활회화·오디오 동화): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">전체 목록과 언어별 가격: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">블로그·뉴스레터·유튜브를 운영 중이신가요? 이 자료를 소개하고 판매액의 40%를 자동 정산받으세요 → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+</body></html>

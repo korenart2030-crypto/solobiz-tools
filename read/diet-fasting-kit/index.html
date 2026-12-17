@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칼로리·간헐적 단식·수분 트래커 키트</title>
+<meta name="description" content="먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f5f6f8;--panel:#fff;--text:#141820;--muted:#5f6875;--line:#e2e6ec;
+ --accent:#1E7A4E;--accent2:#A2590B;--soft:#E5F4EB;--good:#0b7a53;--warn:#a2590b;--bad:#b3261e;
+ --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -18px rgba(16,24,40,.28)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Noto Sans SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+header.hero{padding:26px 0 14px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(23px,5.6vw,30px);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lede{margin:0;color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:18px;margin:16px 0}
+.card>h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+.card>h3{font-size:17px;margin:18px 0 8px;font-weight:750}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:650;font-size:16px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:15.5px;margin:2px 0 8px}
+.inp{display:flex;align-items:center;gap:8px}
+input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.unit{color:var(--muted);font-size:15.5px;white-space:nowrap;min-width:44px}
+.kpis{display:grid;grid-template-columns:1fr;gap:10px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .k{font-size:15.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;overflow-wrap:anywhere}
+.kpi .s{font-size:15.5px;color:var(--muted);margin-top:4px}
+.kpi.good .v{color:var(--good)}.kpi.warn .v{color:var(--warn)}.kpi.bad .v{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button,.btn{min-height:44px;font-size:16px;font-weight:700;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:active{transform:translateY(1px)}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line);padding:0}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin:0;font-weight:500;font-size:16px}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tscroll{max-width:100%;overflow-x:auto}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+footer{margin-top:26px;color:var(--muted);font-size:15.5px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;color:#26303f;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}.card{box-shadow:none;border-color:#ccc;break-inside:avoid}.btns,footer .noprint{display:none}
+ .wrap{max-width:none;padding:0}input,select{border:0;border-bottom:1px solid #999;border-radius:0}
+}
+</style><style>
+/*!──────────────────────────────────────────────────────────────────────────
+  MOBILE READABILITY LAYER v1.1 · added 2026-12-16
+  Phone-first reading rules only: everything below the neutral helpers lives
+  inside @media (max-width:720px), so the desktop layout is untouched.
+    · reading copy 16px, headlines scaled up, secondary labels 15.5px
+    · every control (button, input, select, chip, check row) at least 44px tall
+    · wide tables, print sheets and document previews scroll sideways
+      instead of being squeezed or silently cut off
+  ──────────────────────────────────────────────────────────────────────────*/
+img,video,canvas{max-width:100%;height:auto}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media print{.tscroll{overflow:visible!important}}
+@media screen and (max-width:720px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:16px!important;line-height:1.62!important}
+
+  /* 1 ─ type scale: reading text never drops below 16px on a phone */
+  h1{font-size:clamp(25px,7vw,31px)!important;line-height:1.22!important;letter-spacing:-.02em!important}
+  h2{font-size:17px!important;line-height:1.3!important}
+  h3{font-size:16.5px!important;line-height:1.34!important}
+  p,li,dt,dd,blockquote,figcaption,td,.lede,.note,.step,.result,.help,.tt,
+  .mini p,.chk .tt,.check .tt,.empty{font-size:16px!important;line-height:1.62!important}
+  label,.lbl,.switch,.check,.chk{font-size:16px!important}
+  .t,.lrow .t,.r .t{font-size:16px!important;line-height:1.45!important}
+  .hint,.sub,.tp,.calnote,.step small{font-size:16px!important;line-height:1.6!important}
+  .foot,.s,.meta,.toast{font-size:15.5px!important;line-height:1.55!important}
+  .card h2{font-size:14.5px!important}
+  .badge,.eyebrow,.k,.legend,.chk .tag,.chk .state{font-size:13.5px!important}
+  h2 .t,h3 .t{font-size:16px!important}
+  th,.tbl th{font-size:13.5px!important}
+  .v{font-size:17px!important;overflow-wrap:anywhere}
+  .kpi .v{font-size:19px!important;overflow-wrap:anywhere}
+
+  /* 2 ─ touch targets: nothing tappable smaller than 44px */
+  .btn,button,[role="button"]{min-height:44px!important;font-size:16px!important;padding:11px 16px!important;white-space:normal!important}
+  .btn-sm{min-height:44px!important;font-size:15.5px!important;padding:10px 13px!important}
+  .inp,input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea{min-height:44px!important;font-size:16px!important}
+  .inp,select.inp,input.inp{padding:11px 13px!important;min-width:0!important}
+  textarea,textarea.inp{min-height:120px!important;line-height:1.6!important}
+  .money .inp{padding-left:32px!important}
+  .chip,.tab{min-height:44px!important;font-size:14.5px!important;padding:10px 15px!important}
+  .seg{padding:4px!important;gap:6px!important}
+  .seg .btn,.seg button{min-height:42px!important}
+  input.cell,select.cell,.tbl input.cell,.tbl select.cell{min-height:44px!important;font-size:16px!important;padding:9px 8px!important}
+  .chk,.check,.switch,label.check,label.chk{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
+  label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){min-height:44px;display:flex;align-items:center;gap:9px;padding-top:8px;padding-bottom:8px}
+  .chk input,.check input,.switch input,label>input[type="checkbox"],label>input[type="radio"]{width:20px!important;height:20px!important;margin:0!important;flex:0 0 auto}
+  button.mini,.btn.mini{min-height:44px!important;font-size:15px!important;padding:8px 13px!important;flex:0 0 auto;white-space:normal!important}
+  span.mini,a.mini{font-size:15.5px!important;line-height:1.55!important}
+  .colordots{flex-wrap:wrap!important;gap:7px!important;flex:0 0 auto}
+  .colordots button,.dots button,.swatch button{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important}
+  .del{min-width:44px!important;min-height:44px!important;font-size:17px!important}
+  .tbl td.act{width:auto!important;min-width:50px!important}
+  input.cell,select.cell{min-width:64px!important;padding-left:6px!important;padding-right:6px!important}
+  .tbl .inp,.tbl input.inp,.tbl select.inp{min-width:58px!important;padding-left:8px!important;padding-right:8px!important}
+  a.toolcard{min-height:44px;padding:16px!important}
+  .btn-group{gap:10px!important;flex-wrap:wrap!important}
+  .nav-right{gap:10px!important}
+
+  /* 3 ─ layout: one column on a phone, and no grid column pinned to its
+        content width (that is what used to push cards past the screen) */
+  .wrap{max-width:100%;min-width:0}
+  .grid,.grid.wide,.two-col,.cols,.split,.board,.cards{grid-template-columns:minmax(0,1fr)!important}
+  .row,.row2,.row3,.row4,.kpis,.kpis.three,.tlrow{grid-template-columns:minmax(0,1fr)!important}
+  .tlrow{grid-template-columns:minmax(0,86px) minmax(0,1fr)!important}
+  .kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .item,.costrow,.item-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:8px!important;column-gap:8px!important}
+  .item>.del,.costrow>.del,.item-row>.del{justify-self:end}
+  .habitrow{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important}
+  .habitrow .msdel{justify-self:end}
+  .grid>*,.row>*,.row3>*,.row4>*,.kpis>*,.board>*,.cards>*,.stack>*,.field,.card{min-width:0}
+
+  /* 4 ─ scrolling instead of clipping */
+  .tw{overflow-x:auto!important;max-width:100%;-webkit-overflow-scrolling:touch}
+  .preview,.sheetwrap{overflow-x:auto!important;max-width:100%}
+  .preview{position:static!important}
+  .card:has(>table),.card:has(>.tbl),.card:has(>div>table){overflow-x:auto!important}
+}
+</style>
+<link rel="canonical" href="https://korenart.kr/read/diet-fasting-kit/">
+<style id="krbar-css">
+.krbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:7px max(10px,calc((100% - 1140px)/2));font-size:12px!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ line-height:1.45!important;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.10)}
+.krbar a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2 !important;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 10px;order:1;font-size:12px!important}
+.krbar a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.krbar a.krbar__hub{background:#1D4E89;order:2}
+.krbar p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2 !important;font-weight:600;font-size:11.5px !important;line-height:1.5 !important;
+ word-break:keep-all;overflow-wrap:break-word}
+@media(min-width:760px){
+ .krbar{padding-top:8px;padding-bottom:8px;font-size:12.5px!important}
+ .krbar p{flex:1 1 auto;order:2;font-size:12.5px!important}
+ .krbar a{font-size:12.5px!important}
+ .krbar a.krbar__hub{order:3;margin-left:auto}
+}
+/* --- 폰(375px) 안전장치: 1fr 그리드·고정폭 표가 가로를 넘기지 않게 --- */
+@media(max-width:900px){
+ .kpis,.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+.tw-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw-wrap table{max-width:none}
+@media(max-width:560px){
+ .tbl th,.tbl td{padding:8px 7px}
+ .tbl .r,.tbl .c{white-space:nowrap}
+ .card,.kpi,header.hero,.wrap{max-width:100%}
+ input,select,textarea{max-width:100%}
+}
+.tblhint{font-size:11.5px;font-weight:700;color:#6B7280;margin:0 0 6px;letter-spacing:-.01em}
+</style>
+</head><body>
+<div class="krbar" role="navigation" aria-label="웹툴 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/diet-fasting-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../#new-kits">🛠 신작 웹툴 12종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 바로 열기 · 💻 PC는 ZIP</p></div>
+<script id="krbar-script">(function(){try{function wrap(){var ts=document.querySelectorAll("table");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.closest(".krbar"))continue;if(t.parentNode&&t.parentNode.className==="tw-wrap")continue;var d=document.createElement("div");d.className="tw-wrap";t.parentNode.insertBefore(d,t);d.appendChild(t);}}function run(){wrap();var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="\u2192 \ud45c\ub294 \uc606\uc73c\ub85c \ubc00\uc5b4 \uc11c \uc804\uccb4 \ubcf4\uae30";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
+<div class="wrap">
+<header class="hero"><span class="eyebrow">오프라인 · 설치 없음 · 모바일/PC 공용</span><h1>칼로리·간헐적 단식·수분 트래커 키트</h1><p class="lede">먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.</p></header>
+<div class="card"><h2>사용법</h2><p>① 성별·나이·키·몸무게로 기초대사량과 목표 칼로리를 확인합니다. ② 마지막 식사 시각과 현재 시각을 넣어 공복 시간을 봅니다. ③ 몸무게와 운동 시간으로 오늘 필요한 물의 양을 계산합니다.</p>
+<div class="tip">이 파일을 휴대폰 홈 화면에 저장하거나 즐겨찾기에 두면 인터넷 없이 씁니다.</div></div>
+<div class="card">
+<h2>① 기초대사량·목표 칼로리</h2>
+<p class="hint">Mifflin-St Jeor 공식을 씁니다. 계산값은 추정치이므로 2주간 체중 변화를 보며 조정하세요.</p>
+<div class="field"><label for="f_sex">성별 (남 1 / 여 0)</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_sex" value="1" step="1" min="0"><span class="unit"></span></div></div>
+<div class="field"><label for="f_age">나이</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_age" value="35" step="1" min="0"><span class="unit">세</span></div></div>
+<div class="field"><label for="f_height">키</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_height" value="170" step="1" min="0"><span class="unit">cm</span></div></div>
+<div class="field"><label for="f_weight">몸무게</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_weight" value="70" step="0.5" min="0"><span class="unit">kg</span></div></div>
+<div class="field"><label for="f_act">활동계수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_act" value="1.4" step="0.1" min="0"><span class="unit"></span></div></div>
+<div class="field"><label for="f_loss">주 감량 목표</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_loss" value="0.5" step="0.1" min="0"><span class="unit">kg</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_bmr"><div class="k">기초대사량 (BMR)</div><div class="v" id="o_bmr">—</div><div class="s" id="s_bmr"></div></div>
+<div class="kpi" id="k_tdee"><div class="k">유지 칼로리</div><div class="v" id="o_tdee">—</div><div class="s" id="s_tdee"></div></div>
+<div class="kpi" id="k_goal"><div class="k">목표 칼로리</div><div class="v" id="o_goal">—</div><div class="s" id="s_goal"></div></div>
+<div class="kpi" id="k_safe"><div class="k">목표 ÷ 기초대사량</div><div class="v" id="o_safe">—</div><div class="s" id="s_safe"></div></div>
+<div class="kpi" id="k_protein"><div class="k">하루 단백질 목표</div><div class="v" id="o_protein">—</div><div class="s" id="s_protein"></div></div>
+<div class="kpi" id="k_bmi"><div class="k">BMI</div><div class="v" id="o_bmi">—</div><div class="s" id="s_bmi"></div></div>
+</div></div>
+<div class="card">
+<h2>② 간헐적 단식 시간</h2>
+<p class="hint">시간은 24시간 소수로 넣습니다(예: 20시 30분 → 20.5). 마지막 식사가 어제라면 그대로 계산됩니다.</p>
+<div class="field"><label for="f_lastmeal">마지막 식사 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_lastmeal" value="20" step="0.5" min="0"><span class="unit">시</span></div></div>
+<div class="field"><label for="f_target">공복 목표 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_target" value="16" step="1" min="0"><span class="unit">시간</span></div></div>
+<div class="field"><label for="f_nowh">현재 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_nowh" value="8" step="0.5" min="0"><span class="unit">시</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_elapsed"><div class="k">지금까지 공복</div><div class="v" id="o_elapsed">—</div><div class="s" id="s_elapsed"></div></div>
+<div class="kpi" id="k_remaining"><div class="k">목표까지 남은 시간</div><div class="v" id="o_remaining">—</div><div class="s" id="s_remaining"></div></div>
+<div class="kpi" id="k_nextmeal"><div class="k">다음 식사 가능 시각</div><div class="v" id="o_nextmeal">—</div><div class="s" id="s_nextmeal"></div></div>
+<div class="kpi" id="k_ratio"><div class="k">목표 달성도</div><div class="v" id="o_ratio">—</div><div class="s" id="s_ratio"></div></div>
+</div></div>
+<div class="card">
+<h2>③ 수분 섭취</h2>
+<p class="hint">기준은 몸무게 1kg당 30ml + 운동 1시간당 400ml입니다. 잔은 200ml 기준이에요.</p>
+<div class="field"><label for="f_wt2">몸무게</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_wt2" value="60" step="0.5" min="0"><span class="unit">kg</span></div></div>
+<div class="field"><label for="f_ex">오늘 운동 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_ex" value="30" step="10" min="0"><span class="unit">분</span></div></div>
+<div class="field"><label for="f_cups">오늘 마신 물</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_cups" value="4" step="1" min="0"><span class="unit">잔</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_water"><div class="k">하루 권장 물</div><div class="v" id="o_water">—</div><div class="s" id="s_water"></div></div>
+<div class="kpi" id="k_cupsNeed"><div class="k">필요한 잔 수 (200ml)</div><div class="v" id="o_cupsNeed">—</div><div class="s" id="s_cupsNeed"></div></div>
+<div class="kpi" id="k_leftCups"><div class="k">남은 잔 수</div><div class="v" id="o_leftCups">—</div><div class="s" id="s_leftCups"></div></div>
+<div class="kpi" id="k_pct"><div class="k">달성률</div><div class="v" id="o_pct">—</div><div class="s" id="s_pct"></div></div>
+</div></div>
+<div class="card"><h2>계산 예시</h2><p>예) 남 35세 170cm 70kg·활동계수 1.4 → BMR 1,593kcal, 유지 2,230kcal, 주 0.5kg 감량 목표 1,680kcal(기초대사량의 106%), 단백질 84g, BMI 24.2. 마지막 식사 20시·현재 8시·목표 16시간 → 공복 12시간 경과, 4시간 남음, 다음 식사 12시. 60kg·운동 30분·물 4잔(200ml) → 권장 2,000ml(10잔), 6잔 남음.</p></div>
+<div class="card"><h2>간헐적 단식 방식과 안전 기준</h2><div class="tscroll"><table><tbody><tr><td>16:8</td><td>16시간 공복·8시간 식사 — 가장 무난한 입문</td></tr><tr><td>14:10</td><td>14시간 공복 — 수면·운동을 함께 할 때</td></tr><tr><td>18:6</td><td>18시간 공복 — 적응된 사람만</td></tr><tr><td>5:2</td><td>주 2일 500~600kcal — 단식이 어려울 때</td></tr><tr><td>주의</td><td>임신·수유·성장기·당뇨·섭식장애·복용 중인 약이 있으면 의사와 상담</td></tr></tbody></table></div></div>
+<div class="card"><h2>체크리스트</h2><ul class="chk"><li><label><input type="checkbox" data-k="0"><span>내 기초대사량과 목표 칼로리를 숫자로 적었다.</span></label></li><li><label><input type="checkbox" data-k="1"><span>목표 칼로리가 기초대사량보다 낮지 않은지 확인했다.</span></label></li><li><label><input type="checkbox" data-k="2"><span>단백질을 하루 목표량(몸무게×1.2g)에 가깝게 먹었다.</span></label></li><li><label><input type="checkbox" data-k="3"><span>공복 시간에는 물·블랙커피·무가당 차만 마셨다.</span></label></li><li><label><input type="checkbox" data-k="4"><span>식사는 천천히, 채소와 단백질부터 먹었다.</span></label></li><li><label><input type="checkbox" data-k="5"><span>단식을 깨는 첫 식사는 과식하지 않았다.</span></label></li><li><label><input type="checkbox" data-k="6"><span>오늘 마신 물의 잔 수를 셌다.</span></label></li><li><label><input type="checkbox" data-k="7"><span>운동한 날은 물을 평소보다 더 마셨다.</span></label></li><li><label><input type="checkbox" data-k="8"><span>잠은 7시간 이상 자려고 했다.</span></label></li><li><label><input type="checkbox" data-k="9"><span>어지럼·두통·생리 불순 등 이상 신호가 오면 단식을 멈췄다.</span></label></li></ul></div>
+<div class="card"><div class="btns"><button class="primary" id="printBtn" type="button">인쇄 · PDF 저장</button><button id="copyBtn" type="button">결과 복사</button><button id="resetBtn" type="button">초기화</button><span class="hint" id="saved"></span></div><div class="hint">저장은 이 기기에만 됩니다. 인쇄로 보관하세요.</div></div>
+<footer>칼로리·간헐적 단식·수분 트래커 키트 · © 2026 송중화 / Song Junghwa</footer></div>
+<script>window.KIT={"slug": "diet-fasting-kit", "panels": [{"fields": [{"id": "sex", "default": 1}, {"id": "age", "default": 35}, {"id": "height", "default": 170}, {"id": "weight", "default": 70}, {"id": "act", "default": 1.4}, {"id": "loss", "default": 0.5}], "outs": [{"id": "bmr", "label": "기초대사량 (BMR)", "expr": "10*v.weight + 6.25*v.height - 5*v.age + (v.sex>=1 ? 5 : -161)", "fmt": "int", "suffix": "", "bands": []}, {"id": "tdee", "label": "유지 칼로리", "expr": "(10*v.weight + 6.25*v.height - 5*v.age + (v.sex>=1 ? 5 : -161))*v.act", "fmt": "int", "suffix": "", "bands": []}, {"id": "goal", "label": "목표 칼로리", "expr": "(10*v.weight + 6.25*v.height - 5*v.age + (v.sex>=1 ? 5 : -161))*v.act - v.loss*7700/7", "fmt": "int", "suffix": "", "bands": []}, {"id": "safe", "label": "목표 ÷ 기초대사량", "expr": "((10*v.weight + 6.25*v.height - 5*v.age + (v.sex>=1 ? 5 : -161))*v.act - v.loss*7700/7) / Math.max(10*v.weight + 6.25*v.height - 5*v.age + (v.sex>=1 ? 5 : -161),1) * 100", "fmt": "pct", "suffix": "", "bands": [{"op": "<", "v": 100, "tone": "bad", "text": "기초대사량보다 낮습니다 — 감량 속도를 줄이세요."}, {"op": "<", "v": 110, "tone": "warn", "text": "약간 빡빡합니다. 단백질과 수면을 꼭 챙기세요."}, {"op": ">=", "v": 110, "tone": "good", "text": "무리 없는 감량 범위입니다."}]}, {"id": "protein", "label": "하루 단백질 목표", "expr": "v.weight*1.2", "fmt": "int", "suffix": "", "bands": []}, {"id": "bmi", "label": "BMI", "expr": "v.weight/Math.pow(Math.max(v.height,100)/100,2)", "fmt": "dec1", "suffix": "", "bands": [{"op": "<", "v": 18.5, "tone": "warn", "text": "저체중 범위입니다."}, {"op": "<", "v": 23, "tone": "good", "text": "정상 범위(대한비만학회 기준 18.5~22.9)."}, {"op": "<", "v": 25, "tone": "warn", "text": "과체중 경계입니다."}, {"op": ">=", "v": 25, "tone": "bad", "text": "비만 범위입니다 — 목표를 작게 시작하세요."}]}]}, {"fields": [{"id": "lastmeal", "default": 20}, {"id": "target", "default": 16}, {"id": "nowh", "default": 8}], "outs": [{"id": "elapsed", "label": "지금까지 공복", "expr": "((v.nowh - v.lastmeal) + 24) % 24", "fmt": "dec1", "suffix": " h", "bands": []}, {"id": "remaining", "label": "목표까지 남은 시간", "expr": "Math.max(v.target - (((v.nowh - v.lastmeal) + 24) % 24), 0)", "fmt": "dec1", "suffix": " h", "bands": [{"op": "<=", "v": 0.01, "tone": "good", "text": "목표 공복을 달성했습니다. 다음 식사는 천천히, 단백질부터."}, {"op": "<", "v": 2, "tone": "warn", "text": "거의 다 왔습니다. 물 한 잔이면 채워집니다."}, {"op": ">=", "v": 2, "tone": "warn", "text": "아직 남았습니다. 공복 중에는 물·블랙커피·무가당 차만."}]}, {"id": "nextmeal", "label": "다음 식사 가능 시각", "expr": "(((v.lastmeal + v.target) % 24) + 24) % 24", "fmt": "dec1", "suffix": " h", "bands": []}, {"id": "ratio", "label": "목표 달성도", "expr": "Math.min(100, Math.max(0, (((v.nowh - v.lastmeal) + 24) % 24) / Math.max(v.target,1) * 100))", "fmt": "pct", "suffix": "", "bands": []}]}, {"fields": [{"id": "wt2", "default": 60}, {"id": "ex", "default": 30}, {"id": "cups", "default": 4}], "outs": [{"id": "water", "label": "하루 권장 물", "expr": "v.wt2*30 + (v.ex/60)*400", "fmt": "int", "suffix": " ml", "bands": []}, {"id": "cupsNeed", "label": "필요한 잔 수 (200ml)", "expr": "(v.wt2*30 + (v.ex/60)*400)/200", "fmt": "dec1", "suffix": "", "bands": []}, {"id": "leftCups", "label": "남은 잔 수", "expr": "Math.max((v.wt2*30 + (v.ex/60)*400)/200 - v.cups, 0)", "fmt": "dec1", "suffix": "", "bands": [{"op": "<=", "v": 0, "tone": "good", "text": "오늘 목표를 채웠습니다."}, {"op": "<=", "v": 2, "tone": "warn", "text": "거의 다 왔습니다. 두 잔이면 끝."}, {"op": ">", "v": 2, "tone": "bad", "text": "오늘은 물을 더 챙기세요 — 피로·두통의 흔한 원인입니다."}]}, {"id": "pct", "label": "달성률", "expr": "Math.min(100, v.cups / Math.max((v.wt2*30 + (v.ex/60)*400)/200, 0.1) * 100)", "fmt": "pct", "suffix": "", "bands": []}]}]};window.STR={"reset": "초기화", "print": "인쇄 · PDF 저장", "copy": "결과 복사", "copied": "복사되었습니다", "saved": "저장됨"};
+
+(function(){
+  var K=window.KIT, S=window.STR, root=document;
+  function num(v){v=parseFloat(String(v).replace(/,/g,''));return isFinite(v)?v:0;}
+  function fmt(v,f){
+    if(!isFinite(v))v=0;
+    if(f==='pct')return (Math.round(v*10)/10)+'%';
+    if(f==='dec1')return (Math.round(v*10)/10).toFixed(1);
+    if(f==='dec2')return (Math.round(v*100)/100).toFixed(2);
+    if(f==='money')return Math.round(v).toLocaleString();
+    if(f==='int')return String(Math.round(v));
+    return String(v);
+  }
+  function vals(){
+    var o={};
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); o[f.id]= el?num(el.value):0;
+    });});
+    return o;
+  }
+  function paint(){
+    var v=vals();
+    K.panels.forEach(function(p){
+      p.outs.forEach(function(o){
+        var el=root.getElementById('o_'+o.id); if(!el)return;
+        var val; try{ val=new Function('v','with(Math){return ('+o.expr+')}')(v); }catch(e){ val=NaN; }
+        el.textContent=fmt(val,o.fmt||'int')+(o.suffix||'');
+        var box=root.getElementById('k_'+o.id);
+        if(box && o.bands){
+          box.className='kpi';
+          var chosen=null;
+          o.bands.forEach(function(b){
+            if(chosen)return;
+            var hit=false;
+            if(b.op==='<')hit=val<b.v; else if(b.op==='<=')hit=val<=b.v;
+            else if(b.op==='>')hit=val>b.v; else if(b.op==='>=')hit=val>=b.v;
+            else if(b.op==='==')hit=Math.abs(val-b.v)<1e-9;
+            if(hit)chosen=b;
+          });
+          if(chosen){ box.className='kpi '+(chosen.tone||'good');
+            var s=root.getElementById('s_'+o.id); if(s)s.textContent=chosen.text;
+          }
+        }
+      });
+    });
+    try{localStorage.setItem('kit24:'+K.slug,JSON.stringify(v));}catch(e){}
+    var st=root.getElementById('saved'); if(st){st.textContent=S.saved; setTimeout(function(){st.textContent='';},1200);}
+  }
+  K.panels.forEach(function(p){p.fields.forEach(function(f){
+    var el=root.getElementById('f_'+f.id); if(!el)return;
+    el.addEventListener('input',paint); el.addEventListener('change',paint);
+  });});
+  try{
+    var saved=localStorage.getItem('kit24:'+K.slug);
+    if(saved){var sv=JSON.parse(saved); for(var k in sv){var el=root.getElementById('f_'+k); if(el)el.value=sv[k];}}
+  }catch(e){}
+  var rb=root.getElementById('resetBtn');
+  if(rb)rb.addEventListener('click',function(){
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); if(el)el.value=f.default;
+    });});
+    root.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;});
+    try{localStorage.removeItem('kit24:'+K.slug);}catch(e){}
+    paint();
+  });
+  var pb=root.getElementById('printBtn');
+  if(pb)pb.addEventListener('click',function(){window.print();});
+  var cb=root.getElementById('copyBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var lines=[];
+    K.panels.forEach(function(p){p.outs.forEach(function(o){
+      var el=root.getElementById('o_'+o.id); if(el)lines.push(o.label+': '+el.textContent);
+    });});
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    cb.textContent=S.copied; setTimeout(function(){cb.textContent=S.copy;},1400);
+  });
+  root.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    var key='kit24:chk:'+K.slug+':'+c.getAttribute('data-k');
+    try{ if(localStorage.getItem(key)==='1')c.checked=true; }catch(e){}
+    c.addEventListener('change',function(){ try{localStorage.setItem(key,c.checked?'1':'0');}catch(e){} });
+  });
+  paint();
+})();
+</script><script>/*! table scroll helper v1.1 - wide tables scroll sideways on a phone */
+(function(){
+  function fix(t){
+    var p=t.parentNode; if(!p) return;
+    var tag=p.tagName?p.tagName.toLowerCase():'';
+    if(tag==='td'||tag==='th'||tag==='tr'||tag==='tbody'||tag==='thead') return;
+    var cl=p.classList;
+    if(!(cl&&(cl.contains('tw')||cl.contains('tscroll')||cl.contains('sheetwrap')))){
+      var d=document.createElement('div'); d.className='tscroll';
+      p.insertBefore(d,t); d.appendChild(t);
+    }
+    /* a table with four or more columns needs room: give it a floor and let
+       the scroll container above carry the overflow instead of squeezing cells */
+    try{
+      var cols=(t.rows&&t.rows[0])?t.rows[0].cells.length:0;
+      if(window.innerWidth<=720&&cols>=4){
+        var need=cols*86, cur=parseFloat(getComputedStyle(t).minWidth)||0;
+        if(cur<need) t.style.minWidth=Math.min(need,900)+'px';
+      }
+    }catch(e){}
+  }
+  function w(){var t=document.getElementsByTagName('table'),i;
+    for(i=0;i<t.length;i++) fix(t[i]);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',w);}else{w();}
+})();
+</script>
+
+
+
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">독자 전용 보너스 시트와 업데이트</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">이 책을 사신 분은 누구나 받습니다 — 리뷰를 썼는지와 상관없습니다.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>신청</b> — korenart2030@gmail.com 으로 메일 <span style="color:#5f6875">제목: BONUS · 칼로리·간헐적 단식·수분 트래커 키트</span></li><li style="margin:6px 0"><b>내려받기</b> — korenart.kr/store/free/ <span style="color:#5f6875">무료 체험판 3종과 최신 안내</span></li><li style="margin:6px 0"><b>업데이트</b> — 새 판·수정 사항이 나오면 <span style="color:#5f6875">신청한 주소로만 발송</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">보내드리는 『7일 리셋 체크시트(A4 1장)』는 이 키트의 표와 체크리스트를 인쇄용 A4 한 장으로 다시 짠 것입니다. 옆에 두고 매일 표시할 수 있습니다. 영업일 2일 안에 보냅니다.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=%ED%95%9C%EA%B5%AD%EC%96%B4" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">무료 보너스 신청 폼</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">정직한 리뷰가 큰 힘이 됩니다</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">리뷰는 어떤 대가도 없이 남겨 주세요. 별점이 낮아도 괜찮습니다. 스토어 정책상 리뷰와 혜택은 연결하지 않습니다 — 보너스는 리뷰를 쓰지 않아도 신청만 하면 드립니다.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">여기서 끝내지 마세요 — 이어지는 거미줄</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">같은 분야에서 다음에 볼 세 가지, 그리고 한 번에 묶는 방법.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">깊은 잠을 부르는 20분 밤 루틴</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/deep-sleep-routine.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/deep-sleep-routine.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">장 건강·식단 리셋 21일</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/gut-health-reset.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/gut-health-reset.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">목·어깨·허리 15분 리셋</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/neck-back-reset.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/neck-back-reset.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">실무 키트 21종 전체 묶음팩 — $39.00 (키트당 약 $1.86) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">무료 체험판·무료 키트 3종: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15초 미리 듣기(4개국어 생활회화·오디오 동화): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">전체 목록과 언어별 가격: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">블로그·뉴스레터·유튜브를 운영 중이신가요? 이 자료를 소개하고 판매액의 40%를 자동 정산받으세요 → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수면·카페인·컨디션 데일리 기록 키트</title>
+<meta name="description" content="잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f5f6f8;--panel:#fff;--text:#141820;--muted:#5f6875;--line:#e2e6ec;
+ --accent:#3B4C8C;--accent2:#6B4E9B;--soft:#E8ECF8;--good:#0b7a53;--warn:#a2590b;--bad:#b3261e;
+ --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -18px rgba(16,24,40,.28)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Noto Sans SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+header.hero{padding:26px 0 14px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(23px,5.6vw,30px);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lede{margin:0;color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:18px;margin:16px 0}
+.card>h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+.card>h3{font-size:17px;margin:18px 0 8px;font-weight:750}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:650;font-size:16px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:15.5px;margin:2px 0 8px}
+.inp{display:flex;align-items:center;gap:8px}
+input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.unit{color:var(--muted);font-size:15.5px;white-space:nowrap;min-width:44px}
+.kpis{display:grid;grid-template-columns:1fr;gap:10px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .k{font-size:15.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;overflow-wrap:anywhere}
+.kpi .s{font-size:15.5px;color:var(--muted);margin-top:4px}
+.kpi.good .v{color:var(--good)}.kpi.warn .v{color:var(--warn)}.kpi.bad .v{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button,.btn{min-height:44px;font-size:16px;font-weight:700;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:active{transform:translateY(1px)}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line);padding:0}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin:0;font-weight:500;font-size:16px}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tscroll{max-width:100%;overflow-x:auto}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+footer{margin-top:26px;color:var(--muted);font-size:15.5px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;color:#26303f;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}.card{box-shadow:none;border-color:#ccc;break-inside:avoid}.btns,footer .noprint{display:none}
+ .wrap{max-width:none;padding:0}input,select{border:0;border-bottom:1px solid #999;border-radius:0}
+}
+</style><style>
+/*!──────────────────────────────────────────────────────────────────────────
+  MOBILE READABILITY LAYER v1.1 · added 2026-12-16
+  Phone-first reading rules only: everything below the neutral helpers lives
+  inside @media (max-width:720px), so the desktop layout is untouched.
+    · reading copy 16px, headlines scaled up, secondary labels 15.5px
+    · every control (button, input, select, chip, check row) at least 44px tall
+    · wide tables, print sheets and document previews scroll sideways
+      instead of being squeezed or silently cut off
+  ──────────────────────────────────────────────────────────────────────────*/
+img,video,canvas{max-width:100%;height:auto}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media print{.tscroll{overflow:visible!important}}
+@media screen and (max-width:720px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:16px!important;line-height:1.62!important}
+
+  /* 1 ─ type scale: reading text never drops below 16px on a phone */
+  h1{font-size:clamp(25px,7vw,31px)!important;line-height:1.22!important;letter-spacing:-.02em!important}
+  h2{font-size:17px!important;line-height:1.3!important}
+  h3{font-size:16.5px!important;line-height:1.34!important}
+  p,li,dt,dd,blockquote,figcaption,td,.lede,.note,.step,.result,.help,.tt,
+  .mini p,.chk .tt,.check .tt,.empty{font-size:16px!important;line-height:1.62!important}
+  label,.lbl,.switch,.check,.chk{font-size:16px!important}
+  .t,.lrow .t,.r .t{font-size:16px!important;line-height:1.45!important}
+  .hint,.sub,.tp,.calnote,.step small{font-size:16px!important;line-height:1.6!important}
+  .foot,.s,.meta,.toast{font-size:15.5px!important;line-height:1.55!important}
+  .card h2{font-size:14.5px!important}
+  .badge,.eyebrow,.k,.legend,.chk .tag,.chk .state{font-size:13.5px!important}
+  h2 .t,h3 .t{font-size:16px!important}
+  th,.tbl th{font-size:13.5px!important}
+  .v{font-size:17px!important;overflow-wrap:anywhere}
+  .kpi .v{font-size:19px!important;overflow-wrap:anywhere}
+
+  /* 2 ─ touch targets: nothing tappable smaller than 44px */
+  .btn,button,[role="button"]{min-height:44px!important;font-size:16px!important;padding:11px 16px!important;white-space:normal!important}
+  .btn-sm{min-height:44px!important;font-size:15.5px!important;padding:10px 13px!important}
+  .inp,input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea{min-height:44px!important;font-size:16px!important}
+  .inp,select.inp,input.inp{padding:11px 13px!important;min-width:0!important}
+  textarea,textarea.inp{min-height:120px!important;line-height:1.6!important}
+  .money .inp{padding-left:32px!important}
+  .chip,.tab{min-height:44px!important;font-size:14.5px!important;padding:10px 15px!important}
+  .seg{padding:4px!important;gap:6px!important}
+  .seg .btn,.seg button{min-height:42px!important}
+  input.cell,select.cell,.tbl input.cell,.tbl select.cell{min-height:44px!important;font-size:16px!important;padding:9px 8px!important}
+  .chk,.check,.switch,label.check,label.chk{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
+  label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){min-height:44px;display:flex;align-items:center;gap:9px;padding-top:8px;padding-bottom:8px}
+  .chk input,.check input,.switch input,label>input[type="checkbox"],label>input[type="radio"]{width:20px!important;height:20px!important;margin:0!important;flex:0 0 auto}
+  button.mini,.btn.mini{min-height:44px!important;font-size:15px!important;padding:8px 13px!important;flex:0 0 auto;white-space:normal!important}
+  span.mini,a.mini{font-size:15.5px!important;line-height:1.55!important}
+  .colordots{flex-wrap:wrap!important;gap:7px!important;flex:0 0 auto}
+  .colordots button,.dots button,.swatch button{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important}
+  .del{min-width:44px!important;min-height:44px!important;font-size:17px!important}
+  .tbl td.act{width:auto!important;min-width:50px!important}
+  input.cell,select.cell{min-width:64px!important;padding-left:6px!important;padding-right:6px!important}
+  .tbl .inp,.tbl input.inp,.tbl select.inp{min-width:58px!important;padding-left:8px!important;padding-right:8px!important}
+  a.toolcard{min-height:44px;padding:16px!important}
+  .btn-group{gap:10px!important;flex-wrap:wrap!important}
+  .nav-right{gap:10px!important}
+
+  /* 3 ─ layout: one column on a phone, and no grid column pinned to its
+        content width (that is what used to push cards past the screen) */
+  .wrap{max-width:100%;min-width:0}
+  .grid,.grid.wide,.two-col,.cols,.split,.board,.cards{grid-template-columns:minmax(0,1fr)!important}
+  .row,.row2,.row3,.row4,.kpis,.kpis.three,.tlrow{grid-template-columns:minmax(0,1fr)!important}
+  .tlrow{grid-template-columns:minmax(0,86px) minmax(0,1fr)!important}
+  .kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .item,.costrow,.item-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:8px!important;column-gap:8px!important}
+  .item>.del,.costrow>.del,.item-row>.del{justify-self:end}
+  .habitrow{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important}
+  .habitrow .msdel{justify-self:end}
+  .grid>*,.row>*,.row3>*,.row4>*,.kpis>*,.board>*,.cards>*,.stack>*,.field,.card{min-width:0}
+
+  /* 4 ─ scrolling instead of clipping */
+  .tw{overflow-x:auto!important;max-width:100%;-webkit-overflow-scrolling:touch}
+  .preview,.sheetwrap{overflow-x:auto!important;max-width:100%}
+  .preview{position:static!important}
+  .card:has(>table),.card:has(>.tbl),.card:has(>div>table){overflow-x:auto!important}
+}
+</style>
+<link rel="canonical" href="https://korenart.kr/read/sleep-condition-kit/">
+<style id="krbar-css">
+.krbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:7px max(10px,calc((100% - 1140px)/2));font-size:12px!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ line-height:1.45!important;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.10)}
+.krbar a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2 !important;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 10px;order:1;font-size:12px!important}
+.krbar a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.krbar a.krbar__hub{background:#1D4E89;order:2}
+.krbar p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2 !important;font-weight:600;font-size:11.5px !important;line-height:1.5 !important;
+ word-break:keep-all;overflow-wrap:break-word}
+@media(min-width:760px){
+ .krbar{padding-top:8px;padding-bottom:8px;font-size:12.5px!important}
+ .krbar p{flex:1 1 auto;order:2;font-size:12.5px!important}
+ .krbar a{font-size:12.5px!important}
+ .krbar a.krbar__hub{order:3;margin-left:auto}
+}
+/* --- 폰(375px) 안전장치: 1fr 그리드·고정폭 표가 가로를 넘기지 않게 --- */
+@media(max-width:900px){
+ .kpis,.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+.tw-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw-wrap table{max-width:none}
+@media(max-width:560px){
+ .tbl th,.tbl td{padding:8px 7px}
+ .tbl .r,.tbl .c{white-space:nowrap}
+ .card,.kpi,header.hero,.wrap{max-width:100%}
+ input,select,textarea{max-width:100%}
+}
+.tblhint{font-size:11.5px;font-weight:700;color:#6B7280;margin:0 0 6px;letter-spacing:-.01em}
+</style>
+</head><body>
+<div class="krbar" role="navigation" aria-label="웹툴 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/sleep-condition-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../#new-kits">🛠 신작 웹툴 12종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 바로 열기 · 💻 PC는 ZIP</p></div>
+<script id="krbar-script">(function(){try{function wrap(){var ts=document.querySelectorAll("table");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.closest(".krbar"))continue;if(t.parentNode&&t.parentNode.className==="tw-wrap")continue;var d=document.createElement("div");d.className="tw-wrap";t.parentNode.insertBefore(d,t);d.appendChild(t);}}function run(){wrap();var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="\u2192 \ud45c\ub294 \uc606\uc73c\ub85c \ubc00\uc5b4 \uc11c \uc804\uccb4 \ubcf4\uae30";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
+<div class="wrap">
+<header class="hero"><span class="eyebrow">오프라인 · 설치 없음 · 모바일/PC 공용</span><h1>수면·카페인·컨디션 데일리 기록 키트</h1><p class="lede">잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.</p></header>
+<div class="card"><h2>사용법</h2><p>① 마신 커피 잔 수와 시각을 넣어 취침 때 남는 카페인을 확인합니다. ② 취침·기상·각성 횟수로 수면 시간과 효율을 봅니다. ③ 어젯밤 수면·카페인·스트레스·활동으로 오늘 컨디션 점수를 매깁니다.</p>
+<div class="tip">이 파일을 휴대폰 홈 화면에 저장하거나 즐겨찾기에 두면 인터넷 없이 씁니다.</div></div>
+<div class="card">
+<h2>① 잔여 카페인 계산</h2>
+<p class="hint">성인 카페인 반감기는 평균 5시간(3~7시간)입니다. 시간은 24시간 소수로 넣으세요(예: 14시 30분 → 14.5).</p>
+<div class="field"><label for="f_cups">마신 잔 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_cups" value="2" step="1" min="0"><span class="unit">잔</span></div></div>
+<div class="field"><label for="f_mg">1잔 카페인</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_mg" value="150" step="10" min="0"><span class="unit">mg</span></div></div>
+<div class="field"><label for="f_drinkat">마신 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_drinkat" value="14" step="0.5" min="0"><span class="unit">시</span></div></div>
+<div class="field"><label for="f_bedat">취침 예정 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_bedat" value="23" step="0.5" min="0"><span class="unit">시</span></div></div>
+<div class="field"><label for="f_half">카페인 반감기</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_half" value="5" step="0.5" min="0"><span class="unit">시간</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_timeleft"><div class="k">취침까지 남은 시간</div><div class="v" id="o_timeleft">—</div><div class="s" id="s_timeleft"></div></div>
+<div class="kpi" id="k_totalmg"><div class="k">오늘 마신 카페인</div><div class="v" id="o_totalmg">—</div><div class="s" id="s_totalmg"></div></div>
+<div class="kpi" id="k_bedmg"><div class="k">취침 시 잔여 카페인</div><div class="v" id="o_bedmg">—</div><div class="s" id="s_bedmg"></div></div>
+<div class="kpi" id="k_cutby"><div class="k">오늘 커피 컷오프 시각</div><div class="v" id="o_cutby">—</div><div class="s" id="s_cutby"></div></div>
+</div></div>
+<div class="card">
+<h2>② 수면 시간·효율</h2>
+<p class="hint">침대에 누운 시각과 실제 기상 시각을 24시간 소수로 넣으세요. 중간 각성은 1회당 5분으로 계산합니다.</p>
+<div class="field"><label for="f_gobed">침대에 누운 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_gobed" value="23.5" step="0.25" min="0"><span class="unit">시</span></div></div>
+<div class="field"><label for="f_wakeat">기상 시각</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_wakeat" value="7" step="0.25" min="0"><span class="unit">시</span></div></div>
+<div class="field"><label for="f_latency">잠들기까지</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_latency" value="15" step="5" min="0"><span class="unit">분</span></div></div>
+<div class="field"><label for="f_awaken">중간 각성 횟수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_awaken" value="1" step="1" min="0"><span class="unit">회</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_inbed"><div class="k">침대에 있던 시간</div><div class="v" id="o_inbed">—</div><div class="s" id="s_inbed"></div></div>
+<div class="kpi" id="k_sleeph"><div class="k">추정 수면 시간</div><div class="v" id="o_sleeph">—</div><div class="s" id="s_sleeph"></div></div>
+<div class="kpi" id="k_eff"><div class="k">수면 효율</div><div class="v" id="o_eff">—</div><div class="s" id="s_eff"></div></div>
+<div class="kpi" id="k_debt"><div class="k">권장 7.5시간 대비 부족</div><div class="v" id="o_debt">—</div><div class="s" id="s_debt"></div></div>
+</div></div>
+<div class="card">
+<h2>③ 오늘 컨디션 점수</h2>
+<p class="hint">어젯밤 수면·카페인·스트레스·활동으로 오늘 컨디션을 0~100점으로 매깁니다.</p>
+<div class="field"><label for="f_sleeph2">어젯밤 수면 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_sleeph2" value="6.5" step="0.5" min="0"><span class="unit">시간</span></div></div>
+<div class="field"><label for="f_caff2">어제 카페인 잔 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_caff2" value="3" step="1" min="0"><span class="unit">잔</span></div></div>
+<div class="field"><label for="f_stress">스트레스 (1~5)</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_stress" value="3" step="1" min="0"><span class="unit">점</span></div></div>
+<div class="field"><label for="f_move">오늘 활동 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_move" value="20" step="10" min="0"><span class="unit">분</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_score"><div class="k">컨디션 점수 (0~100)</div><div class="v" id="o_score">—</div><div class="s" id="s_score"></div></div>
+<div class="kpi" id="k_cut13"><div class="k">오늘 카페인 컷오프 (23시 취침 기준)</div><div class="v" id="o_cut13">—</div><div class="s" id="s_cut13"></div></div>
+<div class="kpi" id="k_nap"><div class="k">권장 낮잠</div><div class="v" id="o_nap">—</div><div class="s" id="s_nap"></div></div>
+</div></div>
+<div class="card"><h2>계산 예시</h2><p>예) 아메리카노 2잔(150mg)을 14시에 마시고 23시 취침 → 9시간 경과, 취침 시 약 86mg 남음(반감기 5시간) — 오늘 커피 컷오프는 13시. 23시 30분 취침·7시 기상·잠들기 15분·각성 1회 → 추정 수면 7.2시간, 효율 95.6%. 수면 6.5h·카페인 3잔·스트레스 3·활동 20분 → 컨디션 점수 76점, 권장 낮잠 10분.</p></div>
+<div class="card"><h2>카페인 함량 참고표 (1잔 기준)</h2><div class="tscroll"><table><tbody><tr><td>아메리카노 1잔</td><td>약 150mg</td></tr><tr><td>카페라테 1잔</td><td>약 75mg</td></tr><tr><td>콜드브루 1잔</td><td>약 200mg</td></tr><tr><td>에너지드링크 1캔</td><td>80~150mg</td></tr><tr><td>녹차 1잔 / 초콜릿 30g</td><td>약 30mg / 약 20mg</td></tr><tr><td>성인 반감기</td><td>평균 5시간(3~7시간)</td></tr></tbody></table></div></div>
+<div class="card"><h2>체크리스트</h2><ul class="chk"><li><label><input type="checkbox" data-k="0"><span>오늘 마지막 카페인의 시각과 잔 수를 적었다.</span></label></li><li><label><input type="checkbox" data-k="1"><span>취침 전 잔여 카페인을 확인했다.</span></label></li><li><label><input type="checkbox" data-k="2"><span>카페인 컷오프 시각(23시 취침이면 13시)을 지켰다.</span></label></li><li><label><input type="checkbox" data-k="3"><span>취침·기상 시각을 일정하게 유지했다(±1시간).</span></label></li><li><label><input type="checkbox" data-k="4"><span>잠들기까지 걸린 시간을 재어 보았다.</span></label></li><li><label><input type="checkbox" data-k="5"><span>밤에 깬 횟수를 세었다.</span></label></li><li><label><input type="checkbox" data-k="6"><span>오늘 컨디션 점수를 확인하고 무리한 일정을 줄였다.</span></label></li><li><label><input type="checkbox" data-k="7"><span>잠들기 1시간 전에는 화면 밝기를 낮추거나 화면을 껐다.</span></label></li><li><label><input type="checkbox" data-k="8"><span>낮잠은 20분 이내로 짧게 했다.</span></label></li><li><label><input type="checkbox" data-k="9"><span>불면이 2주 이상 이어지면 진료를 예약한다.</span></label></li></ul></div>
+<div class="card"><div class="btns"><button class="primary" id="printBtn" type="button">인쇄 · PDF 저장</button><button id="copyBtn" type="button">결과 복사</button><button id="resetBtn" type="button">초기화</button><span class="hint" id="saved"></span></div><div class="hint">저장은 이 기기에만 됩니다. 인쇄로 보관하세요.</div></div>
+<footer>수면·카페인·컨디션 데일리 기록 키트 · © 2026 송중화 / Song Junghwa</footer></div>
+<script>window.KIT={"slug": "sleep-condition-kit", "panels": [{"fields": [{"id": "cups", "default": 2}, {"id": "mg", "default": 150}, {"id": "drinkat", "default": 14}, {"id": "bedat", "default": 23}, {"id": "half", "default": 5}], "outs": [{"id": "timeleft", "label": "취침까지 남은 시간", "expr": "((v.bedat - v.drinkat) + 24) % 24", "fmt": "dec1", "suffix": " h", "bands": []}, {"id": "totalmg", "label": "오늘 마신 카페인", "expr": "v.cups*v.mg", "fmt": "int", "suffix": " mg", "bands": []}, {"id": "bedmg", "label": "취침 시 잔여 카페인", "expr": "v.cups*v.mg*Math.pow(0.5, (((v.bedat - v.drinkat) + 24) % 24)/Math.max(v.half,0.1))", "fmt": "int", "suffix": " mg", "bands": [{"op": "<", "v": 30, "tone": "good", "text": "수면에 미치는 영향이 적습니다."}, {"op": "<", "v": 60, "tone": "warn", "text": "민감하면 잠들기 어려울 수 있습니다."}, {"op": ">=", "v": 60, "tone": "bad", "text": "수면을 늦출 수 있습니다 — 마지막 잔을 앞당기세요."}]}, {"id": "cutby", "label": "오늘 커피 컷오프 시각", "expr": "(((v.bedat - 2*v.half) % 24) + 24) % 24", "fmt": "dec1", "suffix": " h", "bands": []}]}, {"fields": [{"id": "gobed", "default": 23.5}, {"id": "wakeat", "default": 7}, {"id": "latency", "default": 15}, {"id": "awaken", "default": 1}], "outs": [{"id": "inbed", "label": "침대에 있던 시간", "expr": "((v.wakeat - v.gobed) + 24) % 24", "fmt": "dec1", "suffix": " h", "bands": []}, {"id": "sleeph", "label": "추정 수면 시간", "expr": "(((v.wakeat - v.gobed) + 24) % 24) - v.latency/60 - v.awaken*(5/60)", "fmt": "dec1", "suffix": " h", "bands": [{"op": ">=", "v": 7, "tone": "good", "text": "성인 권장 범위(7~9시간) 안입니다."}, {"op": ">=", "v": 6, "tone": "warn", "text": "조금 부족합니다 — 30분 앞당겨 보세요."}, {"op": "<", "v": 6, "tone": "bad", "text": "부족합니다 — 오늘 낮잠은 20분까지만."}]}, {"id": "eff", "label": "수면 효율", "expr": "((((v.wakeat - v.gobed) + 24) % 24) - v.latency/60 - v.awaken*(5/60)) / Math.max(((v.wakeat - v.gobed) + 24) % 24, 0.1) * 100", "fmt": "pct", "suffix": "", "bands": [{"op": ">=", "v": 85, "tone": "good", "text": "효율 85% 이상 — 좋은 수면입니다."}, {"op": ">=", "v": 75, "tone": "warn", "text": "75~85% — 침대에서 깨어 있는 시간을 줄여 보세요."}, {"op": "<", "v": 75, "tone": "bad", "text": "75% 미만 — 침대는 잠만 자는 곳으로."}]}, {"id": "debt", "label": "권장 7.5시간 대비 부족", "expr": "Math.max(7.5 - ((((v.wakeat - v.gobed) + 24) % 24) - v.latency/60 - v.awaken*(5/60)), 0)", "fmt": "dec1", "suffix": " h", "bands": []}]}, {"fields": [{"id": "sleeph2", "default": 6.5}, {"id": "caff2", "default": 3}, {"id": "stress", "default": 3}, {"id": "move", "default": 20}], "outs": [{"id": "score", "label": "컨디션 점수 (0~100)", "expr": "Math.max(0, Math.min(100, (Math.min(v.sleeph2,8)/7.5)*55 + Math.min(v.move,30)/30*15 + (6-Math.min(5,Math.max(1,v.stress)))*4 - Math.max(0,v.caff2-2)*4 + 10))", "fmt": "int", "suffix": "", "bands": [{"op": ">=", "v": 80, "tone": "good", "text": "컨디션 좋음 — 계획한 일을 그대로 진행하세요."}, {"op": ">=", "v": 60, "tone": "warn", "text": "보통 — 핵심 한 가지에 집중하고 나머지는 내일로."}, {"op": "<", "v": 60, "tone": "bad", "text": "오늘은 회복 우선 — 카페인 컷, 오늘 밤은 일찍 눕기."}]}, {"id": "cut13", "label": "오늘 카페인 컷오프 (23시 취침 기준)", "expr": "13", "fmt": "int", "suffix": " h", "bands": []}, {"id": "nap", "label": "권장 낮잠", "expr": "v.sleeph2 < 6 ? 20 : (v.sleeph2 < 7 ? 10 : 0)", "fmt": "int", "suffix": " min", "bands": []}]}]};window.STR={"reset": "초기화", "print": "인쇄 · PDF 저장", "copy": "결과 복사", "copied": "복사되었습니다", "saved": "저장됨"};
+
+(function(){
+  var K=window.KIT, S=window.STR, root=document;
+  function num(v){v=parseFloat(String(v).replace(/,/g,''));return isFinite(v)?v:0;}
+  function fmt(v,f){
+    if(!isFinite(v))v=0;
+    if(f==='pct')return (Math.round(v*10)/10)+'%';
+    if(f==='dec1')return (Math.round(v*10)/10).toFixed(1);
+    if(f==='dec2')return (Math.round(v*100)/100).toFixed(2);
+    if(f==='money')return Math.round(v).toLocaleString();
+    if(f==='int')return String(Math.round(v));
+    return String(v);
+  }
+  function vals(){
+    var o={};
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); o[f.id]= el?num(el.value):0;
+    });});
+    return o;
+  }
+  function paint(){
+    var v=vals();
+    K.panels.forEach(function(p){
+      p.outs.forEach(function(o){
+        var el=root.getElementById('o_'+o.id); if(!el)return;
+        var val; try{ val=new Function('v','with(Math){return ('+o.expr+')}')(v); }catch(e){ val=NaN; }
+        el.textContent=fmt(val,o.fmt||'int')+(o.suffix||'');
+        var box=root.getElementById('k_'+o.id);
+        if(box && o.bands){
+          box.className='kpi';
+          var chosen=null;
+          o.bands.forEach(function(b){
+            if(chosen)return;
+            var hit=false;
+            if(b.op==='<')hit=val<b.v; else if(b.op==='<=')hit=val<=b.v;
+            else if(b.op==='>')hit=val>b.v; else if(b.op==='>=')hit=val>=b.v;
+            else if(b.op==='==')hit=Math.abs(val-b.v)<1e-9;
+            if(hit)chosen=b;
+          });
+          if(chosen){ box.className='kpi '+(chosen.tone||'good');
+            var s=root.getElementById('s_'+o.id); if(s)s.textContent=chosen.text;
+          }
+        }
+      });
+    });
+    try{localStorage.setItem('kit24:'+K.slug,JSON.stringify(v));}catch(e){}
+    var st=root.getElementById('saved'); if(st){st.textContent=S.saved; setTimeout(function(){st.textContent='';},1200);}
+  }
+  K.panels.forEach(function(p){p.fields.forEach(function(f){
+    var el=root.getElementById('f_'+f.id); if(!el)return;
+    el.addEventListener('input',paint); el.addEventListener('change',paint);
+  });});
+  try{
+    var saved=localStorage.getItem('kit24:'+K.slug);
+    if(saved){var sv=JSON.parse(saved); for(var k in sv){var el=root.getElementById('f_'+k); if(el)el.value=sv[k];}}
+  }catch(e){}
+  var rb=root.getElementById('resetBtn');
+  if(rb)rb.addEventListener('click',function(){
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); if(el)el.value=f.default;
+    });});
+    root.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;});
+    try{localStorage.removeItem('kit24:'+K.slug);}catch(e){}
+    paint();
+  });
+  var pb=root.getElementById('printBtn');
+  if(pb)pb.addEventListener('click',function(){window.print();});
+  var cb=root.getElementById('copyBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var lines=[];
+    K.panels.forEach(function(p){p.outs.forEach(function(o){
+      var el=root.getElementById('o_'+o.id); if(el)lines.push(o.label+': '+el.textContent);
+    });});
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    cb.textContent=S.copied; setTimeout(function(){cb.textContent=S.copy;},1400);
+  });
+  root.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    var key='kit24:chk:'+K.slug+':'+c.getAttribute('data-k');
+    try{ if(localStorage.getItem(key)==='1')c.checked=true; }catch(e){}
+    c.addEventListener('change',function(){ try{localStorage.setItem(key,c.checked?'1':'0');}catch(e){} });
+  });
+  paint();
+})();
+</script><script>/*! table scroll helper v1.1 - wide tables scroll sideways on a phone */
+(function(){
+  function fix(t){
+    var p=t.parentNode; if(!p) return;
+    var tag=p.tagName?p.tagName.toLowerCase():'';
+    if(tag==='td'||tag==='th'||tag==='tr'||tag==='tbody'||tag==='thead') return;
+    var cl=p.classList;
+    if(!(cl&&(cl.contains('tw')||cl.contains('tscroll')||cl.contains('sheetwrap')))){
+      var d=document.createElement('div'); d.className='tscroll';
+      p.insertBefore(d,t); d.appendChild(t);
+    }
+    /* a table with four or more columns needs room: give it a floor and let
+       the scroll container above carry the overflow instead of squeezing cells */
+    try{
+      var cols=(t.rows&&t.rows[0])?t.rows[0].cells.length:0;
+      if(window.innerWidth<=720&&cols>=4){
+        var need=cols*86, cur=parseFloat(getComputedStyle(t).minWidth)||0;
+        if(cur<need) t.style.minWidth=Math.min(need,900)+'px';
+      }
+    }catch(e){}
+  }
+  function w(){var t=document.getElementsByTagName('table'),i;
+    for(i=0;i<t.length;i++) fix(t[i]);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',w);}else{w();}
+})();
+</script>
+
+
+
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">독자 전용 보너스 시트와 업데이트</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">이 책을 사신 분은 누구나 받습니다 — 리뷰를 썼는지와 상관없습니다.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>신청</b> — korenart2030@gmail.com 으로 메일 <span style="color:#5f6875">제목: BONUS · 수면·카페인·컨디션 데일리 기록 키트</span></li><li style="margin:6px 0"><b>내려받기</b> — korenart.kr/store/free/ <span style="color:#5f6875">무료 체험판 3종과 최신 안내</span></li><li style="margin:6px 0"><b>업데이트</b> — 새 판·수정 사항이 나오면 <span style="color:#5f6875">신청한 주소로만 발송</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">보내드리는 『7일 리셋 체크시트(A4 1장)』는 이 키트의 표와 체크리스트를 인쇄용 A4 한 장으로 다시 짠 것입니다. 옆에 두고 매일 표시할 수 있습니다. 영업일 2일 안에 보냅니다.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=%ED%95%9C%EA%B5%AD%EC%96%B4" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">무료 보너스 신청 폼</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">정직한 리뷰가 큰 힘이 됩니다</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">리뷰는 어떤 대가도 없이 남겨 주세요. 별점이 낮아도 괜찮습니다. 스토어 정책상 리뷰와 혜택은 연결하지 않습니다 — 보너스는 리뷰를 쓰지 않아도 신청만 하면 드립니다.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">여기서 끝내지 마세요 — 이어지는 거미줄</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">같은 분야에서 다음에 볼 세 가지, 그리고 한 번에 묶는 방법.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">깊은 잠을 부르는 20분 밤 루틴</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/deep-sleep-routine.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/deep-sleep-routine.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">장 건강·식단 리셋 21일</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/gut-health-reset.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/gut-health-reset.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">목·어깨·허리 15분 리셋</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/neck-back-reset.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/neck-back-reset.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">실무 키트 21종 전체 묶음팩 — $39.00 (키트당 약 $1.86) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">무료 체험판·무료 키트 3종: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15초 미리 듣기(4개국어 생활회화·오디오 동화): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">전체 목록과 언어별 가격: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">블로그·뉴스레터·유튜브를 운영 중이신가요? 이 자료를 소개하고 판매액의 40%를 자동 정산받으세요 → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+</body></html>

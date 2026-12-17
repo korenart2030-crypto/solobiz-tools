@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뽀모도로 집중 타이머·주간 회고 보드 키트</title>
+<meta name="description" content="25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f5f6f8;--panel:#fff;--text:#141820;--muted:#5f6875;--line:#e2e6ec;
+ --accent:#3F4FB8;--accent2:#0E6E6E;--soft:#E7EAF8;--good:#0b7a53;--warn:#a2590b;--bad:#b3261e;
+ --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -18px rgba(16,24,40,.28)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Noto Sans SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+header.hero{padding:26px 0 14px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:6px 12px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(23px,5.6vw,30px);line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lede{margin:0;color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:18px;margin:16px 0}
+.card>h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+.card>h3{font-size:17px;margin:18px 0 8px;font-weight:750}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:650;font-size:16px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:15.5px;margin:2px 0 8px}
+.inp{display:flex;align-items:center;gap:8px}
+input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:10px 12px;
+ border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.unit{color:var(--muted);font-size:15.5px;white-space:nowrap;min-width:44px}
+.kpis{display:grid;grid-template-columns:1fr;gap:10px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .k{font-size:15.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;overflow-wrap:anywhere}
+.kpi .s{font-size:15.5px;color:var(--muted);margin-top:4px}
+.kpi.good .v{color:var(--good)}.kpi.warn .v{color:var(--warn)}.kpi.bad .v{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button,.btn{min-height:44px;font-size:16px;font-weight:700;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:active{transform:translateY(1px)}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line);padding:0}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin:0;font-weight:500;font-size:16px}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tscroll{max-width:100%;overflow-x:auto}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+footer{margin-top:26px;color:var(--muted);font-size:15.5px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15.5px;color:#26303f;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}.card{box-shadow:none;border-color:#ccc;break-inside:avoid}.btns,footer .noprint{display:none}
+ .wrap{max-width:none;padding:0}input,select{border:0;border-bottom:1px solid #999;border-radius:0}
+}
+</style><style>
+/*!──────────────────────────────────────────────────────────────────────────
+  MOBILE READABILITY LAYER v1.1 · added 2026-12-16
+  Phone-first reading rules only: everything below the neutral helpers lives
+  inside @media (max-width:720px), so the desktop layout is untouched.
+    · reading copy 16px, headlines scaled up, secondary labels 15.5px
+    · every control (button, input, select, chip, check row) at least 44px tall
+    · wide tables, print sheets and document previews scroll sideways
+      instead of being squeezed or silently cut off
+  ──────────────────────────────────────────────────────────────────────────*/
+img,video,canvas{max-width:100%;height:auto}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media print{.tscroll{overflow:visible!important}}
+@media screen and (max-width:720px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:16px!important;line-height:1.62!important}
+
+  /* 1 ─ type scale: reading text never drops below 16px on a phone */
+  h1{font-size:clamp(25px,7vw,31px)!important;line-height:1.22!important;letter-spacing:-.02em!important}
+  h2{font-size:17px!important;line-height:1.3!important}
+  h3{font-size:16.5px!important;line-height:1.34!important}
+  p,li,dt,dd,blockquote,figcaption,td,.lede,.note,.step,.result,.help,.tt,
+  .mini p,.chk .tt,.check .tt,.empty{font-size:16px!important;line-height:1.62!important}
+  label,.lbl,.switch,.check,.chk{font-size:16px!important}
+  .t,.lrow .t,.r .t{font-size:16px!important;line-height:1.45!important}
+  .hint,.sub,.tp,.calnote,.step small{font-size:16px!important;line-height:1.6!important}
+  .foot,.s,.meta,.toast{font-size:15.5px!important;line-height:1.55!important}
+  .card h2{font-size:14.5px!important}
+  .badge,.eyebrow,.k,.legend,.chk .tag,.chk .state{font-size:13.5px!important}
+  h2 .t,h3 .t{font-size:16px!important}
+  th,.tbl th{font-size:13.5px!important}
+  .v{font-size:17px!important;overflow-wrap:anywhere}
+  .kpi .v{font-size:19px!important;overflow-wrap:anywhere}
+
+  /* 2 ─ touch targets: nothing tappable smaller than 44px */
+  .btn,button,[role="button"]{min-height:44px!important;font-size:16px!important;padding:11px 16px!important;white-space:normal!important}
+  .btn-sm{min-height:44px!important;font-size:15.5px!important;padding:10px 13px!important}
+  .inp,input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea{min-height:44px!important;font-size:16px!important}
+  .inp,select.inp,input.inp{padding:11px 13px!important;min-width:0!important}
+  textarea,textarea.inp{min-height:120px!important;line-height:1.6!important}
+  .money .inp{padding-left:32px!important}
+  .chip,.tab{min-height:44px!important;font-size:14.5px!important;padding:10px 15px!important}
+  .seg{padding:4px!important;gap:6px!important}
+  .seg .btn,.seg button{min-height:42px!important}
+  input.cell,select.cell,.tbl input.cell,.tbl select.cell{min-height:44px!important;font-size:16px!important;padding:9px 8px!important}
+  .chk,.check,.switch,label.check,label.chk{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
+  label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){min-height:44px;display:flex;align-items:center;gap:9px;padding-top:8px;padding-bottom:8px}
+  .chk input,.check input,.switch input,label>input[type="checkbox"],label>input[type="radio"]{width:20px!important;height:20px!important;margin:0!important;flex:0 0 auto}
+  button.mini,.btn.mini{min-height:44px!important;font-size:15px!important;padding:8px 13px!important;flex:0 0 auto;white-space:normal!important}
+  span.mini,a.mini{font-size:15.5px!important;line-height:1.55!important}
+  .colordots{flex-wrap:wrap!important;gap:7px!important;flex:0 0 auto}
+  .colordots button,.dots button,.swatch button{width:22px!important;height:22px!important;min-height:22px!important;padding:0!important}
+  .del{min-width:44px!important;min-height:44px!important;font-size:17px!important}
+  .tbl td.act{width:auto!important;min-width:50px!important}
+  input.cell,select.cell{min-width:64px!important;padding-left:6px!important;padding-right:6px!important}
+  .tbl .inp,.tbl input.inp,.tbl select.inp{min-width:58px!important;padding-left:8px!important;padding-right:8px!important}
+  a.toolcard{min-height:44px;padding:16px!important}
+  .btn-group{gap:10px!important;flex-wrap:wrap!important}
+  .nav-right{gap:10px!important}
+
+  /* 3 ─ layout: one column on a phone, and no grid column pinned to its
+        content width (that is what used to push cards past the screen) */
+  .wrap{max-width:100%;min-width:0}
+  .grid,.grid.wide,.two-col,.cols,.split,.board,.cards{grid-template-columns:minmax(0,1fr)!important}
+  .row,.row2,.row3,.row4,.kpis,.kpis.three,.tlrow{grid-template-columns:minmax(0,1fr)!important}
+  .tlrow{grid-template-columns:minmax(0,86px) minmax(0,1fr)!important}
+  .kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .item,.costrow,.item-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:8px!important;column-gap:8px!important}
+  .item>.del,.costrow>.del,.item-row>.del{justify-self:end}
+  .habitrow{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important}
+  .habitrow .msdel{justify-self:end}
+  .grid>*,.row>*,.row3>*,.row4>*,.kpis>*,.board>*,.cards>*,.stack>*,.field,.card{min-width:0}
+
+  /* 4 ─ scrolling instead of clipping */
+  .tw{overflow-x:auto!important;max-width:100%;-webkit-overflow-scrolling:touch}
+  .preview,.sheetwrap{overflow-x:auto!important;max-width:100%}
+  .preview{position:static!important}
+  .card:has(>table),.card:has(>.tbl),.card:has(>div>table){overflow-x:auto!important}
+}
+</style>
+<link rel="canonical" href="https://korenart.kr/read/focus-pomodoro-kit/">
+<style id="krbar-css">
+.krbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:7px max(10px,calc((100% - 1140px)/2));font-size:12px!important;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ line-height:1.45!important;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.10)}
+.krbar a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2 !important;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 10px;order:1;font-size:12px!important}
+.krbar a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.krbar a.krbar__hub{background:#1D4E89;order:2}
+.krbar p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2 !important;font-weight:600;font-size:11.5px !important;line-height:1.5 !important;
+ word-break:keep-all;overflow-wrap:break-word}
+@media(min-width:760px){
+ .krbar{padding-top:8px;padding-bottom:8px;font-size:12.5px!important}
+ .krbar p{flex:1 1 auto;order:2;font-size:12.5px!important}
+ .krbar a{font-size:12.5px!important}
+ .krbar a.krbar__hub{order:3;margin-left:auto}
+}
+/* --- 폰(375px) 안전장치: 1fr 그리드·고정폭 표가 가로를 넘기지 않게 --- */
+@media(max-width:900px){
+ .kpis,.grid,.grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+.tw-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw-wrap table{max-width:none}
+@media(max-width:560px){
+ .tbl th,.tbl td{padding:8px 7px}
+ .tbl .r,.tbl .c{white-space:nowrap}
+ .card,.kpi,header.hero,.wrap{max-width:100%}
+ input,select,textarea{max-width:100%}
+}
+.tblhint{font-size:11.5px;font-weight:700;color:#6B7280;margin:0 0 6px;letter-spacing:-.01em}
+</style>
+</head><body>
+<div class="krbar" role="navigation" aria-label="웹툴 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/focus-pomodoro-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../#new-kits">🛠 신작 웹툴 12종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 바로 열기 · 💻 PC는 ZIP</p></div>
+<script id="krbar-script">(function(){try{function wrap(){var ts=document.querySelectorAll("table");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.closest(".krbar"))continue;if(t.parentNode&&t.parentNode.className==="tw-wrap")continue;var d=document.createElement("div");d.className="tw-wrap";t.parentNode.insertBefore(d,t);d.appendChild(t);}}function run(){wrap();var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="\u2192 \ud45c\ub294 \uc606\uc73c\ub85c \ubc00\uc5b4 \uc11c \uc804\uccb4 \ubcf4\uae30";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
+<div class="wrap">
+<header class="hero"><span class="eyebrow">오프라인 · 설치 없음 · 모바일/PC 공용</span><h1>뽀모도로 집중 타이머·주간 회고 보드 키트</h1><p class="lede">25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.</p></header>
+<div class="card"><h2>사용법</h2><p>① 집중·휴식 길이와 오늘 쓸 수 있는 시간을 넣어 오늘 가능한 세션 수를 확인합니다. ② 방해 횟수를 넣어 한 주에 얼마나 날아가는지 계산합니다. ③ 주간 회고 점수로 다음 주에 고칠 한 가지를 정합니다.</p>
+<div class="tip">이 파일을 휴대폰 홈 화면에 저장하거나 즐겨찾기에 두면 인터넷 없이 씁니다.</div></div>
+<div class="card">
+<h2>① 하루 뽀모도로 설계</h2>
+<p class="hint">집중 길이와 휴식, 긴 휴식 주기를 정하면 오늘 몇 세션을 돌릴 수 있는지 계산됩니다.</p>
+<div class="field"><label for="f_focus">집중 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_focus" value="25" step="5" min="0"><span class="unit">분</span></div></div>
+<div class="field"><label for="f_shortb">짧은 휴식</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_shortb" value="5" step="1" min="0"><span class="unit">분</span></div></div>
+<div class="field"><label for="f_rounds">긴 휴식 전 세션 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_rounds" value="4" step="1" min="0"><span class="unit">회</span></div></div>
+<div class="field"><label for="f_longb">긴 휴식</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_longb" value="15" step="5" min="0"><span class="unit">분</span></div></div>
+<div class="field"><label for="f_avail">오늘 쓸 수 있는 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_avail" value="180" step="15" min="0"><span class="unit">분</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_cycle"><div class="k">한 사이클 길이</div><div class="v" id="o_cycle">—</div><div class="s" id="s_cycle"></div></div>
+<div class="kpi" id="k_sessions"><div class="k">오늘 가능한 세션</div><div class="v" id="o_sessions">—</div><div class="s" id="s_sessions"></div></div>
+<div class="kpi" id="k_focusMin"><div class="k">순 집중 시간</div><div class="v" id="o_focusMin">—</div><div class="s" id="s_focusMin"></div></div>
+<div class="kpi" id="k_totalMin"><div class="k">휴식 포함 소요</div><div class="v" id="o_totalMin">—</div><div class="s" id="s_totalMin"></div></div>
+</div></div>
+<div class="card">
+<h2>② 방해 비용 계산</h2>
+<p class="hint">방해를 받으면 원래 작업으로 돌아오는 데 평균 약 23분이 걸립니다. 하루 방해 횟수만 넣어 보세요.</p>
+<div class="field"><label for="f_hourly">내 시간의 시급 환산</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_hourly" value="30000" step="5000" min="0"><span class="unit">원</span></div></div>
+<div class="field"><label for="f_disturb">하루 방해 횟수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_disturb" value="6" step="1" min="0"><span class="unit">회</span></div></div>
+<div class="field"><label for="f_recover">방해 1회당 회복 시간</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_recover" value="23" step="1" min="0"><span class="unit">분</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_daily"><div class="k">하루 손실 시간</div><div class="v" id="o_daily">—</div><div class="s" id="s_daily"></div></div>
+<div class="kpi" id="k_weekly"><div class="k">주간 손실 시간</div><div class="v" id="o_weekly">—</div><div class="s" id="s_weekly"></div></div>
+<div class="kpi" id="k_yearly"><div class="k">연간 손실 시간</div><div class="v" id="o_yearly">—</div><div class="s" id="s_yearly"></div></div>
+<div class="kpi" id="k_cost"><div class="k">연간 환산 금액</div><div class="v" id="o_cost">—</div><div class="s" id="s_cost"></div></div>
+</div></div>
+<div class="card">
+<h2>③ 주간 회고 점수</h2>
+<p class="hint">일요일 저녁 5분. 이번 주 숫자만 넣고, 다음 주에 고칠 한 가지만 정하세요.</p>
+<div class="field"><label for="f_planned">계획 세션 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_planned" value="30" step="1" min="0"><span class="unit">세션</span></div></div>
+<div class="field"><label for="f_done">완료 세션 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_done" value="22" step="1" min="0"><span class="unit">세션</span></div></div>
+<div class="field"><label for="f_tasks">완료한 작업 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_tasks" value="7" step="1" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_carried">다음 주로 넘긴 작업 수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_carried" value="2" step="1" min="0"><span class="unit">개</span></div></div>
+<div class="field"><label for="f_breaks2">이번 주 방해 횟수</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_breaks2" value="18" step="1" min="0"><span class="unit">회</span></div></div>
+<div class="field"><label for="f_cond">컨디션 (1~5)</label>
+<div class="inp"><input type="number" inputmode="decimal" id="f_cond" value="3" step="1" min="0"><span class="unit">점</span></div></div>
+</div>
+<div class="card"><h2>계산 결과</h2><div class="kpis">
+<div class="kpi" id="k_rate"><div class="k">세션 달성률</div><div class="v" id="o_rate">—</div><div class="s" id="s_rate"></div></div>
+<div class="kpi" id="k_completion"><div class="k">작업 완료율</div><div class="v" id="o_completion">—</div><div class="s" id="s_completion"></div></div>
+<div class="kpi" id="k_score"><div class="k">회고 점수 (0~100)</div><div class="v" id="o_score">—</div><div class="s" id="s_score"></div></div>
+<div class="kpi" id="k_nextWeek"><div class="k">다음 주 권장 세션</div><div class="v" id="o_nextWeek">—</div><div class="s" id="s_nextWeek"></div></div>
+</div></div>
+<div class="card"><h2>계산 예시</h2><p>예) 집중 25분·휴식 5분·긴 휴식 15분(4세션마다), 오늘 180분 → 한 사이클 130분, 오늘 5세션·순 집중 125분·휴식 포함 160분. 하루 방해 6회 × 23분 = 하루 138분 → 주 11.5시간, 연 552시간(시급 3만 원이면 연 1,656만 원 상당). 주간 회고: 계획 30·완료 22·작업 7·이월 2·방해 18·컨디션 3 → 점수 68점, 다음 주 권장 30세션.</p></div>
+<div class="card"><h2>뽀모도로 기본 규칙과 조정</h2><div class="tscroll"><table><tbody><tr><td>25분 집중 / 5분 휴식</td><td>표준 — 가장 무난, 하루 6~8세션</td></tr><tr><td>50분 집중 / 10분 휴식</td><td>긴 호흡 — 글쓰기·코딩·편집</td></tr><tr><td>90분 집중 / 20분 휴식</td><td>딥워크 — 하루 1~2회, 휴식은 짧게 걷기</td></tr><tr><td>15분 집중 / 3분 휴식</td><td>시작이 어려울 때 — 작게 시작해 켜기</td></tr><tr><td>방해 1회의 회복 시간</td><td>평균 약 23분(작업 전환 연구) — 방해 횟수를 세는 것이 먼저</td></tr></tbody></table></div></div>
+<div class="card"><h2>체크리스트</h2><ul class="chk"><li><label><input type="checkbox" data-k="0"><span>아침에 오늘 집중 시간을 30분 단위로 정했다.</span></label></li><li><label><input type="checkbox" data-k="1"><span>휴대폰 알림을 끄거나 다른 방에 두었다.</span></label></li><li><label><input type="checkbox" data-k="2"><span>세션 시작 전에 '이 세션에서 끝낼 것' 한 문장을 적었다.</span></label></li><li><label><input type="checkbox" data-k="3"><span>방해가 오면 '나중에' 한 칸에 적고 돌아왔다.</span></label></li><li><label><input type="checkbox" data-k="4"><span>휴식 시간에는 화면 대신 몸을 움직였다.</span></label></li><li><label><input type="checkbox" data-k="5"><span>긴 휴식은 15~20분, 산책이나 스트레칭으로 썼다.</span></label></li><li><label><input type="checkbox" data-k="6"><span>하루에 몇 세션을 돌렸는지 숫자로 적었다.</span></label></li><li><label><input type="checkbox" data-k="7"><span>방해 횟수를 세어 주간 회고에 넣었다.</span></label></li><li><label><input type="checkbox" data-k="8"><span>일요일 저녁 5분, 주간 회고 점수를 매겼다.</span></label></li><li><label><input type="checkbox" data-k="9"><span>다음 주에 고칠 것 한 가지만 정했다.</span></label></li></ul></div>
+<div class="card"><div class="btns"><button class="primary" id="printBtn" type="button">인쇄 · PDF 저장</button><button id="copyBtn" type="button">결과 복사</button><button id="resetBtn" type="button">초기화</button><span class="hint" id="saved"></span></div><div class="hint">저장은 이 기기에만 됩니다. 인쇄로 보관하세요.</div></div>
+<footer>뽀모도로 집중 타이머·주간 회고 보드 키트 · © 2026 송중화 / Song Junghwa</footer></div>
+<script>window.KIT={"slug": "focus-pomodoro-kit", "panels": [{"fields": [{"id": "focus", "default": 25}, {"id": "shortb", "default": 5}, {"id": "rounds", "default": 4}, {"id": "longb", "default": 15}, {"id": "avail", "default": 180}], "outs": [{"id": "cycle", "label": "한 사이클 길이", "expr": "v.focus*v.rounds + v.shortb*Math.max(v.rounds-1,0) + v.longb", "fmt": "int", "suffix": "", "bands": []}, {"id": "sessions", "label": "오늘 가능한 세션", "expr": "(()=>{const c=Math.max(v.focus*v.rounds+v.shortb*Math.max(v.rounds-1,0)+v.longb,1);const f=Math.floor(v.avail/c);const left=v.avail-f*c;return f*v.rounds+Math.floor(left/Math.max(v.focus+v.shortb,1));})()", "fmt": "int", "suffix": "", "bands": []}, {"id": "focusMin", "label": "순 집중 시간", "expr": "(()=>{const c=Math.max(v.focus*v.rounds+v.shortb*Math.max(v.rounds-1,0)+v.longb,1);const f=Math.floor(v.avail/c);const left=v.avail-f*c;const s=f*v.rounds+Math.floor(left/Math.max(v.focus+v.shortb,1));return s*v.focus;})()", "fmt": "int", "suffix": "", "bands": [{"op": ">=", "v": 100, "tone": "good", "text": "오늘 집중 시간이 충분합니다."}, {"op": ">=", "v": 50, "tone": "warn", "text": "세션이 적습니다 — 방해를 하나만 줄여 보세요."}, {"op": "<", "v": 50, "tone": "bad", "text": "오늘은 1세션만 목표로. 작게 시작하세요."}]}, {"id": "totalMin", "label": "휴식 포함 소요", "expr": "(()=>{const c=Math.max(v.focus*v.rounds+v.shortb*Math.max(v.rounds-1,0)+v.longb,1);const f=Math.floor(v.avail/c);const left=v.avail-f*c;const s=f*v.rounds+Math.floor(left/Math.max(v.focus+v.shortb,1));return s*v.focus+Math.max(s-Math.floor(s/Math.max(v.rounds,1)),0)*v.shortb+Math.floor(s/Math.max(v.rounds,1))*v.longb;})()", "fmt": "int", "suffix": "", "bands": []}]}, {"fields": [{"id": "hourly", "default": 30000}, {"id": "disturb", "default": 6}, {"id": "recover", "default": 23}], "outs": [{"id": "daily", "label": "하루 손실 시간", "expr": "v.disturb*v.recover", "fmt": "int", "suffix": "", "bands": []}, {"id": "weekly", "label": "주간 손실 시간", "expr": "v.disturb*v.recover*5/60", "fmt": "dec1", "suffix": "", "bands": []}, {"id": "yearly", "label": "연간 손실 시간", "expr": "v.disturb*v.recover*5*48/60", "fmt": "int", "suffix": "", "bands": [{"op": ">=", "v": 200, "tone": "bad", "text": "연간 200시간 이상 — 최우선으로 줄일 대상입니다."}, {"op": ">=", "v": 60, "tone": "warn", "text": "한 달에 반나절이 방해로 사라집니다."}, {"op": "<", "v": 60, "tone": "good", "text": "양호합니다. 지금의 집중 환경을 유지하세요."}]}, {"id": "cost", "label": "연간 환산 금액", "expr": "v.disturb*v.recover*5*48/60*v.hourly", "fmt": "money", "suffix": "", "bands": []}]}, {"fields": [{"id": "planned", "default": 30}, {"id": "done", "default": 22}, {"id": "tasks", "default": 7}, {"id": "carried", "default": 2}, {"id": "breaks2", "default": 18}, {"id": "cond", "default": 3}], "outs": [{"id": "rate", "label": "세션 달성률", "expr": "v.done/Math.max(v.planned,1)*100", "fmt": "pct", "suffix": "", "bands": []}, {"id": "completion", "label": "작업 완료율", "expr": "v.tasks/Math.max(v.tasks+v.carried,1)*100", "fmt": "pct", "suffix": "", "bands": []}, {"id": "score", "label": "회고 점수 (0~100)", "expr": "Math.max(0, Math.min(100, (v.done/Math.max(v.planned,1))*100*0.4 + (v.tasks/Math.max(v.tasks+v.carried,1))*100*0.3 + Math.max(0,100-v.breaks2*3)*0.2 + Math.max(0,Math.min(5,v.cond))*20*0.1))", "fmt": "int", "suffix": "", "bands": [{"op": ">=", "v": 80, "tone": "good", "text": "잘 흘러간 한 주입니다. 같은 계획으로 한 주 더."}, {"op": ">=", "v": 60, "tone": "warn", "text": "나쁘지 않습니다. 방해 한 가지를 먼저 줄여 보세요."}, {"op": "<", "v": 60, "tone": "bad", "text": "계획을 10% 줄이고, 기상·시작 시간을 먼저 고정하세요."}]}, {"id": "nextWeek", "label": "다음 주 권장 세션", "expr": "Math.round(v.planned * ((v.done/Math.max(v.planned,1))*100*0.4 + (v.tasks/Math.max(v.tasks+v.carried,1))*100*0.3 + Math.max(0,100-v.breaks2*3)*0.2 + Math.max(0,Math.min(5,v.cond))*20*0.1 >= 80 ? 1.05 : ((v.done/Math.max(v.planned,1))*100*0.4 + (v.tasks/Math.max(v.tasks+v.carried,1))*100*0.3 + Math.max(0,100-v.breaks2*3)*0.2 + Math.max(0,Math.min(5,v.cond))*20*0.1 >= 60 ? 1 : 0.9)))", "fmt": "int", "suffix": "", "bands": []}]}]};window.STR={"reset": "초기화", "print": "인쇄 · PDF 저장", "copy": "결과 복사", "copied": "복사되었습니다", "saved": "저장됨"};
+
+(function(){
+  var K=window.KIT, S=window.STR, root=document;
+  function num(v){v=parseFloat(String(v).replace(/,/g,''));return isFinite(v)?v:0;}
+  function fmt(v,f){
+    if(!isFinite(v))v=0;
+    if(f==='pct')return (Math.round(v*10)/10)+'%';
+    if(f==='dec1')return (Math.round(v*10)/10).toFixed(1);
+    if(f==='dec2')return (Math.round(v*100)/100).toFixed(2);
+    if(f==='money')return Math.round(v).toLocaleString();
+    if(f==='int')return String(Math.round(v));
+    return String(v);
+  }
+  function vals(){
+    var o={};
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); o[f.id]= el?num(el.value):0;
+    });});
+    return o;
+  }
+  function paint(){
+    var v=vals();
+    K.panels.forEach(function(p){
+      p.outs.forEach(function(o){
+        var el=root.getElementById('o_'+o.id); if(!el)return;
+        var val; try{ val=new Function('v','with(Math){return ('+o.expr+')}')(v); }catch(e){ val=NaN; }
+        el.textContent=fmt(val,o.fmt||'int')+(o.suffix||'');
+        var box=root.getElementById('k_'+o.id);
+        if(box && o.bands){
+          box.className='kpi';
+          var chosen=null;
+          o.bands.forEach(function(b){
+            if(chosen)return;
+            var hit=false;
+            if(b.op==='<')hit=val<b.v; else if(b.op==='<=')hit=val<=b.v;
+            else if(b.op==='>')hit=val>b.v; else if(b.op==='>=')hit=val>=b.v;
+            else if(b.op==='==')hit=Math.abs(val-b.v)<1e-9;
+            if(hit)chosen=b;
+          });
+          if(chosen){ box.className='kpi '+(chosen.tone||'good');
+            var s=root.getElementById('s_'+o.id); if(s)s.textContent=chosen.text;
+          }
+        }
+      });
+    });
+    try{localStorage.setItem('kit24:'+K.slug,JSON.stringify(v));}catch(e){}
+    var st=root.getElementById('saved'); if(st){st.textContent=S.saved; setTimeout(function(){st.textContent='';},1200);}
+  }
+  K.panels.forEach(function(p){p.fields.forEach(function(f){
+    var el=root.getElementById('f_'+f.id); if(!el)return;
+    el.addEventListener('input',paint); el.addEventListener('change',paint);
+  });});
+  try{
+    var saved=localStorage.getItem('kit24:'+K.slug);
+    if(saved){var sv=JSON.parse(saved); for(var k in sv){var el=root.getElementById('f_'+k); if(el)el.value=sv[k];}}
+  }catch(e){}
+  var rb=root.getElementById('resetBtn');
+  if(rb)rb.addEventListener('click',function(){
+    K.panels.forEach(function(p){p.fields.forEach(function(f){
+      var el=root.getElementById('f_'+f.id); if(el)el.value=f.default;
+    });});
+    root.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=false;});
+    try{localStorage.removeItem('kit24:'+K.slug);}catch(e){}
+    paint();
+  });
+  var pb=root.getElementById('printBtn');
+  if(pb)pb.addEventListener('click',function(){window.print();});
+  var cb=root.getElementById('copyBtn');
+  if(cb)cb.addEventListener('click',function(){
+    var lines=[];
+    K.panels.forEach(function(p){p.outs.forEach(function(o){
+      var el=root.getElementById('o_'+o.id); if(el)lines.push(o.label+': '+el.textContent);
+    });});
+    var txt=lines.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    cb.textContent=S.copied; setTimeout(function(){cb.textContent=S.copy;},1400);
+  });
+  root.querySelectorAll('input[type=checkbox]').forEach(function(c){
+    var key='kit24:chk:'+K.slug+':'+c.getAttribute('data-k');
+    try{ if(localStorage.getItem(key)==='1')c.checked=true; }catch(e){}
+    c.addEventListener('change',function(){ try{localStorage.setItem(key,c.checked?'1':'0');}catch(e){} });
+  });
+  paint();
+})();
+</script><script>/*! table scroll helper v1.1 - wide tables scroll sideways on a phone */
+(function(){
+  function fix(t){
+    var p=t.parentNode; if(!p) return;
+    var tag=p.tagName?p.tagName.toLowerCase():'';
+    if(tag==='td'||tag==='th'||tag==='tr'||tag==='tbody'||tag==='thead') return;
+    var cl=p.classList;
+    if(!(cl&&(cl.contains('tw')||cl.contains('tscroll')||cl.contains('sheetwrap')))){
+      var d=document.createElement('div'); d.className='tscroll';
+      p.insertBefore(d,t); d.appendChild(t);
+    }
+    /* a table with four or more columns needs room: give it a floor and let
+       the scroll container above carry the overflow instead of squeezing cells */
+    try{
+      var cols=(t.rows&&t.rows[0])?t.rows[0].cells.length:0;
+      if(window.innerWidth<=720&&cols>=4){
+        var need=cols*86, cur=parseFloat(getComputedStyle(t).minWidth)||0;
+        if(cur<need) t.style.minWidth=Math.min(need,900)+'px';
+      }
+    }catch(e){}
+  }
+  function w(){var t=document.getElementsByTagName('table'),i;
+    for(i=0;i<t.length;i++) fix(t[i]);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',w);}else{w();}
+})();
+</script>
+
+
+
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">독자 전용 보너스 시트와 업데이트</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">이 책을 사신 분은 누구나 받습니다 — 리뷰를 썼는지와 상관없습니다.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>신청</b> — korenart2030@gmail.com 으로 메일 <span style="color:#5f6875">제목: BONUS · 뽀모도로 집중 타이머·주간 회고 보드 키트</span></li><li style="margin:6px 0"><b>내려받기</b> — korenart.kr/store/free/ <span style="color:#5f6875">무료 체험판 3종과 최신 안내</span></li><li style="margin:6px 0"><b>업데이트</b> — 새 판·수정 사항이 나오면 <span style="color:#5f6875">신청한 주소로만 발송</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">보내드리는 『지시문 스왑 시트(A4 1장)』는 이 키트의 표와 체크리스트를 인쇄용 A4 한 장으로 다시 짠 것입니다. 옆에 두고 매일 표시할 수 있습니다. 영업일 2일 안에 보냅니다.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=%ED%95%9C%EA%B5%AD%EC%96%B4" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">무료 보너스 신청 폼</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">정직한 리뷰가 큰 힘이 됩니다</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">리뷰는 어떤 대가도 없이 남겨 주세요. 별점이 낮아도 괜찮습니다. 스토어 정책상 리뷰와 혜택은 연결하지 않습니다 — 보너스는 리뷰를 쓰지 않아도 신청만 하면 드립니다.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">여기서 끝내지 마세요 — 이어지는 거미줄</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">같은 분야에서 다음에 볼 세 가지, 그리고 한 번에 묶는 방법.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">AI 업무 자동화 12 워크플로</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/ai-workflow.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/ai-workflow.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">AI 글쓰기로 월 100만 원 만드는 30일 파이프라인</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/ai-writing-income.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/ai-writing-income.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">하루 2시간이 남는 실전 시간 설계와 집중력 해킹</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/two-hour-focus.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/two-hour-focus.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">실무 키트 21종 전체 묶음팩 — $39.00 (키트당 약 $1.86) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">무료 체험판·무료 키트 3종: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15초 미리 듣기(4개국어 생활회화·오디오 동화): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">전체 목록과 언어별 가격: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">블로그·뉴스레터·유튜브를 운영 중이신가요? 이 자료를 소개하고 판매액의 40%를 자동 정산받으세요 → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+</body></html>
