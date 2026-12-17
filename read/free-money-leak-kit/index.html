@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[무료] 월 고정비·구독·숨은 지출 3분 진단 &amp; 절감 계산기 (2종) — 웹 바로보기 리더 | 압축 없이 폰에서 바로 · korenart.kr/read/free-money-leak-kit/</title>
+<meta name="description" content="여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절… 구독·고정비 누수 진단과 통신비·보험 절감 시뮬레이터 2종을 설치·회원가입 없이 브라우저에서 바로. 입력한 숫자는 서버로 전송되지 않습니다.">
+<style>*,*::before,*::after{box-sizing:border-box}
+:root{
+ --bg:#f6f7f4; --panel:#fff; --panel2:#f2f4ef; --text:#101a16; --muted:#5f6c66;
+ --line:#e0e5df; --accent:#0f6b5c; --accent2:#c2841a; --soft:#e6f2ee;
+ --good:#0b6f4f; --goodsoft:#e4f4ec; --warn:#a35a0b; --warnsoft:#fdf1de;
+ --bad:#b3261e; --badsoft:#fbe9e7; --radius:18px;
+ --shadow:0 1px 2px rgba(16,26,22,.05),0 14px 34px -22px rgba(16,26,22,.30);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16.5px;line-height:1.62;
+ font-family:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans CJK KR","Noto Sans JP","Noto Sans CJK JP","Noto Sans SC","Noto Sans CJK SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+ display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;letter-spacing:-.04em}
+.nav .tagpill{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--accent);
+ background:var(--soft);border-radius:999px;padding:6px 12px}
+.hero{padding:8px 0 4px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:7px 13px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;letter-spacing:-.032em;margin:0 0 12px;font-weight:850}
+.lede{margin:0;color:#3b4742;font-size:17px;line-height:1.62;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13.5px;font-weight:700;color:#41504a;background:var(--panel);border:1px solid var(--line);
+ border-radius:999px;padding:6px 12px}
+.summary{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 6px}
+.sumbox{background:linear-gradient(135deg,var(--accent),#0b4f45);color:#fff;border-radius:16px;padding:14px 16px;
+ display:flex;justify-content:space-between;align-items:baseline;gap:10px;box-shadow:0 14px 30px -22px var(--accent)}
+.sumbox .k{font-size:13.5px;opacity:.9;font-weight:700}
+.sumbox .v{font-size:26px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:20px 18px;margin:16px 0}
+.card>h2{font-size:19px;line-height:1.35;margin:0 0 8px;font-weight:850;letter-spacing:-.015em}
+.card>h3{font-size:16.5px;margin:20px 0 8px;font-weight:800}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.hint b{color:#2a3531}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.srow{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0;padding-bottom:2px}
+.srow .f{min-width:0}
+.srow .f.name{grid-column:1/-1}
+.srow label{display:block;font-size:12.5px;font-weight:750;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.inp{width:100%;min-width:0;min-height:46px;font:inherit;font-size:16px;padding:10px 12px;color:var(--text);
+ background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+ background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.inp:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.money{position:relative}
+.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.money .inp{padding-left:34px}
+.inpunit{display:flex;align-items:center;gap:8px;min-width:0}
+.inpunit input{flex:1 1 auto;min-width:0}
+.inpunit span{font-size:15px;font-weight:750;color:var(--muted);white-space:nowrap}
+.chkline{display:flex;align-items:center;gap:9px;min-height:46px;font-size:15px;font-weight:650;color:#33413b;cursor:pointer}
+.chkline input{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+button{font:inherit;font-size:15.5px;font-weight:750;min-height:46px;padding:10px 16px;border-radius:12px;
+ border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ghost{background:transparent}
+button:active{transform:translateY(1px)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0}
+.kpi .k{font-size:13px;font-weight:750;color:var(--muted);line-height:1.35}
+.kpi .v{font-size:22px;font-weight:850;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kpi.hl{background:var(--soft);border-color:#cfe4dd}
+.kpi.hl .v{color:var(--accent)}
+.grade{margin:14px 0 0;border-radius:14px;padding:13px 15px;font-size:15.5px;font-weight:750;line-height:1.45;
+ background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.grade.good{background:var(--goodsoft);border-color:#c6e6d6;color:var(--good)}
+.grade.warn{background:var(--warnsoft);border-color:#f0dcbb;color:var(--warn)}
+.grade.bad{background:var(--badsoft);border-color:#f3cdc9;color:var(--bad)}
+.grade .f{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+.prio{margin-top:8px}
+.pitem{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"rank name amount" "rank reason action";
+ gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pitem:last-child{border-bottom:0}
+.pitem .rank{grid-area:rank;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);
+ display:grid;place-items:center;font-weight:850;font-size:14px}
+.pitem .nm{grid-area:name;font-weight:800;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.pitem .am{grid-area:amount;font-weight:850;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pitem .rs{grid-area:reason;font-size:13px;color:var(--muted);line-height:1.4}
+.pitem .ac{grid-area:action;justify-self:end;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ac.cancel{background:var(--badsoft);color:var(--bad)}
+.ac.down{background:var(--warnsoft);color:var(--warn)}
+.ac.keep{background:var(--goodsoft);color:var(--good)}
+.pitem.top .rank{background:var(--accent);color:#fff}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:15px;background:var(--panel2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .lbl{fill:var(--muted);font-size:11px}
+.chart .ba{fill:var(--accent);opacity:.35}
+.chart .bb{fill:var(--accent)}
+.chart .vl{fill:var(--text);font-size:11px;font-weight:700}
+.block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.block:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.block h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 4px;font-weight:850}
+.block h3 .n{width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;display:grid;place-items:center;font-weight:850}
+.r3{display:grid;grid-template-columns:1fr;gap:10px}
+.res{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.res .k{font-size:13px;color:var(--muted);font-weight:700}
+.res .v{font-size:19px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res .v.good{color:var(--good)}
+.res .v.warn{color:var(--warn)}
+.insrow{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.insrow:last-child{border-bottom:0}
+.insrow .lb{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:650;cursor:pointer;min-height:44px;line-height:1.4}
+.insrow .lb input{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.insrow .amt{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);white-space:nowrap}
+.insrow .amt input{width:104px;min-height:42px;text-align:right;font-size:15px}
+.liferow{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.liferow:last-child{border-bottom:0}
+.liferow .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.liferow .top b{font-size:15.5px}
+.liferow .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.liferow .out{font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.planhdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.planmeta{font-size:13.5px;color:var(--muted)}
+.printonly{display:none}
+.plancards{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pcard{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--panel2)}
+.pcard .ptop{display:flex;align-items:baseline;gap:9px}
+.pcard .pn{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;
+ font-weight:850;display:grid;place-items:center;flex:0 0 auto;align-self:center}
+.pcard .pt{flex:1;min-width:0;font-weight:750;font-size:15.5px;line-height:1.4}
+.pcard .pa{font-weight:850;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard .pbot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-left:31px}
+.pcard .pd{font-size:13px;color:var(--muted);font-weight:700}
+.pcard .pcb{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.pcard .pcb i{width:16px;height:16px;border:1.6px solid #7c8a83;border-radius:4px;display:inline-block}
+table.plan{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;table-layout:fixed}
+table.plan td:nth-child(1),table.plan th:nth-child(1){width:30px}
+table.plan td:nth-child(3),table.plan th:nth-child(3){width:92px}
+table.plan td:nth-child(4),table.plan th:nth-child(4){width:58px;white-space:nowrap}
+table.plan td:nth-child(5),table.plan th:nth-child(5){width:38px}
+table.plan th,table.plan td{border:1px solid #d9ded8;padding:8px 9px;text-align:left;vertical-align:top}
+table.plan th{background:#eef3ef;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:#47554e}
+table.plan td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.plan td.cb{text-align:center;width:44px}
+table.plan .box{display:inline-block;width:15px;height:15px;border:1.6px solid #7c8a83;border-radius:3px}
+.plansum{margin:10px 0 0;font-size:14.5px;color:#2d3a34}
+.about p{margin:0 0 10px;font-size:15.5px;color:#3c4943;line-height:1.65}
+.paid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.paid .pc{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--panel2)}
+.paid .pc b{font-size:15.5px}
+.paid .pc span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.paidnote{font-size:13.5px;color:var(--muted);margin-top:12px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+ background:#101a16;color:#fff;padding:10px 16px;border-radius:11px;font-size:14.5px;font-weight:700;
+ transition:opacity .2s,transform .2s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){
+ .summary{grid-template-columns:repeat(3,1fr)}
+ .srow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr)}
+ .srow .f.name{grid-column:auto}
+ .srow .f.alt{grid-column:1/-1}
+ .r3{grid-template-columns:repeat(3,1fr)}
+ .kpis{grid-template-columns:repeat(4,1fr)}
+ .paid{grid-template-columns:repeat(3,1fr)}
+ .grid2{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){
+ .srow{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1fr)}
+ .srow .f.alt{grid-column:auto}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ body{background:#fff;font-size:11.5pt;line-height:1.5}
+ .wrap{max-width:none;padding:0}
+ .noprint{display:none!important}
+ .toast{display:none!important}
+ .card{box-shadow:none;border:0;padding:0;margin:0 0 8mm}
+ .card>h2{font-size:14pt}
+ .summary{display:none}
+ .planpane{break-before:page}
+ .printonly{display:table!important}
+ .plancards{display:none!important}
+ table.plan{font-size:10pt}
+ table.plan th,table.plan td{padding:6px 7px}
+ h1{font-size:20pt}
+ .kpis{grid-template-columns:repeat(4,1fr)}
+ .kpi{border:1px solid #ccc;background:#fff}
+ .grade{border:1px solid #bbb}
+ .pitem{break-inside:avoid}
+ .chips{display:none}
+}</style>
+<link rel="canonical" href="https://korenart.kr/read/free-money-leak-kit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[무료] 월 고정비·구독·숨은 지출 3분 진단 &amp; 절감 계산기 (2종) — 웹 바로보기 리더">
+<meta property="og:description" content="여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절… 구독·고정비 누수 진단과 통신비·보험 절감 시뮬레이터 2종을 설치·회원가입 없이 브라우저에서 바로. 입력한 숫자는 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://korenart.kr/read/free-money-leak-kit/">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/free-money-leak-kit-kr.webp">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"[무료] 월 고정비·구독·숨은 지출 3분 진단 &amp; 절감 계산기 (2종)","bookFormat":"https://schema.org/EBook","inLanguage":"ko","url":"https://korenart.kr/read/free-money-leak-kit/","publisher":{"@type":"Organization","name":"KORENART"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW","url":"https://korenart.kr/store/p/ko/free-money-leak-kit.html","availability":"https://schema.org/InStock"}}</script>
+</head>
+<body>
+<style id="rtop-css">
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:8px 12px;font:700 12.5px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.rtop a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2;background:rgba(255,255,255,.13);border-radius:999px;padding:3px 10px}
+.rtop a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.rtop a.rtop__hub{background:#1D4E89}
+.rtop p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2!important;font-weight:600;
+ font-size:11.5px!important;line-height:1.5!important}
+@media(min-width:760px){ .rtop{padding:7px max(12px, calc((100% - 820px)/2))} .rtop p{flex:1 1 auto;order:2;font-size:12px!important} }
+</style>
+<div class="rtop" role="navigation" aria-label="웹 바로보기 안내"><a href="https://korenart.kr/store/p/ko/free-money-leak-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="rtop__hub" href="../#free3">🎁 무료 3종 전체</a><a href="../">📚 웹 바로보기 전체 · 113종</a><p>💸 0원 · 회원가입 없이 바로 · 📱 폰·태블릿 바로 열기 · 🔒 입력값은 기기 안에서만 계산</p></div>
+<div class="wrap">
+<header class="nav noprint">
+  <div class="brand"><span class="logo">SB</span><span>SoloBiz Tools</span></div>
+  <span class="tagpill">무료 체험판 · 도구 2종 완결</span>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">무료 체험판 · 도구 2종 완결</div>
+  <h1>월 고정비·구독·숨은 지출<br>3분 진단 &amp; 절감 계산기</h1>
+  <p class="lede">빠져나가는 돈은 대개 큰 지출이 아니라, 기억나지 않는 작은 자동결제에서 시작됩니다. 여덟 줄만 적으면 월·연 낭비액과 5년 기회비용, 그리고 <b>무엇부터 해지할지</b>까지 자동으로 나옵니다.</p>
+  <div class="chips"><span>오프라인 작동</span><span>설치 없음</span><span>휴대폰·PC 공용</span><span>A4 인쇄</span></div>
+  <div class="summary noprint">
+    <div class="sumbox"><span class="k">월 낭비 후보</span><span class="v" id="s_waste">—</span></div>
+    <div class="sumbox"><span class="k">연 절감 가능액</span><span class="v" id="s_year">—</span></div>
+    <div class="sumbox"><span class="k">5년 기회비용</span><span class="v" id="s_fv">—</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3분이면 끝납니다. 이 순서대로만 하세요.</h2>
+  <div class="about"><p><b>①</b> 지금 자동결제되는 것을 떠올리는 대로 적습니다. 금액이 정확하지 않아도 됩니다.</p><p><b>②</b> 만족도를 1~5로 표시합니다. 이게 해지 우선순위를 정합니다.</p><p><b>③</b> 아래 절감 시뮬레이터에서 통신비·보험·생활비를 조정합니다.</p><p><b>④</b> 맨 아래 실행표를 A4로 인쇄해 냉장고에 붙입니다.</p></div>
+</section>
+
+<section class="card" id="tool1">
+  <h2>① 구독·고정비 누수 진단</h2>
+  <p class="hint">자동결제되는 것 8개까지. 모르면 ‘대략’으로 적으세요. 정확한 금액보다 <b>개수와 만족도</b>가 중요합니다.</p>
+  <div id="rows"><div class="srow"><div class="f name"><label for="n0">서비스 이름</label><input class="inp" type="text" id="n0" value="넷플릭스" placeholder="서비스 이름"></div><div class="f"><label for="a0">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a0" value="17000"></div></div><div class="f"><label for="m0">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m0" value="24"></div><div class="f"><label for="s0">만족도</label><select class="inp" id="s0"><option value="1">1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3" selected>3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c0"><input type="checkbox" id="c0"> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n1">서비스 이름</label><input class="inp" type="text" id="n1" value="유튜브 프리미엄" placeholder="서비스 이름"></div><div class="f"><label for="a1">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a1" value="14900"></div></div><div class="f"><label for="m1">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m1" value="18"></div><div class="f"><label for="s1">만족도</label><select class="inp" id="s1"><option value="1">1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4" selected>4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c1"><input type="checkbox" id="c1"> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n2">서비스 이름</label><input class="inp" type="text" id="n2" value="쿠팡 와우 멤버십" placeholder="서비스 이름"></div><div class="f"><label for="a2">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a2" value="7890"></div></div><div class="f"><label for="m2">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m2" value="30"></div><div class="f"><label for="s2">만족도</label><select class="inp" id="s2"><option value="1">1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4" selected>4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c2"><input type="checkbox" id="c2"> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n3">서비스 이름</label><input class="inp" type="text" id="n3" value="네이버 플러스 멤버십" placeholder="서비스 이름"></div><div class="f"><label for="a3">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a3" value="4900"></div></div><div class="f"><label for="m3">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m3" value="12"></div><div class="f"><label for="s3">만족도</label><select class="inp" id="s3"><option value="1" selected>1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c3"><input type="checkbox" id="c3" checked> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n4">서비스 이름</label><input class="inp" type="text" id="n4" value="헬스장" placeholder="서비스 이름"></div><div class="f"><label for="a4">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a4" value="89000"></div></div><div class="f"><label for="m4">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m4" value="3"></div><div class="f"><label for="s4">만족도</label><select class="inp" id="s4"><option value="1" selected>1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c4"><input type="checkbox" id="c4"> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n5">서비스 이름</label><input class="inp" type="text" id="n5" value="정수기 렌탈" placeholder="서비스 이름"></div><div class="f"><label for="a5">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a5" value="32900"></div></div><div class="f"><label for="m5">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m5" value="36"></div><div class="f"><label for="s5">만족도</label><select class="inp" id="s5"><option value="1">1 · 불만</option><option value="2" selected>2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c5"><input type="checkbox" id="c5"> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n6">서비스 이름</label><input class="inp" type="text" id="n6" value="밀리의 서재" placeholder="서비스 이름"></div><div class="f"><label for="a6">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a6" value="9900"></div></div><div class="f"><label for="m6">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m6" value="8"></div><div class="f"><label for="s6">만족도</label><select class="inp" id="s6"><option value="1" selected>1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3">3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c6"><input type="checkbox" id="c6" checked> 대체 서비스 있음</label></div></div>
+<div class="srow"><div class="f name"><label for="n7">서비스 이름</label><input class="inp" type="text" id="n7" value="" placeholder="서비스 이름"></div><div class="f"><label for="a7">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="a7" value=""></div></div><div class="f"><label for="m7">몇 개월째</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m7" value=""></div><div class="f"><label for="s7">만족도</label><select class="inp" id="s7"><option value="1">1 · 불만</option><option value="2">2 · 아쉬움</option><option value="3" selected>3 · 보통</option><option value="4">4 · 만족</option><option value="5">5 · 아주 좋음</option></select></div><div class="f alt"><label class="chkline" for="c7"><input type="checkbox" id="c7"> 대체 서비스 있음</label></div></div></div>
+  <div class="btns noprint">
+    <button type="button" id="fillBtn">예시로 채우기</button>
+    <button type="button" id="clearBtn" class="ghost">비우기</button>
+  </div>
+  <div class="block">
+    <div class="kpis">
+      <div class="kpi"><div class="k">월 고정비 합계</div><div class="v" id="k_total">—</div></div>
+      <div class="kpi hl"><div class="k">월 낭비 후보</div><div class="v" id="k_waste">—</div></div>
+      <div class="kpi"><div class="k">연 낭비</div><div class="v" id="k_year">—</div></div>
+      <div class="kpi"><div class="k">5년 기회비용</div><div class="v" id="k_fv">—</div><div class="s" id="k_fv_s"></div></div>
+    </div>
+    <div class="grade" id="grade">여덟 칸을 채우면 등급이 나옵니다</div>
+  </div>
+  <div class="block">
+    <h3>해지 우선순위 (자동 계산)</h3>
+    <div class="prio" id="prio"></div>
+  </div>
+  <div class="block">
+    <h3>5년 누적: 그냥 새게 둘 때 vs 되찾아 굴릴 때</h3>
+    <div id="chart"></div>
+  </div>
+</section>
+
+<section class="card" id="tool2">
+  <h2>② 통신비·보험·생활비 절감 시뮬레이터</h2>
+  <p class="hint">세 덩어리만 조정하면 됩니다. 각 칸은 지금 상태를 적고, 오른쪽에서 줄일 방법을 고릅니다.</p>
+
+  <div class="block">
+    <h3><span class="n">1</span>통신비</h3>
+    <div class="r3">
+      <div><label for="t_cur">지금 월 요금</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="t_cur" value="0"></div></div>
+      <div><label for="t_data">월 데이터 사용량</label><div class="inpunit"><input class="inp" type="number" inputmode="numeric" min="0" max="200" step="1" id="t_data" value="0"><span>GB</span></div></div>
+      <div><label for="t_remain">약정 남은 개월</label><div class="inpunit"><input class="inp" type="number" inputmode="numeric" min="0" max="36" step="1" id="t_remain" value="0"><span>개월</span></div></div>
+    </div>
+    <div class="r3" style="margin-top:12px">
+      <div class="res"><div class="k">같은 사용량 기준 예상 요금</div><div class="v" id="t_est">—</div></div>
+      <div class="res"><div class="k">월 절감</div><div class="v good" id="t_save">—</div></div>
+      <div class="res"><div class="k">지금 바꾸면 위약금 추정</div><div class="v" id="t_pen">—</div></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">데이터 사용량으로 알뜰폰·자급제 요금을 추정했습니다. 약정이 남아 있으면 위약금을 먼저 확인하세요.</p>
+  </div>
+
+  <div class="block">
+    <h3><span class="n">2</span>보험·멤버십 중복</h3>
+    <p class="hint">해당되는 것만 체크하세요. 금액은 평균적인 중복 보험료 추정치이며 직접 고칠 수 있습니다.</p>
+    <div id="insbox"><div class="insrow"><label class="lb" for="i0"><input type="checkbox" id="i0" checked> <span>실손보험이 두 개 이상</span></label><div class="amt"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="ia0" value="12000"></div></div>
+<div class="insrow"><label class="lb" for="i1"><input type="checkbox" id="i1"> <span>자동차 운전자보험 중복 특약</span></label><div class="amt"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="ia1" value="5000"></div></div>
+<div class="insrow"><label class="lb" for="i2"><input type="checkbox" id="i2"> <span>여행자보험 상시 가입</span></label><div class="amt"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="ia2" value="3000"></div></div>
+<div class="insrow"><label class="lb" for="i3"><input type="checkbox" id="i3"> <span>어린이보험이 성인까지 유지</span></label><div class="amt"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="ia3" value="20000"></div></div></div>
+  </div>
+
+  <div class="block">
+    <h3><span class="n">3</span>생활비</h3>
+    <p class="hint">줄일 수 있는 비율을 고르면 절감액이 계산됩니다. ‘0%’는 건드리지 않겠다는 뜻입니다.</p>
+    <div id="lifebox"><div class="liferow"><div class="top"><b>배달·외식</b><span class="out" id="lo0"></span></div><div class="row2"><div><label for="l0">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="l0" value="240000"></div></div><div><label for="lp0">줄일 비율</label><select class="inp" id="lp0"><option value="0">0%</option><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option><option value="50">50%</option><option value="70">70%</option><option value="100">100%</option></select></div></div></div>
+<div class="liferow"><div class="top"><b>커피·간식</b><span class="out" id="lo1"></span></div><div class="row2"><div><label for="l1">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="l1" value="90000"></div></div><div><label for="lp1">줄일 비율</label><select class="inp" id="lp1"><option value="0">0%</option><option value="20">20%</option><option value="30">30%</option><option value="40" selected>40%</option><option value="50">50%</option><option value="70">70%</option><option value="100">100%</option></select></div></div></div>
+<div class="liferow"><div class="top"><b>정기배송·멤버십</b><span class="out" id="lo2"></span></div><div class="row2"><div><label for="l2">월 금액</label><div class="money"><span>₩</span><input class="inp" type="number" inputmode="numeric" min="0" step="1000" id="l2" value="40000"></div></div><div><label for="lp2">줄일 비율</label><select class="inp" id="lp2"><option value="0">0%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option><option value="70">70%</option><option value="100" selected>100%</option></select></div></div></div></div>
+  </div>
+
+  <div class="block">
+    <div class="kpis">
+      <div class="kpi hl"><div class="k">월 절감 합계</div><div class="v" id="m_sum">—</div></div>
+      <div class="kpi"><div class="k">연 절감</div><div class="v" id="m_year">—</div></div>
+      <div class="kpi"><div class="k">5년 (재투자 시)</div><div class="v" id="m_fv">—</div></div>
+      <div class="kpi"><div class="k">5년 (단순 합계)</div><div class="v" id="m_simple">—</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="card planpane">
+  <div class="planhdr">
+    <h2>③ 실행표 — A4로 인쇄해 붙이세요</h2>
+    <div class="planmeta" id="planwhen"></div>
+  </div>
+  <p class="hint">진단 결과가 그대로 할 일 목록이 됩니다. 위에서 세 개만 골라 7일 안에 처리하세요.</p>
+  <div class="plancards" id="plancards"></div>
+  <table class="plan printonly">
+    <thead><tr><th>#</th><th>할 일</th><th>예상 월 절감</th><th>기한</th><th>체크</th></tr></thead>
+    <tbody id="planbody"></tbody>
+  </table>
+  <p class="plansum" id="plansum"></p>
+  <p class="hint">이 표는 인쇄하면 A4 한 장에 들어갑니다. 체크한 날짜를 적어 두면 실제 절감액이 확인됩니다.</p>
+  <div class="btns noprint">
+    <button type="button" class="primary" id="printBtn">A4 인쇄 / PDF 저장</button>
+    <button type="button" id="copyBtn">결과 복사</button>
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+  </div>
+  <p class="hint noprint" style="margin:10px 0 0">인쇄는 브라우저의 ‘PDF로 저장’을 선택하면 파일로 남습니다.</p>
+</section>
+
+<section class="card about">
+  <h2>왜 이걸 무료로 드릴까요</h2>
+  <p>이 계산기는 유료 키트에서 쓰는 계산 엔진을 그대로 담았습니다. 무료판은 <b>두 도구</b>로 끝나지만, 유료 본품은 같은 방식으로 세금·부가세, 사업 손익, 현금흐름까지 이어집니다.</p><p><b>먼저 써 보고 판단하세요.</b> 숫자가 실제로 달라지지 않으면 사지 않으셔도 됩니다.</p>
+  <h3 style="margin:18px 0 8px">이어서 쓰고 싶다면 (유료 본품)</h3>
+  <div class="paid"><div class="pc"><b>구독 해지 키트</b><span>해지 문장·환불 요청·재협상 대본까지 12종</span></div><div class="pc"><b>돈이 새는 12곳</b><span>고정비·수수료·세금 누수 점검표</span></div><div class="pc"><b>월급 분배 플랜</b><span>월급 실수령액을 6계좌로 나누는 자동 배분</span></div></div>
+  <p class="paidnote">SoloBiz Tools · korenart.kr/store · 무료판은 계속 무료입니다.</p>
+</section>
+
+<footer><span>오프라인 · 설치 없음 · 휴대폰/PC 공용</span><span>무료 체험판 v1.0 · © 2026 송중화 / Song Junghwa</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.K={"lang": "kr", "loc": "ko-KR", "sym": "₩", "rate": 0.05, "rows": [["넷플릭스", 17000, 24, 3, false], ["유튜브 프리미엄", 14900, 18, 4, false], ["쿠팡 와우 멤버십", 7890, 30, 4, false], ["네이버 플러스 멤버십", 4900, 12, 1, true], ["헬스장", 89000, 3, 1, false], ["정수기 렌탈", 32900, 36, 2, false], ["밀리의 서재", 9900, 8, 1, true], ["", 0, 0, 3, false]], "tel": {"cur": 55000, "data": 8, "remain": 6, "tiers": [[3, 12000], [10, 22000], [999, 33000]]}, "ins": [["실손보험이 두 개 이상", 12000, true], ["자동차 운전자보험 중복 특약", 5000, false], ["여행자보험 상시 가입", 3000, false], ["어린이보험이 성인까지 유지", 20000, false]], "life": [["배달·외식", 240000, 30], ["커피·간식", 90000, 40], ["정기배송·멤버십", 40000, 100]], "t": {"badge": "무료 체험판 · 도구 2종 완결", "title": "월 고정비·구독·숨은 지출<br>3분 진단 &amp; 절감 계산기", "lede": "빠져나가는 돈은 대개 큰 지출이 아니라, 기억나지 않는 작은 자동결제에서 시작됩니다. 여덟 줄만 적으면 월·연 낭비액과 5년 기회비용, 그리고 <b>무엇부터 해지할지</b>까지 자동으로 나옵니다.", "t1_fill": "예시로 채우기", "kpi1": "월 고정비 합계", "kpi2": "월 낭비 후보", "kpi3": "연 낭비", "kpi4": "5년 기회비용", "kpi4s": "연 {r} 가정 · 재투자 시", "grade_wait": "여덟 칸을 채우면 등급이 나옵니다", "grade_good": "양호 — 새는 돈이 적습니다", "grade_warn": "주의 — 3개월이면 체감됩니다", "grade_bad": "개선 필요 — 이대로면 5년에 큰 차이", "grade_formula": "고정비의 {q}%가 새는 중", "prio_title": "해지 우선순위 (자동 계산)", "prio_empty": "항목을 채우면 우선순위가 자동으로 정렬됩니다.", "act_cancel": "즉시 해지", "act_down": "다운그레이드", "act_keep": "유지 · 요금 점검", "why_sat": "만족도", "why_months": "개월째", "why_alt": "대체 있음", "chart_title": "5년 누적: 그냥 새게 둘 때 vs 되찾아 굴릴 때", "chart_a": "새게 두면", "chart_b": "되찾아 굴리면", "chart_year": "년", "t2_title": "② 통신비·보험·생활비 절감 시뮬레이터", "tel_title": "통신비", "tel_cur": "지금 월 요금", "tel_est": "같은 사용량 기준 예상 요금", "tel_sw": "알뜰폰·자급제로 전환", "kpi_m1": "월 절감 합계", "kpi_m2": "연 절감", "kpi_m3": "5년 (재투자 시)", "kpi_m4": "5년 (단순 합계)", "plan_table_head": ["#", "할 일", "예상 월 절감", "기한", "체크"], "plan_due": ["7일", "14일", "30일"], "plan_empty": "진단을 채우면 실행표가 자동으로 만들어집니다.", "copy_done": "복사했습니다"}};</script>
+<script>(function(){
+  var K=window.K, $=function(id){return document.getElementById(id);};
+  function num(el,d){ if(!el) return d||0; var v=parseFloat(String(el.value).replace(/[,\s]/g,'')); return isFinite(v)?v:(d||0); }
+  var nf=new Intl.NumberFormat(K.loc,{maximumFractionDigits:0});
+  function money(v){ v=Math.round(v||0); var s=nf.format(Math.abs(v)); return (v<0?'-':'')+K.sym+s; }
+  function pct1(v){ return (Math.round(v*10)/10)+'%'; }
+  function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  var KEY='fmlk:'+K.lang, ROWS=K.rows.length;
+
+  function readRows(){
+    var out=[];
+    for(var i=0;i<ROWS;i++){
+      out.push({name:($('n'+i)||{}).value||'', amount:num($('a'+i)), months:num($('m'+i)),
+                sat:parseInt(($('s'+i)||{}).value,10)||3, alt:!!(($('c'+i)||{}).checked)});
+    }
+    return out;
+  }
+  function wasteWeight(sat){ return [1,0.75,0.45,0.15,0][Math.max(1,Math.min(5,sat))-1]; }
+  function fv(monthly,months,rate){ var i=rate/12; if(!i) return monthly*months;
+    return monthly*((Math.pow(1+i,months)-1)/i); }
+
+  var state={};
+  function diag(){
+    var rows=readRows(), total=0, waste=0, items=[];
+    rows.forEach(function(r){
+      if(!r.name && !r.amount) return;
+      total+=r.amount;
+      var w=wasteWeight(r.sat), leak=r.amount*w;
+      waste+=leak;
+      items.push({name:r.name||'—', amount:r.amount, months:r.months, sat:r.sat, alt:r.alt, leak:leak,
+                  year:leak*12, life:leak*Math.max(0,r.months)});
+    });
+    items.sort(function(a,b){ return b.year-a.year || b.life-a.life; });
+    return {rows:rows,total:total,waste:waste,items:items,
+            year:waste*12, fv5:fv(waste,60,K.rate), sum60:waste*60};
+  }
+  function gradeOf(d){
+    if(d.total<=0 || d.items.length===0) return {cls:'',text:K.t.grade_wait,sub:''};
+    var r=d.waste/d.total*100;
+    var cls = r<5?'good':(r<12?'warn':'bad');
+    var text= r<5?K.t.grade_good:(r<12?K.t.grade_warn:K.t.grade_bad);
+    var q=String(Math.round(r*10)/10);
+    return {cls:cls,text:text,sub:K.t.grade_formula.replace('{p}',q).replace('{q}',q)};
+  }
+  function actionOf(it){
+    if(it.sat<=2) return ['cancel',K.t.act_cancel];
+    if(it.sat===3) return ['down',K.t.act_down];
+    return ['keep',K.t.act_keep];
+  }
+  function reasonOf(it){
+    var bits=[K.t.why_sat+' '+it.sat];
+    if(it.months>0) bits.push(it.months+K.t.why_months);
+    if(it.alt) bits.push(K.t.why_alt);
+    return bits.join(' · ');
+  }
+
+  function paintDiag(){
+    var d=diag(), g=gradeOf(d);
+    $('k_total').textContent=money(d.total);
+    $('k_waste').textContent=money(d.waste);
+    $('k_year').textContent=money(d.year);
+    $('k_fv').textContent=money(d.fv5);
+    $('k_fv_s').textContent=K.t.kpi4s.replace('{r}',(K.rate*100).toFixed(0));
+    var ge=$('grade'); ge.className='grade'+(g.cls?' '+g.cls:'');
+    ge.innerHTML=g.text+(g.sub?'<span class="f">'+g.sub+'</span>':'');
+    var top3=d.items.slice(0,3);
+    $('s_waste').textContent=money(d.waste);
+    $('s_year').textContent=money(d.year);
+    $('s_fv').textContent=money(d.fv5);
+
+    var host=$('prio');
+    if(!d.items.length){ host.innerHTML='<div class="empty">'+K.t.prio_empty+'</div>'; }
+    else{
+      host.innerHTML=d.items.map(function(it,ix){
+        var a=actionOf(it);
+        return '<div class="pitem'+(ix===0?' top':'')+'">'
+          +'<div class="rank">'+(ix+1)+'</div>'
+          +'<div class="nm">'+esc(it.name)+'</div>'
+          +'<div class="am">'+money(it.amount)+'</div>'
+          +'<div class="rs">'+esc(reasonOf(it))+'</div>'
+          +'<div class="ac '+a[0]+'">'+a[1]+'</div></div>';
+      }).join('');
+    }
+    drawChart(d);
+  }
+  function drawChart(d){
+    var W=640,H=210,pad={l:52,r:10,t:14,b:26};
+    var maxv=Math.max(d.sum60,d.fv5,1), iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+    var bw=iw/5*0.30, gap=iw/5;
+    var bars='';
+    for(var y=1;y<=5;y++){
+      var a=d.waste*12*y, b=fv(d.waste,12*y,K.rate);
+      var ha=a/maxv*ih, hb=b/maxv*ih, x=pad.l+gap*(y-1)+gap*0.5;
+      bars+='<rect class="ba" x="'+(x-bw-2)+'" y="'+(pad.t+ih-ha)+'" width="'+bw+'" height="'+ha+'" rx="3"/>';
+      bars+='<rect class="bb" x="'+(x+2)+'" y="'+(pad.t+ih-hb)+'" width="'+bw+'" height="'+hb+'" rx="3"/>';
+      bars+='<text class="lbl" x="'+(x+gap*0.0)+'" y="'+(H-8)+'" text-anchor="middle">'+y+K.t.chart_year+'</text>';
+      if(y===5) bars+='<text class="vl" x="'+(x+2+bw/2)+'" y="'+(pad.t+ih-hb-6)+'" text-anchor="middle">'+money(b)+'</text>';
+    }
+    for(var g=0;g<=3;g++){
+      var yy=pad.t+ih-(ih*g/3);
+      bars+='<line class="gl" x1="'+pad.l+'" y1="'+yy+'" x2="'+(W-pad.r)+'" y2="'+yy+'"/>';
+    }
+    $('chart').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(K.t.chart_title)+'">'
+      +bars+'<text class="lbl" x="4" y="'+(pad.t+6)+'">'+money(maxv)+'</text></svg>'
+      +'<div class="legend"><span><i style="background:rgba(15,107,92,.35)"></i>'+K.t.chart_a+'</span>'
+      +'<span><i style="background:#0f6b5c"></i>'+K.t.chart_b+'</span></div>';
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function telEstimate(){
+    var data=num($('t_data')), est=K.tel.tiers[K.tel.tiers.length-1][1];
+    for(var i=0;i<K.tel.tiers.length;i++){ if(data<=K.tel.tiers[i][0]){ est=K.tel.tiers[i][1]; break; } }
+    return est;
+  }
+  function telCalc(){
+    var cur=num($('t_cur')), est=telEstimate(), remain=num($('t_remain'));
+    var save=Math.max(0,cur-est);
+    var penalty=remain>0?Math.round(remain*cur*0.22):0;
+    $('t_est').textContent=money(est);
+    $('t_save').textContent=money(save);
+    $('t_pen').textContent=money(penalty);
+    $('t_pen').className='v'+(penalty>0?' warn':' good');
+    return {cur:cur,est:est,save:save,remain:remain,penalty:penalty,data:num($('t_data'))};
+  }
+  function insCalc(){
+    var sum=0;
+    K.ins.forEach(function(it,i){
+      var on=!!(($('i'+i)||{}).checked);
+      if(on) sum+=num($('ia'+i),it[1]);
+    });
+    return sum;
+  }
+  function lifeCalc(){
+    var sum=0, outs=[];
+    K.life.forEach(function(it,i){
+      var spend=num($('l'+i)), pct=parseInt(($('lp'+i)||{}).value,10)||0;
+      var cut=spend*pct/100; sum+=cut; outs.push(cut);
+    });
+    return {sum:sum,outs:outs};
+  }
+  function paintSim(){
+    var tel=telCalc(), ins=insCalc(), life=lifeCalc();
+    K.life.forEach(function(it,i){ var el=$('lo'+i); if(el) el.textContent='−'+money(life.outs[i]); });
+    var m=tel.save+ins+life.sum;
+    $('m_sum').textContent=money(m);
+    $('m_year').textContent=money(m*12);
+    $('m_fv').textContent=money(fv(m,60,K.rate));
+    $('m_simple').textContent=money(m*60);
+    return {tel:tel,ins:ins,life:life,monthly:m,year:m*12,fv5:fv(m,60,K.rate)};
+  }
+
+  function buildPlan(){
+    var d=diag(), s=paintSim(), acts=[];
+    d.items.forEach(function(it){
+      var a=actionOf(it);
+      if(it.leak<=0) return;
+      var verb = a[0]==='cancel' ? K.t.act_cancel : (a[0]==='down'?K.t.act_down:K.t.act_keep);
+      acts.push({text: it.name+' — '+verb, amount: it.leak, due: a[0]==='cancel'?0:(a[0]==='down'?1:2)});
+    });
+    if(s.tel.save>0) acts.push({text:K.t.tel_title+' — '+K.t.tel_sw, amount:s.tel.save, due:s.tel.remain>0?2:0});
+    K.ins.forEach(function(it,i){ if((($('i'+i)||{}).checked)) acts.push({text:it[0], amount:num($('ia'+i),it[1]), due:1}); });
+    K.life.forEach(function(it,i){
+      var c=s.life.outs[i]; if(c>0) acts.push({text:it[0]+' −'+pct1(parseInt(($('lp'+i)||{}).value,10)||0), amount:c, due:2});
+    });
+    acts.sort(function(a,b){ return b.amount-a.amount; });
+    var top=acts.slice(0,9);
+    var rows=top.map(function(a,i){
+      return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(a.text)+'</td><td class="num">'+money(a.amount)+'</td>'
+        +'<td>'+K.t.plan_due[a.due]+'</td><td class="cb"><span class="box"></span></td></tr>';
+    }).join('');
+    $('plancards').innerHTML = top.map(function(a,i){
+      return '<div class="pcard"><div class="ptop"><span class="pn">'+(i+1)+'</span>'
+        +'<span class="pt">'+esc(a.text)+'</span><span class="pa">'+money(a.amount)+'</span></div>'
+        +'<div class="pbot"><span class="pd">'+K.t.plan_due[a.due]+'</span>'
+        +'<span class="pcb"><i></i>'+K.t.plan_table_head[4]+'</span></div></div>';
+    }).join('') || '<div class="empty">'+K.t.plan_empty+'</div>';
+    var total=acts.reduce(function(x,a){return x+a.amount;},0);
+    $('planbody').innerHTML = rows || '<tr><td colspan="5">'+K.t.plan_empty+'</td></tr>';
+    $('plansum').innerHTML = '<b>'+K.t.kpi_m1+': '+money(total)+'</b> · '+K.t.kpi_m2+': '+money(total*12);
+    $('planwhen').textContent=new Date().toLocaleDateString(K.loc,{year:'numeric',month:'long',day:'numeric'});
+    return {acts:acts,total:total};
+  }
+
+  function paintAll(){ paintDiag(); paintSim(); buildPlan(); persist(); }
+  function persist(){
+    var o={rows:[],tel:{},ins:{},life:{}};
+    for(var i=0;i<ROWS;i++) o.rows.push({n:($('n'+i)||{}).value||'',a:($('a'+i)||{}).value||'',m:($('m'+i)||{}).value||'',
+      s:($('s'+i)||{}).value||'3',c:!!(($('c'+i)||{}).checked)});
+    o.tel={c:($('t_cur')||{}).value,d:($('t_data')||{}).value,r:($('t_remain')||{}).value};
+    K.ins.forEach(function(it,i){ o.ins[i]={on:!!(($('i'+i)||{}).checked),a:($('ia'+i)||{}).value}; });
+    K.life.forEach(function(it,i){ o.life[i]={a:($('l'+i)||{}).value,p:($('lp'+i)||{}).value}; });
+    save(o);
+  }
+  function restore(){
+    var o=store(); if(!o||!o.rows) return false;
+    o.rows.forEach(function(r,i){
+      if($('n'+i)) $('n'+i).value=r.n; if($('a'+i)) $('a'+i).value=r.a; if($('m'+i)) $('m'+i).value=r.m;
+      if($('s'+i)) $('s'+i).value=r.s; if($('c'+i)) $('c'+i).checked=!!r.c;
+    });
+    if(o.tel){ if($('t_cur'))$('t_cur').value=o.tel.c; if($('t_data'))$('t_data').value=o.tel.d; if($('t_remain'))$('t_remain').value=o.tel.r; }
+    if(o.ins) K.ins.forEach(function(it,i){ var x=o.ins[i]; if(!x) return;
+      if($('i'+i))$('i'+i).checked=!!x.on; if($('ia'+i))$('ia'+i).value=x.a; });
+    if(o.life) K.life.forEach(function(it,i){ var x=o.life[i]; if(!x) return;
+      if($('l'+i))$('l'+i).value=x.a; if($('lp'+i))$('lp'+i).value=x.p; });
+    return true;
+  }
+  function fillExample(){
+    K.rows.forEach(function(r,i){
+      if($('n'+i))$('n'+i).value=r[0]; if($('a'+i))$('a'+i).value=r[1];
+      if($('m'+i))$('m'+i).value=r[2]; if($('s'+i))$('s'+i).value=String(r[3]);
+      if($('c'+i))$('c'+i).checked=!!r[4];
+    });
+    if($('t_cur'))$('t_cur').value=K.tel.cur;
+    if($('t_data'))$('t_data').value=K.tel.data;
+    if($('t_remain'))$('t_remain').value=K.tel.remain;
+    K.ins.forEach(function(it,i){ if($('i'+i))$('i'+i).checked=!!it[2]; if($('ia'+i))$('ia'+i).value=it[1]; });
+    K.life.forEach(function(it,i){ if($('l'+i))$('l'+i).value=it[1]; if($('lp'+i))$('lp'+i).value=String(it[2]); });
+    paintAll(); toast(K.t.t1_fill);
+  }
+  function clearAll(){
+    for(var i=0;i<ROWS;i++){
+      if($('n'+i))$('n'+i).value=''; if($('a'+i))$('a'+i).value=''; if($('m'+i))$('m'+i).value='';
+      if($('s'+i))$('s'+i).value='3'; if($('c'+i))$('c'+i).checked=false;
+    }
+    K.ins.forEach(function(it,i){ if($('i'+i))$('i'+i).checked=false; });
+    K.life.forEach(function(it,i){ if($('lp'+i))$('lp'+i).value='0'; });
+    try{localStorage.removeItem(KEY);}catch(e){}
+    paintAll();
+  }
+
+  function toast(msg){
+    var t=$('toast'); if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+    t.textContent=msg; t.classList.add('on'); clearTimeout(t._h);
+    t._h=setTimeout(function(){t.classList.remove('on');},1600);
+  }
+  function summaryText(){
+    var d=diag(), s=paintSim();
+    var L=[K.t.title.replace(/<br>/g,' '),''];
+    L.push(K.t.kpi1+': '+money(d.total));
+    L.push(K.t.kpi2+': '+money(d.waste)+'  /  '+K.t.kpi3+': '+money(d.year));
+    L.push(K.t.kpi4+': '+money(d.fv5));
+    L.push(''); L.push(K.t.prio_title);
+    d.items.forEach(function(it,i){ var a=actionOf(it); L.push(' '+(i+1)+'. '+it.name+' — '+money(it.amount)+' → '+a[1]); });
+    L.push(''); L.push(K.t.t2_title);
+    L.push(' '+K.t.kpi_m1+': '+money(s.monthly)); L.push(' '+K.t.kpi_m2+': '+money(s.year));
+    L.push(' '+K.t.kpi_m3+': '+money(s.fv5));
+    return L.join('\n');
+  }
+  function copyText(txt){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast(K.t.copy_done);},fallback); }
+    else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast(K.t.copy_done);}catch(e){}
+      document.body.removeChild(ta); }
+  }
+
+  var inputs=document.querySelectorAll('input,select');
+  Array.prototype.forEach.call(inputs,function(el){
+    el.addEventListener('input',paintAll); el.addEventListener('change',paintAll);
+  });
+  $('fillBtn').addEventListener('click',fillExample);
+  $('clearBtn').addEventListener('click',clearAll);
+  $('printBtn').addEventListener('click',function(){window.print();});
+  $('copyBtn').addEventListener('click',function(){copyText(summaryText());});
+  $('resetBtn').addEventListener('click',clearAll);
+  if(!restore()){ /* empty start */ }
+  paintAll();
+})();</script>
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">독자 전용 보너스 시트와 업데이트</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">이 책을 사신 분은 누구나 받습니다 — 리뷰를 썼는지와 상관없습니다.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>신청</b> — korenart2030@gmail.com 으로 메일 <span style="color:#5f6875">제목: BONUS · 월 고정비·구독·숨은 지출 3분 진단 &amp; 절감 계산기</span></li><li style="margin:6px 0"><b>내려받기</b> — korenart.kr/store/free/ <span style="color:#5f6875">무료 체험판 3종과 최신 안내</span></li><li style="margin:6px 0"><b>업데이트</b> — 새 판·수정 사항이 나오면 <span style="color:#5f6875">신청한 주소로만 발송</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">보내드리는 『연간 고정비 점검 시트(A4 1장)』는 이 키트의 표와 체크리스트를 인쇄용 A4 한 장으로 다시 짠 것입니다. 옆에 두고 매일 표시할 수 있습니다. 영업일 2일 안에 보냅니다.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=%ED%95%9C%EA%B5%AD%EC%96%B4" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">무료 보너스 신청 폼</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">정직한 리뷰가 큰 힘이 됩니다</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">리뷰는 어떤 대가도 없이 남겨 주세요. 별점이 낮아도 괜찮습니다. 스토어 정책상 리뷰와 혜택은 연결하지 않습니다 — 보너스는 리뷰를 쓰지 않아도 신청만 하면 드립니다.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">여기서 끝내지 마세요 — 이어지는 거미줄</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">같은 분야에서 다음에 볼 세 가지, 그리고 한 번에 묶는 방법.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">내 돈 새는 구멍 33가지</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/money-leaks.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/money-leaks.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">월급 쪼개기 설계 — 비상금·고정비·연금 자동이체</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/salary-split-plan.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/salary-split-plan.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">초보 ETF·배당주 적립식 투자 입문 25</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/ko/etf-dividend-start.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/ko/etf-dividend-start.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">실무 키트 21종 전체 묶음팩 — $39.00 (키트당 약 $1.86) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">무료 체험판·무료 키트 3종: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15초 미리 듣기(4개국어 생활회화·오디오 동화): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">전체 목록과 언어별 가격: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">블로그·뉴스레터·유튜브를 운영 중이신가요? 이 자료를 소개하고 판매액의 40%를 자동 정산받으세요 → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+<script id="tw-wrap">(function(){try{function run(){var ts=document.querySelectorAll("table");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.parentNode&&t.parentNode.className==="tw-wrap")continue;var d=document.createElement("div");d.className="tw-wrap";d.style.overflowX="auto";t.parentNode.insertBefore(d,t);d.appendChild(t);}}if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);}catch(e){}})();</script>
+</body>
+</html>

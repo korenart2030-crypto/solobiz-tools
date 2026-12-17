@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123B32">
+<meta name="author" content="코렌아트">
+<meta name="description" content="강아지·고양이 68종 금기 음식, RER/MER 칼로리 계산, 응급 15분, 셀프 미용 10장, 행동 교정 12장을 한 권에 담았습니다. A4 61쪽 + 큰글… 손가락 스와이프·좌우 화살표·방향키로 장 넘김, 글씨 S/M/L, 다크 모드, 이어보기 저장. ♾️ 1회 결제 평생 소장.">
+<title>반려견·반려묘 통합 실전 가이드 — 웹 바로보기 리더 | 압축 없이 폰에서 바로 · korenart.kr/read/pet-care-guide/</title>
+<style>
+:root{
+ --paper:#FCFAF4; --panel:#FFFDF7; --ink:#16211D; --ink2:#37443D; --muted:#6F6A5D;
+ --rule:#DED7C7; --forest:#123B32; --forest2:#1D5B4C; --amber:#B9712C; --amber-soft:#F7E8D3;
+ --teal:#2C6B5E; --teal-soft:#E7F0EC; --danger:#A6321F; --danger-soft:#F9E5DF;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+body.dark{
+ --paper:#111512; --panel:#18201C; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#33403A; --forest:#9FD3BE; --forest2:#BFE3D2; --amber:#E7A659; --amber-soft:#3A2A1A;
+ --teal:#8FC9B6; --teal-soft:#1D332C; --danger:#F09A84; --danger-soft:#3A211C;
+ --shadow:0 2px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ font-size:17px;line-height:1.78;word-break:keep-all;overflow-wrap:break-word;
+ transition:background .2s,color .2s}
+body.fs-s{font-size:15.5px} body.fs-m{font-size:17px} body.fs-l{font-size:20px}
+@media(min-width:768px){body.fs-s{font-size:16.5px} body.fs-m{font-size:18.5px} body.fs-l{font-size:22px}}
+@media(min-width:1280px){body.fs-m{font-size:19px}}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.5rem;
+ background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--rule);padding:.55rem .7rem;flex-wrap:wrap}
+.brand{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.brand b{font-size:.82em;font-weight:800;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.62em;color:var(--muted)}
+button{font:inherit;font-size:.78em;border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+ border-radius:9px;padding:.42em .7em;cursor:pointer;font-weight:700}
+button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.grp{display:flex;gap:.2rem}
+.grp button{border-radius:0;padding:.4em .55em}
+.grp button:first-child{border-radius:9px 0 0 9px}
+.grp button:last-child{border-radius:0 9px 9px 0}
+main{max-width:820px;margin:0 auto;padding:1.1rem 1rem 4rem}
+@media(min-width:1280px){main{max-width:880px;margin-left:300px;margin-right:auto;padding:1.6rem 2.4rem 5rem}}
+
+.hero{background:linear-gradient(158deg,#0B241E,#123B32 55%,#1D5145);color:#F6F0E2;
+ border-radius:18px;padding:1.5rem 1.2rem;margin:0 0 1.4rem;box-shadow:var(--shadow)}
+.hero .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+.hero h1{font-size:1.55em;line-height:1.28;margin:.5em 0 .3em;font-weight:900;letter-spacing:-.01em}
+.hero .s{font-size:.86em;color:#E0D6C1;margin:0}
+.hero .pr{margin-top:.9em;font-size:.8em;border-top:1px solid rgba(255,255,255,.2);padding-top:.6em}
+.hero .pr s{opacity:.62}
+.hero .dev{font-size:.68em;color:#E7C89A;margin-top:.5em}
+
+section{margin:0 0 1.6rem}
+.chhead{border-bottom:2px solid var(--forest);padding-bottom:.5rem;margin-bottom:.9rem}
+.chnum{display:inline-block;background:var(--forest);color:#FBF6EA;font-size:.62em;font-weight:900;
+ padding:.18em .6em;border-radius:5px;letter-spacing:.05em}
+h2{font-size:1.32em;line-height:1.36;color:var(--forest);margin:.4em 0 .25em;font-weight:900}
+.chlead{color:var(--amber);font-weight:800;font-size:.9em;margin:0}
+h3{font-size:1.06em;color:var(--forest2);margin:1.5em 0 .55em;padding-left:.55em;
+ border-left:4px solid var(--amber);line-height:1.45;font-weight:800}
+p{margin:0 0 .7em}
+.lead{color:var(--ink2);font-size:1.02em}
+.note{font-size:.8em;color:var(--muted);line-height:1.65}
+.tip,.flag{border-radius:0 10px 10px 0;padding:.85em 1em;margin:1.1em 0;font-size:.9em;line-height:1.7}
+.tip{background:var(--teal-soft);border-left:5px solid var(--teal)}
+.flag{background:var(--danger-soft);border-left:5px solid var(--danger)}
+.tip b,.flag b{font-weight:900}
+.formula{background:var(--amber-soft);border:1px solid var(--rule);border-radius:10px;
+ padding:.8em;text-align:center;font-weight:900;color:var(--forest);margin:1em 0}
+.calcbox{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .95em;margin:1em 0}
+.calcbox-h{font-weight:900;color:var(--amber);font-size:.92em;margin-bottom:.3em}
+.calcrow{font-size:.9em;line-height:1.65;padding:.35em 0;border-top:1px dotted var(--rule)}
+.calcrow:first-of-type{border-top:none}
+.calcrow.big{font-weight:900;color:var(--forest);font-size:.98em}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.9em 1em}
+.card h3{margin:0 0 .4em;border:none;padding:0;font-size:1em}
+.card p{font-size:.88em;margin:0}
+.grid2,.grid3{display:grid;grid-template-columns:1fr;gap:.8em;margin:1em 0}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.pull{background:var(--forest);color:#F4EEDF;border-radius:14px;padding:1.2em 1.2em;margin:1.3em 0}
+.pull p{font-weight:900;font-size:1.12em;line-height:1.5;margin:0 0 .6em}
+.pull .pull-sub{font-weight:400;font-size:.86em;color:#E6DCC8;margin:0;line-height:1.75}
+.pull .pull-sub b{color:#F0BE7A}
+ul.plain,ol.steps{padding-left:1.35em;margin:.7em 0 1em}
+ul.plain li,ol.steps li{margin:.45em 0;line-height:1.72;font-size:.96em}
+
+table.t{width:100%;border-collapse:collapse;margin:1em 0 1.3em;font-size:.84em;line-height:1.55}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.55em .6em;font-size:.94em}
+table.t td{border:1px solid var(--rule);padding:.5em .6em;vertical-align:top}
+table.t tr:nth-child(even) td{background:color-mix(in srgb,var(--amber-soft) 40%,transparent)}
+table.t td.b{background:var(--amber-soft);font-weight:800;color:var(--ink)}
+table.t.small{font-size:.8em}
+@media(max-width:700px){
+ table.t,table.t tbody,table.t tr,table.t td{display:block;width:auto!important}
+ table.t thead{display:none}
+ table.t tr{border:1px solid var(--rule);border-radius:11px;margin:.7em 0;padding:.55em .75em;background:var(--panel)}
+ table.t tr:nth-child(even) td{background:transparent}
+ table.t td{border:none;padding:.22em 0;font-size:1em}
+ table.t td.b{background:transparent;color:var(--amber);font-size:1.02em}
+ table.t td:empty{display:none}
+ table.t td[data-l]::before{content:attr(data-l) " · ";color:var(--muted);font-weight:700;font-size:.85em}
+}
+
+.toc ol{list-style:none;margin:1em 0;padding:0}
+.toc li{display:flex;font-size:.9em;line-height:1.9;border-bottom:1px dotted var(--rule)}
+.toc li span:first-child{flex:1}
+.toc li .p{font-weight:900;color:var(--amber);padding-left:.6em}
+
+.part{padding:2.2em 1.1em;background:var(--panel);border:1px solid var(--rule);border-radius:16px;margin:1.5em 0}
+.partno{font-weight:900;letter-spacing:.3em;color:var(--amber);font-size:.72em}
+.parttitle{font-size:1.7em;margin:.25em 0 .2em;border:none;padding:0}
+.partsub{color:var(--ink2);font-size:.92em;margin:0}
+.partlist{margin:1em 0 0;padding-left:1.2em;font-size:.92em;line-height:2;color:var(--ink2)}
+.partq{margin-top:1.4em;border-top:2px solid var(--forest);padding-top:.8em}
+.partq .qh{font-size:.66em;letter-spacing:.16em;font-weight:900;color:var(--amber)}
+.partq p{font-size:.92em;margin:.3em 0 0;color:var(--ink2)}
+
+.qa{border-bottom:1px dotted var(--rule);padding:.8em 0}
+.qaq{font-weight:900;color:var(--forest2);font-size:.94em}
+.qaa{font-size:.9em;color:var(--ink2);margin-top:.25em}
+
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+#scrim.show{opacity:1;pointer-events:auto}
+aside#toc{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:86vw;background:var(--panel);
+ border-right:1px solid var(--rule);transform:translateX(-102%);transition:transform .22s;z-index:70;
+ overflow:auto;padding:1rem .9rem 2rem}
+aside#toc.open{transform:none}
+@media(min-width:1280px){aside#toc{transform:none;width:280px}#scrim{display:none}#menu{display:none}
+ .topbar{padding-left:296px} aside#toc .close{display:none}
+ #navprev{left:292px} #navnext{right:14px}}
+aside#toc h2{font-size:.9rem;margin:.2rem 0 .6rem;color:var(--muted);letter-spacing:.14em}
+aside#toc a{display:block;color:var(--ink2);text-decoration:none;font-size:.86rem;line-height:1.5;
+ padding:.42rem .5rem;border-radius:8px}
+aside#toc a:hover{background:var(--amber-soft)}
+aside#toc a.active{background:var(--forest);color:#FBF6EA;font-weight:800}
+aside#toc a.sub{padding-left:1.5rem;font-size:.8rem}
+aside#toc .close{position:sticky;top:0;float:right}
+/* 장 넘김 */
+#navprev,#navnext{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+ border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--forest);
+ font-size:1.1em;font-weight:900;cursor:pointer;z-index:45;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+#navprev{left:10px} #navnext{right:10px}
+#navprev:disabled,#navnext:disabled{opacity:.25;cursor:default}
+#navbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:46;display:flex;align-items:center;
+ gap:.5em;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--rule);
+ border-radius:999px;padding:.35em .55em;box-shadow:var(--shadow);backdrop-filter:blur(8px);max-width:92vw}
+#navbar button{width:2.2em;height:2.2em;border-radius:50%;padding:0;font-size:.95em;line-height:1}
+#navbar .lbl{font-size:.72em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+#navbar .lbl b{color:var(--forest)}
+@media(min-width:768px){#navbar .lbl{max-width:52vw}#totop{bottom:20px}}
+@media(max-width:767px){#navprev,#navnext{display:none}}
+body{padding-bottom:76px}
+#totop{position:fixed;right:14px;bottom:84px;width:46px;height:46px;border-radius:50%;border:none;
+ background:var(--forest);color:#FBF6EA;font-size:1.1rem;box-shadow:var(--shadow);display:none;z-index:40}
+#totop.show{display:block}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--amber);width:0;z-index:80;transition:width .1s}
+@media(min-width:1280px){#navprev{left:292px}#navnext{right:16px}}
+footer{font-size:.78em;color:var(--muted);text-align:center;line-height:1.9;padding:2em 0 1em;border-top:1px solid var(--rule)}
+</style>
+<link rel="canonical" href="https://korenart.kr/read/pet-care-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="반려견·반려묘 통합 실전 가이드 — 웹 바로보기 리더">
+<meta property="og:description" content="강아지·고양이 68종 금기 음식, RER/MER 칼로리 계산, 응급 15분, 셀프 미용 10장, 행동 교정 12장을 한 권에 담았습니다. A4 61쪽 + 큰글… 손가락 스와이프·좌우 화살표·방향키로 장 넘김, 글씨 S/M/L, 다크 모드, 이어보기 저장. ♾️ 1회 결제 평생 소장.">
+<meta property="og:url" content="https://korenart.kr/read/pet-care-guide/">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/pet-care-guide-ko.webp">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"반려견·반려묘 통합 실전 가이드","bookFormat":"https://schema.org/EBook","inLanguage":"ko","url":"https://korenart.kr/read/pet-care-guide/","publisher":{"@type":"Organization","name":"KORENART"},"offers":{"@type":"Offer","price":"4900","priceCurrency":"KRW","url":"https://korenart.kr/store/p/ko/pet-care-guide.html","availability":"https://schema.org/InStock"}}</script>
+</head>
+<body class="fs-m">
+<style id="rtop-css">
+.rtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:8px 12px;font:700 12.5px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.rtop a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2;background:rgba(255,255,255,.13);border-radius:999px;padding:3px 10px}
+.rtop a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.rtop a.rtop__hub{background:#1D4E89}
+.rtop p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2!important;font-weight:600;
+ font-size:11.5px!important;line-height:1.5!important}
+@media(min-width:760px){ .rtop{padding:7px max(12px, calc((100% - 820px)/2))} .rtop p{flex:1 1 auto;order:2;font-size:12px!important} }
+</style>
+<div class="rtop" role="navigation" aria-label="웹 바로보기 안내"><a href="https://korenart.kr/store/p/ko/pet-care-guide.html" rel="noopener">⬅️ 스토어 상세</a><a class="rtop__hub" href="https://korenart.kr/read/#guides">📚 웹 바로보기 전체 · 113종</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿은 압축 없이 웹에서 바로 · 💻 PC는 ZIP·PDF 소장</p></div>
+<div class="progress"><div id="bar" style="height:3px;background:#B9712C;width:0"></div></div>
+<div class="topbar">
+  <button id="menu" aria-label="목차 열기">☰ 목차</button>
+  <div class="brand"><b>반려견·반려묘 통합 실전 가이드</b><small>음식·건강·미용·행동 · 오프라인 리더</small></div>
+  <div class="grp"><button id="fs-s">S</button><button id="fs-m" class="on">M</button><button id="fs-l">L</button></div>
+  <button id="dark"><span id="darkicon">Night</span></button>
+</div>
+<div id="scrim"></div>
+<aside id="toc">
+  <button id="tocclose" class="close">✕</button>
+  <h2>CONTENTS</h2>
+  <a href="#about">이 책에 대하여 · 근거 · 면책</a><a href="#howto">이 책을 200% 쓰는 다섯 가지 방법</a><a href="#part1">1부 · 음식과 영양</a><a href="#ch01" class="sub">01 하루 칼로리 예산 — 사료 9 : 간식 1</a><a href="#ch02" class="sub">02 RER·MER 계산 — 30초면 끝나는 하루 칼로리</a><a href="#ch03" class="sub">03 급여량 환산과 4주 조정 루틴</a><a href="#ch04" class="sub">04 BCS 9단계 — 손으로 판정하는 체형</a><a href="#ch05" class="sub">05 급여의 리듬 — 시간, 장소, 먹는 속도</a><a href="#ch06" class="sub">06 강아지 절대 금기 15가지와 30초 계산법</a><a href="#ch07" class="sub">07 고양이 절대 금기 — 작은 몸의 큰 차이</a><a href="#ch08" class="sub">08 경계선 음식 — 줘도 되는 것과 안 되는 것</a><a href="#ch09" class="sub">09 집 안의 독 — 약·생활용품 체크리스트</a><a href="#ch10" class="sub">10 수제 간식 6종 — 재료·열량·보관</a><a href="#ch11" class="sub">11 설사·구토·가려움 — 집에서 볼 것과 병원</a><a href="#part2">2부 · 건강 신호와 응급</a><a href="#ch12" class="sub">12 매일 60초 건강 체크</a><a href="#ch13" class="sub">13 숫자로 재는 법 — 잇몸·CRT·호흡수·체온</a><a href="#ch14" class="sub">14 응급 15분 — 도착 전에 하는 일</a><a href="#ch15" class="sub">15 병원에 가야 하나 — 30가지 결정표</a><a href="#ch16" class="sub">16 중독 골든타임 — 먹은 뒤 6시간의 시간표</a><a href="#ch17" class="sub">17 통증을 읽는 법 — 소리 없는 신호</a><a href="#ch18" class="sub">18 예방접종·구충 달력 — 한국 기준</a><a href="#ch19" class="sub">19 중성화·치과·정기검진 — 나이별 일정</a><a href="#ch20" class="sub">20 노령견·노령묘 — 7세부터 달라지는 것</a><a href="#ch21" class="sub">21 계절 관리 — 여름·겨울·장마·미세먼지</a><a href="#ch22" class="sub">22 병원 잘 다니는 법 — 준비와 질문</a><a href="#part3">3부 · 셀프 미용과 위생</a><a href="#ch23" class="sub">23 미용 캘린더 — 한 번에 다 하지 마세요</a><a href="#ch24" class="sub">24 발톱 — 퀵을 피하는 각도와 순서</a><a href="#ch25" class="sub">25 귀 청소 — 면봉을 넣지 않는 이유</a><a href="#ch26" class="sub">26 눈과 눈물 자국 — 원인을 먼저</a><a href="#ch27" class="sub">27 양치 — 4주 플랜</a><a href="#ch28" class="sub">28 항문낭 — 짜야 할 때와 절대 안 될 때</a><a href="#ch29" class="sub">29 목욕과 드라이 — 헹굼이 절반</a><a href="#ch30" class="sub">30 빗질·엉킴·이중모 — 셰이빙 주의</a><a href="#ch31" class="sub">31 고양이 미용 — 목욕보다 빗질과 발톱</a><a href="#ch32" class="sub">32 미용 사고 대응 — 출혈·상처·눈</a><a href="#part4">4부 · 기르는 법과 행동 교정</a><a href="#ch33" class="sub">33 입양 첫날과 첫 주 — 환경이 8할</a><a href="#ch34" class="sub">34 배변 훈련 — 6단계와 실패의 원인</a><a href="#ch35" class="sub">35 고양이 화장실 — 크기·모래·위치</a><a href="#ch36" class="sub">36 크레이트·울타리 — 감옥이 아니라 방</a><a href="#ch37" class="sub">37 분리불안 — 6주 프로그램</a><a href="#ch38" class="sub">38 짖음 — 5가지 원인과 대응</a><a href="#ch39" class="sub">39 고양이 야간 울음과 놀이</a><a href="#ch40" class="sub">40 스크래칭 — 가구가 아니라 장소</a><a href="#ch41" class="sub">41 합사 — 묘-묘 4단계, 견-묘 3단계</a><a href="#ch42" class="sub">42 산책·리드줄·사회화</a><a href="#ch43" class="sub">43 훈련의 기초 — 마커와 ABC 기록</a><a href="#ch44" class="sub">44 법규와 펫티켓 — 한국 기준</a><a href="#appA">부록 A 냉장고 부착용 금기 음식 한 장</a><a href="#appB">부록 B 응급 판단 요약</a><a href="#appC">부록 C 하루 칼로리 계산 워크시트</a><a href="#appD">부록 D 4주 미용·양치 트래커</a><a href="#appE">부록 E 입양 첫 주 체크리스트 · 병원 준비물</a><a href="#appF">부록 F 자주 묻는 질문 20</a><a href="#appG">부록 G 근거 자료와 색인</a>
+</aside>
+<main>
+  <div class="hero">
+    <div class="k">DOG &amp; CAT · HOME CARE MANUAL</div>
+    <h1>반려견·반려묘<br>통합 실전 가이드</h1>
+    <p class="s">음식·건강·셀프 미용·행동 교정 완전판</p>
+    <div class="pr"><s>정가 18,000원</s> → <b>4,900원</b> (런칭 특가)</div>
+    <div class="dev">PC · 태블릿 · 모바일 반응형 — 글자 크기 S/M/L · 다크모드 · 인터넷 없이 열림</div>
+  </div>
+  <section id="intro">
+<div class="chapter" id="intro">
+<div class="chhead"><span class="chnum">머리말</span>
+<h2>이 책은 '아플 때'가 아니라 '아프기 전'에 펼치는 책입니다</h2>
+<p class="chlead">반려동물을 키우는 일의 90%는 사건이 아니라 반복입니다. 이 책은 그 반복을 정확하게 만드는 데 씁니다.</p>
+</div>
+
+<p class="lead">병원에서 가장 자주 듣는 말은 “이게 원래 이런 건가요?”입니다. 구토 한 번, 변이 조금 무른 것,
+밤에 한 번 짖은 것 — 판단 기준이 없으면 매번 검색하고 매번 불안합니다. 반대로 기준이 있으면
+대부분은 집에서 지켜보면 되고, 정말 가야 할 때만 갑니다. 이 책의 목적은 그 기준을 숫자로 심어 주는 것입니다.</p>
+
+<p>그래서 이 책에는 격려보다 표가 많습니다. '적정 칼로리'는 공식과 계수로, '위험한 음식'은 mg/kg과
+섭취량으로, '응급'은 잇몸 색과 호흡수로 판정합니다. 수의사의 진단을 대신하려는 것이 아닙니다.
+<b>집에서 관찰할 수 있는 것을 정확히 관찰하고, 병원에 갈 시점을 놓치지 않기 위한 것</b>입니다.</p>
+
+<div class="pull">
+<p>“강아지가 초콜릿을 조금 먹었는데 괜찮을까요?”</p>
+<p class="pull-sub">답은 '조금'이 아니라 <b>체중, 초콜릿 종류, 먹은 그램</b>으로 나옵니다.
+이 책을 덮을 때쯤이면 그 계산을 30초 안에 할 수 있습니다.</p>
+</div>
+
+<p>책은 네 부분입니다. 1부는 먹이는 일, 2부는 이상 신호를 읽고 응급을 판단하는 일, 3부는 씻고 깎고 닦는 일,
+4부는 함께 사는 규칙을 만드는 일입니다. 각 부는 따로 펼쳐도 되지만, 처음 한 번은 순서대로 읽어 주세요.
+1부의 칼로리 계산이 2부의 체중 관리와 3부의 간식 보상, 4부의 훈련 보상까지 전부 연결되어 있기 때문입니다.</p>
+
+<p class="note">이 책과 함께 들어 있는 <b>PetCare_Toolkit.html</b>은 인터넷 없이 열리는 계산기입니다.
+금기 음식 검색, 하루 칼로리·급여량 계산, 건강·미용·예방접종 체크리스트가 한 파일에 들어 있습니다.
+휴대폰 홈 화면에 두고, 이 책의 표와 같은 숫자를 쓰도록 만들었습니다. 표와 툴의 계산 결과가 다르면
+그건 오류입니다. 어느 쪽이든 믿지 말고 2부의 공식을 직접 확인해 주세요.</p>
+</div>
+</section><section id="about">
+<div class="chapter" id="about">
+<h2>이 책에 대하여</h2>
+<p><b>제목</b> 반려견·반려묘 통합 실전 가이드 — 음식·건강·셀프 미용·행동 교정 완전판<br>
+<b>발행</b> 코렌아트(KORENART) · <b>판</b> 2026 개정판 제1판 · <b>기준일</b> 2026년 12월 17일</p>
+
+<p>이 책의 수치는 다음 자료를 기준으로 정리했습니다. 각 장의 근거는 부록 G에 다시 적었습니다.</p>
+<ul class="plain">
+<li>에너지 요구량: RER = 70 × 체중(kg)<sup>0.75</sup>, MER 계수는 Pet Nutrition Alliance·Merck Veterinary Manual·
+AAHA 2021 영양 가이드라인의 값을 병기</li>
+<li>중독: Merck Veterinary Manual(2024 개정), ASPCA 동물독성센터 자료, FDA·UC Davis 수의대 자료</li>
+<li>법규: 동물보호법 및 시행규칙, 지방자치단체 반려동물 생활법령 안내(2025–2026)</li>
+</ul>
+
+<p><b>이용 범위</b> 구매자 개인 사용. 가족·지인과 파일을 나누는 것은 가능하지만, 재판매·재배포·상업적 사용은
+금지합니다. 책 내용을 인용할 때는 출처를 밝혀 주세요.</p>
+
+<p><b>면책</b> 이 책은 수의학적 진단·처방을 대신하지 않습니다. 응급 상황에서는 책을 읽는 것보다
+가까운 동물병원에 전화하는 것이 먼저입니다. 저자와 발행인은 이 책의 정보를 이용해 내린 판단의 결과에 대해
+법적 책임을 지지 않습니다. 약물 용량, 마취, 수술, 처방식에 관한 결정은 반드시 수의사와 상담하십시오.</p>
+
+<p class="note">오류를 발견하면 알려 주세요. 다음 개정판에 반영합니다. 파일 버전은 v1.0이며,
+개정 시 파일명 뒤에 날짜를 붙여 배포합니다.</p>
+</div>
+</section><section id="howto">
+<div class="chapter" id="howto">
+<div class="chhead"><span class="chnum">사용법</span>
+<h2>이 책을 200% 쓰는 다섯 가지 방법</h2></div>
+
+<div class="grid2">
+<div class="card"><h3>1. 첫 주에 할 일</h3>
+<p>1부 1–5장의 칼로리·BCS를 먼저 읽고, 우리 아이의 <b>현재 체중과 이상 체중</b>을 적습니다.
+이 두 숫자가 이후 모든 판단의 기준이 됩니다. 부록 C의 워크시트를 복사해 냉장고에 붙입니다.</p></div>
+<div class="card"><h3>2. 사고가 났을 때</h3>
+<p>2부 16–18장으로 바로 갑니다. 응급 15분, 병원 결정표, 중독 골든타임. 나머지는 병원에 다녀온 뒤에 읽습니다.</p></div>
+<div class="card"><h3>3. 목욕하는 날</h3>
+<p>3부 23–32장. 미용은 '한 번에 다 하지 않고 요일을 나누는 것'이 핵심입니다.
+부록 D의 4주 트래커에 표시하며 하면 빠뜨리지 않습니다.</p></div>
+<div class="card"><h3>4. 행동이 문제일 때</h3>
+<p>4부 33–44장. 문제를 '성격'으로 부르면 고칠 수 없습니다. 원인(ABC)을 기록하고 해당 장의 프로그램을 6주 돌립니다.</p></div>
+<div class="card"><h3>5. 매일 60초</h3>
+<p>2부 12장의 다섯 항목(눈·귀·피부·보행·배변)을 쓰다듬으면서 확인합니다.
+이 60초가 병원비와 통증을 가장 많이 줄입니다.</p></div>
+<div class="card"><h3>파일 사용법</h3>
+<p><b>PDF(A4)</b>는 인쇄용, <b>큰글씨 PDF(A5)</b>는 침대 옆용, <b>Reader.html</b>은 휴대폰용,
+<b>EPUB</b>은 전자책 앱용입니다. <b>PetCare_Toolkit.html</b>은 계산과 기록용. 전부 인터넷 없이 열립니다.</p></div>
+</div>
+
+<div class="tip"><b>이 책이 하지 않는 일</b> — 진단, 처방, 약 용량 안내. 이 책의 숫자는 '관찰 기준'과 '계산 기준'입니다.
+진단은 반드시 수의사가 합니다. 책에 나온 수치와 다른 결과가 나오면 그건 아이가 개별적이라는 뜻이지,
+책이 틀렸다는 뜻이 아닙니다. 그럴 때는 수치를 조정하는 것이 아니라 병원에 가져가 상담합니다.</div>
+
+<h3 id="howto-symbols">표시 기호</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">표시</th><th>뜻</th><th style="width:26%">행동</th></tr></thead><tbody>
+<tr><td class="b">즉시</td><td data-l="뜻">그 자리에서 병원 또는 응급실로</td><td data-l="행동">이동 준비, 전화</td></tr>
+<tr><td class="b">당일</td><td data-l="뜻">몇 시간 안에 진료 가능한 병원으로</td><td data-l="행동">예약, 관찰 기록</td></tr>
+<tr><td class="b">관찰</td><td data-l="뜻">집에서 지켜보며 24시간 기록</td><td data-l="행동">물·사료·배변 기록</td></tr>
+<tr><td class="b">정기</td><td data-l="뜻">계획된 일정(월·분기·연)</td><td data-l="행동">달력 등록</td></tr>
+</tbody></table>
+</div>
+</section><section id="tocpage"><div class="chapter toc"><h2>목차</h2><ol><li><a href="#about" style="color:inherit;text-decoration:none;flex:1">이 책에 대하여 · 근거 · 면책</a></li><li><a href="#howto" style="color:inherit;text-decoration:none;flex:1">이 책을 200% 쓰는 다섯 가지 방법</a></li><li><a href="#part1" style="color:inherit;text-decoration:none;flex:1">1부 · 음식과 영양</a></li><li><a href="#ch01" style="color:inherit;text-decoration:none;flex:1">01 하루 칼로리 예산 — 사료 9 : 간식 1</a></li><li><a href="#ch02" style="color:inherit;text-decoration:none;flex:1">02 RER·MER 계산 — 30초면 끝나는 하루 칼로리</a></li><li><a href="#ch03" style="color:inherit;text-decoration:none;flex:1">03 급여량 환산과 4주 조정 루틴</a></li><li><a href="#ch04" style="color:inherit;text-decoration:none;flex:1">04 BCS 9단계 — 손으로 판정하는 체형</a></li><li><a href="#ch05" style="color:inherit;text-decoration:none;flex:1">05 급여의 리듬 — 시간, 장소, 먹는 속도</a></li><li><a href="#ch06" style="color:inherit;text-decoration:none;flex:1">06 강아지 절대 금기 15가지와 30초 계산법</a></li><li><a href="#ch07" style="color:inherit;text-decoration:none;flex:1">07 고양이 절대 금기 — 작은 몸의 큰 차이</a></li><li><a href="#ch08" style="color:inherit;text-decoration:none;flex:1">08 경계선 음식 — 줘도 되는 것과 안 되는 것</a></li><li><a href="#ch09" style="color:inherit;text-decoration:none;flex:1">09 집 안의 독 — 약·생활용품 체크리스트</a></li><li><a href="#ch10" style="color:inherit;text-decoration:none;flex:1">10 수제 간식 6종 — 재료·열량·보관</a></li><li><a href="#ch11" style="color:inherit;text-decoration:none;flex:1">11 설사·구토·가려움 — 집에서 볼 것과 병원</a></li><li><a href="#part2" style="color:inherit;text-decoration:none;flex:1">2부 · 건강 신호와 응급</a></li><li><a href="#ch12" style="color:inherit;text-decoration:none;flex:1">12 매일 60초 건강 체크</a></li><li><a href="#ch13" style="color:inherit;text-decoration:none;flex:1">13 숫자로 재는 법 — 잇몸·CRT·호흡수·체온</a></li><li><a href="#ch14" style="color:inherit;text-decoration:none;flex:1">14 응급 15분 — 도착 전에 하는 일</a></li><li><a href="#ch15" style="color:inherit;text-decoration:none;flex:1">15 병원에 가야 하나 — 30가지 결정표</a></li><li><a href="#ch16" style="color:inherit;text-decoration:none;flex:1">16 중독 골든타임 — 먹은 뒤 6시간의 시간표</a></li><li><a href="#ch17" style="color:inherit;text-decoration:none;flex:1">17 통증을 읽는 법 — 소리 없는 신호</a></li><li><a href="#ch18" style="color:inherit;text-decoration:none;flex:1">18 예방접종·구충 달력 — 한국 기준</a></li><li><a href="#ch19" style="color:inherit;text-decoration:none;flex:1">19 중성화·치과·정기검진 — 나이별 일정</a></li><li><a href="#ch20" style="color:inherit;text-decoration:none;flex:1">20 노령견·노령묘 — 7세부터 달라지는 것</a></li><li><a href="#ch21" style="color:inherit;text-decoration:none;flex:1">21 계절 관리 — 여름·겨울·장마·미세먼지</a></li><li><a href="#ch22" style="color:inherit;text-decoration:none;flex:1">22 병원 잘 다니는 법 — 준비와 질문</a></li><li><a href="#part3" style="color:inherit;text-decoration:none;flex:1">3부 · 셀프 미용과 위생</a></li><li><a href="#ch23" style="color:inherit;text-decoration:none;flex:1">23 미용 캘린더 — 한 번에 다 하지 마세요</a></li><li><a href="#ch24" style="color:inherit;text-decoration:none;flex:1">24 발톱 — 퀵을 피하는 각도와 순서</a></li><li><a href="#ch25" style="color:inherit;text-decoration:none;flex:1">25 귀 청소 — 면봉을 넣지 않는 이유</a></li><li><a href="#ch26" style="color:inherit;text-decoration:none;flex:1">26 눈과 눈물 자국 — 원인을 먼저</a></li><li><a href="#ch27" style="color:inherit;text-decoration:none;flex:1">27 양치 — 4주 플랜</a></li><li><a href="#ch28" style="color:inherit;text-decoration:none;flex:1">28 항문낭 — 짜야 할 때와 절대 안 될 때</a></li><li><a href="#ch29" style="color:inherit;text-decoration:none;flex:1">29 목욕과 드라이 — 헹굼이 절반</a></li><li><a href="#ch30" style="color:inherit;text-decoration:none;flex:1">30 빗질·엉킴·이중모 — 셰이빙 주의</a></li><li><a href="#ch31" style="color:inherit;text-decoration:none;flex:1">31 고양이 미용 — 목욕보다 빗질과 발톱</a></li><li><a href="#ch32" style="color:inherit;text-decoration:none;flex:1">32 미용 사고 대응 — 출혈·상처·눈</a></li><li><a href="#part4" style="color:inherit;text-decoration:none;flex:1">4부 · 기르는 법과 행동 교정</a></li><li><a href="#ch33" style="color:inherit;text-decoration:none;flex:1">33 입양 첫날과 첫 주 — 환경이 8할</a></li><li><a href="#ch34" style="color:inherit;text-decoration:none;flex:1">34 배변 훈련 — 6단계와 실패의 원인</a></li><li><a href="#ch35" style="color:inherit;text-decoration:none;flex:1">35 고양이 화장실 — 크기·모래·위치</a></li><li><a href="#ch36" style="color:inherit;text-decoration:none;flex:1">36 크레이트·울타리 — 감옥이 아니라 방</a></li><li><a href="#ch37" style="color:inherit;text-decoration:none;flex:1">37 분리불안 — 6주 프로그램</a></li><li><a href="#ch38" style="color:inherit;text-decoration:none;flex:1">38 짖음 — 5가지 원인과 대응</a></li><li><a href="#ch39" style="color:inherit;text-decoration:none;flex:1">39 고양이 야간 울음과 놀이</a></li><li><a href="#ch40" style="color:inherit;text-decoration:none;flex:1">40 스크래칭 — 가구가 아니라 장소</a></li><li><a href="#ch41" style="color:inherit;text-decoration:none;flex:1">41 합사 — 묘-묘 4단계, 견-묘 3단계</a></li><li><a href="#ch42" style="color:inherit;text-decoration:none;flex:1">42 산책·리드줄·사회화</a></li><li><a href="#ch43" style="color:inherit;text-decoration:none;flex:1">43 훈련의 기초 — 마커와 ABC 기록</a></li><li><a href="#ch44" style="color:inherit;text-decoration:none;flex:1">44 법규와 펫티켓 — 한국 기준</a></li><li><a href="#appA" style="color:inherit;text-decoration:none;flex:1">부록 A 냉장고 부착용 금기 음식 한 장</a></li><li><a href="#appB" style="color:inherit;text-decoration:none;flex:1">부록 B 응급 판단 요약</a></li><li><a href="#appC" style="color:inherit;text-decoration:none;flex:1">부록 C 하루 칼로리 계산 워크시트</a></li><li><a href="#appD" style="color:inherit;text-decoration:none;flex:1">부록 D 4주 미용·양치 트래커</a></li><li><a href="#appE" style="color:inherit;text-decoration:none;flex:1">부록 E 입양 첫 주 체크리스트 · 병원 준비물</a></li><li><a href="#appF" style="color:inherit;text-decoration:none;flex:1">부록 F 자주 묻는 질문 20</a></li><li><a href="#appG" style="color:inherit;text-decoration:none;flex:1">부록 G 근거 자료와 색인</a></li></ol><p class="note">제목을 누르면 그 장으로 이동합니다. 글자 크기는 위쪽 S/M/L, 밤에는 Night 버튼을 누르세요.</p></div></section><section id="part1">
+<div class="chapter part" id="part1">
+<div class="partno">1부</div>
+<h2 class="parttitle">음식과 영양</h2>
+<p class="partsub">하루 칼로리부터 금기 음식, 수제 간식까지 — 먹이는 일의 모든 숫자</p>
+<ul class="partlist"><li>01 하루 칼로리 예산 — 사료 9 : 간식 1</li><li>02 RER·MER 계산 — 30초면 끝나는 하루 칼로리</li><li>03 급여량 환산과 4주 조정 루틴</li><li>04 BCS 9단계 — 손으로 판정하는 체형</li><li>05 급여의 리듬 — 시간, 장소, 먹는 속도</li><li>06 강아지 절대 금기 15가지</li><li>07 고양이 절대 금기 — 작은 몸의 큰 차이</li><li>08 경계선 음식 — 줘도 되는 것과 안 되는 것</li><li>09 집 안의 독 — 약·생활용품</li><li>10 수제 간식 6종</li><li>11 설사·구토·가려움 — 집에서 볼 것과 병원에 갈 것</li></ul>
+<div class="partq"><div class="qh">이 부에서 답을 얻는 질문</div><p>우리 아이는 하루에 몇 kcal를 먹어야 할까?</p><p>이 음식, 한 입 먹었는데 병원에 가야 할까?</p><p>변과 구토 색이 말하는 것은 무엇일까?</p></div>
+</div>
+</section><section id="ch01">
+<div class="chapter" id="ch01">
+<div class="chhead"><span class="chnum">01</span><h2>하루 칼로리 예산 — 사료 9 : 간식 1</h2>
+<p class="chlead">체중은 결과이고 칼로리는 원인입니다. 원인을 모르면 결과를 고칠 수 없습니다.</p></div>
+
+<p class="lead">반려동물의 비만은 '게으른 아이'가 아니라 '계산되지 않은 하루'에서 옵니다. 사료는 계량하고
+간식은 세지 않는 집이 대부분입니다. 그런데 실제로 체중을 늘리는 범인은 사료가 아니라 간식인 경우가 많습니다.
+사료를 10% 줄이는 것보다 간식 두 개를 빼는 것이 더 빠른 이유입니다.</p>
+
+<h3>먼저 정할 것: 하루 칼로리 예산</h3>
+<p>사람이 하루 식비를 정하듯, 반려동물에게도 하루 칼로리 총액을 먼저 정합니다. 그 총액 안에서
+<b>사료 90%, 간식 10%</b>로 나눕니다. 이 9:1 규칙은 세계수의영양학회(WSAVA)와 미국동물병원협회(AAHA)
+가이드라인이 공통으로 권하는 방식입니다. 간식이 10%를 넘으면 그 순간 '완전사료'의 영양 균형이 깨집니다.</p>
+
+<div class="formula">하루 간식 상한(칼로리) = 하루 필요 칼로리(MER) × 0.1</div>
+
+<p>예를 들어 중성화한 5kg 고양이는 하루 약 280 kcal가 필요합니다(2장 계산). 간식 상한은 28 kcal입니다.
+닭가슴살 삶은 것 100g이 약 165 kcal이므로 <b>17g</b>이 하루 간식의 전부입니다. 손바닥에 올린
+찢은 닭가슴살 한 줌이 대략 그 정도입니다. 이걸 알면 “간식 조금”이 얼마나 위험한 표현인지 알게 됩니다.</p>
+
+<h3>사료·간식 칼로리 기준표</h3>
+<table class="t">
+<thead><tr><th style="width:30%">종류</th><th style="width:20%">100g당 열량</th><th>한 번에 주는 양의 기준</th></tr></thead><tbody>
+<tr><td class="b">건식 사료(성견)</td><td data-l="100g당 열량">350–420 kcal</td><td data-l="한 번에 주는 양의 기준">봉투 뒷면 급여량은 활동량 많은 미중성 기준인 경우가 많다. 10–20% 적게 시작</td></tr>
+<tr><td class="b">건식 사료(고양이)</td><td data-l="100g당 열량">380–450 kcal</td><td data-l="한 번에 주는 양의 기준">고양이는 같은 무게라도 요구량이 적다. 계량은 반드시 저울로</td></tr>
+<tr><td class="b">습식 캔(주식)</td><td data-l="100g당 열량">80–110 kcal</td><td data-l="한 번에 주는 양의 기준">수분 75–80%. 같은 칼로리면 부피가 4배라 포만감이 좋다</td></tr>
+<tr><td class="b">닭가슴살(삶은, 무염)</td><td data-l="100g당 열량">약 165 kcal</td><td data-l="한 번에 주는 양의 기준">훈련 보상은 5mm 큐브 1개(약 2 kcal)부터</td></tr>
+<tr><td class="b">고구마(찐)</td><td data-l="100g당 열량">약 130 kcal</td><td data-l="한 번에 주는 양의 기준">한입 크기 1개 약 10 kcal. 당이 높아 하루 2개 이내</td></tr>
+<tr><td class="b">사과(씨 제거)</td><td data-l="100g당 열량">약 55 kcal</td><td data-l="한 번에 주는 양의 기준">얇은 조각 3–4장. 5kg 고양이에게는 2장 이내</td></tr>
+<tr><td class="b">수제 육포(무염)</td><td data-l="100g당 열량">약 300 kcal</td><td data-l="한 번에 주는 양의 기준">손톱 크기 1조각 약 8 kcal. 하루 2조각 이내</td></tr>
+<tr><td class="b">사람용 소시지 1개</td><td data-l="100g당 열량">약 90 kcal</td><td data-l="한 번에 주는 양의 기준">5kg 고양이 하루 예산의 1/3. 소금·지방까지 생각하면 주지 않는 것이 맞다</td></tr>
+</tbody></table>
+
+<div class="tip"><b>계량컵의 함정</b> — 같은 사료라도 컵에 담는 방식에 따라 20–30% 차이가 납니다.
+수북이 담으면 100g이 130g이 됩니다. 저울은 1만 원대이고, 이 책에서 가장 값싼 투자입니다.
+하루 두 번, 같은 그릇에 담아 저울로 재는 습관이 3개월에 체중 5%를 바꿉니다.</div>
+
+<h3>간식을 '칼로리로' 바꾸는 연습</h3>
+<table class="t small">
+<thead><tr><th>주는 것</th><th>대략 열량</th><th>사료로 환산(400 kcal/100g)</th><th>5kg 고양이 하루 예산 대비</th></tr></thead><tbody>
+<tr><td>닭가슴살 큐브 5개</td><td data-l="대략 열량">10 kcal</td><td data-l="사료로 환산(400 kcal/100g)">2.5 g</td><td data-l="5kg 고양이 하루 예산 대비">3.6%</td></tr>
+<tr><td>육포 1장</td><td data-l="대략 열량">25 kcal</td><td data-l="사료로 환산(400 kcal/100g)">6 g</td><td data-l="5kg 고양이 하루 예산 대비">9%</td></tr>
+<tr><td>우유 50ml</td><td data-l="대략 열량">32 kcal</td><td data-l="사료로 환산(400 kcal/100g)">8 g</td><td data-l="5kg 고양이 하루 예산 대비">11% (게다가 설사 위험)</td></tr>
+<tr><td>사람용 참치 1캔(70g)</td><td data-l="대략 열량">80 kcal</td><td data-l="사료로 환산(400 kcal/100g)">20 g</td><td data-l="5kg 고양이 하루 예산 대비">29%</td></tr>
+<tr><td>치즈 1장</td><td data-l="대략 열량">60 kcal</td><td data-l="사료로 환산(400 kcal/100g)">15 g</td><td data-l="5kg 고양이 하루 예산 대비">21%</td></tr>
+</tbody></table>
+
+<p>이 표를 보면 '간식 조금'이 하루 예산의 20–30%를 먹는 일이라는 게 보입니다. 간식을 줄이지 않으려면
+사료를 그만큼 줄여야 하고, 그러면 단백질·비타민 섭취가 함께 줄어듭니다. 그래서 답은 하나입니다.
+<b>간식은 칼로리 예산 안에서, 훈련 보상용으로 작게.</b></p>
+
+<h3>자주 하는 착각 세 가지</h3>
+<ul class="plain">
+<li><b>“사료를 줄였는데 왜 안 빠지지?”</b> — 줄인 사료보다 늘어난 간식이 많기 때문입니다. 3일만 모든 것을
+기록해 보면 반드시 답이 나옵니다.</li>
+<li><b>“중성화하면 원래 찌는 거야”</b> — 요구량이 10–20% 줄어드는 것은 맞습니다. 하지만 2kg이 느는 것은
+요구량이 아니라 급여량 때문입니다. 중성화 후 2주 안에 계수를 다시 계산하면 예방됩니다.</li>
+<li><b>“습식은 살찐다”</b> — 열량당 부피가 커서 오히려 포만감이 좋습니다. 문제는 습식+건식을 둘 다
+주면서 어느 쪽도 계량하지 않는 경우입니다.</li>
+</ul>
+</div>
+</section><section id="ch02">
+<div class="chapter" id="ch02">
+<div class="chhead"><span class="chnum">02</span><h2>RER·MER 계산 — 30초면 끝나는 하루 칼로리</h2>
+<p class="chlead">공식은 두 줄입니다. 나머지는 계수 하나를 고르는 일입니다.</p></div>
+
+<div class="calcbox">
+<div class="calcbox-h">1단계 · 안정 시 에너지(RER)</div>
+<div class="calcrow big">RER(kcal/일) = 70 × 체중(kg)<sup>0.75</sup></div>
+<div class="calcrow">체중이 2–45kg 사이라면 간이식도 쓸 수 있습니다: RER = 30 × 체중 + 70 (오차 ±10%)</div>
+<div class="calcbox-h" style="margin-top:3mm">2단계 · 하루 필요 에너지(MER)</div>
+<div class="calcrow big">MER(kcal/일) = RER × 계수</div>
+<div class="calcrow">계수는 아래 표에서 상태 하나를 고릅니다. 두 개에 해당하면 낮은 쪽부터 시작합니다.</div>
+</div>
+
+<h3>계수 표 — 이 표 하나로 대부분 해결됩니다</h3>
+<table class="t">
+<thead><tr><th style="width:10%">종</th><th style="width:28%">상태</th><th style="width:14%">계수</th><th>메모</th></tr></thead><tbody>
+<tr><td>개</td><td class="b" data-l="상태">중성화 성견</td><td data-l="계수">1.6</td><td data-l="메모">가장 흔한 기준값. 실내 위주면 1.4부터 시작</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">미중성화 성견</td><td data-l="계수">1.8</td><td data-l="메모">활동량이 많으면 2.0까지</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">비만 성향·비활동</td><td data-l="계수">1.2–1.4</td><td data-l="메모">중성화 후 2kg 이상 늘었으면 여기서 시작</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">감량 중</td><td data-l="계수">1.0</td><td data-l="메모">목표(이상) 체중으로 계산. 현재 체중으로 계산하면 절대 안 줄어든다</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">성장기 4개월 미만</td><td data-l="계수">3.0</td><td data-l="메모">급여 횟수는 하루 3–4회</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">성장기 4개월 이상</td><td data-l="계수">2.0</td><td data-l="메모">체중이 늘 때마다 다시 계산</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">임신 (마지막 3주)</td><td data-l="계수">3.0</td><td data-l="메모">임신 전 체중 기준</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">수유</td><td data-l="계수">3.0–6.0</td><td data-l="메모">새끼 수에 비례. 자유급여가 원칙</td></tr>
+<tr><td>개</td><td class="b" data-l="상태">작업견·운동견</td><td data-l="계수">2.0–5.0</td><td data-l="메모">가벼운 산책 1.6–2.0, 하루 2시간 이상 5.0</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">중성화 성묘</td><td data-l="계수">1.2</td><td data-l="메모">실내 고양이의 기본값</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">미중성화 성묘</td><td data-l="계수">1.4</td><td data-l="메모">실외 출입이 있으면 1.6까지</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">비만 성향·비활동</td><td data-l="계수">1.0</td><td data-l="메모">실내에서 거의 움직이지 않으면 0.9까지 내려 조정</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">감량 중</td><td data-l="계수">0.8</td><td data-l="메모">목표 체중 기준. 주당 1% 이내 감량</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">성장기 새끼고양이</td><td data-l="계수">2.5</td><td data-l="메모">4개월 이후 2.0으로 낮춘다</td></tr>
+<tr><td>고양이</td><td class="b" data-l="상태">수유</td><td data-l="계수">2.0–6.0</td><td data-l="메모">새끼 수에 따라</td></tr>
+</tbody></table>
+
+<p class="note">출처: Pet Nutrition Alliance MER 표, Merck Veterinary Manual(2024), AAHA 2021 영양 가이드라인을
+종합. 기관마다 범위가 조금씩 다르며, 같은 체중의 두 아이가 30–50%까지 다르게 필요로 할 수 있습니다.
+표는 <b>시작점</b>이고, 4주 뒤 체중과 BCS로 조정합니다.</p>
+
+<h3>예제 1 — 12kg 중성화 성견</h3>
+<div class="calcbox">
+<div class="calcrow">12<sup>0.75</sup> = 6.45 → RER = 70 × 6.45 = <b>451 kcal</b></div>
+<div class="calcrow">MER = 451 × 1.6 = <b>722 kcal/일</b></div>
+<div class="calcrow">간식 상한 = 72 kcal (닭가슴살 약 44g 또는 육포 3조각)</div>
+<div class="calcrow">사료 400 kcal/100g 기준 → 하루 <b>180g</b> (아침 90g, 저녁 90g)</div>
+</div>
+
+<h3>예제 2 — 5kg 중성화 실내 고양이</h3>
+<div class="calcbox">
+<div class="calcrow">5<sup>0.75</sup> = 3.34 → RER = 70 × 3.34 = <b>234 kcal</b></div>
+<div class="calcrow">MER = 234 × 1.2 = <b>281 kcal/일</b></div>
+<div class="calcrow">습식 85 kcal/100g만 줄 때 → 하루 <b>330g</b> (85g 캔 4개)</div>
+<div class="calcrow">건식 400 kcal/100g만 줄 때 → 하루 <b>70g</b> (하루 3–4회 나눠서)</div>
+</div>
+
+<h3>예제 3 — 28kg, BCS 8 비만견의 감량</h3>
+<p>여기서 가장 많이 하는 실수가 <b>현재 체중으로 감량식을 계산하는 것</b>입니다. 감량은 목표 체중으로 계산합니다.</p>
+<div class="calcbox">
+<div class="calcrow">BCS 8이면 약 30% 초과 → 목표 체중 ≈ 28 ÷ 1.3 = <b>21.5kg</b></div>
+<div class="calcrow">목표 체중 RER = 70 × 21.5<sup>0.75</sup> = 70 × 9.99 = <b>699 kcal</b></div>
+<div class="calcrow">감량 MER = 699 × 1.0 = <b>699 kcal/일</b> (현재 먹는 양보다 먼저 기록해 비교)</div>
+<div class="calcrow">감량 속도: 주당 체중의 1–2% (28kg → 주 280–560g). 그보다 빠르면 근육이 먼저 빠집니다</div>
+</div>
+<p>고양이는 다릅니다. <b>주당 0.5–1%</b>가 안전하고, 2주 이상 먹지 않으면 간지방증 위험이 있어
+단식은 절대 시키지 않습니다. 고양이 감량은 수의사와 함께 하는 것이 원칙입니다.</p>
+
+<h3>사료 급여량으로 바꾸기</h3>
+<div class="formula">하루 급여량(g) = MER ÷ (사료 100g당 kcal) × 100</div>
+<p>예: MER 722 kcal, 사료 380 kcal/100g → 722 ÷ 380 × 100 = <b>190g</b>.
+간식을 70 kcal 줬다면 사료는 (722−70) ÷ 380 × 100 = <b>172g</b>으로 줄입니다.
+이 계산을 매번 하기 번거로우면 <b>PetCare_Toolkit.html</b>의 계산기에 체중과 사료 열량을 넣으면
+사료·간식 배분까지 한 번에 나옵니다. 툴과 이 책의 공식은 동일합니다.</p>
+
+<div class="tip"><b>봉투 급여량을 그대로 믿지 마세요</b> — 사료 봉투의 표는 대개 '활동량 보통, 중성화 전' 기준입니다.
+실내에서 하루 30분 산책하는 중성화 성견은 표보다 10–20% 적게 주는 것이 맞습니다. 표는 상한선으로 읽으세요.</div>
+</div>
+</section><section id="ch03">
+<div class="chapter" id="ch03">
+<div class="chhead"><span class="chnum">03</span><h2>급여량 환산과 4주 조정 루틴</h2>
+<p class="chlead">계산은 하루면 끝나고, 조정은 4주마다 합니다. 이 리듬만 지키면 체중은 흔들리지 않습니다.</p></div>
+
+<h3>하루를 어떻게 나눌까</h3>
+<table class="t">
+<thead><tr><th style="width:24%">대상</th><th style="width:18%">횟수</th><th>이유와 방법</th></tr></thead><tbody>
+<tr><td class="b">새끼(4개월 미만)</td><td data-l="횟수">3–4회</td><td data-l="이유와 방법">한 번에 먹는 양이 적고 저혈당 위험. 하루 총량을 나눠서</td></tr>
+<tr><td class="b">성견·성묘</td><td data-l="횟수">2회 (고양이 2–4회)</td><td data-l="이유와 방법">위 확장·염전 예방, 고양이는 소량 다회가 비만 예방에 유리</td></tr>
+<tr><td class="b">노령(7세 이상)</td><td data-l="횟수">2–3회 소량</td><td data-l="이유와 방법">소화율 저하·치아 문제. 같은 총량을 더 잘게</td></tr>
+<tr><td class="b">활동량 많은 날</td><td data-l="횟수">총량 유지</td><td data-l="이유와 방법">산책이 길었다고 사료를 더 주지 않는다. 물만 자유급여</td></tr>
+</tbody></table>
+
+<p>자유급여(사료를 항상 채워 두는 방식)는 다묘 가정에서 특히 위험합니다. 누가 얼마나 먹는지 알 수 없고,
+한 마리가 다 먹으면 다른 한 마리가 굶습니다. <b>자유급여를 하려면 급여량을 측정해 아침에 하루치를
+그릇에 붓고, 남은 양을 다음 날 확인하는 방식</b>으로 바꿔야 합니다.</p>
+
+<h3>사료 교체는 7일에 걸쳐</h3>
+<table class="t small">
+<thead><tr><th>1–2일</th><th>3–4일</th><th>5–6일</th><th>7일</th></tr></thead><tbody>
+<tr><td>새 사료 25% + 기존 75%</td><td data-l="3–4일">50 : 50</td><td data-l="5–6일">75 : 25</td><td data-l="7일">새 사료 100%</td></tr>
+</tbody></table>
+<p>중간에 변이 무르면 이전 단계로 하루 돌아갑니다. 급하게 바꾸면 설사가 나고, 그 설사를 '새 사료가 안 맞는다'고
+오해해 또 바꾸는 악순환이 생깁니다. 새 사료가 맞는지 판단하려면 최소 4주는 같은 사료로 가야 합니다.</p>
+
+<h3>4주 조정 루틴 — 이 표를 냉장고에 붙입니다</h3>
+<table class="t">
+<thead><tr><th style="width:12%">주</th><th style="width:26%">측정</th><th>판단과 조정</th></tr></thead><tbody>
+<tr><td class="b">1주</td><td data-l="측정">체중, BCS, 변 상태</td><td data-l="판단과 조정">기준선 기록. 사료·간식 양을 그대로 유지</td></tr>
+<tr><td class="b">2주</td><td data-l="측정">체중, 식욕, 물 섭취</td><td data-l="판단과 조정">체중 변화 ±2% 이내면 유지. 급격한 변화는 병원 상담</td></tr>
+<tr><td class="b">3주</td><td data-l="측정">체중, BCS, 털 상태</td><td data-l="판단과 조정">늘고 있으면 총량 10% 감소. 줄고 있으면 5% 증가</td></tr>
+<tr><td class="b">4주</td><td data-l="측정">체중, BCS, 변, 활동량</td><td data-l="판단과 조정">목표에 맞으면 그 양을 '정답'으로 고정하고 기록</td></tr>
+</tbody></table>
+
+<div class="tip"><b>조정은 한 번에 10%까지만</b> — 20%씩 줄이면 몸이 비상 모드로 들어가 대사를 낮추고,
+다시 늘리면 더 빨리 찝니다. 4주에 10%씩, 한 번에 한 가지만 바꾸는 것이 가장 빠른 길입니다.</div>
+
+<h3>물 — 가장 싸고 가장 중요한 영양소</h3>
+<p>하루 물 섭취 기준은 체중 1kg당 50–60ml(고양이 45–55ml)입니다. 12kg 개는 600–720ml, 5kg 고양이는
+225–275ml입니다. 습식을 먹으면 이 중 상당량이 사료에서 오므로 마시는 양은 줄어드는 게 정상입니다.</p>
+<ul class="plain">
+<li>그릇은 <b>3곳</b>에 둡니다. 밥그릇 옆, 물그릇은 따로, 조용한 곳에 하나 더.</li>
+<li>고양이는 흐르는 물을 선호하는 경우가 많습니다. 음수기 하나로 음수량이 20% 늘었다는 보고도 있습니다.</li>
+<li>물그릇은 매일 씻습니다. 미끈거리는 그릇은 세균막입니다.</li>
+<li><b>물 섭취가 갑자기 늘면</b> 신장·당뇨·갑상선·자궁축농증을 의심합니다. 2주 이상 지속되면 혈액검사.</li>
+</ul>
+</div>
+</section><section id="ch04">
+<div class="chapter" id="ch04">
+<div class="chhead"><span class="chnum">04</span><h2>BCS 9단계 — 손으로 판정하는 체형</h2>
+<p class="chlead">체중계는 숫자만 알려주고, 손은 상태를 알려줍니다. 둘 다 있어야 정확합니다.</p></div>
+
+<p class="lead">같은 5kg이라도 뼈대가 다르면 전혀 다른 상태입니다. 그래서 국제 기준은 체중이 아니라
+<b>BCS(Body Condition Score, 체형 점수)</b>를 씁니다. 1–9단계 중 4–5가 이상이고, 6 이상이면 관리가 필요합니다.
+집에서 30초면 됩니다. 양손으로 세 곳을 만지면 끝입니다.</p>
+
+<div class="grid3">
+<div class="card"><h3>① 갈비뼈</h3><p>양손을 갈비뼈에 대고 살짝 누릅니다. <b>손등 위로 손가락 관절이 만져지는 느낌</b>이면 적정.
+주먹으로 만져지면 마름, 손바닥 살로 만져지면 과체중입니다.</p></div>
+<div class="card"><h3>② 허리</h3><p>위에서 내려다봅니다. 갈비뼈 뒤가 <b>잘록한 모래시계</b>면 적정. 일자가 되면 과체중.</p></div>
+<div class="card"><h3>③ 배</h3><p>옆에서 봅니다. 배가 <b>위로 올라간 선</b>이면 적정. 아래로 처지면 과체중입니다.</p></div>
+</div>
+
+<table class="t">
+<thead><tr><th style="width:8%">점수</th><th style="width:16%">상태</th><th>판정 기준</th><th style="width:16%">추정 초과</th></tr></thead><tbody>
+<tr><td class="b">1</td><td data-l="상태">극도로 마름</td><td data-l="판정 기준">갈비뼈·척추·골반뼈가 눈에 보이고 만져짐. 근육 소실</td><td data-l="추정 초과">—</td></tr>
+<tr><td class="b">2</td><td data-l="상태">매우 마름</td><td data-l="판정 기준">갈비뼈가 쉽게 보이고 만져짐. 허리 잘록함 과도</td><td data-l="추정 초과">—</td></tr>
+<tr><td class="b">3</td><td data-l="상태">마름</td><td data-l="판정 기준">갈비뼈가 쉽게 만져지고 지방이 거의 없음</td><td data-l="추정 초과">—</td></tr>
+<tr><td class="b">4</td><td data-l="상태">약간 마름</td><td data-l="판정 기준">갈비뼈가 적은 지방 아래 만져짐. 위에서 허리 잘록함 보임</td><td data-l="추정 초과">—</td></tr>
+<tr><td class="b">5</td><td data-l="상태">이상</td><td data-l="판정 기준">갈비뼈가 지방 아래에서 쉽게 만져짐. 옆에서 보면 배가 올라감</td><td data-l="추정 초과">—</td></tr>
+<tr><td class="b">6</td><td data-l="상태">약간 과체중</td><td data-l="판정 기준">갈비뼈를 만지려면 약간 눌러야 함. 허리 잘록함이 줄어듦</td><td data-l="추정 초과">+10%</td></tr>
+<tr><td class="b">7</td><td data-l="상태">과체중</td><td data-l="판정 기준">갈비뼈가 지방 아래에서 어렵게 만져짐. 등에 지방이 덮임</td><td data-l="추정 초과">+20%</td></tr>
+<tr><td class="b">8</td><td data-l="상태">비만</td><td data-l="판정 기준">갈비뼈를 만질 수 없음. 허리 잘록함 없음. 배가 아래로 처짐</td><td data-l="추정 초과">+30%</td></tr>
+<tr><td class="b">9</td><td data-l="상태">고도 비만</td><td data-l="판정 기준">지방이 목·가슴·복부·허리·엉덩이에 크게 축적. 움직임 둔함</td><td data-l="추정 초과">+40%</td></tr>
+</tbody></table>
+
+<h3>이상 체중을 계산하는 법</h3>
+<p>감량은 현재 체중이 아니라 <b>이상 체중</b>으로 계산합니다. 대략적인 초과율은 BCS 6 = +10%, 7 = +20%,
+8 = +30%, 9 = +40%입니다.</p>
+<div class="formula">이상 체중 ≈ 현재 체중 ÷ (1 + 초과율)</div>
+<table class="t small">
+<thead><tr><th>현재</th><th>BCS</th><th>계산</th><th>이상 체중</th><th>감량 목표</th></tr></thead><tbody>
+<tr><td>28kg 개</td><td data-l="BCS">8</td><td data-l="계산">28 ÷ 1.3</td><td class="b" data-l="이상 체중">21.5kg</td><td data-l="감량 목표">6.5kg, 주 280–560g씩 약 3–5개월</td></tr>
+<tr><td>6.5kg 고양이</td><td data-l="BCS">7</td><td data-l="계산">6.5 ÷ 1.2</td><td class="b" data-l="이상 체중">5.4kg</td><td data-l="감량 목표">1.1kg, 주 30–55g씩 약 5–7개월</td></tr>
+<tr><td>4kg 개</td><td data-l="BCS">6</td><td data-l="계산">4 ÷ 1.1</td><td class="b" data-l="이상 체중">3.6kg</td><td data-l="감량 목표">0.4kg, 주 40–80g씩 약 5–8주</td></tr>
+</tbody></table>
+
+<div class="tip"><b>근육도 봅니다</b> — 등·허벅지·어깨의 근육이 눈에 띄게 줄었는데 체중이 그대로라면
+지방이 근육을 대신한 것입니다. 노령견·노령묘에서 흔합니다. 이때는 감량이 아니라 근육량 유지
+(단백질 비율 높은 사료, 저강도 운동)가 목표입니다.</div>
+
+<p class="note">BCS는 주 1회, 같은 사람이, 같은 자세로 측정합니다. 사진을 옆·위에서 찍어 두면 변화가
+훨씬 잘 보입니다. 툴의 체크리스트에 주 1회 기록 항목이 있습니다.</p>
+</div>
+</section><section id="ch05">
+<div class="chapter" id="ch05">
+<div class="chhead"><span class="chnum">05</span><h2>급여의 리듬 — 시간, 장소, 그리고 먹는 속도</h2>
+<p class="chlead">무엇을 얼마나 먹이는지보다, 언제 어떤 환경에서 먹이는지가 소화와 행동을 바꿉니다.</p></div>
+
+<h3>급여 시간은 '예측 가능하게'</h3>
+<p>하루 두 번, 가능하면 같은 시간에 줍니다. 예측 가능한 급여는 불안을 줄이고, 식탐·짖음·밥 달라고
+보채는 행동을 줄입니다. 반대로 하루 종일 조금씩 주는 집은 '음식이 언제 나올지 모르는' 상태가 되어
+고양이가 밤새 울고, 개가 그릇을 차는 일이 생깁니다.</p>
+<ul class="plain">
+<li><b>식후 30분은 운동 금지</b> — 특히 대형견. 위확장·염전 위험 시간대입니다.</li>
+<li><b>먹고 바로 물을 많이 마시면</b> 그릇을 잠시 치웁니다. 급하게 마시면 토하기도 합니다.</li>
+<li><b>밥그릇은 조용한 곳에</b> — 현관, 지나다니는 길목은 스트레스입니다. 고양이는 높은 곳이나 벽 쪽을 선호합니다.</li>
+</ul>
+
+<h3>먹는 속도 조절</h3>
+<table class="t">
+<thead><tr><th style="width:26%">증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td class="b">10초 만에 다 먹고 토함</td><td data-l="원인">경쟁·불안, 사료 입자 작음</td><td data-l="해결">슬로우 피더, 큰 사료, 4–6조각으로 나눠 주기</td></tr>
+<tr><td class="b">먹다가 남기고 나중에</td><td data-l="원인">주로 고양이. 환경 스트레스 또는 소량 다회 선호</td><td data-l="해결">급여 횟수 늘리고 총량 유지. 다른 고양이 시야 밖에 그릇</td></tr>
+<tr><td class="b">식후 헛구역질·복부 팽만</td><td data-l="원인">위확장 위험(특히 대형견)</td><td data-l="해결">즉시 병원. 식후 1시간 격한 운동 금지, 한 번에 양 줄이기</td></tr>
+<tr><td class="b">밥 달라고 그릇을 침</td><td data-l="원인">학습된 행동</td><td data-l="해결">무시하고 정해진 시간에만. 반응하면 강화됩니다</td></tr>
+</tbody></table>
+
+<h3>다묘·다견 가정의 급여</h3>
+<p>그릇은 <b>한 마리당 하나씩, 최소 1.5m 간격</b>으로 둡니다. 붙여 놓으면 빠른 아이가 다 먹고
+느린 아이가 굶습니다. 다묘 가정에서는 <b>서로의 시야가 가려지는 위치</b>가 이상적입니다.
+합사 초기에는 아예 다른 방에서 먹입니다.</p>
+
+<div class="tip"><b>사료를 '보상'으로 쓰는 법</b> — 하루 사료의 20%를 떼어 훈련·노즈워크·산책 보상으로 씁니다.
+그러면 간식을 줄이면서도 보상 횟수는 늘릴 수 있습니다. 비만 예방과 훈련을 동시에 하는 가장 쉬운 방법입니다.</div>
+</div>
+</section><section id="ch06">
+<div class="chapter" id="ch06">
+<div class="chhead"><span class="chnum">06</span><h2>강아지 절대 금기 — 15가지와 30초 계산법</h2>
+<p class="chlead">독은 '무엇을 먹었나'가 아니라 '체중당 얼마나 먹었나'로 결정됩니다.</p></div>
+
+<p class="lead">“조금 먹었는데 괜찮을까요?”라는 질문에 정확히 답하려면 세 가지가 필요합니다.
+<b>체중, 먹은 것의 종류, 먹은 양(그램)</b>. 이 셋이 있으면 아래 표와 공식으로 위험 구간을 계산할 수 있습니다.
+셋 중 하나라도 모르면 병원에 전화해 상담하는 것이 맞습니다. 이 장의 목적은 '집에서 판단하는 것'이 아니라
+'얼마나 급한지 아는 것'입니다.</p>
+
+<h3>먼저 외울 공식 하나 — 초콜릿</h3>
+<div class="calcbox">
+<div class="calcbox-h">메틸잔틴(mg) = 초콜릿 무게(g) × 함량(mg/g)</div>
+<div class="calcrow">밀크초콜릿 2.3 mg/g · 다크초콜릿 5.3–5.6 mg/g · 제과용(무가당) 15.5 mg/g · 코코아파우더 28.5 mg/g</div>
+<div class="calcrow">위험도 = 메틸잔틴(mg) ÷ 체중(kg)</div>
+<div class="calcrow">20 mg/kg 이상: 구토·설사·갈증 / 40–50 mg/kg: 심장 증상 / 60 mg/kg 이상: 발작</div>
+</div>
+
+<table class="t small">
+<thead><tr><th style="width:22%">상황</th><th style="width:18%">계산</th><th style="width:14%">mg/kg</th><th>판단</th></tr></thead><tbody>
+<tr><td>7kg 말티즈, 밀크초콜릿 40g</td><td data-l="계산">40×2.3=92mg ÷7</td><td data-l="mg/kg">13</td><td data-l="판단">증상 구간 미만. 6시간 관찰, 구토·흥분 시 병원</td></tr>
+<tr><td>7kg 말티즈, 다크초콜릿 40g</td><td data-l="계산">40×5.5=220mg ÷7</td><td data-l="mg/kg">31</td><td data-l="판단">당일 병원. 구토 유도 여부는 병원 판단</td></tr>
+<tr><td>20kg 시바, 다크초콜릿 100g</td><td data-l="계산">100×5.5=550mg ÷20</td><td data-l="mg/kg">27.5</td><td data-l="판단">당일 병원 상담. 6시간 관찰</td></tr>
+<tr><td>3kg 푸들, 코코아파우더 10g</td><td data-l="계산">10×28.5=285mg ÷3</td><td data-l="mg/kg">95</td><td data-l="판단">즉시 응급. 발작 구간</td></tr>
+</tbody></table>
+
+<div class="tip"><b>초콜릿은 종류가 8할</b> — 같은 40g이라도 밀크와 다크는 위험도가 2.4배 차이 납니다.
+포장지의 코코아 함량(%)을 꼭 확인하세요. 70% 다크바는 제과용에 가까워집니다(15.5 × 0.7 ≈ 11 mg/g).
+흰초콜릿은 테오브로민이 거의 없어(0.04 mg/g) 위험이 낮지만, 지방·당으로 인한 구토·설사는 생깁니다.</div>
+
+<h3>강아지 절대 금기 표</h3>
+<table class="t small">
+<thead><tr><th style="width:17%">음식</th><th style="width:31%">왜 위험한가</th><th style="width:27%">증상</th><th>병원에 가야 하는 기준</th></tr></thead><tbody>
+<tr><td class="b">포도</td><td data-l="왜 위험한가">타르타르산(추정 원인). 개는 유기산 배출 경로가 없어 근위세뇨관에 쌓여 급성 신장 손상을 일으킨다. 알려진 안전 용량이 없다.</td><td data-l="증상">6–12시간 안에 구토·설사, 무기력, 식욕 저하. 24–72시간에 소변량 감소(핍뇨·무뇨)로 진행.</td><td data-l="병원에 가야 하는 기준">먹은 양과 무관하게 당일 병원. 구토 유도는 병원 지시 전에는 하지 않는다.</td></tr>
+<tr><td class="b">건포도·sultana</td><td data-l="왜 위험한가">수분이 빠져 같은 무게에 타르타르산이 3–4배 농축된다. 과자·시리얼·빵 속에 숨어 있다.</td><td data-l="증상">포도와 같으나 소량으로도 신장 손상 보고. 구토가 늦게 나타날 수 있다.</td><td data-l="병원에 가야 하는 기준">한 알 이상이면 즉시 병원.</td></tr>
+<tr><td class="b">자일리톨</td><td data-l="왜 위험한가">개의 인슐린을 급격히 분비시켜 저혈당을 만들고, 0.5 g/kg 이상에서는 급성 간괴사.</td><td data-l="증상">30분–8시간에 구토, 비틀거림, 발작, 혼수. 12–48시간 뒤 간수치 상승·황달·출혈.</td><td data-l="병원에 가야 하는 기준">0.1 g/kg 이상 섭취 추정 시 즉시 병원. 저혈당은 집에서 판단할 수 없다.</td></tr>
+<tr><td class="b">초콜릿</td><td data-l="왜 위험한가">테오브로민+카페인(메틸잔틴). 개는 대사가 느려 체내에 오래 남는다. 다크·제과용일수록 농도가 높다.</td><td data-l="증상">6–12시간에 구토·설사·갈증, 흥분, 심박 상승, 근육 떨림, 발작.</td><td data-l="병원에 가야 하는 기준">20 mg/kg 이상이면 병원 상담, 40 mg/kg 이상은 즉시 응급, 60 mg/kg 이상이면 발작 위험.</td></tr>
+<tr><td class="b">양파</td><td data-l="왜 위험한가">유기황 산화물이 적혈구를 파괴해 하인츠소체 용혈성 빈혈을 만든다. 익혀도 파괴되지 않는다.</td><td data-l="증상">먹은 뒤 1–3일 뒤 무기력, 창백한 잇몸, 황달, 붉은 소변, 빠른 호흡.</td><td data-l="병원에 가야 하는 기준">증상이 늦게 나타나므로 대량 섭취 시 당일 병원. 국물 한 사발도 섭취로 본다.</td></tr>
+<tr><td class="b">마늘</td><td data-l="왜 위험한가">양파와 같은 알리움 화합물. 마늘은 양파보다 3–5배 독성이 강하다.</td><td data-l="증상">양파와 동일. 빈혈 증상은 수일 뒤 나타난다.</td><td data-l="병원에 가야 하는 기준">체중 10kg 개가 마늘 2쪽 이상이면 병원 상담.</td></tr>
+<tr><td class="b">부추·파·쪽파·대파</td><td data-l="왜 위험한가">알리움 계열. 국·전골·김치에 다져 들어가 눈에 띄지 않는다.</td><td data-l="증상">양파와 같다. 소량이 반복되면 만성 빈혈로 나타난다.</td><td data-l="병원에 가야 하는 기준">다량 섭취 시 병원 상담.</td></tr>
+<tr><td class="b">마카다미아</td><td data-l="왜 위험한가">원인 물질 미확인. 개에게 특이적으로 신경 증상을 만든다.</td><td data-l="증상">12시간 안에 뒷다리 무력, 떨림, 구토, 체온 상승.</td><td data-l="병원에 가야 하는 기준">증상이 나타나면 당일 병원. 대부분 48시간 안에 회복하지만 발작은 치료가 필요하다.</td></tr>
+<tr><td class="b">아보카도</td><td data-l="왜 위험한가">페르신이 심근을 자극하고, 씨·껍질은 이물 폐색 위험. 지방 함량도 높다.</td><td data-l="증상">구토·설사, 무기력, 호흡 곤란(대량 섭취 시).</td><td data-l="병원에 가야 하는 기준">씨를 삼켰거나 구토가 반복되면 병원.</td></tr>
+<tr><td class="b">알코올</td><td data-l="왜 위험한가">에탄올은 사람보다 훨씬 낮은 용량에서 중추신경을 억제한다. 맥주 거품, 발효 반죽, 술 적신 과자도 포함.</td><td data-l="증상">비틀거림, 구토, 체온 저하, 느린 호흡, 발작, 혼수.</td><td data-l="병원에 가야 하는 기준">의식 저하·호흡 이상이면 즉시 응급.</td></tr>
+<tr><td class="b">카페인</td><td data-l="왜 위험한가">메틸잔틴. 심장과 신경을 과자극한다.</td><td data-l="증상">안절부절, 심박 증가, 떨림, 구토, 발작.</td><td data-l="병원에 가야 하는 기준">개 14 mg/kg 이상이면 증상 가능, 100 mg/kg 이상은 치명 구간. 즉시 병원.</td></tr>
+<tr><td class="b">생효모 반죽</td><td data-l="왜 위험한가">위 속 체온에서 반죽이 부풀어 위확장·염전을 만들고, 부산물로 에탄올이 생긴다.</td><td data-l="증상">복부 팽만, 헛구역질, 통증, 비틀거림(알코올 중독).</td><td data-l="병원에 가야 하는 기준">복부 팽만+헛구역질은 즉시 응급. 위염전은 시간이 생사를 가른다.</td></tr>
+<tr><td class="b">육두구</td><td data-l="왜 위험한가">미리스티신. 소량으로도 신경 증상.</td><td data-l="증상">환각, 비틀거림, 떨림, 발작, 심박 상승.</td><td data-l="병원에 가야 하는 기준">섭취 시 즉시 병원.</td></tr>
+<tr><td class="b">곰팡이 핀 음식</td><td data-l="왜 위험한가">곰팡이독(미코톡신). 떨림·발작을 일으키는 독소가 있다.</td><td data-l="증상">침 흘림, 떨림, 발작, 체온 상승, 구토.</td><td data-l="병원에 가야 하는 기준">떨림·발작이 있으면 즉시 응급.</td></tr>
+<tr><td class="b">복숭아·자두·체리 씨</td><td data-l="왜 위험한가">씨에 시안배당체. 씹히면 시안화물이 나온다. 씨 자체는 이물 폐색 위험도.</td><td data-l="증상">침 흘리기, 호흡 곤란, 잇몸 붉어짐, 발작.</td><td data-l="병원에 가야 하는 기준">씨를 씹어 삼켰으면 즉시 병원.</td></tr>
+</tbody></table>
+
+<h3>가장 흔한 사고 1위 — 자일리톨</h3>
+<p>개의 인슐린을 급격히 끌어올려 <b>30분 안에 저혈당</b>을 만듭니다. 0.1 g/kg만 넘어도 위험하고,
+0.5 g/kg 이상에서는 급성 간괴사가 보고됩니다. 문제는 자일리톨이 껌·캔디뿐 아니라 <b>구강청결제,
+치약, 무설탕 시럽, 단백질 바, 땅콩버터</b>까지 들어 있다는 점입니다. 5kg 개 기준 0.5g이면
+껌 1–2개 분량입니다.</p>
+<ul class="plain">
+<li>제품 뒷면 성분표에서 <b>자일리톨(xylitol)</b>을 확인합니다. '무설탕'은 자일리톨의 다른 이름이 아닙니다.</li>
+<li>0.1 g/kg 이상이면 <b>증상이 없어도</b> 병원. 저혈당은 집에서 측정할 수 없습니다.</li>
+<li>고양이는 개보다 둔감하다고 알려졌지만, 안전하다는 뜻이 아닙니다. 주지 않는 것이 답입니다.</li>
+</ul>
+
+<h3>포도는 '한 알'부터</h3>
+<p>원인은 타르타르산으로 추정되며, <b>알려진 안전 용량이 없습니다</b>. 국제 기준은 4.5kg당 1알 이상에서
+신장 영향 가능으로 봅니다. 3kg 말티즈가 포도 1알을 먹으면 이미 그 기준을 넘습니다.
+6–12시간 뒤 구토로 시작해 24–72시간에 소변량이 줄어드는 것이 전형적인 경과이고,
+무뇨로 진행하면 예후가 매우 나쁩니다. <b>양이 적어도, 증상이 없어도 당일 병원</b>이 원칙입니다.</p>
+
+<h3>양파·마늘은 '국물'도 해당됩니다</h3>
+<p>익혀도 독성은 사라지지 않습니다. 개는 양파 15–30 g/kg, 고양이는 5 g/kg에서 증상이 보고됩니다.
+문제는 증상이 <b>1–3일 뒤</b> 나타난다는 점입니다. 먹은 날 멀쩡하다고 안심하면 안 되고,
+대량 섭취 시에는 하루 뒤 잇몸 색과 소변 색을 확인해야 합니다. 김치·국물·양념육은 전부 섭취로 봅니다.</p>
+
+<div class="flag"><b>절대 하지 말 것 — 임의 구토 유도</b>
+세제·부식성 물질, 날카로운 물체, 이미 의식이 없는 경우에는 구토 유도가 상태를 악화시킵니다.
+과산화수소 구토 유도는 수의사 지시 없이 하지 마세요. 위점막을 태우고, 흡입성 폐렴을 만들 수 있습니다.</div>
+</div>
+</section><section id="ch07">
+<div class="chapter" id="ch07">
+<div class="chhead"><span class="chnum">07</span><h2>고양이 절대 금기 — 작은 몸이 만드는 큰 차이</h2>
+<p class="chlead">4kg 고양이는 개의 1/10 무게입니다. 같은 양이 10배의 독이 됩니다.</p></div>
+
+<p class="lead">고양이의 중독은 '양'에서 갈립니다. 사람이 먹는 약 반 알, 개용 벼룩약 한 방울,
+꽃병에 꽂힌 백합 한 송이. 이 정도가 고양이에게는 치명적입니다. 그리고 고양이는 <b>증상을 숨기는 동물</b>이라
+보호자가 알아차릴 때는 이미 12시간이 지난 경우가 많습니다. 그래서 고양이 중독은 '관찰'이 아니라
+'즉시'가 답인 경우가 많습니다.</p>
+
+<h3>고양이 절대 금기 표</h3>
+<table class="t small">
+<thead><tr><th style="width:17%">음식·물질</th><th style="width:31%">왜 위험한가</th><th style="width:27%">증상</th><th>병원에 가야 하는 기준</th></tr></thead><tbody>
+<tr><td class="b">백합</td><td data-l="왜 위험한가">백합과(Lilium)·원추리과 식물의 미확인 독소가 고양이 신장세관을 괴사시킨다. 잎·꽃·꽃가루·꽃병 물까지 전부.</td><td data-l="증상">0–12시간 침 흘림·구토·무기력, 12–24시간 다뇨와 탈수, 24–72시간 무뇨성 신부전.</td><td data-l="병원에 가야 하는 기준">섭취·접촉이 의심되면 증상이 없어도 즉시 병원. 18시간이 지나면 회복이 어렵다.</td></tr>
+<tr><td class="b">개용 벼룩약(퍼메트린)</td><td data-l="왜 위험한가">퍼메트린은 고양이에서 신경독으로 작용. 개용 스팟온을 고양이에게 쓰면 발병한다.</td><td data-l="증상">수분–수시간 내 침 과다, 귀·발 경련, 근육 떨림, 발작, 체온 상승.</td><td data-l="병원에 가야 하는 기준">떨림이 보이면 즉시 응급. 체온 저하는 증상을 악화시킨다.</td></tr>
+<tr><td class="b">사람 약(아세트아미노펜)</td><td data-l="왜 위험한가">고양이는 글루쿠론산 포합 능력이 없어 대사가 막힌다. 메트헤모글로빈혈증과 간손상.</td><td data-l="증상">잇몸이 갈색·청색으로 변함, 빠른 호흡, 무기력, 얼굴·발 부종.</td><td data-l="병원에 가야 하는 기준">한 알이라도 먹었으면 즉시 응급. 해독제 투여 시간이 예후를 좌우한다.</td></tr>
+<tr><td class="b">사람 약(이부프로펜)</td><td data-l="왜 위험한가">개는 100–125 mg/kg에서 위장 궤양, 175 mg/kg 이상에서 신장 손상. 고양이는 절반 용량에서 위험.</td><td data-l="증상">구토(혈액 섞임), 검은 변, 복통, 침 흘림, 무기력.</td><td data-l="병원에 가야 하는 기준">섭취량을 계산해 즉시 병원 상담.</td></tr>
+<tr><td class="b">양파</td><td data-l="왜 위험한가">유기황 산화물이 적혈구를 파괴해 하인츠소체 용혈성 빈혈을 만든다. 익혀도 파괴되지 않는다.</td><td data-l="증상">먹은 뒤 1–3일 뒤 무기력, 창백한 잇몸, 황달, 붉은 소변, 빠른 호흡.</td><td data-l="병원에 가야 하는 기준">증상이 늦게 나타나므로 대량 섭취 시 당일 병원. 국물 한 사발도 섭취로 본다.</td></tr>
+<tr><td class="b">마늘</td><td data-l="왜 위험한가">양파와 같은 알리움 화합물. 마늘은 양파보다 3–5배 독성이 강하다.</td><td data-l="증상">양파와 동일. 빈혈 증상은 수일 뒤 나타난다.</td><td data-l="병원에 가야 하는 기준">체중 10kg 개가 마늘 2쪽 이상이면 병원 상담.</td></tr>
+<tr><td class="b">부추·파·쪽파·대파</td><td data-l="왜 위험한가">알리움 계열. 국·전골·김치에 다져 들어가 눈에 띄지 않는다.</td><td data-l="증상">양파와 같다. 소량이 반복되면 만성 빈혈로 나타난다.</td><td data-l="병원에 가야 하는 기준">다량 섭취 시 병원 상담.</td></tr>
+<tr><td class="b">에센셜 오일</td><td data-l="왜 위험한가">고양이는 간 대사 효소가 부족해 테르펜계 성분을 처리하지 못한다. 디퓨저·방향제·털 관리제 모두.</td><td data-l="증상">침 흘림, 구토, 비틀거림, 무기력, 호흡 곤란, 피부 홍조.</td><td data-l="병원에 가야 하는 기준">섭취·도포 후 증상이 있으면 병원.</td></tr>
+<tr><td class="b">초콜릿</td><td data-l="왜 위험한가">테오브로민+카페인(메틸잔틴). 개는 대사가 느려 체내에 오래 남는다. 다크·제과용일수록 농도가 높다.</td><td data-l="증상">6–12시간에 구토·설사·갈증, 흥분, 심박 상승, 근육 떨림, 발작.</td><td data-l="병원에 가야 하는 기준">20 mg/kg 이상이면 병원 상담, 40 mg/kg 이상은 즉시 응급, 60 mg/kg 이상이면 발작 위험.</td></tr>
+<tr><td class="b">알코올</td><td data-l="왜 위험한가">에탄올은 사람보다 훨씬 낮은 용량에서 중추신경을 억제한다. 맥주 거품, 발효 반죽, 술 적신 과자도 포함.</td><td data-l="증상">비틀거림, 구토, 체온 저하, 느린 호흡, 발작, 혼수.</td><td data-l="병원에 가야 하는 기준">의식 저하·호흡 이상이면 즉시 응급.</td></tr>
+<tr><td class="b">카페인</td><td data-l="왜 위험한가">메틸잔틴. 심장과 신경을 과자극한다.</td><td data-l="증상">안절부절, 심박 증가, 떨림, 구토, 발작.</td><td data-l="병원에 가야 하는 기준">개 14 mg/kg 이상이면 증상 가능, 100 mg/kg 이상은 치명 구간. 즉시 병원.</td></tr>
+<tr><td class="b">개 사료(고양이에게)</td><td data-l="왜 위험한가">타우린 부족, 단백질·아라키돈산 부족. 장기 급여 시 심장·눈 손상</td><td data-l="증상">수개월 뒤 무기력, 호흡 곤란(심근증), 시력 저하</td><td data-l="병원에 가야 하는 기준">증상이 있으면 병원(심장 초음파).</td></tr>
+<tr><td class="b">마른 오징어·쥐포</td><td data-l="왜 위험한가">소금·당 과다, 질긴 섬유가 장 폐색을 만든다. 고양이에게는 특히 위험.</td><td data-l="증상">구토, 식욕 저하, 복통, 배변 정지.</td><td data-l="병원에 가야 하는 기준">구토가 반복되고 배변이 없으면 응급.</td></tr>
+</tbody></table>
+
+<h3>백합 — 고양이 집에서는 꽃다발도 위험합니다</h3>
+<p>백합(Lilium)과 원추리(Hemerocallis)는 잎·꽃·꽃가루·꽃병 물 전부가 고양이 신장을 괴사시킵니다.
+꽃가루를 털에 묻히고 그루밍만 해도 발병합니다. 경과는 이렇습니다.</p>
+<table class="t small">
+<thead><tr><th style="width:22%">시간</th><th>상태</th></tr></thead><tbody>
+<tr><td class="b">0–12시간</td><td data-l="상태">침 흘림, 구토, 무기력, 식욕 저하 (이 시기에 오면 회복 가능성이 높다)</td></tr>
+<tr><td class="b">12–24시간</td><td data-l="상태">소변량 증가, 탈수. 신장 수치 상승 시작</td></tr>
+<tr><td class="b">24–72시간</td><td data-l="상태">소변 정지(무뇨), 요독증. 치료해도 예후가 나쁘다</td></tr>
+</tbody></table>
+<p><b>핵심은 18시간</b>입니다. 섭취 후 18시간 안에 치료를 시작하면 대부분 회복하지만, 그 뒤에는
+비가역적 신부전으로 진행합니다. 꽃가루만 묻었어도 병원에 가져가 상담하세요. 나팔꽃·튤립·수선화는
+백합만큼 치명적이지 않지만 위장 증상을 일으킵니다. <b>백합과 원추리만은 집에 들이지 않는 것</b>이
+가장 확실한 예방입니다.</p>
+
+<h3>퍼메트린 — 개용 벼룩약을 고양이에게 쓰면 안 되는 이유</h3>
+<p>퍼메트린은 고양이에서 신경독으로 작용합니다. 개용 스팟온을 고양이에게 한 방울 떨어뜨리면
+수 분에서 수 시간 안에 침 과다, 귀·발 경련, 근육 떨림, 발작이 시작됩니다. 이미 발랐다면
+<b>목욕(주방세제)으로 즉시 씻기고</b>, 체온을 유지한 채 병원으로 갑니다. 체온이 떨어지면
+증상이 악화되므로 수건·담요로 감싸 이동합니다. 예방은 간단합니다. <b>고양이에게는 고양이용 제품만.</b></p>
+
+<h3>사람 약 — 반 알도 안 됩니다</h3>
+<p>해열진통제(아세트아미노펜)는 고양이 10 mg/kg에서 증상이 보고됩니다. 4kg 고양이면 40mg,
+어린이용 시럽 한 번 분량입니다. 잇몸이 갈색·청색으로 변하고 호흡이 빨라지면 이미 메트헤모글로빈혈증입니다.
+이부프로펜은 5 mg/kg에서 위궤양, 20 mg/kg 이상에서 신장 손상이 시작됩니다.
+<b>사람용 진통제는 어떤 상황에서도 고양이에게 쓰지 않습니다.</b> 수의사 처방 없이 주는 약은
+영양제도 포함입니다.</p>
+
+<div class="flag"><b>고양이 응급 신호 — 하나라도 있으면 즉시</b>
+입을 벌리고 숨쉬기 · 잇몸이 파랗거나 갈색 · 소변을 12시간 이상 못 봄 · 발작 · 뒷다리 마비 ·
+갑자기 숨는 것(통증) · 24시간 이상 식욕 없음</div>
+</div>
+</section><section id="ch08">
+<div class="chapter" id="ch08">
+<div class="chhead"><span class="chnum">08</span><h2>경계선 음식 — 주면 안 되는 것과 줘도 되는 것</h2>
+<p class="chlead">“먹어도 되나요?”의 답은 대부분 “조리법과 양에 따라 다릅니다”입니다.</p></div>
+
+<p class="lead">금기 목록은 분명하지만, 실제 생활에서 더 자주 생기는 질문은 경계선입니다.
+닭가슴살은 되고 삼겹살은 안 되는 이유, 당근은 되고 양파는 안 되는 이유. 기준은 세 가지입니다.
+<b>① 독성 성분이 있는가 ② 지방·소금·당이 과한가 ③ 조리법이 안전한가.</b></p>
+
+<table class="t small">
+<thead><tr><th style="width:16%">음식</th><th style="width:12%">위험도</th><th style="width:34%">조건</th><th>금지 조건</th></tr></thead><tbody>
+<tr><td class="b">닭가슴살</td><td data-l="위험도">안전</td><td data-l="조건">무염으로 삶거나 쪄서, 결대로 찢어 소량</td><td data-l="금지 조건">양념·튀김·뼈 포함</td></tr>
+<tr><td class="b">고구마</td><td data-l="위험도">안전</td><td data-l="조건">삶거나 쪄서 껍질 제거, 한입 크기</td><td data-l="금지 조건">생것 대량, 껍질, 시럽·버터 첨가</td></tr>
+<tr><td class="b">단호박</td><td data-l="위험도">안전</td><td data-l="조건">찐 것 소량. 변이 무르면 양 줄임</td><td data-l="금지 조건">씨·껍질 대량</td></tr>
+<tr><td class="b">당근</td><td data-l="위험도">안전</td><td data-l="조건">생것은 씹는 장난감, 익힌 것은 소화 쉬움</td><td data-l="금지 조건">큰 조각(질식), 양념</td></tr>
+<tr><td class="b">사과</td><td data-l="위험도">안전</td><td data-l="조건">씨·심 제거 후 얇게</td><td data-l="금지 조건">씨·꽃받침, 사과파이(당·버터)</td></tr>
+<tr><td class="b">수박</td><td data-l="위험도">안전</td><td data-l="조건">씨·껍질 제거, 과육 소량</td><td data-l="금지 조건">대량(당), 씨</td></tr>
+<tr><td class="b">블루베리</td><td data-l="위험도">안전</td><td data-l="조건">씻어서 몇 알, 작은 개는 잘라서</td><td data-l="금지 조건">잼·말린 과일(당)</td></tr>
+<tr><td class="b">무염 치즈</td><td data-l="위험도">주의</td><td data-l="조건">손톱 크기, 약 먹일 때 정도</td><td data-l="금지 조건">가공 치즈, 유당 불내증</td></tr>
+<tr><td class="b">계란</td><td data-l="위험도">주의</td><td data-l="조건">완숙, 노른자 위주 소량</td><td data-l="금지 조건">생란(살모넬라), 껍질 대량</td></tr>
+<tr><td class="b">우유</td><td data-l="위험도">주의</td><td data-l="조건">무염 요거트 한 숟갈</td><td data-l="금지 조건">우유 한 컵(설사)</td></tr>
+<tr><td class="b">밥</td><td data-l="위험도">주의</td><td data-l="조건">설사 회복기에 임시로 소량</td><td data-l="금지 조건">장기 급여(영양 불균형)</td></tr>
+<tr><td class="b">브로콜리</td><td data-l="위험도">주의</td><td data-l="조건">살짝 익혀 아주 소량</td><td data-l="금지 조건">갑상선 질환, 대량(가스)</td></tr>
+<tr><td class="b">간</td><td data-l="위험도">주의</td><td data-l="조건">주 1–2회 소량</td><td data-l="금지 조건">매일(비타민A 과잉)</td></tr>
+<tr><td class="b">땅콩</td><td data-l="위험도">주의</td><td data-l="조건">무염·무가당, 잘게 부숴 소량</td><td data-l="금지 조건">통째(질식), 곰팡이, 양념</td></tr>
+<tr><td class="b">참치캔</td><td data-l="위험도">주의</td><td data-l="조건">주 1회, 물로 헹궈 소량</td><td data-l="금지 조건">주식 대체, 기름·소금</td></tr>
+<tr><td class="b">꿀</td><td data-l="위험도">주의</td><td data-l="조건">아주 소량(당뇨 없을 때)</td><td data-l="금지 조건">당뇨·비만, 어린 새끼</td></tr>
+<tr><td class="b">날생선</td><td data-l="위험도">주의</td><td data-l="조건">익혀서 가시 제거</td><td data-l="금지 조건">생것 장기(티아민 결핍), 기생충</td></tr>
+<tr><td class="b">닭뼈·생선뼈</td><td data-l="위험도">고위험</td><td data-l="조건">—</td><td data-l="금지 조건">전부. 익은 뼈는 특히 위험</td></tr>
+<tr><td class="b">소금·짠 음식</td><td data-l="위험도">고위험</td><td data-l="조건">—</td><td data-l="금지 조건">라면 국물, 젓갈, 가공육</td></tr>
+<tr><td class="b">기름진 사람 음식</td><td data-l="위험도">고위험</td><td data-l="조건">—</td><td data-l="금지 조건">치킨 껍질, 삼겹살, 튀김(췌장염)</td></tr>
+</tbody></table>
+
+<h3>실전 판단 세 가지</h3>
+<ul class="plain">
+<li><b>“한 입은 괜찮다”는 위험한 기준입니다.</b> 한 입이 괜찮은 이유는 그 음식이 안전해서가 아니라
+양이 적어서입니다. 습관이 되면 양이 늘고, 그때 문제가 생깁니다.</li>
+<li><b>조미료는 음식이 아니라 독입니다.</b> 마늘·양파·소금·설탕·인공감미료. 사람 음식을 줄 때는
+이 네 가지가 들어갔는지만 봐도 절반은 예방됩니다.</li>
+<li><b>지방은 급성 췌장염의 최대 원인</b>입니다. 삼겹살·치킨 껍질·버터를 먹은 뒤 24–48시간에
+구토와 복통이 시작되면 병원입니다. 소형견·중년 비만견에서 특히 흔합니다.</li>
+</ul>
+
+<div class="tip"><b>아이에게 안전한 간식 5가지</b> — 삶은 닭가슴살, 찐 단호박, 익힌 고구마, 오이, 블루베리.
+이 다섯 개만 기억해도 손님이 간식을 줄 때 실수를 막을 수 있습니다.</div>
+</div>
+</section><section id="ch09">
+<div class="chapter" id="ch09">
+<div class="chhead"><span class="chnum">09</span><h2>집 안의 독 — 약·생활용품 체크리스트</h2>
+<p class="chlead">중독 사고의 절반은 음식이 아니라 집 안 물건에서 일어납니다.</p></div>
+
+<p class="lead">반려동물 중독 상담에서 빠지지 않는 항목이 사람 약입니다. 약통을 열어 놓고 한 알을
+떨어뜨렸을 때, 바닥을 핥는 아이는 3초 안에 삼킵니다. 이 장은 '무엇이 위험한지'보다
+<b>'어디에 두면 안 되는지'</b>를 정하는 데 목적이 있습니다.</p>
+
+<table class="t small">
+<thead><tr><th style="width:22%">물질</th><th style="width:38%">위험</th><th>증상·기준</th></tr></thead><tbody>
+<tr><td class="b">아세트아미노펜(타이레놀)</td><td data-l="위험">고양이 10 mg/kg부터 독성. 개는 100 mg/kg 이상</td><td data-l="증상·기준">잇몸 갈색·청색, 호흡 곤란, 얼굴 부종 → 즉시</td></tr>
+<tr><td class="b">이부프로펜·나프록센</td><td data-l="위험">개 100 mg/kg 위궤양, 175 mg/kg 신장. 고양이는 절반</td><td data-l="증상·기준">혈변, 검은 변, 구토, 복통 → 즉시</td></tr>
+<tr><td class="b">아스피린</td><td data-l="위험">고양이는 대사 느려 축적. 출혈 경향</td><td data-l="증상·기준">구토, 검은 변, 무기력 → 당일</td></tr>
+<tr><td class="b">감기약(슈도에페드린)</td><td data-l="위험">심박 상승, 혈압 상승, 떨림</td><td data-l="증상·기준">안절부절, 빠른 심박 → 즉시</td></tr>
+<tr><td class="b">항우울제·수면제</td><td data-l="위험">세로토닌 증후군. 소량도 위험</td><td data-l="증상·기준">떨림, 발작, 체온 상승 → 즉시</td></tr>
+<tr><td class="b">ADHD 약(메틸페니데이트)</td><td data-l="위험">각성제. 소량으로 심혈관 이상</td><td data-l="증상·기준">흥분, 심박 상승 → 즉시</td></tr>
+<tr><td class="b">피임약</td><td data-l="위험">에스트로겐. 골수 억제(대량)</td><td data-l="증상·기준">구토, 무기력 → 당일 상담</td></tr>
+<tr><td class="b">비타민D·철분제</td><td data-l="위험">신장 손상·위장 출혈</td><td data-l="증상·기준">구토, 혈변 → 즉시</td></tr>
+<tr><td class="b">반려동물용이 아닌 벼룩약</td><td data-l="위험">퍼메트린(개용) → 고양이 신경독</td><td data-l="증상·기준">떨림, 발작 → 즉시</td></tr>
+<tr><td class="b">구강청결제·무설탕 제품</td><td data-l="위험">자일리톨 → 개 저혈당</td><td data-l="증상·기준">비틀거림, 발작 → 즉시</td></tr>
+<tr><td class="b">손소독제</td><td data-l="위험">에탄올 60% 이상</td><td data-l="증상·기준">비틀거림, 구토 → 즉시</td></tr>
+<tr><td class="b">담배·전자담배 액상</td><td data-l="위험">니코틴. 꽁초 하나도 위험</td><td data-l="증상·기준">침 흘림, 떨림, 발작 → 즉시</td></tr>
+<tr><td class="b">세제·락스·배수구 클리너</td><td data-l="위험">부식성. 구강·식도 화상</td><td data-l="증상·기준">침 흘림, 구토 → 즉시, <b>구토 유도 금지</b></td></tr>
+<tr><td class="b">제습제·방향제 비즈</td><td data-l="위험">방향 비즈는 자극·폐색</td><td data-l="증상·기준">구토, 복통 → 당일</td></tr>
+<tr><td class="b">모기기피제(DEET)</td><td data-l="위험">신경 독성</td><td data-l="증상·기준">떨림, 구토 → 당일</td></tr>
+<tr><td class="b">에센셜 오일·디퓨저</td><td data-l="위험">고양이는 테르펜 대사 불가</td><td data-l="증상·기준">침 흘림, 호흡 곤란 → 당일</td></tr>
+<tr><td class="b">대마·CBD 제품</td><td data-l="위험">THC 농도 불명</td><td data-l="증상·기준">비틀거림, 요실금 → 당일</td></tr>
+</tbody></table>
+
+<h3>보관 원칙 네 가지</h3>
+<ul class="plain">
+<li><b>약은 한 통에 모으고, 잠금장치가 있는 곳에.</b> 손댈 수 없는 높이라도 의자가 있으면 닿습니다.</li>
+<li><b>바닥에 떨어뜨리면 3초 안에 줍습니다.</b> 약을 먹을 때는 반드시 서서, 아이를 다른 방에 두고.</li>
+<li><b>가방은 바닥에 두지 않습니다.</b> 껌·사탕·약이 든 가방은 최고 위험 물건입니다.</li>
+<li><b>세제는 원액 통째로 두지 않습니다.</b> 사용 중인 통도 아이가 닿지 않는 곳에.</li>
+</ul>
+
+<h3>약 먹이는 법</h3>
+<p>가장 쉬운 방법은 <b>사료 한 알 크기의 무염 치즈나 습식 사료로 감싸는 것</b>입니다. 그다음은
+주사기(약국에서 파는 무침 주사기)로 입 옆쪽에 넣고 천천히 밀어 넣는 방법입니다. 정제를 가루 내
+물에 타면 쓴맛 때문에 거품을 물고 토하는 경우가 많습니다. 캡슐은 열지 말고 그대로.
+<b>약을 먹인 뒤 10분은 지켜봅니다</b> — 토하면 다시 먹일지 수의사에게 확인해야 합니다.</p>
+
+<div class="flag"><b>중독 사고가 났을 때 3단계</b>
+① 무엇을 얼마나 먹었는지 확인(포장지·용기 보관) ② 먹은 시각 기록 ③ 병원에 전화해 상황 설명.
+의식이 없거나 호흡이 이상하면 전화보다 이동이 먼저입니다.</div>
+</div>
+</section><section id="ch10">
+<div class="chapter" id="ch10">
+<div class="chhead"><span class="chnum">10</span><h2>수제 간식 6종 — 재료·열량·보관까지</h2>
+<p class="chlead">수제 간식의 목적은 '맛'이 아니라 '안전하게 칼로리를 통제하는 것'입니다.</p></div>
+
+<p class="lead">시판 간식은 성분표를 읽어야 하고, 수제 간식은 <b>넣은 것을 정확히 아는</b> 장점이 있습니다.
+대신 두 가지를 지켜야 합니다. <b>간은 하루 간식 예산(총 칼로리의 10%) 안에서</b>,
+<b>보관은 냉동 또는 진공으로 2주</b>. 아래 여섯 개는 실패가 적고, 재료가 비싸지 않으며,
+개와 고양이 모두에게 응용되는 것들입니다.</p>
+
+<h3>① 닭가슴살 육포 (개·고양이 공통)</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>닭가슴살 500g (껍질·뼈 제거)</td></tr></thead><tbody>
+<tr><th>만들기</th><td>1cm 두께로 결 반대 방향 썰기 → 끓는 물에 3분 데치기 → 물기 제거 →
+건조기 70℃ 4시간 또는 오븐 80℃ 3–4시간(문 조금 열고) → 완전히 식힌 뒤 밀봉</td></tr>
+<tr><th>열량</th><td>완성품 100g당 약 300 kcal. 손톱 크기 1조각 ≈ 8 kcal</td></tr>
+<tr><th>보관</th><td>냉장 5일, 냉동 3개월. 습기 없이 밀봉. 곰팡이·냄새가 나면 폐기</td></tr>
+<tr><th>주의</th><td>데치지 않고 그냥 말리면 세균 위험. 완전 건조 전에는 냉장 보관</td></tr>
+</tbody></table>
+
+<h3>② 고구마 말랭이</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>고구마 2개</td></tr></thead><tbody>
+<tr><th>만들기</th><td>껍질 제거 → 1cm 막대 또는 5mm 슬라이스 → 찜 10분 → 건조기 60℃ 5시간</td></tr>
+<tr><th>열량</th><td>100g당 약 130 kcal. 막대 1개 ≈ 10 kcal</td></tr>
+<tr><th>보관</th><td>냉장 1주, 냉동 2개월. 씹는 장난감처럼 주면 양 조절이 쉽다</td></tr>
+<tr><th>주의</th><td>당이 높아 비만·당뇨 아이에게는 하루 1개. 껍질은 소화가 어렵다</td></tr>
+</tbody></table>
+
+<h3>③ 단호박·닭간 큐브</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>찐 단호박 200g + 닭간 50g</td></tr></thead><tbody>
+<tr><th>만들기</th><td>닭간을 삶아 잘게 다지고 단호박과 섞기 → 큐브 틀에 넣고 냉동 → 필요할 때 1개씩 해동</td></tr>
+<tr><th>열량</th><td>큐브 1개(약 10g) ≈ 15 kcal</td></tr>
+<tr><th>보관</th><td>냉동 2주. 해동 후 24시간 내 소비</td></tr>
+<tr><th>주의</th><td>간은 비타민A가 많아 <b>주 1–2회, 하루 2큐브 이내</b>. 간을 싫어하면 닭가슴살로 대체</td></tr>
+</tbody></table>
+
+<h3>④ 오트밀·바나나 쿠키 (개)</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>오트밀 100g + 바나나 1개 + 계란 1개 (선택: 무염 땅콩버터 1작은술)</td></tr></thead><tbody>
+<tr><th>만들기</th><td>재료를 섞어 반죽 → 5mm 두께로 펴서 작은 모양으로 자르기 → 180℃ 15분 → 완전히 식히기</td></tr>
+<tr><th>열량</th><td>1개(약 8g) ≈ 25 kcal. 5kg 개 하루 예산의 9%</td></tr>
+<tr><th>보관</th><td>밀폐 냉장 5일, 냉동 1개월</td></tr>
+<tr><th>주의</th><td>땅콩버터는 <b>자일리톨 무첨가</b> 확인 필수. 설탕·꿀·초콜릿칩 절대 금지</td></tr>
+</tbody></table>
+
+<h3>⑤ 고양이용 익힌 연어·닭가슴살 포</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>연어(뼈 제거) 150g 또는 닭가슴살 150g</td></tr></thead><tbody>
+<tr><th>만들기</th><td>찜기에 15분 쪄서 결대로 찢기 → 작은 용기에 1회분씩 소분 냉동</td></tr>
+<tr><th>열량</th><td>연어 100g ≈ 200 kcal, 닭가슴살 100g ≈ 165 kcal. 4kg 고양이 간식 1회 10g 이내</td></tr>
+<tr><th>보관</th><td>냉장 3일, 냉동 2주</td></tr>
+<tr><th>주의</th><td>연어는 익혀야 한다. 생연어는 기생충·티아민 분해 효소 위험. 참치보다 연어가 수은이 적다</td></tr>
+</tbody></table>
+
+<h3>⑥ 무염 육수 얼음 (여름용)</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">재료</th><td>닭가슴살 300g + 물 1L</td></tr></thead><tbody>
+<tr><th>만들기</th><td>닭가슴살을 물에 30분 삶기 → 건더기는 간식으로, 국물은 식혀서 얼음틀에 얼리기</td></tr>
+<tr><th>열량</th><td>육수 얼음 1개 ≈ 2 kcal. 물 대신 그릇에 넣어 주면 음수량이 늘어난다</td></tr>
+<tr><th>보관</th><td>냉동 1개월</td></tr>
+<tr><th>주의</th><td>양파·마늘·소금을 넣지 않는다. 기름을 걷어내고 얼린다</td></tr>
+</tbody></table>
+
+<div class="grid2">
+<div class="card"><h3>수제 간식 5원칙</h3>
+<p>① 소금·설탕·양파·마늘·자일리톨 0 ② 하루 간식 예산의 10% 안 ③ 완전 건조·완전 익힘
+④ 소분 냉동, 먹을 만큼만 해동 ⑤ 라벨에 만든 날짜와 재료를 적는다</p></div>
+<div class="card"><h3>이건 넣지 않는다</h3>
+<p>육수 가루, 간장, 소스, 버터, 치즈 가루, 꿀(과량), 마른 과일(당·곰팡이), 초콜릿칩,
+자일리톨 땅콩버터, 훈제육(소금·질산염)</p></div>
+</div>
+
+<div class="tip"><b>건조기 팁</b> — 수제 육포가 딱딱해졌는지 확인하는 방법은 <b>완전히 식힌 뒤 구부렸을 때
+부러지는지</b>입니다. 휘면 아직 수분이 남아 곰팡이가 생깁니다. 말린 간식은 냉동 보관이 가장 안전합니다.</div>
+</div>
+</section><section id="ch11">
+<div class="chapter" id="ch11">
+<div class="chhead"><span class="chnum">11</span><h2>설사·구토·가려움 — 집에서 볼 것과 병원에 갈 것</h2>
+<p class="chlead">소화기 증상은 원인이 20가지가 넘습니다. 하지만 '지금 위험한가'는 5분이면 판정할 수 있습니다.</p></div>
+
+<h3>변 상태 7단계</h3>
+<table class="t">
+<thead><tr><th style="width:10%">단계</th><th style="width:24%">상태</th><th style="width:26%">의미</th><th>행동</th></tr></thead><tbody>
+<tr><td class="b">1</td><td data-l="상태">딱딱한 덩어리, 푸석</td><td data-l="의미">수분 부족, 섬유소 과다</td><td data-l="행동">물 섭취 늘리기. 2일 이상 지속 시 상담</td></tr>
+<tr><td class="b">2</td><td data-l="상태">단단하지만 잘 나옴</td><td data-l="의미">정상 하한</td><td data-l="행동">유지</td></tr>
+<tr><td class="b">3</td><td data-l="상태">소시지 모양, 촉촉</td><td data-l="의미"><b>이상적</b></td><td data-l="행동">유지</td></tr>
+<tr><td class="b">4</td><td data-l="상태">약간 무르고 모양 유지</td><td data-l="의미">경미한 자극</td><td data-l="행동">24시간 관찰, 사료 양 조절</td></tr>
+<tr><td class="b">5</td><td data-l="상태">덩어리 없이 퍼짐</td><td data-l="의미">설사 시작</td><td data-l="행동">물 자유급여, 24시간 관찰. 2일 이상이면 병원</td></tr>
+<tr><td class="b">6</td><td data-l="상태">물기 많은 죽</td><td data-l="의미">중등도 설사</td><td data-l="행동">당일 병원 상담. 혈액·점액 확인</td></tr>
+<tr><td class="b">7</td><td data-l="상태">완전 물, 혈액·점액 섞임</td><td data-l="의미">중증</td><td data-l="행동"><b>즉시</b> 병원</td></tr>
+</tbody></table>
+
+<h3>설사 — 원인과 판단</h3>
+<table class="t small">
+<thead><tr><th style="width:24%">상황</th><th style="width:36%">가능한 원인</th><th>판단</th></tr></thead><tbody>
+<tr><td class="b">한두 번 묽은 변, 식욕 정상</td><td data-l="가능한 원인">급여량 변화, 간식, 스트레스</td><td data-l="판단">관찰. 24시간 안에 좋아지면 OK</td></tr>
+<tr><td class="b">구토 + 설사 동시</td><td data-l="가능한 원인">위장염, 바이러스, 음식</td><td data-l="판단">당일 상담. 물 섭취 유지 확인</td></tr>
+<tr><td class="b">혈변이 섞임</td><td data-l="가능한 원인">세균·기생충·장염·종양</td><td data-l="판단"><b>즉시</b> 병원(변 검사 필요)</td></tr>
+<tr><td class="b">점액이 많음</td><td data-l="가능한 원인">대장 자극, 기생충</td><td data-l="판단">당일 상담</td></tr>
+<tr><td class="b">2일 이상 지속</td><td data-l="가능한 원인">만성 장염, 식이 알레르기</td><td data-l="판단">병원. 원인 검사</td></tr>
+<tr><td class="b">체중 감소 동반</td><td data-l="가능한 원인">흡수 장애, 종양</td><td data-l="판단"><b>즉시</b> 병원</td></tr>
+<tr><td class="b">새끼(6개월 미만)</td><td data-l="가능한 원인">탈수·저혈당 빠름</td><td data-l="판단">하루를 넘기지 말고 병원</td></tr>
+</tbody></table>
+
+<p><b>집에서 할 수 있는 것</b>은 물 자유급여, 12시간 정도의 소화 휴식(성견·성묘, 사료만 잠시 중단),
+삶은 닭가슴살과 쌀로 임시 급여, 프로바이오틱스 정도입니다.
+<b>고양이는 24시간 이상 먹지 않으면 간지방증</b> 위험이 있어 단식은 절대 시키지 않습니다.
+새끼도 단식 금지입니다.</p>
+
+<h3>구토 — 색으로 읽는 힌트</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">색·형태</th><th style="width:36%">뜻</th><th>대응</th></tr></thead><tbody>
+<tr><td class="b">투명·거품</td><td data-l="뜻">위액. 공복성 구토(특히 아침), 위 자극</td><td data-l="대응">급여 횟수 늘리기. 반복되면 병원</td></tr>
+<tr><td class="b">노란색</td><td data-l="뜻">담즙. 공복, 십이지장 자극</td><td data-l="대응">저녁 급여를 늦게. 반복 시 병원</td></tr>
+<tr><td class="b">초록색</td><td data-l="뜻">담즙 + 위 자극, 풀 섭취</td><td data-l="대응">1–2회는 관찰. 지속 시 병원</td></tr>
+<tr><td class="b">갈색</td><td data-l="뜻">먹은 것, 소화 중 음식</td><td data-l="대응">과식·사료 입자. 반복 시 병원</td></tr>
+<tr><td class="b">붉은색(선혈)</td><td data-l="뜻">위·식도 출혈</td><td data-l="대응"><b>즉시</b> 병원</td></tr>
+<tr><td class="b">커피색·검은색</td><td data-l="뜻">소화된 혈액, 위궤양</td><td data-l="대응"><b>즉시</b> 병원</td></tr>
+<tr><td class="b">벌레</td><td data-l="뜻">기생충</td><td data-l="대응">변 검사, 구충</td></tr>
+<tr><td class="b">먹은 것 그대로</td><td data-l="뜻">식도 확장, 이물</td><td data-l="대응">반복 시 <b>즉시</b></td></tr>
+</tbody></table>
+
+<h3>구토인가, 토하려는 시도인가</h3>
+<p><b>헛구역질(토하려고 애쓰지만 아무것도 안 나옴)</b>은 구토보다 위험합니다.
+특히 대형견에서 배가 부풀고 헛구역질만 반복하면 <b>위확장·염전</b>입니다. 이건 분 단위로 생사가 갈리는
+응급 상황이고, 집에서 지켜보면 안 됩니다. 소형견·고양이에서도 이물 폐색에서 같은 양상이 나옵니다.</p>
+
+<h3>가려움·귀 긁기 — 알레르기일까</h3>
+<table class="t small">
+<thead><tr><th style="width:22%">증상</th><th style="width:30%">가능성</th><th>확인할 것</th></tr></thead><tbody>
+<tr><td class="b">겨드랑이·사타구니·발가락 사이 가려움</td><td data-l="가능성">환경 알레르기(아토피)</td><td data-l="확인할 것">계절성 여부, 산책 후 악화</td></tr>
+<tr><td class="b">얼굴·귀 주변 긁기</td><td data-l="가능성">식이 알레르기, 귀 감염</td><td data-l="확인할 것">사료 변경 이력, 귀 냄새</td></tr>
+<tr><td class="b">머리 흔들기·귀 긁기</td><td data-l="가능성">외이도염, 이물</td><td data-l="확인할 것">귀 냄새·분비물. 편측이면 이물 가능</td></tr>
+<tr><td class="b">원형 탈모·각질</td><td data-l="가능성">곰팡이(링웜), 진드기</td><td data-l="확인할 것">사람에게 옮을 수 있어 병원 검사</td></tr>
+<tr><td class="b">목·등 진물·딱지</td><td data-l="가능성">벼룩 알레르기</td><td data-l="확인할 것">벼룩 배설물(검은 가루) 확인</td></tr>
+<tr><td class="b">입 주변 발진(고양이)</td><td data-l="가능성">호산구성 육아종</td><td data-l="확인할 것">병원. 식이·알레르기 평가</td></tr>
+</tbody></table>
+
+<p><b>식이 알레르기</b>는 단백질에 대한 면역 반응입니다. 흔한 원인은 소고기·닭고기·유제품·밀·양고기이고,
+증상은 얼굴·귀 가려움, 구토·설사, 만성 귀 염증입니다. 확진은 <b>8주 제거식</b>으로만 가능합니다.
+한 가지 단백질(예: 오리·연어)만 먹이거나 가수분해 사료를 8주간 먹이고 증상이 사라지는지 봅니다.
+이 기간에는 간식·사람 음식·맛보기 약까지 모두 금지해야 결과가 나옵니다. 혈액 알레르기 검사는
+위양성이 많아 단독으로 진단에 쓰지 않는 경우가 많습니다.</p>
+
+<div class="tip"><b>사료 고르는 최소 기준</b> — ① '완전사료(complete)' 표기 ② AAFCO 영양 기준 충족 문구
+③ 원료 표기에서 단백질원이 첫 3개 안에 ④ 최근 5년 내 리콜 이력 확인 ⑤ 바꿀 때는 7일 전환.
+광고 문구(자연·수제·그레인프리)보다 이 다섯 가지가 훨씬 중요합니다.</div>
+</div>
+</section><section id="part2">
+<div class="chapter part" id="part2">
+<div class="partno">2부</div>
+<h2 class="parttitle">건강 신호와 응급</h2>
+<p class="partsub">구토 색, 잇몸 색, 호흡수, 체온 — 숫자로 읽고 판단한다</p>
+<ul class="partlist"><li>12 매일 60초 건강 체크</li><li>13 숫자로 재는 법 — 잇몸·CRT·호흡수·체온</li><li>14 응급 15분 — 도착 전에 하는 일</li><li>15 병원에 가야 하나 — 30가지 결정표</li><li>16 중독 골든타임 — 먹은 뒤 6시간</li><li>17 통증을 읽는 법</li><li>18 예방접종·구충 달력</li><li>19 중성화·치과·정기검진</li><li>20 노령견·노령묘</li><li>21 계절 관리</li><li>22 병원 잘 다니는 법</li></ul>
+<div class="partq"><div class="qh">이 부에서 답을 얻는 질문</div><p>지금 이 증상, 지켜봐도 되는 걸까?</p><p>체온·호흡수·잇몸 색은 어떻게 재고 읽을까?</p><p>예방접종과 구충은 언제 무엇을 맞혀야 할까?</p></div>
+</div>
+</section><section id="ch12">
+<div class="chapter" id="ch12">
+<div class="chhead"><span class="chnum">12</span><h2>매일 60초 — 쓰다듬으면서 하는 건강 체크</h2>
+<p class="chlead">검진은 병원에서 1년에 한 번이 아니라, 집에서 매일 60초입니다.</p></div>
+
+<p class="lead">반려동물은 아픈 것을 숨깁니다. 특히 고양이는 통증을 드러내면 자신이 약해 보인다고
+본능이 판단하기 때문입니다. 그래서 '아프다'는 신호가 보일 때는 이미 진행된 경우가 많습니다.
+매일 같은 순서로 만지는 습관은 그 신호를 <b>훨씬 이른 단계에서</b> 잡아냅니다.</p>
+
+<h3>매일 — 다섯 곳, 60초</h3>
+<table class="t">
+<thead><tr><th style="width:12%">부위</th><th style="width:34%">확인</th><th>이상 신호</th></tr></thead><tbody>
+<tr><td class="b">눈</td><td data-l="확인">눈곱 색, 충혈, 눈물 자국, 눈을 뜨는지</td><td data-l="이상 신호">노란·초록 눈곱, 한쪽만 감음, 눈물 과다, 각막 혼탁</td></tr>
+<tr><td class="b">귀</td><td data-l="확인">냄새, 분비물, 머리 흔들기</td><td data-l="이상 신호">시큼한 냄새, 갈색 분비물, 귀를 긁거나 머리 기울임</td></tr>
+<tr><td class="b">피부·털</td><td data-l="확인">발진, 딱지, 탈모, 벼룩 배설물(검은 가루)</td><td data-l="이상 신호">갑자기 생긴 원형 탈모, 진물, 긁어서 생긴 상처</td></tr>
+<tr><td class="b">보행</td><td data-l="확인">절뚝임, 계단 망설임, 점프 회피</td><td data-l="이상 신호">뒷다리 끌기(특히 허리), 3초 이상 앉았다 일어나기 힘듦</td></tr>
+<tr><td class="b">배변·식욕</td><td data-l="확인">변의 단단함, 소변 횟수, 사료 남김</td><td data-l="이상 신호">24시간 식욕 없음, 12시간 소변 없음, 변에 혈액·점액</td></tr>
+</tbody></table>
+
+<div class="tip"><b>만지는 순서를 정하세요</b> — 머리 → 귀 → 눈 → 입 → 목 → 가슴 → 배 → 발 → 꼬리.
+같은 순서로 매일 하면 아이도 예측하고, 보호자는 '평소와 다른 것'을 즉시 알아차립니다.
+이 루틴은 3부의 미용 루틴과 4부의 터치 훈련에도 그대로 쓰입니다.</div>
+
+<h3>주 1회 — 체중과 체형</h3>
+<p>같은 시간(아침 식전), 같은 체중계로 잽니다. 고양이는 체중계에 함께 올라가 차이를 재거나,
+아이를 안고 잰 뒤 본인 체중을 빼는 방법이 정확합니다. 체중은 4주에 ±2% 이상 변하면 이유를 찾아야 합니다.
+BCS(4장)도 주 1회 손으로 확인합니다.</p>
+
+<h3>월 1회 — 입 안과 발</h3>
+<ul class="plain">
+<li><b>치아</b>: 잇몸 경계가 붉은지, 치석(갈색)이 있는지, 입 냄새가 심한지. 입 냄새는 '원래 그렇다'가 아니라
+치주염 신호인 경우가 많습니다. 3세 이상 개의 80%가 치주 질환을 갖고 있다는 보고가 있습니다.</li>
+<li><b>발바닥</b>: 패드 갈라짐, 이물(가시·유리), 발가락 사이 습진. 산책 후 물로 씻고 완전히 말립니다.</li>
+<li><b>항문</b>: 항문낭 부음, 냄새, 바닥에 엉덩이를 끄는 행동(3부 28장).</li>
+<li><b>목줄·하네스</b>: 마모, 헐거워짐. 목줄은 목과 손가락 두 개가 들어갈 정도가 적당합니다.</li>
+</ul>
+
+<h3>계절별로 추가할 것</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">계절</th><th>추가 체크</th></tr></thead><tbody>
+<tr><td class="b">봄</td><td data-l="추가 체크">진드기(산책 후 귀·겨드랑이·발가락 사이), 꽃가루 알레르기(눈·발 가려움)</td></tr>
+<tr><td class="b">여름</td><td data-l="추가 체크">체온(40.5℃ 이상이면 응급), 발바닥 화상, 물그릇 위생, 곰팡이성 피부염</td></tr>
+<tr><td class="b">가을</td><td data-l="추가 체크">털갈이(빗질 횟수 증가), 씨앗·가시 이물, 진드기 재증가</td></tr>
+<tr><td class="b">겨울</td><td data-l="추가 체크">발바닥 갈라짐, 실내 건조로 인한 각질, 부동액 중독, 한파 시 산책 시간</td></tr>
+</tbody></table>
+</div>
+</section><section id="ch13">
+<div class="chapter" id="ch13">
+<div class="chhead"><span class="chnum">13</span><h2>숫자로 재는 법 — 잇몸·CRT·호흡수·체온</h2>
+<p class="chlead">주관을 빼고 숫자를 봅니다. 이 네 가지가 응급 판단의 뼈대입니다.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:22%">항목</th><th style="width:20%">개</th><th style="width:20%">고양이</th><th>재는 법</th></tr></thead><tbody>
+<tr><td class="b">체온</td><td data-l="개">개 38.0–39.2℃</td><td data-l="고양이">고양이 38.1–39.2℃</td><td data-l="재는 법">직장 체온계를 2cm 넣고 1분. 귀 체온계는 오차가 크다</td></tr>
+<tr><td class="b">분당 호흡수(수면·안정)</td><td data-l="개">10–30회</td><td data-l="고양이">16–40회</td><td data-l="재는 법">가슴이 한 번 오르내리는 것이 1회. 30초 세고 ×2</td></tr>
+<tr><td class="b">분당 심박수</td><td data-l="개">60–140회(소형견 빠름)</td><td data-l="고양이">140–220회</td><td data-l="재는 법">왼쪽 갈비뼈 4–5번 사이에 손을 대고 15초 ×4</td></tr>
+<tr><td class="b">모세혈관 재충혈 시간(CRT)</td><td data-l="개">1–2초</td><td data-l="고양이">1–2초</td><td data-l="재는 법">잇몸을 눌렀다 떼고 분홍색이 돌아오는 시간</td></tr>
+<tr><td class="b">잇몸 색</td><td data-l="개">연분홍</td><td data-l="고양이">연분홍</td><td data-l="재는 법">창백·청색·노랑·벽돌색은 모두 이상</td></tr>
+<tr><td class="b">물 섭취량</td><td data-l="개">체중 1kg당 50–60ml</td><td data-l="고양이">체중 1kg당 45–55ml</td><td data-l="재는 법">4kg 고양이 하루 180–240ml. 습식 위주면 줄어든다</td></tr>
+<tr><td class="b">소변량</td><td data-l="개">체중 1kg당 20–45ml</td><td data-l="고양이">체중 1kg당 20–30ml</td><td data-l="재는 법">고양이 화장실 덩어리 수를 세면 추세를 알 수 있다</td></tr>
+</tbody></table>
+
+<h3>잇몸 색 — 가장 빠른 응급 신호</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">색</th><th style="width:38%">의미</th><th>행동</th></tr></thead><tbody>
+<tr><td class="b">연분홍</td><td data-l="의미">정상</td><td data-l="행동">—</td></tr>
+<tr><td class="b">창백(흰색)</td><td data-l="의미">빈혈, 출혈, 쇼크</td><td data-l="행동"><b>즉시</b></td></tr>
+<tr><td class="b">청색·회색</td><td data-l="의미">산소 부족(심장·폐·기도)</td><td data-l="행동"><b>즉시</b></td></tr>
+<tr><td class="b">노란색</td><td data-l="의미">황달(간·담도·용혈)</td><td data-l="행동">당일</td></tr>
+<tr><td class="b">벽돌색·충혈</td><td data-l="의미">발열, 감염, 쇼크 초기</td><td data-l="행동">당일</td></tr>
+<tr><td class="b">갈색·흙색</td><td data-l="의미">메트헤모글로빈혈증(중독)</td><td data-l="행동"><b>즉시</b></td></tr>
+<tr><td class="b">점상 출혈</td><td data-l="의미">혈소판 문제, 중독</td><td data-l="행동"><b>즉시</b></td></tr>
+</tbody></table>
+
+<h3>CRT(모세혈관 재충혈 시간)</h3>
+<p>윗잇몸을 손가락으로 2초 눌렀다 떼고, 흰 자리가 <b>분홍색으로 돌아오는 시간</b>을 봅니다.
+1–2초면 정상, 3초 이상이면 말초 순환이 나쁘다는 뜻(쇼크), 즉시 되지만 아주 창백하면 빈혈입니다.
+손이 차갑다면 손을 먼저 비비고 재세요.</p>
+
+<h3>호흡수 — 수면 중에 세는 것이 정확</h3>
+<p>자는 동안 가슴이 한 번 오르내리는 것이 1회입니다. 30초 세고 ×2. 개 10–30회, 고양이 16–40회가
+안정 범위입니다. <b>고양이가 1분에 40회를 넘으면</b> 심장·폐 문제(특히 심근증·흉수)를 의심합니다.
+집에서 재는 호흡수는 병원에서 긴장한 상태보다 훨씬 정확합니다. 3일간 재서 평균을 알면
+'평소와 다른' 상태를 즉시 알 수 있습니다.</p>
+
+<h3>체온 — 직장이 기준</h3>
+<p>귀 체온계는 사람용보다 정확도가 떨어지지만 추세를 보는 데는 쓸 만합니다.
+정확한 값이 필요하면 <b>직장 체온계</b>를 윤활제와 함께 2cm 넣고 1분. 개 38.0–39.2℃,
+고양이 38.1–39.2℃입니다. <b>39.5℃ 이상</b>은 발열, <b>40.5℃ 이상</b>은 응급(특히 여름),
+<b>37℃ 이하</b>는 저체온으로 쇼크를 의미합니다.</p>
+
+<h3>탈수 — 목덜미 피부로</h3>
+<p>목덜미 피부를 잡아 올렸다 놓았을 때 <b>즉시 돌아오면 정상</b>, 천천히 돌아오거나 서 있으면 탈수입니다.
+잇몸을 손가락으로 만졌을 때 끈적하면 탈수가 진행된 것입니다. 고양이는 목덜미가 원래 느슨해
+판정이 어려우므로 잇몸 점막의 끈적임과 눈의 함몰을 함께 봅니다.</p>
+
+<div class="flag"><b>이 숫자들은 '진단'이 아니라 '신호'입니다</b>
+측정값이 정상이라고 안심할 필요도, 조금 벗어났다고 겁먹을 필요도 없습니다.
+중요한 것은 <b>평소 값과의 차이</b>입니다. 3일간 재서 우리 아이의 정상값을 먼저 알아 두세요.
+그 값이 이 책의 표보다 훨씬 유용합니다.</div>
+</div>
+</section><section id="ch14">
+<div class="chapter" id="ch14">
+<div class="chhead"><span class="chnum">14</span><h2>응급 15분 — 도착 전에 하는 일</h2>
+<p class="chlead">응급실까지 15분이라면, 그 15분에 무엇을 하느냐가 예후를 바꿉니다.</p></div>
+
+<h3>1분 — ABC</h3>
+<table class="t">
+<thead><tr><th style="width:12%">단계</th><th style="width:34%">확인</th><th>즉시 할 일</th></tr></thead><tbody>
+<tr><td class="b">A 기도</td><td data-l="확인">숨을 쉬는가, 목에 이물이 보이는가</td><td data-l="즉시 할 일">보이면 손가락으로 꺼내기(물리면 중단). 보이지 않으면 밀어 넣지 않는다</td></tr>
+<tr><td class="b">B 호흡</td><td data-l="확인">가슴이 오르는가, 잇몸 색</td><td data-l="즉시 할 일">숨이 없으면 인공호흡. 코와 입을 감싸 2초 불고 2초 쉬기</td></tr>
+<tr><td class="b">C 순환</td><td data-l="확인">심박, 잇몸 색, CRT</td><td data-l="즉시 할 일">심정지면 가슴압박(1초에 2회, 30회+2회 호흡). 동물용 CPR은 사람과 손 위치가 다르다</td></tr>
+</tbody></table>
+
+<h3>3분 — 상태 고정과 이동 준비</h3>
+<ul class="plain">
+<li><b>움직이지 않게</b> 합니다. 목·허리 손상이 의심되면 판자나 두꺼운 책 위에 눕혀 옮깁니다.</li>
+<li><b>체온 유지</b>: 담요·수건으로 감쌉니다. 쇼크 상태에서 체온 저하는 생사를 가릅니다.</li>
+<li><b>구토·출혈</b>: 토사물은 치우지 말고 사진을 찍거나 용기에 담아 갑니다. 출혈은 깨끗한 천으로
+5분 이상 압박합니다.</li>
+<li><b>중독</b>: 포장지·용기·남은 음식을 봉투에 담아 갑니다. 먹은 시각과 양을 메모합니다.</li>
+</ul>
+
+<h3>5분 — 병원에 전화할 때 말할 것</h3>
+<div class="calcbox">
+<div class="calcrow">① 종·나이·체중 ② 지금 보이는 증상(숨·잇몸·의식) ③ 시작 시각</div>
+<div class="calcrow">④ 의심되는 섭취물과 양 ⑤ 기저질환·복용 중인 약 ⑥ 도착 예상 시간</div>
+</div>
+
+<h3>절대 하지 말 것</h3>
+<table class="t small">
+<thead><tr><th style="width:30%">상황</th><th>하지 말아야 할 것</th></tr></thead><tbody>
+<tr><td class="b">세제·부식성 물질 섭취</td><td data-l="하지 말아야 할 것">구토 유도(식도를 다시 태운다), 물 많이 먹이기</td></tr>
+<tr><td class="b">날카로운 물체·뼈 섭취</td><td data-l="하지 말아야 할 것">구토 유도, 억지로 토하게 하기</td></tr>
+<tr><td class="b">의식 없음·발작 중</td><td data-l="하지 말아야 할 것">입에 손 넣기, 억지로 눌러 잡기, 물 먹이기</td></tr>
+<tr><td class="b">열사병</td><td data-l="하지 말아야 할 것">얼음물에 담그기(혈관 수축), 이불 덮기</td></tr>
+<tr><td class="b">골절 의심</td><td data-l="하지 말아야 할 것">억지로 펴기, 붕대 조이기</td></tr>
+<tr><td class="b">사람 약 주기</td><td data-l="하지 말아야 할 것">해열제·진통제·소염제 임의 투여</td></tr>
+</tbody></table>
+
+<div class="tip"><b>응급 키트 (현관에)</b> — 부직포 담요, 거즈·붕대, 반창고, 소독용 생리식염수,
+체온계, 주사기(무침), 장갑, 응급 연락처 카드, 1회용 냉온 찜질팩, 이동 가방.
+이 키트는 3부 미용 도구와 겹치지 않게 따로 두는 것이 좋습니다.</div>
+</div>
+</section><section id="ch15">
+<div class="chapter" id="ch15">
+<div class="chhead"><span class="chnum">15</span><h2>병원에 가야 하나 — 30가지 결정표</h2>
+<p class="chlead">전화할지, 갈지, 지켜볼지를 30초에 정합니다.</p></div>
+
+<table class="t small">
+<thead><tr><th style="width:34%">상황</th><th style="width:14%">판단</th><th>이유·메모</th></tr></thead><tbody>
+<tr><td>숨을 입 벌리고 헐떡이며 잇몸이 파랗다</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">산소 부족. 이동 중에도 체온 유지</td></tr>
+<tr><td>발작이 2분 이상 또는 반복</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">뇌 손상 위험. 시간 기록</td></tr>
+<tr><td>소변을 12시간 이상 못 본다(고양이)</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">요도 폐색. 24시간 내 사망 가능</td></tr>
+<tr><td>배가 부풀고 헛구역질만 한다</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">위확장·염전. 분 단위</td></tr>
+<tr><td>커피색·검은 구토, 혈변</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">출혈</td></tr>
+<tr><td>의식 없음·축 처짐</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">쇼크·저혈당</td></tr>
+<tr><td>체온 40.5℃ 이상</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">열사병. 미지근한 물로 적시고 선풍기</td></tr>
+<tr><td>체온 37℃ 이하</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">저체온·쇼크</td></tr>
+<tr><td>교통사고·추락</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">겉으로 멀쩡해도 내부 손상 가능</td></tr>
+<tr><td>중독 의심(포도·자일리톨·백합 등)</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">증상 없어도</td></tr>
+<tr><td>눈을 갑자기 못 뜬다·각막 혼탁</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">각막 궤양·녹내장</td></tr>
+<tr><td>뒷다리가 갑자기 마비</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">디스크·혈전</td></tr>
+<tr><td>24시간 식욕 없음(고양이)</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">간지방증 위험</td></tr>
+<tr><td>구토 3회 이상 하루</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">탈수·전해질</td></tr>
+<tr><td>설사 2일 이상</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">만성·감염 감별</td></tr>
+<tr><td>구토+설사 동시</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">위장염·바이러스</td></tr>
+<tr><td>한쪽 귀만 긁고 머리 기울임</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">이물·외이도염</td></tr>
+<tr><td>눈곱이 노랗고 많은 경우</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">결막염</td></tr>
+<tr><td>자궁 축농증 의심(미중성 암컷, 물 많이 마시고 분비물)</td><td class="b" data-l="판단">즉시</td><td data-l="이유·메모">응급 수술 필요</td></tr>
+<tr><td>발작 후 24시간 내</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">원인 검사</td></tr>
+<tr><td>절뚝임이 3일 이상</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">관절·인대·골절</td></tr>
+<tr><td>귀에서 냄새+분비물</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">세균·곰팡이 배양</td></tr>
+<tr><td>피부 원형 탈모</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">링웜은 사람에게 전염</td></tr>
+<tr><td>체중 4주간 5% 이상 감소</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">전신 질환</td></tr>
+<tr><td>물 섭취 급증(2주 이상)</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">신장·당뇨·갑상선</td></tr>
+<tr><td>한두 번 묽은 변, 식욕 정상</td><td class="b" data-l="판단">관찰</td><td data-l="이유·메모">24시간 기록</td></tr>
+<tr><td>한 번 구토 후 멀쩡</td><td class="b" data-l="판단">관찰</td><td data-l="이유·메모">급여·풀 섭취 확인</td></tr>
+<tr><td>가벼운 긁음, 피부 발진 없음</td><td class="b" data-l="판단">관찰</td><td data-l="이유·메모">벼룩·환경 확인</td></tr>
+<tr><td>노령견의 기침(특히 밤)</td><td class="b" data-l="판단">당일</td><td data-l="이유·메모">심장·기관지</td></tr>
+<tr><td>예방접종·정기검진</td><td class="b" data-l="판단">정기</td><td data-l="이유·메모">18장 달력</td></tr>
+</tbody></table>
+
+<div class="flag"><b>판단이 안 서면 전화하세요</b> — 병원에 전화해 증상을 말하면 대부분 “오세요/지켜보세요”를
+바로 알려 줍니다. 이 표는 그 전화를 더 정확하게 하기 위한 도구입니다.
+야간·휴일에는 24시간 동물병원이나 응급 병원 번호를 휴대폰에 저장해 두세요.</div>
+</div>
+</section><section id="ch16">
+<div class="chapter" id="ch16">
+<div class="chhead"><span class="chnum">16</span><h2>중독 골든타임 — 먹은 뒤 6시간의 시간표</h2>
+<p class="chlead">중독은 '먹었을 때'가 아니라 '알았을 때'부터 시작됩니다.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:16%">시점</th><th style="width:42%">몸에서 일어나는 일</th><th>보호자가 할 일</th></tr></thead><tbody>
+<tr><td class="b">0–30분</td><td data-l="몸에서 일어나는 일">위에 머무는 시간. 흡수 전</td><td data-l="보호자가 할 일">먹은 양·시각 기록, 병원 전화. 구토 유도 여부는 병원 판단</td></tr>
+<tr><td class="b">30분–2시간</td><td data-l="몸에서 일어나는 일">흡수 시작. 혈중 농도 상승</td><td data-l="보호자가 할 일">이동. 포장지·남은 음식 지참</td></tr>
+<tr><td class="b">2–6시간</td><td data-l="몸에서 일어나는 일">첫 증상(구토·흥분·침 흘림)</td><td data-l="보호자가 할 일">증상 사진·영상 촬영, 체온 확인</td></tr>
+<tr><td class="b">6–12시간</td><td data-l="몸에서 일어나는 일">장기 손상 시작(간·신장·혈액)</td><td data-l="보호자가 할 일">혈액검사. 증상 없어도 검사 필요할 수 있음</td></tr>
+<tr><td class="b">12–72시간</td><td data-l="몸에서 일어나는 일">늦은 증상(빈혈·신부전·간부전)</td><td data-l="보호자가 할 일">수치 추적. 재검 일정 지키기</td></tr>
+</tbody></table>
+
+<h3>먹은 양을 모를 때</h3>
+<ul class="plain">
+<li><b>포장지를 봅니다.</b> 총 중량과 남은 양을 비교하면 대략의 섭취량이 나옵니다.</li>
+<li><b>토사물을 확인합니다.</b> 양·형태를 사진으로 남깁니다.</li>
+<li><b>최악으로 계산합니다.</b> 모르면 많이 먹은 쪽으로 가정하고 병원에 갑니다.</li>
+<li><b>시간을 기록합니다.</b> “몇 시쯤”보다 “12시 20분”이 훨씬 유용합니다.</li>
+</ul>
+
+<h3>구토 유도가 가능한 경우와 절대 안 되는 경우</h3>
+<table class="t small">
+<thead><tr><th style="width:50%">병원 지시로 가능한 경우</th><th>절대 금지</th></tr></thead><tbody>
+<tr><td>먹은 지 2시간 이내, 의식 정상, 초콜릿·포도 등 일부 음식</td>
+<td data-l="절대 금지">세제·부식성 물질, 날카로운 물체, 의식 저하, 발작, 호흡 곤란, 이미 토한 경우,
+임신, 심장 질환, 새끼</td></tr>
+</tbody></table>
+<p>과산화수소 구토 유도는 위점막 손상과 흡입성 폐렴 위험이 있어 수의사 지시 없이는 하지 않습니다.
+<b>구토 유도는 '집에서 할 수 있는 응급처치'가 아닙니다.</b></p>
+
+<h3>병원에 가져갈 것</h3>
+<div class="grid2">
+<div class="card"><h3>반드시</h3><p>포장지·용기, 남은 음식, 토사물 사진, 먹은 시각·양 메모, 아이 체중,
+평소 복용 약 목록</p></div>
+<div class="card"><h3>있으면 좋은</h3><p>평소 사료 성분표, 최근 혈액검사 결과, 예방접종 기록,
+보험증(있는 경우)</p></div>
+</div>
+
+<div class="tip"><b>예방이 가장 싼 치료</b> — 쓰레기통은 발판을 밟아 열 수 있는 것으로, 약통은 잠금형으로,
+가방은 바닥에 두지 않기. 이 세 가지만 바꿔도 중독 사고의 절반이 사라집니다.</div>
+</div>
+</section><section id="ch17">
+<div class="chapter" id="ch17">
+<div class="chhead"><span class="chnum">17</span><h2>통증을 읽는 법 — 소리 없는 신호</h2>
+<p class="chlead">개는 절뚝이며, 고양이는 숨습니다. 그래서 고양이 통증은 표정으로 읽어야 합니다.</p></div>
+
+<h3>개 — 행동으로 읽기</h3>
+<table class="t small">
+<thead><tr><th style="width:30%">신호</th><th>의미</th></tr></thead><tbody>
+<tr><td class="b">계단·소파 오르기를 망설임</td><td data-l="의미">관절·허리 통증. 특히 7세 이상</td></tr>
+<tr><td class="b">앉았다 일어나기 힘들어함</td><td data-l="의미">고관절·무릎. '늙어서'가 아니라 통증일 수 있음</td></tr>
+<tr><td class="b">만지면 움찔·입질</td><td data-l="의미">국소 통증. 부위를 기록</td></tr>
+<tr><td class="b">숨이 가쁘고 헐떡임(더위 아님)</td><td data-l="의미">통증·심장·폐</td></tr>
+<tr><td class="b">식욕 저하·숨기</td><td data-l="의미">전신 통증</td></tr>
+<tr><td class="b">자세 변화(허리 굽힘, 목 뻣뻣)</td><td data-l="의미">복통·디스크</td></tr>
+</tbody></table>
+
+<h3>고양이 — 얼굴로 읽기 (고양이 통증 표정 척도)</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">부위</th><th style="width:34%">정상</th><th>통증</th></tr></thead><tbody>
+<tr><td class="b">귀</td><td data-l="정상">앞을 향함</td><td data-l="통증">옆·뒤로 눕거나 납작해짐</td></tr>
+<tr><td class="b">눈</td><td data-l="정상">뜨고 있음</td><td data-l="통증">가늘게 감음, 눈꼬리 긴장</td></tr>
+<tr><td class="b">주둥이</td><td data-l="정상">둥글고 편안</td><td data-l="통증">긴장, 입꼬리 당김</td></tr>
+<tr><td class="b">수염</td><td data-l="정상">옆으로 편안</td><td data-l="통증">앞으로 뭉침</td></tr>
+<tr><td class="b">머리</td><td data-l="정상">몸보다 위</td><td data-l="통증">몸에 붙이고 웅크림</td></tr>
+<tr><td class="b">자세</td><td data-l="정상">편안히 눕거나 앉음</td><td data-l="통증">웅크리고 벽을 등짐, 숨음</td></tr>
+</tbody></table>
+
+<p><b>고양이 통증의 대표 신호</b>는 '숨는 것'입니다. 평소 잘 나오던 아이가 옷장·침대 밑에서
+나오지 않고, 화장실도 가지 않으면 통증이나 질병을 의심해야 합니다. 고양이는 아파서 소변을 참고,
+그 결과 요도 폐색으로 이어지는 경우도 있습니다.</p>
+
+<h3>통증을 줄여 주는 환경</h3>
+<ul class="plain">
+<li><b>미끄러지지 않는 바닥</b>: 러그·매트. 관절 통증이 있는 아이에게 미끄러운 마루는 공포입니다.</li>
+<li><b>높이 조절</b>: 침대·소파 앞에 계단이나 발판. 오르지 못하면 회피하고 근육이 더 줄어듭니다.</li>
+<li><b>조용한 은신처</b>: 고양이는 숨을 곳이 있어야 통증을 견딥니다. 상자 하나로 충분합니다.</li>
+<li><b>따뜻한 침구</b>: 관절 통증은 한랭에 악화됩니다. 겨울에는 온수매트보다 담요.</li>
+</ul>
+
+<div class="tip"><b>통증은 '늙어서'가 아닙니다</b> — 7세 이상 아이가 느려지면 대부분 관절염입니다.
+관절염은 관리할 수 있고, 관리하면 수명과 삶의 질이 모두 늘어납니다. 20장의 노령 관리와 함께 보세요.</div>
+</div>
+</section><section id="ch18">
+<div class="chapter" id="ch18">
+<div class="chhead"><span class="chnum">18</span><h2>예방접종·구충 달력 — 한국 기준</h2>
+<p class="chlead">백신은 '맞혔느냐'가 아니라 '제때 맞혔느냐'입니다.</p></div>
+
+<h3>강아지</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">시기</th><th style="width:34%">접종</th><th>메모</th></tr></thead><tbody>
+<tr><td class="b">6–8주</td><td data-l="접종">DHP(종합백신) 1차</td><td data-l="메모">어미 항체가 사라지는 시기. 2–4주 간격으로 반복</td></tr>
+<tr><td class="b">10–12주</td><td data-l="접종">DHP 2차 + 켄넬코프(인트라)</td><td data-l="메모">기침이 도는 환경이면 인트라백신 추가</td></tr>
+<tr><td class="b">12–16주</td><td data-l="접종">DHP 3차 + 광견병 1차</td><td data-l="메모">광견병은 3개월령 이후. 등록 전에 맞추면 편하다</td></tr>
+<tr><td class="b">16주 이후</td><td data-l="접종">DHP 4차(지역·병원 방침)</td><td data-l="메모">마지막 접종 2주 뒤부터 산책 반경을 넓힌다</td></tr>
+<tr><td class="b">1년</td><td data-l="접종">모든 백신 부스터</td><td data-l="메모">이후 1–3년 간격(백신 종류·병원 방침)</td></tr>
+<tr><td class="b">매월</td><td data-l="접종">심장사상충 예방</td><td data-l="메모">한국은 연중 위험. 모기 계절에만 하면 구멍이 생긴다</td></tr>
+<tr><td class="b">매월</td><td data-l="접종">벼룩·진드기 예방</td><td data-l="메모">산책 후 몸을 만져보는 습관과 함께</td></tr>
+<tr><td class="b">3–6개월마다</td><td data-l="접종">구충(회충·구충·조충)</td><td data-l="메모">어린 개는 월 1회, 성견은 3개월이 기본</td></tr>
+</tbody></table>
+
+<h3>고양이</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">시기</th><th style="width:34%">접종</th><th>메모</th></tr></thead><tbody>
+<tr><td class="b">6–8주</td><td data-l="접종">FVRCP 1차</td><td data-l="메모">허피스·칼리시·범백</td></tr>
+<tr><td class="b">10–12주</td><td data-l="접종">FVRCP 2차 + FeLV(실외·다묘)</td><td data-l="메모">FeLV는 실내 단독 고양이도 첫 해는 권장되는 경우가 많다</td></tr>
+<tr><td class="b">14–16주</td><td data-l="접종">FVRCP 3차 + 광견병</td><td data-l="메모">광견병은 지역 규정 확인</td></tr>
+<tr><td class="b">1년</td><td data-l="접종">부스터</td><td data-l="메모">이후 1–3년 간격</td></tr>
+<tr><td class="b">매월</td><td data-l="접종">심장사상충·벼룩·진드기</td><td data-l="메모">실내 고양이도 현관에서 들어온 모기·벼룩에 노출</td></tr>
+<tr><td class="b">3개월마다</td><td data-l="접종">구충</td><td data-l="메모">다묘·실외 출입이면 더 자주</td></tr>
+</tbody></table>
+
+<p class="note">백신·구충 일정은 병원마다, 지역마다 조금씩 다르다. 이 표는 상담을 대신하지 않는다. 다만 '무엇을 언제 물어봐야 하는지'는 정확히 알 수 있다.</p>
+
+<h3>접종 전후 주의</h3>
+<ul class="plain">
+<li>접종 당일은 목욕·산책·과격한 놀이를 피합니다. 2–3일은 면역이 약해집니다.</li>
+<li>접종 후 <b>얼굴 부종·구토·호흡 곤란</b>이 나타나면 즉시 병원(아나필락시스). 30분 안에 나타나는 경우가 많아
+병원에서 30분 대기하는 것이 일반적입니다.</li>
+<li>아파 보이면 접종을 미룹니다. 미루는 것이 원칙이고, 무리해서 맞히지 않습니다.</li>
+<li>접종 기록은 사진으로 찍어 두고, 이사·여행 시 지참합니다.</li>
+</ul>
+
+<h3>심장사상충 — 한국은 연중 위험</h3>
+<p>모기는 계절이 있지만 한국의 심장사상충은 예방 기간이 길고, 최근에는 겨울에도 감염 보고가 있습니다.
+대부분의 수의사가 <b>연 12회(매월)</b>를 권합니다. 예방약을 한 달 걸렀다면, 다음 투약 전에
+<b>검사</b>를 먼저 하는 것이 원칙입니다(이미 감염된 아이에게 투약하면 반응이 생길 수 있음).</p>
+
+<h3>벼룩·진드기</h3>
+<p>산책하는 개는 물론, 실내 고양이도 현관에서 들어온 벼룩·모기에 노출됩니다.
+진드기는 <b>사람에게도 감염병</b>을 옮기므로(중증열성혈소판감소증후군 등) 산책 후 목욕·빗질로
+몸에 붙은 진드기를 확인합니다. 진드기가 붙어 있으면 <b>손으로 잡아당기지 말고</b> 핀셋으로
+피부 바로 위를 잡아 조심히 빼거나 병원에서 제거합니다.</p>
+
+<div class="flag"><b>예방약은 체중에 맞춰</b> — 개용 퍼메트린 제품을 고양이에게 쓰면 신경 중독입니다.
+제품의 종(개/고양이)과 체중 구간을 반드시 확인하세요.</div>
+</div>
+</section><section id="ch19">
+<div class="chapter" id="ch19">
+<div class="chhead"><span class="chnum">19</span><h2>중성화·치과·정기검진 — 나이별 일정</h2>
+<p class="chlead">중성화 시기, 치과 주기, 검진 항목은 나이에 따라 달라집니다.</p></div>
+
+<h3>중성화</h3>
+<table class="t small">
+<thead><tr><th style="width:20%">구분</th><th style="width:26%">일반적 시기</th><th>고려할 것</th></tr></thead><tbody>
+<tr><td class="b">개(소형·중형)</td><td data-l="일반적 시기">6–12개월</td><td data-l="고려할 것">성장판이 닫히는 시기 고려. 대형견은 12–18개월 이후를 권하는 경우도 있음</td></tr>
+<tr><td class="b">개(대형)</td><td data-l="일반적 시기">12–18개월</td><td data-l="고려할 것">골격 성장·관절 문제 고려</td></tr>
+<tr><td class="b">고양이</td><td data-l="일반적 시기">5–7개월</td><td data-l="고려할 것">첫 발정 전에 하면 유선종·자궁질환 위험 감소</td></tr>
+</tbody></table>
+<p>중성화 후 <b>요구 칼로리가 10–20% 줄어듭니다</b>. 수술 후 2주 안에 2장의 계수를 다시 계산하지 않으면
+1년에 1–2kg이 늘어납니다. 수술 자체보다 이 계산이 더 중요합니다.</p>
+
+<h3>치과</h3>
+<table class="t small">
+<thead><tr><th style="width:22%">항목</th><th>내용</th></tr></thead><tbody>
+<tr><td class="b">집에서</td><td data-l="내용">양치 주 3회 이상(3부 27장). 덴탈 껌·장난감은 보조 수단</td></tr>
+<tr><td class="b">검진</td><td data-l="내용">1년에 1회 구강 검사. 3세 이상은 스케일링 상담</td></tr>
+<tr><td class="b">스케일링</td><td data-l="내용">마취 필요. 마취 전 혈액검사·흉부 엑스레이</td></tr>
+<tr><td class="b">발치</td><td data-l="내용">치주염이 심하면 발치가 낫습니다. 씹는 기능은 생각보다 잘 유지됩니다</td></tr>
+</tbody></table>
+
+<h3>나이별 검진표</h3>
+<table class="t">
+<thead><tr><th style="width:16%">나이</th><th style="width:20%">주기</th><th>기본 항목</th></tr></thead><tbody>
+<tr><td class="b">1–3세</td><td data-l="주기">연 1회</td><td data-l="기본 항목">신체검사, 체중·BCS, 구강, 예방접종, 심장사상충 검사</td></tr>
+<tr><td class="b">4–6세</td><td data-l="주기">연 1회</td><td data-l="기본 항목">위 + 혈액검사(일반·생화학), 소변검사</td></tr>
+<tr><td class="b">7–9세</td><td data-l="주기">연 1–2회</td><td data-l="기본 항목">위 + 갑상선(고양이), 엑스레이, 혈압</td></tr>
+<tr><td class="b">10세 이상</td><td data-l="주기">연 2회</td><td data-l="기본 항목">위 + 초음파, 요검사, 심장 검사. 노령묘는 갑상선·신장 중점</td></tr>
+</tbody></table>
+
+<div class="tip"><b>검진은 '질문 목록'을 만들어 갑니다</b> — 물 마시는 양, 소변 횟수, 변 상태, 밤에 우는지,
+계단을 피하는지, 식욕 변화. 이 다섯 가지만 메모해 가도 진료의 질이 달라집니다.
+툴의 체크리스트에 이 항목들이 들어 있습니다.</div>
+</div>
+</section><section id="ch20">
+<div class="chapter" id="ch20">
+<div class="chhead"><span class="chnum">20</span><h2>노령견·노령묘 — 7세부터 달라지는 것</h2>
+<p class="chlead">노화는 병이 아니지만, 노화 뒤에 병이 숨어 있습니다.</p></div>
+
+<p class="lead">개는 7세, 고양이는 10–11세부터 노령으로 봅니다(대형견은 5–6세). 이 시기의 목표는
+<b>수명을 늘리는 것</b>이 아니라 <b>아픈 시간을 줄이는 것</b>입니다. 그러려면 근육·체중·치아·관절·인지를
+따로 관리해야 합니다.</p>
+
+<h3>노령 관리 다섯 축</h3>
+<table class="t small">
+<thead><tr><th style="width:18%">축</th><th style="width:40%">목표</th><th>실행</th></tr></thead><tbody>
+<tr><td class="b">근육</td><td data-l="목표">근감소 예방</td><td data-l="실행">단백질 비율 높은 노령용 사료, 짧은 산책 여러 번, 계단 대신 완만한 길</td></tr>
+<tr><td class="b">체중</td><td data-l="목표">BCS 4–5 유지</td><td data-l="실행">4주마다 체중. 갑자기 빠지면 즉시 검사</td></tr>
+<tr><td class="b">관절</td><td data-l="목표">통증 관리</td><td data-l="실행">미끄럼 방지, 발판, 체중 감량, 수의사 상담(보조제·진통제)</td></tr>
+<tr><td class="b">치아</td><td data-l="목표">통증·감염 예방</td><td data-l="실행">연 1회 구강 검사. 씹기 힘들면 습식·불린 사료</td></tr>
+<tr><td class="b">인지</td><td data-l="목표">인지기능장애 완화</td><td data-l="실행">노즈워크·퍼즐, 규칙적인 루틴, 야간 조명</td></tr>
+</tbody></table>
+
+<h3>노령묘 특유의 문제</h3>
+<ul class="plain">
+<li><b>갑상선 기능 항진</b>: 잘 먹는데 살이 빠지고, 밤에 울고, 물을 많이 마심. 10세 이상 고양이의 흔한 질환.</li>
+<li><b>만성 신장병</b>: 물 많이 마시고 소변량 증가, 체중 감소. 조기 발견이 예후를 크게 바꿉니다.</li>
+<li><b>관절염</b>: 화장실 옆에 소변 실수, 높은 곳에 오르지 않음. '나이가 들어서'가 아니라 통증일 수 있습니다.</li>
+<li><b>치아 흡수병</b>: 입 냄새, 한쪽으로 씹기, 사료를 흘림.</li>
+</ul>
+
+<h3>집을 노령에 맞게</h3>
+<ul class="plain">
+<li>화장실 <b>높이 낮추기</b>, 입구 넓히기, 미끄럼 방지 매트.</li>
+<li>물그릇을 <b>여러 곳</b>에, 밥그릇은 고개를 숙이지 않는 높이로.</li>
+<li>밤에는 <b>작은 야간 조명</b>. 고양이의 야간 울음은 방향 감각 저하와 관련되기도 합니다.</li>
+<li>점프 높이를 줄이고, 침대 옆에 계단을 둡니다.</li>
+</ul>
+
+<div class="flag"><b>노령 응급 신호</b> — 갑자기 뒷다리 마비(고양이 혈전), 호흡 곤란, 24시간 식욕 없음,
+소변 못 봄, 발작. 노령묘는 하루만 굶어도 간지방증 위험이 커집니다.</div>
+</div>
+</section><section id="ch21">
+<div class="chapter" id="ch21">
+<div class="chhead"><span class="chnum">21</span><h2>계절 관리 — 여름·겨울·장마·미세먼지</h2>
+<p class="chlead">한국의 사계절은 반려동물에게 매년 다른 시험입니다.</p></div>
+
+<h3>여름 — 열사병이 가장 위험</h3>
+<p>개는 땀샘이 발바닥에만 있어 사람처럼 열을 배출하지 못합니다. <b>체온 40.5℃ 이상</b>이면 응급입니다.
+증상은 헐떡임, 침 흘림, 비틀거림, 잇몸 충혈, 구토, 의식 저하입니다.</p>
+<table class="t small">
+<thead><tr><th style="width:44%">해야 할 일</th><th>하면 안 되는 일</th></tr></thead><tbody>
+<tr><td>미지근한 물로 몸(겨드랑이·배·발)을 적시고 선풍기·에어컨 바람</td><td data-l="하면 안 되는 일">얼음물에 담그기(혈관 수축으로 열 배출 방해)</td></tr>
+<tr><td>즉시 병원 이동, 이동 중에도 젖은 수건</td><td data-l="하면 안 되는 일">이불 덮기, 창문 닫은 차에 두기</td></tr>
+<tr><td>물 자유급여, 그늘 산책</td><td data-l="하면 안 되는 일">한낮 아스팔트 산책(발바닥 화상)</td></tr>
+</tbody></table>
+<p><b>아스팔트 온도</b>는 기온보다 20℃ 이상 높습니다. 손등을 5초 대어 뜨거우면 산책 금지.
+산책 시간은 오전 7시 전, 오후 8시 이후가 안전합니다.</p>
+
+<h3>겨울 — 저체온과 동상, 그리고 부동액</h3>
+<ul class="plain">
+<li>소형견·단모종·노령견은 <b>보온 옷</b>이 필요합니다. 5℃ 이하에서는 짧게 여러 번 산책.</li>
+<li>발바닥 패드 갈라짐: 산책 후 물로 씻고 완전히 말린 뒤 <b>반려동물용 밤</b>을 바릅니다.</li>
+<li><b>부동액(에틸렌글리콜)</b>은 단맛이 나서 핥고, 소량으로 신부전을 일으킵니다. 주차장·도로에 흘린 것은
+즉시 씻어내고, 아이가 핥지 않게 합니다.</li>
+<li>실내 난방으로 건조해지면 각질·가려움이 늘어납니다. 가습기와 물 섭취를 확인합니다.</li>
+</ul>
+
+<h3>장마·여름철 피부</h3>
+<p>습도가 높으면 발가락 사이·겨드랑이·귀에 곰팡이(말라세지아·링웜)가 생깁니다.
+산책 후 <b>발을 완전히 말리는 것</b>만으로 절반이 예방됩니다. 냄새·발진·탈모가 보이면 병원(피부 검사).</p>
+
+<h3>미세먼지·황사</h3>
+<ul class="plain">
+<li>나쁨 이상이면 산책 시간을 <b>10–15분</b>으로 줄이고, 실내 놀이로 대체합니다.</li>
+<li>산책 후 <b>젖은 수건으로 몸을 닦고</b>, 발은 물로 씻습니다. 코·눈은 생리식염수로 부드럽게 닦습니다.</li>
+<li>기관지가 약한 아이(단두종·노령)는 마스크보다 <b>실내 대기</b>가 답입니다.</li>
+</ul>
+
+<div class="tip"><b>차 안</b> — 여름철 닫힌 차 실내는 10분에 50℃를 넘습니다. 창문을 조금 열어도
+해결되지 않습니다. 잠깐이라도 아이를 차에 두지 마세요.</div>
+</div>
+</section><section id="ch22">
+<div class="chapter" id="ch22">
+<div class="chhead"><span class="chnum">22</span><h2>병원 잘 다니는 법 — 준비와 질문</h2>
+<p class="chlead">진료의 절반은 보호자가 준비합니다.</p></div>
+
+<h3>가기 전 준비물</h3>
+<div class="grid2">
+<div class="card"><h3>기록</h3><p>증상 시작일·횟수, 물·사료 양, 변·소변 상태, 복용 약, 최근 사료 변경,
+체중 변화. 휴대폰 메모로 충분합니다.</p></div>
+<div class="card"><h3>사진·영상</h3><p>절뚝임, 기침, 발작, 구토물. 병원에서는 재현되지 않는 경우가 많아
+영상이 결정적입니다.</p></div>
+<div class="card"><h3>이동</h3><p>고양이는 하드 캐리어(천 가방은 스트레스·도주 위험). 개는 목줄+이동장 또는
+짧은 리드줄. 차 안에서는 안전벨트 고정.</p></div>
+<div class="card"><h3>서류</h3><p>예방접종 기록, 이전 병원 검사 결과, 보험 정보, 보호자 연락처.</p></div>
+</div>
+
+<h3>진료 중 물어야 할 것</h3>
+<ul class="plain">
+<li>"이 증상에서 <b>가장 가능성 높은 진단 3개</b>가 무엇인가요?"</li>
+<li>“지금 검사는 무엇을 알기 위한 것인가요? 안 하면 어떻게 되나요?”</li>
+<li>"약을 먹였을 때 <b>어떤 증상이 나오면 다시 와야 하나요?</b> "</li>
+<li>"집에서 관찰할 때 <b>숫자로</b> 무엇을 봐야 하나요?"</li>
+<li>“다음 진료는 언제이고, 그 전에 무엇을 기록해 오면 되나요?”</li>
+</ul>
+
+<h3>고양이 병원 스트레스 줄이기</h3>
+<ul class="plain">
+<li>캐리어를 <b>평소에 열어 두고</b> 침구·간식을 넣어 둡니다. '병원 가는 가방'이 아니라 '집의 일부'로.</li>
+<li>이동 30분 전 페로몬 스프레이(수의사 상담).</li>
+<li>진료 후에는 조용한 방에서 회복 시간을 줍니다. 다른 동물과 바로 합사하지 않습니다.</li>
+</ul>
+
+<h3>비용을 줄이는 방법</h3>
+<p>정기검진(연 1–2회)이 가장 큰 절약입니다. 신장병·당뇨·갑상선은 조기 발견 시 관리 비용이
+훨씬 낮습니다. 반려동물 보험은 가입 시점(어릴수록, 병력 없을수록)이 중요하고, 슬개골·피부 등
+면책 조건을 확인해야 합니다. 응급실 야간 진료비는 병원마다 크게 다르므로, 미리 <b>야간·휴일 진료 가능
+병원 2곳</b>을 정해 두고 번호를 저장합니다.</p>
+
+<div class="tip"><b>진료 후 3일</b> — 약을 먹이고 3일간 변·식욕·활동을 기록합니다.
+이 기록이 다음 진료에서 '효과 판정'의 근거가 됩니다.</div>
+</div>
+</section><section id="part3">
+<div class="chapter part" id="part3">
+<div class="partno">3부</div>
+<h2 class="parttitle">셀프 미용과 위생</h2>
+<p class="partsub">발톱·귀·눈·양치·항문낭·목욕 — 요일을 나누면 30분</p>
+<ul class="partlist"><li>23 미용 캘린더 — 한 번에 다 하지 마세요</li><li>24 발톱 — 퀵을 피하는 각도와 순서</li><li>25 귀 청소 — 면봉을 넣지 않는 이유</li><li>26 눈과 눈물 자국</li><li>27 양치 — 4주 플랜</li><li>28 항문낭 — 짜야 할 때와 안 될 때</li><li>29 목욕과 드라이 — 헹굼이 절반</li><li>30 빗질·엉킴·이중모</li><li>31 고양이 미용 — 목욕보다 빗질</li><li>32 미용 사고 대응</li></ul>
+<div class="partq"><div class="qh">이 부에서 답을 얻는 질문</div><p>발톱을 자르다 피가 났다. 어떻게 멈출까?</p><p>목욕은 얼마나 자주, 어떻게 말려야 할까?</p><p>고양이도 목욕과 양치가 필요할까?</p></div>
+</div>
+</section><section id="ch23">
+<div class="chapter" id="ch23">
+<div class="chhead"><span class="chnum">23</span><h2>미용 캘린더 — 한 번에 다 하지 마세요</h2>
+<p class="chlead">미용의 핵심은 기술이 아니라 주기입니다. 나누면 30분, 몰아서 하면 3시간입니다.</p></div>
+
+<p class="lead">셀프 미용이 실패하는 이유는 대부분 '한 번에 다 하려는 것'입니다. 발톱+목욕+귀+양치를
+한 날 하면 아이도 보호자도 지치고, 다음에는 손이 안 갑니다. <b>요일을 나누고, 한 번에 10–15분</b>이
+정답입니다. 아래 표는 그 배분입니다.</p>
+
+<h3>주간 배분 예시</h3>
+<table class="t">
+<thead><tr><th style="width:14%">요일</th><th style="width:34%">할 일</th><th>시간</th></tr></thead><tbody>
+<tr><td class="b">월</td><td data-l="할 일">양치 (주 3회 이상 중 1회)</td><td data-l="시간">2–3분</td></tr>
+<tr><td class="b">화</td><td data-l="할 일">빗질 + 눈 주변 닦기</td><td data-l="시간">5–10분</td></tr>
+<tr><td class="b">수</td><td data-l="할 일">양치</td><td data-l="시간">2–3분</td></tr>
+<tr><td class="b">목</td><td data-l="할 일">발톱 1–2개씩 (한 발만)</td><td data-l="시간">3분</td></tr>
+<tr><td class="b">금</td><td data-l="할 일">양치 + 귀 확인</td><td data-l="시간">3분</td></tr>
+<tr><td class="b">토</td><td data-l="할 일">목욕 + 드라이 + 귀 청소</td><td data-l="시간">30–40분</td></tr>
+<tr><td class="b">일</td><td data-l="할 일">전체 점검(발바닥·항문·피부) + 체중</td><td data-l="시간">5분</td></tr>
+</tbody></table>
+<p class="note">고양이는 목욕을 빼고, 양치·빗질·발톱 위주로 배분합니다. 고양이 목욕은 대부분 필요하지 않습니다(31장).</p>
+
+<h3>털 유형별 미용 주기</h3>
+<table class="t small">
+<thead><tr><th style="width:20%">털 유형</th><th style="width:20%">대표 견종</th><th style="width:18%">빗질</th><th style="width:16%">목욕</th><th>미용(컷)</th></tr></thead><tbody>
+<tr><td class="b">단모</td><td data-l="대표 견종">비글, 닥스훈트, 래브라도</td><td data-l="빗질">주 1–2회</td><td data-l="목욕">4–6주</td><td data-l="미용(컷)">필요 시</td></tr>
+<tr><td class="b">이중모(장모)</td><td data-l="대표 견종">골든, 사모예드, 허스키</td><td data-l="빗질">주 3–4회</td><td data-l="목욕">4–6주</td><td data-l="미용(컷)">6–8주(부분)</td></tr>
+<tr><td class="b">곱슬·푸들형</td><td data-l="대표 견종">푸들, 비숑, 말티즈</td><td data-l="빗질">매일</td><td data-l="목욕">2–3주</td><td data-l="미용(컷)">4–6주</td></tr>
+<tr><td class="b">장모(실크)</td><td data-l="대표 견종">요크셔, 시츄, 아프간</td><td data-l="빗질">매일</td><td data-l="목욕">1–2주</td><td data-l="미용(컷)">4–6주</td></tr>
+<tr><td class="b">무모·단모(고양이)</td><td data-l="대표 견종">스핑크스, 벵갈</td><td data-l="빗질">주 1회(스핑크스는 닦기)</td><td data-l="목욕">필요 시</td><td data-l="미용(컷)">—</td></tr>
+<tr><td class="b">장모(고양이)</td><td data-l="대표 견종">페르시안, 메인쿤</td><td data-l="빗질">매일</td><td data-l="목욕">필요 시(3–6개월)</td><td data-l="미용(컷)">부분 정리</td></tr>
+</tbody></table>
+
+<div class="tip"><b>미용 도구 최소 세트</b> — 슬리커 브러시(대부분의 털), 이중모용 언더코트 레이크(장모·이중모),
+빗(얼굴·발), 발톱깎이(사람용 손톱깎이 금지), 반려동물용 이발기(날 3mm 이상), 미용 가위(둥근 끝),
+반려동물용 샴푸, 흡수 타월 2장, 드라이어. 이 정도면 집에서 90%가 됩니다.</div>
+</div>
+</section><section id="ch24">
+<div class="chapter" id="ch24">
+<div class="chhead"><span class="chnum">24</span><h2>발톱 — 퀵을 피하는 각도와 순서</h2>
+<p class="chlead">발톱은 '한 번에 많이'가 아니라 '조금씩 자주'입니다.</p></div>
+
+<h3>구조부터</h3>
+<p>발톱 안쪽에는 <b>퀵(혈관과 신경)</b>이 있습니다. 투명한 발톱은 분홍색으로 비쳐 보이고,
+검은 발톱은 보이지 않습니다. 그래서 검은 발톱은 <b>끝 1–2mm씩</b> 조금씩 자릅니다.
+개는 앞발 5개(발톱 4 + 이슬발톱 1), 뒷발 4개입니다. 이슬발톱은 바닥에 닿지 않아 특히 길어지기 쉽고,
+말려서 살을 찌르는 경우가 많습니다.</p>
+
+<div class="calcbox">
+<div class="calcbox-h">안전 각도</div>
+<div class="calcrow">발톱 아래쪽(발바닥 쪽)에서 <b>45도</b>로, 끝에서 1–2mm부터</div>
+<div class="calcrow">한 번 자르고 단면을 확인 → 분홍(또는 회색 원)이 보이면 그 이상 자르지 않는다</div>
+<div class="calcrow">전체를 한 번에 하지 않고 <b>발 하나 또는 발톱 2개씩</b> 나눠도 된다</div>
+</div>
+
+<h3>순서</h3>
+<ol class="steps">
+<li><b>자세</b>: 아이를 옆으로 눕히거나 무릎에 앉힙니다. 등을 맞대고 앉으면 발이 자연스럽게 나옵니다.</li>
+<li><b>한 발 고정</b>: 엄지로 발바닥 패드를 살짝 눌러 발톱을 앞으로 내밉니다.</li>
+<li><b>첫 컷</b>: 끝의 뾰족한 부분만. 검은 발톱은 더 조심히.</li>
+<li><b>확인</b>: 단면 가운데에 <b>작은 원(퀵의 끝)</b>이 보이면 거기서 멈춥니다.</li>
+<li><b>다듬기</b>: 줄(file)로 각을 둥글게. 날카로운 모서리는 긁힘·카펫 걸림의 원인.</li>
+<li><b>보상</b>: 발톱 하나마다 칭찬·간식. 이게 다음번을 쉽게 만듭니다.</li>
+</ol>
+
+<h3>퀵을 건드렸을 때</h3>
+<p>피가 나면 <b>깨끗한 거즈로 5분 이상 눌러</b> 압박합니다. 지혈제(과립형)가 있으면 더 빠릅니다.
+5분 눌러도 계속 나면 병원. 당황해서 아이를 놓치면 바닥에 피가 묻고, 그 경험이 다음 미용을
+어렵게 만듭니다. <b>한 발만 하고 끝내도 괜찮습니다.</b></p>
+
+<div class="tip"><b>고양이 발톱</b> — 고양이는 발톱을 <b>2–3주에 한 번</b> 확인합니다. 투명한 발톱이 많아
+퀵이 잘 보이지만, 발톱이 얇아 조금만 잘라도 퀵에 닿습니다. 고양이는 앞발 5개, 뒷발 4개.
+발톱을 자르지 않으면 가구·피부에 걸려 <b>발톱이 살을 찌르는(감입)</b> 경우가 생깁니다.
+스크래처(40장)가 있으면 자연 마모로 주기가 길어집니다.</div>
+
+<div class="flag"><b>이런 경우는 병원에서</b> — 발톱이 살을 파고들었을 때, 발톱 밑에 고름·부종,
+발가락이 부었을 때, 퀵 출혈이 10분 이상 멈추지 않을 때.</div>
+</div>
+</section><section id="ch25">
+<div class="chapter" id="ch25">
+<div class="chhead"><span class="chnum">25</span><h2>귀 청소 — 면봉을 넣지 않는 이유</h2>
+<p class="chlead">개의 귀는 L자, 고양이의 귀는 더 깊습니다. 면봉은 귀지를 밀어 넣습니다.</p></div>
+
+<p class="lead">개의 외이도는 수직 관 → 수평 관으로 꺾여 있습니다. 면봉으로 파면 귀지가 꺾인 곳
+너머로 밀려 들어가고, 귀지를 자극해 염증을 만듭니다. 그래서 원칙은 <b>세정제를 넣고, 마사지하고,
+흔들어 나온 것만 닦는 것</b>입니다.</p>
+
+<h3>순서 (5분)</h3>
+<ol class="steps">
+<li><b>확인</b>: 냄새·분비물·발적·부종을 봅니다. 심한 냄새와 고름이 있으면 청소하지 말고 병원(고막 확인 필요).</li>
+<li><b>세정제</b>: 반려동물용 이어클리너를 귀 입구에 3–5방울 넣습니다. 사람용 알코올·과산화수소는 금지.</li>
+<li><b>마사지</b>: 귀 뿌리(아래쪽)를 10–15초 부드럽게 주무릅니다. '쩝쩝' 소리가 나면 잘 된 것.</li>
+<li><b>흔들기</b>: 손을 떼면 아이가 머리를 흔들어 귀지를 밖으로 배출합니다.</li>
+<li><b>닦기</b>: 거즈·솜으로 <b>보이는 부분만</b> 닦습니다. 손가락이 들어가는 깊이까지만.</li>
+<li><b>건조</b>: 물기가 남으면 외이도염의 원인. 목욕 후에는 반드시 귀를 말립니다.</li>
+</ol>
+
+<h3>주기</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">상태</th><th>주기</th></tr></thead><tbody>
+<tr><td class="b">정상 귀</td><td data-l="주기">월 1회 또는 목욕 후. 자주 청소하면 오히려 정상 균총이 깨집니다</td></tr>
+<tr><td class="b">귀지가 많은 개</td><td data-l="주기">주 1회</td></tr>
+<tr><td class="b">수영·목욕 후</td><td data-l="주기">반드시 건조</td></tr>
+<tr><td class="b">외이도염 치료 중</td><td data-l="주기">수의사 지시대로(보통 매일 or 격일)</td></tr>
+<tr><td class="b">고양이</td><td data-l="주기">월 1회 확인, 청소는 필요할 때만</td></tr>
+</tbody></table>
+
+<h3>귀 질환 신호</h3>
+<ul class="plain">
+<li><b>한쪽 귀만</b> 긁고 머리를 기울임 → 이물(풀씨·벌레) 가능. 병원.</li>
+<li><b>시큼한 냄새 + 갈색 분비물</b> → 말라세지아(곰팡이) 또는 세균. 배양 검사.</li>
+<li><b>귀가 두꺼워지고 부음</b> → 혈종. 긁거나 흔들어서 생김. 병원.</li>
+<li><b>고양이 귀 진드기</b> → 커피 찌꺼기 같은 검은 분비물. 전염되므로 다묘는 함께 치료.</li>
+</ul>
+
+<div class="tip"><b>귀를 만지는 훈련</b> — 평소에 귀를 만지고 간식을 주는 것을 반복하면 청소가 쉬워집니다.
+4부의 터치 훈련과 같은 원리입니다. 귀 청소 전에 귀를 만지고 보상하는 3초를 먼저 하세요.</div>
+</div>
+</section><section id="ch26">
+<div class="chapter" id="ch26">
+<div class="chhead"><span class="chnum">26</span><h2>눈과 눈물 자국 — 원인을 먼저 봅니다</h2>
+<p class="chlead">눈물 자국은 미용 문제가 아니라 건강 신호일 수 있습니다.</p></div>
+
+<p class="lead">눈물 자국(적갈색 얼룩)은 눈물이 털에 묻어 <b>포르피린</b>이 산화되며 생깁니다.
+문제는 원인입니다. 눈물관 폐쇄, 안구 형태(단두종), 속눈썹 이상, 알레르기, 이물, 사료,
+치아 문제까지 원인이 다양합니다. <b>원인을 찾지 않고 닦기만 하면 계속 재발합니다.</b></p>
+
+<h3>원인 감별</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">원인</th><th style="width:30%">특징</th><th>대응</th></tr></thead><tbody>
+<tr><td class="b">눈물관 폐쇄</td><td data-l="특징">한쪽만 심함, 눈곱 거의 없음</td><td data-l="대응">병원(눈물관 세척). 미용으로 해결 안 됨</td></tr>
+<tr><td class="b">단두종 안구 돌출</td><td data-l="특징">시츄·페키니즈·페르시안</td><td data-l="대응">눈 주변 건조 유지, 식염수 세정</td></tr>
+<tr><td class="b">속눈썹 이상</td><td data-l="특징">눈을 자주 감고 긁음</td><td data-l="대응">병원(속눈썹 제거 필요할 수 있음)</td></tr>
+<tr><td class="b">알레르기·사료</td><td data-l="특징">계절성, 다른 부위 가려움 동반</td><td data-l="대응">식이·환경 평가, 병원</td></tr>
+<tr><td class="b">각막 자극·궤양</td><td data-l="특징">충혈, 눈물 과다, 눈을 못 뜸</td><td data-l="대응"><b>즉시</b> 병원(형광 염색 검사)</td></tr>
+</tbody></table>
+
+<h3>매일 관리 (1분)</h3>
+<ol class="steps">
+<li>생리식염수(멸균)를 적신 거즈로 <b>눈 안쪽에서 바깥쪽으로</b> 닦습니다. 한쪽당 거즈 1장.</li>
+<li>닦은 뒤 <b>완전히 건조</b>. 습기가 남으면 세균이 번식합니다.</li>
+<li>눈물 자국 전용 제품은 '표백'이 아니라 '건조 유지' 목적입니다. 자극이 있으면 중단.</li>
+<li>눈 주변 털을 짧게 정리하면 자국이 줄지만, <b>눈을 찌르지 않도록</b> 둥근 가위로.</li>
+</ol>
+
+<div class="flag"><b>즉시 병원</b> — 눈을 못 뜸, 각막이 뿌옇게 변함, 눈이 커 보이고 단단함(녹내장),
+눈에서 피, 머리를 벽에 비빔, 갑자기 시력을 잃은 듯한 행동.</div>
+
+<div class="tip"><b>고양이 눈물</b> — 고양이는 눈물이 적은 편입니다. 눈물이 많거나 눈곱이 노란색이면
+결막염·허피스바이러스 가능. 재채기·콧물이 동반되면 상기도 감염입니다.</div>
+</div>
+</section><section id="ch27">
+<div class="chapter" id="ch27">
+<div class="chhead"><span class="chnum">27</span><h2>양치 — 4주 플랜</h2>
+<p class="chlead">치주염은 3세 개의 80%에게 있습니다. 양치는 가장 값싼 수명 연장입니다.</p></div>
+
+<p class="lead">양치는 어렵지 않습니다. 다만 <b>한 번에 하려고 하면 실패</b>합니다.
+4주 동안 단계를 나누면 대부분의 아이가 받아들입니다. 핵심은 <b>입을 벌리지 않는 것</b>입니다.
+입술을 살짝 들어 이와 잇몸 경계만 닦으면 됩니다.</p>
+
+<h3>4주 플랜</h3>
+<table class="t">
+<thead><tr><th style="width:10%">주</th><th style="width:34%">할 일</th><th>포인트</th></tr></thead><tbody>
+<tr><td class="b">1주</td><td data-l="할 일">치약 맛 보여주기, 입 주변 만지기</td><td data-l="포인트">하루 30초. 간식처럼 손가락에 짜서 핥게</td></tr>
+<tr><td class="b">2주</td><td data-l="할 일">거즈에 치약 묻혀 앞니 닦기</td><td data-l="포인트">입술을 살짝 들고 위 앞니 3–4개만</td></tr>
+<tr><td class="b">3주</td><td data-l="할 일">손가락 칫솔로 앞니·송곳니</td><td data-l="포인트">원을 그리지 말고 <b>잇몸 경계를 위아래로</b></td></tr>
+<tr><td class="b">4주</td><td data-l="할 일">칫솔로 어금니까지, 30초</td><td data-l="포인트">바깥면만. 안쪽은 혀가 닦는다</td></tr>
+</tbody></table>
+
+<h3>도구</h3>
+<ul class="plain">
+<li><b>치약</b>: 반려동물용. 사람 치약은 불소·자일리톨이 있어 삼키면 위험합니다.
+맛(닭고기·맥주효모)으로 고르면 성공률이 크게 올라갑니다.</li>
+<li><b>칫솔</b>: 손가락 칫솔(입이 작은 아이) 또는 헤드가 작은 칫솔. 부드러운 모.</li>
+<li><b>보조</b>: 덴탈 껌·장난감은 보조일 뿐, 양치를 대체하지 못합니다. 특히 껌은 칼로리를 봐야 합니다.</li>
+</ul>
+
+<h3>주기</h3>
+<p><b>주 3회 이상</b>이 최소, 매일이 이상적입니다. 48시간이 지나면 치태가 치석으로 굳기 시작합니다.
+바쁜 집은 '월·수·금'처럼 요일을 정해 두면 빠뜨리지 않습니다.</p>
+
+<div class="flag"><b>양치하면 피가 나요</b> — 잇몸이 이미 염증 상태라는 신호입니다. 부드럽게 계속 닦으면
+2주 안에 좋아지는 경우가 많지만, 심하면 병원(스케일링). 피가 많이 나고 냄새가 심하면 치주염입니다.</div>
+
+<div class="tip"><b>고양이 양치</b> — 고양이는 입을 벌리기 어렵습니다. 손가락에 거즈를 감아
+송곳니와 앞어금니 경계만 닦아도 효과가 있습니다. 치아 흡수병이 있는 고양이는 통증 때문에
+양치를 거부하므로, 갑자기 싫어하면 병원 검사를 먼저.</div>
+</div>
+</section><section id="ch28">
+<div class="chapter" id="ch28">
+<div class="chhead"><span class="chnum">28</span><h2>항문낭 — 짜야 할 때와 절대 짜면 안 될 때</h2>
+<p class="chlead">모든 아이에게 필요한 것이 아닙니다. 정상이면 건드리지 않습니다.</p></div>
+
+<p class="lead">항문낭은 항문 양옆 4시·8시 방향에 있는 주머니로, 분비물이 변과 함께 배출됩니다.
+문제는 <b>스스로 배출하지 못할 때</b>입니다. 이때만 짜 줍니다. 정상인 아이에게 매달 짜면
+분비물이 더 진해지고 염증이 생길 수 있습니다.</p>
+
+<h3>짜야 하는 신호</h3>
+<ul class="plain">
+<li>바닥에 엉덩이를 끌고 다님(스쿠팅)</li>
+<li>항문을 자주 핥거나 물고, 냄새가 심함</li>
+<li>앉을 때 불편해하고 한쪽으로 기울여 앉음</li>
+<li>변에 점액이 섞이거나 항문 주변이 부어 있음</li>
+</ul>
+
+<h3>외부 표현(짜기) 순서</h3>
+<ol class="steps">
+<li>장갑을 끼고, 화장지·거즈를 준비합니다. 냄새가 강하므로 환기.</li>
+<li>꼬리를 위로 들고, 항문 양옆(4시·8시)을 엄지와 검지로 <b>안쪽·위쪽으로</b> 부드럽게 압박.</li>
+<li>분비물이 나오면 거즈로 닦습니다. 색은 갈색~회색이 정상, <b>노랑·초록·피</b>는 감염 의심.</li>
+<li>한 번에 다 짜지 않아도 됩니다. 2–3일에 나눠 해도 됩니다.</li>
+<li>짜고 나면 항문 주변을 닦고 보상. 다음부터는 덜 불쾌해합니다.</li>
+</ol>
+
+<div class="flag"><b>절대 짜면 안 되는 경우</b> — 항문 주변이 빨갛고 부어 있음, 고름·피가 나옴,
+만지면 아파서 물려고 함, 반복해서 차는 경우. 이때는 <b>농양·염증</b>일 수 있어 병원에서 치료해야 합니다.
+집에서 짜면 파열됩니다.</div>
+
+<h3>항문낭이 자주 차는 아이</h3>
+<p>원인은 여러 가지입니다. 변이 무르면 자연 배출이 안 되고, 비만이면 압력이 약하며,
+피부가 접혀 있으면 분비물이 고입니다. <b>섬유소가 충분한 사료</b>와 적정 체중이 가장 좋은 예방입니다.
+반복되면 수의사와 항문낭 절제(수술)까지 상담할 수 있습니다.</p>
+
+<div class="tip"><b>미용실에서 항문낭을 짜는 경우</b> — 미용 과정의 일부로 짜는 곳이 있지만,
+의학적 필요가 없는 경우도 많습니다. 미용 전에 “항문낭은 필요할 때만 해 주세요”라고 요청해도 됩니다.</div>
+</div>
+</section><section id="ch29">
+<div class="chapter" id="ch29">
+<div class="chhead"><span class="chnum">29</span><h2>목욕과 드라이 — 헹굼이 절반</h2>
+<p class="chlead">피부병의 절반은 '샴푸를 못 헹궈서' 생깁니다.</p></div>
+
+<h3>준비</h3>
+<ul class="plain">
+<li>물온도 <b>37–38℃</b>(사람이 팔꿈치로 넣어 따뜻한 정도). 뜨거우면 피부 장벽이 손상됩니다.</li>
+<li>샴푸는 <b>1:5 ~ 1:10으로 희석</b>해 쓰면 헹굼이 쉽고 자극이 적습니다.</li>
+<li>귀에 솜을 살짝 넣어 물 유입을 막습니다(깊이 넣지 않음).</li>
+<li>미끄럼 방지 매트를 욕조에 깔면 아이가 덜 불안해합니다.</li>
+</ul>
+
+<h3>순서</h3>
+<ol class="steps">
+<li>목부터 물로 충분히 적십니다. 얼굴은 <b>물티슈로</b> 닦고 물을 직접 붓지 않습니다.</li>
+<li>샴푸를 몸에 골고루 → <b>손으로 3–5분 마사지</b>. 목·겨드랑이·발가락 사이·항문 주변을 꼼꼼히.</li>
+<li><b>헹굼을 2회</b>. 물이 맑아질 때까지. 이것이 가장 중요합니다.</li>
+<li>타월로 물기를 <b>눌러서</b> 닦습니다(문지르면 털이 엉킵니다). 타월 2장 사용.</li>
+<li>드라이: 드라이어는 <b>찬바람~미지근</b>, 피부에서 20cm 이상. 뜨거운 바람은 화상 위험.</li>
+<li>겹털·장모는 <b>90% 이상 건조</b>까지. 남은 습기는 피부염·곰팡이의 원인.</li>
+<li>귀를 말리고, 발바닥 사이까지 건조. 목욕 후 48시간은 피부를 관찰합니다.</li>
+</ol>
+
+<h3>주기</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">대상</th><th>주기</th></tr></thead><tbody>
+<tr><td class="b">정상 피부 개</td><td data-l="주기">4–6주. 더 자주 씻으면 피부 장벽이 약해집니다</td></tr>
+<tr><td class="b">피부 질환 치료 중</td><td data-l="주기">수의사 지시(약용 샴푸는 주 1–2회, 10분 접촉)</td></tr>
+<tr><td class="b">야외 활동 많은 개</td><td data-l="주기">2–4주</td></tr>
+<tr><td class="b">고양이</td><td data-l="주기">대부분 불필요. 3–6개월에 한 번 또는 더러울 때만</td></tr>
+</tbody></table>
+
+<div class="flag"><b>목욕 후 이상 신호</b> — 심한 긁음, 발진, 귀 냄새, 무기력, 떨림. 샴푸 알레르기 또는
+물이 귀에 들어간 경우입니다. 다음 목욕은 미루고 병원 상담.</div>
+
+<div class="tip"><b>드라이어 공포</b> — 소리가 무서운 아이가 많습니다. 드라이어를 켜지 않은 채 옆에 두고
+간식을 주는 것부터 시작하고, 켠 상태에서 3초 → 10초로 늘립니다. 수건으로 최대한 닦아 두면
+드라이 시간이 절반으로 줄어 스트레스도 줄어듭니다.</div>
+</div>
+</section><section id="ch30">
+<div class="chapter" id="ch30">
+<div class="chhead"><span class="chnum">30</span><h2>빗질·엉킴·이중모 — 셰이빙하면 안 되는 아이들</h2>
+<p class="chlead">이중모를 밀면 털은 다시 나지만, 원래 기능은 돌아오지 않을 수 있습니다.</p></div>
+
+<h3>빗질의 목적</h3>
+<p>빗질은 미용이 아니라 <b>건강 관리</b>입니다. 죽은 털을 제거해 피부 통풍을 돕고, 헤어볼·엉킴을 막고,
+피부 이상을 조기에 발견합니다. 빗질할 때 손으로 몸을 훑으면 혹·상처·진드기를 매일 확인하게 됩니다.</p>
+
+<h3>도구와 쓰임</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">도구</th><th style="width:30%">쓰는 곳</th><th>주의</th></tr></thead><tbody>
+<tr><td class="b">슬리커 브러시</td><td data-l="쓰는 곳">대부분의 털, 죽은 털 제거</td><td data-l="주의">피부에 닿으면 긁힘. 털 끝만</td></tr>
+<tr><td class="b">언더코트 레이크</td><td data-l="쓰는 곳">이중모의 속털</td><td data-l="주의">너무 깊이 넣으면 피부 자극</td></tr>
+<tr><td class="b">핀 브러시</td><td data-l="쓰는 곳">장모의 엉킴 풀기</td><td data-l="주의">뿌리부터 당기면 아파함</td></tr>
+<tr><td class="b">빗(콤)</td><td data-l="쓰는 곳">얼굴·발·엉킴 확인</td><td data-l="주의">빗이 지나가면 엉킴 없음</td></tr>
+<tr><td class="b">이발기</td><td data-l="쓰는 곳">부분 정리, 위생 클리퍼</td><td data-l="주의">날 3mm 이상, 피부에 닿지 않게</td></tr>
+</tbody></table>
+
+<h3>엉킴(매트) 푸는 순서</h3>
+<ol class="steps">
+<li><b>만져서 확인</b>: 엉킴의 크기와 단단함. 피부에 붙어 있으면 자르지 않습니다.</li>
+<li><b>손으로 나누기</b>: 엉킴을 양손으로 잡고 <b>피부 쪽을 누르며</b> 조금씩 벌립니다.</li>
+<li><b>빗으로 끝부터</b>: 엉킴 끝에서 시작해 조금씩 뿌리로.</li>
+<li><b>가위</b>: 피부와 엉킴 사이에 빗을 넣고 <b>빗 위로</b> 자릅니다. 피부를 절대 자르지 않도록.</li>
+<li><b>안 되면 미용실</b>: 피부에 붙은 큰 엉킴은 집에서 무리하지 않습니다. 상처가 생기면 치료가 더 오래 걸립니다.</li>
+</ol>
+
+<h3>이중모 셰이빙 — 왜 위험한가</h3>
+<ul class="plain">
+<li><b>온도 조절 기능 상실</b>: 이중모는 더위와 추위를 모두 막는 구조입니다. 밀면 오히려 열을 더 받습니다.</li>
+<li><b>모낭 손상</b>: 다시 자란 털이 거칠고 고르지 않게 나오거나, 부분적으로 나지 않을 수 있습니다.</li>
+<li><b>피부 노출</b>: 햇빛·벌레·자극에 취약해집니다.</li>
+<li><b>대안</b>: 속털을 레이크로 제거하고, 그루밍으로 죽은 털을 정리합니다. 더위에는 그늘·물·실내 냉방이 답입니다.</li>
+</ul>
+
+<div class="tip"><b>빗질 10분의 법칙</b> — 한 번에 10분을 넘기지 않습니다. 10분 × 하루 2회가
+한 번에 30분보다 효과적이고, 아이도 덜 싫어합니다. 털갈이 시기에는 하루 2회로 늘립니다.</div>
+</div>
+</section><section id="ch31">
+<div class="chapter" id="ch31">
+<div class="chhead"><span class="chnum">31</span><h2>고양이 미용 — 목욕보다 빗질과 발톱</h2>
+<p class="chlead">고양이는 스스로 씻습니다. 보호자가 할 일은 그루밍을 돕는 것입니다.</p></div>
+
+<p class="lead">건강한 고양이는 목욕이 거의 필요 없습니다. 대신 <b>빗질·발톱·귀·이빨</b>이
+관리의 핵심입니다. 특히 장모종은 빗질을 게을리하면 엉킴이 생기고, 그 엉킴을 핥다가
+피부염·헤어볼이 생깁니다.</p>
+
+<h3>빗질 주기</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">털</th><th style="width:22%">주기</th><th>도구</th></tr></thead><tbody>
+<tr><td class="b">단모(코리안숏헤어 등)</td><td data-l="주기">주 2–3회</td><td data-l="도구">고무 브러시·슬리커</td></tr>
+<tr><td class="b">중장모</td><td data-l="주기">주 3–4회</td><td data-l="도구">슬리커 + 빗</td></tr>
+<tr><td class="b">장모(페르시안·메인쿤)</td><td data-l="주기">매일</td><td data-l="도구">핀 브러시 + 빗 + 언더코트 레이크</td></tr>
+<tr><td class="b">털갈이 시기</td><td data-l="주기">매일</td><td data-l="도구">슬리커 + 물티슈</td></tr>
+</tbody></table>
+
+<h3>헤어볼</h3>
+<p>고양이는 털을 삼키고, 대부분 변으로 배출합니다. 문제는 <b>배출되지 않을 때</b>입니다.
+주 2회 이상 헤어볼을 토하거나, 변비·식욕 저하가 동반되면 관리가 필요합니다.</p>
+<ul class="plain">
+<li><b>빗질</b>: 가장 근본적인 해결. 삼키는 털 자체를 줄입니다.</li>
+<li><b>식이 섬유</b>: 섬유소가 많은 사료·헤어볼 케어 제품. 물 섭취를 늘립니다.</li>
+<li><b>캣그라스</b>: 소량. 화분 흙의 곰팡이에 주의.</li>
+<li><b>병원</b>: 반복되는 구토·변비는 장 폐색·염증성 장질환과 구분해야 합니다.</li>
+</ul>
+
+<h3>고양이 목욕이 필요한 경우</h3>
+<ul class="plain">
+<li>기름·화학물질이 묻었을 때(즉시, 주방세제로)</li>
+<li>노령·비만으로 스스로 못 씻을 때(부분 세정)</li>
+<li>피부 질환 치료(약용 샴푸, 수의사 지시)</li>
+<li>벼룩 감염</li>
+</ul>
+<p>그 외에는 <b>물티슈·부분 세정</b>으로 충분합니다. 목욕은 스트레스가 크고, 잘못 말리면
+피부염·저체온이 생깁니다. 목욕한다면 물온도 38℃, 5분 이내, 완전 건조가 원칙입니다.</p>
+
+<h3>고양이 발톱·귀</h3>
+<ul class="plain">
+<li>발톱: 2–3주마다 확인, 끝만 조금. 투명 발톱은 퀵이 보입니다.</li>
+<li>귀: 월 1회 확인, 필요할 때만 청소. 검은 커피 찌꺼기 같은 분비물은 귀 진드기.</li>
+<li>이빨: 주 2–3회. 손가락 거즈로도 충분.</li>
+</ul>
+
+<div class="tip"><b>스핑크스</b> — 털이 없어 피지가 쌓입니다. 주 1–2회 미지근한 물티슈로 닦고,
+귀 청소는 주 1회. 피부가 햇빛에 약하므로 창가 장시간 노출을 피합니다.</div>
+</div>
+</section><section id="ch32">
+<div class="chapter" id="ch32">
+<div class="chhead"><span class="chnum">32</span><h2>미용 사고 대응 — 출혈·상처·눈</h2>
+<p class="chlead">셀프 미용에서 가장 흔한 사고는 발톱 출혈입니다. 당황하지 않는 것이 절반입니다.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:22%">사고</th><th style="width:38%">즉시 할 일</th><th>하면 안 되는 일</th></tr></thead><tbody>
+<tr><td class="b">발톱 퀵 출혈</td><td data-l="즉시 할 일">거즈로 5분 압박, 지혈제(과립) 사용</td><td data-l="하면 안 되는 일">자꾸 들여다보기(지혈막이 떨어짐), 물 묻히기</td></tr>
+<tr><td class="b">귀 상처(가위)</td><td data-l="즉시 할 일">깨끗한 거즈로 압박, 병원</td><td data-l="하면 안 되는 일">소독약(알코올) 붓기, 귀 안쪽에 면봉</td></tr>
+<tr><td class="b">눈에 샴푸</td><td data-l="즉시 할 일">생리식염수로 5분 이상 세척</td><td data-l="하면 안 되는 일">눈 비비기, 사람용 안약</td></tr>
+<tr><td class="b">피부를 긁음(이발기)</td><td data-l="즉시 할 일">압박 후 병원, 상처 사진</td><td data-l="하면 안 되는 일">연고 임의 도포</td></tr>
+<tr><td class="b">발톱 갈라짐</td><td data-l="즉시 할 일">깨진 부분만 제거, 병원</td><td data-l="하면 안 되는 일">뿌리까지 잡아당기기</td></tr>
+<tr><td class="b">목욕 후 저체온</td><td data-l="즉시 할 일">수건+드라이어(미지근), 담요</td><td data-l="하면 안 되는 일">뜨거운 물, 뜨거운 드라이어</td></tr>
+</tbody></table>
+
+<h3>출혈이 멈추지 않을 때</h3>
+<p>5분 압박 후에도 계속 나면 <b>10분 더 압박</b>합니다. 그래도 멈추지 않으면 병원입니다.
+혈액응고에 문제가 있는 경우(간 질환, 혈소판 감소, 중독)에는 작은 상처도 오래 납니다.
+출혈이 반복되면 혈액검사가 필요합니다.</p>
+
+<h3>셀프 미용 vs 미용실</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">상황</th><th>권장</th></tr></thead><tbody>
+<tr><td class="b">발톱·귀·양치·빗질</td><td data-l="권장">셀프. 주기만 지키면 어렵지 않습니다</td></tr>
+<tr><td class="b">전체 컷·스포팅</td><td data-l="권장">미용실(아이의 스트레스와 안전)</td></tr>
+<tr><td class="b">피부에 붙은 큰 엉킴</td><td data-l="권장">미용실 또는 병원(진정 필요할 수 있음)</td></tr>
+<tr><td class="b">노령·질환·공격성</td><td data-l="권장">병원 미용 또는 수의사 상담</td></tr>
+</tbody></table>
+
+<h3>미용실에 물어볼 것</h3>
+<ul class="plain">
+<li>진정제를 쓰는지, 무마취인지</li>
+<li>케이지 건조를 하는지(장시간 케이지 드라이는 스트레스·열사병 위험)</li>
+<li>목줄·리드줄로 고정하는 방식</li>
+<li>미용 중 사고 시 대응 절차와 보험</li>
+<li>소요 시간(3시간 이상이면 중간 확인 전화 요청)</li>
+</ul>
+
+<div class="flag"><b>미용 후 이상 신호</b> — 무기력, 떨림, 숨 가쁨, 피부 발진, 귀 냄새, 발톱 출혈,
+눈 충혈. 48시간은 관찰하고, 지속되면 병원. 특히 <b>케이지 드라이 후 열사병</b>은 생명을 위협합니다.</div>
+
+<div class="tip"><b>기록해 두세요</b> — 미용 날짜, 사용한 샴푸, 발톱·귀 상태를 툴의 체크리스트에 남기면
+다음 미용에서 비교할 수 있습니다. '지난달보다 귀지가 많다' 같은 관찰이 진단에 도움이 됩니다.</div>
+</div>
+</section><section id="part4">
+<div class="chapter part" id="part4">
+<div class="partno">4부</div>
+<h2 class="parttitle">기르는 법과 행동 교정</h2>
+<p class="partsub">입양 첫 주부터 분리불안·합사·법규까지 — 규칙이 관계를 만든다</p>
+<ul class="partlist"><li>33 입양 첫날과 첫 주</li><li>34 배변 훈련 — 6단계</li><li>35 고양이 화장실 — 크기·모래·위치</li><li>36 크레이트·울타리</li><li>37 분리불안 — 6주 프로그램</li><li>38 짖음 — 5가지 원인</li><li>39 고양이 야간 울음과 놀이</li><li>40 스크래칭</li><li>41 합사 — 묘-묘, 견-묘</li><li>42 산책·리드줄·사회화</li><li>43 훈련의 기초 — 마커와 ABC</li><li>44 법규와 펫티켓</li></ul>
+<div class="partq"><div class="qh">이 부에서 답을 얻는 질문</div><p>혼자 두면 짖는다. 원인은 무엇일까?</p><p>새 고양이와는 어떻게 합사할까?</p><p>동물등록과 목줄, 법으로 정해진 것은?</p></div>
+</div>
+</section><section id="ch33">
+<div class="chapter" id="ch33">
+<div class="chhead"><span class="chnum">33</span><h2>입양 첫날과 첫 주 — 환경이 8할</h2>
+<p class="chlead">첫 주에 만든 규칙이 10년을 갑니다. 서두르지 마세요.</p></div>
+
+<p class="lead">입양 첫날 가장 많이 하는 실수는 <b>모든 것을 보여 주려는 것</b>입니다.
+집 전체를 돌아다니게 하고, 손님을 부르고, 산책을 나갑니다. 아이 입장에서는 낯선 냄새·소리·사람이
+한꺼번에 몰려오는 셈입니다. 첫 주의 목표는 <b>한 개의 방, 하나의 루틴, 충분한 수면</b>입니다.</p>
+
+<h3>첫날 체크리스트</h3>
+<div class="grid2">
+<div class="card"><h3>공간</h3><p>조용한 방 하나. 침구·물그릇·화장실(고양이)·크레이트.
+문을 닫아 작게 시작하고, 2–3일 뒤 방을 넓힙니다.</p></div>
+<div class="card"><h3>안전</h3><p>전선·약통·쓰레기통·화분·작은 물건을 치우고, 창문·베란다 안전 확인.
+고양이는 방충망 점검(추락 사고의 대부분이 방충망).</p></div>
+<div class="card"><h3>먹이</h3><p>전에 먹던 사료를 물어봐서 같은 것으로 시작합니다. 바꿀 때는 7일 전환(3장).</p></div>
+<div class="card"><h3>잠</h3><p>새끼는 하루 18–20시간 잡니다. 낮에 재우지 말고 그냥 두세요.</p></div>
+</div>
+
+<h3>첫 주 시간표</h3>
+<table class="t small">
+<thead><tr><th style="width:14%">시기</th><th style="width:36%">할 일</th><th>피할 것</th></tr></thead><tbody>
+<tr><td class="b">1일</td><td data-l="할 일">방 하나에서 조용히, 물·화장실 위치만 알려 주기</td><td data-l="피할 것">목욕, 손님, 산책, 과한 안아 올리기</td></tr>
+<tr><td class="b">2–3일</td><td data-l="할 일">이름 부르기, 손 냄새 맡게 하기, 짧은 터치</td><td data-l="피할 것">얼굴 가까이 들이대기, 잠 깨우기</td></tr>
+<tr><td class="b">4–5일</td><td data-l="할 일">집 안 구역 확장, 배변 자리 잡기</td><td data-l="피할 것">다른 동물과 즉시 대면</td></tr>
+<tr><td class="b">6–7일</td><td data-l="할 일">첫 산책(개, 백신 완료 후), 짧은 훈련 시작</td><td data-l="피할 것">한 시간 이상 외출, 놀이터</td></tr>
+</tbody></table>
+
+<h3>첫 주에 절대 하지 말 것</h3>
+<ul class="plain">
+<li><b>혼내기</b> — 첫 주에 혼나면 사람 손이 무서워집니다. 실수는 환경을 바꿔 예방합니다.</li>
+<li><b>목욕</b> — 스트레스·저체온. 부분 세정으로 충분합니다.</li>
+<li><b>과한 방문객</b> — 면역과 스트레스 모두에 좋지 않습니다.</li>
+<li><b>자유급여</b> — 첫 주부터 급여량과 시간을 정해야 배변 훈련이 됩니다.</li>
+</ul>
+
+<div class="tip"><b>구조대·성견 입양</b> — 성견은 첫 주에 <b>지난 습관</b>이 나옵니다. 짖음·배변 실수는
+훈련 부족이 아니라 환경 변화 스트레스일 수 있습니다. 최소 2주는 관찰하고, 3주째부터 훈련을 시작합니다.</div>
+</div>
+</section><section id="ch34">
+<div class="chapter" id="ch34">
+<div class="chhead"><span class="chnum">34</span><h2>배변 훈련 — 6단계와 실패의 원인</h2>
+<p class="chlead">배변은 '가르치는 것'이 아니라 '성공을 반복시키는 것'입니다.</p></div>
+
+<ol class="steps">
+<li><b>자리를 정한다</b>: 조용하고 출입이 적은 곳. 식사·침구와 떨어진 곳. 한 번 정하면 옮기지 않습니다.</li>
+<li><b>시간을 정한다</b>: 새끼는 <b>식후 15–30분</b>, 잠에서 깬 직후, 놀이 후, 2–3시간마다.</li>
+<li><b>데려간다</b>: 안아서 옮기지 말고 <b>같은 길로 걸어</b> 갑니다. 냄새를 맡게 합니다.</li>
+<li><b>기다린다</b>: 5분간 조용히. 성공하면 <b>그 자리에서</b> 즉시 칭찬+간식.</li>
+<li><b>실패는 조용히</b>: 목격 즉시 “안 돼” 한 번, 그리고 자리로 옮깁니다. 이미 지난 일은 혼내도 이해하지 못합니다.</li>
+<li><b>기록한다</b>: 시간·장소·성공 여부를 3일 적으면 패턴이 보입니다.</li>
+</ol>
+
+<h3>실패 원인 5가지</h3>
+<table class="t small">
+<thead><tr><th style="width:30%">원인</th><th>해결</th></tr></thead><tbody>
+<tr><td class="b">자리가 너무 넓거나 개방적</td><td data-l="해결">새끼는 작은 공간에서 배변 훈련이 빠릅니다. 울타리로 좁히기</td></tr>
+<tr><td class="b">패드 냄새가 남아 있음</td><td data-l="해결">세정제로 냄새 제거. 패드는 한 장만 남기기</td></tr>
+<tr><td class="b">식사·음수 시간이 불규칙</td><td data-l="해결">시간 고정. 배변 시간이 예측됩니다</td></tr>
+<tr><td class="b">산책이 너무 많음</td><td data-l="해결">밖에서만 배변하면 집에서는 실수합니다. 집 배변도 보상</td></tr>
+<tr><td class="b">혼낸 경험</td><td data-l="해결">숨고 배변합니다. 혼내기를 멈추고 성공 보상만</td></tr>
+</tbody></table>
+
+<h3>성견의 배변 실수</h3>
+<p>성견이 갑자기 실수하면 훈련 문제가 아닐 수 있습니다. <b>요로 감염·방광염·당뇨·신장·노령 인지 저하</b>
+등이 원인입니다. 특히 <b>소변을 자주 보고 양이 적거나, 혈뇨가 있으면</b> 즉시 병원입니다.
+스트레스(이사·새 가족·다른 동물)도 원인이므로 최근 변화를 기록합니다.</p>
+
+<div class="flag"><b>배변 훈련이 안 되는 게 아니라 시간이 필요한 경우</b> — 새끼는 방광 조절이
+생후 16주쯤 완성됩니다. 3개월 새끼가 밤에 실수하는 것은 정상입니다. 생후 개월 수 + 1시간이
+버틸 수 있는 대략의 시간입니다(3개월 = 4시간).</div>
+</div>
+</section><section id="ch35">
+<div class="chapter" id="ch35">
+<div class="chhead"><span class="chnum">35</span><h2>고양이 화장실 — 크기·모래·위치의 법칙</h2>
+<p class="chlead">화장실 실수의 90%는 '화장실이 마음에 안 들어서'입니다.</p></div>
+
+<h3>1+1 법칙</h3>
+<p>화장실은 <b>고양이 수 + 1</b>개를 둡니다. 두 마리면 3개입니다. 한 곳에 몰아 두지 말고
+<b>서로 다른 위치</b>에 분산합니다. 한 곳이 막히거나 무서운 일이 생겨도 대안이 있어야 합니다.</p>
+
+<h3>크기와 모래</h3>
+<table class="t small">
+<thead><tr><th style="width:24%">항목</th><th>기준</th></tr></thead><tbody>
+<tr><td class="b">크기</td><td data-l="기준">몸길이(코~꼬리 시작)의 <b>1.5배</b>. 대부분의 시판 화장실이 작습니다. 큰 상자 활용</td></tr>
+<tr><td class="b">모래 깊이</td><td data-l="기준">5cm 이상. 파고 싶어 하는 본능을 채워야 합니다</td></tr>
+<tr><td class="b">모래 종류</td><td data-l="기준">무향·미세 입자 선호. 향이 강한 제품은 기피하는 경우가 많습니다</td></tr>
+<tr><td class="b">뚜껑</td><td data-l="기준">덮개형은 냄새가 갇혀 기피 대상이 됩니다. 처음에는 열린형</td></tr>
+<tr><td class="b">청소</td><td data-l="기준">하루 1–2회 scoop, 모래 전체 교체 2–4주</td></tr>
+</tbody></table>
+
+<h3>위치</h3>
+<ul class="plain">
+<li>조용하고 <b>도망갈 곳이 있는</b> 곳. 세탁기·보일러 옆은 소음 때문에 기피합니다.</li>
+<li>밥그릇·물그릇과 <b>떨어뜨립니다</b>. 고양이는 먹는 곳과 배변하는 곳을 분리합니다.</li>
+<li>여러 층이면 <b>층마다</b> 하나씩.</li>
+<li>노령묘는 <b>낮은 입구</b>의 화장실. 높은 턱은 관절 통증 때문에 못 넘습니다.</li>
+</ul>
+
+<h3>화장실 실수의 원인</h3>
+<table class="t small">
+<thead><tr><th style="width:30%">원인</th><th>확인</th><th>해결</th></tr></thead><tbody>
+<tr><td class="b">화장실이 더러움</td><td data-l="확인">청소 주기</td><td data-l="해결">하루 2회 scoop</td></tr>
+<tr><td class="b">모래·화장실이 싫음</td><td data-l="확인">최근 교체 이력</td><td data-l="해결">무향·열린형·큰 크기로</td></tr>
+<tr><td class="b">위치 스트레스</td><td data-l="확인">소음·다른 고양이</td><td data-l="해결">조용한 곳으로, 개수 늘리기</td></tr>
+<tr><td class="b">질병</td><td data-l="확인">소변량·혈뇨·자주 감</td><td data-l="해결"><b>즉시</b> 병원(요로 폐색은 응급)</td></tr>
+<tr><td class="b">영역 스트레스</td><td data-l="확인">새 고양이·이사</td><td data-l="해결">합사 절차(41장), 페로몬</td></tr>
+</tbody></table>
+
+<div class="flag"><b>고양이가 화장실에서 소리를 내며 오래 앉아 있으면</b> — 요도 폐색일 수 있습니다.
+특히 수컷. 12시간 소변이 없으면 <b>즉시 응급</b>입니다. 이때는 화장실 문제가 아니라 생명 문제입니다.</div>
+</div>
+</section><section id="ch36">
+<div class="chapter" id="ch36">
+<div class="chhead"><span class="chnum">36</span><h2>크레이트·울타리 — 감옥이 아니라 방</h2>
+<p class="chlead">크레이트는 '가두는 곳'이 아니라 '쉬는 곳'이 되어야 합니다.</p></div>
+
+<p class="lead">크레이트 훈련의 목적은 이동·병원·재난 대비입니다. 아이가 크레이트에서 편안하면
+이동이 스트레스가 아니고, 응급 상황에서도 안전합니다. 실패하는 이유는 대부분 <b>처음부터 문을 닫는 것</b>입니다.</p>
+
+<h3>7일 크레이트 훈련</h3>
+<table class="t small">
+<thead><tr><th style="width:12%">일</th><th style="width:40%">할 일</th><th>시간</th></tr></thead><tbody>
+<tr><td class="b">1–2일</td><td data-l="할 일">문을 열어 두고 안에 간식·장난감. 먹고 나오면 보상</td><td data-l="시간">하루 여러 번, 1분</td></tr>
+<tr><td class="b">3–4일</td><td data-l="할 일">안에서 간식 먹기, 문을 3초 닫았다 열기</td><td data-l="시간">5회 반복</td></tr>
+<tr><td class="b">5일</td><td data-l="할 일">문 닫고 30초, 보호자는 시야에</td><td data-l="시간">5–10회</td></tr>
+<tr><td class="b">6일</td><td data-l="할 일">문 닫고 2분, 보호자 자리 이동</td><td data-l="시간">3–5회</td></tr>
+<tr><td class="b">7일</td><td data-l="할 일">5–10분, 외출 흉내(현관 나갔다 오기)</td><td data-l="시간">2–3회</td></tr>
+</tbody></table>
+
+<h3>크기 선택</h3>
+<p>서거나 돌아설 수 있고, <b>누웠을 때 머리를 들 수 있는</b> 크기. 너무 크면 한쪽에 배변을 하고,
+너무 작으면 누울 수 없습니다. 새끼는 성장에 맞춰 칸막이로 조절합니다.</p>
+
+<h3>울타리(펜) 활용</h3>
+<ul class="plain">
+<li>새끼의 <b>혼자 있는 시간</b>을 안전하게 만듭니다. 전선·가구를 물지 않게.</li>
+<li>배변 훈련 공간으로 쓸 때는 <b>침구·물·패드</b>를 분리 배치합니다.</li>
+<li>하루 4시간 이상 울타리에 두는 것은 훈련이 아니라 방치입니다. 산책·놀이 시간을 먼저 확보합니다.</li>
+</ul>
+
+<div class="flag"><b>크레이트를 벌로 쓰지 마세요</b> — 혼낼 때 크레이트에 넣으면 그곳은 '무서운 곳'이 됩니다.
+벌은 시간을 줄이는 것(놀이 중단)으로 충분합니다.</div>
+</div>
+</section><section id="ch37">
+<div class="chapter" id="ch37">
+<div class="chhead"><span class="chnum">37</span><h2>분리불안 — 6주 프로그램</h2>
+<p class="chlead">분리불안은 '애정'이 아니라 '연습 부족'입니다. 혼자 있는 법을 가르쳐야 합니다.</p></div>
+
+<h3>진단 — 이것이 있으면 분리불안</h3>
+<ul class="plain">
+<li>보호자가 <b>나가기 전</b>부터 불안(현관에서 떨어지지 않음, 짖음, 헐떡임)</li>
+<li>나간 <b>직후 30분 안에</b> 짖음·울음·문 긁기·파괴·배변 실수</li>
+<li>보호자가 <b>돌아오면</b> 과도한 반가움(10분 이상)</li>
+<li>혼자 있을 때만 나타남. 다른 사람이 있으면 괜찮음</li>
+</ul>
+<p>단순한 지루함·훈련 부족과 구분해야 합니다. <b>혼자 있을 때만</b> 나타나고, 나간 직후
+30분 안에 시작하며, 돌아오면 과하게 반가워하면 분리불안 가능성이 높습니다.
+심한 경우(자해·탈출 시도)는 수의사와 상담해 약물 치료를 병행합니다.</p>
+
+<h3>6주 프로그램</h3>
+<table class="t">
+<thead><tr><th style="width:10%">주</th><th style="width:36%">목표</th><th>구체적 행동</th></tr></thead><tbody>
+<tr><td class="b">1주</td><td data-l="목표">출입 신호 무력화</td><td data-l="구체적 행동">열쇠·가방·신발을 들고 다니되 나가지 않기. 하루 5–10회</td></tr>
+<tr><td class="b">2주</td><td data-l="목표">짧은 부재 5초–1분</td><td data-l="구체적 행동">문 닫고 5초 → 10초 → 30초 → 1분. 돌아와서 <b>차분하게</b> 인사</td></tr>
+<tr><td class="b">3주</td><td data-l="목표">5분 부재</td><td data-l="구체적 행동">하루 3–5회. 카메라로 확인. 울면 시간을 줄여 다시</td></tr>
+<tr><td class="b">4주</td><td data-l="목표">15분 부재</td><td data-l="구체적 행동">나가기 전 산책으로 에너지 소모, 나갈 때 간식 퍼즐</td></tr>
+<tr><td class="b">5주</td><td data-l="목표">30–45분</td><td data-l="구체적 행동">주 3회 반복. 실패하면 전 주 단계로</td></tr>
+<tr><td class="b">6주</td><td data-l="목표">1–2시간</td><td data-l="구체적 행동">점진적으로. 목표 시간은 아이에 따라 조정</td></tr>
+</tbody></table>
+
+<h3>핵심 규칙 5가지</h3>
+<ul class="plain">
+<li><b>인사는 짧고 차분하게.</b> 나갈 때·돌아올 때 과하게 애정 표현하면 그 순간이 '특별한 일'이 됩니다.</li>
+<li><b>울면 들어가지 않습니다.</b> 우는 것이 문을 여는 방법이 되면 강화됩니다(안전이 위협받는 경우는 예외).</li>
+<li><b>나가기 전 20분 산책</b>과 <b>퍼즐 간식</b>으로 에너지와 주의를 분산합니다.</li>
+<li><b>혼내지 않습니다.</b> 돌아와서 파괴된 것을 보고 혼내면 불안이 더 커집니다.</li>
+<li><b>카메라</b>로 실제 시간을 확인합니다. 보호자의 추측보다 정확합니다.</li>
+</ul>
+
+<div class="flag"><b>이런 경우는 전문가</b> — 발작적 울음, 문·창문 탈출 시도, 자해(발·꼬리 물기),
+8주 프로그램으로 호전 없음. 수의사·행동 전문가와 약물·행동 치료를 병행합니다.</div>
+</div>
+</section><section id="ch38">
+<div class="chapter" id="ch38">
+<div class="chhead"><span class="chnum">38</span><h2>짖음 — 5가지 원인과 각각의 대응</h2>
+<p class="chlead">짖음을 멈추게 하는 방법은 원인마다 다릅니다. 원인을 모르면 훈련은 실패합니다.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:14%">원인</th><th style="width:28%">특징</th><th>대응</th></tr></thead><tbody>
+<tr><td class="b">경계</td><td data-l="특징">초인종·발소리·지나가는 사람에 반응. 문 앞에서</td><td data-l="대응">창밖 시야 차단, 자리 훈련(매트), 초인종 연습</td></tr>
+<tr><td class="b">요구</td><td data-l="특징">밥·산책·관심을 얻기 위해. 보호자를 보고 짖음</td><td data-l="대응"><b>무시</b>가 원칙. 짖는 동안 절대 반응하지 않고, 조용할 때 보상</td></tr>
+<tr><td class="b">분리</td><td data-l="특징">혼자 있을 때만. 37장</td><td data-l="대응">6주 프로그램</td></tr>
+<tr><td class="b">놀이·흥분</td><td data-l="특징">산책·놀이 중 높은 소리</td><td data-l="대응">놀이를 멈추고(등 돌리기) 조용해지면 재개</td></tr>
+<tr><td class="b">공포</td><td data-l="특징">웅크림, 꼬리 내림, 하품·침 흘림</td><td data-l="대응">자극에서 멀어지게, 안전한 공간. <b>혼내면 악화</b></td></tr>
+</tbody></table>
+
+<h3>요구 짖음 — 가장 흔하고 가장 고치기 쉬운 것</h3>
+<p>밥 달라고 짖으면 밥을 주는 순간, 그 짖음은 '효과 있는 방법'이 됩니다. 하루면 학습됩니다.
+해결은 단순하지만 힘듭니다. <b>짖는 동안 100% 무시하고, 조용해진 2초 뒤에 반응</b>합니다.
+가족 모두가 같은 규칙을 지켜야 합니다. 한 명이라도 굴복하면 처음부터 다시입니다.</p>
+
+<h3>경계 짖음 — 시야를 줄이는 것이 먼저</h3>
+<ul class="plain">
+<li>창밖을 볼 수 없게 <b>블라인드·필름</b>을 붙입니다. 보이는 자극을 줄이면 짖을 일도 줄어듭니다.</li>
+<li>초인종은 <b>연습 도구</b>로 바꿉니다. 초인종 → 간식 → 자리. 반복하면 초인종이 '간식 신호'가 됩니다.</li>
+<li>'조용히'를 가르칠 때는 <b>조용한 순간</b>에 보상합니다. 짖는 중에 “조용히!”라고 하면 소리를 함께 내는 셈입니다.</li>
+</ul>
+
+<div class="flag"><b>징벌 도구(전기 목걸이·소리 목걸이)</b> — 공포·공격성을 키우고 문제를 다른 형태로 바꿉니다.
+이 책은 권하지 않습니다. 짖음은 원인을 없애야 줄어듭니다.</div>
+</div>
+</section><section id="ch39">
+<div class="chapter" id="ch39">
+<div class="chhead"><span class="chnum">39</span><h2>고양이 야간 울음과 놀이 — 밤을 바꾸는 2주</h2>
+<p class="chlead">고양이는 야행성이 아니라 '새벽형'입니다. 밤 울음은 대부분 에너지와 루틴의 문제입니다.</p></div>
+
+<h3>원인 감별</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">원인</th><th style="width:34%">특징</th><th>대응</th></tr></thead><tbody>
+<tr><td class="b">에너지 과잉</td><td data-l="특징">젊은 고양이, 밤에 뛰어다님</td><td data-l="대응">취침 전 15분 사냥 놀이(39장 하단)</td></tr>
+<tr><td class="b">배고픔</td><td data-l="특징">새벽 4–5시 울음</td><td data-l="대응">취침 전 급여, 자동급여기</td></tr>
+<tr><td class="b">관심 요구</td><td data-l="특징">문 앞에서 울고, 열어 주면 들어옴</td><td data-l="대응">무시 + 낮 시간 놀이. 문을 열지 않기</td></tr>
+<tr><td class="b">영역·스트레스</td><td data-l="특징">새 고양이·이사 후</td><td data-l="대응">합사 절차, 페로몬</td></tr>
+<tr><td class="b">질병</td><td data-l="특징">갑상선 항진, 통증, 인지 저하</td><td data-l="대응">10세 이상이면 <b>검사</b>. 갑자기 시작한 울음은 병원</td></tr>
+</tbody></table>
+
+<h3>사냥·식사·수면 루틴</h3>
+<p>고양이의 자연스러운 하루는 <b>사냥 → 먹기 → 그루밍 → 잠</b>입니다. 이 순서를 저녁에 만들어 주면
+밤에 깨어 있을 이유가 줄어듭니다.</p>
+<ol class="steps">
+<li><b>사냥(15분)</b>: 낚싯대 장난감으로 벽·가구를 이용해 뛰게. 마지막에 잡게 해 줍니다.</li>
+<li><b>식사</b>: 놀이 직후 급여. 사냥 후 먹는 흐름.</li>
+<li><b>그루밍·수면</b>: 조명을 낮추고 조용하게. 밤에는 놀이·반응 금지.</li>
+</ol>
+
+<div class="tip"><b>2주 규칙</b> — 밤에 울어도 반응하지 않으면 처음 2–3일은 더 심해집니다(소거 폭발).
+이 시기를 넘기면 줄어듭니다. 중간에 한 번이라도 문을 열면 처음부터 다시 시작입니다.
+귀마개를 준비하세요.</div>
+
+<div class="flag"><b>갑자기 시작한 야간 울음</b> — 특히 10세 이상 고양이. 갑상선 항진·고혈압·통증·
+인지기능장애가 원인일 수 있습니다. 훈련으로 해결하려 하지 말고 혈액검사부터.</div>
+</div>
+</section><section id="ch40">
+<div class="chapter" id="ch40">
+<div class="chhead"><span class="chnum">40</span><h2>스크래칭 — 가구가 아니라 장소를 바꿔 주기</h2>
+<p class="chlead">긁는 것은 본능입니다. 막을 수 없고, 방향을 바꿀 수만 있습니다.</p></div>
+
+<p class="lead">고양이가 긁는 이유는 발톱 관리, 영역 표시(발바닥 냄새), 스트레칭입니다.
+그래서 '긁지 마'는 훈련이 되지 않습니다. 대신 <b>긁어도 되는 곳</b>을 충분히, 매력적으로 제공합니다.</p>
+
+<h3>스크래처 선택 기준</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">항목</th><th>기준</th></tr></thead><tbody>
+<tr><td class="b">높이</td><td data-l="기준">고양이가 <b>완전히 서서</b> 긁을 수 있는 높이(몸길이 1배 이상, 60–90cm)</td></tr>
+<tr><td class="b">소재</td><td data-l="기준">사이잘줄·골판지·카펫. 대부분 사이잘줄을 선호</td></tr>
+<tr><td class="b">안정성</td><td data-l="기준">흔들리지 않아야 합니다. 작고 가벼운 것은 밀려서 기피</td></tr>
+<tr><td class="b">개수</td><td data-l="기준">고양이 수 + 1, 집 안 여러 곳(특히 자는 곳·출입구 근처)</td></tr>
+<tr><td class="b">방향</td><td data-l="기준">수직형 + 수평형(바닥) 둘 다. 어떤 고양이는 누워서 긁습니다</td></tr>
+</tbody></table>
+
+<h3>가구를 지키는 방법</h3>
+<ul class="plain">
+<li><b>긁는 곳 옆에</b> 스크래처를 둡니다. 이미 긁는 자리가 최적의 위치입니다.</li>
+<li><b>가구에는 보호 커버</b>(투명 테이프·천)를 임시로. 냄새·질감을 바꾸면 흥미가 줄어듭니다.</li>
+<li><b>캣닙·간식</b>으로 스크래처에 긍정 경험을 붙입니다.</li>
+<li><b>발톱 관리</b>(24장)를 하면 피해가 줄어듭니다. 발톱 캡은 임시 방편이고 정기 교체가 필요합니다.</li>
+<li><b>제발톱(declawing)은 하지 않습니다.</b> 발가락 뼈를 절단하는 수술로, 통증·행동 문제·배변 실수를
+일으킬 수 있고, 많은 나라에서 금지되어 있습니다.</li>
+</ul>
+
+<div class="tip"><b>긁는 자리가 바뀌었을 때</b> — 갑자기 소파만 긁으면 스트레스 신호일 수 있습니다.
+새 가구·새 사람·다른 고양이 등 최근 변화를 확인하세요. 스크래처를 늘리는 것과 함께 원인을 줄입니다.</div>
+</div>
+</section><section id="ch41">
+<div class="chapter" id="ch41">
+<div class="chhead"><span class="chnum">41</span><h2>합사 — 묘-묘 4단계, 견-묘 3단계</h2>
+<p class="chlead">합사의 핵심은 '만나게 하는 것'이 아니라 '냄새를 먼저 아는 것'입니다.</p></div>
+
+<p class="lead">합사는 보통 <b>2–4주</b>가 걸립니다. 서두르면 첫인상이 나빠지고, 그 기억은 오래갑니다.
+특히 고양이는 영역 동물이라 냄새로 먼저 '존재'를 받아들이는 시간이 필요합니다.</p>
+
+<h3>묘-묘 합사 4단계</h3>
+<table class="t">
+<thead><tr><th style="width:12%">단계</th><th style="width:24%">기간</th><th>방법</th></tr></thead><tbody>
+<tr><td class="b">1 냄새</td><td data-l="기간">3–7일</td><td data-l="방법">새 고양이는 방 하나에. 서로의 담요를 바꿔 넣기. 문 아래로 냄새</td></tr>
+<tr><td class="b">2 소리·시야</td><td data-l="기간">3–7일</td><td data-l="방법">문 사이를 조금 열어(또는 망문) 보게 하기. 식사는 문 양쪽에서</td></tr>
+<tr><td class="b">3 대면</td><td data-l="기간">1–2주</td><td data-l="방법">짧게 5–10분, 간식·놀이로 주의 분산. 하악질·숨소리 있으면 2단계로</td></tr>
+<tr><td class="b">4 공존</td><td data-l="기간">2주+</td><td data-l="방법">집 전체 개방. 화장실·밥그릇은 분리 유지. 숨을 곳 2개 이상</td></tr>
+</tbody></table>
+
+<h3>견-묘 합사 3단계</h3>
+<table class="t">
+<thead><tr><th style="width:12%">단계</th><th style="width:24%">기간</th><th>방법</th></tr></thead><tbody>
+<tr><td class="b">1 통제된 대면</td><td data-l="기간">1주</td><td data-l="방법">개는 목줄, 고양이는 도망갈 곳(높은 곳·상자) 확보. 짧게 2–3분</td></tr>
+<tr><td class="b">2 거리 유지</td><td data-l="기간">1–2주</td><td data-l="방법">개가 고양이를 쳐다보면 보상(눈을 돌리게 훈련). 고양이가 먼저 다가오게</td></tr>
+<tr><td class="b">3 자유</td><td data-l="기간">2주+</td><td data-l="방법">개가 흥분하지 않으면 목줄 해제. 고양이 전용 공간(높은 곳·게이트) 유지</td></tr>
+</tbody></table>
+
+<h3>신호 읽기</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">괜찮은 신호</th><th>위험 신호</th></tr></thead><tbody>
+<tr><td>서로 냄새 맡기, 같은 방에서 자리 잡고 눕기, 천천히 눈 깜빡임</td>
+<td data-l="위험 신호">꼬리 부풀림, 하악질, 귀 납작, 몸을 낮추고 응시, 숨는 것이 지속(48시간 이상)</td></tr>
+</tbody></table>
+
+<div class="flag"><b>절대 하지 말 것</b> — 같은 방에 던져 넣고 '알아서 하겠지' 하기, 싸움을 손으로 말리기(다칠 수 있음),
+한 아이만 벌하기. 싸움이 심하면 수건·쿠션으로 사이를 막고 소리로 분리합니다.</div>
+</div>
+</section><section id="ch42">
+<div class="chapter" id="ch42">
+<div class="chhead"><span class="chnum">42</span><h2>산책·리드줄·사회화 — 3개월의 기회</h2>
+<p class="chlead">사회화 시기는 3–16주입니다. 이 창은 한 번만 열립니다.</p></div>
+
+<h3>사회화 — 무엇을, 어떻게</h3>
+<p>사회화는 '사람·동물·소리·환경에 무서워하지 않는 것'입니다. 백신이 끝나기 전에도 <b>안전한 방식</b>으로
+할 수 있습니다. 사람 품에 안고 조용한 곳에서 소리·풍경을 보여 주는 것, 집에서 다양한 표면(타일·잔디·철망)을
+걷게 하는 것, 초인종·청소기 소리를 작게 틀어 주는 것. 핵심은 <b>무섭지 않은 강도로, 좋은 것과 함께</b>입니다.</p>
+
+<table class="t small">
+<thead><tr><th style="width:22%">시기</th><th>할 일</th></tr></thead><tbody>
+<tr><td class="b">3–8주</td><td data-l="할 일">어미·형제와의 놀이(물어보기 조절 학습). 가능하면 이 시기를 함께</td></tr>
+<tr><td class="b">8–12주</td><td data-l="할 일">다양한 사람(모자·수염·아이·유니폼), 소리, 표면. 5분씩 자주</td></tr>
+<tr><td class="b">12–16주</td><td data-l="할 일">백신 완료 후 첫 산책. 짧게, 조용한 시간에. 다른 개는 거리 두고</td></tr>
+<tr><td class="b">16주 이후</td><td data-l="할 일">부족한 경험을 천천히 보충. 공포는 시간이 걸려도 줄일 수 있습니다</td></tr>
+</tbody></table>
+
+<h3>리드줄 — 당기지 않는 산책</h3>
+<ol class="steps">
+<li><b>하네스 착용</b>부터: 입에 넣고 간식 → 목에 걸고 간식 → 집 안에서 5분 착용.</li>
+<li><b>집 안에서 리드줄</b>: 따라오면 보상. 줄이 팽팽해지면 <b>멈춥니다</b>.</li>
+<li><b>방향 전환</b>: 당기면 서거나 반대로 3보. 줄이 느슨해지면 다시 앞으로.</li>
+<li><b>보상 위치</b>: 보호자의 <b>왼쪽 다리 옆</b>에 서면 간식. 일관된 위치가 기준이 됩니다.</li>
+<li><b>냄새 맡기 허용</b>: 산책은 훈련이 아닙니다. 10분 중 5분은 자유롭게 냄새 맡게.</li>
+</ol>
+
+<h3>산책 예절과 안전</h3>
+<ul class="plain">
+<li>목줄·가슴줄은 <b>2m 이내</b>(동물보호법). 공용공간에서는 짧게 잡습니다.</li>
+<li>배설물은 즉시 수거. 물·봉투를 항상 휴대합니다.</li>
+<li>다른 개와 인사는 <b>양쪽 보호자 동의</b>가 있을 때만. 목줄이 팽팽한 상태의 인사는 싸움의 시작입니다.</li>
+<li>여름 아스팔트, 겨울 제설제(발바닥 자극)를 확인합니다.</li>
+</ul>
+
+<div class="tip"><b>산책이 두려운 아이</b> — 억지로 끌지 않습니다. 현관 앞에 5분 앉아 있는 것부터.
+3일마다 10m씩 늘립니다. 두려움은 '노출'이 아니라 '성공 경험'으로 줄어듭니다.</div>
+</div>
+</section><section id="ch43">
+<div class="chapter" id="ch43">
+<div class="chhead"><span class="chnum">43</span><h2>훈련의 기초 — 마커와 ABC 기록</h2>
+<p class="chlead">훈련은 명령이 아니라 타이밍입니다. 0.5초가 전부입니다.</p></div>
+
+<h3>마커 훈련</h3>
+<p>'잘했어' 대신 <b>클리커 소리</b>나 짧은 단어(“딸깍”)를 쓰면, 정확한 순간을 표시할 수 있습니다.
+보상은 그 뒤에 옵니다. 순서는 <b>행동 → 마커 → 간식</b>입니다. 마커는 항상 같은 소리, 항상 간식이
+따라와야 합니다.</p>
+
+<h3>세션 규칙</h3>
+<ul class="plain">
+<li><b>5분 × 3회</b>가 15분 1회보다 효과적입니다. 집중력이 짧습니다.</li>
+<li>한 세션에 <b>한 가지</b>만. 성공률 80%면 난이도를 올립니다.</li>
+<li>항상 <b>성공으로 끝냅니다</b>. 마지막 3번은 쉬운 것으로.</li>
+<li>간식은 <b>작게(5mm)</b>, 하루 사료의 20%를 떼어 쓰면 칼로리 관리와 훈련을 동시에.</li>
+<li>이름을 부르는 것은 명령이 아닙니다. 이름 = '나를 봐' + 보상.</li>
+</ul>
+
+<h3>기본 5가지</h3>
+<table class="t small">
+<thead><tr><th style="width:16%">행동</th><th style="width:36%">가르치는 법</th><th>주의</th></tr></thead><tbody>
+<tr><td class="b">앉아</td><td data-l="가르치는 법">간식을 코 위에서 뒤로 → 엉덩이가 닿는 순간 마커</td><td data-l="주의">손으로 엉덩이 누르지 않기</td></tr>
+<tr><td class="b">기다려</td><td data-l="가르치는 법">앉아 → 1초 → 보상. 3초 → 5초로</td><td data-l="주의">실패하면 시간을 줄이기</td></tr>
+<tr><td class="b">이리 와</td><td data-l="가르치는 법">3m 거리에서 이름+이리 와 → 오면 잭팟(간식 여러 개)</td><td data-l="주의">절대 혼낼 때 부르지 않기</td></tr>
+<tr><td class="b">자리(매트)</td><td data-l="가르치는 법">매트에 간식 → 눕기 → 머무르기</td><td data-l="주의">손님·분리불안에 유용</td></tr>
+<tr><td class="b">안 돼/놔</td><td data-l="가르치는 법">장난감 교환(놔 → 다른 것 → 보상)</td><td data-l="주의">억지로 빼앗지 않기</td></tr>
+</tbody></table>
+
+<h3>ABC 기록 — 문제 행동을 데이터로</h3>
+<div class="calcbox">
+<div class="calcrow"><b>A (Antecedent) 전제</b> — 그 직전에 무슨 일이 있었나(손님, 산책, 밥, 혼자)</div>
+<div class="calcrow"><b>B (Behavior) 행동</b> — 정확히 무엇을 했나(3초 이상 짖음, 소파 긁기)</div>
+<div class="calcrow"><b>C (Consequence) 결과</b> — 그 뒤에 무슨 일이 있었나(안아 올림, 문 열어 줌, 무시)</div>
+</div>
+<p>3일만 기록하면 패턴이 보입니다. 대부분의 문제 행동은 <b>C(결과)</b>가 강화하고 있습니다.
+결과를 바꾸는 것이 행동을 바꾸는 가장 빠른 길입니다.</p>
+
+<div class="tip"><b>훈련은 놀이</b> — 하품·핥기·등 돌리기는 '그만하자' 신호입니다. 그 신호가 나오면
+세션을 끝내고 놀이로 전환하세요. 훈련이 싫어지면 모든 것이 느려집니다.</div>
+</div>
+</section><section id="ch44">
+<div class="chapter" id="ch44">
+<div class="chhead"><span class="chnum">44</span><h2>법규와 펫티켓 — 한국에서 반드시 알아야 할 것</h2>
+<p class="chlead">모르면 과태료, 알면 습관입니다.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:22%">항목</th><th style="width:40%">내용</th><th>위반 시</th></tr></thead><tbody>
+<tr><td class="b">동물등록</td><td data-l="내용">2개월령 이상 반려견은 소유한 날(또는 등록대상이 된 날)부터 <b>30일 이내</b> 등록.
+내장형·외장형·인식표 중 선택. 고양이는 지자체에 따라 등록 가능</td><td data-l="위반 시">과태료 20/40/60만 원(1/2/3차)</td></tr>
+<tr><td class="b">변경 신고</td><td data-l="내용">소유자·주소·전화 변경, 잃어버림(10일), 다시 찾음</td><td data-l="위반 시">과태료 10/20/40만 원</td></tr>
+<tr><td class="b">목줄·가슴줄</td><td data-l="내용">외출 시 <b>2m 이내</b> 목줄·가슴줄 또는 이동장치. 건물 공용공간에서는 안거나 짧게</td><td data-l="위반 시">과태료 20/30/50만 원</td></tr>
+<tr><td class="b">인식표</td><td data-l="내용">기르는 곳을 벗어날 때 이름·연락처·등록번호 표시</td><td data-l="위반 시">과태료 5/10/20만 원</td></tr>
+<tr><td class="b">배설물</td><td data-l="내용">즉시 수거. 건물 공용공간 소변도 즉시 닦기</td><td data-l="위반 시">과태료 5/7/10만 원</td></tr>
+<tr><td class="b">맹견</td><td data-l="내용">도사견, 아메리칸 핏불테리어, 아메리칸 스태퍼드셔테리어, 스태퍼드셔 불테리어, 로트와일러와 잡종.
+3개월령 이상 외출 시 <b>목줄+입마개</b>(가슴줄 불가). 책임보험 의무, 매년 3시간 교육</td><td data-l="위반 시">과태료 100/200/300만 원</td></tr>
+<tr><td class="b">맹견 사육허가</td><td data-l="내용">2024년 4월 27일부터 등록·책임보험·중성화 후 허가 신청, 기질평가</td><td data-l="위반 시">1년 이하 징역 또는 1천만 원 이하 벌금</td></tr>
+</tbody></table>
+
+<h3>알아 두면 좋은 것</h3>
+<ul class="plain">
+<li><b>동물등록 변경</b>은 정부24 또는 국가동물보호정보시스템(animal.go.kr)에서 온라인으로 가능합니다.</li>
+<li>맹견이 아닌 개도 <b>기질평가 결과</b>에 따라 맹견으로 지정될 수 있습니다.</li>
+<li>맹견은 어린이집·유치원·초등학교·노인복지시설·어린이공원 등 출입이 금지됩니다.</li>
+<li>목줄을 하지 않아 사람을 다치게 하면 <b>2년 이하 징역 또는 2천만 원 이하 벌금</b>, 사망 시 3년 이하 징역.</li>
+<li>유기·학대는 처벌 대상입니다. 반려동물을 키울 수 없게 되면 지자체에 인계 상담을 합니다.</li>
+</ul>
+
+<h3>이웃과의 펫티켓</h3>
+<ul class="plain">
+<li>엘리베이터에서는 <b>안거나 구석에서 짧게</b>. 다른 사람이 타면 양해를 구합니다.</li>
+<li>밤 9시 이후 짖음은 이웃 갈등의 1순위. 38장의 요구·경계 짖음 대응을 참고합니다.</li>
+<li>산책 시 다른 아이에게 <b>허락 없이 손대지 않기</b>. 이건 반려인끼리의 기본입니다.</li>
+<li>공동주택은 관리 규약에 동물 관련 조항이 있을 수 있습니다. 입주 전 확인.</li>
+</ul>
+
+<div class="tip"><b>과태료보다 중요한 것</b> — 등록·목줄·배설물 수거는 '단속'이 아니라 사고를 줄이는 장치입니다.
+특히 등록은 잃어버렸을 때 돌아올 확률을 크게 높입니다.</div>
+</div>
+</section><section id="appA">
+<div class="chapter" id="appA">
+<div class="chhead"><span class="chnum">부록 A</span><h2>냉장고 부착용 — 금기 음식 한 장 요약</h2>
+<p class="chlead">이 한 장만 인쇄해 냉장고에 붙여 두세요.</p></div>
+
+<table class="t small">
+<thead><tr><th style="width:26%">절대 금지 (개)</th><th style="width:24%">절대 금지 (고양이)</th><th>공통 위험</th></tr></thead><tbody>
+<tr><td>포도·건포도</td><td data-l="절대 금지 (고양이)">백합·원추리(잎·꽃가루·꽃병 물)</td><td data-l="공통 위험">양파·마늘·파·부추</td></tr>
+<tr><td>자일리톨(껌·무설탕·구강청결제)</td><td data-l="절대 금지 (고양이)">개용 벼룩약(퍼메트린)</td><td data-l="공통 위험">초콜릿·코코아</td></tr>
+<tr><td>초콜릿(다크·제과용 특히)</td><td data-l="절대 금지 (고양이)">아세트아미노펜(타이레놀)</td><td data-l="공통 위험">알코올·카페인</td></tr>
+<tr><td>마카다미아</td><td data-l="절대 금지 (고양이)">이부프로펜·나프록센</td><td data-l="공통 위험">생효모 반죽</td></tr>
+<tr><td>양파·마늘·파</td><td data-l="절대 금지 (고양이)">에센셜 오일·디퓨저</td><td data-l="공통 위험">곰팡이 핀 음식</td></tr>
+<tr><td>생효모 반죽</td><td data-l="절대 금지 (고양이)">개 사료(타우린 부족)</td><td data-l="공통 위험">닭뼈·생선뼈</td></tr>
+<tr><td>아보카도(씨·껍질)</td><td data-l="절대 금지 (고양이)">마른 오징어·쥐포</td><td data-l="공통 위험">육두구</td></tr>
+<tr><td>육두구</td><td data-l="절대 금지 (고양이)">—</td><td data-l="공통 위험">소금·짠 음식</td></tr>
+</tbody></table>
+
+<h3>먹었을 때 3단계</h3>
+<div class="calcbox">
+<div class="calcrow"><b>1</b> 무엇을·얼마나·언제 먹었는지 확인 (포장지·그램)</div>
+<div class="calcrow"><b>2</b> 체중으로 mg/kg 계산 (초콜릿: 무게×함량÷체중)</div>
+<div class="calcrow"><b>3</b> 병원에 전화 — 포장지와 사진을 가지고 이동</div>
+</div>
+
+<h3>숫자로 외우는 기준</h3>
+<table class="t small">
+<thead><tr><th style="width:30%">항목</th><th>기준</th></tr></thead><tbody>
+<tr><td class="b">초콜릿</td><td data-l="기준">20 mg/kg 구토 · 40–50 mg/kg 심장 · 60 mg/kg 발작</td></tr>
+<tr><td class="b">자일리톨</td><td data-l="기준">0.1 g/kg 저혈당 · 0.5 g/kg 간손상</td></tr>
+<tr><td class="b">포도</td><td data-l="기준">4.5kg당 1알 이상 위험 · 안전 용량 없음</td></tr>
+<tr><td class="b">양파</td><td data-l="기준">개 15–30 g/kg · 고양이 5 g/kg</td></tr>
+<tr><td class="b">아세트아미노펜</td><td data-l="기준">고양이 10 mg/kg</td></tr>
+<tr><td class="b">이부프로펜</td><td data-l="기준">고양이 5 mg/kg 위궤양 · 20 mg/kg 신장</td></tr>
+<tr><td class="b">백합</td><td data-l="기준">잎 1–2장 또는 꽃가루로도 · 18시간이 골든타임</td></tr>
+</tbody></table>
+<p class="note">이 표는 요약입니다. 자세한 원인·증상은 6–9장을 보세요.</p>
+</div>
+</section><section id="appB">
+<div class="chapter" id="appB">
+<div class="chhead"><span class="chnum">부록 B</span><h2>응급 판단 요약 — 즉시 / 당일 / 관찰</h2></div>
+
+<table class="t">
+<thead><tr><th style="width:33%">즉시 (분 단위)</th><th style="width:33%">당일 (몇 시간)</th><th>관찰 (24시간)</th></tr></thead><tbody>
+<tr><td>입 벌리고 숨쉬기·잇몸 청색</td><td data-l="당일 (몇 시간)">구토 3회 이상/하루</td><td data-l="관찰 (24시간)">한두 번 묽은 변, 식욕 정상</td></tr>
+<tr><td>발작 2분 이상 또는 반복</td><td data-l="당일 (몇 시간)">설사 2일 이상</td><td data-l="관찰 (24시간)">한 번 구토 후 멀쩡</td></tr>
+<tr><td>12시간 이상 소변 없음(고양이)</td><td data-l="당일 (몇 시간)">구토+설사 동시</td><td data-l="관찰 (24시간)">가벼운 긁음, 발진 없음</td></tr>
+<tr><td>배 부풀고 헛구역질</td><td data-l="당일 (몇 시간)">한쪽 귀 긁기·머리 기울임</td><td data-l="관찰 (24시간)">식욕 약간 감소(12시간 이내 회복)</td></tr>
+<tr><td>커피색·검은 구토, 혈변</td><td data-l="당일 (몇 시간)">눈곱 증가·결막 충혈</td><td data-l="관찰 (24시간)">활동량 약간 감소</td></tr>
+<tr><td>의식 없음·축 처짐</td><td data-l="당일 (몇 시간)">3일 이상 절뚝임</td><td data-l="관찰 (24시간)">—</td></tr>
+<tr><td>체온 40.5℃ 이상 또는 37℃ 이하</td><td data-l="당일 (몇 시간)">체중 4주 5% 감소</td><td data-l="관찰 (24시간)">—</td></tr>
+<tr><td>교통사고·추락</td><td data-l="당일 (몇 시간)">물 섭취 급증(2주)</td><td data-l="관찰 (24시간)">—</td></tr>
+<tr><td>중독 의심(증상 없어도)</td><td data-l="당일 (몇 시간)">노령견 밤 기침</td><td data-l="관찰 (24시간)">—</td></tr>
+<tr><td>뒷다리 갑자기 마비</td><td data-l="당일 (몇 시간)">자궁 분비물(미중성 암컷)</td><td data-l="관찰 (24시간)">—</td></tr>
+</tbody></table>
+
+<h3>전화할 때 말할 6가지</h3>
+<p class="lead">종·나이·체중 / 지금 증상 / 시작 시각 / 의심 섭취물과 양 / 기저질환·복용 약 / 도착 예상 시간</p>
+
+<div class="flag"><b>구토 유도 금지</b> — 세제·부식성 물질, 날카로운 물체, 의식 저하, 발작, 호흡 곤란.
+과산화수소는 수의사 지시 없이 쓰지 않습니다.</div>
+</div>
+</section><section id="appC">
+<div class="chapter" id="appC">
+<div class="chhead"><span class="chnum">부록 C</span><h2>하루 칼로리 계산 워크시트</h2>
+<p class="chlead">복사해서 냉장고에 붙이고, 4주마다 다시 계산하세요.</p></div>
+
+<table class="t">
+<thead><tr><th style="width:34%">항목</th><th style="width:30%">우리 아이</th><th>메모</th></tr></thead><tbody>
+<tr><td class="b">종 / 나이 / 중성화</td><td style="height:9mm" data-l="우리 아이"></td><td data-l="메모"></td></tr>
+<tr><td class="b">현재 체중 (kg)</td><td data-l="우리 아이"></td><td data-l="메모"></td></tr>
+<tr><td class="b">BCS (1–9)</td><td data-l="우리 아이"></td><td data-l="메모">이상 체중 = 현재 ÷ (1+초과율)</td></tr>
+<tr><td class="b">이상 체중 (kg)</td><td data-l="우리 아이"></td><td data-l="메모"></td></tr>
+<tr><td class="b">계산에 쓸 체중</td><td data-l="우리 아이"></td><td data-l="메모">감량이면 이상 체중</td></tr>
+<tr><td class="b">RER = 70 × 체중^0.75</td><td data-l="우리 아이"></td><td data-l="메모">툴 계산기 사용 가능</td></tr>
+<tr><td class="b">MER 계수</td><td data-l="우리 아이"></td><td data-l="메모">2장 표</td></tr>
+<tr><td class="b">MER (kcal/일)</td><td data-l="우리 아이"></td><td data-l="메모">RER × 계수</td></tr>
+<tr><td class="b">간식 상한 (10%)</td><td data-l="우리 아이"></td><td data-l="메모">MER × 0.1</td></tr>
+<tr><td class="b">사료 열량 (kcal/100g)</td><td data-l="우리 아이"></td><td data-l="메모">봉투 뒷면</td></tr>
+<tr><td class="b">하루 사료량 (g)</td><td data-l="우리 아이"></td><td data-l="메모">(MER − 간식) ÷ 사료열량 × 100</td></tr>
+<tr><td class="b">1회 급여량 (g)</td><td data-l="우리 아이"></td><td data-l="메모">하루량 ÷ 횟수</td></tr>
+</tbody></table>
+
+<h3>4주 기록</h3>
+<table class="t small">
+<thead><tr><th style="width:12%">주</th><th>체중</th><th>BCS</th><th>변 상태</th><th>급여량 조정</th></tr></thead><tbody>
+<tr><td class="b">1</td><td style="height:8mm" data-l="체중"></td><td data-l="BCS"></td><td data-l="변 상태"></td><td data-l="급여량 조정"></td></tr>
+<tr><td class="b">2</td><td data-l="체중"></td><td data-l="BCS"></td><td data-l="변 상태"></td><td data-l="급여량 조정"></td></tr>
+<tr><td class="b">3</td><td data-l="체중"></td><td data-l="BCS"></td><td data-l="변 상태"></td><td data-l="급여량 조정"></td></tr>
+<tr><td class="b">4</td><td data-l="체중"></td><td data-l="BCS"></td><td data-l="변 상태"></td><td data-l="급여량 조정"></td></tr>
+</tbody></table>
+
+<div class="tip"><b>계산 결과가 이상할 때</b> — 4주 뒤 체중이 그대로면 10% 줄이고, 줄었으면 5% 늘립니다.
+두 번 조정해도 변화가 없으면 활동량·간식·급여 오차를 다시 확인합니다.</div>
+</div>
+</section><section id="appD">
+<div class="chapter" id="appD">
+<div class="chhead"><span class="chnum">부록 D</span><h2>4주 미용·양치 트래커</h2>
+<p class="chlead">체크만 해도 절반은 지킵니다. 툴의 체크리스트와 같은 항목입니다.</p></div>
+
+<table class="t small">
+<thead><tr><th style="width:24%">항목</th><th>1주</th><th>2주</th><th>3주</th><th>4주</th><th>비고</th></tr></thead><tbody>
+<tr><td class="b">양치 (주 3회)</td><td data-l="1주">□ □ □</td><td data-l="2주">□ □ □</td><td data-l="3주">□ □ □</td><td data-l="4주">□ □ □</td><td data-l="비고"></td></tr>
+<tr><td class="b">빗질</td><td data-l="1주">□ □ □</td><td data-l="2주">□ □ □</td><td data-l="3주">□ □ □</td><td data-l="4주">□ □ □</td><td data-l="비고"></td></tr>
+<tr><td class="b">발톱</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">한 발씩 나눠도 OK</td></tr>
+<tr><td class="b">귀 청소/확인</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">정상이면 월 1회</td></tr>
+<tr><td class="b">눈 주변 닦기</td><td data-l="1주">□ □ □</td><td data-l="2주">□ □ □</td><td data-l="3주">□ □ □</td><td data-l="4주">□ □ □</td><td data-l="비고"></td></tr>
+<tr><td class="b">목욕</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">4–6주 주기</td></tr>
+<tr><td class="b">항문 확인</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">스쿠팅 시</td></tr>
+<tr><td class="b">체중</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">같은 시간</td></tr>
+<tr><td class="b">심장사상충 약</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">매월 같은 날</td></tr>
+<tr><td class="b">벼룩·진드기 약</td><td data-l="1주">□</td><td data-l="2주">□</td><td data-l="3주">□</td><td data-l="4주">□</td><td data-l="비고">체중 확인</td></tr>
+</tbody></table>
+
+<h3>이상 기록</h3>
+<table class="t small">
+<thead><tr><th style="width:14%">날짜</th><th style="width:28%">관찰</th><th>조치</th></tr></thead><tbody>
+<tr><td style="height:9mm"></td><td data-l="관찰"></td><td data-l="조치"></td></tr>
+<tr><td style="height:9mm"></td><td data-l="관찰"></td><td data-l="조치"></td></tr>
+<tr><td style="height:9mm"></td><td data-l="관찰"></td><td data-l="조치"></td></tr>
+<tr><td style="height:9mm"></td><td data-l="관찰"></td><td data-l="조치"></td></tr>
+</tbody></table>
+</div>
+</section><section id="appE">
+<div class="chapter" id="appE">
+<div class="chhead"><span class="chnum">부록 E</span><h2>입양 첫 주 체크리스트 &amp; 병원 준비물</h2></div>
+
+<h3>입양 첫 주</h3>
+<table class="t small">
+<thead><tr><th style="width:50%">공간·안전</th><th>생활</th></tr></thead><tbody>
+<tr><td>□ 조용한 방 하나 확보<br>□ 침구·물그릇·화장실(고양이) 배치<br>□ 전선·약통·쓰레기통·화분 치우기<br>□ 창문·베란다 방충망 확인<br>□ 작은 물건(고무줄·동전) 바닥 정리</td>
+<td data-l="생활">□ 전에 먹던 사료 준비<br>□ 급여 시간 2회 고정<br>□ 배변 자리 지정<br>□ 이동장·목줄·하네스 준비<br>□ 동물병원 예약(1주 내 건강검진)</td></tr>
+</tbody></table>
+
+<h3>1주차 건강검진에서 확인할 것</h3>
+<ul class="plain">
+<li>체중·BCS, 치아·귀·피부 기본 검사</li>
+<li>변 검사(기생충), 예방접종 기록 확인 및 일정 잡기</li>
+<li>심장사상충 검사(개), 백신 항체 확인(성견)</li>
+<li>중성화 시기 상담</li>
+<li>마이크로칩·동물등록 여부 확인 및 등록</li>
+</ul>
+
+<h3>병원 갈 때 준비물</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">구분</th><th>내용</th></tr></thead><tbody>
+<tr><td class="b">기록</td><td data-l="내용">증상 시작일·횟수, 물·사료 양, 변·소변, 복용 약, 최근 사료 변경, 체중 변화</td></tr>
+<tr><td class="b">사진·영상</td><td data-l="내용">절뚝임, 기침, 발작, 구토물</td></tr>
+<tr><td class="b">이동</td><td data-l="내용">고양이는 하드 캐리어, 개는 목줄+이동장. 차 안 고정</td></tr>
+<tr><td class="b">서류</td><td data-l="내용">예방접종 기록, 이전 검사 결과, 보험 정보</td></tr>
+<tr><td class="b">기타</td><td data-l="내용">물·간식(대기 시간), 배변봉투, 담요</td></tr>
+</tbody></table>
+
+<h3>집에 두면 좋은 것</h3>
+<p class="lead">체온계 · 거즈·붕대 · 생리식염수 · 지혈제 · 무침 주사기 · 이동장 · 응급 연락처 카드 ·
+24시간 병원 2곳 번호</p>
+</div>
+</section><section id="appF">
+<div class="chapter" id="appF">
+<div class="chhead"><span class="chnum">부록 F</span><h2>자주 묻는 질문 20</h2></div>
+<div class="qa"><div class="qaq">Q1. 우리 아이가 물을 너무 많이 마셔요.</div><div class="qaa">정상 범위(체중 1kg당 50–60ml)를 넘어 2주 이상 지속되면 신장·당뇨·갑상선·자궁축농증을 확인해야 합니다. 물그릇 양을 재서 하루 섭취량을 기록해 가면 진료가 빨라집니다.</div></div>
+<div class="qa"><div class="qaq">Q2. 사료를 바꾸면 설사를 해요.</div><div class="qaa">7일 전환(3장)을 지켰는지 확인하세요. 그래도 2주 이상 지속되면 식이 알레르기·장염 검사가 필요합니다.</div></div>
+<div class="qa"><div class="qaq">Q3. 간식을 얼마나 줘야 하나요?</div><div class="qaa">하루 칼로리의 10% 이내. 5kg 고양이는 약 28 kcal, 12kg 개는 약 72 kcal입니다. 닭가슴살로 치면 각각 17g, 44g 정도입니다.</div></div>
+<div class="qa"><div class="qaq">Q4. 중성화하면 살이 찌나요?</div><div class="qaa">요구량이 10–20% 줄어듭니다. 수술 후 2주 안에 계수를 다시 계산하면 찌지 않습니다.</div></div>
+<div class="qa"><div class="qaq">Q5. 예방접종은 매년 맞아야 하나요?</div><div class="qaa">백신 종류에 따라 1–3년. 병원 방침과 아이의 생활환경(실내·실외)에 따라 다릅니다.</div></div>
+<div class="qa"><div class="qaq">Q6. 고양이도 목욕해야 하나요?</div><div class="qaa">건강하면 대부분 필요 없습니다. 3–6개월에 한 번 또는 더러울 때, 부분 세정으로 충분합니다.</div></div>
+<div class="qa"><div class="qaq">Q7. 발톱을 자르면 아파하나요?</div><div class="qaa">퀵을 피하면 아프지 않습니다. 끝 1–2mm씩, 한 발씩 나눠도 됩니다. 출혈 시 5분 압박.</div></div>
+<div class="qa"><div class="qaq">Q8. 이가 나는 것 같은데요.</div><div class="qaa">3세 이상 개의 80%가 치주 질환입니다. 잇몸 경계를 주 3회 닦고, 냄새·피가 있으면 스케일링 상담.</div></div>
+<div class="qa"><div class="qaq">Q9. 혼자 두면 계속 짖어요.</div><div class="qaa">나간 직후 30분 안에 시작하고 돌아오면 과하게 반가워하면 분리불안입니다. 37장의 6주 프로그램.</div></div>
+<div class="qa"><div class="qaq">Q10. 고양이가 화장실 밖에 실수해요.</div><div class="qaa">화장실 수(고양이+1), 크기(몸길이 1.5배), 모래 5cm, 위치를 먼저 확인하세요. 소변을 못 보면 즉시 병원.</div></div>
+<div class="qa"><div class="qaq">Q11. 강아지가 풀을 먹어요.</div><div class="qaa">소량은 정상입니다. 반복해서 토하면 위장 자극·식이 문제일 수 있습니다.</div></div>
+<div class="qa"><div class="qaq">Q12. 구토를 하는데 병원에 가야 하나요?</div><div class="qaa">하루 3회 이상, 혈액·커피색, 무기력 동반이면 당일. 한 번 후 멀쩡하면 24시간 관찰.</div></div>
+<div class="qa"><div class="qaq">Q13. 사람 약을 조금 줘도 되나요?</div><div class="qaa">절대 안 됩니다. 특히 고양이 아세트아미노펜은 10 mg/kg에서 독성입니다.</div></div>
+<div class="qa"><div class="qaq">Q14. 고양이가 백합 꽃가루를 묻혔어요.</div><div class="qaa">증상이 없어도 즉시 병원. 18시간이 골든타임입니다.</div></div>
+<div class="qa"><div class="qaq">Q15. 산책을 싫어해요.</div><div class="qaa">현관 앞 5분부터 시작해 3일마다 10m씩 늘립니다. 억지로 끌면 공포가 강화됩니다.</div></div>
+<div class="qa"><div class="qaq">Q16. 다른 개와 싸워요.</div><div class="qaa">목줄이 팽팽한 인사가 원인인 경우가 많습니다. 거리 두기와 시선 돌리기 훈련이 먼저입니다.</div></div>
+<div class="qa"><div class="qaq">Q17. 노령견이 계단을 피해요.</div><div class="qaa">관절 통증일 가능성이 높습니다. 미끄럼 방지·발판·체중 관리, 병원 상담.</div></div>
+<div class="qa"><div class="qaq">Q18. 고양이가 밤에 울어요.</div><div class="qaa">취침 전 15분 사냥 놀이 + 급여. 10세 이상 갑자기 시작하면 갑상선·통증 검사.</div></div>
+<div class="qa"><div class="qaq">Q19. 항문낭을 집에서 짜도 되나요?</div><div class="qaa">스쿠팅 등 신호가 있을 때만. 붓거나 고름이 있으면 병원(농양).</div></div>
+<div class="qa"><div class="qaq">Q20. 동물등록은 어떻게 하나요?</div><div class="qaa">2개월령 이상 30일 이내, 동물병원·지자체 등록대행기관 또는 정부24·animal.go.kr. 과태료 20만 원부터.</div></div>
+</div>
+</section><section id="appG">
+<div class="chapter" id="appG">
+<div class="chhead"><span class="chnum">부록 G</span><h2>근거 자료와 색인</h2></div>
+
+<h3>주요 근거</h3>
+<table class="t small">
+<thead><tr><th style="width:26%">항목</th><th>자료</th></tr></thead><tbody>
+<tr><td class="b">RER·MER 공식과 계수</td><td data-l="자료">Pet Nutrition Alliance, Calculating Calories Based on Pet Needs / Merck Veterinary Manual, Nutritional Requirements of Small Animals (2024) / AAHA 2021 Nutrition and Weight Management Guidelines</td></tr>
+<tr><td class="b">초콜릿</td><td data-l="자료">Merck Veterinary Manual, Chocolate Toxicosis in Animals (2024 개정): 밀크 2.3 mg/g, 다크 5.3–5.6 mg/g, 제과용 15.5 mg/g, 코코아파우더 28.5 mg/g. 20 / 40–50 / 60 mg/kg 구간</td></tr>
+<tr><td class="b">포도·건포도</td><td data-l="자료">Merck Veterinary Manual, Grape, Raisin and Tamarind Toxicosis in Dogs (2024); 타르타르산 가설, 4.5kg당 1알 이상에서 신장 영향 가능, 안전 용량 없음</td></tr>
+<tr><td class="b">자일리톨</td><td data-l="자료">Piscitelli et al. (ASPCA APCC), J Vet Emerg Crit Care 2010: 0.1 g/kg 저혈당, 0.5 g/kg 간손상</td></tr>
+<tr><td class="b">양파·마늘</td><td data-l="자료">Merck Veterinary Manual, Garlic and Onion Toxicosis (2024): 개 15–30 g/kg, 고양이 5 g/kg</td></tr>
+<tr><td class="b">백합</td><td data-l="자료">FDA, Lovely Lilies and Curious Cats; UC Davis School of Veterinary Medicine, Lily Toxicity in Cats</td></tr>
+<tr><td class="b">퍼메트린·아세트아미노펜·이부프로펜</td><td data-l="자료">ASPCApro, Common Feline Toxic Exposures; MSD Veterinary Manual, Toxicoses From Human Analgesics (2024)</td></tr>
+<tr><td class="b">동물등록·맹견</td><td data-l="자료">동물보호법 및 시행규칙, 지방자치단체 반려동물 생활법령 안내(2025–2026 개정 반영)</td></tr>
+</tbody></table>
+
+<h3>색인</h3>
+<p class="note">BCS 4 · CRT 13 · MER 2 · RER 2 · 간식 10% 1 · 건포도 6 · 구토 색 11 · 귀 청소 25 ·
+눈물 자국 26 · 냉장고 요약 부록 A · 동물등록 44 · 마카다미아 6 · 목줄 2m 44 · 무뇨 15 · 백합 7 ·
+발톱 퀵 24 · 분리불안 37 · 사료 전환 5 · 설사 11 · 스크래칭 40 · 심장사상충 18 · 아세트아미노펜 7 ·
+양치 27 · 에너지 계수 2 · 열사병 21 · 예방접종 18 · 요구 짖음 38 · 위확장 15 · 자일리톨 6 ·
+중성화 19 · 초콜릿 6 · 치주염 27 · 카페인 6 · 크레이트 36 · 탈수 13 · 퍼메트린 7 · 포도 6 ·
+항문낭 28 · 합사 41 · 헤어볼 31 · 화장실 1+1 35</p>
+
+<h3>마지막으로</h3>
+<p class="lead">이 책의 숫자는 '평균'이고, 우리 아이는 '개별'입니다. 표와 다른 결과가 나오면
+그건 아이가 특별하다는 뜻입니다. 수치를 억지로 맞추지 말고, 기록을 가지고 병원에 가서 상담하세요.
+기록하는 보호자가 가장 좋은 보호자입니다.</p>
+
+<p class="note">코렌아트(KORENART) · 2026 개정판 · 문의: korenart2030@gmail.com</p>
+</div>
+</section>
+  <footer>
+    반려견·반려묘 통합 실전 가이드 — 음식·건강·셀프 미용·행동 교정 완전판 · 2026 개정판 · 제1판<br>
+    © 2026 코렌아트(KORENART). 구매자 개인 사용. 진단·처방을 대신하지 않습니다.<br>
+    함께 들어 있는 PetCare_Toolkit.html에서 금기 음식 검색·칼로리 계산·체크리스트를 쓸 수 있습니다.
+  </footer>
+</main>
+<button id="navprev" aria-label="이전 장">‹</button>
+<button id="navnext" aria-label="다음 장">›</button>
+<div id="navbar">
+  <button id="barprev" aria-label="이전 장">‹</button>
+  <span class="lbl" id="barlbl">—</span>
+  <button id="barnext" aria-label="다음 장">›</button>
+</div>
+<button id="totop" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var body=document.body, toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+  var KEY='petcare2026_reader';
+  var st={fs:'m',dark:false};
+  try{var raw=localStorage.getItem(KEY); if(raw) st=Object.assign(st,JSON.parse(raw));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function applyFs(){body.classList.remove('fs-s','fs-m','fs-l');body.classList.add('fs-'+st.fs);
+    ['s','m','l'].forEach(function(k){var b=document.getElementById('fs-'+k);if(b)b.classList.toggle('on',k===st.fs);});}
+  function applyDark(){body.classList.toggle('dark',!!st.dark);
+    var i=document.getElementById('darkicon'); if(i) i.textContent=st.dark?'Day':'Night';
+    var b=document.getElementById('dark'); if(b) b.classList.toggle('on',!!st.dark);}
+  applyFs();applyDark();
+  document.getElementById('fs-s').onclick=function(){st.fs='s';applyFs();save();};
+  document.getElementById('fs-m').onclick=function(){st.fs='m';applyFs();save();};
+  document.getElementById('fs-l').onclick=function(){st.fs='l';applyFs();save();};
+  document.getElementById('dark').onclick=function(){st.dark=!st.dark;applyDark();save();};
+  var menu=document.getElementById('menu');
+  if(menu) menu.onclick=function(){toc.classList.add('open');scrim.classList.add('show');};
+  document.getElementById('tocclose').onclick=function(){toc.classList.remove('open');scrim.classList.remove('show');};
+  scrim.onclick=function(){toc.classList.remove('open');scrim.classList.remove('show');};
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'){toc.classList.remove('open');scrim.classList.remove('show');}});
+  var links=[].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function onScroll(){
+    var y=window.scrollY+140,best=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)best=i;}
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    document.getElementById('bar').style.width=(p*100).toFixed(1)+'%';
+    document.getElementById('totop').classList.toggle('show',window.scrollY>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---------- 장 넘김: 화살표·키보드·스와이프 ---------- */
+  var secsAll=[].slice.call(document.querySelectorAll('main > section'));
+  var curIdx=0;
+  function currentIndex(){
+    var y=window.scrollY+90, idx=0;
+    for(var i=0;i<secsAll.length;i++){ if(secsAll[i].offsetTop<=y) idx=i; }
+    return idx;
+  }
+  function goToSection(i){
+    if(i<0||i>=secsAll.length) return;
+    var top=secsAll[i].offsetTop-58;
+    window.scrollTo({top:top<0?0:top,behavior:'smooth'});
+  }
+  function titleOf(i){
+    if(i<0||i>=secsAll.length) return '—';
+    var h=secsAll[i].querySelector('h2');
+    return h?h.textContent.trim():('장 '+(i+1));
+  }
+  function updateNav(){
+    curIdx=currentIndex();
+    var prev=document.getElementById('navprev'), next=document.getElementById('navnext');
+    var bp=document.getElementById('barprev'), bn=document.getElementById('barnext');
+    var atStart=curIdx<=0, atEnd=curIdx>=secsAll.length-1;
+    if(prev) prev.disabled=atStart;
+    if(next) next.disabled=atEnd;
+    if(bp) bp.disabled=atStart;
+    if(bn) bn.disabled=atEnd;
+    var lbl=document.getElementById('barlbl');
+    if(lbl) lbl.innerHTML='<b>'+(curIdx+1)+'</b>/'+secsAll.length+' · '+titleOf(curIdx);
+  }
+  function nextSection(){ goToSection(Math.min(secsAll.length-1,currentIndex()+1)); }
+  function prevSection(){ goToSection(Math.max(0,currentIndex()-1)); }
+  ['navprev','barprev'].forEach(function(id){var b=document.getElementById(id); if(b) b.onclick=prevSection;});
+  ['navnext','barnext'].forEach(function(id){var b=document.getElementById(id); if(b) b.onclick=nextSection;});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var t=e.target.tagName;
+    if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||e.target.isContentEditable) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ nextSection(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ prevSection(); }
+  });
+  var tSX=0,tSY=0,tST=0,tTrack=false,tOnCtl=false;
+  var mainEl=document.querySelector('main');
+  mainEl.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){ tTrack=false; return; }
+    var t=e.touches[0];
+    tSX=t.clientX; tSY=t.clientY; tST=Date.now(); tTrack=true;
+    tOnCtl=!!(e.target.closest && e.target.closest('button,input,select,textarea,a,audio,video'));
+  },{passive:true});
+  mainEl.addEventListener('touchend',function(e){
+    if(!tTrack) return; tTrack=false;
+    if(tOnCtl) return;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-tSX, dy=t.clientY-tSY;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5 && (Date.now()-tST)<900){
+      if(dx<0){ nextSection(); } else { prevSection(); }
+    }
+  },{passive:true});
+  window.addEventListener('scroll',updateNav,{passive:true});
+  window.addEventListener('resize',updateNav);
+  updateNav();
+  document.getElementById('totop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  onScroll();
+})();
+</script>
+</body>
+</html>
