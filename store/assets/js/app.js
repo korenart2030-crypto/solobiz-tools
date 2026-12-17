@@ -225,14 +225,14 @@
       '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all paid titles today</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
       '<h3>Annual All-Access Pass \u2014 all paid titles + 1 year of new releases</h3><p>Instantly: 33 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 27 certification exam books (17 Korean, 3 Japanese, 7 global) and 5 new releases. English, Korean, Japanese, Chinese. PC and mobile, every new title free with the same code for a year.</p>' +
-      '<p class="refundnote"><b>All sales final</b>Because all 116 digital titles unlock instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>' +
+      '<p class="refundnote"><b>All sales final</b>Because every paid title unlocks instantly, andstantly, no refund is available once payment is made and the files are viewed or downloaded.</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">Start the annual pass ($39/yr)</a></article>' +
       '<article class="bundle"><span class="save save--soft">Light start</span>' +
       '<div class="bundle__price"><b>$6.99</b><small>USD \u00b7 monthly \u00b7 Whop</small></div>' +
       '<h3>Monthly Drip Pass \u2014 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">Start the monthly pass ($6.99/mo)</a></article>' +
       '</div><p class="subnote">Every one of the paid titles is in the pass \u2014 certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>' +
-      '<p class="refundnote refundnote--full"><b>No-refund notice</b>The annual pass opens all 116 digital titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p>',
+      '<p class="refundnote refundnote--full"><b>No-refund notice</b>The annual pass opens every paid title the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p>',
     jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
       '<p>全部を一度に買わなくても大丈夫。ストア全121点のうち無料3点を除く有料全点すべて(実務キット・電子書・4言語童話・会話・韓国/日本/海外の資格対策・語学就職対策)と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
       '<div class="bundlegrid">' +
