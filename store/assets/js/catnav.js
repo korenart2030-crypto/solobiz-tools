@@ -6,25 +6,26 @@
   "use strict";
 
   var L = {
-    ko: { all: "전체", free: "🎁 무료 체험판", cert: "🎓 2027 자격증+CBT", kit: "🧰 실무 웹툴·키트",
+    ko: { all: "전체", free: "🎁 무료 체험판", cert: "🎓 2027 자격증+CBT", career: "🎧 어학·취업", kit: "🧰 실무 웹툴·키트",
           book: "📘 전자책·가이드", audio: "🎧 동화·회화 오디오북", bundle: "📦 묶음팩·구독",
           aria: "상품 대분류" },
-    en: { all: "All", free: "🎁 Free samples", cert: "🎓 2027 Exam prep + CBT", kit: "🧰 Tool kits",
+    en: { all: "All", free: "🎁 Free samples", cert: "🎓 2027 Exam prep + CBT", career: "🎧 Languages & Jobs", kit: "🧰 Tool kits",
           book: "📘 E-books & guides", audio: "🎧 Tales & conversation", bundle: "📦 Bundles & passes",
           aria: "Product categories" },
-    ja: { all: "すべて", free: "🎁 無料お試し", cert: "🎓 2027 資格+CBT", kit: "🧰 実務ツールキット",
+    ja: { all: "すべて", free: "🎁 無料お試し", cert: "🎓 2027 資格+CBT", career: "🎧 語学・就職", kit: "🧰 実務ツールキット",
           book: "📘 電子書籍・ガイド", audio: "🎧 童話・会話オーディオ", bundle: "📦 セット・パス",
           aria: "商品カテゴリ" },
-    zh: { all: "全部", free: "🎁 免费试读", cert: "🎓 2027 资格考试+CBT", kit: "🧰 实务工具包",
+    zh: { all: "全部", free: "🎁 免费试读", cert: "🎓 2027 资格考试+CBT", career: "🎧 外语·就业", kit: "🧰 实务工具包",
           book: "📘 电子书·指南", audio: "🎧 童话·会话有声书", bundle: "📦 套装·订阅",
           aria: "商品分类" }
   };
 
-  var ORDER = ["all", "free", "cert", "kit", "book", "audio", "bundle"];
+  var ORDER = ["all", "free", "cert", "career", "kit", "book", "audio", "bundle"];
 
   /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
   var GROUP_CATS = {
     free: ["free"],
+    career: [],
     kit: ["kit", "hitkit"],
     book: ["biz", "hitbook", "health", "new"],
     audio: ["fairy", "conv"]
@@ -33,6 +34,7 @@
   var ID_GROUP = {
     free: "free", sample: "free", samples: "free",
     cert: "cert", certs: "cert",
+    career: "career", toeic: "career", ncs: "career", langjob: "career",
     kit: "kit", hitkit: "kit",
     biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
     guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
@@ -44,6 +46,7 @@
     id = String(id || "").toLowerCase();
     if (ID_GROUP[id]) return ID_GROUP[id];
     if (/cert|exam|cbt/.test(id)) return "cert";
+    if (/career|toeic|ncs/.test(id)) return "career";
     if (/kit|tool/.test(id)) return "kit";
     if (/fairy|conv|audio|story|tale|lang/.test(id)) return "audio";
     if (/free|sample/.test(id)) return "free";
@@ -86,6 +89,7 @@
       if (sec.classList.contains("store")) { buildStore(sec); return; }
       var g = null;
       if (id === "cert") g = "cert";
+      else if (id === "career") g = "career";
       else if (id === "free" || sec.classList.contains("freeshow")) g = "free";
       else if (id === "passes" || sec.classList.contains("bundles")) g = "bundle";
       else if (id === "top" || sec.classList.contains("top5")) g = "featured";
@@ -137,7 +141,7 @@
     });
   }
   function computeCounts() {
-    var c = { all: 0, free: 0, cert: 0, kit: 0, book: 0, audio: 0, bundle: 0 };
+    var c = { all: 0, free: 0, cert: 0, career: 0, kit: 0, book: 0, audio: 0, bundle: 0 };
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
       ["free", "kit", "book", "audio"].forEach(function (g) {
@@ -146,8 +150,10 @@
       });
       var certSec = document.getElementById("cert");
       if (certSec) { var s = {}; countHrefs([certSec], s); c.cert = Object.keys(s).length; }
+      var careerSec = document.getElementById("career");
+      if (careerSec) { var sc = {}; countHrefs([careerSec], sc); c.career = Object.keys(sc).length; }
       c.bundle = document.querySelectorAll("#passes .bundle, #bundles .bundle, .bundle").length;
-      c.all = prods.length + c.cert;
+      c.all = prods.length + c.cert + c.career;
       return c;
     }
     var byGroup = {};
@@ -230,6 +236,8 @@
         if (show) dynGroup = (cat === "all") ? null : cats;
         return;
       }
+      /* 동적 스토어의 '전체' 는 무료 섹션(#free)을 따로 보여 주므로, 무료 카드가 그리드에 한 번 더 나오지 않게 한다 */
+      if (state.dyn && cat === "all" && u.group === "free") { setUnit(u, false); return; }
       setUnit(u, cat === "all" || u.group === cat);
     });
     state.units.forEach(function (u) {
@@ -299,6 +307,49 @@
     if (state.cat !== want) { state.cat = want; apply(false); }
   }
 
+  /* URL 해시(#kit·#biz·#fairy·#free·#cert·#career·#bundles …) → catnav 대분류 */
+  var HASH_CAT = {
+    free: "free", sample: "free", samples: "free",
+    cert: "cert", certs: "cert",
+    career: "career", toeic: "career", ncs: "career", langjob: "career",
+    kit: "kit", hitkit: "kit",
+    biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
+    guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
+    fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
+    bundle: "bundle", bundles: "bundle", passes: "bundle", pass: "bundle", subscription: "bundle"
+  };
+  function catForHash(hash) {
+    var h = String(hash || "").replace(/^#/, "").split("?")[0].toLowerCase();
+    if (!h || h.indexOf("/") === 0) return null;
+    if (HASH_CAT[h]) return HASH_CAT[h];
+    if (/^(kit|hitkit|biz|hitbook|health|fairy|conv|new)$/.test(h)) return groupOfId(h);
+    return null;
+  }
+  /* 해시로 대분류를 정하고 그 카테고리만 보이게 한 뒤, 해당 위치로 스크롤한다 */
+  function goHash(hash, scroll) {
+    var h = String(hash || "").replace(/^#/, "");
+    if (!h || h.indexOf("#/") === 0) return false;
+    var el = document.getElementById(decodeURIComponent(h));
+    var hc = catForHash(hash);
+    if (hc) {
+      if (state.cat !== hc) { state.cat = hc; apply(false); }
+      var target = el || firstVisibleUnitEl();
+      if (scroll && target) scrollToEl(target);
+      return true;
+    }
+    if (el && groupOfElement(el)) {
+      reveal(el);
+      if (scroll) {
+        window.setTimeout(function () {
+          var r = el.getBoundingClientRect();
+          if (Math.abs(r.top - headerHeight() - 12) > 80) scrollToEl(el);
+        }, 700);
+      }
+      return true;
+    }
+    return false;
+  }
+
   function bindAnchors() {
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented) return;
@@ -306,23 +357,14 @@
       if (!a) return;
       var href = a.getAttribute("href") || "";
       if (href.length < 2 || href.indexOf("#/") === 0) return;
-      var el = document.getElementById(decodeURIComponent(href.slice(1)));
-      if (!el || !groupOfElement(el)) return;
-      reveal(el);
-      /* 기본 앵커 이동을 그대로 쓰면 브라우저가 한 번만 부드럽게 굴러간다.
-         필터 때문에 위치가 어긋났을 때만 한 번 더 맞춰 준다. */
-      window.setTimeout(function () {
-        var r = el.getBoundingClientRect();
-        if (Math.abs(r.top - headerHeight() - 12) > 80) scrollToEl(el);
-      }, 700);
+      if (!goHash(href, true)) return;
+      e.preventDefault();
+      try { history.replaceState(null, "", href); } catch (err) {}
     }, true);
     window.addEventListener("hashchange", function () {
       var h = location.hash || "";
       if (h.length < 2 || h.indexOf("#/") === 0) return;
-      var el = document.getElementById(h.slice(1));
-      if (!el) return;
-      reveal(el);
-      window.setTimeout(function () { scrollToEl(el); }, 40);
+      goHash(h, true);
     });
   }
 
@@ -373,10 +415,10 @@
     if (window.ResizeObserver && state.header) {
       new ResizeObserver(syncHeaderHeight).observe(state.header);
     }
-    /* 주소에 앵커가 붙어 들어온 경우(#fairy 등) 헤더에 가리지 않게 */
+    /* 주소에 앵커가 붙어 들어온 경우(#kit·#biz·#fairy·#career 등) — 그 대분류만 단독으로 보이게 필터하고 스크롤 */
     if (location.hash.length > 1 && location.hash.indexOf("#/") !== 0) {
-      var hEl = document.getElementById(location.hash.slice(1));
-      if (hEl) window.setTimeout(function () { scrollToEl(hEl); }, 60);
+      goHash(location.hash, false);
+      window.setTimeout(function () { goHash(location.hash, true); }, 60);
     }
     /* 동적 그리드가 늦게 채워지는 경우(언어 전환 등) 대비 */
     window.setTimeout(function () { buildBar(); syncHeaderHeight(); }, 500);

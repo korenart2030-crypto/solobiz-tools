@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 104종 — SoloBiz Tools | 유료 101종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 101종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 18종까지 총 104종."
+      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 107종 — SoloBiz Tools | 유료 104종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "런칭 특가 — 유료 104종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 19종·어학·취업 2종까지 총 107종."
     },
     en: {
-      title: "five free kits + 101 paid titles (104 in all): 33 business kits, 38 e-books, 4-language fairy tales & 18 exam-prep sets — SoloBiz Tools | every title from $2.99",
-      desc: "All 101 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 104 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "five free kits + 104 paid titles (107 in all): 33 business kits, 38 e-books, 4-language fairy tales, 19 exam-prep sets & 2 language-job sets — SoloBiz Tools | every title from $2.99",
+      desc: "All 104 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 107 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格対策 104点 — SoloBiz Tools | 有料101点が発売記念価格 ¥300台から",
-      desc: "有料101点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策18点まで104点。"
+      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 107点 — SoloBiz Tools | 有料104点が発売記念価格 ¥300台から",
+      desc: "有料104点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策19点・語学就職2点まで107点。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试 104 件 — SoloBiz Tools | 101 款全部发售特价 $2.99 起",
-      desc: "101 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话和 18 份资格考试资料，共 104 件。"
+      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 107 件 — SoloBiz Tools | 104 款全部发售特价 $2.99 起",
+      desc: "104 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、19 份资格考试资料与 2 份语言就业资料，共 107 件。"
     }
   };
 
@@ -130,7 +130,7 @@
   function renderStats() {
     var langs = 4;
     /* 자격증 수험서는 카탈로그 밖 정적 카드(#cert)로 들어 있으므로 함께 센다 */
-    var certs = document.querySelectorAll("#cert .grid a.card").length;
+    var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card").length;
     $("#stats").innerHTML =
       "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
       "<li><b>" + langs + "</b>" + esc(t("stat_langs")) + "</li>" +
@@ -157,21 +157,34 @@
   }
 
   function renderChips() {
+    var box = $("#chips");
+    if (!box) return;
     var base = state.group
       ? STORE.products.filter(function (p) { return state.group.indexOf(p.cat) !== -1; })
       : STORE.products;
     var c = { all: base.length };
     base.forEach(function (p) { c[p.cat] = (c[p.cat] || 0) + 1; });
-    var html = '<button class="chip" role="tab" data-cat="all" aria-selected="' +
-      (state.cat === "all") + '">' + esc(t("filter_all")) + "<em>" + c.all + "</em></button>";
-    STORE.catOrder.forEach(function (key) {
-      if (state.group && state.group.indexOf(key) === -1) return;
-      if (!c[key]) return;
-      html += '<button class="chip' + (key === "free" ? " chip--free" : "") + '" role="tab" data-cat="' + key + '" aria-selected="' +
+    var keys = STORE.catOrder.filter(function (key) {
+      if (state.group && state.group.indexOf(key) === -1) return false;
+      return !!c[key];
+    });
+    function chip(key) {
+      return '<button class="chip' + (key === "free" ? " chip--free" : "") + '" role="tab" data-cat="' + key + '" aria-selected="' +
         (state.cat === key) + '">' + esc(STORE.cats[key][state.lang].label) +
         "<em>" + c[key] + "</em></button>";
-    });
-    $("#chips").innerHTML = html;
+    }
+    if (state.group) {
+      /* 상단 catnav 대분류로 이미 걸러진 상태 — 같은 뜻의 '전체' 탭을 되풀이하지 않는다.
+         소분류가 하나뿐이면 탭바 자체를 숨긴다. */
+      if (keys.length <= 1) { box.innerHTML = ""; box.hidden = true; return; }
+      box.hidden = false;
+      box.innerHTML = keys.map(chip).join("");
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = '<button class="chip" role="tab" data-cat="all" aria-selected="' +
+      (state.cat === "all") + '">' + esc(t("filter_all")) + "<em>" + c.all + "</em></button>" +
+      keys.map(chip).join("");
   }
 
   /* 상단 대분류 바(catnav.js)가 여러 소분류를 묶어 그리드를 걸러 낼 때 쓴다 */
@@ -243,7 +256,13 @@
     var rows = ids.map(function (id) {
       return STORE.products.filter(function (p) { return p.id === id; })[0];
     }).filter(Boolean);
-    box.innerHTML = rows.map(cardHtml).join("");
+    box.innerHTML = '<ol class="topstrip">' + rows.map(function (p, i) {
+      var price = priceFor(p, state.lang);
+      var was = p.list_price ? (p.list_price[state.lang] || p.list_price.en || "") : "";
+      return '<li><a href="#/p/' + esc(p.id) + '"><span class="no">' + (i + 1) + '</span>' +
+        '<span class="t">' + esc(pick(p.title)) + '</span>' +
+        '<span class="p">' + (was ? '<s>' + esc(was) + '</s>' : '') + esc(price) + '</span></a></li>';
+    }).join("") + '</ol>';
   }
 
   function renderFree() {

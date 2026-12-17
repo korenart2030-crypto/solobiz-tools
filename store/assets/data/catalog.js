@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "무료 5종(0원)은 회원가입 없이 바로, 유료는 실무 키트 33종, 전자책 38종, 4개국어 동화 11편, 4개국어 생활회화 1종, 자격증 수험서 18종 — 유료 101종·전체 104종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "무료 5종(0원)은 회원가입 없이 바로, 유료는 실무 키트 33종, 전자책 38종, 4개국어 동화 11편, 4개국어 생활회화 1종, 자격증 수험서 19종, 어학·취업 2종 — 유료 104종·전체 107종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -18,7 +18,8 @@ window.STORE = {
    "bundle_currency": "USD · Payhip",
    "search_ph": "상품명·키워드 검색 (예: 혈당, 동화, 계산기, negotiation)",
    "filter_all": "전체",
-   "count": "{n}개 상품","count_note": " (자격증 17종은 위 NEW 섹션)",
+   "count": "{n}개 상품",
+   "count_note": " (자격증 19종·어학·취업 2종은 위 NEW 섹션)",
    "no_result": "검색 결과가 없습니다. 다른 단어로 찾아보세요.",
    "card_more": "자세히 보기",
    "card_buy": "구매하기",
@@ -64,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "가장 많이 찾는 5종을 맨 위에 두었습니다. 아래 유료 101종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 104종입니다.",
+   "top_lede": "가장 많이 찾는 5종을 제목과 가격만 한 줄씩 모았습니다. 아래 유료 104종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 107종입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -72,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 101종(전체 104종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요"
+   "storewide_note": "🔥 유료 104종(전체 107종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -81,7 +82,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "Five free kits at $0, then 33 business kits, 38 e-books, 11 four-language fairy tales, the four-language conversation phrasebook and 18 exam-prep sets — 101 paid titles, 104 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "Five free kits at $0, then 33 business kits, 38 e-books, 11 four-language fairy tales, the four-language conversation phrasebook and 19 exam-prep sets, 2 language & job sets — 104 paid titles, 107 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -91,7 +92,8 @@ window.STORE = {
    "bundle_currency": "USD · Payhip",
    "search_ph": "Search titles and keywords (e.g. glucose, fairy tale, calculator, 交渉)",
    "filter_all": "All",
-   "count": "{n} products","count_note": " (17 exam-prep sets sit in the NEW section above)",
+   "count": "{n} products",
+   "count_note": " (19 exam-prep sets and 2 language-job sets sit in the NEW sections above)",
    "no_result": "Nothing matched. Try another word.",
    "card_more": "Details",
    "card_buy": "Buy",
@@ -137,7 +139,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles sit at the top, and all 101 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 104 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 104 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 107 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -145,7 +147,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 101 paid titles (104 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout"
+   "storewide_note": "🔥 All 104 paid titles (107 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -154,7 +156,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "無料5点（0円）は登録なしですぐ、有料は実務キット33種、電子書籍38冊、4か国語の童話11編・4か国語の日常会話1種、資格対策18点 — 有料101点・全体104点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "無料5点（0円）は登録なしですぐ、有料は実務キット33種、電子書籍38冊、4か国語の童話11編・4か国語の日常会話1種、資格対策19点、語学・就職2点 — 有料104点・全体107点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -164,7 +166,8 @@ window.STORE = {
    "bundle_currency": "USD · Payhip",
    "search_ph": "タイトル・キーワードで検索（例：血糖、童話、計算機、交渉）",
    "filter_all": "すべて",
-   "count": "{n}件","count_note": "（資格対策17点は上のNEWセクション）",
+   "count": "{n}件",
+   "count_note": "（資格対策19点・語学就職2点は上のNEWセクション）",
    "no_result": "該当する商品がありません。別の言葉でお試しください。",
    "card_more": "詳細",
    "card_buy": "購入",
@@ -210,7 +213,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点をいちばん上に。有料101点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体104点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料104点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体107点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -218,7 +221,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料101点（全体104点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください"
+   "storewide_note": "🔥 有料104点（全体107点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -227,7 +230,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "5 份 $0 免费试读之外，还有 33 套实务工具、38 本电子书、11 篇四语童话与四语日常会话 1 种、18 份资格考试资料——付费 101 件，共 104 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "5 份 $0 免费试读之外，还有 33 套实务工具、38 本电子书、11 篇四语童话与四语日常会话 1 种、19 份资格考试资料与 2 份语言·就业资料——付费 104 件，共 107 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -237,7 +240,8 @@ window.STORE = {
    "bundle_currency": "USD · Payhip",
    "search_ph": "搜索标题与关键词（例如：血糖、童话、计算器、谈判）",
    "filter_all": "全部",
-   "count": "{n} 件","count_note": "（17 份资格考试在上方 NEW 区块）",
+   "count": "{n} 件",
+   "count_note": "（19 份资格考试与 2 份语言就业资料在上方 NEW 区块）",
    "no_result": "没有找到商品，换个词试试。",
    "card_more": "查看详情",
    "card_buy": "购买",
@@ -283,7 +287,7 @@ window.STORE = {
    "free_paid_title": "这份免费版之后——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人气 TOP · 发售特价",
-   "top_lede": "最受欢迎的 5 款放在最上面，101 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 104 件。",
+   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。104 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 107 件。",
    "top_cta": "查看特价商品",
    "launch_badge": "🔥 发售特价",
    "launch_was": "原价",
@@ -291,7 +295,7 @@ window.STORE = {
    "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
    "sample_all": "全部试听",
    "launch_section_note": "限时特价 · 最终金额以结账页面为准",
-   "storewide_note": "🔥 101 款（共 104 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准"
+   "storewide_note": "🔥 104 款（共 107 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准"
   }
  },
  "cats": {

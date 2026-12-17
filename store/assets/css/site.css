@@ -411,3 +411,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .subnote{margin:14px 0 0;color:var(--muted);font-size:13.5px}
 .save--soft{background:#F4EFE2;color:var(--ink-2)}
 @media (max-width:640px){.subs .bundlegrid{grid-template-columns:1fr}}
+
+/* 인기 TOP 순위 스트립 — 카드 복제 대신 제목·가격만 한 줄씩 */
+.topstrip{margin:4px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.topstrip li + li{border-top:1px solid var(--line)}
+.topstrip a{display:flex;align-items:center;gap:10px;padding:9px 14px;text-decoration:none;color:var(--ink)}
+.topstrip a:hover{background:var(--paper-2)}
+.topstrip .no{flex:0 0 20px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.topstrip .t{flex:1 1 auto;min-width:0;font-weight:700;font-size:14.5px;line-height:1.4}
+.topstrip .p{flex:0 0 auto;font-weight:800;font-size:14px;white-space:nowrap}
+.topstrip .p s{font-weight:600;color:var(--muted);margin-right:6px}
+@media (max-width:520px){.topstrip a{padding:8px 10px;gap:8px}.topstrip .t{font-size:13.2px}.topstrip .p{font-size:12.6px}.topstrip .p s{display:block;margin:0 0 1px;font-size:11px}}
