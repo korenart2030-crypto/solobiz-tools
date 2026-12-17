@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <atom:link href="https://korenart.kr/podcast/khistory/feed.xml" rel="self" type="application/rss+xml"/>
+    <title>9급 공무원 한국사 암기 20트랙</title>
+    <link>https://korenart.kr/podcast/khistory/</link>
+    <language>ko</language>
+    <copyright>© 2027 KORENART</copyright>
+    <description><![CDATA[2027 한능검 심화 3급 대비 · 귀로 외우는 한국사 — 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+    <itunes:author>KORENART</itunes:author>
+    <itunes:summary><![CDATA[2027 한능검 심화 3급 대비 · 귀로 외우는 한국사]]></itunes:summary>
+    <itunes:owner>
+      <itunes:name>KORENART</itunes:name>
+      <itunes:email>korenart2030@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://korenart.kr/podcast/khistory/cover-3000.png"/>
+    <itunes:category text="Education"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>serial</itunes:type>
+    <lastBuildDate>Fri, 18 Dec 2026 02:51:26 +0900</lastBuildDate>
+    <item>
+      <title>1부 · 선사·고조선·여러 나라</title>
+      <description><![CDATA[1부 선사·고조선·여러 나라. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-001.mp3" length="1213797" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-001</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:41</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>2부 · 삼국 전성기 왕</title>
+      <description><![CDATA[2부 삼국 전성기 왕. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-002.mp3" length="1280566" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-002</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:47</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>2부 · 삼국 통일과 가야</title>
+      <description><![CDATA[2부 삼국 통일과 가야. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-003.mp3" length="952050" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-003</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:19</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>3부 · 통일 신라와 발해</title>
+      <description><![CDATA[3부 통일 신라와 발해. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-004.mp3" length="1137624" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-004</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:35</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>3부 · 후삼국에서 고려로</title>
+      <description><![CDATA[3부 후삼국에서 고려로. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-005.mp3" length="724471" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-005</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:00</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>4부 · 고려 앞부분 왕</title>
+      <description><![CDATA[4부 고려 앞부분 왕. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-006.mp3" length="946721" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-006</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:19</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>4부 · 고려 대외 항쟁</title>
+      <description><![CDATA[4부 고려 대외 항쟁. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-007.mp3" length="864592" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-007</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:12</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>4부 · 고려 후기와 문화</title>
+      <description><![CDATA[4부 고려 후기와 문화. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-008.mp3" length="1026969" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-008</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:26</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>5부 · 조선 전기 왕</title>
+      <description><![CDATA[5부 조선 전기 왕. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-009.mp3" length="972112" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-009</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:21</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>5부 · 조선 통치 기구와 삼사</title>
+      <description><![CDATA[5부 조선 통치 기구와 삼사. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-010.mp3" length="1057062" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-010</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:28</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>5부 · 사화와 임진왜란</title>
+      <description><![CDATA[5부 사화와 임진왜란. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-011.mp3" length="1008788" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-011</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:24</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>6부 · 조선 후기 수취 제도</title>
+      <description><![CDATA[6부 조선 후기 수취 제도. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-012.mp3" length="737637" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-012</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:01</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>6부 · 영조와 정조</title>
+      <description><![CDATA[6부 영조와 정조. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-013.mp3" length="731681" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-013</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:01</itunes:duration>
+      <itunes:episode>13</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>6부 · 세도 정치와 실학</title>
+      <description><![CDATA[6부 세도 정치와 실학. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-014.mp3" length="823528" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-014</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:08</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>7부 · 개항 전후 조약 연표</title>
+      <description><![CDATA[7부 개항 전후 조약 연표. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-015.mp3" length="1147028" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-015</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:36</itunes:duration>
+      <itunes:episode>15</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>7부 · 갑오개혁에서 국권 상실까지</title>
+      <description><![CDATA[7부 갑오개혁에서 국권 상실까지. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-016.mp3" length="1088723" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-016</guid>
+      <pubDate>Sun, 03 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:31</itunes:duration>
+      <itunes:episode>16</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>8부 · 일제 통치 방식 3단</title>
+      <description><![CDATA[8부 일제 통치 방식 3단. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-017.mp3" length="867727" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-017</guid>
+      <pubDate>Mon, 04 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:12</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>8부 · 독립운동 단체와 인물</title>
+      <description><![CDATA[8부 독립운동 단체와 인물. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-018.mp3" length="973679" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-018</guid>
+      <pubDate>Tue, 05 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:21</itunes:duration>
+      <itunes:episode>18</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>9부 · 현대의 민주화와 통일</title>
+      <description><![CDATA[9부 현대의 민주화와 통일. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-019.mp3" length="1244517" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-019</guid>
+      <pubDate>Wed, 06 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:44</itunes:duration>
+      <itunes:episode>19</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>전체 · 시험장 직전 숫자 총정리</title>
+      <description><![CDATA[전체 시험장 직전 숫자 총정리. 2027년부터 9급 한국사는 한능검 심화 3급으로 대체됩니다. 이 시리즈는 《2027 9급 공무원 한국사 핵심총정리》에 수록된 암기 MP3 20트랙을 그대로 들려 드립니다. 이동 중·잠들기 전에 귀로 숫자와 사건을 정리하세요.]]></description>
+      <enclosure url="https://korenart.kr/podcast/khistory/audio/khistory-020.mp3" length="1879293" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-khistory-020</guid>
+      <pubDate>Thu, 07 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:02:36</itunes:duration>
+      <itunes:episode>20</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>

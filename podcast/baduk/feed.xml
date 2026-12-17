@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <atom:link href="https://korenart.kr/podcast/baduk/feed.xml" rel="self" type="application/rss+xml"/>
+    <title>바둑 입문 17강</title>
+    <link>https://korenart.kr/podcast/baduk/</link>
+    <language>ko</language>
+    <copyright>© 2027 KORENART</copyright>
+    <description><![CDATA[활로부터 계가까지 · 하루 20분 바둑 수업 — 《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+    <itunes:author>KORENART</itunes:author>
+    <itunes:summary><![CDATA[활로부터 계가까지 · 하루 20분 바둑 수업]]></itunes:summary>
+    <itunes:owner>
+      <itunes:name>KORENART</itunes:name>
+      <itunes:email>korenart2030@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://korenart.kr/podcast/baduk/cover-3000.png"/>
+    <itunes:category text="Leisure"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>serial</itunes:type>
+    <lastBuildDate>Fri, 18 Dec 2026 02:52:24 +0900</lastBuildDate>
+    <item>
+      <title>바둑을 시작하며</title>
+      <description><![CDATA[바둑을 시작합니다. 바둑판은 가로 열아홉 줄, 세로 열아홉 줄이고, 줄이 만나는 점이 삼백예순한 개입니다. 돌은 그 점 위에만 놓습니다. 칸 안에는 놓지 않습니다. 흑과 백이 번갈아 한 점씩 두고, 놓은 돌은 움직이지 않습니다. 돌이 사라지는 경우는 딱 하나, 활로가 없어졌을 때입니다. 이 한 가지 규칙이 바둑의 거의 모든 것을 만듭니다. 그러니 오늘부터 우리가 하는 일은 두 가지입니다. 내 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-001.mp3" length="752057" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-001</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:03</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>활로 — 돌의 숨구멍</title>
+      <description><![CDATA[활로는 돌에 맞닿은 빈 점입니다. 판 가운데의 돌은 활로가 네 개, 변에 붙은 돌은 세 개, 귀에 붙은 돌은 두 개입니다. 같은 색 돌이 붙어 있으면 한 덩어리로 생각합니다. 덩어리의 활로는 덩어리 전체에 맞닿은 빈 점입니다. 돌이 둘이든 다섯이든, 세는 대상은 덩어리 하나입니다. 활로가 영이 되면 그 덩어리는 즉시 판에서 걷힙니다. 그래서 바둑을 둘 때는 늘 이렇게 물어야 합니다. 이 덩어 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-002.mp3" length="717575" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-002</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:00</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>단수와 따냄</title>
+      <description><![CDATA[상대 덩어리의 활로가 하나만 남은 상태를 단수라고 합니다. 단수당한 쪽은 다음 차례에 반드시 살려야 합니다. 그 하나 남은 활로를 막히면 돌이 사라지기 때문입니다. 잡는 쪽은 마지막 활로에 놓기만 하면 됩니다. 어려운 기술이 아닙니다. 다만 그 점이 내 돌에 둘러싸여 있으면, 놓는 순간 내 활로도 영이 되어 둘 수 없습니다. 이것을 자충수라고 하고 반칙입니다. 초보자는 이 한 가지에 자주 걸 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-003.mp3" length="723217" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-003</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:00</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>축 — 계단처럼 몰아서 잡기</title>
+      <description><![CDATA[축은 단수를 반복해 계단처럼 몰아가며 잡는 기술입니다. 상대가 도망가면 다시 단수, 또 도망가면 다시 단수. 이렇게 하면 상대는 판 끝으로 밀려 결국 잡힙니다. 하지만 축에는 조건이 있습니다. 도망가는 길목에 내 돌이 받쳐 주어야 합니다. 그 자리가 비어 있으면 상대는 그쪽으로 빠져나가 살아납니다. 축이 깨졌다고 합니다. 축을 걸었다가 깨지면 내 돌만 한 줄로 늘어놓고 아무것도 얻지 못하므로 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-004.mp3" length="735443" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-004</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:01</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>장문 — 그물을 던져 잡기</title>
+      <description><![CDATA[축이 따라가는 기술이라면, 장문은 미리 막는 기술입니다. 단수 대신 한 칸 떨어진 곳에 놓아, 상대가 어디로 도망가도 결국 잡히게 만듭니다. 장문은 축이 깨질 것 같을 때 쓰면 좋습니다. 성공하면 확실하게 잡고, 실패해도 돌이 크게 손해 보지 않습니다. 초보 단계에서는 축보다 장문을 먼저 익히는 편이 낫습니다. 장문의 요령은 이렇습니다. 상대가 오른쪽으로 가면 이쪽에서, 왼쪽으로 가면 저쪽에 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-005.mp3" length="558959" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-005</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:46</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>환격 — 일부러 잡히고 되잡기</title>
+      <description><![CDATA[환격은 상대가 좋아하며 잡은 돌을 다음 수에 통째로 되잡는 기술입니다. 원리는 단순합니다. 내 돌 하나를 미끼로 넣어, 상대 덩어리의 활로를 스스로 줄이게 만드는 것입니다. 상대가 미끼를 잡으면, 그 순간 상대 덩어리의 활로가 하나로 줄어 있습니다. 그러면 내가 그 자리에 다시 놓아 통째로 잡습니다. 초보자는 잡히는 것을 두려워합니다. 하지만 작은 돌을 버려 큰 돌을 잡는 것이 바둑의 기본  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-006.mp3" length="629177" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-006</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:52</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>패 — 같은 자리는 두 번 없다</title>
+      <description><![CDATA[바둑에는 같은 모양을 되풀이하지 않는다는 규칙이 있습니다. 이 규칙이 필요한 순간이 패입니다. 흑이 백 한 점을 따면, 백은 그 자리에 바로 되따내고 싶어집니다. 그런데 되따내면 판이 한 수 전과 똑같아집니다. 그래서 규칙은 이렇게 정합니다. 방금 따낸 자리에는 곧바로 둘 수 없고, 다른 곳에 한 수 둔 다음에야 둘 수 있다. 패가 나면 서로 다른 곳에 큰 수를 두며 겨룹니다. 그 다른 곳의 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-007.mp3" length="644850" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-007</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:54</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>두 눈 — 사는 최소 조건</title>
+      <description><![CDATA[돌이 판에 오래 살아 있으려면 두 개의 눈이 필요합니다. 눈은 내 돌로 완전히 둘러싸인 빈 점입니다. 눈이 두 개면, 상대가 하나를 막아도 다른 하나가 남아 활로가 영이 되지 않습니다. 눈 하나만으로는 부족합니다. 상대가 그 눈에 돌을 넣으면, 그 돌을 따내는 순간 눈이 다시 비지만, 그 사이 활로가 사라져 결국 잡힙니다. 그래서 눈 하나는 아직 안 죽었을 뿐입니다. 사활의 목표는 언제나 두 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-008.mp3" length="617892" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-008</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:51</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>급소 — 한 점이 삶과 죽음을 가른다</title>
+      <description><![CDATA[사활의 핵심은 급소입니다. 그 한 점을 누가 차지하느냐로 삶과 죽음이 갈립니다. 급소는 대개 집 모양의 가운데, 또는 모양이 꺾이는 자리에 있습니다. 세 점이 일직선인 삼궁은 가운데가 급소입니다. 흑이 가운데를 차지하면 백은 양쪽으로 쪼개져 두 눈을 못 냅니다. 반대로 백이 먼저 두면 살아납니다. 네 점이 일직선인 사궁은 이미 산 모양입니다. 모양을 외우지 말고, 상대가 두 눈을 낼 자리가  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-009.mp3" length="675257" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-009</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:56</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>행마 — 한칸·마늘모·날일자</title>
+      <description><![CDATA[돌 하나는 약합니다. 그래서 돌을 서로 가까이 두어 한 덩어리로 만듭니다. 이때 쓰는 대표적인 모양이 한칸, 마늘모, 날일자입니다. 한칸은 같은 줄에서 한 점 띄우는 모양입니다. 상대가 그 사이를 끊어도 양쪽에서 잡을 수 있어 안전합니다. 마늘모는 대각으로 붙는 모양으로, 끊기는 자리가 하나뿐이라 튼튼합니다. 날일자는 한 칸 띄우고 대각으로 놓는 모양으로, 넓게 퍼지면서도 끊기지 않습니다.  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-010.mp3" length="718515" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-010</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:00</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>정석 — 귀에서의 첫 약속</title>
+      <description><![CDATA[바둑은 귀, 변, 중앙 순서로 둡니다. 같은 돌이라도 귀에서 집을 만들기가 가장 쉽기 때문입니다. 그래서 첫 수는 대개 귀의 화점이나 소목에 놓입니다. 상대가 귀에 둔 돌 옆에 붙는 수를 걸침이라고 합니다. 걸침에 대한 두 사람의 약속된 응수를 정석이라고 부릅니다. 정석은 수백 가지지만, 초보자는 두 가지만 알아도 충분합니다. 정석을 외우지 마세요. 정석은 이렇게 두면 서로 만족한다는 합의입 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-011.mp3" length="667420" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-011</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:56</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>끝내기 — 마지막 한 집의 다툼</title>
+      <description><![CDATA[중반이 지나면 판의 큰 세력이 정해집니다. 남은 일은 경계를 정확히 긋는 것입니다. 이 단계를 끝내기라고 합니다. 초보자는 여기서 집을 많이 잃습니다. 끝내기의 수는 선수와 후수로 나뉩니다. 선수는 내가 두면 상대가 반드시 받아야 하는 수, 후수는 상대가 받지 않아도 되는 수입니다. 선수부터 두는 것이 기본 순서입니다. 그리고 큰 곳부터 둡니다. 두 점짜리와 한 점짜리를 구분하세요. 내 집  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-012.mp3" length="573379" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-012</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:48</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>계가 — 집을 세는 법</title>
+      <description><![CDATA[대국이 끝나면 계가를 합니다. 한국 룰에서는 집의 수로 승부를 정합니다. 순서는 다섯 단계입니다. 첫째, 죽은 돌을 서로 합의합니다. 둘째, 죽은 돌을 걷어냅니다. 셋째, 흑의 집을 셉니다. 넷째, 백의 집을 셉니다. 다섯째, 백에게 덤 육 점 반을 더합니다. 중요한 점은 잡은 돌을 따로 더하지 않는다는 것입니다. 잡은 돌은 이미 판에서 걷혔고, 그 자리가 상대 집을 메우거나 내 집이 되면서 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-013.mp3" length="700648" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-013</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:58</itunes:duration>
+      <itunes:episode>13</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>격언 열 가지 — 첫 번째</title>
+      <description><![CDATA[바둑에는 오래된 격언이 많습니다. 오늘은 열 가지를 들려 드립니다. 첫째, 급할수록 돌아가라. 위기일수록 큰 흐름을 보라는 말입니다. 둘째, 사석은 버려라. 이미 못 살린 돌은 미련 없이 버리고 다른 곳에서 법니다. 셋째, 끊을 수 있으면 끊어라. 상대를 둘로 가르는 수는 대개 가장 큰 수입니다. 넷째, 두 눈이면 산다. 사활의 최소 조건입니다. 다섯째, 축을 모르면 바둑을 모른다. 축의 성 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-014.mp3" length="995936" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-014</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:23</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>격언 열 가지 — 두 번째</title>
+      <description><![CDATA[격언 나머지 열 가지입니다. 열한째, 붙이면 젖혀라. 상대가 붙여 오면 젖혀서 경계를 밀어냅니다. 열둘째, 선수부터 두어라. 끝내기는 상대가 받아 주는 수부터 씁니다. 열셋째, 내 집은 줄이지 마라. 자기 집 안에 두는 수는 마지막까지 미룹니다. 열넷째, 큰 곳부터 두어라. 모든 국면에서 통하는 가장 기본적인 원칙입니다. 열다섯째, 약한 돌은 버리지 마라. 아직 살릴 수 있는 돌은 끝까지 살 …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-015.mp3" length="989980" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-015</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:22</itunes:duration>
+      <itunes:episode>15</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>14일 연습법 — 하루 20분</title>
+      <description><![CDATA[이 책은 하루에 한 가지 원리만 다룹니다. 읽고, 그림을 보고, 연습판에서 두 문제를 풉니다. 그걸로 그날은 끝입니다. 첫날은 판과 돌, 두는 순서를 익힙니다. 이틀에서 나흘은 활로와 단수, 따냄입니다. 퍼즐 첫 번째부터 여덟 번째까지 풀어 보세요. 닷새와 엿새는 축과 장문, 환격입니다. 아홉 번째부터 열아홉 번째 퍼즐입니다. 이레째는 패를 배웁니다. 여드레와 아흡째는 두 눈과 사활입니다.  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-016.mp3" length="880893" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-016</guid>
+      <pubDate>Sun, 03 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:01:13</itunes:duration>
+      <itunes:episode>16</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>마지막 조언 — 지면서 배우는 놀이</title>
+      <description><![CDATA[바둑을 배울 때 가장 많이 듣는 말은 어디에 두어야 할지 모르겠다입니다. 그 말은 틀린 말이 아닙니다. 바둑은 원래 정답이 하나가 아닌 놀이입니다. 다만 초보 단계에서는 정답이 하나인 부분이 있습니다. 활로, 단수, 두 눈, 급소. 이 네 가지는 정답이 정해져 있습니다. 그 네 가지가 손에 익으면, 어디에 둘까가 여기가 급하다로 바뀝니다. 열나흘 뒤에 첫 판을 끝까지 두었다면, 그 한 판이  …<br><br>《바둑 입문 한국룰》의 수록 오디오입니다. 판 없이 들을 수 있게, 한 강의에 원리 하나씩만 담았습니다.]]></description>
+      <enclosure url="https://korenart.kr/podcast/baduk/audio/baduk-017.mp3" length="669301" type="audio/mpeg"/>
+      <guid isPermaLink="false">korenart-baduk-017</guid>
+      <pubDate>Mon, 04 Jan 2027 09:00:00 +0900</pubDate>
+      <itunes:duration>00:00:56</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
