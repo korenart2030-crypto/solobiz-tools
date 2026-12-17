@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>제과기능사 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#DED6C6; --accent:#B8402A; --accent-soft:#F3E6E0; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A; --safety:#C2761B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F1EDE2;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">제과기능사 CBT<small id="modeLabel">필기 60문항 · 60분 · 60점(36문항) · 과락 없음</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">제과기능사 필기</div>
+        <small>필기 60문항 · 60분 · <b>60점(36문항)</b> 이상 · 과락 없음</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 60문항 60분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 60문항 · 60분이며 1문항은 약 1.6667점입니다.<br>
+        · <b>100점 만점에 60점 이상(60문항 중 36문항)</b>이면 합격입니다 — <b>과락은 없습니다</b>.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 60</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "제과용 케이크와 쿠키에 주로 쓰는 박력분의 단백질 함량 범위로 가장 옳은 것은?", "c": ["9~11%", "11~13%", "7~9%", "13~15%"], "a": 2, "e": "박력분은 연질밀을 원료로 하며 단백질이 7~9%로 가장 적습니다. 글루텐이 적게 형성되어 케이크가 부드럽고 쿠키가 바삭해집니다. 중력분은 9~10%, 강력분은 11~13%입니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 2, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "달걀의 응고 온도에 대한 설명으로 가장 옳은 것은?", "c": ["난백 70~75℃, 난황 55~60℃에서 응고한다", "난백과 난황 모두 100℃에서만 응고한다", "난백 50~55℃, 난황 80~85℃에서 응고한다", "난백 60~65℃, 난황 65~70℃에서 응고한다"], "a": 3, "e": "난백은 60~65℃, 난황은 65~70℃에서 응고합니다. 설탕은 응고를 늦추고 소금·산은 촉진합니다. 그래서 커스터드에 설탕을 넣으면 달걀이 덜 뭉칩니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 3, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "제과 반죽형 케이크에서 희망 반죽온도 22℃일 때 사용수 온도는? (실내 24℃, 밀가루 23℃, 설탕 22℃, 쇼트닝 20℃, 계란 20℃, 마찰계수 10)", "c": ["9℃", "13℃", "17℃", "25℃"], "a": 1, "e": "제과 6배법: 22×6=132, 인자 합계 24+23+22+20+20+10=119, 132−119=13℃. 검산하면 (119+13)÷6=22℃로 목표와 일치합니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 4, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "제과 실기에서 파운드케이크를 구울 때의 일반적인 오븐 조건으로 가장 옳은 것은?", "c": ["150/150℃에서 처음부터 끝까지 60분 굽는다", "200/200℃에서 15분만 굽는다", "120/120℃에서 90분 굽는다", "220/180℃에서 10분 굽고 칼집을 낸 뒤 170/180℃로 낮춰 25~30분 더 굽는다"], "a": 3, "e": "파운드케이크는 처음에 높은 온도(220/180℃)로 껍질을 만들어 가운데가 터지지 않게 하고, 칼집을 낸 뒤 온도를 낮춰(170/180℃) 25~30분 더 굽습니다. 오븐마다 화력이 달라 색을 보며 조절합니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 반죽 익히기 방법의 종류 및 특징]"}, {"no": 5, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "케이크 팬에 반죽을 넣을 때 팬 용적에 대한 적정 충전 비율로 가장 옳은 것은?", "c": ["70~80%", "30~40%", "95~100%", "50~55%"], "a": 0, "e": "팬 용적의 70~80%를 채우면 굽는 동안 부풀어도 넘치지 않고 팬 모양대로 자랍니다. 100% 채우면 넘쳐 흐르고, 너무 적으면 납작해집니다.", "r": "[출제기준 2. 과자류제품 제조 3. 팬닝 — 분할 팬닝 방법]"}, {"no": 6, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "황색포도상구균 식중독에 대한 설명으로 가장 옳은 것은?", "c": ["잠복기가 12~36시간으로 가장 길다", "혐기성 아포균으로 통조림에서 발생한다", "장독소는 100℃에서 30분 가열해도 파괴되지 않아 재가열만으로 예방할 수 없다", "해수에 사는 호염성 균이다"], "a": 2, "e": "황색포도상구균의 장독소(엔테로톡신)는 100℃ 30분에도 파괴되지 않습니다. 잠복기는 1~6시간으로 가장 짧고, 화농성 상처나 손을 통해 크림·커스터드에 오염됩니다. 예방은 오염 방지입니다.", "r": "[출제기준 4. 위생안전관리 2. 개인위생관리 — 식중독의 종류, 특성 및 예방 방법]"}, {"no": 7, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "밀가루 단백질이 물을 흡수해 만드는 글루텐에 대한 설명으로 가장 옳은 것은?", "c": ["글리아딘은 탄성을, 글루테닌은 신장성을 준다", "글리아딘은 점성과 신장성을, 글루테닌은 탄성과 점착성을 준다", "글루텐은 밀가루 전분이 호화되어 생기는 물질이다", "글루텐은 지방과 단백질이 결합한 복합체이다"], "a": 1, "e": "글루텐은 글리아딘과 글루테닌 두 단백질로 이루어집니다. 글리아딘은 점성·신장성(늘어나는 성질), 글루테닌은 탄성·점착성(되돌아오는 성질)을 담당합니다. 전분이 호화되어 생기는 것이 아닙니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 기초 재료과학]"}, {"no": 8, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "머랭의 종류와 특징을 연결한 것으로 가장 옳은 것은?", "c": ["프렌치(보통) 머랭 — 시럽을 끓여 부어 만든다", "스위스 머랭 — 난백을 전혀 가열하지 않고 휘핑한다", "이탈리안 머랭 — 난백과 설탕을 중탕으로 50℃까지만 데운다", "이탈리안 머랭 — 118~121℃ 시럽을 부어 만들어 가장 안정적이다"], "a": 3, "e": "이탈리안 머랭은 118~121℃까지 끓인 시럽을 휘핑한 난백에 부어 만들며, 열로 난백이 부분적으로 익어 가장 안정적입니다. 프렌치(보통)는 가열하지 않고, 스위스는 중탕으로 71℃ 안팎까지 데운 뒤 휘핑합니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 9, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "제빵 스트레이트법에서 희망 반죽온도 26℃, 실내 25℃, 밀가루 24℃, 마찰계수 12일 때 사용수 온도는?", "c": ["13℃", "21℃", "29℃", "17℃"], "a": 3, "e": "3배법: 26×3=78, 25+24+12=61, 78−61=17℃. 검산하면 (61+17)÷3=26℃입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 10, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "공립법과 별립법에 대한 설명으로 가장 옳은 것은?", "c": ["공립법은 전란을 한 번에 거품내고, 별립법은 난백 머랭과 난황 반죽을 따로 만들어 섞는다", "공립법은 난백만 거품내고, 별립법은 전란을 거품낸다", "공립법은 유지와 설탕을 크림화하는 방법이다", "별립법은 가루와 유지를 먼저 섞는 방법이다"], "a": 0, "e": "공립법은 전란(또는 난백)을 한 번에 거품내어 가루를 섞는 방법이고, 별립법은 난백 머랭과 난황 반죽을 따로 만들어 합칩니다. 별립법이 조직이 더 섬세하고 촉촉합니다. 유지·설탕 크림화는 크림법, 가루·유지 혼합은 블렌딩법입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 11, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "슈크림(커스터드)을 만들 때 가장 주의해야 할 점은?", "c": ["끓는 동안 계속 저어 바닥에 눌어붙지 않게 하고 충분히 식힌 뒤 사용한다", "끓인 직후 뜨거울 때 슈에 채운다", "전분을 넣지 않아야 되직해진다", "설탕을 넣지 않고 끓인다"], "a": 0, "e": "커스터드는 전분과 달걀이 들어가 눌어붙기 쉬우므로 끓는 동안 계속 저어야 합니다. 완전히 식힌 뒤 사용해야 수분이 슈로 스며들지 않습니다. 전분은 되직함과 안정성을 주는 핵심 재료입니다.", "r": "[출제기준 2. 과자류제품 제조 2. 충전물·토핑물 제조 — 충전물·토핑물 제조 방법 및 특징]"}, {"no": 12, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "제과 공정에서 특히 주의해야 하는 살모넬라의 주요 원인식품은?", "c": ["통조림", "달걀과 닭고기", "생선회", "밥과 떡"], "a": 1, "e": "살모넬라는 달걀·닭고기·우유 등 동물성 식품을 통해 감염됩니다. 제과에서는 달걀이 가장 큰 위험 원료이므로 껍질 세척, 손 씻기, 충분한 가열이 필요합니다.", "r": "[출제기준 4. 위생안전관리 2. 개인위생관리 — 식중독의 종류, 특성 및 예방 방법]"}, {"no": 13, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "밀가루의 회분(ash)에 대한 설명으로 가장 옳은 것은?", "c": ["밀가루의 수분 함량을 나타내며, 회분이 많을수록 신선하다", "단백질 함량을 직접 나타내는 지표이다", "밀기울 혼입량을 나타내며, 회분이 적을수록 정제도가 높다", "회분이 많을수록 글루텐이 강해져 케이크에 적합하다"], "a": 2, "e": "회분은 밀가루를 태우고 남은 무기질의 양으로, 밀기울(껍질)이 얼마나 섞였는지를 보여 줍니다. 회분이 적을수록 정제도가 높고 등급이 높습니다. 회분이 많으면 글루텐이 강해지는 것이 아니라 색이 어둡고 풍미가 강해집니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 14, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "이스트의 활동에 대한 설명으로 가장 옳은 것은?", "c": ["27~32℃에서 가장 활발하고 60℃ 이상에서 사멸한다", "0~5℃에서 가장 활발하고 100℃에서 사멸한다", "40℃ 이상에서 사멸하고 10℃에서 가장 활발하다", "온도와 관계없이 일정하게 활동한다"], "a": 0, "e": "이스트는 27~32℃에서 가장 활발하며 60℃ 이상에서 사멸합니다. 4℃ 이하에서는 활동이 거의 멈춥니다. 그래서 이스트를 풀 때 뜨거운 물에 직접 닿지 않게 합니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 15, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스펀지법에서 희망 반죽온도 26℃, 실내 26℃, 밀가루 21℃, 마찰계수 20, 스펀지 반죽 28℃일 때 본반죽 사용수 온도는?", "c": ["17℃", "9℃", "13℃", "0℃"], "a": 1, "e": "스펀지법은 인자가 네 개라 4배법: 26×4=104, 26+21+20+28=95, 104−95=9℃입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 16, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "시퐁법(시퐁케이크)의 특징으로 가장 옳은 것은?", "c": ["유지와 설탕을 크림화해 공기를 넣는 방법이다", "가루와 유지를 블렌딩해 바삭한 조직을 만든다", "이스트 발효로 부피를 얻는 방법이다", "거품형 반죽에 식용유와 물을 넣어 유화시켜 촉촉하고 탄력 있는 조직을 만든다"], "a": 3, "e": "시퐁법은 거품형(머랭)에 식용유·물·난황을 유화해 넣는 방법입니다. 거품의 부피와 유지의 촉촉함을 함께 얻어 탄력 있고 부드러운 케이크가 됩니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 17, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "휘핑 크림(생크림)을 만들 때 유지방 함량 기준으로 가장 옳은 것은?", "c": ["유지방 10% 이상", "유지방 5% 이상", "유지방 함량과 무관하다", "유지방 35% 이상"], "a": 3, "e": "휘핑이 되는 크림은 유지방이 35% 이상이어야 합니다. 유지방이 적으면 거품이 서지 않고 분리됩니다. 차갑게 휘핑하고 설탕은 마지막에 넣습니다.", "r": "[출제기준 2. 과자류제품 제조 2. 충전물·토핑물 제조 — 재료의 특성 및 전처리]"}, {"no": 18, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "HACCP 기본 7원칙의 순서로 가장 옳은 것은?", "c": ["위해요소 분석 → 한계기준 설정 → CCP 결정 → 검증 → 모니터링 → 개선조치 → 문서화·기록", "위해요소 분석 → CCP 결정 → 한계기준 설정 → 모니터링 → 개선조치 → 검증 → 문서화·기록", "CCP 결정 → 위해요소 분석 → 모니터링 → 한계기준 설정 → 개선조치 → 기록 → 검증", "위해요소 분석 → CCP 결정 → 모니터링 → 한계기준 설정 → 검증 → 개선조치 → 기록"], "a": 1, "e": "7원칙은 ① 위해요소 분석 ② CCP 결정 ③ 한계기준 설정 ④ 모니터링 ⑤ 개선조치 ⑥ 검증 ⑦ 문서화·기록 순입니다. 여기에 준비 5절차(팀 구성·제품 설명서·용도 확인·흐름도·현장 확인)를 더해 12절차라고 합니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — HACCP 등의 개념 및 의의]"}, {"no": 19, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "설탕이 제과에서 하는 역할로 옳지 않은 것은?", "c": ["수분을 붙잡아 제품을 촉촉하게 유지한다", "글루텐 형성을 촉진해 케이크를 단단하게 만든다", "전분의 노화를 늦춘다", "캐러멜화와 마이야르 반응으로 색과 향을 낸다"], "a": 1, "e": "설탕은 물을 붙잡아 글루텐 형성을 오히려 늦추고 케이크를 부드럽게 만듭니다. 글루텐 형성을 촉진하는 것은 소금입니다. 설탕은 보습·노화 지연·색과 향 생성의 기능을 합니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 20, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "생이스트를 기준으로 했을 때 드라이이스트와 인스턴트드라이이스트의 사용량 비율로 가장 옳은 것은?", "c": ["생 1 : 드라이 2 : 인스턴트 3", "생 1 : 드라이 1 : 인스턴트 1", "생 1 : 드라이 0.1 : 인스턴트 0.05", "생 1 : 드라이 0.5 : 인스턴트 0.3"], "a": 3, "e": "수분이 적을수록 효모가 농축되어 사용량이 줄어듭니다. 생이스트 1에 대해 드라이이스트는 약 0.5, 인스턴트드라이이스트는 약 0.3을 씁니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료 준비 및 계량방법]"}, {"no": 21, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "사용할 물 5,000g, 수돗물 24℃, 계산된 사용수 온도 13℃일 때 필요한 얼음의 양은?", "c": ["528.8g", "350g", "700g", "1,000g"], "a": 0, "e": "얼음량 = 물량×(수돗물−사용수)÷(80+수돗물) = 5,000×(24−13)÷(80+24) = 528.8g. 남은 수돗물은 4471.2g입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 22, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "슈 반죽에서 밀가루의 호화가 부족할 때 나타나는 결과로 가장 옳은 것은?", "c": ["부피가 너무 커져 터진다", "표면이 하얗게 되고 갈색이 나지 않는다", "부피가 잘 커지지 않고 속이 찐득해진다", "반죽이 묽어져 퍼진다"], "a": 2, "e": "슈는 밀가루를 끓는 물·버터에 넣어 1분 이상 충분히 호화시켜야 합니다. 호화가 부족하면 반죽이 힘을 잃어 부피가 커지지 않고 속이 찐득해집니다. 반죽이 묽어 퍼지는 것은 달걀을 너무 많이 넣었을 때입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 23, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "가나슈를 만들 때 초콜릿에 수분이 지나치게 많이 들어가면 나타나는 현상은?", "c": ["점도가 낮아져 물처럼 흐른다", "색이 하얗게 변한다", "점도가 높아져 매끄럽게 다루기 어려워진다", "단맛이 사라진다"], "a": 2, "e": "초콜릿은 수분이 조금만 들어가도 점도가 크게 올라 덩어리지거나 뻑뻑해집니다. 가나슈는 초콜릿과 따뜻한 생크림의 비율을 정확히 맞춰 유화시켜야 합니다.", "r": "[출제기준 2. 과자류제품 제조 2. 충전물·토핑물 제조 — 충전물·토핑물 제조 방법 및 특징]"}, {"no": 24, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "HACCP의 CCP(중요관리점)와 한계기준에 대한 설명으로 가장 옳은 것은?", "c": ["CCP는 위해요소를 예방·제거·감소시킬 수 있는 공정 단계이고, 한계기준은 그 단계에서 반드시 지켜야 하는 값이다", "CCP는 제품을 보관하는 창고를 말한다", "한계기준은 넘어도 제품을 정상 출고한다", "CCP는 원료 구매 가격을 관리하는 지점이다"], "a": 0, "e": "CCP는 위해요소를 예방·제거하거나 허용 수준으로 감소시킬 수 있는 공정 단계이며, 한계기준은 그 단계에서 반드시 충족해야 하는 값(예: 중심온도 75℃ 이상)입니다. 벗어나면 개선조치를 해야 합니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — 공정별 위해요소 파악 및 예방]"}, {"no": 25, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "설탕이 가열되어 갈색으로 변하는 캐러멜화가 시작되는 온도 범위로 가장 옳은 것은?", "c": ["160~170℃", "100~110℃", "120~130℃", "200~220℃"], "a": 0, "e": "설탕의 캐러멜화는 160~170℃ 부근에서 시작되어 갈색과 쓴 향이 생깁니다. 100℃ 부근은 물이 끓는 온도, 200℃ 이상은 탄화가 진행되는 구간입니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 26, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "이스트의 사용량을 늘려야 하는 경우로 가장 옳은 것은?", "c": ["반죽 온도가 높을 때", "연수를 사용할 때", "설탕·소금을 많이 넣어 삼투압이 높아질 때", "분유를 전혀 넣지 않을 때"], "a": 2, "e": "설탕·소금이 많으면 삼투압으로 이스트 세포의 물이 빠져나가 활동이 떨어집니다. 그래서 고당 반죽은 이스트를 늘리거나 내당성 이스트를 사용합니다. 반죽 온도가 높으면 발효가 빨라져 이스트를 줄입니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 27, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "믹싱 후 반죽온도 26℃, 실내 24℃, 밀가루 23℃, 수돗물 15℃일 때 이 믹서의 마찰계수는? (제빵 3배법)", "c": ["10", "22", "16", "30"], "a": 2, "e": "마찰계수 = 결과온도×3 − (실내+밀가루+수돗물) = 26×3 − (24+23+15) = 78 − 62 = 16입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 28, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "슈를 구울 때 오븐 문을 너무 일찍 열면 나타나는 현상으로 가장 옳은 것은?", "c": ["부피가 더 커진다", "수증기가 빠져 반죽이 꺼지고 부피가 줄어든다", "색이 더 진해진다", "속이 더 촉촉해진다"], "a": 1, "e": "슈는 반죽 속 수증기가 팽창해 부피를 만듭니다. 굽는 초반에 문을 열면 수증기와 열이 빠져나가 반죽이 꺼지고 다시 부풀지 않습니다. 표면이 충분히 굳은 뒤에 확인합니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 29, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "굽는 동안 전분의 호화가 시작되는 온도 범위로 가장 옳은 것은?", "c": ["60~65℃", "30~35℃", "45~50℃", "90~95℃"], "a": 0, "e": "전분은 60~65℃에서 물을 흡수해 호화가 시작되고, 냉각되면서 굳어 구조를 만듭니다. 0~5℃에서는 노화가 촉진됩니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 30, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "기구등의 살균소독제로 쓰는 차아염소산나트륨의 유효염소 농도 기준으로 가장 옳은 것은?", "c": ["200mg/L 이하", "2,000mg/L 이상", "50mg/L 이상", "10,000mg/L"], "a": 0, "e": "식약처 기준으로 기구등 살균소독제의 유효염소는 200mg/L 이하로 사용합니다. 채소·과일은 100mg/L에 5분간 담근 뒤 흐르는 물에 3회 이상 헹굽니다.", "r": "[출제기준 4. 위생안전관리 3. 환경위생관리 — 소독제]"}, {"no": 31, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "전화당(전화糖)에 대한 설명으로 가장 옳은 것은?", "c": ["자당이 분해되어 포도당과 과당이 된 것으로 흡습성과 감미가 높다", "전분이 분해되어 포도당만 된 것으로 점성이 낮다", "설탕을 결정화한 것으로 아이싱에 쓴다", "유당과 맥아당이 결합한 이당류이다"], "a": 0, "e": "전화당은 자당(설탕)이 산이나 효소에 의해 분해되어 포도당과 과당이 된 것입니다. 흡습성과 감미가 자당보다 높고 결정이 생기지 않아 아이싱·캔디·과일 절임에 씁니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 32, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "베이킹파우더의 구성으로 가장 옳은 것은?", "c": ["이스트 + 설탕 + 전분", "탄산수소나트륨 + 산제 + 전분", "탄산암모늄 + 소금 + 설탕", "유화제 + 물 + 전분"], "a": 1, "e": "베이킹파우더는 탄산수소나트륨(중조)에 산제(제일인산칼슘·황산알루미늄나트륨 등)와 전분(흡습·완충)을 배합한 것입니다. 산제가 중조와 반응해 이산화탄소를 냅니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 33, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "사용수 온도를 계산할 때 식에 들어가지 않는 것은?", "c": ["실내 온도", "밀가루 온도", "수돗물 온도", "마찰계수"], "a": 2, "e": "사용수 온도 = 희망온도×3 − (실내+밀가루+마찰계수)로 구합니다. 수돗물 온도는 이 식에 들어가지 않고, 계산된 사용수 온도와 비교해 얼음 사용량을 구할 때 씁니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 34, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "퍼프페이스트리에서 3겹 접기를 4회 반복하면 겹수는?", "c": ["81겹", "12겹", "64겹", "729겹"], "a": 0, "e": "3겹 접기를 한 번 할 때마다 겹이 3배가 됩니다. 3⁴ = 81겹입니다. 6회면 3⁶ = 729겹이 됩니다.", "r": "[출제기준 2. 과자류제품 제조 4. 성형 — 제품별 성형 방법 및 특징]"}, {"no": 35, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "오븐 스프링에 대한 설명으로 가장 옳은 것은?", "c": ["굽고 난 뒤 식으면서 줄어드는 현상이다", "반죽을 냉장해 두면 생기는 수축이다", "튀길 때 기름이 튀는 현상이다", "오븐에 넣은 직후 5~10분에 반죽이 크게 부풀어 오르는 현상이다"], "a": 3, "e": "오븐 스프링은 오븐에 넣은 직후 팽창제와 수증기·거품이 한꺼번에 팽창해 부피가 크게 늘어나는 현상입니다. 이때 문을 열거나 충격을 주면 꺼지므로 주의합니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 36, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "신선 채소·과일을 염소 소독할 때의 기준으로 가장 옳은 것은?", "c": ["500mg/L에 30분 담근 뒤 그대로 사용한다", "200mg/L에 1분 담그면 충분하다", "소독 후 물로 헹구지 않는다", "100mg/L에 5분간 담근 뒤 흐르는 물에 3회 이상 헹군다"], "a": 3, "e": "채소·과일은 100mg/L 농도에 5분간 담근 뒤 흐르는 물에 3회 이상 헹굽니다. 소독 후 헹구지 않으면 잔류 염소가 남습니다.", "r": "[출제기준 4. 위생안전관리 3. 환경위생관리 — 소독제]"}, {"no": 37, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "버터와 설탕을 크림화할 때 가장 적합한 유지의 온도 범위는?", "c": ["4~8℃", "28~32℃", "35~40℃", "18~21℃"], "a": 3, "e": "유지는 18~21℃에서 가소성이 가장 커 공기를 잘 잡습니다. 너무 차가우면 덩어리지고, 28℃ 이상이면 녹아 공기가 빠져 크림화가 되지 않습니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 38, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "베이킹소다를 지나치게 많이 넣었을 때 나타나는 현상으로 가장 옳은 것은?", "c": ["단맛이 강해지고 색이 하얗게 된다", "쓴맛이 나고 제품이 노랗게 변한다", "부피가 작아지고 색이 변하지 않는다", "곰팡이가 빨리 핀다"], "a": 1, "e": "베이킹소다 과량은 알칼리성이 강해져 쓴맛(비눗맛)이 나고 노란색이 남습니다. 부족하면 부피가 작고 단단해집니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 39, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "컵 무게 40g, 컵에 물을 가득 채운 무게 240g, 같은 컵에 반죽을 가득 채운 무게 220g일 때 반죽의 비중은?", "c": ["0.9", "0.75", "1.10", "1.20"], "a": 0, "e": "비중 = (반죽+컵−컵) ÷ (물+컵−컵) = (220−40) ÷ (240−40) = 180 ÷ 200 = 0.9입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 비중]"}, {"no": 40, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "퍼프페이스트리 반죽을 만드는 중 롤인 유지가 녹아 버렸을 때 나타나는 결과로 가장 옳은 것은?", "c": ["층이 더 잘 살아 부피가 커진다", "유지가 빠져나와 반죽이 하얗게 된다", "층과 층이 붙어 부피가 커지지 않는다", "반죽이 발효되어 시큼해진다"], "a": 2, "e": "퍼프의 층은 도우와 유지가 번갈아 있어야 생깁니다. 유지가 녹아 도우에 스며들면 층이 붙어 수증기가 층을 띄우지 못합니다. 작업대·도우·유지를 차갑게 유지하고 접기 사이에 냉장 휴지를 합니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 41, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "오븐에서 케이크의 굽기 완료를 판단하는 방법으로 가장 옳은 것은?", "c": ["표면이 하얗고 눌렀을 때 자국이 남는다", "팬을 흔들었을 때 반죽이 출렁인다", "꼬치로 가운데를 찔러 반죽이 묻어나지 않고 표면이 팬에서 살짝 떨어진다", "굽기 시작한 지 5분이 지났다"], "a": 2, "e": "꼬치로 찔러 반죽이 묻어나지 않고, 표면이 팬 가장자리에서 살짝 떨어지며, 눌렀다 놓으면 되돌아오면 완료입니다. 출렁이면 덜 익은 것입니다.", "r": "[출제기준 2. 과자류제품 제조 5. 반죽 익히기 — 반죽 익히기 방법의 종류 및 특징]"}, {"no": 42, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "집단급식소에서 조리·제공한 식품의 보존식 보관 기준으로 가장 옳은 것은?", "c": ["매회 1인분씩 상온에서 24시간 보관한다", "매회 1인분 분량씩 −18℃ 이하에서 144시간 이상 보관한다", "1일 1회 100g을 72시간 보관한다", "냉장 0~10℃에서 48시간 보관한다"], "a": 1, "e": "식품위생법 제88조 제2항 제2호는 조리·제공한 식품을 매회 1인분 분량씩 144시간 이상 보관하도록 하고, 시행규칙 제95조는 −18℃ 이하를 기준으로 정합니다.", "r": "[식품위생법 제88조 제2항 제2호 · 시행규칙 제95조]"}, {"no": 43, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "유지의 ‘쇼트닝성’에 대한 설명으로 가장 옳은 것은?", "c": ["유지가 밀가루 입자를 코팅해 글루텐 형성을 막아 바삭하게 만든다", "유지가 글루텐을 강하게 만들어 쫄깃하게 만든다", "유지가 수분을 흡수해 반죽을 묽게 만든다", "유지가 전분을 호화시켜 부피를 키운다"], "a": 0, "e": "쇼트닝성은 유지가 밀가루 입자를 코팅해 물이 단백질에 닿지 못하게 함으로써 글루텐 형성을 억제하는 성질입니다. 그 결과 조직이 짧고 바삭해집니다(쿠키·파이).", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 44, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "암모니아 팽창제를 쓰기에 가장 적합한 제품은?", "c": ["두꺼운 파운드케이크", "생크림 케이크", "얇고 건조한 쿠키·크래커", "푸딩"], "a": 2, "e": "탄산암모늄·탄산수소암모늄은 열분해로 이산화탄소와 암모니아를 냅니다. 암모니아 냄새가 남을 수 있어 얇고 건조한 쿠키·크래커에 사용합니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 45, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "같은 팬에 같은 무게로 팬닝한 두 반죽 중 비중이 더 낮은 반죽으로 구운 제품의 특징으로 가장 옳은 것은?", "c": ["기공이 조밀하고 조직이 치밀하다", "무게에 비해 부피가 작고 단단하다", "부피가 크고 기공이 커서 조직이 거칠다", "오븐에서 거의 부풀지 않는다"], "a": 2, "e": "비중이 낮다는 것은 반죽에 공기가 많이 들어갔다는 뜻입니다. 같은 무게라도 부피가 크고 기공이 굵어 조직이 거칠어집니다. 반대로 비중이 높으면 조밀하고 무겁습니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 비중]"}, {"no": 46, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "파트 쉬크레(타르트 반죽)에 대한 설명으로 가장 옳은 것은?", "c": ["이스트를 넣어 발효시키는 반죽이다", "달걀을 넣어 만드는 단 타르트 반죽으로, 블렌딩법으로 만들어 글루텐을 최소화한다", "달걀 없이 물로만 반죽하는 파이 반죽이다", "머랭을 넣어 부피를 키우는 반죽이다"], "a": 1, "e": "파트 쉬크레는 달걀을 넣은 단(달콤한) 타르트 반죽이고, 파트 브리제는 달걀 없이 버터로 결합한 파이 반죽입니다. 둘 다 블렌딩법으로 글루텐을 최소화해 바삭하게 만듭니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 47, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "케이크를 냉장고에 보관할 때 오히려 더 굳는 이유로 가장 옳은 것은?", "c": ["냉장고 안의 습도가 높기 때문이다", "전분의 노화가 0~5℃에서 가장 빠르게 일어나기 때문이다", "설탕이 결정화되기 때문이다", "유지가 산패하기 때문이다"], "a": 1, "e": "전분 노화는 0~5℃에서 가장 빠릅니다. 냉장 보관은 크림·유제품의 위생에는 필요하지만, 노화를 막으려면 −18℃ 이하 냉동이나 60℃ 이상 보온, 밀봉이 효과적입니다.", "r": "[출제기준 3. 제품저장관리 2. 제품의 저장 및 유통 — 저장방법의 종류 및 특징]"}, {"no": 48, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "식중독이 발생했을 때 보관·사용 중인 식품의 처리로 가장 옳은 것은?", "c": ["즉시 전부 폐기한다", "냉동 보관 후 다시 사용한다", "역학조사가 완료될 때까지 원상태로 보존한다", "세척해서 판매한다"], "a": 2, "e": "식품위생법 제44조 제1항 제6호는 식중독 발생 시 보관·사용 중인 식품을 역학조사가 완료될 때까지 원상태로 보존하도록 정합니다. 원인 규명을 위한 것입니다.", "r": "[식품위생법 제44조 제1항 제6호]"}, {"no": 49, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "버터의 일반적인 조성으로 가장 옳은 것은?", "c": ["유지방 100%, 수분 0%", "유지방 약 82%, 수분 약 16%", "유지방 약 50%, 수분 약 45%", "유지방 약 30%, 단백질 약 60%"], "a": 1, "e": "버터는 유지방 약 82%, 수분 약 16%, 나머지가 단백질·염 등입니다. 쇼트닝은 유지방 100%, 마가린은 유지방 80% 이상·수분 16% 이하입니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 50, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "초콜릿 템퍼링에 대한 설명으로 가장 옳은 것은?", "c": ["녹인 뒤 27℃ 안팎까지 내렸다가 31~32℃에서 작업한다", "녹인 뒤 바로 45℃에서 작업한다", "냉동실에서 굳혀 바로 사용한다", "물을 5% 넣어 점도를 낮춘 뒤 사용한다"], "a": 0, "e": "다크 초콜릿은 45~50℃로 녹이고 27℃ 안팎까지 내린 뒤 31~32℃에서 작업합니다. 이 과정으로 카카오버터가 안정한 결정을 만들어 광택과 바삭함이 생깁니다. 수분이 들어가면 점도가 올라 작업이 어려워집니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 51, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스펀지케이크, 옐로 레이어 케이크, 파운드케이크를 반죽 비중이 낮은 것부터 높은 순으로 나열한 것은?", "c": ["파운드케이크 → 옐로 레이어 케이크 → 스펀지케이크", "스펀지케이크 → 파운드케이크 → 옐로 레이어 케이크", "옐로 레이어 케이크 → 스펀지케이크 → 파운드케이크", "스펀지케이크 → 옐로 레이어 케이크 → 파운드케이크"], "a": 3, "e": "스펀지케이크 0.45~0.55, 옐로 레이어 케이크 0.75~0.85, 파운드케이크 0.80~0.90 순입니다. 거품으로 부피를 얻는 스펀지가 가장 가볍고, 유지가 많은 파운드가 가장 무겁습니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 비중]"}, {"no": 52, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "쿠키 반죽을 냉장고에서 차갑게 굳힌 뒤 구우면 나타나는 변화로 가장 옳은 것은?", "c": ["퍼지는 정도가 커진다", "부피가 커지고 갈색이 빨리 난다", "유지가 분리되어 기름이 흐른다", "퍼지는 정도가 줄어들고 모양이 유지된다"], "a": 3, "e": "반죽을 차갑게 하면 유지가 굳어 오븐에서 녹는 시간이 늦어지므로 퍼짐이 줄고 모양이 유지됩니다. 반대로 반죽이 따뜻하면 유지가 빨리 녹아 넓게 퍼집니다.", "r": "[출제기준 2. 과자류제품 제조 4. 성형 — 제품별 성형 방법 및 특징]"}, {"no": 53, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "포장재 중 빛·산소·수분 차단성이 가장 뛰어난 것은?", "c": ["OPP 필름", "종이 상자", "PET 용기", "알루미늄 증착 필름"], "a": 3, "e": "알루미늄 증착 필름은 빛·산소·수분을 모두 잘 막아 초콜릿·견과처럼 산패에 민감한 제품에 적합합니다. OPP·PET는 투명하고 산소 차단성이 약하며, 종이는 방습성이 낮습니다.", "r": "[출제기준 3. 제품저장관리 1. 제품의 냉각 및 포장 — 포장재별 특성]"}, {"no": 54, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "제품 표시에서 ‘유통기한’이 ‘소비기한’으로 바뀐 시점으로 가장 옳은 것은?", "c": ["2018년 1월 1일부터", "2020년 1월 1일부터", "2026년 1월 1일부터", "2023년 1월 1일부터"], "a": 3, "e": "소비기한 표시제는 2023년 1월 1일부터 전면 시행되었습니다. 현행 식품위생법 제44조도 소비기한을 기준으로 하므로, “유통기한” 표기는 현행 기준과 맞지 않습니다.", "r": "[식품위생법 제44조 제1항 제3호 · 식품 등의 표시·광고에 관한 법률 제4조]"}, {"no": 55, "s": 1, "sname": "재료① 밀가루·설탕·유지", "set": "A", "q": "유지의 산패 정도를 판정하는 지표로 가장 옳은 것은?", "c": ["수분활성도", "회분 함량", "pH", "과산화물가"], "a": 3, "e": "유지의 산패는 과산화물가(POV)로 판정합니다. 지방산이 산화되어 과산화물이 늘면 냄새와 맛이 나빠집니다. 수분활성도는 미생물 증식, 회분은 밀가루 정제도, pH는 산도의 지표입니다.", "r": "[출제기준 3. 제품저장관리 2. 제품의 저장 및 유통 — 변질 및 오염원 관리 방법]"}, {"no": 56, "s": 2, "sname": "재료② 달걀·이스트·팽창제", "set": "A", "q": "물의 경도가 제과에 미치는 영향으로 가장 옳은 것은?", "c": ["경수는 글루텐을 약하게 해 케이크를 부드럽게 한다", "경도는 제과 제품에 영향을 주지 않는다", "경수는 글루텐을 강하게 해 케이크를 질기게 하므로 연수가 적합하다", "경수는 이스트의 활동을 촉진해 발효를 돕는다"], "a": 2, "e": "경수에 많은 칼슘·마그네슘은 글루텐을 강화합니다. 빵에는 도움이 되지만 케이크는 질겨지므로 제과에는 연수를 씁니다. 경수는 이스트 발효를 오히려 방해합니다.", "r": "[출제기준 1. 재료 준비 1. 재료 준비 및 계량 — 기초 재료과학]"}, {"no": 57, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "크림법으로 반죽할 때의 순서로 가장 옳은 것은?", "c": ["유지와 설탕을 크림화 → 달걀을 조금씩 넣어 유화 → 체 친 가루를 넣고 최소로 섞기", "가루와 유지를 먼저 섞기 → 물과 달걀 넣기 → 크림화", "달걀과 설탕을 거품 → 가루 → 녹인 유지", "모든 재료를 한 번에 넣고 고속으로 믹싱"], "a": 0, "e": "크림법은 유지와 설탕을 먼저 크림화해 공기를 넣고, 달걀을 조금씩 넣어 유화한 뒤, 체 친 가루를 넣고 최소한으로 섞습니다. 가루와 유지를 먼저 섞는 것은 블렌딩법, 한 번에 넣는 것은 원라이스법입니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 58, "s": 4, "sname": "제품별 제조이론", "set": "A", "q": "롤케이크 반죽의 적정 비중을 0.40~0.50으로 낮게 잡는 이유로 가장 옳은 것은?", "c": ["유지가 많아 무거워야 하기 때문이다", "얇게 펴서 말아야 하므로 기포가 많아 부드럽고 잘 말리기 때문이다", "굽는 시간을 늘리기 위해서이다", "설탕이 많이 들어가기 때문이다"], "a": 1, "e": "롤케이크는 얇게 펴서 말아야 합니다. 비중이 낮아 기포가 많은 가벼운 반죽이어야 말 때 터지지 않고 부드럽습니다. 비중이 높으면 말 때 갈라집니다.", "r": "[출제기준 2. 과자류제품 제조 1. 반죽 및 반죽 관리 — 반죽의 비중]"}, {"no": 59, "s": 5, "sname": "팬닝·익히기·저장", "set": "A", "q": "곰팡이가 핀 케이크를 발견했을 때 가장 옳은 처리는?", "c": ["곰팡이 부분만 떼고 나머지를 판매한다", "보이는 부분만 떼지 말고 제품 전체를 폐기한다", "곰팡이 부분을 잘라내고 다시 굽는다", "냉장 보관하면 판매할 수 있다"], "a": 1, "e": "곰팡이의 균사는 눈에 보이는 부분보다 넓게 퍼져 있고 독소를 만들 수 있습니다. 보이는 부분만 제거해도 안전하지 않으므로 제품 전체를 폐기하고 기록을 남깁니다.", "r": "[출제기준 3. 제품저장관리 1. 제품의 냉각 및 포장 — 불량제품 관리]"}, {"no": 60, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "식품위생법상 영업자·종업원의 건강진단 주기로 가장 옳은 것은?", "c": ["3년에 1회", "5년에 1회", "매년 1회", "건강진단 의무가 없다"], "a": 2, "e": "식품위생법 제40조에 따라 총리령으로 정하는 영업자·종업원은 매년 건강진단을 받아야 하며, 타인에게 위해를 끼칠 우려가 있는 질병이 있으면 식품 취급에 종사할 수 없습니다.", "r": "[식품위생법 제40조]"}];
+const AREAS = ["재료① 밀가루·설탕·유지", "재료② 달걀·이스트·팽창제", "반죽법·반죽관리", "제품별 제조이론", "팬닝·익히기·저장", "위생안전관리·법규"];
+const FREE = false;
+const PASS_COUNT = 36;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "jegwa_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: 60 * 60, started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "필기 60문항 · 60분 · 60점(36문항) · 과락 없음";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    rows.push({name, total:qs.length, correct});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const correct = rows.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const score = Math.round(correct / total * 1000) / 10;
+  const pass = correct >= PASS_COUNT;
+  state.best = Math.round(score);
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, score, pass, correct, total, auto);
+}
+
+function renderResult(rows, score, pass, correct, total, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${r.total? Math.round(r.correct/r.total*100) : "-"}</td>
+      <td>${r.total? (r.correct/r.total >= 0.4 ? "OK" : "취약") : "-"}</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = PASS_COUNT - correct;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${score}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 합격선 ${PASS_COUNT}문항(60점) · 과락 없음</small>
+    </div>
+    <div class="card">
+      <h2>영역별 정답</h2>
+      <table><thead><tr><th>영역</th><th>정답</th><th>정답률</th><th>40%</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need>0 ? `합격까지 <b>${need}문항</b>이 모자랍니다.` : `합격선을 ${correct-PASS_COUNT}문항 넘었습니다.`}
+      ‘40%’는 과락이 아니라 영역별 참고 표시입니다 — 실제 시험에는 과락이 없습니다.</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>영역을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다. 과락은 없지만 약한 영역을 표시해 둡니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}영역</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 60*60;
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:60*60, started:null };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("startExam").textContent = "실전 모의고사 시작 · 60문항 60분";
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 제과기능사 필기 오프라인 CBT<br>
+출제기준: 한국산업인력공단 큐넷 제과기능사(2026.1.1.~2027.12.31.) · 식품위생법 2026.10.8. 시행 · 표시광고법 2026.11.27. 시행</footer>
+</body>
+</html>

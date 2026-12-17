@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>2027 정보처리기사 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#DED6C6; --accent:#1F5A8E; --accent-soft:#E4EDF5; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F3E9;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#14395C;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">2027 정보처리기사 필기 CBT<small id="modeLabel">2027 정보처리기사 필기 · 40문항 · 60분</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <!-- HOME -->
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">2027 정보처리기사 필기</div>
+        <small>소프트웨어 개발 · 데이터베이스 구축 · 프로그래밍 언어 활용 · 정보시스템 구축 관리 40문항 · 60분 · <b>과목당 40점(4문항) 이상 + 평균 60점(24문항) 이상</b> · 과락 있음</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 40문항 60분</button>
+        <div style="height:8px"></div>
+        <button class="btn secondary" id="startShort">핵심 20문항 · 30분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 실전 40문항은 과목당 10문항(1문항 10점), 핵심 20문항은 과목당 5문항(1문항 20점)입니다.<br>
+        · 실제 시험(80문항·120분)의 1/2·1/4 스케일로, 문항당 시간 배분(90초)은 같습니다.<br>
+        · <b>과목당 40점 미만이면 평균이 60점을 넘어도 불합격</b>입니다(실제 기준과 같음).<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 40</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "UML 다이어그램 중 클래스의 속성(Attribute)과 연산(Operation), 클래스 사이의 연관·집합·합성 관계를 표현하는 것은?", "c": ["클래스 다이어그램", "유스케이스 다이어그램", "시퀀스 다이어그램", "상태 다이어그램"], "a": 0, "e": "클래스 다이어그램은 시스템을 구성하는 클래스와 그 속성·연산, 클래스 간의 관계(연관·집합·합성·일반화·의존)를 표현한다. 유스케이스 다이어그램은 사용자(액터)와 시스템 기능의 관계, 시퀀스 다이어그램은 시간 순서에 따른 객체 간 메시지 교환, 상태 다이어그램은 객체의 상태 변화를 표현한다.", "r": "2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 2. 분석모델 확인 (모델링 기법·UML)"}, {"no": 2, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "모듈 간 결합도가 가장 낮아(가장 바람직해) 좋은 설계로 평가되는 것은?", "c": ["스탬프 결합도", "자료 결합도", "제어 결합도", "공통 결합도"], "a": 1, "e": "결합도는 약한 것에서 강한 것 순으로 자료 → 스탬프 → 제어 → 외부 → 공통 → 내용 결합도다. 자료 결합도는 모듈 간에 단순한 데이터(매개변수)만 주고받는 경우로 가장 약하다. 스탬프 결합도는 배열·구조체 전체를, 제어 결합도는 제어 신호(플래그)를 넘기는 경우다.", "r": "2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (결합도)"}, {"no": 3, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "모듈 내부의 모든 요소가 단 하나의 기능을 수행하기 위해 긴밀하게 관련된 경우로, 가장 높은 응집도는?", "c": ["기능적 응집도", "순차적 응집도", "통신적 응집도", "절차적 응집도"], "a": 0, "e": "응집도는 우연적 → 논리적 → 시간적 → 절차적 → 통신적 → 순차적 → 기능적 응집도의 순으로 강해지며 기능적 응집도가 가장 높다. 순차적 응집도는 한 요소의 출력이 다음 요소의 입력으로 쓰이는 경우다.", "r": "2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (응집도)"}, {"no": 4, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "GoF 디자인 패턴 23종 중 구조(Structural) 패턴에 속하지 않는 것은?", "c": ["Builder", "Adapter", "Bridge", "Facade"], "a": 0, "e": "Builder는 객체 생성 과정과 표현을 분리하는 생성(Creational) 패턴이다. 구조 패턴 7종은 Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy이며, 생성 패턴 5종은 Abstract Factory, Builder, Factory Method, Prototype, Singleton이다.", "r": "2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 2. 객체지향 설계 (디자인패턴)"}, {"no": 5, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "익스트림 프로그래밍(XP)의 5가지 가치에 해당하지 않는 것은?", "c": ["계획", "의사소통", "단순성", "용기"], "a": 0, "e": "XP의 5대 가치는 의사소통(Communication), 단순성(Simplicity), 용기(Courage), 존중(Respect), 피드백(Feedback)이다. '계획'은 XP의 실천 방법인 '계획 세우기(Planning Game)'에 나오는 말이지 가치가 아니다.", "r": "2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 1. 요구사항 확인 (애자일) (애자일)"}, {"no": 6, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "노드가 6개, 간선이 8개이고 의사결정 노드가 3개인 제어 흐름 그래프의 McCabe 순환 복잡도 V(G)는?", "c": ["4", "2", "3", "5"], "a": 0, "e": "V(G) = E − N + 2 = 8 − 6 + 2 = 4이고, 의사결정 노드 기준 V(G) = P + 1 = 3 + 1 = 4로 같다. 기초 경로 검사에서는 최소 4개의 독립 경로를 테스트해야 한다.", "r": "2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 지식 체계·화이트박스 테스트)"}, {"no": 7, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "소프트웨어 아키텍처의 4+1 뷰에서 동시성, 성능, 확장성 등 실행 중 품질 속성을 다루는 뷰는?", "c": ["논리 뷰", "개발(구현) 뷰", "물리(배치) 뷰", "프로세스 뷰"], "a": 3, "e": "4+1 뷰는 논리 뷰(기능), 프로세스 뷰(동시성·성능·확장성), 개발 뷰(모듈 구성), 물리 뷰(배치·통신), 그리고 이들을 연결하는 시나리오(유스케이스) 뷰로 구성된다.", "r": "2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (소프트웨어 아키텍처)"}, {"no": 8, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "중앙 서버의 저장소를 개발자 각자의 컴퓨터에 그대로 복제하여, 인터넷 연결 없이도 커밋할 수 있는 분산 버전 관리 도구는?", "c": ["CVS", "Git", "SVN", "RCS"], "a": 1, "e": "Git은 분산 버전 관리 시스템으로, 모든 이력을 포함한 저장소를 각 개발자가 복제해 오프라인에서도 커밋·분기할 수 있다. CVS·SVN은 중앙 집중식 버전 관리 도구이고 RCS는 단일 파일 단위의 초기 버전 관리 도구다.", "r": "2027 출제기준 · 소프트웨어 개발 > 6. 통합 구현 > 2. 통합 구현 관리 (형상관리 도구)"}, {"no": 9, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "입력값의 유효 범위가 1 ≤ x ≤ 100일 때, 경계값 분석(Boundary Value Analysis)으로 선정하는 값으로 옳지 않은 것은?", "c": ["0", "1", "101", "50"], "a": 3, "e": "경계값 분석은 경계 바로 위·경계·경계 바로 아래 값을 선택한다. 1 ≤ x ≤ 100이면 0, 1, 100, 101이 경계값이다. 50은 경계가 아니라 동등 분할(Equivalence Partitioning)에서 대표값으로 고를 수 있는 값이다.", "r": "2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 지식 체계·블랙박스 테스트)"}, {"no": 10, "s": 1, "sname": "소프트웨어 개발", "set": "A", "q": "LOC 기법으로 LOC 20,000, 개발자 4명, 개발자 1인당 월 생산성 400 LOC/인월일 때 개발 기간은?", "c": ["10개월", "15개월", "12.5개월", "25개월"], "a": 2, "e": "노력(인월) = LOC ÷ 생산성 = 20,000 ÷ 400 = 50인월. 개발 기간 = 노력 ÷ 인원 = 50 ÷ 4 = 12.5개월이다.", "r": "2027 출제기준 · 소프트웨어 개발 > 5. 소프트웨어개발 방법론 활용 > 1. 소프트웨어개발 방법론 선정 (비용산정 모델)"}, {"no": 11, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL의 실행 결과로 반환되는 행 수는?\nSELECT dept_id, COUNT(*) AS cnt FROM emp WHERE salary >= 300 GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id", "c": ["1", "2", "4", "3"], "a": 3, "e": "WHERE salary >= 300을 먼저 적용하면 급여가 NULL인 한지민이 빠지고, dept_id별로 묶으면 10번 2명(김민수·임수아), 20번 3명(이서연·박지훈·정도현), 30번 2명(최수아·오세훈), 50번 1명(윤도현)이다. HAVING COUNT(*) >= 2로 50번을 제외하면 3행(10번 2명 / 20번 3명 / 30번 2명)이 남는다.", "r": "2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (DML·그룹 함수)"}, {"no": 12, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL의 실행 결과는?\nSELECT COUNT(*) FROM emp e LEFT JOIN dept d ON e.dept_id = d.dept_id WHERE d.dept_id IS NULL", "c": ["0", "2", "10", "1"], "a": 3, "e": "LEFT JOIN은 왼쪽 테이블(emp)의 모든 행을 유지하고, dept에 짝이 있으면 dept 열을 채워 준다. dept_id = 50인 윤도현만 dept에 일치하는 행이 없어 d.dept_id가 NULL이 된다. 그래서 결과는 1이다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (조인)"}, {"no": 13, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "릴레이션 R(A, B, C, D)에서 함수 종속 AB→C, C→D, D→A가 성립할 때, 후보키(기본키로 선택할 수 있는 키)가 아닌 것은?", "c": ["CD", "AB", "BC", "BD"], "a": 0, "e": "함수 종속으로 폐포를 구하면 AB→C→D로 ABCD, BC→D→A로 ABCD, BD→A→C로 ABCD가 된다. 따라서 후보키는 AB, BC, BD 세 가지다. CD는 C→D→A까지는 나오지만 B를 결정하지 못하므로 후보키가 아니다.", "r": "2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (키 종류·데이터베이스 정규화)"}, {"no": 14, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "릴레이션 R(A, B, C)에 함수 종속 A→B, B→C가 성립하고 후보키가 A일 때, 이 릴레이션에 대한 설명으로 옳은 것은?", "c": ["제1정규형이지만 제2정규형은 아니다", "제3정규형이지만 BCNF는 아니다", "제3정규형과 BCNF를 모두 만족한다", "제2정규형이지만 제3정규형은 아니다"], "a": 3, "e": "후보키가 A 하나이므로 후보키의 일부에 종속되는 비주요 속성이 없다 → 제2정규형을 만족한다. 그러나 A→B, B→C로 C가 A에 이행적 함수 종속(A→B→C)되며 B는 후보키가 아니므로 제3정규형은 아니다. 제3정규형이 되려면 R을 R1(A, B)과 R2(B, C)로 분해해야 한다.", "r": "2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (데이터베이스 정규화)"}, {"no": 15, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "트랜잭션의 특성 중 '트랜잭션이 성공적으로 완료되면 그 결과가 영구적으로 보존되어야 한다'에 해당하는 것은?", "c": ["지속성(Durability)", "원자성(Atomicity)", "일관성(Consistency)", "격리성(Isolation)"], "a": 0, "e": "ACID 특성: 원자성은 전부 또는 전무(all or nothing), 일관성은 트랜잭션 전후 데이터의 일관성 유지, 격리성은 실행 중인 트랜잭션의 결과가 다른 트랜잭션에 보이지 않음, 지속성은 완료된 결과가 영구적으로 보존됨이다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (트랜잭션)"}, {"no": 16, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "다음 중 DDL(데이터 정의어)에 속하지 않는 것은?", "c": ["CREATE", "ALTER", "DROP", "DELETE"], "a": 3, "e": "DDL은 데이터 구조를 정의하는 CREATE(생성), ALTER(변경), DROP(삭제), TRUNCATE(내용 삭제), RENAME 등이다. DELETE는 데이터를 조작하는 DML(INSERT, UPDATE, DELETE, SELECT)이다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (DDL)"}, {"no": 17, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "다음 중 뷰(VIEW)에 대한 설명으로 옳지 않은 것은?", "c": ["뷰는 데이터의 논리적 독립성을 제공한다", "뷰는 하나 이상의 기본 테이블에서 유도된 가상 테이블이다", "뷰를 이용하면 데이터 접근을 제한할 수 있다", "뷰는 SELECT만 가능하고 INSERT·UPDATE·DELETE는 전혀 할 수 없다"], "a": 3, "e": "뷰는 기본 테이블에서 유도된 가상 테이블로 논리적 독립성과 접근 제한(보안)을 제공한다. 뷰에 INSERT·UPDATE·DELETE도 조건을 만족하면(예: 기본키를 포함하고 한 테이블만 참조) 수행할 수 있으므로 '전혀 할 수 없다'는 설명이 틀리다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (뷰)"}, {"no": 18, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL에서 UNION ALL의 결과 행 수는?\nSELECT dept_id FROM emp WHERE salary >= 400 UNION ALL SELECT dept_id FROM dept WHERE dept_id <= 20", "c": ["3", "4", "5", "7"], "a": 2, "e": "첫 SELECT는 salary >= 400인 이서연(20), 정도현(20), 오세훈(30)의 3행, 두 번째 SELECT는 dept_id <= 20인 10, 20의 2행이다. UNION ALL은 중복을 제거하지 않으므로 3 + 2 = 5행이다. 같은 문장을 UNION으로 바꾸면 중복을 제거해 (10, 20, 30)의 3행만 남는다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (집합 연산자)"}, {"no": 19, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL에서 급여가 320인 사원(윤도현)의 DENSE_RANK() 결과값은?\nSELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS dr FROM emp WHERE salary IS NOT NULL", "c": ["6", "7", "8", "9"], "a": 1, "e": "salary 내림차순 순위는 450(1), 420(2), 410(3), 390(4), 380(5), 350(6·6 동점), 320, 280이다. DENSE_RANK()는 동점자에게 같은 순위를 주고 다음 순위를 건너뛰지 않으므로 320은 7위다. RANK()라면 동점 2명 다음을 건너뛰어 8위가 된다.", "r": "2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (윈도우 함수)"}, {"no": 20, "s": 2, "sname": "데이터베이스 구축", "set": "A", "q": "분산 데이터베이스에서 데이터가 실제로 어느 사이트에 저장되어 있는지 사용자가 알 필요 없이 질의할 수 있는 성질은?", "c": ["중복 투명성(Replication Transparency)", "병행 투명성(Concurrency Transparency)", "장애 투명성(Failure Transparency)", "위치 투명성(Location Transparency)"], "a": 3, "e": "위치 투명성은 데이터의 물리적 위치를 몰라도 사용할 수 있는 성질, 중복 투명성은 데이터가 여러 곳에 복제되어 있어도 하나처럼 쓰는 성질, 병행 투명성은 동시 트랜잭션이 충돌 없이 수행되는 성질, 장애 투명성은 일부 사이트의 장애가 전체에 보이지 않는 성질이다.", "r": "2027 출제기준 · 데이터베이스 구축 > 4. 물리 데이터베이스 설계 > 1. 물리요소 조사 분석 (분산 데이터베이스)"}, {"no": 21, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 C 프로그램의 실행 결과는? (printf는 표준 출력)\nint a = 0x3C, b = 0x0F;\nprintf(\"%d %d\", a & b, a ^ b);", "c": ["12 63", "60 15", "12 51", "51 12"], "a": 2, "e": "0x3C = 60 = 0011 1100(2), 0x0F = 15 = 0000 1111(2)이다. AND(&) = 0000 1100 = 12, XOR(^) = 0011 0011 = 51 = 51이다. OR(|)라면 0011 1111 = 63이 된다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·연산자)"}, {"no": 22, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 C 프로그램의 실행 결과는?\nint arr[5] = {10, 20, 30, 40, 50};\nint *p = arr;\nprintf(\"%d %d\", *(p + 2), p[4] - *p);", "c": ["30 50", "20 40", "30 40", "30 10"], "a": 2, "e": "p는 arr[0]을 가리킨다. *(p + 2)는 arr[2] = 30, p[4] - *p는 arr[4] - arr[0] = 50 - 10 = 40이다. 배열 이름은 첫 원소의 주소이고, p[i]는 *(p + i)와 같다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·자료구조)"}, {"no": 23, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 C 프로그램의 실행 결과는?\nint a = 7, b = 3;\nprintf(\"%d %d %.1f\", a / b, a % b, (double)a / b);", "c": ["2 1 2.5", "2 1 2.3", "3 1 2.3", "2.3 1 2.3"], "a": 1, "e": "정수끼리의 나눗셈 a / b는 소수 부분을 버려 2, 나머지 a % b는 1이다. (double)a / b는 a를 실수로 바꾼 뒤 나눠 2.333...이 되고 %.1f로 소수 첫째 자리까지 반올림해 2.3이 출력된다. C에서 음수 나눗셈은 0 쪽으로 버리므로 -7 / 2 = -3, -7 % 2 = -1이다(Python과 다름).", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (연산자)"}, {"no": 24, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 C 프로그램의 실행 결과는?\nint f(int n) { return n <= 1 ? n : f(n - 1) + f(n - 2); }\nprintf(\"%d\", f(6));", "c": ["5", "8", "13", "21"], "a": 1, "e": "f(0)=0, f(1)=1이고 f(n)=f(n-1)+f(n-2)이므로 f(2)=1, f(3)=2, f(4)=3, f(5)=5, f(6)=8이다. 피보나치 수열을 재귀로 구현한 것이다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (절차적 프로그래밍 언어)"}, {"no": 25, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 Java 프로그램의 실행 결과는?\nclass A { public int x() { return 1; } }\nclass B extends A { public int x() { return super.x() + 2; } }\nclass Main { public static void main(String[] args) { A a = new B(); System.out.println(a.x()); } }", "c": ["1", "2", "3", "4"], "a": 2, "e": "A 타입 변수 a에 B 객체를 대입해도 x()는 객체의 실제 타입(B)의 메서드가 호출된다(동적 바인딩·오버라이딩). B.x()는 super.x()로 부모 A.x()를 불러 1을 얻고 2를 더해 3을 반환한다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (객체지향 프로그래밍 언어)"}, {"no": 26, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 Python 프로그램의 실행 결과는?\nd = {'a': 1, 'b': 2}\nd['c'] = d.get('a', 0) + len(d)\nprint(d['c'], list(d.keys()))", "c": ["2 ['a', 'b', 'c']", "3 ['a', 'b']", "3 ['a', 'b', 'c']", "1 ['a', 'b', 'c']"], "a": 2, "e": "d.get('a', 0)은 키 'a'의 값 1을 돌려준다(키가 없을 때만 두 번째 인수를 돌려준다). len(d)는 'c'를 넣기 전에 2이므로 1 + 2 = 3이 d['c']에 저장된다. 딕셔너리는 삽입 순서를 유지하므로 list(d.keys())는 ['a', 'b', 'c']다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·자료구조)"}, {"no": 27, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "다음 Python 프로그램의 실행 결과는?\nprint(7 // 2, -7 // 2, 7 % 3, -7 % 3)", "c": ["3 -3 1 -1", "3 -4 1 -2", "3 -4 1 2", "3 -3 1 2"], "a": 2, "e": "Python의 //는 음수 쪽(아래)으로 내림하므로 7 // 2 = 3, -7 // 2 = -4다. 나머지 %의 부호는 나누는 수를 따르므로 7 % 3 = 1, -7 % 3 = 2다(7 = (-4)×3 + 2). C의 /와 %는 0 쪽으로 버려 -7 / 2 = -3, -7 % 2 = -1이므로 혼동하지 않는다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (연산자)"}, {"no": 28, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "도착 시각이 모두 0이고 실행 시간이 P1 = 8, P2 = 4, P3 = 2, P4 = 1인 프로세스들에 비선점 SJF 스케줄링을 적용할 때 평균 대기시간은?", "c": ["2.75", "4.25", "5.5", "8.5"], "a": 0, "e": "비선점 SJF는 실행 시간이 짧은 순서대로 실행하므로 실행 순서는 P4-P3-P2-P1다. 대기시간은 P4=0, P3=1, P2=3, P1=7이고 합은 11, 평균은 11 ÷ 4 = 2.75다. 도착 순서대로 실행하는 FCFS라면 평균 대기시간이 8.5이 된다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (프로세스 스케쥴링)"}, {"no": 29, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "3개의 페이지 프레임을 사용하고 참조 문자열이 1 2 3 4 1 2 5 1 2 3 4 5일 때, LRU 페이지 교체 알고리즘의 페이지 결함 횟수는?", "c": ["10", "7", "8", "9"], "a": 0, "e": "LRU는 가장 오랫동안 사용하지 않은 페이지를 교체한다. 이 참조 문자열에서 LRU의 결함은 10회다. 같은 문자열에서 FIFO는 9회, OPT(앞으로 가장 오래 쓰이지 않을 페이지 교체)는 7회다. FIFO는 프레임을 10개로 늘리면 오히려 결함이 10회로 늘어나는 벨라디(Belady)의 이상 현상이 나타난다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (메모리 관리·페이지 교체)"}, {"no": 30, "s": 3, "sname": "프로그래밍 언어 활용", "set": "A", "q": "IPv4 네트워크 192.168.10.0/26에서 호스트에 할당할 수 있는 IP 주소의 개수는?", "c": ["30", "62", "64", "126"], "a": 1, "e": "/26은 호스트 부분에 32 − 26 = 6비트를 쓰므로 전체 주소는 2^6 = 64개다. 네트워크 주소(첫 주소)와 브로드캐스트 주소(마지막 주소)는 호스트에 줄 수 없으므로 64 − 2 = 62개를 사용할 수 있다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 2. 네트워크 기초 활용 (IP)"}, {"no": 31, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "객체마다 보안 등급(기밀·대외비·일반)을 부여하고, 주체의 허가 등급과 비교해 접근을 허용하는 접근통제 방식은?", "c": ["임의적 접근통제(DAC)", "역할 기반 접근통제(RBAC)", "강제적 접근통제(MAC)", "속성 기반 접근통제(ABAC)"], "a": 2, "e": "강제적 접근통제(MAC)는 관리자가 정한 보안 등급표에 따라 주체와 객체의 등급을 비교해 강제로 접근을 결정한다. 임의적 접근통제(DAC)는 데이터 소유자가 권한을 임의로 부여하고, 역할 기반(RBAC)은 직무·역할에 권한을 부여한다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서버 접근통제)"}, {"no": 32, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "출발지 IP 주소를 위조한 대량의 SYN 패킷을 보내 서버의 연결 대기 테이블을 고갈시키는 서비스 거부 공격은?", "c": ["스니핑(Sniffing)", "스푸핑(Spoofing)", "백도어(Backdoor)", "SYN 플러딩(SYN Flooding)"], "a": 3, "e": "SYN 플러딩은 TCP 3-way 핸드셰이크의 SYN에 대한 응답(ACK)을 받지 않고 연결 요청만 계속 보내 대기 큐를 가득 채우는 DoS 공격이다. 대응으로 SYN 쿠키, 연결 대기 시간 단축, 방화벽·IPS의 임계치 설정 등이 쓰인다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서비스 공격 유형)"}, {"no": 33, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "RSA 암호화에서 두 소수 p = 5, q = 11, 공개키 지수 e = 3을 사용할 때 개인키 지수 d는?", "c": ["13", "27", "37", "21"], "a": 1, "e": "n = p × q = 5 × 11 = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40이다. d는 e × d ≡ 1 (mod φ(n))을 만족하는 값이므로 3 × d ≡ 1 (mod 40)에서 d = 27다(3 × 27 = 81 = 2×40 + 1). 공개키는 (n, e), 개인키는 (n, d)다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)"}, {"no": 34, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "1TB 디스크 4개를 사용해 RAID 5를 구성할 때 실제로 사용할 수 있는 용량은?", "c": ["1TB", "3TB", "2TB", "4TB"], "a": 1, "e": "RAID 5는 디스크마다 패리티를 분산 저장해 디스크 1개 분량을 패리티로 쓴다. 따라서 가용 용량은 (4 − 1) × 1TB = 3TB이고, 디스크 1개가 고장 나도 데이터를 복구할 수 있다. RAID 1+0(4디스크)의 가용 용량은 2TB다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 3. HW 구축 관리 > 2. 서버장비 운영 (고가용성·스토리지)"}, {"no": 35, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "네트워크 장비의 제어 평면(Control Plane)과 데이터 평면(Data Plane)을 분리하고, 중앙 집중식 컨트롤러가 전체 흐름을 제어하는 기술은?", "c": ["NFV", "VPN", "SDN", "DAS"], "a": 2, "e": "SDN(Software Defined Networking)은 제어 평면과 데이터 평면을 분리해 소프트웨어 컨트롤러가 네트워크 전체를 중앙에서 제어하는 기술이다. NFV(Network Function Virtualization)는 방화벽·라우터 같은 네트워크 기능을 가상 머신·컨테이너로 가상화하는 기술이다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (IT 신기술 및 네트워크 장비 트렌드 정보)"}, {"no": 36, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "다음 중 암호 해시 함수(일방향 함수)가 아닌 것은?", "c": ["SHA-256", "AES", "MD5", "SHA-1"], "a": 1, "e": "SHA-256, MD5, SHA-1은 입력을 고정 길이 값으로 변환하는 해시 함수(단방향)다. AES는 대칭키 블록 암호 알고리즘이다. SHA-256의 출력은 64자리 16진수(256비트), MD5는 32자리 16진수(128비트)다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)"}, {"no": 37, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "IP 주소 192.168.1.70/27이 속한 네트워크의 네트워크 주소와 브로드캐스트 주소는?", "c": ["192.168.1.64 / 192.168.1.127", "192.168.1.32 / 192.168.1.63", "192.168.1.64 / 192.168.1.95", "192.168.1.70 / 192.168.1.95"], "a": 2, "e": "/27은 호스트 부분 5비트, 블록 크기 2^5 = 32다. 70 ÷ 32 = 2 → 블록 [64, 95]에 속하므로 네트워크 주소는 192.168.1.64, 브로드캐스트 주소는 192.168.1.95다. 사용 가능한 호스트 주소는 192.168.1.65 ~ 192.168.1.94의 30개다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 장비·IP 주소 설계)"}, {"no": 38, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "어떤 시스템의 MTBF가 990시간, MTTR이 10시간일 때 시스템 가용성(%)은?", "c": ["90.0%", "99.0%", "95.0%", "99.9%"], "a": 1, "e": "가용성 = MTBF ÷ (MTBF + MTTR) × 100 = 990 ÷ (990 + 10) × 100 = 99.0%다. MTBF(평균 고장 간격)가 길고 MTTR(평균 복구 시간)이 짧을수록 가용성이 높아진다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 3. HW 구축 관리 > 2. 서버장비 운영 (고가용성)"}, {"no": 39, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "전자서명에 대한 설명으로 옳은 것은?", "c": ["송신자의 개인키로 서명하고, 수신자가 송신자의 공개키로 검증한다", "송신자의 공개키로 서명하고, 수신자가 송신자의 개인키로 검증한다", "수신자의 개인키로 서명하고, 송신자가 수신자의 공개키로 검증한다", "대칭키 하나를 송신자와 수신자가 함께 나눠 갖고 서명·검증에 쓴다"], "a": 0, "e": "전자서명은 송신자의 개인키로 문서의 해시 값을 암호화해 붙이고, 수신자는 송신자의 공개키로 복호화해 해시 값을 비교한다. 이로써 무결성(변조 없음), 인증(송신자 확인), 부인방지가 보장된다. 기밀성을 위해서는 수신자의 공개키로 암호화한다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)"}, {"no": 40, "s": 4, "sname": "정보시스템 구축 관리", "set": "A", "q": "웹 애플리케이션에서 사용자가 입력한 값을 검증하지 않고 SQL 문에 그대로 이어 붙일 때 발생할 수 있는 공격은?", "c": ["크로스사이트 스크립팅(XSS)", "사이트 간 요청 위조(CSRF)", "디렉터리 트래버설", "SQL 인젝션"], "a": 3, "e": "SQL 인젝션은 입력값에 SQL 구문을 넣어 데이터베이스를 조회·변조하는 공격이다. 대응은 입력값 검증, Prepared Statement(매개변수 바인딩), 최소 권한 계정, 오류 메시지 노출 제한 등이다. XSS는 스크립트를 웹 페이지에 삽입하는 공격, CSRF는 로그인된 사용자의 권한으로 의도하지 않은 요청을 보내게 하는 공격이다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 1. SW개발 보안 설계 > 2. 입력데이터 검증 및 표현"}, {"no": 41, "s": 1, "sname": "소프트웨어 개발", "set": "B", "q": "UML에서 전체와 부분의 관계로, 부분 요소가 전체의 생명주기에 종속되어 전체가 사라지면 함께 사라지는 관계는?", "c": ["의존 관계(Dependency)", "연관 관계(Association)", "합성 관계(Composition)", "집합 관계(Aggregation)"], "a": 2, "e": "합성 관계(Composition)는 전체가 부분을 소유하고 부분의 생명주기가 전체에 종속된다. 집합 관계(Aggregation)는 전체와 부분의 관계이지만 부분이 전체와 독립적으로 생존할 수 있다. 예를 들어 자동차와 바퀴는 합성, 학과와 교수는 집합 관계로 많이 비유한다.", "r": "2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 2. 분석모델 확인 (모델링 기법·UML)"}, {"no": 42, "s": 1, "sname": "소프트웨어 개발", "set": "B", "q": "스크럼(Scrum)에서 제품에 필요한 요구사항을 우선순위 순으로 정리해 둔 목록은?", "c": ["스프린트 백로그", "번다운 차트", "프로덕트 타임박스", "제품 백로그"], "a": 3, "e": "제품 백로그(Product Backlog)는 제품에 필요한 모든 요구사항을 우선순위 순으로 정리한 목록이다. 스프린트 계획 회의에서 제품 백로그의 일부를 선택해 스프린트 백로그(Sprint Backlog)를 만든다. 번다운 차트는 남은 작업량을 보여 주는 그래프다.", "r": "2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 1. 요구사항 확인 (애자일) (애자일)"}, {"no": 43, "s": 1, "sname": "소프트웨어 개발", "set": "B", "q": "COCOMO 모델의 유기적(Organic) 유형에서 규모(KLOC)가 4일 때 노력은? (E = 2.4 × KLOC^1.05, 소수 첫째 자리 반올림)", "c": ["8.4", "9.6", "10.3", "12.6"], "a": 2, "e": "E = 2.4 × 4^1.05 = 10.3인월이다. 같은 식으로 개발 기간 D = 2.5 × E^0.38 = 6.1개월, 필요 인원 E ÷ D = 1.7명으로 추정한다.", "r": "2027 출제기준 · 소프트웨어 개발 > 5. 소프트웨어개발 방법론 활용 > 1. 소프트웨어개발 방법론 선정 (비용산정 모델)"}, {"no": 44, "s": 1, "sname": "소프트웨어 개발", "set": "B", "q": "애플리케이션 테스트 레벨을 개발 진행 순서대로 바르게 나열한 것은?", "c": ["단위 → 시스템 → 통합 → 인수", "단위 → 통합 → 시스템 → 인수", "통합 → 단위 → 인수 → 시스템", "시스템 → 단위 → 통합 → 인수"], "a": 1, "e": "테스트는 단위 테스트(모듈 단위) → 통합 테스트(모듈 간 인터페이스) → 시스템 테스트(전체 시스템 요구사항) → 인수 테스트(사용자 요구사항) 순으로 수행한다. 인수 테스트에는 알파·베타 테스트가 있다.", "r": "2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 레벨)"}, {"no": 45, "s": 1, "sname": "소프트웨어 개발", "set": "B", "q": "ISO/IEC 25010의 소프트웨어 제품 품질 특성 8가지에 해당하지 않는 것은?", "c": ["이식성", "유지보수성", "호환성", "확장성"], "a": 3, "e": "ISO/IEC 25010의 8가지 품질 특성은 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성이다. 확장성은 8가지 특성에 포함되지 않는다.", "r": "2027 출제기준 · 소프트웨어 개발 > 7. 제품소프트웨어 패키징 > 2. 제품소프트웨어 매뉴얼 작성 (국제 표준 제품 품질 특성)"}, {"no": 46, "s": 2, "sname": "데이터베이스 구축", "set": "B", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\nbonus 열에는 6행만 값이 있고 4행은 NULL이다. 다음 SQL의 결과는?\nSELECT COUNT(*), COUNT(bonus) FROM emp", "c": ["10, 10", "10, 6", "6, 6", "6, 4"], "a": 1, "e": "COUNT(*)는 행 수를 세므로 NULL과 관계없이 10, COUNT(열이름)은 NULL을 제외한 값의 개수만 세므로 6다. NULL을 포함해 세려면 COUNT(COALESCE(bonus, 0))처럼 NULL을 다른 값으로 바꿔야 한다.", "r": "2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (그룹 함수·NULL 처리)"}, {"no": 47, "s": 2, "sname": "데이터베이스 구축", "set": "B", "q": "다음 중 관계 대수의 순수 관계 연산자(관계 연산자)에 해당하지 않는 것은?", "c": ["σ(셀렉션)", "π(프로젝션)", "⋈(조인)", "∪(합집합)"], "a": 3, "e": "순수 관계 연산자는 셀렉션 σ, 프로젝션 π, 조인 ⋈, 디비전 ÷의 4가지다. 합집합 ∪, 차집합 −, 교집합 ∩, 카티션 프로덕트 ×는 일반 집합 연산자다.", "r": "2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 1. 관계데이터베이스 모델 (관계대수·관계해석)"}, {"no": 48, "s": 2, "sname": "데이터베이스 구축", "set": "B", "q": "BCNF(보이스-코드 정규형)에 대한 설명으로 옳은 것은?", "c": ["모든 속성이 원자값만 가진다", "모든 결정자가 후보키다", "부분 함수 종속을 제거하면 만족한다", "다치 종속을 제거하면 만족한다"], "a": 1, "e": "BCNF는 제3정규형을 만족하면서 모든 결정자가 후보키인 정규형이다. 보기 ①은 1NF, ②는 2NF, ④는 4NF의 조건이다.", "r": "2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (데이터베이스 정규화)"}, {"no": 49, "s": 2, "sname": "데이터베이스 구축", "set": "B", "q": "트리거(Trigger)에 대한 설명으로 옳지 않은 것은?", "c": ["사용자가 직접 호출문을 써서 실행한다", "데이터의 삽입·수정·삭제 등 이벤트가 발생할 때 자동으로 실행된다", "데이터 무결성 유지와 업무 규칙 자동화에 사용된다", "트랜잭션의 일부로 실행된다"], "a": 0, "e": "트리거는 INSERT·UPDATE·DELETE 같은 이벤트가 발생하면 시스템이 자동으로 실행하는 절차형 SQL이다. 사용자가 호출문으로 직접 실행하는 것은 저장 프로시저(Stored Procedure)나 사용자 정의 함수다.", "r": "2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 1. 절차형 SQL 작성 (트리거)"}, {"no": 50, "s": 2, "sname": "데이터베이스 구축", "set": "B", "q": "시스템 카탈로그(데이터 사전)에 대한 설명으로 옳지 않은 것은?", "c": ["DBMS가 데이터베이스의 구조·제약조건 등 메타데이터를 저장한다", "사용자는 필요한 정보를 조회할 수 있다", "시스템 카탈로그의 내용은 DBMS가 자동으로 갱신한다", "사용자가 임의로 내용을 수정하거나 삭제할 수 있다"], "a": 3, "e": "시스템 카탈로그는 데이터베이스의 스키마, 테이블·열·인덱스·제약조건 등 메타데이터를 보관하는 시스템 테이블이다. 내용은 DBMS가 자동으로 갱신하며 사용자는 조회만 할 수 있고 임의로 수정·삭제할 수 없다.", "r": "2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (데이터 사전)"}, {"no": 51, "s": 3, "sname": "프로그래밍 언어 활용", "set": "B", "q": "다음 C 프로그램의 실행 결과는?\nint n = 3, s = 0;\nswitch (n) {\ncase 1: s += 1;\ncase 2: s += 2;\ncase 3: s += 3;\ndefault: s += 4;\n}\nprintf(\"%d\", s);", "c": ["3", "7", "4", "10"], "a": 1, "e": "switch 문은 case 3에서 시작하지만 break가 없으므로 바로 아래 default까지 이어서 실행(fall-through)된다. s = 3 + 4 = 7이다. 각 case 끝에 break가 있었다면 3이 출력된다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (절차적 프로그래밍 언어)"}, {"no": 52, "s": 3, "sname": "프로그래밍 언어 활용", "set": "B", "q": "다음 Java 프로그램의 실행 결과는?\nString s = \"KORENART\";\nSystem.out.println(s.substring(2, 5) + \"-\" + s.length());", "c": ["REN-8", "REN-9", "ORE-8", "KEN-8"], "a": 0, "e": "Java의 substring(begin, end)는 begin 이상 end 미만(끝 인덱스 제외)의 문자열을 잘라낸다. 인덱스 2, 3, 4는 R, E, N이므로 'REN'이고, \"KORENART\"의 length()는 8이므로 'REN-8'이 출력된다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 3. 라이브러리 활용 (데이터 입출력·문자열 라이브러리)"}, {"no": 53, "s": 3, "sname": "프로그래밍 언어 활용", "set": "B", "q": "다음 Python 프로그램의 실행 결과는?\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x, len(set(x)))", "c": ["[1, 2, 3, 4] 4", "[1, 2, 3] 3", "[1, 2, 3, 4] 3", "[1, 2, 3] 4"], "a": 0, "e": "y = x는 리스트를 복사하는 것이 아니라 같은 리스트 객체를 가리키게 한다(얕은 참조). 따라서 y.append(4)는 x도 바꿔 [1, 2, 3, 4]가 된다. set(x)는 중복을 없앤 집합 {1, 2, 3, 4}이므로 len은 4다. 복사본을 만들려면 x.copy()나 x[:]를 쓴다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·변수)"}, {"no": 54, "s": 3, "sname": "프로그래밍 언어 활용", "set": "B", "q": "도착 시각이 모두 0이고 실행 시간이 P1 = 5, P2 = 3, P3 = 2인 프로세스에 시간 할당량 2인 라운드 로빈(RR)을 적용할 때 평균 반환시간은? (도착 순서 P1, P2, P3)", "c": ["8.33", "7.33", "9.00", "10.00"], "a": 0, "e": "실행 순서는 P1(0~2)→P2(2~4)→P3(4~6)→P1(6~8)→P2(8~9)→P1(9~10)이다. 완료 시각은 P3 = 6, P2 = 9, P1 = 10이므로 반환시간(완료 − 도착)은 6, 9, 10이고 평균은 25 ÷ 3 = 8.33다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (프로세스 스케쥴링)"}, {"no": 55, "s": 3, "sname": "프로그래밍 언어 활용", "set": "B", "q": "OSI 7계층 중 전송 계층(4계층)에서 동작하는 프로토콜이 아닌 것은?", "c": ["TCP", "UDP", "SCTP", "ICMP"], "a": 3, "e": "전송 계층(4계층) 프로토콜에는 TCP, UDP, SCTP 등이 있다. ICMP는 네트워크 계층(3계층)에서 오류 보고와 상태 진단(예: ping)에 쓰이는 프로토콜이다.", "r": "2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 2. 네트워크 기초 활용 (OSI 계층형 모델)"}, {"no": 56, "s": 4, "sname": "정보시스템 구축 관리", "set": "B", "q": "다음 중 네트워크 계층(OSI 3계층)에서 동작하며 서로 다른 네트워크를 연결해 경로를 선택하는 장비는?", "c": ["스위치", "브리지", "라우터", "리피터"], "a": 2, "e": "라우터는 OSI 3계층(네트워크 계층)에서 IP 주소를 바탕으로 최적 경로를 선택해 패킷을 전달하는 장비다. 스위치(2계층, MAC 주소), 브리지(2계층), 리피터(1계층, 신호 재생)와 구분한다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 장비)"}, {"no": 57, "s": 4, "sname": "정보시스템 구축 관리", "set": "B", "q": "IPv4 서브네트워크 192.168.1.0/28에서 호스트에 할당할 수 있는 IP 주소의 개수는?", "c": ["16", "30", "14", "62"], "a": 2, "e": "/28은 호스트 부분이 32 − 28 = 4비트이므로 전체 주소는 2^4 = 16개다. 네트워크 주소와 브로드캐스트 주소 2개를 빼면 사용 가능한 호스트 주소는 14개다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 구축 관리·IP 주소)"}, {"no": 58, "s": 4, "sname": "정보시스템 구축 관리", "set": "B", "q": "정보보안의 3대 요소(CIA)에 해당하지 않는 것은?", "c": ["기밀성(Confidentiality)", "부인방지(Non-repudiation)", "무결성(Integrity)", "가용성(Availability)"], "a": 1, "e": "정보보안의 3대 요소는 기밀성(인가받지 않은 사용자에게 정보가 노출되지 않음), 무결성(정보가 변경·훼손되지 않음), 가용성(필요한 때 정보·시스템을 쓸 수 있음)이다. 부인방지는 인증·전자서명에서 다루는 확장 요소로 CIA 3요소에는 들지 않는다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (보안 아키텍처)"}, {"no": 59, "s": 4, "sname": "정보시스템 구축 관리", "set": "B", "q": "네트워크를 통해 오가는 데이터 패킷을 몰래 가로채 내용을 훔쳐보는 공격은?", "c": ["스푸핑(Spoofing)", "서비스 거부(DoS)", "스니핑(Sniffing)", "랜섬웨어"], "a": 2, "e": "스니핑은 네트워크 상의 패킷을 도청해 계정·비밀번호 같은 정보를 빼내는 수동적 공격이다. 스푸핑은 출발지 IP·MAC 주소 등을 위장해 다른 시스템인 척하는 공격이다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서비스 공격 유형)"}, {"no": 60, "s": 4, "sname": "정보시스템 구축 관리", "set": "B", "q": "다음 중 머신러닝의 학습 방법에 해당하지 않는 것은?", "c": ["강제 학습", "지도 학습", "비지도 학습", "강화 학습"], "a": 0, "e": "머신러닝은 정답(레이블)이 있는 데이터로 배우는 지도 학습, 정답 없이 구조·군집을 찾는 비지도 학습, 보상을 최대화하도록 시행착오로 배우는 강화 학습으로 나뉜다. '강제 학습'이라는 학습 방법은 없다.", "r": "2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 2. SW 구축 관리 > 1. IT 신기술 및 SW 개발 트렌드 정보"}];
+const SUBJECTS = ["소프트웨어 개발", "데이터베이스 구축", "프로그래밍 언어 활용", "정보시스템 구축 관리"];
+const SETS = {"A": {"name": "실전 모의고사", "limit": 60, "desc": "과목당 10문항 · 60분 · 실제 시험(80문항·120분)의 1/2 스케일"}, "B": {"name": "핵심 20문항", "limit": 30, "desc": "과목당 5문항 · 30분 · 취약 포인트 집중"}};
+const FREE = false;
+const LIMIT_MIN = 60;
+const APP_TITLE = "2027 정보처리기사 필기 오프라인 CBT 60문항";
+const STORE_KEY = "eip2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: LIMIT_MIN * 60, setKey: "A", started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, setKey:"A", limit: LIMIT_MIN };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home") renderHome();
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function startSession(list, mode, setKey, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, setKey, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true; state.setKey = setKey; state.startedAt = Date.now();
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    if(state.setKey!==setKey){ state.setKey = setKey; state.remaining = limitMin*60; }
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = (setKey==="A"?"실전 모의고사 · 40문항 · 60분":"핵심 20문항 · 30분");
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function subjectRows(list){
+  const rows = [];
+  SUBJECTS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    const score = qs.length ? Math.round(correct/qs.length*100) : null;
+    rows.push({name, total:qs.length, correct, score});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = subjectRows(view.list);
+  const scored = rows.filter(r=>r.score!==null);
+  const avg = scored.length ? Math.round(scored.reduce((a,b)=>a+b.score,0)/scored.length) : 0;
+  const totalCorrect = rows.reduce((a,b)=>a+b.correct,0);
+  const fail = scored.filter(r=>r.score<40).map(r=>r.name);
+  const pass = fail.length===0 && avg>=60;
+  state.best = avg;
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, avg, pass, fail, totalCorrect, view.list.length, auto);
+}
+
+function renderResult(rows, avg, pass, fail, correct, total, auto){
+  const host = document.getElementById("examBody");
+  const per = Math.round(100/total*1) ; // 표시용
+  const rowsHtml = rows.map(r=>{
+    const bad = r.score!==null && r.score<40;
+    return `<tr class="${bad?"fail":""}">
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td><b>${r.score===null?"-":r.score}</b></td>
+      <td>${bad?"<b>과락</b>":"통과"}</td></tr>`;
+  }).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = [];
+  rows.forEach(r=>{ if(r.score!==null && r.score<40) need.push(`${r.name} ${40-r.score}점`); });
+  if(avg<60) need.push(`평균 ${60-avg}점`);
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${avg}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 과목당 40점 이상 + 평균 60점 이상${fail.length?` · 과락: ${fail.join(", ")}`:""}</small>
+    </div>
+    <div class="card">
+      <h2>과목별 점수</h2>
+      <table><thead><tr><th>과목</th><th>정답</th><th>점수</th><th>과락</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need.length?`합격까지 <b>${need.join(" · ")}</b>이 모자랍니다.`:"두 과목 모두 과락선을 넘고 평균도 넘었습니다."}</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.setKey, view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.setKey, view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>과목을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다.</p></div>` +
+    SUBJECTS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}과목</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${i+1}과목 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.setKey, view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.setKey = "A"; state.remaining = 60*60;
+  startSession(QUESTIONS.filter(q=>q.set==="A"), "exam", "A", 60);
+};
+document.getElementById("startShort").onclick = ()=>{
+  state.answers = {}; state.setKey = "B"; state.remaining = 30*60;
+  startSession(QUESTIONS.filter(q=>q.set==="B"), "exam", "B", 30);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  const set = state.setKey || "A";
+  startSession(QUESTIONS.filter(q=>q.set===set), "exam", set, set==="A"?60:30);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", state.setKey||"A", 30);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:LIMIT_MIN*60, setKey:"A" };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, setKey:"A", limit:LIMIT_MIN };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome();
+if(FREE){
+  document.getElementById("startExam").textContent = "체험 15문항 풀기 · 20분";
+  document.getElementById("homeScore").textContent = "2027 정보처리기사 CBT 체험판";
+  document.querySelector("#tab-home .banner small").innerHTML = "소프트웨어 개발 · 데이터베이스 구축 · 프로그래밍 언어 활용 · 정보시스템 구축 관리 15문항 · 20분 · 정답을 고르면 즉시 해설·근거가 열립니다";
+  document.getElementById("startShort").classList.add("hide");
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 2027 정보처리기사 필기 오프라인 CBT<br>
+근거: 한국산업인력공단 「정보처리기사 출제기준(2027.1.1~2029.12.31)」 · 4과목 80문항 · 2시간 · 과목당 40점·평균 60점</footer>
+</body>
+</html>

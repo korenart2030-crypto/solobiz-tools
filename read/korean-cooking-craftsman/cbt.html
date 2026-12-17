@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>한식조리기능사 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#DED6C6; --accent:#B8402A; --accent-soft:#F3E6E0; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A; --safety:#C2761B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F1EDE2;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">한식조리기능사 CBT<small id="modeLabel">필기 60문항 · 60분 · 60점(36문항) · 과락 없음</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">한식조리기능사 필기</div>
+        <small>필기 60문항 · 60분 · <b>60점(36문항)</b> 이상 · 과락 없음</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 60문항 60분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 60문항 · 60분이며 1문항은 약 1.6667점입니다.<br>
+        · <b>100점 만점에 60점 이상(60문항 중 36문항)</b>이면 합격입니다 — <b>과락은 없습니다</b>.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 60</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "위생·식중독", "set": "A", "q": "황색포도상구균 식중독에 대한 설명으로 가장 옳은 것은?", "c": ["잠복기가 12~36시간으로 세균성 식중독 중 가장 길다", "원인 독소는 장독소로, 100℃에서 30분 가열해도 파괴되지 않는다", "혐기성 아포균으로 살균이 덜 된 통조림에서 주로 발생한다", "해수에 사는 호염성 균으로 생선회에서 주로 발생한다"], "a": 1, "e": "황색포도상구균 식중독은 독소형으로 잠복기가 1~6시간(가장 짧음)이고, 원인 독소인 장독소(엔테로톡신)는 100℃에서 30분 가열해도 파괴되지 않습니다. 그래서 재가열로 예방할 수 없고, 화농성 질환자의 손이나 오염된 음식(김밥·도시락·크림)을 통한 오염 방지가 핵심입니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 세균성 및 바이러스성 식중독]"}, {"no": 2, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "식품위생법상 식중독이 발생했을 때 영업자가 보관·사용 중인 식품에 대해 해야 할 조치로 옳은 것은?", "c": ["즉시 폐기하고 소독하여 현장을 정리한다", "역학조사가 완료될 때까지 폐기하거나 현장을 훼손하지 말고 원상태로 보존한다", "임의로 시험검사기관에 보내 결과를 기다린다", "냉장고에 넣어 두기만 하면 된다"], "a": 1, "e": "식품위생법 제44조 제1항 제6호는 식중독 발생 시 보관 또는 사용 중인 식품을 역학조사가 완료될 때까지 폐기하거나 소독 등으로 현장을 훼손하지 말고 원상태로 보존하도록 정합니다. 원인 식품을 확보해야 역학조사로 원인을 밝힐 수 있기 때문입니다.", "r": "[식품위생법 제44조 제1항 제6호]"}, {"no": 3, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "탄수화물 96g, 단백질 26g, 지방 16g을 함유한 한 끼의 열량으로 옳은 것은? (탄수화물·단백질 4kcal/g, 지방 9kcal/g)", "c": ["548 kcal", "688 kcal", "752 kcal", "632 kcal"], "a": 3, "e": "96×4 = 384kcal, 26×4 = 104kcal, 16×9 = 144kcal를 합하면 632kcal입니다. 탄수화물·단백질은 1g당 4kcal, 지방은 1g당 9kcal의 열량을 냅니다.", "r": "[출제기준 3. 음식 재료관리 3. 식품과 영양 — 영양소의 기능]"}, {"no": 4, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "시장조사의 내용으로 옳지 않은 것은?", "c": ["품목과 품질", "가격과 구매 시기", "거래 조건과 구매처", "판매 거래처"], "a": 3, "e": "시장조사는 사는 쪽(구매자)의 조사이므로 품목·품질·수량·가격·구매 시기·구매처·거래 조건을 조사합니다. 판매 거래처는 시장조사 내용이 아닙니다. 시장조사의 원칙은 경제성·적시성·탄력성·계획성·정확성입니다.", "r": "[출제기준 4. 음식 구매관리 1. 시장조사 및 구매관리 1) 시장 조사]"}, {"no": 5, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "전분을 물과 함께 가열했을 때 전분 입자가 부풀어 오르고 점성과 투명도가 커지는 현상은?", "c": ["노화", "호정화", "당화", "호화"], "a": 3, "e": "전분을 물과 가열하면 물 분자가 전분 입자 사이로 들어가 부풀고 점성이 생기며 소화되기 쉬운 α-전분이 됩니다. 이것이 호화입니다. 호정화는 물 없이 고온으로 가열하는 것, 당화는 효소나 산으로 단맛을 내는 분해, 노화는 호화된 전분이 식으며 굳는 것입니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 1) 농산물의 조리 및 가공·저장]"}, {"no": 6, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "쌀을 씻을 때 손실이 가장 크고, 씻는 방법으로 옳은 것은?", "c": ["비타민 C — 물에 30분 이상 담가 씻는다", "비타민 B1 — 첫물은 재빨리 버리고 2~3회 가볍게 씻는다", "지방 — 뜨거운 물로 여러 번 문지른다", "단백질 — 세제를 사용해 씻는다"], "a": 1, "e": "쌀을 씻으면 수용성 성분인 비타민 B1이 20~60% 손실됩니다. 첫물에는 불순물이 많으므로 재빨리 버리고 새 물로 갈아 2~3회 가볍게 씻습니다. 씻은 뒤 30분~1시간 불리면 호화가 고르게 됩니다.", "r": "[출제기준 6. 한식 밥 조리 1. 밥 조리 1) 밥 재료 준비]"}, {"no": 7, "s": 1, "sname": "위생·식중독", "set": "A", "q": "클로스트리디움 보툴리눔 식중독에 대한 설명으로 옳은 것은?", "c": ["혐기성 아포균으로 뉴로톡신을 내며, 80℃에서 30분 가열하면 독소가 파괴된다", "호기성 세균으로 산소가 있는 곳에서 잘 자란다", "잠복기가 1~6시간으로 세균성 식중독 중 가장 짧다", "3~4%의 식염 농도에서 잘 번식하는 호염성균이다"], "a": 0, "e": "보툴리눔균은 혐기성 아포균으로, 뉴로톡신(신경독소)을 내어 시력장애·근육마비 등 신경마비를 일으킵니다. 잠복기는 12~36시간으로 가장 길고 치사율이 높지만, 독소는 80℃에서 30분 가열하면 파괴됩니다. 살균이 덜 된 통조림·병조림·소시지가 대표 원인식품입니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 세균성 및 바이러스성 식중독]"}, {"no": 8, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "식품의 표시·광고에서 ‘질병의 예방·치료에 효능이 있는 것으로 인식할 우려가 있는 표시·광고’를 한 자에 대한 벌칙으로 옳은 것은?", "c": ["5년 이하의 징역 또는 5천만원 이하의 벌금", "3년 이하의 징역 또는 3천만원 이하의 벌금", "1,000만원 이하의 과태료", "10년 이하의 징역 또는 1억원 이하의 벌금(병과 가능)"], "a": 3, "e": "식품 등의 표시·광고에 관한 법률 제8조 제1항 제1~3호(질병 예방·치료 효능, 의약품 오인, 건강기능식품 오인)를 위반하면 같은 법 제26조에 따라 10년 이하 징역 또는 1억원 이하의 벌금에 처하고 병과할 수 있습니다. 거짓·과장·비방·비교는 5년·5천만원(제27조), 표시 기준 위반은 3년·3천만원(제28조)입니다.", "r": "[식품 등의 표시·광고에 관한 법률 제8조 제1항·제26조]"}, {"no": 9, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "설탕(수크로스)을 구성하는 단당류의 조합으로 옳은 것은?", "c": ["포도당 + 갈락토스", "포도당 + 포도당", "포도당 + 과당", "과당 + 갈락토스"], "a": 2, "e": "설탕은 포도당과 과당이 결합한 이당류입니다. 포도당+갈락토스는 유당(우유의 당), 포도당+포도당은 맥아당입니다. 이당류는 소화 과정에서 각각의 단당류로 분해되어 흡수됩니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 탄수화물]"}, {"no": 10, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "식품 구매 절차의 순서로 옳은 것은?", "c": ["품목·수량 결정 → 식품명세서 작성 → 공급자 선정·가격 결정 → 발주 → 납품 → 검수 → 대금 지불·입고 → 보관", "품목·수량 결정 → 발주 → 공급자 선정 → 검수 → 납품 → 대금 지불 → 보관", "시장조사 → 검수 → 발주 → 납품 → 식품명세서 작성 → 대금 지불 → 보관", "공급자 선정 → 품목 결정 → 검수 → 발주 → 납품 → 보관 → 대금 지불"], "a": 0, "e": "식품 구매는 ① 품목의 종류·수량 결정 → ② 용도에 맞는 제품 선택 → ③ 식품명세서 작성 → ④ 공급자 선정·가격 결정 → ⑤ 발주 → ⑥ 납품 → ⑦ 검수 → ⑧ 대금 지불·물품 입고 → ⑨ 보관 순입니다. 검수는 반드시 납품 후, 입고·대금 지불 전에 합니다.", "r": "[출제기준 4. 음식 구매관리 1. 시장조사 및 구매관리 2) 식품구매관리]"}, {"no": 11, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "호화된 전분의 노화를 가장 촉진하는 조건은?", "c": ["0~5℃, 수분 함량 30~60%", "0℃ 이하의 냉동", "60℃ 이상의 보온", "수분 함량 15% 이하"], "a": 0, "e": "전분 노화는 아밀로오스 함량이 많을 때, 수분 함량 30~60%, 온도 0~5℃, 산성에서 촉진됩니다. 0℃ 이하 냉동, 60℃ 이상 보온, 수분 15% 이하 또는 60% 이상, 설탕·유화제 첨가는 노화를 억제합니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 1) 농산물의 조리 및 가공·저장]"}, {"no": 12, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "죽을 쑤는 방법으로 가장 옳은 것은?", "c": ["쌀을 불리지 않고 물 2배로, 얇은 냄비에 센 불로만 끓인다", "쌀을 갈아 물 20배로 끓이고 체에 걸러 낸다", "쌀을 충분히 불린 뒤 물 5~6배로, 바닥이 두꺼운 냄비에 나무주걱으로 저으며 쑨다", "간을 미리 진하게 하고 뚜껑을 덮은 채 젓지 않는다"], "a": 2, "e": "죽은 쌀을 30분~1시간 불려 수분을 흡수시킨 뒤 물 5~6배(미음은 8~10배)로 쑵니다. 바닥이 두꺼운 냄비에 나무주걱으로 저어 누 늘지 않게 하며, 센 불에서 끓이다가 약불로 줄입니다. 간을 미리 하면 죽이 쉬므로 먹을 때 간장·소금·꿀을 곁들입니다.", "r": "[출제기준 7. 한식 죽 조리 1. 죽 조리 2) 죽 조리]"}, {"no": 13, "s": 1, "sname": "위생·식중독", "set": "A", "q": "장염비브리오 식중독에 대한 설명으로 가장 옳은 것은?", "c": ["동물의 장내에 기생하는 그람양성균이다", "혐기성 아포균으로 통조림에서 주로 발생한다", "3~4%의 식염 농도에서도 생존하는 호염성균이다", "잠복기가 12~36시간으로 가장 길다"], "a": 2, "e": "장염비브리오균은 해수에 존재하는 그람음성의 호염성균으로, 3~4% 식염 농도에서도 생존합니다. 주로 여름철 어패류를 생식할 때 발생하며 잠복기는 10~18시간입니다. 완전 가열과 냉장 보관, 조리도구 소독이 예방법입니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 세균성 및 바이러스성 식중독]"}, {"no": 14, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "농수산물의 원산지를 거짓으로 표시한 자에 대한 처벌 기준으로 옳은 것은?", "c": ["3년 이하의 징역 또는 3천만원 이하의 벌금", "1년 이하의 징역 또는 1,000만원 이하의 벌금", "7년 이하의 징역 또는 1억원 이하의 벌금(병과 가능)", "1,000만원 이하의 과태료"], "a": 2, "e": "농수산물의 원산지 표시 등에 관한 법률 제14조 제1항은 원산지를 거짓으로 표시하거나 혼동하게 할 우려가 있는 표시를 한 자를 7년 이하 징역 또는 1억원 이하 벌금(병과 가능)에 처합니다. 원산지를 아예 표시하지 않거나 표시방법을 위반하면 5만원 이상 1,000만원 이하 과태료(제18조)입니다.", "r": "[농수산물의 원산지 표시 등에 관한 법률 제6조·제14조·제18조]"}, {"no": 15, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "멥쌀과 찹쌀의 전분 구성에 대한 설명으로 옳은 것은?", "c": ["멥쌀은 아밀로오스가 약 20%, 찹쌀은 아밀로펙틴이 100%에 가깝다", "멥쌀은 아밀로펙틴 100%, 찹쌀은 아밀로오스 20%이다", "찹쌀은 아밀로오스가 80%로 끈기가 강하다", "멥쌀과 찹쌀 모두 아밀로펙틴 100%이다"], "a": 0, "e": "전분은 아밀로오스와 아밀로펙틴으로 구성됩니다. 멥쌀은 아밀로오스가 약 20%, 아밀로펙틴이 약 80%이고, 찹쌀은 아밀로펙틴이 100%에 가까워 끈기와 찰기가 강합니다. 아밀로오스가 많을수록 노화가 잘됩니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 탄수화물]"}, {"no": 16, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "먼저 입고된 식재료부터 먼저 출고하는 재고관리 방법은?", "c": ["후입선출법(LIFO)", "이동평균법", "선입선출법(FIFO)", "개별법"], "a": 2, "e": "선입선출법(FIFO)은 먼저 입고된 식재료부터 순서대로 출고하는 방법으로, 식품의 신선도 유지와 재고 회전에 기본입니다. 후입선출법은 나중에 입고된 것부터 사용하는 방법입니다.", "r": "[출제기준 4. 음식 구매관리 1. 시장조사 및 구매관리 3) 식품재고관리]"}, {"no": 17, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "물을 넣지 않고 160~170℃로 가열했을 때 전분이 분해되어 구수한 맛이 나고 미숫가루·뻥튀기에 이용되는 변화는?", "c": ["호정화", "호화", "노화", "당화"], "a": 0, "e": "호정화(덱스트린화)는 물 없이 160~170℃로 가열해 전분이 덱스트린으로 분해되는 현상입니다. 점성이 낮아지고 물에 잘 풀리며 구수한 맛이 생겨 미숫가루·뻥튀기·누룽지에 이용됩니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 1) 농산물의 조리 및 가공·저장]"}, {"no": 18, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "국·탕·찌개의 건더기 양에 대한 설명으로 옳은 것은?", "c": ["국은 국물의 2/3, 탕은 1/3, 찌개는 1/2 정도이다", "국·탕·찌개 모두 건더기가 국물의 1/2이다", "찌개는 국물이 거의 없고 건더기가 1/5이다", "국은 국물의 1/3, 탕은 1/2, 찌개는 2/3 정도이다"], "a": 3, "e": "국은 국물이 많고 건더기는 국물의 약 1/3, 탕은 건더기가 1/2 정도이며 고기·생선을 양념해 오래 끓입니다. 찌개는 국보다 건더기가 많아 국물의 약 2/3입니다. 전골은 재료를 가지런히 놓고 즉석에서 끓입니다.", "r": "[출제기준 8. 한식 국·탕 조리 / 9. 한식 찌개 조리 — 재료 준비·조리]"}, {"no": 19, "s": 1, "sname": "위생·식중독", "set": "A", "q": "복어독(테트로도톡신)에 대한 설명으로 옳은 것은?", "c": ["100℃로 가열하면 완전히 파괴된다", "홍합·대합의 마비성 독소(삭시톡신)와 같은 물질이다", "감자의 싹에서 생기는 솔라닌과 같은 계열이다", "난소와 간에 가장 많고 근육에는 적다"], "a": 3, "e": "복어독 테트로도톡신은 난소에 가장 많고 간·내장·피부 순으로 많으며 근육에는 적습니다. 열에 강해 보통의 가열로 쉽게 파괴되지 않습니다. 홍합·대합의 마비성 독소는 삭시톡신, 모시조개·바지락은 베네루핀이며 감자의 독은 솔라닌으로 서로 다른 물질입니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 자연독 식중독]"}, {"no": 20, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "식품위생법상 영업자와 종업원의 건강진단과 식품위생교육에 대한 설명으로 옳은 것은?", "c": ["건강진단과 식품위생교육은 3년에 한 번 받으면 된다", "건강진단에서 타인에게 위해를 끼칠 우려가 있는 질병이 있어도 영업에 종사할 수 있다", "식품위생교육은 영업을 시작한 지 1년이 지난 뒤 받아도 된다", "총리령으로 정하는 영업자와 종업원은 건강진단을 받아야 하고, 식품위생교육은 매년 받아야 한다"], "a": 3, "e": "식품위생법 제40조는 총리령으로 정하는 영업자·종업원에게 건강진단을 받게 하고, 타인에게 위해를 끼칠 우려가 있는 질병이 인정된 자는 영업에 종사하지 못하게 합니다. 제41조는 영업자·종업원이 매년 식품위생교육을 받도록 하며, 영업하려는 자는 미리 받습니다(부득이한 경우 영업 후 가능).", "r": "[식품위생법 제40조·제41조]"}, {"no": 21, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "다음 중 필수아미노산이 아닌 것은?", "c": ["알라닌", "류신", "라이신", "트립토판"], "a": 0, "e": "필수아미노산은 히스티딘·이소류신·류신·라이신·메티오닌·페닐알라닌·트레오닌·트립토판·발린의 9종입니다. 알라닌은 체내에서 합성할 수 있는 비필수아미노산입니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 단백질]"}, {"no": 22, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "식품 검수의 순서로 가장 옳은 것은?", "c": ["공산품 → 신선식품 → 냉동식품 → 냉장식품", "신선식품 → 공산품 → 냉장식품 → 냉동식품", "냉장식품 → 냉동식품 → 신선식품(과일·채소) → 공산품", "냉동식품 → 공산품 → 냉장식품 → 신선식품"], "a": 2, "e": "검수는 상하기 쉬운 것부터 해야 하므로 냉장식품 → 냉동식품 → 신선식품(과일·채소) → 공산품 순으로 합니다. 검수 절차는 납품서·발주서 대조 → 품질 검사 → 인수·반품 → 입고 → 검수기록 정리입니다.", "r": "[출제기준 4. 음식 구매관리 2. 검수 관리 1) 식재료의 품질 확인 및 선별]"}, {"no": 23, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "밥을 지을 때 물의 양과 뜸 들이기로 가장 옳은 것은?", "c": ["물은 쌀 무게의 3~4배로 하고, 뜸은 1시간 들인다", "물은 쌀 무게의 0.5배로 하고, 뜸은 들이지 않는다", "물은 쌀 무게의 1.0~1.5배(부피 1.2배)로 하고, 뜸은 약불로 10~15분 들인다", "물은 쌀 무게의 5~6배로 하고, 뜸은 30분 들인다"], "a": 2, "e": "밥물은 쌀 무게의 1.0~1.5배(부피 1.2배)가 기준입니다. 쌀을 30분~1시간 불린 뒤 60~65℃에서 호화가 시작되고, 끓어오르면 중불, 불을 줄인 뒤 약불로 10~15분 뜸을 들여 속까지 고루 익힙니다. 물 5~6배는 죽의 기준입니다.", "r": "[출제기준 5. 한식 기초 조리실무 1. 조리 준비 2) 기본조리법 / 2. 식품의 조리 원리]"}, {"no": 24, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "육수를 낼 때 향신료를 넣는 시점으로 가장 옳은 것은?", "c": ["파·생강·양파는 처음부터, 마늘·인삼은 마무리 20분 전에 넣는다", "모든 향신료를 육수가 다 우러난 뒤 불을 끄고 넣는다", "파·생강·양파·무·통후추는 마무리 20분 전에, 마늘·인삼은 처음부터 넣는다", "향신료는 육수에 넣지 않는 것이 원칙이다"], "a": 2, "e": "향미 성분을 발산하는 파·생강·양파·무·통후추는 육수 끝내기 20분 전에 넣고, 향미 성분을 발산하지 않는 마늘·인삼은 처음부터 넣습니다. 생선 육수의 비린내 제거에는 생강을 마무리 10분 전에 넣습니다. 향신료는 불쾌취 완화와 소화 촉진, 부패균 증식 억제를 돕습니다.", "r": "[출제기준 8. 한식 국·탕 조리 1. 국·탕 조리 2) 국·탕 조리]"}, {"no": 25, "s": 1, "sname": "위생·식중독", "set": "A", "q": "식품의 자연독과 원인 물질의 연결로 옳지 않은 것은?", "c": ["피마자 — 아마니타톡신", "감자(싹·녹색 부분) — 솔라닌", "청매실·살구씨 — 아미그달린", "독미나리 — 시큐톡신"], "a": 0, "e": "피마자의 독성 물질은 리신입니다. 아마니타톡신은 독우산광대버섯 등 독버섯의 독입니다. 감자의 싹·녹색 부분은 솔라닌, 덜 익은 매실·살구씨는 아미그달린(시안배당체), 독미나리는 시큐톡신이 맞습니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 자연독 식중독]"}, {"no": 26, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "식품위생법상 조리사 면허에 대한 설명으로 옳은 것은?", "c": ["국가기술자격 시험에 합격하면 별도의 면허 없이 조리사가 된다", "조리사 면허는 식품의약품안전처장이 발급한다", "조리사 면허는 한 번 받으면 교육을 받지 않아도 된다", "국가기술자격법에 따라 해당 기능분야의 자격을 얻은 후 시장·군수·구청장의 면허를 받아야 한다"], "a": 3, "e": "식품위생법 제53조 제1항은 조리사가 되려는 자가 국가기술자격법에 따라 해당 기능분야의 자격을 얻은 후 특별자치시장·특별자치도지사·시장·군수·구청장의 면허를 받도록 정합니다. 같은 법 제54조는 정신질환자, 감염병환자(B형간염환자 제외), 마약·약물 중독자, 면허 취소 후 1년이 지나지 않은 자 등을 결격사유로 둡니다.", "r": "[식품위생법 제53조·제54조]"}, {"no": 27, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "체내에서 합성되지 않아 음식으로 반드시 섭취해야 하는 필수지방산으로 묶인 것은?", "c": ["올레산 · 스테아르산", "팔미트산 · 부티르산", "EPA · DHA", "리놀레산 · 리놀렌산"], "a": 3, "e": "필수지방산은 리놀레산과 리놀렌산입니다. 올레산·스테아르산·팔미트산은 체내에서 합성할 수 있고, EPA·DHA는 아라키돈산 계열로 조건부 필수에 해당합니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 지질]"}, {"no": 28, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "검수용 온도계에 대한 설명으로 가장 옳은 것은?", "c": ["적외선 온도계는 식품 내부의 심부 온도를 정확히 측정한다", "적외선 온도계는 비접촉식이라 제품을 손상시키지 않지만 표면 온도만 측정할 수 있다", "탐침 심부 온도계는 비접촉식으로 표면 온도만 측정한다", "검수에는 온도계가 필요 없고 육안으로만 확인한다"], "a": 1, "e": "적외선 온도계는 식품 검수에서 가장 많이 쓰이며 비접촉이라 제품 손상이 없지만 표면 온도만 측정할 수 있습니다. 식품 내부의 심부 온도는 탐침형(침투형) 심부 온도계로 측정합니다.", "r": "[출제기준 4. 음식 구매관리 2. 검수 관리 3) 검수를 위한 설비 및 장비 활용 방법]"}, {"no": 29, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "글루텐 함량이 13% 이상으로 식빵·면 요리에 주로 쓰이는 밀가루는?", "c": ["강력분", "박력분", "중력분", "통밀가루"], "a": 0, "e": "강력분은 글루텐 함량 13% 이상으로 탄성이 강해 식빵·하드롤·파스타·면에 씁니다. 중력분은 10~13%로 소면·우동·다목적용, 박력분은 10% 이하로 전·케이크·과자·튀김옷에 씁니다. 글루텐 형성은 소금·달걀·우유가 돕고, 설탕·지방이 방해합니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 1) 농산물의 조리 및 가공·저장]"}, {"no": 30, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "육전 등 전을 부칠 때 재료에 입히는 순서로 옳은 것은?", "c": ["달걀물 → 밀가루 → 팬에 지진다", "밀가루 → 빵가루 → 달걀물 → 팬에 지진다", "밀가루 → 달걀물 → 팬에 지진다", "달걀물 → 빵가루 → 팬에 튀긴다"], "a": 2, "e": "전은 재료를 양념한 뒤 밀가루를 묻히고 달걀물을 입혀 팬에 지집니다. 밀가루는 재료와 달걀물을 이어 주는 역할을 하며 너무 많으면 텁텁해지므로 재료의 5% 정도만 사용합니다. 간은 2% 소금 정도로 싱겁게 하고 초간장을 곁들입니다.", "r": "[출제기준 10. 한식 전·적 조리 1. 전·적 조리 2) 전·적 조리]"}, {"no": 31, "s": 1, "sname": "위생·식중독", "set": "A", "q": "곰팡이독소에 대한 설명으로 가장 옳은 것은?", "c": ["아플라톡신은 100℃에서 5분이면 완전히 파괴된다", "아플라톡신은 간독소로 간암을 일으키며 땅콩·옥수수에서 주로 발생한다", "파툴린은 간독소로 간경변을 일으킨다", "오크라톡신은 조개류의 마비성 독소이다"], "a": 1, "e": "아플라톡신은 땅콩·옥수수·쌀 등에서 발생하는 간독소로 간암을 일으키며 열에 강해 280℃ 정도에서도 일부 견딥니다. 파툴린은 과실주스의 신경독, 오크라톡신은 곡류·커피의 신장독입니다. 오크라톡신을 조개류 마비성 독소(삭시톡신)로 바꿔 놓은 보기는 오답입니다.", "r": "[출제기준 1. 음식 위생관리 4. 식중독 관리 — 곰팡이 독소]"}, {"no": 32, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "식품접객업을 하려는 자가 식품위생교육을 받지 아니하여도 되는 면허로 옳지 않은 것은?", "c": ["조리사 면허", "한식조리기능사 필기시험 합격자", "영양사 면허", "위생사 면허"], "a": 1, "e": "식품위생법 제41조 제4항은 조리사 면허, 국민영양관리법에 따른 영양사 면허, 공중위생관리법에 따른 위생사 면허를 받은 자가 식품접객업을 하려는 경우 사전 식품위생교육을 면제합니다. 다만 필기시험 합격만으로는 조리사 면허가 아니므로 면제 대상이 아닙니다.", "r": "[식품위생법 제41조 제4항]"}, {"no": 33, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "다음 중 지용성 비타민을 모두 고른 것은?", "c": ["A · B1 · C · D", "A · D · E · K", "B1 · B2 · C · 나이아신", "B6 · B12 · 엽산 · C"], "a": 1, "e": "지용성 비타민은 A·D·E·K로 기름에 녹고 조리로 잘 파괴되지 않으며 과잉 시 체내에 축적됩니다. 나머지 B군과 C는 수용성으로 물에 녹아 데치기·씻기에서 손실되기 쉽습니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 비타민]"}, {"no": 34, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "원가의 3요소에 해당하지 않는 것은?", "c": ["재료비", "노무비", "경비", "관리비"], "a": 3, "e": "원가의 3요소는 재료비·노무비·경비입니다. 관리비는 판매관리비에 포함되는 것으로 원가의 3요소에는 들지 않습니다.", "r": "[출제기준 4. 음식 구매관리 3. 원가 1) 원가의 의의 및 종류]"}, {"no": 35, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "달걀의 응고 온도로 옳은 것은?", "c": ["난백 65~70℃, 난황 60~65℃", "난백 60~65℃, 난황 65~70℃", "난백 80~85℃, 난황 75~80℃", "난백과 난황 모두 50℃"], "a": 1, "e": "달걀은 난백(흰자)이 60~65℃에서, 난황(노른자)이 65~70℃에서 응고합니다. 소금·산(식초)은 응고 온도를 낮춰 촉진하고, 설탕은 응고를 지연시킵니다. 15분 이상 삶으면 난황 주위가 암녹색으로 변하는 녹변이 생깁니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 2) 축산물의 조리 및 가공·저장]"}, {"no": 36, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "적(꼬치 요리)에 대한 설명으로 가장 옳은 것은?", "c": ["꼬치의 처음과 마지막에 꿰는 재료가 같아야 하고, 명칭은 처음 꿰는 재료를 따른다", "꼬치의 처음과 마지막에 꿰는 재료는 서로 달라야 한다", "명칭은 마지막에 꿰는 재료를 따른다", "적은 재료를 익힌 뒤 꼬치에 꿰지 않고 항상 꿰어서 익힌다"], "a": 0, "e": "적은 재료를 꼬치에 꿰는 요리로, 처음과 마지막에 꿰는 재료가 같아야 하고 명칭은 처음 꿰는 재료를 따릅니다. 하나씩 익혀 꿰고 밀가루·달걀물을 입혀 지지는 것은 지짐누름적, 양념한 생재료를 꿰어 굽는 것은 산적입니다.", "r": "[출제기준 10. 한식 전·적 조리 1. 전·적 조리 2) 전·적 조리]"}, {"no": 37, "s": 1, "sname": "위생·식중독", "set": "A", "q": "HACCP(식품안전관리인증기준) 기본 7원칙의 순서로 옳은 것은?", "c": ["위해요소 분석 → 한계기준 설정 → CCP 결정 → 검증 → 모니터링 → 개선조치 → 문서화·기록", "CCP 결정 → 위해요소 분석 → 모니터링 → 한계기준 설정 → 개선조치 → 문서화·기록 → 검증", "위해요소 분석 → 중요관리점(CCP) 결정 → 한계기준 설정 → 모니터링 → 개선조치 → 검증 → 문서화·기록", "위해요소 분석 → CCP 결정 → 모니터링 → 한계기준 설정 → 개선조치 → 검증 → 문서화·기록"], "a": 2, "e": "HACCP 기본 7원칙은 ① 위해요소 분석 → ② 중요관리점(CCP) 결정 → ③ 한계기준 설정 → ④ 모니터링 체계 확립 → ⑤ 개선조치 방법 수립 → ⑥ 검증 절차·방법 수립 → ⑦ 문서화·기록 유지 순입니다. 여기에 준비 5절차(팀 구성·제품 설명서·용도 확인·흐름도 작성·현장 확인)를 더해 12절차라 합니다.", "r": "[출제기준 1. 음식 위생관리 3. 작업장 위생관리 2) 식품안전관리인증기준(HACCP)]"}, {"no": 38, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "주방의 안전관리에 대한 설명으로 가장 옳은 것은?", "c": ["주방 내 재해 중 가장 많은 것은 절단·찔림·베임이다", "주방에서 가장 많은 재해는 화상이다", "일상점검은 안전관리책임자가 매년 1회 실시한다", "정기점검은 주방관리자가 매일 육안으로 실시한다"], "a": 0, "e": "주방 내 재해 유형 중 가장 흔한 것은 칼·기구에 의한 절단·찔림·베임입니다. 일상점검은 주방관리자가 매일 육안으로, 정기점검은 안전관리책임자가 매년 1회 이상 실시하며 결과를 기록·유지합니다. 긴급점검은 관리주체가 필요하다고 판단할 때 합니다.", "r": "[출제기준 2. 음식 안전관리 2. 장비·도구 안전작업 / 3. 작업환경 안전관리]"}, {"no": 39, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "비타민 B1이 부족할 때 나타나는 대표적인 결핍증은?", "c": ["각기병", "괴혈병", "구루병", "야맹증"], "a": 0, "e": "비타민 B1 결핍증은 각기병입니다. 괴혈병은 비타민 C, 구루병은 비타민 D, 야맹증은 비타민 A 결핍증입니다. 쌀을 씻을 때 비타민 B1이 20~60% 손실되므로 씻는 횟수와 물을 줄입니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 비타민]"}, {"no": 40, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "제조원가에 판매관리비를 더한 원가로 옳은 것은?", "c": ["직접원가", "제조간접비", "판매가격", "총원가"], "a": 3, "e": "총원가 = 제조원가 + 판매관리비입니다. 제조원가 = 직접원가 + 제조간접비, 직접원가 = 직접재료비 + 직접노무비 + 직접경비, 판매가격 = 총원가 + 이익입니다.", "r": "[출제기준 4. 음식 구매관리 3. 원가 2) 원가분석 및 계산]"}, {"no": 41, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "생선의 비린내 원인 물질과 제거 방법으로 가장 옳은 것은?", "c": ["아크릴아미드가 원인이며, 강한 열로 태워 없앤다", "히스타민이 원인이며, 찬물에 오래 담가 두면 완전히 없어진다", "젖산이 원인이며, 소금을 많이 넣어 굽는다", "트리메틸아민(TMA)이 원인이며, 식초·레몬즙 같은 산으로 중화하거나 우유의 카세인에 흡착시킨다"], "a": 3, "e": "생선의 비린내는 세균이 단백질을 분해하면서 생기는 염기성 트리메틸아민(TMA)이 원인입니다. 식초·레몬즙 같은 산으로 중화하거나, 우유의 카세인에 흡착시키거나, 향신료·된장·술을 넣어 줄입니다. TMA는 수용성이므로 물로 씻어 내기도 합니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 3) 수산물의 조리 및 가공·저장]"}, {"no": 42, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "조림 조리법에 대한 설명으로 가장 옳은 것은?", "c": ["생선은 찬물에 넣고 끓이며, 고기도 찬물에 넣는다", "생선과 고기 모두 조림장이 식었을 때 넣는다", "생선은 맨 마지막에 넣고, 고기는 불을 끈 뒤 넣는다", "생선은 조림장이 끓을 때 넣고, 고기는 끓는 물에 넣는다"], "a": 3, "e": "생선은 양념장이 끓을 때 넣어야 살이 부서지지 않고, 끓는 동안 뚜껑을 열어야 비린내가 적습니다. 고기는 끓는 물에 넣어 육즙이 빠져나오는 것을 막습니다. 불은 센 불 → 중불 → 약불 순으로 줄이며, 남은 국물이 거의 없도록 조립니다.", "r": "[출제기준 12. 한식 조림·초 조리 1. 조림·초 조리 2) 조림·초 조리]"}, {"no": 43, "s": 1, "sname": "위생·식중독", "set": "A", "q": "식품위생법 시행규칙의 ‘식품등의 위생적인 취급에 관한 기준’으로 가장 옳은 것은?", "c": ["소비기한이 지난 식품은 냉장 보관하면 판매할 수 있다", "어류·육류·채소류를 취급하는 칼·도마는 각각 구분하여 사용하여야 한다", "조리기구는 일주일에 한 번만 세척·살균하면 된다", "조리에 직접 사용하는 기구는 세척만 하면 되고 살균은 하지 않아도 된다"], "a": 1, "e": "식품위생법 시행규칙 별표 1 제7호는 식품등의 제조·가공·조리에 직접 사용되는 기계·기구·음식기를 사용 후 세척·살균하는 등 항상 청결하게 유지하고, 어류·육류·채소류를 취급하는 칼·도마는 각각 구분해 사용하도록 정합니다. 소비기한이 지난 식품은 판매·보관할 수 없습니다(제8호).", "r": "[식품위생법 시행규칙 별표 1 제7호·제8호]"}, {"no": 44, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "조리장 화재 예방과 조치 방법으로 옳지 않은 것은?", "c": ["가스 누설 시 불과 전기 스위치를 조작하지 말고 창문을 열어 환기한다", "기름 화재에는 물을 붓지 말고 뚜껑이나 젖은 행주로 덮어 질식 소화한다", "가스 냄새가 나면 곧바로 환기팬·전기 스위치를 켜서 환기한다", "소화기 사용 시 분말은 화원을 향해 빗자루 쓸듯이 뿌린다"], "a": 2, "e": "가스가 누설된 상태에서 환기팬·전기 스위치를 조작하면 스파크로 폭발할 수 있으므로 스위치를 만지지 말고 창문을 열어 환기한 뒤 가스 밸브를 잠그고 외부에서 연락합니다. 기름 화재에 물을 부으면 기름이 튀어 화상·확산 위험이 커지므로 뚜껑·젖은 행주·소화기로 질식 소화합니다.", "r": "[출제기준 2. 음식 안전관리 3. 작업환경 안전관리 3) 화재예방 및 조치방법]"}, {"no": 45, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "요오드가 부족할 때 나타나는 증상으로 옳은 것은?", "c": ["빈혈", "골다공증", "갑상선종", "야맹증"], "a": 2, "e": "요오드는 갑상선 호르몬의 재료로, 부족하면 갑상선종이 생깁니다. 빈혈은 철 결핍, 골다공증은 칼슘 부족, 야맹증은 비타민 A 결핍과 관련됩니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 무기질]"}, {"no": 46, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "재료비가 2,400원, 판매가가 8,000원인 비빔밥 1인분의 식재료 원가율은?", "c": ["23.1%", "30.0%", "33.3%", "62.5%"], "a": 1, "e": "원가율 = 재료비 ÷ 판매가 × 100 = 2,400 ÷ 8,000 × 100 = 30.0%입니다. 판매가에 원가율을 곱하면 식품단가(2,400원)가 됩니다.", "r": "[출제기준 4. 음식 구매관리 3. 원가 2) 원가분석 및 계산]"}, {"no": 47, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "액체 식물성 기름에 니켈 촉매로 수소를 첨가해 고체 지방으로 만든 가공유지는?", "c": ["용출 처리", "경화 처리", "정제 처리", "동유 처리"], "a": 1, "e": "경화 처리는 액체 유지에 니켈 촉매로 수소를 첨가해 고체 지방으로 바꾸는 과정으로 마가린·쇼트닝이 대표입니다. 이때 생기는 트랜스지방은 건강에 해롭습니다. 용출은 유지 추출, 정제는 불순물 제거, 동유는 고체 지방을 여과하는 처리입니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 4) 유지 및 유지 가공품]"}, {"no": 48, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "잡채를 만들 때 당면을 삶은 뒤 하는 처리로 가장 옳은 것은?", "c": ["헹구지 않고 뜨거운 채로 단맛만 넣는다", "찬물에 헹군 뒤 간장·설탕·참기름으로 밑간(유장 처리)한다", "기름에 튀긴 뒤 설탕을 뿌린다", "삶은 뒤 국물에 오래 담가 불린다"], "a": 1, "e": "당면은 끓는 물에 7~8분 삶아 찬물에 헹군 뒤 간장·설탕·참기름(유장)으로 밑간합니다. 볶음은 강한 불에서 단시간에 하며, 재료를 각각 볶아 식은 뒤 버무려야 색이 선명합니다. 황백지단은 고명으로 올립니다.", "r": "[출제기준 15. 한식 볶음조리 1. 볶음 조리 2) 볶음 조리]"}, {"no": 49, "s": 1, "sname": "위생·식중독", "set": "A", "q": "기구등의 살균소독제로 쓰이는 차아염소산나트륨의 사용 기준과 소독 방법으로 옳은 것은?", "c": ["유효염소 농도 200mg/L 이하로 사용한다", "유효염소 농도 5,000mg/L 이상으로 사용한다", "농도가 높을수록 좋으므로 농도 제한이 없다", "세척하지 않은 기구에 그대로 뿌려 사용한다"], "a": 0, "e": "식약처 기준으로 기구등 살균소독제인 차아염소산나트륨은 유효염소로서 200mg/L 이하로 사용합니다. 채소·과일은 100mg/L에 5분 담근 뒤 흐르는 물에 3회 이상 헹굽니다. 세척제와 섞어 쓰면 유해가스가 생길 수 있어 세척·헹굼 후 사용 직전에 희석합니다.", "r": "[식품의약품안전처 — 기구등의 살균소독제 사용 기준]"}, {"no": 50, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "공중보건 평가지표에 대한 설명으로 가장 옳은 것은?", "c": ["조사망률은 연간 사망자 수를 그해 출생아 수로 나누어 1,000을 곱한 값이다", "비례사망자수는 50세 미만 사망자의 구성비이며, 값이 높을수록 건강 수준이 높다", "영아사망률은 한 국가의 보건 수준을 나타내는 대표 지표로 가장 많이 사용된다", "모성사망비는 연간 모성 사망 수를 총 인구로 나누어 100,000을 곱한 값이다"], "a": 2, "e": "영아사망률(생후 1년 미만 영아 사망 수 ÷ 연간 출생아 수 × 1,000)은 국가 보건 수준을 평가하는 대표 지표입니다. 조사망률은 사망자 수 ÷ 그해 인구 수 × 1,000, 비례사망자수는 50세 이상 사망자 수 ÷ 연간 총 사망자 수 × 100(값이 낮으면 보건 수준이 낮음), 모성사망비는 모성 사망 수 ÷ 연간 출생아 수 × 100,000입니다.", "r": "[출제기준 1. 음식 위생관리 6. 공중보건 4) 산업보건관리·공중보건 평가지표]"}, {"no": 51, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "효소에 대한 설명으로 가장 옳은 것은?", "c": ["효소는 0℃에서 완전히 파괴된다", "효소는 단백질로 최적 온도는 30~40℃이며, 60℃ 이상에서 변성되어 활성을 잃는다", "효소는 가열해도 활성이 그대로 유지된다", "수은·납 같은 중금속은 효소 활성을 촉진한다"], "a": 1, "e": "효소는 단백질 화학촉매로 최적 온도는 30~40℃이며, 60℃ 이상에서 구조가 변성되어 활성을 잃습니다. 중금속(수은·납·은)은 효소 반응을 저해합니다. 효소적 갈변을 막으려고 데치는 것도 이 변성 원리를 이용한 것입니다.", "r": "[출제기준 3. 음식 재료관리 2. 효소 — 식품과 효소]"}, {"no": 52, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "재료비가 2,400원인 메뉴의 목표 원가율을 25%로 정했을 때 판매가로 옳은 것은?", "c": ["9,600원", "6,000원", "8,000원", "10,800원"], "a": 0, "e": "판매가 = 재료비 × 100 ÷ 원가율 = 2,400 × 100 ÷ 25 = 9,600원입니다. 현재 판매가 8,000원에서 원가율은 30%이므로, 원가율을 25%로 낮추려면 판매가를 9,600원으로 올리거나 재료비를 줄여야 합니다.", "r": "[출제기준 4. 음식 구매관리 3. 원가 2) 원가분석 및 계산]"}, {"no": 53, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "계량 단위의 연결로 옳지 않은 것은?", "c": ["1큰술 = 15mL", "1작은술 = 5mL", "1컵 = 100mL", "1근 = 600g"], "a": 2, "e": "1컵은 200mL입니다(1홉 180mL, 1되 1.8L = 9컵). 1큰술은 15mL로 3작은술, 1작은술은 5mL, 1근은 600g, 1냥은 37.5g, 1관은 3.75kg(100냥)입니다.", "r": "[출제기준 5. 한식 기초 조리실무 1. 조리 준비 5) 식재료 계량방법]"}, {"no": 54, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "배추김치를 담글 때 배추 절임에 대한 설명으로 옳은 것은?", "c": ["절여서 헹군 배추의 최종 염도는 0.5% 이하가 알맞다", "절여서 헹구고 물기를 뺀 배추의 최종 염도는 2~3%가 알맞다", "절여서 헹군 배추의 최종 염도는 7~10%가 알맞다", "절여서 헹군 배추의 최종 염도는 12~13%가 알맞다"], "a": 1, "e": "절임 후 헹구고 물기를 뺀 배추의 최종 염도는 2~3%가 알맞습니다. 너무 낮으면 잡균이 자라 물러지고, 너무 높으면 짜고 발효가 느려집니다. 7~10%(여름)와 12~13%(겨울)는 배추를 절이는 소금물의 농도입니다.", "r": "[출제기준 16. 김치 조리 1. 김치 조리 1) 김치 재료 준비]"}, {"no": 55, "s": 1, "sname": "위생·식중독", "set": "A", "q": "가열조리 식품의 중심부 온도와 시간 기준으로 가장 옳은 것은?", "c": ["60℃ 이상에서 30초 이상 가열한다.", "70℃ 이상에서 5분 이상 가열한다.", "80℃ 이상에서 10초 이상 가열한다.", "75℃ 이상에서 1분 이상 가열한다(패류는 85℃ 이상)."], "a": 3, "e": "학교급식·군급식 위생기준은 가열조리 식품의 중심부가 75℃(패류는 85℃) 이상에서 1분 이상 가열되도록 정합니다. 조리한 식품은 온도·시간을 관리해 미생물 증식과 독소 생성을 억제하고, 온도관리를 하지 않으면 조리 후 2시간 이내에 배식합니다.", "r": "[출제기준 1. 음식 위생관리 2. 식품 위생관리 4) 식품의 위생적 취급기준]"}, {"no": 56, "s": 2, "sname": "안전·법규·공중보건", "set": "A", "q": "직업병과 그 원인이 되는 유해 요인의 연결로 옳지 않은 것은?", "c": ["레이노드병 — 방사선", "진폐증 — 분진", "소음성 난청 — 소음", "잠함병 — 이상기압"], "a": 0, "e": "레이노드병은 진동에 의한 말초혈관 운동장애로 생기는 직업병입니다. 방사선은 조혈기능장애·백혈병·백내장 등을 일으킵니다. 진폐증은 분진, 소음성 난청은 소음, 잠함병은 고압 환경(이상기압)이 원인입니다.", "r": "[출제기준 1. 음식 위생관리 6. 공중보건 4) 산업보건관리]"}, {"no": 57, "s": 3, "sname": "식품재료·영양", "set": "A", "q": "사과를 썰어 두었을 때 표면이 갈색으로 변하는 현상과 방지법으로 가장 옳은 것은?", "c": ["아미노산과 환원당이 열을 받아 생기는 마이아르 반응으로, 냉장하면 막을 수 있다", "당이 180~200℃로 가열되어 생기는 캐러멜화로, 설탕액에 담그면 막을 수 있다", "폴리페놀옥시다아제에 의한 효소적 갈변으로, 비타민 C 용액에 담그거나 데쳐 효소를 불활성화한다", "유지가 산소와 반응하는 산패로, 기름을 발라 두면 막을 수 있다"], "a": 2, "e": "사과·감자 등을 자르면 표면이 갈색으로 변하는 것은 폴리페놀옥시다아제(PPO)가 산소와 작용하는 효소적 갈변입니다. 산(비타민 C·구연산) 첨가, 데쳐 효소 불활성화, 소금물·설탕물에 담그기, 산소 차단으로 막습니다. 마이아르 반응과 캐러멜화는 열을 가해야 일어나는 비효소적 갈변입니다.", "r": "[출제기준 3. 음식 재료관리 1. 식품재료의 성분 — 식품의 갈변]"}, {"no": 58, "s": 4, "sname": "구매·검수·원가", "set": "A", "q": "시금치의 정미중량이 50g이고 폐기율이 20%일 때 발주량으로 옳은 것은?", "c": ["40g", "62.5g", "50g", "60g"], "a": 1, "e": "발주량 = 정미중량 × 100 ÷ 가식부율(100 − 폐기율) = 50 × 100 ÷ 80 = 62.5g입니다. 1kg당 4,800원이라면 발주 비용은 62.5 × 4.8 = 300원이고, 출고계수는 100 ÷ 80 = 1.25입니다.", "r": "[출제기준 4. 음식 구매관리 3. 원가 2) 원가분석 및 계산]"}, {"no": 59, "s": 5, "sname": "조리원리·기초조리", "set": "A", "q": "냉동·해동에 대한 설명으로 가장 옳은 것은?", "c": ["완만 냉동이 얼음 결정이 작아 조직 손상이 적다", "해동된 식품은 다시 얼려도 품질이 처음과 같다", "냉동하면 미생물이 모두 사멸하므로 해동 후 변질되지 않는다", "급속 냉동은 얼음 결정이 작아 조직 손상이 적고, 한 번 해동한 식품은 다시 냉동하지 않는다"], "a": 3, "e": "급속 냉동은 얼음 결정이 작아 조직 손상이 적습니다. 해동하면 드립이 빠져 수용성 단백질·무기질·비타민이 손실되고 미생물이 번식할 수 있으므로 한 번 해동한 식품은 다시 냉동하지 않습니다. 냉동은 미생물 번식을 억제할 뿐 사멸시키지는 않습니다.", "r": "[출제기준 5. 한식 기초 조리실무 2. 식품의 조리 원리 5) 냉동식품의 조리]"}, {"no": 60, "s": 6, "sname": "한식 메뉴별 조리", "set": "A", "q": "한국 상차림에 대한 설명으로 가장 옳은 것은?", "c": ["밥은 상의 왼쪽, 국은 밥의 오른쪽에 놓으며 임금의 상인 수라상은 12첩이다", "밥은 상의 오른쪽, 국은 밥의 왼쪽에 놓으며 수라상은 5첩이다", "첩수에는 김치와 장이 반드시 포함된다", "반상은 3첩·5첩만 있으며 7첩 이상은 없다"], "a": 0, "e": "한국 상차림은 밥을 상의 왼쪽, 국을 밥의 오른쪽에 놓습니다. 반상은 3첩·5첩·7첩·9첩·12첩이 있으며, 첩수는 찬물 수를 말하고 김치와 장은 기본음식으로 첩수에 넣지 않습니다. 임금의 상은 수라상으로 12첩입니다.", "r": "[출제기준 5. 한식 기초 조리실무 3. 식생활 문화 2) 한국 음식의 분류 / 3) 한국 음식의 특징 및 용어]"}];
+const AREAS = ["위생·식중독", "안전·법규·공중보건", "식품재료·영양", "구매·검수·원가", "조리원리·기초조리", "한식 메뉴별 조리"];
+const FREE = false;
+const PASS_COUNT = 36;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "hansik_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: 60 * 60, started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "필기 60문항 · 60분 · 60점(36문항) · 과락 없음";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    rows.push({name, total:qs.length, correct});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const correct = rows.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const score = Math.round(correct / total * 1000) / 10;
+  const pass = correct >= PASS_COUNT;
+  state.best = Math.round(score);
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, score, pass, correct, total, auto);
+}
+
+function renderResult(rows, score, pass, correct, total, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${r.total? Math.round(r.correct/r.total*100) : "-"}</td>
+      <td>${r.total? (r.correct/r.total >= 0.4 ? "OK" : "취약") : "-"}</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = PASS_COUNT - correct;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${score}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 합격선 ${PASS_COUNT}문항(60점) · 과락 없음</small>
+    </div>
+    <div class="card">
+      <h2>영역별 정답</h2>
+      <table><thead><tr><th>영역</th><th>정답</th><th>정답률</th><th>40%</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need>0 ? `합격까지 <b>${need}문항</b>이 모자랍니다.` : `합격선을 ${correct-PASS_COUNT}문항 넘었습니다.`}
+      ‘40%’는 과락이 아니라 영역별 참고 표시입니다 — 실제 시험에는 과락이 없습니다.</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>영역을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다. 과락은 없지만 약한 영역을 표시해 둡니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}영역</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 60*60;
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:60*60, started:null };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("startExam").textContent = "실전 모의고사 시작 · 60문항 60분";
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 한식조리기능사 필기 오프라인 CBT<br>
+출제기준: 한국산업인력공단 큐넷 한식조리기능사(2026.1.1.~2028.12.31.) · 식품위생법 2026.10.8. 시행 · 표시광고법 2026.11.27. 시행 · 원산지표시법 2026.10.22. 시행</footer>
+</body>
+</html>

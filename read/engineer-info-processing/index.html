@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101B2B">
+<title>정보처리기사 — 웹 바로보기 리더 | 압축 없이 폰에서 바로 · korenart.kr/read/engineer-info-processing/</title>
+<meta name="description" content="2027 정보처리기사 필기 핵심총정리을(를) 폰·태블릿·PC에서 압축 해제 없이 브라우저로 바로 읽습니다. 손가락 스와이프·좌우 화살표·방향키로 장 넘김, 글씨 S/M/L, 다크 모드, 이어보기 저장, CBT 모의고사 바로 열기. ♾️ 1회 결제 평생 소장.">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/read/engineer-info-processing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="정보처리기사 — 웹 바로보기 리더">
+<meta property="og:description" content="압축 없이 폰에서 바로 · 스와이프·화살표로 장 넘김 · 글씨 S/M/L · 다크 모드 · CBT 모의고사 바로 열기">
+<meta property="og:url" content="https://korenart.kr/read/engineer-info-processing/">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cert-engineer-info-processing-kr.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"2027 정보처리기사 필기 핵심총정리","bookFormat":"https://schema.org/EBook","inLanguage":"ko","url":"https://korenart.kr/read/engineer-info-processing/","publisher":{"@type":"Organization","name":"KORENART"},"offers":{"@type":"Offer","price":"4900","priceCurrency":"KRW","url":"https://korenart.kr/store/p/ko/cert-engineer-info-processing.html","availability":"https://schema.org/InStock"}}</script>
+<style>
+
+
+
+
+
+
+
+
+:root {
+  --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --rule:#DED6C6; --rule2:#EDE8DC;
+  --accent:#1F5A8E; --accent2:#E4EDF5; --teal:#0E5C51; --teal2:#E3EFEC;
+  --muted:#6B6558; --navy:#101725;
+}
+* { box-sizing:border-box; }
+
+html,body { margin:0; padding:0; }
+body { font-family:var(--serif),serif; color:var(--ink); font-size:calc(var(--fs) * 1.000); line-height:1.62;
+        font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0, "dlig" 0;
+        word-break:keep-all; overflow-wrap:break-word;
+        background:var(--paper); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p { margin:0 0 6pt; }
+b, strong { font-weight:700; }
+code { font-family:var(--sans),sans-serif; font-size:calc(var(--fs) * 0.882); background:#F0ECE0; padding:1px 4px; border-radius:3px; }
+
+/* ---------- cover ---------- */
+.cover { position:relative; height:297mm; margin:-17mm -16mm -16mm; padding:0;
+          background:linear-gradient(160deg,#0B111C 0%,#152033 52%,#1B2A40 100%); color:#F7F3E9;
+          page-break-after:always; overflow:hidden; }
+.cover .stripe { position:absolute; left:0; top:0; width:9mm; height:100%; background:var(--accent); }
+.cover .inner { position:absolute; left:26mm; right:20mm; top:28mm; }
+.cover .badge { display:inline-block; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.902); letter-spacing:.1em;
+                 border:1px solid rgba(247,243,233,.45); padding:5px 10px; border-radius:2px; }
+.cover .year { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 5.490); line-height:.95; margin:12mm 0 0;
+                color:#F7F3E9; letter-spacing:-.02em; }
+.cover .year small { display:block; font-size:calc(var(--fs) * 1.471); font-weight:700; letter-spacing:.28em; color:#A9C6E0; margin-bottom:4mm; }
+.cover h1 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 2.745); line-height:1.24; margin:5mm 0 0; letter-spacing:-.01em; }
+.cover h1 em { font-style:normal; color:#8FB8DC; }
+.cover .sub { font-family:var(--sans); font-size:calc(var(--fs) * 1.127); color:#C9D2DE; margin-top:7mm; line-height:1.6; }
+.cover .rule { width:40mm; height:3px; background:#8FB8DC; margin:8mm 0 6mm; }
+.cover .feats { font-family:var(--sans); font-size:calc(var(--fs) * 1.000); color:#E8EDF3; }
+.cover .feats span { display:block; margin:2.4mm 0; }
+.cover .feats b { color:#8FB8DC; }
+.cover .bottom { position:absolute; left:26mm; right:20mm; bottom:24mm; font-family:var(--sans);
+                  display:flex; justify-content:space-between; align-items:flex-end; }
+.cover .bottom .who { font-size:calc(var(--fs) * 0.941); color:#B9C3D0; letter-spacing:.04em; }
+.cover .bottom .price { font-size:calc(var(--fs) * 1.275); font-weight:700; color:#F7F3E9; }
+.cover .bottom .price small { display:block; font-size:calc(var(--fs) * 0.833); font-weight:400; color:#9FAAB8; text-align:right; }
+.cover .chips { margin-top:11mm; display:flex; flex-wrap:wrap; gap:3mm; }
+.cover .chips span { font-family:var(--sans); font-size:calc(var(--fs) * 0.863); color:#DCE3EC; border:1px solid rgba(247,243,233,.28);
+                      padding:2.2mm 3mm; border-radius:2px; letter-spacing:.02em; }
+
+/* ---------- preview ---------- */
+.pv { page-break-after:always; padding-top:2mm; }
+.pv-kicker { font-family:var(--sans); font-size:calc(var(--fs) * 0.824); font-weight:700; letter-spacing:.16em; color:var(--accent);
+              border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:4mm; }
+.pv-h { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.667); line-height:1.3; margin:0 0 3.6mm; letter-spacing:-.01em; }
+.pv-h .hl { color:var(--accent); }
+.pv-h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.765); line-height:1.35; margin:0 0 6mm;
+           border:none; padding:0; }
+.pv-h2 .plus { color:var(--accent); }
+.pv-lead { font-size:calc(var(--fs) * 0.882); line-height:1.56; color:var(--ink2); margin-bottom:3.4mm; }
+.pv-note { font-size:calc(var(--fs) * 0.833); color:var(--muted); line-height:1.56; }
+.pv-t td { font-family:var(--sans); font-size:calc(var(--fs) * 0.863); }
+.calcbox { border:1px solid var(--rule); background:#FFFDF7; margin:4mm 0; }
+.calcbox-h { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.931); background:var(--accent2); color:#14395C;
+              padding:2.5mm 4mm; border-bottom:1px solid var(--rule); }
+.calcrow { display:flex; justify-content:space-between; padding:1.4mm 4mm; border-top:1px dotted var(--rule);
+            font-family:var(--sans); font-size:calc(var(--fs) * 0.941); }
+.calcrow:first-of-type { border-top:none; }
+.calcrow.big { background:#EAF1F8; font-weight:700; color:#14395C; }
+.pv-grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:4mm; }
+.pv-card { border:1px solid var(--rule); padding:4mm; background:#FFFDF8; }
+.pv-no { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 1.176); }
+.pv-card h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.029); margin:1mm 0 2mm; line-height:1.4; }
+.pv-card p { font-size:calc(var(--fs) * 0.843); line-height:1.52; color:var(--ink2); margin:0; }
+.pv-band { background:var(--navy); color:#EDE7D8; padding:4.5mm 5mm; font-size:calc(var(--fs) * 0.922); line-height:1.65; }
+.pv-band b { color:#8FB8DC; }
+
+/* ---------- sections ---------- */
+.secwrap { page-break-before:always; }
+.secwrap .sec, .secwrap .part, .secwrap .memo { page-break-before:auto !important; }
+.sec { page-break-before:always; }
+.sec.back { page-break-before:always; }
+h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.667); margin:0 0 4.5mm; padding-bottom:2.5mm;
+      border-bottom:2.5px solid var(--ink); letter-spacing:-.01em; }
+h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.098); margin:5.5mm 0 2mm; color:var(--teal);
+      border-left:3px solid var(--teal); padding-left:2.5mm; page-break-after:avoid; }
+.lead { font-size:calc(var(--fs) * 0.961); color:var(--ink2); line-height:1.68; margin-bottom:4mm; }
+.note { font-size:calc(var(--fs) * 0.863); color:var(--muted); line-height:1.6; margin:2mm 0 3mm; }
+.tip { background:var(--teal2); border-left:3px solid var(--teal); padding:3mm 3.5mm; font-size:calc(var(--fs) * 0.902);
+        line-height:1.62; margin:4mm 0; }
+.formula { font-family:var(--sans); font-size:calc(var(--fs) * 1.039); font-weight:700; background:#F2EEE3; border:1px solid var(--rule);
+            padding:2.5mm 4mm; margin:2mm 0 3mm; text-align:center; }
+.steps { font-family:var(--sans); font-size:calc(var(--fs) * 0.941); line-height:1.75; background:#FFFDF7; border:1px solid var(--rule);
+          border-left:3px solid var(--accent); padding:3mm 3.5mm; white-space:pre-line; margin:1.5mm 0; }
+.part { page-break-before:always; }
+.part-no { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 0.931); letter-spacing:.16em; color:var(--accent); margin-bottom:1mm; }
+.part h2 { font-size:calc(var(--fs) * 1.765); }
+ol { padding-left:5mm; }
+ol li { margin-bottom:1.6mm; font-size:calc(var(--fs) * 0.961); line-height:1.62; }
+
+/* ---------- tables ---------- */
+table.t { width:100%; border-collapse:collapse; margin:2mm 0 3.5mm; font-size:calc(var(--fs) * 0.882); line-height:1.48; }
+table.t th { background:var(--ink); color:#FCF8EE; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.863);
+              text-align:left; padding:2mm 2.4mm; border:1px solid var(--ink); }
+table.t td { border:1px solid var(--rule); padding:1.5mm 2.2mm; vertical-align:top; }
+table.t tr:nth-child(even) td { background:#FAF6EC; }
+table.t td.b { background:var(--accent2); font-weight:700; color:#14395C; }
+table.t.small td, table.t.small th { font-size:calc(var(--fs) * 0.824); }
+table.cmp td:first-child { font-family:var(--sans); font-weight:700; white-space:nowrap; }
+tr { page-break-inside:avoid; }
+table.t.c4 td:nth-child(1) { width:17% }
+table.t.c4 td:nth-child(2) { width:17% }
+table.t.c4 td:nth-child(3) { width:42% }
+table.t.c4 td:nth-child(4) { width:24% }
+table.t.c3 td:nth-child(1) { width:24% }
+table.t.c3 td:nth-child(2) { width:34% }
+table.t.c3 td:nth-child(3) { width:42% }
+
+/* ---------- memo ---------- */
+.memo { page-break-before:always; }
+.memo-head { background:var(--navy); color:#F7F3E9; padding:6mm 6mm 5mm; margin-bottom:5mm; }
+.memo-label { font-family:var(--sans); font-size:calc(var(--fs) * 0.843); font-weight:700; letter-spacing:.2em; color:#8FB8DC; }
+.memo-head h2 { border:none; color:#F7F3E9; font-size:calc(var(--fs) * 1.667); margin:1.5mm 0 1mm; padding:0; }
+.memo-head p { font-family:var(--sans); font-size:calc(var(--fs) * 0.882); color:#C3CCD8; margin:0; }
+.memo-grid { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.memo-col h3 { font-size:calc(var(--fs) * 0.980); margin:3.5mm 0 1.2mm; }
+.memo-col ul { margin:0; padding-left:4.5mm; }
+.memo-col li { font-family:var(--sans); font-size:calc(var(--fs) * 0.833); line-height:1.6; margin-bottom:.6mm; }
+.memo-col li b { color:var(--accent); }
+
+/* ---------- answer key ---------- */
+.qk { page-break-inside:avoid; border-bottom:1px dotted var(--rule); padding:2.4mm 0 2.6mm; }
+.qk .qnum { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 0.922); margin-right:1.5mm; }
+.qk .qtext { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.892); line-height:1.5; white-space:pre-line; }
+.qk .qch { font-size:calc(var(--fs) * 0.853); color:var(--ink2); margin:1.2mm 0 0; line-height:1.55; }
+.qk .qans { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.873); color:var(--teal); margin:1.2mm 0 0; }
+.qk .qex { font-size:calc(var(--fs) * 0.843); line-height:1.56; margin:.8mm 0 0; }
+.qk .qref { font-size:calc(var(--fs) * 0.794); color:var(--muted); margin-top:.8mm; }
+.subhead { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.039); background:var(--ink); color:#FCF8EE;
+            padding:2mm 3mm; margin:5mm 0 1mm; page-break-after:avoid; }
+
+/* ---------- toc ---------- */
+.toc { page-break-before:always; }
+.toc ol { list-style:none; padding:0; margin:0; }
+.toc li { font-family:var(--sans); font-size:calc(var(--fs) * 0.961); padding:2mm 0; border-bottom:1px dotted var(--rule);
+           display:flex; justify-content:space-between; }
+.toc li.small { font-size:calc(var(--fs) * 0.863); color:var(--ink2); padding:1.4mm 0; }
+.toc li .p { color:var(--muted); font-variant-numeric:tabular-nums; }
+
+/* ---------- back ---------- */
+.back h3 { margin-top:5mm; }
+.last { margin-top:8mm; border-top:2px solid var(--ink); padding-top:6mm; text-align:center; }
+.last-q { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.176); line-height:1.7; }
+.last-sig { font-size:calc(var(--fs) * 0.863); color:var(--muted); margin-top:5mm; line-height:1.6; }
+sup { font-size:.68em; vertical-align:super; line-height:0; }
+.pgmark { font-size:calc(var(--fs) * 0.049); color:#FCFAF4; letter-spacing:0; }
+
+/* ---------- 다크 팔레트 ---------- */
+body.dark{
+--ink:#E8E8E9;
+--ink2:#CCCED2;
+--paper:#12161C;
+--rule:#2E343D;
+--rule2:#252B33;
+--accent:#8BA9C4;
+--accent2:#363C43;
+--teal:#82AAA5;
+--teal2:#363D41;
+--muted:#AEAAA3;
+--navy:#0B1016;
+--rule:#2E343D;--rule2:#252B33;
+}
+body.dark .calcbox,body.dark .steps,body.dark .pv-card,body.dark .pat,body.dark .formula{
+ background:#161B22 !important;border-color:#2E343D !important}
+body.dark .calcbox-h{background:#1B2836 !important;color:#CFE0F0 !important;border-color:#2E343D !important}
+body.dark .calcrow.big{background:#1C2937 !important}
+body.dark code{background:#1E2A36 !important;color:#DCE7F2 !important}
+body.dark .qk .qsrc{background:#2A2418 !important;color:#E4D6B8 !important}
+body.dark table.t th{background:#22303F !important;color:#EAF2F8 !important}
+body.dark table.t tr:nth-child(even) td{background:#191F27 !important}
+body.dark .calcbox-h,body.dark .calcrow.big,body.dark table.t td.b,body.dark .qk .subj,
+body.dark table.t.f5 td.fm,body.dark .pat-b .v.ans{color:#CFE0F0 !important;background-color:#1B2836 !important}
+body.dark .qk .pt,body.dark .pat-m{color:#D9C39B !important}
+body.dark .subhead{color:#EAF2F8 !important}
+body.dark .pv-band,body.dark .memo-head{background:#0B1016 !important}
+body.dark .tip{background:#152420 !important;border-left-color:var(--accent) !important}
+.pgmark,span.pgmark{display:none !important}
+
+/* ================= 웹 리더 껍데기 (2026-12-17) ================= */
+:root{
+ --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;
+ --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+ --fs:17px; --lh:1.92;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:var(--lh);
+ font-family:var(--serif);transition:background .18s,color .18s}
+body.fs-s{--fs:15.5px} body.fs-m{--fs:17px} body.fs-l{--fs:19.5px}
+@media(min-width:768px){ body.fs-s{--fs:17px} body.fs-m{--fs:18.5px} body.fs-l{--fs:21px} }
+@media(min-width:1100px){ body.fs-s{--fs:18px} body.fs-m{--fs:19.5px} body.fs-l{--fs:22px} }
+*{box-sizing:border-box}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#F7F2E4;
+ display:flex;align-items:center;gap:.4em;padding:.45em .6em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .tbtn{font-family:var(--sans);background:rgba(255,255,255,.13);color:#F7F2E4;border:none;
+ border-radius:8px;padding:.42em .58em;font-size:.78em;font-weight:800;cursor:pointer;text-decoration:none;
+ white-space:nowrap;line-height:1.1}
+.topbar .tbtn.on{background:#C8A25A;color:#101B2B}
+.topbar .brand{flex:1;min-width:0;font-family:var(--sans);font-weight:900;font-size:.9em;line-height:1.22}
+.topbar .brand small{display:block;font-weight:500;font-size:.68em;opacity:.72;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.topbar .brand span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .grp{display:flex;gap:.22em;flex:0 0 auto}
+@media(max-width:420px){ .topbar .brand small{display:none} .topbar{padding:.4em .45em} .topbar .tbtn{padding:.4em .5em} }
+
+#toc{position:fixed;left:0;top:0;bottom:0;width:310px;max-width:88vw;background:var(--paper);
+ border-right:1px solid var(--rule);padding:1em .85em 3em;overflow:auto;transform:translateX(-100%);
+ transition:transform .24s ease;z-index:60}
+#toc.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#toc h2{font-family:var(--sans);font-size:.95em;margin:.1em 0 .7em;color:var(--accent);
+ display:flex;justify-content:space-between;align-items:center;gap:.5em;border:none;padding:0}
+#toc h2 button{background:none;border:none;font-size:1em;color:var(--muted);cursor:pointer;padding:.2em}
+#toc a{display:block;font-family:var(--sans);font-size:.83em;color:var(--ink2);text-decoration:none;
+ padding:.5em .55em;border-radius:8px;line-height:1.45;border-left:3px solid transparent}
+#toc a:hover{background:rgba(128,128,128,.12)}
+#toc a.active{background:rgba(128,128,128,.14);color:var(--accent);font-weight:800;border-left-color:var(--accent)}
+#toc .tocfoot{margin-top:1.4em;padding-top:1em;border-top:1px solid var(--rule);font-family:var(--sans);
+ font-size:.78em;line-height:1.7;color:var(--muted)}
+#toc .tocfoot a{display:inline-block;padding:.3em 0;font-size:1em;border:none;color:var(--accent);font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;display:none}
+#scrim.show{display:block}
+
+main{padding:0 0 96px}
+.page{display:none;max-width:780px;margin:0 auto;padding:1em .92em 2.4em;touch-action:pan-y}
+.page.active{display:block}
+.ptitle{display:flex;justify-content:space-between;gap:.6em;font-family:var(--sans);font-size:.68em;
+ color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:.55em;margin-bottom:1em;letter-spacing:.02em}
+.ptitle .p1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle .p2{flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+.page table{max-width:100%}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 .9em;-webkit-overflow-scrolling:touch}
+.tw table{margin:0}
+.tw.xwide table{min-width:36em}
+.tw::-webkit-scrollbar{height:6px}
+.tw::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:3px}
+@media(max-width:520px){ .page table.t th,.page table.t td{padding:.44em .38em} }
+.page img,.page svg,.page canvas{max-width:100%;height:auto}
+.page pre{overflow-x:auto;max-width:100%}
+.page p,.page li,.page td,.page th{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.page td.nw,.page th.nw{white-space:nowrap}
+@media(max-width:560px){ .page table.t{font-size:.8em} }
+@media(max-width:560px) and (min-width:1px){ .page .tw.xwide table{font-size:.78em} }
+/* 2단 그리드는 폰에서 1단으로 자연스럽게 접히게 (인쇄용 1fr 1fr 고정 해제) */
+.page .pv-grid,.page .memo-grid,.page .patwrap{grid-template-columns:repeat(auto-fit,minmax(230px,1fr)) !important}
+.page .pv-grid>*,.page .memo-grid>*,.page .patwrap>*{min-width:0}
+.page .calcrow{flex-wrap:wrap;gap:.3em 1em}
+.page .calcrow>*{min-width:0}
+.page table.t th,.page table.t td{padding:.45em .52em}
+
+.coverp{max-width:780px;margin:0 auto;padding:1.4em 1em 2.5em}
+.coverp .k{font-family:var(--sans);font-size:.72em;font-weight:800;letter-spacing:.14em;color:var(--accent);
+ border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.2em}
+.coverp h1{font-family:var(--sans);font-size:1.62em;line-height:1.3;margin:.55em 0 .35em;letter-spacing:-.01em;border:none;padding:0}
+.coverp .sub{font-family:var(--sans);font-size:.92em;color:var(--ink2);margin:0 0 1em;line-height:1.6}
+.coverp .chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1.2em}
+.coverp .chips span{font-family:var(--sans);font-size:.76em;font-weight:700;color:var(--ink2);
+ border:1px solid var(--rule);border-radius:999px;padding:.34em .7em;background:rgba(128,128,128,.06)}
+.coverp .start{display:block;text-align:center;font-family:var(--sans);font-weight:900;font-size:1em;
+ background:var(--accent);color:#FFFDF6;border:none;border-radius:12px;padding:.85em 1em;cursor:pointer;width:100%}
+.coverp .cbtn{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.6em 0 0;color:inherit;background:rgba(128,128,128,.05)}
+.coverp .cbtn b{display:block;font-family:var(--sans);font-size:.95em;color:var(--accent)}
+.coverp .cbtn small{display:block;font-family:var(--sans);font-size:.78em;color:var(--muted);margin-top:.2em;line-height:1.5}
+.coverp .hint{font-family:var(--sans);font-size:.78em;color:var(--muted);line-height:1.65;margin:1.1em 0 0}
+.coverp .hint b{color:var(--ink2)}
+
+.endp{max-width:780px;margin:0 auto;padding:1.2em 1em 2em}
+.endp h2{font-family:var(--sans);font-size:1.25em;margin:.2em 0 .5em;border:none;padding:0}
+.endp p{font-family:var(--sans);font-size:.9em;color:var(--ink2)}
+.endp a.card{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.55em 0;color:inherit;background:rgba(128,128,128,.05)}
+.endp a.card b{display:block;font-family:var(--sans);color:var(--accent);font-size:.95em}
+.endp a.card small{display:block;font-family:var(--sans);color:var(--muted);font-size:.78em;margin-top:.2em}
+
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:.28em;
+ background:var(--paper);border-top:1px solid var(--rule);
+ padding:.34em max(.45em, calc((100vw - 780px) / 2)) calc(.34em + env(safe-area-inset-bottom));
+ box-shadow:0 -2px 12px rgba(0,0,0,.10)}
+.botbar button,.botbar a{font-family:var(--sans);font-weight:800;font-size:.8em;color:var(--ink2);
+ background:rgba(128,128,128,.10);border:none;border-radius:9px;padding:.62em .5em;cursor:pointer;
+ text-decoration:none;text-align:center;line-height:1.15}
+.botbar button:disabled{opacity:.35}
+.botbar #prev,.botbar #next{flex:0 0 3.1em;font-size:1.15em;padding:.5em 0}
+.botbar #pos{flex:1 1 auto;font-variant-numeric:tabular-nums;background:none;color:var(--muted);font-size:.8em}
+.botbar #cbt{flex:0 0 auto;color:#FFFDF6;background:var(--accent);font-size:.78em;padding:.7em .6em}
+.botbar #toc2{flex:0 0 auto;font-size:.78em;padding:.7em .6em}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(8px);z-index:70;
+ background:rgba(20,24,30,.92);color:#FFF8EA;font-family:var(--sans);font-size:.8em;font-weight:700;
+ padding:.55em .9em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:900px){ .page{padding-left:1.6em;padding-right:1.6em} }
+
+/* ---------- 인쇄 판면 고정 해제 (2차) ---------- */
+.page>div{width:auto !important;height:auto !important;min-height:0 !important;
+ padding-left:0 !important;padding-right:0 !important;page-break-after:auto !important;
+ break-after:auto !important;page-break-inside:auto !important}
+.page .kpi,.page .kpi-grid,.page .calcbox,.page .calcrow,.page .clause,.page .note{
+ max-width:100%;overflow-wrap:break-word}
+.page .kpi{max-width:100%}
+.page .kpigrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr)) !important}
+.page .kpigrid>*{min-width:0}
+
+</style>
+</head>
+<body class="fs-m">
+<div class="topbar">
+  <button class="tbtn" id="menu" aria-label="차례 열기">☰</button>
+  <div class="brand"><span>정보처리기사</span><small>2027 핵심총정리 · CBT 60문항 · 웹 바로보기</small></div>
+  <div class="grp">
+    <button class="tbtn" id="fs-s" aria-label="작은 글씨">S</button>
+    <button class="tbtn on" id="fs-m" aria-label="보통 글씨">M</button>
+    <button class="tbtn" id="fs-l" aria-label="큰 글씨">L</button>
+    <button class="tbtn" id="dark" aria-label="다크 모드"><span id="darkicon">☾</span></button>
+  </div>
+</div>
+<div id="scrim"></div>
+<nav id="toc" aria-label="차례">
+  <h2>차례 <button id="tocclose" aria-label="닫기">✕</button></h2>
+  <a href="#p1" data-idx="0">이 책 한 권에 들어 있는 것</a><a href="#p3" data-idx="1">이 책 3종 세트, 이렇게 쓰세요</a><a href="#p4" data-idx="2">2027 시험 완전 정복 — 숫자로 보는 시험 구조</a><a href="#p6" data-idx="3">소프트웨어 개발 — 1-1 요구사항 확인 · 1-2 화면 설계 · 1-3 애…</a><a href="#p9" data-idx="4">1-4. 인터페이스 설계 · 1-5. 소프트웨어개발 방법론 활용</a><a href="#p10" data-idx="5">1-6 통합 구현 · 1-7 제품소프트웨어 패키징 · 1-8 애플리케이션 테…</a><a href="#p12" data-idx="6">데이터베이스 구축 — 2-1 SQL 응용 · 2-2 SQL 활용</a><a href="#p14" data-idx="7">2-3 논리 데이터베이스 설계 · 2-4 물리 데이터베이스 설계</a><a href="#p16" data-idx="8">프로그래밍 언어 활용 — 3-1 서버프로그램 구현 · 3-2 프로그래밍 언어…</a><a href="#p18" data-idx="9">3-3. 응용 SW 기초 기술 활용 — 운영체제 · 네트워크 · 기본 개발환…</a><a href="#p20" data-idx="10">정보시스템 구축 관리 — 4-1 IT프로젝트 정보시스템 구축관리</a><a href="#p22" data-idx="11">부록 A. 핵심 암기표 — SQL · 프로그래밍 · 디자인패턴</a><a href="#p24" data-idx="12">부록 B. 함정 20 — 점수가 갈리는 지점</a><a href="#p25" data-idx="13">시험장 직전 10분 — 숫자와 순서만</a><a href="#p26" data-idx="14">부록 D. 오프라인 CBT 60문항 사용법</a><a href="#p27" data-idx="15">부록 E. 60문항 정답·해설</a><a href="#p36" data-idx="16">부록 F. 끝장 부록 — 독자 혜택</a>
+  <div class="tocfoot">
+    <a href="cbt.html">CBT 모의고사 바로 열기</a><br>
+    <a href="https://korenart.kr/store/p/ko/cert-engineer-info-processing.html">🛒 스토어 상세 · 파일 소장</a><br>
+    <a href="../">📚 웹 리더 전체</a>
+    <p style="margin:.8em 0 0">♾️ 1회 결제 평생 소장 · 📱 압축 없이 바로 · 💻 PC는 ZIP 소장</p>
+  </div>
+</nav>
+<main id="content">
+<section class="page active" id="cover" data-toc="-1">
+<div class="coverp">
+  <div class="k">KORENART · 웹 바로보기 리더</div>
+  <h1>정보처리기사</h1>
+  <p class="sub">2027 핵심총정리 · CBT 60문항 · 압축 해제 없이 브라우저에서 바로 읽습니다.</p>
+  <div class="chips"><span>📱 폰·태블릿 압축 없이 바로</span><span>👆 스와이프 · ←→ 넘김</span><span>🔠 글씨 S/M/L</span><span>🌙 다크 모드</span><span>💾 이어보기 저장</span><span>♾️ 1회 결제 평생 소장</span></div>
+  <button class="start" id="go">읽기 시작 — 전체 37장</button>
+  <a class="cbtn" href="cbt.html"><b>📝 CBT 모의고사 바로 열기</b><small>설치 없이 브라우저에서 문제 풀이 · 제출 즉시 채점 · 오답노트</small></a>
+  
+  <a class="cbtn" href="../"><b>📚 웹 리더 전체 보기 — 자격증·공무원 19종 + 실전 5종</b><small>다른 책도 같은 방식으로 압축 없이 바로 읽습니다</small></a>
+  <p class="hint"><b>넘기는 법</b> — 손가락으로 좌우로 밀거나(스와이프) 아래 ‹ › 버튼, PC에서는 ← → 방향키. 위 ☰ 로 차례를 열고, S/M/L 로 글씨 크기, ☾ 로 다크 모드를 바꿉니다. 읽던 위치는 이 기기에 저장됩니다.</p>
+</div>
+</section>
+<section class="page" id="p0" data-toc="-1">
+<div class="ptitle"><span class="p1">BUYER'S PREVIEW · 구매 전 2쪽 미리보기</span><span class="p2">1 / 37</span></div>
+<div class="sec">
+<div class="pv-kicker">BUYER'S PREVIEW · 구매 전 2쪽 미리보기</div>
+<h1 class="pv-h">2027년 1월 1일, 정보처리기사 필기가<br><span class="hl">4과목 80문항 · 2시간</span>으로 바뀝니다.</h1>
+<p class="pv-lead">2026년까지 필기는 <b>5과목 100문항 · 2시간 30분</b>이었습니다.
+  2026년 10월 1일 큐넷에 올라온 <b>「정보처리기사 출제기준(2027.1.1 ~ 2029.12.31)」</b>은 <b>4과목 80문항 · 2시간</b>입니다.
+  1과목이던 <b>소프트웨어 설계</b>가 <b>소프트웨어 개발</b>에 합쳐지면서 과목 하나(20문항·30분)가 줄었고,
+  합격기준은 그대로 <b>과목당 40점 이상 + 평균 60점 이상</b>입니다. 문항당 시간은 90초로 2026년과 같습니다.</p>
+<div class="tw"><table class="t pv-t">
+    <tr><th>구분</th><th>2026년(옛 기준)</th><th>2027~2029년(이 책의 기준)</th></tr>
+    <tr><td>필기 과목</td><td>5과목</td><td><b>4과목</b> — ① 소프트웨어 개발 ② 데이터베이스 구축 ③ 프로그래밍 언어 활용 ④ 정보시스템 구축 관리</td></tr>
+    <tr><td>문항 · 시간</td><td>100문항 · 2시간 30분</td><td><b>80문항 · 2시간</b> (문항당 90초, 과목당 20문항)</td></tr>
+    <tr><td>합격기준</td><td colspan="2">매 과목 100점 만점에 <b>과목당 40점 이상</b> 그리고 <b>평균 60점 이상</b> — 한 과목 40점 미만이면 과락</td></tr>
+    <tr><td>소프트웨어 설계</td><td>독립 1과목</td><td><b>소프트웨어 개발의 앞 4개 주요항목</b>(요구사항 확인·화면 설계·애플리케이션 설계·인터페이스 설계)으로 이동</td></tr>
+    <tr><td>실기</td><td colspan="2">정보처리실무 · 필답형 2시간 30분 · 60점 이상 (2027 기준도 같음)</td></tr>
+  </table></div>
+<div class="calcbox">
+    <div class="calcbox-h">합격선을 문항 수로 바꾸면 (80문항 · 과목당 20문항 · 1문항 5점)</div>
+    <div class="calcrow"><span>과목당 과락선 40점</span><span>20 × 0.4 = <b>8문항</b></span></div>
+    <div class="calcrow"><span>평균 60점</span><span>80 × 0.6 = <b>48문항</b></span></div>
+    <div class="calcrow"><span>이 책 CBT 실전 40문항(1/2 스케일)</span><span>과목당 10문항 → 과락 <b>4문항</b>(40점) · 평균 <b>24문항</b>(60점)</span></div>
+    <div class="calcrow big"><span>결론</span><span>4과목에서 8문항씩은 반드시, 합계 48문항</span></div>
+  </div>
+<p class="pv-note">“평균 60점이면 되니까 한 과목을 버려도 된다”는 말은 틀립니다. 한 과목에서 8문항(40점)을 못 넘기면
+  나머지 세 과목에서 만점을 받아도 불합격입니다. 이 책과 CBT가 과목별 과락선을 먼저 계산해 두는 이유입니다.</p>
+<h3>옛 기준(2026년) 교재로 공부하면 실제로 흔들리는 3가지</h3>
+<div class="tw"><table class="t">
+    <tr><th>옛 교재의 서술</th><th>2027~2029 기준</th></tr>
+    <tr><td>“소프트웨어 설계는 1과목, 20문항”</td><td>과목이 사라진 것이 아니라 <b>소프트웨어 개발 과목의 1~4번 주요항목</b>으로 들어왔습니다.
+    요구사항 확인·화면 설계·애플리케이션 설계·인터페이스 설계는 2027년에도 그대로 출제됩니다.</td></tr>
+    <tr><td>“정보시스템 구축관리 1번은 소프트웨어 개발 방법론”</td><td>방법론(생명주기·비용산정·테일러링 등)이 <b>소프트웨어 개발 과목의 5번 주요항목</b>으로 옮겨졌습니다.
+    정보시스템 구축관리는 네트워크·SW·HW·DB 구축 관리 + 보안 구축 3개 주요항목만 남았습니다.</td></tr>
+    <tr><td>“자료구조는 소프트웨어 개발 과목”</td><td>‘데이터 입출력 구현’이 빠지고 <b>자료구조</b>는 <b>프로그래밍 언어 활용 &gt; 기본문법 활용</b>으로 옮겨졌습니다.
+    2027 기준에서 빠진 세세항목은 모두 14줄(현행 시스템 분석 6 · 자료구조 3 · 데이터 조작 프로시저 5)입니다.</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p1" data-toc="0">
+<div class="ptitle"><span class="p1">이 책 한 권에 들어 있는 것</span><span class="p2">2 / 37</span></div>
+<div class="sec">
+<div class="pv-kicker">이 책 한 권에 들어 있는 것</div>
+<h2 class="pv-h2">2027 출제기준 핵심총정리 <span class="plus">+</span> 오프라인 CBT 60문항 <span class="plus">+</span> 암기표 2종</h2>
+<div class="pv-grid">
+    <div class="pv-card">
+      <div class="pv-no">①</div>
+      <h3>4과목 80문항 출제기준을 그대로 따라간 핵심총정리</h3>
+      <p>소프트웨어 개발(9개 주요항목) · 데이터베이스 구축(5) · 프로그래밍 언어 활용(3) · 정보시스템 구축관리(3)를
+      <b>세세항목 단위</b>로 정리했습니다. 2026년과 달라진 과목·항목의 위치를 표로 표시했습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">②</div>
+      <h3>오프라인 CBT 60문항 (HTML 1개 파일)</h3>
+      <p>실전 <b>40문항·60분</b>(과목당 10문항), 핵심 <b>20문항·30분</b>, 과목별 연습. 제출하면 <b>과목별 점수와 과락</b>을
+      바로 판정하고, 틀린 문항은 <b>자동 오답노트</b>로 모입니다. 인터넷 없이 폰·PC 브라우저에서 열립니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">③</div>
+      <h3>핵심 암기표 — SQL · 프로그래밍 · 디자인패턴</h3>
+      <p>SQL 문법·집합 연산·조인/서브쿼리, C/Java/Python 출력 함정, GoF 23종·결합도·응집도 순서를
+      A4 표 한 장으로 압축했습니다. 시험장 입장 전 10분 암기표와 함정 20도 뒤에 이어집니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">④</div>
+      <h3>과락 방지 체크리스트 (보너스)</h3>
+      <p>과목별 <b>최소 확보 문항(8문항)</b>과 시간 배분, 시험장에서 점수가 갈리는 20가지를 A4로 정리했습니다.
+      인쇄해서 책상에 붙여 두는 용도입니다.</p>
+    </div>
+  </div>
+<div class="tw"><table class="t">
+    <tr><th>구성</th><th>분량</th><th>이럴 때 여세요</th></tr>
+    <tr><td>2027 개정 대조 + 시험 구조</td><td>표 5종</td><td>공부 시작 전, 기준이 헷갈릴 때</td></tr>
+    <tr><td>PART 1 소프트웨어 개발</td><td>주요항목 9개</td><td>요구사항·UML·설계·결합도/응집도·패턴·방법론·테스트</td></tr>
+    <tr><td>PART 2 데이터베이스 구축</td><td>주요항목 5개</td><td>SQL·정규화·트랜잭션·관계대수·물리 설계·데이터 전환</td></tr>
+    <tr><td>PART 3 프로그래밍 언어 활용</td><td>주요항목 3개</td><td>C/Java/Python 출력·운영체제 스케줄링·네트워크</td></tr>
+    <tr><td>PART 4 정보시스템 구축 관리</td><td>주요항목 3개</td><td>신기술·서버·서브넷·보안·암호화·접근통제</td></tr>
+    <tr><td>부록 A~C 핵심 암기표 · 함정 20 · 10분 암기표</td><td>4쪽</td><td>시험 3일 전 ~ 입장 10분 전</td></tr>
+    <tr><td>CBT 60문항 + 정답·해설 60문항</td><td>실전 1회분 + 핵심</td><td>시험 1주 전 리허설</td></tr>
+  </table></div>
+<p class="pv-note">이 책은 기출문제 원문을 복제하지 않았습니다. 2027~2029 출제기준의 주요항목·세부항목·세세항목을 기준으로
+  새로 출제한 모의 60문항이며, 모든 문항에 근거(출제기준 항목 또는 개념)를 달았습니다.
+  코드 실행 결과·SQL 결과·서브넷·암호·스케줄링 계산은 <b>Python으로 실제 실행·검산한 값</b>을 본문·정답·해설이 함께 사용합니다.</p>
+</div>
+</section>
+<section class="page" id="p2" data-toc="0">
+<div class="ptitle"><span class="p1">2027 최신 개정판</span><span class="p2">3 / 37</span></div>
+<div class="sec">
+<div class="pv-kicker">2027 최신 개정판</div>
+<h2 class="pv-h2" style="font-size:17pt">2027 정보처리기사 필기<br>핵심총정리 + 오프라인 CBT 모의고사</h2>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>발행</td><td>KORENART · 2026년 12월 초판</td></tr>
+    <tr><td>기준</td><td>한국산업인력공단 「정보처리기사 출제기준(2027.1.1 ~ 2029.12.31)」(2026. 10. 1. 큐넷 게시) ·
+    필기 객관식 4과목 80문항 · 2시간 · 과목당 40점 이상 + 평균 60점 이상(과락 있음) · 실기 필답형 2시간 30분</td></tr>
+    <tr><td>2027 개정</td><td>5과목 100문항 2시간 30분 → 4과목 80문항 2시간 · 소프트웨어 설계를 소프트웨어 개발에 통합</td></tr>
+    <tr><td>판매가</td><td>4,900원 (크몽 5,000원)</td></tr>
+    <tr><td>구성</td><td>PDF·EPUB 전자책 + 오프라인 CBT 웹툴(HTML) + 보너스 2종(핵심 암기표 SQL·프로그래밍·디자인패턴, 과락 방지 체크리스트)</td></tr>
+    <tr><td>주의</td><td>출제기준과 수수료·시험제도는 제작 시점(2026-12-17)에 공개된 내용을 기준으로 합니다. 이후 개정이 있으면 해당 표만 갱신하면 됩니다.
+    모의 60문항은 출제기준 기반 자체 출제이며 기출 원문이 아닙니다.</td></tr>
+  </table></div>
+<p class="note">이 파일의 무단 복제·배포·재판매를 금합니다. 개인 학습용으로만 사용해 주세요.
+  저작권 문의: korenart2030@gmail.com</p>
+</div>
+</section>
+<section class="page" id="p3" data-toc="1">
+<div class="ptitle"><span class="p1">이 책 3종 세트, 이렇게 쓰세요</span><span class="p2">4 / 37</span></div>
+<div class="sec">
+<h2>이 책 3종 세트, 이렇게 쓰세요</h2>
+<p class="lead">읽고 → 표로 확인하고 → 실제로 풀어 보는 순서로 구성했습니다.</p>
+<h3>1단계 · 본문 (시험 3~4주 전)</h3>
+<p>정보처리기사 필기는 <b>암기 6 : 계산·응용 4</b>입니다. 소프트웨어 개발은 용어(결합도·응집도·디자인패턴·테스트 기법)와
+  <b>수치(순환 복잡도·비용산정·기간)</b>를, 데이터베이스 구축은 <b>SQL 문장의 실행 결과</b>와 정규화 판정을,
+  프로그래밍 언어 활용은 <b>C·Java·Python 코드의 출력</b>과 OS 스케줄링·페이지 교체를,
+  정보시스템 구축관리는 <b>신기술·보안 용어와 서브넷 계산</b>을 묻습니다. 본문은 2027 출제기준의 세세항목 순서를 그대로 따랐습니다.</p>
+<h3>2단계 · 암기표와 함정 20 (시험 1주 전)</h3>
+<p>부록 A의 <b>핵심 암기표(SQL·프로그래밍·디자인패턴)</b>에서 SQL 결과·코드 출력·패턴 분류를 확인하고,
+  <b>함정 20</b>은 실제로 가장 많이 갈리는 지점을 모았습니다. 부록 C의 10분 암기표는 시험 당일 아침에 씁니다.</p>
+<h3>3단계 · 오프라인 CBT (시험 3~5일 전)</h3>
+<p>HTML 파일을 폰이나 PC 브라우저로 열고 <b>실전 40문항·60분</b>을 실제 시험처럼 풉니다. 제출하면 과목별 점수와 과락이 바로 나오고,
+  틀린 문항이 자동 오답노트에 담깁니다. 오답노트만 다시 풀어 모두 맞히면 그때는 이미 합격선 24문항을 넘긴 상태입니다.</p>
+<div class="tip"><b>시간 배분</b> — 실제 시험은 80문항·120분으로 한 문항 90초입니다. CBT 실전 40문항·60분도 같은 비율이니,
+  과목당 <b>12~15분</b>에 10문항씩 끊어 넘기는 연습을 하세요.</div>
+<h3>이 책의 표본 데이터 — SQL 문항이 쓰는 두 테이블</h3>
+<p>2과목 SQL 문항은 아래 두 테이블을 기준으로 합니다. 책의 모든 SQL 결과와 CBT 문항이 이 표 하나에서 나옵니다.
+  급여 합계 <b>3,350</b> · 급여 평균 <b>372.2</b> · 급여 400 이상 사원 <b>3명</b>.</p>
+<div class="tw"><table class="t small">
+    <tr><th>dept_id</th><th>dname</th></tr>
+    <tr><td class="nw">10</td><td>기획</td></tr>
+    <tr><td class="nw">20</td><td>개발</td></tr>
+    <tr><td class="nw">30</td><td>영업</td></tr>
+    <tr><td class="nw">40</td><td>인사</td></tr>
+  </table></div>
+<div class="tw xwide"><table class="t small">
+    <tr><th>emp_id</th><th>name</th><th>dept_id</th><th>salary</th><th>bonus</th></tr>
+    <tr><td class="nw">1</td><td>김민수</td><td class="nw">10</td><td class="nw">350</td><td>NULL</td></tr>
+    <tr><td class="nw">2</td><td>이서연</td><td class="nw">20</td><td class="nw">420</td><td class="nw">50</td></tr>
+    <tr><td class="nw">3</td><td>박지훈</td><td class="nw">20</td><td class="nw">380</td><td>NULL</td></tr>
+    <tr><td class="nw">4</td><td>최수아</td><td class="nw">30</td><td class="nw">350</td><td class="nw">30</td></tr>
+    <tr><td class="nw">5</td><td>정도현</td><td class="nw">20</td><td class="nw">450</td><td class="nw">80</td></tr>
+    <tr><td class="nw">6</td><td>강예린</td><td class="nw">30</td><td class="nw">280</td><td>NULL</td></tr>
+    <tr><td class="nw">7</td><td>윤도현</td><td class="nw">50</td><td class="nw">320</td><td class="nw">20</td></tr>
+    <tr><td class="nw">8</td><td>임수아</td><td class="nw">10</td><td class="nw">390</td><td class="nw">10</td></tr>
+    <tr><td class="nw">9</td><td>한지민</td><td class="nw">20</td><td>NULL</td><td class="nw">5</td></tr>
+    <tr><td class="nw">10</td><td>오세훈</td><td class="nw">30</td><td class="nw">410</td><td>NULL</td></tr>
+  </table></div>
+<p class="note">윤도현의 dept_id 50은 dept 테이블에 없는 값(고아 행)으로, LEFT JOIN·NULL 문항을 위해 일부러 넣었습니다.
+  한지민의 salary는 NULL로, COUNT(*)와 COUNT(열)의 차이를 확인하는 데 씁니다.</p>
+</div>
+</section>
+<section class="page" id="p4" data-toc="2">
+<div class="ptitle"><span class="p1">2027 시험 완전 정복 — 숫자로 보는 시험 구조</span><span class="p2">5 / 37</span></div>
+<div class="sec">
+<h2>2027 시험 완전 정복 — 숫자로 보는 시험 구조</h2>
+<p class="lead">정보처리기사 필기의 구조는 단순합니다. 숫자 여섯 개만 외우면 나머지는 계산으로 나옵니다.</p>
+<div class="tw"><table class="t">
+    <tr><th>항목</th><th>내용</th><th>출처</th></tr>
+    <tr><td>시험과목</td><td>1과목 소프트웨어 개발 · 2과목 데이터베이스 구축 · 3과목 프로그래밍 언어 활용 · 4과목 정보시스템 구축 관리</td><td>2027~2029 출제기준</td></tr>
+    <tr><td>출제형태</td><td>객관식 4지 택일형 80문항 (과목당 20문항)</td><td>같은 기준</td></tr>
+    <tr><td>시험시간</td><td>2시간 (120분, 문항당 90초)</td><td>같은 기준</td></tr>
+    <tr><td>합격기준</td><td>매 과목 100점 만점에 과목당 <b>40점 이상</b>이고 평균 <b>60점 이상</b></td><td>같은 기준</td></tr>
+    <tr><td>실기</td><td>정보처리실무 · 필답형 · 2시간 30분 · 100점 만점에 60점 이상</td><td>같은 기준</td></tr>
+    <tr><td>응시자격</td><td>제한 없음 (실기는 필기 합격 후 2년 이내 응시)</td><td>큐넷 종목 정보</td></tr>
+    <tr><td>수험료</td><td>필기 19,400원 · 실기 22,600원 (2026년 12월 큐넷 확인 기준)</td><td>큐넷 종목 정보</td></tr>
+  </table></div>
+<h3>과락이 있는 시험이다 — 계산 세 줄</h3>
+<div class="formula">과목당 20문항 × 5점 = 100점 &nbsp;→&nbsp; 과락선 40점 = <b>8문항</b></div>
+<div class="formula">4과목 평균 60점 &nbsp;→&nbsp; 80문항 × 0.6 = <b>48문항</b></div>
+<div class="formula">합격 예: 12문항 × 4과목 = 48문항 (60점 · 60점 · 60점 · 60점)</div>
+<div class="tw xwide"><table class="t">
+    <tr><th>1과목</th><th>2과목</th><th>3과목</th><th>4과목</th><th>평균</th><th>판정</th></tr>
+    <tr><td>16문항 (80점)</td><td>16문항 (80점)</td><td>8문항 (40점)</td><td>8문항 (40점)</td><td>60점</td><td><b>합격</b> — 과락선에 정확히 걸침</td></tr>
+    <tr><td>17문항 (85점)</td><td>16문항 (80점)</td><td>8문항 (40점)</td><td>7문항 (35점)</td><td>60점</td><td>불합격 — 평균은 60점이지만 4과목 과락</td></tr>
+    <tr><td>12문항 (60점)</td><td>12문항 (60점)</td><td>12문항 (60점)</td><td>12문항 (60점)</td><td>60점</td><td><b>합격</b></td></tr>
+    <tr><td>20문항 (100점)</td><td>12문항 (60점)</td><td>12문항 (60점)</td><td>4문항 (20점)</td><td>60점</td><td>불합격 — 4과목 과락</td></tr>
+  </table></div>
+<p class="note">두 번째·네 번째 줄이 이 시험의 핵심입니다. <b>평균 60점을 넘겨도 한 과목이 40점(8문항) 미만이면 불합격</b>입니다.
+  “프로그래밍은 자신 있으니 데이터베이스는 버린다”가 통하지 않는 이유입니다. 4과목 모두 8문항씩은 반드시 확보해야 합니다.</p>
+<h3>2027~2029 기준, 무엇이 바뀌었나 (필기)</h3>
+<div class="tw"><table class="t cmp">
+    <tr><th>구분</th><th>2026년 기준</th><th>2027~2029년 기준</th></tr>
+    <tr><td>과목 수</td><td>5과목</td><td><b>4과목</b> (소프트웨어 설계 → 소프트웨어 개발에 통합)</td></tr>
+    <tr><td>문항 · 시간</td><td>100문항 · 2시간 30분</td><td><b>80문항 · 2시간</b> (문항당 90초는 동일)</td></tr>
+    <tr><td>1과목 구성</td><td>1. 소프트웨어 설계 / 2. 소프트웨어 개발</td><td><b>소프트웨어 개발</b> — 주요항목 9개
+    (요구사항 확인·화면 설계·애플리케이션 설계·인터페이스 설계·소프트웨어개발 방법론 활용·통합 구현·제품소프트웨어 패키징·애플리케이션 테스트 관리·인터페이스 구현)</td></tr>
+    <tr><td>방법론의 위치</td><td>정보시스템 구축관리 1번 주요항목</td><td><b>소프트웨어 개발 &gt; 5. 소프트웨어개발 방법론 활용</b></td></tr>
+    <tr><td>자료구조의 위치</td><td>소프트웨어 개발 &gt; 데이터 입출력 구현</td><td><b>프로그래밍 언어 활용 &gt; 기본문법 활용(데이터 타입·자료구조)</b></td></tr>
+    <tr><td>삭제된 세세항목</td><td class="nw">—</td><td>현행 시스템 분석 6 · 자료구조 3 · 데이터 조작 프로시저 작성·최적화 5 = <b>14줄</b></td></tr>
+    <tr><td>합격기준 · 실기</td><td colspan="2">과목당 40점 · 평균 60점 / 실기 필답형 2시간 30분 — 변경 없음</td></tr>
+  </table></div>
+<p class="note">근거: 한국산업인력공단 큐넷 「정보처리기사 출제기준(2027.1.1~2029.12.31)」과 국가기술자격법 시행규칙 개정(2026. 9. 7. 공포, 2027. 1. 1. 시행).
+  2027판 세세항목에서 빠진 이름(현행 시스템 분석·데이터 조작 프로시저 등)은 관련 개념이 다른 항목의 문제로 나올 가능성이 있으므로, 버리지 말고 용어 정도는 알아 두는 것이 안전합니다.</p>
+</div>
+</section>
+<section class="page" id="p5" data-toc="2">
+<div class="ptitle"><span class="p1">2027 시험 완전 정복 — 숫자로 보는 시험 구조</span><span class="p2">6 / 37</span></div>
+<div class="sec">
+<h3>과목별 주요항목 지도 (2027~2029 기준)</h3>
+<div class="tw"><table class="t small">
+    <tr><th>과목 (20문항)</th><th>주요항목</th></tr>
+    <tr><td>1. 소프트웨어 개발</td><td>1. 요구사항 확인 · 2. 화면 설계 · 3. 애플리케이션 설계 · 4. 인터페이스 설계 · 5. 소프트웨어개발 방법론 활용 · 6. 통합 구현 · 7. 제품소프트웨어 패키징 · 8. 애플리케이션 테스트 관리 · 9. 인터페이스 구현</td></tr>
+    <tr><td>2. 데이터베이스 구축</td><td>1. SQL 응용 · 2. SQL 활용 · 3. 논리 데이터베이스 설계 · 4. 물리 데이터베이스 설계 · 5. 데이터 전환</td></tr>
+    <tr><td>3. 프로그래밍 언어 활용</td><td>1. 서버프로그램 구현 · 2. 프로그래밍 언어 활용 · 3. 응용 SW 기초 기술 활용</td></tr>
+    <tr><td>4. 정보시스템 구축 관리</td><td>1. IT프로젝트 정보시스템 구축관리 · 2. 소프트웨어 개발 보안 구축 · 3. 시스템 보안 구축</td></tr>
+  </table></div>
+<h3>출제 비중 감각 (최근 경향)</h3>
+<div class="tw"><table class="t">
+    <tr><th>과목</th><th>영역</th><th>보통 문항 수</th><th>이 책의 위치</th></tr>
+    <tr><td rowspan="3">1. 소프트웨어 개발<br>(20문항)</td><td>요구사항·화면·애플리케이션 설계(결합도·응집도·패턴)</td><td>6~8문항</td><td>PART 1-1</td></tr>
+    <tr><td>인터페이스 설계·방법론·비용산정</td><td>4~5문항</td><td>PART 1-2</td></tr>
+    <tr><td>통합 구현·패키징·테스트 관리·인터페이스 구현</td><td>7~9문항</td><td>PART 1-3</td></tr>
+    <tr><td rowspan="2">2. 데이터베이스 구축<br>(20문항)</td><td>SQL 응용·활용 (SQL 실행 결과, 조인·서브쿼리·집합)</td><td>8~10문항</td><td>PART 2-1</td></tr>
+    <tr><td>논리·물리 설계, 데이터 전환</td><td>10~12문항</td><td>PART 2-2 ~ 2-3</td></tr>
+    <tr><td rowspan="2">3. 프로그래밍 언어 활용<br>(20문항)</td><td>C·Java·Python 문법과 출력 결과</td><td>8~10문항</td><td>PART 3-1</td></tr>
+    <tr><td>운영체제(스케줄링·페이지 교체)·네트워크(OSI·IP·TCP/UDP)</td><td>10~12문항</td><td>PART 3-2</td></tr>
+    <tr><td rowspan="2">4. 정보시스템 구축 관리<br>(20문항)</td><td>네트워크·SW·HW·DB 구축 관리, IT 신기술</td><td>8~10문항</td><td>PART 4-1</td></tr>
+    <tr><td>소프트웨어 개발 보안·시스템 보안(암호화·접근통제·공격)</td><td>10~12문항</td><td>PART 4-2</td></tr>
+  </table></div>
+<p class="note">문항 수는 공개된 출제기준에 비중이 적힌 것이 아니라, 최근 시행분의 경향을 정리한 참고치입니다.
+  출제기준에 적힌 세세항목은 모두 범위 안에 있으므로 <b>표에 있는 항목은 버리지 않는 것</b>이 안전합니다.</p>
+</div>
+</section>
+<section class="page" id="p6" data-toc="3">
+<div class="ptitle"><span class="p1">소프트웨어 개발 — 1-1 요구사항 확인 · 1-2 화면 설계 · 1-3 애…</span><span class="p2">7 / 37</span></div>
+<div class="sec">
+<div class="part-no">PART 1 · 2027 과목 1</div>
+<h2>소프트웨어 개발 — 1-1 요구사항 확인 · 1-2 화면 설계 · 1-3 애플리케이션 설계</h2>
+<p class="lead">2027년 소프트웨어 개발 과목은 옛 1과목 <b>소프트웨어 설계</b>(요구사항 확인·화면 설계·애플리케이션 설계·인터페이스 설계)와
+  옛 2과목 <b>소프트웨어 개발</b>, 그리고 정보시스템 구축관리 앞머리의 <b>소프트웨어개발 방법론</b>이 한 과목으로 묶였습니다(주요항목 9개).
+  설계 4개 항목이 앞에 오고, 방법론·통합 구현·패키징·테스트 관리·인터페이스 구현이 이어집니다.</p>
+<h3>1-1. 요구사항 확인</h3>
+<div class="tw"><table class="t">
+    <tr><th>구분</th><th>내용</th><th>예시</th></tr>
+    <tr><td>기능 요구사항</td><td>시스템이 <b>무엇을 해야 하는지</b> — 입력·처리·출력, 기능 동작</td><td>“회원은 비밀번호를 3회 이상 틀리면 잠긴다”</td></tr>
+    <tr><td>비기능 요구사항</td><td>시스템이 <b>어떻게 동작해야 하는지</b> — 성능·보안·가용성·사용성·이식성 등 품질 속성</td><td>“동시 접속자 1,000명에서 응답 시간 2초 이내”</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>요구사항 개발 단계</th><th>하는 일</th><th>산출물·기법</th></tr>
+    <tr><td>도출(Elicitation)</td><td>사용자·이해관계자에게서 요구를 끌어낸다</td><td>인터뷰, 설문, 브레인스토밍, 워크숍, 프로토타이핑, 델파이 기법</td></tr>
+    <tr><td>분석(Analysis)</td><td>도출한 요구를 분류·모델링하고 상충을 해결한다</td><td>요구사항 분류, 개념 모델링, 요구사항 할당·협상, 정형 분석</td></tr>
+    <tr><td>명세(Specification)</td><td>요구사항을 검증 가능한 형태로 문서화한다</td><td>요구사항 명세서, 유스케이스 명세서</td></tr>
+    <tr><td>확인(Validation)</td><td>명세가 맞고 빠짐이 없는지 검증한다</td><td>요구사항 검토(Review), 프로토타이핑, 모델 검증, 인수 테스트</td></tr>
+  </table></div>
+<p class="note">요구사항 확인은 “고객이 말한 요구를 옳게 적었는지(Validation)”, 요구사항 검증은 “요구사항을 옳게 만들었는지(Verification)”로 구분해 설명하기도 합니다.
+  요구사항 관리 도구로는 <b>요구사항 추적성 매트릭스(RTM)</b>가 대표적이며, 요구사항–설계–구현–테스트 간의 추적 관계를 표로 관리합니다.</p>
+<div class="tw"><table class="t small">
+    <tr><th>UML 다이어그램</th><th>표현하는 것</th><th>분류</th></tr>
+    <tr><td>클래스 다이어그램</td><td>클래스의 속성·연산과 클래스 간 관계(연관·집합·합성·일반화·의존)</td><td>구조</td></tr>
+    <tr><td>객체 · 컴포넌트 · 배치(배포) 다이어그램</td><td>객체의 연결, 컴포넌트 구조, 물리적 노드 배치</td><td>구조</td></tr>
+    <tr><td>유스케이스 다이어그램</td><td>액터(사용자)와 시스템 기능(유스케이스)의 관계</td><td>행위</td></tr>
+    <tr><td>시퀀스 · 통신 다이어그램</td><td>객체 간 메시지를 시간 순(시퀀스) / 연결 중심(통신)으로 표현</td><td>행위</td></tr>
+    <tr><td>상태 · 활동 다이어그램</td><td>객체의 상태 변화 / 업무 흐름(활동)과 분기·병행</td><td>행위</td></tr>
+  </table></div>
+<div class="tip"><b>UML 관계 5가지</b> — 연관(Association: 객체 간 연결), 집합(Aggregation: 전체–부분, 부분이 독립 생존 가능),
+  합성(Composition: 전체–부분, 부분이 전체 생명주기에 종속), 일반화(Generalization: 상속, is-a), 의존(Dependency: 한 클래스가 다른 클래스를 일시적으로 사용).</div>
+<div class="tw"><table class="t small">
+    <tr><th>애자일 방법</th><th>핵심 내용</th></tr>
+    <tr><td>XP (익스트림 프로그래밍)</td><td><b>가치 5</b>: 의사소통·단순성·용기·존중·피드백. <b>실천 방법</b>: 짝 프로그래밍, 테스트 주도 개발(TDD), 지속적인 통합, 리팩토링, 작은 릴리즈, 계획 세우기, 전체 팀, 고객 상주, 코딩 표준, 단순한 디자인, 메타포, 주당 40시간</td></tr>
+    <tr><td>스크럼(Scrum)</td><td><b>제품 백로그</b>(우선순위 요구사항 목록) → 스프린트 계획 → <b>스프린트 백로그</b> → 2~4주 스프린트(일일 스크럼 15분) → 스프린트 검토·회고. 번다운 차트로 남은 작업 확인</td></tr>
+    <tr><td>크리스탈 · 린 · FDD · DSDM</td><td>사람·상호작용 중심(크리스탈), 낭비 제거(린), 기능 단위 주도(FDD), 시간 고정·요구 유연(DSDM)</td></tr>
+  </table></div>
+<p class="note">스프린트 수 계산: 제품 백로그 100 스토리 포인트(SP), 팀 벨로시티 20 SP/스프린트라면 100 ÷ 20 = <b>5 스프린트</b>가 필요합니다.</p>
+</div>
+</section>
+<section class="page" id="p7" data-toc="3">
+<div class="ptitle"><span class="p1">소프트웨어 개발 — 1-1 요구사항 확인 · 1-2 화면 설계 · 1-3 애…</span><span class="p2">8 / 37</span></div>
+<div class="sec">
+<h3>1-2. 화면 설계</h3>
+<div class="tw"><table class="t">
+    <tr><th>용어</th><th>정의</th></tr>
+    <tr><td>UI 표준 · UI 지침</td><td>UI 표준은 공통된 UI 화면·요소·스타일 규칙, UI 지침은 표준을 지키기 위한 구체적 안내서(체크리스트)</td></tr>
+    <tr><td>UI 설계 원칙</td><td><b>직관성</b>(쉽게 이해), <b>유효성</b>(정확·완전하게 목적 달성), <b>학습성</b>(쉽게 배움), <b>유연성</b>(요구 수용·실수 방지)</td></tr>
+    <tr><td>와이어프레임</td><td>화면의 <b>구조·배치</b>를 윤곽선만으로 그린 설계도(뼈대)</td></tr>
+    <tr><td>목업(Mockup)</td><td>와이어프레임에 색·서체·이미지를 입혀 <b>실제 화면처럼</b> 만든 정적 시안</td></tr>
+    <tr><td>프로토타입</td><td>화면 간 <b>인터랙션(동작)</b>을 시험해 볼 수 있게 만든 동적 모형</td></tr>
+    <tr><td>스토리보드</td><td>화면 설계서. 화면 번호·레이아웃·콘텐츠·네비게이션·버튼/링크·액션·비즈니스 규칙·오류 처리를 한 장에 정리</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>감성공학</th><th>하는 일</th><th>예</th></tr>
+    <tr><td>1류 접근법</td><td>사용자의 감성을 언어(감성 어휘)로 표현</td><td>“따뜻한, 차가운, 편안한” 같은 형용사 수집</td></tr>
+    <tr><td>2류 접근법</td><td>감성 어휘를 물리적 감각 특성으로 변환</td><td>따뜻하다 → 색온도·색상</td></tr>
+    <tr><td>3류 접근법</td><td>감성 어휘를 디자인 요소로 직접 변환</td><td>제품 형태·재질·레이아웃 설계</td></tr>
+  </table></div>
+<h3>1-3. 애플리케이션 설계 — 공통 모듈 · 아키텍처 · 결합도/응집도 · 객체지향 · 디자인 패턴</h3>
+<div class="tw"><table class="t">
+    <tr><th>소프트웨어 아키텍처</th><th>한 줄 설명</th></tr>
+    <tr><td>레이어드(Layered)</td><td>계층별로 역할을 나눠 상위 계층이 하위 계층을 호출</td></tr>
+    <tr><td>클라이언트–서버</td><td>서비스 제공자(서버)와 요청자(클라이언트)로 분리</td></tr>
+    <tr><td>파이프–필터</td><td>데이터가 필터(처리)를 거쳐 파이프(전송)로 흐름 — 컴파일러·신호 처리</td></tr>
+    <tr><td>브로커 · 이벤트 버스 · 블랙보드</td><td>중개자로 컴포넌트 연결 / 이벤트 채널로 통신 / 공유 데이터 저장소(블랙보드)를 중심으로 협력</td></tr>
+    <tr><td>MVC · 마이크로서비스</td><td>모델–뷰–컨트롤러 분리 / 작은 서비스로 나눠 독립 배포</td></tr>
+  </table></div>
+<p class="note"><b>아키텍처 4+1 뷰</b>: 논리 뷰(기능·구조), <b>프로세스 뷰(동시성·성능·확장성)</b>, 개발(구현) 뷰(모듈·조직), 물리(배치) 뷰(하드웨어 배치),
+  그리고 이 4개를 연결하는 시나리오(유스케이스) 뷰. <b>모듈화</b>는 기능을 독립적인 모듈로 나누는 것이고, 좋은 설계는 <b>결합도는 낮게, 응집도는 높게</b> 입니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>결합도 (약 → 강)</th><th>무엇을 주고받나</th><th>예</th></tr>
+    <tr><td>자료 결합도 (가장 약함)</td><td>단순 데이터(매개변수)만</td><td>합계를 구하는 함수에 숫자 2개를 넘김</td></tr>
+    <tr><td>스탬프 결합도</td><td>배열·구조체 전체</td><td>회원 구조체 전체를 넘김</td></tr>
+    <tr><td>제어 결합도</td><td>제어 신호(플래그)</td><td>“출력 모드 1/0”을 넘겨 내부 동작을 결정시킴</td></tr>
+    <tr><td>외부 결합도</td><td>외부에 선언된 데이터·통신 프로토콜</td><td>외부 라이브러리의 전역 변수를 함께 사용</td></tr>
+    <tr><td>공통 결합도</td><td>공통(전역) 데이터 영역</td><td>전역 변수·공용 메모리를 여러 모듈이 수정</td></tr>
+    <tr><td>내용 결합도 (가장 강함)</td><td>다른 모듈의 내부 데이터·코드를 직접 참조</td><td>다른 모듈의 goto·내부 변수에 직접 접근</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>응집도 (약 → 강)</th><th>모듈 안 요소의 관계</th><th>예</th></tr>
+    <tr><td>우연적 (가장 약함)</td><td>아무 관계 없는 요소가 모임</td><td>각종 유틸리티를 한 클래스에 모음</td></tr>
+    <tr><td>논리적</td><td>같은 범주의 기능을 if로 분기</td><td>출력 기능에 프린터·파일·화면 출력을 한 모듈에</td></tr>
+    <tr><td>시간적</td><td>같은 시점에 처리되는 것</td><td>초기화 루틴 모음</td></tr>
+    <tr><td>절차적</td><td>정해진 순서대로 실행</td><td>입력 → 계산 → 출력 순서</td></tr>
+    <tr><td>통신적</td><td>같은 입력·출력을 사용</td><td>같은 데이터를 읽어 여러 처리를 함</td></tr>
+    <tr><td>순차적</td><td>앞 요소의 출력이 뒤 요소의 입력</td><td>암호화 결과를 압축으로 넘김</td></tr>
+    <tr><td>기능적 (가장 강함)</td><td>단 하나의 기능에 모두 기여</td><td>“급여 계산”만 수행하는 모듈</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>객체지향 설계 원칙</th><th>내용</th></tr>
+    <tr><td>SRP 단일 책임 원칙</td><td>클래스는 하나의 책임(변경 이유)만 가진다</td></tr>
+    <tr><td>OCP 개방–폐쇄 원칙</td><td>확장에는 열려 있고 변경에는 닫혀 있어야 한다</td></tr>
+    <tr><td>LSP 리스코프 치환 원칙</td><td>자식 클래스는 부모 클래스를 대체할 수 있어야 한다</td></tr>
+    <tr><td>ISP 인터페이스 분리 원칙</td><td>자신이 쓰지 않는 인터페이스에 의존하지 않는다</td></tr>
+    <tr><td>DIP 의존성 역전 원칙</td><td>구체 클래스가 아니라 추상화(인터페이스)에 의존한다</td></tr>
+  </table></div>
+<p class="note">객체지향 4대 특성: <b>캡슐화</b>(데이터와 메서드를 묶고 내부를 숨김), <b>상속</b>(부모의 속성·메서드를 재사용),
+  <b>다형성</b>(같은 메시지에 객체마다 다르게 반응 — 오버로딩·오버라이딩), <b>추상화</b>(공통 본질만 뽑아냄).
+  객체지향 분석 기법: OMT, Booch, Coad–Yourdon, Jacobson(유스케이스 중심).</p>
+</div>
+</section>
+<section class="page" id="p8" data-toc="3">
+<div class="ptitle"><span class="p1">소프트웨어 개발 — 1-1 요구사항 확인 · 1-2 화면 설계 · 1-3 애…</span><span class="p2">9 / 37</span></div>
+<div class="sec">
+<div class="tw"><table class="t small">
+    <tr><th>분류</th><th>GoF 디자인 패턴 23종</th><th>대표 패턴 한 줄</th></tr>
+    <tr><td>생성 (5)</td><td>Abstract Factory, Builder, Factory Method, Prototype, Singleton</td><td><b>Singleton</b>: 인스턴스를 하나만 만들고 공유 · <b>Factory Method</b>: 객체 생성(구체 클래스 선택)을 서브클래스에 위임 · <b>Builder</b>: 복잡한 객체의 생성 과정과 표현을 분리</td></tr>
+    <tr><td>구조 (7)</td><td>Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy</td><td><b>Adapter</b>: 호환되지 않는 인터페이스를 변환 · <b>Decorator</b>: 상속 없이 기능을 동적으로 추가 · <b>Facade</b>: 복잡한 서브시스템에 단순한 창구 제공 · <b>Proxy</b>: 대리 객체로 접근 제어</td></tr>
+    <tr><td>행위 (11)</td><td>Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor</td><td><b>Observer</b>: 상태 변화 시 옵저버에게 통지(1:N) · <b>Strategy</b>: 알고리즘을 캡슐화해 교체 가능 · <b>Command</b>: 요청을 객체로 캡슐화(실행 취소) · <b>Template Method</b>: 상위 클래스가 골격, 하위 클래스가 세부 구현</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p9" data-toc="4">
+<div class="ptitle"><span class="p1">1-4. 인터페이스 설계 · 1-5. 소프트웨어개발 방법론 활용</span><span class="p2">10 / 37</span></div>
+<div class="sec">
+<h2>1-4. 인터페이스 설계 · 1-5. 소프트웨어개발 방법론 활용</h2>
+<h3>1-4. 인터페이스 설계</h3>
+<div class="tw"><table class="t">
+    <tr><th>세부항목</th><th>내용</th></tr>
+    <tr><td>인터페이스 요구사항 확인</td><td>내외부 인터페이스 요구사항을 수집·정의. <b>요구공학</b>(도출 → 분석 → 명세 → 확인)으로 요구사항 명세서·인터페이스 요구사항 명세서를 만든다</td></tr>
+    <tr><td>인터페이스 대상 식별</td><td>시스템 아키텍처에서 데이터를 주고받는 시스템(인터페이스 시스템)을 식별하고 연계 대상을 정한다</td></tr>
+    <tr><td>내외부 송수신 설계</td><td>송신·수신 시스템, 주기(실시간·배치), 방식(직접 연계·간접 연계), 연계 메커니즘을 정한다</td></tr>
+    <tr><td>데이터 명세화</td><td>인터페이스 항목의 이름·타입·길이·코드·필수 여부를 정의(인터페이스 명세서)</td></tr>
+    <tr><td>오류 처리방안 명세화</td><td>연계 실패·타임아웃·데이터 불일치 시 재시도·보상·알림 절차를 정의</td></tr>
+    <tr><td>인터페이스 설계 · 미들웨어</td><td>인터페이스 설계서 작성, 연계 기술 선택(미들웨어, EAI, ESB 등)</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>미들웨어</th><th>하는 일</th><th>예</th></tr>
+    <tr><td>DB 미들웨어</td><td>애플리케이션과 DBMS 사이의 연결·질의를 담당</td><td>ODBC, JDBC</td></tr>
+    <tr><td>RPC</td><td>원격 프로시저 호출 — 다른 컴퓨터의 함수를 내 것처럼 호출</td><td>RPC, XML-RPC, gRPC</td></tr>
+    <tr><td>MOM</td><td>메시지 지향 미들웨어 — 비동기 메시지 큐로 느슨하게 연결</td><td>JMS, RabbitMQ, Kafka</td></tr>
+    <tr><td>TP-Monitor</td><td>트랜잭션 분산 처리를 관리·감시</td><td>TP-Monitor, Tuxedo</td></tr>
+    <tr><td>ORB · WAS · ESB</td><td>분산 객체의 메시지 중개 / 웹 애플리케이션 실행환경 / 서비스 간 표준 버스</td><td>CORBA, Tomcat, Spring, ESB</td></tr>
+  </table></div>
+<h3>1-5. 소프트웨어개발 방법론 활용</h3>
+<div class="tw"><table class="t">
+    <tr><th>생명주기 모델</th><th>특징</th><th>장점 / 단점</th></tr>
+    <tr><td>폭포수(Waterfall)</td><td>요구분석 → 설계 → 구현 → 테스트 → 유지보수 순차 진행</td><td>단계별 관리 쉬움 / 요구 변경에 취약</td></tr>
+    <tr><td>프로토타입</td><td>시제품을 먼저 만들어 요구를 확인</td><td>요구 불명확 시 유용 / 비용·시간 증가</td></tr>
+    <tr><td>나선형(Spiral)</td><td><b>계획 → 위험 분석 → 개발 → 평가</b>를 반복. 대규모 프로젝트</td><td>위험을 미리 줄임 / 관리 복잡·비용 큼</td></tr>
+    <tr><td>V 모델</td><td>개발 단계와 테스트 단계를 V자로 짝지음(요구–인수, 설계–시스템, 상세설계–통합, 코딩–단위)</td><td>검증 강조 / 순차적이라 변경 어려움</td></tr>
+    <tr><td>애자일</td><td>짧은 반복(이터레이션)으로 기능을 조금씩 완성하고 고객과 소통</td><td>변화 대응↑ / 문서·계획이 가벼움</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>개발 방법론</th><th>핵심</th></tr>
+    <tr><td>구조적 방법론</td><td>기능 분해와 데이터 흐름(DFD) 중심, 단계별 산출물</td></tr>
+    <tr><td>정보공학 방법론</td><td>조직 전체 정보 전략(ISP)과 데이터 모델 중심, 대규모</td></tr>
+    <tr><td>객체지향 방법론</td><td>객체·클래스로 시스템을 모델링하고 재사용(OMT, Booch 등)</td></tr>
+    <tr><td>컴포넌트 기반(CBD)</td><td>컴포넌트 조립으로 개발 — 재사용·생산성 (EJB, COM+, .NET)</td></tr>
+    <tr><td>제품 계열(Product Line)</td><td>공통 자산을 기반으로 유사 제품군을 만든다 — 코어 자산·가변성</td></tr>
+    <tr><td>애자일 방법론</td><td>XP, 스크럼, 크리스탈, FDD, DSDM, ASD — 반복·점진·고객 협업</td></tr>
+  </table></div>
+<h3>비용산정 모델 — 숫자로 출제되는 곳</h3>
+<div class="tw"><table class="t">
+    <tr><th>모델</th><th>공식 · 방법</th><th>계산 예</th></tr>
+    <tr><td>하향식</td><td>전문가 감정, 델파이 기법 — 경험이 많은 전문가가 전체 비용을 추정</td><td>델파이는 여러 전문가의 의견을 반복해 수렴</td></tr>
+    <tr><td>LOC 기법</td><td>노력(인월) = LOC ÷ 생산성, 기간 = 노력 ÷ 인원</td><td>LOC 20,000, 400 LOC/인월, 4명 → 50인월, <b>12.5개월</b></td></tr>
+    <tr><td>COCOMO</td><td>E = a × KLOC^b (유기적 2.4·1.05, 반분리 3.0·1.12, 내장 3.6·1.20), D = c × E^d</td><td>유기적 4 KLOC → E = 10.3인월, D = 6.1개월, 인원 1.7명</td></tr>
+    <tr><td>Putnam</td><td>Rayleigh 곡선 분포, L = Ck × K^(1/3) × td^(4/3)</td><td>대규모·장기 프로젝트에 적합</td></tr>
+    <tr><td>기능점수(FP)</td><td>FP = Σ(기능 항목 수 × 가중치) — ILF·EIF·EI·EO·EQ</td><td>ILF 2×7 + EIF 1×5 + EI 3×4 + EO 2×5 + EQ 1×3 = <b>44</b></td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>일정관리</th><th>내용</th><th>계산 예</th></tr>
+    <tr><td>CPM</td><td>임계경로(가장 오래 걸리는 경로)로 최소 완료 기간을 구한다</td><td>A(3)→B(4)→D(2)=9, A(3)→C(5)→D(2)=10 → 임계경로 <b>10일</b></td></tr>
+    <tr><td>PERT</td><td>기대시간 = (낙관 + 4×최빈 + 비관) ÷ 6, 표준편차 = (비관 − 낙관) ÷ 6</td><td>(10 + 4×12 + 20) ÷ 6 = <b>13.0일</b>, SD = 1.67</td></tr>
+    <tr><td>간트 차트</td><td>작업별 일정을 막대로 표시(자원 배치에 유용)</td><td class="nw">—</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>개발 표준 · 테일러링 · 프레임워크</th><th>내용</th></tr>
+    <tr><td>ISO/IEC/IEEE 12207</td><td>소프트웨어 생명주기 프로세스 국제 표준(획득·공급·개발·운영·유지보수)</td></tr>
+    <tr><td>ISO/IEC 15504 (SPICE)</td><td>소프트웨어 프로세스 평가·능력 성숙도 모델</td></tr>
+    <tr><td>CMMI</td><td>조직의 소프트웨어 개발 역량 성숙도 5단계(초기·관리·정의·정량·최적화)</td></tr>
+    <tr><td>테일러링(Tailoring)</td><td>조직·프로젝트 특성에 맞게 방법론·표준을 수정하는 것 — 기준: 국내외 표준·법적 규제, 프로젝트 규모·목적, 구성원 능력, 개발 환경, 조직·문화</td></tr>
+    <tr><td>개발 프레임워크</td><td>전자정부 표준 프레임워크, 스프링(Spring), 노드.js, 장고(Django) 등 — 재사용·표준화·생산성</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p10" data-toc="5">
+<div class="ptitle"><span class="p1">1-6 통합 구현 · 1-7 제품소프트웨어 패키징 · 1-8 애플리케이션 테…</span><span class="p2">11 / 37</span></div>
+<div class="sec">
+<h2>1-6 통합 구현 · 1-7 제품소프트웨어 패키징 · 1-8 애플리케이션 테스트 관리 · 1-9 인터페이스 구현</h2>
+<h3>1-6. 통합 구현</h3>
+<div class="tw"><table class="t">
+    <tr><th>세부항목</th><th>내용</th></tr>
+    <tr><td>단위 모듈 구현</td><td>모듈화(기능 단위 분리) · <b>팬인(Fan-in)</b>은 들어오는 호출 수(많을수록 재사용성 높음) · <b>팬아웃(Fan-out)</b>은 나가는 호출 수(적을수록 단순)</td></tr>
+    <tr><td>단위 모듈 테스트</td><td>모듈 하나를 독립적으로 검증. 하위 모듈이 없으면 <b>스텁(Stub)</b>, 상위 모듈이 없으면 <b>드라이버(Driver)</b>를 쓴다. 도구: JUnit, xUnit, CppUnit</td></tr>
+    <tr><td>IDE 도구</td><td>이클립스, 인텔리J IDEA, Visual Studio, VS Code — 편집·컴파일·디버깅·빌드를 한 환경에서</td></tr>
+    <tr><td>협업 도구</td><td>형상관리(GitHub·GitLab), 이슈·일정(Jira), 문서(Notion·Confluence), 메신저(Slack)</td></tr>
+    <tr><td>형상관리 도구 · 절차</td><td>Git(분산), SVN·CVS(중앙집중). <b>절차 4단계: 형상 식별 → 형상 통제 → 형상 감사 → 형상 기록</b></td></tr>
+  </table></div>
+<h3>1-7. 제품소프트웨어 패키징</h3>
+<div class="tw"><table class="t">
+    <tr><th>세부항목</th><th>내용</th></tr>
+    <tr><td>애플리케이션 패키징</td><td>개발이 끝난 소프트웨어를 배포 가능한 형태(설치 파일·패키지)로 묶는 일. 매뉴얼·버전·변경 이력을 함께 넣는다</td></tr>
+    <tr><td>배포 도구 · 모니터링 도구</td><td>CI/CD: Jenkins, Travis CI, GitLab CI / 저장소: Nexus, Docker Hub / 모니터링(APM): Scouter, Pinpoint, New Relic, AppDynamics</td></tr>
+    <tr><td>DRM</td><td>디지털 저작권 관리 — 콘텐츠 제공자·분배자·패키저·DRM 관리자·소비자로 구성. 기술요소: 암호화, 키 관리, 식별기술, 저작권 표현, 정책 관리, 크랙 방지, 인증</td></tr>
+    <tr><td>매뉴얼 작성</td><td>설치 매뉴얼(환경·순서·예외 처리), 사용자 매뉴얼(기능·사용법) — 구성, 환경, 절차, 오류 대처를 빠짐없이</td></tr>
+    <tr><td>국제 표준 제품 품질 특성</td><td>ISO/IEC 9126(6특성: 기능성·신뢰성·사용성·효율성·유지보수성·이식성) → <b>ISO/IEC 25010 (8특성)</b>: 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성</td></tr>
+    <tr><td>버전관리 · 빌드 자동화</td><td>버전 관리 도구(Git·SVN)로 변경 이력·릴리스 관리. 빌드 도구: Make, Ant, Maven, Gradle, Jenkins</td></tr>
+  </table></div>
+<h3>1-8. 애플리케이션 테스트 관리</h3>
+<div class="tw"><table class="t">
+    <tr><th>구분</th><th>기법</th><th>설명</th></tr>
+    <tr><td rowspan="4">블랙박스<br>(명세 기반)</td><td>동등 분할</td><td>같은 결과가 나오는 입력을 묶어 대표값을 테스트</td></tr>
+    <tr><td>경계값 분석</td><td>경계 바로 위·경계·경계 바로 아래 값(1 ≤ x ≤ 100 → 0, 1, 100, 101)</td></tr>
+    <tr><td>결정 테이블 · 원인–효과 그래프</td><td>조건 조합(논리)과 결과의 관계를 표·그래프로 정리</td></tr>
+    <tr><td>상태 전이 · 유스케이스 · 페어와이즈</td><td>상태 변화, 사용자 시나리오, 입력 조합을 커버</td></tr>
+    <tr><td rowspan="3">화이트박스<br>(구조 기반)</td><td>기초 경로 검사</td><td>McCabe 순환 복잡도 V(G)=E−N+2(또는 P+1)만큼 독립 경로를 테스트</td></tr>
+    <tr><td>문장 · 분기(결정) · 조건 검사</td><td>모든 문장을 1회 이상 / 모든 분기의 참·거짓 / 조건의 참·거짓을 최소 1회</td></tr>
+    <tr><td>루프 · 데이터 흐름 검사</td><td>반복 구조, 변수의 정의–사용 경로를 확인</td></tr>
+    <tr><td>경험 기반</td><td>오류 추정, 탐색적 테스트</td><td>테스터의 경험·직관으로 결함이 의심되는 곳을 집중 공략</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>테스트 레벨</td><td><b>단위 → 통합 → 시스템 → 인수</b> 테스트 (인수 테스트: 알파·베타 테스트)</td></tr>
+    <tr><td>통합 테스트 방식</td><td>빅뱅(한 번에) vs 점진적 — <b>하향식</b>(상위부터, <b>스텁</b> 필요), <b>상향식</b>(하위부터, <b>드라이버</b> 필요), 샌드위치(혼합)</td></tr>
+    <tr><td>테스트 오라클</td><td>결과의 옳고 그름을 판단하는 기준 — 참(True), 샘플링, 휴리스틱, 일관성 검사</td></tr>
+    <tr><td>테스트 목적별 종류</td><td>회복, 보안, 성능, 부하, 스트레스, 회귀(변경 후 재시험), 인수, 호환, 구현</td></tr>
+    <tr><td>결함·자동화 도구</td><td>결함관리: Jira, Bugzilla, Mantis / 자동화: Selenium, Appium, JUnit, JMeter, LoadRunner</td></tr>
+    <tr><td>성능 분석</td><td>시간 복잡도 O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n<sup>2</sup>). 버블 정렬 최악 비교 횟수 n(n−1)/2 (n=5 → 10회)</td></tr>
+    <tr><td>소스코드 품질 · 최적화</td><td>정적 분석(PMD, SonarQube, Cppcheck), 동적 분석(Valgrind), 코드 인스펙션. 리팩토링·클린 코드 — 나쁜 코드: 스파게티 코드, 외계인 코드</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p11" data-toc="5">
+<div class="ptitle"><span class="p1">1-6 통합 구현 · 1-7 제품소프트웨어 패키징 · 1-8 애플리케이션 테…</span><span class="p2">12 / 37</span></div>
+<div class="sec">
+<h3>1-9. 인터페이스 구현</h3>
+<div class="tw"><table class="t">
+    <tr><th>세부항목</th><th>내용</th></tr>
+    <tr><td>인터페이스 기능 확인 · 설계 산출물</td><td>인터페이스 명세서와 설계서(인터페이스 이름·송수신 시스템·데이터 포맷·주기·오류 처리)를 확인</td></tr>
+    <tr><td>데이터 표준 확인</td><td>공통 표준 용어·단어·도메인, 코드 표준, 데이터 길이·타입 일치 여부</td></tr>
+    <tr><td>인터페이스 보안 · 연계 테스트</td><td>구간 암호화(SSL/TLS, IPSec), 인증·권한, 시큐어 코딩. 연계 테스트(통합 환경에서 송수신 검증)</td></tr>
+    <tr><td>인터페이스 구현 검증</td><td>xUnit, FitNesse, STAF, Selenium, Watir 같은 검증 도구로 기능·결과를 확인하고 명세서와 대조</td></tr>
+  </table></div>
+<div class="tip"><b>과목 1에서 자주 헷갈리는 짝</b> — 하향식 통합 = <b>스텁(Stub)</b>, 상향식 통합 = <b>드라이버(Driver)</b>.
+  응집도가 높을수록 좋고 결합도가 낮을수록 좋다. Fan-in이 크면 재사용성이 좋고 Fan-out이 크면 복잡도가 높다.</div>
+</div>
+</section>
+<section class="page" id="p12" data-toc="6">
+<div class="ptitle"><span class="p1">데이터베이스 구축 — 2-1 SQL 응용 · 2-2 SQL 활용</span><span class="p2">13 / 37</span></div>
+<div class="sec">
+<div class="part-no">PART 2 · 2027 과목 2</div>
+<h2>데이터베이스 구축 — 2-1 SQL 응용 · 2-2 SQL 활용</h2>
+<p class="lead">데이터베이스 구축은 출제기준이 2026년과 거의 같습니다(주요항목 5개·세세항목 동일). SQL은 <b>정의(DDL)·조작(DML)·제어(DCL)</b>로 나뉘고,
+  “다음 SQL의 실행 결과는?” 형태가 가장 많이 나옵니다. 이 책의 SQL 문항은 모두 부록 앞 표본 테이블(emp/dept)에서 SQLite로 실제 실행해 검증한 값입니다.</p>
+<h3>2-1. SQL 응용</h3>
+<div class="tw"><table class="t">
+    <tr><th>절차형 SQL</th><th>내용</th></tr>
+    <tr><td>저장 프로시저(Procedure)</td><td>여러 SQL 문을 하나로 묶어 이름을 붙인 것. <b>CALL</b>로 실행, 결과를 반환할 수도 있다. CALL·EXEC</td></tr>
+    <tr><td>트리거(Trigger)</td><td>INSERT·UPDATE·DELETE 이벤트가 발생하면 <b>자동 실행</b>. 사용자가 직접 호출하지 않는다. 데이터 무결성·업무 규칙 자동화에 쓰이며 트랜잭션의 일부로 실행</td></tr>
+    <tr><td>이벤트(Event)</td><td>MySQL 등에서 정해진 시각·주기에 맞춰 자동 실행하도록 스케줄러에 등록한 작업</td></tr>
+    <tr><td>사용자 정의 함수(UDF)</td><td>SQL에서 호출해 <b>단일 값</b>을 반환하는 함수. SELECT 문 안에서 사용</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>SQL 분류</th><th>명령어</th><th>설명</th></tr>
+    <tr><td>DDL (데이터 정의어)</td><td>CREATE, ALTER, DROP, RENAME, TRUNCATE</td><td>스키마·테이블 등 구조를 정의·변경·삭제</td></tr>
+    <tr><td>DML (데이터 조작어)</td><td>SELECT, INSERT, UPDATE, DELETE</td><td>데이터를 조회·삽입·수정·삭제</td></tr>
+    <tr><td>DCL (데이터 제어어)</td><td>GRANT, REVOKE</td><td>사용자 권한 부여·회수</td></tr>
+    <tr><td>TCL (트랜잭션 제어어)</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>트랜잭션 확정·취소·임시 저장점</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>함수</th><th>하는 일</th><th>표본 결과</th></tr>
+    <tr><td>그룹 함수</td><td>COUNT·SUM·AVG·MAX·MIN, ROLLUP·CUBE·GROUPING SETS — 여러 행을 묶어 한 값</td><td>SUM(salary) = 3,350, AVG(salary) = 372.2</td></tr>
+    <tr><td>윈도우 함수</td><td>RANK·DENSE_RANK·ROW_NUMBER, LEAD·LAG, SUM() OVER — 행마다 순위·누적을 계산(그룹을 무너뜨리지 않음)</td><td>급여 350 동점 2명: <b>RANK</b> 6·6 → 다음 8 / <b>DENSE_RANK</b> 6·6 → 다음 7</td></tr>
+    <tr><td>NULL 처리</td><td>COUNT(*)는 NULL 포함 행 수, COUNT(열)은 NULL 제외</td><td>emp 10행, bonus 6행 값 → COUNT(*)=10, COUNT(bonus)=6</td></tr>
+  </table></div>
+<div class="tip"><b>윈도우 함수 3형제</b> — ROW_NUMBER(무조건 1,2,3…), RANK(동점은 같은 순위, <b>다음 순위를 건너뜀</b>), DENSE_RANK(동점은 같은 순위, <b>건너뛰지 않음</b>).
+  표본에서 급여 320인 윤도현은 RANK <b>8위</b>, DENSE_RANK <b>7위</b>입니다.</div>
+<h3>2-2. SQL 활용 — DDL·트랜잭션·뷰·인덱스·집합·조인·서브쿼리</h3>
+<div class="tw"><table class="t">
+    <tr><th>제약조건</th><th>내용</th></tr>
+    <tr><td>PRIMARY KEY (기본키)</td><td>후보키 중 선택한 대표 키 — <b>NULL 불가, 중복 불가</b>, 테이블에 하나만</td></tr>
+    <tr><td>UNIQUE</td><td>중복 불가(대체키에 사용), NULL은 허용(DBMS에 따라 여러 개 NULL 허용)</td></tr>
+    <tr><td>FOREIGN KEY (외래키)</td><td>다른 테이블의 기본키를 참조해 <b>참조 무결성</b>을 보장. NULL 허용</td></tr>
+    <tr><td>NOT NULL · CHECK · DEFAULT</td><td>NULL 금지 / 값의 범위·조건 검사 / 값이 없을 때 기본값</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>트랜잭션(ACID)</th><th>뜻</th><th>예</th></tr>
+    <tr><td>원자성 (Atomicity)</td><td>모두 실행되거나 전혀 실행되지 않아야 함</td><td>계좌 이체에서 출금과 입금이 함께</td></tr>
+    <tr><td>일관성 (Consistency)</td><td>실행 전후 데이터의 일관성 유지</td><td>합계가 항상 맞는다</td></tr>
+    <tr><td>격리성 (Isolation)</td><td>실행 중인 결과가 다른 트랜잭션에 보이지 않음</td><td>동시에 좌석을 예매해도 중복 배정 없음</td></tr>
+    <tr><td>지속성 (Durability)</td><td>완료된 결과는 영구히 보존</td><td>COMMIT 후 장애가 나도 남음</td></tr>
+  </table></div>
+<p class="note">격리 수준(낮음→높음): READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ → SERIALIZABLE.
+  수준이 낮으면 동시성은 좋지만 <b>더티 리드(커밋 전 값 읽기)</b>·반복 불가능 읽기·팬텀 리드가 생깁니다.</p>
+<div class="tw"><table class="t">
+    <tr><th>객체</th><th>핵심</th></tr>
+    <tr><td>뷰(VIEW)</td><td>기본 테이블에서 유도된 <b>가상 테이블</b>. 논리적 독립성·보안(접근 제한) 제공. 조건을 만족하면 DML도 가능. 정의를 바꾸면 기본 테이블에 영향</td></tr>
+    <tr><td>인덱스(INDEX)</td><td>검색 속도 향상. <b>검색(SELECT)은 빠르지만 INSERT·UPDATE·DELETE는 느려진다.</b> B-트리·해시 등. 클러스터드(물리적 순서)·비클러스터드</td></tr>
+    <tr><td>시스템 카탈로그</td><td>데이터 사전 — 스키마·테이블·열·인덱스·제약조건 정보를 저장. DBMS가 자동 갱신, 사용자는 조회만</td></tr>
+    <tr><td>집합 연산자</td><td>UNION(합집합, 중복 제거) · UNION ALL(중복 포함) · INTERSECT(교집합) · EXCEPT/MINUS(차집합). 두 SELECT의 <b>열 수·도메인이 같아야</b> 한다</td></tr>
+    <tr><td>조인(JOIN)</td><td>INNER(일치 행만), LEFT/RIGHT/FULL OUTER(한쪽 기준 유지, NULL 채움), CROSS(모든 조합), SELF(자기 자신과)</td></tr>
+    <tr><td>서브쿼리</td><td>FROM 절(인라인 뷰), WHERE 절(스칼라·IN·EXISTS), SELECT 절. 바깥 쿼리의 값을 쓰면 <b>상관 서브쿼리</b></td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p13" data-toc="6">
+<div class="ptitle"><span class="p1">데이터베이스 구축 — 2-1 SQL 응용 · 2-2 SQL 활용</span><span class="p2">14 / 37</span></div>
+<div class="sec">
+<div class="tw"><table class="t small">
+    <tr><th>표본 SQL</th><th>실행 결과</th></tr>
+    <tr><td>SELECT dept_id, COUNT(*) AS cnt FROM emp WHERE salary >= 300 GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id</td><td><b>3행</b> — 10번 2명 / 20번 3명 / 30번 2명</td></tr>
+    <tr><td>SELECT COUNT(*) FROM emp e LEFT JOIN dept d ON e.dept_id = d.dept_id WHERE d.dept_id IS NULL</td><td><b>1</b> (dept에 없는 dept_id 50인 윤도현)</td></tr>
+    <tr><td>SELECT dept_id FROM emp WHERE salary >= 400 UNION ALL SELECT dept_id FROM dept WHERE dept_id <= 20</td><td>UNION ALL <b>5행</b> / UNION <b>3행</b></td></tr>
+    <tr><td>SELECT COUNT(*), COUNT(bonus) FROM emp</td><td class="nw"><b>10, 6</b></td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p14" data-toc="7">
+<div class="ptitle"><span class="p1">2-3 논리 데이터베이스 설계 · 2-4 물리 데이터베이스 설계</span><span class="p2">15 / 37</span></div>
+<div class="sec">
+<h2>2-3 논리 데이터베이스 설계 · 2-4 물리 데이터베이스 설계</h2>
+<h3>2-3. 논리 데이터베이스 설계</h3>
+<div class="tw"><table class="t">
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>데이터 모델 3요소</td><td><b>구조</b>(데이터 간 관계), <b>연산</b>(데이터 처리 방법), <b>제약조건</b>(허용되는 데이터 조건)</td></tr>
+    <tr><td>데이터 모델링 3단계</td><td>개념적 모델링(현실 세계 → ERD, 업무 중심) → 논리적 모델링(관계형 스키마, 정규화) → 물리적 모델링(테이블·인덱스·파티션)</td></tr>
+    <tr><td>관계 데이터 모델 용어</td><td>릴레이션(테이블)·튜플(행)·속성(열)·도메인(값의 범위)·차수(속성 수)·카디널리티(튜플 수)·스키마</td></tr>
+    <tr><td>키 종류</td><td><b>슈퍼키</b>(유일성 O, 최소성 X) ⊃ <b>후보키</b>(유일성 O, 최소성 O) 중 대표가 <b>기본키</b>, 나머지가 <b>대체키</b>, 다른 릴레이션을 참조하는 것이 <b>외래키</b></td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>E-R 모델</th><th>기호·내용</th></tr>
+    <tr><td>개체(Entity)</td><td>사각형 — 현실 세계의 사물. 약한 개체는 이중 사각형</td></tr>
+    <tr><td>속성(Attribute)</td><td>타원 — 단순·복합·단일값·다중값·유도·키 속성. 밑줄은 기본키</td></tr>
+    <tr><td>관계(Relationship)</td><td>마름모 — 1:1, 1:N, M:N. 카디널리티(대응 수)·참여도(전체/부분)</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>관계 연산</th><th>기호</th><th>내용</th></tr>
+    <tr><td>일반 집합 연산 (4)</td><td>∪, −, ∩, ×</td><td>합집합, 차집합, 교집합, 카티션 프로덕트</td></tr>
+    <tr><td>순수 관계 연산 (4)</td><td>σ, π, ⋈, ÷</td><td><b>셀렉션</b>(조건에 맞는 행), <b>프로젝션</b>(필요한 열), <b>조인</b>(공통 속성으로 연결), <b>디비전</b>(R의 튜플 중 S의 모든 튜플과 관계된 것)</td></tr>
+    <tr><td>관계 해석</td><td class="nw">—</td><td>튜플·도메인 관계 해석 — “어떤 데이터를 원하는지”만 기술하는 <b>비절차적</b> 언어(관계 대수는 절차적)</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>정규형</th><th>조건 (제거하는 종속)</th><th>예 / 키워드</th></tr>
+    <tr><td>1NF</td><td>모든 속성이 <b>원자값</b></td><td>다중값 속성을 분리</td></tr>
+    <tr><td>2NF</td><td>1NF + <b>부분 함수 종속</b> 제거</td><td>복합키의 일부에만 종속되는 속성 분리</td></tr>
+    <tr><td>3NF</td><td>2NF + <b>이행 함수 종속</b> 제거</td><td>A→B, B→C (B는 후보키 아님) → R1(A,B), R2(B,C)</td></tr>
+    <tr><td>BCNF</td><td>3NF + <b>모든 결정자가 후보키</b></td><td>R(A,B,C), AB→C, C→A: 후보키 AB, BC인데 결정자 C가 후보키가 아니라 BCNF 위반</td></tr>
+    <tr><td>4NF · 5NF</td><td>4NF: <b>다치 함수 종속</b> 제거 / 5NF: 조인 종속 제거</td><td class="nw">—</td></tr>
+  </table></div>
+<p class="note"><b>정규화의 목적</b>은 삽입·삭제·갱신 <b>이상 현상</b>을 없애고 중복을 줄이는 것입니다.
+  표본 문제: R(A,B,C,D)에 AB→C, C→D, D→A가 있으면 후보키는 <b>AB, BC, BD</b>이고,
+  R(A,B,C)에 A→B, B→C가 있으면 후보키는 <b>A</b>로 2NF는 만족하지만 이행적 종속 때문에 3NF는 아닙니다.</p>
+<h3>2-4. 물리 데이터베이스 설계</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>내용</th><th>시험 포인트</th></tr>
+    <tr><td>스토리지 · 분산 DB</td><td>데이터 저장 장치. 분산 DB는 여러 사이트에 데이터를 나눠 저장</td><td>투명성 4가지: <b>위치</b>·<b>중복</b>·병행·장애</td></tr>
+    <tr><td>이중화 · 암호화 · 접근제어</td><td>장애 대비 복제 구성, 컬럼·테이블·블록 암호화, 사용자 권한</td><td>이중화 = 가용성, 암호화 = 기밀성</td></tr>
+    <tr><td>파티셔닝</td><td>큰 테이블을 여러 부분으로 분할</td><td>레인지(범위)·해시·리스트·컴포지트. 수평(행)/수직(열)</td></tr>
+    <tr><td>클러스터링</td><td>관련 데이터를 같은 블록에 물리적으로 모아 저장</td><td>조회 속도 향상, 갱신 성능 저하</td></tr>
+    <tr><td>백업</td><td>전체 백업 / 차등 백업(마지막 전체 이후) / 증분 백업(마지막 백업 이후) / 로그 백업</td><td>복구 시간·백업 용량의 트레이드오프</td></tr>
+    <tr><td>무결성</td><td>개체 무결성(기본키 NOT NULL·UNIQUE), 참조 무결성(외래키), 도메인 무결성(값 범위), 사용자 정의 무결성</td><td>제약조건과 짝지어 기억</td></tr>
+    <tr><td>반정규화</td><td>조회 성능을 위해 <b>일부러 중복을 허용</b> — 테이블·컬럼 중복, 테이블 병합·분할, 관계 중복</td><td>무결성·갱신 비용 증가를 감수</td></tr>
+    <tr><td>CRUD 분석 · SQL 튜닝</td><td>업무별 C·R·U·D 빈도로 테이블·인덱스 설계. 옵티마이저·실행 계획·힌트</td><td>인덱스는 검색 ↑, 갱신 ↓</td></tr>
+  </table></div>
+<p class="note"><b>데이터 지역화(locality)</b>: 자주 쓰는 데이터를 가까이 두어 I/O를 줄이는 것. <b>저장 사이징</b>은 행 크기 × 행 수 × 증가율로 테이블 용량을 산정하는 작업입니다.</p>
+</div>
+</section>
+<section class="page" id="p15" data-toc="7">
+<div class="ptitle"><span class="p1">2-3 논리 데이터베이스 설계 · 2-4 물리 데이터베이스 설계</span><span class="p2">16 / 37</span></div>
+<div class="sec">
+<h3>2-5. 데이터 전환</h3>
+<div class="tw"><table class="t">
+    <tr><th>단계</th><th>내용</th></tr>
+    <tr><td>초기 데이터 구축 · ETL</td><td><b>Extract</b>(원천 데이터 추출) → <b>Transform</b>(정제·변환) → <b>Load</b>(대상 DB 적재). 파일 처리 기술로는 순차 파일·색인 파일 등</td></tr>
+    <tr><td>전환 수행</td><td>전환 계획서 → 체크리스트 → 데이터 검증(레코드 수·합계·샘플링 대조)</td></tr>
+    <tr><td>데이터 정제</td><td>오류·누락·중복 데이터를 <b>보완·수정·삭제</b>. 품질 분석 후 오류 데이터를 측정(오류율 = 오류 건수 ÷ 전체 건수 × 100)</td></tr>
+  </table></div>
+<div class="tip"><b>정규화 vs 반정규화</b> — 정규화는 “이상 현상을 없애고 무결성을 지키는” 방향, 반정규화는 “조회 성능을 위해 중복을 허용하는” 방향입니다.
+  시험에 “반정규화 방법이 아닌 것” 또는 “정규화의 목적”으로 자주 나옵니다.</div>
+</div>
+</section>
+<section class="page" id="p16" data-toc="8">
+<div class="ptitle"><span class="p1">프로그래밍 언어 활용 — 3-1 서버프로그램 구현 · 3-2 프로그래밍 언어…</span><span class="p2">17 / 37</span></div>
+<div class="sec">
+<div class="part-no">PART 3 · 2027 과목 3</div>
+<h2>프로그래밍 언어 활용 — 3-1 서버프로그램 구현 · 3-2 프로그래밍 언어 활용</h2>
+<p class="lead">2027 기준에서 <b>자료구조</b>가 이 과목의 <b>기본문법 활용</b>으로 옮겨 왔습니다. 출제는 C·Java·Python <b>코드 실행 결과</b>가 절반가량이고,
+  나머지는 언어 특성·라이브러리·예외 처리입니다. 이 장의 코드 출력은 모두 Python 검산 스크립트로 실행·대조한 값입니다.</p>
+<h3>3-1. 서버프로그램 구현</h3>
+<div class="tw"><table class="t">
+    <tr><th>세부항목</th><th>내용</th></tr>
+    <tr><td>개발환경 구축</td><td>하드웨어·OS, JDK/JRE, 웹 서버(Apache·Nginx·IIS), WAS(Tomcat·WebLogic·Jeus), IDE, 빌드 도구(Maven·Gradle)</td></tr>
+    <tr><td>서버 개발 프레임워크</td><td><b>스프링(Spring)</b>: DI·AOP·MVC, 전자정부 표준프레임워크의 기반 · 스트럿츠 · Node.js(Express) · Django/Flask(Python) · ASP.NET</td></tr>
+    <tr><td>보안 취약성 식별</td><td>입력값 검증(길이·형식), SQL 인젝션·XSS·CSRF·경로 조작 방지, 오류 메시지에 내부 정보 노출 금지 — <b>시큐어 코딩</b></td></tr>
+    <tr><td>API</td><td>애플리케이션 간 호출 약속 — REST(HTTP 기반, 자원+행위), SOAP(XML·WSDL), Open API</td></tr>
+    <tr><td>배치 프로그램</td><td>대용량 데이터를 정해진 시각·주기(크론, 스케줄러)에 자동 처리. 정기 배치·이벤트 배치·온디맨드 배치. 실시간이 아니며 대량 처리·자동화가 특징</td></tr>
+  </table></div>
+<h3>3-2. 프로그래밍 언어 활용 — 기본문법 · 언어특성 · 라이브러리</h3>
+<div class="tw"><table class="t">
+    <tr><th>언어 유형</th><th>대표 언어</th><th>특징</th></tr>
+    <tr><td>절차적(명령형) 언어</td><td>C, Pascal, Fortran, COBOL</td><td>처리 순서(알고리즘)를 명령문으로 기술</td></tr>
+    <tr><td>객체지향 언어</td><td>Java, C++, C#, Python, Smalltalk</td><td>캡슐화·상속·다형성 — 객체가 중심</td></tr>
+    <tr><td>스크립트 언어</td><td>Python, JavaScript, PHP, Perl, Ruby</td><td>인터프리터로 실행, 브라우저·서버 스크립트, 빠른 개발</td></tr>
+    <tr><td>선언형 언어</td><td>HTML, XML, SQL(선언형), Prolog(논리형), Haskell/Lisp(함수형)</td><td>“무엇을” 구하는지 기술 — 결과 중심</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>데이터 타입 · 크기(C)</td><td>char 1바이트, short 2, int 4, long 8, float 4, double 8 (32비트 정수 int가 기본)</td></tr>
+    <tr><td>변수 · 상수</td><td>변수는 저장 공간에 붙인 이름. const(상수), static(정적 변수 — 프로그램 시작~종료까지 유지)</td></tr>
+    <tr><td>연산자 우선순위(높음→낮음)</td><td>단항(++, --, !, ~) → 산술(* / % → + −) → 시프트(« ») → 관계(&lt; &lt;= &gt; &gt;=) → 동등(== !=) → 비트(& ^ |) → 논리(&amp;&amp; ||) → 삼항(?:) → 대입(=)</td></tr>
+    <tr><td>자료구조</td><td><b>스택</b>(LIFO, push/pop), <b>큐</b>(FIFO, enqueue/dequeue), 데크(양쪽 입출력), 연결 리스트(포인터로 연결), 트리, 그래프, 해시 테이블</td></tr>
+    <tr><td>Python 자료형</td><td>list(순서 O·수정 O), tuple(순서 O·수정 X), dict(키:값, 삽입 순서 유지), set(중복 X·순서 X)</td></tr>
+    <tr><td>라이브러리 · 입출력</td><td>표준 라이브러리를 import/include. C printf 서식(%d, %f, %c, %s, %%), Python f-string, Java System.out.println</td></tr>
+    <tr><td>예외 처리</td><td>오류가 나도 프로그램이 중단되지 않게 처리 — C++/Java/Python: try ~ catch/finally, throw. Python: try ~ except ~ finally</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p17" data-toc="8">
+<div class="ptitle"><span class="p1">프로그래밍 언어 활용 — 3-1 서버프로그램 구현 · 3-2 프로그래밍 언어…</span><span class="p2">18 / 37</span></div>
+<div class="sec">
+<h3>C · Java · Python 코드 출력 — 여기서 점수가 갈린다</h3>
+<div class="tw"><table class="t">
+    <tr><th>코드</th><th>결과</th><th>이유</th></tr>
+    <tr><td>int a = 0x3C, b = 0x0F; printf("%d %d", a &amp; b, a ^ b);</td><td class="nw"><b>12 51</b></td><td>0x3C=60, 0x0F=15 → AND 12, XOR 51</td></tr>
+    <tr><td>int arr[5]={10,20,30,40,50}; int *p = arr; *(p + 2), p[4] − *p</td><td class="nw"><b>30 40</b></td><td>p+2 → arr[2]=30, 50 − 10 = 40</td></tr>
+    <tr><td>int a = 7, b = 3; a / b, a % b, (double)a / b (%.1f)</td><td class="nw"><b>2 1 2.3</b></td><td>정수 나눗셈은 버림, 형변환 후 실수 나눗셈</td></tr>
+    <tr><td>int f(int n) { return n &lt;= 1 ? n : f(n−1) + f(n−2); } f(6)</td><td class="nw"><b>8</b></td><td>피보나치: 0,1,1,2,3,5,<b>8</b></td></tr>
+    <tr><td>C: switch(n) case 3: s+=3; default: s+=4; (break 없음, n=3)</td><td class="nw"><b>7</b></td><td>fall-through로 case 3과 default가 모두 실행</td></tr>
+    <tr><td>Java: A a = new B(); a.x() — B.x()가 super.x() + 2 (A.x()는 1)</td><td class="nw"><b>3</b></td><td>동적 바인딩으로 B.x() 호출 → 1 + 2</td></tr>
+    <tr><td>Java: "KORENART".substring(2, 5) + "-" + length()</td><td><b>REN-8</b></td><td>끝 인덱스 제외(2,3,4 → REN), 길이 8</td></tr>
+    <tr><td>Python: print(7 // 2, -7 // 2, 7 % 3, -7 % 3)</td><td class="nw"><b>3 -4 1 2</b></td><td>// 는 음수 쪽 내림, % 부호는 나누는 수</td></tr>
+    <tr><td>Python: d = {'a':1,'b':2}; d['c'] = d.get('a', 0) + len(d); print(d['c'], list(d.keys()))</td><td><b>3 ['a', 'b', 'c']</b></td><td>get=1, len=2(삽입 전) → 3, 삽입 순서 유지</td></tr>
+    <tr><td>Python: x = [1,2,3]; y = x; y.append(4); print(x, len(set(x)))</td><td><b>[1, 2, 3, 4] 4</b></td><td>y = x는 같은 리스트를 가리킴(참조)</td></tr>
+  </table></div>
+<div class="tip"><b>3줄 요약</b> — ① C의 정수 나눗셈은 0 쪽으로 버리고(−7/2 = -3, −7%2 = -1), Python의 //는 아래로 내린다(−7//2 = −4, −7%3 = 2).
+  ② Java의 substring(begin, end)는 <b>end 미만</b>, 배열 길이는 length(괄호 없음), 문자열 길이는 length().
+  ③ switch에 break가 없으면 아래 case로 계속 내려간다(fall-through).</div>
+</div>
+</section>
+<section class="page" id="p18" data-toc="9">
+<div class="ptitle"><span class="p1">3-3. 응용 SW 기초 기술 활용 — 운영체제 · 네트워크 · 기본 개발환…</span><span class="p2">19 / 37</span></div>
+<div class="sec">
+<h2>3-3. 응용 SW 기초 기술 활용 — 운영체제 · 네트워크 · 기본 개발환경</h2>
+<h3>운영체제 기초</h3>
+<div class="tw"><table class="t">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>운영체제 종류</td><td>Windows, <b>UNIX/Linux</b>(다중 사용자·다중 작업, 커널·셸), macOS, Android, iOS, RTOS(실시간). 유닉스 계열은 커널·셸·유틸리티 구조</td></tr>
+    <tr><td>메모리 관리</td><td><b>가상 메모리</b>(보조기억장치를 주기억장치처럼 사용), 페이징(같은 크기의 페이지/프레임), 세그멘테이션(의미 단위), 단편화(내부·외부), <b>지역성</b>(시간·공간), 캐시·TLB, 워킹셋</td></tr>
+    <tr><td>페이지 주소 변환</td><td>페이지 크기 1024, 논리주소 2500 → 페이지 번호 = 2500 ÷ 1024 = <b>2</b>, 오프셋 = 나머지 <b>452</b></td></tr>
+    <tr><td>환경변수 · 셸 스크립트</td><td>PATH(실행 파일 검색 경로), HOME, JAVA_HOME 등. 셸 스크립트: 변수·조건문·반복문·위치 매개변수($0, $1, $#, $*), chmod로 실행 권한 부여</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>페이지 교체</th><th>교체 대상</th></tr>
+    <tr><td>FIFO</td><td>가장 먼저 들어온 페이지 — 프레임을 늘리면 결함이 늘 수 있다(벨라디 이상: 3프레임 9회 → 4프레임 10회)</td></tr>
+    <tr><td>OPT</td><td>앞으로 가장 오래 사용하지 않을 페이지(최적, 현실적으로 구현 어려움) — 표본 7회</td></tr>
+    <tr><td>LRU</td><td>가장 오랫동안 사용하지 않은 페이지 — 표본 10회</td></tr>
+    <tr><td>LFU · NUR · SCR</td><td>사용 빈도 최소 / 최근 사용·변형 비트 / 시계 바늘 방식</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>프로세스 스케줄링</th><th>내용</th><th>표본 계산</th></tr>
+    <tr><td>FCFS</td><td>도착 순서(비선점) — 대화형에 부적합</td><td>P1=8, P2=4, P3=2, P4=1 → 평균 대기 8.5</td></tr>
+    <tr><td>SJF</td><td>실행 시간이 짧은 순(비선점) — 기아 현상 가능</td><td>순서 P4-P3-P2-P1 → 평균 대기 <b>2.75</b></td></tr>
+    <tr><td>HRN</td><td>우선순위 = (대기시간 + 서비스시간) ÷ 서비스시간 (비선점, SJF의 기아 보완)</td><td>J2 = 1.8, J3 = 2.0 → J3 먼저</td></tr>
+    <tr><td>RR (라운드 로빈)</td><td>시간 할당량(quantum)만큼 실행 후 맨 뒤로(선점) — 시분할</td><td>P1=5, P2=3, P3=2, q=2 → 완료 P3=6 P2=9 P1=10, 평균 반환 <b>8.33</b></td></tr>
+    <tr><td>SRT · 다단계 큐 · 다단계 피드백 큐</td><td>남은 실행시간이 짧은 순(선점 SJF) / 고정 우선순위 큐 / 큐 사이를 이동</td><td class="nw">—</td></tr>
+  </table></div>
+<div class="tip"><b>교착상태(Deadlock) 4조건</b> — 상호 배제, 점유와 대기, <b>비선점</b>, 환형 대기. 해결책: 예방(조건 제거), 회피(<b>은행가 기법</b>), 발견·회복(자원 할당 그래프).</div>
+<h3>네트워크 기초</h3>
+<div class="tw"><table class="t small">
+    <tr><th>계층</th><th>역할</th><th>대표 프로토콜 · 장비</th></tr>
+    <tr><td>7 응용</td><td>사용자 서비스</td><td>HTTP, FTP, SMTP, POP3, IMAP, DNS, DHCP</td></tr>
+    <tr><td>6 표현</td><td>데이터 변환·암호화·압축</td><td>JPEG, MPEG, ASCII, SSL/TLS(위치 논쟁 있음)</td></tr>
+    <tr><td>5 세션</td><td>세션 연결·관리</td><td>RPC, NetBIOS</td></tr>
+    <tr><td>4 전송</td><td>종단 간 신뢰성·흐름 제어</td><td><b>TCP, UDP, SCTP</b> · 게이트웨이</td></tr>
+    <tr><td>3 네트워크</td><td>경로 선택·패킷 전달</td><td><b>IP, ICMP, ARP, IGMP</b> · <b>라우터</b></td></tr>
+    <tr><td>2 데이터 링크</td><td>인접 노드 간 프레임 전송·오류 제어</td><td>이더넷, HDLC, PPP · 스위치·브리지</td></tr>
+    <tr><td>1 물리</td><td>전기·기계적 신호 전송</td><td>RS-232C, 리피터·허브</td></tr>
+  </table></div>
+<div class="tw"><table class="t">
+    <tr><th>TCP vs UDP</th><th>TCP</th><th>UDP</th></tr>
+    <tr><td>연결</td><td>연결형 (3-way handshake: SYN → SYN+ACK → ACK)</td><td>비연결형(데이터그램)</td></tr>
+    <tr><td>신뢰성</td><td>높음 — 순서·재전송·흐름 제어(윈도우)·혼잡 제어</td><td>낮음 — 재전송·순서 보장 없음, 헤더 8바이트로 작고 빠름</td></tr>
+    <tr><td>쓰임</td><td>웹·메일·파일 전송</td><td>DNS, VoIP, 스트리밍, 게임</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>IP</th><th>내용</th></tr>
+    <tr><td>IPv4</td><td>32비트 주소. A(0~127)·B(128~191)·C(192~223)·D(멀티캐스트)·E(실험). 사설 IP: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td></tr>
+    <tr><td>IPv6</td><td>128비트, 8개 16진수 블록, 헤더 단순화·자동 설정·보안(IPSec) 내장</td></tr>
+    <tr><td>서브넷 · CIDR</td><td>/26 → 호스트 2<sup>6</sup> − 2 = <b>62</b>개 · 192.168.1.70/27 → 네트워크 <b>192.168.1.64</b> / 브로드캐스트 <b>192.168.1.95</b> · /28 → <b>14</b>개</td></tr>
+    <tr><td>ARP · ICMP</td><td>ARP는 IP → MAC 주소 해석, ICMP는 오류·진단(ping) — 둘 다 네트워크 계층</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p19" data-toc="9">
+<div class="ptitle"><span class="p1">3-3. 응용 SW 기초 기술 활용 — 운영체제 · 네트워크 · 기본 개발환…</span><span class="p2">20 / 37</span></div>
+<div class="sec">
+<h3>기본 개발환경 구축</h3>
+<div class="tw"><table class="t">
+    <tr><th>서버 · 패키지</th><th>예</th></tr>
+    <tr><td>웹 서버</td><td>Apache, Nginx, IIS — 정적 파일 제공, 리버스 프록시</td></tr>
+    <tr><td>DB 서버</td><td>Oracle, MySQL, PostgreSQL, SQL Server</td></tr>
+    <tr><td>패키지 관리</td><td>Linux: rpm(설치), yum/dnf, apt / Python: pip / Java: Maven·Gradle</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p20" data-toc="10">
+<div class="ptitle"><span class="p1">정보시스템 구축 관리 — 4-1 IT프로젝트 정보시스템 구축관리</span><span class="p2">21 / 37</span></div>
+<div class="sec">
+<div class="part-no">PART 4 · 2027 과목 4</div>
+<h2>정보시스템 구축 관리 — 4-1 IT프로젝트 정보시스템 구축관리</h2>
+<p class="lead">2027년 기준에서 정보시스템 구축관리는 주요항목이 3개로 줄었습니다. 옛 1번 항목 내에 있던 방법론은 소프트웨어 개발 과목으로 옮겨 가고,
+  이 과목에는 <b>네트워크·SW·HW·DB 구축 관리</b>, <b>소프트웨어 개발 보안 구축</b>, <b>시스템 보안 구축</b>이 남았습니다.
+  용어가 많지만 “최신 기술 + 보안 + 서브넷·암호 계산”으로 정리하면 반 이상이 풀립니다.</p>
+<h3>네트워크 구축 관리</h3>
+<div class="tw"><table class="t">
+    <tr><th>신기술 · 장비</th><th>한 줄 정리</th></tr>
+    <tr><td>SDN · NFV</td><td>SDN: 제어 평면과 데이터 평면을 분리해 중앙 컨트롤러가 제어. NFV: 라우터·방화벽 등 네트워크 기능을 소프트웨어(VM·컨테이너)로 가상화</td></tr>
+    <tr><td>IoT · 메시 네트워크 · 엣지 컴퓨팅</td><td>사물 인터넷 / 모든 노드가 서로 그물처럼 연결 / 데이터를 사용자 가까이에서 처리</td></tr>
+    <tr><td>라우터 · 백본 스위치 · 스위치 · 브리지</td><td>라우터(3계층, 네트워크 간 경로 선택), 스위치(2계층, MAC 주소), 백본 스위치(대용량 트래픽 중추), 브리지(2계층, 네트워크 연결)</td></tr>
+    <tr><td>게이트웨이 · 리피터 · 허브</td><td>게이트웨이(서로 다른 프로토콜 연결), 리피터(1계층 신호 재생), 허브(1계층 더미·포트 분배)</td></tr>
+    <tr><td>로드밸런서 · VPN · NAC</td><td>부하 분산(가용성·확장성) / 암호화 터널로 안전한 원격 접속 / 접속 단말의 인증·보안 정책 준수 검사</td></tr>
+    <tr><td>네트워크 형태 · 토폴로지</td><td>LAN·WAN·MAN·VLAN(논리적 분리). 성형(중앙 집중), 버스형, 링형, 트리형, 망형(신뢰성 높음·비용 큼). 본딩(회선 이중화)</td></tr>
+    <tr><td>스토리지</td><td><b>DAS</b>(직접 연결), <b>NAS</b>(네트워크 파일 스토리지), <b>SAN</b>(전용 네트워크 블록 스토리지)</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>IP · 서브넷 계산</th><th>공식 / 표본</th></tr>
+    <tr><td>호스트 수</td><td>2<sup>호스트 비트</sup> − 2 · /26 → 2<sup>6</sup> − 2 = <b>62</b>개 · /28 → 2<sup>4</sup> − 2 = <b>14</b>개</td></tr>
+    <tr><td>네트워크 주소</td><td>IP를 블록 크기로 내림(192.168.1.70/27 → 블록 32 → <b>192.168.1.64</b>, 브로드캐스트 <b>192.168.1.95</b>)</td></tr>
+    <tr><td>서브넷 비트</td><td>C 클래스(/24)를 6개 서브넷으로 → 2<sup>3</sup> = 8 ≥ 6 → 3비트, /27, 마스크 <b>255.255.255.224</b></td></tr>
+    <tr><td>주소 집계(슈퍼넷)</td><td>192.168.0.0/24 + 192.168.1.0/24 → <b>192.168.0.0/23</b></td></tr>
+  </table></div>
+<h3>SW · HW · DB 구축 관리</h3>
+<div class="tw"><table class="t">
+    <tr><th>영역</th><th>핵심 내용</th></tr>
+    <tr><td>SW 신기술</td><td><b>빅데이터 3V</b>(Volume 규모, Variety 다양성, Velocity 속도 — 여기에 Veracity 정확성, Value 가치를 더해 5V) · <b>하둡</b>(HDFS 분산 저장 + 맵리듀스 분산 처리) · <b>블록체인</b>(분산 원장, 해시 체인, 탈중앙화) · 마이크로서비스 · 컨테이너(도커·쿠버네티스) · 머신러닝(지도·비지도·강화) · 디지털 트윈 · 메타버스 · SOA · 양자컴퓨팅</td></tr>
+    <tr><td>SW 개발 보안 정책</td><td>Secure SDLC — 요구사항·설계·구현·테스트·유지보수 단계마다 보안 활동, 시큐어 코딩, 취약점 점검</td></tr>
+    <tr><td>HW · 서버 운영</td><td>Secure-OS(보안 설정된 운영체제), 서버 이중화(Active-Active / Active-Standby), 클러스터, RAID, 로드밸런서, <b>고가용성</b></td></tr>
+    <tr><td>가용성 계산</td><td>가용성 = MTBF ÷ (MTBF + MTTR) × 100 · MTBF 990, MTTR 10 → <b>99.0%</b> (RTO·RPO: 목표 복구 시간·목표 복구 시점)</td></tr>
+    <tr><td>RAID</td><td>RAID 0(스트라이핑, 용량 전부·복구 불가), RAID 1(미러링, 절반), <b>RAID 5</b>(패리티 1개 분산, 4×1TB → <b>3TB</b>), RAID 6(패리티 2개), RAID 1+0(미러+스트라이프, 4×1TB → 2TB)</td></tr>
+    <tr><td>DB 구축 관리</td><td>DB 신기술(NoSQL, 인메모리 DB, 분산·병렬 DB, 그래프 DB), DB 관리 기능(백업·복구·보안·성능·사용자 관리), <b>데이터 표준화</b>(표준 단어·용어·도메인·코드)</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p21" data-toc="10">
+<div class="ptitle"><span class="p1">정보시스템 구축 관리 — 4-1 IT프로젝트 정보시스템 구축관리</span><span class="p2">22 / 37</span></div>
+<div class="sec">
+<h3>4-2. 소프트웨어 개발 보안 구축</h3>
+<div class="tw"><table class="t">
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>Secure SDLC</td><td>요구사항 단계(보안 요구사항 도출) → 설계(보안 아키텍처·위협 모델링) → 구현(시큐어 코딩) → 테스트(취약점·보안 테스트) → 유지보수(모니터링·패치)</td></tr>
+    <tr><td>입력 데이터 검증·표현</td><td><b>SQL 인젝션</b>, <b>XSS</b>(스크립트 삽입), <b>CSRF</b>(로그인된 사용자의 권한으로 요청 위조), 명령 주입, 경로 조작(디렉터리 트래버설), 정수 오버플로, 포맷 스트링</td></tr>
+    <tr><td>보안 기능</td><td>인증(본인 확인), 접근 제어(권한), 기밀성(암호화), 권한 관리, 패스워드(솔트 + 해시 저장, 평문 저장 금지)</td></tr>
+    <tr><td>에러 처리 · 세션 통제</td><td>오류 메시지에 스택·DB·계정 정보 노출 금지, 예외는 안전하게 처리. 세션 ID 예측 불가·세션 만료·로그아웃 시 세션 무효화(세션 고정 공격 방지)</td></tr>
+    <tr><td>코드 오류 · 캡슐화 · API 오용</td><td>널 포인터·배열 경계·형변환·오버플로 방지 / private 멤버 보호·디버그 정보 제거 / 금지·취약 API 사용 금지</td></tr>
+  </table></div>
+<div class="tw"><table class="t small">
+    <tr><th>암호</th><th>종류 · 특징</th></tr>
+    <tr><td>대칭키 암호</td><td><b>DES</b>(56비트 키), 3DES, <b>AES</b>(128·192·256비트), IDEA, SEED, ARIA. 키가 하나(공유 키) — 빠르지만 키 분배가 어렵다. 블록 모드 ECB·CBC·CTR·GCM</td></tr>
+    <tr><td>공개키(비대칭) 암호</td><td><b>RSA</b>(소인수분해), ECC, ElGamal, DSA, Diffie–Hellman(키 교환). 공개키로 암호화 → 개인키로 복호화</td></tr>
+    <tr><td>해시 함수</td><td>MD5(128비트), SHA-1(160비트), <b>SHA-256</b>(256비트, 16진수 64자), SHA-3. 일방향 — 무결성·패스워드 저장에 사용(솔트 추가)</td></tr>
+    <tr><td>전자서명 · 인증서</td><td>송신자 <b>개인키로 서명</b> → 수신자가 <b>송신자의 공개키로 검증</b>(무결성·인증·부인방지). 인증서는 CA가 발급(X.509, PKI)</td></tr>
+    <tr><td>RSA 계산</td><td>p=5, q=11 → n=55, φ(n)=40, e=3 → e·d ≡ 1 (mod φ(n))인 <b>d=27</b></td></tr>
+  </table></div>
+<h3>4-3. 시스템 보안 구축</h3>
+<div class="tw"><table class="t">
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>서비스 공격 유형</td><td><b>SYN 플러딩</b>(SYN 패킷으로 대기 큐 고갈), Smurf(ICMP 증폭), Ping of Death, Teardrop, UDP/HTTP 플러딩, DDoS, <b>스니핑</b>(도청), <b>스푸핑</b>(위장), 세션 하이재킹, MITM, APT, 제로데이, 랜섬웨어, 웜(자기 복제)·바이러스·트로이 목마, 백도어</td></tr>
+    <tr><td>사회공학 공격</td><td>피싱(가짜 사이트·메일), 스미싱(문자 링크), 파밍(도메인 탈취), 스피어 피싱(표적), 보이스 피싱</td></tr>
+    <tr><td>서버 인증 · 접근통제</td><td>지식·소유·생체 인증, OTP·2단계 인증, Kerberos, PKI. 접근통제: <b>DAC</b>(소유자 임의), <b>MAC</b>(보안 등급 강제), <b>RBAC</b>(역할 기반), ABAC(속성 기반)</td></tr>
+    <tr><td>보안 아키텍처 · 프레임워크</td><td>DMZ, VLAN, 방화벽, IDS/IPS, VPN, NAC, SIEM. 프레임워크: ISMS·ISMS-P, ISO/IEC 27001, NIST CSF</td></tr>
+    <tr><td>로그 분석</td><td>리눅스: /var/log/<b>messages</b>(시스템), <b>secure</b>(인증·ssh), <b>wtmp</b>(로그인·로그아웃 기록), utmp(현재 로그인), btmp(실패 기록), cron, lastlog(마지막 로그인). Windows 이벤트 로그</td></tr>
+    <tr><td>보안 솔루션</td><td>방화벽(패킷 필터·상태 검사), IDS(탐지), <b>IPS</b>(탐지 + 차단), WAF(웹 공격 차단), NAC, DLP(유출 방지), ESM/SIEM(통합 로그·관제), SOAR, UTM, XDR</td></tr>
+    <tr><td>취약점 분석 도구</td><td>nmap(포트 스캔), Nessus·OpenVAS(취약점 스캔), Nikto(웹 서버 점검), Wireshark·tcpdump(패킷 분석), Metasploit(침투 테스트), Burp Suite(웹 프록시)</td></tr>
+  </table></div>
+<div class="tip"><b>숫자로 외우는 4과목</b> — IPv4 32비트 / IPv6 128비트, AES 128·192·256, DES 56, SHA-256 = 256비트(16진수 64자), MD5 128비트,
+  RAID 5 = (디스크 수 − 1) × 용량, 가용성 = MTBF ÷ (MTBF + MTTR), CIA 3요소(기밀성·무결성·가용성) + 부인방지.</div>
+</div>
+</section>
+<section class="page" id="p22" data-toc="11">
+<div class="ptitle"><span class="p1">부록 A. 핵심 암기표 — SQL · 프로그래밍 · 디자인패턴</span><span class="p2">23 / 37</span></div>
+<div class="sec">
+<h2>부록 A. 핵심 암기표 — SQL · 프로그래밍 · 디자인패턴</h2>
+<p class="lead">시험 3일 전부터 매일 5분씩 보는 표입니다. 같은 내용을 A4 1장 <b>보너스 시트(핵심 암기표)</b>로도 만들었으니 인쇄해 두고 보세요.</p>
+<h3>A-1. SQL · 데이터베이스</h3>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th><th>시험 포인트</th></tr>
+    <tr><td><b>SELECT 실행 순서</b></td><td>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</td><td>HAVING은 그룹 조건 — WHERE에 그룹 함수를 쓸 수 없다</td></tr><tr><td><b>분류</b></td><td>DDL: CREATE·ALTER·DROP·TRUNCATE / DML: SELECT·INSERT·UPDATE·DELETE / DCL: GRANT·REVOKE / TCL: COMMIT·ROLLBACK</td><td>DELETE는 DML, TRUNCATE는 DDL</td></tr><tr><td><b>JOIN</b></td><td>INNER · LEFT/RIGHT/FULL OUTER · CROSS · SELF</td><td>LEFT JOIN + WHERE d.key IS NULL = 짝 없는 행(고아) 찾기</td></tr><tr><td><b>집합 연산자</b></td><td>UNION(중복 제거) · UNION ALL(중복 포함) · INTERSECT · EXCEPT/MINUS</td><td>두 SELECT의 열 수·도메인이 같아야</td></tr><tr><td><b>그룹 함수 · NULL</b></td><td>COUNT(*)는 NULL 포함 행 수 / COUNT(열)은 NULL 제외</td><td>NULL 비교는 = 가 아니라 IS NULL</td></tr><tr><td><b>윈도우 함수</b></td><td>ROW_NUMBER(1,2,3…) · RANK(동점 후 건너뜀) · DENSE_RANK(동점 후 안 건너뜀)</td><td>표본: 급여 350 두 명 RANK 6·6 → 다음 8 / DENSE_RANK 6·6 → 다음 7</td></tr><tr><td><b>제약조건</b></td><td>PRIMARY KEY(중복·NULL 불가) · UNIQUE · FOREIGN KEY · CHECK · NOT NULL · DEFAULT</td><td>외래키 = 참조 무결성</td></tr><tr><td><b>정규화</b></td><td>1NF 원자값 → 2NF 부분 함수 종속 제거 → 3NF 이행 함수 종속 제거 → BCNF 모든 결정자가 후보키 → 4NF 다치 종속 제거</td><td>A→B, B→C(후보키 A) → 2NF O·3NF X</td></tr><tr><td><b>관계 연산</b></td><td>일반: ∪ − ∩ × / 순수: σ(행·셀렉션) π(열·프로젝션) ⋈(조인) ÷(디비전)</td><td>관계 대수는 절차적, 관계 해석은 비절차적</td></tr><tr><td><b>트랜잭션</b></td><td>ACID — 원자성·일관성·격리성·지속성</td><td>격리 수준: READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ → SERIALIZABLE</td></tr><tr><td><b>뷰 · 인덱스</b></td><td>뷰=가상 테이블(논리적 독립성·보안) / 인덱스=검색↑·갱신↓</td><td>시스템 카탈로그는 사용자가 조회만</td></tr><tr><td><b>분산 DB</b></td><td>투명성: 위치 · 중복 · 병행 · 장애</td><td>위치를 몰라도 질의 = 위치 투명성</td></tr>
+  </table></div>
+<h3>A-2. 프로그래밍 · 운영체제 · 네트워크</h3>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th><th>시험 포인트</th></tr>
+    <tr><td><b>C 정수 나눗셈</b></td><td>−7 / 2 = −3, −7 % 2 = −1 (0 쪽 버림, % 부호는 피제수)</td><td>Python: −7 // 2 = −4, −7 % 3 = 2 (내림, 부호는 나누는 수)</td></tr><tr><td><b>C 비트연산</b></td><td>0x3C & 0x0F = 12 / 0x3C ^ 0x0F = 51</td><td>0x3C=60=0011 1100, 0x0F=15=0000 1111</td></tr><tr><td><b>C 포인터 · 배열</b></td><td>*(p + i) = p[i] = arr[i], 배열 이름은 첫 원소 주소</td><td>*(p+2)=30, p[4]−*p=40</td></tr><tr><td><b>C switch</b></td><td>break가 없으면 아래 case·default로 계속 실행(fall-through)</td><td>case 3 + default → 3 + 4 = 7</td></tr><tr><td><b>C 재귀</b></td><td>f(n)=f(n−1)+f(n−2), f(0)=0, f(1)=1</td><td>f(6)=8 (0,1,1,2,3,5,8)</td></tr><tr><td><b>Java 상속</b></td><td>A a = new B(); a.x() → B.x() (동적 바인딩), super.x()로 부모 호출</td><td>A.x()=1 → B.x()=3</td></tr><tr><td><b>Java 문자열</b></td><td>substring(begin, end) — end 미만, length() 메서드</td><td>KORENART.substring(2,5) = REN, length=8</td></tr><tr><td><b>Java 배열</b></td><td>length는 필드(괄호 없음)</td><td>for (i=0; i < a.length; i+=2) → 2 + 6 = 8</td></tr><tr><td><b>Python 연산자</b></td><td>// 내림 나눗셈, % 부호는 나누는 수</td><td>7//2=3, −7//2=−4, 7%3=1, −7%3=2</td></tr><tr><td><b>Python 리스트</b></td><td>y = x 는 같은 객체 참조, 복사는 x.copy() · x[:]</td><td>y.append(4) → x도 [1,2,3,4]</td></tr><tr><td><b>Python dict</b></td><td>d.get(키, 기본값) · len(d) · 삽입 순서 유지</td><td>get('a',0)=1, len=2 → d['c']=3</td></tr><tr><td><b>프로세스 스케줄링</b></td><td>FCFS · SJF(짧은 순) · HRN=(대기+서비스)/서비스 · RR(시간 할당량)</td><td>SJF 평균 대기 2.75 / RR 평균 반환 8.33</td></tr><tr><td><b>교착상태 4조건</b></td><td>상호 배제 · 점유와 대기 · 비선점 · 환형 대기</td><td>회피 = 은행가 기법</td></tr><tr><td><b>페이지 교체</b></td><td>FIFO · LRU · LFU · OPT · NUR · SCR</td><td>표본 3프레임: FIFO 9, LRU 10, OPT 7 / FIFO 4프레임 10(벨라디)</td></tr><tr><td><b>운영체제 · 네트워크</b></td><td>전송 계층 TCP·UDP·SCTP / 네트워크 계층 IP·ICMP·ARP</td><td>ICMP는 3계층, 라우터는 3계층 장비</td></tr><tr><td><b>서브넷</b></td><td>호스트 수 = 2^(32−prefix) − 2 / 네트워크 주소 = IP를 블록 크기로 내림</td><td>/26 → 62 · 192.168.1.70/27 → 192.168.1.64 · /28 → 14</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p23" data-toc="11">
+<div class="ptitle"><span class="p1">부록 A. 핵심 암기표 — SQL · 프로그래밍 · 디자인패턴</span><span class="p2">24 / 37</span></div>
+<div class="sec">
+<h3>A-3. 디자인패턴 · 설계 · 테스트</h3>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>내용</th><th>시험 포인트</th></tr>
+    <tr><td><b>생성 (5)</b></td><td>Abstract Factory · Builder · Factory Method · Prototype · Singleton</td><td>객체 생성 과정을 분리·캡슐화</td></tr><tr><td><b>구조 (7)</b></td><td>Adapter · Bridge · Composite · Decorator · Facade · Flyweight · Proxy</td><td>클래스·객체의 구조 결합</td></tr><tr><td><b>행위 (11)</b></td><td>Chain of Responsibility · Command · Interpreter · Iterator · Mediator · Memento · Observer · State · Strategy · Template Method · Visitor</td><td>객체 간 책임·상호작용</td></tr><tr><td><b>결합도 (약→강)</b></td><td>자료 → 스탬프 → 제어 → 외부 → 공통 → 내용</td><td>자료 결합도가 가장 약하고 좋음</td></tr><tr><td><b>응집도 (약→강)</b></td><td>우연 → 논리 → 시간 → 절차 → 통신 → 순차 → 기능</td><td>기능적 응집도가 가장 강하고 좋음</td></tr><tr><td><b>SOLID</b></td><td>SRP 단일 책임 · OCP 개방–폐쇄 · LSP 리스코프 치환 · ISP 인터페이스 분리 · DIP 의존성 역전</td><td>DIP = 추상화에 의존</td></tr><tr><td><b>아키텍처 4+1 뷰</b></td><td>논리 · 프로세스 · 개발 · 물리 + 시나리오</td><td>프로세스 뷰 = 동시성·성능·확장성</td></tr><tr><td><b>UML 관계</b></td><td>연관 · 집합 · 합성 · 일반화 · 의존</td><td>합성 = 전체 생명주기에 종속</td></tr><tr><td><b>테스트</b></td><td>단위 → 통합 → 시스템 → 인수 / 하향식=스텁, 상향식=드라이버</td><td>기초 경로 수 = V(G)</td></tr><tr><td><b>순환 복잡도</b></td><td>V(G) = E − N + 2 = P + 1</td><td>E=8, N=6 → 4</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p24" data-toc="12">
+<div class="ptitle"><span class="p1">부록 B. 함정 20 — 점수가 갈리는 지점</span><span class="p2">25 / 37</span></div>
+<div class="sec">
+<h2>부록 B. 함정 20 — 점수가 갈리는 지점</h2>
+<p class="lead">시험장에서 “아는데 틀리는” 20가지를 모았습니다. 보기에서 이 표현이 보이면 잠시 멈추세요.</p>
+<ol>
+    <li>2027 필기는 4과목 80문항 120분 — ‘5과목 100문항 150분’은 2026년 기준입니다.</li><li>과락: 평균 60점이어도 한 과목 40점(실제 8문항·모의 4문항) 미만이면 불합격입니다.</li><li>소프트웨어 설계는 사라진 과목이 아니라 ‘소프트웨어 개발’의 앞 4개 주요항목으로 들어왔습니다.</li><li>방법론은 소프트웨어 개발(5번 항목), 자료구조는 프로그래밍 언어 활용(기본문법)으로 옮겨졌습니다.</li><li>결합도: 자료 → 스탬프 → 제어 → 외부 → 공통 → 내용 (자료 결합도가 가장 약하고 좋음).</li><li>응집도: 우연 → 논리 → 시간 → 절차 → 통신 → 순차 → 기능 (기능적 응집도가 가장 강하고 좋음).</li><li>하향식 통합 테스트 = 스텁(Stub), 상향식 통합 테스트 = 드라이버(Driver).</li><li>Builder는 생성 패턴 — Adapter·Bridge·Composite·Decorator·Facade·Flyweight·Proxy가 구조 패턴입니다.</li><li>McCabe 순환 복잡도 V(G) = E − N + 2 = P + 1, 기초 경로 수 = V(G).</li><li>LOC 개발 기간 = LOC ÷ 생산성 ÷ 인원 (20,000 ÷ 400 ÷ 4 = 12.5개월).</li><li>COCOMO 유기적 E = 2.4 × KLOC^1.05 (4 KLOC → 10.3인월), D = 2.5 × E^0.38.</li><li>SQL 실행 순서: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. HAVING은 그룹 조건.</li><li>COUNT(*)는 NULL 포함 행 수, COUNT(열)은 NULL 제외 — 빈칸(NULL)이 있으면 값이 달라집니다.</li><li>RANK는 동점 다음 순위를 건너뛰고(6,6→8), DENSE_RANK는 건너뛰지 않습니다(6,6→7).</li><li>LEFT JOIN + WHERE 오른쪽키 IS NULL = 짝이 없는 고아 행 찾기.</li><li>DELETE는 DML, TRUNCATE는 DDL. TRUNCATE는 WHERE로 일부만 지울 수 없습니다.</li><li>3NF는 이행 함수 종속 제거, BCNF는 모든 결정자가 후보키 — 보기 4개가 정규형 단계별 조건입니다.</li><li>C 정수 나눗셈은 0 쪽 버림(−7/2 = −3), Python //는 내림(−7//2 = −4), % 부호는 나누는 수.</li><li>Java substring(begin, end)는 끝 인덱스 미만, length()는 메서드이고 배열 길이는 length 필드입니다.</li><li>서브넷 호스트 수 = 2^(32−prefix) − 2, 네트워크 주소 = IP를 블록 크기로 내림. ICMP는 네트워크 계층입니다.</li>
+  </ol>
+<div class="tip"><b>한 줄 점검</b> — 문제 마지막 줄의 “옳지 않은 것”을 “옳은 것”으로 읽지 않았는지 확인하고,
+  계산 문항은 답을 고르기 전에 단위(문항 수·개월·%·점)를 한 번 더 봅니다.</div>
+</div>
+</section>
+<section class="page" id="p25" data-toc="13">
+<div class="ptitle"><span class="p1">시험장 직전 10분 — 숫자와 순서만</span><span class="p2">26 / 37</span></div>
+<div class="sec">
+<div class="memo-head">
+    <div class="memo-label">FINAL 10 MINUTES · 시험장 직전 초압축 암기표</div>
+    <h2>시험장 직전 10분 — 숫자와 순서만</h2>
+    <p>2027-2029 출제기준 · 4과목 80문항 2시간 · 과목당 40점(8문항) 이상 + 평균 60점(48문항) 이상</p>
+  </div>
+<div class="memo-grid">
+    <div class="memo-col">
+      <h3>① 시험 숫자</h3>
+      <ul>
+        <li>4과목 · 80문항 · 120분 · 문항당 <b>90초</b> · 과목당 20문항(5점)</li>
+        <li>과락 40점 = <b>8문항</b> · 평균 60점 = <b>48문항</b></li>
+        <li>이 책 CBT 40문항·60분 → 과목당 10문항, 과락 <b>4문항</b>·평균 <b>24문항</b></li>
+        <li>실기 필답형 2시간 30분 · 60점 · 필기 합격 후 2년 이내</li>
+        <li>수험료 필기 19,400원 · 실기 22,600원</li>
+      </ul>
+      <h3>② 1과목 소프트웨어 개발</h3>
+      <ul>
+        <li>결합도: 자료·스탬프·제어·외부·공통·내용 / 응집도: 우연·논리·시간·절차·통신·순차·기능</li>
+        <li>V(G) = E − N + 2 = P + 1 · 기초 경로 수 = V(G)</li>
+        <li>패턴: 생성 5(Abstract Factory·Builder·Factory Method·Prototype·Singleton) / 구조 7 / 행위 11</li>
+        <li>4+1 뷰: 논리·<b>프로세스</b>·개발·물리 + 시나리오</li>
+        <li>테스트: 단위→통합→시스템→인수 / 하향식=스텁, 상향식=드라이버</li>
+        <li>XP 가치 5: 의사소통·단순성·용기·존중·피드백 · ISO 25010 = 8특성</li>
+        <li>LOC: 20,000 ÷ 400 ÷ 4 = 12.5개월 · COCOMO 유기적 4 KLOC = 10.3인월</li>
+      </ul>
+      <h3>③ 2과목 데이터베이스 구축</h3>
+      <ul>
+        <li>DDL(CREATE·ALTER·DROP·TRUNCATE) / DML(SELECT·INSERT·UPDATE·DELETE) / DCL(GRANT·REVOKE) / TCL(COMMIT·ROLLBACK)</li>
+        <li>정규형: 1NF 원자값 · 2NF 부분 종속 · 3NF 이행 종속 · BCNF 모든 결정자 후보키 · 4NF 다치 종속</li>
+        <li>순수 관계 연산: σ(행) π(열) ⋈ ÷ / 일반: ∪ − ∩ ×</li>
+        <li>ACID: 원자성·일관성·격리성·지속성</li>
+        <li>COUNT(*) 10 vs COUNT(bonus) 6 · RANK 8 vs DENSE_RANK 7 (급여 320)</li>
+        <li>UNION ALL 5행 / UNION 3행 · LEFT JOIN 고아 1행</li>
+      </ul>
+    </div>
+    <div class="memo-col">
+      <h3>④ 3과목 프로그래밍 언어 활용</h3>
+      <ul>
+        <li>C: −7/2 = −3, −7%2 = −1 · 0x3C &amp; 0x0F = 12, ^ = 51</li>
+        <li>C switch는 break 없으면 fall-through (case 3 + default = 7)</li>
+        <li>Java: a.x() 동적 바인딩(3) · substring(2,5)=REN, length()=8</li>
+        <li>Python: 7//2=3, −7//2=−4, 7%3=1, −7%3=2 · y=x는 참조 공유</li>
+        <li>SJF 평균 대기 2.75 · RR(q=2) 평균 반환 8.33 · HRN=(대기+서비스)/서비스</li>
+        <li>교착상태 4조건: 상호 배제·점유와 대기·비선점·환형 대기</li>
+        <li>페이지 교체 3프레임: FIFO 9, LRU 10, OPT 7 (FIFO 4프레임 10 = 벨라디)</li>
+        <li>OSI 7계층: 물리·데이터 링크·네트워크·전송·세션·표현·응용</li>
+        <li>전송 계층 TCP·UDP·SCTP / ICMP·ARP·IP는 네트워크 계층</li>
+        <li>TCP 연결형·신뢰성 / UDP 비연결형·빠름 (DNS·VoIP·스트리밍)</li>
+      </ul>
+      <h3>⑤ 4과목 정보시스템 구축 관리</h3>
+      <ul>
+        <li>서브넷: 호스트 = 2^(32−prefix)−2 · /26 = 62 · /28 = 14 · 192.168.1.70/27 → 192.168.1.64~95</li>
+        <li>C 클래스 6개 서브넷 → 3비트, /27, 255.255.255.224 · 슈퍼넷 192.168.0.0/23</li>
+        <li>RSA: p=5, q=11 → n=55, φ=40, e=3 → d=27</li>
+        <li>대칭키 AES(128/192/256)·DES(56) / 해시 SHA-256(64자)·MD5(32자) / 공개키 RSA·ECC</li>
+        <li>전자서명: 송신자 개인키 서명 → 송신자 공개키 검증</li>
+        <li>접근통제: DAC(소유자) · MAC(등급) · RBAC(역할)</li>
+        <li>SYN 플러딩(대기 큐 고갈) · 스니핑(도청) · 스푸핑(위장) · SQL 인젝션</li>
+        <li>RAID 5 = (4−1)×1TB = 3TB · 가용성 = 990/(990+10) = 99.0%</li>
+        <li>CIA: 기밀성·무결성·가용성 (+ 부인방지) · SDN = 제어/데이터 평면 분리</li>
+        <li>빅데이터 3V(Volume·Variety·Velocity) · 하둡(HDFS+맵리듀스)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+<section class="page" id="p26" data-toc="14">
+<div class="ptitle"><span class="p1">부록 D. 오프라인 CBT 60문항 사용법</span><span class="p2">27 / 37</span></div>
+<div class="sec">
+<h2>부록 D. 오프라인 CBT 60문항 사용법</h2>
+<p class="lead">구매자 배포 ZIP에 들어 있는 <b>HTML 파일 하나</b>로 작동합니다. 설치·로그인·인터넷이 필요 없습니다.</p>
+<h3>여는 방법</h3>
+<div class="tw"><table class="t">
+    <tr><th>기기</th><th>방법</th></tr>
+    <tr><td>PC</td><td>HTML 파일을 더블클릭 → 기본 브라우저에서 열립니다</td></tr>
+    <tr><td>안드로이드</td><td>다운로드 폴더에서 파일 선택 → ‘Chrome으로 열기’</td></tr>
+    <tr><td>아이폰</td><td>파일 앱에서 HTML을 길게 눌러 ‘공유 → Chrome에서 열기’ (기기·앱에 따라 제한될 수 있음)</td></tr>
+  </table></div>
+<p class="note">카카오톡·메일 앱의 ‘미리보기’에서는 스크립트가 막혀 작동하지 않을 수 있습니다. 반드시 브라우저로 열어 주세요.</p>
+<h3>세 가지 모드</h3>
+<div class="tw"><table class="t">
+    <tr><th>모드</th><th>문항 · 시간</th><th>쓰는 법</th></tr>
+    <tr><td>실전 모의고사</td><td>40문항 · 60분</td><td>실제 시험(80문항·120분)의 1/2 스케일. 과목당 10문항. 제출하면 과목별 점수와 과락을 판정</td></tr>
+    <tr><td>핵심 20문항</td><td>20문항 · 30분</td><td>과목당 5문항. 시간이 없을 때 취약 포인트만 점검</td></tr>
+    <tr><td>과목별 연습</td><td>과목별 15문항 중 선택</td><td>틀리면 즉시 해설·근거가 열립니다</td></tr>
+  </table></div>
+<h3>채점과 오답노트</h3>
+<div class="tw"><table class="t">
+    <tr><th>기능</th><th>설명</th></tr>
+    <tr><td>자동 채점</td><td>제출 즉시 과목별 정답 수·점수·과락 여부 표시. 40문항은 1문항 10점, 20문항은 1문항 20점</td></tr>
+    <tr><td>합격 판정</td><td>과목당 40점 이상 <b>그리고</b> 평균 60점 이상 — 실제 기준과 같습니다</td></tr>
+    <tr><td>오답노트</td><td>틀린 문항 자동 저장, ‘틀린 문제만 다시 풀기’로 반복. 맞히면 목록에서 빠집니다</td></tr>
+    <tr><td>이어서 풀기</td><td>시험 중 창을 닫아도 남은 시간과 답안이 브라우저에 저장됩니다</td></tr>
+    <tr><td>근거 보기</td><td>문항마다 2027 출제기준 항목(또는 개념)이 표시됩니다</td></tr>
+  </table></div>
+<p class="note">기록은 그 브라우저에만 저장됩니다. 시크릿 모드에서는 저장되지 않고, 브라우저 기록을 삭제하면 풀이도 사라집니다.
+  홈 화면 맨 아래 ‘기록 초기화’로 언제든 지울 수 있습니다.</p>
+</div>
+</section>
+<section class="page" id="p27" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">28 / 37</span></div>
+<div class="sec">
+<h2>부록 E. 60문항 정답·해설</h2>
+<p class="lead">실전 40문항(A형, 1~40번 — 과목당 10문항)과 핵심 20문항(B형, 41~60번 — 과목당 5문항)의 정답과 해설입니다.
+  코드·SQL·계산 문항의 값은 모두 검산 스크립트(Python)로 실행한 결과이며, 근거에는 2027 출제기준의 항목을 적었습니다.</p>
+<div class="tip"><b>해설을 읽는 순서</b> — ① 내가 고른 답이 왜 틀렸는지 ② 정답의 근거가 출제기준 어디인지 ③ 같은 개념이 선택지에서 어떻게 뒤집히는지.
+  이 세 줄을 문항마다 적으면 오답노트를 따로 만들 필요가 없습니다.</div>
+<span class="qnum">1.</span>
+<span class="qtext">[소프트웨어 개발] UML 다이어그램 중 클래스의 속성(Attribute)과 연산(Operation), 클래스 사이의 연관·집합·합성 관계를 표현하는 것은?</span>
+<div class="qch">① 클래스 다이어그램  ② 유스케이스 다이어그램  ③ 시퀀스 다이어그램  ④ 상태 다이어그램</div>
+<div class="qans">정답 ① — 클래스 다이어그램</div>
+<div class="qex">클래스 다이어그램은 시스템을 구성하는 클래스와 그 속성·연산, 클래스 간의 관계(연관·집합·합성·일반화·의존)를 표현한다. 유스케이스 다이어그램은 사용자(액터)와 시스템 기능의 관계, 시퀀스 다이어그램은 시간 순서에 따른 객체 간 메시지 교환, 상태 다이어그램은 객체의 상태 변화를 표현한다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 2. 분석모델 확인 (모델링 기법·UML)</div>
+<span class="qnum">2.</span>
+<span class="qtext">[소프트웨어 개발] 모듈 간 결합도가 가장 낮아(가장 바람직해) 좋은 설계로 평가되는 것은?</span>
+<div class="qch">① 스탬프 결합도  ② 자료 결합도  ③ 제어 결합도  ④ 공통 결합도</div>
+<div class="qans">정답 ② — 자료 결합도</div>
+<div class="qex">결합도는 약한 것에서 강한 것 순으로 자료 → 스탬프 → 제어 → 외부 → 공통 → 내용 결합도다. 자료 결합도는 모듈 간에 단순한 데이터(매개변수)만 주고받는 경우로 가장 약하다. 스탬프 결합도는 배열·구조체 전체를, 제어 결합도는 제어 신호(플래그)를 넘기는 경우다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (결합도)</div>
+<span class="qnum">3.</span>
+<span class="qtext">[소프트웨어 개발] 모듈 내부의 모든 요소가 단 하나의 기능을 수행하기 위해 긴밀하게 관련된 경우로, 가장 높은 응집도는?</span>
+<div class="qch">① 기능적 응집도  ② 순차적 응집도  ③ 통신적 응집도  ④ 절차적 응집도</div>
+<div class="qans">정답 ① — 기능적 응집도</div>
+<div class="qex">응집도는 우연적 → 논리적 → 시간적 → 절차적 → 통신적 → 순차적 → 기능적 응집도의 순으로 강해지며 기능적 응집도가 가장 높다. 순차적 응집도는 한 요소의 출력이 다음 요소의 입력으로 쓰이는 경우다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (응집도)</div>
+<span class="qnum">4.</span>
+<span class="qtext">[소프트웨어 개발] GoF 디자인 패턴 23종 중 구조(Structural) 패턴에 속하지 않는 것은?</span>
+<div class="qch">① Builder  ② Adapter  ③ Bridge  ④ Facade</div>
+<div class="qans">정답 ① — Builder</div>
+<div class="qex">Builder는 객체 생성 과정과 표현을 분리하는 생성(Creational) 패턴이다. 구조 패턴 7종은 Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy이며, 생성 패턴 5종은 Abstract Factory, Builder, Factory Method, Prototype, Singleton이다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 2. 객체지향 설계 (디자인패턴)</div>
+<span class="qnum">5.</span>
+<span class="qtext">[소프트웨어 개발] 익스트림 프로그래밍(XP)의 5가지 가치에 해당하지 않는 것은?</span>
+<div class="qch">① 계획  ② 의사소통  ③ 단순성  ④ 용기</div>
+<div class="qans">정답 ① — 계획</div>
+<div class="qex">XP의 5대 가치는 의사소통(Communication), 단순성(Simplicity), 용기(Courage), 존중(Respect), 피드백(Feedback)이다. '계획'은 XP의 실천 방법인 '계획 세우기(Planning Game)'에 나오는 말이지 가치가 아니다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 1. 요구사항 확인 (애자일) (애자일)</div>
+<span class="qnum">6.</span>
+<span class="qtext">[소프트웨어 개발] 노드가 6개, 간선이 8개이고 의사결정 노드가 3개인 제어 흐름 그래프의 McCabe 순환 복잡도 V(G)는?</span>
+<div class="qch">① 4  ② 2  ③ 3  ④ 5</div>
+<div class="qans">정답 ① — 4</div>
+<div class="qex">V(G) = E − N + 2 = 8 − 6 + 2 = 4이고, 의사결정 노드 기준 V(G) = P + 1 = 3 + 1 = 4로 같다. 기초 경로 검사에서는 최소 4개의 독립 경로를 테스트해야 한다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 지식 체계·화이트박스 테스트)</div>
+<span class="qnum">7.</span>
+<span class="qtext">[소프트웨어 개발] 소프트웨어 아키텍처의 4+1 뷰에서 동시성, 성능, 확장성 등 실행 중 품질 속성을 다루는 뷰는?</span>
+<div class="qch">① 논리 뷰  ② 개발(구현) 뷰  ③ 물리(배치) 뷰  ④ 프로세스 뷰</div>
+<div class="qans">정답 ④ — 프로세스 뷰</div>
+<div class="qex">4+1 뷰는 논리 뷰(기능), 프로세스 뷰(동시성·성능·확장성), 개발 뷰(모듈 구성), 물리 뷰(배치·통신), 그리고 이들을 연결하는 시나리오(유스케이스) 뷰로 구성된다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 3. 애플리케이션 설계 > 1. 공통 모듈 설계 (소프트웨어 아키텍처)</div>
+<span class="qnum">8.</span>
+<span class="qtext">[소프트웨어 개발] 중앙 서버의 저장소를 개발자 각자의 컴퓨터에 그대로 복제하여, 인터넷 연결 없이도 커밋할 수 있는 분산 버전 관리 도구는?</span>
+</div>
+</section>
+<section class="page" id="p28" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">29 / 37</span></div>
+<div class="sec">
+<div class="qch">① CVS  ② Git  ③ SVN  ④ RCS</div>
+<div class="qans">정답 ② — Git</div>
+<div class="qex">Git은 분산 버전 관리 시스템으로, 모든 이력을 포함한 저장소를 각 개발자가 복제해 오프라인에서도 커밋·분기할 수 있다. CVS·SVN은 중앙 집중식 버전 관리 도구이고 RCS는 단일 파일 단위의 초기 버전 관리 도구다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 6. 통합 구현 > 2. 통합 구현 관리 (형상관리 도구)</div>
+<span class="qnum">9.</span>
+<span class="qtext">[소프트웨어 개발] 입력값의 유효 범위가 1 ≤ x ≤ 100일 때, 경계값 분석(Boundary Value Analysis)으로 선정하는 값으로 옳지 않은 것은?</span>
+<div class="qch">① 0  ② 1  ③ 101  ④ 50</div>
+<div class="qans">정답 ④ — 50</div>
+<div class="qex">경계값 분석은 경계 바로 위·경계·경계 바로 아래 값을 선택한다. 1 ≤ x ≤ 100이면 0, 1, 100, 101이 경계값이다. 50은 경계가 아니라 동등 분할(Equivalence Partitioning)에서 대표값으로 고를 수 있는 값이다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 지식 체계·블랙박스 테스트)</div>
+<span class="qnum">10.</span>
+<span class="qtext">[소프트웨어 개발] LOC 기법으로 LOC 20,000, 개발자 4명, 개발자 1인당 월 생산성 400 LOC/인월일 때 개발 기간은?</span>
+<div class="qch">① 10개월  ② 15개월  ③ 12.5개월  ④ 25개월</div>
+<div class="qans">정답 ③ — 12.5개월</div>
+<div class="qex">노력(인월) = LOC ÷ 생산성 = 20,000 ÷ 400 = 50인월. 개발 기간 = 노력 ÷ 인원 = 50 ÷ 4 = 12.5개월이다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 5. 소프트웨어개발 방법론 활용 > 1. 소프트웨어개발 방법론 선정 (비용산정 모델)</div>
+<span class="qnum">11.</span>
+<span class="qtext">[데이터베이스 구축] [표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).
+다음 SQL의 실행 결과로 반환되는 행 수는?
+SELECT dept_id, COUNT(*) AS cnt FROM emp WHERE salary >= 300 GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id</span>
+<div class="qch">① 1  ② 2  ③ 4  ④ 3</div>
+<div class="qans">정답 ④ — 3</div>
+<div class="qex">WHERE salary >= 300을 먼저 적용하면 급여가 NULL인 한지민이 빠지고, dept_id별로 묶으면 10번 2명(김민수·임수아), 20번 3명(이서연·박지훈·정도현), 30번 2명(최수아·오세훈), 50번 1명(윤도현)이다. HAVING COUNT(*) >= 2로 50번을 제외하면 3행(10번 2명 / 20번 3명 / 30번 2명)이 남는다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (DML·그룹 함수)</div>
+<span class="qnum">12.</span>
+<span class="qtext">[데이터베이스 구축] [표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).
+다음 SQL의 실행 결과는?
+SELECT COUNT(*) FROM emp e LEFT JOIN dept d ON e.dept_id = d.dept_id WHERE d.dept_id IS NULL</span>
+<div class="qch">① 0  ② 2  ③ 10  ④ 1</div>
+<div class="qans">정답 ④ — 1</div>
+<div class="qex">LEFT JOIN은 왼쪽 테이블(emp)의 모든 행을 유지하고, dept에 짝이 있으면 dept 열을 채워 준다. dept_id = 50인 윤도현만 dept에 일치하는 행이 없어 d.dept_id가 NULL이 된다. 그래서 결과는 1이다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (조인)</div>
+<span class="qnum">13.</span>
+<span class="qtext">[데이터베이스 구축] 릴레이션 R(A, B, C, D)에서 함수 종속 AB→C, C→D, D→A가 성립할 때, 후보키(기본키로 선택할 수 있는 키)가 아닌 것은?</span>
+<div class="qch">① CD  ② AB  ③ BC  ④ BD</div>
+<div class="qans">정답 ① — CD</div>
+<div class="qex">함수 종속으로 폐포를 구하면 AB→C→D로 ABCD, BC→D→A로 ABCD, BD→A→C로 ABCD가 된다. 따라서 후보키는 AB, BC, BD 세 가지다. CD는 C→D→A까지는 나오지만 B를 결정하지 못하므로 후보키가 아니다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (키 종류·데이터베이스 정규화)</div>
+<span class="qnum">14.</span>
+<span class="qtext">[데이터베이스 구축] 릴레이션 R(A, B, C)에 함수 종속 A→B, B→C가 성립하고 후보키가 A일 때, 이 릴레이션에 대한 설명으로 옳은 것은?</span>
+</div>
+</section>
+<section class="page" id="p29" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">30 / 37</span></div>
+<div class="sec">
+<div class="qch">① 제1정규형이지만 제2정규형은 아니다  ② 제3정규형이지만 BCNF는 아니다  ③ 제3정규형과 BCNF를 모두 만족한다  ④ 제2정규형이지만 제3정규형은 아니다</div>
+<div class="qans">정답 ④ — 제2정규형이지만 제3정규형은 아니다</div>
+<div class="qex">후보키가 A 하나이므로 후보키의 일부에 종속되는 비주요 속성이 없다 → 제2정규형을 만족한다. 그러나 A→B, B→C로 C가 A에 이행적 함수 종속(A→B→C)되며 B는 후보키가 아니므로 제3정규형은 아니다. 제3정규형이 되려면 R을 R1(A, B)과 R2(B, C)로 분해해야 한다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (데이터베이스 정규화)</div>
+<span class="qnum">15.</span>
+<span class="qtext">[데이터베이스 구축] 트랜잭션의 특성 중 '트랜잭션이 성공적으로 완료되면 그 결과가 영구적으로 보존되어야 한다'에 해당하는 것은?</span>
+<div class="qch">① 지속성(Durability)  ② 원자성(Atomicity)  ③ 일관성(Consistency)  ④ 격리성(Isolation)</div>
+<div class="qans">정답 ① — 지속성(Durability)</div>
+<div class="qex">ACID 특성: 원자성은 전부 또는 전무(all or nothing), 일관성은 트랜잭션 전후 데이터의 일관성 유지, 격리성은 실행 중인 트랜잭션의 결과가 다른 트랜잭션에 보이지 않음, 지속성은 완료된 결과가 영구적으로 보존됨이다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (트랜잭션)</div>
+<span class="qnum">16.</span>
+<span class="qtext">[데이터베이스 구축] 다음 중 DDL(데이터 정의어)에 속하지 않는 것은?</span>
+<div class="qch">① CREATE  ② ALTER  ③ DROP  ④ DELETE</div>
+<div class="qans">정답 ④ — DELETE</div>
+<div class="qex">DDL은 데이터 구조를 정의하는 CREATE(생성), ALTER(변경), DROP(삭제), TRUNCATE(내용 삭제), RENAME 등이다. DELETE는 데이터를 조작하는 DML(INSERT, UPDATE, DELETE, SELECT)이다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (DDL)</div>
+<span class="qnum">17.</span>
+<span class="qtext">[데이터베이스 구축] 다음 중 뷰(VIEW)에 대한 설명으로 옳지 않은 것은?</span>
+<div class="qch">① 뷰는 데이터의 논리적 독립성을 제공한다  ② 뷰는 하나 이상의 기본 테이블에서 유도된 가상 테이블이다  ③ 뷰를 이용하면 데이터 접근을 제한할 수 있다  ④ 뷰는 SELECT만 가능하고 INSERT·UPDATE·DELETE는 전혀 할 수 없다</div>
+<div class="qans">정답 ④ — 뷰는 SELECT만 가능하고 INSERT·UPDATE·DELETE는 전혀 할 수 없다</div>
+<div class="qex">뷰는 기본 테이블에서 유도된 가상 테이블로 논리적 독립성과 접근 제한(보안)을 제공한다. 뷰에 INSERT·UPDATE·DELETE도 조건을 만족하면(예: 기본키를 포함하고 한 테이블만 참조) 수행할 수 있으므로 '전혀 할 수 없다'는 설명이 틀리다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (뷰)</div>
+<span class="qnum">18.</span>
+<span class="qtext">[데이터베이스 구축] [표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).
+다음 SQL에서 UNION ALL의 결과 행 수는?
+SELECT dept_id FROM emp WHERE salary >= 400 UNION ALL SELECT dept_id FROM dept WHERE dept_id <= 20</span>
+<div class="qch">① 3  ② 4  ③ 5  ④ 7</div>
+<div class="qans">정답 ③ — 5</div>
+<div class="qex">첫 SELECT는 salary >= 400인 이서연(20), 정도현(20), 오세훈(30)의 3행, 두 번째 SELECT는 dept_id <= 20인 10, 20의 2행이다. UNION ALL은 중복을 제거하지 않으므로 3 + 2 = 5행이다. 같은 문장을 UNION으로 바꾸면 중복을 제거해 (10, 20, 30)의 3행만 남는다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 2. 고급 SQL 작성 (집합 연산자)</div>
+<span class="qnum">19.</span>
+<span class="qtext">[데이터베이스 구축] [표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).
+다음 SQL에서 급여가 320인 사원(윤도현)의 DENSE_RANK() 결과값은?
+SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS dr FROM emp WHERE salary IS NOT NULL</span>
+<div class="qch">① 6  ② 7  ③ 8  ④ 9</div>
+<div class="qans">정답 ② — 7</div>
+</div>
+</section>
+<section class="page" id="p30" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">31 / 37</span></div>
+<div class="sec">
+<div class="qex">salary 내림차순 순위는 450(1), 420(2), 410(3), 390(4), 380(5), 350(6·6 동점), 320, 280이다. DENSE_RANK()는 동점자에게 같은 순위를 주고 다음 순위를 건너뛰지 않으므로 320은 7위다. RANK()라면 동점 2명 다음을 건너뛰어 8위가 된다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (윈도우 함수)</div>
+<span class="qnum">20.</span>
+<span class="qtext">[데이터베이스 구축] 분산 데이터베이스에서 데이터가 실제로 어느 사이트에 저장되어 있는지 사용자가 알 필요 없이 질의할 수 있는 성질은?</span>
+<div class="qch">① 중복 투명성(Replication Transparency)  ② 병행 투명성(Concurrency Transparency)  ③ 장애 투명성(Failure Transparency)  ④ 위치 투명성(Location Transparency)</div>
+<div class="qans">정답 ④ — 위치 투명성(Location Transparency)</div>
+<div class="qex">위치 투명성은 데이터의 물리적 위치를 몰라도 사용할 수 있는 성질, 중복 투명성은 데이터가 여러 곳에 복제되어 있어도 하나처럼 쓰는 성질, 병행 투명성은 동시 트랜잭션이 충돌 없이 수행되는 성질, 장애 투명성은 일부 사이트의 장애가 전체에 보이지 않는 성질이다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 4. 물리 데이터베이스 설계 > 1. 물리요소 조사 분석 (분산 데이터베이스)</div>
+<span class="qnum">21.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 C 프로그램의 실행 결과는? (printf는 표준 출력)
+int a = 0x3C, b = 0x0F;
+printf("%d %d", a & b, a ^ b);</span>
+<div class="qch">① 12 63  ② 60 15  ③ 12 51  ④ 51 12</div>
+<div class="qans">정답 ③ — 12 51</div>
+<div class="qex">0x3C = 60 = 0011 1100(2), 0x0F = 15 = 0000 1111(2)이다. AND(&) = 0000 1100 = 12, XOR(^) = 0011 0011 = 51 = 51이다. OR(|)라면 0011 1111 = 63이 된다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·연산자)</div>
+<span class="qnum">22.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 C 프로그램의 실행 결과는?
+int arr[5] = {10, 20, 30, 40, 50};
+int *p = arr;
+printf("%d %d", *(p + 2), p[4] - *p);</span>
+<div class="qch">① 30 50  ② 20 40  ③ 30 40  ④ 30 10</div>
+<div class="qans">정답 ③ — 30 40</div>
+<div class="qex">p는 arr[0]을 가리킨다. *(p + 2)는 arr[2] = 30, p[4] - *p는 arr[4] - arr[0] = 50 - 10 = 40이다. 배열 이름은 첫 원소의 주소이고, p[i]는 *(p + i)와 같다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·자료구조)</div>
+<span class="qnum">23.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 C 프로그램의 실행 결과는?
+int a = 7, b = 3;
+printf("%d %d %.1f", a / b, a % b, (double)a / b);</span>
+<div class="qch">① 2 1 2.5  ② 2 1 2.3  ③ 3 1 2.3  ④ 2.3 1 2.3</div>
+<div class="qans">정답 ② — 2 1 2.3</div>
+<div class="qex">정수끼리의 나눗셈 a / b는 소수 부분을 버려 2, 나머지 a % b는 1이다. (double)a / b는 a를 실수로 바꾼 뒤 나눠 2.333...이 되고 %.1f로 소수 첫째 자리까지 반올림해 2.3이 출력된다. C에서 음수 나눗셈은 0 쪽으로 버리므로 -7 / 2 = -3, -7 % 2 = -1이다(Python과 다름).</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (연산자)</div>
+<span class="qnum">24.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 C 프로그램의 실행 결과는?
+int f(int n) { return n <= 1 ? n : f(n - 1) + f(n - 2); }
+printf("%d", f(6));</span>
+<div class="qch">① 5  ② 8  ③ 13  ④ 21</div>
+<div class="qans">정답 ② — 8</div>
+<div class="qex">f(0)=0, f(1)=1이고 f(n)=f(n-1)+f(n-2)이므로 f(2)=1, f(3)=2, f(4)=3, f(5)=5, f(6)=8이다. 피보나치 수열을 재귀로 구현한 것이다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (절차적 프로그래밍 언어)</div>
+<span class="qnum">25.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 Java 프로그램의 실행 결과는?
+class A { public int x() { return 1; } }
+class B extends A { public int x() { return super.x() + 2; } }
+class Main { public static void main(String[] args) { A a = new B(); System.out.println(a.x()); } }</span>
+<div class="qch">① 1  ② 2  ③ 3  ④ 4</div>
+<div class="qans">정답 ③ — 3</div>
+<div class="qex">A 타입 변수 a에 B 객체를 대입해도 x()는 객체의 실제 타입(B)의 메서드가 호출된다(동적 바인딩·오버라이딩). B.x()는 super.x()로 부모 A.x()를 불러 1을 얻고 2를 더해 3을 반환한다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (객체지향 프로그래밍 언어)</div>
+<span class="qnum">26.</span>
+</div>
+</section>
+<section class="page" id="p31" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">32 / 37</span></div>
+<div class="sec">
+<span class="qtext">[프로그래밍 언어 활용] 다음 Python 프로그램의 실행 결과는?
+d = {'a': 1, 'b': 2}
+d['c'] = d.get('a', 0) + len(d)
+print(d['c'], list(d.keys()))</span>
+<div class="qch">① 2 ['a', 'b', 'c']  ② 3 ['a', 'b']  ③ 3 ['a', 'b', 'c']  ④ 1 ['a', 'b', 'c']</div>
+<div class="qans">정답 ③ — 3 ['a', 'b', 'c']</div>
+<div class="qex">d.get('a', 0)은 키 'a'의 값 1을 돌려준다(키가 없을 때만 두 번째 인수를 돌려준다). len(d)는 'c'를 넣기 전에 2이므로 1 + 2 = 3이 d['c']에 저장된다. 딕셔너리는 삽입 순서를 유지하므로 list(d.keys())는 ['a', 'b', 'c']다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·자료구조)</div>
+<span class="qnum">27.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 Python 프로그램의 실행 결과는?
+print(7 // 2, -7 // 2, 7 % 3, -7 % 3)</span>
+<div class="qch">① 3 -3 1 -1  ② 3 -4 1 -2  ③ 3 -4 1 2  ④ 3 -3 1 2</div>
+<div class="qans">정답 ③ — 3 -4 1 2</div>
+<div class="qex">Python의 //는 음수 쪽(아래)으로 내림하므로 7 // 2 = 3, -7 // 2 = -4다. 나머지 %의 부호는 나누는 수를 따르므로 7 % 3 = 1, -7 % 3 = 2다(7 = (-4)×3 + 2). C의 /와 %는 0 쪽으로 버려 -7 / 2 = -3, -7 % 2 = -1이므로 혼동하지 않는다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (연산자)</div>
+<span class="qnum">28.</span>
+<span class="qtext">[프로그래밍 언어 활용] 도착 시각이 모두 0이고 실행 시간이 P1 = 8, P2 = 4, P3 = 2, P4 = 1인 프로세스들에 비선점 SJF 스케줄링을 적용할 때 평균 대기시간은?</span>
+<div class="qch">① 2.75  ② 4.25  ③ 5.5  ④ 8.5</div>
+<div class="qans">정답 ① — 2.75</div>
+<div class="qex">비선점 SJF는 실행 시간이 짧은 순서대로 실행하므로 실행 순서는 P4-P3-P2-P1다. 대기시간은 P4=0, P3=1, P2=3, P1=7이고 합은 11, 평균은 11 ÷ 4 = 2.75다. 도착 순서대로 실행하는 FCFS라면 평균 대기시간이 8.5이 된다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (프로세스 스케쥴링)</div>
+<span class="qnum">29.</span>
+<span class="qtext">[프로그래밍 언어 활용] 3개의 페이지 프레임을 사용하고 참조 문자열이 1 2 3 4 1 2 5 1 2 3 4 5일 때, LRU 페이지 교체 알고리즘의 페이지 결함 횟수는?</span>
+<div class="qch">① 10  ② 7  ③ 8  ④ 9</div>
+<div class="qans">정답 ① — 10</div>
+<div class="qex">LRU는 가장 오랫동안 사용하지 않은 페이지를 교체한다. 이 참조 문자열에서 LRU의 결함은 10회다. 같은 문자열에서 FIFO는 9회, OPT(앞으로 가장 오래 쓰이지 않을 페이지 교체)는 7회다. FIFO는 프레임을 10개로 늘리면 오히려 결함이 10회로 늘어나는 벨라디(Belady)의 이상 현상이 나타난다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (메모리 관리·페이지 교체)</div>
+<span class="qnum">30.</span>
+<span class="qtext">[프로그래밍 언어 활용] IPv4 네트워크 192.168.10.0/26에서 호스트에 할당할 수 있는 IP 주소의 개수는?</span>
+<div class="qch">① 30  ② 62  ③ 64  ④ 126</div>
+<div class="qans">정답 ② — 62</div>
+<div class="qex">/26은 호스트 부분에 32 − 26 = 6비트를 쓰므로 전체 주소는 2^6 = 64개다. 네트워크 주소(첫 주소)와 브로드캐스트 주소(마지막 주소)는 호스트에 줄 수 없으므로 64 − 2 = 62개를 사용할 수 있다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 2. 네트워크 기초 활용 (IP)</div>
+<span class="qnum">31.</span>
+<span class="qtext">[정보시스템 구축 관리] 객체마다 보안 등급(기밀·대외비·일반)을 부여하고, 주체의 허가 등급과 비교해 접근을 허용하는 접근통제 방식은?</span>
+<div class="qch">① 임의적 접근통제(DAC)  ② 역할 기반 접근통제(RBAC)  ③ 강제적 접근통제(MAC)  ④ 속성 기반 접근통제(ABAC)</div>
+<div class="qans">정답 ③ — 강제적 접근통제(MAC)</div>
+<div class="qex">강제적 접근통제(MAC)는 관리자가 정한 보안 등급표에 따라 주체와 객체의 등급을 비교해 강제로 접근을 결정한다. 임의적 접근통제(DAC)는 데이터 소유자가 권한을 임의로 부여하고, 역할 기반(RBAC)은 직무·역할에 권한을 부여한다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서버 접근통제)</div>
+<span class="qnum">32.</span>
+<span class="qtext">[정보시스템 구축 관리] 출발지 IP 주소를 위조한 대량의 SYN 패킷을 보내 서버의 연결 대기 테이블을 고갈시키는 서비스 거부 공격은?</span>
+<div class="qch">① 스니핑(Sniffing)  ② 스푸핑(Spoofing)  ③ 백도어(Backdoor)  ④ SYN 플러딩(SYN Flooding)</div>
+<div class="qans">정답 ④ — SYN 플러딩(SYN Flooding)</div>
+<div class="qex">SYN 플러딩은 TCP 3-way 핸드셰이크의 SYN에 대한 응답(ACK)을 받지 않고 연결 요청만 계속 보내 대기 큐를 가득 채우는 DoS 공격이다. 대응으로 SYN 쿠키, 연결 대기 시간 단축, 방화벽·IPS의 임계치 설정 등이 쓰인다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서비스 공격 유형)</div>
+</div>
+</section>
+<section class="page" id="p32" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">33 / 37</span></div>
+<div class="sec">
+<span class="qnum">33.</span>
+<span class="qtext">[정보시스템 구축 관리] RSA 암호화에서 두 소수 p = 5, q = 11, 공개키 지수 e = 3을 사용할 때 개인키 지수 d는?</span>
+<div class="qch">① 13  ② 27  ③ 37  ④ 21</div>
+<div class="qans">정답 ② — 27</div>
+<div class="qex">n = p × q = 5 × 11 = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40이다. d는 e × d ≡ 1 (mod φ(n))을 만족하는 값이므로 3 × d ≡ 1 (mod 40)에서 d = 27다(3 × 27 = 81 = 2×40 + 1). 공개키는 (n, e), 개인키는 (n, d)다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)</div>
+<span class="qnum">34.</span>
+<span class="qtext">[정보시스템 구축 관리] 1TB 디스크 4개를 사용해 RAID 5를 구성할 때 실제로 사용할 수 있는 용량은?</span>
+<div class="qch">① 1TB  ② 3TB  ③ 2TB  ④ 4TB</div>
+<div class="qans">정답 ② — 3TB</div>
+<div class="qex">RAID 5는 디스크마다 패리티를 분산 저장해 디스크 1개 분량을 패리티로 쓴다. 따라서 가용 용량은 (4 − 1) × 1TB = 3TB이고, 디스크 1개가 고장 나도 데이터를 복구할 수 있다. RAID 1+0(4디스크)의 가용 용량은 2TB다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 3. HW 구축 관리 > 2. 서버장비 운영 (고가용성·스토리지)</div>
+<span class="qnum">35.</span>
+<span class="qtext">[정보시스템 구축 관리] 네트워크 장비의 제어 평면(Control Plane)과 데이터 평면(Data Plane)을 분리하고, 중앙 집중식 컨트롤러가 전체 흐름을 제어하는 기술은?</span>
+<div class="qch">① NFV  ② VPN  ③ SDN  ④ DAS</div>
+<div class="qans">정답 ③ — SDN</div>
+<div class="qex">SDN(Software Defined Networking)은 제어 평면과 데이터 평면을 분리해 소프트웨어 컨트롤러가 네트워크 전체를 중앙에서 제어하는 기술이다. NFV(Network Function Virtualization)는 방화벽·라우터 같은 네트워크 기능을 가상 머신·컨테이너로 가상화하는 기술이다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (IT 신기술 및 네트워크 장비 트렌드 정보)</div>
+<span class="qnum">36.</span>
+<span class="qtext">[정보시스템 구축 관리] 다음 중 암호 해시 함수(일방향 함수)가 아닌 것은?</span>
+<div class="qch">① SHA-256  ② AES  ③ MD5  ④ SHA-1</div>
+<div class="qans">정답 ② — AES</div>
+<div class="qex">SHA-256, MD5, SHA-1은 입력을 고정 길이 값으로 변환하는 해시 함수(단방향)다. AES는 대칭키 블록 암호 알고리즘이다. SHA-256의 출력은 64자리 16진수(256비트), MD5는 32자리 16진수(128비트)다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)</div>
+<span class="qnum">37.</span>
+<span class="qtext">[정보시스템 구축 관리] IP 주소 192.168.1.70/27이 속한 네트워크의 네트워크 주소와 브로드캐스트 주소는?</span>
+<div class="qch">① 192.168.1.64 / 192.168.1.127  ② 192.168.1.32 / 192.168.1.63  ③ 192.168.1.64 / 192.168.1.95  ④ 192.168.1.70 / 192.168.1.95</div>
+<div class="qans">정답 ③ — 192.168.1.64 / 192.168.1.95</div>
+<div class="qex">/27은 호스트 부분 5비트, 블록 크기 2^5 = 32다. 70 ÷ 32 = 2 → 블록 [64, 95]에 속하므로 네트워크 주소는 192.168.1.64, 브로드캐스트 주소는 192.168.1.95다. 사용 가능한 호스트 주소는 192.168.1.65 ~ 192.168.1.94의 30개다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 장비·IP 주소 설계)</div>
+<span class="qnum">38.</span>
+<span class="qtext">[정보시스템 구축 관리] 어떤 시스템의 MTBF가 990시간, MTTR이 10시간일 때 시스템 가용성(%)은?</span>
+<div class="qch">① 90.0%  ② 99.0%  ③ 95.0%  ④ 99.9%</div>
+<div class="qans">정답 ② — 99.0%</div>
+<div class="qex">가용성 = MTBF ÷ (MTBF + MTTR) × 100 = 990 ÷ (990 + 10) × 100 = 99.0%다. MTBF(평균 고장 간격)가 길고 MTTR(평균 복구 시간)이 짧을수록 가용성이 높아진다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 3. HW 구축 관리 > 2. 서버장비 운영 (고가용성)</div>
+<span class="qnum">39.</span>
+<span class="qtext">[정보시스템 구축 관리] 전자서명에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 송신자의 개인키로 서명하고, 수신자가 송신자의 공개키로 검증한다  ② 송신자의 공개키로 서명하고, 수신자가 송신자의 개인키로 검증한다  ③ 수신자의 개인키로 서명하고, 송신자가 수신자의 공개키로 검증한다  ④ 대칭키 하나를 송신자와 수신자가 함께 나눠 갖고 서명·검증에 쓴다</div>
+<div class="qans">정답 ① — 송신자의 개인키로 서명하고, 수신자가 송신자의 공개키로 검증한다</div>
+<div class="qex">전자서명은 송신자의 개인키로 문서의 해시 값을 암호화해 붙이고, 수신자는 송신자의 공개키로 복호화해 해시 값을 비교한다. 이로써 무결성(변조 없음), 인증(송신자 확인), 부인방지가 보장된다. 기밀성을 위해서는 수신자의 공개키로 암호화한다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 2. SW개발 보안 구현 (암호 알고리즘)</div>
+<span class="qnum">40.</span>
+</div>
+</section>
+<section class="page" id="p33" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">34 / 37</span></div>
+<div class="sec">
+<span class="qtext">[정보시스템 구축 관리] 웹 애플리케이션에서 사용자가 입력한 값을 검증하지 않고 SQL 문에 그대로 이어 붙일 때 발생할 수 있는 공격은?</span>
+<div class="qch">① 크로스사이트 스크립팅(XSS)  ② 사이트 간 요청 위조(CSRF)  ③ 디렉터리 트래버설  ④ SQL 인젝션</div>
+<div class="qans">정답 ④ — SQL 인젝션</div>
+<div class="qex">SQL 인젝션은 입력값에 SQL 구문을 넣어 데이터베이스를 조회·변조하는 공격이다. 대응은 입력값 검증, Prepared Statement(매개변수 바인딩), 최소 권한 계정, 오류 메시지 노출 제한 등이다. XSS는 스크립트를 웹 페이지에 삽입하는 공격, CSRF는 로그인된 사용자의 권한으로 의도하지 않은 요청을 보내게 하는 공격이다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 2. 소프트웨어 개발 보안 구축 > 1. SW개발 보안 설계 > 2. 입력데이터 검증 및 표현</div>
+<span class="qnum">41.</span>
+<span class="qtext">[소프트웨어 개발] UML에서 전체와 부분의 관계로, 부분 요소가 전체의 생명주기에 종속되어 전체가 사라지면 함께 사라지는 관계는?</span>
+<div class="qch">① 의존 관계(Dependency)  ② 연관 관계(Association)  ③ 합성 관계(Composition)  ④ 집합 관계(Aggregation)</div>
+<div class="qans">정답 ③ — 합성 관계(Composition)</div>
+<div class="qex">합성 관계(Composition)는 전체가 부분을 소유하고 부분의 생명주기가 전체에 종속된다. 집합 관계(Aggregation)는 전체와 부분의 관계이지만 부분이 전체와 독립적으로 생존할 수 있다. 예를 들어 자동차와 바퀴는 합성, 학과와 교수는 집합 관계로 많이 비유한다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 2. 분석모델 확인 (모델링 기법·UML)</div>
+<span class="qnum">42.</span>
+<span class="qtext">[소프트웨어 개발] 스크럼(Scrum)에서 제품에 필요한 요구사항을 우선순위 순으로 정리해 둔 목록은?</span>
+<div class="qch">① 스프린트 백로그  ② 번다운 차트  ③ 프로덕트 타임박스  ④ 제품 백로그</div>
+<div class="qans">정답 ④ — 제품 백로그</div>
+<div class="qex">제품 백로그(Product Backlog)는 제품에 필요한 모든 요구사항을 우선순위 순으로 정리한 목록이다. 스프린트 계획 회의에서 제품 백로그의 일부를 선택해 스프린트 백로그(Sprint Backlog)를 만든다. 번다운 차트는 남은 작업량을 보여 주는 그래프다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 1. 요구사항 확인 > 1. 요구사항 확인 (애자일) (애자일)</div>
+<span class="qnum">43.</span>
+<span class="qtext">[소프트웨어 개발] COCOMO 모델의 유기적(Organic) 유형에서 규모(KLOC)가 4일 때 노력은? (E = 2.4 × KLOC^1.05, 소수 첫째 자리 반올림)</span>
+<div class="qch">① 8.4  ② 9.6  ③ 10.3  ④ 12.6</div>
+<div class="qans">정답 ③ — 10.3</div>
+<div class="qex">E = 2.4 × 4^1.05 = 10.3인월이다. 같은 식으로 개발 기간 D = 2.5 × E^0.38 = 6.1개월, 필요 인원 E ÷ D = 1.7명으로 추정한다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 5. 소프트웨어개발 방법론 활용 > 1. 소프트웨어개발 방법론 선정 (비용산정 모델)</div>
+<span class="qnum">44.</span>
+<span class="qtext">[소프트웨어 개발] 애플리케이션 테스트 레벨을 개발 진행 순서대로 바르게 나열한 것은?</span>
+<div class="qch">① 단위 → 시스템 → 통합 → 인수  ② 단위 → 통합 → 시스템 → 인수  ③ 통합 → 단위 → 인수 → 시스템  ④ 시스템 → 단위 → 통합 → 인수</div>
+<div class="qans">정답 ② — 단위 → 통합 → 시스템 → 인수</div>
+<div class="qex">테스트는 단위 테스트(모듈 단위) → 통합 테스트(모듈 간 인터페이스) → 시스템 테스트(전체 시스템 요구사항) → 인수 테스트(사용자 요구사항) 순으로 수행한다. 인수 테스트에는 알파·베타 테스트가 있다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 8. 애플리케이션 테스트 관리 > 1. 애플리케이션 테스트케이스 설계 (테스트 레벨)</div>
+<span class="qnum">45.</span>
+<span class="qtext">[소프트웨어 개발] ISO/IEC 25010의 소프트웨어 제품 품질 특성 8가지에 해당하지 않는 것은?</span>
+<div class="qch">① 이식성  ② 유지보수성  ③ 호환성  ④ 확장성</div>
+<div class="qans">정답 ④ — 확장성</div>
+<div class="qex">ISO/IEC 25010의 8가지 품질 특성은 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성이다. 확장성은 8가지 특성에 포함되지 않는다.</div>
+<div class="qref">근거: 2027 출제기준 · 소프트웨어 개발 > 7. 제품소프트웨어 패키징 > 2. 제품소프트웨어 매뉴얼 작성 (국제 표준 제품 품질 특성)</div>
+<span class="qnum">46.</span>
+<span class="qtext">[데이터베이스 구축] [표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).
+bonus 열에는 6행만 값이 있고 4행은 NULL이다. 다음 SQL의 결과는?
+SELECT COUNT(*), COUNT(bonus) FROM emp</span>
+<div class="qch">① 10, 10  ② 10, 6  ③ 6, 6  ④ 6, 4</div>
+<div class="qans">정답 ② — 10, 6</div>
+</div>
+</section>
+<section class="page" id="p34" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">35 / 37</span></div>
+<div class="sec">
+<div class="qex">COUNT(*)는 행 수를 세므로 NULL과 관계없이 10, COUNT(열이름)은 NULL을 제외한 값의 개수만 세므로 6다. NULL을 포함해 세려면 COUNT(COALESCE(bonus, 0))처럼 NULL을 다른 값으로 바꿔야 한다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 2. 응용 SQL 작성 (그룹 함수·NULL 처리)</div>
+<span class="qnum">47.</span>
+<span class="qtext">[데이터베이스 구축] 다음 중 관계 대수의 순수 관계 연산자(관계 연산자)에 해당하지 않는 것은?</span>
+<div class="qch">① σ(셀렉션)  ② π(프로젝션)  ③ ⋈(조인)  ④ ∪(합집합)</div>
+<div class="qans">정답 ④ — ∪(합집합)</div>
+<div class="qex">순수 관계 연산자는 셀렉션 σ, 프로젝션 π, 조인 ⋈, 디비전 ÷의 4가지다. 합집합 ∪, 차집합 −, 교집합 ∩, 카티션 프로덕트 ×는 일반 집합 연산자다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 1. 관계데이터베이스 모델 (관계대수·관계해석)</div>
+<span class="qnum">48.</span>
+<span class="qtext">[데이터베이스 구축] BCNF(보이스-코드 정규형)에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 모든 속성이 원자값만 가진다  ② 모든 결정자가 후보키다  ③ 부분 함수 종속을 제거하면 만족한다  ④ 다치 종속을 제거하면 만족한다</div>
+<div class="qans">정답 ② — 모든 결정자가 후보키다</div>
+<div class="qex">BCNF는 제3정규형을 만족하면서 모든 결정자가 후보키인 정규형이다. 보기 ①은 1NF, ②는 2NF, ④는 4NF의 조건이다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 3. 논리 데이터베이스 설계 > 2. 데이터모델링 및 설계 (데이터베이스 정규화)</div>
+<span class="qnum">49.</span>
+<span class="qtext">[데이터베이스 구축] 트리거(Trigger)에 대한 설명으로 옳지 않은 것은?</span>
+<div class="qch">① 사용자가 직접 호출문을 써서 실행한다  ② 데이터의 삽입·수정·삭제 등 이벤트가 발생할 때 자동으로 실행된다  ③ 데이터 무결성 유지와 업무 규칙 자동화에 사용된다  ④ 트랜잭션의 일부로 실행된다</div>
+<div class="qans">정답 ① — 사용자가 직접 호출문을 써서 실행한다</div>
+<div class="qex">트리거는 INSERT·UPDATE·DELETE 같은 이벤트가 발생하면 시스템이 자동으로 실행하는 절차형 SQL이다. 사용자가 호출문으로 직접 실행하는 것은 저장 프로시저(Stored Procedure)나 사용자 정의 함수다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 1. SQL 응용 > 1. 절차형 SQL 작성 (트리거)</div>
+<span class="qnum">50.</span>
+<span class="qtext">[데이터베이스 구축] 시스템 카탈로그(데이터 사전)에 대한 설명으로 옳지 않은 것은?</span>
+<div class="qch">① DBMS가 데이터베이스의 구조·제약조건 등 메타데이터를 저장한다  ② 사용자는 필요한 정보를 조회할 수 있다  ③ 시스템 카탈로그의 내용은 DBMS가 자동으로 갱신한다  ④ 사용자가 임의로 내용을 수정하거나 삭제할 수 있다</div>
+<div class="qans">정답 ④ — 사용자가 임의로 내용을 수정하거나 삭제할 수 있다</div>
+<div class="qex">시스템 카탈로그는 데이터베이스의 스키마, 테이블·열·인덱스·제약조건 등 메타데이터를 보관하는 시스템 테이블이다. 내용은 DBMS가 자동으로 갱신하며 사용자는 조회만 할 수 있고 임의로 수정·삭제할 수 없다.</div>
+<div class="qref">근거: 2027 출제기준 · 데이터베이스 구축 > 2. SQL 활용 > 1. 기본 SQL 작성 (데이터 사전)</div>
+<span class="qnum">51.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 C 프로그램의 실행 결과는?
+int n = 3, s = 0;
+switch (n) {
+case 1: s += 1;
+case 2: s += 2;
+case 3: s += 3;
+default: s += 4;
+}
+printf("%d", s);</span>
+<div class="qch">① 3  ② 7  ③ 4  ④ 10</div>
+<div class="qans">정답 ② — 7</div>
+<div class="qex">switch 문은 case 3에서 시작하지만 break가 없으므로 바로 아래 default까지 이어서 실행(fall-through)된다. s = 3 + 4 = 7이다. 각 case 끝에 break가 있었다면 3이 출력된다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 2. 언어특성 활용 (절차적 프로그래밍 언어)</div>
+<span class="qnum">52.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 Java 프로그램의 실행 결과는?
+String s = "KORENART";
+System.out.println(s.substring(2, 5) + "-" + s.length());</span>
+<div class="qch">① REN-8  ② REN-9  ③ ORE-8  ④ KEN-8</div>
+<div class="qans">정답 ① — REN-8</div>
+<div class="qex">Java의 substring(begin, end)는 begin 이상 end 미만(끝 인덱스 제외)의 문자열을 잘라낸다. 인덱스 2, 3, 4는 R, E, N이므로 'REN'이고, "KORENART"의 length()는 8이므로 'REN-8'이 출력된다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 3. 라이브러리 활용 (데이터 입출력·문자열 라이브러리)</div>
+<span class="qnum">53.</span>
+<span class="qtext">[프로그래밍 언어 활용] 다음 Python 프로그램의 실행 결과는?
+x = [1, 2, 3]
+y = x
+y.append(4)
+print(x, len(set(x)))</span>
+<div class="qch">① [1, 2, 3, 4] 4  ② [1, 2, 3] 3  ③ [1, 2, 3, 4] 3  ④ [1, 2, 3] 4</div>
+<div class="qans">정답 ① — [1, 2, 3, 4] 4</div>
+<div class="qex">y = x는 리스트를 복사하는 것이 아니라 같은 리스트 객체를 가리키게 한다(얕은 참조). 따라서 y.append(4)는 x도 바꿔 [1, 2, 3, 4]가 된다. set(x)는 중복을 없앤 집합 {1, 2, 3, 4}이므로 len은 4다. 복사본을 만들려면 x.copy()나 x[:]를 쓴다.</div>
+</div>
+</section>
+<section class="page" id="p35" data-toc="15">
+<div class="ptitle"><span class="p1">부록 E. 60문항 정답·해설</span><span class="p2">36 / 37</span></div>
+<div class="sec">
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 2. 프로그래밍 언어 활용 > 1. 기본문법 활용 (데이터 타입·변수)</div>
+<span class="qnum">54.</span>
+<span class="qtext">[프로그래밍 언어 활용] 도착 시각이 모두 0이고 실행 시간이 P1 = 5, P2 = 3, P3 = 2인 프로세스에 시간 할당량 2인 라운드 로빈(RR)을 적용할 때 평균 반환시간은? (도착 순서 P1, P2, P3)</span>
+<div class="qch">① 8.33  ② 7.33  ③ 9.00  ④ 10.00</div>
+<div class="qans">정답 ① — 8.33</div>
+<div class="qex">실행 순서는 P1(0~2)→P2(2~4)→P3(4~6)→P1(6~8)→P2(8~9)→P1(9~10)이다. 완료 시각은 P3 = 6, P2 = 9, P1 = 10이므로 반환시간(완료 − 도착)은 6, 9, 10이고 평균은 25 ÷ 3 = 8.33다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 1. 운영체제 기초 활용 (프로세스 스케쥴링)</div>
+<span class="qnum">55.</span>
+<span class="qtext">[프로그래밍 언어 활용] OSI 7계층 중 전송 계층(4계층)에서 동작하는 프로토콜이 아닌 것은?</span>
+<div class="qch">① TCP  ② UDP  ③ SCTP  ④ ICMP</div>
+<div class="qans">정답 ④ — ICMP</div>
+<div class="qex">전송 계층(4계층) 프로토콜에는 TCP, UDP, SCTP 등이 있다. ICMP는 네트워크 계층(3계층)에서 오류 보고와 상태 진단(예: ping)에 쓰이는 프로토콜이다.</div>
+<div class="qref">근거: 2027 출제기준 · 프로그래밍 언어 활용 > 3. 응용 SW 기초 기술 활용 > 2. 네트워크 기초 활용 (OSI 계층형 모델)</div>
+<span class="qnum">56.</span>
+<span class="qtext">[정보시스템 구축 관리] 다음 중 네트워크 계층(OSI 3계층)에서 동작하며 서로 다른 네트워크를 연결해 경로를 선택하는 장비는?</span>
+<div class="qch">① 스위치  ② 브리지  ③ 라우터  ④ 리피터</div>
+<div class="qans">정답 ③ — 라우터</div>
+<div class="qex">라우터는 OSI 3계층(네트워크 계층)에서 IP 주소를 바탕으로 최적 경로를 선택해 패킷을 전달하는 장비다. 스위치(2계층, MAC 주소), 브리지(2계층), 리피터(1계층, 신호 재생)와 구분한다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 장비)</div>
+<span class="qnum">57.</span>
+<span class="qtext">[정보시스템 구축 관리] IPv4 서브네트워크 192.168.1.0/28에서 호스트에 할당할 수 있는 IP 주소의 개수는?</span>
+<div class="qch">① 16  ② 30  ③ 14  ④ 62</div>
+<div class="qans">정답 ③ — 14</div>
+<div class="qex">/28은 호스트 부분이 32 − 28 = 4비트이므로 전체 주소는 2^4 = 16개다. 네트워크 주소와 브로드캐스트 주소 2개를 빼면 사용 가능한 호스트 주소는 14개다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 1. 네트워크 구축 관리 (네트워크 구축 관리·IP 주소)</div>
+<span class="qnum">58.</span>
+<span class="qtext">[정보시스템 구축 관리] 정보보안의 3대 요소(CIA)에 해당하지 않는 것은?</span>
+<div class="qch">① 기밀성(Confidentiality)  ② 부인방지(Non-repudiation)  ③ 무결성(Integrity)  ④ 가용성(Availability)</div>
+<div class="qans">정답 ② — 부인방지(Non-repudiation)</div>
+<div class="qex">정보보안의 3대 요소는 기밀성(인가받지 않은 사용자에게 정보가 노출되지 않음), 무결성(정보가 변경·훼손되지 않음), 가용성(필요한 때 정보·시스템을 쓸 수 있음)이다. 부인방지는 인증·전자서명에서 다루는 확장 요소로 CIA 3요소에는 들지 않는다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (보안 아키텍처)</div>
+<span class="qnum">59.</span>
+<span class="qtext">[정보시스템 구축 관리] 네트워크를 통해 오가는 데이터 패킷을 몰래 가로채 내용을 훔쳐보는 공격은?</span>
+<div class="qch">① 스푸핑(Spoofing)  ② 서비스 거부(DoS)  ③ 스니핑(Sniffing)  ④ 랜섬웨어</div>
+<div class="qans">정답 ③ — 스니핑(Sniffing)</div>
+<div class="qex">스니핑은 네트워크 상의 패킷을 도청해 계정·비밀번호 같은 정보를 빼내는 수동적 공격이다. 스푸핑은 출발지 IP·MAC 주소 등을 위장해 다른 시스템인 척하는 공격이다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 3. 시스템 보안 구축 > 1. 시스템 보안 설계 (서비스 공격 유형)</div>
+<span class="qnum">60.</span>
+<span class="qtext">[정보시스템 구축 관리] 다음 중 머신러닝의 학습 방법에 해당하지 않는 것은?</span>
+<div class="qch">① 강제 학습  ② 지도 학습  ③ 비지도 학습  ④ 강화 학습</div>
+<div class="qans">정답 ① — 강제 학습</div>
+<div class="qex">머신러닝은 정답(레이블)이 있는 데이터로 배우는 지도 학습, 정답 없이 구조·군집을 찾는 비지도 학습, 보상을 최대화하도록 시행착오로 배우는 강화 학습으로 나뉜다. '강제 학습'이라는 학습 방법은 없다.</div>
+<div class="qref">근거: 2027 출제기준 · 정보시스템 구축 관리 > 1. IT프로젝트 정보시스템 구축관리 > 2. SW 구축 관리 > 1. IT 신기술 및 SW 개발 트렌드 정보</div>
+</div>
+</section>
+<section class="page" id="p36" data-toc="16">
+<div class="ptitle"><span class="p1">부록 F. 끝장 부록 — 독자 혜택</span><span class="p2">37 / 37</span></div>
+<div class="sec">
+<h2>부록 F. 끝장 부록 — 독자 혜택</h2>
+<h3>1. 받으신 파일 4종</h3>
+<div class="tw"><table class="t">
+    <tr><th>파일</th><th>용도</th></tr>
+    <tr><td>핵심총정리 PDF</td><td>PC·태블릿에서 읽는 본책(이 파일)</td></tr>
+    <tr><td>EPUB</td><td>전자책 리더기·폰에서 글자 크기를 바꿔 읽기</td></tr>
+    <tr><td>CBT HTML</td><td>실전 40문항·핵심 20문항·과목별 연습·오답노트</td></tr>
+    <tr><td>보너스 2종</td><td>핵심 암기표(SQL·프로그래밍·디자인패턴, A4), 과락 방지 체크리스트(HTML + A4 PDF)</td></tr>
+  </table></div>
+<h3>2. 보너스 시트 신청·재발송</h3>
+<p>보너스 2종은 구매자 배포 ZIP의 <b>보너스/</b> 폴더에 들어 있습니다. 파일을 잃어버렸거나 다른 기기로 받고 싶으면
+  <b>korenart.kr/store/free/</b> 안내 또는 <b>korenart2030@gmail.com</b>으로 “정보처리기사 보너스 재신청”이라고 적어 보내 주세요.
+  무료 맛보기(치트시트 PDF + 15문항 체험판 CBT)도 같은 곳에서 받을 수 있으니, 주변에 정보처리기사를 준비하는 분이 있으면 그대로 건네주세요.</p>
+<h3>3. 정직한 리뷰 안내 (대가 없음)</h3>
+<p>이 책은 기출문제를 복제하지 않고 2027~2029 출제기준에 맞춰 새로 만든 모의 60문항입니다. 그래서 실제 시험의 문장과 똑같지는 않습니다.
+  <b>문항 수·시간·합격기준·출제 범위</b>는 공고된 기준과 같지만, “이 책만 풀면 합격한다”고 말하지는 않겠습니다.
+  시험장에서 낯선 문장을 만나도 흔들리지 않으려면 출제기준의 세세항목을 한 번은 직접 읽어 보시길 권합니다.</p>
+<p class="note">리뷰는 <b>대가 없이</b>, 실제로 공부해 보신 뒤에 남겨 주세요. 리뷰를 써 주시는 분께 별도의 혜택을 드리지 않으며, 보너스 시트 신청은 리뷰와 무관합니다.
+  오류를 발견하시면 알려 주시면 다음 판에 바로 고칩니다. 오탈자·오답 제보: korenart2030@gmail.com</p>
+<h3>4. 함께 보면 좋은 자료 (거미줄)</h3>
+<div class="tw"><table class="t">
+    <tr><th>자료</th><th>이럴 때</th></tr>
+    <tr><td>2027 컴퓨터활용능력 2급 필기 핵심총정리 + CBT</td><td>Windows 11·AI 기초 활용 개정판이 필요할 때</td></tr>
+    <tr><td>2027 산업안전기사 필기 핵심총정리 + CBT</td><td>산업안전기사 필기를 준비할 때</td></tr>
+    <tr><td>2027 전기기능사 필기 핵심총정리 + CBT</td><td>전기기능사 필기(60문항·60분)를 준비할 때</td></tr>
+    <tr><td>2027 위험물기능사 필기 핵심총정리 + CBT</td><td>위험물기능사 필기를 준비할 때</td></tr>
+    <tr><td>실무 마이크로 툴 키트 · 한 줄 업무 자동화 노트</td><td>엑셀·매크로로 반복 업무를 줄이고 싶을 때</td></tr>
+  </table></div>
+<p class="note">전체 목록과 무료 배포판: <b>korenart.kr/store/</b> · 리틀리 <b>litt.ly/solobiztools</b></p>
+<h3>5. 함께 팔고 싶은 분께 (제휴 40%)</h3>
+<p>이 책을 소개하고 판매액의 <b>40%</b>를 받아 가실 수 있습니다. 링크만 공유하면 되고, 정산은 자동으로 됩니다.
+  제휴 가입: <b>affiliates.creem.io/join/solobiz-partner</b> · <b>korenart.gumroad.com/affiliates</b></p>
+<div class="last">
+    <div class="last-q">“과목마다 8문항은 과락을 피하려고,<br>48문항은 합격하려고 맞히는 것이다.”</div>
+    <div class="last-sig">2027 정보처리기사 필기 핵심총정리 + 오프라인 CBT 모의고사<br>
+    KORENART · 2026년 12월 초판 · korenart2030@gmail.com</div>
+  </div>
+</div>
+</section>
+<section class="page" id="end" data-toc="end">
+<div class="endp">
+  <h2>여기까지 읽었습니다</h2>
+  <p>2027 정보처리기사 필기 핵심총정리 · 전체 37장. 읽던 자리는 기억되니 다음에 열면 바로 이어집니다.</p>
+  <a class="card" href="cbt.html"><b>📝 CBT 모의고사 바로 풀기</b><small>설치 없이 브라우저에서 · 제출 즉시 채점 · 오답노트</small></a>
+  
+  <a class="card" href="../"><b>📚 웹 리더 전체 — 자격증·공무원 19종 + 실전 5종</b><small>모두 압축 없이 바로 · 스와이프·화살표·다크 모드·이어보기</small></a>
+  <a class="card" href="https://korenart.kr/store/p/ko/cert-engineer-info-processing.html"><b>🛒 스토어에서 파일로 소장 (PC ZIP)</b><small>PDF · EPUB · CBT · 보너스 — ♾️ 1회 결제 평생 소장</small></a>
+  <a class="card" href="https://korenart.kr/store/trial/cert-ko/"><b>🎁 무료 체험판</b><small>치트시트 + CBT 15문항 · 0원, 회원가입 없이</small></a>
+ </div>
+</section>
+</main>
+<div class="botbar">
+  <button id="toc2">목차</button>
+  <button id="prev" aria-label="이전 장">‹</button>
+  <span id="pos">1 / 37</span>
+  <button id="next" aria-label="다음 장">›</button>
+  <a id="cbt" href="cbt.html">📝 CBT</a>
+</div>
+<div id="toast"></div>
+<script>
+
+(function(){
+  var KEY='kr_read_engineer-info-processing';
+  var body=document.body, toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var links=[].slice.call(toc.querySelectorAll('a[data-idx]'));
+  var st={fs:'m',dark:false,idx:0};
+  try{ var raw=localStorage.getItem(KEY); if(raw) st=Object.assign(st,JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx})); }catch(e){} }
+  function applyFs(){ body.classList.remove('fs-s','fs-m','fs-l'); body.classList.add('fs-'+st.fs);
+    ['s','m','l'].forEach(function(k){ var b=document.getElementById('fs-'+k);
+      if(b){ b.classList.toggle('on',k===st.fs); b.setAttribute('aria-pressed', k===st.fs?'true':'false'); } }); }
+  function applyDark(){ body.classList.toggle('dark',!!st.dark);
+    var i=document.getElementById('darkicon'); if(i) i.textContent=st.dark?'\u2600':'\u263e';
+    var d=document.getElementById('dark'); if(d) d.classList.toggle('on',!!st.dark); }
+  function show(i,scroll){
+    if(i<0||i>=pages.length) return;
+    st.idx=i; save();
+    for(var k=0;k<pages.length;k++) pages[k].classList.toggle('active',k===i);
+    var t=pages[i].getAttribute('data-toc');
+    for(var j=0;j<links.length;j++) links[j].classList.toggle('active', links[j].getAttribute('data-idx')===t);
+    document.getElementById('pos').textContent=(i+1)+' / '+pages.length;
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===pages.length-1);
+    if(scroll!==false) window.scrollTo(0,0);
+    try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){}
+    if(typeof fitBar==='function'){ fitBar(); setTimeout(fitBar,60); setTimeout(fitBar,320); }
+  }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg;
+    t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },1000); }
+  function openToc(v){ toc.classList.toggle('open',v); scrim.classList.toggle('show',v); }
+
+  applyFs(); applyDark();
+  document.getElementById('fs-s').onclick=function(){ st.fs='s'; applyFs(); save(); };
+  document.getElementById('fs-m').onclick=function(){ st.fs='m'; applyFs(); save(); };
+  document.getElementById('fs-l').onclick=function(){ st.fs='l'; applyFs(); save(); };
+  document.getElementById('dark').onclick=function(){ st.dark=!st.dark; applyDark(); save();
+    toast(st.dark?'다크 모드':'라이트 모드'); };
+  document.getElementById('menu').onclick=function(){ openToc(true); };
+  var t2=document.getElementById('toc2'); if(t2) t2.onclick=function(){ openToc(true); };
+  document.getElementById('tocclose').onclick=function(){ openToc(false); };
+  scrim.onclick=function(){ openToc(false); };
+  toc.addEventListener('click', function(e){
+    var a=e.target.closest('a[data-idx]');
+    if(a){ openToc(false); show(parseInt(a.getAttribute('data-idx'),10)); }
+  });
+  document.getElementById('prev').onclick=function(){ show(st.idx-1); };
+  document.getElementById('next').onclick=function(){ show(st.idx+1); };
+  var go=document.getElementById('go'); if(go) go.onclick=function(){ show(st.idx+1); };
+  document.addEventListener('keydown', function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ show(st.idx+1); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(st.idx-1); e.preventDefault(); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(pages.length-1); }
+    else if(e.key==='Escape'){ openToc(false); }
+  });
+
+  /* 좌우 스와이프 — dx>50 & |dx|>|dy|*1.5 (세로 스크롤과 충돌하지 않게) */
+  var sx=0, sy=0, tracking=false, area=document.getElementById('content');
+  area.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
+  }, {passive:true});
+  area.addEventListener('touchend', function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){
+      if(dx<0) show(st.idx+1); else show(st.idx-1);
+    }
+  }, {passive:true});
+
+  /* 마우스 드래그(데스크톱) */
+  var mx=0,my=0,down=false;
+  area.addEventListener('mousedown', function(e){ down=true; mx=e.clientX; my=e.clientY; });
+  area.addEventListener('mouseup', function(e){
+    if(!down) return; down=false;
+    var dx=e.clientX-mx, dy=e.clientY-my;
+    if(Math.abs(dx)>90 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0) show(st.idx+1); else show(st.idx-1); }
+  });
+
+  /* 하단 바를 '지금 보이는 화면' 바닥에 붙인다 — 폰 브라우저 주소창이 내려와도 가려지지 않게 */
+  function fitBar(){
+    var bar=document.querySelector('.botbar'); if(!bar) return;
+    var vv=window.visualViewport, off=0;
+    if(vv) off=Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    bar.style.bottom=off+'px';
+  }
+  fitBar();
+  window.addEventListener('resize', fitBar);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitBar, 250); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', fitBar);
+    window.visualViewport.addEventListener('scroll', fitBar);
+  }
+
+  var byId=-1;
+  if(location.hash){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++){ if(pages[i].id===h){ byId=i; break; } }
+  }
+  show(byId>=0?byId:(st.idx||0), false);
+  window.addEventListener('hashchange', function(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++) if(pages[i].id===h && i!==st.idx){ show(i); break; }
+  });
+})();
+
+</script>
+</body>
+</html>

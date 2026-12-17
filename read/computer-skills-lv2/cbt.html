@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>2027 컴퓨터활용능력 2급 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#DED6C6; --accent:#1F5A8E; --accent-soft:#E4EDF5; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F3E9;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#14395C;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">2027 컴활 2급 필기 CBT<small id="modeLabel">2027 컴퓨터활용능력 2급 필기 · 40문항</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <!-- HOME -->
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">2027 컴활 2급 필기</div>
+        <small>컴퓨터 일반 · 스프레드시트 일반 40문항 · 40분 · <b>과목당 40점(8문항) 이상 + 평균 60점(24문항) 이상</b> · 과락 있음</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 40문항 40분</button>
+        <div style="height:8px"></div>
+        <button class="btn secondary" id="startShort">핵심 20문항 · 20분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 40문항은 과목당 20문항(1문항 5점), 20문항은 과목당 10문항(1문항 10점)입니다.<br>
+        · <b>과목당 40점 미만이면 평균이 60점을 넘어도 불합격</b>입니다(실제 기준과 같음).<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 40</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11에서 현재 사용 중인 창을 화면 왼쪽 절반에 배치하는 단축키는?", "c": ["Win + ↑", "Win + Shift + ←", "Win + ←", "Alt + ←"], "a": 2, "e": "Win+←/→ 는 창을 화면의 왼쪽·오른쪽 절반에 배치한다. Win+↑는 최대화, Win+↓는 최소화(한 번 더 누르면 복원), Win+Shift+←/→ 는 창을 다른 모니터로 옮긴다. Alt+← 는 브라우저·탐색기의 '뒤로'다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 1. 운영체제 사용 (윈도우즈 기본 요소와 기능 / 시작 메뉴 및 작업 표시줄)"}, {"no": 2, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11에서 화면 분할 레이아웃을 화면에 띄워 창 배치를 고르는 단축키는?", "c": ["Win + A", "Win + Z", "Win + N", "Win + W"], "a": 1, "e": "Win+Z 는 스냅 레이아웃, Win+A 는 빠른 설정, Win+N 은 알림 센터, Win+W 는 위젯이다. 스냅 레이아웃은 Windows 11에서 새로 강화된 기능으로, 창을 끌어다 놓아도 같은 배치를 고를 수 있다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 1. 운영체제 사용 (시작 메뉴 및 작업 표시줄 / 바탕화면의 사용)"}, {"no": 3, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "복사한 여러 항목의 기록을 열어 필요한 것만 골라 붙여넣을 때 사용하는 단축키는?", "c": ["Ctrl + Shift + V", "Win + C", "Win + V", "Ctrl + Alt + V"], "a": 2, "e": "Win+V 는 클립보드 기록을 연다(설정 > 시스템 > 클립보드에서 기록 켜기, 최대 25개). Win+C 는 Windows 11 버전에 따라 채팅·Copilot 등에 배정되어 있으므로 시험에서는 다루지 않고, Ctrl+Alt+V 는 일부 앱의 선택하여 붙여넣기다. 클립보드 기록은 고정한 항목을 남길 수 있지만 재부팅 시 고정하지 않은 항목은 사라진다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 1. 운영체제 사용 (마우스 및 키보드 사용법 / 메뉴 및 창 사용법)"}, {"no": 4, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11의 시작 메뉴와 작업 표시줄에 대한 설명으로 옳지 않은 것은?", "c": ["시작 메뉴는 기본적으로 화면 가운데에 배치된다", "작업 표시줄에서 위젯·채팅 같은 아이콘을 켜고 끌 수 있다", "시작 메뉴를 열면 제어판의 모든 항목이 한 화면에 표시된다", "시작 메뉴의 '모든 앱'에서 설치된 프로그램을 찾아 실행할 수 있다"], "a": 2, "e": "Windows 11은 설정 앱이 중심이고 제어판은 보조 도구로 남아 있다. 시작 메뉴에는 고정됨·모든 앱·추천·계정·전원이 있고, 제어판 항목이 한 화면에 펼쳐지지 않는다. 시작 메뉴 가운데 배치와 작업 표시줄 아이콘 켜기/끄기는 Windows 11의 특징이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 1. 운영체제 사용 (시작 메뉴 및 작업 표시줄)"}, {"no": 5, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11 설정의 'Bluetooth 및 장치'에서 할 수 있는 작업으로 가장 적절한 것은?", "c": ["사용자 계정의 암호를 변경한다", "설치된 Windows 업데이트의 기록을 확인한다", "프린터·마우스·휴대폰 같은 장치를 추가하고 연결을 해제한다", "드라이브의 조각 모음을 실행한다"], "a": 2, "e": "Bluetooth 및 장치에는 장치 추가, 프린터 및 스캐너, 마우스, 펜 및 Windows Ink, 자동 재생, 확장 디스플레이 항목이 있다. 암호 변경은 계정, 업데이트 기록은 Windows 업데이트, 드라이브 최적화는 시스템 > 저장소에 있다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 2. 컴퓨터 시스템 설정 변경 (Bluetooth 및 장치 설정)"}, {"no": 6, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11 파일 탐색기에 대한 설명으로 옳은 것은?", "c": ["리본 메뉴가 그대로 남아 있고 탭 기능은 없다", "주소 표시줄에 셀 주소를 입력해 계산식을 실행한다", "리본을 없애고 명령 모음으로 바꾸었으며, 탭으로 여러 폴더를 열어 전환할 수 있다", "압축 파일은 열 수 없고 미리 보기만 제공한다"], "a": 2, "e": "Windows 11 파일 탐색기는 리본을 명령 모음으로 바꾸고 탭 기능을 더해, 여러 폴더를 탭으로 열어 두고 오갈 수 있다. ZIP 파일은 탐색기에서 압축 풀기와 미리 보기가 모두 가능하고, 셀 주소로 계산식을 실행하는 것은 스프레드시트다. '리본 → 명령 모음 + 탭'이 Windows 11의 변화다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 1. 운영체제 사용 (내 PC 및 파일 탐색기)"}, {"no": 7, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11 설정의 '개인정보 및 보안'에서 제공하는 기능으로 옳지 않은 것은?", "c": ["사용자 계정 컨트롤(UAC)을 끄는 것이 기본값이다", "Windows 보안(바이러스 및 위협 방지)", "BitLocker 드라이브 암호화", "방화벽 및 네트워크 보호"], "a": 0, "e": "개인정보 및 보안에는 Windows 보안, Find My Device, 개발자용, BitLocker, 방화벽 및 네트워크 보호, 일반 항목이 있다. UAC는 기본적으로 켜져 있으며, 관리자 권한이 필요한 변경을 할 때 확인 창을 띄워 무단 변경을 막는다. 2027 출제기준은 옛 '개인정보 설정'과 '업데이트 및 보안 설정'을 이 메뉴 하나로 합친 명칭을 쓴다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 2. 컴퓨터 시스템 설정 변경 (개인정보 및 보안 설정)"}, {"no": 8, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "Windows 11에서 임시 파일과 휴지통의 내용을 정해 둔 주기로 자동 정리하도록 켜 두는 기능은?", "c": ["드라이브 최적화", "복원 지점", "빠른 시작", "저장 공간 센스"], "a": 3, "e": "저장 공간 센스는 임시 파일·휴지통·다운로드 폴더의 오래된 파일을 자동으로 정리한다(시스템 > 저장소). 드라이브 최적화는 단편화 정리, 복원 지점은 시스템 복원용 스냅숏, 빠른 시작은 종료 시 커널 상태를 저장해 부팅을 빠르게 한다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 2. 컴퓨터 시스템 설정 변경 (시스템 설정) / 컴퓨터 시스템 관리(PC 관리 기초지식)"}, {"no": 9, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "10진수 45를 2진수로 바르게 나타낸 것은?", "c": ["101101", "110101", "101011", "100101"], "a": 0, "e": "45 = 32 + 8 + 4 + 1 = 2⁵+2³+2²+2⁰ 이므로 101101(2)이다. 가중치 32·16·8·4·2·1을 순서대로 놓고 45를 넘지 않게 채우면 1 0 1 1 0 1이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (자료의 표현 및 처리 방식)"}, {"no": 10, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "8비트로 -45를 표현할 때 2의 보수는?", "c": ["11010010", "11010011", "10110100", "01001011"], "a": 1, "e": "+45 = 0010 1101 → 1의 보수(비트 반전) 1101 0010 → 2의 보수는 +1 하여 1101 0011이다. 2의 보수는 0의 표현이 하나이고 덧셈만으로 뺄셈을 처리할 수 있어 컴퓨터의 음수 표현으로 쓰인다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (자료의 표현 및 처리 방식)"}, {"no": 11, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "유니코드(Unicode)에 대한 설명으로 옳은 것은?", "c": ["7비트로 128개의 문자만 표현하는 미국 표준 코드다", "전 세계의 모든 문자를 하나의 문자 집합으로 표현하며, UTF-8은 1~4바이트 가변 길이로 인코딩한다", "8비트로 서유럽 문자까지 표현하는 확장 아스키의 다른 이름이다", "10진수 한 자리를 4비트로 표현하는 2진화 10진 코드다"], "a": 1, "e": "유니코드는 문자 집합(코드 포인트)이고, UTF-8·UTF-16·UTF-32는 그 인코딩 방식이다. UTF-8은 ASCII와 호환되며 1~4바이트를 쓴다. ②는 ASCII, ③은 확장 ASCII, ④는 BCD 코드다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (자료의 형태·자료의 표현 및 처리 방식)"}, {"no": 12, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "중앙처리장치(CPU)에서 산술 연산과 논리 연산을 실제로 수행하는 장치는?", "c": ["제어장치(CU)", "레지스터", "시스템 버스", "산술논리연산장치(ALU)"], "a": 3, "e": "CPU는 산술논리연산장치(ALU)·제어장치(CU)·레지스터로 구성된다. ALU는 사칙연산과 AND·OR 같은 논리 연산, 제어장치는 명령 해독과 실행 순서 제어, 레지스터는 처리 중인 데이터와 주소를 임시로 담는다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (중앙처리장치)"}, {"no": 13, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "다음에 실행할 명령어의 주소를 기억하는 레지스터는?", "c": ["프로그램 카운터(PC)", "명령 레지스터(IR)", "메모리 주소 레지스터(MAR)", "메모리 버퍼 레지스터(MBR)"], "a": 0, "e": "PC(프로그램 카운터)는 다음 명령어의 주소, IR(명령 레지스터)은 현재 실행 중인 명령어, MAR은 접근할 기억장치 주소, MBR(또는 MDR)은 기억장치에서 읽거나 쓸 데이터를 담는다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (중앙처리장치)"}, {"no": 14, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "CPU와 주기억장치 사이에서 속도 차이를 줄이기 위해 사용하는 고속 기억장치는?", "c": ["가상 메모리", "캐시 메모리", "플래시 메모리", "롬(ROM)"], "a": 1, "e": "캐시 메모리는 CPU와 주기억장치 사이의 속도 차이를 줄이는 고속·소용량 기억장치다. 가상 메모리는 보조기억장치의 일부를 주기억장치처럼 쓰는 기법, 플래시 메모리는 비휘발성 반도체 기억장치, 롬은 전원이 꺼져도 내용이 남는 읽기 전용 기억장치다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (기억장치)"}, {"no": 15, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "전원이 꺼져도 저장한 내용이 그대로 남는 장치로만 묶인 것은?", "c": ["SSD, 하드 디스크, USB 메모리", "램(RAM), 캐시 메모리, 레지스터", "에스램(SRAM), 디램(DRAM), 캐시 메모리", "레지스터, 캐시 메모리, 가상 메모리"], "a": 0, "e": "SSD·HDD·USB 메모리는 보조기억장치로 전원이 꺼져도 내용이 유지된다. RAM·캐시·레지스터는 전원이 꺼지면 내용이 사라지는 휘발성 기억장치다. 가상 메모리는 보조기억장치를 이용하지만 그 자체는 주기억장치를 확장한 개념이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (기억장치 / 입출력장치)"}, {"no": 16, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "정해진 기간이나 기능만 무료로 써 보고, 계속 사용하려면 대가를 지불해야 하는 소프트웨어는?", "c": ["프리웨어", "애드웨어", "번들 소프트웨어", "셰어웨어"], "a": 3, "e": "셰어웨어는 기간·기능 제한 후 유료 등록, 프리웨어는 무료 배포, 애드웨어는 광고를 붙여 무료로 배포, 번들은 하드웨어 등과 함께 끼워 파는 소프트웨어다. 상용 소프트웨어는 처음부터 구매해야 한다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (소프트웨어의 개념 및 종류)"}, {"no": 17, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "여러 사용자가 단말기를 통해 동시에 사용하는 것처럼 CPU 시간을 잘게 나누어 배분하는 운영체제 방식은?", "c": ["일괄 처리 시스템", "실시간 처리 시스템", "분산 처리 시스템", "시분할 처리 시스템"], "a": 3, "e": "시분할(Time-Sharing)은 CPU 시간을 아주 짧은 단위로 나눠 여러 사용자에게 돌아가며 배정해 대화형 처리를 가능하게 한다. 일괄 처리는 작업을 모아 한꺼번에, 실시간은 정해진 시간 안에 반드시 결과를 내야 하는 처리, 분산 처리는 여러 컴퓨터에 일을 나눠 맡긴다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (운영체제의 기본 개념 / 운영체제의 종류)"}, {"no": 18, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "전자우편을 보낼 때 사용하는 프로토콜은?", "c": ["SMTP", "POP3", "IMAP", "FTP"], "a": 0, "e": "SMTP는 메일 송신, POP3는 서버의 메일을 내려받아 보관(수신), IMAP은 서버에 두고 여러 기기에서 동기화하며 읽는 수신 방식이다. FTP는 파일 전송 프로토콜이다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 1. 인터넷 활용 (인터넷 서비스)"}, {"no": 19, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "도메인 이름을 그에 해당하는 IP 주소로 바꾸어 주는 시스템은?", "c": ["DHCP", "DNS", "NAT", "URL"], "a": 1, "e": "DNS(도메인 네임 시스템)는 사람이 읽는 도메인 이름을 숫자 IP 주소로 변환한다. DHCP는 IP 주소를 자동으로 배정, NAT는 사설 IP를 공인 IP로 변환, URL은 인터넷 자원의 위치 표기다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 1. 인터넷 활용 (인터넷의 개요 / 인터넷 사용 환경 설정)"}, {"no": 20, "s": 1, "sname": "컴퓨터 일반", "set": "A", "q": "1024×768 픽셀, 24비트 컬러(트루컬러) 이미지 1장의 압축 전 용량은 약 얼마인가?", "c": ["1.5MB", "4.5MB", "18.9MB", "2.25MB"], "a": 3, "e": "1024×768 = 786,432픽셀, 픽셀당 24비트 = 3바이트이므로 786,432×3 = 2,359,296바이트다. 1MB = 1,048,576바이트로 나누면 2.25MB다. 해상도×색심도÷8 이 압축 전 용량이다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 2. 최신 정보통신기술 활용 (멀티미디어 관련 용어) / 컴퓨터 시스템 관리(자료의 표현)"}, {"no": 21, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "B2 셀에 =A$1 을 입력한 뒤 이 셀을 C4 셀로 복사했을 때 C4에 들어가는 수식은?", "c": ["=B$3", "=B$1", "=A$1", "=A$3"], "a": 1, "e": "열 A는 상대 참조라 오른쪽으로 한 칸(B2→C4는 1열 이동) 옮겨지면 B가 되고, 행 $1은 절대 참조라 고정된다. 따라서 =B$1 이 된다. 행만 고정한 A$1은 '혼합 참조'다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (셀 참조 방식 이해)"}, {"no": 22, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "다음 수식의 결과는? =SUMIF(C2:C11,\"영업2팀\",E2:E11)", "c": ["4,660,000", "4,320,000", "1,920,000", "10,900,000"], "a": 1, "e": "SUMIF(조건 범위, 조건, 합계 범위)는 C열이 '영업2팀'인 행의 E열 값만 더한다. 이준서 980,000 + 최민준 640,000 + 윤도현 1,390,000 + 오세훈 1,310,000 = 4,320,000원이다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 23, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=COUNTIF(C2:C11,\"영업1팀\") 의 결과는?", "c": ["4", "6", "3", "10"], "a": 0, "e": "COUNTIF(범위, 조건)은 조건에 맞는 셀의 개수를 센다. C열에서 '영업1팀'은 김하늘·박서연·정지우·임수아 4명이다. 개수를 셀 때는 합계 범위를 주지 않는다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 24, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=SUMIFS(E2:E11,C2:C11,\"영업1팀\",E2:E11,\">=1000000\") 의 결과는?", "c": ["4,660,000", "3,130,000", "3,900,000", "2,700,000"], "a": 2, "e": "SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2)는 모든 조건을 만족(AND)하는 값만 더한다. 영업1팀 중 100만 원 이상은 김하늘 1,250,000 + 박서연 1,520,000 + 정지우 1,130,000 = 3,900,000원이다. SUMIF와 달리 합계 범위가 맨 앞에 온다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 25, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=VLOOKUP(\"A-05\",A2:F11,5,FALSE) 의 결과는? (A2:F11은 사번·이름·부서·입사일·매출·목표 순)", "c": ["1,100,000", "정지우", "1,130,000", "1,520,000"], "a": 2, "e": "VLOOKUP은 첫 열(A열)에서 'A-05'를 찾아 같은 행의 5번째 열(매출) 값을 돌려준다. A-05 정지우의 매출은 1,130,000원이다. 4번째 인수 FALSE는 정확히 일치, TRUE(또는 생략)는 오름차순으로 정렬된 표에서 근사값(작거나 같은 최대값)을 찾는다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 26, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "VLOOKUP 함수에 대한 설명으로 옳지 않은 것은?", "c": ["찾을 값은 표의 첫 번째 열에서 찾는다", "네 번째 인수가 TRUE이면 정확히 일치하는 값을 찾는다", "네 번째 인수를 생략하면 TRUE로 처리되어 근사값을 찾는다", "찾는 값이 없으면 #N/A 오류가 표시된다"], "a": 1, "e": "네 번째 인수 TRUE(또는 생략)는 '근사값'이고, 정확히 일치하려면 FALSE를 준다. 근사값을 쓸 때는 첫 열이 오름차순으로 정렬되어 있어야 하며, 정렬되지 않으면 엉뚱한 값이 나온다. 찾는 값이 없으면 #N/A가 표시된다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력 / 오류 메시지 처리)"}, {"no": 27, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=INDEX(E2:E11,MATCH(\"A-09\",A2:A11,0)) 의 결과는?", "c": ["1,130,000", "1,920,000", "#N/A", "1,050,000"], "a": 3, "e": "MATCH(\"A-09\",A2:A11,0)은 A열에서 9번째 행이므로 9를 돌려주고, INDEX(E2:E11,9)는 E2:E11의 9번째 값 1,050,000원이다. VLOOKUP과 달리 찾을 열이 왼쪽에 있을 필요가 없다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 28, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=RANK.EQ(E6,E2:E11) 의 결과는? (E6=1,130,000)", "c": ["5", "3", "4", "6"], "a": 0, "e": "RANK.EQ(값, 범위)는 큰 값이 1등인 내림차순 순위를 구한다. 1,520,000(1위)·1,390,000(2위)·1,310,000(3위)·1,250,000(4위) 다음이 1,130,000이므로 5위다. 동점이면 같은 순위를 주고 다음 순위를 건너뛴다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 29, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=ROUND(AVERAGE(E2:E11)/12,0) 의 결과는? (평균 1,090,000원)", "c": ["90,834", "90,800", "90,833.33", "90,833"], "a": 3, "e": "평균 1,090,000 ÷ 12 = 90,833.333…이고 소수 0자리로 반올림하면 90,833이다. ROUNDUP(…,0)이면 90,834, ROUNDDOWN·INT이면 90,833이다. ROUND는 0에서 먼 쪽으로 반올림하므로 ROUND(-2.5,0)은 -3이다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 30, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=MOD(SUM(E2:E11),12) 의 결과는?", "c": ["4", "0", "8", "12"], "a": 0, "e": "MOD(나눠지는 수, 나누는 수)는 나머지를 구한다. 10,900,000 ÷ 12 = 908,333 나머지 4다. MOD는 나누는 수의 부호를 따르므로 MOD(-7,3)은 2, INT(-2.5)는 -3이 된다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 31, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=IFS(E2>=1200000,\"A\",E2>=1000000,\"B\",TRUE,\"C\") 의 결과는? (E2=1,250,000)", "c": ["B", "C", "#N/A", "A"], "a": 3, "e": "IFS는 조건을 앞에서부터 차례로 검사해 처음 참인 조건의 값을 돌려준다. 1,250,000은 첫 조건(1,200,000 이상)에 맞으므로 A다. 마지막 TRUE는 '나머지 모두'를 뜻한다. Excel 2021부터 IFS·SWITCH를 쓸 수 있다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 32, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "=IFERROR(SUM(E2:E11)/COUNTIF(C2:C11,\"영업9팀\"),\"계산오류\") 의 결과는?", "c": ["#DIV/0!", "0", "계산오류", "10,900,000"], "a": 2, "e": "COUNTIF에 해당하는 부서가 없어 0이 되고, 0으로 나누면 #DIV/0! 오류가 발생한다. IFERROR는 오류가 나면 두 번째 인수의 값을 대신 돌려주므로 '계산오류'가 표시된다. 오류를 감추는 것이 아니라 화면에 대신 보여 줄 값을 정하는 함수다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (오류 메시지 처리)"}, {"no": 33, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "A6 셀에 \"A-05\"가 들어 있을 때 =MID(A6,FIND(\"-\",A6)+1,2) 의 결과는?", "c": ["A-", "05", "5", "#VALUE!"], "a": 1, "e": "FIND(\"-\",A6)은 2를 돌려주고, MID(문자열, 시작 위치, 개수)로 3번째부터 2글자를 꺼내면 '05'다. FIND는 대소문자를 구분하고 와일드카드를 쓰지 못하며, SEARCH는 대소문자를 구분하지 않고 와일드카드를 쓸 수 있다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 34, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "D6 셀에 2022-05-30이 들어 있을 때 =EOMONTH(D6,1) 의 결과는?", "c": ["2022-05-31", "2022-06-29", "2022-06-30", "2022-07-30"], "a": 2, "e": "EOMONTH(날짜, 개월)는 지정한 개월 뒤(앞) 달의 마지막 날을 돌려준다. 1을 주면 다음 달의 마지막 날인 2022-06-30이다. 0이면 이번 달 마지막 날(2022-05-31), EDATE는 같은 날짜 기준으로 개월을 더한다(EDATE(D6,6)=2022-11-30).", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 35, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "2022-05-30(월)에서 =WORKDAY(\"2022-05-30\",5) 의 결과는?", "c": ["2022-06-03", "2022-06-07", "2022-06-06", "2022-05-31"], "a": 2, "e": "WORKDAY(시작일, 일수)는 주말을 빼고 일수를 더한 날짜를 구한다. 5/31(화)·6/1(수)·6/2(목)·6/3(금)·6/6(월)로 2022-06-06이다. 공휴일은 세 번째 인수에 범위로 지정해야 제외되므로, 현충일(6/6)을 넣으면 6/7이 된다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 36, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "셀 서식 코드 \"#,##0.00;[빨강](#,##0.00)\" 에 대한 설명으로 옳은 것은?", "c": ["모든 수를 소수 2자리의 파란색 글자로 표시한다", "0인 값은 아무것도 표시하지 않는다", "수를 백분율로 바꾸어 표시한다", "양수는 천 단위 쉼표와 소수 2자리로, 음수는 빨간색 괄호로 표시한다"], "a": 3, "e": "사용자 지정 서식은 세미콜론(;)으로 양수;음수;0;텍스트 구역을 나눈다. 앞의 #,##0.00은 양수, 뒤의 [빨강](#,##0.00)은 음수를 빨간색 괄호로 표시한다. 0을 숨기려면 세 번째 구역을 비워 '0.00;;' 처럼 쓴다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 입력 (3. 서식 설정 — 사용자 지정 서식 지정)"}, {"no": 37, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "A2:E11 범위에 조건부 서식을 '수식'으로 적용해, 각 행의 매출(E열)이 100만 원 이상이면 그 행 전체를 강조하려고 한다. 조건부 서식의 수식으로 옳은 것은? (범위의 왼쪽 위 셀은 A2)", "c": ["=$E2>=1000000", "=E2>=1000000", "=$E$2>=1000000", "=E$2>=1000000"], "a": 0, "e": "행마다 판정해야 하므로 행 번호는 상대(2)로, 열은 E열로 고정해야 한다. 열을 고정하려면 $를 열 앞에 붙여 $E2로 쓴다. E2로 쓰면 다른 열에 서식이 복사될 때 기준 열이 밀리고, $E$2는 모든 행이 2행 값만 보게 된다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 입력 (3. 서식 설정 — 조건부 서식 지정)"}, {"no": 38, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "자동 필터와 고급 필터에 대한 설명으로 옳지 않은 것은?", "c": ["자동 필터로 걸러 낸 결과를 워크시트의 다른 위치에 복사할 수 있다", "서로 다른 열에 조건을 지정하면 두 조건을 모두 만족(AND)하는 행만 남는다", "같은 열에 여러 조건을 지정하면 그중 하나만 만족(OR)해도 남는다", "고급 필터는 조건을 적어 둔 별도의 조건 범위가 필요하다"], "a": 0, "e": "자동 필터는 그 자리에서 행을 숨길 뿐 결과를 다른 위치로 복사하지 못한다. 다른 위치에 추출하려면 고급 필터를 쓴다. 자동 필터의 열 조건은 AND(같은 열은 OR, 텍스트 필터의 '사용자 지정 필터'에서 OR 지정), 고급 필터는 조건 범위에 같은 행에 쓰면 AND, 다른 행에 쓰면 OR다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 1. 기본 데이터 관리 (자동/고급 필터)"}, {"no": 39, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "피벗 테이블에서 행 영역에 '부서', 값 영역에 '매출'(합계)을 넣었을 때 영업1팀의 값은?", "c": ["4,320,000", "4,660,000", "1,920,000", "10,900,000"], "a": 1, "e": "영업1팀은 김하늘 1,250,000 + 박서연 1,520,000 + 정지우 1,130,000 + 임수아 760,000 = 4,660,000원이다. 피벗 테이블은 원본을 바꾸지 않고 요약하며, 원본 데이터가 바뀌면 '새로 고침'으로 값을 갱신한다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 2. 데이터 분석 (피벗 테이블 및 피벗 차트)"}, {"no": 40, "s": 2, "sname": "스프레드시트 일반", "set": "A", "q": "셀 참조에 대한 설명으로 옳지 않은 것은?", "c": ["A1은 행·열 모두 상대 참조다", "$A$1은 행·열 모두 절대 참조다", "A$1은 행만 고정한 혼합 참조다", "$A1은 행과 열을 모두 고정한 참조다"], "a": 3, "e": "$A1은 열만 고정한 혼합 참조다(복사해도 열은 A로 고정, 행은 따라 움직인다). A$1은 행 고정, $A$1은 완전 절대 참조, A1은 완전 상대 참조다. F4 키를 누르면 A1 → $A$1 → A$1 → $A1 순서로 바뀐다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (셀 참조 방식 이해)"}, {"no": 41, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "정답(레이블)이 붙은 데이터로 규칙을 학습해 새 데이터를 분류하거나 값을 예측하는 기계학습 방식은?", "c": ["비지도 학습", "강화 학습", "군집 학습", "지도 학습"], "a": 3, "e": "지도 학습은 입력과 정답을 함께 주고 학습한다(분류·회귀). 비지도 학습은 정답 없이 데이터의 구조를 찾고(군집화), 강화 학습은 보상과 시행착오로 행동을 개선한다. 군집 학습은 비지도 학습의 한 방법이다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 3. 인공지능(AI) 기초 활용 (인공지능(AI)의 원리와 학습 개념 / 데이터와 기계학습의 이해)"}, {"no": 42, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "생성형 AI의 한계와 활용 시 유의사항에 대한 설명으로 옳지 않은 것은?", "c": ["같은 질문에는 언제나 같은 답만 내므로 결과를 검증할 필요가 없다", "사실이 아닌 내용을 그럴듯하게 만들어 제시할 수 있다(환각 현상)", "학습 데이터에 담긴 편향이 결과에 반영될 수 있다", "생성한 결과물의 저작권과 출처를 확인해야 한다"], "a": 0, "e": "생성형 AI는 확률적으로 문장을 만들기 때문에 같은 질문에도 답이 달라질 수 있고, 사실 확인(검증)이 필요하다. 환각·편향·저작권 문제는 2027 출제기준 '인공지능(AI)의 한계와 활용 시 유의사항'에 드는 내용이다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 3. 인공지능(AI) 기초 활용 (인공지능(AI)의 한계와 활용 시 유의사항)"}, {"no": 43, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "2027-2029 출제기준에서 '컴퓨터 시스템 보호 > 정보 보안 유지'에 새로 추가된 세세항목은?", "c": ["정보 윤리 기본", "저작권 보호", "개인정보 보호", "인공지능(AI) 윤리"], "a": 3, "e": "2027-2029 기준은 정보 보안 유지의 세세항목에 '인공지능(AI) 윤리'를 더했다. 정보 윤리 기본·저작권 보호·개인정보 보호는 2024-2026 기준에도 있던 항목이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 보호 > 1. 정보 보안 유지 (정보 보안 유지 — 2027 개정 추가)"}, {"no": 44, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "네트워크를 지나가는 데이터를 몰래 가로채 내용을 훔쳐보는 행위는?", "c": ["스푸핑(Spoofing)", "스캐닝(Scanning)", "트래픽 분석", "스니핑(Sniffing)"], "a": 3, "e": "스니핑은 패킷을 도청해 아이디·비밀번호 등을 가로챈다. 스푸핑은 남의 주소·이름을 위장해 신뢰를 얻는 행위다. 대응은 암호화(HTTPS·VPN)와 신뢰할 수 없는 공용 네트워크 회피다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 보호 > 1. 정보 보안 유지 / 시스템 보안 유지(컴퓨터 범죄의 유형)"}, {"no": 45, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "파일을 암호화해 사용할 수 없게 만들고 복구 조건으로 금전을 요구하는 악성코드는?", "c": ["웜", "트로이 목마", "부트 바이러스", "랜섬웨어"], "a": 3, "e": "랜섬웨어는 파일을 암호화하고 몸값을 요구한다. 웜은 스스로 복제해 네트워크로 퍼지고, 트로이 목마는 정상 프로그램으로 위장해 숨은 기능을 실행하며, 부트 바이러스는 부팅 영역을 감염시킨다. 대비는 백업과 최신 보안 업데이트다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 보호 > 1. 정보 보안 유지 / 시스템 보안 유지(바이러스의 종류 및 특징)"}, {"no": 46, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "공개 키(비대칭) 암호 방식에서 전자서명을 만들 때 사용하는 키는?", "c": ["송신자의 공개 키", "송신자의 개인 키", "수신자의 개인 키", "수신자의 공개 키"], "a": 1, "e": "전자서명은 송신자가 자신의 개인 키로 서명하고, 받는 사람은 송신자의 공개 키로 검증한다(부인 방지·무결성). 내용을 감추는 기밀성은 수신자의 공개 키로 암호화하고 수신자가 개인 키로 푼다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 보호 > 1. 정보 보안 유지 / 시스템 보안 유지(기타 보안 기능)"}, {"no": 47, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "자유이용허락표시(CCL)에 대한 설명으로 옳은 것은?", "c": ["저작자가 정한 조건(출처 표시, 비영리 등)에 따라 자유로운 이용을 허락하는 표시다", "저작권을 모두 포기하겠다는 선언이다", "상업적 이용만 금지하는 법정 제도다", "정부에 등록해야만 효력이 생긴다"], "a": 0, "e": "CCL은 저작권을 유지한 채 '저작자 표시(BY)·비영리(NC)·변경 금지(ND)·동일 조건 변경 허락(SA)' 같은 조건을 붙여 이용을 허락한다. 저작권 포기가 아니고, 등록이 효력 발생 요건도 아니다. 출처 표시는 조건의 기본이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 보호 > 1. 정보 보안 유지 (저작권 보호 / 정보 윤리 기본)"}, {"no": 48, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "확대해도 계단 현상(깨짐)이 생기지 않는 벡터 방식 그래픽 파일 형식은?", "c": ["JPG", "SVG", "PNG", "BMP"], "a": 1, "e": "벡터 방식은 점·선·면을 수학적으로 저장해 확대해도 깨지지 않는다(SVG, AI, WMF). JPG·PNG·BMP·GIF는 픽셀 단위의 비트맵 방식이라 크게 확대하면 계단 현상이 생긴다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 2. 최신 정보통신기술 활용 (멀티미디어 관련 용어)"}, {"no": 49, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "다음 중 최신 정보통신기술(ICT) 용어의 설명이 옳지 않은 것은?", "c": ["엣지 컴퓨팅 — 데이터를 클라우드까지 보내지 않고 기기 가까이에서 처리해 지연을 줄인다", "디지털 트윈 — 현실의 사물·공정을 가상 공간에 똑같이 만들어 시뮬레이션한다", "블록체인 — 중앙 서버 한 곳에 모든 거래 기록을 모아 두는 방식이다", "메타버스 — 현실과 연결된 3차원 가상 공간에서 사회·경제 활동을 한다"], "a": 2, "e": "블록체인은 거래 기록을 여러 참여자에게 분산 저장하고 해시로 연결해 위·변조를 어렵게 만드는 기술이다. 중앙 한 곳에 모으는 방식이 아니다. 엣지 컴퓨팅·디지털 트윈·메타버스 설명은 옳다.", "r": "2027 출제기준 컴퓨터 일반 > 디지털 정보 활용 > 2. 최신 정보통신기술 활용 (정보통신기술 관련 용어 / ICT 융합 관련 용어)"}, {"no": 50, "s": 1, "sname": "컴퓨터 일반", "set": "B", "q": "컴퓨터가 부팅되지 않을 때 문제를 확인하는 방법으로 가장 적절한 것은?", "c": ["안전 모드로 부팅해 최근에 설치한 프로그램·드라이버를 확인하고 제거한다", "곧바로 하드 디스크를 새것으로 교체한다", "윈도우를 다시 설치하기 전에 CMOS 배터리를 뽑아 둔다", "모든 사용자 파일을 삭제해 디스크 공간을 늘린다"], "a": 0, "e": "부팅 문제는 안전 모드(필요한 드라이버만으로 부팅)로 들어가 최근 설치한 소프트웨어·드라이버·업데이트를 되돌리며 원인을 좁힌다. 전원이 들어오지 않으면 전원·램 접점부터, 부팅 중 멈추면 안전 모드와 시스템 복원을 먼저 확인한다. PC 응급처치는 2027 출제기준 '컴퓨터 시스템 관리'의 세세항목이다.", "r": "2027 출제기준 컴퓨터 일반 > 컴퓨터 시스템 활용 > 3. 컴퓨터 시스템 관리 (PC 관리 기초지식 / PC 응급처치)"}, {"no": 51, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "수식의 결과가 원하는 목표값이 되도록, 그 수식에 들어가는 입력 값 하나를 역산해 찾는 분석 도구는?", "c": ["데이터 표", "시나리오 분석", "목표값 찾기", "부분합"], "a": 2, "e": "목표값 찾기는 '결과를 이 값으로 만들려면 입력 값이 얼마여야 하는가'를 구한다(데이터 > 가상 분석 > 목표값 찾기). 데이터 표는 변수 값을 여러 개로 바꿔 결과를 한 표에 모으고, 시나리오 분석은 여러 가정을 저장·비교한다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 2. 데이터 분석 (목표값 찾기 / 시나리오 분석)"}, {"no": 52, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "'데이터 표' 기능에 대한 설명으로 옳은 것은?", "c": ["여러 개의 가정을 이름 붙여 저장하고 요약 보고서를 만든다", "하나 또는 두 개의 변수 값을 바꾸어 가며 여러 결과를 한 표에 계산한다", "선택한 데이터를 그룹별로 합계·평균 내어 부분합 행을 넣는다", "다른 시트의 데이터를 하나로 합친다"], "a": 1, "e": "데이터 표(가상 분석)는 행이나 열에 변수 값을 나열하고, 그 값이 바뀔 때의 결과를 한꺼번에 계산한다. ②는 시나리오 분석, ③은 부분합, ④는 데이터 통합이다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 2. 데이터 분석 (데이터 표 / 시나리오 분석)"}, {"no": 53, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "셀에 1~10 사이의 정수만 입력되도록 제한하려면 사용할 기능은?", "c": ["조건부 서식", "셀 서식", "피벗 테이블", "데이터 유효성 검사"], "a": 3, "e": "데이터 > 데이터 유효성 검사에서 '허용: 정수', '최소 1, 최대 10'을 지정하면 범위를 벗어난 입력을 막는다. '입력 메시지' 탭은 입력 전 안내, '오류 경고' 탭은 잘못된 값에 대한 경고 문구와 중지·경고·정보 방식을 정한다. 이미 입력된 값은 검사하지 않으므로 '동그라미 친 데이터 무효 표시'로 확인한다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 1. 기본 데이터 관리 (데이터 유효성 검사)"}, {"no": 54, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "매크로에 대한 설명으로 옳지 않은 것은?", "c": ["매크로 기록 중에는 키보드와 마우스 조작이 순서대로 기록된다", "매크로는 통합 문서를 저장한 뒤에만 기록할 수 있다", "기록한 매크로는 VBA(모듈) 코드로 열어 수정할 수 있다", "단추나 도형에 매크로를 연결해 실행할 수 있다"], "a": 1, "e": "매크로는 작업 중 언제든 기록할 수 있다(보기 > 매크로 > 매크로 기록). 기록한 매크로는 개발 도구의 Visual Basic에서 코드로 수정하고, 단추·도형·단축키에 연결해 실행한다. 매크로가 포함된 파일은 .xlsm으로 저장하며, 보안 설정에 따라 실행이 차단될 수 있다.", "r": "2027 출제기준 스프레드시트 일반 > 매크로 활용 (매크로의 개념 / 생성·수정·삭제 / 실행 및 컨트롤 연계)"}, {"no": 55, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "여러 페이지로 인쇄할 때 모든 페이지의 위쪽에 제목 행을 반복하려면?", "c": ["홈 > 인쇄 영역 > 인쇄 영역 설정", "삽입 > 머리글/바닥글", "페이지 레이아웃 > 인쇄 제목 > 반복할 행", "보기 > 페이지 나누기 미리 보기"], "a": 2, "e": "페이지 레이아웃 > 인쇄 제목(페이지 설정)의 '반복할 행'에 $1:$1처럼 지정하면 페이지마다 제목 행이 반복된다. 머리글/바닥글은 쪽 번호·파일명 같은 문구이고, 인쇄 영역은 인쇄할 범위를 정한다.", "r": "2027 출제기준 스프레드시트 일반 > 출력 작업 (페이지 설정 / 인쇄 옵션 설정)"}, {"no": 56, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "한 셀에 \"홍길동,영업1팀,1250000\" 처럼 쉼표로 구분되어 입력된 데이터를 여러 열로 나누는 기능은?", "c": ["텍스트 나누기", "데이터 통합", "부분합", "중복된 항목 제거"], "a": 0, "e": "데이터 > 텍스트 나누기에서 '구분 기호로 분리됨'을 고르고 쉼표를 구분 기호로 지정하면 열로 나뉜다. 나눌 대상 열의 오른쪽에 빈 열이 있어야 기존 데이터를 덮어쓰지 않는다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 관리 > 1. 기본 데이터 관리 (텍스트 나누기)"}, {"no": 57, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "셀의 열 너비가 좁아 숫자를 표시할 수 없을 때 셀에 나타나는 표시는?", "c": ["#VALUE!", "#REF!", "#####", "#NAME?"], "a": 2, "e": "숫자·날짜가 열 너비보다 길면 #####이 표시된다(열 너비를 늘리면 해결). #VALUE!는 인수의 형식이 잘못된 경우, #REF!는 참조하던 셀이 삭제된 경우, #NAME?은 함수 이름·정의된 이름을 찾지 못한 경우다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (오류 메시지 처리)"}, {"no": 58, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "'통합 문서 보호'로 제한할 수 있는 작업은?", "c": ["특정 셀의 내용 편집", "셀의 글꼴·테두리 같은 서식 변경", "시트의 삽입·삭제·이름 바꾸기·이동 등 통합 문서 구조의 변경", "행이나 열 숨기기"], "a": 2, "e": "통합 문서 보호는 시트의 삽입·삭제·이름 바꾸기·숨기기·이동 같은 '통합 문서 구조' 변경을 막는다. 셀 내용 편집과 서식·행/열 조작은 '시트 보호'에서 허용할 항목을 골라 제한한다.", "r": "2027 출제기준 스프레드시트 일반 > 응용 프로그램 준비 > 3. 통합 문서 관리 (시트 보호 및 통합 문서 보호)"}, {"no": 59, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "=HLOOKUP(\"B\",B14:D15,2,FALSE) 의 결과는? (14행: 등급 A B C, 15행: 보너스율 0.1 0.05 0.02)", "c": ["0.05", "0.1", "0.02", "#N/A"], "a": 0, "e": "HLOOKUP은 첫 행에서 값을 찾아 지정한 행의 같은 열 값을 돌려준다. 첫 행에서 'B'는 두 번째 열이므로 2번째 행(보너스율)의 두 번째 값 0.05다. VLOOKUP이 세로(열) 탐색이면 HLOOKUP은 가로(행) 탐색이다.", "r": "2027 출제기준 스프레드시트 일반 > 데이터 계산 > 1. 기본 계산식 (내장함수를 사용한 수식 입력)"}, {"no": 60, "s": 2, "sname": "스프레드시트 일반", "set": "B", "q": "차트에 대한 설명으로 옳지 않은 것은?", "c": ["원형 차트는 전체에 대한 각 항목의 비율을 나타내는 데 적합하다", "차트는 데이터가 있는 시트에만 만들 수 있고 별도의 차트 시트에는 만들 수 없다", "꺾은선형 차트는 시간에 따른 추세를 나타내는 데 적합하다", "차트는 원본 데이터와 연결되어 원본이 바뀌면 차트도 바뀐다"], "a": 1, "e": "차트는 원본 시트에 개체로 넣거나, 별도의 차트 시트로 만들 수 있다. 원형은 비율, 꺾은선형은 추세, 묶은 세로 막대형은 항목 비교에 쓴다. 차트는 원본 범위와 연결되어 데이터가 바뀌면 함께 갱신된다.", "r": "2027 출제기준 스프레드시트 일반 > 차트 활용 (차트 작성 방법 / 차트 종류 / 차트 구성 요소)"}];
+const SUBJECTS = ["컴퓨터 일반", "스프레드시트 일반"];
+const SETS = {"A": {"name": "실전 모의고사", "limit": 40, "desc": "과목당 20문항 · 40분 · 실제 시험과 동일"}, "B": {"name": "핵심 20문항", "limit": 20, "desc": "과목당 10문항 · 20분 · 개정 포인트 집중"}};
+const FREE = false;
+const LIMIT_MIN = 40;
+const APP_TITLE = "2027 컴퓨터활용능력 2급 필기 오프라인 CBT 60문항";
+const STORE_KEY = "comhwal2_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: LIMIT_MIN * 60, setKey: "A", started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, setKey:"A", limit: LIMIT_MIN };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home") renderHome();
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function startSession(list, mode, setKey, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, setKey, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true; state.setKey = setKey; state.startedAt = Date.now();
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    if(state.setKey!==setKey){ state.setKey = setKey; state.remaining = limitMin*60; }
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = (setKey==="A"?"실전 모의고사 · 40문항 · 40분":"핵심 20문항 · 20분");
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function subjectRows(list){
+  const rows = [];
+  SUBJECTS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    const score = qs.length ? Math.round(correct/qs.length*100) : null;
+    rows.push({name, total:qs.length, correct, score});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = subjectRows(view.list);
+  const scored = rows.filter(r=>r.score!==null);
+  const avg = scored.length ? Math.round(scored.reduce((a,b)=>a+b.score,0)/scored.length) : 0;
+  const totalCorrect = rows.reduce((a,b)=>a+b.correct,0);
+  const fail = scored.filter(r=>r.score<40).map(r=>r.name);
+  const pass = fail.length===0 && avg>=60;
+  state.best = avg;
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, avg, pass, fail, totalCorrect, view.list.length, auto);
+}
+
+function renderResult(rows, avg, pass, fail, correct, total, auto){
+  const host = document.getElementById("examBody");
+  const per = Math.round(100/total*1) ; // 표시용
+  const rowsHtml = rows.map(r=>{
+    const bad = r.score!==null && r.score<40;
+    return `<tr class="${bad?"fail":""}">
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td><b>${r.score===null?"-":r.score}</b></td>
+      <td>${bad?"<b>과락</b>":"통과"}</td></tr>`;
+  }).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = [];
+  rows.forEach(r=>{ if(r.score!==null && r.score<40) need.push(`${r.name} ${40-r.score}점`); });
+  if(avg<60) need.push(`평균 ${60-avg}점`);
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${avg}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 과목당 40점 이상 + 평균 60점 이상${fail.length?` · 과락: ${fail.join(", ")}`:""}</small>
+    </div>
+    <div class="card">
+      <h2>과목별 점수</h2>
+      <table><thead><tr><th>과목</th><th>정답</th><th>점수</th><th>과락</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need.length?`합격까지 <b>${need.join(" · ")}</b>이 모자랍니다.`:"두 과목 모두 과락선을 넘고 평균도 넘었습니다."}</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.setKey, view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.setKey, view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>과목을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다.</p></div>` +
+    SUBJECTS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}과목</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${i+1}과목 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.setKey, view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.setKey = "A"; state.remaining = 40*60;
+  startSession(QUESTIONS.filter(q=>q.set==="A"), "exam", "A", 40);
+};
+document.getElementById("startShort").onclick = ()=>{
+  state.answers = {}; state.setKey = "B"; state.remaining = 20*60;
+  startSession(QUESTIONS.filter(q=>q.set==="B"), "exam", "B", 20);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  const set = state.setKey || "A";
+  startSession(QUESTIONS.filter(q=>q.set===set), "exam", set, set==="A"?40:20);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", state.setKey||"A", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:LIMIT_MIN*60, setKey:"A" };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, setKey:"A", limit:LIMIT_MIN };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome();
+if(FREE){
+  document.getElementById("startExam").textContent = "체험 15문항 풀기 · 15분";
+  document.getElementById("startShort").classList.add("hide");
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 2027 컴퓨터활용능력 2급 필기 오프라인 CBT<br>
+근거: 대한상공회의소 2027-2029년 컴퓨터활용능력 출제기준(2027. 1. 1. 적용) · Windows 11 · MS Office 2021</footer>
+</body>
+</html>

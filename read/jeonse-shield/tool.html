@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 전세·보증금 지킴이 오프라인 실전 키트 | KORENART</title>
+<style>
+:root{
+  --ink:#15181C; --ink2:#343A40; --muted:#5E656D; --paper:#FBFAF7; --card:#FFFFFF;
+  --line:#D9DCE1; --navy:#12283A; --accent:#1F6F8B; --accent2:#E4F0F4; --teal:#17505E;
+  --gold:#B07A2A; --amber:#FBF3E2; --red:#B03A22; --green:#1E6B4F; --warn:#B26A00;
+  --shadow:0 1px 2px rgba(18,40,58,.06),0 6px 18px rgba(18,40,58,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.6;font-size:15px;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header.top{background:linear-gradient(150deg,#0B1E2C 0%,#12283A 55%,#1B4A5C 100%);color:#F4F1EA;padding:22px 0 18px;border-bottom:4px solid var(--gold)}
+header.top .wrap{padding-bottom:0}
+.kicker{display:inline-block;border:1px solid rgba(244,241,234,.4);padding:2px 9px;font-size:12px;border-radius:2px;letter-spacing:.02em}
+header.top h1{font-size:clamp(21px,4.2vw,30px);line-height:1.25;margin:10px 0 4px;font-weight:900;letter-spacing:-.02em}
+header.top h1 em{font-style:normal;color:#E7BE7C}
+header.top p.sub{margin:0;color:#CFD8DC;font-size:13.5px}
+header.top .price{margin-top:10px;font-size:13px;color:#E7BE7C}
+header.top .price s{color:#9FB0B7}
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .inner{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-weight:700;font-size:13.5px;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+main{padding-top:18px}
+.panel{display:none}
+.panel.on{display:block}
+h2.sec{font-size:20px;font-weight:900;letter-spacing:-.02em;margin:4px 0 4px;padding-bottom:8px;border-bottom:2.5px solid var(--ink)}
+h3.sub{font-size:15.5px;color:var(--teal);margin:22px 0 8px;padding-left:9px;border-left:4px solid var(--accent);font-weight:800}
+.lead{color:var(--ink2);font-size:13.5px;margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow);margin:12px 0}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.field .hint{font-size:11.5px;color:var(--muted);font-weight:400}
+.field input,.field select{font:inherit;font-size:15px;padding:10px 11px;border:1px solid #C5CBD3;border-radius:8px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+.field input:focus,.field select:focus,button:focus-visible{outline:3px solid #9CC9DA;outline-offset:1px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.f2,.f3{grid-template-columns:1fr}}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+button.act{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--navy);color:#fff}
+button.act.ghost{background:#fff;color:var(--navy);border:1px solid #B7C1C9}
+button.act.gold{background:var(--gold);color:#fff}
+button.act.red{background:#fff;color:var(--red);border:1px solid #E3B4AA}
+button.act:active{transform:translateY(1px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:19px;padding:10px 14px;border-radius:10px;color:#fff;background:var(--accent)}
+.badge small{display:block;font-size:11.5px;font-weight:700;opacity:.92}
+.badge.g1{background:#1E6B4F}.badge.g2{background:#6B8E23}.badge.g3{background:#B26A00}.badge.g4{background:#B03A22}.badge.g5{background:#7A1414}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:820px){.metrics{grid-template-columns:1fr 1fr}}
+.metric{border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#F8FAFB}
+.metric .m-k{font-size:11.5px;color:var(--muted);font-weight:700}
+.metric .m-v{font-size:18px;font-weight:900;color:var(--teal);line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.metric .m-s{font-size:11px;color:var(--muted);margin-top:2px}
+.checks{list-style:none;margin:8px 0 0;padding:0}
+.checks li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#fff;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.checks li .mk{font-weight:900;flex:0 0 auto}
+.ok .mk{color:var(--green)} .no .mk{color:var(--red)} .warn .mk{color:var(--warn)}
+.reasons{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.reasons li{margin:3px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+.noticebar{background:var(--amber);border-left:4px solid var(--gold);padding:10px 12px;border-radius:6px;font-size:12.5px;margin:12px 0}
+.tbtn{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13px;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left}
+.tbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+@media(max-width:820px){.tgrid{grid-template-columns:1fr 1fr}}
+.noticeout{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.62;min-height:300px;font-family:inherit}
+.kv{background:#F3F7F8;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13.5px}
+.kv b{color:var(--teal)}
+.chklist{display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 11px;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk-box{flex:0 0 20px;height:20px;border:2px solid #AEB7C0;border-radius:5px;margin-top:1px;position:relative;background:#fff}
+.chk input:checked + .chk-box{background:var(--accent);border-color:var(--accent)}
+.chk input:checked + .chk-box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.chk input:focus-visible + .chk-box{outline:3px solid #9CC9DA;outline-offset:2px}
+.chk-t{font-size:13.5px;line-height:1.5}
+.chk-t b{color:var(--accent)}
+.chk-t em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.chk input:checked ~ .chk-t{color:#6B737A}
+.progress{height:10px;background:#E6EAEE;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress > span{display:block;height:100%;background:linear-gradient(90deg,#1F6F8B,#3FA3C4);width:0%;transition:width .2s}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.subtabs{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.subtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chksec{display:none}.chksec.on{display:block}
+footer.bottom{margin-top:26px;border-top:2px solid var(--ink);padding-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
+#printArea{display:none}
+@media print{
+  body > *{display:none !important}
+  #printArea{display:block !important;position:absolute;left:0;top:0;width:100%;white-space:pre-wrap;word-break:break-word;
+    font-size:11.5pt;line-height:1.62;padding:0;margin:0;color:#000}
+  @page{size:A4;margin:18mm 16mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="kicker">2026. 12. 17. 기준 · 오프라인 · 입력값은 내 브라우저에만</span>
+    <h1>2027 전세·월세 <em>보증금 지킴이</em> 오프라인 실전 키트</h1>
+    <p class="sub">깡통전세 위험도·최우선변제금 계산기 · 중개보수·법정 전월세전환율 · 내용증명 자동 조립기 · 계약 당일·잔금일 체크리스트</p>
+    <div class="price">정가 <s>18,000원</s> → 런칭 특가 <b>4,900원</b> (73% 할인) · KORENART</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="키트 기능">
+  <div class="inner" role="tablist">
+    <button type="button" role="tab" id="tab1" aria-controls="panel1" aria-selected="true" data-p="1">① 위험도·최우선변제 계산기</button>
+    <button type="button" role="tab" id="tab2" aria-controls="panel2" aria-selected="false" data-p="2">② 중개보수·전월세전환율</button>
+    <button type="button" role="tab" id="tab3" aria-controls="panel3" aria-selected="false" data-p="3">③ 내용증명 조립기</button>
+    <button type="button" role="tab" id="tab4" aria-controls="panel4" aria-selected="false" data-p="4">④ 계약·잔금 체크리스트</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<!-- ===================== PANEL 1 ===================== -->
+<section class="panel on" id="panel1" role="tabpanel" aria-labelledby="tab1">
+  <h2 class="sec">① 깡통전세 위험도 &amp; 최우선변제금 자동 판정</h2>
+  <p class="lead">금액은 <b>만원</b> 단위로 입력하세요. 예: 4억 원 → 40000. 입력값은 서버로 전송되지 않고 이 브라우저에만 남습니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="sub" style="margin-top:0">입력</h3>
+      <div class="f2">
+        <div class="field"><label for="p1_price">매매시세(주택가격) <span class="hint">만원</span></label><input id="p1_price" type="number" inputmode="numeric" min="0" step="100" value="40000"></div>
+        <div class="field"><label for="p1_public">공시가격(선택) <span class="hint">만원 · 비아파트 HUG 126%</span></label><input id="p1_public" type="number" inputmode="numeric" min="0" step="100" value="25000"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="p1_senior">선순위채권 <span class="hint">만원 · 근저당 채권최고액 합계 등</span></label><input id="p1_senior" type="number" inputmode="numeric" min="0" step="10" value="0"></div>
+        <div class="field"><label for="p1_deposit">내 보증금 <span class="hint">만원</span></label><input id="p1_deposit" type="number" inputmode="numeric" min="0" step="100" value="15000"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="p1_monthly">월세(선택) <span class="hint">만원 · HUG 6.5% 환산</span></label><input id="p1_monthly" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+        <div class="field"><label for="p1_type">주택 유형</label>
+          <select id="p1_type">
+            <option value="apartment" selected>아파트</option>
+            <option value="officetel">주거용 오피스텔</option>
+            <option value="villa">연립·다세대(빌라)</option>
+            <option value="house">단독·다가구</option>
+          </select>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="p1_region">지역(최우선변제 표)</label>
+          <select id="p1_region">
+            <option value="seoul" selected>서울특별시</option>
+            <option value="metro_over">과밀억제권역(서울 제외)·세종·용인·화성·김포</option>
+            <option value="metro">광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택</option>
+            <option value="other">그 밖의 지역</option>
+          </select>
+        </div>
+        <div class="field"><label for="p1_schedule">근저당 설정 시기</label>
+          <select id="p1_schedule">
+            <option value="current" selected>2023. 2. 21. 이후(현행)</option>
+            <option value="2021">2021. 5. 11.~2023. 2. 20.</option>
+            <option value="2018">2018. 9. 18.~2021. 5. 10.</option>
+          </select>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="p1_metro">HUG 보증금 한도</label>
+          <select id="p1_metro">
+            <option value="1" selected>수도권(7억 이하)</option>
+            <option value="0">수도권 외(5억 이하)</option>
+          </select>
+        </div>
+        <div class="field"><label>&nbsp;</label>
+          <div class="btnrow" style="margin-top:0">
+            <button type="button" class="act ghost" data-ex="seoul">예시: 서울 안전</button>
+            <button type="button" class="act ghost" data-ex="villa">예시: 빌라 경계</button>
+            <button type="button" class="act ghost" data-ex="boom">예시: 깡통 위험</button>
+          </div>
+        </div>
+      </div>
+      <p class="note">※ 매매시세는 KB시세·실거래가 등 신뢰할 수 있는 값으로. 빌라·단독은 공시가격을 넣으면 HUG가 공시가격×140%를 주택가격으로 봅니다. 결과는 참고용이며 최종 가입·배당은 HUG·법원 심사에 따릅니다.</p>
+    </div>
+    <div class="card" aria-live="polite">
+      <h3 class="sub" style="margin-top:0">판정 결과</h3>
+      <div id="p1_badge" class="badge">—</div>
+      <div class="metrics">
+        <div class="metric"><div class="m-k">전세가율(보증금÷시세)</div><div class="m-v" id="p1_r1">—</div><div class="m-s" id="p1_r1s"></div></div>
+        <div class="metric"><div class="m-k">선순위 포함 비율</div><div class="m-v" id="p1_r2">—</div><div class="m-s">(보증금+선순위)÷시세</div></div>
+        <div class="metric"><div class="m-k">단순 여유분</div><div class="m-v" id="p1_r3">—</div><div class="m-s">시세−선순위−보증금</div></div>
+        <div class="metric"><div class="m-k">최우선변제금</div><div class="m-v" id="p1_r4">—</div><div class="m-s" id="p1_r4s"></div></div>
+      </div>
+      <h3 class="sub">HUG 전세반환보증 기준 점검</h3>
+      <ul class="checks" id="p1_checks"></ul>
+      <div class="kv" id="p1_hugsum">—</div>
+      <h3 class="sub">이유·확인 사항</h3>
+      <ul class="reasons" id="p1_reasons"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PANEL 2 ===================== -->
+<section class="panel" id="panel2" role="tabpanel" aria-labelledby="tab2">
+  <h2 class="sec">② 중개보수 &amp; 법정 전월세전환율 계산기</h2>
+  <p class="lead">주택(아파트·단독·연립·다세대) 기준입니다. 중개보수는 <b>한쪽 당사자(임대인·임차인 각각)</b>가 내는 상한이고 부가가치세는 별도입니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="sub" style="margin-top:0">중개보수(복비) 상한</h3>
+      <div class="f2">
+        <div class="field"><label for="p2_deal">거래 종류</label>
+          <select id="p2_deal"><option value="lease" selected>임대차(전세·월세)</option><option value="sale">매매·교환</option></select>
+        </div>
+        <div class="field"><label for="p2_price">거래금액 <span class="hint">만원 · 매매가 또는 전세보증금</span></label><input id="p2_price" type="number" inputmode="numeric" min="0" step="100" value="30000"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="p2_dep">월세 보증금(선택) <span class="hint">만원</span></label><input id="p2_dep" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
+        <div class="field"><label for="p2_mon">월세(선택) <span class="hint">만원</span></label><input id="p2_mon" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+      </div>
+      <p class="note">월세가 있으면 거래금액 = 보증금 + 월세×100. 합이 5천만 원 미만이면 보증금 + 월세×70으로 다시 계산합니다. 위 ‘거래금액’ 칸은 전세·매매 때만 씁니다.</p>
+      <div class="kv" id="p2_fee_out">—</div>
+      <div class="checks" id="p2_fee_checks"></div>
+    </div>
+    <div class="card">
+      <h3 class="sub" style="margin-top:0">법정 전월세전환율 <span class="hint">= min(연 10%, 기준금리+2%p)</span></h3>
+      <div class="f2">
+        <div class="field"><label for="p2_base">한국은행 기준금리</label>
+          <select id="p2_base">
+            <option value="3.25" selected>3.25% (2026.11.26.~)</option>
+            <option value="3.00">3.00% (2026.08.27.~)</option>
+            <option value="2.75">2.75% (2026.07.16.~)</option>
+            <option value="2.50">2.50% (2025.05.29.~)</option>
+          </select>
+        </div>
+        <div class="field"><label>법정 전환율</label><div class="kv" style="margin:0"><b id="p2_rate">5.25%</b></div></div>
+      </div>
+      <div class="f3">
+        <div class="field"><label for="p2_old">기존 보증금 <span class="hint">만원</span></label><input id="p2_old" type="number" inputmode="numeric" min="0" step="100" value="30000"></div>
+        <div class="field"><label for="p2_new">바꿀 보증금 <span class="hint">만원</span></label><input id="p2_new" type="number" inputmode="numeric" min="0" step="100" value="20000"></div>
+        <div class="field"><label for="p2_ask">집주인이 부른 월세 <span class="hint">만원(선택)</span></label><input id="p2_ask" type="number" inputmode="numeric" min="0" step="1" value="100"></div>
+      </div>
+      <div class="kv" id="p2_conv_out">—</div>
+      <div class="checks" id="p2_conv_checks"></div>
+      <h3 class="sub">월세 → 보증금 환산(참고)</h3>
+      <div class="f2">
+        <div class="field"><label for="p2_m2d_dep">보증금 <span class="hint">만원</span></label><input id="p2_m2d_dep" type="number" inputmode="numeric" min="0" step="100" value="10000"></div>
+        <div class="field"><label for="p2_m2d_mon">월세 <span class="hint">만원</span></label><input id="p2_m2d_mon" type="number" inputmode="numeric" min="0" step="1" value="50"></div>
+      </div>
+      <div class="kv" id="p2_m2d_out">—</div>
+      <p class="note">월세를 보증금으로 바꿀 때는 법정 강제가 없습니다. 비교용 참고값입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PANEL 3 ===================== -->
+<section class="panel" id="panel3" role="tabpanel" aria-labelledby="tab3">
+  <h2 class="sec">③ 내용증명 자동 조립기 — 5종</h2>
+  <p class="lead">문안 종류를 고르고 항목을 입력하면 아래에 완성된 문안이 나옵니다. 비어 있는 항목은 예시값이 들어갑니다. “복사” 또는 “인쇄/PDF 저장”으로 바로 사용하세요.</p>
+  <div class="tgrid" id="tpl_buttons"><button type="button" class="tbtn on" data-t="0">계약 갱신 거절(기간 만료 종료) 통지</button><button type="button" class="tbtn" data-t="1">보증금 반환 청구</button><button type="button" class="tbtn" data-t="2">하자 수선 요구</button><button type="button" class="tbtn" data-t="3">계약 해제·계약금 반환 청구</button><button type="button" class="tbtn" data-t="4">계약갱신요구권 행사 통지</button></div>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="sub" style="margin-top:0" id="tpl_title">항목 입력</h3>
+      <div class="note" id="tpl_short" style="margin-bottom:8px"></div>
+      <div id="tpl_fields"></div>
+    </div>
+    <div class="card">
+      <div class="progress-row" style="margin-bottom:6px"><h3 class="sub" style="margin:0">완성 문안</h3>
+        <div class="btnrow" style="margin:0">
+          <button type="button" class="act" id="tpl_copy">복사</button>
+          <button type="button" class="act gold" id="tpl_print">인쇄 / PDF 저장</button>
+        </div>
+      </div>
+      <div id="tpl_out" class="noticeout" aria-live="polite"></div>
+      <p class="note">보내기 전: 수취인 주소는 등기부상 소유자(임대인) 주소로, 금액·날짜·계좌를 실제 값으로 바꿨는지 확인하세요. 내용증명은 우체국 방문 또는 인터넷우체국에서 발송합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PANEL 4 ===================== -->
+<section class="panel" id="panel4" role="tabpanel" aria-labelledby="tab4">
+  <h2 class="sec">④ 계약 당일 · 잔금일 인터랙티브 체크리스트</h2>
+  <p class="lead">체크 내용은 이 브라우저에 자동 저장됩니다. 기기를 바꾸거나 브라우저 저장 데이터를 지우면 사라지니, 중요한 항목은 종이 체크리스트(보너스 ①)에도 표시하세요.</p>
+  <div class="subtabs">
+    <button type="button" class="on" data-c="c1">계약 전·계약 당일 (15)</button>
+    <button type="button" data-c="c2">잔금일·입주일 (18)</button>
+  </div>
+  <div class="card chksec on" id="chk_c1">
+    <div class="progress"><span id="prog_c1"></span></div>
+    <div class="progress-row"><span id="cnt_c1">0 / 15</span><span id="saved_c1" class="note">자동 저장</span></div>
+    <div class="chklist" style="margin-top:10px"><label class="chk"><input type="checkbox" id="c1_01" data-k="c1_01"><span class="chk-box"></span><span class="chk-t"><b>01.</b> 등기부 갑구 확인: 압류·가압류·가처분·경매·가등기·신탁 없음<em>등기사항전부증명서(당일 발급)</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_02" data-k="c1_02"><span class="chk-box"></span><span class="chk-t"><b>02.</b> 등기부 을구 확인: 근저당 채권최고액·설정일 파악, 선순위 포함 비율 90% 이하<em>① 위험도 계산 결과 캡처</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_03" data-k="c1_03"><span class="chk-box"></span><span class="chk-t"><b>03.</b> 임대인 = 등기명의인, 신분증 대조(법인은 법인등기부등본·인감증명)<em>신분증·등기부 사본</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_04" data-k="c1_04"><span class="chk-box"></span><span class="chk-t"><b>04.</b> 보증금 입금 계좌 예금주 = 등기명의인<em>통장 사본·이체 화면</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_05" data-k="c1_05"><span class="chk-box"></span><span class="chk-t"><b>05.</b> 건축물대장: 위반건축물 표시 없음, 용도가 주택(오피스텔은 주거용 표기)<em>건축물대장 PDF</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_06" data-k="c1_06"><span class="chk-box"></span><span class="chk-t"><b>06.</b> 다가구·다중이면 전입세대확인서·앞선 임차인 확정일자 현황 확인<em>전입세대확인서</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_07" data-k="c1_07"><span class="chk-box"></span><span class="chk-t"><b>07.</b> 안심전세 앱·HUG 보증금지대상자(보증사고 이력) 조회<em>조회 화면 캡처</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_08" data-k="c1_08"><span class="chk-box"></span><span class="chk-t"><b>08.</b> HUG 사전한도심사 신청·결과 확인(계약 체결일~계약 시작 14일 전)<em>알림톡·결과 화면</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_09" data-k="c1_09"><span class="chk-box"></span><span class="chk-t"><b>09.</b> 특약 25선 중 내 상황 조합 5개 이상 기재, 임대인·임차인·중개사 서명·날인<em>계약서 특약란 사진</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_10" data-k="c1_10"><span class="chk-box"></span><span class="chk-t"><b>10.</b> 계약서에 ‘보증금반환채권 양도·담보 금지’ 문구가 없음(특약 4)<em>계약서 본문·특약 전체</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_11" data-k="c1_11"><span class="chk-box"></span><span class="chk-t"><b>11.</b> 계약금은 보증금 총액 5% 내외, 영수증·이체 내역 보관<em>이체 확인증·영수증</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_12" data-k="c1_12"><span class="chk-box"></span><span class="chk-t"><b>12.</b> 계약서 원본 1부·중개대상물 확인설명서 원본 수령, 전 장 촬영<em>계약서 사진</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_13" data-k="c1_13"><span class="chk-box"></span><span class="chk-t"><b>13.</b> 임대차 신고 30일 기한(계약일 기준)을 달력에 표시<em>RTMS·주민센터</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_14" data-k="c1_14"><span class="chk-box"></span><span class="chk-t"><b>14.</b> 잔금일 오전 등기부 재확인 일정을 임대인과 합의<em>문자 확인</em></span></label>
+<label class="chk"><input type="checkbox" id="c1_15" data-k="c1_15"><span class="chk-box"></span><span class="chk-t"><b>15.</b> 중개보수 상한 확인(② 계산기), 확인설명서 기재 금액과 일치<em>② 계산 결과</em></span></label></div>
+  </div>
+  <div class="card chksec" id="chk_c2">
+    <div class="progress"><span id="prog_c2"></span></div>
+    <div class="progress-row"><span id="cnt_c2">0 / 18</span><span id="saved_c2" class="note">자동 저장</span></div>
+    <div class="chklist" style="margin-top:10px"><label class="chk"><input type="checkbox" id="c2_01" data-k="c2_01"><span class="chk-box"></span><span class="chk-t"><b>01.</b> 잔금일 오전 등기부 재발급: 약속한 근저당 말소·감액 반영 확인<em>등기부 PDF</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_02" data-k="c2_02"><span class="chk-box"></span><span class="chk-t"><b>02.</b> 새 근저당·가압류·가처분 없음 확인<em>등기부 PDF</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_03" data-k="c2_03"><span class="chk-box"></span><span class="chk-t"><b>03.</b> 계좌 예금주·금액 재확인 후 송금(메모: 주소+잔금)<em>이체 확인증</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_04" data-k="c2_04"><span class="chk-box"></span><span class="chk-t"><b>04.</b> 잔금 영수증·이체 내역 보관<em>영수증·캡처</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_05" data-k="c2_05"><span class="chk-box"></span><span class="chk-t"><b>05.</b> 열쇠·비밀번호 인도, 하자 확인 목록 작성·서명<em>하자 목록 사진</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_06" data-k="c2_06"><span class="chk-box"></span><span class="chk-t"><b>06.</b> 시설·가전 목록 대조, 상태 사진 촬영<em>사진(타임스탬프)</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_07" data-k="c2_07"><span class="chk-box"></span><span class="chk-t"><b>07.</b> 수도·전기·가스 계량값 사진<em>계량기 사진</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_08" data-k="c2_08"><span class="chk-box"></span><span class="chk-t"><b>08.</b> 전입신고 (입주 당일, 기한 14일)<em>주민등록등본</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_09" data-k="c2_09"><span class="chk-box"></span><span class="chk-t"><b>09.</b> 확정일자 (방문 600원 / 인터넷등기소 500원) 또는 임대차 신고로 자동 부여<em>확정일자 부여내역</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_10" data-k="c2_10"><span class="chk-box"></span><span class="chk-t"><b>10.</b> 임대차 신고 (계약일 30일 내, 계약서 첨부 — 확정일자 자동)<em>신고필증</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_11" data-k="c2_11"><span class="chk-box"></span><span class="chk-t"><b>11.</b> 전입신고 직후 등기부 확인 — 다음 날 0시 전 새 담보 없는지<em>등기부 PDF</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_12" data-k="c2_12"><span class="chk-box"></span><span class="chk-t"><b>12.</b> HUG 보증보험 본심사 신청(계약기간 1/2 경과 전)<em>보증서·접수증</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_13" data-k="c2_13"><span class="chk-box"></span><span class="chk-t"><b>13.</b> 전세대출 실행·질권 설정 확인(은행)<em>대출계약서</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_14" data-k="c2_14"><span class="chk-box"></span><span class="chk-t"><b>14.</b> 관리비 항목·공과금 정산 기준 확인, 명의 변경<em>관리비 고지서·명의 변경 확인</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_15" data-k="c2_15"><span class="chk-box"></span><span class="chk-t"><b>15.</b> 입주 7일 내 누수·결로·보일러·배수·전기 점검<em>점검 사진</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_16" data-k="c2_16"><span class="chk-box"></span><span class="chk-t"><b>16.</b> 하자 발견 시 사진·문자·내용증명(③ 조립기)<em>통지 기록</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_17" data-k="c2_17"><span class="chk-box"></span><span class="chk-t"><b>17.</b> 도어락 비밀번호 변경, 임대인에게 통지<em>문자</em></span></label>
+<label class="chk"><input type="checkbox" id="c2_18" data-k="c2_18"><span class="chk-box"></span><span class="chk-t"><b>18.</b> 계약 기록장(PDF 6-6) 작성·보관<em>기록장 사진</em></span></label></div>
+  </div>
+  <div class="btnrow"><button type="button" class="act red" id="chk_reset">체크 초기화</button></div>
+</section>
+
+<footer class="bottom">
+  <b>2027 전세·월세 계약 특약 &amp; 보증금 지킴이 실전 키트</b> · KORENART · 2026년 12월 초판 · 기준일 2026-12-17<br>
+  정가 18,000원 → 런칭 특가 4,900원 (73% 할인). 본 키트는 법률 자문이 아닌 실무 참고용이며, 최종 가입·배당·소송 결과는 HUG·법원 등 기관의 심사·판단에 따릅니다. 문의 korenart2030@gmail.com
+</footer>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+"use strict";
+var NUM = {"asof": "2026-12-17", "listPrice": 18000, "salePrice": 4900, "discountPct": 73, "priorities": {"current": {"label": "2023. 2. 21. 이후 설정(현행)", "tiers": {"seoul": {"label": "서울특별시", "deposit_cap": 165000000, "amount": 55000000}, "metro_over": {"label": "과밀억제권역(서울 제외)·세종·용인·화성·김포", "deposit_cap": 145000000, "amount": 48000000}, "metro": {"label": "광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택", "deposit_cap": 85000000, "amount": 28000000}, "other": {"label": "그 밖의 지역", "deposit_cap": 75000000, "amount": 25000000}}}, "2021": {"label": "2021. 5. 11.~2023. 2. 20. 설정", "tiers": {"seoul": {"label": "서울특별시", "deposit_cap": 150000000, "amount": 50000000}, "metro_over": {"label": "과밀억제권역(서울 제외)·세종·용인·화성·김포", "deposit_cap": 130000000, "amount": 43000000}, "metro": {"label": "광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택", "deposit_cap": 70000000, "amount": 23000000}, "other": {"label": "그 밖의 지역", "deposit_cap": 60000000, "amount": 20000000}}}, "2018": {"label": "2018. 9. 18.~2021. 5. 10. 설정", "tiers": {"seoul": {"label": "서울특별시", "deposit_cap": 110000000, "amount": 37000000}, "metro_over": {"label": "과밀억제권역(서울 제외)·세종·용인·화성·김포", "deposit_cap": 100000000, "amount": 34000000}, "metro": {"label": "광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택", "deposit_cap": 60000000, "amount": 20000000}, "other": {"label": "그 밖의 지역", "deposit_cap": 50000000, "amount": 17000000}}}}, "hug": {"ltv": 0.9, "senior_cap": 0.6, "senior_caution": 0.54, "public_mult": 1.4, "public_126": 1.26, "deposit_cap_metro": 700000000, "deposit_cap_non_metro": 500000000, "conversion_rate": 0.065}, "saleBrackets": [[50000000, 0.006, 250000], [200000000, 0.005, 800000], [900000000, 0.004, null], [1200000000, 0.005, null], [1500000000, 0.006, null], [null, 0.007, null]], "leaseBrackets": [[50000000, 0.005, 200000], [100000000, 0.004, 300000], [600000000, 0.003, null], [1200000000, 0.004, null], [1500000000, 0.005, null], [null, 0.006, null]], "currentBaseRate": 3.25, "rateHistory": [["2026-11-26", 3.25], ["2026-08-27", 3.0], ["2026-07-16", 2.75], ["2025-05-29", 2.5]]};
+var TEMPLATES = [{"id": "renewal_refusal", "title": "계약 갱신 거절(기간 만료 종료) 통지", "short": "만기 2개월 전까지 발송 — 묵시적 갱신을 막고 보증금 반환을 요청", "fields": [{"key": "sender_name", "label": "임차인 성명", "default": "홍길동"}, {"key": "sender_addr", "label": "임차인 주소(송달받을 주소)", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "sender_tel", "label": "임차인 연락처", "default": "010-0000-0000"}, {"key": "recipient_name", "label": "임대인 성명", "default": "김임대"}, {"key": "recipient_addr", "label": "임대인 주소(등기부상 주소)", "default": "서울시 ○○구 ○○로 00"}, {"key": "property_addr", "label": "임대차 목적물 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "contract_date", "label": "임대차계약 체결일", "default": "2025년 3월 1일"}, {"key": "deposit", "label": "보증금", "default": "300,000,000원"}, {"key": "monthly_rent", "label": "월세(없으면 '없음')", "default": "없음"}, {"key": "start_date", "label": "임대차 시작일", "default": "2025년 4월 1일"}, {"key": "end_date", "label": "임대차 종료(만기)일", "default": "2027년 3월 31일"}, {"key": "notice_date", "label": "통지서 작성일", "default": "2027년 1월 20일"}], "body": "제 목: 임대차계약 갱신 거절(기간 만료 종료) 통지\n\n수신: {recipient_name} (주소: {recipient_addr})\n발신: {sender_name} (주소: {sender_addr}, 연락처: {sender_tel})\n작성일: {notice_date}\n\n1. 임차인 {sender_name}은(는) 임대인 {recipient_name}과(와) {contract_date} 아래 부동산에 관하여 보증금 {deposit}, 월세 {monthly_rent}, 임대차기간 {start_date}부터 {end_date}까지로 임대차계약을 체결하고 거주하고 있는 임차인입니다.\n\n2. [부동산의 표시]\n소재지: {property_addr}\n\n3. 본인은 「주택임대차보호법」 제6조 제1항에 따라 위 임대차계약기간이 끝나기 2개월 전까지 갱신을 거절한다는 뜻을 서면으로 통지합니다. 위 임대차계약은 {end_date}의 기간 만료로 종료되며, 묵시적 갱신은 이루어지지 않습니다.\n\n4. 임대인께서는 계약 종료일까지 위 부동산을 통상의 사용에 따른 마모를 제외한 원상으로 인도받고, 임차인에게 보증금 {deposit}을 반환하여 주시기 바랍니다. 반환 일시와 계좌를 {sender_tel}로 연락 주시기 바랍니다.\n\n5. 본 통지서는 우편 내용증명으로 발송하며, 발송 사실과 내용은 우체국에서 공적으로 증명됩니다."}, {"id": "deposit_return", "title": "보증금 반환 청구", "short": "임대차가 끝났는데 보증금을 돌려받지 못했을 때 — 지급명령·임차권등기명령의 기초", "fields": [{"key": "sender_name", "label": "임차인 성명", "default": "홍길동"}, {"key": "sender_addr", "label": "임차인 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "sender_tel", "label": "임차인 연락처", "default": "010-0000-0000"}, {"key": "recipient_name", "label": "임대인 성명", "default": "김임대"}, {"key": "recipient_addr", "label": "임대인 주소(등기부상 주소)", "default": "서울시 ○○구 ○○로 00"}, {"key": "property_addr", "label": "임대차 목적물 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "contract_date", "label": "임대차계약 체결일", "default": "2025년 3월 1일"}, {"key": "end_date", "label": "임대차 종료일(만기 또는 해지 효력 발생일)", "default": "2027년 3월 31일"}, {"key": "deposit", "label": "보증금 전액", "default": "300,000,000원"}, {"key": "unpaid", "label": "미반환 보증금", "default": "300,000,000원"}, {"key": "demand_date", "label": "지급 기한", "default": "통지 도달 후 7일 이내"}, {"key": "bank_account", "label": "반환받을 계좌", "default": "○○은행 000-0000-0000 (예금주: 홍길동)"}, {"key": "notice_date", "label": "통지서 작성일", "default": "2027년 4월 10일"}], "body": "제 목: 임차보증금 반환 청구서\n\n수신: {recipient_name} (주소: {recipient_addr})\n발신: {sender_name} (주소: {sender_addr}, 연락처: {sender_tel})\n작성일: {notice_date}\n\n1. 임차인 {sender_name}은(는) 임대인 {recipient_name}과(와) {contract_date} 소재지 {property_addr}에 관하여 임대차계약을 체결하고, 보증금 {deposit}을 지급한 뒤 위 부동산을 인도받아 거주하여 왔습니다.\n\n2. 위 임대차계약은 {end_date}에 종료되었고, 임차인은 위 부동산을 원상으로 인도하였습니다. 그런데 임대인은 현재까지 보증금 중 {unpaid}을 반환하지 않고 있습니다.\n\n3. 임대인은 임대차 종료와 함께 보증금을 반환할 의무가 있습니다(「민법」 제618조·제623조, 「주택임대차보호법」 제3조의2 등). 이에 임대인께서는 {demand_date}까지 아래 계좌로 미반환 보증금 {unpaid}을 반환하여 주시기를 최고합니다.\n\n반환 계좌: {bank_account}\n\n4. 위 기한까지 보증금을 반환하지 않으면, 임차인은 「주택임대차보호법」 제3조의3에 따른 임차권등기명령 신청, 「민사소송법」에 따른 지급명령 신청 등 법적 절차를 진행하고, 이에 소요되는 비용과 지연손해금(민법 제379조의 법정이율 연 5%)을 함께 청구할 것임을 통지합니다.\n\n5. 본 통지서는 우편 내용증명으로 발송합니다."}, {"id": "repair_request", "title": "하자 수선 요구", "short": "누수·결로·곰팡이·보일러 고장 — 임대인의 수선 의무를 서면으로 최고", "fields": [{"key": "sender_name", "label": "임차인 성명", "default": "홍길동"}, {"key": "sender_addr", "label": "임차인 주소(목적물 주소)", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "sender_tel", "label": "임차인 연락처", "default": "010-0000-0000"}, {"key": "recipient_name", "label": "임대인 성명", "default": "김임대"}, {"key": "recipient_addr", "label": "임대인 주소", "default": "서울시 ○○구 ○○로 00"}, {"key": "property_addr", "label": "임대차 목적물 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "contract_date", "label": "임대차계약 체결일", "default": "2025년 3월 1일"}, {"key": "defect_found_date", "label": "하자 발견(통지)일", "default": "2026년 12월 1일"}, {"key": "defect_desc", "label": "하자 내용", "default": "안방 천장과 벽면 결로 및 곰팡이 발생, 거실 창틀 누수로 바닥 들뜸"}, {"key": "repair_deadline", "label": "수선 요청 기한", "default": "2026년 12월 20일"}, {"key": "notice_date", "label": "통지서 작성일", "default": "2026년 12월 5일"}], "body": "제 목: 하자 수선 요구 및 최고\n\n수신: {recipient_name} (주소: {recipient_addr})\n발신: {sender_name} (주소: {sender_addr}, 연락처: {sender_tel})\n작성일: {notice_date}\n\n1. 임차인 {sender_name}은(는) 임대인 {recipient_name}과(와) {contract_date} 소재지 {property_addr}에 관하여 임대차계약을 체결하고 거주하고 있습니다.\n\n2. 임차인은 {defect_found_date} 위 부동산의 다음과 같은 하자를 발견하여 임대인에게 통지합니다.\n - 하자 내용: {defect_desc}\n\n3. 위 하자는 임차인의 과실이나 사용 방법에 따른 것이 아니라 건물의 노후·구조 등에 기인한 것으로 보이며, 「민법」 제623조에 따라 임대인은 임차인이 임대차 목적대로 사용·수익할 수 있도록 수선할 의무가 있습니다. 또한 같은 법 제634조에 따라 임차인은 임대인의 수선 의무 불이행을 이유로 필요한 범위에서 계약을 해지하거나 손해배상을 청구할 수 있습니다.\n\n4. 임대인께서는 늦어도 {repair_deadline}까지 위 하자를 수선하여 주시기 바랍니다. 위 기한까지 수선이 이루어지지 않으면 임차인은 「민법」 제634조 제2항 등에 따라 직접 수선하고 그 비용을 임대인에게 청구하거나, 차임 지급을 거절 또는 감액하고, 경우에 따라 계약을 해지할 수 있음을 알려드립니다.\n\n5. 수선 일정을 정하실 때에는 {sender_tel}로 연락 주시기 바랍니다. 본 통지서는 우편 내용증명으로 발송하며, 통지 사실과 내용을 증거로 남깁니다."}, {"id": "contract_rescind", "title": "계약 해제·계약금 반환 청구", "short": "전세대출 불가·근저당 미말소 등 특약 위반 시 — 계약 해제와 계약금 반환", "fields": [{"key": "sender_name", "label": "임차인(예정) 성명", "default": "홍길동"}, {"key": "sender_addr", "label": "발신인 주소", "default": "서울시 ○○구 ○○로 00"}, {"key": "sender_tel", "label": "발신인 연락처", "default": "010-0000-0000"}, {"key": "recipient_name", "label": "임대인 성명", "default": "김임대"}, {"key": "recipient_addr", "label": "임대인 주소", "default": "서울시 ○○구 ○○로 00"}, {"key": "property_addr", "label": "임대차 목적물 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "contract_date", "label": "임대차계약 체결일", "default": "2026년 11월 20일"}, {"key": "deposit_paid", "label": "지급한 계약금", "default": "15,000,000원"}, {"key": "rescind_reason", "label": "해제 사유(특약 위반 내용)", "default": "잔금일까지 말소하기로 한 근저당권(채권최고액 ○○원)이 말소되지 않았고, 특약 제○조의 전세자금대출 불가 시 계약 해제 사유에 해당함"}, {"key": "rescind_date", "label": "해제 효력 발생일", "default": "본 통지 도달일"}, {"key": "return_deadline", "label": "반환 기한", "default": "통지 도달 후 7일 이내"}, {"key": "bank_account", "label": "반환받을 계좌", "default": "○○은행 000-0000-0000 (예금주: 홍길동)"}, {"key": "notice_date", "label": "통지서 작성일", "default": "2026년 12월 10일"}], "body": "제 목: 임대차계약 해제 통지 및 계약금 반환 청구\n\n수신: {recipient_name} (주소: {recipient_addr})\n발신: {sender_name} (주소: {sender_addr}, 연락처: {sender_tel})\n작성일: {notice_date}\n\n1. 발신인 {sender_name}은(는) {contract_date} 수신인 {recipient_name}과(와) 소재지 {property_addr}에 관하여 임대차계약을 체결하고, 계약금으로 {deposit_paid}을 지급하였습니다.\n\n2. 위 계약에는 다음과 같은 특약이 포함되어 있습니다(또는 계약 당시 다음과 같이 약정하였습니다).\n - 해제 사유: {rescind_reason}\n\n3. 위 사유는 계약 당시 특약으로 정한 해제 사유에 해당하고, 수신인의 귀책사유로 계약을 유지할 수 없게 된 것이므로, 「민법」 제543조·제544조에 따라 본 통지가 수신인에게 도달한 때 위 임대차계약을 해제합니다(해제 효력 발생일: {rescind_date}).\n\n4. 수신인은 발신인에게 지급받은 계약금 {deposit_paid}을 {return_deadline}까지 아래 계좌로 반환하여 주시기 바랍니다. 계약 체결·해제 과정에서 발신인에게 발생한 중개보수 등 손해가 있는 경우에는 이를 함께 청구할 수 있음을 알려드립니다.\n반환 계좌: {bank_account}\n\n5. 위 기한까지 반환하지 않으면 소송·지급명령 등 법적 절차를 진행할 것임을 통지합니다. 본 통지서는 우편 내용증명으로 발송합니다."}, {"id": "renewal_request", "title": "계약갱신요구권 행사 통지", "short": "만기 6~2개월 전 — 1회에 한해 2년 더, 5% 범위 내 증액만 가능", "fields": [{"key": "sender_name", "label": "임차인 성명", "default": "홍길동"}, {"key": "sender_addr", "label": "임차인 주소(목적물 주소)", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "sender_tel", "label": "임차인 연락처", "default": "010-0000-0000"}, {"key": "recipient_name", "label": "임대인 성명", "default": "김임대"}, {"key": "recipient_addr", "label": "임대인 주소(등기부상 주소)", "default": "서울시 ○○구 ○○로 00"}, {"key": "property_addr", "label": "임대차 목적물 주소", "default": "서울시 ○○구 ○○로 00, 000호"}, {"key": "contract_date", "label": "현 임대차계약 체결일", "default": "2025년 3월 1일"}, {"key": "start_date", "label": "현 임대차 시작일", "default": "2025년 4월 1일"}, {"key": "end_date", "label": "현 임대차 만료일", "default": "2027년 3월 31일"}, {"key": "new_start_date", "label": "갱신 시작일", "default": "2027년 4월 1일"}, {"key": "new_end_date", "label": "갱신 만료일(2년 후)", "default": "2029년 3월 31일"}, {"key": "deposit", "label": "보증금", "default": "300,000,000원"}, {"key": "monthly_rent", "label": "월세(없으면 '없음')", "default": "없음"}, {"key": "notice_date", "label": "통지서 작성일", "default": "2027년 1월 15일"}], "body": "제 목: 계약갱신요구권 행사 통지\n\n수신: {recipient_name} (주소: {recipient_addr})\n발신: {sender_name} (주소: {sender_addr}, 연락처: {sender_tel})\n작성일: {notice_date}\n\n1. 임차인 {sender_name}은(는) 임대인 {recipient_name}과(와) {contract_date} 소재지 {property_addr}에 관하여 보증금 {deposit}, 월세 {monthly_rent}, 임대차기간 {start_date}부터 {end_date}까지로 임대차계약을 체결하여 거주하고 있습니다.\n\n2. 본인은 「주택임대차보호법」 제6조의3 제1항에 따라 위 임대차계약의 갱신을 요구합니다. 본 통지는 같은 법 제6조 제1항 전단에서 정한 기간(임대차기간이 끝나기 6개월 전부터 2개월 전까지) 이내에 임대인에게 도달하도록 발송합니다.\n\n3. 갱신 조건은 전 임대차와 동일한 조건(보증금 {deposit}, 월세 {monthly_rent})이며, 갱신되는 임대차의 존속기간은 {new_start_date}부터 {new_end_date}까지 2년입니다. 차임과 보증금의 증감은 같은 법 제7조에서 정한 범위(각 5% 이내)에서 협의할 수 있습니다.\n\n4. 위 요구에 대하여 정당한 사유 없이 거절하거나, 임대차계약을 갱신하지 않겠다는 통지를 하시는 경우에는 그 거절 사유를 구체적으로 서면 통지하여 주시기 바랍니다. 같은 법 제6조의3 제1항 단서의 거절 사유가 없는 경우 임대인은 갱신 요구를 거절할 수 없습니다.\n\n5. 본 통지서는 우편 내용증명으로 발송합니다."}];
+
+/* ---------------- 계산 로직 (Python calc.py와 동일) ---------------- */
+function won(n){ n = Math.round(Number(n)||0); return n.toLocaleString('ko-KR'); }
+function man(n){ return Math.round(Number(n)||0).toLocaleString('ko-KR') + '만원'; }
+function toManwon(n){ return Math.round(Number(n)||0); } // 입력은 만원 단위
+function priorityRepayment(deposit, houseValue, region, schedule){
+  var tiers = NUM.priorities[schedule].tiers[region];
+  var out = {eligible:false, amount:0, cap:tiers.amount, depositCap:tiers.deposit_cap, limitedBy:'—', half:Math.floor(houseValue/2)};
+  if (deposit <= 0 || houseValue <= 0) { out.limitedBy = '입력값'; return out; }
+  if (deposit > tiers.deposit_cap) { out.limitedBy = '소액임차인 아님'; return out; }
+  var cand = [['지역 한도', tiers.amount], ['보증금', deposit], ['주택가액 1/2', out.half]];
+  var best = cand[0];
+  for (var i=1;i<cand.length;i++){ if (cand[i][1] < best[1]) best = cand[i]; }
+  out.eligible = true; out.amount = best[1]; out.limitedBy = best[0];
+  return out;
+}
+function hugCheck(deposit, senior, marketPrice, opt){
+  opt = opt || {};
+  var isMetro = opt.isMetro !== false;
+  var housingType = opt.housingType || 'apartment';
+  var publicPrice = Number(opt.publicPrice)||0;
+  var monthlyRent = Number(opt.monthlyRent)||0;
+  var H = NUM.hug;
+  var hugDeposit = deposit;
+  if (monthlyRent > 0) hugDeposit = Math.round(deposit + monthlyRent*12/H.conversion_rate);
+  var hugPrice = marketPrice;
+  if ((housingType === 'villa' || housingType === 'house') && publicPrice > 0) hugPrice = Math.round(publicPrice * H.public_mult);
+  var cap = isMetro ? H.deposit_cap_metro : H.deposit_cap_non_metro;
+  var limit = Math.floor(hugPrice * H.ltv) - senior;
+  var total = hugDeposit + senior;
+  var checks = {
+    depositCap: hugDeposit <= cap,
+    ltv: total <= Math.floor(hugPrice * H.ltv),
+    senior: senior <= Math.floor(hugPrice * H.senior_cap)
+  };
+  var seniorCaution = checks.senior && senior > Math.floor(hugPrice * H.senior_caution);
+  var public126 = null;
+  if ((housingType === 'villa' || housingType === 'house') && publicPrice > 0) public126 = total <= Math.floor(publicPrice * H.public_126);
+  var eligible = checks.depositCap && checks.ltv && checks.senior && (public126 !== false) && hugDeposit > 0 && hugPrice > 0;
+  return {hugDeposit:hugDeposit, hugPrice:hugPrice, depositCap:cap, limit:limit, margin:limit-hugDeposit, total:total,
+          checks:checks, seniorCaution:seniorCaution, public126:public126, eligible:eligible};
+}
+function conversionRate(baseRate){ return Math.min(10, Math.round((Number(baseRate)+2)*10000)/10000); }
+function riskAssessment(deposit, senior, marketPrice, opt){
+  opt = opt || {};
+  if (marketPrice <= 0) return null;
+  var exposure = deposit + senior;
+  var ratioTotal = exposure / marketPrice;
+  var ratioDeposit = deposit / marketPrice;
+  var margin = marketPrice - senior - deposit;
+  var grades = [[0.60,1,'안전','여유 있음'],[0.70,2,'주의','소액 여유'],[0.80,3,'경고','하락에 취약'],[0.90,4,'위험','하락 시 즉시 역전'],[Infinity,5,'매우 위험','깡통 위험']];
+  var level=5, label='매우 위험', desc='깡통 위험';
+  for (var i=0;i<grades.length;i++){ if (ratioTotal <= grades[i][0]) { level=grades[i][1]; label=grades[i][2]; desc=grades[i][3]; break; } }
+  var reasons = [];
+  if (margin < 0){ level=5; label='매우 위험'; desc='깡통(보증금 > 시세 − 선순위)'; reasons.push('시세에서 선순위채권과 내 보증금을 빼면 마이너스입니다.'); }
+  if (ratioDeposit >= 0.80) reasons.push('전세가율(보증금÷시세)이 ' + (ratioDeposit*100).toFixed(1) + '%로 80% 이상입니다.');
+  else if (ratioDeposit >= 0.70) reasons.push('전세가율이 ' + (ratioDeposit*100).toFixed(1) + '%로 70% 이상입니다.');
+  if (senior > 0) reasons.push('선순위채권이 시세의 ' + (senior/marketPrice*100).toFixed(1) + '%입니다. 등기부 을구 채권최고액을 확인하세요.');
+  var hug = hugCheck(deposit, senior, marketPrice, opt);
+  if (!hug.eligible) reasons.push('HUG 전세반환보증 기준(90%·선순위 60%·보증금 한도)에 걸립니다.');
+  var pri = priorityRepayment(deposit, marketPrice, opt.region || 'seoul', opt.schedule || 'current');
+  if (deposit > 0 && !pri.eligible) reasons.push('소액임차인 최우선변제 대상 보증금 상한을 넘습니다.');
+  else if (pri.eligible) reasons.push('소액임차인 최우선변제 해당: 최대 ' + won(pri.amount) + '원(배당 때 한도).');
+  if (!reasons.length) reasons.push('전세가율·선순위·보증보험 기준 모두 여유가 있습니다.');
+  return {ratioTotal:ratioTotal, ratioDeposit:ratioDeposit, exposure:exposure, margin:margin, level:level, label:label, desc:desc,
+          reasons:reasons, hug:hug, priority:pri};
+}
+function brokerageFee(dealType, price, deposit, monthly){
+  var amount, brackets;
+  if (dealType === 'sale'){ amount = Math.floor(price); brackets = NUM.saleBrackets; }
+  else {
+    if (monthly > 0){ amount = Math.floor(deposit + monthly*100); if (amount < 50000000) amount = Math.floor(deposit + monthly*70); }
+    else amount = Math.floor(price || deposit);
+    brackets = NUM.leaseBrackets;
+  }
+  if (amount <= 0) return {amount:0, rate:0, cap:null, fee:0, vat:0, total:0, vat4:0, total4:0};
+  var rate=0, cap=null;
+  for (var i=0;i<brackets.length;i++){
+    var b = brackets[i];
+    if (b[0] === null || amount < b[0]) { rate=b[1]; cap=b[2]; break; }
+  }
+  var raw = Math.floor(amount * rate);
+  var fee = (cap === null ? raw : Math.min(raw, cap));
+  var vat = Math.floor(fee*0.10), vat4 = Math.floor(fee*0.04);
+  return {amount:amount, rate:rate, cap:cap, fee:fee, vat:vat, total:fee+vat, vat4:vat4, total4:fee+vat4};
+}
+function depositToMonthly(oldDep, newDep, baseRate, asked){
+  var rate = conversionRate(baseRate);
+  var converted = Math.max(0, Math.floor(oldDep) - Math.floor(newDep));
+  var capExact = converted * rate/100 / 12;
+  var out = {rate:rate, converted:converted, monthlyCap:Math.floor(capExact + 1e-9), monthlyCapExact:capExact};
+  if (asked !== undefined && asked !== null && converted > 0){
+    var eff = asked * 12 / converted * 100;
+    out.asked = asked; out.effectiveRate = eff; out.excess = Math.max(0, Math.round(asked - capExact)); out.over = asked > capExact + 1e-9;
+  }
+  return out;
+}
+function monthlyToDeposit(deposit, monthly, baseRate){
+  var rate = conversionRate(baseRate);
+  var extra = rate ? monthly*12/(rate/100) : 0;
+  return {rate:rate, extra:Math.round(extra), convertedDeposit:Math.round(deposit+extra)};
+}
+
+/* ---------------- 유틸 ---------------- */
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = Number($(id).value); return isFinite(v) ? v : 0; }
+function pct(x){ return (x*100).toFixed(1) + '%'; }
+function eokStr(wonVal){ // 원 → "3억 1,500만원" 스타일
+  var eok = Math.floor(wonVal/100000000), man = Math.floor((wonVal%100000000)/10000);
+  var s = '';
+  if (eok) s += eok.toLocaleString('ko-KR') + '억 ';
+  if (man) s += man.toLocaleString('ko-KR') + '만 ';
+  return (s || '0') + '원';
+}
+
+/* ---------------- 탭 ---------------- */
+var tabs = document.querySelectorAll('nav.tabs button');
+var panels = document.querySelectorAll('.panel');
+function showTab(n){
+  tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.p === String(n) ? 'true' : 'false'); });
+  panels.forEach(function(p){ p.classList.toggle('on', p.id === 'panel'+n); });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+tabs.forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.p); }); });
+
+/* ---------------- PANEL 1 ---------------- */
+var EXAMPLES = {
+  seoul: {price:40000, public:25000, senior:0, deposit:15000, monthly:0, type:'apartment', region:'seoul', schedule:'current', metro:'1'},
+  villa: {price:30000, public:20000, senior:2000, deposit:24000, monthly:0, type:'villa', region:'seoul', schedule:'current', metro:'1'},
+  boom:  {price:30000, public:16000, senior:12000, deposit:22000, monthly:0, type:'villa', region:'seoul', schedule:'current', metro:'1'}
+};
+function applyExample(k){
+  var e = EXAMPLES[k];
+  $('p1_price').value = e.price; $('p1_public').value = e.public; $('p1_senior').value = e.senior;
+  $('p1_deposit').value = e.deposit; $('p1_monthly').value = e.monthly; $('p1_type').value = e.type;
+  $('p1_region').value = e.region; $('p1_schedule').value = e.schedule; $('p1_metro').value = e.metro;
+  calcP1();
+}
+document.querySelectorAll('[data-ex]').forEach(function(b){ b.addEventListener('click', function(){ applyExample(b.dataset.ex); }); });
+
+function calcP1(){
+  var price = toManwon(num('p1_price'))*10000;
+  var pub = toManwon(num('p1_public'))*10000;
+  var senior = toManwon(num('p1_senior'))*10000;
+  var deposit = toManwon(num('p1_deposit'))*10000;
+  var monthly = toManwon(num('p1_monthly'))*10000;
+  var region = $('p1_region').value, schedule = $('p1_schedule').value;
+  var isMetro = $('p1_metro').value === '1', type = $('p1_type').value;
+  var badge = $('p1_badge');
+  if (price <= 0){ badge.className='badge'; badge.textContent='매매시세를 입력하세요'; return; }
+  var r = riskAssessment(deposit, senior, price, {region:region, schedule:schedule, isMetro:isMetro, housingType:type, publicPrice:pub, monthlyRent:monthly});
+  if (!r) return;
+  badge.className = 'badge g' + r.level;
+  badge.innerHTML = '<span>' + r.label + '</span>&nbsp;<small>' + r.desc + '</small>';
+  $('p1_r1').textContent = pct(r.ratioDeposit);
+  $('p1_r1s').textContent = '보증금 ' + eokStr(deposit);
+  $('p1_r2').textContent = pct(r.ratioTotal);
+  $('p1_r3').textContent = (r.margin >= 0 ? '' : '−') + eokStr(Math.abs(r.margin)).replace('원','');
+  $('p1_r3').textContent = (r.margin < 0 ? '−' : '') + eokStr(Math.abs(r.margin));
+  $('p1_r4').textContent = r.priority.eligible ? eokStr(r.priority.amount) : '해당 없음';
+  $('p1_r4s').textContent = r.priority.eligible ? ('한도 ' + eokStr(r.priority.cap) + ' · ' + r.priority.limitedBy) : ('보증금 상한 ' + eokStr(r.priority.depositCap) + ' 초과');
+  // HUG checks
+  var h = r.hug, ul = $('p1_checks'); ul.innerHTML = '';
+  function add(ok, text){ var li = document.createElement('li'); li.className = ok ? 'ok' : 'no';
+    li.innerHTML = '<span class="mk">' + (ok ? '✓' : '✗') + '</span><span>' + text + '</span>'; ul.appendChild(li); }
+  add(h.checks.depositCap, '보증금 한도: ' + eokStr(h.hugDeposit) + (monthly > 0 ? ' (월세 6.5% 환산)' : '') + ' ≤ ' + eokStr(h.depositCap) + (isMetro ? ' (수도권)' : ' (수도권 외)'));
+  add(h.checks.ltv, '보증금 + 선순위 ≤ HUG 주택가격 × 90% — ' + eokStr(h.total) + ' / ' + eokStr(Math.floor(h.hugPrice*0.9)));
+  add(h.checks.senior, '선순위채권 ≤ HUG 주택가격 × 60% — ' + eokStr(senior) + ' / ' + eokStr(Math.floor(h.hugPrice*0.6)));
+  if (h.seniorCaution){ var li=document.createElement('li'); li.className='warn';
+    li.innerHTML='<span class="mk">!</span><span>선순위가 HUG 주택가격의 54~60% 구간입니다. 안내에 따라 ‘주택가액(90%)의 60%’ 기준을 쓰는 경우가 있으니 HUG 1566-9009에 확인하세요.</span>'; ul.appendChild(li); }
+  if (h.public126 !== null){ add(h.public126, '공시가격 126% 기준(비아파트): ' + eokStr(h.total) + ' ≤ ' + eokStr(Math.floor(pub*1.26))); }
+  var sum = 'HUG 인정 주택가격 ' + eokStr(h.hugPrice) + ' · 보증한도 = 주택가격×90% − 선순위 = ' + eokStr(h.limit) + ' · 보증 여유 ' + eokStr(h.margin) + ' → ';
+  sum += h.eligible ? '<b style="color:#1E6B4F">가입 가능 범위(추정)</b>' : '<b style="color:#B03A22">가입 불가 위험 — 사전한도심사·HUG 확인</b>';
+  $('p1_hugsum').innerHTML = sum;
+  var rl = $('p1_reasons'); rl.innerHTML = '';
+  r.reasons.forEach(function(s){ var li = document.createElement('li'); li.textContent = s; rl.appendChild(li); });
+}
+['p1_price','p1_public','p1_senior','p1_deposit','p1_monthly','p1_type','p1_region','p1_schedule','p1_metro'].forEach(function(id){
+  $(id).addEventListener('input', calcP1); $(id).addEventListener('change', calcP1);
+});
+
+/* ---------------- PANEL 2 ---------------- */
+function calcP2(){
+  var deal = $('p2_deal').value;
+  var price = toManwon(num('p2_price'))*10000;
+  var dep = toManwon(num('p2_dep'))*10000;
+  var mon = toManwon(num('p2_mon'))*10000;
+  var f = brokerageFee(deal, price, dep, mon);
+  var out = $('p2_fee_out'), chk = $('p2_fee_checks'); chk.innerHTML = '';
+  if (f.amount <= 0){ out.textContent = '금액을 입력하세요'; return; }
+  out.innerHTML = '거래금액 <b>' + won(f.amount) + '원</b> (' + eokStr(f.amount) + ')' + (mon > 0 ? ' · 월세 환산 포함' : '') +
+    '<br>상한요율 <b>' + (f.rate*100).toFixed(1) + '%</b>' + (f.cap ? ' · 한도액 ' + won(f.cap) + '원' : ' · 한도액 없음') +
+    '<br>중개보수 상한 <b>' + won(f.fee) + '원</b> · 부가세(일반 10%) ' + won(f.vat) + '원 → 합계 <b>' + won(f.total) + '원</b>' +
+    '<br>간이과세(4%) 참고: 부가세 ' + won(f.vat4) + '원 → 합계 ' + won(f.total4) + '원';
+  function add(ok, text){ var li=document.createElement('li'); li.className = ok ? 'ok':'warn';
+    li.innerHTML='<span class="mk">'+(ok?'✓':'!')+'</span><span>'+text+'</span>'; chk.appendChild(li); }
+  add(true, '이 금액은 <b>한쪽 당사자</b>가 내는 상한입니다. 임대인과 임차인이 각각 부담합니다.');
+  if (mon > 0){
+    var conv100 = dep + mon*100;
+    if (conv100 < 50000000) add(false, '보증금+월세×100 = ' + won(conv100) + '원으로 5천만 원 미만 → 보증금+월세×70 = ' + won(dep+mon*70) + '원으로 재산정했습니다.');
+    else add(true, '월세 환산: 보증금 + 월세×100 = ' + won(conv100) + '원.');
+  }
+  if (f.cap) add(true, '한도액 ' + won(f.cap) + '원이 적용됩니다(계산액과 한도 중 작은 금액).');
+  add(true, '상한요율은 최고 한도이며, 중개사와 협의해 그 이하로 정할 수 있습니다.');
+
+  var base = Number($('p2_base').value);
+  var rate = conversionRate(base); $('p2_rate').textContent = rate.toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + '%';
+  var oldD = toManwon(num('p2_old'))*10000, newD = toManwon(num('p2_new'))*10000, ask = toManwon(num('p2_ask'))*10000;
+  var c = depositToMonthly(oldD, newD, base, ask > 0 ? ask : undefined);
+  var co = $('p2_conv_out'), cc = $('p2_conv_checks'); cc.innerHTML = '';
+  co.innerHTML = '법정 전환율 <b>' + rate + '%</b> (기준금리 ' + base + '% + 2%p, 연 10% 이하) · 전환 대상 보증금 <b>' + eokStr(c.converted) + '</b>' +
+    '<br>월세 상한 = ' + eokStr(c.converted) + ' × ' + rate + '% ÷ 12 = <b>' + won(c.monthlyCap) + '원</b>' +
+    (c.asked !== undefined ? '<br>집주인 제안 ' + won(c.asked) + '원 → 실효 전환율 <b>' + c.effectiveRate.toFixed(2) + '%</b> · ' + (c.over ? '<b style="color:#B03A22">한도 초과(월 ' + won(c.excess) + '원 초과)</b>' : '<b style="color:#1E6B4F">상한 이내</b>') : '');
+  if (c.converted <= 0){ var li=document.createElement('li'); li.className='warn'; li.innerHTML='<span class="mk">!</span><span>바꿀 보증금이 기존 보증금보다 크거나 같으면 전환되는 금액이 없습니다.</span>'; cc.appendChild(li); }
+  if (c.asked !== undefined){
+    var li2=document.createElement('li'); li2.className = c.over ? 'no' : 'ok';
+    li2.innerHTML='<span class="mk">'+(c.over?'✗':'✓')+'</span><span>' + (c.over ? '제안 월세가 법정 상한을 ' + won(c.excess) + '원 초과합니다. 초과분은 반환을 청구할 수 있습니다(주임법 제10조의2).' : '제안 월세가 법정 상한 이내입니다.') + '</span>'; cc.appendChild(li2);
+  }
+  var m = monthlyToDeposit(toManwon(num('p2_m2d_dep'))*10000, toManwon(num('p2_m2d_mon'))*10000, base);
+  $('p2_m2d_out').innerHTML = '환산 보증금(참고) <b>' + won(m.convertedDeposit) + '원</b> (' + eokStr(m.convertedDeposit) + ') · 추가 ' + won(m.extra) + '원';
+}
+['p2_deal','p2_price','p2_dep','p2_mon','p2_base','p2_old','p2_new','p2_ask','p2_m2d_dep','p2_m2d_mon'].forEach(function(id){
+  $(id).addEventListener('input', calcP2); $(id).addEventListener('change', calcP2);
+});
+
+/* ---------------- PANEL 3 ---------------- */
+var curT = 0, tplValues = {};
+function renderTplFields(idx){
+  curT = idx; tplValues = {};
+  var t = TEMPLATES[idx];
+  $('tpl_title').textContent = '항목 입력 · ' + t.title;
+  $('tpl_short').textContent = t.short;
+  var box = $('tpl_fields'); box.innerHTML = '';
+  t.fields.forEach(function(f){
+    var wrap = document.createElement('div'); wrap.className = 'field';
+    var lb = document.createElement('label'); lb.textContent = f.label; lb.setAttribute('for', 'tf_' + f.key);
+    var inp = document.createElement('input'); inp.type = 'text'; inp.id = 'tf_' + f.key; inp.value = f.default; inp.autocomplete = 'off';
+    inp.addEventListener('input', function(){ tplValues[f.key] = inp.value; renderTpl(); });
+    wrap.appendChild(lb); wrap.appendChild(inp); box.appendChild(wrap);
+    tplValues[f.key] = f.default;
+  });
+  document.querySelectorAll('#tpl_buttons .tbtn').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.t) === idx); });
+  renderTpl();
+}
+function renderTpl(){
+  var t = TEMPLATES[curT], text = t.body;
+  for (var k in tplValues){ text = text.split('{' + k + '}').join(tplValues[k] || ''); }
+  $('tpl_out').textContent = text;
+}
+document.querySelectorAll('#tpl_buttons .tbtn').forEach(function(b){ b.addEventListener('click', function(){ renderTplFields(Number(b.dataset.t)); }); });
+$('tpl_copy').addEventListener('click', function(){
+  var text = $('tpl_out').textContent;
+  function done(){ var old = $('tpl_copy').textContent; $('tpl_copy').textContent = '복사됨'; setTimeout(function(){ $('tpl_copy').textContent = old; }, 1400); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta);
+}
+$('tpl_print').addEventListener('click', function(){
+  $('printArea').textContent = $('tpl_out').textContent;
+  window.print();
+});
+window.addEventListener('afterprint', function(){ $('printArea').textContent = ''; });
+
+/* ---------------- PANEL 4 ---------------- */
+var KEY = 'jeonseShieldChecklistV1';
+var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk input[type=checkbox]'));
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+function updateChk(group){
+  var list = boxes.filter(function(b){ return b.dataset.k.indexOf(group) === 0; });
+  var cnt = list.filter(function(b){ return b.checked; }).length;
+  var pct = list.length ? Math.round(cnt/list.length*100) : 0;
+  $('prog_' + group).style.width = pct + '%';
+  $('cnt_' + group).textContent = cnt + ' / ' + list.length + ' (' + pct + '%)';
+}
+boxes.forEach(function(b){
+  if (state[b.dataset.k]) b.checked = true;
+  b.addEventListener('change', function(){
+    state[b.dataset.k] = b.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved_' + b.dataset.k.slice(0,2)).textContent = '저장됨 ' + new Date().toLocaleTimeString('ko-KR', {hour:'2-digit',minute:'2-digit'}); } catch(e){}
+    updateChk(b.dataset.k.slice(0,2));
+  });
+});
+document.querySelectorAll('.subtabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.subtabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.chksec').forEach(function(s){ s.classList.toggle('on', s.id === 'chk_' + b.dataset.c); });
+  });
+});
+$('chk_reset').addEventListener('click', function(){
+  if (!confirm('이 브라우저에 저장된 체크를 모두 지울까요?')) return;
+  state = {}; try { localStorage.removeItem(KEY); } catch(e){}
+  boxes.forEach(function(b){ b.checked = false; });
+  updateChk('c1'); updateChk('c2');
+});
+updateChk('c1'); updateChk('c2');
+
+/* 검증용 노출(읽기 전용 계산 함수) */
+window.__JSD = {priorityRepayment:priorityRepayment, hugCheck:hugCheck, riskAssessment:riskAssessment,
+  brokerageFee:brokerageFee, conversionRate:conversionRate, depositToMonthly:depositToMonthly, monthlyToDeposit:monthlyToDeposit};
+
+/* 초기화 */
+calcP1(); calcP2(); renderTplFields(0);
+})();
+</script>
+</body>
+</html>
