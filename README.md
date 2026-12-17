@@ -8,16 +8,19 @@ SoloBiz Tools is the digital-goods label of KORENART (Song Junghwa), a global di
 
 The files are plain HTML tools, PDF/EPUB books and MP3 audio, so they open on a phone or a PC, offline, with no login and no tracking.
 
-## What is in the catalog (86 titles)
+## What is in the catalog
 
-| Family | Titles | Languages | Launch price |
-|---|---|---|---|
-| Micro-tools kits (cost, break-even, VAT, quotes, receivables, time) | 21 | KO · EN | ₩2,900–4,900 / $2.99–4.99 |
-| Business & investing ebooks (pricing, contracts, cash flow, ETF, first-year numbers) | 19 | KO · EN · JA · ZH | ₩2,900–4,900 / $2.99–4.99 / ¥300–500 |
-| Health & food ebooks (blood sugar, blood pressure, lipids, aging, Korean/Chinese/Western/world cooking) | 8 | KO · EN | ₩2,900–4,900 / $2.99–4.99 |
-| 4-language picture-book audio (11 fairy tales, KR/EN/JA/ZH, with coloring pages) | 11 | KO · EN · JA · ZH | ₩2,900 single / 4,900 four-language |
-| Everyday phrase audio book (8 situations, 40 sentences, 40 words) | 1 | KO · EN · JA · ZH | ₩2,900 |
-| New titles (side-income tracker, SNS first 10k, meal prep, home baking, salary split, eldercare, ETF dividend, contract basics …) | 26 | KO · EN · JA · ZH | ₩2,900–4,900 / $2.99–4.99 |
+The catalogue keeps growing — the current, complete list is always at https://korenart.kr/store/.
+
+| Family | Languages | Launch price |
+|---|---|---|
+| Micro-tools kits (cost, break-even, VAT, quotes, receivables, time) | KO · EN | ₩2,900–4,900 / $2.99–4.99 |
+| Business & investing ebooks (pricing, contracts, cash flow, ETF, first-year numbers) | KO · EN · JA · ZH | ₩2,900–4,900 / $2.99–4.99 / ¥300–500 |
+| Health & food ebooks (blood sugar, blood pressure, lipids, aging, Korean/Chinese/Western/world cooking) | KO · EN | ₩2,900–4,900 / $2.99–4.99 |
+| 4-language picture-book audio (fairy tales, KR/EN/JA/ZH, with printable picture books and coloring pages) | KO · EN · JA · ZH | ₩2,900 single / 4,900 four-language |
+| Everyday phrase audio book (8 situations, 40 sentences, 40 words) | KO · EN · JA · ZH | ₩2,900 |
+| Exam-prep sets (offline CBT + cheat sheets for Korean, Japanese and IT certificates) | KO · JP · EN | ₩4,900 / $4.99 / ¥500 |
+| New arrivals (side-income tracker, SNS first 10k, meal prep, home baking, salary split, eldercare, ETF dividend, contract basics …) | KO · EN · JA · ZH | ₩2,900–4,900 / $2.99–4.99 |
 
 Free samples (same production standard as the paid titles):
 
