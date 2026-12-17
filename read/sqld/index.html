@@ -272,6 +272,11 @@ main{padding:0 0 96px}
 .page td.nw,.page th.nw{white-space:nowrap}
 @media(max-width:560px){ .page table.t{font-size:.8em} }
 @media(max-width:560px) and (min-width:1px){ .page .tw.xwide table{font-size:.78em} }
+/* 2단 그리드는 폰에서 1단으로 자연스럽게 접히게 (인쇄용 1fr 1fr 고정 해제) */
+.page .pv-grid,.page .memo-grid,.page .patwrap{grid-template-columns:repeat(auto-fit,minmax(230px,1fr)) !important}
+.page .pv-grid>*,.page .memo-grid>*,.page .patwrap>*{min-width:0}
+.page .calcrow{flex-wrap:wrap;gap:.3em 1em}
+.page .calcrow>*{min-width:0}
 .page table.t th,.page table.t td{padding:.45em .52em}
 
 .coverp{max-width:780px;margin:0 auto;padding:1.4em 1em 2.5em}
@@ -300,7 +305,8 @@ main{padding:0 0 96px}
 .endp a.card small{display:block;font-family:var(--sans);color:var(--muted);font-size:.78em;margin-top:.2em}
 
 .botbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:.28em;
- background:var(--paper);border-top:1px solid var(--rule);padding:.34em .45em calc(.34em + env(safe-area-inset-bottom));
+ background:var(--paper);border-top:1px solid var(--rule);
+ padding:.34em max(.45em, calc((100vw - 780px) / 2)) calc(.34em + env(safe-area-inset-bottom));
  box-shadow:0 -2px 12px rgba(0,0,0,.10)}
 .botbar button,.botbar a{font-family:var(--sans);font-weight:800;font-size:.8em;color:var(--ink2);
  background:rgba(128,128,128,.10);border:none;border-radius:9px;padding:.62em .5em;cursor:pointer;
@@ -2023,6 +2029,7 @@ COMMIT;</span>
     document.getElementById('next').disabled=(i===pages.length-1);
     if(scroll!==false) window.scrollTo(0,0);
     try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){}
+    if(typeof fitBar==='function'){ fitBar(); setTimeout(fitBar,60); setTimeout(fitBar,320); }
   }
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg;
     t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },1000); }
@@ -2076,6 +2083,21 @@ COMMIT;</span>
     var dx=e.clientX-mx, dy=e.clientY-my;
     if(Math.abs(dx)>90 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0) show(st.idx+1); else show(st.idx-1); }
   });
+
+  /* 하단 바를 '지금 보이는 화면' 바닥에 붙인다 — 폰 브라우저 주소창이 내려와도 가려지지 않게 */
+  function fitBar(){
+    var bar=document.querySelector('.botbar'); if(!bar) return;
+    var vv=window.visualViewport, off=0;
+    if(vv) off=Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    bar.style.bottom=off+'px';
+  }
+  fitBar();
+  window.addEventListener('resize', fitBar);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitBar, 250); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', fitBar);
+    window.visualViewport.addEventListener('scroll', fitBar);
+  }
 
   var byId=-1;
   if(location.hash){
