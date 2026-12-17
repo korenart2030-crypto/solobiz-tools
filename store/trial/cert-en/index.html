@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1521">
+<title>AWS CLF-C02 CBT — free 15-question demo</title>
+<style>
+:root{
+  --navy:#0E1521; --paper:#FCFAF5; --ink:#12161F; --ink2:#2B3442;
+  --rule:#DDD5C6; --accent:#B23A26; --accent-soft:#F6E7E1; --teal:#0D5349; --teal-soft:#E3EFEC;
+  --muted:#6A6457; --ok:#1C7A4A; --ok-soft:#E5F1E9; --warn:#B7791F;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     font-size:15px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+.app{max-width:780px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F3E9;padding:11px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:10.5px;color:#B9C3D0;letter-spacing:0;margin-top:1px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16.5px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.65}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:13px}
+h2{font-size:17px;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:13.5px;margin:14px 0 5px;color:var(--teal);letter-spacing:.01em}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:12.8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:12px 15px;font-weight:700;font-size:14.5px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:11px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:9px 5px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.banner{border-radius:12px;padding:15px;margin-bottom:13px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0D5349,#16795F)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B23A26)}
+.banner .big{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.banner small{color:rgba(255,255,255,.82);font-size:12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:10.5px}
+.qtext{font-size:15.5px;font-weight:700;line-height:1.5;margin:4px 0 12px;letter-spacing:-.005em}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:11px;margin-bottom:7px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.opt .no{flex:0 0 21px;height:21px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:11.5px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F4F6FA}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .no{background:var(--accent);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:780px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:11px}
+.pill{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:10.5px;
+             font-weight:700;color:var(--ink2);padding:0}
+.grid button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid{grid-template-columns:repeat(7,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:12px;padding-top:11px;font-size:13.6px;line-height:1.6}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:11.5px;color:var(--muted);margin-top:7px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:5px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.no{background:var(--accent-soft);color:#7A2A18}
+.tag.multi{background:#EDEAF6;color:#4A3D7A}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--rule);padding:7px 5px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:11.5px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+td .bar{height:6px;border-radius:3px;background:var(--accent)}
+td .barwrap{background:#EFEADD;border-radius:3px;overflow:hidden;height:6px;margin-top:4px}
+.banner .dom{font-size:12px;margin-top:4px;color:rgba(255,255,255,.9)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:9px 14px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:54px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px;margin-bottom:12px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:11px;margin-bottom:9px;background:#fff}
+.qitem .qt{font-size:13.5px;font-weight:700;line-height:1.45}
+.qitem .qm{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.domcard{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
+.domcard b{font-size:13.5px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:22px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">CLF-C02 CBT · free demo<small id="modeLabel">15 questions · free sample of the full simulator</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="exam">Exam</button>
+    <button data-tab="practice">Practice</button>
+    <button data-tab="wrong">Notebook <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:11px;letter-spacing:.14em;opacity:.8">OFFLINE CBT SIMULATOR</div>
+        <div class="big">15-question demo</div>
+        <small>This is the free sample. The paid set has all 65 questions and the full 90-minute mock.</small>
+        <div class="dom" id="homeDomainLine"></div>
+      </div>
+      <div class="card">
+        <h2>How do you want to practise?</h2>
+        <p class="muted">Works with no internet. Progress is stored in this browser only.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">Start the 15-question demo</button>
+        <div style="height:9px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">Resume exam</button>
+          <button class="btn secondary" id="wrongStart">Practise only what I missed</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>answered</span></div>
+          <div><b id="statScore">–</b><span>last score</span></div>
+          <div><b id="statWrong">0</b><span>in notebook</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Practise by domain</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <p class="muted">· The mock exam gives you 22 minutes; when the timer hits zero it scores automatically.<br>
+        · Multiple-response questions say how many answers to select, and are scored all-or-nothing — exactly like the real exam.<br>
+        · After scoring you get a per-domain report, an estimated scaled score (the pass mark is 700) and one button that practises only the questions you missed.<br>
+        · A question leaves the notebook when you get it right.<br>
+        · Clearing your browser data deletes your stored progress.</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">Reset all progress</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ Back</button>
+      <span class="pill" id="progressPill">1 / 15</span>
+      <button class="btn" id="btnNext">Next ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "d": 1, "dname": "Cloud Concepts", "q": "A two-person startup launches a new pricing experiment every Friday and shuts it down on Monday if it fails. Which benefit of the AWS Cloud does this pattern most directly describe?", "c": ["Agility — resources are provisioned in minutes, so teams can experiment and fail cheaply", "Durability — data is replicated across at least three Availability Zones", "Elasticity — capacity expands and contracts automatically with demand", "Economies of scale — AWS passes volume discounts on to customers"], "a": 0, "multi": false, "pick": 1, "e": "Agility is the ability to try ideas quickly and at low cost: a new environment can be created in minutes and deleted after the experiment. Elasticity (option C) is about automatically adding or removing capacity to match load, which is not what the startup is doing. Durability (A) and economies of scale (D) are real cloud benefits but unrelated to rapid experimentation.", "r": "AWS Exam Guide CLF-C02, Task 1.1 (advantages of agility, high availability, elasticity); AWS 'What is cloud computing' — agility"}, {"no": 2, "d": 1, "dname": "Cloud Concepts", "q": "A sustainability team wants to record, as a design goal, that workloads should minimise their environmental impact. Which pillar of the AWS Well-Architected Framework addresses this?", "c": ["Operational excellence", "Sustainability", "Cost optimization", "Reliability"], "a": 1, "multi": false, "pick": 1, "e": "The Well-Architected Framework has six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. Sustainability focuses on reducing the energy and resources a workload consumes. Cost optimization (C) is about spending, not environmental impact, even though the two often move together.", "r": "AWS Well-Architected Framework — six pillars; AWS Exam Guide CLF-C02, Task 1.2"}, {"no": 3, "d": 1, "dname": "Cloud Concepts", "q": "During a cloud transformation a company discovers that staff lack cloud skills and that business and technical teams do not share a common language. Which AWS Cloud Adoption Framework (AWS CAF) perspective covers this gap?", "c": ["Platform", "Governance", "People", "Operations"], "a": 2, "multi": false, "pick": 1, "e": "AWS CAF organises transformation into six perspectives. People covers culture, organisational change, skills and change management — exactly the gap described. Platform covers architecture and provisioning of technology; Governance covers portfolio and risk; Operations covers running the environment day to day.", "r": "AWS Cloud Adoption Framework (CAF) — six perspectives: Business, People, Governance, Platform, Security, Operations"}, {"no": 4, "d": 1, "dname": "Cloud Concepts", "q": "A legacy ordering application must move to AWS next month with no code changes; the team will run it on Amazon EC2 exactly as it runs today. Which migration strategy is this?", "c": ["Replatform", "Refactor", "Rehost", "Retire"], "a": 2, "multi": false, "pick": 1, "e": "Rehost ('lift and shift') moves an application to the cloud without changing its code — here, straight onto EC2. Replatform makes small optimisations (for example moving to a managed database), refactor re-architects the application, and retire decommissions it.", "r": "AWS migration strategies (the 7 Rs) — rehost, replatform, repurchase, refactor/re-architect, retire, retain, relocate"}, {"no": 16, "d": 2, "dname": "Security and Compliance", "q": "Under the AWS shared responsibility model, who is responsible for installing security patches on the guest operating system of an Amazon EC2 instance?", "c": ["AWS, because EC2 is an AWS service", "The customer, because the customer controls the guest OS", "Both share the task equally", "Neither — patching is automatic for all EC2 instances"], "a": 1, "multi": false, "pick": 1, "e": "EC2 is Infrastructure as a Service: AWS secures the physical hosts, network and hypervisor, and the customer secures everything from the guest OS upward — patching, firewall configuration, application code and data. This is why Amazon Inspector scanning and AWS Systems Manager Patch Manager exist.", "r": "AWS Shared Responsibility Model; AWS Exam Guide CLF-C02, Task 2.1"}, {"no": 17, "d": 2, "dname": "Security and Compliance", "q": "A company runs Amazon RDS for PostgreSQL. Which task does AWS perform on the customer's behalf?", "c": ["Deciding which users may read which tables", "Patching the database engine and the underlying operating system", "Encrypting the data before it is inserted", "Choosing the backup retention period"], "a": 1, "multi": false, "pick": 1, "e": "With a managed service such as RDS, AWS operates the host, the OS and the database engine — including engine patching. The customer still owns data, access control (users, permissions, IAM), encryption choices and configuration such as backup retention. Responsibility shifts with the service model: the more managed the service, the more AWS does.", "r": "AWS Shared Responsibility Model; AWS Exam Guide CLF-C02, Task 2.1 (how responsibilities shift for RDS, Lambda, EC2)"}, {"no": 18, "d": 2, "dname": "Security and Compliance", "q": "An auditor asks for AWS's SOC 2 and ISO 27001 reports. Where can the customer download them on demand?", "c": ["AWS Trusted Advisor", "AWS Artifact", "AWS Config", "AWS CloudTrail"], "a": 1, "multi": false, "pick": 1, "e": "AWS Artifact is the self-service portal for AWS compliance reports and agreements — SOC, ISO, PCI and more — plus the ability to review and accept agreements such as the BAA. Trusted Advisor gives best-practice checks, Config records configuration, CloudTrail records API activity.", "r": "AWS Artifact; AWS Exam Guide CLF-C02, Task 2.2 (identifying where to find AWS compliance information)"}, {"no": 19, "d": 2, "dname": "Security and Compliance", "q": "Which AWS service continuously monitors an account for malicious activity and unauthorised behaviour by analysing CloudTrail events, VPC flow logs and DNS logs with machine learning?", "c": ["Amazon Inspector", "Amazon GuardDuty", "Amazon Macie", "AWS Shield"], "a": 1, "multi": false, "pick": 1, "e": "GuardDuty is a managed threat-detection service: it consumes CloudTrail management and data events, VPC flow logs and DNS logs, and raises findings about compromised instances, credential misuse and reconnaissance. Inspector finds vulnerabilities; Macie finds sensitive data; Shield mitigates DDoS.", "r": "Amazon GuardDuty; AWS Exam Guide CLF-C02, Task 2.2 and 2.4"}, {"no": 36, "d": 3, "dname": "Cloud Technology and Services", "q": "A developer wants to run code that reacts to each uploaded image without provisioning or managing any servers. Which service fits best?", "c": ["AWS Lambda", "Amazon EC2", "AWS Elastic Beanstalk", "Amazon ECS on EC2"], "a": 0, "multi": false, "pick": 1, "e": "Lambda is serverless compute: you supply a function, AWS runs it in response to events such as an S3 upload, scales automatically, and bills per millisecond of execution. EC2 and ECS on EC2 require you to manage instances; Elastic Beanstalk deploys applications onto servers it manages for you but is not event-driven serverless.", "r": "AWS Lambda; AWS Exam Guide CLF-C02, Task 3.3 (serverless compute options)"}, {"no": 37, "d": 3, "dname": "Cloud Technology and Services", "q": "A platform team wants a managed Kubernetes control plane so that it does not operate the cluster's masters itself. Which service provides this?", "c": ["Amazon EKS", "Amazon ECS", "AWS Fargate", "AWS Batch"], "a": 0, "multi": false, "pick": 1, "e": "Amazon Elastic Kubernetes Service runs the Kubernetes control plane for you, and you choose whether worker nodes are EC2 instances or Fargate. ECS is AWS's own orchestrator (not Kubernetes); Fargate is a serverless compute engine used by ECS and EKS; Batch schedules batch jobs.", "r": "Amazon EKS; AWS Exam Guide CLF-C02, Task 3.3 (container options)"}, {"no": 38, "d": 3, "dname": "Cloud Technology and Services", "q": "Which AWS option runs containers without requiring the customer to provision or manage any servers, while still supporting ECS or EKS task definitions?", "c": ["AWS Fargate", "Amazon EC2 Spot Instances", "AWS Lambda", "Amazon Lightsail"], "a": 0, "multi": false, "pick": 1, "e": "Fargate is the serverless compute engine for containers: you specify CPU and memory per task or pod and AWS supplies the capacity. Lambda runs functions rather than long-lived containers, and EC2 requires instance management.", "r": "AWS Fargate; AWS Exam Guide CLF-C02, Task 3.3"}, {"no": 39, "d": 3, "dname": "Cloud Technology and Services", "q": "A retailer wants a conversational chatbot on its website that understands natural language, and a data-science team wants an end-to-end platform to build, train and deploy its own models. Which pair of services fits these two needs?", "c": ["Amazon Lex and Amazon SageMaker AI", "Amazon Polly and Amazon Textract", "Amazon Rekognition and AWS Glue", "Amazon Transcribe and Amazon Athena"], "a": 0, "multi": false, "pick": 1, "e": "Amazon Lex builds conversational interfaces (chatbots and voice bots) with automatic speech recognition and natural language understanding. Amazon SageMaker AI is the managed platform for the whole machine-learning lifecycle: data preparation, training, tuning and deployment. Polly is text-to-speech, Textract extracts text from documents, Rekognition analyses images and video, Transcribe converts speech to text.", "r": "Amazon Lex; Amazon SageMaker AI; AWS Exam Guide CLF-C02, Task 3.7 (AI/ML services — SageMaker AI, Lex)"}, {"no": 58, "d": 4, "dname": "Billing, Pricing, and Support", "q": "A research team runs a fault-tolerant video-encoding job that can be interrupted and restarted, and wants the lowest possible compute price. Which purchase option should it choose?", "c": ["On-Demand Instances", "Reserved Instances", "Spot Instances", "Dedicated Hosts"], "a": 2, "multi": false, "pick": 1, "e": "Spot Instances use spare EC2 capacity at discounts of up to 90% off On-Demand, in exchange for the possibility of interruption with a two-minute notice. They suit batch, rendering, CI and stateless workloads. Reserved Instances and Savings Plans are commitments for steady workloads; Dedicated Hosts are for licensing and isolation.", "r": "Amazon EC2 Spot Instances; AWS EC2 pricing (Spot up to 90% off On-Demand); AWS Exam Guide CLF-C02, Task 4.1"}, {"no": 59, "d": 4, "dname": "Billing, Pricing, and Support", "q": "A company runs a steady production workload 24/7 and can commit for three years. Which TWO options reduce the price compared with On-Demand? (Select TWO.)", "c": ["Savings Plans", "Spot Instances", "Reserved Instances", "Dedicated Instances at On-Demand rates", "Data transfer out credits"], "a": [0, 2], "multi": true, "pick": 2, "e": "Savings Plans (Compute Savings Plans, EC2 Instance Savings Plans, SageMaker AI Savings Plans) and Reserved Instances both exchange a one- or three-year commitment for a lower rate — Savings Plans can save up to 72% versus On-Demand. Spot is cheaper but interruptible, so it is not appropriate for a steady production workload.", "r": "AWS Savings Plans; Amazon EC2 Reserved Instances; AWS EC2 pricing (Savings Plans up to 72%); AWS Exam Guide CLF-C02, Task 4.1"}, {"no": 60, "d": 4, "dname": "Billing, Pricing, and Support", "q": "A software vendor must run its application on physical servers it can see at the socket and core level because its Oracle licence is bound to those cores. Which EC2 option satisfies the licence requirement?", "c": ["Dedicated Hosts", "Spot Instances", "Reserved Instances", "On-Demand Capacity Reservations"], "a": 0, "multi": false, "pick": 1, "e": "Dedicated Hosts give you a physical server dedicated to your use, with visibility and control over sockets, cores and host affinity — which is what server-bound licences require. Capacity Reservations reserve capacity in an AZ but do not provide host-level licence visibility.", "r": "Amazon EC2 Dedicated Hosts; AWS Exam Guide CLF-C02, Task 4.1 (Dedicated Hosts, BYOL)"}];
+const DOMAINS = [{"id": 1, "name": "Cloud Concepts", "weight": 24}, {"id": 2, "name": "Security and Compliance", "weight": 30}, {"id": 3, "name": "Cloud Technology and Services", "weight": 34}, {"id": 4, "name": "Billing, Pricing, and Support", "weight": 12}];
+const LIMIT_MIN = 22;
+const FREE = true;
+const STORE_KEY = "clf2027_cbt_v1";
+const LETTER = ["A","B","C","D","E"];
+
+let state = { answers:{}, wrong:[], best:null, bestScaled:null, inProgress:false, remaining:LIMIT_MIN*60 };
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+
+function load(){ try{ const raw=localStorage.getItem(STORE_KEY); if(raw) state=Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function isRight(no, ans){
+  const q=qByNo(no);
+  if(ans===undefined || ans===null) return false;
+  if(q.multi){
+    if(!Array.isArray(ans) || ans.length!==q.pick) return false;
+    const a=[...ans].sort().join(","), b=[...q.a].sort().join(",");
+    return a===b;
+  }
+  return ans===q.a;
+}
+function answered(no){ const v=state.answers[no]; return Array.isArray(v)? v.length>0 : v!==undefined; }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  if(name==="home") renderHome();
+  if(name==="wrong") renderWrong();
+  if(name==="practice") renderPracticeList();
+  if(name!=="exam") document.getElementById("bottomNav").classList.add("hide");
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("The exam is still running. Leave this screen? (The timer keeps going.)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  const done=Object.keys(state.answers).filter(answered).length;
+  document.getElementById("statDone").textContent=done;
+  document.getElementById("statWrong").textContent=state.wrong.length;
+  document.getElementById("wrongCount").textContent=state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "–" : state.best+"%";
+  document.getElementById("homeDomainLine").textContent = DOMAINS.map(d=>d.name+" "+d.weight+"%").join(" · ");
+}
+
+function startSession(list, mode){
+  clearInterval(view.timerId);
+  view={ mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{} };
+  if(mode==="exam"){
+    state.inProgress=true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>LIMIT_MIN*60) state.remaining=LIMIT_MIN*60;
+    save(); setTab("exam");
+    document.getElementById("modeLabel").textContent="Mock exam · "+list.length+" questions · "+LIMIT_MIN+" minutes";
+    view.timerId=setInterval(()=>{
+      state.remaining--;
+      if(state.remaining%5===0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "Notebook · practise what I missed" : "Domain practice";
+    document.getElementById("timer").textContent="--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+function updateTimer(){
+  const el=document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent=fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function optionsHtml(q, chosen, showAns){
+  return q.c.map((c,i)=>{
+    let cls="opt";
+    const picked = Array.isArray(chosen) ? chosen.includes(i) : chosen===i;
+    if(showAns){
+      const correct = q.multi ? q.a.includes(i) : q.a===i;
+      if(correct) cls+=" right";
+      else if(picked) cls+=" wrong";
+    } else if(picked) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${LETTER[i]}</span><span>${esc(c)}</span></button>`;
+  }).join("");
+}
+
+function renderQuestion(){
+  const no=view.list[view.idx], q=qByNo(no);
+  const host=document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen=state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+  const multiNote = q.multi ? `<div class="note" style="margin-bottom:10px">Multiple response — select ${q.pick}. Scored all-or-nothing.</div>` : "";
+  const ansText = q.multi ? q.a.map(i=>LETTER[i]).join(" and ") : LETTER[q.a];
+  const ansFull = q.multi ? q.a.map(i=>`${LETTER[i]}. ${esc(q.c[i])}`).join(" · ") : `${LETTER[q.a]}. ${esc(q.c[q.a])}`;
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">Answer: ${ansText} — ${ansFull}</div>
+      <div>${esc(q.e)}</div>
+      <div class="ref">Source: ${esc(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card">
+      <div class="qhead"><span>Question palette</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid" id="qgrid">
+        ${view.list.map((n,i)=>{
+          const done=answered(n), cur=i===view.idx;
+          return `<button class="${done?"done":""} ${cur?"cur":""}" data-goto="${i}">${n}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">At zero the exam scores itself. Unanswered questions count as wrong — there is no penalty for guessing, so fill everything.</p>
+      <button class="btn accent" id="submitExam">Submit and score</button>
+    </div>` : "";
+
+  const checkBlock = (view.mode!=="exam" && q.multi && !showAns) ? `
+    <button class="btn teal" id="checkMulti" style="margin-top:6px">Check answer</button>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">Domain ${q.d} · ${esc(q.dname)}</span>
+        <span><span class="tag multi" style="${q.multi?"":"display:none"}">MULTI</span> Q${q.no} · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      ${multiNote}
+      <div class="qtext">${esc(q.q)}</div>
+      ${optionsHtml(q, chosen, showAns)}
+      ${checkBlock}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}`;
+
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.opt;
+      if(q.multi){
+        let cur=Array.isArray(state.answers[no]) ? [...state.answers[no]] : [];
+        if(cur.includes(i)) cur=cur.filter(x=>x!==i);
+        else {
+          if(cur.length>=q.pick) cur.shift();
+          cur.push(i);
+        }
+        state.answers[no]=cur.sort((a,b)=>a-b);
+        if(view.mode!=="exam" && cur.length===q.pick) view.reveal[no]=true;
+      }else{
+        state.answers[no]=i;
+        if(view.mode!=="exam"){ view.reveal[no]=true; }
+      }
+      if(view.mode!=="exam" && view.reveal[no]) correctCheck(no);
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g=document.getElementById("qgrid");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); });
+  const sub=document.getElementById("submitExam"); if(sub) sub.onclick=()=>submitExam(false);
+  const ck=document.getElementById("checkMulti");
+  if(ck) ck.onclick=()=>{ view.reveal[no]=true; correctCheck(no); renderQuestion(); };
+
+  document.getElementById("progressPill").textContent=`${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "Finish" : "Next ▶";
+  window.scrollTo({top:0});
+}
+
+function correctCheck(no){
+  if(isRight(no, state.answers[no])) state.wrong=state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save(); renderHome();
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const blank=view.list.filter(n=>!answered(n)).length;
+    if(blank>0 && !confirm(`${blank} question(s) are unanswered. Submit anyway?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted=true; state.inProgress=false;
+  document.getElementById("timer").classList.remove("low");
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const res = DOMAINS.map(d=>{
+    const qs = view.list.map(qByNo).filter(q=>q.d===d.id);
+    const correct = qs.filter(q=>isRight(q.no, state.answers[q.no])).length;
+    return { id:d.id, name:d.name, weight:d.weight, total:qs.length, correct,
+             pct: qs.length ? Math.round(correct/qs.length*100) : null };
+  });
+  const totalCorrect = res.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const pct = total ? Math.round(totalCorrect/total*100) : 0;
+  const scaled = Math.round(100 + 9*pct/1);
+  const pass = scaled>=700;
+  state.best = Math.max(state.best===null?0:state.best, pct);
+  state.bestScaled = scaled;
+  view.list.forEach(no=>{
+    if(!isRight(no, state.answers[no]) && !state.wrong.includes(no)) state.wrong.push(no);
+  });
+  save(); renderHome();
+  renderResult(res, pct, scaled, pass, totalCorrect, total, auto);
+}
+
+function renderResult(res, pct, scaled, pass, correct, total, auto){
+  const host=document.getElementById("examBody");
+  const weakest = res.filter(r=>r.total>0).sort((a,b)=>a.pct-b.pct)[0];
+  const rows = res.map(r=>`
+    <tr>
+      <td class="s">${esc(r.name)}<div class="barwrap"><div class="bar" style="width:${r.pct||0}%"></div></div></td>
+      <td>${r.weight}%</td>
+      <td>${r.total? r.correct+"/"+r.total : "–"}</td>
+      <td><b>${r.pct===null? "–" : r.pct+"%"}</b></td>
+    </tr>`).join("");
+  const wrongList = view.list.filter(n=>!isRight(n, state.answers[n]));
+
+  host.innerHTML = `
+    ${auto? '<div class="warnbox">Time expired — the exam scored itself.</div>' : ''}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:11px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${scaled} / 1000 · ${pass? "PASS (estimate)" : "below 700 (estimate)"}</div>
+      <small>${correct} of ${total} correct (${pct}%) · pass mark 700 on the 100–1,000 scale</small>
+      <div class="dom">Weakest domain: ${weakest? esc(weakest.name)+" ("+weakest.pct+"%)" : "–"}</div>
+    </div>
+    <div class="card">
+      <h2>Score by domain</h2>
+      <table><thead><tr><th>Domain</th><th>Weight</th><th>Correct</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="muted" style="margin-top:9px">The real exam is scored compensatorily: there is no per-domain pass mark, only the overall 700.
+      The scaled figure above is a linear estimate (100 + 9 × percentage) used for practice feedback. AWS does not publish how raw performance maps to its 100–1,000 scale, so your real score will differ.</p>
+    </div>
+    <div class="card">
+      <h2>${wrongList.length} question(s) to fix</h2>
+      <p class="muted">They are in your notebook now. Practise only those; each right answer removes one.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">Practise only what I missed</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">Review all explanations</button>
+    </div>`;
+  window.scrollTo({top:0});
+  document.getElementById("retryWrong").onclick=()=>{
+    if(!wrongList.length){ alert("Nothing to fix — everything was correct."); return; }
+    startSession(wrongList.map(qByNo), "wrong");
+  };
+  document.getElementById("reviewAll").onclick=()=>{
+    view.idx=0; view.submitted=true; renderQuestion();
+    document.getElementById("bottomNav").classList.remove("hide");
+  };
+}
+
+function renderWrong(){
+  const host=document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML=`<div class="card"><h2>Your notebook is empty</h2>
+      <p class="muted">Questions you miss in the mock exam or in domain practice are collected here automatically.</p></div>`;
+    return;
+  }
+  const items=state.wrong.map(no=>{
+    const q=qByNo(no);
+    const mine=state.answers[no];
+    const mineTxt = Array.isArray(mine) ? mine.map(i=>LETTER[i]).join(", ") : (mine!==undefined? LETTER[mine] : "–");
+    const correctTxt = q.multi ? q.a.map(i=>LETTER[i]).join(" and ") : LETTER[q.a];
+    return `<div class="qitem">
+      <div class="qt">Q${q.no}. ${esc(q.q)}</div>
+      <div class="qm">Domain ${q.d} · ${esc(q.dname)} · correct ${correctTxt} · your answer ${mineTxt}</div>
+    </div>`;
+  }).join("");
+  host.innerHTML=`<div class="card">
+      <h2>Notebook — ${state.wrong.length} question(s)</h2>
+      <p class="muted">Get one right and it leaves the notebook.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">Practise the notebook</button>
+      <div style="height:8px"></div>
+      <button class="btn ghost" id="wrongClear">Empty the notebook</button>
+    </div>${items}`;
+  window.scrollTo({top:0});
+  document.getElementById("wrongRetry").onclick=()=>startSession(state.wrong.map(qByNo), "wrong");
+  document.getElementById("wrongClear").onclick=()=>{
+    if(confirm("Empty the notebook?")){ state.wrong=[]; save(); renderWrong(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host=document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>Practise one domain</h2>
+    <p class="muted">Explanations appear as soon as you answer. Wrong answers land in the notebook.</p></div>` +
+    DOMAINS.map(d=>{
+      const cnt=QUESTIONS.filter(q=>q.d===d.id).length;
+      return `<div class="domcard">
+        <b>Domain ${d.id} · ${esc(d.name)}</b>
+        <p class="muted">${d.weight}% of the real exam · ${cnt} questions here</p>
+        <button class="btn secondary" data-dom="${d.id}" style="margin-top:7px">Start Domain ${d.id}</button>
+      </div>`;
+    }).join("");
+  host.querySelectorAll("[data-dom]").forEach(b=>b.onclick=()=>{
+    startSession(QUESTIONS.filter(q=>q.d===+b.dataset.dom), "practice");
+  });
+}
+
+document.getElementById("startExam").onclick=()=>{
+  state.answers={}; state.remaining=LIMIT_MIN*60;
+  startSession(QUESTIONS, "exam");
+};
+document.getElementById("resumeBtn").onclick=()=>{
+  if(!state.inProgress){ alert("No exam in progress. Start a new one."); return; }
+  startSession(QUESTIONS, "exam");
+};
+document.getElementById("wrongStart").onclick=()=>{
+  if(!state.wrong.length){ alert("The notebook is empty."); return; }
+  startSession(state.wrong.map(qByNo), "wrong");
+};
+document.getElementById("resetAll").onclick=()=>{
+  if(!confirm("Delete all answers, the notebook and your score?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state={ answers:{}, wrong:[], best:null, bestScaled:null, inProgress:false, remaining:LIMIT_MIN*60 };
+  view={ mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+  document.getElementById("timer").textContent="--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick=()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick=()=>{
+  if(view.idx<view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { view.idx=0; setTab("wrong"); }
+};
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+load(); renderHome();
+if(FREE){
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("practiceList").closest(".card").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+  document.getElementById("statScore").textContent="–";
+}
+</script>
+<footer>© 2026 SoloBiz Tools · AWS Certified Cloud Practitioner (CLF-C02) offline CBT<br>
+Built on the AWS CLF-C02 exam guide v1.3 (29 Oct 2026) · pass mark 700/1000 · not affiliated with AWS</footer>
+</body>
+</html>

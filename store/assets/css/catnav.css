@@ -71,3 +71,6 @@
 
 /* 앵커(#free #kit #biz …)와 대분류 이동이 sticky 헤더에 가리지 않게 */
 main [id]{scroll-margin-top:calc(var(--hdr,60px) + 12px)}
+
+/* 대분류 딥링크용 앵커 — 레이아웃에 영향 없음 */
+.catanchor{display:block;height:0;overflow:hidden;scroll-margin-top:calc(var(--hdr,96px) + 12px);}

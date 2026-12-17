@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed costs, subscriptions & hidden charges — a 3-minute check and savings calculator</title>
+<meta name="description" content="Money rarely leaves in one big payment. It leaves in small automatic renewals you forgot about. Fill in eight lines and you get the monthly and yearly leak, the five-year opportuni">
+<style>*,*::before,*::after{box-sizing:border-box}
+:root{
+ --bg:#f6f7f4; --panel:#fff; --panel2:#f2f4ef; --text:#101a16; --muted:#5f6c66;
+ --line:#e0e5df; --accent:#0f6b5c; --accent2:#c2841a; --soft:#e6f2ee;
+ --good:#0b6f4f; --goodsoft:#e4f4ec; --warn:#a35a0b; --warnsoft:#fdf1de;
+ --bad:#b3261e; --badsoft:#fbe9e7; --radius:18px;
+ --shadow:0 1px 2px rgba(16,26,22,.05),0 14px 34px -22px rgba(16,26,22,.30);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:16.5px;line-height:1.62;
+ font-family:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans CJK KR","Noto Sans JP","Noto Sans CJK JP","Noto Sans SC","Noto Sans CJK SC",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+ display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;letter-spacing:-.04em}
+.nav .tagpill{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--accent);
+ background:var(--soft);border-radius:999px;padding:6px 12px}
+.hero{padding:8px 0 4px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--accent);background:var(--soft);padding:7px 13px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;letter-spacing:-.032em;margin:0 0 12px;font-weight:850}
+.lede{margin:0;color:#3b4742;font-size:17px;line-height:1.62;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13.5px;font-weight:700;color:#41504a;background:var(--panel);border:1px solid var(--line);
+ border-radius:999px;padding:6px 12px}
+.summary{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 6px}
+.sumbox{background:linear-gradient(135deg,var(--accent),#0b4f45);color:#fff;border-radius:16px;padding:14px 16px;
+ display:flex;justify-content:space-between;align-items:baseline;gap:10px;box-shadow:0 14px 30px -22px var(--accent)}
+.sumbox .k{font-size:13.5px;opacity:.9;font-weight:700}
+.sumbox .v{font-size:26px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:20px 18px;margin:16px 0}
+.card>h2{font-size:19px;line-height:1.35;margin:0 0 8px;font-weight:850;letter-spacing:-.015em}
+.card>h3{font-size:16.5px;margin:20px 0 8px;font-weight:800}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.hint b{color:#2a3531}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.srow{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0;padding-bottom:2px}
+.srow .f{min-width:0}
+.srow .f.name{grid-column:1/-1}
+.srow label{display:block;font-size:12.5px;font-weight:750;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.inp{width:100%;min-width:0;min-height:46px;font:inherit;font-size:16px;padding:10px 12px;color:var(--text);
+ background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+ background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.inp:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.money{position:relative}
+.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.money .inp{padding-left:34px}
+.inpunit{display:flex;align-items:center;gap:8px;min-width:0}
+.inpunit input{flex:1 1 auto;min-width:0}
+.inpunit span{font-size:15px;font-weight:750;color:var(--muted);white-space:nowrap}
+.chkline{display:flex;align-items:center;gap:9px;min-height:46px;font-size:15px;font-weight:650;color:#33413b;cursor:pointer}
+.chkline input{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+button{font:inherit;font-size:15.5px;font-weight:750;min-height:46px;padding:10px 16px;border-radius:12px;
+ border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ghost{background:transparent}
+button:active{transform:translateY(1px)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0}
+.kpi .k{font-size:13px;font-weight:750;color:var(--muted);line-height:1.35}
+.kpi .v{font-size:22px;font-weight:850;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kpi.hl{background:var(--soft);border-color:#cfe4dd}
+.kpi.hl .v{color:var(--accent)}
+.grade{margin:14px 0 0;border-radius:14px;padding:13px 15px;font-size:15.5px;font-weight:750;line-height:1.45;
+ background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.grade.good{background:var(--goodsoft);border-color:#c6e6d6;color:var(--good)}
+.grade.warn{background:var(--warnsoft);border-color:#f0dcbb;color:var(--warn)}
+.grade.bad{background:var(--badsoft);border-color:#f3cdc9;color:var(--bad)}
+.grade .f{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
+.prio{margin-top:8px}
+.pitem{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"rank name amount" "rank reason action";
+ gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pitem:last-child{border-bottom:0}
+.pitem .rank{grid-area:rank;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);
+ display:grid;place-items:center;font-weight:850;font-size:14px}
+.pitem .nm{grid-area:name;font-weight:800;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.pitem .am{grid-area:amount;font-weight:850;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pitem .rs{grid-area:reason;font-size:13px;color:var(--muted);line-height:1.4}
+.pitem .ac{grid-area:action;justify-self:end;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ac.cancel{background:var(--badsoft);color:var(--bad)}
+.ac.down{background:var(--warnsoft);color:var(--warn)}
+.ac.keep{background:var(--goodsoft);color:var(--good)}
+.pitem.top .rank{background:var(--accent);color:#fff}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:15px;background:var(--panel2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .lbl{fill:var(--muted);font-size:11px}
+.chart .ba{fill:var(--accent);opacity:.35}
+.chart .bb{fill:var(--accent)}
+.chart .vl{fill:var(--text);font-size:11px;font-weight:700}
+.block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.block:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.block h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 4px;font-weight:850}
+.block h3 .n{width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;display:grid;place-items:center;font-weight:850}
+.r3{display:grid;grid-template-columns:1fr;gap:10px}
+.res{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.res .k{font-size:13px;color:var(--muted);font-weight:700}
+.res .v{font-size:19px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res .v.good{color:var(--good)}
+.res .v.warn{color:var(--warn)}
+.insrow{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.insrow:last-child{border-bottom:0}
+.insrow .lb{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:650;cursor:pointer;min-height:44px;line-height:1.4}
+.insrow .lb input{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto;margin:0}
+.insrow .amt{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);white-space:nowrap}
+.insrow .amt input{width:104px;min-height:42px;text-align:right;font-size:15px}
+.liferow{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.liferow:last-child{border-bottom:0}
+.liferow .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.liferow .top b{font-size:15.5px}
+.liferow .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.liferow .out{font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.planhdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.planmeta{font-size:13.5px;color:var(--muted)}
+.printonly{display:none}
+.plancards{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pcard{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--panel2)}
+.pcard .ptop{display:flex;align-items:baseline;gap:9px}
+.pcard .pn{width:22px;height:22px;border-radius:7px;background:var(--accent);color:#fff;font-size:12.5px;
+ font-weight:850;display:grid;place-items:center;flex:0 0 auto;align-self:center}
+.pcard .pt{flex:1;min-width:0;font-weight:750;font-size:15.5px;line-height:1.4}
+.pcard .pa{font-weight:850;font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard .pbot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-left:31px}
+.pcard .pd{font-size:13px;color:var(--muted);font-weight:700}
+.pcard .pcb{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.pcard .pcb i{width:16px;height:16px;border:1.6px solid #7c8a83;border-radius:4px;display:inline-block}
+table.plan{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;table-layout:fixed}
+table.plan td:nth-child(1),table.plan th:nth-child(1){width:30px}
+table.plan td:nth-child(3),table.plan th:nth-child(3){width:92px}
+table.plan td:nth-child(4),table.plan th:nth-child(4){width:58px;white-space:nowrap}
+table.plan td:nth-child(5),table.plan th:nth-child(5){width:38px}
+table.plan th,table.plan td{border:1px solid #d9ded8;padding:8px 9px;text-align:left;vertical-align:top}
+table.plan th{background:#eef3ef;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:#47554e}
+table.plan td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.plan td.cb{text-align:center;width:44px}
+table.plan .box{display:inline-block;width:15px;height:15px;border:1.6px solid #7c8a83;border-radius:3px}
+.plansum{margin:10px 0 0;font-size:14.5px;color:#2d3a34}
+.about p{margin:0 0 10px;font-size:15.5px;color:#3c4943;line-height:1.65}
+.paid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.paid .pc{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--panel2)}
+.paid .pc b{font-size:15.5px}
+.paid .pc span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.paidnote{font-size:13.5px;color:var(--muted);margin-top:12px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+ background:#101a16;color:#fff;padding:10px 16px;border-radius:11px;font-size:14.5px;font-weight:700;
+ transition:opacity .2s,transform .2s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){
+ .summary{grid-template-columns:repeat(3,1fr)}
+ .srow{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr)}
+ .srow .f.name{grid-column:auto}
+ .srow .f.alt{grid-column:1/-1}
+ .r3{grid-template-columns:repeat(3,1fr)}
+ .kpis{grid-template-columns:repeat(4,1fr)}
+ .paid{grid-template-columns:repeat(3,1fr)}
+ .grid2{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){
+ .srow{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1fr)}
+ .srow .f.alt{grid-column:auto}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ body{background:#fff;font-size:11.5pt;line-height:1.5}
+ .wrap{max-width:none;padding:0}
+ .noprint{display:none!important}
+ .toast{display:none!important}
+ .card{box-shadow:none;border:0;padding:0;margin:0 0 8mm}
+ .card>h2{font-size:14pt}
+ .summary{display:none}
+ .planpane{break-before:page}
+ .printonly{display:table!important}
+ .plancards{display:none!important}
+ table.plan{font-size:10pt}
+ table.plan th,table.plan td{padding:6px 7px}
+ h1{font-size:20pt}
+ .kpis{grid-template-columns:repeat(4,1fr)}
+ .kpi{border:1px solid #ccc;background:#fff}
+ .grade{border:1px solid #bbb}
+ .pitem{break-inside:avoid}
+ .chips{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav noprint">
+  <div class="brand"><span class="logo">SB</span><span>SoloBiz Tools</span></div>
+  <span class="tagpill">Free edition · two complete tools</span>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Free edition · two complete tools</div>
+  <h1>Fixed costs, subscriptions &amp; hidden charges —<br>a 3-minute check and savings calculator</h1>
+  <p class="lede">Money rarely leaves in one big payment. It leaves in small automatic renewals you forgot about. Fill in eight lines and you get the monthly and yearly leak, the five-year opportunity cost, and <b>what to cancel first</b>.</p>
+  <div class="chips"><span>Works offline</span><span>Nothing to install</span><span>Phone and PC</span><span>A4 print</span></div>
+  <div class="summary noprint">
+    <div class="sumbox"><span class="k">Monthly leak</span><span class="v" id="s_waste">—</span></div>
+    <div class="sumbox"><span class="k">Yearly saving</span><span class="v" id="s_year">—</span></div>
+    <div class="sumbox"><span class="k">5-year opportunity cost</span><span class="v" id="s_fv">—</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Three minutes. Just follow this order.</h2>
+  <div class="about"><p><b>①</b> List whatever bills you automatically, in any order. Exact amounts are not important.</p><p><b>②</b> Rate your satisfaction from 1 to 5. That decides the cancellation order.</p><p><b>③</b> Adjust phone, insurance and living costs in the simulator below.</p><p><b>④</b> Print the action sheet at the bottom and put it on the fridge.</p></div>
+</section>
+
+<section class="card" id="tool1">
+  <h2>① Subscription and fixed-cost leak check</h2>
+  <p class="hint">Up to eight automatic payments. Guessing is fine — <b>the count and your satisfaction</b> matter more than exact amounts.</p>
+  <div id="rows"><div class="srow"><div class="f name"><label for="n0">Service</label><input class="inp" type="text" id="n0" value="Netflix" placeholder="Service"></div><div class="f"><label for="a0">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a0" value="15"></div></div><div class="f"><label for="m0">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m0" value="24"></div><div class="f"><label for="s0">Satisfaction</label><select class="inp" id="s0"><option value="1">1 · Regret</option><option value="2">2 · Meh</option><option value="3" selected>3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c0"><input type="checkbox" id="c0"> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n1">Service</label><input class="inp" type="text" id="n1" value="YouTube Premium" placeholder="Service"></div><div class="f"><label for="a1">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a1" value="14"></div></div><div class="f"><label for="m1">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m1" value="18"></div><div class="f"><label for="s1">Satisfaction</label><select class="inp" id="s1"><option value="1">1 · Regret</option><option value="2">2 · Meh</option><option value="3">3 · Neutral</option><option value="4" selected>4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c1"><input type="checkbox" id="c1"> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n2">Service</label><input class="inp" type="text" id="n2" value="Amazon Prime" placeholder="Service"></div><div class="f"><label for="a2">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a2" value="15"></div></div><div class="f"><label for="m2">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m2" value="30"></div><div class="f"><label for="s2">Satisfaction</label><select class="inp" id="s2"><option value="1">1 · Regret</option><option value="2">2 · Meh</option><option value="3">3 · Neutral</option><option value="4" selected>4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c2"><input type="checkbox" id="c2"> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n3">Service</label><input class="inp" type="text" id="n3" value="iCloud+" placeholder="Service"></div><div class="f"><label for="a3">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a3" value="3"></div></div><div class="f"><label for="m3">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m3" value="12"></div><div class="f"><label for="s3">Satisfaction</label><select class="inp" id="s3"><option value="1" selected>1 · Regret</option><option value="2">2 · Meh</option><option value="3">3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c3"><input type="checkbox" id="c3" checked> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n4">Service</label><input class="inp" type="text" id="n4" value="Gym" placeholder="Service"></div><div class="f"><label for="a4">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a4" value="39"></div></div><div class="f"><label for="m4">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m4" value="3"></div><div class="f"><label for="s4">Satisfaction</label><select class="inp" id="s4"><option value="1" selected>1 · Regret</option><option value="2">2 · Meh</option><option value="3">3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c4"><input type="checkbox" id="c4"> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n5">Service</label><input class="inp" type="text" id="n5" value="Meal-kit delivery" placeholder="Service"></div><div class="f"><label for="a5">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a5" value="70"></div></div><div class="f"><label for="m5">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m5" value="8"></div><div class="f"><label for="s5">Satisfaction</label><select class="inp" id="s5"><option value="1">1 · Regret</option><option value="2" selected>2 · Meh</option><option value="3">3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c5"><input type="checkbox" id="c5"> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n6">Service</label><input class="inp" type="text" id="n6" value="Cloud storage" placeholder="Service"></div><div class="f"><label for="a6">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a6" value="10"></div></div><div class="f"><label for="m6">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m6" value="36"></div><div class="f"><label for="s6">Satisfaction</label><select class="inp" id="s6"><option value="1">1 · Regret</option><option value="2" selected>2 · Meh</option><option value="3">3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c6"><input type="checkbox" id="c6" checked> Cheaper alternative exists</label></div></div>
+<div class="srow"><div class="f name"><label for="n7">Service</label><input class="inp" type="text" id="n7" value="" placeholder="Service"></div><div class="f"><label for="a7">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="a7" value=""></div></div><div class="f"><label for="m7">Months paid</label><input class="inp" type="number" inputmode="numeric" min="0" max="360" step="1" id="m7" value=""></div><div class="f"><label for="s7">Satisfaction</label><select class="inp" id="s7"><option value="1">1 · Regret</option><option value="2">2 · Meh</option><option value="3" selected>3 · Neutral</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="f alt"><label class="chkline" for="c7"><input type="checkbox" id="c7"> Cheaper alternative exists</label></div></div></div>
+  <div class="btns noprint">
+    <button type="button" id="fillBtn">Fill with an example</button>
+    <button type="button" id="clearBtn" class="ghost">Clear</button>
+  </div>
+  <div class="block">
+    <div class="kpis">
+      <div class="kpi"><div class="k">Total monthly fixed cost</div><div class="v" id="k_total">—</div></div>
+      <div class="kpi hl"><div class="k">Monthly leak</div><div class="v" id="k_waste">—</div></div>
+      <div class="kpi"><div class="k">Yearly leak</div><div class="v" id="k_year">—</div></div>
+      <div class="kpi"><div class="k">5-year opportunity cost</div><div class="v" id="k_fv">—</div><div class="s" id="k_fv_s"></div></div>
+    </div>
+    <div class="grade" id="grade">Fill the eight rows to see your grade</div>
+  </div>
+  <div class="block">
+    <h3>Cancellation priority (calculated)</h3>
+    <div class="prio" id="prio"></div>
+  </div>
+  <div class="block">
+    <h3>Five years: let it leak vs. reclaim and reinvest</h3>
+    <div id="chart"></div>
+  </div>
+</section>
+
+<section class="card" id="tool2">
+  <h2>② Phone, insurance and living-cost savings simulator</h2>
+  <p class="hint">Three blocks only. Each one takes your current cost on the left and a way to cut it on the right.</p>
+
+  <div class="block">
+    <h3><span class="n">1</span>Phone plan</h3>
+    <div class="r3">
+      <div><label for="t_cur">Current monthly bill</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="t_cur" value="0"></div></div>
+      <div><label for="t_data">Data used per month</label><div class="inpunit"><input class="inp" type="number" inputmode="numeric" min="0" max="200" step="1" id="t_data" value="0"><span>GB</span></div></div>
+      <div><label for="t_remain">Months left on contract</label><div class="inpunit"><input class="inp" type="number" inputmode="numeric" min="0" max="36" step="1" id="t_remain" value="0"><span>mo</span></div></div>
+    </div>
+    <div class="r3" style="margin-top:12px">
+      <div class="res"><div class="k">Estimated bill at the same usage</div><div class="v" id="t_est">—</div></div>
+      <div class="res"><div class="k">Monthly saving</div><div class="v good" id="t_save">—</div></div>
+      <div class="res"><div class="k">Early-termination fee estimate</div><div class="v" id="t_pen">—</div></div>
+    </div>
+    <p class="hint" style="margin:10px 0 0">The estimate is based on your data use and typical low-cost SIM pricing. If a contract is running, check the exit fee first.</p>
+  </div>
+
+  <div class="block">
+    <h3><span class="n">2</span>Duplicate insurance and memberships</h3>
+    <p class="hint">Tick only what applies. Amounts are typical duplicate-premium estimates you can edit.</p>
+    <div id="insbox"><div class="insrow"><label class="lb" for="i0"><input type="checkbox" id="i0" checked> <span>Two overlapping health policies</span></label><div class="amt"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="ia0" value="30"></div></div>
+<div class="insrow"><label class="lb" for="i1"><input type="checkbox" id="i1"> <span>Duplicate add-ons on car insurance</span></label><div class="amt"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="ia1" value="8"></div></div>
+<div class="insrow"><label class="lb" for="i2"><input type="checkbox" id="i2"> <span>Always-on travel insurance</span></label><div class="amt"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="ia2" value="6"></div></div>
+<div class="insrow"><label class="lb" for="i3"><input type="checkbox" id="i3"> <span>Child policy kept into adulthood</span></label><div class="amt"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="ia3" value="40"></div></div></div>
+  </div>
+
+  <div class="block">
+    <h3><span class="n">3</span>Living costs</h3>
+    <p class="hint">Choose how much you could cut and the saving is calculated. 0% means you keep it.</p>
+    <div id="lifebox"><div class="liferow"><div class="top"><b>Delivery and eating out</b><span class="out" id="lo0"></span></div><div class="row2"><div><label for="l0">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="l0" value="260"></div></div><div><label for="lp0">Cut by</label><select class="inp" id="lp0"><option value="0">0%</option><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option><option value="50">50%</option><option value="70">70%</option><option value="100">100%</option></select></div></div></div>
+<div class="liferow"><div class="top"><b>Coffee and snacks</b><span class="out" id="lo1"></span></div><div class="row2"><div><label for="l1">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="l1" value="80"></div></div><div><label for="lp1">Cut by</label><select class="inp" id="lp1"><option value="0">0%</option><option value="20">20%</option><option value="30">30%</option><option value="40" selected>40%</option><option value="50">50%</option><option value="70">70%</option><option value="100">100%</option></select></div></div></div>
+<div class="liferow"><div class="top"><b>Subscriptions and memberships</b><span class="out" id="lo2"></span></div><div class="row2"><div><label for="l2">Monthly</label><div class="money"><span>$</span><input class="inp" type="number" inputmode="numeric" min="0" step="1" id="l2" value="45"></div></div><div><label for="lp2">Cut by</label><select class="inp" id="lp2"><option value="0">0%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option><option value="70">70%</option><option value="100" selected>100%</option></select></div></div></div></div>
+  </div>
+
+  <div class="block">
+    <div class="kpis">
+      <div class="kpi hl"><div class="k">Monthly savings</div><div class="v" id="m_sum">—</div></div>
+      <div class="kpi"><div class="k">Yearly savings</div><div class="v" id="m_year">—</div></div>
+      <div class="kpi"><div class="k">5 years (reinvested)</div><div class="v" id="m_fv">—</div></div>
+      <div class="kpi"><div class="k">5 years (simple sum)</div><div class="v" id="m_simple">—</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="card planpane">
+  <div class="planhdr">
+    <h2>③ Action sheet — print it in A4 and pin it up</h2>
+    <div class="planmeta" id="planwhen"></div>
+  </div>
+  <p class="hint">Your diagnosis becomes a to-do list. Pick only three and finish them within seven days.</p>
+  <div class="plancards" id="plancards"></div>
+  <table class="plan printonly">
+    <thead><tr><th>#</th><th>Action</th><th>Monthly saving</th><th>By when</th><th>Done</th></tr></thead>
+    <tbody id="planbody"></tbody>
+  </table>
+  <p class="plansum" id="plansum"></p>
+  <p class="hint">This table fits one A4 page. Write the date you tick each line and you can see the real saving.</p>
+  <div class="btns noprint">
+    <button type="button" class="primary" id="printBtn">Print A4 / save PDF</button>
+    <button type="button" id="copyBtn">Copy results</button>
+    <button type="button" class="ghost" id="resetBtn">Reset everything</button>
+  </div>
+  <p class="hint noprint" style="margin:10px 0 0">In the print dialog, choose “Save as PDF” to keep a file.</p>
+</section>
+
+<section class="card about">
+  <h2>Why is this free</h2>
+  <p>This calculator runs the same engine as the paid kits. The free edition ends with <b>two tools</b>; the paid kits carry the same method into tax and VAT, business profit and cash flow.</p><p><b>Use it first, then decide.</b> If the numbers do not actually change for you, you do not need to buy anything.</p>
+  <h3 style="margin:18px 0 8px">If you want to go further (paid editions)</h3>
+  <div class="paid"><div class="pc"><b>Subscription Cut Kit</b><span>12 pieces: cancellation scripts, refund requests, renegotiation</span></div><div class="pc"><b>Money Leaks</b><span>A checklist of 12 places money quietly leaves</span></div><div class="pc"><b>Salary Split Plan</b><span>Split your take-home pay across six accounts automatically</span></div></div>
+  <p class="paidnote">SoloBiz Tools · korenart.kr/store · this free edition stays free.</p>
+</section>
+
+<footer><span>Offline · nothing to install · phone and PC</span><span>Free edition v1.0 · © 2026 Song Junghwa</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.K={"lang": "en", "loc": "en-US", "sym": "$", "rate": 0.05, "rows": [["Netflix", 15, 24, 3, false], ["YouTube Premium", 14, 18, 4, false], ["Amazon Prime", 15, 30, 4, false], ["iCloud+", 3, 12, 1, true], ["Gym", 39, 3, 1, false], ["Meal-kit delivery", 70, 8, 2, false], ["Cloud storage", 10, 36, 2, true], ["", 0, 0, 3, false]], "tel": {"cur": 65, "data": 8, "remain": 6, "tiers": [[3, 15], [10, 25], [999, 35]]}, "ins": [["Two overlapping health policies", 30, true], ["Duplicate add-ons on car insurance", 8, false], ["Always-on travel insurance", 6, false], ["Child policy kept into adulthood", 40, false]], "life": [["Delivery and eating out", 260, 30], ["Coffee and snacks", 80, 40], ["Subscriptions and memberships", 45, 100]], "t": {"badge": "Free edition · two complete tools", "title": "Fixed costs, subscriptions &amp; hidden charges —<br>a 3-minute check and savings calculator", "lede": "Money rarely leaves in one big payment. It leaves in small automatic renewals you forgot about. Fill in eight lines and you get the monthly and yearly leak, the five-year opportunity cost, and <b>what to cancel first</b>.", "t1_fill": "Fill with an example", "kpi1": "Total monthly fixed cost", "kpi2": "Monthly leak", "kpi3": "Yearly leak", "kpi4": "5-year opportunity cost", "kpi4s": "if reinvested at {r}% a year", "grade_wait": "Fill the eight rows to see your grade", "grade_good": "Healthy — very little is leaking", "grade_warn": "Watch — you will feel this within three months", "grade_bad": "Fix this — five years makes a real difference", "grade_formula": "{q}% of your fixed costs is leaking", "prio_title": "Cancellation priority (calculated)", "prio_empty": "Fill in items and the priority order sorts itself.", "act_cancel": "Cancel now", "act_down": "Downgrade", "act_keep": "Keep · renegotiate", "why_sat": "satisfaction", "why_months": "mo in", "why_alt": "alternative", "chart_title": "Five years: let it leak vs. reclaim and reinvest", "chart_a": "Left leaking", "chart_b": "Reclaimed + reinvested", "chart_year": "yr", "t2_title": "② Phone, insurance and living-cost savings simulator", "tel_title": "Phone plan", "tel_cur": "Current monthly bill", "tel_est": "Estimated bill at the same usage", "tel_sw": "switch to a low-cost SIM", "kpi_m1": "Monthly savings", "kpi_m2": "Yearly savings", "kpi_m3": "5 years (reinvested)", "kpi_m4": "5 years (simple sum)", "plan_table_head": ["#", "Action", "Monthly saving", "By when", "Done"], "plan_due": ["7 days", "14 days", "30 days"], "plan_empty": "Fill in the check above and the action sheet builds itself.", "copy_done": "Copied"}};</script>
+<script>(function(){
+  var K=window.K, $=function(id){return document.getElementById(id);};
+  function num(el,d){ if(!el) return d||0; var v=parseFloat(String(el.value).replace(/[,\s]/g,'')); return isFinite(v)?v:(d||0); }
+  var nf=new Intl.NumberFormat(K.loc,{maximumFractionDigits:0});
+  function money(v){ v=Math.round(v||0); var s=nf.format(Math.abs(v)); return (v<0?'-':'')+K.sym+s; }
+  function pct1(v){ return (Math.round(v*10)/10)+'%'; }
+  function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  var KEY='fmlk:'+K.lang, ROWS=K.rows.length;
+
+  function readRows(){
+    var out=[];
+    for(var i=0;i<ROWS;i++){
+      out.push({name:($('n'+i)||{}).value||'', amount:num($('a'+i)), months:num($('m'+i)),
+                sat:parseInt(($('s'+i)||{}).value,10)||3, alt:!!(($('c'+i)||{}).checked)});
+    }
+    return out;
+  }
+  function wasteWeight(sat){ return [1,0.75,0.45,0.15,0][Math.max(1,Math.min(5,sat))-1]; }
+  function fv(monthly,months,rate){ var i=rate/12; if(!i) return monthly*months;
+    return monthly*((Math.pow(1+i,months)-1)/i); }
+
+  var state={};
+  function diag(){
+    var rows=readRows(), total=0, waste=0, items=[];
+    rows.forEach(function(r){
+      if(!r.name && !r.amount) return;
+      total+=r.amount;
+      var w=wasteWeight(r.sat), leak=r.amount*w;
+      waste+=leak;
+      items.push({name:r.name||'—', amount:r.amount, months:r.months, sat:r.sat, alt:r.alt, leak:leak,
+                  year:leak*12, life:leak*Math.max(0,r.months)});
+    });
+    items.sort(function(a,b){ return b.year-a.year || b.life-a.life; });
+    return {rows:rows,total:total,waste:waste,items:items,
+            year:waste*12, fv5:fv(waste,60,K.rate), sum60:waste*60};
+  }
+  function gradeOf(d){
+    if(d.total<=0 || d.items.length===0) return {cls:'',text:K.t.grade_wait,sub:''};
+    var r=d.waste/d.total*100;
+    var cls = r<5?'good':(r<12?'warn':'bad');
+    var text= r<5?K.t.grade_good:(r<12?K.t.grade_warn:K.t.grade_bad);
+    var q=String(Math.round(r*10)/10);
+    return {cls:cls,text:text,sub:K.t.grade_formula.replace('{p}',q).replace('{q}',q)};
+  }
+  function actionOf(it){
+    if(it.sat<=2) return ['cancel',K.t.act_cancel];
+    if(it.sat===3) return ['down',K.t.act_down];
+    return ['keep',K.t.act_keep];
+  }
+  function reasonOf(it){
+    var bits=[K.t.why_sat+' '+it.sat];
+    if(it.months>0) bits.push(it.months+K.t.why_months);
+    if(it.alt) bits.push(K.t.why_alt);
+    return bits.join(' · ');
+  }
+
+  function paintDiag(){
+    var d=diag(), g=gradeOf(d);
+    $('k_total').textContent=money(d.total);
+    $('k_waste').textContent=money(d.waste);
+    $('k_year').textContent=money(d.year);
+    $('k_fv').textContent=money(d.fv5);
+    $('k_fv_s').textContent=K.t.kpi4s.replace('{r}',(K.rate*100).toFixed(0));
+    var ge=$('grade'); ge.className='grade'+(g.cls?' '+g.cls:'');
+    ge.innerHTML=g.text+(g.sub?'<span class="f">'+g.sub+'</span>':'');
+    var top3=d.items.slice(0,3);
+    $('s_waste').textContent=money(d.waste);
+    $('s_year').textContent=money(d.year);
+    $('s_fv').textContent=money(d.fv5);
+
+    var host=$('prio');
+    if(!d.items.length){ host.innerHTML='<div class="empty">'+K.t.prio_empty+'</div>'; }
+    else{
+      host.innerHTML=d.items.map(function(it,ix){
+        var a=actionOf(it);
+        return '<div class="pitem'+(ix===0?' top':'')+'">'
+          +'<div class="rank">'+(ix+1)+'</div>'
+          +'<div class="nm">'+esc(it.name)+'</div>'
+          +'<div class="am">'+money(it.amount)+'</div>'
+          +'<div class="rs">'+esc(reasonOf(it))+'</div>'
+          +'<div class="ac '+a[0]+'">'+a[1]+'</div></div>';
+      }).join('');
+    }
+    drawChart(d);
+  }
+  function drawChart(d){
+    var W=640,H=210,pad={l:52,r:10,t:14,b:26};
+    var maxv=Math.max(d.sum60,d.fv5,1), iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+    var bw=iw/5*0.30, gap=iw/5;
+    var bars='';
+    for(var y=1;y<=5;y++){
+      var a=d.waste*12*y, b=fv(d.waste,12*y,K.rate);
+      var ha=a/maxv*ih, hb=b/maxv*ih, x=pad.l+gap*(y-1)+gap*0.5;
+      bars+='<rect class="ba" x="'+(x-bw-2)+'" y="'+(pad.t+ih-ha)+'" width="'+bw+'" height="'+ha+'" rx="3"/>';
+      bars+='<rect class="bb" x="'+(x+2)+'" y="'+(pad.t+ih-hb)+'" width="'+bw+'" height="'+hb+'" rx="3"/>';
+      bars+='<text class="lbl" x="'+(x+gap*0.0)+'" y="'+(H-8)+'" text-anchor="middle">'+y+K.t.chart_year+'</text>';
+      if(y===5) bars+='<text class="vl" x="'+(x+2+bw/2)+'" y="'+(pad.t+ih-hb-6)+'" text-anchor="middle">'+money(b)+'</text>';
+    }
+    for(var g=0;g<=3;g++){
+      var yy=pad.t+ih-(ih*g/3);
+      bars+='<line class="gl" x1="'+pad.l+'" y1="'+yy+'" x2="'+(W-pad.r)+'" y2="'+yy+'"/>';
+    }
+    $('chart').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(K.t.chart_title)+'">'
+      +bars+'<text class="lbl" x="4" y="'+(pad.t+6)+'">'+money(maxv)+'</text></svg>'
+      +'<div class="legend"><span><i style="background:rgba(15,107,92,.35)"></i>'+K.t.chart_a+'</span>'
+      +'<span><i style="background:#0f6b5c"></i>'+K.t.chart_b+'</span></div>';
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function telEstimate(){
+    var data=num($('t_data')), est=K.tel.tiers[K.tel.tiers.length-1][1];
+    for(var i=0;i<K.tel.tiers.length;i++){ if(data<=K.tel.tiers[i][0]){ est=K.tel.tiers[i][1]; break; } }
+    return est;
+  }
+  function telCalc(){
+    var cur=num($('t_cur')), est=telEstimate(), remain=num($('t_remain'));
+    var save=Math.max(0,cur-est);
+    var penalty=remain>0?Math.round(remain*cur*0.22):0;
+    $('t_est').textContent=money(est);
+    $('t_save').textContent=money(save);
+    $('t_pen').textContent=money(penalty);
+    $('t_pen').className='v'+(penalty>0?' warn':' good');
+    return {cur:cur,est:est,save:save,remain:remain,penalty:penalty,data:num($('t_data'))};
+  }
+  function insCalc(){
+    var sum=0;
+    K.ins.forEach(function(it,i){
+      var on=!!(($('i'+i)||{}).checked);
+      if(on) sum+=num($('ia'+i),it[1]);
+    });
+    return sum;
+  }
+  function lifeCalc(){
+    var sum=0, outs=[];
+    K.life.forEach(function(it,i){
+      var spend=num($('l'+i)), pct=parseInt(($('lp'+i)||{}).value,10)||0;
+      var cut=spend*pct/100; sum+=cut; outs.push(cut);
+    });
+    return {sum:sum,outs:outs};
+  }
+  function paintSim(){
+    var tel=telCalc(), ins=insCalc(), life=lifeCalc();
+    K.life.forEach(function(it,i){ var el=$('lo'+i); if(el) el.textContent='−'+money(life.outs[i]); });
+    var m=tel.save+ins+life.sum;
+    $('m_sum').textContent=money(m);
+    $('m_year').textContent=money(m*12);
+    $('m_fv').textContent=money(fv(m,60,K.rate));
+    $('m_simple').textContent=money(m*60);
+    return {tel:tel,ins:ins,life:life,monthly:m,year:m*12,fv5:fv(m,60,K.rate)};
+  }
+
+  function buildPlan(){
+    var d=diag(), s=paintSim(), acts=[];
+    d.items.forEach(function(it){
+      var a=actionOf(it);
+      if(it.leak<=0) return;
+      var verb = a[0]==='cancel' ? K.t.act_cancel : (a[0]==='down'?K.t.act_down:K.t.act_keep);
+      acts.push({text: it.name+' — '+verb, amount: it.leak, due: a[0]==='cancel'?0:(a[0]==='down'?1:2)});
+    });
+    if(s.tel.save>0) acts.push({text:K.t.tel_title+' — '+K.t.tel_sw, amount:s.tel.save, due:s.tel.remain>0?2:0});
+    K.ins.forEach(function(it,i){ if((($('i'+i)||{}).checked)) acts.push({text:it[0], amount:num($('ia'+i),it[1]), due:1}); });
+    K.life.forEach(function(it,i){
+      var c=s.life.outs[i]; if(c>0) acts.push({text:it[0]+' −'+pct1(parseInt(($('lp'+i)||{}).value,10)||0), amount:c, due:2});
+    });
+    acts.sort(function(a,b){ return b.amount-a.amount; });
+    var top=acts.slice(0,9);
+    var rows=top.map(function(a,i){
+      return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(a.text)+'</td><td class="num">'+money(a.amount)+'</td>'
+        +'<td>'+K.t.plan_due[a.due]+'</td><td class="cb"><span class="box"></span></td></tr>';
+    }).join('');
+    $('plancards').innerHTML = top.map(function(a,i){
+      return '<div class="pcard"><div class="ptop"><span class="pn">'+(i+1)+'</span>'
+        +'<span class="pt">'+esc(a.text)+'</span><span class="pa">'+money(a.amount)+'</span></div>'
+        +'<div class="pbot"><span class="pd">'+K.t.plan_due[a.due]+'</span>'
+        +'<span class="pcb"><i></i>'+K.t.plan_table_head[4]+'</span></div></div>';
+    }).join('') || '<div class="empty">'+K.t.plan_empty+'</div>';
+    var total=acts.reduce(function(x,a){return x+a.amount;},0);
+    $('planbody').innerHTML = rows || '<tr><td colspan="5">'+K.t.plan_empty+'</td></tr>';
+    $('plansum').innerHTML = '<b>'+K.t.kpi_m1+': '+money(total)+'</b> · '+K.t.kpi_m2+': '+money(total*12);
+    $('planwhen').textContent=new Date().toLocaleDateString(K.loc,{year:'numeric',month:'long',day:'numeric'});
+    return {acts:acts,total:total};
+  }
+
+  function paintAll(){ paintDiag(); paintSim(); buildPlan(); persist(); }
+  function persist(){
+    var o={rows:[],tel:{},ins:{},life:{}};
+    for(var i=0;i<ROWS;i++) o.rows.push({n:($('n'+i)||{}).value||'',a:($('a'+i)||{}).value||'',m:($('m'+i)||{}).value||'',
+      s:($('s'+i)||{}).value||'3',c:!!(($('c'+i)||{}).checked)});
+    o.tel={c:($('t_cur')||{}).value,d:($('t_data')||{}).value,r:($('t_remain')||{}).value};
+    K.ins.forEach(function(it,i){ o.ins[i]={on:!!(($('i'+i)||{}).checked),a:($('ia'+i)||{}).value}; });
+    K.life.forEach(function(it,i){ o.life[i]={a:($('l'+i)||{}).value,p:($('lp'+i)||{}).value}; });
+    save(o);
+  }
+  function restore(){
+    var o=store(); if(!o||!o.rows) return false;
+    o.rows.forEach(function(r,i){
+      if($('n'+i)) $('n'+i).value=r.n; if($('a'+i)) $('a'+i).value=r.a; if($('m'+i)) $('m'+i).value=r.m;
+      if($('s'+i)) $('s'+i).value=r.s; if($('c'+i)) $('c'+i).checked=!!r.c;
+    });
+    if(o.tel){ if($('t_cur'))$('t_cur').value=o.tel.c; if($('t_data'))$('t_data').value=o.tel.d; if($('t_remain'))$('t_remain').value=o.tel.r; }
+    if(o.ins) K.ins.forEach(function(it,i){ var x=o.ins[i]; if(!x) return;
+      if($('i'+i))$('i'+i).checked=!!x.on; if($('ia'+i))$('ia'+i).value=x.a; });
+    if(o.life) K.life.forEach(function(it,i){ var x=o.life[i]; if(!x) return;
+      if($('l'+i))$('l'+i).value=x.a; if($('lp'+i))$('lp'+i).value=x.p; });
+    return true;
+  }
+  function fillExample(){
+    K.rows.forEach(function(r,i){
+      if($('n'+i))$('n'+i).value=r[0]; if($('a'+i))$('a'+i).value=r[1];
+      if($('m'+i))$('m'+i).value=r[2]; if($('s'+i))$('s'+i).value=String(r[3]);
+      if($('c'+i))$('c'+i).checked=!!r[4];
+    });
+    if($('t_cur'))$('t_cur').value=K.tel.cur;
+    if($('t_data'))$('t_data').value=K.tel.data;
+    if($('t_remain'))$('t_remain').value=K.tel.remain;
+    K.ins.forEach(function(it,i){ if($('i'+i))$('i'+i).checked=!!it[2]; if($('ia'+i))$('ia'+i).value=it[1]; });
+    K.life.forEach(function(it,i){ if($('l'+i))$('l'+i).value=it[1]; if($('lp'+i))$('lp'+i).value=String(it[2]); });
+    paintAll(); toast(K.t.t1_fill);
+  }
+  function clearAll(){
+    for(var i=0;i<ROWS;i++){
+      if($('n'+i))$('n'+i).value=''; if($('a'+i))$('a'+i).value=''; if($('m'+i))$('m'+i).value='';
+      if($('s'+i))$('s'+i).value='3'; if($('c'+i))$('c'+i).checked=false;
+    }
+    K.ins.forEach(function(it,i){ if($('i'+i))$('i'+i).checked=false; });
+    K.life.forEach(function(it,i){ if($('lp'+i))$('lp'+i).value='0'; });
+    try{localStorage.removeItem(KEY);}catch(e){}
+    paintAll();
+  }
+
+  function toast(msg){
+    var t=$('toast'); if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+    t.textContent=msg; t.classList.add('on'); clearTimeout(t._h);
+    t._h=setTimeout(function(){t.classList.remove('on');},1600);
+  }
+  function summaryText(){
+    var d=diag(), s=paintSim();
+    var L=[K.t.title.replace(/<br>/g,' '),''];
+    L.push(K.t.kpi1+': '+money(d.total));
+    L.push(K.t.kpi2+': '+money(d.waste)+'  /  '+K.t.kpi3+': '+money(d.year));
+    L.push(K.t.kpi4+': '+money(d.fv5));
+    L.push(''); L.push(K.t.prio_title);
+    d.items.forEach(function(it,i){ var a=actionOf(it); L.push(' '+(i+1)+'. '+it.name+' — '+money(it.amount)+' → '+a[1]); });
+    L.push(''); L.push(K.t.t2_title);
+    L.push(' '+K.t.kpi_m1+': '+money(s.monthly)); L.push(' '+K.t.kpi_m2+': '+money(s.year));
+    L.push(' '+K.t.kpi_m3+': '+money(s.fv5));
+    return L.join('\n');
+  }
+  function copyText(txt){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast(K.t.copy_done);},fallback); }
+    else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast(K.t.copy_done);}catch(e){}
+      document.body.removeChild(ta); }
+  }
+
+  var inputs=document.querySelectorAll('input,select');
+  Array.prototype.forEach.call(inputs,function(el){
+    el.addEventListener('input',paintAll); el.addEventListener('change',paintAll);
+  });
+  $('fillBtn').addEventListener('click',fillExample);
+  $('clearBtn').addEventListener('click',clearAll);
+  $('printBtn').addEventListener('click',function(){window.print();});
+  $('copyBtn').addEventListener('click',function(){copyText(summaryText());});
+  $('resetBtn').addEventListener('click',clearAll);
+  if(!restore()){ /* empty start */ }
+  paintAll();
+})();</script>
+
+
+<!-- bestseller:series:start -->
+<div class="wrap" style="max-width:880px;margin:0 auto;padding:0 16px 40px">
+<section class="card" id="series" style="background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;margin:16px 0">
+  <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f6875;margin:0 0 14px;font-weight:800">READER BONUS · SERIES</h2>
+  <h3 style="font-size:17px;margin:0 0 8px;font-weight:750">The reader bonus sheet and updates</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">Every buyer gets it — whether or not you write a review.</p>
+  <ul style="list-style:none;padding:0;margin:0 0 10px"><li style="margin:6px 0"><b>Request</b> — Email korenart2030@gmail.com <span style="color:#5f6875">subject: BONUS · Fixed costs, subscriptions &amp; hidden charges</span></li><li style="margin:6px 0"><b>Download</b> — korenart.kr/store/free/ <span style="color:#5f6875">three free samples and the latest news</span></li><li style="margin:6px 0"><b>Updates</b> — When a new edition or correction lands <span style="color:#5f6875">sent only to the address that asked</span></li></ul>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">“the annual fixed-cost sheet (one A4 page)” is this kit's tables and checklist rebuilt as one printable A4 page, so you can keep it beside you and mark it daily. It arrives within two business days.</p>
+  <p style="margin:0 0 14px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&amp;entry.1615991361=English" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">free bonus sign-up form</a> · <a href="https://korenart.kr/store/free/" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/free/</a> · <a href="mailto:korenart2030@gmail.com" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart2030@gmail.com</a></p>
+  <h3 style="font-size:17px;margin:18px 0 8px;font-weight:750">An honest review helps more than anything</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 8px">Leave a review for no reward at all — a low rating is fine. Store policy keeps reviews and benefits apart, so the bonus is not tied to a review: ask for it and it comes.</p>
+  <h3 style="font-size:17px;margin:22px 0 8px;font-weight:750">Do not stop at one — the rest of the web</h3>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 10px">Three things to read next in the same field, and one way to take all of it at once.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:15.5px"><tbody><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">33 Silent Money Leaks</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/en/money-leaks.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/en/money-leaks.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">Split Your Salary: Emergency Fund, Fixed Costs, Pension on Autopilot</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/en/salary-split-plan.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/en/salary-split-plan.html</a></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #e2e6ec">First ETF &amp; Dividend Investing: 25 Rules for Beginners</td><td style="padding:9px 0;border-bottom:1px solid #e2e6ec;text-align:right"><a href="https://korenart.kr/store/p/en/etf-dividend-start.html" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">korenart.kr/store/p/en/etf-dividend-start.html</a></td></tr></tbody></table>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:12px 0 6px">All 21 business kits — $39.00 (about $1.86 a kit) · <a href="https://payhip.com/b/2QZwJ" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">payhip.com/b/2QZwJ</a></p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">Three free samples and a free kit: korenart.kr/store/free/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">15-second audio samples (four-language phrases, audio tales): korenart.kr/store/samples/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0 0 6px">Everything, with prices per language: korenart.kr/store/</p>
+  <p class="hint" style="color:#5f6875;font-size:15.5px;margin:0">Run a blog, a newsletter or a YouTube channel? Recommend this and take 40% of every sale, paid out automatically → <a href="https://affiliates.creem.io/join/solobiz-partner" style="color:var(--accent,#6B4A1F);font-weight:600;text-decoration:none">affiliates.creem.io/join/solobiz-partner</a></p>
+</section>
+</div>
+<!-- bestseller:series:end -->
+</body>
+</html>

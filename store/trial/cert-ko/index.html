@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12293C">
+<title>2027 9급 공무원 한국사 CBT 체험판 (15문항)</title>
+<style>
+:root{
+  --navy:#12293C; --navy2:#1B3B50; --paper:#FCFAF5; --ink:#171410; --ink2:#332C24;
+  --rule:#D8CDBA; --accent:#8A5A2B; --accent-soft:#F6ECDA; --teal:#1E4A5F; --teal-soft:#E8F0F3;
+  --muted:#5C5952; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#8A5A12; --bad:#B8402A; --gold:#B8894A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:16px;line-height:1.68;word-break:keep-all;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.app{max-width:820px;margin:0 auto;padding:0 0 104px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F0E1;padding:12px 15px;
+       display:flex;align-items:center;justify-content:space-between;gap:9px}
+header .ttl{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11.5px;color:#BFB2A0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.14);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.35}
+h3{font-size:16px;margin:16px 0 8px;color:var(--teal)}
+p{margin:7px 0}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;
+     padding:14px 16px;font-weight:800;font-size:16px;width:100%;background:var(--navy);color:#fff;line-height:1.3}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}
+.stat div{background:#F7F1E2;border-radius:12px;padding:10px 5px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:420px){.sets{grid-template-columns:1fr}}
+.setbtn{text-align:left;border:1.5px solid var(--rule);background:#fff;border-radius:12px;padding:12px 13px}
+.setbtn b{display:block;font-size:15.5px}
+.setbtn span{font-size:12.5px;color:var(--muted)}
+.setbtn.done{border-color:var(--ok);background:var(--ok-soft)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:9px;flex-wrap:wrap}
+.qhead .subj{background:var(--accent-soft);color:#5E3A16;font-weight:800;padding:3px 9px;border-radius:7px;font-size:12px}
+.qhead .pt{background:var(--navy);color:#F7F0E1;font-weight:800;padding:3px 9px;border-radius:7px;font-size:12px}
+.qtext{font-size:17px;font-weight:800;line-height:1.62;margin:4px 0 12px;letter-spacing:-.01em;white-space:pre-line}
+.srcbox{background:#FBF3E4;border:1px solid #E4D3B4;border-left:5px solid var(--gold);border-radius:10px;
+        padding:12px 13px;font-size:15.5px;line-height:1.72;margin:2px 0 14px;color:#2E2720}
+.srcbox .lab{display:block;font-size:11.5px;font-weight:800;color:#7A5B33;letter-spacing:.08em;margin-bottom:5px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:12px;padding:13px;margin-bottom:9px;font-size:16px;line-height:1.6;color:var(--ink)}
+.opt .no{flex:0 0 26px;height:26px;border-radius:50%;background:#F1EADA;color:var(--ink2);font-size:13px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F1F5F9}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:820px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:13px}
+.pill{font-size:12.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+.grid button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:7px;font-size:12.5px;
+             font-weight:800;color:var(--ink2);padding:0}
+.grid button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.cur{outline:3px solid var(--accent);outline-offset:1px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:15px;line-height:1.72}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px;font-size:15.5px}
+.expl .ref{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--rule);padding:9px 7px;text-align:center}
+th{background:var(--navy);color:#FBF4E6;font-size:13px;font-weight:800}
+td.s{text-align:left;font-weight:700}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:14px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#12293C,#1E4A5F)}
+.banner.lose{background:linear-gradient(135deg,#6B2418,#B8402A)}
+.banner.mid{background:linear-gradient(135deg,#6B5218,#B8894A)}
+.banner .big{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+.banner small{color:rgba(255,255,255,.88);font-size:13px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:57px;z-index:15;-webkit-overflow-scrolling:touch}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:800;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:4px solid var(--teal);padding:11px 12px;border-radius:0 9px 9px 0;font-size:14px}
+.warnbox{background:#FDF6E7;border-left:4px solid var(--warn);padding:11px 12px;border-radius:0 9px 9px 0;font-size:14px}
+.qitem{border:1px solid var(--rule);border-radius:11px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:15px;font-weight:800;line-height:1.6}
+.qitem .qm{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.6}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px;line-height:1.7}
+.gradebadge{display:inline-block;font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.45);
+            padding:3px 9px;border-radius:999px;margin-left:7px}
+audio{width:100%;margin-top:7px}
+.track{border:1px solid var(--rule);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:#fff}
+.track .th{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:800}
+.track .tm{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">9급 한국사 체험판<small id="modeLabel">체험판 15문항 · 15분 · 75점</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">시대 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+    <button data-tab="audio">오디오</button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.85">OFFLINE CBT · 체험판 15문항 · 15분</div>
+        <div class="big" id="homeScore">체험 15문항</div>
+        <small>체험판 15문항 · 15분 · 75점(문항당 5점) · 60% 이상 3급 상당</small>
+      </div>
+      <div class="card">
+        <h2>회차를 고르세요</h2>
+        <p class="muted">20문항 · 20분 · 100점. 1회차부터 순서대로 풀면 좋습니다.</p>
+        <div class="sets" id="setList"></div>
+        <div style="height:10px"></div>
+        <button class="btn accent" id="startAll">체험판 15문항 전체 풀기 · 15분</button>
+        <div style="height:9px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 문항당 <b>5점</b>, 회차당 <b>100점</b> 만점 (9급 한국사 실제 형식)<br>
+        · <b>60점 이상 = 한능검 심화 3급 상당</b> · 70점 이상 2급 상당 · 80점 이상 1급 상당<br>
+        · 100문항 통합은 500점 만점을 백분율로 환산합니다.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 기록은 이 브라우저에 저장됩니다(기록을 지우면 사라짐).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+    <section id="tab-audio" class="hide"><div id="audioBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 20</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 2, "s": 1, "sname": "선사·고조선·여러 나라", "p": 5, "q": "다음 법에 대한 설명으로 옳은 것은?", "src": "사람을 죽인 자는 즉시 죽인다. 남에게 상해를 입힌 자는 곡식으로 갚는다. 도둑질을 한 자는 노비로 삼는다.", "c": ["계급이 없는 평등한 사회였음을 보여 준다.", "사유 재산이 존재하였고 사회 질서를 유지하기 위한 규범이 있었다.", "소도에서 천군이 제사를 주관하였음을 보여 준다.", "골품에 따라 관등 승진이 제한되었음을 알 수 있다."], "a": 1, "e": "8조법은 고조선(기원전 2333년 건국)의 법으로, 지금은 3개 조항만 전한다. 노비로 삼는다는 조항은 사유 재산과 계급이 있었음을, 곡식으로 갚는다는 조항은 사회 질서 유지를 위한 규범이 있었음을 보여 준다. 소도·천군은 삼한, 골품제는 신라의 것이다.", "r": "고조선 8조법 — 사유 재산 보호", "set": 1}, {"no": 5, "s": 3, "sname": "남북국·후삼국", "p": 5, "q": "다음 정책을 시행한 왕의 업적으로 옳은 것은?", "src": "김흠돌이 반란을 꾀하다가 처형되었다. 이어 왕은 관료전을 지급하고 녹읍을 폐지하였다.", "c": ["독서삼품과를 실시하여 유교 경전으로 인재를 등용하였다.", "장보고에게 청해진을 설치하게 하였다.", "국호를 발해로 고치고 3성 6부를 정비하였다.", "관료전을 지급하고 녹읍을 폐지하였다."], "a": 3, "e": "통일 신라 신문왕은 681년 김흠돌의 난을 진압한 뒤 687년 관료전을 지급하고 689년 녹읍을 폐지해 진골 귀족의 경제 기반을 약화시켰다. 독서삼품과(788)는 원성왕, 청해진(828)은 흥덕왕 때 장보고, 3성 6부 정비는 발해 문왕의 일이다.", "r": "통일 신라 신문왕 — 김흠돌의 난(681), 관료전 지급(687), 녹읍 폐지(689)", "set": 1}, {"no": 8, "s": 4, "sname": "고려", "p": 5, "q": "다음 전투에 대한 설명으로 옳은 것은?", "src": "강감찬이 귀주에서 거란군을 크게 무찔렀다. 살아 돌아간 자가 겨우 수천 명이었다.", "c": ["서희의 외교 담판으로 강동 6주를 얻은 뒤였다.", "거란의 3차 침입 때 귀주에서 거란군을 격퇴하였다.", "윤관이 별무반을 이끌고 여진을 정벌한 전투이다.", "김윤후가 살리타를 사살한 전투이다."], "a": 1, "e": "귀주 대첩(1019)은 거란의 3차 침입 때 강감찬이 거란군을 크게 무찌른 전투이다. 강동 6주(993)는 1차 침입 때 서희의 담판 결과이고, 별무반은 여진 정벌(1104·1107), 살리타 사살은 몽골 침입기의 처인성 전투(1232)이다.", "r": "거란 3차 침입 — 귀주 대첩(1019), 강감찬", "set": 1}, {"no": 12, "s": 6, "sname": "조선 후기", "p": 5, "q": "다음 정책에 대한 설명으로 옳은 것은?", "src": "공납을 쌀로 내게 하되, 토지 1결당 12두로 정하여 토지 소유자가 부담하게 하였다. 처음 경기도에서 시행하였다.", "c": ["군포를 2필에서 1필로 줄였다.", "전세를 풍흉과 관계없이 1결당 4두로 고정하였다.", "농민에게 토지를 유상 매수·유상 분배하였다.", "공납을 쌀·베·동전으로 내게 하고 토지 결수를 기준으로 부과하였다."], "a": 3, "e": "대동법은 1608년 경기도에서 처음 시행되어 1708년 전국으로 확대되었으며, 공납을 쌀·베·동전으로 바꾸고 토지 결수에 따라 부과해 농민 부담을 줄였다. 군포 2필→1필은 균역법(1750), 전세 4두 고정은 영정법(1635), 유상 매수·분배는 농지 개혁법(1949)이다.", "r": "대동법(1608 경기 시행, 1708 전국) — 공납을 쌀·베·동전으로", "set": 1}, {"no": 15, "s": 7, "sname": "개항기·대한제국", "p": 5, "q": "다음 조약에 대한 설명으로 옳은 것은?", "src": "조선과 일본은 서로 평등한 권리를 가지며 … 부산 외 2개 항구를 열어 교역한다. 일본은 조선의 해안을 자유롭게 측량할 수 있다.", "c": ["최혜국 대우 조항이 처음 들어간 조약이다.", "청과 일본이 동시에 철병하기로 약속한 조약이다.", "외교권을 박탈하고 통감부를 설치한 조약이다.", "최초의 근대적 조약으로, 부산·원산·인천이 개항되고 해안 측량권이 주어졌다."], "a": 3, "e": "강화도 조약(1876, 조일수호조규)은 최초의 근대적 조약으로 부산·원산·인천 개항, 해안 측량권, 치외법권을 규정하였다. 최혜국 대우는 조미 수호 통상 조약(1882), 동시 철병은 톈진 조약(1885), 외교권 박탈·통감부는 을사늑약(1905)이다.", "r": "강화도 조약(1876) — 조일수호조규, 최초 근대 조약", "set": 1}, {"no": 19, "s": 9, "sname": "현대", "p": 5, "q": "다음 사건의 결과로 옳은 것은?", "src": "3·15 부정 선거에 분노한 학생과 시민이 거리로 나왔다. 경찰의 발포로 마산에서 시위자이자 학생인 김주열이 희생된 사실이 알려지며 시위는 전국으로 번졌다.", "c": ["유신 헌법이 제정되어 대통령의 장기 집권이 가능해졌다.", "5·16 군사 정변이 일어나 군사 정권이 수립되었다.", "6·29 선언으로 대통령 직선제 개헌이 이루어졌다.", "이승만 대통령이 하야하고 내각 책임제 개헌이 이루어졌다."], "a": 3, "e": "4·19 혁명(1960)은 3·15 부정 선거에 항의한 학생·시민의 시위로 시작되어 이승만 대통령의 하야와 내각 책임제 개헌을 이끌어 냈다. 유신 헌법은 1972년, 5·16 군사 정변은 1961년, 6·29 선언은 1987년의 일이다.", "r": "4·19 혁명(1960) — 3·15 부정 선거, 이승만 하야", "set": 1}, {"no": 23, "s": 2, "sname": "삼국·가야", "p": 5, "q": "다음 정책을 시행한 왕에 대한 설명으로 옳은 것은?", "src": "사비로 도읍을 옮기고 나라 이름을 남부여로 고쳤다. 이어 신라와 연합하여 고구려를 공격하였다.", "c": ["고구려의 평양성을 공격하여 왕을 전사시켰다.", "불교를 처음 받아들였다.", "웅진으로 도읍을 옮겼다.", "관산성 전투에서 신라군에 패해 전사하였다."], "a": 3, "e": "백제 성왕은 538년 사비로 천도하고 국호를 남부여로 고쳤으나, 554년 관산성 전투에서 신라군에 패해 전사하였다. 평양성 공격으로 고국원왕을 전사시킨 것은 근초고왕(371), 불교 수용은 침류왕(384), 웅진 천도는 문주왕(475)의 일이다.", "r": "백제 성왕 — 사비 천도(538), 국호 남부여, 관산성 전투(554)", "set": 1}, {"no": 27, "s": 4, "sname": "고려", "p": 5, "q": "다음 사건 이후에 나타난 변화로 옳은 것은?", "src": "정중부 등 무신들이 정변을 일으켜 문신들을 제거하고 권력을 잡았다.", "c": ["문신들이 국정을 주도하여 유교 정치가 확립되었다.", "왕권이 강화되어 친위 부대가 설치되었다.", "도병마사가 폐지되고 비변사가 설치되었다.", "무신들이 권력을 차지하고, 이후 최씨 정권으로 이어졌다."], "a": 3, "e": "무신정변(1170)으로 문신 정권이 끝나고 무신들이 집권했으며, 1196년 최충헌이 권력을 잡은 뒤 최씨 정권이 60여 년간 이어졌다. 유교 정치 확립은 성종 대, 비변사는 조선 후기의 기구이다.", "r": "무신정변(1170) — 정중부·이의방, 문신 제거", "set": 1}, {"no": 31, "s": 6, "sname": "조선 후기", "p": 5, "q": "다음 중 조선 후기의 수취 제도에 대한 설명으로 옳은 것은?", "src": "", "c": ["전세·공납·군역을 모두 쌀로만 거두었다.", "환곡은 곡식을 무상으로 나누어 주는 제도였다.", "전시과에 따라 관리에게 수조권을 지급하였다.", "전세는 영정법으로 1결당 4두, 공납은 대동법, 군역은 균역법으로 정비되었다."], "a": 3, "e": "조선 후기에는 전세를 영정법(1635)으로 1결당 4두, 공납을 대동법(1608~1708)으로 쌀·베·동전, 군역을 균역법(1750)으로 1필로 정비하였다. 환곡은 이자를 받아 나누어 주는 제도였고, 전시과는 고려의 토지 제도이다.", "r": "조선 후기 수취 — 전세·공납(대동법)·군역(균역법)·환곡", "set": 1}, {"no": 38, "s": 9, "sname": "현대", "p": 5, "q": "다음 사건에 대한 설명으로 옳은 것은?", "src": "신군부가 계엄을 전국으로 확대하자, 광주 시민과 학생들이 계엄 철폐를 요구하며 시위를 벌였다.", "c": ["부산·마산에서 일어난 민주 항쟁이다.", "3·15 부정 선거에 항의하여 일어났다.", "신군부의 계엄 확대에 항의하여 일어난 민주화 운동이다.", "6·29 선언을 이끌어 낸 민주화 운동이다."], "a": 2, "e": "5·18 민주화 운동(1980)은 신군부의 계엄 확대에 항의한 광주 시민·학생의 시위로 시작되었다. 6·29 선언은 6월 민주 항쟁(1987)의 결과이고, 부산·마산 항쟁은 부마 민주 항쟁(1979), 3·15 부정 선거에 항의한 것은 4·19 혁명(1960)이다.", "r": "5·18 민주화 운동(1980) — 신군부, 계엄 확대", "set": 1}, {"no": 44, "s": 2, "sname": "삼국·가야", "p": 5, "q": "다음 정책을 시행한 왕의 업적으로 옳은 것은?", "src": "태학을 설립하여 인재를 기르고, 율령을 반포하여 사회 질서를 바로잡았다.", "c": ["살수에서 수의 대군을 물리쳤다.", "진대법을 시행하였다.", "불교를 수용하였다.", "평양으로 도읍을 옮겼다."], "a": 2, "e": "고구려 소수림왕은 372년 태학 설립과 불교 수용, 373년 율령 반포로 체제를 정비하였다. 평양 천도는 장수왕(427), 살수 대첩은 을지문덕(612), 진대법은 고국천왕(194)의 일이다.", "r": "고구려 소수림왕 — 태학 설립·불교 수용(372), 율령 반포(373)", "set": 1}, {"no": 50, "s": 5, "sname": "조선 전기", "p": 5, "q": "다음 전투에 대한 설명으로 옳은 것은?", "src": "권율이 행주산성에서 왜군을 크게 물리쳤다. 이 전투는 진주성 전투, 한산도 대첩과 함께 임진왜란의 3대 대첩으로 꼽힌다.", "c": ["김시민이 진주성을 지켜냈다.", "을지문덕이 살수에서 수의 대군을 물리쳤다.", "권율이 행주산성에서 왜군을 물리쳤다.", "이순신이 옥포에서 첫 승리를 거두었다."], "a": 2, "e": "행주 대첩(1593)은 권율이 행주산성에서 왜군을 물리친 전투이다. 옥포 해전(1592)과 진주성 전투(1592, 김시민)는 임진왜란 중의 다른 전투이며, 살수 대첩(612)은 고구려의 전투이다.", "r": "임진왜란(1592~1598) — 옥포 해전(1592), 행주 대첩(1593)", "set": 1}, {"no": 55, "s": 7, "sname": "개항기·대한제국", "p": 5, "q": "다음 운동에 대한 설명으로 옳은 것은?", "src": "담배를 끊고 술을 줄여 나라의 빚을 갚자는 운동이 대구에서 시작되었다.", "c": ["독립협회가 주도한 정치 운동이다.", "평양에서 시작된 경제 운동이다.", "대구에서 서상돈 등이 주도하였다.", "신민회가 조직한 청년 운동이다."], "a": 2, "e": "국채 보상 운동은 1907년 대구에서 서상돈 등이 나라의 빚을 국민의 힘으로 갚자는 목적으로 시작하였다. 신민회(1907)는 민족 교육·실력 양성 운동을, 독립협회(1896)는 정치 개혁 운동을 펼쳤고, 평양에서 시작된 것은 물산 장려 운동(1920)이다.", "r": "국채 보상 운동(1907) — 대구 서상돈, 담배", "set": 1}, {"no": 66, "s": 4, "sname": "고려", "p": 5, "q": "다음 사건에 대한 설명으로 옳은 것은?", "src": "서경에 천도하고 금을 정벌하자고 주장한 승려가 난을 일으켰으나 김부식이 이끄는 관군에 진압되었다.", "c": ["만적이 개경에서 일으킨 난이다.", "묘청이 서경 천도를 주장하며 일으킨 난이다.", "이자겸이 왕위를 노리고 일으킨 난이다.", "망이·망소이가 공주에서 일으킨 난이다."], "a": 1, "e": "묘청의 난(1135)은 서경 천도와 금 정벌을 주장한 묘청이 일으켰고 김부식이 진압하였다. 이자겸의 난은 1126년, 망이·망소이의 난은 1176년 공주, 만적의 난은 1198년 개경의 일이다.", "r": "묘청의 난(1135) — 서경 천도·칭제 건원 주장, 김부식 진압", "set": 1}, {"no": 77, "s": 8, "sname": "일제강점기", "p": 5, "q": "다음 상황이 나타난 시기의 일제 정책으로 옳은 것은?", "src": "황국 신민의 서사가 있었다. 조선인은 전쟁에 동원되었고, 성과 이름을 일본식으로 바꾸도록 강요받았다.", "c": ["토지 조사 사업을 실시하였다.", "국가 총동원법을 시행하고 창씨개명을 강요하였다.", "헌병 경찰을 앞세운 무단 통치를 실시하였다.", "회사령을 시행하여 회사 설립을 허가제로 하였다."], "a": 1, "e": "민족 말살 통치는 1930년대 후반~1940년대의 정책으로 국가 총동원법(1938), 창씨개명(1940), 징병·징용이 대표적이다. 무단 통치(1910년대), 회사령(1910), 토지 조사 사업(1912~1918)은 그 이전의 정책이다.", "r": "민족 말살 통치 — 국가 총동원법(1938), 창씨개명(1940), 징병", "set": 1}];
+const AREAS = ["선사·고조선·여러 나라", "삼국·가야", "남북국·후삼국", "고려", "조선 전기", "조선 후기", "개항기·대한제국", "일제강점기", "현대", "제도·통합·지역"];
+const TRACKS = [{"no": 1, "title": "선사·고조선·여러 나라", "part": "PART 1", "file": "01-선사-고조선-여러-나라.mp3", "seconds": 101.0}, {"no": 2, "title": "삼국 전성기 왕", "part": "PART 2", "file": "02-삼국-전성기-왕.mp3", "seconds": 107.0}, {"no": 3, "title": "삼국 통일과 가야", "part": "PART 2", "file": "03-삼국-통일과-가야.mp3", "seconds": 79.0}, {"no": 4, "title": "통일 신라와 발해", "part": "PART 3", "file": "04-통일-신라와-발해.mp3", "seconds": 95.0}, {"no": 5, "title": "후삼국에서 고려로", "part": "PART 3", "file": "05-후삼국에서-고려로.mp3", "seconds": 60.0}, {"no": 6, "title": "고려 앞부분 왕", "part": "PART 4", "file": "06-고려-앞부분-왕.mp3", "seconds": 79.0}, {"no": 7, "title": "고려 대외 항쟁", "part": "PART 4", "file": "07-고려-대외-항쟁.mp3", "seconds": 72.0}, {"no": 8, "title": "고려 후기와 문화", "part": "PART 4", "file": "08-고려-후기와-문화.mp3", "seconds": 86.0}, {"no": 9, "title": "조선 전기 왕", "part": "PART 5", "file": "09-조선-전기-왕.mp3", "seconds": 81.0}, {"no": 10, "title": "조선 통치 기구와 삼사", "part": "PART 5", "file": "10-조선-통치-기구와-삼사.mp3", "seconds": 88.0}, {"no": 11, "title": "사화와 임진왜란", "part": "PART 5", "file": "11-사화와-임진왜란.mp3", "seconds": 84.0}, {"no": 12, "title": "조선 후기 수취 제도", "part": "PART 6", "file": "12-조선-후기-수취-제도.mp3", "seconds": 61.0}, {"no": 13, "title": "영조와 정조", "part": "PART 6", "file": "13-영조와-정조.mp3", "seconds": 61.0}, {"no": 14, "title": "세도 정치와 실학", "part": "PART 6", "file": "14-세도-정치와-실학.mp3", "seconds": 69.0}, {"no": 15, "title": "개항 전후 조약 연표", "part": "PART 7", "file": "15-개항-전후-조약-연표.mp3", "seconds": 96.0}, {"no": 16, "title": "갑오개혁에서 국권 상실까지", "part": "PART 7", "file": "16-갑오개혁에서-국권-상실까지.mp3", "seconds": 91.0}, {"no": 17, "title": "일제 통치 방식 3단", "part": "PART 8", "file": "17-일제-통치-방식-3단.mp3", "seconds": 72.0}, {"no": 18, "title": "독립운동 단체와 인물", "part": "PART 8", "file": "18-독립운동-단체와-인물.mp3", "seconds": 81.0}, {"no": 19, "title": "현대의 민주화와 통일", "part": "PART 9", "file": "19-현대의-민주화와-통일.mp3", "seconds": 104.0}, {"no": 20, "title": "시험장 직전 숫자 총정리", "part": "전체", "file": "20-시험장-직전-숫자-총정리.mp3", "seconds": 157.0}];
+const FREE = true;
+const SETS = [{"set": 1, "count": 6, "max": 30}, {"set": 2, "count": 4, "max": 20}, {"set": 3, "count": 3, "max": 15}, {"set": 4, "count": 2, "max": 10}];
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "civil9_khistory_2027_free_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:0, doneSets:{} };
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:20, set:0 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function maxOf(list){ return list.reduce((a,n)=>a+qByNo(n).p,0); }
+function gradeOf(pct){ if(pct>=80) return "1급 상당"; if(pct>=70) return "2급 상당"; if(pct>=60) return "3급 상당"; return "3급 미달"; }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong","audio"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  if(name==="audio") renderAudio();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best ? Math.round(state.best.pct)+"점" : "-";
+  const hs = document.getElementById("homeScore");
+  if(hs) hs.textContent = state.best ? (Math.round(state.best.got*10)/10+" / "+state.best.max+"점 · "+state.best.grade) : "체험 15문항";
+  const host = document.getElementById("setList");
+  if(!host) return;
+  host.innerHTML = SETS.map(s=>
+    `<button class="setbtn ${state.doneSets[s.set]?"done":""}" data-set="${s.set}">
+      <b>${s.set}회차 ${state.doneSets[s.set]?"· 완료":""}</b>
+      <span>${s.count}문항 · 20분 · ${s.max}점</span>
+    </button>`).join("");
+  host.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.set;
+    const list = QUESTIONS.filter(q=>q.set===si);
+    state.answers = {};
+    startSession(list, "exam", 20, si);
+  });
+}
+
+function startSession(list, mode, limitMin, setNo){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin, set:setNo||0 };
+  if(mode==="exam"){
+    state.inProgress = true;
+    state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = setNo ? (setNo===99 ? "100문항 통합 · 100분 · 500점" : setNo+"회차 · 20문항 · 20분 · 100점") : "실전";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "시대 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${esc(c)}</span></button>`;
+  }).join("");
+
+  const src = q.src ? `<div class="srcbox"><span class="lab">사료 · 자료</span>${esc(q.src)}</div>` : "";
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${esc(q.c[q.a])} (${q.p}점)</div>
+      <div>${esc(q.e)}</div>
+      <div class="ref">근거 연표: ${esc(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid" id="gr">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다. 빈 문항이 없는지 확인하세요.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${esc(q.sname)}</span>
+        <span class="pt">${q.p}점</span>
+        <span>${view.set&&view.set!==99&&view.mode==="exam"?view.set+"회 ":""}${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      ${src}
+      <div class="qtext">${esc(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("gr");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const got = qs.filter(q=>state.answers[q.no]===q.a).reduce((a,q)=>a+q.p,0);
+    const max = qs.reduce((a,q)=>a+q.p,0);
+    rows.push({name, total:qs.length, correct:qs.filter(q=>state.answers[q.no]===q.a).length, got, max});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const got = rows.reduce((a,b)=>a+b.got,0);
+  const max = maxOf(view.list);
+  const pct = Math.round(got / max * 1000) / 10;
+  const grade = gradeOf(pct);
+  state.best = { got: Math.round(got*10)/10, max: max, pct: pct, grade: grade };
+  if(view.set && view.set!==99) state.doneSets[view.set] = { got: Math.round(got*10)/10, pct: pct };
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, got, max, pct, grade, auto);
+}
+
+function renderResult(rows, got, max, pct, grade, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${esc(r.name)}</td><td>${r.correct}/${r.total}</td>
+      <td>${r.got}/${r.max}</td><td>${r.max? Math.round(r.got/r.max*100) : "-"}%</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const cls = grade.indexOf("미달")>=0 ? "lose" : (grade==="3급 상당" ? "mid" : "win");
+  const need = Math.max(0, Math.round((60 - pct)*10)/10);
+  const nl = v=>Math.round(v*10)/10;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${cls}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${nl(got)} / ${max}점<span class="gradebadge">${pct}%</span></div>
+      <small>${grade} · ${grade.indexOf("미달")>=0 ? "3급(60점)까지 "+need+"점 남았습니다." : "3급 기준(60점 상당)을 넘었습니다."}</small>
+    </div>
+    <div class="card">
+      <h2>3급 환산</h2>
+      <table><thead><tr><th>구분</th><th>기준</th><th>내 점수</th><th>판정</th></tr></thead><tbody>
+        <tr class="${pct>=80?"":"fail"}"><td class="s">1급 상당</td><td>80점 이상</td><td>${pct}%</td><td>${pct>=80?"<b>달성</b>":"미달"}</td></tr>
+        <tr class="${pct>=70?"":"fail"}"><td class="s">2급 상당</td><td>70점 이상</td><td>${pct}%</td><td>${pct>=70?"달성":"미달"}</td></tr>
+        <tr class="${pct>=60?"":"fail"}"><td class="s">3급 상당</td><td>60점 이상</td><td>${pct}%</td><td>${pct>=60?"달성":"미달"}</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin-top:10px">공식 환산이 아니라 같은 범위·유형의 목표선입니다. 실제 3급은 한능검 <b>심화 50문항·5지선다</b>에서 60점입니다.</p>
+    </div>
+    <div class="card">
+      <h2>시대별 정답</h2>
+      <table><thead><tr><th>시대</th><th>정답</th><th>득점</th><th>정답률</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", 20, 0);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 시대 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${esc(q.q)}</div>
+      <div class="qm">${esc(q.sname)} · ${q.p}점 · 정답 ${CIRCLE[q.a]} ${esc(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", 20, 0);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>시대를 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const qs = QUESTIONS.filter(q=>q.s===i+1);
+      return `<div class="card"><h3>${esc(s)}</h3>
+        <p class="muted">${qs.length}문항 · ${qs.length*5}점</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", 20, 0);
+  });
+}
+
+function renderAudio(){
+  const host = document.getElementById("audioBody");
+  if(!TRACKS.length){
+    host.innerHTML = `<div class="card"><h2>암기 오디오</h2><p class="muted">오디오 목록이 없습니다.</p></div>`;
+    return;
+  }
+  host.innerHTML = `<div class="card"><h2>암기 MP3 ${TRACKS.length}트랙</h2>
+    <p class="muted">이 파일과 같은 위치의 <b>audio 폴더</b>에 mp3가 있어야 재생됩니다.
+    재생이 안 되면 ZIP을 풀어 폴더째 두십시오.</p></div>` +
+    TRACKS.map(t=>{
+      const m = Math.floor(t.seconds/60), s = String(Math.round(t.seconds%60)).padStart(2,"0");
+      return `<div class="track"><div class="th"><span>${String(t.no).padStart(2,"0")}. ${esc(t.title)}</span><span>${m}:${s}</span></div>
+        <div class="tm">${esc(t.part)}</div>
+        <audio controls preload="none" src="audio/${esc(t.file)}"></audio></div>`;
+    }).join("");
+}
+
+document.getElementById("startAll").onclick = ()=>{
+  state.answers = {};
+  startSession(QUESTIONS, "exam", 15, 1);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  alert("회차를 새로 시작하면 진행 상황이 초기화됩니다. 회차 버튼을 눌러 주세요.");
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20, 0);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:0, doneSets:{} };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:20, set:0 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome();
+if(FREE){ document.getElementById("resumeBtn").classList.add("hide"); }
+</script>
+<footer>© 2026 KORENART · 2027 9급 공무원 한국사 오프라인 CBT<br>
+2027년부터 국가·지방직 9급 한국사는 한국사능력검정시험 심화 3급 이상으로 대체 (인사혁신처·행정안전부 2025. 7. 2.)<br>
+이 CBT는 4지선다 20문항·20분·문항당 5점 = 100점 구성이며, 60점 이상을 3급 상당으로 안내합니다.</footer>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123B32">
+<meta name="author" content="코렌아트">
+<meta name="description" content="반려견·반려묘 오프라인 실전 관리 툴 — 금기 음식 즉시 검색, 체중별 1일 칼로리(RER/MER)와 사료 급여량 계산, 건강·미용·예방접종 체크리스트.">
+<title>반려견·반려묘 실전 관리 툴 · PetCare Toolkit</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#16211D;--ink2:#37443D;--muted:#6F6A5D;--rule:#DED7C7;
+ --forest:#123B32;--forest2:#1D5B4C;--amber:#B9712C;--amber-soft:#F7E8D3;--teal:#2C6B5E;--teal-soft:#E7F0EC;
+ --danger:#A6321F;--danger-soft:#F9E5DF;--warn:#8A5A12;--warn-soft:#FBF0DA;--ok:#2F6B45;--ok-soft:#E6F2E9;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+@media(prefers-color-scheme:dark){
+ :root:not(.light){
+  --paper:#111512;--panel:#18201C;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+  --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber-soft:#3A2A1A;--teal:#8FC9B6;--teal-soft:#1D332C;
+  --danger:#F09A84;--danger-soft:#3A211C;--warn:#E5BE72;--warn-soft:#3A2E17;--ok:#9BD3B0;--ok-soft:#1C3326;
+  --shadow:0 2px 14px rgba(0,0,0,.4);
+ }
+}
+html.dark{--paper:#111512;--panel:#18201C;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber-soft:#3A2A1A;--teal:#8FC9B6;--teal-soft:#1D332C;
+ --danger:#F09A84;--danger-soft:#3A211C;--warn:#E5BE72;--warn-soft:#3A2E17;--ok:#9BD3B0;--ok-soft:#1C3326;
+ --shadow:0 2px 14px rgba(0,0,0,.4);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.7;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B241E,#123B32 60%,#1D5145);color:#F6F0E2;padding:1.1rem 1rem .9rem}
+header .k{font-size:.62em;letter-spacing:.22em;opacity:.85}
+header h1{font-size:1.22em;margin:.35em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.78em;color:#DFD5C0}
+header .row{display:flex;justify-content:space-between;align-items:flex-start;gap:.6em}
+#theme{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#F6F0E2;
+ border-radius:9px;padding:.35em .6em;font-size:.72em;cursor:pointer;white-space:nowrap}
+nav{position:sticky;top:0;z-index:30;display:flex;gap:.3rem;padding:.55rem .6rem;background:var(--paper);
+ border-bottom:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav button{flex:1 0 auto;font:inherit;font-size:.8em;font-weight:800;padding:.55em .7em;border-radius:10px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:760px;margin:0 auto;padding:1rem .9rem 4rem}
+.pane{display:none} .pane.on{display:block}
+h2{font-size:1.06em;margin:.2em 0 .5em;color:var(--forest);font-weight:900}
+h3{font-size:.94em;margin:1.2em 0 .4em;color:var(--forest2);font-weight:800}
+label{display:block;font-size:.78em;font-weight:800;color:var(--muted);margin:.7em 0 .25em}
+input,select,textarea{width:100%;font:inherit;font-size:.95em;padding:.55em .65em;border-radius:10px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+input[type=range]{padding:0}
+textarea{min-height:4.5em;resize:vertical}
+.hint{font-size:.74em;color:var(--muted);margin:.3em 0 0;line-height:1.6}
+.seg{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0}
+.seg button{font:inherit;font-size:.8em;font-weight:800;padding:.42em .8em;border-radius:999px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.85em 1em;margin:.6em 0;
+ box-shadow:var(--shadow)}
+.food h3{margin:0 0 .3em;display:flex;align-items:center;gap:.4em;flex-wrap:wrap;font-size:1em;color:var(--ink)}
+.badge{font-size:.66em;font-weight:900;padding:.18em .55em;border-radius:999px;letter-spacing:.02em}
+.lv-금기{background:var(--danger-soft);color:var(--danger)}
+.lv-고위험{background:var(--warn-soft);color:var(--warn)}
+.lv-주의{background:var(--amber-soft);color:var(--amber)}
+.lv-안전{background:var(--ok-soft);color:var(--ok)}
+.sp{background:var(--teal-soft);color:var(--teal)}
+.food dl{margin:.2em 0 0;font-size:.85em}
+.food dt{font-weight:900;color:var(--muted);font-size:.86em;margin-top:.4em}
+.food dd{margin:.1em 0 0;line-height:1.65}
+.food .em{background:var(--danger-soft);border-radius:8px;padding:.45em .6em;margin-top:.5em;font-weight:700;color:var(--danger);font-size:.88em}
+.count{font-size:.76em;color:var(--muted);margin:.2em 0 .6em}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0 .2rem}
+.chips button{font:inherit;font-size:.74em;padding:.3em .6em;border-radius:999px;border:1px dashed var(--rule);
+ background:transparent;color:var(--muted);cursor:pointer}
+.out{background:var(--forest);color:#F4EEDF;border-radius:14px;padding:1em 1.1em;margin:1em 0}
+.out .big{font-size:1.75em;font-weight:900;line-height:1.2;color:#FFF3D8}
+.out .lbl{font-size:.72em;letter-spacing:.12em;opacity:.8}
+.out table{width:100%;border-collapse:collapse;margin-top:.7em;font-size:.84em}
+.out td{padding:.35em 0;border-top:1px solid rgba(255,255,255,.18)}
+.out td:last-child{text-align:right;font-weight:800}
+.steps{font-size:.8em;color:var(--muted);line-height:1.75;margin:.6em 0 0}
+.steps b{color:var(--ink2)}
+.chk{display:flex;align-items:flex-start;gap:.6em;padding:.6em .2em;border-bottom:1px dotted var(--rule)}
+.chk:last-child{border-bottom:none}
+.chk button.tick{flex:0 0 auto;width:2em;height:2em;border-radius:50%;border:2px solid var(--rule);
+ background:var(--panel);color:var(--muted);font-size:.9em;cursor:pointer;line-height:1}
+.chk button.tick.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk .t{flex:1;font-size:.9em;line-height:1.5}
+.chk .m{font-size:.72em;color:var(--muted);margin-top:.15em}
+.bar{height:8px;border-radius:999px;background:var(--rule);overflow:hidden;margin:.4em 0 .8em}
+.bar > i{display:block;height:100%;background:var(--ok);width:0}
+.pet{display:flex;gap:.5rem}
+.pet > div{flex:1}
+.note{font-size:.76em;color:var(--muted);line-height:1.7;margin-top:1.2em;border-top:1px solid var(--rule);padding-top:.8em}
+footer{font-size:.72em;color:var(--muted);text-align:center;padding:1.5em 1em 3em;line-height:1.8}
+@media(min-width:760px){
+ main{max-width:820px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <div class="k">PET CARE · OFFLINE TOOLKIT</div>
+      <h1>반려견·반려묘 실전 관리 툴</h1>
+      <p>금기 음식 검색 · 하루 칼로리 계산 · 건강·미용 체크리스트 · 인터넷 없이 작동</p>
+    </div>
+    <button id="theme">Night</button>
+  </div>
+</header>
+<nav>
+  <button id="tab-food" class="on">🔍 금기 음식</button>
+  <button id="tab-calc">🍚 칼로리 계산</button>
+  <button id="tab-check">✅ 체크리스트</button>
+</nav>
+<main>
+
+<section class="pane on" id="pane-food">
+  <h2>금기 음식 즉시 검색기</h2>
+  <label for="q">음식 이름 (예: 초콜릿, 포도, 백합, 자일리톨, 양파)</label>
+  <input id="q" type="search" placeholder="검색어를 입력하세요" autocomplete="off">
+  <div class="seg" id="spseg">
+    <button data-sp="all" class="on">전체</button>
+    <button data-sp="개">강아지</button>
+    <button data-sp="고양이">고양이</button>
+  </div>
+  <div class="seg" id="lvseg">
+    <button data-lv="all" class="on">위험도 전체</button>
+    <button data-lv="금기">금기</button>
+    <button data-lv="고위험">고위험</button>
+    <button data-lv="주의">주의</button>
+    <button data-lv="안전">안전</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div id="results"></div>
+  <p class="note">이 데이터는 Merck Veterinary Manual(2024 개정)·ASPCA 동물독성센터·FDA 자료를 바탕으로 정리한
+  참고용입니다. 먹은 양과 체중에 따라 판단이 달라지며, 진단을 대신하지 않습니다. 섭취가 의심되면
+  <b>먹은 시각·양·포장지</b>를 챙겨 바로 동물병원에 전화하세요.</p>
+</section>
+
+<section class="pane" id="pane-calc">
+  <h2>하루 칼로리·사료 급여량 계산기</h2>
+  <div class="two">
+    <div>
+      <label for="species">종</label>
+      <select id="species">
+        <option value="개">강아지(개)</option>
+        <option value="고양이">고양이</option>
+      </select>
+    </div>
+    <div>
+      <label for="bw">현재 체중 (kg)</label>
+      <input id="bw" type="number" inputmode="decimal" min="0.4" max="90" step="0.1" value="5">
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <label for="bcs">BCS 체형 (4–5가 이상)</label>
+      <select id="bcs">
+        <option value="3">3 · 마름</option>
+        <option value="4">4 · 약간 마름</option>
+        <option value="5" selected>5 · 이상</option>
+        <option value="6">6 · 약간 과체중</option>
+        <option value="7">7 · 과체중</option>
+        <option value="8">8 · 비만</option>
+        <option value="9">9 · 고도 비만</option>
+      </select>
+    </div>
+    <div>
+      <label for="status">상태 (MER 계수)</label>
+      <select id="status"></select>
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <label for="kcal">사료 열량 (kcal/100g)</label>
+      <input id="kcal" type="number" inputmode="decimal" step="1" value="400">
+    </div>
+    <div>
+      <label for="meals">하루 급여 횟수</label>
+      <select id="meals">
+        <option>2</option><option>3</option><option>4</option><option>1</option>
+      </select>
+    </div>
+  </div>
+  <label for="goal">목표</label>
+  <select id="goal">
+    <option value="keep">현재 체중 유지</option>
+    <option value="lose">감량 (목표 체중으로 계산)</option>
+    <option value="gain">증량</option>
+  </select>
+  <div class="hint">감량을 고르면 현재 체중과 BCS로 이상 체중을 추정해 그 체중으로 계산합니다(BCS 6 +10%, 7 +20%, 8 +30%, 9 +40%).</div>
+
+  <div class="out" id="out">
+    <div class="lbl">하루 필요 열량 (MER)</div>
+    <div class="big"><span id="o-mer">—</span> kcal</div>
+    <table>
+      <tr><td>안정 시 열량 (RER)</td><td><span id="o-rer">—</span> kcal</td></tr>
+      <tr><td>적용 계수</td><td><span id="o-factor">—</span></td></tr>
+      <tr><td>계산 체중</td><td><span id="o-bw">—</span> kg</td></tr>
+      <tr><td>간식 상한 (10%)</td><td><span id="o-treat">—</span> kcal</td></tr>
+      <tr><td>사료로 줄 양</td><td><span id="o-food">—</span> kcal</td></tr>
+      <tr><td>하루 사료량</td><td><span id="o-gram">—</span> g</td></tr>
+      <tr><td>1회 급여량</td><td><span id="o-meal">—</span> g</td></tr>
+      <tr><td>하루 물 권장량</td><td><span id="o-water">—</span> ml</td></tr>
+    </table>
+  </div>
+  <div class="steps" id="steps"></div>
+  <p class="note">RER = 70 × 체중(kg)<sup>0.75</sup>, MER = RER × 계수. 계수는 Pet Nutrition Alliance·Merck
+  Veterinary Manual·AAHA 2021 가이드라인 값입니다. 같은 체중이라도 개체차가 30–50%까지 있으므로
+  <b>4주 뒤 체중과 BCS로 조정</b>하세요. 병이 있거나 임신·수유 중이면 수의사와 상담이 먼저입니다.</p>
+</section>
+
+<section class="pane" id="pane-check">
+  <h2>일상 건강·미용·예방접종 체크리스트</h2>
+  <div class="pet">
+    <div><label for="petname">이름</label><input id="petname" placeholder="예: 콩이"></div>
+    <div><label for="petbw">체중 (kg)</label><input id="petbw" type="number" inputmode="decimal" step="0.1" placeholder="예: 5.2"></div>
+  </div>
+  <div class="seg" id="csseg">
+    <button data-cs="개" class="on">강아지</button>
+    <button data-cs="고양이">고양이</button>
+  </div>
+
+  <h3>오늘 (매일)</h3>
+  <div class="bar"><i id="bar-daily"></i></div>
+  <div id="list-daily"></div>
+  <h3>이번 주</h3>
+  <div class="bar"><i id="bar-weekly"></i></div>
+  <div id="list-weekly"></div>
+  <h3>이번 달</h3>
+  <div class="bar"><i id="bar-monthly"></i></div>
+  <div id="list-monthly"></div>
+  <h3>올해</h3>
+  <div id="list-yearly"></div>
+
+  <h3>메모</h3>
+  <textarea id="memo" placeholder="예: 12/17 귀지 많음, 다음 주 목욕 예정"></textarea>
+  <div class="hint" id="storehint">모든 기록은 이 기기의 브라우저(localStorage)에만 저장됩니다. 인터넷으로 전송되지 않습니다.</div>
+  <button id="reset" style="margin-top:1em;border:1px solid var(--danger);color:var(--danger);background:transparent;
+   border-radius:10px;padding:.5em .8em;font:inherit;font-size:.82em;cursor:pointer">이번 달 기록 초기화</button>
+</section>
+
+<footer>
+  반려견·반려묘 통합 실전 가이드 — 음식·건강·셀프 미용·행동 교정 완전판<br>
+  © 2026 코렌아트(KORENART) · 구매자 개인 사용 · 진단·처방을 대신하지 않습니다.<br>
+  기준일 2026년 12월 17일
+</footer>
+</main>
+<script>
+const FOODS = [{"n": "포도", "a": "포도 거봉 샤인머스캣 캠벨 청포도 적포도", "g": "과일", "lv": "금기", "sp": "개", "cause": "타르타르산(추정 원인). 개는 유기산 배출 경로가 없어 근위세뇨관에 쌓여 급성 신장 손상을 일으킨다. 알려진 안전 용량이 없다.", "sign": "6–12시간 안에 구토·설사, 무기력, 식욕 저하. 24–72시간에 소변량 감소(핍뇨·무뇨)로 진행.", "act": "한 알이라도 먹었으면 양과 시각을 기록해 바로 병원으로. 4.5kg당 1알 이상이면 신장 영향 가능 구간이고, 집에서 지켜보는 선택지는 없다.", "emer": "먹은 양과 무관하게 당일 병원. 구토 유도는 병원 지시 전에는 하지 않는다."}, {"n": "건포도·sultana", "a": "건포도 레이즌 sultana 커런트", "g": "과일", "lv": "금기", "sp": "개", "cause": "수분이 빠져 같은 무게에 타르타르산이 3–4배 농축된다. 과자·시리얼·빵 속에 숨어 있다.", "sign": "포도와 같으나 소량으로도 신장 손상 보고. 구토가 늦게 나타날 수 있다.", "act": "먹은 제품 포장지를 챙겨 병원으로. 초콜릿 코팅 건포도는 두 가지 독이 겹친다.", "emer": "한 알 이상이면 즉시 병원."}, {"n": "자일리톨", "a": "자일리톨 껌 무설탕 캔디 무설탕 과자 구강청결제 치약", "g": "간식·생활용품", "lv": "금기", "sp": "개", "cause": "개의 인슐린을 급격히 분비시켜 저혈당을 만들고, 0.5 g/kg 이상에서는 급성 간괴사.", "sign": "30분–8시간에 구토, 비틀거림, 발작, 혼수. 12–48시간 뒤 간수치 상승·황달·출혈.", "act": "무설탕 제품의 자일리톨 함량을 확인해 체중당 용량을 계산. 0.1 g/kg만 넘어도 위험 구간.", "emer": "0.1 g/kg 이상 섭취 추정 시 즉시 병원. 저혈당은 집에서 판단할 수 없다."}, {"n": "초콜릿", "a": "초콜릿 다크초콜릿 밀크초콜릿 코코아 파우더 카카오 베이킹초콜릿", "g": "간식·디저트", "lv": "금기", "sp": "공통", "cause": "테오브로민+카페인(메틸잔틴). 개는 대사가 느려 체내에 오래 남는다. 다크·제과용일수록 농도가 높다.", "sign": "6–12시간에 구토·설사·갈증, 흥분, 심박 상승, 근육 떨림, 발작.", "act": "종류·무게·코코아 함량으로 메틸잔틴 mg/kg을 계산한다. 밀크초콜릿 2.3 mg/g, 다크 5.3–5.6 mg/g, 제과용 15.5 mg/g, 코코아파우더 28.5 mg/g.", "emer": "20 mg/kg 이상이면 병원 상담, 40 mg/kg 이상은 즉시 응급, 60 mg/kg 이상이면 발작 위험."}, {"n": "양파", "a": "양파 적양파 양파즙 양파가루", "g": "채소", "lv": "금기", "sp": "공통", "cause": "유기황 산화물이 적혈구를 파괴해 하인츠소체 용혈성 빈혈을 만든다. 익혀도 파괴되지 않는다.", "sign": "먹은 뒤 1–3일 뒤 무기력, 창백한 잇몸, 황달, 붉은 소변, 빠른 호흡.", "act": "개 15–30 g/kg, 고양이 5 g/kg에서 증상 보고. 국물·분말은 농축되어 더 위험.", "emer": "증상이 늦게 나타나므로 대량 섭취 시 당일 병원. 국물 한 사발도 섭취로 본다."}, {"n": "마늘", "a": "마늘 마늘가루 마늘종 흑마늘", "g": "채소", "lv": "금기", "sp": "공통", "cause": "양파와 같은 알리움 화합물. 마늘은 양파보다 3–5배 독성이 강하다.", "sign": "양파와 동일. 빈혈 증상은 수일 뒤 나타난다.", "act": "한 쪽이라도 반려동물 음식에 넣지 않는다. '조금이면 괜찮다'는 통설은 틀렸다.", "emer": "체중 10kg 개가 마늘 2쪽 이상이면 병원 상담."}, {"n": "부추·파·쪽파·대파", "a": "부추 파 쪽파 대파 실파 알리움", "g": "채소", "lv": "금기", "sp": "공통", "cause": "알리움 계열. 국·전골·김치에 다져 들어가 눈에 띄지 않는다.", "sign": "양파와 같다. 소량이 반복되면 만성 빈혈로 나타난다.", "act": "사람 음식을 줄 때 파가 들어갔는지 먼저 확인. 김치·국물은 절대 금지.", "emer": "다량 섭취 시 병원 상담."}, {"n": "백합", "a": "백합 나리 lily Lilium 헤메로칼리스 원추리", "g": "식물", "lv": "금기", "sp": "고양이", "cause": "백합과(Lilium)·원추리과 식물의 미확인 독소가 고양이 신장세관을 괴사시킨다. 잎·꽃·꽃가루·꽃병 물까지 전부.", "sign": "0–12시간 침 흘림·구토·무기력, 12–24시간 다뇨와 탈수, 24–72시간 무뇨성 신부전.", "act": "꽃가루를 털에 묻히고 그루밍만 해도 발병. 화분·꽃다발은 집에 들이지 않는 것이 답.", "emer": "섭취·접촉이 의심되면 증상이 없어도 즉시 병원. 18시간이 지나면 회복이 어렵다."}, {"n": "알코올", "a": "술 맥주 소주 와인 막걸리 알코올 에탄올", "g": "음료", "lv": "금기", "sp": "공통", "cause": "에탄올은 사람보다 훨씬 낮은 용량에서 중추신경을 억제한다. 맥주 거품, 발효 반죽, 술 적신 과자도 포함.", "sign": "비틀거림, 구토, 체온 저하, 느린 호흡, 발작, 혼수.", "act": "체중당 에탄올 양을 계산. 3kg 고양이가 맥주 한 모금만 먹어도 위험 구간에 들어간다.", "emer": "의식 저하·호흡 이상이면 즉시 응급."}, {"n": "카페인", "a": "커피 카페인 에너지드링크 홍차 녹차 콜라 초콜릿음료", "g": "음료", "lv": "금기", "sp": "공통", "cause": "메틸잔틴. 심장과 신경을 과자극한다.", "sign": "안절부절, 심박 증가, 떨림, 구토, 발작.", "act": "커피 찌꺼기·티백·에너지드링크 캔을 손이 닿지 않게. 바닥에 흘린 커피도 핥는다.", "emer": "개 14 mg/kg 이상이면 증상 가능, 100 mg/kg 이상은 치명 구간. 즉시 병원."}, {"n": "생효모 반죽", "a": "빵반죽 효모 반죽 피자반죽", "g": "곡물", "lv": "고위험", "sp": "공통", "cause": "위 속 체온에서 반죽이 부풀어 위확장·염전을 만들고, 부산물로 에탄올이 생긴다.", "sign": "복부 팽만, 헛구역질, 통증, 비틀거림(알코올 중독).", "act": "반죽은 냉장고 위쪽 등 손이 닿지 않는 곳에. 부푼 반죽을 먹었으면 양을 기록.", "emer": "복부 팽만+헛구역질은 즉시 응급. 위염전은 시간이 생사를 가른다."}, {"n": "아보카도", "a": "아보카도 avocado 과르신", "g": "과일", "lv": "고위험", "sp": "공통", "cause": "페르신이 심근을 자극하고, 씨·껍질은 이물 폐색 위험. 지방 함량도 높다.", "sign": "구토·설사, 무기력, 호흡 곤란(대량 섭취 시).", "act": "씨와 껍질은 반드시 버린다. 과육 소량은 대부분 문제 없지만 간식으로 권하지 않는다.", "emer": "씨를 삼켰거나 구토가 반복되면 병원."}, {"n": "마카다미아", "a": "마카다미아 견과류", "g": "간식·디저트", "lv": "고위험", "sp": "개", "cause": "원인 물질 미확인. 개에게 특이적으로 신경 증상을 만든다.", "sign": "12시간 안에 뒷다리 무력, 떨림, 구토, 체온 상승.", "act": "2 g/kg 안팎에서 증상 보고. 초콜릿 코팅 마카다미아는 두 독이 겹친다.", "emer": "증상이 나타나면 당일 병원. 대부분 48시간 안에 회복하지만 발작은 치료가 필요하다."}, {"n": "사람 약(아세트아미노펜)", "a": "타이레놀 아세트아미노펜 파라세타몰 해열진통제", "g": "약·생활용품", "lv": "금기", "sp": "고양이", "cause": "고양이는 글루쿠론산 포합 능력이 없어 대사가 막힌다. 메트헤모글로빈혈증과 간손상.", "sign": "잇몸이 갈색·청색으로 변함, 빠른 호흡, 무기력, 얼굴·발 부종.", "act": "고양이 10 mg/kg에서 증상 보고. 사람 해열제 한 알이 치명적일 수 있다.", "emer": "한 알이라도 먹었으면 즉시 응급. 해독제 투여 시간이 예후를 좌우한다."}, {"n": "사람 약(이부프로펜)", "a": "이부프로펜 부루펜 나프록센 소염진통제 NSAIDs", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "개는 100–125 mg/kg에서 위장 궤양, 175 mg/kg 이상에서 신장 손상. 고양이는 절반 용량에서 위험.", "sign": "구토(혈액 섞임), 검은 변, 복통, 침 흘림, 무기력.", "act": "사람용 소염제는 반려동물에게 절대 쓰지 않는다. 수의사 처방 NSAID와 다르다.", "emer": "섭취량을 계산해 즉시 병원 상담."}, {"n": "개용 벼룩약(퍼메트린)", "a": "퍼메트린 벼룩약 스팟온 개용 고양이", "g": "약·생활용품", "lv": "금기", "sp": "고양이", "cause": "퍼메트린은 고양이에서 신경독으로 작용. 개용 스팟온을 고양이에게 쓰면 발병한다.", "sign": "수분–수시간 내 침 과다, 귀·발 경련, 근육 떨림, 발작, 체온 상승.", "act": "절대 개용 제품을 고양이에게 쓰지 않는다. 묻었으면 즉시 목욕(주방세제) 후 병원.", "emer": "떨림이 보이면 즉시 응급. 체온 저하는 증상을 악화시킨다."}, {"n": "에센셜 오일", "a": "에센셜오일 티트리 유칼립투스 페퍼민트 디퓨저 방향제", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "고양이는 간 대사 효소가 부족해 테르펜계 성분을 처리하지 못한다. 디퓨저·방향제·털 관리제 모두.", "sign": "침 흘림, 구토, 비틀거림, 무기력, 호흡 곤란, 피부 홍조.", "act": "고양이 집에서는 디퓨저를 켜지 않는다. 오일을 털에 바르지 않는다.", "emer": "섭취·도포 후 증상이 있으면 병원."}, {"n": "닭뼈·생선뼈", "a": "닭뼈 생선뼈 갈비뼈 뼈", "g": "육류·생선", "lv": "고위험", "sp": "공통", "cause": "익힌 뼈는 쪼개져 날카로운 조각이 된다. 식도·위·장 천공, 항문낭 주변 자극.", "sign": "삼킴 곤란, 침 흘림, 복통, 혈변, 헛구역질.", "act": "뼈를 준 뒤에는 48시간 동안 배변을 관찰. 생뼈도 크기·종류에 따라 위험하다.", "emer": "천공 의심(복통·발열·혈변)이면 즉시 응급."}, {"n": "날생선", "a": "생선회 날생선 연어 참치", "g": "육류·생선", "lv": "주의", "sp": "공통", "cause": "티아미나제가 비타민B1을 분해(특히 잉어·붕어 등 담수어). 기생충·세균 위험도.", "sign": "장기 급여 시 식욕 부진·신경 증상(비타민B1 결핍). 급성으로는 구토·설사.", "act": "생선은 익혀서 가시를 제거하고 급여. 참치캔은 기름·소금 때문에 간식으로만.", "emer": "구토·설사가 24시간 이상 지속되면 병원."}, {"n": "날계란", "a": "계란 달걀 생계란", "g": "육류·생선", "lv": "주의", "sp": "공통", "cause": "살모넬라·대장균 위험, 흰자의 아비딘이 비오틴 흡수를 방해.", "sign": "구토·설사(세균 감염), 장기 급여 시 털·피부 저하.", "act": "완숙으로 익혀 노른자 위주로 소량. 껍질은 잘게 부숴 소량만.", "emer": "혈변·발열이 있으면 병원."}, {"n": "우유·치즈", "a": "우유 치즈 요거트 유제품 유당", "g": "유제품", "lv": "주의", "sp": "공통", "cause": "성숙한 개·고양이는 유당분해효소가 적어 설사를 한다. 치즈는 지방·소금 과다.", "sign": "음용 후 수시간 내 묽은 변, 복부 가스.", "act": "무염 플레인 요거트 한 숟갈 정도는 대개 괜찮다. 우유 한 컵은 금지.", "emer": "설사가 24시간 이상 또는 혈변이면 병원."}, {"n": "소금·짠 음식", "a": "소금 짠과자 젓갈 장아찌 라면스프", "g": "조미료", "lv": "고위험", "sp": "공통", "cause": "나트륨 중독. 물 없이 짠 것을 많이 먹으면 혈중 나트륨이 급상승한다.", "sign": "구토, 심한 갈증, 비틀거림, 떨림, 발작.", "act": "사람 음식은 대부분 반려동물 기준으로 3–5배 짜다. 라면 국물은 금지.", "emer": "다량 섭취 후 신경 증상이 있으면 즉시 응급."}, {"n": "감자 싹·녹색 부분", "a": "감자 싹 녹색감자 솔라닌", "g": "채소", "lv": "고위험", "sp": "공통", "cause": "솔라닌. 싹이 트거나 껍질이 녹색인 부분에 많다.", "sign": "구토·설사, 침 흘림, 무기력, 신경 증상.", "act": "익힌 감자살은 소량 괜찮지만 싹·껍질은 버린다.", "emer": "싹을 먹었으면 병원 상담."}, {"n": "토마토 잎·줄기", "a": "토마토 잎 줄기 덜익은토마토", "g": "채소", "lv": "고위험", "sp": "공통", "cause": "솔라닌계 알칼로이드. 잎·줄기·덜 익은 열매에 많다.", "sign": "구토, 무기력, 심박 이상.", "act": "잘 익은 붉은 열매만 소량. 텃밭에 반려동물이 들어가지 않게.", "emer": "다량 섭취 시 병원."}, {"n": "육두구", "a": "육두구 넛맥", "g": "조미료", "lv": "고위험", "sp": "공통", "cause": "미리스티신. 소량으로도 신경 증상.", "sign": "환각, 비틀거림, 떨림, 발작, 심박 상승.", "act": "향신료 통을 손이 닿지 않게. 소량의 향신료도 안 된다.", "emer": "섭취 시 즉시 병원."}, {"n": "곰팡이 핀 음식", "a": "곰팡이 상한음식 쓰레기", "g": "기타", "lv": "금기", "sp": "공통", "cause": "곰팡이독(미코톡신). 떨림·발작을 일으키는 독소가 있다.", "sign": "침 흘림, 떨림, 발작, 체온 상승, 구토.", "act": "쓰레기통은 발로 열 수 있는 것으로 바꾼다. 상한 음식은 절대 주지 않는다.", "emer": "떨림·발작이 있으면 즉시 응급."}, {"n": "복숭아·자두·체리 씨", "a": "복숭아 자두 체리 살구 씨", "g": "과일", "lv": "고위험", "sp": "공통", "cause": "씨에 시안배당체. 씹히면 시안화물이 나온다. 씨 자체는 이물 폐색 위험도.", "sign": "침 흘리기, 호흡 곤란, 잇몸 붉어짐, 발작.", "act": "과육만 소량. 씨는 바로 버린다.", "emer": "씨를 씹어 삼켰으면 즉시 병원."}, {"n": "마른 오징어·쥐포", "a": "오징어 마른오징어 쥐포 진미채", "g": "간식·디저트", "lv": "고위험", "sp": "공통", "cause": "소금·당 과다, 질긴 섬유가 장 폐색을 만든다. 고양이에게는 특히 위험.", "sign": "구토, 식욕 저하, 복통, 배변 정지.", "act": "한 조각도 주지 않는다. 사람 간식 선물은 서랍에 넣는다.", "emer": "구토가 반복되고 배변이 없으면 응급."}, {"n": "간(닭간·소간)", "a": "간 닭간 소간 비타민A", "g": "육류·생선", "lv": "주의", "sp": "공통", "cause": "비타민A 과잉. 매일 급여하면 골격 기형·관절 통증.", "sign": "목 뻣뻣함, 다리 통증, 식욕 저하.", "act": "일주일에 1–2회, 소량만. 비타민A 보충제와 겹치지 않게.", "emer": "증상이 있으면 병원 상담(혈중 비타민A 확인)."}, {"n": "땅콩·아몬드", "a": "땅콩 아몬드 견과류", "g": "간식·디저트", "lv": "주의", "sp": "공통", "cause": "지방 과다로 췌장염 유발, 통째로 삼키면 폐색·질식. 곰팡이독 위험.", "sign": "구토, 복통, 무기력(췌장염), 기침(기도 이물).", "act": "무염·무가당 소량만, 잘게 부숴서. 껍질은 제거.", "emer": "기도 이물 의심(기침·호흡 곤란)은 즉시 응급."}, {"n": "파인애플", "a": "파인애플", "g": "과일", "lv": "주의", "sp": "공통", "cause": "브로멜라인이 구강 점막을 자극, 산도가 높다.", "sign": "입 주변 붉어짐, 침 과다, 묽은 변.", "act": "아주 소량만. 구강 자극이 있으면 중단.", "emer": "증상 지속 시 병원."}, {"n": "시트러스·레몬", "a": "레몬 라임 오렌지 귤 시트러스", "g": "과일", "lv": "주의", "sp": "공통", "cause": "시트르산·리모넨이 위장 자극, 고양이는 특히 예민.", "sign": "구토, 침 흘림, 피부 자극.", "act": "과육 소량은 대개 괜찮지만 껍질·오일은 금지.", "emer": "오일 섭취 후 증상이 있으면 병원."}, {"n": "닭가슴살(삶은)", "a": "닭가슴살 삶은닭고기", "g": "육류·생선", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "무염으로 삶아 결대로 찢어 급여. 하루 간식 열량의 10% 이내.", "emer": "해당 없음. 알레르기 반응(구토·가려움)이 보이면 중단."}, {"n": "고구마(익힌)", "a": "고구마 군고구마", "g": "채소", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "삶거나 쪄서 껍질 제거, 한입 크기로. 당이 높아 소량만.", "emer": "해당 없음."}, {"n": "단호박", "a": "단호박 호박", "g": "채소", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "찐 단호박은 소화가 잘 된다. 변이 무르면 양을 줄인다.", "emer": "해당 없음."}, {"n": "당근", "a": "당근", "g": "채소", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "생당근은 씹는 장난감, 익힌 당근은 소화가 쉽다. 큰 조각은 질식 위험.", "emer": "해당 없음."}, {"n": "오이", "a": "오이", "g": "채소", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "씨 제거 후 얇게. 수분 보충에 좋다.", "emer": "해당 없음."}, {"n": "사과", "a": "사과", "g": "과일", "lv": "안전", "sp": "공통", "cause": "씨·꽃받침에 소량의 시안배당체", "sign": "—", "act": "씨와 심을 제거하고 얇게 썰어 소량.", "emer": "해당 없음."}, {"n": "수박", "a": "수박", "g": "과일", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "씨와 껍질 제거, 과육만 소량. 당이 많아 과식 주의.", "emer": "해당 없음."}, {"n": "블루베리", "a": "블루베리 베리", "g": "과일", "lv": "안전", "sp": "공통", "cause": "—", "sign": "—", "act": "씻어서 몇 알만. 작은 개는 잘라서.", "emer": "해당 없음."}, {"n": "브로콜리", "a": "브로콜리", "g": "채소", "lv": "주의", "sp": "공통", "cause": "이소티오시아네이트가 위장 자극, 가스 발생", "sign": "가스, 묽은 변", "act": "살짝 익혀 아주 소량. 갑상선 질환이 있으면 피한다.", "emer": "해당 없음."}, {"n": "밥·흰쌀", "a": "밥 쌀 흰쌀", "g": "곡물", "lv": "주의", "sp": "공통", "cause": "영양 균형 없이 주면 영양 불균형", "sign": "—", "act": "설사 회복기에 사료 대신 임시로 소량. 장기 급여는 금지.", "emer": "해당 없음."}, {"n": "무염 치즈", "a": "치즈 무염치즈", "g": "유제품", "lv": "주의", "sp": "공통", "cause": "유당·지방·소금", "sign": "묽은 변", "act": "손톱만 한 크기로 약 먹일 때 정도만.", "emer": "해당 없음."}, {"n": "꿀", "a": "꿀 벌꿀", "g": "간식·디저트", "lv": "주의", "sp": "공통", "cause": "당 과다, 보툴리누스 포자(어린 동물)", "sign": "혈당 상승, 묽은 변", "act": "당뇨·비만이면 금지. 어린 새끼에게는 주지 않는다.", "emer": "해당 없음."}, {"n": "치킨·삼겹살(사람 음식)", "a": "치킨 삼겹살 튀긴음식 기름진음식", "g": "육류·생선", "lv": "고위험", "sp": "공통", "cause": "양념(마늘·양파·소금)과 지방 과다로 췌장염 위험", "sign": "구토, 복통, 무기력, 식욕 저하", "act": "기름기·양념을 완전히 제거한 살코기만 아주 소량. 껍질·뼈는 금지.", "emer": "구토·복통이 24시간 지속되면 병원(췌장염 가능)."}, {"n": "젤라틴·사탕", "a": "사탕 젤리 캔디 마시멜로", "g": "간식·디저트", "lv": "고위험", "sp": "공통", "cause": "자일리톨·당·색소, 질식 위험", "sign": "저혈당(자일리톨), 구토", "act": "성분표에 자일리톨이 있으면 절대 금지. 없어도 주지 않는다.", "emer": "자일리톨 포함 제품 섭취 시 즉시 병원."}, {"n": "개 사료(고양이에게)", "a": "개사료 강아지사료", "g": "곡물", "lv": "고위험", "sp": "고양이", "cause": "타우린 부족, 단백질·아라키돈산 부족. 장기 급여 시 심장·눈 손상", "sign": "수개월 뒤 무기력, 호흡 곤란(심근증), 시력 저하", "act": "고양이는 반드시 고양이용 완전사료. 개 사료를 섞지 않는다.", "emer": "증상이 있으면 병원(심장 초음파)."}, {"n": "참치캔(사람용)", "a": "참치캔 참치 통조림", "g": "육류·생선", "lv": "주의", "sp": "고양이", "cause": "소금·기름, 수은 축적, 타우린 파괴", "sign": "—", "act": "일주일에 한 번, 물로 헹궈 소량만. 주식으로 쓰지 않는다.", "emer": "해당 없음."}, {"n": "모래·고양이풀", "a": "고양이풀 캣그라스", "g": "식물", "lv": "안전", "sp": "고양이", "cause": "—", "sign": "—", "act": "화분 흙 곰팡이 주의. 시판 캣그라스는 소량씩.", "emer": "해당 없음."}, {"n": "장미·국화", "a": "장미 국화 카네이션", "g": "식물", "lv": "주의", "sp": "공통", "cause": "일부 품종은 위장 자극, 농약 잔류", "sign": "구토, 침 흘림", "act": "꽃다발은 반려동물이 닿지 않는 곳에. 특히 백합은 절대 금지.", "emer": "다량 섭취 시 병원."}, {"n": "알로에", "a": "알로에", "g": "식물", "lv": "주의", "sp": "공통", "cause": "안트라퀴논이 설사를 유발", "sign": "설사, 복통", "act": "화분을 낮은 곳에 두지 않는다.", "emer": "심한 설사 시 병원."}, {"n": "손소독제", "a": "손소독제 알코올젤 세정제", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "에탄올 60% 이상. 핥는 양으로도 중독", "sign": "비틀거림, 구토, 무기력", "act": "사용 후 손을 완전히 말린다. 병을 바닥에 두지 않는다.", "emer": "다량 섭취 시 즉시 병원."}, {"n": "세제·표백제", "a": "세제 표백제 락스 살균제", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "부식성 화학물질. 구강·식도 화상", "sign": "침 흘림, 구토, 입 주변 화상, 호흡 곤란", "act": "원액 통은 잠금장치가 있는 곳에. 구토를 유도하면 식도를 다시 태운다.", "emer": "즉시 병원. 절대 구토 유도 금지. 제품 용기를 가지고 간다."}, {"n": "제습제·방향제 비즈", "a": "제습제 실리카겔 방향제", "g": "약·생활용품", "lv": "주의", "sp": "공통", "cause": "실리카겔은 대개 무해하지만 방향 비즈는 자극·폐색", "sign": "구토, 복통", "act": "옷장·신발장 비즈를 치운다.", "emer": "방향 비즈를 다량 삼키면 병원."}, {"n": "담배·니코틴", "a": "담배 니코틴 전자담배 액상", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "니코틴은 매우 낮은 용량에서도 치명적", "sign": "침 흘림, 구토, 떨림, 발작, 호흡 마비", "act": "재떨이·꽁초·액상 병을 모두 치운다. 꽁초 하나도 위험.", "emer": "섭취 즉시 응급."}, {"n": "대마·CBD 오일", "a": "대마 CBD 오일", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "THC 중독, 제품 농도 불명", "sign": "비틀거림, 침 흘림, 요실금, 떨림", "act": "반려동물에게 검증되지 않은 제품은 주지 않는다.", "emer": "증상이 있으면 병원."}, {"n": "모기기피제(DEET)", "a": "모기기피제 디트 DEET", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "신경 독성", "sign": "떨림, 구토, 비틀거림", "act": "반려동물 피부에 사람용 기피제를 바르지 않는다.", "emer": "증상 시 병원."}, {"n": "녹차·홍삼·인삼", "a": "녹차 홍삼 인삼 건강기능식품", "g": "음료", "lv": "주의", "sp": "공통", "cause": "카페인·사포닌, 제품별 농도 불명", "sign": "안절부절, 구토", "act": "사람용 건강식품은 주지 않는다. 필요하면 수의사 처방 보충제.", "emer": "해당 없음."}, {"n": "아스피린", "a": "아스피린 aspirin", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "고양이는 글루쿠론산 포합이 부족해 반감기가 길고, 출혈 경향·위궤양을 만든다.", "sign": "구토, 검은 변, 잇몸 점상 출혈, 무기력.", "act": "사람용 아스피린은 반려동물에게 임의로 쓰지 않는다. 수의사 처방 진통제와 다르다.", "emer": "섭취 시 당일 병원. 출혈 징후가 있으면 즉시."}, {"n": "감기약(슈도에페드린)", "a": "감기약 종합감기약 슈도에페드린 코감기약", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "교감신경 자극제. 심박·혈압을 올리고 떨림·발작을 유발한다. 여러 성분이 섞여 있다.", "sign": "안절부절, 빠른 심박, 떨림, 동공 확대, 체온 상승.", "act": "감기약 통은 잠금장치가 있는 곳에. 한 알도 위험하다.", "emer": "섭취 즉시 병원."}, {"n": "항우울제·수면제", "a": "항우울제 수면제 신경안정제 벤조디아제핀", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "세로토닌 증후군, 중추신경 억제. 소량으로도 증상이 나타난다.", "sign": "떨림, 발작, 체온 상승, 비틀거림, 혼수.", "act": "약통을 열어 둔 채 자리를 비우지 않는다. 떨어진 약은 즉시 줍는다.", "emer": "섭취 즉시 병원."}, {"n": "ADHD 약(메틸페니데이트)", "a": "ADHD약 메틸페니데이트 각성제", "g": "약·생활용품", "lv": "금기", "sp": "공통", "cause": "강한 각성제. 심혈관·신경계를 과자극한다.", "sign": "흥분, 심박 상승, 떨림, 발작.", "act": "아이 약은 손이 닿지 않는 잠금 서랍에.", "emer": "섭취 즉시 병원."}, {"n": "피임약", "a": "피임약 에스트로겐 경구피임약", "g": "약·생활용품", "lv": "주의", "sp": "공통", "cause": "에스트로겐. 대량 섭취 시 골수 억제·출혈 이상.", "sign": "구토, 무기력, 질 분비물.", "act": "한두 알은 대개 구토 정도지만, 대량이면 병원 상담.", "emer": "한 통을 먹었으면 즉시 병원."}, {"n": "비타민D·철분제", "a": "비타민D 철분제 영양제", "g": "약·생활용품", "lv": "고위험", "sp": "공통", "cause": "비타민D 과잉은 고칼슘혈증·신장 손상, 철분은 위장 출혈·간 손상.", "sign": "구토, 혈변, 갈증, 배뇨 증가, 무기력.", "act": "사람용 영양제는 반려동물용과 농도가 다르다. 절대 주지 않는다.", "emer": "섭취량을 계산해 즉시 병원."}, {"n": "은행 열매", "a": "은행 은행알", "g": "식물", "lv": "금기", "sp": "공통", "cause": "4-OMPA 등 신경독. 개는 특히 예민해 몇 알로도 발작.", "sign": "구토, 침 흘림, 떨림, 발작, 의식 저하.", "act": "가을철 은행이 떨어진 길은 피한다. 주워 먹는 습관을 확인.", "emer": "먹은 개수와 무관하게 즉시 병원."}, {"n": "도토리", "a": "도토리 참나무", "g": "식물", "lv": "고위험", "sp": "공통", "cause": "타닌. 위장 자극과 신장 손상, 특히 반복 섭취에서.", "sign": "구토, 설사, 식욕 저하, 혈변.", "act": "산책로의 도토리를 줍지 않게. 많이 먹으면 병원.", "emer": "다량 섭취 시 당일 병원."}, {"n": "고추·캡사이신", "a": "고추 캡사이신 매운맛", "g": "조미료", "lv": "주의", "sp": "공통", "cause": "캡사이신이 점막을 강하게 자극한다. 독성이라기보다 통증·자극.", "sign": "침 과다, 입 주변 붉어짐, 구토, 눈 자극.", "act": "매운 음식은 주지 않는다. 눈에 묻으면 생리식염수로 세척.", "emer": "심한 구토·눈 손상 시 병원."}, {"n": "코코아 멀치(정원용)", "a": "코코아멀치 정원용 멀치 코코아껍질", "g": "식물", "lv": "고위험", "sp": "개", "cause": "코코아 껍질에 테오브로민이 남아 있다. 정원에서 먹으면 중독.", "sign": "구토, 흥분, 심박 상승, 떨림.", "act": "정원 멀치로 코코아 껍질을 쓰지 않는다.", "emer": "섭취 시 병원 상담. 초콜릿과 같은 기준으로 계산."}];
+const MER = [["개", "중성화 성견", "1.6", "가장 흔한 기준값. 실내 위주면 1.4부터 시작"], ["개", "미중성화 성견", "1.8", "활동량이 많으면 2.0까지"], ["개", "비만 성향·비활동", "1.2–1.4", "중성화 후 2kg 이상 늘었으면 여기서 시작"], ["개", "감량 중", "1.0", "목표(이상) 체중으로 계산. 현재 체중으로 계산하면 절대 안 줄어든다"], ["개", "성장기 4개월 미만", "3.0", "급여 횟수는 하루 3–4회"], ["개", "성장기 4개월 이상", "2.0", "체중이 늘 때마다 다시 계산"], ["개", "임신 (마지막 3주)", "3.0", "임신 전 체중 기준"], ["개", "수유", "3.0–6.0", "새끼 수에 비례. 자유급여가 원칙"], ["개", "작업견·운동견", "2.0–5.0", "가벼운 산책 1.6–2.0, 하루 2시간 이상 5.0"], ["고양이", "중성화 성묘", "1.2", "실내 고양이의 기본값"], ["고양이", "미중성화 성묘", "1.4", "실외 출입이 있으면 1.6까지"], ["고양이", "비만 성향·비활동", "1.0", "실내에서 거의 움직이지 않으면 0.9까지 내려 조정"], ["고양이", "감량 중", "0.8", "목표 체중 기준. 주당 1% 이내 감량"], ["고양이", "성장기 새끼고양이", "2.5", "4개월 이후 2.0으로 낮춘다"], ["고양이", "수유", "2.0–6.0", "새끼 수에 따라"]];
+const ITEMS = [{"id": "c0", "freq": "daily", "t": "눈 확인 — 눈곱·충혈·눈물", "sp": ["개", "고양이"]}, {"id": "c1", "freq": "daily", "t": "귀 확인 — 냄새·분비물·머리 흔들기", "sp": ["개", "고양이"]}, {"id": "c2", "freq": "daily", "t": "피부·털 — 발진·탈모·벼룩 배설물", "sp": ["개", "고양이"]}, {"id": "c3", "freq": "daily", "t": "보행 — 절뚝임·계단 망설임", "sp": ["개", "고양이"]}, {"id": "c4", "freq": "daily", "t": "식욕·물 — 남긴 양·마신 양", "sp": ["개", "고양이"]}, {"id": "c5", "freq": "daily", "t": "배변 — 변 상태·소변 횟수", "sp": ["개", "고양이"]}, {"id": "c6", "freq": "weekly", "t": "체중 재기 (같은 시간)", "sp": ["개", "고양이"]}, {"id": "c7", "freq": "weekly", "t": "BCS 체형 확인", "sp": ["개", "고양이"]}, {"id": "c8", "freq": "weekly", "t": "빗질 (주 3회 이상)", "sp": ["개", "고양이"]}, {"id": "c9", "freq": "weekly", "t": "양치 (주 3회 이상)", "sp": ["개", "고양이"]}, {"id": "c10", "freq": "weekly", "t": "산책·놀이 30분 이상 (하루)", "sp": ["개"]}, {"id": "c11", "freq": "weekly", "t": "사냥 놀이 15분 (하루)", "sp": ["고양이"]}, {"id": "c12", "freq": "monthly", "t": "발톱 정리", "sp": ["개", "고양이"]}, {"id": "c13", "freq": "monthly", "t": "귀 청소 (정상이면 월 1회)", "sp": ["개", "고양이"]}, {"id": "c14", "freq": "monthly", "t": "심장사상충 예방약", "sp": ["개", "고양이"]}, {"id": "c15", "freq": "monthly", "t": "벼룩·진드기 예방약", "sp": ["개", "고양이"]}, {"id": "c16", "freq": "monthly", "t": "구강 확인 — 치석·잇몸", "sp": ["개", "고양이"]}, {"id": "c17", "freq": "monthly", "t": "사료·간식 재고 확인", "sp": ["개", "고양이"]}, {"id": "c18", "freq": "yearly", "t": "예방접종 부스터", "sp": ["개", "고양이"]}, {"id": "c19", "freq": "yearly", "t": "정기 건강검진", "sp": ["개", "고양이"]}, {"id": "c20", "freq": "yearly", "t": "구충 (3–6개월마다)", "sp": ["개", "고양이"]}];
+
+/* ---------------- 음식 검색 ---------------- */
+const qEl = document.getElementById('q');
+const results = document.getElementById('results');
+const countEl = document.getElementById('count');
+const chipsEl = document.getElementById('chips');
+let spFilter = 'all', lvFilter = 'all';
+
+const CHIPS = ['초콜릿','포도','자일리톨','양파','마늘','백합','아보카도','마카다미아','카페인','알코올','우유','닭뼈'];
+
+function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
+
+function matchSp(f){
+  if (spFilter === 'all') return true;
+  if (f.sp === '공통') return true;
+  return f.sp === spFilter;
+}
+function searchFoods(){
+  const q = norm(qEl.value);
+  const list = FOODS.filter(f => {
+    if (!matchSp(f)) return false;
+    if (lvFilter !== 'all' && f.lv !== lvFilter) return false;
+    if (!q) return true;
+    return norm(f.n).includes(q) || norm(f.a).includes(q) || norm(f.g).includes(q);
+  });
+  const order = {'금기':0,'고위험':1,'주의':2,'안전':3};
+  list.sort((a,b) => order[a.lv]-order[b.lv]);
+  countEl.textContent = q || lvFilter!=='all' ? `${list.length}건` : `전체 ${FOODS.length}건 · 검색어를 입력하거나 위 태그를 눌러 보세요`;
+  results.innerHTML = list.slice(0, 60).map(f => `
+    <div class="card food">
+      <h3>${f.n} <span class="badge lv-${f.lv}">${f.lv}</span>
+        <span class="badge sp">${f.sp === '공통' ? '개·고양이' : f.sp}</span>
+        <span class="badge sp" style="background:transparent;color:var(--muted);font-weight:700">${f.g}</span></h3>
+      <dl>
+        ${f.cause !== '—' ? `<dt>원인</dt><dd>${f.cause}</dd>` : ''}
+        ${f.sign !== '—' ? `<dt>증상</dt><dd>${f.sign}</dd>` : ''}
+        <dt>대처·기준</dt><dd>${f.act}</dd>
+      </dl>
+      ${f.emer !== '해당 없음.' ? `<div class="em">병원 기준 — ${f.emer}</div>` : ''}
+    </div>`).join('') || '<div class="card">검색 결과가 없습니다. 다른 이름으로 검색해 보세요(예: 초콜릿, 양파).</div>';
+}
+qEl.addEventListener('input', searchFoods);
+document.querySelectorAll('#spseg button').forEach(b => b.onclick = () => {
+  spFilter = b.dataset.sp;
+  document.querySelectorAll('#spseg button').forEach(x => x.classList.toggle('on', x === b));
+  searchFoods();
+});
+document.querySelectorAll('#lvseg button').forEach(b => b.onclick = () => {
+  lvFilter = b.dataset.lv;
+  document.querySelectorAll('#lvseg button').forEach(x => x.classList.toggle('on', x === b));
+  searchFoods();
+});
+chipsEl.innerHTML = CHIPS.map(c => `<button data-c="${c}">${c}</button>`).join('');
+chipsEl.querySelectorAll('button').forEach(b => b.onclick = () => { qEl.value = b.dataset.c; searchFoods(); });
+
+/* ---------------- 칼로리 계산 ---------------- */
+const speciesEl = document.getElementById('species');
+const bwEl = document.getElementById('bw');
+const bcsEl = document.getElementById('bcs');
+const statusEl = document.getElementById('status');
+const kcalEl = document.getElementById('kcal');
+const mealsEl = document.getElementById('meals');
+const goalEl = document.getElementById('goal');
+
+const FACTORS = {
+  '개': [
+    ['중성화 성견','1.6'],['미중성화 성견','1.8'],['비만 성향·비활동','1.3'],['감량 중','1.0'],
+    ['성장기 4개월 미만','3.0'],['성장기 4개월 이상','2.0'],['임신(마지막 3주)','3.0'],['수유','4.0'],
+    ['작업견·운동견','2.5']
+  ],
+  '고양이': [
+    ['중성화 성묘','1.2'],['미중성화 성묘','1.4'],['비만 성향·비활동','1.0'],['감량 중','0.8'],
+    ['성장기 새끼고양이','2.5'],['수유','4.0']
+  ]
+};
+function fillStatus(){
+  const sp = speciesEl.value;
+  statusEl.innerHTML = FACTORS[sp].map(([n,f]) => `<option value="${f}">${n} (${f} × RER)</option>`).join('');
+  kcalEl.value = sp === '개' ? 400 : 410;
+  calc();
+}
+function idealWeight(bw, bcs){
+  const over = {6:0.10,7:0.20,8:0.30,9:0.40}[+bcs] || 0;
+  return over ? bw / (1 + over) : bw;
+}
+function calc(){
+  const sp = speciesEl.value;
+  let bw = parseFloat(bwEl.value) || 0;
+  const bcs = +bcsEl.value;
+  const goal = goalEl.value;
+  let factor = parseFloat(statusEl.value) || 1.6;
+  let useBw = bw;
+  let noteGoal = '';
+  if (goal === 'lose') {
+    useBw = idealWeight(bw, bcs);
+    factor = sp === '개' ? 1.0 : 0.8;
+    noteGoal = `감량: BCS ${bcs} 기준 이상 체중 ${useBw.toFixed(1)}kg으로 계산 (목표 체중 기준)`;
+  } else if (goal === 'gain') {
+    factor = sp === '개' ? 1.4 : 1.1;
+  }
+  const rer = 70 * Math.pow(useBw, 0.75);
+  const mer = rer * factor;
+  const treats = mer * 0.1;
+  const foodKcal = mer - treats;
+  const kcal100 = parseFloat(kcalEl.value) || 400;
+  const grams = kcal100 > 0 ? foodKcal / kcal100 * 100 : 0;
+  const meals = +mealsEl.value || 2;
+  const water = useBw * (sp === '개' ? 55 : 50);
+
+  document.getElementById('o-mer').textContent = Math.round(mer);
+  document.getElementById('o-rer').textContent = Math.round(rer);
+  document.getElementById('o-factor').textContent = factor.toFixed(1) + ' × RER';
+  document.getElementById('o-bw').textContent = useBw.toFixed(1);
+  document.getElementById('o-treat').textContent = Math.round(treats);
+  document.getElementById('o-food').textContent = Math.round(foodKcal);
+  document.getElementById('o-gram').textContent = Math.round(grams);
+  document.getElementById('o-meal').textContent = Math.round(grams / meals);
+  document.getElementById('o-water').textContent = Math.round(water / 10) * 10;
+  document.getElementById('steps').innerHTML =
+    `① RER = 70 × ${useBw.toFixed(2)}<sup>0.75</sup> = <b>${rer.toFixed(1)}</b> kcal<br>` +
+    `② MER = ${rer.toFixed(1)} × ${factor.toFixed(1)} = <b>${mer.toFixed(1)}</b> kcal<br>` +
+    `③ 간식 상한 = MER × 0.1 = <b>${treats.toFixed(1)}</b> kcal · 사료 ${foodKcal.toFixed(1)} kcal<br>` +
+    `④ 사료량 = ${foodKcal.toFixed(1)} ÷ ${kcal100} × 100 = <b>${grams.toFixed(1)}g</b>` +
+    (noteGoal ? `<br><span style="color:var(--amber)">${noteGoal}</span>` : '');
+}
+[speciesEl, bwEl, bcsEl, statusEl, kcalEl, mealsEl, goalEl].forEach(el => {
+  el.addEventListener('input', calc); el.addEventListener('change', calc);
+});
+speciesEl.addEventListener('change', fillStatus);
+
+/* ---------------- 체크리스트 ---------------- */
+const KEY = 'petcare_toolkit_v1';
+let state = {pet:{}, checks:{}, counts:{}, memo:'', species:'개'};
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function ymd(d){ return d.toISOString().slice(0,10); }
+function weekKey(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  const n = Math.ceil(((t - y0)/86400000 + 1)/7);
+  return t.getUTCFullYear() + '-W' + String(n).padStart(2,'0');
+}
+function monthKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+
+const now = new Date();
+const TODAY = ymd(now), WEEK = weekKey(now), MONTH = monthKey(now), YEAR = String(now.getFullYear());
+
+function isDone(item){
+  const rec = state.checks[item.id];
+  if (item.freq === 'daily') return rec === TODAY;
+  if (item.freq === 'weekly') { const c = state.counts[item.id]; return c && c.week === WEEK ? c.n >= 3 : false; }
+  if (item.freq === 'monthly') return rec === MONTH;
+  if (item.freq === 'yearly') return rec === YEAR;
+  return false;
+}
+function weekN(item){
+  const c = state.counts[item.id];
+  return c && c.week === WEEK ? c.n : 0;
+}
+function toggle(item){
+  if (item.freq === 'daily') {
+    state.checks[item.id] = state.checks[item.id] === TODAY ? '' : TODAY;
+  } else if (item.freq === 'weekly') {
+    const c = state.counts[item.id] || {week: WEEK, n: 0};
+    if (c.week !== WEEK) { c.week = WEEK; c.n = 0; }
+    c.n = c.n >= 3 ? 0 : c.n + 1;
+    state.counts[item.id] = c;
+  } else if (item.freq === 'monthly') {
+    state.checks[item.id] = state.checks[item.id] === MONTH ? '' : MONTH;
+  } else {
+    state.checks[item.id] = state.checks[item.id] === YEAR ? '' : YEAR;
+  }
+  save(); renderChecks();
+}
+function subText(item){
+  if (item.freq === 'weekly') return `이번 주 ${weekN(item)}/3회`;
+  if (item.freq === 'daily') return isDone(item) ? '오늘 완료' : '오늘 아직';
+  if (item.freq === 'monthly') return isDone(item) ? '이번 달 완료' : '이번 달 아직';
+  return isDone(item) ? '올해 완료' : '올해 아직';
+}
+function renderList(id, freq){
+  const box = document.getElementById('list-' + freq);
+  const list = ITEMS.filter(i => i.freq === freq && (state.species === '개' ? i.sp.includes('개') : i.sp.includes('고양이')));
+  box.innerHTML = list.map(i => `
+    <div class="chk">
+      <button class="tick ${isDone(i) ? 'done' : ''}" data-id="${i.id}" aria-label="체크">✓</button>
+      <div class="t"><div class="t">${i.t}</div><div class="m">${subText(i)}</div></div>
+    </div>`).join('');
+  box.querySelectorAll('button.tick').forEach(b => b.onclick = () => toggle(ITEMS.find(x => x.id === b.dataset.id)));
+  const bar = document.getElementById('bar-' + freq);
+  if (bar) {
+    const total = list.length || 1;
+    const done = list.filter(isDone).length;
+    bar.style.width = Math.round(done/total*100) + '%';
+  }
+}
+function renderChecks(){
+  renderList('daily','daily'); renderList('weekly','weekly');
+  renderList('monthly','monthly'); renderList('yearly','yearly');
+}
+document.querySelectorAll('#csseg button').forEach(b => b.onclick = () => {
+  state.species = b.dataset.cs;
+  document.querySelectorAll('#csseg button').forEach(x => x.classList.toggle('on', x === b));
+  save(); renderChecks();
+});
+document.getElementById('petname').value = state.pet.name || '';
+document.getElementById('petbw').value = state.pet.bw || '';
+document.getElementById('petname').oninput = e => { state.pet.name = e.target.value; save(); };
+document.getElementById('petbw').oninput = e => { state.pet.bw = e.target.value; save(); };
+document.getElementById('memo').value = state.memo || '';
+document.getElementById('memo').oninput = e => { state.memo = e.target.value; save(); };
+document.getElementById('reset').onclick = () => {
+  if (!confirm('이번 달·주간 기록을 지울까요? (메모는 남습니다)')) return;
+  state.checks = {}; state.counts = {}; save(); renderChecks();
+};
+
+/* 탭 */
+function showTab(name){
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.id === 'tab-' + name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('tab-food').onclick = () => showTab('food');
+document.getElementById('tab-calc').onclick = () => showTab('calc');
+document.getElementById('tab-check').onclick = () => showTab('check');
+
+/* 테마 */
+const themeBtn = document.getElementById('theme');
+function applyTheme(){
+  const dark = localStorage.getItem('petcare_theme') === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? 'Day' : 'Night';
+}
+themeBtn.onclick = () => {
+  const dark = localStorage.getItem('petcare_theme') === 'dark';
+  localStorage.setItem('petcare_theme', dark ? 'light' : 'dark');
+  applyTheme();
+};
+
+/* 저장 가능 여부 확인 */
+(function(){
+  try {
+    localStorage.setItem('petcare_probe','1'); localStorage.removeItem('petcare_probe');
+  } catch(e) {
+    var h = document.getElementById('storehint');
+    if (h) h.innerHTML = '<b style="color:var(--danger)">이 브라우저에서는 자동 저장이 제한됩니다.</b> ' +
+      '파일을 Chrome·Edge·Safari에서 열거나, 서버 주소(http)로 열면 저장됩니다. 화면 기록은 이번 방문 동안만 유지됩니다.';
+  }
+})();
+
+/* 초기화 */
+applyTheme();
+fillStatus();
+searchFoods();
+renderChecks();
+document.querySelectorAll('#csseg button').forEach(b => b.classList.toggle('on', b.dataset.cs === state.species));
+</script>
+</body>
+</html>

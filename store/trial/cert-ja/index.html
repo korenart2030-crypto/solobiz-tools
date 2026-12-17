@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1521">
+<title>危険物取扱者 乙種4類（乙4）CBT体験版 12問</title>
+<style>
+:root{
+  --navy:#0E1521; --paper:#FCFAF5; --ink:#12161F; --ink2:#2B3442;
+  --rule:#DDD5C6; --accent:#B23A26; --accent-soft:#F6E7E1; --teal:#0D5349; --teal-soft:#E3EFEC;
+  --muted:#6A6457; --ok:#1C7A4A; --ok-soft:#E5F1E9; --warn:#B7791F;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+     font-size:15px;line-height:1.65}
+button{font:inherit;cursor:pointer}
+.app{max-width:780px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F3E9;padding:11px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+header .ttl small{display:block;font-weight:500;font-size:10.5px;color:#B9C3D0;letter-spacing:0;margin-top:1px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16.5px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.65}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:13px}
+h2{font-size:17px;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:13.5px;margin:14px 0 5px;color:var(--teal);letter-spacing:.01em}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:12.8px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:12px 15px;font-weight:700;font-size:14.5px;width:100%;background:var(--navy);color:#fff;text-align:center}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:11px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:9px 5px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.banner{border-radius:12px;padding:15px;margin-bottom:13px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0D5349,#16795F)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B23A26)}
+.banner .big{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.banner small{color:rgba(255,255,255,.85);font-size:12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:10.5px}
+.qtext{font-size:15.5px;font-weight:700;line-height:1.6;margin:4px 0 12px;letter-spacing:-.005em}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:11px;margin-bottom:7px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F4F6FA}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .no{background:var(--accent);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:780px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:11px}
+.pill{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:10.5px;
+             font-weight:700;color:var(--ink2);padding:0}
+.grid button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid{grid-template-columns:repeat(7,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:12px;padding-top:11px;font-size:13.6px;line-height:1.7}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:11.5px;color:var(--muted);margin-top:7px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:5px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.no{background:var(--accent-soft);color:#7A2A18}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--rule);padding:7px 5px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:11.5px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+td .bar{height:6px;border-radius:3px;background:var(--accent)}
+td .barwrap{background:#EFEADD;border-radius:3px;overflow:hidden;height:6px;margin-top:4px}
+.banner .dom{font-size:12px;margin-top:4px;color:rgba(255,255,255,.9)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:9px 14px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:54px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px;margin-bottom:12px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:11px;margin-bottom:9px;background:#fff}
+.qitem .qt{font-size:13.5px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+.domcard{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
+.domcard b{font-size:13.5px}
+.examcard{border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:11px;background:#fff}
+.examcard b{font-size:14.5px}
+.examcard .sub{font-size:12px;color:var(--muted);margin:3px 0 9px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(14,21,33,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;width:100%;max-width:780px;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:16px;max-height:80vh}}
+.modal .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.modal .mtop b{font-size:13px;color:var(--accent)}
+.modal .close{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12.5px}
+.modal .mq{font-size:14.5px;font-weight:700;line-height:1.6;margin:4px 0 8px}
+.modal .mans{font-weight:800;color:var(--teal);margin:8px 0 4px}
+.modal .mex{font-size:13.6px;line-height:1.75}
+.modal .mref{font-size:11.5px;color:var(--muted);margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:22px 16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">乙4 CBT · 無料体験版<small id="modeLabel">12問（各科目4問）· 30分 · 科目別60%判定</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">ホーム</button>
+    <button data-tab="exam">模試</button>
+    <button data-tab="practice">科目別練習</button>
+    <button data-tab="wrong">苦手ノート <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:11px;letter-spacing:.12em;opacity:.8">OFFLINE CBT MOCK · 危険物取扱者 乙種4類</div>
+        <div class="big">無料体験版 12問</div>
+        <small>法令4問・物化4問・性消4問。各科目3問以上（60%以上）で合格判定。製品版は70問・120分です。</small>
+        <div class="dom" id="homeDomainLine"></div>
+      </div>
+
+      <div class="card" id="examCards">
+        <h2>模試を選ぶ（本番と同じ35問・120分）</h2>
+        <p class="muted">採点は科目ごと。法令9問・物化6問・性消6問（各60%）を<b>3科目すべて</b>満たせば「合格判定」です。</p>
+        <div id="examList" style="margin-top:10px"></div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>回答した問題</span></div>
+          <div><b id="statBest">–</b><span>前回の判定</span></div>
+          <div><b id="statWrong">0</b><span>苦手ノート</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="howCard">
+        <h3>使い方</h3>
+        <p class="muted">· 模試は35問・120分。時間が0になると自動で採点します。<br>
+        · 問題は五肢択一。誤答への減点はないので、空欄を作らず必ず1つ選んでください。<br>
+        · 採点後は科目別の表（合格ライン 9/6/6問）と、間違えた問題だけの「苦手ノート」が出ます。<br>
+        · 各問の「解説・根拠を見る」で、条文・規則の根拠をポップアップで確認できます。<br>
+        · 記録はこのブラウザに保存されます。ブラウザのデータを消すと消えます。</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">記録をすべて消す</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 前へ</button>
+      <span class="pill" id="progressPill">1 / 12</span>
+      <button class="btn" id="btnNext">次へ ▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hide" id="modal" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-label="解説と根拠">
+    <div class="mtop"><b id="modalTitle">解説・根拠</b><button class="close" id="modalClose">閉じる ✕</button></div>
+    <div class="mq" id="modalQ"></div>
+    <div class="mans" id="modalAns"></div>
+    <div class="mex" id="modalEx"></div>
+    <div class="mref" id="modalRef"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "d": 1, "set": 1, "q": "消防法別表第一に掲げる第4類の危険物の品名に該当しないものはどれか。", "c": ["特殊引火物", "第一石油類", "アルコール類", "第四石油類", "アルキルアルミニウム"], "a": 4, "e": "アルキルアルミニウムは第3類（自然発火性物質及び禁水性物質）である。第4類（引火性液体）の品名は、特殊引火物・第一石油類・第二石油類・第三石油類・第四石油類・アルコール類・動植物油類の7つ。", "r": "消防法別表第一（第3類・第4類の項）"}, {"no": 2, "d": 1, "set": 1, "q": "ガソリン600 Lと灯油2,000 Lを同じ場所で貯蔵する。指定数量の倍数はいくつか。", "c": ["2.5倍", "3倍", "4倍", "5倍", "8倍"], "a": 3, "e": "ガソリンは第一石油類（非水溶性）で指定数量200 L → 600÷200＝3。灯油は第二石油類（非水溶性）で指定数量1,000 L → 2,000÷1,000＝2。商の和は3＋2＝5倍。品名の異なる危険物はそれぞれの指定数量で割り、その商を足す。", "r": "消防法第10条第2項・危険物の規制に関する政令 別表第三"}, {"no": 3, "d": 1, "set": 1, "q": "製造所等の保安距離について、学校、病院、劇場その他多数の人を収容する施設との間に保たなければならない距離はどれか。", "c": ["10 m以上", "20 m以上", "50 m以上", "100 m以上", "30 m以上"], "a": 4, "e": "学校・病院・劇場等は30 m以上（令第9条第1項第1号ロ）。10 mは住居、50 mは重要文化財等、20 mは高圧ガス施設等の距離。順番に並べると 住居10 → 高圧ガス20 → 学校等30 → 文化財50 となる。", "r": "危険物の規制に関する政令第9条第1項第1号ロ"}, {"no": 4, "d": 1, "set": 1, "q": "危険物保安監督者になれる者として、正しいものはどれか。", "c": ["丙種危険物取扱者で、実務経験が6か月以上ある者", "甲種危険物取扱者であれば、実務経験がなくてもなれる", "危険物取扱者免状がなくても、消防機関の講習を修了すればなれる", "乙種危険物取扱者で、危険物取扱いの実務経験が6か月以上ある者", "乙種危険物取扱者であれば、実務経験がなくてもなれる"], "a": 3, "e": "危険物保安監督者は、甲種又は乙種の危険物取扱者で、6か月以上危険物取扱いの実務経験を有する者のうちから定める（消防法第13条第1項）。丙種はなれず、甲種でも実務経験6か月は省略できない。", "r": "消防法第13条第1項"}, {"no": 5, "d": 2, "set": 1, "q": "燃焼が起こるために同時に存在する必要がある「燃焼の3要素」の組合せとして、正しいものはどれか。", "c": ["可燃物・酸素供給源・点火源", "可燃物・水・二酸化炭素", "酸素・窒素・水素", "可燃物・窒素・熱源", "酸素供給源・水・点火源"], "a": 0, "e": "燃焼の3要素は、可燃物・酸素供給源（空気）・点火源（熱源）。3つがそろうと燃焼が始まり、そのうち1つを断つのが消火である。水や二酸化炭素は消火の材料であり、燃焼に必要な要素ではない。", "r": "燃焼の基礎理論（燃焼の3要素）"}, {"no": 6, "d": 2, "set": 1, "q": "可燃性液体から発生する蒸気に口火（着火源）を近づけたときに引火する液体の最低温度を何というか。", "c": ["燃焼点", "発火点", "沸点", "引火点", "三重点"], "a": 3, "e": "引火点は、点火したときに引火する液体の最低温度。引火後も燃え続ける最低温度が燃焼点、火源なしで自然に発火する温度が発火点、沸騰する温度が沸点。", "r": "引火点の定義（危険物の性状）"}, {"no": 7, "d": 2, "set": 1, "q": "第4類の危険物から発生する蒸気の性質として、正しいものはどれか。", "c": ["空気より軽く、高い所にたまりやすい", "空気と同じ重さで、均一に広がる", "空気より重く、低い所にたまりやすい", "水より軽く、水面より上にだけ広がる", "空気と反応して酸素を出す"], "a": 2, "e": "第4類の蒸気比重はすべて1より大きく、蒸気は空気より重い。そのため低い所にたまりやすい。換気は低い位置から行い、排気は屋外の高い所へ出す。", "r": "危険物の規制に関する政令第9条第1項・第4類の性状"}, {"no": 8, "d": 2, "set": 1, "q": "水100 g の温度を 20℃ から 80℃ に上げるのに必要な熱量はどれか。ただし、水の比熱を 4.2 J/(g·K) とする。", "c": ["12,600 J", "25,200 J", "33,600 J", "50,400 J", "80,000 J"], "a": 1, "e": "Q＝m×c×ΔT＝100×4.2×(80−20)＝100×4.2×60＝25,200 J。温度差60 Kをかけ忘れると12,600 J（20℃分）や33,600 J（80℃分）になるので注意。", "r": "熱量の計算 Q＝mcΔT"}, {"no": 9, "d": 3, "set": 1, "q": "消防法別表第一の備考に定める特殊引火物の定義として、正しいものはどれか。", "c": ["1気圧において、発火点が100℃以下のもの、又は引火点が−20℃以下で沸点が40℃以下のもの", "1気圧において、引火点が21℃未満のもの", "1気圧において、引火点が−20℃以下のものだけ", "引火点が70℃未満で、沸点が40℃以下のもの", "炭素数が1〜3の飽和一価アルコール"], "a": 0, "e": "特殊引火物は「発火点が100℃以下のもの」または「引火点が−20℃以下で沸点が40℃以下のもの」。ジエチルエーテル・二硫化炭素が例示される。21℃未満は第一石油類、炭素数1〜3の飽和一価アルコールはアルコール類の定義。", "r": "消防法別表第一 備考（特殊引火物）"}, {"no": 10, "d": 3, "set": 1, "q": "ガソリンの性状として、誤っているものはどれか。", "c": ["引火点は−40℃以下である", "蒸気比重は3〜4で、蒸気は空気より重い", "流動により静電気が発生しやすい", "水より軽い", "淡青色に着色されている"], "a": 4, "e": "自動車ガソリンは、灯油と間違えないようにオレンジ色に着色されている（淡青色ではない）。引火点−40℃以下、蒸気比重3〜4、水より軽く、電気の不導体で静電気を発生しやすい、はいずれも正しい。", "r": "ガソリンの性状（第4類）"}, {"no": 11, "d": 3, "set": 1, "q": "灯油の性状として、正しいものはどれか。", "c": ["引火点は21℃未満で、第一石油類に属する", "発火点は約220℃で、ガソリンの発火点より低い", "引火点は約13℃である", "水に任意の割合で溶ける", "常温では固体である"], "a": 1, "e": "灯油は第二石油類（引火点21℃以上70℃未満、実用上40℃以上）で、発火点は約220〜254℃。ガソリンの発火点は約300℃なので、灯油のほうが低い。水に溶けず、常温では液体。", "r": "灯油の性状（第4類）"}, {"no": 12, "d": 3, "set": 1, "q": "重油について、正しいものはどれか。", "c": ["第一石油類に属する", "引火点は21℃未満である", "霧状や布にしみ込んだ状態では着火しやすく、いったん燃えると消火が難しい", "水に任意の割合で溶ける", "常温で気体である"], "a": 2, "e": "重油は第三石油類（引火点70℃以上200℃未満）で、常温では引火しにくい。ただし霧状や布にしみ込んだ状態では着火しやすく、いったん燃えると液温が高く消火が難しい。水に溶けない。", "r": "重油の性状（第三石油類）"}];
+const SUBJECTS = [{"id": 1, "name": "危険物に関する法令（法令）", "short": "法令", "count": 4, "pass": 3}, {"id": 2, "name": "基礎的な物理学及び基礎的な化学（物化）", "short": "物化", "count": 4, "pass": 3}, {"id": 3, "name": "危険物の性質並びにその火災予防及び消火の方法（性消）", "short": "性消", "count": 4, "pass": 3}];
+const EXAMS = [{"id": 0, "label": "体験版 12問（30分）", "shortLabel": "体験版", "minutes": 30, "qno": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "counts": "法令4問・物化4問・性消4問 ／ 合格ライン 3・3・3問"}];
+const FREE = true;
+const STORE_KEY = "otsu4_jp_cbt_v1";
+const NUM = ["1","2","3","4","5"];
+
+let state = { answers:{}, wrong:[], best:{}, inProgress:null, remaining:0 };
+let view = { mode:null, examId:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+
+function load(){ try{ const raw=localStorage.getItem(STORE_KEY); if(raw) state=Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function subjOf(id){ return SUBJECTS.find(s=>s.id===id); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function isRight(no, ans){ const q=qByNo(no); return ans!==undefined && ans!==null && ans===q.a; }
+function answered(no){ return state.answers[no]!==undefined; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function examById(id){ return EXAMS.find(e=>e.id===id); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  if(name==="home") renderHome();
+  if(name==="wrong") renderWrong();
+  if(name==="practice") renderPracticeList();
+  if(name!=="exam") document.getElementById("bottomNav").classList.add("hide");
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("模試はまだ終わっていません。画面を離れますか？（タイマーは進みます）")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  const done=Object.keys(state.answers).filter(answered).length;
+  document.getElementById("statDone").textContent=done;
+  document.getElementById("statWrong").textContent=state.wrong.length;
+  document.getElementById("wrongCount").textContent=state.wrong.length;
+  const bestVals = EXAMS.map(e=>state.best[e.id]).filter(Boolean);
+  const passed = bestVals.filter(b=>b.pass).length;
+  document.getElementById("statBest").textContent = bestVals.length ? (passed+"/"+EXAMS.length+" 合格") : "–";
+  document.getElementById("homeDomainLine").textContent = SUBJECTS.map(s=>s.short+" "+s.count+"問（"+s.pass+"問以上）").join(" · ");
+
+  const host=document.getElementById("examList");
+  host.innerHTML = EXAMS.map(e=>{
+    const b=state.best[e.id];
+    const res = b ? `<span class="tag ${b.pass?"ok":"no"}">${b.pass?"合格判定":"不合格"} ${b.correct}/${b.total}</span>` : "";
+    const prog = (state.inProgress && state.inProgress.id===e.id) ? ` · 途中（残り ${fmt(state.inProgress.remaining)}）` : "";
+    return `<div class="examcard">
+      <b>${esc(e.label)}</b> ${res}
+      <div class="sub">${e.counts}</div>
+      <button class="btn accent" data-exam="${e.id}">${prog ? "続きから再開" : esc(e.label) + "を開始"}</button>
+    </div>`;
+  }).join("");
+  host.querySelectorAll("[data-exam]").forEach(btn=>btn.onclick=()=>{
+    const id=+btn.dataset.exam;
+    const ex=examById(id);
+    if(state.inProgress && state.inProgress.id===id){
+      startSession(ex.qno.slice(), "exam", id, state.inProgress.remaining);
+      return;
+    }
+    ex.qno.forEach(n=>{ delete state.answers[n]; });
+    state.inProgress={ id:id, remaining:ex.minutes*60 };
+    save();
+    startSession(ex.qno.slice(), "exam", id, ex.minutes*60);
+  });
+}
+
+function startSession(list, mode, examId, remaining){
+  clearInterval(view.timerId);
+  view={ mode, examId: (examId===undefined ? null : examId), list:list.map(n=> (n && n.no!==undefined) ? n.no : n), idx:0, submitted:false, timerId:null, reveal:{} };
+  if(mode==="exam"){
+    const ex=examById(examId);
+    state.inProgress={ id:examId, remaining:remaining };
+    if(!state.remaining || state.remaining>ex.minutes*60) state.remaining=remaining;
+    state.remaining=remaining;
+    save(); setTab("exam");
+    document.getElementById("modeLabel").textContent="模試 · "+list.length+"問 · "+ex.minutes+"分";
+    view.timerId=setInterval(()=>{
+      state.remaining--;
+      if(state.inProgress) state.inProgress.remaining=state.remaining;
+      if(state.remaining%5===0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab(mode==="wrong" ? "wrong" : "practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "苦手ノート · 間違えた問題だけ" : "科目別練習 · 回答するとすぐ解説";
+    document.getElementById("timer").textContent="--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+function updateTimer(){
+  const el=document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent=fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=600);
+}
+
+function optionsHtml(q, chosen, showAns){
+  return q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){
+      if(i===q.a) cls+=" right";
+      else if(chosen===i) cls+=" wrong";
+    } else if(chosen===i) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${NUM[i]}</span><span>${esc(c)}</span></button>`;
+  }).join("");
+}
+
+function explBlock(q){
+  return `<div class="expl">
+      <div class="ansline">正解：${NUM[q.a]} — ${esc(q.c[q.a])}</div>
+      <div>${esc(q.e)}</div>
+      <div class="ref">根拠：${esc(q.r)}</div>
+    </div>`;
+}
+
+function renderQuestion(){
+  const no=view.list[view.idx], q=qByNo(no);
+  const host=document.getElementById(view.mode==="exam" ? "examBody" : (view.mode==="wrong" ? "wrongBody" : "practiceBody"));
+  const chosen=state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+  const s=subjOf(q.d);
+
+  const grid = view.mode==="exam" ? `
+    <div class="card">
+      <div class="qhead"><span>問題パレット</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid" id="qgrid">
+        ${view.list.map((n,i)=>{
+          const done=answered(n), cur=i===view.idx;
+          return `<button class="${done?"done":""} ${cur?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">0秒になると自動で採点します。空欄は不正解あつかい。わからなくても必ず1つ選んでください（誤答への減点はありません）。</p>
+      <button class="btn accent" id="submitExam">提出して採点する</button>
+    </div>` : "";
+
+  const popBlock = showAns ? `<div style="margin-top:8px"><button class="btn secondary" data-pop="${q.no}">解説・根拠をポップアップで見る</button></div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${esc(s.short)}</span>
+        <span>Q${q.no} · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${esc(q.q)}</div>
+      ${optionsHtml(q, chosen, showAns)}
+      ${popBlock}
+      ${showAns ? explBlock(q) : ""}
+    </div>
+    ${grid}
+    ${submitBlock}`;
+
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.opt;
+      state.answers[no]=i;
+      if(view.mode!=="exam"){ view.reveal[no]=true; correctCheck(no); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g=document.getElementById("qgrid");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); });
+  const sub=document.getElementById("submitExam"); if(sub) sub.onclick=()=>submitExam(false);
+  host.querySelectorAll("[data-pop]").forEach(b=>b.onclick=()=>openModal(+b.dataset.pop));
+
+  document.getElementById("progressPill").textContent=`${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "終了" : "次へ ▶";
+  window.scrollTo({top:0});
+}
+
+function correctCheck(no){
+  if(isRight(no, state.answers[no])) state.wrong=state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save(); renderHome();
+}
+
+function openModal(no){
+  const q=qByNo(no);
+  document.getElementById("modalTitle").textContent="Q"+q.no+" · "+subjOf(q.d).short+" · 解説と根拠";
+  document.getElementById("modalQ").textContent=q.q;
+  document.getElementById("modalAns").textContent="正解："+NUM[q.a]+" — "+q.c[q.a];
+  document.getElementById("modalEx").textContent=q.e;
+  document.getElementById("modalRef").textContent="根拠："+q.r;
+  const m=document.getElementById("modal");
+  m.classList.remove("hide"); m.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){
+  const m=document.getElementById("modal");
+  m.classList.add("hide"); m.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.getElementById("modalClose").onclick=closeModal;
+document.getElementById("modal").onclick=(e)=>{ if(e.target.id==="modal") closeModal(); };
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const blank=view.list.filter(n=>!answered(n)).length;
+    if(blank>0 && !confirm(`${blank}問が未回答です。このまま提出しますか？`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted=true; state.inProgress=null; state.remaining=0; save();
+  document.getElementById("timer").classList.remove("low");
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(view.list.length? 0 : 0);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const res = SUBJECTS.map(s=>{
+    const qs = view.list.map(qByNo).filter(q=>q.d===s.id);
+    const correct = qs.filter(q=>isRight(q.no, state.answers[q.no])).length;
+    const total = qs.length;
+    const need = Math.ceil(total*0.6);
+    return { id:s.id, short:s.short, name:s.name, total:total, correct:correct, need:need,
+             pct: total? Math.round(correct/total*100) : null, pass: total>0 && correct>=need };
+  }).filter(r=>r.total>0);
+  const totalCorrect = res.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const overall = res.length>0 && res.every(r=>r.pass);
+  const missing = res.filter(r=>!r.pass);
+  state.best[view.examId] = { correct: totalCorrect, total: total, pass: overall };
+  view.list.forEach(no=>{
+    if(!isRight(no, state.answers[no]) && !state.wrong.includes(no)) state.wrong.push(no);
+  });
+  save(); renderHome();
+  renderResult(res, overall, totalCorrect, total, auto, missing);
+}
+
+function renderResult(res, pass, correct, total, auto, missing){
+  const host=document.getElementById("examBody");
+  const rows = res.map(r=>`
+    <tr>
+      <td class="s">${esc(r.short)}<div class="barwrap"><div class="bar" style="width:${r.pct||0}%;background:${r.pass?"var(--ok)":"var(--accent)"}"></div></div></td>
+      <td>${r.total}問</td>
+      <td>${r.need}問以上<br>（60%）</td>
+      <td>${r.correct}問</td>
+      <td><b>${r.pct}%</b></td>
+      <td>${r.pass?'<span class="tag ok">合格</span>':'<span class="tag no">不足</span>'}</td>
+    </tr>`).join("");
+  const wrongList = view.list.filter(n=>!isRight(n, state.answers[n]));
+  const ex = examById(view.examId);
+
+  host.innerHTML = `
+    ${auto? '<div class="warnbox">時間切れ — 自動で採点しました。</div>' : ''}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:11px;letter-spacing:.12em;opacity:.85">採点結果 · ${esc(ex.shortLabel||ex.label)}</div>
+      <div class="big">${pass? "合格判定" : "不合格"} · ${correct}/${total}問正解</div>
+      <small>${pass ? res.map(r=>esc(r.short)+" "+r.correct+"/"+r.total).join("・") + " — 全科目60%以上" : "60%未満の科目：" + missing.map(m=>esc(m.short)+"（"+m.correct+"/"+m.total+"）").join("、")}</small>
+      <div class="dom">科目ごとに60%以上。1科目でも下回ると不合格です。</div>
+    </div>
+    <div class="card">
+      <h2>科目別の成績</h2>
+      <table><thead><tr><th>科目</th><th>出題</th><th>合格ライン</th><th>正解</th><th>正答率</th><th>判定</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="muted" style="margin-top:9px">法令15問→9問以上、物化10問→6問以上、性消10問→6問以上。3科目すべてで60%以上が必要です（消防試験研究センター「合格基準」）。</p>
+    </div>
+    <div class="card">
+      <h2>間違えた ${wrongList.length} 問</h2>
+      <p class="muted">苦手ノートに自動で入りました。「苦手ノートだけを解く」で、間違えた問題だけに再挑戦できます。正解するとノートから消えます。</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">苦手ノートだけを解く</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">全問の解説を見る</button>
+    </div>`;
+  window.scrollTo({top:0});
+  document.getElementById("retryWrong").onclick=()=>{
+    if(!wrongList.length){ alert("全問正解です。直す問題はありません。"); return; }
+    startSession(wrongList.map(qByNo), "wrong");
+  };
+  document.getElementById("reviewAll").onclick=()=>{
+    view.idx=0; view.submitted=true; renderQuestion();
+    document.getElementById("bottomNav").classList.remove("hide");
+  };
+}
+
+function renderWrong(){
+  const host=document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML=`<div class="card"><h2>苦手ノートは空です</h2>
+      <p class="muted">模試や科目別練習で間違えた問題が、ここに自動で集まります。</p></div>`;
+    return;
+  }
+  const items=state.wrong.map(no=>{
+    const q=qByNo(no);
+    const mine=state.answers[no];
+    const mineTxt = mine!==undefined ? NUM[mine] : "–";
+    return `<div class="qitem">
+      <div class="qt">Q${q.no}. ${esc(q.q)}</div>
+      <div class="qm">${esc(subjOf(q.d).short)} · 正解 ${NUM[q.a]} · あなたの解答 ${mineTxt}</div>
+    </div>`;
+  }).join("");
+  host.innerHTML=`<div class="card">
+      <h2>苦手ノート — ${state.wrong.length}問</h2>
+      <p class="muted">正解するとノートから消えます。</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">苦手ノートだけを解く</button>
+      <div style="height:8px"></div>
+      <button class="btn ghost" id="wrongClear">苦手ノートを空にする</button>
+    </div>${items}`;
+  window.scrollTo({top:0});
+  document.getElementById("wrongRetry").onclick=()=>startSession(state.wrong.map(qByNo), "wrong");
+  document.getElementById("wrongClear").onclick=()=>{
+    if(confirm("苦手ノートを空にしますか？")){ state.wrong=[]; save(); renderWrong(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host=document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>科目を選んで練習</h2>
+    <p class="muted">回答するとすぐに解説と根拠が出ます。間違えた問題は苦手ノートに入ります。</p></div>` +
+    SUBJECTS.map(s=>{
+      const cnt=QUESTIONS.filter(q=>q.d===s.id).length;
+      return `<div class="domcard">
+        <b>${esc(s.short)} · ${esc(s.name)}</b>
+        <p class="muted">本番 ${s.count}問 · 60%で合格（${s.pass}問以上） · このアプリに ${cnt}問</p>
+        <button class="btn secondary" data-subj="${s.id}" style="margin-top:7px">${esc(s.short)}を練習する</button>
+      </div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    startSession(QUESTIONS.filter(q=>q.d===+b.dataset.subj).map(q=>q.no), "practice");
+  });
+}
+
+document.getElementById("resetAll").onclick=()=>{
+  if(!confirm("回答・苦手ノート・判定の記録をすべて消しますか？")) return;
+  localStorage.removeItem(STORE_KEY);
+  state={ answers:{}, wrong:[], best:{}, inProgress:null, remaining:0 };
+  view={ mode:null, examId:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+  document.getElementById("timer").textContent="--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick=()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick=()=>{
+  if(view.idx<view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam"){ if(!view.submitted) submitExam(false); }
+  else { setTab(view.mode==="wrong" ? "wrong" : "practice"); }
+};
+
+load(); renderHome();
+if(FREE){
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="exam"]').classList.add("hide");
+  document.getElementById("examCards").querySelector("h2").textContent="体験版（12問・30分）";
+  document.getElementById("howCard").querySelector("h3").textContent="体験版の使い方";
+}
+</script>
+<footer>© 2026 SoloBiz Tools · 危険物取扱者 乙種4類（乙4）オフラインCBT模試<br>
+消防試験研究センター公表資料（2026年12月17日確認）・現行消防法令準拠 · 公的機関とは関係ありません</footer>
+</body>
+</html>

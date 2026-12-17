@@ -6,54 +6,62 @@
   "use strict";
 
   var L = {
-    ko: { all: "전체", free: "🎁 무료 체험판", cert: "🎓 2027 자격증+CBT", career: "🎧 어학·취업", kit: "🧰 실무 웹툴·키트",
-          book: "📘 전자책·가이드", audio: "🎧 동화·회화 오디오북", passes: "💎 월·연간 구독", bundle: "📦 묶음팩",
+    ko: { all: "전체", cert: "🎓 자격증·공무원", lang: "🎧 어학·취업", ebook: "📘 돈·재테크·전자책",
+          kit: "🛠 실무 웹툴·키트", life: "🐾 생활·반려동물·건강", fairy: "🧒 4개국어 동화·오디오북",
+          free: "🎁 무료 체험판", passes: "💎 월·연간 구독", bundle: "📦 묶음팩",
           aria: "상품 대분류" },
-    en: { all: "All", free: "🎁 Free samples", cert: "🎓 2027 Exam prep + CBT", career: "🎧 Languages & Jobs", kit: "🧰 Tool kits",
-          book: "📘 E-books & guides", audio: "🎧 Tales & conversation", passes: "💎 Passes", bundle: "📦 Bundles",
+    en: { all: "All", cert: "🎓 Exam prep + CBT", lang: "🎧 Language & jobs", ebook: "📘 Money · investing · e-books",
+          kit: "🧰 Tool kits", life: "🐾 Life · pets · health", fairy: "🎧 Tales & audio",
+          free: "🎁 Free samples", passes: "💎 Passes", bundle: "📦 Bundles",
           aria: "Product categories" },
-    ja: { all: "すべて", free: "🎁 無料お試し", cert: "🎓 2027 資格+CBT", career: "🎧 語学・就職", kit: "🧰 実務ツールキット",
-          book: "📘 電子書籍・ガイド", audio: "🎧 童話・会話オーディオ", passes: "💎 サブスク", bundle: "📦 セット",
+    ja: { all: "すべて", cert: "🎓 2027 資格+CBT", lang: "🎧 語学・就職", ebook: "📘 お金・投資・電子書籍",
+          kit: "🧰 実務ツールキット", life: "🐾 生活・ペット・健康", fairy: "🎧 童話・オーディオ",
+          free: "🎁 無料お試し", passes: "💎 サブスク", bundle: "📦 セット",
           aria: "商品カテゴリ" },
-    zh: { all: "全部", free: "🎁 免费试读", cert: "🎓 2027 资格考试+CBT", career: "🎧 外语·就业", kit: "🧰 实务工具包",
-          book: "📘 电子书·指南", audio: "🎧 童话·会话有声书", passes: "💎 会员订阅", bundle: "📦 套装",
-          aria: "商品分类" }
+    zh: { all: "全部", cert: "🎓 2027 資格考試+CBT", lang: "🎧 外語·就業", ebook: "📘 理財·投資·電子書",
+          kit: "🧰 實務工具包", life: "🐾 生活·寵物·健康", fairy: "🎧 童話·有聲書",
+          free: "🎁 免費試讀", passes: "💎 會員訂閱", bundle: "📦 套裝",
+          aria: "商品分類" }
   };
 
-  var ORDER = ["all", "free", "cert", "career", "kit", "book", "audio", "passes", "bundle"];
+  /* 확정 순서 — 잘 팔리는 대분류부터: 자격증·공무원 → 어학·취업 → 전자책 → 실무 키트 → 생활·반려동물·건강 → 동화·오디오북 → 무료 → 구독 */
+  var ORDER = ["all", "cert", "lang", "ebook", "kit", "life", "fairy", "free", "passes", "bundle"];
 
   /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
   var GROUP_CATS = {
     free: ["free"],
-    career: [],
-    kit: ["kit", "hitkit"],
-    book: ["biz", "hitbook", "health", "new"],
-    audio: ["fairy", "conv"]
+    lang: ["conv", "toeic"],
+    ebook: ["biz", "hitbook", "new"],
+    kit: ["kit", "hitkit", "new-kit"],
+    life: ["health"],
+    fairy: ["fairy"]
   };
 
   var ID_GROUP = {
     free: "free", sample: "free", samples: "free",
-    cert: "cert", certs: "cert",
-    career: "career", toeic: "career", ncs: "career", langjob: "career",
-    kit: "kit", hitkit: "kit",
-    biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
-    guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
-    fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
+    cert: "cert", certs: "cert", civil: "cert",
+    lang: "lang", career: "lang", toeic: "lang", ncs: "lang", langjob: "lang", conv: "lang",
+    ebook: "ebook", biz: "ebook", hitbook: "ebook", new: "ebook", book: "ebook", books: "ebook",
+    ebooks: "ebook", guide: "ebook", guides: "ebook",
+    kit: "kit", hitkit: "kit", "new-kit": "kit",
+    life: "life", health: "life", food: "life", pet: "life", care: "life",
+    fairy: "fairy", fairytale: "fairy", audio: "fairy",
     bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
 
   function groupOfId(id) {
     id = String(id || "").toLowerCase();
     if (ID_GROUP[id]) return ID_GROUP[id];
-    if (/cert|exam|cbt/.test(id)) return "cert";
-    if (/career|toeic|ncs/.test(id)) return "career";
+    if (/cert|exam|cbt|civil/.test(id)) return "cert";
+    if (/career|toeic|ncs|lang|conv/.test(id)) return "lang";
     if (/kit|tool/.test(id)) return "kit";
-    if (/fairy|conv|audio|story|tale|lang/.test(id)) return "audio";
+    if (/health|pet|life|food/.test(id)) return "life";
+    if (/fairy|audio|story|tale/.test(id)) return "fairy";
     if (/free|sample/.test(id)) return "free";
     if (/bundle|pass|subscri/.test(id)) return "bundle";
-    if (/book|biz|health|food|new|guide|read/.test(id)) return "book";
+    if (/book|biz|new|guide|read|ebook/.test(id)) return "ebook";
     if (window.console && console.warn) console.warn("[catnav] unknown section id:", id);
-    return "book";
+    return "ebook";
   }
 
   var state = { cat: "all", loc: "ko", units: [], dyn: false, bar: null, header: null };
@@ -88,12 +96,10 @@
       if (sec.classList.contains("hero") || sec.classList.contains("partner") || id === "partner") return;
       if (sec.classList.contains("store")) { buildStore(sec); return; }
       var g = null;
-      if (id === "cert") g = "cert";
-      else if (id === "career") g = "career";
-      else if (id === "free" || sec.classList.contains("freeshow")) g = "free";
+      if (id === "free" || sec.classList.contains("freeshow")) g = "free";
       else if (id === "passes") g = "passes";
       else if (sec.classList.contains("bundles")) g = "bundle";
-      else if (id === "top" || sec.classList.contains("top5")) g = "featured";
+      else if (id === "top" || sec.classList.contains("top5") && !id) g = "featured";
       else if (id) g = groupOfId(id);
       state.units.push({ el: sec, group: g, kind: "section" });
     });
@@ -137,6 +143,7 @@
       each(el.querySelectorAll("a.card[href]"), function (a) {
         var h = a.getAttribute("href");
         if (!h) return;
+        if (a.classList && (a.classList.contains("card--trial") || a.getAttribute("data-trial"))) return;
         acc[h] = 1;
       });
     });
@@ -150,22 +157,23 @@
     return n;
   }
   function computeCounts() {
-    var c = { all: 0, free: 0, cert: 0, career: 0, kit: 0, book: 0, audio: 0, passes: 0, bundle: 0 };
+    var c = { all: 0, cert: 0, lang: 0, ebook: 0, kit: 0, life: 0, fairy: 0, free: 0, passes: 0, bundle: 0 };
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
-      ["free", "kit", "book", "audio"].forEach(function (g) {
+      ["free", "lang", "ebook", "kit", "life", "fairy"].forEach(function (g) {
         var cats = GROUP_CATS[g] || [];
         c[g] = prods.filter(function (p) { return cats.indexOf(p.cat) !== -1; }).length;
       });
       /* 정적 카드는 지금 언어판만 센다(한국어면 p/ko/ 책만, English면 p/en/ 책만) */
-      c.cert = visibleCount("#cert .grid a.card");
-      c.career = visibleCount("#career .grid a.card");
-      var newkit = visibleCount("#new-kit .grid a.card");
-      c.kit += newkit; /* #new-kit 섹션은 'kit' 대분류로 묶인다 */
+      c.cert = visibleCount("#cert .grid a.card:not(.card--trial)");
+      var nLang = visibleCount("#lang .grid a.card:not(.card--trial)") + visibleCount("#career .grid a.card:not(.card--trial)");
+      c.lang += nLang;
+      var newkit = visibleCount("#new-kit .grid a.card:not(.card--trial)");
+      c.kit += newkit;
       c.passes = document.querySelectorAll("#passes .bundle").length;
       c.bundle = document.querySelectorAll("#bundles .bundle").length;
       /* '전체'는 실제 보이는 상품 카드만 — 구독·묶음팩은 상품 수에 넣지 않는다 */
-      c.all = prods.length + c.cert + c.career + newkit;
+      c.all = prods.length + c.cert + nLang + newkit;
       return c;
     }
     var byGroup = {};
@@ -243,7 +251,7 @@
       if (u.group === "store") {
         var cats = GROUP_CATS[cat] || [];
         /* 무료는 #free 섹션이 따로 있으니 스토어 그리드는 숨긴다(중복 방지) */
-        var show = (cat === "all") || (cats.length > 0 && cat !== "free");
+        var show = (cat === "all") || (cats.length > 0 && cat !== "free" && cat !== "cert" && cat !== "lang");
         setUnit(u, show);
         if (show) dynGroup = (cat === "all") ? null : cats;
         return;
@@ -322,19 +330,20 @@
   /* URL 해시(#kit·#biz·#fairy·#free·#cert·#career·#bundles …) → catnav 대분류 */
   var HASH_CAT = {
     free: "free", sample: "free", samples: "free",
-    cert: "cert", certs: "cert",
-    career: "career", toeic: "career", ncs: "career", langjob: "career",
-    kit: "kit", hitkit: "kit",
-    biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
-    guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
-    fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
+    cert: "cert", certs: "cert", civil: "cert",
+    lang: "lang", career: "lang", toeic: "lang", ncs: "lang", langjob: "lang", conv: "lang",
+    ebook: "ebook", biz: "ebook", hitbook: "ebook", new: "ebook", book: "ebook", books: "ebook",
+    ebooks: "ebook", guide: "ebook", guides: "ebook",
+    kit: "kit", hitkit: "kit", "new-kit": "kit",
+    life: "life", health: "life", food: "life", pet: "life",
+    fairy: "fairy", fairytale: "fairy", audio: "fairy",
     bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
   function catForHash(hash) {
     var h = String(hash || "").replace(/^#/, "").split("?")[0].toLowerCase();
     if (!h || h.indexOf("/") === 0) return null;
     if (HASH_CAT[h]) return HASH_CAT[h];
-    if (/^(kit|hitkit|biz|hitbook|health|fairy|conv|new)$/.test(h)) return groupOfId(h);
+    if (/^(kit|hitkit|biz|hitbook|health|fairy|conv|new|new-kit|ebook|life|lang)$/.test(h)) return groupOfId(h);
     return null;
   }
   /* 해시로 대분류를 정하고 그 카테고리만 보이게 한 뒤, 해당 위치로 스크롤한다 */
