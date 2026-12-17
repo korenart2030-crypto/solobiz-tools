@@ -62,7 +62,8 @@
     'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기',
     'Free-Baking-2027-CBT15': '제빵기능사 필기 CBT 맛보기',
     'Free-SocialWorker1-2027-CBT15': '사회복지사 1급 CBT 맛보기',
-    'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기'
+    'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기',
+    'Free-CompTIA-APlus-Core2-2027-CBT15': 'CompTIA A+ Core 2 맛보기'
   };
 
   // Free sample → paid main product (upsell shown on the download-complete screen).
@@ -187,6 +188,9 @@
     },
     'Free-AWS-AIF-C01-2027-CBT15': {
       en: {"t": "AWS Certified AI Practitioner (AIF-C01) 2027 Study Guide + 90-Question Offline CBT", "s": "Exam guide v1.2 (29 Oct 2026): 64-page PDF + EPUB, 30 comparison tables and a 90-question offline CBT simulator weighted 18/22/25/13/12 to the 20/24/28/14/14 domains, with a 700/1,000 estimate and an automatic wrong-answer notebook", "w": "list US$14.99", "n": "US$4.99", "d": "64", "u": "https://korenart.kr/store/p/en/cert-aws-aif-c01.html", "b": "https://payhip.com/b/V5zX0"},
+    },
+    'Free-CompTIA-APlus-Core2-2027-CBT15': {
+      en: {"t": "CompTIA A+ Core 2 (220-1202 / V15) 2027 Study Guide + 90-Question Offline CBT", "s": "220-1202 V15: 63-page PDF + EPUB to all 36 objectives, 30 comparison tables and a 90-question offline CBT simulator weighted 25/25/21/19 to the 28/28/23/21 domains, with a 700/900 estimate and an automatic wrong-answer notebook", "w": "list US$12.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/en/cert-comptia-a-core2.html", "b": "https://payhip.com/b/LeDJk"},
     },
   };
 
