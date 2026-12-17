@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 103종 — SoloBiz Tools | 유료 100종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 100종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 17종까지 총 103종."
+      title: "실무 키트·전자책·4개국어 동화·자격증 104종 — SoloBiz Tools | 유료 101종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "런칭 특가 — 유료 101종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 18종까지 총 104종."
     },
     en: {
-      title: "five free kits + 100 paid titles (103 in all): 33 business kits, 38 e-books, 4-language fairy tales & 17 exam-prep sets — SoloBiz Tools | every title from $2.99",
-      desc: "All 100 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 103 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "five free kits + 101 paid titles (104 in all): 33 business kits, 38 e-books, 4-language fairy tales & 18 exam-prep sets — SoloBiz Tools | every title from $2.99",
+      desc: "All 101 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 104 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格対策 103点 — SoloBiz Tools | 有料100点が発売記念価格 ¥300台から",
-      desc: "有料100点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策17点まで103点。"
+      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格対策 104点 — SoloBiz Tools | 有料101点が発売記念価格 ¥300台から",
+      desc: "有料101点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策18点まで104点。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试 103 件 — SoloBiz Tools | 100 款全部发售特价 $2.99 起",
-      desc: "100 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话和 17 份资格考试资料，共 103 件。"
+      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试 104 件 — SoloBiz Tools | 101 款全部发售特价 $2.99 起",
+      desc: "101 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话和 18 份资格考试资料，共 104 件。"
     }
   };
 

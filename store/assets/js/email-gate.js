@@ -44,13 +44,14 @@
     'Free-ComHwal2-2027-CBT15': '컴활 2급 CBT 맛보기',
     'Free-Hazmat-2027-CBT15': '위험물기능사 CBT 맛보기',
     'Free-Electrician-2027-CBT15': '전기기능사 CBT 맛보기',
-    'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기',
     'Free-CompTIA-APlus-220-1201-CheatSheet-CBT15': 'CompTIA A+ 맛보기',
     'Free-AWS-CLF-C02-CheatSheet-CBT15': 'AWS CLF-C02 맛보기',
     'Free-KHistory-2027-CBT15': '한능검 심화 CBT 맛보기',
     'Free-AWS-SAA-C03-CheatSheet-CBT15': 'AWS SAA-C03 맛보기',
     'Free-CompTIA-SecurityPlus-SY0-801-CBT15': 'CompTIA Security+ SY0-801 맛보기',
-    'Free-ElectricalEngineer-2027-CBT15': '전기기사 CBT 맛보기'
+    'Free-ElectricalEngineer-2027-CBT15': '전기기사 CBT 맛보기',
+    'Free-Realtor1st-2027-CBT15': '공인중개사 1차 CBT 맛보기',
+    'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기'
   };
 
   var S = {
