@@ -47,6 +47,8 @@
     'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기',
     'Free-CompTIA-APlus-220-1201-CheatSheet-CBT15': 'CompTIA A+ 맛보기',
     'Free-AWS-CLF-C02-CheatSheet-CBT15': 'AWS CLF-C02 맛보기'
+    'Free-KHistory-2027-CBT15': '한능검 심화 CBT 맛보기',
+    'Free-AWS-SAA-C03-CheatSheet-CBT15': 'AWS SAA-C03 맛보기'
   };
 
   var S = {
