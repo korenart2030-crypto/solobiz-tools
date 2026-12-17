@@ -335,7 +335,7 @@
       body.push(ENTRY.lang + '=' + encodeURIComponent(LANG_LABEL[lang] || LANG_LABEL.ko));
       body.push(ENTRY.interest + '=' + encodeURIComponent(INTEREST_LABEL[info.interest] || INTEREST_LABEL.kit));
       body.push(ENTRY.source + '=' + encodeURIComponent(SOURCE_LABEL));
-      body.push(ENTRY.product + '=' + encodeURIComponent(info.label));
+      body.push(ENTRY.product + '=' + encodeURIComponent(info.label + ' | ' + info.file));
       body.push('fvv=1');
       body.push('pageHistory=0');
       fetch(FORM_URL, {
