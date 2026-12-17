@@ -54,6 +54,136 @@
     'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기'
   };
 
+  // Free sample → paid main product (upsell shown on the download-complete screen).
+  // Generated from each paid product page (title, list price, launch price, one-line spec).
+  var UPSELL = {
+    'Free-Platform-Fee-Calculator': {
+      ko: {"t": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트", "s": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.", "w": "정가 ₩9,900", "n": "₩3,900", "d": "61", "u": "https://korenart.kr/store/p/ko/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+      en: {"t": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools", "s": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote,", "w": "List $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/en/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+      ja: {"t": "1人事業者・フリーランスの単価計算ツール 5種キット", "s": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。", "w": "定価 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/ja/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+      zh: {"t": "一人公司计算器·自由职业报价 5 件套", "s": "5 件离线 HTML 工具，无需安装与注册，一次买断。", "w": "原价 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/zh/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+    },
+    'Free-Three-Little-Pigs': {
+      ko: {"t": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북", "s": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어", "w": "정가 ₩5,500~", "n": "₩2,900~", "d": "47", "u": "https://korenart.kr/store/p/ko/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      en: {"t": "The Three Little Pigs — 4-Language Bedtime Story Audiobook", "s": "5 voices · 9 scenes · 14-page printable picture book — in four languages", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      ja: {"t": "英語の童話 三匹のこぶた — 4か国語オーディオブック", "s": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語", "w": "定価 ¥990", "n": "¥500", "d": "49", "u": "https://korenart.kr/store/p/ja/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      zh: {"t": "英语童话 三只小猪 — 四语有声绘本", "s": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言", "w": "原价 $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/zh/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+    },
+    'Free-Money-Leak-Kit': {
+      ko: {"t": "구독료 절약·고정비 점검 10분 계산기", "s": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.", "w": "정가 ₩7,900", "n": "₩2,900", "d": "63", "u": "https://korenart.kr/store/p/ko/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
+      en: {"t": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit", "s": "Find the subscriptions you forgot, and see what a year of cancelling them returns.", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
+      ja: {"t": "サブスク・固定費の見直し計算キット", "s": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。", "w": "定価 ¥800", "n": "¥400", "d": "50", "u": "https://korenart.kr/store/p/ja/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
+      zh: {"t": "订阅费·固定支出 10 分钟体检工具包", "s": "找出被遗忘的订阅，算出取消后一年能留下多少。", "w": "原价 ¥800", "n": "¥400", "d": "50", "u": "https://korenart.kr/store/p/zh/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
+    },
+    'Free-AI-Prompts-15': {
+      ko: {"t": "AI 프롬프트 워크벤치", "s": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML.", "w": "정가 ₩7,900", "n": "₩3,900", "d": "51", "u": "https://korenart.kr/store/p/ko/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
+      en: {"t": "AI Prompt Workbench", "s": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality sco", "w": "List $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/en/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
+      ja: {"t": "AIプロンプト・ワークベンチ（オフライン4ツール）", "s": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。", "w": "定価 $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/ja/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
+      zh: {"t": "AI 提示词工作台（离线 4 件工具）", "s": "4 件离线 HTML 工具，无需安装与注册，一次买断。", "w": "原价 $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/zh/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
+    },
+    'Free-Blood-Sugar-Sleep-Reset': {
+      ko: {"t": "혈당 스파이크 잡는 식탁·운동·수치 루틴", "s": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계", "w": "정가 ₩9,900", "n": "₩4,900", "d": "51", "u": "https://korenart.kr/store/p/ko/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
+      en: {"t": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers", "s": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management", "w": "List $9.99", "n": "$4.99", "d": "50", "u": "https://korenart.kr/store/p/en/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
+      ja: {"t": "血糖スパイクを抑える食卓・運動・数値ルーティン", "s": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計", "w": "定価 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/ja/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
+      zh: {"t": "稳住血糖峰值的餐桌、运动与数值流程", "s": "从糖尿病前期到治疗中的人，12周改变数字的23个设计", "w": "原价 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/zh/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
+    },
+    'Free-ComHwal2-2027-CBT15': {
+      ko: {"t": "2027 컴퓨터활용능력 2급 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 직접 확인해 쓴 핵심총정리 49쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-computer-skills-lv2.html", "b": "https://litt.ly/solobiztools/sale/2YFHPu8"},
+    },
+    'Free-Confectionery-2027-CBT15': {
+      ko: {"t": "2027 제과기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
+    },
+    'Free-SQLD-2027-CBT15': {
+      ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "한국데이터산업진흥원(dataq.or.kr) 출제기준을 2026년 12월 17일에 확인해 쓴 핵심총정리 56쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
+    },
+    'Free-ItPassport-2027-CheatSheet-CBT12': {
+      ja: {"t": "2027 ITパスポート試験 最短合格テキスト＋オフラインCBT模試60問", "s": "落ちる場所から順に埋める — 67ページのテキストと、本番と同じ「総合600＋分野別300」の模試60問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-it-passport-jp.html", "b": "https://solobiztools.booth.pm/items/9416740"},
+    },
+    'Free-KoreanCooking-2027-CBT15': {
+      ko: {"t": "2027 한식조리기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2028 출제기준 16개 주요항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-korean-cooking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/i0ZGzHt"},
+    },
+    'Free-EIP-2027-CBT15': {
+      ko: {"t": "2027 정보처리기사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027 출제기준(4과목 80문항·2시간, 소프트웨어 설계 통합)을 직접 확인해 쓴 핵심총정리 50쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-engineer-info-processing.html", "b": "https://litt.ly/solobiztools/sale/8GZ1RDg"},
+    },
+    'Free-Forklift-2027-CBT15': {
+      ko: {"t": "2027 지게차운전기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026년 시행 건설기계관리법·도로교통법을 직접 확인해 쓴 핵심총정리 42쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-forklift-craftsman.html", "b": "https://litt.ly/solobiztools/sale/aUajKFT"},
+    },
+    'Free-Hazmat-2027-CBT15': {
+      ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 직접 확인해 쓴 핵심총정리 43쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
+    },
+    'Free-Electrician-2027-CBT15': {
+      ko: {"t": "2027 전기기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 직접 확인해 쓴 핵심총정리 39쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
+    },
+    'Free-ElectricalEngineer-2027-CBT15': {
+      ko: {"t": "2027 전기기사 필기 핵심총정리 + 오프라인 CBT 100문항", "s": "2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 핵심총정리 60쪽 + 설치 없이 폰에서 풀리는 CBT 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
+    },
+    'Free-Otsu4-2027-CheatSheet-CBT12': {
+      ja: {"t": "2027 危険物取扱者 乙種4類（乙4）最短合格テキスト＋オフラインCBT模試70問", "s": "落ちる場所から順に埋める — 58ページのテキストと、本番と同じ3科目60%判定の模試70問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-otsu4-hazmat-jp.html", "b": "https://solobiztools.booth.pm/items/9415827"},
+    },
+    'Free-CompTIA-APlus-220-1201-CheatSheet-CBT15': {
+      en: {"t": "CompTIA A+ Core 1 (220-1201 / V15) 2027 Exam Prep + 60-Question Offline CBT", "s": "A study set weighted like the exam — 65 pages, comparison tables and worked numbers — plus a 60-question offline simulat", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-a-plus-220-1201.html", "b": "https://payhip.com/b/tXvjI"},
+    },
+    'Free-AWS-CLF-C02-CheatSheet-CBT15': {
+      en: {"t": "AWS Certified Cloud Practitioner (CLF-C02) 2027 Exam Prep + Offline CBT Simulator", "s": "A study set weighted like the exam — 51 pages, 21 comparison tables — plus a 65-question offline simulator that keeps a ", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-clf-c02.html", "b": "https://payhip.com/b/1G9xu"},
+    },
+    'Free-AWS-SAA-C03-CheatSheet-CBT15': {
+      en: {"t": "2027 AWS Certified Solutions Architect - Associate (SAA-C03) Study Guide + Offline CBT 65 Questions", "s": "A study set weighted like the blueprint — 59 pages, 25 side-by-side decision tables and worked numbers — plus a 65-quest", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-saa-c03.html", "b": "https://payhip.com/b/s3nJF"},
+    },
+    'Free-CompTIA-SecurityPlus-SY0-801-CBT15': {
+      en: {"t": "CompTIA Security+ (SY0-801 / V8) 2027 Study Guide + 90-Question Offline CBT", "s": "Built for the current SY0-801 (V8) exam — 64 pages, 25 comparison tables and a 90-question offline simulator that scores", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-secplus.html", "b": "https://payhip.com/b/JuqFW"},
+    },
+    'Free-KHistory-2027-CBT15': {
+      ko: {"t": "2027 한국사능력검정시험(심화) 핵심총정리 + 오프라인 CBT 50문항", "s": "심화 50문항·80분과 1~3점 차등 배점(1점 10·2점 30·3점 10), 1급 80 / 2급 70 / 3급 60 판정을 그대로 따른 핵심총정리 55쪽 + 설치 없이 폰에서 풀리는 오프라인 CBT 50문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-khistory.html"},
+    },
+    'Free-Realtor1st-2027-CBT15': {
+      ko: {"t": "2027 공인중개사 1차 핵심총정리 + 오프라인 CBT 80문항", "s": "2027년 제38회 공인중개사 1차 — 두 과목 80문항·100분·문항당 2.5점, 과목 40점(16문항)과 평균 60점(48문항)을 모두 넘어야 하는 과락 구조를 그대로 따른 핵심총정리 61쪽 + 설치 없이 폰에서", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-realtor-1st.html", "b": "https://litt.ly/solobiztools/sale/0RYdHfM"},
+    },
+    'Free-IndustrialSafety-2027-CBT15': {
+      ko: {"t": "2027 산업안전기사 필기 핵심총정리 + 오프라인 CBT 100문항", "s": "2027년부터 5과목 100문항으로 바뀐 시험에 맞춘 핵심총정리 52쪽 + 설치 없이 폰에서 풀리는 CBT 100문항 세트", "w": "정가 ₩15,000", "n": "₩4,900", "d": "67", "u": "https://korenart.kr/store/p/ko/cert-industrial-safety.html", "b": "https://litt.ly/solobiztools/sale/eOiSkkq"},
+    },
+  };
+
+  // 분야별 '무엇이 들어 있나' 한 줄 — 본품 안내 블록에서 쓴다.
+  var UPSELL_CAT = {
+    'Free-Platform-Fee-Calculator': 'kit',
+    'Free-Money-Leak-Kit': 'kit',
+    'Free-AI-Prompts-15': 'prompt',
+    'Free-Three-Little-Pigs': 'tale',
+    'Free-Blood-Sugar-Sleep-Reset': 'health'
+  };
+  var UPSELL_INC = {
+    kit: {
+      ko: '오프라인 HTML 계산기 + PDF 안내서 · 폰·PC 겸용 · 평생 소장',
+      en: 'Offline HTML calculators + PDF guide · phone & PC · yours for life',
+      ja: 'オフラインHTML計算ツール＋PDFガイド・スマホ/PC対応・永久保存',
+      zh: '离线 HTML 计算器＋PDF 指南·手机/电脑通用·永久保存'
+    },
+    prompt: {
+      ko: '오프라인 HTML 도구 + PDF 프롬프트 시트 · 폰·PC 겸용 · 평생 소장',
+      en: 'Offline HTML tool + PDF prompt sheets · phone & PC · yours for life',
+      ja: 'オフラインHTMLツール＋PDFプロンプト集・スマホ/PC対応・永久保存',
+      zh: '离线 HTML 工具＋PDF 提示词表·手机/电脑通用·永久保存'
+    },
+    tale: {
+      ko: '4개국어 오디오(MP3) + 인쇄용 그림책 PDF · 11편 전집으로 이어집니다',
+      en: 'Four-language audio (MP3) + printable picture book PDF · continues into the 11-story set',
+      ja: '4か国語音声(MP3)＋印刷用絵本PDF・全11編セットへ',
+      zh: '四语音频(MP3)＋可打印绘本 PDF·可延伸至 11 篇全集'
+    },
+    health: {
+      ko: 'PDF 전자책 + 7일 기록지 · 폰·PC 겸용 · 평생 소장',
+      en: 'PDF e-book + 7-day tracker · phone & PC · yours for life',
+      ja: 'PDF電子書籍＋7日記録シート・スマホ/PC対応・永久保存',
+      zh: 'PDF 电子书＋7 天记录表·手机/电脑通用·永久保存'
+    },
+    cert: {
+      ko: '핵심총정리 PDF + 오프라인 CBT 세트 · 폰·PC 겸용 · 평생 소장',
+      en: 'Study guide PDF + offline CBT set · phone & PC · yours for life',
+      ja: 'テキストPDF＋オフラインCBT・スマホ/PC対応・永久保存',
+      zh: '核心讲义 PDF＋离线 CBT·手机/电脑通用·永久保存'
+    }
+  };
+
   var S = {
     ko: {
       badge: '무료 · 0원',
@@ -69,7 +199,13 @@
       successTitle: '다운로드가 시작되었습니다',
       successBody: '같은 파일 링크와 <b>보너스 시트</b>를 이메일로도 보냈습니다. 보통 1~2초 안에 도착합니다 — 메일함을 확인해 주세요.',
       remember: '다음부터는 이 브라우저에서 이메일 입력 없이 다른 무료 자료도 바로 받을 수 있습니다.',
-      ok: '확인'
+      ok: '확인',
+      upKicker: '이 무료판의 본품 — 지금이 가장 쌉니다',
+      upInc: 'PDF + 오프라인 CBT + 모바일·PC 겸용 · 결제 즉시 다운로드 · 평생 소장',
+      upCta: '본품 전체 세트 보기 →',
+      upBuy: '바로 구매 →',
+      upOff: '{pct}% 할인',
+      upNone: '',
     },
     en: {
       badge: 'FREE · $0',
@@ -85,7 +221,13 @@
       successTitle: 'Your download has started',
       successBody: 'We also sent the same link and the <b>bonus sheet</b> to your email. It usually arrives within 1–2 seconds — please check your inbox.',
       remember: 'Next time this browser downloads other free files without asking again.',
-      ok: 'OK'
+      ok: 'OK',
+      upKicker: 'The full set behind this free sample — lowest price now',
+      upInc: 'PDF + offline CBT + phone & PC · instant download · yours for life',
+      upCta: 'See the full set →',
+      upBuy: 'Buy now →',
+      upOff: '{pct}% off',
+      upNone: '',
     },
     ja: {
       badge: '無料 · 0円',
@@ -101,7 +243,13 @@
       successTitle: 'ダウンロードが始まりました',
       successBody: '同じリンクと<b>ボーナスシート</b>をメールでも送りました。通常1〜2秒で届きます。受信箱をご確認ください。',
       remember: '次回からはこのブラウザで、メール入力なしで他の無料資料もすぐ受け取れます。',
-      ok: 'OK'
+      ok: 'OK',
+      upKicker: 'この無料版の本編 — いまが一番安い',
+      upInc: 'PDF＋オフラインCBT＋スマホ・PC対応・購入後すぐダウンロード・永久保存',
+      upCta: '本編のフルセットを見る →',
+      upBuy: '今すぐ購入 →',
+      upOff: '{pct}%オフ',
+      upNone: '',
     },
     zh: {
       badge: '免费 · 0 元',
@@ -117,7 +265,13 @@
       successTitle: '已开始下载',
       successBody: '同一文件的链接和<b>奖励表</b>也已发送到您的邮箱，通常 1~2 秒内到达，请查收。',
       remember: '下次用这个浏览器下载其他免费资料时，不用再输入邮箱。',
-      ok: '确定'
+      ok: '确定',
+      upKicker: '这份免费版的完整版 — 现在最便宜',
+      upInc: 'PDF＋离线 CBT＋手机·电脑通用·付款后立即下载·永久保存',
+      upCta: '查看完整版 →',
+      upBuy: '立即购买 →',
+      upOff: '省 {pct}%',
+      upNone: '',
     }
   };
 
@@ -209,6 +363,19 @@
     '.klg-ico{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#E6EFEA;color:#12574A;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}' +
     '.klg-succ h3{font-size:20px;margin:0 0 8px;font-weight:800}' +
     '.klg-succ p{font-size:14px;color:#2C2F26;margin:0 0 12px}' +
+    '.klg-up{margin:4px 0 14px;padding:14px 14px 12px;border:1.5px solid #E0C170;background:#FFF7E6;border-radius:13px;text-align:left}' +
+    '.klg-up[hidden]{display:none!important}' +
+    '.klg-up-k{font-size:12px;font-weight:800;letter-spacing:.02em;color:#8A6414;margin:0 0 5px;text-transform:none}' +
+    '.klg-up-t{font-size:15px;font-weight:800;line-height:1.4;color:#15170F;margin:0 0 6px}' +
+    '.klg-up-p{margin:0 0 6px;font-size:14px;color:#2C2F26}' +
+    '.klg-up-p s{color:#6C6F63;font-weight:600;margin-right:2px}' +
+    '.klg-up-p b{color:#B3261E;font-size:17px;font-weight:800}' +
+    '.klg-up-p em{font-style:normal;background:#B3261E;color:#fff;font-weight:800;font-size:11.5px;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:2px}' +
+    '.klg-up-s{margin:0 0 7px;font-size:12.5px;line-height:1.55;color:#4A4D42}' +
+    '.klg-up-i{margin:0 0 10px;font-size:12px;line-height:1.5;color:#6B5326;font-weight:700}' +
+    '.klg-up-a{display:block;text-align:center;background:#12574A;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 14px;border-radius:10px}' +
+    '.klg-up-a:active{background:#0E463C}' +
+    '.klg-up-b{display:block;text-align:center;margin-top:7px;color:#12574A;font-weight:800;font-size:13px;text-decoration:underline}' +
     '.klg-remember{font-size:12.5px;color:#6C6F63;margin:0 0 14px}' +
     '.klg-ok{display:inline-block;width:auto;padding:0 26px;min-width:120px;margin:0 auto}' +
     '@media (max-width:420px){.klg-m{padding:22px 16px 18px}.klg-t{font-size:20px}}';
@@ -243,6 +410,7 @@
           '<div class="klg-ico">✓</div>' +
           '<h3 id="klgSuccTitle"></h3>' +
           '<p id="klgSuccBody"></p>' +
+          '<div class="klg-up" id="klgUp" hidden></div>' +
           '<p class="klg-remember" id="klgRemember"></p>' +
           '<button type="button" class="klg-btn klg-ok" id="klgOk"></button>' +
         '</div>' +
@@ -256,7 +424,8 @@
       err: document.getElementById('klgErr'), btn: document.getElementById('klgBtn'),
       consent: document.getElementById('klgConsent'), x: document.getElementById('klgX'),
       succTitle: document.getElementById('klgSuccTitle'), succBody: document.getElementById('klgSuccBody'),
-      remember: document.getElementById('klgRemember'), ok: document.getElementById('klgOk')
+      remember: document.getElementById('klgRemember'), ok: document.getElementById('klgOk'),
+      up: document.getElementById('klgUp')
     };
     refs.x.addEventListener('click', hide);
     refs.ok.addEventListener('click', hide);
@@ -271,6 +440,36 @@
   }
 
   var pending = null;
+
+  function pickUpsell(stem, lang) {
+    var e = UPSELL[stem];
+    if (!e) return null;
+    var order = [lang, 'en', 'ko', 'ja', 'zh'];
+    for (var i = 0; i < order.length; i++) { if (e[order[i]]) return e[order[i]]; }
+    for (var k in e) { if (e.hasOwnProperty(k)) return e[k]; }
+    return null;
+  }
+
+  // 무료판을 받은 자리에서 같은 분야 본품(런칭 특가)으로 바로 넘어가는 블록.
+  function renderUpsell(info, lang) {
+    if (!refs || !refs.up) return;
+    var t = S[lang] || S.ko;
+    var u = pickUpsell(info && info.stem, lang);
+    if (!u) { refs.up.hidden = true; refs.up.innerHTML = ''; return; }
+    var pct = u.d ? ('<em>' + esc(t.upOff.replace('{pct}', u.d)) + '</em>') : '';
+    var cat = UPSELL_CAT[info && info.stem] || 'cert';
+    var incLine = (UPSELL_INC[cat] && UPSELL_INC[cat][lang]) ? UPSELL_INC[cat][lang] : t.upInc;
+    var price = (u.w || u.n) ? ('<div class="klg-up-p">' + (u.w ? '<s>' + esc(u.w) + '</s> ' : '') + (u.n ? '<b>' + esc(u.n) + '</b>' : '') + pct + '</div>') : '';
+    refs.up.innerHTML =
+      '<div class="klg-up-k">' + esc(t.upKicker) + '</div>' +
+      '<div class="klg-up-t">' + esc(u.t) + '</div>' +
+      price +
+      (u.s ? '<div class="klg-up-s">' + esc(u.s) + '</div>' : '') +
+      '<div class="klg-up-i">' + esc(incLine) + '</div>' +
+      '<a class="klg-up-a" href="' + esc(u.u) + '" target="_blank" rel="noopener">' + esc(t.upCta) + '</a>' +
+      (u.b ? '<a class="klg-up-b" href="' + esc(u.b) + '" target="_blank" rel="noopener">' + esc(t.upBuy) + '</a>' : '');
+    refs.up.hidden = false;
+  }
 
   function open(info, href) {
     if (!refs) inject();
@@ -292,6 +491,7 @@
     refs.email.value = '';
     refs.main.hidden = false;
     refs.succ.hidden = true;
+    refs.up.hidden = true;
     refs.bd.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function () { try { refs.email.focus(); } catch (e) {} }, 30);
@@ -356,8 +556,25 @@
     refs.succ.hidden = false;
     refs.succTitle.textContent = t.successTitle;
     refs.succBody.innerHTML = t.successBody;
+    renderUpsell(info, lang);
     refs.remember.textContent = t.remember;
     refs.ok.textContent = t.ok;
+    try { refs.ok.focus(); } catch (e) {}
+  }
+
+  function showKnown(info) {
+    if (!refs) inject();
+    var lang = pageLang();
+    var t = S[lang] || S.ko;
+    refs.main.hidden = true;
+    refs.succ.hidden = false;
+    refs.succTitle.textContent = t.successTitle;
+    refs.succBody.innerHTML = t.successBody;
+    renderUpsell(info, lang);
+    refs.remember.textContent = t.remember;
+    refs.ok.textContent = t.ok;
+    refs.bd.hidden = false;
+    document.body.style.overflow = 'hidden';
     try { refs.ok.focus(); } catch (e) {}
   }
 
@@ -369,8 +586,16 @@
       el = el.parentNode;
     }
     if (!a || !isZipLink(a)) return;
-    if (storedLead()) return; // already gave an email in this browser → download directly
+    var known = storedLead();
     ev.preventDefault();
+    if (known) {
+      // 이미 이메일을 낸 브라우저: 폼 없이 바로 내려받고, 같은 자리에서 본품 안내를 보여 준다.
+      var kHref = a.href || a.getAttribute('href');
+      startDownload(kHref);
+      var kInfo = zipInfo(a.getAttribute('href') || kHref, a);
+      showKnown(kInfo);
+      return;
+    }
     ev.stopPropagation();
     var href = a.href || a.getAttribute('href');
     open(zipInfo(a.getAttribute('href') || href, a), href);
