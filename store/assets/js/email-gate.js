@@ -38,6 +38,7 @@
     'Free-Confectionery-2027-CBT15': '제과기능사 CBT 맛보기',
     'Free-SQLD-2027-CBT15': 'SQLD CBT 맛보기',
     'Free-ItPassport-2027-CheatSheet-CBT12': 'ITパスポート CBT 맛보기',
+    'Free-FE-2027-CBT12': '基本情報(FE) CBT 맛보기',
     'Free-KoreanCooking-2027-CBT15': '한식조리기능사 CBT 맛보기',
     'Free-EIP-2027-CBT15': '정보처리기사 CBT 맛보기',
     'Free-Forklift-2027-CBT15': '지게차운전기능사 CBT 맛보기',
@@ -120,6 +121,9 @@
     },
     'Free-ItPassport-2027-CheatSheet-CBT12': {
       ja: {"t": "2027 ITパスポート試験 最短合格テキスト＋オフラインCBT模試60問", "s": "落ちる場所から順に埋める — 67ページのテキストと、本番と同じ「総合600＋分野別300」の模試60問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-it-passport-jp.html", "b": "https://solobiztools.booth.pm/items/9416740"},
+    },
+    'Free-FE-2027-CBT12': {
+      ja: {"t": "2027 基本情報技術者試験（FE）最短合格テキスト＋オフラインCBT模試60問", "s": "科目Aと科目Bは別々の試験。各600点／1,000点の二重判定を本番と同じ形で — 64ページのテキストと模試60問。", "w": "定価 ¥1,500", "n": "¥500", "d": "55", "u": "https://korenart.kr/store/p/ja/cert-fe-exam-jp.html", "b": "https://solobiztools.booth.pm/items/9420983"},
     },
     'Free-KoreanCooking-2027-CBT15': {
       ko: {"t": "2027 한식조리기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2028 출제기준 16개 주요항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-korean-cooking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/i0ZGzHt"},
