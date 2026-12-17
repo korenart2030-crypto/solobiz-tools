@@ -42,7 +42,7 @@ window.STORE = {
    "editions": "판매 언어",
    "all_langs": "4개국어 완비",
    "littly_caveat": "리틀리 스토어에서 상품명으로 찾으실 수 있습니다.",
-   "footer_about": "코렌아트는 청주에서 문을 연 1인 사업체입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트, 그리고 밤에 아이와 함께 읽는 동화를 만듭니다.",
+   "footer_about": "KORENART PRESS는 실무 웹툴 키트, 시험 대비 전자책, 어학·생활 가이드, 4개국어 동화 오디오북을 만드는 글로벌 디지털 출판 스튜디오입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트도 여기서 만듭니다.",
    "footer_stores": "판매처",
    "footer_policy": "구매 안내",
    "footer_contact": "문의",
@@ -120,7 +120,7 @@ window.STORE = {
    "editions": "Sold in",
    "all_langs": "All four languages",
    "littly_caveat": "Find the title by name in the Littly store.",
-   "footer_about": "KorenArt is a one-person business in Cheongju, Korea. It makes calculators and checklists for people who work alone, and stories to read with a child at night.",
+   "footer_about": "KORENART PRESS is a global digital publishing studio: work tools, exam prep, language and life guides, and four-language children's audiobooks. We also make the calculators and checklists that people working on their own can use without a monthly subscription.",
    "footer_stores": "Where to buy",
    "footer_policy": "How buying works",
    "footer_contact": "Contact",
@@ -198,7 +198,7 @@ window.STORE = {
    "editions": "販売言語",
    "all_langs": "4か国語そろい",
    "littly_caveat": "Littlyストアで商品名からお探しください。",
-   "footer_about": "コレンアートは韓国・清州のひとり事業者です。ひとりで働く人が毎月のサブスクなしで使える計算機とチェックリスト、そして夜に子どもと読む童話を作っています。",
+   "footer_about": "KORENART PRESS（コレンアート）は、実務ツール・試験対策・語学／生活ガイド・4か国語の童話オーディオブックを手がけるグローバルなデジタル出版スタジオです。ひとりで働く人が月額料金なしで使える計算機とチェックリストもつくっています。",
    "footer_stores": "販売先",
    "footer_policy": "購入について",
    "footer_contact": "お問い合わせ",
@@ -276,7 +276,7 @@ window.STORE = {
    "editions": "销售语言",
    "all_langs": "四种语言齐全",
    "littly_caveat": "可在 Littly 商店按商品名查找。",
-   "footer_about": "KorenArt 是位于韩国清州的一人事业。为独自工作的人做不必每月订阅的计算器与清单，也为夜里陪孩子读的故事做有声书。",
+   "footer_about": "KORENART PRESS 是一家面向全球的数字出版工作室，制作实务工具、考试辅导、语言与生活指南，以及四语儿童有声书。也为独自工作的人制作无需每月订阅的计算器和清单。",
    "footer_stores": "购买平台",
    "footer_policy": "购买说明",
    "footer_contact": "联系",
@@ -12805,9 +12805,9 @@ window.STORE = {
    "rank": 5,
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "rawKw": {
     "kr": [
@@ -13033,9 +13033,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -13263,9 +13263,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -13493,9 +13493,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -13722,9 +13722,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -13951,9 +13951,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩9,900",
-    "en": "¥1,000",
+    "en": "US$9.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -14182,9 +14182,9 @@ window.STORE = {
    },
    "list_price": {
     "kr": "₩7,900",
-    "en": "¥1,000",
+    "en": "US$6.99",
     "jp": "¥1,000",
-    "cn": "¥1,000"
+    "cn": "US$6.99"
    },
    "launch_all": true,
    "rawKw": {

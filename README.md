@@ -4,7 +4,7 @@
 **3 free sample kits, no account needed:** https://korenart.kr/store/free/  
 **15-second audio previews (4 languages):** https://korenart.kr/store/samples/
 
-SoloBiz Tools is the digital-goods label of KORENART (Song Junghwa), a small manufacturer in Cheongju, Republic of Korea. Everything here is made for people who run a business of one — freelancers, solo shop owners, side-project sellers — and who need a number or a decision settled in five minutes rather than a 300-page theory book.
+SoloBiz Tools is the digital-goods label of KORENART (Song Junghwa), a global digital publishing studio in the Republic of Korea. Everything here is made for people who run a business of one — freelancers, solo shop owners, side-project sellers — and who need a number or a decision settled in five minutes rather than a 300-page theory book.
 
 The files are plain HTML tools, PDF/EPUB books and MP3 audio, so they open on a phone or a PC, offline, with no login and no tracking.
 
@@ -57,5 +57,5 @@ All pages are static, contain no analytics and no third-party scripts, and use r
 
 Paid titles are sold under a single-user commercial-use licence (use the tools and templates in your own business; do not resell the files). The free sample kits may be shared as-is with a link back to the store.
 
-- Seller: KORENART (Song Junghwa), Cheongju, Republic of Korea
+- Seller: KORENART (Song Junghwa), Republic of Korea
 - Support and licensing: korenart2030@gmail.com
