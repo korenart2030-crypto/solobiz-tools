@@ -129,8 +129,10 @@
   /* ------------------------------------------------ static blocks */
   function renderStats() {
     var langs = 4;
+    /* 자격증 수험서는 카탈로그 밖 정적 카드(#cert)로 들어 있으므로 함께 센다 */
+    var certs = document.querySelectorAll("#cert .grid a.card").length;
     $("#stats").innerHTML =
-      "<li><b>" + STORE.products.length + "</b>" + esc(t("stat_products")) + "</li>" +
+      "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
       "<li><b>" + langs + "</b>" + esc(t("stat_langs")) + "</li>" +
       "<li><b>5</b>" + esc(t("stat_stores")) + "</li>";
   }
@@ -200,7 +202,9 @@
 
   function renderGrid() {
     var list = visibleProducts();
-    $("#count").textContent = t("count").replace("{n}", list.length);
+    var countTxt = t("count").replace("{n}", list.length);
+    if (state.cat === "all" && !state.q.trim() && !state.group) countTxt += t("count_note");
+    $("#count").textContent = countTxt;
     $("#empty").hidden = list.length > 0;
     $("#grid").innerHTML = list.map(cardHtml).join("");
   }
