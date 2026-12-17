@@ -363,7 +363,12 @@
     }, true);
     window.addEventListener("hashchange", function () {
       var h = location.hash || "";
-      if (h.length < 2 || h.indexOf("#/") === 0) return;
+      if (h.indexOf("#/") === 0) return;
+      if (h.length < 2) {
+        /* 뒤로 가기로 해시가 사라지면 전체 보기로 되돌린다 */
+        if (state.cat !== "all") { state.cat = "all"; apply(false); }
+        return;
+      }
       goHash(h, true);
     });
   }
