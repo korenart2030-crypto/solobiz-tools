@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바둑 사활 연습판 — 무료 체험판 (퍼즐 10문제)</title>
+<style>
+:root{--bg:#FCFAF5;--panel:#fff;--ink:#14181F;--ink2:#333B47;--muted:#6B6459;--rule:#D8CFBC;
+ --accent:#A8402A;--accent-soft:#F7E9E2;--teal:#0B4F45;--teal-soft:#E4EFEA;--navy:#101B2B;--gold:#B98A34}
+body.dark{--bg:#11151C;--panel:#161C25;--ink:#EDEFF3;--ink2:#C9CFDA;--muted:#9AA3B2;--rule:#2C3441;
+ --accent:#E5896A;--accent-soft:#2A1F1B;--teal:#6FD3B6;--teal-soft:#132420;--navy:#0A121B;--gold:#D9AE68}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+ font-size:16px;line-height:1.7}
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#F8F2E4;display:flex;align-items:center;
+ gap:.5em;padding:.55em .7em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .brand{flex:1;font-weight:900;font-size:.95em;line-height:1.2}
+.topbar .brand small{display:block;font-weight:400;font-size:.66em;color:#B9C3D0}
+.topbar button{background:rgba(255,255,255,.12);color:#F8F2E4;border:none;border-radius:8px;
+ padding:.45em .6em;font-size:.8em;font-weight:700}
+.tabs{display:flex;gap:.4em;padding:.6em .8em .2em;max-width:720px;margin:0 auto}
+.tab{flex:1;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:10px;
+ padding:.6em;font-weight:700;font-size:.9em}
+.tab.on{background:var(--navy);color:#FBF3E2;border-color:var(--navy)}
+.view{display:none;max-width:720px;margin:0 auto;padding:.6em .8em 3em}
+.view.on{display:block}
+h1{font-size:1.1em;margin:.4em 0 .2em}
+.meta{font-size:.82em;color:var(--muted)}
+#board{margin:.6em 0 .2em}
+.msg{min-height:2.4em;font-size:.92em;font-weight:700;padding:.4em .2em;color:var(--muted)}
+.msg.good{color:var(--teal)} .msg.bad{color:var(--accent)} .msg.info{color:var(--muted)}
+.controls{display:flex;gap:.4em;flex-wrap:wrap;margin:.3em 0 .8em}
+.controls button{flex:1 1 auto;border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+ border-radius:10px;padding:.6em .7em;font-weight:700;font-size:.85em}
+.controls button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.controls button.ghost{background:transparent}
+.box{border:1px solid var(--rule);border-radius:10px;padding:.8em .9em;margin:.7em 0;font-size:.9em;
+ background:var(--panel)}
+.box b{color:var(--accent)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:.35em;margin:.4em 0 1em}
+.pzchip{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;
+ padding:.45em 0;font-weight:700;font-size:.85em}
+.pzchip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pzchip.done{border-color:var(--teal);color:var(--teal)}
+.pzchip.on.done{color:#fff}
+.calcbox{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:.8em 0;background:var(--panel)}
+.calcbox-h{background:var(--accent-soft);color:var(--accent);font-weight:800;padding:.6em .9em;font-size:.9em}
+.calcrow{display:flex;justify-content:space-between;gap:.8em;padding:.55em .9em;border-top:1px dashed var(--rule);
+ font-size:.86em}
+.calcrow.big{background:var(--accent-soft);font-weight:800}
+.scbar{display:flex;gap:.4em;flex-wrap:wrap;margin:.6em 0}
+.scbar button{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:.55em .8em;
+ font-size:.84em;font-weight:700}
+.scbar button.on{background:var(--navy);color:#FBF3E2}
+.note{font-size:.8em;color:var(--muted)}
+footer{text-align:center;font-size:.78em;color:var(--muted);padding:2em 1em 3em}
+@media(max-width:420px){ .topbar .brand small{display:none} }
+</style></head>
+<body>
+<div class="topbar">
+  <div class="brand">바둑 입문 · 무료 체험판<small>무료 체험판 · 퍼즐 10문제 · 치트시트</small></div>
+  <button onclick="document.body.classList.toggle('dark')">◐</button>
+</div>
+<div class="tabs">
+  <button class="tab on" data-view="v-puzzle">사활 퍼즐</button>
+  <button class="tab" data-view="v-score">계가 연습기</button><button class="tab" data-view="v-cheat">치트시트</button>
+</div>
+<div class="view" id="v-cheat">
+<h1>1장 치트시트 — 활로에서 계가까지</h1>
+<h3>① 규칙 넷</h3>
+<table class="t" style="width:100%;border-collapse:collapse;font-size:.9em">
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">활로</td><td style="border:1px solid #D8CFBC;padding:.4em">돌에 맞닿은 빈 점. 덩어리 전체로 센다</td></tr>
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">따냄</td><td style="border:1px solid #D8CFBC;padding:.4em">활로가 0이 된 덩어리는 즉시 걷힌다</td></tr>
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">자충수</td><td style="border:1px solid #D8CFBC;padding:.4em">놓는 순간 내 활로가 0이 되는 수 — 금지</td></tr>
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">패</td><td style="border:1px solid #D8CFBC;padding:.4em">같은 모양 반복 금지. 다른 곳에 한 수 둔 뒤 되따낸다</td></tr>
+</table>
+<h3>② 사활 — 이 셋만</h3>
+<table class="t" style="width:100%;border-collapse:collapse;font-size:.9em">
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">삼궁(3점)</td><td style="border:1px solid #D8CFBC;padding:.4em">가운데가 급소. 먼저 두는 쪽이 이긴다</td></tr>
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">사궁(4점)</td><td style="border:1px solid #D8CFBC;padding:.4em">이미 삶 — 어디를 막아도 두 눈</td></tr>
+<tr><td style="background:#F7E9E2;font-weight:700;padding:.4em">두 눈</td><td style="border:1px solid #D8CFBC;padding:.4em">사는 최소 조건. 눈 하나는 아직 죽은 목숨</td></tr>
+</table>
+<h3>③ 용어 20</h3>
+<p class="note">활로 · 단수 · 축 · 장문 · 환격 · 패 · 팻감 · 집 · 사석 · 덤 · 계가 · 공배 · 눈 · 급소 · 행마 · 한칸 · 마늘모 · 날일자 · 화점 · 끝내기</p>
+<h3>④ 격언 10</h3>
+<p class="note">급할수록 돌아가라 · 사석은 버려라 · 끊을 수 있으면 끊어라 · 두 눈이면 산다 · 축을 모르면 바둑을 모른다 ·
+삼궁은 죽고 사궁은 산다 · 돌은 귀에서 자란다 · 한칸은 끊기지 않는다 · 큰 곳부터 두어라 · 지는 판도 끝까지</p>
+<h3>⑤ 계가 5단계 (한국 룰)</h3>
+<p>① 죽은 돌 합의 → ② 걷어내기 → ③ 흑 집 세기 → ④ 백 집 세기 → ⑤ 백에 덤 6.5집 더하기. 잡은 돌은 따로 더하지 않습니다.</p>
+<div class="box"><b>이 체험판에 들어 있는 것</b> — 퍼즐 10문제(전체 33문제 중) · 자가 계가 연습기 · 이 치트시트.
+본편에는 <b>도해 40여 장의 60쪽 본책 PDF · 큰글씨 A5판 · EPUB · 오디오 17트랙 · 퍼즐 33문제</b>가 들어 있습니다.</div>
+</div>
+
+<div class="view on" id="v-puzzle">
+  <h1 id="pzTitle">문제 1</h1>
+  <div class="meta" id="pzMeta"></div>
+  <div id="board"></div>
+  <div class="msg" id="msg"></div>
+  <div class="controls">
+    <button class="ghost" id="btnPrev">‹ 이전</button>
+    <button id="btnHint">힌트</button>
+    <button id="btnReset">다시</button>
+    <button class="primary" id="btnAnswer">정답 보기</button>
+    <button class="ghost" id="btnNext">다음 ›</button>
+  </div>
+  <div class="box" id="hintBox" style="display:none"></div>
+  <div class="box" id="solBox" style="display:none"></div>
+  <div class="meta">푼 문제 <b id="doneCount">0</b> / 33 · <span id="pzCount">1 / 33</span></div>
+  <div class="chips" id="pzChips"></div>
+  <p class="note">초록 테두리는 이미 푼 문제입니다. 모든 문제는 흑 차례이고, 흑이 클릭해 둡니다.
+  백의 응수는 자동으로 놓입니다.</p>
+  <p class="note"><span class="note">잡기·따냄 5</span>　<span class="note">단수 1</span>　<span class="note">축 1</span>　<span class="note">환격 0</span>　<span class="note">패 1</span>　<span class="note">사활·죽이기 1</span>　<span class="note">사활·살리기 1</span>　<span class="note">끝내기 0</span>　</p>
+</div>
+
+<div class="view" id="v-score">
+  <h1>자가 계가 연습기</h1>
+  <p class="note">끝난 판에서 <b>죽은 돌을 클릭</b>해 표시한 뒤 계산 버튼을 누르세요. 죽은 돌은 흐려지고 × 표시가 붙습니다.</p>
+  <div class="scbar">
+    <button class="scsel on" data-i="0">연습 1</button>
+    <button class="scsel" data-i="1">연습 2</button>
+    <button class="scsel" data-i="2">연습 3</button>
+  </div>
+  <h1 id="scTitle" style="font-size:1em"></h1>
+  <div class="note" id="scNote"></div>
+  <div id="scBoard"></div>
+  <div class="scbar">
+    <button id="btnKr">한국 룰로 계산 (집)</button>
+    <button id="btnJp">일본 룰로 계산 (目)</button>
+  </div>
+  <div id="scResult"></div>
+  <p class="note">한국 룰은 <b>집</b>만, 일본 룰은 <b>집 + 잡은 돌</b>을 셉니다. 덤은 두 룰 모두 백에게 6.5(6目半)입니다.</p>
+</div>
+<footer>바둑 입문 · KORENART · 인터넷 없이 동작합니다</footer>
+<script>
+const PUZ = [{"no": 1, "cat": "capture", "goal": "capture", "stones": {"3,3": 2, "2,3": 1, "4,3": 1, "3,2": 1}, "line": [[3, 4]], "replies": [null], "target": [[3, 3]], "title": "백 한 점의 활로", "lv": 1, "hint": "백돌에 맞닿은 빈 점을 세어 보세요. 하나뿐입니다.", "sol": "1의 자리가 백의 마지막 활로입니다. 여기에 놓으면 백돌이 바로 걷힙니다.", "why": "잡기는 어렵지 않습니다. 마지막 활로를 찾으면 끝입니다. 문제는 그 활로가 내 돌에 둘러싸여 있지 않은지 확인하는 것입니다."}, {"no": 2, "cat": "capture", "goal": "capture", "stones": {"2,0": 2, "3,0": 2, "1,0": 1, "4,0": 1, "3,1": 1}, "line": [[2, 1]], "replies": [null], "target": [[2, 0], [3, 0]], "title": "변에 붙은 두 점", "lv": 1, "hint": "백 두 점은 한 덩어리입니다. 덩어리 전체의 활로를 세세요.", "sol": "1의 자리가 두 점의 마지막 활로입니다. 한 수로 두 점을 함께 땁니다.", "why": "붙어 있는 돌은 하나로 움직입니다. 그래서 활로 하나만 막아도 여러 점이 한꺼번에 사라집니다."}, {"no": 3, "cat": "capture", "goal": "capture", "stones": {"4,1": 2, "3,1": 1, "5,1": 1, "4,2": 1}, "line": [[4, 0]], "replies": [null], "target": [[4, 1]], "title": "귀의 한 점", "lv": 1, "hint": "귀에 붙은 돌의 활로는 몇 개일까요.", "sol": "1의 자리(첫 줄)가 마지막 활로입니다. 백돌을 땁니다.", "why": "귀에서는 돌의 활로가 두 개뿐이라 잡기가 가장 쉽습니다. 그래서 집도 귀에서 먼저 만들어집니다."}, {"no": 5, "cat": "capture", "goal": "capture", "stones": {"1,1": 2, "1,2": 2, "0,1": 1, "2,1": 1, "2,2": 1, "1,3": 1, "0,2": 1}, "line": [[1, 0]], "replies": [null], "target": [[1, 1], [1, 2]], "title": "귀퉁이 세로 두 점", "lv": 1, "hint": "백 두 점이 세로로 붙어 있습니다.", "sol": "1의 자리(맨 윗줄)가 마지막 활로입니다.", "why": "세로로 붙은 돌도 덩어리 하나입니다. 활로는 양 끝과 옆면 중 빈 곳입니다."}, {"no": 6, "cat": "capture", "goal": "capture", "stones": {"4,4": 2, "5,4": 2, "5,3": 2, "3,4": 1, "6,4": 1, "4,3": 1, "6,3": 1, "5,2": 1, "4,5": 1}, "line": [[5, 5]], "replies": [null], "target": [[5, 4], [5, 3], [4, 4]], "title": "세 점을 한 번에", "lv": 2, "hint": "백 세 점이 ㄱ자로 붙어 있습니다.", "sol": "1의 자리를 막으면 세 점이 함께 걷힙니다.", "why": "백이 세 점이나 되지만 활로는 하나입니다. 돌의 수가 아니라 활로의 수가 중요합니다."}, {"no": 9, "cat": "atari", "goal": "capture", "stones": {"3,3": 2, "4,3": 2, "2,3": 1, "5,3": 1, "3,2": 1, "4,2": 1, "3,5": 1, "4,5": 1}, "line": [[3, 4], [5, 4]], "replies": [[4, 4], null], "target": [[3, 3], [4, 3]], "title": "단수하고 따내기", "lv": 2, "hint": "먼저 백을 단수로 몰아야 합니다.", "sol": "1로 단수 → 백 2(유일한 활로) → 3으로 잡습니다.", "why": "백은 2밖에 둘 곳이 없습니다. 그 수가 백의 활로를 하나로 줄여, 3에서 잡힙니다."}, {"no": 13, "cat": "ladder", "goal": "capture", "stones": {"4,7": 2, "4,6": 1, "5,7": 1, "3,8": 1}, "line": [[3, 7], [5, 8]], "replies": [[4, 8], null], "target": [[4, 7]], "title": "축의 시작", "lv": 2, "hint": "백 한 점이 단수입니다. 도망갈 곳은 한 곳뿐.", "sol": "1로 단수 → 백 2로 도망 → 3으로 다시 단수, 백이 잡힙니다.", "why": "축은 단수를 반복해 계단처럼 몰아가는 기술입니다. 받쳐 주는 흑돌이 있어야 성립합니다."}, {"no": 20, "cat": "ko", "goal": "ko", "stones": {"4,4": 2, "6,4": 2, "5,3": 2, "5,5": 2, "3,4": 1, "4,3": 1, "4,5": 1}, "line": [[5, 4]], "replies": [null], "target": [[6, 4], [4, 4], [5, 5], [5, 3]], "title": "패를 만드는 수", "lv": 2, "hint": "백 한 점을 따내면 어떤 모양이 남을까요.", "sol": "1로 백 한 점을 땁니다. 이때 흑돌 하나가 패 자리에 놓입니다.", "why": "패는 한 점을 따냈을 때 생기는 자리입니다. 다음 수에 백이 곧바로 되따낼 수 없습니다."}, {"no": 23, "cat": "kill", "goal": "capture", "stones": {"0,1": 2, "1,2": 2, "4,0": 2, "2,1": 2, "3,1": 2, "1,1": 2, "3,0": 2, "0,2": 2, "2,2": 2, "1,3": 1, "5,0": 1, "4,1": 1, "3,2": 1, "0,3": 1, "2,3": 1}, "line": [[1, 0], [2, 0]], "replies": [[0, 0], null], "target": [[0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [1, 1]], "title": "삼궁 — 가운데가 급소", "lv": 2, "hint": "백의 집은 세 점이 일직선입니다.", "sol": "1(가운데)을 차지합니다 → 백 2 → 3으로 잡습니다.", "why": "삼궁은 가운데를 차지당하면 양쪽으로 갈라져 두 눈을 못 냅니다. 백이 먼저 두면 살았던 자리입니다."}, {"no": 27, "cat": "live", "goal": "live", "stones": {"0,1": 1, "1,2": 1, "4,0": 1, "2,1": 1, "3,1": 1, "1,1": 1, "3,0": 1, "0,2": 1, "2,2": 1, "1,3": 2, "5,0": 2, "4,1": 2, "3,2": 2, "0,3": 2, "2,3": 2}, "line": [[1, 0]], "replies": [null], "target": [[0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [1, 1]], "title": "두 눈 내기", "lv": 1, "hint": "세 점짜리 집입니다. 가운데를 차지하면?", "sol": "1(가운데)에 두면 양쪽에 눈이 생깁니다.", "why": "삼궁은 누가 가운데를 차지하느냐로 갈립니다. 흑이 먼저 두면 살고, 백이 두면 죽습니다."}];
+const SCORES = [{"name": "연습 1 — 기본", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2}, "dead": [], "note": "흑 36집, 백 27집 + 덤 6.5"}, {"name": "연습 2 — 죽은 돌", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "2,4": 2}, "dead": [["2", "4"]], "note": "죽은 백돌을 클릭해 표시한 뒤 계산"}, {"name": "연습 3 — 자기 집", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "0,0": 1}, "dead": [], "note": "흑이 자기 집을 메운 경우"}];
+const CATS = [["capture", "잡기·따냄", "활로를 세고 마지막 한 점을 막는 문제"], ["atari", "단수", "단수로 몰아 두 수 안에 잡는 문제"], ["ladder", "축", "계단처럼 몰아서 잡는 문제"], ["snapback", "환격", "미끼를 주고 통째로 되잡는 문제"], ["ko", "패", "패를 만드는 수를 찾는 문제"], ["kill", "사활·죽이기", "급소를 차지해 백을 죽이는 문제"], ["live", "사활·살리기", "두 눈을 내어 사는 문제"], ["yose", "끝내기", "경계에서 한 점을 따내는 문제"]];
+const STR = {"illegal": "그 자리에는 둘 수 없습니다 (이미 돌이 있거나 자충수·패).", "wrong": "정답이 아닙니다. 백의 활로와 급소를 다시 세어 보세요.", "good": "좋습니다. 계속 두세요.", "done": "정답입니다! 해설을 확인해 보세요.", "notYet": "수순은 맞았지만 목표를 이루지 못했습니다. [다시]로 처음부터.", "answer": "해설", "hint": "힌트", "turn": "흑 차례", "prev": "‹ 이전", "next": "다음 ›", "reset": "다시", "answerBtn": "정답 보기"};
+
+/* ---------------- 바둑 엔진 ---------------- */
+function newBoard(stones, size){
+  size = size || 9;
+  const b = {n:size, g:new Uint8Array(size*size), ko:-1, caps:[0,0,0], last:-1};
+  if(stones){ for(const k in stones){ const [x,y]=k.split(',').map(Number); b.g[y*size+x]=stones[k]; } }
+  return b;
+}
+const idx=(b,x,y)=>y*b.n+x;
+const inb=(b,x,y)=>x>=0&&y>=0&&x<b.n&&y<b.n;
+function nbrs(b,x,y){ const o=[]; if(x>0)o.push([x-1,y]); if(x<b.n-1)o.push([x+1,y]);
+  if(y>0)o.push([x,y-1]); if(y<b.n-1)o.push([x,y+1]); return o; }
+function groupAt(b,x,y){
+  const c=b.g[idx(b,x,y)]; if(!c) return {stones:[], libs:new Set()};
+  const st=[], libs=new Set(), seen=new Set([idx(b,x,y)]), stack=[[x,y]];
+  while(stack.length){ const [cx,cy]=stack.pop(); st.push(idx(b,cx,cy));
+    for(const [nx,ny] of nbrs(b,cx,cy)){ const k=idx(b,nx,ny), v=b.g[k];
+      if(v===0) libs.add(k); else if(v===c && !seen.has(k)){ seen.add(k); stack.push([nx,ny]); } } }
+  return {stones:st, libs};
+}
+function legal(b,x,y,c){
+  if(!inb(b,x,y)) return false;
+  const k=idx(b,x,y); if(b.g[k]!==0) return false;
+  if(b.ko===k) return false;
+  const g=Uint8Array.from(b.g); g[k]=c;
+  const opp=c===1?2:1; let captured=[];
+  for(const [nx,ny] of nbrs(b,x,y)){ if(g[idx(b,nx,ny)]===opp){
+    const st=[], libs=new Set(), seen=new Set([idx(b,nx,ny)]), stack=[[nx,ny]];
+    while(stack.length){ const [cx,cy]=stack.pop(); st.push(idx(b,cx,cy));
+      for(const [ax,ay] of nbrs(b,cx,cy)){ const kk=idx(b,ax,ay), vv=g[kk];
+        if(vv===0) libs.add(kk); else if(vv===opp && !seen.has(kk)){ seen.add(kk); stack.push([ax,ay]); } } }
+    if(libs.size===0) captured=captured.concat(st); } }
+  for(const q of captured) g[q]=0;
+  // 내 활로
+  const st=[], libs=new Set(), seen=new Set([k]), stack=[[x,y]];
+  while(stack.length){ const [cx,cy]=stack.pop(); st.push(idx(b,cx,cy));
+    for(const [ax,ay] of nbrs(b,cx,cy)){ const kk=idx(b,ax,ay), vv=g[kk];
+      if(vv===0) libs.add(kk); else if(vv===c && !seen.has(kk)){ seen.add(kk); stack.push([ax,ay]); } } }
+  return libs.size>0;
+}
+function play(b,x,y,c){
+  if(!legal(b,x,y,c)) return {ok:false};
+  const k=idx(b,x,y); b.g[k]=c;
+  const opp=c===1?2:1; let captured=[];
+  for(const [nx,ny] of nbrs(b,x,y)){
+    if(b.g[idx(b,nx,ny)]===opp){ const gr=groupAt(b,nx,ny);
+      if(gr.libs.size===0) captured=captured.concat(gr.stones); } }
+  for(const q of captured) b.g[q]=0;
+  b.caps[c]+=captured.length;
+  let ko=-1;
+  if(captured.length===1){ const gr=groupAt(b,x,y);
+    if(gr.stones.length===1 && gr.libs.size===1) ko=[...gr.libs][0]; }
+  b.ko=ko; b.last=k;
+  return {ok:true, captured:captured.length, ko};
+}
+function eyesOf(b,c){
+  const out=[];
+  for(let y=0;y<b.n;y++) for(let x=0;x<b.n;x++){ if(b.g[idx(b,x,y)]) continue;
+    let ok=true; for(const [nx,ny] of nbrs(b,x,y)){ if(b.g[idx(b,nx,ny)]!==c){ ok=false; break; } }
+    if(ok) out.push(idx(b,x,y)); }
+  return out;
+}
+function territories(b){
+  const n=b.n, seen=new Set(), res={1:new Set(),2:new Set(),0:new Set()};
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const k=idx(b,x,y); if(b.g[k]!==0||seen.has(k)) continue;
+    const region=[], border=new Set(), stack=[[x,y]]; seen.add(k);
+    while(stack.length){ const [cx,cy]=stack.pop(); region.push(idx(b,cx,cy));
+      for(const [nx,ny] of nbrs(b,cx,cy)){ const kk=idx(b,nx,ny), v=b.g[kk];
+        if(v===0 && !seen.has(kk)){ seen.add(kk); stack.push([nx,ny]); } else if(v!==0) border.add(v); } }
+    const key = border.size===1 ? [...border][0] : 0;
+    for(const q of region) res[key].add(q);
+  }
+  return res;
+}
+function cloneBoard(b){ return {n:b.n, g:Uint8Array.from(b.g), ko:b.ko, caps:[...b.caps], last:b.last}; }
+function stonesOf(b,c){ return b.g.reduce((a,v,i)=> a + (v===c?1:0), 0); }
+
+/* ---------------- 화면 ---------------- */
+let cur = 0, state = null;
+const boardEl = () => document.getElementById('board');
+function stars(lv){ return '★'.repeat(lv)+'☆'.repeat(3-lv); }
+function tagName(cat){ const c=CATS.find(x=>x[0]===cat); return c?c[1]:cat; }
+
+function startPuzzle(i){
+  cur = i; const p = PUZ[i];
+  const b = newBoard(p.stones, 9);
+  state = {b, step:0, done:false, tries:0, hintShown:false};
+  document.getElementById('pzTitle').textContent = '문제 ' + p.no + ' · ' + p.title;
+  document.getElementById('pzMeta').textContent = tagName(p.cat) + ' · ' + stars(p.lv) + ' · ' + STR.turn;
+  document.getElementById('msg').textContent = '';
+  document.getElementById('msg').className = 'msg';
+  document.getElementById('solBox').style.display = 'none';
+  document.getElementById('hintBox').style.display = 'none';
+  document.querySelectorAll('.pzchip').forEach((el,k)=> el.classList.toggle('on', k===i));
+  document.getElementById('pzCount').textContent = (i+1) + ' / ' + PUZ.length;
+  draw();
+}
+function draw(){
+  const p = PUZ[cur], b = state.b, n = b.n, S = 40;
+  let s = `<svg id="bsvg" viewBox="0 0 ${S*n} ${S*n}" width="100%" style="max-width:380px;display:block;margin:0 auto">`;
+  s += `<rect width="${S*n}" height="${S*n}" fill="#E9C98F" rx="8"/>`;
+  for(let i=0;i<n;i++){
+    const c = S/2 + i*S;
+    s += `<line x1="${c}" y1="${S/2}" x2="${c}" y2="${S*n-S/2}" stroke="#5C4322" stroke-width="1"/>`;
+    s += `<line x1="${S/2}" y1="${c}" x2="${S*n-S/2}" y2="${c}" stroke="#5C4322" stroke-width="1"/>`;
+  }
+  for(const [sx,sy] of [[2,2],[6,2],[4,4],[2,6],[6,6]]){
+    s += `<circle cx="${S/2+sx*S}" cy="${S/2+sy*S}" r="2.6" fill="#5C4322"/>`;
+  }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const v = b.g[idx(b,x,y)]; if(!v) continue;
+    const cx = S/2+x*S, cy = S/2+y*S, r = S*0.46;
+    if(v===1) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1A1E24"/>`;
+    else s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBFBF6" stroke="#8C8878" stroke-width="1"/>`;
+  }
+  if(b.last>=0){ const x=b.last%n, y=(b.last-x)/n;
+    s += `<circle cx="${S/2+x*S}" cy="${S/2+y*S}" r="${S*0.16}" fill="none" stroke="#E24B2A" stroke-width="2"/>`; }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    s += `<rect x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="transparent" data-x="${x}" data-y="${y}" class="hit"/>`;
+  }
+  s += `<rect x="0.5" y="0.5" width="${S*n-1}" height="${S*n-1}" fill="none" stroke="#B08A4E" stroke-width="1" rx="8"/>`;
+  s += `</svg>`;
+  boardEl().innerHTML = s;
+  boardEl().querySelectorAll('.hit').forEach(el=>{
+    el.addEventListener('click', ()=> onClick(parseInt(el.dataset.x,10), parseInt(el.dataset.y,10)));
+  });
+}
+
+function goalMet(){
+  const p = PUZ[cur], b = state.b;
+  if(p.goal === 'capture'){
+    return p.target.every(([x,y]) => b.g[idx(b,x,y)] !== 2);
+  }
+  if(p.goal === 'ko'){ return b.ko >= 0; }
+  if(p.goal === 'live'){ return eyesOf(b,1).length >= 2; }
+  return false;
+}
+
+function onClick(x,y){
+  const p = PUZ[cur];
+  if(state.done){ setMsg('이미 푼 문제입니다. 다시 풀려면 [다시]를 누르세요.', 'info'); return; }
+  const expect = p.line[state.step];
+  if(!expect || expect[0]!==x || expect[1]!==y){
+    state.tries++;
+    if(!legal(state.b,x,y,1)){
+      setMsg(STR.illegal, 'bad');
+    } else {
+      setMsg(STR.wrong, 'bad');
+    }
+    if(state.tries>=2) showHint();
+    return;
+  }
+  const res = play(state.b, x, y, 1);
+  if(!res.ok){ setMsg(STR.illegal, 'bad'); return; }
+  state.step++;
+  const rep = p.replies[state.step-1];
+  if(rep){
+    setTimeout(()=>{
+      play(state.b, rep[0], rep[1], 2);
+      draw();
+      if(state.step >= p.line.length){ finish(); }
+    }, 260);
+  } else if(state.step >= p.line.length){
+    finish();
+  }
+  draw();
+  if(state.step < p.line.length) setMsg(STR.good, 'good');
+}
+
+function finish(){
+  const p = PUZ[cur];
+  if(goalMet()){
+    state.done = true;
+    setMsg(STR.done, 'good');
+    const box = document.getElementById('solBox');
+    box.innerHTML = '<b>' + STR.answer + '</b> ' + p.sol + '<br><span style="color:var(--muted)">' + p.why + '</span>';
+    box.style.display = 'block';
+    markDone(p.no);
+  } else {
+    setMsg(STR.notYet, 'bad');
+  }
+}
+
+function setMsg(t, cls){ const m=document.getElementById('msg'); m.textContent=t; m.className='msg '+(cls||''); }
+function showHint(){ const p=PUZ[cur]; const h=document.getElementById('hintBox');
+  h.innerHTML = '<b>' + STR.hint + '</b> ' + p.hint; h.style.display='block'; }
+function showAnswer(){
+  const p=PUZ[cur]; state.b = newBoard(p.stones,9); state.step=0;
+  let i=0;
+  const step=()=>{
+    if(i>=p.line.length){ draw(); finish(); return; }
+    play(state.b, p.line[i][0], p.line[i][1], 1); draw();
+    const rep = p.replies[i];
+    i++; state.step=i;
+    if(rep){ setTimeout(()=>{ play(state.b, rep[0], rep[1], 2); draw(); step(); }, 220); }
+    else setTimeout(step, 120);
+  };
+  step();
+}
+function reset(){ startPuzzle(cur); }
+function nextPuzzle(){ startPuzzle((cur+1)%PUZ.length); }
+function prevPuzzle(){ startPuzzle((cur-1+PUZ.length)%PUZ.length); }
+
+function markDone(no){
+  try{ const s=new Set(JSON.parse(localStorage.getItem('go_done')||'[]')); s.add(no);
+    localStorage.setItem('go_done', JSON.stringify([...s])); paintDone(); }catch(e){}
+}
+function paintDone(){
+  let done=[]; try{ done=JSON.parse(localStorage.getItem('go_done')||'[]'); }catch(e){}
+  document.querySelectorAll('.pzchip').forEach(el=>{
+    if(done.includes(parseInt(el.dataset.no,10))) el.classList.add('done');
+  });
+  document.getElementById('doneCount').textContent = done.length;
+}
+
+/* ---------------- 계가 연습기 ---------------- */
+let sIdx = 0, sBoard = null, sDead = new Set();
+function startScore(i){
+  sIdx = i; const cfg = SCORES[i];
+  sBoard = newBoard(cfg.stones, 9); sDead = new Set();
+  document.getElementById('scTitle').textContent = cfg.name;
+  document.getElementById('scNote').textContent = cfg.note;
+  document.getElementById('scResult').innerHTML = '';
+  drawScore();
+}
+function drawScore(){
+  const n=9, S=40;
+  let s=`<svg viewBox="0 0 ${S*n} ${S*n}" width="100%" style="max-width:380px;display:block;margin:0 auto">`;
+  s += `<rect width="${S*n}" height="${S*n}" fill="#E9C98F" rx="8"/>`;
+  for(let i=0;i<n;i++){ const c=S/2+i*S;
+    s += `<line x1="${c}" y1="${S/2}" x2="${c}" y2="${S*n-S/2}" stroke="#5C4322" stroke-width="1"/>`;
+    s += `<line x1="${S/2}" y1="${c}" x2="${S*n-S/2}" y2="${c}" stroke="#5C4322" stroke-width="1"/>`; }
+  for(const [sx,sy] of [[2,2],[6,2],[4,4],[2,6],[6,6]]) s += `<circle cx="${S/2+sx*S}" cy="${S/2+sy*S}" r="2.6" fill="#5C4322"/>`;
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const v=sBoard.g[idx(sBoard,x,y)]; if(!v) continue;
+    const cx=S/2+x*S, cy=S/2+y*S, r=S*0.46; const dead=sDead.has(x+','+y);
+    s += v===1 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1A1E24" opacity="${dead?0.3:1}"/>`
+               : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBFBF6" stroke="#8C8878" opacity="${dead?0.3:1}"/>`;
+    if(dead) s += `<path d="M${cx-r*0.5} ${cy-r*0.5} L${cx+r*0.5} ${cy+r*0.5} M${cx+r*0.5} ${cy-r*0.5} L${cx-r*0.5} ${cy+r*0.5}" stroke="#B4442A" stroke-width="2.4"/>`;
+  }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++)
+    s += `<rect x="${x*S}" y="${y*S}" width="${S}" height="${S}" fill="transparent" data-x="${x}" data-y="${y}" class="shit"/>`;
+  s += `</svg>`;
+  document.getElementById('scBoard').innerHTML = s;
+  document.getElementById('scBoard').querySelectorAll('.shit').forEach(el=>{
+    el.addEventListener('click', ()=>{ const x=el.dataset.x, y=el.dataset.y;
+      if(sBoard.g[idx(sBoard,+x,+y)]===0) return;
+      const k=x+','+y; if(sDead.has(k)) sDead.delete(k); else sDead.add(k); drawScore(); });
+  });
+}
+
+function computeScore(rule){
+  const b = cloneBoard(sBoard);
+  for(const k of sDead){ const [x,y]=k.split(',').map(Number); b.g[idx(b,x,y)]=0; }
+  const ter = territories(b);
+  const bt = ter[1].size, wt = ter[2].size;
+  if(rule==='jp'){
+    const wDead = [...sDead].filter(k=>{ const [x,y]=k.split(',').map(Number); return sBoard.g[idx(sBoard,x,y)]===2; }).length;
+    const bDead = sDead.size - wDead;
+    const bs = bt + b.caps[1] + wDead, ws = wt + b.caps[2] + bDead + 6.5;
+    return {bt, wt, bs, ws, detail:`地 ${bt} + 取り石 ${b.caps[1]+wDead} = ${bs} / 地 ${wt} + 取り石 ${b.caps[2]+bDead} + コミ6.5 = ${ws}`};
+  }
+  const bs = bt, ws = wt + 6.5;
+  return {bt, wt, bs, ws, detail:`흑 집 ${bt} / 백 집 ${wt} + 덤 6.5 = ${ws}`};
+}
+function showScore(rule){
+  const r = computeScore(rule);
+  const win = r.bs > r.ws ? '흑 승' : (r.bs < r.ws ? '백 승' : '무승부');
+  document.getElementById('scResult').innerHTML =
+    `<div class="calcbox"><div class="calcbox-h">${rule==='jp'?'일본 룰(目)':'한국 룰(집)'}</div>` +
+    `<div class="calcrow"><span>계산</span><span>${r.detail}</span></div>` +
+    `<div class="calcrow big"><span>결과</span><span>흑 ${r.bs} : 백 ${r.ws} · ${win}</span></div></div>`;
+}
+
+/* ---------------- 초기화 ---------------- */
+function initTabs(){
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+      t.classList.add('on');
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+      document.getElementById(t.dataset.view).classList.add('on');
+      window.scrollTo({top:0});
+    };
+  });
+}
+function init(){
+  initTabs();
+  const chips = document.getElementById('pzChips');
+  chips.innerHTML = PUZ.map((p,i)=>`<button class="pzchip" data-no="${p.no}" data-i="${i}">${p.no}</button>`).join('');
+  chips.querySelectorAll('.pzchip').forEach(el=> el.onclick=()=> startPuzzle(parseInt(el.dataset.i,10)));
+  document.getElementById('btnHint').onclick = ()=>{ showHint(); state.tries=2; };
+  document.getElementById('btnAnswer').onclick = showAnswer;
+  document.getElementById('btnReset').onclick = reset;
+  document.getElementById('btnNext').onclick = nextPuzzle;
+  document.getElementById('btnPrev').onclick = prevPuzzle;
+  document.querySelectorAll('.scsel').forEach(el=> el.onclick=()=> startScore(parseInt(el.dataset.i,10)));
+  document.getElementById('btnKr').onclick = ()=> showScore('kr');
+  document.getElementById('btnJp').onclick = ()=> showScore('jp');
+  startPuzzle(0); paintDone(); startScore(0);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body></html>

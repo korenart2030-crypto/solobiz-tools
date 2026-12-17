@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圍棋入門完全指南 — 免費試閱</title>
+<style>
+:root{--ink:#14130F;--paper:#FBF8F1;--card:#FFFDF8;--rule:#E0D8C6;--accent:#B23A1E;
+--deep:#13211C;--muted:#6B6455;--gold:#B98A2E;--ok:#1E6B4F;--bad:#B3261E;--board:#E8C98C;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+font-size:16px;line-height:1.6;overflow-x:hidden}
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#F7F2E6;
+padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:15px;margin:0;font-weight:800;letter-spacing:.02em}
+header .sub{font-size:11.5px;opacity:.75}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tab{background:rgba(255,255,255,.1);color:#F7F2E6;border:0;padding:7px 12px;border-radius:999px;
+font-size:12.5px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 14px}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.hd b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.hd span{font-size:12px;color:var(--muted)}
+.ttl{font-weight:800;font-size:18px;margin:2px 0 4px}
+.prompt{font-size:15px;color:#33302A;margin:0}
+.boardwrap{position:relative;margin:10px auto;max-width:520px}
+svg.board{width:100%;height:auto;display:block;touch-action:manipulation}
+svg.board circle.pt{cursor:pointer}
+.msg{min-height:52px;font-size:14.5px;margin-top:6px}
+.msg.ok{color:var(--ok);font-weight:700}
+.msg.bad{color:var(--bad);font-weight:700}
+.msg .why{display:block;color:#33302A;font-weight:400;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.b{border:1px solid var(--rule);background:#F4EEE0;color:var(--ink);border-radius:10px;
+padding:9px 13px;font-size:14px;font-weight:700;cursor:pointer}
+button.b.p{background:var(--deep);color:#F7F2E6;border-color:var(--deep)}
+button.b:disabled{opacity:.4;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 9px;font-size:12.5px;
+font-weight:700;cursor:pointer;color:#3A362E}
+.chip.done{background:#E7F1EA;border-color:#BBD8C6;color:#1E6B4F}
+.chip.on{outline:2px solid var(--accent)}
+.small{font-size:12.5px;color:var(--muted)}
+table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.sc th,table.sc td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left}
+table.sc th{background:#F1EADA;font-size:12.5px}
+.big{font-size:19px;font-weight:800}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(19,33,28,.96);color:#EFE7D8;
+font-size:11.5px;padding:8px 14px;text-align:center}
+@media (max-width:420px){.ttl{font-size:16px}main{padding:10px 10px 88px}}
+</style></head>
+<body>
+<header>
+  <div><h1>圍棋入門完全指南 — 免費試閱</h1>
+  <div class="sub">10 positions · counting practice · works offline</div></div>
+  <div class="tabs">
+    <button class="tab on" id="tab-pz">練習題</button>
+    <button class="tab" id="tab-cnt">計分</button>
+  </div>
+</header>
+<main>
+ <section id="view-pz">
+  <div class="card">
+    <div class="hd"><b>練習</b><span id="pnum"></span><span id="pturn"></span></div>
+    <div class="ttl" id="ptitle"></div>
+    <p class="prompt" id="pprompt"></p>
+    <div class="boardwrap" id="pboard"></div>
+    <div class="msg" id="pmsg"></div>
+    <div class="row">
+      <button class="b" id="resetbtn">重來</button>
+      <button class="b" id="hintbtn">提示</button>
+      <button class="b" id="revealbtn">看解答</button>
+    </div>
+    <div class="nav">
+      <button class="b" id="prevbtn">‹ 上一題</button>
+      <span class="small">點交叉點落子。</span>
+      <button class="b p" id="nextbtn">下一題 ›</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="card small"><b>這是免費試閱版。</b>完整版包含三十道練習題、十二章教學、有聲書與離線閱讀器，特價 US$4.99（定價 US$14.99）。</div><div class="card small">
+    <b>這些題目怎麼運作。</b> Every answer in this board was proved by a rules engine before
+    publication: the capture reader, the life-and-death solver and the ko check each returned the
+    same move the book prints. When you play a different move the board says so at once — count the
+    liberties, or look for the vital point, and try again.
+  </div>
+ </section>
+
+ <section id="view-cnt" style="display:none">
+  <div class="card">
+    <div class="hd"><b>計分練習</b><span>一盤下完的 9 路棋</span></div>
+    <p class="prompt">Tap the stones that are dead, then check. The score below updates as you mark
+    them — first the territory count used in Japan, Korea and most clubs, then the Chinese area count.</p>
+    <div class="boardwrap" id="cboard"></div>
+    <div class="row">
+      <button class="b p" id="checkcnt">檢查我的標記</button>
+      <button class="b" id="resetcnt">清除</button>
+    </div>
+    <div class="msg" id="cmsg"></div>
+  </div>
+  <div class="card">
+    <div class="hd"><b>比目法</b><span>地 ＋ 提子 ＋ 貼目 6.5</span></div>
+    <table class="sc" id="cterr"></table>
+    <p class="big" id="tres"></p>
+    <div class="hd" style="margin-top:14px"><b>數子法</b><span>棋子 ＋ 地，貼 3¾ 子＝7.5 目</span></div>
+    <table class="sc" id="carter"></table>
+    <p class="big" id="ares"></p>
+    <div class="legend"><span><span class="dot" style="background:#171717"></span>黑地</span>
+      <span><span class="dot" style="background:#FBFAF6;border:1px solid #5A5A5A"></span>白地</span>
+      <span>單官：<b id="neutral">0</b></span></div>
+    <p class="small">The two systems agree most of the time but not always: with the standard komi of
+    each rule set, this position comes out differently. That is why you agree the rules before the game.</p>
+  </div>
+ </section>
+</main>
+<footer>圍棋入門完全指南 · KORENART · 離線可用，不需連網</footer>
+<script>window.__PZ__ = [{"id": "P01", "goal": "capture", "toPlay": "B", "stones": [[3, 3, 1], [4, 3, 2], [4, 4, 1], [5, 3, 1]], "answer": ["E7"], "answers": ["E7"], "title": "提掉牠", "prompt": "黑先。白棋只剩一口氣，提掉牠。", "hint": "看白棋唯一不能去的那一點。", "answerText": "黑下 <b>E7</b>，白子被提掉。"}, {"id": "P02", "goal": "capture", "toPlay": "B", "stones": [[3, 3, 1], [4, 3, 2], [4, 4, 1], [5, 2, 1], [5, 3, 2], [5, 4, 1], [6, 3, 1]], "answer": ["E7"], "answers": ["E7"], "title": "一次兩顆", "prompt": "黑先。兩顆白棋一起死，提掉牠們。", "hint": "相連的棋共用氣，找出最後那一口。", "answerText": "黑下 <b>E7</b>，兩顆白子一起提掉。"}, {"id": "P03", "goal": "capture", "toPlay": "W", "stones": [[0, 3, 2], [0, 4, 1], [1, 3, 2], [1, 4, 1], [1, 5, 2], [2, 4, 2]], "answer": ["A4"], "answers": ["A4"], "title": "角上", "prompt": "白先。角上兩顆黑棋只剩一口氣。", "hint": "角上那一點是黑棋唯一的出口。", "answerText": "白下 <b>A4</b>，角上兩顆黑子被提。"}, {"id": "P05", "goal": "capture", "toPlay": "B", "stones": [[3, 4, 1], [4, 4, 2], [4, 5, 1], [5, 3, 1], [5, 4, 2], [5, 5, 1], [6, 3, 1], [6, 4, 2], [6, 5, 1], [7, 4, 1]], "answer": ["E6"], "answers": ["E6"], "title": "長龍", "prompt": "黑先。三顆白棋已經被圍住大半。", "hint": "選點之前先數白棋的氣。", "answerText": "黑下 <b>E6</b>，三顆白子被提。"}, {"id": "P09", "goal": "ko", "toPlay": "W", "stones": [[3, 3, 1], [3, 4, 2], [4, 2, 1], [4, 4, 1], [4, 5, 2], [5, 3, 1], [5, 4, 2]], "answer": ["E6"], "answers": ["E6"], "title": "做劫", "prompt": "白先。用劫提掉這顆黑子。", "hint": "提子的那一顆白棋，最後只能剩一口氣。", "answerText": "白下 <b>E6</b>。黑不能立刻在 E5 提回：這是劫。"}, {"id": "P15", "goal": "kill", "toPlay": "B", "stones": [[0, 3, 2], [0, 4, 2], [0, 5, 1], [1, 0, 2], [1, 1, 2], [1, 2, 2], [1, 3, 2], [1, 4, 1], [2, 0, 2], [2, 1, 2], [2, 2, 2], [2, 3, 1], [3, 0, 1], [3, 1, 1], [3, 2, 1]], "answer": ["A8"], "answers": ["A8"], "title": "殺直三", "prompt": "黑先。白的眼位是三點一線，殺掉牠。", "hint": "要點只有一個。", "answerText": "黑下 <b>A8</b>，直三的要點，白死。"}, {"id": "P17", "goal": "kill", "toPlay": "B", "stones": [[0, 2, 2], [0, 3, 2], [0, 4, 1], [1, 0, 2], [1, 2, 2], [1, 3, 2], [1, 4, 1], [2, 0, 2], [2, 1, 2], [2, 2, 2], [2, 3, 1], [3, 0, 1], [3, 1, 2], [3, 2, 1], [4, 1, 1]], "answer": ["A8"], "answers": ["A8"], "title": "刀把五", "prompt": "黑先。白有五點的眼位，殺掉牠。", "hint": "形的中央決定一切。", "answerText": "黑下 <b>A8</b>，刀把五的中央。"}, {"id": "P21", "goal": "live", "toPlay": "W", "stones": [[0, 3, 2], [0, 4, 2], [0, 5, 1], [1, 0, 2], [1, 1, 2], [1, 2, 2], [1, 3, 2], [1, 4, 1], [2, 0, 2], [2, 1, 2], [2, 2, 2], [2, 3, 1], [3, 0, 1], [3, 1, 1], [3, 2, 1]], "answer": ["A8"], "answers": ["A8"], "title": "做出兩眼", "prompt": "白先。做出兩眼，活棋。", "hint": "三點之中，中間那一點。", "answerText": "白下 <b>A8</b>，兩眼活棋。"}, {"id": "P23", "goal": "live", "toPlay": "W", "stones": [[0, 1, 2], [0, 2, 2], [0, 3, 1], [1, 2, 2], [1, 3, 2], [1, 4, 1], [2, 0, 2], [2, 1, 2], [2, 2, 2], [2, 3, 1], [3, 0, 2], [3, 1, 2], [3, 2, 1], [4, 0, 1], [4, 1, 1]], "answer": ["B9"], "answers": ["B9"], "title": "刀把五，白先", "prompt": "白先。趁黑還沒下，先佔要點。", "hint": "中央。", "answerText": "白下 <b>B9</b>，做出兩眼。"}, {"id": "P27", "goal": "endgame", "toPlay": "B", "stones": [[3, 5, 1], [3, 6, 1], [3, 7, 1], [4, 7, 1], [6, 5, 2], [7, 5, 2], [7, 6, 2], [7, 7, 2]], "answer": ["E4"], "answers": ["E4", "F3"], "title": "最大的官子", "prompt": "黑先。兩手看起來差不多，其中一手更大。", "hint": "算邊界：這一手得到多少、又阻止對方得到多少？", "answerText": "黑在 <b>E4</b> 扳（或 <b>F3</b>）：得兩目，並且阻止白的扳。其他每一手都少一目。"}];</script>
+<script>window.__CNT__ = {"stones": [[0, 0, 1], [1, 0, 1], [2, 0, 1], [3, 0, 1], [4, 0, 1], [5, 0, 2], [6, 0, 2], [7, 0, 2], [8, 0, 2], [0, 1, 1], [2, 1, 2], [4, 1, 1], [5, 1, 2], [8, 1, 2], [0, 2, 1], [3, 2, 2], [4, 2, 1], [5, 2, 2], [8, 2, 2], [0, 3, 1], [1, 3, 1], [2, 3, 1], [3, 3, 1], [4, 3, 1], [5, 3, 2], [6, 3, 2], [7, 3, 2], [8, 3, 2], [0, 5, 1], [1, 5, 1], [2, 5, 1], [3, 5, 1], [4, 5, 1], [5, 5, 2], [6, 5, 2], [7, 5, 2], [8, 5, 2], [0, 6, 1], [4, 6, 1], [5, 6, 2], [7, 6, 1], [8, 6, 2], [0, 7, 1], [4, 7, 1], [5, 7, 2], [8, 7, 2], [0, 8, 1], [1, 8, 1], [2, 8, 1], [3, 8, 1], [4, 8, 1], [5, 8, 2], [6, 8, 2], [7, 8, 2], [8, 8, 2]], "captured": [0, 0], "dead": [[2, 1], [3, 2], [7, 6]]};</script>
+<script>
+const PZ = window.__PZ__, CNT = window.__CNT__;
+const N = 9, COL = "ABCDEFGHJ";
+const B = 1, W = 2;
+let cur = 0, state = null, done = new Set(), tries = 0;
+
+function el(t, a, ...k) { const e = document.createElementNS("http://www.w3.org/2000/svg", t);
+  for (const key in a) e.setAttribute(key, a[key]); k.forEach(c => e.appendChild(c)); return e; }
+function nm(p) { return COL[p[0]] + (N - p[1]); }
+
+function newBoard(size) { return new Array(size * size).fill(0); }
+function idx(x, y) { return y * N + x; }
+function nb(x, y) { const o = []; if (x > 0) o.push([x - 1, y]); if (x < N - 1) o.push([x + 1, y]);
+  if (y > 0) o.push([x, y - 1]); if (y < N - 1) o.push([x, y + 1]); return o; }
+function group(g, x, y) { const c = g[idx(x, y)], st = [[x, y]], seen = new Set([idx(x, y)]), libs = new Set();
+  while (st.length) { const [a, b] = st.pop();
+    for (const [m, n] of nb(a, b)) { const v = g[idx(m, n)];
+      if (v === 0) libs.add(m + "," + n); else if (v === c && !seen.has(idx(m, n))) { seen.add(idx(m, n)); st.push([m, n]); } } }
+  return { stones: [...seen], libs: [...libs] }; }
+function legal(g, x, y, color, ko) {
+  if (g[idx(x, y)] !== 0) return false;
+  if (ko && ko[0] === x && ko[1] === y) return false;
+  const t = g.slice(); t[idx(x, y)] = color;
+  for (const [m, n] of nb(x, y)) if (t[idx(m, n)] === 3 - color) {
+    const gr = group(t, m, n); if (gr.libs.length === 0) return true; }
+  return group(t, x, y).libs.length > 0; }
+function play(g, x, y, color) { g[idx(x, y)] = color; let cap = [];
+  for (const [m, n] of nb(x, y)) if (g[idx(m, n)] === 3 - color) {
+    const gr = group(g, m, n); if (gr.libs.length === 0) { gr.stones.forEach(i => g[i] = 0); cap.push([m, n]); } }
+  return cap; }
+
+function drawBoard(host, g, opts) {
+  opts = opts || {};
+  const S = 360, m = 26, cell = (S - 2 * m) / (N - 1);
+  const svg = el("svg", { viewBox: `0 0 ${S} ${S}`, class: "board", role: "img", "aria-label": "Go board" });
+  svg.appendChild(el("rect", { x: 0, y: 0, width: S, height: S, rx: 10, fill: "#E9CD96" }));
+  for (let i = 0; i < N; i++) {
+    svg.appendChild(el("line", { x1: m, y1: m + i * cell, x2: S - m, y2: m + i * cell, stroke: "#6B4E22", "stroke-width": 1.4 }));
+    svg.appendChild(el("line", { x1: m + i * cell, y1: m, x2: m + i * cell, y2: S - m, stroke: "#6B4E22", "stroke-width": 1.4 })); }
+  const stars = [[2, 2], [6, 2], [4, 4], [2, 6], [6, 6]];
+  stars.forEach(([x, y]) => svg.appendChild(el("circle", { cx: m + x * cell, cy: m + y * cell, r: 3, fill: "#6B4E22" })));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const v = g[idx(x, y)];
+    if (v === 0) continue;
+    const cx = m + x * cell, cy = m + y * cell;
+    svg.appendChild(el("circle", { cx, cy, r: cell * 0.46, fill: v === B ? "#171717" : "#FBFAF6",
+      stroke: v === B ? "#000" : "#3A3A3A", "stroke-width": v === B ? 1 : 1.6 }));
+    if (opts.dead && opts.dead.has(idx(x, y))) {
+      svg.appendChild(el("line", { x1: cx - cell * 0.3, y1: cy - cell * 0.3, x2: cx + cell * 0.3, y2: cy + cell * 0.3, stroke: "#B3261E", "stroke-width": 3 }));
+      svg.appendChild(el("line", { x1: cx + cell * 0.3, y1: cy - cell * 0.3, x2: cx - cell * 0.3, y2: cy + cell * 0.3, stroke: "#B3261E", "stroke-width": 3 })); }
+  }
+  if (opts.terr) for (const k in opts.terr) {
+    const [x, y] = k.split(",").map(Number), v = opts.terr[k];
+    if (v === 0) continue;
+    svg.appendChild(el("circle", { cx: m + x * cell, cy: m + y * cell, r: cell * 0.18,
+      fill: v === B ? "#171717" : "#FBFAF6", stroke: v === B ? "#171717" : "#5A5A5A", "stroke-width": 1.2, opacity: .85 })); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const c = el("circle", { cx: m + x * cell, cy: m + y * cell, r: cell * 0.5, fill: "transparent", class: "pt" });
+    c.dataset.x = x; c.dataset.y = y;
+    if (opts.onClick) c.addEventListener("click", () => opts.onClick(x, y));
+    svg.appendChild(c); }
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* ---------------------------------------------------------------- puzzles */
+function loadPuzzle(i) {
+  cur = i; tries = 0;
+  const p = PZ[i];
+  const g = newBoard(N);
+  p.stones.forEach(([x, y, c]) => g[idx(x, y)] = c);
+  state = { g, ko: null, solved: false, color: p.toPlay === "B" ? B : W };
+  document.getElementById("pnum").textContent = `第 ${i + 1} / ${PZ.length} 題 · ${p.id}`;
+  document.getElementById("pturn").textContent = (p.toPlay === "B" ? "黑先" : "白先");
+  document.getElementById("ptitle").textContent = p.title;
+  document.getElementById("pprompt").textContent = p.prompt;
+  const msg = document.getElementById("pmsg"); msg.className = "msg"; msg.textContent = "";
+  document.getElementById("hintbtn").disabled = false;
+  renderPuzzle();
+  renderChips();
+}
+function renderPuzzle() {
+  const host = document.getElementById("pboard");
+  drawBoard(host, state.g, { onClick: clickPoint });
+}
+function clickPoint(x, y) {
+  const p = PZ[cur], msg = document.getElementById("pmsg");
+  if (state.solved) return;
+  const key = nm([x, y]);
+  if (!legal(state.g, x, y, state.color, state.ko)) {
+    msg.className = "msg bad"; msg.textContent = "這一點不能下。";
+    return; }
+  if (p.answers.includes(key)) {
+    play(state.g, x, y, state.color);
+    state.solved = true; done.add(cur);
+    msg.className = "msg ok";
+    msg.innerHTML = `正確——${key}。<span class="why">${p.answerText}</span>`;
+    document.getElementById("hintbtn").disabled = true;
+    renderPuzzle(); renderChips();
+    return; }
+  tries++;
+  msg.className = "msg bad";
+  msg.innerHTML = `不是這一手。<span class="why">再試試——數數氣，或找找要點。</span>`;
+  const host = document.getElementById("pboard");
+  const t = state.g.slice(); play(t, x, y, state.color);
+  drawBoard(host, t, { onClick: clickPoint });
+  setTimeout(() => { if (!state.solved) renderPuzzle(); }, 520);
+  if (tries >= 2) showHint();
+}
+function showHint() {
+  const p = PZ[cur], msg = document.getElementById("pmsg");
+  msg.innerHTML = `提示：${p.hint} <span class="why">想看解答，按「看解答」。</span>`;
+}
+function reveal() {
+  const p = PZ[cur], msg = document.getElementById("pmsg");
+  const [x, y] = [COL.indexOf(p.answers[0][0]), N - parseInt(p.answers[0].slice(1), 10)];
+  play(state.g, x, y, state.color); state.solved = true; done.add(cur);
+  msg.className = "msg ok";
+  msg.innerHTML = `解答：${p.answers.join(" 或 ")}。<span class="why">${p.answerText}</span>`;
+  document.getElementById("hintbtn").disabled = true;
+  renderPuzzle(); renderChips();
+}
+function renderChips() {
+  const host = document.getElementById("chips");
+  host.innerHTML = "";
+  PZ.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (done.has(i) ? " done" : "") + (i === cur ? " on" : "");
+    b.textContent = p.id;
+    b.onclick = () => loadPuzzle(i);
+    host.appendChild(b);
+  });
+}
+
+/* --------------------------------------------------------------- counting */
+function countState() {
+  const g = newBoard(N);
+  CNT.stones.forEach(([x, y, c]) => g[idx(x, y)] = c);
+  return g;
+}
+let cntDead = new Set(), cntBoard = null;
+
+function renderCount() {
+  drawBoard(document.getElementById("cboard"), cntBoard, { dead: cntDead, terr: territory(cntDead), onClick: toggleDead });
+  const raw = territory(cntDead);
+  let tb = 0, tw = 0, neut = 0;
+  Object.values(raw).forEach(v => v === B ? tb++ : v === W ? tw++ : neut++);
+  const capB = CNT.captured[0] + [...cntDead].filter(i => cntBoard[i] === W).length;
+  const capW = CNT.captured[1] + [...cntDead].filter(i => cntBoard[i] === B).length;
+  const tBlack = tb + capB, tWhite = tw + capW + 6.5;
+  const stBlack = CNT.stones.filter(s => s[2] === B).length - [...cntDead].filter(i => cntBoard[i] === B).length;
+  const stWhite = CNT.stones.filter(s => s[2] === W).length - [...cntDead].filter(i => cntBoard[i] === W).length;
+  const aBlack = stBlack + tb, aWhite = stWhite + tw + 7.5;
+  document.getElementById("cterr").innerHTML =
+    `<tr><th></th><th>地</th><th>提子</th><th>貼目</th><th>合計</th></tr>
+     <tr><td>黑</td><td>${tb}</td><td>${capB}</td><td>—</td><td class="big">${tBlack}</td></tr>
+     <tr><td>白</td><td>${tw}</td><td>${capW}</td><td>6½</td><td class="big">${tWhite}</td></tr>`;
+  document.getElementById("tres").textContent = tBlack === tWhite ? "和棋（只有整數貼目才可能）。"
+    : (tBlack > tWhite ? `Black wins by ${(tBlack - tWhite).toFixed(1)}` : `White wins by ${(tWhite - tBlack).toFixed(1)}`);
+  document.getElementById("carter").innerHTML =
+    `<tr><th></th><th>棋子</th><th>地</th><th>合計（子）</th></tr>
+     <tr><td>黑</td><td>${stBlack}</td><td>${tb}</td><td class="big">${aBlack}</td></tr>
+     <tr><td>白</td><td>${stWhite}</td><td>${tw}</td><td class="big">${aWhite} (${stWhite + tw} + 7½)</td></tr>`;
+  document.getElementById("ares").textContent = aBlack > aWhite ? `Black wins by ${(aBlack - aWhite).toFixed(1)} points`
+    : `White wins by ${(aWhite - aBlack).toFixed(1)} points`;
+  document.getElementById("neutral").textContent = neut;
+}
+function territory(dead) {
+  const g = cntBoard.slice();
+  dead.forEach(i => g[i] = 0);
+  const out = {}, seen = new Set();
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (g[idx(x, y)] !== 0 || seen.has(idx(x, y))) continue;
+    const st = [[x, y]], reg = [], borders = new Set();
+    seen.add(idx(x, y));
+    while (st.length) { const [a, b] = st.pop(); reg.push([a, b]);
+      for (const [m, n] of nb(a, b)) { const v = g[idx(m, n)];
+        if (v === 0) { if (!seen.has(idx(m, n))) { seen.add(idx(m, n)); st.push([m, n]); } } else borders.add(v); } }
+    const owner = borders.size === 1 ? [...borders][0] : 0;
+    reg.forEach(([a, b]) => out[a + "," + b] = owner); }
+  return out;
+}
+function toggleDead(x, y) {
+  const i = idx(x, y);
+  if (cntBoard[i] === 0) return;
+  cntDead.has(i) ? cntDead.delete(i) : cntDead.add(i);
+  renderCount();
+}
+function checkCount() {
+  const want = new Set(CNT.dead.map(([x, y]) => idx(x, y)));
+  const same = want.size === cntDead.size && [...want].every(i => cntDead.has(i));
+  const m = document.getElementById("cmsg");
+  m.className = "msg " + (same ? "ok" : "bad");
+  m.innerHTML = same ? "完全正確——這三顆子確實是死子，上面的計分就是最後結果。"
+    : `還不對：您標了 ${cntDead.size} 顆，實際上有 ${want.size} 顆是死子。再看看那些做不出兩眼的棋子。`;
+}
+
+/* -------------------------------------------------------------------- tabs */
+function tab(name) {
+  document.getElementById("tab-pz").classList.toggle("on", name === "pz");
+  document.getElementById("tab-cnt").classList.toggle("on", name === "cnt");
+  document.getElementById("view-pz").style.display = name === "pz" ? "" : "none";
+  document.getElementById("view-cnt").style.display = name === "cnt" ? "" : "none";
+}
+window.addEventListener("load", () => {
+  killGrid();
+  loadPuzzle(0);
+  cntBoard = countState();
+  renderCount();
+  document.getElementById("tab-pz").onclick = () => tab("pz");
+  document.getElementById("tab-cnt").onclick = () => tab("cnt");
+  document.getElementById("hintbtn").onclick = showHint;
+  document.getElementById("revealbtn").onclick = reveal;
+  document.getElementById("resetbtn").onclick = () => loadPuzzle(cur);
+  document.getElementById("prevbtn").onclick = () => loadPuzzle((cur + PZ.length - 1) % PZ.length);
+  document.getElementById("nextbtn").onclick = () => loadPuzzle((cur + 1) % PZ.length);
+  document.getElementById("checkcnt").onclick = checkCount;
+  document.getElementById("resetcnt").onclick = () => { cntDead = new Set(); renderCount(); };
+});
+function killGrid() {}
+</script>
+</body></html>

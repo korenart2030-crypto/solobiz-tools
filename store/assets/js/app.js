@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 121종 — SoloBiz Tools | 유료 전권 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 전권 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 27종·어학·취업 3종까지 총 121종."
+      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 127종 — SoloBiz Tools | 유료 전권 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "런칭 특가 — 유료 전권 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 27종·어학·취업 3종까지 총 127종."
     },
     en: {
-      title: "five free kits + paid titles (121 in all): 33 business kits, 38 e-books, 4-language fairy tales, 27 exam-prep sets, 3 new-category kits & 3 language-job sets — SoloBiz Tools | every title from $2.99",
-      desc: "All paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 121 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "five free kits + paid titles (127 in all): 33 business kits, 38 e-books, 4-language fairy tales, 27 exam-prep sets, 3 new-category kits & 3 language-job sets — SoloBiz Tools | every title from $2.99",
+      desc: "All paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 127 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 121点 — SoloBiz Tools | 有料全点が発売記念価格 ¥300台から",
-      desc: "有料全点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策27点・語学就職2点まで121点。"
+      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 127点 — SoloBiz Tools | 有料全点が発売記念価格 ¥300台から",
+      desc: "有料全点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策27点・語学就職2点まで127点。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 121 件 — SoloBiz Tools | 118 款全部发售特价 $2.99 起",
-      desc: "118 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、27 份资格考试资料与 2 份语言就业资料，共 121 件。"
+      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 127 件 — SoloBiz Tools | 124 款全部发售特价 $2.99 起",
+      desc: "124 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、27 份资格考试资料与 2 份语言就业资料，共 127 件。"
     }
   };
 
@@ -194,7 +194,7 @@
 
   function renderStats() {
     var langs = 4;
-    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 121종) */
+    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 127종) */
     var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card, #new-kit .grid a.card").length;
     $("#stats").innerHTML =
       "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
@@ -216,11 +216,11 @@
   }
 
   /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
-     수량: 스토어 전체 121종 = 카탈로그 86종 + 수험서·어학 정적 카드 32종, 패스에는 유료 전권 전부(자격증·어학·취업 수험서 포함)가 들어간다. */
+     수량: 스토어 전체 127종 = 카탈로그 86종 + 수험서·어학 정적 카드 32종, 패스에는 유료 전권 전부(자격증·어학·취업 수험서 포함)가 들어간다. */
   var passesOrig = null;
   var PASSES = {
     en: '<div class="sectionhead"><h2>Start with a pass — $6.99/month \u00b7 $39/year</h2>' +
-      '<p>You do not have to buy everything at once: the annual pass unlocks all paid titles of the 121 in the store \u2014 business kits, e-books, four-language fairy tales and phrasebook, Korean, Japanese and global certification exam books, language and career exam sets \u2014 plus a year of new releases, or the monthly pass that opens ten titles every month.</p></div>' +
+      '<p>You do not have to buy everything at once: the annual pass unlocks all paid titles of the 127 in the store \u2014 business kits, e-books, four-language fairy tales and phrasebook, Korean, Japanese and global certification exam books, language and career exam sets \u2014 plus a year of new releases, or the monthly pass that opens ten titles every month.</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all paid titles today</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
@@ -234,7 +234,7 @@
       '</div><p class="subnote">Every one of the paid titles is in the pass \u2014 certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>' +
       '<p class="refundnote refundnote--full"><b>No-refund notice</b>The annual pass opens every paid title the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p>',
     jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
-      '<p>全部を一度に買わなくても大丈夫。ストア全121点のうち無料3点を除く有料全点すべて(実務キット・電子書・4言語童話・会話・韓国/日本/海外の資格対策・語学就職対策)と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
+      '<p>全部を一度に買わなくても大丈夫。ストア全127点のうち無料3点を除く有料全点すべて(実務キット・電子書・4言語童話・会話・韓国/日本/海外の資格対策・語学就職対策)と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">おすすめ・有料全点を今すぐ</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
@@ -248,7 +248,7 @@
       '</div><p class="subnote">有料全点はすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>' +
       '<p class="refundnote refundnote--full"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル全点が開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p>',
     cn: '<div class="sectionhead"><h2>用通行证开始 — 每月 $6.99・每年 $39</h2>' +
-      '<p>不必一次买齐:商城全部 121 项中,除 3 项免费外,全部付费内容(实务工具包·电子书·四语童话·会话·韩国/日本/海外资格教材·语言就业考试)全部包含在年度通行证内,并免费获得一年新作;也可选择每月开放 10 项的月订阅。</p></div>' +
+      '<p>不必一次买齐:商城全部 127 项中,除 3 项免费外,全部付费内容(实务工具包·电子书·四语童话·会话·韩国/日本/海外资格教材·语言就业考试)全部包含在年度通行证内,并免费获得一年新作;也可选择每月开放 10 项的月订阅。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">推荐・全部付费内容立即全部</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
@@ -434,6 +434,12 @@
       buyHtml += '<p class="pd__sub" style="font-size:12.5px;color:var(--muted)">' + esc(t("littly_caveat")) + "</p>";
     }
 
+    if (p.view) {
+      var vu = p.view[lang] || p.view.en || p.view.kr;
+      if (vu) buyHtml = '<a class="buylink buylink--main" target="_blank" rel="noopener" href="' + esc(vu) + '">' +
+        '<span class="buylink__store"><b>' + esc(t("view_now")) + "</b><small>" + esc(t("view_note")) +
+        "</small></span><span class=\"buylink__price\">" + esc(t("free_badge")) + "</span></a>" + buyHtml;
+    }
     var inside = (p.inside && (p.inside[lang] || p.inside.en)) || [];
     var editionNotice = "";
     if (!hasEdition) {

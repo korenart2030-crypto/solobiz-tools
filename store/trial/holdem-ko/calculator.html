@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팟 오즈 미니 계산기 (맛보기)</title>
+<style>
+:root{--paper:#FBFAF4;--panel:#FFFDF7;--ink:#151A17;--muted:#6A6558;--rule:#DCD6C4;--felt:#0F3B2E;--gold:#A9772A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+header{background:var(--felt);color:#FBF6EA;padding:1rem}
+header h1{margin:0;font-size:1.1em}
+header p{margin:.2em 0 0;font-size:.78em;opacity:.86}
+main{max-width:560px;margin:0 auto;padding:1rem}
+label{display:block;font-size:.8rem;color:var(--muted);font-weight:700;margin:.6rem 0 .2rem}
+input,select{width:100%;font:inherit;padding:.5em .6em;border:1px solid var(--rule);border-radius:9px;background:var(--panel);color:var(--ink)}
+.out{background:var(--felt);color:#F4EEDF;border-radius:14px;padding:1rem;margin-top:1rem}
+.out b{color:#F0BE7A}
+.out .big{font-size:1.9rem;font-weight:900;color:#F0BE7A;margin:.1em 0}
+.note{font-size:.8rem;color:var(--muted);margin-top:1rem}
+button{font:inherit;font-weight:700;background:var(--felt);color:#FBF6EA;border:none;border-radius:9px;
+ padding:.6em 1em;width:100%;margin-top:.9rem;cursor:pointer}
+footer{font-size:.72rem;color:var(--muted);text-align:center;padding:2rem 1rem}
+</style></head><body>
+<header><h1>팟 오즈 미니 계산기</h1><p>맛보기용 — 전체판에는 레인지·아웃츠 표·복기가 더 있습니다</p></header>
+<main>
+<label for="pot">팟 크기 (상대 벳 전)</label><input id="pot" type="number" value="100">
+<label for="bet">상대 벳</label><input id="bet" type="number" value="50">
+<label for="outs">내 아웃츠</label><input id="outs" type="number" value="9">
+<label for="street">남은 카드</label>
+<select id="street"><option value="2">플럽 → 두 장</option><option value="1">턴·리버 → 한 장</option></select>
+<div class="out">
+  <div>필요 승률</div><div class="big" id="need">25.0%</div>
+  <div>내 승률 <b id="eq">35.0%</b> · 판단 <b id="verdict">콜</b></div>
+</div>
+<p class="note">공식: 필요 승률 = 콜 ÷ (팟 + 벳 + 콜). 두 장 확률 = 1 − C(47−o,2)/C(47,2).</p>
+</main>
+<footer>코렌아트 · 텍사스 홀덤 포커 전략 맛보기</footer>
+<script>
+function calc(){
+  const pot=+document.getElementById('pot').value||0, bet=+document.getElementById('bet').value||0;
+  const outs=Math.max(0,Math.min(21,+document.getElementById('outs').value||0));
+  const st=+document.getElementById('street').value;
+  const need=bet/(pot+bet+bet)*100;
+  const eq= st===2 ? (1-((47-outs)*(46-outs))/(47*46))*100 : outs/46*100;
+  document.getElementById('need').textContent=need.toFixed(1)+'%';
+  document.getElementById('eq').textContent=eq.toFixed(1)+'%';
+  document.getElementById('verdict').textContent = eq>need+0.5?'콜':(Math.abs(eq-need)<=0.5?'경계선':'폴드');
+}
+['pot','bet','outs','street'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+</script>
+</body></html>

@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "무료 5종(0원)은 회원가입 없이 바로, 유료는 실무 키트 33종, 전자책 38종, 4개국어 동화 11편, 4개국어 생활회화 1종, 자격증 수험서 27종, 어학·취업 3종, 신규 분야 3종 — 유료 118종·전체 121종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "무료 5종(0원)은 회원가입 없이 바로, 유료는 실무 키트 33종, 전자책 38종, 4개국어 동화 11편, 4개국어 생활회화 1종, 자격증 수험서 27종, 어학·취업 3종, 신규 분야 3종, 취미·마인드스포츠 6종(바둑 4개 언어·홀덤 2개 언어) — 유료 124종·전체 127종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "가장 많이 찾는 5종을 제목과 가격만 한 줄씩 모았습니다. 아래 유료 118종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 121종입니다.",
+   "top_lede": "가장 많이 찾는 5종을 제목과 가격만 한 줄씩 모았습니다. 아래 유료 124종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 127종입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,11 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 118종(전체 121종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요"
+   "storewide_note": "🔥 유료 124종(전체 127종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "buy_on_whop": "Whop 연간 패스로 받기",
+   "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
+   "view_now": "웹 바로보기 (압축 없이)",
+   "view_note": "폰·태블릿에서 지금 바로 열기"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -82,7 +86,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "Five free kits at $0, then 33 business kits, 38 e-books, 11 four-language fairy tales, the four-language conversation phrasebook and 27 exam-prep sets, 2 language & job sets, 3 new-category sets — 118 paid titles, 121 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "Five free kits at $0, then 33 business kits, 38 e-books, 11 four-language fairy tales, the four-language conversation phrasebook and 27 exam-prep sets, 2 language & job sets, 3 new-category sets, 6 hobby titles (Go in four languages, poker in two) — 124 paid titles, 127 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -139,7 +143,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 118 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 121 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 124 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 127 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -147,7 +151,11 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 118 paid titles (121 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout"
+   "storewide_note": "🔥 All 124 paid titles (127 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "buy_on_whop": "Get it with the Whop annual pass",
+   "buy_note_whop": "Annual all-access · USD · includes this title",
+   "view_now": "Open on the web (no unzip)",
+   "view_note": "Opens right now on a phone or tablet"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -156,7 +164,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "無料5点（0円）は登録なしですぐ、有料は実務キット33種、電子書籍38冊、4か国語の童話11編・4か国語の日常会話1種、資格対策27点、語学・就職3点、新分野3点 — 有料118点・全体121点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "無料5点（0円）は登録なしですぐ、有料は実務キット33種、電子書籍38冊、4か国語の童話11編・4か国語の日常会話1種、資格対策27点、語学・就職3点、新分野3点、趣味・マインドスポーツ6点（囲碁4言語・ポーカー2言語）— 有料124点・全体127点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -213,7 +221,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料118点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体121点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料124点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体127点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -221,7 +229,11 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料118点（全体121点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください"
+   "storewide_note": "🔥 有料124点（全体127点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "buy_on_whop": "Whop年間パスで受け取る",
+   "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
+   "view_now": "ウェブで読む（解凍なし）",
+   "view_note": "スマホ・タブレットですぐ開く"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -230,7 +242,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "5 份 $0 免费试读之外，还有 33 套实务工具、38 本电子书、11 篇四语童话与四语日常会话 1 种、27 份资格考试资料、3 份语言·就业资料与 3 份新领域资料——付费 118 件，共 121 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "5 份 $0 免费试读之外，还有 33 套实务工具、38 本电子书、11 篇四语童话与四语日常会话 1 种、27 份资格考试资料、3 份语言·就业资料与 3 份新领域资料、6 项兴趣·智力运动（围棋 4 种语言·扑克 2 种语言）——付费 124 件，共 127 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -287,7 +299,7 @@ window.STORE = {
    "free_paid_title": "这份免费版之后——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人气 TOP · 发售特价",
-   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。118 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 121 件。",
+   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。124 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 127 件。",
    "top_cta": "查看特价商品",
    "launch_badge": "🔥 发售特价",
    "launch_was": "原价",
@@ -295,7 +307,11 @@ window.STORE = {
    "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
    "sample_all": "全部试听",
    "launch_section_note": "限时特价 · 最终金额以结账页面为准",
-   "storewide_note": "🔥 118 款（共 121 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准"
+   "storewide_note": "🔥 124 款（共 127 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准",
+   "buy_on_whop": "用 Whop 年票取得",
+   "buy_note_whop": "年度全能通行證 · USD · 含本品",
+   "view_now": "線上閱讀（免解壓）",
+   "view_note": "手機·平板立即開啟"
   }
  },
  "cats": {
@@ -460,6 +476,24 @@ window.STORE = {
     "label": "新作实务工具包",
     "blurb": "算店铺·面试·宠物·订阅·搬家的离线 HTML 工具 12 套"
    }
+  },
+  "hobby": {
+   "kr": {
+    "label": "취미 · 마인드스포츠",
+    "blurb": "바둑과 홀덤 — 읽고, 두고, 세는 취미"
+   },
+   "en": {
+    "label": "Hobby & mind sports",
+    "blurb": "Go and poker — read it, play it, count it"
+   },
+   "jp": {
+    "label": "趣味・マインドスポーツ",
+    "blurb": "囲碁とポーカー — 読んで、打って、数える"
+   },
+   "cn": {
+    "label": "興趣·智力運動",
+    "blurb": "圍棋與撲克 — 讀、下、數"
+   }
   }
  },
  "catOrder": [
@@ -469,6 +503,7 @@ window.STORE = {
   "biz",
   "hitbook",
   "health",
+  "hobby",
   "fairy",
   "conv",
   "new"
@@ -527,6 +562,12 @@ window.STORE = {
    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+  },
+  "hobby": {
+   "kr": "취미로 두는 바둑과 홀덤은 배우는 순서가 있습니다. 바둑은 활로에서 계가로, 홀덤은 팟 오즈에서 레인지로 올라갑니다. 이 두 책은 그 순서를 건너뛰지 않고, 중간에 필요한 계산을 도구로 만들어 붙였습니다 — 사활 퍼즐 연습판과 팟 오즈 계산기입니다. 둘 다 오프라인 HTML이라 인터넷이 끊겨도, 폰에서 압축을 풀지 않아도 그대로 열립니다.",
+   "en": "Hobbies have an order. Go goes from liberties to counting; poker goes from pot odds to ranges. These two books keep that order and attach the tool each step needs — a puzzle board and a pot-odds calculator. Both are offline HTML: they open without a connection and without unzipping anything on a phone.",
+   "jp": "趣味には順番があります。囲碁は呼吸点から地合いへ、ポーカーはポットオッズからレンジへ。この二冊はその順番を飛ばさず、必要な計算を道具にして付けました — 詰碁練習盤とポットオッズ計算機です。どちらもオフラインHTMLで、通信が切れても、スマホで解凍しなくてもそのまま開けます。",
+   "cn": "興趣有順序：圍棋從氣到計地，撲克從勝率到範圍。這兩本書不跳過順序，並把每一步需要的計算做成工具——死活棋盤與勝率計算機。兩者都是離線 HTML，沒有網路、手機免解壓也能直接開。"
   }
  },
  "who": {
@@ -583,6 +624,12 @@ window.STORE = {
    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+  },
+  "hobby": {
+   "kr": "규칙은 아는데 다음 한 수에서 멈추는 분 · 아이와 같이 두려는 부모 · 감이 아니라 숫자로 홀덤을 이해하고 싶은 분 · 폰에서 압축 풀지 않고 바로 읽고 싶은 분께 맞습니다. 기원 5급이나 프로 지향, 카지노 체험담을 원하시는 분에게는 맞지 않습니다.",
+   "en": "For people who know the rules and stall at the next move, parents teaching a child, players who want poker as numbers rather than instinct, and anyone who wants it to open on a phone without unzipping. Not for 5-kyu players aiming at dan level, or for readers looking for casino stories.",
+   "jp": "ルールは分かるのに次の一手で止まる方、子どもと打ちたい親、勘ではなく数字でポーカーを理解したい方、スマホで解凍せずに読みたい方に。棋院五級やプロ志望、カジノ体験談を求める方には向きません。",
+   "cn": "適合懂規則卻卡在下一手的人、想教孩子的家長、想用數字而非直覺理解撲克的人，以及想在手機上免解壓直接閱讀的人。不適合以五級為目標或想看賭場故事的人。"
   }
  },
  "offer": {
@@ -20710,6 +20757,1068 @@ window.STORE = {
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
     "cn": "免费试读 ($0)"
+   }
+  },
+  {
+   "id": "go-baduk-kr",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "바둑 입문 — 활로에서 계가까지 14일 (한국 룰)",
+    "en": "Go for Beginners — Korean rules, liberties to counting in 14 days",
+    "jp": "囲碁入門 — 韓国ルール・呼吸点から地合いまで14日",
+    "cn": "圍棋入門 — 韓國規則，從氣到計地 14 天"
+   },
+   "sub": {
+    "kr": "판 그림 40여 장으로 활로·따냄·두 눈·패를 익히고, 클릭해서 푸는 사활 퍼즐 33문제와 계가 연습기, 원어민 해설 MP3 17트랙. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
+    "jp": "図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "40 餘幅圖解學會氣、提子、兩眼與劫，加上 30 餘道可點擊的死活題與計分練習、18 段語音。手機免解壓。"
+   },
+   "hook": {
+    "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 초보가 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다. 이 책은 활로에서 시작해 14장 뒤 계가로 끝납니다.",
+    "en": "Four rules, and almost nobody finishes a game. What blocks a beginner is not the rules but finishing and counting a game — so this course runs from liberties to counting.",
+    "jp": "ルールは四行なのに、一局を打ち切れる人は多くありません。詰まるのはルールではなく、打ち切って地を数えることです。",
+    "cn": "規則只有四條，卻很少有人下完一盤。卡住初學者的不是規則，而是下完並數地。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 56쪽 — 판 그림 40여 장, 사활 33문제, 정답·해설, 부록 A~F",
+     "큰글씨 A5 109쪽 — 본문 14.1pt, 폰 세로에서 확대 없이",
+     "반응형 리더 — 스와이프·방향키 장 넘김, S/M/L, 다크 모드, MP3 17트랙 내장",
+     "사활 퍼즐 33문제 + 계가 연습기 — 클릭 즉시 정오 판정, 한국 룰 6.5집",
+     "해설 MP3 17트랙 17.0분 · EPUB 3.0/2.0.1 (epubcheck 0/0/0)",
+     "보너스 2종 — 1장 치트시트, 14일 트래커 · 구매자 ZIP 27항목 10.7MB"
+    ],
+    "en": [
+     "A4 book, 56 pages — 40+ diagrams, 33 puzzles, answers, appendices A–F",
+     "A5 large print, 109 pages — 14.1pt body text",
+     "Single-file reader — swipe and arrow paging, S/M/L, dark mode, 17 audio tracks built in",
+     "33 life-and-death puzzles + counting board — instant judging, komi 6.5",
+     "17 narrated MP3 tracks (17 min) · EPUB 3.0 and 2.0.1, epubcheck 0/0/0",
+     "Two bonuses (one-page cheat sheet, 14-day tracker) · buyer ZIP 27 items, 10.7 MB"
+    ],
+    "jp": [
+     "A4 本編 56ページ — 図版40点余り、詰碁33問、答えと解説、付録A〜F",
+     "A5 大字 109ページ — 本文14.1pt",
+     "オフラインリーダー — スワイプ・矢印キー、S/M/L、ダークモード、音声17本内蔵",
+     "詰碁33問＋地合い練習機 — クリックで即判定、コミ6.5",
+     "解説音声17本16.0分 · EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "特典2点（1ページ暗記シート・14日トラッカー）· 購入者ZIP 27項目 10.7MB"
+    ],
+    "cn": [
+     "A4 本冊 56 頁 — 40 餘幅圖、33 題、解答、附錄 A~F",
+     "A5 大字 109 頁 — 正文 14.1pt",
+     "單檔閱讀器 — 滑動·方向鍵翻頁、S/M/L、深色模式、內嵌 17 段語音",
+     "33 道死活題＋計分練習 — 點擊即判定、貼 6.5 目",
+     "17 段語音（17 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天追蹤表）· 購買者 ZIP 27 項 10.7MB"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "list_price": {
+    "kr": "₩18,000",
+    "en": "₩18,000",
+    "jp": "₩18,000",
+    "cn": "₩18,000"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/go/baduk-kr/",
+    "en": "https://korenart.kr/go/baduk-kr/",
+    "jp": "https://korenart.kr/go/baduk-kr/",
+    "cn": "https://korenart.kr/go/baduk-kr/"
+   },
+   "spec": {
+    "kr": "A4 56쪽 · 큰글씨 A5 109쪽 · EPUB 2종 · 리더 · 사활 33문제 · MP3 17트랙",
+    "en": "A4 56 pages · A5 large print 109 · 2 EPUBs · reader · 33 puzzles · 17 MP3 tracks",
+    "jp": "A4 56ページ・A5大字109ページ・EPUB 2種・リーダー・詰碁33問・MP3 17本",
+    "cn": "A4 56 頁·A5 大字 109 頁·EPUB 2 種·閱讀器·33 題·MP3 17 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "바둑 입문",
+     "사활 문제 33",
+     "계가 연습",
+     "한국 룰 6.5집",
+     "바둑 독학"
+    ],
+    "en": [
+     "learn to play Go",
+     "life and death puzzles",
+     "counting territory",
+     "komi 6.5",
+     "Go for beginners"
+    ],
+    "jp": [
+     "囲碁 入門",
+     "詰碁",
+     "地合い",
+     "韓国ルール",
+     "囲碁 独学"
+    ],
+    "cn": [
+     "圍棋入門",
+     "死活題",
+     "計地",
+     "韓國規則",
+     "圍棋自學"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/go-baduk-kr-ko-card.webp",
+    "big_kr": "assets/covers/go-baduk-kr-ko.webp",
+    "en": "assets/covers/go-baduk-kr-ko-card.webp",
+    "big_en": "assets/covers/go-baduk-kr-ko.webp",
+    "xjp": "assets/covers/go-baduk-kr-ko-card.webp",
+    "big_xjp": "assets/covers/go-baduk-kr-ko.webp",
+    "xcn": "assets/covers/go-baduk-kr-ko-card.webp",
+    "big_xcn": "assets/covers/go-baduk-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/go-baduk-kr-ko-g1.webp",
+     "assets/previews/go-baduk-kr-ko-g2.webp",
+     "assets/previews/go-baduk-kr-ko-g3.webp"
+    ],
+    "en": [
+     "assets/previews/go-baduk-kr-ko-g1.webp",
+     "assets/previews/go-baduk-kr-ko-g2.webp",
+     "assets/previews/go-baduk-kr-ko-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/go-baduk-kr-ko-g1.webp",
+     "assets/previews/go-baduk-kr-ko-g2.webp",
+     "assets/previews/go-baduk-kr-ko-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/go-baduk-kr-ko-g1.webp",
+     "assets/previews/go-baduk-kr-ko-g2.webp",
+     "assets/previews/go-baduk-kr-ko-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
+   }
+  },
+  {
+   "id": "go-igo-jp",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "囲碁入門 — 호흡점에서 지합까지 14일 (일본 룰)",
+    "en": "Igo for Beginners — Japanese rules, 14 days from liberties to counting",
+    "jp": "囲碁入門 — 呼吸点から地合いまで14日（日本ルール）",
+    "cn": "圍碁入門 — 日本規則，從氣到計地 14 天"
+   },
+   "sub": {
+    "kr": "図版 40여 점으로 호흡점·따냄·두 눈·코우를 익히고, 클릭해서 푸는 詰碁 33문제와 지합 연습기, 해설 음성 17트랙. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-solve life-and-death problems, a counting board and 17 narrated tracks.",
+    "jp": "図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "40 餘幅圖解學習氣、提子、兩眼與劫，33 道可點擊的死活題、計分練習與 17 段語音。"
+   },
+   "hook": {
+    "kr": "규칙은 네 줄인데 한 판을 끝까지 두는 사람은 드뭅니다. 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다.",
+    "en": "Four rules, and almost nobody finishes a game. The blocker is not the rules but finishing and counting.",
+    "jp": "ルールは四行なのに、一局を打ち切れる人は多くありません。詰まるのはルールではなく、打ち切って地を数えることです。",
+    "cn": "規則只有四條，卻很少有人下完一盤。真正卡住的是下完並數地。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 57쪽 — 図版 40여 점, 詰碁 33문제, 정답·해설, 부록 A~G",
+     "큰글씨 A5 110쪽 — 본문 14.1pt",
+     "반응형 리더 — 스와이프·방향키, S/M/L, 다크 모드, 음성 17트랙 내장",
+     "詰碁 33문제 + 지합 연습기 — 클릭 즉시 정오 판정, 일본 룰(地＋アゲハマ, コミ6目半)",
+     "해설 음성 17트랙 16.4분 · EPUB 3.0/2.0.1 (epubcheck 0/0/0)",
+     "보너스 2종 — 1장 암기 시트, 14일 트래커 · 구매자 ZIP 26항목 9.3MB"
+    ],
+    "en": [
+     "A4 book, 57 pages — 40+ diagrams, 33 puzzles, answers, appendices A–G",
+     "A5 large print, 110 pages — 14.1pt body",
+     "Single-file reader — swipe and arrows, S/M/L, dark mode, 17 audio tracks built in",
+     "33 life-and-death problems + counting board — instant judging, Japanese rules (komi 6.5)",
+     "17 narrated tracks (16 min) · EPUB 3.0/2.0.1, epubcheck 0/0/0",
+     "Two bonuses (one-page sheet, 14-day tracker) · buyer ZIP 26 items, 9.3 MB"
+    ],
+    "jp": [
+     "A4 本編 57ページ — 図版40点余り、詰碁33問、答えと解説、付録A〜G",
+     "A5 大字 110ページ — 本文14.1pt",
+     "オフラインリーダー — スワイプ・矢印キー、S/M/L、ダークモード、音声17本内蔵",
+     "詰碁33問＋地合い練習機 — クリックで即判定、日本ルール（地＋アゲハマ・コミ6目半）",
+     "解説音声17本16.4分 · EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "特典2点（1ページ暗記シート・14日トラッカー）· 購入者ZIP 26項目 9.3MB"
+    ],
+    "cn": [
+     "A4 本冊 57 頁 — 40 餘幅圖、33 題、解答、附錄 A~G",
+     "A5 大字 110 頁 — 正文 14.1pt",
+     "單檔閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 17 段語音",
+     "33 道死活題＋計分練習 — 點擊即判定、日本規則（貼 6.5 目）",
+     "17 段語音（16 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天追蹤表）· 購買者 ZIP 26 項 9.3MB"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "list_price": {
+    "kr": "¥1,500",
+    "en": "¥1,500",
+    "jp": "¥1,500",
+    "cn": "¥1,500"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/go/igo-jp/",
+    "en": "https://korenart.kr/go/igo-jp/",
+    "jp": "https://korenart.kr/go/igo-jp/",
+    "cn": "https://korenart.kr/go/igo-jp/"
+   },
+   "spec": {
+    "kr": "A4 57쪽 · 큰글씨 A5 110쪽 · EPUB 2종 · 리더 · 詰碁 33문제 · MP3 17트랙",
+    "en": "A4 57 pages · A5 large print 110 · 2 EPUBs · reader · 33 puzzles · 17 MP3 tracks",
+    "jp": "A4 57ページ・A5大字110ページ・EPUB 2種・リーダー・詰碁33問・音声17本",
+    "cn": "A4 57 頁·A5 大字 110 頁·EPUB 2 種·閱讀器·33 題·語音 17 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "囲碁 入門",
+     "詰碁",
+     "지합",
+     "일본 룰",
+     "囲碁 独学"
+    ],
+    "en": [
+     "igo for beginners",
+     "life and death problems",
+     "counting",
+     "Japanese rules",
+     "tsumego"
+    ],
+    "jp": [
+     "囲碁 入門",
+     "詰碁",
+     "地合い",
+     "日本ルール",
+     "囲碁 独学"
+    ],
+    "cn": [
+     "圍碁入門",
+     "死活題",
+     "計地",
+     "日本規則",
+     "圍碁自學"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/go-igo-jp-ja-card.webp",
+    "big_kr": "assets/covers/go-igo-jp-ja.webp",
+    "en": "assets/covers/go-igo-jp-ja-card.webp",
+    "big_en": "assets/covers/go-igo-jp-ja.webp",
+    "xjp": "assets/covers/go-igo-jp-ja-card.webp",
+    "big_xjp": "assets/covers/go-igo-jp-ja.webp",
+    "xcn": "assets/covers/go-igo-jp-ja-card.webp",
+    "big_xcn": "assets/covers/go-igo-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/go-igo-jp-ja-g1.webp",
+     "assets/previews/go-igo-jp-ja-g2.webp",
+     "assets/previews/go-igo-jp-ja-g3.webp"
+    ],
+    "en": [
+     "assets/previews/go-igo-jp-ja-g1.webp",
+     "assets/previews/go-igo-jp-ja-g2.webp",
+     "assets/previews/go-igo-jp-ja-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/go-igo-jp-ja-g1.webp",
+     "assets/previews/go-igo-jp-ja-g2.webp",
+     "assets/previews/go-igo-jp-ja-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/go-igo-jp-ja-g1.webp",
+     "assets/previews/go-igo-jp-ja-g2.webp",
+     "assets/previews/go-igo-jp-ja-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
+   }
+  },
+  {
+   "id": "go-en",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "Go for Beginners — 영미권판 (komi 6½ + 중국 數子法 비교)",
+    "en": "Go for Beginners — the complete starter course",
+    "jp": "Go for Beginners — 英語圏版（コミ6目半＋数子法比較）",
+    "cn": "Go for Beginners — 英語版（貼 6.5 目，並比較數子法）"
+   },
+   "sub": {
+    "kr": "40여 장의 도해로 활로·따냄·두 눈·패를 익히고, 클릭해서 바로 판정하는 30문제, 계가 연습, 오디오북 18트랙. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "40+ diagrams, 30 interactive puzzles with instant judging, a counting board and an 18-track narration — read on the web, no unzip.",
+    "jp": "図版40点余り、クリック即判定の30問、計分練習、音声18本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "40 餘幅圖、30 道即時判定的死活題、計分練習與 18 段語音。手機免解壓。"
+   },
+   "hook": {
+    "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 이 코스는 활로에서 시작해 계가로 끝납니다.",
+    "en": "Four rules, and almost nobody finishes a game. This course runs from liberties to counting, in fourteen chapters.",
+    "jp": "ルールは四行なのに、一局を打ち切れる人は多くありません。",
+    "cn": "規則只有四條，卻很少有人下完一盤。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 55쪽 — 도해 40여 장, 30문제, 부록 A~E, 14일 계획",
+     "큰글씨 A5 151쪽 — 본문 13.3pt",
+     "단일 파일 리더 — 스와이프·화살표·방향키, S/M/L, 다크 모드, 오디오 18트랙 내장",
+     "30문제 연습판 + 계가 연습 — 클릭 즉시 정오, 힌트·해설",
+     "오디오북 18트랙 9분 42초 · EPUB 3.0 (epubcheck 0/0/0)",
+     "보너스 2종 — 1장 치트시트(PDF·HTML), 14일 트래커 · 구매자 ZIP 28항목 15.1MB"
+    ],
+    "en": [
+     "A4 book, 55 pages — 40+ diagrams, 30 puzzles, appendices A–E, a 14-day plan",
+     "A5 large print, 151 pages — 13.3pt body text",
+     "Single-file reader — swipe, arrow buttons and keys, S/M/L, dark mode, 18 audio tracks embedded",
+     "30-puzzle board + counting practice — instant judging, hints and commentary",
+     "Audiobook, 18 tracks (9 min 42 s) · EPUB 3.0, epubcheck 0/0/0",
+     "Two bonuses (one-page cheat sheet, 14-day tracker) · buyer ZIP 28 items, 15.1 MB"
+    ],
+    "jp": [
+     "A4 本編 55ページ — 図版40点余り、30問、付録A〜E、14日プラン",
+     "A5 大字 151ページ — 本文13.3pt",
+     "単一ファイルリーダー — スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
+     "30問ボード＋計分練習 — 即判定、ヒントと解説",
+     "オーディオブック18本9分42秒 · EPUB 3.0（epubcheck 0/0/0）",
+     "特典2点（1ページ暗記シート・14日トラッカー）· 購入者ZIP 28項目 15.1MB"
+    ],
+    "cn": [
+     "A4 本冊 55 頁 — 40 餘幅圖、30 題、附錄 A~E、14 天計畫",
+     "A5 大字 151 頁 — 正文 13.3pt",
+     "單檔閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
+     "30 題棋盤＋計分練習 — 即時判定、提示與解說",
+     "有聲書 18 段（9 分 42 秒）· EPUB 3.0（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天追蹤表）· 購買者 ZIP 28 項 15.1MB"
+    ]
+   },
+   "price": {
+    "kr": "$4.99",
+    "en": "$4.99",
+    "jp": "$4.99",
+    "cn": "$4.99"
+   },
+   "list_price": {
+    "kr": "$14.99",
+    "en": "$14.99",
+    "jp": "$14.99",
+    "cn": "$14.99"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/go/en/",
+    "en": "https://korenart.kr/go/en/",
+    "jp": "https://korenart.kr/go/en/",
+    "cn": "https://korenart.kr/go/en/"
+   },
+   "spec": {
+    "kr": "A4 55쪽 · 큰글씨 A5 151쪽 · EPUB · 리더 · 30문제 · MP3 18트랙",
+    "en": "A4 55 pages · A5 large print 151 · EPUB · reader · 30 puzzles · 18 MP3 tracks",
+    "jp": "A4 55ページ・A5大字151ページ・EPUB・リーダー・30問・音声18本",
+    "cn": "A4 55 頁·A5 大字 151 頁·EPUB·閱讀器·30 題·語音 18 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "learn to play Go",
+     "Go for beginners",
+     "30 puzzles",
+     "counting territory",
+     "komi 6.5"
+    ],
+    "en": [
+     "learn to play Go",
+     "Go for beginners",
+     "life and death puzzles",
+     "counting territory",
+     "komi 6.5"
+    ],
+    "jp": [
+     "Go 入門",
+     "英語圏版",
+     "詰碁",
+     "地合い",
+     "コミ6目半"
+    ],
+    "cn": [
+     "Go 入門",
+     "英語版",
+     "死活題",
+     "計地",
+     "貼 6.5 目"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/go-en-en-card.webp",
+    "big_kr": "assets/covers/go-en-en.webp",
+    "en": "assets/covers/go-en-en-card.webp",
+    "big_en": "assets/covers/go-en-en.webp",
+    "xjp": "assets/covers/go-en-en-card.webp",
+    "big_xjp": "assets/covers/go-en-en.webp",
+    "xcn": "assets/covers/go-en-en-card.webp",
+    "big_xcn": "assets/covers/go-en-en.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/go-en-en-g1.webp",
+     "assets/previews/go-en-en-g2.webp",
+     "assets/previews/go-en-en-g3.webp"
+    ],
+    "en": [
+     "assets/previews/go-en-en-g1.webp",
+     "assets/previews/go-en-en-g2.webp",
+     "assets/previews/go-en-en-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/go-en-en-g1.webp",
+     "assets/previews/go-en-en-g2.webp",
+     "assets/previews/go-en-en-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/go-en-en-g1.webp",
+     "assets/previews/go-en-en-g2.webp",
+     "assets/previews/go-en-en-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
+   }
+  },
+  {
+   "id": "go-zh",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "圍棋入門完全指南 — 중화권판(번체중문, 數子法)",
+    "en": "The Complete Beginner’s Guide to Go — Traditional Chinese edition",
+    "jp": "圍棋入門完全指南 — 繁体字中国語版（数子法）",
+    "cn": "圍棋入門完全指南 — 從氣到計地 14 天（數子法）"
+   },
+   "sub": {
+    "kr": "40여 폭의 도해로 기·제자·양안·겁을 익히고, 클릭해서 바로 판정하는 30문제, 계분 연습, 18단 음성. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "40+ diagrams, 30 interactive puzzles, scoring practice and 18 narrated tracks in Traditional Chinese.",
+    "jp": "図版40点余り、即判定の30問、計分練習、音声18本。",
+    "cn": "40 餘幅圖解、30 道即時判定死活題、計分練習與 18 段語音。手機免解壓。"
+   },
+   "hook": {
+    "kr": "규칙은 네 줄인데 한 판을 끝까지 두는 사람은 드뭅니다. 이 책은 기에서 시작해 14장 뒤 계지로 끝납니다.",
+    "en": "Four rules, and almost nobody finishes a game. This guide runs from liberties to counting.",
+    "jp": "ルールは四行なのに、一局を打ち切れる人は多くありません。",
+    "cn": "規則只有四條，卻很少有人下完一盤。本書從氣開始，十四章之後以計地結束。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 55쪽 — 도해 40여 폭, 30문제, 부록 A~D",
+     "큰글씨 A5 134쪽 — 본문 13.5pt",
+     "단일 파일 리더 — 스와이프·방향키, S/M/L, 다크 모드, 18단 음성 내장",
+     "30문제 기판 + 계분 연습 — 점격 즉시 판정, 수자법·비목법 병렬",
+     "음성 18단 8분 42초 · EPUB 3.0 (epubcheck 0/0/0)",
+     "부록 2종 — 1장 속기표, 14일 기록표 · 구매자 ZIP 28항목 13.9MB"
+    ],
+    "en": [
+     "A4 book, 55 pages — 40+ diagrams, 30 puzzles, appendices A–D",
+     "A5 large print, 134 pages — 13.5pt body",
+     "Single-file reader — swipe and arrows, S/M/L, dark mode, 18 audio tracks embedded",
+     "30-puzzle board + scoring practice — instant judging, area and territory side by side",
+     "18 narrated tracks (8 min 42 s) · EPUB 3.0, epubcheck 0/0/0",
+     "Two bonuses (one-page sheet, 14-day tracker) · buyer ZIP 28 items, 13.9 MB"
+    ],
+    "jp": [
+     "A4 本編 55ページ — 図版40点余り、30問、付録A〜D",
+     "A5 大字 134ページ — 本文13.5pt",
+     "単一ファイルリーダー — スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
+     "30問ボード＋計分練習 — 即判定、数子法と比目法を並記",
+     "音声18本8分42秒 · EPUB 3.0（epubcheck 0/0/0）",
+     "特典2点（1ページ速査表・14日記録表）· 購入者ZIP 28項目 13.9MB"
+    ],
+    "cn": [
+     "A4 本冊 55 頁 — 40 餘幅圖、30 題、附錄 A~D",
+     "A5 大字 134 頁 — 正文 13.5pt",
+     "單檔閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
+     "30 題棋盤＋計分練習 — 點擊即時判定、數子法與比目法並列",
+     "18 段語音（8 分 42 秒）· EPUB 3.0（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天紀錄表）· 購買者 ZIP 28 項 13.9MB"
+    ]
+   },
+   "price": {
+    "kr": "$4.99",
+    "en": "$4.99",
+    "jp": "$4.99",
+    "cn": "$4.99"
+   },
+   "list_price": {
+    "kr": "$14.99",
+    "en": "$14.99",
+    "jp": "$14.99",
+    "cn": "$14.99"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/go/zh/",
+    "en": "https://korenart.kr/go/zh/",
+    "jp": "https://korenart.kr/go/zh/",
+    "cn": "https://korenart.kr/go/zh/"
+   },
+   "spec": {
+    "kr": "A4 55쪽 · 큰글씨 A5 134쪽 · EPUB · 리더 · 30문제 · 음성 18트랙",
+    "en": "A4 55 pages · A5 large print 134 · EPUB · reader · 30 puzzles · 18 tracks",
+    "jp": "A4 55ページ・A5大字134ページ・EPUB・リーダー・30問・音声18本",
+    "cn": "A4 55 頁·A5 大字 134 頁·EPUB·閱讀器·30 題·語音 18 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "圍棋入門",
+     "死活제",
+     "계지",
+     "수자법",
+     "번체중문"
+    ],
+    "en": [
+     "Go for beginners Chinese",
+     "life and death",
+     "area scoring",
+     "Traditional Chinese",
+     "weiqi"
+    ],
+    "jp": [
+     "囲碁 入門 中国語",
+     "詰碁",
+     "数子法",
+     "繁体字",
+     "weiqi"
+    ],
+    "cn": [
+     "圍棋入門",
+     "死活題",
+     "計地",
+     "數子法",
+     "繁體中文"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/go-zh-zh-card.webp",
+    "big_kr": "assets/covers/go-zh-zh.webp",
+    "en": "assets/covers/go-zh-zh-card.webp",
+    "big_en": "assets/covers/go-zh-zh.webp",
+    "xjp": "assets/covers/go-zh-zh-card.webp",
+    "big_xjp": "assets/covers/go-zh-zh.webp",
+    "xcn": "assets/covers/go-zh-zh-card.webp",
+    "big_xcn": "assets/covers/go-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/go-zh-zh-g1.webp",
+     "assets/previews/go-zh-zh-g2.webp",
+     "assets/previews/go-zh-zh-g3.webp"
+    ],
+    "en": [
+     "assets/previews/go-zh-zh-g1.webp",
+     "assets/previews/go-zh-zh-g2.webp",
+     "assets/previews/go-zh-zh-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/go-zh-zh-g1.webp",
+     "assets/previews/go-zh-zh-g2.webp",
+     "assets/previews/go-zh-zh-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/go-zh-zh-g1.webp",
+     "assets/previews/go-zh-zh-g2.webp",
+     "assets/previews/go-zh-zh-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
+   }
+  },
+  {
+   "id": "poker-holdem-kr",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "텍사스 홀덤 포커 전략 — 팟 오즈·아웃츠·포지션 레인지 완전판",
+    "en": "Texas Hold'em Strategy — pot odds, outs and ranges (Korean edition)",
+    "jp": "テキサスホールデム ポーカー戦略 — ポットオッズ・アウツ・レンジ（韓国語版）",
+    "cn": "德州撲克策略 — 勝率·出牌數·位置範圍（韓文版）"
+   },
+   "sub": {
+    "kr": "필요 승률 5단계, 8개 사이즈 가격표, MDF·SPR, 6개 포지션 레인지, 포스트플럽·리버 판단을 A4 60쪽에. 팟 오즈 계산기·큰글씨 PDF·오디오 18트랙. 폰에서는 압축 없이.",
+    "en": "A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges and river decisions in 60 pages — with a calculator and 18 audio tracks.",
+    "jp": "必要勝率5段階、8サイズの価格表、MDF・SPR、6ポジションのレンジ、リバー判断をA4 60ページに。",
+    "cn": "五步勝率流程、8 種下注尺度、MDF 與 SPR、六個位置範圍、河牌判斷，共 60 頁。"
+   },
+   "hook": {
+    "kr": "홀덤에서 돈을 잃는 방식은 대개 같습니다 — 콜 금액과 팟의 비율을 보지 않고, 아웃츠를 세지 않고 베팅합니다. 이 책은 그 둘을 숫자로 바꿔 35개 장 전체에 깔았습니다.",
+    "en": "Players lose the same way: calling without comparing the bet to the pot, betting without counting outs. This book turns both into numbers and builds 35 chapters on them.",
+    "jp": "負ける理由はたいてい同じ — コール額とポットの比を見ず、アウツを数えずに賭ける。",
+    "cn": "輸錢的方式通常一樣：不看跟注與底池的比例、不數出牌數就下注。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 60쪽 — 35개 장 + 부록 7, 표 40여 개, 레인지 매트릭스 6종",
+     "큰글씨 A5 150쪽 — 본문 13.6pt, 행간 1.95",
+     "반응형 리더 — 스와이프·화살표·방향키, S/M/L, 다크 모드, 오디오 18개 내장",
+     "팟 오즈·아웃츠 계산기 — 필요 승률 vs 실제 승률, 콜 EV, 콜/폴드 판정, 6개 레인지, 복기 메모",
+     "오디오북 18트랙 18.8분 · EPUB 3.0/2.0.1 (epubcheck 0/0/0)",
+     "보너스 2종 — 1장 치트시트, 14일 복기 트래커 · 구매자 ZIP 13.2MB"
+    ],
+    "en": [
+     "A4 book, 60 pages — 35 chapters, seven appendices, 40+ tables, six range matrices",
+     "A5 large print, 150 pages — 13.6pt body, 1.95 line height",
+     "Single-file reader — swipe and arrows, S/M/L, dark mode, 18 audio players",
+     "Pot-odds and outs calculator — required vs actual equity, EV of the call, verdict, six ranges, review log",
+     "Audiobook, 18 tracks (18 min 48 s) · EPUB 3.0/2.0.1, epubcheck 0/0/0",
+     "Two bonuses (one-page cheat sheet, 14-day tracker) · buyer ZIP 13.2 MB"
+    ],
+    "jp": [
+     "A4 本編 60ページ — 35章＋付録7、表40余り、レンジ行列6種",
+     "A5 大字 150ページ — 本文13.6pt",
+     "リーダー — スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
+     "ポットオッズ・アウツ計算機 — 必要勝率と実勝率、コールEV、判定、6レンジ",
+     "オーディオブック18本18.8分 · EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "特典2点（1ページシート・14日トラッカー）· 購入者ZIP 13.2MB"
+    ],
+    "cn": [
+     "A4 本冊 60 頁 — 35 章＋附錄 7、40 餘張表、6 組範圍矩陣",
+     "A5 大字 150 頁 — 正文 13.6pt",
+     "閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
+     "勝率·出牌計算機 — 需要勝率與實際勝率、跟注 EV、判定、6 組範圍",
+     "有聲書 18 段（18.8 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天複盤表）· 購買者 ZIP 13.2MB"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "list_price": {
+    "kr": "₩18,000",
+    "en": "₩18,000",
+    "jp": "₩18,000",
+    "cn": "₩18,000"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/holdem/kr/",
+    "en": "https://korenart.kr/holdem/kr/",
+    "jp": "https://korenart.kr/holdem/kr/",
+    "cn": "https://korenart.kr/holdem/kr/"
+   },
+   "spec": {
+    "kr": "A4 60쪽 · 큰글씨 A5 150쪽 · EPUB 2종 · 리더 · 팟 오즈 계산기 · MP3 18트랙",
+    "en": "A4 60 pages · A5 large print 150 · 2 EPUBs · reader · pot-odds calculator · 18 MP3 tracks",
+    "jp": "A4 60ページ・A5大字150ページ・EPUB 2種・リーダー・計算機・音声18本",
+    "cn": "A4 60 頁·A5 大字 150 頁·EPUB 2 種·閱讀器·計算機·語音 18 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "텍사스 홀덤",
+     "홀덤 전략",
+     "팟 오즈",
+     "아웃츠",
+     "포지션 레인지"
+    ],
+    "en": [
+     "Texas Hold'em Korean",
+     "pot odds",
+     "outs",
+     "position ranges",
+     "poker strategy"
+    ],
+    "jp": [
+     "テキサスホールデム",
+     "ポットオッズ",
+     "アウツ",
+     "レンジ",
+     "韓国語版"
+    ],
+    "cn": [
+     "德州撲克",
+     "勝率",
+     "出牌數",
+     "位置範圍",
+     "韓文版"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/poker-holdem-kr-ko-card.webp",
+    "big_kr": "assets/covers/poker-holdem-kr-ko.webp",
+    "en": "assets/covers/poker-holdem-kr-ko-card.webp",
+    "big_en": "assets/covers/poker-holdem-kr-ko.webp",
+    "xjp": "assets/covers/poker-holdem-kr-ko-card.webp",
+    "big_xjp": "assets/covers/poker-holdem-kr-ko.webp",
+    "xcn": "assets/covers/poker-holdem-kr-ko-card.webp",
+    "big_xcn": "assets/covers/poker-holdem-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/poker-holdem-kr-ko-g1.webp",
+     "assets/previews/poker-holdem-kr-ko-g2.webp",
+     "assets/previews/poker-holdem-kr-ko-g3.webp"
+    ],
+    "en": [
+     "assets/previews/poker-holdem-kr-ko-g1.webp",
+     "assets/previews/poker-holdem-kr-ko-g2.webp",
+     "assets/previews/poker-holdem-kr-ko-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/poker-holdem-kr-ko-g1.webp",
+     "assets/previews/poker-holdem-kr-ko-g2.webp",
+     "assets/previews/poker-holdem-kr-ko-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/poker-holdem-kr-ko-g1.webp",
+     "assets/previews/poker-holdem-kr-ko-g2.webp",
+     "assets/previews/poker-holdem-kr-ko-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
+   }
+  },
+  {
+   "id": "poker-holdem-en",
+   "cat": "hobby",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "Texas Hold'em Strategy — 영미권판 (팟 오즈·아웃츠·포지션 레인지)",
+    "en": "Texas Hold'em Strategy — pot odds, outs and position ranges",
+    "jp": "Texas Hold'em Strategy — 英語圏版（ポットオッズ・アウツ・レンジ）",
+    "cn": "Texas Hold'em Strategy — 英語版（勝率·出牌數·位置範圍）"
+   },
+   "sub": {
+    "kr": "필요 승률 5단계, MDF·SPR, 6개 포지션 레인지, 12개 계산 예제와 연습 20문항. 팟 오즈 계산기·큰글씨 153쪽·오디오 18트랙. 폰에서는 압축 없이.",
+    "en": "A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges, 12 worked examples and 20 practice questions — with a calculator and 18 tracks.",
+    "jp": "必要勝率5段階、MDF・SPR、6レンジ、計算例12・練習20問。",
+    "cn": "五步勝率流程、MDF 與 SPR、六個位置範圍、12 個計算範例與 20 道練習。"
+   },
+   "hook": {
+    "kr": "홀덤에서 돈을 잃는 방식은 대개 같습니다 — 콜 금액과 팟의 비율을 보지 않고 베팅합니다. 이 책은 그것을 숫자로 바꿉니다.",
+    "en": "Players lose the same way: calling without comparing the bet to the pot. This manual turns every decision into a number.",
+    "jp": "負ける理由はたいてい同じ — コール額とポットの比を見ずに賭ける。",
+    "cn": "輸錢的方式通常一樣：不看跟注與底池的比例就下注。"
+   },
+   "inside": {
+    "kr": [
+     "A4 본책 60쪽 — 35개 장 + 부록 7, 표 40여 개, 레인지 매트릭스 6종",
+     "큰글씨 A5 153쪽 — 본문 13.6pt, 행간 1.95",
+     "단일 파일 리더 — 스와이프·방향키, S/M/L, 다크 모드, 오디오 18개 내장",
+     "팟 오즈·아웃츠 계산기 — 필요 승률 vs 실제 승률, 콜 EV, 판정, 6개 레인지, 복기 로그",
+     "오디오북 18트랙 14분 42초 · EPUB 3.0 (epubcheck 0/0/0)",
+     "보너스 2종 — 1장 치트시트, 14일 복기 트래커 · 구매자 ZIP 10.1MB"
+    ],
+    "en": [
+     "A4 book, 60 pages — 35 chapters, seven appendices, 40+ tables, six range matrices",
+     "A5 large print, 153 pages — 13.6pt body, 1.95 line height",
+     "Single-file reader — swipe and arrows, S/M/L, dark mode, 18 audio players",
+     "Pot-odds and outs calculator — required vs actual equity, EV of the call, verdict, six ranges, review log",
+     "Audiobook, 18 tracks (14 min 42 s) · EPUB 3.0, epubcheck 0/0/0",
+     "Two bonuses (one-page cheat sheet, 14-day tracker) · buyer ZIP 10.1 MB"
+    ],
+    "jp": [
+     "A4 本編 60ページ — 35章＋付録7、表40余り、レンジ行列6種",
+     "A5 大字 153ページ — 本文13.6pt",
+     "リーダー — スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
+     "ポットオッズ・アウツ計算機 — 必要勝率と実勝率、コールEV、判定、6レンジ",
+     "オーディオブック18本14分42秒 · EPUB 3.0（epubcheck 0/0/0）",
+     "特典2点（1ページシート・14日トラッカー）· 購入者ZIP 10.1MB"
+    ],
+    "cn": [
+     "A4 本冊 60 頁 — 35 章＋附錄 7、40 餘張表、6 組範圍矩陣",
+     "A5 大字 153 頁 — 正文 13.6pt",
+     "閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
+     "勝率·出牌計算機 — 需要勝率與實際勝率、跟注 EV、判定、6 組範圍",
+     "有聲書 18 段（14 分 42 秒）· EPUB 3.0（epubcheck 0/0/0）",
+     "附贈 2 件（單頁速查表、14 天複盤表）· 購買者 ZIP 10.1MB"
+    ]
+   },
+   "price": {
+    "kr": "$4.99",
+    "en": "$4.99",
+    "jp": "$4.99",
+    "cn": "$4.99"
+   },
+   "list_price": {
+    "kr": "$14.99",
+    "en": "$14.99",
+    "jp": "$14.99",
+    "cn": "$14.99"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+   },
+   "buy": {
+    "kr": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "en": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "jp": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    },
+    "cn": {
+     "store": "whop",
+     "url": "https://whop.com/solobiz-tools/all-83-titles-annual-pass"
+    }
+   },
+   "view": {
+    "kr": "https://korenart.kr/holdem/en/",
+    "en": "https://korenart.kr/holdem/en/",
+    "jp": "https://korenart.kr/holdem/en/",
+    "cn": "https://korenart.kr/holdem/en/"
+   },
+   "spec": {
+    "kr": "A4 60쪽 · 큰글씨 A5 153쪽 · EPUB · 리더 · 팟 오즈 계산기 · MP3 18트랙",
+    "en": "A4 60 pages · A5 large print 153 · EPUB · reader · pot-odds calculator · 18 MP3 tracks",
+    "jp": "A4 60ページ・A5大字153ページ・EPUB・リーダー・計算機・音声18本",
+    "cn": "A4 60 頁·A5 大字 153 頁·EPUB·閱讀器·計算機·語音 18 段"
+   },
+   "launch": true,
+   "kw": {
+    "kr": [
+     "Texas Holdem",
+     "팟 오즈 계산기",
+     "아웃츠",
+     "포지션 레인지",
+     "영미권판"
+    ],
+    "en": [
+     "Texas Hold'em strategy",
+     "pot odds calculator",
+     "counting outs",
+     "position ranges",
+     "MDF and SPR"
+    ],
+    "jp": [
+     "テキサスホールデム",
+     "ポットオッズ",
+     "アウツ",
+     "レンジ",
+     "英語圏版"
+    ],
+    "cn": [
+     "德州撲克",
+     "勝率計算",
+     "出牌數",
+     "位置範圍",
+     "英文版"
+    ]
+   },
+   "cover": {
+    "kr": "assets/covers/poker-holdem-en-en-card.webp",
+    "big_kr": "assets/covers/poker-holdem-en-en.webp",
+    "en": "assets/covers/poker-holdem-en-en-card.webp",
+    "big_en": "assets/covers/poker-holdem-en-en.webp",
+    "xjp": "assets/covers/poker-holdem-en-en-card.webp",
+    "big_xjp": "assets/covers/poker-holdem-en-en.webp",
+    "xcn": "assets/covers/poker-holdem-en-en-card.webp",
+    "big_xcn": "assets/covers/poker-holdem-en-en.webp"
+   },
+   "previews": {
+    "kr": [
+     "assets/previews/poker-holdem-en-en-g1.webp",
+     "assets/previews/poker-holdem-en-en-g2.webp",
+     "assets/previews/poker-holdem-en-en-g3.webp"
+    ],
+    "en": [
+     "assets/previews/poker-holdem-en-en-g1.webp",
+     "assets/previews/poker-holdem-en-en-g2.webp",
+     "assets/previews/poker-holdem-en-en-g3.webp"
+    ],
+    "jp": [
+     "assets/previews/poker-holdem-en-en-g1.webp",
+     "assets/previews/poker-holdem-en-en-g2.webp",
+     "assets/previews/poker-holdem-en-en-g3.webp"
+    ],
+    "cn": [
+     "assets/previews/poker-holdem-en-en-g1.webp",
+     "assets/previews/poker-holdem-en-en-g2.webp",
+     "assets/previews/poker-holdem-en-en-g3.webp"
+    ]
+   },
+   "catLabel": {
+    "kr": "취미 · 마인드스포츠",
+    "en": "Hobby & mind sports",
+    "jp": "趣味・マインドスポーツ",
+    "cn": "興趣·智力運動"
    }
   }
  ]

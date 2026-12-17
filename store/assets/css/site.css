@@ -470,3 +470,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .howto__row--life{background:#fdf3e3;border-color:#e9cf9c;color:#5b4a24;font-weight:700}
 .howto__row--life b{color:#3f3213}
 @media(max-width:520px){.howto__row{flex-direction:column;gap:3px}}
+
+/* 2026-12-17 모바일 375px 가로 넘침 방지 — 긴 일본어·중국어 키워드 칩과 묶음팩 카드 */
+.kwchip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bundlegrid>.bundle,.grid>*{min-width:0}
+
+/* 2026-12-17 상품 상세(ja 등) 가로 넘침 방지 — 그리드 항목이 min-content에 끌려 커지지 않게 */
+.pdone>*{min-width:0}
+.pdone__media img{max-width:100%}
+
+/* 2026-12-17 일본어·중국어 페이지는 글자 단위 줄바꿈 허용(한국어 keep-all 유지) */
+html[lang="ja"] body,html[lang="zh-Hans"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:strict}
+/* 2026-12-17 무료 페이지 파트너 블록 가로 넘침 방지 */
+.wrap>.partner,.wrap>section{min-width:0;box-sizing:border-box}
+.partner{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.pbtns .pb,.plinks .pc{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.partner,.partner>*,.partner section,.partner section>*{min-width:0;max-width:100%;box-sizing:border-box}

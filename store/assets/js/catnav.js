@@ -7,25 +7,29 @@
 
   var L = {
     ko: { all: "전체", cert: "🎓 자격증·공무원", lang: "🎧 어학·취업", ebook: "📘 돈·재테크·전자책",
-          kit: "🛠 실무 웹툴·키트", life: "🐾 생활·반려동물·건강", fairy: "🧒 4개국어 동화·오디오북",
+          kit: "🛠 실무 웹툴·키트", life: "🐾 생활·반려동물·건강", hobby: "🎴 취미·마인드스포츠",
+          fairy: "🧒 4개국어 동화·오디오북",
           free: "🎁 무료 체험판", passes: "💎 월·연간 구독", bundle: "📦 묶음팩",
           aria: "상품 대분류" },
     en: { all: "All", cert: "🎓 Exam prep + CBT", lang: "🎧 Language & jobs", ebook: "📘 Money · investing · e-books",
-          kit: "🧰 Tool kits", life: "🐾 Life · pets · health", fairy: "🎧 Tales & audio",
+          kit: "🧰 Tool kits", life: "🐾 Life · pets · health", hobby: "🎴 Hobby & mind sports",
+          fairy: "🎧 Tales & audio",
           free: "🎁 Free samples", passes: "💎 Passes", bundle: "📦 Bundles",
           aria: "Product categories" },
     ja: { all: "すべて", cert: "🎓 2027 資格+CBT", lang: "🎧 語学・就職", ebook: "📘 お金・投資・電子書籍",
-          kit: "🧰 実務ツールキット", life: "🐾 生活・ペット・健康", fairy: "🎧 童話・オーディオ",
+          kit: "🧰 実務ツールキット", life: "🐾 生活・ペット・健康", hobby: "🎴 趣味・マインドスポーツ",
+          fairy: "🎧 童話・オーディオ",
           free: "🎁 無料お試し", passes: "💎 サブスク", bundle: "📦 セット",
           aria: "商品カテゴリ" },
     zh: { all: "全部", cert: "🎓 2027 資格考試+CBT", lang: "🎧 外語·就業", ebook: "📘 理財·投資·電子書",
-          kit: "🧰 實務工具包", life: "🐾 生活·寵物·健康", fairy: "🎧 童話·有聲書",
+          kit: "🧰 實務工具包", life: "🐾 生活·寵物·健康", hobby: "🎴 興趣·智力運動",
+          fairy: "🎧 童話·有聲書",
           free: "🎁 免費試讀", passes: "💎 會員訂閱", bundle: "📦 套裝",
           aria: "商品分類" }
   };
 
   /* 확정 순서 — 잘 팔리는 대분류부터: 자격증·공무원 → 어학·취업 → 전자책 → 실무 키트 → 생활·반려동물·건강 → 동화·오디오북 → 무료 → 구독 */
-  var ORDER = ["all", "cert", "lang", "ebook", "kit", "life", "fairy", "free", "passes", "bundle"];
+  var ORDER = ["all", "cert", "lang", "ebook", "kit", "life", "hobby", "fairy", "free", "passes", "bundle"];
 
   /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
   var GROUP_CATS = {
@@ -34,6 +38,7 @@
     ebook: ["biz", "hitbook", "new"],
     kit: ["kit", "hitkit", "new-kit"],
     life: ["health"],
+    hobby: ["hobby"],
     fairy: ["fairy"]
   };
 
@@ -45,6 +50,7 @@
     ebooks: "ebook", guide: "ebook", guides: "ebook",
     kit: "kit", hitkit: "kit", "new-kit": "kit",
     life: "life", health: "life", food: "life", pet: "life", care: "life",
+    hobby: "hobby", go: "hobby", igo: "hobby", baduk: "hobby", holdem: "hobby", poker: "hobby",
     fairy: "fairy", fairytale: "fairy", audio: "fairy",
     bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
@@ -56,6 +62,7 @@
     if (/career|toeic|ncs|lang|conv/.test(id)) return "lang";
     if (/kit|tool/.test(id)) return "kit";
     if (/health|pet|life|food/.test(id)) return "life";
+    if (/hobby|poker|holdem|baduk|^go$/.test(id)) return "hobby";
     if (/fairy|audio|story|tale/.test(id)) return "fairy";
     if (/free|sample/.test(id)) return "free";
     if (/bundle|pass|subscri/.test(id)) return "bundle";
@@ -157,10 +164,10 @@
     return n;
   }
   function computeCounts() {
-    var c = { all: 0, cert: 0, lang: 0, ebook: 0, kit: 0, life: 0, fairy: 0, free: 0, passes: 0, bundle: 0 };
+    var c = { all: 0, cert: 0, lang: 0, ebook: 0, kit: 0, life: 0, hobby: 0, fairy: 0, free: 0, passes: 0, bundle: 0 };
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
-      ["free", "lang", "ebook", "kit", "life", "fairy"].forEach(function (g) {
+      ["free", "lang", "ebook", "kit", "life", "hobby", "fairy"].forEach(function (g) {
         var cats = GROUP_CATS[g] || [];
         c[g] = prods.filter(function (p) { return cats.indexOf(p.cat) !== -1; }).length;
       });
@@ -336,6 +343,7 @@
     ebooks: "ebook", guide: "ebook", guides: "ebook",
     kit: "kit", hitkit: "kit", "new-kit": "kit",
     life: "life", health: "life", food: "life", pet: "life",
+    hobby: "hobby", go: "hobby", baduk: "hobby", holdem: "hobby", poker: "hobby",
     fairy: "fairy", fairytale: "fairy", audio: "fairy",
     bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
