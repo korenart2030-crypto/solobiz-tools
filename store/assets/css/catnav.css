@@ -68,3 +68,6 @@
   .brand__text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:430px){ .brand__text{display:none} }
+
+/* 앵커(#free #kit #biz …)와 대분류 이동이 sticky 헤더에 가리지 않게 */
+main [id]{scroll-margin-top:calc(var(--hdr,60px) + 12px)}

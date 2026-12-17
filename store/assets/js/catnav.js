@@ -256,8 +256,12 @@
 
   function scrollToEl(el) {
     if (!el) return;
-    var y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 10;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    /* scroll-margin-top(catnav.css)이 sticky 헤더 높이만큼 띄워 준다 */
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) {
+      var y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 12;
+      window.scrollTo(0, Math.max(0, y));
+    }
   }
 
   function doScroll() {
@@ -305,8 +309,12 @@
       var el = document.getElementById(decodeURIComponent(href.slice(1)));
       if (!el || !groupOfElement(el)) return;
       reveal(el);
-      e.preventDefault();
-      scrollToEl(el);
+      /* 기본 앵커 이동을 그대로 쓰면 브라우저가 한 번만 부드럽게 굴러간다.
+         필터 때문에 위치가 어긋났을 때만 한 번 더 맞춰 준다. */
+      window.setTimeout(function () {
+        var r = el.getBoundingClientRect();
+        if (Math.abs(r.top - headerHeight() - 12) > 80) scrollToEl(el);
+      }, 700);
     }, true);
     window.addEventListener("hashchange", function () {
       var h = location.hash || "";
