@@ -1,0 +1,383 @@
+/* SoloBiz Tools — 상단 대분류(category) 바
+   어느 스토어 페이지에서든 헤더 바로 아래에 대분류 탭을 붙이고,
+   대분류를 고르면 그 대분류 섹션만 남기고 나머지는 숨긴다. '전체'면 모두 다시 보인다.
+   정적 페이지(ko/en/ja/zh)는 h2.cathead 블록을, 동적 스토어(index.html)는 #store 그리드를 걸러 낸다. */
+(function () {
+  "use strict";
+
+  var L = {
+    ko: { all: "전체", free: "🎁 무료 체험판", cert: "🎓 2027 자격증+CBT", kit: "🧰 실무 웹툴·키트",
+          book: "📘 전자책·가이드", audio: "🎧 동화·회화 오디오북", bundle: "📦 묶음팩·구독",
+          aria: "상품 대분류" },
+    en: { all: "All", free: "🎁 Free samples", cert: "🎓 2027 Exam prep + CBT", kit: "🧰 Tool kits",
+          book: "📘 E-books & guides", audio: "🎧 Tales & conversation", bundle: "📦 Bundles & passes",
+          aria: "Product categories" },
+    ja: { all: "すべて", free: "🎁 無料お試し", cert: "🎓 2027 資格+CBT", kit: "🧰 実務ツールキット",
+          book: "📘 電子書籍・ガイド", audio: "🎧 童話・会話オーディオ", bundle: "📦 セット・パス",
+          aria: "商品カテゴリ" },
+    zh: { all: "全部", free: "🎁 免费试读", cert: "🎓 2027 资格考试+CBT", kit: "🧰 实务工具包",
+          book: "📘 电子书·指南", audio: "🎧 童话·会话有声书", bundle: "📦 套装·订阅",
+          aria: "商品分类" }
+  };
+
+  var ORDER = ["all", "free", "cert", "kit", "book", "audio", "bundle"];
+
+  /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
+  var GROUP_CATS = {
+    free: ["free"],
+    kit: ["kit", "hitkit"],
+    book: ["biz", "hitbook", "health", "new"],
+    audio: ["fairy", "conv"]
+  };
+
+  var ID_GROUP = {
+    free: "free", sample: "free", samples: "free",
+    cert: "cert", certs: "cert",
+    kit: "kit", hitkit: "kit",
+    biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
+    guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
+    fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
+    bundle: "bundle", bundles: "bundle", passes: "bundle", pass: "bundle", subscription: "bundle"
+  };
+
+  function groupOfId(id) {
+    id = String(id || "").toLowerCase();
+    if (ID_GROUP[id]) return ID_GROUP[id];
+    if (/cert|exam|cbt/.test(id)) return "cert";
+    if (/kit|tool/.test(id)) return "kit";
+    if (/fairy|conv|audio|story|tale|lang/.test(id)) return "audio";
+    if (/free|sample/.test(id)) return "free";
+    if (/bundle|pass|subscri/.test(id)) return "bundle";
+    if (/book|biz|health|food|new|guide|read/.test(id)) return "book";
+    if (window.console && console.warn) console.warn("[catnav] unknown section id:", id);
+    return "book";
+  }
+
+  var state = { cat: "all", loc: "ko", units: [], dyn: false, bar: null, header: null };
+
+  /* ------------------------------------------------ helpers */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function detectLoc() {
+    var l = String(document.documentElement.getAttribute("lang") || "ko").toLowerCase();
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("ja") === 0) return "ja";
+    if (l.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+  function t(key) { return (L[state.loc] || L.ko)[key] || L.ko[key] || key; }
+  function headerHeight() {
+    return state.header ? state.header.getBoundingClientRect().height : 0;
+  }
+
+  /* ------------------------------------------------ units (what gets filtered) */
+  function buildUnits() {
+    state.units = [];
+    var main = document.querySelector("main");
+    if (!main) return;
+    each(main.children, function (sec) {
+      if (sec.tagName !== "SECTION") return;
+      var id = String(sec.id || "").toLowerCase();
+      if (sec.classList.contains("hero") || sec.classList.contains("partner") || id === "partner") return;
+      if (sec.classList.contains("store")) { buildStore(sec); return; }
+      var g = null;
+      if (id === "cert") g = "cert";
+      else if (id === "free" || sec.classList.contains("freeshow")) g = "free";
+      else if (id === "passes" || sec.classList.contains("bundles")) g = "bundle";
+      else if (id === "top" || sec.classList.contains("top5")) g = "featured";
+      else if (id) g = groupOfId(id);
+      state.units.push({ el: sec, group: g, kind: "section" });
+    });
+  }
+
+  function buildStore(sec) {
+    var hasBlocks = !!sec.querySelector("h2.cathead");
+    if (!hasBlocks) {
+      /* 동적 스토어: #store 그리드를 app.js 그룹 필터로 넘긴다 */
+      state.dyn = true;
+      state.units.push({ el: sec, group: "store", kind: "section" });
+      return;
+    }
+    var wrap = sec.querySelector(".wrap") || sec;
+    var cur = null;
+    each(wrap.children, function (el) {
+      if (el.tagName === "H2" && el.classList.contains("cathead")) {
+        cur = { kind: "block", els: [el], group: groupOfId(el.id), id: el.id };
+        state.units.push(cur);
+      } else if (cur) {
+        cur.els.push(el);
+      }
+    });
+    state.units.push({ el: sec, group: "store-static", kind: "container" });
+  }
+
+  function hideEl(el, hide) {
+    if (!el) return;
+    if (hide) el.classList.add("catnav-hide");
+    else el.classList.remove("catnav-hide");
+  }
+  function setUnit(u, show) {
+    if (u.kind === "block") each(u.els, function (el) { hideEl(el, !show); });
+    else hideEl(u.el, !show);
+  }
+  function isHidden(el) { return !!(el && el.classList.contains("catnav-hide")); }
+
+  /* ------------------------------------------------ counts */
+  function countHrefs(els, acc) {
+    each(els, function (el) {
+      each(el.querySelectorAll("a.card[href]"), function (a) {
+        var h = a.getAttribute("href");
+        if (!h) return;
+        acc[h] = 1;
+      });
+    });
+  }
+  function computeCounts() {
+    var c = { all: 0, free: 0, cert: 0, kit: 0, book: 0, audio: 0, bundle: 0 };
+    var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
+    if (prods) {
+      ["free", "kit", "book", "audio"].forEach(function (g) {
+        var cats = GROUP_CATS[g] || [];
+        c[g] = prods.filter(function (p) { return cats.indexOf(p.cat) !== -1; }).length;
+      });
+      var certSec = document.getElementById("cert");
+      if (certSec) { var s = {}; countHrefs([certSec], s); c.cert = Object.keys(s).length; }
+      c.bundle = document.querySelectorAll("#passes .bundle, #bundles .bundle, .bundle").length;
+      c.all = prods.length + c.cert;
+      return c;
+    }
+    var byGroup = {};
+    state.units.forEach(function (u) {
+      if (!u.group || u.group === "featured" || u.group === "store-static" || u.group === "store") return;
+      var els = (u.kind === "block") ? u.els : [u.el];
+      byGroup[u.group] = (byGroup[u.group] || []).concat(els);
+    });
+    var allSet = {};
+    ORDER.forEach(function (g) {
+      if (g === "all" || !byGroup[g]) return;
+      if (g === "bundle") {
+        var n = 0;
+        each(byGroup[g], function (el) { n += el.querySelectorAll(".bundle").length; });
+        c.bundle = n;
+        return;
+      }
+      var set = {};
+      countHrefs(byGroup[g], set);
+      Object.keys(set).forEach(function (k) { allSet[k] = 1; });
+      c[g] = Object.keys(set).length;
+    });
+    c.all = Object.keys(allSet).length;
+    return c;
+  }
+
+  /* ------------------------------------------------ bar */
+  function buildBar() {
+    if (!state.bar) return;
+    var counts = computeCounts();
+    var html = ORDER.map(function (cat) {
+      var n = counts[cat] || 0;
+      if (cat !== "all" && !n) return "";
+      return '<button type="button" class="catnav__btn" data-cat="' + cat + '" aria-pressed="' +
+        (state.cat === cat ? "true" : "false") + '">' + esc(t(cat)) +
+        '<em>' + n + "</em></button>";
+    }).join("");
+    state.bar.innerHTML = html;
+    if (state.nav) state.nav.setAttribute("aria-label", t("aria"));
+    if (state.cat !== "all" && !counts[state.cat]) { state.cat = "all"; apply(false); }
+  }
+
+  function mountBar() {
+    state.header = document.querySelector(".topbar") || document.querySelector("header");
+    var nav = document.createElement("nav");
+    nav.className = "catnav";
+    nav.setAttribute("aria-label", t("aria"));
+    nav.innerHTML = '<div class="catnav__inner"></div>';
+    var row = nav.querySelector(".catnav__inner");
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-cat]") : null;
+      if (!b) return;
+      var cat = b.getAttribute("data-cat");
+      state.cat = (cat === state.cat && cat !== "all") ? "all" : cat;
+      apply(true);
+      var on = state.bar.querySelector('button[data-cat="' + state.cat + '"]');
+      if (on && on.scrollIntoView) {
+        try { on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (err) {}
+      }
+    });
+    if (state.header && state.header.parentNode) state.header.appendChild(nav);
+    else document.body.insertBefore(nav, document.body.firstChild);
+    state.nav = nav;
+    state.bar = row;
+  }
+
+  /* ------------------------------------------------ filtering */
+  function apply(scroll) {
+    var cat = state.cat;
+    var dynGroup = null;
+    state.units.forEach(function (u) {
+      if (u.group === null) { setUnit(u, true); return; }
+      if (u.group === "featured") { setUnit(u, cat === "all"); return; }
+      if (u.group === "store-static") return;
+      if (u.group === "store") {
+        var cats = GROUP_CATS[cat] || [];
+        /* 무료는 #free 섹션이 따로 있으니 스토어 그리드는 숨긴다(중복 방지) */
+        var show = (cat === "all") || (cats.length > 0 && cat !== "free");
+        setUnit(u, show);
+        if (show) dynGroup = (cat === "all") ? null : cats;
+        return;
+      }
+      setUnit(u, cat === "all" || u.group === cat);
+    });
+    state.units.forEach(function (u) {
+      if (u.group !== "store-static") return;
+      var any = state.units.some(function (b) { return b.kind === "block" && !isHidden(b.els[0]); });
+      setUnit(u, any);
+    });
+    if (state.dyn && typeof window.solobizSetGroup === "function") window.solobizSetGroup(dynGroup);
+    each(state.bar ? state.bar.children : [], function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.cat ? "true" : "false");
+    });
+    if (scroll) doScroll();
+  }
+
+  function firstVisibleUnitEl() {
+    for (var i = 0; i < state.units.length; i++) {
+      var u = state.units[i];
+      if (!u.group || u.group === "featured" || u.group === "store-static") continue;
+      var first = (u.kind === "block") ? u.els[0] : u.el;
+      if (!isHidden(first)) return first;
+    }
+    return null;
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 10;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
+  function doScroll() {
+    if (state.cat === "all") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    scrollToEl(firstVisibleUnitEl());
+  }
+
+  /* ------------------------------------------------ anchors keep working */
+  function unitForEl(el) {
+    for (var i = 0; i < state.units.length; i++) {
+      var u = state.units[i];
+      if (u.kind === "block") { if (u.els.indexOf(el) !== -1) return u; }
+      else if (u.el === el) return u;
+    }
+    return null;
+  }
+  function groupOfElement(el) {
+    var node = el;
+    while (node && node !== document.body) {
+      var u = unitForEl(node);
+      if (u) return u.group;
+      node = node.parentElement;
+    }
+    return null;
+  }
+  function targetCat(g) {
+    return (!g || g === "store" || g === "store-static" || g === "featured") ? "all" : g;
+  }
+  function reveal(el) {
+    var g = groupOfElement(el);
+    var want = targetCat(g);
+    if (state.cat !== want) { state.cat = want; apply(false); }
+  }
+
+  function bindAnchors() {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.length < 2 || href.indexOf("#/") === 0) return;
+      var el = document.getElementById(decodeURIComponent(href.slice(1)));
+      if (!el || !groupOfElement(el)) return;
+      reveal(el);
+      e.preventDefault();
+      scrollToEl(el);
+    }, true);
+    window.addEventListener("hashchange", function () {
+      var h = location.hash || "";
+      if (h.length < 2 || h.indexOf("#/") === 0) return;
+      var el = document.getElementById(h.slice(1));
+      if (!el) return;
+      reveal(el);
+      window.setTimeout(function () { scrollToEl(el); }, 40);
+    });
+  }
+
+  /* ------------------------------------------------ header height (sticky toolbar offset) */
+  function syncHeaderHeight() {
+    if (!state.header) return;
+    var h = Math.round(state.header.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--hdr", h + "px");
+  }
+
+  /* 모바일 가로 스크롤 힌트: 끝까지 스크롤하면 오른쪽 페이드를 끎 */
+  function syncFade() {
+    if (!state.bar) return;
+    var el = state.bar;
+    var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    el.classList.toggle("is-end", atEnd);
+    el.classList.toggle("is-start", el.scrollLeft <= 2);
+  }
+
+  function observeLang() {
+    state.loc = detectLoc();
+    if (!window.MutationObserver) return;
+    new MutationObserver(function () {
+      var loc = detectLoc();
+      if (loc === state.loc) return;
+      state.loc = loc;
+      buildBar();
+      syncHeaderHeight();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
+  /* ------------------------------------------------ boot */
+  function init() {
+    state.loc = detectLoc();
+    mountBar();
+    buildUnits();
+    buildBar();
+    apply(false);
+    bindAnchors();
+    observeLang();
+    syncHeaderHeight();
+    window.addEventListener("load", function () { buildBar(); apply(false); syncHeaderHeight(); });
+    window.addEventListener("resize", function () { syncHeaderHeight(); syncFade(); });
+    if (state.bar) {
+      state.bar.addEventListener("scroll", syncFade, { passive: true });
+      syncFade();
+    }
+    if (window.ResizeObserver && state.header) {
+      new ResizeObserver(syncHeaderHeight).observe(state.header);
+    }
+    /* 주소에 앵커가 붙어 들어온 경우(#fairy 등) 헤더에 가리지 않게 */
+    if (location.hash.length > 1 && location.hash.indexOf("#/") !== 0) {
+      var hEl = document.getElementById(location.hash.slice(1));
+      if (hEl) window.setTimeout(function () { scrollToEl(hEl); }, 60);
+    }
+    /* 동적 그리드가 늦게 채워지는 경우(언어 전환 등) 대비 */
+    window.setTimeout(function () { buildBar(); syncHeaderHeight(); }, 500);
+    document.addEventListener("solobiz:lang", function () { buildBar(); apply(false); syncHeaderHeight(); });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { window.setTimeout(init, 0); });
+  } else {
+    window.setTimeout(init, 0);
+  }
+})();

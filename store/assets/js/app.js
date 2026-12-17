@@ -25,7 +25,7 @@
     }
   };
 
-  var state = { lang: "en", cat: "all", q: "", open: null };
+  var state = { lang: "en", cat: "all", q: "", open: null, group: null };
 
   /* ------------------------------------------------ helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -118,6 +118,7 @@
     renderGrid();
     renderStoreLinks();
     if (state.open) openProduct(state.open, true);
+    try { document.dispatchEvent(new CustomEvent("solobiz:lang", { detail: { lang: lang } })); } catch (e) {}
     if (!opts || !opts.silent) {
       var url = new URL(location.href);
       if (state.open) url.hash = "#/p/" + state.open; else if (url.hash.indexOf("#/p/") === 0) url.hash = "";
@@ -154,10 +155,15 @@
   }
 
   function renderChips() {
-    var c = counts();
+    var base = state.group
+      ? STORE.products.filter(function (p) { return state.group.indexOf(p.cat) !== -1; })
+      : STORE.products;
+    var c = { all: base.length };
+    base.forEach(function (p) { c[p.cat] = (c[p.cat] || 0) + 1; });
     var html = '<button class="chip" role="tab" data-cat="all" aria-selected="' +
       (state.cat === "all") + '">' + esc(t("filter_all")) + "<em>" + c.all + "</em></button>";
     STORE.catOrder.forEach(function (key) {
+      if (state.group && state.group.indexOf(key) === -1) return;
       if (!c[key]) return;
       html += '<button class="chip' + (key === "free" ? " chip--free" : "") + '" role="tab" data-cat="' + key + '" aria-selected="' +
         (state.cat === key) + '">' + esc(STORE.cats[key][state.lang].label) +
@@ -166,10 +172,19 @@
     $("#chips").innerHTML = html;
   }
 
+  /* 상단 대분류 바(catnav.js)가 여러 소분류를 묶어 그리드를 걸러 낼 때 쓴다 */
+  window.solobizSetGroup = function (cats) {
+    state.group = (cats && cats.length) ? cats.slice() : null;
+    state.cat = "all";
+    renderChips();
+    renderGrid();
+  };
+
   /* ------------------------------------------------ grid */
   function visibleProducts() {
     var q = state.q.trim().toLowerCase();
     return STORE.products.filter(function (p) {
+      if (state.group && state.group.indexOf(p.cat) === -1) return false;
       if (state.cat !== "all" && p.cat !== state.cat) return false;
       if (!q) return true;
       var hay = [p.id];
