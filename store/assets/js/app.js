@@ -93,6 +93,7 @@
     try { localStorage.setItem("solobiz.lang", lang); } catch (e) {}
     document.documentElement.setAttribute("lang", HTML_LANG[lang]);
     filterStatic();
+    renderStaticHeads();
     renderPasses();
     var m = META[lang] || META.en;
     document.title = m.title;
@@ -143,6 +144,43 @@
         if (on) shown++;
       });
       sec.classList.toggle("lang-hide", shown === 0);
+    });
+  }
+
+  /* 정적 섹션의 머리말 — 한국어는 HTML 원문 그대로, 다른 언어는 그 언어 책만 있는 짧은 머리말로 바꿔 끼운다 */
+  var HEADS = {
+    en: {
+      cert: {
+        badge: "NEW · 5 English exam sets",
+        h2: "🎓 2027 exam prep — AWS CLF-C02 · CompTIA A+ 220-1201 · AWS SAA-C03 · CompTIA Security+ SY0-801 · CompTIA Network+ N10-009",
+        p: "Each set is a study-guide PDF plus an offline CBT that runs in any browser — no install, no account — at US$4.99. The Korean and Japanese exam sets switch with the language buttons above.",
+        note: "Free cheat sheets and 15-question CBT samples for these exams are on the <a href=\"free/\">free page</a>."
+      }
+    },
+    jp: {
+      cert: {
+        badge: "NEW · 日本語 2点",
+        h2: "🎓 2027 資格対策 — 危険物取扱者 乙種4類（乙4）・ITパスポート",
+        p: "公式の出題範囲に合わせたテキストPDFと、インストール不要でブラウザだけで解けるオフラインCBT。各¥500。韓国語・英語の資格対策は上の言語ボタンで切り替わります。",
+        note: "これらの試験の無料チートシートとCBT 15問のお試しは<a href=\"free/\">無料ページ</a>で受け取れます。"
+      }
+    }
+  };
+  var headOrig = {};
+  function renderStaticHeads() {
+    $$("[data-lang-section]").forEach(function (sec) {
+      var head = sec.querySelector(".sectionhead");
+      if (!head) return;
+      var note = sec.querySelector(".launchnote");
+      if (!headOrig[sec.id]) headOrig[sec.id] = { head: head.innerHTML, note: note ? note.innerHTML : null };
+      var pack = (state.lang !== "kr" && HEADS[state.lang]) ? HEADS[state.lang][sec.id] : null;
+      if (!pack) {
+        head.innerHTML = headOrig[sec.id].head;
+        if (note && headOrig[sec.id].note !== null) note.innerHTML = headOrig[sec.id].note;
+        return;
+      }
+      head.innerHTML = '<span class="launchtag">' + pack.badge + "</span><h2>" + pack.h2 + "</h2><p>" + pack.p + "</p>";
+      if (note && pack.note) note.innerHTML = pack.note;
     });
   }
 
