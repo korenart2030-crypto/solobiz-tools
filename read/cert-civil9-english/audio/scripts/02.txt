@@ -1,0 +1,101 @@
+KR: 두 번째 트랙, 빈출 어휘 51부터 100까지입니다.
+EN: assist. assist.
+KR: 돕다.
+EN: assume. assume.
+KR: 가정하다; 떠맡다.
+EN: assure. assure.
+KR: 보장하다, 안심시키다.
+EN: attach. attach.
+KR: 첨부하다; 붙이다.
+EN: attain. attain.
+KR: 달성하다.
+EN: attempt. attempt.
+KR: 시도하다.
+EN: attribute. attribute.
+KR: ~의 탓으로 돌리다; 속성.
+EN: authority. authority.
+KR: 당국, 권위.
+EN: available. available.
+KR: 이용 가능한.
+EN: avoid. avoid.
+KR: 피하다.
+EN: aware. aware.
+KR: 인식하는.
+EN: benefit. benefit.
+KR: 이익; 혜택을 주다.
+EN: bias. bias.
+KR: 편견.
+EN: boost. boost.
+KR: 높이다, 촉진하다.
+EN: brief. brief.
+KR: 간단한.
+EN: budget. budget.
+KR: 예산.
+EN: candidate. candidate.
+KR: 후보자.
+EN: capacity. capacity.
+KR: 수용력, 능력.
+EN: category. category.
+KR: 범주, 분류.
+EN: cease. cease.
+KR: 중단하다.
+EN: challenge. challenge.
+KR: 도전; 도전하다.
+EN: circumstance. circumstance.
+KR: 상황, 환경.
+EN: cite. cite.
+KR: 인용하다.
+EN: clarify. clarify.
+KR: 명확히 하다.
+EN: collapse. collapse.
+KR: 붕괴하다.
+EN: collaborate. collaborate.
+KR: 협력하다.
+EN: commence. commence.
+KR: 시작하다.
+EN: comment. comment.
+KR: 논평; 논평하다.
+EN: commercial. commercial.
+KR: 상업의.
+EN: commit. commit.
+KR: 저지르다; 전념하다.
+EN: committee. committee.
+KR: 위원회.
+EN: communicate. communicate.
+KR: 의사소통하다.
+EN: compare. compare.
+KR: 비교하다.
+EN: compensate. compensate.
+KR: 보상하다.
+EN: compete. compete.
+KR: 경쟁하다.
+EN: complain. complain.
+KR: 불평하다.
+EN: complex. complex.
+KR: 복잡한.
+EN: comply. comply.
+KR: 준수하다.
+EN: component. component.
+KR: 구성 요소.
+EN: compose. compose.
+KR: 구성하다.
+EN: comprehensive. comprehensive.
+KR: 포괄적인.
+EN: compromise. compromise.
+KR: 타협.
+EN: conceal. conceal.
+KR: 숨기다.
+EN: concentrate. concentrate.
+KR: 집중하다.
+EN: conclude. conclude.
+KR: 결론짓다.
+EN: conduct. conduct.
+KR: 수행하다; 행위.
+EN: confirm. confirm.
+KR: 확인하다.
+EN: conflict. conflict.
+KR: 갈등, 충돌.
+EN: conform. conform.
+KR: 따르다, 순응하다.
+EN: confuse. confuse.
+KR: 혼동하다.

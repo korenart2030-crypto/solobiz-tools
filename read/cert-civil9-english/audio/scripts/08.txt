@@ -1,0 +1,101 @@
+KR: 여덟 번째 트랙, 혼동 어휘 50쌍 가운데 뒷부분입니다.
+EN: ingenious, ingenuous.
+KR: ingenious는 독창적인, ingenuous는 순진한.
+EN: intense, intensive.
+KR: intense는 강렬한, intensive는 집중적인.
+EN: later, latter.
+KR: later는 나중에, latter는 후자의.
+EN: lay, lie.
+KR: lay는 타동사 '놓다', lie는 자동사 '눕다'.
+EN: lend, borrow.
+KR: lend는 빌려주다, borrow는 빌리다.
+EN: loose, lose.
+KR: loose는 느슨한, lose는 잃다.
+EN: maybe, may be.
+KR: maybe는 부사 '아마', may be는 '~일 수 있다'.
+EN: personal, personnel.
+KR: personal은 개인의, personnel은 직원·인사.
+EN: precede, proceed.
+KR: precede는 앞서다, proceed는 진행하다.
+EN: precious, precise.
+KR: precious는 소중한, precise는 정밀한.
+EN: principal, principle.
+KR: principal은 주된·교장, principle은 원칙.
+EN: quiet, quite.
+KR: quiet는 조용한, quite는 꽤.
+EN: respectable, respectful.
+KR: respectable은 존경할 만한, respectful은 공손한.
+EN: rise, raise.
+KR: rise는 자동사 '오르다', raise는 타동사 '올리다'.
+EN: say, tell.
+KR: say는 내용, tell은 사람 목적어를 취한다.
+EN: sensible, sensitive.
+KR: sensible은 현명한, sensitive는 민감한.
+EN: stationary, stationery.
+KR: stationary는 움직이지 않는, stationery는 문구.
+EN: success, succeed.
+KR: success는 명사, succeed는 동사.
+EN: than, then.
+KR: than은 비교, then은 그때·그다음.
+EN: their, there.
+KR: their는 소유격, there는 거기.
+EN: thorough, through.
+KR: thorough는 철저한, through는 ~을 통해.
+EN: weather, whether.
+KR: weather는 날씨, whether는 ~인지 아닌지.
+EN: who's, whose.
+KR: who's는 who is, whose는 소유격.
+EN: worth, worthy.
+KR: worth는 뒤에 명사·동명사, worthy는 of를 동반.
+EN: aboard, abroad.
+KR: aboard는 탑승한, abroad는 해외에.
+EN: adverse, averse.
+KR: adverse는 불리한, averse는 꺼리는.
+EN: aggravate, aggregate.
+KR: aggravate는 악화시키다, aggregate는 합계.
+EN: alleviate, allocate.
+KR: alleviate는 완화하다, allocate는 배분하다.
+EN: appraise, apprise.
+KR: appraise는 평가하다, apprise는 알리다.
+EN: attain, obtain.
+KR: attain은 노력 끝에 달성, obtain은 얻다.
+EN: calculate, circulate.
+KR: calculate는 계산하다, circulate는 순환하다.
+EN: childish, childlike.
+KR: childish는 유치한, childlike는 천진난만한.
+EN: coherent, inherent.
+KR: coherent는 일관된, inherent는 내재된.
+EN: collaborate, corroborate.
+KR: collaborate는 협력하다, corroborate는 입증하다.
+EN: commence, commend.
+KR: commence는 시작하다, commend는 칭찬하다.
+EN: confidant, confident.
+KR: confidant는 절친, confident는 자신 있는.
+EN: conform, confirm.
+KR: conform은 따르다, confirm은 확인하다.
+EN: contract, contrast.
+KR: contract는 계약, contrast는 대조.
+EN: crisis, climax.
+KR: crisis는 위기, climax는 절정.
+EN: depreciate, deprecate.
+KR: depreciate는 가치가 하락하다, deprecate는 반대하다.
+EN: eligible, illegible.
+KR: eligible은 자격이 있는, illegible은 읽기 어려운.
+EN: flaunt, flout.
+KR: flaunt는 과시하다, flout는 무시하다.
+EN: hazard, haphazard.
+KR: hazard는 위험, haphazard는 무계획적인.
+EN: imperative, imperious.
+KR: imperative는 필수의, imperious는 거만한.
+EN: lucrative, ludicrous.
+KR: lucrative는 수익성 있는, ludicrous는 우스꽝스러운.
+EN: ornate, ornamental.
+KR: ornate는 화려한, ornamental은 장식용의.
+EN: perpetual, perpetrate.
+KR: perpetual은 영구적인, perpetrate는 저지르다.
+EN: reconcile, recollect.
+KR: reconcile은 화해시키다, recollect은 기억해내다.
+EN: respective, respectful.
+KR: respective는 각각의, respectful은 존경하는.
+EN: stimulate, simulate.
+KR: stimulate는 자극하다, simulate는 모의 실험하다.

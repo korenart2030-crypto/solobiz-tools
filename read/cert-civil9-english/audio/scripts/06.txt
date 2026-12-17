@@ -1,0 +1,101 @@
+KR: 여섯 번째 트랙, 빈출 어휘 251부터 300까지입니다.
+EN: phenomenon. phenomenon.
+KR: 현상.
+EN: policy. policy.
+KR: 정책.
+EN: possess. possess.
+KR: 소유하다.
+EN: potential. potential.
+KR: 잠재력; 잠재적인.
+EN: precise. precise.
+KR: 정확한.
+EN: predict. predict.
+KR: 예측하다.
+EN: preserve. preserve.
+KR: 보존하다.
+EN: prevent. prevent.
+KR: 예방하다.
+EN: priority. priority.
+KR: 우선순위.
+EN: proceed. proceed.
+KR: 나아가다, 진행하다.
+EN: promote. promote.
+KR: 촉진하다; 승진시키다.
+EN: propose. propose.
+KR: 제안하다.
+EN: prospect. prospect.
+KR: 전망.
+EN: provide. provide.
+KR: 제공하다.
+EN: pursue. pursue.
+KR: 추구하다.
+EN: qualify. qualify.
+KR: 자격을 갖추다.
+EN: range. range.
+KR: 범위.
+EN: react. react.
+KR: 반응하다.
+EN: recover. recover.
+KR: 회복하다.
+EN: reduce. reduce.
+KR: 줄이다.
+EN: reflect. reflect.
+KR: 반영하다; 반사하다.
+EN: regulate. regulate.
+KR: 규제하다.
+EN: reinforce. reinforce.
+KR: 강화하다.
+EN: reject. reject.
+KR: 거부하다.
+EN: relevant. relevant.
+KR: 관련된.
+EN: reliable. reliable.
+KR: 신뢰할 수 있는.
+EN: require. require.
+KR: 요구하다.
+EN: resemble. resemble.
+KR: 닮다.
+EN: reserve. reserve.
+KR: 예약하다; 보유하다.
+EN: resolve. resolve.
+KR: 해결하다; 결심하다.
+EN: resource. resource.
+KR: 자원.
+EN: restrict. restrict.
+KR: 제한하다.
+EN: retain. retain.
+KR: 유지하다, 보유하다.
+EN: reveal. reveal.
+KR: 드러내다.
+EN: revenue. revenue.
+KR: 수입, 세입.
+EN: revise. revise.
+KR: 수정하다.
+EN: scarce. scarce.
+KR: 부족한.
+EN: schedule. schedule.
+KR: 일정; 예정하다.
+EN: secure. secure.
+KR: 안전한; 확보하다.
+EN: seek. seek.
+KR: 찾다, 추구하다.
+EN: select. select.
+KR: 선택하다.
+EN: significant. significant.
+KR: 중요한, 상당한.
+EN: similar. similar.
+KR: 비슷한.
+EN: simplify. simplify.
+KR: 단순화하다.
+EN: stimulate. stimulate.
+KR: 자극하다.
+EN: strategy. strategy.
+KR: 전략.
+EN: submit. submit.
+KR: 제출하다.
+EN: substantial. substantial.
+KR: 상당한.
+EN: substitute. substitute.
+KR: 대체하다; 대체품.
+EN: sufficient. sufficient.
+KR: 충분한.

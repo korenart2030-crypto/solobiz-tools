@@ -1,0 +1,101 @@
+KR: 네 번째 트랙, 빈출 어휘 151부터 200까지입니다.
+EN: divide. divide.
+KR: 나누다.
+EN: document. document.
+KR: 문서; 기록하다.
+EN: domestic. domestic.
+KR: 국내의; 가정의.
+EN: dominate. dominate.
+KR: 지배하다.
+EN: donate. donate.
+KR: 기부하다.
+EN: draft. draft.
+KR: 초안.
+EN: dramatic. dramatic.
+KR: 극적인.
+EN: durable. durable.
+KR: 오래가는.
+EN: efficient. efficient.
+KR: 효율적인.
+EN: eliminate. eliminate.
+KR: 제거하다.
+EN: emerge. emerge.
+KR: 나타나다.
+EN: emphasize. emphasize.
+KR: 강조하다.
+EN: employ. employ.
+KR: 고용하다; 사용하다.
+EN: enable. enable.
+KR: 가능하게 하다.
+EN: encounter. encounter.
+KR: 마주치다.
+EN: encourage. encourage.
+KR: 격려하다.
+EN: enhance. enhance.
+KR: 향상시키다.
+EN: enormous. enormous.
+KR: 거대한.
+EN: ensure. ensure.
+KR: 보장하다.
+EN: enterprise. enterprise.
+KR: 기업.
+EN: entire. entire.
+KR: 전체의.
+EN: environment. environment.
+KR: 환경.
+EN: equip. equip.
+KR: 갖추게 하다.
+EN: equivalent. equivalent.
+KR: 동등한.
+EN: essential. essential.
+KR: 필수적인.
+EN: establish. establish.
+KR: 설립하다, 확립하다.
+EN: estimate. estimate.
+KR: 추정하다.
+EN: evaluate. evaluate.
+KR: 평가하다.
+EN: evidence. evidence.
+KR: 증거.
+EN: evident. evident.
+KR: 명백한.
+EN: exceed. exceed.
+KR: 초과하다.
+EN: exclude. exclude.
+KR: 제외하다.
+EN: exhibit. exhibit.
+KR: 전시하다; 전시.
+EN: expand. expand.
+KR: 확장하다.
+EN: expense. expense.
+KR: 비용.
+EN: explicit. explicit.
+KR: 명시적인.
+EN: exploit. exploit.
+KR: 이용하다; 착취하다.
+EN: expose. expose.
+KR: 노출시키다.
+EN: extend. extend.
+KR: 연장하다.
+EN: external. external.
+KR: 외부의.
+EN: facilitate. facilitate.
+KR: 촉진하다.
+EN: factor. factor.
+KR: 요인.
+EN: federal. federal.
+KR: 연방의.
+EN: flexible. flexible.
+KR: 유연한.
+EN: fluctuate. fluctuate.
+KR: 변동하다.
+EN: frequent. frequent.
+KR: 빈번한.
+EN: fundamental. fundamental.
+KR: 근본적인.
+EN: generate. generate.
+KR: 생산하다, 발생시키다.
+EN: genuine. genuine.
+KR: 진짜의.
+EN: grant. grant.
+KR: 보조금; 승인하다.

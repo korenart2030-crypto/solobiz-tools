@@ -1,0 +1,81 @@
+KR: 열여덟 번째 트랙, 독해 논리 표지 40개입니다. 연결사가 있는 예문을 듣고 뜻을 확인하십시오.
+EN: The plan was cheap. However, it failed.
+KR: however. 그러나 — 대조.
+EN: It rained. Therefore, the game was canceled.
+KR: therefore. 따라서 — 결과.
+EN: Some fruits are sour, for example lemons.
+KR: for example. 예를 들어.
+EN: Many cities, for instance Seoul, have the problem.
+KR: for instance. 예를 들어.
+EN: In addition, the fee is free.
+KR: in addition. 게다가 — 추가.
+EN: Moreover, it saves time.
+KR: moreover. 또한 — 추가.
+EN: Furthermore, the data supports the claim.
+KR: furthermore. 더욱이 — 추가.
+EN: On the other hand, the cost is high.
+KR: on the other hand. 반면에 — 대조.
+EN: In contrast, the second group improved.
+KR: in contrast. 대조적으로.
+EN: By contrast, rural schools struggled.
+KR: by contrast. 대조적으로.
+EN: He is not lazy; on the contrary, he works hard.
+KR: on the contrary. 그와 반대로.
+EN: As a result, sales increased.
+KR: as a result. 그 결과.
+EN: Consequently, the deadline was moved.
+KR: consequently. 결과적으로.
+EN: As a consequence, the meeting was canceled.
+KR: as a consequence. 결과로.
+EN: Thus, the theory was proven wrong.
+KR: thus. 따라서.
+EN: Hence, the change is necessary.
+KR: hence. 따라서.
+EN: Accordingly, the rules were revised.
+KR: accordingly. 그에 따라.
+EN: Nevertheless, the problem remains.
+KR: nevertheless. 그럼에도 불구하고.
+EN: Nonetheless, the public supported it.
+KR: nonetheless. 그럼에도 불구하고.
+EN: Meanwhile, prices continued to rise.
+KR: meanwhile. 그동안.
+EN: Similarly, the second study found the same.
+KR: similarly. 비슷하게.
+EN: Likewise, small businesses benefited.
+KR: likewise. 마찬가지로.
+EN: Unlike the old model, the new one is lighter.
+KR: unlike. ~와 달리.
+EN: Whereas the north is dry, the south is wet.
+KR: whereas. ~인 반면.
+EN: While many agreed, some opposed.
+KR: while. ~하는 동안 / 반면.
+EN: Although it was late, she kept working.
+KR: although. ~에도 불구하고.
+EN: Despite the rain, they went out.
+KR: despite. ~에도 불구하고 + 명사.
+EN: Unless you hurry, you will miss it.
+KR: unless. ~하지 않으면.
+EN: You can go provided that you finish first.
+KR: provided that. ~라면.
+EN: Leave early so that you can arrive on time.
+KR: so that. ~하도록 — 목적.
+EN: Hurry, otherwise you will be late.
+KR: otherwise. 그렇지 않으면.
+EN: He did not rest. Instead, he studied.
+KR: instead. 대신에.
+EN: It was not a loss; rather, it was a lesson.
+KR: rather. 오히려.
+EN: Indeed, the result was surprising.
+KR: indeed. 실로 — 강조.
+EN: In fact, the opposite is true.
+KR: in fact. 사실은 — 부연.
+EN: In short, the plan needs revision.
+KR: in short. 요컨대 — 요약.
+EN: In conclusion, prevention is better than cure.
+KR: in conclusion. 결론적으로.
+EN: To sum up, two factors matter most.
+KR: to sum up. 요약하면.
+EN: That is, the cost will not change.
+KR: that is. 즉 — 설명.
+EN: In other words, the project is over budget.
+KR: in other words. 다시 말해 — 바꿔 말하기.

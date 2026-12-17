@@ -1,0 +1,31 @@
+KR: 열세 번째 트랙, 핵심 영문법 포인트 1부터 15까지입니다. 예문을 듣고 공식을 떠올리십시오.
+EN: The train leaves at 7:30 tomorrow.
+KR: 포인트 01, 현재시제. 일정·시간표의 미래는 현재시제.
+EN: I have never been to Jeju.
+KR: 포인트 02, 현재완료 경험. have p.p. — ever / never.
+EN: She has lived here for five years.
+KR: 포인트 03, 현재완료 계속. have been -ing / for·since.
+EN: The rain had stopped by the time we left.
+KR: 포인트 04, 과거완료. had p.p. — by the time.
+EN: I will be waiting at the gate.
+KR: 포인트 05, 미래진행. will be -ing.
+EN: It must have rained last night.
+KR: 포인트 06, must have p.p.. 과거의 강한 추측.
+EN: You should have told me earlier.
+KR: 포인트 07, should have p.p.. 과거에 하지 못한 것의 후회.
+EN: He cannot have said that.
+KR: 포인트 08, cannot have p.p.. 과거 가능성의 부정.
+EN: If I were you, I would accept it.
+KR: 포인트 09, 가정법 과거. If S were, S would + 동사원형.
+EN: If she had left earlier, she would have caught the bus.
+KR: 포인트 10, 가정법 과거완료. If S had p.p., S would have p.p..
+EN: Had I known it, I would have called.
+KR: 포인트 11, 가정법 도치. if 생략 시 Had / Were / Should 도치.
+EN: The bridge will be completed next year.
+KR: 포인트 12, 수동태. be + p.p..
+EN: The road is being repaired.
+KR: 포인트 13, 진행 수동. be being p.p..
+EN: The report has been sent.
+KR: 포인트 14, 완료 수동. have been p.p..
+EN: To learn a language takes time.
+KR: 포인트 15, to부정사 명사적. to do — 주어·목적어·보어.

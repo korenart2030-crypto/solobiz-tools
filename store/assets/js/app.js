@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 140종 — SoloBiz Tools | 유료 전권 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 전권 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 27종·어학·취업 3종·신규 분야 5종까지 총 140종."
+      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 141종 — SoloBiz Tools | 유료 전권 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "런칭 특가 — 유료 전권 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 28종·어학·취업 3종·신규 분야 5종까지 총 141종."
     },
     en: {
-      title: "five free kits + paid titles (140 in all): 34 business kits, 40 e-books, 4-language fairy tales, 27 exam-prep sets, 4 new-category kits & 3 language-job sets — SoloBiz Tools | every title from $2.99",
-      desc: "All paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 140 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "five free kits + paid titles (141 in all): 34 business kits, 40 e-books, 4-language fairy tales, 28 exam-prep sets, 4 new-category kits & 3 language-job sets — SoloBiz Tools | every title from $2.99",
+      desc: "All paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 141 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 140点 — SoloBiz Tools | 有料全点が発売記念価格 ¥300台から",
-      desc: "有料全点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策27点・語学就職2点まで140点。"
+      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 141点 — SoloBiz Tools | 有料全点が発売記念価格 ¥300台から",
+      desc: "有料全点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策28点・語学就職2点まで141点。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 140 件 — SoloBiz Tools | 135 款全部发售特价 $2.99 起",
-      desc: "135 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、27 份资格考试资料与 2 份语言就业资料，共 140 件。"
+      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 141 件 — SoloBiz Tools | 136 款全部发售特价 $2.99 起",
+      desc: "136 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、28 份资格考试资料与 2 份语言就业资料，共 141 件。"
     }
   };
 
@@ -238,7 +238,7 @@
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">おすすめ・有料全点を今すぐ</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
-      '<h3>年間オールアクセスパス — 有料全点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策27点(韓国17・日本3・海外7)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
+      '<h3>年間オールアクセスパス — 有料全点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策28点(韓国17・日本3・海外7)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
       '<p class="refundnote"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">年間パスを始める($39/年)</a></article>' +
       '<article class="bundle"><span class="save save--soft">気軽に開始</span>' +

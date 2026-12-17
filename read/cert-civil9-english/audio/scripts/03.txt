@@ -1,0 +1,101 @@
+KR: 세 번째 트랙, 빈출 어휘 101부터 150까지입니다.
+EN: consequence. consequence.
+KR: 결과.
+EN: conserve. conserve.
+KR: 보존하다.
+EN: consider. consider.
+KR: 고려하다.
+EN: consist. consist.
+KR: 구성되다.
+EN: constant. constant.
+KR: 일정한, 끊임없는.
+EN: construct. construct.
+KR: 건설하다.
+EN: consult. consult.
+KR: 상담하다.
+EN: consume. consume.
+KR: 소비하다.
+EN: contain. contain.
+KR: 포함하다.
+EN: contend. contend.
+KR: 주장하다; 다투다.
+EN: contribute. contribute.
+KR: 기여하다.
+EN: controversy. controversy.
+KR: 논란.
+EN: convenient. convenient.
+KR: 편리한.
+EN: convert. convert.
+KR: 전환하다.
+EN: convey. convey.
+KR: 전달하다.
+EN: convince. convince.
+KR: 설득하다.
+EN: cooperate. cooperate.
+KR: 협력하다.
+EN: coordinate. coordinate.
+KR: 조정하다.
+EN: cope. cope.
+KR: 대처하다.
+EN: correspond. correspond.
+KR: 일치하다; 서신을 주고받다.
+EN: crucial. crucial.
+KR: 매우 중요한.
+EN: currency. currency.
+KR: 통화.
+EN: decline. decline.
+KR: 감소하다; 거절하다.
+EN: dedicate. dedicate.
+KR: 바치다, 헌신하다.
+EN: deficit. deficit.
+KR: 적자.
+EN: define. define.
+KR: 정의하다.
+EN: deliberate. deliberate.
+KR: 고의적인; 숙고하다.
+EN: demonstrate. demonstrate.
+KR: 입증하다; 시연하다.
+EN: deny. deny.
+KR: 부인하다.
+EN: depend. depend.
+KR: 의존하다.
+EN: depict. depict.
+KR: 묘사하다.
+EN: deposit. deposit.
+KR: 예치금; 맡기다.
+EN: deprive. deprive.
+KR: 빼앗다.
+EN: derive. derive.
+KR: 유래하다, 얻다.
+EN: deserve. deserve.
+KR: ~할 만하다.
+EN: designate. designate.
+KR: 지정하다.
+EN: despite. despite.
+KR: ~에도 불구하고.
+EN: detect. detect.
+KR: 발견하다, 탐지하다.
+EN: determine. determine.
+KR: 결정하다.
+EN: devote. devote.
+KR: 바치다.
+EN: diminish. diminish.
+KR: 줄어들다.
+EN: disclose. disclose.
+KR: 공개하다.
+EN: discriminate. discriminate.
+KR: 차별하다; 구별하다.
+EN: dismiss. dismiss.
+KR: 해고하다; 일축하다.
+EN: display. display.
+KR: 전시하다.
+EN: dispute. dispute.
+KR: 분쟁; 논쟁하다.
+EN: distinct. distinct.
+KR: 뚜렷한; 별개의.
+EN: distinguish. distinguish.
+KR: 구별하다.
+EN: distribute. distribute.
+KR: 분배하다.
+EN: diverse. diverse.
+KR: 다양한.

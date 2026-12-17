@@ -1,0 +1,121 @@
+KR: 아홉 번째 트랙, 구동사와 숙어 1부터 60까지입니다.
+EN: put off.
+KR: 미루다.
+EN: look into.
+KR: 조사하다.
+EN: look after.
+KR: 돌보다.
+EN: look over.
+KR: 검토하다.
+EN: look up.
+KR: 찾아보다.
+EN: look forward to.
+KR: 기대하다.
+EN: give up.
+KR: 포기하다.
+EN: give in.
+KR: 양보하다.
+EN: give out.
+KR: 나누어 주다; 고갈되다.
+EN: give away.
+KR: 나눠 주다; 누설하다.
+EN: carry out.
+KR: 수행하다.
+EN: carry on.
+KR: 계속하다.
+EN: bring up.
+KR: 기르다; 화제를 꺼내다.
+EN: bring about.
+KR: 일으키다.
+EN: bring forward.
+KR: 앞당기다.
+EN: call off.
+KR: 취소하다.
+EN: call for.
+KR: 요구하다.
+EN: call on.
+KR: 방문하다; 요청하다.
+EN: come up with.
+KR: 생각해 내다.
+EN: come across.
+KR: 우연히 만나다.
+EN: come down to.
+KR: ~로 귀결되다.
+EN: cut down.
+KR: 줄이다.
+EN: cut off.
+KR: 끊다.
+EN: deal with.
+KR: 다루다, 처리하다.
+EN: figure out.
+KR: 알아내다.
+EN: find out.
+KR: 알아내다.
+EN: get along with.
+KR: ~와 잘 지내다.
+EN: get rid of.
+KR: 제거하다.
+EN: get over.
+KR: 극복하다.
+EN: get through.
+KR: 끝내다; 연결되다.
+EN: go over.
+KR: 검토하다.
+EN: go through.
+KR: 겪다; 검토하다.
+EN: hand in.
+KR: 제출하다.
+EN: hand out.
+KR: 나누어 주다.
+EN: hold on.
+KR: 잠시 기다리다.
+EN: keep up with.
+KR: ~에 뒤지지 않다.
+EN: keep track of.
+KR: 계속 기록하다.
+EN: let down.
+KR: 실망시키다.
+EN: make up.
+KR: 구성하다; 화해하다.
+EN: make up for.
+KR: 보충하다.
+EN: make out.
+KR: 이해하다; 알아보다.
+EN: pass away.
+KR: 돌아가시다.
+EN: pass out.
+KR: 기절하다; 나눠 주다.
+EN: point out.
+KR: 지적하다.
+EN: put up with.
+KR: 참다.
+EN: put up.
+KR: 설치하다; 게시하다.
+EN: run out of.
+KR: ~을 다 쓰다.
+EN: run into.
+KR: 우연히 만나다; 부딪치다.
+EN: see to.
+KR: ~을 처리하다.
+EN: set up.
+KR: 설립하다, 설치하다.
+EN: take after.
+KR: ~를 닮다.
+EN: take care of.
+KR: 돌보다.
+EN: take off.
+KR: 이륙하다; 벗다.
+EN: take on.
+KR: 떠맡다.
+EN: take over.
+KR: 인수하다.
+EN: take up.
+KR: 차지하다; 시작하다.
+EN: turn down.
+KR: 거절하다; 줄이다.
+EN: turn in.
+KR: 제출하다.
+EN: turn out.
+KR: 결과가 ~로 드러나다.
+EN: turn up.
+KR: 나타나다; 높이다.

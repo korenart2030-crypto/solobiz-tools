@@ -1,0 +1,101 @@
+KR: 일곱 번째 트랙, 혼동 어휘 50쌍 가운데 앞부분입니다. 두 단어의 구별을 듣고 기억하십시오.
+EN: affect, effect.
+KR: affect는 동사 '영향을 주다', effect는 명사 '영향·결과'.
+EN: advise, advice.
+KR: advise는 동사, advice는 명사.
+EN: accept, except.
+KR: accept는 '받아들이다', except는 '제외하고'.
+EN: adapt, adopt.
+KR: adapt는 '적응·각색', adopt는 '채택·입양'.
+EN: access, excess.
+KR: access는 '접근', excess는 '초과'.
+EN: accident, incident.
+KR: accident는 사고, incident는 사건.
+EN: addition, edition.
+KR: addition은 추가, edition은 판·호.
+EN: allusion, illusion.
+KR: allusion은 암시, illusion은 착각.
+EN: already, all ready.
+KR: already는 '이미', all ready는 '모두 준비된'.
+EN: altogether, all together.
+KR: altogether는 '대체로', all together는 '모두 함께'.
+EN: amount, number.
+KR: amount는 셀 수 없는 명사, number는 셀 수 있는 명사.
+EN: assure, ensure.
+KR: assure는 사람을 안심시키다, ensure는 일을 보장하다.
+EN: beside, besides.
+KR: beside는 ~옆에, besides는 게다가.
+EN: breath, breathe.
+KR: breath는 명사, breathe는 동사.
+EN: bring, take.
+KR: bring은 가져오다, take는 가지고 가다.
+EN: cease, seize.
+KR: cease는 중단하다, seize는 붙잡다.
+EN: choose, chose.
+KR: choose는 현재형, chose는 과거형.
+EN: cite, site.
+KR: cite는 인용하다, site는 장소·사이트.
+EN: cloth, clothes.
+KR: cloth는 천, clothes는 옷.
+EN: complement, compliment.
+KR: complement는 보완하다, compliment는 칭찬하다.
+EN: comprise, compose.
+KR: comprise는 '~로 이루어지다', compose는 '~을 구성하다'.
+EN: conscious, conscience.
+KR: conscious는 의식적인, conscience는 양심.
+EN: considerable, considerate.
+KR: considerable은 상당한, considerate는 사려 깊은.
+EN: continual, continuous.
+KR: continual은 반복되는, continuous는 끊임없는.
+EN: council, counsel.
+KR: council은 위원회, counsel은 조언.
+EN: credible, creditable.
+KR: credible은 믿을 만한, creditable은 칭찬할 만한.
+EN: custom, customs.
+KR: custom은 관습, customs는 세관.
+EN: dairy, diary.
+KR: dairy는 낙농, diary는 일기.
+EN: decent, descent.
+KR: decent는 괜찮은, descent는 하강·혈통.
+EN: deduce, induce.
+KR: deduce는 연역하다, induce는 유발하다.
+EN: defective, deficient.
+KR: defective는 결함 있는, deficient는 부족한.
+EN: deliberate, delicate.
+KR: deliberate는 고의적인, delicate는 섬세한.
+EN: deprive, derive.
+KR: deprive는 빼앗다, derive는 유래하다.
+EN: desert, dessert.
+KR: desert는 사막·버리다, dessert는 후식.
+EN: device, devise.
+KR: device는 장치, devise는 고안하다.
+EN: discreet, discrete.
+KR: discreet는 신중한, discrete는 별개의.
+EN: economic, economical.
+KR: economic은 경제의, economical은 절약하는.
+EN: elicit, illicit.
+KR: elicit은 이끌어내다, illicit는 불법의.
+EN: emigrate, immigrate.
+KR: emigrate는 이주하다(출국), immigrate는 이민 오다.
+EN: eminent, imminent.
+KR: eminent는 저명한, imminent는 임박한.
+EN: ensure, insure.
+KR: ensure는 보장하다, insure는 보험에 들다.
+EN: envelop, envelope.
+KR: envelop는 감싸다, envelope는 봉투.
+EN: expand, expend.
+KR: expand는 확장하다, expend는 소비하다.
+EN: extend, extent.
+KR: extend는 연장하다, extent는 정도.
+EN: farther, further.
+KR: farther는 거리, further는 정도·추가.
+EN: fewer, less.
+KR: fewer는 셀 수 있는 명사, less는 셀 수 없는 명사.
+EN: formally, formerly.
+KR: formally는 공식적으로, formerly는 이전에.
+EN: historic, historical.
+KR: historic은 역사적인, historical은 역사상의.
+EN: human, humane.
+KR: human은 인간의, humane은 인도적인.
+EN: imply, infer.
+KR: imply는 암시하다(말하는 쪽), infer는 추론하다(듣는 쪽).

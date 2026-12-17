@@ -1,0 +1,76 @@
+KR: 열다섯 번째 트랙, 어법 함정 문장 1부터 25까지입니다. 틀린 문장을 듣고 고친 문장과 이유를 확인하십시오.
+EN: He suggested to postpone the meeting.
+EN: He suggested postponing the meeting.
+KR: suggest + 동명사.
+EN: The report was wrote by him.
+EN: The report was written by him.
+KR: 수동태는 p.p..
+EN: If I was you, I would call her.
+EN: If I were you, I would call her.
+KR: 가정법 과거 were.
+EN: The news are surprising.
+EN: The news is surprising.
+KR: news는 단수 취급.
+EN: Each of the students have a book.
+EN: Each of the students has a book.
+KR: each of + 단수동사.
+EN: She didn't went to school.
+EN: She didn't go to school.
+KR: did + 동사원형.
+EN: I'm looking forward to hear from you.
+EN: I'm looking forward to hearing from you.
+KR: to는 전치사.
+EN: This box is more heavier than that one.
+EN: This box is heavier than that one.
+KR: 비교급 중복.
+EN: The man who he is standing there is my uncle.
+EN: The man who is standing there is my uncle.
+KR: 관계대명사 중복 주어.
+EN: It was so good weather that we went out.
+EN: It was such good weather that we went out.
+KR: such + 형용사 + 명사.
+EN: Despite of the rain, we went out.
+EN: Despite the rain, we went out.
+KR: despite에는 of 없음.
+EN: Although he was tired, but he kept working.
+EN: Although he was tired, he kept working.
+KR: although와 but 중복.
+EN: I have seen him yesterday.
+EN: I saw him yesterday.
+KR: yesterday는 과거시제.
+EN: He said me he was busy.
+EN: He told me he was busy.
+KR: tell + 사람 목적어.
+EN: Neither of the two answers are correct.
+EN: Neither of the two answers is correct.
+KR: neither of + 단수동사.
+EN: The road is being repair.
+EN: The road is being repaired.
+KR: be being p.p..
+EN: I enjoy to read books.
+EN: I enjoy reading books.
+KR: enjoy + 동명사.
+EN: There is many reasons for this.
+EN: There are many reasons for this.
+KR: there is 뒤 수일치.
+EN: He has less friends than before.
+EN: He has fewer friends than before.
+KR: fewer + 셀 수 있는 명사.
+EN: The meeting was postponed because of the manager was ill.
+EN: The meeting was postponed because the manager was ill.
+KR: because + 절.
+EN: The manager made the team to work late.
+EN: The manager made the team work late.
+KR: 사역동사 + 동사원형.
+EN: I was made work overtime.
+EN: I was made to work overtime.
+KR: 수동태 사역동사 to.
+EN: Do you know where does he live?
+EN: Do you know where he lives?
+KR: 간접의문문 어순.
+EN: She is used to work late.
+EN: She is used to working late.
+KR: be used to + 동명사.
+EN: The book which I bought it is useful.
+EN: The book which I bought is useful.
+KR: 목적어 중복.

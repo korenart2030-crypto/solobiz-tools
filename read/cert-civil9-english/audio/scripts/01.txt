@@ -1,0 +1,101 @@
+KR: 첫 번째 트랙, 빈출 어휘 1부터 50까지입니다. 영어 단어를 두 번 듣고 한국어 뜻을 떠올리십시오.
+EN: abandon. abandon.
+KR: 버리다, 포기하다.
+EN: ability. ability.
+KR: 능력.
+EN: abolish. abolish.
+KR: 폐지하다.
+EN: absorb. absorb.
+KR: 흡수하다.
+EN: abstract. abstract.
+KR: 추상적인; 요약.
+EN: abundant. abundant.
+KR: 풍부한.
+EN: accelerate. accelerate.
+KR: 가속하다.
+EN: access. access.
+KR: 접근; 접근하다.
+EN: accommodate. accommodate.
+KR: 수용하다, 숙박시키다.
+EN: accompany. accompany.
+KR: 동행하다.
+EN: accomplish. accomplish.
+KR: 성취하다.
+EN: accordingly. accordingly.
+KR: 따라서.
+EN: account. account.
+KR: 계좌; 설명하다.
+EN: accumulate. accumulate.
+KR: 축적하다.
+EN: accurate. accurate.
+KR: 정확한.
+EN: achieve. achieve.
+KR: 달성하다.
+EN: acknowledge. acknowledge.
+KR: 인정하다.
+EN: acquire. acquire.
+KR: 습득하다.
+EN: adapt. adapt.
+KR: 적응하다; 각색하다.
+EN: adequate. adequate.
+KR: 적절한, 충분한.
+EN: adjust. adjust.
+KR: 조정하다.
+EN: administer. administer.
+KR: 운영하다; 투여하다.
+EN: admire. admire.
+KR: 존경하다.
+EN: admit. admit.
+KR: 인정하다; 입장을 허락하다.
+EN: adopt. adopt.
+KR: 채택하다; 입양하다.
+EN: advance. advance.
+KR: 진전; 나아가다.
+EN: advocate. advocate.
+KR: 옹호하다; 지지자.
+EN: affect. affect.
+KR: 영향을 주다.
+EN: afford. afford.
+KR: 여유가 있다.
+EN: agenda. agenda.
+KR: 안건, 의제.
+EN: aggressive. aggressive.
+KR: 공격적인; 적극적인.
+EN: allocate. allocate.
+KR: 배분하다.
+EN: alternative. alternative.
+KR: 대안.
+EN: ambiguous. ambiguous.
+KR: 모호한.
+EN: amend. amend.
+KR: 개정하다.
+EN: analyze. analyze.
+KR: 분석하다.
+EN: annual. annual.
+KR: 연간의.
+EN: anticipate. anticipate.
+KR: 예상하다.
+EN: apparent. apparent.
+KR: 명백한; 겉보기의.
+EN: appeal. appeal.
+KR: 호소하다; 항소하다.
+EN: apply. apply.
+KR: 적용하다; 지원하다.
+EN: appoint. appoint.
+KR: 임명하다.
+EN: appreciate. appreciate.
+KR: 감사하다; 평가하다.
+EN: approach. approach.
+KR: 접근하다; 접근법.
+EN: appropriate. appropriate.
+KR: 적절한.
+EN: approve. approve.
+KR: 승인하다.
+EN: arbitrary. arbitrary.
+KR: 임의의, 자의적인.
+EN: arise. arise.
+KR: 발생하다.
+EN: assess. assess.
+KR: 평가하다.
+EN: assign. assign.
+KR: 배정하다.

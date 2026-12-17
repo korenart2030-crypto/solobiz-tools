@@ -1,0 +1,121 @@
+KR: 열일곱 번째 트랙, 접두사와 접미사 60개입니다.
+EN: un. unfair. unhappy.
+KR: 부정 — ~하지 않은.
+EN: in. inactive. incorrect.
+KR: 부정 — ~하지 않은.
+EN: im. impossible. immoral.
+KR: 부정 — b·m·p 앞.
+EN: ir. irregular. irresponsible.
+KR: 부정 — r 앞.
+EN: dis. disagree. disappear.
+KR: 부정·반대.
+EN: non. nonprofit. nonsmoking.
+KR: 비(非).
+EN: mis. misunderstand. misuse.
+KR: 잘못된.
+EN: re. rebuild. review.
+KR: 다시.
+EN: pre. preview. prehistoric.
+KR: 미리·이전.
+EN: post. postwar. postpone.
+KR: 이후.
+EN: sub. subway. subtitle.
+KR: 아래·하위.
+EN: super. supermarket. supernatural.
+KR: 위·초월.
+EN: inter. international. interact.
+KR: 사이·상호.
+EN: trans. transport. transform.
+KR: 가로질러·변화.
+EN: over. overwork. overcome.
+KR: 지나치게·위.
+EN: under. underestimate. underground.
+KR: 부족·아래.
+EN: out. outnumber. outperform.
+KR: ~보다 더.
+EN: counter. counterpart. counterattack.
+KR: 반대.
+EN: anti. antibiotic. antisocial.
+KR: 반대.
+EN: auto. automatic. autobiography.
+KR: 스스로.
+EN: co. cooperate. coworker.
+KR: 함께.
+EN: con. connect. confirm.
+KR: 함께·강조.
+EN: de. decline. decrease.
+KR: 내리다·제거.
+EN: ex. export. ex-president.
+KR: 밖으로·이전.
+EN: fore. forecast. foresee.
+KR: 앞에.
+EN: hyper. hyperactive. hypertension.
+KR: 과도한.
+EN: micro. microscope. microwave.
+KR: 작은.
+EN: multi. multimedia. multicultural.
+KR: 여러.
+EN: semi. semicircle. semifinal.
+KR: 절반.
+EN: tele. telephone. telescope.
+KR: 멀리.
+EN: able. reliable. readable.
+KR: 할 수 있는.
+EN: ible. visible. possible.
+KR: 할 수 있는.
+EN: al. national. cultural.
+KR: 명사→형용사.
+EN: ance. importance. performance.
+KR: 명사형.
+EN: ence. difference. influence.
+KR: 명사형.
+EN: ant. assistant. significant.
+KR: 사람·형용사.
+EN: ent. president. different.
+KR: 사람·형용사.
+EN: ary. library. temporary.
+KR: 장소·형용사.
+EN: ate. activate. accurate.
+KR: 동사·형용사.
+EN: dom. freedom. kingdom.
+KR: 상태.
+EN: ee. employee. interviewee.
+KR: 당하는 사람.
+EN: er. teacher. printer.
+KR: 하는 사람·도구.
+EN: or. visitor. director.
+KR: 하는 사람.
+EN: ful. useful. careful.
+KR: 가득한.
+EN: hood. childhood. neighborhood.
+KR: 상태·시기.
+EN: ian. librarian. civilian.
+KR: 사람·집단.
+EN: ic. economic. historic.
+KR: 형용사.
+EN: ify. simplify. identify.
+KR: ~하게 만들다.
+EN: ion. action. decision.
+KR: 명사형.
+EN: ish. childish. foolish.
+KR: ~스러운.
+EN: ism. capitalism. tourism.
+KR: 주의·제도.
+EN: ist. artist. scientist.
+KR: 사람.
+EN: ity. ability. reality.
+KR: 명사형.
+EN: ive. active. creative.
+KR: 형용사.
+EN: ize. organize. realize.
+KR: ~화하다.
+EN: less. useless. careless.
+KR: 없는.
+EN: ment. government. development.
+KR: 명사형.
+EN: ness. kindness. darkness.
+KR: 명사형.
+EN: ous. famous. dangerous.
+KR: 가득한.
+EN: ship. friendship. leadership.
+KR: 상태·관계.

@@ -1,0 +1,121 @@
+KR: 열두 번째 트랙, 생활영어 표현 61부터 120까지입니다.
+EN: Can I give you a hand?
+KR: 도움. 도와드릴까요?
+EN: That would be great.
+KR: 응답. 그러면 좋겠어요.
+EN: I'll take care of it.
+KR: 도움. 제가 처리할게요.
+EN: I'm afraid that's not possible.
+KR: 양해. 죄송하지만 불가능합니다.
+EN: Would you excuse me for a moment?
+KR: 양해. 잠시 실례할게요.
+EN: I'll do my best.
+KR: 양해. 최선을 다하겠습니다.
+EN: I'd like to make a complaint.
+KR: 항의. 불만을 제기하고 싶습니다.
+EN: I'll look into it right away.
+KR: 응답. 바로 조사해 보겠습니다.
+EN: Please fill out this form.
+KR: 안내. 이 양식을 작성해 주세요.
+EN: Take the elevator to the 3rd floor.
+KR: 안내. 엘리베이터로 3층까지 가세요.
+EN: Please wait in line.
+KR: 안내. 줄 서서 기다려 주세요.
+EN: The meeting room is on the second floor.
+KR: 안내. 회의실은 2층입니다.
+EN: I'm off to Busan tomorrow.
+KR: 출장. 내일 부산 출장 갑니다.
+EN: What time does the flight leave?
+KR: 출장. 비행기 몇 시에 떠나요?
+EN: The deadline is next Monday.
+KR: 일정. 마감은 다음 주 월요일입니다.
+EN: We need to finish it by Friday.
+KR: 일정. 금요일까지 끝내야 합니다.
+EN: I've scheduled a meeting for 10 a.m.
+KR: 일정. 10시로 회의를 잡았습니다.
+EN: Please attach the file.
+KR: 문서. 파일을 첨부해 주세요.
+EN: I've attached the document.
+KR: 문서. 문서를 첨부했습니다.
+EN: Could you review the draft?
+KR: 문서. 초안을 검토해 주시겠어요?
+EN: Thanks for sending it over.
+KR: 문서. 보내주셔서 감사합니다.
+EN: I'm afraid I have to leave early.
+KR: 의사. 일찍 가봐야 할 것 같아요.
+EN: Let me think about it.
+KR: 의사. 생각해 볼게요.
+EN: I prefer the first option.
+KR: 의사. 첫 번째 선택지를 선호해요.
+EN: Whatever you think is fine.
+KR: 의사. 어떻든 괜찮아요.
+EN: I'm so sorry to hear that.
+KR: 감정. 안타깝네요.
+EN: Congratulations on your promotion!
+KR: 감정. 승진 축하해요!
+EN: Good luck with your presentation.
+KR: 감정. 발표 잘하세요.
+EN: Take your time.
+KR: 감정. 천천히 하세요.
+EN: That's a shame.
+KR: 감정. 안타깝네요.
+EN: You can do it.
+KR: 격려. 할 수 있어요.
+EN: Don't give up.
+KR: 격려. 포기하지 마세요.
+EN: Here you are.
+KR: 기타. 여기 있습니다.
+EN: After you.
+KR: 기타. 먼저 하세요.
+EN: Make yourself at home.
+KR: 기타. 편하게 계세요.
+EN: It's on me.
+KR: 기타. 제가 낼게요.
+EN: Keep the change.
+KR: 기타. 거스름돈은 가지세요.
+EN: I'm just looking, thanks.
+KR: 기타. 그냥 구경 중입니다.
+EN: Could I get a receipt?
+KR: 기타. 영수증 받을 수 있을까요?
+EN: Let's call it a day.
+KR: 기타. 오늘은 이만 끝냅시다.
+EN: Please refer to the attached file.
+KR: 기타. 첨부 파일을 참고하세요.
+EN: I'll keep you posted.
+KR: 기타. 계속 알려드릴게요.
+EN: Let me know if you have any questions.
+KR: 기타. 질문 있으면 알려주세요.
+EN: Thank you for your understanding.
+KR: 기타. 양해해 주셔서 감사합니다.
+EN: We look forward to hearing from you.
+KR: 기타. 답변 기다리겠습니다.
+EN: It's up to you.
+KR: 기타. 당신에 달렸어요.
+EN: I'm on my way.
+KR: 기타. 지금 가고 있어요.
+EN: Make yourself comfortable.
+KR: 기타. 편하게 하세요.
+EN: To be honest, ~
+KR: 기타. 솔직히 말하면 ~
+EN: As far as I know, ~
+KR: 기타. 제가 아는 한 ~
+EN: In other words, ~
+KR: 기타. 다시 말해 ~
+EN: By the way, ~
+KR: 기타. 그런데 ~
+EN: Speaking of ~
+KR: 기타. ~에 대해 말하자면 ~
+EN: Thanks anyway.
+KR: 기타. 그래도 고마워요.
+EN: You too!
+KR: 기타. 당신도요!
+EN: Long time no see.
+KR: 기타. 오랜만이에요.
+EN: How's everything going?
+KR: 기타. 어떻게 지내세요?
+EN: Could you speak more slowly?
+KR: 기타. 좀 천천히 말씀해 주시겠어요?
+EN: I see.
+KR: 기타. 그렇군요.
+EN: Exactly.
+KR: 기타. 맞아요.

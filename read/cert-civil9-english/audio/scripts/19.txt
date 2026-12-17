@@ -1,0 +1,81 @@
+KR: 열아홉 번째 트랙, 실용문 표현 40개입니다.
+EN: Please be advised that blank
+KR: ~임을 안내드립니다. 공지 첫 문장.
+EN: We regret to inform you that blank
+KR: ~를 알려드리게 되어 유감입니다. 거절·취소 안내.
+EN: I am writing to inquire about blank
+KR: ~에 대해 문의드리고자. 문의 이메일.
+EN: Please find attached blank
+KR: ~을 첨부합니다. 첨부 안내.
+EN: Your prompt attention is appreciated.
+KR: 신속한 처리를 부탁드립니다. 마무리 문장.
+EN: RSVP by blank
+KR: ~까지 회신해 주세요. 참석 여부.
+EN: The deadline has been extended to blank
+KR: 마감이 ~까지 연장되었습니다. 일정 변경.
+EN: Note that blank
+KR: ~을 유의하십시오. 주의 안내.
+EN: We look forward to hearing from you.
+KR: 답변 기다리겠습니다. 이메일 맺음말.
+EN: In accordance with blank
+KR: ~에 따라. 규정·조항 근거.
+EN: Pursuant to blank
+KR: ~에 따라. 법령·규정 근거.
+EN: For further information, contact blank
+KR: 자세한 내용은 ~로 문의. 문의처 안내.
+EN: Applications must be submitted by blank
+KR: 신청서는 ~까지 제출. 신청 마감.
+EN: Eligibility criteria include blank
+KR: 자격 요건에는 ~이 포함됩니다. 자격 안내.
+EN: First come, first served.
+KR: 선착순. 접수 방식.
+EN: No later than blank
+KR: 늦어도 ~까지. 기한.
+EN: Tentative schedule
+KR: 잠정 일정. 일정 안내.
+EN: Canceled due to blank
+KR: ~로 인해 취소. 취소 사유.
+EN: Postponed until blank
+KR: ~까지 연기. 연기 안내.
+EN: Please ensure that blank
+KR: ~을 확인해 주십시오. 확인 요청.
+EN: Kindly refrain from blank
+KR: ~을 삼가 주십시오. 금지 안내.
+EN: You are cordially invited to blank
+KR: ~에 정중히 초대합니다. 초대장.
+EN: We are pleased to announce blank
+KR: ~를 기쁘게 발표합니다. 발표·공고.
+EN: To whom it may concern,
+KR: 관계자 분께. 공식 서신 첫 문장.
+EN: Best regards,
+KR: 안부를 담아,. 이메일 맺음말.
+EN: Thank you for your cooperation.
+KR: 협조해 주셔서 감사합니다. 공지 맺음말.
+EN: Apologies for any inconvenience.
+KR: 불편을 드려 죄송합니다. 사과 문장.
+EN: As attached, blank
+KR: 첨부와 같이 ~. 첨부 안내.
+EN: Could you confirm receipt?
+KR: 수신 확인 부탁드립니다. 수신 확인.
+EN: Please note the change in venue.
+KR: 장소 변경을 확인하십시오. 장소 변경.
+EN: The meeting has been rescheduled to blank
+KR: 회의가 ~로 변경되었습니다. 일정 변경.
+EN: Please arrive 10 minutes early.
+KR: 10분 일찍 도착해 주십시오. 안내.
+EN: Late applications will not be considered.
+KR: 늦은 신청은 받지 않습니다. 마감 안내.
+EN: Enclosed is blank
+KR: ~을 동봉합니다. 서류 동봉.
+EN: This is a reminder that blank
+KR: ~을 알려드립니다. 재안내.
+EN: To register, visit blank
+KR: 등록은 ~에서. 신청 방법.
+EN: Fee waived
+KR: 수수료 면제. 비용 안내.
+EN: Limited seats available
+KR: 좌석이 한정되어 있습니다. 정원 안내.
+EN: Subject to change
+KR: 변경될 수 있음. 유의 안내.
+EN: Please contact the office at blank
+KR: ~로 사무실에 연락하십시오. 문의처.

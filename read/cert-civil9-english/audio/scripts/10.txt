@@ -1,0 +1,121 @@
+KR: 열 번째 트랙, 구동사와 숙어 61부터 120까지입니다.
+EN: work out.
+KR: 해결되다; 운동하다.
+EN: work on.
+KR: ~에 매달리다.
+EN: break down.
+KR: 고장 나다; 무너지다.
+EN: break out.
+KR: 발생하다.
+EN: break into.
+KR: 침입하다.
+EN: pay off.
+KR: 성과를 내다; 다 갚다.
+EN: pull off.
+KR: 해내다.
+EN: pull over.
+KR: 차를 길가에 세우다.
+EN: show up.
+KR: 나타나다.
+EN: sign up.
+KR: 등록하다.
+EN: sort out.
+KR: 정리하다; 해결하다.
+EN: sum up.
+KR: 요약하다.
+EN: watch out.
+KR: 조심하다.
+EN: wear out.
+KR: 닳게 하다; 지치게 하다.
+EN: drop out.
+KR: 중퇴하다, 그만두다.
+EN: fall behind.
+KR: 뒤처지다.
+EN: fill in.
+KR: 기입하다; 대신하다.
+EN: fill out.
+KR: 작성하다.
+EN: focus on.
+KR: ~에 집중하다.
+EN: head for.
+KR: ~로 향하다.
+EN: hang up.
+KR: 전화를 끊다.
+EN: check out.
+KR: 확인하다; 체크아웃하다.
+EN: back up.
+KR: 지지하다; 백업하다.
+EN: bear in mind.
+KR: 명심하다.
+EN: catch up with.
+KR: 따라잡다.
+EN: clear up.
+KR: 정리하다; (날씨가) 개다.
+EN: count on.
+KR: 의지하다.
+EN: end up.
+KR: 결국 ~하게 되다.
+EN: go ahead.
+KR: 진행하다.
+EN: hold back.
+KR: 막다, 참다.
+EN: keep in mind.
+KR: 명심하다.
+EN: make sure.
+KR: 확인하다.
+EN: pick up.
+KR: 픽업하다; 배우다.
+EN: put forward.
+KR: 제시하다.
+EN: run over.
+KR: (차가) 치다; 훑어보다.
+EN: stand for.
+KR: 나타내다; 지지하다.
+EN: stand out.
+KR: 두드러지다.
+EN: stick to.
+KR: 고수하다.
+EN: turn out to be.
+KR: ~임이 밝혀지다.
+EN: be about to.
+KR: 막 ~하려 하다.
+EN: be used to.
+KR: ~에 익숙하다.
+EN: be in charge of.
+KR: ~을 맡다.
+EN: be in favor of.
+KR: ~을 찬성하다.
+EN: be aware of.
+KR: ~을 인식하다.
+EN: be subject to.
+KR: ~에 영향을 받다.
+EN: be responsible for.
+KR: ~에 책임이 있다.
+EN: be short of.
+KR: ~이 부족하다.
+EN: be likely to.
+KR: ~할 것 같다.
+EN: be willing to.
+KR: 기꺼이 ~하다.
+EN: be supposed to.
+KR: ~하기로 되어 있다.
+EN: in terms of.
+KR: ~의 관점에서.
+EN: on behalf of.
+KR: ~을 대신하여.
+EN: in advance.
+KR: 미리.
+EN: at stake.
+KR: 위기에 처한.
+EN: for the time being.
+KR: 당분간.
+EN: out of order.
+KR: 고장 난.
+EN: on purpose.
+KR: 일부러.
+EN: in the long run.
+KR: 결국에는.
+EN: by and large.
+KR: 대체로.
+EN: take place.
+KR: 일어나다, 개최되다.

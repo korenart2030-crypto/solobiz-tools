@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12293C">
+<title>2027 9급 공무원 영어 한 권 끝장 오프라인 CBT 100문항</title>
+<style>
+:root{
+  --navy:#12293C; --navy2:#1B3B50; --paper:#FCFAF5; --ink:#171410; --ink2:#332C24;
+  --rule:#D8CDBA; --accent:#8A5A2B; --accent-soft:#F6ECDA; --teal:#1E4A5F; --teal-soft:#E8F0F3;
+  --muted:#5C5952; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#8A5A12; --bad:#B8402A; --gold:#B8894A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:16px;line-height:1.68;word-break:keep-all;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.app{max-width:820px;margin:0 auto;padding:0 0 104px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F0E1;padding:12px 15px;
+       display:flex;align-items:center;justify-content:space-between;gap:9px}
+header .ttl{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11.5px;color:#BFB2A0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.14);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 8px;letter-spacing:-.02em;line-height:1.35}
+h3{font-size:16px;margin:16px 0 8px;color:var(--teal)}
+p{margin:7px 0}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;
+     padding:14px 16px;font-weight:800;font-size:16px;width:100%;background:var(--navy);color:#fff;line-height:1.3}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}
+.stat div{background:#F7F1E2;border-radius:12px;padding:10px 5px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:420px){.sets{grid-template-columns:1fr}}
+.setbtn{text-align:left;border:1.5px solid var(--rule);background:#fff;border-radius:12px;padding:12px 13px}
+.setbtn b{display:block;font-size:15.5px}
+.setbtn span{font-size:12.5px;color:var(--muted)}
+.setbtn.done{border-color:var(--ok);background:var(--ok-soft)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:9px;flex-wrap:wrap}
+.qhead .subj{background:var(--accent-soft);color:#5E3A16;font-weight:800;padding:3px 9px;border-radius:7px;font-size:12px}
+.qhead .pt{background:var(--navy);color:#F7F0E1;font-weight:800;padding:3px 9px;border-radius:7px;font-size:12px}
+.qtext{font-size:17px;font-weight:800;line-height:1.62;margin:4px 0 12px;letter-spacing:-.01em;white-space:pre-line}
+.srcbox{background:#FBF3E4;border:1px solid #E4D3B4;border-left:5px solid var(--gold);border-radius:10px;
+        padding:12px 13px;font-size:15.5px;line-height:1.72;margin:2px 0 14px;color:#2E2720}
+.srcbox .lab{display:block;font-size:11.5px;font-weight:800;color:#7A5B33;letter-spacing:.08em;margin-bottom:5px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:12px;padding:13px;margin-bottom:9px;font-size:16px;line-height:1.6;color:var(--ink)}
+.opt .no{flex:0 0 26px;height:26px;border-radius:50%;background:#F1EADA;color:var(--ink2);font-size:13px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F1F5F9}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:820px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:13px}
+.pill{font-size:12.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+.grid button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:7px;font-size:12.5px;
+             font-weight:800;color:var(--ink2);padding:0}
+.grid button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.cur{outline:3px solid var(--accent);outline-offset:1px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:15px;line-height:1.72}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px;font-size:15.5px}
+.expl .ref{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--rule);padding:9px 7px;text-align:center}
+th{background:var(--navy);color:#FBF4E6;font-size:13px;font-weight:800}
+td.s{text-align:left;font-weight:700}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:14px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#12293C,#1E4A5F)}
+.banner.lose{background:linear-gradient(135deg,#6B2418,#B8402A)}
+.banner.mid{background:linear-gradient(135deg,#6B5218,#B8894A)}
+.banner .big{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+.banner small{color:rgba(255,255,255,.88);font-size:13px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:57px;z-index:15;-webkit-overflow-scrolling:touch}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:800;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:4px solid var(--teal);padding:11px 12px;border-radius:0 9px 9px 0;font-size:14px}
+.warnbox{background:#FDF6E7;border-left:4px solid var(--warn);padding:11px 12px;border-radius:0 9px 9px 0;font-size:14px}
+.qitem{border:1px solid var(--rule);border-radius:11px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:15px;font-weight:800;line-height:1.6}
+.qitem .qm{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.6}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px;line-height:1.7}
+.gradebadge{display:inline-block;font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.45);
+            padding:3px 9px;border-radius:999px;margin-left:7px}
+audio{width:100%;margin-top:7px}
+.track{border:1px solid var(--rule);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:#fff}
+.track .th{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:800}
+.track .tm{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">9급 영어 CBT 100문항<small id="modeLabel">1회차 · 20문항 · 20분 · 100점</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="issue">쟁점 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+    <button data-tab="audio">오디오</button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.85">OFFLINE CBT · 20문항 × 5회 · 100문항</div>
+        <div class="big" id="homeScore">100문항 준비 완료</div>
+        <small>20문항 × 5회 = 100문항 · 회당 20분 · 100점(문항당 5점) · 2027형 25문항 모의 포함</small>
+      </div>
+      <div class="card">
+        <h2>회차를 고르세요</h2>
+        <p class="muted">20문항 · 20분 · 100점. 1회차부터 순서대로 풀면 좋습니다.</p>
+        <div class="sets" id="setList"></div>
+        <div style="height:10px"></div>
+        <button class="btn teal" id="start2027">2027형 25문항 모의 · 25분 · 100점(문항당 4점)</button>
+        <div style="height:9px"></div>
+        <button class="btn accent" id="startAll">100문항 통합 실전 · 100분</button>
+        <div style="height:9px"></div>
+        <div class="row">
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+          <button class="btn secondary" id="issueStart">쟁점 연습</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 문항당 <b>5점</b>, 회차당 <b>100점</b> 만점 (2026년까지 9급 영어 실제 형식)<br>
+        · <b>2027형 25문항 모의</b>는 문항당 <b>4점</b>·100점, 25분입니다(25문항 × 4점 = 100점).<br>
+        · 60점 이상 = 경계선 통과, 70점 이상 = 합격권, 80점 이상 = 안정권. 과락선은 40점.<br>
+        · 100문항 통합은 500점 만점을 백분율로 환산합니다.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 기록은 이 브라우저에 저장됩니다(기록을 지우면 사라짐).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-issue" class="hide"><div id="issueBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+    <section id="tab-audio" class="hide"><div id="audioBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 20</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "Visitors must present acceptable ___________ at the front desk. A passport or a government-issued ID card will do.", "src": "", "c": ["identification", "celebration", "destination", "equipment"], "a": 0, "e": "[문맥 어휘] 빈칸 뒤에 ‘A passport or a government-issued ID card’라는 예시가 있으므로 신분을 증명하는 서류, 곧 identification(신분증)이 정답이다. celebration(축하), destination(목적지), equipment(장비)는 여권·신분증과 연결되지 않는다.", "r": "빈칸의 뜻은 앞뒤 문장의 대조·예시·원인·결과가 정한다", "cite": "문맥 어휘", "set": 1}, {"no": 2, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "‘The committee decided to postpone the meeting until next Friday.’에서 밑줄 친 postpone의 의미와 가장 가까운 것은?", "src": "", "c": ["call off", "look into", "put off", "carry out"], "a": 2, "e": "[동의어] postpone은 ‘연기하다, 미루다’이므로 put off가 같은 뜻이다. carry out은 ‘수행하다’, call off는 ‘취소하다’, look into는 ‘조사하다’다.", "r": "밑줄 친 단어와 같은 뜻의 말을 보기에서 고른다", "cite": "동의어", "set": 1}, {"no": 3, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "The new employee was asked to ___________ the report before the meeting began.", "src": "", "c": ["look up", "look after", "look into", "look over"], "a": 3, "e": "[구동사] look over는 ‘검토하다’로, 회의 전에 보고서를 검토하라는 문맥이다. look up은 ‘찾아보다’, look after는 ‘돌보다’, look into는 ‘조사하다’다.", "r": "동사+부사·전치사의 결합이 하나의 뜻을 만든다 — put off(미루다), look into(조사하다)", "cite": "구동사", "set": 1}, {"no": 4, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "‘The host told a joke to break the ice.’에서 break the ice의 의미로 가장 알맞은 것은?", "src": "", "c": ["to arrive at the last minute", "to make people feel relaxed", "to end a serious relationship", "to spend all one's money"], "a": 1, "e": "[관용구] break the ice는 ‘어색한 분위기를 풀다, 긴장을 완화하다’라는 관용구다. 진행자가 농담을 한 상황이므로 ‘사람들을 편안하게 하다’가 알맞다.", "r": "관용구의 속뜻을 묻는 문항 — break the ice(분위기를 풀다)", "cite": "관용구", "set": 1}, {"no": 5, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Excuse me, could you tell me where the nearest subway station is?\nB: ___________", "src": "", "c": ["Sure. Go straight two blocks and turn left.", "No, I've never been to Busan.", "Yes, I took the subway yesterday.", "Sorry, the station is closed on Sundays."], "a": 0, "e": "[요청·부탁] 길을 묻는 Could you tell me~?에 대한 응답으로는 구체적인 방향을 알려주는 표현이 알맞다. 나머지는 질문과 관계없거나 문맥에 맞지 않는다.", "r": "Could you~? / Would you mind~? 에는 할 수 있다는 응답 또는 정중한 거절", "cite": "요청·부탁", "set": 1}, {"no": 6, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Are you free for lunch tomorrow? I'd like to talk about the new project.\nB: ___________ Let's meet at the café near the office at noon.", "src": "", "c": ["No, I don't like coffee.", "I've never been there before.", "Yes, that works for me.", "I'm afraid I have a meeting then."], "a": 2, "e": "[약속·일정] 뒤에 ‘정오에 사무실 근처 카페에서 만나자’고 했으므로 수락하는 ‘Yes, that works for me.’가 자연스럽다. ‘I'm afraid I have a meeting then.’은 거절이어서 뒤 문장과 충돌한다.", "r": "제안에는 수락(That works for me) 또는 거절(I'm afraid~)로 답한다", "cite": "약속·일정", "set": 1}, {"no": 7, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "The train ___________ at 7:30 tomorrow morning, so please arrive at the station early.", "src": "", "c": ["leave", "left", "will leaving", "leaves"], "a": 3, "e": "[현재시제] 기차 시간표처럼 정해진 미래 일정은 현재시제로 표현한다. 주어 The train이 3인칭 단수이므로 leaves가 맞다. 시간 표현(tomorrow morning)도 미래 일정을 뒷받침한다.", "r": "정해진 시간표·일정의 미래는 현재시제 — The train leaves at 7.", "cite": "현재시제", "set": 1}, {"no": 8, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "If she had left earlier, she ___________ the bus.", "src": "", "c": ["had not missed", "would not have missed", "would not miss", "will not miss"], "a": 1, "e": "[가정법 과거완료] If절에 had p.p.가 오면 주절은 would(could/might) have p.p.다. 과거 사실의 반대를 가정하므로 would not have missed가 정답이다.", "r": "과거 사실의 반대 — If S had p.p., S would have p.p.", "cite": "가정법 과거완료", "set": 1}, {"no": 9, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "The manager suggested ___________ the meeting until next week.", "src": "", "c": ["postponing", "to postpone", "postpone", "postponed"], "a": 0, "e": "[동명사] suggest는 목적어로 동명사(-ing)를 취한다. suggest + -ing 형태이므로 postponing이 정답이다. to postpone은 suggest 뒤에 올 수 없다.", "r": "enjoy·avoid·suggest·mind + -ing — 전치사 뒤에도 동명사", "cite": "동명사", "set": 1}, {"no": 10, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "The book ___________ on the desk belongs to the professor.", "src": "", "c": ["lay", "lain", "lying", "lied"], "a": 2, "e": "[분사] 책이 ‘놓여 있는’ 상태를 능동·진행의 현재분사 lying으로 수식한다. lied는 ‘거짓말하다’의 과거형, lay·lain은 lie(눕다)의 과거·과거분사라 동사 자리에 쓰일 수 없다.", "r": "현재분사(-ing)는 능동·진행, 과거분사(p.p.)는 수동·완료", "cite": "분사", "set": 1}, {"no": 11, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "This is the city ___________ I was born.", "src": "", "c": ["which", "that", "when", "where"], "a": 3, "e": "[관계부사] 선행사 the city(장소) 뒤에 ‘I was born’이라는 완전한 절이 오므로 관계부사 where가 맞다. which·that은 뒤에 불완전한 절이 와야 한다.", "r": "where(장소)·when(시간)·why(이유) — 뒤에 완전한 절이 온다", "cite": "관계부사", "set": 1}, {"no": 12, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "The new center offers free classes, provides job information, and ___________ local businesses.", "src": "", "c": ["help", "helps", "helping", "to help"], "a": 1, "e": "[병렬 구조] offers, provides와 and로 연결된 세 번째 동사도 같은 형태(3인칭 단수 현재)여야 한다. 주어 The new center에 맞춰 helps가 정답이다.", "r": "and·or·but·not only A but also B — 같은 형태를 나란히", "cite": "병렬 구조", "set": 1}, {"no": 13, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "Neither of the two answers ___________ correct.", "src": "", "c": ["is", "are", "were", "have been"], "a": 0, "e": "[주어-동사 수일치] neither of + 복수명사는 주어로 쓰일 때 단수 취급하여 단수동사를 쓴다. 따라서 ‘Neither of the two answers is correct.’가 맞는 문장이다.", "r": "each·every·neither of + 단수동사, 동명사·명사절 주어 + 단수동사", "cite": "주어-동사 수일치", "set": 1}, {"no": 14, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "Only after the meeting ___________ the problem.", "src": "", "c": ["we did realize", "realized we", "did we realize", "we realized"], "a": 2, "e": "[도치] Only + 부사구가 문두에 오면 주절의 조동사가 주어 앞으로 나온다. 과거 시제이므로 did we realize가 맞다. ‘Only after ~’처럼 only+부사구가 문두에 오면 반드시 도치한다.", "r": "부정어·only·so가 문두에 오면 조동사가 주어 앞으로 나온다 — did we realize", "cite": "도치", "set": 1}, {"no": 15, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the main idea of the passage?", "src": "Moving to a new city can be lonely. One simple way to build a social network is to join a local volunteer group. Volunteers meet neighbors while working on a shared task, such as cleaning a park or helping at a library. Researchers say these shared activities create natural chances to talk and cooperate, which makes it easier to form friendships than at a formal party. For newcomers, a few hours of volunteering can turn a strange city into a familiar one.", "c": ["Formal parties are the best place to meet people in a new city.", "Newcomers should avoid tasks that require cooperation with others.", "Local libraries are the only places that need volunteers.", "Volunteering in a local group helps newcomers build friendships."], "a": 3, "e": "[주제] 글은 낯선 도시에 온 사람이 지역 자원봉사 단체에서 이웃과 함께 일하며 친구를 만드는 방법을 소개한다. ‘shared activities create natural chances to talk and cooperate’가 핵심 근거다. 형식적인 파티와 비교하며 자원봉사를 권하고 있으므로 나머지 보기는 지엽적이거나 글과 반대다.", "r": "첫 문단·마지막 문단·반복되는 핵심어가 주제를 만든다", "cite": "주제", "set": 1}, {"no": 16, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the purpose of this email?", "src": "To: All Staff\nFrom: Office of Administration\nSubject: Change in Parking Permit Procedures\nStarting July 1, all employees must renew their parking permits online through the staff portal. Paper forms will no longer be accepted at the security office. Please complete the renewal at least five business days before your current permit expires. If you have trouble logging in, contact the IT help desk at extension 2100.", "c": ["To invite staff to a parking safety workshop", "To announce a new online renewal process for parking permits", "To advertise a new parking lot near the city hall", "To complain about the security office's slow service"], "a": 1, "e": "[목적] 제목이 ‘Change in Parking Permit Procedures’이고, 7월 1일부터 온라인으로 주차증을 갱신해야 한다는 절차 변경을 알리고 있다. 나머지는 이메일에 없는 내용이다.", "r": "이메일·공고·안내문의 첫 문장과 요청 사항이 목적을 드러낸다", "cite": "목적", "set": 1}, {"no": 17, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "Which of the following best fits in the blank?", "src": "Many offices now allow employees to work from home several days a week. Supporters say this reduces commuting time and saves money. However, some managers worry that new workers may find it hard to learn from colleagues they rarely meet. To solve this problem, some companies assign each new employee a senior coworker who checks in regularly. This simple ___________ helps newcomers feel supported even when they are not in the office.", "c": ["practice", "penalty", "traffic", "distance"], "a": 0, "e": "[빈칸 추론] 앞 문장에서 선배 동료를 짝지어 주는 제도를 설명했으므로 ‘이 간단한 관행(practice)’이 신입 사원에게 도움이 된다는 뜻이 자연스럽다. penalty(벌칙), traffic(교통), distance(거리)는 문맥에 맞지 않는다.", "r": "빈칸이 있는 문장의 앞뒤 연결 관계(대조·인과·예시)를 확인한다", "cite": "빈칸 추론", "set": 1}, {"no": 18, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "What can be inferred from the passage?", "src": "The city library used to close at 6 p.m. on weekdays. After a survey showed that many office workers wanted to study in the evening, the library extended its hours to 10 p.m. for three months as a test. During the test, the number of visitors after 6 p.m. rose steadily. The library board decided to make the late hours permanent starting next year.", "c": ["The survey showed that office workers did not use the library.", "The library board decided to build a new branch next year.", "The library's late hours will continue from next year.", "The library will close earlier on weekdays next year."], "a": 2, "e": "[추론] ‘make the late hours permanent starting next year’에서 저녁 10시까지 연장한 운영이 내년부터 계속된다는 것을 알 수 있다. 나머지는 지문의 내용과 반대이거나 언급되지 않았다.", "r": "지문의 단서 두 개를 결합해 결론을 낸다", "cite": "추론", "set": 1}, {"no": 19, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 11, "iname": "순서·삽입·흐름", "p": 5, "q": "주어진 (A), (B), (C)를 자연스러운 한 단락으로 배열한 것은?", "src": "Which is the correct order of (A), (B), and (C) to make a coherent paragraph?\n(A) Since then, similar programs have spread to more than twenty towns, and young people are now paid to plant trees and clean rivers.\n(B) The town council first tried the idea ten years ago, when the streets were dusty and few trees remained.\n(C) As the trees grew, the town became cooler in summer and the program won strong support from residents.", "c": ["(B)-(A)-(C)", "(A)-(B)-(C)", "(C)-(B)-(A)", "(B)-(C)-(A)"], "a": 3, "e": "[글의 순서] (B)의 ‘ten years ago’로 아이디어를 처음 시도한 상황이 시작되고, (C)에서 나무가 자란 뒤의 결과를 설명한다. (A)의 ‘Since then’은 그 후의 확산을 나타내므로 (B)-(C)-(A) 순서다.", "r": "주어진 글의 마지막 문장과 이어지는 대명사·지시어·연결사를 찾는다", "cite": "글의 순서", "set": 1}, {"no": 20, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 12, "iname": "내용 일치·실용문", "p": 5, "q": "Which of the following is NOT true according to the notice?", "src": "KIDS SUMMER ART CAMP\n· Dates: July 22–26\n· Ages: 9–12\n· Place: Westside Community Center\n· Fee: Free (materials included)\n· Lunch: Not provided — please bring your own\n· Registration: by July 10 at the front desk or online\n· Parents' Showcase: July 26, 5 p.m.", "c": ["There is a showcase for parents on the last day.", "Lunch is provided for all campers.", "The camp is free of charge.", "Registration is possible online."], "a": 1, "e": "[내용 불일치] 안내문에 ‘Lunch: Not provided — please bring your own’이라고 되어 있으므로 ‘점심이 제공된다’는 설명이 틀리다. 캠프는 무료이고, 온라인 등록이 가능하며, 마지막 날 부모 공개 행사가 있다.", "r": "지문과 반대가 되는 단어(not·never·only)를 선택지에서 찾는다", "cite": "내용 불일치", "set": 1}, {"no": 21, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 2, "iname": "혼동 어휘·다의어", "p": 5, "q": "The new policy will ___________ everyone who works at the company.", "src": "", "c": ["affect", "effect", "effort", "affair"], "a": 0, "e": "[혼동 어휘] 빈칸에는 조동사 will 뒤의 동사가 와야 하므로 ‘영향을 주다’라는 동사 affect가 정답이다. effect는 명사 ‘영향·결과’, effort는 ‘노력’, affair는 ‘일·사건’이다.", "r": "소리가 비슷한 두 단어는 품사와 결합하는 전치사로 갈린다 — affect/effect, advise/advice", "cite": "혼동 어휘", "set": 2}, {"no": 22, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "‘She was reluctant to accept the offer.’에서 밑줄 친 reluctant의 의미와 가장 가까운 것은?", "src": "", "c": ["certain", "grateful", "unwilling", "eager"], "a": 2, "e": "[동의어] reluctant는 ‘꺼리는, 마음이 내키지 않는’이라는 뜻이다. eager(열망하는), certain(확실한), grateful(감사하는)은 반대이거나 문맥과 다르다.", "r": "밑줄 친 단어와 같은 뜻의 말을 보기에서 고른다", "cite": "동의어", "set": 2}, {"no": 23, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "The meeting has been ___________ until Thursday because the manager is ill.", "src": "", "c": ["put on", "put away", "put up", "put off"], "a": 3, "e": "[구동사] put off는 ‘미루다, 연기하다’라는 뜻으로, 회의가 목요일로 미뤄졌다는 문맥에 맞다. put on은 ‘입다·열다’, put away는 ‘치우다’, put up은 ‘설치하다’다.", "r": "동사+부사·전치사의 결합이 하나의 뜻을 만든다 — put off(미루다), look into(조사하다)", "cite": "구동사", "set": 2}, {"no": 24, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "‘The two companies finally see eye to eye on the price.’에서 see eye to eye의 의미로 가장 알맞은 것은?", "src": "", "c": ["disagree strongly", "agree with each other", "look at each other", "compete fiercely"], "a": 1, "e": "[관용구] see eye to eye는 ‘의견이 일치하다, 같은 생각을 갖다’라는 관용구다. finally(마침내)와 on the price(가격에 대해)가 함께 쓰여 합의에 이르렀음을 보여 준다.", "r": "관용구의 속뜻을 묻는 문항 — break the ice(분위기를 풀다)", "cite": "관용구", "set": 2}, {"no": 25, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "W: I'm sorry I'm late. The bus broke down on my way here.\nM: ___________", "src": "", "c": ["That's okay. We just started.", "Yes, the bus is very crowded.", "You should buy a new car.", "No wonder you were late yesterday."], "a": 0, "e": "[사과·양해] 늦은 것을 사과하는 상대에게 ‘괜찮아요, 방금 시작했어요’라고 답하는 것이 자연스럽다. 나머지 표현은 상대의 말과 연결되지 않는다.", "r": "I'm sorry 에는 괜찮다는 응답이 자연스럽다", "cite": "사과·양해", "set": 2}, {"no": 26, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Did you get my email about the schedule change?\nB: ___________ I'll check my inbox right now.", "src": "", "c": ["No, the schedule is too tight.", "That's a good idea.", "Not yet.", "Yes, I sent it yesterday."], "a": 2, "e": "[메신저·문자] 바로 뒤에 ‘지금 받은편지함을 확인하겠다’고 했으므로 아직 확인하지 못했다는 ‘Not yet.’이 자연스럽다. ‘I'll check my inbox right now.’가 바로 뒤에 이어지는 단서다.", "r": "메신저에서는 짧은 확인·수락 표현과 앞뒤 메시지의 연결이 단서다", "cite": "메신저·문자", "set": 2}, {"no": 27, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "The new bridge ___________ by the end of next year.", "src": "", "c": ["will complete", "completes", "is completing", "will be completed"], "a": 3, "e": "[수동태] 다리는 ‘완공되는’ 대상이므로 be + p.p.의 수동태가 필요하다. ‘by the end of next year’는 미래 기준이므로 will be completed가 정답이다.", "r": "be + p.p. — by 이하 행위자, 진행 수동은 be being p.p., 완료 수동은 have been p.p.", "cite": "수동태", "set": 2}, {"no": 28, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "The lights are off, and the car is gone. They ___________ already.", "src": "", "c": ["would leave", "must have left", "must leave", "should leave"], "a": 1, "e": "[조동사 + have p.p.] 현재 불이 꺼져 있고 차가 없는 상황으로 보아 과거에 이미 떠났다고 강하게 추측할 수 있다. 따라서 must have left가 맞다.", "r": "과거 추측 must have p.p. / 후회 should have p.p. / 불가능 couldn't have p.p.", "cite": "조동사 + have p.p.", "set": 2}, {"no": 29, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "I remember ___________ the door before I left home.", "src": "", "c": ["locking", "to lock", "lock", "locked"], "a": 0, "e": "[동명사] remember + 동명사는 ‘~한 것을 기억하다’(이미 한 일)이고, remember + to부정사는 ‘~할 것을 기억하다’(앞으로 할 일)이다. 집을 떠나기 전의 과거 일이므로 locking이 맞다.", "r": "목적·이유의 to부정사와 명사적·형용사적 용법 — decide to do, enough to do", "cite": "to부정사", "set": 2}, {"no": 30, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "___________ from the top of the hill, the village looks like a small island.", "src": "", "c": ["To see", "See", "Seen", "Seeing"], "a": 2, "e": "[분사구문] 마을은 ‘보이는’ 대상이므로 수동의 뜻을 가진 과거분사 Seen이 이끄는 분사구문이 알맞다. Seeing은 능동의 뜻이 되어 마을이 무언가를 본다는 말이 된다.", "r": "분사구문의 주어가 주절의 주어와 같아야 한다 — 뜻이 수동이면 p.p.", "cite": "분사구문", "set": 2}, {"no": 31, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "The woman ___________ car was stolen reported it to the police.", "src": "", "c": ["which", "that", "who", "whose"], "a": 3, "e": "[관계대명사] 선행사 the woman과 car가 ‘여자의 차’라는 소유 관계이므로 소유격 관계대명사 whose가 정답이다. whose는 뒤에 명사(car)가 바로 오는 것이 특징이다.", "r": "who(사람)·which(사물)·that·whose(소유격) — 뒤에 불완전한 절이 온다", "cite": "관계대명사", "set": 2}, {"no": 32, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "___________ the weather was bad, the outdoor concert went ahead as planned.", "src": "", "c": ["Therefore", "Although", "Because", "So"], "a": 1, "e": "[접속사] ‘날씨가 나빴다’와 ‘야외 콘서트가 예정대로 진행되었다’는 양보의 관계이므로 Although가 맞다. Because는 이유, So·Therefore는 결과를 나타낸다.", "r": "although(양보)·because(이유)·so that(목적) — 절을 이어 준다", "cite": "접속사", "set": 2}, {"no": 33, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "Every one of the players ___________ to wear the team uniform.", "src": "", "c": ["has", "have", "are", "were"], "a": 0, "e": "[주어-동사 수일치] ‘every one of + 복수명사’는 단수 주어로 취급하므로 단수동사 has가 맞다. have·are·were는 복수동사다.", "r": "each·every·neither of + 단수동사, 동명사·명사절 주어 + 단수동사", "cite": "주어-동사 수일치", "set": 2}, {"no": 34, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "___________ harder, she would have passed the exam.", "src": "", "c": ["Should she study", "Were she study", "Had she studied", "If she studies"], "a": 2, "e": "[가정법 도치] 주절이 would have p.p.이므로 If절은 과거완료 가정법이어야 한다. If를 생략하면 Had + 주어 + p.p.로 도치하므로 Had she studied가 정답이다.", "r": "if를 생략하면 Had S p.p. / Were S / Should S로 도치한다", "cite": "가정법 도치", "set": 2}, {"no": 35, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the main idea of the passage?", "src": "Many public museums now put their collections online. Visitors can view high-resolution images of artworks and read short explanations at home. Museum directors say the online tours do not replace a visit to the building; instead, they give people a reason to come. Surveys show that online visitors are more likely to buy tickets later. For museums with small budgets, the internet is an affordable way to reach new audiences.", "c": ["Online tours are replacing visits to museum buildings.", "Museums should stop buying artworks for their collections.", "Only large museums can display their collections online.", "Online collections help museums attract new visitors."], "a": 3, "e": "[주제] 지문은 박물관이 소장품을 온라인으로 공개하면 새로운 관람객을 끌어들이는 데 도움이 된다고 설명한다. ‘online tours do not replace a visit... give people a reason to come’이 근거다.", "r": "첫 문단·마지막 문단·반복되는 핵심어가 주제를 만든다", "cite": "주제", "set": 2}, {"no": 36, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "Which of the following is the best title for the passage?", "src": "In many neighborhoods, a ‘repair café’ opens once a month. People bring broken lamps, chairs, or toys, and volunteers help them fix the items for free. The café keeps useful objects out of the trash and teaches visitors basic repair skills. ‘Most things break because of a small part,’ says one organizer. ‘Once people see how easy it is to fix them, they think twice before throwing them away.’", "c": ["How to Open a Coffee Shop", "Fixing Things Together: A Repair Café", "The Best Place to Buy Cheap Furniture", "Why Lamps Break So Often"], "a": 1, "e": "[제목] 지문은 이웃 사람들이 고장 난 물건을 자원봉사자와 함께 고치는 ‘수리 카페’를 소개한다. 핵심어 repair, fix, volunteers를 담은 ‘Fixing Things Together: A Repair Café’가 가장 알맞다.", "r": "글 전체를 한 문장으로 압축 — 핵심어와 범위가 맞는 제목을 고른다", "cite": "제목", "set": 2}, {"no": 37, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "Which of the following best fits in the blank?", "src": "Students often stay up late to study before an exam. However, sleep is not wasted time. During sleep, the brain organizes what a person learned during the day and moves it into long-term memory. A student who sleeps only four hours may remember less than one who sleeps seven hours, even if the first student studied longer. In other words, a good night's sleep is not a break from studying — it is part of ___________.", "c": ["the learning process", "the final exam", "an expensive habit", "a waste of time"], "a": 0, "e": "[빈칸 추론] 앞 문장에서 ‘잠은 공부를 쉬는 시간이 아니라 ~의 일부’라고 했으므로 ‘학습 과정(the learning process)’의 일부라는 표현이 자연스럽다.", "r": "빈칸이 있는 문장의 앞뒤 연결 관계(대조·인과·예시)를 확인한다", "cite": "빈칸 추론", "set": 2}, {"no": 38, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "What can be inferred from the passage?", "src": "A small town had one bookstore, and many residents drove to a nearby city to buy books. When a new online book service began offering next-day delivery, the owner of the town's bookstore was worried. Instead of closing, she turned part of her store into a reading café and started a weekly book club. The store now earns more than it did before. Local shoppers say they like to talk with the owner and meet neighbors there.", "c": ["Online delivery services are not popular in the town.", "The book club members buy books only from the city.", "The bookstore owner found a new way to succeed despite online competition.", "The bookstore owner decided to close her store."], "a": 2, "e": "[함의] 온라인 서비스에 맞서 읽는 카페와 독서 모임으로 바꾼 뒤 매출이 늘었다는 내용에서, 서점 주인이 새로운 방식으로 경쟁에 대응해 성공했음을 추론할 수 있다.", "r": "글에 명시되지 않았지만 논리적으로 이끌어 낼 수 있는 것만 고른다", "cite": "함의", "set": 2}, {"no": 39, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 11, "iname": "순서·삽입·흐름", "p": 5, "q": "주어진 문장이 들어갈 위치로 가장 적절한 것은?", "src": "Reading aloud to children has many benefits. ① It helps them hear the rhythm of language and learn new words. ② It also shows children that reading can be fun. ③ Moreover, it costs nothing but time. ④ Most importantly, reading together creates warm memories that children keep for years.\n\n<보기> In addition, this shared activity brings parents and children closer.", "c": ["①", "②", "③", "④"], "a": 3, "e": "[문장 삽입] ‘this shared activity’는 함께 책을 읽는 활동을 가리키고, ‘brings parents and children closer’는 ④ 뒤의 ‘Most importantly, reading together creates warm memories’로 이어지는 부모-자녀 관계의 내용이다. ①②③은 이점을 나열한 뒤이므로 ④가 알맞다.", "r": "주어진 문장의 지시어·연결사가 앞뒤 문장과 맞는 자리를 찾는다", "cite": "문장 삽입", "set": 2}, {"no": 40, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 12, "iname": "내용 일치·실용문", "p": 5, "q": "Which of the following is true according to the notice?", "src": "GREEN STREET COMMUNITY GARDEN\n· Opening day: April 5, 10 a.m.\n· Location: 24 Green Street (behind the public library)\n· Who can join: any resident of the city\n· Membership fee: $10 per year\n· Free seeds are given to the first 50 members\n· Garden hours: sunrise to sunset\n· Children under 12 must come with an adult.\n· For more information, email garden@cityexample.org.", "c": ["The membership fee is $50 per year.", "Children of any age can come alone.", "Seeds are given to every member all year.", "Only city residents can join the garden."], "a": 3, "e": "[내용 일치] ‘Who can join: any resident of the city’에서 도시 주민만 가입할 수 있음을 알 수 있다. 회비는 연 $10이고, 12세 미만은 성인 동반이 필요하며, 씨앗은 처음 50명에게만 주어진다.", "r": "선택지의 숫자·날짜·조건을 지문의 문장과 하나씩 대조한다", "cite": "내용 일치", "set": 2}, {"no": 41, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "The factory was able to ___________ its water use by half after installing new machines.", "src": "", "c": ["admire", "reduce", "increase", "donate"], "a": 1, "e": "[문맥 어휘] 새 기계를 설치한 뒤 물 사용량을 ‘절반으로 줄였다’는 문맥이므로 reduce(줄이다)가 정답이다. increase(늘리다), donate(기부하다), admire(존경하다)는 문맥에 맞지 않는다.", "r": "빈칸의 뜻은 앞뒤 문장의 대조·예시·원인·결과가 정한다", "cite": "문맥 어휘", "set": 3}, {"no": 42, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "‘The report gives a brief summary of the survey results.’에서 밑줄 친 brief의 의미와 가장 가까운 것은?", "src": "", "c": ["short", "long", "final", "secret"], "a": 0, "e": "[동의어] brief는 ‘간단한, 짧은’이라는 뜻이므로 short가 가장 가깝다. long은 반대, final(최종의)과 secret(비밀의)은 문맥과 다르다.", "r": "밑줄 친 단어와 같은 뜻의 말을 보기에서 고른다", "cite": "동의어", "set": 3}, {"no": 43, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "The committee will ___________ the matter at its next meeting.", "src": "", "c": ["look out for", "look back on", "look into", "look up to"], "a": 2, "e": "[구동사] look into는 ‘조사하다, 검토하다’라는 뜻으로, 위원회가 다음 회의에서 그 문제를 조사한다는 문맥에 맞다. look up to는 ‘존경하다’, look out for는 ‘조심하다’, look back on은 ‘돌아보다’다.", "r": "동사+부사·전치사의 결합이 하나의 뜻을 만든다 — put off(미루다), look into(조사하다)", "cite": "구동사", "set": 3}, {"no": 44, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "‘The plan was carried out as scheduled.’에서 carried out의 의미로 가장 알맞은 것은?", "src": "", "c": ["cancelled", "delayed", "discussed", "performed"], "a": 3, "e": "[구동사 의미] carry out은 ‘수행하다, 실행하다’이므로 performed가 가장 가깝다. as scheduled(예정대로)와 함께 쓰여 계획이 예정대로 실행되었다는 뜻이 된다.", "r": "구동사도 동의어로 바꿔 묻는다 — carry out = perform, give up = quit", "cite": "구동사 의미", "set": 3}, {"no": 45, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Could you send me the report by five o'clock?\nB: ___________", "src": "", "c": ["Sorry, the office is closed on weekends.", "Sure, I'll send it right away.", "No, I'm not the manager.", "Yes, I've already read it."], "a": 1, "e": "[질문-응답] 보고서를 5시까지 보내 달라는 요청에 ‘알겠어요, 바로 보낼게요’라고 답하는 것이 자연스럽다. 나머지는 요청의 내용과 연결되지 않는다.", "r": "상대의 질문 형식(의문사·yes/no)에 맞는 응답을 고른다", "cite": "질문-응답", "set": 3}, {"no": 46, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "W: Good morning. This is the sales department. How can I help you?\nM: ___________", "src": "", "c": ["Hello, may I speak to Mr. Park?", "I'm fine, thank you.", "Yes, I'm calling from yesterday.", "No, I don't need a sale."], "a": 0, "e": "[전화] 판매부에서 전화를 받으며 ‘무엇을 도와드릴까요?’라고 묻는 상황이므로 통화를 요청하는 ‘Hello, may I speak to Mr. Park?’이 알맞다.", "r": "전화 상황은 '누구세요 / 잠시만요 / 바꿔 드릴게요'의 표현을 익힌다", "cite": "전화", "set": 3}, {"no": 47, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "I ___________ in this city since I was ten years old.", "src": "", "c": ["lived", "will live", "have lived", "live"], "a": 2, "e": "[완료시제] ‘since + 과거 시점’은 현재완료(계속)와 함께 쓰여 지금까지 이어지는 일을 나타낸다. 따라서 have lived가 정답이다.", "r": "for·since·recently·in recent years는 현재완료, by the time은 과거완료", "cite": "완료시제", "set": 3}, {"no": 48, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "If I ___________ you, I would take the job.", "src": "", "c": ["am", "was", "will be", "were"], "a": 3, "e": "[가정법 과거] 현재 사실의 반대를 가정하는 가정법 과거에서는 주어와 관계없이 were를 쓴다. 주절에 would take가 있으므로 If I were you가 맞다.", "r": "현재 사실의 반대 — If I were you, I would ~", "cite": "가정법 과거", "set": 3}, {"no": 49, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "She is used to ___________ early in the morning.", "src": "", "c": ["be getting up", "getting up", "get up", "got up"], "a": 1, "e": "[동명사] be used to에서 to는 전치사이므로 뒤에 동명사가 온다. ‘~에 익숙하다’라는 뜻이므로 getting up이 정답이다. ‘be used to -ing’와 ‘used to 동사원형’을 구별해야 한다.", "r": "enjoy·avoid·suggest·mind + -ing — 전치사 뒤에도 동명사", "cite": "동명사", "set": 3}, {"no": 50, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "___________ the news, she called her family immediately.", "src": "", "c": ["Hearing", "Heard", "To hear", "Hear"], "a": 0, "e": "[분사구문] 주절의 주어 she가 뉴스를 ‘듣는’ 능동의 주체이므로 현재분사 Hearing이 이끄는 분사구문이 알맞다. ‘듣고 나서 곧바로 전화했다’는 흐름이 능동의 Hearing을 뒷받침한다.", "r": "분사구문의 주어가 주절의 주어와 같아야 한다 — 뜻이 수동이면 p.p.", "cite": "분사구문", "set": 3}, {"no": 51, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "The book ___________ I borrowed from the library is overdue.", "src": "", "c": ["where", "what", "which", "whose"], "a": 2, "e": "[관계대명사] 선행사가 사물(the book)이고 뒤에 ‘I borrowed’의 목적어 자리가 비어 있으므로 목적격 관계대명사 which가 정답이다. what은 선행사가 있을 때 쓰지 않는다.", "r": "who(사람)·which(사물)·that·whose(소유격) — 뒤에 불완전한 절이 온다", "cite": "관계대명사", "set": 3}, {"no": 52, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "The new rule requires employees to wear an ID badge, keep their desks clean, and ___________ visitors at the front desk.", "src": "", "c": ["signing in", "to sign in", "signed in", "sign in"], "a": 3, "e": "[병렬 구조] require + 목적어 + to do 구조에서 to wear, (to) keep과 and로 연결되는 동사도 원형이어야 한다. 따라서 sign in이 맞다.", "r": "and·or·but·not only A but also B — 같은 형태를 나란히", "cite": "병렬 구조", "set": 3}, {"no": 53, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "The two proposals were similar, but ___________ had a clear advantage.", "src": "", "c": ["later", "the latter", "the later", "latter"], "a": 1, "e": "[대명사] 둘 중 ‘후자의 것’을 가리키는 말은 the latter다. the later는 ‘더 늦은’이라는 시간 표현이므로 문맥에 맞지 않는다.", "r": "앞의 명사와 수·성·격이 일치해야 한다 — one·the other·both·each", "cite": "대명사", "set": 3}, {"no": 54, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "The new system is ___________ more efficient than the old one.", "src": "", "c": ["far", "very", "so", "too"], "a": 0, "e": "[비교] 비교급 more efficient를 강조하는 부사는 much, far, even, a lot이다. very, so, too는 비교급을 꾸밀 수 없다.", "r": "as + 원급 + as, -er than, the most + 형용사", "cite": "비교", "set": 3}, {"no": 55, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the main idea of the passage?", "src": "Many employers say that technical skills are not enough to succeed at work. They also look for what are called soft skills, such as listening carefully, working in a team, and explaining ideas clearly. A survey of 300 managers found that when they hire new staff, communication skills matter more than grades. Since these skills are learned through practice, some universities now ask students to join group projects and volunteer work to build them before they graduate.", "c": ["University grades are the main reason for choosing new staff.", "Volunteer work should be required in every company.", "Employers value soft skills such as communication when hiring.", "Technical skills are no longer needed in the workplace."], "a": 2, "e": "[주제] 지문은 고용주가 기술뿐 아니라 의사소통·팀워크 같은 소프트 스킬을 중요하게 보고, 대학도 그런 역량을 기르도록 돕는다는 내용이다. ‘communication skills matter more than grades’가 근거다.", "r": "첫 문단·마지막 문단·반복되는 핵심어가 주제를 만든다", "cite": "주제", "set": 3}, {"no": 56, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the purpose of this notice?", "src": "Dear Resident,\nThe city will hold a free emergency preparedness workshop on Saturday, May 18, at the Central Public Hall. Experts will show how to prepare a home emergency kit and how to stay safe during floods and earthquakes. All residents are welcome, and no registration is required. Please bring a small notebook if you want to take notes. We hope many families will attend.", "c": ["To sell emergency kits to local families", "To ask residents to register before Saturday", "To report damage from a recent flood", "To invite residents to a free safety workshop"], "a": 3, "e": "[목적] 시가 무료로 여는 비상 대비 워크숍에 주민을 초대하는 글이다. ‘All residents are welcome’과 ‘no registration is required’가 초대의 목적을 뒷받침한다.", "r": "이메일·공고·안내문의 첫 문장과 요청 사항이 목적을 드러낸다", "cite": "목적", "set": 3}, {"no": 57, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "Which of the following best fits in the blank?", "src": "Bees do much more than make honey. While they collect nectar from flowers, their bodies carry pollen from one plant to another. This movement allows many crops, including apples and almonds, to produce fruit. In some places, farmers rent hives of bees and place them near their fields. Without these hard-working insects, ___________ would be much smaller and more expensive.", "c": ["the honey jar", "the harvest", "the beehive", "the flower garden"], "a": 1, "e": "[빈칸 추론] 꿀벌이 많은 작물의 수분을 도와 열매를 맺게 한다는 내용 뒤에, 이 곤충이 없으면 ‘수확(the harvest)’이 줄고 비싸질 것이라고 이어지는 것이 자연스럽다.", "r": "빈칸이 있는 문장의 앞뒤 연결 관계(대조·인과·예시)를 확인한다", "cite": "빈칸 추론", "set": 3}, {"no": 58, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "What can be inferred from the passage?", "src": "Twenty years ago, most older adults learned to use computers from their children or grandchildren. Today, many senior centers in the city offer free technology classes taught by young volunteers. The classes are always full, and several participants have started using video calls to see their families far away. The center director says the classes are popular not only because they teach skills but also because they bring generations together.", "c": ["Technology classes at senior centers help connect older adults with others.", "Older adults are not interested in learning new technology.", "Young volunteers are paid well for teaching the classes.", "Video calls have replaced family visits completely."], "a": 0, "e": "[함의] 수업이 늘 차 있고 참가자들이 화상 통화로 먼 가족을 만나며, 세대를 연결한다는 내용에서 노인들이 다른 사람들과 연결되는 데 도움이 된다는 것을 추론할 수 있다.", "r": "글에 명시되지 않았지만 논리적으로 이끌어 낼 수 있는 것만 고른다", "cite": "함의", "set": 3}, {"no": 59, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 11, "iname": "순서·삽입·흐름", "p": 5, "q": "주어진 (A), (B), (C)를 자연스러운 한 단락으로 배열한 것은?", "src": "Which is the correct order of (A), (B), and (C) to make a coherent paragraph?\n(A) She posted a short video of her grandmother's recipe online, hoping a few friends would see it.\n(B) A young cook named Mina wanted to keep her family's traditional dishes from being forgotten.\n(C) To her surprise, the video was shared by thousands of people, and a television producer invited her to make a cooking series.", "c": ["(B)-(C)-(A)", "(C)-(A)-(B)", "(B)-(A)-(C)", "(A)-(B)-(C)"], "a": 2, "e": "[글의 순서] (B)에서 인물과 목적을 소개하고, (A)에서 그 목적을 위한 행동(영상 게시)을 설명하며, (C)의 ‘To her surprise’로 결과가 이어진다. 따라서 (B)-(A)-(C) 순서다.", "r": "주어진 글의 마지막 문장과 이어지는 대명사·지시어·연결사를 찾는다", "cite": "글의 순서", "set": 3}, {"no": 60, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 12, "iname": "내용 일치·실용문", "p": 5, "q": "Which of the following is NOT true according to the notice?", "src": "PUBLIC LIBRARY — WINTER READING PROGRAM\n· Who: Adults 18 and older\n· Period: January 6 – February 28\n· How to join: sign up at the front desk or on the library website\n· Books: any book from the library's collection (e-books count)\n· Weekly meeting: every Thursday, 7 p.m., in Room 2\n· Prize: a $20 gift certificate for everyone who finishes three books\n· Note: there is no meeting on January 23 because of a public holiday", "c": ["E-books count as books for the program.", "The weekly meeting is held on Thursdays.", "There is no meeting on January 23.", "Teenagers aged 14 to 17 can join the program."], "a": 3, "e": "[내용 불일치] ‘Who: Adults 18 and older’이므로 14~17세 청소년은 참여할 수 없다는 설명이 틀리다. 전자책도 인정되고, 모임은 목요일이며, 1월 23일은 공휴일로 모임이 없다.", "r": "지문과 반대가 되는 단어(not·never·only)를 선택지에서 찾는다", "cite": "내용 불일치", "set": 3}, {"no": 61, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 2, "iname": "혼동 어휘·다의어", "p": 5, "q": "The new policy was expected to increase sales; however, it had the opposite ___________.", "src": "", "c": ["office", "effect", "effort", "affect"], "a": 1, "e": "[혼동 어휘] however 뒤에는 기대와 반대되는 결과가 온다. ‘반대의 결과’라는 뜻의 명사 effect가 맞으며, affect는 동사이므로 이 자리에 올 수 없다.", "r": "소리가 비슷한 두 단어는 품사와 결합하는 전치사로 갈린다 — affect/effect, advise/advice", "cite": "혼동 어휘", "set": 4}, {"no": 62, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "‘The government plans to allocate more funds to rural schools.’에서 밑줄 친 allocate와 의미가 가장 가까운 것은?", "src": "", "c": ["distribute", "collect", "borrow", "cancel"], "a": 0, "e": "[동의어] allocate는 ‘(자금·자원을) 배분하다, 할당하다’라는 뜻이므로 distribute가 가장 가깝다. collect(모으다), borrow(빌리다), cancel(취소하다)는 뜻이 다르다.", "r": "밑줄 친 단어와 같은 뜻의 말을 보기에서 고른다", "cite": "동의어", "set": 4}, {"no": 63, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "He ___________ his father: both are quiet and hardworking.", "src": "", "c": ["takes on", "takes up", "takes after", "takes off"], "a": 2, "e": "[구동사] take after는 ‘~를 닮다’라는 뜻으로, 아버지와 성격이 비슷하다는 문맥에 맞다. take off는 ‘이륙하다·벗다’, take on은 ‘떠맡다’, take up은 ‘차지하다·시작하다’다.", "r": "동사+부사·전치사의 결합이 하나의 뜻을 만든다 — put off(미루다), look into(조사하다)", "cite": "구동사", "set": 4}, {"no": 64, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "‘We need to cut down on sugar in our diet.’에서 cut down on의 의미로 가장 가까운 것은?", "src": "", "c": ["increase", "produce", "measure", "reduce"], "a": 3, "e": "[구동사 의미] cut down on은 ‘~을 줄이다’라는 뜻이므로 reduce가 가장 가깝다. 식단에서 설탕을 줄여야 한다는 문맥이다. ‘식단에서 설탕을 줄여야 한다’는 문맥이 reduce를 가리킨다.", "r": "구동사도 동의어로 바꿔 묻는다 — carry out = perform, give up = quit", "cite": "구동사 의미", "set": 4}, {"no": 65, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Why don't we take a short break?\nB: ___________", "src": "", "c": ["That's too bad.", "Good idea. I need some coffee.", "No, I'm not hungry.", "Yes, I took the bus."], "a": 1, "e": "[제안·권유] ‘잠깐 쉬는 게 어때요?’라는 제안에는 동의하는 ‘Good idea.’가 자연스럽다. 나머지는 제안의 내용과 맞지 않는 응답이다.", "r": "How about~? / Why don't we~? 에는 동의·거절의 표현으로 답한다", "cite": "제안·권유", "set": 4}, {"no": 66, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Excuse me, would it be okay if I open the window?\nB: ___________", "src": "", "c": ["Sure, go ahead.", "Sorry, I don't have a window.", "No, I didn't open it.", "Yes, it's very cold today."], "a": 0, "e": "[양해 구하기] 창문을 열어도 되는지 묻는 허락 요청에는 ‘Sure, go ahead.’(물론이죠, 그러세요)가 알맞다. 나머지는 질문과 연결되지 않는다.", "r": "부탁 전에 I was wondering if~, Would it be okay if~로 완곡하게 말한다", "cite": "양해 구하기", "set": 4}, {"no": 67, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "By the time the firefighters arrived, the fire ___________ most of the building.", "src": "", "c": ["has destroyed", "destroys", "had destroyed", "destroyed"], "a": 2, "e": "[완료시제] ‘by the time + 과거 절’은 그보다 더 이전에 완료된 일을 나타내므로 과거완료(had p.p.)가 필요하다. 따라서 had destroyed가 맞다.", "r": "for·since·recently·in recent years는 현재완료, by the time은 과거완료", "cite": "완료시제", "set": 4}, {"no": 68, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "You ___________ have told me about the change earlier; I made a mistake because I didn't know.", "src": "", "c": ["must", "can", "may", "should"], "a": 3, "e": "[조동사 + have p.p.] ‘should have p.p.’는 과거에 하지 못한 일에 대한 후회·아쉬움을 나타낸다. 변경 사실을 더 일찍 알려주지 않은 것을 아쉬워하는 문맥이므로 should가 정답이다.", "r": "과거 추측 must have p.p. / 후회 should have p.p. / 불가능 couldn't have p.p.", "cite": "조동사 + have p.p.", "set": 4}, {"no": 69, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "She went to the store ___________ some milk.", "src": "", "c": ["buy", "to buy", "buying", "bought"], "a": 1, "e": "[to부정사] ‘가게에 가서 우유를 사기 위해’라는 목적을 나타내므로 to부정사 to buy가 알맞다. ‘가게에 간 목적’을 묻는 문장이므로 to buy가 알맞다.", "r": "목적·이유의 to부정사와 명사적·형용사적 용법 — decide to do, enough to do", "cite": "to부정사", "set": 4}, {"no": 70, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "The people ___________ in the line have been waiting for an hour.", "src": "", "c": ["standing", "stood", "stand", "to stand"], "a": 0, "e": "[분사] 사람들이 ‘서 있는’ 상태를 능동의 현재분사 standing으로 수식한다. stood는 과거형·과거분사이고, stand는 동사 원형이라 명사 뒤에서 수식할 수 없다.", "r": "현재분사(-ing)는 능동·진행, 과거분사(p.p.)는 수동·완료", "cite": "분사", "set": 4}, {"no": 71, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "This is the reason ___________ she decided to leave the company.", "src": "", "c": ["that", "what", "why", "which"], "a": 2, "e": "[관계부사] 선행사 the reason 뒤에 ‘she decided to leave the company’라는 완전한 절이 오므로 관계부사 why가 맞다. which·that은 뒤에 불완전한 절이 와야 한다.", "r": "where(장소)·when(시간)·why(이유) — 뒤에 완전한 절이 온다", "cite": "관계부사", "set": 4}, {"no": 72, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "You cannot enter the laboratory ___________ you wear a safety mask.", "src": "", "c": ["if", "because", "so that", "unless"], "a": 3, "e": "[종속접속사] ‘안전 마스크를 쓰지 않으면 실험실에 들어갈 수 없다’는 조건이므로 ‘~하지 않으면’을 뜻하는 unless가 알맞다. 실험실 입장 조건에는 if보다 unless가 문맥상 자연스럽다.", "r": "although·because·if·unless 뒤에 주어+동사가 온다", "cite": "종속접속사", "set": 4}, {"no": 73, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "The number of visitors to the museum ___________ every year.", "src": "", "c": ["are increasing", "increases", "increase", "have increased"], "a": 1, "e": "[주어-동사 수일치] ‘the number of + 복수명사’는 ‘~의 수’라는 단수 주어이므로 단수동사 increases가 맞다. a number of는 ‘많은’으로 복수동사를 쓴다.", "r": "each·every·neither of + 단수동사, 동명사·명사절 주어 + 단수동사", "cite": "주어-동사 수일치", "set": 4}, {"no": 74, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "The new machine works ___________ than the old one.", "src": "", "c": ["more efficiently", "more efficient", "most efficiently", "efficiently"], "a": 0, "e": "[형용사·부사] 동사 works를 수식해야 하므로 부사 efficiently가 필요하고, than이 있으므로 비교급 more efficiently가 정답이다.", "r": "명사 수식은 형용사, 동사 수식은 부사 — good/well", "cite": "형용사·부사", "set": 4}, {"no": 75, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "Which of the following is the best title for the passage?", "src": "In a world full of short messages and videos, some readers are returning to ‘slow reading.’ They choose one long book and read a few pages every morning without checking their phones. Fans of slow reading say it improves their focus and helps them think more deeply. Libraries have noticed the trend and started slow-reading clubs where members meet once a month to discuss a single chapter. The goal is not to finish quickly, but to enjoy and understand every page.", "c": ["Why Libraries Should Close Their Clubs", "The Fastest Way to Finish a Book", "Slow Reading: A Few Pages at a Time", "How to Read Short Messages Fast"], "a": 2, "e": "[제목] 지문은 긴 책을 조금씩 천천히 읽는 ‘slow reading’의 유행과 도서관의 모임을 소개한다. 핵심어 slow reading, a few pages, enjoy every page를 담은 제목이 알맞다.", "r": "글 전체를 한 문장으로 압축 — 핵심어와 범위가 맞는 제목을 고른다", "cite": "제목", "set": 4}, {"no": 76, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the purpose of this email?", "src": "To: All Department Managers\nFrom: Office of Human Resources\nSubject: Staff Survey — Please Encourage Participation\nThe annual staff satisfaction survey will be open from March 3 to March 14. The survey asks about working conditions, training, and communication within teams. It takes about ten minutes and is completely anonymous. Please encourage your team members to take part; last year's response rate was only 48 percent. The results will be used to improve our workplace policies. A link to the survey will be sent to all staff on Monday.", "c": ["To announce the results of last year's satisfaction survey", "To explain how to use the new training system", "To invite managers to a communication workshop", "To ask managers to encourage staff to complete a survey"], "a": 3, "e": "[목적] 제목과 첫 문장에서 직원 만족도 조사 참여를 독려해 달라는 메일임을 알 수 있다. 조사 기간·익명성·활용 계획이 뒤를 잇는다. ‘Please Encourage Participation’이라는 제목이 목적을 분명히 보여 준다.", "r": "이메일·공고·안내문의 첫 문장과 요청 사항이 목적을 드러낸다", "cite": "목적", "set": 4}, {"no": 77, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "Which of the following best fits in the blank?", "src": "Trees in cities do more than make streets look green. On hot summer days, they provide shade that lowers the temperature of the pavement. Their roots also help the ground absorb rainwater, which can reduce flooding after heavy storms. In addition, studies show that streets with trees have more people walking and shopping. For all these reasons, many city planners now treat trees not as decoration but as ___________.", "c": ["a temporary fashion", "public infrastructure", "a waste of public money", "a kind of furniture"], "a": 1, "e": "[빈칸 추론] 기온을 낮추고 침수를 줄이는 등 도시 기능을 돕는다는 내용에서, 도시 계획가들이 나무를 ‘장식’이 아니라 ‘공공 기반시설’로 본다고 보는 것이 자연스럽다.", "r": "빈칸이 있는 문장의 앞뒤 연결 관계(대조·인과·예시)를 확인한다", "cite": "빈칸 추론", "set": 4}, {"no": 78, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "What can be inferred from the passage?", "src": "Two years ago, a primary school in a low-income area began serving breakfast to every student before class. Teachers soon noticed that children were calmer in the morning, and fewer students visited the nurse with stomachaches. Attendance on test days improved, and test scores rose slightly. The program costs money, but the principal says the school spends less on solving problems that start with an empty stomach. Several neighboring schools are now considering the same program.", "c": ["Providing breakfast helped students do better at school.", "The breakfast program was too expensive to continue.", "Students who ate breakfast visited the nurse more often.", "Neighboring schools refused to copy the program."], "a": 0, "e": "[함의] 아침 급식 후 학생들이 차분해지고 시험 출석과 성적이 올랐다는 내용에서, 급식이 학업에 긍정적 영향을 주었음을 추론할 수 있다. ‘빈속에서 시작되는 문제를 해결하는 비용이 더 적다’는 교장의 말도 단서다.", "r": "글에 명시되지 않았지만 논리적으로 이끌어 낼 수 있는 것만 고른다", "cite": "함의", "set": 4}, {"no": 79, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 11, "iname": "순서·삽입·흐름", "p": 5, "q": "주어진 문장이 들어가기에 가장 적절한 위치는?", "src": "Learning a second language as an adult can be difficult, but it is far from impossible. ① Adults already understand how language works from their first language, which can help them learn grammar rules faster. ② They may have more difficulty with pronunciation, however. ③ One study found that adults who practiced speaking for just fifteen minutes a day improved noticeably within three months. ④ Regular, short practice, rather than long study sessions, is the key.\n\n<보기> To overcome this weakness, they should focus on speaking practice.", "c": ["①", "②", "③", "④"], "a": 2, "e": "[문장 삽입] ‘this weakness’는 ② 뒤의 ‘발음에 어려움을 겪을 수 있다’를 가리킨다. 그에 대한 해결책(말하기 연습)을 제시하는 문장이므로 ③이 알맞고, 이어지는 ③의 연구 내용(하루 15분 말하기 연습)과도 잘 연결된다.", "r": "주어진 문장의 지시어·연결사가 앞뒤 문장과 맞는 자리를 찾는다", "cite": "문장 삽입", "set": 4}, {"no": 80, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 12, "iname": "내용 일치·실용문", "p": 5, "q": "Which of the following is true according to the notice?", "src": "CITY BIKE SHARE — HOW IT WORKS\n· Register online or at any bike station with your ID card.\n· The first 30 minutes of every ride are free.\n· After 30 minutes, the cost is $1 for each additional 30 minutes.\n· Bikes must be returned to a station within 24 hours.\n· Users must be at least 16 years old.\n· Report a lost or damaged bike within one hour by calling 555-0199.\n· Monthly passes are available for $15 and include unlimited free 30-minute rides.", "c": ["Monthly passes cost $30.", "Users must be at least 18 years old.", "Rides under 30 minutes cost nothing.", "Users can keep a bike for up to three days."], "a": 2, "e": "[내용 일치] ‘The first 30 minutes of every ride are free’에서 30분 이내 이용은 무료임을 알 수 있다. 대여 기한은 24시간, 월 이용권은 $15, 최소 연령은 16세다.", "r": "선택지의 숫자·날짜·조건을 지문의 문장과 하나씩 대조한다", "cite": "내용 일치", "set": 4}, {"no": 81, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 2, "iname": "혼동 어휘·다의어", "p": 5, "q": "Small businesses must ___________ new technology to stay competitive.", "src": "", "c": ["adapt", "afford", "adjust", "adopt"], "a": 3, "e": "[혼동 어휘] adopt는 ‘(제도를) 채택하다, 도입하다’, adapt는 ‘적응하다, 각색하다’다. 새로운 기술을 ‘도입한다’는 문맥이므로 adopt가 정답이다.", "r": "소리가 비슷한 두 단어는 품사와 결합하는 전치사로 갈린다 — affect/effect, advise/advice", "cite": "혼동 어휘", "set": 5}, {"no": 82, "s": 1, "sname": "어휘 — 문맥 빈칸·동의어", "i": 1, "iname": "문맥 어휘·동의어", "p": 5, "q": "‘The new law will take effect next month.’에서 밑줄 친 take effect와 의미가 가장 가까운 것은?", "src": "", "c": ["take place", "become valid", "lose power", "cause damage"], "a": 1, "e": "[동의어] take effect는 ‘(법률·규정이) 효력을 발생하다, 시행되다’라는 뜻이므로 become valid가 가장 가깝다. take place는 ‘일어나다’로 사건에 쓰인다.", "r": "밑줄 친 단어와 같은 뜻의 말을 보기에서 고른다", "cite": "동의어", "set": 5}, {"no": 83, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "The company decided to ___________ a new branch in the south.", "src": "", "c": ["set up", "set off", "set aside", "set out"], "a": 0, "e": "[구동사] set up은 ‘설립하다, 설치하다’라는 뜻으로, 새 지점을 세운다는 문맥에 맞다. set off는 ‘출발하다’, set aside는 ‘따로 두다’, set out은 ‘출발하다·착수하다’다.", "r": "동사+부사·전치사의 결합이 하나의 뜻을 만든다 — put off(미루다), look into(조사하다)", "cite": "구동사", "set": 5}, {"no": 84, "s": 2, "sname": "숙어·구동사·관용구", "i": 3, "iname": "구동사·숙어·관용구", "p": 5, "q": "‘Please bear in mind that the deadline cannot be changed.’에서 bear in mind의 의미로 가장 알맞은 것은?", "src": "", "c": ["ignore", "repeat", "remember", "forget"], "a": 2, "e": "[숙어] bear in mind는 ‘명심하다, 기억해 두다’라는 뜻이므로 remember가 알맞다. 마감일을 바꿀 수 없다는 내용을 기억하라는 문맥이다.", "r": "관용적으로 굳어진 표현은 단어 뜻을 합쳐 추측하지 말고 통째로 익힌다", "cite": "숙어", "set": 5}, {"no": 85, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: I think we should move the deadline to Friday.\nB: ___________ Did you mean this Friday or next Friday?", "src": "", "c": ["That's a great idea.", "I'll send you the file.", "No, thank you.", "Could you clarify that?"], "a": 3, "e": "[확인·되묻기] 뒤 문장에서 ‘이번 주 금요일인지 다음 주 금요일인지’ 되묻고 있으므로, 앞에는 ‘설명해 줄 수 있나요?’라는 확인 요청 ‘Could you clarify that?’이 알맞다.", "r": "상대의 말을 확인하는 표현 — Did you mean~?, So you're saying~?", "cite": "확인·되묻기", "set": 5}, {"no": 86, "s": 3, "sname": "생활영어 — 대화·메신저·이메일", "i": 4, "iname": "생활영어 — 상황·의도", "p": 5, "q": "A: Thank you so much for helping me move the boxes.\nB: ___________", "src": "", "c": ["Yes, please do.", "My pleasure. Glad I could help.", "That's too bad.", "No, I don't think so."], "a": 1, "e": "[감사·칭찬] 도와줘서 고맙다는 말에는 ‘별말씀을요, 도움이 되어 다행이에요’라는 응답이 자연스럽다. 나머지는 감사에 대한 응답이 아니다. 감사 표현에는 ‘기꺼이 도와서 기쁘다’는 응답이 자연스럽다.", "r": "감사에는 You're welcome, 칭찬에는 Thank you. It's nothing.", "cite": "감사·칭찬", "set": 5}, {"no": 87, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "The city ___________ the new subway line since 2019.", "src": "", "c": ["has been building", "is building", "built", "will build"], "a": 0, "e": "[완료시제] ‘since 2019’는 과거 시점부터 지금까지 계속되는 일을 나타내므로 현재완료 진행(have/has been -ing)이 알맞다. 주어 The city가 단수이므로 has been building이 맞다.", "r": "for·since·recently·in recent years는 현재완료, by the time은 과거완료", "cite": "완료시제", "set": 5}, {"no": 88, "s": 4, "sname": "문법 ① 시제·태·조동사·가정법", "i": 5, "iname": "시제·조동사·가정법", "p": 5, "q": "If the weather ___________ nicer yesterday, we would have held the party outside.", "src": "", "c": ["was", "has been", "had been", "were"], "a": 2, "e": "[가정법 과거완료] yesterday가 있으므로 과거 사실의 반대를 가정하는 과거완료 가정법이다. If절에 had been이 와야 주절의 would have held와 짝이 맞는다.", "r": "과거 사실의 반대 — If S had p.p., S would have p.p.", "cite": "가정법 과거완료", "set": 5}, {"no": 89, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "Thank you for ___________ me with the report.", "src": "", "c": ["help", "to help", "helped", "helping"], "a": 3, "e": "[동명사] 전치사 for 뒤에는 동명사가 와야 하므로 helping이 정답이다. thank you for ~ing는 ‘~해 주셔서 감사합니다’라는 표현이다.", "r": "enjoy·avoid·suggest·mind + -ing — 전치사 뒤에도 동명사", "cite": "동명사", "set": 5}, {"no": 90, "s": 5, "sname": "문법 ② 준동사·분사", "i": 6, "iname": "수동태·준동사·분사", "p": 5, "q": "___________ in 1895, the building is still used as a school.", "src": "", "c": ["Build", "Built", "Building", "To build"], "a": 1, "e": "[분사] 건물은 ‘지어진’ 대상이므로 수동의 뜻을 가진 과거분사 Built가 이끄는 분사구문이 알맞다. Building은 능동의 뜻이 되어 건물이 무언가를 짓는다는 말이 된다.", "r": "현재분사(-ing)는 능동·진행, 과거분사(p.p.)는 수동·완료", "cite": "분사", "set": 5}, {"no": 91, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "The woman ___________ called this morning left no message.", "src": "", "c": ["who", "which", "whose", "where"], "a": 0, "e": "[관계대명사] 선행사가 사람(the woman)이고 뒤에 ‘called this morning’의 주어 자리가 비어 있으므로 주격 관계대명사 who가 정답이다.", "r": "who(사람)·which(사물)·that·whose(소유격) — 뒤에 불완전한 절이 온다", "cite": "관계대명사", "set": 5}, {"no": 92, "s": 6, "sname": "문법 ③ 관계사·접속사·병렬", "i": 7, "iname": "관계사·병렬·문장 구조", "p": 5, "q": "She is responsible for planning events and ___________ the budget.", "src": "", "c": ["to manage", "managed", "managing", "manage"], "a": 2, "e": "[병렬 구조] 전치사 for 뒤에서 planning events와 and로 연결되므로 동명사 managing이 와야 한다. 따라서 managing이 정답이다.", "r": "and·or·but·not only A but also B — 같은 형태를 나란히", "cite": "병렬 구조", "set": 5}, {"no": 93, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "Never before ___________ such a large crowd at the stadium.", "src": "", "c": ["we had seen", "we have seen", "did we saw", "had we seen"], "a": 3, "e": "[도치] 부정어 Never가 문두에 오면 조동사가 주어 앞으로 나온다. ‘그 전에는 ~한 적이 없었다’는 과거완료 문맥이므로 had we seen이 맞다.", "r": "부정어·only·so가 문두에 오면 조동사가 주어 앞으로 나온다 — did we realize", "cite": "도치", "set": 5}, {"no": 94, "s": 7, "sname": "문법 ④ 수일치·대명사·비교·도치", "i": 8, "iname": "수일치·대명사·비교·도치", "p": 5, "q": "Some people prefer coffee, while ___________ prefer tea.", "src": "", "c": ["another", "others", "other", "the other"], "a": 1, "e": "[대명사] ‘어떤 사람들은 ~, 다른 사람들은 …’이라는 대조이므로 복수 대명사 others가 정답이다. another는 단수, the other는 나머지 하나를 가리킨다.", "r": "앞의 명사와 수·성·격이 일치해야 한다 — one·the other·both·each", "cite": "대명사", "set": 5}, {"no": 95, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the main idea of the passage?", "src": "Many offices have large windows, but until recently few managers thought about the light itself. A study of 40 workers found that those who sat near windows slept better at night and reported feeling happier than those who worked in windowless rooms under electric lights. Researchers say natural light helps the body set its internal clock. As a result, some companies are redesigning work areas to give more desks access to daylight, even if this means moving desks farther from the walls.", "c": ["Natural light at work can improve workers' sleep and mood.", "Offices should replace all windows with electric lights.", "Workers near windows work longer hours than others.", "Large offices are cheaper to build than small offices."], "a": 0, "e": "[주제] 지문은 사무실의 자연광이 직원의 수면과 기분을 좋게 한다는 연구와, 그에 따라 기업들이 책상을 옮기고 있다는 내용이다. ‘slept better at night and reported feeling happier’가 근거다.", "r": "첫 문단·마지막 문단·반복되는 핵심어가 주제를 만든다", "cite": "주제", "set": 5}, {"no": 96, "s": 8, "sname": "독해 ① 주제·제목·목적", "i": 9, "iname": "주제·제목·목적", "p": 5, "q": "What is the purpose of this notice?", "src": "CITY VOLUNTEER AWARDS 2027 — CALL FOR NOMINATIONS\nDo you know someone who helps our community? The city wants your nominations for the annual Volunteer Awards. Nominees must have volunteered at least 50 hours in the past year. You can nominate an individual, a team, or a school group. Fill out the nomination form on the city website by August 20. The awards ceremony will be held at City Hall on September 15. For questions, call 555-0142.", "c": ["To recruit volunteers to work at City Hall", "To sell tickets for the awards ceremony", "To ask residents to nominate volunteers for an award", "To announce the winners of last year's volunteer awards"], "a": 2, "e": "[목적] 제목의 ‘CALL FOR NOMINATIONS’과 ‘The city wants your nominations’에서 주민에게 자원봉사자 추천을 요청하는 글임을 알 수 있다.", "r": "이메일·공고·안내문의 첫 문장과 요청 사항이 목적을 드러낸다", "cite": "목적", "set": 5}, {"no": 97, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "Which of the following best fits in the blank?", "src": "Cafés in the city serve millions of drinks in disposable cups every year, and most of those cups end up in landfills. To change this, a group of cafés started a returnable cup program. Customers pay a small deposit when they borrow a cup and get the money back when they return it to any café in the program. The cups are washed and used again. The program has shown that ___________ can become a habit when it is easy and saves money.", "c": ["buying new cups", "drinking at home", "wasting water", "reusing things"], "a": 3, "e": "[빈칸 추론] 보증금을 내고 컵을 빌려 씻어 다시 쓴다는 내용이므로 ‘물건을 다시 쓰는 일(reusing things)’이 습관이 될 수 있다는 말이 자연스럽다.", "r": "빈칸이 있는 문장의 앞뒤 연결 관계(대조·인과·예시)를 확인한다", "cite": "빈칸 추론", "set": 5}, {"no": 98, "s": 9, "sname": "독해 ② 빈칸 추론·함의·추론", "i": 10, "iname": "빈칸 추론·함의", "p": 5, "q": "What can be inferred about the cities' new map apps?", "src": "For most of human history, people found their way by looking at the sun, the stars, or the shape of the land. Today, many drivers and walkers follow directions from a phone without looking around. City planners in several places have begun to worry about this habit: if people pay attention only to their screens, they may miss street signs, interesting buildings, and even dangers. Some cities are now testing map apps that give directions with words, so that users can keep their eyes on the street.", "c": ["They give directions only to drivers.", "They are designed to help users watch the real street more.", "They replace phones with paper maps.", "They are cheaper than all other map apps."], "a": 1, "e": "[함의] ‘사용자가 거리를 계속 볼 수 있도록’ 말로 길을 안내하는 앱을 시험한다는 내용에서, 실제 거리를 더 잘 살피게 하려는 의도임을 추론할 수 있다.", "r": "글에 명시되지 않았지만 논리적으로 이끌어 낼 수 있는 것만 고른다", "cite": "함의", "set": 5}, {"no": 99, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 11, "iname": "순서·삽입·흐름", "p": 5, "q": "주어진 (A), (B), (C)를 자연스러운 한 단락으로 배열한 것은?", "src": "Which is the correct order of (A), (B), and (C) to make a coherent paragraph?\n(A) The company agreed, and the four-day schedule was tested in two departments for six months.\n(B) Some of the employees also said they felt more rested and more focused at work.\n(C) When a group of workers asked to try a shorter working week, the company wanted evidence that their work would not slow down.", "c": ["(C)-(A)-(B)", "(A)-(C)-(B)", "(C)-(B)-(A)", "(B)-(A)-(C)"], "a": 0, "e": "[글의 순서] (C)에서 직원들의 요청과 회사의 조건이 제시되고, (A)의 ‘The company agreed’가 이를 받아 시험을 시작한다. (B)의 ‘also said’는 그 시험 뒤의 추가 결과이므로 (C)-(A)-(B) 순서다.", "r": "주어진 글의 마지막 문장과 이어지는 대명사·지시어·연결사를 찾는다", "cite": "글의 순서", "set": 5}, {"no": 100, "s": 10, "sname": "독해 ③ 순서·삽입·일치·실용문", "i": 12, "iname": "내용 일치·실용문", "p": 5, "q": "Which of the following is NOT true according to the notice?", "src": "RIVERSIDE FOOD FESTIVAL — Saturday, June 14 · 10 a.m. – 8 p.m. · Riverside Park · Free entry · Tickets are needed for cooking classes ($5 each) · Visitors are asked to bring reusable bags and bottles · Dogs are welcome on a leash · Parking is not available at the park; a free shuttle runs every 15 minutes from the train station · For the full program, visit riversidefoodfestival.example.org", "c": ["A free shuttle runs from the train station.", "Visitors can park their cars at the park for a small fee.", "Entry to the festival is free.", "Cooking classes cost $5 each."], "a": 1, "e": "[내용 불일치] ‘Parking is not available at the park’이라고 했으므로 공원에 주차할 수 있다는 설명은 틀리다. 입장은 무료이고, 요리 교실은 $5이며, 기차역에서 무료 셔틀이 운행한다.", "r": "지문과 반대가 되는 단어(not·never·only)를 선택지에서 찾는다", "cite": "내용 불일치", "set": 5}];
+const AREAS = ["어휘 — 문맥 빈칸·동의어", "숙어·구동사·관용구", "생활영어 — 대화·메신저·이메일", "문법 ① 시제·태·조동사·가정법", "문법 ② 준동사·분사", "문법 ③ 관계사·접속사·병렬", "문법 ④ 수일치·대명사·비교·도치", "독해 ① 주제·제목·목적", "독해 ② 빈칸 추론·함의·추론", "독해 ③ 순서·삽입·일치·실용문"];
+const ISSUES = ["문맥 어휘·동의어", "혼동 어휘·다의어", "구동사·숙어·관용구", "생활영어 — 상황·의도", "시제·조동사·가정법", "수동태·준동사·분사", "관계사·병렬·문장 구조", "수일치·대명사·비교·도치", "주제·제목·목적", "빈칸 추론·함의", "순서·삽입·흐름", "내용 일치·실용문"];
+const TRACKS = [{"no": 1, "title": "빈출 어휘 01~50", "part": "PART 1", "file": "01-빈출-어휘-01-50.mp3", "seconds": 206.0}, {"no": 2, "title": "빈출 어휘 51~100", "part": "PART 1", "file": "02-빈출-어휘-51-100.mp3", "seconds": 175.0}, {"no": 3, "title": "빈출 어휘 101~150", "part": "PART 1", "file": "03-빈출-어휘-101-150.mp3", "seconds": 190.0}, {"no": 4, "title": "빈출 어휘 151~200", "part": "PART 1", "file": "04-빈출-어휘-151-200.mp3", "seconds": 181.0}, {"no": 5, "title": "빈출 어휘 201~250", "part": "PART 1", "file": "05-빈출-어휘-201-250.mp3", "seconds": 178.0}, {"no": 6, "title": "빈출 어휘 251~300", "part": "PART 1", "file": "06-빈출-어휘-251-300.mp3", "seconds": 168.0}, {"no": 7, "title": "혼동 어휘 01~50", "part": "특강 1", "file": "07-혼동-어휘-01-50.mp3", "seconds": 314.0}, {"no": 8, "title": "혼동 어휘 51~100", "part": "특강 1", "file": "08-혼동-어휘-51-100.mp3", "seconds": 289.0}, {"no": 9, "title": "구동사·숙어 01~60", "part": "PART 2", "file": "09-구동사-숙어-01-60.mp3", "seconds": 141.0}, {"no": 10, "title": "구동사·숙어 61~120", "part": "PART 2", "file": "10-구동사-숙어-61-120.mp3", "seconds": 158.0}, {"no": 11, "title": "생활영어 01~60", "part": "PART 3", "file": "11-생활영어-01-60.mp3", "seconds": 232.0}, {"no": 12, "title": "생활영어 61~120", "part": "PART 3", "file": "12-생활영어-61-120.mp3", "seconds": 233.0}, {"no": 13, "title": "핵심 영문법 01~15", "part": "PART 4", "file": "13-핵심-영문법-01-15.mp3", "seconds": 113.0}, {"no": 14, "title": "핵심 영문법 16~30", "part": "PART 4", "file": "14-핵심-영문법-16-30.mp3", "seconds": 123.0}, {"no": 15, "title": "어법 함정 01~25", "part": "특강 5", "file": "15-어법-함정-01-25.mp3", "seconds": 175.0}, {"no": 16, "title": "어법 함정 26~50", "part": "특강 5", "file": "16-어법-함정-26-50.mp3", "seconds": 159.0}, {"no": 17, "title": "접두사·접미사 60", "part": "특강 2", "file": "17-접두사-접미사-60.mp3", "seconds": 293.0}, {"no": 18, "title": "독해 논리 표지 40", "part": "특강 8", "file": "18-독해-논리-표지-40.mp3", "seconds": 216.0}, {"no": 19, "title": "실용문 표현 40", "part": "특강 9", "file": "19-실용문-표현-40.mp3", "seconds": 206.0}, {"no": 20, "title": "시험장 직전 10분 총정리", "part": "전체", "file": "20-시험장-직전-10분-총정리.mp3", "seconds": 118.0}];
+const SETS = [{"set": 1, "count": 20, "max": 100}, {"set": 2, "count": 20, "max": 100}, {"set": 3, "count": 20, "max": 100}, {"set": 4, "count": 20, "max": 100}, {"set": 5, "count": 20, "max": 100}];
+const MOCK = [1, 21, 41, 3, 23, 43, 5, 25, 45, 7, 27, 47, 9, 29, 49, 11, 31, 13, 33, 15, 35, 17, 37, 19, 39];
+const FREE = false;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "civil9_english_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:0, doneSets:{} };
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:20, set:0, pt:0 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function ptOf(q){ return view.pt ? view.pt : q.p; }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function maxOf(list){ return list.reduce((a,n)=>a+ptOf(qByNo(n)),0); }
+function verdict(pct){ if(pct>=80) return "안정권"; if(pct>=70) return "합격권"; if(pct>=60) return "경계선"; return "보완 필요"; }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","issue","wrong","audio"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  if(name==="issue") renderIssueList();
+  if(name==="audio") renderAudio();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best ? Math.round(state.best.pct)+"점" : "-";
+  const hs = document.getElementById("homeScore");
+  if(hs) hs.textContent = state.best ? (Math.round(state.best.got*10)/10+" / "+state.best.max+"점 · "+state.best.grade) : "100문항 준비 완료";
+  const host = document.getElementById("setList");
+  if(!host) return;
+  host.innerHTML = SETS.map(s=>
+    `<button class="setbtn ${state.doneSets[s.set]?"done":""}" data-set="${s.set}">
+      <b>${s.set}회차 ${state.doneSets[s.set]?"· 완료":""}</b>
+      <span>${s.count}문항 · 20분 · ${s.max}점</span>
+    </button>`).join("");
+  host.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.set;
+    const list = QUESTIONS.filter(q=>q.set===si);
+    state.answers = {};
+    startSession(list, "exam", 20, si);
+  });
+}
+
+function startSession(list, mode, limitMin, setNo){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin, set:setNo||0, pt:0 };
+  if(setNo===98) view.pt = 4;
+  if(mode==="exam"){
+    state.inProgress = true;
+    state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = setNo===98 ? "2027형 25문항 · 25분 · 100점"
+      : setNo===99 ? "100문항 통합 · 100분 · 500점"
+      : (setNo ? setNo+"회차 · 20문항 · 20분 · 100점" : "실전");
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab(mode==="wrong" ? "wrong" : (mode==="issue" ? "issue" : "practice"));
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : (mode==="issue" ? "쟁점 연습" : "영역 연습");
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : (view.mode==="issue" ? "issueBody" : "practiceBody"));
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${esc(c)}</span></button>`;
+  }).join("");
+
+  const src = q.src ? `<div class="srcbox"><span class="lab">자료 · 사례</span>${esc(q.src)}</div>` : "";
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${esc(q.c[q.a])} (${ptOf(q)}점)</div>
+      <div>${esc(q.e)}</div>
+      <div class="ref">근거: ${esc(q.cite)} — ${esc(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid" id="gr">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다. 빈 문항이 없는지 확인하세요.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${esc(q.sname)}</span>
+        <span class="pt">${ptOf(q)}점</span>
+        <span>${view.set===98?"2027형 ":view.set&&view.set!==99&&view.mode==="exam"?view.set+"회 ":""}${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      ${src}
+      <div class="qtext">${esc(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("gr");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const got = qs.filter(q=>state.answers[q.no]===q.a).reduce((a,q)=>a+ptOf(q),0);
+    const max = qs.reduce((a,q)=>a+ptOf(q),0);
+    rows.push({name, total:qs.length, correct:qs.filter(q=>state.answers[q.no]===q.a).length, got, max});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const got = rows.reduce((a,b)=>a+b.got,0);
+  const max = maxOf(view.list);
+  const pct = Math.round(got / max * 1000) / 10;
+  const grade = verdict(pct);
+  state.best = { got: Math.round(got*10)/10, max: max, pct: pct, grade: grade };
+  if(view.set && view.set!==99) state.doneSets[view.set] = { got: Math.round(got*10)/10, pct: pct };
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, got, max, pct, grade, auto);
+}
+
+function renderResult(rows, got, max, pct, grade, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${esc(r.name)}</td><td>${r.correct}/${r.total}</td>
+      <td>${r.got}/${r.max}</td><td>${r.max? Math.round(r.got/r.max*100) : "-"}%</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const cls = pct < 60 ? "lose" : (pct < 80 ? "mid" : "win");
+  const need = Math.max(0, Math.round((60 - pct)*10)/10);
+  const nl = v=>Math.round(v*10)/10;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${cls}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${nl(got)} / ${max}점<span class="gradebadge">${pct}%</span></div>
+      <small>${grade} · ${pct<40 ? "과락선(40점)에 미달했습니다." : (pct<60 ? "60점까지 "+need+"점 남았습니다." : "60점 기준을 넘었습니다.")}</small>
+    </div>
+    <div class="card">
+      <h2>점수대별 판정</h2>
+      <table><thead><tr><th>구분</th><th>기준</th><th>내 점수</th><th>판정</th></tr></thead><tbody>
+        <tr class="${pct>=80?"":"fail"}"><td class="s">안정권</td><td>80점 이상</td><td>${pct}%</td><td>${pct>=80?"<b>달성</b>":"미달"}</td></tr>
+        <tr class="${pct>=70?"":"fail"}"><td class="s">합격권</td><td>70점 이상</td><td>${pct}%</td><td>${pct>=70?"달성":"미달"}</td></tr>
+        <tr class="${pct>=60?"":"fail"}"><td class="s">경계선</td><td>60점 이상</td><td>${pct}%</td><td>${pct>=60?"달성":"미달"}</td></tr>
+        <tr class="${pct>=40?"":"fail"}"><td class="s">과락선</td><td>40점 이상</td><td>${pct}%</td><td>${pct>=40?"통과":"과락"}</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin-top:10px">2026년까지 9급 영어는 과목당 100점 만점, 40% 미만이 과락입니다. 2027년 영어 25문항은 CBT의 “2027형 25문항 모의”로 확인하십시오.</p>
+    </div>
+    <div class="card">
+      <h2>영역별 정답</h2>
+      <table><thead><tr><th>영역</th><th>정답</th><th>득점</th><th>정답률</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", 20, 0);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역·쟁점 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${esc(q.q)}</div>
+      <div class="qm">${esc(q.sname)} · ${q.p}점 · 정답 ${CIRCLE[q.a]} ${esc(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", 20, 0);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>영역을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const qs = QUESTIONS.filter(q=>q.s===i+1);
+      return `<div class="card"><h3>${esc(s)}</h3>
+        <p class="muted">${qs.length}문항 · ${qs.length*5}점</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", 20, 0);
+  });
+}
+
+function renderIssueList(){
+  const host = document.getElementById("issueBody");
+  host.innerHTML = `<div class="card"><h2>함정 쟁점 12</h2>
+    <p class="muted">어문규정·문법·독해는 결국 이 쟁점들로 수렴합니다. 약한 쟁점만 골라 다시 푸십시오.</p></div>` +
+    ISSUES.map((s,i)=>{
+      const qs = QUESTIONS.filter(q=>q.i===i+1);
+      return `<div class="card"><h3>${i+1}. ${esc(s)}</h3>
+        <p class="muted">${qs.length}문항 · ${qs.length*5}점</p>
+        <button class="btn secondary" data-issue="${i+1}" style="margin-top:8px">쟁점 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-issue]").forEach(b=>b.onclick=()=>{
+    const ii = +b.dataset.issue;
+    startSession(QUESTIONS.filter(q=>q.i===ii), "issue", 20, 0);
+  });
+}
+
+function renderAudio(){
+  const host = document.getElementById("audioBody");
+  if(!TRACKS.length){
+    host.innerHTML = `<div class="card"><h2>암기 오디오</h2><p class="muted">오디오 목록이 없습니다.</p></div>`;
+    return;
+  }
+  host.innerHTML = `<div class="card"><h2>암기 MP3 ${TRACKS.length}트랙</h2>
+    <p class="muted">이 파일과 같은 위치의 <b>audio 폴더</b>에 mp3가 있어야 재생됩니다.
+    재생이 안 되면 ZIP을 풀어 폴더째 두십시오.</p></div>` +
+    TRACKS.map(t=>{
+      const m = Math.floor(t.seconds/60), s = String(Math.round(t.seconds%60)).padStart(2,"0");
+      return `<div class="track"><div class="th"><span>${String(t.no).padStart(2,"0")}. ${esc(t.title)}</span><span>${m}:${s}</span></div>
+        <div class="tm">${esc(t.part)}</div>
+        <audio controls preload="none" src="audio/${esc(t.file)}"></audio></div>`;
+    }).join("");
+}
+
+document.getElementById("start2027").onclick = ()=>{
+  state.answers = {};
+  startSession(MOCK.map(qByNo), "exam", 25, 98);
+};
+document.getElementById("startAll").onclick = ()=>{
+  state.answers = {};
+  startSession(QUESTIONS, "exam", 100, 99);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20, 0);
+};
+document.getElementById("issueStart").onclick = ()=>setTab("issue");
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:0, doneSets:{} };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:20, set:0, pt:0 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome();
+if(FREE){ document.getElementById("issueStart").classList.add("hide"); }
+</script>
+<footer>© 2026 KORENART PRESS · 2027 9급 공무원 영어 한 권 끝장 오프라인 CBT<br>
+2027년부터 9급 공채는 영어 25문항, 과목당 25문항·전문과목 50문항(인사혁신처·행정안전부 2025. 7. 2. 개편안)<br>
+이 CBT는 4지선다 20문항·20분·문항당 5점 = 100점 구성이며, 2027형 모의는 25문항·25분·문항당 4점입니다.</footer>
+</body>
+</html>

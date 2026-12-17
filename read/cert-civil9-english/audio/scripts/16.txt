@@ -1,0 +1,76 @@
+KR: 열여섯 번째 트랙, 어법 함정 문장 26부터 50까지입니다.
+EN: Every students must bring a pen.
+EN: Every student must bring a pen.
+KR: every + 단수명사.
+EN: I have two brothers, both of them are doctors.
+EN: I have two brothers, both of whom are doctors.
+KR: both of whom.
+EN: They decided to not attend the meeting.
+EN: They decided not to attend the meeting.
+KR: to부정사의 부정.
+EN: We have no choice but wait.
+EN: We have no choice but to wait.
+KR: but + to부정사.
+EN: His grandfather was died last year.
+EN: His grandfather died last year.
+KR: die는 자동사.
+EN: The apartment is belong to my uncle.
+EN: The apartment belongs to my uncle.
+KR: belong은 자동사.
+EN: I forgot my umbrella at home.
+EN: I left my umbrella at home.
+KR: leave(두고 오다).
+EN: Please explain me the rule.
+EN: Please explain the rule to me.
+KR: explain + 사람에는 to.
+EN: This is the most unique idea.
+EN: This is a unique idea.
+KR: unique는 비교급 불가.
+EN: He is very tired that he cannot walk.
+EN: He is so tired that he cannot walk.
+KR: so ~ that.
+EN: I'd rather to stay home.
+EN: I'd rather stay home.
+KR: would rather + 동사원형.
+EN: The plan was succeeded.
+EN: The plan succeeded.
+KR: succeed는 자동사.
+EN: She married with a doctor.
+EN: She married a doctor.
+KR: marry는 타동사.
+EN: He suggested me to go.
+EN: He suggested that I go.
+KR: suggest + (that) S (should) do.
+EN: I am interesting in music.
+EN: I am interested in music.
+KR: 사람은 -ed.
+EN: The news made me surprising.
+EN: The news made me surprised.
+KR: 사람 감정은 -ed.
+EN: I have been to there.
+EN: I have been there.
+KR: there 앞에 to 없음.
+EN: The reason is because he was late.
+EN: The reason is that he was late.
+KR: reason is that.
+EN: Hardly he had arrived when the phone rang.
+EN: Hardly had he arrived when the phone rang.
+KR: hardly 문두 도치.
+EN: Never I have seen such a view.
+EN: Never have I seen such a view.
+KR: never 문두 도치.
+EN: He is enough old to vote.
+EN: He is old enough to vote.
+KR: enough는 형용사 뒤.
+EN: The number of applicants have increased.
+EN: The number of applicants has increased.
+KR: the number of + 단수.
+EN: A number of students is waiting.
+EN: A number of students are waiting.
+KR: a number of + 복수.
+EN: She has a lot of homeworks.
+EN: She has a lot of homework.
+KR: homework는 불가산.
+EN: I don't know what time is it.
+EN: I don't know what time it is.
+KR: 간접의문문 어순.

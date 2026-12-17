@@ -1,0 +1,101 @@
+KR: 다섯 번째 트랙, 빈출 어휘 201부터 250까지입니다.
+EN: guarantee. guarantee.
+KR: 보장하다.
+EN: identify. identify.
+KR: 확인하다, 식별하다.
+EN: ignore. ignore.
+KR: 무시하다.
+EN: illustrate. illustrate.
+KR: 설명하다, 예시하다.
+EN: impose. impose.
+KR: 부과하다.
+EN: improve. improve.
+KR: 개선하다.
+EN: incentive. incentive.
+KR: 유인, 장려금.
+EN: indicate. indicate.
+KR: 나타내다.
+EN: inevitable. inevitable.
+KR: 불가피한.
+EN: influence. influence.
+KR: 영향.
+EN: initial. initial.
+KR: 초기의.
+EN: initiate. initiate.
+KR: 시작하다.
+EN: innovative. innovative.
+KR: 혁신적인.
+EN: inspect. inspect.
+KR: 점검하다.
+EN: integrate. integrate.
+KR: 통합하다.
+EN: intend. intend.
+KR: 의도하다.
+EN: interpret. interpret.
+KR: 해석하다.
+EN: investigate. investigate.
+KR: 조사하다.
+EN: involve. involve.
+KR: 포함하다, 관련시키다.
+EN: isolate. isolate.
+KR: 고립시키다, 분리하다.
+EN: issue. issue.
+KR: 문제; 발행하다.
+EN: justify. justify.
+KR: 정당화하다.
+EN: labor. labor.
+KR: 노동; 노동자.
+EN: launch. launch.
+KR: 시작하다, 출시하다.
+EN: legislation. legislation.
+KR: 법률, 입법.
+EN: maintain. maintain.
+KR: 유지하다.
+EN: major. major.
+KR: 주요한.
+EN: manipulate. manipulate.
+KR: 조작하다.
+EN: manufacture. manufacture.
+KR: 제조하다.
+EN: margin. margin.
+KR: 여유; 이윤.
+EN: mature. mature.
+KR: 성숙한.
+EN: measure. measure.
+KR: 측정하다; 조치.
+EN: mechanism. mechanism.
+KR: 장치, 기제.
+EN: minimize. minimize.
+KR: 최소화하다.
+EN: modify. modify.
+KR: 수정하다.
+EN: monitor. monitor.
+KR: 감시하다; 모니터.
+EN: motivate. motivate.
+KR: 동기를 부여하다.
+EN: negotiate. negotiate.
+KR: 협상하다.
+EN: obtain. obtain.
+KR: 얻다.
+EN: obvious. obvious.
+KR: 분명한.
+EN: occupy. occupy.
+KR: 차지하다; 점유하다.
+EN: occur. occur.
+KR: 발생하다.
+EN: offend. offend.
+KR: 불쾌하게 하다.
+EN: operate. operate.
+KR: 운영하다; 작동하다.
+EN: oppose. oppose.
+KR: 반대하다.
+EN: option. option.
+KR: 선택권, 선택지.
+EN: participate. participate.
+KR: 참여하다.
+EN: perceive. perceive.
+KR: 인식하다.
+EN: persist. persist.
+KR: 지속하다, 고집하다.
+EN: persuade. persuade.
+KR: 설득하다.
