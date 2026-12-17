@@ -58,7 +58,8 @@
     'Free-ComHal1-2027-CBT15': '컴활 1급 CBT 맛보기',
     'Free-TOEIC-2027-CBT15': 'TOEIC CBT 맛보기',
     'Free-NCS-2027-CBT15': 'NCS CBT 맛보기',
-    'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기'
+    'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기',
+    'Free-Baking-2027-CBT15': '제빵기능사 필기 CBT 맛보기'
   };
 
   // Free sample → paid main product (upsell shown on the download-complete screen).
@@ -171,6 +172,9 @@
     },
     'Free-FireElec-2027-CBT15': {
       ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 오프라인 CBT 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 오프라인 CBT 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
+    },
+    'Free-Baking-2027-CBT15': {
+      ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 핵심총정리 57쪽 + 3배법·4배법·비용적 계산 패턴 24 + 오프라인 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
     },
   };
 
