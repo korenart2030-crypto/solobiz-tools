@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 상속·증여 절세 키트 — 증여세 & 가족 차용증 적정이자 계산기. 관계·10년 기증여액·증여금액을 넣으면 공제·과세표준·예상 증여세(신고세액공제 3%)를, 차용금액을 넣으면 무이자 가능 최대 원금(2억 1,700만)과 월 이자를 계산합니다. 오프라인 동작.">
+<title>증여세 &amp; 가족 차용증 적정이자 계산기 | KORENART PRESS</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#EAF1ED}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;padding-bottom:40px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE}
+main{max-width:820px;margin:0 auto;padding:16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}}
+.seg{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.seg button{flex:1 1 46%;padding:10px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.35}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;margin:9px 0 0;font-weight:700;color:var(--ink2)}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--forest)}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px}
+.unit{position:relative}
+.unit input{padding-right:44px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+#giftResult,#loanResult{display:none}
+#giftResult.show,#loanResult.show{display:block}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi div{background:var(--soft);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .hi{background:var(--gold2)}
+.kpi .hi .v{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:7px 8px;font-weight:700}
+td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+td.b{font-weight:700;color:var(--gold);white-space:nowrap}
+.tip{background:var(--green);border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+footer{max-width:820px;margin:0 auto;padding:0 16px 26px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header,footer,.seg,.btn,.chk{display:none!important}
+ .card{break-inside:avoid;border:1px solid #bbb;margin:0 0 8mm}
+ main{max-width:none;padding:0}
+ .kpi .v{font-size:13pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · MONEY SERIES 03</div>
+  <h1>증여세 &amp; 가족 차용증 적정이자 계산기</h1>
+  <p>2026년 12월 18일 현행 세법 기준 · 인터넷 없이 동작 · 입력값은 기기에만 저장</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>증여세 계산</h2>
+    <label>받는 사람과의 관계 <span class="hint">(증여자 기준)</span></label>
+    <div class="seg" id="rel">
+      <button data-rel="spouse" class="on">배우자에게서</button>
+      <button data-rel="adult">성인 자녀가 부모·조부모에게서</button>
+      <button data-rel="minor">미성년 자녀가 부모에게서</button>
+      <button data-rel="marriage">혼인·출산 공제 적용</button>
+      <button data-rel="other">며느리·사위 등 기타 친족</button>
+    </div>
+
+    <div class="row two">
+      <div>
+        <label>10년간 이미 받은 증여 과세가액 <span class="hint">(합산 대상)</span></label>
+        <div class="unit"><input type="number" id="prevBase" inputmode="numeric" placeholder="0" min="0" step="10000"><span>원</span></div>
+      </div>
+      <div>
+        <label>10년간 이미 사용한 공제액 <span class="hint">(같은 그룹)</span></label>
+        <div class="unit"><input type="number" id="usedDed" inputmode="numeric" placeholder="0" min="0" step="10000"><span>원</span></div>
+      </div>
+    </div>
+
+    <div class="row two">
+      <div>
+        <label>이번에 증여받는 금액</label>
+        <div class="unit"><input type="number" id="giftAmt" inputmode="numeric" placeholder="300000000" min="0" step="10000"><span>원</span></div>
+      </div>
+      <div>
+        <label>함께 인수하는 채무 <span class="hint">(부담부증여)</span></label>
+        <div class="unit"><input type="number" id="debt" inputmode="numeric" placeholder="0" min="0" step="10000"><span>원</span></div>
+      </div>
+    </div>
+
+    <label>혼인·출산 공제 잔액 <span class="hint">(직계존속에게서 받는 경우만·최대 1억)</span></label>
+    <div class="unit"><input type="number" id="marriageLeft" inputmode="numeric" placeholder="0" min="0" step="10000"><span>원</span></div>
+
+    <label class="chk"><input type="checkbox" id="genSkip"> 세대생략(조부모 → 손주) — 산출세액 30% 할증</label>
+    <label class="chk"><input type="checkbox" id="fileCredit" checked> 신고기한 내 신고 — 신고세액공제 3%</label>
+
+    <button class="btn" id="calcGiftBtn">증여세 계산하기</button>
+    <button class="btn ghost" id="resetGift">입력 초기화</button>
+
+    <div id="giftResult">
+      <div class="kpi" id="giftKpi"></div>
+      <table id="giftDetail"></table>
+      <div id="giftMsg"></div>
+      <div class="note">계산은 단순 모델입니다. 세대생략 할증(30%·미성년 20억 초과 40%), 기납부세액공제, 감정평가 수수료, 부동산 취득세는 반영하지 않았습니다. 실제 신고 전 홈택스 모의계산과 대조하십시오.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>가족 차용 — 적정이자 4.6%</h2>
+    <label>차용금액</label>
+    <div class="unit"><input type="number" id="loanAmt" inputmode="numeric" placeholder="300000000" min="0" step="10000"><span>원</span></div>
+    <div class="row two">
+      <div>
+        <label>약정 이자율 <span class="hint">(무이자면 0)</span></label>
+        <div class="unit"><input type="number" id="loanRate" inputmode="decimal" placeholder="0" min="0" max="20" step="0.1"><span>%</span></div>
+      </div>
+      <div>
+        <label>실제 이자 지급 <span class="hint">(연, 증빙 있는 금액)</span></label>
+        <div class="unit"><input type="number" id="paidInterest" inputmode="numeric" placeholder="0" min="0" step="10000"><span>원</span></div>
+      </div>
+    </div>
+    <button class="btn" id="calcLoanBtn">이자 계산하기</button>
+    <div id="loanResult">
+      <div class="kpi" id="loanKpi"></div>
+      <table id="loanDetail"></table>
+      <div id="loanMsg"></div>
+    </div>
+    <div class="tip"><b>핵심</b> — 무이자로 빌렸을 때 연 4.6%로 계산한 이자가 <b>1,000만원 미만</b>이면 이자에 대한 증여세가 없습니다. 원금 기준으로 약 <b>2억 1,700만원</b>입니다. 다만 이는 ‘원금 비과세 한도’가 아니며, 빌린 돈임을 증명하지 못하면 원금 전체가 증여재산이 됩니다.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">i</span>2026년 기준표</h2>
+    <table>
+      <tr><th>구분</th><th>10년 합산 한도</th><th>비고</th></tr>
+      <tr><td class="b">배우자</td><td>6억원</td><td>법률혼만(사실혼 제외)</td></tr>
+      <tr><td class="b">직계존속</td><td>5,000만원</td><td>미성년 2,000만원, 계부·계모 포함</td></tr>
+      <tr><td class="b">직계비속</td><td>5,000만원</td><td>자녀·손주가 나에게 주는 경우</td></tr>
+      <tr><td class="b">기타 친족</td><td>1,000만원</td><td>4촌 이내 혈족·3촌 이내 인척</td></tr>
+      <tr><td class="b">혼인·출산</td><td>1억원</td><td>직계존속에게서만, 혼인·출산 합쳐 1억</td></tr>
+    </table>
+    <div class="note">세율 — 1억 이하 10% / 5억 이하 20%(누진 1,000만) / 10억 이하 30%(6,000만) / 30억 이하 40%(1억 6,000만) / 30억 초과 50%(4억 6,000만). 증여세에는 지방소득세가 붙지 않습니다.</div>
+  </section>
+</main>
+<footer>
+  이 계산기는 일반적인 안내를 위한 참고 도구이며 개별 세무 자문이 아닙니다. 부동산·주식 평가, 채무 인수 증명, 취득세, 이월과세는 별도로 확인하십시오.
+  © 2026 KORENART PRESS · korenart.kr
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var RATE = 0.046, THRESHOLD = 10000000;
+  var LIMITS = {spouse:600000000, adult:50000000, minor:20000000, marriage:50000000, other:10000000};
+  var state = {rel:"spouse"};
+
+  function n(v){ var x = parseFloat(String(v).replace(/,/g,"")); return isFinite(x) && x > 0 ? x : 0; }
+  function fmt(x){ return Math.round(x).toLocaleString("ko-KR"); }
+
+  var BRACKETS = [
+    {up:100000000, rate:0.10, prog:0},
+    {up:500000000, rate:0.20, prog:10000000},
+    {up:1000000000, rate:0.30, prog:60000000},
+    {up:3000000000, rate:0.40, prog:160000000},
+    {up:Infinity, rate:0.50, prog:460000000}
+  ];
+
+  function calcGift(inp){
+    var rel = inp.rel || "spouse";
+    var limit = LIMITS[rel] || LIMITS.other;
+    var used = inp.usedDed || 0;
+    var marriageLeft = (rel === "adult" || rel === "minor" || rel === "marriage") ? (inp.marriageLeft || 0) : 0;
+    if (marriageLeft > 100000000) marriageLeft = 100000000;
+    var gift = Math.max(0, (inp.giftAmt || 0) - (inp.debt || 0));
+    var prev = inp.prevBase || 0;
+    var added = prev >= THRESHOLD ? prev : 0;
+    var baseAmt = gift + added;
+    var remaining = Math.max(0, limit + marriageLeft - used);
+    var deduction = Math.min(remaining, baseAmt);
+    var taxable = Math.max(0, baseAmt - deduction);
+    var tax = 0, bracket = null;
+    if (taxable >= 500000) {
+      for (var i=0;i<BRACKETS.length;i++){ if (taxable <= BRACKETS[i].up){ bracket = BRACKETS[i]; break; } }
+      if (bracket) tax = taxable * bracket.rate - bracket.prog;
+      if (tax < 0) tax = 0;
+    }
+    var surcharge = 0;
+    if (inp.genSkip && tax > 0) {
+      var sr = (rel === "minor" && baseAmt > 2000000000) ? 0.40 : 0.30;
+      surcharge = Math.round(tax * sr);
+    }
+    var beforeCredit = Math.round(tax + surcharge);
+    var credit = inp.fileCredit ? Math.round(beforeCredit * 0.03) : 0;
+    var payable = Math.max(0, beforeCredit - credit);
+    return {
+      rel:rel, limit:limit, marriageLeft:marriageLeft, used:used, remaining:remaining,
+      gift:gift, added:added, baseAmt:baseAmt, deduction:deduction, taxable:taxable,
+      tax:Math.round(tax), surcharge:surcharge, beforeCredit:beforeCredit,
+      credit:credit, payable:payable,
+      effRate: baseAmt > 0 ? payable / baseAmt : 0,
+      bracketRate: bracket ? bracket.rate : 0,
+      taxableUnderMin: (baseAmt - deduction > 0 && baseAmt - deduction < 500000)
+    };
+  }
+
+  function calcLoan(inp){
+    var amt = inp.loanAmt || 0, rate = (inp.rate || 0) / 100, paid = inp.paidInterest || 0;
+    var fair = amt * RATE;
+    var mine = amt * rate;
+    var diff = Math.max(0, fair - paid);
+    var monthly = fair / 12;
+    var withhold = monthly * 0.275;
+    var net = monthly - withhold;
+    var maxFree = THRESHOLD / RATE;
+    return {
+      amt:amt, fair:fair, mine:mine, diff:diff,
+      over: diff >= THRESHOLD,
+      monthly:monthly, withhold:withhold, net:net, maxFree:maxFree,
+      monthlyAtMine: mine/12
+    };
+  }
+
+  function renderGift(r){
+    var kpi = document.getElementById("giftKpi");
+    kpi.innerHTML =
+      '<div><div class="k">과세표준</div><div class="v">' + fmt(r.taxable) + '<small>원</small></div></div>' +
+      '<div class="hi"><div class="k">예상 증여세</div><div class="v">' + fmt(r.payable) + '<small>원</small></div></div>' +
+      '<div><div class="k">적용 공제</div><div class="v">' + fmt(r.deduction) + '<small>원</small></div></div>' +
+      '<div><div class="k">실효세율</div><div class="v">' + (r.effRate*100).toFixed(2) + '<small>%</small></div></div>';
+    var rows = [
+      ["이번 증여 (채무 차감 후)", fmt(r.gift) + "원"],
+      ["10년 내 합산 과세가액", fmt(r.added) + "원" + (r.added ? "" : " (1,000만원 미만은 가산 없음)")],
+      ["합산 과세가액", fmt(r.baseAmt) + "원"],
+      ["남은 공제 한도", fmt(r.remaining) + "원" + (r.marriageLeft ? " (혼인·출산 " + fmt(r.marriageLeft) + " 포함)" : "")],
+      ["공제 적용액", fmt(r.deduction) + "원"],
+      ["과세표준", fmt(r.taxable) + "원"],
+      ["산출세액", fmt(r.tax) + "원" + (r.tax ? " (" + (r.bracketRate*100) + "% 구간)" : " (50만원 미만은 과세 없음)")],
+      ["세대생략 할증", fmt(r.surcharge) + "원"],
+      ["신고세액공제 3%", "-" + fmt(r.credit) + "원"],
+      ["납부할 세액", fmt(r.payable) + "원"]
+    ];
+    document.getElementById("giftDetail").innerHTML = rows.map(function(x){
+      return "<tr><td class='b'>" + x[0] + "</td><td>" + x[1] + "</td></tr>";
+    }).join("");
+    var msg = "";
+    if (r.payable === 0) {
+      msg = '<div class="tip"><b>납부할 증여세가 0원입니다.</b> 공제 한도 안이어도 신고해 두면 나중에 자금출처 소명에서 ‘입증된 자금’으로 인정됩니다. 신고기한은 증여일이 속한 달의 말일부터 3개월입니다.</div>';
+    } else {
+      msg = '<div class="flag"><b>신고기한 3개월</b> — 증여받은 날이 속한 달의 말일부터 3개월입니다. 기한을 넘기면 신고세액공제 3%를 잃고 무신고가산세 20%가 붙을 수 있습니다.</div>';
+    }
+    document.getElementById("giftMsg").innerHTML = msg;
+    document.getElementById("giftResult").classList.add("show");
+  }
+
+  function renderLoan(r){
+    var kpi = document.getElementById("loanKpi");
+    kpi.innerHTML =
+      '<div><div class="k">연 이자상당액 (4.6%)</div><div class="v">' + fmt(r.fair) + '<small>원</small></div></div>' +
+      '<div class="' + (r.over ? 'hi' : '') + '"><div class="k">증여재산가액(차액)</div><div class="v">' + fmt(r.diff) + '<small>원</small></div></div>' +
+      '<div><div class="k">월 이자 (세전)</div><div class="v">' + fmt(r.monthly) + '<small>원</small></div></div>' +
+      '<div><div class="k">무이자 최대 원금</div><div class="v">' + fmt(r.maxFree) + '<small>원</small></div></div>';
+    var rows = [
+      ["차용금액", fmt(r.amt) + "원"],
+      ["적정이자율 적용 연 이자", fmt(r.fair) + "원"],
+      ["약정 이율 적용 연 이자", fmt(r.mine) + "원"],
+      ["이자 차액(증여재산가액)", fmt(r.diff) + "원"],
+      ["1,000만원 기준", r.over ? "초과 — 증여재산가액 계산" : "미만 — 이자에 대한 증여세 없음"],
+      ["월 이자(4.6% 기준)", fmt(r.monthly) + "원"],
+      ["원천징수 27.5%", fmt(r.withhold) + "원"],
+      ["실수령(월)", fmt(r.net) + "원"],
+      ["무이자 가능 최대 원금", fmt(r.maxFree) + "원"]
+    ];
+    document.getElementById("loanDetail").innerHTML = rows.map(function(x){
+      return "<tr><td class='b'>" + x[0] + "</td><td>" + x[1] + "</td></tr>";
+    }).join("");
+    var msg = "";
+    if (r.over) {
+      msg = '<div class="flag"><b>1,000만원을 넘었습니다.</b> 차액 ' + fmt(r.diff) + '원이 증여재산가액이 됩니다. 관계별 공제(성인 자녀 5,000만 등) 한도 안이면 증여세는 0원이지만, 그만큼 공제를 사용합니다. 1년이 넘는 대출은 1년마다 다시 계산합니다.</div>';
+    } else {
+      msg = '<div class="tip"><b>이자에 대한 증여세가 없습니다.</b> 다만 원금은 ‘빌린 돈’으로 인정되어야 합니다. 차용증·이자 이체·원금 상환 기록이 없으면 원금 전체가 증여재산이 될 수 있습니다.</div>';
+    }
+    document.getElementById("loanMsg").innerHTML = msg;
+    document.getElementById("loanResult").classList.add("show");
+  }
+
+  function currentGiftInput(){
+    return {
+      rel: state.rel,
+      prevBase: n(document.getElementById("prevBase").value),
+      usedDed: n(document.getElementById("usedDed").value),
+      giftAmt: n(document.getElementById("giftAmt").value),
+      debt: n(document.getElementById("debt").value),
+      marriageLeft: n(document.getElementById("marriageLeft").value),
+      genSkip: document.getElementById("genSkip").checked,
+      fileCredit: document.getElementById("fileCredit").checked
+    };
+  }
+  function currentLoanInput(){
+    return {
+      loanAmt: n(document.getElementById("loanAmt").value),
+      rate: n(document.getElementById("loanRate").value),
+      paidInterest: n(document.getElementById("paidInterest").value)
+    };
+  }
+
+  document.getElementById("rel").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-rel]");
+    if (!b) return;
+    state.rel = b.getAttribute("data-rel");
+    [].forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
+  });
+
+  document.getElementById("calcGiftBtn").addEventListener("click", function(){
+    renderGift(calcGift(currentGiftInput()));
+  });
+  document.getElementById("calcLoanBtn").addEventListener("click", function(){
+    renderLoan(calcLoan(currentLoanInput()));
+  });
+  document.getElementById("resetGift").addEventListener("click", function(){
+    ["prevBase","usedDed","giftAmt","debt","marriageLeft"].forEach(function(k){ document.getElementById(k).value = ""; });
+    document.getElementById("genSkip").checked = false;
+    document.getElementById("fileCredit").checked = true;
+    document.getElementById("giftResult").classList.remove("show");
+  });
+  ["prevBase","usedDed","giftAmt","debt","marriageLeft","genSkip","fileCredit"].forEach(function(k){
+    var el = document.getElementById(k);
+    el.addEventListener("input", function(){ if (document.getElementById("giftResult").classList.contains("show")) renderGift(calcGift(currentGiftInput())); });
+    el.addEventListener("change", function(){ if (document.getElementById("giftResult").classList.contains("show")) renderGift(calcGift(currentGiftInput())); });
+  });
+  ["loanAmt","loanRate","paidInterest"].forEach(function(k){
+    document.getElementById(k).addEventListener("input", function(){ if (document.getElementById("loanResult").classList.contains("show")) renderLoan(calcLoan(currentLoanInput())); });
+  });
+
+  // 테스트·검산용 노출
+  window.__calc = {calcGift:calcGift, calcLoan:calcLoan, LIMITS:LIMITS, RATE:RATE, THRESHOLD:THRESHOLD};
+})();
+</script>
+</body>
+</html>

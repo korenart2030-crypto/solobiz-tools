@@ -85,7 +85,9 @@ window.MONETIZE = {
       travel:   [{ label: "캐리어 무게 저울", q: "캐리어 저울" }, { label: "여행용 압축팩", q: "여행용 압축팩" }],
       game:     [{ label: "바둑판 세트", q: "바둑판 세트" }, { label: "포커 칩 세트", q: "포커 칩 세트" }],
       focus:    [{ label: "뽀모도로 타이머", q: "타이머 시계" }, { label: "소음 차단 이어플러그", q: "이어플러그" }],
-      mind:     [{ label: "기록용 노트", q: "만년필 노트" }, { label: "디퓨저", q: "아로마 디퓨저" }]
+      mind:     [{ label: "기록용 노트", q: "만년필 노트" }, { label: "디퓨저", q: "아로마 디퓨저" }],
+      /* 목록 페이지(메인·분류·무료·샘플) 상단 1줄 바 — 인기 범용 도구 3개 */
+      "default": [{ label: "12자리 계산기", q: "12자리 계산기" }, { label: "무선 마우스", q: "무선 마우스" }, { label: "USB-C 충전기", q: "USB C 충전기" }]
     },
     en: {
       exam:     [{ label: "Scientific calculator", q: "scientific calculator" }, { label: "Analog exam watch", q: "analog watch for exams" }],
@@ -101,7 +103,8 @@ window.MONETIZE = {
       travel:   [{ label: "Luggage scale", q: "luggage scale" }, { label: "Travel compression bags", q: "travel compression bags" }],
       game:     [{ label: "Go board set", q: "go board game set" }, { label: "Poker chip set", q: "poker chip set" }],
       focus:    [{ label: "Pomodoro timer", q: "pomodoro timer" }, { label: "Noise-reducing earplugs", q: "noise reducing earplugs" }],
-      mind:     [{ label: "Journal notebook", q: "hardcover journal notebook" }, { label: "Essential oil diffuser", q: "essential oil diffuser" }]
+      mind:     [{ label: "Journal notebook", q: "hardcover journal notebook" }, { label: "Essential oil diffuser", q: "essential oil diffuser" }],
+      "default": [{ label: "12-digit calculator", q: "12 digit calculator" }, { label: "Wireless mouse", q: "wireless mouse" }, { label: "USB-C charger", q: "usb c charger" }]
     },
     ja: {
       exam:     [{ label: "関数電卓", q: "関数電卓" }, { label: "試験用アナログ腕時計", q: "試験用 アナログ腕時計" }],
@@ -117,7 +120,26 @@ window.MONETIZE = {
       travel:   [{ label: "スーツケース用はかり", q: "スーツケース はかり" }, { label: "圧縮袋", q: "衣類 圧縮袋" }],
       game:     [{ label: "囲碁セット", q: "囲碁 セット" }, { label: "ポーカーセット", q: "ポーカー チップ セット" }],
       focus:    [{ label: "ポモドーロタイマー", q: "タイマー 勉強" }, { label: "耳栓", q: "耳栓 集中" }],
-      mind:     [{ label: "ジャーナルノート", q: "ジャーナル ノート" }, { label: "アロマディフューザー", q: "アロマディフューザー" }]
+      mind:     [{ label: "ジャーナルノート", q: "ジャーナル ノート" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
+      "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }]
+    },
+    /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
+    zh: {
+      exam:     [{ label: "科学计算器", q: "scientific calculator" }, { label: "考试用指针手表", q: "analog watch for exams" }],
+      language: [{ label: "无线耳机", q: "wireless earbuds" }, { label: "单词本", q: "vocabulary notebook" }],
+      health:   [{ label: "家用血压计", q: "blood pressure monitor" }, { label: "泡沫轴", q: "foam roller" }],
+      sleep:    [{ label: "睡眠眼罩", q: "sleep mask" }, { label: "耳塞", q: "sleep earplugs" }],
+      cooking:  [{ label: "厨房电子秤", q: "digital kitchen scale" }, { label: "探针温度计", q: "instant read meat thermometer" }],
+      pet:      [{ label: "自动喂食器", q: "automatic pet feeder" }, { label: "宠物梳", q: "pet grooming brush" }],
+      kids:     [{ label: "蓝牙音箱", q: "bluetooth speaker" }, { label: "识字卡", q: "flash cards for toddlers" }],
+      business: [{ label: "无线数字键盘", q: "wireless numeric keypad" }, { label: "USB-C 扩展坞", q: "usb c hub" }],
+      money:    [{ label: "财务计算器", q: "financial calculator" }, { label: "记账本", q: "budget planner notebook" }],
+      home:     [{ label: "激光测距仪", q: "laser distance measure" }, { label: "充电螺丝刀", q: "cordless electric screwdriver" }],
+      travel:   [{ label: "行李箱秤", q: "luggage scale" }, { label: "压缩收纳袋", q: "travel compression bags" }],
+      game:     [{ label: "围棋套装", q: "go board game set" }, { label: "扑克筹码套装", q: "poker chip set" }],
+      focus:    [{ label: "番茄钟", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
+      mind:     [{ label: "手账本", q: "hardcover journal notebook" }, { label: "香薰机", q: "essential oil diffuser" }],
+      "default": [{ label: "12位计算器", q: "12 digit calculator" }, { label: "无线鼠标", q: "wireless mouse" }, { label: "USB-C 充电器", q: "usb c charger" }]
     }
   },
 
@@ -133,11 +155,12 @@ window.MONETIZE = {
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
     { topic: "health",   re: "^(health-|blood-test-decoder$|gut-health-reset$|neck-back-reset$|diet-fasting-kit$|fitness-kit$|burnout-reset-21$|eldercare-guide$|medical-claim-kit$|free-blood-sugar)" },
     { topic: "game",     re: "^(go-(baduk|en|igo|zh)|poker-holdem)" },
-    { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$|pension-tax-saving$|loan-credit-refinance$)" },
+    { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$|pension-tax-saving$|loan-credit-refinance$|gift-inheritance-tax$)" },
     { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$)" },
     { topic: "travel",   re: "^(travel-kit$|travel-japan-cheat$)" },
     { topic: "focus",    re: "^(focus-pomodoro-kit$|two-hour-focus$|goal-sprint-kit$)" },
     { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$)" },
+    { topic: "business", re: "^(daily-law$|contract-shield$|contract-check-kit$|one-line-biz$)" },
     { topic: "business", re: "" }
   ]
 };

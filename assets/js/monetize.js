@@ -13,8 +13,14 @@
   var DBG = qs.get("mz") === "debug";   /* ?mz=debug 로 상태를 눈으로 확인 */
 
   /* ---------- 페이지 성격 판정 ---------- */
+  /* 목록 페이지는 URL에 언어가 없을 수 있으므로 <html lang> → 없으면 ko */
+  function pageLang() {
+    var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var m = l.match(/^(ko|en|ja|zh)/);
+    return m ? m[1] : "ko";
+  }
   function ctx() {
-    var c = { lang: "ko", slug: "", page: "other", adsAllowed: false, affAllowed: false };
+    var c = { lang: "ko", slug: "", topic: "", page: "other", adsAllowed: false, affAllowed: false };
     var m;
 
     if (path.indexOf("/store/members") === 0) { c.page = "members"; return c; }
@@ -24,11 +30,17 @@
       c.adsAllowed = true; c.affAllowed = true;       /* 공개 상품 소개 페이지 */
       return c;
     }
+    /* 언어별 목록 — 상단 광고 + 상단 추천 도구 바 */
     if ((m = path.match(/^\/store\/(ko|en|ja|zh)\/(?:index\.html)?$/))) {
-      c.lang = m[1]; c.page = "list"; c.adsAllowed = true; return c;
+      c.lang = m[1]; c.page = "list"; c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
     }
+    /* 루트·무료·샘플·가이드 목록 — 언어는 <html lang>, 주제는 범용(default) */
     if (/^\/store\/(free|samples|guides\/[a-z]{2})?\/?(?:index\.html)?$/.test(path) || path === "/store") {
-      c.page = "list"; c.adsAllowed = true; return c;
+      c.page = "list"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
     }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read";
@@ -73,8 +85,19 @@
     ".mz-aff__sep{opacity:.45;margin:0 6px}",
     ".mz-aff__note{display:block;margin-top:3px;font-size:11px;opacity:.6;font-weight:400}",
     "body.dark .mz-aff{border-color:rgba(210,205,190,.32);background:rgba(210,205,190,.07)}",
+    /* 목록 페이지 상단 1줄 컴팩트 바 */
+    ".mz-aff--top{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px;max-width:1180px;margin:12px auto 16px;",
+    "  padding:7px 13px;border:1px solid rgba(128,120,105,.22);border-radius:8px;background:rgba(128,120,105,.045);",
+    "  font-size:12px;line-height:1.55;opacity:.9}",
+    ".mz-aff--top .mz-aff__h{margin:0;font-size:12px;font-weight:800;opacity:.8;white-space:nowrap}",
+    ".mz-aff--top .mz-aff__row{margin:0;flex:1 1 auto;min-width:0}",
+    ".mz-aff--top .mz-aff__note{display:inline;margin:0;font-size:10.5px;opacity:.55}",
+    ".mz-aff--top .mz-aff__sep{margin:0 4px}",
+    "body.dark .mz-aff--top{border-color:rgba(210,205,190,.28);background:rgba(210,205,190,.06)}",
     "@media print{.mz-ad,.mz-aff{display:none!important}}",
-    "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}}"
+    "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
+    "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
+    "  .mz-aff--top .mz-aff__h{font-size:11.5px}.mz-aff--top .mz-aff__note{font-size:10px;display:block;width:100%}}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -185,11 +208,11 @@
   function mountAff() {
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-aff]"));
     if (!nodes.length) return;
-    if (!C.affAllowed || !C.slug) {
+    if (!C.affAllowed || (!C.slug && !C.topic)) {
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
       return;
     }
-    var topic = topicOf(C.slug);
+    var topic = C.topic || topicOf(C.slug);
     var links = buildLinks(topic);
     var refs = buildReferrals(topic);
     if (!links.length && !refs.length) {
@@ -212,11 +235,12 @@
     var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具" };
 
     nodes.forEach(function (node) {
+      var top = node.getAttribute("data-mz-aff") === "top";   /* 목록 상단 1줄 바 */
       var payCount = 0;
-      var wrap = text("div", "mz-aff");
-      wrap.appendChild(text("p", "mz-aff__h", heads[C.lang] || heads.ko));
+      var wrap = text("div", top ? "mz-aff mz-aff--top" : "mz-aff");
+      wrap.appendChild(text(top ? "span" : "p", "mz-aff__h", heads[C.lang] || heads.ko));
 
-      var row = text("p", "mz-aff__row");
+      var row = text(top ? "span" : "p", "mz-aff__row");
       function addLink(label, url, paid, store) {
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = paid ? "noopener sponsored" : "noopener";
@@ -227,6 +251,7 @@
       }
       links.forEach(function (l, i) {
         if (i) row.appendChild(text("span", "mz-aff__sep", "·"));
+        if (!i && top) row.appendChild(document.createTextNode(" "));
         addLink(l.label, l.url, l.paid, l.store);
       });
       refs.forEach(function (r) {
@@ -234,7 +259,10 @@
         addLink((r.label || "Tool") + " (" + (refWord[C.lang] || "tool") + ")", r.url, true, "");
       });
       wrap.appendChild(row);
-      if (payCount) wrap.appendChild(text("span", "mz-aff__note", notes[C.lang] || notes.ko));
+      if (payCount) {
+        var note = text("span", "mz-aff__note", (top ? "" : "") + (notes[C.lang] || notes.ko));
+        wrap.appendChild(note);
+      }
 
       node.parentNode.replaceChild(wrap, node);
     });
@@ -243,7 +271,7 @@
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
-      if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.slug ? topicOf(C.slug) : "" }));
+      if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
       mountAds();
       mountAff();

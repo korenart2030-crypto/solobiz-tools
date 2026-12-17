@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 생활법률 키트 — 맞춤 내용증명 자동 생성기. 유형(보증금 반환·대여금/미수금·계약해지/환불·층간소음/누수·임금체불)과 당사자·금액·기한·사건요약을 넣으면 법적 형식의 내용증명 본문이 완성되고, 원클릭 복사와 A4 3부 인쇄가 됩니다. 오프라인 동작.">
+<title>맞춤 내용증명 자동 생성기 | KORENART PRESS</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#EAF1ED}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr 1fr;gap:0 12px}}
+.seg{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
+@media(min-width:640px){.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}}
+.seg button{padding:11px 12px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.8px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left;line-height:1.35}
+.seg button b{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--ink2);font-size:11.5px;text-align:center;line-height:20px;margin-right:6px}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.seg button.on b{background:#E4C68A;color:#10322B}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(min-width:640px){.btnrow.three{grid-template-columns:1fr 1fr 1fr}}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:15.5px;font-weight:900;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px}
+.docbox{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 16px;margin-top:10px;
+ font-family:"Noto Serif KR","Apple SD Gothic Neo","Batang",serif;font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.docbox .ph{color:var(--red);font-weight:700}
+.tip{background:var(--green);border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+ul.tiny{margin:6px 0 0;padding-left:1.1em;font-size:12.5px;color:var(--muted);line-height:1.7}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:rgba(16,50,43,.95);color:#F7F2E4;
+ padding:9px 16px;border-radius:20px;font-family:"Noto Sans KR",sans-serif;font-size:13px;opacity:0;transition:opacity .2s;z-index:90;pointer-events:none}
+#toast.show{opacity:1}
+footer{max-width:900px;margin:0 auto;padding:0 16px 26px;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- 인쇄: A4 3부 (원본 1 + 등본 2) ---------- */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:15mm 15mm 40mm 15mm}
+  html,body{background:#fff}
+  body>*{display:none!important}
+  #printRoot{display:block!important}
+  #printRoot .sheet{font-family:"Noto Serif KR","Batang",serif;font-size:11pt;line-height:1.72;color:#000;
+    white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;page-break-after:always;break-after:page}
+  #printRoot .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · LIFE LAW SERIES 01</div>
+  <h1>맞춤 내용증명 자동 생성기</h1>
+  <p>유형·당사자·금액·기한·사건요약을 넣으면 법적 형식의 본문이 완성됩니다 · 원클릭 복사 · A4 3부 인쇄 · 인터넷 없이 동작</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>내용증명 유형</h2>
+    <div class="seg" id="typeSeg">
+      <button data-t="deposit" class="on"><b>1</b>전세보증금 반환</button>
+      <button data-t="loan"><b>2</b>대여금·물품대금 미수금</button>
+      <button data-t="refund"><b>3</b>계약해지·환불</button>
+      <button data-t="noise"><b>4</b>층간소음·누수 손해배상</button>
+      <button data-t="wage"><b>5</b>임금·퇴직금 체불</button>
+      <button data-t="custom"><b>6</b>기타(사건요약 중심)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>발신인과 수신인</h2>
+    <div class="row two">
+      <div>
+        <label>발신인 성명 <span class="hint">(필수)</span></label>
+        <input type="text" id="sName" placeholder="예: 김철수">
+      </div>
+      <div>
+        <label>발신인 연락처 <span class="hint">(선택)</span></label>
+        <input type="text" id="sTel" placeholder="예: 010-1234-5678">
+      </div>
+    </div>
+    <label>발신인 주소 <span class="hint">(필수 · 우체국 문서와 봉투에 같게)</span></label>
+    <input type="text" id="sAddr" placeholder="예: 서울특별시 ○○구 ○○로 123, 101동 1001호">
+    <div class="row two">
+      <div>
+        <label>수신인 성명 또는 상호 <span class="hint">(필수)</span></label>
+        <input type="text" id="rName" placeholder="예: 이영희 (또는 ○○주식회사 대표 박○○)">
+      </div>
+      <div>
+        <label>수신인 연락처 <span class="hint">(선택)</span></label>
+        <input type="text" id="rTel" placeholder="예: 010-9876-5432">
+      </div>
+    </div>
+    <label>수신인 주소 <span class="hint">(필수 · 주민등록·등기부·계약서와 같게)</span></label>
+    <input type="text" id="rAddr" placeholder="예: 경기도 ○○시 ○○구 ○○로 456, 202호">
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>금액·기한·사건 내용</h2>
+    <div class="row three">
+      <div>
+        <label>청구 금액(원) <span class="hint">(필수)</span></label>
+        <input type="number" id="amount" inputmode="numeric" min="0" step="10000" placeholder="예: 15000000">
+      </div>
+      <div>
+        <label>이행 기한 <span class="hint">(도달일부터)</span></label>
+        <select id="days">
+          <option value="7">7일 이내</option>
+          <option value="14" selected>14일 이내</option>
+          <option value="21">21일 이내</option>
+          <option value="30">30일 이내</option>
+        </select>
+      </div>
+      <div>
+        <label>작성일</label>
+        <input type="date" id="madeDate">
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label id="d1Lab">계약일(사건일)</label>
+        <input type="text" id="d1" placeholder="예: 2024-05-01">
+      </div>
+      <div>
+        <label id="d2Lab">임대차 만기일</label>
+        <input type="text" id="d2" placeholder="예: 2026-04-30">
+      </div>
+      <div>
+        <label id="d3Lab">전입신고일</label>
+        <input type="text" id="d3" placeholder="예: 2024-05-02">
+      </div>
+      <div>
+        <label id="d4Lab">목적물 주소·장소</label>
+        <input type="text" id="d4" placeholder="예: 서울시 ○○구 ○○로 789, 301호">
+      </div>
+    </div>
+    <label>사건요약 <span class="hint">(선택 · 있으면 개요 뒤에 ‘추가 사실관계’로 들어갑니다)</span></label>
+    <textarea id="summary" placeholder="예: 2026년 10월부터 연락이 되지 않고, 2026년 11월 3일 100만 원만 입금된 뒤 나머지는 갚지 않고 있습니다. 통화 녹음과 문자 대화가 남아 있습니다."></textarea>
+    <div class="btnrow">
+      <button class="btn" id="make">내용증명 본문 생성</button>
+      <button class="btn ghost" id="clear">입력 비우기</button>
+    </div>
+    <p class="note">입력값은 이 기기 브라우저에만 임시 저장되며 어디에도 전송되지 않습니다.</p>
+  </section>
+
+  <section class="card" id="outCard">
+    <h2><span class="n">4</span>완성된 내용증명</h2>
+    <div class="docbox" id="doc"><span class="ph">위에서 유형과 당사자·금액을 입력하고 ‘내용증명 본문 생성’을 누르면 본문이 여기에 표시됩니다.</span></div>
+    <div class="btnrow three">
+      <button class="btn" id="copyBtn">원클릭 복사</button>
+      <button class="btn" id="printBtn">A4 3부 인쇄</button>
+      <button class="btn ghost" id="print1">1부만 인쇄</button>
+    </div>
+    <div class="tip"><b>A4 3부 인쇄</b> — 우체국 창구용 원본 1통 + 등본 2통을 같은 내용으로 3장 출력합니다. 인쇄 여백은 위 15mm, 아래 40mm, 좌우 15mm(인터넷우체국 기준)로 맞춰져 있습니다. 봉투에는 문서와 똑같은 발신인·수신인 주소·성명을 적고 <b>내용증명</b>이라고 표시하십시오.</div>
+    <div class="flag"><b>보내기 전 확인</b> — ① 금액·날짜·계좌가 증거와 맞는지 ② 상대가 일부 변제했다면 그 사실을 숨기지 않았는지 ③ 감정·모욕 표현이 없는지 ④ 주소·성명이 계약서·주민등록과 같은지 확인하십시오. 내용증명은 ‘증명’이지 ‘명령’이 아니며, 시효중단 효력은 최고일부터 6개월 안에 지급명령·소송을 내야 유지됩니다.</div>
+    <p class="note">이 생성기는 일반적인 서식 예시를 만들 뿐 개별 사건의 법률 자문이 아닙니다. 발송 전 변호사 또는 대한법률구조공단(국번없이 132)에 상담하고, 보낸 등본과 접수증·배달 기록을 보관하십시오.</p>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="printRoot"></div>
+
+<footer>
+  <p>© 2026 KORENART PRESS · PC·태블릿·모바일 반응형 · ∞ 평생 소장</p>
+  <p>일반 법률 정보 안내 · 개별 사건은 변호사 또는 대한법률구조공단(국번없이 132) 상담이 필요합니다.</p>
+</footer>
+
+<script>
+(function(){
+  var TYPES = {
+    deposit: { title: "임대차보증금 반환 청구", labels: ["계약일", "임대차 만기일", "전입신고일", "목적물 주소·장소"],
+      ph: ["예: 2024-05-01", "예: 2026-04-30", "예: 2024-05-02", "예: 서울시 ○○구 ○○로 789, 301호"],
+      action: "법원에 보증금 반환 소송을 제기하고, 강제경매 신청 및 배당요구 등 법적 절차를 진행할 예정입니다.",
+      aid: "임차권등기명령·보증금 반환 소송·경매 배당요구" },
+    loan: { title: "대여금(물품대금) 반환 청구", labels: ["대여일(납품일·거래일)", "약정 반환일(지급기일)", "송금·지급 방법", "계좌 또는 거래 내용"],
+      ph: ["예: 2026-03-02", "예: 2026-09-30", "예: 계좌이체", "예: ○○은행 123-456-789"],
+      action: "법원에 지급명령을 신청하고, 확정 후 채권압류 및 추심명령 등 강제집행 절차를 진행할 예정입니다.",
+      aid: "지급명령 신청 · 확정 후 강제집행" },
+    refund: { title: "계약해지 및 환불 청구", labels: ["계약일", "약정 이행일(납기)", "계약 상대(상품·용역)", "계약 내용"],
+      ph: ["예: 2026-08-10", "예: 2026-09-30", "예: 시스템 개발 용역", "예: 총 계약금 8,000,000원"],
+      action: "소비자분쟁조정 신청, 지급명령 또는 소액사건심판 등 법적 절차를 진행할 예정입니다.",
+      aid: "소비자분쟁조정 · 지급명령 · 소액심판" },
+    noise: { title: "층간소음(누수) 손해배상 청구", labels: ["발생 장소", "발생 기간", "피해 내용", "관리사무소 민원·측정 여부"],
+      ph: ["예: ○○아파트 102동 1203호", "예: 2026.11.01~11.30 매일 22시 이후", "예: 수면장애, 천장 누수 수리비", "예: 관리사무소 민원 2회 접수"],
+      action: "환경분쟁조정 신청 및 손해배상 청구소송 등 법적 절차를 진행할 예정입니다.",
+      aid: "환경분쟁조정 · 손해배상 소송" },
+    wage: { title: "임금(퇴직금) 체불 지급 청구", labels: ["재직기간", "퇴직일", "사업장명", "미지급 내역(임금·퇴직금)"],
+      ph: ["예: 2024-01-02~2026-10-31", "예: 2026-10-31", "예: ○○주식회사", "예: 2026년 9~10월 임금 및 퇴직금"],
+      action: "고용노동부에 진정을 제기하고, 체불임금등 사업주 확인서 발급 후 지급명령·소액소송 및 대지급금 신청 등 절차를 진행할 예정입니다.",
+      aid: "고용노동부 진정(1350) · 체불확인서 · 대지급금" },
+    custom: { title: "지급 청구", labels: ["사건일", "관련 기한", "관련 내용 1", "관련 내용 2"],
+      ph: ["예: 2026-03-02", "예: 2026-09-30", "예: 상대방 성명·관계", "예: 장소·목적물"],
+      action: "법원에 지급명령을 신청하고, 확정 후 강제집행 절차를 진행할 예정입니다.",
+      aid: "지급명령 · 소액심판" }
+  };
+  var HANGUL_D = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
+  var HANGUL_U = ["", "십", "백", "천"];
+
+  function korGroup(n){
+    var out = "", s = String(n), len = s.length;
+    for (var i = 0; i < len; i++){
+      var d = parseInt(s.charAt(i), 10);
+      var pos = len - 1 - i;
+      if (d > 0) out += HANGUL_D[d] + HANGUL_U[pos];
+    }
+    return out;
+  }
+  function korAmt(n){
+    n = Math.floor(Math.abs(Number(n) || 0));
+    if (n === 0) return "영";
+    var parts = [], units = ["", "만", "억", "조"];
+    var idx = 0;
+    while (n > 0 && idx < units.length){
+      var g = n % 10000;
+      if (g > 0) parts.unshift(korGroup(g) + units[idx]);
+      n = Math.floor(n / 10000); idx++;
+    }
+    return parts.join("");
+  }
+  function fmt(n){ return Math.floor(Number(n) || 0).toLocaleString("ko-KR"); }
+  function val(id){ return (document.getElementById(id).value || "").trim(); }
+  function orPh(s, ph){ return s ? s : ph; }
+
+  var currentType = "deposit";
+
+  function applyTypeLabels(){
+    var t = TYPES[currentType];
+    for (var i = 0; i < 4; i++){
+      document.getElementById("d" + (i + 1) + "Lab").textContent = t.labels[i];
+      document.getElementById("d" + (i + 1)).placeholder = t.ph[i];
+    }
+  }
+
+  function build(){
+    var t = TYPES[currentType];
+    var sName = val("sName") || "○○○";
+    var sAddr = val("sAddr") || "○○시 ○○구 ○○로 ○○";
+    var sTel = val("sTel");
+    var rName = val("rName") || "○○○";
+    var rAddr = val("rAddr") || "○○시 ○○구 ○○로 ○○";
+    var rTel = val("rTel");
+    var amtRaw = parseFloat(val("amount"));
+    var amt = isFinite(amtRaw) && amtRaw > 0 ? Math.floor(amtRaw) : 0;
+    var amtStr = amt > 0 ? ("금 " + fmt(amt) + "원(일금 " + korAmt(amt) + " 원정)") : "금 ○○원";
+    var days = val("days") || "14";
+    var made = val("madeDate") || todayISO();
+    var d = [val("d1"), val("d2"), val("d3"), val("d4")];
+    var summary = val("summary");
+
+    var facts = [];
+    if (currentType === "deposit"){
+      facts.push("1. 발신인은 " + orPh(d[0], "○○년 ○월 ○일") + " 수신인과 " + orPh(d[3], "○○시 ○○구 ○○로 ○○") + "에 관하여 임대차계약을 체결하고 보증금 " + (amt > 0 ? fmt(amt) + "원" : "○○원") + "을 지급하였으며, " + orPh(d[2], "○○년 ○월 ○일") + " 전입신고를 마치고 위 목적물을 인도받았습니다.");
+      facts.push("2. 위 임대차계약은 " + (d[1] ? d[1] + " 만료되었고(또는 수신인의 갱신거절 통지로 종료되었고)" : "종료되었고") + ", 발신인은 위 목적물을 인도하였습니다. 그러나 수신인은 보증금 중 " + (amt > 0 ? amtStr : "금 ○○원") + "을 반환하지 아니하였습니다.");
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인에게 " + amtStr + "을 지급할 의무가 있습니다.");
+    } else if (currentType === "loan"){
+      facts.push("1. 발신인은 " + orPh(d[0], "○○년 ○월 ○일") + " 수신인에게 " + amtStr + "을 " + orPh(d[2], "계좌이체") + (d[3] ? "(" + d[3] + ")" : "") + "의 방법으로 대여하였고(또는 물품을 납품·용역을 제공하여 그 대금의 지급기일이 도래하였고), 수신인은 " + orPh(d[1], "○○년 ○월 ○일") + "까지 위 금원을 반환(지급)하기로 약정하였습니다.");
+      facts.push("2. 그러나 수신인은 위 금원을 현재까지 반환(지급)하지 아니하였습니다.");
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인에게 " + amtStr + " 및 이에 대한 지연손해금을 지급할 의무가 있습니다.");
+    } else if (currentType === "refund"){
+      facts.push("1. 발신인은 " + orPh(d[0], "○○년 ○월 ○일") + " 수신인과 " + orPh(d[2], "○○(상품·용역)") + "에 관한 계약(" + orPh(d[3], "계약 내용") + ")을 체결하고 " + (amt > 0 ? amtStr : "대금 ○○원") + "을 지급하였습니다.");
+      facts.push("2. 수신인은 " + orPh(d[1], "약정한 기일") + "까지 위 계약을 이행하지 아니하였고(또는 그 이행에 하자가 확인되었고), 발신인은 본 내용증명으로 위 계약을 해지합니다.");
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인이 지급한 " + amtStr + "을 반환할 의무가 있습니다.");
+    } else if (currentType === "noise"){
+      facts.push("1. 발신인은 " + orPh(d[0], "○○시 ○○구 ○○동 ○○호") + "에 거주하며, 수신인은 같은 건물의 위층(또는 인접 세대)의 소유자(또는 거주자)입니다.");
+      facts.push("2. " + orPh(d[1], "○○년 ○월 ○일부터 ○월 ○일까지") + " 수신인의 세대에서 발생한 소음(또는 누수)으로 인하여 발신인은 " + orPh(d[2], "○○의 손해") + "를 입었습니다." + (d[3] ? " 발신인은 " + d[3] + "의 조치를 취하였습니다." : ""));
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인에게 손해배상금 " + amtStr + "을 지급하고, 소음(누수)의 발생 원인을 제거할 의무가 있습니다.");
+    } else if (currentType === "wage"){
+      facts.push("1. 발신인은 " + orPh(d[0], "○○년 ○월 ○일부터 ○년 ○월 ○일까지") + " 수신인이 운영하는 " + orPh(d[2], "○○(사업장)") + "에서 근무하였고, 미지급 임금·퇴직금은 " + orPh(d[3], "○○") + "으로 합계 " + amtStr + "입니다.");
+      facts.push("2. 발신인의 퇴직일은 " + orPh(d[1], "○○년 ○월 ○일") + "이며, 수신인은 근로기준법 제36조에 따라 퇴직일부터 14일 이내에 임금 및 퇴직금을 지급하여야 하나, 현재까지 " + amtStr + "을 지급하지 아니하였습니다.");
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인에게 " + amtStr + " 및 이에 대한 지연이자(연 20%)를 지급할 의무가 있습니다.");
+    } else {
+      facts.push("1. 발신인은 " + orPh(d[0], "○○년 ○월 ○일") + " 수신인과 " + orPh(d[2], "○○") + "에 관하여 " + orPh(d[3], "○○") + "의 거래·약정을 하였고, 그에 따라 " + amtStr + "의 지급을 청구합니다.");
+      facts.push("2. 수신인은 " + orPh(d[1], "○○년 ○월 ○일") + "까지 위 금원을 지급하기로 약정하였으나 현재까지 지급하지 아니하였습니다.");
+      facts.push("3. 따라서 수신인은 본 내용증명이 도달한 날부터 " + days + "일 이내에 발신인에게 " + amtStr + "을 지급할 의무가 있습니다.");
+    }
+
+    var lines = [];
+    lines.push("내 용 증 명");
+    lines.push("");
+    lines.push("발신인: " + sName);
+    lines.push("주소: " + sAddr);
+    if (sTel) lines.push("연락처: " + sTel);
+    lines.push("");
+    lines.push("수신인: " + rName);
+    lines.push("주소: " + rAddr);
+    if (rTel) lines.push("연락처: " + rTel);
+    lines.push("");
+    lines.push("제목: " + t.title + "에 관한 내용증명");
+    lines.push("");
+    lines.push("1. 사건의 개요");
+    lines.push(facts.join("\n"));
+    if (summary) {
+      lines.push("");
+      lines.push("추가 사실관계: " + summary);
+    }
+    lines.push("");
+    lines.push("2. 이행 기한");
+    lines.push("본 내용증명이 도달한 날부터 " + days + "일 이내");
+    lines.push("");
+    lines.push("3. 미이행 시 조치");
+    lines.push("위 기한까지 이행하지 아니하면 발신인은 " + t.action);
+    lines.push("");
+    lines.push("4. 증거 자료");
+    lines.push("계약서·차용증·계좌 거래내역·문자 대화·사진 등 관련 자료(별첨)");
+    lines.push("");
+    lines.push("첨부: 관련 증거 사본 1부.");
+    lines.push("");
+    lines.push(dateKR(made));
+    lines.push("발신인 " + sName + " (서명 또는 인)");
+    return lines.join("\n");
+  }
+
+  function todayISO(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function dateKR(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return iso || "2026년 12월 18일";
+    return m[1] + "년 " + parseInt(m[2], 10) + "월 " + parseInt(m[3], 10) + "일";
+  }
+
+  var lastText = "";
+  function make(){
+    var t = build();
+    lastText = t;
+    var doc = document.getElementById("doc");
+    doc.textContent = t;
+    /* 인쇄용 3부 */
+    var root = document.getElementById("printRoot");
+    root.innerHTML = "";
+    for (var i = 0; i < 3; i++){
+      var s = document.createElement("div");
+      s.className = "sheet";
+      s.textContent = t;
+      root.appendChild(s);
+    }
+    toast("내용증명 본문을 만들었습니다");
+  }
+
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(el._h);
+    el._h = setTimeout(function(){ el.classList.remove("show"); }, 1400);
+  }
+
+  document.getElementById("typeSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-t]");
+    if (!b) return;
+    var bs = this.querySelectorAll("button[data-t]");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i] === b);
+    currentType = b.getAttribute("data-t");
+    applyTypeLabels();
+  });
+
+  document.getElementById("make").onclick = make;
+  document.getElementById("clear").onclick = function(){
+    ["sName","sTel","sAddr","rName","rTel","rAddr","amount","d1","d2","d3","d4","summary"].forEach(function(id){ document.getElementById(id).value = ""; });
+    document.getElementById("madeDate").value = todayISO();
+    document.getElementById("doc").textContent = "위에서 유형과 당사자·금액을 입력하고 ‘내용증명 본문 생성’을 누르면 본문이 여기에 표시됩니다.";
+    document.getElementById("printRoot").innerHTML = "";
+    lastText = "";
+  };
+  function doCopy(){
+    if (!lastText) make();
+    var text = lastText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ toast("본문을 복사했습니다"); return "clipboard"; }, function(){ fallbackCopy(text); return "fallback"; });
+    }
+    fallbackCopy(text); return "fallback";
+  }
+  document.getElementById("copyBtn").onclick = doCopy;
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.top = "-999px";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("본문을 복사했습니다"); }catch(e){ toast("복사에 실패했습니다. 길게 눌러 선택해 복사하세요"); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById("printBtn").onclick = function(){
+    if (!lastText) make();
+    var root = document.getElementById("printRoot");
+    if (root.children.length !== 3) make();
+    window.print();
+  };
+  document.getElementById("print1").onclick = function(){
+    if (!lastText) make();
+    /* 1부만 인쇄: 마지막 두 장 잠시 숨김 */
+    var root = document.getElementById("printRoot");
+    for (var i = 1; i < root.children.length; i++) root.children[i].style.display = "none";
+    window.print();
+    setTimeout(function(){ for (var i = 1; i < root.children.length; i++) root.children[i].style.display = ""; }, 300);
+  };
+  window.addEventListener("afterprint", function(){
+    var root = document.getElementById("printRoot");
+    for (var i = 0; i < root.children.length; i++) root.children[i].style.display = "";
+  });
+
+  document.getElementById("madeDate").value = todayISO();
+  applyTypeLabels();
+  window.__notice = { build: build, korAmt: korAmt, TYPES: TYPES, setType: function(t){ currentType = t; applyTypeLabels(); }, copy: doCopy, getText: function(){ return lastText; } };
+})();
+</script>
+</body>
+</html>

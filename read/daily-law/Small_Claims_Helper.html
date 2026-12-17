@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 생활법률 키트 — 지급명령·소액소송 비용 계산기와 증거 수집 체크리스트 20문항. 청구금액별 인지대(전자소송 10% 감면·지급명령 1/10)와 송달료(1회 5,640원)를 계산합니다. 오프라인 동작.">
+<title>지급명령·소액소송 비용 &amp; 준비물 계산기 | KORENART PRESS</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#EAF1ED}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr 1fr;gap:0 12px}}
+.seg{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.seg button{flex:1 1 46%;padding:10px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.35}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:15.5px;font-weight:900;cursor:pointer;margin-top:10px}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#res{display:none}
+#res.show{display:block}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi div{background:var(--soft);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .hi{background:var(--gold2)}
+.kpi .hi .v{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:8px 0 4px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:7px 8px;font-weight:700}
+td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+td.b{font-weight:700;color:var(--gold);white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip{background:var(--green);border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+.pbar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.pmeta{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.grp{font-size:12px;font-weight:900;color:var(--forest2);margin:12px 0 2px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:13.6px;margin:6px 0 0;font-weight:400;color:var(--ink);line-height:1.5;cursor:pointer}
+.chk input{width:19px;height:19px;margin-top:1px;accent-color:var(--forest);flex:0 0 auto}
+.chk span em{font-style:normal;display:block;color:var(--muted);font-size:11.5px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 26px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(max-width:560px){
+ #brk thead{display:none}
+ #brk,#brk tbody,#brk tr,#brk td{display:block;width:100%}
+ #brk tr{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin:8px 0;background:#fff}
+ #brk tr:nth-child(even) td{background:transparent}
+ #brk td{border:none;padding:3px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:right;white-space:normal}
+ #brk td::before{content:attr(data-l);font-weight:700;color:var(--muted);font-size:12px;text-align:left;flex:0 0 auto}
+ #brk td:first-child{font-weight:900;color:var(--forest);border-bottom:1px solid var(--rule);padding-bottom:5px;margin-bottom:3px;justify-content:flex-start;white-space:normal}
+ #brk td:first-child::before{content:none}
+}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header,footer,.seg,.btn,.btnrow,.noprint,#calcCard{display:none!important}
+ body.print-res #chkCard{display:none!important}
+ body.print-chk #res{display:none!important}
+ main{max-width:none;padding:0}
+ .card{break-inside:avoid;border:1px solid #bbb;margin:0 0 8mm}
+ .kpi .v{font-size:13pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · LIFE LAW SERIES 01</div>
+  <h1>지급명령·소액소송 비용 &amp; 준비물 계산기</h1>
+  <p>2026년 12월 18일 현행 법령 기준 · 송달료 1회 5,640원(2026.7.1~) · 인터넷 없이 동작 · 입력값은 기기에만 저장</p>
+</header>
+
+<main>
+  <section class="card" id="calcCard">
+    <h2><span class="n">1</span>청구금액과 당사자</h2>
+    <label>청구금액(원) <span class="hint">원금 기준 · 이자·지연손해금은 소가에 넣지 않습니다</span></label>
+    <input type="number" id="amount" inputmode="numeric" min="0" step="10000" value="15000000" placeholder="예: 15000000">
+    <div class="row three">
+      <div>
+        <label>원고(채권자) 수</label>
+        <input type="number" id="np" min="1" value="1">
+      </div>
+      <div>
+        <label>피고(채무자) 수</label>
+        <input type="number" id="nd" min="1" value="1">
+      </div>
+      <div>
+        <label>제출 방식</label>
+        <select id="elec">
+          <option value="1" selected>전자소송 (인지 10% 감면)</option>
+          <option value="0">종이(서면) 제출</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="go">비용 계산하기</button>
+    <p class="note">소가 3,000만 원 이하는 소액사건심판, 초과는 일반 민사(제1심)로 계산합니다. 지급명령은 금액 제한 없이 같은 계산으로 안내합니다.</p>
+  </section>
+
+  <section class="card" id="res">
+    <h2><span class="n">2</span>계산 결과</h2>
+    <div id="verdict"></div>
+    <div class="kpi">
+      <div class="hi"><div class="k">지급명령 합계 (인지 + 송달료)</div><div class="v" id="kGj">—</div></div>
+      <div class="hi"><div class="k" id="kScLab">소액심판 합계</div><div class="v" id="kSc">—</div></div>
+    </div>
+    <table id="brk">
+      <thead><tr><th>구분</th><th>인지대</th><th>송달료</th><th>합계</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="notes"></div>
+    <div class="btnrow noprint" style="margin-top:10px">
+      <button class="btn" id="printBtn" style="margin-top:0">결과 인쇄</button>
+      <button class="btn ghost" id="resetBtn" style="margin-top:0">기본값으로</button>
+    </div>
+    <p class="note">근거: 민사소송 등 인지법 제2조·제7조 제2항·제16조, 송달료규칙(2026.7.1 1회 5,640원). 지급명령 이의 시에는 소장 인지액에서 이미 낸 인지액을 뺀 차액을 보정합니다(민사소송법 제473조). 실제 납부액은 법원 계산 화면·보정명령을 따르십시오.</p>
+  </section>
+
+  <section class="card" id="chkCard">
+    <h2><span class="n">3</span>증거 수집 체크리스트 20문항</h2>
+    <p class="note" style="margin-top:0">항목을 눌러 체크하면 진행률이 저장됩니다. 인쇄하면 체크리스트만 출력됩니다.</p>
+    <div class="pmeta"><span id="pcount">0 / 20 완료</span><span id="ppct">0%</span></div>
+    <div class="pbar"><i id="pbar"></i></div>
+    <div id="chkList"></div>
+    <div class="btnrow noprint" style="margin-top:12px">
+      <button class="btn" id="chkPrint" style="margin-top:0">체크리스트 인쇄</button>
+      <button class="btn ghost" id="chkClear" style="margin-top:0">체크 초기화</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>이 도구는 일반적인 법률 정보를 계산해 주는 참고용 도구이며 개별 사건의 법률 자문이 아닙니다. 구체적인 사건은 변호사 또는 대한법률구조공단(국번없이 132)에 상담하십시오.</p>
+  <p>© 2026 KORENART PRESS · PC·태블릿·모바일 반응형 · ∞ 평생 소장</p>
+</footer>
+
+<script>
+(function(){
+  var DELIVERY = 5640;
+  var SMALL_MAX = 30000000;
+
+  function num(v){ var x = parseFloat(String(v).replace(/,/g,"")); return isFinite(x) && x > 0 ? x : 0; }
+  function fmt(x){ return Math.round(x).toLocaleString("ko-KR"); }
+  function floor100(v){ return Math.floor(v / 100) * 100; }
+  function roundFee(v){
+    v = Math.floor(v);
+    if (v < 1000) return 1000;
+    return floor100(v);
+  }
+  function elec(v){ return floor100(v * 9 / 10); }
+
+  function rawFee(amount){
+    if (amount < 10000000) return amount * 50 / 10000;
+    if (amount < 100000000) return amount * 45 / 10000 + 5000;
+    if (amount < 1000000000) return amount * 40 / 10000 + 55000;
+    return amount * 35 / 10000 + 555000;
+  }
+
+  function calcAll(inp){
+    var amount = Math.max(0, Math.floor(num(inp && inp.amount)));
+    var np = Math.max(1, Math.floor(num(inp && inp.plaintiffs) || 1));
+    var nd = Math.max(1, Math.floor(num(inp && inp.defendants) || 1));
+    var basePaper = roundFee(rawFee(amount));
+    var baseElec = elec(basePaper);
+
+    var isSmall = amount <= SMALL_MAX;
+    var rounds = isSmall ? 10 : 15;
+    var proc = isSmall ? "소액사건심판" : "일반 민사(제1심)";
+
+    var scFeePaper = basePaper, scFeeElec = baseElec;
+    var scDelPaper = (np + nd) * rounds * DELIVERY;
+    var scDelElec  = nd * rounds * DELIVERY;   /* 6회 초과 사건: 원고 몫 제외 */
+    var scTotPaper = scFeePaper + scDelPaper;
+    var scTotElec  = scFeeElec + scDelElec;
+
+    var gjFeePaper = roundFee(basePaper / 10);
+    var gjFeeElec  = elec(gjFeePaper);
+    var gjDel = (np + nd) * 6 * DELIVERY;       /* 지급명령 6회: 양쪽 모두 계산 */
+    var gjTotPaper = gjFeePaper + gjDel;
+    var gjTotElec  = gjFeeElec + gjDel;
+
+    var supplement = Math.max(0, scFeeElec - gjFeeElec);
+
+    return {
+      amount: amount, plaintiffs: np, defendants: nd,
+      isSmall: isSmall, procedure: proc, rounds: rounds,
+      deliveryUnit: DELIVERY,
+      baseFeePaper: basePaper, baseFeeElec: baseElec,
+      sc: { feePaper: scFeePaper, feeElec: scFeeElec, delPaper: scDelPaper, delElec: scDelElec,
+            totPaper: scTotPaper, totElec: scTotElec },
+      gj: { feePaper: gjFeePaper, feeElec: gjFeeElec, del: gjDel, totPaper: gjTotPaper, totElec: gjTotElec },
+      supplementElec: supplement
+    };
+  }
+
+  function render(){
+    var amount = num(document.getElementById("amount").value);
+    var np = num(document.getElementById("np").value) || 1;
+    var nd = num(document.getElementById("nd").value) || 1;
+    var useElec = document.getElementById("elec").value === "1";
+    var r = calcAll({amount: amount, plaintiffs: np, defendants: nd});
+    if (amount <= 0) {
+      document.getElementById("res").classList.remove("show");
+      return;
+    }
+    var scFee = useElec ? r.sc.feeElec : r.sc.feePaper;
+    var scDel = useElec ? r.sc.delElec : r.sc.delPaper;
+    var scTot = useElec ? r.sc.totElec : r.sc.totPaper;
+    var gjFee = useElec ? r.gj.feeElec : r.gj.feePaper;
+    var gjTot = useElec ? r.gj.totElec : r.gj.totPaper;
+
+    document.getElementById("verdict").innerHTML =
+      '<div class="tip"><b>청구금액 ' + fmt(amount) + '원</b> — ' +
+      (r.isSmall ? '<b>소액사건심판</b> 대상입니다(소가 3,000만 원 이하).' :
+                   '<b>소액사건이 아닙니다</b>(3,000만 원 초과). 일반 민사 제1심(단독·합의)으로 계산했습니다.') +
+      ' 제출 방식: ' + (useElec ? '전자소송(인지 10% 감면, 소액·1심은 원고 송달료 몫 제외)' : '종이(서면) 제출') + '</div>';
+    document.getElementById("kGj").textContent = fmt(gjTot) + "원";
+    document.getElementById("kScLab").textContent = r.procedure + " 합계";
+    document.getElementById("kSc").textContent = fmt(scTot) + "원";
+
+    var rows = [
+      ["지급명령 (인지 1/10)", fmt(gjFee), fmt(r.gj.del) + " <small>(6회×" + (r.plaintiffs + r.defendants) + "인)</small>", "<b>" + fmt(gjTot) + "원</b>"],
+      [r.procedure + " 인지", fmt(scFee), fmt(scDel) + " <small>(" + r.rounds + "회)</small>", "<b>" + fmt(scTot) + "원</b>"]
+    ];
+    var tb = document.querySelector("#brk tbody");
+    tb.innerHTML = rows.map(function(x){
+      return '<tr><td class="b" data-l="구분">' + x[0] + '</td><td class="num" data-l="인지대">' + x[1] +
+             '</td><td class="num" data-l="송달료">' + x[2] + '</td><td class="num" data-l="합계">' + x[3] + '</td></tr>';
+    }).join("");
+
+    var notes = '';
+    notes += '<div class="tip"><b>인지대 계산</b> — 소장 인지(종이) ' + fmt(r.baseFeePaper) + '원, 전자 ' + fmt(r.baseFeeElec) +
+             '원. 지급명령은 소장 인지의 1/10(종이 ' + fmt(r.gj.feePaper) + '원, 전자 ' + fmt(r.gj.feeElec) + '원).</div>';
+    if (r.supplementElec > 0) {
+      notes += '<div class="flag"><b>지급명령에 이의가 들어오면</b> — 소송으로 이행됩니다. 이미 낸 지급명령 인지(전자 ' + fmt(r.gj.feeElec) +
+               '원)를 빼고 <b>' + fmt(r.supplementElec) + '원</b>을 보정해야 합니다(민사소송법 제473조). 기한 안에 내지 않으면 각하됩니다.</div>';
+    }
+    notes += '<div class="note">종이 제출 기준 지급명령 합계 ' + fmt(r.gj.totPaper) + '원 · ' + r.procedure + ' 합계 ' + fmt(r.sc.totPaper) +
+             '원(원고·피고 전원 송달료 계산). 송달료는 미리 내고 남으면 돌려받습니다.</div>';
+    document.getElementById("notes").innerHTML = notes;
+    document.getElementById("res").classList.add("show");
+    try{ localStorage.setItem("dailylaw2027_calc_v1", JSON.stringify({amount: amount, np: r.plaintiffs, nd: r.defendants, elec: useElec ? 1 : 0})); }catch(e){}
+  }
+
+  /* ---------- 체크리스트 20 ---------- */
+  var ITEMS = [
+    ["A", "계약·약정", "계약서·차용증·주문서 원본(서명·날인 포함)을 가지고 있다"],
+    ["A", "계약·약정", "계약 체결일·금액·이행 기한이 적힌 문서가 있다"],
+    ["A", "계약·약정", "상대의 제안·동의가 담긴 문자·카톡·이메일을 보관하고 있다"],
+    ["A", "계약·약정", "상대가 채무나 미이행을 인정한 메시지·녹음이 있다"],
+    ["B", "이행·지급", "계좌이체 영수증 또는 은행 발급 거래내역서가 있다"],
+    ["B", "이행·지급", "납품서·거래명세서·세금계산서·택배 송장 중 하나가 있다"],
+    ["B", "이행·지급", "상품 사진·검수 내역·완료 보고 등 이행을 보여 줄 자료가 있다"],
+    ["B", "이행·지급", "임대차계약서·전입신고일·확정일자·등기부등본을 확인했다"],
+    ["B", "이행·지급", "급여명세서·근로계약서·출퇴근 기록을 모았다"],
+    ["C", "미이행·손해", "변제기 도래 후 미입금 내역을 날짜별로 정리했다"],
+    ["C", "미이행·손해", "손해 사진·영상·견적서·영수증으로 금액을 특정했다"],
+    ["C", "미이행·손해", "소음·누수의 날짜·시간·지속·강도를 기록한 표가 있다"],
+    ["C", "미이행·손해", "관리사무소 민원 접수·처리 기록 또는 측정 결과가 있다"],
+    ["C", "미이행·손해", "고용노동부 진정 접수증 또는 체불임금등 사업주 확인서가 있다"],
+    ["C", "미이행·손해", "플랫폼 신고·경찰 신고(사건번호) 접수 자료가 있다"],
+    ["D", "독촉·상대·재산", "내용증명 등본·접수증·배달 조회 화면을 보관하고 있다"],
+    ["D", "독촉·상대·재산", "독촉 문자·통화 기록·이메일을 날짜순으로 정리했다"],
+    ["D", "독촉·상대·재산", "상대의 성명·주소·연락처(주민등록초본·등기부등본)를 확인했다"],
+    ["D", "독촉·상대·재산", "상대의 부동산·차량·사업장·계좌 등 재산 단서를 확인했다"],
+    ["D", "독촉·상대·재산", "증거 번호 목록표(번호·파일명·날짜)를 만들었다"]
+  ];
+  var KEY = "dailylaw2027_checklist_v1";
+  var state = {};
+  try{ var raw = localStorage.getItem(KEY); if(raw) state = JSON.parse(raw) || {}; }catch(e){}
+
+  function renderChk(){
+    var host = document.getElementById("chkList");
+    var last = null, html = "";
+    for (var i = 0; i < ITEMS.length; i++){
+      var it = ITEMS[i];
+      if (it[0] !== last){ html += '<div class="grp">' + it[0] + ". " + it[1] + "</div>"; last = it[0]; }
+      html += '<label class="chk"><input type="checkbox" data-i="' + i + '"' + (state[i] ? " checked" : "") +
+              '><span>' + it[2] + '<em>' + it[1] + "</em></span></label>";
+    }
+    host.innerHTML = html;
+    var boxes = host.querySelectorAll("input[type=checkbox]");
+    for (var k = 0; k < boxes.length; k++){
+      boxes[k].onchange = function(){
+        state[this.getAttribute("data-i")] = this.checked ? 1 : 0;
+        try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+        updateP();
+      };
+    }
+    updateP();
+  }
+  function updateP(){
+    var done = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (state[i]) done++;
+    var pct = Math.round(done / ITEMS.length * 100);
+    document.getElementById("pcount").textContent = done + " / " + ITEMS.length + " 완료";
+    document.getElementById("ppct").textContent = pct + "%";
+    document.getElementById("pbar").style.width = pct + "%";
+  }
+
+  document.getElementById("go").onclick = render;
+  document.getElementById("amount").addEventListener("input", render);
+  document.getElementById("np").addEventListener("input", render);
+  document.getElementById("nd").addEventListener("input", render);
+  document.getElementById("elec").addEventListener("change", render);
+  document.getElementById("printBtn").onclick = function(){ document.body.classList.remove("print-chk"); document.body.classList.add("print-res"); window.print(); };
+  document.getElementById("chkPrint").onclick = function(){ document.body.classList.remove("print-res"); document.body.classList.add("print-chk"); window.print(); };
+  window.addEventListener("afterprint", function(){ document.body.classList.remove("print-res"); document.body.classList.remove("print-chk"); });
+  document.getElementById("resetBtn").onclick = function(){
+    document.getElementById("amount").value = 15000000;
+    document.getElementById("np").value = 1;
+    document.getElementById("nd").value = 1;
+    document.getElementById("elec").value = "1";
+    render();
+  };
+  document.getElementById("chkClear").onclick = function(){
+    state = {}; try{ localStorage.removeItem(KEY); }catch(e){} renderChk();
+  };
+
+  try{
+    var saved = JSON.parse(localStorage.getItem("dailylaw2027_calc_v1") || "null");
+    if (saved && typeof saved.amount === "number" && saved.amount > 0){
+      document.getElementById("amount").value = saved.amount;
+      document.getElementById("np").value = saved.np || 1;
+      document.getElementById("nd").value = saved.nd || 1;
+      document.getElementById("elec").value = saved.elec ? "1" : "0";
+    }
+  }catch(e){}
+
+  renderChk();
+  render();
+  window.__calc = { calcAll: calcAll, calcFee: roundFee, rawFee: rawFee, DELIVERY: DELIVERY, SMALL_MAX: SMALL_MAX, fmt: fmt };
+})();
+</script>
+</body>
+</html>
