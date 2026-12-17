@@ -57,7 +57,8 @@
     'Free-KidsVocabHanja-2027': '초등 영단어·한자 체험판',
     'Free-ComHal1-2027-CBT15': '컴활 1급 CBT 맛보기',
     'Free-TOEIC-2027-CBT15': 'TOEIC CBT 맛보기',
-    'Free-NCS-2027-CBT15': 'NCS CBT 맛보기'
+    'Free-NCS-2027-CBT15': 'NCS CBT 맛보기',
+    'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기'
   };
 
   // Free sample → paid main product (upsell shown on the download-complete screen).
@@ -167,6 +168,9 @@
     },
     'Free-NCS-2027-CBT15': {
       ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 오프라인 CBT 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 오프라인 CBT + 5초 공식 30 + 문항별 해설", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},
+    },
+    'Free-FireElec-2027-CBT15': {
+      ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 오프라인 CBT 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 오프라인 CBT 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
     },
   };
 

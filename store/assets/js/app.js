@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 111종 — SoloBiz Tools | 유료 108종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 108종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 19종·어학·취업 2종까지 총 111종."
+      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 112종 — SoloBiz Tools | 유료 109종 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "런칭 특가 — 유료 109종 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 20종·어학·취업 2종까지 총 112종."
     },
     en: {
-      title: "five free kits + 108 paid titles (111 in all): 33 business kits, 38 e-books, 4-language fairy tales, 20 exam-prep sets, 3 new-category kits & 2 language-job sets — SoloBiz Tools | every title from $2.99",
-      desc: "All 108 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 111 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "five free kits + 109 paid titles (112 in all): 33 business kits, 38 e-books, 4-language fairy tales, 21 exam-prep sets, 3 new-category kits & 2 language-job sets — SoloBiz Tools | every title from $2.99",
+      desc: "All 109 paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 112 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 111点 — SoloBiz Tools | 有料108点が発売記念価格 ¥300台から",
-      desc: "有料108点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策19点・語学就職2点まで111点。"
+      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 112点 — SoloBiz Tools | 有料109点が発売記念価格 ¥300台から",
+      desc: "有料109点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策20点・語学就職2点まで112点。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 111 件 — SoloBiz Tools | 108 款全部发售特价 $2.99 起",
-      desc: "108 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、19 份资格考试资料与 2 份语言就业资料，共 111 件。"
+      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 112 件 — SoloBiz Tools | 109 款全部发售特价 $2.99 起",
+      desc: "109 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、20 份资格考试资料与 2 份语言就业资料，共 112 件。"
     }
   };
 
@@ -186,7 +186,7 @@
 
   function renderStats() {
     var langs = 4;
-    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 111종) */
+    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 112종) */
     var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card, #new-kit .grid a.card").length;
     $("#stats").innerHTML =
       "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
@@ -208,11 +208,11 @@
   }
 
   /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
-     수량: 스토어 전체 111종 = 카탈로그 86종 + 수험서·어학 정적 카드 25종, 패스에는 유료 83종이 들어간다. */
+     수량: 스토어 전체 112종 = 카탈로그 86종 + 수험서·어학 정적 카드 26종, 패스에는 유료 83종이 들어간다. */
   var passesOrig = null;
   var PASSES = {
     en: '<div class="sectionhead"><h2>Start with a pass — $6.99/month \u00b7 $39/year</h2>' +
-      '<p>You do not have to buy everything at once: the annual pass unlocks all 83 paid titles plus a year of new releases \u2014 out of 111 titles in the store \u2014 or the monthly pass that opens ten titles every month.</p></div>' +
+      '<p>You do not have to buy everything at once: the annual pass unlocks all 83 paid titles plus a year of new releases \u2014 out of 112 titles in the store \u2014 or the monthly pass that opens ten titles every month.</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all 83 paid titles today</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
@@ -222,9 +222,9 @@
       '<div class="bundle__price"><b>$6.99</b><small>USD \u00b7 monthly \u00b7 Whop</small></div>' +
       '<h3>Monthly Drip Pass \u2014 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">Start the monthly pass ($6.99/mo)</a></article>' +
-      '</div><p class="subnote">Of the 111 titles in the store, the 25 exam-prep and language-career sets are not part of the pass \u2014 they are sold one by one. The 5 bundles and single purchases stay as they are.</p>',
+      '</div><p class="subnote">Of the 112 titles in the store, the 26 exam-prep and language-career sets are not part of the pass \u2014 they are sold one by one. The 5 bundles and single purchases stay as they are.</p>',
     jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
-      '<p>全部を一度に買わなくても大丈夫。ストア全111点のうち、有料83タイトル全点と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
+      '<p>全部を一度に買わなくても大丈夫。ストア全112点のうち、有料83タイトル全点と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">おすすめ・有料83点を今すぐ</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
@@ -234,9 +234,9 @@
       '<div class="bundle__price"><b>$6.99</b><small>USD · 月額 · Whop</small></div>' +
       '<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">月額パスを始める($6.99/月)</a></article>' +
-      '</div><p class="subnote">ストア全111点のうち、資格・語学・就職の対策資料25点はパスに含まれず単品販売です。セット商品5種と単品購入はこれまでどおりです。</p>',
+      '</div><p class="subnote">ストア全112点のうち、資格・語学・就職の対策資料26点はパスに含まれず単品販売です。セット商品5種と単品購入はこれまでどおりです。</p>',
     cn: '<div class="sectionhead"><h2>用通行证开始 — 每月 $6.99・每年 $39</h2>' +
-      '<p>不必一次买齐:在全部 111 项中,年度通行证解锁 83 项付费内容并免费获得一年新作,或选择每月开放 10 项的月订阅。</p></div>' +
+      '<p>不必一次买齐:在全部 112 项中,年度通行证解锁 83 项付费内容并免费获得一年新作,或选择每月开放 10 项的月订阅。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">推荐・立即解锁 83 项付费内容</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
@@ -246,7 +246,7 @@
       '<div class="bundle__price"><b>$6.99</b><small>USD · 月付 · Whop</small></div>' +
       '<h3>月度滴灌通行证 — 首月 10 项,每月再 10 项</h3><p>首月立即获得 10 项核心工具与电子书,之后每月新增 10 项进入你的资料库。随时取消。</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">开始月度通行证($6.99/月)</a></article>' +
-      '</div><p class="subnote">全部 111 项中的 25 项资格考试与就业资料不包含在通行证内,单独销售。5 种套装与单品购买保持不变。</p>'
+      '</div><p class="subnote">全部 112 项中的 26 项资格考试与就业资料不包含在通行证内,单独销售。5 种套装与单品购买保持不变。</p>'
   };
   function renderPasses() {
     var sec = $("#passes");
