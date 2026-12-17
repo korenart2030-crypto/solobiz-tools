@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2A24">
+<title>상품군별 세팅 추천기 — 스마트폰 제품사진 키트</title>
+<meta name="description" content="상품군·소재·스타일·공간을 고르면 조명 배치도, 배경지 색, 카메라 ISO·셔터·화이트밸런스·EV를 자동으로 추천합니다. 인터넷 없이 동작하고 입력은 기기에만 저장됩니다.">
+<style>
+:root{
+ --paper:#FBFAF5; --panel:#FFFDF7; --ink:#161F1B; --ink2:#37443D; --muted:#6B6659;
+ --rule:#DCD6C7; --forest:#123B32; --forest2:#1D5B4C; --amber:#B26A28; --amber2:#F6E7D2;
+ --teal:#2C6B5E; --teal2:#E7F0EC; --danger:#A6321F; --danger2:#F8E4DE; --blue:#2F5D8A;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+body.dark{
+ --paper:#101713; --panel:#17211C; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#33403A; --forest:#9FD3BE; --forest2:#BFE3D2; --amber:#E7A659; --amber2:#3A2A1A;
+ --teal:#8FC9B6; --teal2:#1D332C; --danger:#F09A84; --danger2:#3A211C; --blue:#8FB3D9;
+ --shadow:0 2px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0D2A24,#123B32 60%,#1B4A3C);color:#F6F0E2;padding:1rem 1rem .8rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.1em;margin:.3em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.76em;color:#DCD2BE}
+.tabs{display:flex;gap:.3rem;padding:.55rem .8rem 0;background:var(--forest);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{font:inherit;font-size:.8em;font-weight:800;border:none;border-radius:10px 10px 0 0;padding:.5em .9em;
+ background:rgba(255,255,255,.14);color:#EDE6D6;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest)}
+main{max-width:780px;margin:0 auto;padding:.9rem .9rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.02em;color:var(--forest);margin:1.1em 0 .5em;border-bottom:2px solid var(--forest);padding-bottom:.3em}
+h3{font-size:.94em;color:var(--forest2);margin:1em 0 .4em;padding-left:.5em;border-left:3px solid var(--amber)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.6em 0}
+.card.hl{border-color:var(--amber);box-shadow:var(--shadow)}
+.badge{display:inline-block;font-size:.7em;font-weight:900;padding:.12em .55em;border-radius:99px;
+ background:var(--amber2);color:var(--amber)}
+.badge.t{background:var(--teal2);color:var(--teal)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.2em;font-size:.8em;color:var(--muted);font-weight:700}
+input,select,textarea{font:inherit;font-size:.95em;padding:.42em .5em;border:1px solid var(--rule);border-radius:9px;
+ background:var(--panel);color:var(--ink);min-width:0}
+input[type=number]{width:6.2em}
+textarea{width:100%;min-height:4.4em;line-height:1.6;resize:vertical}
+button.primary{font:inherit;font-size:.9em;font-weight:900;background:var(--forest);color:#FBF6EA;border:none;
+ border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+button.ghost{font:inherit;font-size:.82em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:10px;padding:.5em .9em;cursor:pointer}
+button.ghost.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.92em;font-weight:800}
+td{border:1px solid var(--rule);padding:.35em .45em;vertical-align:middle}
+td.b{font-weight:800;color:var(--amber);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(178,106,40,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.meter{height:8px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.meter i{display:block;height:100%;background:var(--amber)}
+.steps{margin:.4em 0 .5em;padding-left:1.2em;font-size:.9em}
+.steps li{margin:.25em 0}
+.pill{font-size:.74em;font-weight:800;color:var(--ink2);background:rgba(128,128,128,.1);border-radius:99px;
+ padding:.2em .6em}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2em;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(8px);background:#0D2A24;color:#F7F2E4;
+ font-size:.8em;padding:.55em .95em;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){ body{font-size:15px} main{padding:.8rem .7rem 5rem} }
+
+.choices{display:flex;flex-wrap:wrap;gap:.35em;margin:.25em 0 .6em}
+.choices button{font:inherit;font-size:.84em;font-weight:800;border:1px solid var(--rule);background:var(--panel);
+ color:var(--ink2);border-radius:99px;padding:.42em .8em;cursor:pointer;line-height:1.2}
+.choices button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.qrow{display:grid;grid-template-columns:5.2em 1fr;gap:.5em;align-items:start;margin:.55em 0}
+.qrow .qh{font-size:.78em;font-weight:900;color:var(--muted);padding-top:.5em}
+@media(max-width:520px){ .qrow{grid-template-columns:1fr;gap:.1em} .qrow .qh{padding-top:0} }
+.out{display:grid;grid-template-columns:1fr;gap:.7em}
+@media(min-width:640px){ .out{grid-template-columns:1fr 1fr} }
+.diagram{background:#0F2A24;border-radius:12px;padding:.4em;margin:.2em 0}
+.diagram svg{display:block;width:100%;height:auto;border-radius:9px}
+.kv{display:flex;justify-content:space-between;gap:.6em;font-size:.86em;padding:.32em 0;
+ border-bottom:1px dotted var(--rule)}
+.kv:last-child{border-bottom:none}
+.kv b{font-variant-numeric:tabular-nums}
+.swatch{height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.15);margin:.3em 0 .2em}
+ul.warn{margin:.3em 0 .2em;padding-left:1.1em;font-size:.84em;line-height:1.55}
+ul.warn li{margin:.2em 0}
+.copybar{display:flex;gap:.5em;flex-wrap:wrap;margin:.6em 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">SETUP RECOMMENDER</div>
+  <h1>상품군별 세팅 추천기</h1>
+  <p>네 가지만 고르면 조명 배치·배경지·카메라 설정이 나옵니다 · ♾️ 평생 소장</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="rec">추천</button>
+  <button data-tab="ref">기준표</button>
+  <button data-tab="how">쓰는 법</button>
+</div>
+<main>
+<section class="tab on" id="tab-rec">
+  <div class="card">
+    <div class="qrow"><div class="qh">상품군</div><div class="choices" id="g"></div></div>
+    <div class="qrow"><div class="qh">소재</div><div class="choices" id="m"></div></div>
+    <div class="qrow"><div class="qh">스타일</div><div class="choices" id="s"></div></div>
+    <div class="qrow"><div class="qh">공간</div><div class="choices" id="p"></div></div>
+  </div>
+
+  <div class="out">
+    <div class="card hl">
+      <h3 style="margin-top:0">① 조명 배치</h3>
+      <div class="diagram" id="diagram"></div>
+      <div id="lightname" style="font-weight:900;margin:.4em 0 .1em"></div>
+      <div class="small" id="lightsummary"></div>
+      <div class="row" style="margin-top:.5em">
+        <span class="badge" id="cost"></span><span class="badge t" id="time"></span>
+        <span class="pill" id="refl"></span>
+      </div>
+      <div class="small" id="lightnote" style="margin-top:.5em"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">② 배경지</h3>
+      <div class="swatch" id="bdsw"></div>
+      <div style="font-weight:900" id="bdname"></div>
+      <div class="small" id="bdmeta"></div>
+      <div class="small" id="bdwhy" style="margin-top:.35em"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">③ 카메라 설정</h3>
+      <div class="kv"><span>렌즈</span><b id="lens"></b></div>
+      <div class="kv"><span>ISO</span><b id="iso"></b></div>
+      <div class="kv"><span>셔터</span><b id="shutter"></b></div>
+      <div class="kv"><span>화이트밸런스</span><b id="wb"></b></div>
+      <div class="kv"><span>노출 보정(EV)</span><b id="ev"></b></div>
+      <div class="small" id="extra" style="margin-top:.4em"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">④ 준비물·순서·주의</h3>
+      <div class="small" style="font-weight:800;color:var(--ink2)">준비물</div>
+      <div id="props" style="font-size:.88em"></div>
+      <div class="small" style="font-weight:800;color:var(--ink2);margin-top:.5em">3단계</div>
+      <ol class="steps" id="steps"></ol>
+      <div class="small" style="font-weight:800;color:var(--ink2)">주의</div>
+      <ul class="warn" id="warns"></ul>
+    </div>
+  </div>
+
+  <div class="copybar">
+    <button class="primary" id="copy">추천 요약 복사</button>
+    <button class="ghost" id="reset">선택 초기화</button>
+    <span class="small" id="saved"></span>
+  </div>
+  <p class="small">이 기기에만 저장됩니다. 서버로 보내지 않습니다.</p>
+</section>
+
+<section class="tab" id="tab-ref">
+  <h2>화이트밸런스 기준표</h2>
+  <div class="twrap"><table><tr><th>상황</th><th>K값</th><th>화면</th><th>조정</th></tr>
+  <tbody id="wbt"></tbody></table></div>
+  <h2>노출 시작값</h2>
+  <div class="twrap"><table><tr><th>상황</th><th>ISO</th><th>셔터</th><th>EV</th><th>메모</th></tr>
+  <tbody id="ext"></tbody></table></div>
+  <h2>조명 배치 9가지</h2>
+  <div class="twrap"><table><tr><th>배치</th><th>비용</th><th>준비</th><th>메모</th></tr>
+  <tbody id="allt"></tbody></table></div>
+  <p class="small">책 1부 3~6장, 3부 18·22장의 표와 같은 값입니다.</p>
+</section>
+
+<section class="tab" id="tab-how">
+  <h2>쓰는 법</h2>
+  <ol class="steps">
+    <li><b>상품군</b>을 고릅니다. 다섯 중 가장 가까운 것을 고르면 됩니다.</li>
+    <li><b>소재</b>는 표면으로 고릅니다. 무광(종이·천·도자기), 광택(유리·금속·코팅), 투명(유리병·비닐).</li>
+    <li><b>스타일</b>은 사진의 인상입니다. 밝고 깨끗한 카탈로그, 따뜻한 생활감, 어두운 프리미엄.</li>
+    <li><b>공간</b>은 촬영할 자리입니다. 창가가 있으면 창가, 일반 방이면 실내, 좁은 책상이면 책상.</li>
+  </ol>
+  <div class="card"><h3 style="margin-top:0">추천은 시작값입니다</h3>
+  <p class="small">조명 위치와 카메라 값은 책의 기준표와 같습니다. 방의 창 방향·벽 색에 따라 한 단계 조정하되,
+  순서(빛 → 배경 → 카메라)는 바꾸지 마십시오. 추천값으로 한 장 찍고, 흰색이 노랗거나 그림자가 진하면
+  기준표에서 K값과 EV만 조정합니다.</p></div>
+  <div class="card"><h3 style="margin-top:0">이 도구가 하지 않는 일</h3>
+  <p class="small">사진을 찍거나 보정하지 않습니다. 무엇을 어디에 놓고 어떤 값으로 찍을지 정해 줄 뿐입니다.
+  사진 자체는 책 2~3부의 순서를 따라 직접 찍으십시오.</p></div>
+</section>
+</main>
+<footer>KORENART PRESS · 스마트폰 제품사진 촬영·조명·보정 키트<br>오프라인 동작 · 입력은 이 기기에만 저장</footer>
+<div id="toast"></div>
+<script>
+const D = {"groups": [{"id": "food", "name": "식품", "icon": "🍞", "focus": "김·윤기·온도", "props": ["나무 도마", "린넨 천", "작은 접시", "원재료 1~2개"], "steps": ["접시에 담고 높이를 3cm 올린다", "45도 위에서 김·결을 잡는다", "한 입 베어 문 컷을 마지막에"], "warns": ["김은 촬영 30초 전에 올린다 — 오래 두면 사라진다", "기름진 표면은 정면 반사가 하얗게 뜬다. 15도 돌려 피한다"]}, {"id": "apparel", "name": "의류", "icon": "👕", "focus": "형태·질감·핏", "props": ["스팀다리미", "집게 2개", "옷걸이", "같은 색 천"], "steps": ["스팀으로 주름을 펴고 형태를 세운다", "정면 전신 → 45도 → 디테일 순", "안감·봉제선을 접사로 남긴다"], "warns": ["주름 하나가 옷값을 깎는다. 촬영 전 스팀 3분을 아끼지 않는다", "검은 옷은 배경과 붙는다. 한 톤 밝은 배경지를 쓴다"]}, {"id": "cosmetic", "name": "화장품", "icon": "🧴", "focus": "광택·투명·라벨", "props": ["아크릴 받침", "물방울 스프레이", "미니 조화", "돌 1개"], "steps": ["라벨이 정면을 향하게 세운다", "좌측 45도 광으로 유리 질감을 살린다", "제형·텍스처 컷을 추가한다"], "warns": ["라벨에 조명이 그대로 비친다. 라벨 각도만 5도 돌린다", "투명 용기는 배경색이 본체에 비친다. 배경과 20cm 띄운다"]}, {"id": "prop", "name": "소품·핸드메이드", "icon": "🕯", "focus": "질감·크기·개성", "props": ["리넨 천", "나무 판", "마른 꽃", "손"], "steps": ["크기를 알 수 있는 기준물을 함께 놓는다", "질감이 사는 각도로 45도 측광", "제작 과정 컷 1장을 넣는다"], "warns": ["소품을 너무 깔면 주인공이 묻힌다. 소품은 2개까지", "크기 기준이 없으면 상세페이지에서 반품이 늘어난다"]}, {"id": "tech", "name": "전자·기계", "icon": "🎧", "focus": "반사·먼지·정밀", "props": ["극세사 천", "에어 스프레이", "검은 아크릴", "케이블 정리끈"], "steps": ["먼지를 먼저 다 털고 시작한다", "정면·45도·포트 접사 3컷", "검은 아크릴 위 반사 컷을 넣는다"], "warns": ["먼지 하나가 '중고'로 읽힌다. 촬영 전 극세사로 한 번 더", "검은 제품은 경계가 사라진다. 뒤에서 얇은 림라이트를 준다"]}], "setups": {"window_45": {"name": "창가 자연광 + 흰 반사판 45도", "short": "창가 + 반사판", "summary": "창을 좌측 45도에 두고, 반대편에 흰 폼보드를 45도로 세운다. 비용 0원, 가장 자연스러운 그림자.", "lights": [{"x": 8, "y": 18, "w": 6, "h": 44, "kind": "window", "label": "창"}, {"x": 78, "y": 42, "w": 4, "h": 16, "kind": "reflector", "label": "반사판 45°"}], "reflector": true, "note": "창까지 1m, 제품까지 60cm. 반사판은 제품 높이의 절반, 거리 30cm.", "cost": "0원", "time": "20분"}, "window_side_control": {"name": "창가 측광 + 흰 반사판 / 검은 카드", "short": "창가 측광 + 반사 제어", "summary": "광택·투명 제품은 창을 정측면에 두고, 반대편에 검은 카드를 세워 불필요한 반사를 지운다. 필요한 곳만 흰 반사판으로 채운다.", "lights": [{"x": 8, "y": 18, "w": 6, "h": 44, "kind": "window", "label": "창"}, {"x": 78, "y": 36, "w": 4, "h": 12, "kind": "black", "label": "검은 카드"}, {"x": 40, "y": 56, "w": 14, "h": 4, "kind": "reflector", "label": "흰 반사판(선택)"}], "reflector": true, "note": "검은 카드는 라벨 반사가 뜨는 쪽에만. 흰 반사판은 그림자 쪽에 60cm.", "cost": "0~5,000원", "time": "25분"}, "window_side_dark": {"name": "창가 + 어두운 배경 (프리미엄)", "short": "창가 · 다크", "summary": "창빛만 남기고 방 조명을 모두 끈다. 배경지는 차콜, 제품 뒤 30cm. 어두운 톤은 그림자 방향이 전부다.", "lights": [{"x": 10, "y": 20, "w": 6, "h": 40, "kind": "window", "label": "창(유일한 광원)"}, {"x": 74, "y": 34, "w": 4, "h": 14, "kind": "black", "label": "차광 카드"}], "reflector": false, "note": "노출을 -0.7로 낮추고, 배경은 제품보다 1.5스톱 어둡게.", "cost": "0~8,000원", "time": "30분"}, "room_two": {"name": "소프트박스 2등 45도 대칭", "short": "2등 대칭", "summary": "좌우 45도에 같은 세기의 확산광을 둔다. 그림자가 거의 없어 색이 정확하고, 대량 촬영에 가장 빠르다.", "lights": [{"x": 18, "y": 14, "w": 10, "h": 10, "kind": "softbox", "label": "A 45°"}, {"x": 72, "y": 14, "w": 10, "h": 10, "kind": "softbox", "label": "B 45°"}], "reflector": false, "note": "두 램프 출력을 같게, 제품까지 각 80cm. 한쪽을 반 스톱 낮추면 입체가 산다.", "cost": "60,000~150,000원", "time": "15분"}, "room_topleft": {"name": "탑라이트 + 좌측 확산 (광택 제품)", "short": "탑 + 좌측", "summary": "위에서 큰 확산광을 내리고 좌측에 보조광을 둔다. 유리·금속의 하이라이트를 위쪽에 만들어 세로 반사를 없앤다.", "lights": [{"x": 34, "y": 6, "w": 26, "h": 8, "kind": "softbox", "label": "탑 60×90"}, {"x": 14, "y": 30, "w": 8, "h": 12, "kind": "softbox", "label": "좌 보조"}], "reflector": true, "note": "탑라이트는 제품에서 70cm. 아래에 검은 카드를 깔면 바닥 반사가 사라진다.", "cost": "100,000~200,000원", "time": "20분"}, "room_rim": {"name": "측면 1등 + 뒤 림라이트 (다크)", "short": "측광 + 림", "summary": "왼쪽 45도에서 주광, 제품 뒤 1.5m에서 얇은 림라이트. 검은 배경에서 윤곽만 살아나 프리미엄으로 읽힌다.", "lights": [{"x": 16, "y": 24, "w": 10, "h": 10, "kind": "softbox", "label": "주광 45°"}, {"x": 44, "y": 4, "w": 12, "h": 6, "kind": "rim", "label": "림라이트"}], "reflector": false, "note": "림은 주광보다 1스톱 밝게, 각도를 30도 안쪽으로. 배경은 차콜 30cm 뒤.", "cost": "80,000~180,000원", "time": "30분"}, "desk_single": {"name": "책상 1등 + 흰 종이 반사판", "short": "책상 1등", "summary": "스탠드 하나를 좌측 45도에, A4 흰 종이를 반대편에 세운다. 좁은 방에서도 창가 없이 쓸 수 있는 최소 세팅.", "lights": [{"x": 16, "y": 16, "w": 8, "h": 8, "kind": "lamp", "label": "스탠드 45°"}, {"x": 76, "y": 44, "w": 4, "h": 12, "kind": "reflector", "label": "A4 반사판"}], "reflector": true, "note": "전구는 6500K LED로. 스탠드에 흰 부직포를 한 겹 씌우면 그림자가 부드러워진다.", "cost": "10,000~30,000원", "time": "10분"}, "desk_single_black": {"name": "책상 1등 + 검은 카드", "short": "책상 1등 · 반사 제어", "summary": "광택 제품은 스탠드 하나로 좌측 45도, 반대편에 검은 카드. 반사를 지우고 하이라이트 한 줄만 남긴다.", "lights": [{"x": 16, "y": 16, "w": 8, "h": 8, "kind": "lamp", "label": "스탠드 45°"}, {"x": 76, "y": 38, "w": 4, "h": 14, "kind": "black", "label": "검은 카드"}], "reflector": false, "note": "검은 카드는 라벨에 비치는 쪽에 30cm. 제품 아래에도 검은 종이를 깐다.", "cost": "5,000~20,000원", "time": "15분"}, "desk_single_dark": {"name": "책상 1등 + 어두운 배경 (다크)", "short": "책상 1등 · 다크", "summary": "스탠드 하나만 켜고 방 조명을 끈다. 배경은 검은 천, 제품 뒤 40cm. 좁은 방에서도 다크 톤이 나온다.", "lights": [{"x": 18, "y": 18, "w": 8, "h": 8, "kind": "lamp", "label": "스탠드 45°"}, {"x": 72, "y": 30, "w": 4, "h": 12, "kind": "black", "label": "차광 카드"}], "reflector": false, "note": "배경 천은 빛이 새지 않게 벽에 테이프로 붙인다. 노출 -0.7부터 시작.", "cost": "10,000~25,000원", "time": "20분"}}, "backdrops": {"clean|food": {"name": "화이트 세라믹", "hex": "#F4F2EC", "mat": "무광 아크릴", "why": "음식 색이 가장 정확하게 나온다"}, "clean|apparel": {"name": "린넨 아이보리", "hex": "#EFE7D6", "mat": "무광 천", "why": "옷의 색을 죽이지 않고 형태를 받쳐 준다"}, "clean|cosmetic": {"name": "스톤 그레이", "hex": "#DCD8CE", "mat": "무광 보드", "why": "흰 용기와 회색 용기가 모두 분리된다"}, "clean|prop": {"name": "크라프트 베이지", "hex": "#E7DAC3", "mat": "무광 종이", "why": "손으로 만든 질감과 같은 온도"}, "clean|tech": {"name": "라이트 그레이", "hex": "#E9E9E6", "mat": "무광 보드", "why": "먼지가 보여 관리하기 좋고 경계가 산다"}, "warm|food": {"name": "웜 우드", "hex": "#C9A97A", "mat": "오일드 우드", "why": "따뜻한 식탁의 맥락을 만든다"}, "warm|apparel": {"name": "오트밀 베이지", "hex": "#E3D6BE", "mat": "무광 천", "why": "피부 톤과 이어져 착용 장면처럼 보인다"}, "warm|cosmetic": {"name": "테라코타", "hex": "#C98B6B", "mat": "무광 보드", "why": "따뜻한 조명과 만나 고급스러운 살색이 된다"}, "warm|prop": {"name": "원목 판", "hex": "#B98A5E", "mat": "오일드 우드", "why": "손때와 질감이 그대로 살아난다"}, "warm|tech": {"name": "샌드 그레이", "hex": "#D8CBBA", "mat": "무광 보드", "why": "차가운 금속과 온도 대비를 만든다"}, "dark|food": {"name": "딥 차콜", "hex": "#2E2C29", "mat": "무광 보드", "why": "음식의 색과 윤기가 가장 강하게 뜬다"}, "dark|apparel": {"name": "딥 포레스트", "hex": "#1E2B25", "mat": "무광 천", "why": "원단의 결이 그림자로 읽힌다"}, "dark|cosmetic": {"name": "블랙 스톤", "hex": "#25282A", "mat": "무광 석재", "why": "유리의 하이라이트만 남는다"}, "dark|prop": {"name": "다크 브라운", "hex": "#2B2118", "mat": "무광 보드", "why": "촛불·가죽·금속이 살아난다"}, "dark|tech": {"name": "딥 그레이", "hex": "#33383B", "mat": "무광 보드", "why": "검은 제품의 윤곽을 살린다"}}, "spaceBase": {"window": {"iso": 100, "shutter": "1/60", "wb": 5200, "ev": 0.3}, "room": {"iso": 400, "shutter": "1/100", "wb": 4000, "ev": 0.3}, "small": {"iso": 200, "shutter": "1/50", "wb": 4200, "ev": 0.3}}, "styleAdj": {"clean": {"wb": 0, "ev": 0.0}, "warm": {"wb": 250, "ev": 0.0}, "dark": {"wb": -100, "ev": -0.7}}, "materialAdj": {"matte": {"ev": 0.0}, "gloss": {"ev": -0.3}, "transparent": {"ev": -0.3}}, "groupAdj": {"food": {"ev": 0.3, "lens": "2×"}, "apparel": {"ev": 0.3, "lens": "1×"}, "cosmetic": {"ev": 0.0, "lens": "2×"}, "prop": {"ev": 0.0, "lens": "1×"}, "tech": {"ev": -0.3, "lens": "2×"}}, "wbTable": [["맑은 날 창가 (오후)", "5200K", "흰색이 흰색으로", "기본값"], ["흐린 날 창가", "5600K", "살짝 푸르게", "+200K"], ["거실 LED (따뜻한 전구)", "3500~4000K", "노랗게", "4000K로 고정"], ["주방 형광등", "4000~4500K", "초록기가 돈다", "4500K + 채도 -5"], ["스탠드 6500K LED", "6500K", "차갑고 깨끗하게", "5200K로 낮춘다"], ["노을 창가", "3200~3800K", "주황으로", "4500K로 보정"]], "exTable": [["맑은 날 창가", "100", "1/60", "+0.3", "그림자가 진하다"], ["흐린 날 창가", "200", "1/50", "+0.7", "빛이 부드럽다"], ["실내 LED 2등", "400", "1/100", "+0.3", "색이 노랗다"], ["좁은 방 스탠드", "200", "1/50", "+0.3", "그림자가 딱딱하다"], ["다크 배경", "100", "1/80", "-0.7", "배경을 살리려면 낮춘다"], ["광택 제품", "100", "1/80", "-0.3", "하이라이트를 지킨다"]]};
+const G = {group:'food', material:'matte', style:'clean', space:'window'};
+const LABEL = {
+  material:[['matte','무광'],['gloss','광택'],['transparent','투명']],
+  style:[['clean','밝고 깨끗'],['warm','따뜻한 생활'],['dark','어두운 프리미엄']],
+  space:[['window','창가 있음'],['room','일반 실내'],['small','좁은 책상']]
+};
+const KEY='product_photo_setup_v1';
+
+function pickSetup(space, material, style){
+  if(space==='small'){
+    if(style==='dark') return 'desk_single_dark';
+    if(material==='gloss'||material==='transparent') return 'desk_single_black';
+    return 'desk_single';
+  }
+  if(space==='window'){
+    if(style==='dark') return 'window_side_dark';
+    if(material==='gloss'||material==='transparent') return 'window_side_control';
+    return 'window_45';
+  }
+  if(style==='dark') return 'room_rim';
+  if(material==='gloss'||material==='transparent') return 'room_topleft';
+  return 'room_two';
+}
+
+/* data.py recommend()와 같은 계산 — EV는 0.1 단위 정수로 계산해 부동소수 오차를 없앤다 */
+function recommend(group, material, style, space){
+  const g = D.groups.find(x=>x.id===group);
+  const sid = pickSetup(space, material, style);
+  const setup = D.setups[sid];
+  const base = D.spaceBase[space];
+  const sa = D.styleAdj[style], ma = D.materialAdj[material], ga = D.groupAdj[group];
+  let evt = 3 + Math.round(sa.ev*10) + Math.round(ma.ev*10) + Math.round(ga.ev*10);
+  evt = Math.max(-15, Math.min(10, evt));
+  const ev = evt/10;
+  let wb = base.wb + sa.wb;
+  wb = Math.max(3200, Math.min(6500, Math.round(wb/10)*10));
+  const bd = D.backdrops[style+'|'+group];
+  const extra = [];
+  if(material==='gloss') extra.push('하이라이트 위치를 먼저 정하고, 그 자리에 반사판을 둔다');
+  if(material==='transparent') extra.push('제품을 배경에서 20cm 띄워 투명도를 살린다');
+  if(space==='window') extra.push('촬영은 오후 2~4시 — 빛의 세기가 가장 안정적이다');
+  if(space==='room') extra.push('셔터 1/100 이상 — 형광등 깜빡임을 피한다');
+  if(space==='small') extra.push('삼각대나 책 3권으로 폰을 고정한다');
+  if(style==='dark') extra.push('방 조명을 모두 끄고, 배경은 제품보다 1.5스톱 어둡게');
+  return {setup:setup, setupId:sid, backdrop:bd, camera:{lens:ga.lens, iso:base.iso, shutter:base.shutter, wb:wb, ev:ev, extra:extra},
+          props:g.props, steps:g.steps, warns:g.warns, group:g.name};
+}
+
+function el(id){ return document.getElementById(id); }
+
+function diagram(setup){
+  const W=360,H=250, pad=14;
+  const sx = x => pad + x*(W-2*pad)/100;
+  const sy = y => pad + y*(H-2*pad)/70;
+  const col = {window:'#7FB6D9', softbox:'#F0BE7A', lamp:'#F0BE7A', rim:'#E7A659', reflector:'#F4F2EC', black:'#2A2E2C'};
+  let s = '<svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="조명 배치도">';
+  s += '<rect x="0" y="0" width="360" height="250" fill="#0F2A24"/>';
+  s += '<rect x="10" y="10" width="340" height="230" rx="10" fill="#123B32" stroke="#2C6B5E"/>';
+  // table area
+  s += `<rect x="${sx(26)}" y="${sy(22)}" width="${sx(78)-sx(26)}" height="${sy(58)-sy(22)}" rx="8" fill="#1B4A3C" stroke="#2C6B5E"/>`;
+  s += `<text x="${sx(52)}" y="${sy(20)}" font-size="9" fill="#9FD3BE" text-anchor="middle">테이블</text>`;
+  // product
+  s += `<rect x="${sx(45)}" y="${sy(33)}" width="${sx(55)-sx(45)}" height="${sy(50)-sy(33)}" rx="4" fill="#D9A960" stroke="#8A5310"/>`;
+  s += `<text x="${sx(50)}" y="${sy(43)}" font-size="9" fill="#3A2411" font-weight="700" text-anchor="middle">제품</text>`;
+  // camera
+  s += `<rect x="${sx(43)}" y="${sy(60)}" width="${sx(57)-sx(43)}" height="14" rx="3" fill="#F6F0E2"/>`;
+  s += `<circle cx="${sx(50)}" cy="${sy(60)+7}" r="3.2" fill="#0D2A24"/>`;
+  s += `<text x="${sx(52)}" y="${sy(60)+26}" font-size="9" fill="#CFC5B0" text-anchor="middle">카메라(폰)</text>`;
+  // lights
+  setup.lights.forEach(L=>{
+    const x=sx(L.x), y=sy(L.y), w=Math.max(10, sx(L.x+L.w)-sx(L.x)), h=Math.max(10, sy(L.y+L.h)-sy(L.y));
+    const c = col[L.kind] || '#F0BE7A';
+    if(L.kind==='window'){
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7FB6D9" opacity=".85" rx="2"/>`;
+      s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#CFE9F7" stroke-width="2"/>`;
+      for(let k=1;k<4;k++) s += `<line x1="${x}" y1="${y+h*k/4}" x2="${x+w}" y2="${y+h*k/4}" stroke="#123B32" stroke-width="1" opacity=".35"/>`;
+    } else if(L.kind==='reflector'){
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#DCD6C7" rx="2"/>`;
+      s += `<text x="${x+w/2}" y="${y+h+10}" font-size="8" fill="#F6F0E2" text-anchor="middle">반사판</text>`;
+    } else if(L.kind==='black'){
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#141915" stroke="#4A5A52" rx="2"/>`;
+      s += `<text x="${x+w/2}" y="${y+h+10}" font-size="8" fill="#9FD3BE" text-anchor="middle">검은 카드</text>`;
+    } else {
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="3"/>`;
+      s += `<rect x="${x+2}" y="${y+2}" width="${Math.max(2,w-4)}" height="${Math.max(2,h-4)}" fill="#FFF3DC" rx="2" opacity=".9"/>`;
+      s += `<text x="${x+w/2}" y="${y-5}" font-size="8" fill="#F6F0E2" text-anchor="middle">${L.label}</text>`;
+    }
+    // 빛줄기
+    if(L.kind==='window' || L.kind==='softbox' || L.kind==='lamp' || L.kind==='rim'){
+      s += `<line x1="${x+w/2}" y1="${y+h/2}" x2="${sx(50)}" y2="${sy(42)}" stroke="${c}" stroke-width="1" opacity=".35" stroke-dasharray="4 3"/>`;
+    }
+  });
+  s += '</svg>';
+  return s;
+}
+
+function render(){
+  const r = recommend(G.group, G.material, G.style, G.space);
+  el('diagram').innerHTML = diagram(r.setup);
+  el('lightname').textContent = r.setup.name;
+  el('lightsummary').textContent = r.setup.summary;
+  el('cost').textContent = '비용 ' + r.setup.cost;
+  el('time').textContent = r.setup.time;
+  el('refl').textContent = r.setup.reflector ? '반사판 사용' : '반사판 없음';
+  el('lightnote').textContent = r.setup.note;
+  el('bdsw').style.background = r.backdrop.hex;
+  el('bdname').textContent = r.backdrop.name + ' · ' + r.backdrop.hex;
+  el('bdmeta').textContent = r.backdrop.mat;
+  el('bdwhy').textContent = r.backdrop.why;
+  el('lens').textContent = r.camera.lens;
+  el('iso').textContent = 'ISO ' + r.camera.iso;
+  el('shutter').textContent = r.camera.shutter + ' s';
+  el('wb').textContent = r.camera.wb + ' K';
+  el('ev').textContent = (r.camera.ev>0?'+':'') + r.camera.ev.toFixed(1);
+  el('extra').innerHTML = r.camera.extra.map(x=>'· '+x).join('<br>');
+  el('props').textContent = r.props.join(' · ');
+  el('steps').innerHTML = r.steps.map(x=>'<li>'+x+'</li>').join('');
+  el('warns').innerHTML = r.warns.map(x=>'<li>'+x+'</li>').join('');
+  save();
+}
+
+function summary(){
+  const r = recommend(G.group, G.material, G.style, G.space);
+  return ['[세팅 추천] ' + r.group + ' · ' + r.setup.name,
+    '조명 — ' + r.setup.summary,
+    '배경 — ' + r.backdrop.name + ' (' + r.backdrop.hex + ', ' + r.backdrop.mat + ')',
+    '카메라 — ' + r.camera.lens + ' · ISO ' + r.camera.iso + ' · ' + r.camera.shutter + 's · ' + r.camera.wb + 'K · EV ' + (r.camera.ev>0?'+':'') + r.camera.ev.toFixed(1),
+    '준비물 — ' + r.props.join(', '),
+    '순서 — ' + r.steps.join(' / '),
+    '주의 — ' + r.warns.join(' / ')].join('\n');
+}
+
+function copyText(txt){
+  const done = ()=>{ const t=el('toast'); t.textContent='복사했습니다'; t.classList.add('show');
+    clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1200); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));
+  } else { fallback(txt,done); }
+}
+function fallback(txt, done){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta); done(); return ok;
+}
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(G)); el('saved').textContent='저장됨'; }catch(e){} }
+function load(){
+  try{ const raw=localStorage.getItem(KEY); if(raw) Object.assign(G, JSON.parse(raw)); }catch(e){}
+}
+
+function buildChoices(){
+  el('g').innerHTML = D.groups.map(x=>`<button data-k="group" data-v="${x.id}">${x.icon} ${x.name}</button>`).join('');
+  const ID = {material:'m', style:'s', space:'p'};
+  ['material','style','space'].forEach(k=>{
+    el(ID[k]).innerHTML = LABEL[k].map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('');
+  });
+  document.querySelectorAll('.choices button').forEach(b=>{
+    b.onclick = ()=>{ G[b.dataset.k]=b.dataset.v; syncOn(); render(); };
+  });
+}
+function syncOn(){
+  document.querySelectorAll('.choices button').forEach(b=>{
+    b.classList.toggle('on', G[b.dataset.k]===b.dataset.v);
+  });
+}
+
+el('copy').onclick = ()=>copyText(summary());
+el('reset').onclick = ()=>{ G.group='food'; G.material='matte'; G.style='clean'; G.space='window'; syncOn(); render(); };
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+  };
+});
+
+el('wbt').innerHTML = D.wbTable.map(r=>`<tr><td class="b">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+el('ext').innerHTML = D.exTable.map(r=>`<tr><td class="b">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+el('allt').innerHTML = Object.keys(D.setups).map(k=>{const s=D.setups[k];
+  return `<tr><td class="b">${s.short}</td><td>${s.cost}</td><td>${s.time}</td><td>${s.note}</td></tr>`;}).join('');
+
+load(); buildChoices(); syncOn(); render();
+/* 검증용 */
+window.__setup = {pickSetup:pickSetup, recommend:recommend, state:G, summary:summary};
+</script>
+</body>
+</html>

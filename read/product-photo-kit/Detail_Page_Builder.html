@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2A24">
+<title>상세페이지 8단 빌더 — 스마트폰 제품사진 키트</title>
+<meta name="description" content="상세페이지 8단 설득 구조를 체크리스트와 카피 템플릿으로 채우고 복사합니다. 상품명·고객·문제·혜택을 넣으면 문장이 완성됩니다. 인터넷 없이 동작, 입력은 기기에만 저장.">
+<style>
+:root{
+ --paper:#FBFAF5; --panel:#FFFDF7; --ink:#161F1B; --ink2:#37443D; --muted:#6B6659;
+ --rule:#DCD6C7; --forest:#123B32; --forest2:#1D5B4C; --amber:#B26A28; --amber2:#F6E7D2;
+ --teal:#2C6B5E; --teal2:#E7F0EC; --danger:#A6321F; --danger2:#F8E4DE; --blue:#2F5D8A;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+body.dark{
+ --paper:#101713; --panel:#17211C; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#33403A; --forest:#9FD3BE; --forest2:#BFE3D2; --amber:#E7A659; --amber2:#3A2A1A;
+ --teal:#8FC9B6; --teal2:#1D332C; --danger:#F09A84; --danger2:#3A211C; --blue:#8FB3D9;
+ --shadow:0 2px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0D2A24,#123B32 60%,#1B4A3C);color:#F6F0E2;padding:1rem 1rem .8rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.1em;margin:.3em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.76em;color:#DCD2BE}
+.tabs{display:flex;gap:.3rem;padding:.55rem .8rem 0;background:var(--forest);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{font:inherit;font-size:.8em;font-weight:800;border:none;border-radius:10px 10px 0 0;padding:.5em .9em;
+ background:rgba(255,255,255,.14);color:#EDE6D6;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest)}
+main{max-width:780px;margin:0 auto;padding:.9rem .9rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.02em;color:var(--forest);margin:1.1em 0 .5em;border-bottom:2px solid var(--forest);padding-bottom:.3em}
+h3{font-size:.94em;color:var(--forest2);margin:1em 0 .4em;padding-left:.5em;border-left:3px solid var(--amber)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.6em 0}
+.card.hl{border-color:var(--amber);box-shadow:var(--shadow)}
+.badge{display:inline-block;font-size:.7em;font-weight:900;padding:.12em .55em;border-radius:99px;
+ background:var(--amber2);color:var(--amber)}
+.badge.t{background:var(--teal2);color:var(--teal)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.2em;font-size:.8em;color:var(--muted);font-weight:700}
+input,select,textarea{font:inherit;font-size:.95em;padding:.42em .5em;border:1px solid var(--rule);border-radius:9px;
+ background:var(--panel);color:var(--ink);min-width:0}
+input[type=number]{width:6.2em}
+textarea{width:100%;min-height:4.4em;line-height:1.6;resize:vertical}
+button.primary{font:inherit;font-size:.9em;font-weight:900;background:var(--forest);color:#FBF6EA;border:none;
+ border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+button.ghost{font:inherit;font-size:.82em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:10px;padding:.5em .9em;cursor:pointer}
+button.ghost.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.92em;font-weight:800}
+td{border:1px solid var(--rule);padding:.35em .45em;vertical-align:middle}
+td.b{font-weight:800;color:var(--amber);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(178,106,40,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.meter{height:8px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.meter i{display:block;height:100%;background:var(--amber)}
+.steps{margin:.4em 0 .5em;padding-left:1.2em;font-size:.9em}
+.steps li{margin:.25em 0}
+.pill{font-size:.74em;font-weight:800;color:var(--ink2);background:rgba(128,128,128,.1);border-radius:99px;
+ padding:.2em .6em}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2em;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(8px);background:#0D2A24;color:#F7F2E4;
+ font-size:.8em;padding:.55em .95em;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:90}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){ body{font-size:15px} main{padding:.8rem .7rem 5rem} }
+
+.blk{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.blk.done{border-color:var(--teal)}
+.blkh{display:flex;align-items:center;gap:.55em;margin-bottom:.35em}
+.blkh .no{flex:0 0 auto;width:1.9em;height:1.9em;border-radius:8px;background:var(--forest);color:#FBF6EA;
+ display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9em}
+.blkh .tt{flex:1;min-width:0}
+.blkh .tt b{display:block;font-size:.94em}
+.blkh .tt span{display:block;font-size:.76em;color:var(--muted);line-height:1.45}
+.checks{display:grid;grid-template-columns:1fr;gap:.15em;margin:.3em 0 .5em}
+@media(min-width:560px){.checks{grid-template-columns:1fr 1fr}}
+.checks label{display:flex;gap:.45em;align-items:flex-start;font-size:.82em;line-height:1.5;cursor:pointer}
+.checks input{margin-top:.25em;accent-color:var(--teal)}
+.tpl{background:var(--teal2);border-radius:9px;padding:.55em .65em;margin:.35em 0;font-size:.85em;line-height:1.55;
+ display:flex;gap:.5em;align-items:flex-start}
+.tpl .tx{flex:1}
+.tpl button{font:inherit;font-size:.74em;font-weight:800;border:1px solid var(--teal);background:transparent;
+ color:var(--teal);border-radius:7px;padding:.2em .55em;cursor:pointer;white-space:nowrap}
+.tipbox{font-size:.8em;color:var(--muted);line-height:1.55;margin:.35em 0 .2em}
+textarea.my{min-height:3.4em;font-size:.88em}
+#bar{position:sticky;top:38px;background:var(--paper);padding:.45em 0 .3em;z-index:20}
+#bar .lab{display:flex;justify-content:space-between;font-size:.76em;color:var(--muted);font-weight:800}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+@media(max-width:560px){.flds{grid-template-columns:1fr}}
+.flds .field{grid-column:span 1}
+.flds .field.wide{grid-column:1/-1}
+.outbox{white-space:pre-wrap;background:#0F2A24;color:#EDE6D6;border-radius:10px;padding:.7em .8em;
+ font-size:.8em;line-height:1.7;margin:.5em 0;display:none}
+.outbox.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">DETAIL PAGE BUILDER</div>
+  <h1>상세페이지 8단 빌더</h1>
+  <p>체크리스트 + 카피 템플릿 + 블록 복사 · ♾️ 평생 소장</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="build">빌더</button>
+  <button data-tab="out">완성문 보기</button>
+  <button data-tab="how">쓰는 법</button>
+</div>
+<main>
+<section class="tab on" id="tab-build">
+  <div id="bar"><div class="lab"><span>진행률</span><span id="pct">0%</span></div>
+  <div class="meter"><i id="meter" style="width:0%"></i></div></div>
+
+  <h2 style="margin-top:.4em">상품 정보 — 한 번만 입력</h2>
+  <div class="card">
+    <div class="flds" id="fields"></div>
+    <p class="small" style="margin:.5em 0 0">입력한 값이 아래 템플릿의 {중괄호} 자리에 들어갑니다. 비워 두면 그대로 표시됩니다.</p>
+  </div>
+
+  <h2>8단 블록</h2>
+  <div id="blocks"></div>
+
+  <div class="copybar">
+    <button class="primary" id="copyAll">8단 전체 복사</button>
+    <button class="ghost" id="save">저장</button>
+    <button class="ghost" id="clear">전체 지우기</button>
+    <span class="small" id="saved"></span>
+  </div>
+  <p class="small">입력은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
+</section>
+
+<section class="tab" id="tab-out">
+  <h2>완성문</h2>
+  <p class="small">8단 블록의 템플릿과 내가 쓴 문장을 순서대로 이어 붙인 결과입니다. 복사해서 상세페이지 편집기에 붙여 넣으세요.</p>
+  <div class="outbox show" id="outText"></div>
+  <div class="copybar"><button class="primary" id="copyOut">완성문 복사</button></div>
+</section>
+
+<section class="tab" id="tab-how">
+  <h2>쓰는 법</h2>
+  <ol class="steps">
+    <li><b>상품 정보</b>를 먼저 채웁니다. 상품명·사는 사람·문제·혜택·가격·차별점·배송 약속.</li>
+    <li>블록을 <b>1 → 8 → 5</b> 순서로 씁니다. 첫 문장(1)과 마지막 문장(8)이 매출을 만들고,
+    5번 장면이 결심을 만듭니다.</li>
+    <li>각 블록의 <b>템플릿 복사</b>를 눌러 내 문장으로 고칩니다. 체크리스트는 그 블록이 충분한지 확인하는 기준입니다.</li>
+    <li>다 채웠으면 <b>8단 전체 복사</b>로 상세페이지 편집기에 붙여 넣습니다.</li>
+  </ol>
+  <div class="card"><h3 style="margin-top:0">진행률 계산</h3>
+  <p class="small">체크한 항목 수와 문장을 쓴 블록 수를 합쳐 계산합니다. 100%가 아니어도 저장·복사할 수 있습니다.
+  모든 항목을 채우는 것보다 <b>1·5·8번을 제대로 쓰는 것</b>이 중요합니다.</p></div>
+  <div class="card"><h3 style="margin-top:0">주의</h3>
+  <p class="small">확인되지 않은 효능·최상급 표현은 쓰지 마십시오. 가격·배송·재고는 사실과 같아야 하고,
+  실제 구성과 다른 소품은 "연출 컷"으로 표시하십시오.</p></div>
+</section>
+</main>
+<footer>KORENART PRESS · 스마트폰 제품사진 촬영·조명·보정 키트<br>오프라인 동작 · 입력은 이 기기에만 저장</footer>
+<div id="toast"></div>
+<script>
+const D = {"fields": [{"key": "product", "label": "상품명", "ph": "예: 손으로 엮은 라탄 트레이"}, {"key": "target", "label": "사는 사람", "ph": "예: 원목 가구를 좋아하는 30대 1인 가구"}, {"key": "problem", "label": "고객의 문제", "ph": "예: 트레이가 가볍고 미끄러워 컵이 쏟아진다"}, {"key": "benefit", "label": "핵심 혜택 한 문장", "ph": "예: 바닥에 고무를 대어 컵이 미끄러지지 않는다"}, {"key": "price", "label": "가격", "ph": "예: 24,900원"}, {"key": "diff", "label": "차별점", "ph": "예: 국내산 라탄, 3년 만든 공방"}, {"key": "guarantee", "label": "배송·교환 약속", "ph": "예: 오늘 출고, 7일 무료 교환"}], "blocks": [{"no": 1, "key": "hook", "title": "후킹 헤드라인", "goal": "3초 안에 엄지손가락을 멈추게 한다", "checks": ["고객의 말로 시작했는가 (제품 설명이 아니라)", "숫자나 시간이 한 개 들어갔는가", "첫 줄이 20자 안쪽인가", "사진과 같은 말을 하고 있는가"], "templates": ["{target:이} 매일 겪는 {problem}. 이제 {benefit}.", "{product}, 첫 장면에서 끝내 드립니다."], "tip": "헤드라인은 상품명이 아니다. 상품명은 3번째 줄에 와도 된다."}, {"no": 2, "key": "problem", "title": "문제 제기", "goal": "고객이 '내 이야기'라고 고개를 끄덕이게 한다", "checks": ["문제를 겪는 장면을 시간·장소로 그렸는가", "고객이 스스로 말할 법한 표현인가", "해결책을 아직 말하지 않았는가", "3문장 이내인가"], "templates": ["아침 7시, {problem} 때문에 한 번 더 닦으셨죠.", "사진에서는 좋아 보였는데, 쓰는 순간 떠오르는 건 {problem}."], "tip": "문제를 과장하면 신뢰가 깎인다. 실제 후기에서 나온 말을 그대로 쓴다."}, {"no": 3, "key": "solution", "title": "해결 제시", "goal": "제품이 하는 일을 한 문장으로 못 박는다", "checks": ["'무엇을 하는 제품'인지 한 문장으로 말했는가", "혜택이 3개를 넘지 않는가", "전문용어를 일상어로 바꿨는가", "제품 사진과 문장이 맞물리는가"], "templates": ["{product:는} {benefit}.", "필요한 건 딱 하나였습니다 — {benefit}."], "tip": "혜택은 '무엇이 달라지는가'로 쓴다. 스펙은 다음 칸에서 말한다."}, {"no": 4, "key": "evidence", "title": "스펙·증거", "goal": "믿을 수 있는 숫자와 근거를 붙인다", "checks": ["치수·무게·재질·인증을 표로 정리했는가", "숫자에 단위와 기준이 있는가", "시험·후기·제작 과정 중 하나를 근거로 달았는가", "표가 모바일에서 읽히는가 (3열 이내)"], "templates": ["직접 만든 {diff} — 한 개씩 검수 후 출고합니다.", "치수·무게·재질·인증은 스펙 표에 숫자로 적습니다."], "tip": "스펙 표는 3열을 넘기면 모바일에서 잘린다. 중요한 것만 남긴다."}, {"no": 5, "key": "scene", "title": "사용 장면·후기", "goal": "고객의 하루에 제품을 놓아 본다", "checks": ["아침·저녁·주말 중 두 장면을 그렸는가", "실제 후기 1개 이상 인용했는가", "사진과 장면 설명이 일치하는가", "얼굴 없는 손·생활 컷이 있는가"], "templates": ["아침 커피 한 잔이 {product} 위에서 시작됩니다.", "\"쓰고 나서 {benefit}\" — 구매자 후기 중"], "tip": "후기는 장식이 아니라 증거다. 별점보다 문장 한 줄이 강하다."}, {"no": 6, "key": "compare", "title": "비교·차별화", "goal": "왜 이 제품이어야 하는지 표로 보여 준다", "checks": ["비교 대상이 명확한가 (일반 제품·이전 버전)", "비교 항목이 3~4개인가", "자사에 유리한 항목만 늘어놓지 않았는가", "가격 차이의 이유를 설명했는가"], "templates": ["흔한 제품 vs {product} — {diff}", "싼 이유는 없습니다. {diff} 때문입니다."], "tip": "비교표에서 한 항목은 솔직하게 비워 둔다. 그 빈칸이 신뢰를 만든다."}, {"no": 7, "key": "trust", "title": "신뢰 — 배송·교환·문의", "goal": "사기 전 마지막 불안을 지운다", "checks": ["출고 마감 시간을 적었는가", "교환·반품 조건과 기간이 명확한가", "문의 응답 시간을 약속했는가", "사업자 정보·연락처가 있는가"], "templates": ["평일 오후 2시 이전 결제 → 당일 출고", "{guarantee}. 문의는 평균 3시간 안에 답합니다."], "tip": "'빠른 배송' 대신 '오후 2시 이전 결제 시 당일 출고'처럼 확인 가능한 말을 쓴다."}, {"no": 8, "key": "cta", "title": "클로징 CTA", "goal": "지금 누를 이유를 한 줄로 준다", "checks": ["행동 문장이 하나인가 ('구매하기')", "가격과 혜택을 다시 한 번 보여 주는가", "한정 조건이 사실인가 (재고·기간)", "버튼과 문장이 같은 말인가"], "templates": ["{price}로 오늘 출고합니다. 지금 담아 두세요.", "재고가 얼마 남지 않았습니다 — 다음 입고 일정은 문의해 주세요."], "tip": "거짓 희소성은 반품과 악성 후기로 돌아온다. 실제 재고만 쓴다."}]};
+const KEY='product_photo_detail_v1';
+const V = {};
+const MY = {};
+const CHK = {};
+let openOut = false;
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function josa(word, j){
+  const s = String(word||'').trim();
+  if(!s) return j;
+  const c = s.charCodeAt(s.length-1);
+  if(c < 0xAC00 || c > 0xD7A3) return j;
+  const jong = (c - 0xAC00) % 28;
+  if(j==='이') return jong ? '이' : '가';
+  if(j==='은') return jong ? '은' : '는';
+  if(j==='을') return jong ? '을' : '를';
+  return j;
+}
+function fill(tpl){
+  return tpl.replace(/\{(\w+)(?::([이가은을]))?\}/g, function(m,k,j){
+    const v = (V[k]||'').trim();
+    var f = D.fields.find(function(x){return x.key===k;});
+    if(!v) return '[' + (f ? f.label : k) + ']';
+    return v + (j ? josa(v, j) : '');
+  });
+}
+
+function build(){
+  el('fields').innerHTML = D.fields.map(f=>`
+    <div class="field ${f.key==='problem'||f.key==='benefit'||f.key==='diff'||f.key==='guarantee'?'wide':''}">
+      <label for="f-${f.key}">${esc(f.label)}</label>
+      <input id="f-${f.key}" data-k="${f.key}" placeholder="${esc(f.ph)}" value="${esc(V[f.key]||'')}">
+    </div>`).join('');
+  document.querySelectorAll('#fields input').forEach(inp=>{
+    inp.oninput = ()=>{ V[inp.dataset.k]=inp.value; refresh(); };
+  });
+
+  el('blocks').innerHTML = D.blocks.map(b=>`
+    <div class="blk" id="blk-${b.key}">
+      <div class="blkh"><div class="no">${b.no}</div>
+        <div class="tt"><b>${esc(b.title)}</b><span>${esc(b.goal)}</span></div>
+        <span class="badge t" id="state-${b.key}">0/${b.checks.length}</span>
+      </div>
+      <div class="checks">${b.checks.map((c,i)=>`
+        <label><input type="checkbox" data-b="${b.key}" data-i="${i}"><span>${esc(c)}</span></label>`).join('')}</div>
+      ${b.templates.map((t,i)=>`
+        <div class="tpl"><div class="tx" data-tpl="${b.key}-${i}">${esc(fill(t))}</div>
+        <button data-copy="${b.key}-${i}">템플릿 복사</button></div>`).join('')}
+      <div class="tipbox">TIP — ${esc(b.tip)}</div>
+      <textarea class="my" data-my="${b.key}" placeholder="이 블록에 쓸 내 문장을 적어 두세요">${esc(MY[b.key]||'')}</textarea>
+    </div>`).join('');
+
+  document.querySelectorAll('#blocks input[type=checkbox]').forEach(cb=>{
+    cb.checked = !!(CHK[cb.dataset.b]||{})[cb.dataset.i];
+    cb.onchange = ()=>{ (CHK[cb.dataset.b] = CHK[cb.dataset.b]||{})[cb.dataset.i]=cb.checked; refresh(); };
+  });
+  document.querySelectorAll('#blocks textarea').forEach(ta=>{
+    ta.oninput = ()=>{ MY[ta.dataset.my]=ta.value; refresh(); };
+  });
+  document.querySelectorAll('[data-copy]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const [bk,i] = btn.dataset.copy.split('-');
+      const b = D.blocks.find(x=>x.key===bk);
+      copyText(fill(b.templates[+i]));
+    };
+  });
+}
+
+function blockText(b){
+  const tpls = b.templates.map(t=>fill(t));
+  const mine = (MY[b.key]||'').trim();
+  return '■ ' + b.no + '. ' + b.title + '\n' + (mine ? mine : tpls[0]);
+}
+
+function fullText(){
+  return D.blocks.map(blockText).join('\n\n');
+}
+
+function refresh(){
+  let checks=0, total=0, filled=0;
+  D.blocks.forEach(b=>{
+    total += b.checks.length;
+    const n = Object.values(CHK[b.key]||{}).filter(Boolean).length;
+    checks += n;
+    const done = n===b.checks.length || (MY[b.key]||'').trim().length>0;
+    if(done) filled++;
+    const st = el('state-'+b.key);
+    if(st) st.textContent = n + '/' + b.checks.length;
+    const blk = el('blk-'+b.key);
+    if(blk) blk.classList.toggle('done', done);
+  });
+  const pct = Math.round(((checks/total)*0.5 + (filled/D.blocks.length)*0.5)*100);
+  el('pct').textContent = pct + '%';
+  el('meter').style.width = pct + '%';
+  document.querySelectorAll('[data-tpl]').forEach(d=>{
+    const [bk,i] = d.dataset.tpl.split('-');
+    const b = D.blocks.find(x=>x.key===bk);
+    d.textContent = fill(b.templates[+i]);
+  });
+  el('outText').textContent = fullText();
+  save(false);
+}
+
+function copyText(txt){
+  const done = ()=>{ const t=el('toast'); t.textContent='복사했습니다'; t.classList.add('show');
+    clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1200); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));
+  } else { fallback(txt,done); }
+}
+function fallback(txt, done){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+
+function save(showMsg=true){
+  try{ localStorage.setItem(KEY, JSON.stringify({V:V, MY:MY, CHK:CHK}));
+    if(showMsg) el('saved').textContent='저장됨'; }catch(e){}
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY); if(!raw) return;
+    const o=JSON.parse(raw); Object.assign(V,o.V||{}); Object.assign(MY,o.MY||{}); Object.assign(CHK,o.CHK||{});
+  }catch(e){}
+}
+
+el('copyAll').onclick = ()=>copyText(fullText());
+el('copyOut').onclick = ()=>copyText(fullText());
+el('save').onclick = ()=>save(true);
+el('clear').onclick = ()=>{
+  if(!confirm('입력한 내용을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+  Object.keys(V).forEach(k=>delete V[k]); Object.keys(MY).forEach(k=>delete MY[k]); Object.keys(CHK).forEach(k=>delete CHK[k]);
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  build(); refresh();
+};
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+    if(b.dataset.tab==='out') el('outText').textContent = fullText();
+  };
+});
+
+load(); build(); refresh();
+window.__detail = {blocks:D.blocks, fullText:fullText, fill:fill, V:V, MY:MY, CHK:CHK, state:()=>({pct:el('pct').textContent})};
+</script>
+</body>
+</html>

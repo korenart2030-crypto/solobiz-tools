@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="일본 여행 오프라인 계산기 — 나리타·간사이 공항철도 비교, 도쿄 지하철·오사카 주유패스·교토 1일권·JR패스 손익, 엔화 환산, 2026년 리펀드 면세 환급액. 인터넷 없이 작동.">
+<title>일본 여행 패스·환율·면세 계산기 — 오프라인</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;padding-bottom:2.4rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ position:relative;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.58em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.08em;margin:.25em 0 .1em;line-height:1.3}
+header p{margin:0;font-size:.72em;color:#CDE0D8}
+.tabs{display:flex;gap:.3em;overflow-x:auto;padding:.6rem .8rem .1rem;background:var(--paper);
+ position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule)}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.78em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .95em;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:720px;margin:0 auto;padding:.9rem .85rem 5.5rem}
+section{display:none}
+section.on{display:block}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.86em;color:var(--forest2);margin:1.2em 0 .4em;border-left:4px solid var(--amber);padding-left:.5em}
+.hint{font-size:.74em;color:var(--muted);line-height:1.6;margin:.3em 0 .8em}
+.field{display:flex;align-items:center;gap:.5em;margin:.5em 0;flex-wrap:wrap}
+.field label{font-size:.82em;font-weight:700;min-width:5.5em}
+input[type=number],input[type=text],select{font:inherit;font-size:.9em;padding:.5em .6em;border:1px solid var(--rule);
+ border-radius:10px;background:var(--panel);color:var(--ink);min-width:0;width:9em}
+input[type=number]{text-align:right}
+select{width:auto;max-width:100%}
+.chip{display:inline-flex;align-items:center;gap:.3em;font-size:.78em;font-weight:700;border:1px solid var(--rule);
+ background:var(--panel);border-radius:999px;padding:.4em .7em;cursor:pointer}
+.chip.on{background:var(--teal2);border-color:var(--teal);color:var(--forest)}
+.radio{display:flex;gap:.4em;flex-wrap:wrap}
+.radio button{font:inherit;font-size:.82em;font-weight:800;padding:.5em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.radio button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85em .95em;margin:.6em 0}
+.card.best{border-color:var(--amber);box-shadow:0 2px 12px rgba(180,113,42,.15)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:.6em}
+.card .name{font-weight:900;font-size:.95em}
+.card .price{font-weight:900;color:var(--forest);font-size:1.05em;white-space:nowrap}
+.card .meta{font-size:.76em;color:var(--muted);line-height:1.5;margin-top:.25em}
+.badge{display:inline-block;font-size:.62em;font-weight:900;padding:.16em .5em;border-radius:99px;
+ background:var(--amber2);color:var(--amber);vertical-align:middle;margin-left:.3em}
+.badge.g{background:var(--teal2);color:var(--teal)}
+.seg{display:flex;align-items:center;gap:.5em;padding:.45em .2em;border-bottom:1px dotted var(--rule);font-size:.82em}
+.seg input[type=checkbox]{width:1.15em;height:1.15em;flex:0 0 auto}
+.seg .r{flex:1;min-width:0}
+.seg .f{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink2)}
+.seg.off{opacity:.5}
+.seg.off .r{text-decoration:line-through}
+.seg .tag{font-size:.66em;color:var(--danger);font-weight:800;white-space:nowrap}
+.result{background:linear-gradient(157deg,#0E3A36,#185B52);color:#F6F0E2;border-radius:14px;padding:.95em 1em;margin:.9em 0}
+.result .row{display:flex;justify-content:space-between;font-size:.84em;padding:.22em 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.result .row:last-child{border-bottom:none}
+.result .big{font-size:1.16em;font-weight:900;color:#F2BE79}
+.result .verdict{font-size:.95em;font-weight:900;margin-top:.5em}
+.ok{color:#9FE0C8}.no{color:#F3B4A1}
+.big-out{font-size:1.5em;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums}
+.unit{font-size:.7em;color:var(--muted);font-weight:700}
+.note{font-size:.72em;color:var(--muted);line-height:1.65;border-top:1px solid var(--rule);padding-top:.7em;margin-top:1em}
+.warn{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.7em 0}
+.tipbox{background:var(--teal2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.7em 0}
+footer{font-size:.72em;color:var(--muted);text-align:center;padding:1.4em .9em 2.4em;line-height:1.8}
+@media(min-width:760px){:root{--fs:17px}main{max-width:820px}}
+@media print{header,.tabs{position:static}section{display:block!important;page-break-before:always}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">JAPAN TRAVEL · OFFLINE CALCULATOR</div>
+  <h1>패스 · 환율 · 면세 계산기</h1>
+  <p>인터넷 없이 작동합니다 · 2026년 12월 18일 기준</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="air" class="on">공항철도</button>
+  <button data-t="pass">패스 손익</button>
+  <button data-t="fx">환율</button>
+  <button data-t="tax">면세</button>
+</nav>
+<main>
+
+<section id="air" class="on">
+  <h2>공항에서 시내로 — 무엇을 탈까</h2>
+  <p class="hint">공항과 인원을 고르면 요금·시간·추천을 한눈에 정리합니다. 요금은 성인 1인 편도입니다.</p>
+  <div class="field"><label>공항</label>
+    <div class="radio" id="airportBtns">
+      <button data-a="narita" class="on">나리타 (도쿄)</button>
+      <button data-a="kansai">간사이 (오사카·교토)</button>
+    </div>
+  </div>
+  <div class="field"><label>인원</label><input type="number" id="airPax" value="1" min="1" max="9" inputmode="numeric"> 명</div>
+  <div id="airList"></div>
+  <div class="tipbox"><b>고르는 법</b> — 숙소 역에서 내리는 노선이 정답입니다. 도쿄 우에노·아사쿠사면 스카이라이너, 도쿄역·신주쿠면 N'EX, 난바면 라피트, 교토면 하루카입니다.</div>
+</section>
+
+<section id="pass">
+  <h2>패스 손익 — 사면 얼마를 아끼나</h2>
+  <p class="hint">패스를 고르고, 그날 탈 구간을 체크하세요. 패스가 커버하지 않는 구간은 자동으로 빠집니다.</p>
+  <div class="field"><label>패스</label><select id="passSel"></select></div>
+  <div class="field"><label>인원</label><input type="number" id="passPax" value="1" min="1" max="9" inputmode="numeric"> 명</div>
+  <div id="passNote" class="hint"></div>
+  <h3>구간 선택</h3>
+  <div id="segList"></div>
+  <div id="spotWrap" style="display:none">
+    <h3>무료 입장 시설 (주유패스)</h3>
+    <div id="spotList"></div>
+  </div>
+  <div class="result" id="passResult"></div>
+  <div class="tipbox"><b>원칙</b> — 커버 합계가 패스 가격보다 크면 사고, 작으면 IC카드로 다닙니다. 차이가 300엔 이내면 발권 시간을 아끼는 쪽(패스)이 낫습니다.</div>
+</section>
+
+<section id="fx">
+  <h2>엔화 ↔ 원화</h2>
+  <p class="hint">기준 환율을 직접 바꿀 수 있습니다. 아래 값은 2026년 12월 17일 한국은행 고시(100엔 = 832.75원)를 반올림한 것입니다.</p>
+  <div class="field"><label>100엔 =</label><input type="number" id="rate" value="830" min="1" step="0.01" inputmode="decimal"> 원</div>
+  <h3>엔 → 원</h3>
+  <div class="field"><label>엔화</label><input type="number" id="jpy" value="10000" min="0" step="1" inputmode="numeric"> 엔</div>
+  <div class="big-out" id="jpyOut">—</div>
+  <div style="margin-top:.6em" id="jpyChips"></div>
+  <h3>원 → 엔</h3>
+  <div class="field"><label>원화</label><input type="number" id="krw" value="100000" min="0" step="1" inputmode="numeric"> 원</div>
+  <div class="big-out" id="krwOut">—</div>
+  <div class="note">은행 현찰 환율은 기준 환율보다 1~2% 비쌉니다. 카드·엔화 충전은 기준에 가깝습니다.</div>
+</section>
+
+<section id="tax">
+  <h2>면세 환급 — 얼마 돌려받나</h2>
+  <p class="hint">2026년 11월 1일부터는 <b>세금 포함 가격으로 사고, 출국 때 세관 확인 후 환급</b>입니다.</p>
+  <div class="field"><label>결제 금액</label><input type="number" id="taxPrice" value="11000" min="0" step="1" inputmode="numeric"> 엔 <span class="unit">(세금 포함)</span></div>
+  <div class="field"><label>수량</label><input type="number" id="taxQty" value="1" min="1" max="99" inputmode="numeric"> 개</div>
+  <div class="result" id="taxResult"></div>
+  <div class="warn"><b>순서를 지키세요</b> — ① 여권 제시하고 결제 ② 영수증·환급 안내서 보관 ③ 공항에서 <b>짐 부치기 전에</b> 세관 확인 ④ 환급 수령. 확인을 놓치면 0원입니다.</div>
+  <div class="note">최저 구매액은 <b>세전 5,000엔</b>(세금 포함 5,500엔) 이상, 같은 점포·같은 날입니다. 소모품 상한(50만 엔)은 폐지되었지만, 구매일부터 90일 안에 출국해야 합니다.</div>
+</section>
+
+</main>
+<footer>© 2026 KORENART PRESS · 요금은 2026년 12월 18일 기준이며 현장에서 바뀔 수 있습니다.<br>입력값은 이 기기에만 저장됩니다.</footer>
+<script>
+const DATA = {"airport": {"narita": [{"id": "skyliner", "name": "스카이라이너", "to": "게이세이 우에노", "yen": 2580, "minutes": 41, "note": "전석 지정 · 닛포리 36분 · IC 승차 시 2,567엔", "best": "우에노·닛포리·아사쿠사 숙소"}, {"id": "nex", "name": "N'EX 나리타 익스프레스", "to": "도쿄역", "yen": 3140, "minutes": 53, "note": "전석 지정 · 외국인 왕복권 5,200엔이면 편도 2,600엔", "best": "도쿄역·신주쿠·시부야·요코하마"}, {"id": "keisei", "name": "게이세이 본선 쾌속", "to": "게이세이 우에노", "yen": 1050, "minutes": 75, "note": "환승 1회 가능 · 가장 저렴", "best": "돈을 아끼고 30분 더 써도 되는 경우"}, {"id": "bus", "name": "리무진 버스", "to": "도쿄역", "yen": 1300, "minutes": 70, "note": "짐칸 있음 · 교통 정체 변수", "best": "캐리어 2개 이상·호텔 앞 하차"}], "kansai": [{"id": "haruka", "name": "하루카 (외국인 할인권)", "to": "교토역", "yen": 2700, "minutes": 80, "note": "여권 필요 · 오사카·신오사카 1,900엔 · 덴노지 1,600엔", "best": "교토로 바로"}, {"id": "rapit", "name": "라피트", "to": "난바", "yen": 1670, "minutes": 34, "note": "전석 지정 · 디지털 티켓 1,410엔", "best": "난바·도톤보리 숙소"}, {"id": "nankai", "name": "난카이 공항급행", "to": "난바", "yen": 970, "minutes": 45, "note": "지정석 없음 · 가장 저렴", "best": "난바, 10분 더 걸려도 절약"}, {"id": "jr", "name": "JR 간사이공항 쾌속", "to": "오사카역", "yen": 1210, "minutes": 65, "note": "JR패스 사용 가능 구간", "best": "오사카역·우메다, JR패스 소지"}, {"id": "bus", "name": "리무진 버스", "to": "난바", "yen": 1300, "minutes": 55, "note": "짐칸 있음 · 교토역 행 2,800엔", "best": "짐이 많거나 호텔 앞 하차"}]}, "passes": [{"id": "subway24", "name": "Tokyo Subway Ticket 24시간", "yen": 1000, "kind": "도쿄", "covers": "도쿄메트로 + 도에이 지하철 전 노선", "note": "24시간 카운트", "wins": "지하철 5회 이상"}, {"id": "subway48", "name": "Tokyo Subway Ticket 48시간", "yen": 1500, "kind": "도쿄", "covers": "도쿄메트로 + 도에이 지하철 전 노선", "note": "48시간 카운트", "wins": "1일 4회 × 2일"}, {"id": "subway72", "name": "Tokyo Subway Ticket 72시간", "yen": 2000, "kind": "도쿄", "covers": "도쿄메트로 + 도에이 지하철 전 노선", "note": "72시간 카운트", "wins": "1일 3회 × 3일"}, {"id": "metro1", "name": "도쿄메트로·도에이 공통 1일권", "yen": 1100, "kind": "도쿄", "covers": "도쿄메트로 + 도에이 지하철", "note": "당일 24시까지", "wins": "지하철 6회 이상"}, {"id": "amazing1", "name": "오사카 주유패스 1day", "yen": 3500, "kind": "오사카", "covers": "오사카 메트로·시버스 + 관광시설 40곳", "note": "당일 3시~다음 2:59", "wins": "시설 2곳 + 지하철 3회"}, {"id": "amazing2", "name": "오사카 주유패스 2day", "yen": 5000, "kind": "오사카", "covers": "오사카 메트로·시버스 + 관광시설 40곳", "note": "연속 2일", "wins": "시설 3곳 + 지하철 6회"}, {"id": "enjoy", "name": "엔조이 에코 카드 (평일)", "yen": 820, "kind": "오사카", "covers": "오사카 메트로 + 시버스", "note": "주말·공휴일 620엔", "wins": "지하철 4회 이상"}, {"id": "kyoto1", "name": "교토 지하철·버스 1일권", "yen": 1100, "kind": "교토", "covers": "교토 지하철 + 시버스 전 노선", "note": "당일 한정(24시간 아님)", "wins": "버스 5회 이상"}, {"id": "jrpass7", "name": "JR패스 7일 (전국판)", "yen": 50000, "kind": "전국", "covers": "JR 전국 신칸센·특급·보통열차", "note": "공식 사이트 50,000 / 해외 여행사 53,000", "wins": "도쿄↔간사이 왕복 이상"}], "segments": [{"id": "t1", "area": "도쿄", "route": "우에노 → 아사쿠사", "yen": 180, "kind": "metro", "mins": 5}, {"id": "t2", "area": "도쿄", "route": "아사쿠사 → 긴자", "yen": 210, "kind": "metro", "mins": 18}, {"id": "t3", "area": "도쿄", "route": "긴자 → 시부야", "yen": 210, "kind": "metro", "mins": 16}, {"id": "t4", "area": "도쿄", "route": "시부야 → 신주쿠", "yen": 170, "kind": "jr", "mins": 7}, {"id": "t5", "area": "도쿄", "route": "신주쿠 → 이케부쿠로", "yen": 170, "kind": "jr", "mins": 6}, {"id": "t6", "area": "도쿄", "route": "우에노 → 아키하바라", "yen": 180, "kind": "metro", "mins": 4}, {"id": "t7", "area": "도쿄", "route": "아키하바라 → 신바시", "yen": 150, "kind": "jr", "mins": 9}, {"id": "t8", "area": "도쿄", "route": "신바시 → 오다이바", "yen": 390, "kind": "private", "mins": 15}, {"id": "t9", "area": "도쿄", "route": "도쿄역 → 마이하마", "yen": 230, "kind": "jr", "mins": 17}, {"id": "t10", "area": "도쿄", "route": "아사쿠사 → 오시아게", "yen": 210, "kind": "metro", "mins": 14}, {"id": "t11", "area": "도쿄", "route": "시부야 → 하라주쿠", "yen": 150, "kind": "jr", "mins": 2}, {"id": "t12", "area": "도쿄", "route": "이케부쿠로 → 오모테산도", "yen": 210, "kind": "metro", "mins": 20}, {"id": "o1", "area": "오사카", "route": "난바 → 우메다", "yen": 240, "kind": "metro", "mins": 9}, {"id": "o2", "area": "오사카", "route": "난바 → 신사이바시", "yen": 190, "kind": "metro", "mins": 3}, {"id": "o3", "area": "오사카", "route": "우메다 → 오사카조", "yen": 190, "kind": "metro", "mins": 5}, {"id": "o4", "area": "오사카", "route": "오사카 → 유니버설시티", "yen": 180, "kind": "jr", "mins": 12}, {"id": "o5", "area": "오사카", "route": "난바 → 오사카조", "yen": 240, "kind": "metro", "mins": 12}, {"id": "o6", "area": "오사카", "route": "난바 → 덴노지", "yen": 240, "kind": "metro", "mins": 12}, {"id": "k1", "area": "교토", "route": "교토역 → 후시미이나리", "yen": 150, "kind": "jr", "mins": 5}, {"id": "k2", "area": "교토", "route": "교토역 → 기요미즈데라 (206버스)", "yen": 230, "kind": "bus", "mins": 15}, {"id": "k3", "area": "교토", "route": "교토역 → 아라시야마", "yen": 240, "kind": "jr", "mins": 16}, {"id": "k4", "area": "교토", "route": "교토역 → 금각사 (205버스)", "yen": 230, "kind": "bus", "mins": 35}, {"id": "k5", "area": "교토", "route": "기온 → 교토역 (버스)", "yen": 230, "kind": "bus", "mins": 12}, {"id": "n1", "area": "교토", "route": "교토 → 나라 (긴테츠 급행)", "yen": 760, "kind": "private", "mins": 45}, {"id": "n2", "area": "오사카", "route": "난바 → 나라 (긴테츠 쾌속급행)", "yen": 580, "kind": "private", "mins": 35}, {"id": "x1", "area": "도시간", "route": "오사카 → 교토 (JR 신쾌속)", "yen": 580, "kind": "jr", "mins": 29}, {"id": "x2", "area": "도시간", "route": "도쿄 → 교토 (신칸센 지정석)", "yen": 14170, "kind": "jr", "mins": 135}, {"id": "x3", "area": "도시간", "route": "교토 → 오사카 (한큐)", "yen": 410, "kind": "private", "mins": 45}], "passCover": {"subway24": ["metro"], "subway48": ["metro"], "subway72": ["metro"], "metro1": ["metro"], "amazing1": ["metro", "bus"], "amazing2": ["metro", "bus"], "enjoy": ["metro", "bus"], "kyoto1": ["metro", "bus"], "jrpass7": ["jr", "private"]}, "spots": [{"id": "tennoji", "name": "쓰텐카쿠 + 주변", "yen": 800, "mins": 60}, {"id": "castle", "name": "오사카성 천수각", "yen": 600, "mins": 90}, {"id": "ferris", "name": "템포잔 대관람차", "yen": 800, "mins": 20}, {"id": "cruise", "name": "도톤보리 리버크루즈", "yen": 1500, "mins": 60}, {"id": "umeda", "name": "우메다 스카이 빌딩 공중정원", "yen": 1500, "mins": 50}, {"id": "spa", "name": "스파월드 온천", "yen": 1500, "mins": 120}], "rate": 830, "taxMin": 5000, "plans": {"tokyo34": {"name": "도쿄 3박4일", "days": [{"day": "1일차", "theme": "도착 · 우에노·아사쿠사", "steps": ["나리타 도착 → 스카이라이너로 우에노 (41분)", "호텔 짐 보관 → 아사쿠사 센소지", "가미나리몬 상점가 간식", "저녁: 우에노 아메요코"]}, {"day": "2일차", "theme": "시부야·하라주쿠·신주쿠", "steps": ["아침: 메이지 신궁", "하라주쿠 오모테산도", "시부야 스크램블·전망대", "저녁: 신주쿠 오모이데요코초"]}, {"day": "3일차", "theme": "오다이바 또는 디즈니", "steps": ["신바시 → 유리카모메", "오다이바 팀랩·건담", "저녁: 도쿄타워", "짐 정리 (다음 날 이동 대비)"]}, {"day": "4일차", "theme": "마지막 쇼핑 · 귀국", "steps": ["아침: 긴자·도쿄역 쇼핑", "면세 계산 (출국 90일 규칙)", "공항 2시간 30분 전 도착", "스카이라이너 또는 N'EX"]}]}, "kansai45": {"name": "오사카·교토·나라 4박5일", "days": [{"day": "1일차", "theme": "도착 · 난바", "steps": ["간사이공항 → 라피트 (34분)", "호텔 체크인 → 도톤보리", "글리코상 사진", "저녁: 타코야키·오코노미야키"]}, {"day": "2일차", "theme": "오사카 시내 (주유패스)", "steps": ["오사카성 천수각", "우메다 스카이빌딩", "도톤보리 리버크루즈", "저녁: 신사이바시"]}, {"day": "3일차", "theme": "교토 1일", "steps": ["JR 신쾌속으로 교토 (29분)", "후시미이나리 (아침 일찍)", "기요미즈데라·기온", "저녁: 교토역 라멘"]}, {"day": "4일차", "theme": "교토 2일 · 나라", "steps": ["아라시야마 대나무숲", "긴카쿠지", "긴테츠로 나라 (45분) → 도다이지", "저녁: 오사카 복귀"]}, {"day": "5일차", "theme": "마지막 쇼핑 · 귀국", "steps": ["구로몬 시장 조식", "돈키호테·드럭스토어", "난바 → 간사이공항 (라피트)", "출국 2시간 30분 전"]}]}}};
+(function(){
+  const KEY='japan_travel_calc_v1';
+  const $=s=>document.querySelector(s), $$=s=>[].slice.call(document.querySelectorAll(s));
+  const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+  const yen=n=>Math.round(n).toLocaleString('ko-KR')+'엔';
+  const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+  const st={air:'narita',pax:1,pass:'subway24',pax2:1,segs:[],spots:[],rate:DATA.rate,jpy:10000,krw:100000,taxPrice:11000,taxQty:1};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  /* ---------- 공항철도 ---------- */
+  function airRows(airport,pax){
+    return DATA.airport[airport].map(o=>({...o,total:o.yen*pax}));
+  }
+  function renderAir(){
+    const rows=airRows(st.air,st.pax);
+    const minYen=Math.min(...rows.map(r=>r.yen));
+    const minMin=Math.min(...rows.map(r=>r.minutes));
+    rows.sort((a,b)=>a.yen-b.yen);
+    $('#airList').innerHTML=rows.map(r=>{
+      const best=r.yen===minYen, fast=r.minutes===minMin;
+      return `<div class="card${best?' best':''}">
+        <div class="top"><div class="name">${r.name}${best?'<span class="badge">최저가</span>':''}${fast?'<span class="badge g">최단</span>':''}</div>
+        <div class="price">${yen(r.total)}</div></div>
+        <div class="meta">${r.to} · ${r.minutes}분 · 1인 ${yen(r.yen)}${st.pax>1?' × '+st.pax+'명':''}<br>${r.note}<br><b>이런 경우</b> ${r.best}</div></div>`;
+    }).join('');
+  }
+  $$('#airportBtns button').forEach(b=>b.onclick=()=>{
+    st.air=b.dataset.a;
+    $$('#airportBtns button').forEach(x=>x.classList.toggle('on',x===b));
+    renderAir();save();
+  });
+  $('#airPax').oninput=e=>{st.pax=Math.max(1,Math.min(9,num(e.target.value)||1));renderAir();save()};
+
+  /* ---------- 패스 ---------- */
+  function passById(id){return DATA.passes.find(p=>p.id===id)}
+  function coverKinds(id){return DATA.passCover[id]||[]}
+  function passCalc(id,segs,spots,pax){
+    const kinds=coverKinds(id);
+    const covered=DATA.segments.filter(s=>segs.indexOf(s.id)>=0 && kinds.indexOf(s.kind)>=0);
+    const excluded=DATA.segments.filter(s=>segs.indexOf(s.id)>=0 && kinds.indexOf(s.kind)<0);
+    const spotList=(id==='amazing1'||id==='amazing2')?DATA.spots.filter(s=>spots.indexOf(s.id)>=0):[];
+    const segSum=covered.reduce((a,s)=>a+s.yen,0);
+    const spotSum=spotList.reduce((a,s)=>a+s.yen,0);
+    const sum=(segSum+spotSum)*pax;
+    const price=passById(id).yen*pax;
+    const diff=sum-price;
+    let verdict=diff>300?'buy':(diff>=-300?'even':'no');
+    return {segSum,spotSum,sum,price,diff,verdict,covered:covered.map(s=>s.id),excluded:excluded.map(s=>s.id)};
+  }
+  function renderPass(){
+    const p=passById(st.pass);
+    $('#passNote').innerHTML=`<b>${p.name}</b> — ${p.covers}. ${p.note}. <br>본전 기준: ${p.wins}`;
+    const kinds=coverKinds(st.pass);
+    let html='';
+    const areas=[...new Set(DATA.segments.map(s=>s.area))];
+    areas.forEach(a=>{
+      html+=`<h3 style="margin-top:1em">${a}</h3>`;
+      DATA.segments.filter(s=>s.area===a).forEach(s=>{
+        const ok=kinds.indexOf(s.kind)>=0;
+        html+=`<label class="seg${ok?'':' off'}">
+          <input type="checkbox" data-id="${s.id}" ${st.segs.indexOf(s.id)>=0?'checked':''} ${ok?'':'disabled'}>
+          <span class="r">${s.route}</span>
+          <span class="f">${s.yen}엔</span>
+          ${ok?'':'<span class="tag">미적용</span>'}
+        </label>`;
+      });
+    });
+    $('#segList').innerHTML=html;
+    $$('#segList input').forEach(cb=>cb.onchange=()=>{
+      const id=cb.dataset.id;
+      if(cb.checked){if(st.segs.indexOf(id)<0)st.segs.push(id)}else{st.segs=st.segs.filter(x=>x!==id)}
+      renderPass();save();
+    });
+    const showSpots=(st.pass==='amazing1'||st.pass==='amazing2');
+    $('#spotWrap').style.display=showSpots?'block':'none';
+    if(showSpots){
+      $('#spotList').innerHTML=DATA.spots.map(s=>`<label class="seg">
+        <input type="checkbox" data-sid="${s.id}" ${st.spots.indexOf(s.id)>=0?'checked':''}>
+        <span class="r">${s.name}</span><span class="f">${s.yen}엔</span></label>`).join('');
+      $$('#spotList input').forEach(cb=>cb.onchange=()=>{
+        const id=cb.dataset.sid;
+        if(cb.checked){if(st.spots.indexOf(id)<0)st.spots.push(id)}else{st.spots=st.spots.filter(x=>x!==id)}
+        renderPass();save();
+      });
+    }
+    const r=passCalc(st.pass,st.segs,st.spots,st.pax2);
+    const word={buy:'패스를 사세요',even:'비슷합니다 — 시간을 아끼는 쪽',no:'IC카드가 낫습니다'}[r.verdict];
+    const cls={buy:'ok',even:'',no:'no'}[r.verdict];
+    $('#passResult').innerHTML=`
+      <div class="row"><span>커버 구간 운임</span><span>${yen(r.segSum)}</span></div>
+      <div class="row"><span>무료 입장 시설</span><span>${yen(r.spotSum)}</span></div>
+      <div class="row"><span>합계 (${st.pax2}인)</span><span>${yen(r.sum)}</span></div>
+      <div class="row"><span>패스 가격 (${st.pax2}인)</span><span>${yen(r.price)}</span></div>
+      <div class="row big"><span>차액</span><span>${(r.diff>=0?'+':'')+yen(r.diff)}</span></div>
+      <div class="verdict ${cls}">${word}</div>
+      ${r.excluded.length?`<div class="row"><span style="opacity:.75">미적용 ${r.excluded.length}구간은 계산에서 빠졌습니다</span><span></span></div>`:''}`;
+  }
+  $('#passSel').innerHTML=DATA.passes.map(p=>`<option value="${p.id}">${p.name} · ${p.yen.toLocaleString()}엔</option>`).join('');
+  $('#passSel').onchange=e=>{st.pass=e.target.value;renderPass();save()};
+  $('#passPax').oninput=e=>{st.pax2=Math.max(1,Math.min(9,num(e.target.value)||1));renderPass();save()};
+
+  /* ---------- 환율 ---------- */
+  function jpyToKrw(jpy,rate){return jpy*rate/100}
+  function krwToJpy(krw,rate){return krw*100/rate}
+  function renderFx(){
+    $('#rate').value=st.rate;
+    const k=jpyToKrw(st.jpy,st.rate);
+    $('#jpyOut').textContent=won(k)+' ';    
+    $('#jpyOut').insertAdjacentHTML('beforeend',`<span class="unit">(${st.jpy.toLocaleString()}엔)</span>`);
+    const j=krwToJpy(st.krw,st.rate);
+    $('#krwOut').textContent=Math.round(j).toLocaleString('ko-KR')+'엔';
+  }
+  $('#jpyChips').innerHTML=[1000,5000,10000,30000,50000].map(v=>`<span class="chip" data-j="${v}">${v.toLocaleString()}엔</span>`).join(' ');
+  $$('#jpyChips .chip').forEach(c=>c.onclick=()=>{st.jpy=num(c.dataset.j);$('#jpy').value=st.jpy;renderFx();save()});
+  $('#rate').oninput=e=>{st.rate=num(e.target.value)||1;renderFx();save()};
+  $('#jpy').oninput=e=>{st.jpy=num(e.target.value);renderFx();save()};
+  $('#krw').oninput=e=>{st.krw=num(e.target.value);renderFx();save()};
+
+  /* ---------- 면세 ---------- */
+  function taxfree(priceIncl,qty){
+    const total=priceIncl*qty;
+    const excl=total/1.1;
+    const refund=total-excl;
+    const eligible=excl>=DATA.taxMin;
+    return {total,excl,refund,eligible};
+  }
+  function renderTax(){
+    const r=taxfree(st.taxPrice,st.taxQty);
+    $('#taxResult').innerHTML=`
+      <div class="row"><span>세금 포함 결제액</span><span>${yen(r.total)}</span></div>
+      <div class="row"><span>세전 가격</span><span>${yen(r.excl)}</span></div>
+      <div class="row big"><span>환급액 (10%)</span><span>${yen(r.refund)}</span></div>
+      <div class="verdict ${r.eligible?'ok':'no'}">${r.eligible?'면세 대상 — 세전 5,000엔 이상':'면세 대상 아님 — 세전 5,000엔 미만'}</div>
+      <div class="row"><span>실질 구매가</span><span>${yen(r.excl)}</span></div>`;
+  }
+  $('#taxPrice').oninput=e=>{st.taxPrice=num(e.target.value);renderTax();save()};
+  $('#taxQty').oninput=e=>{st.taxQty=Math.max(1,num(e.target.value)||1);renderTax();save()};
+
+  /* ---------- 탭 ---------- */
+  $$('#tabs button').forEach(b=>b.onclick=()=>{
+    $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    ['air','pass','fx','tax'].forEach(id=>$('#'+id).classList.toggle('on',id===b.dataset.t));
+    window.scrollTo(0,0);
+  });
+
+  /* ---------- 초기화 ---------- */
+  $$('#airportBtns button').forEach(x=>x.classList.toggle('on',x.dataset.a===st.air));
+  $('#airPax').value=st.pax; $('#passSel').value=st.pass; $('#passPax').value=st.pax2;
+  $('#rate').value=st.rate; $('#jpy').value=st.jpy; $('#krw').value=st.krw;
+  $('#taxPrice').value=st.taxPrice; $('#taxQty').value=st.taxQty;
+  renderAir();renderPass();renderFx();renderTax();
+
+  /* 검증용 — 파이썬과 같은 입력·같은 출력을 확인한다 */
+  window.__calc={airRows,passCalc,jpyToKrw,krwToJpy,taxfree};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123B32">
+<meta name="description" content="반려식물 잎 증상 자가 진단기와 40종 물주기·광량·통풍 계산기. 인터넷 없이 열리는 단일 HTML, 모바일·태블릿·PC 반응형.">
+<title>반려식물 잎 진단기 · 물주기 계산기 | KORENART PRESS</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#16211D;--ink2:#37443D;--muted:#6F6A5D;--rule:#DED7C7;
+ --forest:#123B32;--forest2:#1D5B4C;--amber:#B9712C;--amber-soft:#F7E8D3;--teal:#2C6B5E;
+ --teal-soft:#E7F0EC;--danger:#A6321F;--danger-soft:#F9E5DF;--shadow:0 2px 14px rgba(18,59,50,.10);
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#111512;--panel:#18201C;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber-soft:#3A2A1A;--teal:#8FC9B6;
+ --teal-soft:#1D332C;--danger:#F09A84;--danger-soft:#3A211C;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B241E,#123B32 58%,#1D5145);color:#F6F0E2;padding:1.2rem 1rem 1rem}
+header .k{font-size:.66em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.34em;line-height:1.3;margin:.35em 0 .2em;font-weight:900}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .life{display:inline-block;margin-top:.55em;font-size:.68em;font-weight:800;color:#0B241E;
+ background:#F0BE7A;border-radius:999px;padding:.2em .65em}
+main{max-width:860px;margin:0 auto;padding:1rem .9rem 4rem}
+.tabs{display:flex;gap:.4rem;margin:0 0 1rem;position:sticky;top:0;background:var(--paper);
+ padding:.5rem 0;z-index:20;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;font:inherit;font-size:.86em;font-weight:800;padding:.6em .4em;border-radius:10px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1rem;margin:0 0 1rem;
+ box-shadow:var(--shadow)}
+.card h2{font-size:1.02em;margin:0 0 .2em;color:var(--forest)}
+.card .hint{font-size:.78em;color:var(--muted);margin:0 0 .8em;line-height:1.55}
+h3{font-size:.95em;margin:1em 0 .5em;color:var(--forest2)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font:inherit;font-size:.8em;padding:.45em .75em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer;line-height:1.3}
+.chip.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.chip small{opacity:.7;font-size:.85em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-size:.78em;font-weight:700;color:var(--ink2);margin-bottom:.25em}
+select,input[type=number]{width:100%;font:inherit;font-size:.86em;padding:.5em .55em;border-radius:9px;
+ border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.btn{display:block;width:100%;font:inherit;font-size:.95em;font-weight:900;padding:.8em;border-radius:12px;
+ border:none;background:var(--forest);color:#FBF6EA;cursor:pointer;margin-top:.9em}
+.btn.ghost{background:var(--panel);color:var(--forest);border:1px solid var(--rule);font-weight:800}
+.res{margin-top:1rem}
+.rc{border:1px solid var(--rule);border-radius:12px;padding:.85em .9em;margin:.6em 0;background:var(--panel)}
+.rc .top{display:flex;justify-content:space-between;align-items:baseline;gap:.5em}
+.rc .nm{font-weight:900;font-size:.98em;color:var(--forest)}
+.rc .pc{font-size:.8em;font-weight:900;color:var(--amber);white-space:nowrap}
+.bar{height:6px;background:var(--amber-soft);border-radius:3px;margin:.45em 0 .6em;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:3px}
+.rc p{font-size:.84em;margin:.2em 0;line-height:1.6}
+.rc .lv{font-size:.7em;font-weight:800;padding:.1em .5em;border-radius:999px;background:var(--teal-soft);
+ color:var(--teal)}
+.rc .lv.high{background:var(--danger-soft);color:var(--danger)}
+.rc ul{margin:.35em 0 .2em;padding-left:1.05em}
+.rc li{font-size:.82em;line-height:1.6;margin:.2em 0}
+.rc .plan{font-size:.8em;background:var(--teal-soft);border-radius:8px;padding:.5em .6em;margin-top:.5em;color:var(--ink2)}
+.big{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
+.big b{font-size:2em;font-weight:900;color:var(--forest);line-height:1}
+.big span{font-size:.86em;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:.6em;font-size:.86em;padding:.42em 0;border-top:1px dotted var(--rule)}
+.kv:first-child{border-top:none}
+.kv b{color:var(--ink)}
+.kv span{color:var(--muted);text-align:right}
+.sched{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5em}
+.sched div{font-size:.78em;border:1px solid var(--rule);border-radius:999px;padding:.3em .7em;background:var(--paper)}
+.note{font-size:.75em;color:var(--muted);line-height:1.6;margin-top:.8em}
+.warn{font-size:.8em;background:var(--danger-soft);border-left:4px solid var(--danger);padding:.55em .7em;
+ border-radius:0 8px 8px 0;margin:.7em 0;color:var(--ink2)}
+.good{font-size:.8em;background:var(--teal-soft);border-left:4px solid var(--teal);padding:.55em .7em;
+ border-radius:0 8px 8px 0;margin:.7em 0;color:var(--ink2)}
+footer{font-size:.72em;color:var(--muted);text-align:center;line-height:1.8;padding:1.5em .8em 2.5em}
+.hide{display:none}
+@media(max-width:380px){header h1{font-size:1.16em}.chip{font-size:.75em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">PLANT CARE · DIAGNOSIS KIT</div>
+  <h1>잎 진단기 &amp; 물주기 계산기</h1>
+  <p>잎 증상 20 → 원인 30 · 실내 인기 식물 40종 · 계절·화분·광량 계수</p>
+  <div class="life">♾️ 평생 소장 · 인터넷 없이 열림</div>
+</header>
+<main>
+  <div class="tabs">
+    <button id="t1" class="on">① 잎 증상 진단</button>
+    <button id="t2">② 물주기 계산</button>
+  </div>
+
+  <section id="pane1">
+    <div class="card">
+      <h2>1. 지금 보이는 증상을 고르세요</h2>
+      <p class="hint">여러 개를 골라도 됩니다. 정확한 판별을 위해 잎의 위치(아래/위)와 색을 함께 보세요.</p>
+      <div class="chips" id="syms"></div>
+      <h3>2. 상황을 알려 주세요</h3>
+      <div class="grid">
+        <div><label class="f" for="waterAgo">마지막으로 물을 준 때</label>
+          <select id="waterAgo">
+            <option value="2">2일 이내</option>
+            <option value="5" selected>3–7일 전</option>
+            <option value="10">8–14일 전</option>
+            <option value="20">15일 이상</option>
+          </select></div>
+        <div><label class="f" for="soilNow">지금 흙 상태</label>
+          <select id="soilNow">
+            <option value="wet">축축하다 / 화분이 무겁다</option>
+            <option value="normal" selected>보통이다</option>
+            <option value="dry">바싹 마르고 가볍다</option>
+          </select></div>
+        <div><label class="f" for="lightNow">빛</label>
+          <select id="lightNow">
+            <option value="1">1단계 그늘</option>
+            <option value="2">2단계 반음지</option>
+            <option value="3" selected>3단계 밝은 간접광</option>
+            <option value="4">4단계 창가 간접광</option>
+            <option value="5">5단계 직사광</option>
+          </select></div>
+        <div><label class="f" for="airNow">통풍</label>
+          <select id="airNow">
+            <option value="좋음">좋음 (하루 2회 환기)</option>
+            <option value="보통" selected>보통</option>
+            <option value="나쁨">나쁨 (창 닫힌 방)</option>
+          </select></div>
+        <div><label class="f" for="recent">최근 2주에 있었던 일</label>
+          <select id="recent">
+            <option value="none" selected>없음</option>
+            <option value="repot">분갈이했다</option>
+            <option value="move">위치를 옮겼다</option>
+            <option value="fert">비료를 줬다</option>
+            <option value="new">새 식물을 들였다</option>
+            <option value="heat">난방·냉방을 시작했다</option>
+            <option value="rain">장마·폭염</option>
+          </select></div>
+        <div><label class="f" for="seasonNow">계절</label>
+          <select id="seasonNow">
+            <option value="spring">봄 (3–5월)</option>
+            <option value="summer">여름 (6–8월)</option>
+            <option value="autumn">가을 (9–11월)</option>
+            <option value="winter">겨울 (12–2월)</option>
+          </select></div>
+      </div>
+      <button class="btn" id="doDiag">진단하기</button>
+      <div class="res" id="diagRes"></div>
+    </div>
+  </section>
+
+  <section id="pane2" class="hide">
+    <div class="card">
+      <h2>식물과 환경을 고르면 물 주는 날이 나옵니다</h2>
+      <p class="hint">15cm 플라스틱 화분·권장 광량 기준값에 화분·재질·광량·온도·습도·통풍 계수를 곱합니다.
+        결과는 '최대 대기일'이며, 실제로는 화분 무게와 흙 3cm를 확인하고 줍니다.</p>
+      <div class="grid">
+        <div><label class="f" for="plant">식물 (40종)</label><select id="plant"></select></div>
+        <div><label class="f" for="season">계절</label>
+          <select id="season">
+            <option value="spring">봄 (3–5월)</option>
+            <option value="summer">여름 (6–8월)</option>
+            <option value="autumn">가을 (9–11월)</option>
+            <option value="winter">겨울 (12–2월)</option>
+          </select></div>
+        <div><label class="f" for="pot">화분 지름 (cm)</label>
+          <input id="pot" type="number" min="5" max="60" step="1" value="15"></div>
+        <div><label class="f" for="mat">화분 재질</label>
+          <select id="mat">
+            <option value="플라스틱" selected>플라스틱</option>
+            <option value="테라코타">테라코타</option>
+            <option value="유약도기">유약도기</option>
+            <option value="자동급수">자동급수</option>
+          </select></div>
+        <div><label class="f" for="light">실제 광량</label>
+          <select id="light">
+            <option value="1">1단계 그늘</option>
+            <option value="2">2단계 반음지</option>
+            <option value="3" selected>3단계 밝은 간접광</option>
+            <option value="4">4단계 창가 간접광</option>
+            <option value="5">5단계 직사광</option>
+          </select></div>
+        <div><label class="f" for="temp">실내 온도 (℃)</label>
+          <input id="temp" type="number" min="5" max="40" step="1" value="22"></div>
+        <div><label class="f" for="hum">습도 (%)</label>
+          <input id="hum" type="number" min="10" max="95" step="5" value="55"></div>
+        <div><label class="f" for="vent">통풍</label>
+          <select id="vent">
+            <option value="좋음">좋음</option>
+            <option value="보통" selected>보통</option>
+            <option value="나쁨">나쁨</option>
+          </select></div>
+      </div>
+      <button class="btn" id="doCalc">계산하기</button>
+      <div class="res" id="calcRes"></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 KORENART PRESS · 구매자 개인 사용 · 진단·농약 처방을 대신하지 않습니다.<br>
+    기록은 이 기기 브라우저에만 저장됩니다. ♾️ 평생 소장.
+  </footer>
+</main>
+<script>
+const DATA = {"plants": [{"id": 1, "n": "몬스테라", "sc": "Monstera deliciosa", "light": 4, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 12}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "큰 잎과 기근(공중뿌리)이 수분 상태를 알려 줍니다.", "miss": "기근을 흙에 묻어 두고 물을 자주 줍니다."}, {"id": 2, "n": "스파티필름", "sc": "Spathiphyllum wallisii", "light": 3, "w": {"spring": 5, "summer": 4, "autumn": 5, "winter": 9}, "hum": "높음", "vent": 2, "soil": "관엽기본", "note": "잎이 축 처지면 물 부족 신호가 뚜렷합니다.", "miss": "처짐을 과습으로 오해해 더 줍니다."}, {"id": 3, "n": "산세베리아", "sc": "Dracaena trifasciata", "light": 3, "w": {"spring": 18, "summer": 14, "autumn": 18, "winter": 28}, "hum": "낮음", "vent": 1, "soil": "다육배합", "note": "겨울에는 물을 거의 주지 않아도 됩니다.", "miss": "잎이 주름져도 물을 주는 대신 흙부터 확인하지 않습니다."}, {"id": 4, "n": "자미오쿨카스(ZZ)", "sc": "Zamioculcas zamiifolia", "light": 2, "w": {"spring": 16, "summer": 12, "autumn": 16, "winter": 25}, "hum": "낮음", "vent": 1, "soil": "다육배합", "note": "뿌리줄기(근경)에 물을 저장합니다.", "miss": "잎이 노래지면 물 부족으로 단정합니다."}, {"id": 5, "n": "스킨답서스", "sc": "Epipremnum aureum", "light": 2, "w": {"spring": 8, "summer": 6, "autumn": 8, "winter": 13}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "어두운 곳에서도 버티지만 무늬는 빛을 따라갑니다.", "miss": "무늬가 흐려질 때 물을 더 줍니다."}, {"id": 6, "n": "필로덴드론", "sc": "Philodendron hederaceum", "light": 3, "w": {"spring": 8, "summer": 6, "autumn": 8, "winter": 13}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "잎자루가 길고 줄기가 늘어집니다.", "miss": "잎 끝 갈변을 물 부족으로만 봅니다."}, {"id": 7, "n": "알로카시아", "sc": "Alocasia amazonica", "light": 4, "w": {"spring": 5, "summer": 3, "autumn": 5, "winter": 10}, "hum": "높음", "vent": 3, "soil": "관엽기본", "note": "성장기에는 물을 좋아하고 휴면기에는 거의 멈춥니다.", "miss": "휴면기에 같은 주기로 물을 줍니다."}, {"id": 8, "n": "칼라테아", "sc": "Calathea orbifolia", "light": 2, "w": {"spring": 4, "summer": 3, "autumn": 4, "winter": 8}, "hum": "높음", "vent": 2, "soil": "관엽기본", "note": "잎이 밤에 접히는 수면운동을 합니다.", "miss": "잎 말림을 해충으로 오해합니다."}, {"id": 9, "n": "마란타", "sc": "Maranta leuconeura", "light": 2, "w": {"spring": 4, "summer": 3, "autumn": 4, "winter": 8}, "hum": "높음", "vent": 2, "soil": "관엽기본", "note": "칼라테아와 같은 과로 물관리 난도가 비슷합니다.", "miss": "건조한 실내에서 분무만 반복합니다."}, {"id": 10, "n": "아글라오네마", "sc": "Aglaonema commutatum", "light": 2, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 11}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "저광량에서도 색이 유지되는 편입니다.", "miss": "저광량을 이유로 물을 줄입니다."}, {"id": 11, "n": "디펜바키아", "sc": "Dieffenbachia seguine", "light": 3, "w": {"spring": 8, "summer": 6, "autumn": 8, "winter": 12}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "줄기가 굵고 물을 저장합니다.", "miss": "줄기가 무르면 물을 더 줍니다."}, {"id": 12, "n": "벤자민 고무나무", "sc": "Ficus benjamina", "light": 4, "w": {"spring": 6, "summer": 4, "autumn": 6, "winter": 10}, "hum": "보통", "vent": 3, "soil": "관엽기본", "note": "위치 변화에 민감해 잎을 떨어뜨립니다.", "miss": "잎이 떨어질 때 물을 크게 바꿉니다."}, {"id": 13, "n": "인도 고무나무", "sc": "Ficus elastica", "light": 4, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 11}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "잎을 닦아 주면 광합성 효율이 올라갑니다.", "miss": "잎 먼지를 물로만 닦아 햇빛에 내놓습니다."}, {"id": 14, "n": "쉐플레라", "sc": "Schefflera arboricola", "light": 3, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 12}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "줄기가 여러 갈래로 자라는 우산형입니다.", "miss": "잎이 떨어지면 물 부족으로 단정합니다."}, {"id": 15, "n": "파키라", "sc": "Pachira aquatica", "light": 3, "w": {"spring": 8, "summer": 6, "autumn": 8, "winter": 13}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "굵은 줄기에 수분을 저장합니다.", "miss": "줄기째 흔들려도 물을 더 줍니다."}, {"id": 16, "n": "아레카야자", "sc": "Dypsis lutescens", "light": 4, "w": {"spring": 6, "summer": 4, "autumn": 6, "winter": 10}, "hum": "높음", "vent": 3, "soil": "야자배합", "note": "잎 끝 갈변이 잦아 수질과 습도 영향을 받습니다.", "miss": "잎 끝 갈변에 비료를 더 줍니다."}, {"id": 17, "n": "테이블야자", "sc": "Chamaedorea elegans", "light": 3, "w": {"spring": 5, "summer": 4, "autumn": 5, "winter": 9}, "hum": "높음", "vent": 2, "soil": "야자배합", "note": "작은 화분에서도 오래 자라는 실내 야자입니다.", "miss": "화분이 작아 금방 마르는데 과습으로 봅니다."}, {"id": 18, "n": "관음죽", "sc": "Rhapis excelsa", "light": 3, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 11}, "hum": "보통", "vent": 2, "soil": "야자배합", "note": "음지에 강해 북향 창가에서도 자랍니다.", "miss": "음지에서 물을 자주 줍니다."}, {"id": 19, "n": "드라세나(행운목)", "sc": "Dracaena fragrans", "light": 3, "w": {"spring": 9, "summer": 7, "autumn": 9, "winter": 15}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "줄기 절단 삽목이 쉬운 편입니다.", "miss": "줄기 아래가 물러지는데 물을 더 줍니다."}, {"id": 20, "n": "유카", "sc": "Yucca elephantipes", "light": 5, "w": {"spring": 14, "summer": 10, "autumn": 14, "winter": 22}, "hum": "낮음", "vent": 2, "soil": "다육배합", "note": "강한 빛과 건조에 강합니다.", "miss": "실내 음지에서 같은 주기로 물을 줍니다."}, {"id": 21, "n": "싱고니움", "sc": "Syngonium podophyllum", "light": 3, "w": {"spring": 6, "summer": 4, "autumn": 6, "winter": 10}, "hum": "보통", "vent": 2, "soil": "관엽기본", "note": "잎 모양이 자라며 달라집니다.", "miss": "덩굴이 길어져도 화분을 키우지 않습니다."}, {"id": 22, "n": "아이비", "sc": "Hedera helix", "light": 3, "w": {"spring": 6, "summer": 4, "autumn": 6, "winter": 10}, "hum": "보통", "vent": 3, "soil": "관엽기본", "note": "서늘한 곳을 좋아해 여름 더위에 약합니다.", "miss": "더운 실내에서 물을 자주 줍니다."}, {"id": 23, "n": "페페로미아", "sc": "Peperomia obtusifolia", "light": 3, "w": {"spring": 9, "summer": 7, "autumn": 9, "winter": 15}, "hum": "보통", "vent": 2, "soil": "다육배합", "note": "두꺼운 잎에 물을 저장합니다.", "miss": "잎이 물러지는데 물을 줍니다."}, {"id": 24, "n": "리피아", "sc": "Lippia nodiflora", "light": 5, "w": {"spring": 8, "summer": 6, "autumn": 8, "winter": 14}, "hum": "낮음", "vent": 3, "soil": "다육배합", "note": "햇빛과 마르는 속도를 좋아합니다.", "miss": "실내에서 흙이 마르지 않는데도 물을 줍니다."}, {"id": 25, "n": "베고니아", "sc": "Begonia rex", "light": 3, "w": {"spring": 5, "summer": 4, "autumn": 5, "winter": 9}, "hum": "높음", "vent": 2, "soil": "베고니아배합", "note": "잎 무늬가 화려하고 과습에 민감합니다.", "miss": "잎에 물을 직접 뿌립니다."}, {"id": 26, "n": "시클라멘", "sc": "Cyclamen persicum", "light": 4, "w": {"spring": 5, "summer": 4, "autumn": 5, "winter": 8}, "hum": "보통", "vent": 2, "soil": "베고니아배합", "note": "서늘한 15–18℃를 좋아합니다.", "miss": "더운 실내에서 물을 자주 줍니다."}, {"id": 27, "n": "안스리움", "sc": "Anthurium andraeanum", "light": 3, "w": {"spring": 5, "summer": 4, "autumn": 5, "winter": 9}, "hum": "높음", "vent": 2, "soil": "관엽기본", "note": "꽃처럼 보이는 포엽이 빛을 따라갑니다.", "miss": "포엽이 시들면 물을 더 줍니다."}, {"id": 28, "n": "틸란드시아", "sc": "Tillandsia ionantha", "light": 4, "w": {"spring": 7, "summer": 5, "autumn": 7, "winter": 10}, "hum": "보통", "vent": 3, "soil": "무토양", "note": "흙 없이 기르며 물에 담갔다 말립니다.", "miss": "화분 흙에 심어 물을 줍니다."}, {"id": 29, "n": "호야", "sc": "Hoya carnosa", "light": 4, "w": {"spring": 12, "summer": 9, "autumn": 12, "winter": 18}, "hum": "보통", "vent": 2, "soil": "다육배합", "note": "꽃대를 자르지 말아야 다음 해에도 핍니다.", "miss": "꽃이 진 뒤 꽃대를 잘라 냅니다."}, {"id": 30, "n": "선인장", "sc": "Cactaceae spp.", "light": 5, "w": {"spring": 30, "summer": 21, "autumn": 30, "winter": 45}, "hum": "낮음", "vent": 2, "soil": "다육배합", "note": "겨울에는 물을 거의 끊고 서늘하게 둡니다.", "miss": "겨울 실내에서 같은 주기로 물을 줍니다."}, {"id": 31, "n": "에케베리아", "sc": "Echeveria elegans", "light": 5, "w": {"spring": 18, "summer": 12, "autumn": 18, "winter": 30}, "hum": "낮음", "vent": 2, "soil": "다육배합", "note": "로제트 중심에 물이 고이면 썩습니다.", "miss": "잎 사이로 물을 붓습니다."}, {"id": 32, "n": "금전수", "sc": "Crassula ovata", "light": 4, "w": {"spring": 15, "summer": 11, "autumn": 15, "winter": 22}, "hum": "낮음", "vent": 2, "soil": "다육배합", "note": "다육질 잎과 줄기에 물을 저장합니다.", "miss": "잎이 떨어지면 물 부족으로 봅니다."}, {"id": 33, "n": "커피나무", "sc": "Coffea arabica", "light": 4, "w": {"spring": 6, "summer": 4, "autumn": 6, "winter": 10}, "hum": "높음", "vent": 2, "soil": "관엽기본", "note": "잎이 윤기 있고 물을 꾸준히 좋아합니다.", "miss": "잎 끝이 갈변할 때 비료를 더 줍니다."}, {"id": 34, "n": "올리브나무", "sc": "Olea europaea", "light": 5, "w": {"spring": 10, "summer": 7, "autumn": 10, "winter": 16}, "hum": "낮음", "vent": 3, "soil": "다육배합", "note": "햇빛이 부족하면 새순이 웃자랍니다.", "miss": "실내에서 물을 자주 줍니다."}, {"id": 35, "n": "레몬나무", "sc": "Citrus limon", "light": 5, "w": {"spring": 8, "summer": 5, "autumn": 8, "winter": 12}, "hum": "보통", "vent": 3, "soil": "관엽기본", "note": "배수와 햇빛이 좋아야 열매가 달립니다.", "miss": "잎이 노래지면 물만 바꿉니다."}, {"id": 36, "n": "로즈마리", "sc": "Salvia rosmarinus", "light": 5, "w": {"spring": 9, "summer": 6, "autumn": 9, "winter": 14}, "hum": "낮음", "vent": 3, "soil": "다육배합", "note": "건조에 강하고 과습에 약합니다.", "miss": "잎이 시들면 물을 많이 줍니다."}, {"id": 37, "n": "라벤더", "sc": "Lavandula angustifolia", "light": 5, "w": {"spring": 10, "summer": 7, "autumn": 10, "winter": 15}, "hum": "낮음", "vent": 3, "soil": "다육배합", "note": "배수가 나빠지면 바로 뿌리가 상합니다.", "miss": "실내 화분에서 흙을 눅눅하게 둡니다."}, {"id": 38, "n": "스투키", "sc": "Dracaena trifasciata 'Hahnii'", "light": 3, "w": {"spring": 20, "summer": 15, "autumn": 20, "winter": 30}, "hum": "낮음", "vent": 1, "soil": "다육배합", "note": "낮은 로제트형으로 자랍니다.", "miss": "잎이 갈라지면 물을 더 줍니다."}, {"id": 39, "n": "알로에", "sc": "Aloe vera", "light": 5, "w": {"spring": 18, "summer": 12, "autumn": 18, "winter": 28}, "hum": "낮음", "vent": 2, "soil": "다육배합", "note": "잎이 얇아지면 물 부족, 물러지면 과습입니다.", "miss": "잎이 얇아질 때 흙 상태를 보지 않습니다."}, {"id": 40, "n": "아스피디스트라", "sc": "Aspidistra elatior", "light": 2, "w": {"spring": 14, "summer": 10, "autumn": 14, "winter": 20}, "hum": "낮음", "vent": 1, "soil": "관엽기본", "note": "음지와 건조에 매우 강한 잎보기 식물입니다.", "miss": "잎이 갈라지면 물을 자주 줍니다."}], "symptoms": [{"id": "y_old", "n": "아래쪽 잎이 노랗게 변함", "part": "하엽", "w": {"overwater": 3, "underwater": 2, "aging": 3, "nitrogen": 2, "light_low": 1}}, {"id": "y_new", "n": "새 잎이 노랗고 잎맥만 초록", "part": "신엽", "w": {"iron": 4, "ph": 2, "root": 1}}, {"id": "y_between", "n": "잎맥 사이가 노랗게 (잎맥은 초록)", "part": "중엽", "w": {"magnesium": 3, "iron": 2}}, {"id": "brown_tip", "n": "잎 끝만 갈색으로 마름", "part": "잎 끝", "w": {"underwater": 3, "humidity_low": 3, "salt": 3, "overwater": 2}}, {"id": "brown_edge", "n": "잎 가장자리가 갈색으로 말림", "part": "가장자리", "w": {"salt": 3, "wind": 2, "underwater": 2, "humidity_low": 2}}, {"id": "spot_brown", "n": "갈색 반점이 불규칙하게 생김", "part": "잎면", "w": {"fungus": 3, "bacteria": 2, "sunburn": 2}}, {"id": "spot_black", "n": "검은 반점과 노란 테두리", "part": "잎면", "w": {"fungus": 4, "bacteria": 2}}, {"id": "mushy", "n": "잎·줄기가 물러지고 투명해짐", "part": "전체", "w": {"overwater": 4, "rot": 3, "cold": 2}}, {"id": "wilt", "n": "잎이 힘없이 축 처짐", "part": "전체", "w": {"underwater": 3, "overwater": 3, "heat": 2, "root": 2}}, {"id": "curl", "n": "잎이 안쪽으로 말림", "part": "신엽", "w": {"pest": 2, "heat": 2, "humidity_low": 1, "underwater": 2}}, {"id": "drop", "n": "잎이 갑자기 떨어짐", "part": "전체", "w": {"wind": 3, "overwater": 2, "underwater": 2, "light_change": 2, "repot": 2}}, {"id": "slow", "n": "새 잎이 나오지 않고 성장 정지", "part": "전체", "w": {"light_low": 3, "potbound": 2, "nutrient": 2, "winter_slow": 2, "root": 1}}, {"id": "leggy", "n": "줄기가 웃자라고 잎 간격이 벌어짐", "part": "줄기", "w": {"light_low": 4, "nutrient": 2}}, {"id": "silver", "n": "잎에 은백색 반점·긁힌 자국", "part": "잎면", "w": {"thrips": 4, "mites": 2}}, {"id": "sticky", "n": "잎이 끈적이고 검은 곰팡이가 낌", "part": "잎면", "w": {"aphid": 3, "scale": 3, "mealy": 2}}, {"id": "webbing", "n": "잎 뒤에 미세한 거미줄", "part": "잎 뒤", "w": {"mites": 5}}, {"id": "cotton", "n": "흰 솜 같은 덩어리", "part": "줄기·잎", "w": {"mealy": 5, "scale": 2}}, {"id": "flies", "n": "화분 위를 작은 날파리가 날아다님", "part": "흙", "w": {"gnat": 7, "overwater": 3}}, {"id": "powder", "n": "잎에 흰 가루가 덮임", "part": "잎면", "w": {"mildew": 5, "mealy": 2}}, {"id": "odor", "n": "화분 흙에서 시큼한 냄새", "part": "흙", "w": {"rot": 5, "overwater": 3}}], "causes": {"overwater": {"n": "과습 (물이 너무 많음)", "lv": "높음", "why": "흙 속 공기가 빠져 뿌리가 숨을 못 쉬고, 아래쪽 잎부터 노래지거나 물러집니다.", "act": ["물 주기를 1.5배로 늘리고, 물을 줄 때만 흠뻑", "화분을 들어 무게를 확인하고 배수구 물을 반드시 버리기", "흙 겉 3cm가 마른 뒤 다음 물 주기(손가락·젓가락 검사)"], "plan": "7일간 물을 주지 않고 잎 상태를 기록. 물러진 잎은 즉시 제거.", "emer": "줄기 밑동이 물러지고 냄새가 나면 분갈이로 썩은 뿌리 제거"}, "underwater": {"n": "물 부족 (건조)", "lv": "보통", "why": "흙 전체가 오래 말라 잎 끝부터 마르고 잎이 얇아집니다.", "act": ["화분을 물에 10분 담갔다 빼서 흙 전체 적시기(저면관수)", "물 줄 때 배수구로 흐를 때까지 충분히", "물 주기 간격을 20% 줄이기"], "plan": "3일 뒤 흙 속 3cm 수분 확인, 잎 끝 마름이 멈추는지 10일 관찰.", "emer": "줄기가 주름지고 뿌리가 바스라지면 삽목으로 갱신"}, "aging": {"n": "노화 (정상적인 하엽 낙엽)", "lv": "낮음", "why": "맨 아래 잎 한두 장이 규칙적으로 노래지는 것은 정상 생장입니다.", "act": ["노란 잎은 잎자루를 남기고 정리", "다른 잎에 증상이 번지는지만 확인"], "plan": "2주마다 하엽 1–2장 정도면 정상. 급격히 늘면 물·빛을 재점검.", "emer": "한 주에 잎 3장 이상이 동시에 노래지면 과습·냉해 의심"}, "nitrogen": {"n": "질소 부족", "lv": "보통", "why": "새잎이 작고 전체 색이 연해지며 하엽부터 균일하게 노래집니다.", "act": ["질소가 포함된 액비를 1/2 농도로 2주 간격 2회", "분갈이 흙이 오래되었다면 흙 교체"], "plan": "4주간 새잎 크기와 색을 사진으로 비교.", "emer": "비료를 준 뒤 잎 끝이 타면 농도 과다 — 물로 흘려보내기"}, "iron": {"n": "철 결핍 (알칼리성 흙)", "lv": "보통", "why": "새잎의 잎맥은 초록인데 잎맥 사이가 노래지는 전형적 증상입니다.", "act": ["산성 비료(철 킬레이트) 1회, 수돗물 대신 하루 묵힌 물", "pH 6.0–6.5 확인, 석회질 상토 교체"], "plan": "2주 간격 2회 후 새잎 색 확인. 기존 잎은 회복되지 않습니다.", "emer": "개선 없으면 뿌리 손상 가능성 — 분갈이로 확인"}, "magnesium": {"n": "마그네슘 결핍", "lv": "낮음", "why": "오래된 잎의 잎맥 사이가 노랗게 되고 잎맥은 초록으로 남습니다.", "act": ["황산마그네슘 0.2% 엽면시비 2주 간격 2회", "마그네슘 포함 복합비료"], "plan": "새로 나오는 잎이 정상이면 개선된 것.", "emer": "증상이 신엽까지 오면 철 결핍과 함께 의심"}, "ph": {"n": "흙 pH 불균형", "lv": "낮음", "why": "pH가 높으면 철·망간 흡수가 막혀 결핍 증상이 나타납니다.", "act": ["pH 6.0–6.5로 조정", "석회 성분 많은 상토·수돗물 사용 줄이기"], "plan": "한 달에 한 번 pH 측정, 새잎 색 관찰.", "emer": "급격한 pH 조정은 뿌리를 상하게 합니다 — 한 번에 0.5 이내"}, "root": {"n": "뿌리 손상·과습성 뿌리썩음", "lv": "높음", "why": "뿌리가 상하면 물을 줘도 흡수가 안 되어 시들고 성장이 멈춥니다.", "act": ["화분에서 꺼내 뿌리 색 확인(흰색·연갈색 정상, 검은색·냄새 이상)", "썩은 뿌리 제거 후 새 흙에 식재", "물 주기 1주 미루고 반음지"], "plan": "분갈이 후 2주는 물을 적게, 새잎이 나오면 회복 신호.", "emer": "줄기 밑동까지 물러지면 삽목으로만 살릴 수 있습니다"}, "humidity_low": {"n": "습도 부족", "lv": "보통", "why": "건조한 실내(40% 이하)에서 잎 끝·가장자리가 마르고 새잎이 말립니다.", "act": ["가습기 또는 물 받침+자갈로 주변 습도 50–60%", "난방기·에어컨 바람을 직접 쐬지 않기"], "plan": "2주간 습도계로 40% 이하가 반복되는 시간대 확인.", "emer": "분무만으로는 해결되지 않습니다 — 환경 습도가 우선"}, "salt": {"n": "비료·수돗물 염류 축적", "lv": "보통", "why": "비료 염류가 흙에 쌓이면 잎 끝이 타고 흙 표면이 하얗게 됩니다.", "act": ["화분을 흠뻑 적신 뒤 3배 양의 물로 흘려보내기(린싱)", "3개월간 비료 중단", "수돗물은 하루 묵혀 사용"], "plan": "2주 뒤 새 잎 끝이 타는지 확인, 흙 표면 백화가 사라지는지 관찰.", "emer": "린싱 후에도 잎 끝 타는 증상이 계속되면 흙 교체"}, "wind": {"n": "냉기·바람 피해", "lv": "보통", "why": "에어컨·난방기·창틈 바람이 잎의 수분을 빼앗아 가장자리가 마릅니다.", "act": ["바람이 직접 닿지 않는 곳으로 이동", "창틈 바람 막기"], "plan": "1주일 새 위치에서 새로 마르는 잎이 없는지 확인.", "emer": "잎이 갑자기 대량으로 떨어지면 냉해 — 15℃ 이상으로"}, "fungus": {"n": "곰팡이성 잎병 (반점·잿빛곰팡이)", "lv": "높음", "why": "통풍 부족과 잎에 물이 고인 상태가 반복되면 포자가 번집니다.", "act": ["증상 잎 제거 후 봉투에 밀봉해 버리기", "통풍 늘리고 잎에 물 뿌리지 않기", "베노밀·만코제브 계열 살균제 7일 간격 2회(라벨 농도)"], "plan": "10일간 새 반점이 늘지 않는지 확인, 반점 가장자리 번짐 관찰.", "emer": "줄기까지 검게 변하면 삽목으로 건강한 부분만 살리기"}, "bacteria": {"n": "세균성 무름·잎마름", "lv": "높음", "why": "상처를 통해 들어간 세균이 잎맥을 따라 번지며 물러집니다.", "act": ["감염 잎·줄기 즉시 제거(도구 소독)", "물 주기 줄이고 통풍", "구리 계열 살균제는 예방용으로만"], "plan": "5일마다 번짐 확인. 경계가 뚜렷해지면 진행이 멈춘 것.", "emer": "밑동까지 무르면 식물 격리·폐기, 화분 흙은 재사용 금지"}, "sunburn": {"n": "일소(햇빛 화상)", "lv": "낮음", "why": "갑자기 강한 직사광에 노출되면 잎 중앙에 옅은 갈색 반점이 생깁니다.", "act": ["남향 직사광에서 한 발 물러난 곳으로 이동", "한 번에 30분씩 늘려 적응"], "plan": "새로 타는 잎이 없으면 적응된 것. 탄 잎은 회복되지 않습니다.", "emer": "여름 오후 직사광은 커튼으로 차단"}, "cold": {"n": "냉해", "lv": "보통", "why": "10℃ 이하 또는 찬 바람에 잎이 물러지고 검게 변합니다.", "act": ["15–20℃ 구역으로 이동", "물 주기를 2배로 늘리고 미지근한 물"], "plan": "2주간 새로 검어지는 잎이 있는지 확인.", "emer": "줄기까지 검어지면 회복 어려움 — 건강한 가지 삽목"}, "heat": {"n": "고온 스트레스", "lv": "보통", "why": "30℃ 이상에서 잎이 처지고 말리며 새잎이 작아집니다.", "act": ["오후 햇빛 차단, 통풍 확보", "물은 아침에, 잎에 물 남기지 않기"], "plan": "기온이 내려가면 3–5일 안에 회복되는지 확인.", "emer": "에어컨 바람 직접 노출은 냉해와 함께 옵니다"}, "light_low": {"n": "광량 부족", "lv": "보통", "why": "빛이 부족하면 새잎이 작고 줄기가 웃자라며 무늬가 흐려집니다.", "act": ["창가 1m 이내로 이동 또는 LED 식물등 12시간", "한 번에 직사광으로 옮기지 않기"], "plan": "3주 뒤 새잎 크기·잎 간격 변화 확인.", "emer": "무늬종은 광량 부족에 더 민감 — 반음지 유지"}, "light_change": {"n": "위치·빛 변화 스트레스", "lv": "낮음", "why": "갑작스러운 위치 이동은 잎 떨굼으로 나타납니다.", "act": ["한 달간 위치 고정", "회전은 주 1회 90도만"], "plan": "2주 안에 떨어짐이 멈추면 적응 완료.", "emer": "계속 떨어지면 과습·냉해를 함께 점검"}, "potbound": {"n": "화분이 꽉 참(뿌리 엉킴)", "lv": "보통", "why": "뿌리가 화분을 가득 채우면 물이 스쳐 지나가고 성장이 멈춥니다.", "act": ["한 치수 큰 화분으로 분갈이", "뿌리 끝 1cm만 풀어 주기"], "plan": "분갈이 후 3주는 비료 없이 관찰.", "emer": "뿌리가 배수구로 나왔으면 즉시 분갈이"}, "nutrient": {"n": "비료 과다 또는 부족", "lv": "보통", "why": "과다는 잎 끝이 타고, 부족은 전체 색이 연해집니다.", "act": ["과다: 3개월 중단 + 린싱", "부족: 1/2 농도 액비 2주 간격"], "plan": "다음 새잎 2장이 정상 크기·색인지 확인.", "emer": "비료 과다 후 뿌리가 상하면 분갈이"}, "winter_slow": {"n": "겨울 생장 정지 (정상)", "lv": "낮음", "why": "겨울에는 광량과 온도가 낮아 성장이 자연히 멈춥니다.", "act": ["물 주기를 1.5–2배로 늘리기", "비료 중단", "실내 15℃ 이상 유지"], "plan": "봄(3월) 새순이 나오는지 확인.", "emer": "겨울에 잎이 대량으로 노래지면 과습을 먼저 의심"}, "repot": {"n": "분갈이 스트레스", "lv": "낮음", "why": "분갈이 직후 뿌리 상처로 1–2주 시들거나 잎을 떨어뜨립니다.", "act": ["그늘에서 1주 안정", "물은 흙이 마른 뒤 소량"], "plan": "10–14일 안에 새잎·뿌리 활착 signs 확인.", "emer": "2주가 지나도 물러지면 과습 — 흙 확인"}, "pest": {"n": "해충 (초기)", "lv": "보통", "why": "잎 말림·반점은 해충 초기 신호일 수 있습니다.", "act": ["잎 뒤를 돋보기로 확인", "의심되면 격리 후 3일 간격 관찰"], "plan": "해충 5종 판별 도식(13장)으로 확인.", "emer": "거미줄·흰 솜이 보이면 즉시 12–17장 처방"}, "mites": {"n": "점박이응애", "lv": "높음", "why": "잎 뒤에서 수액을 빨아 노란 점과 거미줄이 생깁니다.", "act": ["잎 뒤 물세척 + 니임오일 0.5% 3일 간격 3회", "습도 60% 이상 유지, 주변 식물 격리"], "plan": "7일마다 잎 뒤를 확대해 점 개수 비교.", "emer": "잎 70% 손상 시 삽목으로 갱신"}, "aphid": {"n": "진딧물", "lv": "보통", "why": "새순에 무리로 붙어 수액을 빨고 끈적한 분비물을 남깁니다.", "act": ["물압으로 밀어내기, 비누물 0.3% 분무 3일 간격 2회"], "plan": "3일마다 새순 확인, 개미 차단.", "emer": "꽃봉오리 감염 시 꽃대 제거"}, "scale": {"n": "깍지벌레", "lv": "높음", "why": "껍질로 몸을 덮어 약이 잘 닿지 않고 끈적임·검은 곰팡이를 만듭니다.", "act": ["알코올 솜으로 하나씩 제거 + 니임오일 3회(7일 간격)"], "plan": "2주마다 줄기·잎자루 확인.", "emer": "줄기 전체 감염 시 손상 줄기 절단"}, "thrips": {"n": "총채벌레", "lv": "높음", "why": "은백색 반점과 검은 배설물, 꽃 변형이 특징입니다.", "act": ["끈끈이 트랩(청색) + 니임오일 3일 간격 3회", "꽃 제거"], "plan": "10일간 새 반점 발생 여부 확인.", "emer": "번식이 빠름 — 주변 식물 전수 점검"}, "gnat": {"n": "작은뿌리파리", "lv": "보통", "why": "과습한 흙에서 애벌레가 뿌리를 갉아 먹습니다.", "act": ["흙 겉 3cm 말리기, 물 주기 1.5배", "끈끈이 트랩 + 곤충병원균"], "plan": "1주일간 날파리 수가 줄어드는지 확인.", "emer": "애벌레 피해가 크면 분갈이로 흙 교체"}, "mealy": {"n": "가루깍지벌레", "lv": "보통", "why": "흰 솜 덩어리가 잎겨드랑이에 붙어 수액을 빨아 먹습니다.", "act": ["알코올 솜 제거 + 니임오일 7일 간격 3회"], "plan": "2주간 잎겨드랑이 확인.", "emer": "뿌리 부분까지 감염되면 흙 교체"}, "mildew": {"n": "흰가루병", "lv": "보통", "why": "통풍 부족·일교차에서 흰 가루가 잎을 덮습니다.", "act": ["감염 잎 제거, 통풍 확보, 중탄산칼륨 살포"], "plan": "7일 간격 2회 후 새 가루 확인.", "emer": "줄기까지 덮이면 식물 격리"}, "rot": {"n": "뿌리·줄기 썩음", "lv": "높음", "why": "과습이 오래 지속되면 뿌리와 밑동이 검게 물러지고 냄새가 납니다.", "act": ["화분에서 꺼내 썩은 뿌리·줄기 제거", "새 흙(다육배합)에 식재, 물 주기 2주 중단"], "plan": "2주간 밑동 상태 확인, 새잎 나오면 회복.", "emer": "밑동 50% 이상 물러지면 삽목만 가능"}}, "materials": {"플라스틱": 1.0, "테라코타": 0.82, "유약도기": 1.05, "자동급수": 1.45}, "seasons": {"spring": "봄 (3–5월)", "summer": "여름 (6–8월)", "autumn": "가을 (9–11월)", "winter": "겨울 (12–2월)"}, "lightLabel": {"1": "그늘 (북향·실내 깊숙이, 300–800 lux)", "2": "반음지 (동향·창에서 2–3m, 800–2,000 lux)", "3": "밝은 간접광 (창가 옆, 2,000–5,000 lux)", "4": "창가 간접광+아침햇살 (5,000–15,000 lux)", "5": "직사광 (남향 창가·베란다, 15,000 lux 이상)"}, "humLabel": {"낮음": "40% 이하도 견딤", "보통": "45–60%", "높음": "60–75% 권장"}, "ventLabel": {"1": "거의 불필요 (주 1–2회 짧게)", "2": "보통 (하루 1회 10–20분)", "3": "중요 (하루 2회 15분 + 바람 길 확보)"}, "soil": {"관엽기본": "배양토 50 · 펄라이트 25 · 코코피트 15 · 마사 10", "다육배합": "배양토 30 · 펄라이트 35 · 마사 25 · 제올라이트 10", "야자배합": "배양토 45 · 펄라이트 20 · 코코피트 20 · 마사 15", "베고니아배합": "배양토 40 · 피트모스 25 · 펄라이트 25 · 마사 10", "무토양": "흙 없이 수태·나무판·와이어에 고정"}};
+const $ = (id) => document.getElementById(id);
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const rnd = (x) => Math.floor(x + 0.5);
+
+/* ---------------- 탭 ---------------- */
+function tab(n){
+  $('t1').classList.toggle('on', n===1); $('t2').classList.toggle('on', n===2);
+  $('pane1').classList.toggle('hide', n!==1); $('pane2').classList.toggle('hide', n!==2);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('t1').onclick = () => tab(1);
+$('t2').onclick = () => tab(2);
+
+/* ---------------- 진단기 ---------------- */
+const selected = new Set();
+const symWrap = $('syms');
+DATA.symptoms.forEach(s => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button'; b.dataset.id = s.id;
+  b.innerHTML = s.n + ' <small>· ' + s.part + '</small>';
+  b.onclick = () => {
+    if(selected.has(s.id)){ selected.delete(s.id); b.classList.remove('on'); }
+    else { selected.add(s.id); b.classList.add('on'); }
+  };
+  symWrap.appendChild(b);
+});
+
+function diagnose(symIds, ctx){
+  const score = {};
+  const add = (k, v) => { score[k] = (score[k]||0) + v; };
+  symIds.forEach(id => {
+    const s = DATA.symptoms.find(x => x.id === id);
+    if(!s) return;
+    for(const k in s.w) add(k, s.w[k]);
+  });
+  if(ctx.waterAgo <= 2) add('overwater', 2);
+  if(ctx.waterAgo >= 15) add('underwater', 2);
+  if(ctx.soil === 'wet') add('overwater', 3);
+  if(ctx.soil === 'dry') add('underwater', 3);
+  if(ctx.light === '1') add('light_low', 2);
+  if(ctx.air === '나쁨') { add('fungus', 1); add('gnat', 1); }
+  if(ctx.recent === 'repot') add('repot', 2);
+  if(ctx.recent === 'move') add('light_change', 2);
+  if(ctx.recent === 'fert') { add('salt', 2); add('nutrient', 1); }
+  if(ctx.recent === 'new') { add('mites', 1); add('aphid', 1); add('thrips', 1); }
+  if(ctx.recent === 'heat') add('humidity_low', 2);
+  if(ctx.recent === 'rain') { add('fungus', 2); add('overwater', 1); }
+  if(ctx.season === 'winter') { add('winter_slow', 1); add('overwater', 1); }
+  if(ctx.season === 'summer') add('heat', 1);
+  const arr = Object.entries(score).filter(([k,v]) => v > 0).sort((a,b) => b[1]-a[1]);
+  const top = arr.slice(0, 3);
+  const sum = top.reduce((s,x) => s + x[1], 0) || 1;
+  return top.map(([k,v]) => ({id:k, score:v, pct: Math.round(v / sum * 100), ...DATA.causes[k]}));
+}
+
+$('doDiag').onclick = () => {
+  const ctx = {
+    waterAgo: +$('waterAgo').value, soil: $('soilNow').value, light: $('lightNow').value,
+    air: $('airNow').value, recent: $('recent').value, season: $('seasonNow').value
+  };
+  const res = $('diagRes');
+  if(selected.size === 0){
+    res.innerHTML = '<div class="warn">증상을 하나 이상 골라 주세요. 기억나는 것부터 2–3개면 충분합니다.</div>';
+    return;
+  }
+  const out = diagnose([...selected], ctx);
+  if(!out.length){ res.innerHTML = '<div class="good">선택한 증상만으로는 급한 원인이 보이지 않습니다. 2주 기록하며 관찰하세요.</div>'; return; }
+  let html = '<div class="good"><b>가능성이 높은 순서</b>입니다. 확정 진단이 아니므로 1순위부터 하나씩 확인하세요.</div>';
+  out.forEach((c, i) => {
+    const high = (c.lv === '높음');
+    html += `<div class="rc">
+      <div class="top"><span class="nm">${i+1}. ${c.n}</span><span class="pc">${c.pct}%</span></div>
+      <div class="bar"><i style="width:${c.pct}%"></i></div>
+      <p><span class="lv ${high?'high':''}">위험도 ${c.lv}</span> ${c.why}</p>
+      <ul>${c.act.map(a => `<li>${a}</li>`).join('')}</ul>
+      <div class="plan"><b>7–14일 계획</b> ${c.plan}</div>
+      <p style="color:var(--danger);font-size:.8em;margin-top:.45em"><b>이럴 때는</b> ${c.emer}</p>
+    </div>`;
+  });
+  html += '<button class="btn ghost" onclick="document.getElementById(\'diagRes\').innerHTML=\'\';window.scrollTo({top:0,behavior:\'smooth\'})">다시 진단하기</button>';
+  res.innerHTML = html;
+};
+
+/* ---------------- 물주기 계산기 ---------------- */
+const sel = $('plant');
+DATA.plants.forEach(p => {
+  const o = document.createElement('option');
+  o.value = p.id; o.textContent = p.n + ' (' + p.sc + ')';
+  sel.appendChild(o);
+});
+const monthSeason = (m) => (m>=3&&m<=5)?'spring':(m>=6&&m<=8)?'summer':(m>=9&&m<=11)?'autumn':'winter';
+const now = new Date();
+$('season').value = monthSeason(now.getMonth()+1);
+try {
+  const saved = JSON.parse(localStorage.getItem('plantcare2026_tool') || '{}');
+  if(saved.plant) sel.value = saved.plant;
+  ['pot','mat','light','temp','hum','vent'].forEach(k => { if(saved[k] !== undefined) $(k).value = saved[k]; });
+  if(!saved.season) $('season').value = monthSeason(now.getMonth()+1);
+} catch(e){}
+
+function calcInterval(plant, season, pot, mat, light, temp, hum, vent){
+  const base = plant.w[season];
+  const potF = Math.pow(pot / 15, 1.1);
+  const matF = DATA.materials[mat] || 1;
+  const lightF = clamp(1 + (plant.light - light) * 0.12, 0.70, 1.50);
+  const tempF = clamp(1 + (22 - temp) * 0.03, 0.70, 1.40);
+  const humF = clamp(1 + (55 - hum) * 0.006, 0.85, 1.25);
+  const ventF = vent === '좋음' ? 0.92 : vent === '나쁨' ? 1.18 : 1.00;
+  const raw = base * potF * matF * lightF * tempF * humF * ventF;
+  let days = rnd(raw); days = Math.max(1, Math.min(90, days));
+  const lo = Math.max(1, rnd(days * 0.85));
+  const hi = Math.max(lo + 1, rnd(days * 1.15));
+  return {days, lo, hi, raw: Math.round(raw * 100) / 100, base};
+}
+
+function waterMl(pot){
+  const h = pot * 0.85;
+  const volL = Math.PI * Math.pow(pot / 2, 2) * h * 0.62 / 1000;
+  return [Math.round(volL * 300 / 10) * 10, Math.round(volL * 400 / 10) * 10];
+}
+
+function addDays(d, n){ const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+const fmt = (d) => (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+
+$('doCalc').onclick = () => {
+  const plant = DATA.plants.find(p => p.id === +sel.value);
+  const season = $('season').value, pot = +$('pot').value || 15, mat = $('mat').value;
+  const light = +$('light').value, temp = +$('temp').value || 22, hum = +$('hum').value || 55;
+  const vent = $('vent').value;
+  const r = calcInterval(plant, season, pot, mat, light, temp, hum, vent);
+  const [mA, mB] = waterMl(pot);
+  try { localStorage.setItem('plantcare2026_tool', JSON.stringify({plant:plant.id, pot, mat, light, temp, hum, vent, season})); } catch(e){}
+
+  const next = addDays(new Date(), r.days);
+  let sched = '';
+  for(let i = 1; i <= 4; i++){
+    const d = addDays(new Date(), r.days * i);
+    sched += `<div>${i}회차 · ${fmt(d)}</div>`;
+  }
+  const lightNeed = plant.light >= 4 ? '이 식물은 광량 요구가 높습니다. 창가 30cm 이내가 좋습니다.'
+    : plant.light <= 2 ? '이 식물은 그늘·반음지에서도 견딥니다. 직사광은 피하세요.'
+    : '밝은 간접광이 가장 좋습니다. 창에서 50cm–1m.';
+  const ventNeed = plant.vent === 3 ? '통풍이 중요한 식물입니다 — 하루 2회 15분 환기 + 바람 길 확보.'
+    : plant.vent === 2 ? '보통 통풍이면 충분합니다 — 하루 1회 10–20분.' : '통풍 요구가 낮습니다 — 주 1–2회 짧게.';
+  const caution = (plant.id === 3 || plant.id === 4 || plant.id === 30 || plant.id === 31 || plant.id === 38 || plant.id === 39)
+    ? '<div class="warn"><b>과습 주의</b> — 흙이 완전히 마른 뒤에 주세요. 물러지면 즉시 중단하고 뿌리를 확인합니다.</div>'
+    : (plant.n === '칼라테아' || plant.n === '마란타' || plant.n === '알로카시아')
+      ? '<div class="warn"><b>건조 주의</b> — 흙을 너무 말리면 잎 가장자리가 마릅니다. 3cm 마르면 주세요.</div>' : '';
+
+  $('calcRes').innerHTML = `
+    <div class="rc">
+      <div class="top"><span class="nm">${plant.n}</span><span class="pc">${DATA.seasons[season]}</span></div>
+      <div class="big"><b>${r.days}일</b><span>권장 ${r.lo}–${r.hi}일 간격</span></div>
+      <div class="bar"><i style="width:${Math.min(100, r.days / 30 * 100)}%"></i></div>
+      <div class="kv"><span>다음 물 주기(권장)</span><b>${fmt(next)}</b></div>
+      <div class="kv"><span>1회 관수량</span><b>${mA.toLocaleString()}–${mB.toLocaleString()} mL</b></div>
+      <div class="kv"><span>기준값 × 계수</span><b>${r.base}일 × ${(r.raw / r.base).toFixed(2)}</b></div>
+      <div class="kv"><span>광량</span><b>${plant.light}단계 · ${DATA.lightLabel[plant.light]}</b></div>
+      <div class="kv"><span>권장 습도</span><b>${plant.hum} (${DATA.humLabel[plant.hum]})</b></div>
+      <div class="kv"><span>통풍</span><b>${DATA.ventLabel[plant.vent]}</b></div>
+      <div class="kv"><span>배합토</span><b>${plant.soil} — ${DATA.soil[plant.soil] || '흙 없이 재배'}</b></div>
+      ${caution}
+      <p style="font-size:.84em;margin-top:.5em">${lightNeed}<br>${ventNeed}</p>
+      <div class="plan"><b>한 줄 요점</b> ${plant.note}<br><b>흔한 실수</b> ${plant.miss}</div>
+      <h3 style="margin-top:.8em">다음 4회 예상</h3>
+      <div class="sched">${sched}</div>
+      <p class="note">날짜는 흙이 마르는 속도를 기준으로 한 예상입니다. 실제로는 화분 무게와 흙 3cm(젓가락)를 확인한 뒤 주세요.
+      겨울·장마에는 계산보다 하루 이틀 더 두는 편이 안전합니다.</p>
+    </div>`;
+};
+
+/* 검증용 노출 */
+window.__plantcare = {calcInterval, waterMl, diagnose, DATA};
+</script>
+</body>
+</html>
