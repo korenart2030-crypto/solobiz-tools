@@ -410,6 +410,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* subscription passes */
 .subnote{margin:14px 0 0;color:var(--muted);font-size:13.5px}
 .save--soft{background:#F4EFE2;color:var(--ink-2)}
+/* 연간 패스 환불 불가 고지 — 카드 안과 섹션 하단에 눈에 띄게 */
+.subs .refundnote{
+  margin:0;padding:9px 12px;border-radius:10px;border:1px solid #E2A794;
+  background:linear-gradient(160deg,#FFF2EE,#FBE0D6);color:#8C2A0C;
+  font-size:12.8px;font-weight:600;line-height:1.5;letter-spacing:-.01em;
+}
+.subs .refundnote b{display:inline-block;font-weight:800;margin-right:5px;
+  background:#8C2A0C;color:#FFF6F2;border-radius:6px;padding:1px 7px;font-size:11.5px}
+.subs .refundnote--full{margin:16px 0 0;font-size:13.2px;padding:12px 15px}
 @media (max-width:640px){.subs .bundlegrid{grid-template-columns:1fr}}
 
 /* 인기 TOP 순위 스트립 — 카드 복제 대신 제목·가격만 한 줄씩 */

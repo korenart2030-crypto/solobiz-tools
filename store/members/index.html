@@ -34,6 +34,9 @@ button.primary:hover{background:#2C2F26}
 .err{color:#9B2C2C;font-size:14px;margin-top:10px;min-height:20px}
 .hint{color:var(--muted);font-size:13.5px;margin-top:14px}
 .hint code{background:#F4EFE2;padding:1px 6px;border-radius:6px}
+.refund{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;background:#FFF2EE;border:1px solid #E2A794;border-radius:14px;padding:12px 16px;margin:0 0 20px;color:#8C2A0C;font-size:14px;line-height:1.6}
+.refund b{background:#8C2A0C;color:#FFF6F2;border-radius:7px;padding:2px 9px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.refund span{flex:1 1 260px}
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
 .group{margin-top:28px}
 .group h2{font-size:20px;margin:0 0 4px}
@@ -65,6 +68,8 @@ footer{color:var(--muted);font-size:13px;padding:36px 0 60px;text-align:center}
   <h1 data-i18n="h1"></h1>
   <p class="lede" data-i18n="lede"></p>
 
+  <div class="refund" role="note"><b data-i18n="refundH"></b><span data-i18n="refundP"></span></div>
+
   <section class="panel" id="gate">
     <label for="code" data-i18n="codeLabel"></label>
     <div class="row">
@@ -93,16 +98,20 @@ footer{color:var(--muted);font-size:13px;padding:36px 0 60px;text-align:center}
 const T = {
   ko:{h1:"올액세스 패스 — 내 도서관",lede:"결제해 주셔서 감사합니다. 아래 코드를 넣으면 스토어 유료 111종 전권이 열립니다 — 실무 키트 33종 · 전자책 38종 · 4개국어 동화 11편 · 4개국어 회화 1종 · 자격증 수험서 23종(국내 15·일본 2·해외 6) · 신규 5종. 한국어·영어·일본어·중국어판 파일은 ZIP이며, 내려받은 파일은 평생 소장합니다.",
     codeLabel:"접속 코드",openBtn:"도서관 열기",hint:"코드는 결제 확인서와 액세스 카드에 적혀 있습니다. 코드가 열리지 않으면 korenart2030@gmail.com 으로 알려 주세요. 새 상품이 나오면 같은 코드로 이 도서관에 계속 추가됩니다.",
-    titlesH:"유료 111종 전체 목록",titlesP:"구매하신 패스에는 아래 전권이 포함됩니다. 같은 파일은 위의 묶음(ZIP)에도 들어 있고, 제목을 누르면 상세 페이지가 열립니다.",foot:"SoloBiz Tools 도서관"},
+    titlesH:"유료 111종 전체 목록",titlesP:"구매하신 패스에는 아래 전권이 포함됩니다. 같은 파일은 위의 묶음(ZIP)에도 들어 있고, 제목을 누르면 상세 페이지가 열립니다.",foot:"SoloBiz Tools 도서관",
+    refundH:"환불 불가 안내",refundP:"연간 올액세스 패스는 결제 즉시 디지털 전권 111종이 열리는 상품입니다. 결제 및 열람·다운로드 이후에는 환불이 불가합니다. 아래 ZIP 파일을 열거나 내려받기 전에, 무료 맛보기 3종과 각 상세 페이지에서 내용을 먼저 확인해 주세요."},
   en:{h1:"All-Access Pass — your library",lede:"Thank you for your purchase. Enter the code below to open all 111 paid titles: 33 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 23 certification exam books (15 Korean, 2 Japanese, 6 global) and 5 new releases — in English, Korean, Japanese and Chinese. Files are ZIP downloads and stay yours.",
     codeLabel:"Access code",openBtn:"Open the library",hint:"Your code is on the receipt and on the Access Card. If the code does not open, write to korenart2030@gmail.com. Every new release is added here and opens with the same code.",
-    titlesH:"All 111 paid titles",titlesP:"Your pass includes every title below. The same files are inside the ZIP packs above, and each title links to its detail page.",foot:"SoloBiz Tools library"},
+    titlesH:"All 111 paid titles",titlesP:"Your pass includes every title below. The same files are inside the ZIP packs above, and each title links to its detail page.",foot:"SoloBiz Tools library",
+    refundH:"No-refund notice",refundP:"The annual All-Access Pass opens all 111 digital titles the moment payment clears. No refund is available after payment once the titles are viewed or downloaded — please check the 3 free samples and the detail pages before you open or download the ZIP files below."},
   ja:{h1:"オールアクセスパス — マイライブラリ",lede:"ご購入ありがとうございます。下のコードを入力すると、有料111タイトル全点が開きます — 実務キット33種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策23点(韓国15・日本2・海外6)・新分野5点。英語・韓国語・日本語・中国語のファイルはZIPで、ダウンロード後は永久にご利用いただけます。",
     codeLabel:"アクセスコード",openBtn:"ライブラリを開く",hint:"コードは購入確認とアクセスカードに記載されています。開かない場合は korenart2030@gmail.com までご連絡ください。新作は同じコードでこのライブラリに追加されます。",
-    titlesH:"有料111タイトル全点",titlesP:"パスには下記の全タイトルが含まれます。同じファイルは上のZIPにも入っており、タイトルを押すと詳細ページが開きます。",foot:"SoloBiz Tools ライブラリ"},
+    titlesH:"有料111タイトル全点",titlesP:"パスには下記の全タイトルが含まれます。同じファイルは上のZIPにも入っており、タイトルを押すと詳細ページが開きます。",foot:"SoloBiz Tools ライブラリ",
+    refundH:"返金について",refundP:"年間オールアクセスパスは決済と同時にデジタル全111点が開く商品です。決済および閲覧・ダウンロード後の返金はできません。下のZIPを開いたりダウンロードする前に、無料サンプル3点と各詳細ページで内容をご確認ください。"},
   zh:{h1:"全能通行证 — 我的资料库",lede:"感谢购买。输入下方代码即可打开全部 111 项付费内容 — 实务工具包 33 套、电子书 38 本、四语有声童话 11 篇、四语会话 1 种、资格证教材 23 项(韩国 15·日本 2·海外 6)、新领域 5 项。英文·韩文·日文·中文文件均为 ZIP,下载后永久保存。",
     codeLabel:"访问代码",openBtn:"打开资料库",hint:"代码见购买确认与通行卡。若无法打开,请来信 korenart2030@gmail.com。新作会以同一代码加入本资料库。",
-    titlesH:"全部 111 项付费内容",titlesP:"通行证包含下列全部内容,同一批文件也在上方的 ZIP 中,点击标题可打开详情页。",foot:"SoloBiz Tools 资料库"}
+    titlesH:"全部 111 项付费内容",titlesP:"通行证包含下列全部内容,同一批文件也在上方的 ZIP 中,点击标题可打开详情页。",foot:"SoloBiz Tools 资料库",
+    refundH:"退款说明",refundP:"年度通行证在付款后即解锁全部 111 项数字内容。付款后一经访问或下载,恕不退款。打开或下载下方 ZIP 之前,请先通过 3 项免费试读和详情页确认内容。"}
 };
 const GROUPS = {
   kits:{ko:"실무 키트 (HTML 계산기·서식)",en:"Business kits (offline HTML tools)",ja:"実務キット(オフラインHTMLツール)",zh:"实务工具包(离线 HTML)"},

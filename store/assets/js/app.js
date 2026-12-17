@@ -217,36 +217,42 @@
       '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all 111 paid titles today</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
       '<h3>Annual All-Access Pass \u2014 all 111 paid titles + 1 year of new releases</h3><p>Instantly: 33 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 23 certification exam books (15 Korean, 2 Japanese, 6 global) and 5 new releases. English, Korean, Japanese, Chinese. PC and mobile, every new title free with the same code for a year.</p>' +
+      '<p class="refundnote"><b>All sales final</b>Because all 111 digital titles unlock instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">Start the annual pass ($39/yr)</a></article>' +
       '<article class="bundle"><span class="save save--soft">Light start</span>' +
       '<div class="bundle__price"><b>$6.99</b><small>USD \u00b7 monthly \u00b7 Whop</small></div>' +
       '<h3>Monthly Drip Pass \u2014 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">Start the monthly pass ($6.99/mo)</a></article>' +
-      '</div><p class="subnote">Every one of the 111 paid titles is in the pass \u2014 certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>',
+      '</div><p class="subnote">Every one of the 111 paid titles is in the pass \u2014 certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>' +
+      '<p class="refundnote refundnote--full"><b>No-refund notice</b>The annual pass opens all 111 digital titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p>',
     jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
       '<p>全部を一度に買わなくても大丈夫。ストア全114点のうち無料3点を除く有料111点すべて(実務キット・電子書・4言語童話・会話・韓国/日本/海外の資格対策・語学就職対策)と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">おすすめ・有料111点を今すぐ</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
       '<h3>年間オールアクセスパス — 有料111点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策23点(韓国15・日本2・海外6)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
+      '<p class="refundnote"><b>返金不可</b>デジタル全111点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">年間パスを始める($39/年)</a></article>' +
       '<article class="bundle"><span class="save save--soft">気軽に開始</span>' +
       '<div class="bundle__price"><b>$6.99</b><small>USD · 月額 · Whop</small></div>' +
       '<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">月額パスを始める($6.99/月)</a></article>' +
-      '</div><p class="subnote">有料111点はすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>',
+      '</div><p class="subnote">有料111点はすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>' +
+      '<p class="refundnote refundnote--full"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル全111点が開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p>',
     cn: '<div class="sectionhead"><h2>用通行证开始 — 每月 $6.99・每年 $39</h2>' +
       '<p>不必一次买齐:商城全部 114 项中,除 3 项免费外,111 项付费内容(实务工具包·电子书·四语童话·会话·韩国/日本/海外资格教材·语言就业考试)全部包含在年度通行证内,并免费获得一年新作;也可选择每月开放 10 项的月订阅。</p></div>' +
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">推荐・111 项付费内容立即全部</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
       '<h3>年度全能通行证 — 111 项付费内容全部 + 一年新作</h3><p>付款即得:33 套工具包、38 本电子书、11 篇四语有声童话、四语会话 1 种、23 项资格教材(韩国 15·日本 2·海外 6)、5 项新领域。英文·韩文·日文·中文,手机与电脑,新作以同一代码免费获取。</p>' +
+      '<p class="refundnote"><b>恕不退款</b>数字全套 111 项即时解锁,一旦付款并于访问或下载之后,恕不退款。</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">开始年度通行证($39/年)</a></article>' +
       '<article class="bundle"><span class="save save--soft">轻量开始</span>' +
       '<div class="bundle__price"><b>$6.99</b><small>USD · 月付 · Whop</small></div>' +
       '<h3>月度滴灌通行证 — 首月 10 项,每月再 10 项</h3><p>首月立即获得 10 项核心工具与电子书,之后每月新增 10 项进入你的资料库。随时取消。</p>' +
       '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">开始月度通行证($6.99/月)</a></article>' +
-      '</div><p class="subnote">111 项付费内容全部包含在通行证内,资格证与语言就业考试也不例外,今后新作同样包含。5 种套装与单品购买保持不变。</p>'
+      '</div><p class="subnote">111 项付费内容全部包含在通行证内,资格证与语言就业考试也不例外,今后新作同样包含。5 种套装与单品购买保持不变。</p>' +
+      '<p class="refundnote refundnote--full"><b>退款说明</b>年度通行证在付款后即解锁全部 111 项数字内容。付款后一经访问或下载,恕不退款,请在购买前先通过 3 项免费试读和详情页确认内容。月度通行证($6.99/月)可随时取消。</p>'
   };
   function renderPasses() {
     var sec = $("#passes");
