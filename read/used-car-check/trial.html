@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101B2B">
+<title>중고차 3분 현장 점검 — 무료 체험판 (핵심 15항목) | KORENART</title>
+<meta name="description" content="매매단지에서 3분, 핵심 15항목만 눌러 보는 중고차 현장 점검 무료 체험판. 침수 흔적 4곳, 골격 4지점, 외판 4지점, 서류 3항목. 설치 없이 브라우저에서 바로.">
+<style>
+:root{--navy:#101B2B;--navy2:#1B2C42;--paper:#FBF9F4;--ink:#161B22;--ink2:#36404D;--muted:#68707C;
+ --rule:#DCD5C6;--amber:#C8892F;--amber2:#FBEFD9;--red:#A93A25;--red2:#FAE6E0;--green:#1D6B52;--green2:#E6F2EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.62;word-break:keep-all}
+header{background:var(--navy);color:#F7F2E4;padding:20px 16px 18px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.kicker{font-size:11.5px;letter-spacing:.16em;font-weight:800;color:#E7B96B;margin:0 0 6px}
+h1{font-size:1.42em;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;color:#C9C2B0;font-size:.9em}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+.note{background:var(--amber2);border:1px solid #EBD5A9;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#5A4520;margin:0 0 16px}
+.note b{color:#3E2E10}
+h2.zone{font-size:1.02em;margin:22px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--navy);color:var(--navy)}
+h2.zone small{font-weight:600;color:var(--muted);font-size:12px;margin-left:6px}
+.item{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 9px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;transition:.15s}
+.item:hover{border-color:#C3B79B}
+.item.on{border-color:var(--red);background:var(--red2)}
+.item input{appearance:none;width:21px;height:21px;flex:0 0 21px;border:2px solid #B9B1A0;border-radius:6px;margin:2px 0 0;position:relative;cursor:pointer}
+.item input:checked{background:var(--red);border-color:var(--red)}
+.item input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.item .t{font-weight:700;font-size:14.5px;line-height:1.45}
+.item .h{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.item .w{font-size:11px;font-weight:800;color:#8A6A2E;background:#F6EBD8;border-radius:6px;padding:2px 6px;margin-left:auto;white-space:nowrap}
+.hard{background:#FDF1ED;border:1px solid #E8C3B7;border-radius:10px;padding:10px 12px;font-size:13px;color:#6B2A18;margin:0 0 12px}
+.summary{position:sticky;bottom:10px;background:var(--navy);color:#F7F2E4;border-radius:14px;padding:13px 15px;margin:22px 0 0;box-shadow:0 8px 24px rgba(16,27,43,.28)}
+.summary .score{font-size:1.5em;font-weight:900;line-height:1.1}
+.summary .verdict{font-size:13.5px;margin-top:3px;color:#E6DCC6}
+.summary .bar{height:7px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:9px;overflow:hidden}
+.summary .bar i{display:block;height:100%;width:0;background:#E7B96B;transition:width .2s}
+.cta{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:15px;margin:18px 0 0}
+.cta b{display:block;font-size:15px;margin-bottom:5px}
+.cta p{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+.cta a{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:800;text-decoration:none;padding:12px;border-radius:10px;font-size:14px;margin-bottom:8px}
+.cta a.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:22px 16px 30px}
+@media(max-width:420px){.item .w{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">USED CAR · 3-MINUTE FIELD CHECK · 무료 체험판</p>
+<h1>중고차 3분 현장 점검 — 핵심 15항목</h1>
+<p>매매단지에서 차 앞에 섰을 때, 돈이 걸린 항목만 골랐습니다. 해당되면 눌러 보세요. 점수는 브라우저 안에서만 계산됩니다.</p>
+<div class="stat"><span class="chip">침수 4</span><span class="chip">골격 4</span><span class="chip">외판 4</span><span class="chip">서류 3</span><span class="chip">정식판 40항목</span></div>
+</div></header>
+<main>
+<div class="note"><b>이 체험판은 맛보기입니다.</b> 정식판은 7구역 40항목에 항목별 가중치와 자동 판정, 총비용 계산기(취득세·공채·이전비·수리비·할부)까지 들어 있습니다.</div>
+
+<h2 class="zone">A. 침수 흔적 <small>세차로 지워지지 않는 곳만</small></h2>
+<div id="z-flood"></div>
+
+<h2 class="zone">B. 골격·용접 <small>사고 이력의 결정적 증거</small></h2>
+<div id="z-frame"></div>
+
+<h2 class="zone">C. 외판·소모품 <small>30초에 한 바퀴</small></h2>
+<div id="z-out"></div>
+
+<h2 class="zone">D. 서류·이력 <small>종이와 차를 눈으로 맞대기</small></h2>
+<div id="z-doc"></div>
+
+<div class="summary">
+<div class="score" id="scoreTxt">0점</div>
+<div class="verdict" id="verdictTxt">해당 항목을 눌러 주세요.</div>
+<div class="bar"><i id="barFill"></i></div>
+</div>
+
+<div class="cta">
+<b>정식판 《중고차 현장 점검·수리비 계산 키트》</b>
+<p>40항목 자동 판정, 침수 흔적 12곳·판금 12지점 도해, 성능·상태점검기록부 100퍼센트 대조, 부위별 수리비표, 취득세·공채까지 총비용 계산기, 특약 20선. A4 59쪽 + 큰글씨 147쪽 + EPUB + 도구 2종 · 정가 19,000원 → 4,900원.</p>
+<a href="https://korenart.kr/store/p/ko/used-car-check.html">정식판 보기 (4,900원)</a>
+<a class="alt" href="https://korenart.kr/read/used-car-check/">웹에서 바로 읽기</a>
+</div>
+</main>
+<footer>KORENART PRESS · 기준일 2026년 12월 18일 · 표의 금액은 국산 중형차 기준의 흔한 범위이며 법률·정비 자문을 대신하지 않습니다.</footer>
+<script>
+var ITEMS = [
+ {z:'flood', w:3, t:'퓨즈박스 안에 흙·물때가 있다', h:'보닛을 열고 퓨즈박스 뚜껑을 연다. 세차로 닿지 않는 구석의 흙은 침수의 결정적 흔적.'},
+ {z:'flood', w:3, t:'안전벨트 끝단에 물때·곰팡이 자국', h:'벨트를 끝까지 뽑아 끝단을 본다. 여기가 젖었으면 실내까지 물이 찼다.'},
+ {z:'flood', w:2, t:'시거잭·USB 포트에 녹', h:'구멍 안쪽을 휴대폰 손전등으로 비춘다. 녹과 흰 가루는 물에 잠긴 흔적.'},
+ {z:'flood', w:3, t:'스페어웰·카펫 밑이 축축하거나 흙이 있다', h:'트렁크 바닥 판을 들고 스페어웰을 본다. 카펫을 걷어 손바닥으로 눌러 본다.'},
+ {z:'frame', w:4, t:'필러(문 기둥) 용접 자국·실러가 지저분하다', h:'도어를 열고 B필러 안쪽을 본다. 공장 실러는 폭이 일정하고, 수리 실러는 덧바른 흔적이 남는다.'},
+ {z:'frame', w:4, t:'루프·쿼터패널에 절단선이 있다', h:'루프 가장자리와 뒷휀다 상단의 용접 비드를 손끝으로 확인. 절단·용접은 사고 기록 대상.'},
+ {z:'frame', w:3, t:'도어·펜더 고정 볼트에 풀린 자국', h:'볼트 머리 도장이 깨져 육각 모서리가 반짝이거나 렌치 자국이 있으면 탈거 이력.'},
+ {z:'frame', w:3, t:'성능기록부에 골격 A·B·C 중 하나라도 표시', h:'기록부 사고 칸을 먼저 본다. 골격 표시가 있으면 금액과 상관없이 재검토.'},
+ {z:'out', w:2, t:'패널 사이 간격이 좌우로 다르다', h:'보닛-펜더, 도어-펜더 틈을 손가락으로 훑어 좌우 폭을 비교한다.'},
+ {z:'out', w:3, t:'도장면 색·입자가 다른 패널이 있다', h:'차를 45도에서 햇빛에 비춰 본다. 펄 입자가 거칠거나 색이 노란 패널은 재도장.'},
+ {z:'out', w:1, t:'타이어 4본 브랜드·연식이 제각각', h:'타이어 옆면 DOT 뒤 4자리(예: 3224 = 2024년 32주). 네 본이 다르면 관리가 거칠었다.'},
+ {z:'out', w:1, t:'유리 제조연월이 차량 연식과 크게 다르다', h:'유리 모서리 숫자·점으로 생산 시기를 읽는다. 한 장만 최신이면 그 부위 충격 이력.'},
+ {z:'doc', w:2, t:'성능·상태점검기록부와 실차의 주행거리가 다르다', h:'기록부 최근 점검일 주행거리와 계기판을 맞댄다. 차이가 크면 조작을 의심.'},
+ {z:'doc', w:2, t:'자동차등록원부의 소유자 변경이 잦다', h:'자동차365에서 이력 조회. 1년에 두 번 이상 바뀌면 문제차 가능성.'},
+ {z:'doc', w:3, t:'보험이력에 침수·전손·렌트 이력이 있다', h:'카히스토리·보험개발원 조회를 계약 전에 요구한다. 렌트 이력은 잔존가치에 그대로 붙는다.'}
+];
+var ZONES = {flood:'z-flood', frame:'z-frame', out:'z-out', doc:'z-doc'};
+var state = {};
+function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+ITEMS.forEach(function(it, i){
+  var box = el('label','item');
+  var inp = document.createElement('input'); inp.type='checkbox'; inp.dataset.i=i;
+  var body = el('div',''); body.appendChild(el('div','t',it.t)); body.appendChild(el('div','h',it.h));
+  var w = el('span','w', '가중 '+it.w);
+  box.appendChild(inp); box.appendChild(body); box.appendChild(w);
+  box.addEventListener('change', function(){ state[i]=inp.checked; box.classList.toggle('on', inp.checked); render(); });
+  document.getElementById(ZONES[it.z]).appendChild(box);
+});
+function render(){
+  var score=0, flood=false, frame=false, n=0;
+  ITEMS.forEach(function(it,i){ if(state[i]){ score+=it.w; n++; if(it.z==='flood')flood=true; if(it.z==='frame'&&it.w>=4)frame=true; } });
+  var v, col;
+  if(flood){ v='침수 흔적이 있습니다 — 금액과 상관없이 구매를 멈추고 이력을 다시 조회하세요.'; col='#F09A84'; }
+  else if(frame){ v='골격 손상 의심 — 성능기록부·보험이력 대조 전에는 계약하지 마세요.'; col='#F09A84'; }
+  else if(score>=6){ v='위험 — 발견 항목이 많습니다. 정식판 40항목으로 전체를 확인하고 값을 다시 계산하세요.'; col='#E7B96B'; }
+  else if(score>=3){ v='주의 — 협상 카드로 쓰세요. 수리비와 총비용을 계산해 값을 깎는 근거가 됩니다.'; col='#E7B96B'; }
+  else if(n>0){ v='통과 후보 — 다만 이 체험판은 15항목입니다. 정식판 40항목으로 확인하세요.'; col='#8FD3B8'; }
+  else { v='해당 항목을 눌러 주세요.'; col='#E6DCC6'; }
+  document.getElementById('scoreTxt').textContent = score + '점 · ' + n + '항목';
+  var vt=document.getElementById('verdictTxt'); vt.textContent=v; vt.style.color=col;
+  document.getElementById('barFill').style.width = Math.min(100, score/25*100) + '%';
+}
+render();
+</script>
+</body>
+</html>

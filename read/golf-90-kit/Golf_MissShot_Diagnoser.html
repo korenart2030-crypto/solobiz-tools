@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2A24">
+<title>미스샷 자가 진단기 — 골프 100타·90타 진단 키트</title>
+<meta name="description" content="슬라이스·훅·땅볼·탑볼 미스샷 자가 진단. 12개 질문으로 원인 3개와 처방 카드를 찾고, 3분 드릴 타이머로 바로 연습합니다. 인터넷 없이 동작.">
+<style>
+:root{
+ --paper:#FCFAF4; --panel:#FFFDF7; --ink:#16211D; --ink2:#37443D; --muted:#6B6659;
+ --rule:#DDD6C6; --forest:#123B32; --forest2:#1D5B4C; --amber:#B9712C; --amber2:#F6E7D2;
+ --teal:#2C6B5E; --teal2:#E7F0EC; --danger:#A6321F; --danger2:#F8E4DE; --blue:#2F5D8A;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+body.dark{
+ --paper:#101713; --panel:#17211C; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#33403A; --forest:#9FD3BE; --forest2:#BFE3D2; --amber:#E7A659; --amber2:#3A2A1A;
+ --teal:#8FC9B6; --teal2:#1D332C; --danger:#F09A84; --danger2:#3A211C; --blue:#8FB3D9;
+ --shadow:0 2px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0D2A24,#123B32 60%,#1B4A3C);color:#F6F0E2;padding:1rem 1rem .7rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.12em;margin:.3em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.76em;color:#DCD2BE}
+.tabs{display:flex;gap:.3rem;padding:.55rem .8rem 0;background:var(--forest);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{font:inherit;font-size:.8em;font-weight:800;border:none;border-radius:10px 10px 0 0;padding:.5em .9em;
+ background:rgba(255,255,255,.14);color:#EDE6D6;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest)}
+main{max-width:760px;margin:0 auto;padding:.9rem .9rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.02em;color:var(--forest);margin:1.1em 0 .5em;border-bottom:2px solid var(--forest);padding-bottom:.3em}
+h3{font-size:.94em;color:var(--forest2);margin:1em 0 .4em;padding-left:.5em;border-left:3px solid var(--amber)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.6em 0}
+.card.hl{border-color:var(--amber);box-shadow:var(--shadow)}
+.badge{display:inline-block;font-size:.7em;font-weight:900;padding:.12em .55em;border-radius:99px;
+ background:var(--amber2);color:var(--amber)}
+.badge.t{background:var(--teal2);color:var(--teal)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.2em;font-size:.8em;color:var(--muted);font-weight:700}
+input,select{font:inherit;font-size:.95em;padding:.42em .5em;border:1px solid var(--rule);border-radius:9px;
+ background:var(--panel);color:var(--ink);min-width:0}
+input[type=number]{width:6.2em}
+button.primary{font:inherit;font-size:.9em;font-weight:900;background:var(--forest);color:#FBF6EA;border:none;
+ border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+button.ghost{font:inherit;font-size:.82em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:10px;padding:.5em .9em;cursor:pointer}
+button.ghost.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.92em;font-weight:800}
+td{border:1px solid var(--rule);padding:.35em .45em;vertical-align:middle}
+td.b{font-weight:800;color:var(--amber);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(185,113,44,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.meter{height:8px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.meter i{display:block;height:100%;background:var(--amber)}
+.steps{margin:.4em 0 .5em;padding-left:1.2em;font-size:.9em}
+.steps li{margin:.25em 0}
+.pill{font-size:.74em;font-weight:800;color:var(--ink2);background:rgba(128,128,128,.1);border-radius:99px;
+ padding:.2em .6em}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2em;line-height:1.8}
+@media(max-width:520px){ body{font-size:15px} main{padding:.8rem .7rem 5rem} }
+
+.q{border-bottom:1px solid var(--rule);padding:.8em 0}
+.q .qq{font-weight:800;font-size:.94em;margin-bottom:.5em}
+.q .qq b{color:var(--amber);margin-right:.4em}
+.opts{display:flex;flex-direction:column;gap:.35em}
+.opts button{font:inherit;font-size:.88em;text-align:left;padding:.5em .7em;border:1px solid var(--rule);
+ border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opts button.on{border-color:var(--forest);background:var(--teal2);font-weight:800}
+#prog{position:sticky;top:44px;background:var(--paper);padding:.4em 0;z-index:20}
+#progbar{height:6px;background:var(--rule);border-radius:99px;overflow:hidden}
+#progbar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.res .rank{font-weight:900;color:var(--amber);font-size:.8em;letter-spacing:.1em}
+.res h3{border:none;padding:0;margin:.1em 0 .3em;font-size:1.02em}
+.fixbox{background:var(--teal2);border-radius:10px;padding:.7em .8em;margin:.5em 0 0}
+.fixbox .fh{font-weight:900;color:var(--teal);font-size:.88em}
+#timer{position:fixed;left:0;right:0;bottom:0;background:var(--forest);color:#F6F0E2;padding:.7em .9em;
+ display:none;align-items:center;gap:.8em;z-index:60;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+#timer.show{display:flex}
+#tnum{font-size:1.9em;font-weight:900;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:center}
+#timer .tt{flex:1;font-size:.78em;color:#DCD2BE;line-height:1.45}
+#timer button{font:inherit;font-size:.8em;font-weight:900;border:none;border-radius:9px;padding:.5em .8em;
+ background:#D79A4E;color:#141C18;cursor:pointer}
+#timer button.g{background:rgba(255,255,255,.18);color:#F6F0E2}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">GOLF · MISS SHOT DIAGNOSER</div>
+  <h1>미스샷 자가 진단기 &amp; 처방 카드</h1>
+  <p>12개 질문 → 원인 3개 → 처방 카드 → 3분 드릴. 인터넷 없이 동작합니다.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="quiz">진단</button>
+  <button data-tab="cards">처방 카드 12장</button>
+  <button data-tab="about">쓰는 법</button>
+</div>
+<main>
+  <section class="tab on" id="tab-quiz">
+    <div id="prog"><div id="progbar"><i></i></div><div class="small" id="progtxt" style="margin-top:.3em">0 / 12 답함</div></div>
+    <div id="questions"></div>
+    <div class="row" style="margin:1em 0">
+      <button class="primary" id="btnResult">진단 결과 보기</button>
+      <button class="ghost" id="btnReset">처음부터</button>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <section class="tab" id="tab-cards">
+    <p class="small">처방 카드는 12장입니다. 원인을 모르면 진단 탭부터 하십시오. 카드마다 3분 드릴 타이머가 있습니다.</p>
+    <div id="cards"></div>
+  </section>
+
+  <section class="tab" id="tab-about">
+    <h2>쓰는 법</h2>
+    <ol class="steps">
+      <li>연습장에서 30구를 치며 공의 출발 방향과 휘는 방향을 봅니다(책 14장).</li>
+      <li>이 진단기의 12개 질문에 답합니다. 답이 애매하면 '보통'을 고릅니다.</li>
+      <li>결과에서 원인 1순위 카드만 골라 4주간 반복합니다.</li>
+      <li>3분 타이머로 드릴을 시작하고, 연습이 끝나면 미스 개수를 적습니다(책 부록 E).</li>
+    </ol>
+    <div class="card">
+      <h3>결과 읽는 법</h3>
+      <p class="small">점수 막대는 '이 원인일 가능성'의 상대값입니다. 1순위와 2순위가 10% 안쪽으로 붙어 있으면
+      둘 다 의심하십시오. 대개 1순위를 4주 고치면 2순위도 함께 줄어듭니다.</p>
+    </div>
+    <div class="card">
+      <h3>기록</h3>
+      <p class="small">답과 결과는 이 기기 브라우저에만 저장됩니다(localStorage). 서버로 보내지 않습니다.
+      브라우저에서 파일을 열면 '처음부터'를 누를 때까지 유지됩니다.</p>
+    </div>
+    <p class="small">KORENART PRESS · 골프 100타·90타 자가 진단 키트 부속 도구 · ♾️ 1회 결제 평생 소장</p>
+  </section>
+</main>
+
+<div id="timer">
+  <div id="tnum">3:00</div>
+  <div class="tt"><b id="tname">처방 카드</b><br>드릴이 끝나면 미스 개수를 적으세요.</div>
+  <button id="tstart">시작</button>
+  <button class="g" id="tclose">닫기</button>
+</div>
+
+<footer>© 2026 KORENART PRESS · 골프 100타·90타 자가 진단 키트 · 미스샷 진단기<br>
+결과는 참고 기준입니다. 통증이 있으면 연습을 멈추고 전문가와 상담하십시오.</footer>
+
+<script>
+const DATA = {"clubs": [{"id": "dr", "name": "드라이버", "short": "D", "carry": 200, "total": 220, "loft": "9–10.5°", "risk": 0.35}, {"id": "w3", "name": "3번 우드", "short": "3W", "carry": 180, "total": 196, "loft": "14–16°", "risk": 0.22}, {"id": "w5", "name": "5번 우드", "short": "5W", "carry": 165, "total": 180, "loft": "18–19°", "risk": 0.16}, {"id": "h4", "name": "4번 유틸", "short": "4U", "carry": 155, "total": 168, "loft": "21–23°", "risk": 0.13}, {"id": "i5", "name": "5번 아이언", "short": "5i", "carry": 150, "total": 161, "loft": "24–26°", "risk": 0.1}, {"id": "i6", "name": "6번 아이언", "short": "6i", "carry": 140, "total": 150, "loft": "27–29°", "risk": 0.08}, {"id": "i7", "name": "7번 아이언", "short": "7i", "carry": 130, "total": 139, "loft": "31–33°", "risk": 0.07}, {"id": "i8", "name": "8번 아이언", "short": "8i", "carry": 120, "total": 128, "loft": "35–37°", "risk": 0.06}, {"id": "i9", "name": "9번 아이언", "short": "9i", "carry": 110, "total": 117, "loft": "39–41°", "risk": 0.05}, {"id": "pw", "name": "피칭 웨지", "short": "PW", "carry": 95, "total": 100, "loft": "44–46°", "risk": 0.04}, {"id": "gw", "name": "갭 웨지", "short": "GW", "carry": 80, "total": 84, "loft": "49–52°", "risk": 0.05}, {"id": "sw", "name": "샌드 웨지", "short": "SW", "carry": 65, "total": 68, "loft": "54–56°", "risk": 0.06}, {"id": "lw", "name": "로브 웨지", "short": "LW", "carry": 50, "total": 52, "loft": "58–60°", "risk": 0.07}], "misses": [{"id": "slice", "name": "슬라이스", "en": "Slice", "tag": "오른쪽으로 휘는 공", "shape": "목표선에서 오른쪽으로 출발한 뒤 오른쪽으로 계속 더 휘며 짧게 떨어진다.", "cause_hint": "페이스가 경로보다 오른쪽으로 열린 채 임팩트", "loss": "캐리 15~30m 손실 · 페어웨이 이탈률 최대", "keys": ["face_open", "path_out_in", "weight_back"]}, {"id": "hook", "name": "훅", "en": "Hook", "tag": "왼쪽으로 감기는 공", "shape": "오른쪽에서 출발해 왼쪽으로 강하게 감긴다. 심하면 지면으로 꺼진다.", "cause_hint": "페이스가 경로보다 왼쪽으로 닫힌 채 임팩트", "loss": "거리는 남지만 방향을 잃어 왼쪽 OB·해저드", "keys": ["face_close", "path_in_out", "wrist"]}, {"id": "duff", "name": "뒤땅", "en": "Fat / Duff", "tag": "공보다 뒤를 치는 미스", "shape": "클럽 헤드가 공 앞에서 지면을 먼저 때린다. 공은 10~30m 앞으로 간다.", "cause_hint": "스윙 최저점이 공보다 뒤에 있음", "loss": "1샷 손실 + 남은 거리 30~60m 추가", "keys": ["weight_back", "ball_fwd", "early_ext"]}, {"id": "top", "name": "탑볼", "en": "Top / Thin", "tag": "공 위를 스치는 미스", "shape": "헤드 윗부분으로 공의 위쪽을 맞혀 낮게 튀어 나간다. 백스핀이 거의 없다.", "cause_hint": "스윙 최저점이 공보다 앞에 있고 상체가 일어남", "loss": "캐리 절반 · 그린을 넘겨 러프", "keys": ["early_ext", "axis_slide", "ball_fwd"]}, {"id": "shank", "name": "생크", "en": "Shank", "tag": "호젤에 맞는 미스", "shape": "호젤(힐 쪽)에 맞아 오른쪽으로 거의 직각으로 튄다.", "cause_hint": "공에 대한 거리(볼 어드레스 간격)가 가까워짐", "loss": "공이 45도 오른쪽 — OB 직행", "keys": ["early_ext", "aim", "weight_back"]}, {"id": "pull", "name": "풀", "en": "Pull", "tag": "왼쪽 직선 미스", "shape": "휘지 않고 목표보다 왼쪽으로 곧게 간다.", "cause_hint": "경로도 페이스도 왼쪽으로 정렬", "loss": "방향 손실. 거리는 유지", "keys": ["path_out_in", "aim", "face_close"]}, {"id": "push", "name": "푸시", "en": "Push", "tag": "오른쪽 직선 미스", "shape": "휘지 않고 목표보다 오른쪽으로 곧게 간다.", "cause_hint": "경로도 페이스도 오른쪽으로 정렬", "loss": "방향 손실. 거리는 유지", "keys": ["path_in_out", "aim", "face_open"]}], "causes": [{"id": "face_open", "name": "페이스 열림", "short": "페이스가 목표보다 오른쪽", "why": "왼손등이 목표를 보지 못하고 임팩트 순간 손목이 젖혀진다. 그립이 약하거나(왼손 2개 보임) 백스윙에서 왼팔이 몸에 붙어 회전이 막히면 페이스가 늦게 닫힌다.", "check": "임팩트 존에서 왼손등이 하늘을 보는지, 공 뒤 30cm 지점에서 클럽 페이스가 목표선과 평행한지 스마트폰 정면 촬영으로 확인한다.", "fix": "face_square", "w": 1.0}, {"id": "face_close", "name": "페이스 닫힘", "short": "페이스가 목표보다 왼쪽", "why": "그립이 강해(왼손 4개 보임) 어드레스부터 페이스가 닫혀 있고, 다운스윙에서 손목 로테이션이 과해 임팩트 전에 페이스가 돌아버린다.", "check": "어드레스에서 클럽 페이스 홈이 하늘을 향하는지, 왼손 엄지·검지 브이(V)가 오른어깨를 가리키는지 본다.", "fix": "grip_neutral", "w": 0.95}, {"id": "path_out_in", "name": "아웃-인 경로", "short": "클럽이 바깥에서 안으로 들어옴", "why": "백스윙에서 클럽이 몸 뒤로 가지 않고 손으로만 들어 올려지면, 다운스윙이 목표선 바깥에서 안으로 내려온다. 슬라이스·풀의 공통 뿌리다.", "check": "샤프트를 지면에 놓고 백스윙 톱에서 샤프트가 목표선과 평행한지, 다운스윙 때 오른팔꿈치가 몸 앞으로 나오는지 확인.", "fix": "path_inside", "w": 1.0}, {"id": "path_in_out", "name": "인-아웃 과다", "short": "클럽이 안에서 바깥으로 나감", "why": "오른손이 강하게 던져져 클럽이 안쪽에서 나와 목표선 오른쪽으로 나간다. 훅·푸시의 뿌리.", "check": "디보트가 오른쪽을 향하는지, 피니시에서 클럽이 목표선 왼쪽으로 감기는지 본다.", "fix": "path_inside", "w": 0.8}, {"id": "weight_back", "name": "체중 뒤 잔류", "short": "임팩트 때 무게가 오른발에 남음", "why": "백스윙에서 만든 체중 이동을 다운스윙에서 되돌리지 못한다. 뒤땅·슬라이스·생크가 함께 온다. 100타 구간에서 가장 흔한 단일 원인이다.", "check": "임팩트 후 오른발 뒤꿈치가 들렸는지, 피니시에서 배꼽이 목표를 보는지 확인. 오른발에 물집이 잡히면 이 원인이다.", "fix": "weight_front", "w": 1.1}, {"id": "ball_fwd", "name": "볼 위치 앞", "short": "공이 왼발 뒤꿈치 쪽에 있음", "why": "아이언은 공이 왼발 가운데, 드라이버는 왼발 안쪽이 기준이다. 공이 너무 앞에 있으면 최저점이 공 뒤에 남아 뒤땅이 된다.", "check": "어드레스에서 공이 셔츠 로고보다 왼쪽에 있는지. 7번 아이언 기준 공은 왼발 뒤꿈치 안쪽 5cm다.", "fix": "ball_position", "w": 0.9}, {"id": "ball_back", "name": "볼 위치 뒤", "short": "공이 오른발 쪽에 있음", "why": "공이 뒤에 있으면 어깨가 닫히고 페이스가 늦게 닫혀 오른쪽으로 밀린다. 아이언에서 푸시가 늘 나면 이 원인을 먼저 본다.", "check": "7번 아이언에서 공이 오른발 엄지 안쪽에 있는지 확인.", "fix": "ball_position", "w": 0.6}, {"id": "early_ext", "name": "얼리 익스텐션", "short": "임팩트 전에 상체가 일어남", "why": "백스윙에서 만든 척추 각도를 다운스윙에서 유지하지 못해 골반이 공 쪽으로 밀리고 상체가 일어난다. 탑볼·뒤땅·생크의 공통 원인이며 허리 통증의 원인이기도 하다.", "check": "정면에서 촬영해 어드레스와 임팩트의 머리 높이를 비교한다. 임팩트에서 머리가 3cm 이상 올라가면 이 원인이다.", "fix": "posture_wall", "w": 1.15}, {"id": "axis_slide", "name": "축 이동 과다", "short": "골반이 옆으로 미끄러짐", "why": "회전 대신 골반이 목표 쪽으로 옆으로 이동하면 임팩트가 공보다 앞에 형성되어 탑볼·푸시가 된다.", "check": "백스윙에서 오른 골반이 오른발 바깥으로 나가는지, 다운스윙에서 머리가 5cm 이상 옆으로 움직이는지 확인.", "fix": "rotation_drill", "w": 0.8}, {"id": "wrist", "name": "손목 로테이션 과다", "short": "손목을 돌려 페이스를 조작", "why": "손으로 페이스를 돌려 공을 띄우려 하면 임팩트마다 각도가 달라진다. 훅과 뒤땅이 번갈아 나오는 이유다.", "check": "어드레스에서 셋업한 손목 각도가 임팩트까지 유지되는지(손등·손목 선이 일직선) 확인.", "fix": "no_wrist", "w": 0.7}, {"id": "aim", "name": "정렬 오류", "short": "어깨·발·페이스가 목표를 벗어남", "why": "몸은 목표를 보고 있어도 어깨선이 열리거나 닫혀 있으면 스윙은 그 선을 따라간다. 슬라이스와 훅이 클럽에 따라 갈리는 이유의 절반이 여기 있다.", "check": "공 뒤에서 클럽 페이스 → 어깨 → 발 순서로 목표를 확인하고, 마지막에 눈을 들어 목표를 본다. 연습장에서 목표선에 샤프트를 눕혀 놓고 확인한다.", "fix": "aim_routine", "w": 0.85}, {"id": "tempo", "name": "급한 템포", "short": "백스윙이 짧고 다운스윙이 급함", "why": "100타 구간의 미스는 기술보다 리듬에서 온다. 백스윙 3초·다운스윙 1초의 비율이 무너지면 같은 스윙도 결과가 달라진다.", "check": "스마트폰 녹음으로 스윙 소리를 3회 측정해 백스윙:다운스윙 비율이 3:1인지 본다.", "fix": "tempo_drill", "w": 0.75}], "fixes": [{"id": "face_square", "name": "페이스 스퀘어 드릴", "target": "페이스 열림 · 생크", "time": "3분", "tools": "클럽 1자루, 스마트폰", "steps": ["어드레스 후 클럽을 들어 페이스 홈을 눈으로 확인한다.", "백스윙을 절반(9시 방향)까지만 하고 멈춘다.", "그 자리에서 왼손등이 목표선과 수직인지 확인한다. 어긋나면 그립을 다시 잡는다.", "그 상태로 천천히 임팩트까지 내려와 30cm 앞에서 멈춘다. 10회 반복."], "point": "페이스는 손이 아니라 가슴이 돌려 닫는다. 손목은 각도만 유지한다.", "dose": "매 연습 전 10회 · 2주"}, {"id": "grip_neutral", "name": "뉴트럴 그립 리셋", "target": "페이스 닫힘 · 훅", "time": "5분", "tools": "클럽, 미러", "steps": ["왼손을 클럽에 대고 손가락 3개만 보이게 잡는다(2개는 약함, 4개는 강함).", "왼손 엄지·검지 브이가 오른어깨를 가리키게 한다.", "오른손은 왼손을 덮되 손바닥이 목표를 보게 놓는다.", "약력은 10점 만점에 3점. 악력을 세게 주면 손목이 돌지 않는다."], "point": "훅은 그립을 약하게 잡아서 고치는 게 아니라, 브이 방향을 중립으로 되돌려 고친다.", "dose": "연습 전 1회 · 매 라운드 전"}, {"id": "path_inside", "name": "인사이드 아웃 경로 만들기", "target": "슬라이스 · 훅 · 풀 · 푸시", "time": "5분", "tools": "클럽, 헤드커버, 티", "steps": ["헤드커버나 티를 공 오른쪽 30cm, 목표선보다 20cm 바깥에 둔다.", "백스윙에서 클럽이 그 물건 위를 지나가지 않게 안쪽으로 들어 올린다.", "다운스윙은 오른팔꿈치를 몸 앞으로 붙이며 안쪽에서 공을 친다.", "10구 중 7구 이상 물건을 건드리지 않으면 경로가 잡힌 것."], "point": "클럽을 손으로 들어 올리면 반드시 아웃-인으로 내려온다. 어깨 회전으로 들어 올린다.", "dose": "매 연습 20구 · 4주"}, {"id": "weight_front", "name": "체중 앞으로 옮기기(스텝 스루)", "target": "체중 뒤 잔류 · 뒤땅", "time": "3분", "tools": "클럽", "steps": ["어드레스에서 오른발 뒤꿈치를 살짝 든다.", "백스윙은 평소대로, 다운스윙 시작과 동시에 오른발 뒤꿈치를 완전히 든다.", "임팩트 후 오른발 끝으로 한 걸음 앞으로 나간다.", "이 동작이 몸에 붙으면 발은 제자리에 두고 같은 느낌만 남긴다."], "point": "체중 이동은 골반의 회전으로 온다. 옆으로 미는 것이 아니다.", "dose": "매 연습 15회 · 3주"}, {"id": "ball_position", "name": "볼 위치 표준화", "target": "뒤땅 · 탑볼 · 푸시", "time": "2분", "tools": "클럽, 티", "steps": ["7번 아이언: 공을 왼발 뒤꿈치 안쪽 5cm에 둔다.", "드라이버: 공을 왼발 안쪽(발끝 선)에 두고 티를 3cm 높인다.", "웨지: 공을 오른발 쪽으로 2cm 옮겨 최저점을 공 뒤에 만든다.", "어드레스마다 같은 위치인지 티 두 개로 표시해 확인한다."], "point": "미스의 절반은 스윙이 아니라 공 위치에서 시작한다. 클럽별로 외운다.", "dose": "연습 전 1회 · 상시"}, {"id": "posture_wall", "name": "벽 짚고 자세 유지", "target": "얼리 익스텐션 · 탑볼 · 뒤땅", "time": "3분", "tools": "벽, 클럽", "steps": ["엉덩이를 벽에서 10cm 띄우고 어드레스 자세를 만든다.", "백스윙을 절반까지 하고 엉덩이가 벽에 닿는지 확인한다.", "임팩트까지 천천히 내려오며 엉덩이가 벽에서 떨어지지 않게 한다.", "10회 중 8회 성공하면 스윙 중 자세를 유지하는 감각이 생긴 것."], "point": "상체가 일어나는 것은 엉덩이가 공 쪽으로 밀린 결과다. 벽은 엉덩이를 뒤로 밀어 둔다.", "dose": "연습 전 10회 · 4주"}, {"id": "rotation_drill", "name": "골반 회전 드릴", "target": "축 이동 과다 · 탑볼", "time": "4분", "tools": "클럽, 의자", "steps": ["의자에 앉아 팔짱을 낀다.", "왼쪽 골반을 뒤로 돌려 상체를 오른쪽으로 회전한다.", "오른쪽 골반을 뒤로 돌려 상체를 왼쪽으로 회전한다.", "그 감각을 스윙에 옮긴다: 머리는 고정, 골반은 회전."], "point": "옆으로 미는 힘을 회전으로 바꾸면 헤드 스피드가 오르고 최저점이 안정된다.", "dose": "매일 20회 · 2주"}, {"id": "no_wrist", "name": "손목 고정 드릴", "target": "손목 로테이션 과다 · 훅", "time": "3분", "tools": "클럽, 오른손", "steps": ["오른손만으로 클럽을 잡는다.", "왼손으로 오른손목 위를 눌러 고정한다.", "몸통 회전만으로 30m 거리의 공을 친다.", "10회 한 뒤 양손으로 잡고 같은 느낌으로 친다."], "point": "웨지와 아이언은 손목을 쓰지 않는다. 헤드는 가슴 회전으로만 움직인다.", "dose": "매 연습 10회 · 3주"}, {"id": "aim_routine", "name": "3초 정렬 루틴", "target": "정렬 오류 · 풀 · 푸시", "time": "2분", "tools": "클럽, 샤프트", "steps": ["공 뒤 2m에서 목표를 찾아 지면에 기준점(풀잎·모래)을 찍는다.", "클럽 페이스를 그 기준점에 맞춘다.", "발·무릎·골반·어깨 순서로 평행하게 선다.", "마지막으로 눈을 들어 목표를 한 번만 본다. 두 번 보면 몸이 열린다."], "point": "정렬은 스윙 5초 전에 끝낸다. 스윙 중에는 목표를 생각하지 않는다.", "dose": "모든 샷 · 상시"}, {"id": "tempo_drill", "name": "3:1 템포 드릴", "target": "급한 템포", "time": "5분", "tools": "클럽, 메트로놈", "steps": ["메트로놈을 70bpm에 둔다.", "'1·2·3'에 백스윙, '4'에 다운스윙·임팩트.", "9번 아이언 50m 샷으로 10회 반복한다.", "같은 리듬으로 드라이버까지 거리를 늘려 간다."], "point": "거리는 힘이 아니라 리듬에서 나온다. 100타 구간에서 가장 빨리 효과가 나오는 드릴이다.", "dose": "매일 10분 · 2주"}, {"id": "wedge_clock", "name": "웨지 시계 드릴", "target": "뒤땅 · 거리 편차", "time": "10분", "tools": "웨지 3자루, 거리 측정기", "steps": ["7:30(왼팔이 7시 반) · 9:00 · 10:30 세 위치를 정한다.", "SW·GW·PW 각각 10구씩 쳐서 평균 거리를 적는다.", "세 위치 × 세 클럽 = 9개 거리를 표로 만든다.", "그 표 안의 거리는 그린에 무조건 올린다."], "point": "30~70m를 풀스윙으로 치지 않는다. 시계 위치로 거리를 만든다.", "dose": "주 2회 · 평생"}, {"id": "lag_putt", "name": "래그 퍼트 드릴", "target": "3퍼트 · 거리 감각", "time": "10분", "tools": "퍼터, 공 5개", "steps": ["홀에서 5m·10m·15m 지점에 티를 꽂는다.", "각 지점에서 5구씩, 홀 60cm 원 안에 멈추는 것을 목표로 한다.", "5구 중 4구가 원 안에 들어오면 다음 거리로 간다.", "거리별 백스윙 길이(손 위치)를 기억해 둔다."], "point": "3퍼트의 90%는 첫 퍼트가 1m를 넘겨서 생긴다. 목표는 홀이 아니라 60cm 원이다.", "dose": "라운드 전 10분 · 상시"}], "quiz": [{"id": "q1", "q": "공이 처음 출발하는 방향은?", "options": [["왼쪽으로 나간다", {"path_out_in": 2, "aim": 1, "face_close": 1}], ["정면(목표)으로 나간다", {}], ["오른쪽으로 나간다", {"path_in_out": 2, "aim": 1, "face_open": 1}]]}, {"id": "q2", "q": "공이 날아가며 어느 쪽으로 휘는가?", "options": [["왼쪽으로 강하게 감긴다", {"face_close": 3, "wrist": 1, "path_in_out": 1}], ["살짝 왼쪽으로 온다", {"face_close": 1, "path_in_out": 1}], ["거의 휘지 않는다", {}], ["살짝 오른쪽으로 간다", {"face_open": 1, "path_out_in": 1}], ["오른쪽으로 강하게 휜다", {"face_open": 3, "path_out_in": 1, "weight_back": 1}]]}, {"id": "q3", "q": "탄도 높이는?", "options": [["낮다(공이 뜨지 않는다)", {"early_ext": 2, "axis_slide": 1, "ball_fwd": 1}], ["보통이다", {}], ["높다(공이 치솟는다)", {"weight_back": 2, "ball_fwd": 1}]]}, {"id": "q4", "q": "디보트(잔디 자국)는 공 어디에서 시작하는가?", "options": [["공보다 앞에서 시작한다", {"weight_back": 1}], ["공 자리에서 시작한다", {}], ["공보다 뒤에서 시작한다", {"weight_back": 3, "ball_fwd": 2, "early_ext": 1}], ["디보트가 없다(지면을 못 친다)", {"early_ext": 3, "axis_slide": 2}]]}, {"id": "q5", "q": "디보트(또는 티샷 자국)의 방향은?", "options": [["왼쪽을 향한다", {"path_out_in": 2, "aim": 1}], ["정면이다", {}], ["오른쪽을 향한다", {"path_in_out": 2, "aim": 1}]]}, {"id": "q6", "q": "임팩트 후 체중은 어디에 있는가?", "options": [["왼발에 실려 있다", {}], ["양발에 반반이다", {"weight_back": 1}], ["오른발에 남아 있다", {"weight_back": 3}]]}, {"id": "q7", "q": "미스가 몰리는 클럽은?", "options": [["드라이버·우드", {"path_out_in": 1, "tempo": 1, "ball_fwd": 1}], ["아이언", {"ball_fwd": 2, "weight_back": 1}], ["웨지·숏게임", {"no_wrist": 1, "tempo": 1, "early_ext": 1}], ["모든 클럽에서 번갈아", {"tempo": 2, "wrist": 1}]]}, {"id": "q8", "q": "피니시 자세는?", "options": [["가슴이 목표를 보고 왼발에 서 있다", {}], ["뒤로 넘어진다", {"weight_back": 2}], ["몸이 일어서고 배가 목표를 본다", {"early_ext": 2, "axis_slide": 1}]]}, {"id": "q9", "q": "아이언 어드레스에서 공 위치는?", "options": [["왼발 뒤꿈치 쪽", {"ball_fwd": 3}], ["양발 가운데", {}], ["오른발 쪽", {"ball_back": 2}]]}, {"id": "q10", "q": "그립에서 왼손 손가락이 몇 개 보이는가?", "options": [["2개", {"face_open": 2}], ["3개", {}], ["4개", {"face_close": 2}]]}, {"id": "q11", "q": "스윙 스피드·리듬은?", "options": [["빠르고 급하다", {"tempo": 3}], ["보통이다", {}], ["느리고 힘이 없다", {"weight_back": 1, "early_ext": 1}]]}, {"id": "q12", "q": "가장 자주 나오는 미스 두 가지를 고르면?", "options": [["오른쪽으로 휜다", {"face_open": 2, "path_out_in": 2}], ["왼쪽으로 감긴다", {"face_close": 2, "path_in_out": 2}], ["땅을 먼저 친다", {"weight_back": 2, "ball_fwd": 2}], ["공 위를 친다", {"early_ext": 2, "axis_slide": 2}], ["오른쪽으로 튄다(생크)", {"early_ext": 2, "aim": 2}]]}]};
+
+/* ---------- 계산: data.py와 같은 식 ---------- */
+function scoreAnswers(answers){
+  const pts = {};
+  DATA.quiz.forEach(q=>{
+    const pick = answers[q.id];
+    if(pick===undefined || pick===null) return;
+    const opt = q.options[pick];
+    if(!opt) return;
+    Object.entries(opt[1]).forEach(([k,v])=>{ pts[k]=(pts[k]||0)+v; });
+  });
+  const total = Object.values(pts).reduce((a,b)=>a+b,0);
+  const ranked = DATA.causes.map(c=>({id:c.id,name:c.name,short:c.short,score:pts[c.id]||0,
+      fix:c.fix,why:c.why,check:c.check}))
+    .filter(c=>c.score>0)
+    .sort((a,b)=> b.score-a.score || (DATA.causes.find(x=>x.id===a.id).w*-1) - (DATA.causes.find(x=>x.id===b.id).w*-1));
+  return {total, ranked, share: ranked.map(c=> total? Math.round(c.score/total*100):0) };
+}
+
+let answers = {};
+const KEY='golf90_diag_v1';
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({answers})); }catch(e){} }
+function load(){
+  try{ const raw=localStorage.getItem(KEY); if(raw){ const j=JSON.parse(raw); answers=j.answers||{}; } }catch(e){}
+}
+
+const qbox=document.getElementById('questions');
+function renderQuiz(){
+  qbox.innerHTML = DATA.quiz.map((q,qi)=>{
+    const opts = q.options.map((o,oi)=>
+      `<button data-q="${q.id}" data-o="${oi}" class="${answers[q.id]===oi?'on':''}">${o[0]}</button>`).join('');
+    return `<div class="q"><div class="qq"><b>Q${qi+1}</b>${q.q}</div><div class="opts">${opts}</div></div>`;
+  }).join('');
+  qbox.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      answers[b.dataset.q]=Number(b.dataset.o); save();
+      b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      updateProg();
+    };
+  });
+}
+function updateProg(){
+  const n=Object.keys(answers).length;
+  document.getElementById('progtxt').textContent = n+' / '+DATA.quiz.length+' 답함';
+  document.querySelector('#progbar i').style.width = (n/DATA.quiz.length*100)+'%';
+}
+
+function fixCard(fid, tag='처방 카드'){
+  const f = DATA.fixes.find(x=>x.id===fid);
+  if(!f) return '';
+  const steps = f.steps.map(s=>`<li>${s}</li>`).join('');
+  return `<div class="fixbox"><div class="fh">${tag} · ${f.name} <span class="pill">${f.time}</span></div>
+    <ol class="steps">${steps}</ol>
+    <div class="small"><b>핵심</b> — ${f.point}<br><b>연습량</b> — ${f.dose}</div>
+    <div class="row" style="margin-top:.5em"><button class="ghost" onclick="startTimer('${f.name}')">3분 드릴 타이머</button></div></div>`;
+}
+
+function showResult(){
+  const n=Object.keys(answers).length;
+  if(n < 6){ document.getElementById('result').innerHTML =
+    '<div class="card"><b>답이 '+n+'개뿐입니다.</b> 최소 6개는 답해야 결과가 나옵니다.</div>'; return; }
+  const r = scoreAnswers(answers);
+  const top = r.ranked.slice(0,3);
+  const maxScore = top.length? top[0].score : 1;
+  const head = `<h2>진단 결과 — 원인 ${top.length}개</h2>
+    <p class="small">${n}개 답 기준. 점수는 상대값이며, 1순위부터 4주씩 하나씩 고치십시오.</p>`;
+  const body = top.map((c,i)=>{
+    const f=DATA.fixes.find(x=>x.id===c.fix);
+    const pct = Math.round(c.score/maxScore*100);
+    return `<div class="card res ${i===0?'hl':''}">
+      <div class="rank">${i+1}순위 · ${c.score}점</div>
+      <h3>${c.name}</h3>
+      <div class="small">${c.short}</div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+      <p class="small"><b>왜</b> — ${c.why}</p>
+      <p class="small"><b>셀프 체크</b> — ${c.check}</p>
+      ${fixCard(c.fix, (i===0?'우선 처방':'함께 볼 처방'))}
+    </div>`;
+  }).join('');
+  document.getElementById('result').innerHTML = head + body +
+    `<div class="card"><b>다음 단계</b> — 1순위 처방 카드를 4주간 주 3회, 연습 전 10회씩. 4주 뒤 같은 30구 진단 루틴으로 미스 개수를 비교하십시오.</div>`;
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- 3분 타이머 ---------- */
+let tLeft=180, tId=null, tRunning=false;
+const tEl=document.getElementById('tnum'), timer=document.getElementById('timer');
+function paint(){
+  const m=Math.floor(tLeft/60), s=tLeft%60;
+  tEl.textContent = m+':'+String(s).padStart(2,'0');
+  document.getElementById('tstart').textContent = tRunning? '일시정지':'시작';
+}
+window.startTimer=function(name){
+  tLeft=180; tRunning=false; if(tId) clearInterval(tId); tId=null;
+  document.getElementById('tname').textContent = name||'처방 카드';
+  timer.classList.add('show'); paint();
+  setTimeout(()=>{ if(!tRunning) toggleTimer(); }, 150);
+};
+function toggleTimer(){
+  if(tRunning){ clearInterval(tId); tId=null; tRunning=false; paint(); return; }
+  if(tLeft<=0) tLeft=180;
+  tRunning=true; paint();
+  tId=setInterval(()=>{ tLeft-=1; if(tLeft<=0){ tLeft=0; clearInterval(tId); tId=null; tRunning=false;
+    tEl.textContent='끝'; } else paint(); },1000);
+}
+document.getElementById('tstart').onclick=toggleTimer;
+document.getElementById('tclose').onclick=()=>{ timer.classList.remove('show'); if(tId) clearInterval(tId); tId=null; tRunning=false; };
+
+/* ---------- 처방 카드 탭 ---------- */
+document.getElementById('cards').innerHTML = DATA.fixes.map((f,i)=>{
+  const steps=f.steps.map(s=>`<li>${s}</li>`).join('');
+  return `<div class="card"><div class="row" style="justify-content:space-between">
+      <b>${i+1}. ${f.name}</b><span class="pill">${f.time}</span></div>
+    <div class="small" style="margin:.3em 0 .4em">대상 — ${f.target} · 도구 — ${f.tools}</div>
+    <ol class="steps">${steps}</ol>
+    <div class="small"><b>핵심</b> — ${f.point}<br><b>연습량</b> — ${f.dose}</div>
+    <div class="row" style="margin-top:.5em"><button class="ghost" onclick="startTimer('${f.name}')">3분 타이머</button></div>
+    </div>`;
+}).join('');
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+document.getElementById('btnResult').onclick=showResult;
+document.getElementById('btnReset').onclick=()=>{
+  answers={}; save(); renderQuiz(); updateProg(); document.getElementById('result').innerHTML='';
+};
+
+load(); renderQuiz(); updateProg();
+if(Object.keys(answers).length>0) showResult();
+
+/* 검증용 */
+window.DIAG={score:scoreAnswers, get answers(){return answers;}};
+</script>
+</body>
+</html>

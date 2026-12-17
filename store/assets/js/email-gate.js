@@ -65,12 +65,20 @@
     'Free-HazmatInd-2027-CBT15': '위험물산업기사 CBT 맛보기',
     'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기',
     'Free-CompTIA-APlus-Core2-2027-CBT15': 'CompTIA A+ Core 2 맛보기',
-    'Free-TOEIC-2027-CBT15-ZH': 'TOEIC 850 번체중문 CBT 맛보기'
+    'Free-TOEIC-2027-CBT15-ZH': 'TOEIC 850 번체중문 CBT 맛보기',
+    'Free-Golf-90Kit': '골프 100타·90타 자가 진단 체험판',
+    'Free-UsedCar-Check': '중고차 3분 현장 점검 체험판'
   };
 
   // Free sample → paid main product (upsell shown on the download-complete screen).
   // Generated from each paid product page (title, list price, launch price, one-line spec).
   var UPSELL = {
+    'Free-Golf-90Kit': {
+      ko: {"t": "골프 100타·90타 자가 진단 & 코스 매니지먼트 키트", "s": "미스샷 12원인 진단 · 처방 카드 12장 · 홀별 클럽 전략 · 10타 배분표 · WHS·신페리오 — 본책 A4 58쪽 + 큰글씨 148쪽 + 오프라인 진단기 2종", "w": "정가 ₩19,000", "n": "₩4,900", "d": "58", "u": "https://korenart.kr/store/p/ko/golf-90-kit.html", "b": "https://litt.ly/solobiztools/sale/sqrDI9y"},
+    },
+    'Free-UsedCar-Check': {
+      ko: {"t": "중고차 현장 점검·수리비 계산 키트", "s": "3분 점검 40항목 자동 판정 · 침수 흔적 12곳 · 판금 12지점 · 성능기록부 대조 · 취득세·공채까지 총비용 — 본책 A4 59쪽 + 큰글씨 147쪽 + 오프라인 도구 2종", "w": "정가 ₩19,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/used-car-check.html", "b": "https://litt.ly/solobiztools/sale/JusulTn"},
+    },
     'Free-JeonseShield-2027-Kit': {
       ko: {"t": "2027 전세·월세 계약 특약 & 보증금 지킴이 실전 키트", "s": "특약 25선 원문 · 내용증명 5종 · 깡통전세 위험도·최우선변제금 계산기 · 계약 당일 체크리스트 — 본책 56쪽 + 오프라인 HTML 키트 4기능", "w": "정가 ₩18,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/jeonse-shield-kit.html", "b": "https://litt.ly/solobiztools/sale/pqvswoL"},
     },

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2A24">
+<title>홀 전략 · 스코어카드 · 핸디캡 계산기 — 골프 100타·90타 진단 키트</title>
+<meta name="description" content="파3·파4·파5 홀별 클럽과 타수 전략, 기대 타수 계산, 18홀 스코어카드 감사, WHS·신페리오 핸디캡 계산기. 인터넷 없이 동작.">
+<style>
+:root{
+ --paper:#FCFAF4; --panel:#FFFDF7; --ink:#16211D; --ink2:#37443D; --muted:#6B6659;
+ --rule:#DDD6C6; --forest:#123B32; --forest2:#1D5B4C; --amber:#B9712C; --amber2:#F6E7D2;
+ --teal:#2C6B5E; --teal2:#E7F0EC; --danger:#A6321F; --danger2:#F8E4DE; --blue:#2F5D8A;
+ --shadow:0 2px 14px rgba(18,59,50,.10);
+}
+body.dark{
+ --paper:#101713; --panel:#17211C; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#33403A; --forest:#9FD3BE; --forest2:#BFE3D2; --amber:#E7A659; --amber2:#3A2A1A;
+ --teal:#8FC9B6; --teal2:#1D332C; --danger:#F09A84; --danger2:#3A211C; --blue:#8FB3D9;
+ --shadow:0 2px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0D2A24,#123B32 60%,#1B4A3C);color:#F6F0E2;padding:1rem 1rem .7rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.12em;margin:.3em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.76em;color:#DCD2BE}
+.tabs{display:flex;gap:.3rem;padding:.55rem .8rem 0;background:var(--forest);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{font:inherit;font-size:.8em;font-weight:800;border:none;border-radius:10px 10px 0 0;padding:.5em .9em;
+ background:rgba(255,255,255,.14);color:#EDE6D6;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--forest)}
+main{max-width:760px;margin:0 auto;padding:.9rem .9rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.02em;color:var(--forest);margin:1.1em 0 .5em;border-bottom:2px solid var(--forest);padding-bottom:.3em}
+h3{font-size:.94em;color:var(--forest2);margin:1em 0 .4em;padding-left:.5em;border-left:3px solid var(--amber)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.6em 0}
+.card.hl{border-color:var(--amber);box-shadow:var(--shadow)}
+.badge{display:inline-block;font-size:.7em;font-weight:900;padding:.12em .55em;border-radius:99px;
+ background:var(--amber2);color:var(--amber)}
+.badge.t{background:var(--teal2);color:var(--teal)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.2em;font-size:.8em;color:var(--muted);font-weight:700}
+input,select{font:inherit;font-size:.95em;padding:.42em .5em;border:1px solid var(--rule);border-radius:9px;
+ background:var(--panel);color:var(--ink);min-width:0}
+input[type=number]{width:6.2em}
+button.primary{font:inherit;font-size:.9em;font-weight:900;background:var(--forest);color:#FBF6EA;border:none;
+ border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+button.ghost{font:inherit;font-size:.82em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:10px;padding:.5em .9em;cursor:pointer}
+button.ghost.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.92em;font-weight:800}
+td{border:1px solid var(--rule);padding:.35em .45em;vertical-align:middle}
+td.b{font-weight:800;color:var(--amber);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(185,113,44,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.meter{height:8px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.meter i{display:block;height:100%;background:var(--amber)}
+.steps{margin:.4em 0 .5em;padding-left:1.2em;font-size:.9em}
+.steps li{margin:.25em 0}
+.pill{font-size:.74em;font-weight:800;color:var(--ink2);background:rgba(128,128,128,.1);border-radius:99px;
+ padding:.2em .6em}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2em;line-height:1.8}
+@media(max-width:520px){ body{font-size:15px} main{padding:.8rem .7rem 5rem} }
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.plan{background:var(--teal2);border-radius:12px;padding:.8em .9em;margin:.6em 0}
+.plan.hl{background:var(--amber2);border:1px solid var(--amber)}
+.plan .ph{font-weight:900;color:var(--forest);font-size:.95em}
+.plan .pt{font-size:1.7em;font-weight:900;color:var(--amber);line-height:1.1}
+.chain{display:flex;flex-wrap:wrap;gap:.35em;margin:.5em 0 0;align-items:center}
+.chain span{font-size:.8em;font-weight:800;background:var(--panel);border:1px solid var(--rule);
+ border-radius:8px;padding:.28em .5em}
+.chain i{color:var(--muted);font-style:normal;font-size:.8em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5em;margin:.6em 0}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:.55em .7em}
+.kpi b{display:block;font-size:1.25em;color:var(--forest);line-height:1.2}
+.kpi span{font-size:.72em;color:var(--muted);font-weight:700}
+.cardtable td{padding:.22em .3em}
+.cardtable input{width:100%;padding:.25em .3em;font-size:.95em;border-radius:7px}
+.cardtable select{padding:.25em .2em;font-size:.95em;border-radius:7px}
+@media(max-width:560px){
+ .cardtable{font-size:.74em}
+ .cardtable th{padding:.34em .18em;font-size:.86em}
+ .cardtable td{padding:.2em .16em}
+ .cardtable input,.cardtable select{font-size:.95em;padding:.3em .1em;border-radius:6px;text-align:center}
+ .cardtable input[type=checkbox]{width:1.05em;height:1.05em}
+}
+.chk{width:1.15em;height:1.15em;accent-color:#1D5B4C}
+.hint{font-size:.76em;color:var(--muted);line-height:1.6;margin:.3em 0 .6em}
+details{margin:.6em 0;border:1px solid var(--rule);border-radius:10px;padding:.5em .7em;background:var(--panel)}
+summary{cursor:pointer;font-weight:800;font-size:.9em;color:var(--forest2)}
+.clubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.4em;margin-top:.5em}
+.clubgrid .field input{width:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">GOLF · HOLE STRATEGY &amp; SCORECARD</div>
+  <h1>홀 전략 · 스코어카드 · 핸디캡 계산기</h1>
+  <p>파3·파4·파5 클럽 선택, 기대 타수, 18홀 감사, WHS·신페리오. 인터넷 없이 동작합니다.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="hole">홀 전략</button>
+  <button data-tab="card">스코어카드</button>
+  <button data-tab="hcp">핸디캡</button>
+  <button data-tab="help">쓰는 법</button>
+</div>
+<main>
+  <!-- ---------------- 홀 전략 ---------------- -->
+  <section class="tab on" id="tab-hole">
+    <h2>홀 전략 — 클럽과 목표 타수</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field">파
+          <div class="row" style="gap:.3em">
+            <button class="ghost" data-par="3">파3</button>
+            <button class="ghost on" data-par="4">파4</button>
+            <button class="ghost" data-par="5">파5</button>
+          </div>
+        </div>
+        <div class="field">홀 길이 (m)<input type="number" id="len" value="360" min="60" max="620" step="5"></div>
+        <div class="field">위험도
+          <select id="risk"></select>
+        </div>
+        <div class="field">목표
+          <select id="target">
+            <option value="100">100타</option>
+            <option value="90" selected>90타</option>
+            <option value="85">85타</option>
+          </select>
+        </div>
+      </div>
+      <div class="hint" id="holeHint"></div>
+      <details>
+        <summary>내 클럽 거리 (캐리, m)</summary>
+        <div class="clubgrid" id="clubgrid"></div>
+        <div class="row" style="margin-top:.5em"><button class="ghost" id="clubReset">표준값으로</button></div>
+      </details>
+    </div>
+
+    <div id="plans"></div>
+
+    <div class="card">
+      <h3>이 홀에서 지킬 것</h3>
+      <p class="small" id="rules"></p>
+      <div class="hint" id="mside"></div>
+    </div>
+  </section>
+
+  <!-- ---------------- 스코어카드 ---------------- -->
+  <section class="tab" id="tab-card">
+    <h2>18홀 스코어카드 감사</h2>
+    <p class="hint">파·타수·퍼트·벌타만 적어도 감사가 됩니다. 목표를 고르면 홀별 목표 타수가 함께 표시됩니다.</p>
+    <div class="row" style="margin:.4em 0">
+      <div class="field">코스 이름<input type="text" id="course" placeholder="예: 청남" style="width:8em"></div>
+      <div class="field">목표
+        <select id="cardTarget"><option value="100">100타</option><option value="90" selected>90타</option><option value="85">85타</option></select>
+      </div>
+      <button class="ghost" id="cardSave">저장</button>
+      <button class="ghost" id="cardReset">초기화</button>
+    </div>
+    <div class="twrap"><table class="cardtable" id="cardtable"></table></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card" id="audit"></div>
+    <p class="hint">기록은 이 기기 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <!-- ---------------- 핸디캡 ---------------- -->
+  <section class="tab" id="tab-hcp">
+    <h2>핸디캡 — WHS</h2>
+    <p class="hint">차등 = (타수 − 코스 레이팅) × 113 ÷ 슬로프. 라운드 수에 따라 최저 차등 몇 개의 평균을 씁니다.</p>
+    <div class="twrap"><table id="hcpTable"></table></div>
+    <div class="row" style="margin:.5em 0"><button class="primary" id="hcpCalc">지수 계산</button>
+      <button class="ghost" id="hcpReset">초기화</button></div>
+    <div id="hcpOut"></div>
+
+    <h2>신페리오</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field">총타수<input type="number" id="pTotal" value="95" min="60" max="160"></div>
+        <div class="field">12홀 합계<input type="number" id="p12" value="61" min="30" max="120"></div>
+        <button class="primary" id="pCalc">계산</button>
+      </div>
+      <div id="pOut" style="margin-top:.6em"></div>
+      <p class="hint">환산 = 12홀 합계 × 1.5 · 핸디캡 = (환산 − 72) × 0.8 · 네트 = 총타수 − 핸디캡</p>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-help">
+    <h2>쓰는 법</h2>
+    <ol class="steps">
+      <li><b>라운드 전</b> — 홀 전략 탭에서 18홀의 파와 길이를 넣고 티샷 클럽과 목표 타수를 적습니다.</li>
+      <li><b>라운드 후</b> — 스코어카드 탭에 타수·퍼트·벌타를 넣으면 감사와 다음 목표가 나옵니다.</li>
+      <li><b>핸디캡</b> — WHS 탭에 라운드 3개 이상을 넣으면 지수를, 신페리오는 12홀 합계로 계산합니다.</li>
+    </ol>
+    <div class="card">
+      <h3>계산 기준</h3>
+      <p class="small">기대 타수 = 1 + (그린까지 남은 거리의 기대 타수) + 클럽 위험 가산. 위험 가산은 드라이버 0.35,
+      3번 우드 0.22, 5번 우드 0.16, 유틸 0.13, 아이언 0.10 이하, 웨지 0.04~0.07이며 위험도(넓음 0.5·보통 1.0·좁음 1.6)를 곱합니다.
+      25~45m 구간에 정확히 맞는 클럽이 없으면 하프 웨지 구간으로 보고 0.2타를 더합니다.</p>
+    </div>
+    <p class="small">KORENART PRESS · 골프 100타·90타 자가 진단 키트 부속 도구 · ♾️ 1회 결제 평생 소장</p>
+  </section>
+</main>
+<footer>© 2026 KORENART PRESS · 골프 100타·90타 자가 진단 키트 · 홀 전략 계산기<br>
+기대 타수는 평균값입니다. 실제 클럽 선택은 바람·경사·그린 상태를 함께 보십시오.</footer>
+
+<script>
+const DATA = {"clubs": [{"id": "dr", "name": "드라이버", "short": "D", "carry": 200, "total": 220, "loft": "9–10.5°", "risk": 0.35}, {"id": "w3", "name": "3번 우드", "short": "3W", "carry": 180, "total": 196, "loft": "14–16°", "risk": 0.22}, {"id": "w5", "name": "5번 우드", "short": "5W", "carry": 165, "total": 180, "loft": "18–19°", "risk": 0.16}, {"id": "h4", "name": "4번 유틸", "short": "4U", "carry": 155, "total": 168, "loft": "21–23°", "risk": 0.13}, {"id": "i5", "name": "5번 아이언", "short": "5i", "carry": 150, "total": 161, "loft": "24–26°", "risk": 0.1}, {"id": "i6", "name": "6번 아이언", "short": "6i", "carry": 140, "total": 150, "loft": "27–29°", "risk": 0.08}, {"id": "i7", "name": "7번 아이언", "short": "7i", "carry": 130, "total": 139, "loft": "31–33°", "risk": 0.07}, {"id": "i8", "name": "8번 아이언", "short": "8i", "carry": 120, "total": 128, "loft": "35–37°", "risk": 0.06}, {"id": "i9", "name": "9번 아이언", "short": "9i", "carry": 110, "total": 117, "loft": "39–41°", "risk": 0.05}, {"id": "pw", "name": "피칭 웨지", "short": "PW", "carry": 95, "total": 100, "loft": "44–46°", "risk": 0.04}, {"id": "gw", "name": "갭 웨지", "short": "GW", "carry": 80, "total": 84, "loft": "49–52°", "risk": 0.05}, {"id": "sw", "name": "샌드 웨지", "short": "SW", "carry": 65, "total": 68, "loft": "54–56°", "risk": 0.06}, {"id": "lw", "name": "로브 웨지", "short": "LW", "carry": 50, "total": 52, "loft": "58–60°", "risk": 0.07}], "risk": [["wide", "넓음 — 페어웨이 40m 이상", 0.5], ["normal", "보통 — 페어웨이 30m 안팎", 1.0], ["narrow", "좁음 — 25m 이하·OB 인접", 1.6]], "expect": [[0, 10, 2.5], [10, 30, 2.7], [30, 50, 2.9], [50, 70, 3.1], [70, 100, 3.3], [100, 130, 3.6], [130, 160, 3.9], [160, 190, 4.2], [190, 220, 4.6], [220, 260, 5.0], [260, 300, 5.6], [300, 999, 6.3]], "perio": [12, 1.5, 72.0, 0.8], "miss_side": [["왼쪽에 벙커·해저드", "핀 오른쪽 8m", "왼쪽으로 밀리면 벙커, 오른쪽은 그린이 넓다"], ["오른쪽에 벙커·해저드", "핀 왼쪽 8m", "오른쪽 미스는 벙커, 왼쪽은 칩으로 붙인다"], ["앞쪽에 벙커", "핀 뒤 5m", "짧으면 벙커, 길면 러프 — 길게 치는 것이 낫다"], ["뒤쪽에 벙커", "핀 앞 5m", "길면 벙커, 짧으면 그린 앞 — 짧게 치는 것이 낫다"]], "par3": [[100, 130, "9번~PW 풀샷", "핀 중앙, 그린 중앙"], [130, 160, "7~8번", "그린 가운데, 핀 무시"], [160, 185, "5~6번", "그린 앞 가장자리"], [185, 210, "4번 유틸·5번 우드", "그린 왼쪽·오른쪽 넓은 쪽"]], "par4": [[280, 330, "5번 우드·4번 유틸", "2온보다 3온 계획 — 100m 남기는 두 번째 샷"], [330, 370, "드라이버 또는 3번 우드", "2온 가능 · 페어웨이 중앙"], [370, 400, "드라이버", "2온은 보너스, 기본은 그린 앞 30m"], [400, 440, "드라이버", "3온 확정 — 두 번째 샷은 150m 남기는 클럽"]], "par5": [[430, 470, "드라이버", "2온 노리지 않는다 — 3타째 100m 이내"], [470, 510, "드라이버", "3온 확정 — 2타째 180m 지점"], [510, 560, "드라이버·3번 우드", "3온 + 보기 허용 — 2타째 150m"]]};
+
+/* ---------- 계산: data.py와 같은 식 ---------- */
+function expectStrokes(rem){
+  if(rem<=2) return 2.0;
+  for(const b of DATA.expect){ if(rem>=b[0] && rem<b[1]) return b[2]; }
+  return 5.6;
+}
+function riskFactor(key){
+  const r=DATA.risk.find(x=>x[0]===key); return r? r[2] : 1.0;
+}
+let CLUBS = DATA.clubs.map(c=>({...c}));
+function planOptions(length, riskKey){
+  const rf=riskFactor(riskKey);
+  const opts=[];
+  const eligible=CLUBS.filter(c=>c.carry<=length+3);
+  if(!eligible.length) return [];
+  const floor=Math.max(...eligible.map(c=>c.carry))*0.7;
+  for(const c of eligible){
+    if(c.carry < floor) continue;
+    const rem=Math.max(0,length-c.carry);
+    const e=expectStrokes(rem);
+    let pen=c.risk*rf;
+    const near=Math.min(...CLUBS.map(x=>Math.abs(x.carry-rem)));
+    if(rem>=25 && rem<=45 && near>12) pen+=0.2;
+    opts.push({club:c.short,name:c.name,carry:c.carry,remaining:Math.round(rem),expect:e,
+      risk:Math.round(c.risk*rf*100)/100, total:Math.round((1+e+pen)*100)/100});
+  }
+  opts.sort((a,b)=> a.total-b.total || a.risk-b.risk);
+  return opts;
+}
+function planChain(length, teeShort){
+  const byS={}; CLUBS.forEach(c=>{ byS[c.short]=c; byS[c.id]=c; });
+  const steps=[]; let rem=length, club=byS[teeShort]||null;
+  for(let i=0;i<5;i++){
+    if(rem<=2) break;
+    if(!club){
+      const cand=CLUBS.filter(c=>c.carry<=rem+3 && c.id!=='dr');
+      club = cand.length? cand.reduce((a,b)=>a.carry>b.carry?a:b) : CLUBS[CLUBS.length-1];
+    }
+    steps.push({club:club.short, carry:club.carry, remaining:Math.max(0,Math.round(rem-club.carry))});
+    rem=Math.max(0,rem-club.carry); club=null;
+  }
+  return steps;
+}
+function differential(score,cr,slope){ return Math.round((score-cr)*113/slope*10)/10; }
+function handicapIndex(diffs){
+  const d=[...diffs].sort((a,b)=>a-b), n=d.length;
+  if(n<3) return null;
+  let k = n<=5?1 : n<=8?2 : n<=11?3 : n<=14?4 : n<=16?5 : n<=18?6 : n===19?7 : 8;
+  k=Math.min(k,n);
+  return Math.round(d.slice(0,k).reduce((a,b)=>a+b,0)/k*10)/10;
+}
+function perio(sum12, total){
+  const conv=sum12*DATA.perio[1];
+  const h=(conv-DATA.perio[2])*DATA.perio[3];
+  return {conv:Math.round(conv*10)/10, hcp:Math.round(h*10)/10, net:Math.round((total-h)*10)/10};
+}
+function holeTargets(pars, sis, target){
+  const over=target-pars.reduce((a,b)=>a+b,0);
+  return pars.map((p,i)=>{
+    const si=sis[i];
+    let add=0;
+    if(over<=0) add=0;
+    else if(over<=18) add = si<=over?1:0;
+    else add = 1 + (si<=(over-18)?1:0);
+    return p+add;
+  });
+}
+
+/* ---------- 홀 전략 UI ---------- */
+let par=4, riskKey='normal';
+const riskSel=document.getElementById('risk');
+riskSel.innerHTML = DATA.risk.map(r=>`<option value="${r[0]}"${r[0]==='normal'?' selected':''}>${r[1]}</option>`).join('');
+riskSel.onchange=()=>{ riskKey=riskSel.value; renderPlans(); };
+document.querySelectorAll('[data-par]').forEach(b=>{
+  b.onclick=()=>{
+    par=Number(b.dataset.par);
+    document.querySelectorAll('[data-par]').forEach(x=>x.classList.toggle('on',x===b));
+    const len=document.getElementById('len');
+    if(par===3 && Number(len.value)>220) len.value=165;
+    if(par===4 && (Number(len.value)<250||Number(len.value)>460)) len.value=370;
+    if(par===5 && Number(len.value)<420) len.value=500;
+    renderPlans();
+  };
+});
+document.getElementById('len').oninput=renderPlans;
+document.getElementById('target').onchange=renderPlans;
+
+const clubgrid=document.getElementById('clubgrid');
+function renderClubs(){
+  clubgrid.innerHTML = CLUBS.map((c,i)=>`<label class="field">${c.short}
+    <input type="number" data-i="${i}" value="${c.carry}" min="20" max="300" step="5"></label>`).join('');
+  clubgrid.querySelectorAll('input').forEach(inp=>{
+    inp.oninput=()=>{ const i=Number(inp.dataset.i); CLUBS[i].carry=Number(inp.value)||CLUBS[i].carry; renderPlans(); };
+  });
+}
+document.getElementById('clubReset').onclick=()=>{ CLUBS=DATA.clubs.map(c=>({...c})); renderClubs(); renderPlans(); };
+
+function bandText(p, len){
+  const bands = p===3? DATA.par3 : p===4? DATA.par4 : DATA.par5;
+  const b = bands.find(x=> len>=x[0] && len<x[1]);
+  return b? `${b[2]} — ${b[3]}` : '';
+}
+function renderPlans(){
+  const len=Number(document.getElementById('len').value)||360;
+  const target=Number(document.getElementById('target').value);
+  const opts=planOptions(len, riskKey).slice(0,3);
+  const goal90 = par + (target===90?1: target===100?2: 1);
+  const over = target-72;
+  const add = over<=18 ? 1 : 2;
+  const goal = par + (target===90?1 : target===100?2 : 1);
+  document.getElementById('holeHint').innerHTML =
+    `${len}m · ${bandText(par,len)}`;
+  if(!opts.length){ document.getElementById('plans').innerHTML='<div class="card">홀 길이를 확인하십시오.</div>'; return; }
+  const cards = opts.map((o,i)=>{
+    const chain=planChain(len, o.club);
+    const chainHtml = chain.map((s,j)=>
+      `<span>${j+1}타 ${s.club} ${s.carry}m</span>` + (s.remaining>0? `<i>→</i>`:'')).join('')
+      + (chain.length? '' : '');
+    return `<div class="plan ${i===0?'hl':''}">
+      <div class="row" style="justify-content:space-between">
+        <div class="ph">${i===0?'권장':'대안'} · ${o.name} ${o.carry}m</div>
+        <div class="pt">${o.total.toFixed(2)}</div>
+      </div>
+      <div class="small">남은 거리 ${o.remaining}m · 기대 타수 ${o.expect} + 위험 ${o.risk.toFixed(2)}</div>
+      <div class="chain">${chainHtml}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('plans').innerHTML = cards;
+  const tGoal = target===90? par+1 : target===100? (par+2) : par+1;
+  document.getElementById('rules').innerHTML =
+    `이 홀 목표 <b>${tGoal}타</b> (${target}타 페이스 기준) · 예상 ${opts[0].total.toFixed(1)}타`;
+  document.getElementById('mside').textContent =
+    '미스 사이드 — 위험(벙커·해저드) 반대쪽 8m를 겨냥하고, 클럽은 그 겨냥점까지 거리로 고릅니다.';
+}
+
+/* ---------- 스코어카드 ---------- */
+const HOLE_SI=[7,15,3,1,11,5,9,13,17,4,12,18,2,6,14,10,8,16];
+let card={pars:Array(18).fill(4), strokes:Array(18).fill(0), putts:Array(18).fill(0),
+           pens:Array(18).fill(0), fw:Array(18).fill(false), gir:Array(18).fill(false)};
+const CARD_KEY='golf90_card_v1';
+function cardSave(){ try{ localStorage.setItem(CARD_KEY, JSON.stringify(card)); }catch(e){} }
+function cardLoad(){
+  try{ const raw=localStorage.getItem(CARD_KEY); if(raw){ const j=JSON.parse(raw);
+    if(j && j.pars && j.pars.length===18) card=j; } }catch(e){}
+}
+function renderCard(){
+  const t=document.getElementById('cardtable');
+  let head='<tr><th>홀</th><th>SI</th><th>파</th><th>타수</th><th>퍼트</th><th>벌타</th><th>FW</th><th>GIR</th><th>목표</th></tr>';
+  const targets=holeTargets(card.pars, HOLE_SI, Number(document.getElementById('cardTarget').value));
+  let rows='';
+  for(let i=0;i<18;i++){
+    rows += `<tr><td class="b">${i+1}</td><td>${HOLE_SI[i]}</td>
+      <td><select data-k="pars" data-i="${i}">${[3,4,5].map(v=>`<option value="${v}"${card.pars[i]===v?' selected':''}>${v}</option>`).join('')}</select></td>
+      <td><input type="number" data-k="strokes" data-i="${i}" value="${card.strokes[i]||''}" min="1" max="20"></td>
+      <td><input type="number" data-k="putts" data-i="${i}" value="${card.putts[i]||''}" min="0" max="8"></td>
+      <td><input type="number" data-k="pens" data-i="${i}" value="${card.pens[i]||''}" min="0" max="4"></td>
+      <td><input type="checkbox" class="chk" data-k="fw" data-i="${i}" ${card.fw[i]?'checked':''}></td>
+      <td><input type="checkbox" class="chk" data-k="gir" data-i="${i}" ${card.gir[i]?'checked':''}></td>
+      <td>${targets[i]}</td></tr>`;
+  }
+  t.innerHTML = head+rows;
+  t.querySelectorAll('input,select').forEach(el=>{
+    el.onchange=()=>{
+      const k=el.dataset.k, i=Number(el.dataset.i);
+      if(k==='fw'||k==='gir') card[k][i]=el.checked;
+      else card[k][i]=Number(el.value)||0;
+      cardSave(); renderCard(); renderAudit();
+    };
+  });
+  renderAudit();
+}
+function renderAudit(){
+  const pars=card.pars, st=card.strokes, pu=card.putts, pe=card.pens;
+  const played=st.map((s,i)=>s>0?i:-1).filter(i=>i>=0);
+  const total=played.reduce((a,i)=>a+st[i],0);
+  const parSum=played.reduce((a,i)=>a+pars[i],0);
+  const puttSum=played.reduce((a,i)=>a+pu[i],0);
+  const penSum=played.reduce((a,i)=>a+pe[i],0);
+  const three=played.reduce((a,i)=>a+Math.max(0,pu[i]-2),0);
+  const parSaves=played.filter(i=>st[i]===pars[i]).length;
+  const doubles=played.filter(i=>st[i]-pars[i]>=2).length;
+  const fwH=played.filter(i=>pars[i]>3 && card.fw[i]).length;
+  const fwT=played.filter(i=>pars[i]>3).length;
+  const girH=played.filter(i=>card.gir[i]).length;
+  const target=Number(document.getElementById('cardTarget').value);
+  const over=total-parSum;
+  const k=document.getElementById('kpis');
+  k.innerHTML=[
+    ['총타수', total||'—'], ['파 대비', (total? (over>0?'+'+over:over):'—')],
+    ['퍼트', puttSum||'—'], ['벌타', penSum],
+    ['3퍼트 손실', three], ['파 세이브', parSaves],
+    ['더블+', doubles], ['GIR', girTxt(girH, played.length)],
+    ['FW', fwTxt(fwH, fwT)]
+  ].map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('');
+  const adv = target-total;
+  const line = played.length?
+    `<b>${played.length}홀 기준</b> — 목표 ${target}타 대비 ${adv>=0? '−'+adv+'타 앞섬':'+'+(-adv)+'타 뒤짐'}.
+     남은 홀 ${18-played.length}개.` : '타수를 넣으면 감사가 시작됩니다.';
+  const tips=[];
+  if(penSum>=3) tips.push('벌타가 3개 이상 — 4부 22~24장의 티샷 클럽 규칙을 먼저 적용하십시오.');
+  if(three>=4) tips.push('3퍼트 손실 4타 이상 — 26장 래그 퍼트(홀 60cm 원)를 라운드 전 10분.');
+  if(doubles>=6) tips.push('더블보기 6홀 이상 — 25장 미스 사이드와 27장 그린 중앙 공략.');
+  if(played.length && !tips.length) tips.push('세 항목이 기준 안에 있습니다. 파 기회를 늘리는 단계(4부 30장)로.');
+  document.getElementById('audit').innerHTML = `<b>감사</b><p class="small">${line}</p>`+
+    '<ul class="steps">'+tips.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+}
+function girTxt(h,t){ return t? `${h}/${t} (${Math.round(h/t*100)}%)` : '—'; }
+function fwTxt(h,t){ return t? `${h}/${t}` : '—'; }
+document.getElementById('cardTarget').onchange=renderCard;
+document.getElementById('cardSave').onclick=()=>{ cardSave(); alert('저장했습니다.'); };
+document.getElementById('cardReset').onclick=()=>{
+  card={pars:Array(18).fill(4), strokes:Array(18).fill(0), putts:Array(18).fill(0),
+        pens:Array(18).fill(0), fw:Array(18).fill(false), gir:Array(18).fill(false)};
+  cardSave(); renderCard();
+};
+
+/* ---------- 핸디캡 ---------- */
+let rounds=[{s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120},
+            {s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120}];
+function renderHcp(){
+  const t=document.getElementById('hcpTable');
+  t.innerHTML='<tr><th>#</th><th>타수</th><th>코스 레이팅</th><th>슬로프</th><th>차등</th></tr>'+
+    rounds.map((r,i)=>`<tr><td class="b">${i+1}</td>
+      <td><input type="number" data-k="s" data-i="${i}" value="${r.s}" min="55" max="160" style="width:5em"></td>
+      <td><input type="number" data-k="cr" data-i="${i}" value="${r.cr}" step="0.1" style="width:5.2em"></td>
+      <td><input type="number" data-k="sl" data-i="${i}" value="${r.sl}" min="55" max="155" style="width:5.2em"></td>
+      <td id="d${i}">—</td></tr>`).join('');
+  t.querySelectorAll('input').forEach(el=>{
+    el.onchange=()=>{ rounds[Number(el.dataset.i)][el.dataset.k]=Number(el.value)||0; paintDiff(); };
+  });
+  paintDiff();
+}
+function paintDiff(){
+  rounds.forEach((r,i)=>{
+    const cell=document.getElementById('d'+i);
+    if(cell) cell.textContent = (r.s>0 && r.cr>0 && r.sl>0)? differential(r.s,r.cr,r.sl).toFixed(1) : '—';
+  });
+}
+document.getElementById('hcpCalc').onclick=()=>{
+  const diffs=rounds.filter(r=>r.s>0&&r.cr>0&&r.sl>0).map(r=>differential(r.s,r.cr,r.sl));
+  const idx=handicapIndex(diffs);
+  document.getElementById('hcpOut').innerHTML = idx===null
+    ? '<div class="card">라운드가 3개 이상 있어야 지수를 계산합니다.</div>'
+    : `<div class="kpis"><div class="kpi"><b>${idx.toFixed(1)}</b><span>핸디캡 지수</span></div>
+       <div class="kpi"><b>${diffs.length}</b><span>라운드</span></div>
+       <div class="kpi"><b>${Math.min(...diffs).toFixed(1)}</b><span>최저 차등</span></div></div>
+       <p class="hint">라운드 ${diffs.length}개 → 최저 ${diffs.length<=5?1:diffs.length<=8?2:diffs.length<=11?3:diffs.length<=14?4:diffs.length<=16?5:diffs.length<=18?6:diffs.length===19?7:8}개의 평균</p>`;
+};
+document.getElementById('hcpReset').onclick=()=>{
+  rounds=[{s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120},
+          {s:'',cr:71.5,sl:120},{s:'',cr:71.5,sl:120}];
+  renderHcp(); document.getElementById('hcpOut').innerHTML='';
+};
+document.getElementById('pCalc').onclick=()=>{
+  const total=Number(document.getElementById('pTotal').value)||0;
+  const s12=Number(document.getElementById('p12').value)||0;
+  const r=perio(s12,total);
+  document.getElementById('pOut').innerHTML =
+    `<div class="kpis"><div class="kpi"><b>${r.hcp.toFixed(1)}</b><span>신페리오 핸디캡</span></div>
+     <div class="kpi"><b>${r.net.toFixed(1)}</b><span>네트 스코어</span></div>
+     <div class="kpi"><b>${r.conv.toFixed(1)}</b><span>18홀 환산</span></div></div>`;
+};
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.tab));
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+renderClubs(); renderPlans();
+cardLoad(); renderCard();
+renderHcp();
+document.getElementById('pCalc').click();
+
+window.CALC={expectStrokes, planOptions, planChain, differential, handicapIndex, perio, holeTargets,
+  get clubs(){return CLUBS;}, setClubs(c){CLUBS=c.map(x=>({...x}));}};
+</script>
+</body>
+</html>
