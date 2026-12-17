@@ -64,7 +64,8 @@
     'Free-SocialWorker1-2027-CBT15': '사회복지사 1급 CBT 맛보기',
     'Free-HazmatInd-2027-CBT15': '위험물산업기사 CBT 맛보기',
     'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기',
-    'Free-CompTIA-APlus-Core2-2027-CBT15': 'CompTIA A+ Core 2 맛보기'
+    'Free-CompTIA-APlus-Core2-2027-CBT15': 'CompTIA A+ Core 2 맛보기',
+    'Free-TOEIC-2027-CBT15-ZH': 'TOEIC 850 번체중문 CBT 맛보기'
   };
 
   // Free sample → paid main product (upsell shown on the download-complete screen).
@@ -195,6 +196,11 @@
     },
     'Free-CompTIA-APlus-Core2-2027-CBT15': {
       en: {"t": "CompTIA A+ Core 2 (220-1202 / V15) 2027 Study Guide + 90-Question Offline CBT", "s": "220-1202 V15: 63-page PDF + EPUB to all 36 objectives, 30 comparison tables and a 90-question offline CBT simulator weighted 25/25/21/19 to the 28/28/23/21 domains, with a 700/900 estimate and an automatic wrong-answer notebook", "w": "list US$12.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/en/cert-comptia-a-core2.html", "b": "https://payhip.com/b/LeDJk"},
+    },
+    'Free-TOEIC-2027-CBT15-ZH': {
+      zh: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（繁中詳解＋MP3 37 軌＋離線 CBT 100 題）", "s": "A4 本冊 PDF 63 頁＋A5 大字版 143 頁＋EPUB＋離線 HTML 閱讀器＋英文原聲 MP3 37 軌＋離線 CBT 100 題，手機・平板・電腦全裝置自適應", "w": "定價 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
+      ko: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（번체중문판）", "s": "A4 본책 PDF 63쪽＋A5 큰글씨 143쪽＋EPUB＋오프라인 HTML 리더＋영어 원음 MP3 37트랙＋오프라인 CBT 100문항 — 폰·태블릿·PC 모두 대응", "w": "정가 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
+      en: {"t": "2027 TOEIC 850+ Golden Certificate Practice Set (Traditional Chinese Edition)", "s": "63-page A4 PDF + 143-page A5 large-print PDF + EPUB + offline HTML reader + 37 MP3 tracks + a 100-question offline CBT, readable on phone, tablet and desktop", "w": "list US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
     },
   };
 
