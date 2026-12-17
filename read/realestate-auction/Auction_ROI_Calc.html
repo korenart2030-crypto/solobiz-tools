@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="경매 낙찰가·총투자금·수익률 계산기 — 취득세·지방교육세·농특세, 법무사·인지세, 수리비, 명도비, 체납, 대출이자, 공실을 반영해 실투자금과 연수익률·매도 ROI를 계산합니다.">
+<title>낙찰가·총투자금·수익률 계산기 — 법원경매</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;padding-bottom:2.4rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ position:relative;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.58em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.08em;margin:.25em 0 .1em;line-height:1.3}
+header p{margin:0;font-size:.72em;color:#CDE0D8}
+.tabs{display:flex;gap:.3em;overflow-x:auto;padding:.6rem .8rem .1rem;background:var(--paper);
+ position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule)}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.78em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .95em;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:720px;margin:0 auto;padding:.9rem .85rem 5.5rem}
+section{display:none}
+section.on{display:block}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.86em;color:var(--forest2);margin:1.2em 0 .4em;border-left:4px solid var(--amber);padding-left:.5em}
+.hint{font-size:.74em;color:var(--muted);line-height:1.6;margin:.3em 0 .8em}
+.mhint{font-size:.72em;color:var(--amber);font-weight:800;margin:-.25em 0 .55em 6.9em}
+.field{display:flex;align-items:center;gap:.5em;margin:.5em 0;flex-wrap:wrap}
+.field label{font-size:.82em;font-weight:700;min-width:6.4em}
+input[type=number],input[type=text],input[type=date],select{font:inherit;font-size:.9em;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);min-width:0;width:9.6em}
+input[type=number]{text-align:right}
+input[type=date]{width:auto}
+select{width:auto;max-width:100%}
+.radio{display:flex;gap:.4em;flex-wrap:wrap}
+.radio button{font:inherit;font-size:.82em;font-weight:800;padding:.5em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.radio button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85em .95em;margin:.6em 0}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:.6em}
+.card .name{font-weight:900;font-size:.95em}
+.card .price{font-weight:900;color:var(--forest);font-size:1.05em;white-space:nowrap}
+.card .meta{font-size:.76em;color:var(--muted);line-height:1.5;margin-top:.25em}
+.badge{display:inline-block;font-size:.62em;font-weight:900;padding:.16em .5em;border-radius:99px;
+ background:var(--amber2);color:var(--amber);vertical-align:middle;margin-left:.3em}
+.badge.g{background:var(--teal2);color:var(--teal)}
+.badge.r{background:var(--danger2);color:var(--danger)}
+.result .badge{background:rgba(255,255,255,.18);color:#F3B4A1}
+.result .badge.g{background:rgba(255,255,255,.18);color:#9FE0C8}
+.result{background:linear-gradient(157deg,#0E3A36,#185B52);color:#F6F0E2;border-radius:14px;padding:.95em 1em;margin:.9em 0}
+.result .row{display:flex;justify-content:space-between;gap:.8em;font-size:.84em;padding:.22em 0;
+ border-bottom:1px solid rgba(255,255,255,.14)}
+.result .row:last-child{border-bottom:none}
+.result .row span:first-child{color:#CFE0D8}
+.result .big{font-size:1.16em;font-weight:900;color:#F2BE79}
+.result .verdict{font-size:.95em;font-weight:900;margin-top:.5em}
+.ok{color:#9FE0C8}.no{color:#F3B4A1}
+.big-out{font-size:1.5em;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums}
+.unit{font-size:.7em;color:var(--muted);font-weight:700}
+.note{font-size:.72em;color:var(--muted);line-height:1.65;border-top:1px solid var(--rule);padding-top:.7em;margin-top:1em}
+.warn{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.6em 0}
+.tipbox{background:var(--teal2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.7em 0}
+.wlist{margin:.5em 0 0;padding-left:1.1em;font-size:.78em;line-height:1.65}
+.wlist li{margin:.3em 0}
+.btns{display:flex;gap:.5em;margin:.9em 0 .3em}
+.btns button{flex:1;font:inherit;font-size:.84em;font-weight:900;padding:.7em;border-radius:12px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink);cursor:pointer}
+.btns button.pri{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+footer{font-size:.72em;color:var(--muted);text-align:center;padding:1.4em .9em 2.4em;line-height:1.8}
+@media(min-width:760px){:root{--fs:17px}main{max-width:840px}}
+@media print{header,.tabs,.btns{display:none}section{display:block!important;page-break-before:always}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">AUCTION KIT · OFFLINE CALCULATOR</div>
+  <h1>낙찰가·총투자금·수익률 계산기</h1>
+  <p>인터넷 없이 작동합니다 · 2026년 12월 18일 기준</p>
+</header>
+<main>
+  <h2>1. 물건과 낙찰가</h2>
+  <div class="field"><label>낙찰가</label><input type="number" id="bid" value="320000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-bid"></div>
+  <div class="field"><label>감정가</label><input type="number" id="appraisal" value="400000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="field"><label>취득 유형</label><select id="kind"></select></div>
+  <div class="field"><label>전용면적 85㎡</label>
+    <div class="radio" id="areaBtns">
+      <button data-a="0" class="on">이하 (농특세 없음)</button>
+      <button data-a="1">초과 (농특세)</button>
+    </div>
+  </div>
+
+  <h2>2. 부대비용</h2>
+  <div class="field"><label>법무사 보수</label><input type="number" id="legal" value="400000" step="10000" inputmode="numeric"> 원</div>
+  <div class="field"><label>인지세 등</label><input type="number" id="stamp" value="150000" step="10000" inputmode="numeric"> 원</div>
+  <div class="field"><label>수리비</label><input type="number" id="repair" value="3000000" step="100000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-repair"></div>
+  <div class="field"><label>명도비</label><input type="number" id="evict" value="2000000" step="100000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-evict"></div>
+  <div class="field"><label>체납·공과금</label><input type="number" id="arrears" value="0" step="10000" inputmode="numeric"> 원</div>
+
+  <h2>3. 대출과 임대</h2>
+  <div class="field"><label>대출금</label><input type="number" id="loan" value="180000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="field"><label>금리(연)</label><input type="number" id="rate" value="4.6" step="0.1" inputmode="decimal"> %</div>
+  <div class="field"><label>이자 기간</label><input type="number" id="loanMonths" value="24" step="1" inputmode="numeric"> 개월</div>
+  <div class="field"><label>월세(임대)</label><input type="number" id="rent" value="1100000" step="10000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-rent"></div>
+  <div class="field"><label>받은 보증금</label><input type="number" id="deposit" value="30000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="field"><label>연 공실</label><input type="number" id="vacancy" value="2" step="1" inputmode="numeric"> 개월</div>
+  <div class="field"><label>보유 기간</label><input type="number" id="hold" value="24" step="1" inputmode="numeric"> 개월</div>
+  <div class="field"><label>매도 예정가</label><input type="number" id="sale" value="460000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-sale"></div>
+
+  <div class="btns"><button class="pri" id="calc">계산하기</button><button id="reset">초기화</button></div>
+
+  <div class="result" id="out"></div>
+  <h3>취득세 내역</h3>
+  <div id="taxout" class="card"></div>
+
+  <div class="tipbox"><b>규칙</b> — 취득세는 낙찰가 기준(지방세법 제11조). 6~9억 주택은 사선세율, 85㎡ 초과는 농특세. 총투자금 = 낙찰가 + 취득세·부대비용 + 수리 + 명도 + 체납 + 보유기간 이자. 실투자금 = 총투자금 − 대출 − 받은 보증금.</div>
+  <div class="warn"><b>참고용입니다</b> — 조정대상지역 지정·감면·개별 공시지가에 따라 세액이 달라지고, 대출 한도는 금융사 심사로 확정됩니다. 명도소송·체납관리비·양도세는 별도로 계산하십시오.</div>
+</main>
+<footer>© 2026 KORENART PRESS · 기준 2026. 12. 18 · 입력값은 이 기기에만 저장됩니다.</footer>
+<script>
+const DATA = {"regions": [{"id": "seoul", "name": "서울특별시", "house_cap": 165000000, "house_min": 55000000, "shop_cap": 65000000, "shop_min": 22000000, "shop_scope": 900000000}, {"id": "metro_cap", "name": "과밀억제권역(서울 제외)·세종·용인·화성·김포", "house_cap": 145000000, "house_min": 48000000, "shop_cap": 55000000, "shop_min": 19000000, "shop_scope": 690000000}, {"id": "metro", "name": "광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택", "house_cap": 85000000, "house_min": 28000000, "shop_cap": 38000000, "shop_min": 13000000, "shop_scope": 540000000}, {"id": "other", "name": "그 밖의 지역", "house_cap": 75000000, "house_min": 25000000, "shop_cap": 30000000, "shop_min": 10000000, "shop_scope": 370000000}], "kinds": [{"id": "house1", "name": "주택 1주택(무주택 취득·일시적 2주택)", "rate": "1~3%"}, {"id": "house2_nr", "name": "주택 2주택(비조정대상지역)", "rate": "1~3%"}, {"id": "house2_reg", "name": "주택 2주택(조정대상지역)", "rate": "8%"}, {"id": "house3_nr", "name": "주택 3주택(비조정대상지역)", "rate": "8%"}, {"id": "house4", "name": "주택 4주택 이상·법인·조정 3주택", "rate": "12%"}, {"id": "nonhouse", "name": "상가·토지·업무용 오피스텔", "rate": "4%"}], "cases": [{"name": "A. 서울 아파트 — 선순위 임차인 있는 물건", "kind": "house", "region": "seoul", "basis": "2021-05-10", "move_in": "2021-03-02", "occupancy": "2021-03-05", "fixed": "2021-03-08", "dividend_request": "Y", "deposit": 150000000, "bid": 520000000, "prior_claim": 180000000, "cost_rate": 1.0}, {"name": "B. 경기 오피스텔 — 확정일자 없는 후순위 임차인", "kind": "shop", "region": "metro_cap", "basis": "2022-01-14", "move_in": "2022-02-01", "occupancy": "2022-02-03", "fixed": "", "dividend_request": "N", "deposit": 60000000, "bid": 210000000, "prior_claim": 150000000, "cost_rate": 1.0}, {"name": "C. 지방 근린상가 — 배당요구를 놓친 대항력 임차인", "kind": "shop", "region": "other", "basis": "2020-08-20", "move_in": "2019-11-05", "occupancy": "2019-11-07", "fixed": "2019-12-01", "dividend_request": "N", "deposit": 45000000, "bid": 280000000, "prior_claim": 200000000, "cost_rate": 1.0}, {"name": "D. 광역시 다세대 — 소액임차인 두 명", "kind": "house", "region": "metro", "basis": "2023-06-01", "move_in": "2023-07-10", "occupancy": "2023-07-12", "fixed": "2023-07-14", "dividend_request": "Y", "deposit": 80000000, "bid": 190000000, "prior_claim": 120000000, "cost_rate": 1.0}, {"name": "E. 서울 상가 — 1/2 한도가 걸리는 소액임차인", "kind": "shop", "region": "seoul", "basis": "2024-02-05", "move_in": "2023-05-02", "occupancy": "2023-05-04", "fixed": "2023-05-10", "dividend_request": "Y", "deposit": 25000000, "bid": 30000000, "prior_claim": 20000000, "cost_rate": 1.0}]};
+(function(){
+  const KEY='auction_roi_v1';
+  const $=s=>document.querySelector(s);
+  const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+  const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+  const short=n=>{n=Math.round(n);const eok=Math.floor(n/100000000);const man=Math.round((n%100000000)/10000);
+    let s='';if(eok)s+=eok.toLocaleString()+'억 ';if(man||!eok)s+=man.toLocaleString()+'만';return s+'원';};
+  const pct=n=>(Math.round(n*10)/10).toFixed(1)+'%';
+  const st={bid:320000000,appraisal:400000000,kind:'house1',over85:1,legal:400000,stamp:150000,
+            repair:3000000,evict:2000000,arrears:0,loan:180000000,rate:4.6,loanMonths:24,
+            rent:1100000,deposit:30000000,vacancy:2,hold:24,sale:460000000};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  const kindSel=$('#kind');
+  DATA.kinds.forEach(k=>{const o=document.createElement('option');o.value=k.id;o.textContent=k.name+' ('+k.rate+')';kindSel.appendChild(o)});
+
+  function houseRate(p){
+    if(p<=600000000) return 0.01;
+    if(p>900000000) return 0.03;
+    const eok=p/100000000;
+    return (eok*2/3-3)/100;
+  }
+  function acqTax(price,kind,over85){
+    let tax,edu,farm;
+    if(kind==='nonhouse'){ tax=0.04; edu=0.004; farm=0.002; }
+    else{
+      if(kind==='house1'||kind==='house2_nr') tax=houseRate(price);
+      else if(kind==='house2_reg'||kind==='house3_nr') tax=0.08;
+      else tax=0.12;
+      edu = tax>=0.08 ? 0.004 : tax*0.1;
+      if(tax>=0.12) farm = over85?0.010:0;
+      else if(tax>=0.08) farm = over85?0.006:0;
+      else farm = over85?0.002:0;
+    }
+    const totalRate=tax+edu+farm;
+    return {rate:tax,edu:edu,farm:farm,totalRate:totalRate,tax:price*tax,eduAmt:price*edu,
+            farmAmt:price*farm,total:price*totalRate};
+  }
+  function roi(o){
+    const tax=acqTax(o.bid,o.kind,!!o.over85);
+    const interest=o.loan*o.rate/100*o.loanMonths/12;
+    const totalCost=o.bid+tax.total+o.legal+o.stamp+o.repair+o.evict+o.arrears+interest;
+    const equity=totalCost-o.loan-o.deposit;
+    const annualRent=o.rent*Math.max(0,12-o.vacancy);
+    const rentTotal=o.rent*Math.max(0,o.hold-o.vacancy*o.hold/12);
+    const saleGain=o.sale-o.bid-tax.total-o.legal-o.stamp-o.repair-o.evict-o.arrears-interest;
+    const profit=saleGain+rentTotal;
+    const yEquity=equity>0?annualRent/equity*100:0;
+    const yTotal=totalCost>0?annualRent/totalCost*100:0;
+    const roiPct=equity>0?profit/equity*100:0;
+    const annualized=o.hold>0?roiPct*12/o.hold:0;
+    return {tax:tax.total,taxRate:tax.totalRate,interest:interest,totalCost:totalCost,equity:equity,
+            annualRent:annualRent,rentTotal:rentTotal,saleGain:saleGain,profit:profit,
+            yEquity:yEquity,yTotal:yTotal,roi:roiPct,annualized:annualized,taxDetail:tax};
+  }
+  function render(){
+    const o={bid:num(st.bid),kind:st.kind,over85:!!num(st.over85),legal:num(st.legal),stamp:num(st.stamp),
+             repair:num(st.repair),evict:num(st.evict),arrears:num(st.arrears),loan:num(st.loan),
+             rate:num(st.rate),loanMonths:num(st.loanMonths),rent:num(st.rent),deposit:num(st.deposit),
+             vacancy:num(st.vacancy),hold:num(st.hold),sale:num(st.sale)};
+    const r=roi(o);
+    $('#out').innerHTML=
+      '<div class="row"><span>취득세 합계</span><span>'+won(r.tax)+' ('+pct(r.taxRate*100)+')</span></div>'+
+      '<div class="row"><span>총투자금(총원가)</span><span>'+won(r.totalCost)+'</span></div>'+
+      '<div class="row"><span>− 대출 · 보증금</span><span>− '+won(o.loan+o.deposit)+'</span></div>'+
+      '<div class="row"><span>실투자금(자기자본)</span><span>'+won(r.equity)+'</span></div>'+
+      '<div class="row"><span>연 임대수익</span><span>'+won(r.annualRent)+'</span></div>'+
+      '<div class="row big"><span>연수익률(자기자본)</span><span>'+pct(r.yEquity)+'</span></div>'+
+      '<div class="row"><span>자산 대비 수익률</span><span>'+pct(r.yTotal)+'</span></div>'+
+      '<div class="row"><span>매도차익</span><span>'+won(r.saleGain)+'</span></div>'+
+      '<div class="row"><span>보유기간 총이익</span><span>'+won(r.profit)+'</span></div>'+
+      '<div class="row"><span>ROI / 연환산</span><span>'+pct(r.roi)+' / '+pct(r.annualized)+'</span></div>'+
+      '<div class="verdict">'+(r.yEquity>=6?'목표 6% 이상 — 검토 가능':(r.yEquity>=4?'4~6% — 시세 차익이 필요':'4% 미만 — 금리·공실에 취약'))+'</div>';
+    $('#hint-bid').textContent=short(o.bid);
+    $('#hint-repair').textContent=short(o.repair);
+    $('#hint-evict').textContent=short(o.evict);
+    $('#hint-rent').textContent=short(o.rent);
+    $('#hint-sale').textContent=short(o.sale);
+    const t=r.taxDetail;
+    $('#taxout').innerHTML='<div class="top"><div class="name">취득세 '+pct(t.rate*100)+'</div><div class="price">'+won(t.tax)+'</div></div>'+
+      '<div class="meta">지방교육세 '+pct(t.edu*100)+' · '+won(t.eduAmt)+'<br>농어촌특별세 '+pct(t.farm*100)+' · '+won(t.farmAmt)+
+      '<br>합계 '+won(t.total)+' ('+pct(t.totalRate*100)+')</div>';
+  }
+  function sync(){
+    ['bid','appraisal','legal','stamp','repair','evict','arrears','loan','rate','loanMonths','rent','deposit','vacancy','hold','sale'].forEach(id=>{
+      const el=document.getElementById(id); if(el) el.value=st[id];
+    });
+    kindSel.value=st.kind;
+    document.querySelectorAll('#areaBtns button').forEach(b=>b.classList.toggle('on',b.dataset.a===String(st.over85)));
+  }
+  ['bid','appraisal','legal','stamp','repair','evict','arrears','loan','rate','loanMonths','rent','deposit','vacancy','hold','sale'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('input',()=>{st[id]=el.value;render();save();});
+    el.addEventListener('change',()=>{st[id]=el.value;render();save();});
+  });
+  kindSel.addEventListener('change',()=>{st.kind=kindSel.value;render();save();});
+  $('#areaBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.over85=Number(b.dataset.a);sync();render();save();}});
+  $('#calc').onclick=render;
+  $('#reset').onclick=()=>{
+    st.bid=320000000;st.appraisal=400000000;st.kind='house1';st.over85=1;st.legal=400000;st.stamp=150000;
+    st.repair=3000000;st.evict=2000000;st.arrears=0;st.loan=180000000;st.rate=4.6;st.loanMonths=24;
+    st.rent=1100000;st.deposit=30000000;st.vacancy=2;st.hold=24;st.sale=460000000;
+    sync();render();save();
+  };
+  window.__roi={roi:roi,acqTax:acqTax,houseRate:houseRate};
+  sync();render();
+})();
+</script>
+</body>
+</html>

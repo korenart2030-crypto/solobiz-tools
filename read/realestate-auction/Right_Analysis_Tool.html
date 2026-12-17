@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="법원경매 권리분석·인수여부 자동 판정기 — 말소기준권리 날짜, 임차인 전입일·확정일자·배당요구, 소액임차인 최우선변제, 인수 보증금과 배당 예상액을 오프라인에서 계산합니다.">
+<title>권리분석·인수여부 판정기 — 법원경매</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.6;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;padding-bottom:2.4rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ position:relative;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.58em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.08em;margin:.25em 0 .1em;line-height:1.3}
+header p{margin:0;font-size:.72em;color:#CDE0D8}
+.tabs{display:flex;gap:.3em;overflow-x:auto;padding:.6rem .8rem .1rem;background:var(--paper);
+ position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule)}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.78em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .95em;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:720px;margin:0 auto;padding:.9rem .85rem 5.5rem}
+section{display:none}
+section.on{display:block}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.86em;color:var(--forest2);margin:1.2em 0 .4em;border-left:4px solid var(--amber);padding-left:.5em}
+.hint{font-size:.74em;color:var(--muted);line-height:1.6;margin:.3em 0 .8em}
+.mhint{font-size:.72em;color:var(--amber);font-weight:800;margin:-.25em 0 .55em 6.9em}
+.field{display:flex;align-items:center;gap:.5em;margin:.5em 0;flex-wrap:wrap}
+.field label{font-size:.82em;font-weight:700;min-width:6.4em}
+input[type=number],input[type=text],input[type=date],select{font:inherit;font-size:.9em;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);min-width:0;width:9.6em}
+input[type=number]{text-align:right}
+input[type=date]{width:auto}
+select{width:auto;max-width:100%}
+.radio{display:flex;gap:.4em;flex-wrap:wrap}
+.radio button{font:inherit;font-size:.82em;font-weight:800;padding:.5em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.radio button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85em .95em;margin:.6em 0}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:.6em}
+.card .name{font-weight:900;font-size:.95em}
+.card .price{font-weight:900;color:var(--forest);font-size:1.05em;white-space:nowrap}
+.card .meta{font-size:.76em;color:var(--muted);line-height:1.5;margin-top:.25em}
+.badge{display:inline-block;font-size:.62em;font-weight:900;padding:.16em .5em;border-radius:99px;
+ background:var(--amber2);color:var(--amber);vertical-align:middle;margin-left:.3em}
+.badge.g{background:var(--teal2);color:var(--teal)}
+.badge.r{background:var(--danger2);color:var(--danger)}
+.result .badge{background:rgba(255,255,255,.18);color:#F3B4A1}
+.result .badge.g{background:rgba(255,255,255,.18);color:#9FE0C8}
+.result{background:linear-gradient(157deg,#0E3A36,#185B52);color:#F6F0E2;border-radius:14px;padding:.95em 1em;margin:.9em 0}
+.result .row{display:flex;justify-content:space-between;gap:.8em;font-size:.84em;padding:.22em 0;
+ border-bottom:1px solid rgba(255,255,255,.14)}
+.result .row:last-child{border-bottom:none}
+.result .row span:first-child{color:#CFE0D8}
+.result .big{font-size:1.16em;font-weight:900;color:#F2BE79}
+.result .verdict{font-size:.95em;font-weight:900;margin-top:.5em}
+.ok{color:#9FE0C8}.no{color:#F3B4A1}
+.big-out{font-size:1.5em;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums}
+.unit{font-size:.7em;color:var(--muted);font-weight:700}
+.note{font-size:.72em;color:var(--muted);line-height:1.65;border-top:1px solid var(--rule);padding-top:.7em;margin-top:1em}
+.warn{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.6em 0}
+.tipbox{background:var(--teal2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.76em;line-height:1.6;margin:.7em 0}
+.wlist{margin:.5em 0 0;padding-left:1.1em;font-size:.78em;line-height:1.65}
+.wlist li{margin:.3em 0}
+.btns{display:flex;gap:.5em;margin:.9em 0 .3em}
+.btns button{flex:1;font:inherit;font-size:.84em;font-weight:900;padding:.7em;border-radius:12px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink);cursor:pointer}
+.btns button.pri{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+footer{font-size:.72em;color:var(--muted);text-align:center;padding:1.4em .9em 2.4em;line-height:1.8}
+@media(min-width:760px){:root{--fs:17px}main{max-width:840px}}
+@media print{header,.tabs,.btns{display:none}section{display:block!important;page-break-before:always}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">AUCTION KIT · OFFLINE JUDGE</div>
+  <h1>권리분석·인수여부 판정기</h1>
+  <p>인터넷 없이 작동합니다 · 2026년 12월 18일 기준</p>
+</header>
+<main>
+  <h2>1. 물건과 말소기준권리</h2>
+  <p class="hint">등기부에서 찾은 말소기준권리(가장 빠른 저당권·압류·가압류·담보가등기·경매개시결정)의 <b>접수일</b>을 넣으세요.</p>
+  <div class="field"><label>물건 종류</label>
+    <div class="radio" id="kindBtns">
+      <button data-k="house" class="on">주택</button>
+      <button data-k="shop">상가·오피스텔</button>
+    </div>
+  </div>
+  <div class="field"><label>지역</label><select id="region"></select></div>
+  <div class="field"><label>말소기준권리일</label><input type="date" id="basis" value="2021-05-10"></div>
+  <div class="field"><label>예상 낙찰가</label><input type="number" id="bid" value="320000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-bid"></div>
+
+  <h2>2. 임차인</h2>
+  <div class="field"><label>인도일(입주)</label><input type="date" id="movein" value="2021-03-02"></div>
+  <div class="field"><label>전입일(사업자등록)</label><input type="date" id="jumin" value="2021-03-05"></div>
+  <div class="field"><label>확정일자</label><input type="date" id="fixed" value="2021-03-08"></div>
+  <div class="field"><label>배당요구</label>
+    <div class="radio" id="divBtns">
+      <button data-d="Y" class="on">했다</button>
+      <button data-d="N">하지 않았다</button>
+    </div>
+  </div>
+  <div class="field"><label>보증금</label><input type="number" id="deposit" value="150000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-deposit"></div>
+
+  <h2>3. 배당 재원(선택)</h2>
+  <p class="hint">임차인보다 <b>앞서는</b> 담보권·채권의 합계와 집행비용 비율입니다. 모르면 0원·1%로 두세요.</p>
+  <div class="field"><label>선순위 채권</label><input type="number" id="prior" value="180000000" step="1000000" inputmode="numeric"> 원</div>
+  <div class="mhint" id="hint-prior"></div>
+  <div class="field"><label>집행비용률</label><input type="number" id="costrate" value="1.0" step="0.1" inputmode="decimal"> %</div>
+  <div class="field"><label>사례 불러오기</label><select id="caseSel"><option value="">— 선택 —</option></select></div>
+
+  <div class="btns">
+    <button class="pri" id="calc">판정하기</button>
+    <button id="reset">초기화</button>
+  </div>
+
+  <div class="result" id="out"></div>
+  <div id="warns"></div>
+
+  <div class="tipbox"><b>이 판정기의 규칙</b> — ① 대항력 = 인도·전입 중 늦은 날 + 1일 ② 그 날이 기준일 이하이면 선순위 ③ 최우선변제 = min(지역 한도, 보증금, 낙찰가 1/2) ④ 배당 = 최우선변제 + (확정일자 선순위면) 남은 재원 ⑤ 인수 = 보증금 − 배당.</div>
+  <div class="warn"><b>간이 모형입니다</b> — 임차인이 여러 명이면 1/2 한도를 비율로 나누고, 조세·임금채권이 층층이 끼어듭니다. 최종 금액은 배당표원안과 매각물건명세서로 확인하십시오. 이 도구는 법률 자문이 아닙니다.</div>
+</main>
+<footer>© 2026 KORENART PRESS · 기준 2026. 12. 18 · 입력값은 이 기기에만 저장됩니다.</footer>
+<script>
+const DATA = {"regions": [{"id": "seoul", "name": "서울특별시", "house_cap": 165000000, "house_min": 55000000, "shop_cap": 65000000, "shop_min": 22000000, "shop_scope": 900000000}, {"id": "metro_cap", "name": "과밀억제권역(서울 제외)·세종·용인·화성·김포", "house_cap": 145000000, "house_min": 48000000, "shop_cap": 55000000, "shop_min": 19000000, "shop_scope": 690000000}, {"id": "metro", "name": "광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택", "house_cap": 85000000, "house_min": 28000000, "shop_cap": 38000000, "shop_min": 13000000, "shop_scope": 540000000}, {"id": "other", "name": "그 밖의 지역", "house_cap": 75000000, "house_min": 25000000, "shop_cap": 30000000, "shop_min": 10000000, "shop_scope": 370000000}], "kinds": [{"id": "house1", "name": "주택 1주택(무주택 취득·일시적 2주택)", "rate": "1~3%"}, {"id": "house2_nr", "name": "주택 2주택(비조정대상지역)", "rate": "1~3%"}, {"id": "house2_reg", "name": "주택 2주택(조정대상지역)", "rate": "8%"}, {"id": "house3_nr", "name": "주택 3주택(비조정대상지역)", "rate": "8%"}, {"id": "house4", "name": "주택 4주택 이상·법인·조정 3주택", "rate": "12%"}, {"id": "nonhouse", "name": "상가·토지·업무용 오피스텔", "rate": "4%"}], "cases": [{"name": "A. 서울 아파트 — 선순위 임차인 있는 물건", "kind": "house", "region": "seoul", "basis": "2021-05-10", "move_in": "2021-03-02", "occupancy": "2021-03-05", "fixed": "2021-03-08", "dividend_request": "Y", "deposit": 150000000, "bid": 520000000, "prior_claim": 180000000, "cost_rate": 1.0}, {"name": "B. 경기 오피스텔 — 확정일자 없는 후순위 임차인", "kind": "shop", "region": "metro_cap", "basis": "2022-01-14", "move_in": "2022-02-01", "occupancy": "2022-02-03", "fixed": "", "dividend_request": "N", "deposit": 60000000, "bid": 210000000, "prior_claim": 150000000, "cost_rate": 1.0}, {"name": "C. 지방 근린상가 — 배당요구를 놓친 대항력 임차인", "kind": "shop", "region": "other", "basis": "2020-08-20", "move_in": "2019-11-05", "occupancy": "2019-11-07", "fixed": "2019-12-01", "dividend_request": "N", "deposit": 45000000, "bid": 280000000, "prior_claim": 200000000, "cost_rate": 1.0}, {"name": "D. 광역시 다세대 — 소액임차인 두 명", "kind": "house", "region": "metro", "basis": "2023-06-01", "move_in": "2023-07-10", "occupancy": "2023-07-12", "fixed": "2023-07-14", "dividend_request": "Y", "deposit": 80000000, "bid": 190000000, "prior_claim": 120000000, "cost_rate": 1.0}, {"name": "E. 서울 상가 — 1/2 한도가 걸리는 소액임차인", "kind": "shop", "region": "seoul", "basis": "2024-02-05", "move_in": "2023-05-02", "occupancy": "2023-05-04", "fixed": "2023-05-10", "dividend_request": "Y", "deposit": 25000000, "bid": 30000000, "prior_claim": 20000000, "cost_rate": 1.0}]};
+(function(){
+  const KEY='auction_right_v1';
+  const $=s=>document.querySelector(s);
+  const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+  const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+  const short=n=>{n=Math.round(n);const eok=Math.floor(n/100000000);const man=Math.round((n%100000000)/10000);
+    let s='';if(eok)s+=eok.toLocaleString()+'억 ';if(man||!eok)s+=man.toLocaleString()+'만';return s+'원';};
+  const st={kind:'house',region:'seoul',basis:'2021-05-10',bid:320000000,movein:'2021-03-02',
+            jumin:'2021-03-05',fixed:'2021-03-08',dividend:'Y',deposit:150000000,prior:180000000,costrate:1.0};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  const regionSel=$('#region');
+  DATA.regions.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;regionSel.appendChild(o)});
+  const caseSel=$('#caseSel');
+  DATA.cases.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=c.name;caseSel.appendChild(o)});
+
+  function addDay(a,b){
+    const da=Date.parse(a+'T00:00:00Z'), db=Date.parse(b+'T00:00:00Z');
+    const m=Math.max(da,db)+86400000;
+    return new Date(m).toISOString().slice(0,10);
+  }
+  function analyze(o){
+    const rg=DATA.regions.find(r=>r.id===o.region);
+    const house=o.kind==='house';
+    const scopeCap=house?rg.house_cap:rg.shop_cap;
+    const minCap=house?rg.house_min:rg.shop_min;
+    const dg=addDay(o.movein,o.jumin);
+    const senior=dg<=o.basis;
+    const small=o.deposit<=scopeCap;
+    let cap=0, halfLimited=false;
+    if(senior&&small){
+      const half=Math.floor(o.bid/2);
+      cap=Math.min(minCap,o.deposit,half);
+      halfLimited=(cap===half)&&(Math.min(minCap,o.deposit)>half);
+    }
+    const fixedExists=!!o.fixed;
+    let fixedSenior=false;
+    if(fixedExists){ const rank=(o.fixed>dg)?o.fixed:dg; fixedSenior=rank<=o.basis; }
+    const cost=Math.round(o.bid*o.costrate/100);
+    const pool=Math.max(0,o.bid-cost);
+    let dividend=0;
+    if(o.dividend==='Y'&&senior){
+      dividend+=Math.min(cap,pool);
+      if(fixedSenior){
+        const remain=Math.max(0,pool-Math.min(cap,pool)-o.prior);
+        dividend+=Math.min(Math.max(0,o.deposit-cap),remain);
+      }
+    }
+    const accepted=senior?Math.max(0,o.deposit-dividend):0;
+    const warn=[];
+    if(senior&&accepted>0) warn.push('인수 보증금 '+won(accepted)+' — 대항력이 기준일보다 앞섭니다. 낙찰가는 이 금액을 뺀 셈으로 보십시오.');
+    if(senior&&o.dividend!=='Y') warn.push('배당요구를 하지 않았습니다. 대항력이 있으면 보증금 전액이 인수 부담으로 남습니다.');
+    if(senior&&!fixedExists) warn.push('확정일자가 없습니다. 최우선변제액만 배당되고 잔액은 인수됩니다.');
+    if(!senior) warn.push('대항력이 말소기준권리보다 늦습니다. 임차권은 매각으로 소멸하고, 보증금은 임대인에게 청구해야 합니다.');
+    if(!small) warn.push('보증금이 소액임차인 기준을 넘어 최우선변제 대상이 아닙니다.');
+    if(halfLimited) warn.push('주택(건물)가액의 1/2 한도가 적용되어 최우선변제액이 깎였습니다.');
+    if(!house&&rg.shop_scope&&o.deposit>rg.shop_scope) warn.push('보증금이 상가임대차보호법 적용 범위를 넘습니다. 대항력·우선변제 규정이 적용되지 않습니다.');
+    if(senior&&accepted===0) warn.push('배당으로 전액 회수 가능한 것으로 계산됩니다. 다만 실제 배당은 다른 채권자 수에 따라 달라집니다.');
+    return {dangi:dg,senior:senior,small:small,cap:cap,half_limited:halfLimited,fixed_exists:fixedExists,
+            fixed_senior:fixedSenior,cost:cost,pool:pool,dividend:dividend,accepted:accepted,warn:warn,
+            scope_cap:scopeCap,min_cap:minCap};
+  }
+  function render(){
+    const o={kind:st.kind,region:st.region,basis:st.basis,bid:num(st.bid),movein:st.movein,
+             jumin:st.jumin,fixed:st.fixed,dividend:st.dividend,deposit:num(st.deposit),
+             prior:num(st.prior),costrate:num(st.costrate)};
+    const r=analyze(o);
+    const badge=r.accepted>0?'<span class="badge r">인수 있음</span>':(r.senior?'<span class="badge">인수 0원</span>':'<span class="badge g">임차권 소멸</span>');
+    $('#out').innerHTML=
+      '<div class="row"><span>대항력 발생일</span><span>'+r.dangi+' <b>'+(r.senior?'선순위':'후순위')+'</b></span></div>'+
+      '<div class="row"><span>최우선변제 대상</span><span>'+(r.small?'대상':'대상 아님')+' · '+won(r.cap)+'</span></div>'+
+      '<div class="row"><span>확정일자 순위</span><span>'+(r.fixed_exists?(r.fixed_senior?'선순위':'후순위'):'없음')+'</span></div>'+
+      '<div class="row"><span>배당 예상액</span><span>'+won(r.dividend)+'</span></div>'+
+      '<div class="row big"><span>인수 보증금</span><span>'+won(r.accepted)+' '+badge+'</span></div>'+
+      '<div class="verdict '+(r.accepted>0?'no':'ok')+'">'+(r.accepted>0?'입찰가에서 인수액을 빼고 계산하세요':'인수 부담 없음 — 서류로 재확인')+'</div>';
+    $('#warns').innerHTML=r.warn.length?'<ul class="wlist">'+r.warn.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'';
+    $('#hint-bid').textContent=short(o.bid);
+    $('#hint-deposit').textContent=short(o.deposit);
+    $('#hint-prior').textContent=short(o.prior);
+  }
+  function sync(){
+    $('#basis').value=st.basis; $('#bid').value=st.bid; $('#movein').value=st.movein;
+    $('#jumin').value=st.jumin; $('#fixed').value=st.fixed; $('#deposit').value=st.deposit;
+    $('#prior').value=st.prior; $('#costrate').value=st.costrate; regionSel.value=st.region;
+    document.querySelectorAll('#kindBtns button').forEach(b=>b.classList.toggle('on',b.dataset.k===st.kind));
+    document.querySelectorAll('#divBtns button').forEach(b=>b.classList.toggle('on',b.dataset.d===st.dividend));
+  }
+  $('#kindBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.kind=b.dataset.k;sync();render();save();}});
+  $('#divBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.dividend=b.dataset.d;sync();render();save();}});
+  regionSel.addEventListener('change',()=>{st.region=regionSel.value;render();save();});
+  ['basis','bid','movein','jumin','fixed','deposit','prior','costrate'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('change',()=>{st[id]=el.value;render();save();});
+    el.addEventListener('input',()=>{st[id]=el.value;render();save();});
+  });
+  caseSel.addEventListener('change',()=>{
+    const i=caseSel.value; if(i===''){return;}
+    const c=DATA.cases[Number(i)];
+    st.kind=c.kind; st.region=c.region; st.basis=c.basis; st.bid=c.bid; st.movein=c.move_in;
+    st.jumin=c.occupancy; st.fixed=c.fixed; st.dividend=c.dividend_request; st.deposit=c.deposit;
+    st.prior=c.prior_claim; st.costrate=c.cost_rate;
+    sync(); render(); save();
+  });
+  $('#calc').onclick=render;
+  $('#reset').onclick=()=>{
+    st.kind='house';st.region='seoul';st.basis='2021-05-10';st.bid=320000000;st.movein='2021-03-02';
+    st.jumin='2021-03-05';st.fixed='2021-03-08';st.dividend='Y';st.deposit=150000000;st.prior=180000000;st.costrate=1.0;
+    sync(); render(); save();
+  };
+  window.__right={analyze:analyze};
+  if($('#fixed').value==='' ){ /* noop */ }
+  sync(); render();
+})();
+</script>
+</body>
+</html>
