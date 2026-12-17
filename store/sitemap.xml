@@ -2599,4 +2599,17 @@
   <url><loc>https://korenart.kr/store/p/ko/cert-comhal-1.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/store/p/ko/toeic-850.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/store/p/ko/ncs-core.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://korenart.kr/store/p/en/cert-comptia-netplus.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/p/en/cert-comptia-netplus.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/p/ko/jeonse-shield-kit.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/p/ko/jeonse-shield-kit.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/p/ko/seller-margin-dashboard.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/p/ko/seller-margin-dashboard.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/p/ko/kids-vocab-hanja.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/p/ko/kids-vocab-hanja.html"/>
+  </url>
 </urlset>

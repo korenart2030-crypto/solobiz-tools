@@ -52,6 +52,9 @@
     'Free-ElectricalEngineer-2027-CBT15': '전기기사 CBT 맛보기',
     'Free-Realtor1st-2027-CBT15': '공인중개사 1차 CBT 맛보기',
     'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기',
+    'Free-JeonseShield-2027-Kit': '전세·보증금 지킴이 체험판',
+    'Free-SellerMargin-2027-Kit': '셀러 마진 체험판',
+    'Free-KidsVocabHanja-2027': '초등 영단어·한자 체험판',
     'Free-ComHal1-2027-CBT15': '컴활 1급 CBT 맛보기',
     'Free-TOEIC-2027-CBT15': 'TOEIC CBT 맛보기',
     'Free-NCS-2027-CBT15': 'NCS CBT 맛보기'
@@ -60,6 +63,15 @@
   // Free sample → paid main product (upsell shown on the download-complete screen).
   // Generated from each paid product page (title, list price, launch price, one-line spec).
   var UPSELL = {
+    'Free-JeonseShield-2027-Kit': {
+      ko: {"t": "2027 전세·월세 계약 특약 & 보증금 지킴이 실전 키트", "s": "특약 25선 원문 · 내용증명 5종 · 깡통전세 위험도·최우선변제금 계산기 · 계약 당일 체크리스트 — 본책 56쪽 + 오프라인 HTML 키트 4기능", "w": "정가 ₩18,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/jeonse-shield-kit.html", "b": "https://litt.ly/solobiztools/sale/pqvswoL"},
+    },
+    'Free-SellerMargin-2027-Kit': {
+      ko: {"t": "2027 스마트스토어·쿠팡 셀러 마진 정산 & 재고·광고비 대시보드", "s": "수수료 구조 · 판매가 역산 · 손익분기 ROAS · 부가세 정산 · 재고 발주점 — 본책 58쪽 + 오프라인 대시보드 4탭 (56개 항목·660건 검산)", "w": "정가 ₩18,000", "n": "₩4,900", "d": "58", "u": "https://korenart.kr/store/p/ko/seller-margin-dashboard.html", "b": "https://litt.ly/solobiztools/sale/yFGchWX"},
+    },
+    'Free-KidsVocabHanja-2027': {
+      ko: {"t": "2027 초등 영단어 800 + 한자 5급 학습지·퀴즈 세트", "s": "영단어 800 · 한자 150 · 미니테스트 160문항 · 인쇄 워크북 47쪽 · 설치 없이 푸는 오프라인 퀴즈 게임", "w": "정가 ₩16,000", "n": "₩4,900", "d": "64", "u": "https://korenart.kr/store/p/ko/kids-vocab-hanja.html", "b": "https://litt.ly/solobiztools/sale/BK1OecK"},
+    },
     'Free-Platform-Fee-Calculator': {
       ko: {"t": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트", "s": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.", "w": "정가 ₩9,900", "n": "₩3,900", "d": "61", "u": "https://korenart.kr/store/p/ko/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       en: {"t": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools", "s": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote,", "w": "List $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/en/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
