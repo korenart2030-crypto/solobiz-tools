@@ -42,6 +42,11 @@
     fairy: ["fairy"]
   };
 
+  /* 대분류 하나를 누르면 함께 보여 줄 그룹 — 🐾 생활(#life)은 취미(바둑·홀덤)도 같이 보여 준다 */
+  var CAT_GROUPS = {
+    life: ["life", "hobby"]
+  };
+
   var ID_GROUP = {
     free: "free", sample: "free", samples: "free",
     cert: "cert", certs: "cert", civil: "cert",
@@ -168,7 +173,11 @@
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
       ["free", "lang", "ebook", "kit", "life", "hobby", "fairy"].forEach(function (g) {
-        var cats = GROUP_CATS[g] || [];
+        var cats = (GROUP_CATS[g] || []).slice();
+        /* 🐾 생활은 취미(바둑·홀덤)까지 함께 보여 주므로 숫자도 함께 센다 */
+        if (CAT_GROUPS[g]) CAT_GROUPS[g].forEach(function (g2) {
+          (GROUP_CATS[g2] || []).forEach(function (c2) { if (cats.indexOf(c2) === -1) cats.push(c2); });
+        });
         c[g] = prods.filter(function (p) { return cats.indexOf(p.cat) !== -1; }).length;
       });
       /* 정적 카드는 지금 언어판만 센다(한국어면 p/ko/ 책만, English면 p/en/ 책만) */
@@ -200,6 +209,7 @@
       }
       var set = {};
       countHrefs(byGroup[g], set);
+      if (CAT_GROUPS[g]) CAT_GROUPS[g].forEach(function (g2) { countHrefs(byGroup[g2] || [], set); });
       Object.keys(set).forEach(function (k) { allSet[k] = 1; });
       c[g] = Object.keys(set).length;
     });
@@ -257,6 +267,12 @@
       if (u.group === "store-static") return;
       if (u.group === "store") {
         var cats = GROUP_CATS[cat] || [];
+        if (CAT_GROUPS[cat]) {
+          cats = cats.slice();
+          CAT_GROUPS[cat].forEach(function (g) {
+            (GROUP_CATS[g] || []).forEach(function (c2) { if (cats.indexOf(c2) === -1) cats.push(c2); });
+          });
+        }
         /* 무료는 #free 섹션이 따로 있으니 스토어 그리드는 숨긴다(중복 방지) */
         var show = (cat === "all") || (cats.length > 0 && cat !== "free" && cat !== "cert" && cat !== "lang");
         setUnit(u, show);
@@ -265,7 +281,8 @@
       }
       /* 동적 스토어의 '전체' 는 무료 섹션(#free)을 따로 보여 주므로, 무료 카드가 그리드에 한 번 더 나오지 않게 한다 */
       if (state.dyn && cat === "all" && u.group === "free") { setUnit(u, false); return; }
-      setUnit(u, cat === "all" || u.group === cat);
+      var extra = CAT_GROUPS[cat];
+      setUnit(u, cat === "all" || u.group === cat || (!!extra && extra.indexOf(u.group) !== -1));
     });
     state.units.forEach(function (u) {
       if (u.group !== "store-static") return;

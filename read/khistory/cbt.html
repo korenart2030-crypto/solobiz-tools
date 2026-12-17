@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12293C">
+<title>한능검 심화 오프라인 CBT 50문항</title>
+<style>
+:root{
+  --navy:#12293C; --navy2:#1B3B50; --paper:#FCFAF5; --ink:#171410; --ink2:#332C24;
+  --rule:#DCD2C0; --accent:#8A5A2B; --accent-soft:#F6ECDA; --teal:#1E4A5F; --teal-soft:#E8F0F3;
+  --muted:#63605A; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#9A6B12; --bad:#B8402A; --gold:#B8894A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:780px;margin:0 auto;padding:0 0 96px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F0E1;padding:11px 15px;
+       display:flex;align-items:center;justify-content:space-between;gap:9px}
+header .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.28}
+header .ttl small{display:block;font-weight:500;font-size:10.5px;color:#BFB2A0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16.5px;background:rgba(255,255,255,.12);
+       padding:6px 9px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:13px}
+h2{font-size:17.5px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:15px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 15px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;margin-top:10px}
+.stat div{background:#F7F1E2;border-radius:10px;padding:9px 5px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#5E3A16;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qhead .pt{background:var(--navy);color:#F7F0E1;font-weight:800;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 13px;letter-spacing:-.01em;white-space:pre-line}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:11px;margin-bottom:7px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1EADA;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F3F6F9}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:9px 15px calc(9px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:780px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:13px;padding-top:11px;font-size:14px;line-height:1.62}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FBF4E6;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:15px;margin-bottom:13px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#12293C,#1E4A5F)}
+.banner.lose{background:linear-gradient(135deg,#6B2418,#B8402A)}
+.banner.mid{background:linear-gradient(135deg,#6B5218,#B8894A)}
+.banner .big{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.85)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:9px 15px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:54px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:9px 11px;border-radius:0 8px 8px 0;font-size:12.5px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:9px 11px;border-radius:0 8px 8px 0;font-size:12.5px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:11px;margin-bottom:9px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:22px 15px}
+.gradebadge{display:inline-block;font-weight:900;font-size:12px;border:1px solid rgba(255,255,255,.4);
+            padding:2px 8px;border-radius:999px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">한능검 심화 CBT<small id="modeLabel">50문항 · 80분 · 1점10/2점30/3점10 · 1급 80점</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">시대 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:11.5px;letter-spacing:.14em;opacity:.85">OFFLINE CBT · 50문항 · 80분</div>
+        <div class="big" id="homeScore">한능검 심화</div>
+        <small>50문항 · 80분 · 100점 만점(1·2·3점 차등) · 1급 80 · 2급 70 · 3급 60</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 50문항 80분</button>
+        <div style="height:9px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>시대별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식 — 실제 시험과 같습니다</h3>
+        <p class="muted">· 50문항 80분입니다. 1문항 2점이 아니라 <b>1·2·3점 차등</b>이므로 배점을 확인하세요.<br><br>
+        · <b>1점 10문항 · 2점 30문항 · 3점 10문항 = 100점</b> (문항별 배점 표시)<br>
+        · <b>80점 이상 1급 · 70~79점 2급 · 60~69점 3급 · 59점 이하 불합격</b><br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:7px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 50</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "선사·고조선·여러 나라", "p": 1, "q": "다음 유물을 사용한 시대의 생활 모습으로 옳은 것은?", "c": ["주먹도끼와 찍개를 만들어 사냥과 채집을 하였다.", "지배자와 피지배자의 계급이 처음 발생하였다.", "움집을 짓고 조·피 등의 곡식을 재배하기 시작하였다.", "철제 농기구를 사용하여 농업 생산력이 크게 늘었다.", "소도에서 천군이 제사를 주관하고 정치를 하였다."], "a": 2, "e": "빗살무늬 토기·가락바퀴·뼈바늘은 신석기 시대의 대표 유물이다. 신석기 시대(기원전 8000년경) 사람들은 강가나 바닷가에 움집을 짓고 살면서 농경과 목축을 시작하였다. 주먹도끼·찍개는 구석기, 계급의 발생·고인돌·비파형 동검은 청동기, 철제 농기구와 명도전은 초기 철기, 소도·천군은 삼한의 것이다.", "r": "신석기 시대(기원전 8000년경~) — 빗살무늬 토기·농경 시작"}, {"no": 2, "s": 1, "sname": "선사·고조선·여러 나라", "p": 2, "q": "다음 자료에 나타난 나라에 대한 설명으로 옳은 것은?\n「사람을 죽인 자는 즉시 죽인다. 남에게 상해를 입힌 자는 곡식으로 갚는다. 도둑질을 한 자는 노비로 삼는다.」", "c": ["12월에 영고라는 제천 행사를 열고 순장을 하였다.", "무천이라는 제천 행사를 열고 책화의 풍습이 있었다.", "민며느리제와 골장제(가족 공동 무덤)의 풍습이 있었다.", "신지·익차·견지 등으로 불리는 지배자가 있었다.", "왕 아래에 상(相)·대부(大夫)·장군(將軍) 등의 관직이 있었다."], "a": 4, "e": "8조법은 고조선(기원전 2333년 건국)의 법으로, 사회 질서 유지와 사유 재산 보호를 보여 준다. 고조선에는 왕 아래 상·대부·장군 등의 관직이 있었다. 영고·순장은 부여, 무천·책화는 동예, 민며느리제·골장제는 옥저, 신지·익차는 삼한의 것이다.", "r": "고조선 8조법"}, {"no": 3, "s": 2, "sname": "삼국·가야", "p": 2, "q": "다음 글을 남긴 왕의 업적으로 옳은 것은?\n「영락(永樂) 6년 병신년에 왕이 몸소 군사를 이끌고 백제를 공격하였다.」", "c": ["태학을 설립하고 율령을 반포하였다.", "평양으로 도읍을 옮겨 남진 정책을 추진하였다.", "백제를 공격하여 아신왕의 항복을 받아냈다.", "낙랑군을 몰아내고 서해안으로 진출하였다.", "천리장성을 쌓아 당의 침입에 대비하였다."], "a": 2, "e": "‘영락’은 광개토대왕(391~413)이 사용한 연호이다. 광개토대왕은 396년 백제를 공격하여 아신왕의 항복을 받아냈고, 400년에는 신라에 침입한 왜를 물리쳐 신라를 도왔다. 태학·율령은 소수림왕, 평양 천도는 장수왕(427), 낙랑 축출은 미천왕(313), 천리장성은 영류왕 때 쌓기 시작한 것이다.", "r": "고구려 광개토대왕(391~413) — 영락 연호, 신라 구원(400)"}, {"no": 4, "s": 2, "sname": "삼국·가야", "p": 2, "q": "다음 사실이 이루어진 왕의 재위 기간에 있었던 일로 옳은 것은?\n「도읍을 사비로 옮기고 국호를 남부여로 고쳤다.」", "c": ["고흥에게 역사책 《서기》를 편찬하게 하였다.", "신라와 연합하여 한강 하류 지역을 되찾았다.", "웅진으로 도읍을 옮겼다.", "동진에서 온 마라난타를 통해 불교를 받아들였다.", "고구려의 평양성을 공격하였다."], "a": 1, "e": "사비 천도(538)와 남부여 국호는 백제 성왕의 일이다. 성왕은 551년 신라와 연합해 한강 하류를 되찾았으나 553년 신라에 빼앗겼고, 554년 관산성 전투에서 전사하였다. 《서기》 편찬(375)과 평양성 공격(371)은 근초고왕, 웅진 천도(475)는 문주왕, 불교 수용(384)은 침류왕 때의 일이다.", "r": "백제 성왕 — 사비 천도(538), 관산성 전투(554)"}, {"no": 5, "s": 2, "sname": "삼국·가야", "p": 1, "q": "다음 답사지에서 볼 수 있는 유적을 남긴 왕의 업적으로 옳은 것은?\n[답사지] 서울 북한산 · 경남 창녕 · 함남 함흥 황초령", "c": ["국호를 ‘신라’로 정하고 왕이라는 칭호를 처음 사용하였다.", "불교를 공인하고 병부를 설치하였다.", "대가야를 정복하고 한강 유역을 차지하였다.", "이사부를 보내 우산국을 복속시켰다.", "녹읍을 폐지하고 관료전을 지급하였다."], "a": 2, "e": "북한산·창녕·황초령 순수비는 신라 진흥왕(540~576)이 세운 비석이다. 진흥왕은 553년 한강 유역을 차지하고 562년 대가야를 정복하였다. 국호 ‘신라’와 왕 칭호는 지증왕(503), 우산국 복속(512)도 지증왕, 불교 공인(527)과 병부 설치는 법흥왕, 녹읍 폐지·관료전 지급(689)은 신문왕의 일이다.", "r": "신라 진흥왕(540~576) — 한강 유역(553), 대가야 정복(562)"}, {"no": 6, "s": 2, "sname": "삼국·가야", "p": 2, "q": "다음 상황이 벌어진 전투에 대한 설명으로 옳은 것은?\n「계백이 이끄는 백제군이 황산벌에서 신라군에 맞서 다섯 번 싸웠으나 끝내 무너졌다.」", "c": ["고구려의 안시성에서 당군과 싸운 전투이다.", "고구려 부흥군이 당군을 크게 물리친 전투이다.", "백제 부흥군이 당군을 상대로 승리한 전투이다.", "나당 연합군이 평양성을 함락시킨 전투이다.", "신라군은 김유신이 이끌었고, 이어 사비성이 함락되어 의자왕이 항복하였다."], "a": 4, "e": "황산벌 전투는 660년 나당 연합군이 백제를 공격할 때 벌어졌다. 신라군을 이끈 김유신은 계백의 결사대를 물리쳤고, 곧 사비성이 함락되어 의자왕이 항복하였다. 안시성 전투(645)는 고구려와 당의 전투, 평양성 함락(668)은 고구려 멸망 때의 일이다.", "r": "황산벌 전투·백제 멸망(660)"}, {"no": 7, "s": 3, "sname": "남북국·후삼국", "p": 3, "q": "다음 유물을 남긴 나라의 역사에 대한 설명으로 옳은 것은?\n[유물] 정혜공주묘·정효공주묘, 온돌 시설, 굴식 돌방무덤", "c": ["낙랑군을 축출하고 서해안으로 진출하였다.", "화백 회의에서 국가의 중대사를 결정하였다.", "소도와 천군이 제사를 주관하였다.", "비파형 동검과 고인돌이 널리 유행하였다.", "대조영이 동모산에서 나라를 세웠다."], "a": 4, "e": "정혜공주묘·정효공주묘는 발해의 대표 고분으로, 고구려 계승 의식과 당 문화의 영향을 함께 보여 준다. 발해는 698년 대조영이 동모산에서 세웠다. 낙랑 축출은 고구려 미천왕, 화백 회의는 신라, 소도·천군은 삼한, 비파형 동검·고인돌은 청동기 시대의 것이다.", "r": "발해 건국(698) — 대조영, 동모산"}, {"no": 8, "s": 3, "sname": "남북국·후삼국", "p": 2, "q": "다음 정책을 시행한 왕의 업적으로 옳은 것은?\n「국학을 설치하고 9주 5소경을 정비하였으며, 관료전을 지급하고 녹읍을 폐지하였다.」", "c": ["장보고에게 청해진을 설치하게 하였다.", "병부를 설치하여 군사권을 장악하였다.", "독서삼품과를 처음 마련하였다.", "대가야를 정복하여 영토를 넓혔다.", "김흠돌의 난을 진압하고 진골 귀족을 숙청하였다."], "a": 4, "e": "국학·9주 5소경·관료전·녹읍 폐지는 통일 신라 신문왕의 정책이다. 신문왕은 즉위한 681년 김흠돌의 난을 진압하고 진골 귀족 세력을 누르며 왕권을 강화하였다. 청해진 설치(828)는 흥덕왕 때의 장보고, 병부 설치는 법흥왕, 독서삼품과(788)는 원성왕, 대가야 정복(562)은 진흥왕의 일이다.", "r": "통일 신라 신문왕 — 김흠돌의 난(681), 관료전(687), 녹읍 폐지(689)"}, {"no": 9, "s": 3, "sname": "남북국·후삼국", "p": 2, "q": "다음 상황이 전개된 시기에 대한 설명으로 옳은 것은?\n「견훤이 완산주에서 후백제를 세우고, 궁예가 철원에서 후고구려를 세웠다.」", "c": ["김헌창이 웅천주에서 반란을 일으켰다.", "장보고가 청해진에서 해상 무역을 장악하였다.", "이자겸이 왕위를 넘보며 난을 일으켰다.", "홍경래가 평안도에서 봉기하였다.", "왕건이 고려를 건국하고 후삼국을 통일하였다."], "a": 4, "e": "후삼국은 견훤의 후백제(892)와 궁예의 후고구려(901)가 세워지면서 성립하였다. 이어 918년 왕건이 고려를 건국하고 936년 후삼국을 통일하였다. 김헌창의 난(822)과 장보고의 청해진(828)은 통일 신라, 이자겸의 난(1126)은 고려 중기, 홍경래의 난(1811)은 조선 후기의 일이다.", "r": "후삼국 성립 — 견훤 완산주(892), 궁예 후고구려(901)"}, {"no": 10, "s": 4, "sname": "고려", "p": 1, "q": "다음 정책을 편 왕의 재위 기간에 있었던 일로 옳은 것은?\n「노비안검법을 실시하고, 쌍기의 건의를 받아들여 과거제를 시행하였다.」", "c": ["전시과 제도를 마련하여 관리에게 전지와 시지를 지급하였다.", "공복을 제정하여 관리의 등급을 구분하였다.", "훈요 10조를 남겨 후대 왕의 지침으로 삼았다.", "최승로의 시무 28조를 받아들여 유교 정치를 폈다.", "강조가 반란을 일으켜 목종을 폐위하였다."], "a": 1, "e": "노비안검법(956)·과거제(958)는 고려 광종의 정책이다. 광종은 960년 공복을 제정해 관리의 등급을 구분하고 왕권을 강화하였다. 전시과는 경종(976), 시무 28조는 성종(982), 훈요 10조는 태조, 강조의 정변은 목종 때(1009)의 일이다.", "r": "고려 광종 — 노비안검법(956), 과거제(958), 공복(960)"}, {"no": 11, "s": 4, "sname": "고려", "p": 2, "q": "다음 상황이 일어난 전쟁에 대한 설명으로 옳은 것은?\n「거란군이 개경을 함락하자 왕이 나주로 피난하였다.」", "c": ["서희의 외교 담판으로 강동 6주를 확보한 전쟁이다.", "강조가 목종을 폐위한 것을 구실로 거란이 침입한 전쟁이다.", "김윤후가 처인성에서 몽골 장수 살리타를 사살한 전쟁이다.", "윤관이 별무반을 이끌고 여진을 정벌한 전쟁이다.", "위화도에서 군대를 돌려 개경으로 들어온 사건이다."], "a": 1, "e": "거란의 2차 침입(1010~1011)은 강조가 목종을 폐위한 것을 구실로 일어났고, 개경이 함락되어 현종이 나주로 피난하였다. 서희의 담판에 의한 강동 6주 확보는 1차 침입(993), 살리타 사살은 몽골 침입기인 1232년 처인성 전투, 별무반은 1104년 여진 정벌, 위화도 회군은 1388년의 일이다.", "r": "거란 2차 침입 — 개경 함락, 나주 피난(1010~1011)"}, {"no": 12, "s": 4, "sname": "고려", "p": 3, "q": "다음 자료가 나타난 시기의 사실로 옳은 것은?\n「왕후장상(王侯將相)의 씨가 어찌 따로 있겠는가.」 — 만적", "c": ["김부식이 《삼국사기》를 편찬하였다.", "이자겸이 척준경과 함께 난을 일으켰다.", "서희가 거란과 담판하여 강동 6주를 얻었다.", "공민왕이 전민변정도감을 설치하였다.", "최충헌이 교정도감을 설치하고 권력을 장악하였다."], "a": 4, "e": "만적의 난(1198)은 최충헌 집권기에 일어난 신분 해방 운동이다. 최충헌은 1196년 권력을 잡은 뒤 1209년 교정도감을 설치했고, 최씨 정권은 4대 60여 년간 이어졌다. 《삼국사기》(1145)와 이자겸의 난(1126)은 무신 정변 이전, 서희의 담판(993)은 거란 1차 침입 때, 전민변정도감은 공민왕 때의 일이다.", "r": "만적의 난(1198)"}, {"no": 13, "s": 4, "sname": "고려", "p": 2, "q": "다음 문화유산이 만들어진 시기의 모습으로 옳은 것은?\n「1377년 청주 흥덕사에서 간행된 《직지심체요절》 — 현존하는 세계에서 가장 오래된 금속 활자본」", "c": ["의천이 해동 천태종을 개창하였다.", "김부식이 《삼국사기》를 편찬하였다.", "묘청이 서경 천도를 주장하며 난을 일으켰다.", "강화도로 도읍을 옮기고 대장경을 조판하였다.", "성리학을 수용한 신진 사대부가 정계에 진출하였다."], "a": 4, "e": "《직지심체요절》은 1377년 청주 흥덕사에서 간행된 금속 활자본이다. 이 무렵 고려는 원 간섭기에서 벗어나 성리학을 수용한 신진 사대부가 성장하였다. 해동 천태종 개창(1097 무렵)과 《삼국사기》(1145), 묘청의 난(1135)은 고려 중기, 강화 천도(1232)는 몽골 침입기의 일이다.", "r": "직지심체요절 간행(1377) — 청주 흥덕사"}, {"no": 14, "s": 4, "sname": "고려", "p": 2, "q": "다음 제도에 대한 설명으로 옳은 것은?\n「관리의 관등에 따라 전지와 시지를 지급하였으며, 시정 전시과·개정 전시과·경정 전시과로 변천하였다.」", "c": ["전지와 시지를 모두 자손에게 세습할 수 있었다.", "원칙적으로 관직에서 물러나면 지급받은 토지를 반납하였다.", "현직에 있는 관리에게만 지급되었다.", "전국의 모든 농민에게 토지를 지급하였다.", "토지의 소유권을 관리에게 넘겨주는 제도였다."], "a": 1, "e": "고려의 전시과는 시정(976)·개정(998)·경정(1076) 전시과로 변천하며 관리에게 전지와 시지를 지급한 토지 제도이다. 원칙적으로 관직에서 물러나면 반납해야 했고, 전지는 세습이 가능했으나 시지는 세습할 수 없었다. 현직 관리뿐 아니라 휴직·전직 관리에게도 지급한 경우가 있다.", "r": "고려 전시과 — 시정(976)·개정(998)·경정(1076)"}, {"no": 15, "s": 4, "sname": "고려", "p": 2, "q": "다음 사건이 일어난 이후의 사실로 옳은 것은?\n「정중부·이의방 등이 정변을 일으켜 문신들을 제거하였다.」", "c": ["이자겸이 왕위를 넘보며 난을 일으켰다.", "윤관이 별무반을 편성하여 여진을 정벌하였다.", "서희가 거란과 담판하여 강동 6주를 얻었다.", "김부식이 《삼국사기》를 편찬하였다.", "최씨 무신 정권이 60여 년간 이어졌다."], "a": 4, "e": "무신정변(1170) 이후 무신들이 권력을 잡았고, 1196년 집권한 최충헌의 후손들로 이어지는 최씨 무신 정권이 60여 년간 지속되었다. 이자겸의 난(1126), 별무반(1104), 서희의 담판(993), 《삼국사기》 편찬(1145)은 모두 무신정변 이전의 일이다.", "r": "무신정변(1170)"}, {"no": 16, "s": 4, "sname": "고려", "p": 3, "q": "다음 항쟁에 대한 설명으로 옳은 것은?\n「배중손이 이끄는 삼별초가 진도로 근거지를 옮겨 항쟁을 이어 갔다.」", "c": ["김윤후가 처인성에서 몽골군에 맞서 싸운 항쟁이다.", "최영이 홍산에서 왜구를 격퇴한 전투이다.", "윤관이 별무반을 편성하여 일으킨 항쟁이다.", "강조가 목종을 폐위한 뒤 벌어진 항쟁이다.", "개경 환도와 몽골과의 강화에 반발하여 일어났다."], "a": 4, "e": "삼별초 항쟁(1270~1273)은 몽골과 강화하고 개경으로 환도하자 이에 반발하여 일어났다. 배중손 등은 진도로, 이어 제주도로 근거지를 옮겨 저항하였다. 처인성 전투(1232)는 김윤후의 항몽 전투, 홍산 대첩(1376)은 최영의 왜구 격퇴, 별무반(1104)은 여진 정벌, 강조의 정변(1009)은 거란 2차 침입의 구실이 된 사건이다.", "r": "삼별초 항쟁(1270~1273) — 진도·제주"}, {"no": 17, "s": 4, "sname": "고려", "p": 2, "q": "다음 인물의 사상에 대한 설명으로 옳은 것은?\n「고려 후기의 승려로, 수선사 결사를 조직하고 《권수정혜결사문》을 지었다.」", "c": ["교장도감을 두고 불교 서적을 간행하였다.", "유불일치설을 주장하여 유교와 불교가 같다고 하였다.", "백련사 결사에서 법화 신앙을 강조하였다.", "《삼국유사》를 지어 단군의 건국 이야기를 실었다.", "정혜쌍수와 돈오점수를 내세워 불교 개혁을 주장하였다."], "a": 4, "e": "지눌(1158~1210)은 고려 후기 승려로, 정혜쌍수와 돈오점수를 주장하며 수선사 결사를 조직해 불교 개혁에 힘썼다. 교장도감은 의천, 유불일치설은 지눌의 제자 혜심, 백련사 결사는 요세, 《삼국유사》(1281)는 일연의 저술이다.", "r": "고려 후기 지눌(1158~1210) — 수선사 결사, 정혜쌍수·돈오점수"}, {"no": 18, "s": 5, "sname": "조선 전기", "p": 1, "q": "다음 자료와 관련된 왕의 업적으로 옳은 것은?\n「백성이 쉽게 익혀 편히 쓰게 하고자 새로 스물여덟 자를 만들었다.」", "c": ["《경국대전》을 완성하여 반포하였다.", "직전법을 실시하여 현직 관리에게만 수조권을 주었다.", "대동법을 경기도에서 처음 시행하였다.", "집현전을 설치하고 학문 연구를 장려하였다.", "6조 직계제를 처음 실시하였다."], "a": 3, "e": "훈민정음은 1443년 창제되어 1446년 반포되었다. 이 왕(세종)은 집현전을 설치해 학문 연구를 장려하고, 4군 6진을 개척했으며 측우기·자격루 등을 만들게 하였다. 6조 직계제(1401)는 태종, 《경국대전》 완성(1485)은 성종, 직전법(1466)은 세조, 대동법(1608)은 광해군 때의 일이다.", "r": "훈민정음 창제(1443)·반포(1446)"}, {"no": 19, "s": 5, "sname": "조선 전기", "p": 2, "q": "다음 지역 개척에 대한 설명으로 옳은 것은?\n「최윤덕이 4군을, 김종서가 6진을 개척하였다.」", "c": ["정봉수가 쌓은 용골산성과 관련이 있다.", "세조 때 비로소 개척되었다.", "백두산정계비를 세워 국경을 확정한 결과이다.", "압록강과 두만강 유역까지 영토를 확장하였다.", "윤관의 별무반이 개척한 지역이다."], "a": 3, "e": "4군 6진은 세종 때 최윤덕(1433)과 김종서(1433~1443)가 개척한 것으로, 압록강과 두만강 유역까지 영토를 넓혔다. 별무반의 동북 9성(1107)은 고려 윤관의 일이고, 백두산정계비(1712)는 숙종 때 세운 것이다.", "r": "세종 4군(1433)·6진(1433~1443) 개척"}, {"no": 20, "s": 5, "sname": "조선 전기", "p": 2, "q": "다음 사건의 결과로 옳은 것은?\n「훈구 세력이 조광조 일파를 공격하여 사화가 일어났다.」", "c": ["폐비 윤씨의 사건이 다시 거론되었다.", "이이와 성혼이 붕당으로 갈라졌다.", "정여립의 모반 사건으로 기축옥사가 일어났다.", "현량과가 폐지되고 조광조가 제거되었다.", "김종직의 글 때문에 무오사화가 일어났다."], "a": 3, "e": "기묘사화(1519)로 조광조 일파가 제거되고 현량과가 폐지되었다. 무오사화(1498)와 갑자사화(1504)는 그보다 앞선 사화이고, 동인·서인의 분열은 1575년, 기축옥사는 1589년의 일이다.", "r": "기묘사화(1519)"}, {"no": 21, "s": 5, "sname": "조선 전기", "p": 2, "q": "다음 활약을 한 인물에 대한 설명으로 옳은 것은?\n「학익진을 펼쳐 한산도 앞바다에서 왜군을 크게 무찔렀다.」", "c": ["진주성에서 왜군과 싸우다 전사하였다.", "명의 원군을 이끌고 평양성을 되찾았다.", "훈련도감을 처음 설치하여 군사를 길렀다.", "옥포 해전에서 첫 승리를 거두었다.", "행주산성에서 왜군을 물리쳤다."], "a": 3, "e": "한산도 대첩(1592)은 이순신의 승리이다. 이순신은 같은 해 옥포 해전에서 첫 승리를 거두었다. 행주 대첩(1593)은 권율, 진주성 전투는 김시민, 평양성 수복은 명군(이여송)의 활약이고, 훈련도감은 1593년 유성룡의 건의로 설치되었다.", "r": "옥포 해전(1592) — 이순신 첫 승리"}, {"no": 22, "s": 5, "sname": "조선 전기", "p": 2, "q": "다음 기구에 대한 설명으로 옳은 것은?\n「사헌부·사간원·홍문관을 함께 일컬어 (가)이라 한다.」", "c": ["국정을 총괄하는 최고 의결 기구였다.", "실록과 역사서의 편찬을 전담하였다.", "외교 문서의 작성과 접대를 맡았다.", "관리의 비리를 감찰하고 왕에 대한 간언을 올렸다.", "왕명의 출납과 비서 업무를 담당하였다."], "a": 3, "e": "사헌부·사간원·홍문관을 삼사라 하며, 언론 기능을 맡아 관리의 비리를 감찰하고 왕에 대한 간언을 올렸다. 왕명 출납은 승정원, 최고 의결 기구는 의정부, 실록 편찬은 춘추관, 외교 문서는 승문원의 기능이다.", "r": "조선 삼사 — 사헌부·사간원·홍문관"}, {"no": 23, "s": 5, "sname": "조선 전기", "p": 2, "q": "다음 법전이 완성된 왕의 재위 기간에 있었던 일로 옳은 것은?\n「이 법전은 조선 통치의 기본이 된 법전으로, 1485년에 반포되었다.」", "c": ["직전법을 실시하였다.", "훈민정음을 창제하였다.", "탕평비를 세워 붕당의 폐해를 경계하였다.", "홍문관을 설치하고 경연을 활성화하였다.", "6조 직계제를 처음 실시하였다."], "a": 3, "e": "《경국대전》은 1485년 성종 때 완성·반포되었다. 성종은 홍문관을 설치하고 경연을 활성화하였다. 6조 직계제(1401)는 태종, 직전법(1466)은 세조, 훈민정음(1443)은 세종, 탕평비(1742)는 영조의 일이다.", "r": "《경국대전》 완성·반포(1485)"}, {"no": 24, "s": 6, "sname": "조선 후기", "p": 1, "q": "다음 제도에 대한 설명으로 옳은 것은?\n「광해군 때 경기도에서 처음 실시되어 숙종 때 전국으로 확대되었다.」", "c": ["토지 1결당 4~6두의 전세를 거두도록 정하였다.", "양반에게도 군포를 부과하였다.", "노비에게만 적용되는 조세 제도였다.", "공인이 등장하여 상품 화폐 경제가 발달하는 계기가 되었다.", "군포를 2필에서 1필로 줄여 농민의 부담을 덜었다."], "a": 3, "e": "대동법(1608년 경기 실시, 1708년 전국)은 공납을 토지 결수 기준으로 쌀·베·동전 등으로 내게 한 제도로, 관청에 물품을 조달하는 공인이 등장하는 계기가 되었다. 군포 1필 감면은 균역법(1750), 1결당 4~6두는 영정법(1635), 양반에게 군포를 부과한 것은 호포법(1871)이다.", "r": "대동법(1608 경기 시행, 1708 전국)"}, {"no": 25, "s": 6, "sname": "조선 후기", "p": 2, "q": "다음 상황이 나타난 시기의 사회 모습으로 옳은 것은?\n「삼정이 문란해지고, 각지에서 농민들이 봉기하였다.」", "c": ["향약을 통해 향촌 자치가 처음 시작되었다.", "노비들이 만적을 중심으로 봉기하였다.", "과거제가 처음 시행되어 관리가 선발되었다.", "순조 때 공노비가 해방되어 신분제가 흔들렸다.", "골품제에 따라 관직 진출이 제한되었다."], "a": 3, "e": "임술 농민 봉기(1862)는 삼정의 문란과 세도 정치로 일어났다. 이 시기에는 순조 때(1801) 공노비가 해방되는 등 신분제가 흔들렸다. 골품제는 신라, 향약은 조선 전기부터, 만적의 난(1198)은 고려, 과거제는 고려 광종(958)의 것이다.", "r": "임술 농민 봉기(1862)"}, {"no": 26, "s": 6, "sname": "조선 후기", "p": 3, "q": "다음 저술을 남긴 인물의 주장으로 옳은 것은?\n「《열하일기》 — 청의 문물을 직접 보고 기록한 기행문」", "c": ["지구가 자전한다는 지전설을 주장하였다.", "북벌을 위해 군사를 길러야 한다고 주장하였다.", "신분제를 폐지하고 과거제를 없애야 한다고 주장하였다.", "수레와 배, 화폐의 이용을 늘려 상공업을 발달시켜야 한다고 주장하였다.", "토지의 균등한 분배를 주장하였다."], "a": 3, "e": "《열하일기》(1780)를 남긴 박지원은 수레·배·화폐의 이용을 늘려 상공업을 발달시켜야 한다고 주장하였다. 균전론은 이익, 지전설은 홍대용, 북벌론은 효종 때의 주장이다.", "r": "박지원 《열하일기》(1780)"}, {"no": 27, "s": 6, "sname": "조선 후기", "p": 2, "q": "다음 정책을 시행한 왕의 업적으로 옳은 것은?\n「균역법을 실시하고, 탕평비를 세우고, 《속대전》을 편찬하였다.」", "c": ["규장각을 설치하고 초계문신을 두었다.", "《대전통편》을 편찬하였다.", "경복궁을 중건하고 서원을 철폐하였다.", "압슬형 등 가혹한 형벌을 폐지하고 신문고 제도를 다시 두었다.", "장용영을 설치하여 왕권을 강화하였다."], "a": 3, "e": "균역법(1750)·탕평비(1742)·《속대전》(1746)은 영조의 정책이다. 영조는 압슬형 등 가혹한 형벌을 폐지하고 신문고 제도를 다시 두었다. 장용영(1793)·규장각(1776)·초계문신제·《대전통편》(1785)은 정조, 경복궁 중건(1865)과 서원 철폐(1871)는 흥선 대원군의 일이다.", "r": "영조 균역법(1750)"}, {"no": 28, "s": 6, "sname": "조선 후기", "p": 2, "q": "다음 사건이 일어난 시기의 정치 상황으로 옳은 것은?\n「평안도 박천에서 홍경래가 봉기하여 청천강 이북을 장악하였다.」", "c": ["위정척사 운동이 전국으로 확산되었다.", "동학 농민군이 전주성을 점령하였다.", "안동 김씨 등 외척이 세도 정치를 하였다.", "훈구와 사림이 대립하였다.", "정여립의 모반 사건으로 기축옥사가 일어났다."], "a": 2, "e": "홍경래의 난(1811)은 세도 정치기인 순조 때 일어났다. 당시에는 안동 김씨 등 외척이 권력을 독점하였다. 훈구·사림의 대립은 조선 전기, 기축옥사(1589)는 선조 때, 위정척사 운동은 개항기, 동학 농민군의 전주성 점령(1894)은 19세기 말의 일이다.", "r": "홍경래의 난(1811)"}, {"no": 29, "s": 7, "sname": "개항기·대한제국", "p": 3, "q": "다음 정책을 시행한 인물의 활동으로 옳은 것은?\n「경복궁을 다시 짓고, 서원을 철폐하고, 호포법을 실시하고, 척화비를 세웠다.」", "c": ["대한제국을 선포하였다.", "대동법을 처음 시행하였다.", "당백전을 발행하고 원납전을 징수하였다.", "강화도 조약을 체결하였다.", "갑오개혁을 주도하였다."], "a": 2, "e": "제시된 정책은 흥선 대원군(집권 1864~1873)의 것이다. 대원군은 경복궁 중건(1865) 재원을 마련하려고 당백전을 발행하고 원납전을 징수하였다. 강화도 조약(1876)은 대원군이 물러난 뒤, 갑오개혁(1894)·대한제국 선포(1897)는 그 이후의 일이다.", "r": "흥선 대원군 집권(1864~1873)"}, {"no": 30, "s": 7, "sname": "개항기·대한제국", "p": 2, "q": "다음 조약의 내용으로 옳은 것은?\n「조일수호조규 — 조선과 일본이 처음 맺은 근대적 조약」", "c": ["조선의 외교권을 박탈하고 통감부를 두었다.", "조선이 청의 속방임을 확인하였다.", "부산 외 2개 항구를 개항하고 해안 측량권을 허용하였다.", "최혜국 대우를 처음으로 규정하였다.", "청과 일본이 서로 파병할 때 사전에 통보하기로 하였다."], "a": 2, "e": "강화도 조약(1876)으로 조선은 부산 외 2개 항구를 개항하고 해안 측량권을 허용하였다. 최혜국 대우는 조미 수호 통상 조약(1882), 청·일의 파병 사전 통보는 톈진 조약(1885), 외교권 박탈·통감부 설치(1905)는 을사늑약의 내용이다.", "r": "강화도 조약(1876) — 조일수호조규"}, {"no": 31, "s": 7, "sname": "개항기·대한제국", "p": 3, "q": "다음 사건의 결과로 옳은 것은?\n「김옥균·박영효 등이 우정총국 개국 축하연을 이용해 정변을 일으켰다.」", "c": ["조선이 청의 속방임을 국제적으로 확인받았다.", "아관 파천으로 고종이 러시아 공사관으로 피신하였다.", "청과 일본 군대의 개입으로 3일 만에 실패하고 한성 조약이 체결되었다.", "임오군란을 진압한 뒤 제물포 조약이 체결되었다.", "동학 농민군과 정부가 전주 화약을 맺었다."], "a": 2, "e": "갑신정변(1884)은 청과 일본 군대가 개입하여 3일 만에 실패로 끝났고, 조선과 일본 사이에 한성 조약, 이듬해 청·일 사이에 톈진 조약(1885)이 체결되었다. 임오군란(1882)은 제물포 조약, 전주 화약(1894)은 동학 농민 운동, 아관 파천(1896)은 모두 다른 시기의 일이다.", "r": "갑신정변(1884) — 한성 조약"}, {"no": 32, "s": 7, "sname": "개항기·대한제국", "p": 2, "q": "다음 사건에 대한 설명으로 옳은 것은?\n「군수 조병갑이 학정을 하자 농민들이 만석보를 부수고 봉기하였다.」", "c": ["독립협회가 주도한 반외세 운동이었다.", "국채를 갚기 위한 범국민적 모금 운동이었다.", "전주 화약 이후 집강소를 설치하고 폐정 개혁을 추진하였다.", "흥선 대원군이 척화비를 세운 뒤 일어났다.", "대한제국 광무개혁의 일환으로 추진되었다."], "a": 2, "e": "동학 농민 운동(1894)은 고부에서 시작되어 전주 화약(1894) 뒤 집강소를 설치하고 폐정 개혁을 추진하였다. 척화비(1871)는 그 이전, 광무개혁(1897 이후), 독립협회(1896), 국채 보상 운동(1907)은 모두 다른 시기의 일이다.", "r": "동학 농민 운동(1894)"}, {"no": 33, "s": 7, "sname": "개항기·대한제국", "p": 1, "q": "다음 단체의 활동으로 옳은 것은?\n「만민 공동회를 열고 독립문을 세우는 운동을 전개하였다.」", "c": ["의열단을 조직하여 식민 통치 기관을 공격하였다.", "신간회를 창립하여 민족 유일당 운동을 하였다.", "관민 공동회를 열어 헌의 6조를 결의하였다.", "신민회를 조직하여 교육과 산업을 장려하였다.", "대한자강회를 만들어 교육 사업을 벌였다."], "a": 2, "e": "독립협회(1896)는 만민 공동회를 열고 독립문을 세웠으며, 1898년 관민 공동회에서 헌의 6조를 결의하였다. 신민회(1907)·대한자강회(1906)·의열단(1919)·신간회(1927)는 모두 그 이후의 단체이다.", "r": "독립협회 창립(1896) — 관민 공동회(1898)"}, {"no": 34, "s": 7, "sname": "개항기·대한제국", "p": 3, "q": "다음 조약의 내용으로 옳은 것은?\n「을사늑약 — 일본이 강제로 체결한 조약」", "c": ["조선인을 일본군에 징용할 수 있게 하였다.", "조선의 모든 토지를 일본이 조사하도록 하였다.", "조선의 외교권을 박탈하고 통감부를 두었다.", "군대를 해산하고 경찰권을 빼앗았다.", "고종을 강제로 퇴위시켰다."], "a": 2, "e": "을사늑약(1905)은 외교권을 박탈하고 통감부를 설치한 조약이다. 군대 해산과 고종의 강제 퇴위는 한일 신협약(1907) 때, 징용은 1938년 국가 총동원법 이후, 토지 조사 사업은 1912년의 일이다.", "r": "을사늑약(1905) — 통감부 설치"}, {"no": 35, "s": 7, "sname": "개항기·대한제국", "p": 2, "q": "다음 사업에 대한 설명으로 옳은 것은?\n「일본은 조선의 화폐 제도를 정리한다는 명목으로 이 사업을 추진하였다.」", "c": ["갑오개혁 때 시작되어 1896년에 끝났다.", "일본 제일은행이 백동화를 수매하고 신화폐를 유통하였다.", "대한제국이 주도한 광무개혁의 핵심 사업이었다.", "조선인 자본가들이 자금을 대었다.", "상평통보를 새로 발행하는 사업이었다."], "a": 1, "e": "화폐 정리 사업(1905)은 일본 제일은행이 백동화를 수매하고 금본위의 신화폐를 유통시킨 사업으로, 조선이 일본 경제권에 예속되는 계기가 되었다. 대한제국이 주도한 개혁은 광무개혁이며, 상평통보는 조선 후기에 유통되었다.", "r": "화폐 정리 사업(1905)"}, {"no": 36, "s": 8, "sname": "일제강점기", "p": 1, "q": "다음 통치 방식이 시행된 시기의 사실로 옳은 것은?\n「헌병이 경찰 업무를 겸하고, 조선인에게 태형을 가할 수 있게 하였다.」", "c": ["신간회가 창립되었다.", "회사 설립에 허가를 받도록 하는 회사령이 시행되었다.", "3·1 운동이 일어나 독립 만세 시위가 전국으로 퍼졌다.", "산미 증식 계획이 실시되었다.", "국가 총동원법이 공포되었다."], "a": 1, "e": "헌병 경찰에 의한 무단 통치는 1910년대의 통치 방식으로, 회사령(1910)·조선태형령(1912)·토지 조사 사업(1912~1918)이 이 시기에 시행되었다. 3·1 운동(1919), 산미 증식 계획(1920), 신간회(1927), 국가 총동원법(1938)은 이후의 일이다.", "r": "1910년대 무단 통치 — 회사령·조선태형령"}, {"no": 37, "s": 8, "sname": "일제강점기", "p": 2, "q": "다음 사건 이후에 있었던 일로 옳은 것은?\n「민족 대표 33인이 태화관에서 독립 선언서를 낭독하고, 학생과 시민이 거리에서 만세를 외쳤다.」", "c": ["대한광복회가 조직되었다.", "상하이에서 대한민국 임시정부가 수립되었다.", "105인 사건으로 신민회 간부들이 체포되었다.", "한일 병합 조약이 체결되었다.", "헤이그에 특사를 파견하였다."], "a": 1, "e": "3·1 운동(1919) 이후 상하이에서 대한민국 임시정부가 수립되었다. 105인 사건(1911)과 한일 병합(1910)·대한광복회(1915)는 3·1 운동 이전의 일이고, 헤이그 특사(1907)는 그보다 앞선다.", "r": "3·1 운동(1919)"}, {"no": 38, "s": 8, "sname": "일제강점기", "p": 3, "q": "다음 단체에 대한 설명으로 옳은 것은?\n「김원봉이 만주 지린에서 조직하였고, 신채호가 《조선혁명선언》을 작성하였다.」", "c": ["이회영 등이 신민회의 후원을 받아 세웠다.", "김익상이 조선 총독부에 폭탄을 던지는 의거를 벌였다.", "이봉창과 윤봉길이 의거를 일으켰다.", "홍범도가 이끌어 봉오동에서 일본군을 물리쳤다.", "지청천이 이끌며 한국 광복군으로 발전하였다."], "a": 1, "e": "의열단(1919)은 김원봉이 조직하고 신채호가 《조선혁명선언》을 작성한 단체로, 김익상의 조선 총독부 폭탄 투척(1921) 등 의거를 벌였다. 이봉창·윤봉길 의거는 한인애국단(1931), 봉오동 전투(1920)는 홍범도의 대한독립군, 한국 광복군(1940)은 임시정부의 정규군이다.", "r": "의열단 결성(1919) — 김원봉"}, {"no": 39, "s": 8, "sname": "일제강점기", "p": 2, "q": "다음 전투에 대한 설명으로 옳은 것은?\n「1920년 10월, 만주 청산리 일대에서 벌어진 전투」", "c": ["박상진의 대한광복회가 군자금을 모은 사건이다.", "김좌진이 이끄는 북로 군정서군 등이 일본군을 크게 물리쳤다.", "홍범도가 이끄는 대한독립군이 첫 승리를 거두었다.", "지청천의 한국 독립군이 쌍성보에서 승리하였다.", "양세봉의 조선 혁명군이 영릉가에서 승리하였다."], "a": 1, "e": "청산리 대첩(1920)은 김좌진의 북로 군정서군과 홍범도의 대한독립군 등 연합 부대가 일본군을 크게 무찌른 전투이다. 봉오동 전투(1920)는 홍범도 부대의 승리, 쌍성보 전투는 한국 독립군(1930), 영릉가 전투는 조선 혁명군의 활약, 대한광복회는 1915년 조직된 단체이다.", "r": "청산리 대첩(1920) — 김좌진"}, {"no": 40, "s": 8, "sname": "일제강점기", "p": 2, "q": "다음 구호가 나타난 운동에 대한 설명으로 옳은 것은?\n「‘내 살림 내 것으로’ — 토산품을 사고 쓰자」", "c": ["천도교 소년회가 어린이날을 제정한 운동이다.", "평양에서 조만식 등의 주도로 시작되었다.", "진주에서 백정에 대한 차별 철폐를 주장하였다.", "원산에서 노동자 총파업으로 이어졌다.", "암태도에서 소작인들이 지주에 맞서 일어났다."], "a": 1, "e": "물산 장려 운동(1920)은 평양에서 조만식 등의 주도로 시작된 토산품 애용 운동이다. 형평 운동(1923)은 진주에서 백정 차별 철폐를 주장했고, 원산 총파업(1929)·암태도 소작쟁의·어린이날 제정(1922)은 각각 다른 운동이다.", "r": "물산 장려 운동(1920) — 평양"}, {"no": 41, "s": 8, "sname": "일제강점기", "p": 1, "q": "다음 정책이 시행된 시기의 일로 옳은 것은?\n「황국 신민 서사를 외우게 하고 신사 참배를 강요하였다.」", "c": ["조선어 학회 사건으로 한글 연구가 탄압받았다.", "회사령이 제정되었다.", "토지 조사 사업이 시작되었다.", "3·1 운동이 일어났다.", "6·10 만세 운동이 전개되었다."], "a": 0, "e": "민족 말살 통치는 1930년대 후반부터 시행되었으며 국가 총동원법(1938)·창씨개명(1940) 등이 이어졌다. 조선어 학회 사건은 1942년에 일어났다. 회사령(1910)·토지 조사 사업(1912)·3·1 운동(1919)·6·10 만세 운동(1926)은 모두 그 이전의 일이다.", "r": "민족 말살 통치 — 국가 총동원법(1938), 창씨개명(1940)"}, {"no": 42, "s": 8, "sname": "일제강점기", "p": 2, "q": "다음 단체에 대한 설명으로 옳은 것은?\n「1940년 충칭에서 창설된 대한민국 임시정부의 정규 군대」", "c": ["지청천이 총사령관을 맡고, 영국군과 함께 인도·미얀마 전선에서 활동하였다.", "김원봉이 이끌며 조선 의용군으로 재편되었다.", "김구가 조직하여 이봉창·윤봉길의 의거를 이끌었다.", "이승만이 미국에서 창설한 단체이다.", "이인영이 이끌며 서울 진공 작전을 펼쳤다."], "a": 0, "e": "한국 광복군(1940)은 충칭에서 창설된 임시정부의 정규군으로, 지청천이 총사령관을 맡았고 1943년부터 영국군과 함께 인도·미얀마 전선에서 활동하였다. 조선 의용대(1938)는 김원봉이 이끈 부대, 한인애국단은 김구가 조직한 단체, 서울 진공 작전은 1907년 13도 창의군의 작전이다.", "r": "한국 광복군 창설(1940) — 충칭"}, {"no": 43, "s": 8, "sname": "일제강점기", "p": 2, "q": "다음 정책의 결과로 옳은 것은?\n「1920년부터 일제가 추진한 산미 증식 계획」", "c": ["쌀이 일본으로 반출되어 조선 농민의 식량 부족이 심해졌다.", "농민이 토지를 잃고 소작농으로 전락한 토지 조사 사업이다.", "회사 설립이 쉬워져 민족 자본이 크게 성장하였다.", "농산물 수매가 폐지되어 농민 소득이 늘었다.", "1920년대 산업화로 도시 인구가 줄어들었다."], "a": 0, "e": "산미 증식 계획(1920)은 토지를 늘려 쌀 생산을 늘리려 한 정책이었으나, 증산된 쌀이 일본으로 반출되어 조선 농민의 식량 부족이 심해졌다. 소작농 전락은 토지 조사 사업(1912~1918)의 결과이고, 회사령 폐지(1920)는 별개의 조치이다.", "r": "산미 증식 계획(1920)"}, {"no": 44, "s": 9, "sname": "현대", "p": 3, "q": "다음 사건의 결과로 옳은 것은?\n「3·15 부정 선거에 항의하는 시위가 마산에서 시작되어 전국으로 번졌다.」", "c": ["이승만 대통령이 하야하고 내각 책임제 개헌이 이루어졌다.", "5·16 군사 정변이 일어났다.", "유신 헌법이 제정되었다.", "6·29 선언으로 대통령 직선제가 도입되었다.", "3선 개헌이 이루어졌다."], "a": 0, "e": "4·19 혁명(1960)으로 이승만 대통령이 하야하고 내각 책임제 개헌이 이루어져 장면 내각이 출범하였다. 5·16 군사 정변(1961)·3선 개헌(1969)·유신 헌법(1972)·6·29 선언(1987)은 이후의 일이다.", "r": "4·19 혁명(1960)"}, {"no": 45, "s": 9, "sname": "현대", "p": 2, "q": "다음 사건의 결과로 옳은 것은?\n「박종철 고문 치사 사건과 4·13 호헌 조치에 반발하여 전국에서 시위가 일어났다.」", "c": ["6·29 선언이 발표되고 대통령 직선제 개헌이 이루어졌다.", "유신 헌법이 제정되었다.", "5·18 민주화 운동이 일어났다.", "부마 민주 항쟁이 일어났다.", "4·19 혁명이 일어났다."], "a": 0, "e": "6월 민주 항쟁(1987)의 결과 6·29 선언이 발표되고 대통령 직선제를 핵심으로 하는 9차 개헌이 이루어졌다. 유신 헌법(1972)·부마 민주 항쟁(1979)·5·18 민주화 운동(1980)·4·19 혁명(1960)은 모두 이전의 일이다.", "r": "6월 민주 항쟁(1987)·6·29 선언"}, {"no": 46, "s": 9, "sname": "현대", "p": 1, "q": "다음 남북 합의에 대한 설명으로 옳은 것은?\n「2000년 6월, 평양에서 남북 정상이 만나 합의하였다.」", "c": ["김대중 대통령과 김정일 국방위원장이 합의하였다.", "박정희 대통령과 김일성 주석이 합의한 7·4 공동 성명이다.", "노태우 대통령 때 채택된 남북 기본 합의서이다.", "노무현 대통령과 김정일 위원장이 합의한 선언이다.", "6·25 전쟁 중에 체결된 정전 협정이다."], "a": 0, "e": "6·15 남북 공동 선언(2000)은 김대중 대통령과 김정일 국방위원장이 평양에서 합의한 것이다. 7·4 공동 성명(1972)은 박정희·김일성, 남북 기본 합의서(1991)는 노태우 정부, 10·4 선언(2007)은 노무현·김정일, 정전 협정(1953)은 6·25 전쟁 중의 일이다.", "r": "6·15 남북 공동 선언(2000)"}, {"no": 47, "s": 9, "sname": "현대", "p": 2, "q": "다음 조치가 시행된 시기의 사실로 옳은 것은?\n「1993년 8월, 모든 금융 거래를 실명으로 하도록 하였다.」", "c": ["김영삼 정부 때 시행되어 부정 축재를 막고자 하였다.", "경제 개발 5개년 계획이 처음 시작되었다.", "새마을 운동이 처음 시작되었다.", "서울 올림픽이 개최되었다.", "한중 수교가 이루어졌다."], "a": 0, "e": "금융 실명제(1993)는 김영삼 정부 때 시행되어 부정 축재를 막고자 하였다. 경제 개발 5개년 계획(1962), 새마을 운동(1970), 서울 올림픽(1988), 한중 수교(1992)는 모두 그 이전의 일이다.", "r": "금융 실명제(1993)"}, {"no": 48, "s": 9, "sname": "현대", "p": 2, "q": "다음 사건에 대한 설명으로 옳은 것은?\n「1980년 5월, 광주에서 시민들이 계엄군에 맞서 시위를 벌였다.」", "c": ["신군부가 계엄을 전국으로 확대한 데 저항하여 일어났다.", "3·15 부정 선거에 항의하여 일어났다.", "4·13 호헌 조치에 반발하여 일어났다.", "박정희 대통령의 유신 체제에 저항하여 일어났다.", "일제의 식민 통치에 맞서 일어난 만세 운동이다."], "a": 0, "e": "5·18 민주화 운동(1980)은 신군부가 계엄을 전국으로 확대한 데 저항하여 일어났다. 3·15 부정 선거 항의는 4·19 혁명(1960)의 계기, 4·13 호헌 조치 반발은 6월 민주 항쟁(1987), 유신 체제에 대한 저항은 부마 민주 항쟁(1979) 등이다.", "r": "5·18 민주화 운동(1980)"}, {"no": 49, "s": 10, "sname": "시대 통합·지역사", "p": 3, "q": "다음 지방 제도의 변천에 대한 설명으로 옳은 것은?\n「고려의 5도 양계 → 조선의 8도 → 갑오개혁 이후의 개편」", "c": ["갑오개혁 때 8도를 폐지하고 23부로 나누었다가 이듬해 13도로 개편하였다.", "고려는 8도로, 조선은 5도 양계로 지방을 나누었다.", "조선은 전국을 23부로 나누어 통치하였다.", "일제는 13도를 8도로 줄여 통치하였다.", "고려와 조선 모두 8도 아래에 5소경을 두었다."], "a": 0, "e": "조선은 8도 체제를 유지하다가 갑오개혁(1895) 때 23부로 바꾸었고, 이듬해인 1896년 13도로 개편하였다. 고려는 5도 양계, 조선은 8도, 일제 강점기에도 13도 체제가 유지되었다. 5소경은 통일 신라의 지방 제도이다.", "r": "지방 제도 — 23부(1895), 13도(1896)"}, {"no": 50, "s": 10, "sname": "시대 통합·지역사", "p": 1, "q": "다음 지역에서 일어난 역사적 사실로 옳은 것은?\n[지역] 경상남도 진주", "c": ["임진왜란 때 김시민이 진주성을 지켜냈다.", "운요호 사건이 일어났다.", "홍경래가 봉기를 일으켰다.", "동학 농민 운동의 최대 격전지였다.", "4·19 혁명이 처음 시작되었다."], "a": 0, "e": "진주에서는 임진왜란 중인 1592년 김시민이 진주성을 지켜냈다. 운요호 사건(1875)은 강화도, 홍경래의 난(1811)은 평안도, 동학 농민 운동의 최대 격전지인 우금치는 공주, 4·19 혁명은 대구·마산 등에서 시작되었다.", "r": "진주성 전투(1592) — 김시민"}];
+const AREAS = ["선사·고조선·여러 나라", "삼국·가야", "남북국·후삼국", "고려", "조선 전기", "조선 후기", "개항기·대한제국", "일제강점기", "현대", "시대 통합·지역사"];
+const FREE = false;
+const TOTAL = QUESTIONS.length;
+const MAXSCORE = QUESTIONS.reduce((a,q)=>a+q.p,0);
+const STORE_KEY = "khistory_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④","⑤"];
+
+let state = {
+  answers: {}, wrong: [], best: null, bestGrade: null,
+  inProgress: false, remaining: 80 * 60
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:80 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function maxOf(list){ return list.reduce((a,n)=>a+qByNo(n).p,0); }
+function gradeOf(pct){ if(pct>=80) return "1급"; if(pct>=70) return "2급"; if(pct>=60) return "3급"; return "불합격"; }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null||!state.best ? "-" : Math.round(state.best.got*10)/10+"점";
+  const hs = document.getElementById("homeScore");
+  if(hs) hs.textContent = (state.best===null||!state.best) ? "한능검 심화"
+      : (Math.round(state.best.got*10)/10+" / "+state.best.max+"점 · "+gradeOf(state.best.pct));
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "50문항 · 80분 · 1점10/2점30/3점10 · 1급 80점";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "시대 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <button class="btn ghost" id="explToggle" style="width:auto;padding:6px 12px;font-size:13px;margin-bottom:8px">해설 접기 ▲</button>
+      <div id="explBody">
+        <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])} (${q.p}점)</div>
+        <div>${escapeHtml(q.e)}</div>
+        <div class="ref">근거(연표): ${escapeHtml(q.r)}</div>
+      </div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다. 배점이 큰 3점 문항부터 확인하세요.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span class="pt">${q.p}점</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+  const et = document.getElementById("explToggle");
+  if(et) et.onclick = ()=>{
+    const eb = document.getElementById("explBody");
+    const hidden = eb.classList.toggle("hide");
+    et.textContent = hidden ? "해설 보기 ▼" : "해설 접기 ▲";
+  };
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const got = qs.filter(q=>state.answers[q.no]===q.a).reduce((a,q)=>a+q.p,0);
+    const max = qs.reduce((a,q)=>a+q.p,0);
+    rows.push({name, total:qs.length, correct:qs.filter(q=>state.answers[q.no]===q.a).length, got, max});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const got = rows.reduce((a,b)=>a+b.got,0);
+  const max = maxOf(view.list);
+  const pct = Math.round(got / max * 1000) / 10;
+  const grade = gradeOf(pct);
+  state.best = { got: Math.round(got*10)/10, max: max, pct: pct, grade: grade };
+  state.bestGrade = grade;
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, got, max, pct, grade, auto);
+}
+
+function renderResult(rows, got, max, pct, grade, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${r.got}/${r.max}</td>
+      <td>${r.max? Math.round(r.got/r.max*100) : "-"}%</td></tr>`).join("");
+  const lost3 = view.list.map(qByNo).filter(q=>q.p===3 && state.answers[q.no]!==q.a);
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const cls = grade==="1급" ? "win" : (grade==="불합격" ? "lose" : "mid");
+  const need = grade==="1급" ? 0 : (grade==="2급" ? 80 - pct : (grade==="3급" ? 70 - pct : 60 - pct));
+  const nl = (v)=> (Math.round(v*10)/10);
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${cls}">
+      <div style="font-size:11.5px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${nl(got)} / ${max}점 · ${grade}<span class="gradebadge">${pct}%</span></div>
+      <small>${grade==="1급"?"1급 기준(80점)을 넘었습니다.": (grade==="불합격"? "60점에 "+(nl(60-pct))+"점 모자랍니다." : "다음 급수까지 "+(nl(need))+"점")} · 3점 문항 ${lost3.length}개 놓침(${lost3.length*3}점)</small>
+    </div>
+    <div class="card">
+      <h2>급수 판정</h2>
+      <table><thead><tr><th>급수</th><th>기준</th><th>내 점수</th><th>판정</th></tr></thead><tbody>
+        <tr class="${pct>=80?"":"fail"}"><td class="s">1급</td><td>80점 이상</td><td>${nl(got)}점</td><td>${pct>=80?"<b>달성</b>":"미달"}</td></tr>
+        <tr class="${pct>=70?"":"fail"}"><td class="s">2급</td><td>70~79점</td><td>${nl(got)}점</td><td>${pct>=70?"달성":"미달"}</td></tr>
+        <tr class="${pct>=60?"":"fail"}"><td class="s">3급</td><td>60~69점</td><td>${nl(got)}점</td><td>${pct>=60?"달성":"미달"}</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin-top:10px">${lost3.length? `3점 문항에서만 <b>${lost3.length*3}점</b>을 잃었습니다. ${lost3.length>=3?"3점 문항 3개를 더 맞히면 "+ (nl(got+9)) +"점입니다.":""}` : "3점 문항을 모두 맞혔습니다."}</p>
+    </div>
+    <div class="card">
+      <h2>시대별 정답</h2>
+      <table><thead><tr><th>시대</th><th>정답</th><th>득점</th><th>정답률</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 시대 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · ${q.p}점 · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>시대를 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const qs = QUESTIONS.filter(q=>q.s===i+1);
+      const pts = qs.reduce((a,q)=>a+q.p,0);
+      return `<div class="card"><h3>${i+1}번 시대</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${qs.length}문항 · ${pts}점</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 80*60;
+  startSession(QUESTIONS, "exam", 80);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 80);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 30);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, bestGrade:null, inProgress:false, remaining:80*60 };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:80 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("resumeBtn").classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 한국사능력검정시험(심화) 오프라인 CBT<br>
+시험 기준: 국사편찬위원회 historyexam.go.kr — 심화 50문항(5지 택1형) · 80분 · 100점 만점(문항별 1~3점 차등) · 1급 80 / 2급 70 / 3급 60 (2026-12-17 확인)<br>
+이 모의고사는 50문항 · 80분 · 1점 10 · 2점 30 · 3점 10 = 100점 구성입니다.</footer>
+</body>
+</html>

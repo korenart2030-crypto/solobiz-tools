@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B2B">
+<title>SQLD 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#D5DEE8; --accent:#1D4E89; --accent-soft:#E3EDF8; --teal:#1B3A5B; --teal-soft:#E7F0F9;
+  --muted:#5E6672; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A; --safety:#C2761B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F1EDE2;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#12395E;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#1D4E89,#2E6DA4)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">SQLD CBT<small id="modeLabel">1과목 12 · 2과목 48 · 60분 · 36문항 합격 · 과락 40%</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">SQLD 필기</div>
+        <small>1과목 12문항(20점) + 2과목 48문항(80점) · 합격 36문항(60점) · 과락 1과목 5 · 2과목 20문항</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 60문항 60분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 60문항 · 60분이며 1문항은 약 1.6667점입니다.<br>
+        · <b>1과목 12문항(20점) + 2과목 48문항(80점)</b> — 실제 시험과 같은 20:80 배점입니다.<br>
+        · <b>100점 만점에 60점 이상(36문항)</b>이면서 <b>두 과목 모두 40% 이상</b>이어야 합격입니다(과락: 1과목 5문항·2과목 20문항 미만).<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 60</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "데이터 모델의 3요소로 가장 옳은 것은?", "c": ["엔터티, 속성, 식별자", "엔터티, 관계, 식별자", "엔터티, 속성, 관계", "속성, 관계, 식별자"], "a": 2, "e": "데이터 모델의 3요소는 엔터티(Entity), 속성(Attribute), 관계(Relationship)입니다. 식별자는 엔터티 인스턴스를 유일하게 구분하는 속성(집합)으로, 주식별자를 도출하는 개념입니다.", "r": "[1과목 데이터 모델링의 이해 — 데이터모델의 이해]"}, {"no": 2, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "데이터 모델링 3단계 중 개념적 모델링에서 주로 하는 일로 가장 옳은 것은?", "c": ["식별자와 정규화로 속성을 확정한다", "DBMS에 맞추어 테이블·인덱스·파티션을 설계한다", "반정규화로 조회 성능을 높인다", "업무 중심으로 핵심 엔터티와 관계를 도출한다"], "a": 3, "e": "개념적 모델링은 업무 중심으로 엔터티와 관계만 도출합니다(속성·식별자·정규화는 논리적 모델링, DBMS 종속 설계·반정규화는 물리적 모델링).", "r": "[1과목 데이터 모델링의 이해 — 데이터모델의 이해]"}, {"no": 3, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "엔터티의 특징으로 옳지 않은 것은?", "c": ["다른 엔터티와의 관계는 없어도 엔터티가 될 수 있다", "반드시 해당 업무에서 필요하고 관리하고자 하는 정보여야 한다", "유일한 식별자에 의해 식별이 가능해야 한다", "영속적으로 존재하는 인스턴스의 집합이어야 한다"], "a": 0, "e": "엔터티는 다른 엔터티와 최소 1개 이상의 관계가 있어야 합니다. 업무 필요성·유일성·영속성(2개 이상 인스턴스)·업무 프로세스 이용·속성 보유·관계는 모두 엔터티의 특징입니다.", "r": "[1과목 데이터 모델링의 이해 — 엔터티]"}, {"no": 4, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "엔터티를 발생시점에 따라 분류한 순서로 가장 옳은 것은?", "c": ["중심 엔터티 → 기본(기초) 엔터티 → 행위 엔터티", "기본(기초) 엔터티 → 중심 엔터티 → 행위 엔터티", "행위 엔터티 → 중심 엔터티 → 기본(기초) 엔터티", "기본(기초) 엔터티 → 행위 엔터티 → 중심 엔터티"], "a": 1, "e": "발생시점 기준으로는 기본(기초) 엔터티(사원·부서·고객·상품) → 중심 엔터티(주문·계약) → 행위 엔터티(주문목록·이력) 순서로 발생합니다.", "r": "[1과목 데이터 모델링의 이해 — 엔터티]"}, {"no": 5, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "다른 속성의 값에서 계산되어 나온 결과를 저장한 속성(예: 급여의 연간 합계)은 속성 분류상 무엇인가?", "c": ["파생 속성", "기본 속성", "설계 속성", "단일 속성"], "a": 0, "e": "파생 속성은 다른 속성에서 계산된 값입니다. 업무에서 직접 추출하면 기본 속성, 모델링을 위해 새로 만든 코드·번호는 설계 속성입니다.", "r": "[1과목 데이터 모델링의 이해 — 속성]"}, {"no": 6, "s": 1, "sname": "1과목 · 데이터 모델링의 이해 기초", "subject": 1, "set": "A", "q": "속성 하나가 가질 수 있는 값의 집합(자료형·길이·값 범위·형식 포함)을 뜻하는 용어는?", "c": ["인스턴스", "도메인", "식별자", "카디널리티"], "a": 1, "e": "도메인은 속성이 가질 수 있는 값의 집합입니다. 예를 들어 ‘성별’ 속성의 도메인은 M·F 같은 값의 집합입니다.", "r": "[1과목 데이터 모델링의 이해 — 속성]"}, {"no": 7, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "부모 엔터티의 주식별자가 자식 엔터티의 주식별자 일부로 상속되는 관계를 ERD에서 표기하는 방법과 이름으로 가장 옳은 것은?", "c": ["점선 — 식별자 관계", "실선 — 비식별자 관계", "점선 — 비식별자 관계", "실선 — 식별자 관계"], "a": 3, "e": "부모의 주식별자가 자식의 주식별자 일부가 되면 식별자 관계이며 ERD에서 실선으로 표기합니다. 비식별자 관계는 FK로만 사용하고 점선으로 표기합니다.", "r": "[1과목 데이터 모델링의 이해 — 관계 · 식별자]"}, {"no": 8, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "주식별자의 특징으로 옳지 않은 것은?", "c": ["값이 자주 바뀌어도 유일성만 지키면 된다", "인스턴스를 유일하게 구분해야 한다", "속성을 하나라도 빼면 유일성이 깨지지 않아야 한다", "NULL이 될 수 없다"], "a": 0, "e": "주식별자는 불변성(값이 변하지 않음)을 만족해야 합니다. 값이 바뀌면 참조 무결성이 깨지기 때문입니다. 유일성·최소성·불변성·존재성이 주식별자의 4가지 특징입니다.", "r": "[1과목 데이터 모델링의 이해 — 식별자]"}, {"no": 9, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "제3정규형에서 제거하는 종속으로 가장 옳은 것은?", "c": ["부분 함수 종속", "다치 종속", "이행 함수 종속", "반복 그룹(다중값)"], "a": 2, "e": "제1정규형은 반복 그룹, 제2정규형은 부분 함수 종속, 제3정규형은 이행 함수 종속(A→B→C)을 제거합니다. 다치 종속은 제4정규형, 조인 종속은 제5정규형에서 제거합니다.", "r": "[1과목 데이터 모델과 SQL — 정규화]"}, {"no": 10, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "NULL에 대한 설명으로 옳지 않은 것은?", "c": ["COUNT(컬럼)은 NULL을 제외하고 행 수를 센다", "NULL과 비교 연산을 하면 결과가 UNKNOWN이 된다", "NULL이 포함된 산술 연산의 결과는 NULL이다", "NULL은 0이나 공백 문자와 같은 값이다"], "a": 3, "e": "NULL은 값이 없거나 알 수 없는 상태로 0·공백('')과 다릅니다. Oracle에서 ''도 NULL로 취급됩니다. NULL 비교는 = 대신 IS NULL을 사용합니다.", "r": "[1과목 데이터 모델과 SQL — Null 속성의 이해]"}, {"no": 11, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "트랜잭션의 특징(ACID)에 대한 설명으로 가장 옳은 것은?", "c": ["일관성 — 동시에 실행되는 트랜잭션이 서로 영향을 주지 않아야 한다", "원자성 — 트랜잭션의 작업은 전부 처리되거나 전부 취소되어야 한다", "격리성 — 커밋된 결과는 영구히 반영되어야 한다", "영속성 — 트랜잭션 전후에 데이터 무결성 제약이 유지되어야 한다"], "a": 1, "e": "원자성=전부 또는 전무, 일관성=무결성 제약 유지, 격리성=동시 실행이 서로 영향 없음, 영속성=커밋 결과의 영구 반영입니다. 보기 ②는 격리성, ③은 영속성, ④는 일관성의 설명입니다.", "r": "[1과목 데이터 모델과 SQL — 모델이 표현하는 트랜잭션의 이해]"}, {"no": 12, "s": 2, "sname": "1과목 · 관계·식별자와 데이터 모델과 SQL", "subject": 1, "set": "A", "q": "인조(대리)식별자에 대한 설명으로 가장 옳은 것은?", "c": ["주민등록번호처럼 업무에서 원래 의미를 가진 식별자이다", "항상 두 개 이상의 컬럼으로 구성된 복합키이다", "업무적 의미가 없는 일련번호로, 본질식별자에 UNIQUE 제약을 걸지 않으면 중복 데이터가 저장될 수 있다", "값이 자주 바뀌어 참조 무결성이 깨지기 쉽다"], "a": 2, "e": "인조식별자는 업무 의미가 없는 새 번호(단일 컬럼)로 불변성·유일성을 지키기 쉽지만, 본질식별자에 UNIQUE 제약을 걸지 않으면 같은 데이터가 중복 저장될 수 있습니다. 보기 ②는 본질식별자 설명입니다.", "r": "[1과목 데이터 모델과 SQL — 본질식별자 vs 인조식별자]"}, {"no": 13, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "SELECT 문의 논리적 실행 순서로 가장 옳은 것은?", "c": ["SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY", "FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY", "WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY", "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY"], "a": 3, "e": "SELECT 문은 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서로 실행됩니다. 그래서 WHERE에서는 SELECT의 별칭을 쓸 수 없고 ORDER BY에서는 쓸 수 있습니다.", "r": "[2과목 SQL 기본 — SELECT 문]"}, {"no": 14, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP 테이블에서 다음 SQL의 실행 결과 행 수는?\nSELECT DISTINCT deptno, job FROM emp;", "c": ["3행", "9행", "5행", "14행"], "a": 1, "e": "DISTINCT는 deptno 하나가 아니라 (deptno, job) 조합의 중복을 제거합니다. 표본 EMP의 조합은 9가지(10: CLERK·MANAGER·PRESIDENT / 20: ANALYST·CLERK·MANAGER / 30: CLERK·MANAGER·SALESMAN)로 9행입니다. deptno만 보면 3행, job만 보면 5행입니다.", "r": "[2과목 SQL 기본 — SELECT 문]"}, {"no": 15, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "Oracle에서 SELECT SUBSTR('ORACLE', -3, 2) FROM DUAL; 의 결과는?", "c": ["'AC'", "'CLE'", "'LE'", "'CL'"], "a": 3, "e": "SUBSTR의 시작 위치가 음수이면 문자열 끝에서부터 셉니다. 'ORACLE'의 뒤에서 3번째 글자는 C이고, 거기서부터 2글자이므로 'CL'입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 16, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "Oracle에서 SELECT INSTR('ORACLE', 'AC') FROM DUAL; 의 결과는?", "c": ["2", "4", "3", "0"], "a": 2, "e": "INSTR(문자열, 찾을 문자열)은 찾는 문자열이 시작되는 위치를 1부터 셉니다. 'ORACLE'에서 'AC'는 O(1) R(2) A(3) C(4)이므로 A가 시작하는 3입니다. 없으면 0입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 17, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "Oracle에서 SELECT TRUNC(3.14159, 2) FROM DUAL; 의 결과는?", "c": ["3.15", "3.14", "3.1", "3"], "a": 1, "e": "TRUNC는 소수 둘째 자리 아래를 버리는 함수로 3.14입니다. 소수 첫째 자리까지 버리면(TRUNC(3.14159, 1)) 3.1, 자리 지정이 없으면(TRUNC(3.14159)) 3입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 18, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP에서 comm이 300인 행에 대해 Oracle에서 SELECT NVL2(comm, 'Y', 'N') FROM emp; 의 결과는?", "c": ["'N'", "'Y'", "300", "NULL"], "a": 1, "e": "NVL2(expr, expr1, expr2)는 expr이 NULL이 아니면 expr1, NULL이면 expr2를 돌려줍니다. comm=300은 NULL이 아니므로 'Y', comm이 NULL인 10행은 'N'입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 19, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP(comm은 4행에만 값이 있고 10행은 NULL)에서 SELECT AVG(comm) FROM emp; 의 결과는?", "c": ["157.14", "2200", "550", "0"], "a": 2, "e": "AVG는 NULL을 제외하고 평균을 냅니다. 값이 있는 4행(300, 500, 1400, 0)의 합 2,200 ÷ 4 = 550입니다. NULL을 0으로 바꾼 AVG(NVL(comm,0))은 2,200 ÷ 14 = 157.14입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 20, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT COUNT(*), COUNT(comm) FROM emp; 의 결과로 가장 옳은 것은?", "c": ["14, 4", "14, 14", "4, 4", "10, 4"], "a": 0, "e": "COUNT(*)는 NULL을 포함한 전체 행 수(14), COUNT(comm)은 NULL을 제외한 값의 개수(4)입니다. 차이 10은 comm이 NULL인 행 수입니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 21, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT COUNT(*) FROM emp WHERE sal BETWEEN 1000 AND 2000; 의 결과는?", "c": ["7", "5", "6", "8"], "a": 2, "e": "BETWEEN은 양 끝값을 포함합니다. sal 1000~2000: ADAMS(1100), MARTIN(1250), WARD(1250), MILLER(1300), TURNER(1500), ALLEN(1600)의 6명입니다.", "r": "[2과목 SQL 기본 — WHERE 절]"}, {"no": 22, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT ename FROM emp WHERE ename LIKE '_A%' ORDER BY ename; 의 결과는?", "c": ["ADAMS, ALLEN", "SMITH, SCOTT", "MARTIN, WARD", "JAMES, MARTIN, WARD"], "a": 3, "e": "LIKE에서 '_'는 정확히 한 글자, '%'는 0개 이상의 글자입니다. '_A%'는 두 번째 글자가 A인 이름으로 JAMES·MARTIN·WARD입니다.", "r": "[2과목 SQL 기본 — WHERE 절]"}, {"no": 23, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT COUNT(*) FROM emp WHERE deptno NOT IN (10, 20, NULL); 의 결과는?", "c": ["0", "6", "4", "14"], "a": 0, "e": "NOT IN 목록에 NULL이 있으면 모든 비교가 UNKNOWN이 되어 어떤 행도 조건을 만족하지 못합니다. 결과는 0행입니다. NOT IN 목록에는 NULL을 넣지 않아야 합니다.", "r": "[2과목 SQL 기본 — WHERE 절]"}, {"no": 24, "s": 3, "sname": "2과목 · SQL 기본 ① SELECT·함수·WHERE", "subject": 2, "set": "A", "q": "Oracle에서 SELECT DECODE(NULL, NULL, '같음', '다름') FROM DUAL; 의 결과는?", "c": ["'같음'", "'다름'", "NULL", "오류가 발생한다"], "a": 0, "e": "DECODE는 NULL과 NULL을 같은 값으로 처리하므로 '같음'을 돌려줍니다. 반면 CASE의 WHEN NULL = NULL은 UNKNOWN이라 참이 아니므로 IS NULL을 써야 합니다.", "r": "[2과목 SQL 기본 — 함수]"}, {"no": 25, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "Oracle에서 다음 SQL을 실행했을 때의 결과로 가장 옳은 것은?\nSELECT deptno, ename, COUNT(*) FROM emp GROUP BY deptno;", "c": ["ORA-00979 오류 — GROUP BY에 없는 ename은 SELECT할 수 없다", "부서별로 첫 번째 사원의 이름이 함께 나온다", "ename이 NULL로 채워진 채 부서별 행 수가 나온다", "ename이 각각 나와 14행이 그대로 나온다"], "a": 0, "e": "GROUP BY를 사용하면 SELECT 목록에는 그룹 컬럼과 집계 함수만 올 수 있습니다. 그룹에 속하지 않은 ename을 그대로 쓰면 ORA-00979 오류가 납니다.", "r": "[2과목 SQL 기본 — GROUP BY, HAVING 절]"}, {"no": 26, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT deptno FROM emp GROUP BY deptno HAVING COUNT(*) >= 5 ORDER BY deptno; 의 결과는?", "c": ["10, 20", "30", "10, 20, 30", "20, 30"], "a": 3, "e": "부서별 인원은 10번 3명, 20번 5명, 30번 6명입니다. HAVING COUNT(*) >= 5를 만족하는 부서는 20번과 30번입니다.", "r": "[2과목 SQL 기본 — GROUP BY, HAVING 절]"}, {"no": 27, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "WHERE 절과 HAVING 절에 대한 설명으로 가장 옳은 것은?", "c": ["WHERE에서 집계 함수를 사용할 수 있고, HAVING에서는 사용할 수 없다", "WHERE은 그룹화 전에 행을 거르고, HAVING은 그룹화 후에 그룹을 거른다", "HAVING은 SELECT 다음에 실행되므로 SELECT의 별칭을 항상 사용할 수 있다", "WHERE과 HAVING은 실행 순서가 같으므로 서로 바꾸어 써도 결과가 같다"], "a": 1, "e": "실행 순서는 FROM → WHERE(행 조건) → GROUP BY → HAVING(그룹 조건) → SELECT → ORDER BY입니다. 집계 함수는 WHERE에서 쓸 수 없고 HAVING에서 씁니다.", "r": "[2과목 SQL 기본 — GROUP BY, HAVING 절]"}, {"no": 28, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP에서 Oracle 기준 SELECT ename FROM emp ORDER BY comm ASC; 의 첫 번째 행에 오는 사원은?", "c": ["ALLEN", "ADAMS", "MARTIN", "TURNER"], "a": 3, "e": "Oracle은 ASC 정렬 시 NULL을 맨 마지막에 둡니다(NULLS LAST). comm이 NULL인 10명은 뒤로 가고, 값이 있는 0(TURNER) < 300(ALLEN) < 500(WARD) < 1400(MARTIN) 순서이므로 첫 행은 TURNER입니다.", "r": "[2과목 SQL 기본 — ORDER BY 절]"}, {"no": 29, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT ename, sal FROM emp ORDER BY 2 DESC, 1; 의 첫 번째 행으로 가장 옳은 것은?", "c": ["FORD, 3000", "SCOTT, 3000", "SMITH, 800", "KING, 5000"], "a": 3, "e": "ORDER BY 2 DESC는 SELECT 목록의 두 번째 컬럼(sal) 내림차순, 1은 동률일 때 첫 컬럼(ename) 오름차순입니다. sal 최댓값은 KING의 5,000입니다.", "r": "[2과목 SQL 기본 — ORDER BY 절]"}, {"no": 30, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "Oracle에서 실행했을 때 오류가 발생하는 SQL은?", "c": ["SELECT ename AS n FROM emp ORDER BY n;", "SELECT deptno, COUNT(*) c FROM emp GROUP BY deptno ORDER BY c DESC;", "SELECT ename AS n FROM emp WHERE n = 'KING';", "SELECT MOD(sal, 1000) FROM emp ORDER BY 1;"], "a": 2, "e": "WHERE은 SELECT보다 먼저 실행되므로 SELECT에서 정한 별칭 n을 WHERE에서 사용할 수 없습니다(ORA-00904). ORDER BY는 SELECT 다음이라 별칭·컬럼 번호를 쓸 수 있습니다.", "r": "[2과목 SQL 기본 — ORDER BY 절]"}, {"no": 31, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP(14행)와 DEPT(4행)에서 SELECT COUNT(*) FROM emp CROSS JOIN dept; 의 결과는?", "c": ["56", "14", "4", "196"], "a": 0, "e": "CROSS JOIN은 조인 조건이 없는 카티션 곱으로 14 × 4 = 56행입니다. emp끼리 조인 조건 없이 붙이면 14 × 14 = 196행이 됩니다.", "r": "[2과목 SQL 기본 — 조인]"}, {"no": 32, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP·DEPT에서 다음 SQL의 실행 결과에 대한 설명으로 가장 옳은 것은?\nSELECT d.deptno, COUNT(e.empno) FROM dept d LEFT JOIN emp e ON d.deptno = e.deptno GROUP BY d.deptno ORDER BY d.deptno;", "c": ["3행만 나오고 deptno 40은 결과에서 빠진다", "14행이 나오고 deptno 40의 COUNT는 1이다", "4행이 나오고, deptno 40(OPERATIONS)의 COUNT는 0이다", "deptno 40의 COUNT는 NULL로 나온다"], "a": 2, "e": "LEFT OUTER JOIN은 왼쪽(DEPT) 기준이므로 사원이 없는 40번 부서도 한 행 포함됩니다. COUNT(e.empno)는 NULL을 세지 않으므로 0이 됩니다(COUNT(*)였다면 1).", "r": "[2과목 SQL 기본 — 조인 · 표준 조인]"}, {"no": 33, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP·SALGRADE에서 등가가 아닌 BETWEEN 조인으로 등급을 매길 때, 3등급(1401~2000)에 해당하는 사원은 몇 명인가?", "c": ["3명", "2명", "5명", "1명"], "a": 1, "e": "3등급 1401~2000에는 ALLEN(1600), TURNER(1500) 2명입니다. 1등급 3명(SMITH·JAMES·ADAMS), 2등급 3명(MARTIN·WARD·MILLER), 4등급 5명, 5등급 1명(KING)입니다.", "r": "[2과목 SQL 기본 — 조인]"}, {"no": 34, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT e.ename FROM emp e JOIN emp m ON e.mgr = m.empno WHERE m.ename = 'KING' ORDER BY e.ename; 의 결과는?", "c": ["SCOTT, FORD, ADAMS", "BLAKE, CLARK, JONES", "ALLEN, WARD, MARTIN", "KING"], "a": 1, "e": "같은 테이블을 별칭 두 개로 조인한 셀프 조인입니다. KING(7839)을 mgr로 가진 사원은 JONES(7566), BLAKE(7698), CLARK(7782)입니다.", "r": "[2과목 SQL 기본 — 조인]"}, {"no": 35, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "표준 조인(NATURAL JOIN · USING · ON)에 대한 설명으로 옳지 않은 것은?", "c": ["USING 절에 사용한 컬럼에 별칭을 붙여 SELECT하여도 오류가 나지 않는다", "NATURAL JOIN은 이름이 같은 모든 컬럼을 조인 조건으로 사용한다", "USING 절에는 괄호 안에 조인할 같은 이름의 컬럼을 지정한다", "이름은 같아도 데이터 타입이 다르면 NATURAL JOIN에서 오류가 발생한다"], "a": 0, "e": "USING 절에 사용한 컬럼에 별칭을 붙여 SELECT하면 오류(ORA-25154)가 납니다. NATURAL JOIN은 이름이 같은 모든 컬럼을 사용하며, 같은 이름 컬럼이 없으면 카티션 곱이 됩니다.", "r": "[2과목 SQL 기본 — 표준 조인]"}, {"no": 36, "s": 4, "sname": "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "subject": 2, "set": "A", "q": "Oracle에서 SELECT d.deptno, e.ename FROM dept d, emp e WHERE d.deptno = e.deptno(+); 의 결과에 대한 설명으로 가장 옳은 것은?", "c": ["사원이 없는 부서 40은 결과에서 빠진다", "사원이 있는 14행만 나온다", "사원이 없는 부서 40도 한 행 포함된다 — 외부 조인의 기준은 dept이다", "조인 조건이 잘못되어 오류가 발생한다"], "a": 2, "e": "(+)는 붙은 쪽이 부족한 쪽(emp)이고 반대쪽(dept)이 기준입니다. dept의 모든 부서가 출력되고 사원이 없는 40번 부서는 e.ename이 NULL로 나옵니다.", "r": "[2과목 SQL 기본 — 조인]"}, {"no": 37, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP·DEPT에서 SELECT COUNT(*) FROM dept d WHERE EXISTS (SELECT 1 FROM emp e WHERE e.deptno = d.deptno); 의 결과는?", "c": ["4", "14", "3", "0"], "a": 2, "e": "EXISTS는 서브쿼리 결과가 존재하는지만 판단합니다. 사원이 있는 부서는 10·20·30번 3개이며, 사원이 없는 40번은 제외됩니다.", "r": "[2과목 SQL 활용 — 서브쿼리]"}, {"no": 38, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT COUNT(*) FROM emp WHERE sal > ALL (SELECT sal FROM emp WHERE deptno = 30); 의 결과는?", "c": ["4", "12", "6", "2"], "a": 0, "e": "> ALL은 서브쿼리의 최댓값보다 크다는 뜻입니다. 30번 부서 급여의 최댓값은 2,850(BLAKE)이므로 5,000(KING)·2,975(JONES)·3,000(SCOTT)·3,000(FORD)의 4명입니다. > ANY(최솟값 950보다 큼)라면 12명입니다.", "r": "[2과목 SQL 활용 — 서브쿼리]"}, {"no": 39, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT COUNT(*) FROM emp e WHERE sal > (SELECT AVG(sal) FROM emp x WHERE x.deptno = e.deptno); 의 결과는?", "c": ["6", "12", "1", "8"], "a": 0, "e": "바깥 행의 부서(deptno)를 안쪽에서 참조하는 상호연관 서브쿼리입니다. 부서 평균은 10번 2,916.67, 20번 2,175, 30번 1,566.67입니다. 10번 KING(5000), 20번 JONES(2975)·SCOTT(3000)·FORD(3000), 30번 BLAKE(2850)·ALLEN(1600)의 6명이 자기 부서 평균보다 많습니다.", "r": "[2과목 SQL 활용 — 서브쿼리]"}, {"no": 40, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP(14행)·DEPT(4행)에서 SELECT COUNT(*) FROM (SELECT deptno FROM emp UNION ALL SELECT deptno FROM dept); 의 결과는?", "c": ["4", "14", "18", "15"], "a": 2, "e": "UNION ALL은 중복을 제거하지 않고 위아래로 이어 붙입니다. 14행 + 4행 = 18행입니다. UNION이었다면 중복이 제거되어 10·20·30·40의 4행이 됩니다.", "r": "[2과목 SQL 활용 — 집합 연산자]"}, {"no": 41, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT deptno, job, SUM(sal) FROM emp GROUP BY ROLLUP(deptno, job); 이 만들어 내는 그룹의 수는?", "c": ["18", "13", "9", "12"], "a": 1, "e": "ROLLUP(deptno, job)은 (deptno, job) 9그룹 + deptno 소계 3그룹 + 전체 합계 1그룹으로 n+1 구조인 13그룹을 만듭니다. CUBE(deptno, job)라면 직무 소계 5그룹이 더해져 18그룹입니다.", "r": "[2과목 SQL 활용 — 그룹 함수]"}, {"no": 42, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT deptno, job, SUM(sal) FROM emp GROUP BY CUBE(deptno, job); 이 만들어 내는 그룹의 수는?", "c": ["13", "18", "9", "16"], "a": 1, "e": "CUBE(deptno, job)은 (deptno, job) 9 + deptno 소계 3 + job 소계 5 + 전체 1 = 18그룹으로 2² 조합을 모두 만듭니다.", "r": "[2과목 SQL 활용 — 그룹 함수]"}, {"no": 43, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT ename, sal, RANK() OVER (ORDER BY sal DESC) rk, DENSE_RANK() OVER (ORDER BY sal DESC) dr FROM emp; 를 실행할 때 sal이 2,975인 JONES 행의 (rk, dr)은?", "c": ["(3, 3)", "(4, 4)", "(2, 3)", "(4, 3)"], "a": 3, "e": "5,000(KING)이 1위, 3,000(SCOTT·FORD)이 공동 2위입니다. RANK는 동순위 다음 순위를 건너뛰어 2,975는 4위이고, DENSE_RANK는 건너뛰지 않아 3위입니다.", "r": "[2과목 SQL 활용 — 윈도우 함수]"}, {"no": 44, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT ename, SUM(sal) OVER (ORDER BY sal DESC, ename ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) cum FROM emp; 를 실행할 때 3번째 행(SCOTT)의 cum 값은?", "c": ["8000", "11000", "13975", "29025"], "a": 1, "e": "정렬 순서는 KING(5000) → FORD(3000) → SCOTT(3000) → JONES(2975)…입니다. 누적합은 5,000 + 3,000 + 3,000 = 11,000이고, 4번째 JONES에서 13,975, 마지막 행에서 29,025가 됩니다.", "r": "[2과목 SQL 활용 — 윈도우 함수]"}, {"no": 45, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 SELECT ename FROM (SELECT ename, RANK() OVER (ORDER BY sal DESC) rk FROM emp) WHERE rk <= 3; 의 결과로 가장 옳은 것은?", "c": ["KING, FORD, SCOTT, JONES — 4명", "KING, FORD — 2명", "KING, FORD, SCOTT — 3명", "14명 모두"], "a": 2, "e": "RANK 기준 1위 KING(5,000), 공동 2위 SCOTT·FORD(3,000), 2,975의 JONES는 RANK 4로 제외되어 3명입니다. DENSE_RANK <= 3이면 JONES가 포함되어 4명이 됩니다.", "r": "[2과목 SQL 활용 — Top N 쿼리]"}, {"no": 46, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 Oracle의 계층형 질의 START WITH mgr IS NULL CONNECT BY PRIOR empno = mgr 을 실행할 때, 최대 LEVEL과 전체 행 수는?", "c": ["최대 LEVEL 4 · 14행", "최대 LEVEL 3 · 14행", "최대 LEVEL 4 · 13행", "최대 LEVEL 5 · 14행"], "a": 0, "e": "루트 KING(LEVEL 1) → JONES·BLAKE·CLARK(2) → SCOTT·FORD·ALLEN·WARD·MARTIN·TURNER·JAMES·MILLER(3) → ADAMS·SMITH(4)입니다. 최대 LEVEL 4, 행은 1+3+8+2=14행입니다.", "r": "[2과목 SQL 활용 — 계층형 질의와 셀프 조인]"}, {"no": 47, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "표본 EMP에서 직무를 행, 부서를 열로 PIVOT(COUNT(*) FOR deptno IN (10, 20, 30)) 한 결과의 CLERK 행에서 (10번, 20번, 30번) 값은?", "c": ["2, 1, 1", "1, 1, 2", "4, 0, 0", "1, 2, 1"], "a": 3, "e": "CLERK 사원은 MILLER(10번) 1명, SMITH·ADAMS(20번) 2명, JAMES(30번) 1명으로 (1, 2, 1)입니다. PIVOT은 행을 열로 바꾸며 집계 함수와 함께 씁니다.", "r": "[2과목 SQL 활용 — PIVOT 절과 UNPIVOT 절]"}, {"no": 48, "s": 5, "sname": "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "subject": 2, "set": "A", "q": "Oracle에서 SELECT REGEXP_COUNT('A1B2C3', '[0-9]') FROM DUAL; 의 결과는?", "c": ["2", "6", "0", "3"], "a": 3, "e": "[0-9]는 숫자 한 글자와 일치하는 패턴입니다. 'A1B2C3'에서 숫자는 1, 2, 3의 3개이므로 결과는 3입니다. 전체 6글자가 매칭되는 것은 아무 문자나 일치하는 '.'을 쓴 경우입니다.", "r": "[2과목 SQL 활용 — 정규 표현식]"}, {"no": 49, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "INSERT 문에 대한 설명으로 가장 옳은 것은?", "c": ["INSERT 문은 한 번의 실행으로 한 행만 입력할 수 있다", "컬럼 목록을 생략하면 VALUES 절도 생략해도 된다", "INSERT INTO ... SELECT 문을 이용하면 한 번에 여러 행을 입력할 수 있다", "INSERT의 VALUES 절에는 서브쿼리를 사용할 수 없다"], "a": 2, "e": "INSERT INTO 대상 (컬럼...) SELECT ... 는 조회 결과를 한 번에 여러 행으로 입력할 수 있습니다. 컬럼 목록을 생략하면 모든 컬럼에 순서대로 값을 넣어야 하고, VALUES에는 스칼라 서브쿼리를 쓸 수 있습니다.", "r": "[2과목 관리 구문 — DML]"}, {"no": 50, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "표본 EMP(14행, comm이 NULL인 행 10개, 값이 있는 행 4개)에서 Oracle 기준 UPDATE emp SET comm = 0; 을 실행하면 어떻게 되는가?", "c": ["comm이 NULL인 10행을 포함해 14행 모두 0이 된다", "comm이 NULL인 10행만 0이 된다", "comm에 값이 있던 4행만 0이 된다", "오류가 나고 아무 행도 바뀌지 않는다"], "a": 0, "e": "UPDATE에 WHERE 절이 없으면 테이블의 모든 행이 갱신됩니다. 14행 모두 comm이 0이 되고, DML이므로 COMMIT 전에는 ROLLBACK할 수 있습니다.", "r": "[2과목 관리 구문 — DML]"}, {"no": 51, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "TRUNCATE TABLE과 DELETE 문에 대한 설명으로 가장 옳은 것은?", "c": ["TRUNCATE는 DML이므로 ROLLBACK으로 되돌릴 수 있다", "TRUNCATE는 DDL이므로 실행 즉시 자동 COMMIT되고 ROLLBACK할 수 없다", "DELETE는 WHERE 절을 쓸 수 없다", "TRUNCATE는 시퀀스의 현재 값을 초기화한다"], "a": 1, "e": "TRUNCATE는 DDL로 자동 COMMIT되어 ROLLBACK이 불가능하고 저장공간을 해제해 빠릅니다. 시퀀스 값은 되돌아가지 않습니다. DELETE는 DML로 WHERE 조건을 쓸 수 있고 ROLLBACK이 가능합니다.", "r": "[2과목 관리 구문 — DDL · DML]"}, {"no": 52, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "MERGE 문에 대한 설명으로 가장 옳은 것은?", "c": ["ON 조건에 일치하는 행은 WHEN MATCHED, 일치하지 않는 행은 WHEN NOT MATCHED 절이 수행된다", "ON 조건에 일치하는 행은 항상 INSERT된다", "MERGE는 데이터를 삭제하는 문장만 수행할 수 있다", "MERGE의 ON 절에는 조인 조건을 쓰지 않는다"], "a": 0, "e": "MERGE는 대상 테이블과 원천 데이터를 ON 조건으로 비교해 일치하면 UPDATE(DELETE도 가능), 일치하지 않으면 INSERT를 한 번에 수행합니다.", "r": "[2과목 관리 구문 — DML]"}, {"no": 53, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "다음과 같이 실행했을 때 COMMIT 후 데이터 상태로 가장 옳은 것은?\nUPDATE emp SET sal = 4000 WHERE empno = 7369;\nSAVEPOINT s1;\nDELETE FROM emp WHERE empno = 7934;\nROLLBACK TO s1;\nCOMMIT;", "c": ["SMITH의 급여 변경과 MILLER의 삭제가 모두 취소된다", "SMITH의 급여 변경은 취소되고, MILLER의 삭제는 반영된다", "SMITH(7369)의 급여 4000은 반영되고, MILLER(7934)의 삭제는 취소된다", "SMITH의 급여 변경과 MILLER의 삭제가 모두 반영된다"], "a": 2, "e": "ROLLBACK TO SAVEPOINT s1은 s1 이후의 변경(DELETE)만 취소하고, s1 이전의 변경(UPDATE)은 그대로 둡니다. 이후 COMMIT하면 UPDATE만 반영됩니다.", "r": "[2과목 관리 구문 — TCL]"}, {"no": 54, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "Oracle에서 실행하자마자 자동으로 COMMIT되는 문장들의 묶음은?", "c": ["INSERT INTO t VALUES (1); / UPDATE t SET c = 1;", "DELETE FROM t; / MERGE INTO ...;", "SAVEPOINT s1; / ROLLBACK TO s1;", "TRUNCATE TABLE t; / ALTER TABLE t ADD (c NUMBER);"], "a": 3, "e": "CREATE·ALTER·DROP·TRUNCATE·RENAME 같은 DDL은 실행 즉시 자동 COMMIT됩니다. INSERT·UPDATE·DELETE·MERGE 같은 DML은 자동 COMMIT되지 않으며 COMMIT/ROLLBACK으로 확정·취소합니다.", "r": "[2과목 관리 구문 — TCL · DDL]"}, {"no": 55, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "Oracle에서 트랜잭션이 시작되는 시점으로 가장 옳은 것은?", "c": ["BEGIN TRANSACTION 문을 반드시 실행해야 시작된다", "첫 번째 DML 문이 실행될 때 자동으로 시작된다", "COMMIT 문을 실행할 때 시작된다", "데이터베이스에 접속하자마자 시작된다"], "a": 1, "e": "Oracle은 첫 DML(INSERT·UPDATE·DELETE·MERGE)이 실행될 때 트랜잭션이 자동으로 시작됩니다. BEGIN TRANSACTION은 SQL Server의 방식입니다.", "r": "[2과목 관리 구문 — TCL]"}, {"no": 56, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "기존 테이블 emp2에 컬럼 comm을 추가하고 ename 컬럼의 길이를 늘리는 Oracle DDL로 가장 옳은 것은?", "c": ["ALTER TABLE emp2 ADD (comm NUMBER(7,2)); 그리고 ALTER TABLE emp2 MODIFY (ename VARCHAR2(30));", "ALTER TABLE emp2 INSERT (comm NUMBER(7,2)); 그리고 ALTER TABLE emp2 UPDATE (ename VARCHAR2(30));", "UPDATE TABLE emp2 ADD comm NUMBER(7,2); 그리고 UPDATE TABLE emp2 MODIFY ename VARCHAR2(30);", "ALTER TABLE emp2 ADD COLUMN comm NUMBER(7,2); 그리고 ALTER TABLE emp2 CHANGE ename VARCHAR2(30);"], "a": 0, "e": "Oracle에서 컬럼 추가는 ALTER TABLE ... ADD (컬럼 타입), 타입·길이 변경은 ALTER TABLE ... MODIFY (컬럼 타입)입니다. ADD COLUMN·CHANGE는 Oracle 문법이 아닙니다.", "r": "[2과목 관리 구문 — DDL]"}, {"no": 57, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "PRIMARY KEY 제약과 UNIQUE 제약에 대한 설명으로 가장 옳은 것은?", "c": ["PRIMARY KEY와 UNIQUE 모두 NULL을 허용하지 않는다", "PRIMARY KEY는 NULL을 허용하지 않지만 UNIQUE는 NULL을 허용한다", "UNIQUE는 테이블당 하나만 만들 수 있다", "PRIMARY KEY는 테이블당 여러 개 만들 수 있다"], "a": 1, "e": "PRIMARY KEY는 유일성+NOT NULL로 테이블당 하나만 만들 수 있습니다. UNIQUE는 유일성만 요구하고 NULL을 허용하며(Oracle은 여러 NULL 허용) 여러 개 만들 수 있습니다.", "r": "[2과목 관리 구문 — DDL]"}, {"no": 58, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "부서 테이블을 참조하는 사원 테이블의 외래키에 ON DELETE CASCADE 옵션이 걸려 있을 때, 부서 행을 삭제하면 어떻게 되는가?", "c": ["참조하는 사원이 있으면 삭제가 거부된다", "사원의 부서 번호가 NULL로 바뀐다", "사원 행에는 아무 변화가 없다", "그 부서를 참조하는 사원 행도 함께 삭제된다"], "a": 3, "e": "ON DELETE CASCADE는 부모 행을 삭제할 때 자식 행도 함께 삭제합니다. 옵션이 없으면 참조하는 자식이 있을 때 삭제가 거부되고, SET NULL이면 자식의 FK 값이 NULL이 됩니다.", "r": "[2과목 관리 구문 — DDL]"}, {"no": 59, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "Oracle에서 GRANT SELECT ON emp TO scott WITH GRANT OPTION; 의 의미로 가장 옳은 것은?", "c": ["scott은 SELECT 권한을 부여받지 못한다", "scott은 emp 테이블을 삭제할 수 있다", "scott은 받은 SELECT 권한을 다른 사용자에게 다시 부여할 수 있다", "scott은 이 권한을 한 번만 사용할 수 있다"], "a": 2, "e": "WITH GRANT OPTION은 부여받은 권한을 다른 사용자에게 다시 부여(GRANT)할 수 있는 옵션입니다. 이 권한을 다시 받은 사용자까지 연쇄적으로 권한을 줄 수 있습니다.", "r": "[2과목 관리 구문 — DCL]"}, {"no": 60, "s": 6, "sname": "2과목 · 관리 구문 (DML·TCL·DDL·DCL)", "subject": 2, "set": "A", "q": "DBA가 scott에게서 emp 테이블의 SELECT 권한을 REVOKE했을 때 옳은 것은?", "c": ["scott이 다른 사용자에게 준 권한은 그대로 남는다", "scott의 사용자 계정 자체가 삭제된다", "scott이 가진 다른 테이블의 권한도 모두 회수된다", "scott이 WITH GRANT OPTION으로 다른 사용자에게 준 권한도 함께 회수된다"], "a": 3, "e": "권한 회수는 연쇄(CASCADE)로 이루어져, scott이 다시 부여한 권한도 함께 회수됩니다. 계정 자체의 삭제는 DROP USER이며 권한 회수와 다릅니다.", "r": "[2과목 관리 구문 — DCL]"}];
+const AREAS = ["1과목 · 데이터 모델링의 이해 기초", "1과목 · 관계·식별자와 데이터 모델과 SQL", "2과목 · SQL 기본 ① SELECT·함수·WHERE", "2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인", "2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)", "2과목 · 관리 구문 (DML·TCL·DDL·DCL)"];
+const SUBJECT_OF_AREA = [1, 1, 2, 2, 2, 2];
+const SUBJECT_NAMES = ["1과목 데이터 모델링의 이해", "2과목 SQL 기본 및 활용"];
+const FREE = false;
+const PASS_COUNT = 36;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "sqld_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: 60 * 60, started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "1과목 12 · 2과목 48 · 60분 · 36문항 합격 · 과락 40%";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <button class="btn ghost" id="explToggle" style="width:auto;padding:6px 12px;font-size:13px;margin-bottom:8px">해설 접기 ▲</button>
+      <div id="explBody">
+        <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+        <div>${escapeHtml(q.e)}</div>
+        <div class="ref">근거: ${escapeHtml(q.r)}</div>
+      </div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+  const et = document.getElementById("explToggle");
+  if(et) et.onclick = ()=>{
+    const eb = document.getElementById("explBody");
+    const hidden = eb.classList.toggle("hide");
+    et.textContent = hidden ? "해설 보기 ▼" : "해설 접기 ▲";
+  };
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    rows.push({name, total:qs.length, correct});
+  });
+  return rows;
+}
+
+function subjectStats(list){
+  const res = {1:{correct:0,total:0}, 2:{correct:0,total:0}};
+  list.forEach(n=>{
+    const q = qByNo(n);
+    const sj = SUBJECT_OF_AREA[q.s-1];
+    if(!res[sj]) return;
+    res[sj].total++;
+    if(state.answers[n]===q.a) res[sj].correct++;
+  });
+  return res;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const correct = rows.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const score = Math.round(correct / total * 1000) / 10;
+  const ss = subjectStats(view.list);
+  const failSubj = [];
+  [1,2].forEach(sj=>{
+    if(ss[sj].total > 0 && ss[sj].correct < Math.ceil(ss[sj].total * 0.4)) failSubj.push(sj);
+  });
+  const pass = (correct >= PASS_COUNT) && failSubj.length === 0;
+  state.best = Math.round(score);
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, score, pass, correct, total, auto, ss, failSubj);
+}
+
+function renderResult(rows, score, pass, correct, total, auto, ss, failSubj){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${r.total? Math.round(r.correct/r.total*100) : "-"}</td></tr>`).join("");
+  const perQ = 100 / 60;
+  const subjHtml = [1,2].filter(sj=>ss[sj].total>0).map(sj=>{
+    const st = ss[sj];
+    const sScore = Math.round(st.correct * (100 / total) * 10) / 10;
+    const cutPct = 40;
+    const cutScore = Math.round(st.total * (100 / total) * cutPct) / 100;
+    const ok = st.correct >= Math.ceil(st.total * 0.4);
+    return `<tr class="${ok?"":"fail"}"><td class="s">${escapeHtml(SUBJECT_NAMES[sj-1])}</td>
+      <td>${st.correct}/${st.total}</td><td>${sScore}점</td><td>${cutScore}점 미만</td>
+      <td>${ok?"OK":"<b>과락</b>"}</td></tr>`;
+  }).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = PASS_COUNT - correct;
+  const subjNote = failSubj.length ? ` · ${failSubj.join("·")}과목 과락` : ` · 과락 없음`;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${score}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 합격선 ${PASS_COUNT}문항(60점)${subjNote}</small>
+    </div>
+    <div class="card">
+      <h2>과목별 판정</h2>
+      <table><thead><tr><th>과목</th><th>정답</th><th>득점</th><th>과락선(40%)</th><th>판정</th></tr></thead><tbody>${subjHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need>0 ? `합격까지 <b>${need}문항</b>이 모자랍니다.` : (correct===PASS_COUNT ? `정확히 합격선(<b>${PASS_COUNT}문항·60점</b>)입니다.` : `합격선을 <b>${correct-PASS_COUNT}문항</b> 넘었습니다.`)}
+      ${failSubj.length ? `그러나 <b>${failSubj.join("·")}과목이 40% 미만</b>이어서 과락 불합격입니다.` : `두 과목 모두 40% 이상입니다.`}</p>
+    </div>
+    <div class="card">
+      <h2>영역별 정답</h2>
+      <table><thead><tr><th>영역</th><th>정답</th><th>정답률</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>영역을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다. 과락은 과목 단위(1과목 12문항 · 2과목 48문항)로 판정합니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}영역</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 60*60;
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:60*60, started:null };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("startExam").textContent = "실전 모의고사 시작 · 60문항 60분";
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · SQLD(SQL 개발자) 필기 오프라인 CBT<br>
+시험 기준: 한국데이터산업진흥원(K-DATA) dataq.or.kr SQL 개발자(SQLD) · 1과목 10문항 + 2과목 40문항 = 50문항 · 90분 · 합격 60점 · 과락 40% (2026-12-17 확인)<br>
+이 모의고사는 60문항(1과목 12 · 2과목 48) · 60분 · 합격 36문항(60점) 기준입니다.</footer>
+</body>
+</html>

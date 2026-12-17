@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111B2C">
+<title>위험물산업기사 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#111B2C; --navy2:#1B2A3E; --paper:#FCFAF4; --ink:#141C28; --ink2:#2C3644;
+  --rule:#DCD6C8; --accent:#A8431F; --accent-soft:#F6E3D8; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#A8431F; --gold:#C08A2E;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:16px;line-height:1.7;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F1EDE2;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:7px 0}
+.muted{color:var(--muted);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:17px;font-weight:700;line-height:1.6;margin:4px 0 15px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:13px;margin-bottom:9px;font-size:16px;line-height:1.55;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:15px;line-height:1.72}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:13px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--rule);padding:9px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#A8431F)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:15px;font-weight:700;line-height:1.55}
+.qitem .qm{font-size:13px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">위험물산업기사 CBT<small id="modeLabel">60문항 · 90분 · 과목별 8문항 과락 + 평균 36문항</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">과목 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">위험물산업기사</div>
+        <small>3과목 60문항 · 90분 · <b>과목당 8문항</b> + <b>평균 36문항</b></small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 60문항 90분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>과목별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식 — 실제와 같습니다</h3>
+        <p class="muted">· 60문항 · 90분이며 1문항은 5점입니다(과목당 100점).<br>
+        · <b>과목마다 40퍼센트(8문항) 이상</b>이어야 하고, <b>3과목 평균 60점(36문항) 이상</b>이어야 합격입니다.<br>
+        · 한 과목이라도 7문항이면 나머지가 만점이어도 불합격입니다.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 60</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "표준상태(0도, 1기압)에서 산소 5.6 L의 질량은? (O₂ = 32)", "c": ["32 g", "16 g", "4 g", "8 g"], "a": 3, "e": "5.6 L ÷ 22.414 L/mol = 0.25 mol이고, 0.25 mol × 32 g/mol = 8 g입니다. 표준상태 기체 1몰은 22.414 L입니다.", "r": "몰과 기체의 몰부피(0도 1기압 22.414 L/mol)"}, {"no": 2, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "0.005 M 황산(H₂SO₄) 수용액의 pH는? (완전 이온화로 가정)", "c": ["12.0", "1.0", "2.0", "3.0"], "a": 2, "e": "황산은 H⁺를 2개 내놓으므로 [H⁺] = 0.005 × 2 = 0.010 M이고, pH = −log(0.010) = 2.0입니다.", "r": "산과 염기 — pH 계산(−log[H⁺])"}, {"no": 3, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "물 36 g의 몰 수는? (H₂O = 18)", "c": ["18 mol", "2 mol", "1 mol", "3 mol"], "a": 1, "e": "몰 수 = 질량 ÷ 분자량 = 36 g ÷ 18 g/mol = 2 mol입니다.", "r": "몰의 정의 — 질량을 분자량으로 나눈다"}, {"no": 4, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "벤젠(C₆H₆) 1몰의 질량은? (C = 12, H = 1로 계산)", "c": ["44 g", "46 g", "78 g", "92 g"], "a": 2, "e": "C 6개 = 72, H 6개 = 6이므로 분자량 78입니다. 1몰의 질량은 78 g입니다.", "r": "분자량 계산 — 원자량의 합"}, {"no": 5, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "이상기체 상태방정식 PV = nRT에서 기체상수 R의 값은? (L·atm 단위)", "c": ["1.987 L·atm/mol·K", "8.314 L·atm/mol·K", "0.082 L·atm/mol·K", "22.414 L·atm/mol·K"], "a": 2, "e": "R = 0.082057 L·atm/(mol·K)입니다. 8.314는 J/(mol·K) 단위이고, 22.414 L는 표준상태 1몰의 부피입니다.", "r": "이상기체 상태방정식과 기체상수"}, {"no": 6, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "같은 온도와 압력에서 기체의 부피는 몰 수에 비례한다는 법칙은?", "c": ["보일의 법칙", "아보가드로의 법칙", "돌턴의 분압법칙", "샤를의 법칙"], "a": 1, "e": "아보가드로 법칙은 같은 온도·압력에서 같은 부피에 같은 수의 분자가 들어 있다는 것으로, 부피비 = 몰비가 됩니다. 보일은 압력-부피, 샤를은 온도-부피 관계입니다.", "r": "기체 법칙 — 아보가드로·보일·샤를의 구분"}, {"no": 7, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "0.1 M 수산화나트륨 수용액 1 L를 만드는 데 필요한 NaOH의 질량은? (NaOH = 40)", "c": ["8 g", "4 g", "40 g", "2 g"], "a": 1, "e": "0.1 mol × 40 g/mol = 4 g입니다. 몰농도 = 몰 ÷ 용액 부피(L)이므로 몰 = 0.1 × 1 = 0.1 mol입니다.", "r": "몰농도 계산 — M = mol/L"}, {"no": 8, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "과산화나트륨(Na₂O₂)에서 산소의 산화수는?", "c": ["−2", "+1", "−1", "0"], "a": 2, "e": "Na₂O₂에서 나트륨은 +1이므로 산소 2개가 합계 −2, 산소 1개당 −1입니다. 물과 반응할 때 −2와 0으로 갈라지는 불균등화 반응을 합니다.", "r": "산화수 — 과산화물의 산소는 −1"}, {"no": 9, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "다음 중 환원제로 작용하는 물질은?", "c": ["수소(H₂)", "과망간산칼륨(KMnO₄)", "다이크로뮴산칼륨(K₂Cr₂O₇)", "과산화나트륨(Na₂O₂)"], "a": 0, "e": "수소는 자신이 산화되면서 상대를 환원시키는 환원제입니다. 과망간산칼륨·다이크로뮴산칼륨·과산화나트륨은 대표적인 산화제입니다.", "r": "산화·환원 — 산화제와 환원제의 구분"}, {"no": 10, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "디에틸에테르를 오래 보관할 때 생성되어 폭발 위험을 만드는 물질은?", "c": ["탄산염", "수산화물", "과산화물", "질산염"], "a": 2, "e": "에테르류는 공기와 빛에 의해 과산화물을 만들고, 이것이 충격·가열로 폭발합니다. 그래서 밀봉·냉암소 보관과 정기적인 폐기가 필요합니다.", "r": "유기화합물의 위험성 — 에테르의 과산화물 생성"}, {"no": 11, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "아세톤이 제1석유류이면서도 지정수량이 400 L인 이유는?", "c": ["인화점이 21도 이상이므로", "물에 잘 녹는 수용성 액체이므로", "동식물에서 추출한 것이므로", "비점이 40도 이하이므로"], "a": 1, "e": "제1석유류는 비수용성 200 L, 수용성 400 L로 지정수량이 다릅니다. 아세톤은 물에 잘 녹아 수용성에 해당하므로 400 L입니다.", "r": "제4류 — 수용성·비수용성에 따른 지정수량"}, {"no": 12, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "벤젠 증기의 공기에 대한 비중은 약 얼마인가? (C₆H₆ = 78, 공기 = 29)", "c": ["2.7", "4.0", "1.0", "1.5"], "a": 0, "e": "증기비중 = 분자량 ÷ 공기 평균분자량 = 78 ÷ 29 ≈ 2.7입니다. 공기보다 무거워 낮은 곳에 고입니다.", "r": "증기비중 — 분자량 ÷ 29"}, {"no": 13, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "유기과산화물이 속하는 위험물의 유별은?", "c": ["제5류", "제1류", "제4류", "제3류"], "a": 0, "e": "유기과산화물은 자기반응성 물질인 제5류입니다. 가열·충격으로 분해 폭발하며 지정수량은 제1종 10 kg 또는 제2종 100 kg입니다.", "r": "위험물의 유별 — 제5류 자기반응성 물질"}, {"no": 14, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "동위원소에 대한 설명으로 옳은 것은?", "c": ["중성자 수가 같고 양성자 수가 다르다", "원자번호가 서로 다르다", "양성자 수가 같고 중성자 수가 다르다", "전자 수가 달라 화학적 성질이 완전히 다르다"], "a": 2, "e": "동위원소는 원자번호(양성자 수)가 같고 질량수(양성자+중성자)가 다른 원자입니다. 화학적 성질은 거의 같고 질량만 다릅니다.", "r": "원자의 구조 — 동위원소"}, {"no": 15, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "메탄(CH₄) 1몰의 완전연소열은 약 얼마인가? (표준 생성열 기준)", "c": ["약 2,220 kJ/mol", "약 394 kJ/mol", "약 1,367 kJ/mol", "약 890 kJ/mol"], "a": 3, "e": "CH₄ + 2O₂ → CO₂ + 2H₂O에서 (−393.5) + 2(−285.8) − (−74.9) = −890.3 kJ/mol입니다. 1,367은 에탄올, 2,220은 프로판의 값입니다.", "r": "연소열 — 표준 생성열로 계산"}, {"no": 16, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "나트륨(Na)을 물에 넣었을 때 발생하는 기체는?", "c": ["아세틸렌", "산소", "수소", "염소"], "a": 2, "e": "2Na + 2H₂O → 2NaOH + H₂↑ 입니다. 알칼리금속은 물과 격렬히 반응해 수소를 내고 발화합니다.", "r": "무기화합물의 위험성 — 알칼리금속과 물의 반응"}, {"no": 17, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "탄화칼슘(CaC₂)이 물과 반응할 때 발생하는 기체는?", "c": ["수소", "산소", "메탄", "아세틸렌"], "a": 3, "e": "CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑ 입니다. 아세틸렌은 폭발범위가 2.5~81.0퍼센트로 매우 넓어 위험합니다.", "r": "무기화합물의 위험성 — 탄화칼슘과 물의 반응"}, {"no": 18, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "과산화나트륨(Na₂O₂)이 이산화탄소와 반응할 때 발생하는 기체는?", "c": ["메탄", "산소", "수소", "질소"], "a": 1, "e": "2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂↑ 입니다. 과산화나트륨은 물과 반응할 때도 산소를 내므로 물 소화가 부적응입니다.", "r": "무기화합물의 위험성 — 과산화물의 산소 발생"}, {"no": 19, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "염소산칼륨(KClO₃)의 분자량은? (K = 39, Cl = 35.5, O = 16으로 계산)", "c": ["106.5", "74.5", "158.5", "122.5"], "a": 3, "e": "39 + 35.5 + (16 × 3) = 122.5입니다. 염소산칼륨은 제1류 염소산염류로 지정수량 50 kg입니다.", "r": "분자량 계산 — 염소산칼륨"}, {"no": 20, "s": 1, "sname": "물질의 물리·화학적 성질", "sname_short": "물리·화학적 성질", "q": "질산암모늄(NH₄NO₃)을 가열할 때 주로 생성되는 기체는?", "c": ["이산화황", "아산화질소", "일산화탄소", "염화수소"], "a": 1, "e": "NH₄NO₃ → N₂O↑ + 2H₂O 입니다. 다량을 밀폐 가열하면 폭발하므로 제1류 질산염류로 관리합니다.", "r": "무기화합물의 위험성 — 질산암모늄의 열분해"}, {"no": 21, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "연소의 3요소에 해당하지 않는 것은?", "c": ["가연물", "점화원", "질소", "산소"], "a": 2, "e": "연소의 3요소는 가연물·산소(공기)·점화원입니다. 여기에 연쇄반응을 더해 4요소라고도 합니다. 질소는 불연성 기체입니다.", "r": "연소이론 — 연소의 3요소"}, {"no": 22, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "발화점에 대한 설명으로 옳은 것은?", "c": ["불꽃을 가까이했을 때 불이 붙는 최저 온도", "증기가 공기와 섞여 폭발하는 농도 범위", "불꽃을 떼어도 계속 타는 최저 온도", "점화원 없이 스스로 불이 붙는 최저 온도"], "a": 3, "e": "발화점은 외부 점화원 없이 스스로 발화하는 온도입니다. 불꽃을 가까이했을 때 붙는 온도는 인화점, 불꽃을 떼어도 타는 온도는 연소점입니다.", "r": "연소이론 — 발화점·인화점·연소점의 구분"}, {"no": 23, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "인화점과 연소점의 관계로 옳은 것은?", "c": ["항상 같다", "물질에 따라 순서가 바뀐다", "연소점이 인화점보다 높다", "인화점이 연소점보다 높다"], "a": 2, "e": "인화점은 불꽃을 가까이했을 때 붙는 온도이고, 연소점은 불꽃을 떼어도 계속 타는 온도이므로 연소점이 더 높습니다.", "r": "연소이론 — 인화점과 연소점의 순서"}, {"no": 24, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "제4류 위험물(인화성 액체) 화재에 적응성이 없는 소화설비는?", "c": ["옥내소화전설비", "포소화설비", "분말소화설비", "물분무소화설비"], "a": 0, "e": "제4류에는 물분무·포·이산화탄소·분말·할로겐화합물이 적응합니다. 옥내소화전의 봉상수는 유류를 밀어 화재를 넓히므로 부적응입니다.", "r": "시행규칙 별표 17 — 소화설비의 적응성"}, {"no": 25, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "마그네슘 분말 화재에 사용해서는 안 되는 소화약제는?", "c": ["이산화탄소", "건조사", "마른 모래", "팽창질석"], "a": 0, "e": "마그네슘은 고온에서 이산화탄소와도 반응해 연소를 계속합니다(2Mg + CO₂ → 2MgO + C). 금속분 화재는 마른 모래·건조사·팽창질석으로 덮습니다.", "r": "제2류 — 금속분·마그네슘의 소화"}, {"no": 26, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "아세틸렌의 폭발범위가 2.5~81.0퍼센트일 때 위험도는? (위험도 = (상한−하한)÷하한)", "c": ["약 31.4", "약 2.0", "약 5.7", "약 17.8"], "a": 0, "e": "(81.0 − 2.5) ÷ 2.5 = 31.4입니다. 위험도가 클수록 폭발 범위가 넓고 하한이 낮아 위험합니다. 2.0은 메탄, 5.7은 벤젠의 값입니다.", "r": "연소이론 — 위험도 계산"}, {"no": 27, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "프로판(C₃H₈) 1 m³를 완전연소시키는 데 필요한 이론공기량은? (공기 중 산소 21퍼센트)", "c": ["약 14.3 m³", "약 5 m³", "약 23.8 m³", "약 9.5 m³"], "a": 2, "e": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O이므로 산소 5 m³가 필요하고, 이론공기량 = 5 × 4.76 = 23.8 m³입니다. 9.5는 메탄, 14.3은 에탄올의 값입니다.", "r": "연소이론 — 이론공기량 = 이론산소량 × 4.76"}, {"no": 28, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "이론산소량과 이론공기량의 관계로 옳은 것은?", "c": ["이론공기량 = 이론산소량 ÷ 4.76", "이론공기량 = 이론산소량 × 0.21", "이론공기량 = 이론산소량 × 3.76", "이론공기량 = 이론산소량 × 4.76"], "a": 3, "e": "공기 중 산소가 21퍼센트이므로 공기량은 산소량의 1/0.21 = 4.76배입니다. 3.76은 질소 부분만 계산한 값입니다.", "r": "연소이론 — 공기 중 산소 비율"}, {"no": 29, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "할로겐화합물 소화약제의 주된 소화 원리는?", "c": ["냉각소화", "억제소화", "질식소화", "제거소화"], "a": 1, "e": "할로겐화합물은 연소의 연쇄반응(라디칼 반응)을 차단하는 억제소화입니다. 이산화탄소는 질식·냉각, 물은 냉각이 주 원리입니다.", "r": "소화이론 — 4대 소화 원리"}, {"no": 30, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "물 1 L가 100도에서 모두 증기가 되면 부피는 약 얼마로 늘어나는가?", "c": ["약 1,700 L", "약 17 L", "약 17,000 L", "약 170 L"], "a": 0, "e": "물 1 L는 약 55.5몰이고, 100도 1기압에서 55.5 × 0.082 × 373 ≈ 1,699 L가 됩니다. 이 팽창으로 산소를 밀어내 질식 효과를 냅니다.", "r": "소화약제 — 물의 증기 팽창"}, {"no": 31, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "이산화탄소 1 kg이 표준상태에서 차지하는 부피는 약 얼마인가? (CO₂ = 44)", "c": ["약 509 L", "약 22.4 L", "약 1,000 L", "약 224 L"], "a": 0, "e": "1,000 g ÷ 44 g/mol ≈ 22.7몰이고, 22.7 × 22.414 ≈ 509 L입니다. 22.4 L는 1몰의 부피입니다.", "r": "소화약제 — 이산화탄소의 부피"}, {"no": 32, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "분말소화약제 제3종의 주성분은?", "c": ["탄산수소나트륨", "황산알루미늄", "탄산수소칼륨", "인산암모늄"], "a": 3, "e": "제1종은 탄산수소나트륨, 제2종은 탄산수소칼륨, 제3종은 인산암모늄, 제4종은 탄산수소칼륨과 요소의 반응생성물입니다.", "r": "소화약제 — 분말소화약제의 종류"}, {"no": 33, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "소화설비의 소요단위에 대한 설명으로 옳은 것은?", "c": ["지정수량의 10배를 1소요단위로 한다", "연면적 100㎡를 항상 1소요단위로 한다", "지정수량의 100배를 1소요단위로 한다", "위험물 1톤을 1소요단위로 한다"], "a": 0, "e": "위험물은 지정수량의 10배를 1소요단위로 하고, 건축물은 제조소·취급소 내화구조 연면적 100㎡, 저장소 내화구조 150㎡를 1소요단위로 합니다.", "r": "시행규칙 별표 17 — 소요단위·능력단위"}, {"no": 34, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "제1석유류(지정수량 200 L) 20,000 L를 저장하는 탱크의 소요단위는?", "c": ["200 소요단위", "10 소요단위", "1 소요단위", "100 소요단위"], "a": 1, "e": "지정수량의 10배인 2,000 L가 1소요단위이므로 20,000 ÷ 2,000 = 10 소요단위입니다.", "r": "소요단위 계산 — 위험물의 양"}, {"no": 35, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "지하탱크저장소와 이동탱크저장소의 소화난이도 등급은?", "c": ["등급Ⅱ", "등급이 없다", "등급Ⅲ", "등급Ⅰ"], "a": 2, "e": "지하탱크저장소·간이탱크저장소·이동탱크저장소는 모두 소화난이도등급Ⅲ입니다. 등급Ⅲ은 소형수동식소화기 등을 설치합니다.", "r": "시행규칙 별표 17 — 소화난이도 등급"}, {"no": 36, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "경보설비를 설치해야 하는 제조소등의 기준은?", "c": ["모든 제조소등", "지정수량의 10배 이상을 저장·취급하는 제조소등(이동탱크저장소 제외)", "지정수량 이상을 취급하는 일반취급소만", "지정수량의 100배 이상을 저장하는 옥외저장소"], "a": 1, "e": "시행규칙 제42조는 지정수량의 10배 이상을 저장·취급하는 제조소등(이동탱크저장소 제외)에 경보설비를 설치하도록 합니다. 종류는 자동화재탐지·자동화재속보·비상경보·확성장치·비상방송설비입니다.", "r": "시행규칙 제42조 — 경보설비"}, {"no": 37, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "소화난이도등급Ⅰ에 해당하는 제조소·일반취급소의 기준으로 옳은 것은?", "c": ["연면적 600㎡ 이상 또는 지정수량 10배 이상", "연면적 150㎡ 초과 또는 지정수량 150배 이상", "지정수량 3,000배 이상", "연면적 1,000㎡ 이상 또는 지정수량 100배 이상"], "a": 3, "e": "등급Ⅰ은 연면적 1,000㎡ 이상 또는 지정수량 100배 이상 등이고, 연면적 600㎡ 이상 또는 지정수량 10배 이상은 등급Ⅱ입니다.", "r": "시행규칙 별표 17 — 소화난이도 등급Ⅰ·Ⅱ"}, {"no": 38, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "2024년 7월 23일 신설된 흡연장소 지정 기준으로 옳은 것은?", "c": ["지정 의무가 없고 자율에 맡긴다", "폭발위험장소 안에 지정하고 소화기를 생략할 수 있다", "폭발위험장소 밖에 지정하고 옥외를 원칙으로 하며 소형수동식소화기를 1개 이상 비치한다", "건축물 내부에만 지정할 수 있다"], "a": 2, "e": "시행령 제18조의2는 흡연장소를 폭발위험장소 밖에, 옥외를 원칙으로 지정하고, 소형수동식소화기를 1개 이상 비치하도록 합니다. 부득이하면 건축물 내에 지정할 수 있습니다.", "r": "시행령 제18조의2 — 흡연장소(2024. 7. 23. 신설)"}, {"no": 39, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "위험물 사고가 발생했을 때 구성을 명하는 사고조사위원회의 위원 수는?", "c": ["위원장을 포함해 15명 이내", "위원장을 포함해 7명 이내", "위원장을 포함해 9명 이내", "위원장을 포함해 5명 이내"], "a": 1, "e": "시행령 제19조의2에 따라 사고조사위원회는 위원장 1명을 포함해 7명 이내의 위원으로 구성합니다. 민간위원 임기는 2년이고 한 차례만 연임할 수 있습니다.", "r": "시행령 제19조의2 — 사고조사위원회"}, {"no": 40, "s": 2, "sname": "화재예방과 소화방법", "sname_short": "화재예방·소화", "q": "제3류 위험물 중 금수성 물품의 화재에 적응하는 소화방법은?", "c": ["물분무로 냉각한다", "이산화탄소를 방사한다", "포로 덮는다", "마른 모래나 건조사로 덮는다"], "a": 3, "e": "나트륨·칼륨·탄화칼슘 같은 금수성 물품은 물·포·이산화탄소가 모두 부적응이거나 위험합니다. 마른 모래·건조사·팽창질석으로 덮어 질식시킵니다.", "r": "제3류 — 금수성 물품의 소화"}, {"no": 41, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제1류 위험물(산화성 고체)의 성질로 옳은 것은?", "c": ["산소를 내주어 다른 물질의 연소를 돕는다", "그 자체가 쉽게 연소한다", "충격에 의해 폭발하지만 연소는 하지 않는다", "물과 만나 수소를 발생한다"], "a": 0, "e": "제1류는 스스로 타지 않지만 산소를 공급해 다른 물질의 연소를 돕습니다. 가연물·유기물과 섞이면 마찰·충격만으로 발화합니다.", "r": "제1류 — 산화성 고체의 성질"}, {"no": 42, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제1류 위험물 중 물을 부어 소화하면 안 되는 것은?", "c": ["알칼리금속의 과산화물", "염소산칼륨", "과망간산칼륨", "질산칼륨"], "a": 0, "e": "알칼리금속의 과산화물(과산화나트륨 등)은 물과 반응해 산소를 발생시켜 연소를 확대합니다. 마른 모래나 탄산수소염류 분말로 덮습니다.", "r": "제1류 — 알칼리금속 과산화물의 소화"}, {"no": 43, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "염소산염류의 지정수량은?", "c": ["50 kg", "10 kg", "300 kg", "1,000 kg"], "a": 0, "e": "아염소산·염소산·과염소산염류와 무기과산화물은 50 kg입니다. 브로민산·질산·아이오딘산염류는 300 kg, 과망가니즈산·다이크로뮴산염류는 1,000 kg입니다.", "r": "시행령 별표 1 — 제1류 지정수량"}, {"no": 44, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제2류 위험물인 황(S)의 지정수량은?", "c": ["1,000 kg", "100 kg", "300 kg", "500 kg"], "a": 1, "e": "황화인·적린·황은 100 kg입니다. 철분·금속분·마그네슘은 500 kg, 인화성고체는 1,000 kg입니다.", "r": "시행령 별표 1 — 제2류 지정수량"}, {"no": 45, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제2류 위험물인 마그네슘(Mg)의 지정수량은?", "c": ["300 kg", "100 kg", "1,000 kg", "500 kg"], "a": 3, "e": "철분·금속분·마그네슘은 500 kg입니다. 마그네슘은 물·이산화탄소와도 반응하므로 물과 CO₂ 소화가 부적응입니다.", "r": "시행령 별표 1 — 제2류 지정수량"}, {"no": 46, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제3류 위험물인 나트륨(Na)의 지정수량은?", "c": ["300 kg", "20 kg", "50 kg", "10 kg"], "a": 3, "e": "칼륨·나트륨·알킬알루미늄·알킬리튬은 10 kg입니다. 황린은 20 kg, 알칼리토금속·유기금속화합물은 50 kg입니다.", "r": "시행령 별표 1 — 제3류 지정수량"}, {"no": 47, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "황린의 저장 방법으로 옳은 것은?", "c": ["건조한 모래 속에 넣는다", "광유 속에 저장한다", "공기 중에 밀봉해 둔다", "물 속에 저장한다"], "a": 3, "e": "황린은 공기 중에서 자연발화하므로 물 속에 저장합니다. 광유 속에 저장하는 것은 나트륨·칼륨입니다.", "r": "제3류 — 황린의 저장"}, {"no": 48, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제3류 위험물인 황린(P₄)의 지정수량은?", "c": ["300 kg", "10 kg", "20 kg", "50 kg"], "a": 2, "e": "황린은 20 kg입니다. 칼륨·나트륨·알킬알루미늄·알킬리튬의 10 kg과 구분해야 합니다.", "r": "시행령 별표 1 — 제3류 지정수량"}, {"no": 49, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제3류 위험물인 탄화칼슘(CaC₂)의 지정수량은?", "c": ["50 kg", "100 kg", "1,000 kg", "300 kg"], "a": 3, "e": "칼슘·알루미늄의 탄화물, 금속의 수소화물·인화물은 300 kg입니다. 탄화칼슘은 물과 반응해 아세틸렌을 발생시킵니다.", "r": "시행령 별표 1 — 제3류 지정수량"}, {"no": 50, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "인화점이 21도 이상 70도 미만인 액체 위험물의 품명은?", "c": ["제1석유류", "제2석유류", "제3석유류", "제4석유류"], "a": 1, "e": "제1석유류는 21도 미만, 제2석유류는 21~70도, 제3석유류는 70~200도, 제4석유류는 200~250도입니다. 등유·경유가 제2석유류입니다.", "r": "제4류 — 인화점에 따른 품명 구분"}, {"no": 51, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제4류 위험물인 알코올류의 지정수량은?", "c": ["400 L", "200 L", "2,000 L", "1,000 L"], "a": 0, "e": "알코올류는 400 L입니다. 제1석유류 수용성도 400 L이고, 제1석유류 비수용성은 200 L입니다.", "r": "시행령 별표 1 — 제4류 지정수량"}, {"no": 52, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제4류 위험물인 동식물유류의 지정수량은?", "c": ["6,000 L", "10,000 L", "2,000 L", "4,000 L"], "a": 1, "e": "동식물유류는 10,000 L입니다. 제4석유류는 6,000 L, 제3석유류 비수용성은 2,000 L입니다.", "r": "시행령 별표 1 — 제4류 지정수량"}, {"no": 53, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "2024년 7월 31일부터 시행되는 제5류 위험물의 지정수량은?", "c": ["유기과산화물만 10 kg, 나머지 200 kg", "모든 품명 200 kg", "제1종 10 kg, 제2종 100 kg", "제1종 10 kg, 제2종 200 kg"], "a": 2, "e": "2024년 개정으로 품명별 200 kg 일괄 규정이 폐지되고, 물질별 위험성 시험 결과에 따라 제1종 10 kg 또는 제2종 100 kg으로 정해집니다.", "r": "시행령 별표 1 — 제5류 지정수량(2024. 7. 31. 시행)"}, {"no": 54, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제6류 위험물에 대한 설명으로 옳은 것은?", "c": ["물보다 가벼워 물 위에 뜬다", "질산은 모든 농도가 해당한다", "과산화수소는 농도 36중량퍼센트 이상인 것만 해당한다", "지정수량은 300 L이다"], "a": 2, "e": "제6류는 과염소산, 과산화수소(36중량퍼센트 이상), 질산(비중 1.49 이상), 할로겐간화합물이며 지정수량은 300 kg입니다. 단위가 리터가 아닙니다.", "r": "제6류 — 품명과 지정수량"}, {"no": 55, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "운송책임자의 감독·지원을 받아 운송해야 하는 위험물은?", "c": ["알킬알루미늄·알킬리튬", "나트륨·칼륨", "황린", "탄화칼슘"], "a": 0, "e": "시행령 제19조는 알킬알루미늄·알킬리튬과 이를 함유한 위험물을 운송책임자의 감독·지원을 받아 운송해야 하는 위험물로 정합니다.", "r": "시행령 제19조 — 운송책임자"}, {"no": 56, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "다음 중 위험물 저장소에 해당하지 않는 것은?", "c": ["암반탱크저장소", "이송취급소", "이동탱크저장소", "옥외탱크저장소"], "a": 1, "e": "저장소는 옥내·옥외탱크·옥내탱크·지하탱크·간이탱크·이동탱크·옥외·암반탱크의 8종입니다. 이송취급소는 취급소 4종(주유·판매·이송·일반) 중 하나입니다.", "r": "시행령 별표 2·별표 3 — 저장소와 취급소의 구분"}, {"no": 57, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "예방규정을 제출해야 하는 옥내저장소의 기준은?", "c": ["지정수량의 200배 이상", "지정수량의 150배 이상", "지정수량의 100배 이상", "지정수량의 10배 이상"], "a": 1, "e": "예방규정 대상은 제조소 10배, 옥외저장소 100배, 옥내저장소 150배, 옥외탱크저장소 200배, 일반취급소 10배 이상입니다.", "r": "시행령 제15조 — 예방규정"}, {"no": 58, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "자체소방대를 설치해야 하는 제4류 위험물 제조소의 기준은?", "c": ["지정수량의 300배 이상", "지정수량의 30,000배 이상", "저장용량 50만 L 이상", "지정수량의 3,000배 이상"], "a": 3, "e": "제4류 위험물을 취급하는 제조소·일반취급소는 지정수량의 3,000배 이상, 옥외탱크저장소는 50만 배 이상일 때 자체소방대를 설치합니다.", "r": "시행령 제18조 — 자체소방대"}, {"no": 59, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "제조소등의 설치허가 권한을 가진 자는?", "c": ["시·도지사", "한국소방산업기술원장", "한국산업인력공단 이사장", "소방청장"], "a": 0, "e": "설치허가·변경허가는 시·도지사가 하며, 그 권한은 시행령 제21조에 따라 소방서장에게 위임됩니다. 소방청장은 고시·정책을 담당합니다.", "r": "시행령 제6조·제21조 — 설치허가와 권한 위임"}, {"no": 60, "s": 3, "sname": "위험물 성상 및 취급", "sname_short": "성상 및 취급", "q": "같은 장소에 휘발유(제1석유류 비수용성, 200 L) 100 L와 등유(제2석유류 비수용성, 1,000 L) 600 L를 저장할 때 지정수량의 배수는?", "c": ["0.5배", "1.6배", "0.6배", "1.1배"], "a": 3, "e": "100/200 = 0.5, 600/1,000 = 0.6이므로 합계 1.1배입니다. 1 이상이면 지정수량 이상으로 보아 설치허가 대상이 됩니다.", "r": "지정수량의 배수 — 수량÷지정수량의 합"}];
+const AREAS = ["물질의 물리·화학적 성질", "화재예방과 소화방법", "위험물 성상 및 취급"];
+const SESSIONS = [{"id": 1, "name": "물질의 물리·화학적 성질", "total": 20, "min": 8}, {"id": 2, "name": "화재예방과 소화방법", "total": 20, "min": 8}, {"id": 3, "name": "위험물 성상 및 취급", "total": 20, "min": 8}];
+const PASS_COUNT = 36;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "hazmat_ind_2027_cbt_v1";
+const FREE = false;
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: 90 * 60, started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:90 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function minPass(n){ return Math.ceil(n*0.4 - 1e-9); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "60문항 · 90분 · 과목별 8문항 과락 + 평균 36문항";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "과목 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${q.s}과목 · ${escapeHtml(q.sname_short)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function sessionRows(list){
+  return SESSIONS.map(s=>{
+    const qs = list.map(qByNo).filter(q=>q.s===s.id);
+    if(!qs.length) return null;
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    const min = minPass(qs.length);
+    return {id:s.id, name:s.name, total:qs.length, correct, min, ok: correct>=min};
+  }).filter(Boolean);
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = sessionRows(view.list);
+  const correct = rows.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const score = Math.round(correct / total * 1000) / 10;
+  const failed = rows.filter(r=>!r.ok);
+  const pass = failed.length===0 && correct >= PASS_COUNT;
+  state.best = Math.round(score);
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, score, pass, correct, total, auto, failed);
+}
+
+function renderResult(rows, score, pass, correct, total, auto, failed){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr class="${r.ok?"":"fail"}">
+      <td class="s">${r.id}과목 ${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${Math.round(r.correct/r.total*100)}%</td>
+      <td>${r.min}문항</td>
+      <td>${r.ok? "통과" : "과락"}</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = PASS_COUNT - correct;
+  const reason = failed.length
+      ? `${failed.map(f=>f.id+"과목").join(" · ")} 과락 — 총점과 관계없이 불합격`
+      : (need>0 ? `과락 없음 · 총점 ${need}문항 부족` : "과락 없음 · 총점 통과");
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${score}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · ${reason}</small>
+    </div>
+    <div class="card">
+      <h2>과목별 판정</h2>
+      <table><thead><tr><th>과목</th><th>정답</th><th>정답률</th><th>40퍼센트선</th><th>판정</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">합격 조건은 <b>세 과목 모두 40퍼센트 이상</b> 그리고 <b>평균 ${PASS_COUNT}문항(60점) 이상</b>입니다.
+      ${need>0 ? `총점은 <b>${need}문항</b>이 모자랍니다.` : (need===0 ? `총점은 합격선과 정확히 같습니다(${PASS_COUNT}문항).` : `총점은 합격선을 ${correct-PASS_COUNT}문항 넘었습니다.`)}</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 과목 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>과목을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다. 과목마다 실전과 같은 20문항입니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}과목</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항 · 과락선 ${minPass(cnt)}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 90*60;
+  startSession(QUESTIONS, "exam", 90);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 90);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:90*60, started:null };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:90 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("startExam").textContent = "실전 모의고사 시작 · 60문항 90분";
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 위험물산업기사 오프라인 CBT<br>
+출제기준 2025.1.1.~2029.12.31. · 위험물안전관리법령 2026. 7. 1. 시행 기준</footer>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101725">
+<title>제빵기능사 필기 오프라인 CBT 60문항</title>
+<style>
+:root{
+  --navy:#101725; --navy2:#1A2438; --paper:#FCFAF4; --ink:#141A24; --ink2:#2B3442;
+  --rule:#DED6C6; --accent:#B8402A; --accent-soft:#F3E6E0; --teal:#0E5C51; --teal-soft:#E3EFEC;
+  --muted:#6B6558; --ok:#1E7A4B; --ok-soft:#E4F1E9; --warn:#B7791F; --bad:#B8402A; --safety:#C2761B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+     font-size:15px;line-height:1.6;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F1EDE2;padding:12px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+header .ttl small{display:block;font-weight:500;font-size:11px;color:#B9C3D0;letter-spacing:0}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+main{padding:16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:14px;margin:16px 0 6px;color:var(--teal)}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:13px 16px;font-weight:700;font-size:15px;width:100%;background:var(--navy);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:10px 6px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:11px}
+.qtext{font-size:16px;font-weight:700;line-height:1.55;margin:4px 0 14px;letter-spacing:-.01em}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:12px;margin-bottom:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F5F7FB}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEDE9}
+.opt.wrong .no{background:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn{flex:1;padding:12px}
+.pill{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid100 button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:11px;
+                font-weight:700;color:var(--ink2);padding:0}
+.grid100 button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid100 button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid100{grid-template-columns:repeat(8,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--rule);padding:8px 6px;text-align:center}
+th{background:var(--navy);color:#FCF8EE;font-size:12px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+tr.fail td{background:#FBEDE9}
+.banner{border-radius:12px;padding:16px;margin-bottom:14px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0E5C51,#157A6A)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B8402A)}
+.banner .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.banner small{color:rgba(255,255,255,.82)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:56px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.qitem .qt{font-size:14px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:12px;color:var(--muted);margin-top:6px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">제빵기능사 CBT<small id="modeLabel">필기 60문항 · 60분 · 60점(36문항) · 과락 없음</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">홈</button>
+    <button data-tab="exam">시험</button>
+    <button data-tab="practice">영역 연습</button>
+    <button data-tab="wrong">오답노트 <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:12px;letter-spacing:.14em;opacity:.8">OFFLINE CBT</div>
+        <div class="big" id="homeScore">제빵기능사 필기</div>
+        <small>필기 60문항 · 60분 · <b>60점(36문항)</b> 이상 · 과락 없음</small>
+      </div>
+      <div class="card">
+        <h2>어떻게 풀까요?</h2>
+        <p class="muted">인터넷 없이 이 파일 하나로 작동합니다. 기록은 이 브라우저에 저장됩니다.</p>
+        <button class="btn accent" id="startExam" style="margin-top:8px">실전 모의고사 시작 · 60문항 60분</button>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="btn secondary" id="resumeBtn">이어서 풀기</button>
+          <button class="btn secondary" id="wrongStart">틀린 문제만 풀기</button>
+        </div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>푼 문항</span></div>
+          <div><b id="statScore">-</b><span>최근 점수</span></div>
+          <div><b id="statWrong">0</b><span>오답 보관</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>영역별 연습</h3>
+        <div id="practiceList"></div>
+      </div>
+      <div class="card">
+        <h3>채점 방식</h3>
+        <p class="muted">· 60문항 · 60분이며 1문항은 약 1.6667점입니다.<br>
+        · <b>100점 만점에 60점 이상(60문항 중 36문항)</b>이면 합격입니다 — <b>과락은 없습니다</b>.<br>
+        · 틀린 문제는 자동 오답노트에 담기고, 다시 맞히면 빠집니다.<br>
+        · 브라우저 기록을 지우면 풀이도 사라집니다(시크릿 모드 제외).</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">기록 초기화</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 이전</button>
+      <span class="pill" id="progressPill">1 / 60</span>
+      <button class="btn" id="btnNext">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "식빵용으로 가장 적합한 강력분의 단백질 함량 범위로 옳은 것은?", "c": ["7~9%", "9~10%", "11~13%", "13~15%"], "a": 2, "e": "강력분은 경질밀을 원료로 하며 단백질이 11~13%입니다. 글루텐이 많이 형성되어 식빵·단과자빵의 탄력과 가스 보유력을 만듭니다. 박력분 7~9%, 중력분 9~10%와 구분합니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 2, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "설탕을 밀가루 무게의 10% 이상 사용할 때 나타나기 쉬운 현상으로 가장 옳은 것은?", "c": ["글루텐이 강해져 반죽이 단단해진다", "이스트가 당을 먹지 못해 발효가 즉시 멈추고 부피가 커진다", "전분의 노화가 빨라져 빵이 더 빨리 굳는다", "삼투압이 높아져 이스트 활동이 억제되고 발효가 지연된다"], "a": 3, "e": "설탕이 10% 이상이면 삼투압이 높아져 이스트가 탈수되고 발효가 지연됩니다. 적당량(2~8%)은 이스트의 영양원으로 발효를 돕고, 보습·노화 지연·색과 향을 냅니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 3, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스트레이트법(직접법)에 대한 설명으로 가장 옳은 것은?", "c": ["스펀지와 본반죽을 두 단계로 나누어 발효 시간이 길다", "모든 재료를 한 번에 넣고 믹싱하는 가장 기본적인 제빵법으로 공정이 단순하다", "이스트를 액체 상태로 장시간 배양해 사용하는 방법이다", "반죽을 급속 냉동해 보관했다가 해동해 사용하는 방법이다"], "a": 1, "e": "스트레이트법은 모든 재료를 한 번에 넣고 믹싱하는 기본 방식입니다. 공정이 간단하고 시간이 짧지만, 스펀지법보다 풍미와 보존성이 약합니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 4, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "스트레이트법 식빵 반죽의 표준 1차 발효 조건으로 가장 옳은 것은?", "c": ["온도 38℃ 전후, 상대습도 85%, 부피가 처음의 5배", "온도 20℃ 전후, 상대습도 50%, 부피가 처음의 1.5배", "온도 60℃ 전후, 상대습도 90%, 부피가 처음의 2배", "온도 27℃ 전후, 상대습도 75~80%, 부피가 처음의 3~3.5배"], "a": 3, "e": "스트레이트법의 1차 발효는 27℃ 전후, 상대습도 75~80%에서 반죽 부피가 처음의 3~3.5배가 될 때까지 합니다. 35~38℃·80~85%는 2차 발효 조건입니다.", "r": "[출제기준 2. 빵류 제품 제조 3. 반죽 발효 관리 — 발효 조건 및 상태 관리]"}, {"no": 5, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "빵을 오븐에 넣은 직후 급격히 부풀어 오르는 오븐 팽창(oven spring)이 주로 일어나는 시간은?", "c": ["넣은 뒤 처음 5~10분", "구운 지 20분이 지난 뒤", "오븐에서 꺼낸 직후", "냉각 중 1시간에 걸쳐"], "a": 0, "e": "오븐 팽창은 오븐에 넣은 처음 5~10분 동안 일어납니다. 이스트가 마지막으로 가스를 만들고 가스가 팽창하며, 수증기가 압력을 더합니다. 오븐 문을 자주 열면 팽창이 꺾입니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 반죽 익히기 방법의 종류 및 특징]"}, {"no": 6, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "HACCP의 원칙과 전체 절차 수로 가장 옳은 것은?", "c": ["원칙 5가지, 전체 절차 7가지", "원칙 8가지, 전체 절차 10가지", "원칙 7가지, 전체 절차 12가지", "원칙 12가지, 전체 절차 7가지"], "a": 2, "e": "HACCP은 준비 5단계와 원칙 7가지(위해요소 분석, CCP 결정, 한계기준 설정, 모니터링, 개선조치, 검증, 기록·보관)를 합친 12절차입니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — HACCP 등의 개념 및 의의]"}, {"no": 7, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "밀가루 단백질이 물을 흡수해 만든 글루텐에서 글리아딘과 글루테닌의 역할을 바르게 짝지은 것은?", "c": ["글리아딘은 탄성·점착성, 글루테닌은 점성·신장성을 준다", "글리아딘은 점성·신장성, 글루테닌은 탄성·점착성을 준다", "글리아딘은 전분을 호화시키고, 글루테닌은 효소 역할을 한다", "글리아딘은 이스트를 죽이고, 글루테닌은 당을 분해한다"], "a": 1, "e": "글루텐은 글리아딘과 글루테닌으로 이루어집니다. 글리아딘은 점성과 신장성(늘어나는 성질), 글루테닌은 탄성과 점착성(되돌아오는 성질)을 담당합니다. 둘이 균형을 이뤄야 가스 보유력이 좋습니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 기초 재료과학]"}, {"no": 8, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "설탕의 기능으로 옳지 않은 것은?", "c": ["이스트의 영양원이 되어 가스를 만든다", "전분의 노화를 늦춰 빵을 부드럽게 유지한다", "마이야르 반응과 캐러멜화로 껍질 색과 향을 낸다", "물을 붙잡아 글루텐 형성을 촉진하고 빵을 단단하게 만든다"], "a": 3, "e": "설탕은 물을 붙잡아 글루텐 형성을 오히려 늦추고 빵을 부드럽게 합니다. 글루텐 형성을 촉진하는 것은 소금입니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 9, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스펀지도우법(중종법)에 대한 설명으로 가장 옳은 것은?", "c": ["모든 재료를 한 번에 넣어 공정이 가장 짧다", "1차 발효를 생략하고 산화제로 글루텐을 급히 만든다", "반죽을 튀김유에 넣어 익히는 방법이다", "스펀지(중종)와 본반죽 2단계로 나누어 반죽하며 풍미와 부피가 좋다"], "a": 3, "e": "스펀지도우법은 밀가루의 60~70%로 스펀지를 만들어 장시간 발효한 뒤, 남은 밀가루와 재료로 본반죽을 합니다. 풍미·부피·보존성이 좋지만 시간이 길고 설비가 필요합니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 10, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "1차 발효가 끝났는지 확인하는 방법으로 가장 적절한 것은?", "c": ["덧가루를 묻힌 손가락으로 반죽을 찔러 자국이 천천히 회복되는지 본다", "반죽을 오븐에 넣어 표면 색이 갈색이 되는지 본다", "반죽을 손으로 세게 눌러 가스가 완전히 빠지는지 본다", "반죽을 냉동실에 넣어 단단해지는지 본다"], "a": 0, "e": "손가락 테스트로 자국이 즉시 돌아오면 발효 부족, 천천히 회복되면 적당, 그대로 남으면 과발효입니다. 부피가 3~3.5배가 되었는지도 함께 봅니다.", "r": "[출제기준 2. 빵류 제품 제조 3. 반죽 발효 관리 — 발효 조건 및 상태 관리]"}, {"no": 11, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "굽는 동안 밀가루 전분이 물을 흡수해 호화되는 온도 범위로 가장 옳은 것은?", "c": ["60~65℃", "30~35℃", "90~100℃", "140~150℃"], "a": 0, "e": "전분은 60~65℃ 부근에서 호화되어 빵 속의 구조를 만듭니다. 단백질은 70~80℃에서 응고하고, 마이야르 반응은 140~165℃, 캐러멜화는 160~170℃에서 일어납니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 12, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "HACCP에서 ‘중요관리점(CCP)’에 대한 설명으로 가장 옳은 것은?", "c": ["식품의 맛과 향을 좋게 만드는 배합 비율", "위해요소를 예방·제거하거나 허용 수준까지 줄일 수 있는 공정·지점", "영업자가 위생 교육을 받는 장소", "원재료를 가장 싸게 구매하는 거래처"], "a": 1, "e": "CCP는 위해요소를 예방·제거하거나 허용 수준 이하로 줄일 수 있는 공정·지점입니다. 제빵에서는 굽기(가열), 금속검출, 냉각 등이 CCP가 될 수 있습니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — 공정별 위해요소 파악 및 예방]"}, {"no": 13, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "밀가루의 회분(ash)에 대한 설명으로 가장 옳은 것은?", "c": ["밀가루의 수분 함량을 나타내며, 회분이 많을수록 신선하다", "단백질 함량을 직접 나타내는 수치이다", "밀기울의 혼입 정도를 나타내며, 회분이 적을수록 정제도가 높다", "회분이 많을수록 글루텐이 강해져 식빵에 더 적합하다"], "a": 2, "e": "회분은 밀가루를 태우고 남은 무기질의 양으로 밀기울(껍질) 혼입도를 보여 줍니다. 회분이 적을수록 정제도가 높습니다. 회분이 많다고 글루텐이 강해지는 것은 아니며, 색이 어둡고 풍미가 진해집니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 14, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "버터·쇼트닝 같은 유지를 믹싱할 때 넣는 시점으로 가장 적절한 것은?", "c": ["글루텐이 어느 정도 형성된 믹싱 후반에 넣는다", "밀가루와 물을 넣기 전에 가장 먼저 넣는다", "소금·이스트와 함께 처음부터 넣는다", "굽기 직전 팬닝 단계에서 넣는다"], "a": 0, "e": "유지는 밀가루 단백질을 코팅해 글루텐 형성을 방해합니다. 그래서 글루텐이 어느 정도 형성된 믹싱 후반에 넣습니다. 처음부터 넣으면 글루텐이 잘 안 잡혀 반죽이 늘어지고 부피가 작아집니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 15, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스펀지도우법에서 스펀지 반죽과 본반죽의 표준 반죽 온도로 가장 옳은 것은?", "c": ["스펀지 30℃ 전후, 본반죽 20℃ 전후", "스펀지 24℃ 전후, 본반죽 27℃ 전후", "스펀지 38℃ 전후, 본반죽 35℃ 전후", "스펀지와 본반죽 모두 15℃ 전후"], "a": 1, "e": "스펀지 반죽은 천천히 오래 발효하기 위해 24℃ 전후, 본반죽은 이스트가 활발한 27℃ 전후로 맞춥니다. 스펀지 발효실은 27℃, 상대습도 75~80%에서 3~4시간 30분 정도입니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 16, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "1차 발효 중 펀칭(가스 빼기)의 목적으로 옳지 않은 것은?", "c": ["큰 가스 기포를 제거해 기공을 균일하게 만든다", "신선한 산소를 공급하고 이스트를 다시 분산시킨다", "글루텐 망을 재정렬해 가스 보유력을 높인다", "반죽 속의 영양분을 모두 제거해 이스트 활동을 멈춘다"], "a": 3, "e": "펀칭은 큰 기포를 제거하고 산소를 공급하며 이스트·영양분을 고르게 분산시키고 글루텐을 재정렬하는 공정입니다. 영양분을 제거하거나 이스트를 죽이는 것이 아닙니다.", "r": "[출제기준 2. 빵류 제품 제조 3. 반죽 발효 관리 — 발효 조건 및 상태 관리]"}, {"no": 17, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "빵 껍질의 갈색을 만드는 마이야르 반응과 캐러멜화의 온도로 가장 옳은 것은?", "c": ["마이야르 60~65℃, 캐러멜화 80~90℃", "마이야르 200~220℃, 캐러멜화 100~110℃", "마이야르 30~40℃, 캐러멜화 50~60℃", "마이야르 140~165℃, 캐러멜화 160~170℃"], "a": 3, "e": "마이야르 반응은 아미노산과 환원당이 140~165℃에서 반응해 갈색·향을 만들고, 캐러멜화는 당이 160~170℃에서 분해되는 현상입니다. 설탕·분유가 많을수록 색이 진해집니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 18, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "황색포도상구균 식중독에 대한 설명으로 가장 옳은 것은?", "c": ["달걀 껍질에서만 발생하며 75℃ 가열로 독소까지 완전히 파괴된다", "사람의 손·코·상처에서 오염되며, 생성된 장독소는 가열해도 잘 파괴되지 않는다", "바닷물에서만 자라는 호염성 세균이다", "곰팡이가 만들어 내는 발암성 물질이다"], "a": 1, "e": "황색포도상구균은 사람의 피부·코·상처에 있으며 크림·제과 제품을 오염시킵니다. 장독소는 열에 강해 가열해도 파괴되지 않으므로 손 씻기·마스크·상처 관리·냉장이 중요합니다.", "r": "[출제기준 4. 위생안전관리 2. 개인위생 관리 — 식중독의 종류, 특성 및 예방방법]"}, {"no": 19, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "제빵에 가장 적합한 물의 경도 범위로 옳은 것은?", "c": ["60ppm 미만 (연수)", "120~180ppm (아경수)", "180ppm 이상 (경수)", "300ppm 이상 (영구 경수)"], "a": 1, "e": "제빵에는 칼슘·마그네슘 함량이 120~180ppm 정도인 아경수가 가장 적합합니다. 연수(60ppm 미만)는 반죽이 끈적이고 발효가 빨라지며, 경수(180ppm 이상)는 글루텐을 질기게 하고 발효를 늦춥니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 20, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "버터의 일반적인 조성으로 가장 옳은 것은?", "c": ["유지방 100%, 수분 0%", "유지방 약 50%, 수분 약 45%", "유지방 약 20%, 단백질 약 70%", "유지방 약 82%, 수분 약 16%"], "a": 3, "e": "버터는 유지방 약 82%, 수분 약 16%, 유단백·유당·미네랄이 약 2%입니다. 유지방 100%에 가까운 것은 쇼트닝입니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 21, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "액체발효법(액종법)에 대한 설명으로 가장 옳은 것은?", "c": ["밀가루와 물을 묽게 섞어 20~30℃에서 12~24시간 발효한 액종을 사용한다", "모든 재료를 한 번에 넣고 1차 발효를 60분만 한다", "반죽을 -18℃로 얼려 보관하는 방법이다", "소금을 나중에 넣는 방법이다"], "a": 0, "e": "액체발효법은 밀가루와 물을 1:1~1.5 정도로 묽게 섞어 20~30℃에서 12~24시간 발효한 액종을 사용합니다. 산미·풍미·보존성이 좋아 호밀빵·사워도우에 많이 씁니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 22, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "성형한 반죽을 굽기 전 마지막으로 부풀리는 2차 발효 조건으로 가장 옳은 것은?", "c": ["온도 27℃, 상대습도 75~80%에서 3~4시간", "온도 20℃, 상대습도 50%에서 2시간", "온도 35~38℃, 상대습도 80~85%에서 30~60분", "온도 60℃, 상대습도 90%에서 5분"], "a": 2, "e": "2차 발효는 35~38℃, 상대습도 80~85%에서 30~60분 정도 합니다. 팬의 80~90%까지 부풀고 손으로 가볍게 눌러 자국이 천천히 회복될 때가 적정합니다.", "r": "[출제기준 2. 빵류 제품 제조 3. 반죽 발효 관리 — 발효 조건 및 상태 관리]"}, {"no": 23, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "틴형 식빵의 일반적인 오븐 온도와 굽기 시간으로 가장 적절한 것은?", "c": ["150~160℃, 10~12분", "250~280℃, 5~7분", "200~220℃, 30~40분", "100~120℃, 60~70분"], "a": 2, "e": "식빵은 200~220℃에서 30~40분 굽습니다. 단과자빵·모닝빵은 190~200℃에서 12~15분, 프랑스빵은 220~240℃에 증기를 넣어 20~30분 굽습니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 반죽 익히기 방법의 종류 및 특징]"}, {"no": 24, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "살모넬라 식중독의 주요 원인 식품으로 가장 대표적인 것은?", "c": ["달걀과 닭고기", "통조림과 진공 포장 식품", "오염된 바닷물의 생선회", "발효 식초와 요구르트"], "a": 0, "e": "살모넬라는 달걀·닭고기·생고기에서 주로 발생합니다. 열에 약해 75℃ 이상 가열로 사멸하므로 달걀 껍질을 만진 뒤 손을 씻고 충분히 가열합니다.", "r": "[출제기준 4. 위생안전관리 2. 개인위생 관리 — 식중독의 종류, 특성 및 예방방법]"}, {"no": 25, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "경수(센물)를 사용할 때 나타나는 현상과 그에 대한 조치로 가장 옳은 것은?", "c": ["글루텐이 질겨지고 발효가 늦어지므로 이스트 사용량을 늘린다", "반죽이 묽고 끈적거리므로 물의 양을 크게 늘린다", "발효가 지나치게 빨라지므로 이스트푸드를 늘린다", "글루텐이 약해져 처지므로 소금을 줄인다"], "a": 0, "e": "경수는 칼슘·마그네슘이 많아 글루텐을 단단하고 질기게 하며 발효를 늦춥니다. 이스트 사용량을 늘리고 발효 시간을 연장하며, 이스트푸드는 오히려 줄입니다. 반죽이 끈적거리는 것은 연수의 특징입니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 26, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "우유의 유당(젖당)에 대한 설명으로 가장 옳은 것은?", "c": ["이스트가 가장 좋아하는 발효 당이다", "설탕보다 단맛이 강해 감미료로 쓴다", "이스트가 직접 발효하지 못하는 당류이다", "전분이 분해되어 생기는 포도당이다"], "a": 2, "e": "유당은 포도당과 갈락토스가 결합한 이당류로 이스트가 직접 발효하지 못합니다. 그래서 우유를 넣어도 설탕처럼 빠르게 CO₂를 만들지 않으며, 빵에서는 풍미·색·보습에 기여합니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 27, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "냉동반죽법에서 믹싱 후 1차 발효 시간으로 가장 적합한 것은?", "c": ["60~90분", "2~3시간", "0~20분", "4~5시간"], "a": 2, "e": "냉동반죽법은 믹싱 후 1차 발효를 0~20분으로 짧게 하고 급속 냉동(-18~-24℃)합니다. 발효를 길게 하면 냉동·해동 중 이스트 세포와 가스 보유력이 손상됩니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽법의 종류 및 특징]"}, {"no": 28, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "중간발효(벤치타임)에 대한 설명으로 가장 옳은 것은?", "c": ["분할한 반죽을 3~4시간 발효해 부피를 3배로 키운다", "둥글리기 후 10~20분 쉬게 하여 글루텐을 이완시키고 성형을 쉽게 한다", "반죽을 굽는 과정에서 증기를 넣어 껍질을 바삭하게 하는 단계이다", "반죽을 냉동해 다음 날 사용할 수 있게 보관하는 단계이다"], "a": 1, "e": "중간발효는 둥글리기 후 10~20분, 27~29℃에서 반죽을 쉬게 해 글루텐을 이완시키는 단계입니다. 반죽이 마르지 않게 덮어 관리하며, 너무 길면 과발효됩니다.", "r": "[출제기준 2. 빵류 제품 제조 6. 중간발효 — 발효 조건 및 상태 관리]"}, {"no": 29, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "단과자빵(모닝빵·단팥빵)의 일반적인 굽기 조건으로 가장 적절한 것은?", "c": ["190~200℃, 12~15분", "220~240℃, 35~40분", "120~130℃, 30~40분", "170~180℃의 기름에 10분"], "a": 0, "e": "단과자빵은 당분·유지가 많아 190~200℃에서 12~15분 굽습니다. 온도가 너무 높으면 겉만 빨리 타고 속이 젖습니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 반죽 익히기 방법의 종류 및 특징]"}, {"no": 30, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "아플라톡신에 대한 설명으로 가장 옳은 것은?", "c": ["Aspergillus flavus가 땅콩·옥수수 등에 생산하며 열에 매우 강하다", "달걀에서 생기는 세균 독소로 60℃에서 쉽게 파괴된다", "우유를 상하게 하는 효모가 만드는 향기 성분이다", "감자싹에 많이 들어 있는 무독성 전분이다"], "a": 0, "e": "아플라톡신은 곰팡이 Aspergillus flavus가 땅콩·옥수수·곡물에 번식하며 만들어 내는 발암성 독소로, 280~300℃ 이상에서나 분해될 만큼 내열성이 큽니다. 원료 보관·곰팡이 예방이 중요합니다.", "r": "[출제기준 4. 위생안전관리 3. 환경위생관리 — 미생물의 종류와 특징 및 예방 방법]"}, {"no": 31, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "연수(단물)를 사용할 때 반죽에 나타나는 특징으로 가장 옳은 것은?", "c": ["글루텐이 약해지고 반죽이 끈적하며 발효가 빨라진다", "글루텐이 강해지고 반죽이 단단해 발효가 늦어진다", "발효가 거의 일어나지 않아 부피가 작아진다", "글루텐이 강해져 식빵에 가장 적합하다"], "a": 0, "e": "연수는 광물질이 적어 글루텐이 약하고 반죽이 부드럽고 끈적해지며 발효가 빨라집니다. 이때는 가수량을 줄이고 소금·이스트푸드를 늘려 보완합니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 32, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "탈지분유를 빵 반죽에 넣는 목적으로 가장 옳은 것은?", "c": ["이스트의 발효를 크게 촉진해 발효 시간을 절반으로 줄인다", "풍미와 영양을 높이고 유당·단백질의 마이야르 반응으로 껍질 색을 좋게 한다", "글루텐 형성을 완전히 막아 빵을 바삭하게 만든다", "소금을 대신해 짠맛을 낸다"], "a": 1, "e": "탈지분유는 보통 3~8% 사용하며 풍미·영양·보습·껍질 색을 개선합니다. 유당은 이스트가 직접 발효하지 못하므로 발효 촉진 효과는 크지 않고, 글루텐 형성을 막지도 않습니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 33, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스트레이트법에서 희망 반죽온도 27℃, 실내 26℃, 밀가루 25℃, 마찰계수 18일 때 사용할 물의 온도는?", "c": ["15℃", "18℃", "12℃", "21℃"], "a": 2, "e": "3배법: 사용수 = 희망×3 − (실내+밀가루+마찰) = 27×3 − (26+25+18) = 81 − 69 = 12℃. 검산하면 (26+25+18+12)÷3 = 27℃로 목표와 일치합니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 34, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "1차 발효가 끝난 반죽을 분할하는 방법으로 가장 정확한 것은?", "c": ["저울로 기준 무게를 달아 무게 기준으로 분할한다", "눈대중으로 크기를 보고 대충 나눈다", "반죽을 한꺼번에 오븐에 넣고 굽는 동안 나눈다", "가스가 빠지지 않게 아주 천천히 1시간에 걸쳐 나눈다"], "a": 0, "e": "분할은 무게 기준으로 하는 것이 정확합니다. 부피 기준은 반죽 밀도·가스량에 따라 오차가 커집니다. 분할은 가스가 빠지지 않도록 신속히 20~30분 안에 끝냅니다.", "r": "[출제기준 2. 빵류 제품 제조 4. 분할하기 — 반죽 분할]"}, {"no": 35, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "2026년 제빵기능사 실기 공개과제 ‘식빵(비상스트레이트법)’의 표준 분할무게와 반죽 온도로 옳은 것은?", "c": ["분할 46g, 반죽 온도 27℃", "분할 180g, 반죽 온도 25℃", "분할 26g, 반죽 온도 38℃", "분할 170g, 반죽 온도 30℃"], "a": 3, "e": "2026 공개과제 식빵(비상스트레이트법)은 반죽 온도 30℃, 표준 분할무게 170g, 시험시간 160분입니다. 분할 46g은 크림빵·소보로빵, 180g은 우유식빵의 조건입니다.", "r": "[출제기준 2. 빵류 제품 제조 4. 분할하기 — 큐넷 2026 실기 공개문제]"}, {"no": 36, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "식품제조·조리 기구를 염소 소독할 때 일반적인 염소 농도로 가장 옳은 것은?", "c": ["10mg/L", "2,000mg/L", "20,000mg/L", "200mg/L"], "a": 3, "e": "식품·기구 소독에는 보통 염소 200mg/L, 채소는 100mg/L 정도를 사용합니다. 유기물을 먼저 제거한 뒤 소독하고, 잔류염소는 깨끗한 물로 헹굽니다.", "r": "[출제기준 4. 위생안전관리 3. 환경위생관리 — 소독제]"}, {"no": 37, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "소금의 기능으로 옳지 않은 것은?", "c": ["글루텐을 강화해 반죽에 탄력을 준다", "잡균의 번식을 억제해 보존성을 높인다", "빵에 짠맛과 풍미를 더한다", "이스트의 발효를 촉진해 반죽을 빨리 부풀린다"], "a": 3, "e": "소금은 이스트의 활성을 오히려 억제해 발효를 조절합니다. 소금의 역할은 글루텐 강화, 이스트 조절, 잡균 억제·보존성, 풍미입니다. 사용량은 보통 1.5~2.5%입니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 38, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "제빵개량제(이스트푸드) 성분과 기능의 연결로 가장 옳은 것은?", "c": ["칼슘염 — 이스트에 질소 영양을 공급한다", "암모늄염 — 이스트에 질소 영양을 공급한다", "산화제 — 물의 경도를 낮춰 연수로 만든다", "전분 — 이스트의 발효를 직접 촉매한다"], "a": 1, "e": "황산암모늄·염화암모늄 같은 암모늄염은 이스트에 질소 영양을 공급합니다. 칼슘염은 물 조절제, 산화제는 글루텐을 강화하는 반죽 조절제, 전분은 성분을 고르게 섞는 증량제입니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 39, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "스펀지법 본반죽에서 희망 반죽온도 27℃, 실내 26℃, 밀가루 25℃, 마찰계수 18, 스펀지 반죽온도 24℃일 때 사용할 물의 온도는?", "c": ["15℃", "12℃", "18℃", "21℃"], "a": 0, "e": "4배법: 사용수 = 희망×4 − (실내+밀가루+마찰+스펀지) = 27×4 − (26+25+18+24) = 108 − 93 = 15℃. 스펀지 반죽온도가 인자로 하나 더 들어갑니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 40, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "둥글리기에서 덧가루를 지나치게 많이 사용했을 때 나타나기 쉬운 현상은?", "c": ["빵 속 기공이 모두 사라져 부피가 두 배로 커진다", "이스트가 갑자기 활성화되어 발효가 빨라진다", "완성 빵 표면에 흰 가루 줄무늬가 생긴다", "빵 껍질이 완전히 투명해진다"], "a": 2, "e": "덧가루를 과다하게 사용하면 반죽 표면이 마르고 완성 빵 표면에 흰 가루 줄무늬가 남습니다. 덧가루는 최소한으로 쓰고, 반죽은 비닐·젖은 헝겊으로 덮어 마르지 않게 합니다.", "r": "[출제기준 2. 빵류 제품 제조 5. 둥글리기 — 반죽 둥글리기]"}, {"no": 41, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "소보로빵을 만들 때 소보로 토핑이 흘러내리거나 빵에 붙지 않는 주된 원인은?", "c": ["소보로를 손으로 고슬고슬하게 비볐기 때문이다", "반죽 윗면에 물을 살짝 묻혀 붙였기 때문이다", "소보로를 과하게 크림화해 질척해졌기 때문이다", "소보로를 26g씩 분할했기 때문이다"], "a": 2, "e": "소보로는 버터·설탕을 과하게 크림화하면 질어져 빵에 붙지 않고 흘러내립니다. 설탕 입자가 서걱거릴 정도로만 섞고, 가루를 넣은 뒤 주걱으로 자르듯 고슬고슬하게 비빕니다.", "r": "[출제기준 2. 빵류 제품 제조 2. 충전물·토핑물 제조 — 충전물·토핑물 제조 방법 및 특징]"}, {"no": 42, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "손·기구 소독에 사용하는 에탄올의 적정 농도는?", "c": ["10%", "70%", "30%", "100%"], "a": 1, "e": "에탄올은 70% 부근에서 살균 효과가 가장 좋습니다. 100%는 증발이 빨라 오히려 효과가 떨어지고, 인화성이 있어 화기 근처 사용을 주의합니다.", "r": "[출제기준 4. 위생안전관리 3. 환경위생관리 — 소독제]"}, {"no": 43, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "이스트가 가장 활발하게 활동하는 온도 범위로 옳은 것은?", "c": ["27~32℃", "4℃ 이하", "40~45℃", "60~65℃"], "a": 0, "e": "이스트의 최적 활동 온도는 27~32℃입니다. 4℃ 이하에서는 활동이 거의 멈추고, 40℃ 이상에서는 약해지며, 60℃ 부근에서 사멸합니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 44, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "제빵개량제(이스트푸드)의 일반적인 사용량으로 가장 옳은 것은?", "c": ["밀가루 무게의 2~3%", "밀가루 무게의 10~15%", "밀가루 무게의 0.1~0.2%", "밀가루 무게의 30% 이상"], "a": 2, "e": "이스트푸드는 밀가루 무게의 0.1~0.2%로 아주 적게 씁니다. 소량으로 이스트 영양 공급, 물의 경도 보완, 글루텐 강화를 돕습니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 45, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "믹싱 후 반죽온도 28℃, 실내 25℃, 밀가루 24℃, 수돗물 16℃일 때 이 믹서의 마찰계수는? (스트레이트법 3배법)", "c": ["13", "25", "19", "84"], "a": 2, "e": "마찰계수 = 결과온도×3 − (실내+밀가루+수돗물) = 28×3 − (25+24+16) = 84 − 65 = 19입니다. 검산하면 (25+24+16+19)÷3 = 28℃입니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 46, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "성형 과정에서 밀대나 손바닥으로 반죽의 가스를 빼는 이유로 가장 옳은 것은?", "c": ["반죽의 수분을 모두 말려 굽는 시간을 길게 하기 위해서", "큰 기포를 제거해 기공을 균일하고 조직을 치밀하게 만들기 위해서", "글루텐을 완전히 파괴해 반죽을 묽게 만들기 위해서", "이스트를 사멸시켜 2차 발효를 막기 위해서"], "a": 1, "e": "성형 시 가스 빼기는 성형 중 생긴 큰 기포를 제거해 기공을 균일하게 하고, 최종 제품의 조직을 고르게 합니다. 글루텐을 파괴하거나 이스트를 죽이는 것이 아닙니다.", "r": "[출제기준 2. 빵류 제품 제조 7. 성형 — 성형하기]"}, {"no": 47, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "커스터드크림을 만들어 충전물로 쓸 때 식품안전을 위해 가장 중요한 것은?", "c": ["가열하지 않고 상온에서 1시간 방치한다", "중심 온도를 75℃ 이상으로 가열한 뒤 냉장 보관한다", "전분을 넣지 않고 난황만 섞는다", "뜨거운 상태 그대로 포장해 상온에 둔다"], "a": 1, "e": "커스터드크림은 난황·우유·전분을 섞어 걸쭉하게 만들고 중심 75℃ 이상으로 가열해 살균한 뒤 냉장 보관합니다. 상온에 오래 두면 황색포도상구균 등 식중독균이 증식할 위험이 있습니다.", "r": "[출제기준 2. 빵류 제품 제조 2. 충전물·토핑물 제조 — 재료의 특성 및 전처리]"}, {"no": 48, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "식품위생법상 제과점영업의 영업 형태로 가장 옳은 것은?", "c": ["신고만 하면 되는 영업이다", "허가도 신고도 필요 없는 자유 영업이다", "시·군·구청장의 허가를 받아야 하는 영업이다", "과학기술정보통신부에 등록하는 영업이다"], "a": 2, "e": "식품위생법 제36조상 제과점영업은 시·군·구청장의 허가를 받아야 하는 영업입니다. 휴게음식점영업·일반음식점영업도 허가이며, 즉석판매제조가공업 등은 신고 영업입니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — 식품위생법 관련 법규]"}, {"no": 49, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "이스트가 사멸하는 온도로 가장 가까운 것은?", "c": ["30℃", "60℃", "40℃", "45℃"], "a": 1, "e": "이스트는 60℃ 부근에서 사멸합니다. 2차 발효를 35~38℃로 하는 것은 이스트가 살아 있는 범위에서 마지막 팽창을 얻기 위해서이고, 굽기 초기 60℃를 넘으면 이스트는 더 이상 가스를 만들지 못합니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 기초 재료과학]"}, {"no": 50, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "달걀의 난백과 난황이 응고하는 온도 범위로 가장 옳은 것은?", "c": ["난백 60~65℃, 난황 65~70℃", "난백 40~45℃, 난황 50~55℃", "난백 80~85℃, 난황 90~95℃", "난백과 난황 모두 30~35℃"], "a": 0, "e": "난백은 60~65℃, 난황은 65~70℃ 부근에서 응고합니다. 달걀을 넣으면 굽는 동안 단백질이 응고해 빵의 구조를 보강합니다.", "r": "[출제기준 2. 빵류 제품 제조 9. 반죽 익히기 — 익히기 중 성분 변화의 특징]"}, {"no": 51, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "물 5,000g을 수돗물 24℃에서 사용수 19℃로 낮추려면 얼음을 약 얼마나 넣어야 하는가? (얼음 1g의 융해열 80cal)", "c": ["약 528.8g", "약 100g", "약 1,040g", "약 240.4g"], "a": 3, "e": "얼음 = 물량 × (수돗물 − 사용수) ÷ (80 + 수돗물) = 5,000 × (24−19) ÷ (80+24) = 25,000 ÷ 104 = 240.4g입니다. 남은 수돗물은 5,000 − 240.4 = 4,759.6g입니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 결과 온도]"}, {"no": 52, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "팬닝(panning)에 대한 설명으로 가장 옳은 것은?", "c": ["분할한 반죽을 팬에 넣고 1차 발효를 하는 공정이다", "구운 빵을 팬에서 꺼내 식힘망에 올리는 공정이다", "반죽에 충전물을 넣고 봉하는 공정이다", "성형한 반죽을 팬에 일정 간격으로 배열해 2차 발효와 굽기 동안 모양을 유지하다"], "a": 3, "e": "팬닝은 성형한 반죽을 팬·철판에 일정 간격으로 배열하는 공정입니다. 간격이 너무 좁으면 빵끼리 붙고, 팬 용적에 맞춰 반죽량을 정합니다(반죽량 = 팬 용적 ÷ 비용적).", "r": "[출제기준 2. 빵류 제품 제조 8. 팬닝 — 팬닝 방법]"}, {"no": 53, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "구운 빵을 포장할 때 가장 주의해야 할 점은?", "c": ["뜨거울 때 바로 포장해 수분을 가둔다", "냉각하지 않고 냉동실에 넣어 식힌다", "식힘망 없이 팬에 그대로 두고 포장한다", "중심까지 충분히 냉각한 뒤 포장해 결로와 곰팡이를 막는다"], "a": 3, "e": "따뜻할 때 포장하면 수증기가 포장 안에 갇혀 껍질이 질척해지고 곰팡이가 생기기 쉽습니다. 중심까지 식힌 뒤 포장하고, 식빵은 틀에서 꺼내 식힘망에 올려 식힙니다.", "r": "[출제기준 3. 제품저장관리 1. 제품의 냉각 및 포장 — 제품의 냉각 방법 및 특징]"}, {"no": 54, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "식품위생법상 식중독 환자를 진단한 의사가 보고해야 하는 대상으로 가장 옳은 것은?", "c": ["국토교통부장관", "소방서장", "교육부장관", "시장·군수·구청장"], "a": 3, "e": "식품위생법 제86조 제1항에 따라 의사·한의사, 집단급식소 설치·운영자는 식중독 환자·의심자를 진단·인지하면 시장·군수·구청장에게 보고해야 합니다.", "r": "[출제기준 4. 위생안전관리 1. 식품위생 관련 법규 및 규정 — 식품위생법 관련 법규]"}, {"no": 55, "s": 1, "sname": "재료① 밀가루·물·소금·이스트", "set": "A", "q": "밀가루의 보관 방법으로 가장 적절한 것은?", "c": ["따뜻하고 습한 곳에 두어 숙성을 촉진한다", "냉장고에 넣어 항상 0~5℃로 보관한다", "직사광선이 드는 창가에 열어 둔다", "서늘하고 건조한 곳에 밀봉해 습도 60% 이하로 유지한다"], "a": 3, "e": "밀가루는 흡습성과 흡취성이 커서 서늘하고 건조한 곳(15~20℃, 습도 60% 이하)에 밀봉 보관합니다. 냉장 보관은 결로·흡습·산패·해충 위험이 있고, 직사광선과 습기는 곰팡이와 변질을 부릅니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 성분 및 특징]"}, {"no": 56, "s": 2, "sname": "재료② 설탕·유지·달걀·우유·개량제", "set": "A", "q": "영양소 1g당 열량으로 가장 옳은 것은?", "c": ["지질 4kcal, 탄수화물 9kcal, 단백질 4kcal", "지질 4kcal, 탄수화물 4kcal, 단백질 9kcal", "지질 9kcal, 탄수화물 4kcal, 단백질 4kcal", "지질 9kcal, 탄수화물 9kcal, 단백질 4kcal"], "a": 2, "e": "지질은 1g당 9kcal로 탄수화물·단백질(각 4kcal)의 2배 이상입니다. 버터·달걀·유지가 들어가는 빵은 지질 함량이 높아 열량이 커집니다.", "r": "[출제기준 1. 제과·제빵 재료 준비 1. 재료 준비 및 계량 — 재료의 영양학적 특성]"}, {"no": 57, "s": 3, "sname": "반죽법·반죽관리", "set": "A", "q": "반죽 300g의 부피가 1,000cc일 때 이 반죽의 비용적은?", "c": ["3.33 cc/g", "0.30 cc/g", "300 cc/g", "1.00 cc/g"], "a": 0, "e": "비용적 = 부피 ÷ 무게 = 1,000 ÷ 300 = 3.33 cc/g입니다. 식빵(산형)의 적정 비용적 3.2~3.4 범위에 들어갑니다. 팬 1,200cc에 넣을 반죽량은 1,200 ÷ 3.33 = 약 360g입니다.", "r": "[출제기준 2. 빵류 제품 제조 1. 반죽 및 반죽 관리 — 반죽의 비용적]"}, {"no": 58, "s": 4, "sname": "발효·분할·성형·팬닝", "set": "A", "q": "2차 발효 또는 1차 발효가 지나쳤을 때 나타나는 현상으로 가장 옳은 것은?", "c": ["반죽이 단단해지고 부피가 작아진다", "신 냄새·알코올 냄새가 나고 반죽이 처지며 구운 뒤 주름이 지거나 꺼진다", "빵 껍질 색이 완전히 하얗게 된다", "이스트가 더 활발해져 부피가 계속 커진다"], "a": 1, "e": "과발효되면 당이 소비되어 신 냄새·알코올 냄새가 나고 글루텐이 약해져 반죽이 처집니다. 구운 뒤에는 주름이 지거나 속이 꺼지고 껍질 색이 옅어집니다.", "r": "[출제기준 2. 빵류 제품 제조 3. 반죽 발효 관리 — 발효 조건 및 상태 관리]"}, {"no": 59, "s": 5, "sname": "굽기·충전·냉각·저장", "set": "A", "q": "식빵의 저장 방법으로 가장 옳은 것은?", "c": ["0~5℃ 냉장고에 보관하면 노화가 가장 느려진다", "단기간은 상온에 밀봉 보관하고, 장기간은 −18℃ 이하로 냉동 보관한다", "직사광선이 드는 곳에 포장을 열어 두는 것이 좋다", "냉동 보관 후 해동했다가 다시 냉동하는 것이 좋다"], "a": 1, "e": "전분 노화는 0~5℃에서 가장 빠르므로 빵을 냉장 보관하면 더 빨리 굳습니다. 단기간은 상온 밀봉, 장기간은 -18℃ 이하 냉동이 좋습니다. 해동 후 재냉동은 품질을 떨어뜨립니다.", "r": "[출제기준 3. 제품저장관리 2. 제품의 저장 및 유통 — 저장 방법의 종류 및 특징]"}, {"no": 60, "s": 6, "sname": "위생안전관리·법규", "set": "A", "q": "제빵 작업장 개인위생 관리로 옳지 않은 것은?", "c": ["작업 전·화장실 후·생재료를 만진 뒤에는 비누로 손을 씻는다", "위생복·위생모·마스크를 착용하고 장신구는 하지 않는다", "작업 중 손에 상처가 나면 소독 후 그대로 반죽을 만진다", "기침·재채기를 할 때는 작업장을 벗어나 처리한다"], "a": 2, "e": "손에 상처가 있으면 방수 밴드·장갑으로 가려 반죽에 닿지 않게 해야 하며, 상처를 그대로 만지면 황색포도상구균 오염 위험이 큽니다. 나머지는 올바른 개인위생 관리입니다.", "r": "[출제기준 4. 위생안전관리 2. 개인위생 관리 — 개인위생 관리]"}];
+const AREAS = ["재료① 밀가루·물·소금·이스트", "재료② 설탕·유지·달걀·우유·개량제", "반죽법·반죽관리", "발효·분할·성형·팬닝", "굽기·충전·냉각·저장", "위생안전관리·법규"];
+const FREE = false;
+const PASS_COUNT = 36;
+const TOTAL = QUESTIONS.length;
+const STORE_KEY = "jeppang_2027_cbt_v1";
+const CIRCLE = ["①","②","③","④"];
+
+let state = {
+  answers: {}, wrong: [], best: null,
+  inProgress: false, remaining: 60 * 60, started: null
+};
+let view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+
+function load(){ try{ const raw = localStorage.getItem(STORE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  document.getElementById("bottomNav").classList.add("hide");
+  if(name==="home"){ renderHome(); renderHomePractice(); }
+  if(name==="wrong") renderWrongList();
+  if(name==="practice") renderPracticeList();
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("시험이 진행 중입니다. 다른 화면으로 이동할까요? (타이머는 계속됩니다)")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  document.getElementById("statDone").textContent = Object.keys(state.answers).length;
+  document.getElementById("statWrong").textContent = state.wrong.length;
+  document.getElementById("wrongCount").textContent = state.wrong.length;
+  document.getElementById("statScore").textContent = state.best===null? "-" : state.best+"점";
+}
+
+function renderHomePractice(){
+  const host = document.getElementById("practiceList");
+  if(!host) return;
+  host.innerHTML = AREAS.map((s,i)=>
+    `<button class="btn secondary" data-home-subj="${i+1}" style="margin-top:6px">${escapeHtml(s)} <span class="muted" style="font-weight:600">${QUESTIONS.filter(q=>q.s===i+1).length}문항</span></button>`
+  ).join("");
+  host.querySelectorAll("[data-home-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.homeSubj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+function startSession(list, mode, limitMin){
+  clearInterval(view.timerId);
+  view = { mode, list:list.map(q=>q.no), idx:0, submitted:false, timerId:null, reveal:{}, limit:limitMin };
+  if(mode==="exam"){
+    state.inProgress = true;
+    if(!state.remaining || state.remaining<=0 || state.remaining>limitMin*60) state.remaining = limitMin*60;
+    save();
+    setTab("exam");
+    document.getElementById("modeLabel").textContent = "필기 60문항 · 60분 · 60점(36문항) · 과락 없음";
+    view.timerId = setInterval(()=>{
+      state.remaining--;
+      if(state.remaining % 5 === 0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab("practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "오답노트 다시 풀기" : "영역 연습";
+    document.getElementById("timer").textContent = "--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+
+function updateTimer(){
+  const el = document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent = fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=300);
+}
+
+function renderQuestion(){
+  const no = view.list[view.idx];
+  const q = qByNo(no);
+  const host = document.getElementById(view.mode==="exam" ? "examBody" : "practiceBody");
+  const chosen = state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+
+  const opts = q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){ if(i===q.a) cls+=" right"; else if(i===chosen) cls+=" wrong"; }
+    else if(i===chosen) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${i+1}</span><span>${escapeHtml(c)}</span></button>`;
+  }).join("");
+
+  const expl = showAns ? `
+    <div class="expl">
+      <div class="ansline">정답 ${CIRCLE[q.a]} — ${escapeHtml(q.c[q.a])}</div>
+      <div>${escapeHtml(q.e)}</div>
+      <div class="ref">근거: ${escapeHtml(q.r)}</div>
+    </div>` : "";
+
+  const grid = view.mode==="exam" ? `
+    <div class="card" style="margin-top:4px">
+      <div class="qhead"><span>답안 현황</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid100" id="grid100">
+        ${view.list.map((n,i)=>{
+          const done = state.answers[n]!==undefined;
+          return `<button class="${done?"done":""} ${i===view.idx?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">남은 시간이 0이 되면 자동 채점됩니다.</p>
+      <button class="btn accent" id="submitExam">제출하고 채점하기</button>
+    </div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${escapeHtml(q.sname)}</span>
+        <span>${q.no}번 · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${escapeHtml(q.q)}</div>
+      ${opts}
+      ${expl}
+    </div>
+    ${grid}
+    ${submitBlock}
+  `;
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick = ()=>{
+      const i = +b.dataset.opt;
+      state.answers[no] = i;
+      if(view.mode!=="exam"){ view.reveal[no] = true; checkWrong(no, i); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g = document.getElementById("grid100");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); window.scrollTo({top:0}); });
+  const sub = document.getElementById("submitExam");
+  if(sub) sub.onclick = ()=>submitExam(false);
+
+  document.getElementById("progressPill").textContent = `${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "마치기" : "다음 ▶";
+  window.scrollTo({top:0});
+}
+
+function checkWrong(no, i){
+  const q = qByNo(no);
+  if(i===q.a) state.wrong = state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save();
+}
+
+function areaRows(list){
+  const rows = [];
+  AREAS.forEach((name, si)=>{
+    const qs = list.map(qByNo).filter(q=>q.s===si+1);
+    if(!qs.length) return;
+    const correct = qs.filter(q=>state.answers[q.no]===q.a).length;
+    rows.push({name, total:qs.length, correct});
+  });
+  return rows;
+}
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const unanswered = view.list.filter(n=>state.answers[n]===undefined).length;
+    if(unanswered>0 && !confirm(`아직 ${unanswered}문항이 비어 있습니다. 제출할까요?`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted = true;
+  state.inProgress = false;
+  document.getElementById("timer").classList.toggle("low", false);
+  document.getElementById("timer").textContent = auto ? "00:00" : fmt(state.remaining);
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const rows = areaRows(view.list);
+  const correct = rows.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const score = Math.round(correct / total * 1000) / 10;
+  const pass = correct >= PASS_COUNT;
+  state.best = Math.round(score);
+  view.list.forEach(no=>{ const q=qByNo(no); if(state.answers[no]!==q.a && !state.wrong.includes(no)) state.wrong.push(no); });
+  save(); renderHome();
+  renderResult(rows, score, pass, correct, total, auto);
+}
+
+function renderResult(rows, score, pass, correct, total, auto){
+  const host = document.getElementById("examBody");
+  const rowsHtml = rows.map(r=>`<tr>
+      <td class="s">${escapeHtml(r.name)}</td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${r.total? Math.round(r.correct/r.total*100) : "-"}</td>
+      <td>${r.total? (r.correct/r.total >= 0.4 ? "OK" : "취약") : "-"}</td></tr>`).join("");
+  const wrongList = view.list.filter(n=>state.answers[n]!==qByNo(n).a);
+  const need = PASS_COUNT - correct;
+
+  host.innerHTML = `
+    ${auto?`<div class="warnbox">시간이 종료되어 자동 채점했습니다.</div>`:""}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:12px;letter-spacing:.14em;opacity:.85">RESULT</div>
+      <div class="big">${score}점 · ${pass?"합격":"불합격"}</div>
+      <small>${correct} / ${total}문항 정답 · 합격선 ${PASS_COUNT}문항(60점) · 과락 없음</small>
+    </div>
+    <div class="card">
+      <h2>영역별 정답</h2>
+      <table><thead><tr><th>영역</th><th>정답</th><th>정답률</th><th>40%</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      <p class="muted" style="margin-top:10px">${need>0 ? `합격까지 <b>${need}문항</b>이 모자랍니다.` : `합격선을 ${correct-PASS_COUNT}문항 넘었습니다.`}
+      ‘40%’는 과락이 아니라 영역별 참고 표시입니다 — 실제 시험에는 과락이 없습니다.</p>
+    </div>
+    <div class="card">
+      <h2>틀린 문항 ${wrongList.length}개</h2>
+      <p class="muted">틀린 문제만 다시 풀고, 맞히면 오답노트에서 빠집니다.</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">전체 해설 보기</button>
+    </div>
+  `;
+  document.getElementById("retryWrong").onclick = ()=>{
+    if(!wrongList.length){ alert("틀린 문항이 없습니다."); return; }
+    startSession(wrongList.map(qByNo), "wrong", view.limit);
+  };
+  document.getElementById("reviewAll").onclick = ()=>{
+    view.idx = 0; view.mode = "wrong"; view.submitted = false;
+    view.reveal = {}; view.list.forEach(n=>view.reveal[n]=true);
+    document.getElementById("practiceBody").innerHTML = "";
+    setTab("practice");
+    document.getElementById("bottomNav").classList.remove("hide");
+    renderQuestion();
+  };
+}
+
+function renderWrongList(){
+  const host = document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML = `<div class="card"><h2>오답노트가 비어 있습니다</h2>
+      <p class="muted">실전 모의고사나 영역 연습에서 틀린 문제가 자동으로 모입니다.</p></div>`;
+    return;
+  }
+  const items = state.wrong.map(no=>{
+    const q = qByNo(no); const mine = state.answers[no];
+    return `<div class="qitem"><div class="qt">${q.no}. ${escapeHtml(q.q)}</div>
+      <div class="qm">${escapeHtml(q.sname)} · 정답 ${CIRCLE[q.a]} ${escapeHtml(q.c[q.a])}${mine!==undefined?` · 내 답 ${CIRCLE[mine]}`:""}</div></div>`;
+  }).join("");
+  host.innerHTML = `<div class="card"><h2>오답노트 ${state.wrong.length}문항</h2>
+      <p class="muted">맞히면 목록에서 빠집니다.</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">틀린 문제만 다시 풀기</button>
+      <div style="height:8px"></div><button class="btn ghost" id="wrongClear">오답노트 비우기</button></div>${items}`;
+  document.getElementById("wrongRetry").onclick = ()=>startSession(state.wrong.map(qByNo), "wrong", view.limit);
+  document.getElementById("wrongClear").onclick = ()=>{
+    if(confirm("오답노트를 모두 비울까요?")){ state.wrong=[]; save(); renderWrongList(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host = document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>영역을 골라 연습</h2>
+    <p class="muted">틀리면 즉시 해설·근거가 열립니다. 정답도 오답노트에 반영됩니다. 과락은 없지만 약한 영역을 표시해 둡니다.</p></div>` +
+    AREAS.map((s,i)=>{
+      const cnt = QUESTIONS.filter(q=>q.s===i+1).length;
+      return `<div class="card"><h3>${i+1}영역</h3><p><b>${escapeHtml(s)}</b></p>
+        <p class="muted">${cnt}문항</p>
+        <button class="btn secondary" data-subj="${i+1}" style="margin-top:8px">${escapeHtml(s)} 연습 시작</button></div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    const si = +b.dataset.subj;
+    startSession(QUESTIONS.filter(q=>q.s===si), "practice", view.limit);
+  });
+}
+
+document.getElementById("startExam").onclick = ()=>{
+  state.answers = {}; state.remaining = 60*60;
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("resumeBtn").onclick = ()=>{
+  if(!state.inProgress){ alert("진행 중인 시험이 없습니다. 새로 시작하세요."); return; }
+  startSession(QUESTIONS, "exam", 60);
+};
+document.getElementById("wrongStart").onclick = ()=>{
+  if(!state.wrong.length){ alert("오답노트가 비어 있습니다."); return; }
+  startSession(state.wrong.map(qByNo), "wrong", 20);
+};
+document.getElementById("resetAll").onclick = ()=>{
+  if(!confirm("모든 기록(답안·오답노트·점수)을 지울까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  state = { answers:{}, wrong:[], best:null, inProgress:false, remaining:60*60, started:null };
+  view = { mode:null, list:[], idx:0, submitted:false, timerId:null, reveal:{}, limit:60 };
+  document.getElementById("timer").textContent = "--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick = ()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = ()=>{
+  if(view.idx < view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam") submitExam(false);
+  else { setTab("wrong"); }
+};
+
+load(); renderHome(); renderHomePractice();
+if(FREE){
+  document.getElementById("startExam").textContent = "실전 모의고사 시작 · 60문항 60분";
+  document.getElementById("resumeBtn").classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+}
+</script>
+<footer>© 2026 KORENART · 제빵기능사 필기 오프라인 CBT<br>
+출제기준: 한국산업인력공단 큐넷 제빵기능사(2026.1.1.~2027.12.31.) · 식품위생법 2026.10.8. 시행 · 표시광고법 2026.11.27. 시행</footer>
+</body>
+</html>

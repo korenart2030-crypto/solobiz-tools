@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101B2B">
+<title>SQLD 필기 — 웹 바로보기 리더 | 압축 없이 폰에서 바로 · korenart.kr/read/sqld/</title>
+<meta name="description" content="2027 SQLD(SQL 개발자) 필기 핵심총정리을(를) 폰·태블릿·PC에서 압축 해제 없이 브라우저로 바로 읽습니다. 손가락 스와이프·좌우 화살표·방향키로 장 넘김, 글씨 S/M/L, 다크 모드, 이어보기 저장, CBT 모의고사 바로 열기. ♾️ 1회 결제 평생 소장.">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/read/sqld/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SQLD 필기 — 웹 바로보기 리더">
+<meta property="og:description" content="압축 없이 폰에서 바로 · 스와이프·화살표로 장 넘김 · 글씨 S/M/L · 다크 모드 · CBT 모의고사 바로 열기">
+<meta property="og:url" content="https://korenart.kr/read/sqld/">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cert-sqld-kr.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"2027 SQLD(SQL 개발자) 필기 핵심총정리","bookFormat":"https://schema.org/EBook","inLanguage":"ko","url":"https://korenart.kr/read/sqld/","publisher":{"@type":"Organization","name":"KORENART"},"offers":{"@type":"Offer","price":"4900","priceCurrency":"KRW","url":"https://korenart.kr/store/p/ko/cert-sqld.html","availability":"https://schema.org/InStock"}}</script>
+<style>
+
+
+
+
+
+
+
+
+:root {
+  --ink:#1A1410; --ink2:#3A3028; --paper:#FCFAF4; --rule:#E0D6C4; --rule2:#EDE8DC;
+  --accent:#1D4E89; --accent2:#E2ECF8; --teal:#1B3A5B; --teal2:#E7F0F9;
+  --muted:#5E6672; --navy:#0F1B2B; --caramel:#2E6DA4; --caramel2:#EAF2FB;
+}
+* { box-sizing:border-box; }
+
+html,body { margin:0; padding:0; }
+body { font-family:var(--serif),serif; color:var(--ink); font-size:calc(var(--fs) * 1.000); line-height:1.62;
+        font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0, "dlig" 0;
+        word-break:keep-all; overflow-wrap:break-word;
+        background:var(--paper); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p { margin:0 0 6pt; }
+b, strong { font-weight:700; }
+code { font-family:var(--sans),sans-serif; font-size:calc(var(--fs) * 0.882); background:#E8F0F8; padding:1px 4px; border-radius:3px; }
+
+/* ---------- cover ---------- */
+.cover { position:relative; height:297mm; margin:-17mm -16mm -16mm; padding:0;
+          background:linear-gradient(160deg,#0B1522 0%,#12283F 52%,#1B3D61 100%); color:#F8F2E4;
+          page-break-after:always; overflow:hidden; }
+.cover .stripe { position:absolute; left:0; top:0; width:9mm; height:100%; background:var(--caramel); }
+.cover .inner { position:absolute; left:26mm; right:20mm; top:30mm; }
+.cover .badge { display:inline-block; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.902); letter-spacing:.06em;
+                 border:1px solid rgba(248,242,228,.45); padding:5px 10px; border-radius:2px; }
+.cover .year { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 5.490); line-height:.95; margin:14mm 0 0;
+                color:#F8F2E4; letter-spacing:-.02em; }
+.cover .year small { display:block; font-size:calc(var(--fs) * 1.471); font-weight:700; letter-spacing:.28em; color:#9CCBF4; margin-bottom:4mm; }
+.cover h1 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 2.941); line-height:1.22; margin:6mm 0 0; letter-spacing:-.01em; }
+.cover h1 em { font-style:normal; color:#9CCBF4; }
+.cover .sub { font-family:var(--sans); font-size:calc(var(--fs) * 1.127); color:#D8CDBE; margin-top:7mm; line-height:1.6; }
+.cover .rule { width:40mm; height:3px; background:#9CCBF4; margin:9mm 0 7mm; }
+.cover .feats { font-family:var(--sans); font-size:calc(var(--fs) * 1.000); color:#EFE8DC; }
+.cover .feats span { display:block; margin:2.4mm 0; }
+.cover .feats b { color:#9CCBF4; }
+.cover .bottom { position:absolute; left:26mm; right:20mm; bottom:24mm; font-family:var(--sans);
+                  display:flex; justify-content:space-between; align-items:flex-end; }
+.cover .bottom .who { font-size:calc(var(--fs) * 0.941); color:#C6BAA8; letter-spacing:.04em; }
+.cover .bottom .price { font-size:calc(var(--fs) * 1.275); font-weight:700; color:#F8F2E4; }
+.cover .bottom .price small { display:block; font-size:calc(var(--fs) * 0.833); font-weight:400; color:#B0A392; text-align:right; }
+.cover .chips { margin-top:12mm; display:flex; flex-wrap:wrap; gap:3mm; }
+.cover .chips span { font-family:var(--sans); font-size:calc(var(--fs) * 0.863); color:#E6DED2; border:1px solid rgba(248,242,228,.28);
+                      padding:2.2mm 3mm; border-radius:2px; letter-spacing:.02em; }
+
+/* ---------- preview ---------- */
+.pv { page-break-after:always; padding-top:2mm; }
+.pv-kicker { font-family:var(--sans); font-size:calc(var(--fs) * 0.824); font-weight:700; letter-spacing:.16em; color:var(--accent);
+              border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:4mm; }
+.pv-h { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.765); line-height:1.3; margin:0 0 3.8mm; letter-spacing:-.01em; }
+.pv-h .hl { color:var(--caramel); }
+.pv-h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.863); line-height:1.35; margin:0 0 7mm;
+           border:none; padding:0; }
+.pv-h2 .plus { color:var(--accent); }
+.pv-lead { font-size:calc(var(--fs) * 0.892); line-height:1.56; color:var(--ink2); margin-bottom:3.6mm; }
+.pv-note { font-size:calc(var(--fs) * 0.863); color:var(--muted); line-height:1.58; }
+.calcbox { border:1px solid var(--rule); background:#FBFDFF; margin:4mm 0; page-break-inside:avoid; }
+.calcbox-h { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.931); background:var(--accent2); color:#12395E;
+              padding:2.5mm 4mm; border-bottom:1px solid var(--rule); }
+.calcrow { display:flex; justify-content:space-between; padding:1.4mm 4mm; border-top:1px dotted var(--rule);
+            font-family:var(--sans); font-size:calc(var(--fs) * 0.961); }
+.calcrow:first-of-type { border-top:none; }
+.calcrow.big { background:#E6EFF9; font-weight:700; color:#12395E; }
+.pv-grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:4mm; }
+.pv-card { border:1px solid var(--rule); padding:4mm; background:#FFFDF8; }
+.pv-no { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 1.176); }
+.pv-card h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.029); margin:1mm 0 2mm; line-height:1.4;
+                border-left:0; padding-left:0; color:var(--ink); }
+.pv-card p { font-size:calc(var(--fs) * 0.843); line-height:1.52; color:var(--ink2); margin:0; }
+.pv-band { background:var(--navy); color:#EFE7D8; padding:4.5mm 5mm; font-size:calc(var(--fs) * 0.922); line-height:1.65; }
+.pv-band b { color:#9CCBF4; }
+
+/* ---------- sections ---------- */
+.secwrap { page-break-before:always; }
+.secwrap .sec, .secwrap .part, .secwrap .memo { page-break-before:auto !important; }
+.sec { page-break-before:always; }
+.sec.back { page-break-before:always; }
+h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.765); margin:0 0 5mm; padding-bottom:2.5mm;
+      border-bottom:2.5px solid var(--ink); letter-spacing:-.01em; }
+h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.118); margin:6mm 0 2mm; color:var(--teal);
+      border-left:3px solid var(--caramel); padding-left:2.5mm; page-break-after:avoid; }
+.lead { font-size:calc(var(--fs) * 0.980); color:var(--ink2); line-height:1.7; margin-bottom:4mm; }
+.note { font-size:calc(var(--fs) * 0.863); color:var(--muted); line-height:1.62; margin:2mm 0 3mm; }
+.tip { background:var(--teal2); border-left:3px solid var(--caramel); padding:3mm 3.5mm; font-size:calc(var(--fs) * 0.902);
+        line-height:1.62; margin:4mm 0; }
+.formula { font-family:var(--sans); font-size:calc(var(--fs) * 1.000); font-weight:700; background:#EAF1F9; border:1px solid var(--rule);
+            padding:2.5mm 4mm; margin:2mm 0 3mm; text-align:center; line-height:1.5; }
+.steps { font-family:var(--sans); font-size:calc(var(--fs) * 0.941); line-height:1.75; background:#FBFDFF; border:1px solid var(--rule);
+          border-left:3px solid var(--caramel); padding:3mm 3.5mm; white-space:pre-line; margin:1.5mm 0;
+          page-break-inside:avoid; }
+ul.plain { list-style:none; margin:0 0 3mm; padding:0; }
+ul.plain li { font-family:var(--sans); font-size:calc(var(--fs) * 0.912); line-height:1.62; margin-bottom:1.4mm; padding-left:4.5mm;
+               text-indent:-4.5mm; }
+ul.plain li::before { content:"▪ "; color:var(--caramel); }
+.sec ol { padding-left:6mm; margin:2mm 0 3mm; }
+.sec ol li { font-size:calc(var(--fs) * 0.931); line-height:1.62; margin:1.4mm 0; page-break-inside:avoid; }
+
+/* ---------- tables ---------- */
+table.t { width:100%; border-collapse:collapse; margin:2mm 0 3.5mm; font-size:calc(var(--fs) * 0.882); line-height:1.48; }
+table.t th { background:var(--ink); color:#FCF8EE; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.863);
+              text-align:left; padding:2mm 2.4mm; border:1px solid var(--ink); }
+table.t td { border:1px solid var(--rule); padding:1.5mm 2.2mm; vertical-align:top; }
+table.t tr:nth-child(even) td { background:#F2F7FC; }
+table.t td.b { background:var(--accent2); font-weight:700; color:#12395E; }
+table.t.small td, table.t.small th { font-size:calc(var(--fs) * 0.843); }
+table.t.c4 td:nth-child(1) { width:16% }
+table.t.c4 td:nth-child(2) { width:19% }
+table.t.c4 td:nth-child(3) { width:40% }
+table.t.c4 td:nth-child(4) { width:25% }
+table.t.c3 td:nth-child(1) { width:26% }
+table.t.c3 td:nth-child(2) { width:30% }
+table.t.c3 td:nth-child(3) { width:44% }
+tr { page-break-inside:avoid; }
+table.t tr:first-child { page-break-after:avoid; }
+
+/* ---------- memo ---------- */
+.memo { page-break-before:always; }
+.memo-head { background:var(--navy); color:#F8F2E4; padding:6mm 6mm 5mm; margin-bottom:5mm; }
+.memo-label { font-family:var(--sans); font-size:calc(var(--fs) * 0.843); font-weight:700; letter-spacing:.2em; color:#9CCBF4; }
+.memo-head h2 { border:none; color:#F8F2E4; font-size:calc(var(--fs) * 1.667); margin:1.5mm 0 1mm; padding:0; }
+.memo-head p { font-family:var(--sans); font-size:calc(var(--fs) * 0.882); color:#CDBFAF; margin:0; }
+.memo-grid { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+.memo-col h3 { font-size:calc(var(--fs) * 0.980); margin:3.5mm 0 1.2mm; }
+.memo-col ul { margin:0; padding-left:4.5mm; }
+.memo-col li { font-family:var(--sans); font-size:calc(var(--fs) * 0.853); line-height:1.62; margin-bottom:.6mm; }
+.memo-col li b { color:var(--accent); }
+
+/* ---------- answer key ---------- */
+.qk { page-break-inside:avoid; border-bottom:1px dotted var(--rule); padding:2.4mm 0 2.6mm; }
+.qk .qnum { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 0.922); margin-right:1.5mm; }
+.qk .qtext { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.902); line-height:1.5; }
+.qk .qch { font-size:calc(var(--fs) * 0.863); color:var(--ink2); margin:1.2mm 0 0; line-height:1.55; }
+.qk .qans { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.873); color:var(--teal); margin:1.2mm 0 0; }
+.qk .qex { font-size:calc(var(--fs) * 0.853); line-height:1.58; margin:.8mm 0 0; }
+.qk .qref { font-size:calc(var(--fs) * 0.794); color:var(--muted); margin-top:.8mm; }
+
+/* ---------- toc ---------- */
+.toc { page-break-before:always; }
+.toc ol { list-style:none; padding:0; margin:0; }
+.toc li { font-family:var(--sans); font-size:calc(var(--fs) * 0.980); padding:2.2mm 0; border-bottom:1px dotted var(--rule);
+           display:flex; justify-content:space-between; }
+.toc li.small { font-size:calc(var(--fs) * 0.882); color:var(--ink2); padding:1.5mm 0; }
+.toc li .p { color:var(--muted); font-variant-numeric:tabular-nums; }
+
+/* ---------- back ---------- */
+.back h3 { margin-top:3.4mm; }
+.back p { font-size:calc(var(--fs) * 0.941); }
+.last { margin-top:3mm; border-top:2px solid var(--ink); padding-top:3mm; text-align:center; page-break-inside:avoid; }
+.last-q { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.029); line-height:1.55; }
+.last-sig { font-size:calc(var(--fs) * 0.804); color:var(--muted); margin-top:3mm; line-height:1.5; }
+sup { font-size:.68em; vertical-align:super; line-height:0; }
+.pgmark { font-size:calc(var(--fs) * 0.049); color:#FCFAF4; letter-spacing:0; }
+
+/* ---------- 다크 팔레트 ---------- */
+body.dark{
+--ink:#E8E8E7;
+--ink2:#D0CDCB;
+--paper:#12161C;
+--rule:#2E343D;
+--rule2:#252B33;
+--accent:#89A3C2;
+--accent2:#363C43;
+--teal:#8899AA;
+--teal2:#373D43;
+--muted:#A6ABB1;
+--navy:#0B1016;
+--caramel:#719CC1;
+--caramel2:#383D44;
+--rule:#2E343D;--rule2:#252B33;
+}
+body.dark .calcbox,body.dark .steps,body.dark .pv-card,body.dark .pat,body.dark .formula{
+ background:#161B22 !important;border-color:#2E343D !important}
+body.dark .calcbox-h{background:#1B2836 !important;color:#CFE0F0 !important;border-color:#2E343D !important}
+body.dark .calcrow.big{background:#1C2937 !important}
+body.dark code{background:#1E2A36 !important;color:#DCE7F2 !important}
+body.dark .qk .qsrc{background:#2A2418 !important;color:#E4D6B8 !important}
+body.dark table.t th{background:#22303F !important;color:#EAF2F8 !important}
+body.dark table.t tr:nth-child(even) td{background:#191F27 !important}
+body.dark .calcbox-h,body.dark .calcrow.big,body.dark table.t td.b,body.dark .qk .subj,
+body.dark table.t.f5 td.fm,body.dark .pat-b .v.ans{color:#CFE0F0 !important;background-color:#1B2836 !important}
+body.dark .qk .pt,body.dark .pat-m{color:#D9C39B !important}
+body.dark .subhead{color:#EAF2F8 !important}
+body.dark .pv-band,body.dark .memo-head{background:#0B1016 !important}
+body.dark .tip{background:#152420 !important;border-left-color:var(--accent) !important}
+.pgmark,span.pgmark{display:none !important}
+
+/* ================= 웹 리더 껍데기 (2026-12-17) ================= */
+:root{
+ --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;
+ --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+ --fs:17px; --lh:1.92;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:var(--lh);
+ font-family:var(--serif);transition:background .18s,color .18s}
+body.fs-s{--fs:15.5px} body.fs-m{--fs:17px} body.fs-l{--fs:19.5px}
+@media(min-width:768px){ body.fs-s{--fs:17px} body.fs-m{--fs:18.5px} body.fs-l{--fs:21px} }
+@media(min-width:1100px){ body.fs-s{--fs:18px} body.fs-m{--fs:19.5px} body.fs-l{--fs:22px} }
+*{box-sizing:border-box}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#F7F2E4;
+ display:flex;align-items:center;gap:.4em;padding:.45em .6em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .tbtn{font-family:var(--sans);background:rgba(255,255,255,.13);color:#F7F2E4;border:none;
+ border-radius:8px;padding:.42em .58em;font-size:.78em;font-weight:800;cursor:pointer;text-decoration:none;
+ white-space:nowrap;line-height:1.1}
+.topbar .tbtn.on{background:#C8A25A;color:#101B2B}
+.topbar .brand{flex:1;min-width:0;font-family:var(--sans);font-weight:900;font-size:.9em;line-height:1.22}
+.topbar .brand small{display:block;font-weight:500;font-size:.68em;opacity:.72;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.topbar .brand span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .grp{display:flex;gap:.22em;flex:0 0 auto}
+@media(max-width:420px){ .topbar .brand small{display:none} .topbar{padding:.4em .45em} .topbar .tbtn{padding:.4em .5em} }
+
+#toc{position:fixed;left:0;top:0;bottom:0;width:310px;max-width:88vw;background:var(--paper);
+ border-right:1px solid var(--rule);padding:1em .85em 3em;overflow:auto;transform:translateX(-100%);
+ transition:transform .24s ease;z-index:60}
+#toc.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#toc h2{font-family:var(--sans);font-size:.95em;margin:.1em 0 .7em;color:var(--accent);
+ display:flex;justify-content:space-between;align-items:center;gap:.5em;border:none;padding:0}
+#toc h2 button{background:none;border:none;font-size:1em;color:var(--muted);cursor:pointer;padding:.2em}
+#toc a{display:block;font-family:var(--sans);font-size:.83em;color:var(--ink2);text-decoration:none;
+ padding:.5em .55em;border-radius:8px;line-height:1.45;border-left:3px solid transparent}
+#toc a:hover{background:rgba(128,128,128,.12)}
+#toc a.active{background:rgba(128,128,128,.14);color:var(--accent);font-weight:800;border-left-color:var(--accent)}
+#toc .tocfoot{margin-top:1.4em;padding-top:1em;border-top:1px solid var(--rule);font-family:var(--sans);
+ font-size:.78em;line-height:1.7;color:var(--muted)}
+#toc .tocfoot a{display:inline-block;padding:.3em 0;font-size:1em;border:none;color:var(--accent);font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;display:none}
+#scrim.show{display:block}
+
+main{padding:0 0 96px}
+.page{display:none;max-width:780px;margin:0 auto;padding:1em .92em 2.4em;touch-action:pan-y}
+.page.active{display:block}
+.ptitle{display:flex;justify-content:space-between;gap:.6em;font-family:var(--sans);font-size:.68em;
+ color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:.55em;margin-bottom:1em;letter-spacing:.02em}
+.ptitle .p1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle .p2{flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+.page table{max-width:100%}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 .9em;-webkit-overflow-scrolling:touch}
+.tw table{margin:0}
+.tw.xwide table{min-width:36em}
+.tw::-webkit-scrollbar{height:6px}
+.tw::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:3px}
+@media(max-width:520px){ .page table.t th,.page table.t td{padding:.44em .38em} }
+.page img,.page svg,.page canvas{max-width:100%;height:auto}
+.page pre{overflow-x:auto;max-width:100%}
+.page p,.page li,.page td,.page th{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.page td.nw,.page th.nw{white-space:nowrap}
+@media(max-width:560px){ .page table.t{font-size:.8em} }
+@media(max-width:560px) and (min-width:1px){ .page .tw.xwide table{font-size:.78em} }
+.page table.t th,.page table.t td{padding:.45em .52em}
+
+.coverp{max-width:780px;margin:0 auto;padding:1.4em 1em 2.5em}
+.coverp .k{font-family:var(--sans);font-size:.72em;font-weight:800;letter-spacing:.14em;color:var(--accent);
+ border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.2em}
+.coverp h1{font-family:var(--sans);font-size:1.62em;line-height:1.3;margin:.55em 0 .35em;letter-spacing:-.01em;border:none;padding:0}
+.coverp .sub{font-family:var(--sans);font-size:.92em;color:var(--ink2);margin:0 0 1em;line-height:1.6}
+.coverp .chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1.2em}
+.coverp .chips span{font-family:var(--sans);font-size:.76em;font-weight:700;color:var(--ink2);
+ border:1px solid var(--rule);border-radius:999px;padding:.34em .7em;background:rgba(128,128,128,.06)}
+.coverp .start{display:block;text-align:center;font-family:var(--sans);font-weight:900;font-size:1em;
+ background:var(--accent);color:#FFFDF6;border:none;border-radius:12px;padding:.85em 1em;cursor:pointer;width:100%}
+.coverp .cbtn{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.6em 0 0;color:inherit;background:rgba(128,128,128,.05)}
+.coverp .cbtn b{display:block;font-family:var(--sans);font-size:.95em;color:var(--accent)}
+.coverp .cbtn small{display:block;font-family:var(--sans);font-size:.78em;color:var(--muted);margin-top:.2em;line-height:1.5}
+.coverp .hint{font-family:var(--sans);font-size:.78em;color:var(--muted);line-height:1.65;margin:1.1em 0 0}
+.coverp .hint b{color:var(--ink2)}
+
+.endp{max-width:780px;margin:0 auto;padding:1.2em 1em 2em}
+.endp h2{font-family:var(--sans);font-size:1.25em;margin:.2em 0 .5em;border:none;padding:0}
+.endp p{font-family:var(--sans);font-size:.9em;color:var(--ink2)}
+.endp a.card{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.55em 0;color:inherit;background:rgba(128,128,128,.05)}
+.endp a.card b{display:block;font-family:var(--sans);color:var(--accent);font-size:.95em}
+.endp a.card small{display:block;font-family:var(--sans);color:var(--muted);font-size:.78em;margin-top:.2em}
+
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:.28em;
+ background:var(--paper);border-top:1px solid var(--rule);padding:.34em .45em calc(.34em + env(safe-area-inset-bottom));
+ box-shadow:0 -2px 12px rgba(0,0,0,.10)}
+.botbar button,.botbar a{font-family:var(--sans);font-weight:800;font-size:.8em;color:var(--ink2);
+ background:rgba(128,128,128,.10);border:none;border-radius:9px;padding:.62em .5em;cursor:pointer;
+ text-decoration:none;text-align:center;line-height:1.15}
+.botbar button:disabled{opacity:.35}
+.botbar #prev,.botbar #next{flex:0 0 3.1em;font-size:1.15em;padding:.5em 0}
+.botbar #pos{flex:1 1 auto;font-variant-numeric:tabular-nums;background:none;color:var(--muted);font-size:.8em}
+.botbar #cbt{flex:0 0 auto;color:#FFFDF6;background:var(--accent);font-size:.78em;padding:.7em .6em}
+.botbar #toc2{flex:0 0 auto;font-size:.78em;padding:.7em .6em}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(8px);z-index:70;
+ background:rgba(20,24,30,.92);color:#FFF8EA;font-family:var(--sans);font-size:.8em;font-weight:700;
+ padding:.55em .9em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:900px){ .page{padding-left:1.6em;padding-right:1.6em} }
+
+</style>
+</head>
+<body class="fs-m">
+<div class="topbar">
+  <button class="tbtn" id="menu" aria-label="차례 열기">☰</button>
+  <div class="brand"><span>SQLD 필기</span><small>2027 핵심총정리 · CBT 60문항 · 웹 바로보기</small></div>
+  <div class="grp">
+    <button class="tbtn" id="fs-s" aria-label="작은 글씨">S</button>
+    <button class="tbtn on" id="fs-m" aria-label="보통 글씨">M</button>
+    <button class="tbtn" id="fs-l" aria-label="큰 글씨">L</button>
+    <button class="tbtn" id="dark" aria-label="다크 모드"><span id="darkicon">☾</span></button>
+  </div>
+</div>
+<div id="scrim"></div>
+<nav id="toc" aria-label="차례">
+  <h2>차례 <button id="tocclose" aria-label="닫기">✕</button></h2>
+  <a href="#p0" data-idx="0">BUYER'S PREVIEW · dataq.or.kr 2026년 12월 확인</a><a href="#p1" data-idx="1">이 책이 검증한 것 — 표본 데이터 DEPT(4행) · EMP(14행) · SALGRADE(5행)</a><a href="#p2" data-idx="2">COPYRIGHT · 먼저 읽어 주세요</a><a href="#p3" data-idx="3">이 책 3종 세트, 이렇게 쓰세요</a><a href="#p5" data-idx="4">시험 완전 정복 — 숫자로 보는 시험 구조</a><a href="#p7" data-idx="5">2024년 제52회 개편 — 옛 교재와 달라진 것</a><a href="#p9" data-idx="6">PART 1 · 데이터 모델링의 이해 기초 — 데이터 모델 · 엔터티 · 속성</a><a href="#p12" data-idx="7">PART 2 · 관계와 식별자 — 엔터티를 잇고 구분하는 두 축</a><a href="#p14" data-idx="8">PART 3 · 데이터 모델과 SQL — 정규화 · 트랜잭션 · NULL · 식별자</a><a href="#p17" data-idx="9">PART 4 · SQL 기본 ① — 관계형 데이터베이스 개요 · SELECT · 함수 · WHERE</a><a href="#p20" data-idx="10">PART 5 · SQL 기본 ② — GROUP BY · ORDER BY · 조인 · 표준 조인</a><a href="#p23" data-idx="11">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</a><a href="#p28" data-idx="12">PART 7 · 관리 구문 — DML · TCL · DDL · DCL</a><a href="#p30" data-idx="13">핵심 정리 40선 — 시험 전날 이 표만 보세요</a><a href="#p33" data-idx="14">옛 교재와 달라진 것 20 — 이 표가 구매 이유입니다</a><a href="#p34" data-idx="15">함정 24 — 점수가 갈리는 지점</a><a href="#p35" data-idx="16">시험장 직전 10분 초압축 암기표</a><a href="#p36" data-idx="17">오프라인 CBT 60문항 사용법</a><a href="#p37" data-idx="18">60문항 정답·해설</a><a href="#p47" data-idx="19">끝장 부록 — 독자 혜택</a>
+  <div class="tocfoot">
+    <a href="cbt.html">📝 CBT 모의고사 바로 열기</a><br>
+    <a href="https://korenart.kr/store/p/ko/cert-sqld.html">🛒 스토어 상세 · 파일 소장</a><br>
+    <a href="../">📚 자격증 10종 웹 리더</a>
+    <p style="margin:.8em 0 0">♾️ 1회 결제 평생 소장 · 📱 압축 없이 바로 · 💻 PC는 ZIP 소장</p>
+  </div>
+</nav>
+<main id="content">
+<section class="page active" id="cover" data-toc="-1">
+<div class="coverp">
+  <div class="k">KORENART · 웹 바로보기 리더</div>
+  <h1>SQLD 필기</h1>
+  <p class="sub">2027 핵심총정리 · CBT 60문항 · 압축 해제 없이 브라우저에서 바로 읽습니다.</p>
+  <div class="chips"><span>📱 폰·태블릿 압축 없이 바로</span><span>👆 스와이프 · ←→ 넘김</span><span>🔠 글씨 S/M/L</span><span>🌙 다크 모드</span><span>💾 이어보기 저장</span><span>♾️ 1회 결제 평생 소장</span></div>
+  <button class="start" id="go">읽기 시작 — 전체 48장</button>
+  <a class="cbtn" href="cbt.html"><b>📝 CBT 모의고사 바로 열기</b><small>설치 없이 브라우저에서 문제 풀이 · 제출 즉시 채점 · 오답노트</small></a>
+  <a class="cbtn" href="../"><b>📚 자격증 10종 웹 리더 모아 보기</b><small>다른 자격증 책도 같은 방식으로 압축 없이 바로 읽습니다</small></a>
+  <p class="hint"><b>넘기는 법</b> — 손가락으로 좌우로 밀거나(스와이프) 아래 ‹ › 버튼, PC에서는 ← → 방향키. 위 ☰ 로 차례를 열고, S/M/L 로 글씨 크기, ☾ 로 다크 모드를 바꿉니다. 읽던 위치는 이 기기에 저장됩니다.</p>
+</div>
+</section>
+<section class="page" id="p0" data-toc="0">
+<div class="ptitle"><span class="p1">BUYER'S PREVIEW · dataq.or.kr 2026년 12월 확인</span><span class="p2">1 / 48</span></div>
+<div class="pv">
+<div class="pv-kicker">BUYER'S PREVIEW · dataq.or.kr 2026년 12월 확인</div>
+<div class="pv-h">SQLD 필기,<br><span class="hl">2025년 합격률 41.68%</span>에서 갈리는 세 가지</div>
+<p class="pv-lead">2025년 SQLD 응시자는 <b>62,664명</b>, 취득자는 <b>26,121명</b>으로 합격률 <b>41.68%</b>였습니다.
+  2025년 한 해에만 <b>36,543명</b>이 떨어졌습니다(2024년 합격률은 57.29%). 떨어지는 이유는 암기량이 아니라
+  <b>2024년 제52회부터 바뀐 출제 방식</b>과 <b>과목별 과락</b>입니다. 아래 세 가지가 그대로 점수 차가 됩니다.</p>
+<div class="pv-grid">
+    <div class="pv-card">
+      <div class="pv-no">01</div>
+      <h3>단답형이 사라지고 <b>전면 선택형 50문항</b>이 되었습니다</h3>
+      <p>2024년 제52회부터 단답형이 폐지되어 SQLD 필기는 <b>객관식(선택형) 50문항</b>만 나옵니다.
+      옛 교재의 “단답형 10문항 대비”는 이제 필요 없고, 그 대신 <b>실행 결과를 고르는 SQL 문제</b>가 늘었습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">02</div>
+      <h3>2과목이 <b>40문항 80점</b> — 1과목 10문항 20점</h3>
+      <p>1과목 「데이터 모델링의 이해」 10문항(20점), 2과목 「SQL 기본 및 활용」 40문항(80점)입니다.
+      <b>총점 60점 이상</b>이면서 <b>과목별 40% 미만은 과락</b> — 1과목 4문항(8점), 2과목 16문항(32점)을 넘겨야 합니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">03</div>
+      <h3>2024년 개편으로 범위가 바뀌었습니다</h3>
+      <p>2과목에서 <b>SQL 최적화 기본원리</b>(옵티마이저·인덱스·조인 수행 원리)와 <b>절차형 SQL</b>이 빠지고,
+      대신 <b>관리 구문(DML·TCL·DDL·DCL)</b>이 세부항목으로 들어왔습니다. 1과목은 “정규화·관계와 조인의 이해·트랜잭션·NULL·본질식별자 vs 인조식별자”로 재편되었습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">04</div>
+      <h3>SQL 문제는 <b>직접 돌려 봐야</b> 맞습니다</h3>
+      <p>“이 쿼리의 결과는?”을 묻는 문제는 공식 암기로 풀리지 않습니다. 이 책은 표본 데이터(DEPT·EMP·SALGRADE)에
+      모든 예제 SQL을 <b>SQLite로 실제 실행해</b> 결과를 검산했습니다(검산 177건 전건 일치).</p>
+    </div>
+  </div>
+<div class="pv-band">
+    <b>2024년 제52회 개편</b> — 검정과목이 <b>1과목 데이터 모델링의 이해(10문항) + 2과목 SQL 기본 및 활용(40문항)</b> 2과목 체계로 정리되고,
+    단답형이 폐지되어 <b>선택형 50문항 · 90분 · 100점 만점</b>이 되었습니다.
+    합격은 <b>총점 60점(30문항) 이상</b>, 과락은 <b>과목별 40% 미만</b>입니다. 시행기관은 <b>한국데이터산업진흥원(K-DATA)</b>, 시험은 <b>dataq.or.kr</b>에서 접수합니다.
+  </div>
+<div class="pv-grid" style="margin-top:2mm">
+    <div class="pv-card">
+      <div class="pv-no">분량</div>
+      <h3>본책 56쪽 + CBT 60문항 + 보너스 2종</h3>
+      <p>PDF(인쇄·PC)와 EPUB(폰)이 같은 내용입니다. CBT는 1과목 12문항(20점) + 2과목 48문항(80점)으로 실제 배점 20:80을 지켰고,
+      합격 36문항(60점)과 과락(1과목 5문항·2과목 20문항)을 제출 즉시 판정합니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">먼저 확인</div>
+      <h3>4,900원 · 무료 맛보기로 먼저 풀어 보세요</h3>
+      <p>무료 배포판에 <b>핵심 치트시트 1장</b>과 <b>체험판 CBT 15문항</b>이 있습니다.
+      같은 표본 데이터로 만들었으니, 체험판을 풀어 보고 이 책의 해설 방식이 맞는지 먼저 확인하세요.</p>
+    </div>
+  </div>
+<p class="pv-note" style="margin-top:4mm">이 책은 2026년 12월 17일 dataq.or.kr의 SQL 개발자 자격소개·시험 주요 내용·합격기준·2026년 일정표를 대조해 만들었고,
+  본문의 SQL 예제와 실행 결과는 모두 같은 표본 데이터에서 Python(SQLite)으로 다시 실행해 검산했습니다. 다음 쪽에서 그 표본을 보여 드립니다.</p>
+</div>
+</section>
+<section class="page" id="p1" data-toc="1">
+<div class="ptitle"><span class="p1">이 책이 검증한 것 — 표본 데이터 DEPT(4행) · EMP(14행) · SALGRADE(5행)</span><span class="p2">2 / 48</span></div>
+<div class="pv">
+<div class="pv-kicker">이 책이 검증한 것 — 표본 데이터 DEPT(4행) · EMP(14행) · SALGRADE(5행)</div>
+<div class="pv-h2">SELECT 결과 · 순위 · 조인을<br><span class="plus">하나의 표본</span>으로 실행해 검증했습니다</div>
+<p class="pv-lead">교재마다 예제 데이터가 다르면 실행 결과 문제를 확인할 수 없습니다. 그래서 이 책은 <b>표본 데이터 EMP 14행</b>을 정하고
+  본문 예제·보너스 치트시트·CBT 문항이 모두 같은 값을 쓰도록 만들었습니다. 아래는 그 표본을 실제로 실행한 결과입니다.</p>
+<div class="calcbox">
+    <div class="calcbox-h">기본 집계 — SQLite 실행 결과 (NULL 10행이 점수를 가릅니다)</div>
+    <div class="calcrow"><span>SELECT COUNT(*) FROM emp</span><span><b>14</b> 행</span></div>
+    <div class="calcrow"><span>SELECT COUNT(comm) FROM emp</span><span><b>4</b> 행 (comm이 NULL인 10행 제외)</span></div>
+    <div class="calcrow"><span>SELECT SUM(sal), ROUND(AVG(sal),2) FROM emp</span><span><b>29,025</b> · <b>2,073.21</b></span></div>
+    <div class="calcrow"><span>SELECT SUM(comm), AVG(comm) FROM emp</span><span><b>2,200</b> · <b>550</b> (NULL 10행을 빼고 4행 평균)</span></div>
+    <div class="calcrow big"><span>SELECT MAX(sal), MIN(sal) FROM emp</span><span><b>5,000</b> · <b>800</b></span></div>
+  </div>
+<div class="calcbox">
+    <div class="calcbox-h">부서별 집계 — GROUP BY deptno (세 부서의 합이 전체 합계 29,025)</div>
+    <div class="calcrow"><span>10 ACCOUNTING · 20 RESEARCH · 30 SALES</span><span>3명 · 5명 · 6명</span></div>
+    <div class="calcrow"><span>SUM(sal)</span><span>8,750 · 10,875 · 9,400</span></div>
+    <div class="calcrow big"><span>ROUND(AVG(sal), 2)</span><span>2,916.67 · 2,175.00 · 1,566.67</span></div>
+  </div>
+<div class="pv-grid">
+    <div class="pv-card">
+      <div class="pv-no">검증 1</div>
+      <h3>SQL 실행 177건 검산</h3>
+      <p>집계·NULL·GROUP BY·조인·서브쿼리·집합 연산자·ROLLUP/CUBE·윈도우 함수·계층형 질의·정규표현식·DDL/DML/TCL을 SQLite에 넣어 실제로 실행해 전부 일치했습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">검증 2</div>
+      <h3>실제 브라우저에서 CBT 채점</h3>
+      <p>폰 크기(375px)와 PC(1280px)에서 60문항 타이머·채점·과락 판정·오답노트·이어풀기를 실제 클릭으로 확인했습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">검증 3</div>
+      <h3>문항마다 근거 표기</h3>
+      <p>60문항 전부에 출제기준 세부항목과 근거를 붙였습니다. “왜 이게 답인지”가 책 안에서 닫힙니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">검증 4</div>
+      <h3>오프라인 단일 HTML</h3>
+      <p>외부 CDN·인터넷 없이 파일 하나로 작동합니다. 시험장 가는 지하철에서도 열립니다.</p>
+    </div>
+  </div>
+<p class="pv-note">정가 <b>4,900원</b> · PDF + EPUB + CBT HTML + 보너스 2종(SQL 치트시트 · 7일 합격 플래너) + 무료 체험판 15문항.
+  같은 값을 쓰는 표본 데이터 하나가 이 책의 기준입니다.</p>
+</div>
+</section>
+<section class="page" id="p2" data-toc="2">
+<div class="ptitle"><span class="p1">COPYRIGHT · 먼저 읽어 주세요</span><span class="p2">3 / 48</span></div>
+<div class="pv">
+<div class="pv-kicker">COPYRIGHT · 먼저 읽어 주세요</div>
+<h2>2027 SQLD(SQL 개발자) 필기 핵심총정리 + 오프라인 CBT 60문항</h2>
+<p class="lead">2026년 12월 초판 · 지은이 <b>KORENART</b> · 정가 4,900원</p>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>내용</th><th>비고</th></tr>
+    <tr><td>시험 기준</td><td>한국데이터산업진흥원(K-DATA) SQL 개발자(SQLD) 출제기준 · 검정과목·배점·합격기준</td><td>dataq.or.kr 2026-12-17 확인</td></tr>
+    <tr><td>시험 구조</td><td>1과목 데이터 모델링의 이해 10문항(20점) + 2과목 SQL 기본 및 활용 40문항(80점) = 50문항 · 90분</td><td>합격 60점 · 과락 40%</td></tr>
+    <tr><td>실행 검증</td><td>모든 SQL 예제·실행 결과를 Python(SQLite)으로 다시 실행(검산 로그 동봉)</td><td>표본 EMP 14행</td></tr>
+    <tr><td>모의고사</td><td>CBT 60문항 자체 출제(기출 원문 복제 아님) · 6영역(1과목 12문항 · 2과목 48문항)</td><td>CBT HTML 수록</td></tr>
+  </table></div>
+<p class="note">이 책의 문항은 dataq.or.kr에 공개된 검정과목의 주요항목·세부항목에 맞추어 <b>새로 출제한 모의 문항</b>입니다.
+  SQLD 기출문제는 공개되지 않으므로, 시중의 “복원 기출”은 원문과 다를 수 있습니다.
+  시험 제도·일정·수수료는 바뀔 수 있으니 응시 전 <b>dataq.or.kr</b> 공고를 한 번 더 확인하세요.</p>
+<p class="note">© 2026 KORENART. 구매자 개인 학습용입니다. 재판매·재배포·강의 교재로의 사용을 금합니다.
+  오류 신고와 정오표는 <b>korenart2030@gmail.com</b>으로 보내 주시면 확인 후 다음 판에 반영합니다.</p>
+</div>
+</section>
+<section class="page" id="p3" data-toc="3">
+<div class="ptitle"><span class="p1">이 책 3종 세트, 이렇게 쓰세요</span><span class="p2">4 / 48</span></div>
+<div class="sec">
+<h2>이 책 3종 세트, 이렇게 쓰세요</h2>
+<p class="lead">같은 내용을 종이·전자책·웹툴 세 가지로 담았습니다. 시험은 CBT(컴퓨터)로 치르므로,
+  마지막 7일은 반드시 <b>화면에서 90분을 재고 푸는 연습</b>을 해야 합니다. 종이로만 풀면 시간 감각이 늘지 않습니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>구성</th><th>쓰는 순간</th><th>이렇게</th></tr>
+    <tr><td>① 본책 PDF</td><td>개념을 처음 잡을 때</td><td>A4라 인쇄하기 좋습니다. PART 1~7을 한 번 통독하고, 표는 캡처해 폰에 저장하세요.</td></tr>
+    <tr><td>② EPUB</td><td>이동할 때</td><td>폰 리더기에서 글자 크기를 키워 읽습니다. 표는 가로로 돌려 보세요.</td></tr>
+    <tr><td>③ CBT HTML</td><td>매일 30~90분</td><td>파일을 열고 ‘실전 모의고사 시작’. 틀린 문제는 자동 오답노트로 들어갑니다.</td></tr>
+  </table></div>
+<h3>7일 합격 플래너 — 하루 2시간 기준 (보너스 ② PDF·HTML에 체크표)</h3>
+<div class="steps">1일차 · PART 1~3 (데이터 모델링·엔터티·속성·관계·식별자·정규화) → CBT 영역 1·2번 6문항씩
+  → 1과목은 10문항 20점. 4문항(8점)을 못 넘기면 60점을 넘어도 과락입니다.
+2일차 · PART 4 (SQL 기본 ① SELECT·함수·WHERE) → CBT 영역 3번 12문항
+  → NULL·COUNT·문자/날짜/형변환 함수가 2과목 앞단의 절반을 차지합니다.
+3일차 · PART 5 (GROUP BY·HAVING·ORDER BY·조인·표준 조인) → CBT 영역 4번 12문항
+  → 내부 조인·외부 조인·NATURAL·USING·ON의 차이를 표로 정리합니다.
+4일차 · PART 6 (SQL 활용: 서브쿼리·집합연산자·그룹함수·윈도우 함수·Top N·계층형·PIVOT·정규표현식) → CBT 영역 5번 12문항
+  → RANK·DENSE_RANK·ROW_NUMBER의 차이와 ROLLUP/CUBE/GROUPING SETS를 손으로 씁니다.
+5일차 · PART 7 (관리 구문 DML·TCL·DDL·DCL) → CBT 영역 6번 12문항
+  → COMMIT·ROLLBACK·SAVEPOINT와 TRUNCATE(DLL·자동 커밋)를 구분합니다.
+6일차 · CBT 실전 모의고사 1회(60문항 · 60분) → 오답노트만 다시 풀기 → ‘핵심 정리 40선’ + ‘함정 24’
+7일차 · CBT 실전 모의고사 2회(60분) → 36문항 이상이면서 두 과목 모두 과락선(1과목 5문항·2과목 20문항)을 넘는지 확인 → ‘시험장 10분 암기표’ 반복</div>
+<h3>표본 데이터 — 책 전체가 쓰는 하나의 데이터베이스</h3>
+<p>실행 결과를 묻는 문제는 데이터를 외워야 풀지 않습니다. 이 책은 <b>EMP 14행 · DEPT 4행 · SALGRADE 5행</b>을 표본으로 잡고
+  COUNT·GROUP BY·조인·순위·윈도우 함수·계층형 질의까지 한 줄로 연결합니다.</p>
+<div class="tw xwide"><table class="t small">
+    <tr><th>EMPNO</th><th>ENAME</th><th>JOB</th><th>MGR</th><th>SAL</th><th>COMM</th><th>DEPTNO</th><th>HIREDATE</th></tr>
+    <tr><td class="nw">7369</td><td>SMITH</td><td>CLERK</td><td class="nw">7902</td><td class="nw">800</td><td>NULL</td><td class="nw">20</td><td class="nw">1980-12-17</td></tr><tr><td class="nw">7499</td><td>ALLEN</td><td>SALESMAN</td><td class="nw">7698</td><td class="nw">1,600</td><td class="nw">300</td><td class="nw">30</td><td class="nw">1981-02-20</td></tr><tr><td class="nw">7521</td><td>WARD</td><td>SALESMAN</td><td class="nw">7698</td><td class="nw">1,250</td><td class="nw">500</td><td class="nw">30</td><td class="nw">1981-02-22</td></tr><tr><td class="nw">7566</td><td>JONES</td><td>MANAGER</td><td class="nw">7839</td><td class="nw">2,975</td><td>NULL</td><td class="nw">20</td><td class="nw">1981-04-02</td></tr><tr><td class="nw">7654</td><td>MARTIN</td><td>SALESMAN</td><td class="nw">7698</td><td class="nw">1,250</td><td class="nw">1400</td><td class="nw">30</td><td class="nw">1981-09-28</td></tr><tr><td class="nw">7698</td><td>BLAKE</td><td>MANAGER</td><td class="nw">7839</td><td class="nw">2,850</td><td>NULL</td><td class="nw">30</td><td class="nw">1981-05-01</td></tr><tr><td class="nw">7782</td><td>CLARK</td><td>MANAGER</td><td class="nw">7839</td><td class="nw">2,450</td><td>NULL</td><td class="nw">10</td><td class="nw">1981-06-09</td></tr><tr><td class="nw">7788</td><td>SCOTT</td><td>ANALYST</td><td class="nw">7566</td><td class="nw">3,000</td><td>NULL</td><td class="nw">20</td><td class="nw">1987-04-19</td></tr><tr><td class="nw">7839</td><td>KING</td><td>PRESIDENT</td><td>NULL</td><td class="nw">5,000</td><td>NULL</td><td class="nw">10</td><td class="nw">1981-11-17</td></tr><tr><td class="nw">7844</td><td>TURNER</td><td>SALESMAN</td><td class="nw">7698</td><td class="nw">1,500</td><td class="nw">0</td><td class="nw">30</td><td class="nw">1981-09-08</td></tr><tr><td class="nw">7876</td><td>ADAMS</td><td>CLERK</td><td class="nw">7788</td><td class="nw">1,100</td><td>NULL</td><td class="nw">20</td><td class="nw">1987-05-23</td></tr><tr><td class="nw">7900</td><td>JAMES</td><td>CLERK</td><td class="nw">7698</td><td class="nw">950</td><td>NULL</td><td class="nw">30</td><td class="nw">1981-12-03</td></tr><tr><td class="nw">7902</td><td>FORD</td><td>ANALYST</td><td class="nw">7566</td><td class="nw">3,000</td><td>NULL</td><td class="nw">20</td><td class="nw">1981-12-03</td></tr><tr><td class="nw">7934</td><td>MILLER</td><td>CLERK</td><td class="nw">7782</td><td class="nw">1,300</td><td>NULL</td><td class="nw">10</td><td class="nw">1982-01-23</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p4" data-toc="3">
+<div class="ptitle"><span class="p1">이 책 3종 세트, 이렇게 쓰세요</span><span class="p2">5 / 48</span></div>
+<div class="sec">
+<div class="tip"><b>표본 데이터에서 먼저 외울 것</b> — ① COUNT(*) = 14, COUNT(comm) = 4 (COMM이 NULL인 10행은 COUNT에서 빠진다) →
+  ② SUM(sal) = 29,025, AVG(sal) = 2,073.21, AVG(comm) = 550 (4행 평균) →
+  ③ 부서별 인원 10번 3명, 20번 5명, 30번 6명 → ④ 직무별 인원 CLERK 4, SALESMAN 4, MANAGER 3, ANALYST 2, PRESIDENT 1 →
+  ⑤ 급여 1위 KING 5,000, 공동 2위 SCOTT·FORD 3,000은 RANK 2 / DENSE_RANK 2, 다음 JONES 2,975는 RANK 4 / DENSE_RANK 3.</div>
+<h3>이 책에서 쓰는 표기 약속</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>표기</th><th>뜻</th><th>예</th></tr>
+    <tr><td>NULL</td><td>알 수 없는 값 · 값이 없는 상태. 0이나 공백과 다릅니다</td><td>COMM은 10행 NULL</td></tr>
+    <tr><td>RANK() / DENSE_RANK() / ROW_NUMBER()</td><td>동순위 처리: 건너뜀 / 건너뛰지 않음 / 동순위 없이 줄 세움</td><td>sal 3,000 두 행 → 2, 2</td></tr>
+    <tr><td>ROLLUP(a, b)</td><td>계층적 소계 (a,b) → (a) → ()</td><td>deptno, job → 9 + 3 + 1 = 13 그룹</td></tr>
+    <tr><td>CUBE(a, b)</td><td>모든 조합의 소계 (a,b) → (a) → (b) → ()</td><td>9 + 3 + 5 + 1 = 18 그룹</td></tr>
+    <tr><td>OVER(...)</td><td>윈도우 함수 절 — PARTITION BY · ORDER BY · ROWS/RANGE</td><td>SUM(sal) OVER (PARTITION BY deptno)</td></tr>
+  </table></div>
+<h3>3회독 체크리스트 — 이 책을 다 읽었는지 스스로 확인</h3>
+<div class="tw"><table class="t small">
+    <tr><th style="width:12%">회독</th><th style="width:44%">확인할 것</th><th>합격 판단</th></tr>
+    <tr><td><b>1회독</b></td><td>PART 1~7을 순서대로 읽고 표만 눈에 익힌다</td><td>“이 개념이 어느 PART에 있었는지” 떠오르면 통과</td></tr>
+    <tr><td><b>2회독</b></td><td>표본 데이터로 COUNT·GROUP BY·RANK를 백지에 직접 쓴다</td><td>COUNT(comm)=4, SUM(sal)=29,025, RANK/DENSE_RANK 차이를 스스로 재현</td></tr>
+    <tr><td><b>3회독</b></td><td>CBT 60문항을 60분에 풀고 오답노트만 다시 푼다</td><td>2회 연속 <b>36문항 이상</b>이면서 1과목 5문항·2과목 20문항 이상이면 시험장에 간다</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p5" data-toc="4">
+<div class="ptitle"><span class="p1">시험 완전 정복 — 숫자로 보는 시험 구조</span><span class="p2">6 / 48</span></div>
+<div class="sec">
+<h2>시험 완전 정복 — 숫자로 보는 시험 구조</h2>
+<p class="lead">SQLD(SQL 개발자)는 <b>필기시험 한 번</b>으로 끝나며, 필기 합격자가 최종합격자로 SQL 개발자 자격을 받습니다.
+  시험은 <b>1과목 「데이터 모델링의 이해」 10문항(20점) + 2과목 「SQL 기본 및 활용」 40문항(80점) = 50문항 · 90분</b>,
+  문항당 2점이며 <b>총점 60점 이상</b>이면서 <b>과목별 40% 이상</b>이어야 합격입니다.</p>
+<div class="tw"><table class="t c4">
+    <tr><th>구분</th><th>내용</th><th>핵심 숫자</th><th>비고</th></tr>
+    <tr><td>시행기관</td><td>한국데이터산업진흥원(K-DATA) · 데이터자격검정 dataq.or.kr</td><td>연 4회 정기 시행</td><td>공인자격 제2022-04호</td></tr>
+    <tr><td>자격 성격</td><td>SQL 개발자(SQLD : SQL Developer) — 자격기본법 제17조(민간자격의 신설 및 등록 등)</td><td>민간자격(공인)</td><td>학점은행제 6학점 인정</td></tr>
+    <tr><td>응시자격</td><td>제한 없음</td><td>누구나 응시</td><td>dataq.or.kr 접수</td></tr>
+    <tr><td>검정 방법</td><td>필기 — 객관식(선택형) 50문항 · 90분</td><td>문항당 2점 · 100점</td><td>2024년 제52회부터 단답형 폐지</td></tr>
+    <tr><td>1과목</td><td>데이터 모델링의 이해</td><td>10문항 · 20점</td><td>과락 8점(4문항) 미만</td></tr>
+    <tr><td>2과목</td><td>SQL 기본 및 활용</td><td>40문항 · 80점</td><td>과락 32점(16문항) 미만</td></tr>
+    <tr><td>합격 기준</td><td>총점 60점 이상</td><td>30문항 · 문항당 2점</td><td>과목별 40% 미만이면 과락</td></tr>
+    <tr><td>응시료</td><td>50,000원</td><td>접수 후 2시간 내 결제</td><td>환불 규정 있음</td></tr>
+    <tr><td>자격 유효기간</td><td>합격일로부터 2년</td><td>보수교육 이수 후 영구 전환</td><td>유효기간 내 보수교육</td></tr>
+  </table></div>
+<h3>합격선 계산 — 30문항, 그러나 1과목 4문항이 먼저입니다</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>경우</th><th>1과목(10문항 · 20점)</th><th>2과목(40문항 · 80점) · 결과</th></tr>
+    <tr><td>합격 (예시 A)</td><td>4문항 = 8점 → <b>40% 통과</b></td><td>26문항 = 52점 → 합 60점 → <b>합격</b></td></tr>
+    <tr><td>불합격 (예시 B)</td><td>3문항 = 6점 → <b>40% 미만 과락</b></td><td>27문항 = 54점 → 합 60점이지만 <b>과락 불합격</b></td></tr>
+    <tr><td>문항 차이</td><td>4문항 = 8점 = 정확히 40% — <b>과락 아님</b></td><td>29문항 = 58점 불합격 / 30문항 = 60점 합격</td></tr>
+    <tr><td>2과목 과락선</td><td class="nw">—</td><td>15문항 = 30점 <b>과락</b> / 16문항 = 32점 = 정확히 40% <b>통과</b></td></tr>
+  </table></div>
+<div class="tip"><b>왜 1과목을 먼저 잡나요?</b> — 1과목은 10문항뿐이지만 <b>4문항을 못 맞히면 2과목 만점도 소용없습니다</b>.
+  반대로 1과목에서 4~5문항을 확보하면 2과목에서 25~26문항만 맞히면 60점을 넘습니다.
+  이 책 PART 1~3은 1과목 10문항을 겨냥한 핵심만 담았고, CBT에서는 1과목 12문항 · 2과목 48문항으로 20:80 비중을 그대로 지켰습니다.</div>
+<h3>2026년 시험 일정 — 이렇게 운영되었습니다 (dataq.or.kr)</h3>
+<div class="tw xwide"><table class="t small">
+    <tr><th>회차</th><th>원서접수</th><th>수험표 발급</th><th>시험일</th><th>사전점수·재검토</th><th>합격자 발표</th></tr>
+    <tr><td>제60회</td><td class="nw">2.2~2.6</td><td class="nw">2.20</td><td><b>3.7(토)</b></td><td class="nw">3.20~24</td><td class="nw">3.27</td></tr><tr><td>제61회</td><td class="nw">4.27~5.1</td><td class="nw">5.15</td><td><b>5.31(일)</b></td><td class="nw">6.12~16</td><td class="nw">6.19</td></tr><tr><td>제62회</td><td class="nw">7.20~7.24</td><td class="nw">8.7</td><td><b>8.22(토)</b></td><td class="nw">9.4~8</td><td class="nw">9.11</td></tr><tr><td>제63회</td><td class="nw">10.12~10.16</td><td class="nw">10.30</td><td><b>11.14(토)</b></td><td class="nw">11.27~12.1</td><td class="nw">12.4</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>접수 시간</b> — 시작일 10:00 ~ 마감일 17:59:59. 원서 제출 후 <b>2시간 이내</b>에 수수료를 내지 않으면 자동 취소됩니다.</li>
+    <li><b>시험 시작</b> — 오전 10:00. 수험표는 시험일 2주 전 금요일 16:00부터 발급됩니다.</li>
+    <li><b>결과</b> — 사전점수 공개(16:00~17:59:59) 후 최종 합격자 발표(10:00). 사전점수는 합격 발표가 아닙니다.</li>
+    <li><b>다음 회차</b> — 제64회(2027년) — 2027년 일정은 dataq.or.kr 공고 후 확인. 2027년 일정은 공고 즉시 dataq.or.kr에서 확인하세요.</li>
+    <li><b>수수료 환불</b> — 접수 마감까지 전액, 접수 종료 후~시험 5일 전 17:59:59까지 50%, 그 이후는 환불되지 않습니다(사고·천재지변 예외는 증빙).</li>
+    <li><b>시험 연기</b> — SQLD는 시험 연기 제도가 없습니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p6" data-toc="4">
+<div class="ptitle"><span class="p1">시험 완전 정복 — 숫자로 보는 시험 구조</span><span class="p2">7 / 48</span></div>
+<div class="sec">
+<h3>합격률 — 최근 두 해</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>연도</th><th>응시자 · 취득자</th><th>합격률</th></tr>
+    <tr><td>2025년</td><td>62,664명 · 26,121명</td><td class="nw"><b>41.68%</b></td></tr>
+    <tr><td>2024년</td><td>59,202명 · 33,916명</td><td class="nw"><b>57.29%</b></td></tr>
+  </table></div>
+<p class="note">출처: 한국직업능력연구원 자격센터 집계(이패스코리아 게재), 2026-12-17 확인. 개편 첫해였던 2024년 57.29%에서
+  2025년 41.68%로 내려갔고, 응시자 수도 59,202명에서 62,664명으로 늘었습니다.</p>
+</div>
+</section>
+<section class="page" id="p7" data-toc="5">
+<div class="ptitle"><span class="p1">2024년 제52회 개편 — 옛 교재와 달라진 것</span><span class="p2">8 / 48</span></div>
+<div class="sec">
+<h2>2024년 제52회 개편 — 옛 교재와 달라진 것</h2>
+<p class="lead">SQLD는 <b>2024년 제52회 시험부터</b> 검정과목과 검정방법이 바뀌었습니다.
+  시중 요약집·블로그에는 아직 개편 전 범위(옵티마이저·인덱스·절차형 SQL·단답형)를 싣고 있는 경우가 있습니다.
+  아래 표 한 장이면 지금 무엇을 공부해야 하는지 정리됩니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th style="width:20%">구분</th><th style="width:36%">개편 전(제51회까지)</th><th>개편 후(제52회부터 · 현행)</th></tr>
+    <tr><td>1과목 세부항목</td><td>데이터모델의 이해 · 엔터티 · 속성 · 관계 · 식별자 / 정규화와 성능 · 반정규화와 성능 · 대용량 데이터 · DB 구조와 성능 · 분산 DB</td><td>데이터모델의 이해 · 엔터티 · 속성 · 관계 · 식별자 / <b>정규화 · 관계와 조인의 이해 · 모델이 표현하는 트랜잭션의 이해 · Null 속성의 이해 · 본질식별자 vs 인조식별자</b></td></tr>
+    <tr><td>2과목 주요항목</td><td>SQL 기본 / SQL 활용 / <b>SQL 최적화 기본 원리</b></td><td>SQL 기본 / SQL 활용 / <b>관리 구문</b></td></tr>
+    <tr><td>2과목 세부항목 (기본)</td><td>정보 요구 사항 · DDL · DML · TCL · WHERE 절 · FUNCTION · GROUP BY, HAVING 절 · ORDER BY 절 · 조인</td><td><b>관계형 데이터베이스 개요 · SELECT 문 · 함수 · WHERE 절 · GROUP BY, HAVING 절 · ORDER BY 절 · 조인 · 표준 조인</b></td></tr>
+    <tr><td>2과목 세부항목 (활용)</td><td>표준조인 · 계층형 질의 · 서브쿼리 · 그룹 함수 · 윈도우 함수 · DCL · <b>절차형 SQL</b></td><td><b>서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · Top N 쿼리 · 계층형 질의와 셀프 조인 · PIVOT 절과 UNPIVOT 절 · 정규 표현식</b></td></tr>
+    <tr><td>2과목 세부항목 (관리)</td><td>SQL 최적화 기본 원리(옵티마이저와 실행계획 · 인덱스 기본 · 조인 수행 원리)</td><td><b>DML · TCL · DDL · DCL</b></td></tr>
+    <tr><td>검정방법</td><td>객관식 + <b>단답형 10문항 이내</b> 포함 50문항</td><td><b>선택형(객관식) 50문항</b> — 단답형 폐지</td></tr>
+    <tr><td>과목·배점</td><td>1과목 10문항 + 2과목 40문항 (변동 없음)</td><td>1과목 10문항 20점 + 2과목 40문항 80점 = 50문항 100점 · 90분</td></tr>
+    <tr><td>합격기준</td><td>총점 60점 이상 · 과목별 40% 미만 과락</td><td>총점 60점 이상 · 과목별 40% 미만 과락 (동일)</td></tr>
+  </table></div>
+<div class="tip"><b>개편이 바꾼 공부법</b> — ① 옵티마이저·인덱스·실행계획·절차형 SQL(프로시저·트리거)은 <b>이제 출제범위 밖</b>입니다.
+  대신 <b>관리 구문(DML·TCL·DDL·DCL)</b>과 <b>PIVOT·정규표현식·Top N·집합 연산자</b>가 들어와, 기출을 구해도 2024년 이후 문제로 풀어야 합니다.
+  ② 단답형이 없어져 “용어를 정확히 쓰는” 문제보다 <b>보기 4개 중 맞는 것을 고르는 판별형</b>이 중심입니다.
+  ③ 2과목 40문항 중 절반 이상이 <b>SQL 한 줄의 실행 결과</b>를 묻습니다 — 이 책의 표본 데이터로 직접 확인하세요.</div>
+</div>
+</section>
+<section class="page" id="p8" data-toc="5">
+<div class="ptitle"><span class="p1">2024년 제52회 개편 — 옛 교재와 달라진 것</span><span class="p2">9 / 48</span></div>
+<div class="sec">
+<h3>현행 출제기준 — 2과목 · 3개 주요항목 · 세부항목 20개</h3>
+<div class="tw"><table class="t small">
+    <tr><th>과목</th><th>주요항목</th><th>세부항목</th><th>이 책</th></tr>
+    <tr><td rowspan="2">1과목 데이터 모델링의 이해<br>(10문항 · 20점)</td><td>데이터 모델링의 이해</td><td>데이터모델의 이해 · 엔터티 · 속성 · 관계 · 식별자</td><td>PART 1 · 2</td></tr>
+    <tr><td>데이터 모델과 SQL</td><td>정규화 · 관계와 조인의 이해 · 모델이 표현하는 트랜잭션의 이해 · Null 속성의 이해 · 본질식별자 vs 인조식별자</td><td>PART 3</td></tr>
+    <tr><td rowspan="3">2과목 SQL 기본 및 활용<br>(40문항 · 80점)</td><td>SQL 기본</td><td>관계형 데이터베이스 개요 · SELECT 문 · 함수 · WHERE 절 · GROUP BY, HAVING 절 · ORDER BY 절 · 조인 · 표준 조인</td><td>PART 4 · 5</td></tr>
+    <tr><td>SQL 활용</td><td>서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · Top N 쿼리 · 계층형 질의와 셀프 조인 · PIVOT 절과 UNPIVOT 절 · 정규 표현식</td><td>PART 6</td></tr>
+    <tr><td>관리 구문</td><td>DML · TCL · DDL · DCL</td><td>PART 7</td></tr>
+  </table></div>
+<p class="note">출제기준·검정과목은 dataq.or.kr SQL 개발자 자격소개(시험주요내용) 2026-12-17 확인본을 그대로 따랐습니다.
+  개편 전 범위와의 대조는 K-DATA의 ‘SQL 검정과목 및 검정방법 변경 안내’(2023년)를 참고했습니다.</p>
+</div>
+</section>
+<section class="page" id="p9" data-toc="6">
+<div class="ptitle"><span class="p1">PART 1 · 데이터 모델링의 이해 기초 — 데이터 모델 · 엔터티 · 속성</span><span class="p2">10 / 48</span></div>
+<div class="sec">
+<h2>PART 1 · 데이터 모델링의 이해 기초 — 데이터 모델 · 엔터티 · 속성</h2>
+<p class="lead">출제기준 1과목 「데이터 모델링의 이해」 중 <b>데이터모델의 이해 · 엔터티 · 속성</b>입니다.
+  1과목은 10문항 20점 — 4문항(8점)을 못 맞히면 2과목이 만점이어도 과락입니다. 용어와 분류 기준을 정확히 잡는 파트입니다.</p>
+<h3>1. 데이터 모델의 정의 — “데이터의 구조와 의미를 정리한 청사진”</h3>
+<ul class="plain">
+    <li><b>데이터 모델</b> — 데이터의 <b>의미</b>(정적인 측면), <b>구조</b>(정적인 측면), <b>연산</b>(동적인 측면), <b>제약 조건</b>(동적인 측면)을 표현한 것입니다. 즉 현실 세계를 데이터베이스로 옮기기 위한 청사진입니다.</li>
+    <li><b>데이터 모델링</b> — 현실 세계를 <b>추상화(Abstraction) · 단순화(Simplification) · 명확화(Clarity)</b>하여 데이터베이스로 설계하는 것입니다.
+    추상화는 중요 부분에 관심을 갖고 세부는 생략하는 것, 단순화는 누구나 쉽게 이해하도록 표현하는 것, 명확화는 애매모호함을 제거하는 것입니다.</li>
+    <li><b>데이터 모델의 3요소</b> — <b>엔터티(Entity), 속성(Attribute), 관계(Relationship)</b>. (식별자는 엔터티를 유일하게 구분하는 속성으로 본문 PART 2에서 다룹니다.)</li>
+    <li><b>모델링의 3가지 관점</b> — ① <b>데이터 관점</b>(What: 업무가 어떤 데이터와 관련 있는가) ② <b>프로세스 관점</b>(How: 업무가 실제로 무엇을 하는가)
+    ③ <b>상관 관점</b>(데이터와 프로세스의 상호 연관).</li>
+    <li><b>모델링 시 유의점 3가지</b> — <b>중복</b>(같은 정보를 여러 곳에 저장), <b>비유연성</b>(업무 변화에 유연하게 대처하지 못함), <b>비일관성</b>(서로 다른 데이터가 서로 모순됨).</li>
+  </ul>
+<h3>2. 데이터 모델링의 3단계 — 개념 → 논리 → 물리</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>단계</th><th>하는 일</th><th>산출물 · 표기</th><th>특징</th></tr>
+    <tr><td><b>개념적 모델링</b></td><td>업무 중심으로 핵심 <b>엔터티와 관계</b>를 도출</td><td>ERD(개념 ERD) — <b>엔터티·관계만</b></td><td>추상적 · DBMS 종류에 독립적 · 전사적</td></tr>
+    <tr><td><b>논리적 모델링</b></td><td>개념 모델을 <b>속성·식별자·정규화</b>로 구체화</td><td>정규화된 ERD — <b>속성·식별자·관계 차수</b></td><td>DBMS 독립적 · 업무 규칙·무결성 반영</td></tr>
+    <tr><td><b>물리적 모델링</b></td><td>논리 모델을 <b>테이블·컬럼·인덱스</b>로 변환</td><td>DDL · 실제 스키마</td><td><b>DBMS 종속적</b> · 성능·저장구조·파티셔닝 고려</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>논리적 모델링의 핵심 작업</b> — ① 엔터티·관계·속성을 완성한다 ② <b>식별자</b>를 정의한다 ③ <b>정규화</b>로 중복을 제거한다 ④ M:N 관계를 1:M로 해소한다 ⑤ FK·관계를 확정한다.</li>
+    <li><b>개념적 모델링에서 하지 않는 것</b> — 속성 정의, 식별자 부여, DBMS를 고려한 인덱스·저장구조 결정. “엔터티·관계까지만”이 개념 단계입니다.</li>
+    <li><b>물리적 모델링의 성능 설계</b> — 반정규화, 인덱스, 뷰, 파티셔닝, 역정규화, 데이터 압축, 분산 저장.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p10" data-toc="6">
+<div class="ptitle"><span class="p1">PART 1 · 데이터 모델링의 이해 기초 — 데이터 모델 · 엔터티 · 속성</span><span class="p2">11 / 48</span></div>
+<div class="sec">
+<h3>3. 데이터 독립성 — 3층 스키마</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>층</th><th>내용</th><th>보는 관점</th></tr>
+    <tr><td><b>외부 스키마</b>(External)</td><td>사용자(응용프로그램)마다 보이는 가상 스키마 — <b>뷰(View)</b></td><td>사용자 관점</td></tr>
+    <tr><td><b>개념 스키마</b>(Conceptual)</td><td>모든 사용자가 필요로 하는 데이터 · 관계 · 제약의 통합 — <b>논리 데이터 모델</b></td><td>통합 관점</td></tr>
+    <tr><td><b>내부 스키마</b>(Internal)</td><td>물리 저장 구조 — 테이블·인덱스·파티션·저장공간</td><td>물리 저장 관점</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>논리적 독립성</b> — 외부 스키마가 바뀌어도 개념 스키마가 영향받지 않음: <b>개념 스키마를 바꾸지 않고 외부 스키마(응용)를 변경</b>할 수 있음.</li>
+    <li><b>물리적 독립성</b> — 개념 스키마가 바뀌어도 외부 스키마가 영향받지 않음: <b>저장 구조를 바꾸어도 응용 프로그램은 그대로</b>.</li>
+    <li><b>2-tier / 3-tier 아키텍처</b> — 3-tier: 데이터베이스 서버 + 응용 프로그램 서버(미들웨어) + 프레젠테이션 서버(클라이언트). 3-tier는 유지보수·보안·확장성에서 유리합니다.</li>
+  </ul>
+<h3>4. 엔터티(Entity) — 정의와 특징</h3>
+<p class="lead" style="font-size:9.4pt"><b>정의</b> — 업무 활동상 지속적인 관심을 가져야 하는 <b>대상</b>으로, 인스턴스(instance)의 집합. 데이터베이스에 저장되어 관리되는 <b>실체</b>입니다.<br>
+  <b>인스턴스</b> — 엔터티의 하나하나의 실체. 예: “학생” 엔터티의 인스턴스는 “홍길동”, “김철수”.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>특징</th><th>뜻</th><th>예 · 반례</th></tr>
+    <tr><td><b>업무 필요성</b></td><td>반드시 해당 업무에서 필요하고 관리하고자 하는 정보여야 한다</td><td>업무에 쓰이지 않는 “취미”는 엔터티가 아님</td></tr>
+    <tr><td><b>유일성</b></td><td>반드시 <b>유일한 식별자</b>에 의해 식별 가능해야 한다</td><td>식별자가 없는 것은 엔터티가 아님</td></tr>
+    <tr><td><b>영속성</b></td><td>영속적으로 존재하는 <b>인스턴스의 집합(2개 이상)</b>이어야 한다</td><td>인스턴스가 1개뿐이면 속성으로 볼 수 있음</td></tr>
+    <tr><td><b>업무 프로세스 이용</b></td><td>업무 프로세스에 의해 <b>이용</b>되어야 한다</td><td>만들어만 두고 쓰이지 않는 엔터티는 부적절</td></tr>
+    <tr><td><b>속성 보유</b></td><td>반드시 <b>속성</b>이 있어야 한다</td><td>속성이 없으면 엔터티가 아님</td></tr>
+    <tr><td><b>관계</b></td><td>다른 엔터티와 <b>최소 1개 이상</b>의 관계가 있어야 한다</td><td>관계가 없는 엔터티는 고립된 엔터티 — 부적절</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>분류 기준</th><th>종류</th><th>내용 · 예</th></tr>
+    <tr><td rowspan="3"><b>유형 기준</b></td><td>유형 엔터티</td><td>물리적 형태가 있는 것 — <b>사원, 물품, 강사</b></td></tr>
+    <tr><td>개념 엔터티</td><td>개념적 정보 — <b>조직, 보험상품</b>(물리적 형태 없음)</td></tr>
+    <tr><td>사건 엔터티</td><td>업무 수행 시 발생 — <b>주문, 청구, 미납</b></td></tr>
+    <tr><td rowspan="3"><b>발생시점 기준</b></td><td>기본(기초) 엔터티</td><td>업무에 원래 존재하는 엔터티. 다른 엔터티의 부모 역할 — <b>사원, 부서, 고객, 상품</b></td></tr>
+    <tr><td>중심 엔터티</td><td>기본 엔터티와 행위 엔터티의 <b>중간</b> — <b>주문, 계약</b></td></tr>
+    <tr><td>행위 엔터티</td><td>두 개 이상 엔터티로부터 발생, 자주 바뀜 — <b>주문목록, 사원변경이력</b></td></tr>
+    <tr><td><b>스스로 생성 여부</b></td><td>독립 엔터티 / 종속 엔터티</td><td>독립: 자체 식별자가 있음 / 종속: 부모의 식별자를 물려받음</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p11" data-toc="6">
+<div class="ptitle"><span class="p1">PART 1 · 데이터 모델링의 이해 기초 — 데이터 모델 · 엔터티 · 속성</span><span class="p2">12 / 48</span></div>
+<div class="sec">
+<h3>5. 엔터티 명명과 도출</h3>
+<ul class="plain">
+    <li><b>명명 규칙</b> — ① 가능하면 <b>현업에서 쓰는 용어</b>를 쓴다 ② <b>약어를 쓰지 않는다</b> ③ <b>단수 명사</b>로 쓴다 ④ 모든 엔터티에서 <b>유일한 이름</b>을 준다 ⑤ 가능하면 <b>소유격</b>을 쓰지 않는다(“사원의” → “사원”) ⑥ <b>한글명</b>을 사용한다.</li>
+    <li><b>도출 방법</b> — 업무 분석(인터뷰·설문), 기존 시스템 자료(장표·보고서), 업무 프로세스(프로세스와 엔터티의 관계), 데이터 흐름도(DFD), 사용자 요구사항.</li>
+    <li><b>정의 방법</b> — ① 엔터티에는 2개 이상의 인스턴스 집합이 있다 ② 엔터티에는 속성이 있다 ③ 엔터티에는 다른 엔터티와의 관계가 있다. 이 세 문장으로 엔터티를 설명합니다.</li>
+  </ul>
+<h3>6. 속성(Attribute) — 정의와 분류</h3>
+<p class="lead" style="font-size:9.4pt"><b>정의</b> — 업무에서 필요로 하는 <b>인스턴스로부터 분리되어 더 이상 분리되지 않는 최소의 데이터 단위</b>. 엔터티가 가진 항목입니다.<br>
+  <b>특징</b> — 속성은 엔터티 내에서 <b>주식별자에 함수적 종속</b>입니다(주식별자가 없으면 속성의 의미가 성립하지 않음).
+  “인스턴스의 반복 여부”, “독립적으로 존재할 수 있는가”로 엔터티와 속성을 구분합니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>분류</th><th>종류</th><th>내용 · 예</th></tr>
+    <tr><td rowspan="3"><b>특성에 따라</b></td><td>기본 속성</td><td>업무로부터 직접 추출 — <b>사원명, 급여, 입사일</b></td></tr>
+    <tr><td>설계 속성</td><td>데이터 모델링을 위해 새로 만든 속성 — <b>사원번호, 주문번호, 코드</b></td></tr>
+    <tr><td>파생 속성</td><td>다른 속성에서 계산된 값 — <b>급여의 연간 합계, 총점, 평균</b></td></tr>
+    <tr><td rowspan="3"><b>분해 여부</b></td><td>단일 속성</td><td>하나의 의미로만 구성 — <b>성명, 나이</b></td></tr>
+    <tr><td>복합 속성</td><td>여러 의미로 분해 가능 — <b>주소</b>(시·구·동…), 주민번호</td></tr>
+    <tr><td>다중값 속성</td><td>여러 값을 가질 수 있음 — <b>전화번호, 취미</b> → <b>별도 엔터티로 분리</b></td></tr>
+    <tr><td rowspan="3"><b>엔터티 구성요소별</b></td><td>PK 속성</td><td>엔터티를 식별하는 대표 속성</td></tr>
+    <tr><td>FK 속성</td><td>다른 엔터티와의 관계에 참여하는 속성</td></tr>
+    <tr><td>일반 속성</td><td>그 외의 속성</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>도메인(Domain)</b> — 속성이 가질 수 있는 <b>값의 집합</b>. 타입(자료형), 길이, 값의 범위, 유효한 값 목록, 형식 규칙까지 포함합니다. 예: “성별” 속성의 도메인은 {‘M’, ‘F’}.</li>
+    <li><b>속성 명명</b> — 현업에서 쓰는 용어, <b>소유격</b>(“사원의 이름” → “사원명”) 금지, <b>단수형</b>, 약어 자제, 모든 엔터티에서 유일, 속성을 보고 어떤 정보인지 알아볼 수 있어야 합니다.</li>
+    <li><b>속성 도출</b> — 업무 분석, 기존 자료, 인터뷰. 속성의 개수가 너무 많으면 엔터티를 분리하고, 너무 적으면 다른 엔터티와 합칠지 검토합니다.</li>
+  </ul>
+<h3>7. 좋은 데이터 모델의 요소</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>요소</th><th>뜻</th><th>확인 질문</th></tr>
+    <tr><td><b>완전성</b></td><td>업무에서 필요한 모든 데이터가 모델에 있다</td><td>누락된 엔터티·속성은 없는가?</td></tr>
+    <tr><td><b>중복배제</b></td><td>같은 정보가 한 번만 저장된다</td><td>같은 속성이 두 엔터티에 있는가?</td></tr>
+    <tr><td><b>업무규칙</b></td><td>업무 규칙이 모델에 반영되어 있다(뷰·제약 등)</td><td>제약·도메인·관계 차수가 명확한가?</td></tr>
+    <tr><td><b>데이터 재사용</b></td><td>엔터티가 여러 업무에서 재사용된다</td><td>다른 업무의 엔터티와 통합 가능한가?</td></tr>
+    <tr><td><b>의사소통</b></td><td>업무 담당자와 의사소통이 가능하다</td><td>용어가 현업 용어인가?</td></tr>
+    <tr><td><b>통합성</b></td><td>데이터를 한 번만 정의하고 여러 업무가 공유한다</td><td>같은 엔터티가 부서마다 다른 이름으로 있는가?</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p12" data-toc="7">
+<div class="ptitle"><span class="p1">PART 2 · 관계와 식별자 — 엔터티를 잇고 구분하는 두 축</span><span class="p2">13 / 48</span></div>
+<div class="sec">
+<h2>PART 2 · 관계와 식별자 — 엔터티를 잇고 구분하는 두 축</h2>
+<p class="lead">출제기준 1과목 「데이터 모델링의 이해」의 <b>관계 · 식별자</b>입니다.
+  관계는 “두 엔터티가 왜 이어지는가”, 식별자는 “인스턴스를 무엇으로 구분하는가”를 정합니다. ERD 표기(실선·점선)와 자주 1~2문항씩 나옵니다.</p>
+<h3>1. 관계(Relationship) — 정의와 표기</h3>
+<ul class="plain">
+    <li><b>정의</b> — 엔터티의 <b>인스턴스 사이에 존재하는 논리적 연관성</b>. “부서에 사원이 소속된다”, “고객이 주문한다”.</li>
+    <li><b>관계의 구성</b> — 관계의 이름, 관계 차수(1:1, 1:M, M:N), 옵셔널리티(필수/선택).</li>
+    <li><b>관계 표기(ERD)</b> — <b>존재 관계</b>(엔터티 간 존재에 의한 관계)는 <b>실선</b>, <b>행위 관계</b>(업무 행위에 의한 관계)는 <b>점선</b>으로 표기합니다.
+    IE 표기법에서는 <b>까마귀발</b>(M 쪽), <b>원</b>(선택), <b>막대</b>(필수)로 차수와 옵셔널리티를 표시합니다.</li>
+    <li><b>관계 명명</b> — <b>동사형(현재형)</b>으로 씁니다. 예: “사원이 부서에 소속된다”. 관계의 이름은 하나만 정하고, 역방향 이름은 별도로 정할 수 있습니다(예: “부서가 사원을 포함한다”).</li>
+  </ul>
+<h3>2. 관계의 분류 — 카디널리티와 옵셔널리티</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>구분</th><th>내용</th><th>예</th></tr>
+    <tr><td><b>1:1 관계</b></td><td>양쪽 인스턴스가 서로 하나씩만 연결</td><td>사원 — 사원증, 사원 — 상세정보. FK에 <b>UNIQUE</b>가 붙는다</td></tr>
+    <tr><td><b>1:M 관계</b></td><td>한 쪽 하나가 다른 쪽 여러 개와 연결</td><td>부서 — 사원(1명은 1부서, 1부서는 N명). <b>M 쪽에 FK가 있다</b></td></tr>
+    <tr><td><b>M:N 관계</b></td><td>서로 여러 개와 연결</td><td>학생 — 과목 → <b>관계(교차) 엔터티</b> “수강”으로 1:M 두 개로 해소</td></tr>
+    <tr><td><b>필수적 참여</b>(전체 참여)</td><td>관계에 반드시 참여해야 함(내부 조인·NOT NULL에 가깝다)</td><td>사원은 반드시 부서에 속한다</td></tr>
+    <tr><td><b>선택적 참여</b>(부분 참여)</td><td>참여하지 않아도 됨(외부 조인·NULL 허용에 가깝다)</td><td>사원은 프로젝트에 참여하지 않을 수 있다</td></tr>
+  </table></div>
+<div class="tip"><b>M:N 관계의 해소</b> — “학생 — 과목”의 M:N 관계는 <b>수강(학번, 과목코드, 성적)</b>이라는 <b>교차 엔터티(관계 엔터티)</b>를 만들어
+  학생 1:M 수강 M:1 과목 이라는 두 개의 <b>1:M</b> 관계로 바꿉니다. M:N 관계에는 FK를 어느 쪽에도 둘 수 없으므로 반드시 해소합니다.</div>
+<h3>3. 식별자(Identifier) — 정의와 분류</h3>
+<p class="lead" style="font-size:9.4pt"><b>정의</b> — 엔터티 내에서 <b>인스턴스를 구분할 수 있는 유일한 속성(들)</b>. 즉 주식별자(기본키) 후보가 되는 속성입니다.
+  엔터티의 품질은 식별자의 품질이다 — 식별자가 중복되면 데이터가 중복되고, 식별자가 바뀌면 참조가 깨집니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>분류</th><th>종류</th><th>내용 · 예</th></tr>
+    <tr><td rowspan="2"><b>대표성 여부</b></td><td><b>주식별자</b>(Primary)</td><td>엔터티를 대표하는 식별자 — 인스턴스 식별, 참조(FK) 가능, NULL 불가, 하나만 지정</td></tr>
+    <tr><td>보조식별자</td><td>유일성은 있지만 대표성은 없음 — 사원의 이메일·주민번호</td></tr>
+    <tr><td rowspan="2"><b>생성 위치</b></td><td>내부식별자</td><td>엔터티 내부에서 스스로 생성 — 주문번호</td></tr>
+    <tr><td>외부식별자</td><td>다른 엔터티의 주식별자를 상속받아 생성 — 주문상세의 주문번호(FK)</td></tr>
+    <tr><td rowspan="2"><b>원천 여부</b></td><td>원천식별자</td><td>업무에서 원래 존재하는 식별자(본질식별자)</td></tr>
+    <tr><td>대리(인조)식별자</td><td>일련번호처럼 새로 만든 식별자 — PART 3에서 자세히</td></tr>
+    <tr><td rowspan="2"><b>스마트함</b></td><td>스마트식별자</td><td>식별자 자체에 의미를 담음 — 주민번호(생년월일+성별)</td></tr>
+    <tr><td>비스마트식별자</td><td>의미 없는 일련번호 — 사원번호 001</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p13" data-toc="7">
+<div class="ptitle"><span class="p1">PART 2 · 관계와 식별자 — 엔터티를 잇고 구분하는 두 축</span><span class="p2">14 / 48</span></div>
+<div class="sec">
+<h3>4. 주식별자 도출 기준과 특징</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>기준(도출)</th><th>뜻</th><th>예</th></tr>
+    <tr><td>① 해당 업무에서 <b>자주 이용</b>되는 속성</td><td>식별자로 많이 쓰여야 조인·조회에 유리</td><td>사원번호, 고객번호</td></tr>
+    <tr><td>② <b>명칭·내역·설명</b>이 기술 가능한 속성</td><td>업무 내용을 알 수 있는 것</td><td>“A-01” 같은 코드는 의미를 알기 어려움</td></tr>
+    <tr><td>③ <b>단일 속성</b>으로 구성</td><td>가능하면 한 속성(복합이면 관리가 어렵다)</td><td>주문번호 하나</td></tr>
+    <tr><td>④ <b>값이 자주 변하지 않음</b>(불변성)</td><td>식별자가 바뀌면 참조가 깨진다</td><td>이름·주소는 부적절</td></tr>
+    <tr><td>⑤ <b>유일성</b>을 만족</td><td>인스턴스를 유일하게 구분</td><td>중복값이 없어야 함</td></tr>
+    <tr><td>⑥ <b>최소성</b>을 만족</td><td>필요 이상의 속성을 포함하지 않음</td><td>복합키라면 각각이 꼭 필요해야 함</td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>주식별자의 특징</th><th>뜻</th><th>비고</th></tr>
+    <tr><td><b>유일성</b></td><td>같은 값이 두 번 나오지 않는다</td><td>UNIQUE 제약</td></tr>
+    <tr><td><b>최소성</b></td><td>속성을 하나라도 빼면 유일성이 깨진다</td><td>복합키의 필수 조건</td></tr>
+    <tr><td><b>불변성</b></td><td>한 번 정해지면 변하지 않는다</td><td>값이 바뀌면 참조 무결성 위험</td></tr>
+    <tr><td><b>존재성</b></td><td>NULL이 될 수 없다</td><td>NOT NULL · PK 제약</td></tr>
+  </table></div>
+<h3>5. 식별자 관계 vs 비식별자 관계</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>구분</th><th>식별자 관계</th><th>비식별자 관계</th></tr>
+    <tr><td>정의</td><td>부모의 주식별자가 자식의 <b>주식별자 일부</b>로 상속된다</td><td>부모의 주식별자가 자식의 <b>일반 속성(FK)</b>으로만 상속된다</td></tr>
+    <tr><td>자식 PK</td><td>부모 PK + 자식 속성(복합키가 되기 쉽다)</td><td>자식이 <b>독자적인 PK</b>를 갖는다</td></tr>
+    <tr><td>ERD 표기</td><td><b>실선</b></td><td><b>점선</b></td></tr>
+    <tr><td>장점</td><td>조인이 적다 · 데이터 정합성·유일성이 강하다</td><td>자식 테이블이 독립적 · 유연함 · PK 단순</td></tr>
+    <tr><td>단점</td><td>PK가 복잡해지고 조인·인덱스가 늘어난다(깊어질수록)</td><td>조인이 많아진다 · 데이터 중복 가능</td></tr>
+    <tr><td>쓰는 곳</td><td>부모→자식으로 유일성이 계속 이어져야 하는 경우</td><td>자식이 독자적으로 관리되는 경우, 자주 성질이 바뀌는 경우</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>식별자 관계의 조정(전환)</b> — 식별자 관계가 깊어지면(3단계 이상) PK·조인이 복잡해지므로 <b>비식별자 관계로 전환</b>합니다.</li>
+    <li><b>식별자 관계를 선택해야 하는 대표 사례</b> — 부모의 PK가 자식의 PK에 꼭 필요한 경우(예: 주문 → 주문상세에서 주문번호가 주문상세의 유일성을 함께 만드는 경우).</li>
+    <li><b>비식별자 관계의 대표 사례</b> — 사원 → 자녀(사원이 자녀의 PK를 만들 필요가 없음), 게시판 → 댓글(댓글번호로 독자 식별).</li>
+  </ul>
+<div class="tip"><b>시험 포인트</b> — “식별자 관계는 자식의 PK에 부모 PK가 포함된다” vs “비식별자 관계는 FK로만 사용한다”. ERD에서 <b>실선 = 식별자, 점선 = 비식별자</b>.
+  관계 개선(조정)의 순서: <b>식별자 관계 → 비식별자 관계 → 반정규화</b>.</div>
+</div>
+</section>
+<section class="page" id="p14" data-toc="8">
+<div class="ptitle"><span class="p1">PART 3 · 데이터 모델과 SQL — 정규화 · 트랜잭션 · NULL · 식별자</span><span class="p2">15 / 48</span></div>
+<div class="sec">
+<h2>PART 3 · 데이터 모델과 SQL — 정규화 · 트랜잭션 · NULL · 식별자</h2>
+<p class="lead">출제기준 1과목의 두 번째 주요항목 「데이터 모델과 SQL」입니다.
+  <b>정규화 · 관계와 조인의 이해 · 모델이 표현하는 트랜잭션의 이해 · Null 속성의 이해 · 본질식별자 vs 인조식별자</b> 다섯 가지가 세부항목입니다.
+  “모델이 SQL에 어떤 영향을 주는가”를 묻는 파트입니다.</p>
+<h3>1. 정규화(Normalization) — 이상 현상을 없애는 분해</h3>
+<ul class="plain">
+    <li><b>정규화의 목적</b> — ① 데이터 <b>중복</b> 최소화 ② <b>이상 현상</b>(삽입·삭제·수정 이상) 제거 ③ <b>무결성</b> 유지 ④ 데이터 저장 용량 감소 ⑤ 입력·수정·삭제 성능 향상(중복이 없으니).</li>
+    <li><b>이상 현상(Anomaly)</b> — <b>삽입 이상</b>(원하지 않는 값까지 입력해야 함), <b>삭제 이상</b>(지우면 필요한 정보까지 지워짐), <b>수정 이상</b>(같은 데이터가 여러 곳에서 서로 다르게 바뀜).</li>
+    <li><b>정규화의 단점</b> — 테이블이 늘고 <b>조인이 증가</b>해 조회 성능이 떨어질 수 있음 → 그래서 성능이 중요한 곳에서는 <b>반정규화</b>를 검토합니다.</li>
+  </ul>
+<div class="tw"><table class="t c3">
+    <tr><th>정규형</th><th>제거하는 종속</th><th>한 줄 정의</th></tr>
+    <tr><td><b>제1정규형(1NF)</b></td><td>반복되는 속성(다중값)</td><td>모든 속성이 <b>원자값</b> — 한 칸에 하나의 값만</td></tr>
+    <tr><td><b>제2정규형(2NF)</b></td><td>부분 함수 종속</td><td>PK의 <b>일부</b>에만 종속된 속성을 분리 (복합키일 때)</td></tr>
+    <tr><td><b>제3정규형(3NF)</b></td><td>이행 함수 종속</td><td>A → B → C(이행 종속)를 분리</td></tr>
+    <tr><td><b>BCNF</b></td><td>결정자 중 후보키가 아닌 것</td><td>모든 <b>결정자</b>가 후보키</td></tr>
+    <tr><td><b>제4정규형(4NF)</b></td><td>다치 종속</td><td>독립적인 다중값을 분리</td></tr>
+    <tr><td><b>제5정규형(5NF)</b></td><td>조인 종속</td><td>조인 종속이 모두 후보키에서 성립</td></tr>
+  </table></div>
+<div class="calcbox">
+    <div class="calcbox-h">정규화 3단계를 한 예로 — “수강(학번, 이름, 과목코드, 과목명, 교수번호, 교수명, 성적)”</div>
+    <div class="calcrow"><span>① 1NF — 반복 그룹(한 학생이 여러 과목을 한 행에 나열)을 제거</span><span>모든 속성이 원자값</span></div>
+    <div class="calcrow"><span>② 2NF — 복합키(학번 + 과목코드)의 일부인 과목코드에만 종속된 과목명·교수번호를 과목 테이블로 분리</span><span>부분 함수 종속 제거</span></div>
+    <div class="calcrow big"><span>③ 3NF — 과목코드 → 교수번호 → 교수명(이행 종속)을 교수 테이블로 분리</span><span>이행 함수 종속 제거</span></div>
+  </div>
+<h3>2. 반정규화(De-Normalization) — 성능을 위해 중복을 허용</h3>
+<ul class="plain">
+    <li><b>정의</b> — 정규화된 엔터티·속성·관계를 <b>중복</b>·<b>통합</b>·<b>분할</b>하여 데이터 모델의 성능을 향상시키는 기법. 데이터 무결성과 일관성이 깨질 수 있으므로 <b>신중히</b> 적용합니다.</li>
+    <li><b>적용 절차(5단계)</b> — ① 반정규화 대상 조사(자주 사용하는 데이터·범위 처리) ② <b>다른 방법 유도 검토</b>(뷰, 클러스터링, 인덱스, 분산 서버·응용 캐시) ③ 반정규화 적용 ④ 데이터 무결성 검토 ⑤ <b>반정규화 후 효과 검증</b>(성능 측정).</li>
+  </ul>
+<div class="tw"><table class="t c3">
+    <tr><th>기법</th><th>종류</th><th>내용</th></tr>
+    <tr><td>테이블 반정규화</td><td>병합 / 분할 / 중복</td><td>1:1·1:M 테이블 병합, <b>수직·수평 분할</b>, 파생 테이블 중복</td></tr>
+    <tr><td>컬럼 반정규화</td><td>중복 / 파생 / 이력</td><td>중복 컬럼, <b>파생 컬럼</b>(계산된 값 저장), 이력관리용 <b>전이 컬럼</b> 추가</td></tr>
+    <tr><td>관계 반정규화</td><td>중복 관계 추가</td><td>조인을 줄이기 위해 <b>관계를 하나 더</b> 맺음(이중 FK)</td></tr>
+    <tr><td>테이블 분할</td><td>수평 / 수직</td><td><b>수평 분할 = 로우(행) 단위</b> 분할 / <b>수직 분할 = 컬럼 단위</b> 분할</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p15" data-toc="8">
+<div class="ptitle"><span class="p1">PART 3 · 데이터 모델과 SQL — 정규화 · 트랜잭션 · NULL · 식별자</span><span class="p2">16 / 48</span></div>
+<div class="sec">
+<h3>3. 대용량 데이터 설계 — 파티셔닝 · 슈퍼/서브 타입</h3>
+<ul class="plain">
+    <li><b>파티셔닝(Partitioning)</b> — 하나의 테이블을 <b>파티션 단위</b>로 분할해 I/O를 줄이고 관리성·성능을 높이는 기법.
+    <b>레인지 파티셔닝</b>(연도·월·날짜 범위), <b>리스트 파티셔닝</b>(지역·코드 목록), <b>해시 파티셔닝</b>(균등 분산, 해시 함수), <b>컴포지트 파티셔닝</b>(두 가지 이상 결합).</li>
+    <li><b>수평 분할</b>은 행(로우)을, <b>수직 분할</b>은 열(컬럼)을 나눕니다. 행 수가 많은 테이블은 수평 분할, 컬럼이 많은 테이블은 수직 분할이 기본입니다.</li>
+    <li><b>슈퍼타입 / 서브타입</b> — 공통 속성을 가진 슈퍼타입과 개별 속성을 가진 서브타입으로 나누고, <b>타입에 따라 원 모델을 어떻게 변환할지</b>(하나의 테이블 / 슈퍼·서브 각각 / 개별 통합)를 결정합니다.
+    트랜잭션이 주로 <b>서브타입 단위</b>면 개별 테이블이, <b>슈퍼타입 단위</b>면 하나의 테이블이 유리합니다.</li>
+    <li><b>분산 DB</b> — 2024년 개편으로 「분산 DB 데이터에 따른 성능」은 출제기준에서 빠졌습니다. 개념 차원의 <b>투명성(위치·중복·분할·성능·장애)</b>만 알아 두고, 시험 대비는 본문 범위에 집중하세요.</li>
+  </ul>
+<h3>4. 관계와 조인의 이해 — 모델이 조인을 만든다</h3>
+<ul class="plain">
+    <li><b>조인의 종류</b> — <b>Nested Loop Join</b>(한 행씩 반복, 인덱스가 있으면 빠름), <b>Sort Merge Join</b>(양쪽을 정렬해 병합), <b>Hash Join</b>(해시 영역을 만들어 조인, 대용량·등가 조인에 유리).</li>
+    <li><b>모델이 조인에 주는 영향</b> — 정규화로 엔터티를 나누면 <b>조인의 개수와 깊이</b>가 늘어납니다. <b>식별자 관계가 깊을수록</b> 조인 조건이 복잡해지고, <b>반정규화</b>로 조인을 줄일 수 있습니다.</li>
+    <li><b>조인 성능을 떨어뜨리는 모델</b> — ① <b>같은 엔터티를 반복 조인</b>하는 구조 ② 조인 컬럼의 <b>데이터 타입이 서로 다른</b> 모델 ③ <b>연결되는 컬럼에 인덱스가 없는</b> 구조 ④ <b>M:N 관계를 해소하지 않은</b> 모델.</li>
+    <li><b>모델링 시 조인 고려사항</b> — <b>조인 컬럼의 인덱스</b>, <b>데이터 타입의 일치</b>, 조인을 줄이는 <b>반정규화</b>, <b>뷰(인라인 뷰)</b> 활용, <b>집합 연산자</b>로 대체 가능한지 검토.</li>
+  </ul>
+<h3>5. 모델이 표현하는 트랜잭션의 이해</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>특징(ACID)</th><th>뜻</th><th>모델과의 연결</th></tr>
+    <tr><td><b>원자성</b>(Atomicity)</td><td>트랜잭션의 작업이 <b>전부 또는 전무</b></td><td>하나의 트랜잭션이 여러 테이블을 바꾸면 <b>COMMIT/ROLLBACK</b> 단위</td></tr>
+    <tr><td><b>일관성</b>(Consistency)</td><td>트랜잭션 후에도 데이터의 <b>무결성 제약</b>이 유지</td><td>PK·FK·NOT NULL·CHECK 제약</td></tr>
+    <tr><td><b>격리성</b>(Isolation)</td><td>동시에 실행되는 트랜잭션이 서로 영향을 주지 않음</td><td>격리 수준·잠금(LOCK) — PK/인덱스가 잠금 범위를 좁힌다</td></tr>
+    <tr><td><b>영속성</b>(Durability)</td><td>COMMIT된 결과는 영구히 남는다</td><td>COMMIT 이후 되돌리려면 새 트랜잭션(복구)으로</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>격리 수준</b> — <b>READ UNCOMMITTED</b> → <b>READ COMMITTED</b>(Oracle 기본) → <b>REPEATABLE READ</b> → <b>SERIALIZABLE</b>(가장 엄격) 순으로 격리가 강해지고 동시성은 떨어집니다.</li>
+    <li><b>격리 문제</b> — <b>Dirty Read</b>(커밋 안 된 값을 읽음), <b>Non-repeatable Read</b>(같은 행을 다시 읽으니 값이 다름), <b>Phantom Read</b>(없던 행이 생김).</li>
+    <li><b>트랜잭션과 모델</b> — 트랜잭션이 <b>어떤 식별자</b>로 데이터를 찾고, <b>어떤 관계</b>를 따라 변경·삭제하는지가 모델에 드러나야 합니다.
+    예: 주문 1건이 주문상세 N건과 함께 INSERT·DELETE되는 <b>부모-자식 관계</b>가 그대로 트랜잭션의 원자성 단위가 됩니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p16" data-toc="8">
+<div class="ptitle"><span class="p1">PART 3 · 데이터 모델과 SQL — 정규화 · 트랜잭션 · NULL · 식별자</span><span class="p2">17 / 48</span></div>
+<div class="sec">
+<h3>6. NULL 속성의 이해</h3>
+<ul class="plain">
+    <li><b>NULL의 의미</b> — 값이 <b>없</b>거나 <b>알 수 없는</b> 상태. 0, 공백(''), ‘NULL’이라는 문자열과 다릅니다.</li>
+    <li><b>NULL과 연산</b> — NULL이 포함된 산술 연산은 <b>NULL</b>, 비교 연산은 <b>UNKNOWN</b>이 됩니다. 그래서 <b>col = NULL</b>(X) 대신 <b>col IS NULL</b>을 씁니다.</li>
+    <li><b>NULL과 집계</b> — <b>COUNT(*)</b>는 NULL 포함, <b>COUNT(col)</b>·SUM·AVG·MIN·MAX는 <b>NULL을 제외</b>. 표본 EMP에서 COUNT(*)=14, COUNT(comm)=4, SUM(comm)=2,200, AVG(comm)=550(4행 평균)인 이유입니다.</li>
+    <li><b>NULL이 초래하는 문제</b> — NOT IN 목록에 NULL이 하나라도 있으면 결과가 <b>0행</b>이 됩니다. NOT NULL 제약으로 막고, 꼭 필요한 곳은 NVL·COALESCE로 처리합니다.</li>
+    <li><b>NULL과 인덱스</b> — Oracle의 <b>단일 컬럼 B-트리 인덱스</b>는 <b>모든 컬럼이 NULL인 행</b>을 인덱스에 저장하지 않습니다(복합 인덱스는 한 컬럼이라도 값이 있으면 저장). NULL이 많으면 인덱스의 효율·통계에 영향을 줄 수 있습니다.</li>
+  </ul>
+<h3>7. 본질식별자 vs 인조식별자</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>구분</th><th>본질식별자(자연 · 업무)</th><th>인조식별자(대리 · Surrogate)</th></tr>
+    <tr><td>정의</td><td>업무에서 원래의 의미를 갖는 식별자 — 주민번호, 사업자번호, 학번</td><td>업무적 의미가 없는 <b>새 일련번호</b> — 주문번호, 사원번호</td></tr>
+    <tr><td>장점</td><td>조회·업무 의미가 그대로 보임</td><td>변하지 않음(불변성) · 단일 컬럼 · 유일성 관리가 쉬움</td></tr>
+    <tr><td>단점</td><td>변경 가능성 · 개인정보 노출 · 길고 복합키가 되기 쉬움</td><td><b>중복 데이터</b> 가능성 · 불필요한 인덱스·추가 컬럼</td></tr>
+  </table></div>
+<div class="tip"><b>인조식별자의 함정</b> — 인조식별자를 PK로 쓰면서 <b>본질식별자에 UNIQUE 제약을 걸지 않으면</b> 같은 데이터가 여러 번 들어갈 수 있습니다.
+  예: “주문번호”만 PK로 두고 (고객번호, 주문일시)에 UNIQUE를 안 걸면 동일 주문이 중복 저장됩니다.
+  시험에서는 “인조식별자는 <b>단일 컬럼으로 유일성을 유지</b>하기 쉽지만, <b>중복 레코드</b>가 생길 수 있다”를 기억하세요.</div>
+</div>
+</section>
+<section class="page" id="p17" data-toc="9">
+<div class="ptitle"><span class="p1">PART 4 · SQL 기본 ① — 관계형 데이터베이스 개요 · SELECT · 함수 · WHERE</span><span class="p2">18 / 48</span></div>
+<div class="sec">
+<h2>PART 4 · SQL 기본 ① — 관계형 데이터베이스 개요 · SELECT · 함수 · WHERE</h2>
+<p class="lead">2과목 「SQL 기본」의 앞부분입니다. 대부분의 문제가 <b>표본 EMP 14행</b>에 쿼리를 던졌을 때 나오는 결과를 묻습니다.
+  이 PART에서 COUNT·NULL·문자 함수·WHERE 조건의 정확한 동작을 잡으면 2과목 40문항 중 <b>10문항 이상</b>이 확보됩니다.</p>
+<h3>1. 관계형 데이터베이스 개요</h3>
+<ul class="plain">
+    <li><b>데이터베이스</b> — 특정 기업·조직이 필요로 하는 상호 관련된 데이터의 집합. <b>테이블</b>(기본 저장 단위) · <b>컬럼</b>(속성) · <b>로우</b>(인스턴스) · <b>셀</b>(컬럼과 로우가 만나는 곳)로 이루어집니다.</li>
+    <li><b>관계형 데이터베이스(RDBMS)</b> — 테이블 간의 <b>관계</b>로 구성. <b>무결성</b>(제약), <b>일관성</b>, <b>회복성</b>, <b>보안성</b>, <b>효율적</b>인 관리를 제공합니다.</li>
+    <li><b>SQL(Structured Query Language)</b> — 데이터베이스에 접근하는 유일한 언어. <b>DDL · DML · TCL · DCL</b>로 나뉩니다.</li>
+  </ul>
+<div class="tw"><table class="t c3">
+    <tr><th>분류</th><th>명령어</th><th>하는 일</th></tr>
+    <tr><td><b>DDL</b> (데이터 정의어)</td><td><b>CREATE · ALTER · DROP · RENAME · TRUNCATE</b></td><td>테이블·인덱스·뷰 등의 구조를 정의·변경·삭제. <b>실행 즉시 자동 COMMIT</b></td></tr>
+    <tr><td><b>DML</b> (데이터 조작어)</td><td><b>SELECT · INSERT · UPDATE · DELETE</b></td><td>데이터 조회·입력·수정·삭제. COMMIT 전에는 ROLLBACK 가능</td></tr>
+    <tr><td><b>TCL</b> (트랜잭션 제어어)</td><td><b>COMMIT · ROLLBACK · SAVEPOINT</b></td><td>트랜잭션의 확정·취소·저장점</td></tr>
+    <tr><td><b>DCL</b> (데이터 제어어)</td><td><b>GRANT · REVOKE</b></td><td>권한 부여·회수(사용자·롤 관리 포함)</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>SELECT 문의 논리적 실행 순서</b> — <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</b>. (문법을 쓰는 순서는 SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY.)
+    이 순서 때문에 <b>WHERE에서 SELECT의 별칭을 쓸 수 없고</b>, <b>ORDER BY에서는 별칭을 쓸 수 있습니다</b>.</li>
+    <li><b>데이터 타입(Oracle)</b> — <b>CHAR(n)</b> 고정 길이 문자(공백 채움), <b>VARCHAR2(n)</b> 가변 길이 문자, <b>NUMBER(p, s)</b> 숫자, <b>DATE</b> 날짜(시각 포함), <b>LONG</b> 긴 문자, <b>ROWID</b> 행의 물리 주소. 빈 문자열 ''은 Oracle에서 <b>NULL</b>로 취급됩니다.</li>
+    <li><b>DUAL 테이블</b> — Oracle의 1행 1컬럼(DUMMY='X') 더미 테이블. <b>SELECT 3*4 FROM DUAL;</b>처럼 함수·계산값을 조회할 때 씁니다.</li>
+  </ul>
+<h3>2. SELECT 문 — 무엇을, 어디서, 어떻게 골라낼까</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>절</th><th>문법</th><th>예 · 결과</th></tr>
+    <tr><td>SELECT 절</td><td>SELECT [DISTINCT] 컬럼 [AS 별칭] ...</td><td><code>SELECT ename, sal FROM emp;</code></td></tr>
+    <tr><td>전체 컬럼</td><td>SELECT *</td><td>모든 컬럼을 EMPNO 순으로 출력</td></tr>
+    <tr><td>산술·연결</td><td>sal*12, ename || '님'</td><td><code>SELECT sal*12 FROM emp WHERE ename='KING'</code> → <b>60,000</b> (연봉)</td></tr>
+    <tr><td>DISTINCT</td><td>SELECT DISTINCT 컬럼 ...</td><td>중복 제거. <code>SELECT DISTINCT deptno FROM emp</code> → 10, 20, 30 (3행)</td></tr>
+    <tr><td>별칭(ALIAS)</td><td>컬럼 AS 별칭 (AS 생략 가능)</td><td>공백·특수문자가 있으면 "쌍따옴표". <b>WHERE에서는 별칭 사용 불가</b></td></tr>
+  </table></div>
+<div class="tip"><b>DISTINCT 주의</b> — <code>SELECT DISTINCT deptno, job FROM emp</code>는 deptno 하나만이 아니라 <b>(deptno, job) 조합</b>의 중복을 제거합니다.
+  표본 EMP의 부서·직무 조합은 <b>9가지</b>입니다. DISTINCT는 GROUP BY와 비슷하지만 집계 함수를 쓸 수 없습니다.</div>
+</div>
+</section>
+<section class="page" id="p18" data-toc="9">
+<div class="ptitle"><span class="p1">PART 4 · SQL 기본 ① — 관계형 데이터베이스 개요 · SELECT · 함수 · WHERE</span><span class="p2">19 / 48</span></div>
+<div class="sec">
+<h3>3. 함수 — 단일행 함수(HW 함수)</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>분류</th><th>함수</th><th>예 · 결과(표본 검산)</th></tr>
+    <tr><td rowspan="4"><b>문자</b></td><td>LOWER · UPPER · INITCAP</td><td>INITCAP('sql developer') → 'Sql Developer'</td></tr>
+    <tr><td><b>SUBSTR(문자열, 시작, 길이)</b></td><td>SUBSTR('SQLD', 2, 2) → <b>'QL'</b> · SUBSTR('ORACLE', -3, 2) → <b>'CL'</b>(뒤에서 3번째부터 2글자)</td></tr>
+    <tr><td>LENGTH · INSTR · REPLACE</td><td>LENGTH('SQLD') = <b>4</b> · INSTR('ORACLE','AC') = <b>3</b> · REPLACE('SQLD','D',' Developer') = <b>'SQL Developer'</b></td></tr>
+    <tr><td>LTRIM · RTRIM · TRIM · LPAD · RPAD</td><td>LTRIM('  abc') = 'abc' · TRIM('  a b  ') = 'a b' · LPAD('SQL',5,'0') = '00SQL' · RPAD('SQL',5,'*') = 'SQL**'</td></tr>
+    <tr><td rowspan="3"><b>숫자</b></td><td>ROUND · TRUNC</td><td>ROUND(3.14159, 2) = <b>3.14</b> · TRUNC(3.14159, 2) = <b>3.14</b>(버림) · TRUNC(3.14159) = 3</td></tr>
+    <tr><td>CEIL · FLOOR</td><td>CEIL(3.1) = <b>4</b> · FLOOR(3.9) = <b>3</b></td></tr>
+    <tr><td>MOD · ABS · SIGN · POWER · SQRT</td><td>MOD(7,3) = <b>1</b> · ABS(-7) = 7 · SIGN(-5) = -1 · POWER(2,10) = <b>1024</b> · SQRT(16) = 4</td></tr>
+    <tr><td rowspan="3"><b>날짜</b></td><td>SYSDATE · ADD_MONTHS</td><td>SYSDATE(현재 날짜) · ADD_MONTHS(날짜, 3) = 3개월 뒤</td></tr>
+    <tr><td>MONTHS_BETWEEN · LAST_DAY · NEXT_DAY</td><td>두 날짜 사이의 개월 수 · 그 달의 마지막 날 · 돌아오는 지정 요일</td></tr>
+    <tr><td><b>TO_DATE · TO_CHAR · TO_NUMBER</b></td><td>TO_DATE('2026-12-17','YYYY-MM-DD') · TO_CHAR(sysdate,'YYYY/MM/DD') · TO_NUMBER('123') = 123</td></tr>
+    <tr><td rowspan="2"><b>형변환</b></td><td>명시적</td><td>TO_CHAR, TO_DATE, TO_NUMBER</td></tr>
+    <tr><td>암시적</td><td>NUMBER ↔ VARCHAR2(비교 시 자동 변환 — 성능·오류 원인이 됨)</td></tr>
+  </table></div>
+<h3>4. NULL 관련 함수 — NVL · NVL2 · NULLIF · COALESCE</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>함수</th><th>동작</th><th>예</th></tr>
+    <tr><td><b>NVL(값, 대체값)</b></td><td>값이 NULL이면 대체값으로</td><td>NVL(comm, 0) → NULL인 10행은 0</td></tr>
+    <tr><td><b>NVL2(값, NULL 아닐 때, NULL일 때)</b></td><td>NULL 여부에 따라 다른 값</td><td>NVL2(comm, 'Y', 'N') → comm이 있으면 'Y', 없으면 'N'</td></tr>
+    <tr><td><b>NULLIF(값1, 값2)</b></td><td>값1 = 값2이면 NULL, 아니면 값1</td><td>NULLIF(10, 10) → NULL · NULLIF(10, 20) → 10</td></tr>
+    <tr><td><b>COALESCE(값1, 값2, ...)</b></td><td>앞에서부터 <b>NULL이 아닌 첫 값</b></td><td>COALESCE(NULL, NULL, '세 번째', '네 번째') → '세 번째'</td></tr>
+  </table></div>
+<ul class="plain">
+    <li>Oracle에는 <b>ISNULL 함수가 없습니다</b>(SQL Server의 함수). Oracle은 <b>NVL</b>, 표준 SQL은 <b>COALESCE</b>를 씁니다.</li>
+    <li><b>AVG(comm) = 550</b> — NULL 10행을 <b>빼고</b> 4행(300, 500, 1,400, 0)의 평균입니다. NULL을 0으로 바꾸면 <code>AVG(NVL(comm,0))</code> = <b>157.14</b>가 됩니다. 이 차이가 시험에 자주 나옵니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p19" data-toc="9">
+<div class="ptitle"><span class="p1">PART 4 · SQL 기본 ① — 관계형 데이터베이스 개요 · SELECT · 함수 · WHERE</span><span class="p2">20 / 48</span></div>
+<div class="sec">
+<h3>5. 조건식 — CASE와 DECODE</h3>
+<div class="steps">CASE WHEN 조건1 THEN 결과1 WHEN 조건2 THEN 결과2 ELSE 결과 END   ← 표준 SQL, 범위·복합 조건 가능
+DECODE(컬럼, 조건1, 결과1, 조건2, 결과2, ..., 기본값)            ← Oracle 전용, 같은지(=)만 비교</div>
+<ul class="plain">
+    <li><b>DECODE의 NULL 규칙</b> — DECODE는 <b>NULL = NULL을 참</b>으로 처리합니다. DECODE(NULL, NULL, '같음', '다름') → <b>'같음'</b>. CASE의 <code>WHEN col = NULL</code>과 다릅니다(CASE는 IS NULL 사용).</li>
+    <li>표본 EMP를 CASE로 분류하면 — sal ≥ 3000: <b>3명</b>(KING·SCOTT·FORD), 2000~2999: <b>3명</b>(JONES·BLAKE·CLARK), 2000 미만: <b>8명</b>.</li>
+    <li>DECODE(deptno, 10, 'A', 20, 'B', 'C')로 분류하면 — A: <b>3명</b>, B: <b>5명</b>, C: <b>6명</b>.</li>
+  </ul>
+<h3>6. WHERE 절 — 조건으로 행 고르기</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>연산자</th><th>의미 · 문법</th><th>표본 EMP 결과</th></tr>
+    <tr><td>비교</td><td>=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;(≠), !=</td><td>sal &gt;= 3000 → <b>3명</b></td></tr>
+    <tr><td><b>BETWEEN a AND b</b></td><td>a 이상 b 이하(경계 포함)</td><td>sal BETWEEN 1000 AND 2000 → <b>6명</b></td></tr>
+    <tr><td><b>IN (목록)</b></td><td>목록 중 하나와 같음 (= ANY)</td><td>deptno IN (10,20) → <b>8명</b></td></tr>
+    <tr><td>NOT IN</td><td>목록 어느 것과도 다름(≠ ALL)</td><td>deptno NOT IN (10,20,NULL) → <b>0행</b></td></tr>
+    <tr><td><b>LIKE</b></td><td><b>%</b> = 0개 이상의 문자 · <b>_</b> = 정확히 1개 문자</td><td>ename LIKE 'S%' → <b>SCOTT, SMITH</b> · ename LIKE '_A%' → <b>JAMES, MARTIN, WARD</b></td></tr>
+    <tr><td>IS NULL / IS NOT NULL</td><td>NULL 여부</td><td>comm IS NULL → <b>10명</b> · comm IS NOT NULL → <b>4명</b></td></tr>
+    <tr><td>AND / OR / NOT</td><td>우선순위 <b>NOT &gt; AND &gt; OR</b></td><td>괄호를 써서 의도를 명확히</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>NOT IN과 NULL</b> — <code>deptno NOT IN (10, 20, NULL)</code>은 “10도 아니고 20도 아니고 NULL도 아니다”가 되어 값이 하나도 통과하지 못합니다. <b>NOT IN 목록에 NULL 금지</b>.</li>
+    <li><b>날짜 조건</b> — DATE 컬럼은 <code>hiredate = '1981-12-03'</code>처럼 문자열로 비교할 수 있지만 형식(날짜 포맷)이 다르면 오류·오답이므로 <b>TO_DATE</b>를 쓰는 것이 안전합니다. 시각이 있는 DATE에서 하루 전체를 비교할 때는 <b>TO_CHAR(hiredate,'YYYYMMDD')</b> 또는 범위(<code>&gt;=</code> 시작일, <code>&lt;</code> 다음 날)를 사용합니다.</li>
+    <li><b>NULL 비교</b> — <code>comm = NULL</code>은 아무 행도 반환하지 않습니다(0행). 반드시 <b>IS NULL</b>.</li>
+    <li><b>LIKE의 이스케이프</b> — <code>LIKE '%\_%' ESCAPE ''</code>처럼 실제 밑줄을 찾을 때 ESCAPE를 지정합니다.</li>
+  </ul>
+<div class="tip"><b>실행 순서가 만드는 시험 함정</b> — ① WHERE은 SELECT보다 먼저 → <b>WHERE에서 SELECT 별칭·집계 함수 사용 불가</b>.
+  ② ORDER BY는 SELECT 다음 → <b>ORDER BY에서 별칭·컬럼 번호 사용 가능</b>. ③ GROUP BY·HAVING은 WHERE 다음 → <b>집계 조건은 HAVING</b>.</div>
+</div>
+</section>
+<section class="page" id="p20" data-toc="10">
+<div class="ptitle"><span class="p1">PART 5 · SQL 기본 ② — GROUP BY · ORDER BY · 조인 · 표준 조인</span><span class="p2">21 / 48</span></div>
+<div class="sec">
+<h2>PART 5 · SQL 기본 ② — GROUP BY · ORDER BY · 조인 · 표준 조인</h2>
+<p class="lead">2과목 「SQL 기본」의 뒷부분입니다. <b>집계와 그룹</b>, <b>정렬</b>, <b>조인</b>은 2과목 40문항에서 가장 큰 비중을 차지합니다.
+  조인은 <b>카디션 곱 → 내부 → 외부 → 자기 → 표준</b> 순서로 결과 행 수를 직접 세어 보면서 읽으세요.</p>
+<h3>1. GROUP BY · HAVING — 그룹 단위로 집계</h3>
+<div class="steps">SELECT [그룹 컬럼], 집계함수(...)
+FROM 테이블
+WHERE 행 조건            ← 그룹화 전에 행을 거른다
+GROUP BY 그룹 컬럼
+HAVING 그룹 조건         ← 그룹화 후에 그룹을 거른다
+ORDER BY 정렬 컬럼;</div>
+<div class="tw"><table class="t c3">
+    <tr><th>집계 함수</th><th>동작</th><th>표본 EMP 결과</th></tr>
+    <tr><td><b>COUNT(*)</b></td><td>NULL 포함 <b>모든 행</b> 수</td><td class="nw"><b>14</b></td></tr>
+    <tr><td><b>COUNT(col)</b></td><td><b>NULL 제외</b> — 그 컬럼이 NULL 아닌 행 수</td><td>COUNT(comm) = <b>4</b> · COUNT(*) − COUNT(comm) = <b>10</b></td></tr>
+    <tr><td>COUNT(DISTINCT col)</td><td>중복 제거 후 개수</td><td>COUNT(DISTINCT job) = <b>5</b> · COUNT(DISTINCT deptno) = <b>3</b> · COUNT(DISTINCT mgr) = <b>6</b></td></tr>
+    <tr><td>SUM · AVG</td><td>NULL 제외 후 합·평균</td><td>SUM(sal) = <b>29,025</b> · AVG(sal) = <b>2,073.21</b> · AVG(comm) = <b>550</b></td></tr>
+    <tr><td>MAX · MIN</td><td>NULL 제외 후 최대·최소</td><td>MAX(sal) = <b>5,000</b> · MIN(sal) = <b>800</b></td></tr>
+  </table></div>
+<div class="tw xwide"><table class="t small">
+    <tr><th>deptno</th><th>COUNT(*)</th><th>SUM(sal)</th><th>ROUND(AVG(sal),2)</th><th>비고</th></tr>
+    <tr><td>10 (ACCOUNTING)</td><td class="nw">3</td><td class="nw">8,750</td><td class="nw"><b>2,916.67</b></td><td>CLARK·KING·MILLER</td></tr>
+    <tr><td>20 (RESEARCH)</td><td class="nw">5</td><td class="nw">10,875</td><td class="nw"><b>2,175.00</b></td><td>SMITH·JONES·SCOTT·ADAMS·FORD</td></tr>
+    <tr><td>30 (SALES)</td><td class="nw">6</td><td class="nw">9,400</td><td class="nw"><b>1,566.67</b></td><td>ALLEN·WARD·MARTIN·BLAKE·TURNER·JAMES</td></tr>
+    <tr><td>합계</td><td class="nw">14</td><td class="nw">29,025</td><td class="nw">2,073.21</td><td>세 부서 합 = 전체 합</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>GROUP BY에 없는 컬럼을 SELECT할 수 없다</b> — Oracle에서 <code>SELECT deptno, ename, COUNT(*) FROM emp GROUP BY deptno</code>는 오류(ORA-00979). 그룹당 한 값만 나와야 하는 자리에 <b>그룹 컬럼·집계 함수만</b> 올 수 있습니다.</li>
+    <li><b>HAVING</b> — 그룹의 조건. <code>HAVING COUNT(*) &gt;= 5</code> → 20번(5명), 30번(6명) <b>2개 부서</b>. <code>HAVING AVG(sal) &gt; (SELECT AVG(sal) FROM emp)</code> → 10, 20번 부서.</li>
+    <li><b>WHERE vs HAVING</b> — WHERE은 <b>그룹화 전에 행</b>을, HAVING은 <b>그룹화 후에 그룹</b>을 거릅니다. 집계 함수는 WHERE에 쓸 수 없습니다.</li>
+    <li><b>GROUP BY 주의</b> — GROUP BY에 NULL이 있으면 <b>NULL끼리 한 그룹</b>으로 묶입니다. 부서·직무 조합은 <b>9그룹</b>, 직무별 인원은 CLERK 4 · SALESMAN 4 · MANAGER 3 · ANALYST 2 · PRESIDENT 1입니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p21" data-toc="10">
+<div class="ptitle"><span class="p1">PART 5 · SQL 기본 ② — GROUP BY · ORDER BY · 조인 · 표준 조인</span><span class="p2">22 / 48</span></div>
+<div class="sec">
+<h3>2. ORDER BY — 정렬의 기본값과 NULL 순서</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>문법</th><th>뜻</th><th>주의</th></tr>
+    <tr><td>ORDER BY 컬럼 [ASC|DESC]</td><td><b>ASC가 기본</b></td><td>여러 컬럼이면 앞 컬럼이 같을 때 뒤 컬럼으로 정렬</td></tr>
+    <tr><td>ORDER BY 별칭</td><td>SELECT의 별칭 사용 가능</td><td>SELECT 다음 실행이므로 가능</td></tr>
+    <tr><td>ORDER BY 1, 2</td><td>SELECT 목록의 <b>컬럼 번호</b></td><td><code>ORDER BY 2 DESC</code> → 두 번째 컬럼(sal) 기준</td></tr>
+    <tr><td>ORDER BY 표현식</td><td>함수·계산식도 가능</td><td>ORDER BY COUNT(*) DESC처럼 집계도 가능</td></tr>
+    <tr><td><b>NULLS FIRST / NULLS LAST</b></td><td>NULL의 위치를 명시</td><td><b>Oracle 기본: ASC → NULLS LAST, DESC → NULLS FIRST</b></td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>표본 EMP에서</b> — <code>ORDER BY sal DESC</code> → 첫 행 <b>KING(5,000)</b>, 둘째 <b>FORD(3,000)</b>(동률 시 이름순). <code>ORDER BY sal ASC</code> → 첫 행 <b>SMITH(800)</b>.</li>
+    <li><code>ORDER BY comm ASC</code> → 첫 행 <b>TURNER(0)</b>, NULL 10행은 맨 마지막(Oracle 기본). <code>ORDER BY comm DESC</code> → <b>NULL이 맨 먼저</b>, <code>NULLS LAST</code>를 붙여야 <b>MARTIN(1,400)</b>이 1위.</li>
+    <li>ORDER BY는 <b>SELECT 이후</b>에 실행되므로 <b>GROUP BY 결과</b>의 별칭·집계 함수를 사용할 수 있습니다: <code>SELECT deptno, COUNT(*) c FROM emp GROUP BY deptno ORDER BY c DESC</code> → 30, 20, 10.</li>
+  </ul>
+<h3>3. 조인(JOIN) — 두 테이블을 조건으로 잇기</h3>
+<ul class="plain">
+    <li><b>조인</b> — 두 개 이상의 테이블을 <b>조건</b>으로 연결해 하나의 결과로 만드는 것. <b>조인 조건을 빠뜨리면 카티션 곱</b>이 생깁니다(EMP × DEPT = 14 × 4 = <b>56행</b>, EMP × EMP = 14 × 14 = <b>196행</b>).</li>
+    <li><b>등가 조인(Equi Join)</b> — <code>WHERE e.deptno = d.deptno</code>(또는 <code>JOIN ... ON</code>). EMP와 DEPT를 deptno로 조인하면 <b>14행</b> — 모든 사원의 deptno가 DEPT에 있기 때문입니다.</li>
+    <li><b>비등가 조인(Non-Equi Join)</b> — <code>BETWEEN</code> 등 범위로 조인. EMP × SALGRADE: <code>sal BETWEEN losal AND hisal</code> → 등급별 인원 <b>1등급 3명, 2등급 3명, 3등급 2명, 4등급 5명, 5등급 1명</b>(합 14명).</li>
+    <li><b>자기 조인(Self Join)</b> — 같은 테이블을 <b>별칭 두 개</b>로 조인. KING의 직속 부하는 <b>BLAKE, CLARK, JONES</b>. 자기 상사보다 급여가 많은 사원은 <b>FORD, SCOTT</b>.</li>
+  </ul>
+<div class="tw"><table class="t c3">
+    <tr><th>조인</th><th>결과</th><th>표본 EMP로</th></tr>
+    <tr><td>INNER JOIN</td><td>양쪽 조건에 <b>일치하는 행만</b></td><td>EMP ⋈ DEPT = 14행</td></tr>
+    <tr><td>LEFT OUTER JOIN</td><td><b>왼쪽 테이블 기준</b> — 오른쪽에 없으면 NULL</td><td>DEPT LEFT JOIN EMP → 부서 40 OPERATIONS가 인원 <b>0</b>으로 1행 포함(총 4행)</td></tr>
+    <tr><td>RIGHT OUTER JOIN</td><td><b>오른쪽 테이블 기준</b></td><td>EMP RIGHT JOIN DEPT를 쓰면 위와 대칭</td></tr>
+    <tr><td>FULL OUTER JOIN</td><td>양쪽 모두 기준 — 없는 쪽은 NULL</td><td>표준 SQL만 가능(Oracle (+)로는 불가)</td></tr>
+    <tr><td>CROSS JOIN</td><td>조인 조건 없는 카티션 곱</td><td>EMP CROSS JOIN DEPT = <b>56행</b></td></tr>
+    <tr><td>NATURAL JOIN</td><td><b>같은 이름의 컬럼 전부</b>로 자동 조인</td><td>EMP NATURAL JOIN DEPT = 14행(deptno가 유일 공통 컬럼)</td></tr>
+  </table></div>
+<div class="tip"><b>Oracle 전통 외부 조인 (+)</b> — <code>SELECT ... FROM dept d, emp e WHERE d.deptno = e.deptno(+)</code>.
+  <b>(+)가 붙은 쪽이 “없어도 되는 쪽”</b>(부족한 쪽)이고, 반대쪽이 기준(모두 출력)입니다. (+)는 ON 쪽이 아니라 WHERE에 쓰며, 한쪽에만 붙입니다.</div>
+</div>
+</section>
+<section class="page" id="p22" data-toc="10">
+<div class="ptitle"><span class="p1">PART 5 · SQL 기본 ② — GROUP BY · ORDER BY · 조인 · 표준 조인</span><span class="p2">23 / 48</span></div>
+<div class="sec">
+<h3>4. 표준 조인(ANSI/ISO) — ON · USING · NATURAL</h3>
+<div class="steps">SELECT e.ename, d.dname
+FROM emp e INNER JOIN dept d ON e.deptno = d.deptno;          ← ON: 조인 조건을 직접
+SELECT ename, dname FROM emp JOIN dept USING (deptno);        ← USING: 같은 이름 컬럼으로
+SELECT ename, dname FROM emp NATURAL JOIN dept;               ← NATURAL: 공통 컬럼 전부 자동
+SELECT e.ename, d.dname FROM emp e LEFT OUTER JOIN dept d ON e.deptno = d.deptno;</div>
+<div class="tw"><table class="t c3">
+    <tr><th>구분</th><th>특징</th><th>시험 함정</th></tr>
+    <tr><td><b>ON</b></td><td>가장 일반적 — 조인 조건을 명시. <b>WHERE의 조인 조건과 같지만</b> 외부 조인에서는 <b>ON에 조건을 써야</b> 결과가 달라진다</td><td>LEFT OUTER JOIN에서 오른쪽 테이블 조건을 ON에 쓰면 <b>NULL인 행이 유지</b>된다(WHERE에 쓰면 INNER JOIN처럼 걸러짐)</td></tr>
+    <tr><td><b>USING</b></td><td>같은 이름의 컬럼을 <b>하나로 합쳐</b> 조인 — <code>USING (deptno)</code></td><td>USING 컬럼에 <b>별칭을 붙이면 오류</b>(ex. <code>SELECT d.deptno</code> 불가)</td></tr>
+    <tr><td><b>NATURAL JOIN</b></td><td>같은 이름의 <b>모든 컬럼</b>으로 자동 조인</td><td>같은 이름 컬럼이 없으면 <b>카티션 곱</b>, 데이터 타입이 다르면 <b>오류</b></td></tr>
+    <tr><td>INNER JOIN</td><td>INNER는 생략 가능 — <code>JOIN ... ON</code></td><td class="nw">—</td></tr>
+    <tr><td>OUTER JOIN</td><td>LEFT / RIGHT / FULL</td><td>FULL OUTER JOIN은 Oracle (+)로 표현 불가</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>표준 조인과 Oracle (+)의 차이</b> — 표준 조인은 FROM 절에서 <b>JOIN ... ON</b>으로 씁니다. Oracle (+)는 WHERE 절에 씁니다. <b>같은 조인이라도 외부 조인의 조건 위치가 다르면 결과가 달라집니다</b>.</li>
+    <li><b>셀프 조인은 표준 조인으로도</b> — <code>FROM emp e JOIN emp m ON e.mgr = m.empno</code>. 별칭이 반드시 필요합니다.</li>
+    <li><b>조인 성능</b> — 조인 컬럼에 <b>인덱스</b>, <b>데이터 타입 일치</b>, <b>조인 순서·조인 방법</b>을 고려합니다. 이 내용은 2024 개편으로 출제범위에서 빠진 「SQL 최적화 기본원리」의 내용이지만, 실행 결과를 빠르게 손으로 세는 데 도움이 됩니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p23" data-toc="11">
+<div class="ptitle"><span class="p1">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</span><span class="p2">24 / 48</span></div>
+<div class="sec">
+<h2>PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</h2>
+<p class="lead">2과목 「SQL 활용」은 8개 세부항목(서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · Top N 쿼리 · 계층형 질의와 셀프 조인 · PIVOT/UNPIVOT · 정규 표현식)입니다.
+  <b>문법을 외우는 것보다 실행 결과를 손으로 세는 연습</b>이 점수로 직결됩니다. 모든 결과는 표본 EMP 14행에서 SQLite로 실행해 확인한 값입니다.</p>
+<h3>1. 서브쿼리(Subquery) — 쿼리 안의 쿼리</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>위치</th><th>이름</th><th>특징 · 예</th></tr>
+    <tr><td>WHERE · HAVING 절</td><td><b>중첩 서브쿼리</b></td><td>조건값으로 사용. <code>WHERE sal &gt; (SELECT AVG(sal) FROM emp)</code></td></tr>
+    <tr><td>SELECT 절</td><td><b>스칼라 서브쿼리</b></td><td>한 행·한 컬럼 값만 반환. <code>SELECT ename, (SELECT dname FROM dept d WHERE d.deptno=e.deptno) FROM emp e</code></td></tr>
+    <tr><td>FROM 절</td><td><b>인라인 뷰</b></td><td>FROM에 오는 서브쿼리 = 동적인 뷰. <code>FROM (SELECT ... FROM emp) e</code></td></tr>
+  </table></div>
+<div class="tw"><table class="t c3">
+    <tr><th>반환 형태</th><th>연산자</th><th>의미 · 표본 결과</th></tr>
+    <tr><td><b>단일행</b> 서브쿼리</td><td>=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;</td><td>한 행만 반환. <code>sal = (SELECT MAX(sal) FROM emp)</code> → <b>KING</b></td></tr>
+    <tr><td rowspan="4"><b>다중행</b> 서브쿼리</td><td><b>IN</b></td><td>목록 중 하나와 일치 (= ANY)</td></tr>
+    <tr><td><b>ANY / SOME</b></td><td>&gt; ANY = 최소값보다 크다 · &lt; ANY = 최대값보다 작다</td></tr>
+    <tr><td><b>ALL</b></td><td>&gt; ALL = 최대값보다 크다 · &lt; ALL = 최소값보다 작다</td></tr>
+    <tr><td><b>EXISTS</b></td><td>서브쿼리 결과가 <b>존재하는지</b>만 판단(TRUE/FALSE) — 조건에 맞는 행이 하나라도 있으면 참</td></tr>
+    <tr><td><b>다중 컬럼</b> 서브쿼리</td><td>(컬럼1, 컬럼2) IN (...)</td><td>여러 컬럼을 쌍으로 비교</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>표본 EMP에서</b> — 30번 부서 급여(950·1,250·1,250·1,500·1,600·2,850): <code>sal &gt; ANY(30번 부서 급여)</code> = 950보다 크다 → <b>12명</b>(= &gt; MIN).
+    <code>sal &gt; ALL(30번 부서 급여)</code> = 2,850보다 크다 → <b>4명</b>(KING·JONES·SCOTT·FORD).
+    <code>EXISTS</code>로 사원이 있는 부서를 세면 <b>3개</b>, 사원이 없는 부서는 <b>40</b>.</li>
+    <li><b>상호연관 서브쿼리(Correlated)</b> — 바깥 쿼리의 컬럼을 안쪽에서 참조. 바깥 행마다 한 번씩 실행됩니다. <code>SELECT ename FROM emp e WHERE sal &gt; (SELECT AVG(sal) FROM emp x WHERE x.deptno = e.deptno)</code> → 자기 부서 평균보다 많은 사원 <b>6명</b>(ALLEN·BLAKE·FORD·JONES·KING·SCOTT).</li>
+    <li><b>뷰(View)</b> — <code>CREATE VIEW 이름 AS SELECT ...</code>. 가상 테이블(실제 데이터 저장 X). 장점: 독립성·보안·재사용·복잡한 쿼리 단순화. 단점: DML 제약(집계·조인·DISTINCT 등이 들어가면 수정 불가), 스키마 변경에 따른 재정의. <b>인라인 뷰</b>는 SQL 안에서만 쓰는 일회적 뷰입니다.</li>
+    <li><b>WITH 절(CTE)</b> — <code>WITH 이름 AS (SELECT ...) SELECT ... FROM 이름</code>. 서브쿼리를 이름으로 재사용할 수 있게 합니다(계층형 재귀도 가능).</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p24" data-toc="11">
+<div class="ptitle"><span class="p1">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</span><span class="p2">25 / 48</span></div>
+<div class="sec">
+<h3>2. 집합 연산자(Set Operator) — 결과를 위아래로 합친다</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>연산자</th><th>의미</th><th>표본 결과(EMP deptno ∪ DEPT deptno)</th></tr>
+    <tr><td><b>UNION</b></td><td>합집합 — <b>중복 제거</b>(정렬 비용)</td><td>EMP (10, 20, 30) + DEPT (10, 20, 30, 40) → <b>4행</b> (10,20,30,40)</td></tr>
+    <tr><td><b>UNION ALL</b></td><td>합집합 — <b>중복 제거 안 함</b>(빠름)</td><td>14행 + 4행 = <b>18행</b></td></tr>
+    <tr><td><b>INTERSECT</b></td><td>교집합 — 공통</td><td><b>3행</b> (10,20,30)</td></tr>
+    <tr><td><b>MINUS</b>(Oracle) / EXCEPT</td><td>차집합 — 앞의 결과에서 뒤의 것을 뺌</td><td>EMP − DEPT → <b>0행</b> · DEPT − EMP → <b>40</b> 1행</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>집합 연산자 조건</b> — 양쪽 SELECT의 <b>컬럼 수와 데이터 타입이 같아야</b> 합니다. 컬럼 이름은 <b>첫 번째 SELECT</b>의 것을 따릅니다.</li>
+    <li><b>ORDER BY</b> — 집합 연산자 전체에 대해 <b>마지막에 한 번</b>만 씁니다. 앞쪽 SELECT에 ORDER BY를 붙이면 오류입니다.</li>
+    <li><b>UNION vs UNION ALL</b> — 중복 가능성이 없다면 <b>UNION ALL</b>이 성능에 유리합니다. UNION은 중복을 제거하는 정렬·비교 작업이 들어갑니다.</li>
+  </ul>
+<h3>3. 그룹 함수 — ROLLUP · CUBE · GROUPING SETS</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>함수</th><th>생성되는 그룹</th><th>표본 EMP(deptno, job) 그룹 수</th></tr>
+    <tr><td><b>ROLLUP(a, b)</b></td><td>(a,b) → (a) → () — <b>계층적 소계</b>, n+1개의 그룹</td><td>9 + 3 + 1 = <b>13</b></td></tr>
+    <tr><td><b>CUBE(a, b)</b></td><td>(a,b) → (a) → (b) → () — <b>모든 조합의 소계</b>, 2ⁿ개</td><td>9 + 3 + 5 + 1 = <b>18</b></td></tr>
+    <tr><td><b>GROUPING SETS</b></td><td>지정한 그룹 집합만 계산</td><td>GROUPING SETS(deptno, job) → 3 + 5 = <b>8</b></td></tr>
+    <tr><td><b>GROUPING(col)</b></td><td>소계 행에서 그 컬럼이 그룹에 쓰이지 않으면 <b>1</b>, 쓰이면 0</td><td>ROLLUP(deptno): 전체 합계 행에서 GROUPING(deptno)=1</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>표본 합계</b> — 전체 29,025 · 부서별 10번 8,750 / 20번 10,875 / 30번 9,400 · 직무별 CLERK 4,150 / SALESMAN 5,600 / MANAGER 8,275 / ANALYST 6,000 / PRESIDENT 5,000.</li>
+    <li><b>ROLLUP(deptno, job)</b> — (부서, 직무) 9그룹 + 부서 소계 3그룹 + 전체 합계 1그룹. 소계 행은 GROUPING(job)=1로 찾습니다.</li>
+    <li><b>CUBE(deptno, job)</b> — ROLLUP의 결과에 <b>직무 소계 5그룹</b>이 더해져 18그룹이 됩니다. “양쪽 교차 소계”가 필요할 때 씁니다.</li>
+    <li><b>GROUPING SETS</b> — ROLLUP·CUBE와 달리 <b>원하는 집합만</b> 지정할 수 있습니다. GROUPING SETS((deptno, job), (deptno), ())는 ROLLUP(deptno, job)과 같습니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p25" data-toc="11">
+<div class="ptitle"><span class="p1">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</span><span class="p2">26 / 48</span></div>
+<div class="sec">
+<h3>4. 윈도우 함수(분석 함수) — 행을 줄이지 않고 행마다 계산</h3>
+<div class="steps">함수(...) OVER (
+  [PARTITION BY 컬럼]      ← 그룹을 나눈다
+  [ORDER BY 컬럼]          ← 정렬
+  [ROWS/RANGE BETWEEN ... AND ...]  ← 계산 범위(윈도우)
+)</div>
+<div class="tw"><table class="t c3">
+    <tr><th>함수</th><th>의미</th><th>표본 EMP(sal 내림차순, 동률은 이름순)</th></tr>
+    <tr><td><b>ROW_NUMBER()</b></td><td>동률 없이 <b>줄 번호</b>(1,2,3,4…)</td><td>3,000 두 행 → <b>2, 3</b></td></tr>
+    <tr><td><b>RANK()</b></td><td>동률은 <b>같은 순위, 다음 순위를 건너뜀</b></td><td>3,000 → <b>2</b>(둘 다) · 2,975 → <b>4</b></td></tr>
+    <tr><td><b>DENSE_RANK()</b></td><td>동률은 같은 순위, <b>건너뛰지 않음</b></td><td>3,000 → <b>2</b> · 2,975 → <b>3</b> · 1,250 → <b>9</b></td></tr>
+    <tr><td>SUM · AVG · COUNT · MAX · MIN OVER</td><td>파티션·윈도우 범위의 집계(누적합 등)</td><td>누적합 3행까지 = <b>11,000</b> · 마지막 행 = <b>29,025</b></td></tr>
+    <tr><td>LAG(컬럼, n, 기본값) / LEAD</td><td><b>이전 행 / 다음 행</b>의 값</td><td>KING 다음 FORD의 LAG(sal) = 5,000 · KING의 LEAD(sal) = 3,000</td></tr>
+    <tr><td>FIRST_VALUE / LAST_VALUE</td><td>윈도우의 첫 값 / 마지막 값</td><td>FIRST_VALUE(ename) = KING · 전체 범위 LAST_VALUE = SMITH</td></tr>
+    <tr><td>NTILE(n)</td><td>n개 조로 나눔(나머지는 앞 조에)</td><td>NTILE(4) → 14행: <b>4 · 4 · 3 · 3</b></td></tr>
+    <tr><td>PERCENT_RANK / CUME_DIST</td><td>순위 백분율 / 누적 분포</td><td>KING 0 / 1÷14=0.0714 · SMITH 1.0</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>PARTITION BY</b> — 전체를 하나로 보지 않고 그룹별로 계산: <code>SUM(sal) OVER (PARTITION BY deptno)</code> → 20번 부서 모든 행에 10,875. SCOTT의 급여 비율 = 3,000 ÷ 10,875 = <b>27.59%</b>.</li>
+    <li><b>ROWS vs RANGE</b> — ORDER BY가 있으면 기본 범위는 <code>RANGE UNBOUNDED PRECEDING AND CURRENT ROW</code>(같은 값끼리 함께). <b>ROWS</b>는 물리적 <b>행 수</b> 기준, <b>RANGE</b>는 <b>값</b> 기준입니다.
+    <code>ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING</code>처럼 명시할 수 있습니다.</li>
+    <li><b>LAG/LEAD의 기본값</b> — 범위를 벗어나면 NULL(또는 지정한 기본값). <code>LAG(sal, 1, 0)</code>이면 첫 행은 0.</li>
+    <li><b>주의</b> — 윈도우 함수는 <b>WHERE 절에서 사용할 수 없습니다</b>(SELECT·ORDER BY에만). 윈도우 함수 결과로 거르려면 인라인 뷰로 감싸야 합니다(Top N).</li>
+  </ul>
+<h3>5. Top N 쿼리 — 상위 N개만</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>방법</th><th>문법</th><th>표본 결과</th></tr>
+    <tr><td><b>ROWNUM</b> (Oracle)</td><td><code>SELECT * FROM (SELECT ... ORDER BY sal DESC) WHERE ROWNUM &lt;= 3</code></td><td>서브쿼리로 정렬 <b> 후</b> ROWNUM — 정렬 먼저 안 하면 순서가 어긋난다</td></tr>
+    <tr><td><b>ROW_NUMBER</b></td><td><code>ROW_NUMBER() OVER (ORDER BY sal DESC)</code></td><td>정확히 N행 (동률도 임의 순서)</td></tr>
+    <tr><td><b>RANK / DENSE_RANK</b></td><td>WHERE rk &lt;= N (인라인 뷰로 감싸서)</td><td>RANK &lt;= 3 → KING·FORD·SCOTT(<b>3명</b>) · DENSE_RANK &lt;= 3 → <b>4명</b>(JONES 포함)</td></tr>
+    <tr><td><b>FETCH FIRST</b> (Oracle 12c~)</td><td><code>ORDER BY sal DESC FETCH FIRST 3 ROWS ONLY</code></td><td>표준 SQL 문법 · OFFSET n ROWS FETCH NEXT m ROWS ONLY</td></tr>
+  </table></div>
+<div class="tip"><b>ROWNUM 함정</b> — <code>SELECT * FROM emp WHERE ROWNUM &lt;= 3 ORDER BY sal DESC</code>는 <b>정렬 전에</b> 3행을 잘라 완전히 다른 결과가 됩니다.
+  반드시 <b>인라인 뷰에서 ORDER BY → 바깥에서 ROWNUM</b> 순서로 씁니다. 그리고 ROWNUM &gt; 2처럼 <b>1을 넘는 조건</b>은 행이 나오지 않습니다.</div>
+</div>
+</section>
+<section class="page" id="p26" data-toc="11">
+<div class="ptitle"><span class="p1">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</span><span class="p2">27 / 48</span></div>
+<div class="sec">
+<h3>6. 계층형 질의와 셀프 조인</h3>
+<div class="steps">SELECT LEVEL, empno, ename, mgr
+FROM emp
+START WITH mgr IS NULL           ← 루트 행(시작점)
+CONNECT BY PRIOR empno = mgr;    ← PRIOR가 붙은 쪽이 부모(empno) → 자식(mgr)</div>
+<div class="tw"><table class="t c3">
+    <tr><th>표현</th><th>의미</th><th>표본 EMP 결과</th></tr>
+    <tr><td><b>LEVEL</b></td><td>루트 = 1, 자식 = +1</td><td>KING 1 → JONES·BLAKE·CLARK 2 → … → ADAMS·SMITH <b>4</b> (최대 LEVEL 4)</td></tr>
+    <tr><td><b>PRIOR</b></td><td><code>CONNECT BY PRIOR 자식 = 부모</code>가 <b>순방향</b>, 반대는 역방향</td><td>PRIOR empno = mgr → 내려가기 / PRIOR mgr = empno → 올라가기</td></tr>
+    <tr><td>START WITH</td><td>시작 행을 지정</td><td>mgr IS NULL → KING</td></tr>
+    <tr><td>ORDER SIBLINGS BY</td><td>형제 노드의 정렬</td><td>LEVEL 순서는 유지, 같은 레벨끼리 정렬</td></tr>
+    <tr><td>CONNECT_BY_ISLEAF</td><td>잎(자식 없음)이면 1, 아니면 0</td><td>잎 사원 <b>8명</b>(ADAMS·ALLEN·JAMES·MARTIN·MILLER·SMITH·TURNER·WARD)</td></tr>
+    <tr><td>CONNECT_BY_ROOT</td><td>루트의 값</td><td>모든 행에서 KING</td></tr>
+    <tr><td>SYS_CONNECT_BY_PATH</td><td>루트부터의 경로</td><td>SYS_CONNECT_BY_PATH(ename, '/') → '/KING/JONES/SCOTT'</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>레벨별 인원</b> — LEVEL 1: <b>1명</b>(KING) · LEVEL 2: <b>3명</b>(JONES·BLAKE·CLARK) · LEVEL 3: <b>8명</b> · LEVEL 4: <b>2명</b>(ADAMS·SMITH).</li>
+    <li><b>WHERE 절과 CONNECT BY</b> — WHERE은 <b>조건에 맞는 행만</b> 먼저 고르므로 계층이 끊길 수 있습니다. “자식이 있는 행만”, “특정 노드부터” 같은 조건은 <b>CONNECT BY 절</b>에 씁니다.</li>
+    <li><b>셀프 조인과의 관계</b> — 계층형 질의가 없는 DBMS에서는 <b>자기 참조(셀프 조인)</b>로 같은 결과를 냅니다. <code>FROM emp e JOIN emp m ON e.mgr = m.empno</code> → KING의 부하 BLAKE·CLARK·JONES.</li>
+  </ul>
+<h3>7. PIVOT · UNPIVOT</h3>
+<div class="steps">SELECT * FROM (SELECT job, deptno FROM emp)
+PIVOT (COUNT(*) FOR deptno IN (10 AS d10, 20 AS d20, 30 AS d30));     ← 행(job) → 열(deptno)
+SELECT * FROM pivot_table UNPIVOT (인원 FOR deptno IN (d10, d20, d30)); ← 열 → 행</div>
+<div class="tw xwide"><table class="t small">
+    <tr><th>JOB</th><th>D10</th><th>D20</th><th>D30</th><th>합계</th></tr>
+    <tr><td>CLERK</td><td class="nw"><b>1</b></td><td class="nw"><b>2</b></td><td class="nw"><b>1</b></td><td class="nw">4</td></tr>
+    <tr><td>SALESMAN</td><td class="nw">0</td><td class="nw">0</td><td class="nw"><b>4</b></td><td class="nw">4</td></tr>
+    <tr><td>MANAGER</td><td class="nw">1</td><td class="nw">1</td><td class="nw">1</td><td class="nw">3</td></tr>
+    <tr><td>ANALYST</td><td class="nw">0</td><td class="nw"><b>2</b></td><td class="nw">0</td><td class="nw">2</td></tr>
+    <tr><td>PRESIDENT</td><td class="nw"><b>1</b></td><td class="nw">0</td><td class="nw">0</td><td class="nw">1</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>PIVOT</b> — <b>행을 열로</b> 바꾸며 집계 함수를 함께 씁니다. ANSI SQL에는 PIVOT이 없어 보통 <b>CASE WHEN + GROUP BY</b>로 같은 결과를 냅니다.</li>
+    <li><b>UNPIVOT</b> — <b>열을 행으로</b> 되돌립니다(PIVOT의 역연산).</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p27" data-toc="11">
+<div class="ptitle"><span class="p1">PART 6 · SQL 활용 — 서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · 계층형 질의</span><span class="p2">28 / 48</span></div>
+<div class="sec">
+<h3>8. 정규 표현식(Oracle REGEXP 함수)</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>함수</th><th>하는 일</th><th>예</th></tr>
+    <tr><td><b>REGEXP_LIKE</b>(컬럼, 패턴)</td><td>패턴과 일치하는지(WHERE 조건)</td><td><code>REGEXP_LIKE(ename, '^[A-Z]5$')</code> → 5글자 이름</td></tr>
+    <tr><td>REGEXP_SUBSTR</td><td>일치하는 <b>부분 문자열</b> 추출</td><td>REGEXP_SUBSTR('ABC123DEF45','[0-9]+') → '123'</td></tr>
+    <tr><td>REGEXP_INSTR</td><td>일치하는 <b>위치</b></td><td>문자열에서 패턴이 시작되는 위치</td></tr>
+    <tr><td>REGEXP_REPLACE</td><td>일치 부분을 <b>다른 문자로</b></td><td>REGEXP_REPLACE('A1B2','[0-9]','') → 'AB'</td></tr>
+    <tr><td>REGEXP_COUNT</td><td>일치 <b>횟수</b></td><td>REGEXP_COUNT('A1B2C3','[0-9]') → 3</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>메타문자</b> — <b>.</b> 아무 문자 하나 · <b>^</b> 시작 · <b>$</b> 끝 · <b>*</b> 0개 이상 · <b>+</b> 1개 이상 · <b>?</b> 0 또는 1개 · <b>{m,n}</b> m~n회 · <b>[abc]</b> 문자 클래스 · <b>[^abc]</b> 제외 · <b>|</b> OR · <b>( )</b> 그룹.</li>
+    <li><b>POSIX 클래스</b> — [:alpha:] 문자 · [:digit:] 숫자 · [:alnum:] 문자+숫자 · [:space:] 공백 · [:punct:] 구두점 · [:upper:] 대문자 · [:lower:] 소문자.</li>
+    <li>LIKE와 정규표현식의 차이 — LIKE는 <b>% · _</b>만, 정규표현식은 <b>패턴 전체</b>를 표현합니다. “<code>^SQL</code>로 시작하는 값”은 LIKE <code>'SQL%'</code>, “정확히 4글자”는 LIKE <code>'____'</code> 또는 REGEXP <code>'.4'</code>.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p28" data-toc="12">
+<div class="ptitle"><span class="p1">PART 7 · 관리 구문 — DML · TCL · DDL · DCL</span><span class="p2">29 / 48</span></div>
+<div class="sec">
+<h2>PART 7 · 관리 구문 — DML · TCL · DDL · DCL</h2>
+<p class="lead">2024년 개편으로 2과목에 새로 들어온 주요항목입니다. 네 가지 세부항목 <b>DML · TCL · DDL · DCL</b>의
+  명령어 철자·자동 커밋 여부·제약 조건 이름을 정확히 구분하면 거의 그대로 점수가 됩니다.</p>
+<h3>1. DML — INSERT · UPDATE · DELETE · MERGE</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>명령</th><th>문법</th><th>주의</th></tr>
+    <tr><td><b>INSERT</b></td><td><code>INSERT INTO emp (empno, ename, sal) VALUES (8000, 'NEW', 3000);</code><br><code>INSERT INTO emp SELECT ... FROM ...;</code></td><td>컬럼 목록을 생략하면 <b>모든 컬럼에 순서대로</b> 값을 넣어야 한다. <b>여러 행을 한 번에</b> 넣을 수 있다</td></tr>
+    <tr><td><b>UPDATE</b></td><td><code>UPDATE emp SET sal = sal * 1.1 WHERE deptno = 30;</code></td><td><b>WHERE를 빼면 모든 행</b>이 바뀐다. SET 절의 서브쿼리 가능</td></tr>
+    <tr><td><b>DELETE</b></td><td><code>DELETE FROM emp WHERE empno = 8000;</code></td><td>WHERE를 빼면 <b>모든 행 삭제</b>. DML이므로 ROLLBACK 가능</td></tr>
+    <tr><td><b>MERGE</b></td><td><code>MERGE INTO target T USING source S ON (T.id = S.id) WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...</code></td><td>조건에 맞으면 <b>UPDATE</b>, 없으면 <b>INSERT</b>. 대량 처리에 유리</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>시퀀스</b> — <code>시퀀스명.NEXTVAL</code>(다음 값), <code>시퀀스명.CURRVAL</code>(현재 값). INSERT의 VALUES에 직접 넣을 수 있습니다. <b>TRUNCATE·ROLLBACK으로 시퀀스 값은 되돌아가지 않습니다</b>.</li>
+    <li><b>INSERT의 실패</b> — PK·UNIQUE 중복, NOT NULL 누락, FK 위반, CHECK 위반 시 오류로 <b>행이 들어가지 않습니다</b>(다중 행 INSERT는 실패한 행만 건너뛰는 경우가 있는 등 DBMS별 차이).</li>
+    <li><b>UPDATE의 서브쿼리</b> — <code>UPDATE emp e SET sal = (SELECT ... )</code>처럼 다른 테이블의 값을 반영할 수 있습니다.</li>
+    <li><b>DML과 트랜잭션</b> — INSERT·UPDATE·DELETE는 <b>자동 COMMIT되지 않습니다</b>. COMMIT 전에는 변경이 다른 세션에 보이지 않고, ROLLBACK으로 되돌릴 수 있습니다.</li>
+  </ul>
+<h3>2. TCL — COMMIT · ROLLBACK · SAVEPOINT</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>명령</th><th>하는 일</th><th>주의</th></tr>
+    <tr><td><b>COMMIT</b></td><td>변경 내용을 <b>영구 저장</b>하고 트랜잭션 종료</td><td>COMMIT 후에는 <b>ROLLBACK 불가</b>(복구로만)</td></tr>
+    <tr><td><b>ROLLBACK</b></td><td>마지막 COMMIT 이후의 변경을 <b>모두 취소</b></td><td>트랜잭션 시작 시점으로 되돌림</td></tr>
+    <tr><td><b>ROLLBACK TO SAVEPOINT s</b></td><td><b>저장점 이후</b>의 변경만 취소</td><td>SAVEPOINT 이전 변경은 남는다 · 트랜잭션은 계속</td></tr>
+    <tr><td><b>SAVEPOINT s</b></td><td>트랜잭션 내에 <b>저장점</b>을 만든다</td><td>같은 이름이 여러 개면 가장 최근 것이 사용된다</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>트랜잭션의 시작</b> — Oracle은 <b>첫 DML 문이 실행될 때</b> 자동으로 시작됩니다(BEGIN 없음). SQL Server는 <code>BEGIN TRANSACTION</code>으로 명시합니다.</li>
+    <li><b>자동 COMMIT</b> — <b>DDL(CREATE·ALTER·DROP·TRUNCATE·RENAME)</b>은 실행 즉시 <b>자동 COMMIT</b>됩니다. SQL*Plus의 SET AUTOCOMMIT ON, 정상 종료(EXIT)도 커밋입니다.</li>
+    <li><b>SAVEPOINT 예</b> — UPDATE → SAVEPOINT s1 → DELETE → <b>ROLLBACK TO s1</b> → DELETE만 취소, UPDATE는 유지 → COMMIT.</li>
+    <li><b>격리 수준</b> — READ UNCOMMITTED(더티 리드) → READ COMMITTED(Oracle 기본) → REPEATABLE READ → SERIALIZABLE. 수준이 높을수록 동시성이 떨어집니다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p29" data-toc="12">
+<div class="ptitle"><span class="p1">PART 7 · 관리 구문 — DML · TCL · DDL · DCL</span><span class="p2">30 / 48</span></div>
+<div class="sec">
+<h3>3. DDL — CREATE · ALTER · DROP · RENAME · TRUNCATE</h3>
+<div class="steps">CREATE TABLE emp2 (
+  empno NUMBER(4) CONSTRAINT emp2_pk PRIMARY KEY,
+  ename VARCHAR2(20) NOT NULL,
+  sal   NUMBER(7,2) DEFAULT 0,
+  deptno NUMBER(2) CONSTRAINT emp2_fk REFERENCES dept(deptno) ON DELETE CASCADE
+);
+ALTER TABLE emp2 ADD (comm NUMBER(7,2));
+ALTER TABLE emp2 MODIFY (ename VARCHAR2(30));
+ALTER TABLE emp2 DROP COLUMN comm;
+TRUNCATE TABLE emp2;   ← DDL · 자동 COMMIT · ROLLBACK 불가 · 삭제가 빠름</div>
+<div class="tw"><table class="t c3">
+    <tr><th>제약 조건</th><th>의미</th><th>특징</th></tr>
+    <tr><td><b>PRIMARY KEY</b></td><td>기본키 — 유일 + NOT NULL</td><td>엔터티당 하나, NULL 불가</td></tr>
+    <tr><td><b>UNIQUE</b></td><td>유일키</td><td><b>NULL 허용</b>(Oracle은 NULL을 여러 개 허용)</td></tr>
+    <tr><td><b>NOT NULL</b></td><td>NULL 금지</td><td>컬럼 레벨로만(테이블 제약 아님)</td></tr>
+    <tr><td><b>CHECK</b></td><td>값의 범위·조건</td><td><code>CHECK (sal &gt; 0)</code></td></tr>
+    <tr><td><b>FOREIGN KEY</b></td><td>외래키 — 부모의 PK/UNIQUE 참조</td><td><code>REFERENCES dept(deptno) ON DELETE CASCADE / SET NULL</code></td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>ALTER TABLE</b> — <b>ADD</b>(컬럼·제약 추가), <b>MODIFY</b>(컬럼 타입·길이 변경, NULL 여부), <b>DROP COLUMN</b>, <b>RENAME COLUMN a TO b</b>, <b>ADD/DROP CONSTRAINT</b>.</li>
+    <li><b>TRUNCATE vs DELETE</b> — TRUNCATE는 <b>DDL</b>(자동 COMMIT, ROLLBACK 불가, 저장공간 해제, <b>빠름</b>), DELETE는 <b>DML</b>(ROLLBACK 가능, 조건 지정 가능, 느림).</li>
+    <li><b>RENAME</b> — <code>RENAME 기존 TO 새이름</code> 또는 <code>ALTER TABLE ... RENAME TO ...</code>. <b>DROP TABLE</b>은 테이블과 데이터·인덱스까지 삭제(외래키 참조가 있으면 <code>DROP TABLE ... CASCADE CONSTRAINTS</code>).</li>
+    <li><b>CREATE TABLE AS SELECT (CTAS)</b> — 조회 결과로 테이블을 만들고 데이터도 복사. 제약 조건(기본키)은 복사되지 않습니다.</li>
+    <li><b>뷰(DDL)</b> — <code>CREATE VIEW</code> / <code>CREATE OR REPLACE VIEW</code> / <code>DROP VIEW</code>.</li>
+  </ul>
+<h3>4. DCL — GRANT · REVOKE · 사용자 · 롤</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>명령</th><th>문법</th><th>의미</th></tr>
+    <tr><td><b>GRANT</b></td><td><code>GRANT SELECT, INSERT ON emp TO scott;</code></td><td>권한 부여</td></tr>
+    <tr><td>GRANT ... <b>WITH GRANT OPTION</b></td><td><code>GRANT SELECT ON emp TO scott WITH GRANT OPTION;</code></td><td>받은 권한을 <b>다른 사람에게 다시 줄 수</b> 있다</td></tr>
+    <tr><td><b>REVOKE</b></td><td><code>REVOKE SELECT ON emp FROM scott;</code></td><td>권한 회수 · CASCADE는 연쇄 회수</td></tr>
+    <tr><td>ROLE</td><td><code>CREATE ROLE r1; GRANT SELECT ON emp TO r1; GRANT r1 TO scott;</code></td><td>권한 묶음을 <b>롤</b>로 부여·회수 · <code>DROP ROLE</code></td></tr>
+    <tr><td>사용자</td><td><code>CREATE USER u IDENTIFIED BY pw;</code> · <code>ALTER USER</code> · <code>DROP USER u CASCADE</code></td><td>계정 생성·변경·삭제</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>시스템 권한 vs 객체 권한</b> — 시스템 권한(CREATE TABLE, CREATE USER, ALTER USER…)은 <b>DBA</b>가 부여, 객체 권한(SELECT·INSERT·UPDATE·DELETE·REFERENCES·INDEX·ALTER·ALL)은 <b>객체의 소유자</b>가 부여합니다.</li>
+    <li><b>REVOKE의 동작</b> — 권한을 준 사람이 회수하면, 그 권한을 <b>다시 넘겨받은 사람(GRANT OPTION 사용)</b>의 권한도 함께 회수됩니다(CASCADE 효과).</li>
+    <li><b>PUBLIC</b> — 모든 사용자에게 부여되는 권한. <code>GRANT SELECT ON emp TO PUBLIC;</code></li>
+  </ul>
+<div class="tip"><b>관리 구문 한 장 요약</b> — DDL(CREATE·ALTER·DROP·RENAME·<b>TRUNCATE</b>)은 <b>자동 COMMIT</b>, DML(INSERT·UPDATE·<b>DELETE</b>·SELECT·MERGE)은 <b>ROLLBACK 가능</b>, TCL(COMMIT·ROLLBACK·SAVEPOINT)로 확정·취소, DCL(GRANT·REVOKE)로 권한.
+  “TRUNCATE가 DDL이다” “DELETE는 DML이다”가 매회 함정으로 나옵니다.</div>
+</div>
+</section>
+<section class="page" id="p30" data-toc="13">
+<div class="ptitle"><span class="p1">핵심 정리 40선 — 시험 전날 이 표만 보세요</span><span class="p2">31 / 48</span></div>
+<div class="sec">
+<h2>핵심 정리 40선 — 시험 전날 이 표만 보세요</h2>
+<p class="lead">SQLD에서 점수가 되는 숫자·규칙·표본 결과를 한 표에 모았습니다. 왼쪽 번호를 가리고 가운데·오른쪽을 말해 보세요. 30개 이상 바로 나오면 합격선은 넘습니다.</p>
+</div>
+</section>
+<section class="page" id="p31" data-toc="13">
+<div class="ptitle"><span class="p1">핵심 정리 40선 — 시험 전날 이 표만 보세요</span><span class="p2">32 / 48</span></div>
+<div class="sec">
+<div class="tw"><table class="t small">
+    <tr><th style="width:5%">No</th><th style="width:26%">항목</th><th style="width:36%">규칙·문법</th><th>값 · 예</th></tr>
+    <tr><td class="nw">1</td><td>시험 문항·시간</td><td>1과목 10 + 2과목 40 = 50문항 · 90분</td><td>문항당 2점 · 100점</td></tr><tr><td class="nw">2</td><td>합격 기준</td><td>총점 60점 이상</td><td>30문항</td></tr><tr><td class="nw">3</td><td>1과목 과락</td><td>20점의 40% = 8점 미만</td><td>4문항(8점)은 통과 · 3문항(6점)이 과락</td></tr><tr><td class="nw">4</td><td>2과목 과락</td><td>80점의 40% = 32점 미만</td><td>16문항(32점)은 통과 · 15문항(30점)이 과락</td></tr><tr><td class="nw">5</td><td>응시료</td><td>SQLD 검정수수료</td><td>50,000원 · 연 4회</td></tr><tr><td class="nw">6</td><td>자격 유효기간</td><td>합격일로부터</td><td>2년 · 보수교육 후 영구</td></tr><tr><td class="nw">7</td><td>2024 개편</td><td>제52회부터 단답형 폐지</td><td>선택형 50문항 · 관리 구문 추가</td></tr><tr><td class="nw">8</td><td>SQL 분류</td><td>DDL / DML / TCL / DCL</td><td>DDL: CREATE·ALTER·DROP·RENAME·TRUNCATE</td></tr><tr><td class="nw">9</td><td>SELECT 실행 순서</td><td>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</td><td>ORDER BY에서만 별칭 사용</td></tr><tr><td class="nw">10</td><td>COUNT(*)</td><td>NULL 포함 행 수</td><td>표본 = 14</td></tr><tr><td class="nw">11</td><td>COUNT(comm)</td><td>NULL 제외 값 수</td><td>표본 = 4 (NULL 10행 제외)</td></tr><tr><td class="nw">12</td><td>SUM(sal) · AVG(sal)</td><td>NULL 제외 집계</td><td>29,025 · 2,073.21</td></tr><tr><td class="nw">13</td><td>SUM(comm) · AVG(comm)</td><td>NULL 제외 4행</td><td class="nw">2,200 · 550</td></tr><tr><td class="nw">14</td><td>MAX(sal) · MIN(sal)</td><td>최대 · 최소</td><td class="nw">5,000 · 800</td></tr><tr><td class="nw">15</td><td>부서별 COUNT / AVG(sal)</td><td>GROUP BY deptno</td><td>10: 3명·2,916.67 / 20: 5명·2,175 / 30: 6명·1,566.67</td></tr><tr><td class="nw">16</td><td>HAVING COUNT(*) >= 5</td><td>그룹 조건</td><td>deptno 20, 30 (2개 부서)</td></tr><tr><td class="nw">17</td><td>BETWEEN 1000 AND 2000</td><td>경계 포함</td><td>표본 sal → 6명</td></tr><tr><td class="nw">18</td><td>LIKE</td><td>% 0개 이상 · _ 정확히 1글자</td><td>ename LIKE '_A%' → JAMES·MARTIN·WARD</td></tr><tr><td class="nw">19</td><td>IN (10,20) · NOT IN + NULL</td><td>IN=어느 하나 / NOT IN 목록의 NULL</td><td>8명 / 0행</td></tr><tr><td class="nw">20</td><td>IS NULL</td><td>NULL 비교는 = 대신 IS</td><td>comm IS NULL → 10명</td></tr><tr><td class="nw">21</td><td>NVL · NVL2 · NULLIF · COALESCE</td><td>NULL 대체</td><td>Oracle에 ISNULL 없음</td></tr><tr><td class="nw">22</td><td>SUBSTR('ORACLE',-3,2)</td><td>음수 시작은 뒤에서</td><td>'CL'</td></tr><tr><td class="nw">23</td><td>ROUND · TRUNC</td><td>반올림 · 버림</td><td>ROUND(3.14159,2) = 3.14</td></tr><tr><td class="nw">24</td><td>DECODE</td><td>Oracle 전용 · = 비교 · NULL=NULL 참</td><td>DECODE(NULL,NULL,'같음','다름') → '같음'</td></tr><tr><td class="nw">25</td><td>ORDER BY NULL</td><td>Oracle 기본: ASC는 NULL 마지막</td><td>DESC는 NULL 먼저</td></tr><tr><td class="nw">26</td><td>CROSS JOIN</td><td>조건 없는 조인</td><td>EMP × DEPT = 14 × 4 = 56행</td></tr><tr><td class="nw">27</td><td>LEFT OUTER JOIN</td><td>왼쪽 기준 + 오른쪽 없으면 NULL</td><td>DEPT LEFT JOIN EMP → 부서 40 인원 0</td></tr><tr><td class="nw">28</td><td>NATURAL JOIN · USING</td><td>같은 이름 컬럼 자동 조인</td><td>USING 컬럼에 별칭 금지</td></tr><tr><td class="nw">29</td><td>UNION · UNION ALL</td><td>중복 제거 / 유지</td><td>4행 / 18행</td></tr><tr><td class="nw">30</td><td>INTERSECT · MINUS</td><td>교집합 / 차집합</td><td>3행 / DEPT−EMP = 40</td></tr><tr><td class="nw">31</td><td>ROLLUP · CUBE</td><td>n+1 그룹 / 2ⁿ 그룹</td><td>13그룹 / 18그룹 · GROUPING SETS 8그룹</td></tr><tr><td class="nw">32</td><td>RANK · DENSE_RANK · ROW_NUMBER</td><td>건너뜀 / 안 건너뜀 / 고유 번호</td><td>sal 3,000 → 2 / 2 / 2·3</td></tr><tr><td class="nw">33</td><td>누적합 윈도우</td><td>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</td><td>3행 11,000 · 전체 29,025</td></tr><tr><td class="nw">34</td><td>NTILE(4)</td><td>4조로 분할</td><td>14행 → 4·4·3·3</td></tr><tr><td class="nw">35</td><td>LAG · LEAD</td><td>이전 행 · 다음 행</td><td>KING의 LEAD(sal) = 3,000</td></tr><tr><td class="nw">36</td><td>TOP N</td><td>인라인 뷰 정렬 후 ROWNUM / FETCH FIRST</td><td>RANK<=3 → KING·FORD·SCOTT</td></tr><tr><td class="nw">37</td><td>계층형 질의</td><td>START WITH · CONNECT BY PRIOR · LEVEL</td><td>LEVEL 1·3·8·2명 · 최대 4 · 잎 8명</td></tr><tr><td class="nw">38</td><td>PIVOT · UNPIVOT</td><td>행→열 · 열→행</td><td>CLERK: 10번 1 · 20번 2 · 30번 1</td></tr><tr><td class="nw">39</td><td>DML · TCL · DDL · DCL</td><td>INSERT·UPDATE·DELETE·MERGE / COMMIT·ROLLBACK·SAVEPOINT / CREATE·ALTER·DROP·TRUNCATE / GRANT·REVOKE</td><td>DDL은 자동 COMMIT</td></tr><tr><td class="nw">40</td><td>시험 일정·수수료</td><td>dataq.or.kr · 2026년 4회</td><td>접수 시작 10:00 · 시험 10:00 · 50,000원</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p32" data-toc="13">
+<div class="ptitle"><span class="p1">핵심 정리 40선 — 시험 전날 이 표만 보세요</span><span class="p2">33 / 48</span></div>
+<div class="sec">
+<p class="note">표의 표본 결과는 모두 <b>DEPT 4행 · EMP 14행 · SALGRADE 5행</b>에서 SQLite로 실행해 검증한 값입니다(검산 177건).
+  시험 제도·수수료는 2026-12-17 dataq.or.kr 확인분이며, 응시 전 공고로 다시 확인하세요.</p>
+</div>
+</section>
+<section class="page" id="p33" data-toc="14">
+<div class="ptitle"><span class="p1">옛 교재와 달라진 것 20 — 이 표가 구매 이유입니다</span><span class="p2">34 / 48</span></div>
+<div class="sec">
+<h2>옛 교재와 달라진 것 20 — 이 표가 구매 이유입니다</h2>
+<p class="lead">SQLD는 <b>2024년 제52회부터</b> 개편되었습니다. 시중 요약집·블로그에는 아직 개편 전 범위를 싣고 있는 경우가 많습니다.
+  아래 20개 중 <b>하나라도 “옛날 말”로 알고 있었다면</b> 그대로 1~2문항을 잃습니다. 책의 다른 부분보다 이 표를 먼저 확인하세요.</p>
+<div class="tw"><table class="t c3">
+    <tr><th style="width:22%">쟁점</th><th style="width:36%">개편 전(옛 표기)</th><th>현행(제52회부터 · 2026-12-17 확인)</th></tr>
+    <tr><td>검정과목</td><td>1과목 + 2과목, 2과목에 SQL 최적화 기본원리 포함</td><td><b>1과목 데이터 모델링의 이해 + 2과목 SQL 기본 및 활용(관리 구문 포함)</b></td></tr><tr><td>1과목 「데이터 모델과 성능」</td><td>정규화와 성능·반정규화와 성능·대용량 데이터·DB 구조와 성능·분산 DB</td><td><b>데이터 모델과 SQL — 정규화 · 관계와 조인의 이해 · 모델이 표현하는 트랜잭션의 이해 · Null 속성의 이해 · 본질식별자 vs 인조식별자</b></td></tr><tr><td>2과목 SQL 기본</td><td>정보 요구 사항 · DDL · DML · TCL · WHERE · FUNCTION · GROUP BY · ORDER BY · 조인</td><td><b>관계형 데이터베이스 개요 · SELECT 문 · 함수 · WHERE 절 · GROUP BY, HAVING 절 · ORDER BY 절 · 조인 · 표준 조인</b></td></tr><tr><td>2과목 SQL 활용</td><td>표준조인 · 계층형 질의 · 서브쿼리 · 그룹 함수 · 윈도우 함수 · DCL · 절차형 SQL</td><td><b>서브쿼리 · 집합 연산자 · 그룹 함수 · 윈도우 함수 · Top N 쿼리 · 계층형 질의와 셀프 조인 · PIVOT 절과 UNPIVOT 절 · 정규 표현식</b></td></tr><tr><td>관리 구문</td><td>SQL 최적화 기본 원리(옵티마이저·실행계획·인덱스·조인 수행 원리)</td><td><b>DML · TCL · DDL · DCL</b></td></tr><tr><td>절차형 SQL</td><td>프로시저·사용자 정의 함수·트리거 출제</td><td><b>출제범위에서 제외</b></td></tr><tr><td>SQL 최적화 기본 원리</td><td>옵티마이저·실행계획·인덱스·조인 수행 원리 출제</td><td><b>출제범위에서 제외</b></td></tr><tr><td>단답형</td><td>단답형 10문항 이내 포함 50문항</td><td><b>단답형 폐지 — 선택형 50문항</b></td></tr><tr><td>문항 수·시간</td><td>50문항 · 90분</td><td><b>50문항 · 90분 (동일)</b></td></tr><tr><td>배점</td><td>1과목 20점 + 2과목 80점 · 문항당 2점</td><td><b>1과목 20점 + 2과목 80점 · 문항당 2점 (동일)</b></td></tr><tr><td>합격기준</td><td>총점 60점 이상 · 과목별 40% 미만 과락</td><td><b>총점 60점 이상 · 과목별 40% 미만 과락 (동일)</b></td></tr><tr><td>과락 계산</td><td>1과목 4문항·2과목 16문항 미만</td><td><b>1과목 8점(4문항)·2과목 32점(16문항) 미만 — 정확히 40%는 통과</b></td></tr><tr><td>집합 연산자</td><td>UNION·INTERSECT 중심</td><td><b>UNION · UNION ALL · INTERSECT · MINUS(EXCEPT) 모두 세부항목에 포함</b></td></tr><tr><td>Top N 쿼리</td><td>ROWNUM 위주</td><td><b>ROWNUM · ROW_NUMBER · RANK · FETCH FIRST까지 세부항목</b></td></tr><tr><td>PIVOT/UNPIVOT</td><td>세부항목에 없음</td><td><b>PIVOT 절과 UNPIVOT 절 세부항목</b></td></tr><tr><td>정규 표현식</td><td>세부항목에 없음</td><td><b>정규 표현식(REGEXP_LIKE 등) 세부항목</b></td></tr><tr><td>집합(set) 연산</td><td>세부항목에 없음</td><td><b>집합 연산자가 SQL 활용 세부항목으로 명시</b></td></tr><tr><td>표준 조인</td><td>SQL 활용에 표준조인</td><td><b>SQL 기본의 마지막 세부항목 ‘표준 조인’</b></td></tr><tr><td>DDL·DML·TCL·DCL</td><td>SQL 기본과 활용에 분산</td><td><b>관리 구문으로 묶어 2과목 주요항목</b></td></tr><tr><td>시험 일정</td><td>연 4회 · dataq.or.kr</td><td><b>연 4회 · 2026년 제60~63회 · 2027년 일정은 공고 후 확인</b></td></tr>
+  </table></div>
+<div class="tip"><b>특히 조심</b> — ① “단답형 10문항” ② “SQL 최적화 기본 원리(옵티마이저·인덱스)” ③ “절차형 SQL(프로시저·트리거)”은 <b>지금 출제범위가 아닙니다</b>.
+  반대로 <b>관리 구문(DML·TCL·DDL·DCL) · PIVOT/UNPIVOT · 정규표현식 · Top N · 집합 연산자</b>는 새로 들어온 범위입니다.</div>
+</div>
+</section>
+<section class="page" id="p34" data-toc="15">
+<div class="ptitle"><span class="p1">함정 24 — 점수가 갈리는 지점</span><span class="p2">35 / 48</span></div>
+<div class="sec">
+<h2>함정 24 — 점수가 갈리는 지점</h2>
+<p class="lead">아는 내용인데도 틀리는 이유는 대부분 <b>NULL · 순서 · 과목의 경계</b>가 바뀐 보기 때문입니다. 아래 24개는 SQLD에서 실제로 자주 나오는 함정입니다.</p>
+<ol>
+    <li>COUNT(*)는 NULL을 포함, COUNT(컬럼)은 NULL을 제외 — 표본 COUNT(*)=14, COUNT(comm)=4</li><li>AVG(comm)은 NULL 10행을 빼고 4행 평균 550 — NVL(comm,0)으로 바꾸면 157.14</li><li>NOT IN 목록에 NULL이 하나라도 있으면 결과는 0행 (deptno NOT IN (10,20,NULL))</li><li>NULL 비교는 = NULL이 아니라 IS NULL — = NULL은 0행</li><li>Oracle에 ISNULL 함수는 없다 — NVL·NVL2·COALESCE</li><li>DECODE는 NULL=NULL을 참으로 처리, CASE는 WHEN col IS NULL을 써야 한다</li><li>GROUP BY에 없는 컬럼을 SELECT하면 오류(ORA-00979) — 그룹 컬럼·집계 함수만</li><li>집계 함수는 WHERE에 쓸 수 없다 — 그룹 조건은 HAVING</li><li>ORDER BY는 SELECT 다음에 실행 — SELECT 별칭·컬럼 번호를 쓸 수 있다(WHERE는 불가)</li><li>Oracle ORDER BY 기본 NULL 순서: ASC는 NULLS LAST, DESC는 NULLS FIRST</li><li>ORDER BY comm DESC 첫 행은 NULL — 1등을 보려면 NULLS LAST</li><li>조인 조건을 빠뜨리면 카티션 곱 — EMP × DEPT = 56행, EMP × EMP = 196행</li><li>LEFT OUTER JOIN에서 오른쪽 테이블 조건을 WHERE에 쓰면 INNER JOIN처럼 걸러진다 — ON에 써야 한다</li><li>USING (deptno) 컬럼에 별칭을 붙이면 오류 · NATURAL JOIN은 이름이 같은 모든 컬럼을 조인</li><li>FULL OUTER JOIN은 Oracle (+) 표기로 쓸 수 없다</li><li>UNION은 중복 제거(정렬 비용), UNION ALL은 유지 — 컬럼 이름은 첫 SELECT 기준, ORDER BY는 마지막 한 번</li><li>ROLLUP(a,b)은 n+1=3그룹(13), CUBE(a,b)는 2ⁿ=4그룹(18), GROUPING SETS는 지정한 것만(8)</li><li>GROUPING(col)=1은 그 컬럼이 그룹에 쓰이지 않은 소계 행 — GROUPING(job)=1이 부서 소계</li><li>RANK는 동순위 다음 순위를 건너뛴다(3,000 → 2, 2,975 → 4) — DENSE_RANK는 3, ROW_NUMBER는 2·3</li><li>윈도우 함수는 WHERE에 쓸 수 없다 — 인라인 뷰로 감싼 뒤 거른다</li><li>ROWNUM을 정렬 전에 쓰면 엉뚱한 3행이 잘린다 — 인라인 뷰에서 ORDER BY 후 ROWNUM · ROWNUM > 1 조건은 0행</li><li>계층형 질의 PRIOR 방향: CONNECT BY PRIOR empno = mgr (부모→자식), PRIOR mgr = empno (자식→부모)</li><li>TRUNCATE는 DDL — 자동 COMMIT · ROLLBACK 불가 · 시퀀스 값도 되돌아가지 않는다 (DELETE는 DML · ROLLBACK 가능)</li><li>DDL(CREATE·ALTER·DROP·RENAME·TRUNCATE)은 실행 즉시 자동 COMMIT — SAVEPOINT로 되돌릴 수 없다</li>
+  </ol>
+<div class="tip"><b>보기 읽는 법</b> — ① “옳지 않은 것은”을 표시한다 ② NULL이 들어가는 순간 COUNT·NOT IN·ORDER BY를 의심한다
+  ③ 순위 함수는 RANK와 DENSE_RANK를 바꿔 본다 ④ “항상·반드시”가 들어간 보기는 의심한다.</div>
+</div>
+</section>
+<section class="page" id="p35" data-toc="16">
+<div class="ptitle"><span class="p1">시험장 직전 10분 초압축 암기표</span><span class="p2">36 / 48</span></div>
+<div class="memo">
+<div class="memo-head">
+    <div class="memo-label">LAST 10 MINUTES · 시험장에서 이 두 쪽만</div>
+    <h2>시험장 직전 10분 초압축 암기표</h2>
+    <p>50문항 · 90분 · 60점(30문항) 이상 · 과목별 40% 미만 과락 · dataq.or.kr 2026-12-17 기준</p>
+  </div>
+<div class="memo-grid">
+    <div class="memo-col">
+      <h3>① 시험 숫자</h3>
+      <ul>
+        <li>1과목 <b>10문항 20점</b> · 2과목 <b>40문항 80점</b> · <b>90분</b></li>
+        <li>합격 <b>60점 = 30문항</b> · 과락 1과목 <b>8점(4문항)</b> · 2과목 <b>32점(16문항)</b></li>
+        <li>응시료 <b>50,000원</b> · 연 4회 · 유효 <b>2년</b></li>
+        <li>2024년 제52회부터 <b>단답형 폐지 · 선택형 50문항</b></li>
+        <li>2과목 주요항목 = SQL 기본 / SQL 활용 / <b>관리 구문</b></li>
+      </ul>
+      <h3>② 표본 EMP 숫자</h3>
+      <ul>
+        <li>COUNT(*)=<b>14</b> · COUNT(comm)=<b>4</b> · NULL 10행</li>
+        <li>SUM(sal)=<b>29,025</b> · AVG(sal)=<b>2,073.21</b> · AVG(comm)=<b>550</b></li>
+        <li>MAX=<b>5,000</b>(KING) · MIN=<b>800</b>(SMITH)</li>
+        <li>부서 10: 3명·8,750 / 20: 5명·10,875 / 30: 6명·9,400</li>
+        <li>직무 CLERK 4 · SALESMAN 4 · MANAGER 3 · ANALYST 2 · PRESIDENT 1</li>
+      </ul>
+      <h3>③ NULL</h3>
+      <ul>
+        <li>COUNT(*) 포함 / COUNT(col) 제외</li>
+        <li>NULL 비교는 <b>IS NULL</b> · NOT IN에 NULL → <b>0행</b></li>
+        <li>NVL · NVL2 · NULLIF · COALESCE (ISNULL 없음)</li>
+        <li>DECODE는 NULL=NULL 참 · CASE는 IS NULL</li>
+      </ul>
+    </div>
+    <div class="memo-col">
+      <h3>④ 순위·윈도우</h3>
+      <ul>
+        <li>3,000 두 행 → ROW_NUMBER 2·3 / RANK 2 / DENSE_RANK 2</li>
+        <li>2,975 → RANK <b>4</b> / DENSE_RANK <b>3</b></li>
+        <li>NTILE(4) → 4·4·3·3</li>
+        <li>윈도우 함수는 WHERE에 쓸 수 없다</li>
+        <li>Oracle ORDER BY NULL: ASC 마지막 · DESC 먼저</li>
+      </ul>
+      <h3>⑤ 그룹 함수·집합</h3>
+      <ul>
+        <li>ROLLUP n+1 (13) · CUBE 2ⁿ (18) · GROUPING SETS (8)</li>
+        <li>GROUPING(col)=1 → 소계 행</li>
+        <li>UNION 4행 · UNION ALL 18행 · INTERSECT 3행 · MINUS 40</li>
+        <li>집합 연산자: 컬럼 수·타입 일치, ORDER BY는 마지막 한 번</li>
+      </ul>
+      <h3>⑥ 관리 구문</h3>
+      <ul>
+        <li>DDL(CREATE·ALTER·DROP·RENAME·<b>TRUNCATE</b>) = <b>자동 COMMIT</b></li>
+        <li>DML(INSERT·UPDATE·DELETE·MERGE) = ROLLBACK 가능</li>
+        <li>SAVEPOINT → ROLLBACK TO s (그 이후만 취소)</li>
+        <li>GRANT · REVOKE · WITH GRANT OPTION · ROLE</li>
+        <li>PK·UNIQUE는 NOT NULL 차이 — UNIQUE는 NULL 허용</li>
+      </ul>
+    </div>
+  </div>
+<div class="tip" style="margin-top:5mm"><b>마지막 60초</b> — ① 답안 번호가 밀리지 않았는지 ② “옳지 않은 것” 표시 ③ 빈 문항 없는지.
+  모르면 찍고 넘어갑니다. <b>30문항</b>이면 합격, 1과목에서 <b>4문항</b>은 반드시 챙깁니다.</div>
+</div>
+</section>
+<section class="page" id="p36" data-toc="17">
+<div class="ptitle"><span class="p1">오프라인 CBT 60문항 사용법</span><span class="p2">37 / 48</span></div>
+<div class="sec">
+<h2>오프라인 CBT 60문항 사용법</h2>
+<p class="lead">ZIP 안의 <b>SQLD_CBT_60문항.html</b> 하나로 작동합니다. 인터넷·설치가 필요 없습니다.</p>
+<div class="steps">PC · 파일을 더블클릭하면 기본 브라우저에서 열립니다
+폰 · 파일을 내려받아 '브라우저로 열기' (카카오톡 미리보기에서는 작동하지 않을 수 있습니다)
+안드로이드 · Chrome 주소창에 file:/// 입력 → 다운로드 폴더에서 파일 선택
+아이폰 · 파일 앱에서 HTML을 길게 눌러 '공유 → Chrome에서 열기'</div>
+<div class="tw"><table class="t c3">
+    <tr><th>기능</th><th>이렇게</th><th>학습 효과</th></tr>
+    <tr><td>실전 모의고사</td><td>‘실전 모의고사 시작’ → 60문항 · 60분 타이머</td><td>실제 시험(50문항 90분)의 시간 감각</td></tr>
+    <tr><td>즉시 채점</td><td>제출 → 점수·합격 여부</td><td>36문항(60점) + 과목별 40% 과락 판정</td></tr>
+    <tr><td>과목별 판정</td><td>1과목 12문항 20점 · 2과목 48문항 80점</td><td>1과목 5문항·2과목 20문항 미달이면 과락</td></tr>
+    <tr><td>자동 오답노트</td><td>틀린 문제 자동 저장 → ‘틀린 문제만 풀기’</td><td>맞히면 자동 삭제</td></tr>
+    <tr><td>영역 연습</td><td>6영역(6 · 6 · 12 · 12 · 12 · 12문항)</td><td>약한 영역만 집중</td></tr>
+    <tr><td>이어풀기</td><td>창을 닫아도 기록 유지</td><td>끊겨도 다시 시작</td></tr>
+    <tr><td>해설·근거</td><td>문항마다 정답·해설·출제기준 항목</td><td>왜 틀렸는지 확인</td></tr>
+  </table></div>
+<p class="note"><b>왜 60문항인가요?</b> 실제 시험은 50문항(1과목 10 · 2과목 40)이지만, 이 책의 모의고사는 <b>1과목 12문항(20점) + 2과목 48문항(80점)</b>으로
+  실제 배점 비율 20:80을 그대로 지키면서 문제 수를 늘렸습니다. 문항당 1.6667점, 합격 36문항(60점), 과락은 1과목 5문항(8.33점) 미만·2과목 20문항(33.33점) 미만입니다.
+  기록은 그 브라우저에 저장됩니다. 시크릿 모드에서는 저장되지 않고, 홈 화면 맨 아래 ‘기록 초기화’로 지울 수 있습니다.
+  무료 체험판은 6영역에서 뽑은 <b>15문항 · 15분</b>(9문항 합격)입니다.</p>
+</div>
+</section>
+<section class="page" id="p37" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">38 / 48</span></div>
+<div class="sec">
+<h2>60문항 정답·해설</h2>
+<p class="lead">모든 문항에 <b>정답 · 해설 · 출제기준 근거</b>를 붙였습니다. 틀린 문항은 해설의 근거 항목을 본문에서 찾아 다시 읽으세요.
+  같은 유형이 다음 회차에 또 나옵니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>점수 구간</th><th>지금 상태</th><th>다음 한 주에 할 일</th></tr>
+    <tr><td>45문항 이상(75점~)</td><td>합격권. 실수만 줄이면 됩니다.</td><td>오답노트 + ‘함정 24’ + 10분 암기표 반복</td></tr>
+    <tr><td>36~44문항(60~73점)</td><td>합격선 근처. 과락 여부를 꼭 확인하세요.</td><td>틀린 <b>영역</b>의 PART를 다시 읽고 영역 연습</td></tr>
+    <tr><td>25~35문항(41~58점)</td><td>기본 개념이 끊겨 있습니다.</td><td>PART 4~6을 다시 읽고 표본 데이터로 SQL을 직접 써 보기</td></tr>
+    <tr><td>24문항 이하(40점~)</td><td>범위가 아직 낯설습니다.</td><td>‘핵심 정리 40선’부터 외우고 PART 1~3(1과목)으로 과락부터 막기</td></tr>
+  </table></div>
+<p class="note">정답 번호를 외우지 마세요. 이 책의 CBT는 보기 순서가 섞여 있어, 같은 문항도 다시 풀면 정답 번호가 달라집니다.</p>
+<span class="qnum">1.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 데이터 모델의 3요소로 가장 옳은 것은?</span>
+<div class="qch">① 엔터티, 속성, 식별자  ② 엔터티, 관계, 식별자  ③ 엔터티, 속성, 관계  ④ 속성, 관계, 식별자</div>
+<div class="qans">정답 ③ — 엔터티, 속성, 관계</div>
+<div class="qex">데이터 모델의 3요소는 엔터티(Entity), 속성(Attribute), 관계(Relationship)입니다. 식별자는 엔터티 인스턴스를 유일하게 구분하는 속성(집합)으로, 주식별자를 도출하는 개념입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 데이터모델의 이해]</div>
+<span class="qnum">2.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 데이터 모델링 3단계 중 개념적 모델링에서 주로 하는 일로 가장 옳은 것은?</span>
+<div class="qch">① 식별자와 정규화로 속성을 확정한다  ② DBMS에 맞추어 테이블·인덱스·파티션을 설계한다  ③ 반정규화로 조회 성능을 높인다  ④ 업무 중심으로 핵심 엔터티와 관계를 도출한다</div>
+<div class="qans">정답 ④ — 업무 중심으로 핵심 엔터티와 관계를 도출한다</div>
+<div class="qex">개념적 모델링은 업무 중심으로 엔터티와 관계만 도출합니다(속성·식별자·정규화는 논리적 모델링, DBMS 종속 설계·반정규화는 물리적 모델링).</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 데이터모델의 이해]</div>
+<span class="qnum">3.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 엔터티의 특징으로 옳지 않은 것은?</span>
+<div class="qch">① 다른 엔터티와의 관계는 없어도 엔터티가 될 수 있다  ② 반드시 해당 업무에서 필요하고 관리하고자 하는 정보여야 한다  ③ 유일한 식별자에 의해 식별이 가능해야 한다  ④ 영속적으로 존재하는 인스턴스의 집합이어야 한다</div>
+<div class="qans">정답 ① — 다른 엔터티와의 관계는 없어도 엔터티가 될 수 있다</div>
+<div class="qex">엔터티는 다른 엔터티와 최소 1개 이상의 관계가 있어야 합니다. 업무 필요성·유일성·영속성(2개 이상 인스턴스)·업무 프로세스 이용·속성 보유·관계는 모두 엔터티의 특징입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 엔터티]</div>
+<span class="qnum">4.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 엔터티를 발생시점에 따라 분류한 순서로 가장 옳은 것은?</span>
+<div class="qch">① 중심 엔터티 → 기본(기초) 엔터티 → 행위 엔터티  ② 기본(기초) 엔터티 → 중심 엔터티 → 행위 엔터티  ③ 행위 엔터티 → 중심 엔터티 → 기본(기초) 엔터티  ④ 기본(기초) 엔터티 → 행위 엔터티 → 중심 엔터티</div>
+<div class="qans">정답 ② — 기본(기초) 엔터티 → 중심 엔터티 → 행위 엔터티</div>
+<div class="qex">발생시점 기준으로는 기본(기초) 엔터티(사원·부서·고객·상품) → 중심 엔터티(주문·계약) → 행위 엔터티(주문목록·이력) 순서로 발생합니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 엔터티]</div>
+<span class="qnum">5.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 다른 속성의 값에서 계산되어 나온 결과를 저장한 속성(예: 급여의 연간 합계)은 속성 분류상 무엇인가?</span>
+<div class="qch">① 파생 속성  ② 기본 속성  ③ 설계 속성  ④ 단일 속성</div>
+<div class="qans">정답 ① — 파생 속성</div>
+<div class="qex">파생 속성은 다른 속성에서 계산된 값입니다. 업무에서 직접 추출하면 기본 속성, 모델링을 위해 새로 만든 코드·번호는 설계 속성입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 속성]</div>
+<span class="qnum">6.</span>
+<span class="qtext">[1과목 · 데이터 모델링의 이해 기초] 속성 하나가 가질 수 있는 값의 집합(자료형·길이·값 범위·형식 포함)을 뜻하는 용어는?</span>
+<div class="qch">① 인스턴스  ② 도메인  ③ 식별자  ④ 카디널리티</div>
+<div class="qans">정답 ② — 도메인</div>
+<div class="qex">도메인은 속성이 가질 수 있는 값의 집합입니다. 예를 들어 ‘성별’ 속성의 도메인은 M·F 같은 값의 집합입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 속성]</div>
+<span class="qnum">7.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] 부모 엔터티의 주식별자가 자식 엔터티의 주식별자 일부로 상속되는 관계를 ERD에서 표기하는 방법과 이름으로 가장 옳은 것은?</span>
+<div class="qch">① 점선 — 식별자 관계  ② 실선 — 비식별자 관계  ③ 점선 — 비식별자 관계  ④ 실선 — 식별자 관계</div>
+<div class="qans">정답 ④ — 실선 — 식별자 관계</div>
+</div>
+</section>
+<section class="page" id="p38" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">39 / 48</span></div>
+<div class="sec">
+<div class="qex">부모의 주식별자가 자식의 주식별자 일부가 되면 식별자 관계이며 ERD에서 실선으로 표기합니다. 비식별자 관계는 FK로만 사용하고 점선으로 표기합니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 관계 · 식별자]</div>
+<span class="qnum">8.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] 주식별자의 특징으로 옳지 않은 것은?</span>
+<div class="qch">① 값이 자주 바뀌어도 유일성만 지키면 된다  ② 인스턴스를 유일하게 구분해야 한다  ③ 속성을 하나라도 빼면 유일성이 깨지지 않아야 한다  ④ NULL이 될 수 없다</div>
+<div class="qans">정답 ① — 값이 자주 바뀌어도 유일성만 지키면 된다</div>
+<div class="qex">주식별자는 불변성(값이 변하지 않음)을 만족해야 합니다. 값이 바뀌면 참조 무결성이 깨지기 때문입니다. 유일성·최소성·불변성·존재성이 주식별자의 4가지 특징입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델링의 이해 — 식별자]</div>
+<span class="qnum">9.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] 제3정규형에서 제거하는 종속으로 가장 옳은 것은?</span>
+<div class="qch">① 부분 함수 종속  ② 다치 종속  ③ 이행 함수 종속  ④ 반복 그룹(다중값)</div>
+<div class="qans">정답 ③ — 이행 함수 종속</div>
+<div class="qex">제1정규형은 반복 그룹, 제2정규형은 부분 함수 종속, 제3정규형은 이행 함수 종속(A→B→C)을 제거합니다. 다치 종속은 제4정규형, 조인 종속은 제5정규형에서 제거합니다.</div>
+<div class="qref">근거: [1과목 데이터 모델과 SQL — 정규화]</div>
+<span class="qnum">10.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] NULL에 대한 설명으로 옳지 않은 것은?</span>
+<div class="qch">① COUNT(컬럼)은 NULL을 제외하고 행 수를 센다  ② NULL과 비교 연산을 하면 결과가 UNKNOWN이 된다  ③ NULL이 포함된 산술 연산의 결과는 NULL이다  ④ NULL은 0이나 공백 문자와 같은 값이다</div>
+<div class="qans">정답 ④ — NULL은 0이나 공백 문자와 같은 값이다</div>
+<div class="qex">NULL은 값이 없거나 알 수 없는 상태로 0·공백('')과 다릅니다. Oracle에서 ''도 NULL로 취급됩니다. NULL 비교는 = 대신 IS NULL을 사용합니다.</div>
+<div class="qref">근거: [1과목 데이터 모델과 SQL — Null 속성의 이해]</div>
+<span class="qnum">11.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] 트랜잭션의 특징(ACID)에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① 일관성 — 동시에 실행되는 트랜잭션이 서로 영향을 주지 않아야 한다  ② 원자성 — 트랜잭션의 작업은 전부 처리되거나 전부 취소되어야 한다  ③ 격리성 — 커밋된 결과는 영구히 반영되어야 한다  ④ 영속성 — 트랜잭션 전후에 데이터 무결성 제약이 유지되어야 한다</div>
+<div class="qans">정답 ② — 원자성 — 트랜잭션의 작업은 전부 처리되거나 전부 취소되어야 한다</div>
+<div class="qex">원자성=전부 또는 전무, 일관성=무결성 제약 유지, 격리성=동시 실행이 서로 영향 없음, 영속성=커밋 결과의 영구 반영입니다. 보기 ②는 격리성, ③은 영속성, ④는 일관성의 설명입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델과 SQL — 모델이 표현하는 트랜잭션의 이해]</div>
+<span class="qnum">12.</span>
+<span class="qtext">[1과목 · 관계·식별자와 데이터 모델과 SQL] 인조(대리)식별자에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① 주민등록번호처럼 업무에서 원래 의미를 가진 식별자이다  ② 항상 두 개 이상의 컬럼으로 구성된 복합키이다  ③ 업무적 의미가 없는 일련번호로, 본질식별자에 UNIQUE 제약을 걸지 않으면 중복 데이터가 저장될 수 있다  ④ 값이 자주 바뀌어 참조 무결성이 깨지기 쉽다</div>
+<div class="qans">정답 ③ — 업무적 의미가 없는 일련번호로, 본질식별자에 UNIQUE 제약을 걸지 않으면 중복 데이터가 저장될 수 있다</div>
+<div class="qex">인조식별자는 업무 의미가 없는 새 번호(단일 컬럼)로 불변성·유일성을 지키기 쉽지만, 본질식별자에 UNIQUE 제약을 걸지 않으면 같은 데이터가 중복 저장될 수 있습니다. 보기 ②는 본질식별자 설명입니다.</div>
+<div class="qref">근거: [1과목 데이터 모델과 SQL — 본질식별자 vs 인조식별자]</div>
+<span class="qnum">13.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] SELECT 문의 논리적 실행 순서로 가장 옳은 것은?</span>
+<div class="qch">① SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY  ② FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY  ③ WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY  ④ FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</div>
+<div class="qans">정답 ④ — FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</div>
+<div class="qex">SELECT 문은 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서로 실행됩니다. 그래서 WHERE에서는 SELECT의 별칭을 쓸 수 없고 ORDER BY에서는 쓸 수 있습니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — SELECT 문]</div>
+<span class="qnum">14.</span>
+</div>
+</section>
+<section class="page" id="p39" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">40 / 48</span></div>
+<div class="sec">
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP 테이블에서 다음 SQL의 실행 결과 행 수는?
+SELECT DISTINCT deptno, job FROM emp;</span>
+<div class="qch">① 3행  ② 9행  ③ 5행  ④ 14행</div>
+<div class="qans">정답 ② — 9행</div>
+<div class="qex">DISTINCT는 deptno 하나가 아니라 (deptno, job) 조합의 중복을 제거합니다. 표본 EMP의 조합은 9가지(10: CLERK·MANAGER·PRESIDENT / 20: ANALYST·CLERK·MANAGER / 30: CLERK·MANAGER·SALESMAN)로 9행입니다. deptno만 보면 3행, job만 보면 5행입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — SELECT 문]</div>
+<span class="qnum">15.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] Oracle에서 SELECT SUBSTR('ORACLE', -3, 2) FROM DUAL; 의 결과는?</span>
+<div class="qch">① 'AC'  ② 'CLE'  ③ 'LE'  ④ 'CL'</div>
+<div class="qans">정답 ④ — 'CL'</div>
+<div class="qex">SUBSTR의 시작 위치가 음수이면 문자열 끝에서부터 셉니다. 'ORACLE'의 뒤에서 3번째 글자는 C이고, 거기서부터 2글자이므로 'CL'입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">16.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] Oracle에서 SELECT INSTR('ORACLE', 'AC') FROM DUAL; 의 결과는?</span>
+<div class="qch">① 2  ② 4  ③ 3  ④ 0</div>
+<div class="qans">정답 ③ — 3</div>
+<div class="qex">INSTR(문자열, 찾을 문자열)은 찾는 문자열이 시작되는 위치를 1부터 셉니다. 'ORACLE'에서 'AC'는 O(1) R(2) A(3) C(4)이므로 A가 시작하는 3입니다. 없으면 0입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">17.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] Oracle에서 SELECT TRUNC(3.14159, 2) FROM DUAL; 의 결과는?</span>
+<div class="qch">① 3.15  ② 3.14  ③ 3.1  ④ 3</div>
+<div class="qans">정답 ② — 3.14</div>
+<div class="qex">TRUNC는 소수 둘째 자리 아래를 버리는 함수로 3.14입니다. 소수 첫째 자리까지 버리면(TRUNC(3.14159, 1)) 3.1, 자리 지정이 없으면(TRUNC(3.14159)) 3입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">18.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP에서 comm이 300인 행에 대해 Oracle에서 SELECT NVL2(comm, 'Y', 'N') FROM emp; 의 결과는?</span>
+<div class="qch">① 'N'  ② 'Y'  ③ 300  ④ NULL</div>
+<div class="qans">정답 ② — 'Y'</div>
+<div class="qex">NVL2(expr, expr1, expr2)는 expr이 NULL이 아니면 expr1, NULL이면 expr2를 돌려줍니다. comm=300은 NULL이 아니므로 'Y', comm이 NULL인 10행은 'N'입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">19.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP(comm은 4행에만 값이 있고 10행은 NULL)에서 SELECT AVG(comm) FROM emp; 의 결과는?</span>
+<div class="qch">① 157.14  ② 2200  ③ 550  ④ 0</div>
+<div class="qans">정답 ③ — 550</div>
+<div class="qex">AVG는 NULL을 제외하고 평균을 냅니다. 값이 있는 4행(300, 500, 1400, 0)의 합 2,200 ÷ 4 = 550입니다. NULL을 0으로 바꾼 AVG(NVL(comm,0))은 2,200 ÷ 14 = 157.14입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">20.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP에서 SELECT COUNT(*), COUNT(comm) FROM emp; 의 결과로 가장 옳은 것은?</span>
+<div class="qch">① 14, 4  ② 14, 14  ③ 4, 4  ④ 10, 4</div>
+<div class="qans">정답 ① — 14, 4</div>
+<div class="qex">COUNT(*)는 NULL을 포함한 전체 행 수(14), COUNT(comm)은 NULL을 제외한 값의 개수(4)입니다. 차이 10은 comm이 NULL인 행 수입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">21.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP에서 SELECT COUNT(*) FROM emp WHERE sal BETWEEN 1000 AND 2000; 의 결과는?</span>
+<div class="qch">① 7  ② 5  ③ 6  ④ 8</div>
+<div class="qans">정답 ③ — 6</div>
+<div class="qex">BETWEEN은 양 끝값을 포함합니다. sal 1000~2000: ADAMS(1100), MARTIN(1250), WARD(1250), MILLER(1300), TURNER(1500), ALLEN(1600)의 6명입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — WHERE 절]</div>
+<span class="qnum">22.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP에서 SELECT ename FROM emp WHERE ename LIKE '_A%' ORDER BY ename; 의 결과는?</span>
+</div>
+</section>
+<section class="page" id="p40" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">41 / 48</span></div>
+<div class="sec">
+<div class="qch">① ADAMS, ALLEN  ② SMITH, SCOTT  ③ MARTIN, WARD  ④ JAMES, MARTIN, WARD</div>
+<div class="qans">정답 ④ — JAMES, MARTIN, WARD</div>
+<div class="qex">LIKE에서 '_'는 정확히 한 글자, '%'는 0개 이상의 글자입니다. '_A%'는 두 번째 글자가 A인 이름으로 JAMES·MARTIN·WARD입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — WHERE 절]</div>
+<span class="qnum">23.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] 표본 EMP에서 SELECT COUNT(*) FROM emp WHERE deptno NOT IN (10, 20, NULL); 의 결과는?</span>
+<div class="qch">① 0  ② 6  ③ 4  ④ 14</div>
+<div class="qans">정답 ① — 0</div>
+<div class="qex">NOT IN 목록에 NULL이 있으면 모든 비교가 UNKNOWN이 되어 어떤 행도 조건을 만족하지 못합니다. 결과는 0행입니다. NOT IN 목록에는 NULL을 넣지 않아야 합니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — WHERE 절]</div>
+<span class="qnum">24.</span>
+<span class="qtext">[2과목 · SQL 기본 ① SELECT·함수·WHERE] Oracle에서 SELECT DECODE(NULL, NULL, '같음', '다름') FROM DUAL; 의 결과는?</span>
+<div class="qch">① '같음'  ② '다름'  ③ NULL  ④ 오류가 발생한다</div>
+<div class="qans">정답 ① — '같음'</div>
+<div class="qex">DECODE는 NULL과 NULL을 같은 값으로 처리하므로 '같음'을 돌려줍니다. 반면 CASE의 WHEN NULL = NULL은 UNKNOWN이라 참이 아니므로 IS NULL을 써야 합니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 함수]</div>
+<span class="qnum">25.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] Oracle에서 다음 SQL을 실행했을 때의 결과로 가장 옳은 것은?
+SELECT deptno, ename, COUNT(*) FROM emp GROUP BY deptno;</span>
+<div class="qch">① ORA-00979 오류 — GROUP BY에 없는 ename은 SELECT할 수 없다  ② 부서별로 첫 번째 사원의 이름이 함께 나온다  ③ ename이 NULL로 채워진 채 부서별 행 수가 나온다  ④ ename이 각각 나와 14행이 그대로 나온다</div>
+<div class="qans">정답 ① — ORA-00979 오류 — GROUP BY에 없는 ename은 SELECT할 수 없다</div>
+<div class="qex">GROUP BY를 사용하면 SELECT 목록에는 그룹 컬럼과 집계 함수만 올 수 있습니다. 그룹에 속하지 않은 ename을 그대로 쓰면 ORA-00979 오류가 납니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — GROUP BY, HAVING 절]</div>
+<span class="qnum">26.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP에서 SELECT deptno FROM emp GROUP BY deptno HAVING COUNT(*) >= 5 ORDER BY deptno; 의 결과는?</span>
+<div class="qch">① 10, 20  ② 30  ③ 10, 20, 30  ④ 20, 30</div>
+<div class="qans">정답 ④ — 20, 30</div>
+<div class="qex">부서별 인원은 10번 3명, 20번 5명, 30번 6명입니다. HAVING COUNT(*) >= 5를 만족하는 부서는 20번과 30번입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — GROUP BY, HAVING 절]</div>
+<span class="qnum">27.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] WHERE 절과 HAVING 절에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① WHERE에서 집계 함수를 사용할 수 있고, HAVING에서는 사용할 수 없다  ② WHERE은 그룹화 전에 행을 거르고, HAVING은 그룹화 후에 그룹을 거른다  ③ HAVING은 SELECT 다음에 실행되므로 SELECT의 별칭을 항상 사용할 수 있다  ④ WHERE과 HAVING은 실행 순서가 같으므로 서로 바꾸어 써도 결과가 같다</div>
+<div class="qans">정답 ② — WHERE은 그룹화 전에 행을 거르고, HAVING은 그룹화 후에 그룹을 거른다</div>
+<div class="qex">실행 순서는 FROM → WHERE(행 조건) → GROUP BY → HAVING(그룹 조건) → SELECT → ORDER BY입니다. 집계 함수는 WHERE에서 쓸 수 없고 HAVING에서 씁니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — GROUP BY, HAVING 절]</div>
+<span class="qnum">28.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP에서 Oracle 기준 SELECT ename FROM emp ORDER BY comm ASC; 의 첫 번째 행에 오는 사원은?</span>
+<div class="qch">① ALLEN  ② ADAMS  ③ MARTIN  ④ TURNER</div>
+<div class="qans">정답 ④ — TURNER</div>
+<div class="qex">Oracle은 ASC 정렬 시 NULL을 맨 마지막에 둡니다(NULLS LAST). comm이 NULL인 10명은 뒤로 가고, 값이 있는 0(TURNER) < 300(ALLEN) < 500(WARD) < 1400(MARTIN) 순서이므로 첫 행은 TURNER입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — ORDER BY 절]</div>
+<span class="qnum">29.</span>
+</div>
+</section>
+<section class="page" id="p41" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">42 / 48</span></div>
+<div class="sec">
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP에서 SELECT ename, sal FROM emp ORDER BY 2 DESC, 1; 의 첫 번째 행으로 가장 옳은 것은?</span>
+<div class="qch">① FORD, 3000  ② SCOTT, 3000  ③ SMITH, 800  ④ KING, 5000</div>
+<div class="qans">정답 ④ — KING, 5000</div>
+<div class="qex">ORDER BY 2 DESC는 SELECT 목록의 두 번째 컬럼(sal) 내림차순, 1은 동률일 때 첫 컬럼(ename) 오름차순입니다. sal 최댓값은 KING의 5,000입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — ORDER BY 절]</div>
+<span class="qnum">30.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] Oracle에서 실행했을 때 오류가 발생하는 SQL은?</span>
+<div class="qch">① SELECT ename AS n FROM emp ORDER BY n;  ② SELECT deptno, COUNT(*) c FROM emp GROUP BY deptno ORDER BY c DESC;  ③ SELECT ename AS n FROM emp WHERE n = 'KING';  ④ SELECT MOD(sal, 1000) FROM emp ORDER BY 1;</div>
+<div class="qans">정답 ③ — SELECT ename AS n FROM emp WHERE n = 'KING';</div>
+<div class="qex">WHERE은 SELECT보다 먼저 실행되므로 SELECT에서 정한 별칭 n을 WHERE에서 사용할 수 없습니다(ORA-00904). ORDER BY는 SELECT 다음이라 별칭·컬럼 번호를 쓸 수 있습니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — ORDER BY 절]</div>
+<span class="qnum">31.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP(14행)와 DEPT(4행)에서 SELECT COUNT(*) FROM emp CROSS JOIN dept; 의 결과는?</span>
+<div class="qch">① 56  ② 14  ③ 4  ④ 196</div>
+<div class="qans">정답 ① — 56</div>
+<div class="qex">CROSS JOIN은 조인 조건이 없는 카티션 곱으로 14 × 4 = 56행입니다. emp끼리 조인 조건 없이 붙이면 14 × 14 = 196행이 됩니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 조인]</div>
+<span class="qnum">32.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP·DEPT에서 다음 SQL의 실행 결과에 대한 설명으로 가장 옳은 것은?
+SELECT d.deptno, COUNT(e.empno) FROM dept d LEFT JOIN emp e ON d.deptno = e.deptno GROUP BY d.deptno ORDER BY d.deptno;</span>
+<div class="qch">① 3행만 나오고 deptno 40은 결과에서 빠진다  ② 14행이 나오고 deptno 40의 COUNT는 1이다  ③ 4행이 나오고, deptno 40(OPERATIONS)의 COUNT는 0이다  ④ deptno 40의 COUNT는 NULL로 나온다</div>
+<div class="qans">정답 ③ — 4행이 나오고, deptno 40(OPERATIONS)의 COUNT는 0이다</div>
+<div class="qex">LEFT OUTER JOIN은 왼쪽(DEPT) 기준이므로 사원이 없는 40번 부서도 한 행 포함됩니다. COUNT(e.empno)는 NULL을 세지 않으므로 0이 됩니다(COUNT(*)였다면 1).</div>
+<div class="qref">근거: [2과목 SQL 기본 — 조인 · 표준 조인]</div>
+<span class="qnum">33.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP·SALGRADE에서 등가가 아닌 BETWEEN 조인으로 등급을 매길 때, 3등급(1401~2000)에 해당하는 사원은 몇 명인가?</span>
+<div class="qch">① 3명  ② 2명  ③ 5명  ④ 1명</div>
+<div class="qans">정답 ② — 2명</div>
+<div class="qex">3등급 1401~2000에는 ALLEN(1600), TURNER(1500) 2명입니다. 1등급 3명(SMITH·JAMES·ADAMS), 2등급 3명(MARTIN·WARD·MILLER), 4등급 5명, 5등급 1명(KING)입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 조인]</div>
+<span class="qnum">34.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표본 EMP에서 SELECT e.ename FROM emp e JOIN emp m ON e.mgr = m.empno WHERE m.ename = 'KING' ORDER BY e.ename; 의 결과는?</span>
+<div class="qch">① SCOTT, FORD, ADAMS  ② BLAKE, CLARK, JONES  ③ ALLEN, WARD, MARTIN  ④ KING</div>
+<div class="qans">정답 ② — BLAKE, CLARK, JONES</div>
+<div class="qex">같은 테이블을 별칭 두 개로 조인한 셀프 조인입니다. KING(7839)을 mgr로 가진 사원은 JONES(7566), BLAKE(7698), CLARK(7782)입니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 조인]</div>
+<span class="qnum">35.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] 표준 조인(NATURAL JOIN · USING · ON)에 대한 설명으로 옳지 않은 것은?</span>
+</div>
+</section>
+<section class="page" id="p42" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">43 / 48</span></div>
+<div class="sec">
+<div class="qch">① USING 절에 사용한 컬럼에 별칭을 붙여 SELECT하여도 오류가 나지 않는다  ② NATURAL JOIN은 이름이 같은 모든 컬럼을 조인 조건으로 사용한다  ③ USING 절에는 괄호 안에 조인할 같은 이름의 컬럼을 지정한다  ④ 이름은 같아도 데이터 타입이 다르면 NATURAL JOIN에서 오류가 발생한다</div>
+<div class="qans">정답 ① — USING 절에 사용한 컬럼에 별칭을 붙여 SELECT하여도 오류가 나지 않는다</div>
+<div class="qex">USING 절에 사용한 컬럼에 별칭을 붙여 SELECT하면 오류(ORA-25154)가 납니다. NATURAL JOIN은 이름이 같은 모든 컬럼을 사용하며, 같은 이름 컬럼이 없으면 카티션 곱이 됩니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 표준 조인]</div>
+<span class="qnum">36.</span>
+<span class="qtext">[2과목 · SQL 기본 ② GROUP BY·ORDER BY·조인] Oracle에서 SELECT d.deptno, e.ename FROM dept d, emp e WHERE d.deptno = e.deptno(+); 의 결과에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① 사원이 없는 부서 40은 결과에서 빠진다  ② 사원이 있는 14행만 나온다  ③ 사원이 없는 부서 40도 한 행 포함된다 — 외부 조인의 기준은 dept이다  ④ 조인 조건이 잘못되어 오류가 발생한다</div>
+<div class="qans">정답 ③ — 사원이 없는 부서 40도 한 행 포함된다 — 외부 조인의 기준은 dept이다</div>
+<div class="qex">(+)는 붙은 쪽이 부족한 쪽(emp)이고 반대쪽(dept)이 기준입니다. dept의 모든 부서가 출력되고 사원이 없는 40번 부서는 e.ename이 NULL로 나옵니다.</div>
+<div class="qref">근거: [2과목 SQL 기본 — 조인]</div>
+<span class="qnum">37.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP·DEPT에서 SELECT COUNT(*) FROM dept d WHERE EXISTS (SELECT 1 FROM emp e WHERE e.deptno = d.deptno); 의 결과는?</span>
+<div class="qch">① 4  ② 14  ③ 3  ④ 0</div>
+<div class="qans">정답 ③ — 3</div>
+<div class="qex">EXISTS는 서브쿼리 결과가 존재하는지만 판단합니다. 사원이 있는 부서는 10·20·30번 3개이며, 사원이 없는 40번은 제외됩니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 서브쿼리]</div>
+<span class="qnum">38.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT COUNT(*) FROM emp WHERE sal > ALL (SELECT sal FROM emp WHERE deptno = 30); 의 결과는?</span>
+<div class="qch">① 4  ② 12  ③ 6  ④ 2</div>
+<div class="qans">정답 ① — 4</div>
+<div class="qex">> ALL은 서브쿼리의 최댓값보다 크다는 뜻입니다. 30번 부서 급여의 최댓값은 2,850(BLAKE)이므로 5,000(KING)·2,975(JONES)·3,000(SCOTT)·3,000(FORD)의 4명입니다. > ANY(최솟값 950보다 큼)라면 12명입니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 서브쿼리]</div>
+<span class="qnum">39.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT COUNT(*) FROM emp e WHERE sal > (SELECT AVG(sal) FROM emp x WHERE x.deptno = e.deptno); 의 결과는?</span>
+<div class="qch">① 6  ② 12  ③ 1  ④ 8</div>
+<div class="qans">정답 ① — 6</div>
+<div class="qex">바깥 행의 부서(deptno)를 안쪽에서 참조하는 상호연관 서브쿼리입니다. 부서 평균은 10번 2,916.67, 20번 2,175, 30번 1,566.67입니다. 10번 KING(5000), 20번 JONES(2975)·SCOTT(3000)·FORD(3000), 30번 BLAKE(2850)·ALLEN(1600)의 6명이 자기 부서 평균보다 많습니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 서브쿼리]</div>
+<span class="qnum">40.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP(14행)·DEPT(4행)에서 SELECT COUNT(*) FROM (SELECT deptno FROM emp UNION ALL SELECT deptno FROM dept); 의 결과는?</span>
+<div class="qch">① 4  ② 14  ③ 18  ④ 15</div>
+<div class="qans">정답 ③ — 18</div>
+<div class="qex">UNION ALL은 중복을 제거하지 않고 위아래로 이어 붙입니다. 14행 + 4행 = 18행입니다. UNION이었다면 중복이 제거되어 10·20·30·40의 4행이 됩니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 집합 연산자]</div>
+<span class="qnum">41.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT deptno, job, SUM(sal) FROM emp GROUP BY ROLLUP(deptno, job); 이 만들어 내는 그룹의 수는?</span>
+<div class="qch">① 18  ② 13  ③ 9  ④ 12</div>
+<div class="qans">정답 ② — 13</div>
+</div>
+</section>
+<section class="page" id="p43" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">44 / 48</span></div>
+<div class="sec">
+<div class="qex">ROLLUP(deptno, job)은 (deptno, job) 9그룹 + deptno 소계 3그룹 + 전체 합계 1그룹으로 n+1 구조인 13그룹을 만듭니다. CUBE(deptno, job)라면 직무 소계 5그룹이 더해져 18그룹입니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 그룹 함수]</div>
+<span class="qnum">42.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT deptno, job, SUM(sal) FROM emp GROUP BY CUBE(deptno, job); 이 만들어 내는 그룹의 수는?</span>
+<div class="qch">① 13  ② 18  ③ 9  ④ 16</div>
+<div class="qans">정답 ② — 18</div>
+<div class="qex">CUBE(deptno, job)은 (deptno, job) 9 + deptno 소계 3 + job 소계 5 + 전체 1 = 18그룹으로 2<sup>2</sup> 조합을 모두 만듭니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 그룹 함수]</div>
+<span class="qnum">43.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT ename, sal, RANK() OVER (ORDER BY sal DESC) rk, DENSE_RANK() OVER (ORDER BY sal DESC) dr FROM emp; 를 실행할 때 sal이 2,975인 JONES 행의 (rk, dr)은?</span>
+<div class="qch">① (3, 3)  ② (4, 4)  ③ (2, 3)  ④ (4, 3)</div>
+<div class="qans">정답 ④ — (4, 3)</div>
+<div class="qex">5,000(KING)이 1위, 3,000(SCOTT·FORD)이 공동 2위입니다. RANK는 동순위 다음 순위를 건너뛰어 2,975는 4위이고, DENSE_RANK는 건너뛰지 않아 3위입니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 윈도우 함수]</div>
+<span class="qnum">44.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT ename, SUM(sal) OVER (ORDER BY sal DESC, ename ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) cum FROM emp; 를 실행할 때 3번째 행(SCOTT)의 cum 값은?</span>
+<div class="qch">① 8000  ② 11000  ③ 13975  ④ 29025</div>
+<div class="qans">정답 ② — 11000</div>
+<div class="qex">정렬 순서는 KING(5000) → FORD(3000) → SCOTT(3000) → JONES(2975)…입니다. 누적합은 5,000 + 3,000 + 3,000 = 11,000이고, 4번째 JONES에서 13,975, 마지막 행에서 29,025가 됩니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 윈도우 함수]</div>
+<span class="qnum">45.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 SELECT ename FROM (SELECT ename, RANK() OVER (ORDER BY sal DESC) rk FROM emp) WHERE rk <= 3; 의 결과로 가장 옳은 것은?</span>
+<div class="qch">① KING, FORD, SCOTT, JONES — 4명  ② KING, FORD — 2명  ③ KING, FORD, SCOTT — 3명  ④ 14명 모두</div>
+<div class="qans">정답 ③ — KING, FORD, SCOTT — 3명</div>
+<div class="qex">RANK 기준 1위 KING(5,000), 공동 2위 SCOTT·FORD(3,000), 2,975의 JONES는 RANK 4로 제외되어 3명입니다. DENSE_RANK <= 3이면 JONES가 포함되어 4명이 됩니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — Top N 쿼리]</div>
+<span class="qnum">46.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 Oracle의 계층형 질의 START WITH mgr IS NULL CONNECT BY PRIOR empno = mgr 을 실행할 때, 최대 LEVEL과 전체 행 수는?</span>
+<div class="qch">① 최대 LEVEL 4 · 14행  ② 최대 LEVEL 3 · 14행  ③ 최대 LEVEL 4 · 13행  ④ 최대 LEVEL 5 · 14행</div>
+<div class="qans">정답 ① — 최대 LEVEL 4 · 14행</div>
+<div class="qex">루트 KING(LEVEL 1) → JONES·BLAKE·CLARK(2) → SCOTT·FORD·ALLEN·WARD·MARTIN·TURNER·JAMES·MILLER(3) → ADAMS·SMITH(4)입니다. 최대 LEVEL 4, 행은 1+3+8+2=14행입니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 계층형 질의와 셀프 조인]</div>
+<span class="qnum">47.</span>
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] 표본 EMP에서 직무를 행, 부서를 열로 PIVOT(COUNT(*) FOR deptno IN (10, 20, 30)) 한 결과의 CLERK 행에서 (10번, 20번, 30번) 값은?</span>
+<div class="qch">① 2, 1, 1  ② 1, 1, 2  ③ 4, 0, 0  ④ 1, 2, 1</div>
+<div class="qans">정답 ④ — 1, 2, 1</div>
+<div class="qex">CLERK 사원은 MILLER(10번) 1명, SMITH·ADAMS(20번) 2명, JAMES(30번) 1명으로 (1, 2, 1)입니다. PIVOT은 행을 열로 바꾸며 집계 함수와 함께 씁니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — PIVOT 절과 UNPIVOT 절]</div>
+<span class="qnum">48.</span>
+</div>
+</section>
+<section class="page" id="p44" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">45 / 48</span></div>
+<div class="sec">
+<span class="qtext">[2과목 · SQL 활용 (서브쿼리·집합·그룹·윈도우·계층)] Oracle에서 SELECT REGEXP_COUNT('A1B2C3', '[0-9]') FROM DUAL; 의 결과는?</span>
+<div class="qch">① 2  ② 6  ③ 0  ④ 3</div>
+<div class="qans">정답 ④ — 3</div>
+<div class="qex">[0-9]는 숫자 한 글자와 일치하는 패턴입니다. 'A1B2C3'에서 숫자는 1, 2, 3의 3개이므로 결과는 3입니다. 전체 6글자가 매칭되는 것은 아무 문자나 일치하는 '.'을 쓴 경우입니다.</div>
+<div class="qref">근거: [2과목 SQL 활용 — 정규 표현식]</div>
+<span class="qnum">49.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] INSERT 문에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① INSERT 문은 한 번의 실행으로 한 행만 입력할 수 있다  ② 컬럼 목록을 생략하면 VALUES 절도 생략해도 된다  ③ INSERT INTO ... SELECT 문을 이용하면 한 번에 여러 행을 입력할 수 있다  ④ INSERT의 VALUES 절에는 서브쿼리를 사용할 수 없다</div>
+<div class="qans">정답 ③ — INSERT INTO ... SELECT 문을 이용하면 한 번에 여러 행을 입력할 수 있다</div>
+<div class="qex">INSERT INTO 대상 (컬럼...) SELECT ... 는 조회 결과를 한 번에 여러 행으로 입력할 수 있습니다. 컬럼 목록을 생략하면 모든 컬럼에 순서대로 값을 넣어야 하고, VALUES에는 스칼라 서브쿼리를 쓸 수 있습니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DML]</div>
+<span class="qnum">50.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] 표본 EMP(14행, comm이 NULL인 행 10개, 값이 있는 행 4개)에서 Oracle 기준 UPDATE emp SET comm = 0; 을 실행하면 어떻게 되는가?</span>
+<div class="qch">① comm이 NULL인 10행을 포함해 14행 모두 0이 된다  ② comm이 NULL인 10행만 0이 된다  ③ comm에 값이 있던 4행만 0이 된다  ④ 오류가 나고 아무 행도 바뀌지 않는다</div>
+<div class="qans">정답 ① — comm이 NULL인 10행을 포함해 14행 모두 0이 된다</div>
+<div class="qex">UPDATE에 WHERE 절이 없으면 테이블의 모든 행이 갱신됩니다. 14행 모두 comm이 0이 되고, DML이므로 COMMIT 전에는 ROLLBACK할 수 있습니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DML]</div>
+<span class="qnum">51.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] TRUNCATE TABLE과 DELETE 문에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① TRUNCATE는 DML이므로 ROLLBACK으로 되돌릴 수 있다  ② TRUNCATE는 DDL이므로 실행 즉시 자동 COMMIT되고 ROLLBACK할 수 없다  ③ DELETE는 WHERE 절을 쓸 수 없다  ④ TRUNCATE는 시퀀스의 현재 값을 초기화한다</div>
+<div class="qans">정답 ② — TRUNCATE는 DDL이므로 실행 즉시 자동 COMMIT되고 ROLLBACK할 수 없다</div>
+<div class="qex">TRUNCATE는 DDL로 자동 COMMIT되어 ROLLBACK이 불가능하고 저장공간을 해제해 빠릅니다. 시퀀스 값은 되돌아가지 않습니다. DELETE는 DML로 WHERE 조건을 쓸 수 있고 ROLLBACK이 가능합니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DDL · DML]</div>
+<span class="qnum">52.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] MERGE 문에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① ON 조건에 일치하는 행은 WHEN MATCHED, 일치하지 않는 행은 WHEN NOT MATCHED 절이 수행된다  ② ON 조건에 일치하는 행은 항상 INSERT된다  ③ MERGE는 데이터를 삭제하는 문장만 수행할 수 있다  ④ MERGE의 ON 절에는 조인 조건을 쓰지 않는다</div>
+<div class="qans">정답 ① — ON 조건에 일치하는 행은 WHEN MATCHED, 일치하지 않는 행은 WHEN NOT MATCHED 절이 수행된다</div>
+<div class="qex">MERGE는 대상 테이블과 원천 데이터를 ON 조건으로 비교해 일치하면 UPDATE(DELETE도 가능), 일치하지 않으면 INSERT를 한 번에 수행합니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DML]</div>
+<span class="qnum">53.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] 다음과 같이 실행했을 때 COMMIT 후 데이터 상태로 가장 옳은 것은?
+UPDATE emp SET sal = 4000 WHERE empno = 7369;
+SAVEPOINT s1;
+DELETE FROM emp WHERE empno = 7934;
+ROLLBACK TO s1;
+COMMIT;</span>
+<div class="qch">① SMITH의 급여 변경과 MILLER의 삭제가 모두 취소된다  ② SMITH의 급여 변경은 취소되고, MILLER의 삭제는 반영된다  ③ SMITH(7369)의 급여 4000은 반영되고, MILLER(7934)의 삭제는 취소된다  ④ SMITH의 급여 변경과 MILLER의 삭제가 모두 반영된다</div>
+<div class="qans">정답 ③ — SMITH(7369)의 급여 4000은 반영되고, MILLER(7934)의 삭제는 취소된다</div>
+</div>
+</section>
+<section class="page" id="p45" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">46 / 48</span></div>
+<div class="sec">
+<div class="qex">ROLLBACK TO SAVEPOINT s1은 s1 이후의 변경(DELETE)만 취소하고, s1 이전의 변경(UPDATE)은 그대로 둡니다. 이후 COMMIT하면 UPDATE만 반영됩니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — TCL]</div>
+<span class="qnum">54.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] Oracle에서 실행하자마자 자동으로 COMMIT되는 문장들의 묶음은?</span>
+<div class="qch">① INSERT INTO t VALUES (1); / UPDATE t SET c = 1;  ② DELETE FROM t; / MERGE INTO ...;  ③ SAVEPOINT s1; / ROLLBACK TO s1;  ④ TRUNCATE TABLE t; / ALTER TABLE t ADD (c NUMBER);</div>
+<div class="qans">정답 ④ — TRUNCATE TABLE t; / ALTER TABLE t ADD (c NUMBER);</div>
+<div class="qex">CREATE·ALTER·DROP·TRUNCATE·RENAME 같은 DDL은 실행 즉시 자동 COMMIT됩니다. INSERT·UPDATE·DELETE·MERGE 같은 DML은 자동 COMMIT되지 않으며 COMMIT/ROLLBACK으로 확정·취소합니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — TCL · DDL]</div>
+<span class="qnum">55.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] Oracle에서 트랜잭션이 시작되는 시점으로 가장 옳은 것은?</span>
+<div class="qch">① BEGIN TRANSACTION 문을 반드시 실행해야 시작된다  ② 첫 번째 DML 문이 실행될 때 자동으로 시작된다  ③ COMMIT 문을 실행할 때 시작된다  ④ 데이터베이스에 접속하자마자 시작된다</div>
+<div class="qans">정답 ② — 첫 번째 DML 문이 실행될 때 자동으로 시작된다</div>
+<div class="qex">Oracle은 첫 DML(INSERT·UPDATE·DELETE·MERGE)이 실행될 때 트랜잭션이 자동으로 시작됩니다. BEGIN TRANSACTION은 SQL Server의 방식입니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — TCL]</div>
+<span class="qnum">56.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] 기존 테이블 emp2에 컬럼 comm을 추가하고 ename 컬럼의 길이를 늘리는 Oracle DDL로 가장 옳은 것은?</span>
+<div class="qch">① ALTER TABLE emp2 ADD (comm NUMBER(7,2)); 그리고 ALTER TABLE emp2 MODIFY (ename VARCHAR2(30));  ② ALTER TABLE emp2 INSERT (comm NUMBER(7,2)); 그리고 ALTER TABLE emp2 UPDATE (ename VARCHAR2(30));  ③ UPDATE TABLE emp2 ADD comm NUMBER(7,2); 그리고 UPDATE TABLE emp2 MODIFY ename VARCHAR2(30);  ④ ALTER TABLE emp2 ADD COLUMN comm NUMBER(7,2); 그리고 ALTER TABLE emp2 CHANGE ename VARCHAR2(30);</div>
+<div class="qans">정답 ① — ALTER TABLE emp2 ADD (comm NUMBER(7,2)); 그리고 ALTER TABLE emp2 MODIFY (ename VARCHAR2(30));</div>
+<div class="qex">Oracle에서 컬럼 추가는 ALTER TABLE ... ADD (컬럼 타입), 타입·길이 변경은 ALTER TABLE ... MODIFY (컬럼 타입)입니다. ADD COLUMN·CHANGE는 Oracle 문법이 아닙니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DDL]</div>
+<span class="qnum">57.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] PRIMARY KEY 제약과 UNIQUE 제약에 대한 설명으로 가장 옳은 것은?</span>
+<div class="qch">① PRIMARY KEY와 UNIQUE 모두 NULL을 허용하지 않는다  ② PRIMARY KEY는 NULL을 허용하지 않지만 UNIQUE는 NULL을 허용한다  ③ UNIQUE는 테이블당 하나만 만들 수 있다  ④ PRIMARY KEY는 테이블당 여러 개 만들 수 있다</div>
+<div class="qans">정답 ② — PRIMARY KEY는 NULL을 허용하지 않지만 UNIQUE는 NULL을 허용한다</div>
+<div class="qex">PRIMARY KEY는 유일성+NOT NULL로 테이블당 하나만 만들 수 있습니다. UNIQUE는 유일성만 요구하고 NULL을 허용하며(Oracle은 여러 NULL 허용) 여러 개 만들 수 있습니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DDL]</div>
+<span class="qnum">58.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] 부서 테이블을 참조하는 사원 테이블의 외래키에 ON DELETE CASCADE 옵션이 걸려 있을 때, 부서 행을 삭제하면 어떻게 되는가?</span>
+<div class="qch">① 참조하는 사원이 있으면 삭제가 거부된다  ② 사원의 부서 번호가 NULL로 바뀐다  ③ 사원 행에는 아무 변화가 없다  ④ 그 부서를 참조하는 사원 행도 함께 삭제된다</div>
+<div class="qans">정답 ④ — 그 부서를 참조하는 사원 행도 함께 삭제된다</div>
+</div>
+</section>
+<section class="page" id="p46" data-toc="18">
+<div class="ptitle"><span class="p1">60문항 정답·해설</span><span class="p2">47 / 48</span></div>
+<div class="sec">
+<div class="qex">ON DELETE CASCADE는 부모 행을 삭제할 때 자식 행도 함께 삭제합니다. 옵션이 없으면 참조하는 자식이 있을 때 삭제가 거부되고, SET NULL이면 자식의 FK 값이 NULL이 됩니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DDL]</div>
+<span class="qnum">59.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] Oracle에서 GRANT SELECT ON emp TO scott WITH GRANT OPTION; 의 의미로 가장 옳은 것은?</span>
+<div class="qch">① scott은 SELECT 권한을 부여받지 못한다  ② scott은 emp 테이블을 삭제할 수 있다  ③ scott은 받은 SELECT 권한을 다른 사용자에게 다시 부여할 수 있다  ④ scott은 이 권한을 한 번만 사용할 수 있다</div>
+<div class="qans">정답 ③ — scott은 받은 SELECT 권한을 다른 사용자에게 다시 부여할 수 있다</div>
+<div class="qex">WITH GRANT OPTION은 부여받은 권한을 다른 사용자에게 다시 부여(GRANT)할 수 있는 옵션입니다. 이 권한을 다시 받은 사용자까지 연쇄적으로 권한을 줄 수 있습니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DCL]</div>
+<span class="qnum">60.</span>
+<span class="qtext">[2과목 · 관리 구문 (DML·TCL·DDL·DCL)] DBA가 scott에게서 emp 테이블의 SELECT 권한을 REVOKE했을 때 옳은 것은?</span>
+<div class="qch">① scott이 다른 사용자에게 준 권한은 그대로 남는다  ② scott의 사용자 계정 자체가 삭제된다  ③ scott이 가진 다른 테이블의 권한도 모두 회수된다  ④ scott이 WITH GRANT OPTION으로 다른 사용자에게 준 권한도 함께 회수된다</div>
+<div class="qans">정답 ④ — scott이 WITH GRANT OPTION으로 다른 사용자에게 준 권한도 함께 회수된다</div>
+<div class="qex">권한 회수는 연쇄(CASCADE)로 이루어져, scott이 다시 부여한 권한도 함께 회수됩니다. 계정 자체의 삭제는 DROP USER이며 권한 회수와 다릅니다.</div>
+<div class="qref">근거: [2과목 관리 구문 — DCL]</div>
+</div>
+</section>
+<section class="page" id="p47" data-toc="19">
+<div class="ptitle"><span class="p1">끝장 부록 — 독자 혜택</span><span class="p2">48 / 48</span></div>
+<div class="sec back">
+<h2>끝장 부록 — 독자 혜택</h2>
+<h3>① 정직한 리뷰 안내 (대가성 분리)</h3>
+<p>이 책을 읽고 도움이 되었다면 판매처에 솔직한 리뷰를 남겨 주세요. <b>리뷰 작성에 대가를 드리지 않습니다.</b>
+  좋았던 점만 쓰실 필요도 없습니다 — 오류·아쉬운 점을 적어 주시면 다음 판에 반영합니다.
+  오류를 알려 주신 분께는 수정판을 무료로 보내 드립니다(정오표 정책).</p>
+<h3>② 독자 보너스 2종 (ZIP 안 ‘보너스’ 폴더)</h3>
+<ul class="plain">
+    <li><b>SQL 핵심 함수·조인·윈도우함수 치트시트(PDF 1장)</b> — 단일행 함수, NULL 함수, 조인 종류, 그룹 함수, 윈도우 함수, 관리 구문을 한 장에.</li>
+    <li><b>7일 합격 플래너(PDF·HTML)</b> — 하루 2시간 7일 일정과 매일 체크표, 오답노트 기록란을 인쇄해 책상에 붙이세요.</li>
+  </ul>
+<h3>③ 무료 자료 (다음 단계)</h3>
+<p>무료 맛보기 세트(치트시트 1장 + <b>체험판 CBT 15문항</b>)를 블로그·커뮤니티에 공유할 수 있습니다:
+  <b>https://korenart.kr/store/free/</b> · 다른 자격증 시리즈도 같은 곳에서 확인할 수 있습니다.</p>
+<h3>④ 40% 파트너 — 이 자료를 소개하고 수익을 나누세요</h3>
+<p>이 책과 무료 자료를 블로그·SNS·유튜브에 소개하면 <b>판매액의 40%를 평생 자동 정산</b>해 드립니다. 초기비용 0원입니다.<br>
+  가입: <b>https://affiliates.creem.io/join/solobiz-partner</b> · <b>https://korenart.gumroad.com/affiliates</b></p>
+<h3>⑤ 같은 시리즈 — 다음 자격증</h3>
+<div class="tw"><table class="t small">
+    <tr><th>시리즈</th><th>무엇이 들어 있나</th><th>왜 함께 보나</th></tr>
+    <tr><td>정보처리기사 필기</td><td>60문항 CBT</td><td>데이터베이스·SQL 파트가 겹칩니다</td></tr>
+    <tr><td>컴퓨터활용능력 2급</td><td>60문항 CBT</td><td>데이터베이스·엑셀 함수 확장</td></tr>
+    <tr><td>SQLD 실전 모의고사</td><td>이 책의 CBT 60문항</td><td>2회독 이상 반복</td></tr>
+    <tr><td>전기기능사 필기</td><td>60문항 CBT</td><td>계산 문제 훈련</td></tr>
+    <tr><td>산업안전기사 필기</td><td>100문항 CBT</td><td>안전·법규 지식 확장</td></tr>
+    <tr><td>지게차운전기능사 필기</td><td>60문항 CBT</td><td>물류·창고 업무 확장</td></tr>
+  </table></div>
+<h3>⑥ 정오표·문의</h3>
+<p>오류 신고: <b>korenart2030@gmail.com</b> — 확인 후 다음 판에 반영하고, 알려 주신 분께 수정판을 보내 드립니다.
+  시험 제도·일정은 바뀔 수 있으니 응시 전 <b>dataq.or.kr</b> 공고를 확인하세요.</p>
+<div class="last">
+    <div class="last-q">“30문항이면 합격입니다.<br>그 전에 1과목 4문항 — 과락만 막으면 2과목 26문항이면 됩니다.”</div>
+    <div class="last-sig">2027 SQLD(SQL 개발자) 필기 핵심총정리 + 오프라인 CBT 60문항 · KORENART · 2026년 12월 초판<br>
+    출제기준·검정과목 2026-12-17 dataq.or.kr · 한국데이터산업진흥원 dataq.or.kr · 공인자격 제2022-04호</div>
+  </div>
+</div>
+</section>
+<section class="page" id="end" data-toc="end">
+<div class="endp">
+  <h2>여기까지 읽었습니다</h2>
+  <p>2027 SQLD(SQL 개발자) 필기 핵심총정리 · 전체 48장. 읽던 자리는 기억되니 다음에 열면 바로 이어집니다.</p>
+  <a class="card" href="cbt.html"><b>📝 CBT 모의고사 바로 풀기</b><small>설치 없이 브라우저에서 · 제출 즉시 채점 · 오답노트</small></a>
+  <a class="card" href="../"><b>📚 자격증 10종 웹 리더</b><small>SQLD · 한국사 · 전기기사 · 공인중개사 · 컴활 · 소방 · 제빵 · 사회복지사 · 위험물 · 9급 한국사</small></a>
+  <a class="card" href="https://korenart.kr/store/p/ko/cert-sqld.html"><b>🛒 스토어에서 파일로 소장 (PC ZIP)</b><small>PDF · EPUB · CBT · 보너스 — ♾️ 1회 결제 평생 소장</small></a>
+  <a class="card" href="https://korenart.kr/store/trial/cert-ko/"><b>🎁 무료 체험판</b><small>치트시트 + CBT 15문항 · 0원, 회원가입 없이</small></a>
+ </div>
+</section>
+</main>
+<div class="botbar">
+  <button id="toc2">목차</button>
+  <button id="prev" aria-label="이전 장">‹</button>
+  <span id="pos">1 / 48</span>
+  <button id="next" aria-label="다음 장">›</button>
+  <a id="cbt" href="cbt.html">📝 CBT</a>
+</div>
+<div id="toast"></div>
+<script>
+
+(function(){
+  var KEY='kr_read_sqld';
+  var body=document.body, toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var links=[].slice.call(toc.querySelectorAll('a[data-idx]'));
+  var st={fs:'m',dark:false,idx:0};
+  try{ var raw=localStorage.getItem(KEY); if(raw) st=Object.assign(st,JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx})); }catch(e){} }
+  function applyFs(){ body.classList.remove('fs-s','fs-m','fs-l'); body.classList.add('fs-'+st.fs);
+    ['s','m','l'].forEach(function(k){ var b=document.getElementById('fs-'+k);
+      if(b){ b.classList.toggle('on',k===st.fs); b.setAttribute('aria-pressed', k===st.fs?'true':'false'); } }); }
+  function applyDark(){ body.classList.toggle('dark',!!st.dark);
+    var i=document.getElementById('darkicon'); if(i) i.textContent=st.dark?'\u2600':'\u263e';
+    var d=document.getElementById('dark'); if(d) d.classList.toggle('on',!!st.dark); }
+  function show(i,scroll){
+    if(i<0||i>=pages.length) return;
+    st.idx=i; save();
+    for(var k=0;k<pages.length;k++) pages[k].classList.toggle('active',k===i);
+    var t=pages[i].getAttribute('data-toc');
+    for(var j=0;j<links.length;j++) links[j].classList.toggle('active', links[j].getAttribute('data-idx')===t);
+    document.getElementById('pos').textContent=(i+1)+' / '+pages.length;
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===pages.length-1);
+    if(scroll!==false) window.scrollTo(0,0);
+    try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){}
+  }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg;
+    t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },1000); }
+  function openToc(v){ toc.classList.toggle('open',v); scrim.classList.toggle('show',v); }
+
+  applyFs(); applyDark();
+  document.getElementById('fs-s').onclick=function(){ st.fs='s'; applyFs(); save(); };
+  document.getElementById('fs-m').onclick=function(){ st.fs='m'; applyFs(); save(); };
+  document.getElementById('fs-l').onclick=function(){ st.fs='l'; applyFs(); save(); };
+  document.getElementById('dark').onclick=function(){ st.dark=!st.dark; applyDark(); save();
+    toast(st.dark?'다크 모드':'라이트 모드'); };
+  document.getElementById('menu').onclick=function(){ openToc(true); };
+  var t2=document.getElementById('toc2'); if(t2) t2.onclick=function(){ openToc(true); };
+  document.getElementById('tocclose').onclick=function(){ openToc(false); };
+  scrim.onclick=function(){ openToc(false); };
+  toc.addEventListener('click', function(e){
+    var a=e.target.closest('a[data-idx]');
+    if(a){ openToc(false); show(parseInt(a.getAttribute('data-idx'),10)); }
+  });
+  document.getElementById('prev').onclick=function(){ show(st.idx-1); };
+  document.getElementById('next').onclick=function(){ show(st.idx+1); };
+  var go=document.getElementById('go'); if(go) go.onclick=function(){ show(st.idx+1); };
+  document.addEventListener('keydown', function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ show(st.idx+1); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(st.idx-1); e.preventDefault(); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(pages.length-1); }
+    else if(e.key==='Escape'){ openToc(false); }
+  });
+
+  /* 좌우 스와이프 — dx>50 & |dx|>|dy|*1.5 (세로 스크롤과 충돌하지 않게) */
+  var sx=0, sy=0, tracking=false, area=document.getElementById('content');
+  area.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
+  }, {passive:true});
+  area.addEventListener('touchend', function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){
+      if(dx<0) show(st.idx+1); else show(st.idx-1);
+    }
+  }, {passive:true});
+
+  /* 마우스 드래그(데스크톱) */
+  var mx=0,my=0,down=false;
+  area.addEventListener('mousedown', function(e){ down=true; mx=e.clientX; my=e.clientY; });
+  area.addEventListener('mouseup', function(e){
+    if(!down) return; down=false;
+    var dx=e.clientX-mx, dy=e.clientY-my;
+    if(Math.abs(dx)>90 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0) show(st.idx+1); else show(st.idx-1); }
+  });
+
+  var byId=-1;
+  if(location.hash){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++){ if(pages[i].id===h){ byId=i; break; } }
+  }
+  show(byId>=0?byId:(st.idx||0), false);
+  window.addEventListener('hashchange', function(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++) if(pages[i].id===h && i!==st.idx){ show(i); break; }
+  });
+})();
+
+</script>
+</body>
+</html>

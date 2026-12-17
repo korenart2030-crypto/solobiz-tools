@@ -1,0 +1,2474 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101B2B">
+<title>전기기사 필기 — 웹 바로보기 리더 | 압축 없이 폰에서 바로 · korenart.kr/read/electrical-engineer/</title>
+<meta name="description" content="2027 전기기사 필기 핵심총정리을(를) 폰·태블릿·PC에서 압축 해제 없이 브라우저로 바로 읽습니다. 손가락 스와이프·좌우 화살표·방향키로 장 넘김, 글씨 S/M/L, 다크 모드, 이어보기 저장, CBT 모의고사 바로 열기. ♾️ 1회 결제 평생 소장.">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://korenart.kr/read/electrical-engineer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="전기기사 필기 — 웹 바로보기 리더">
+<meta property="og:description" content="압축 없이 폰에서 바로 · 스와이프·화살표로 장 넘김 · 글씨 S/M/L · 다크 모드 · CBT 모의고사 바로 열기">
+<meta property="og:url" content="https://korenart.kr/read/electrical-engineer/">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cert-electrical-engineer-kr.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"2027 전기기사 필기 핵심총정리","bookFormat":"https://schema.org/EBook","inLanguage":"ko","url":"https://korenart.kr/read/electrical-engineer/","publisher":{"@type":"Organization","name":"KORENART"},"offers":{"@type":"Offer","price":"4900","priceCurrency":"KRW","url":"https://korenart.kr/store/p/ko/cert-electrical-engineer.html","availability":"https://schema.org/InStock"}}</script>
+<style>
+
+
+
+
+
+
+
+
+:root {
+  --ink:#15181C; --ink2:#343A40; --paper:#FBFAF7; --rule:#D9DCE1; --rule2:#EDEFF2;
+  --navy:#102A3C; --accent:#1F6F8B; --accent2:#E4F0F4; --teal:#17505E; --teal2:#E7F1F3;
+  --muted:#5E656D; --gold:#B07A2A; --amber:#FBF3E2;
+}
+* { box-sizing:border-box; }
+
+html,body { margin:0; padding:0; }
+body { font-family:var(--serif),serif; color:var(--ink); font-size:calc(var(--fs) * 0.980); line-height:1.58;
+        font-variant-ligatures:none; font-feature-settings:"liga" 0, "clig" 0, "dlig" 0;
+        word-break:keep-all; overflow-wrap:break-word;
+        background:var(--paper); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p { margin:0 0 5pt; }
+b, strong { font-weight:700; }
+code { font-family:var(--sans),sans-serif; font-size:calc(var(--fs) * 0.863); background:#EFF2F5; padding:1px 4px; border-radius:3px; }
+
+/* ---------- cover ---------- */
+.cover { position:relative; height:297mm; margin:-17mm -16mm -16mm; padding:0;
+          background:linear-gradient(155deg,#071A26 0%,#102A3C 48%,#1B4A5C 100%); color:#F4F1EA;
+          page-break-after:always; overflow:hidden; }
+.cover .stripe { position:absolute; left:0; top:0; width:9mm; height:100%; background:var(--gold); }
+.cover .inner { position:absolute; left:26mm; right:20mm; top:26mm; }
+.cover .badge { display:inline-block; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.824); letter-spacing:.04em;
+                 border:1px solid rgba(244,241,234,.45); padding:5px 10px; border-radius:2px; }
+.cover .year { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 4.510); line-height:.98; margin:11mm 0 0;
+                color:#F4F1EA; letter-spacing:-.02em; }
+.cover .year small { display:block; font-size:calc(var(--fs) * 1.225); font-weight:700; letter-spacing:.26em; color:#E7BE7C; margin-bottom:3mm; }
+.cover h1 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 2.647); line-height:1.22; margin:5mm 0 0; letter-spacing:-.01em; }
+.cover h1 em { font-style:normal; color:#E7BE7C; }
+.cover .sub { font-family:var(--sans); font-size:calc(var(--fs) * 1.039); color:#D3D8DA; margin-top:6mm; line-height:1.55; }
+.cover .rule { width:40mm; height:3px; background:#E7BE7C; margin:7mm 0 5mm; }
+.cover .feats { font-family:var(--sans); font-size:calc(var(--fs) * 0.961); color:#E8EBEC; }
+.cover .feats span { display:block; margin:2.1mm 0; }
+.cover .feats b { color:#E7BE7C; }
+.cover .bottom { position:absolute; left:26mm; right:20mm; bottom:22mm; font-family:var(--sans);
+                  display:flex; justify-content:space-between; align-items:flex-end; }
+.cover .bottom .who { font-size:calc(var(--fs) * 0.902); color:#BFC6C9; letter-spacing:.03em; }
+.cover .bottom .price { font-size:calc(var(--fs) * 1.275); font-weight:700; color:#F4F1EA; }
+.cover .bottom .price small { display:block; font-size:calc(var(--fs) * 0.804); font-weight:400; color:#A9B2B6; text-align:right; }
+.cover .chips { margin-top:9mm; display:flex; flex-wrap:wrap; gap:2.4mm; }
+.cover .chips span { font-family:var(--sans); font-size:calc(var(--fs) * 0.824); color:#E2E7E9; border:1px solid rgba(244,241,234,.28);
+                      padding:2mm 2.8mm; border-radius:2px; }
+
+/* ---------- preview ---------- */
+.pv { page-break-after:always; padding-top:2mm; }
+.pv-kicker { font-family:var(--sans); font-size:calc(var(--fs) * 0.804); font-weight:700; letter-spacing:.16em; color:var(--accent);
+              border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:2px; margin-bottom:4mm; }
+.pv-h { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.765); line-height:1.32; margin:0 0 4mm; letter-spacing:-.01em; }
+.pv-h .hl { color:#B03A22; }
+.pv-h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.863); line-height:1.3; margin:0 0 5mm; }
+.pv-h2 .plus { color:var(--accent); }
+.pv-lead { font-size:calc(var(--fs) * 0.902); line-height:1.58; color:var(--ink2); margin-bottom:3.4mm; }
+.pv-note { font-size:calc(var(--fs) * 0.824); color:var(--muted); line-height:1.55; margin-top:2mm; }
+.calcbox { border:1px solid var(--rule); background:#FFFFFF; margin:4mm 0; page-break-inside:avoid; }
+.calcbox-h { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.922); background:var(--accent2); color:#12414F;
+              padding:2.5mm 4mm; border-bottom:1px solid var(--rule); }
+.calcrow { display:flex; justify-content:space-between; gap:6mm; padding:1.3mm 4mm; border-top:1px dotted var(--rule);
+            font-family:var(--sans); font-size:calc(var(--fs) * 0.922); }
+.calcrow:first-of-type { border-top:none; }
+.calcrow.big { background:#E9F1F4; font-weight:700; color:#12414F; }
+.pv-grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:4mm; }
+.pv-card { border:1px solid var(--rule); padding:3.4mm; background:#FFFFFF; page-break-inside:avoid; }
+.pv-no { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 1.176); }
+.pv-card h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.980); margin:1mm 0 1.6mm; line-height:1.4;
+                border-left:0; padding-left:0; color:var(--ink); }
+.pv-card p { font-size:calc(var(--fs) * 0.824); line-height:1.52; color:var(--ink2); margin:0; }
+.pv-band { background:var(--navy); color:#EFF3F4; padding:4mm 5mm; font-size:calc(var(--fs) * 0.882); line-height:1.62; }
+.pv-band b { color:#E7BE7C; }
+
+/* ---------- sections ---------- */
+.secwrap { page-break-before:always; }
+.secwrap .sec { page-break-before:auto !important; }
+.sec { page-break-before:always; }
+.sec:first-child { page-break-before:auto; }
+h2 { font-family:var(--sans); font-weight:900; font-size:calc(var(--fs) * 1.618); margin:0 0 4mm; padding-bottom:2.2mm;
+      border-bottom:2.5px solid var(--ink); letter-spacing:-.01em; page-break-after:avoid; }
+h2.sub { font-size:calc(var(--fs) * 1.235); border-bottom:1.6px solid var(--rule); color:var(--teal); margin-top:5mm; padding-bottom:1.6mm; }
+h3 { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 1.039); margin:4.4mm 0 1.6mm; color:var(--teal);
+      border-left:3px solid var(--accent); padding-left:2.4mm; page-break-after:avoid; }
+.lead { font-size:calc(var(--fs) * 0.941); color:var(--ink2); line-height:1.66; margin-bottom:3.4mm; }
+.note { font-size:calc(var(--fs) * 0.833); color:var(--muted); line-height:1.56; margin:2mm 0 3mm; }
+.tip { background:var(--amber); border-left:3px solid var(--gold); padding:2.7mm 3.3mm; font-size:calc(var(--fs) * 0.873);
+        line-height:1.58; margin:3.2mm 0; page-break-inside:avoid; }
+.formula { font-family:var(--sans); font-size:calc(var(--fs) * 0.941); font-weight:700; background:#E9F1F4; border:1px solid var(--rule);
+            padding:2.2mm 3.4mm; margin:2mm 0 3mm; text-align:center; page-break-inside:avoid; }
+.steps { font-family:var(--sans); font-size:calc(var(--fs) * 0.892); line-height:1.7; background:#FFFFFF; border:1px solid var(--rule);
+          border-left:3px solid var(--accent); padding:2.7mm 3.3mm; white-space:pre-line; margin:1.5mm 0 3mm;
+          page-break-inside:avoid; }
+ul.plain { list-style:none; margin:0 0 3mm; padding:0; }
+ul.plain li { font-family:var(--sans); font-size:calc(var(--fs) * 0.882); line-height:1.58; margin-bottom:1.2mm; padding-left:4.4mm;
+               text-indent:-4.4mm; }
+ul.plain li::before { content:"▪ "; color:var(--accent); }
+
+/* ---------- tables ---------- */
+table.t { width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:calc(var(--fs) * 0.843); line-height:1.44; }
+table.t th { background:var(--navy); color:#F7F4EC; font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.814);
+              text-align:left; padding:1.7mm 2.1mm; border:1px solid var(--navy); }
+table.t td { border:1px solid var(--rule); padding:1.3mm 1.9mm; vertical-align:top; }
+table.t tr:nth-child(even) td { background:#F4F6F8; }
+table.t td.b { background:var(--accent2); font-weight:700; color:#12414F; }
+table.t.small td, table.t.small th { font-size:calc(var(--fs) * 0.784); padding:1.1mm 1.7mm; }
+table.t.c2 td:nth-child(1) { width:14% }
+table.t.c3 td:nth-child(1) { width:22% }
+table.t.c3 td:nth-child(2) { width:28% }
+table.t.c4 td:nth-child(1) { width:17% }
+table.t.c4 td:nth-child(2) { width:30% }
+table.t.c4 td:nth-child(3) { width:28% }
+table.t.f5 td:nth-child(1) { width:11% }
+table.t.f5 td:nth-child(2) { width:17% }
+table.t.f5 td:nth-child(3) { width:38% }
+table.t.f5 td:nth-child(4) { width:11% }
+table.t.f5 td.fm { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.824); color:#12414F; }
+table.t.f5 td.u { text-align:center; white-space:nowrap; color:var(--muted); }
+table.t.c4k td:nth-child(1) { width:20% }
+table.t.c4k td:nth-child(2) { width:22% }
+tr { page-break-inside:avoid; }
+table.t tr:first-child { page-break-after:avoid; }
+
+/* ---------- patterns ---------- */
+.pat { border:1px solid var(--rule); background:#FFFFFF; padding:2.2mm 3mm; margin:0 0 2.2mm; page-break-inside:avoid; }
+.pat-h { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.873); line-height:1.45; margin-bottom:1.2mm; }
+.pat-h .pn { display:inline-block; background:var(--navy); color:#F7F4EC; font-size:calc(var(--fs) * 0.725); font-weight:700;
+              padding:0 1.6mm; border-radius:2px; margin-right:1.6mm; }
+.pat-b { display:flex; gap:2mm; font-family:var(--sans); font-size:calc(var(--fs) * 0.824); line-height:1.45; }
+.pat-b .k { flex:0 0 12mm; color:var(--muted); font-weight:700; font-size:calc(var(--fs) * 0.765); }
+.pat-b .v { flex:1; }
+.pat-b .v.ans { font-weight:700; color:#12414F; }
+.pat-m { font-size:calc(var(--fs) * 0.765); color:#8A4B22; margin-top:.9mm; }
+
+/* ---------- answer key ---------- */
+.qk { page-break-inside:avoid; border-bottom:1px dotted var(--rule); padding:1.9mm 0 2mm; }
+.qk .qnum { font-family:var(--sans); font-weight:900; color:var(--accent); font-size:calc(var(--fs) * 0.863); margin-right:1.2mm; }
+.qk .subj { font-family:var(--sans); font-size:calc(var(--fs) * 0.725); color:#12414F; background:var(--accent2); padding:0 1.4mm;
+             border-radius:2px; margin-right:1mm; }
+.qk .qtext { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.843); line-height:1.46; }
+.qk .qch { font-size:calc(var(--fs) * 0.794); color:var(--ink2); margin:.9mm 0 0; line-height:1.48; }
+.qk .qans { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.824); color:var(--teal); margin:.9mm 0 0; }
+.qk .qex { font-size:calc(var(--fs) * 0.794); line-height:1.5; margin:.6mm 0 0; }
+.qk .qref { font-size:calc(var(--fs) * 0.745); color:var(--muted); margin-top:.6mm; }
+
+/* ---------- toc ---------- */
+.toc { page-break-before:always; }
+.toc ol { list-style:none; padding:0; margin:0; }
+.toc li { font-family:var(--sans); font-size:calc(var(--fs) * 0.922); padding:1.7mm 0; border-bottom:1px dotted var(--rule);
+           display:flex; justify-content:space-between; gap:6mm; }
+.toc li.small { font-size:calc(var(--fs) * 0.853); color:var(--ink2); padding:1.1mm 0; }
+.toc li .p { color:var(--muted); font-variant-numeric:tabular-nums; }
+
+/* ---------- back ---------- */
+.back h3 { margin-top:3mm; }
+.back p { font-size:calc(var(--fs) * 0.902); }
+.last { margin-top:4mm; border-top:2px solid var(--ink); padding-top:3mm; text-align:center; page-break-inside:avoid; }
+.last-q { font-family:var(--sans); font-weight:700; font-size:calc(var(--fs) * 0.980); line-height:1.55; }
+.last-sig { font-size:calc(var(--fs) * 0.765); color:var(--muted); margin-top:2.4mm; line-height:1.5; }
+.pgmark { font-size:calc(var(--fs) * 0.049); color:#FBFAF7; letter-spacing:0; }
+
+/* ---------- 다크 팔레트 ---------- */
+body.dark{
+--ink:#E8E8E8;
+--ink2:#CED0D1;
+--paper:#12161C;
+--rule:#2E343D;
+--rule2:#252B33;
+--navy:#0B1016;
+--accent:#8BB4C3;
+--accent2:#363D42;
+--teal:#86A4AB;
+--teal2:#373D42;
+--muted:#A6AAAF;
+--gold:#C9A56E;
+--amber:#3B3D3F;
+--rule:#2E343D;--rule2:#252B33;
+}
+body.dark .calcbox,body.dark .steps,body.dark .pv-card,body.dark .pat,body.dark .formula{
+ background:#161B22 !important;border-color:#2E343D !important}
+body.dark .calcbox-h{background:#1B2836 !important;color:#CFE0F0 !important;border-color:#2E343D !important}
+body.dark .calcrow.big{background:#1C2937 !important}
+body.dark code{background:#1E2A36 !important;color:#DCE7F2 !important}
+body.dark .qk .qsrc{background:#2A2418 !important;color:#E4D6B8 !important}
+body.dark table.t th{background:#22303F !important;color:#EAF2F8 !important}
+body.dark table.t tr:nth-child(even) td{background:#191F27 !important}
+body.dark .calcbox-h,body.dark .calcrow.big,body.dark table.t td.b,body.dark .qk .subj,
+body.dark table.t.f5 td.fm,body.dark .pat-b .v.ans{color:#CFE0F0 !important;background-color:#1B2836 !important}
+body.dark .qk .pt,body.dark .pat-m{color:#D9C39B !important}
+body.dark .subhead{color:#EAF2F8 !important}
+body.dark .pv-band,body.dark .memo-head{background:#0B1016 !important}
+body.dark .tip{background:#152420 !important;border-left-color:var(--accent) !important}
+.pgmark,span.pgmark{display:none !important}
+
+/* ================= 웹 리더 껍데기 (2026-12-17) ================= */
+:root{
+ --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;
+ --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+ --fs:17px; --lh:1.92;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:var(--lh);
+ font-family:var(--serif);transition:background .18s,color .18s}
+body.fs-s{--fs:15.5px} body.fs-m{--fs:17px} body.fs-l{--fs:19.5px}
+@media(min-width:768px){ body.fs-s{--fs:17px} body.fs-m{--fs:18.5px} body.fs-l{--fs:21px} }
+@media(min-width:1100px){ body.fs-s{--fs:18px} body.fs-m{--fs:19.5px} body.fs-l{--fs:22px} }
+*{box-sizing:border-box}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#F7F2E4;
+ display:flex;align-items:center;gap:.4em;padding:.45em .6em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .tbtn{font-family:var(--sans);background:rgba(255,255,255,.13);color:#F7F2E4;border:none;
+ border-radius:8px;padding:.42em .58em;font-size:.78em;font-weight:800;cursor:pointer;text-decoration:none;
+ white-space:nowrap;line-height:1.1}
+.topbar .tbtn.on{background:#C8A25A;color:#101B2B}
+.topbar .brand{flex:1;min-width:0;font-family:var(--sans);font-weight:900;font-size:.9em;line-height:1.22}
+.topbar .brand small{display:block;font-weight:500;font-size:.68em;opacity:.72;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.topbar .brand span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .grp{display:flex;gap:.22em;flex:0 0 auto}
+@media(max-width:420px){ .topbar .brand small{display:none} .topbar{padding:.4em .45em} .topbar .tbtn{padding:.4em .5em} }
+
+#toc{position:fixed;left:0;top:0;bottom:0;width:310px;max-width:88vw;background:var(--paper);
+ border-right:1px solid var(--rule);padding:1em .85em 3em;overflow:auto;transform:translateX(-100%);
+ transition:transform .24s ease;z-index:60}
+#toc.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+#toc h2{font-family:var(--sans);font-size:.95em;margin:.1em 0 .7em;color:var(--accent);
+ display:flex;justify-content:space-between;align-items:center;gap:.5em;border:none;padding:0}
+#toc h2 button{background:none;border:none;font-size:1em;color:var(--muted);cursor:pointer;padding:.2em}
+#toc a{display:block;font-family:var(--sans);font-size:.83em;color:var(--ink2);text-decoration:none;
+ padding:.5em .55em;border-radius:8px;line-height:1.45;border-left:3px solid transparent}
+#toc a:hover{background:rgba(128,128,128,.12)}
+#toc a.active{background:rgba(128,128,128,.14);color:var(--accent);font-weight:800;border-left-color:var(--accent)}
+#toc .tocfoot{margin-top:1.4em;padding-top:1em;border-top:1px solid var(--rule);font-family:var(--sans);
+ font-size:.78em;line-height:1.7;color:var(--muted)}
+#toc .tocfoot a{display:inline-block;padding:.3em 0;font-size:1em;border:none;color:var(--accent);font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;display:none}
+#scrim.show{display:block}
+
+main{padding:0 0 96px}
+.page{display:none;max-width:780px;margin:0 auto;padding:1em .92em 2.4em;touch-action:pan-y}
+.page.active{display:block}
+.ptitle{display:flex;justify-content:space-between;gap:.6em;font-family:var(--sans);font-size:.68em;
+ color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:.55em;margin-bottom:1em;letter-spacing:.02em}
+.ptitle .p1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle .p2{flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+.page table{max-width:100%}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 .9em;-webkit-overflow-scrolling:touch}
+.tw table{margin:0}
+.tw.xwide table{min-width:36em}
+.tw::-webkit-scrollbar{height:6px}
+.tw::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:3px}
+@media(max-width:520px){ .page table.t th,.page table.t td{padding:.44em .38em} }
+.page img,.page svg,.page canvas{max-width:100%;height:auto}
+.page pre{overflow-x:auto;max-width:100%}
+.page p,.page li,.page td,.page th{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.page td.nw,.page th.nw{white-space:nowrap}
+@media(max-width:560px){ .page table.t{font-size:.8em} }
+@media(max-width:560px) and (min-width:1px){ .page .tw.xwide table{font-size:.78em} }
+.page table.t th,.page table.t td{padding:.45em .52em}
+
+.coverp{max-width:780px;margin:0 auto;padding:1.4em 1em 2.5em}
+.coverp .k{font-family:var(--sans);font-size:.72em;font-weight:800;letter-spacing:.14em;color:var(--accent);
+ border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:.2em}
+.coverp h1{font-family:var(--sans);font-size:1.62em;line-height:1.3;margin:.55em 0 .35em;letter-spacing:-.01em;border:none;padding:0}
+.coverp .sub{font-family:var(--sans);font-size:.92em;color:var(--ink2);margin:0 0 1em;line-height:1.6}
+.coverp .chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1.2em}
+.coverp .chips span{font-family:var(--sans);font-size:.76em;font-weight:700;color:var(--ink2);
+ border:1px solid var(--rule);border-radius:999px;padding:.34em .7em;background:rgba(128,128,128,.06)}
+.coverp .start{display:block;text-align:center;font-family:var(--sans);font-weight:900;font-size:1em;
+ background:var(--accent);color:#FFFDF6;border:none;border-radius:12px;padding:.85em 1em;cursor:pointer;width:100%}
+.coverp .cbtn{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.6em 0 0;color:inherit;background:rgba(128,128,128,.05)}
+.coverp .cbtn b{display:block;font-family:var(--sans);font-size:.95em;color:var(--accent)}
+.coverp .cbtn small{display:block;font-family:var(--sans);font-size:.78em;color:var(--muted);margin-top:.2em;line-height:1.5}
+.coverp .hint{font-family:var(--sans);font-size:.78em;color:var(--muted);line-height:1.65;margin:1.1em 0 0}
+.coverp .hint b{color:var(--ink2)}
+
+.endp{max-width:780px;margin:0 auto;padding:1.2em 1em 2em}
+.endp h2{font-family:var(--sans);font-size:1.25em;margin:.2em 0 .5em;border:none;padding:0}
+.endp p{font-family:var(--sans);font-size:.9em;color:var(--ink2)}
+.endp a.card{display:block;text-decoration:none;border:1px solid var(--rule);border-radius:12px;
+ padding:.8em .9em;margin:.55em 0;color:inherit;background:rgba(128,128,128,.05)}
+.endp a.card b{display:block;font-family:var(--sans);color:var(--accent);font-size:.95em}
+.endp a.card small{display:block;font-family:var(--sans);color:var(--muted);font-size:.78em;margin-top:.2em}
+
+.botbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:.28em;
+ background:var(--paper);border-top:1px solid var(--rule);padding:.34em .45em calc(.34em + env(safe-area-inset-bottom));
+ box-shadow:0 -2px 12px rgba(0,0,0,.10)}
+.botbar button,.botbar a{font-family:var(--sans);font-weight:800;font-size:.8em;color:var(--ink2);
+ background:rgba(128,128,128,.10);border:none;border-radius:9px;padding:.62em .5em;cursor:pointer;
+ text-decoration:none;text-align:center;line-height:1.15}
+.botbar button:disabled{opacity:.35}
+.botbar #prev,.botbar #next{flex:0 0 3.1em;font-size:1.15em;padding:.5em 0}
+.botbar #pos{flex:1 1 auto;font-variant-numeric:tabular-nums;background:none;color:var(--muted);font-size:.8em}
+.botbar #cbt{flex:0 0 auto;color:#FFFDF6;background:var(--accent);font-size:.78em;padding:.7em .6em}
+.botbar #toc2{flex:0 0 auto;font-size:.78em;padding:.7em .6em}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(8px);z-index:70;
+ background:rgba(20,24,30,.92);color:#FFF8EA;font-family:var(--sans);font-size:.8em;font-weight:700;
+ padding:.55em .9em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:900px){ .page{padding-left:1.6em;padding-right:1.6em} }
+
+</style>
+</head>
+<body class="fs-m">
+<div class="topbar">
+  <button class="tbtn" id="menu" aria-label="차례 열기">☰</button>
+  <div class="brand"><span>전기기사 필기</span><small>2027 핵심총정리 · CBT 100문항 · 웹 바로보기</small></div>
+  <div class="grp">
+    <button class="tbtn" id="fs-s" aria-label="작은 글씨">S</button>
+    <button class="tbtn on" id="fs-m" aria-label="보통 글씨">M</button>
+    <button class="tbtn" id="fs-l" aria-label="큰 글씨">L</button>
+    <button class="tbtn" id="dark" aria-label="다크 모드"><span id="darkicon">☾</span></button>
+  </div>
+</div>
+<div id="scrim"></div>
+<nav id="toc" aria-label="차례">
+  <h2>차례 <button id="tocclose" aria-label="닫기">✕</button></h2>
+  <a href="#p0" data-idx="0">BUYER'S PREVIEW · 구매 전 2쪽 미리보기</a><a href="#p1" data-idx="1">이 책 한 권에 들어 있는 것</a><a href="#p2" data-idx="2">저작권 및 사용 안내</a><a href="#p3" data-idx="3">이 책 3종 세트, 이렇게 쓰세요</a><a href="#p4" data-idx="4">시험 완전 정복 — 숫자로 보는 전기기사 필기</a><a href="#p6" data-idx="5">합격선 계산 — 몇 개까지 틀려도 되나</a><a href="#p7" data-idx="6">100문항 배치 지도</a><a href="#p8" data-idx="7">PART 1 · 전기자기학</a><a href="#p11" data-idx="8">PART 2 · 전력공학</a><a href="#p13" data-idx="9">PART 3 · 전기기기</a><a href="#p15" data-idx="10">PART 4 · 회로이론 및 제어공학</a><a href="#p17" data-idx="11">PART 5 · 전기설비기술기준 (KEC)</a><a href="#p19" data-idx="12">계산 풀이 패턴 36 — 공식보다 순서가 점수를 만든다</a><a href="#p22" data-idx="13">빈출 주제 40 — 무엇이 반복해서 나오는가</a><a href="#p24" data-idx="14">공식 120 ① — 전기자기학 · 전력공학</a><a href="#p26" data-idx="15">공식 120 ② — 전기기기 · 회로이론·제어 · 설비</a><a href="#p28" data-idx="16">KEC 수치 총정리 40 — 조항 번호로 외우세요</a><a href="#p31" data-idx="17">단위·기호·상수 — 계산 실수의 절반은 여기서 납니다</a><a href="#p32" data-idx="18">헷갈리는 비교표 24 — 선지가 이렇게 나옵니다</a><a href="#p33" data-idx="19">시험장 직전 10분 초압축 암기표</a><a href="#p34" data-idx="20">오프라인 CBT 100문항 사용법</a><a href="#p35" data-idx="21">100문항 정답·해설</a><a href="#p50" data-idx="22">끝장 부록 — 점수대별 마무리</a>
+  <div class="tocfoot">
+    <a href="cbt.html">📝 CBT 모의고사 바로 열기</a><br>
+    <a href="https://korenart.kr/store/p/ko/cert-electrical-engineer.html">🛒 스토어 상세 · 파일 소장</a><br>
+    <a href="../">📚 자격증 10종 웹 리더</a>
+    <p style="margin:.8em 0 0">♾️ 1회 결제 평생 소장 · 📱 압축 없이 바로 · 💻 PC는 ZIP 소장</p>
+  </div>
+</nav>
+<main id="content">
+<section class="page active" id="cover" data-toc="-1">
+<div class="coverp">
+  <div class="k">KORENART · 웹 바로보기 리더</div>
+  <h1>전기기사 필기</h1>
+  <p class="sub">2027 핵심총정리 · CBT 100문항 · 압축 해제 없이 브라우저에서 바로 읽습니다.</p>
+  <div class="chips"><span>📱 폰·태블릿 압축 없이 바로</span><span>👆 스와이프 · ←→ 넘김</span><span>🔠 글씨 S/M/L</span><span>🌙 다크 모드</span><span>💾 이어보기 저장</span><span>♾️ 1회 결제 평생 소장</span></div>
+  <button class="start" id="go">읽기 시작 — 전체 51장</button>
+  <a class="cbtn" href="cbt.html"><b>📝 CBT 모의고사 바로 열기</b><small>설치 없이 브라우저에서 문제 풀이 · 제출 즉시 채점 · 오답노트</small></a>
+  <a class="cbtn" href="../"><b>📚 자격증 10종 웹 리더 모아 보기</b><small>다른 자격증 책도 같은 방식으로 압축 없이 바로 읽습니다</small></a>
+  <p class="hint"><b>넘기는 법</b> — 손가락으로 좌우로 밀거나(스와이프) 아래 ‹ › 버튼, PC에서는 ← → 방향키. 위 ☰ 로 차례를 열고, S/M/L 로 글씨 크기, ☾ 로 다크 모드를 바꿉니다. 읽던 위치는 이 기기에 저장됩니다.</p>
+</div>
+</section>
+<section class="page" id="p0" data-toc="0">
+<div class="ptitle"><span class="p1">BUYER'S PREVIEW · 구매 전 2쪽 미리보기</span><span class="p2">1 / 51</span></div>
+<div class="pv">
+<div class="pv-kicker">BUYER'S PREVIEW · 구매 전 2쪽 미리보기</div>
+<h1 class="pv-h">전기기사 필기는 <span class="hl">과락</span>이 먼저입니다.<br>
+  평균 60점을 넘겨도 한 과목 7문항이면 떨어집니다.</h1>
+<p class="pv-lead">전기기사 필기는 <b>5과목 × 20문항 = 100문항, 150분</b>입니다. 합격 기준은
+  <b>과목당 40점 이상(20점 만점에서 8문항)</b>과 <b>전 과목 평균 60점 이상(총 60문항)</b>을 <b>동시에</b> 만족하는 것입니다.
+  그래서 “총점 74점인데 불합격”이 실제로 나옵니다. 반대로 4과목을 20점 만점으로 맞히고 1과목만 7문항이면,
+  총점이 아무리 높아도 그 회차는 끝입니다.</p>
+<div class="tw"><table class="t pv-t">
+    <tr><th>시험 항목</th><th>2027년 기준</th><th>이 책의 처리</th></tr>
+    <tr><td>과목·문항</td><td>전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준 / 각 20문항</td>
+        <td>5과목 20문항씩, 2027 출제기준 주요항목 순서 그대로</td></tr>
+    <tr><td>시험시간</td><td>150분 (2시간 30분) — 문항당 90초</td><td>오프라인 CBT에 150분 타이머·자동 채점</td></tr>
+    <tr><td>합격기준</td><td><b>과목당 40점 이상 + 평균 60점 이상</b></td><td>과락 판정표 + 문항 수 환산표</td></tr>
+    <tr><td>출제기준</td><td>2027.1.1~2029.12.31 (2026.12.31까지는 현행판)</td><td>2027년판 주요항목·세부항목 표기</td></tr>
+    <tr><td>설비 기준</td><td>KEC [시행 2026. 1. 5.] + 아크차단기 2027.12.31 시행</td><td>KEC 수치표 40 + 조항별 정리</td></tr>
+  </table></div>
+<div class="calcbox">
+    <div class="calcbox-h">합격선을 문항 수로 바꾸면 (100문항 · 100점 · 과목당 20점)</div>
+    <div class="calcrow"><span>과목 40점</span><span>20점 만점 × 0.4 = <b>8문항</b></span></div>
+    <div class="calcrow"><span>평균 60점</span><span>100문항 × 0.6 = <b>60문항</b></span></div>
+    <div class="calcrow"><span>틀려도 되는 문항</span><span>40문항 (단, 과목마다 12문항까지만)</span></div>
+    <div class="calcrow big"><span>가장 위험한 상황</span><span>4과목 만점 + 1과목 7문항 = 87점 불합격</span></div>
+  </div>
+<p class="pv-note">“한 과목을 버리고 다른 과목에서 만회한다”는 전략이 통하지 않는 이유가 여기에 있습니다.
+  5과목을 <b>최소 8문항씩</b> 확보한 뒤, 남는 시간을 계산 문항이 많은 과목에 쓰는 것이 실제 합격 전략입니다.
+  이 책은 5과목을 같은 두께로 다루고, CBT도 <b>과목별 과락</b>을 그대로 판정합니다.</p>
+</div>
+</section>
+<section class="page" id="p1" data-toc="1">
+<div class="ptitle"><span class="p1">이 책 한 권에 들어 있는 것</span><span class="p2">2 / 51</span></div>
+<div class="pv">
+<div class="pv-kicker">이 책 한 권에 들어 있는 것</div>
+<h2 class="pv-h2">핵심총정리 PDF <span class="plus">+</span> 오프라인 CBT 100문항 <span class="plus">+</span> 보너스 2종</h2>
+<div class="pv-grid">
+    <div class="pv-card">
+      <div class="pv-no">①</div>
+      <h3>5과목 핵심 공식·단위·비교표</h3>
+      <p>전기자기학 30 · 전력공학 27 · 전기기기 25 · 회로이론 및 제어공학 27 · 전기설비기술기준 11개,
+      모두 <b>공식 120개</b>를 단위와 조건까지 붙여 정리했습니다. 계산 문항은 전부 Python으로 다시 계산해
+      본문 수치와 정답이 어긋나지 않는지 확인했습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">②</div>
+      <h3>오프라인 CBT 100문항 (HTML 1개 파일)</h3>
+      <p>실제와 같은 <b>100문항·150분</b>, 제출 즉시 채점, <b>과목별 40점 과락 판정</b>,
+      자동 오답노트, 과목별 연습, 이어풀기. 인터넷 없이 폰·PC 브라우저에서 열립니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">③</div>
+      <h3>KEC 수치 총정리</h3>
+      <p>접지도체 6㎟, TT 50V, 절연저항 1.0MΩ, 전압강하 3/5·6/8, 22.9kV 이격거리 3.0m,
+      중성점 150/I, 아크차단기 2027.12.31 시행까지 — <b>조항 번호와 함께</b> 표로 정리했습니다.</p>
+    </div>
+    <div class="pv-card">
+      <div class="pv-no">④</div>
+      <h3>보너스 2종</h3>
+      <p>시험장 직전 10분 <b>공식·KEC 암기표</b>(A4 3장)와 <b>14일·30일 합격 플래너</b>
+      (PDF + 체크 저장 HTML). 90초 안에 공식을 꺼내 쓰는 훈련용입니다.</p>
+    </div>
+  </div>
+<div class="pv-band">
+    <b>2027년에 바뀌는 것</b> — 출제기준이 2027.1.1부터 새 판본(2027.1.1~2029.12.31)으로 바뀝니다. 필기 5과목·100문항·150분은 그대로이고,
+    전기설비기술기준의 주요항목 구성(기술기준·KEC 총칙 → 저압 → 고압·특고압 → 전기철도 → 분산형 전원)도 그대로 유지됩니다.
+    실제로 달라지는 것은 실기의 세부항목 2개이고, 필기 범위는 사실상 같습니다.
+    반면 <b>KEC는 판본보다 고시 개정이 더 직접적</b>입니다. 2026. 1. 5. 시행본과 2027. 12. 31. 시행 예정인
+    아크차단기 조항까지 구분해 실었습니다.
+  </div>
+<p class="pv-note">이 책은 <b>모의 문항</b>입니다. 기출문제를 그대로 옮기지 않고, 출제기준의 주요항목·세부항목에 맞춰
+  새로 출제했습니다. 문항마다 근거(출제기준 세부항목·KEC 조항·공식)를 붙였으므로, 틀린 문항은 근거를 보고 본문으로 돌아가면 됩니다.</p>
+</div>
+</section>
+<section class="page" id="p2" data-toc="2">
+<div class="ptitle"><span class="p1">저작권 및 사용 안내</span><span class="p2">3 / 51</span></div>
+<div class="pv">
+<h2 class="pv-h2">저작권 및 사용 안내</h2>
+<div class="tw"><table class="t c2">
+    <tr><td class="b">제목</td><td>2027 전기기사 필기 핵심총정리 + 오프라인 CBT 100문항</td></tr>
+    <tr><td class="b">저자·발행</td><td>KORENART</td></tr>
+    <tr><td class="b">판·발행일</td><td>2026년 12월 초판</td></tr>
+    <tr><td class="b">판매가</td><td>4,900원</td></tr>
+    <tr><td class="b">문의</td><td>korenart2030@gmail.com</td></tr>
+  </table></div>
+<h3>이 책에 들어 있는 것</h3>
+<ul class="plain">
+    <li>본책 PDF — 5과목 핵심 공식·단위·회로 풀이 패턴·KEC 수치·비교표 + 100문항 정답·해설</li>
+    <li>EPUB 3.0 — 폰·전자책 리더기용 (본책과 같은 내용)</li>
+    <li>오프라인 CBT 100문항 HTML — 150분 타이머 · 즉시 채점 · 과락 판정 · 오답노트 · 과목별 연습</li>
+    <li>보너스 ① 시험장 직전 10분 공식·KEC 암기표 (A4 3장)</li>
+    <li>보너스 ② 14일·30일 합격 플래너 (PDF 2장 + 체크 저장 HTML)</li>
+  </ul>
+<h3>시험 기준을 확인한 곳</h3>
+<ul class="plain">
+    <li>큐넷(q-net.or.kr) 국가자격 종목별 상세정보 「전기기사」 — 출제기준 2027.1.1~2029.12.31, 응시수수료 (2026-12-17 확인)</li>
+    <li>고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026-11-23) — 2027년 1·2·3회 일정</li>
+    <li>국가기술자격법 시행령 제20조 — 필기 합격 기준(과목당 40점·평균 60점)</li>
+    <li>전기설비기술기준(기후에너지환경부고시) 제3조·제4조 — 전압 구분·KEC 적합성 판단</li>
+    <li>한국전기설비규정(KEC) [시행 2026. 1. 5.] 기후에너지환경부공고 제2025-227호 및 일부개정 공고 제2025-198호(2025.12.30)</li>
+    <li>한국산업인력공단 국가기술자격 통계(공공데이터포털) — 2023~2025년 필기·실기 응시·합격률</li>
+  </ul>
+<h3>사용 범위</h3>
+<p>이 책은 구매자 본인의 학습용입니다. 파일의 전부 또는 일부를 재판매·재배포하거나, 유료 강의·학원 교재로 쓰거나,
+  온라인에 올리는 것은 허용되지 않습니다. 문항은 출제기준에 맞춰 새로 만든 <b>모의 문항</b>이며,
+  실제 시험의 기출문제와 같지 않습니다.</p>
+<p class="note">시험 일정·응시료·합격 기준은 회차마다 공고로 바뀔 수 있습니다. 응시 전 큐넷의 해당 회차 공고를 확인하세요.
+  이 책의 기준 확인일은 2026년 12월 17일입니다.</p>
+</div>
+</section>
+<section class="page" id="p3" data-toc="3">
+<div class="ptitle"><span class="p1">이 책 3종 세트, 이렇게 쓰세요</span><span class="p2">4 / 51</span></div>
+<div class="sec">
+<h2>이 책 3종 세트, 이렇게 쓰세요</h2>
+<p class="lead">전기기사 필기는 범위가 넓어 “처음부터 끝까지 읽는 책”으로는 시간이 부족합니다.
+  이 책은 <b>① 계산은 공식 카드로, ② 암기는 비교표로, ③ 실전은 CBT로</b> 역할을 나눴습니다.
+  남은 기간에 따라 아래 세 가지 경로 중 하나를 고르세요.</p>
+<h3>경로 A — 30일 (하루 3시간)</h3>
+<div class="steps">1~10일: PART 1~3 (전기자기학·전력공학·전기기기) 표를 통독 + 과목 연습 20문항씩
+11~18일: PART 4 (회로이론·제어공학) + 과목 연습, 매일 공식 카드 20개 소리 내어 쓰기
+19~24일: PART 5 (전기설비기술기준·KEC) + KEC 수치표 3회 반복
+25~27일: 실전 CBT 1회 → 오답노트만 다시 풀기
+28~30일: 실전 CBT 2회 + 직전 10분 암기표 + 오답노트 0개 만들기</div>
+<h3>경로 B — 14일 (하루 4시간)</h3>
+<div class="steps">1~2일: PART 1 전기자기학 + 공식 30
+3~4일: PART 2 전력공학 + 공식 27
+5~6일: PART 3 전기기기 + 공식 25
+7~8일: PART 4 회로이론 및 제어공학 + 공식 27
+9~10일: PART 5 전기설비기술기준 + KEC 수치표
+11일: 실전 CBT 1회 (150분 그대로 재기)
+12일: 오답노트 + 약한 과목 연습
+13일: 실전 CBT 2회
+14일: 암기표 + 함정 비교표 + 오답노트</div>
+<h3>경로 C — 시험 7일 전부터</h3>
+<div class="steps">1일차: 과목별 연습 20문항씩 5세트 → 점수표 작성(어느 과목이 8문항 아래인지 확인)
+2~3일차: 8문항 미만 과목의 PART만 정독 + 공식 카드
+4일차: KEC 수치표 + 함정 비교표 20
+5일차: 실전 CBT 1회 → 과락 과목 확인
+6일차: 오답노트 + 직전 10분 암기표
+7일차: 실전 CBT 2회(가볍게) · 암기표만 보고 시험장</div>
+<h3>표기 약속</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>표기</th><th>뜻</th><th>예</th><th>시험에서</th></tr>
+    <tr><td>[V]·[A]·[Ω]</td><td>단위</td><td>E = 9×10<sup>9</sup>Q/r<sup>2</sup> [V/m]</td><td>단위를 맞추면 보기 절반이 지워집니다</td></tr>
+    <tr><td>KEC 142.3.1</td><td>한국전기설비규정 조항</td><td>접지도체 구리 6㎟</td><td>조항 번호까지 외우면 응용이 됩니다</td></tr>
+    <tr><td>20문항 중 8문항</td><td>과목 40점</td><td>8/20 = 40%</td><td>과락 기준</td></tr>
+    <tr><td>1형·2형</td><td>제어계의 s 적분 횟수</td><td>G(s)=K/[s(s+1)]은 1형</td><td>정상편차 계산</td></tr>
+  </table></div>
+<h3>자주 묻는 질문 6</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>질문</th><th>답</th><th>근거</th></tr>
+    <tr><td>한 과목만 못하면 정말 떨어지나요?</td><td>네. 총점이 100점이어도 그 과목이 7문항이면 불합격입니다.</td><td>과목당 40점</td></tr>
+    <tr><td>필기 합격은 얼마나 유효한가요?</td><td>발표일부터 2년입니다. 그 안에 실기를 봐야 합니다.</td><td>큐넷 안내</td></tr>
+    <tr><td>2026년판 교재로 2027년 시험을 봐도 되나요?</td><td>5과목·100문항·150분은 같지만, 전기설비기술기준은 최근 고시 KEC로 다시 봐야 합니다.</td><td>출제기준·KEC</td></tr>
+    <tr><td>계산기를 쓸 수 있나요?</td><td>필기는 객관식이라 계산기를 쓰지 않습니다. 암산·손계산으로 90초 안에 끝내는 훈련이 필요합니다.</td><td>시험 운영</td></tr>
+    <tr><td>기출문제를 그대로 풀면 되나요?</td><td>기출은 유형 파악용입니다. 이 책의 100문항은 출제기준에 맞춰 새로 만든 모의 문항입니다.</td><td>이 책 안내</td></tr>
+    <tr><td>KEC가 또 바뀌면요?</td><td>시험일 기준 가장 최근 고시가 적용됩니다. 개정 공고의 <b>시행일</b>과 <b>유예기간</b>을 확인하세요.</td><td>기술기준 제4조</td></tr>
+  </table></div>
+<div class="tip"><b>계산 문항은 “공식 → 대입 → 단위” 3단으로 쓰세요.</b> 시험장에서 공식을 떠올리지 못해 틀리는 문항이
+  계산 실수로 틀리는 문항보다 많습니다. 이 책의 공식 카드 120개는 그 3단을 30초 안에 꺼내기 위한 것입니다.</div>
+</div>
+</section>
+<section class="page" id="p4" data-toc="4">
+<div class="ptitle"><span class="p1">시험 완전 정복 — 숫자로 보는 전기기사 필기</span><span class="p2">5 / 51</span></div>
+<div class="sec">
+<h2>시험 완전 정복 — 숫자로 보는 전기기사 필기</h2>
+<p class="lead">전기기사 필기는 <b>객관식 100문항·150분</b>입니다. 5과목이 각 20문항이고 문항당 1점이므로
+  과목당 20점, 총 100점입니다. 아래 표의 숫자만 정확히 알아도 시험장에서 “이번 회차는 끝났다/살았다”를 스스로 판단할 수 있습니다.</p>
+<h3>① 시험 개요 (큐넷 q-net.or.kr, 2026-12-17 확인)</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr>
+    <tr><td class="b">종목</td><td>전기기사 (기후에너지환경부·한국산업인력공단)</td><td class="b">검정방법</td><td>필기 객관식 / 실기 필답형</td></tr>
+    <tr><td class="b">필기 문항</td><td><b>100문항</b> (5과목 × 20문항)</td><td class="b">필기 시간</td><td><b>150분</b> (2시간 30분)</td></tr>
+    <tr><td class="b">배점</td><td>문항당 1점 · 과목당 20점 · 총 100점</td><td class="b">합격</td><td>과목당 40점 이상 <b>+</b> 평균 60점 이상</td></tr>
+    <tr><td class="b">응시료</td><td>필기 19,400원 / 실기 22,600원</td><td class="b">필기 합격 유효</td><td>발표일부터 <b>2년</b></td></tr>
+    <tr><td class="b">출제기준</td><td>2027.1.1~2029.12.31 (2027년 시험부터 적용)</td><td class="b">KEC</td><td>[시행 2026. 1. 5.] 공고 제2025-227호</td></tr>
+  </table></div>
+<h3>② 2027년 시험 일정 — 3회</h3>
+<div class="tw xwide"><table class="t small">
+    <tr><th>회차</th><th>필기시험</th><th>필기 발표</th><th>필기 원서접수</th><th>실기시험</th></tr>
+    <tr><td class='b'>제1회</td><td>필기 2. 12.~3. 2.</td><td>발표 3. 10.</td><td>원서 1. 18. 10:00~1. 21. 18:00</td><td>실기 4. 17.~5. 4.</td></tr><tr><td class='b'>제2회</td><td>필기 5. 7.~5. 26.</td><td>발표 6. 2.</td><td>원서 4. 12.~4. 15.</td><td>실기 7. 10.~7. 28.</td></tr><tr><td class='b'>제3회</td><td>필기 8. 13.~9. 1.</td><td>발표 9. 8.</td><td>원서 7. 20.~7. 23.</td><td>실기 10. 30.~11. 19.</td></tr>
+  </table></div>
+<p class="note">필기시험은 공고된 기간 안에서 원서접수 때 날짜를 고릅니다. 원서접수는 첫날 10:00에 열리고 마지막 날 18:00에 닫힙니다.
+  일정은 고용노동부 공고 제2026-518호(2026-11-23) 기준이며, 최종 확인은 큐넷 공고로 하세요.</p>
+<h3>③ 실제 합격률 — 10명 중 3명</h3>
+<div class="tw xwide"><table class="t small">
+    <tr><th>연도</th><th>필기 응시</th><th>필기 합격</th><th>필기 합격률</th><th>실기 응시</th><th>실기 합격</th><th>실기 합격률</th></tr>
+    <tr><td class='b'>2025년</td><td>64,080명</td><td>19,149명</td><td class="nw"><b>29.9%</b></td><td>41,957명</td><td>13,918명</td><td class="nw">33.2%</td></tr><tr><td class='b'>2024년</td><td>57,417명</td><td>14,984명</td><td class="nw"><b>26.1%</b></td><td>27,063명</td><td>10,121명</td><td class="nw">37.4%</td></tr><tr><td class='b'>2023년</td><td>51,630명</td><td>11,462명</td><td class="nw"><b>22.2%</b></td><td>23,643명</td><td>8,772명</td><td class="nw">37.1%</td></tr>
+  </table></div>
+<p class="pn-note note">2025년 필기 합격률은 29.9[%]로, 2023년 22.2[%]에서 조금 올라왔습니다. 응시자는 3년간 5만 명대에서 6만 4천 명으로 늘었습니다.
+  <b>합격률이 30[%] 아래</b>라는 것은 “교재를 한 번 읽은 수준”으로는 붙기 어렵다는 뜻이고, 동시에 <b>과락만 피하면 절반은 온다</b>는 뜻이기도 합니다.</p>
+<h3>④ 2027년 출제기준에서 달라지는 것</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>2024~2026년판</th><th>2027~2029년판</th><th>영향</th></tr>
+    <tr><td>필기 과목</td><td>5과목 × 20문항</td><td>5과목 × 20문항 (같음)</td><td>없음</td></tr>
+    <tr><td>필기 시간</td><td>150분</td><td>150분 (같음)</td><td>없음</td></tr>
+    <tr><td>전기설비기술기준 주요항목</td><td>총칙·안전원칙·정의 / 저압 / 고압·특고압 / 전기철도 / 분산형 전원</td><td>구성 그대로</td><td>세부항목의 KEC 총칙도 유지 — 필기 범위 변화 없음</td></tr>
+    <tr><td>실기 세부항목</td><td>필답형 11개 주요항목</td><td>11개 유지, 2개 항목 추가</td><td>필기에는 영향 없음</td></tr>
+    <tr><td>기준 적용</td><td>2026.12.31까지</td><td>2027.1.1부터 시험 시행일 기준</td><td>2026년 필기 합격자도 2027년 실기는 새 기준</td></tr>
+  </table></div>
+<div class="tip"><b>전기설비기술기준 과목은 판본보다 고시가 중요합니다.</b> 큐넷은 이 과목을 “시험일 전에 가장 최근 고시된
+  전기설비기술기준과 KEC”로 준비하라고 안내합니다. 2026. 1. 5. 시행본(공고 제2025-227호)과
+  2027. 12. 31. 시행 예정인 아크차단기 조항(공고 제2025-198호 부칙)을 구분해 두면, 개정 직후 회차에서도 흔들리지 않습니다.</div>
+</div>
+</section>
+<section class="page" id="p5" data-toc="4">
+<div class="ptitle"><span class="p1">시험 완전 정복 — 숫자로 보는 전기기사 필기</span><span class="p2">6 / 51</span></div>
+<div class="sec">
+<h3>⑤ 응시 자격과 필기 면제 — 일정보다 먼저 확인할 것</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>내용</th><th>주의</th></tr>
+    <tr><td class="b">응시 자격</td><td>관련 학과 4년제 졸업(예정), 산업기사 취득 후 1년, 같은 분야 4년 경력 등</td><td>학력·경력은 필기 마지막 날 기준으로 판정</td></tr>
+    <tr><td class="b">응시자격 서류</td><td>필기 시험일부터 정해진 기간 안에 제출</td><td>기간에 내지 않으면 필기 합격이 무효</td></tr>
+    <tr><td class="b">필기 합격 유효</td><td>발표일부터 2년</td><td>2년이 지나면 필기부터 다시</td></tr>
+    <tr><td class="b">실기</td><td>필답형 150분, 100점 만점 60점 이상</td><td>필기와 기준이 다르다</td></tr>
+  </table></div>
+<p class="note">응시 자격·서류 기한은 회차마다 공고로 정해집니다. 이 책은 필기 학습용이며, 응시 자격 판정은 큐넷 공고와
+  「응시자격 서류 제출」 안내를 따르세요.</p>
+</div>
+</section>
+<section class="page" id="p6" data-toc="5">
+<div class="ptitle"><span class="p1">합격선 계산 — 몇 개까지 틀려도 되나</span><span class="p2">7 / 51</span></div>
+<div class="sec">
+<h2>합격선 계산 — 몇 개까지 틀려도 되나</h2>
+<p class="lead">전기기사 필기의 합격 판정은 두 단계입니다. ① 과목마다 8문항 이상인지 확인하고,
+  ② 다섯 과목 점수의 합이 60 이상인지 확인합니다. ①에서 하나라도 걸리면 ②는 보지 않습니다.</p>
+<div class="calcbox">
+    <div class="calcbox-h">판정 순서 (실제 시험과 같은 방식)</div>
+    <div class="calcrow"><span>1단계 — 과목 점수</span><span>정답 수 × 1점 = 과목 점수 (20점 만점)</span></div>
+    <div class="calcrow"><span>2단계 — 과락</span><span>과목 점수 &lt; 16점(8문항)이 하나라도 있으면 <b>불합격</b></span></div>
+    <div class="calcrow"><span>3단계 — 평균</span><span>5과목 합계 &lt; 60점이면 <b>불합격</b></span></div>
+    <div class="calcrow big"><span>합격</span><span>모든 과목 8문항 이상 <b>그리고</b> 합계 60문항 이상</span></div>
+  </div>
+<h3>① 문항 수로 본 경계</h3>
+<div class="tw"><table class="t small">
+    <tr><th>과목 점수</th><th>문항 수</th><th>판정</th><th>이 상태에서 총점</th></tr>
+    <tr><td>20점</td><td>20문항</td><td>만점</td><td>한 과목 만점</td></tr>
+    <tr><td>16점</td><td><b>8문항</b></td><td><b>과락 경계 (통과)</b></td><td>나머지 4과목에서 44문항 필요</td></tr>
+    <tr><td>14점</td><td>7문항</td><td><b>과락</b></td><td>총점과 무관하게 불합격</td></tr>
+    <tr><td>12점</td><td>6문항</td><td>과락</td><td>불합격</td></tr>
+    <tr><td>10점</td><td>5문항</td><td>과락</td><td>불합격</td></tr>
+  </table></div>
+<h3>② 실제로 나오는 조합</h3>
+<div class="tw"><table class="t small">
+    <tr><th>과목별 문항 (5과목)</th><th>총점</th><th>판정</th><th>이유</th></tr>
+    <tr><td>8 · 13 · 13 · 13 · 13</td><td class="nw">60</td><td><b>합격</b></td><td>최저 과목이 정확히 8문항</td></tr>
+    <tr><td>8 · 8 · 15 · 15 · 14</td><td class="nw">60</td><td><b>합격</b></td><td>두 과목이 경계, 총점 정확히 60</td></tr>
+    <tr><td>7 · 14 · 13 · 13 · 13</td><td class="nw">60</td><td><b>불합격</b></td><td>총점은 60이지만 1과목 7문항 과락</td></tr>
+    <tr><td>7 · 7 · 20 · 20 · 20</td><td class="nw">74</td><td><b>불합격</b></td><td>총점 74점, 그러나 2과목 과락</td></tr>
+    <tr><td>20 · 20 · 20 · 20 · 7</td><td class="nw">87</td><td><b>불합격</b></td><td>4과목 만점이어도 소용없음</td></tr>
+    <tr><td>8 · 8 · 8 · 8 · 8</td><td class="nw">40</td><td><b>불합격</b></td><td>과락은 없지만 평균 미달</td></tr>
+  </table></div>
+<p class="note">표의 조합은 모두 이 책의 CBT가 실제로 판정하는 값입니다. CBT는 총점만 보여 주지 않고,
+  <b>어느 과목이 과락인지</b>를 결과 화면 첫 줄에 표시합니다. 모의고사에서 87점이 나와도 과락이 있으면
+  “합격”이 아니라 “불합격”으로 나오는 것이 정상입니다.</p>
+<h3>③ 150분 배분 — 90초 × 100문항</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>구간</th><th>시간</th><th>운영</th></tr>
+    <tr><td>1회독</td><td>0~90분</td><td>1번부터 100번까지, 막히면 표시하고 바로 넘어간다(문항당 54초)</td></tr>
+    <tr><td>2회독</td><td>90~135분</td><td>표시한 문항 + 계산 문항만. 계산은 공식→대입→단위 순서로</td></tr>
+    <tr><td>마무리</td><td>135~150분</td><td>과목별로 8문항 이상인지 확인, 답안 전송</td></tr>
+  </table></div>
+<div class="tip"><b>계산 문항은 한 문제에 3분을 넘기지 마세요.</b> 전기기사 필기의 계산 문항은 100문항 중 35~40문항 정도이고,
+  한 문항을 5분 잡으면 뒤의 암기 문항 20개를 못 봅니다. 계산이 두 번 꼬이면 표시하고 넘어가는 것이 합격 전략입니다.</div>
+</div>
+</section>
+<section class="page" id="p7" data-toc="6">
+<div class="ptitle"><span class="p1">100문항 배치 지도</span><span class="p2">8 / 51</span></div>
+<div class="sec">
+<h2>100문항 배치 지도</h2>
+<p class="lead">이 책의 CBT 100문항은 2027 출제기준의 주요항목 비중에 맞춰 배치했습니다. 과목별 연습을 할 때
+  “내가 약한 주요항목이 몇 번대인지”를 이 표로 찾으면 됩니다.</p>
+<div class="tw"><table class="t c3">
+    <tr><th>과목 (20문항)</th><th>문항 번호</th><th>주요항목별 문항 수</th></tr>
+    <tr><td class='b'>전기자기학</td><td class="nw">1~20</td><td>정전계 5 · 도체계 4 · 유전체 1 · 전류 1 · 자계 3 · 자성체 2 · 전자유도 3 · 전자계 1</td></tr><tr><td class='b'>전력공학</td><td class="nw">21~40</td><td>발·변전 2 · 선로특성 7 · 송배전방식 7 · 계통보호 4</td></tr><tr><td class='b'>전기기기</td><td class="nw">41~60</td><td>직류기 4 · 동기기 3 · 전력변환기 1 · 변압기 7 · 유도전동기 5</td></tr><tr><td class='b'>회로이론 및 제어공학</td><td class="nw">61~80</td><td>회로이론 15 (직류·교류·3상·4단자·과도·공진) · 제어공학 5</td></tr><tr><td class='b'>전기설비기술기준</td><td class="nw">81~100</td><td>총칙 5 · 저압설비 9 · 고압·특고압 4 · 분산형 전원 2</td></tr>
+  </table></div>
+<h3>과목별 시간 배분 (150분 기준)</h3>
+<div class="tw"><table class="t small">
+    <tr><th>과목</th><th>1회독 목표</th><th>계산 문항</th><th>이 책 CBT 계산 문항</th></tr>
+    <tr><td>전기자기학</td><td>25분</td><td>10~12문항</td><td>7문항 (2·3·5·6·8·11·12·14·15·16·19 중)</td></tr>
+    <tr><td>전력공학</td><td>30분</td><td>10~12문항</td><td>9문항 (21·23·24·25·26·30·31·34·40)</td></tr>
+    <tr><td>전기기기</td><td>30분</td><td>9~11문항</td><td>11문항 (41·42·45·46·47·48·50·51·53·54·58)</td></tr>
+    <tr><td>회로이론 및 제어공학</td><td>35분</td><td>10~12문항</td><td>13문항 (61·63~68·71~74·77·78)</td></tr>
+    <tr><td>전기설비기술기준</td><td>30분</td><td>2~4문항</td><td>수치 암기 문항 중심(81~99)</td></tr>
+  </table></div>
+<p class="note">전기설비기술기준은 계산이 거의 없고 <b>수치 암기</b>가 점수를 만듭니다. 반대로 회로이론 및 제어공학은
+  계산 비중이 가장 커서 시간을 가장 많이 배정해야 합니다.</p>
+</div>
+</section>
+<section class="page" id="p8" data-toc="7">
+<div class="ptitle"><span class="p1">PART 1 · 전기자기학</span><span class="p2">9 / 51</span></div>
+<div class="sec">
+<h2>PART 1 · 전기자기학</h2>
+<p class="lead">전기자기학은 20문항 중 <b>계산이 10문항 안팎</b>인 과목입니다. 공식의 형태가 몇 개로 정해져 있어
+  한 번 정리하면 안정적으로 8문항(과락선)을 넘길 수 있습니다. 이 PART는 출제기준 8개 주요항목 순서대로,
+  <b>공식 → 단위 → 자주 나오는 함정</b>만 남겼습니다.</p>
+<h3>1. 진공 중의 정전계 — 쿨롱·전계·전위</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>구분</th><th>전계의 세기 E</th><th>전위 V</th><th>시험 포인트</th></tr>
+    <tr><td class="b">점전하 Q</td><td>E = Q/(4πε₀r<sup>2</sup>) = 9×10<sup>9</sup>Q/(εs r<sup>2</sup>) [V/m]</td><td>V = 9×10<sup>9</sup>Q/(εs r) [V]</td><td>E는 r<sup>2</sup>, V는 r에 반비례</td></tr>
+    <tr><td class="b">도체구 (반지름 a)</td><td>표면 E = Q/(4πε₀a<sup>2</sup>), 내부 E = 0</td><td>표면·내부 V = Q/(4πε₀a)</td><td>내부는 등전위, 전하가 표면에 분포</td></tr>
+    <tr><td class="b">무한평면 (면전하 σ)</td><td>E = σ/(2ε₀)</td><td>V = -σx/(2ε₀)</td><td>거리에 무관하게 일정</td></tr>
+    <tr><td class="b">평행도체판</td><td>E = σ/ε₀</td><td>V = Ed</td><td>두 판 사이는 σ/ε₀ (두 판의 합)</td></tr>
+    <tr><td class="b">무한직선 (선전하 λ)</td><td>E = λ/(2πε₀r)</td><td>V = -λ/(2πε₀)·ln r</td><td>r에 반비례</td></tr>
+  </table></div>
+<div class="formula">F = Q₁Q₂/(4πε₀r<sup>2</sup>) · 1/(4πε₀) = 9×10<sup>9</sup> · ε₀ = 8.854×10<sup>−12</sup> [F/m]</div>
+<ul class="plain">
+    <li><b>전위경도</b> E = -grad V : 전계는 전위가 낮아지는 방향을 향하고 크기는 전위의 공간변화율이다.</li>
+    <li><b>등전위면</b>은 전기력선과 항상 직교한다. 도체 표면은 등전위면이므로 전기력선이 수직으로 출입한다.</li>
+    <li><b>가우스의 정리</b> ∮D·dS = Q : 폐곡면을 통과하는 전속의 합은 내부 전하와 같다. 도체 표면에서 E = σ/ε₀가 바로 이 정리에서 나온다.</li>
+  </ul>
+<div class="tip"><b>함정</b> — “도체 표면 E = σ/(2ε₀)”로 쓰는 보기가 자주 나옵니다. σ/(2ε₀)는 <b>한 장의 대전판</b>이 만드는 전계이고,
+  도체 표면 바로 밖은 σ/ε₀입니다. 반대로 두 평행판 사이는 각 판의 전계가 더해져 σ/ε₀입니다.</div>
+<h3>2. 전기력선의 성질 — 이 6가지만</h3>
+<div class="tw"><table class="t c2">
+    <tr><td class="b">①</td><td>전기력선은 양전하에서 나와 음전하에서 끝난다(도체 표면에서는 수직으로 출입).</td></tr>
+    <tr><td class="b">②</td><td>전기력선은 서로 교차하지 않는다. 교차하면 한 점에서 전계의 방향이 둘이 되어 모순이다.</td></tr>
+    <tr><td class="b">③</td><td>전기력선의 밀도는 전계의 세기에 비례한다. 촘촘할수록 전계가 세다.</td></tr>
+    <tr><td class="b">④</td><td>전기력선은 등전위면과 직교한다. 도체 표면에서는 표면에 수직이다.</td></tr>
+    <tr><td class="b">⑤</td><td>전기력선은 그 자신이 하나의 역선(힘의 선)이며, 전하가 없는 공간에서는 끊어지지 않는다.</td></tr>
+    <tr><td class="b">⑥</td><td>전기력선의 방향은 전계의 방향과 같고, 접선 방향이 그 점의 전계 방향이다.</td></tr>
+  </table></div>
+<h2 class="sub">PART 1 · 전기자기학 ② — 도체계·유전체·전류</h2>
+<h3>3. 진공 중의 도체계 — 콘덴서</h3>
+<div class="formula">C = εA/d = ε₀εs A/d [F] · W = ½CV<sup>2</sup> = ½QV = Q<sup>2</sup>/(2C) [J]</div>
+<div class="tw"><table class="t c4">
+    <tr><th>접속</th><th>합성 정전용량</th><th>공통인 것</th><th>시험 포인트</th></tr>
+    <tr><td class="b">직렬</td><td>1/C = 1/C₁ + 1/C₂ + …</td><td>전하 Q 동일</td><td>합성은 가장 작은 용량보다 작다</td></tr>
+    <tr><td class="b">병렬</td><td>C = C₁ + C₂ + …</td><td>전압 V 동일</td><td>합성은 단순 합</td></tr>
+    <tr><td class="b">정전에너지</td><td>W = ½CV<sup>2</sup></td><td class="nw">—</td><td>V<sup>2</sup>에 비례, C에 비례</td></tr>
+    <tr><td class="b">전위계수·용량계수</td><td>Q = CV의 일반화</td><td class="nw">—</td><td>용량계수는 양, 유도계수는 음</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>정전차폐</b> — 도체로 둘러싸면 외부 전계가 내부에 들어오지 못한다. 내부 전계 0, 내부는 등전위.</li>
+    <li><b>도체판 사이에 유전체를 넣으면</b> 정전용량은 비유전율 εs배로 커지고, 같은 전압이면 전하가 εs배로 늘어난다.</li>
+    <li><b>콘덴서에 유전체를 넣을 때</b> 전원을 떼면 전하 Q가 일정(전압 감소), 전원을 붙여 두면 전압 V가 일정(전하 증가)이다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p9" data-toc="7">
+<div class="ptitle"><span class="p1">PART 1 · 전기자기학</span><span class="p2">10 / 51</span></div>
+<div class="sec">
+<h3>4. 유전체 — 경계조건 하나로 정리</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>관계식</th><th>의미</th></tr>
+    <tr><td class="b">경계조건</td><td>tanθ₁/tanθ₂ = ε₁/ε₂</td><td>전계가 경계면에서 꺾인다. ε이 큰 쪽에서 법선에 가까워진다</td></tr>
+    <tr><td class="b">연속 성분</td><td>E의 접선성분, D의 법선성분</td><td>E sinθ, D cosθ가 각각 연속</td></tr>
+    <tr><td class="b">분극</td><td>P = ε₀χE, D = ε₀E + P</td><td>χ는 자화율에 해당(전기감수율)</td></tr>
+    <tr><td class="b">절연파괴</td><td>E &gt; 절연내력</td><td>공기 3[kV/mm] 수준, 매질마다 다름</td></tr>
+  </table></div>
+<p class="note">유전체 손실은 tanδ(유전정접)로 나타내며, 고주파일수록 손실이 커집니다. 시험에서는 “경계조건 식”과
+  “전기영상법”이 짝으로 나옵니다. 전기영상법은 도체 평면·접지구 도체를 <b>허상 전하</b>로 바꿔 계산하는 방법입니다.</p>
+<h3>5. 전류 — 저항과 온도계수</h3>
+<div class="formula">R = ρl/S [Ω] · R₂ = R₁[1 + α(t₂ - t₁)] · J = I/S = σE</div>
+<div class="tw"><table class="t small">
+    <tr><th>재료</th><th>고유저항 ρ [Ω·m]</th><th>고유저항 [Ω·㎟/m]</th><th>온도계수 α [/℃]</th></tr>
+    <tr><td class="b">은</td><td>1.62×10<sup>−8</sup></td><td class="nw">0.0162</td><td class="nw">0.0038</td></tr>
+    <tr><td class="b">동</td><td>1.72×10<sup>−8</sup> (1/58)</td><td class="nw">0.0172</td><td class="nw">0.00393</td></tr>
+    <tr><td class="b">알루미늄</td><td>2.8×10<sup>−8</sup></td><td class="nw">0.028</td><td class="nw">0.0040</td></tr>
+    <tr><td class="b">철</td><td>9.8×10<sup>−8</sup></td><td class="nw">0.098</td><td class="nw">0.0065</td></tr>
+    <tr><td class="b">탄소·전해질</td><td class="nw">—</td><td class="nw">—</td><td><b>부(負)</b>의 값</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>줄열</b> H = I<sup>2</sup>Rt [J] = 0.24I<sup>2</sup>Rt [cal] — 시험에서 cal로 물으면 0.24를 곱한다.</li>
+    <li><b>열전현상</b> — 제베크(열→기전력), 펠티에(전류→흡열·발열), 톰슨(온도차+전류) 효과.</li>
+    <li><b>전류의 화학작용</b> — 패러데이의 전기분해 법칙, 1[C]이 석출하는 양은 원자가·원자량으로 결정.</li>
+  </ul>
+<h2 class="sub">PART 1 · 전기자기학 ③ — 자계·자성체·전자유도·전자계</h2>
+<h3>6. 자계 — 전류가 만드는 자기장</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>도체</th><th>자계 H [A/m]</th><th>자속밀도 B [T]</th><th>포인트</th></tr>
+    <tr><td class="b">무한 직선도체</td><td>H = I/(2πr)</td><td>B = μ₀I/(2πr)</td><td>r에 반비례</td></tr>
+    <tr><td class="b">원형코일 중심</td><td>H = NI/(2r)</td><td>B = μ₀NI/(2r)</td><td>N은 권수, r은 반지름</td></tr>
+    <tr><td class="b">솔레노이드 내부</td><td>H = nI (n = N/l)</td><td>B = μnI</td><td>내부는 균일</td></tr>
+    <tr><td class="b">평행도체 간 힘</td><td>F = 2×10<sup>−7</sup>I₁I₂/r [N/m]</td><td class="nw">—</td><td>같은 방향이면 흡인, 반대면 반발</td></tr>
+    <tr><td class="b">자계 중 전류가 받는 힘</td><td>F = BIl sinθ [N]</td><td class="nw">—</td><td>플레밍의 왼손 법칙</td></tr>
+  </table></div>
+<div class="tip"><b>방향 3종 세트</b> — 전류→자계는 <b>오른나사(앙페르의 오른손)</b>, 자계·전류→힘은 <b>플레밍의 왼손</b>,
+  자계·운동→기전력은 <b>플레밍의 오른손</b>, 하전입자의 힘은 <b>로렌츠 힘</b> F = qvB입니다.</div>
+<h3>7. 자성체와 자기회로</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>식·값</th><th>설명</th></tr>
+    <tr><td class="b">자기저항</td><td>Rm = l/(μS) [AT/Wb]</td><td>길이에 비례, 투자율·단면적에 반비례</td></tr>
+    <tr><td class="b">자기회로의 옴 법칙</td><td>NI = ΦRm</td><td>기자력 = 자속 × 자기저항</td></tr>
+    <tr><td class="b">공극이 있는 회로</td><td>Rm = Rm(철심) + Rm(공극)</td><td>공극의 μ₀가 작아 대부분의 기자력을 공극이 쓴다</td></tr>
+    <tr><td class="b">히스테리시스손</td><td>Wh = k·f·B^1.6</td><td>규소강판·퍼멀로이는 작은 히스테리시스</td></tr>
+    <tr><td class="b">와전류손</td><td>We ∝ f<sup>2</sup>B<sup>2</sup>t<sup>2</sup></td><td>철판을 얇게(규소강판 0.35~0.5mm) 해서 줄인다</td></tr>
+    <tr><td class="b">감자력·자기차폐</td><td>N = Hd/H</td><td>강자성체로 둘러싸면 내부 자계가 약해진다</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>자화곡선</b> — 기울기가 투자율. 포화되면 투자율이 급격히 작아진다.</li>
+    <li><b>보자력</b> — 자화를 0으로 만드는 데 필요한 역자계. 큰 재료는 영구자석(알니코·페라이트), 작은 재료는 변압기 철심.</li>
+    <li><b>자기저항의 비유</b> — 전기회로(기전력↔기자력, 전류↔자속, 저항↔자기저항)로 바꿔 풀면 계산이 빨라진다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p10" data-toc="7">
+<div class="ptitle"><span class="p1">PART 1 · 전기자기학</span><span class="p2">11 / 51</span></div>
+<div class="sec">
+<h3>8. 전자유도와 인덕턴스</h3>
+<div class="formula">e = -N dΦ/dt [V] · e = Blv sinθ · L = NΦ/I [H] · M = k√(L₁L₂) · W = ½LI<sup>2</sup></div>
+<div class="tw"><table class="t c4">
+    <tr><th>현상</th><th>내용</th><th>식</th><th>포인트</th></tr>
+    <tr><td class="b">패러데이</td><td>자속 변화 → 기전력</td><td>e = -N dΦ/dt</td><td>마이너스는 렌츠의 법칙</td></tr>
+    <tr><td class="b">렌츠</td><td>유도전류는 자속 변화를 방해하는 방향</td><td class="nw">—</td><td>방향 문제의 근거</td></tr>
+    <tr><td class="b">도체 운동</td><td>자계 속 운동 도체</td><td>e = Blv sinθ</td><td>수직일 때 최대</td></tr>
+    <tr><td class="b">표피효과</td><td>고주파일수록 표면 집중</td><td>실효저항 증가</td><td>연선·표면 도금</td></tr>
+    <tr><td class="b">상호인덕턴스</td><td>두 코일의 결합</td><td>M = k√(L₁L₂)</td><td>k = 1이면 전결합</td></tr>
+    <tr><td class="b">자계에너지</td><td>코일에 축적</td><td>W = ½LI<sup>2</sup></td><td>I<sup>2</sup>에 비례</td></tr>
+  </table></div>
+<h3>9. 전자계 — 변위전류와 전자파</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>식</th><th>설명</th></tr>
+    <tr><td class="b">변위전류</td><td>Ic = dD/dt = ε dE/dt</td><td>콘덴서에 전류가 흐르는 것처럼 보이는 이유</td></tr>
+    <tr><td class="b">전자파 속도</td><td>c = 1/√(μ₀ε₀) = 3×10<sup>8</sup> m/s</td><td>매질에서는 c/√(μsεs)</td></tr>
+    <tr><td class="b">파장</td><td>λ = c/f</td><td>주파수가 높으면 파장이 짧다</td></tr>
+    <tr><td class="b">포인팅 벡터</td><td>P = E×H [W/m<sup>2</sup>]</td><td>전자파의 전력 흐름과 진행방향</td></tr>
+    <tr><td class="b">고유임피던스</td><td>Z₀ = √(μ/ε) ≒ 377 Ω</td><td>진공에서 120π</td></tr>
+  </table></div>
+<p class="note">전기자기학에서 계산 문항의 절반은 <b>“거리의 몇 제곱인가”</b>와 <b>“무엇이 공통인가”</b>로 갈립니다.
+  전계·자계는 거리의 제곱(또는 1제곱)에 반비례하고, 콘덴서 직렬은 전하가, 병렬은 전압이 공통이라는 두 줄이면 대부분 풀립니다.</p>
+<h2 class="sub">PART 1 · 전기자기학 공식 30 한눈표</h2>
+<div class="tw"><table class="t f5">
+    <tr><th style="width:20%">이름</th><th style="width:44%">공식</th><th style="width:10%">단위</th><th>포인트</th></tr>
+    <tr><td class='b'>쿨롱의 법칙</td><td class='fm'>F = Q₁Q₂ / (4πε₀r<sup>2</sup>) = 9×10<sup>9</sup> · Q₁Q₂ / (εs r<sup>2</sup>)</td><td class='u'>[N]</td><td>진공 εs=1, 공기 근사 가능</td></tr><tr><td class='b'>점전하의 전계</td><td class='fm'>E = Q / (4πε₀r<sup>2</sup>) = 9×10<sup>9</sup> · Q / (εs r<sup>2</sup>)</td><td class='u'>[V/m]</td><td>r<sup>2</sup>에 반비례</td></tr><tr><td class='b'>점전하의 전위</td><td class='fm'>V = Q / (4πε₀r) = 9×10<sup>9</sup> · Q / (εs r)</td><td class='u'>[V]</td><td>전계는 r<sup>2</sup>, 전위는 r</td></tr><tr><td class='b'>전위경도</td><td class='fm'>E = -grad V = -dV/dx</td><td class='u'>[V/m]</td><td>전계는 전위가 낮아지는 방향</td></tr><tr><td class='b'>평행판 콘덴서</td><td class='fm'>C = εA / d = ε₀εs A / d</td><td class='u'>[F]</td><td>ε₀ = 8.854×10<sup>−12</sup> F/m</td></tr><tr><td class='b'>콘덴서 직렬</td><td class='fm'>1/C = 1/C₁ + 1/C₂ + … , Q 동일</td><td class='u'>[F]</td><td>전압은 용량에 반비례 분배</td></tr><tr><td class='b'>콘덴서 병렬</td><td class='fm'>C = C₁ + C₂ + … , V 동일</td><td class='u'>[F]</td><td>전하량이 용량에 비례</td></tr><tr><td class='b'>정전에너지</td><td class='fm'>W = ½CV<sup>2</sup> = ½QV = Q<sup>2</sup>/(2C)</td><td class='u'>[J]</td><td>V<sup>2</sup>에 비례</td></tr><tr><td class='b'>유전체 경계조건</td><td class='fm'>tanθ₁ / tanθ₂ = ε₁ / ε₂</td><td class='u'>—</td><td>D의 법선·E의 접선 성분 연속</td></tr><tr><td class='b'>전속밀도</td><td class='fm'>D = εE = Q / (4πr<sup>2</sup>)</td><td class='u'>[C/m<sup>2</sup>]</td><td>도체 표면 E = σ/ε₀</td></tr><tr><td class='b'>가우스의 정리</td><td class='fm'>∮D·dS = Q</td><td class='u'>[C]</td><td>폐곡면 내 전하의 합</td></tr><tr><td class='b'>직선도체의 자계</td><td class='fm'>H = I / (2πr)</td><td class='u'>[A/m]</td><td>B = μH</td></tr><tr><td class='b'>원형코일 중심 자계</td><td class='fm'>H = NI / (2r)</td><td class='u'>[A/m]</td><td>N은 권수</td></tr><tr><td class='b'>솔레노이드 자계</td><td class='fm'>H = nI (n = N/l)</td><td class='u'>[A/m]</td><td>내부는 균일</td></tr><tr><td class='b'>평행도체 간 힘</td><td class='fm'>F = 2×10<sup>−7</sup> · I₁I₂ / r</td><td class='u'>[N/m]</td><td>같은 방향이면 흡인</td></tr><tr><td class='b'>자기저항</td><td class='fm'>Rm = l / (μS)</td><td class='u'>[AT/Wb]</td><td>공극이면 μ₀ 사용</td></tr><tr><td class='b'>자기회로의 옴 법칙</td><td class='fm'>NI = ΦRm</td><td class='u'>[AT]</td><td>Φ = NI/Rm</td></tr><tr><td class='b'>인덕턴스</td><td class='fm'>L = NΦ / I</td><td class='u'>[H]</td><td>Φ = BA</td></tr><tr><td class='b'>상호인덕턴스</td><td class='fm'>M = k√(L₁L₂)</td><td class='u'>[H]</td><td>k는 결합계수(0~1)</td></tr><tr><td class='b'>전자유도 기전력</td><td class='fm'>e = -N dΦ/dt</td><td class='u'>[V]</td><td>렌츠의 법칙</td></tr><tr><td class='b'>도체 운동 기전력</td><td class='fm'>e = Blv sinθ</td><td class='u'>[V]</td><td>자계·운동·도체가 서로 수직일 때 최대</td></tr><tr><td class='b'>자계에너지</td><td class='fm'>W = ½LI<sup>2</sup></td><td class='u'>[J]</td><td>I<sup>2</sup>에 비례</td></tr><tr><td class='b'>저항</td><td class='fm'>R = ρl / S</td><td class='u'>[Ω]</td><td>동 ρ = 1.78×10<sup>−8</sup> Ω·m = 1/58</td></tr><tr><td class='b'>저항의 온도계수</td><td class='fm'>R₂ = R₁[1 + α(t₂ - t₁)]</td><td class='u'>[Ω]</td><td>탄소·전해질은 부(負)의 계수</td></tr><tr><td class='b'>전류밀도</td><td class='fm'>J = I / S = σE</td><td class='u'>[A/m<sup>2</sup>]</td><td>σ는 도전율</td></tr><tr><td class='b'>히스테리시스손</td><td class='fm'>Wh = k · f · B^1.6</td><td class='u'>[W]</td><td>스타인메츠 실험식</td></tr><tr><td class='b'>와전류손</td><td class='fm'>We ∝ f<sup>2</sup>B<sup>2</sup>t<sup>2</sup></td><td class='u'>[W]</td><td>두께 t의 제곱에 비례</td></tr><tr><td class='b'>포인팅 벡터</td><td class='fm'>P = E × H</td><td class='u'>[W/m<sup>2</sup>]</td><td>전자파의 진행방향</td></tr><tr><td class='b'>전자파 속도</td><td class='fm'>c = 1/√(μ₀ε₀) = 3×10<sup>8</sup></td><td class='u'>[m/s]</td><td>파장 λ = c/f</td></tr><tr><td class='b'>변위전류</td><td class='fm'>Ic = dD/dt = ε dE/dt</td><td class='u'>[A/m<sup>2</sup>]</td><td>맥스웰의 추가항</td></tr>
+  </table></div>
+<div class="tip"><b>전기자기학 계산은 세 가지로 끝납니다.</b> ① 거리의 몇 제곱인가 ② 무엇이 공통인가(직렬·병렬)
+  ③ 매질이 바뀌면 εs·μs를 곱했는가. 이 세 질문을 계산 전에 소리 내어 확인하면 20문항 중 10문항은 90초 안에 풀립니다.</div>
+</div>
+</section>
+<section class="page" id="p11" data-toc="8">
+<div class="ptitle"><span class="p1">PART 2 · 전력공학</span><span class="p2">12 / 51</span></div>
+<div class="sec">
+<h2>PART 2 · 전력공학</h2>
+<p class="lead">전력공학은 <b>발·변전 → 선로 → 계통 → 보호</b>의 흐름입니다. 계산은 수력발전 출력, 전압강하, 전력손실,
+  단락전류, 이도, 역률 개선의 6가지가 대부분을 차지합니다. 나머지는 접지방식·보호계전기·안정도 같은 <b>비교 암기</b>입니다.</p>
+<h3>1. 발·변전 — 발전 방식별 특징</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>방식</th><th>출력·효율</th><th>특징</th><th>시험 포인트</th></tr>
+    <tr><td class="b">수력</td><td>P = 9.8QHη [kW]</td><td>기동·정지가 빠르고 부하 추종이 좋다</td><td>펠턴(고낙차)·프란시스(중)·프로펠러(저)</td></tr>
+    <tr><td class="b">화력</td><td>열효율 = 860P/(소비열량)</td><td>기저부하, 열효율 개선이 과제</td><td>재열·재생 사이클, 소내율</td></tr>
+    <tr><td class="b">원자력</td><td class="nw">—</td><td>연료비가 싸고 기저부하</td><td>출력 조정이 느리다</td></tr>
+    <tr><td class="b">신재생</td><td>태양광·풍력·연료전지</td><td>출력 변동이 크다</td><td>계통 연계·분산형 전원</td></tr>
+    <tr><td class="b">변전설비</td><td>변압기·조상설비·개폐장치</td><td>전압 변성과 무효전력 보상</td><td>조상설비 3종(콘덴서·리액터·동기조상기)</td></tr>
+  </table></div>
+<h3>2. 선로정수 — R, L, C, 누설컨덕턴스</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>정수</th><th>식·값</th><th>설명</th></tr>
+    <tr><td class="b">저항 R</td><td>R = ρl/S</td><td>표피효과·연선으로 실효저항이 커진다</td></tr>
+    <tr><td class="b">인덕턴스 L</td><td>L = 0.05 + 0.4605 log₁₀(D/r) [mH/km]</td><td>선간거리 D가 클수록, 반지름 r이 작을수록 커진다</td></tr>
+    <tr><td class="b">정전용량 C</td><td>C = 0.02413/log₁₀(D/r) [μF/km]</td><td>복도체·높은 위치에서 커진다</td></tr>
+    <tr><td class="b">누설컨덕턴스 g</td><td>애자 표면 누설</td><td>보통 무시, 염해에서 문제</td></tr>
+    <tr><td class="b">복도체</td><td>L 감소 · C 증가</td><td>코로나 방지 + 송전용량 증가</td></tr>
+  </table></div>
+<p class="note">코로나 임계전압 E₀ = 24.3·m₀·δ·d·log₁₀(D/r) [kV]에서 δ = 3.92b/(273+t)입니다. 기압 b가 높고 온도 t가 낮을수록,
+  전선 지름 d와 선간거리 D가 클수록 임계전압이 높아져 코로나가 잘 생기지 않습니다.</p>
+<h3>3. 송전특성 — 전압강하·전력손실·전력원선도</h3>
+<div class="formula">단상 e = 2I(Rcosθ + Xsinθ) · 3상 e = √3I(Rcosθ + Xsinθ) · Pl = 3I<sup>2</sup>R · P = (VsVr/X)sinδ</div>
+<div class="tw"><table class="t small">
+    <tr><th>항목</th><th>식</th><th>비고</th></tr>
+    <tr><td class="b">전압강하율</td><td>ε = (Vs - Vr)/Vr × 100 [%]</td><td>수전단 기준</td></tr>
+    <tr><td class="b">전력손실</td><td>Pl = 3I<sup>2</sup>R = (P<sup>2</sup>R)/(V<sup>2</sup>cos<sup>2</sup>θ)</td><td>전압을 2배로 올리면 손실 1/4</td></tr>
+    <tr><td class="b">정태안정도 한계</td><td>Pmax = VsVr/X (δ = 90°)</td><td>X를 줄이면 한계가 커진다</td></tr>
+    <tr><td class="b">페란티</td><td>경부하 시 Vr &gt; Vs</td><td>충전전류(진상) 때문, 분로리액터로 억제</td></tr>
+    <tr><td class="b">역률 개선</td><td>Qc = P(tanθ₁ - tanθ₂)</td><td>P는 유효전력, Qc는 콘덴서 용량</td></tr>
+  </table></div>
+<h2 class="sub">PART 2 · 전력공학 ② — 접지·고장·보호·안정도·배전</h2>
+<h3>4. 중성점 접지방식 — 이 표 하나로 4문항</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>방식</th><th>1선 지락전류</th><th>이상전압·절연</th><th>쓰는 곳</th></tr>
+    <tr><td class="b">비접지</td><td>작다</td><td>이상전압이 크다(절연 부담 큼)</td><td>33kV 이하 단거리·소용량</td></tr>
+    <tr><td class="b">저항접지</td><td>중간</td><td>이상전압 억제, 보호계전기 동작 확실</td><td>발전기·배전계통</td></tr>
+    <tr><td class="b">소호리액터</td><td><b>가장 작다(거의 0)</b></td><td>아크 지락 자연 소멸</td><td>22.9kV 배전선로(공진접지)</td></tr>
+    <tr><td class="b">직접접지</td><td>매우 크다</td><td>절연 낮출 수 있으나 유도장해 큼</td><td>154kV 이상 초고압</td></tr>
+    <tr><td class="b">다중접지</td><td>크다(저압 혼촉 방지)</td><td>저압 측 전위 상승 억제</td><td>22.9kV 다중접지 배전</td></tr>
+  </table></div>
+<div class="formula">소호리액터 공진 조건: 3ωC·X_L = 1 → X_L = 1/(3ωC) [Ω]</div>
+<p class="note">중성점 접지의 목적은 <b>① 이상전압 억제 ② 절연 수준 저감 ③ 지락전류 확보로 보호계전기 동작 ④ 1선 지락 시 건전상 전압 상승 억제</b>입니다.
+  “지락전류를 0으로 만든다”는 보기는 틀린 답으로 자주 나옵니다.</p>
+</div>
+</section>
+<section class="page" id="p12" data-toc="8">
+<div class="ptitle"><span class="p1">PART 2 · 전력공학</span><span class="p2">13 / 51</span></div>
+<div class="sec">
+<h3>5. 고장계산과 보호계전</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>식·기준</th><th>포인트</th></tr>
+    <tr><td class="b">3상 단락전류</td><td>Is = 100/%Z × In [A]</td><td>%Z가 작을수록 단락전류가 크다</td></tr>
+    <tr><td class="b">차단용량</td><td>Ps = 100/%Z × Pn [VA]</td><td>차단기 선정 근거</td></tr>
+    <tr><td class="b">비율차동계전기</td><td>1·2차 전류의 차</td><td>변압기·발전기 내부 고장</td></tr>
+    <tr><td class="b">거리계전기</td><td>임피던스(Z) 측정</td><td>송전선로 구간 보호</td></tr>
+    <tr><td class="b">과전류·부족전압</td><td>전류·전압 크기</td><td>부하·전동기 보호</td></tr>
+    <tr><td class="b">피뢰기</td><td>정격·제한·방전개시전압</td><td>제한전압 &lt; 방전개시전압, 속류 차단</td></tr>
+  </table></div>
+<h3>6. 안정도와 조상설비</h3>
+<ul class="plain">
+    <li><b>정태안정도</b> — 상차각 90°에서 한계. <b>과도안정도</b> — 고장 후 복귀 능력. <b>동태안정도</b> — 자동전압조정기·속도조정계의 응답을 포함.</li>
+    <li><b>안정도 증진</b> — 직렬콘덴서(리액턴스 감소), 중간변전소, 고속도 재폐로, 이중모선, 조속기·자동전압조정기 개선.</li>
+    <li><b>조상설비</b> — 전력용 콘덴서(진상 무효 공급), 분로리액터(페란티 억제), 동기조상기(연속 조정).</li>
+    <li><b>전압 조정</b> — 부하 시 탭 변환기(OLTC), 유도전압조정기, 콘덴서 개폐.</li>
+  </ul>
+<h3>7. 배전 — 수용률·부하율·부등률</h3>
+<div class="formula">수용률 = 최대수용전력/설비용량 × 100 · 부하율 = 평균전력/최대수용전력 × 100 · 부등률 = 각 최대수용전력의 합/합성 최대수용전력</div>
+<div class="tw"><table class="t small">
+    <tr><th>용어</th><th>의미</th><th>값이 클 때</th></tr>
+    <tr><td class="b">수용률</td><td>설비 대비 실제 최대 사용</td><td>설비를 효율적으로 쓴다</td></tr>
+    <tr><td class="b">부하율</td><td>최대 대비 평균</td><td>설비 이용률이 높다(1에 가까울수록 좋다)</td></tr>
+    <tr><td class="b">부등률</td><td>개별 최대의 합 / 합성 최대</td><td>항상 1보다 크다</td></tr>
+  </table></div>
+<p class="note">배전선로의 전압강하 경감은 ① 전선 굵게 ② 부하 분산 ③ 승압 ④ 역률 개선 ⑤ 배전 거리 단축입니다.
+  반대로 “부하를 말단에 집중”은 전압강하를 키우는 행동입니다.</p>
+<h2 class="sub">PART 2 · 배전방식과 조상설비 — 비교로 외우기</h2>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>종류</th><th>특징</th><th>시험 포인트</th></tr>
+    <tr><td class="b">배전방식</td><td>방사상·환상·망상</td><td>방사상은 간단·정전 범위 큼, 환상·망상은 신뢰도 높음</td><td>“정전이 적다”가 환상·망상</td></tr>
+    <tr><td class="b">저압 배전</td><td>단상 2선·단상 3선·3상 4선</td><td>3상 4선은 전등·동력을 함께 공급</td><td>중성선 단면적·평형 부하</td></tr>
+    <tr><td class="b">조상설비</td><td>전력용 콘덴서</td><td>진상 무효전력 공급, 값이 싸다</td><td>개폐 시 과도전압 주의</td></tr>
+    <tr><td class="b">조상설비</td><td>분로리액터</td><td>페란티 현상 억제(경부하)</td><td>장거리·초고압</td></tr>
+    <tr><td class="b">조상설비</td><td>동기조상기</td><td>진상·지상 연속 조정</td><td>응답이 빠르고 손실 큼</td></tr>
+    <tr><td class="b">전압조정</td><td>OLTC·유도전압조정기</td><td>부하 시 탭 전환</td><td>전압 변동 폭이 큰 계통</td></tr>
+  </table></div>
+<p class="note">조상설비는 “무효전력을 어느 방향으로 공급하는가”로 구분합니다. 콘덴서는 진상(공급), 리액터는 지상(흡수),
+  동기조상기는 둘 다 가능합니다. 배전방식은 “정전 범위”와 “신뢰도”의 반대 관계로 기억하세요.</p>
+<div class="formula">전압강하 경감 5가지: ① 전선 굵게 ② 부하 분산 ③ 승압 ④ 역률 개선 ⑤ 배전 거리 단축</div>
+</div>
+</section>
+<section class="page" id="p13" data-toc="9">
+<div class="ptitle"><span class="p1">PART 3 · 전기기기</span><span class="p2">14 / 51</span></div>
+<div class="sec">
+<h2>PART 3 · 전기기기</h2>
+<p class="lead">전기기기는 <b>직류기 · 변압기 · 유도전동기 · 동기기</b> 네 기계의 구조와 등가회로가 뼈대입니다.
+  계산 문항은 유기기전력·토크·슬립·효율·전압변동률의 5가지 식에서 나오고, 나머지는 “어떤 기계가 어떤 특성을 갖는가”를 묻습니다.</p>
+<h3>1. 직류기 — 구조·권선·기전력</h3>
+<div class="formula">E = pZΦN/(60a) [V] · T = 9.55P/N [N·m] · N ∝ (E - IaRa)/Φ</div>
+<div class="tw"><table class="t c4">
+    <tr><th>구분</th><th>중권 (lap)</th><th>파권 (wave)</th><th>포인트</th></tr>
+    <tr><td class="b">병렬회로수 a</td><td>a = p (극수)</td><td>a = 2</td><td>기전력 식의 분모</td></tr>
+    <tr><td class="b">전류</td><td>큰 전류</td><td>작은 전류</td><td>중권은 저전압 대전류</td></tr>
+    <tr><td class="b">전압</td><td>낮다</td><td>높다</td><td>파권은 고전압</td></tr>
+    <tr><td class="b">용도</td><td>전기분해·용접</td><td>일반 발전기</td><td>—“균압환”은 중권</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>전기자 반작용</b> — 주자속이 왜곡되어 중성축이 이동하고 섬락이 생긴다. 대책은 <b>보극(중간극)</b>과 <b>보상권선</b>, 브러시를 중성축에 두는 것.</li>
+    <li><b>정류</b> — 브러시와 정류자로 교류를 직류로 바꾼다. 정류개선에는 보극과 브러시 위치 조정.</li>
+    <li><b>손실</b> — 철손(히스테리시스+와전류), 동손(전기자·계자), 기계손(마찰·풍손). 효율 최대는 가변손 = 고정손일 때.</li>
+  </ul>
+<h3>2. 직류발전기·전동기의 종류와 특성</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>종류</th><th>계자 연결</th><th>특성</th><th>시험 포인트</th></tr>
+    <tr><td class="b">타여자</td><td>별도 전원</td><td>전압 조정이 쉽다</td><td>계자 상실 시 위험</td></tr>
+    <tr><td class="b">분권</td><td>전기자와 병렬</td><td>전압변동이 작다(정전압)</td><td>일반 조명·충전용</td></tr>
+    <tr><td class="b">직권</td><td>전기자와 직렬</td><td>기동토크 크고 무부하 시 과속</td><td><b>무부하 운전 금지</b></td></tr>
+    <tr><td class="b">복권(가동)</td><td>분권+직권</td><td>전압변동이 매우 작다</td><td>직권 계자를 가동으로</td></tr>
+    <tr><td class="b">복권(차동)</td><td>분권+직권(반대)</td><td>전압이 부하와 함께 떨어진다</td><td>특수 용도</td></tr>
+  </table></div>
+<p class="note">직류전동기의 속도는 N ∝ (V - IaRa)/Φ이므로 <b>계자 저항을 키우면 계자전류·자속이 줄어 속도가 올라간다</b>(약계자 제어).
+  전기자 저항을 키우면 속도가 내려간다(저항 제어).</p>
+<h3>3. 변압기 — 등가회로·손실·효율</h3>
+<div class="formula">E = 4.44fNΦ [V] · a = N₁/N₂ = V₁/V₂ = I₂/I₁ · η = 출력/(출력+철손+동손) · ε = p cosθ + q sinθ</div>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>내용</th><th>포인트</th></tr>
+    <tr><td class="b">철손 Pi</td><td>히스테리시스 + 와전류</td><td>부하와 무관, 전압·주파수에 의존</td></tr>
+    <tr><td class="b">동손 Pc</td><td>I<sup>2</sup>R (1·2차 권선)</td><td>부하전류의 제곱에 비례</td></tr>
+    <tr><td class="b">최대 효율</td><td>철손 = 동손</td><td>보통 정격의 50~70[%] 부하</td></tr>
+    <tr><td class="b">전압변동률</td><td>p cosθ + q sinθ</td><td>지상 +, 진상 -</td></tr>
+    <tr><td class="b">3상 결선</td><td>Y·Δ·V-V·Scott</td><td>V-V는 출력 86.6[%]</td></tr>
+    <tr><td class="b">병렬운전</td><td>극성·권수비·%임피던스</td><td>부하 분담은 용량비</td></tr>
+    <tr><td class="b">계기용변성기</td><td>CT 5A · PT 110V</td><td>CT 2차 개방 금지</td></tr>
+  </table></div>
+<h3>4. 유도전동기 — 슬립과 토크</h3>
+<div class="formula">Ns = 120f/P [rpm] · s = (Ns - N)/Ns · 2차 입력 : 동손 : 출력 = 1 : s : (1-s)</div>
+<div class="tw"><table class="t c4">
+    <tr><th>기동법</th><th>기동전류</th><th>기동토크</th><th>쓰는 곳</th></tr>
+    <tr><td class="b">전전압(직입)</td><td>1 (가장 큼)</td><td class="nw">1</td><td>소용량 농형</td></tr>
+    <tr><td class="b">Y-Δ</td><td class="nw"><b>1/3</b></td><td class="nw"><b>1/3</b></td><td>5kW 이상 농형</td></tr>
+    <tr><td class="b">리액터</td><td>1/K<sup>2</sup></td><td>1/K<sup>2</sup></td><td>고압 대용량</td></tr>
+    <tr><td class="b">기동보상기</td><td>1/K<sup>2</sup></td><td>1/K<sup>2</sup></td><td>고압 대용량</td></tr>
+    <tr><td class="b">2차 저항</td><td>감소</td><td><b>증가</b>(비례추이)</td><td>권선형</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>속도제어</b> — 극수 변경(농형·권선형), 주파수 변경(VVVF), 2차 저항(권선형).</li>
+    <li><b>단상 유도전동기</b> — 분상 기동, 콘덴서 기동, 셰이딩 코일, 반발 기동. 기동토크가 작다.</li>
+    <li><b>비례추이</b> — 2차 저항을 키우면 최대토크는 그대로이고 슬립만 커진다.</li>
+  </ul>
+</div>
+</section>
+<section class="page" id="p14" data-toc="9">
+<div class="ptitle"><span class="p1">PART 3 · 전기기기</span><span class="p2">15 / 51</span></div>
+<div class="sec">
+<h3>5. 동기기 — 전기자 반작용과 병렬운전</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>부하</th><th>전기자 반작용</th><th>전압 영향</th></tr>
+    <tr><td class="b">지상 (뒤진)</td><td>감자작용</td><td>단자전압 하강</td></tr>
+    <tr><td class="b">동상 (cosθ=1)</td><td>교차자화작용</td><td>약간 왜곡</td></tr>
+    <tr><td class="b">진상 (앞선)</td><td>증자작용</td><td>단자전압 상승</td></tr>
+  </table></div>
+<p class="note">동기발전기 병렬운전 조건은 <b>기전력의 크기·위상·주파수·파형</b>이 일치하는 것입니다. 크기가 다르면 <b>무효순환전류</b>,
+  위상이 다르면 <b>유효순환전류</b>가 흐릅니다. 단락비 Ks = 1/Zs(pu)이고, 수차발전기는 0.9~1.2, 터빈발전기는 0.5~0.7입니다.</p>
+<p class="note">전력변환기는 <b>정류회로의 맥동률</b>이 핵심입니다. 단상 반파 121[%], 단상 전파 48[%], 3상 반파 17[%] 순으로 작아집니다.</p>
+</div>
+</section>
+<section class="page" id="p15" data-toc="10">
+<div class="ptitle"><span class="p1">PART 4 · 회로이론 및 제어공학</span><span class="p2">16 / 51</span></div>
+<div class="sec">
+<h2>PART 4 · 회로이론 및 제어공학</h2>
+<p class="lead">이 과목은 20문항을 <b>회로이론 15문항 + 제어공학 5문항</b>으로 봅니다. 회로이론은 직류(테브난·최대전력),
+  교류(임피던스·전력), 3상(Y·Δ), 과도현상·공진, 4단자정수에서 계산이 나오고, 제어공학은 전달함수·정상편차·안정도·2차계가 중심입니다.</p>
+<h3>1. 직류회로 — 등가와 최대전력</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>정리</th><th>내용</th><th>포인트</th></tr>
+    <tr><td class="b">키르히호프</td><td>KCL(전류), KVL(전압)</td><td>폐로 방정식 세우기</td></tr>
+    <tr><td class="b">중첩의 원리</td><td>전원별로 계산해 더한다</td><td>선형회로만</td></tr>
+    <tr><td class="b">테브난</td><td>Vth, Rth 등가</td><td>Rth는 전원 단락 후 본 저항</td></tr>
+    <tr><td class="b">노턴</td><td>In, Rn 등가</td><td>In = Vth/Rth</td></tr>
+    <tr><td class="b">최대전력</td><td>Pmax = Vth<sup>2</sup>/(4Rth), R_L = Rth</td><td>정합 조건</td></tr>
+    <tr><td class="b">Y-Δ</td><td>RΔ = 3Rγ (대칭)</td><td>브리지 회로 단순화</td></tr>
+  </table></div>
+<h3>2. 교류회로 — 임피던스와 전력</h3>
+<div class="formula">Z = R + jX · |Z| = √(R<sup>2</sup>+X<sup>2</sup>) · P = VIcosθ · Q = VIsinθ · S = VI</div>
+<div class="tw"><table class="t c4">
+    <tr><th>소자</th><th>임피던스</th><th>전류·전압 위상</th><th>전력</th></tr>
+    <tr><td class="b">R</td><td>R</td><td>동상</td><td>유효전력만</td></tr>
+    <tr><td class="b">L</td><td>jωL</td><td>전류가 90° 뒤짐</td><td>무효전력(소비 없음)</td></tr>
+    <tr><td class="b">C</td><td>1/(jωC) = -j/(ωC)</td><td>전류가 90° 앞섬</td><td>무효전력</td></tr>
+    <tr><td class="b">RLC 직렬</td><td>R + j(ωL - 1/ωC)</td><td>공진 시 동상</td><td>공진 시 Z = R</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>역률</b> cosθ = R/|Z|. 역률이 낮으면 같은 전력에 더 큰 전류가 흘러 손실이 커진다.</li>
+    <li><b>복소전력</b> S = VI* = P + jQ. P<sup>2</sup> + Q<sup>2</sup> = S<sup>2</sup>로 검산한다.</li>
+    <li><b>공진</b> f₀ = 1/(2π√(LC)), Q(선택도) = ω₀L/R = (1/R)√(L/C), 대역폭 = f₀/Q.</li>
+  </ul>
+<h3>3. 3상회로 — √3의 위치</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>결선</th><th>전압</th><th>전류</th><th>포인트</th></tr>
+    <tr><td class="b">Y</td><td>V_L = √3 V_p</td><td>I_L = I_p</td><td>상전압이 선간전압의 1/√3</td></tr>
+    <tr><td class="b">Δ</td><td>V_L = V_p</td><td>I_L = √3 I_p</td><td>상전류가 선전류의 1/√3</td></tr>
+    <tr><td class="b">전력</td><td colspan="3">P = √3 V_L I_L cosθ = 3 I_p<sup>2</sup> R (Y·Δ 동일)</td></tr>
+    <tr><td class="b">대칭좌표법</td><td colspan="3">정상분·역상분·영상분으로 분해 — 불평형 고장 해석</td></tr>
+  </table></div>
+<p class="note">3상에서 “√3이 붙는 쪽”을 헷갈리면 계산이 전부 틀립니다. <b>Y는 전압에 √3, Δ는 전류에 √3</b>이라고 외우고,
+  전력식은 결선과 무관하게 √3 V_L I_L cosθ 하나입니다.</p>
+<h3>4. 4단자·분포정수·과도현상</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>항목</th><th>식</th><th>포인트</th></tr>
+    <tr><td class="b">4단자 정수</td><td>AD - BC = 1</td><td>대칭이면 A = D, 역회로이면 그대로</td></tr>
+    <tr><td class="b">영상·반복 파라미터</td><td>Z₀ = √(B/C)</td><td>반복 전달정수 θ</td></tr>
+    <tr><td class="b">RC 시정수</td><td>τ = RC</td><td>63.2[%] 도달 시간</td></tr>
+    <tr><td class="b">RL 시정수</td><td>τ = L/R</td><td>전류 변화의 지연</td></tr>
+    <tr><td class="b">라플라스</td><td>1/s, 1/s<sup>2</sup>, 1/(s+a)</td><td>계단·램프·지수함수</td></tr>
+  </table></div>
+<h2 class="sub">PART 4 · 회로이론 및 제어공학 ② — 제어공학 5문항</h2>
+</div>
+</section>
+<section class="page" id="p16" data-toc="10">
+<div class="ptitle"><span class="p1">PART 4 · 회로이론 및 제어공학</span><span class="p2">17 / 51</span></div>
+<div class="sec">
+<h3>5. 전달함수와 블록선도</h3>
+<div class="formula">G(s) = Y(s)/X(s) (초기조건 0) · 궤환 G/(1+GH) · 직렬 곱 · 병렬 합</div>
+<div class="tw"><table class="t c3">
+    <tr><th>구성</th><th>전달함수</th><th>포인트</th></tr>
+    <tr><td class="b">직렬</td><td>G₁·G₂</td><td>곱</td></tr>
+    <tr><td class="b">병렬</td><td>G₁ + G₂</td><td>합</td></tr>
+    <tr><td class="b">부궤환</td><td>G/(1+GH)</td><td>H = 1이면 G/(1+G)</td></tr>
+    <tr><td class="b">정궤환</td><td>G/(1-GH)</td><td>불안정해지기 쉽다</td></tr>
+  </table></div>
+<p class="note">전달함수는 <b>선형시불변계</b>에서만 정의되고, 초기조건을 0으로 두고 계산합니다. 계의 극점이 응답의 모양(감쇠·진동)을,
+  영점이 크기를 결정합니다.</p>
+<h3>6. 정상편차 — 계의 형(type)으로 결정</h3>
+<div class="formula">위치편차 1/(1+Kp) · 속도편차 1/Kv · 가속편차 1/Ka · Kp = lim G, Kv = lim sG, Ka = lim s<sup>2</sup>G</div>
+<div class="tw"><table class="t c4">
+    <tr><th>계의 형</th><th>단위 계단</th><th>단위 램프</th><th>단위 포물선</th></tr>
+    <tr><td class="b">0형</td><td>1/(1+Kp)</td><td>∞</td><td>∞</td></tr>
+    <tr><td class="b">1형</td><td class="nw">0</td><td>1/Kv</td><td>∞</td></tr>
+    <tr><td class="b">2형</td><td class="nw">0</td><td class="nw">0</td><td>1/Ka</td></tr>
+  </table></div>
+<p class="note">G(s) = 10/[s(s+1)]은 s가 분모에 한 번 있으므로 <b>1형</b>이고 Kv = 10, 단위 램프 입력의 정상편차는 1/10 = 0.1입니다.
+  형을 잘못 세면 답이 0이나 ∞가 되어 버립니다.</p>
+<h3>7. 안정도와 2차계</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>판별법</th><th>내용</th><th>포인트</th></tr>
+    <tr><td class="b">라우스-후르비츠</td><td>특성방정식 계수로 배열</td><td>첫 열의 부호 변화 수 = 우반면 근의 수</td></tr>
+    <tr><td class="b">나이퀴스트</td><td>주파수 응답으로 판별</td><td>(-1, j0)을 감싸는지</td></tr>
+    <tr><td class="b">근궤적</td><td>K 변화에 따른 근의 이동</td><td>가지 수 = 극점 수</td></tr>
+    <tr><td class="b">2차계</td><td>s<sup>2</sup> + 2ζωn s + ωn<sup>2</sup></td><td>ζ&lt;1 부족감쇠, Mp = e^(-πζ/√(1-ζ<sup>2</sup>))</td></tr>
+  </table></div>
+<ul class="plain">
+    <li><b>이득여유·위상여유</b> — 나이퀴스트 선도에서 안정도 여유를 수치로 나타낸다.</li>
+    <li><b>보상</b> — 지상보상(정상편차 개선), 진상보상(응답 속도 개선), 지상-진상보상(둘 다).</li>
+    <li><b>샘플값 제어</b> — Z변환으로 해석, 샘플링 주기가 안정도에 영향을 준다.</li>
+    <li><b>시퀀스·논리</b> — 불대수, 유접점·무접점 회로, 자기유지 회로가 단골이다.</li>
+  </ul>
+<h2 class="sub">PART 4 · 제어공학 용어 20 — 문제에 이 말이 나오면</h2>
+<div class="tw"><table class="t c3">
+    <tr><th>용어</th><th>뜻</th><th>문제에서</th></tr>
+    <tr><td class="b">전달함수</td><td>출력/입력(초기조건 0)</td><td>직렬 곱·병렬 합·궤환 G/(1+GH)</td></tr>
+    <tr><td class="b">특성방정식</td><td>분모 = 0</td><td>안정도 판별의 대상</td></tr>
+    <tr><td class="b">극점·영점</td><td>분모·분자의 근</td><td>근궤적의 출발·도착</td></tr>
+    <tr><td class="b">정상편차</td><td>시간이 충분히 지난 뒤의 오차</td><td>1/(1+Kp), 1/Kv, 1/Ka</td></tr>
+    <tr><td class="b">감쇠비 ζ</td><td>진동이 줄어드는 정도</td><td>ζ&lt;1 부족, =1 임계, &gt;1 과감쇠</td></tr>
+    <tr><td class="b">오버슈트</td><td>목표를 넘어선 최대값</td><td>Mp = e^(-πζ/√(1-ζ<sup>2</sup>))</td></tr>
+    <tr><td class="b">고유주파수</td><td>ωn</td><td>2차계의 응답 속도</td></tr>
+    <tr><td class="b">이득여유</td><td>위상 -180°에서의 여유</td><td>나이퀴스트·보드선도</td></tr>
+    <tr><td class="b">위상여유</td><td>이득 1에서의 여유</td><td>안정도 판정</td></tr>
+    <tr><td class="b">근궤적</td><td>K 변화에 따른 근의 자취</td><td>가지 수 = 극점 수</td></tr>
+    <tr><td class="b">지상보상</td><td>정상편차 개선</td><td>응답은 느려짐</td></tr>
+    <tr><td class="b">진상보상</td><td>응답 속도 개선</td><td>잡음에 민감</td></tr>
+    <tr><td class="b">Z변환</td><td>이산시간 해석</td><td>샘플값 제어</td></tr>
+    <tr><td class="b">샘플링 주기</td><td>이산화 간격</td><td>안정도에 영향</td></tr>
+    <tr><td class="b">시퀀스 제어</td><td>순서대로 동작</td><td>유접점·무접점 회로</td></tr>
+    <tr><td class="b">자기유지</td><td>자기 접점으로 계속 통전</td><td>시퀀스 기본 회로</td></tr>
+    <tr><td class="b">불대수</td><td>논리식 간소화</td><td>무접점 회로</td></tr>
+    <tr><td class="b">상태방정식</td><td>상태변수로 표현</td><td>상태공간 해석</td></tr>
+    <tr><td class="b">2자유도계</td><td>입력이 둘</td><td>전달행렬</td></tr>
+    <tr><td class="b">서보기구</td><td>위치·속도 추종</td><td>되먹임 제어</td></tr>
+  </table></div>
+<div class="tip"><b>제어공학 5문항은 계산이 2~3문항</b>입니다. 정상편차(계의 형), 2차계(ζ·ωn), 라우스 판별 세 가지를
+  정확히 하면 나머지는 용어 문제로 처리됩니다.</div>
+</div>
+</section>
+<section class="page" id="p17" data-toc="11">
+<div class="ptitle"><span class="p1">PART 5 · 전기설비기술기준 (KEC)</span><span class="p2">18 / 51</span></div>
+<div class="sec">
+<h2>PART 5 · 전기설비기술기준 (KEC)</h2>
+<p class="lead">이 과목은 20문항 중 <b>수치 암기</b>가 점수의 대부분입니다. 계산은 전압강하·접지저항·이격거리 정도이고,
+  나머지는 “KEC 조항이 정한 값”을 묻습니다. 2026. 1. 5. 시행본과 2027. 12. 31. 시행 예정 조항을 구분해 정리했습니다.</p>
+<h3>1. 총칙 — 전압의 구분과 적용</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>구분</th><th>범위</th><th>포인트</th></tr>
+    <tr><td class="b">저압</td><td>교류 1,000V 이하 · 직류 1,500V 이하</td><td>교류·직류의 값이 다르다</td></tr>
+    <tr><td class="b">고압</td><td>저압을 초과하고 7,000V 이하</td><td>22.9kV는 특고압</td></tr>
+    <tr><td class="b">특고압</td><td>7,000V 초과</td><td>“7,000V 미만”은 오답</td></tr>
+    <tr><td class="b">적용</td><td>KEC 적합 = 기술기준 적합</td><td>시험일 최근 고시 기준</td></tr>
+  </table></div>
+<p class="note">600V(교류)·750V(직류)는 2021년 KEC 시행 전의 저압 기준입니다. 시중 요약집에 남아 있는 경우가 많으니
+  “교류 1,000V·직류 1,500V”로 고정해 두세요.</p>
+<h3>2. 전선과 전로의 절연</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>기준</th><th>조항</th><th>포인트</th></tr>
+    <tr><td class="b">전선의 식별</td><td>L1 갈색 · L2 흑색 · L3 회색 · N 청색 · PE 녹색-노란색</td><td class="nw">121.2</td><td>옛 흑·적·청은 폐지</td></tr>
+    <tr><td class="b">절연저항</td><td>SELV·PELV 0.5MΩ(DC250V) / 500V 이하 1.0MΩ(DC500V) / 500V 초과 1.0MΩ(DC1,000V)</td><td class="nw">131</td><td>0.4MΩ은 옛 기준</td></tr>
+    <tr><td class="b">누설전류</td><td>최대 공급전류의 1/2,000 이하</td><td class="nw">131.2</td><td>“1/1,000”은 오답</td></tr>
+    <tr><td class="b">전선 접속</td><td>전기저항 증가 없게, 기계강도 유지, 접속점에 장력 금지</td><td class="nw">232.3.3</td><td>3원칙</td></tr>
+    <tr><td class="b">허용전류</td><td>도체·단면적·절연물 허용온도·주위온도·포설방식</td><td class="nw">232.5</td><td>관내·단열은 전류가 작다</td></tr>
+  </table></div>
+<h3>3. 접지시스템 — 종별 접지는 폐지됐다</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>기준</th><th>조항</th><th>포인트</th></tr>
+    <tr><td class="b">구분</td><td>계통접지 · 보호접지 · 피뢰시스템 접지</td><td class="nw">140</td><td>제1~3종·특별제3종 폐지(2021.1.1)</td></tr>
+    <tr><td class="b">접지도체</td><td>구리 6㎟ 이상 (피뢰 접속 16㎟)</td><td class="nw">142.3.1</td><td>보강 시 10㎟</td></tr>
+    <tr><td class="b">PEN 도체</td><td>구리 10㎟ 이상</td><td class="nw">142.4.2</td><td>TN-C에 누전차단기 금지</td></tr>
+    <tr><td class="b">중성점 접지저항</td><td>150/I 이하 (1초 이내 600/I, 1~2초 300/I)</td><td class="nw">142.5</td><td>차단이 빠를수록 완화</td></tr>
+    <tr><td class="b">등전위본딩</td><td>보호본딩도체 구리 6㎟ 이상</td><td class="nw">143.3.1</td><td>욕실·주방에서 중요</td></tr>
+    <tr><td class="b">TT 계통</td><td>Ra × IΔn ≤ 50V</td><td class="nw">211.2.6</td><td>접촉전압 기준</td></tr>
+    <tr><td class="b">TN 계통</td><td>Zs × Ia ≤ U0</td><td class="nw">211.2.5</td><td>자동차단</td></tr>
+  </table></div>
+<div class="tip"><b>“제3종 접지 100Ω”은 이제 오답입니다.</b> 시험에 나오면 “종별 접지는 폐지되었다”가 정답 쪽 근거가 됩니다.
+  접지저항을 묻는 문제는 <b>TT의 50V</b>, <b>TN의 Zs·Ia ≤ U0</b>, <b>중성점 150/I</b> 세 가지로만 나옵니다.</div>
+<h3>4. 저압전기설비 — 전압강하와 배선</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>기준</th><th>조항</th><th>포인트</th></tr>
+    <tr><td class="b">전압강하</td><td>저압 조명 3% · 기타 5% / 고압 이상 조명 6% · 기타 8%</td><td class="nw">232.3.9</td><td>100m 초과 시 0.005%/m(최대 0.5%)</td></tr>
+    <tr><td class="b">화재 확산</td><td>전축구조물 관통부를 내화등급으로 밀폐</td><td class="nw">232.3.6</td><td>자소성·710㎟ 이하 조건부 예외</td></tr>
+    <tr><td class="b">배·분전반</td><td>옥내 모든 저압 분전반을 노출된 장소에</td><td class="nw">232.84</td><td>은폐·적재공간 불가</td></tr>
+    <tr><td class="b">전기자동차 충전</td><td>지붕이 충전주차구획 내에 위치하지 않게</td><td class="nw">241.17</td><td>높이 2.7m 이상은 예외</td></tr>
+    <tr><td class="b">아크차단기</td><td>물류창고·전통시장 20A 이하 분기회로(계약용량 100kW 초과)</td><td>214.2.1⑦</td><td>2027. 12. 31. 시행</td></tr>
+  </table></div>
+<h2 class="sub">PART 5 · 전기설비기술기준 ② — 고압·특고압, 분산형 전원</h2>
+</div>
+</section>
+<section class="page" id="p18" data-toc="11">
+<div class="ptitle"><span class="p1">PART 5 · 전기설비기술기준 (KEC)</span><span class="p2">19 / 51</span></div>
+<div class="sec">
+<h3>5. 고압·특고압 전기설비</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>기준</th><th>조항</th><th>포인트</th></tr>
+    <tr><td class="b">건조물 상부 위쪽 (22.9kV)</td><td>나전선 3.0m · 절연전선 2.5m · 케이블 1.2m</td><td class="nw">333.32</td><td>옆·아래쪽 나전선은 1.5m</td></tr>
+    <tr><td class="b">35kV 초과</td><td>3m + (35kV 초과 10kV마다 0.15m)</td><td class="nw">333.23</td><td>154kV는 4.8m 이상</td></tr>
+    <tr><td class="b">다중접지 중성선</td><td>접지점 상호 간 300m 이하</td><td class="nw">333.32</td><td>접지도체 6㎟ 이상</td></tr>
+    <tr><td class="b">도로 등과 접근</td><td>3m 이상</td><td class="nw">333.32</td><td>노면·레일면 제외</td></tr>
+    <tr><td class="b">외부피뢰시스템</td><td>수뢰부·인하도체·접지극</td><td class="nw">152</td><td>SPD는 내부 측</td></tr>
+    <tr><td class="b">전력보안통신설비</td><td>송전선로 고장 시 통신 확보</td><td class="nw">—</td><td>유지·운용 문제로 출제</td></tr>
+  </table></div>
+<h3>6. 분산형 전원설비 — 2027년 이후 비중이 커지는 곳</h3>
+<div class="tw"><table class="t c4">
+    <tr><th>설비</th><th>기준</th><th>조항</th><th>포인트</th></tr>
+    <tr><td class="b">태양광 직류 아크차단</td><td>IEC 63027 적합, 1,000kW 이하 예외</td><td>522.3.2③</td><td>2027. 12. 31. 시행</td></tr>
+    <tr><td class="b">전기저장장치</td><td>환기·온도·감시(CCTV)</td><td class="nw">512</td><td>이차전지실 사고 대응</td></tr>
+    <tr><td class="b">계통 연계</td><td>분산형전원 계통연계설비</td><td>5장</td><td>역전력·단독운전 방지</td></tr>
+    <tr><td class="b">전기철도</td><td>전차선로·변전방식·차량설비</td><td>6장</td><td>2027 출제기준에도 유지</td></tr>
+  </table></div>
+<h3>7. 2026. 1. 5. 시행본에서 새로 들어온 것</h3>
+<ul class="plain">
+    <li><b>저압 접지시스템의 접지저항 상한값</b> 설정(211.2.6·211.2.7) — TT·TN 판정이 수치로 명확해졌다.</li>
+    <li><b>고압 전기설비 접지도체의 최소 단면적</b>과 접속방법 명확화(142.3.1).</li>
+    <li><b>옥내 저압 배·분전반 설치장소·구조</b>(232.84) — 모든 분전반을 노출 장소로.</li>
+    <li><b>화재 확산 최소화 배선공사</b>(232.3.6) — 케이블트렌치·금속덕트·케이블트레이 관통부 밀폐.</li>
+    <li><b>전동 지게차 전원설비</b>(241.18)와 <b>수상태양광</b> 기준 신설(522.2).</li>
+    <li><b>풍력·연료전지 설비기준</b>을 국제표준에 맞춰 정비(531~533, 541~542).</li>
+  </ul>
+<div class="tip"><b>개정은 “시행일”이 아니라 “공고일 + 유예기간”으로 갈립니다.</b> 2025. 12. 30. 공고분 가운데
+  아크차단기 조항(214.2.1⑦·522.3.2③)만 공포 후 2년 유예로 2027. 12. 31.부터 시행됩니다.
+  나머지는 공고일(2025. 12. 30.)부터, 2026. 1. 5. 공고분은 그날부터 시행입니다.</div>
+<h2 class="sub">PART 5 · KEC 신구 대조 10 — 옛 교재와 갈리는 곳</h2>
+<div class="tw"><table class="t c4">
+    <tr><th>항목</th><th>2021년 이전(판단기준)</th><th>현행 KEC (2026. 1. 5.)</th><th>시험에서</th></tr>
+    <tr><td class="b">저압 범위</td><td>교류 600V·직류 750V 이하</td><td>교류 1,000V·직류 1,500V 이하</td><td>600V 보기는 오답</td></tr>
+    <tr><td class="b">전선 색상</td><td>R 흑·S 적·T 청</td><td>L1 갈색·L2 흑색·L3 회색·N 청색·PE 녹색-노란색</td><td>옛 색상은 오답</td></tr>
+    <tr><td class="b">접지 종별</td><td>제1~3종·특별제3종(10·100Ω 등)</td><td>계통·보호·피뢰시스템 접지(수치 기준은 접촉전압)</td><td>“제3종 100Ω”은 오답</td></tr>
+    <tr><td class="b">절연저항</td><td>0.1~0.4MΩ</td><td>0.5MΩ(DC250)·1.0MΩ(DC500)·1.0MΩ(DC1,000)</td><td>0.4MΩ은 오답</td></tr>
+    <tr><td class="b">접지도체</td><td>내선규정 2.5~5.5㎟</td><td>구리 6㎟(피뢰 16㎟)</td><td>2.5㎟은 오답</td></tr>
+    <tr><td class="b">전압강하</td><td>간선·분기 각 2%</td><td>저압 조명 3%·기타 5%, 고압 6%·8%</td><td>2%는 오답</td></tr>
+    <tr><td class="b">등전위본딩</td><td>규정 없음</td><td>보호등전위본딩 의무(143)</td><td>“의무 아님”은 오답</td></tr>
+    <tr><td class="b">분전반</td><td>주택용만 노출</td><td>옥내 모든 저압 분전반 노출(232.84)</td><td>“주택만”은 오답</td></tr>
+    <tr><td class="b">아크차단기</td><td>권장(임의)</td><td>물류창고·전통시장 의무(2027.12.31)</td><td>시행일까지 묻는다</td></tr>
+    <tr><td class="b">태양광 직류</td><td>규정 없음</td><td>IEC 63027 아크차단(1,000kW 이하 예외)</td><td>2027.12.31 시행</td></tr>
+  </table></div>
+<div class="tip"><b>옛 기준은 “오답 보기 공급원”입니다.</b> 문제를 읽다가 600V·흑적청·100Ω·0.4MΩ·2.5㎟ 중 하나가 보이면
+  그 선지는 십중팔구 틀린 답입니다. 다만 “현행 기준으로 옳지 않은 것은?”처럼 뒤집어 묻는 문제가 있으니
+  질문의 방향을 먼저 확인하세요.</div>
+</div>
+</section>
+<section class="page" id="p19" data-toc="12">
+<div class="ptitle"><span class="p1">계산 풀이 패턴 36 — 공식보다 순서가 점수를 만든다</span><span class="p2">20 / 51</span></div>
+<div class="sec">
+<h2>계산 풀이 패턴 36 — 공식보다 순서가 점수를 만든다</h2>
+<p class="lead">계산 문항은 <b>① 공식 쓰기 ② 숫자 대입 ③ 단위 확인</b>의 3단으로 풀면 90초 안에 끝납니다. 아래 36개는 이 책 CBT의 계산 문항과 같은 숫자로, 실제 풀이 순서를 그대로 적었습니다. 오른쪽 “자주 하는 실수”는 그 문항에서 실제로 나오는 오답 보기입니다.</p>
+<h3>1. 전기자기학</h3>
+<div class="pat"><div class="pat-h"><span class="pn">Q2</span>진공 중 1m 떨어진 2×10<sup>−6</sup>C·3×10<sup>−6</sup>C 사이의 힘</div><div class="pat-b"><span class="k">공식</span><span class="v">F = 9×10<sup>9</sup>Q₁Q₂/r<sup>2</sup></span></div><div class="pat-b"><span class="k">대입</span><span class="v">9×10<sup>9</sup> × 2×10<sup>−6</sup> × 3×10<sup>−6</sup> / 1<sup>2</sup></span></div><div class="pat-b"><span class="k">답</span><span class="v ans">0.054 N</span></div><div class="pat-m">실수: 10<sup>9</sup>×10<sup>−12</sup> = 10<sup>−3</sup>을 놓쳐 0.54로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q5</span>면적 0.05m<sup>2</sup>, 간격 0.5mm, εs=2 평행판 콘덴서</div><div class="pat-b"><span class="k">공식</span><span class="v">C = ε₀εs A/d</span></div><div class="pat-b"><span class="k">대입</span><span class="v">8.854×10<sup>−12</sup> × 2 × 0.05 / 0.0005</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1.77 nF</span></div><div class="pat-m">실수: 0.5mm를 0.5m로 보는 것(1,000배)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q12</span>권수 100, 반지름 0.1m 원형코일, I=2A 중심의 B</div><div class="pat-b"><span class="k">공식</span><span class="v">H = NI/(2r) → B = μ₀H</span></div><div class="pat-b"><span class="k">대입</span><span class="v">H = 100×2/(2×0.1) = 1,000 → B = 4π×10<sup>−7</sup>×1,000</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1.26×10<sup>−3</sup> T</span></div><div class="pat-m">실수: 분모의 2를 빠뜨려 2배로 만드는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q14</span>자기저항 5×10<sup>5</sup>, 자속 2×10<sup>−3</sup>일 때 기자력</div><div class="pat-b"><span class="k">공식</span><span class="v">NI = ΦRm</span></div><div class="pat-b"><span class="k">대입</span><span class="v">2×10<sup>−3</sup> × 5×10<sup>5</sup></span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1,000 AT</span></div><div class="pat-m">실수: Φ를 Rm으로 나누는 것(차원 무시)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q15</span>권수 500, 전류 4A, 자속 2×10<sup>−4</sup>의 인덕턴스</div><div class="pat-b"><span class="k">공식</span><span class="v">L = NΦ/I</span></div><div class="pat-b"><span class="k">대입</span><span class="v">500 × 2×10<sup>−4</sup> / 4</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">0.025 H = 25 mH</span></div><div class="pat-m">실수: 전류를 곱해 40mH로 만드는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q19</span>동선 단면적 2.5㎟, 길이 100m의 저항</div><div class="pat-b"><span class="k">공식</span><span class="v">R = ρl/S</span></div><div class="pat-b"><span class="k">대입</span><span class="v">(1/58) × 100 / 2.5</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">0.69 Ω</span></div><div class="pat-m">실수: ㎟을 m<sup>2</sup>로 바꾸며 10<sup>−3</sup>을 쓰는 것(10<sup>−6</sup>이 맞음)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q8</span>C=100μF, V=200V 콘덴서의 정전에너지</div><div class="pat-b"><span class="k">공식</span><span class="v">W = ½CV<sup>2</sup></span></div><div class="pat-b"><span class="k">대입</span><span class="v">½ × 100×10<sup>−6</sup> × 200<sup>2</sup></span></div><div class="pat-b"><span class="k">답</span><span class="v ans">2 J</span></div><div class="pat-m">실수: ½을 빠뜨려 4J로 쓰는 것</div></div>
+<h3>2. 전력공학</h3>
+<div class="pat"><div class="pat-h"><span class="pn">Q21</span>유량 10m<sup>3</sup>/s, 낙차 100m, 효율 90%인 수력발전 출력</div><div class="pat-b"><span class="k">공식</span><span class="v">P = 9.8QHη</span></div><div class="pat-b"><span class="k">대입</span><span class="v">9.8 × 10 × 100 × 0.9</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">8,820 kW</span></div><div class="pat-m">실수: 효율을 빠뜨려 9,800kW로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q23</span>Vs=Vr=100kV, X=50Ω, 상차각 30°의 송전전력</div><div class="pat-b"><span class="k">공식</span><span class="v">P = (VsVr/X)sinδ</span></div><div class="pat-b"><span class="k">대입</span><span class="v">(10<sup>5</sup>×10<sup>5</sup>/50) × 0.5</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1×10<sup>8</sup> W = 100 MW</span></div><div class="pat-m">실수: sin30°를 1로 두는 것(90°의 최대값)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q24</span>3상, I=100A, R=0.2Ω, X=0.3Ω, 역률 80%의 전압강하</div><div class="pat-b"><span class="k">공식</span><span class="v">e = √3I(Rcosθ + Xsinθ)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1.732 × 100 × (0.16 + 0.18)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">58.9 V</span></div><div class="pat-m">실수: √3을 빠뜨리거나 sinθ에 0.8을 넣는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q26</span>P=1,000kW, 역률 80%→95% 콘덴서 용량</div><div class="pat-b"><span class="k">공식</span><span class="v">Qc = P(tanθ₁ - tanθ₂)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1,000 × (0.75 - 0.329)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">421 kvar</span></div><div class="pat-m">실수: 역률 95%의 tanθ를 0.95로 쓰는 것(0.329)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q30</span>60Hz, 1선당 C=2μF인 계통의 소호리액터 리액턴스</div><div class="pat-b"><span class="k">공식</span><span class="v">X_L = 1/(3ωC)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1/(3 × 377 × 2×10<sup>−6</sup>)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">442 Ω</span></div><div class="pat-m">실수: 3을 빠뜨려 1,327Ω으로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q31</span>정격 100A, %Z=5%의 3상 단락전류</div><div class="pat-b"><span class="k">공식</span><span class="v">Is = 100/%Z × In</span></div><div class="pat-b"><span class="k">대입</span><span class="v">(100/5) × 100</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">2,000 A</span></div><div class="pat-m">실수: %Z를 곱하는 것(분모로 써야 함)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q34</span>경간 200m, 하중 1.0kg/m, 인장하중 1,000kg의 이도</div><div class="pat-b"><span class="k">공식</span><span class="v">D = WS<sup>2</sup>/(8T)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1.0 × 200<sup>2</sup> / (8 × 1,000)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">5 m</span></div><div class="pat-m">실수: 경간을 2배로 하면 이도는 4배라는 것을 잊는 것</div></div>
+</div>
+</section>
+<section class="page" id="p20" data-toc="12">
+<div class="ptitle"><span class="p1">계산 풀이 패턴 36 — 공식보다 순서가 점수를 만든다</span><span class="p2">21 / 51</span></div>
+<div class="sec">
+<h3>3. 전기기기</h3>
+<div class="pat"><div class="pat-h"><span class="pn">Q41</span>4극 파권, Z=400, Φ=0.02Wb, 1,200rpm의 유기기전력</div><div class="pat-b"><span class="k">공식</span><span class="v">E = pZΦN/(60a), 파권 a=2</span></div><div class="pat-b"><span class="k">대입</span><span class="v">4×400×0.02×1,200/(60×2)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">320 V</span></div><div class="pat-m">실수: 파권을 a=p=4로 두어 160V가 되는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q42</span>출력 10kW, 1,500rpm의 토크</div><div class="pat-b"><span class="k">공식</span><span class="v">T = 9.55P/N</span></div><div class="pat-b"><span class="k">대입</span><span class="v">9.55 × 10,000 / 1,500</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">63.7 N·m</span></div><div class="pat-m">실수: P를 kW 그대로 넣어 0.064가 되는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q46</span>동기속도 1,800rpm, 회전수 1,740rpm의 슬립</div><div class="pat-b"><span class="k">공식</span><span class="v">s = (Ns - N)/Ns</span></div><div class="pat-b"><span class="k">대입</span><span class="v">(1,800 - 1,740)/1,800</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">3.33 %</span></div><div class="pat-m">실수: 분모를 회전수 N으로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q47</span>2차 입력 10kW, 슬립 4%의 2차 동손과 출력</div><div class="pat-b"><span class="k">공식</span><span class="v">2차 입력:동손:출력 = 1:s:(1-s)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">10,000×0.04 = 400 / 10,000×0.96 = 9,600</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">400 W · 9,600 W</span></div><div class="pat-m">실수: 동손과 출력을 바꿔 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q50</span>60Hz, 권수 200, 최대자속 0.01Wb의 변압기 기전력</div><div class="pat-b"><span class="k">공식</span><span class="v">E = 4.44fNΦ</span></div><div class="pat-b"><span class="k">대입</span><span class="v">4.44 × 60 × 200 × 0.01</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">533 V</span></div><div class="pat-m">실수: 4.44 대신 2π를 쓰는 것(실효값 환산)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q54</span>%R=2, %X=4, 역률 80%(지상)의 전압변동률</div><div class="pat-b"><span class="k">공식</span><span class="v">ε = p cosθ + q sinθ</span></div><div class="pat-b"><span class="k">대입</span><span class="v">2×0.8 + 4×0.6</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">4.0 %</span></div><div class="pat-m">실수: 진상·지상 부호를 바꾸는 것(-0.8%)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q48</span>전전압 기동 300A인 유도전동기의 Y-Δ 기동전류</div><div class="pat-b"><span class="k">공식</span><span class="v">1/3 (Y결선 상전압 1/√3)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">300 / 3</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">100 A</span></div><div class="pat-m">실수: 1/√3(173A)으로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q58</span>동기임피던스 0.8pu인 동기발전기의 단락비</div><div class="pat-b"><span class="k">공식</span><span class="v">Ks = 1/Zs</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1 / 0.8</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1.25</span></div><div class="pat-m">실수: Zs를 그대로 답으로 쓰는 것</div></div>
+<h3>4. 회로이론 및 제어공학</h3>
+<div class="pat"><div class="pat-h"><span class="pn">Q63</span>12V에 4Ω·6Ω 직렬, 6Ω 양단 전압</div><div class="pat-b"><span class="k">공식</span><span class="v">V = V·R₂/(R₁+R₂)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">12 × 6/10</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">7.2 V</span></div><div class="pat-m">실수: 4Ω 쪽 전압(4.8V)을 고르는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q61</span>10Ω·15Ω 직렬에 100Ω 병렬의 합성저항</div><div class="pat-b"><span class="k">공식</span><span class="v">직렬 R₁+R₂ 후 병렬 R₁R₂/(R₁+R₂)</span></div><div class="pat-b"><span class="k">대입</span><span class="v">25×100/125</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">20 Ω</span></div><div class="pat-m">실수: 직렬·병렬 순서를 바꿔 계산하는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q64</span>24V, 내부저항 8Ω에서 얻는 최대전력</div><div class="pat-b"><span class="k">공식</span><span class="v">Pmax = Vth<sup>2</sup>/(4Rth), R_L = Rth</span></div><div class="pat-b"><span class="k">대입</span><span class="v">576 / 32</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">18 W</span></div><div class="pat-m">실수: R_L=0일 때(단락)를 계산하는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q65</span>R=6Ω, XL=8Ω, 100V의 전류와 역률</div><div class="pat-b"><span class="k">공식</span><span class="v">|Z| = √(R<sup>2</sup>+X<sup>2</sup>), cosθ = R/|Z|</span></div><div class="pat-b"><span class="k">대입</span><span class="v">Z = 10 → I = 10A, cosθ = 0.6</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">10 A · 60%</span></div><div class="pat-m">실수: R과 X를 그냥 더해 I=7.1A로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q67</span>선간 380V Y결선, 상 임피던스 10Ω의 선전류</div><div class="pat-b"><span class="k">공식</span><span class="v">V_p = V_L/√3, I_L = I_p</span></div><div class="pat-b"><span class="k">대입</span><span class="v">(380/1.732)/10</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">21.9 A</span></div><div class="pat-m">실수: 380을 그대로 나눠 38A로 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q71</span>L=100mH, C=10μF 직렬의 공진주파수</div><div class="pat-b"><span class="k">공식</span><span class="v">f₀ = 1/(2π√(LC))</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1/(2π×10<sup>−3</sup>)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">159 Hz</span></div><div class="pat-m">실수: 2π를 빠뜨리는 것(159 rad/s)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q72</span>위 회로 R=10Ω일 때 선택도 Q</div><div class="pat-b"><span class="k">공식</span><span class="v">Q = ω₀L/R</span></div><div class="pat-b"><span class="k">대입</span><span class="v">1,000 × 0.1 / 10</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">10</span></div><div class="pat-m">실수: ω₀ 대신 f₀(159)를 넣는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q74</span>L=0.5H, R=10Ω의 시정수</div><div class="pat-b"><span class="k">공식</span><span class="v">τ = L/R</span></div><div class="pat-b"><span class="k">대입</span><span class="v">0.5/10 = 0.05 s</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">50 ms</span></div><div class="pat-m">실수: RC 공식(RC=5s)을 쓰는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q77</span>G(s)=10/[s(s+1)]에 단위 램프 입력 시 정상편차</div><div class="pat-b"><span class="k">공식</span><span class="v">1형 → 1/Kv, Kv = lim sG</span></div><div class="pat-b"><span class="k">대입</span><span class="v">Kv = 10 → 1/10</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">0.1</span></div><div class="pat-m">실수: 위치편차 1/(1+Kp)로 계산하는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q78</span>s<sup>2</sup> + 4s + 16 = 0의 감쇠비</div><div class="pat-b"><span class="k">공식</span><span class="v">2ζωn = 4, ωn<sup>2</sup> = 16</span></div><div class="pat-b"><span class="k">대입</span><span class="v">ωn = 4 → ζ = 4/(2×4)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">0.5</span></div><div class="pat-m">실수: ζ = 4/4 = 1로 쓰는 것(2ωn으로 나눔)</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q73</span>R=10kΩ, C=100μF RC회로의 시정수</div><div class="pat-b"><span class="k">공식</span><span class="v">τ = RC</span></div><div class="pat-b"><span class="k">대입</span><span class="v">10×10<sup>3</sup> × 100×10<sup>−6</sup></span></div><div class="pat-b"><span class="k">답</span><span class="v ans">1 s</span></div><div class="pat-m">실수: μF을 10<sup>−3</sup>으로 보는 것</div></div>
+</div>
+</section>
+<section class="page" id="p21" data-toc="12">
+<div class="ptitle"><span class="p1">계산 풀이 패턴 36 — 공식보다 순서가 점수를 만든다</span><span class="p2">22 / 51</span></div>
+<div class="sec">
+<h3>5. 전기설비기술기준</h3>
+<div class="pat"><div class="pat-h"><span class="pn">Q87</span>22.9kV 나전선, 건조물 상부 위쪽 이격거리</div><div class="pat-b"><span class="k">공식</span><span class="v">KEC 333.32 표</span></div><div class="pat-b"><span class="k">대입</span><span class="v">나전선 3.0m (절연전선 2.5m·케이블 1.2m)</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">3.0 m</span></div><div class="pat-m">실수: 옆·아래쪽 값 1.5m를 고르는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q91</span>지락 시 1~2초에 차단하는 변압기 중성점 접지저항</div><div class="pat-b"><span class="k">공식</span><span class="v">KEC 142.5 — 300/I</span></div><div class="pat-b"><span class="k">대입</span><span class="v">I=30A이면 300/30</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">10 Ω</span></div><div class="pat-m">실수: 150/I(일반)와 구별하지 못하는 것</div></div>
+<div class="pat"><div class="pat-h"><span class="pn">Q95</span>22.9kV 다중접지 중성선의 접지점 상호 간 거리</div><div class="pat-b"><span class="k">공식</span><span class="v">KEC 333.32</span></div><div class="pat-b"><span class="k">대입</span><span class="v">—</span></div><div class="pat-b"><span class="k">답</span><span class="v ans">300 m 이하</span></div><div class="pat-m">실수: 100m·500m로 기억하는 것</div></div>
+</div>
+</section>
+<section class="page" id="p22" data-toc="13">
+<div class="ptitle"><span class="p1">빈출 주제 40 — 무엇이 반복해서 나오는가</span><span class="p2">23 / 51</span></div>
+<div class="sec">
+<h2>빈출 주제 40 — 무엇이 반복해서 나오는가</h2>
+<p class="lead">출제기준의 세부항목 가운데 실제 회차에서 반복되는 주제만 모았습니다. 시험 전날 이 표의
+  오른쪽 칸을 보고 “설명할 수 있으면” 넘어가세요. 설명이 막히는 줄만 본문으로 돌아가면 됩니다.</p>
+<div class="tw"><table class="t small">
+    <tr><th style="width:12%">과목</th><th style="width:36%">주제</th><th>한 줄로 설명할 수 있어야 하는 것</th></tr>
+    <tr><td class="b" rowspan="8">전기자기학</td><td>쿨롱의 법칙</td><td>힘은 Q₁Q₂에 비례, r<sup>2</sup>에 반비례, 1/4πε₀ = 9×10<sup>9</sup></td></tr>
+    <tr><td>전위와 전위경도</td><td>V는 r에 반비례, E = -grad V, 등전위면과 전기력선은 직교</td></tr>
+    <tr><td>가우스의 정리</td><td>도체 표면 E = σ/ε₀, 내부 E = 0</td></tr>
+    <tr><td>콘덴서 접속</td><td>직렬은 전하 공통·합성은 최소보다 작다, 병렬은 전압 공통</td></tr>
+    <tr><td>유전체 경계조건</td><td>tanθ₁/tanθ₂ = ε₁/ε₂</td></tr>
+    <tr><td>자계 3공식</td><td>직선 I/2πr, 원형 NI/2r, 솔레노이드 nI</td></tr>
+    <tr><td>자기회로</td><td>NI = ΦRm, Rm = l/μS, 공극이 기자력을 지배</td></tr>
+    <tr><td>전자유도·인덕턴스</td><td>e = -N dΦ/dt, e = Blv sinθ, L = NΦ/I, 표피효과</td></tr>
+
+    <tr><td class="b" rowspan="8">전력공학</td><td>수력발전 출력</td><td>P = 9.8QHη, 수차 종류와 낙차</td></tr>
+    <tr><td>선로정수</td><td>L·C가 D와 r에 어떻게 의존하는가, 복도체 효과</td></tr>
+    <tr><td>코로나</td><td>임계전압 식과 방지 대책(굵게·복도체·간격)</td></tr>
+    <tr><td>전압강하·전력손실</td><td>3상 √3I(Rcos+Xsin), Pl = 3I<sup>2</sup>R</td></tr>
+    <tr><td>전력원선도·페란티</td><td>P = VsVr sinδ/X, 경부하 시 Vr &gt; Vs</td></tr>
+    <tr><td>중성점 접지</td><td>5가지 방식의 지락전류·이상전압 비교</td></tr>
+    <tr><td>고장계산·보호계전</td><td>100/%Z × In, 비율차동·거리·과전류</td></tr>
+    <tr><td>안정도</td><td>정태·과도·동태, 증진 대책 4가지</td></tr>
+
+    <tr><td class="b" rowspan="8">전기기기</td><td>직류기 기전력·토크</td><td>E = pZΦN/60a, T = 9.55P/N, 중권·파권 a</td></tr>
+    <tr><td>전기자 반작용</td><td>보극·보상권선, 중성축 이동</td></tr>
+    <tr><td>직류기 종류</td><td>분권·직권·복권의 특성과 직권 무부하 금지</td></tr>
+    <tr><td>변압기 원리</td><td>E = 4.44fNΦ, 권수비와 전류비의 역수</td></tr>
+    <tr><td>변압기 손실·효율</td><td>철손·동손, 최대효율 조건, 전압변동률</td></tr>
+    <tr><td>유도전동기</td><td>Ns = 120f/P, 슬립, 1:s:(1-s), 기동법 5종</td></tr>
+    <tr><td>동기기</td><td>전기자 반작용 3종, 병렬운전 4조건, 단락비</td></tr>
+    <tr><td>전력변환기</td><td>정류회로 맥동률(121·48·17%), 계기용변성기</td></tr>
+
+    <tr><td class="b" rowspan="8">회로이론·제어</td><td>등가회로 정리</td><td>테브난·노턴, 최대전력 Pmax = Vth<sup>2</sup>/4Rth</td></tr>
+    <tr><td>교류 임피던스</td><td>Z = √(R<sup>2</sup>+X<sup>2</sup>), cosθ = R/Z</td></tr>
+    <tr><td>전력 3종</td><td>P = VIcosθ, Q = VIsinθ, S = VI</td></tr>
+    <tr><td>3상 결선</td><td>Y는 전압에 √3, Δ는 전류에 √3, P = √3VIcosθ</td></tr>
+    <tr><td>공진</td><td>f₀ = 1/2π√(LC), Q = ω₀L/R</td></tr>
+    <tr><td>과도현상</td><td>τ = RC, τ = L/R, 라플라스 기본 변환</td></tr>
+    <tr><td>전달함수·블록선도</td><td>G/(1+GH), 초기조건 0</td></tr>
+    <tr><td>정상편차·안정도</td><td>1/Kv, 라우스-후르비츠 부호 변화</td></tr>
+
+    <tr><td class="b" rowspan="8">전기설비기술기준</td><td>전압의 구분</td><td>AC 1,000V·DC 1,500V 이하가 저압</td></tr>
+    <tr><td>전선의 식별</td><td>L1 갈색·L2 흑색·L3 회색·N 청색·PE 녹색-노란색</td></tr>
+    <tr><td>절연저항</td><td>0.5MΩ(DC250V)·1.0MΩ(DC500V)·1.0MΩ(DC1,000V)</td></tr>
+    <tr><td>접지시스템</td><td>계통·보호·피뢰, 접지도체 6㎟, PEN 10㎟</td></tr>
+    <tr><td>접촉전압·자동차단</td><td>TT는 50V, TN은 Zs·Ia ≤ U0</td></tr>
+    <tr><td>전압강하</td><td>저압 3%·5%, 고압 6%·8%</td></tr>
+    <tr><td>특고압 이격거리</td><td>22.9kV 3.0m, 35kV 초과는 0.15m 가산</td></tr>
+    <tr><td>아크차단기</td><td>물류창고·전통시장 20A 이하, 2027.12.31 시행</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p23" data-toc="13">
+<div class="ptitle"><span class="p1">빈출 주제 40 — 무엇이 반복해서 나오는가</span><span class="p2">24 / 51</span></div>
+<div class="sec">
+<h3>계산 30초 루틴 — 시험장에서 이 순서로</h3>
+<div class="steps">① 문제에서 요구하는 양의 단위를 먼저 쓴다 (예: [kvar], [mH], [%])
+② 그 양의 공식을 하나만 떠올린다 (두 개가 떠오르면 단위로 고른다)
+③ 숫자를 대입할 때 접두어(k·m·μ·n)를 지수로 바꾼다
+④ 답이 보기의 자릿수와 맞는지 확인한다 (10배·1,000배 차이는 대부분 단위 실수)
+⑤ 90초가 넘으면 표시하고 넘어간다 — 뒤의 암기 문항이 더 쉽다</div>
+<div class="tip"><b>10배 차이가 나면 단위를 의심하세요.</b> ㎟→m<sup>2</sup>, mm→m, μF→F, kW→W의 네 변환에서 실수의 90[%]가 나옵니다.
+  이 책의 계산 문항 37개는 모두 이 변환을 거쳐 스크립트로 검산했습니다.</div>
+</div>
+</section>
+<section class="page" id="p24" data-toc="14">
+<div class="ptitle"><span class="p1">공식 120 ① — 전기자기학 · 전력공학</span><span class="p2">25 / 51</span></div>
+<div class="sec">
+<h2>공식 120 ① — 전기자기학 · 전력공학</h2>
+</div>
+</section>
+<section class="page" id="p25" data-toc="14">
+<div class="ptitle"><span class="p1">공식 120 ① — 전기자기학 · 전력공학</span><span class="p2">26 / 51</span></div>
+<div class="sec">
+<div class="tw xwide"><table class="t f5">
+    <tr><th style="width:11%">과목</th><th style="width:17%">이름</th><th style="width:38%">공식</th><th style="width:11%">단위</th><th>시험 포인트</th></tr>
+    <tr><td class='b'>전기자기학</td><td>쿨롱의 법칙</td><td class='fm'>F = Q₁Q₂ / (4πε₀r<sup>2</sup>) = 9×10<sup>9</sup> · Q₁Q₂ / (εs r<sup>2</sup>)</td><td class='u'>[N]</td><td>진공 εs=1, 공기 근사 가능</td></tr><tr><td class='b'>전기자기학</td><td>점전하의 전계</td><td class='fm'>E = Q / (4πε₀r<sup>2</sup>) = 9×10<sup>9</sup> · Q / (εs r<sup>2</sup>)</td><td class='u'>[V/m]</td><td>r<sup>2</sup>에 반비례</td></tr><tr><td class='b'>전기자기학</td><td>점전하의 전위</td><td class='fm'>V = Q / (4πε₀r) = 9×10<sup>9</sup> · Q / (εs r)</td><td class='u'>[V]</td><td>전계는 r<sup>2</sup>, 전위는 r</td></tr><tr><td class='b'>전기자기학</td><td>전위경도</td><td class='fm'>E = -grad V = -dV/dx</td><td class='u'>[V/m]</td><td>전계는 전위가 낮아지는 방향</td></tr><tr><td class='b'>전기자기학</td><td>평행판 콘덴서</td><td class='fm'>C = εA / d = ε₀εs A / d</td><td class='u'>[F]</td><td>ε₀ = 8.854×10<sup>−12</sup> F/m</td></tr><tr><td class='b'>전기자기학</td><td>콘덴서 직렬</td><td class='fm'>1/C = 1/C₁ + 1/C₂ + … , Q 동일</td><td class='u'>[F]</td><td>전압은 용량에 반비례 분배</td></tr><tr><td class='b'>전기자기학</td><td>콘덴서 병렬</td><td class='fm'>C = C₁ + C₂ + … , V 동일</td><td class='u'>[F]</td><td>전하량이 용량에 비례</td></tr><tr><td class='b'>전기자기학</td><td>정전에너지</td><td class='fm'>W = ½CV<sup>2</sup> = ½QV = Q<sup>2</sup>/(2C)</td><td class='u'>[J]</td><td>V<sup>2</sup>에 비례</td></tr><tr><td class='b'>전기자기학</td><td>유전체 경계조건</td><td class='fm'>tanθ₁ / tanθ₂ = ε₁ / ε₂</td><td class='u'>—</td><td>D의 법선·E의 접선 성분 연속</td></tr><tr><td class='b'>전기자기학</td><td>전속밀도</td><td class='fm'>D = εE = Q / (4πr<sup>2</sup>)</td><td class='u'>[C/m<sup>2</sup>]</td><td>도체 표면 E = σ/ε₀</td></tr><tr><td class='b'>전기자기학</td><td>가우스의 정리</td><td class='fm'>∮D·dS = Q</td><td class='u'>[C]</td><td>폐곡면 내 전하의 합</td></tr><tr><td class='b'>전기자기학</td><td>직선도체의 자계</td><td class='fm'>H = I / (2πr)</td><td class='u'>[A/m]</td><td>B = μH</td></tr><tr><td class='b'>전기자기학</td><td>원형코일 중심 자계</td><td class='fm'>H = NI / (2r)</td><td class='u'>[A/m]</td><td>N은 권수</td></tr><tr><td class='b'>전기자기학</td><td>솔레노이드 자계</td><td class='fm'>H = nI (n = N/l)</td><td class='u'>[A/m]</td><td>내부는 균일</td></tr><tr><td class='b'>전기자기학</td><td>평행도체 간 힘</td><td class='fm'>F = 2×10<sup>−7</sup> · I₁I₂ / r</td><td class='u'>[N/m]</td><td>같은 방향이면 흡인</td></tr><tr><td class='b'>전기자기학</td><td>자기저항</td><td class='fm'>Rm = l / (μS)</td><td class='u'>[AT/Wb]</td><td>공극이면 μ₀ 사용</td></tr><tr><td class='b'>전기자기학</td><td>자기회로의 옴 법칙</td><td class='fm'>NI = ΦRm</td><td class='u'>[AT]</td><td>Φ = NI/Rm</td></tr><tr><td class='b'>전기자기학</td><td>인덕턴스</td><td class='fm'>L = NΦ / I</td><td class='u'>[H]</td><td>Φ = BA</td></tr><tr><td class='b'>전기자기학</td><td>상호인덕턴스</td><td class='fm'>M = k√(L₁L₂)</td><td class='u'>[H]</td><td>k는 결합계수(0~1)</td></tr><tr><td class='b'>전기자기학</td><td>전자유도 기전력</td><td class='fm'>e = -N dΦ/dt</td><td class='u'>[V]</td><td>렌츠의 법칙</td></tr><tr><td class='b'>전기자기학</td><td>도체 운동 기전력</td><td class='fm'>e = Blv sinθ</td><td class='u'>[V]</td><td>자계·운동·도체가 서로 수직일 때 최대</td></tr><tr><td class='b'>전기자기학</td><td>자계에너지</td><td class='fm'>W = ½LI<sup>2</sup></td><td class='u'>[J]</td><td>I<sup>2</sup>에 비례</td></tr><tr><td class='b'>전기자기학</td><td>저항</td><td class='fm'>R = ρl / S</td><td class='u'>[Ω]</td><td>동 ρ = 1.78×10<sup>−8</sup> Ω·m = 1/58</td></tr><tr><td class='b'>전기자기학</td><td>저항의 온도계수</td><td class='fm'>R₂ = R₁[1 + α(t₂ - t₁)]</td><td class='u'>[Ω]</td><td>탄소·전해질은 부(負)의 계수</td></tr><tr><td class='b'>전기자기학</td><td>전류밀도</td><td class='fm'>J = I / S = σE</td><td class='u'>[A/m<sup>2</sup>]</td><td>σ는 도전율</td></tr><tr><td class='b'>전기자기학</td><td>히스테리시스손</td><td class='fm'>Wh = k · f · B^1.6</td><td class='u'>[W]</td><td>스타인메츠 실험식</td></tr><tr><td class='b'>전기자기학</td><td>와전류손</td><td class='fm'>We ∝ f<sup>2</sup>B<sup>2</sup>t<sup>2</sup></td><td class='u'>[W]</td><td>두께 t의 제곱에 비례</td></tr><tr><td class='b'>전기자기학</td><td>포인팅 벡터</td><td class='fm'>P = E × H</td><td class='u'>[W/m<sup>2</sup>]</td><td>전자파의 진행방향</td></tr><tr><td class='b'>전기자기학</td><td>전자파 속도</td><td class='fm'>c = 1/√(μ₀ε₀) = 3×10<sup>8</sup></td><td class='u'>[m/s]</td><td>파장 λ = c/f</td></tr><tr><td class='b'>전기자기학</td><td>변위전류</td><td class='fm'>Ic = dD/dt = ε dE/dt</td><td class='u'>[A/m<sup>2</sup>]</td><td>맥스웰의 추가항</td></tr><tr><td class='b'>전력공학</td><td>수력발전 출력</td><td class='fm'>P = 9.8 Q H η</td><td class='u'>[kW]</td><td>Q[m<sup>3</sup>/s], H[m]</td></tr><tr><td class='b'>전력공학</td><td>수차의 종류</td><td class='fm'>펠턴(고낙차·충동) / 프란시스(중낙차) / 프로펠러·카플란(저낙차)</td><td class='u'>—</td><td>비속도로 구분</td></tr><tr><td class='b'>전력공학</td><td>코로나 임계전압</td><td class='fm'>E₀ = 24.3 m₀δd log₁₀(D/r)</td><td class='u'>[kV]</td><td>δ = 3.92b/(273+t)</td></tr><tr><td class='b'>전력공학</td><td>송전단 전압과 전력</td><td class='fm'>P = (VsVr/X) sinδ</td><td class='u'>[W]</td><td>정태안정도 한계는 δ=90°</td></tr><tr><td class='b'>전력공학</td><td>3상 전압강하</td><td class='fm'>e = √3 I (R cosθ + X sinθ)</td><td class='u'>[V]</td><td>단상은 √3 대신 2</td></tr><tr><td class='b'>전력공학</td><td>전압강하율</td><td class='fm'>ε = (Vs - Vr)/Vr × 100</td><td class='u'>[%]</td><td>수전단 기준</td></tr><tr><td class='b'>전력공학</td><td>전력손실</td><td class='fm'>Pl = 3I<sup>2</sup>R</td><td class='u'>[W]</td><td>전선 1가닥이 아니라 3가닥</td></tr><tr><td class='b'>전력공학</td><td>역률 개선 콘덴서</td><td class='fm'>Qc = P(tanθ₁ - tanθ₂)</td><td class='u'>[var]</td><td>P는 유효전력[kW]</td></tr><tr><td class='b'>전력공학</td><td>소호리액터</td><td class='fm'>X_L = 1/(3ωC)</td><td class='u'>[Ω]</td><td>1선 지락전류 완전 상쇄</td></tr><tr><td class='b'>전력공학</td><td>3상 단락전류</td><td class='fm'>Is = 100/%Z × In</td><td class='u'>[A]</td><td>기준용량 100% 기준</td></tr><tr><td class='b'>전력공학</td><td>고장 용량</td><td class='fm'>Ps = 100/%Z × Pn</td><td class='u'>[VA]</td><td>%Z가 작을수록 큼</td></tr><tr><td class='b'>전력공학</td><td>이도</td><td class='fm'>D = WS<sup>2</sup> / (8T)</td><td class='u'>[m]</td><td>W는 경간 단위길이 하중</td></tr><tr><td class='b'>전력공학</td><td>애자 염해 대책</td><td class='fm'>내염성 애자·표면 청소·절연유 도포·소금기 차단</td><td class='u'>—</td><td>염분 부착 시 섬락</td></tr><tr><td class='b'>전력공학</td><td>전력원선도</td><td class='fm'>P = (VsVr/X)cos(θ-δ) - (Vr<sup>2</sup>/X)cosθ</td><td class='u'>—</td><td>원의 중심·반지름</td></tr><tr><td class='b'>전력공학</td><td>배전선 전력손실 경감</td><td class='fm'>전압을 2배로 올리면 손실 1/4</td><td class='u'>—</td><td>P = 3I<sup>2</sup>R, I = P/(√3Vcosθ)</td></tr><tr><td class='b'>전력공학</td><td>중성점 접지 목적</td><td class='fm'>이상전압 억제·절연저감·지락전류 확보·보호계전기 동작</td><td class='u'>—</td><td>방식별 장단점 비교</td></tr><tr><td class='b'>전력공학</td><td>직접접지</td><td class='fm'>1선 지락전류가 매우 크다</td><td class='u'>—</td><td>절연은 저감, 통신 유도장해 큼</td></tr><tr><td class='b'>전력공학</td><td>비접지 방식</td><td class='fm'>1선 지락전류 작고 이상전압 크다</td><td class='u'>—</td><td>38.1kV 미만 단거리 계통</td></tr><tr><td class='b'>전력공학</td><td>소호리액터 접지</td><td class='fm'>1선 지락전류 최소·아크 지속 방지</td><td class='u'>—</td><td>공진접지</td></tr><tr><td class='b'>전력공학</td><td>피뢰기</td><td class='fm'>정격전압·제한전압·방전개시전압·속류 차단</td><td class='u'>—</td><td>제한전압 < 방전개시전압</td></tr><tr><td class='b'>전력공학</td><td>보호계전기</td><td class='fm'>비율차동(변압기 내부)·거리(송전선)·과전류·부족전압</td><td class='u'>—</td><td>보호구간 중복</td></tr><tr><td class='b'>전력공학</td><td>안정도 증진</td><td class='fm'>직렬콘덴서·중간변전소·고속도 재폐로·이중모선</td><td class='u'>—</td><td>P = VsVr sinδ / X</td></tr><tr><td class='b'>전력공학</td><td>전선의 종류</td><td class='fm'>ACSR(강심 알루미늄)·ACAR·경동연선</td><td class='u'>—</td><td>ACSR은 강도 보강</td></tr><tr><td class='b'>전력공학</td><td>케이블 고장점 측정</td><td class='fm'>머리·무레이 루프법, 임피던스법</td><td class='u'>—</td><td>루프법이 정밀</td></tr><tr><td class='b'>전력공학</td><td>조상설비</td><td class='fm'>동기조상기·전력용 콘덴서·분로리액터</td><td class='u'>—</td><td>무효전력 조정</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p26" data-toc="15">
+<div class="ptitle"><span class="p1">공식 120 ② — 전기기기 · 회로이론·제어 · 설비</span><span class="p2">27 / 51</span></div>
+<div class="sec">
+<h2>공식 120 ② — 전기기기 · 회로이론·제어 · 설비</h2>
+</div>
+</section>
+<section class="page" id="p27" data-toc="15">
+<div class="ptitle"><span class="p1">공식 120 ② — 전기기기 · 회로이론·제어 · 설비</span><span class="p2">28 / 51</span></div>
+<div class="sec">
+<div class="tw xwide"><table class="t f5">
+    <tr><th style="width:11%">과목</th><th style="width:17%">이름</th><th style="width:38%">공식</th><th style="width:11%">단위</th><th>시험 포인트</th></tr>
+    <tr><td class='b'>전기기기</td><td>직류발전기 기전력</td><td class='fm'>E = pZΦN / (60a)</td><td class='u'>[V]</td><td>중권 a=p, 파권 a=2</td></tr><tr><td class='b'>전기기기</td><td>직류기 토크</td><td class='fm'>T = 9.55 P / N</td><td class='u'>[N·m]</td><td>P[W], N[rpm]</td></tr><tr><td class='b'>전기기기</td><td>직류기 출력</td><td class='fm'>P = EI</td><td class='u'>[W]</td><td>발전기 단자전압×부하전류</td></tr><tr><td class='b'>전기기기</td><td>직류기 속도</td><td class='fm'>N = (E - IaRa) / (pZΦ/60a)</td><td class='u'>[rpm]</td><td>Φ에 반비례</td></tr><tr><td class='b'>전기기기</td><td>전기자 반작용</td><td class='fm'>보극·보상권선·전기자 반작용 기자력</td><td class='u'>—</td><td>중성축 이동·섬락 방지</td></tr><tr><td class='b'>전기기기</td><td>직권전동기</td><td class='fm'>기동토크 크고 무부하 시 위험</td><td class='u'>—</td><td>부하 직렬</td></tr><tr><td class='b'>전기기기</td><td>동기속도</td><td class='fm'>Ns = 120f / P</td><td class='u'>[rpm]</td><td>P는 극수</td></tr><tr><td class='b'>전기기기</td><td>슬립</td><td class='fm'>s = (Ns - N)/Ns</td><td class='u'>—</td><td>2차 입력 : 동손 : 출력 = 1 : s : (1-s)</td></tr><tr><td class='b'>전기기기</td><td>유도전동기 토크</td><td class='fm'>T = 9.55 P₂ / N</td><td class='u'>[N·m]</td><td>비례추이로 기동</td></tr><tr><td class='b'>전기기기</td><td>Y-Δ 기동</td><td class='fm'>기동전류·토크 모두 1/3</td><td class='u'>—</td><td>전전압 대비</td></tr><tr><td class='b'>전기기기</td><td>리액터 기동</td><td class='fm'>1/K<sup>2</sup> (K는 전압비)</td><td class='u'>—</td><td>기동보상기도 1/K<sup>2</sup></td></tr><tr><td class='b'>전기기기</td><td>변압기 기전력</td><td class='fm'>E = 4.44 f N Φ</td><td class='u'>[V]</td><td>Φ는 최대자속</td></tr><tr><td class='b'>전기기기</td><td>권수비</td><td class='fm'>a = N₁/N₂ = V₁/V₂ = I₂/I₁</td><td class='u'>—</td><td>전류비는 역수</td></tr><tr><td class='b'>전기기기</td><td>변압기 효율</td><td class='fm'>η = 출력 / (출력 + 철손 + 동손) × 100</td><td class='u'>[%]</td><td>최대 효율: 철손 = 동손</td></tr><tr><td class='b'>전기기기</td><td>전압변동률</td><td class='fm'>ε = p cosθ + q sinθ</td><td class='u'>[%]</td><td>p·q는 %저항·%리액턴스 강하</td></tr><tr><td class='b'>전기기기</td><td>변압기 병렬운전</td><td class='fm'>극성·권수비·임피던스·%R/%X 일치</td><td class='u'>—</td><td>부하 분담은 용량비</td></tr><tr><td class='b'>전기기기</td><td>전기자 반작용(동기)</td><td class='fm'>지상=감자, 진상=증자, cosθ=1=교차자화</td><td class='u'>—</td><td>전압변동의 원인</td></tr><tr><td class='b'>전기기기</td><td>단락비</td><td class='fm'>Ks = 1/Zs(pu)</td><td class='u'>—</td><td>큰 기계: 터빈발전기 0.5~0.7</td></tr><tr><td class='b'>전기기기</td><td>동기발전기 병렬운전</td><td class='fm'>기전력 크기·위상·주파수·파형 일치</td><td class='u'>—</td><td>난조 방지</td></tr><tr><td class='b'>전기기기</td><td>계기용변성기</td><td class='fm'>CT 2차 5A · PT 2차 110V</td><td class='u'>—</td><td>MOF는 2차 110V·5A</td></tr><tr><td class='b'>전기기기</td><td>정류회로 맥동률</td><td class='fm'>반파 121% · 전파 48% · 3상반파 17%</td><td class='u'>—</td><td>평활회로로 감소</td></tr><tr><td class='b'>전기기기</td><td>단상유도전동기</td><td class='fm'>분상·콘덴서·셰이딩·반발 기동</td><td class='u'>—</td><td>기동토크 작음</td></tr><tr><td class='b'>전기기기</td><td>유도전동기 속도제어</td><td class='fm'>극수 변경·주파수 변경·2차 저항</td><td class='u'>—</td><td>농형은 2차 저항 불가</td></tr><tr><td class='b'>회로이론 및</td><td>직렬 합성저항</td><td class='fm'>R = R₁ + R₂</td><td class='u'>[Ω]</td><td>전류 동일</td></tr><tr><td class='b'>회로이론 및</td><td>병렬 합성저항</td><td class='fm'>R = R₁R₂/(R₁+R₂)</td><td class='u'>[Ω]</td><td>전압 동일</td></tr><tr><td class='b'>회로이론 및</td><td>Y-Δ 변환</td><td class='fm'>RΔ = 3Rγ</td><td class='u'>[Ω]</td><td>대칭일 때만 3배</td></tr><tr><td class='b'>회로이론 및</td><td>테브난 정리</td><td class='fm'>Vth·Rth로 등가</td><td class='u'>—</td><td>Rth는 전원 단락 후 본 저항</td></tr><tr><td class='b'>회로이론 및</td><td>최대전력 전달</td><td class='fm'>Pmax = Vth<sup>2</sup>/(4Rth), R_L = Rth</td><td class='u'>[W]</td><td>정합 조건</td></tr><tr><td class='b'>회로이론 및</td><td>임피던스</td><td class='fm'>Z = R + jX, |Z| = √(R<sup>2</sup>+X<sup>2</sup>)</td><td class='u'>[Ω]</td><td>위상 θ = tan<sup>−1</sup>(X/R)</td></tr><tr><td class='b'>회로이론 및</td><td>유효전력</td><td class='fm'>P = VI cosθ</td><td class='u'>[W]</td><td>3상은 √3VIcosθ</td></tr><tr><td class='b'>회로이론 및</td><td>무효전력</td><td class='fm'>Q = VI sinθ</td><td class='u'>[var]</td><td>피상전력 S = VI</td></tr><tr><td class='b'>회로이론 및</td><td>3상 Y결선</td><td class='fm'>V_L = √3 V_p, I_L = I_p</td><td class='u'>—</td><td>Δ는 반대</td></tr><tr><td class='b'>회로이론 및</td><td>3상 Δ결선</td><td class='fm'>I_L = √3 I_p, V_L = V_p</td><td class='u'>—</td><td>√3은 선전류</td></tr><tr><td class='b'>회로이론 및</td><td>3상 전력</td><td class='fm'>P = √3 V_L I_L cosθ = 3 I_p<sup>2</sup> R</td><td class='u'>[W]</td><td>Y·Δ 모두 같은 식</td></tr><tr><td class='b'>회로이론 및</td><td>공진 주파수</td><td class='fm'>f₀ = 1/(2π√(LC))</td><td class='u'>[Hz]</td><td>직렬공진 시 Z=R</td></tr><tr><td class='b'>회로이론 및</td><td>Q(선택도)</td><td class='fm'>Q = ω₀L/R = (1/R)√(L/C)</td><td class='u'>—</td><td>공진의 예민함</td></tr><tr><td class='b'>회로이론 및</td><td>RC 시정수</td><td class='fm'>τ = RC</td><td class='u'>[s]</td><td>63.2% 도달 시간</td></tr><tr><td class='b'>회로이론 및</td><td>RL 시정수</td><td class='fm'>τ = L/R</td><td class='u'>[s]</td><td>과도현상 감쇠</td></tr><tr><td class='b'>회로이론 및</td><td>4단자 정수</td><td class='fm'>AD - BC = 1</td><td class='u'>—</td><td>대칭 4단자 A=D</td></tr><tr><td class='b'>회로이론 및</td><td>대칭좌표법</td><td class='fm'>정상·역상·영상분으로 분해</td><td class='u'>—</td><td>불평형 고장 해석</td></tr><tr><td class='b'>회로이론 및</td><td>라플라스 변환</td><td class='fm'>1/s, 1/s<sup>2</sup>, 1/(s+a), ω/(s<sup>2</sup>+ω<sup>2</sup>)</td><td class='u'>—</td><td>t, e^-at, sinωt</td></tr><tr><td class='b'>회로이론 및</td><td>전달함수</td><td class='fm'>G(s) = 출력/입력 (초기조건 0)</td><td class='u'>—</td><td>선형시불변계</td></tr><tr><td class='b'>회로이론 및</td><td>블록선도</td><td class='fm'>직렬 곱·병렬 합·궤환 G/(1+GH)</td><td class='u'>—</td><td>부궤환 기본식</td></tr><tr><td class='b'>회로이론 및</td><td>정상편차</td><td class='fm'>위치 1/(1+Kp) · 속도 1/Kv · 가속 1/Ka</td><td class='u'>—</td><td>0형·1형·2형</td></tr><tr><td class='b'>회로이론 및</td><td>2차계</td><td class='fm'>s<sup>2</sup> + 2ζωn s + ωn<sup>2</sup> = 0</td><td class='u'>—</td><td>ζ<1 부족감쇠</td></tr><tr><td class='b'>회로이론 및</td><td>최대 오버슈트</td><td class='fm'>Mp = e^(-πζ/√(1-ζ<sup>2</sup>))</td><td class='u'>—</td><td>ζ에만 의존</td></tr><tr><td class='b'>회로이론 및</td><td>라우스-후르비츠</td><td class='fm'>특성방정식 계수로 안정 판별</td><td class='u'>—</td><td>부호 변화 = 불안정</td></tr><tr><td class='b'>회로이론 및</td><td>근궤적</td><td class='fm'>K>0에서 출발 극점→도착 영점</td><td class='u'>—</td><td>실축은 홀수 구간</td></tr><tr><td class='b'>회로이론 및</td><td>나이퀴스트</td><td class='fm'>이득여유·위상여유</td><td class='u'>—</td><td>(-1, j0) 기준</td></tr><tr><td class='b'>전기설비기술</td><td>전압의 구분</td><td class='fm'>저압 교류 1,000V·직류 1,500V 이하 / 특고압 7,000V 초과</td><td class='u'>—</td><td>기술기준 제3조</td></tr><tr><td class='b'>전기설비기술</td><td>전선의 식별</td><td class='fm'>L1 갈색·L2 흑색·L3 회색·N 청색·PE 녹색-노란색</td><td class='u'>—</td><td>KEC 121.2</td></tr><tr><td class='b'>전기설비기술</td><td>절연저항</td><td class='fm'>500V 이하 1.0MΩ(DC 500V)</td><td class='u'>[MΩ]</td><td>SELV·PELV는 0.5MΩ(DC 250V)</td></tr><tr><td class='b'>전기설비기술</td><td>접지도체</td><td class='fm'>구리 6㎟ 이상(피뢰 16㎟)</td><td class='u'>[㎟]</td><td>KEC 142.3.1</td></tr><tr><td class='b'>전기설비기술</td><td>TT 접촉전압</td><td class='fm'>Ra × IΔn ≤ 50V</td><td class='u'>[V]</td><td>KEC 211.2.6</td></tr><tr><td class='b'>전기설비기술</td><td>전압강하</td><td class='fm'>저압 조명 3%·기타 5%</td><td class='u'>[%]</td><td>고압 6%·8%</td></tr><tr><td class='b'>전기설비기술</td><td>중성점 접지저항</td><td class='fm'>150/I 이하</td><td class='u'>[Ω]</td><td>1초 차단 600/I</td></tr><tr><td class='b'>전기설비기술</td><td>특고압 이격거리</td><td class='fm'>22.9kV 건조물 상부 위쪽 나전선 3.0m</td><td class='u'>[m]</td><td>KEC 333.32</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p28" data-toc="16">
+<div class="ptitle"><span class="p1">KEC 수치 총정리 40 — 조항 번호로 외우세요</span><span class="p2">29 / 51</span></div>
+<div class="sec">
+<h2>KEC 수치 총정리 40 — 조항 번호로 외우세요</h2>
+<p class="lead">전기설비기술기준 20문항은 이 표에서 절반 이상 나옵니다. 값만 외우면 응용이 안 되므로
+  <b>조항 번호 + 값 + 한 줄 이유</b>를 함께 읽으세요. 기준: KEC [시행 2026. 1. 5.] 기후에너지환경부공고 제2025-227호
+  (아크차단기는 공고 제2025-198호 부칙에 따라 2027. 12. 31. 시행).</p>
+</div>
+</section>
+<section class="page" id="p29" data-toc="16">
+<div class="ptitle"><span class="p1">KEC 수치 총정리 40 — 조항 번호로 외우세요</span><span class="p2">30 / 51</span></div>
+<div class="sec">
+<div class="tw"><table class="t c4k">
+    <tr><th style="width:20%">조항</th><th style="width:22%">항목</th><th>값</th></tr>
+    <tr><td class='b'>전기설비기술기준 제3조</td><td>전압의 구분</td><td>저압 = 교류 1,000V 이하·직류 1,500V 이하 / 고압 = 저압 초과~7,000V 이하 / 특고압 = 7,000V 초과</td></tr><tr><td class='b'>전기설비기술기준 제52조·KEC 131</td><td>전로의 절연저항</td><td>SELV·PELV 0.5MΩ 이상(DC 250V) / FELV 및 500V 이하 1.0MΩ 이상(DC 500V) / 500V 초과 1.0MΩ 이상(DC 1,000V)</td></tr><tr><td class='b'>KEC 121.2</td><td>전선의 식별</td><td>L1 갈색 · L2 흑색 · L3 회색 · N 청색 · PE 녹색-노란색</td></tr><tr><td class='b'>KEC 131.2</td><td>누설전류</td><td>저압전선로의 누설전류는 최대 공급전류의 1/2,000 이하</td></tr><tr><td class='b'>KEC 140</td><td>접지시스템의 구분</td><td>계통접지·보호접지·피뢰시스템 접지(종별 접지 제1~3종은 2021.1.1. 폐지)</td></tr><tr><td class='b'>KEC 142.2</td><td>접지극의 재료</td><td>연질 동피복 강연선을 접지극 재료로 추가(2025. 12. 30. 개정)</td></tr><tr><td class='b'>KEC 142.3.1</td><td>접지도체의 최소 단면적</td><td>구리 6㎟ 이상(피뢰시스템 접속 시 16㎟ 이상)</td></tr><tr><td class='b'>KEC 142.3.3</td><td>보호도체의 보강</td><td>정상 상태에서 10mA를 넘는 전류가 흐르면 보호도체를 구리 10㎟ 이상으로</td></tr><tr><td class='b'>KEC 142.4.2</td><td>PEN 도체</td><td>구리 10㎟ 이상</td></tr><tr><td class='b'>KEC 142.5</td><td>변압기 중성점 접지저항</td><td>150/I 이하(1초 이내 차단 600/I, 1~2초 300/I)</td></tr><tr><td class='b'>KEC 143</td><td>보호등전위본딩</td><td>금속제 설비 외함·배관 등을 보호도체와 본딩(의무)</td></tr><tr><td class='b'>KEC 143.3.1</td><td>보호본딩도체</td><td>구리 6㎟ 이상</td></tr><tr><td class='b'>KEC 152</td><td>외부피뢰시스템</td><td>수뢰부·인하도체·접지극으로 구성</td></tr><tr><td class='b'>KEC 211.2.5</td><td>TN 계통의 자동차단</td><td>Zs × Ia ≤ U0, TN-C 계통에는 누전차단기 사용 금지</td></tr><tr><td class='b'>KEC 211.2.6</td><td>TT 계통의 접촉전압</td><td>Ra × IΔn ≤ 50V</td></tr><tr><td class='b'>KEC 214.2.1⑦·522.3.2③</td><td>아크차단기 의무</td><td>물류창고·전통시장의 20A 이하 분기회로(계약용량 100kW 초과), 2027. 12. 31.부터 시행</td></tr><tr><td class='b'>KEC 232.2</td><td>배선공사 적용 제외</td><td>부스바트렁킹시스템·파워트랙시스템은 표 232.2의 적용에서 제외</td></tr><tr><td class='b'>KEC 232.3.3</td><td>전선의 접속</td><td>전기저항이 증가하지 않게, 기계적 강도를 유지, 접속점에 장력을 주지 않게</td></tr><tr><td class='b'>KEC 232.3.4</td><td>맴돌이전류</td><td>금속관 1회로에 1전선 원칙으로 맴돌이전류에 의한 발열 방지</td></tr><tr><td class='b'>KEC 232.3.6</td><td>화재 확산 최소화</td><td>전축구조물 관통부를 내화등급에 맞춰 밀폐(자소성·최대 내부단면적 710㎟ 이하는 조건부 예외)</td></tr><tr><td class='b'>KEC 232.3.9</td><td>전압강하</td><td>저압 수전 조명 3%·기타 5%, 고압 이상 수전 조명 6%·기타 8%, 100m 초과 시 0.005%/m(최대 0.5%) 가산</td></tr><tr><td class='b'>KEC 232.5</td><td>허용전류</td><td>도체 종류·단면적·절연물 허용온도·주위온도·포설방식(노출/관내/단열)으로 결정</td></tr><tr><td class='b'>KEC 232.24·232.31.1·232.41.2</td><td>케이블트렌치·금속덕트·케이블트레이</td><td>전축구조물 관통부를 내화등급에 맞춰 밀폐(2025. 12. 30. 개정)</td></tr><tr><td class='b'>KEC 232.84</td><td>옥내 저압 배·분전반</td><td>옥내의 모든 저압 분전반을 노출된 장소에 시설(은폐·적재공간 불가)</td></tr><tr><td class='b'>KEC 234.1.4</td><td>조명설비의 배선</td><td>이중천장 내 전선관공사는 절연전선 노출 금지, 관 끝~기구 인입 30cm 이하 예외</td></tr><tr><td class='b'>KEC 234.10.3</td><td>가로등·보안등 LED</td><td>LED 컨버터~LED 모듈 전선은 기구 인출선과 동등 이상의 굵기·절연성능</td></tr><tr><td class='b'>KEC 241.17</td><td>전기자동차 충전장치</td><td>충전구획에 지붕이 위치하지 않게(높이 2.7m 이상 예외), 가연성 10m·피난계단 3m 이격</td></tr><tr><td class='b'>KEC 241.18</td><td>전동 지게차 전원설비</td><td>전동 지게차 충전설비 시설기준 신설(2025. 12. 30.)</td></tr><tr><td class='b'>KEC 321.2</td><td>다중접지계통 중성선</td><td>중성선 접속 관련 접지저항 규정 개정(2025. 12. 30.)</td></tr><tr><td class='b'>KEC 333.23</td><td>35kV 초과 특고압 가공전선</td><td>3m + 35kV를 초과하는 10kV 또는 단수마다 0.15m(154kV는 4.8m)</td></tr><tr><td class='b'>KEC 333.24</td><td>특고압 가공전선과 도로 등</td><td>도로·횡단보도교·철도와의 간격 3m 이상(노면·레일면 제외)</td></tr><tr><td class='b'>KEC 333.32</td><td>22.9kV 특고압 가공전선과 건조물 상부 조영재 위쪽 이격거리</td><td>나전선 3.0m · 특고압 절연전선 2.5m · 케이블 1.2m 이상</td></tr><tr><td class='b'>KEC 333.32</td><td>특고압 다중접지 중성선</td><td>접지점 상호 간 거리 300m 이하, 접지도체 6㎟ 이상 연동선</td></tr><tr><td class='b'>KEC 333.32</td><td>22.9kV 건조물 옆·아래쪽</td><td>나전선 1.5m 이상(위쪽 3.0m와 구별)</td></tr><tr><td class='b'>KEC 333.32</td><td>22.9kV 특고압 가공전선로 경간</td><td>목주·A종 100m · B종 150m · 철탑 400m 이하</td></tr><tr><td class='b'>KEC 512.1.4</td><td>전기저장장치의 감시</td><td>이차전지실 내부·외부에 CCTV를 두어 사각지대가 없도록</td></tr><tr><td class='b'>KEC 522.3.2③</td><td>태양광 직류 아크차단기</td><td>IEC 63027에 적합, 발전설비 용량 1,000kW 이하 예외, 2027. 12. 31.부터 시행</td></tr><tr><td class='b'>KEC 531~533</td><td>풍력발전설비</td><td>국제표준에 근거한 시설기준 정비(2025. 12. 30.)</td></tr><tr><td class='b'>KEC 541·542</td><td>연료전지설비</td><td>국제표준에 근거한 시설기준 정비(2025. 12. 30.)</td></tr><tr><td class='b'>KEC 605.1.2</td><td>석탄발전 암모니아 혼소</td><td>암모니아 혼소 설비에 기술기준을 적용할 수 있도록 개정</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p30" data-toc="16">
+<div class="ptitle"><span class="p1">KEC 수치 총정리 40 — 조항 번호로 외우세요</span><span class="p2">31 / 51</span></div>
+<div class="sec">
+<p class="note">“종별 접지(제1~3종)”와 “0.4MΩ”은 2021. 1. 1. 이전 기준입니다. 시험에서 이 값이 보기에 나오면
+  대부분 오답 쪽입니다.</p>
+<h3>시험에 가장 많이 나오는 KEC 10 — 시간이 없으면 이것만</h3>
+<div class="tw"><table class="t small">
+    <tr><th style="width:20%">조항</th><th style="width:30%">항목</th><th>값</th></tr>
+    <tr><td class="b">기술기준 제3조</td><td>저압</td><td>교류 1,000V 이하 · 직류 1,500V 이하</td></tr>
+    <tr><td class="b nw">121.2</td><td>전선 식별</td><td>L1 갈색 · L2 흑색 · L3 회색 · N 청색 · PE 녹색-노란색</td></tr>
+    <tr><td class="b nw">131</td><td>절연저항</td><td>500V 이하 1.0MΩ(DC 500V)</td></tr>
+    <tr><td class="b nw">142.3.1</td><td>접지도체</td><td>구리 6㎟ (피뢰 16㎟)</td></tr>
+    <tr><td class="b nw">142.5</td><td>중성점 접지저항</td><td>150/I (1초 600/I · 1~2초 300/I)</td></tr>
+    <tr><td class="b nw">211.2.6</td><td>TT 접촉전압</td><td>Ra × IΔn ≤ 50V</td></tr>
+    <tr><td class="b nw">232.3.9</td><td>전압강하</td><td>저압 조명 3% · 기타 5%</td></tr>
+    <tr><td class="b nw">333.32</td><td>22.9kV 이격</td><td>건조물 상부 위쪽 나전선 3.0m</td></tr>
+    <tr><td class="b">214.2.1⑦</td><td>아크차단기</td><td>물류창고·전통시장 20A 이하, 2027. 12. 31. 시행</td></tr>
+    <tr><td class="b">522.3.2③</td><td>태양광 직류 아크</td><td>IEC 63027, 1,000kW 이하 예외</td></tr>
+  </table></div>
+</div>
+</section>
+<section class="page" id="p31" data-toc="17">
+<div class="ptitle"><span class="p1">단위·기호·상수 — 계산 실수의 절반은 여기서 납니다</span><span class="p2">32 / 51</span></div>
+<div class="sec">
+<h2>단위·기호·상수 — 계산 실수의 절반은 여기서 납니다</h2>
+<div class="pv-grid">
+    <div>
+      <div class="tw"><table class="t small">
+        <tr><th>기호</th><th>이름</th><th>단위</th><th>값·관계</th></tr>
+        <tr><td class="b">ε₀</td><td>진공의 유전율</td><td>F/m</td><td>8.854×10<sup>−12</sup></td></tr>
+        <tr><td class="b">μ₀</td><td>진공의 투자율</td><td>H/m</td><td>4π×10<sup>−7</sup></td></tr>
+        <tr><td class="b">1/4πε₀</td><td>쿨롱 상수</td><td>N·m<sup>2</sup>/C<sup>2</sup></td><td>9×10<sup>9</sup></td></tr>
+        <tr><td class="b">c</td><td>광속</td><td>m/s</td><td>3×10<sup>8</sup></td></tr>
+        <tr><td class="b">g</td><td>중력가속도</td><td>m/s<sup>2</sup></td><td class="nw">9.8</td></tr>
+        <tr><td class="b">ρ(동)</td><td>고유저항</td><td>Ω·㎟/m</td><td>1/58 ≒ 0.0172</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <div class="tw"><table class="t small">
+        <tr><th>양</th><th>기호</th><th>단위</th><th>비고</th></tr>
+        <tr><td class="b">전계</td><td>E</td><td>V/m</td><td>전위경도의 음의 값</td></tr>
+        <tr><td class="b">전속밀도</td><td>D</td><td>C/m<sup>2</sup></td><td>D = εE</td></tr>
+        <tr><td class="b">자계</td><td>H</td><td>A/m</td><td>B = μH</td></tr>
+        <tr><td class="b">자속</td><td>Φ</td><td>Wb</td><td>Φ = BA</td></tr>
+        <tr><td class="b">인덕턴스</td><td>L</td><td>H</td><td>L = NΦ/I</td></tr>
+        <tr><td class="b">전력량</td><td>W</td><td>kWh</td><td>1kWh = 3.6×10<sup>6</sup> J</td></tr>
+      </table></div>
+    </div>
+  </div>
+<h3>접두어와 지수 — ㎟·μF·kVA에서 자주 틀립니다</h3>
+<div class="tw"><table class="t small">
+    <tr><th>접두어</th><th>기호</th><th>배수</th><th>예</th></tr>
+    <tr><td class="b">메가</td><td>M</td><td class="nw">10<sup>6</sup></td><td>1MΩ = 10<sup>6</sup>Ω</td></tr>
+    <tr><td class="b">킬로</td><td>k</td><td class="nw">10<sup>3</sup></td><td>1kV = 1,000V</td></tr>
+    <tr><td class="b">밀리</td><td>m</td><td>10<sup>−3</sup></td><td>1mm = 0.001m</td></tr>
+    <tr><td class="b">마이크로</td><td>μ</td><td>10<sup>−6</sup></td><td>1μF = 10<sup>−6</sup>F</td></tr>
+    <tr><td class="b">나노</td><td>n</td><td>10<sup>−9</sup></td><td>1nF = 10<sup>−9</sup>F</td></tr>
+    <tr><td class="b">피코</td><td>p</td><td>10<sup>−12</sup></td><td>1pF = 10<sup>−12</sup>F</td></tr>
+  </table></div>
+<div class="tip"><b>단면적 ㎟은 m<sup>2</sup>로 바꿔야 합니다.</b> 1㎟ = 10<sup>−6</sup>m<sup>2</sup>입니다. 2.5㎟를 2.5×10<sup>−3</sup>m<sup>2</sup>로 바꾸면 저항이 1,000배 틀립니다.
+  이 책의 계산 문항은 모두 이 변환을 거쳐 검산했습니다.</div>
+</div>
+</section>
+<section class="page" id="p32" data-toc="18">
+<div class="ptitle"><span class="p1">헷갈리는 비교표 24 — 선지가 이렇게 나옵니다</span><span class="p2">33 / 51</span></div>
+<div class="sec">
+<h2>헷갈리는 비교표 24 — 선지가 이렇게 나옵니다</h2>
+<p class="lead">전기기사 필기의 오답은 대부분 “비슷한 다른 공식·다른 조항”입니다. 아래 24쌍은 실제로 가장 많이 섞이는 짝입니다.</p>
+<div class="tw"><table class="t c4">
+    <tr><th style="width:30%">이렇게 나오면</th><th style="width:30%">정답 쪽</th><th>구별법</th></tr>
+    <tr><td>도체 표면 전계 σ/(2ε₀)</td><td class="b">σ/ε₀</td><td>한 장의 판은 2ε₀, 도체 표면 바로 밖은 ε₀</td></tr>
+    <tr><td>쿨롱 힘이 거리에 반비례</td><td class="b">r<sup>2</sup>에 반비례</td><td>전위는 r에 반비례</td></tr>
+    <tr><td>콘덴서 직렬에서 전압이 같다</td><td class="b">전하가 같다</td><td>병렬은 전압이 같다</td></tr>
+    <tr><td>정전에너지 CV<sup>2</sup></td><td class="b">½CV<sup>2</sup></td><td>½을 빠뜨린 보기</td></tr>
+    <tr><td>경계조건 sinθ₁/sinθ₂ = ε₁/ε₂</td><td class="b">tanθ₁/tanθ₂ = ε₁/ε₂</td><td>E의 접선·D의 법선 연속</td></tr>
+    <tr><td>원형코일 H = NI/r</td><td class="b">H = NI/(2r)</td><td>중심에서 2r</td></tr>
+    <tr><td>솔레노이드 H = NI</td><td class="b">H = nI</td><td>n은 단위 길이당 권수</td></tr>
+    <tr><td>히스테리시스손 ∝ f<sup>2</sup></td><td class="b">∝ f·B^1.6</td><td>f<sup>2</sup>는 와전류손</td></tr>
+    <tr><td>유도기전력 e = N dΦ/dt</td><td class="b">e = -N dΦ/dt</td><td>렌츠의 법칙(부호)</td></tr>
+    <tr><td>수력 P = 9.8QH</td><td class="b">9.8QHη</td><td>효율을 곱한다</td></tr>
+    <tr><td>3상 전압강하 e = I(Rcos+Xsin)</td><td class="b">√3 I(Rcos+Xsin)</td><td>단상은 2, 3상은 √3</td></tr>
+    <tr><td>전력손실 I<sup>2</sup>R</td><td class="b">3I<sup>2</sup>R</td><td>전선 3가닥</td></tr>
+    <tr><td>소호리액터 X = 1/(ωC)</td><td class="b">1/(3ωC)</td><td>3상이므로 3</td></tr>
+    <tr><td>단락전류 = %Z × In</td><td class="b">100/%Z × In</td><td>%Z는 분모</td></tr>
+    <tr><td>직류기 E = pZΦN/(60a), 중권 a=2</td><td class="b">중권 a=p, 파권 a=2</td><td>중권은 극수만큼 병렬</td></tr>
+    <tr><td>유도전동기 Y-Δ 기동전류 1/√3</td><td class="b nw">1/3</td><td>전압 1/√3 → 전류·토크 1/3</td></tr>
+    <tr><td>변압기 E = 2πfNΦ</td><td class="b">4.44fNΦ</td><td>2π/√2 = 4.44</td></tr>
+    <tr><td>변압기 최대효율: 동손 0</td><td class="b">철손 = 동손</td><td>고정손 = 가변손</td></tr>
+    <tr><td>3상 P = 3V_LI_Lcosθ</td><td class="b">√3V_LI_Lcosθ</td><td>V_L·I_L은 선간·선전류</td></tr>
+    <tr><td>Y결선 I_L = √3 I_p</td><td class="b">V_L = √3 V_p</td><td>√3은 Y에서 전압, Δ에서 전류</td></tr>
+    <tr><td>정상편차 1/Kp (램프 입력)</td><td class="b">1/Kv</td><td>램프는 속도편차</td></tr>
+    <tr><td>근궤적 가지 수 = 영점 수</td><td class="b">극점 수</td><td>K=0에서 극점에서 출발</td></tr>
+    <tr><td>저압 교류 600V 이하</td><td class="b">교류 1,000V 이하</td><td>2021년 KEC 이전 기준</td></tr>
+    <tr><td>절연저항 0.4MΩ</td><td class="b">1.0MΩ (DC 500V, 500V 이하)</td><td>0.4MΩ은 폐지</td></tr>
+  </table></div>
+<div class="tip"><b>KEC 3대 함정</b> — ① 제3종 접지 100Ω(폐지) ② R·S·T 흑·적·청(지금은 L1 갈색·L2 흑색·L3 회색)
+  ③ 절연저항 0.4MΩ(지금은 1.0MΩ). 이 세 개가 보기에 있으면 그 선지는 십중팔구 오답입니다.</div>
+</div>
+</section>
+<section class="page" id="p33" data-toc="19">
+<div class="ptitle"><span class="p1">시험장 직전 10분 초압축 암기표</span><span class="p2">34 / 51</span></div>
+<div class="sec">
+<h2>시험장 직전 10분 초압축 암기표</h2>
+<p class="lead">시험 시작 10분 전에 이 한 쪽만 보세요. 공식은 <b>기호 없이 말로</b> 외우면 시험장에서 되살아납니다.</p>
+<div class="pv-grid">
+    <div class="pv-card">
+      <h3>① 전기자기학 — 8줄</h3>
+      <p>· 힘은 r<sup>2</sup>, 전위는 r에 반비례<br>
+      · 도체 표면 E = σ/ε₀ (한 장은 2ε₀)<br>
+      · C = εA/d, 직렬은 전하·병렬은 전압<br>
+      · W = ½CV<sup>2</sup>, W = ½LI<sup>2</sup><br>
+      · H = I/(2πr), 원형 NI/(2r), 솔레노이드 nI<br>
+      · 자기저항 l/(μS), 기자력 NI = ΦRm<br>
+      · L = NΦ/I, M = k√(L₁L₂)<br>
+      · e = Blv sinθ, 표피효과=고주파</p>
+    </div>
+    <div class="pv-card">
+      <h3>② 전력공학 — 8줄</h3>
+      <p>· 수력 9.8QHη<br>
+      · 3상 전압강하 √3I(Rcos+Xsin)<br>
+      · 손실 3I<sup>2</sup>R (전압 2배 → 1/4)<br>
+      · P = VsVr sinδ / X, 한계 90°<br>
+      · 역률개선 Qc = P(tanθ₁-tanθ₂)<br>
+      · 소호리액터 1/(3ωC)<br>
+      · 단락전류 100/%Z × In<br>
+      · 이도 D = WS<sup>2</sup>/(8T)</p>
+    </div>
+    <div class="pv-card">
+      <h3>③ 전기기기 — 8줄</h3>
+      <p>· E = pZΦN/(60a), 중권 a=p·파권 a=2<br>
+      · T = 9.55P/N<br>
+      · Ns = 120f/P, s = (Ns-N)/Ns<br>
+      · 2차 입력:동손:출력 = 1:s:(1-s)<br>
+      · Y-Δ 기동 1/3<br>
+      · E = 4.44fNΦ, a = V₁/V₂ = I₂/I₁<br>
+      · 최대효율 철손 = 동손<br>
+      · 전압변동률 p cosθ + q sinθ</p>
+    </div>
+    <div class="pv-card">
+      <h3>④ 회로·제어 — 8줄</h3>
+      <p>· Z = √(R<sup>2</sup>+X<sup>2</sup>), cosθ = R/Z<br>
+      · P = VIcosθ, Q = VIsinθ<br>
+      · Y는 전압에 √3, Δ는 전류에 √3<br>
+      · Pmax = Vth<sup>2</sup>/(4Rth)<br>
+      · f₀ = 1/(2π√(LC)), Q = ω₀L/R<br>
+      · τ = RC, τ = L/R<br>
+      · 4단자 AD - BC = 1<br>
+      · 정상편차 램프 1/Kv, 2차계 ζ = coef/(2ωn)</p>
+    </div>
+  </div>
+<h3>⑤ 전기설비기술기준 — 이 10개</h3>
+<div class="tw"><table class="t small">
+    <tr><th style="width:34%">항목</th><th style="width:22%">값</th><th>조항</th></tr>
+    <tr><td>저압</td><td class="b">AC 1,000V · DC 1,500V 이하</td><td>기술기준 제3조</td></tr>
+    <tr><td>전선 식별</td><td class="b">L1 갈색·L2 흑색·L3 회색·N 청색·PE 녹색-노란색</td><td class="nw">121.2</td></tr>
+    <tr><td>절연저항 (500V 이하)</td><td class="b">1.0MΩ (DC 500V)</td><td class="nw">131</td></tr>
+    <tr><td>접지도체 (구리)</td><td class="b">6㎟ (피뢰 16㎟)</td><td class="nw">142.3.1</td></tr>
+    <tr><td>중성점 접지저항</td><td class="b">150/I (1초 600/I, 1~2초 300/I)</td><td class="nw">142.5</td></tr>
+    <tr><td>TT 접촉전압</td><td class="b">Ra × IΔn ≤ 50V</td><td class="nw">211.2.6</td></tr>
+    <tr><td>전압강하</td><td class="b">저압 조명 3%·기타 5%</td><td class="nw">232.3.9</td></tr>
+    <tr><td>22.9kV 건조물 위쪽</td><td class="b">나전선 3.0m</td><td class="nw">333.32</td></tr>
+    <tr><td>아크차단기</td><td class="b">물류창고·전통시장 20A 이하, 2027.12.31</td><td>214.2.1⑦</td></tr>
+    <tr><td>태양광 직류 아크</td><td class="b">IEC 63027, 1,000kW 이하 예외</td><td>522.3.2③</td></tr>
+  </table></div>
+<div class="tip"><b>마지막 30초</b> — 과목별로 “8문항 이상인가”를 먼저 세세요. 총점이 아까워서 계산 문항 하나를 더 붙잡는 것보다,
+  비어 있는 문항에 답을 채우는 것이 합격에 가깝습니다. 100문항이면 찍어도 20문항은 맞습니다.</div>
+</div>
+</section>
+<section class="page" id="p34" data-toc="20">
+<div class="ptitle"><span class="p1">오프라인 CBT 100문항 사용법</span><span class="p2">35 / 51</span></div>
+<div class="sec">
+<h2>오프라인 CBT 100문항 사용법</h2>
+<p class="lead">같은 ZIP에 들어 있는 <b>HTML 파일 하나</b>로 작동합니다. 설치·로그인·인터넷이 필요 없습니다.</p>
+<h3>여는 방법</h3>
+<div class="tw"><table class="t c2">
+    <tr><td class="b">PC</td><td>HTML 파일을 더블클릭 → 기본 브라우저에서 열립니다.</td></tr>
+    <tr><td class="b">안드로이드</td><td>파일을 내려받은 뒤 Chrome에서 열기(또는 주소창에 file:/// 입력 후 선택).</td></tr>
+    <tr><td class="b">아이폰</td><td>파일 앱에서 HTML을 길게 눌러 “공유 → Chrome에서 열기”. 기기·앱에 따라 제한될 수 있습니다.</td></tr>
+    <tr><td class="b">카카오톡 미리보기</td><td>앱 내 미리보기에서는 작동하지 않을 수 있습니다. 반드시 브라우저로 여세요.</td></tr>
+  </table></div>
+<h3>화면 구성</h3>
+<div class="tw"><table class="t c3">
+    <tr><th>탭</th><th>기능</th><th>이렇게 쓰세요</th></tr>
+    <tr><td class="b">홈</td><td>최근 점수·푼 문항·오답 수, 실전 시작, 이어서 풀기</td><td>실전은 150분을 실제로 재세요</td></tr>
+    <tr><td class="b">시험</td><td>100문항 · 과목별 과락 판정 · 답안 현황판</td><td>제출하면 즉시 채점됩니다</td></tr>
+    <tr><td class="b">과목 연습</td><td>5과목 중 하나만 20문항</td><td>8문항 미만 과목을 반복</td></tr>
+    <tr><td class="b">오답노트</td><td>틀린 문항 자동 수집</td><td>맞히면 자동으로 빠집니다</td></tr>
+  </table></div>
+<h3>채점 방식</h3>
+<div class="steps">· 문항당 1점, 과목당 20점, 총 100점
+· 합격: 모든 과목 8문항 이상(40점) + 합계 60문항 이상(60점)
+· 결과 화면에 과목별 정답 수·점수·과락 여부와 “8문항까지 몇 개 남았는지”를 표시
+· 틀린 문항은 해설과 근거(출제기준·KEC 조항·공식)가 함께 열립니다
+· 기록은 그 브라우저에 저장 — 시크릿 모드에서는 저장되지 않습니다</div>
+<p class="note">기록을 지우려면 홈 화면 맨 아래 <b>기록 초기화</b>를 누르세요. 과목 연습은 정답을 고르는 즉시 해설이 열리고,
+  실전은 제출 후에만 열립니다.</p>
+</div>
+</section>
+<section class="page" id="p35" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">36 / 51</span></div>
+<div class="sec">
+<h2>100문항 정답·해설</h2>
+<p class="lead">문항마다 <b>정답·해설·근거</b>를 붙였습니다. 근거는 출제기준의 세부항목, KEC 조항, 공식 가운데 해당 문항이
+  실제로 기대는 것입니다. 틀린 문항은 해설을 읽고 근거의 조항·공식을 본문에서 다시 확인하세요.
+  계산 문항의 수치는 모두 스크립트로 다시 계산해 검산했습니다.</p>
+<span class="qnum">1.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">진공 중에서 거리 r[m] 떨어진 두 점전하 Q₁, Q₂ 사이에 작용하는 정전력 F[N]을 옳게 나타낸 것은? (ε₀: 진공의 유전율)</span>
+<div class="qch">① F = Q₁Q₂ / (4πε₀r<sup>2</sup>)  ② F = Q₁Q₂ / (4πε₀r)  ③ F = 4πε₀Q₁Q₂ / r<sup>2</sup>  ④ F = Q₁Q₂ / (2πε₀r<sup>2</sup>)  ⑤ F = Q₁Q₂ r<sup>2</sup> / (4πε₀)</div>
+<div class="qans">정답 ① — F = Q₁Q₂ / (4πε₀r<sup>2</sup>)</div>
+<div class="qex">쿨롱의 법칙은 F = Q₁Q₂/(4πε₀r<sup>2</sup>)이며 1/(4πε₀) = 9×10<sup>9</sup>이다. 힘은 거리의 제곱에 반비례하고 두 전하량의 곱에 비례한다. 거리에 반비례하는 식은 전위 V = Q/(4πε₀r)이고, 분모가 2πε₀인 식은 무한 직선 전하의 전계다.</div>
+<div class="qref">근거: 전기자기학 1. 진공 중의 정전계 — 쿨롱의 법칙 F = 9×10<sup>9</sup>Q₁Q₂/(εs r<sup>2</sup>)</div>
+<span class="qnum">2.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">진공 중에서 1[m] 떨어져 있는 2×10<sup>−6</sup>[C]과 3×10<sup>−6</sup>[C]의 두 점전하 사이에 작용하는 힘은 약 몇 [N]인가?</span>
+<div class="qch">① 5.4 N  ② 0.054 N  ③ 0.54 N  ④ 0.027 N  ⑤ 0.018 N</div>
+<div class="qans">정답 ② — 0.054 N</div>
+<div class="qex">F = 9×10<sup>9</sup> × 2×10<sup>−6</sup> × 3×10<sup>−6</sup> / 1<sup>2</sup> = 9×10<sup>9</sup> × 6×10<sup>−12</sup> = 5.4×10<sup>−2</sup> = 0.054[N]이다. 지수 계산에서 10<sup>9</sup> × 10<sup>−12</sup> = 10<sup>−3</sup>이므로 9×6×10<sup>−3</sup> = 0.054가 된다. 0.54로 답하려면 거리를 √10배로 착각했거나 지수를 한 자리 틀린 경우다.</div>
+<div class="qref">근거: 전기자기학 1. 진공 중의 정전계 — 쿨롱의 법칙 F = 9×10<sup>9</sup>Q₁Q₂/(εs r<sup>2</sup>)</div>
+<span class="qnum">3.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">진공 중에 있는 반지름 0.2[m]의 도체구에 4×10<sup>−8</sup>[C]의 전하를 주었을 때 도체 표면에서의 전계의 세기[V/m]는?</span>
+<div class="qch">① 900 V/m  ② 90,000 V/m  ③ 9,000 V/m  ④ 4,500 V/m  ⑤ 18,000 V/m</div>
+<div class="qans">정답 ③ — 9,000 V/m</div>
+<div class="qex">도체구 밖에서는 전하가 중심에 모인 점전하와 같게 보이므로 E = 9×10<sup>9</sup>Q/r<sup>2</sup> = 9×10<sup>9</sup>×4×10<sup>−8</sup>/0.2<sup>2</sup> = 360/0.04 = 9,000[V/m]이다. 반지름이 0.1[m]이면 4배인 36,000 V/m가 되고, 전위 V = 9×10<sup>9</sup>×4×10<sup>−8</sup>/0.2 = 1,800[V]와 혼동하지 않아야 한다.</div>
+<div class="qref">근거: 전기자기학 1. 진공 중의 정전계 — 점전하의 전계 E = 9×10<sup>9</sup>Q/(εs r<sup>2</sup>) [V/m]</div>
+<span class="qnum">4.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">진공 중 도체 표면의 전하밀도를 σ[C/m<sup>2</sup>]라 할 때, 도체 표면 바로 밖에서의 전계의 세기[V/m]는?</span>
+<div class="qch">① σ · ε₀  ② σ / (4πε₀)  ③ 4πσ / ε₀  ④ σ / ε₀  ⑤ σ / (2ε₀)</div>
+<div class="qans">정답 ④ — σ / ε₀</div>
+<div class="qex">가우스의 정리에서 도체 표면을 감싸는 작은 원통을 잡으면 ∮D·dS = σS, D = ε₀E이므로 E = σ/ε₀이다. 두 도체판 사이(평행판 내부)에서 각 판이 만드는 전계를 더하면 σ/ε₀가 되고, 한 장의 대전판만 있을 때는 σ/(2ε₀)이다. 시험에서는 도체 표면 바로 밖을 묻기 때문에 σ/ε₀가 답이다.</div>
+<div class="qref">근거: 전기자기학 1. 진공 중의 정전계 — 가우스의 정리 ∮D·dS = Q, 도체 표면 E = σ/ε₀</div>
+<span class="qnum">5.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">진공 중에서 면적 0.05[m<sup>2</sup>], 간격 0.5[mm]인 평행판 콘덴서의 극판 사이를 비유전율 2인 유전체로 채웠을 때 정전용량은 약 몇 [nF]인가?</span>
+<div class="qch">① 0.885 nF  ② 3.54 nF  ③ 17.7 nF  ④ 8.85 nF  ⑤ 1.77 nF</div>
+<div class="qans">정답 ⑤ — 1.77 nF</div>
+<div class="qex">C = ε₀εs A/d = 8.854×10<sup>−12</sup> × 2 × 0.05 / 0.0005 = 8.854×10<sup>−12</sup> × 200 = 1.77×10<sup>−9</sup>[F] = 1.77[nF]이다. 비유전율을 곱하지 않으면 0.885 nF, 간격을 0.5[m]로 보면 8.85×10<sup>−13</sup>[F]이 된다. 단위를 ㎜→m로 바꾸는 것이 핵심이다.</div>
+<div class="qref">근거: 전기자기학 2. 진공 중의 도체계 — 평행판 콘덴서 C = εA/d [F], ε₀ = 8.854×10<sup>−12</sup> F/m</div>
+<span class="qnum">6.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">3[μF]과 6[μF]의 콘덴서를 직렬로 연결한 것에 다시 2[μF]의 콘덴서를 병렬로 연결하였을 때 합성 정전용량[μF]은?</span>
+<div class="qch">① 4 μF  ② 2 μF  ③ 11 μF  ④ 5 μF  ⑤ 1.5 μF</div>
+<div class="qans">정답 ① — 4 μF</div>
+</div>
+</section>
+<section class="page" id="p36" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">37 / 51</span></div>
+<div class="sec">
+<div class="qex">직렬 부분은 1/C = 1/3 + 1/6 = 1/2이므로 2[μF]이고, 여기에 2[μF]를 병렬로 더하면 4[μF]이다. 직렬 합성은 가장 작은 용량보다 작아지고, 병렬 합성은 단순 합이라는 점을 기억하면 11[μF](전부 병렬)이나 1.5[μF](전부 직렬)와 구별된다.</div>
+<div class="qref">근거: 전기자기학 2. 진공 중의 도체계 — 콘덴서 직렬 1/C = Σ1/C(전하 동일)</div>
+<span class="qnum">7.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">정전용량 C[F]인 콘덴서에 전압 V[V]를 가했을 때 축적되는 정전에너지[J]로 옳은 것은?</span>
+<div class="qch">① 2CV<sup>2</sup>  ② ½CV<sup>2</sup>  ③ CV<sup>2</sup>  ④ ½C<sup>2</sup>V  ⑤ CV</div>
+<div class="qans">정답 ② — ½CV<sup>2</sup></div>
+<div class="qex">정전에너지는 W = ½CV<sup>2</sup> = ½QV = Q<sup>2</sup>/(2C)이다. 전하 Q = CV를 대입하면 세 식이 모두 같은 값이 된다. CV<sup>2</sup>은 2배 큰 값이고, ½QV와 혼동해 ½CV로 쓰면 단위가 [C·V]가 아니게 된다.</div>
+<div class="qref">근거: 전기자기학 2. 진공 중의 도체계 — 정전에너지 W = ½CV<sup>2</sup> = Q<sup>2</sup>/(2C) [J]</div>
+<span class="qnum">8.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">정전용량 100[μF]인 콘덴서에 200[V]의 전압을 가했을 때 축적되는 에너지[J]는?</span>
+<div class="qch">① 0.2 J  ② 40 J  ③ 2 J  ④ 4 J  ⑤ 20 J</div>
+<div class="qans">정답 ③ — 2 J</div>
+<div class="qex">W = ½CV<sup>2</sup> = ½ × 100×10<sup>−6</sup> × 200<sup>2</sup> = ½ × 1×10<sup>−4</sup> × 4×10<sup>4</sup> = 2[J]이다. ½을 빠뜨리면 4 J이 되고, μF을 10<sup>−3</sup>으로 잘못 보면 20 J이 된다.</div>
+<div class="qref">근거: 전기자기학 2. 진공 중의 도체계 — 정전에너지 W = ½CV<sup>2</sup> = Q<sup>2</sup>/(2C) [J]</div>
+<span class="qnum">9.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">비유전율이 각각 ε₁, ε₂인 두 유전체의 경계면에서 전계가 경계면의 법선과 이루는 각을 θ₁, θ₂라 할 때 성립하는 관계는?</span>
+<div class="qch">① cosθ₁ / cosθ₂ = ε₁ / ε₂  ② tanθ₁ / tanθ₂ = ε₂ / ε₁  ③ ε₁ sinθ₁ = ε₂ sinθ₂  ④ tanθ₁ / tanθ₂ = ε₁ / ε₂  ⑤ sinθ₁ / sinθ₂ = ε₁ / ε₂</div>
+<div class="qans">정답 ④ — tanθ₁ / tanθ₂ = ε₁ / ε₂</div>
+<div class="qex">경계면에서 전계의 접선성분(E sinθ)과 전속밀도의 법선성분(D cosθ)이 각각 연속이라는 조건에서 tanθ₁/tanθ₂ = ε₁/ε₂가 나온다. 유전율이 큰 쪽에서 전계가 법선 방향으로 꺾인다. 비유전율이 큰 매질 쪽 각도가 커진다는 결과로 방향을 기억하면 역수를 고르지 않는다.</div>
+<div class="qref">근거: 전기자기학 3. 유전체 — 경계조건 tanθ₁/tanθ₂ = ε₁/ε₂</div>
+<span class="qnum">10.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">전기력선에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 전기력선은 양전하에서 시작하여 양전하에서 끝난다.  ② 전계의 세기가 센 곳에서는 전기력선의 밀도가 낮다.  ③ 전기력선은 서로 교차하여 중첩된다.  ④ 등전위면과 전기력선은 서로 평행이다.  ⑤ 전기력선은 도체 표면에 수직으로 출입한다.</div>
+<div class="qans">정답 ⑤ — 전기력선은 도체 표면에 수직으로 출입한다.</div>
+<div class="qex">전기력선은 도체 표면에 수직으로 출입하고, 양전하에서 나와 음전하로 들어가며, 서로 교차하지 않는다. 밀도가 높을수록 전계가 세고, 등전위면과는 항상 직교한다. 교차하면 한 점에서 전계의 방향이 두 개가 되어 모순이 된다.</div>
+<div class="qref">근거: 전기자기학 1. 진공 중의 정전계 — 전기력선은 도체 표면에 수직, 서로 교차하지 않는다</div>
+<span class="qnum">11.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">무한히 긴 직선 도체에 10[A]의 전류가 흐를 때 도체에서 0.5[m] 떨어진 점의 자계의 세기[A/m]는 약 얼마인가?</span>
+<div class="qch">① 3.18 A/m  ② 6.37 A/m  ③ 1.59 A/m  ④ 31.8 A/m  ⑤ 0.318 A/m</div>
+<div class="qans">정답 ① — 3.18 A/m</div>
+<div class="qex">H = I/(2πr) = 10/(2π×0.5) = 10/3.14 = 3.18[A/m]이다. 자속밀도 B는 여기에 μ₀를 곱해 4π×10<sup>−7</sup>×3.18 = 4.0×10<sup>−6</sup>[T]가 된다. 2π를 빠뜨리면 20 A/m, r을 1 m로 보면 1.59 A/m가 된다.</div>
+<div class="qref">근거: 전기자기학 5. 자계 — 직선도체의 자계 H = I/(2πr) [A/m]</div>
+<span class="qnum">12.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">권수 100회, 반지름 0.1[m]인 원형코일에 2[A]의 전류가 흐를 때 코일 중심의 자속밀도[T]는 약 얼마인가? (진공)</span>
+<div class="qch">① 3.14×10<sup>−4</sup> T  ② 1.26×10<sup>−3</sup> T  ③ 6.28×10<sup>−3</sup> T  ④ 2.51×10<sup>−3</sup> T  ⑤ 1.26×10<sup>−2</sup> T</div>
+<div class="qans">정답 ② — 1.26×10<sup>−3</sup> T</div>
+<div class="qex">H = NI/(2r) = 100×2/(2×0.1) = 1,000[A/m], B = μ₀H = 4π×10<sup>−7</sup> × 1,000 = 1.26×10<sup>−3</sup>[T]이다. 분모의 2를 빠뜨리면 2배인 2.51×10<sup>−3</sup> T, 반지름을 지름으로 착각하면 4배 차이가 난다.</div>
+<div class="qref">근거: 전기자기학 5. 자계 — 원형코일 중심 H = NI/(2r), 솔레노이드 H = nI</div>
+<span class="qnum">13.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">단위 길이당 권수가 n인 무한히 긴 솔레노이드에 전류 I가 흐를 때 내부의 자계 H[A/m]는?</span>
+</div>
+</section>
+<section class="page" id="p37" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">38 / 51</span></div>
+<div class="sec">
+<div class="qch">① I/(2πn)  ② 2πnI  ③ nI  ④ NI  ⑤ nI/(2π)</div>
+<div class="qans">정답 ③ — nI</div>
+<div class="qex">무한 솔레노이드 내부는 자계가 균일하고 H = nI이다(n = N/l). 전체 권수 N을 그대로 쓰는 NI는 암페어·턴(기자력)이고, I/(2πr)은 직선 도체의 자계다. 내부 자속밀도는 B = μnI로 쓴다.</div>
+<div class="qref">근거: 전기자기학 5. 자계 — 원형코일 중심 H = NI/(2r), 솔레노이드 H = nI</div>
+<span class="qnum">14.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">자기저항이 5×10<sup>5</sup>[AT/Wb]인 자기회로에 자속 2×10<sup>−3</sup>[Wb]를 얻으려면 필요한 기자력[AT]은?</span>
+<div class="qch">① 10,000 AT  ② 2,500 AT  ③ 500 AT  ④ 1,000 AT  ⑤ 100 AT</div>
+<div class="qans">정답 ④ — 1,000 AT</div>
+<div class="qex">자기회로의 옴 법칙 NI = ΦRm이므로 2×10<sup>−3</sup> × 5×10<sup>5</sup> = 1,000[AT]이다. 자기저항을 자속으로 나누면(2.5×10<sup>8</sup>) 단위가 맞지 않는다. 기자력은 전기회로의 기전력에 해당한다.</div>
+<div class="qref">근거: 전기자기학 6. 자성체와 자기회로 — 자기저항 Rm = l/(μS), NI = ΦRm</div>
+<span class="qnum">15.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">권수 500회의 코일에 4[A]의 전류를 흘렸더니 자속이 2×10<sup>−4</sup>[Wb]이 되었다. 자기 인덕턴스[mH]는?</span>
+<div class="qch">① 50 mH  ② 2.5 mH  ③ 250 mH  ④ 12.5 mH  ⑤ 25 mH</div>
+<div class="qans">정답 ⑤ — 25 mH</div>
+<div class="qex">L = NΦ/I = 500 × 2×10<sup>−4</sup> / 4 = 0.025[H] = 25[mH]이다. 권수를 빠뜨리면 5×10<sup>−5</sup> H가 되고, 전류를 곱하면 40 mH가 되어 단위가 맞지 않는다.</div>
+<div class="qref">근거: 전기자기학 7. 전자유도 및 인덕턴스 — L = NΦ/I [H]</div>
+<span class="qnum">16.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">자속밀도 0.5[T]인 평등 자계 중에서 길이 1[m]의 도체를 자계와 직각 방향으로 10[m/s]의 속도로 움직일 때 유기되는 기전력[V]은?</span>
+<div class="qch">① 5 V  ② 0.5 V  ③ 50 V  ④ 10 V  ⑤ 2.5 V</div>
+<div class="qans">정답 ① — 5 V</div>
+<div class="qex">e = Blv sinθ = 0.5 × 1 × 10 × sin90° = 5[V]이다. 속도가 자계와 나란하면 sinθ = 0이므로 기전력이 생기지 않는다. 플레밍의 오른손 법칙으로 기전력의 방향을 정한다.</div>
+<div class="qref">근거: 전기자기학 7. 전자유도 및 인덕턴스 — e = -N dΦ/dt, e = Blv sinθ</div>
+<span class="qnum">17.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">표피효과에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 표피효과는 인덕턴스를 증가시켜 전류를 균일하게 한다.  ② 주파수가 높을수록 전류가 도체 표면에 집중되어 실효저항이 증가한다.  ③ 주파수가 높을수록 전류가 도체 중심에 집중되어 실효저항이 감소한다.  ④ 직류에서만 나타나는 현상이다.  ⑤ 전압이 높을수록 표피효과가 커진다.</div>
+<div class="qans">정답 ② — 주파수가 높을수록 전류가 도체 표면에 집중되어 실효저항이 증가한다.</div>
+<div class="qex">교류 전류가 도체 단면에 균일하게 흐르지 않고 표면으로 몰리는 현상이 표피효과다. 주파수가 높고 도체가 굵을수록 심해지며, 단면적이 줄어든 것과 같아 실효저항이 커진다. 그래서 고주파 회로에는 연선이나 표면 도금을 쓴다.</div>
+<div class="qref">근거: 전기자기학 7. 전자유도 및 인덕턴스 — 표피효과(고주파일수록 표면 집중, 유효저항 증가)</div>
+<span class="qnum">18.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">히스테리시스손에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 규소강판을 사용하면 오히려 커진다.  ② 직류 자계에서만 발생한다.  ③ 주파수와 최대 자속밀도의 1.6승에 비례한다.  ④ 주파수의 제곱과 철판 두께의 제곱에 비례한다.  ⑤ 최대 자속밀도의 제곱에 반비례한다.</div>
+<div class="qans">정답 ③ — 주파수와 최대 자속밀도의 1.6승에 비례한다.</div>
+<div class="qex">히스테리시스손은 스타인메츠 실험식 Wh = k·f·B^1.6으로, 주파수에 비례하고 자속밀도의 1.6승에 비례한다. 주파수 제곱과 두께 제곱에 비례하는 것은 와전류손이다. 규소강판은 히스테리시스손을 줄이기 위한 재료다.</div>
+<div class="qref">근거: 전기자기학 6. 자성체와 자기회로 — 히스테리시스손 Wh = k·f·B^1.6, 와전류손 ∝ f<sup>2</sup>B<sup>2</sup>t<sup>2</sup></div>
+<span class="qnum">19.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">동의 고유저항이 1/58[Ω·㎟/m]일 때 단면적 2.5[㎟], 길이 100[m]인 동선의 저항[Ω]은 약 얼마인가?</span>
+<div class="qch">① 0.35 Ω  ② 6.9 Ω  ③ 0.17 Ω  ④ 0.69 Ω  ⑤ 1.38 Ω</div>
+<div class="qans">정답 ④ — 0.69 Ω</div>
+<div class="qex">R = ρl/S = (1/58) × 100/2.5 = 0.01724 × 40 = 0.69[Ω]이다. 단면적이 2배가 되면 저항은 절반이 되고, 길이가 2배면 저항도 2배가 된다. 1/58은 동의 고유저항을 ㎟·m 단위로 쓴 값이다.</div>
+<div class="qref">근거: 전기자기학 4. 전계의 특수 해법 및 전류 — R = ρl/S [Ω], 동 ρ = 1/58 Ω·㎟/m</div>
+<span class="qnum">20.</span>
+<span class="subj">전기자기학</span>
+<span class="qtext">포인팅 벡터 P = E×H의 단위로 옳은 것은?</span>
+<div class="qch">① J/m<sup>3</sup>  ② V/m  ③ A/m<sup>2</sup>  ④ Wb/m<sup>2</sup>  ⑤ W/m<sup>2</sup></div>
+<div class="qans">정답 ⑤ — W/m<sup>2</sup></div>
+</div>
+</section>
+<section class="page" id="p38" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">39 / 51</span></div>
+<div class="sec">
+<div class="qex">포인팅 벡터는 전자파가 단위 면적을 통과하며 운반하는 전력을 나타내므로 단위가 W/m<sup>2</sup>이다. E[V/m]와 H[A/m]를 곱하면 V·A/m<sup>2</sup> = W/m<sup>2</sup>가 되는 것으로 확인할 수 있다. J/m<sup>3</sup>은 에너지 밀도, Wb/m<sup>2</sup>은 자속밀도다.</div>
+<div class="qref">근거: 전기자기학 8. 전자계 — 포인팅 벡터 P = E×H [W/m<sup>2</sup>], 전자파 속도 c = 3×10<sup>8</sup> m/s</div>
+<span class="qnum">21.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">유량 10[m<sup>3</sup>/s], 유효낙차 100[m], 수차 효율 90[%]인 수력발전소의 발전 출력[kW]은?</span>
+<div class="qch">① 8,820 kW  ② 9,800 kW  ③ 882 kW  ④ 88,200 kW  ⑤ 7,938 kW</div>
+<div class="qans">정답 ① — 8,820 kW</div>
+<div class="qex">P = 9.8QHη = 9.8 × 10 × 100 × 0.9 = 8,820[kW]이다. 이론 출력 9.8QH가 9,800 kW이므로 여기에 효율 0.9를 곱한다. 9.8 대신 9.81을 쓰면 8,829 kW로 반올림 차이만 난다.</div>
+<div class="qref">근거: 전력공학 1. 발·변전 일반 — 수력발전 출력 P = 9.8QHη [kW]</div>
+<span class="qnum">22.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">낙차가 매우 높은 곳에 사용하는 충동식 수차는?</span>
+<div class="qch">① 사류 수차  ② 펠턴 수차  ③ 프란시스 수차  ④ 프로펠러 수차  ⑤ 카플란 수차</div>
+<div class="qans">정답 ② — 펠턴 수차</div>
+<div class="qex">펠턴 수차는 고낙차·소유량에 쓰는 충동식 수차로, 물을 노즐로 분사해 버킷에 부딪히게 한다. 프란시스는 중낙차, 프로펠러·카플란은 저낙차·대유량에 쓰는 반동식 수차다. 비속도가 클수록 저낙차에 적합하다.</div>
+<div class="qref">근거: 전력공학 1. 발·변전 일반 — 수차의 종류(펠턴·프란시스·프로펠러)와 낙차</div>
+<span class="qnum">23.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">송전단 전압 100[kV], 수전단 전압 100[kV], 선로 리액턴스 50[Ω]인 계통에서 전력원선도의 상차각이 30°일 때 송전전력[MW]은? (저항은 무시한다)</span>
+<div class="qch">① 173 MW  ② 86.6 MW  ③ 100 MW  ④ 50 MW  ⑤ 200 MW</div>
+<div class="qans">정답 ③ — 100 MW</div>
+<div class="qex">P = (VsVr/X)sinδ = (100×10<sup>3</sup> × 100×10<sup>3</sup> / 50) × sin30° = 2×10<sup>8</sup> × 0.5 = 1×10<sup>8</sup>[W] = 100[MW]이다. 상차각이 90°일 때 최대(200 MW)가 되고, 30°에서는 그 절반이다. 조상설비가 없으면 이 이상으로는 송전할 수 없다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — P = (VsVr/X) sinδ, 정태안정도 한계 δ = 90°</div>
+<span class="qnum">24.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">3상 3선식 배전선에서 부하전류 100[A], 선로 1선의 저항 0.2[Ω], 리액턴스 0.3[Ω], 부하 역률 80[%](지상)일 때 선로의 전압강하[V]는?</span>
+<div class="qch">① 약 102 V  ② 약 68 V  ③ 약 51 V  ④ 약 58.9 V  ⑤ 약 34 V</div>
+<div class="qans">정답 ④ — 약 58.9 V</div>
+<div class="qex">3상 전압강하 e = √3 I(Rcosθ + Xsinθ) = 1.732 × 100 × (0.2×0.8 + 0.3×0.6) = 1.732 × 100 × 0.34 = 58.9[V]이다. √3을 빠뜨리면 34 V가 되고, sinθ를 0.8로 잘못 쓰면 값이 달라진다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 3상 전압강하 e = √3I(Rcosθ + Xsinθ)</div>
+<span class="qnum">25.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">3상 송전선에서 선로전류 200[A], 1선의 저항 0.5[Ω]일 때 3상 전력손실[kW]은?</span>
+<div class="qch">① 20 kW  ② 120 kW  ③ 30 kW  ④ 200 kW  ⑤ 60 kW</div>
+<div class="qans">정답 ⑤ — 60 kW</div>
+<div class="qex">Pl = 3I<sup>2</sup>R = 3 × 200<sup>2</sup> × 0.5 = 3 × 40,000 × 0.5 = 60,000[W] = 60[kW]이다. 3상을 곱하지 않으면 20 kW가 되는데, 전선이 3가닥이므로 반드시 3을 곱한다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 전력손실 Pl = 3I<sup>2</sup>R [W]</div>
+<span class="qnum">26.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">유효전력 1,000[kW], 역률 80[%]인 부하의 역률을 95[%]로 개선하는 데 필요한 콘덴서 용량[kvar]은 약 얼마인가?</span>
+<div class="qch">① 약 421 kvar  ② 약 750 kvar  ③ 약 329 kvar  ④ 약 1,000 kvar  ⑤ 약 250 kvar</div>
+<div class="qans">정답 ① — 약 421 kvar</div>
+<div class="qex">Qc = P(tanθ₁ - tanθ₂) = 1,000 × (0.75 - 0.329) = 421[kvar]이다. 역률 80%의 tanθ는 0.75, 95%는 0.329다. 개선 후 역률을 100%로 잡으면 750 kvar가 되는데, 실제로는 95%까지만 올리는 것이 경제적이다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 역률 개선 콘덴서 Qc = P(tanθ₁ - tanθ₂) [var]</div>
+<span class="qnum">27.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">수전단 전압이 송전단 전압보다 높아지는 페란티 현상이 나타나기 쉬운 경우는?</span>
+<div class="qch">① 부하가 순저항 부하뿐일 때  ② 수전단이 무부하 또는 경부하이고 선로가 장거리일 때  ③ 수전단이 중부하이고 역률이 나쁠 때  ④ 선로가 단거리이고 부하 역률이 100[%]일 때  ⑤ 송전단 전압을 낮추었을 때</div>
+</div>
+</section>
+<section class="page" id="p39" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">40 / 51</span></div>
+<div class="sec">
+<div class="qans">정답 ② — 수전단이 무부하 또는 경부하이고 선로가 장거리일 때</div>
+<div class="qex">장거리 선로의 정전용량에 의해 흐르는 진상 충전전류가 경부하 시 선로 리액턴스에서 전압을 오히려 높인다. 그래서 무부하·경부하일 때 수전단 전압이 송전단보다 높아진다. 대책으로 분로리액터를 설치한다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 페란티 현상(경부하 시 수전단 전압 상승)</div>
+<span class="qnum">28.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">코로나 손실을 줄이는 대책으로 옳은 것은?</span>
+<div class="qch">① 습도를 높인다.  ② 전선 표면의 굴곡을 크게 한다.  ③ 전선의 바깥지름을 크게 한다(복도체 사용).  ④ 전선 상호 간격을 좁힌다.  ⑤ 사용전압을 높인다.</div>
+<div class="qans">정답 ③ — 전선의 바깥지름을 크게 한다(복도체 사용).</div>
+<div class="qex">코로나 임계전압은 전선 반지름 r과 선간거리 D가 클수록 높아진다(E₀ = 24.3m₀δd log(D/r)). 따라서 굵은 전선·복도체·넓은 간격이 대책이다. 전압이 높고 습도가 높으며 표면이 거칠면 코로나가 심해진다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 코로나 임계전압 E₀ = 24.3m₀δd log(D/r)</div>
+<span class="qnum">29.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">1선 지락전류를 거의 영에 가깝게 억제하여 아크의 지속을 방지하는 접지방식은?</span>
+<div class="qch">① 저항접지방식  ② 다중접지방식  ③ 비접지방식  ④ 소호리액터 접지방식  ⑤ 직접접지방식</div>
+<div class="qans">정답 ④ — 소호리액터 접지방식</div>
+<div class="qex">소호리액터는 선로의 정전용량에 의한 지락전류와 크기가 같고 위상이 반대인 유도전류를 흘려 지락전류를 상쇄한다. 그래서 아크 지락이 자연히 소멸된다. 비접지도 지락전류가 작지만 완전히 상쇄하지는 못한다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 소호리액터 X_L = 1/(3ωC)</div>
+<span class="qnum">30.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">60[Hz], 1선당 정전용량 2[μF]인 3상 계통에서 1선 지락전류를 상쇄하는 소호리액터의 리액턴스[Ω]는 약 얼마인가?</span>
+<div class="qch">① 약 1,327 Ω  ② 약 221 Ω  ③ 약 884 Ω  ④ 약 66 Ω  ⑤ 약 442 Ω</div>
+<div class="qans">정답 ⑤ — 약 442 Ω</div>
+<div class="qex">공진 조건은 3ωC·X_L = 1이므로 X_L = 1/(3ωC) = 1/(3 × 377 × 2×10<sup>−6</sup>) = 442[Ω]이다. 3을 빠뜨리면 1,327[Ω]이 되어 지락전류를 상쇄하지 못한다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 소호리액터 X_L = 1/(3ωC)</div>
+<span class="qnum">31.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">정격전류 100[A]인 계통에서 %Z가 5[%]일 때 3상 단락전류[A]는?</span>
+<div class="qch">① 2,000 A  ② 500 A  ③ 5,000 A  ④ 1,000 A  ⑤ 20,000 A</div>
+<div class="qans">정답 ① — 2,000 A</div>
+<div class="qex">Is = 100/%Z × In = (100/5) × 100 = 2,000[A]이다. %Z가 작을수록 단락전류가 커지므로 차단기는 이 값 이상의 차단용량이 필요하다. %Z를 곱하면 5 A가 되어 단위가 맞지 않는다.</div>
+<div class="qref">근거: 전력공학 4. 계통보호방식 — 3상 단락전류 Is = 100/%Z × In [A]</div>
+<span class="qnum">32.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">변압기 내부 고장의 보호에 사용되는 계전기는?</span>
+<div class="qch">① 역전력계전기  ② 비율차동계전기  ③ 거리계전기  ④ 과전류계전기  ⑤ 부족전압계전기</div>
+<div class="qans">정답 ② — 비율차동계전기</div>
+<div class="qex">비율차동계전기는 변압기 1·2차 전류의 차를 이용해 내부 고장을 검출한다. 변압기 여자 돌입전류와 구별하기 위해 비율특성을 둔다. 거리계전기는 송전선로, 역전력계전기는 발전기·전동기 보호에 쓴다.</div>
+<div class="qref">근거: 전력공학 4. 계통보호방식 — 보호계전방식(비율차동·거리·과전류·부족전압)</div>
+<span class="qnum">33.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">피뢰기에 요구되는 특성으로 옳은 것은?</span>
+<div class="qch">① 속류가 계속 흘러야 한다.  ② 정격전압이 낮을수록 좋다.  ③ 제한전압이 낮고 속류를 확실히 차단할 수 있어야 한다.  ④ 제한전압이 높을수록 좋다.  ⑤ 방전개시전압이 정격전압보다 낮을수록 좋다.</div>
+<div class="qans">정답 ③ — 제한전압이 낮고 속류를 확실히 차단할 수 있어야 한다.</div>
+<div class="qex">피뢰기는 이상전압이 오면 즉시 방전하고, 전압이 정상으로 돌아오면 속류를 끊어야 한다. 제한전압은 낮을수록 설비 절연에 유리하다. 방전개시전압이 정상 운전전압보다 낮으면 항상 방전하게 되어 오히려 위험하다.</div>
+<div class="qref">근거: 전력공학 4. 계통보호방식 — 피뢰기의 정격전압·제한전압·방전개시전압·속류 차단</div>
+<span class="qnum">34.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">경간 200[m], 전선의 단위 길이당 하중 1.0[kg/m], 허용 인장하중 1,000[kg]일 때 이도[m]는?</span>
+<div class="qch">① 10 m  ② 4 m  ③ 20 m  ④ 5 m  ⑤ 2.5 m</div>
+<div class="qans">정답 ④ — 5 m</div>
+<div class="qex">D = WS<sup>2</sup>/(8T) = 1.0 × 200<sup>2</sup>/(8 × 1,000) = 40,000/8,000 = 5[m]이다. 경간이 2배가 되면 이도는 4배가 되므로, 경간을 100 m로 줄이면 1.25 m가 된다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 이도 D = WS<sup>2</sup>/(8T) [m]</div>
+<span class="qnum">35.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">염해 지구에서 애자의 섬락을 방지하는 대책으로 옳은 것은?</span>
+</div>
+</section>
+<section class="page" id="p40" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">41 / 51</span></div>
+<div class="sec">
+<div class="qch">① 애자의 수를 줄인다.  ② 애자 표면의 절연유를 제거한다.  ③ 전선을 가늘게 한다.  ④ 철탑 접지를 제거한다.  ⑤ 내염성 애자를 사용하고 애자 표면을 청소한다.</div>
+<div class="qans">정답 ⑤ — 내염성 애자를 사용하고 애자 표면을 청소한다.</div>
+<div class="qex">염분이 애자 표면에 붙으면 누설전류가 흘러 섬락이 발생한다. 내염성 애자를 쓰고, 표면을 청소하거나 절연유(실리콘)를 도포하며, 필요하면 애자 수를 늘린다. 철탑 접지를 제거하면 낙뢰 시 역섬락 위험이 커진다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 애자의 염해 대책(내염성 애자·청소·절연유 도포)</div>
+<span class="qnum">36.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">배전선로의 전압강하를 경감하는 방법으로 옳은 것은?</span>
+<div class="qch">① 전선의 단면적을 크게 한다.  ② 부하를 선로 말단에 집중시킨다.  ③ 부하의 역률을 낮춘다.  ④ 배전 거리를 길게 한다.  ⑤ 선로 전류를 크게 한다.</div>
+<div class="qans">정답 ① — 전선의 단면적을 크게 한다.</div>
+<div class="qex">전압강하는 e = √3I(Rcosθ + Xsinθ)이므로 저항을 줄이거나(단면적 확대), 전류를 줄이거나(부하 분산·승압), 역률을 개선하면 작아진다. 부하를 말단에 몰거나 거리를 늘리면 전압강하는 커진다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 3상 전압강하 e = √3I(Rcosθ + Xsinθ)</div>
+<span class="qnum">37.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">송전계통의 안정도를 증진하는 대책으로 옳은 것은?</span>
+<div class="qch">① 중간변전소를 없앤다.  ② 직렬콘덴서를 삽입하여 선로 리액턴스를 줄인다.  ③ 선로 리액턴스를 크게 한다.  ④ 송전전압을 낮춘다.  ⑤ 고속도 재폐로를 폐지한다.</div>
+<div class="qans">정답 ② — 직렬콘덴서를 삽입하여 선로 리액턴스를 줄인다.</div>
+<div class="qex">송전전력 P = VsVr sinδ / X이므로 X를 줄이면 같은 상차각에서 더 많은 전력을 보낼 수 있다. 직렬콘덴서 보상, 중간변전소 설치, 고속도 재폐로, 이중모선이 대표적인 안정도 증진 대책이다.</div>
+<div class="qref">근거: 전력공학 4. 계통보호방식 — 안정도 증진(직렬콘덴서·중간변전소·고속도 재폐로)</div>
+<span class="qnum">38.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">중성점 접지를 하는 목적으로 옳은 것은?</span>
+<div class="qch">① 보호계전기를 동작시킬 수 없다.  ② 통신선의 유도장해를 완전히 없앤다.  ③ 이상전압을 억제하고 전로의 절연 수준을 낮출 수 있다.  ④ 지락전류를 항상 0으로 만든다.  ⑤ 절연을 강화해야 하므로 설비비가 증가한다.</div>
+<div class="qans">정답 ③ — 이상전압을 억제하고 전로의 절연 수준을 낮출 수 있다.</div>
+<div class="qex">중성점을 접지하면 1선 지락 시 건전상의 대지전압 상승이 억제되어 절연을 낮출 수 있고, 지락전류가 흘러 보호계전기를 확실히 동작시킬 수 있다. 다만 직접접지는 지락전류가 커져 통신선 유도장해가 문제된다.</div>
+<div class="qref">근거: 전력공학 3. 송·배전방식 — 중성점 접지의 목적과 방식별 1선 지락전류·이상전압</div>
+<span class="qnum">39.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">ACSR 전선에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 동선보다 도전율이 높다.  ② 경동연선보다 기계적 강도가 낮다.  ③ 표피효과를 없애기 위한 전선이다.  ④ 강심 알루미늄 연선으로 도전율과 기계적 강도를 함께 확보한다.  ⑤ 전부 알루미늄으로만 구성된다.</div>
+<div class="qans">정답 ④ — 강심 알루미늄 연선으로 도전율과 기계적 강도를 함께 확보한다.</div>
+<div class="qex">ACSR은 Steel(강심)과 Aluminum(알루미늄)의 합성으로, 표피에 알루미늄이 있어 전류는 알루미늄이 흐르고 강심이 인장강도를 맡는다. 도전율은 동보다 낮지만 가볍고 값이 싸 장거리 가공 송전선에 쓰인다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 전선의 종류(ACSR·경동연선)와 선정</div>
+<span class="qnum">40.</span>
+<span class="subj">전력공학</span>
+<span class="qtext">3상 부하가 유효전력 500[kW], 역률 80[%]일 때 6,600[V] 3상 3선식 선로의 선전류[A]는 약 얼마인가?</span>
+<div class="qch">① 약 43.7 A  ② 약 75.8 A  ③ 약 94.7 A  ④ 약 31.6 A  ⑤ 약 54.7 A</div>
+<div class="qans">정답 ⑤ — 약 54.7 A</div>
+<div class="qex">피상전력 S = P/cosθ = 500/0.8 = 625[kVA]이고, I = S/(√3V) = 625,000/(1.732×6,600) = 54.7[A]이다. 역률을 곱해 버리면 43.7 A가 되어 틀린다. 3상에서는 반드시 √3을 쓴다.</div>
+<div class="qref">근거: 전력공학 2. 송·배전선로의 전기적 특성 — 전력손실 Pl = 3I<sup>2</sup>R [W]</div>
+<span class="qnum">41.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">4극 파권 직류발전기에서 전기자 총도체수 400, 극당 자속 0.02[Wb], 회전수 1,200[rpm]일 때 유기기전력[V]은?</span>
+<div class="qch">① 320 V  ② 160 V  ③ 640 V  ④ 240 V  ⑤ 80 V</div>
+<div class="qans">정답 ① — 320 V</div>
+<div class="qex">E = pZΦN/(60a)에서 파권은 a = 2이므로 4×400×0.02×1,200/(60×2) = 38,400/120 = 320[V]이다. 중권(a = p = 4)이면 160 V가 되므로 병렬 회로수 a를 반드시 확인해야 한다.</div>
+<div class="qref">근거: 전기기기 1. 직류기 — 유기기전력 E = pZΦN/(60a) [V]</div>
+<span class="qnum">42.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">출력 10[kW], 회전수 1,500[rpm]인 직류전동기의 토크[N·m]는 약 얼마인가?</span>
+</div>
+</section>
+<section class="page" id="p41" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">42 / 51</span></div>
+<div class="sec">
+<div class="qch">① 약 127 N·m  ② 약 63.7 N·m  ③ 약 95.5 N·m  ④ 약 31.8 N·m  ⑤ 약 15.9 N·m</div>
+<div class="qans">정답 ② — 약 63.7 N·m</div>
+<div class="qex">T = 9.55P/N = 9.55 × 10,000/1,500 = 63.7[N·m]이다. 9.55는 60/(2π)로, 회전수를 rpm으로 쓸 때 쓰는 계수다. 9.55 대신 60을 쓰면 400 N·m가 되어 단위가 맞지 않는다.</div>
+<div class="qref">근거: 전기기기 1. 직류기 — 토크 T = 9.55P/N [N·m]</div>
+<span class="qnum">43.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">직류기의 전기자 반작용을 보상하는 방법으로 옳은 것은?</span>
+<div class="qch">① 브러시를 중성축에서 더 이동시킨다.  ② 전기자 전류를 크게 한다.  ③ 보극과 보상권선을 설치한다.  ④ 계자 저항을 크게 한다.  ⑤ 전기자 권수를 늘린다.</div>
+<div class="qans">정답 ③ — 보극과 보상권선을 설치한다.</div>
+<div class="qex">전기자 반작용은 주자속을 왜곡해 중성축을 이동시키고 섬락을 일으킨다. 보극(중간극)과 보상권선으로 상쇄하며, 브러시를 중성축에 둔다. 전기자 전류가 클수록 반작용이 커지므로 전류를 키우는 것은 대책이 아니다.</div>
+<div class="qref">근거: 전기기기 1. 직류기 — 전기자 반작용과 보극·보상권선</div>
+<span class="qnum">44.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">직권전동기의 특성으로 옳은 것은?</span>
+<div class="qch">① 무부하 운전이 가장 안전하다.  ② 계자 권선이 전기자와 병렬로 연결된다.  ③ 부하 변동에 관계없이 정속도 특성을 가진다.  ④ 기동토크가 크고 무부하 운전 시 속도가 매우 높아진다.  ⑤ 부하가 커지면 속도가 오히려 높아진다.</div>
+<div class="qans">정답 ④ — 기동토크가 크고 무부하 운전 시 속도가 매우 높아진다.</div>
+<div class="qex">직권전동기는 계자와 전기자가 직렬이어서 부하전류가 곧 계자전류이므로 기동토크가 매우 크다. 대신 부하가 없으면 계자 자속이 줄어 속도가 위험할 만큼 상승하므로 무부하 운전을 금한다. 크레인·전기철도에 쓰인다.</div>
+<div class="qref">근거: 전기기기 1. 직류기 — 직권전동기의 특성(기동토크 크고 무부하 운전 위험)</div>
+<span class="qnum">45.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">60[Hz] 교류에서 4극 유도전동기의 동기속도[rpm]는?</span>
+<div class="qch">① 3,600 rpm  ② 1,200 rpm  ③ 900 rpm  ④ 720 rpm  ⑤ 1,800 rpm</div>
+<div class="qans">정답 ⑤ — 1,800 rpm</div>
+<div class="qex">Ns = 120f/P = 120 × 60/4 = 1,800[rpm]이다. 극수가 2배가 되면 속도는 절반이 된다. 실제 회전자는 슬립만큼 느린 1,740 rpm 정도로 회전한다.</div>
+<div class="qref">근거: 전기기기 2. 동기기 — 동기속도 Ns = 120f/P [rpm]</div>
+<span class="qnum">46.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">동기속도 1,800[rpm]인 4극 유도전동기가 1,740[rpm]으로 회전할 때 슬립[%]은?</span>
+<div class="qch">① 3.33 %  ② 6.67 %  ③ 3.45 %  ④ 33.3 %  ⑤ 0.33 %</div>
+<div class="qans">정답 ① — 3.33 %</div>
+<div class="qex">s = (Ns - N)/Ns = (1,800 - 1,740)/1,800 = 60/1,800 = 0.0333 = 3.33[%]이다. 슬립은 전동기 운전 시 보통 1~5[%]이며, 부하가 커지면 슬립도 커진다. 분모를 회전자 속도로 쓰면 값이 달라진다.</div>
+<div class="qref">근거: 전기기기 5. 유도전동기 — 슬립 s = (Ns - N)/Ns, 2차 입력:동손:출력 = 1:s:(1-s)</div>
+<span class="qnum">47.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">2차 입력 10[kW], 슬립 4[%]인 유도전동기의 2차 동손[W]과 기계적 출력[W]은?</span>
+<div class="qch">① 2차 동손 100 W, 기계적 출력 9,900 W  ② 2차 동손 400 W, 기계적 출력 9,600 W  ③ 2차 동손 9,600 W, 기계적 출력 400 W  ④ 2차 동손 250 W, 기계적 출력 9,750 W  ⑤ 2차 동손 4,000 W, 기계적 출력 6,000 W</div>
+<div class="qans">정답 ② — 2차 동손 400 W, 기계적 출력 9,600 W</div>
+<div class="qex">2차 입력 : 2차 동손 : 기계적 출력 = 1 : s : (1-s)이므로 동손은 10,000 × 0.04 = 400[W], 출력은 10,000 × 0.96 = 9,600[W]이다. 이 관계로 슬립을 알면 효율을 바로 계산할 수 있다.</div>
+<div class="qref">근거: 전기기기 5. 유도전동기 — 슬립 s = (Ns - N)/Ns, 2차 입력:동손:출력 = 1:s:(1-s)</div>
+<span class="qnum">48.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">전전압 기동 시 기동전류가 300[A]인 유도전동기를 Y-Δ 기동할 때 기동전류[A]는?</span>
+<div class="qch">① 300 A  ② 57.7 A  ③ 100 A  ④ 173 A  ⑤ 150 A</div>
+<div class="qans">정답 ③ — 100 A</div>
+<div class="qex">Y-Δ 기동은 기동 시 권선을 Y로 결선해 상전압을 1/√3로 낮추므로 기동전류와 기동토크가 모두 전전압의 1/3이 된다. 따라서 300/3 = 100[A]이다. 1/√3(173 A)로 기억하면 틀린다.</div>
+<div class="qref">근거: 전기기기 5. 유도전동기 — 기동법(전전압·Y-Δ 1/3·리액터 1/K<sup>2</sup>·기동보상기)</div>
+<span class="qnum">49.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">권선형 유도전동기의 기동법으로 옳은 것은?</span>
+<div class="qch">① 전전압 기동을 한다.  ② 리액터 기동을 한다.  ③ 콘덴서 기동을 한다.  ④ 2차 회로에 기동저항을 삽입한다.  ⑤ Y-Δ 기동만 사용한다.</div>
+<div class="qans">정답 ④ — 2차 회로에 기동저항을 삽입한다.</div>
+</div>
+</section>
+<section class="page" id="p42" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">43 / 51</span></div>
+<div class="sec">
+<div class="qex">권선형은 슬립링을 통해 2차 회로에 저항을 넣어 기동전류를 줄이고 기동토크를 키운다. 비례추이에 따라 2차 저항을 키우면 최대토크가 그대로 유지된 채 기동토크가 커진다. Y-Δ·리액터 기동은 농형에 쓰는 방법이다.</div>
+<div class="qref">근거: 전기기기 5. 유도전동기 — 기동법(전전압·Y-Δ 1/3·리액터 1/K<sup>2</sup>·기동보상기)</div>
+<span class="qnum">50.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">60[Hz] 전원에 권수 200회의 1차 권선을 가진 변압기에서 최대자속이 0.01[Wb]일 때 1차 유기기전력[V]은?</span>
+<div class="qch">① 약 120 V  ② 약 266 V  ③ 약 1,066 V  ④ 약 4.44 V  ⑤ 약 533 V</div>
+<div class="qans">정답 ⑤ — 약 533 V</div>
+<div class="qex">E = 4.44fNΦ = 4.44 × 60 × 200 × 0.01 = 532.8[V]이다. 4.44는 실효값 환산계수(2π/√2)로, 최대값 4.44 대신 2π를 쓰면 값이 1/√2배가 된다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 유기기전력 E = 4.44fNΦ [V]</div>
+<span class="qnum">51.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">1차 6,600[V], 2차 220[V]인 단상변압기에서 2차 전류가 100[A]일 때 1차 전류[A]는?</span>
+<div class="qch">① 약 3.33 A  ② 약 30 A  ③ 약 100 A  ④ 약 0.33 A  ⑤ 약 33.3 A</div>
+<div class="qans">정답 ① — 약 3.33 A</div>
+<div class="qex">권수비 a = 6,600/220 = 30이고 전류비는 권수비의 역수이므로 I₁ = I₂/a = 100/30 = 3.33[A]이다. 권수비를 그대로 곱하면 3,000 A가 되어 이상하다는 것을 알 수 있다. 1차 전력 22 kVA로 확인해도 같은 값이다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 권수비 a = N₁/N₂ = V₁/V₂ = I₂/I₁</div>
+<span class="qnum">52.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">변압기의 효율이 최대가 되는 조건은?</span>
+<div class="qch">① 부하 역률이 100[%]일 때  ② 철손과 동손이 같을 때  ③ 철손이 동손의 2배일 때  ④ 동손이 0일 때  ⑤ 부하가 무부하일 때</div>
+<div class="qans">정답 ② — 철손과 동손이 같을 때</div>
+<div class="qex">효율 η = 출력/(출력 + 철손 + 동손)에서 철손은 부하와 무관하고 동손은 부하전류의 제곱에 비례한다. 미분하면 철손 = 동손일 때 최대가 된다. 이때의 부하를 최대효율 부하라 한다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 효율 η = 출력/(출력+철손+동손), 최대 효율은 철손 = 동손</div>
+<span class="qnum">53.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">변압기의 출력이 100[kW]일 때 철손 1[kW], 동손 2[kW]이면 효율[%]은 약 얼마인가?</span>
+<div class="qch">① 약 90.0 %  ② 약 99.0 %  ③ 약 97.1 %  ④ 약 95.0 %  ⑤ 약 98.0 %</div>
+<div class="qans">정답 ③ — 약 97.1 %</div>
+<div class="qex">η = 100/(100+1+2) × 100 = 97.09[%]이다. 손실 3 kW를 출력에 더해 분모로 삼는 것이 핵심이다. 손실을 분자에서 빼 버리면 97%가 아니라 100 - 3 = 97이 되어 우연히 비슷해 보이지만 계산이 다르다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 효율 η = 출력/(출력+철손+동손), 최대 효율은 철손 = 동손</div>
+<span class="qnum">54.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">변압기의 %저항강하가 2[%], %리액턴스강하가 4[%]이고 부하 역률이 80[%](지상)일 때 전압변동률[%]은?</span>
+<div class="qch">① 5.6 %  ② 6.0 %  ③ 3.2 %  ④ 4.0 %  ⑤ 2.4 %</div>
+<div class="qans">정답 ④ — 4.0 %</div>
+<div class="qex">전압변동률 ε = p cosθ + q sinθ = 2×0.8 + 4×0.6 = 1.6 + 2.4 = 4.0[%]이다. 지상부하는 +, 진상부하는 -부호를 쓴다. 진상이면 1.6 - 2.4 = -0.8[%]가 되어 수전단 전압이 높아진다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 전압변동률 ε = p cosθ + q sinθ [%]</div>
+<span class="qnum">55.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">단상변압기의 병렬운전 조건으로 옳은 것은?</span>
+<div class="qch">① %임피던스가 서로 달라야 한다.  ② 용량이 서로 달라야 한다.  ③ 결선 방식이 서로 달라야 한다.  ④ 주파수가 서로 달라야 한다.  ⑤ 극성이 같고 권수비가 같아야 한다.</div>
+<div class="qans">정답 ⑤ — 극성이 같고 권수비가 같아야 한다.</div>
+<div class="qex">병렬운전에는 극성과 권수비가 같고, %임피던스(특히 %저항강하·%리액턴스강하)가 같아야 부하가 용량비로 분담된다. 임피던스가 다르면 큰 용량 쪽에 부하가 몰려 과부하된다. 용량은 달라도 된다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 병렬운전 조건(극성·권수비·임피던스·%R/%X)</div>
+<span class="qnum">56.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">동기발전기에서 전기자전류가 기전력보다 90° 뒤진 지상전류일 때 전기자 반작용은?</span>
+<div class="qch">① 감자작용  ② 증자작용  ③ 교차자화작용  ④ 아무 작용도 하지 않는다  ⑤ 자기여자작용</div>
+<div class="qans">정답 ① — 감자작용</div>
+<div class="qex">지상전류는 계자 자속을 감소시키는 방향으로 작용해 감자작용을 한다. 진상전류는 증자작용, 전류와 기전력이 동상(cosθ=1)이면 교차자화작용을 한다. 이 때문에 부하 역률에 따라 단자전압이 변한다.</div>
+<div class="qref">근거: 전기기기 2. 동기기 — 전기자 반작용(지상 감자·진상 증자·cosθ=1 교차자화)</div>
+<span class="qnum">57.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">동기발전기의 병렬운전 조건으로 옳은 것은?</span>
+</div>
+</section>
+<section class="page" id="p43" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">44 / 51</span></div>
+<div class="sec">
+<div class="qch">① 파형이 다를수록 난조가 없다.  ② 기전력의 크기·위상·주파수·파형이 일치해야 한다.  ③ 기전력의 크기가 다를수록 좋다.  ④ 주파수가 다를수록 순환전류가 생기지 않는다.  ⑤ 상회전 방향이 반대여야 한다.</div>
+<div class="qans">정답 ② — 기전력의 크기·위상·주파수·파형이 일치해야 한다.</div>
+<div class="qex">동기발전기를 계통에 병렬로 연결하려면 투입 순간 기전력의 크기, 위상, 주파수, 파형이 모두 같아야 한다. 크기가 다르면 무효순환전류, 위상이 다르면 유효순환전류가 흘러 발전기를 손상시킨다.</div>
+<div class="qref">근거: 전기기기 2. 동기기 — 병렬운전 조건(기전력 크기·위상·주파수·파형)</div>
+<span class="qnum">58.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">동기발전기의 동기임피던스가 0.8[pu]일 때 단락비는?</span>
+<div class="qch">① 0.2  ② 0.625  ③ 1.25  ④ 0.8  ⑤ 1.8</div>
+<div class="qans">정답 ③ — 1.25</div>
+<div class="qex">단락비 Ks = 1/Zs(pu) = 1/0.8 = 1.25이다. 단락비가 큰 기계는 전압변동률이 작고 안정도가 좋지만, 같은 출력에 크기가 커지고 값이 비싸진다. 수차발전기는 0.9~1.2, 터빈발전기는 0.5~0.7 정도다.</div>
+<div class="qref">근거: 전기기기 2. 동기기 — 단락비 Ks = 1/Zs(pu)</div>
+<span class="qnum">59.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">계기용변성기에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① PT의 2차는 단락하여 사용한다.  ② MOF는 전력량을 측정할 수 없다.  ③ CT의 2차 정격전압은 110[V]이다.  ④ CT의 2차 정격전류는 5[A], PT의 2차 정격전압은 110[V]이다.  ⑤ CT의 2차는 개방하여 사용한다.</div>
+<div class="qans">정답 ④ — CT의 2차 정격전류는 5[A], PT의 2차 정격전압은 110[V]이다.</div>
+<div class="qex">CT는 전류를 5[A]로, PT는 전압을 110[V]로 낮추어 계기에 공급한다. CT 2차를 개방하면 고전압이 유기되어 위험하므로 반드시 단락한다. PT 2차를 단락하면 과전류가 흘러 소손된다. MOF는 CT와 PT를 합친 것으로 전력량계에 쓴다.</div>
+<div class="qref">근거: 전기기기 4. 변압기 — 계기용변성기(CT 2차 5A·PT 2차 110V·MOF)</div>
+<span class="qnum">60.</span>
+<span class="subj">전기기기</span>
+<span class="qtext">단상 전파정류회로의 맥동률[%]은 약 얼마인가?</span>
+<div class="qch">① 121 %  ② 17 %  ③ 4 %  ④ 0.48 %  ⑤ 48 %</div>
+<div class="qans">정답 ⑤ — 48 %</div>
+<div class="qex">맥동률은 교류분 실효값/직류분으로, 단상 반파 121[%], 단상 전파 48[%], 3상 반파 17[%] 정도다. 정류 방식을 개선하거나 평활회로(콘덴서·리액터)를 넣으면 맥동률이 작아진다.</div>
+<div class="qref">근거: 전기기기 3. 전력변환기 — 정류회로(반파·전파·브리지)와 맥동률</div>
+<span class="qnum">61.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">10[Ω]과 15[Ω]의 저항을 직렬로 연결한 것에 100[Ω]의 저항을 병렬로 연결했을 때 합성저항[Ω]은?</span>
+<div class="qch">① 20 Ω  ② 25 Ω  ③ 125 Ω  ④ 50 Ω  ⑤ 40 Ω</div>
+<div class="qans">정답 ① — 20 Ω</div>
+<div class="qex">직렬 부분이 25[Ω]이고, 이것과 100[Ω]의 병렬은 25×100/(25+100) = 2,500/125 = 20[Ω]이다. 병렬 합성은 항상 작은 쪽 저항보다 작아진다는 성질로 25[Ω]·125[Ω]은 바로 걸러낼 수 있다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 병렬 합성저항 R = R₁R₂/(R₁+R₂)</div>
+<span class="qnum">62.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">대칭 Y결선 부하에서 각 상의 저항이 5[Ω]일 때 등가 Δ결선의 각 상 저항[Ω]은?</span>
+<div class="qch">① 10 Ω  ② 15 Ω  ③ 5 Ω  ④ 1.67 Ω  ⑤ 8.66 Ω</div>
+<div class="qans">정답 ② — 15 Ω</div>
+<div class="qex">대칭 변환에서는 RΔ = 3Rγ이므로 3 × 5 = 15[Ω]이다. 반대로 Δ에서 Y로 갈 때는 1/3이 되어 1.67[Ω]이 된다. √3(8.66)과 혼동하지 않아야 한다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — Y-Δ 변환 RΔ = 3Rγ(대칭)</div>
+<span class="qnum">63.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">12[V] 전원에 4[Ω]과 6[Ω]의 저항을 직렬로 연결했을 때 6[Ω] 저항 양단의 전압[V]은?</span>
+<div class="qch">① 6 V  ② 3.6 V  ③ 7.2 V  ④ 4.8 V  ⑤ 12 V</div>
+<div class="qans">정답 ③ — 7.2 V</div>
+<div class="qex">전압분배로 V = 12 × 6/(4+6) = 7.2[V]이다. 나머지 4[Ω]에는 4.8[V]가 걸린다. 저항이 큰 쪽에 전압이 더 걸린다는 점을 확인하면 4.8 V와 구별된다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 테브난 등가(Vth·Rth)와 최대전력 Pmax = Vth<sup>2</sup>/(4Rth)</div>
+<span class="qnum">64.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">기전력 24[V], 내부저항 8[Ω]인 전원에 부하를 연결하여 얻을 수 있는 최대전력[W]은?</span>
+<div class="qch">① 36 W  ② 9 W  ③ 24 W  ④ 18 W  ⑤ 72 W</div>
+<div class="qans">정답 ④ — 18 W</div>
+<div class="qex">최대전력 전달 조건은 부하저항 = 내부저항이므로 R_L = 8[Ω]이고, P = V<sup>2</sup>/(4R) = 24<sup>2</sup>/(4×8) = 576/32 = 18[W]이다. 전류는 1.5[A]이고 부하 전력은 1.5<sup>2</sup>×8 = 18[W]로 같다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 테브난 등가(Vth·Rth)와 최대전력 Pmax = Vth<sup>2</sup>/(4Rth)</div>
+<span class="qnum">65.</span>
+<span class="subj">회로이론 및 제어공학</span>
+</div>
+</section>
+<section class="page" id="p44" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">45 / 51</span></div>
+<div class="sec">
+<span class="qtext">저항 6[Ω]과 유도리액턴스 8[Ω]이 직렬인 회로에 100[V]의 교류전압을 가했을 때 전류[A]와 역률은?</span>
+<div class="qch">① 12.5 A, 80 %  ② 8 A, 60 %  ③ 10 A, 80 %  ④ 20 A, 50 %  ⑤ 10 A, 60 %</div>
+<div class="qans">정답 ⑤ — 10 A, 60 %</div>
+<div class="qex">Z = √(6<sup>2</sup>+8<sup>2</sup>) = 10[Ω]이므로 I = 100/10 = 10[A]이고, cosθ = R/Z = 6/10 = 0.6 = 60[%]이다. 리액턴스만으로 전류를 구하면 12.5 A가 되는데, 교류에서는 벡터 합인 임피던스를 써야 한다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — Z = R + jX, |Z| = √(R<sup>2</sup>+X<sup>2</sup>), cosθ = R/|Z|</div>
+<span class="qnum">66.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">전압 200[V], 전류 10[A], 역률 80[%]일 때 유효전력[W]과 무효전력[var]은?</span>
+<div class="qch">① 유효 1,600 W, 무효 1,200 var  ② 유효 1,200 W, 무효 1,600 var  ③ 유효 2,000 W, 무효 1,600 var  ④ 유효 1,600 W, 무효 2,000 var  ⑤ 유효 800 W, 무효 600 var</div>
+<div class="qans">정답 ① — 유효 1,600 W, 무효 1,200 var</div>
+<div class="qex">피상전력 S = 200×10 = 2,000[VA], P = S cosθ = 1,600[W], Q = S sinθ = 2,000×0.6 = 1,200[var]이다. P<sup>2</sup> + Q<sup>2</sup> = S<sup>2</sup>로 검산하면 1,600<sup>2</sup> + 1,200<sup>2</sup> = 2,000<sup>2</sup>이 성립한다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — P = VIcosθ [W], Q = VIsinθ [var], S = VI</div>
+<span class="qnum">67.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">선간전압 380[V]인 3상 3선식 Y결선 회로에서 각 상의 임피던스가 10[Ω]일 때 선전류[A]는 약 얼마인가?</span>
+<div class="qch">① 약 10 A  ② 약 21.9 A  ③ 약 38 A  ④ 약 12.7 A  ⑤ 약 65.8 A</div>
+<div class="qans">정답 ② — 약 21.9 A</div>
+<div class="qex">Y결선에서 상전압은 선간전압의 1/√3이므로 380/1.732 = 219.4[V], 상전류 = 219.4/10 = 21.9[A]이고 Y결선은 선전류 = 상전류다. 380을 그대로 나누면 38 A가 되어 √3을 빠뜨린 것이 된다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — Y결선 V_L = √3V_p, I_L = I_p</div>
+<span class="qnum">68.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">선간전압 380[V], 선전류 20[A], 역률 80[%]인 3상 부하의 유효전력[kW]은 약 얼마인가?</span>
+<div class="qch">① 약 15.2 kW  ② 약 5.3 kW  ③ 약 10.5 kW  ④ 약 6.1 kW  ⑤ 약 13.2 kW</div>
+<div class="qans">정답 ③ — 약 10.5 kW</div>
+<div class="qex">P = √3 V_L I_L cosθ = 1.732 × 380 × 20 × 0.8 = 10,530[W] = 10.5[kW]이다. √3을 빠뜨리면 6.1 kW가 되고, 역률을 빠뜨리면 13.2 kW가 된다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 3상 전력 P = √3V_LI_Lcosθ</div>
+<span class="qnum">69.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">대칭좌표법에서 불평형 3상 전류를 분해한 성분으로 옳은 것은?</span>
+<div class="qch">① 유효분·무효분·피상분  ② 직류분·교류분·맥동분  ③ 기본파·고조파·직류분  ④ 정상분·역상분·영상분  ⑤ 실효분·평균분·최대분</div>
+<div class="qans">정답 ④ — 정상분·역상분·영상분</div>
+<div class="qex">대칭좌표법은 불평형 3상을 정상분(+, 역상분(-), 영상분(0)의 대칭 성분으로 나누어 계산하는 방법이다. 1선 지락·2선 단락 같은 불평형 고장 해석에 쓰인다. 유효·무효분은 전력의 성분이다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 대칭좌표법(정상·역상·영상분)</div>
+<span class="qnum">70.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">4단자 회로망의 4단자 정수 A, B, C, D 사이의 관계로 옳은 것은?</span>
+<div class="qch">① AB - CD = 1  ② AC - BD = 1  ③ AD + BC = 1  ④ A + D = 0  ⑤ AD - BC = 1</div>
+<div class="qans">정답 ⑤ — AD - BC = 1</div>
+<div class="qex">4단자 정수는 AD - BC = 1의 관계를 만족한다. 대칭 4단자망이면 A = D가 추가로 성립하고, 역회로이면 AD - BC = 1이 그대로 유지된다. 이 관계로 3개 정수에서 나머지 하나를 구할 수 있다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 4단자 정수 AD - BC = 1</div>
+<span class="qnum">71.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">인덕턴스 100[mH], 정전용량 10[μF]인 직렬회로의 공진주파수[Hz]는 약 얼마인가?</span>
+<div class="qch">① 약 159 Hz  ② 약 1,592 Hz  ③ 약 15.9 Hz  ④ 약 50 Hz  ⑤ 약 60 Hz</div>
+<div class="qans">정답 ① — 약 159 Hz</div>
+<div class="qex">f₀ = 1/(2π√(LC)) = 1/(2π√(0.1×10×10<sup>−6</sup>)) = 1/(2π×10<sup>−3</sup>) = 159[Hz]이다. L과 C를 각각 10배로 키우면 공진주파수는 1/10이 된다. 2π를 빠뜨리면 159 Hz가 아니라 159.2 rad/s가 된다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 직렬공진 f₀ = 1/(2π√(LC)), Q = ω₀L/R</div>
+<span class="qnum">72.</span>
+</div>
+</section>
+<section class="page" id="p45" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">46 / 51</span></div>
+<div class="sec">
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">인덕턴스 100[mH], 정전용량 10[μF], 저항 10[Ω]인 직렬회로가 공진할 때 선택도 Q는?</span>
+<div class="qch">① 50  ② 10  ③ 5  ④ 100  ⑤ 1</div>
+<div class="qans">정답 ② — 10</div>
+<div class="qex">공진 시 Q = ω₀L/R = (2π×159.15)×0.1/10 = 1,000×0.1/10 = 10이다. Q는 공진의 예민함을 나타내며, Q가 클수록 주파수 선택성이 좋고 대역폭이 좁아진다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 직렬공진 f₀ = 1/(2π√(LC)), Q = ω₀L/R</div>
+<span class="qnum">73.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">저항 10[kΩ], 정전용량 100[μF]인 RC 직렬회로의 시정수[s]는?</span>
+<div class="qch">① 0.01 s  ② 100 s  ③ 1 s  ④ 0.1 s  ⑤ 10 s</div>
+<div class="qans">정답 ③ — 1 s</div>
+<div class="qex">τ = RC = 10×10<sup>3</sup> × 100×10<sup>−6</sup> = 1[s]이다. 시정수는 응답이 최종값의 63.2[%]에 도달하는 시간이고, 5τ면 정상상태로 본다. k와 μ의 지수를 맞추는 것이 관건이다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 과도현상 시정수 τ = RC, τ = L/R</div>
+<span class="qnum">74.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">인덕턴스 0.5[H], 저항 10[Ω]인 RL 직렬회로의 시정수[ms]는?</span>
+<div class="qch">① 500 ms  ② 20 ms  ③ 200 ms  ④ 50 ms  ⑤ 5 ms</div>
+<div class="qans">정답 ④ — 50 ms</div>
+<div class="qex">τ = L/R = 0.5/10 = 0.05[s] = 50[ms]이다. RC는 τ = RC, RL은 τ = L/R이라는 점이 다르다. L이 커지면 전류 변화가 느려져 시정수가 커진다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 과도현상 시정수 τ = RC, τ = L/R</div>
+<span class="qnum">75.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">라플라스 변환 L[e^(-at)]로 옳은 것은? (a > 0)</span>
+<div class="qch">① 1/(s-a)  ② a/(s<sup>2</sup>+a<sup>2</sup>)  ③ s/(s<sup>2</sup>+a<sup>2</sup>)  ④ 1/s<sup>2</sup>  ⑤ 1/(s+a)</div>
+<div class="qans">정답 ⑤ — 1/(s+a)</div>
+<div class="qex">지수함수 e^(-at)의 라플라스 변환은 1/(s+a)이다. 1/s는 계단함수, 1/s<sup>2</sup>은 램프함수, s/(s<sup>2</sup>+a<sup>2</sup>)은 cos at, a/(s<sup>2</sup>+a<sup>2</sup>)은 sin at이다. 감쇠지수 a가 분모에 +로 들어간다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 1. 회로이론 — 라플라스 변환의 정의와 기본 함수</div>
+<span class="qnum">76.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">전달함수에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 초기조건을 0으로 두고 출력과 입력의 라플라스 변환의 비로 정의된다.  ② 초기조건을 모두 1로 두고 계산한다.  ③ 입력이 정현파일 때만 정의된다.  ④ 비선형계에서도 항상 정의된다.  ⑤ 과도응답은 나타낼 수 없다.</div>
+<div class="qans">정답 ① — 초기조건을 0으로 두고 출력과 입력의 라플라스 변환의 비로 정의된다.</div>
+<div class="qex">전달함수 G(s) = Y(s)/X(s)는 선형시불변계에서 초기조건을 0으로 두고 정의한다. 계의 특성을 입력과 무관하게 나타내며, 과도응답과 정상응답을 모두 계산할 수 있다. 비선형계에는 정의되지 않는다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 2. 제어공학 — 전달함수 G(s) = 출력/입력(초기조건 0)</div>
+<span class="qnum">77.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">개루프 전달함수 G(s) = 10/[s(s+1)]인 단위 궤환계에 단위 램프 입력을 가했을 때 정상편차는?</span>
+<div class="qch">① 1  ② 0.1  ③ 10  ④ 0.5  ⑤ 0</div>
+<div class="qans">정답 ② — 0.1</div>
+<div class="qex">G(s)가 s를 한 번 포함하므로 1형 계이고, 속도편차상수 Kv = lim(s→0) sG(s) = 10이다. 단위 램프 입력의 정상편차는 1/Kv = 0.1이다. 2형 이상이면 램프 입력에 대한 편차가 0이 된다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 2. 제어공학 — 정상편차 1/(1+Kp)·1/Kv·1/Ka</div>
+<span class="qnum">78.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">2차계의 특성방정식이 s<sup>2</sup> + 4s + 16 = 0일 때 감쇠비 ζ는?</span>
+<div class="qch">① 2.0  ② 4.0  ③ 0.5  ④ 0.25  ⑤ 1.0</div>
+<div class="qans">정답 ③ — 0.5</div>
+<div class="qex">s<sup>2</sup> + 2ζωn s + ωn<sup>2</sup> = 0과 비교하면 ωn<sup>2</sup> = 16에서 ωn = 4, 2ζωn = 4에서 ζ = 4/(2×4) = 0.5이다. ζ < 1이므로 부족감쇠로 오버슈트가 생긴다. ζ = 1이면 임계감쇠다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 2. 제어공학 — 2차계 s<sup>2</sup>+2ζωn s+ωn<sup>2</sup>, ζ와 오버슈트</div>
+<span class="qnum">79.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">특성방정식이 s<sup>3</sup> + 2s<sup>2</sup> + 3s + 10 = 0인 계의 안정도는? (라우스-후르비츠 판별)</span>
+<div class="qch">① 임계 상태이다  ② 판별할 수 없다  ③ 모든 근이 허수축 위에 있다  ④ 불안정하다  ⑤ 안정하다</div>
+<div class="qans">정답 ④ — 불안정하다</div>
+<div class="qex">라우스 배열에서 s<sup>3</sup>행 1, 3 / s<sup>2</sup>행 2, 10 / s<sup>1</sup>행 (2×3 - 1×10)/2 = -2가 되어 첫 열에 부호 변화가 두 번 생긴다. 부호 변화가 있으면 우반면에 근이 있어 불안정하다. 모든 계수가 양수여도 안정을 보장하지 않는다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 2. 제어공학 — 라우스-후르비츠·나이퀴스트 안정도 판별</div>
+<span class="qnum">80.</span>
+<span class="subj">회로이론 및 제어공학</span>
+<span class="qtext">근궤적의 성질로 옳은 것은?</span>
+</div>
+</section>
+<section class="page" id="p46" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">47 / 51</span></div>
+<div class="sec">
+<div class="qch">① 근궤적은 영점에서 출발하여 극점에 도착한다.  ② 근궤적의 가지 수는 영점의 수와 같다.  ③ 근궤적은 항상 좌반면만 지난다.  ④ 근궤적은 이득 K < 0에서 정의된다.  ⑤ 실축 위의 근궤적은 극점과 영점의 개수가 홀수인 구간에 존재한다.</div>
+<div class="qans">정답 ⑤ — 실축 위의 근궤적은 극점과 영점의 개수가 홀수인 구간에 존재한다.</div>
+<div class="qex">근궤적은 K가 0에서 ∞로 변할 때 극점에서 출발해 영점으로 가는 경로이고, 가지 수는 극점의 수와 같다. 실축에서는 극점·영점의 개수가 홀수인 구간이 근궤적이 된다. K가 커지면 우반면으로 나가 불안정해질 수 있다.</div>
+<div class="qref">근거: 회로이론 및 제어공학 2. 제어공학 — 근궤적의 성질과 보상</div>
+<span class="qnum">81.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">전기설비기술기준의 전압 구분으로 옳은 것은?</span>
+<div class="qch">① 저압은 교류 1,000V 이하·직류 1,500V 이하이고, 특고압은 7,000V를 초과하는 것이다.  ② 저압은 교류 600V 이하·직류 750V 이하이다.  ③ 고압은 7,000V 이상이다.  ④ 특고압은 7,000V 미만이다.  ⑤ 저압은 교류 1,500V 이하·직류 1,000V 이하이다.</div>
+<div class="qans">정답 ① — 저압은 교류 1,000V 이하·직류 1,500V 이하이고, 특고압은 7,000V를 초과하는 것이다.</div>
+<div class="qex">전기설비기술기준 제3조는 저압을 교류 1,000V 이하·직류 1,500V 이하, 고압을 저압을 초과하고 7,000V 이하, 특고압을 7,000V 초과로 정의한다. 600V·750V는 2021년 KEC 시행 전의 옛 기준이다.</div>
+<div class="qref">근거: 전기설비기술기준 제3조 — 저압(교류 1,000V·직류 1,500V 이하)·고압(7,000V 이하)·특고압(7,000V 초과)</div>
+<span class="qnum">82.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC에 따른 저압 전선의 식별로 옳은 것은?</span>
+<div class="qch">① L1 회색, L2 갈색, L3 흑색, N 적색, PE 청색  ② L1 갈색, L2 흑색, L3 회색, N 청색, PE 녹색-노란색  ③ L1 흑색, L2 적색, L3 청색, N 백색, PE 녹색  ④ L1 적색, L2 백색, L3 흑색, N 녹색, PE 청색  ⑤ L1 갈색, L2 청색, L3 흑색, N 회색, PE 적색</div>
+<div class="qans">정답 ② — L1 갈색, L2 흑색, L3 회색, N 청색, PE 녹색-노란색</div>
+<div class="qex">KEC 121.2는 L1 갈색, L2 흑색, L3 회색, N 청색, PE 녹색-노란색으로 정한다. 옛 기준의 흑·적·청(청색이 상)은 폐지되었고, 지금 청색은 중성선이므로 색만 보고 상으로 오인하면 위험하다.</div>
+<div class="qref">근거: KEC 121.2 전선의 식별 — L1 갈색·L2 흑색·L3 회색·N 청색·PE 녹색-노란색</div>
+<span class="qnum">83.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">사용전압 500V 이하인 FELV 전로의 절연저항 기준으로 옳은 것은?</span>
+<div class="qch">① DC 1,000V 절연저항계로 0.1MΩ 이상  ② DC 1,000V 절연저항계로 4.0MΩ 이상  ③ DC 500V 절연저항계로 1.0MΩ 이상  ④ DC 500V 절연저항계로 0.4MΩ 이상  ⑤ DC 250V 절연저항계로 0.5MΩ 이상</div>
+<div class="qans">정답 ③ — DC 500V 절연저항계로 1.0MΩ 이상</div>
+<div class="qex">전기설비기술기준 제52조·KEC 131에서 FELV 및 500V 이하 전로는 DC 500V로 측정해 1.0MΩ 이상이어야 한다. SELV·PELV는 DC 250V로 0.5MΩ, 500V를 초과하는 전로는 DC 1,000V로 1.0MΩ이다. 0.4MΩ은 폐지된 옛 기준이다.</div>
+<div class="qref">근거: 전기설비기술기준 제52조·KEC 131 — 절연저항 SELV 0.5MΩ(DC250V)·500V 이하 1.0MΩ(DC500V)·500V 초과 1.0MΩ(DC1000V)</div>
+<span class="qnum">84.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC에서 일반적인 접지도체의 최소 단면적(구리)으로 옳은 것은?</span>
+<div class="qch">① 10㎟  ② 16㎟  ③ 1.5㎟  ④ 6㎟  ⑤ 2.5㎟</div>
+<div class="qans">정답 ④ — 6㎟</div>
+<div class="qex">KEC 142.3.1은 접지도체를 구리 6㎟ 이상으로 정하고, 피뢰시스템에 접속하는 경우에는 16㎟ 이상으로 한다. 10㎟은 PEN 도체, 2.5㎟·1.5㎟은 옛 내선규정의 값이다.</div>
+<div class="qref">근거: KEC 142.3.1 접지도체의 최소 단면적 — 구리 6㎟ 이상(피뢰 접속 16㎟)</div>
+<span class="qnum">85.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">TT 계통에서 감전보호를 위한 조건으로 옳은 것은?</span>
+<div class="qch">① Zs × Ia ≤ U0  ② 접지저항 100Ω 이하  ③ 접지저항 10Ω 이하  ④ 절연저항 0.4MΩ 이상  ⑤ Ra × IΔn ≤ 50V</div>
+<div class="qans">정답 ⑤ — Ra × IΔn ≤ 50V</div>
+<div class="qex">TT 계통은 전원 측과 설비 측 접지가 독립이므로, 누전차단기 정격감도전류 IΔn과 접지저항 Ra의 곱이 접촉전압 한도 50V를 넘지 않도록 한다(KEC 211.2.6). Zs × Ia ≤ U0는 TN 계통의 자동차단 조건이다.</div>
+<div class="qref">근거: KEC 211.2.6 TT 계통 — Ra × IΔn ≤ 50V</div>
+<span class="qnum">86.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC에서 저압으로 수전하는 설비의 전압강하 기준으로 옳은 것은?</span>
+<div class="qch">① 조명 3[%] 이하, 기타 5[%] 이하  ② 조명 5[%] 이하, 기타 3[%] 이하  ③ 조명 2[%] 이하, 기타 4[%] 이하  ④ 조명·기타 모두 10[%] 이하  ⑤ 조명 6[%] 이하, 기타 8[%] 이하</div>
+</div>
+</section>
+<section class="page" id="p47" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">48 / 51</span></div>
+<div class="sec">
+<div class="qans">정답 ① — 조명 3[%] 이하, 기타 5[%] 이하</div>
+<div class="qex">KEC 232.3.9는 저압 수전 설비에서 조명 3[%], 기타 5[%] 이하로 정한다. 고압 이상 수전이면 조명 6[%], 기타 8[%]이다. 간선 100m를 초과할 때는 0.005[%]/m(최대 0.5[%])를 더할 수 있다.</div>
+<div class="qref">근거: KEC 232.3.9 전압강하 — 저압 수전 조명 3%·기타 5%, 고압 이상 6%·8%</div>
+<span class="qnum">87.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">22.9kV 특고압 가공전선(나전선)을 건조물 상부 조영재의 위쪽에서 접근상태로 시설할 때 이격거리는?</span>
+<div class="qch">① 5.0m 이상  ② 3.0m 이상  ③ 1.2m 이상  ④ 2.5m 이상  ⑤ 1.5m 이상</div>
+<div class="qans">정답 ② — 3.0m 이상</div>
+<div class="qex">KEC 333.32의 25kV 이하 특고압 가공전선로 이격거리 표에서 건조물 상부 조영재 위쪽은 나전선 3.0m, 특고압 절연전선 2.5m, 케이블 1.2m 이상이다. 1.5m는 옆쪽·아래쪽에 나전선을 시설할 때의 값이다.</div>
+<div class="qref">근거: KEC 333.32 — 22.9kV 건조물 상부 조영재 위쪽 이격거리 나전선 3.0m·절연전선 2.5m·케이블 1.2m</div>
+<span class="qnum">88.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC 개정으로 아크차단기 설치가 의무화되는 대상과 시행 시기로 옳은 것은?</span>
+<div class="qch">① 공장 생산동 전체, 2028. 1. 1.부터  ② 전통시장의 100A 분기회로, 공고 즉시  ③ 물류창고·전통시장의 20A 이하 분기회로(계약용량 100kW 초과), 2027. 12. 31.부터  ④ 모든 주택의 30A 분기회로, 2026. 1. 5.부터  ⑤ 사무실의 20A 이하 분기회로, 2025. 12. 30.부터</div>
+<div class="qans">정답 ③ — 물류창고·전통시장의 20A 이하 분기회로(계약용량 100kW 초과), 2027. 12. 31.부터</div>
+<div class="qex">기후에너지환경부공고 제2025-198호(2025.12.30)는 물류창고와 전통시장의 화재 위험성이 높은 20A 이하 분기회로에 KS C IEC 62606 적합 아크차단기를 의무화했다. 계약용량 100kW 이하는 예외이며, 부칙에 따라 공포 후 2년인 2027. 12. 31.부터 시행된다.</div>
+<div class="qref">근거: KEC 214.2.1⑦·522.3.2③ — 물류창고·전통시장 20A 이하 분기회로 아크차단기, 2027. 12. 31. 시행</div>
+<span class="qnum">89.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC 232.84에 따른 옥내 저압 분전반의 설치 장소로 옳은 것은?</span>
+<div class="qch">① 신발장 안에 시설할 수 있다.  ② 옷장 안에 시설할 수 있다.  ③ 옥외로 연결되는 배관을 통해 물이 들어가도 무방하다.  ④ 노출된 장소에 시설하고, 은폐된 장소와 적재공간이 있는 장소에는 시설하지 않는다.  ⑤ 은폐된 장소에 시설하여 미관을 유지한다.</div>
+<div class="qans">정답 ④ — 노출된 장소에 시설하고, 은폐된 장소와 적재공간이 있는 장소에는 시설하지 않는다.</div>
+<div class="qex">개정된 KEC 232.84는 옥내에 시설하는 모든 저압 배·분전반을 노출된 장소에 시설하도록 하고, 은폐된 장소나 신발장·옷장 같은 적재공간에는 시설하지 못하게 한다. 옥외로 통하는 배관을 통해 물이 들어가지 않도록 해야 한다.</div>
+<div class="qref">근거: KEC 232.84 — 옥내 저압 배·분전반은 노출된 장소에 시설</div>
+<span class="qnum">90.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">보호등전위본딩에 사용하는 보호본딩도체의 최소 단면적(구리)으로 옳은 것은?</span>
+<div class="qch">① 2.5㎟  ② 10㎟  ③ 16㎟  ④ 4㎟  ⑤ 6㎟</div>
+<div class="qans">정답 ⑤ — 6㎟</div>
+<div class="qex">KEC 143.3.1은 보호본딩도체를 구리 6㎟ 이상으로 정한다. 접지도체(142.3.1)도 같은 6㎟이지만, 피뢰시스템 접속 시 16㎟, PEN 도체는 10㎟이라는 점을 구별해야 한다.</div>
+<div class="qref">근거: KEC 143.3.1 보호본딩도체 — 구리 6㎟ 이상</div>
+<span class="qnum">91.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">고압·특고압 전로와 저압 전로를 결합하는 변압기 중성점 접지저항 기준으로 옳은 것은? (지락 시 1초를 초과하고 2초 이내에 자동 차단하는 경우)</span>
+<div class="qch">① 300/I [Ω] 이하  ② 150/I [Ω] 이하  ③ 600/I [Ω] 이하  ④ 100Ω 이하  ⑤ 10Ω 이하</div>
+<div class="qans">정답 ① — 300/I [Ω] 이하</div>
+<div class="qex">KEC 142.5는 중성점 접지저항을 150/I 이하로 하되, 지락 시 1초 이내에 자동 차단하면 600/I, 1초를 초과하고 2초 이내에 차단하면 300/I까지 완화한다. 차단이 빠를수록 접지저항을 크게 할 수 있다.</div>
+<div class="qref">근거: KEC 142.5 변압기 중성점 접지저항 — 150/I 이하(1초 이내 차단 600/I)</div>
+<span class="qnum">92.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC 140에서 접지시스템을 그 목적에 따라 구분한 것으로 옳은 것은?</span>
+<div class="qch">① 단독접지·공통접지·통합접지  ② 계통접지·보호접지·피뢰시스템 접지  ③ 제1종·제2종·제3종·특별제3종 접지  ④ A종·B종·C종 접지  ⑤ 직접접지·저항접지·소호리액터접지</div>
+<div class="qans">정답 ② — 계통접지·보호접지·피뢰시스템 접지</div>
+<div class="qex">KEC 140은 접지시스템을 계통접지, 보호접지, 피뢰시스템 접지로 구분한다. 제1~3종·특별제3종의 종별 접지는 2021. 1. 1. 폐지되었다. 직접·저항·소호리액터 접지는 중성점 접지방식, 단독·공통·통합은 시설 형태의 구분이다.</div>
+</div>
+</section>
+<section class="page" id="p48" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">49 / 51</span></div>
+<div class="sec">
+<div class="qref">근거: KEC 140 접지시스템의 구분 — 계통접지·보호접지·피뢰시스템 접지(종별 접지 폐지)</div>
+<span class="qnum">93.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">TN-C 계통에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① PEN 도체는 2.5㎟ 이상이면 된다.  ② 어떤 경우에도 배전계통에 사용할 수 없다.  ③ 중성선과 보호도체를 하나의 PEN 도체로 겸용하며 누전차단기를 사용할 수 없다.  ④ 중성선과 보호도체를 완전히 분리해 시설한다.  ⑤ 누전차단기를 반드시 설치해야 한다.</div>
+<div class="qans">정답 ③ — 중성선과 보호도체를 하나의 PEN 도체로 겸용하며 누전차단기를 사용할 수 없다.</div>
+<div class="qex">TN-C 계통은 중성선과 보호도체를 PEN 도체 하나로 겸용한다. PEN 도체가 중간에 끊어지면 설비 외함에 전원전압이 나타나므로 누전차단기를 사용하지 않는다(KEC 211.2.5). PEN 도체는 구리 10㎟ 이상이다.</div>
+<div class="qref">근거: KEC 211.2.5 TN 계통 — Zs × Ia ≤ U0, TN-C에 누전차단기 사용 금지</div>
+<span class="qnum">94.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">전기설비기술기준과 한국전기설비규정(KEC)의 관계로 옳은 것은?</span>
+<div class="qch">① KEC와 기술기준이 다르면 언제나 기술기준 문구를 따른다.  ② KEC는 2021년 이전 판단기준을 그대로 옮긴 것이다.  ③ 응시자가 고른 판본을 시험일에 적용한다.  ④ KEC에 적합하면 전기설비기술기준에 적합한 것으로 판단한다.  ⑤ KEC는 권고 사항이므로 법적 효력이 없다.</div>
+<div class="qans">정답 ④ — KEC에 적합하면 전기설비기술기준에 적합한 것으로 판단한다.</div>
+<div class="qex">전기설비기술기준 제4조는 기준위원회가 채택하고 장관이 승인한 KEC에 적합하면 기술기준에 적합한 것으로 판단한다고 정한다. 그래서 실무와 시험 모두 KEC를 기준으로 하며, 시험일 전에 가장 최근 고시된 판본이 적용된다.</div>
+<div class="qref">근거: 전기설비기술기준 제4조 — KEC 적합이면 기술기준 적합으로 판단(시험일 최근 고시 기준)</div>
+<span class="qnum">95.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">22.9kV 중성선 다중접지식 특고압 가공전선로에서 접지한 곳 상호 간의 거리 기준은?</span>
+<div class="qch">① 100m 이하  ② 500m 이하  ③ 1,000m 이하  ④ 제한이 없다  ⑤ 300m 이하</div>
+<div class="qans">정답 ⑤ — 300m 이하</div>
+<div class="qex">KEC 333.32는 15kV를 초과하고 25kV 이하인 다중접지식 특고압 가공전선로의 중성선 접지점 상호 간 거리를 300m 이하로 정하고, 접지도체는 6㎟ 이상 연동선으로 한다. 접지점이 촘촘해야 지락 시 접촉전압이 낮아진다.</div>
+<div class="qref">근거: KEC 333.32 — 특고압 다중접지 중성선 접지점 상호 간 300m 이하, 접지도체 6㎟ 이상</div>
+<span class="qnum">96.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">외부피뢰시스템의 구성 요소로 옳은 것은?</span>
+<div class="qch">① 수뢰부·인하도체·접지극  ② 수전설비·변압기·차단기  ③ 피뢰기·개폐기·계전기  ④ 접지봉·본딩·SPD만  ⑤ 애자·완철·클램프</div>
+<div class="qans">정답 ① — 수뢰부·인하도체·접지극</div>
+<div class="qex">KEC 152의 외부피뢰시스템은 낙뢰를 받는 수뢰부, 뇌전류를 대지로 내리는 인하도체, 대지로 방류하는 접지극으로 구성된다. 피뢰기와 SPD는 내부피뢰시스템·과전압 보호에 해당한다.</div>
+<div class="qref">근거: KEC 152 외부피뢰시스템 — 수뢰부·인하도체·접지극</div>
+<span class="qnum">97.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">KEC의 감전에 대한 보호 방법으로 옳은 것은?</span>
+<div class="qch">① 과전류 보호만으로 감전을 방지한다.  ② 기본보호와 고장보호를 함께 적용한다.  ③ 자동차단만으로 모든 감전을 막을 수 있다.  ④ 절연저항을 낮추어 보호한다.  ⑤ 접지를 생략하면 오히려 안전하다.</div>
+<div class="qans">정답 ② — 기본보호와 고장보호를 함께 적용한다.</div>
+<div class="qex">감전보호는 정상 상태의 기본보호(절연·방호)와 고장 상태의 고장보호(자동차단·이중절연·SELV/PELV·등전위본딩)를 함께 적용한다. 과전류 보호는 화재·설비 보호이지 감전보호가 아니다.</div>
+<div class="qref">근거: KEC 211.2.5 TN 계통 — Zs × Ia ≤ U0, TN-C에 누전차단기 사용 금지</div>
+<span class="qnum">98.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">전선의 허용전류를 결정하는 요인으로 옳은 것은?</span>
+<div class="qch">① 부하의 역률과 주파수  ② 접지방식과 차단기 종류  ③ 도체의 종류·단면적·절연물의 허용온도·주위온도·포설방식  ④ 전선의 색상과 굵기만  ⑤ 사용전압과 역률</div>
+<div class="qans">정답 ③ — 도체의 종류·단면적·절연물의 허용온도·주위온도·포설방식</div>
+<div class="qex">허용전류는 도체 재질과 단면적, 절연물의 허용온도, 주위온도, 포설방식(노출·관내·단열)에 따라 달라진다(KEC 232.5). 같은 전선이라도 관내·단열 속에 넣으면 열이 빠지지 않아 허용전류가 작아진다.</div>
+<div class="qref">근거: KEC 232.5 허용전류 — 도체·단면적·절연물 허용온도·주위온도·포설방식으로 결정</div>
+<span class="qnum">99.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">태양광설비 직류 전로의 아크차단기 기준으로 옳은 것은?</span>
+<div class="qch">① 모든 용량에 공고 즉시 적용한다.  ② 교류 전로에만 적용한다.  ③ KS C IEC 60364에 따라 2026. 1. 5.부터 시행한다.  ④ IEC 63027에 적합한 장치를 시설하며, 발전설비 용량 1,000kW 이하인 경우 예외이고 2027. 12. 31.부터 시행된다.  ⑤ IEC 62606에 적합한 장치를 100kW 이하에 시설한다.</div>
+</div>
+</section>
+<section class="page" id="p49" data-toc="21">
+<div class="ptitle"><span class="p1">100문항 정답·해설</span><span class="p2">50 / 51</span></div>
+<div class="sec">
+<div class="qans">정답 ④ — IEC 63027에 적합한 장치를 시설하며, 발전설비 용량 1,000kW 이하인 경우 예외이고 2027. 12. 31.부터 시행된다.</div>
+<div class="qex">KEC 522.3.2③은 옥상·지붕·벽면 등에 시설하는 태양광설비 직류 전로에 IEC 63027에 적합한 아크검출·차단장치를 요구하며, 발전설비 용량 1,000kW 이하인 경우 예외로 한다. 이 조항도 공포 후 2년인 2027. 12. 31.부터 시행된다.</div>
+<div class="qref">근거: KEC 522.3.2③ — 태양광 직류 전로 아크차단기(IEC 63027), 1,000kW 이하 예외</div>
+<span class="qnum">100.</span>
+<span class="subj">전기설비기술기준</span>
+<span class="qtext">전기설비기술기준 과목의 준비 기준에 대한 설명으로 옳은 것은?</span>
+<div class="qch">① 2021년 KEC 제정본만 출제된다.  ② 2021년 이전 판단기준이 그대로 출제된다.  ③ 2027년 출제기준에서 전기철도설비가 빠졌다.  ④ 분산형 전원설비는 출제되지 않는다.  ⑤ 시험일 전에 가장 최근 고시된 전기설비기술기준과 KEC를 기준으로 준비한다.</div>
+<div class="qans">정답 ⑤ — 시험일 전에 가장 최근 고시된 전기설비기술기준과 KEC를 기준으로 준비한다.</div>
+<div class="qex">큐넷은 전기설비기술기준·KEC를 시험일 기준으로 가장 최근 고시된 기준에 맞춰 준비하라고 안내한다. 2027.1.1~2029.12.31 출제기준에도 전기철도설비와 분산형 전원설비가 주요항목으로 남아 있다. 기준 개정이 곧 점수이므로 고시 일자를 확인해야 한다.</div>
+<div class="qref">근거: 전기설비기술기준 제4조 — KEC 적합이면 기술기준 적합으로 판단(시험일 최근 고시 기준)</div>
+</div>
+</section>
+<section class="page" id="p50" data-toc="22">
+<div class="ptitle"><span class="p1">끝장 부록 — 점수대별 마무리</span><span class="p2">51 / 51</span></div>
+<div class="sec back">
+<h2>끝장 부록 — 점수대별 마무리</h2>
+<div class="tw"><table class="t c3">
+    <tr><th>최근 모의 점수</th><th>상태</th><th>남은 기간에 할 일</th></tr>
+    <tr><td class="b">80점 이상 · 과락 없음</td><td>합격권</td><td>오답노트만 3회 반복. 계산 실수(단위·√3) 점검. 새 교재는 보지 않는다.</td></tr>
+    <tr><td class="b">60~79점 · 과락 없음</td><td>경계</td><td>8~12문항인 과목 2개를 골라 PART 정독 + 과목 연습 2회. KEC 수치표 암기.</td></tr>
+    <tr><td class="b">60점 이상 · 과락 있음</td><td>가장 위험</td><td>과락 과목만 집중. 그 과목의 공식 8개와 비교표부터. 총점은 이미 충분하다.</td></tr>
+    <tr><td class="b">40~59점</td><td>기초 부족</td><td>5과목 중 2과목을 먼저 8문항까지 올린다. 계산 문항은 공식 3단(공식→대입→단위)으로 손으로 쓴다.</td></tr>
+    <tr><td class="b">40점 미만</td><td>범위 미독</td><td>PART 1~5를 한 번 통독하고 공식 120개를 소리 내어 읽는다. 그다음 과목 연습.</td></tr>
+  </table></div>
+<h3>시험 전날 체크리스트</h3>
+<ul class="plain">
+    <li>수험표·신분증·필기구(컴퓨터용 사인펜) 준비 — 큐넷 안내 확인</li>
+    <li>시험장 위치·이동 시간 확인(필기는 지정된 시험장에서 시행)</li>
+    <li>직전 10분 암기표 1장만 가방에 넣는다 — 책은 가져가지 않는다</li>
+    <li>계산은 “공식 → 대입 → 단위” 3단으로, 3분 넘기면 표시하고 넘어간다</li>
+    <li>제출 전 과목별 8문항 이상인지 확인 — 총점보다 과락이 먼저다</li>
+  </ul>
+<div class="last">
+    <div class="last-q">전기기사 필기는 “많이 아는 사람”이 아니라<br>“과락을 만들지 않은 사람”이 붙습니다.</div>
+    <div class="last-sig">2027 전기기사 필기 핵심총정리 + 오프라인 CBT 100문항 · KORENART · 2026년 12월 초판<br>
+    시험 기준: 큐넷 q-net.or.kr 출제기준 2027.1.1~2029.12.31 · KEC [시행 2026. 1. 5.] (2026-12-17 확인)</div>
+  </div>
+</div>
+</section>
+<section class="page" id="end" data-toc="end">
+<div class="endp">
+  <h2>여기까지 읽었습니다</h2>
+  <p>2027 전기기사 필기 핵심총정리 · 전체 51장. 읽던 자리는 기억되니 다음에 열면 바로 이어집니다.</p>
+  <a class="card" href="cbt.html"><b>📝 CBT 모의고사 바로 풀기</b><small>설치 없이 브라우저에서 · 제출 즉시 채점 · 오답노트</small></a>
+  <a class="card" href="../"><b>📚 자격증 10종 웹 리더</b><small>SQLD · 한국사 · 전기기사 · 공인중개사 · 컴활 · 소방 · 제빵 · 사회복지사 · 위험물 · 9급 한국사</small></a>
+  <a class="card" href="https://korenart.kr/store/p/ko/cert-electrical-engineer.html"><b>🛒 스토어에서 파일로 소장 (PC ZIP)</b><small>PDF · EPUB · CBT · 보너스 — ♾️ 1회 결제 평생 소장</small></a>
+  <a class="card" href="https://korenart.kr/store/trial/cert-ko/"><b>🎁 무료 체험판</b><small>치트시트 + CBT 15문항 · 0원, 회원가입 없이</small></a>
+ </div>
+</section>
+</main>
+<div class="botbar">
+  <button id="toc2">목차</button>
+  <button id="prev" aria-label="이전 장">‹</button>
+  <span id="pos">1 / 51</span>
+  <button id="next" aria-label="다음 장">›</button>
+  <a id="cbt" href="cbt.html">📝 CBT</a>
+</div>
+<div id="toast"></div>
+<script>
+
+(function(){
+  var KEY='kr_read_electrical-engineer';
+  var body=document.body, toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var links=[].slice.call(toc.querySelectorAll('a[data-idx]'));
+  var st={fs:'m',dark:false,idx:0};
+  try{ var raw=localStorage.getItem(KEY); if(raw) st=Object.assign(st,JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx})); }catch(e){} }
+  function applyFs(){ body.classList.remove('fs-s','fs-m','fs-l'); body.classList.add('fs-'+st.fs);
+    ['s','m','l'].forEach(function(k){ var b=document.getElementById('fs-'+k);
+      if(b){ b.classList.toggle('on',k===st.fs); b.setAttribute('aria-pressed', k===st.fs?'true':'false'); } }); }
+  function applyDark(){ body.classList.toggle('dark',!!st.dark);
+    var i=document.getElementById('darkicon'); if(i) i.textContent=st.dark?'\u2600':'\u263e';
+    var d=document.getElementById('dark'); if(d) d.classList.toggle('on',!!st.dark); }
+  function show(i,scroll){
+    if(i<0||i>=pages.length) return;
+    st.idx=i; save();
+    for(var k=0;k<pages.length;k++) pages[k].classList.toggle('active',k===i);
+    var t=pages[i].getAttribute('data-toc');
+    for(var j=0;j<links.length;j++) links[j].classList.toggle('active', links[j].getAttribute('data-idx')===t);
+    document.getElementById('pos').textContent=(i+1)+' / '+pages.length;
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===pages.length-1);
+    if(scroll!==false) window.scrollTo(0,0);
+    try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){}
+  }
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg;
+    t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); },1000); }
+  function openToc(v){ toc.classList.toggle('open',v); scrim.classList.toggle('show',v); }
+
+  applyFs(); applyDark();
+  document.getElementById('fs-s').onclick=function(){ st.fs='s'; applyFs(); save(); };
+  document.getElementById('fs-m').onclick=function(){ st.fs='m'; applyFs(); save(); };
+  document.getElementById('fs-l').onclick=function(){ st.fs='l'; applyFs(); save(); };
+  document.getElementById('dark').onclick=function(){ st.dark=!st.dark; applyDark(); save();
+    toast(st.dark?'다크 모드':'라이트 모드'); };
+  document.getElementById('menu').onclick=function(){ openToc(true); };
+  var t2=document.getElementById('toc2'); if(t2) t2.onclick=function(){ openToc(true); };
+  document.getElementById('tocclose').onclick=function(){ openToc(false); };
+  scrim.onclick=function(){ openToc(false); };
+  toc.addEventListener('click', function(e){
+    var a=e.target.closest('a[data-idx]');
+    if(a){ openToc(false); show(parseInt(a.getAttribute('data-idx'),10)); }
+  });
+  document.getElementById('prev').onclick=function(){ show(st.idx-1); };
+  document.getElementById('next').onclick=function(){ show(st.idx+1); };
+  var go=document.getElementById('go'); if(go) go.onclick=function(){ show(st.idx+1); };
+  document.addEventListener('keydown', function(e){
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ show(st.idx+1); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(st.idx-1); e.preventDefault(); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(pages.length-1); }
+    else if(e.key==='Escape'){ openToc(false); }
+  });
+
+  /* 좌우 스와이프 — dx>50 & |dx|>|dy|*1.5 (세로 스크롤과 충돌하지 않게) */
+  var sx=0, sy=0, tracking=false, area=document.getElementById('content');
+  area.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
+  }, {passive:true});
+  area.addEventListener('touchend', function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){
+      if(dx<0) show(st.idx+1); else show(st.idx-1);
+    }
+  }, {passive:true});
+
+  /* 마우스 드래그(데스크톱) */
+  var mx=0,my=0,down=false;
+  area.addEventListener('mousedown', function(e){ down=true; mx=e.clientX; my=e.clientY; });
+  area.addEventListener('mouseup', function(e){
+    if(!down) return; down=false;
+    var dx=e.clientX-mx, dy=e.clientY-my;
+    if(Math.abs(dx)>90 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0) show(st.idx+1); else show(st.idx-1); }
+  });
+
+  var byId=-1;
+  if(location.hash){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++){ if(pages[i].id===h){ byId=i; break; } }
+  }
+  show(byId>=0?byId:(st.idx||0), false);
+  window.addEventListener('hashchange', function(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<pages.length;i++) if(pages[i].id===h && i!==st.idx){ show(i); break; }
+  });
+})();
+
+</script>
+</body>
+</html>
