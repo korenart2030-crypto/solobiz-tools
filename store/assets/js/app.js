@@ -92,6 +92,8 @@
     state.lang = lang;
     try { localStorage.setItem("solobiz.lang", lang); } catch (e) {}
     document.documentElement.setAttribute("lang", HTML_LANG[lang]);
+    filterStatic();
+    renderPasses();
     var m = META[lang] || META.en;
     document.title = m.title;
     [["meta[name=description]", m.desc],
@@ -127,10 +129,27 @@
   }
 
   /* ------------------------------------------------ static blocks */
+  /* 정적 카드 섹션(#cert·#career·#new-kit)을 현재 언어 판만 남기고 거른다.
+     한국어면 p/ko/ 책만, English면 p/en/ 책만 — 그 언어 책이 없는 섹션은 통째로 숨긴다. */
+  var LANG_SEG = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+  function filterStatic() {
+    var seg = LANG_SEG[state.lang] || "ko";
+    $$("[data-lang-section]").forEach(function (sec) {
+      var shown = 0;
+      $$("a.card[data-lang]", sec).forEach(function (a) {
+        var on = a.getAttribute("data-lang") === seg;
+        a.classList.toggle("lang-hide", !on);
+        if (on) a.removeAttribute("hidden"); else a.setAttribute("hidden", "");
+        if (on) shown++;
+      });
+      sec.classList.toggle("lang-hide", shown === 0);
+    });
+  }
+
   function renderStats() {
     var langs = 4;
-    /* 자격증 수험서는 카탈로그 밖 정적 카드(#cert)로 들어 있으므로 함께 센다 */
-    var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card").length;
+    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 111종) */
+    var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card, #new-kit .grid a.card").length;
     $("#stats").innerHTML =
       "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
       "<li><b>" + langs + "</b>" + esc(t("stat_langs")) + "</li>" +
@@ -148,6 +167,55 @@
         esc(t("bundle_buy")) + "</a>" +
         "</article>";
     }).join("");
+  }
+
+  /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
+     수량: 스토어 전체 111종 = 카탈로그 86종 + 수험서·어학 정적 카드 25종, 패스에는 유료 83종이 들어간다. */
+  var passesOrig = null;
+  var PASSES = {
+    en: '<div class="sectionhead"><h2>Start with a pass — $6.99/month \u00b7 $39/year</h2>' +
+      '<p>You do not have to buy everything at once: the annual pass unlocks all 83 paid titles plus a year of new releases \u2014 out of 111 titles in the store \u2014 or the monthly pass that opens ten titles every month.</p></div>' +
+      '<div class="bundlegrid">' +
+      '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all 83 paid titles today</span>' +
+      '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
+      '<h3>Annual All-Access Pass \u2014 all 83 paid titles + 1 year of new releases</h3><p>Instantly: 33 business kits, 38 e-books, 11 four-language audio fairy tales and the everyday-phrases course. English, Korean, Japanese, Chinese. PC and mobile, new titles free for a year.</p>' +
+      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">Start the annual pass ($39/yr)</a></article>' +
+      '<article class="bundle"><span class="save save--soft">Light start</span>' +
+      '<div class="bundle__price"><b>$6.99</b><small>USD \u00b7 monthly \u00b7 Whop</small></div>' +
+      '<h3>Monthly Drip Pass \u2014 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>' +
+      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">Start the monthly pass ($6.99/mo)</a></article>' +
+      '</div><p class="subnote">Of the 111 titles in the store, the 25 exam-prep and language-career sets are not part of the pass \u2014 they are sold one by one. The 5 bundles and single purchases stay as they are.</p>',
+    jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
+      '<p>全部を一度に買わなくても大丈夫。ストア全111点のうち、有料83タイトル全点と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
+      '<div class="bundlegrid">' +
+      '<article class="bundle bundle--accent"><span class="save">おすすめ・有料83点を今すぐ</span>' +
+      '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
+      '<h3>年間オールアクセスパス — 有料83タイトル全点 + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種。英語・韓国語・日本語・中国語、PC・スマホ対応、1年間の新作無料。</p>' +
+      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">年間パスを始める($39/年)</a></article>' +
+      '<article class="bundle"><span class="save save--soft">気軽に開始</span>' +
+      '<div class="bundle__price"><b>$6.99</b><small>USD · 月額 · Whop</small></div>' +
+      '<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>' +
+      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">月額パスを始める($6.99/月)</a></article>' +
+      '</div><p class="subnote">ストア全111点のうち、資格・語学・就職の対策資料25点はパスに含まれず単品販売です。セット商品5種と単品購入はこれまでどおりです。</p>',
+    cn: '<div class="sectionhead"><h2>用通行证开始 — 每月 $6.99・每年 $39</h2>' +
+      '<p>不必一次买齐:在全部 111 项中,年度通行证解锁 83 项付费内容并免费获得一年新作,或选择每月开放 10 项的月订阅。</p></div>' +
+      '<div class="bundlegrid">' +
+      '<article class="bundle bundle--accent"><span class="save">推荐・立即解锁 83 项付费内容</span>' +
+      '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
+      '<h3>年度全能通行证 — 83 项付费内容全部 + 一年新作</h3><p>付款即得:33 套工具包、38 本电子书、11 篇四语有声童话和日常会话课。英文·韩文·日文·中文,手机与电脑,一年新作免费。</p>' +
+      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">开始年度通行证($39/年)</a></article>' +
+      '<article class="bundle"><span class="save save--soft">轻量开始</span>' +
+      '<div class="bundle__price"><b>$6.99</b><small>USD · 月付 · Whop</small></div>' +
+      '<h3>月度滴灌通行证 — 首月 10 项,每月再 10 项</h3><p>首月立即获得 10 项核心工具与电子书,之后每月新增 10 项进入你的资料库。随时取消。</p>' +
+      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">开始月度通行证($6.99/月)</a></article>' +
+      '</div><p class="subnote">全部 111 项中的 25 项资格考试与就业资料不包含在通行证内,单独销售。5 种套装与单品购买保持不变。</p>'
+  };
+  function renderPasses() {
+    var sec = $("#passes");
+    if (!sec) return;
+    var wrap = sec.querySelector(".wrap") || sec;
+    if (passesOrig === null) passesOrig = wrap.innerHTML;
+    wrap.innerHTML = (state.lang === "kr") ? passesOrig : (PASSES[state.lang] || PASSES.en);
   }
 
   function counts() {

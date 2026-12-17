@@ -7,20 +7,20 @@
 
   var L = {
     ko: { all: "전체", free: "🎁 무료 체험판", cert: "🎓 2027 자격증+CBT", career: "🎧 어학·취업", kit: "🧰 실무 웹툴·키트",
-          book: "📘 전자책·가이드", audio: "🎧 동화·회화 오디오북", bundle: "📦 묶음팩·구독",
+          book: "📘 전자책·가이드", audio: "🎧 동화·회화 오디오북", passes: "💎 월·연간 구독", bundle: "📦 묶음팩",
           aria: "상품 대분류" },
     en: { all: "All", free: "🎁 Free samples", cert: "🎓 2027 Exam prep + CBT", career: "🎧 Languages & Jobs", kit: "🧰 Tool kits",
-          book: "📘 E-books & guides", audio: "🎧 Tales & conversation", bundle: "📦 Bundles & passes",
+          book: "📘 E-books & guides", audio: "🎧 Tales & conversation", passes: "💎 Passes", bundle: "📦 Bundles",
           aria: "Product categories" },
     ja: { all: "すべて", free: "🎁 無料お試し", cert: "🎓 2027 資格+CBT", career: "🎧 語学・就職", kit: "🧰 実務ツールキット",
-          book: "📘 電子書籍・ガイド", audio: "🎧 童話・会話オーディオ", bundle: "📦 セット・パス",
+          book: "📘 電子書籍・ガイド", audio: "🎧 童話・会話オーディオ", passes: "💎 サブスク", bundle: "📦 セット",
           aria: "商品カテゴリ" },
     zh: { all: "全部", free: "🎁 免费试读", cert: "🎓 2027 资格考试+CBT", career: "🎧 外语·就业", kit: "🧰 实务工具包",
-          book: "📘 电子书·指南", audio: "🎧 童话·会话有声书", bundle: "📦 套装·订阅",
+          book: "📘 电子书·指南", audio: "🎧 童话·会话有声书", passes: "💎 会员订阅", bundle: "📦 套装",
           aria: "商品分类" }
   };
 
-  var ORDER = ["all", "free", "cert", "career", "kit", "book", "audio", "bundle"];
+  var ORDER = ["all", "free", "cert", "career", "kit", "book", "audio", "passes", "bundle"];
 
   /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
   var GROUP_CATS = {
@@ -39,7 +39,7 @@
     biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
     guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
     fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
-    bundle: "bundle", bundles: "bundle", passes: "bundle", pass: "bundle", subscription: "bundle"
+    bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
 
   function groupOfId(id) {
@@ -91,7 +91,8 @@
       if (id === "cert") g = "cert";
       else if (id === "career") g = "career";
       else if (id === "free" || sec.classList.contains("freeshow")) g = "free";
-      else if (id === "passes" || sec.classList.contains("bundles")) g = "bundle";
+      else if (id === "passes") g = "passes";
+      else if (sec.classList.contains("bundles")) g = "bundle";
       else if (id === "top" || sec.classList.contains("top5")) g = "featured";
       else if (id) g = groupOfId(id);
       state.units.push({ el: sec, group: g, kind: "section" });
@@ -140,20 +141,31 @@
       });
     });
   }
+  function visibleCount(sel) {
+    var n = 0;
+    /* app.js filterStatic()이 현재 언어판이 아닌 정적 카드에 lang-hide를 붙인다 */
+    each(document.querySelectorAll(sel), function (el) {
+      if (!el.classList.contains("lang-hide")) n++;
+    });
+    return n;
+  }
   function computeCounts() {
-    var c = { all: 0, free: 0, cert: 0, career: 0, kit: 0, book: 0, audio: 0, bundle: 0 };
+    var c = { all: 0, free: 0, cert: 0, career: 0, kit: 0, book: 0, audio: 0, passes: 0, bundle: 0 };
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
       ["free", "kit", "book", "audio"].forEach(function (g) {
         var cats = GROUP_CATS[g] || [];
         c[g] = prods.filter(function (p) { return cats.indexOf(p.cat) !== -1; }).length;
       });
-      var certSec = document.getElementById("cert");
-      if (certSec) { var s = {}; countHrefs([certSec], s); c.cert = Object.keys(s).length; }
-      var careerSec = document.getElementById("career");
-      if (careerSec) { var sc = {}; countHrefs([careerSec], sc); c.career = Object.keys(sc).length; }
-      c.bundle = document.querySelectorAll("#passes .bundle, #bundles .bundle, .bundle").length;
-      c.all = prods.length + c.cert + c.career;
+      /* 정적 카드는 지금 언어판만 센다(한국어면 p/ko/ 책만, English면 p/en/ 책만) */
+      c.cert = visibleCount("#cert .grid a.card");
+      c.career = visibleCount("#career .grid a.card");
+      var newkit = visibleCount("#new-kit .grid a.card");
+      c.kit += newkit; /* #new-kit 섹션은 'kit' 대분류로 묶인다 */
+      c.passes = document.querySelectorAll("#passes .bundle").length;
+      c.bundle = document.querySelectorAll("#bundles .bundle").length;
+      /* '전체'는 실제 보이는 상품 카드만 — 구독·묶음팩은 상품 수에 넣지 않는다 */
+      c.all = prods.length + c.cert + c.career + newkit;
       return c;
     }
     var byGroup = {};
@@ -165,10 +177,10 @@
     var allSet = {};
     ORDER.forEach(function (g) {
       if (g === "all" || !byGroup[g]) return;
-      if (g === "bundle") {
+      if (g === "bundle" || g === "passes") {
         var n = 0;
         each(byGroup[g], function (el) { n += el.querySelectorAll(".bundle").length; });
-        c.bundle = n;
+        c[g] = n;
         return;
       }
       var set = {};
@@ -316,7 +328,7 @@
     biz: "book", hitbook: "book", health: "book", food: "book", new: "book",
     guide: "book", guides: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
     fairy: "audio", fairytale: "audio", conv: "audio", audio: "audio",
-    bundle: "bundle", bundles: "bundle", passes: "bundle", pass: "bundle", subscription: "bundle"
+    bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
   };
   function catForHash(hash) {
     var h = String(hash || "").replace(/^#/, "").split("?")[0].toLowerCase();
