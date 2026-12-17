@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="kr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>망각곡선 복습 큐 — 스터디·시험 오프라인 키트</title>
+<meta name="description" content="1·3·7·14·30일 간격으로 다시 나오는 복습 카드. 오늘의 큐, 기한 지난 카드, 14일 부하 예측. 인터넷 없이 작동하고 브라우저에 저장됩니다.">
+<style>
+:root{
+  --bg:#f5f6fb;
+  --bg-grad:radial-gradient(1100px 460px at 10% -12%,rgba(91,87,209,.11),transparent 60%),radial-gradient(900px 360px at 100% -8%,rgba(139,92,246,.10),transparent 56%);
+  --accent:#5b57d1;
+  --accent-2:#8b5cf6;
+  --accent-soft:#eceafd;
+}
+[data-theme="dark"]{
+  --bg:#080b14;
+  --bg-grad:radial-gradient(1100px 460px at 8% -12%,rgba(129,140,248,.22),transparent 60%),radial-gradient(900px 360px at 100% -6%,rgba(196,181,253,.15),transparent 56%);
+  --accent:#a5a3ff;
+  --accent-2:#c4b5fd;
+  --accent-soft:#1d1c3d;
+}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f6fb;
+  --panel:#ffffff;
+  --panel-2:#f1f3f9;
+  --text:#111827;
+  --muted:#667085;
+  --line:#e3e7f0;
+  --accent:#4f46e5;
+  --accent-2:#0ea5e9;
+  --accent-soft:#eceafe;
+  --on-accent:#ffffff;
+  --good:#047857;
+  --good-soft:#e4f6ee;
+  --warn:#b45309;
+  --warn-soft:#fdf3e2;
+  --bad:#dc2626;
+  --bad-soft:#fdeaea;
+  --c1:#6366f1; --c2:#0ea5e9; --c3:#10b981; --c4:#f59e0b; --c5:#ec4899; --c6:#8b5cf6;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(17,24,39,.05),0 12px 32px -18px rgba(17,24,39,.24);
+}
+[data-theme="dark"]{
+  --bg:#080b14;
+  --panel:#101725;
+  --panel-2:#172033;
+  --text:#e8edf8;
+  --muted:#95a1b8;
+  --line:#233049;
+  --accent:#9aa0ff;
+  --accent-2:#38bdf8;
+  --accent-soft:#1b2140;
+  --on-accent:#080b14;
+  --good:#34d399;
+  --good-soft:#0f2a24;
+  --warn:#fbbf24;
+  --warn-soft:#2b2312;
+  --bad:#f87171;
+  --bad-soft:#2c1518;
+  --c1:#818cf8; --c2:#38bdf8; --c3:#34d399; --c4:#fbbf24; --c5:#f472b6; --c6:#a78bfa;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -22px rgba(0,0,0,.85);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;background-attachment:fixed;
+  color:var(--text);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 64px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;color:var(--text);font-size:15px}
+.brand:hover{text-decoration:none}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px -10px var(--accent);flex:0 0 auto}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero{margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:999px;margin-bottom:12px}
+h1{font-size:clamp(24px,3.2vw,33px);line-height:1.18;letter-spacing:-.025em;margin:0 0 9px;font-weight:800}
+.lede{margin:0;color:var(--muted);max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:20px;align-items:start}
+.grid>*,.stack,.card,.card>*{min-width:0}
+.stack>*+*{margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card h2{font-size:11.5px;letter-spacing:.085em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h3{font-size:15px;font-weight:750;margin:0 0 8px;letter-spacing:-.01em}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+label,.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.inp{width:100%;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;font-size:15px;font-variant-numeric:tabular-nums;transition:border-color .15s,box-shadow .15s}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select.inp{cursor:pointer}
+textarea.inp{resize:vertical;line-height:1.55;font-size:14.5px}
+.money{position:relative}
+.money .sym{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.money .inp{padding-left:31px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s;white-space:nowrap}
+.btn:hover{background:var(--panel-2)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.08)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn-icon{padding:7px;width:34px;height:34px;border-radius:9px;color:var(--muted)}
+.btn-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.kpi .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kpi .v{font-size:21px;font-weight:800;letter-spacing:-.025em;margin-top:5px;font-variant-numeric:tabular-nums;word-break:break-word}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:3px}
+.kpi.hl{background:var(--accent-soft);border-color:transparent}
+.kpi.hl .v{color:var(--accent)}
+.kpi.good .v{color:var(--good)}
+.kpi.bad .v{color:var(--bad)}
+.kpi.warn .v{color:var(--warn)}
+.result{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:14px;padding:18px 20px;color:#fff;margin-bottom:16px;box-shadow:0 14px 30px -18px var(--accent)}
+.result .k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;opacity:.92}
+.result .v{font-size:clamp(25px,4vw,32px);font-weight:800;letter-spacing:-.025em;margin-top:4px;font-variant-numeric:tabular-nums;word-break:break-word}
+.result .s{font-size:13px;opacity:.94;margin-top:3px}
+.result.alt{background:var(--panel-2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.result.alt .k{color:var(--muted);opacity:1}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl .c{text-align:center}
+.tbl tbody tr:hover{background:var(--panel-2)}
+.tbl tr.best td{background:var(--good-soft)}
+.tbl tr.best td:first-child{font-weight:800}
+.tbl tr.mutedrow td{color:var(--muted)}
+.tbl tfoot td{border-top:2px solid var(--line);border-bottom:0;font-weight:800}
+.tbl input.cell,.tbl select.cell{width:100%;border:1px solid transparent;background:transparent;padding:6px 7px;border-radius:8px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text)}
+.tbl input.cell:hover,.tbl select.cell:hover{border-color:var(--line)}
+.tbl input.cell:focus,.tbl select.cell:focus{outline:none;border-color:var(--accent);background:var(--panel);box-shadow:0 0 0 3px var(--accent-soft)}
+.tbl input.cell.right{text-align:right}
+.tbl input.cell[type="date"],.tbl input.cell[type="time"],.tbl input.cell[type="month"]{font-size:13px}
+.tbl select.cell{cursor:pointer;font-size:13px}
+.tbl td.act{width:38px;text-align:right;padding-right:2px}
+.scrollx{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.del{border:1px solid var(--line);background:var(--panel);color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1;padding:0}
+.del:hover{color:var(--bad);border-color:var(--bad)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.good{background:var(--good-soft);color:var(--good)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.mute{background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+.note{display:flex;gap:10px;font-size:13px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.55}
+.note b{color:var(--text);font-weight:700}
+.note .i{flex:0 0 auto;color:var(--accent);font-weight:800}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);margin-top:6px}
+.split i{display:block;height:100%;transition:width .25s ease}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:9px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.bar{position:relative;height:12px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);margin-top:8px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
+.bar.sm{height:8px;margin-top:6px}
+.bar.over i{background:linear-gradient(90deg,#f59e0b,var(--bad))}
+.bar.good i{background:linear-gradient(90deg,var(--accent),#34d399)}
+.bar .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);opacity:.3}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.segm{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.segm button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer}
+.segm button[aria-pressed="true"]{background:var(--panel);color:var(--text);box-shadow:0 1px 2px rgba(17,24,39,.12)}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+.toolcard{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);color:inherit;transition:transform .15s,border-color .15s}
+.toolcard:hover{transform:translateY(-2px);border-color:var(--accent);text-decoration:none}
+.toolcard h3{font-size:16.5px;letter-spacing:-.012em;font-weight:800}
+.toolcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.toolcard .go{font-size:13px;font-weight:800;color:var(--accent);margin-top:2px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.step{position:relative;padding-left:42px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.step b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}
+.rowcard{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel)}
+.rowcard+.rowcard{margin-top:12px}
+.rowcard .rh{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.rowcard .rh .inp{font-weight:700}
+.rowcard .meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);margin-top:9px}
+.ro{padding:11px 13px;border:1px dashed var(--line);border-radius:11px;font-variant-numeric:tabular-nums;font-weight:700;background:var(--panel-2);color:var(--text);min-height:44px;display:flex;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:700;transition:opacity .22s,transform .22s;z-index:60;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+code{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.mono{font-variant-numeric:tabular-nums}
+.right{text-align:right}
+.nowrap{white-space:nowrap}
+/* --- day bars (forecast / fortnight grids) --- */
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:5px;align-items:end;margin-top:10px}
+.daybar{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--muted)}
+.daybar .col{width:100%;border-radius:6px 6px 3px 3px;background:var(--accent-soft);position:relative;min-height:3px}
+.daybar .col i{position:absolute;left:0;right:0;bottom:0;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--accent-2),var(--accent));display:block}
+.daybar .n{font-variant-numeric:tabular-nums;color:var(--text);font-weight:700}
+/* --- queue card --- */
+.qcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.qcard+.qcard{margin-top:12px}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qcard .front{font-size:15.5px;font-weight:700;line-height:1.5}
+.qcard .back{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);color:var(--text);font-size:14px;line-height:1.55}
+.qcard .foot-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* --- timeline --- */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tlrow{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.tlrow:first-child{border-top:0}
+.tlrow .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px}
+.tlrow .t small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.tlrow .b{min-width:0}
+.tlrow .b b{font-size:14px}
+.tlrow .b span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.tlrow.over .t{color:var(--bad)}
+.tlrow.gap .b{color:var(--warn)}
+/* --- grade --- */
+.grade{display:flex;align-items:baseline;gap:10px}
+.grade .letter{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+/* --- misc --- */
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){text-align:right;font-weight:700}
+.scroll-slim{overflow-x:auto}
+.printonly{display:none}
+.printdoc{color:#111}
+.printdoc h1{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
+.printdoc .pmeta{font-size:12px;color:#555;margin-bottom:14px}
+.printdoc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#444;border-bottom:1px solid #ccc;padding-bottom:4px;margin:18px 0 8px}
+.printdoc .prow{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 6px}
+.printdoc .pk{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.06em}
+.printdoc .pv{font-size:16px;font-weight:800}
+.printdoc table{width:100%;border-collapse:collapse;font-size:12.5px}
+.printdoc th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#555;border-bottom:1px solid #999;padding:5px 6px}
+.printdoc td{border-bottom:1px solid #ddd;padding:5px 6px;vertical-align:top}
+.printdoc .r{text-align:right}
+.printdoc .pfoot{margin-top:16px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:8px}
+.printdoc .box{border:1px solid #bbb;border-radius:6px;height:12px;width:12px;display:inline-block;vertical-align:-2px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis.four{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.row,.row3,.row4,.kpis,.kpis.three{grid-template-columns:minmax(0,1fr)}.wrap{padding:18px 14px 56px}.card{padding:18px}
+  .days{grid-auto-columns:minmax(0,1fr);gap:3px}
+  .daybar{font-size:9.5px}
+  .daybar .col{min-width:0}
+  .qcard .foot-row .btn{padding:6px 9px}
+  .tlrow{grid-template-columns:78px 1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important;color:#111;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .screenonly,.noprint,.nav,.toast,.foot,.btn{display:none!important}
+  .printonly{display:block!important}
+  .card{box-shadow:none;border:0;padding:0}
+}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Segoe UI",Roboto,sans-serif;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+.eyebrow{letter-spacing:.02em}
+h1{line-height:1.36;letter-spacing:-.035em}
+.card h2{letter-spacing:.01em;font-size:12px}
+.kpi .k{letter-spacing:-.01em;font-size:11.5px}
+.kpi .v{letter-spacing:-.035em}
+.result .k{letter-spacing:-.01em}
+.result .v{letter-spacing:-.04em}
+.tbl th{letter-spacing:-.01em;font-size:11.5px}
+.badge{letter-spacing:-.01em}
+label,.lbl{letter-spacing:-.02em}
+.hint{line-height:1.6}
+.printdoc h1{letter-spacing:-.03em}
+
+</style>
+<link rel="canonical" href="https://korenart.kr/read/study-exam-kit/">
+<style id="krbar-css">
+.krbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#101B2B;color:#FBF3E2;
+ padding:7px max(10px,calc((100% - 1140px)/2));font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:12px;line-height:1.45;letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.10)}
+.krbar a{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;font-weight:800;
+ color:#FBF3E2;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 10px;order:1}
+.krbar a:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.krbar a.krbar__hub{background:#1D4E89;order:2}
+.krbar p{flex:1 1 100%;order:3;margin:0;min-width:0;color:#CFC5B2;font-weight:600;font-size:11.5px;line-height:1.5;
+ word-break:keep-all;overflow-wrap:break-word}
+@media(min-width:760px){
+ .krbar{padding-top:8px;padding-bottom:8px;font-size:12.5px}
+ .krbar p{flex:1 1 auto;order:2;font-size:12.5px}
+ .krbar a.krbar__hub{order:3;margin-left:auto}
+}
+/* --- 폰(375px) 안전장치: 원본 키트가 1fr 그리드·고정폭 표로 가로를 넘기던 부분 --- */
+@media(max-width:900px){
+ .grid,.grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px}
+ .tbl th,.tbl td{padding:8px 7px}
+ .tbl .r,.tbl .c{white-space:nowrap}
+}
+.tblhint{font-size:11.5px;font-weight:700;color:#6B7280;margin:0 0 6px;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="krbar" role="navigation" aria-label="키트 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/study-exam-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../../">🛠 키트 21종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 웹 바로열기 · 💻 PC는 ZIP 소장</p></div>
+<script id="krbar-script">(function(){try{function run(){var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="→ 표는 옆으로 밀어 서 전체 보기";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
+
+<script>(function(){try{var k='studyExam.theme';var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<div class="wrap">
+<header class="nav"><a class="brand" href="../index.html"><span class="logo">S</span><span>스터디·시험 오프라인 키트</span></a><div class="nav-right"><span class="badge">v1.0 &middot; 오프라인</span><a class="btn btn-sm" href="../index.html">&larr; 전체 도구</a><button class="btn btn-sm btn-icon" id="themeBtn" type="button" aria-pressed="false" title="다크 모드로 전환">&nbsp;</button></div></header>
+
+<section class="hero noprint">
+  <span class="eyebrow">1/4 · 복습 큐</span>
+  <h1>망각곡선 복습 큐</h1>
+  <p class="lede">한 번 적어 둔 카드가 1·3·7·14·30일 간격으로 다시 나옵니다. 오늘 복습할 카드만 큐에 모입니다.</p>
+</section>
+
+<div class="screenonly">
+<div class="grid">
+  <div class="stack">
+    <section class="card">
+      <h2>카드 추가</h2>
+      <div class="field">
+        <label for="rqSubject">과목</label>
+        <input class="inp" id="rqSubject" type="text" placeholder="예: 생물" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="rqFront">앞면 — 질문</label>
+        <input class="inp" id="rqFront" type="text" placeholder="세포 호흡이 일어나는 기관은?" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="rqBack">뒷면 — 답</label>
+        <input class="inp" id="rqBack" type="text" placeholder="미토콘드리아" autocomplete="off">
+      </div>
+      <div class="btn-group"><button class="btn btn-primary" id="rqAdd" type="button">카드 넣기</button></div>
+      <div class="hint">새 카드는 0번 상자에 들어가 오늘 바로 복습 대상이 됩니다. 입력하는 대로 이 브라우저에 저장됩니다.</div>
+    </section>
+
+    <section class="card">
+      <h2>목록 붙여넣기</h2>
+      <div class="field">
+        <label for="rqBulk">한 줄에 카드 하나. 질문과 답을 세로줄(|)로 나눕니다. 위에서 고른 과목이 모두에 적용됩니다.</label>
+        <textarea class="inp" id="rqBulk" rows="4" placeholder="삼투 | 반투막을 통해 물이 이동하는 현상
+체세포 분열 | 같은 세포 두 개로 나뉘는 것"></textarea>
+      </div>
+      <div class="btn-group"><button class="btn btn-sm" id="rqBulkAdd" type="button">이 줄들 추가</button></div>
+    </section>
+
+    <section class="card">
+      <h2>간격이 정해지는 방식</h2>
+      <table class="tbl"><tbody><tr><td><b>1번 상자</b></td><td class="r">1일</td></tr><tr><td><b>2번 상자</b></td><td class="r">3일</td></tr><tr><td><b>3번 상자</b></td><td class="r">7일</td></tr><tr><td><b>4번 상자</b></td><td class="r">14일</td></tr><tr><td><b>5번 상자</b></td><td class="r">30일</td></tr></tbody></table>
+      <div class="note" style="margin-top:14px"><span class="i">i</span><span>1번 상자는 1일, 2번 상자는 3일, 그다음 7·14·30일 뒤에 다시 나옵니다. ‘좋음’은 한 칸, ‘쉬움’은 두 칸 올라가고 ‘다시’는 처음으로 돌아갑니다.</span></div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <h2>오늘</h2>
+      <div class="result">
+        <div class="k">오늘 복습할 카드</div>
+        <div class="v" id="rqDueV">&mdash;</div>
+        <div class="s" id="rqDueS">&mdash;</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">기한 지남</div><div class="v" id="rqOverdue">&mdash;</div><div class="s" id="rqOverdueS">&mdash;</div></div>
+        <div class="kpi"><div class="k">7일 안</div><div class="v" id="rqNext7">&mdash;</div><div class="s" id="rqNext7S">&mdash;</div></div>
+        <div class="kpi"><div class="k">전체 카드</div><div class="v" id="rqTotal">&mdash;</div><div class="s" id="rqTotalS">&mdash;</div></div>
+        <div class="kpi"><div class="k">5번 상자</div><div class="v" id="rqMastered">&mdash;</div><div class="s" id="rqMasteredS">&mdash;</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>앞으로 14일 부하</h2>
+      <div class="days" id="rqDays"></div>
+      <div class="hint">카드가 다시 나오는 날짜별 장수입니다. 하루 몰리는 건 괜찮지만 막대가 벽처럼 서면 한꺼번에 너무 많이 넣은 것입니다.</div>
+    </section>
+  </div>
+</div>
+
+<section class="card" style="margin-top:20px">
+  <h2>지금 복습 <span class="badge" id="rqFilterBadge">&mdash;</span></h2>
+  <div class="row" style="max-width:580px">
+    <div class="field" style="margin-bottom:18px">
+      <label for="rqAsOf">기준일</label>
+      <input class="inp" id="rqAsOf" type="date">
+      <div class="hint">다른 날의 큐를 보려면 날짜를 바꿔 보세요.</div>
+    </div>
+    <div class="field" style="margin-bottom:18px">
+      <label for="rqFilter">과목</label>
+      <select class="inp" id="rqFilter"></select>
+    </div>
+  </div>
+  <div id="rqQueue"></div>
+</section>
+
+<section class="card" style="margin-top:20px">
+  <h2>과목별 현황</h2>
+  <div class="scrollx">
+    <table class="tbl">
+      <thead><tr><th>과목</th><th class="r">카드</th><th class="r">오늘 복습</th>
+      <th class="r">평균 상자</th><th class="r">복습 횟수</th></tr></thead>
+      <tbody id="rqLib"></tbody>
+    </table>
+  </div>
+  <div class="note" style="margin-top:16px"><span class="i">i</span><span><b>핵심은 큐입니다.</b> 카드는 예정된 날에만 나오므로, 카드 마흔 장도 시험 전날 오후가 아니라 하루 몇 분이면 됩니다. 잊어버린 카드를 다시 보는 것이 기억을 되살리는 일입니다 — 간격은 시험이 아닙니다.</span></div>
+</section>
+
+
+<section class="card noprint">
+  <h2>백업 · 인쇄 · 초기화</h2>
+  <div class="btn-group">
+    <button class="btn btn-sm" id="exportBtn" type="button">JSON 백업 내보내기</button>
+    <label class="btn btn-sm" for="importBtn">백업 가져오기</label>
+    <input class="sr" id="importBtn" type="file" accept="application/json,.json">
+    <button class="btn btn-sm" id="copyBtn" type="button">요약 복사</button>
+    <button class="btn btn-sm" id="printBtn" type="button">인쇄 / PDF로 저장</button>
+    <button class="btn btn-sm" id="resetBtn" type="button">예시로 되돌리기</button>
+  </div>
+  <div class="hint" id="savedAt">아직 저장된 내용이 없습니다 &mdash; 모든 입력은 이 브라우저에만 저장됩니다.</div>
+  <div class="hint">백업은 작은 <code>.json</code> 파일입니다. 다른 파일과 함께 두었다가 다른 컴퓨터에서 가져오면 그대로 복원됩니다.</div>
+</section>
+
+</div>
+
+<section class="printonly printdoc" id="printDoc"></section>
+
+<footer class="foot"><span><b>스터디 플래너 · 망각곡선 복습 · 시험 성적 키트</b> v1.0 &middot; 인터넷 없이 작동 &middot; 입력한 내용은 이 컴퓨터를 벗어나지 않습니다</span><span>&copy; 2026</span></footer>
+</div>
+<script>
+var CFG={"app": "StudyExamKit", "prefix": "studyexam", "themeKey": "studyExam.theme"};
+var L={"v_offline": "v1.0 &middot; 오프라인", "all_tools": "&larr; 전체 도구", "theme_dark": "다크 모드로 전환", "theme_light": "라이트 모드로 전환", "backup_h2": "백업 · 인쇄 · 초기화", "export_btn": "JSON 백업 내보내기", "import_btn": "백업 가져오기", "copy_btn": "요약 복사", "print_btn": "인쇄 / PDF로 저장", "reset_btn": "예시로 되돌리기", "saved_note": "아직 저장된 내용이 없습니다 &mdash; 모든 입력은 이 브라우저에만 저장됩니다.", "backup_hint": "백업은 작은 <code>.json<\/code> 파일입니다. 다른 파일과 함께 두었다가 다른 컴퓨터에서 가져오면 그대로 복원됩니다.", "copy_ok": "클립보드에 복사했습니다", "copy_fail": "복사하지 못했습니다 — 직접 선택해 복사해 주세요", "export_ok": "백업 파일을 저장했습니다", "export_fail": "이 브라우저에서 파일을 만들지 못했습니다", "import_ok": "백업 파일에서 복원했습니다", "err_json": "JSON 파일이 아닙니다", "err_read": "파일을 읽지 못했습니다", "err_noFile": "선택한 파일이 없습니다", "err_app": "다른 제품의 파일입니다", "err_tool": "이 백업은 키트의 다른 도구 것입니다", "err_shape": "이 도구에 맞는 백업이 아닙니다", "saved": "이 브라우저에 저장됨", "reset_ok": "예시 값으로 되돌렸습니다", "confirm_reset": "이 도구의 내용을 모두 예시 값으로 바꿀까요? 남길 내용이 있으면 먼저 백업을 내려받으세요.", "rq_eyebrow": "1/4 · 복습 큐", "rq_h1": "망각곡선 복습 큐", "rq_lede": "한 번 적어 둔 카드가 1·3·7·14·30일 간격으로 다시 나옵니다. 오늘 복습할 카드만 큐에 모입니다.", "rq_add_h2": "카드 추가", "rq_subject": "과목", "rq_subject_ph": "예: 생물", "rq_front": "앞면 — 질문", "rq_front_ph": "세포 호흡이 일어나는 기관은?", "rq_back": "뒷면 — 답", "rq_back_ph": "미토콘드리아", "rq_add_btn": "카드 넣기", "rq_add_hint": "새 카드는 0번 상자에 들어가 오늘 바로 복습 대상이 됩니다. 입력하는 대로 이 브라우저에 저장됩니다.", "rq_added": "카드를 넣었습니다", "rq_need_front": "질문을 먼저 적어 주세요", "rq_bulk_h2": "목록 붙여넣기", "rq_bulk_hint": "한 줄에 카드 하나. 질문과 답을 세로줄(|)로 나눕니다. 위에서 고른 과목이 모두에 적용됩니다.", "rq_bulk_ph": "삼투 | 반투막을 통해 물이 이동하는 현상\n체세포 분열 | 같은 세포 두 개로 나뉘는 것", "rq_bulk_btn": "이 줄들 추가", "rq_bulk_ok": "{n}장을 넣었습니다", "rq_bulk_none": "쓸 수 있는 줄이 없습니다 — 한 줄에 질문 | 답 형태로 적어 주세요", "rq_today_h2": "오늘", "rq_hero_k": "오늘 복습할 카드", "rq_hero_s": "{due}장 복습 · {over}장 기한 지남", "rq_k_overdue": "기한 지남", "rq_k_next7": "7일 안", "rq_k_total": "전체 카드", "rq_k_mastered": "5번 상자", "rq_s_overdue": "{n}장 밀려 있음", "rq_s_next7": "{n}장 예정", "rq_s_total": "{m}과목 · {n}장", "rq_s_mastered": "{n}장 최장 간격", "rq_forecast": "앞으로 14일 부하", "rq_forecast_hint": "카드가 다시 나오는 날짜별 장수입니다. 하루 몰리는 건 괜찮지만 막대가 벽처럼 서면 한꺼번에 너무 많이 넣은 것입니다.", "rq_asof": "기준일", "rq_asof_hint": "다른 날의 큐를 보려면 날짜를 바꿔 보세요.", "rq_queue_h2": "지금 복습", "rq_filter": "과목", "rq_all": "전체 과목", "rq_none": "오늘 복습할 카드가 없습니다.", "rq_none_hint": "위에서 카드를 추가하거나 내일 다시 오세요. 나중에 예정된 카드는 14일 부하에 잡혀 있습니다.", "rq_show": "답 보기", "rq_hide": "답 가리기", "rq_again": "다시", "rq_good": "좋음", "rq_easy": "쉬움", "rq_again_hint": "1일 뒤 다시", "rq_good_hint": "한 칸 위로", "rq_easy_hint": "두 칸 위로", "rq_box": "{n}번 상자", "rq_due": "예정", "rq_due_today": "오늘", "rq_late": "{n}일 지남", "rq_reviewed": "복습 완료 · 다음은 {date}", "rq_remove": "카드 삭제", "rq_library_h2": "과목별 현황", "rq_col_subject": "과목", "rq_col_cards": "카드", "rq_col_due": "오늘 복습", "rq_col_box": "평균 상자", "rq_col_reviews": "복습 횟수", "rq_intervals_h2": "간격이 정해지는 방식", "rq_days_n": "{n}일", "rq_days_one": "{n}일", "rq_new": "새 카드", "rq_late_one": "{n}일 지남", "rq_intervals_hint": "1번 상자는 1일, 2번 상자는 3일, 그다음 7·14·30일 뒤에 다시 나옵니다. ‘좋음’은 한 칸, ‘쉬움’은 두 칸 올라가고 ‘다시’는 처음으로 돌아갑니다.", "rq_note": "<b>핵심은 큐입니다.<\/b> 카드는 예정된 날에만 나오므로, 카드 마흔 장도 시험 전날 오후가 아니라 하루 몇 분이면 됩니다. 잊어버린 카드를 다시 보는 것이 기억을 되살리는 일입니다 — 간격은 시험이 아닙니다.", "rq_print_h1": "오늘의 복습 시트", "rq_print_foot": "이 날짜에 복습할 카드 목록입니다. 체크란에 표시하며 쓰세요. 스터디·시험 오프라인 키트 v1.0.", "rq_print_tick": "완료", "rq_print_col_front": "질문", "rq_print_col_back": "답", "rq_print_col_subject": "과목", "rq_sum_h": "스터디·시험 — 복습 큐", "rq_sum_due": "오늘 복습: {n}장", "rq_sum_total": "전체: {m}과목 {n}장", "rq_sum_next": "7일 안: {n}장", "ex_eyebrow": "2/4 · 시험 카운트다운", "ex_h1": "시험 카운트다운 &amp; 출제범위 진도", "ex_lede": "남은 날, 실제로 끝낸 범위, 제때 끝내려면 하루에 몇 개를 해야 하는지, 그리고 지금 실제 속도까지 한 화면에서.", "ex_exam_h2": "시험", "ex_which": "보고 있는 시험", "ex_name": "시험 이름", "ex_name_ph": "예: 생물 중간고사", "ex_date": "시험 날짜", "ex_start": "준비 시작일", "ex_capacity": "하루에 소화할 수 있는 주제 수", "ex_add_exam": "시험 추가", "ex_remove_exam": "이 시험 삭제", "ex_subjects_h2": "출제범위", "ex_subject_list_h2": "과목 한눈에", "ex_countdown_h2": "카운트다운", "ex_new_name": "새 시험", "ex_last_exam": "시험은 하나 이상 남겨 두세요", "ex_blank_hint": "과목별 주제 수, 끝낸 수, 시험에서의 비중(있는 경우)을 적으세요.", "ex_col_subject": "과목·주제", "ex_col_total": "전체", "ex_col_done": "완료", "ex_col_weight": "비중 %", "ex_col_left": "남은", "ex_col_need": "하루 필요", "ex_col_progress": "진도", "ex_add_row": "과목 추가", "ex_hero_k": "시험까지 남은 날", "ex_hero_s": "{date} · 주제 {n}개 남음", "ex_k_left": "남은 주제", "ex_k_need": "하루 필요량", "ex_k_pace": "지금 속도", "ex_k_finish": "이 속도면", "ex_s_left": "전체 {n}개 중", "ex_s_need": "제때 끝내려면", "ex_s_pace": "지금까지 하루 평균", "ex_s_finish": "예상 완료일", "ex_progress": "출제범위 진행", "ex_weighted": "비중 반영 진행", "ex_badge_fine": "제때 가능", "ex_badge_tight": "빠듯함", "ex_badge_behind": "밀림", "ex_badge_done": "완료", "ex_badge_past": "시험 지남", "ex_badge_nodate": "날짜 없음", "ex_note_need": "남은 {d}일 동안 하루 {n}개가 필요합니다.", "ex_note_cap_ok": "하루 {c}개까지 가능하다고 했으니 맞습니다.", "ex_note_cap_over": "하루 {c}개까지 가능하다고 했으니 매일 {g}개씩 모자랍니다.", "ex_note_past": "시험 날짜가 지났습니다. 날짜를 바꾸거나 다음 시험을 새로 추가하세요.", "ex_note_done": "모든 주제가 완료로 표시되어 있습니다. 지금 필요한 것은 진도가 아니라 복습입니다.", "ex_note_nodate": "먼저 시험 날짜를 정하세요 — 나머지 계산은 모두 그 날짜를 기준으로 합니다.", "ex_note_nostart": "준비 시작일을 넣으면 실제 속도를 볼 수 있습니다.", "ex_note_pace": "속도는 준비 시작일부터 오늘까지로 계산합니다.", "ex_nodate_hero": "—", "ex_print_h1": "출제범위 진도", "ex_print_foot": "진도는 입력한 출제범위 대비 완료로 표시한 주제 수입니다. 스터디·시험 오프라인 키트 v1.0.", "ex_sum_h": "스터디·시험 — {name}", "ex_sum_line": "{d}일 남음 · {p} 완료 · {n}개 남음 · 하루 {need}개", "ex_sum_noexam": "선택된 시험이 없습니다", "ex_days": "{n}일", "ex_day_one": "{n}일", "ex_same_day": "오늘", "ex_past": "{n}일 전", "ex_subject_none": "아직 과목이 없습니다.", "ex_subject_need": "하루 {n}개", "ex_topic_done": "{a} / {b}", "hr_eyebrow": "3/4 · 공부 시간", "hr_h1": "공부 시간 기록 &amp; 과목별 분석", "hr_lede": "실제로 공부한 시간을 기록하고, 목표 대비 이번 주, 과목별로 시간이 어디로 갔는지, 꾸준히 앉아 있는 날을 확인합니다.", "hr_add_h2": "세션 기록", "hr_date": "날짜", "hr_subject": "과목", "hr_subject_ph": "예: 통계학", "hr_minutes": "분", "hr_focus": "집중도", "hr_note_ph": "메모 (선택)", "hr_add_btn": "기록 추가", "hr_added": "기록을 추가했습니다", "hr_need_min": "공부한 시간(분)을 적어 주세요", "hr_target": "하루 목표(분)", "hr_target_h2": "하루 목표", "hr_week_h2": "주간 진행", "hr_today": "오늘", "hr_target_hint": "이번 주는 이 값의 일곱 배를 기준으로 봅니다.", "hr_f1": "1 · 집중 안 됨", "hr_f2": "2 · 가벼움", "hr_f3": "3 · 보통", "hr_f4": "4 · 좋음", "hr_f5": "5 · 완전 몰입", "hr_hero_k": "이번 주", "hr_hero_s": "{t} 중 {h} · 목표의 {p}", "hr_k_today": "오늘", "hr_k_avg": "하루 평균", "hr_k_streak": "연속 기록", "hr_k_focus": "평균 집중도", "hr_s_today": "목표 {t} 중", "hr_s_avg": "공부한 날 기준", "hr_s_streak": "일 연속", "hr_s_focus": "5점 만점", "hr_days_h2": "최근 14일", "hr_days_hint": "막대 높이는 공부한 분, 아래 글자는 요일과 그날 합계입니다.", "hr_subject_h2": "시간이 간 곳", "hr_col_subject": "과목", "hr_col_sessions": "횟수", "hr_col_hours": "시간", "hr_col_share": "비중", "hr_col_share_bar": "&nbsp;", "hr_col_focus": "집중도", "hr_log_h2": "기록 목록", "hr_col_date": "날짜", "hr_col_min": "분", "hr_col_note": "메모", "del_row": "삭제", "hr_none": "아직 기록이 없습니다. 추가하면 여기에 쌓입니다.", "hr_csv": "CSV 내려받기", "hr_csv_ok": "CSV 파일을 저장했습니다", "hr_csv_empty": "내려받을 기록이 없습니다", "hr_print_h1": "공부 기록", "hr_print_foot": "입력한 세션 그대로입니다. 스터디·시험 오프라인 키트 v1.0.", "hr_note": "<b>정직한 단위는 분입니다.<\/b> 두 시간을 앉아 있어도 세 번 방해받았다면 집중한 50분보다 적습니다. 그래서 시간 옆에 집중도를 함께 적습니다. 두 숫자는 기분을 상하게 하려는 것이 아니라, 어떤 과목에 더 나은 시간대를 줘야 하는지 보여 주기 위한 것입니다.", "hr_streak_note": "연속 기록은 하루에 한 세션이라도 있으면 이어집니다. 아직 끝나지 않은 오늘은 기록을 끊지 않습니다.", "hr_sum_h": "스터디·시험 — 공부 시간", "hr_sum_week": "이번 주: {t} 중 {h} ({p})", "hr_sum_streak": "연속 {n}일 · 평균 집중도 {f}/5", "hr_hours": "{h}시간", "hr_share": "{p}", "gr_eyebrow": "4/4 · 성적", "gr_h1": "가중 성적 &amp; 목표 점수 계산기", "gr_lede": "이미 채점된 과제는 가중치대로 반영되어 있습니다. 남은 것은 하나 — 아직 채점되지 않은 항목에서 몇 점을 받아야 원하는 최종 점수에 닿는가입니다.", "gr_comp_h2": "평가 항목", "gr_col_name": "항목", "gr_col_weight": "가중치 %", "gr_col_score": "점수", "gr_col_max": "만점", "gr_col_pct": "백분율", "gr_col_contrib": "기여", "gr_col_status": "상태", "gr_add": "항목 추가", "gr_blank_hint": "아직 채점되지 않은 항목은 점수를 비워 두세요. 목표 계산은 바로 그 항목들을 위한 것입니다.", "gr_target": "목표 최종 점수", "gr_target_h2": "목표", "gr_target_h2_result": "결과", "gr_target_hint": "최종으로 받고 싶은 점수입니다. 90은 아래 기준의 A입니다.", "gr_final_k": "최종 점수", "gr_whatif_col": "남은 항목 평균", "gr_hero_k": "남은 항목에서 필요한 평균", "gr_hero_s": "성적의 {w}%가 아직 비어 있습니다", "gr_k_current": "지금까지 점수", "gr_k_remaining": "남은 비중", "gr_k_final": "그 점수를 받으면", "gr_k_max": "최고 가능 점수", "gr_s_current": "성적의 {w}% 기준", "gr_s_remaining": "{n}개 항목 미채점", "gr_s_final": "목표 점수", "gr_s_max": "남은 항목 만점 기준", "gr_secured": "이미 확보", "gr_secured_s": "나머지가 0점이어도", "gr_impossible": "도달 불가", "gr_impossible_s": "남은 항목에서 {n}%가 필요합니다", "gr_whatif": "남은 항목 평균이", "gr_whatif_hint": "미채점 항목에서 이 평균을 받으면 최종 점수가 어떻게 되는지.", "gr_final": "최종", "gr_grade_h2": "등급 기준", "gr_letter": "등급", "gr_from": "이상", "gr_none": "위에서 첫 항목을 추가하세요.", "gr_status_open": "미채점", "gr_status_done": "채점됨", "gr_note": "<b>가중치는 점수가 아니라 비중입니다.<\/b> 30% 비중의 기말고사 92점은 30% 비중의 과제 평균 92점과 같은 기여를 합니다. 가중치 합이 100이 아니어도 입력한 값으로 나누어 계산하고, 합계를 알려 드립니다.", "gr_note2": "재시험, 최저 점수 제외, 상대평가 보정은 계산하지 않습니다 — 강의계획서로 확인하세요.", "gr_weight_total": "가중치 합계 {n}%", "gr_weight_warn": "가중치 합계가 {n}%입니다 — 100이 아닙니다", "gr_print_h1": "성적과 목표", "gr_print_foot": "채점된 항목의 가중 평균과 남은 항목에서 필요한 평균입니다. 스터디·시험 오프라인 키트 v1.0.", "gr_sum_h": "스터디·시험 — 성적", "gr_sum_line": "{w}% 기준 {c}점 · 남은 {rw}%에서 {r}점이면 최종 {t}점", "gr_sum_secured": "최종 {t}점은 이미 확보", "gr_sum_impossible": "최종 {t}점은 남은 항목에서 {r}점이 필요해 불가능합니다", "gr_pts": "{n}%", "idx_eyebrow": "4종 · 계획 · 복습 · 기록 · 계산", "idx_h1": "지금 굴러가는 학기를 위한 작은 도구 네 개.", "idx_lede": "남은 날이 며칠인지, 오늘 복습할 카드가 무엇인지, 시간이 실제로 어떻게 갔는지, 기말에서 몇 점이 필요한지. 도구마다 HTML 파일 하나이고 브라우저에서 바로 열립니다 — 회원가입도, 서버도, 이 컴퓨터를 벗어나는 것도 없습니다.", "idx_inside": "구성", "idx_t1": "망각곡선 복습 큐", "idx_p1": "내가 만든 카드를 1·3·7·14·30·60일 간격으로. 오늘의 큐와 14일 부하 예측까지.", "idx_t2": "시험 카운트다운 &amp; 출제범위 진도", "idx_p2": "남은 날, 남은 주제, 제때 끝내려면 하루 몇 개인지, 그리고 지금 실제 속도.", "idx_t3": "공부 시간 &amp; 과목별 분석", "idx_p3": "하루 목표가 있는 세션 기록. 주간 진행, 과목별 시간, 바쁜 하루에도 끊기지 않는 연속 기록.", "idx_t4": "가중 성적 &amp; 목표 점수", "idx_p4": "가중치가 반영된 현재 성적과, 아직 채점되지 않은 항목에서 필요한 정확한 평균.", "idx_open": "열기 &rarr;", "idx_how": "이렇게 씁니다", "idx_step1_t": "시험 날짜부터", "idx_step1_b": "카운트다운 도구에 시험 날짜와 출제범위를 넣으세요. 하루 필요량, 속도, 밀렸는지 여부가 모두 그 날짜에서 나옵니다.", "idx_step2_t": "공부하면서 카드 만들기", "idx_step2_b": "카드마다 질문 하나, 답 하나. 목록으로 붙여넣어도 됩니다. 오늘 무엇을 볼지는 큐가 정합니다.", "idx_step3_t": "시간은 정직하게", "idx_step3_b": "그만 앉은 순간 분과 집중도를 적으세요. 이번 주는 이상적인 한 주가 아니라 정한 하루 목표와 비교합니다.", "idx_step4_t": "백업해 두기", "idx_step4_b": "도구마다 작은 JSON 파일로 내보낼 수 있습니다. 다른 파일과 함께 두었다가 다른 컴퓨터에서 가져오세요 — 데이터는 오직 브라우저 저장소에만 있습니다.", "idx_good": "알아 두면 좋은 것", "idx_good1": "<b>인터넷 없이 작동합니다.<\/b> 폴더를 바탕화면, USB, 클라우드에 두어도 인터넷을 끈 상태에서 그대로 열립니다.", "idx_good2": "<b>입력한 값은 내 것입니다.<\/b> CDN도, 폰트 서버도, 분석 도구도, 어떤 요청도 없습니다. 입력한 내용은 내 브라우저에만 저장됩니다.", "idx_good3": "<b>고쳐 쓸 수 있습니다.<\/b> 파일은 주석이 달린 평범한 HTML·CSS·JavaScript입니다. 색, 문구, 간격을 바꾸세요. 허용 범위는 LICENSE.txt에 있습니다.", "idx_which": "무엇이 궁금할 때 어느 도구", "idx_q1": "&ldquo;며칠 남았지?&rdquo;", "idx_q2": "&ldquo;오늘 뭘 복습하지?&rdquo;", "idx_q3": "&ldquo;내가 공부를 충분히 하고 있나?&rdquo;", "idx_q4": "&ldquo;기말에서 몇 점 받아야 하지?&rdquo;", "idx_q5": "&ldquo;어느 과목이 내 주를 잡아먹고 있지?&rdquo;", "idx_not": "이 키트가 아닌 것", "idx_not1": "<b>플래시카드 앱이 아닙니다.<\/b> 계정도, 동기화도, 휴대폰 앱도 없습니다. 카드는 입력한 브라우저에 있고, 옮길 때는 JSON 백업을 씁니다.", "idx_not2": "<b>시간표가 아닙니다.<\/b> 언제 공부할지 정해 주지는 않고, 세운 계획이 한 주를 견디는지 보여 줍니다.", "idx_not3": "<b>공식 성적표가 아닙니다.<\/b> 기록은 학교 시스템에 있습니다. 이것은 입력한 숫자로 계산한 것일 뿐이고, 등급 규칙은 과목마다 다릅니다.", "idx_not4": "<b>구독이 아닙니다.<\/b> 한 번 내려받으면 로그인도, 업데이트 확인도 없습니다. 지원이 끝나도 작동은 멈추지 않습니다.", "idx_foot_left": "<b>스터디·시험 오프라인 키트<\/b> v1.0 &middot; 인터넷 없이 작동", "idx_foot_right": "파일 하나짜리 HTML &middot; CDN 없음 &middot; 추적 없음", "idx_badge": "도구 4종 &middot; 수험생·자격증·대학생", "idx_glance": "한눈에", "idx_g_review": "오늘 복습", "idx_g_exam": "다음 시험까지", "idx_g_week": "이번 주 공부", "idx_g_grade": "남은 항목 필요 점수", "idx_g_review_s": "카드 {n}장", "idx_g_week_s": "하루 목표 {n}분", "idx_g_grade_s": "성적의 {n}%가 미채점", "idx_g_grade_s2": "모두 채점됨", "idx_not_started": "아직 시작 안 함", "idx_export_all": "도구 네 개 한꾸번에 백업", "idx_import_all": "백업 가져오기", "idx_backup_hint": "도구 네 개의 내용을 한 파일로 내려받습니다. 도구마다 자기 백업 막대에서 따로 백업할 수도 있습니다.", "idx_all_ok": "네 도구에 모두 복원했습니다", "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], "dows": ["월", "화", "수", "목", "금", "토", "일"], "dateStyle": "kr", "clock24": true, "locale": "ko-KR", "cur": "KRW"};
+var KIT=(function(){
+  var PAD=function(n){return (n<10?'0':'')+n;};
+  var CUR={USD:{sym:'$',dec:2},EUR:{sym:'\u20ac',dec:2},GBP:{sym:'\u00a3',dec:2},
+           CAD:{sym:'CA$',dec:2},AUD:{sym:'A$',dec:2},KRW:{sym:'\u20a9',dec:0},
+           JPY:{sym:'\u00a5',dec:0}};
+  /* ---------------- numbers ---------------- */
+  function zeroOf(c){return (CUR[c]||CUR.USD).dec===0;}
+  function group(v,d){
+    v=Number(v); if(!isFinite(v)) v=0;
+    var s=Math.abs(v).toFixed(d), p=s.split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (v<0?'-':'')+p.join('.');
+  }
+  function money(v,c){
+    c=c||(L.cur||'USD'); v=Number(v); if(!isFinite(v)) v=0;
+    var o=CUR[c]||CUR.USD;
+    return (v<0?'-':'')+o.sym+group(Math.abs(v),o.dec);
+  }
+  function inMoney(v,c){v=Number(v); if(!isFinite(v)) v=0; return Math.abs(v-Math.round(v))<1e-9?group(v,0):group(v,CUR[c].dec);}
+  function num(v,d){v=Number(v); if(!isFinite(v)) return '\u2014'; return group(v,d==null?0:d);}
+  function pct(v,d){v=Number(v); if(!isFinite(v)) return '\u2014'; return v.toFixed(d==null?0:d)+'%';}
+  function signed(v,d,c){v=Number(v)||0; var s=money(Math.abs(v),c); return (v>0?'+':(v<0?'\u2212':''))+s;}
+  function clamp(v,a,b){v=Number(v); if(!isFinite(v)) v=a; return Math.min(b,Math.max(a,v));}
+  function round(v,d){var f=Math.pow(10,d==null?0:d); return Math.round((Number(v)||0)*f)/f;}
+  function symOf(c){return (CUR[c]||CUR.USD).sym;}
+  /* ---------------- dates: local, never UTC ---------------- */
+  function iso(d){return d.getFullYear()+'-'+PAD(d.getMonth()+1)+'-'+PAD(d.getDate());}
+  function today(){return iso(new Date());}
+  function parse(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());
+    if(!m) return new Date(NaN);
+    return new Date(+m[1],+m[2]-1,+m[3]);
+  }
+  function valid(s){return !isNaN(parse(s).getTime());}
+  function addDays(s,n){var d=parse(s); if(isNaN(d.getTime())) return s; d.setDate(d.getDate()+n); return iso(d);}
+  function diffDays(a,b){if(!valid(a)||!valid(b)) return 0; return Math.round((parse(b)-parse(a))/86400000);}
+  function dow(s){if(!valid(s)) return 0; return (parse(s).getDay()+6)%7;}
+  function weekStart(s){return addDays(s,-dow(s));}
+  function fmt(s,style){
+    if(!valid(s)) return '';
+    var d=parse(s), m=d.getMonth(), day=d.getDate(), y=d.getFullYear(), w=dow(s);
+    var kr=(L.dateStyle==='kr');
+    if(style==='short') return kr?(m+1)+'\uc6d4 '+day+'\uc77c':L.months[m]+' '+day;
+    if(style==='day') return kr?(m+1)+'\uc6d4 '+day+'\uc77c ('+L.dows[w]+')':L.dows[w]+' '+day+' '+L.months[m];
+    if(style==='long') return kr?y+'\ub144 '+(m+1)+'\uc6d4 '+day+'\uc77c':L.months[m]+' '+day+', '+y;
+    if(style==='month') return kr?y+'\ub144 '+(m+1)+'\uc6d4':L.months[m]+' '+y;
+    if(style==='weekday') return L.dows[w];
+    if(style==='nodow') return kr?(m+1)+'/'+day:day+' '+L.months[m];
+    return kr?y+'. '+PAD(m+1)+'. '+PAD(day):y+'-'+PAD(m+1)+'-'+PAD(day);
+  }
+  /* ---------------- clock time ---------------- */
+  function toMin(s){
+    var m=/^(\d{1,2}):(\d{2})$/.exec(String(s==null?'':s).trim());
+    if(!m) return null;
+    var h=+m[1], mi=+m[2];
+    if(h>23||mi>59) return null;
+    return h*60+mi;
+  }
+  function clock(mins){
+    var m=Math.round(Number(mins));
+    if(!isFinite(m)) return '\u2014';
+    var wrapped=((m%1440)+1440)%1440;
+    var h=Math.floor(wrapped/60), mi=wrapped%60;
+    if(L.clock24) return PAD(h)+':'+PAD(mi);
+    var ap=h<12?'AM':'PM', hh=h%12; if(hh===0) hh=12;
+    return hh+':'+PAD(mi)+' '+ap;
+  }
+  function durTxt(mins){
+    var m=Math.round(Number(mins)||0), sign=(m<0?'-':''); m=Math.abs(m);
+    if(m<60) return sign+m+(L.dateStyle==='kr'?'\ubd84':'m');
+    var h=Math.floor(m/60), mi=m%60;
+    if(L.dateStyle==='kr') return sign+h+'\uc2dc\uac04'+(mi?' '+mi+'\ubd84':'');
+    return sign+h+'h'+(mi?' '+mi+'m':'');
+  }
+  /* ---------------- storage ---------------- */
+  function load(key,fb){
+    try{var raw=localStorage.getItem(key); if(!raw) return fb; var o=JSON.parse(raw); return (o&&typeof o==='object')?o:fb;}catch(e){return fb;}
+  }
+  function save(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));return true;}catch(e){return false;}}
+  function drop(key){try{localStorage.removeItem(key);}catch(e){}}
+  /* ---------------- dom ---------------- */
+  function $(id){return document.getElementById(id);}
+  function valOf(el){
+    if(!el) return 0;
+    var n=parseFloat(String(el.value==null?'':el.value).replace(/[,\s\u20a9\u20ac\u00a3$]/g,''));
+    return isFinite(n)?n:0;
+  }
+  function val(id){return valOf($(id));}
+  function str(id){var el=$(id); return el?String(el.value==null?'':el.value):'';}
+  function setVal(id,v){var el=$(id); if(el) el.value=(v==null?'':v);}
+  function txt(id,s){var el=$(id); if(el) el.textContent=s;}
+  function html(id,s){var el=$(id); if(el) el.innerHTML=s;}
+  function on(ids,fn){
+    [].concat(ids).forEach(function(id){
+      var el=$(id); if(!el) return;
+      el.addEventListener('input',fn); el.addEventListener('change',fn);
+    });
+  }
+  function each(list,fn){for(var i=0;i<(list?list.length:0);i++) fn(list[i],i);}
+  function delegate(box,ev,fn){
+    if(!box||!box.addEventListener) return;
+    box.addEventListener(ev,function(e){
+      var t=e.target;
+      while(t&&t!==box&&!(t.getAttribute&&t.getAttribute('data-f'))) t=t.parentNode;
+      if(t&&t.getAttribute&&t.getAttribute('data-f')) fn(t,e);
+    });
+  }
+  function toast(msg){
+    var t=$('toast');
+    if(!t){t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t);}
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},2400);
+  }
+  function copy(text){
+    var done=function(){toast(L.copy_ok);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy'); done();}catch(e){toast(L.copy_fail);}
+      if(ta.parentNode) ta.parentNode.removeChild(ta);
+    }
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  /* {name} placeholders in L strings */
+  function fill(t,o){
+    return String(t==null?'':t).replace(/\{(\w+)\}/g,function(_,k){return (o&&o[k]!=null)?String(o[k]):'';});
+  }
+  function csv(rows){
+    function q(v){
+      var s=String(v==null?'':v);
+      return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+    }
+    return rows.map(function(r){return r.map(q).join(',');}).join('\r\n');
+  }
+  /* ---------------- files ---------------- */
+  function download(name,text,type){
+    try{
+      var blob=new Blob([text],{type:type||'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download=name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){try{URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a);}catch(e){}},800);
+      return true;
+    }catch(e){toast(L.export_fail); return false;}
+  }
+  function exportJSON(tool,data){
+    var payload={app:CFG.app,version:1,tool:tool,exportedAt:new Date().toISOString(),data:data};
+    var ok=download(CFG.prefix+'-'+tool+'-'+today()+'.json',JSON.stringify(payload,null,2));
+    if(ok) toast(L.export_ok);
+    return ok;
+  }
+  function readFile(file,cb){
+    if(!file){cb(null,L.err_noFile); return;}
+    var r=new FileReader();
+    r.onload=function(){
+      var o=null;
+      try{o=JSON.parse(String(r.result||''));}catch(e){cb(null,L.err_json); return;}
+      if(!o||typeof o!=='object'){cb(null,L.err_json); return;}
+      cb(o,null);
+    };
+    r.onerror=function(){cb(null,L.err_read);};
+    try{r.readAsText(file);}catch(e){cb(null,L.err_read);}
+  }
+  function pickFile(inputId,cb){
+    var input=$(inputId); if(!input) return;
+    input.addEventListener('change',function(){
+      var f=input.files&&input.files[0];
+      readFile(f,cb);
+      try{input.value='';}catch(e){}
+    });
+  }
+  function unwrap(o,tool){
+    if(!o||typeof o!=='object') return {data:null,err:L.err_json};
+    if(o.app&&o.app!==CFG.app) return {data:null,err:L.err_app};
+    var d=(o.data&&typeof o.data==='object')?o.data:o;
+    if(o.tool&&tool&&o.tool!=='all'&&o.tool!==tool) return {data:null,err:L.err_tool};
+    return {data:d,err:null};
+  }
+  /* ---------------- theme ---------------- */
+  var ICON_MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>';
+  var ICON_SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
+  function theme(){
+    var root=document.documentElement, btn=$('themeBtn');
+    /* the head script sets this before paint; repeat it here in case that first
+       read of localStorage was refused (some browsers on file://), so the page
+       never comes back light while the user chose dark */
+    try{
+      var saved=localStorage.getItem(CFG.themeKey);
+      if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved);
+    }catch(e){}
+    function paint(){
+      var dark=root.getAttribute('data-theme')==='dark';
+      if(btn){
+        btn.setAttribute('aria-pressed',dark?'true':'false');
+        btn.title=dark?L.theme_light:L.theme_dark;
+        btn.innerHTML=(dark?ICON_SUN:ICON_MOON)+'<span class="sr">'+(dark?L.theme_light:L.theme_dark)+'</span>';
+      }
+    }
+    if(btn) btn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem(CFG.themeKey,next);}catch(e){}
+      paint();
+    });
+    paint();
+  }
+  function stamp(){
+    var el=$('savedAt'); if(!el) return;
+    var d=new Date();
+    el.textContent=L.saved+' '+PAD(d.getHours())+':'+PAD(d.getMinutes());
+  }
+  /* standard bottom bar: export / import / copy / print / reset */
+  function wire(cfg){
+    var el=$('exportBtn');
+    if(el) el.addEventListener('click',function(){exportJSON(cfg.tool,cfg.get());});
+    el=$('copyBtn');
+    if(el) el.addEventListener('click',function(){copy(cfg.summary());});
+    el=$('printBtn');
+    if(el) el.addEventListener('click',function(){ if(cfg.beforePrint) cfg.beforePrint(); window.print();});
+    el=$('resetBtn');
+    if(el) el.addEventListener('click',function(){
+      var ok=true;
+      try{ok=window.confirm(L.confirm_reset);}catch(e){ok=true;}
+      if(!ok) return;
+      cfg.reset();
+      toast(L.reset_ok);
+    });
+    pickFile('importBtn',function(o,err){
+      if(err){toast(err); return;}
+      var u=unwrap(o,cfg.tool);
+      if(u.err){toast(u.err); return;}
+      try{cfg.set(u.data); toast(L.import_ok);}
+      catch(e){toast(L.err_shape);}
+    });
+  }
+  return {CUR:CUR,money:money,inMoney:inMoney,num:num,pct:pct,signed:signed,group:group,clamp:clamp,round:round,
+          zeroOf:zeroOf,symOf:symOf,
+          iso:iso,today:today,parse:parse,valid:valid,addDays:addDays,diffDays:diffDays,dow:dow,weekStart:weekStart,fmt:fmt,
+          toMin:toMin,clock:clock,durTxt:durTxt,
+          load:load,save:save,drop:drop,
+          $:$,val:val,valOf:valOf,str:str,setVal:setVal,txt:txt,html:html,on:on,each:each,delegate:delegate,
+          toast:toast,copy:copy,esc:esc,csv:csv,fill:fill,
+          download:download,exportJSON:exportJSON,readFile:readFile,pickFile:pickFile,unwrap:unwrap,
+          theme:theme,stamp:stamp,wire:wire};
+})();
+var EX=[["생물", "세포 호흡이 일어나는 기관은?", "미토콘드리아", 3, -1, 6], ["생물", "체세포 분열의 결과는?", "유전적으로 같은 세포 두 개", 1, 0, 2], ["생물", "삼투를 정의하면?", "반투막을 사이에 두고 용질 농도가 낮은 쪽에서 높은 쪽으로 물이 이동하는 현상", 0, 0, 0], ["화학", "아보가드로 수는?", "1몰당 6.02 × 10²³ 개", 4, 0, 9], ["화학", "25 °C 중성 용액의 pH는?", "7", 5, 22, 12], ["통계", "p값이 뜻하는 것은?", "귀무가설이 참일 때 이만큼 극단적인 데이터가 나올 확률", 2, 3, 4], ["통계", "표준편차와 분산의 차이는?", "표준편차는 분산의 제곱근이며 원래 단위를 가진다", 1, -4, 1], ["한국사", "베스트팔렌 조약 체결 연도는?", "1648년", 0, 0, 0]];
+
+/* ---- Review queue maths (no DOM access: the test suite runs this on its own) ---- */
+var SR={};
+SR.IV=[1,1,3,7,14,30];      /* days until the next review, by the box a card lands in */
+SR.MAX=5;                    /* box 5 = mastered */
+SR.next=function(level,action,today){
+  var lv=Math.max(0,Math.min(SR.MAX,Math.round(Number(level)||0)));
+  var out={level:0,lapse:false,due:today};
+  if(action==='again'){ out.level=0; out.lapse=true; }
+  else if(action==='easy'){ out.level=Math.min(SR.MAX,lv+2); }
+  else { out.level=Math.min(SR.MAX,lv+1); }
+  out.due=KIT.addDays(today,SR.IV[out.level]);
+  return out;
+};
+SR.stats=function(cards,today){
+  var s={total:0,due:0,overdue:0,mastered:0,newCards:0,levelSum:0,reviews:0,next7:0};
+  cards=cards||[];
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i]||{}, lv=Math.max(0,Math.min(SR.MAX,Math.round(Number(c.level)||0)));
+    s.total++;
+    if(KIT.valid(c.due)&&KIT.diffDays(today,c.due)<=0) s.due++;
+    if(KIT.valid(c.due)&&KIT.diffDays(c.due,today)>0) s.overdue++;
+    var gap=KIT.valid(c.due)?KIT.diffDays(today,c.due):0;
+    if(gap>0&&gap<=7) s.next7++;
+    if(lv>=SR.MAX) s.mastered++;
+    if(!(Number(c.reviews)||0)) s.newCards++;
+    s.levelSum+=lv; s.reviews+=Number(c.reviews)||0;
+  }
+  s.avgLevel=s.total?s.levelSum/s.total:0;
+  return s;
+};
+/* Load per day. Day 0 carries everything overdue plus everything due today. */
+SR.forecast=function(cards,today,days){
+  var out=[],i,j;
+  days=Math.max(1,Math.round(Number(days)||14));
+  for(i=0;i<days;i++) out.push({date:KIT.addDays(today,i),count:0});
+  for(j=0;j<(cards||[]).length;j++){
+    var c=cards[j];
+    if(!c||!KIT.valid(c.due)) continue;
+    var k=Math.max(0,KIT.diffDays(today,c.due));
+    if(k<days) out[k].count++;
+  }
+  return out;
+};
+SR.queue=function(cards,today,subject){
+  var out=[],i;
+  for(i=0;i<(cards||[]).length;i++){
+    var c=cards[i];
+    if(!c) continue;
+    if(!KIT.valid(c.due)||KIT.diffDays(today,c.due)>0) continue;
+    if(subject&&subject!=='all'&&c.subject!==subject) continue;
+    out.push(c);
+  }
+  out.sort(function(a,b){
+    if(a.due!==b.due) return a.due<b.due?-1:1;
+    return (Number(a.level)||0)-(Number(b.level)||0);
+  });
+  return out;
+};
+SR.subjects=function(cards,today){
+  var map={},order=[],i;
+  for(i=0;i<(cards||[]).length;i++){
+    var c=cards[i]||{}, name=String(c.subject||'').trim()||'';
+    if(!(name in map)){ map[name]={name:name,cards:0,due:0,levelSum:0,reviews:0}; order.push(name); }
+    var r=map[name];
+    r.cards++;
+    if(KIT.valid(c.due)&&KIT.diffDays(today,c.due)<=0) r.due++;
+    r.levelSum+=Math.max(0,Math.min(SR.MAX,Math.round(Number(c.level)||0)));
+    r.reviews+=Number(c.reviews)||0;
+  }
+  order.sort();
+  var out=[];
+  for(i=0;i<order.length;i++){
+    var o=map[order[i]];
+    o.avgLevel=o.cards?o.levelSum/o.cards:0;
+    out.push(o);
+  }
+  return out;
+};
+
+var KEY=CFG.prefix+'.review.v1';
+var UI={};
+function example(){
+  var t=KIT.today(), out={asOf:t,filter:'all',cards:[]};
+  for(var i=0;i<EX.length;i++){
+    var e=EX[i];
+    out.cards.push({id:'c'+(i+1),subject:e[0],front:e[1],back:e[2],level:e[3],
+      due:KIT.addDays(t,e[4]),reviews:e[5],lapses:0,last:e[5]?KIT.addDays(t,-2):''});
+  }
+  return out;
+}
+function normalise(d){
+  var out={asOf:KIT.today(),filter:'all',cards:[]};
+  if(!d||typeof d!=='object') return out;
+  if(d.filter==='all'||typeof d.filter==='string') out.filter=d.filter||'all';
+  var src=(d.cards&&d.cards.length!==undefined)?d.cards:[];
+  for(var i=0;i<src.length;i++){
+    var c=src[i]||{};
+    if(!String(c.front||'').trim()) continue;
+    out.cards.push({
+      id:String(c.id||('c'+(i+1))),
+      subject:String(c.subject||''),
+      front:String(c.front||''),
+      back:String(c.back||''),
+      level:Math.max(0,Math.min(5,Math.round(Number(c.level)||0))),
+      due:KIT.valid(c.due)?c.due:KIT.today(),
+      reviews:Math.max(0,Math.round(Number(c.reviews)||0)),
+      lapses:Math.max(0,Math.round(Number(c.lapses)||0)),
+      last:KIT.valid(c.last)?c.last:''
+    });
+  }
+  return out;
+}
+function nextId(){
+  var max=0;
+  for(var i=0;i<UI.state.cards.length;i++){
+    var m=/(\d+)$/.exec(String(UI.state.cards[i].id||''));
+    if(m) max=Math.max(max,parseInt(m[1],10));
+  }
+  return 'c'+(max+1);
+}
+function save(){KIT.save(KEY,{cards:UI.state.cards,filter:UI.state.filter});KIT.stamp();}
+function asOf(){return KIT.valid(UI.state.asOf)?UI.state.asOf:KIT.today();}
+
+function queueCard(c){
+  var t=asOf(), late=KIT.diffDays(c.due,t);
+  var dueTxt=(late>1)?KIT.fill(L.rq_late,{n:late})
+           :(late===1?KIT.fill(L.rq_late_one,{n:late})
+           :(late===0?L.rq_due_today:KIT.fmt(c.due,'short')));
+  var shown=!!UI.shown[c.id];
+  return '<article class="qcard" data-id="'+KIT.esc(c.id)+'">'
+    +'<div class="qh"><div class="chips">'
+      +(c.subject?'<span class="badge">'+KIT.esc(c.subject)+'</span> ':'')
+      +'<span class="badge mute">'+(c.level?KIT.fill(L.rq_box,{n:c.level}):L.rq_new)+'</span></div>'
+      +'<div class="small muted nowrap">'+KIT.esc(dueTxt)+'</div></div>'
+    +'<div class="front">'+KIT.esc(c.front)+'</div>'
+    +(shown?('<div class="back">'+KIT.esc(c.back||'\u2014')+'</div>'):'')
+    +'<div class="foot-row">'
+      +'<button class="btn btn-sm" type="button" data-toggle="'+KIT.esc(c.id)+'">'+(shown?L.rq_hide:L.rq_show)+'</button>'
+      +'<button class="btn btn-sm" type="button" data-act="again" data-id="'+KIT.esc(c.id)+'">'+L.rq_again+'</button>'
+      +'<button class="btn btn-sm btn-primary" type="button" data-act="good" data-id="'+KIT.esc(c.id)+'">'+L.rq_good+'</button>'
+      +'<button class="btn btn-sm" type="button" data-act="easy" data-id="'+KIT.esc(c.id)+'">'+L.rq_easy+'</button>'
+      +'<button class="del" type="button" data-del="'+KIT.esc(c.id)+'" aria-label="'+KIT.esc(L.rq_remove)+'">&times;</button>'
+    +'</div></article>';
+}
+
+UI.render=function(){
+  var t=asOf(), st=SR.stats(UI.state.cards,t);
+  KIT.txt('rqDueV',KIT.num(st.due));
+  KIT.txt('rqDueS',KIT.fill(L.rq_hero_s,{due:st.due,over:st.overdue}));
+  KIT.txt('rqOverdue',KIT.num(st.overdue));
+  KIT.txt('rqOverdueS',KIT.fill(L.rq_s_overdue,{n:st.overdue}));
+  KIT.txt('rqNext7',KIT.num(st.next7));
+  KIT.txt('rqNext7S',KIT.fill(L.rq_s_next7,{n:st.next7}));
+  KIT.txt('rqTotal',KIT.num(st.total));
+  var subj=SR.subjects(UI.state.cards,t);
+  KIT.txt('rqTotalS',KIT.fill(L.rq_s_total,{n:st.total,m:subj.length}));
+  KIT.txt('rqMastered',KIT.num(st.mastered));
+  KIT.txt('rqMasteredS',KIT.fill(L.rq_s_mastered,{n:st.mastered}));
+
+  /* 14-day load */
+  var fc=SR.forecast(UI.state.cards,t,14), max=1, i;
+  for(i=0;i<fc.length;i++) max=Math.max(max,fc[i].count);
+  var bars='';
+  for(i=0;i<fc.length;i++){
+    var h=Math.round(fc[i].count/max*100);
+    bars+='<div class="daybar"><div class="n">'+(fc[i].count||'')+'</div>'
+      +'<div class="col" style="height:64px"><i style="height:'+h+'%"></i></div>'
+      +'<div>'+(i===0?L.rq_due_today:KIT.esc(KIT.fmt(fc[i].date,'weekday')))+'</div></div>';
+  }
+  KIT.html('rqDays',bars);
+
+  /* subject filter */
+  var sel=KIT.$('rqFilter');
+  if(sel){
+    var have={},opt='<option value="all">'+L.rq_all+'</option>';
+    for(i=0;i<subj.length;i++){
+      var nm=subj[i].name||'\u2014';
+      if(have[nm]) continue; have[nm]=1;
+      opt+='<option value="'+KIT.esc(subj[i].name)+'">'+KIT.esc(nm)+'</option>';
+    }
+    sel.innerHTML=opt;
+    var want=UI.state.filter||'all';
+    var exists=false;
+    if(sel.options){
+      for(i=0;i<sel.options.length;i++){ if(sel.options[i].value===want) exists=true; }
+    } else exists=true;
+    if(!exists) want='all';
+    sel.value=want;
+  }
+
+  /* queue */
+  var q=SR.queue(UI.state.cards,t,UI.state.filter||'all');
+  KIT.txt('rqFilterBadge',KIT.num(q.length));
+  if(!q.length){
+    KIT.html('rqQueue','<div class="empty"><b>'+L.rq_none+'</b><br><span class="small">'+L.rq_none_hint+'</span></div>');
+  } else {
+    var out='';
+    for(i=0;i<q.length;i++) out+=queueCard(q[i]);
+    KIT.html('rqQueue',out);
+  }
+
+  /* library */
+  var rows='';
+  for(i=0;i<subj.length;i++){
+    var r=subj[i];
+    rows+='<tr><td>'+KIT.esc(r.name||'\u2014')+'</td><td class="r">'+KIT.num(r.cards)
+      +'</td><td class="r">'+KIT.num(r.due)+'</td><td class="r">'+KIT.num(r.avgLevel,1)
+      +'</td><td class="r">'+KIT.num(r.reviews)+'</td></tr>';
+  }
+  if(!rows) rows='<tr><td colspan="5" class="muted small">'+L.rq_none+'</td></tr>';
+  KIT.html('rqLib',rows);
+
+  renderPrint(q);
+};
+
+function prow(k,v){return '<div><div class="pk">'+k+'</div><div class="pv">'+v+'</div></div>';}
+function renderPrint(q){
+  var t=asOf(), st=SR.stats(UI.state.cards,t), rows='', i;
+  if(!q||!q.length) q=SR.queue(UI.state.cards,t,'all');
+  for(i=0;i<q.length;i++){
+    var c=q[i];
+    rows+='<tr><td style="text-align:center"><span class="box"></span></td><td>'+KIT.esc(c.subject||'')
+      +'</td><td>'+KIT.esc(c.front)+'</td><td class="muted">'+KIT.esc(c.back||'')+'</td></tr>';
+  }
+  if(!rows) rows='<tr><td colspan="4">'+L.rq_none+'</td></tr>';
+  var doc='<h1>'+L.rq_print_h1+'</h1>'
+    +'<div class="pmeta">'+KIT.fmt(t,'long')+' \u00b7 '+CFG.app+'</div>'
+    +'<div class="prow">'+prow(L.rq_hero_k,st.due)+prow(L.rq_k_total,KIT.num(st.total))
+    +prow(L.rq_k_overdue,KIT.num(st.overdue))+prow(L.rq_k_mastered,KIT.num(st.mastered))+'</div>'
+    +'<table><thead><tr><th style="width:22px">'+L.rq_print_tick+'</th><th style="width:90px">'+L.rq_print_col_subject
+    +'</th><th>'+L.rq_print_col_front+'</th><th>'+L.rq_print_col_back+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<div class="pfoot">'+L.rq_print_foot+'</div>';
+  KIT.html('printDoc',doc);
+}
+
+UI.review=function(id,action){
+  var t=asOf();
+  for(var i=0;i<UI.state.cards.length;i++){
+    var c=UI.state.cards[i];
+    if(c.id!==id) continue;
+    var nx=SR.next(c.level,action,t);
+    c.level=nx.level; c.due=nx.due; c.last=t;
+    c.reviews=(Number(c.reviews)||0)+1;
+    if(nx.lapse) c.lapses=(Number(c.lapses)||0)+1;
+    delete UI.shown[id];
+    save(); UI.render();
+    KIT.toast(KIT.fill(L.rq_reviewed,{date:KIT.fmt(nx.due,'day')}));
+    return true;
+  }
+  return false;
+};
+UI.toggle=function(id){ if(UI.shown[id]) delete UI.shown[id]; else UI.shown[id]=1; UI.render(); };
+UI.remove=function(id){
+  UI.state.cards=UI.state.cards.filter(function(c){return c.id!==id;});
+  delete UI.shown[id]; save(); UI.render();
+};
+UI.addCard=function(subject,front,back){
+  front=String(front||'').trim();
+  if(!front) return false;
+  UI.state.cards.push({id:nextId(),subject:String(subject||'').trim(),front:front,
+    back:String(back||'').trim(),level:0,due:asOf(),reviews:0,lapses:0,last:''});
+  save(); UI.render();
+  return true;
+};
+UI.bulkAdd=function(text,subject){
+  var lines=String(text||'').split(/\r?\n/), n=0;
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i];
+    if(!line||!line.trim()) continue;
+    var parts=line.split('|');
+    if(parts.length<2) continue;
+    var front=parts[0].trim(), back=parts.slice(1).join('|').trim();
+    if(!front) continue;
+    UI.state.cards.push({id:nextId(),subject:String(subject||'').trim(),front:front,back:back,
+      level:0,due:asOf(),reviews:0,lapses:0,last:''});
+    n++;
+  }
+  if(n){ save(); UI.render(); }
+  return n;
+};
+UI.setAsOf=function(v){ if(KIT.valid(v)){ UI.state.asOf=v; UI.render(); } };
+UI.setFilter=function(v){ UI.state.filter=v||'all'; save(); UI.render(); };
+
+UI.summary=function(){
+  var t=asOf(), st=SR.stats(UI.state.cards,t), subj=SR.subjects(UI.state.cards,t);
+  return L.rq_sum_h+'\n'+L.rq_sum_due.replace('{n}',st.due)+'\n'
+    +KIT.fill(L.rq_sum_total,{n:st.total,m:subj.length})+'\n'
+    +KIT.fill(L.rq_sum_next,{n:st.next7});
+};
+
+function bind(){
+  var add=KIT.$('rqAdd');
+  if(add) add.addEventListener('click',function(){
+    var ok=UI.addCard(KIT.str('rqSubject'),KIT.str('rqFront'),KIT.str('rqBack'));
+    if(!ok){ KIT.toast(L.rq_need_front); return; }
+    KIT.setVal('rqFront',''); KIT.setVal('rqBack','');
+    KIT.toast(L.rq_added);
+  });
+  var bulk=KIT.$('rqBulkAdd');
+  if(bulk) bulk.addEventListener('click',function(){
+    var n=UI.bulkAdd(KIT.str('rqBulk'),KIT.str('rqSubject'));
+    if(n){ KIT.setVal('rqBulk',''); KIT.toast(KIT.fill(L.rq_bulk_ok,{n:n})); }
+    else KIT.toast(L.rq_bulk_none);
+  });
+  KIT.on(['rqFront','rqBack'],function(e){
+    if(e&&e.type==='keydown') return;
+  });
+  var f=KIT.$('rqFront');
+  if(f) f.addEventListener('keydown',function(e){ if(e&&e.key==='Enter'){ var a=KIT.$('rqAdd'); if(a) a.click(); } });
+  KIT.on(['rqAsOf'],function(){ UI.setAsOf(KIT.str('rqAsOf')); });
+  var sel=KIT.$('rqFilter');
+  if(sel) sel.addEventListener('change',function(){ UI.setFilter(sel.value); });
+
+  var box=KIT.$('rqQueue');
+  if(box&&box.addEventListener){
+    box.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==box&&!(t.getAttribute&&(t.getAttribute('data-act')||t.getAttribute('data-toggle')||t.getAttribute('data-del')))) t=t.parentNode;
+      if(!t||!t.getAttribute) return;
+      var act=t.getAttribute('data-act'), id=t.getAttribute('data-id');
+      var tog=t.getAttribute('data-toggle'), del=t.getAttribute('data-del');
+      if(tog) UI.toggle(tog);
+      else if(del) UI.remove(del);
+      else if(act&&id) UI.review(id,act);
+    });
+  }
+}
+
+function boot(){
+  UI.shown={};
+  var saved=KIT.load(KEY,null);
+  UI.state=saved?normalise(saved):example();
+  UI.state.asOf=KIT.today();
+  KIT.setVal('rqAsOf',UI.state.asOf);
+  bind();
+  UI.render();
+  if(saved) KIT.stamp();
+  KIT.wire({
+    tool:'review',
+    get:function(){return {cards:UI.state.cards,filter:UI.state.filter};},
+    set:function(d){ UI.state=normalise(d); UI.state.asOf=KIT.today(); KIT.setVal('rqAsOf',UI.state.asOf); UI.render(); save(); },
+    summary:UI.summary,
+    reset:function(){ UI.state=example(); UI.state.asOf=KIT.today(); KIT.setVal('rqAsOf',UI.state.asOf); UI.render(); save(); }
+  });
+  KIT.theme();
+}
+
+if(typeof document!=='undefined') boot();
+</script>
+</body>
+</html>
