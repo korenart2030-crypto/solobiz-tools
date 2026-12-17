@@ -230,7 +230,7 @@
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">おすすめ・有料114点を今すぐ</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
-      '<h3>年間オールアクセスパス — 有料114点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策26点(韓国16・日本3・海外6)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
+      '<h3>年間オールアクセスパス — 有料114点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策26点(韓国16・日本3・海外7)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
       '<p class="refundnote"><b>返金不可</b>デジタル全114点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">年間パスを始める($39/年)</a></article>' +
       '<article class="bundle"><span class="save save--soft">気軽に開始</span>' +
@@ -244,7 +244,7 @@
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">推荐・114 项付费内容立即全部</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
-      '<h3>年度全能通行证 — 114 项付费内容全部 + 一年新作</h3><p>付款即得:33 套工具包、38 本电子书、11 篇四语有声童话、四语会话 1 种、25 项资格教材(韩国 16·日本 3·海外 6)、5 项新领域。英文·韩文·日文·中文,手机与电脑,新作以同一代码免费获取。</p>' +
+      '<h3>年度全能通行证 — 114 项付费内容全部 + 一年新作</h3><p>付款即得:33 套工具包、38 本电子书、11 篇四语有声童话、四语会话 1 种、26 项资格教材(韩国 16·日本 3·海外 7)、5 项新领域。英文·韩文·日文·中文,手机与电脑,新作以同一代码免费获取。</p>' +
       '<p class="refundnote"><b>恕不退款</b>数字全套 114 项即时解锁,一旦付款并于访问或下载之后,恕不退款。</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">开始年度通行证($39/年)</a></article>' +
       '<article class="bundle"><span class="save save--soft">轻量开始</span>' +

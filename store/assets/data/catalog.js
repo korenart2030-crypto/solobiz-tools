@@ -19,7 +19,7 @@ window.STORE = {
    "search_ph": "상품명·키워드 검색 (예: 혈당, 동화, 계산기, negotiation)",
    "filter_all": "전체",
    "count": "{n}개 상품",
-   "count_note": " (자격증 25종·어학·취업 2종·신규 분야 3종은 위 NEW 섹션)",
+   "count_note": " (자격증 26종·어학·취업 2종·신규 분야 3종은 위 NEW 섹션)",
    "no_result": "검색 결과가 없습니다. 다른 단어로 찾아보세요.",
    "card_more": "자세히 보기",
    "card_buy": "구매하기",
