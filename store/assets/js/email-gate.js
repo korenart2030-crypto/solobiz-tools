@@ -60,6 +60,7 @@
     'Free-NCS-2027-CBT15': 'NCS CBT 맛보기',
     'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기',
     'Free-Baking-2027-CBT15': '제빵기능사 필기 CBT 맛보기',
+    'Free-SocialWorker1-2027-CBT15': '사회복지사 1급 CBT 맛보기',
     'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기'
   };
 
@@ -176,6 +177,9 @@
     },
     'Free-Baking-2027-CBT15': {
       ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 핵심총정리 57쪽 + 3배법·4배법·비용적 계산 패턴 24 + 오프라인 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
+    },
+    'Free-SocialWorker1-2027-CBT15': {
+      ko: {"t": "2027 사회복지사 1급 핵심총정리 + 오프라인 CBT 100문항", "s": "3과목 8영역 200문항·1문항 1점 시험을 교시별 40퍼센트 과락(10·16·15문항)으로 자동 판정하는 핵심총정리 60쪽 + 학자·이론 43인 + 함정 30 + 오프라인 CBT 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-social-worker-lv1.html", "b": "https://litt.ly/solobiztools/sale/vj9PKcE"},
     },
     'Free-AWS-AIF-C01-2027-CBT15': {
       en: {"t": "AWS Certified AI Practitioner (AIF-C01) 2027 Study Guide + 90-Question Offline CBT", "s": "Exam guide v1.2 (29 Oct 2026): 64-page PDF + EPUB, 30 comparison tables and a 90-question offline CBT simulator weighted 18/22/25/13/12 to the 20/24/28/14/14 domains, with a 700/1,000 estimate and an automatic wrong-answer notebook", "w": "list US$14.99", "n": "US$4.99", "d": "64", "u": "https://korenart.kr/store/p/en/cert-aws-aif-c01.html", "b": "https://payhip.com/b/V5zX0"},
