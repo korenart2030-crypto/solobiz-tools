@@ -96,6 +96,9 @@
     'Free-Confectionery-2027-CBT15': {
       ko: {"t": "2027 제과기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
     },
+    'Free-CompTIA-NetworkPlus-N10-009-CBT15': {
+      en: {"t": "CompTIA Network+ (N10-009 / V9) 2027 Study Guide + 90-Question Offline CBT", "s": "Built for the exam you can actually book today — N10-009 (V9): 65 pages, subnetting and port tables, and a 90-question o", "u": "https://korenart.kr/store/p/en/cert-comptia-netplus.html", "w": "list US$12.99", "n": "US$4.99", "b": "https://payhip.com/b/0xsTV", "d": "62"},
+    },
     'Free-SQLD-2027-CBT15': {
       ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "한국데이터산업진흥원(dataq.or.kr) 출제기준을 2026년 12월 17일에 확인해 쓴 핵심총정리 56쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
     },
