@@ -1,0 +1,1153 @@
+/**
+ * SoloBiz Tools — 무료 자료 이메일 자동화
+ *  1) onFormSubmit  : 무료 다운로드 모달에서 폼을 제출하면 발송큐에 즉시·D+3·D+7 작업을 넣고,
+ *                     오늘 남은 한도(Gmail 100통/일) 안에서 바로 안내 메일을 보낸다.
+ *  2) dailyQueueRun : 매일 1회(09:00 KST) 실행 — 신청 시각 선착순(FIFO)으로 밀린 대기 메일과
+ *                     D+3·D+7 후속 메일, 예약된 뉴스레터를 하루 100통 한도까지 차례로 발송한다.
+ * 시트 탭: 설문지 응답 시트1(폼 응답), 발송큐(작업 큐), 로그(발송 기록), 수신거부, 뉴스레터
+ * 설치형 트리거: onFormSubmit(양식 제출 시), dailyQueueRun(매일 1회)
+ *
+ * 작업 규칙: 작업ID = email|즉시 / email|D+3 / email|D+7 / email|뉴스:<발행ID> — 같은 주소·단계는 한 번만.
+ * 한도: DAILY_LIMIT(100)과 MailApp.getRemainingDailyQuota() 중 작은 값만큼만 발송. 넘치면 대기 → 다음 날.
+ */
+
+var SHEET_ID = '1RYOU4IZqXP978r010Ein92mcQIv3BxSSIXHKB6K8l7c';
+var RESP_SHEET = '설문지 응답 시트1';
+var LOG_SHEET = '로그';
+var QUEUE_SHEET = '발송큐';
+var UNSUB_SHEET = '수신거부';
+var NEWS_SHEET = '뉴스레터';
+var DAILY_LIMIT = 100;
+
+var QUEUE_HEADERS = ['작업ID', '신청 시각', '이메일', '선호 언어', '관심 분야', '유입 사이트', '유입 상품', '단계', '예정일', '상태', '발송 시각', '시도 횟수', '메모'];
+var NEWS_HEADERS = ['발행ID', '예약일(YYYY-MM-DD)', '제목', '본문(HTML)', '상태', '메모'];
+var UNSUB_HEADERS = ['등록 시각 (KST)', '이메일', '메모'];
+var SENDER_NAME = 'SoloBiz Tools';
+var REPLY_TO = 'korenart2030@gmail.com';
+var TZ = 'Asia/Seoul';
+
+var STORE = {
+  ko: 'https://korenart.kr/store/ko/',
+  en: 'https://korenart.kr/store/en/',
+  ja: 'https://korenart.kr/store/ja/',
+  zh: 'https://korenart.kr/store/zh/'
+};
+var FREE_HUB = 'https://korenart.kr/store/free/';
+var BONUS_URL = 'https://korenart.kr/store/free/bonus/';
+var CALC_URL = 'https://korenart.kr/store/free/fee-calculator/';
+var ZIP_BASE = 'https://korenart.kr/store/free/';
+var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh' };
+var ZIP_CODE = { ko: 'KR', en: 'EN', ja: 'JP', zh: 'CN' };
+
+var FREE_FILES = [
+  { stem: 'Free-Platform-Fee-Calculator', name: { ko: '플랫폼 수수료·마진 역산 계산기 (오프라인 HTML)', en: 'Platform Fee & Margin Reverse Calculator (offline HTML)', ja: 'プラットフォーム手数料・利益逆算計算機（オフラインHTML）', zh: '平台手续费·利润倒推计算器（离线 HTML）' } },
+  { stem: 'Free-Three-Little-Pigs', name: { ko: '아기 돼지 삼형제 — 4개국어 오디오북', en: 'The Three Little Pigs — 4-language audiobook', ja: '三匹の子ぶた — 4か国語オーディオブック', zh: '三只小猪 — 四国语有声书' } },
+  { stem: 'Free-Money-Leak-Kit', name: { ko: '고정비 누수 진단 계산기', en: 'Fixed-Cost Leak Check', ja: '固定費の漏れ診断', zh: '固定支出漏水诊断' } },
+  { stem: 'Free-AI-Prompts-15', name: { ko: 'AI 프롬프트 15선', en: '15 AI Prompts for Solo Work', ja: 'AIプロンプト15選', zh: '15 个 AI 提示词' } },
+  { stem: 'Free-Blood-Sugar-Sleep-Reset', name: { ko: '혈당·수면 7일 리셋', en: '7-Day Blood-Sugar & Sleep Reset', ja: '血糖・睡眠 7日リセット', zh: '血糖·睡眠 7 天重置' } }
+];
+
+var BUNDLES = [
+  {
+    url: 'https://payhip.com/order?link=sMR5E',
+    price: { ko: '$11.99 · 14,900원', en: '$11.99 · about ₩14,900', ja: '$11.99・14,900ウォン相当', zh: '$11.99 · 约 14,900 韩元' },
+    title: { ko: '1인 사업자·프리랜서 올인원 키트 팩 · 5종', en: 'Solo Business All-in-One Kit Pack · 5 kits', ja: '1人事業者・フリーランス オールインワンキット・5種', zh: '一人公司全能工具包 · 5 套' },
+    sub: { ko: '계산기·계약·세금·클라이언트·SEO — 개별 합계 $37.95 (68% 할인)', en: 'Calculators, contracts, tax, client ops, SEO — $37.95 if bought separately', ja: '計算・契約・税務・顧客管理・SEO。単品合計$37.95', zh: '计算器·合同·税务·客户管理·SEO，单买合计 $37.95' }
+  },
+  {
+    url: 'https://payhip.com/order?link=a50J2',
+    price: { ko: '$7.99 · 9,900원', en: '$7.99 · about ₩9,900', ja: '$7.99・9,900ウォン相当', zh: '$7.99 · 约 9,900 韩元' },
+    title: { ko: '건강·수면·식단 4종 풀팩', en: 'Health, Sleep & Nutrition 4-Pack', ja: '健康・睡眠・食事 4種フルパック', zh: '健康·睡眠·饮食 4 件套' },
+    sub: { ko: '수면 로그 · 칼로리·단식 · 장 건강 · 운동·매크로', en: 'Sleep log, calorie & fasting, gut reset, fitness & macros', ja: '睡眠ログ・カロリー/断食・腸内リセット・運動/マクロ', zh: '睡眠记录·卡路里断食·肠道重置·运动/营养' }
+  },
+  {
+    url: 'https://payhip.com/order?link=RbSUa',
+    price: { ko: '$9.99 · 12,900원', en: '$9.99 · about ₩12,900', ja: '$9.99・12,900ウォン相当', zh: '$9.99 · 约 12,900 韩元' },
+    title: { ko: '4개국어 명작 동화 11편 + 생활회화 전집', en: '11 Bedtime Tales + Conversation Audio (4 languages)', ja: '4か国語 名作童話11編＋生活会話全集', zh: '四语经典童话 11 篇＋生活会话全集' },
+    sub: { ko: '오디오북 11편(배역 5~6목소리) + 생활회화 + 그림책 PDF · 4개 언어', en: '11 multi-voice audiobooks, conversation audio, picture-book PDFs — in four languages', ja: '5〜6役の朗読11編＋生活会話＋絵本PDF・4言語', zh: '11 篇多角色配音＋生活会话＋绘本 PDF·四种语言' }
+  }
+];
+
+var T = {
+  ko: {
+    subject: '🎁 신청하신 무료 자료 5종 + 보너스 시트가 도착했습니다 | SoloBiz Tools',
+    preheader: '보너스 시트, 수수료 계산기, 4개국어 동화 1편 — 지금 바로 내려받으세요.',
+    h1: '무료 자료가 준비되었습니다',
+    intro: '안녕하세요, SoloBiz Tools입니다.<br>무료 자료를 신청해 주셔서 감사합니다. 아래에서 <b>보너스 시트</b>와 <b>무료 5종</b>을 지금 바로 내려받으실 수 있습니다.',
+    sourcePrefix: '지금 이용 중이신 판매처:',
+    sourceBtn: '{name}에서 이어서 보기 →',
+    storeBtn: '공식 웹스토어에서 이어서 보기 →',
+    sourceFallback: '{source}에서 오셨군요. 언어별로 정리된 공식 웹스토어에서 이어서 보실 수 있습니다.',
+    bonusTitle: '1. 먼저 받아 두세요 — 보너스 시트',
+    bonusDesc: '플랫폼별 수수료 요약표(리틀리·크몽·Payhip·Gumroad·BOOTH·Whop 등 10곳)와 내 가격을 역산하는 A4 워크시트입니다. 가격을 바꿀 때마다 꺼내 쓰는 한 장.',
+    bonusBtn: '보너스 시트 열기 →',
+    hubTitle: '2. 무료 5종 허브 · 수수료 계산기',
+    hubDesc: '설치 없이 브라우저에서 바로 쓰는 수수료·마진 역산 계산기(11개 플랫폼 프리셋), 4개국어 오디오 동화 1편, 고정비 누수 진단, AI 프롬프트 15선, 혈당·수면 7일 리셋 — 전부 0원입니다.',
+    hubBtn: '무료 자료 허브 열기 →',
+    calcBtn: '계산기 바로 쓰기 →',
+    zipTitle: '3. 지금 다운로드 — 한국어판 ZIP 5종',
+    zipNote: '휴대폰에서 내려받은 파일이 안 보이면 ‘내 파일 → 다운로드’ 폴더를 확인해 주세요. 폴더가 어렵다면 이 메일에 회신하시면 파일을 메일로 바로 보내 드립니다.',
+    bundlesTitle: '준비되셨다면 — 묶음팩 3종이 가장 경제적입니다',
+    bundlesNote: '결제는 Payhip(달러)에서 진행되며, 표시된 원화는 환산 기준입니다.',
+    bundlesAllBtn: '웹스토어에서 묶음팩 전체 보기 →',
+    review: '구매하신 사이트에 솔직한 후기를 남기고 화면 캡처를 korenart2030@gmail.com 으로 보내 주시면, 미공개 보너스 시트 1종을 더 보내 드립니다.',
+    signoff: '궁금한 점이 있으면 이 메일에 바로 회신해 주세요.<br>SoloBiz Tools · KORENART (Song Junghwa) · 대한민국 청주',
+    unsub: '이 메일은 korenart.kr에서 무료 자료를 신청하신 주소로 보내드렸습니다. 3일 후 활용 팁, 7일 후 런칭 특가·묶음팩 안내를 한 번 더 보내드리고, 새 무료 자료가 나올 때만 연락드립니다. 원치 않으시면 이 메일에 “수신거부”라고 회신해 주시면 보내지 않습니다.'
+  },
+  en: {
+    subject: '🎁 Your free SoloBiz Tools downloads + bonus sheet are here',
+    preheader: 'Bonus sheet, fee calculator and a four-language picture-book audiobook — ready to download.',
+    h1: 'Your free kit is ready',
+    intro: 'Hi, this is SoloBiz Tools.<br>Thanks for signing up. Your <b>bonus sheet</b> and all <b>five free kits</b> are ready to download below.',
+    sourcePrefix: 'The store you came from:',
+    sourceBtn: 'Continue on {name} →',
+    storeBtn: 'Continue in the official store →',
+    sourceFallback: 'You came from {source}. You can keep browsing the official store, organised by language.',
+    bonusTitle: '1. Start here — the bonus sheet',
+    bonusDesc: 'A fee cheat-sheet for 10 platforms (Littly, Kmong, Payhip, Gumroad, BOOTH, Whop and more) plus a one-page worksheet that works your price backwards from the profit you want. Print it and keep it next to your price list.',
+    bonusBtn: 'Open the bonus sheet →',
+    hubTitle: '2. Free hub · fee calculator',
+    hubDesc: 'A platform fee & margin calculator with 11 presets that runs in your browser, one full four-language audiobook (The Three Little Pigs), a fixed-cost leak check, 15 AI prompts, and a 7-day blood-sugar & sleep reset — all free.',
+    hubBtn: 'Open the free hub →',
+    calcBtn: 'Use the calculator →',
+    zipTitle: '3. Download now — English ZIPs (5)',
+    zipNote: 'On a phone and can\'t find the file? Check your Files app → Downloads folder. If it is still not there, reply to this email and we will send the files straight to you.',
+    bundlesTitle: 'Ready for more? The three bundles are the best value',
+    bundlesNote: 'Checkout is on Payhip in USD. Local prices shown are a guide.',
+    bundlesAllBtn: 'See all bundles in the store →',
+    review: 'Bought something? Leave an honest review on the site you bought from and email a screenshot to korenart2030@gmail.com — we will send you one more bonus sheet.',
+    signoff: 'Just reply to this email if you have any questions.<br>SoloBiz Tools · KORENART (Song Junghwa) · Cheongju, Korea',
+    unsub: 'You received this because you asked for a free kit on korenart.kr. We will also send one usage-tip email in 3 days and one launch-offer email in 7 days, and only write when new free tools are out. Reply “unsubscribe” anytime to stop.'
+  },
+  ja: {
+    subject: '🎁 無料ダウンロード5種＋ボーナスシートのご案内｜SoloBiz Tools',
+    preheader: 'ボーナスシート、手数料計算機、4か国語の絵本オーディオブック — すぐにダウンロードできます。',
+    h1: '無料キットの準備ができました',
+    intro: 'こんにちは、SoloBiz Toolsです。<br>ご登録ありがとうございます。<b>ボーナスシート</b>と<b>無料キット5種</b>は、下のリンクから今すぐダウンロードできます。',
+    sourcePrefix: 'ご利用中のストア：',
+    sourceBtn: '{name}で続きを見る →',
+    storeBtn: '公式ストアで続きを見る →',
+    sourceFallback: '{source}からお越しですか？言語別にまとめた公式ストアで続きをご覧いただけます。',
+    bonusTitle: '1. まずはこちら — ボーナスシート',
+    bonusDesc: '10プラットフォームの手数料早見表（リトリー・クモン・Payhip・Gumroad・BOOTH・Whopほか）と、手取りから売価を逆算するA4ワークシート。値付けのたびに隣に置いて使える1枚です。',
+    bonusBtn: 'ボーナスシートを開く →',
+    hubTitle: '2. 無料ハブ・手数料計算機',
+    hubDesc: 'ブラウザですぐ使える手数料・マージン逆算計算機（11プラットフォームのプリセット付き）、4か国語オーディオ童話1編、固定費の漏れ診断、AIプロンプト15選、血糖・睡眠7日リセット — すべて0円。',
+    hubBtn: '無料ハブを開く →',
+    calcBtn: '計算機を今すぐ使う →',
+    zipTitle: '3. 今すぐダウンロード — 日本語版ZIP 5種',
+    zipNote: 'スマホでダウンロードしたファイルが見つからないときは、［ファイル → ダウンロード］フォルダをご確認ください。それでも見つからない場合はこのメールに返信いただければ、ファイルを直接お送りします。',
+    bundlesTitle: 'もっと使うなら — 3種のバンドルが一番お得です',
+    bundlesNote: 'お支払いはPayhip（米ドル）です。表示のウォンは目安です。',
+    bundlesAllBtn: 'ストアでバンドル一覧を見る →',
+    review: 'ご購入後、購入したサイトに率直なレビューを投稿し、スクリーンショットを korenart2030@gmail.com までお送りいただければ、非公開のボーナスシートをもう1枚差し上げます。',
+    signoff: 'ご不明な点はこのメールに返信してください。<br>SoloBiz Tools · KORENART (Song Junghwa) · 韓国・清州',
+    unsub: 'このメールは korenart.kr で無料資料をお申し込みいただいた方へお送りしています。3日後に活用のヒント、7日後にローンチ特価のご案内を1通お送りし、新しい無料ツールができたときだけご連絡します。不要な場合は「配信停止」と返信してください。'
+  },
+  zh: {
+    subject: '🎁 您要的免费资料 5 套＋奖励表已送达｜SoloBiz Tools',
+    preheader: '奖励表、手续费计算器、四国语绘本有声书 — 现在即可下载。',
+    h1: '免费工具包已准备好',
+    intro: '您好，这里是 SoloBiz Tools。<br>感谢登记。<b>奖励表</b>和 <b>5 套免费资料</b>都可以在下方立即下载。',
+    sourcePrefix: '您使用的商店：',
+    sourceBtn: '前往 {name} 继续 →',
+    storeBtn: '前往官方商店继续 →',
+    sourceFallback: '您来自 {source}。可以在按语言整理的官方商店继续浏览。',
+    bonusTitle: '1. 先领取 — 奖励表',
+    bonusDesc: '10 个平台手续费速查表（Littly、Kmong、Payhip、Gumroad、BOOTH、Whop 等）＋一张从目标利润倒推定价的 A4 工作表。每次调价都能直接拿来用。',
+    bonusBtn: '打开奖励表 →',
+    hubTitle: '2. 免费中心 · 手续费计算器',
+    hubDesc: '无需安装、浏览器即用的手续费与利润倒推计算器（11 个平台预设）、四国语有声童话 1 篇、固定支出漏水诊断、15 个 AI 提示词、血糖·睡眠 7 天重置 — 全部 0 元。',
+    hubBtn: '打开免费中心 →',
+    calcBtn: '立即使用计算器 →',
+    zipTitle: '3. 立即下载 — 中文版 ZIP 5 套',
+    zipNote: '在手机上找不到下载的文件时，请查看「文件 → 下载」文件夹；如果还是找不到，直接回复这封邮件，我们会把文件重新发给您。',
+    bundlesTitle: '想继续用 — 3 个组合包最划算',
+    bundlesNote: '结算在 Payhip（美元）进行，显示的韩元价格仅供参考。',
+    bundlesAllBtn: '在商店查看全部组合包 →',
+    review: '购买后，在购买网站留下真实评价并把截图发到 korenart2030@gmail.com，我们再送您 1 份未公开奖励表。',
+    signoff: '有任何问题，直接回复这封邮件即可。<br>SoloBiz Tools · KORENART (Song Junghwa) · 韩国 清州',
+    unsub: '本邮件发送给在 korenart.kr 申请免费资料的邮箱。3 天后会再发送一封使用技巧，7 天后会发送一封上线特惠·组合包介绍；今后只有新的免费工具发布时才会联系您。如不想收到，回复“退订”即可。'
+  }
+};
+
+/* ---------- entry ---------- */
+
+function onFormSubmit(e) {
+  // 설치형 트리거(triggerUid 있음)만 실행. 단순 트리거는 권한이 없어 조용히 종료.
+  if (!e || !e.triggerUid) return;
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(30000); } catch (lockErr) { return; }
+  var lead = null;
+  try {
+    lead = parseLeadFromEvent_(e);
+    if (!isEmail(lead.email)) {
+      logResult('', lead.lang, lead.interest, lead.sourceRaw, '', '실패', '이메일 형식이 아님: ' + lead.email);
+      return;
+    }
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    var q = ss.getSheetByName(QUEUE_SHEET);
+    if (!q) { ensureSheets_(ss); q = ss.getSheetByName(QUEUE_SHEET); }
+    var last = q.getLastRow();
+    var values = last >= 2 ? q.getRange(1, 1, last, QUEUE_HEADERS.length).getValues() : [QUEUE_HEADERS.slice()];
+    var now = new Date();
+    var todayKey = getDateKey_(now);
+    var keys = {};
+    var existingDue = {};
+    var nowId = lead.email.toLowerCase() + '|즉시';
+    var nowStatus = '';
+    var hasOtherDuePending = false;
+    var sentToday = 0;
+    for (var i = 1; i < values.length; i++) {
+      var r = values[i];
+      var id = String(r[0]);
+      keys[id] = true;
+      var st = String(r[9] || '');
+      if (id === nowId) nowStatus = st;
+      if (st === '발송완료') {
+        var sentAt = toDate_(r[10]);
+        if (sentAt && getDateKey_(sentAt) === todayKey) sentToday++;
+      } else if (st === '대기') {
+        var due = toDate_(r[8]);
+        if (due && due.getTime() <= now.getTime()) {
+          existingDue[id] = i + 1;
+          if (String(r[2] || '').trim().toLowerCase() !== lead.email.toLowerCase()) hasOtherDuePending = true;
+        }
+      }
+    }
+
+    // 이 주소의 즉시·D+3·D+7 작업을 한 번만 만든다.
+    var bases = [
+      { stage: '즉시', due: lead.leadTime },
+      { stage: 'D+3', due: addDaysKstMidnight_(lead.leadTime, 3) },
+      { stage: 'D+7', due: addDaysKstMidnight_(lead.leadTime, 7) }
+    ];
+    var newRows = [];
+    var nowRow = 0;
+    if (existingDue[nowId]) nowRow = existingDue[nowId];
+    for (i = 0; i < bases.length; i++) {
+      var jid = lead.email.toLowerCase() + '|' + bases[i].stage;
+      if (keys[jid]) continue;
+      keys[jid] = true;
+      newRows.push(queueRowFor_(lead, bases[i].stage, bases[i].due));
+    }
+    if (newRows.length) {
+      var startRow = q.getLastRow() + 1;
+      q.getRange(startRow, 1, newRows.length, QUEUE_HEADERS.length).setValues(newRows);
+      if (String(newRows[0][7]) === '즉시') nowRow = startRow;
+    }
+
+    // 이미 즉시 안내를 받은 주소의 재제출이면 새로 보내지 않는다.
+    if (nowRow === 0 && nowStatus === '발송완료') return;
+
+    // 밀린 대기 작업이 있으면 선착순 규칙을 지키기 위해 큐 처리기가 전부 담당한다.
+    if (hasOtherDuePending) {
+      processQueue_();
+      return;
+    }
+
+    var remaining = Math.min(DAILY_LIMIT - sentToday, Number(MailApp.getRemainingDailyQuota()));
+    if (!(nowRow > 0) || !(remaining > 0)) {
+      logResult(lead.email, lead.lang, lead.interest, lead.sourceRaw, '', '대기', '일일 한도 도달 — 다음 발송일에 선착순으로 발송', ss);
+      return;
+    }
+
+    // 차례가 막히지 않았을 때의 즉시 발송 빠른 경로(시트 호출 최소화).
+    var src = resolveSource(lead.sourceRaw, lead.lang);
+    var prod = resolveProductLink_(lead.product);
+    var html = buildHtml(lead.lang, src, lead.interest, prod);
+    var text = buildText(lead.lang, src, lead.interest, prod);
+    MailApp.sendEmail({ to: lead.email, subject: T[lead.lang].subject, htmlBody: html, body: text, name: SENDER_NAME, replyTo: REPLY_TO });
+    q.getRange(nowRow, 10, 1, 4).setValues([['발송완료', new Date(), 0, '']]);
+    logResult(lead.email, lead.lang, lead.interest, lead.sourceRaw, src.url, '발송 완료', '[즉시] ' + String(lead.product || '').slice(0, 80), ss);
+  } catch (err) {
+    try { logResult((lead && lead.email) || '', '', '', '', '', '오류', String(err && err.message ? err.message : err)); } catch (ignored) {}
+  } finally {
+    try { lock.releaseLock(); } catch (ignored2) {}
+  }
+}
+
+/** 매일 09:00 KST 시간 트리거 — 응답 시트에서 빠진 작업을 채우고, 선착순 FIFO로 하루 한도까지 발송 */
+function dailyQueueRun() {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(30000); } catch (lockErr) { return; }
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    ensureSheets_(ss);
+    syncResponsesToQueue_(ss);
+    enqueueDueNewsletters_(ss);
+    var res = processQueue_();
+    Logger.log('dailyQueueRun: ' + JSON.stringify(res));
+  } finally {
+    try { lock.releaseLock(); } catch (ignored) {}
+  }
+}
+
+/** 수동 실행용 — 남아 있는 작업을 지금 한도까지 처리한다. */
+function runQueueNow() {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(30000); } catch (lockErr) { return; }
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID);
+    ensureSheets_(ss);
+    syncResponsesToQueue_(ss);
+    enqueueDueNewsletters_(ss);
+    var res = processQueue_();
+    Logger.log('runQueueNow: ' + JSON.stringify(res));
+  } finally {
+    try { lock.releaseLock(); } catch (ignored) {}
+  }
+}
+
+function setupTrigger() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  try { ss.setSpreadsheetTimeZone(TZ); } catch (e) {}
+  ensureSheets_(ss);
+  var triggers = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < triggers.length; i++) {
+    var fn = triggers[i].getHandlerFunction();
+    if (fn === 'onFormSubmit' || fn === 'dailyQueueRun') ScriptApp.deleteTrigger(triggers[i]);
+  }
+  ScriptApp.newTrigger('onFormSubmit').forSpreadsheet(ss).onFormSubmit().create();
+  // 시간 트리거는 스크립트 시간대 기준이다. KST 09:00이 되는 스크립트 로컬 시각을 계산해서 지정한다.
+  var off = tzOffsetHours_(Session.getScriptTimeZone());
+  var h = ((off % 24) + 24) % 24;
+  ScriptApp.newTrigger('dailyQueueRun').timeBased().atHour(h).everyDays(1).create();
+  Logger.log('setupTrigger done: ' + ss.getName() + ' | scriptTZ=' + Session.getScriptTimeZone() + ' off=' + off + ' dailyHour=' + h);
+}
+
+/* ---------- fields & mapping ---------- */
+
+function pickField(e, idx, keywords) {
+  var v = (e && e.values) || [];
+  if (v[idx] !== undefined && v[idx] !== null && String(v[idx]).trim() !== '') return String(v[idx]).trim();
+  var nv = (e && e.namedValues) || {};
+  var keys = Object.keys(nv);
+  for (var i = 0; i < keys.length; i++) {
+    var k = String(keys[i]).toLowerCase();
+    for (var j = 0; j < keywords.length; j++) {
+      if (k.indexOf(keywords[j].toLowerCase()) >= 0) {
+        var val = nv[keys[i]];
+        if (val && val.length) return String(val[0]).trim();
+      }
+    }
+  }
+  return '';
+}
+
+function isEmail(s) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || ''));
+}
+
+function normLang(s) {
+  var t = String(s || '').toLowerCase();
+  if (t.indexOf('한국') >= 0 || t.indexOf('korean') >= 0 || t.indexOf('korea') >= 0 || t === 'ko') return 'ko';
+  if (t.indexOf('english') >= 0 || t.indexOf('영어') >= 0 || t === 'en') return 'en';
+  if (t.indexOf('日本') >= 0 || t.indexOf('japan') >= 0 || t === 'ja' || t === 'jp') return 'ja';
+  if (t.indexOf('中文') >= 0 || t.indexOf('中国') >= 0 || t.indexOf('chinese') >= 0 || t === 'zh' || t === 'cn') return 'zh';
+  return 'ko';
+}
+
+function resolveSource(raw, lang) {
+  var s = String(raw || '').trim();
+  var l = s.toLowerCase();
+  var storeUrl = STORE[lang];
+  if (l.indexOf('littly') >= 0 || s.indexOf('리틀리') >= 0) return { key: 'littly', direct: true, name: 'Littly', url: 'https://litt.ly/solobiztools' };
+  if (l.indexOf('payhip') >= 0) return { key: 'payhip', direct: true, name: 'Payhip', url: 'https://payhip.com/KorenartTools' };
+  if (l.indexOf('gumroad') >= 0) return { key: 'gumroad', direct: true, name: 'Gumroad', url: 'https://korenart.gumroad.com' };
+  if (l.indexOf('whop') >= 0) return { key: 'whop', direct: true, name: 'Whop', url: 'https://whop.com/solobiz-tools/' };
+  if (l.indexOf('booth') >= 0) return { key: 'booth', direct: true, name: 'BOOTH', url: 'https://solobiztools.booth.pm/' };
+  if (l.indexOf('pocketsflow') >= 0) return { key: 'pocketsflow', direct: true, name: 'Pocketsflow', url: 'https://solobiztools.pocketsflow.com/' };
+  if (l.indexOf('ko-fi') >= 0 || l.indexOf('kofi') >= 0) return { key: 'kofi', direct: true, name: 'Ko-fi', url: 'https://ko-fi.com/solobiztools/shop' };
+  if (l.indexOf('bmac') >= 0 || l.indexOf('buymeacoffee') >= 0) return { key: 'bmac', direct: true, name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/solobiztools/extras' };
+  if (s.indexOf('웹스토어') >= 0 || l.indexOf('korenart') >= 0) return { key: 'store', direct: false, name: 'korenart.kr', url: storeUrl };
+  if (l.indexOf('kdp') >= 0 || l.indexOf('amazon') >= 0) return { key: 'kdp', direct: false, name: 'Amazon KDP', url: storeUrl };
+  if (l.indexOf('kobo') >= 0) return { key: 'kobo', direct: false, name: 'Kobo', url: storeUrl };
+  if (l.indexOf('google play') >= 0) return { key: 'gplay', direct: false, name: 'Google Play', url: storeUrl };
+  if (s.indexOf('크몽') >= 0 || l.indexOf('kmong') >= 0) return { key: 'kmong', direct: false, name: (lang === 'ko' ? '크몽' : 'Kmong'), url: storeUrl };
+  if (s.indexOf('유페이퍼') >= 0 || l.indexOf('upaper') >= 0) return { key: 'upaper', direct: false, name: (lang === 'ko' ? '유페이퍼' : 'Upaper'), url: storeUrl };
+  return { key: 'other', direct: false, name: 'korenart.kr', url: storeUrl };
+}
+
+/* ---------- email builders ---------- */
+
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+var DL_BOX = {
+  ko: { label: '지금 받으신 파일', btn: '다시 다운로드 →' },
+  en: { label: 'The file you just downloaded', btn: 'Download again →' },
+  ja: { label: 'いま受け取ったファイル', btn: 'もう一度ダウンロード →' },
+  zh: { label: '您刚刚领取的文件', btn: '再次下载 →' }
+};
+
+function buildHtml(lang, src, interest, prod) {
+  var t = T[lang];
+  var code = ZIP_CODE[lang];
+  var srcName = esc(src.name);
+  var srcBtn = src.direct ? t.sourceBtn.replace('{name}', srcName) : t.storeBtn;
+  var parts = [];
+  parts.push('<!doctype html><html lang="' + HTML_LANG[lang] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(t.subject) + '</title></head>');
+  parts.push('<body style="margin:0;padding:0;background:#F4EFE2;">');
+  parts.push('<div style="display:none;font-size:1px;color:#F4EFE2;max-height:0;overflow:hidden;">' + esc(t.preheader) + '</div>');
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F4EFE2;"><tr><td align="center" style="padding:24px 12px;">');
+  parts.push('<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#FFFDF6;border:1px solid #E2DAC7;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Noto Sans KR\',\'Hiragino Sans\',\'Microsoft YaHei\',sans-serif;color:#15170F;font-size:16px;line-height:1.65;">');
+
+  // header
+  parts.push('<tr><td style="background:#12574A;border-radius:16px 16px 0 0;padding:24px 28px;color:#F6F3E8;">');
+  parts.push('<div style="font-size:12px;letter-spacing:.12em;font-weight:700;opacity:.8;">SOLOBIZ TOOLS · korenart.kr</div>');
+  parts.push('<div style="font-size:24px;font-weight:800;line-height:1.3;margin-top:6px;">' + t.h1 + '</div>');
+  parts.push('</td></tr>');
+
+  // intro + source box
+  parts.push('<tr><td style="padding:26px 28px 6px;">');
+  parts.push('<p style="margin:0 0 18px;">' + t.intro + '</p>');
+  if (prod && prod.url) {
+    parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 14px;"><tr><td style="background:#FFF7E6;border:1px solid #EAD6A8;border-radius:12px;padding:13px 16px;">');
+    parts.push('<div style="font-size:12.5px;color:#6B5326;font-weight:700;margin-bottom:4px;">' + esc(DL_BOX[lang].label) + '</div>');
+    parts.push('<a href="' + esc(prod.url) + '" target="_blank" style="color:#12574A;font-weight:800;font-size:15px;text-decoration:underline;">' + esc(prod.name || prod.file) + ' · ' + esc(DL_BOX[lang].btn) + '</a>');
+    parts.push('</td></tr></table>');
+  }
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px;"><tr><td style="background:#E6EFEA;border:1px solid #BFD6CB;border-radius:12px;padding:16px 18px;">');
+  if (src.direct) {
+    parts.push('<div style="font-size:13px;color:#6C6F63;margin-bottom:8px;">' + t.sourcePrefix + ' <b style="color:#12574A;">' + srcName + '</b></div>');
+  } else if (src.key !== 'store' && src.key !== 'other') {
+    parts.push('<div style="font-size:13.5px;color:#2C2F26;margin-bottom:8px;">' + t.sourceFallback.replace('{source}', '<b>' + srcName + '</b>') + '</div>');
+  }
+  parts.push('<a href="' + esc(src.url) + '" target="_blank" style="display:inline-block;background:#12574A;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:15px;padding:12px 20px;border-radius:10px;">' + esc(srcBtn) + '</a>');
+  parts.push('</td></tr></table>');
+
+  // 1. bonus
+  parts.push('<h2 style="font-size:18px;margin:26px 0 6px;color:#15170F;">' + t.bonusTitle + '</h2>');
+  parts.push('<p style="margin:0 0 12px;color:#2C2F26;font-size:15px;">' + t.bonusDesc + '</p>');
+  parts.push('<a href="' + BONUS_URL + '" target="_blank" style="display:inline-block;background:#B58420;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;">' + t.bonusBtn + '</a>');
+
+  // 2. hub
+  parts.push('<h2 style="font-size:18px;margin:26px 0 6px;color:#15170F;">' + t.hubTitle + '</h2>');
+  parts.push('<p style="margin:0 0 12px;color:#2C2F26;font-size:15px;">' + t.hubDesc + '</p>');
+  parts.push('<a href="' + FREE_HUB + '" target="_blank" style="display:inline-block;background:#12574A;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;margin-right:8px;">' + t.hubBtn + '</a>');
+  parts.push('<a href="' + CALC_URL + '" target="_blank" style="display:inline-block;background:#F0D49B;color:#2B2208;text-decoration:none;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;">' + t.calcBtn + '</a>');
+
+  // 3. zip list
+  parts.push('<h2 style="font-size:18px;margin:26px 0 8px;color:#15170F;">' + t.zipTitle + '</h2>');
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #E2DAC7;border-radius:12px;background:#FBF8F0;"><tr><td style="padding:12px 18px;font-size:14.5px;line-height:1.9;">');
+  for (var i = 0; i < FREE_FILES.length; i++) {
+    var f = FREE_FILES[i];
+    var url = ZIP_BASE + f.stem + '-' + code + '-v1.0.zip';
+    parts.push('<div style="margin:0 0 4px;">• <a href="' + url + '" target="_blank" style="color:#12574A;font-weight:700;text-decoration:underline;">' + esc(f.name[lang]) + '</a></div>');
+  }
+  parts.push('</td></tr></table>');
+  parts.push('<p style="font-size:12.5px;color:#6C6F63;margin:8px 0 0;">' + t.zipNote + '</p>');
+
+  // bundles
+  parts.push('<h2 style="font-size:18px;margin:28px 0 6px;color:#15170F;">' + t.bundlesTitle + '</h2>');
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 6px;">');
+  for (var b = 0; b < BUNDLES.length; b++) {
+    var bun = BUNDLES[b];
+    parts.push('<tr><td style="padding:10px 0;border-bottom:1px solid #E2DAC7;">');
+    parts.push('<a href="' + bun.url + '" target="_blank" style="text-decoration:none;color:#15170F;display:block;">');
+    parts.push('<div style="font-weight:800;font-size:15px;line-height:1.45;">' + esc(bun.title[lang]) + ' <span style="color:#12574A;">— ' + esc(bun.price[lang]) + '</span></div>');
+    parts.push('<div style="font-size:13px;color:#6C6F63;line-height:1.5;">' + esc(bun.sub[lang]) + '</div>');
+    parts.push('</a></td></tr>');
+  }
+  parts.push('</table>');
+  parts.push('<p style="font-size:12.5px;color:#6C6F63;margin:0 0 8px;">' + t.bundlesNote + '</p>');
+  parts.push('<a href="' + STORE[lang] + '#bundles" target="_blank" style="color:#12574A;font-weight:700;font-size:14px;text-decoration:underline;">' + t.bundlesAllBtn + '</a>');
+
+  // review + signoff
+  parts.push('<p style="margin:24px 0 0;padding:14px 16px;background:#FFF7E6;border:1px solid #EAD6A8;border-radius:12px;font-size:13.5px;color:#6B5326;">' + t.review + '</p>');
+  parts.push('<p style="margin:22px 0 0;color:#2C2F26;font-size:14.5px;">' + t.signoff + '</p>');
+  parts.push('</td></tr>');
+
+  // footer
+  parts.push('<tr><td style="padding:18px 28px 22px;border-top:1px solid #E2DAC7;font-size:12px;color:#6C6F63;line-height:1.6;">' + t.unsub + '</td></tr>');
+  parts.push('</table>');
+  parts.push('</td></tr></table></body></html>');
+  return parts.join('');
+}
+
+function buildText(lang, src, interest, prod) {
+  var t = T[lang];
+  var code = ZIP_CODE[lang];
+  var srcBtn = src.direct ? t.sourceBtn.replace('{name}', src.name) : t.storeBtn;
+  var lines = [];
+  lines.push('SOLOBIZ TOOLS · korenart.kr');
+  lines.push(t.h1);
+  lines.push('');
+  lines.push(t.intro.replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''));
+  lines.push('');
+  if (prod && prod.url) {
+    lines.push('[' + DL_BOX[lang].label + '] ' + (prod.name || prod.file) + ': ' + prod.url);
+    lines.push('');
+  }
+  if (src.direct) {
+    lines.push(t.sourcePrefix + ' ' + src.name);
+  } else if (src.key !== 'store' && src.key !== 'other') {
+    lines.push(t.sourceFallback.replace('{source}', src.name));
+  }
+  lines.push('[' + srcBtn + '] ' + src.url);
+  lines.push('');
+  lines.push('— ' + t.bonusTitle + ' —');
+  lines.push(t.bonusDesc);
+  lines.push('[' + t.bonusBtn + '] ' + BONUS_URL);
+  lines.push('');
+  lines.push('— ' + t.hubTitle + ' —');
+  lines.push(t.hubDesc);
+  lines.push('[' + t.hubBtn + '] ' + FREE_HUB);
+  lines.push('[' + t.calcBtn + '] ' + CALC_URL);
+  lines.push('');
+  lines.push('— ' + t.zipTitle + ' —');
+  for (var i = 0; i < FREE_FILES.length; i++) {
+    var f = FREE_FILES[i];
+    lines.push('• ' + f.name[lang] + ': ' + ZIP_BASE + f.stem + '-' + code + '-v1.0.zip');
+  }
+  lines.push(t.zipNote);
+  lines.push('');
+  lines.push('— ' + t.bundlesTitle + ' —');
+  for (var b = 0; b < BUNDLES.length; b++) {
+    var bun = BUNDLES[b];
+    lines.push('• ' + bun.title[lang] + ' — ' + bun.price[lang]);
+    lines.push('  ' + bun.sub[lang]);
+    lines.push('  ' + bun.url);
+  }
+  lines.push(t.bundlesNote);
+  lines.push(t.bundlesAllBtn + ' ' + STORE[lang] + '#bundles');
+  lines.push('');
+  lines.push(t.review);
+  lines.push('');
+  lines.push(t.signoff.replace(/<br>/g, '\n'));
+  lines.push('');
+  lines.push(t.unsub);
+  return lines.join('\n');
+}
+
+/* ---------- logging ---------- */
+
+function logResult(email, lang, interest, sourceRaw, sourceUrl, status, note, ssOpt) {
+  var ss = ssOpt || SpreadsheetApp.openById(SHEET_ID);
+  var log = ss.getSheetByName(LOG_SHEET);
+  if (!log) log = ss.insertSheet(LOG_SHEET);
+  if (log.getLastRow() === 0) {
+    log.appendRow(['보낸 시각 (KST)', '이메일', '선호 언어', '관심 분야', '유입 사이트', '복귀 링크', '결과', '메모']);
+    log.setFrozenRows(1);
+  }
+  log.appendRow([
+    Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+    email, lang, interest, sourceRaw, sourceUrl, status, note
+  ]);
+}
+
+/* ============================================================
+ * Queue · FIFO daily 100 · D+3 / D+7 follow-ups · newsletter
+ * ============================================================ */
+
+function tzOffsetHours_(tz) {
+  try {
+    var s = Utilities.formatDate(new Date(), tz, 'Z');
+    var m = /^([+-])(\d{2}):?(\d{2})$/.exec(s);
+    if (m) return (m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) + parseInt(m[3], 10) / 60);
+  } catch (e) {}
+  return 9;
+}
+
+function getDateKey_(d) {
+  return Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+}
+
+function dateKeyFromCell_(v) {
+  if (v instanceof Date) return getDateKey_(v);
+  var s = String(v || '').trim();
+  var m = s.match(/^(\d{4})[-.\/]\s?(\d{1,2})[-.\/]\s?(\d{1,2})/);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  return s;
+}
+
+function toDate_(v) {
+  if (!v) return null;
+  if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function addDaysKstMidnight_(d, days) {
+  var base = Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+  var p = base.split('-');
+  var t = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + days, 0, 0, 0));
+  var y = t.getUTCFullYear();
+  var mo = ('0' + (t.getUTCMonth() + 1)).slice(-2);
+  var da = ('0' + t.getUTCDate()).slice(-2);
+  return new Date(y + '-' + mo + '-' + da + 'T00:00:00+09:00');
+}
+
+function stageOrder_(stage) {
+  var s = String(stage || '');
+  if (s === '즉시') return 0;
+  if (s === 'D+3') return 1;
+  if (s === 'D+7') return 2;
+  if (s.indexOf('뉴스:') === 0) return 3;
+  return 9;
+}
+
+function ensureHeader_(sheet, headers) {
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sheet.setFrozenRows(1);
+  }
+}
+
+function ensureSheets_(ss) {
+  var log = ss.getSheetByName(LOG_SHEET);
+  if (!log) log = ss.insertSheet(LOG_SHEET);
+  ensureHeader_(log, ['보낸 시각 (KST)', '이메일', '선호 언어', '관심 분야', '유입 사이트', '복귀 링크', '결과', '메모']);
+  var q = ss.getSheetByName(QUEUE_SHEET);
+  if (!q) q = ss.insertSheet(QUEUE_SHEET);
+  ensureHeader_(q, QUEUE_HEADERS);
+  var u = ss.getSheetByName(UNSUB_SHEET);
+  if (!u) u = ss.insertSheet(UNSUB_SHEET);
+  ensureHeader_(u, UNSUB_HEADERS);
+  var n = ss.getSheetByName(NEWS_SHEET);
+  if (!n) n = ss.insertSheet(NEWS_SHEET);
+  ensureHeader_(n, NEWS_HEADERS);
+}
+
+function readQueueKeys_(q) {
+  var keys = {};
+  var last = q.getLastRow();
+  if (last < 2) return keys;
+  var vals = q.getRange(2, 1, last - 1, 1).getValues();
+  for (var i = 0; i < vals.length; i++) keys[String(vals[i][0])] = true;
+  return keys;
+}
+
+function parseLeadFromEvent_(e) {
+  var email = pickField(e, 1, ['이메일', 'email']).trim();
+  var langRaw = pickField(e, 2, ['언어', 'language']);
+  var interest = pickField(e, 3, ['관심', 'interest']);
+  var sourceRaw = pickField(e, 4, ['유입', '판매처', 'where did you come from']);
+  var product = pickField(e, 5, ['다운로드', 'downloaded', '무료 자료']);
+  return {
+    leadTime: new Date(),
+    email: email,
+    lang: normLang(langRaw),
+    langRaw: langRaw,
+    interest: interest,
+    sourceRaw: sourceRaw,
+    product: product
+  };
+}
+
+function leadFromRow_(row) {
+  var ts = toDate_(row[0]) || new Date();
+  var langRaw = String(row[2] || '');
+  return {
+    leadTime: ts,
+    email: String(row[1] || '').trim(),
+    lang: normLang(langRaw),
+    langRaw: langRaw,
+    interest: String(row[3] || '').trim(),
+    sourceRaw: String(row[4] || '').trim(),
+    product: String(row[5] || '').trim()
+  };
+}
+
+function queueRowFor_(lead, stage, due) {
+  var id = String(lead.email || '').toLowerCase() + '|' + stage;
+  return [id, lead.leadTime, lead.email, lead.lang, lead.interest, lead.sourceRaw, lead.product, stage, due, '대기', '', 0, ''];
+}
+
+function enqueueLead_(q, lead, keys) {
+  var rows = [];
+  var bases = [
+    { stage: '즉시', due: lead.leadTime },
+    { stage: 'D+3', due: addDaysKstMidnight_(lead.leadTime, 3) },
+    { stage: 'D+7', due: addDaysKstMidnight_(lead.leadTime, 7) }
+  ];
+  for (var i = 0; i < bases.length; i++) {
+    var id = String(lead.email || '').toLowerCase() + '|' + bases[i].stage;
+    if (keys[id]) continue;
+    keys[id] = true;
+    rows.push(queueRowFor_(lead, bases[i].stage, bases[i].due));
+  }
+  if (rows.length) q.getRange(q.getLastRow() + 1, 1, rows.length, QUEUE_HEADERS.length).setValues(rows);
+  return rows.length;
+}
+
+function syncResponsesToQueue_(ss) {
+  var q = ss.getSheetByName(QUEUE_SHEET);
+  var keys = readQueueKeys_(q);
+  var sh = ss.getSheetByName(RESP_SHEET) || ss.getSheets()[0];
+  var last = sh.getLastRow();
+  if (last < 2) return 0;
+  var vals = sh.getRange(2, 1, last - 1, 6).getValues();
+  var rows = [];
+  for (var i = 0; i < vals.length; i++) {
+    var lead = leadFromRow_(vals[i]);
+    if (!isEmail(lead.email)) continue;
+    var bases = [
+      { stage: '즉시', due: lead.leadTime },
+      { stage: 'D+3', due: addDaysKstMidnight_(lead.leadTime, 3) },
+      { stage: 'D+7', due: addDaysKstMidnight_(lead.leadTime, 7) }
+    ];
+    for (var j = 0; j < bases.length; j++) {
+      var id = lead.email.toLowerCase() + '|' + bases[j].stage;
+      if (keys[id]) continue;
+      keys[id] = true;
+      rows.push(queueRowFor_(lead, bases[j].stage, bases[j].due));
+    }
+  }
+  if (rows.length) q.getRange(q.getLastRow() + 1, 1, rows.length, QUEUE_HEADERS.length).setValues(rows);
+  return rows.length;
+}
+
+function getUnsubSet_(ss) {
+  var u = ss.getSheetByName(UNSUB_SHEET);
+  var set = {};
+  if (!u) return set;
+  var last = u.getLastRow();
+  if (last < 2) return set;
+  var vals = u.getRange(2, 2, last - 1, 1).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    var e = String(vals[i][0] || '').trim().toLowerCase();
+    if (e) set[e] = true;
+  }
+  return set;
+}
+
+/** 발송큐를 훑어 오늘 남은 한도(최대 100통)만큼 선착순(FIFO)으로 보낸다. lock은 호출자가 잡고 있어야 한다. */
+function processQueue_() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var q = ss.getSheetByName(QUEUE_SHEET);
+  if (!q) return { sent: 0, reason: 'no_queue_sheet' };
+  var last = q.getLastRow();
+  if (last < 2) return { sent: 0, sentToday: 0 };
+
+  var values = q.getRange(1, 1, last, QUEUE_HEADERS.length).getValues();
+  var now = new Date();
+  var todayKey = getDateKey_(now);
+  var unsubs = getUnsubSet_(ss);
+
+  var sentToday = 0;
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    if (String(r[9]) === '발송완료') {
+      var st = toDate_(r[10]);
+      if (st && getDateKey_(st) === todayKey) sentToday++;
+    }
+  }
+
+  var jobs = [];
+  for (i = 1; i < values.length; i++) {
+    r = values[i];
+    var status = String(r[9] || '');
+    var email = String(r[2] || '').trim();
+    if (status === '대기') {
+      if (unsubs[email.toLowerCase()]) {
+        q.getRange(i + 1, 10, 1, 4).setValues([['수신거부', '', Number(r[11]) || 0, '수신거부 명단에 있음']]);
+        continue;
+      }
+      var due = toDate_(r[8]);
+      if (!due || due.getTime() > now.getTime()) continue;
+      jobs.push({ rowNum: i + 1, d: r, prio: stageOrder_(r[7]), leadTime: toDate_(r[1]) || due, due: due });
+    }
+  }
+
+  var hardLeft = Math.max(0, DAILY_LIMIT - sentToday);
+  var apiLeft = Number(MailApp.getRemainingDailyQuota());
+  if (isNaN(apiLeft)) apiLeft = hardLeft;
+  var remaining = Math.min(hardLeft, apiLeft);
+  if (remaining <= 0) return { sent: 0, sentToday: sentToday, remaining: 0, pending: jobs.length };
+
+  jobs.sort(function (a, b) {
+    if (a.prio !== b.prio) return a.prio - b.prio;
+    var tt = a.leadTime.getTime() - b.leadTime.getTime();
+    if (tt !== 0) return tt;
+    return a.due.getTime() - b.due.getTime();
+  });
+
+  var sent = 0;
+  for (var k = 0; k < jobs.length; k++) {
+    apiLeft = Number(MailApp.getRemainingDailyQuota());
+    var left = Math.min(hardLeft - sent, isNaN(apiLeft) ? (hardLeft - sent) : apiLeft);
+    if (left <= 0) break;
+
+    var j = jobs[k];
+    var d = j.d;
+    var em = String(d[2] || '').trim();
+    var lg = normLang(d[3]);
+    var tries = Number(d[11]) || 0;
+    try {
+      sendJobEmail_({
+        email: em, lang: lg, interest: String(d[4] || ''), sourceRaw: String(d[5] || ''),
+        product: String(d[6] || ''), stage: String(d[7] || '즉시')
+      });
+      q.getRange(j.rowNum, 10, 1, 4).setValues([['발송완료', new Date(), tries, '']]);
+      sent++;
+      var srcUrl = '';
+      if (String(d[7]) === '즉시') { try { srcUrl = resolveSource(String(d[5] || ''), lg).url; } catch (e0) {} }
+      logResult(em, lg, String(d[4] || ''), String(d[5] || ''), srcUrl, '발송 완료', '[' + String(d[7]) + '] ' + String(d[6] || '').slice(0, 80));
+    } catch (err) {
+      tries++;
+      var msg = String(err && err.message ? err.message : err).slice(0, 180);
+      var nextStatus = tries >= 3 ? '실패' : '대기';
+      q.getRange(j.rowNum, 10, 1, 4).setValues([[nextStatus, '', tries, msg]]);
+      logResult(em, lg, String(d[4] || ''), String(d[5] || ''), '', '오류', '[' + String(d[7]) + '] ' + msg);
+    }
+  }
+  return { sent: sent, sentToday: sentToday + sent, remaining: hardLeft - sent, pending: jobs.length - sent };
+}
+
+function sendJobEmail_(job) {
+  var lang = job.lang || 'ko';
+  if (job.stage === '즉시') {
+    var src = resolveSource(job.sourceRaw, lang);
+    var prod = resolveProductLink_(job.product);
+    var html = buildHtml(lang, src, job.interest, prod);
+    var text = buildText(lang, src, job.interest, prod);
+    MailApp.sendEmail({ to: job.email, subject: T[lang].subject, htmlBody: html, body: text, name: SENDER_NAME, replyTo: REPLY_TO });
+    return;
+  }
+  if (job.stage === 'D+3' || job.stage === 'D+7') {
+    var f = buildFollowUpHtml_(lang, job.stage, job);
+    var ft = buildFollowUpText_(lang, job.stage);
+    var subj = (job.stage === 'D+3') ? FU[lang].d3.subject : FU[lang].d7.subject;
+    MailApp.sendEmail({ to: job.email, subject: subj, htmlBody: f, body: ft, name: SENDER_NAME, replyTo: REPLY_TO });
+    return;
+  }
+  if (job.stage.indexOf('뉴스:') === 0) {
+    var issueId = job.stage.slice('뉴스:'.length);
+    var issue = getNewsletterIssue_(issueId);
+    if (!issue) throw new Error('뉴스레터 발행ID를 찾을 수 없음: ' + issueId);
+    var nh = buildNewsletterHtml_(lang, issue.subject, issue.bodyHtml);
+    MailApp.sendEmail({ to: job.email, subject: issue.subject, htmlBody: nh, body: stripHtml_(issue.bodyHtml), name: SENDER_NAME, replyTo: REPLY_TO });
+    return;
+  }
+  throw new Error('알 수 없는 단계: ' + job.stage);
+}
+
+/** 유입 상품 문자열 '표시 이름 | Free-....zip'에서 ZIP 백업 링크를 만든다. */
+function resolveProductLink_(product) {
+  var s = String(product || '');
+  var parts = s.split('|');
+  var name = parts[0] ? parts[0].trim() : '';
+  var file = parts.length > 1 ? parts[1].trim() : '';
+  if (file && /\.zip$/i.test(file) && file.indexOf('/') < 0 && file.indexOf('..') < 0) {
+    return { url: ZIP_BASE + file, name: name || file, file: file };
+  }
+  return null;
+}
+
+/* ---------- newsletter (예약 발송) ---------- */
+
+function getNewsletterIssue_(issueId) {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var n = ss.getSheetByName(NEWS_SHEET);
+  if (!n) return null;
+  var last = n.getLastRow();
+  if (last < 2) return null;
+  var vals = n.getRange(2, 1, last - 1, 6).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    if (String(vals[i][0]).trim() === String(issueId).trim()) {
+      return { id: String(vals[i][0]).trim(), subject: String(vals[i][2] || ''), bodyHtml: String(vals[i][3] || '') };
+    }
+  }
+  return null;
+}
+
+/** 뉴스레터 탭에서 상태='예약'이고 예약일이 오늘이거나 지난 발행을 발송큐에 올린다. */
+function enqueueDueNewsletters_(ss) {
+  var n = ss.getSheetByName(NEWS_SHEET);
+  if (!n) return 0;
+  var last = n.getLastRow();
+  if (last < 2) return 0;
+  var todayKey = getDateKey_(new Date());
+  var vals = n.getRange(2, 1, last - 1, 6).getValues();
+  var q = ss.getSheetByName(QUEUE_SHEET);
+  var keys = readQueueKeys_(q);
+  var sh = ss.getSheetByName(RESP_SHEET) || ss.getSheets()[0];
+  var rLast = sh.getLastRow();
+  if (rLast < 2) return 0;
+  var rv = sh.getRange(2, 1, rLast - 1, 6).getValues();
+
+  var seen = {};
+  var leads = [];
+  for (var i = 0; i < rv.length; i++) {
+    var lead = leadFromRow_(rv[i]);
+    if (!isEmail(lead.email)) continue;
+    var k = lead.email.toLowerCase();
+    if (seen[k]) continue;
+    seen[k] = true;
+    leads.push(lead);
+  }
+  var total = 0;
+  var now = new Date();
+  for (i = 0; i < vals.length; i++) {
+    var id = String(vals[i][0] || '').trim();
+    var dueDay = dateKeyFromCell_(vals[i][1]);
+    var status = String(vals[i][4] || '').trim();
+    if (!id || status !== '예약') continue;
+    if (dueDay && dueDay > todayKey) continue;
+    var rows = [];
+    for (var j = 0; j < leads.length; j++) {
+      var jobId = leads[j].email.toLowerCase() + '|뉴스:' + id;
+      if (keys[jobId]) continue;
+      keys[jobId] = true;
+      rows.push([jobId, leads[j].leadTime, leads[j].email, leads[j].lang, leads[j].interest, leads[j].sourceRaw, '', '뉴스:' + id, now, '대기', '', 0, '']);
+    }
+    if (rows.length) q.getRange(q.getLastRow() + 1, 1, rows.length, QUEUE_HEADERS.length).setValues(rows);
+    n.getRange(i + 2, 5).setValue('대기열등록');
+    total += rows.length;
+  }
+  return total;
+}
+
+function stripHtml_(s) {
+  return String(s || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
+var NL_FOOTER = {
+  ko: '이 메일은 korenart.kr에서 무료 자료를 신청하신 분께 보내드리는 소식입니다. 원치 않으시면 이 메일에 “수신거부”라고 회신해 주세요.',
+  en: 'You are receiving this because you downloaded a free kit from korenart.kr. Reply “unsubscribe” to stop.',
+  ja: 'このメールは korenart.kr で無料資料をお申し込みいただいた方へお送りしています。不要な場合は「配信停止」と返信してください。',
+  zh: '本邮件发送给在 korenart.kr 申请免费资料的用户。如不想收到，回复“退订”即可。'
+};
+
+function buildNewsletterHtml_(lang, subject, bodyHtml) {
+  var parts = [];
+  parts.push('<!doctype html><html lang="' + HTML_LANG[lang] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(subject) + '</title></head>');
+  parts.push('<body style="margin:0;padding:0;background:#F4EFE2;">');
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F4EFE2;"><tr><td align="center" style="padding:24px 12px;">');
+  parts.push('<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#FFFDF6;border:1px solid #E2DAC7;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Noto Sans KR\',\'Hiragino Sans\',\'Microsoft YaHei\',sans-serif;color:#15170F;font-size:16px;line-height:1.65;">');
+  parts.push('<tr><td style="background:#12574A;border-radius:16px 16px 0 0;padding:22px 28px;color:#F6F3E8;">');
+  parts.push('<div style="font-size:12px;letter-spacing:.12em;font-weight:700;opacity:.8;">SOLOBIZ TOOLS · NEWSLETTER</div>');
+  parts.push('<div style="font-size:23px;font-weight:800;line-height:1.3;margin-top:6px;">' + esc(subject) + '</div>');
+  parts.push('</td></tr>');
+  parts.push('<tr><td style="padding:26px 28px 8px;">' + (bodyHtml || '') + '</td></tr>');
+  parts.push('<tr><td style="padding:18px 28px 22px;border-top:1px solid #E2DAC7;font-size:12px;color:#6C6F63;line-height:1.6;">' + esc(NL_FOOTER[lang] || NL_FOOTER.en) + '</td></tr>');
+  parts.push('</table></td></tr></table></body></html>');
+  return parts.join('');
+}
+
+/* ---------- D+3 / D+7 follow-up templates (4 languages) ---------- */
+
+var FU = {
+  ko: {
+    d3: {
+      subject: '📌 받아 가신 무료 자료, 이렇게 쓰면 훨씬 남습니다 | SoloBiz Tools',
+      pre: '무료 계산기·프롬프트 활용 팁 3가지와 이어서 보면 좋은 키트',
+      h1: '받아 가신 무료 자료, 3분만 더 써 보세요',
+      intro: '안녕하세요, SoloBiz Tools입니다.<br>며칠 전 신청하신 무료 자료는 잘 받으셨나요? 오늘은 그 파일을 실제 일에 바로 써먹는 방법 3가지를 짧게 정리해 드립니다.',
+      tipsTitle: '무료 자료 100% 쓰는 법 3가지',
+      tips: [
+        { t: '수수료·마진 역산 계산기', d: '판매가를 정하기 전에 “내가 받고 싶은 순이익”부터 넣어 보세요. 리틀리·크몽·Payhip 등 11개 플랫폼 요율이 들어 있어 가격표를 5분 만에 정리할 수 있습니다.', b: '계산기 바로 쓰기 →', u: CALC_URL },
+        { t: 'AI 프롬프트 15선', d: '견적서·재촉 메일·환불 거절, 세 가지부터 복사해 붙여 보세요. 문장을 새로 쓸 필요 없이 대괄호 안만 바꾸면 됩니다.', b: '무료 자료 허브 열기 →', u: FREE_HUB },
+        { t: '고정비 누수 진단 · 7일 리셋', d: '오늘 구독료 1건만 점검해 보세요. 쓰지 않는 구독 하나를 끊는 것만으로도 계산기와 앱 값이 훨씬 남습니다.' }
+      ],
+      relTitle: '이어서 보면 좋은 유료 키트',
+      relDesc: '무료 자료와 같은 기준으로 만든 실무 키트입니다. 개별 구매 대신 묶음팩이 가장 경제적입니다.',
+      footer: '이 메일은 korenart.kr에서 무료 자료를 신청하신 분께 접수 3일 후 보내드리는 활용 팁입니다. 7일 후에는 런칭 특가·묶음팩 안내를 한 번 더 보내드립니다. 원치 않으시면 이 메일에 “수신거부”라고 회신해 주세요.'
+    },
+    d7: {
+      subject: '⏳ 무료 자료를 받아 가신 분께 — 런칭 묶음팩 안내 | SoloBiz Tools',
+      pre: '무료 자료 7일 후 — 필요할 때 한 번에 받는 묶음팩 3종을 정리했습니다.',
+      h1: '준비되셨다면 — 묶음팩이 가장 경제적입니다',
+      intro: '무료 자료를 일주일 써 보셨나요? 같은 주제의 유료 키트를 묶음팩으로 담으면 한 번 결제로 전부 받고 평생 소장합니다. 개별 구매 합계보다 60% 이상 저렴한 런칭 가격입니다.',
+      packsTitle: '런칭 묶음팩 3종',
+      packsNote: '결제는 Payhip(달러)에서 진행되며, 표시된 원화는 환산 기준입니다. 결제 즉시 내려받고 평생 소장합니다.',
+      storeBtn: '웹스토어에서 전체 상품 보기 →',
+      review: '구매하신 사이트에 솔직한 후기를 남기고 화면 캡처를 korenart2030@gmail.com 으로 보내 주시면, 미공개 보너스 시트 1종을 더 보내 드립니다.',
+      footer: '이 메일은 korenart.kr에서 무료 자료를 신청하신 분께 접수 7일 후 보내드리는 마지막 안내입니다. 원치 않으시면 이 메일에 “수신거부”라고 회신해 주시면 이후 모든 안내를 보내지 않습니다.'
+    }
+  },
+  en: {
+    d3: {
+      subject: '📌 How to get more out of your free SoloBiz kit | SoloBiz Tools',
+      pre: 'Three quick ways to use the free calculator, prompts and checklist — plus paid kits that pair with them',
+      h1: 'Your free kit, used properly',
+      intro: 'Hi, this is SoloBiz Tools.<br>Did your free download arrive a few days ago? Here are three quick ways to put it to work today.',
+      tipsTitle: 'Three ways to get full value from your free kit',
+      tips: [
+        { t: 'Fee & margin calculator', d: 'Before you set a price, type in the profit you want to keep. It has 11 platform presets (Littly, Kmong, Payhip and more) — a clean price list in five minutes.', b: 'Open the calculator →', u: CALC_URL },
+        { t: '15 AI prompts', d: 'Paste three first: a quote, a follow-up and a refund reply. Swap what is inside the brackets; the sentence is ready to send.', b: 'Open the free hub →', u: FREE_HUB },
+        { t: 'Fixed-cost leak check · 7-day reset', d: 'Check one subscription today. Cancelling a single plan you do not use pays for a lot of tools.' }
+      ],
+      relTitle: 'Paid kits that pair with your free download',
+      relDesc: 'Made to the same standard as the free files. The bundles are the best value.',
+      footer: 'This is a usage-tip email sent 3 days after you asked for a free kit on korenart.kr. In 4 more days we will send one launch-offer email with bundle prices. Reply “unsubscribe” anytime to stop.'
+    },
+    d7: {
+      subject: '⏳ Launch bundle offer for SoloBiz readers | SoloBiz Tools',
+      pre: 'One week after your free kit — the three bundles at launch pricing.',
+      h1: 'Ready for more? The bundles are the best value',
+      intro: 'You have had the free kit for a week. When you want the full set for a topic, a bundle gives you everything in one checkout, to keep for life — and costs 60%+ less than buying each kit separately.',
+      packsTitle: 'Three launch bundles',
+      packsNote: 'Checkout is on Payhip in USD. Local prices shown are a guide. Download instantly; keep forever.',
+      storeBtn: 'See all products in the store →',
+      review: 'Bought something? Leave an honest review on the site you bought from and email a screenshot to korenart2030@gmail.com — we will send you one more bonus sheet.',
+      footer: 'This is a one-time follow-up sent 7 days after you downloaded a free kit from korenart.kr. Reply “unsubscribe” and we will not send you anything again.'
+    }
+  },
+  ja: {
+    d3: {
+      subject: '📌 無料キットを使い切る3つのコツ｜SoloBiz Tools',
+      pre: '手数料計算機・プロンプト・診断チェックの活用法と、次に効く有料キット',
+      h1: '受け取った無料キット、3分だけでも使い倒してください',
+      intro: 'こんにちは、SoloBiz Toolsです。<br>数日前にお申し込みの無料資料は届きましたか？今日は、そのファイルを仕事ですぐ使うコツを3つだけご紹介します。',
+      tipsTitle: '無料キットを使い切る3つのコツ',
+      tips: [
+        { t: '手数料・利益逆算計算機', d: '値付けの前に「手元に残したい利益」から入れてみてください。リトリー・クモン・Payhip など11プラットフォームの料率が入っているので、5分で価格表が作れます。', b: '計算機を今すぐ使う →', u: CALC_URL },
+        { t: 'AIプロンプト15選', d: '見積もり・催促メール・返金断り、まず3つをコピーして貼るだけ。かっこの中身を替えれば、そのまま送れます。', b: '無料ハブを開く →', u: FREE_HUB },
+        { t: '固定費の漏れ診断・7日リセット', d: '今日、サブスクを1つだけ点検してみてください。使っていない1本を解約するだけで、ツール代はすぐ元が取れます。' }
+      ],
+      relTitle: 'セットで使うと効く有料キット',
+      relDesc: '無料資料と同じ制作基準です。単品よりバンドルが一番お得です。',
+      footer: 'このメールは korenart.kr で無料資料をお申し込みいただいた方に、申込3日後にお送りしています。4日後にはローンチ特価とバンドルのご案内をもう1通お送りします。不要な場合は「配信停止」と返信してください。'
+    },
+    d7: {
+      subject: '⏳ ローンチ特価のバンドル案内｜SoloBiz Tools',
+      pre: '無料キットから1週間。3種のバンドルを記念価格でご案内します。',
+      h1: 'もっと使うなら — 3種のバンドルが一番お得です',
+      intro: '無料キットを1週間使ってみていかがでしたか。同じテーマをまとめて受け取りたいときは、バンドルなら1回の決済で全部手に入り、ずっとお使いいただけます。単品合計より60%以上お得なローンチ価格です。',
+      packsTitle: 'ローンチバンドル3種',
+      packsNote: 'お支払いはPayhip（米ドル）です。表示のウォンは目安です。決済後すぐにダウンロードでき、そのまま保管できます。',
+      storeBtn: 'ストアで全商品を見る →',
+      review: 'ご購入後、購入したサイトに率直なレビューを投稿し、スクリーンショットを korenart2030@gmail.com までお送りいただければ、非公開のボーナスシートをもう1枚差し上げます。',
+      footer: 'このメールは korenart.kr で無料資料をお申し込みいただいた方に、申込7日後にお送りする最後のご案内です。不要な場合は「配信停止」と返信いただければ、以降のご案内はお送りしません。'
+    }
+  },
+  zh: {
+    d3: {
+      subject: '📌 免费资料这样用更值｜SoloBiz Tools',
+      pre: '手续费计算器、提示词、诊断表的 3 个用法 + 搭配使用的付费工具',
+      h1: '领到的免费资料，再多用三分钟',
+      intro: '您好，这里是 SoloBiz Tools。<br>几天前申请的免费资料收到了吗？今天用三句话告诉您怎么把它马上用到工作上。',
+      tipsTitle: '把免费资料用足的 3 个方法',
+      tips: [
+        { t: '平台手续费·利润倒推计算器', d: '定价之前，先填“想留下的净利”。内置 Littly、Kmong、Payhip 等 11 个平台的费率，5 分钟就能整理好价目表。', b: '立即使用计算器 →', u: CALC_URL },
+        { t: '15 个 AI 提示词', d: '先从报价、催款、退款拒绝这三条开始复制粘贴。只需替换括号里的内容，句子本身可以直接发送。', b: '打开免费中心 →', u: FREE_HUB },
+        { t: '固定支出漏水诊断 · 7 天重置', d: '今天只查一笔订阅就好。退掉一个不用的包月，工具的钱就回来了。' }
+      ],
+      relTitle: '与免费资料配套的付费工具',
+      relDesc: '与免费资料同一制作标准。打包购买最划算。',
+      footer: '本邮件发送给在 korenart.kr 申请免费资料的用户，于申请后第 3 天送达。4 天后还会发送一封上线特惠·组合包介绍。如不想收到，请回复“退订”。'
+    },
+    d7: {
+      subject: '⏳ 上线特惠组合包 — 免费资料用户专享｜SoloBiz Tools',
+      pre: '免费资料到手一周后，三款组合包的限时上线价。',
+      h1: '想继续用？组合包最划算',
+      intro: '免费资料用了一周，感觉如何？想把同一主题一次收齐，组合包可以一次结账全部到手，永久保存，比单买合计便宜 60% 以上。',
+      packsTitle: '三款上线组合包',
+      packsNote: '结算在 Payhip（美元）进行，显示的韩元仅供参考。付款后即可下载，永久保存。',
+      storeBtn: '查看商店全部商品 →',
+      review: '购买后，在购买网站留下真实评价并把截图发到 korenart2030@gmail.com，我们再送您 1 份未公开奖励表。',
+      footer: '本邮件是您在 korenart.kr 领取免费资料后第 7 天发送的最后一次说明。如不想再收到任何邮件，回复“退订”即可。'
+    }
+  }
+};
+
+function bundleListHtml_(lang) {
+  var parts = [];
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 6px;">');
+  for (var b = 0; b < BUNDLES.length; b++) {
+    var bun = BUNDLES[b];
+    parts.push('<tr><td style="padding:10px 0;border-bottom:1px solid #E2DAC7;">');
+    parts.push('<a href="' + bun.url + '" target="_blank" style="text-decoration:none;color:#15170F;display:block;">');
+    parts.push('<div style="font-weight:800;font-size:15px;line-height:1.45;">' + esc(bun.title[lang]) + ' <span style="color:#12574A;">— ' + esc(bun.price[lang]) + '</span></div>');
+    parts.push('<div style="font-size:13px;color:#6C6F63;line-height:1.5;">' + esc(bun.sub[lang]) + '</div>');
+    parts.push('</a></td></tr>');
+  }
+  parts.push('</table>');
+  return parts.join('');
+}
+
+function buildFollowUpHtml_(lang, stage, job) {
+  var t = FU[lang] || FU.ko;
+  var d = (stage === 'D+3') ? t.d3 : t.d7;
+  var tt = T[lang] || T.ko;
+  var parts = [];
+  parts.push('<!doctype html><html lang="' + HTML_LANG[lang] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.subject) + '</title></head>');
+  parts.push('<body style="margin:0;padding:0;background:#F4EFE2;">');
+  parts.push('<div style="display:none;font-size:1px;color:#F4EFE2;max-height:0;overflow:hidden;">' + esc(d.pre) + '</div>');
+  parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F4EFE2;"><tr><td align="center" style="padding:24px 12px;">');
+  parts.push('<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#FFFDF6;border:1px solid #E2DAC7;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Noto Sans KR\',\'Hiragino Sans\',\'Microsoft YaHei\',sans-serif;color:#15170F;font-size:16px;line-height:1.65;">');
+  parts.push('<tr><td style="background:#12574A;border-radius:16px 16px 0 0;padding:24px 28px;color:#F6F3E8;">');
+  parts.push('<div style="font-size:12px;letter-spacing:.12em;font-weight:700;opacity:.8;">SOLOBIZ TOOLS · korenart.kr</div>');
+  parts.push('<div style="font-size:24px;font-weight:800;line-height:1.3;margin-top:6px;">' + esc(d.h1) + '</div>');
+  parts.push('</td></tr>');
+  parts.push('<tr><td style="padding:26px 28px 6px;">');
+  parts.push('<p style="margin:0 0 18px;">' + d.intro + '</p>');
+
+  if (stage === 'D+3') {
+    parts.push('<h2 style="font-size:18px;margin:20px 0 10px;color:#15170F;">' + esc(d.tipsTitle) + '</h2>');
+    for (var i = 0; i < d.tips.length; i++) {
+      var tip = d.tips[i];
+      parts.push('<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 12px;"><tr><td style="background:#FBF8F0;border:1px solid #E2DAC7;border-radius:12px;padding:14px 16px;">');
+      parts.push('<div style="font-weight:800;font-size:15.5px;margin-bottom:4px;">' + (i + 1) + '. ' + esc(tip.t) + '</div>');
+      parts.push('<div style="font-size:14px;color:#2C2F26;">' + esc(tip.d) + '</div>');
+      if (tip.u) parts.push('<div style="margin-top:10px;"><a href="' + esc(tip.u) + '" target="_blank" style="display:inline-block;background:#12574A;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:9px;">' + esc(tip.b) + '</a></div>');
+      parts.push('</td></tr></table>');
+    }
+    parts.push('<h2 style="font-size:18px;margin:26px 0 6px;color:#15170F;">' + esc(d.relTitle) + '</h2>');
+    parts.push('<p style="margin:0 0 10px;font-size:14.5px;color:#2C2F26;">' + esc(d.relDesc) + '</p>');
+    parts.push(bundleListHtml_(lang));
+    parts.push('<p style="font-size:12.5px;color:#6C6F63;margin:0 0 8px;">' + esc(tt.bundlesNote) + '</p>');
+    parts.push('<a href="' + STORE[lang] + '#bundles" target="_blank" style="color:#12574A;font-weight:700;font-size:14px;text-decoration:underline;">' + esc(tt.bundlesAllBtn) + '</a>');
+  } else {
+    parts.push('<h2 style="font-size:18px;margin:20px 0 6px;color:#15170F;">' + esc(d.packsTitle) + '</h2>');
+    parts.push(bundleListHtml_(lang));
+    parts.push('<p style="font-size:12.5px;color:#6C6F63;margin:0 0 12px;">' + esc(d.packsNote) + '</p>');
+    parts.push('<a href="' + STORE[lang] + '" target="_blank" style="display:inline-block;background:#12574A;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:10px;">' + esc(d.storeBtn) + '</a>');
+    parts.push('<p style="margin:24px 0 0;padding:14px 16px;background:#FFF7E6;border:1px solid #EAD6A8;border-radius:12px;font-size:13.5px;color:#6B5326;">' + esc(d.review) + '</p>');
+  }
+  parts.push('<p style="margin:22px 0 0;color:#2C2F26;font-size:14.5px;">' + tt.signoff + '</p>');
+  parts.push('</td></tr>');
+  parts.push('<tr><td style="padding:18px 28px 22px;border-top:1px solid #E2DAC7;font-size:12px;color:#6C6F63;line-height:1.6;">' + esc(d.footer) + '</td></tr>');
+  parts.push('</table></td></tr></table></body></html>');
+  return parts.join('');
+}
+
+function buildFollowUpText_(lang, stage) {
+  var t = FU[lang] || FU.ko;
+  var d = (stage === 'D+3') ? t.d3 : t.d7;
+  var tt = T[lang] || T.ko;
+  var lines = [];
+  lines.push('SOLOBIZ TOOLS · korenart.kr');
+  lines.push(d.h1);
+  lines.push('');
+  lines.push(d.intro.replace(/<br>/g, '\n').replace(/<[^>]+>/g, ''));
+  lines.push('');
+  if (stage === 'D+3') {
+    lines.push('— ' + d.tipsTitle + ' —');
+    for (var i = 0; i < d.tips.length; i++) {
+      var tip = d.tips[i];
+      lines.push((i + 1) + '. ' + tip.t);
+      lines.push(tip.d);
+      if (tip.u) lines.push('[' + tip.b + '] ' + tip.u);
+      lines.push('');
+    }
+    lines.push('— ' + d.relTitle + ' —');
+    lines.push(d.relDesc);
+  } else {
+    lines.push('— ' + d.packsTitle + ' —');
+  }
+  for (var b = 0; b < BUNDLES.length; b++) {
+    var bun = BUNDLES[b];
+    lines.push('• ' + bun.title[lang] + ' — ' + bun.price[lang]);
+    lines.push('  ' + bun.sub[lang]);
+    lines.push('  ' + bun.url);
+  }
+  lines.push(stage === 'D+7' ? d.packsNote : tt.bundlesNote);
+  lines.push(stage === 'D+7' ? (d.storeBtn + ' ' + STORE[lang]) : (tt.bundlesAllBtn + ' ' + STORE[lang] + '#bundles'));
+  lines.push('');
+  if (stage === 'D+7') { lines.push(d.review); lines.push(''); }
+  lines.push(tt.signoff.replace(/<br>/g, '\n'));
+  lines.push('');
+  lines.push(d.footer);
+  return lines.join('\n');
+}
