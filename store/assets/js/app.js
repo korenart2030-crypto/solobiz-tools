@@ -151,8 +151,8 @@
   var HEADS = {
     en: {
       cert: {
-        badge: "NEW · 6 English exam sets",
-        h2: "🎓 2027 exam prep — AWS CLF-C02 · CompTIA A+ 220-1201 · AWS SAA-C03 · CompTIA Security+ SY0-801 · CompTIA Network+ N10-009 · AWS AIF-C01",
+        badge: "NEW · 7 English exam sets",
+        h2: "🎓 2027 exam prep — CompTIA A+ 220-1201 · CompTIA A+ 220-1202 · CompTIA Security+ SY0-801 · CompTIA Network+ N10-009 · AWS CLF-C02 · AWS SAA-C03 · AWS AIF-C01",
         p: "Each set is a study-guide PDF plus an offline CBT that runs in any browser — no install, no account — at US$4.99. The Korean and Japanese exam sets switch with the language buttons above.",
         note: "Free cheat sheets and 15-question CBT samples for these exams are on the <a href=\"free/\">free page</a>."
       }
@@ -216,7 +216,7 @@
       '<div class="bundlegrid">' +
       '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all 114 paid titles today</span>' +
       '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
-      '<h3>Annual All-Access Pass \u2014 all 114 paid titles + 1 year of new releases</h3><p>Instantly: 33 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 25 certification exam books (16 Korean, 3 Japanese, 7 global) and 5 new releases. English, Korean, Japanese, Chinese. PC and mobile, every new title free with the same code for a year.</p>' +
+      '<h3>Annual All-Access Pass \u2014 all 114 paid titles + 1 year of new releases</h3><p>Instantly: 33 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 26 certification exam books (16 Korean, 3 Japanese, 7 global) and 5 new releases. English, Korean, Japanese, Chinese. PC and mobile, every new title free with the same code for a year.</p>' +
       '<p class="refundnote"><b>All sales final</b>Because all 114 digital titles unlock instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>' +
       '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">Start the annual pass ($39/yr)</a></article>' +
       '<article class="bundle"><span class="save save--soft">Light start</span>' +
