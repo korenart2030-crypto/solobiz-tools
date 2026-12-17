@@ -454,7 +454,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pcard{display:flex;gap:12px;align-items:stretch;background:#21221a;border:1px solid #33352a;border-radius:14px;overflow:hidden;color:#f6f3e9;text-decoration:none;transition:transform .15s,border-color .15s}
 .pcard:hover{transform:translateY(-2px);border-color:#8a7a48}
 .pcard__img{width:104px;flex:0 0 104px;background:#0e0f0a}
-.pcard__img img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard__img img{width:100%;height:100%;object-fit:contain;display:block;background:#0b0c08}
 .pcard__b{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .pcard__rank{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#d9a94a}
 .pcard__t{font-size:15px;font-weight:800;line-height:1.32;letter-spacing:-.01em}
