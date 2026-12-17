@@ -21,12 +21,16 @@ The catalogue keeps growing — the current, complete list is always at https://
 | Everyday phrase audio book (8 situations, 40 sentences, 40 words) | KO · EN · JA · ZH | ₩2,900 |
 | Exam-prep sets (offline CBT + cheat sheets for Korean, Japanese and IT certificates) | KO · JP · EN | ₩4,900 / $4.99 / ¥500 |
 | New arrivals (side-income tracker, SNS first 10k, meal prep, home baking, salary split, eldercare, ETF dividend, contract basics …) | KO · EN · JA · ZH | ₩2,900–4,900 / $2.99–4.99 |
+| Money comic — *Paycheck Escape* / 월급쟁이 탈출 (10 episodes, 70 panels, PDF + EPUB + web reader; episodes 1-2 free) | KO · JA · EN | ₩1,900 / ¥200 / $1.99 |
+| First impression, style & conversation guide (30 chapters + Style Coach / Talk Coach offline tools) | KO | ₩2,900 |
 
 Free samples (same production standard as the paid titles):
 
 - **Fixed-cost leak check** — two offline calculators + 6 A4 pages: find the subscriptions and fees that quietly drain a month.
 - **15 AI prompts for solo work** — 37 A4 pages: quotes, follow-ups, refund replies, weekly plans.
 - **7-day blood-sugar & sleep reset** — 36 A4 pages: meals, walking, sleep timing, a one-page log.
+- **Money comic, episodes 1-2** — 14 panels in a single HTML reader (KO · JA · EN): the payday that lasts three days, and the nine subscriptions with six unused.
+- **First impression self-check, 5 questions** — KO: the 12-question Style Coach cut down to five, plus a one-page cheat sheet.
 
 Download: https://korenart.kr/store/free/ (four languages each, ZIP, no signup)
 
