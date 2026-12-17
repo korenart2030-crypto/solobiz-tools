@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15262F">
+<meta name="description" content="할부 vs 리스 vs 장기렌트 vs 현금 총비용 비교 계산기 — 차량가·선수금·금리·기간·보험·세금을 넣으면 네 방식의 실부담을 같은 조건에서 비교합니다. 오프라인 작동, PC·태블릿·모바일 반응형.">
+<meta name="author" content="KORENART PRESS">
+<title>할부 vs 리스 vs 장기렌트 vs 현금 — 총비용 비교 계산기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FCFAF5;--panel:#FFFDF7;--ink:#161C21;--ink2:#33404A;--muted:#6C6759;--rule:#DDD6C7;
+ --steel:#15262F;--steel2:#22414E;--amber:#B87333;--amber-soft:#F7E9D7;--teal:#2F6B6A;--teal-soft:#E6F0EF;
+ --red:#A6321F;--red-soft:#F8E4DE;--shadow:0 2px 14px rgba(21,38,47,.10);
+}
+@media (prefers-color-scheme: dark){
+ :root{--paper:#101518;--panel:#171E22;--ink:#EDE8DD;--ink2:#CFC9BC;--muted:#9A9487;--rule:#33403F;
+  --steel:#9FC9D3;--steel2:#BFE0E6;--amber:#E7A85C;--amber-soft:#3A2A19;--teal:#8FC9B6;--teal-soft:#1C332E;
+  --red:#F09A84;--red-soft:#3A211C;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.68;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B161B,#15262F 58%,#22414E);color:#F6F0E2;padding:1.15rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.82}
+header h1{font-size:1.26em;line-height:1.3;margin:.35em 0 .25em;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .badge{display:inline-block;margin-top:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;padding:.18em .75em;font-size:.66em;color:#FFE6BF;font-weight:700}
+main{max-width:880px;margin:0 auto;padding:.9rem .85rem 3rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem 1rem;margin:.8rem 0;box-shadow:var(--shadow)}
+h2{font-size:1em;margin:.2em 0 .7em;color:var(--steel)}
+.grid{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.f label{display:block;font-size:.78em;font-weight:800;color:var(--ink2);margin-bottom:.25em}
+.f input[type=number]{width:100%;font:inherit;font-size:1em;padding:.55em .65em;border:1px solid var(--rule);
+ border-radius:10px;background:var(--paper);color:var(--ink)}
+.f small{display:block;font-size:.68em;color:var(--muted);margin-top:.2em}
+.checks{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.8rem}
+.checks label{display:flex;align-items:center;gap:.4em;font-size:.8em;font-weight:700;color:var(--ink2)}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .4rem}
+.presets button{font:inherit;font-size:.76em;font-weight:800;padding:.45em .8em;border-radius:999px;
+ border:1px solid var(--rule);background:var(--paper);color:var(--ink2);cursor:pointer}
+.presets button:hover{border-color:var(--steel);color:var(--steel)}
+.rescards{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.6rem 0}
+@media(min-width:680px){.rescards{grid-template-columns:1fr 1fr}}
+.rc{border:1px solid var(--rule);border-radius:14px;padding:.8rem.9rem;background:var(--panel);padding:.85rem .95rem}
+.rc.best{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
+.rc .h{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem}
+.rc .h b{font-size:.96em}
+.rc .h .badge{font-size:.62em;font-weight:900;background:var(--teal-soft);color:var(--teal);
+ padding:.2em .6em;border-radius:999px}
+.rc .m{font-size:1.5em;font-weight:900;letter-spacing:-.02em;margin:.25em 0 .1em;color:var(--steel)}
+.rc .m span{font-size:.45em;font-weight:800;color:var(--muted);margin-left:.3em}
+.rc table{width:100%;border-collapse:collapse;font-size:.78em;margin-top:.4em}
+.rc th,.rc td{text-align:left;padding:.22em 0;border-top:1px dotted var(--rule);vertical-align:top}
+.rc th{color:var(--muted);font-weight:700;width:44%}
+.rc td{text-align:right;font-weight:800}
+.rc .keep{font-size:.72em;color:var(--muted);margin-top:.4em;line-height:1.5}
+.bars{margin:.7rem 0 0}
+.bar{display:grid;grid-template-columns:6.2em 1fr 5.2em;gap:.45rem;align-items:center;font-size:.78em;margin:.3rem 0}
+.bar .t{font-weight:800;color:var(--ink2)}
+.bar .track{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px}
+.bar .v{text-align:right;font-weight:900;color:var(--steel)}
+.summary{background:var(--steel);color:#F4EEDF;border-radius:14px;padding:.9rem 1rem;margin:.8rem 0;font-size:.86em;line-height:1.75}
+.summary b{color:#F0BE7A}
+.note{font-size:.76em;color:var(--muted);line-height:1.65;margin-top:.8rem}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:2rem 1rem 2.5rem;line-height:1.8}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media print{header{background:#fff;color:#000}.presets,.checks{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">CAR FINANCE · 4-WAY COMPARISON · OFFLINE</div>
+  <h1>할부 vs 리스 vs 장기렌트 vs 현금<br>총비용 비교 계산기</h1>
+  <p>같은 기간·같은 조건에서 네 방식의 실부담을 나란히 놓습니다.</p>
+  <div class="badge">PC · 태블릿 · 모바일 반응형 · 인터넷 없이 작동 · ♾️ 평생 소장</div>
+</header>
+<main>
+  <div class="card">
+    <h2>조건 입력</h2>
+    <div class="presets">
+      <button data-p="3000">준중형 3,000만원 · 5.5% · 48개월</button>
+      <button data-p="4500">중형 SUV 4,500만원 · 6.5% · 60개월</button>
+      <button data-p="5000">전기차 5,000만원 · 4.9% · 36개월</button>
+    </div>
+    <div class="grid">
+      <div class="f"><label for="price">차량가 (원)</label><input id="price" type="number" min="0" step="100000" value="45000000"><small>취득세 7%는 자동 반영됩니다</small></div>
+      <div class="f"><label for="down">선수금·보증금 (원)</label><input id="down" type="number" min="0" step="100000" value="0"><small>리스·렌트는 선납금, 할부는 선수금</small></div>
+      <div class="f"><label for="rate">금리 (연 %)</label><input id="rate" type="number" min="0" step="0.1" value="6.5"><small>카드 4.4~4.9 · 오토론 5.0~5.87 · 캐피탈 6.5~10.0</small></div>
+      <div class="f"><label for="months">기간 (개월)</label><input id="months" type="number" min="12" max="72" step="6" value="60"><small>24·36·48·60개월 기준 잔존가치를 씁니다</small></div>
+      <div class="f"><label for="ins">연 보험료 (원)</label><input id="ins" type="number" min="0" step="10000" value="1200000"><small>렌트는 렌트료에 포함됩니다</small></div>
+      <div class="f"><label for="tax">연 자동차세 (원)</label><input id="tax" type="number" min="0" step="10000" value="520000"><small>2,000cc 52만원 · 전기차 13만원</small></div>
+    </div>
+    <div class="checks">
+      <label><input id="ev" type="checkbox"> 전기차 (취득세 140만원 감면)</label>
+      <label><input id="leaseTax" type="checkbox" checked> 리스에 자동차세 포함</label>
+    </div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <div class="rescards" id="cards"></div>
+  <div class="card"><h2>실부담 비교</h2><div class="bars" id="bars"></div>
+    <p class="note">실부담 = 월 납입금 × 개월 + 선수금 + 취득세 + 보험 + 자동차세 − 만기 잔존가치(내 차인 경우).
+    현금은 목돈 운용 수익률 연 3%를 기회비용으로 더해 비교합니다.</p>
+  </div>
+  <p class="note">잔존가치·만기 시세는 24개월 62/68%, 36개월 55/60%, 48개월 47/52%, 60개월 40/45%(잔존/시세)의
+  표준값입니다. 실제 견적서의 잔존가치와 인수가를 넣으면 이 계산과 달라집니다. 이 도구는 참고용이며
+  금융·세무 자문이 아닙니다. 최종 조건은 계약서로 확인하세요.</p>
+</main>
+<footer>© 2026 KORENART PRESS · 내 차 유지비·경고등 키트 부속 도구<br>문의 korenart2030@gmail.com</footer>
+<script>
+const RESALE = {24:0.68, 36:0.60, 48:0.52, 60:0.45};
+const RESIDUAL = {24:0.62, 36:0.55, 48:0.47, 60:0.40};
+const ACQ_RATE = 0.07, EV_DISCOUNT = 1400000, DEPOSIT = 3.0;
+const KEY = 'carkit_finance_2026';
+
+function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function pmt(p, rate, n){
+  if(p <= 0 || n <= 0) return 0;
+  const r = rate / 100 / 12;
+  if(r === 0) return Math.round(p / n);
+  return Math.round(p * r / (1 - Math.pow(1 + r, -n)));
+}
+function acqTax(price, ev){
+  let t = Math.round(price * ACQ_RATE);
+  if(ev) t -= EV_DISCOUNT;
+  return Math.max(0, t);
+}
+function resaleValue(price, months){ return Math.round(price * (RESALE[months] !== undefined ? RESALE[months] : RESALE[48])); }
+function residualValue(price, months){ return Math.round(price * (RESIDUAL[months] !== undefined ? RESIDUAL[months] : RESIDUAL[48])); }
+
+function calcAll(inp){
+  const price = Math.max(0, inp.price|0), down = Math.max(0, inp.down|0);
+  const rate = Math.max(0, +inp.rate || 0), months = Math.max(12, inp.months|0);
+  const ins_year = Math.max(0, inp.ins|0), tax_year = Math.max(0, inp.tax|0);
+  const ev = !!inp.ev, leaseTaxIncluded = inp.leaseTaxIncluded !== false;
+  const ins_m = ins_year / 12, tax_m = tax_year / 12;
+  const acq = acqTax(price, ev);
+  const resale = resaleValue(price, months), resid = residualValue(price, months);
+
+  const cash_total = price + acq + (ins_m + tax_m) * months;
+  const cash = {name:'현금', monthly:0, total:cash_total, net:cash_total - resale, acq:acq,
+                pay_sum:price, resid_out:0, keep:'내 차 (만기 시세 ' + fmt(resale) + '원 반영)'};
+
+  const loan_p = Math.max(0, price - down);
+  const loan_pay = pmt(loan_p, rate, months);
+  const loan_total = down + acq + loan_pay * months + (ins_m + tax_m) * months;
+  const loan = {name:'할부', monthly:loan_pay, total:loan_total, net:loan_total - resale, acq:acq,
+                pay_sum:loan_pay * months, resid_out:0, keep:'내 차 (만기 시세 ' + fmt(resale) + '원 반영)'};
+
+  const tax_total = tax_m * months;
+  const lease_add = acq + (leaseTaxIncluded ? tax_total : 0);
+  const lease_p = Math.max(0, price + lease_add - down - resid);
+  const lease_pay = pmt(lease_p, rate, months);
+  const lease_tax = leaseTaxIncluded ? 0 : tax_total;
+  const lease_total = down + lease_pay * months + ins_m * months + lease_tax;
+  const lease = {name:'운용리스', monthly:lease_pay, total:lease_total, net:lease_total, acq:acq,
+                 pay_sum:lease_pay * months, resid_out:resid,
+                 keep:'반납 (인수 시 잔존 ' + fmt(resid) + '원 + 취득세)'};
+
+  const rent_p = Math.max(0, price + acq - down - resid);
+  const rent_fin = pmt(rent_p, rate, months);
+  const rent_pay = rent_fin + ins_m + tax_m;
+  const rental_total = down + rent_pay * months;
+  const rental = {name:'장기렌트', monthly:rent_pay, total:rental_total, net:rental_total, acq:acq,
+                  pay_sum:rent_fin * months, resid_out:resid, keep:'반납 (번호판 하·허·호)'};
+
+  const opp = Math.round((price + acq) * DEPOSIT / 100 * months / 12);
+  const cash_opp = Object.assign({}, cash, {name:'현금(기회비용)', net:cash.net + opp, opp:opp,
+                  keep:'내 차 + 목돈 이자 ' + fmt(opp) + '원'});
+  [cash, cash_opp, loan, lease, rental].forEach(r => r.monthly_avg = months ? Math.round(r.net / months) : 0);
+  const cands = [loan, lease, rental, cash_opp];
+  let best = cands[0];
+  cands.forEach(c => { if(c.net < best.net) best = c; });
+  return {cash:cash, cash_opp:cash_opp, loan:loan, lease:lease, rental:rental,
+          best:best.name, opp:opp, resale:resale, residual:resid, months:months};
+}
+
+function readInputs(){
+  return {price:+document.getElementById('price').value || 0,
+          down:+document.getElementById('down').value || 0,
+          rate:+document.getElementById('rate').value || 0,
+          months:+document.getElementById('months').value || 48,
+          ins:+document.getElementById('ins').value || 0,
+          tax:+document.getElementById('tax').value || 0,
+          ev:document.getElementById('ev').checked,
+          leaseTaxIncluded:document.getElementById('leaseTax').checked};
+}
+
+function card(r, isBest, extra){
+  return '<div class="rc' + (isBest ? ' best' : '') + '"><div class="h"><b>' + r.name + '</b>' +
+    (isBest ? '<span class="badge">실부담 최저</span>' : '') + '</div>' +
+    '<div class="m">' + (r.monthly ? fmt(r.monthly) : '—') + '<span>원/월</span></div>' +
+    '<table><tr><th>총지출</th><td>' + fmt(r.total) + '원</td></tr>' +
+    '<tr><th>만기 잔존</th><td>' + fmt(r.resid_out) + '원</td></tr>' +
+    '<tr><th>실부담</th><td>' + fmt(r.net) + '원</td></tr>' +
+    '<tr><th>월 평균 실부담</th><td>' + fmt(r.monthly_avg) + '원</td></tr>' +
+    (extra || '') + '</table>' +
+    '<div class="keep">' + r.keep + '</div></div>';
+}
+
+function render(){
+  const inp = readInputs();
+  const R = calcAll(inp);
+  const list = [R.cash_opp, R.loan, R.lease, R.rental];
+  document.getElementById('cards').innerHTML = list.map(r =>
+    card(r, r.name === R.best, r.opp ? '<tr><th>목돈 기회비용</th><td>' + fmt(r.opp) + '원</td></tr>' : '')).join('');
+  const mx = Math.max.apply(null, list.map(r => r.net));
+  const colors = {'현금(기회비용)':'#22414E', '할부':'#B87333', '운용리스':'#2F6B6A', '장기렌트':'#A6321F'};
+  document.getElementById('bars').innerHTML = list.map(r =>
+    '<div class="bar"><span class="t">' + r.name + '</span>' +
+    '<span class="track"><span class="fill" style="display:block;width:' + Math.round(r.net / mx * 100) + '%;background:' + (colors[r.name] || '#15262F') + '"></span></span>' +
+    '<span class="v">' + fmt(r.net / 10000) + '만</span></div>').join('');
+  const diff = Math.max.apply(null, list.map(r => r.net)) - Math.min.apply(null, list.map(r => r.net));
+  document.getElementById('summary').innerHTML =
+    '<b>' + fmt(inp.price) + '원 · ' + R.months + '개월 · 연 ' + inp.rate + '%</b> 조건에서 실부담이 가장 낮은 방식은 <b>' +
+    R.best + '</b>입니다. 네 방식의 차이는 <b>' + fmt(diff) + '원</b>(' + (diff / R.months / 10000).toFixed(1) + '만원/월).<br>' +
+    '월 납입금만 보면 ' + list.slice().sort((a, b) => a.monthly - b.monthly)[0].name + '이(가) 가장 낮지만, 만기 잔존가치까지 넣으면 순서가 달라집니다.';
+  try{ localStorage.setItem(KEY, JSON.stringify(inp)); }catch(e){}
+}
+
+['price','down','rate','months','ins','tax'].forEach(id =>
+  document.getElementById(id).addEventListener('input', render));
+document.getElementById('ev').addEventListener('change', () => {
+  const ev = document.getElementById('ev').checked;
+  document.getElementById('tax').value = ev ? 130000 : 520000;
+  document.getElementById('acqhint') && (document.getElementById('acqhint').textContent = '');
+  render();
+});
+document.getElementById('leaseTax').addEventListener('change', render);
+document.querySelectorAll('.presets button').forEach(b => b.onclick = () => {
+  const map = {
+    '3000': {price:30000000, down:3000000, rate:5.5, months:48, ins:1000000, tax:350000, ev:false},
+    '4500': {price:45000000, down:0, rate:6.5, months:60, ins:1200000, tax:520000, ev:false},
+    '5000': {price:50000000, down:5000000, rate:4.9, months:36, ins:1300000, tax:130000, ev:true}
+  };
+  const p = map[b.dataset.p];
+  document.getElementById('price').value = p.price;
+  document.getElementById('down').value = p.down;
+  document.getElementById('rate').value = p.rate;
+  document.getElementById('months').value = p.months;
+  document.getElementById('ins').value = p.ins;
+  document.getElementById('tax').value = p.tax;
+  document.getElementById('ev').checked = p.ev;
+  render();
+});
+render();
+window.__fin = {calcAll: calcAll, pmt: pmt, acqTax: acqTax, resaleValue: resaleValue, residualValue: residualValue};
+</script>
+</body>
+</html>
