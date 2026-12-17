@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="잔액·기존 금리·남은 기간·상환방식·중도상환수수료율·경과 개월·신규 금리를 넣으면 총이자 절감액, 수수료·부대비용, 손익분기 개월, 월 상환액 비교가 한 화면에 나옵니다. 인터넷 없이 동작하고 입력값은 브라우저 밖으로 나가지 않습니다.">
+<title>대출 상환 &amp; 대환 손익 계산기 — 2027 대출·대환 실전 키트</title>
+<link rel="canonical" href="https://korenart.kr/read/loan-credit-refinance/Loan_Refinance_Calc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="대출 상환 &amp; 대환 손익 계산기 — 2027 대출·대환 실전 키트">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/loan-credit-refinance-kr-card.webp">
+<meta property="og:url" content="https://korenart.kr/read/loan-credit-refinance/Loan_Refinance_Calc.html">
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.unit{position:relative}
+.unit input{padding-right:48px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr 1fr;gap:0 12px}}
+.seg{display:flex;gap:6px;margin:6px 0 2px;flex-wrap:wrap}
+.seg button{flex:1 1 30%;padding:10px 6px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;margin-top:4px}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px;margin-top:8px}
+#result{display:none}
+#result.show{display:block}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media(min-width:620px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi div{background:var(--soft);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:20px;font-weight:900;color:var(--forest);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .hi{background:var(--gold2)}
+.kpi .hi .v{color:var(--gold)}
+.kpi .good .v{color:var(--forest2)}
+.kpi .bad .v{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:7px 8px;font-weight:700}
+td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+td.b{font-weight:700;color:var(--gold);width:44%}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.alert{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:9px 11px;font-size:13px;margin:10px 0 0;line-height:1.6}
+.tip{background:#EAF1ED;border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:9px 11px;font-size:13px;margin:10px 0 0;line-height:1.6}
+.big{font-size:15px;font-weight:900;color:var(--forest)}
+footer{max-width:760px;margin:0 auto;padding:6px 16px 20px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media print{header,.btn,.seg,footer .no{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · 대출·신용 실전 키트</div>
+  <h1>대출 상환 &amp; 대환 손익 계산기</h1>
+  <p>2026.12.18 기준 · 중도상환수수료 3년 규칙 반영 · 인터넷 없이 동작</p>
+</header>
+<main>
+  <div class="card">
+    <h2><span class="n">1</span>기존 대출</h2>
+    <label for="balance">남은 대출 잔액</label>
+    <div class="unit"><input id="balance" type="number" inputmode="numeric" min="0" step="100" placeholder="30000" value="30000"><span>만원</span></div>
+    <div class="row two">
+      <div>
+        <label for="rate_old">기존 금리 <span class="hint">(연)</span></label>
+        <div class="unit"><input id="rate_old" type="number" inputmode="decimal" min="0" step="0.01" placeholder="4.5" value="4.5"><span>%</span></div>
+      </div>
+      <div>
+        <label for="rate_new">신규 대환 금리 <span class="hint">(연)</span></label>
+        <div class="unit"><input id="rate_new" type="number" inputmode="decimal" min="0" step="0.01" placeholder="3.5" value="3.5"><span>%</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="remain">남은 기간</label>
+        <div class="unit"><input id="remain" type="number" inputmode="numeric" min="1" step="1" placeholder="300" value="300"><span>개월</span></div>
+      </div>
+      <div>
+        <label for="elapsed">대출 실행 후 경과 <span class="hint">(36개월 넘으면 수수료 0)</span></label>
+        <div class="unit"><input id="elapsed" type="number" inputmode="numeric" min="0" step="1" placeholder="12" value="12"><span>개월</span></div>
+      </div>
+    </div>
+    <label>상환방식 <span class="hint">(기존·신규 동일 기준으로 비교)</span></label>
+    <div class="seg" id="method">
+      <button data-v="equal" class="on">원리금균등</button>
+      <button data-v="principal">원금균등</button>
+      <button data-v="bullet">만기일시</button>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="fee_rate">중도상환수수료율 <span class="hint">(약정서·공시)</span></label>
+        <div class="unit"><input id="fee_rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.55" value="0.55"><span>%</span></div>
+      </div>
+      <div>
+        <label for="extra">부대비용 <span class="hint">(인지세·설정비 등)</span></label>
+        <div class="unit"><input id="extra" type="number" inputmode="numeric" min="0" step="1" placeholder="20" value="20"><span>만원</span></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" id="calc">손익 계산하기</button>
+  <button class="btn ghost" id="reset">입력 초기화</button>
+
+  <section id="result" aria-live="polite">
+    <div class="card" style="margin-top:14px">
+      <h2><span class="n">2</span>계산 결과</h2>
+      <div class="kpi">
+        <div class="hi"><div class="k">총이자 절감액</div><div class="v" id="r-saved">0<small>만원</small></div></div>
+        <div id="be-box"><div class="k">손익분기 개월</div><div class="v" id="r-be">0<small>개월</small></div></div>
+        <div><div class="k">월 상환액 (기존 → 신규, 첫 달)</div><div class="v" id="r-month" style="font-size:15px">0</div></div>
+        <div id="net-box"><div class="k">순이익 (수수료·비용 차감 후)</div><div class="v" id="r-net">0<small>만원</small></div></div>
+      </div>
+      <div id="msg"></div>
+      <table>
+        <thead><tr><th>항목</th><th>금액</th></tr></thead>
+        <tbody id="detail"></tbody>
+      </table>
+      <p class="note" id="formula-note">중도상환수수료 = 잔액 × 수수료율 × (잔존일수 ÷ 1,095일). 3년이 지나면 0원입니다. 월 절감액은 총이자 절감액을 남은 개월 수로 나눈 값입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span>3년 기다릴까, 지금 갈아탈까</h2>
+      <p class="big" id="wait">—</p>
+      <p class="note">지금 갈아탈 때의 순이익과, 36개월까지 기다렸을 때 아끼는 수수료를 비교합니다. 기다리는 동안 더 내는 이자는 금리 차이 × 잔액 × 남은 대기 개월로 어림합니다.</p>
+    </div>
+  </section>
+
+  <p class="note" style="margin-top:14px">이 계산기는 일반적인 원리금균등·원금균등·만기일시 공식과 중도상환수수료(잔존일수 ÷ 1,095일) 기준의 단순 계산입니다. 실제 금리·수수료·우대조건·세금·인지세는 금융회사 약정 조건에 따라 달라집니다.</p>
+</main>
+<footer>
+  © 2026 KORENART PRESS · 2027 대출·신용점수·주담대·대환 실전 키트 부록 도구<br/>
+  입력값은 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var method="equal";
+  function n(v){ var x=parseFloat(String(v).replace(/,/g,"")); return isFinite(x)&&x>0?x:0; }
+  function fmt(x){ return Math.round(x).toLocaleString("ko-KR"); }
+  function fmt1(x){ var r=Math.round(x*10)/10; return r.toLocaleString("ko-KR",{maximumFractionDigits:1}); }
+
+  /* 핵심 계산 — Python 검산과 동일한 규칙 (금액: 만원, 기간: 개월) */
+  function calc(input){
+    var P=n(input.balance), r1=n(input.rate_old), r2=n(input.rate_new),
+        months=Math.round(n(input.remain)), elapsed=Math.min(36, Math.round(n(input.elapsed))),
+        feeRate=n(input.fee_rate), extra=n(input.extra), m=input.method||"equal";
+    var valid = P>0 && months>0;
+    if(!valid){
+      return {valid:false, months:months, remainingDays:0, fee:0, extra:extra, oldInt:0, newInt:0,
+        saved:0, monthlySaving:0, net:0, breakeven:null, firstOld:0, firstNew:0, diffFirst:0,
+        totalOld:0, totalNew:0, rateGap:r1-r2};
+    }
+    var i1=r1/12/100, i2=r2/12/100;
+    function pmt(principal, i, N){ if(i===0) return principal/N; return principal*i*Math.pow(1+i,N)/(Math.pow(1+i,N)-1); }
+    function totalInt(principal, i, N){
+      if(m==="equal") return pmt(principal,i,N)*N - principal;
+      if(m==="principal") return principal*i*(N+1)/2;
+      return principal*i*N;
+    }
+    function firstPay(principal, i, N){
+      if(m==="equal") return pmt(principal,i,N);
+      if(m==="principal") return principal/N + principal*i;
+      return principal*i;
+    }
+    var oldInt=totalInt(P,i1,months), newInt=totalInt(P,i2,months);
+    var saved=oldInt-newInt;
+    var remainingDays=Math.max(0, Math.round((36-elapsed)*365/12));
+    var fee=P*(feeRate/100)*remainingDays/1095;
+    var monthlySaving=months>0?saved/months:0;
+    var net=saved-fee-extra;
+    var breakeven=null;
+    if(monthlySaving>0){ breakeven=Math.ceil((fee+extra)/monthlySaving); }
+    else if(fee+extra===0){ breakeven=0; }
+    var firstOld=firstPay(P,i1,months), firstNew=firstPay(P,i2,months);
+    return {valid:true, months:months, remainingDays:remainingDays, fee:fee, extra:extra,
+      oldInt:oldInt, newInt:newInt, saved:saved, monthlySaving:monthlySaving, net:net,
+      breakeven:breakeven, firstOld:firstOld, firstNew:firstNew, diffFirst:firstOld-firstNew,
+      totalOld:P+oldInt, totalNew:P+newInt, rateGap:r1-r2};
+  }
+
+  function render(){
+    var r=calc({balance:$("balance").value, rate_old:$("rate_old").value, rate_new:$("rate_new").value,
+      remain:$("remain").value, elapsed:$("elapsed").value, fee_rate:$("fee_rate").value,
+      extra:$("extra").value, method:method});
+    $("result").classList.add("show");
+    $("r-saved").innerHTML=fmt1(r.saved)+"<small>만원</small>";
+    if(r.breakeven===null){ $("r-be").innerHTML="—"; }
+    else { $("r-be").innerHTML=fmt(r.breakeven)+"<small>개월</small>"; }
+    $("r-month").textContent=fmt1(r.firstOld)+"만 → "+fmt1(r.firstNew)+"만원";
+    $("r-net").innerHTML=fmt1(r.net)+"<small>만원</small>";
+    $("net-box").className = r.net>0 ? "good" : "bad";
+    $("be-box").className = (r.breakeven!==null && r.breakeven<=r.months) ? "good" : "bad";
+
+    var mlabel = method==="equal" ? "원리금균등" : (method==="principal" ? "원금균등" : "만기일시");
+    var d=[["상환방식 · 남은 기간", mlabel+" · "+fmt(r.months)+"개월"],
+      ["기존 대출 총이자", fmt1(r.oldInt)+"만원"],
+      ["신규 대출 총이자", fmt1(r.newInt)+"만원"],
+      ["총이자 절감액", fmt1(r.saved)+"만원"],
+      ["중도상환수수료 (요율 "+fmt1(n($("fee_rate").value))+"% · 잔존 "+r.remainingDays+"일 ÷ 1,095일)", fmt1(r.fee)+"만원"],
+      ["부대비용", fmt1(r.extra)+"만원"],
+      ["월 절감액 (절감액 ÷ 남은 개월)", fmt1(r.monthlySaving)+"만원"],
+      ["첫 달 납입액 (기존 → 신규)", fmt1(r.firstOld)+"만 → "+fmt1(r.firstNew)+"만원 (차이 "+fmt1(r.diffFirst)+"만원)"],
+      ["총 상환액 (기존 → 신규)", fmt1(r.totalOld)+"만 → "+fmt1(r.totalNew)+"만원"]];
+    if(r.breakeven!==null) d.push(["손익분기 개월", fmt(r.breakeven)+"개월 (남은 기간 "+fmt(r.months)+"개월)"]);
+    $("detail").innerHTML=d.map(function(x){return "<tr><td class='b'>"+x[0]+"</td><td>"+x[1]+"</td></tr>";}).join("");
+
+    var m=[];
+    if(!r.valid){
+      m.push("<div class='alert'><b>잔액과 남은 기간을 입력하세요.</b> 두 값이 모두 있어야 계산합니다.</div>");
+    } else if(r.saved<=0){
+      m.push("<div class='alert'><b>신규 금리가 기존 금리보다 낮지 않습니다.</b> 이 조건에서는 갈아탈 이득이 없습니다. 금리인하요구권을 먼저 검토하세요.</div>");
+    } else if(r.net<=0){
+      m.push("<div class='alert'><b>절감 이자가 수수료·부대비용보다 작습니다.</b> 순이익 "+fmt1(r.net)+"만원. 3년 도래를 기다리거나 금리 차이가 더 벌어질 때 다시 계산하세요.</div>");
+    } else {
+      m.push("<div class='tip'><b>갈아타면 순이익 "+fmt1(r.net)+"만원.</b> 손익분기 "+fmt(r.breakeven)+"개월, 남은 기간은 "+fmt(r.months)+"개월입니다. "+
+        (r.breakeven<=Math.max(1,Math.floor(r.months/3)) ? "손익분기가 남은 기간의 1/3 이내라 유리합니다." : "손익분기가 남은 기간의 1/3을 넘습니다. 신중하게 판단하세요.")+"</div>");
+    }
+    if(r.valid && r.remainingDays===0){
+      m.push("<div class='tip'><b>3년이 지나 수수료 0원.</b> 대출 실행 후 36개월이 지나면 중도상환수수료는 부과되지 않습니다.</div>");
+    }
+    if(r.valid && r.extra<=0){
+      m.push("<div class='note'>부대비용(인지세·근저당 설정비)을 빠뜨리지 않았는지 확인하세요. 주담대 대환은 보통 20~30만원이 듭니다.</div>");
+    }
+    $("msg").innerHTML=m.join("");
+
+    /* 3년 기다리기 비교 */
+    if(r.valid){
+      var r1=n($("rate_old").value), r2=n($("rate_new").value), P=n($("balance").value);
+      var monthsLeft=36-Math.min(36, Math.round(n($("elapsed").value)));
+      if(monthsLeft<=0){ $("wait").textContent="이미 3년이 지나 수수료가 0원입니다. 지금 갈아탈지 손익분기만 보면 됩니다."; }
+      else {
+        var gap=Math.max(0, r1-r2);
+        var waitCost=P*(gap/100)*(monthsLeft/12);  /* 기다리는 동안 더 내는 이자 어림 */
+        if(r.net>waitCost) $("wait").textContent="지금 갈아타기가 유리합니다 (지금 순이익 "+fmt1(r.net)+"만원 > 기다리는 동안 더 내는 이자 약 "+fmt1(waitCost)+"만원).";
+        else $("wait").textContent="대기 이익이 더 클 수 있습니다 (기다리는 동안 더 내는 이자 약 "+fmt1(waitCost)+"만원 vs 지금 순이익 "+fmt1(r.net)+"만원). 3년 도래일을 확인하세요.";
+      }
+    } else { $("wait").textContent="—"; }
+  }
+
+  $("method").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    method=b.getAttribute("data-v");
+    [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});
+    if($("result").classList.contains("show")) render();
+  });
+  $("calc").addEventListener("click",render);
+  $("reset").addEventListener("click",function(){
+    ["balance","rate_old","rate_new","remain","elapsed","fee_rate","extra"].forEach(function(k){$(k).value="";});
+    method="equal"; [].forEach.call($("method").children,function(x,i){x.classList.toggle("on",i===0);});
+    $("result").classList.remove("show");
+  });
+  ["balance","rate_old","rate_new","remain","elapsed","fee_rate","extra"].forEach(function(k){
+    $(k).addEventListener("input",function(){ if($("result").classList.contains("show")) render(); });
+  });
+  window.__calc=calc; window.__fmt=fmt;
+})();
+</script>
+<div style="max-width:760px;margin:22px auto 0;padding:0 16px 34px;font:400 13px/1.75 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#6B6659"><a href="./" style="color:#1D5B4C;font-weight:800;text-decoration:none">← 본책 리더로 돌아가기</a> · <a href="DSR_Checklist.html" style="color:#1D5B4C;font-weight:800;text-decoration:none">DSR·금리인하요구권 체크리스트</a> · <a href="trial.html" style="color:#1D5B4C;font-weight:800;text-decoration:none">무료 체험판</a> · <a href="https://korenart.kr/store/p/ko/loan-credit-refinance.html" style="color:#B4813A;font-weight:800;text-decoration:none">완결판 4,900원</a><br><span style="font-size:12px">KORENART PRESS · 2027 대출·신용점수·주담대·대환 실전 키트 · 입력한 값은 이 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</span></div>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="연소득과 기존 대출(주담대·신용대출·마이너스통장·카드론·전세대출)을 넣으면 스트레스 금리를 반영한 추정 DSR과 최대 주담대 가능액을 계산합니다. 금리인하요구권 18문항 체크리스트(진행률·저장·인쇄) 포함. 인터넷 없이 동작합니다.">
+<title>DSR 추정 &amp; 금리인하요구권 18문항 체크리스트 — 2027 대출 실전 키트</title>
+<link rel="canonical" href="https://korenart.kr/read/loan-credit-refinance/DSR_Checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="DSR 추정 &amp; 금리인하요구권 18문항 체크리스트 — 2027 대출 실전 키트">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/loan-credit-refinance-kr-card.webp">
+<meta property="og:url" content="https://korenart.kr/read/loan-credit-refinance/DSR_Checklist.html">
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:90px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px;position:sticky;top:0;z-index:20}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 8px;font-size:20px;line-height:1.3}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#E4C68A;width:0;transition:width .2s}
+header .cnt{font-size:12.5px;color:#C9D3CE;margin-top:6px;display:flex;justify-content:space-between}
+main{max-width:760px;margin:0 auto;padding:14px 16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.unit{position:relative}
+.unit input{padding-right:48px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr;gap:0 12px}}
+.seg{display:flex;gap:6px;margin:6px 0 2px;flex-wrap:wrap}
+.seg button{flex:1 1 46%;padding:10px 6px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;margin-top:4px}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px;margin-top:8px}
+#result{display:none}
+#result.show{display:block}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.kpi div{background:var(--soft);border-radius:12px;padding:11px 12px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:20px;font-weight:900;color:var(--forest);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .hi{background:var(--gold2)}
+.kpi .hi .v{color:var(--gold)}
+.kpi .good .v{color:var(--forest2)}
+.kpi .bad .v{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:7px 8px;font-weight:700}
+td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+td.b{font-weight:700;color:var(--gold);width:46%}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.alert{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:9px 11px;font-size:13px;margin:10px 0 0;line-height:1.6}
+.tip{background:#EAF1ED;border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:9px 11px;font-size:13px;margin:10px 0 0;line-height:1.6}
+section{margin:0 0 16px}
+section h2{font-size:13px;letter-spacing:.04em;color:var(--gold);margin:16px 0 8px;font-weight:900}
+ul.cl{list-style:none;margin:0;padding:0}
+ul.cl li{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;margin:0 0 8px;padding:0}
+ul.cl label{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;cursor:pointer;margin:0;font-weight:400}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--rule);border-radius:6px;
+ margin:1px 0 0;flex:0 0 auto;background:#fff;position:relative;cursor:pointer}
+input[type=checkbox]:checked{background:var(--forest);border-color:var(--forest)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+ border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+input:checked + .t{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(107,102,89,.5)}
+.t{font-size:14.5px;line-height:1.55}
+.t b{color:var(--ink);font-weight:700}
+.t em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.sum{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px}
+.sum h2{margin:0 0 8px;font-size:15px;color:var(--forest);letter-spacing:0}
+.sum .row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-top:1px dotted var(--rule)}
+.sum .row:first-of-type{border-top:none}
+.sum .row b{font-variant-numeric:tabular-nums}
+.sum .big{font-size:16px;font-weight:900;color:var(--red)}
+.actions{position:fixed;left:0;right:0;bottom:0;background:rgba(253,251,246,.96);border-top:1px solid var(--rule);
+ padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:30}
+.actions button{flex:1;padding:13px;border-radius:12px;border:none;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.print{background:var(--gold);color:#1A1409}
+.reset{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700}
+footer{max-width:760px;margin:0 auto;padding:0 16px 8px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media print{
+ header{position:static} .actions,.btn,.seg,.no-print{display:none} body{padding:0;font-size:11pt}
+ ul.cl li{break-inside:avoid;page-break-inside:avoid} input[type=checkbox]{border:1px solid #555}
+ .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · 대출·신용 실전 키트</div>
+  <h1>DSR 추정 &amp; 금리인하요구권 체크리스트</h1>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="cnt"><span id="pcnt">0 / 18 체크</span><span>2026.12.18 기준</span></div>
+</header>
+<main>
+  <div class="card">
+    <h2><span class="n">1</span>내 소득과 업권</h2>
+    <div class="seg" id="sector">
+      <button data-v="bank" class="on">은행 (DSR 40%)</button>
+      <button data-v="nonbank">2금융 (DSR 50%)</button>
+    </div>
+    <label for="income">연소득 <span class="hint">(세전, 만원)</span></label>
+    <div class="unit"><input id="income" type="number" inputmode="numeric" min="0" step="100" placeholder="6000" value="6000"><span>만원</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>기존 대출 <span class="hint" style="font-weight:400">(없는 칸은 비워 두세요)</span></h2>
+    <div class="row two">
+      <div>
+        <label for="mb">주택담보대출 잔액</label>
+        <div class="unit"><input id="mb" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+      <div>
+        <label for="mr">주담대 금리 <span class="hint">(연)</span></label>
+        <div class="unit"><input id="mr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="mm">주담대 남은 기간</label>
+        <div class="unit"><input id="mm" type="number" inputmode="numeric" min="0" step="1" placeholder="0"><span>개월</span></div>
+      </div>
+      <div>
+        <label for="cb">신용대출 잔액</label>
+        <div class="unit"><input id="cb" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="cr">신용대출 금리</label>
+        <div class="unit"><input id="cr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+      <div>
+        <label for="ml">마이너스통장 한도</label>
+        <div class="unit"><input id="ml" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="mrate">마이너스통장 금리</label>
+        <div class="unit"><input id="mrate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+      <div>
+        <label for="cl">카드론·기타 잔액</label>
+        <div class="unit"><input id="cl" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="clr">카드론 금리</label>
+        <div class="unit"><input id="clr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+      <div>
+        <label for="jb">전세대출 잔액 <span class="hint">(1주택자만 이자 반영)</span></label>
+        <div class="unit"><input id="jb" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="jr">전세대출 금리</label>
+        <div class="unit"><input id="jr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+      <div>
+        <label>전세대출 차주</label>
+        <div class="seg" id="jowner">
+          <button data-v="0" class="on">무주택자(DSR 제외)</button>
+          <button data-v="1">1주택자(이자만)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>신규로 받을 대출</h2>
+    <div class="row two">
+      <div>
+        <label for="nm">신규 주담대 금액</label>
+        <div class="unit"><input id="nm" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+      <div>
+        <label for="nr">신규 주담대 금리</label>
+        <div class="unit"><input id="nr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="4.0" value="4.0"><span>%</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="ny">만기 <span class="hint">(년)</span></label>
+        <div class="unit"><input id="ny" type="number" inputmode="numeric" min="1" step="1" placeholder="30" value="30"><span>년</span></div>
+      </div>
+      <div>
+        <label for="nc">신규 신용대출 금액</label>
+        <div class="unit"><input id="nc" type="number" inputmode="numeric" min="0" step="100" placeholder="0"><span>만원</span></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="ncr">신규 신용대출 금리</label>
+        <div class="unit"><input id="ncr" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"><span>%</span></div>
+      </div>
+      <div></div>
+    </div>
+    <label>주택 지역</label>
+    <div class="seg" id="region">
+      <button data-v="metro" class="on">수도권·규제지역 (+3.0%p)</button>
+      <button data-v="local">지방 (+1.5%×50%)</button>
+    </div>
+    <label>금리유형 <span class="hint">(30년 만기 기준 반영비율)</span></label>
+    <div class="seg" id="rtype">
+      <button data-v="var" class="on">변동형 100%</button>
+      <button data-v="mix">혼합형 5년 고정 80%/60%</button>
+      <button data-v="cycle">주기형 5년 주기 40%/30%</button>
+      <button data-v="fixed">만기까지 고정 0%</button>
+    </div>
+  </div>
+
+  <button class="btn" id="calcBtn">DSR 추정하기</button>
+  <button class="btn ghost" id="resetCalc">계산 입력 초기화</button>
+
+  <section id="result" aria-live="polite">
+    <div class="card" style="margin-top:14px">
+      <h2><span class="n">4</span>DSR 추정 결과</h2>
+      <div class="kpi">
+        <div class="hi"><div class="k">추정 DSR</div><div class="v" id="r-dsr">0<small>%</small></div></div>
+        <div><div class="k">규제 한도</div><div class="v" id="r-limit">40<small>%</small></div></div>
+        <div id="r-box"><div class="k">한도까지 여유 (연 원리금)</div><div class="v" id="r-head">0<small>만원</small></div></div>
+        <div><div class="k">이 조건 최대 주담대 (100만 단위)</div><div class="v" id="r-max" style="font-size:17px">0<small>만원</small></div></div>
+      </div>
+      <div id="msg"></div>
+      <table>
+        <thead><tr><th>항목</th><th>연간 원리금</th></tr></thead>
+        <tbody id="detail"></tbody>
+      </table>
+      <p class="note">스트레스 금리: 수도권·규제지역 3.0% · 지방 1.5%×50% · 변동 100%, 혼합 5년 80%(지방 60%), 주기 5년 40%(지방 30%), 만기 고정 0%. 신규 신용대출은 잔액 합계 1억원 초과 시 1.5% 가산. 기존 대출은 실제 금리로 계산합니다.</p>
+    </div>
+  </section>
+
+  <section class="no-print" style="margin-top:22px">
+    <h2>금리인하요구권 18문항 체크리스트</h2>
+    <p class="note" style="margin-bottom:10px">해당하는 항목만 누르십시오. 체크 상태는 이 기기 브라우저에 저장되고, 인쇄해서 은행 창구에 그대로 가져갈 수 있습니다.</p>
+  </section>
+
+  <section><h2>요건 확인</h2><ul class="cl">
+    <li><label><input type="checkbox" data-g="요건"><span class="t"><b>1. 소득이 늘었다 (연봉 인상·승진·이직·자격증)</b><em>원천징수영수증·재직증명서로 증빙 — 가장 인정받기 쉬운 사유</em></span></label></li>
+    <li><label><input type="checkbox" data-g="요건"><span class="t"><b>2. NICE·KCB 신용점수가 오른 것을 확인했다</b><em>외부 신용평점 상승은 신용도 상승 사유</em></span></label></li>
+    <li><label><input type="checkbox" data-g="요건"><span class="t"><b>3. 다른 대출을 갚아 부채가 줄었다</b><em>타행 대출 상환증명서로 증빙</em></span></label></li>
+    <li><label><input type="checkbox" data-g="요건"><span class="t"><b>4. 급여이체·수신 실적 등 주거래 실적이 늘었다</b><em>은행 내부 신용등급 개선 요인</em></span></label></li>
+    <li><label><input type="checkbox" data-g="요건"><span class="t"><b>5. 지금 연체 중인 대출이 없다</b><em>연체 중이면 신청이 제한됩니다</em></span></label></li>
+  </ul></section>
+
+  <section><h2>대상 확인</h2><ul class="cl">
+    <li><label><input type="checkbox" data-g="대상"><span class="t"><b>6. 신청할 대출이 신용상태에 따라 금리가 정해지는 상품이다</b><em>신용대출·주담대·전세대출 등. 정책자금·예적금 담보·집단대출은 제외</em></span></label></li>
+    <li><label><input type="checkbox" data-g="대상"><span class="t"><b>7. 보금자리론·디딤돌·버팀목 등 정책대출이 아니다</b><em>고시·협약 금리는 금리인하요구권 대상이 아닙니다</em></span></label></li>
+    <li><label><input type="checkbox" data-g="대상"><span class="t"><b>8. 리볼빙·현금서비스·운용리스가 아니다</b><em>해당 상품은 신청 대상에서 제외됩니다</em></span></label></li>
+    <li><label><input type="checkbox" data-g="대상"><span class="t"><b>9. 대출을 받은 당일이 아니다</b><em>취급 당일 신청은 제한될 수 있습니다</em></span></label></li>
+  </ul></section>
+
+  <section><h2>서류·경로 준비</h2><ul class="cl">
+    <li><label><input type="checkbox" data-g="준비"><span class="t"><b>10. 소득 증빙 서류를 준비했다</b><em>근로소득원천징수영수증 또는 소득금액증명원(홈택스)</em></span></label></li>
+    <li><label><input type="checkbox" data-g="준비"><span class="t"><b>11. 재직 증빙을 준비했다</b><em>재직증명서 또는 건강보험자격득실확인원</em></span></label></li>
+    <li><label><input type="checkbox" data-g="준비"><span class="t"><b>12. 자산·부채 변동 증빙이 있다</b><em>자격증 사본, 등기사항전부증명서, 타행 상환증명서</em></span></label></li>
+    <li><label><input type="checkbox" data-g="준비"><span class="t"><b>13. 은행 앱의 금리인하 신청 경로를 확인했다</b><em>로그인 → 대출 → 대출 관리 → 금리인하요구권(비대면 스크래핑)</em></span></label></li>
+  </ul></section>
+
+  <section><h2>신청·실행</h2><ul class="cl">
+    <li><label><input type="checkbox" data-g="실행"><span class="t"><b>14. 신청 결과는 10영업일 이내에 통지된다는 것을 안다</b><em>자료 보완 기간은 기간에서 제외</em></span></label></li>
+    <li><label><input type="checkbox" data-g="실행"><span class="t"><b>15. 승인되면 당일 약정·실행까지 마칠 준비가 됐다</b><em>은행에 따라 심사 결과가 당일에만 유효</em></span></label></li>
+    <li><label><input type="checkbox" data-g="실행"><span class="t"><b>16. 거절되면 사유를 확인하고 3~6개월 뒤 재신청한다</b><em>횟수 제한 없음. 신용 상태 추가 개선 후 재신청</em></span></label></li>
+    <li><label><input type="checkbox" data-g="실행"><span class="t"><b>17. 인하 폭이 작으면 대환 손익분기를 계산해 봤다</b><em>Loan_Refinance_Calc.html — 수수료·부대비용 차감 후 판단</em></span></label></li>
+    <li><label><input type="checkbox" data-g="실행"><span class="t"><b>18. 신청해도 신용점수에 영향이 없다는 것을 확인했다</b><em>신규 대출 조회가 아니므로 점수 무영향</em></span></label></li>
+  </ul></section>
+
+  <section class="sum">
+    <h2>요약</h2>
+    <div class="row"><span>전체 체크</span><b id="s-total">0 / 18</b></div>
+    <div class="row"><span>요건 확인</span><b id="s-요건">0 / 5</b></div>
+    <div class="row"><span>대상 확인</span><b id="s-대상">0 / 4</b></div>
+    <div class="row"><span>서류·경로 준비</span><b id="s-준비">0 / 4</b></div>
+    <div class="row"><span>신청·실행</span><b id="s-실행">0 / 5</b></div>
+    <p class="big" id="s-msg" style="margin:12px 0 0">해당 항목을 체크하면 요약이 바뀝니다.</p>
+    <p class="note">체크 항목은 준비 점검용입니다. 실제 금리 인하 여부는 금융회사 심사 결과에 따릅니다.</p>
+  </section>
+
+  <footer>
+    © 2026 KORENART PRESS · 2027 대출·신용점수·주담대·대환 실전 키트 부록 도구<br/>
+    체크 상태는 이 기기 브라우저에만 저장되며 서버로 전송되지 않습니다. 인쇄는 A4 1~2장.
+  </footer>
+</main>
+
+<div class="actions">
+  <button class="reset" id="resetChk">체크 초기화</button>
+  <button class="print" id="printBtn">인쇄(A4)</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var sector="bank", jowner="0", region="metro", rtype="var";
+  function n(v){ var x=parseFloat(String(v).replace(/,/g,"")); return isFinite(x)&&x>0?x:0; }
+  function fmt(x){ return Math.round(x).toLocaleString("ko-KR"); }
+  function fmt1(x){ return (Math.round(x*10)/10).toLocaleString("ko-KR",{maximumFractionDigits:1}); }
+
+  /* 핵심 계산 — Python 검산과 동일한 규칙 (금액: 만원) */
+  function calc(input){
+    var income=n(input.income);
+    var mb=n(input.mb), mr=n(input.mr), mm=Math.round(n(input.mm));
+    var cb=n(input.cb), cr=n(input.cr), ml=n(input.ml), mrate=n(input.mrate);
+    var cl=n(input.cl), clr=n(input.clr), jb=n(input.jb), jr=n(input.jr);
+    var nm=n(input.nm), nr=n(input.nr), ny=n(input.ny), nc=n(input.nc), ncr=n(input.ncr);
+    var sec=input.sector||"bank", reg=input.region||"metro", typ=input.rtype||"var", jo=input.jowner==="1"||input.jowner===1||input.jowner===true;
+    var limitRate = sec==="bank" ? 40 : 50;
+    var stressBase = reg==="metro" ? 3.0 : 0.75;
+    var factor = typ==="var" ? 1.0 : (typ==="mix" ? (reg==="metro"?0.8:0.6) : (typ==="cycle" ? (reg==="metro"?0.4:0.3) : 0.0));
+    var stress = stressBase*factor;
+    var creditStress = (cb+nc) > 10000 ? 1.5 : 0.0;
+
+    function pmt(principal, rate, N){
+      if(principal<=0 || N<=0) return 0;
+      var i=rate/12/100;
+      if(i===0) return principal/N;
+      return principal*i*Math.pow(1+i,N)/(Math.pow(1+i,N)-1);
+    }
+    var oldM = 0;
+    if(mb>0 && mm>0){ oldM = pmt(mb, mr, mm) * Math.min(12, mm); }
+    var oldC = cb>0 ? cb/5 + cb*cr/100 : 0;
+    var oldL = ml>0 ? ml/5 + ml*mrate/100 : 0;
+    var oldCard = cl>0 ? cl/5 + cl*clr/100 : 0;
+    var oldJ = (jo && jb>0) ? jb*jr/100 : 0;
+    var annualOld = oldM + oldC + oldL + oldCard + oldJ;
+
+    var newM = (nm>0 && ny>0) ? pmt(nm, nr+stress, ny*12)*12 : 0;
+    var newC = nc>0 ? nc/5 + nc*(ncr+creditStress)/100 : 0;
+    var annualNew = newM + newC;
+    var totalAnnual = annualOld + annualNew;
+    var valid = income>0;
+    var dsr = valid ? totalAnnual/income*100 : 0;
+    var budget = valid ? income*limitRate/100 - annualOld - newC : 0;
+    var maxMortgage = 0;
+    if(budget>0 && ny>0){
+      var iN=(nr+stress)/12/100, N=ny*12;
+      var P = iN===0 ? (budget/12)*N : (budget/12)*(1-Math.pow(1+iN,-N))/iN;
+      maxMortgage = Math.floor(P/100)*100;
+      if(maxMortgage<0) maxMortgage=0;
+    }
+    var headroomAnnual = valid ? income*limitRate/100 - totalAnnual : 0;
+    return {valid:valid, income:income, limitRate:limitRate, stressBase:stressBase, factor:factor, stress:stress,
+      creditStress:creditStress, oldM:oldM, oldC:oldC, oldL:oldL, oldCard:oldCard, oldJ:oldJ,
+      annualOld:annualOld, newM:newM, newC:newC, annualNew:annualNew, totalAnnual:totalAnnual,
+      dsr:dsr, headroomAnnual:headroomAnnual, maxMortgage:maxMortgage, budget:budget};
+  }
+
+  function render(){
+    var r=calc({income:$("income").value, mb:$("mb").value, mr:$("mr").value, mm:$("mm").value,
+      cb:$("cb").value, cr:$("cr").value, ml:$("ml").value, mrate:$("mrate").value,
+      cl:$("cl").value, clr:$("clr").value, jb:$("jb").value, jr:$("jr").value,
+      nm:$("nm").value, nr:$("nr").value, ny:$("ny").value, nc:$("nc").value, ncr:$("ncr").value,
+      sector:sector, region:region, rtype:rtype, jowner:jowner});
+    $("result").classList.add("show");
+    $("r-dsr").innerHTML=fmt1(r.dsr)+"<small>%</small>";
+    $("r-limit").innerHTML=r.limitRate+"<small>%</small>";
+    $("r-head").innerHTML=fmt1(r.headroomAnnual)+"<small>만원</small>";
+    $("r-max").innerHTML=fmt(r.maxMortgage)+"<small>만원</small>";
+    $("r-box").className = r.headroomAnnual>=0 ? "good" : "bad";
+    $("r-dsr").parentNode.className = r.dsr<=r.limitRate ? "hi" : "bad";
+
+    var d=[["기존 주담대 (실제 금리)", fmt1(r.oldM)+"만원"],
+      ["기존 신용대출 (÷5년 + 이자)", fmt1(r.oldC)+"만원"],
+      ["기존 마이너스통장 (한도÷5년 + 이자)", fmt1(r.oldL)+"만원"],
+      ["기존 카드론·기타 (÷5년 + 이자)", fmt1(r.oldCard)+"만원"],
+      ["기존 전세대출 (1주택자 이자만)", fmt1(r.oldJ)+"만원"],
+      ["신규 주담대 (실제 금리 +"+fmt1(r.stress)+"%p)", fmt1(r.newM)+"만원"],
+      ["신규 신용대출 (스트레스 +"+fmt1(r.creditStress)+"%p)", fmt1(r.newC)+"만원"],
+      ["연간 원리금 합계", fmt1(r.totalAnnual)+"만원"],
+      ["연소득의 "+r.limitRate+"% 한도", fmt1(r.income*r.limitRate/100)+"만원"]];
+    $("detail").innerHTML=d.map(function(x){return "<tr><td class='b'>"+x[0]+"</td><td>"+x[1]+"</td></tr>";}).join("");
+
+    var m=[];
+    if(!r.valid){
+      m.push("<div class='alert'><b>연소득을 입력하세요.</b> 연소득이 있어야 DSR을 계산합니다.</div>");
+    } else if(r.dsr>r.limitRate){
+      m.push("<div class='alert'><b>DSR "+fmt1(r.dsr)+"% — 한도 초과.</b> 연간 원리금이 한도보다 "+fmt1(-r.headroomAnnual)+"만원 많습니다. 기존 대출 정리·금리유형 변경·금액 축소를 검토하세요.</div>");
+    } else {
+      m.push("<div class='tip'><b>DSR "+fmt1(r.dsr)+"% — 한도 이내.</b> 연간 "+fmt1(r.headroomAnnual)+"만원 여유가 있습니다. "+
+        (r.maxMortgage>0 ? "이 조건에서 신규 주담대는 최대 약 "+fmt(r.maxMortgage)+"만원까지 가능합니다." : "")+"</div>");
+    }
+    if(r.stress>0){
+      m.push("<div class='note'>적용 스트레스 가산: 기본 "+fmt1(r.stressBase)+"% × 반영비율 "+Math.round(r.factor*100)+"% = <b>"+fmt1(r.stress)+"%p</b> (한도 계산에만 적용, 실제 이자 아님)</div>");
+    }
+    $("msg").innerHTML=m.join("");
+  }
+
+  function bindSeg(id, setter){
+    $(id).addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      setter(b.getAttribute("data-v"));
+      [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});
+      if($("result").classList.contains("show")) render();
+    });
+  }
+  bindSeg("sector", function(v){sector=v;});
+  bindSeg("jowner", function(v){jowner=v;});
+  bindSeg("region", function(v){region=v;});
+  bindSeg("rtype", function(v){rtype=v;});
+  $("calcBtn").addEventListener("click",render);
+  $("resetCalc").addEventListener("click",function(){
+    ["income","mb","mr","mm","cb","cr","ml","mrate","cl","clr","jb","jr","nm","nc","ncr"].forEach(function(k){$(k).value="";});
+    $("nr").value="4.0"; $("ny").value="30";
+    sector="bank"; jowner="0"; region="metro"; rtype="var";
+    [["sector",0],["jowner",0],["region",0],["rtype",0]].forEach(function(p){
+      [].forEach.call($(p[0]).children,function(x,i){x.classList.toggle("on",i===p[1]);});
+    });
+    $("result").classList.remove("show");
+  });
+  ["income","mb","mr","mm","cb","cr","ml","mrate","cl","clr","jb","jr","nm","nr","ny","nc","ncr"].forEach(function(k){
+    $(k).addEventListener("input",function(){ if($("result").classList.contains("show")) render(); });
+  });
+  window.__calc=calc;
+
+  /* 체크리스트 */
+  var KEY="loan2027_dsr_checklist_v1";
+  var boxes=[].slice.call(document.querySelectorAll("input[type=checkbox]"));
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ saved={}; }
+  boxes.forEach(function(b,i){
+    if(saved[i]) b.checked=true;
+    b.addEventListener("change", function(){ saved[i]=b.checked; save(); update(); });
+  });
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){} }
+  function update(){
+    var total=0, g={요건:0, 대상:0, 준비:0, 실행:0};
+    boxes.forEach(function(b){ if(b.checked){ total++; g[b.getAttribute("data-g")]++; } });
+    $("pcnt").textContent=total+" / "+boxes.length+" 체크";
+    $("pbar").style.width=(total/boxes.length*100)+"%";
+    $("s-total").textContent=total+" / "+boxes.length;
+    $("s-요건").textContent=g["요건"]+" / 5";
+    $("s-대상").textContent=g["대상"]+" / 4";
+    $("s-준비").textContent=g["준비"]+" / 4";
+    $("s-실행").textContent=g["실행"]+" / 5";
+    var msg;
+    if(total===0) msg="해당 항목을 체크하면 요약이 바뀝니다.";
+    else if(total<8) msg="준비 단계입니다. 요건 확인과 대상 확인을 먼저 채우세요.";
+    else if(total<14) msg="신청 준비가 거의 끝났습니다. 서류와 앱 경로를 확인하세요.";
+    else if(total<18) msg="신청 단계입니다. 승인 당일 약정·실행까지 마치세요.";
+    else msg="18문항 모두 확인 완료. 지금 바로 금리인하요구권을 신청하세요.";
+    $("s-msg").textContent=msg;
+  }
+  $("resetChk").addEventListener("click",function(){
+    boxes.forEach(function(b){ b.checked=false; }); saved={}; save(); update();
+  });
+  $("printBtn").addEventListener("click",function(){ window.print(); });
+  update();
+})();
+</script>
+<div style="max-width:760px;margin:22px auto 0;padding:0 16px 34px;font:400 13px/1.75 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#6B6659"><a href="./" style="color:#1D5B4C;font-weight:800;text-decoration:none">← 본책 리더로 돌아가기</a> · <a href="DSR_Checklist.html" style="color:#1D5B4C;font-weight:800;text-decoration:none">DSR·금리인하요구권 체크리스트</a> · <a href="trial.html" style="color:#1D5B4C;font-weight:800;text-decoration:none">무료 체험판</a> · <a href="https://korenart.kr/store/p/ko/loan-credit-refinance.html" style="color:#B4813A;font-weight:800;text-decoration:none">완결판 4,900원</a><br><span style="font-size:12px">KORENART PRESS · 2027 대출·신용점수·주담대·대환 실전 키트 · 입력한 값은 이 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</span></div>
+</body>
+</html>
