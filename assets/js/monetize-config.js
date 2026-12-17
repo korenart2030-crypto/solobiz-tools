@@ -155,7 +155,7 @@ window.MONETIZE = {
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
     { topic: "health",   re: "^(health-|blood-test-decoder$|gut-health-reset$|neck-back-reset$|diet-fasting-kit$|fitness-kit$|burnout-reset-21$|eldercare-guide$|medical-claim-kit$|free-blood-sugar)" },
     { topic: "game",     re: "^(go-(baduk|en|igo|zh)|poker-holdem)" },
-    { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$|pension-tax-saving$|loan-credit-refinance$|gift-inheritance-tax$)" },
+    { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$|pension-tax-saving$|loan-credit-refinance$|gift-inheritance-tax$|sidejob-tax-healthins$)" },
     { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$)" },
     { topic: "travel",   re: "^(travel-kit$|travel-japan-cheat$)" },
     { topic: "focus",    re: "^(focus-pomodoro-kit$|two-hour-focus$|goal-sprint-kit$)" },
