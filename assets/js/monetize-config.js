@@ -102,6 +102,7 @@ window.MONETIZE = {
     en: {
       exam:     [{ label: "Scientific calculator", q: "scientific calculator" }, { label: "Analog exam watch", q: "analog watch for exams" }],
       language: [{ label: "Wireless earbuds", q: "wireless earbuds" }, { label: "Vocabulary notebook", q: "vocabulary notebook" }],
+      topik2:   [{ label: "TOPIK II prep book", q: "TOPIK II preparation book" }, { label: "Korean grammar in use", q: "Korean grammar in use" }, { label: "Korean vocabulary notebook", q: "Korean vocabulary notebook" }, { label: "Wireless earbuds", q: "wireless earbuds" }],
       health:   [{ label: "Blood pressure monitor", q: "blood pressure monitor" }, { label: "Foam roller", q: "foam roller" }],
       sleep:    [{ label: "Sleep mask", q: "sleep mask" }, { label: "Earplugs", q: "sleep earplugs" }],
       cooking:  [{ label: "Digital kitchen scale", q: "digital kitchen scale" }, { label: "Instant-read thermometer", q: "instant read meat thermometer" }],
@@ -178,6 +179,7 @@ window.MONETIZE = {
   topics: [
     { topic: "cooking",  re: "^cert-(korean-cooking|confectionery|baking)-craftsman$" },
     { topic: "cooking",  re: "^(food-|home-baking-25$|meal-prep-15$)" },
+    { topic: "topik2",   re: "^topik2-en$" },
     { topic: "language", re: "^(toeic-|korean-topik|jlpt-|lang-|multi-lang-flashcard$)" },
     { topic: "cert-eip", re: "^cert-eip$" },
     { topic: "cert-khistory", re: "^cert-khistory-1st$" },
