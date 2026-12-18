@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D2A24">
+<title>空き家・競売 収益シミュレーター｜2027 空き家・競売・低価格戸建て 実戦攻略キット</title>
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;
+ --gold:#B4813A;--paper:#FDFBF6;--panel:#FFFFFF;--red:#A6321F;--green:#1F6B52;--amber:#B4711F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;line-height:1.7;
+ -webkit-text-size-adjust:100%}
+header{background:#0D2A24;color:#F7F2E4;padding:14px 16px}
+header .k{font-size:10px;letter-spacing:.22em;color:#E4C68A;font-weight:700}
+header h1{font-size:17px;margin:6px 0 2px;line-height:1.4}
+header p{margin:0;font-size:11px;color:#C9C2B0}
+main{max-width:980px;margin:0 auto;padding:14px 14px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+section.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 12px}
+section.card h2{font-size:13px;color:var(--forest);margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--forest)}
+label{display:block;font-size:11.5px;color:var(--ink2);margin:7px 0 3px;font-weight:700}
+label small{font-weight:400;color:var(--muted)}
+input[type=number],select{width:100%;max-width:300px;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;
+ font-size:15px;background:#FFFDF8;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.unit{font-size:10.5px;color:var(--muted);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--forest);background:var(--forest);
+ color:#F7F2E4;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFDF8;color:var(--forest)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:11px 12px}
+.kpi .t{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:24px;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:6px 7px;font-weight:700}
+td{border:1px solid var(--rule);padding:5px 7px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;background:#F6EDDD;color:var(--forest)}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.stress{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.stress.ok{background:#EAF1ED;border-left-color:var(--green)}
+.stress b{color:var(--red)}
+.stress.ok b{color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:#E4C68A;color:#141C18}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0D2A24;color:#C9C2B0;font-size:10px;padding:6px 12px;
+ display:flex;justify-content:space-between;gap:8px}
+@media(max-width:560px){footer{font-size:9px;padding:5px 9px;line-height:1.4}
+ footer span:last-child{display:none}
+ main{padding-bottom:90px}
+ input[type=number],select{max-width:none}}
+@media(min-width:700px){
+ header h1{font-size:21px} main{padding:20px 20px 80px}
+ section.card{padding:16px 18px} label{font-size:12px}
+ .kpi .v{font-size:27px}
+}
+@media print{
+ header,footer,.row,.no-print{display:none!important}
+ body{background:#fff} main{padding:0;max-width:none}
+ section.card{border:none;padding:0;margin:0 0 10px;break-inside:avoid}
+ .kpi,.stress{break-inside:avoid}
+}
+
+.sect{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hint{font-size:10.5px;color:var(--muted);margin-top:-2px}
+</style></head><body>
+
+<header>
+<div class="k">KORENART PRESS · AKIYA TOOL 01</div>
+<h1>空き家・競売 収益シミュレーター</h1>
+<p>物件価格・修繕費・諸費用・家賃・経費を入れると、表面利回り・実質利回り・回収期間・月次キャッシュフローと、空室20%のストレステストを自動計算します。</p>
+</header>
+<main>
+<section class="card">
+<h2>1. 物件と取得</h2>
+<div class="grid">
+<div><label>落札価格（物件価格） <small>万円</small></label><input id="price" type="number" step="1" min="0" value="800"></div>
+<div><label>固定資産税評価額：土地 <small>万円</small></label><input id="land" type="number" step="1" min="0" value="400"></div>
+<div><label>固定資産税評価額：家屋 <small>万円</small></label><input id="bldg" type="number" step="1" min="0" value="200"></div>
+<div><label>修繕費 <small>万円</small></label><input id="repair" type="number" step="1" min="0" value="150"></div>
+<div><label>司法書士・手続その他 <small>万円</small></label><input id="other" type="number" step="1" min="0" value="8"></div>
+<div><label>登記の区分</label><select id="registry">
+<option value="invest">投資用（土地2.0%・家屋2.0%）</option>
+<option value="self">自己居住（家屋0.3%・要件あり）</option></select></div>
+<div><label>取得ルート</label><select id="agency">
+<option value="auction">競売（仲介手数料なし）</option>
+<option value="broker">一般仲介（3%＋6万円＋税）</option></select></div>
+</div>
+<p class="hint">登録免許税は競売の場合、土地2.0%・家屋2.0%（自己居住で50㎡以上なら家屋0.3%、2027年3月31日まで）。不動産取得税は宅地＝評価額1/2×3%、住宅＝3%で計算します。</p>
+</section>
+
+<section class="card">
+<h2>2. 収入と経費</h2>
+<div class="grid">
+<div><label>想定家賃（月額） <small>万円</small></label><input id="rent" type="number" step="0.1" min="0" value="6.5"></div>
+<div><label>空室率 <small>%</small></label><input id="vacancy" type="number" step="1" min="0" max="90" value="8"></div>
+<div><label>管理委託料率 <small>%（年間家賃比）</small></label><input id="mgmt_pct" type="number" step="0.5" min="0" value="5"></div>
+<div><label>その他経費（保険・修繕・草刈り等） <small>万円/年</small></label><input id="other_exp" type="number" step="0.5" min="0" value="5"></div>
+<div><label>固定資産税・都市計画税 <small>万円/年</small></label><input id="tax" type="number" step="0.1" min="0" value="6.3"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. 資金（任意）</h2>
+<div class="grid">
+<div><label>借入額 <small>万円</small></label><input id="loan" type="number" step="10" min="0" value="700"></div>
+<div><label>金利 <small>%（年）</small></label><input id="rate" type="number" step="0.1" min="0" value="2.0"></div>
+<div><label>返済期間 <small>年</small></label><input id="years" type="number" step="1" min="1" max="50" value="20"></div>
+</div>
+<p class="hint">元利均等返済で計算します。借入額0で返済なし。</p>
+<div class="row no-print">
+<button class="btn" id="save">この条件を保存</button>
+<button class="btn ghost" id="reset">初期化</button>
+<button class="btn ghost" id="print">印刷 / PDF</button>
+</div>
+</section>
+
+<section class="card">
+<h2>4. 計算結果</h2>
+<div class="kpis">
+<div class="kpi"><div class="t">表面利回り</div><div class="v" id="kGross">—</div><div class="s">年間家賃 ÷ 物件価格</div></div>
+<div class="kpi" id="kNetBox"><div class="t">実質利回り</div><div class="v" id="kNet">—</div><div class="s">(家賃−経費) ÷ 総投資額</div></div>
+<div class="kpi"><div class="t">回収期間</div><div class="v" id="kPayback">—</div><div class="s">総投資額 ÷ 年間手残り</div></div>
+<div class="kpi" id="kCfBox"><div class="t">月次キャッシュフロー</div><div class="v" id="kCf">—</div><div class="s">返済後の手残り（月）</div></div>
+</div>
+<div id="stress" class="stress"><span id="stressTxt"></span></div>
+<p style="margin-top:10px"><span class="badge" id="verdict">—</span> <span class="note" id="verdictNote"></span></p>
+</section>
+
+<section class="card">
+<h2>5. 購入諸費用と総投資額</h2>
+<table>
+<thead><tr><th>項目</th><th style="width:26%">金額</th><th style="width:44%">計算</th></tr></thead>
+<tbody id="costBody"></tbody>
+</table>
+<p class="note">不動産取得税は取得から数か月〜1年後に納付します。競売では固定資産税の日割り精算はありません。予備費（総額の5〜10%）は別途ご検討ください。</p>
+</section>
+
+<section class="card">
+<h2>6. 年間収支</h2>
+<table>
+<thead><tr><th>項目</th><th style="width:26%">金額（万円/年）</th></tr></thead>
+<tbody id="plBody"></tbody>
+</table>
+</section>
+<p class="note">本ツールは概算です。実際の税額・手数料は自治体・法務局・金融機関・契約条件により異なります。投資判断の前に、宅地建物取引士・税理士・金融機関にご確認ください。</p>
+</main>
+<script>
+(function(){
+ var KEY='akiya_yield_v1';
+ var ids=['price','land','bldg','repair','other','rent','vacancy','mgmt_pct','other_exp','tax','loan','rate','years'];
+ var sel=['registry','agency'];
+ function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+ function fmt(n,d){if(n===null||n===undefined||!isFinite(n))return '—';
+   return n.toLocaleString('ja-JP',{minimumFractionDigits:(d===undefined?1:d),maximumFractionDigits:(d===undefined?1:d)});}
+ function loanAnnual(loan,ratePct,years){
+   if(loan<=0||years<=0) return 0;
+   var r=ratePct/100/12, n=years*12, m;
+   if(r===0){m=loan/n;} else {m=loan*r/(1-Math.pow(1+r,-n));}
+   return m*12;
+ }
+ function calc(d){
+   var price=+d.price, land=+d.land, bldg=+d.bldg, repair=+d.repair, other=+d.other,
+       rent=+d.rent, mgmt=+d.mgmt_pct, otherExp=+d.other_exp, tax=+d.tax, vacancy=+d.vacancy,
+       loan=+d.loan, rate=+d.rate, years=+d.years;
+   var selfLive=(d.registry==='self'), auction=(d.agency==='auction');
+   var bldgRate=selfLive?0.003:0.020;
+   var registryTax=land*0.020+bldg*bldgRate;
+   var acquisitionTax=land*0.03*0.5+bldg*0.03;
+   var brokerage;
+   if(auction){brokerage=0;}
+   else if(price>400){brokerage=(price*0.03+6)*1.10;}
+   else {brokerage=(price*0.04+2)*1.10;}
+   var purchaseCost=registryTax+acquisitionTax+brokerage+other;
+   var totalInv=price+repair+purchaseCost;
+   var annualRent=rent*12;
+   var effIncome=annualRent*(1-vacancy/100);
+   var mgmtCost=annualRent*mgmt/100;
+   var expenses=mgmtCost+tax+otherExp;
+   var noi=effIncome-expenses;
+   var annualPay=loanAnnual(loan,rate,years);
+   var monthlyCf=(noi-annualPay)/12;
+   var grossYield=price>0?annualRent/price*100:0;
+   var netYield=totalInv>0?noi/totalInv*100:0;
+   var payback=noi>0?totalInv/noi:null;
+   var eff20=annualRent*0.8;
+   var noi20=eff20-expenses;
+   var netYield20=totalInv>0?noi20/totalInv*100:0;
+   var monthlyCf20=(noi20-annualPay)/12;
+   var payback20=noi20>0?totalInv/noi20:null;
+   var verdict;
+   if(noi<=0){verdict='赤字';}
+   else if(monthlyCf20>0&&netYield20>=4.0){verdict='強い';}
+   else if(monthlyCf20>0){verdict='可';}
+   else if(monthlyCf20>-2.0){verdict='ぎりぎり';}
+   else {verdict='危険';}
+   return {registry_tax:registryTax,acquisition_tax:acquisitionTax,brokerage:brokerage,
+     purchase_cost:purchaseCost,total_inv:totalInv,annual_rent:annualRent,eff_income:effIncome,
+     mgmt_cost:mgmtCost,expenses:expenses,noi:noi,annual_pay:annualPay,gross_yield:grossYield,
+     net_yield:netYield,payback:payback,monthly_cf:monthlyCf,noi20:noi20,net_yield20:netYield20,
+     monthly_cf20:monthlyCf20,payback20:payback20,verdict:verdict};
+ }
+ function inputs(){
+   var d={}; ids.forEach(function(k){d[k]=num(k);});
+   sel.forEach(function(k){d[k]=document.getElementById(k).value;});
+   return d;
+ }
+ function render(){
+   var d=inputs(), r=calc(d);
+   document.getElementById('kGross').textContent=fmt(r.gross_yield,2)+'%';
+   var nb=document.getElementById('kNetBox'), nbv=document.getElementById('kNet');
+   nbv.textContent=fmt(r.net_yield,2)+'%';
+   nb.className='kpi'+(r.net_yield<4?' warn':' good');
+   document.getElementById('kPayback').textContent=(r.payback===null)?'—':fmt(r.payback,1)+'年';
+   var cb=document.getElementById('kCfBox'), cbv=document.getElementById('kCf');
+   cbv.textContent=(r.monthly_cf>=0?'+':'')+fmt(r.monthly_cf,2)+'万円';
+   cb.className='kpi'+(r.monthly_cf<0?' warn':' good');
+   var st=document.getElementById('stress');
+   st.className='stress'+(r.monthly_cf20>0?' ok':'');
+   document.getElementById('stressTxt').innerHTML=
+     '<b>空室20%ストレステスト</b>：年間手残り '+fmt(r.noi20,1)+'万円／月次 '+
+     (r.monthly_cf20>=0?'+':'')+fmt(r.monthly_cf20,2)+'万円／実質利回り '+fmt(r.net_yield20,2)+'%'+
+     (r.monthly_cf20>0?' — 空室20%でも返済が回ります。':' — 空室20%で赤字に転落します。');
+   var vd=document.getElementById('verdict');
+   vd.textContent='判定：'+r.verdict;
+   var notes={'強い':'空室20%でもプラス、実質4%以上。価格・修繕・出口の前提が崩れていないか最後に確認を。',
+     '可':'空室20%でもプラスですが、利回りは低め。修繕費と金利上昇の余地を確認してください。',
+     'ぎりぎり':'空室が続くと赤字です。返済額を下げるか、価格交渉・見送りを検討してください。',
+     '危険':'返済負担が重く、空室で大きく赤字になります。この条件での取得は推奨しません。',
+     '赤字':'経費が収入を上回っています。家賃設定・経費・空室率を見直してください。'};
+   document.getElementById('verdictNote').textContent=notes[r.verdict]||'';
+   var rows=[
+     ['落札価格', d.price, '入力値'],
+     ['登録免許税', r.registry_tax, '土地×2.0%＋家屋×'+(d.registry==='self'?'0.3%':'2.0%')],
+     ['不動産取得税', r.acquisition_tax, '土地×1/2×3%＋家屋×3%'],
+     ['仲介手数料', r.brokerage, d.agency==='auction'?'競売のため0円':'価格×3%＋6万円＋税（400万円以下は4%＋2万円）'],
+     ['司法書士・手続その他', d.other, '入力値'],
+     ['修繕費', d.repair, '入力値']
+   ];
+   var html='';
+   rows.forEach(function(x){
+     html+='<tr><td>'+x[0]+'</td><td class="n">'+fmt(x[1],1)+'万円</td><td style="color:#6B6659">'+x[2]+'</td></tr>';
+   });
+   html+='<tr class="tot"><td>購入諸費用 合計</td><td class="n">'+fmt(r.purchase_cost,1)+'万円</td><td>登録免許税＋取得税＋仲介＋その他</td></tr>';
+   html+='<tr class="tot"><td>総投資額</td><td class="n">'+fmt(r.total_inv,1)+'万円</td><td>落札価格＋修繕費＋購入諸費用</td></tr>';
+   document.getElementById('costBody').innerHTML=html;
+   var pl=[
+     ['年間家賃（満室）', r.annual_rent, ''],
+     ['空室損失（'+d.vacancy+'%）', -(r.annual_rent-r.eff_income), ''],
+     ['実収入', r.eff_income, ''],
+     ['管理委託料', -r.mgmt_cost, ''],
+     ['固定資産税・都市計画税', -d.tax, ''],
+     ['その他経費', -d.other_exp, ''],
+     ['純営業収益（NOI）', r.noi, ''],
+     ['年間返済額', -r.annual_pay, ''],
+     ['年間手残り', r.noi-r.annual_pay, '']
+   ];
+   var ph='';
+   pl.forEach(function(x){
+     var cls=(x[0]==='純営業収益（NOI）'||x[0]==='年間手残り')?' class="tot"':'';
+     ph+='<tr'+cls+'><td>'+x[0]+'</td><td class="n">'+(x[1]>=0?'':'−')+fmt(Math.abs(x[1]),1)+'万円</td></tr>';
+   });
+   document.getElementById('plBody').innerHTML=ph;
+   try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+ }
+ ids.forEach(function(k){document.getElementById(k).addEventListener('input',render);});
+ sel.forEach(function(k){document.getElementById(k).addEventListener('change',render);});
+ document.getElementById('save').addEventListener('click',function(){
+   try{localStorage.setItem(KEY,JSON.stringify(inputs()));}catch(e){}
+   this.textContent='保存しました'; var b=this;
+   setTimeout(function(){b.textContent='この条件を保存';},1400);
+ });
+ document.getElementById('reset').addEventListener('click',function(){
+   try{localStorage.removeItem(KEY);}catch(e){}
+   var def={price:800,land:400,bldg:200,repair:150,other:8,rent:6.5,vacancy:8,mgmt_pct:5,
+            other_exp:5,tax:6.3,loan:700,rate:2.0,years:20};
+   ids.forEach(function(k){document.getElementById(k).value=def[k];});
+   document.getElementById('registry').value='invest';
+   document.getElementById('agency').value='auction';
+   render();
+ });
+ document.getElementById('print').addEventListener('click',function(){window.print();});
+ try{var raw=localStorage.getItem(KEY);
+   if(raw){var s=JSON.parse(raw); ids.forEach(function(k){if(s[k]!==undefined)document.getElementById(k).value=s[k];});
+     if(s.registry)document.getElementById('registry').value=s.registry;
+     if(s.agency)document.getElementById('agency').value=s.agency;}}catch(e){}
+ render();
+ window.__calc={calcAll:calc, calc:calc, loanAnnual:loanAnnual, inputs:inputs};
+})();
+</script>
+<footer><span>KORENART PRESS · PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）</span>
+<span>一般情報ツール（投資助言・法律相談ではありません）</span></footer>
+</body></html>

@@ -44,6 +44,9 @@
     }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read";
+      /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
+         한국어 쿠팡 링크가 나오지 않게 ja/en/zh는 해당 언어 설정(Amazon.co.jp 등)만 쓴다 */
+      c.lang = pageLang();
       /* 무료 3종만 광고 허용 — 유료 본품 리더와 회원 도서관에는 절대 넣지 않습니다 */
       c.adsAllowed = /^free-/.test(m[1]);
       c.affAllowed = !/^free-/.test(m[1]);            /* 유료 본품 끝 = 도구 카드만 */
