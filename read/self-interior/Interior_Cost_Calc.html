@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15262F">
+<meta name="description" content="평수별 자재량 &amp; 셀프 vs 업체 비용 계산기 — 공간(거실・방・욕실・주방)과 면적(평・m²)을 넣으면 벽지 롤・페인트 L・데코타일 박스・실리콘 관 수와 셀프 비용 대 업체 시세를 계산합니다. 오프라인 작동, PC・태블릿・모바일 반응형.">
+<meta name="author" content="KORENART PRESS">
+<title>평수별 자재량·비용 계산기 — 셀프 인테리어·원상복구 키트</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FCFAF5;--panel:#FFFDF7;--ink:#161C21;--ink2:#33404A;--muted:#6C6759;--rule:#DDD6C7;
+ --steel:#15262F;--steel2:#22414E;--amber:#B87333;--amber-soft:#F7E9D7;--teal:#2F6B6A;--teal-soft:#E6F0EF;
+ --red:#A6321F;--red-soft:#F8E4DE;--shadow:0 2px 14px rgba(21,38,47,.10);
+}
+@media (prefers-color-scheme: dark){
+ :root{--paper:#101518;--panel:#171E22;--ink:#EDE8DD;--ink2:#CFC9BC;--muted:#9A9487;--rule:#33403F;
+  --steel:#9FC9D3;--steel2:#BFE0E6;--amber:#E7A85C;--amber-soft:#3A2A19;--teal:#8FC9B6;--teal-soft:#1C332E;
+  --red:#F09A84;--red-soft:#3A211C;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B161B,#15262F 58%,#22414E);color:#F6F0E2;padding:1.15rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.82}
+header h1{font-size:1.32em;line-height:1.28;margin:.35em 0 .25em;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .badge{display:inline-block;margin-top:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;padding:.18em .75em;font-size:.66em;color:#FFE6BF;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:.9rem .85rem 3rem}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem .95rem;margin:.7rem 0;box-shadow:var(--shadow)}
+h2{font-size:1.02em;margin:.1em 0 .55em;color:var(--steel)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}
+.chips button{font:inherit;font-size:.82em;padding:.5em .8em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer;font-weight:700}
+.chips button.on{background:var(--steel);color:#FBF6EA;border-color:var(--steel)}
+.field{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.field label{font-size:.86em;font-weight:800;color:var(--ink2)}
+.field input{font:inherit;font-size:1em;padding:.5em .7em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);width:8em;max-width:100%}
+.seg{display:flex;gap:.15rem}
+.seg button{font:inherit;font-size:.8em;font-weight:800;padding:.45em .7em;border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer}
+.seg button:first-child{border-radius:9px 0 0 9px}.seg button:last-child{border-radius:0 9px 9px 0}
+.seg button.on{background:var(--steel);color:#FBF6EA;border-color:var(--steel)}
+.hint{font-size:.74em;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .7rem}
+.presets button{font:inherit;font-size:.74em;padding:.4em .65em;border-radius:8px;border:1px dashed var(--rule);
+ background:transparent;color:var(--ink2);cursor:pointer}
+.row2{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+.row2 label{display:flex;flex-direction:column;gap:.25em;font-size:.8em;font-weight:800;color:var(--ink2);flex:1 1 170px;min-width:0}
+.row2 select{font:inherit;font-size:1em;padding:.45em .55em;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);width:100%;max-width:100%}
+.chk{display:inline-flex;align-items:center;gap:.4em;font-size:.84em;font-weight:800;color:var(--ink2);cursor:pointer}
+.chk input{width:1.15em;height:1.15em}
+.itemchips{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+@media(min-width:620px){.itemchips{grid-template-columns:1fr 1fr 1fr 1fr}}
+.itemchips button{font:inherit;font-size:.82em;font-weight:800;padding:.6em .5em;border-radius:11px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer}
+.itemchips button.on{background:var(--teal);color:#F7FBF9;border-color:var(--teal)}
+.summary{background:var(--steel);color:#F4EEDF;border-radius:14px;padding:.85rem 1rem;margin:.8rem 0;font-size:.86em;line-height:1.7}
+.summary b{color:#F0BE7A}
+.qtygrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.7rem 0}
+@media(min-width:720px){.qtygrid{grid-template-columns:repeat(4,1fr)}}
+.qc{background:var(--panel);border:1px solid var(--rule);border-radius:13px;padding:.7rem .75rem;min-width:0}
+.qc .lb{font-size:.72em;color:var(--muted);font-weight:800}
+.qc .big{font-size:1.5em;font-weight:900;color:var(--steel);line-height:1.25;margin:.15em 0;word-break:keep-all}
+.qc .sub{font-size:.72em;color:var(--ink2);line-height:1.5}
+.qc.off{opacity:.5}
+table.cost{width:100%;border-collapse:collapse;font-size:.8em;margin:.7rem 0 0;table-layout:fixed}
+table.cost th{background:var(--steel);color:#FBF6EA;text-align:left;padding:.5em .45em;font-size:.92em;word-break:keep-all}
+table.cost td{border-bottom:1px solid var(--rule);padding:.5em .45em;vertical-align:top;overflow-wrap:anywhere}
+table.cost td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.cost td.b{font-weight:800}
+table.cost tfoot td{font-weight:900;border-top:2px solid var(--steel);background:var(--amber-soft);color:var(--ink)}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0}
+@media(min-width:620px){.totals{grid-template-columns:repeat(4,1fr)}}
+.tb{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.6rem .7rem}
+.tb .k{font-size:.7em;color:var(--muted);font-weight:800}
+.tb .v{font-size:1.02em;font-weight:900;color:var(--steel);line-height:1.35}
+.tb.save{border-color:var(--amber);background:var(--amber-soft)}
+.tb.save .v{color:#8A4A10}
+.flagnote{font-size:.78em;color:var(--ink2);background:var(--teal-soft);border-left:4px solid var(--teal);
+ border-radius:0 9px 9px 0;padding:.55em .75em;margin:.6rem 0;line-height:1.6}
+.flagnote.warn{background:var(--red-soft);border-left-color:var(--red)}
+.note{font-size:.76em;color:var(--muted);line-height:1.65;margin-top:1.2rem;border-top:1px solid var(--rule);padding-top:.8rem}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:2rem 1rem 2.5rem;line-height:1.8}
+a{color:var(--teal)}
+@media print{.presets,.seg,.itemchips button,header .badge,.noprint{display:none}body{background:#fff}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">MATERIAL &amp; COST CALCULATOR · OFFLINE</div>
+  <h1>평수별 자재량<br>&amp; 셀프 vs 업체 비용 계산기</h1>
+  <p>공간과 면적을 넣으면 벽지 롤·페인트 L·데코타일 박스·실리콘 관 수와 셀프·업체 비용이 나옵니다.</p>
+  <div class="badge">PC · 태블릿 · 모바일 반응형 · 인터넷 없이 작동 · ♾️ 평생 소장</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>1. 공간과 면적</h2>
+    <div class="chips" id="spaces" aria-label="공간 선택"></div>
+    <div class="field">
+      <label for="area">면적</label>
+      <input id="area" type="number" inputmode="decimal" min="0.3" max="200" step="0.1" value="10">
+      <div class="seg" id="unit" aria-label="단위">
+        <button type="button" data-u="py" class="on">평</button><button type="button" data-u="m2">m²</button>
+      </div>
+      <span class="hint" id="areaHint"></span>
+    </div>
+    <div class="presets" id="presets" aria-label="기본 크기"></div>
+    <label class="chk"><input type="checkbox" id="ceiling" checked> 천장 포함 (도배·페인트 면적에 천장을 더합니다)</label>
+    <div class="row2">
+      <label>벽지 종류
+        <select id="wp"></select>
+      </label>
+      <label>페인트 도포 횟수
+        <select id="coats"><option value="1">1회</option><option value="2" selected>2회</option><option value="3">3회</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. 작업 항목</h2>
+    <div class="itemchips" id="items" aria-label="작업 항목 선택"></div>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+
+  <div class="note">
+    계산식: 벽 면적 = 4.056 × √바닥면적 × 층고 × (1 − 문·창 제외율). 벽지 롤 = ⌈(벽+천장) × 1.15 ÷ 1롤 면적⌉,
+    페인트 L = (벽+천장) × 도포 횟수 ÷ 10 × 1.10, 하도 L = 면적 ÷ 12 × 1.05,
+    데코타일 박스 = ⌈바닥 × 1.10 ÷ 4.0⌉, 실리콘 관 = ⌈줄눈 길이 × 1.15 ÷ 9.0⌉.
+    업체 시세는 2026년 12월 기준 평당 단가(실크 40,000 · 광폭합지 27,000 · 일반합지 24,000 · 페인트 31,000 · 데코타일 52,000원/평)의
+    중간값이며 천장 제외 시 12%를 뺍니다. 실리콘 업체가는 공간별 고정값(욕실 13만·주방 9.5만·기타 6.5만 원)입니다.
+    이 화면의 계산과 저장은 기기에서만 처리되며 어디로도 전송되지 않습니다.
+  </div>
+  <footer>© 2026 KORENART PRESS · 셀프 인테리어·원상복구 키트</footer>
+</main>
+<script>
+const DATA = {"PY_M2": 3.3058, "LOSS": 1.15, "SPACES": [{"key": "거실", "label": "거실", "emoji": "🛋", "py": 10.0, "height": 2.4, "opening": 0.18, "silicone_perim": 0.0, "silicone_extra": 4.0, "vendor_silicone": 65000, "hours": 1.3, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "방", "label": "방(침실·작은방)", "emoji": "🛏", "py": 5.0, "height": 2.4, "opening": 0.15, "silicone_perim": 0.0, "silicone_extra": 4.0, "vendor_silicone": 65000, "hours": 1.3, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "주방", "label": "주방", "emoji": "🍳", "py": 4.0, "height": 2.4, "opening": 0.15, "silicone_perim": 1.0, "silicone_extra": 5.0, "vendor_silicone": 95000, "hours": 1.25, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "욕실", "label": "욕실", "emoji": "🚿", "py": 1.5, "height": 2.2, "opening": 0.1, "silicone_perim": 2.0, "silicone_extra": 8.0, "vendor_silicone": 130000, "hours": 1.6, "default_items": ["deck", "silicone"]}], "WALLPAPER": {"silk": {"key": "silk", "name": "실크벽지", "roll_m2": 16.5, "roll_price": 18000, "glue_per_m2": 300, "tool_fee": 3000, "vendor_per_py": 40000, "unit": "1.06m × 15.6m = 16.5m²/롤", "note": "오염에 강하고 이음매가 적다. 셀프 도배 입문은 광폭합지"}, "wide": {"key": "wide", "name": "광폭합지", "roll_m2": 16.3, "roll_price": 12000, "glue_per_m2": 260, "tool_fee": 3000, "vendor_per_py": 27000, "unit": "0.93m × 17.5m = 16.3m²/롤", "note": "도배기 없이 요철이 적은 벽에 붙이기 쉽다"}, "std": {"key": "std", "name": "일반합지", "roll_m2": 6.6, "roll_price": 6500, "glue_per_m2": 260, "tool_fee": 3000, "vendor_per_py": 24000, "unit": "0.53m × 12.5m = 6.6m²/롤", "note": "가장 싸지만 이음매가 많고 셀프 작업이 어렵다"}}, "WP_ORDER": ["silk", "wide", "std"], "PAINT": {"coverage": 10.0, "price_per_l": 7500, "can4l_price": 30000, "primer_per_l": 4000, "consumables": 25000, "vendor_per_py": 31000, "note": "수성 페인트 1L로 1회 도포 약 10m². 흡수 심한 벽은 하도 1회를 더한다"}, "DECK": {"tile_size": "500×500mm", "per_box": 16, "box_m2": 4.0, "box_price": 20000, "glue_per_box": 6000, "vendor_per_py": 52000, "note": "1박스 16장 = 4.0m². 부직포·경화형 접착제는 박스당 1포 비율"}, "SHEET": {"width": 2.0, "price_per_m": 8000, "vendor_per_py": 39000, "note": "폭 2.0m 장판 기준. 절단 판매(0.5m 단위) 시 길이 = 면적 ÷ 2.0 × 1.12"}, "SILICONE": {"tube_ml": 300, "tube_price": 4500, "cover_m": 9.0, "gun_price": 6500, "consumables": 5000, "loss": 1.15, "note": "300ml 1관으로 6mm 비드 약 9m. 실리콘건·크리너·헤라·마스킹테이프 별도"}};
+const PY_M2 = DATA.PY_M2, LOSS = DATA.LOSS;
+const SPACES = DATA.SPACES, SPACE_MAP = {};
+SPACES.forEach(s => { SPACE_MAP[s.key] = s; });
+const WALLPAPER = DATA.WALLPAPER, PAINT = DATA.PAINT, DECK = DATA.DECK, SHEET = DATA.SHEET, SILICONE = DATA.SILICONE;
+const ITEM_DEFS = [
+  {key:'wallpaper', label:'🧱 도배'},
+  {key:'paint', label:'🎨 페인트'},
+  {key:'deck', label:'🧱 데코타일(바닥)'},
+  {key:'silicone', label:'💧 실리콘'}
+];
+const ITEM_LABEL = {wallpaper:'도배', paint:'페인트', deck:'데코타일(바닥)', silicone:'실리콘'};
+
+function ceilE(x){ return Math.ceil(x - 1e-9); }
+function r1(x){ return Math.round(x * 10) / 10; }
+function r2(x){ return Math.round(x * 100) / 100; }
+function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+
+function roomMetrics(spaceKey, area, unit, ceiling){
+  const sp = SPACE_MAP[spaceKey];
+  const a_m2 = unit === 'py' ? area * PY_M2 : area;
+  const py = a_m2 / PY_M2;
+  const perim = 4.056 * Math.sqrt(a_m2);
+  const wall = perim * sp.height * (1 - sp.opening);
+  const ceil = ceiling ? a_m2 : 0;
+  return {a_m2:a_m2, py:py, perim:perim, wall:wall, ceil:ceil, height:sp.height, opening:sp.opening};
+}
+function wallpaperCalc(spaceKey, area, unit, ceiling, wpKey){
+  const m = roomMetrics(spaceKey, area, unit, ceiling);
+  const wp = WALLPAPER[wpKey];
+  const area_wp = m.wall + m.ceil;
+  const rolls = ceilE(area_wp * LOSS / wp.roll_m2);
+  const glue = Math.round(area_wp * wp.glue_per_m2);
+  const self = rolls * wp.roll_price + glue + wp.tool_fee;
+  const vendor = Math.round(m.py * wp.vendor_per_py * (ceiling ? 1.0 : 0.88));
+  return {item:'wallpaper', wp:wpKey, name:wp.name, area:area_wp, rolls:rolls, roll_m2:wp.roll_m2,
+          glue:glue, self:self, vendor:vendor, save:vendor - self, qty_text:wp.name + ' ' + rolls + '롤'};
+}
+function paintCalc(spaceKey, area, unit, ceiling, coats){
+  const m = roomMetrics(spaceKey, area, unit, ceiling);
+  const area_pt = m.wall + m.ceil;
+  const top_l = area_pt * coats / PAINT.coverage * 1.10;
+  const primer_l = area_pt / 12.0 * 1.05;
+  const cans4 = ceilE(top_l / 4.0);
+  const self = Math.round(top_l * PAINT.price_per_l + primer_l * PAINT.primer_per_l + PAINT.consumables);
+  const vendor = Math.round(m.py * PAINT.vendor_per_py * (ceiling ? 1.0 : 0.88));
+  return {item:'paint', area:area_pt, coats:coats, liters:r1(top_l), primer_l:r1(primer_l),
+          total_l:r1(top_l + primer_l), cans4:cans4, self:self, vendor:vendor, save:vendor - self,
+          qty_text:'도료 ' + top_l.toFixed(1) + 'L + 하도 ' + primer_l.toFixed(1) + 'L (4L ' + cans4 + '통)'};
+}
+function deckCalc(spaceKey, area, unit){
+  const m = roomMetrics(spaceKey, area, unit, false);
+  const boxes = ceilE(m.a_m2 * 1.10 / DECK.box_m2);
+  const self = boxes * DECK.box_price + boxes * DECK.glue_per_box;
+  const vendor = Math.round(m.py * DECK.vendor_per_py);
+  const sheet_len = ceilE(m.a_m2 * 1.12 / SHEET.width * 10) / 10.0;
+  const sheet_cost = Math.round(sheet_len * SHEET.price_per_m);
+  const sheet_vendor = Math.round(m.py * SHEET.vendor_per_py);
+  return {item:'deck', area:m.a_m2, boxes:boxes, self:self, vendor:vendor, save:vendor - self,
+          qty_text:'데코타일 ' + boxes + '박스 (4.0m²/박스)', sheet_m:sheet_len,
+          sheet_self:sheet_cost, sheet_vendor:sheet_vendor};
+}
+function siliconeCalc(spaceKey, area, unit){
+  const m = roomMetrics(spaceKey, area, unit, false);
+  const sp = SPACE_MAP[spaceKey];
+  const line = m.perim * sp.silicone_perim + sp.silicone_extra;
+  const tubes = ceilE(line * SILICONE.loss / SILICONE.cover_m);
+  const self = tubes * SILICONE.tube_price + SILICONE.gun_price + SILICONE.consumables;
+  const vendor = sp.vendor_silicone;
+  return {item:'silicone', line_m:r1(line), tubes:tubes, self:self, vendor:vendor, save:vendor - self,
+          qty_text:'실리콘 ' + tubes + '관 (300ml)'};
+}
+function calcAll(spaceKey, area, unit, ceiling, items, wpKey, coats){
+  if(!items) items = SPACE_MAP[spaceKey].default_items;
+  const m = roomMetrics(spaceKey, area, unit, ceiling);
+  const out = {space:spaceKey, space_label:SPACE_MAP[spaceKey].label, area_m2:r2(m.a_m2), py:r2(m.py),
+               wall:r1(m.wall), ceil:r1(m.ceil), perim:r1(m.perim), ceiling:!!ceiling, items:{}};
+  let selfTotal = 0, vendorTotal = 0, hours = 0;
+  if(items.indexOf('wallpaper') >= 0){ const r = wallpaperCalc(spaceKey, area, unit, ceiling, wpKey); out.items.wallpaper = r; selfTotal += r.self; vendorTotal += r.vendor; hours += m.py * 1.2; }
+  if(items.indexOf('paint') >= 0){ const r = paintCalc(spaceKey, area, unit, ceiling, coats); out.items.paint = r; selfTotal += r.self; vendorTotal += r.vendor; hours += m.py * 0.8; }
+  if(items.indexOf('deck') >= 0){ const r = deckCalc(spaceKey, area, unit); out.items.deck = r; selfTotal += r.self; vendorTotal += r.vendor; hours += m.py * 0.7; }
+  if(items.indexOf('silicone') >= 0){ const r = siliconeCalc(spaceKey, area, unit); out.items.silicone = r; selfTotal += r.self; vendorTotal += r.vendor; hours += ({'욕실':2.5,'주방':2.0})[spaceKey] || 1.5; }
+  out.self_total = selfTotal; out.vendor_total = vendorTotal; out.save_total = vendorTotal - selfTotal;
+  out.hours = r1(hours); out.cheaper = selfTotal <= vendorTotal ? 'self' : 'vendor';
+  return out;
+}
+
+/* ---------------- UI ---------------- */
+const KEY = 'interior_calc_2026';
+let st = {space:'거실', area:10, unit:'py', ceiling:true, wp:'silk', coats:2,
+          items:SPACE_MAP['거실'].default_items.slice()};
+try{ const raw = localStorage.getItem(KEY); if(raw){ const s = JSON.parse(raw); if(s && SPACE_MAP[s.space]) st = Object.assign(st, s); } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+
+function paintControls(){
+  // 공간 칩
+  $('spaces').innerHTML = SPACES.map(s =>
+    `<button type="button" data-sp="${s.key}" class="${s.key===st.space?'on':''}">${s.emoji} ${s.label}</button>`).join('');
+  // 벽지 select
+  $('wp').innerHTML = DATA.WP_ORDER.map(k => {
+    const w = WALLPAPER[k];
+    return `<option value="${k}" ${k===st.wp?'selected':''}>${w.name} — ${w.unit} · ${w.roll_price.toLocaleString()}원</option>`;
+  }).join('');
+  $('coats').value = String(st.coats);
+  $('ceiling').checked = !!st.ceiling;
+  $('area').value = st.area;
+  document.querySelectorAll('#unit button').forEach(b => b.classList.toggle('on', b.dataset.u === st.unit));
+  // items
+  $('items').innerHTML = ITEM_DEFS.map(d =>
+    `<button type="button" data-it="${d.key}" class="${st.items.indexOf(d.key)>=0?'on':''}">${d.label}</button>`).join('');
+  // presets (all spaces default sizes)
+  $('presets').innerHTML = SPACES.map(s =>
+    `<button type="button" data-pre="${s.key}">${s.key} 기본 ${s.py}평</button>`).join('');
+  // area hint
+  const a = Number(st.area) || 0;
+  const m2 = st.unit === 'py' ? a * PY_M2 : a;
+  $('areaHint').textContent = st.unit === 'py'
+    ? `= ${m2.toFixed(1)}m²`
+    : `= ${(m2/PY_M2).toFixed(1)}평`;
+}
+
+function renderResult(){
+  const area = Math.max(0.3, Number(st.area) || 0);
+  const r = calcAll(st.space, area, st.unit, st.ceiling, st.items, st.wp, st.coats);
+  const sp = SPACE_MAP[st.space];
+  const it = r.items;
+  const cards = [];
+  if(it.wallpaper) cards.push(`<div class="qc"><div class="lb">🧱 벽지 (${it.wallpaper.name})</div>
+    <div class="big">${it.wallpaper.rolls}롤</div>
+    <div class="sub">1롤 ${it.wallpaper.roll_m2}m² · 면적 ${it.wallpaper.area.toFixed(1)}m² · 접착제 ${won(it.wallpaper.glue)}원</div></div>`);
+  if(it.paint) cards.push(`<div class="qc"><div class="lb">🎨 페인트 (${it.paint.coats}회)</div>
+    <div class="big">${it.paint.liters}L</div>
+    <div class="sub">하도 ${it.paint.primer_l}L · 4L ${it.paint.cans4}통 · 도포면적 ${it.paint.area.toFixed(1)}m²</div></div>`);
+  if(it.deck) cards.push(`<div class="qc"><div class="lb">🧱 데코타일</div>
+    <div class="big">${it.deck.boxes}박스</div>
+    <div class="sub">4.0m²/박스(16장) · 접착제·헤라 포함<br>장판 대안: ${it.deck.sheet_m}m · ${won(it.deck.sheet_self)}원</div></div>`);
+  if(it.silicone) cards.push(`<div class="qc"><div class="lb">💧 실리콘</div>
+    <div class="big">${it.silicone.tubes}관</div>
+    <div class="sub">줄눈 길이 ${it.silicone.line_m}m · 300ml 1관=9m · 실리콘건 포함</div></div>`);
+  if(!cards.length) cards.push(`<div class="qc"><div class="lb">작업 항목</div><div class="big">없음</div><div class="sub">위에서 작업 항목을 하나 이상 골라 주세요.</div></div>`);
+
+  let rows = '';
+  const order = ['wallpaper','paint','deck','silicone'];
+  order.forEach(k => {
+    if(!it[k]) return;
+    const label = k === 'wallpaper' ? `도배·${it[k].name}` : ITEM_LABEL[k];
+    rows += `<tr><td class="b">${label}</td><td class="n">${won(it[k].self)}원</td>
+      <td class="n">${won(it[k].vendor)}원</td>
+      <td class="n">${it[k].save >= 0 ? won(it[k].save) : '−'+won(-it[k].save)}원</td></tr>`;
+  });
+  if(!rows) rows = `<tr><td colspan="4">선택한 작업 항목이 없습니다.</td></tr>`;
+
+  let flag = '';
+  if(r.cheaper === 'vendor' && r.items && Object.keys(r.items).length)
+    flag = `<div class="flagnote warn"><b>이 공간·면적은 업체 시세가 더 낮게 나옵니다.</b> 소면적(욕실·작은 공간)의 페인트·도배는 최소 판매단위(4L·1롤)와 공구·소모품 때문에 셀프 재료비가 역전될 수 있습니다. 여러 공간을 묶어 작업하거나 항목을 조정해 비교하세요.</div>`;
+  if(it.deck){
+    flag += `<div class="flagnote">장판으로 바꾸면: 폭 2.0m 기준 <b>${it.deck.sheet_m}m · ${won(it.deck.sheet_self)}원</b> (업체 시세 ${won(it.deck.sheet_vendor)}원).</div>`;
+  }
+
+  $('result').innerHTML = `
+  <div class="summary">
+    <b>${sp.emoji} ${sp.label} ${r.py}평 (${r.area_m2}m²)</b> · 벽 면적 ${r.wall}m²${r.ceiling ? ` + 천장 ${r.ceil}m²` : ' (천장 제외)'} · 둘레 ${r.perim}m · 층고 ${mBody(sp.height)}m
+  </div>
+  <div class="qtygrid" id="qtyCards">${cards.join('')}</div>
+  <div class="totals">
+    <div class="tb"><div class="k">셀프 재료비 합계</div><div class="v" id="tSelf">${won(r.self_total)}원</div></div>
+    <div class="tb"><div class="k">업체 시세 합계</div><div class="v" id="tVendor">${won(r.vendor_total)}원</div></div>
+    <div class="tb save"><div class="k">절약액</div><div class="v" id="tSave">${r.save_total >= 0 ? won(r.save_total) : '−'+won(-r.save_total)}원</div></div>
+    <div class="tb"><div class="k">예상 셀프 공수</div><div class="v">약 ${r.hours}시간</div></div>
+  </div>
+  ${flag}
+  <table class="cost" id="costTable">
+    <thead><tr><th style="width:30%">작업</th><th style="width:23%">셀프 재료비</th><th style="width:23%">업체 시세</th><th>절약</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td>합계</td><td class="n">${won(r.self_total)}원</td><td class="n">${won(r.vendor_total)}원</td>
+      <td class="n">${r.save_total >= 0 ? won(r.save_total) : '−'+won(-r.save_total)}원</td></tr></tfoot>
+  </table>
+  <div class="note" style="border:none;padding-top:.2rem;margin-top:.4rem">
+    ※ 셀프 재료비에는 재료·소모품(접착제·마스킹·롤러·실리콘건 등)이 포함되고, 공구 세트값은 별도입니다.
+    업체 시세는 자재 포함 평당 중간값으로 출장·철거·폐기물·양생·부가세 별도인 경우가 많습니다.
+  </div>`;
+  window.__last = r;
+}
+function mBody(v){ return String(v); }
+
+function syncAreaHint(){
+  const a = Number(st.area) || 0;
+  const m2 = st.unit === 'py' ? a * PY_M2 : a;
+  $('areaHint').textContent = st.unit === 'py' ? `= ${m2.toFixed(1)}m²` : `= ${(m2/PY_M2).toFixed(1)}평`;
+}
+
+function bind(){
+  $('spaces').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sp]'); if(!b) return;
+    const k = b.dataset.sp;
+    st.space = k; st.area = SPACE_MAP[k].py; st.unit = 'py';
+    st.items = SPACE_MAP[k].default_items.slice();
+    paintControls(); renderResult(); save();
+  });
+  $('presets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-pre]'); if(!b) return;
+    const k = b.dataset.pre;
+    st.space = k; st.area = SPACE_MAP[k].py; st.unit = 'py';
+    st.items = SPACE_MAP[k].default_items.slice();
+    paintControls(); renderResult(); save();
+  });
+  $('unit').addEventListener('click', e => {
+    const b = e.target.closest('button[data-u]'); if(!b) return;
+    if(b.dataset.u === st.unit) return;
+    const a = Number(st.area) || 0;
+    st.area = st.unit === 'py' ? Math.round(a * PY_M2 * 10) / 10 : Math.round(a / PY_M2 * 10) / 10;
+    st.unit = b.dataset.u;
+    paintControls(); renderResult(); save();
+  });
+  $('items').addEventListener('click', e => {
+    const b = e.target.closest('button[data-it]'); if(!b) return;
+    const k = b.dataset.it, i = st.items.indexOf(k);
+    if(i >= 0) st.items.splice(i, 1); else st.items.push(k);
+    paintControls(); renderResult(); save();
+  });
+  $('area').addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if(!isFinite(v) || v <= 0) return;
+    st.area = v; syncAreaHint(); renderResult(); save();
+  });
+  $('ceiling').addEventListener('change', e => { st.ceiling = e.target.checked; renderResult(); save(); });
+  $('wp').addEventListener('change', e => { st.wp = e.target.value; renderResult(); save(); });
+  $('coats').addEventListener('change', e => { st.coats = parseInt(e.target.value, 10); renderResult(); save(); });
+}
+
+paintControls(); renderResult(); bind();
+window.__calc = {calcAll: calcAll, roomMetrics: roomMetrics, wallpaperCalc: wallpaperCalc, paintCalc: paintCalc,
+  deckCalc: deckCalc, siliconeCalc: siliconeCalc, items: ITEM_DEFS.length,
+  getState: function(){ return JSON.parse(JSON.stringify(st)); },
+  calcAllArgs: function(space, area, unit, ceiling, items, wp, coats){ return calcAll(space, area, unit, ceiling, items, wp, coats); }};
+</script>
+</body>
+</html>

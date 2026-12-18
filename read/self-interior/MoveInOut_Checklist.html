@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15262F">
+<meta name="description" content="입주·퇴실 하자 및 원상복구 체크리스트 24 — 항목별 사진 촬영・상태 기록・저장・인쇄. 입주 모드와 퇴실 모드, JSON 내보내기・가져오기. 오프라인 작동, PC・태블릿・모바일 반응형.">
+<meta name="author" content="KORENART PRESS">
+<title>입주·퇴실 하자 및 원상복구 체크리스트 24 — 셀프 인테리어·원상복구 키트</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FCFAF5;--panel:#FFFDF7;--ink:#161C21;--ink2:#33404A;--muted:#6C6759;--rule:#DDD6C7;
+ --steel:#15262F;--steel2:#22414E;--amber:#B87333;--amber-soft:#F7E9D7;--teal:#2F6B6A;--teal-soft:#E6F0EF;
+ --red:#A6321F;--red-soft:#F8E4DE;--green:#2F6B3A;--green-soft:#E4EFE3;--shadow:0 2px 14px rgba(21,38,47,.10);
+}
+@media (prefers-color-scheme: dark){
+ :root{--paper:#101518;--panel:#171E22;--ink:#EDE8DD;--ink2:#CFC9BC;--muted:#9A9487;--rule:#33403F;
+  --steel:#9FC9D3;--steel2:#BFE0E6;--amber:#E7A85C;--amber-soft:#3A2A19;--teal:#8FC9B6;--teal-soft:#1C332E;
+  --red:#F09A84;--red-soft:#3A211C;--green:#8FC9B6;--green-soft:#1C332E;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B161B,#15262F 58%,#22414E);color:#F6F0E2;padding:1.15rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.82}
+header h1{font-size:1.32em;line-height:1.28;margin:.35em 0 .25em;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .badge{display:inline-block;margin-top:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;padding:.18em .75em;font-size:.66em;color:#FFE6BF;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:.9rem .85rem 3rem}
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:.55rem 0;margin:0 -.2rem .6rem;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.toolbar button,.toolbar label.btn{font:inherit;font-size:.76em;font-weight:800;padding:.5em .75em;border-radius:10px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer}
+.toolbar button.on{background:var(--steel);color:#FBF6EA;border-color:var(--steel)}
+.toolbar .grow{flex:1}
+.mode{display:flex;gap:.15rem}
+.mode button{border-radius:0}
+.mode button:first-child{border-radius:10px 0 0 10px}
+.mode button:last-child{border-radius:0 10px 10px 0}
+.summary{background:var(--steel);color:#F4EEDF;border-radius:14px;padding:.85rem 1rem;margin:.4rem 0 .7rem;font-size:.84em;line-height:1.7}
+.summary b{color:#F0BE7A}
+.summary .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:.45em;overflow:hidden}
+.summary .bar i{display:block;height:100%;background:#F0BE7A;width:0%}
+.areachips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .8rem}
+.areachips button{font:inherit;font-size:.76em;font-weight:800;padding:.42em .7em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.areachips button.on{background:var(--teal);color:#F7FBF9;border-color:var(--teal)}
+.areachips button small{opacity:.75;font-weight:700;margin-left:.3em}
+.item{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.8rem .85rem;margin:.6rem 0;box-shadow:var(--shadow)}
+.ihead{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ihead .num{font-size:.72em;font-weight:900;color:#FBF6EA;background:var(--steel);border-radius:6px;padding:.15em .5em}
+.ihead .area{font-size:.7em;font-weight:800;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:.1em .6em}
+.ihead h3{margin:0;font-size:.98em;color:var(--steel)}
+.item p{margin:.35em 0 0;font-size:.8em;line-height:1.62;color:var(--ink2)}
+.item p b{color:var(--muted);font-size:.9em;margin-right:.35em}
+.item .ph{color:var(--teal)}
+.status{display:flex;gap:.3rem;flex-wrap:wrap;margin:.6rem 0 .4rem}
+.status button{font:inherit;font-size:.76em;font-weight:800;padding:.45em .7em;border-radius:9px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer}
+.status button[data-st="good"].on{background:var(--green);color:#F7FBF9;border-color:var(--green)}
+.status button[data-st="normal"].on{background:var(--amber);color:#1A1206;border-color:var(--amber)}
+.status button[data-st="bad"].on{background:var(--red);color:#fff;border-color:var(--red)}
+.status button[data-st="na"].on{background:var(--muted);color:#FFFDF7;border-color:var(--muted)}
+.item textarea{width:100%;min-height:4.2em;font:inherit;font-size:.82em;padding:.55em .65em;border:1px solid var(--rule);
+ border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical;line-height:1.55}
+.photon{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:.5rem}
+.photobtn{display:inline-flex;align-items:center;gap:.35em;font-size:.78em;font-weight:800;padding:.5em .8em;border-radius:10px;
+ border:1px solid var(--teal);color:var(--teal);background:var(--teal-soft);cursor:pointer}
+.photobtn input{display:none}
+.photoinfo{font-size:.72em;color:var(--muted)}
+.preview{position:relative;display:inline-block;margin-top:.2rem}
+.preview img{max-width:150px;max-height:110px;border-radius:9px;border:1px solid var(--rule);display:block;object-fit:cover}
+.preview button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;
+ background:var(--red);color:#fff;font-weight:900;cursor:pointer;line-height:1}
+.item[data-st="bad"]{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 22%,transparent)}
+.item[data-st="good"]{border-color:var(--green)}
+.item[data-st="na"]{opacity:.72}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--steel);color:#FBF6EA;
+ padding:.6em 1em;border-radius:999px;font-size:.78em;font-weight:800;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.note{font-size:.76em;color:var(--muted);line-height:1.65;margin-top:1.2rem;border-top:1px solid var(--rule);padding-top:.8rem}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:2rem 1rem 2.5rem;line-height:1.8}
+.printonly{display:none}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header,.toolbar,.areachips,.summary,.status,.photobtn,.photoinfo,.preview button,.toast,.note,footer{display:none!important}
+ .printonly{display:block}
+ main{max-width:none;padding:0}
+ .item{box-shadow:none;page-break-inside:avoid;break-inside:avoid;margin:.35rem 0;padding:.5rem .6rem}
+ .item textarea{border:none;padding:0;min-height:0;height:auto;overflow:visible;background:transparent}
+ .preview img{max-width:120px;max-height:90px}
+ .item p{font-size:9.4pt}
+ .printhead{border-bottom:2px solid #000;padding-bottom:6mm;margin-bottom:4mm}
+ .printhead h1{font-size:18pt;margin:0 0 2mm}
+ .printhead table{width:100%;border-collapse:collapse;font-size:10pt}
+ .printhead td{border:1px solid #999;padding:2mm;height:8mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">MOVE-IN / MOVE-OUT HAZARD CHECKLIST · OFFLINE</div>
+  <h1>입주·퇴실 하자 및<br>원상복구 체크리스트 24</h1>
+  <p>항목별로 상태를 고르고 메모·사진을 남기면 기기에 저장됩니다. 인쇄하면 종이 점검표로도 쓸 수 있습니다.</p>
+  <div class="badge">PC · 태블릿 · 모바일 반응형 · 사진 촬영 · 저장 · 인쇄 · ♾️ 평생 소장</div>
+</header>
+<main>
+  <div class="printonly printhead">
+    <h1 id="phTitle">입주·퇴실 하자 및 원상복구 체크리스트 24</h1>
+    <table>
+      <tr><td>구분: <b id="phMode">입주 점검</b></td><td>점검일: ______________</td></tr>
+      <tr><td>주소: ______________________________</td><td>임대인·중개사: ______________</td></tr>
+      <tr><td>임차인: ____________________________</td><td>계약상 원상복구 특약: ____________</td></tr>
+    </table>
+  </div>
+
+  <div class="toolbar noprint">
+    <div class="mode" id="mode" role="tablist" aria-label="점검 모드">
+      <button type="button" data-mode="in" class="on">입주 점검</button>
+      <button type="button" data-mode="out">퇴실 점검</button>
+    </div>
+    <span class="grow"></span>
+    <button type="button" id="btnSave">💾 전체 저장</button>
+    <button type="button" id="btnExport">⬇ JSON 내보내기</button>
+    <label class="btn" for="importFile">⬆ 가져오기</label>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button type="button" id="btnPrint">🖨 인쇄</button>
+    <button type="button" id="btnReset">🗑 초기화</button>
+  </div>
+
+  <div class="summary" id="summary" aria-live="polite"></div>
+  <div class="areachips" id="areachips" aria-label="면적 필터"></div>
+  <div id="list"></div>
+
+  <div class="note">
+    사진은 이 기기의 브라우저 저장소(localStorage)에만 저장되며 어디로도 전송되지 않습니다.
+    항목을 바꾸면 자동 저장되고, ‘전체 저장’으로 바로 저장할 수 있습니다. 기기를 바꾸거나 백업하려면 ‘JSON 내보내기’를 쓰세요.
+    이 체크리스트는 점검 보조 도구이며 법적 판단·분쟁 해결을 대신하지 않습니다.
+  </div>
+  <footer>© 2026 KORENART PRESS · 셀프 인테리어·원상복구 키트</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const ITEMS = [{"id": "c01", "area": "현관", "title": "현관문·도어락", "check": "문짝 긁힘·찍힘, 문 여닫힘 소음, 도어락 잠금·비밀번호 변경, 문틀 실리콘·도장", "judge": "문짝 가장자리 찍힘은 대부분 통상 마모. 환기 시트 훼손·부착물 자국은 복구 대상", "photo": "모서리와 도어락을 정면에서. 문 닫은 전체 샷 + 모서리 접사"}, {"id": "c02", "area": "현관", "title": "현관 바닥·타일", "check": "타일 균열·들뜸(두드려 소리), 줄눈 탈락, 신발장 밑 들뜸·곰팡이", "judge": "들뜬 타일은 입주 시 상태를 반드시 기록. 입주 전부터 있던 들뜸은 퇴실 책임 아님", "photo": "바닥을 낮은 각도로 비스듬히 — 들뜸·줄눈 상태가 드러남"}, {"id": "c03", "area": "현관", "title": "신발장·수납장", "check": "문짝 휨, 경첩 나사 풀림, 내부 곰팡이·냄새, 선반 흔들림", "judge": "문짝 휨·경첩 풀림은 조정으로 해결. 내부 곰팡이는 원인이 결로인지 누수인지 구분", "photo": "문짝 전체와 안쪽 모서리. 곰팡이는 자(또는 동전)와 함께"}, {"id": "c04", "area": "거실", "title": "거실 벽지", "check": "오염·찢김·들뜸·주름, 코너 뜯김, 곰팡이·누수 자국, 벽 모서리 까짐", "judge": "벽지 찢김·주름은 원상복구 대상. 아이 낙서·가구 자국은 케어 필요. 오래된 벽지의 자연 들뜸은 협의", "photo": "벽별로 전체 + 상처 접사. 눈금자 없이도 손가락을 옆에 대면 크기 가늠"}, {"id": "c05", "area": "거실", "title": "거실 바닥(장판·마루)", "check": "장판 들뜸·찢김·오염, 마루 틈 벌어짐·삐걱거림, 문틀 절단면", "judge": "가구 자국·찍힘은 파손과 통상 마모의 경계. 물에 불은 장판은 누수 원인과 함께 기록", "photo": "바닥 전체 + 문틀 주변. 반사광을 피해 비스듬히"}, {"id": "c06", "area": "거실", "title": "창틀·방충망·유리", "check": "방충망 찢김·처짐, 유리 균열·흠집, 창틀 곰팡이, 창틀 실리콘 들뜸", "judge": "방충망은 소모품에 가까움. 유리 균열은 원인(충격 여부)에 따라 책임이 갈림", "photo": "방충망 전체 + 찢어진 부분, 창틀 실리콘 접사"}, {"id": "c07", "area": "베란다", "title": "베란다 바닥·배수구", "check": "바닥 갈라짐·들뜸, 배수구 막힘·냄새, 외부 누수 흔적, 세탁기 주변", "judge": "배수구 막힘은 이물질 제거로 해결되면 비용 청구 근거가 약함. 구조 균열은 집주인 영역", "photo": "배수구 안쪽을 플래시로 비추고, 바닥 균열은 스케일을 가늠할 물건과"}, {"id": "c08", "area": "주방", "title": "주방 상·하부장", "check": "문짝 휨·이탈, 경첩 풀림, 인조대리석 금·칩, 선반·서랍 레일 작동", "judge": "자연스러운 사용 흔적과 파손 구분. 수전·호스 노화는 소모품. 문짝 이탈은 조정 가능", "photo": "상판 앞면 전체 + 금 간 부분 접사(동전을 옆에)"}, {"id": "c09", "area": "주방", "title": "싱크대·수전·배수", "check": "수전 밑 누수, 호스 균열, 트랩 냄새, 싱크대 배수구 오버플로 홀, 수압", "judge": "변기에 기록 남으면 누수 책임 수정 가능. 단순 실리콘 노화는 소모성", "photo": "수전 밑 배관 → 씽크대 아래 → 바닥까지 이어서 촬영"}, {"id": "c10", "area": "주방", "title": "가스레인지·후드", "check": "점화 작동, 후드 흡입력·소음, 필터 기름때, 가스 밸브 위치", "judge": "점화 불량·후드 소음은 수리 요청. 필터 기름때는 세척으로 해결", "photo": "후드 필터 + 가스 밸브 위치를 찍어 두면 입주 때 유용"}, {"id": "c11", "area": "욕실", "title": "욕실 벽·바닥 타일", "check": "타일 균열·파손·들뜸, 줄눈 탈락·검게 변색, 곰팡이, 미끄럼", "judge": "타일 균열은 파손(기록 중요). 줄눈 탈락·변색은 시간 경과에 따른 소모", "photo": "벽 모서리·바닥 전체. 균열에는 동전을 대고 접사"}, {"id": "c12", "area": "욕실", "title": "욕실 실리콘", "check": "변색·검은 곰팡이, 들뜸·틈, 욕조·샤워부스 주변, 바닥 경계", "judge": "실리콘 노화·변색은 통상 마모로 보는 경우가 많다. 틈 위로 물이 샌 흔적은 누수로 기록", "photo": "변색 부위 접사 + 전체. 실리콘 틈에 손전등을 비춰"}, {"id": "c13", "area": "욕실", "title": "변기", "check": "물 내림(탱크·밸브), 물때·요석, 변기 밑 실리콘·누수, 뚜껑 균열", "judge": "물 내림 불량·밸브 노화는 수리 범위. 사용 따른 물때는 청소로 해결", "photo": "변기 안쪽 물때와 바닥 실리콘. 탱크 개방은 하지 말고 외부만"}, {"id": "c14", "area": "욕실", "title": "세면대·수전", "check": "수전 잠김·물 샘, 세면대 균열·코팅 벗겨짐, 배수 속도, 하부 누수", "judge": "수전 노화·패킹 마모는 소모품. 세면대 균열은 파손", "photo": "세면대 전체 + 수전 밑 배관. 물을 틀어 놓고 촬영하면 누수 확인"}, {"id": "c15", "area": "욕실", "title": "샤워기·호스·배수 트랩", "check": "호스 균열·물 샘, 헤드 석회질, 배수 냄새, 트랩(바닥 배수) 뜯김", "judge": "호스·헤드 노화는 소모품. 트랩 파손·분실은 원상복구 대상", "photo": "호스 연결부 접사 + 바닥 배수구. 냄새가 나면 날짜·시간 메모"}, {"id": "c16", "area": "방", "title": "방 벽지·몰딩", "check": "벽지 오염·찢김·들뜸, 걸레받이 들뜸, 천장 누수·곰팡이, 벽면 못 구멍", "judge": "못 구멍은 퍼티 보수로 대부분 해결. 천장 누수 자국은 집주인 수선 영역", "photo": "천장 귀퉁이·벽 모서리. 못 구멍은 옆에 볼펜을 대고"}, {"id": "c17", "area": "방", "title": "방 바닥", "check": "장판·마루 들뜸·찢김·찍힘, 문 밑 흠집, 침대·책상 자국", "judge": "가구 자국은 깊이에 따라 통상 마모/파손 구분. 입주 시부터 있던 자국은 기록 필수", "photo": "바닥 전체 + 가구 자리. 입주 때 가구 배치를 그대로 남기면 비교가 쉽다"}, {"id": "c18", "area": "방", "title": "방문·문고리·경첩", "check": "문 여닫힘·소음, 문고리 흔들림·잠금, 경첩 나사, 문 아래 긁힘", "judge": "경첩 소음·문고리 헐거움은 조정으로 해결. 문짝 구멍·찍힘은 파손 여부 판단", "photo": "문짝 전체, 경첩, 문고리. 문틀과 모서리 접사"}, {"id": "c19", "area": "방", "title": "문틀·벽 모서리", "check": "찍힘·눌림, 수평 균열, 도장 벗겨짐, 콘센트 주변 마감", "judge": "이사 가구에 의한 찍힘은 흔함. 폭·깊이 5cm 이상 또는 균열이면 파손으로 기록", "photo": "모서리마다. 동전·손가락을 옆에 두고 접사"}, {"id": "c20", "area": "방", "title": "전등·스위치·콘센트", "check": "전등 점등·깜빡임, 스위치 작동, 콘센트 헐거움·검게 탄 자국, 커버 균열", "judge": "전구·형광등 교체는 소모품. 콘센트 헐거움·타는 냄새는 전기 설비 수선 요청", "photo": "콘센트·스위치 전체. 검게 변한 자국은 접사로"}, {"id": "c21", "area": "방", "title": "보일러·온도조절기·난방", "check": "작동·에러 코드, 온수 온도·수압, 배관 누수, 바닥 난방 구역별 온도", "judge": "보일러 노후·고장은 집주인 수선. 사용법 숙지 후 입주해야 분쟁이 없다", "photo": "보일러 본체·에러 표시창 + 온도조절기. 수압계는 숫자가 보이게"}, {"id": "c22", "area": "공용", "title": "누수 흔적·결로·곰팡이", "check": "천장·벽 얼룩, 창가 결로, 실리콘 옆 검은 점, 누수 냄새·소리", "judge": "누수로 생긴 자국은 집주인 수선 영역. 세입자 생활 결로곰팡이는 환기·관리 문제로 다툼 소지", "photo": "누수 의심 부위 전체·접사. 수분계(종이)를 대고도 한 장"}, {"id": "c23", "area": "공용", "title": "가스·소방·누전 안전", "check": "가스 중간밸브 위치·누설 여부, 연기 감지기 작동, 분전함 누전차단기 동작", "judge": "감지기·차단기 노후는 집주인 수선 요청. 입주 전 실제로 한 번 눌러 확인", "photo": "가스 밸브·분전함·감지기 위치. 닫힘/열림 상태를 표시"}, {"id": "c24", "area": "공용", "title": "계량기·공과금", "check": "전기·가스·수도 미터 지침, 관리비 고지서, 인터넷·TV선 단자", "judge": "입주 시 지침 숫자를 사진으로 남기면 퇴실 정산에서 억울할 일이 없다", "photo": "각 미터 숫자 클로즈업(날짜·시간이 자동 표시되게)"}];
+const AREAS = ["현관", "거실", "베란다", "주방", "욕실", "방", "공용"];
+const KEY = 'interior_mio_2026';
+const STATUS = [
+  {k:'good', label:'양호'},
+  {k:'normal', label:'보통'},
+  {k:'bad', label:'불량·하자'},
+  {k:'na', label:'해당 없음'}
+];
+
+let st = {mode:'in', filter:'전체', rec:{}};
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){ const s = JSON.parse(raw); if(s && typeof s === 'object'){ st.mode = s.mode === 'out' ? 'out' : 'in'; st.rec = s.rec && typeof s.rec === 'object' ? s.rec : {}; } }
+}catch(e){}
+
+let saveTimer = null;
+function persist(silent){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({mode:st.mode, rec:st.rec, savedAt:new Date().toISOString()}));
+    if(!silent) toast('저장했습니다 (' + new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}) + ')');
+    return true;
+  }catch(e){
+    toast('저장 공간이 부족합니다 — 사진 수를 줄이거나 사진을 삭제한 뒤 다시 저장하세요.');
+    return false;
+  }
+}
+function queueSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(() => persist(true), 350); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function summary(rec){
+  const total = ITEMS.length;
+  const counts = {good:0, normal:0, bad:0, na:0, none:0};
+  let photos = 0;
+  const byArea = {};
+  ITEMS.forEach(c => {
+    const r = rec[c.id] || {};
+    const s = r.status || 'none';
+    if(counts[s] === undefined) counts.none++; else counts[s]++;
+    if(r.photo) photos++;
+    if(!byArea[c.area]) byArea[c.area] = {total:0, done:0, bad:0, photo:0};
+    const a = byArea[c.area];
+    a.total++;
+    if(s !== 'none') a.done++;
+    if(s === 'bad') a.bad++;
+    if(r.photo) a.photo++;
+  });
+  const done = counts.good + counts.normal + counts.bad + counts.na;
+  return {total:total, done:done, counts:counts, photos:photos, byArea:byArea,
+          progress: total ? Math.round(done / total * 100) : 0};
+}
+
+function renderSummary(){
+  const s = summary(st.rec);
+  document.getElementById('summary').innerHTML =
+    `<b>${st.mode === 'in' ? '입주 점검' : '퇴실 점검'}</b> · 진행 <b>${s.done}/${s.total}</b> (${s.progress}%) ·
+     양호 ${s.counts.good} · 보통 ${s.counts.normal} · <b>불량·하자 ${s.counts.bad}</b> · 해당없음 ${s.counts.na} · 📷 ${s.photos}장
+     <div class="bar"><i style="width:${s.progress}%"></i></div>`;
+  document.getElementById('phMode').textContent = st.mode === 'in' ? '입주 점검' : '퇴실 점검';
+}
+
+function renderChips(){
+  const s = summary(st.rec);
+  const chips = [`<button type="button" data-area="전체" class="${st.filter==='전체'?'on':''}">전체<small>${s.total}</small></button>`];
+  AREAS.forEach(a => {
+    const d = s.byArea[a] || {total:0, done:0, bad:0, photo:0};
+    chips.push(`<button type="button" data-area="${a}" class="${st.filter===a?'on':''}">${a}<small>${d.done}/${d.total}${d.bad?' · 불량 '+d.bad:''}</small></button>`);
+  });
+  document.getElementById('areachips').innerHTML = chips.join('');
+}
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function itemHTML(c, idx){
+  const r = st.rec[c.id] || {};
+  const stt = r.status || '';
+  const statusBtns = STATUS.map(x =>
+    `<button type="button" data-st="${x.k}" class="${stt===x.k?'on':''}">${x.label}</button>`).join('');
+  const photo = r.photo ?
+    `<div class="preview"><img src="${r.photo}" alt="${esc(c.title)} 사진"><button type="button" data-rmphoto="${c.id}" aria-label="사진 삭제">✕</button></div>` : '';
+  const info = r.photoAt ? `사진 촬영·기록: ${esc(r.photoAt)}` : '모바일에서는 누르면 카메라가 바로 열립니다';
+  return `<article class="item" data-id="${c.id}" data-st="${stt}">
+    <div class="ihead"><span class="num">${String(idx + 1).padStart(2, '0')}</span><span class="area">${esc(c.area)}</span><h3>${esc(c.title)}</h3></div>
+    <p><b>점검</b>${esc(c.check)}</p>
+    <p><b>기준</b>${esc(c.judge)}</p>
+    <p class="ph"><b>📷</b>${esc(c.photo)}</p>
+    <div class="status" role="group" aria-label="${esc(c.title)} 상태">${statusBtns}</div>
+    <textarea data-memo="${c.id}" placeholder="메모 — 하자 위치·크기·발견 내용 (예: 거실 창가 벽지 15cm 찢김)">${esc(r.memo || '')}</textarea>
+    <div class="photon">
+      <label class="photobtn">📷 사진 촬영·첨부<input type="file" accept="image/*" capture="environment" data-photo="${c.id}"></label>
+      <span class="photoinfo">${info}</span>
+      ${photo}
+    </div>
+  </article>`;
+}
+
+function renderList(){
+  const items = st.filter === '전체' ? ITEMS : ITEMS.filter(c => c.area === st.filter);
+  document.getElementById('list').innerHTML = items.map(c => itemHTML(c, ITEMS.indexOf(c))).join('');
+}
+
+function renderAll(){ renderSummary(); renderChips(); renderList(); }
+
+function setStatus(id, k){
+  if(!st.rec[id]) st.rec[id] = {status:'', memo:'', photo:null, photoAt:''};
+  st.rec[id].status = (st.rec[id].status === k) ? '' : k;
+  queueSave();
+  const s = summary(st.rec);
+  // update one card only
+  document.querySelectorAll('.item[data-id="' + id + '"]').forEach(el => {
+    el.dataset.st = st.rec[id].status || '';
+    el.querySelectorAll('.status button').forEach(b => b.classList.toggle('on', b.dataset.st === st.rec[id].status));
+  });
+  renderSummary(); renderChips();
+}
+
+function setMemo(id, v){
+  if(!st.rec[id]) st.rec[id] = {status:'', memo:'', photo:null, photoAt:''};
+  st.rec[id].memo = v;
+  queueSave();
+}
+
+function setPhoto(id, dataUrl, at){
+  if(!st.rec[id]) st.rec[id] = {status:'', memo:'', photo:null, photoAt:''};
+  st.rec[id].photo = dataUrl;
+  st.rec[id].photoAt = at || new Date().toLocaleString('ko-KR');
+  persist(true);
+  renderSummary(); renderChips();
+  const old = document.querySelectorAll('.item[data-id="' + id + '"] .preview');
+  old.forEach(e => e.remove());
+  const card = document.querySelector('.item[data-id="' + id + '"] .photon');
+  if(card && dataUrl){
+    const d = document.createElement('div'); d.className = 'preview';
+    d.innerHTML = `<img src="${dataUrl}" alt="사진"><button type="button" data-rmphoto="${id}" aria-label="사진 삭제">✕</button>`;
+    card.appendChild(d);
+  }
+}
+
+function removePhoto(id){
+  if(st.rec[id]){ st.rec[id].photo = null; st.rec[id].photoAt = ''; }
+  persist(true); renderSummary(); renderChips();
+  document.querySelectorAll('.item[data-id="' + id + '"] .preview').forEach(e => e.remove());
+}
+
+function compressImage(file, cb){
+  const fr = new FileReader();
+  fr.onload = function(){
+    const img = new Image();
+    img.onload = function(){
+      const MAX = 560;
+      let w = img.width, h = img.height;
+      if(w > h && w > MAX){ h = Math.round(h * MAX / w); w = MAX; }
+      else if(h >= w && h > MAX){ w = Math.round(w * MAX / h); h = MAX; }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.drawImage(img, 0, 0, w, h);
+      let out = cv.toDataURL('image/jpeg', 0.55);
+      if(out.length > 250000) out = cv.toDataURL('image/jpeg', 0.4);
+      cb(out);
+    };
+    img.onerror = function(){ toast('이미지를 읽을 수 없습니다. 다른 사진을 선택해 주세요.'); };
+    img.src = fr.result;
+  };
+  fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); };
+  fr.readAsDataURL(file);
+}
+
+function exportJSON(){
+  const data = {app:'MoveInOut_Checklist', version:1, exportedAt:new Date().toISOString(),
+                mode:st.mode, records:st.rec};
+  const blob = new Blob([JSON.stringify(data, null, 1)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  a.href = url;
+  a.download = `입주퇴실체크리스트_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('JSON 파일로 내보냈습니다');
+}
+
+function importJSON(file){
+  const fr = new FileReader();
+  fr.onload = function(){
+    try{
+      const d = JSON.parse(fr.result);
+      const rec = d.records || d.rec || {};
+      if(!rec || typeof rec !== 'object') throw new Error('형식 오류');
+      st.rec = rec; if(d.mode === 'out') st.mode = 'out'; else if(d.mode === 'in') st.mode = 'in';
+      persist(true); renderAll(); toast('가져왔습니다 (' + ITEMS.filter(c => rec[c.id]).length + '항목)');
+    }catch(e){ toast('가져오기 실패 — 이 도구에서 내보낸 JSON인지 확인하세요'); }
+  };
+  fr.readAsText(file);
+}
+
+function bind(){
+  document.getElementById('mode').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mode]'); if(!b) return;
+    st.mode = b.dataset.mode;
+    document.querySelectorAll('#mode button').forEach(x => x.classList.toggle('on', x.dataset.mode === st.mode));
+    persist(true); renderSummary();
+  });
+  document.getElementById('areachips').addEventListener('click', e => {
+    const b = e.target.closest('button[data-area]'); if(!b) return;
+    st.filter = b.dataset.area; renderChips(); renderList();
+  });
+  document.getElementById('list').addEventListener('click', e => {
+    const sb = e.target.closest('.status button[data-st]');
+    if(sb){ const card = sb.closest('.item'); setStatus(card.dataset.id, sb.dataset.st); return; }
+    const rb = e.target.closest('button[data-rmphoto]');
+    if(rb){ removePhoto(rb.dataset.rmphoto); return; }
+  });
+  document.getElementById('list').addEventListener('input', e => {
+    if(e.target.matches('textarea[data-memo]')) setMemo(e.target.dataset.memo, e.target.value);
+  });
+  document.getElementById('list').addEventListener('change', e => {
+    const f = e.target.closest('input[type=file][data-photo]');
+    if(f && f.files && f.files[0]){ const id = f.dataset.photo; compressImage(f.files[0], url => { setPhoto(id, url); }); f.value = ''; }
+  });
+  document.getElementById('btnSave').addEventListener('click', () => persist(false));
+  document.getElementById('btnExport').addEventListener('click', exportJSON);
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if(confirm('모든 기록과 사진을 지웁니다. 계속할까요? (내보낸 JSON이 있으면 가져오기로 복구할 수 있습니다)')) {
+      st.rec = {}; try{ localStorage.removeItem(KEY); }catch(e){}
+      st.filter = '전체'; renderAll(); toast('초기화했습니다');
+    }
+  });
+  document.getElementById('importFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if(f) importJSON(f); e.target.value = '';
+  });
+  window.addEventListener('beforeunload', () => { try{ localStorage.setItem(KEY, JSON.stringify({mode:st.mode, rec:st.rec})); }catch(e){} });
+}
+
+renderAll(); bind();
+window.__mio = {items:ITEMS, areas:AREAS, summary:function(){ return summary(st.rec); },
+  getState:function(){ return JSON.parse(JSON.stringify({mode:st.mode, rec:st.rec})); },
+  setPhoto:function(id, url){ setPhoto(id, url, '2026-12-18 10:00'); return true; },
+  removePhoto:removePhoto, compressImage:compressImage};
+</script>
+</body>
+</html>
