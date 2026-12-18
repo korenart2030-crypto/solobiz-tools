@@ -50,6 +50,8 @@
 .prose li{margin:0 0 8px}
 .prose li::marker{color:var(--gold)}
 .prose strong{color:var(--ink);font-weight:750}
+/* CJK line breaks — base .prose uses keep-all for Korean; Japanese / Traditional Chinese need normal breaking */
+html[lang="ja"] .prose, html[lang="zh-Hant"] .prose{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 .prose a{color:var(--green);border-bottom:1px solid #B9D2C6;padding-bottom:1px}
 .prose a:hover{border-color:var(--green)}
 .prose small{font-size:13px;color:var(--muted)}
