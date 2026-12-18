@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Tactics Trainer — 30 puzzles</title>
+<style>@font-face{font-family:'ChessGlyphs';src:url(data:font/ttf;base64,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) format('truetype');font-display:block}
+:root{--ink:#141210;--paper:#FBF7EE;--card:#FFFDF8;--rule:#E0D6C2;--accent:#B23A1E;
+ --deep:#17281F;--gold:#B4872A;--muted:#6C6455;--light:#F2E8D5;--dark:#AE8763;--fs:1}
+[data-theme="dark"]{--ink:#EFE8DA;--paper:#121514;--card:#1A1F1D;--rule:#2E3733;
+ --accent:#E2704A;--deep:#0D1714;--muted:#9C9587;--light:#4A3D2E;--dark:#2C231A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ font-size:calc(16px * var(--fs));line-height:1.55;padding-bottom:34px}
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#F6F1E4;padding:9px 12px;
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header .ttl{font-weight:800;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.13);color:#F6F1E4;border:0;border-radius:8px;padding:6px 9px;
+ font-size:12.5px;font-weight:700;cursor:pointer}
+header button.on{background:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.boardbox{position:relative;width:100%;max-width:440px;margin:0 auto 6px}
+.boardbox{padding:0 0 17px 17px}
+.board{position:relative;width:100%;padding-bottom:100%;border-radius:6px;
+ box-shadow:0 6px 18px rgba(0,0,0,.18);background:var(--dark)}
+.sq{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center}
+.sq.light{background:var(--light)} .sq.dark{background:var(--dark)}
+.sq.last{box-shadow:inset 0 0 0 3px rgba(178,58,30,.55)}
+.sq.sel{box-shadow:inset 0 0 0 4px rgba(23,40,31,.65)}
+.sq.hl-good{box-shadow:inset 0 0 0 3px #4E9A47}
+.sq.hl-bad{box-shadow:inset 0 0 0 3px #C4502F}
+.sq.hl-focus{box-shadow:inset 0 0 0 3px #D9A93B}
+.pc{font-family:'ChessGlyphs';line-height:1;display:flex;align-items:center;justify-content:center;
+ width:100%;height:100%;font-size:calc(var(--sq, 44px) * 0.9);pointer-events:none}
+.pc.w{color:#FFFCF3;-webkit-text-stroke:1.9px #241B12;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.pc.b{color:#211C17;-webkit-text-stroke:.9px #0B0907;filter:drop-shadow(0 1px 1px rgba(255,255,255,.12))}
+.coord{position:absolute;font-size:10px;color:var(--muted);pointer-events:none;font-weight:700}
+.coord.file{bottom:-15px;transform:translateX(-50%)}
+.coord.rank{left:-13px;top:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+ color:#FFF6E8;background:var(--deep);border-radius:20px;padding:3px 10px}
+.chip.b{background:var(--accent)} .chip.g{background:var(--gold);color:#241C14}
+.chip.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.msg{min-height:44px;font-size:14.5px;margin:8px 0 0}
+.msg.good{color:#2F7A3E} .msg.bad{color:#B23A1E}
+.msg b{font-weight:800}
+button.act{background:var(--accent);color:#FFF6E8;border:0;border-radius:10px;padding:11px 14px;
+ font-size:14px;font-weight:800;cursor:pointer}
+button.sec{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:10px;
+ padding:10px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:15px;display:block}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-size:14px;background:rgba(180,135,42,.12);border-left:3px solid var(--gold);
+ padding:9px 11px;border-radius:0 8px 8px 0;margin:8px 0 0}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);margin:18px 0 0;line-height:1.7}
+nav.pager{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+progress{width:100%;height:7px;border-radius:6px;overflow:hidden;border:0;background:var(--rule)}
+progress::-webkit-progress-bar{background:var(--rule)} progress::-webkit-progress-value{background:var(--accent)}
+details{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-size:13.5px}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:420px){.card{padding:10px}header .ttl{font-size:13.5px}}
+</style></head>
+<body>
+<header>
+  <div class="ttl">Chess Tactics Trainer</div>
+  <button id="theme" aria-label="Dark mode">☾</button>
+</header>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <div class="levels">
+      <button class="chip ghost on" data-level="All">All 30</button>
+      <button class="chip ghost" data-level="Beginner">Beginner</button>
+      <button class="chip ghost" data-level="Intermediate">Intermediate</button>
+      <button class="chip ghost" data-level="Advanced">Advanced</button>
+    </div>
+  </div>
+  <div id="meta" class="chip ghost" style="margin-bottom:8px">—</div>
+  <div class="boardbox"><div id="board" class="board" role="grid" aria-label="Chess board"></div></div>
+  <div class="row" style="justify-content:space-between">
+    <div id="turn" style="font-size:13px;font-weight:700;color:var(--muted)"></div>
+    <div class="stat"><span><b id="elo">800</b>est. rating</span><span><b id="acc">—</b>accuracy</span>
+    <span><b id="solved">0</b>solved</span></div>
+  </div>
+  <div id="msg" class="msg" aria-live="polite"></div>
+  <div id="hintbox" class="hint" style="display:none"><b>Hint.</b> <span id="hinttext"></span></div>
+  <div class="row" style="margin-top:10px">
+    <button class="act" id="hintbtn">Show a hint</button>
+    <button class="sec" id="resetbtn">Restart puzzle</button>
+    <button class="sec" id="resetall">Reset score</button>
+  </div>
+  <nav class="pager">
+    <button class="sec" id="prevbtn">‹ Previous</button>
+    <button class="act" id="nextbtn" disabled>Next puzzle ›</button>
+  </nav>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <span style="font-size:12.5px;color:var(--muted)">Progress</span>
+      <span id="count" style="font-size:12.5px;color:var(--muted)">0 / 30 solved</span>
+    </div>
+    <progress id="bar" value="0" max="30"></progress>
+    <details id="expl" style="display:none"><summary>Why this works</summary>
+      <p id="expltext" style="margin:6px 0 0"></p></details>
+  </div>
+  <p class="foot"><b>KORENART PRESS</b> · 30 forced-mate and material puzzles · tap a piece, then its square<br>
+  Works offline on phone, tablet and computer · ∞ lifetime access · your score stays on this device</p>
+</div>
+<script>
+const GLYPH = {k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'};
+function parseFen(fen){
+  const rows = fen.split(' ')[0].split('/');
+  const pieces = [];
+  rows.forEach((row, r) => {
+    let file = 0;
+    for (const ch of row) {
+      if (/\d/.test(ch)) { file += parseInt(ch, 10); continue; }
+      pieces.push({sq: file + (7 - r) * 8, type: ch.toLowerCase(), white: ch === ch.toUpperCase()});
+      file++;
+    }
+  });
+  return pieces;
+}
+function pieceEl(p){
+  const s = document.createElement('div');
+  s.className = 'pc ' + (p.white ? 'w' : 'b');
+  s.textContent = GLYPH[p.type];
+  return s;
+}
+function renderBoard(el, fen, opts){
+  opts = opts || {};
+  el.innerHTML = '';
+  const flip = !!opts.flip;
+  for (let r = 0; r < 8; r++){
+    for (let f = 0; f < 8; f++){
+      const d = document.createElement('div');
+      const dark = (f + r) % 2 === 0;
+      d.className = 'sq ' + (dark ? 'dark' : 'light');
+      const rank = flip ? r : 7 - r;
+      const file = flip ? 7 - f : f;
+      d.dataset.sq = file + rank * 8;
+      d.dataset.f = file; d.dataset.r = rank;
+      d.style.left = (f * 12.5) + '%';
+      d.style.top = (r * 12.5) + '%';
+      if (opts.last && opts.last.includes(file + rank * 8)) d.classList.add('last');
+      if (opts.hl && opts.hl[file + rank * 8]) d.classList.add('hl-' + opts.hl[file + rank * 8]);
+      el.appendChild(d);
+    }
+  }
+  parseFen(fen).forEach(p => {
+    const f = p.sq % 8, r = Math.floor(p.sq / 8);
+    const idx = (flip ? 7 - f : f) + (flip ? r : 7 - r) * 8;
+    const cell = el.children[idx];
+    if (cell) cell.appendChild(pieceEl(p));
+  });
+  if (opts.coords !== false){
+    for (let f = 0; f < 8; f++){
+      const c = document.createElement('div');
+      c.className = 'coord file';
+      c.textContent = 'abcdefgh'[flip ? 7 - f : f];
+      c.style.left = (f * 12.5 + 6.25) + '%';
+      el.appendChild(c);
+    }
+    for (let r = 0; r < 8; r++){
+      const c = document.createElement('div');
+      c.className = 'coord rank';
+      c.textContent = flip ? (r + 1) : (8 - r);
+      c.style.top = (r * 12.5 + 1) + '%';
+      el.appendChild(c);
+    }
+  }
+  requestAnimationFrame(() => {
+    el.style.setProperty('--sq', (el.clientWidth / 8) + 'px');
+  });
+}
+function squareName(sq){ return 'abcdefgh'[sq % 8] + (Math.floor(sq / 8) + 1); }
+
+const PUZZLES = [{"id": "T01", "level": "Beginner", "elo": 650, "theme": "Open file mate", "fen": "1q6/2k1rp2/1p6/3Qp3/1B1P4/6P1/6K1/R7 w - - 0 1", "side": "white", "hint": "The black king stands on the c-file and two of its own pieces block its escape. Which white piece has not joined the attack yet?", "explanation": "Rc1 is mate. The rook takes the only open file; b6 is blocked by Black's own pawn and b8 by its own queen, while the queen on d5 covers b7, c6, d6, d7 and d8. Nothing can block the file and nothing can take the rook.", "steps": [{"move": "a1c1", "san": "Rc1#", "legal": ["d5d8", "d5a8", "d5f7", "d5d7", "d5b7", "d5e6", "d5d6", "d5c6", "d5e5", "d5c5", "d5b5", "d5a5", "d5e4", "d5c4", "d5f3", "d5b3", "d5a2", "b4e7", "b4d6", "b4c5", "b4a5", "b4c3", "b4a3", "b4d2", "b4e1", "g2h3", "g2f3", "g2h2", "g2f2", "g2h1", "g2g1", "g2f1", "a1a8", "a1a7", "a1a6", "a1a5", "a1a4", "a1a3", "a1a2", "a1h1", "a1g1", "a1f1", "a1e1", "a1d1", "a1c1", "a1b1", "d4e5", "g3g4"], "auto": false, "gives_check": true}]}, {"id": "T02", "level": "Beginner", "elo": 650, "theme": "Queen mate, supported", "fen": "7k/2pp2rp/8/8/4q3/2B5/1P4QP/1R4K1 b - - 0 1", "side": "black", "hint": "The white king is walled in by its own pawns. Which square next to it is defended by one of your pieces?", "explanation": "Qxg2 takes the pawn in front of the king and mates. The rook on g7 defends the queen, so the king cannot take it, and the queen covers f1, f2 and h1 herself.", "steps": [{"move": "e4g2", "san": "Qxg2#", "legal": ["h8g8", "e4e8", "e4a8", "e4e7", "e4b7", "e4g6", "e4e6", "e4c6", "e4f5", "e4e5", "e4d5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4b4", "e4a4", "e4f3", "e4e3", "e4d3", "e4g2", "e4e2", "e4c2", "e4e1", "e4b1", "h7h6", "d7d6", "c7c6", "h7h5", "d7d5", "c7c5"], "auto": false, "gives_check": true}]}, {"id": "T03", "level": "Beginner", "elo": 700, "theme": "Queen mate, bishop behind it", "fen": "7k/r5pq/1p6/4p3/4B2Q/1P6/4RPK1/8 w - - 0 1", "side": "white", "hint": "The king's corner has one square left, and your bishop on e4 already looks at it.", "explanation": "Qxh7 is mate. The bishop on e4 protects the queen, the pawn on g7 blocks the king's only other square, and the queen covers g8.", "steps": [{"move": "h4h7", "san": "Qxh7#", "legal": ["h4d8", "h4h7", "h4e7", "h4h6", "h4f6", "h4h5", "h4g5", "h4g4", "h4f4", "h4h3", "h4g3", "h4h2", "h4h1", "e4a8", "e4h7", "e4b7", "e4g6", "e4c6", "e4f5", "e4d5", "e4f3", "e4d3", "e4c2", "e4b1", "g2h3", "g2g3", "g2f3", "g2h2", "g2h1", "g2g1", "g2f1", "e2e3", "e2d2", "e2c2", "e2b2", "e2a2", "e2e1", "b3b4", "f2f3", "f2f4"], "auto": false, "gives_check": true}]}, {"id": "T04", "level": "Beginner", "elo": 700, "theme": "Queen mate on the edge", "fen": "2r4k/5qp1/7p/1R2p2p/7P/8/2PBP2R/7K b - - 0 1", "side": "black", "hint": "The white king has one piece beside it. Put the queen where it touches every escape square at once.", "explanation": "Qf1 is mate: the queen covers g1 and g2, White's own rook on h2 blocks the last square, and the queen stands next to the king unprotected — but nothing can take her and survive the mate.", "steps": [{"move": "f7f1", "san": "Qf1#", "legal": ["h8g8", "h8h7", "c8g8", "c8f8", "c8e8", "c8d8", "c8b8", "c8a8", "c8c7", "c8c6", "c8c5", "c8c4", "c8c3", "c8c2", "f7g8", "f7f8", "f7e8", "f7e7", "f7d7", "f7c7", "f7b7", "f7a7", "f7g6", "f7f6", "f7e6", "f7f5", "f7d5", "f7f4", "f7c4", "f7f3", "f7b3", "f7f2", "f7a2", "f7f1", "g7g6", "e5e4", "g7g5"], "auto": false, "gives_check": true}]}, {"id": "T05", "level": "Beginner", "elo": 700, "theme": "Queen and rook together", "fen": "7k/3r4/3q1p2/5p1p/8/5P2/1P2P1Q1/6RK w - - 0 1", "side": "white", "hint": "The king is on h8 behind its pawns. Two of your pieces can cover every square around it.", "explanation": "Qg8 is mate. The rook on g1 protects the queen on g8, and the queen covers g7 and h7.", "steps": [{"move": "g2g8", "san": "Qg8#", "legal": ["g2g8", "g2g7", "g2g6", "g2g5", "g2g4", "g2h3", "g2g3", "g2h2", "g2f2", "g2f1", "g1f1", "g1e1", "g1d1", "g1c1", "g1b1", "g1a1", "f3f4", "e2e3", "b2b3", "e2e4", "b2b4"], "auto": false, "gives_check": true}]}, {"id": "T06", "level": "Beginner", "elo": 700, "theme": "Mate on the back rank", "fen": "7k/p5pr/8/5bpq/5PN1/Q6R/4P1P1/6K1 w - - 0 1", "side": "white", "hint": "The black king's own pawn and rook stand on g7 and h7. Which back-rank square does that leave?", "explanation": "Qf8 is mate: the queen reaches the back rank, g8 is covered by the queen, and g7 and h7 are blocked by Black's own pawn and rook.", "steps": [{"move": "a3f8", "san": "Qf8#", "legal": ["g4h6", "g4f6", "g4e5", "g4e3", "g4h2", "g4f2", "h3h5", "h3h4", "h3g3", "h3f3", "h3e3", "h3d3", "h3c3", "h3b3", "h3h2", "h3h1", "a3f8", "a3e7", "a3a7", "a3d6", "a3a6", "a3c5", "a3a5", "a3b4", "a3a4", "a3g3", "a3f3", "a3e3", "a3d3", "a3c3", "a3b3", "a3b2", "a3a2", "a3c1", "a3a1", "g1h2", "g1f2", "g1h1", "g1f1", "f4g5", "g2g3", "e2e3", "e2e4"], "auto": false, "gives_check": true}]}, {"id": "T07", "level": "Beginner", "elo": 700, "theme": "Queen mate in the corner", "fen": "7k/3q2pp/5p2/8/2B1r2Q/2P5/2KP3R/8 w - - 0 1", "side": "white", "hint": "A rook on the h-file and a bishop on the long diagonal both point at the king's corner.", "explanation": "Qxh7 is mate. The rook on h2 protects the queen, the bishop on c4 covers g8, and the pawn on g7 takes away the king's last square.", "steps": [{"move": "h4h7", "san": "Qxh7#", "legal": ["h4h7", "h4h6", "h4f6", "h4h5", "h4g5", "h4g4", "h4f4", "h4e4", "h4h3", "h4g3", "h4f2", "h4e1", "c4g8", "c4f7", "c4e6", "c4a6", "c4d5", "c4b5", "c4d3", "c4b3", "c4e2", "c4a2", "c4f1", "h2h3", "h2g2", "h2f2", "h2e2", "h2h1", "c2b3", "c2b2", "c2d1", "c2c1", "c2b1", "d2d3", "d2d4"], "auto": false, "gives_check": true}]}, {"id": "T08", "level": "Beginner", "elo": 750, "theme": "Two pieces on the back rank", "fen": "7k/7p/2q1rp2/2Q3Rp/4P3/6P1/4P1K1/8 w - - 0 1", "side": "white", "hint": "Two of your pieces already stare at the eighth rank. One square between g7 and g8 finishes it.", "explanation": "Qf8 is mate. The queen and the rook on g5 cover g7 and g8 together, the pawn on h7 blocks the king, and nothing can interpose.", "steps": [{"move": "c5f8", "san": "Qf8#", "legal": ["g5g8", "g5g7", "g5g6", "g5h5", "g5f5", "g5e5", "g5d5", "g5g4", "c5f8", "c5e7", "c5a7", "c5d6", "c5c6", "c5b6", "c5f5", "c5e5", "c5d5", "c5b5", "c5a5", "c5d4", "c5c4", "c5b4", "c5e3", "c5c3", "c5a3", "c5f2", "c5c2", "c5g1", "c5c1", "g2h3", "g2f3", "g2h2", "g2f2", "g2h1", "g2g1", "g2f1", "g3g4", "e2e3"], "auto": false, "gives_check": true}]}, {"id": "T09", "level": "Beginner", "elo": 800, "theme": "Hanging queen", "fen": "6n1/ppk5/p7/1QprN1p1/R1q1PP2/2P5/1P5P/7K w - - 0 1", "side": "white", "hint": "Before you play anything, count the defenders of every piece on the board. One of them has none.", "explanation": "Qxc4 wins a whole queen: nothing defends c4, and no black piece can recapture on the square.", "steps": [{"move": "b5c4", "san": "Qxc4", "legal": ["e5f7", "e5d7", "e5g6", "e5c6", "e5g4", "e5c4", "e5f3", "e5d3", "b5e8", "b5d7", "b5b7", "b5c6", "b5b6", "b5a6", "b5c5", "b5a5", "b5c4", "b5b4", "b5b3", "a4a6", "a4a5", "a4c4", "a4b4", "a4a3", "a4a2", "a4a1", "h1g2", "h1g1", "f4g5", "e4d5", "f4f5", "h2h3", "b2b3", "h2h4", "b2b4"], "auto": false, "gives_check": false}, {"move": "d5d1", "san": "Rd1+", "legal": [], "auto": true, "gives_check": true}, {"move": "h1g2", "san": "Kg2", "legal": ["h1g2", "c4f1"], "auto": false, "gives_check": false}]}, {"id": "T10", "level": "Beginner", "elo": 800, "theme": "Hanging queen", "fen": "8/1qp3k1/2p5/1QNpp3/3r1P1P/8/2B3PP/6K1 b - - 0 1", "side": "black", "hint": "The white queen has come too far forward. Is she defended?", "explanation": "Qxb5 wins the white queen: b5 is defended by nothing Black can reach, so the recapture never happens.", "steps": [{"move": "b7b5", "san": "Qxb5", "legal": ["g7h8", "g7g8", "g7f8", "g7f7", "g7h6", "g7f6", "b7c8", "b7b8", "b7a8", "b7a7", "b7b6", "b7a6", "b7b5", "d4f4", "d4e4", "d4c4", "d4b4", "d4a4", "d4d3", "d4d2", "d4d1", "c6b5", "e5f4", "e5e4"], "auto": false, "gives_check": false}, {"move": "c5e6", "san": "Ne6+", "legal": [], "auto": true, "gives_check": true}, {"move": "g7g8", "san": "Kg8", "legal": ["g7h8", "g7g8", "g7f7", "g7h6", "g7f6"], "auto": false, "gives_check": false}]}, {"id": "T11", "level": "Beginner", "elo": 800, "theme": "Hanging queen", "fen": "1k4r1/3pp2p/p4p2/1nq5/1R1QP2P/6P1/3P1NKP/8 w - - 0 1", "side": "white", "hint": "Two queens face each other. One of them is defended and the other is not.", "explanation": "Qxc5 wins the black queen for nothing: no black piece defends c5, and the exchange leaves White a whole queen up.", "steps": [{"move": "d4c5", "san": "Qxc5", "legal": ["d4d7", "d4f6", "d4d6", "d4e5", "d4d5", "d4c5", "d4c4", "d4e3", "d4d3", "d4c3", "d4b2", "d4a1", "b4b5", "b4c4", "b4a4", "b4b3", "b4b2", "b4b1", "g2h3", "g2f3", "g2h1", "g2g1", "g2f1", "f2g4", "f2h3", "f2d3", "f2h1", "f2d1", "h4h5", "e4e5", "g3g4", "h2h3", "d2d3"], "auto": false, "gives_check": false}, {"move": "d7d6", "san": "d6", "legal": [], "auto": true, "gives_check": false}, {"move": "c5b6", "san": "Qb6+", "legal": ["c5c8", "c5c7", "c5a7", "c5d6", "c5c6", "c5b6", "c5h5", "c5g5", "c5f5", "c5e5", "c5d5", "c5b5", "c5d4", "c5c4", "c5e3", "c5c3", "c5c2", "c5c1", "b4b5", "b4d4", "b4c4", "b4a4", "b4b3", "b4b2", "b4b1", "g2h3", "g2f3", "g2h1", "g2g1", "g2f1", "f2g4", "f2h3", "f2d3", "f2h1", "f2d1", "h4h5", "e4e5", "g3g4", "h2h3", "d2d3", "d2d4"], "auto": false, "gives_check": true}]}, {"id": "T12", "level": "Beginner", "elo": 800, "theme": "Pawn takes queen", "fen": "6rk/1n3p1p/6qp/p2p4/1Q1PR1PP/N5P1/PK6/8 b - - 0 1", "side": "black", "hint": "A pawn can be the strongest piece on the board when the queen stands in front of it.", "explanation": "axb4 wins the white queen with a pawn: b4 is undefended, and Black is a queen up for a pawn.", "steps": [{"move": "a5b4", "san": "axb4", "legal": ["h8g7", "g8f8", "g8e8", "g8d8", "g8c8", "g8b8", "g8a8", "g8g7", "b7d8", "b7d6", "b7c5", "g6g7", "g6f6", "g6e6", "g6d6", "g6c6", "g6b6", "g6a6", "g6h5", "g6g5", "g6f5", "g6g4", "g6e4", "d5e4", "a5b4", "f7f6", "h6h5", "a5a4", "f7f5"], "auto": false, "gives_check": false}, {"move": "e4f4", "san": "Rf4", "legal": [], "auto": true, "gives_check": false}, {"move": "b4a3", "san": "bxa3+", "legal": ["h8g7", "g8f8", "g8e8", "g8d8", "g8c8", "g8b8", "g8a8", "g8g7", "b7d8", "b7d6", "b7c5", "b7a5", "g6g7", "g6f6", "g6e6", "g6d6", "g6c6", "g6b6", "g6a6", "g6h5", "g6g5", "g6f5", "g6g4", "g6e4", "g6d3", "g6c2", "g6b1", "b4a3", "f7f6", "h6h5", "b4b3", "f7f5"], "auto": false, "gives_check": true}]}, {"id": "T13", "level": "Intermediate", "elo": 1050, "theme": "Sacrifice on f7", "fen": "5bk1/3p1p2/p7/1p1B1Q2/r2P4/6P1/5P2/6K1 w - - 0 1", "side": "white", "hint": "The bishop on d5 cuts the board in half. Start with the most forcing move, even if the queen can be taken.", "explanation": "1.Qxf7+ is the point: the bishop on d5 protects the queen on f7, so the king cannot take and must go to h8. 2.Qg8 is mate on the back rank.", "steps": [{"move": "f5f7", "san": "Qxf7+", "legal": ["f5h7", "f5f7", "f5d7", "f5g6", "f5f6", "f5e6", "f5h5", "f5g5", "f5e5", "f5g4", "f5f4", "f5e4", "f5h3", "f5f3", "f5d3", "f5c2", "f5b1", "d5a8", "d5f7", "d5b7", "d5e6", "d5c6", "d5e4", "d5c4", "d5f3", "d5b3", "d5g2", "d5a2", "d5h1", "g1h2", "g1g2", "g1h1", "g1f1", "g3g4", "f2f3", "f2f4"], "auto": false, "gives_check": true}, {"move": "g8h8", "san": "Kh8", "legal": [], "auto": true, "gives_check": false}, {"move": "f7g8", "san": "Qg8#", "legal": ["f7g8", "f7f8", "f7e8", "f7h7", "f7g7", "f7e7", "f7d7", "f7g6", "f7f6", "f7e6", "f7h5", "f7f5", "f7f4", "f7f3", "d5a8", "d5b7", "d5e6", "d5c6", "d5e4", "d5c4", "d5f3", "d5b3", "d5g2", "d5a2", "d5h1", "g1h2", "g1g2", "g1h1", "g1f1", "g3g4", "f2f3", "f2f4"], "auto": false, "gives_check": true}]}, {"id": "T14", "level": "Intermediate", "elo": 1050, "theme": "Rook mate on the back rank", "fen": "6k1/7p/4p3/2rq1R1p/P7/Q7/3B3P/1K6 w - - 0 1", "side": "white", "hint": "First drive the king into the corner, then look at the eighth rank.", "explanation": "1.Qg3+ forces the king to h8, the only square that is not attacked. 2.Rf8 is mate: the rook takes the back rank and the queen covers g7 and g8.", "steps": [{"move": "a3g3", "san": "Qg3+", "legal": ["f5f8", "f5f7", "f5f6", "f5h5", "f5g5", "f5e5", "f5d5", "f5f4", "f5f3", "f5f2", "f5f1", "a3c5", "a3b4", "a3h3", "a3g3", "a3f3", "a3e3", "a3d3", "a3c3", "a3b3", "a3b2", "a3a2", "a3c1", "a3a1", "d2h6", "d2g5", "d2a5", "d2f4", "d2b4", "d2e3", "d2c3", "d2e1", "d2c1", "b1b2", "b1a1", "a4a5", "h2h3", "h2h4"], "auto": false, "gives_check": true}, {"move": "g8h8", "san": "Kh8", "legal": [], "auto": true, "gives_check": false}, {"move": "f5f8", "san": "Rf8#", "legal": ["f5f8", "f5f7", "f5f6", "f5h5", "f5g5", "f5e5", "f5d5", "f5f4", "f5f3", "f5f2", "f5f1", "g3g8", "g3b8", "g3g7", "g3c7", "g3g6", "g3d6", "g3g5", "g3e5", "g3h4", "g3g4", "g3f4", "g3h3", "g3f3", "g3e3", "g3d3", "g3c3", "g3b3", "g3a3", "g3g2", "g3f2", "g3g1", "g3e1", "d2h6", "d2g5", "d2a5", "d2f4", "d2b4", "d2e3", "d2c3", "d2e1", "d2c1", "b1b2", "b1a1", "a4a5", "h2h3", "h2h4"], "auto": false, "gives_check": true}]}, {"id": "T15", "level": "Intermediate", "elo": 1100, "theme": "Rook check, queen mate", "fen": "1k6/8/3pq2p/2Q2p2/R1P2r2/8/6PP/1K6 w - - 0 1", "side": "white", "hint": "Give a check that takes a square away from the king instead of chasing it.", "explanation": "1.Rb4+ drives the king to a8, and the rook on b4 covers b7 and b8. 2.Qa5 is mate: the queen covers a7 while the rook seals the b-file.", "steps": [{"move": "a4b4", "san": "Rb4+", "legal": ["c5c8", "c5c7", "c5a7", "c5d6", "c5c6", "c5b6", "c5f5", "c5e5", "c5d5", "c5b5", "c5a5", "c5d4", "c5b4", "c5e3", "c5a3", "c5f2", "c5g1", "a4a8", "a4a7", "a4a6", "a4a5", "a4b4", "a4a3", "a4a2", "a4a1", "b1c2", "b1b2", "b1a2", "b1c1", "b1a1", "h2h3", "g2g3", "h2h4", "g2g4"], "auto": false, "gives_check": true}, {"move": "b8a8", "san": "Ka8", "legal": [], "auto": true, "gives_check": false}, {"move": "c5a5", "san": "Qa5#", "legal": ["c5c8", "c5c7", "c5a7", "c5d6", "c5c6", "c5b6", "c5f5", "c5e5", "c5d5", "c5b5", "c5a5", "c5d4", "c5e3", "c5f2", "c5g1", "b4b8", "b4b7", "b4b6", "b4b5", "b4a4", "b4b3", "b4b2", "b1c2", "b1b2", "b1a2", "b1c1", "b1a1", "h2h3", "g2g3", "h2h4", "g2g4"], "auto": false, "gives_check": true}]}, {"id": "T16", "level": "Intermediate", "elo": 1100, "theme": "Rook mate on the h-file", "fen": "6k1/6p1/2b1p3/1p3pB1/4r2Q/8/P1P2P2/7K b - - 0 1", "side": "black", "hint": "The white king is on the h-file with its queen in front of it. Take it with check and follow the file down.", "explanation": "1...Rxh4+ wins the queen with check and forces the king to g1. 2...Rh1 is mate: the rook lands next to the king, protected by the bishop on c6, and f1, f2 and g2 are covered.", "steps": [{"move": "e4h4", "san": "Rxh4+", "legal": ["g8f8", "g8f7", "c6e8", "c6a8", "c6d7", "c6b7", "c6d5", "e4e5", "e4h4", "e4g4", "e4f4", "e4d4", "e4c4", "e4b4", "e4a4", "e4e3", "e4e2", "e4e1", "g7g6", "e6e5", "f5f4", "b5b4"], "auto": false, "gives_check": true}, {"move": "h1g1", "san": "Kg1", "legal": [], "auto": true, "gives_check": false}, {"move": "h4h1", "san": "Rh1#", "legal": ["g8h8", "g8f8", "g8h7", "g8f7", "c6e8", "c6a8", "c6d7", "c6b7", "c6d5", "c6e4", "c6f3", "c6g2", "c6h1", "h4h8", "h4h7", "h4h6", "h4h5", "h4g4", "h4f4", "h4e4", "h4d4", "h4c4", "h4b4", "h4a4", "h4h3", "h4h2", "h4h1", "g7g6", "e6e5", "f5f4", "b5b4"], "auto": false, "gives_check": true}]}, {"id": "T17", "level": "Intermediate", "elo": 1150, "theme": "Deflect the defender", "fen": "7k/6rp/q1p5/4p2Q/P5P1/2P5/8/1K1R4 w - - 0 1", "side": "white", "hint": "The black rook is the only defender of the back rank. Force it to a square where it does nothing.", "explanation": "1.Rd8+ forces the rook to g8, the only block. 2.Qxe5 is mate: the queen covers g7 and h8 while the rook on d8 cuts the eighth rank.", "steps": [{"move": "d1d8", "san": "Rd8+", "legal": ["h5e8", "h5h7", "h5f7", "h5h6", "h5g6", "h5g5", "h5f5", "h5e5", "h5h4", "h5h3", "h5h2", "h5h1", "d1d8", "d1d7", "d1d6", "d1d5", "d1d4", "d1d3", "d1d2", "d1h1", "d1g1", "d1f1", "d1e1", "d1c1", "b1c2", "b1b2", "b1a2", "b1c1", "b1a1", "g4g5", "a4a5", "c3c4"], "auto": false, "gives_check": true}, {"move": "g7g8", "san": "Rg8", "legal": [], "auto": true, "gives_check": false}, {"move": "h5e5", "san": "Qxe5#", "legal": ["d8g8", "d8f8", "d8e8", "d8c8", "d8b8", "d8a8", "d8d7", "d8d6", "d8d5", "d8d4", "d8d3", "d8d2", "d8d1", "h5e8", "h5h7", "h5f7", "h5h6", "h5g6", "h5g5", "h5f5", "h5e5", "h5h4", "h5h3", "h5h2", "h5h1", "b1c2", "b1b2", "b1a2", "b1c1", "b1a1", "g4g5", "a4a5", "c3c4"], "auto": false, "gives_check": true}]}, {"id": "T18", "level": "Intermediate", "elo": 1150, "theme": "Queen mate with a knight behind it", "fen": "8/6k1/p1q5/4p1Np/b4P1r/5P2/2Q4P/6KR w - - 0 1", "side": "white", "hint": "The knight on g5 protects two squares next to the king — find the check that uses them.", "explanation": "1.Qh7+ forces the king to f8. 2.Qf7 is mate: the knight on g5 protects the queen on f7, and every square around the king is covered.", "steps": [{"move": "c2h7", "san": "Qh7+", "legal": ["g5h7", "g5f7", "g5e6", "g5e4", "g5h3", "c2h7", "c2g6", "c2c6", "c2f5", "c2c5", "c2e4", "c2c4", "c2a4", "c2d3", "c2c3", "c2b3", "c2g2", "c2f2", "c2e2", "c2d2", "c2b2", "c2a2", "c2d1", "c2c1", "c2b1", "g1g2", "g1f2", "g1f1", "f4e5", "f4f5", "h2h3"], "auto": false, "gives_check": true}, {"move": "g7f8", "san": "Kf8", "legal": [], "auto": true, "gives_check": false}, {"move": "h7f7", "san": "Qf7#", "legal": ["h7h8", "h7g8", "h7g7", "h7f7", "h7e7", "h7d7", "h7c7", "h7b7", "h7a7", "h7h6", "h7g6", "h7h5", "h7f5", "h7e4", "h7d3", "h7c2", "h7b1", "g5f7", "g5e6", "g5e4", "g5h3", "g1g2", "g1f2", "g1f1", "f4e5", "f4f5", "h2h3"], "auto": false, "gives_check": true}]}, {"id": "T19", "level": "Intermediate", "elo": 1200, "theme": "Queen check, rook mate", "fen": "8/2k3b1/4p2p/r1q1p3/1P1P1NQ1/8/2P5/1K2R3 b - - 0 1", "side": "black", "hint": "The white king has walked to b1. Give a check that pulls it into the corner of the board.", "explanation": "1...Qxb4+ forces Kc1, since the queen covers b1 and b2. 2...Ra1 is mate: the rook lands behind the king, the queen covers b1 and b2, and c2 is blocked by White's own pawn.", "steps": [{"move": "c5b4", "san": "Qxb4+", "legal": ["g7h8", "g7f8", "g7f6", "c7d8", "c7c8", "c7b8", "c7d7", "c7b7", "c7d6", "c7c6", "c7b6", "c5f8", "c5e7", "c5a7", "c5d6", "c5c6", "c5b6", "c5d5", "c5b5", "c5d4", "c5c4", "c5b4", "c5c3", "c5c2", "a5a8", "a5a7", "a5a6", "a5b5", "a5a4", "a5a3", "a5a2", "a5a1", "e5f4", "e5d4", "h6h5", "e5e4"], "auto": false, "gives_check": true}, {"move": "b1c1", "san": "Kc1", "legal": [], "auto": true, "gives_check": false}, {"move": "a5a1", "san": "Ra1#", "legal": ["g7h8", "g7f8", "g7f6", "c7d8", "c7c8", "c7b8", "c7d7", "c7b7", "c7d6", "c7c6", "c7b6", "a5a8", "a5a7", "a5a6", "a5d5", "a5c5", "a5b5", "a5a4", "a5a3", "a5a2", "a5a1", "b4f8", "b4b8", "b4e7", "b4b7", "b4d6", "b4b6", "b4c5", "b4b5", "b4d4", "b4c4", "b4a4", "b4c3", "b4b3", "b4a3", "b4d2", "b4b2", "b4e1", "b4b1", "e5f4", "e5d4", "h6h5", "e5e4"], "auto": false, "gives_check": true}]}, {"id": "T20", "level": "Intermediate", "elo": 1200, "theme": "Make it block, then take it", "fen": "1k6/1pp5/1q6/3Q1pb1/R1P2r2/8/2K1P1P1/2N5 w - - 0 1", "side": "white", "hint": "Only one black piece can block the back rank. Force it there and remove it.", "explanation": "1.Qg8+ forces the bishop to d8, the only block. 2.Qxd8 is mate: the queen covers a8 and c8 and the rook on a4 covers a7 and a8.", "steps": [{"move": "d5g8", "san": "Qg8+", "legal": ["d5g8", "d5d8", "d5f7", "d5d7", "d5b7", "d5e6", "d5d6", "d5c6", "d5f5", "d5e5", "d5c5", "d5b5", "d5a5", "d5e4", "d5d4", "d5f3", "d5d3", "d5d2", "d5d1", "a4a8", "a4a7", "a4a6", "a4a5", "a4b4", "a4a3", "a4a2", "a4a1", "c2d3", "c2c3", "c2d2", "c2d1", "c1d3", "c1b3", "c1a2", "c4c5", "g2g3", "e2e3", "g2g4", "e2e4"], "auto": false, "gives_check": true}, {"move": "g5d8", "san": "Bd8", "legal": [], "auto": true, "gives_check": false}, {"move": "g8d8", "san": "Qxd8#", "legal": ["g8h8", "g8f8", "g8e8", "g8d8", "g8h7", "g8g7", "g8f7", "g8g6", "g8e6", "g8g5", "g8d5", "g8g4", "g8g3", "a4a8", "a4a7", "a4a6", "a4a5", "a4b4", "a4a3", "a4a2", "a4a1", "c2d3", "c2c3", "c2d2", "c2d1", "c1d3", "c1b3", "c1a2", "c4c5", "g2g3", "e2e3", "g2g4", "e2e4"], "auto": false, "gives_check": true}]}, {"id": "T21", "level": "Intermediate", "elo": 1200, "theme": "Rook sacrifice on b7", "fen": "1k3q2/1b6/4pp2/pRN5/4P1r1/3Q2P1/2K4P/8 w - - 0 1", "side": "white", "hint": "The bishop on b7 holds Black's position together. Take it with check and the queen arrives.", "explanation": "1.Rxb7+ forces Kc8. 2.Qd7 is mate: the queen covers c7 and d8, the rook on b7 covers b8 and c7, and the knight on c5 covers d7.", "steps": [{"move": "b5b7", "san": "Rxb7+", "legal": ["c5d7", "c5b7", "c5e6", "c5a6", "c5a4", "c5b3", "b5b7", "b5b6", "b5a5", "b5b4", "b5b3", "b5b2", "b5b1", "d3d8", "d3d7", "d3d6", "d3d5", "d3d4", "d3c4", "d3f3", "d3e3", "d3c3", "d3b3", "d3a3", "d3e2", "d3d2", "d3f1", "d3d1", "c2c3", "c2b3", "c2d2", "c2b2", "c2d1", "c2c1", "c2b1", "e4e5", "h2h3", "h2h4"], "auto": false, "gives_check": true}, {"move": "b8c8", "san": "Kc8", "legal": [], "auto": true, "gives_check": false}, {"move": "d3d7", "san": "Qd7#", "legal": ["b7b8", "b7h7", "b7g7", "b7f7", "b7e7", "b7d7", "b7c7", "b7a7", "b7b6", "b7b5", "b7b4", "b7b3", "b7b2", "b7b1", "c5d7", "c5e6", "c5a6", "c5a4", "c5b3", "d3d8", "d3d7", "d3d6", "d3a6", "d3d5", "d3b5", "d3d4", "d3c4", "d3f3", "d3e3", "d3c3", "d3b3", "d3a3", "d3e2", "d3d2", "d3f1", "d3d1", "c2c3", "c2b3", "c2d2", "c2b2", "c2d1", "c2c1", "c2b1", "e4e5", "h2h3", "h2h4"], "auto": false, "gives_check": true}]}, {"id": "T30", "level": "Intermediate", "elo": 1250, "theme": "Rook check, queen mate on d1", "fen": "b5k1/8/p7/2prpN2/q1R5/7P/1P1P4/3Q3K b - - 0 1", "side": "black", "hint": "Take the pawn that shields the white king with check, then look at the d-file.", "explanation": "1...Rxd2+ forces the king to g1. 2...Qxd1 is mate: the queen covers f1 and h1, the rook on d2 covers f2 and h2, and the bishop on a8 covers g2.", "steps": [{"move": "d5d2", "san": "Rxd2+", "legal": ["g8h8", "g8f8", "g8h7", "g8f7", "a8b7", "a8c6", "d5d8", "d5d7", "d5d6", "d5d4", "d5d3", "d5d2", "a4e8", "a4d7", "a4c6", "a4b5", "a4a5", "a4c4", "a4b4", "a4b3", "a4a3", "a4c2", "a4a2", "a4d1", "a4a1", "a6a5", "e5e4"], "auto": false, "gives_check": true}, {"move": "h1g1", "san": "Kg1", "legal": [], "auto": true, "gives_check": false}, {"move": "a4d1", "san": "Qxd1#", "legal": ["g8h8", "g8f8", "g8h7", "g8f7", "a8b7", "a8c6", "a8d5", "a8e4", "a8f3", "a8g2", "a8h1", "a4e8", "a4d7", "a4c6", "a4b5", "a4a5", "a4c4", "a4b4", "a4b3", "a4a3", "a4c2", "a4a2", "a4d1", "a4a1", "d2d8", "d2d7", "d2d6", "d2d5", "d2d4", "d2d3", "d2h2", "d2g2", "d2f2", "d2e2", "d2c2", "d2b2", "d2d1", "a6a5", "e5e4"], "auto": false, "gives_check": true}]}, {"id": "T22", "level": "Advanced", "elo": 1350, "theme": "Queen sacrifice on f2", "fen": "1k3r2/4p1p1/pq6/R3b3/6PN/2PQ4/2P3K1/8 b - - 0 1", "side": "black", "hint": "The white king is on the h-file after your check. Find the square where the queen is protected and the king has nothing.", "explanation": "1...Qf2+ drives the king to h3, where the bishop on e5 protects the queen on h2. 2...Qh2 is mate: g2, g3 and h1 are covered by the queen and the bishop, and g4 and h4 are blocked by White's own pieces.", "steps": [{"move": "b6f2", "san": "Qf2+", "legal": ["f8h8", "f8g8", "f8e8", "f8d8", "f8c8", "f8f7", "f8f6", "f8f5", "f8f4", "f8f3", "f8f2", "f8f1", "b8c8", "b8a8", "b8c7", "b8b7", "b8a7", "b6d8", "b6c7", "b6b7", "b6a7", "b6h6", "b6g6", "b6f6", "b6e6", "b6d6", "b6c6", "b6c5", "b6b5", "b6a5", "b6d4", "b6b4", "b6e3", "b6b3", "b6f2", "b6b2", "b6g1", "b6b1", "e5c7", "e5f6", "e5d6", "e5f4", "e5d4", "e5g3", "e5c3", "e5h2", "g7g6", "e7e6", "g7g5"], "auto": false, "gives_check": true}, {"move": "g2h3", "san": "Kh3", "legal": [], "auto": true, "gives_check": false}, {"move": "f2h2", "san": "Qh2#", "legal": ["f8h8", "f8g8", "f8e8", "f8d8", "f8c8", "f8f7", "f8f6", "f8f5", "f8f4", "f8f3", "b8c8", "b8a8", "b8c7", "b8b7", "b8a7", "e5c7", "e5f6", "e5d6", "e5f4", "e5d4", "e5g3", "e5c3", "e5h2", "f2f7", "f2a7", "f2f6", "f2b6", "f2f5", "f2c5", "f2h4", "f2f4", "f2d4", "f2g3", "f2f3", "f2e3", "f2h2", "f2g2", "f2e2", "f2d2", "f2c2", "f2g1", "f2f1", "f2e1", "g7g6", "e7e6", "g7g5"], "auto": false, "gives_check": true}]}, {"id": "T23", "level": "Advanced", "elo": 1350, "theme": "Rook sacrifice on b1", "fen": "1k6/6p1/1rpp4/4R3/5q1Q/6P1/6PB/6K1 b - - 0 1", "side": "black", "hint": "Every white piece is defending something. Take away the defender of the first rank.", "explanation": "1...Rb1+ forces Re1, the only block. 2...Rxe1 is mate: the rook lands on e1 protected by the queen on f4, and f1, f2 and h1 are covered by the queen and the rook.", "steps": [{"move": "b6b1", "san": "Rb1+", "legal": ["b8c8", "b8a8", "b8c7", "b8b7", "b8a7", "b6b7", "b6a6", "b6b5", "b6b4", "b6b3", "b6b2", "b6b1", "f4f8", "f4f7", "f4h6", "f4f6", "f4g5", "f4f5", "f4e5", "f4h4", "f4g4", "f4e4", "f4d4", "f4c4", "f4b4", "f4a4", "f4g3", "f4f3", "f4e3", "f4f2", "f4d2", "f4f1", "f4c1", "d6e5", "g7g6", "d6d5", "c6c5", "g7g5"], "auto": false, "gives_check": true}, {"move": "e5e1", "san": "Re1", "legal": [], "auto": true, "gives_check": false}, {"move": "b1e1", "san": "Rxe1#", "legal": ["b8c8", "b8a8", "b8c7", "b8b7", "b8a7", "f4f8", "f4f7", "f4h6", "f4f6", "f4g5", "f4f5", "f4e5", "f4h4", "f4g4", "f4e4", "f4d4", "f4c4", "f4b4", "f4a4", "f4g3", "f4f3", "f4e3", "f4f2", "f4d2", "f4f1", "f4c1", "b1b7", "b1b6", "b1b5", "b1b4", "b1b3", "b1b2", "b1e1", "b1d1", "b1c1", "b1a1", "g7g6", "d6d5", "c6c5", "g7g5"], "auto": false, "gives_check": true}]}, {"id": "T24", "level": "Advanced", "elo": 1400, "theme": "Rook check, queen takes the corner", "fen": "6k1/p6p/2r5/p3p3/2R2q2/2P5/P5P1/1R4BK b - - 0 1", "side": "black", "hint": "The white king is on h1 with a pawn shielding g2. Break the shield with a check.", "explanation": "1...Rh6+ forces the bishop to h2 — the only block. 2...Qxh2 is mate: the queen takes the bishop, the rook on h6 protects her, and g1 is covered by the queen while g2 is blocked by White's own pawn.", "steps": [{"move": "c6h6", "san": "Rh6+", "legal": ["g8h8", "g8f8", "g8g7", "g8f7", "c6c8", "c6c7", "c6h6", "c6g6", "c6f6", "c6e6", "c6d6", "c6b6", "c6a6", "c6c5", "c6c4", "f4f8", "f4f7", "f4h6", "f4f6", "f4g5", "f4f5", "f4h4", "f4g4", "f4e4", "f4d4", "f4c4", "f4g3", "f4f3", "f4e3", "f4h2", "f4f2", "f4d2", "f4f1", "f4c1", "h7h6", "a7a6", "e5e4", "a5a4", "h7h5"], "auto": false, "gives_check": true}, {"move": "g1h2", "san": "Bh2", "legal": [], "auto": true, "gives_check": false}, {"move": "f4h2", "san": "Qxh2#", "legal": ["g8h8", "g8f8", "g8g7", "g8f7", "h6g6", "h6f6", "h6e6", "h6d6", "h6c6", "h6b6", "h6a6", "h6h5", "h6h4", "h6h3", "h6h2", "f4f8", "f4f7", "f4f6", "f4g5", "f4f5", "f4h4", "f4g4", "f4e4", "f4d4", "f4c4", "f4g3", "f4f3", "f4e3", "f4h2", "f4f2", "f4d2", "f4f1", "f4c1", "a7a6", "e5e4", "a5a4"], "auto": false, "gives_check": true}]}, {"id": "T25", "level": "Advanced", "elo": 1400, "theme": "Queen sacrifice on f8", "fen": "7k/2p5/6p1/4p3/qQ1r1R2/6P1/1P4KP/8 w - - 0 1", "side": "white", "hint": "The black queen is the only piece that can defend the eighth rank. Remove it with check.", "explanation": "1.Qf8+ wins the queen with check and drives the king to h7. 2.Rf7 is mate: the rook covers f7 and g7, and the queen on f8 covers g8, h6 and h8.", "steps": [{"move": "b4f8", "san": "Qf8+", "legal": ["f4f8", "f4f7", "f4f6", "f4f5", "f4h4", "f4g4", "f4e4", "f4d4", "f4f3", "f4f2", "f4f1", "b4f8", "b4b8", "b4e7", "b4b7", "b4d6", "b4b6", "b4c5", "b4b5", "b4a5", "b4d4", "b4c4", "b4a4", "b4c3", "b4b3", "b4a3", "b4d2", "b4e1", "g2h3", "g2f3", "g2f2", "g2h1", "g2g1", "g2f1", "g3g4", "h2h3", "b2b3", "h2h4"], "auto": false, "gives_check": true}, {"move": "h8h7", "san": "Kh7", "legal": [], "auto": true, "gives_check": false}, {"move": "f4f7", "san": "Rf7#", "legal": ["f8h8", "f8g8", "f8e8", "f8d8", "f8c8", "f8b8", "f8a8", "f8g7", "f8f7", "f8e7", "f8h6", "f8f6", "f8d6", "f8f5", "f8c5", "f8b4", "f8a3", "f4f7", "f4f6", "f4f5", "f4h4", "f4g4", "f4e4", "f4d4", "f4f3", "f4f2", "f4f1", "g2h3", "g2f3", "g2f2", "g2h1", "g2g1", "g2f1", "g3g4", "h2h3", "b2b3", "h2h4", "b2b4"], "auto": false, "gives_check": true}]}, {"id": "T26", "level": "Advanced", "elo": 1450, "theme": "Rook check, queen on d5", "fen": "1r6/p1k4q/p6p/8/7P/5R2/3QPB2/7K w - - 0 1", "side": "white", "hint": "A check on the third rank pushes the king onto a square where your queen arrives with mate.", "explanation": "1.Rc3+ forces Kb7. 2.Qd5 is mate: the queen covers a8, c6 and c7, the rook on c3 covers c7 and c8, and the bishop on f2 covers b6, while a6, a7 and b8 are blocked by Black's own pieces.", "steps": [{"move": "f3c3", "san": "Rc3+", "legal": ["f3f8", "f3f7", "f3f6", "f3f5", "f3f4", "f3h3", "f3g3", "f3e3", "f3d3", "f3c3", "f3b3", "f3a3", "f2a7", "f2b6", "f2c5", "f2d4", "f2g3", "f2e3", "f2g1", "f2e1", "d2d8", "d2d7", "d2h6", "d2d6", "d2g5", "d2d5", "d2a5", "d2f4", "d2d4", "d2b4", "d2e3", "d2d3", "d2c3", "d2c2", "d2b2", "d2a2", "d2e1", "d2d1", "d2c1", "h1h2", "h1g2", "h1g1", "h4h5", "e2e3", "e2e4"], "auto": false, "gives_check": true}, {"move": "c7b7", "san": "Kb7", "legal": [], "auto": true, "gives_check": false}, {"move": "d2d5", "san": "Qd5#", "legal": ["c3c8", "c3c7", "c3c6", "c3c5", "c3c4", "c3h3", "c3g3", "c3f3", "c3e3", "c3d3", "c3b3", "c3a3", "c3c2", "c3c1", "f2a7", "f2b6", "f2c5", "f2d4", "f2g3", "f2e3", "f2g1", "f2e1", "d2d8", "d2d7", "d2h6", "d2d6", "d2g5", "d2d5", "d2f4", "d2d4", "d2e3", "d2d3", "d2c2", "d2b2", "d2a2", "d2e1", "d2d1", "d2c1", "h1h2", "h1g2", "h1g1", "h4h5", "e2e3", "e2e4"], "auto": false, "gives_check": true}]}, {"id": "T27", "level": "Advanced", "elo": 1450, "theme": "Rook check, take the blocker", "fen": "7k/pp1p3p/3q3r/8/1P5P/P2BR3/6R1/7K w - - 0 1", "side": "white", "hint": "The only defence is a block on the eighth rank. Take the blocker with mate.", "explanation": "1.Re8+ forces Qf8, the only block. 2.Rxf8 is mate: the rook takes the queen, the rook on g2 protects f8 and covers g8, and h7 is blocked by its own pawn.", "steps": [{"move": "e3e8", "san": "Re8+", "legal": ["e3e8", "e3e7", "e3e6", "e3e5", "e3e4", "e3h3", "e3g3", "e3f3", "e3e2", "e3e1", "d3h7", "d3g6", "d3a6", "d3f5", "d3b5", "d3e4", "d3c4", "d3e2", "d3c2", "d3f1", "d3b1", "g2g8", "g2g7", "g2g6", "g2g5", "g2g4", "g2g3", "g2h2", "g2f2", "g2e2", "g2d2", "g2c2", "g2b2", "g2a2", "g2g1", "h1g1", "h4h5", "b4b5", "a3a4"], "auto": false, "gives_check": true}, {"move": "d6f8", "san": "Qf8", "legal": [], "auto": true, "gives_check": false}, {"move": "e8f8", "san": "Rxf8#", "legal": ["e8f8", "e8d8", "e8c8", "e8b8", "e8a8", "e8e7", "e8e6", "e8e5", "e8e4", "e8e3", "e8e2", "e8e1", "d3h7", "d3g6", "d3a6", "d3f5", "d3b5", "d3e4", "d3c4", "d3e2", "d3c2", "d3f1", "d3b1", "g2g8", "g2g7", "g2g6", "g2g5", "g2g4", "g2g3", "g2h2", "g2f2", "g2e2", "g2d2", "g2c2", "g2b2", "g2a2", "g2g1", "h1h2", "h1g1", "h4h5", "b4b5", "a3a4"], "auto": false, "gives_check": true}]}, {"id": "T28", "level": "Advanced", "elo": 1450, "theme": "Queen sacrifice on h6", "fen": "5r1k/1bp5/7p/3pq3/6P1/N5P1/1P1Q4/1K3R2 w - - 0 1", "side": "white", "hint": "The pawn on h7 is the shield. Take it with the queen and follow with the rook.", "explanation": "1.Qxh6+ forces the king to g8. 2.Rxf8 is mate: the rook takes the bishop on f8 protected by the queen on h6, and f7, g7, h7 and h8 are all covered.", "steps": [{"move": "d2h6", "san": "Qxh6+", "legal": ["a3b5", "a3c4", "a3c2", "d2h6", "d2g5", "d2d5", "d2a5", "d2f4", "d2d4", "d2b4", "d2e3", "d2d3", "d2c3", "d2h2", "d2g2", "d2f2", "d2e2", "d2c2", "d2e1", "d2d1", "d2c1", "f1f8", "f1f7", "f1f6", "f1f5", "f1f4", "f1f3", "f1f2", "f1h1", "f1g1", "f1e1", "f1d1", "f1c1", "b1c2", "b1a2", "b1c1", "b1a1", "g4g5", "b2b3", "b2b4"], "auto": false, "gives_check": true}, {"move": "h8g8", "san": "Kg8", "legal": [], "auto": true, "gives_check": false}, {"move": "f1f8", "san": "Rxf8#", "legal": ["h6h8", "h6f8", "h6h7", "h6g7", "h6g6", "h6f6", "h6e6", "h6d6", "h6c6", "h6b6", "h6a6", "h6h5", "h6g5", "h6h4", "h6f4", "h6h3", "h6e3", "h6h2", "h6d2", "h6h1", "h6c1", "a3b5", "a3c4", "a3c2", "f1f8", "f1f7", "f1f6", "f1f5", "f1f4", "f1f3", "f1f2", "f1h1", "f1g1", "f1e1", "f1d1", "f1c1", "b1c2", "b1a2", "b1c1", "b1a1", "g4g5", "b2b3", "b2b4"], "auto": false, "gives_check": true}]}, {"id": "T29", "level": "Advanced", "elo": 1500, "theme": "Queen check, queen mate", "fen": "8/2p1r1kp/7p/2q1b3/PN5P/8/2P4Q/1KR5 b - - 0 1", "side": "black", "hint": "The white king is on b1 behind its own rook. Find the check that drives it to a2.", "explanation": "1...Qxb4+ wins the knight with check and forces Ka2. 2...Qb2 is mate: the bishop on e5 protects the queen, and a1, a3, b1 and b3 are covered by her.", "steps": [{"move": "c5b4", "san": "Qxb4+", "legal": ["g7h8", "g7g8", "g7f8", "g7f7", "g7g6", "g7f6", "e7e8", "e7f7", "e7d7", "e7e6", "e5f6", "e5d6", "e5f4", "e5d4", "e5g3", "e5c3", "e5h2", "e5b2", "e5a1", "c5a7", "c5d6", "c5c6", "c5b6", "c5d5", "c5b5", "c5a5", "c5d4", "c5c4", "c5b4", "c5e3", "c5c3", "c5f2", "c5c2", "c5g1", "c7c6", "h6h5"], "auto": false, "gives_check": true}, {"move": "b1a2", "san": "Ka2", "legal": [], "auto": true, "gives_check": false}, {"move": "b4b2", "san": "Qb2#", "legal": ["g7h8", "g7g8", "g7f8", "g7f7", "g7g6", "g7f6", "e7e8", "e7f7", "e7d7", "e7e6", "e5f6", "e5d6", "e5f4", "e5d4", "e5g3", "e5c3", "e5h2", "e5b2", "e5a1", "b4b8", "b4b7", "b4d6", "b4b6", "b4c5", "b4b5", "b4a5", "b4h4", "b4g4", "b4f4", "b4e4", "b4d4", "b4c4", "b4a4", "b4c3", "b4b3", "b4a3", "b4d2", "b4b2", "b4e1", "b4b1", "c7c6", "h6h5", "c7c5"], "auto": false, "gives_check": true}]}];
+window.__PUZZLES__ = PUZZLES;
+window.__dbg = () => ({idx, step, fen: stepFen(), msg: document.getElementById('msg').textContent, solved});
+const KEY = 'chess-trainer-v1';
+let state = JSON.parse(localStorage.getItem(KEY) || '{}');
+state.rating = state.rating || 800;
+state.results = state.results || {};
+let idx = 0, step = 0, sel = null, solved = false, wrong = 0, flip = false, levelFilter = 'All';
+
+function byFilter(){ return PUZZLES.filter(p => levelFilter === 'All' || p.level === levelFilter); }
+function cur(){ const list = byFilter(); return list[Math.min(idx, list.length - 1)]; }
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+const boardEl = document.getElementById('board');
+
+function draw(last, hl){
+  const p = cur();
+  flip = p.side === 'black';
+  renderBoard(boardEl, p.fen, {flip: flip, last: last, hl: hl});
+  // pieces need to be placed on the right squares after each move: re-render from step fen
+}
+
+function stepFen(){
+  const p = cur();
+  let fen = p.fen;
+  for (let i = 0; i < step; i++){
+    fen = applyUci(fen, p.steps[i].move);
+  }
+  return fen;
+}
+function applyUci(fen, uci){
+  // minimal FEN editor: move the piece, handle capture only (no castling/promotion in these lines)
+  const parts = fen.split(' ');
+  const rows = parts[0].split('/').map(r => r);
+  const board = [];
+  rows.forEach((row, ri) => {
+    let file = 0; const line = [];
+    for (const ch of row){
+      if (/\d/.test(ch)){ for (let k=0;k<+ch;k++){ line.push(''); file++; } }
+      else { line.push(ch); file++; }
+    }
+    board.push(line);
+  });
+  const f1 = 'abcdefgh'.indexOf(uci[0]), r1 = +uci[1] - 1;
+  const f2 = 'abcdefgh'.indexOf(uci[2]), r2 = +uci[3] - 1;
+  let piece = board[7 - r1][f1];
+  board[7 - r1][f1] = '';
+  board[7 - r2][f2] = piece;
+  const fenRows = board.map(line => {
+    let out = '', empty = 0;
+    line.forEach(ch => { if (ch === '') empty++; else { if (empty){ out += empty; empty = 0; } out += ch; } });
+    if (empty) out += empty;
+    return out;
+  });
+  parts[0] = fenRows.join('/');
+  parts[1] = parts[1] === 'w' ? 'b' : 'w';
+  return parts.join(' ');
+}
+
+function drawBoard(last){
+  const p = cur();
+  const fen = stepFen();
+  renderBoard(boardEl, fen, {flip: flip, last: last});
+  const tag = document.getElementById('turn');
+  if (tag){
+    const wol = step % 2 === 0 ? p.side : (p.side === 'white' ? 'black' : 'white');
+    tag.textContent = (step % 2 === 0)
+      ? (p.side === 'white' ? 'White to move' : 'Black to move')
+      : (p.side === 'white' ? 'Black replies…' : 'White replies…');
+  }
+}
+
+function resetPuzzle(keepIdx){
+  const p = cur();
+  step = 0; sel = null; solved = false; wrong = 0; flip = p.side === 'black';
+  drawBoard(null);
+  document.getElementById('msg').textContent = '';
+  document.getElementById('msg').className = 'msg';
+  document.getElementById('hintbox').style.display = 'none';
+  document.getElementById('expl').style.display = 'none';
+  document.getElementById('expl').open = false;
+  document.getElementById('expltext').textContent = p.explanation;
+  document.getElementById('expl').style.display = 'none';
+  document.getElementById('nextbtn').disabled = true;
+  document.querySelectorAll('.sq').forEach(s => s.classList.remove('sel'));
+  document.getElementById('meta').textContent = p.id + ' · ' + p.theme + ' · ' + p.level + ' · about ' + p.elo;
+  document.getElementById('hinttext').textContent = p.hint;
+  updateStats();
+  progressBar();
+}
+
+function progressBar(){
+  const list = byFilter();
+  const done = list.filter(p => state.results[p.id] && state.results[p.id].solved).length;
+  const bar = document.getElementById('bar');
+  bar.value = done; bar.max = list.length;
+  document.getElementById('count').textContent = done + ' / ' + list.length + ' solved';
+}
+
+function updateStats(){
+  const res = Object.values(state.results);
+  const solvedCount = res.filter(r => r.solved).length;
+  const attempts = res.reduce((a, r) => a + (r.wrong || 0) + (r.solved ? 1 : 0), 0);
+  const right = res.filter(r => r.solved && (!r.wrong || r.wrong === 0)).length;
+  const acc = attempts ? Math.round(100 * right / Math.max(1, solvedCount)) : 0;
+  document.getElementById('elo').textContent = Math.round(state.rating);
+  document.getElementById('acc').textContent = solvedCount ? acc + '%' : '—';
+  document.getElementById('solved').textContent = solvedCount;
+}
+
+function expected(rating, puzzle){ return 1 / (1 + Math.pow(10, (puzzle - rating) / 400)); }
+
+function onSquare(ev){
+  if (solved) return;
+  const sq = ev.currentTarget.dataset.sq | 0;
+  const p = cur();
+  const st = p.steps[step];
+  if (!st || st.auto) return;
+  const piece = pieceAt(stepFen(), sq);
+  if (sel === null){
+    if (!piece) return;                              // empty square: nothing to pick up
+    const white = piece === piece.toUpperCase();
+    if ((p.side === 'white') !== white) return;      // not the solver's piece
+    sel = sq;
+    document.querySelectorAll('.sq').forEach(s => s.classList.toggle('sel', +s.dataset.sq === sq));
+    return;
+  }
+  const from = sel, to = sq;
+  sel = null;
+  document.querySelectorAll('.sq').forEach(s => s.classList.remove('sel'));
+  const uci = squareName(from) + squareName(to);
+  const msg = document.getElementById('msg');
+  if (uci === st.move){
+    applyStep(st, uci);
+  } else if (st.legal.includes(uci)){
+    wrong++;
+    record(false);
+    msg.className = 'msg bad';
+    msg.innerHTML = '<b>Legal, but not the move.</b> ' + (wrong >= 2 ? 'Read the hint below.' : 'There is something stronger — count the threats.');
+    if (wrong >= 2) document.getElementById('hintbox').style.display = 'block';
+  } else {
+    msg.className = 'msg bad';
+    msg.textContent = 'That piece cannot go there.';
+  }
+}
+
+function pieceAt(fen, sq){
+  const f = sq % 8, r = Math.floor(sq / 8);
+  const rows = fen.split(' ')[0].split('/');
+  const row = rows[7 - r];
+  let file = 0;
+  for (const ch of row){
+    if (/\d/.test(ch)) file += +ch;
+    else { if (file === f) return ch; file++; }
+  }
+  return '';
+}
+
+function applyStep(st, uci){
+  const last = [uci.slice(0,2), uci.slice(2,4)].map(s => 'abcdefgh'.indexOf(s[0]) + (+s[1]-1)*8);
+  step++;
+  drawBoard(last);
+  const p = cur();
+  const next = p.steps[step];
+  const msg = document.getElementById('msg');
+  if (!next){
+    finish(true);
+    return;
+  }
+  if (next.auto){
+    msg.className = 'msg';
+    msg.textContent = st.san + ' — ' + (p.side === 'white' ? 'Black replies ' : 'White replies ') + next.san;
+    setTimeout(() => {
+      const l2 = [next.move.slice(0,2), next.move.slice(2,4)].map(s => 'abcdefgh'.indexOf(s[0]) + (+s[1]-1)*8);
+      step++;
+      drawBoard(l2);
+      const after = cur().steps[step];
+      if (!after){ finish(true); }
+    }, 550);
+  } else {
+    msg.className = 'msg good';
+    msg.innerHTML = '<b>' + st.san + '</b> — good. Now finish it.';
+  }
+}
+
+function finish(ok){
+  const p = cur();
+  solved = true;
+  const msg = document.getElementById('msg');
+  if (ok){
+    msg.className = 'msg good';
+    msg.innerHTML = '<b>' + p.id + ' solved.</b> ' + p.explanation;
+    record(true);
+    document.getElementById('nextbtn').disabled = false;
+    state.rating = Math.round(state.rating + 26 * (1 - expected(state.rating, p.elo)));
+    save(); updateStats(); progressBar();
+  }
+}
+
+function record(win){
+  const p = cur();
+  const r = state.results[p.id] || {solved: false, wrong: 0};
+  r.wrong = (r.wrong || 0) + (win ? 0 : 1);
+  if (win) r.solved = true;
+  state.results[p.id] = r;
+  save();
+}
+
+document.getElementById('board').addEventListener('click', ev => {
+  const sq = ev.target.closest('.sq');
+  if (sq) onSquare({currentTarget: sq});
+});
+document.getElementById('hintbtn').onclick = () => {
+  document.getElementById('hintbox').style.display = 'block';
+  wrong = Math.max(wrong, 1);
+};
+document.getElementById('resetbtn').onclick = () => resetPuzzle();
+document.getElementById('nextbtn').onclick = () => {
+  idx = Math.min(idx + 1, byFilter().length - 1);
+  resetPuzzle();
+};
+document.getElementById('prevbtn').onclick = () => {
+  idx = Math.max(idx - 1, 0);
+  resetPuzzle();
+};
+document.getElementById('theme').onclick = () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+};
+document.querySelectorAll('[data-level]').forEach(btn => {
+  btn.onclick = () => {
+    levelFilter = btn.dataset.level;
+    document.querySelectorAll('[data-level]').forEach(b => b.classList.toggle('on', b === btn));
+    idx = 0; resetPuzzle();
+  };
+});
+document.getElementById('resetall').onclick = () => {
+  if (!confirm('Reset your score and the answers you have solved?')) return;
+  state = {rating: 800, results: {}}; save(); idx = 0; resetPuzzle();
+};
+resetPuzzle();
+</script>
