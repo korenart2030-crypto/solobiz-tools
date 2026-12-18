@@ -102,6 +102,8 @@ window.MONETIZE = {
       "cert-realtor": [{ label: "수험용 계산기", q: "수험용 계산기" }, { label: "법전", q: "법전" }, { label: "독서대", q: "독서대" }],
       "janggi": [{ label: "원목 장기판 세트", q: "원목 장기판 세트" }, { label: "장기 입문서", q: "장기 입문서" }, { label: "아날로그 타이머", q: "아날로그 타이머" }],
       "jeonse": [{ label: "임대차·전세 법률 도서", q: "전세사기 예방 책" }, { label: "문서 정리 파일", q: "문서 정리 파일" }, { label: "서류 보관함", q: "서류 보관함" }],
+      "realestate": [{ label: "임대차·전세 법률 도서", q: "전세사기 예방 책" }, { label: "주택임대차보호법 해설서", q: "주택임대차보호법" }, { label: "내용증명 우편 봉투", q: "내용증명 우편 봉투" }, { label: "서류 보관함", q: "서류 보관함" }],
+      "legal": [{ label: "생활법률 안내서", q: "생활법률 책" }, { label: "문서 정리 파일", q: "문서 정리 파일" }, { label: "서류 보관함", q: "서류 보관함" }],
       "cert-safety": [{ label: "공학용 계산기", q: "카시오 공학용 계산기" }, { label: "수험용 계산기", q: "수험용 계산기" }, { label: "독서대", q: "독서대" }, { label: "무선 이어폰(암기 MP3)", q: "블루투스 이어폰" }],
       "cert-accounting": [{ label: "무선 계산기", q: "무선 계산기" }, { label: "독서대", q: "독서대" }, { label: "거북목 거치대", q: "노트북 거치대" }, { label: "손목보호 마우스패드", q: "손목보호 마우스패드" }],
       "cert-electrical": [{ label: "공학용 계산기", q: "카시오 공학용 계산기" }, { label: "독서대", q: "독서대" }, { label: "거북목 거치대", q: "노트북 거치대" }, { label: "LED 스탠드", q: "LED 스탠드" }],
@@ -131,6 +133,7 @@ window.MONETIZE = {
       "running-posture": [{ label: "Foam roller", q: "foam roller" }, { label: "Yoga mat", q: "yoga mat" }],
       "music-hobby": [{ label: "Clip-on guitar tuner", q: "clip on guitar tuner" }, { label: "Metronome", q: "metronome" }],
       legal:    [{ label: "DocuSafe fireproof document bag", q: "fireproof document bag" }, { label: "Certified mail supplies kit", q: "certified mail envelopes labels" }],
+      freelance: [{ label: "Freelancer invoicing & tax guide", q: "freelancer invoice tax guide" }, { label: "Invoice book (carbonless)", q: "invoice book carbonless" }, { label: "Certified mail supplies kit", q: "certified mail envelopes labels" }, { label: "Fireproof document bag", q: "fireproof document bag" }],
       "us-tax": [{ label: "Small Business Tax guide", q: "small business tax guide" }, { label: "Receipt scanner", q: "receipt scanner" }, { label: "Financial calculator", q: "financial calculator" }, { label: "Receipt & expense organizer", q: "receipt organizer" }],
       "us-credit": [{ label: "Personal finance book", q: "personal finance book" }, { label: "Budget planner", q: "budget planner notebook" }, { label: "Financial calculator", q: "financial calculator" }, { label: "Document organizer", q: "document organizer folder" }],
       "us-retire": [{ label: "Retirement planning book", q: "retirement planning book 2027" }, { label: "Financial calculator", q: "financial calculator" }, { label: "Budget planner", q: "budget planner notebook" }, { label: "Document organizer", q: "document organizer folder" }],
@@ -167,6 +170,8 @@ window.MONETIZE = {
       game:     [{ label: "囲碁セット", q: "囲碁 セット" }, { label: "ポーカーセット", q: "ポーカー チップ セット" }],
       focus:    [{ label: "ポモドーロタイマー", q: "タイマー 勉強" }, { label: "耳栓", q: "耳栓 集中" }],
       mind:     [{ label: "ジャーナルノート", q: "ジャーナル ノート" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
+      "realestate": [{ label: "賃貸の原状回復・退去費用ガイド", q: "賃貸 原状回復 退去費用" }, { label: "内容証明 用紙・封筒セット", q: "内容証明 用紙 封筒" }, { label: "契約書 ファイル", q: "契約書 ファイル" }, { label: "引越し 掃除セット", q: "引越し 掃除 セット" }],
+      "legal": [{ label: "消費者契約法 解説本", q: "消費者契約法 解説" }, { label: "民事調停 申立書 用紙", q: "民事調停 申立書" }, { label: "ファイルボックス", q: "ファイルボックス" }],
       "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }, { label: "モバイルバッテリー", q: "モバイルバッテリー" }]
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
@@ -193,6 +198,8 @@ window.MONETIZE = {
       game:     [{ label: "圍棋套裝", q: "go board game set" }, { label: "撲克籌碼套裝", q: "poker chip set" }],
       focus:    [{ label: "番茄鍾", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
       mind:     [{ label: "手帳本", q: "hardcover journal notebook" }, { label: "香薰機", q: "essential oil diffuser" }],
+      "legal": [{ label: "租賃契約法律書", q: "rental lease law book" }, { label: "存證信函專用紙", q: "certified mail envelopes labels" }, { label: "檔案收納夾", q: "document organizer folder" }, { label: "碎紙機", q: "paper shredder" }],
+      "realestate": [{ label: "租賃契約法律書", q: "rental lease law book" }, { label: "12位計算器", q: "12 digit calculator" }, { label: "檔案收納夾", q: "document organizer folder" }],
       "default": [{ label: "12位計算器", q: "12 digit calculator" }, { label: "無線滑鼠", q: "wireless mouse" }, { label: "USB-C 充電器", q: "usb c charger" }, { label: "移動電源", q: "portable charger power bank" }]
     }
   },
@@ -209,6 +216,10 @@ window.MONETIZE = {
     { topic: "cert-realtor", re: "^cert-realtor-all$" },
     { topic: "janggi", re: "^janggi-kr$" },
     { topic: "jeonse", re: "^jeonse-defense-kr$" },
+    { topic: "realestate", re: "^jeonse-d30$" },
+    { topic: "freelance",  re: "^unpaid-invoice-72h$" },
+    { topic: "realestate", re: "^taikyo-38$" },
+    { topic: "legal",      re: "^tw-deposit-defense$" },
     { topic: "cert-safety", re: "^cert-safety-kr$" },
     { topic: "cert-accounting", re: "^cert-accounting$" },
     { topic: "cert-boki", re: "^cert-boki-jp$" },
