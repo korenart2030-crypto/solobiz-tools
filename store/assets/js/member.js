@@ -22,6 +22,10 @@
   if (!D.books) D.books = { redeem: {}, free: {} };
   if (!D.books.redeem) D.books.redeem = {};
   if (!D.books.free) D.books.free = {};
+  /* 이 프론트 버전(member-data.js)에 내장된 최신 동의·미리보기 문구 스냅숏 —
+     서버 legal 응답이 아직 구버전 문구를 싣고 있어도 이 문구가 덮이지 않게 지킨다. */
+  var BUILTIN_LANGS = {};
+  try { BUILTIN_LANGS = JSON.parse(JSON.stringify(D.langs || {})); } catch (e) { BUILTIN_LANGS = {}; }
 
   var K = {
     token: "korenart_member_token_v1",
@@ -182,6 +186,15 @@
     privacy_link: { ko: "개인정보처리방침", en: "Privacy Policy", ja: "プライバシーポリシー", zh: "隱私權政策" },
     referral_terms_link: { ko: "추천 규정", en: "Referral terms", ja: "紹介規約", zh: "推薦規範" },
     share: { ko: "공유", en: "Share", ja: "シェア", zh: "分享" },
+    share_copy: { ko: "🔗 링크 복사", en: "🔗 Copy link", ja: "🔗 リンクをコピー", zh: "🔗 複製連結" },
+    share_web: { ko: "📱 공유하기", en: "📱 Share", ja: "📱 共有", zh: "📱 分享" },
+    share_sms: { ko: "💬 문자 보내기", en: "💬 Text (SMS)", ja: "💬 SMSで送る", zh: "💬 傳送簡訊" },
+    gate_share_label: {
+      ko: "💌 내 추천 링크를 친구에게 바로 공유하기",
+      en: "💌 Share your referral link with a friend",
+      ja: "💌 あなたの紹介リンクを友だちにシェア",
+      zh: "💌 立即將您的推薦連結分享給朋友"
+    },
     save: { ko: "저장", en: "Save", ja: "保存", zh: "儲存" },
     newsletter_title: { ko: "주간 뉴스레터 수신", en: "Weekly newsletter", ja: "週刊ニュースレターの受信", zh: "每週電子報訂閱" },
     find_sent_title: { ko: "📬 메일함을 확인해 주세요", en: "📬 Check your inbox", ja: "📬 受信トレイをご確認ください", zh: "📬 請查看您的信箱" },
@@ -399,6 +412,11 @@
       cur.referral_tagline = d.referral_tagline || cur.referral_tagline;
       cur.coupon_email_notice = d.coupon_email_notice || cur.coupon_email_notice;
       cur.ui = Object.assign({}, cur.ui || {}, d.ui || {});
+      /* 서버 legal이 아직 새 문구(등록일로부터 7일마다(주 1회) 자동 발송 · 앞 20% 미리보기)를 싣지 않았어도
+         이 프론트(member-data.js)의 최신 동의·미리보기 문구가 덮이지 않게 유지한다. */
+      var bl = BUILTIN_LANGS[lang] || {};
+      if (bl.consent_newsletter) cur.consent_newsletter = bl.consent_newsletter;
+      if (bl.ui && bl.ui.reader_btn) cur.ui.reader_btn = bl.ui.reader_btn;
       D.langs[lang] = cur;
       if (state.modalOpen && (state.modalView === "signup" || state.modalView === "privacy" || state.modalView === "terms")) renderModal();
     }).catch(function () {});
@@ -444,10 +462,49 @@
     if (!m || !m.referral_link) return;
     var ui = UI(lang);
     var text = m.referral_share_text || String(ui.share_text || "").replace("{link}", m.referral_link);
+    nativeShareOrCopy(text, m.referral_link, lang);
+  }
+  /* 나라별 메신저·SNS 세트 — monetize.js 국민 앱 공유 바와 같은 모양·같은 URL 인코딩 방식 */
+  var SHARE_LOCAL = {
+    ko: [["kakao", "💬 카카오톡"], ["band", "네이버 밴드"], ["x", "X"]],
+    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"]],
+    ja: [["line", "LINE"], ["x", "X"]],
+    zh: [["line", "LINE"], ["fb", "Facebook"], ["threads", "Threads"]]
+  };
+  function nativeShareOrCopy(text, url, lang) {
+    var ui = UI(lang);
     if (navigator.share) {
-      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: m.referral_link }).catch(function () {}); return; } catch (e) {}
+      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: url }).catch(function () {}); return; } catch (e) {}
     }
-    copyText(text, function () { toast(ui.copied || "copied"); });
+    copyText(text && text.indexOf(url) >= 0 ? text : ((text || "") + " " + url), function () { toast(ui.copied || "copied"); });
+  }
+  /* 공통(🔗 링크 복사 · 📱 공유하기 · 💬 문자 SMS) + 나라별 메신저·SNS 버튼 세트 HTML */
+  function shareSetHtml(lang, link, text) {
+    if (!link) return "";
+    var enc = encodeURIComponent;
+    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
+    function a(kind, label, href) {
+      return '<a class="km-share__btn km-share__btn--' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>";
+    }
+    function b(kind, label) {
+      return '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="shset" data-km-kind="' + kind + '" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
+    }
+    var h = '<div class="km-share" data-km-share-set="1">';
+    h += b("copy", x("share_copy", lang));
+    h += b("share", x("share_web", lang));
+    h += a("sms", x("share_sms", lang), "sms:?body=" + enc(full));
+    (SHARE_LOCAL[lang] || SHARE_LOCAL.ko).forEach(function (s) {
+      var kind = s[0], label = s[1];
+      if (kind === "kakao") { h += b("kakao", label); return; }
+      if (kind === "x") { h += a("x", label, "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link)); return; }
+      if (kind === "band") { h += a("band", label, "https://band.us/plugin/share?body=" + enc(full) + "&route=" + enc(link)); return; }
+      if (kind === "fb") { h += a("fb", label, "https://www.facebook.com/sharer/sharer.php?u=" + enc(link)); return; }
+      if (kind === "wa") { h += a("wa", label, "https://wa.me/?text=" + enc(full)); return; }
+      if (kind === "line") { h += a("line", label, "https://line.me/R/share?text=" + enc(full)); return; }
+      if (kind === "threads") { h += a("threads", label, "https://www.threads.net/intent/post?text=" + enc(full)); return; }
+    });
+    h += "</div>";
+    return h;
   }
 
   /* ------------------------------------------------ modal */
@@ -541,11 +598,13 @@
 
   function referralCardHtml(m, lang) {
     var ui = UI(lang);
+    var link = m.referral_link || "";
+    var stext = m.referral_share_text || String(ui.share_text || "").replace("{link}", link);
     return '<div class="km-label">' + esc(ui.referral_code_label || "") + "</div>" +
       '<div class="km-code"><b>' + esc(m.referral_code || "") + '</b><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_code || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
       '<div class="km-label">' + esc(ui.referral_link_label || "") + "</div>" +
       '<div class="km-code"><span>' + esc(m.referral_link || "") + '</span><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_link || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
-      '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--gold km-btn--sm" data-km-act="share">' + esc(x("share", lang)) + "</button></div>" +
+      shareSetHtml(lang, link, stext) +
       '<p class="km-note">' + esc(ui.referral_explain || "") + "</p>";
   }
 
@@ -1029,6 +1088,17 @@
     }
     h += '<p class="km-gate__note">' + esc(ui.coupon_email_notice || "") + "</p></div>";
     el.innerHTML = h;
+    /* 🎁 잠금 창 초대 영역(#mz-gate-invite-share) — 로그인 회원의 추천 링크 공유 버튼 세트(복사·공유·SMS·나라별 메신저) */
+    var invShare = document.getElementById("mz-gate-invite-share");
+    if (invShare) {
+      var mm = state.member || {};
+      if (isLoggedIn() && mm.referral_link) {
+        var stx = mm.referral_share_text || String(ui.share_text || "").replace("{link}", mm.referral_link);
+        invShare.innerHTML = '<p class="km-gate__sharelabel">' + esc(x("gate_share_label", lang)) + "</p>" + shareSetHtml(lang, mm.referral_link, stx);
+      } else {
+        invShare.innerHTML = "";
+      }
+    }
   }
   function normalizeGateLang(l) {
     l = String(l || "").toLowerCase();
@@ -1331,6 +1401,16 @@
       return;
     }
     if (act === "share") { e.preventDefault(); shareMember(modalLang()); return; }
+    if (act === "shset") {
+      e.preventDefault();
+      var sk = el.getAttribute("data-km-kind") || "";
+      var su = el.getAttribute("data-km-url") || "";
+      var st = el.getAttribute("data-km-text") || su;
+      var sl = el.getAttribute("data-km-lang") || modalLang();
+      if (sk === "copy") { copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
+      if (sk === "share" || sk === "kakao") { nativeShareOrCopy(st, su, sl); return; }
+      return;
+    }
     if (act === "privacy" || act === "terms") {
       e.preventDefault();
       state.modalBack = state.modalOpen ? (state.modalView || "signup") : "";

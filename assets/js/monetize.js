@@ -13,7 +13,9 @@
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html · 무료 도구/체험판·/store/free/ 에 자동 렌더
-   · 미리보기 잠금 : /read/{slug}/index.html 앞 10%(최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
+   · 미리보기 잠금 : /read/{slug}/index.html 앞 20%(최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
+       · 잠금 모달(#mz-gate) 최상단 🎁 초대 강조 카드(친구 1명 초대 → 이 책 무료로 끝까지 보기 · 쿠폰 이메일 즉시 발송 · 쿠폰 코드 입력/무료 등록)
+       · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 맛보기 20% 무료 바로 읽기 버튼
        → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
        · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
@@ -310,13 +312,13 @@
     ".mz-freead{max-width:780px;margin:14px auto 16px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
     ".mz-freead ins{display:block}",
     ".mz-freead .mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
-    /* 앞 10% 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
+    /* 앞 20% 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
     ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
     ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
     ".mz-progress button.mz-progress__open{display:inline;background:none;border:none;padding:0;margin:0;color:#C2410C !important;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer}",
     ".mz-progress__track{position:relative;max-width:820px;height:7px;margin:0 auto;border-radius:999px;background:#EADFC4;overflow:hidden}",
     ".mz-progress__fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#E0480B);transition:width .2s}",
-    ".mz-progress__lock{position:absolute;top:-2px;bottom:-2px;width:2px;background:#9A3412;left:10%}",
+    ".mz-progress__lock{position:absolute;top:-2px;bottom:-2px;width:2px;background:#9A3412;left:20%}",
     ".mz-progress__now{max-width:820px;margin:4px auto 0;font-size:11.5px;font-weight:700;color:#8A6A35}",
     "body.dark .mz-progress,[data-theme='dark'] .mz-progress{background:#2A2011;border-color:#6B5227;color:#F6DFAE}",
     "body.dark .mz-progress__now,[data-theme='dark'] .mz-progress__now{color:#D8BC86}",
@@ -398,6 +400,28 @@
     ".mz-gate__row button{flex:0 0 auto;padding:9px 14px;border-radius:9px;border:1px solid #141A24;background:#141A24;",
     "  color:#FFF8E7;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}",
     ".mz-gate__err{min-height:16px;margin:6px 0 0;font-size:11.5px;font-weight:700;color:#B3261E}",
+    /* 🎁 잠금 창 최상단 초대 강조 카드 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
+    ".mz-gate__invite{display:block;margin:0 0 14px;padding:14px 12px 12px;border:2px solid #E8590C;border-radius:14px;background:linear-gradient(180deg,#FFF6E5 0%,#FFE7CC 100%);box-shadow:0 6px 20px rgba(232,89,12,.18);text-align:center}",
+    ".mz-gate__invite-t{margin:0 0 2px;font-size:16.5px;line-height:1.35;font-weight:900;letter-spacing:-.02em;color:#7A3410;word-break:keep-all}",
+    ".mz-gate__invite-s{display:block;font-size:12.5px;font-weight:800;color:#A1500F}",
+    ".mz-gate__invite-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}",
+    ".mz-gate__invite-btn{flex:1 1 140px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:12px 12px;border-radius:12px;border:1.5px solid #12574A;background:#12574A;color:#FFF9E8;font:inherit;font-size:14px;font-weight:900;line-height:1.25;cursor:pointer;text-align:center}",
+    ".mz-gate__invite-btn:hover{filter:brightness(1.08)}",
+    ".mz-gate__invite-btn--coupon{background:#B58420;border-color:#B58420;color:#FFF9E8}",
+    ".mz-gate__invite-btn--signup{background:#12574A;border-color:#12574A;color:#FFF9E8}",
+    ".mz-gate__invite-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0 0}",
+    "body.dark .mz-gate__invite,[data-theme=\"dark\"] .mz-gate__invite{background:linear-gradient(180deg,rgba(232,89,12,.24),rgba(232,89,12,.12));border-color:#FB923C}",
+    "body.dark .mz-gate__invite-t,[data-theme=\"dark\"] .mz-gate__invite-t{color:#FFD9BF}",
+    "body.dark .mz-gate__invite-s,[data-theme=\"dark\"] .mz-gate__invite-s{color:#FFC08A}",
+    ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer}",
+    "body.dark .mz-gate-inline button.mz-gate-inline__invite,[data-theme=\"dark\"] .mz-gate-inline button.mz-gate-inline__invite{background:rgba(232,89,12,.2);color:#FFD9BF;border-color:#FB923C}",
+    /* 📖 상품 상세 상단 '맛보기 20% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
+    ".mz-prev-cta{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:2px solid #0E6B57;background:linear-gradient(180deg,#12866C 0%,#0B6350 100%);color:#fff !important;text-decoration:none !important;box-shadow:0 8px 22px rgba(11,99,80,.30);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
+    ".mz-prev-cta:hover{filter:brightness(1.06)}",
+    ".mz-prev-cta__t{display:block;font-size:17px;font-weight:900;line-height:1.3;letter-spacing:-.01em;color:#fff}",
+    ".mz-prev-cta__s{display:block;margin-top:2px;font-size:12.5px;font-weight:700;line-height:1.4;color:#D8F5EC}",
+    ".mz-prev-cta__go{margin-left:auto;flex:none;font-size:20px;font-weight:900;line-height:1}",
+    "@media (max-width:520px){.mz-prev-cta{padding:12px 13px;gap:8px}.mz-prev-cta__t{font-size:15.5px}}",
     "body.dark .mz-gate__panel,[data-theme=\"dark\"] .mz-gate__panel{background:#171E29;color:#F2ECDF;border-color:#3A4454}",
     "body.dark .mz-gate__title,[data-theme=\"dark\"] .mz-gate__title{color:#F6F0E2}",
     "body.dark .mz-gate__sub,[data-theme=\"dark\"] .mz-gate__sub{color:#FFC98A}",
@@ -408,7 +432,7 @@
     "body.dark .mz-gate-inline,[data-theme=\"dark\"] .mz-gate-inline{background:linear-gradient(180deg,rgba(255,140,50,.18),rgba(255,140,50,.08));",
     "  border-color:rgba(251,146,60,.7);color:#F6E7D0}",
     "body.dark .mz-gate-inline p,[data-theme=\"dark\"] .mz-gate-inline p{color:#E2C79E}",
-    "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}}",
+    "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}.mz-gate__invite-t{font-size:15px}}",
     /* ===== 통일 카드 양식 — 상단 2개(노출 광고 + 피클 무료 시작) / 하단 2개(현지 제휴 + 40% 파트너) =====
        같은 폭(970px)·같은 여백·같은 모서리(14px)·같은 글자 크기. 상단 2개와 하단 2개는 각각 한 장의 카드처럼 딱 붙인다.
        40% 파트너 박스는 같은 크기를 유지하면서 선명한 주황 테두리로 가장 눈에 띄게 한다. */
@@ -1067,7 +1091,7 @@
   }
 
   /* ============================================================
-     5. 웹 바로보기 앞 10% 미리보기 잠금 + 상단 진행 바 + 결제 CTA
+     5. 웹 바로보기 앞 20% 미리보기 잠금 + 상단 진행 바 + 결제 CTA
      ============================================================ */
   var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
   var UNLOCK_KEY = "korenart_unlock_v1";
@@ -1138,6 +1162,14 @@
       close: "關閉",
       ok: "已解鎖 — 可以閱讀完整內容了。"
     }
+  };
+
+  /* 🎁 잠금 창(#mz-gate) 최상단 초대 강조 카드 문구 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
+  var GATE_INVITE_TXT = {
+    ko: { t: "🎁 친구 1명 초대하면 이 책 무료로 끝까지 보기!", s: "(쿠폰 이메일 즉시 발송)", coupon: "🎟️ 쿠폰 코드 입력", signup: "📩 무료 등록" },
+    en: { t: "🎁 Invite 1 friend and read this book to the end — free!", s: "(Coupon emailed instantly)", coupon: "🎟️ Enter coupon code", signup: "📩 Free sign-up" },
+    ja: { t: "🎁 友だち1名を招待すると、この本を無料で最後まで読めます！", s: "（クーポンをメールで即時送信）", coupon: "🎟️ クーポンコードを入力", signup: "📩 無料登録" },
+    zh: { t: "🎁 邀請 1 位朋友，即可免費讀完這本書！", s: "（優惠券立即寄送至電子郵件）", coupon: "🎟️ 輸入優惠券代碼", signup: "📩 免費註冊" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -1219,6 +1251,14 @@
     g.innerHTML =
       '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
       '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
+      '<div class="mz-gate__invite" id="mz-gate-invite" data-mz-gate-invite="1">' +
+      '<p class="mz-gate__invite-t"></p>' +
+      '<div class="mz-gate__invite-btns">' +
+      '<button type="button" class="mz-gate__invite-btn mz-gate__invite-btn--coupon" id="mz-gate-invite-coupon" data-km-act="coupon"></button>' +
+      '<button type="button" class="mz-gate__invite-btn mz-gate__invite-btn--signup" id="mz-gate-invite-signup" data-km-act="signup"></button>' +
+      '</div>' +
+      '<div class="mz-gate__invite-share" id="mz-gate-invite-share"></div>' +
+      '</div>' +
       '<div class="mz-gate__badge"></div>' +
       '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
       '<p class="mz-gate__sub"></p>' +
@@ -1244,8 +1284,8 @@
     if (!g) return;
     var t = gateTexts();
     var info = productInfo();
-    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 10;
-    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 10));
+    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 20;
+    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 20));
     g.querySelector(".mz-gate__title").textContent = t.title;
     g.querySelector(".mz-gate__sub").textContent = t.sub;
     var buy = g.querySelector(".mz-gate__buy");
@@ -1263,6 +1303,25 @@
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
+    /* 🎁 최상단 초대 강조 카드 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
+    var inv = g.querySelector("#mz-gate-invite");
+    if (inv) {
+      var iv = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
+      var it = inv.querySelector(".mz-gate__invite-t");
+      if (it) {
+        while (it.firstChild) it.removeChild(it.firstChild);
+        it.appendChild(document.createTextNode(iv.t + " "));
+        var is = document.createElement("span");
+        is.className = "mz-gate__invite-s";
+        is.textContent = iv.s;
+        it.appendChild(is);
+      }
+      var slugNow = (info && info.slug) || C.slug || "";
+      var cb = inv.querySelector(".mz-gate__invite-btn--coupon");
+      var sb = inv.querySelector(".mz-gate__invite-btn--signup");
+      if (cb) { cb.textContent = iv.coupon; cb.setAttribute("data-km-act", "coupon"); cb.setAttribute("data-km-slug", slugNow); }
+      if (sb) { sb.textContent = iv.signup; sb.setAttribute("data-km-act", "signup"); sb.setAttribute("data-km-slug", slugNow); }
+    }
     /* 📩 이메일 무료 등록 · 무료 열람권 쿠폰 (member.js) — 게이트 모달 안에 연결 */
     var mslot = g.querySelector("#mz-gate-member");
     if (mslot && window.KorenartMember && window.KorenartMember.mountGate) {
@@ -1368,14 +1427,11 @@
 
   function previewLimit(total) {
     if (total <= 2) return total;
-    /* 앞 10% 무료 미리보기 — 최소 2장, 마지막 1장은 항상 잠금으로 남긴다 */
-    var l = Math.round(total * 0.1);
-    if (l < 2) l = 2;
-    if (l > total - 1) l = total - 1;
-    return l;
+    /* 앞 20% 무료 미리보기 — 최소 2장, 마지막 1장은 항상 잠금으로 남긴다 */
+    return Math.max(2, Math.min(total - 1, Math.round(total * 0.2)));
   }
 
-  /* ---------- 5a. 앞 10% 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
+  /* ---------- 5a. 앞 20% 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
   var PROGRESS_TXT = {
     ko: { pre: "📖 전체 {N}장 중 앞 {K}장(약 {P}%) 무료 미리보기 중 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
     en: { pre: "📖 Free preview: pages 1–{K} of {N} (about {P}%) · Open the remaining {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
@@ -1468,6 +1524,13 @@
     var ub = box.querySelector("button.mz-gate__unlocklink");
     ub.textContent = t.unlockLabel;
     ub.addEventListener("click", function () { openGate(); });
+    /* 인라인 게이트에도 같은 초대 강조 CTA — 누르면 잠금 창(초대 카드)을 연다 */
+    var ivt = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
+    var invBtn = document.createElement("button");
+    invBtn.type = "button"; invBtn.className = "mz-gate-inline__invite";
+    invBtn.textContent = ivt.t + " " + ivt.s;
+    invBtn.addEventListener("click", function () { openGate(); });
+    box.appendChild(invBtn);
     return box;
   }
 
@@ -1720,7 +1783,7 @@
     var panels = DATA.panels || [];
     var total = panels.length;
     if (!total) return;
-    var limit = previewLimit(total);   /* 컷 10% (70컷 → 7컷) */
+    var limit = previewLimit(total);   /* 컷 20% (70컷 → 14컷) */
     GATE.total = total; GATE.limit = limit;
 
     /* 에피소드 첫 컷 인덱스 */

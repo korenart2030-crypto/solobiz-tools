@@ -117,6 +117,16 @@
 .km-mlangs{display:flex;gap:4px}
 .km-mlangs button{border:1px solid var(--line,#E2DAC7);background:#FBF8F0;color:#15170F;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .km-mlangs button[aria-pressed="true"]{background:#15170F;border-color:#15170F;color:#FFF8E7}
+/* 추천 링크 공유 버튼 세트 (monetize.js 국민 앱 공유 바와 같은 모양) — 가입 완료 모달 · 마이페이지 · 잠금 창 초대 영역 */
+.km-share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px}
+.km-share__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;border:1px solid rgba(128,120,105,.42);border-radius:999px;background:rgba(128,120,105,.08);color:inherit;font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.35;text-decoration:none;cursor:pointer;white-space:nowrap;max-width:100%;transition:background .12s,color .12s,border-color .12s}
+.km-share__btn:hover{background:#141A24;color:#FFF8E7;border-color:#141A24}
+.km-share__btn--kakao{background:#FEE500;color:#1B1B1B;border-color:#E6CF00}
+.km-share__btn--kakao:hover{background:#FFD400;color:#1B1B1B;border-color:#D9C200}
+.km-share__btn--line{background:#06C755;color:#fff;border-color:#05A948}
+.km-share__btn--line:hover{background:#05A948;color:#fff;border-color:#04893B}
+.km-gate__sharelabel{margin:0 0 4px;font-size:11.8px;font-weight:800;color:#6B4A0B}
+#mz-gate-invite-share .km-share{justify-content:center;margin:10px 0 0}
 @media (max-width:640px){
   .km-dialog{padding:20px 15px 16px;border-radius:16px}
   .km-title{font-size:18px}
