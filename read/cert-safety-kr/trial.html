@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 체험판 — 2027 산업안전기사 필기·실기 한권끝장 실전 키트 · CBT 15문항 + 맛보기 PDF 16쪽</title>
+<style>
+:root{--ink:#141A24;--paper:#FCFAF4;--accent:#1B5E7A;--accent2:#E1EEF3;--teal:#0E5C51;--teal2:#E3EFEC;--red:#8E2F2F;--rule:#DED6C6;--muted:#6B6558}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+ line-height:1.65;font-size:16px;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.25rem;line-height:1.4;margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:14px}
+.meta{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.q{font-weight:700;margin:.2em 0 .8em;line-height:1.6}
+.choice{display:block;width:100%;text-align:left;border:1.5px solid var(--rule);background:#fff;border-radius:10px;
+ padding:11px 13px;margin-bottom:8px;font:inherit;cursor:pointer}
+.choice.ok{border-color:var(--teal);background:var(--teal2)}
+.choice.no{border-color:var(--red);background:#F7E6E3}
+.exp{margin-top:8px;font-size:.9rem;background:var(--accent2);border-radius:8px;padding:10px 12px;display:none}
+.exp.on{display:block}
+.bar{height:7px;background:#EDE8DC;border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;
+ font-weight:700;font-size:1rem;cursor:pointer}
+.hide{display:none}
+.note{font-size:.85rem;color:var(--muted)}
+</style>
+<meta name="description" content="2027 산업안전기사 필기·실기 한권끝장 실전 키트의 무료 체험판. 고르면 즉시 정답과 해설이 열리는 CBT 15문항, 맛보기 A5 PDF 16쪽. 완결판은 정가 29,000원 → 특가 4,900원(83% 할인).">
+<link rel="canonical" href="https://korenart.kr/read/cert-safety-kr/trial.html">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="KORENART PRESS">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="무료 체험판 — 2027 산업안전기사 필기·실기 한권끝장 실전 키트">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cert-safety-kr-card.webp">
+<meta property="og:url" content="https://korenart.kr/read/cert-safety-kr/trial.html">
+<meta name="theme-color" content="#101725">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<style>
+.quick{background:var(--accent2);border:1px solid #C9D8E7;border-radius:12px;padding:.7em .95em;font-size:.86em;line-height:2;margin:.2em 0 1em}
+.quick a{color:#1F5A8E;font-weight:800;text-decoration:none;border-bottom:1px solid #BFD1E2}
+.quick a.gold{color:#8A5A2B;border-bottom-color:#D8CFBC}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;
+ border-radius:12px;padding:.9em 1.1em;margin:1.16em 0 .4em;font-size:.95em;line-height:1.5}
+.cta small{display:block;font-weight:600;font-size:.78em;color:#E4EDF5;margin-top:.25em}
+.zipbox{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.8em .95em;margin:.8em 0;font-size:.86em;line-height:1.8}
+.zipbox a{color:#0E5C51;font-weight:800}
+</style>
+</head><body><div class="wrap">
+<div class="quick"><b>바로 열기</b> — <a href="./">📱 리더로 본책 읽기(24장)</a> · <a href="Safety_100Q_CBT.html">📝 100문항 CBT</a> · <a href="Safety_Formula_Risk_Calc.html">🧮 공식·위험성평가 계산기</a> · <a class="gold" href="https://korenart.kr/store/p/ko/cert-safety-kr.html">📘 완결판 4,900원</a></div>
+<h1>산업안전기사 실전 키트 — 무료 체험판 15문항</h1>
+<p class="lead">정식판은 2027 실전 5과목 × 20문항 = 100문항 CBT(150분·과목당 40점 과락·평균 60점 합격 판정)·오답노트·상세 해설,
+전통 6과목 종합 모드, 공식·위험성평가 계산기 + OX 60 + 암기카드 60선, 암기 MP3 16트랙입니다. 아래 15문항은 맛보기로, 고르면 바로 정답과 해설이 열립니다.</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta" id="pos"></div>
+<div class="card" id="card"></div>
+<div id="done" class="card hide"></div>
+<p class="note">본 체험판은 KORENART PRESS의 2027 산업안전기사 필기·실기 한권끝장 실전 키트 맛보기입니다. 문항은 출제 기준과 빈출 주제에 맞춰 새로 만든 자체 출제입니다.</p>
+<h1 style="font-size:1.05rem;margin-top:1.4em">체험판에 들어 있는 것</h1>
+<div class="zipbox"><b>① CBT 체험판 15문항</b> — 위에서 고르면 즉시 정답과 해설이 열립니다. 정식판은 2027 실전 5과목 × 20문항 = 100문항·150분(과목당 40점 과락·평균 60점 합격 판정) + 전통 6과목 종합 모드입니다.<br>
+<b>② 맛보기 A5 PDF 16쪽</b> — 맛보기 2쪽 + 도해 2장 + OX 10 + 실기 3선 + 정식판 안내 (무료 ZIP에 동봉)<br>
+<a href="https://korenart.kr/store/free/Free-SafetyKit-2027-Trial-KR-v1.0.zip" download>⬇ 무료 체험판 ZIP 내려받기 (CBT 체험판 15문항 HTML + 맛보기 A5 PDF 16쪽)</a></div>
+<a class="cta" href="https://korenart.kr/store/p/ko/cert-safety-kr.html">완결판 보기 — 정가 29,000원 → 특가 4,900원 (83% 할인)
+<small>A4 98쪽 + A5 큰글씨 269쪽 + EPUB 2종 + 리더 24장 + 100문항 CBT + 공식·위험성평가 계산기·OX 60·암기카드 60선 + 암기 MP3 16트랙 · ♾️ 평생 소장</small></a>
+<p class="note" style="text-align:center">정식판은 2027 실전 5과목 × 20문항 CBT(150분·문항당 5점·과목당 40점 과락·평균 60점 합격 자동 판정) · 전통 6과목 종합 모드 · 과목별 연습 · 오답노트 · 이어풀기 · 문항별 해설입니다.</p>
+
+</div>
+<script>
+const QS = [{"sname": "산업재해 예방 및 안전보건교육", "q": "하인리히의 재해구성비율에서 무상해(아차사고)가 600건 발생했다면 중상은 몇 건으로 추정하는가?", "c": ["6건", "20건", "29건", "60건", "2건"], "a": 4, "e": "하인리히의 재해구성비율은 중상 : 경상 : 무상해 = 1 : 29 : 300입니다. 600 ÷ 300 = 2이므로 중상은 2건입니다."}, {"sname": "산업재해 예방 및 안전보건교육", "q": "연간 총근로시간이 500,000시간이고 재해가 5건 발생했을 때 도수율은?", "c": ["25.0", "100.0", "1.0", "5.0", "10.0"], "a": 4, "e": "도수율 = 재해건수 × 1,000,000 ÷ 연간 총근로시간 = 5 × 1,000,000 ÷ 500,000 = 10.0입니다."}, {"sname": "산업재해 예방 및 안전보건교육", "q": "도수율이 12.5일 때 연천인율은?", "c": ["5.2", "12.5", "24.0", "30.0", "41.7"], "a": 3, "e": "연천인율 = 도수율 × 2.4 = 12.5 × 2.4 = 30입니다. 1인 연간 근로시간을 2,400시간으로 가정한 관계입니다."}, {"sname": "인간공학 및 위험성평가·관리", "q": "인체측정치를 적용한 설계에서 문의 출입구 높이처럼 큰 사람이 기준이 되는 경우 적용하는 원칙은?", "c": ["최대치 설계", "평균치 설계", "조절식 설계", "임의치 설계", "최소치 설계"], "a": 0, "e": "출입구 높이·좌석 폭처럼 큰 사람이 기준이 되는 곳은 최대치(극단치) 설계, 조작부 높이처럼 작은 사람이 기준이 되는 곳은 최소치 설계를 적용합니다."}, {"sname": "인간공학 및 위험성평가·관리", "q": "작업 시 상박과 하박이 이루는 팔꿈치 각도로 가장 좋은 범위는?", "c": ["150~180°", "30~60°", "60~80°", "90~110°", "120~140°"], "a": 3, "e": "팔꿈치 각도는 90~110°일 때 근육의 긴장이 가장 적은 편안한 자세입니다."}, {"sname": "인간공학 및 위험성평가·관리", "q": "옥내 작업장의 WBGT 계산식으로 옳은 것은?", "c": ["0.7 자연습구 + 0.3 흑구", "0.7 자연습구 + 0.2 흑구 + 0.1 건구", "0.6 자연습구 + 0.4 흑구", "0.5 자연습구 + 0.5 건구", "0.7 건구 + 0.3 흑구"], "a": 0, "e": "옥내 WBGT = 0.7 × 자연습구 + 0.3 × 흑구입니다. 옥외는 여기에 건구 0.1과 흑구 0.2를 씁니다."}, {"sname": "기계·기구 및 설비 안전관리", "q": "기계의 위험점 중 회전하는 두 물체 사이에 물체가 끌려 들어가는 지점은?", "c": ["물림점", "절단점", "회전말림점", "회전돌출점", "협착점"], "a": 0, "e": "물림점은 회전하는 두 물체(기어·벨트와 풀리 등) 사이에 물체가 끌려 들어가는 지점입니다. 두 운동 부분 사이에 신체가 끼이는 곳은 협착점입니다."}, {"sname": "기계·기구 및 설비 안전관리", "q": "동력전달부 평형보호망에서 개구부에서 위험점까지 거리 X가 350mm일 때 보호망 구멍의 최대 크기 Y는?", "c": ["26mm", "31mm", "35mm", "41mm", "58.5mm"], "a": 3, "e": "동력전달부 평형보호망은 Y = 6 + 0.1X = 6 + 35 = 41mm입니다. 일반 가드 식(0.15)을 쓰면 58.5mm가 되어 틀립니다."}, {"sname": "기계·기구 및 설비 안전관리", "q": "프레스의 양수조작식 방호장치에서 두 누름버튼의 상호 내측거리 기준은?", "c": ["100mm 이상", "200mm 이상", "300mm 이상", "400mm 이상", "500mm 이상"], "a": 2, "e": "양수조작식 방호장치의 누름버튼 상호 내측거리는 300mm 이상이어야 합니다. 1행정 1정지 기구가 전제입니다."}, {"sname": "전기 및 화학 설비 안전관리", "q": "감전 시 인체를 통과하는 전류의 경로 중 심장을 지나 가장 위험한 것은?", "c": ["손~발", "발~발", "머리~등", "무릎~발끝", "손~손"], "a": 0, "e": "손에서 발로 흐르는 전류는 심장을 통과하기 때문에 가장 위험합니다. 상용 주파수(60Hz)가 심실세동 위험이 큽니다."}, {"sname": "전기 및 화학 설비 안전관리", "q": "제1종 접지공사의 접지저항 기준은?", "c": ["100Ω 이하", "150Ω 이하", "5Ω 이하", "10Ω 이하", "50Ω 이하"], "a": 3, "e": "제1종 접지공사는 10Ω 이하(고압·특고압 기기의 철대·금속제 외함, 피뢰기)입니다."}, {"sname": "전기 및 화학 설비 안전관리", "q": "연소의 3요소로 옳은 것은?", "c": ["가연물 · 산소 · 점화원", "가연물 · 질소 · 점화원", "산소 · 수소 · 질소", "가연물 · 산소 · 불꽃연쇄반응", "산소 · 점화원 · 촉매"], "a": 0, "e": "연소의 3요소는 가연물·산소(공기)·점화원입니다. 여기에 불꽃연쇄반응을 더하면 연소의 4면체입니다."}, {"sname": "전기 및 화학 설비 안전관리", "q": "폭발범위가 하한계 2vol%, 상한계 10vol%인 가스의 위험도는?", "c": ["0.2", "2", "4", "5", "8"], "a": 2, "e": "위험도 = (UEL − LEL) ÷ LEL = (10 − 2) ÷ 2 = 4입니다. 하한계가 낮을수록 위험합니다."}, {"sname": "건설공사 안전관리", "q": "가설공사에서 설치하는 안전난간의 상부 난간 높이 기준은?", "c": ["90cm 이상", "110cm 이상", "120cm 이상", "60cm 이상", "75cm 이상"], "a": 0, "e": "안전난간의 상부 난간 높이는 90cm 이상이며, 중간 난간과 발끝막이판을 함께 설치합니다."}, {"sname": "건설공사 안전관리", "q": "2m 이상의 고소작업에서 추락을 방지하기 위해 착용하여야 하는 것은?", "c": ["방진마스크", "방열복", "귀덮개", "안전대", "안전화"], "a": 3, "e": "2m 이상의 고소작업에서는 안전대를 착용하고 부착설비에 걸어야 합니다."}];
+const NUM = ["①","②","③","④","⑤"];
+let i = 0, ok = 0;
+function draw(){
+  const q = QS[i];
+  document.querySelector("#pos").textContent = (i+1)+" / "+QS.length+" · "+q.sname;
+  document.querySelector("#bar").style.width = ((i+1)/QS.length*100)+"%";
+  const c = document.querySelector("#card");
+  c.dataset.done = "";
+  c.innerHTML = '<div class="q">'+q.q.replace(/</g,"&lt;")+'</div>';
+  q.c.forEach((ch, k)=>{
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = NUM[k]+" "+ch;
+    b.onclick = ()=>{
+      if(c.dataset.done) return;
+      c.dataset.done = "1";
+      [...c.querySelectorAll(".choice")].forEach((x, j)=>{
+        if(j===q.a) x.classList.add("ok");
+        if(j===k && k!==q.a) x.classList.add("no");
+      });
+      if(k===q.a) ok++;
+      const e = document.createElement("div");
+      e.className = "exp on";
+      e.innerHTML = "<b>정답 "+NUM[q.a]+"</b> — "+q.c[q.a].replace(/</g,"&lt;")+"<br>"+q.e.replace(/</g,"&lt;");
+      c.appendChild(e);
+      const n = document.createElement("button");
+      n.className = "btn"; n.style.marginTop = "12px";
+      n.textContent = i < QS.length-1 ? "다음 문항" : "결과 보기";
+      n.onclick = ()=>{
+        if(i < QS.length-1){ i++; draw(); window.scrollTo(0,0); }
+        else showDone();
+      };
+      c.appendChild(n);
+      n.scrollIntoView({block:"nearest", behavior:"smooth"});
+    };
+    c.appendChild(b);
+  });
+}
+function showDone(){
+  document.querySelector("#bar").style.width = "100%";
+  document.querySelector("#pos").textContent = "체험 완료";
+  document.querySelector("#card").classList.add("hide");
+  const d = document.querySelector("#done");
+  d.classList.remove("hide");
+  d.innerHTML = '<h1 style="font-size:1.1rem">15문항 중 '+ok+'문항 정답</h1>'+
+    '<p class="lead">정식판은 2027 실전 5과목 × 20문항 = 100문항 CBT(150분·과목당 40점 과락·평균 60점 합격 판정·오답노트·문항별 상세 해설), 전통 6과목 종합 모드, 공식·위험성평가 계산기 + OX 60 + 암기카드 60선, 암기 MP3 16트랙, 본책 PDF 2판형, EPUB 2종입니다.</p>'+
+    '<button class="btn" onclick="i=0;ok=0;document.querySelector(\'#done\').classList.add(\'hide\');document.querySelector(\'#card\').classList.remove(\'hide\');draw()">다시 풀기</button>';
+  window.scrollTo(0,0);
+}
+draw();
+</script></body></html>
