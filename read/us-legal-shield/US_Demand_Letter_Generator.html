@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08211F">
+<title>US Demand Letter Generator — 2027 Legal Shield Kit</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:820px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.6em 0}
+.field label{font-size:.76em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.66em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.4em;flex-wrap:wrap;padding:.7rem .9rem .6rem;position:sticky;top:0;z-index:20;
+ background:var(--paper);border-bottom:1px solid var(--rule)}
+.tabs button{font:inherit;font-size:.74em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .9em;cursor:pointer}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.out{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ font-size:.74em;line-height:1.55;background:#fff;color:#15201E;border:1px solid var(--rule);
+ border-radius:10px;padding:1em;max-height:60vh;overflow:auto}
+@media(prefers-color-scheme:dark){.out{background:#F7F4EC;color:#15201E}}
+.score{display:flex;align-items:center;gap:.9em;margin:.6em 0}
+.score .n{font-size:2.1em;font-weight:900;color:var(--forest);line-height:1}
+.score .g{font-size:1.5em;font-weight:900;color:var(--amber)}
+.bar{height:10px;background:var(--rule);border-radius:999px;overflow:hidden;margin:.4em 0 .2em}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--forest));width:0}
+.item{display:flex;gap:.6em;align-items:flex-start;padding:.55em 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:none}
+.item input[type=checkbox]{width:1.15em;height:1.15em;margin-top:.15em;accent-color:#0E3A36}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-size:.8em;font-weight:700;line-height:1.4}
+.item .wh{font-size:.66em;color:var(--muted);line-height:1.45;margin-top:.15em}
+.item .tag{font-size:.6em;font-weight:800;letter-spacing:.04em;padding:.15em .45em;border-radius:999px;
+ background:var(--amber2);color:#6B3E12;white-space:nowrap}
+.item.done .nm{color:var(--forest)}
+.item input[type=text]{margin-top:.35em;font-size:.78em;padding:.35em .5em}
+table.tl{width:100%;border-collapse:collapse;font-size:.76em;margin:.4em 0}
+table.tl th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.72em}
+table.tl td{border-bottom:1px solid var(--rule);padding:.35em .5em;vertical-align:top}
+table.tl input{font-size:.95em;padding:.3em .4em}
+.foot{font-size:.68em;color:var(--muted);text-align:center;margin:1.6em 0 0;line-height:1.6}
+@media print{
+ header,.tabs,.btns,.no-print,.foot{display:none!important}
+ body{background:#fff;color:#000;padding:0}
+ main{max-width:none;padding:0}
+ .out{border:none;max-height:none;font-size:10.5pt;padding:0}
+ .card{border:none;padding:0}
+}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panelbox{position:sticky;top:.5rem}
+@media(max-width:820px){.panelbox{position:static}}
+.chk{display:flex;gap:.5em;align-items:center;font-size:.78em;margin:.4em 0}
+.chk input{width:1.1em;height:1.1em;accent-color:#0E3A36}
+.small{font-size:.72em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">2027 US LEGAL SHIELD KIT · OFFLINE TOOL</div>
+  <h1>Demand Letter Generator</h1>
+  <p>Four letter types · seven blocks · copy, print or save as PDF. Works offline. Nothing you type leaves this device.</p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+<div class="two">
+  <section class="no-print">
+    <h2>1. Your details</h2>
+    <div class="field"><label>Your name (or business name)</label><input type="text" id="f_from_name" placeholder="Jordan Avery"></div>
+    <div class="field"><label>Your address</label><textarea id="f_from_addr" rows="3" placeholder="2140 Maple Street, Apt 5&#10;Portland, OR 97205"></textarea></div>
+    <div class="row">
+      <div class="field"><label>Email</label><input type="text" id="f_from_email" placeholder="you@example.com"></div>
+      <div class="field"><label>Phone</label><input type="text" id="f_from_phone" placeholder="(555) 010-2233"></div>
+    </div>
+
+    <h2>2. The other side</h2>
+    <div class="field"><label>Their legal name <span class="sub">— the name you could serve and collect from</span></label><input type="text" id="f_to_name" placeholder="Ana Ruiz"></div>
+    <div class="field"><label>Entity, if any</label><input type="text" id="f_to_entity" placeholder="Belmont Property Holdings LLC"></div>
+    <div class="field"><label>Address</label><textarea id="f_to_addr" rows="3" placeholder="900 Wilshire Blvd, Suite 400&#10;Los Angeles, CA 90017"></textarea></div>
+    <div class="field"><label>Their email</label><input type="text" id="f_to_email" placeholder="manager@example.com"></div>
+
+    <h2>3. The facts</h2>
+    <div id="typeFields"></div>
+
+    <h2>4. Money and dates</h2>
+    <div class="row">
+      <div class="field"><label id="lbl_principal">Amount owed</label><input type="number" id="f_principal" step="0.01" placeholder="2400"></div>
+      <div class="field"><label id="lbl_addon">Statutory add-on or interest</label><input type="number" id="f_addon" step="0.01" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Filing costs, if already incurred</label><input type="number" id="f_costs" step="0.01" placeholder="0"></div>
+      <div class="field"><label>Letter date</label><input type="date" id="f_letterdate"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Days to pay</label><input type="number" id="f_days" min="5" max="45" value="14"></div>
+      <div class="field"><label>Payment method</label><input type="text" id="f_pay" placeholder="check payable to Jordan Avery, or bank transfer"></div>
+    </div>
+
+    <h2>5. Where you would file</h2>
+    <div class="row">
+      <div class="field"><label>Court</label><input type="text" id="f_court" placeholder="Small Claims Division of the Superior Court of California"></div>
+      <div class="field"><label>County / district</label><input type="text" id="f_county" placeholder="County of Los Angeles"></div>
+    </div>
+    <div class="field"><label>Enclosures <span class="sub">— one per line, shown under the signature</span></label>
+      <textarea id="f_enc" rows="3" placeholder="Lease dated January 4, 2026&#10;Deposit check and bank record&#10;Dated move-in and move-out photographs"></textarea></div>
+
+    <div class="btns">
+      <button class="btn" id="gen">Generate the letter</button>
+      <button class="btn ghost" id="demo">Load an example</button>
+      <button class="btn ghost" id="clear">Clear</button>
+    </div>
+    <div class="tip"><b>One page, one number, one date.</b> The generator writes the seven blocks in order. Read it once before you send it — you are responsible for every number in it.</div>
+    <div class="flag"><b>Not legal advice.</b> General information for U.S. readers. Check your state's statute and the court's own rules; the clerk and the statute control.</div>
+  </section>
+
+  <section class="panelbox">
+    <h2>Your letter</h2>
+    <div class="btns no-print">
+      <button class="btn" id="copy">Copy text</button>
+      <button class="btn ghost" id="print">Print / Save as PDF</button>
+      <button class="btn ghost" id="dl">Download .txt</button>
+    </div>
+    <div class="out" id="out">Fill in the fields on the left and press <b>Generate the letter</b>.</div>
+    <p class="note no-print" id="checks"></p>
+  </section>
+</div>
+<p class="foot">2027 US Small Claims, Lease Deposit &amp; Freelance Contract Shield Kit · KORENART PRESS<br>
+General legal information, not legal advice · works offline · &#8734; lifetime access</p>
+</main>
+<script>window.__DATA__ = {"types": [{"id": "deposit", "name": "Security Deposit Return", "when": "A tenancy ended, you returned the keys, and the deposit or an itemized statement did not arrive."}, {"id": "invoice", "name": "Unpaid Freelance Invoice", "when": "Work was delivered and accepted, and the invoice is past its due date."}, {"id": "refund", "name": "Defective Service Refund", "when": "A service was performed badly, not performed, or performed and then abandoned, and a refund was refused."}, {"id": "breach", "name": "Breach of Small Contract", "when": "A written agreement for goods or services was not performed, and money or value changed hands."}], "deposits": [["California", 21, "Itemized statement + receipts; $1,250 cap on deductions without receipts", "Up to 2× the deposit in addition to actual damages", "Civ. Code §1950.5"], ["New York", 14, "Itemized statement; failure forfeits the right to retain any part", "Punitive damages for a willful violation", "Gen. Oblig. Law §7-108"], ["Texas", 30, "Written description + itemized list of charges", "$100 + 3× the amount wrongfully withheld + attorney's fees", "Prop. Code §92.103, §92.109"], ["Florida", 15, "Written notice of the claim by certified mail within 30 days", "Actual damages; no automatic multiplier", "Fla. Stat. §83.49"], ["Illinois", "30 (45 with itemized damages)", "Itemized statement of damage and cost", "2× the deposit + attorney's fees if willful", "765 ILCS 710/1"], ["Pennsylvania", 30, "List of damages and the amount due", "Actual damages claimed under the section (read it before claiming more)", "68 P.S. §250.512"], ["Ohio", 30, "Itemized list of deductions and the balance", "2× the amount wrongfully withheld + attorney's fees", "R.C. §5321.16"], ["Georgia", 30, "Written statement of the specific reasons for retention", "Actual damages; bad-faith damages under §13-6-11", "O.C.G.A. §44-7-34"], ["North Carolina", 30, "Written statement of the basis for retention", "Actual damages; forfeits the right to retain", "N.C.G.S. §42-52"], ["Michigan", 30, "Itemized list of damages and the amount owed", "Actual damages; 2× for refusal to return", "MCL 554.609"], ["New Jersey", 30, "Itemized statement of deductions", "2× the deposit + attorney's fees", "N.J.S.A. 46:8-21.1"], ["Virginia", 45, "Itemized statement of damages and charges", "Actual damages; attorney's fees to a prevailing tenant", "Va. Code §55.1-1226"], ["Washington", 30, "Written statement of the basis for retention", "Up to 2× the deposit", "RCW 59.18.280"], ["Arizona", 14, "Itemized list of damages and charges", "Actual damages; 2× the deposit for wrongful retention", "A.R.S. §33-1321"], ["Massachusetts", 30, "Itemized list of damages, signed under pains and penalties of perjury", "3× the deposit + attorney's fees", "G.L. c.186 §15B"], ["Tennessee", 30, "Written notice of the reasons for retention", "Actual damages; bad-faith damages available", "Tenn. Code §66-28-301"], ["Indiana", 45, "Itemized list of damages", "Actual damages claimed under the section (read it before claiming more)", "Ind. Code §32-31-3-12"], ["Missouri", 30, "Written itemization of the amount withheld", "Actual damages claimed under the section (read it before claiming more)", "RSMo §535.300"], ["Maryland", 45, "Itemized statement of damages and costs", "Up to 3× the withheld amount for a willful violation", "Real Prop. §8-203"], ["Colorado", "30 (60 if the lease says so)", "Itemized statement of the basis for retention", "Actual damages claimed under the section (read it before claiming more)", "C.R.S. §38-12-103"], ["Minnesota", 21, "Itemized list of deductions and the balance", "Actual damages claimed under the section (read it before claiming more)", "Minn. Stat. §504B.178"], ["Wisconsin", 21, "Itemized list of withholding and the amount due", "Actual damages; double damages if the landlord fails to give a statement", "Wis. Stat. §704.28"], ["Oregon", 31, "Written accounting and the refund", "Actual damages claimed under the section (read it before claiming more)", "ORS 90.300"], ["Nevada", 30, "Itemized accounting of the deposit", "Actual damages claimed under the section (read it before claiming more)", "NRS 118A.242"]]};</script>
+<script>
+(function(){
+  var D = window.__DATA__;
+  var $ = function(s){ return document.querySelector(s); };
+  var cur = 0;
+
+  function el(tag, attrs, kids){
+    var e = document.createElement(tag);
+    if(attrs) for(var k in attrs){ if(k==='text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if(kids) kids.forEach(function(c){ e.appendChild(c); });
+    return e;
+  }
+
+  // ---------------- tabs
+  var tabs = $('#tabs');
+  D.types.forEach(function(t, i){
+    var b = el('button', {type:'button', 'data-i':String(i), text:String(i+1)+'. '+t.name});
+    if(i===0) b.className = 'on';
+    b.addEventListener('click', function(){
+      cur = i;
+      Array.prototype.forEach.call(tabs.children, function(x){ x.className=''; });
+      b.className = 'on';
+      renderFields();
+      generate();
+    });
+    tabs.appendChild(b);
+  });
+
+  // ---------------- per-type fields
+  var TYPES = {
+    deposit: [
+      ['f_property','Rental property address','text','148 Belmont Ave., Apt. 3, Los Angeles, CA 90026'],
+      ['f_state','State of the rental','state',''],
+      ['f_start','Lease start date','date',''],
+      ['f_lease','Lease date','date',''],
+      ['f_vacate','Date you vacated','date',''],
+      ['f_keys','Keys returned on','date',''],
+      ['f_address_given','Forwarding address given on','date','']
+    ],
+    invoice: [
+      ['f_agreement','Agreement / statement of work','text','website build agreement'],
+      ['f_agdate','Agreement date','date',''],
+      ['f_delivered','Work delivered on','date',''],
+      ['f_accept','Their acceptance, quoted','text','"this is exactly right, we will launch Monday"'],
+      ['f_invno','Invoice number','text','INV-2026-118'],
+      ['f_invdate','Invoice date','date',''],
+      ['f_duedate','Invoice due date','date',''],
+      ['f_rate','Late fee rate per month (%)','number','1.5']
+    ],
+    refund: [
+      ['f_property','Property or location of the work','text','44 Oak Ridge Drive, Austin, TX 78745'],
+      ['f_work','Work performed (one line)','text','compressor replacement, full system test'],
+      ['f_workdate','Date of the work','date',''],
+      ['f_faildate','Date it failed','date',''],
+      ['f_finding','Second opinion, one sentence','text','the compressor was not properly evacuated or charged and the system has leaked since installation'],
+      ['f_estimate','Cost to correct ($)','number','2400'],
+      ['f_warranty','Their warranty or written promise','text','12-month parts and labour warranty']
+    ],
+    breach: [
+      ['f_contract','Agreement name','text','website build agreement'],
+      ['f_agdate','Agreement date','date',''],
+      ['f_obligation','What they agreed to do','text','deliver the design and build the four-page site'],
+      ['f_section','Section you are relying on','text','section 3'],
+      ['f_breachdate','Date of the breach','date',''],
+      ['f_breachdesc','What they did instead, one line','text','cancelled the project and refused to pay the kill fee'],
+      ['f_quote','The clause, quoted in one line','text','on cancellation after the design phase the client pays 50% of the remaining balance as a kill fee']
+    ]
+  };
+
+  function stateSelect(id){
+    var s = el('select', {id:id});
+    s.appendChild(el('option', {value:'', text:'— choose your state —'}));
+    D.deposits.forEach(function(d){ s.appendChild(el('option', {value:d[0], text:d[0]+' ('+d[1]+' days)'})); });
+    return s;
+  }
+
+  function renderFields(){
+    var host = $('#typeFields');
+    host.innerHTML = '';
+    var t = D.types[cur];
+    var rows = TYPES[t.id] || [];
+    var wrap = el('div', {});
+    rows.forEach(function(r){
+      var f = el('div', {class:'field'});
+      var lab = el('label', {text:r[1]});
+      var inp;
+      if(r[2]==='state'){ inp = stateSelect(r[0]); }
+      else { inp = el('input', {type:r[2], id:r[0]}); if(r[3]) inp.setAttribute('placeholder', r[3]); if(r[2]==='number') inp.setAttribute('step','0.01'); }
+      f.appendChild(lab); f.appendChild(inp);
+      wrap.appendChild(f);
+    });
+    host.appendChild(wrap);
+    var note = el('p', {class:'hint', text:t.when});
+    host.appendChild(note);
+    // re-bind draft save
+    bindSave();
+    fillFromDraft();
+    if(t.id==='deposit'){ var sel = $('#f_state'); if(sel) sel.addEventListener('change', generate); }
+  }
+
+  // ---------------- helpers
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function d2s(v){
+    if(!v) return '';
+    var p = v.split('-'); if(p.length!==3) return v;
+    var m = Number(p[1]), d = Number(p[2]), y = p[0];
+    if(!m||!d) return v;
+    return MON[m-1]+' '+d+', '+y;
+  }
+  function today(){
+    var d = new Date();
+    var mm = String(d.getMonth()+1); if(mm.length<2) mm='0'+mm;
+    var dd = String(d.getDate()); if(dd.length<2) dd='0'+dd;
+    return d.getFullYear()+'-'+mm+'-'+dd;
+  }
+  function addDays(v, n){
+    if(!v) return '';
+    var p = v.split('-'); if(p.length!==3) return '';
+    var dt = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    dt.setDate(dt.getDate()+Number(n||0));
+    var mm = String(dt.getMonth()+1); if(mm.length<2) mm='0'+mm;
+    var dd = String(dt.getDate()); if(dd.length<2) dd='0'+dd;
+    return dt.getFullYear()+'-'+mm+'-'+dd;
+  }
+  function daysBetween(a,b){
+    if(!a||!b) return 0;
+    var A = a.split('-'), B = b.split('-');
+    var da = new Date(Number(A[0]),Number(A[1])-1,Number(A[2]));
+    var db = new Date(Number(B[0]),Number(B[1])-1,Number(B[2]));
+    return Math.round((db-da)/86400000);
+  }
+  function money(v){
+    var n = Number(v||0);
+    if(!isFinite(n)) n = 0;
+    return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function val(id){ var e = document.getElementById(id); return e ? String(e.value||'').trim() : ''; }
+  function deposit(state){
+    for(var i=0;i<D.deposits.length;i++){ if(D.deposits[i][0]===state) return D.deposits[i]; }
+    return null;
+  }
+
+  // ---------------- the letter
+  function actives(){
+    return D.types[cur];
+  }
+
+  function build(){
+    var t = actives();
+    var L = [];
+    var d = D.deposits;
+    var fromName = val('f_from_name') || '[your name]';
+    var fromAddr = val('f_from_addr') || '[your address]';
+    var toName = val('f_to_name') || '[their legal name]';
+    var toEntity = val('f_to_entity');
+    var toAddr = val('f_to_addr') || '[their address]';
+    var toEmail = val('f_to_email');
+    var letterDate = val('f_letterdate') || today();
+    var days = Number(val('f_days') || 14);
+    var due = addDays(letterDate, days);
+    var principal = Number(val('f_principal') || 0);
+    var addon = Number(val('f_addon') || 0);
+    var costs = Number(val('f_costs') || 0);
+    var total = principal + addon + costs;
+    var court = val('f_court') || '[your county small claims court]';
+    var county = val('f_county');
+    var pay = val('f_pay') || 'check payable to me at the address above';
+    var emailLine = toEmail ? ', and by email to '+toEmail : '';
+
+    L.push(fromName);
+    L.push(fromAddr.replace(/\n/g, ', '));
+    if(val('f_from_email') || val('f_from_phone')){
+      var c1 = val('f_from_email'), c2 = val('f_from_phone');
+      L.push((c1? c1:'') + (c1&&c2? ' · ':'') + (c2? c2:''));
+    }
+    L.push('');
+    L.push(d2s(letterDate));
+    L.push('');
+    L.push(toName + (toEntity ? ', ' + toEntity : ''));
+    L.push(toAddr);
+    L.push('Sent by certified mail, return receipt requested' + emailLine);
+    L.push('');
+    var subject = '';
+    var facts = [];
+    var rule = '';
+    var demandLead = '';
+
+    if(t.id==='deposit'){
+      var prop = val('f_property') || '[rental property]';
+      var st = val('f_state');
+      var row = deposit(st);
+      var dl = row ? row[1] : 21;
+      var dls = String(dl).indexOf('(')>=0 ? String(dl).replace(/\s*\(.*/,'') : String(dl);
+      var cite = row ? row[4] : '[State statute section]';
+      var stateName = st || '[State]';
+      var vacate = val('f_vacate'), keys = val('f_keys'), addrGiven = val('f_address_given');
+      var required = addDays(vacate || keys, dls);
+      var lag = required ? daysBetween(required, letterDate) : 0;
+      subject = 'Demand for return of security deposit — ' + prop + ' — ' + money(principal);
+      facts.push('I rented the property at the address above from you under a ' + (val('f_lease')? 'written lease dated '+d2s(val('f_lease')) : 'written lease') + '.');
+      facts.push('I paid a security deposit of ' + money(principal) + ' to you' + (val('f_lease')? ' in connection with that lease' : '') + '.');
+      if(vacate) facts.push('I vacated the property on ' + d2s(vacate) + '.');
+      if(keys) facts.push('I returned all keys to you on ' + d2s(keys) + '.');
+      if(addrGiven) facts.push('I gave you my forwarding address in writing on ' + d2s(addrGiven) + '.');
+      facts.push('The property was left clean and in the condition in which I received it, apart from ordinary wear and tear.');
+      rule = 'Under ' + stateName + ' law (' + cite + '), you were required to return the deposit, or to send me a written itemised statement of any deductions together with the balance, within ' + dls + ' days — that is, by ' + d2s(required) + '.';
+      facts.push(required ? 'As of today, ' + (lag>0? lag + ' days after that deadline' : 'the deadline has arrived') + ', I have received neither the deposit nor an itemised statement.' : 'I have received neither the deposit nor an itemised statement.');
+      if(addon>0) rule += ' ' + stateName + ' law also provides a statutory remedy where a deposit is withheld without justification; I have claimed it at ' + money(addon) + ' below.';
+      L.push('Re: ' + subject);
+      L.push('');
+      L.push('Dear ' + toName + ':');
+      L.push('');
+      L.push('I rented the property described above from you, and the tenancy has ended. This letter is a formal demand for the return of my security deposit.');
+      L.push('');
+    } else if(t.id==='invoice'){
+      var ag = val('f_agreement') || 'our agreement';
+      var inv = val('f_invno') || '[invoice number]';
+      var rate = Number(val('f_rate') || 0);
+      var months = 0;
+      if(val('f_duedate')) months = Math.max(1, Math.round(daysBetween(val('f_duedate'), letterDate)/30));
+      if(rate>0 && months>0){
+        addon = Math.round(principal*rate/100*months*100)/100;
+        var ae = document.getElementById('f_addon'); if(ae) ae.value = String(addon);
+        total = principal + addon + costs;
+      }
+      subject = 'Past-due invoice ' + inv + ' — ' + money(principal) + ' — final demand';
+      facts.push('Under ' + ag + (val('f_agdate')? ' dated ' + d2s(val('f_agdate')) : '') + ', I agreed to perform the work described in it for a fixed fee of ' + money(principal) + '.');
+      if(val('f_delivered')) facts.push('I delivered the completed work to you on ' + d2s(val('f_delivered')) + '.');
+      if(val('f_accept')) facts.push('You accepted the work. You wrote: ' + val('f_accept') + '.');
+      facts.push('I invoiced ' + money(principal) + ' on ' + (val('f_invdate')? d2s(val('f_invdate')) : '[invoice date]') + ' (invoice ' + inv + ')' + (val('f_duedate')? ', due ' + d2s(val('f_duedate')) : '') + '.');
+      rule = 'Payment was due' + (val('f_duedate')? ' on ' + d2s(val('f_duedate')) : ' within the agreed payment terms') + '.';
+      if(rate>0){
+        rule += ' Under ' + ag + ', overdue amounts carry interest at ' + rate + '% per month. ' + months + ' month' + (months===1?'':'s') + ' at ' + rate + '% on ' + money(principal) + ' is ' + money(addon) + ', which I have added below.';
+      }
+      facts.push('As of today ' + (val('f_duedate')? daysBetween(val('f_duedate'), letterDate) + ' days have passed since the due date and ' : '') + money(principal) + ' remains unpaid.');
+      L.push('Re: ' + subject);
+      L.push('');
+      L.push('Dear ' + toName + ':');
+      L.push('');
+      L.push('This letter is a formal demand for payment of an invoice that is past due.');
+      L.push('');
+    } else if(t.id==='refund'){
+      var work = val('f_work') || 'the work described in your invoice';
+      var prop2 = val('f_property') || '[the property]';
+      var est = Number(val('f_estimate') || 0);
+      subject = 'Refund demand — defective work at ' + prop2 + ' — ' + money(principal);
+      facts.push('On ' + (val('f_workdate')? d2s(val('f_workdate')) : '[date]') + ' you performed the following work at my property: ' + work + '.');
+      facts.push('I paid ' + money(principal) + ' for that work.');
+      if(val('f_warranty')) facts.push('Your invoice or written promise states: ' + val('f_warranty') + '.');
+      if(val('f_faildate')) facts.push('The work failed on ' + d2s(val('f_faildate')) + ', ' + daysBetween(val('f_workdate'), val('f_faildate')) + ' days after it was completed.');
+      if(val('f_finding')) facts.push('A second licensed contractor inspected the work and reported in writing that ' + val('f_finding') + '.');
+      if(est>0) facts.push('That contractor has estimated ' + money(est) + ' to correct the work.');
+      rule = 'The work was not performed in a workmanlike manner' + (val('f_warranty')? ', and it failed against your own written warranty' : '') + '.';
+      L.push('Re: ' + subject);
+      L.push('');
+      L.push('Dear ' + toName + ':');
+      L.push('');
+      L.push('This letter is a formal demand for a refund of money paid for work that was not performed properly.');
+      L.push('');
+    } else {
+      var ag2 = val('f_contract') || 'our agreement';
+      var sec = val('f_section') || 'the agreement';
+      subject = 'Notice of breach and demand — ' + ag2 + (val('f_agdate')? ' dated ' + d2s(val('f_agdate')) : '') + ' — ' + money(principal);
+      facts.push('On ' + (val('f_agdate')? d2s(val('f_agdate')) : '[date]') + ' we entered into ' + ag2 + ', under which you agreed to ' + (val('f_obligation') || '[obligation]') + '.');
+      if(val('f_quote')) facts.push('The agreement provides, in ' + sec + ': "' + val('f_quote') + '".');
+      if(val('f_breachdate')) facts.push('On ' + d2s(val('f_breachdate')) + ' you failed to perform that obligation' + (val('f_breachdesc') ? ': you ' + val('f_breachdesc') : '') + '.');
+      facts.push('I have performed my own obligations under the agreement.');
+      rule = 'That failure is a breach of ' + sec + ' of our agreement, and it has caused me a loss of ' + money(principal) + '.';
+      L.push('Re: ' + subject);
+      L.push('');
+      L.push('Dear ' + toName + ':');
+      L.push('');
+      L.push('This letter is formal notice that you have breached our agreement, and a demand for the amount set out below.');
+      L.push('');
+    }
+
+    L.push('Facts');
+    L.push('');
+    facts.forEach(function(f){ L.push('· ' + f); });
+    L.push('');
+    L.push('The rule I am relying on');
+    L.push('');
+    L.push(rule);
+    L.push('');
+    L.push('The amount claimed');
+    L.push('');
+    var addonLabel = t.id==='deposit' ? 'Statutory penalty claimed' : (t.id==='invoice' ? 'Interest claimed' : (t.id==='refund' ? 'Cost to correct the work' : 'Additional loss claimed'));
+    L.push('  Principal                              ' + money(principal));
+    if(addon>0) L.push('  ' + addonLabel + (' '.repeat(Math.max(1, 39-addonLabel.length))) + money(addon));
+    if(costs>0) L.push('  Costs already incurred                 ' + money(costs));
+    L.push('  TOTAL                                  ' + money(total));
+    L.push('');
+    L.push('What I am asking for');
+    L.push('');
+    L.push('I demand payment of ' + money(total) + ' by ' + pay + ', no later than ' + d2s(due) + '.');
+    var courtLine = court + (county ? ', ' + county : '');
+    if(t.id==='deposit'){
+      L.push('If payment is not received by that date, I will file a claim in ' + courtLine + ' for the deposit, the statutory remedy described above and my filing costs.');
+    } else if(t.id==='invoice'){
+      L.push('If payment is not received by that date, I will file a claim in ' + courtLine + ' for the invoice, the interest claimed and my filing costs.');
+    } else if(t.id==='refund'){
+      var claim = money(principal + addon + costs);
+      L.push('If the refund is not received by that date, I will file a claim in ' + courtLine + ' for the amount paid' + (addon>0? ', the cost of correcting the work' : '') + ' and my filing costs — ' + claim + ' in total.');
+    } else {
+      L.push('If the matter is not resolved by that date, I will file a claim in ' + courtLine + ' for damages of ' + money(total) + ' plus my filing costs.');
+    }
+    L.push('');
+    L.push('I am preserving all documents, messages, photographs and records relating to this matter, and I ask you to preserve yours as well.');
+    L.push('');
+    L.push('Sincerely,');
+    L.push('');
+    L.push('');
+    L.push(fromName);
+    var enc = val('f_enc');
+    if(enc){
+      L.push('');
+      var lines = enc.split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+      if(lines.length){
+        L.push('Enclosures:');
+        lines.forEach(function(x,i){ L.push('  ' + (i+1) + '. ' + x); });
+      }
+    }
+    return L.join('\n');
+  }
+
+  // ---------------- checks
+  function runChecks(text){
+    var msgs = [];
+    if(/\[[^\]]+\]/.test(text)){
+      var left = text.match(/\[[^\]]+\]/g) || [];
+      var uniq = left.filter(function(v,i,a){ return a.indexOf(v)===i; });
+      msgs.push('Still to fill: ' + uniq.slice(0,6).join(' '));
+    }
+    var total = Number(val('f_principal')||0) + Number(val('f_addon')||0) + Number(val('f_costs')||0);
+    if(Number(val('f_principal')||0)<=0) msgs.push('Principal is empty — the letter will claim $0.00.');
+    if(val('f_state')==='' && D.types[cur].id==='deposit') msgs.push('Choose your state so the deposit statute and deadline are filled in.');
+    if(!val('f_letterdate')) msgs.push('No letter date set — today is used.');
+    if(!val('f_court')) msgs.push('No court named — the consequence paragraph will have a placeholder.');
+    if(msgs.length===0) msgs.push('All fields present. Check the amount (' + money(total) + ') and the deadline before you send.');
+    $('#checks').textContent = msgs.join(' · ');
+  }
+
+  function generate(){
+    var text = build();
+    $('#out').textContent = text;
+    runChecks(text);
+    saveDraft();
+    return text;
+  }
+
+  // ---------------- draft storage
+  var KEY = 'korenart_demand_letter_v1';
+  function fields(){
+    return Array.prototype.slice.call(document.querySelectorAll('input[id^="f_"], textarea[id^="f_"], select[id^="f_"]'));
+  }
+  function saveDraft(){
+    try{
+      var o = {type:cur};
+      fields().forEach(function(e){ o[e.id] = e.value; });
+      localStorage.setItem(KEY, JSON.stringify(o));
+    }catch(e){}
+  }
+  function fillFromDraft(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      fields().forEach(function(e){ if(o[e.id]!==undefined && e.value==='') e.value = o[e.id]; });
+    }catch(e){}
+  }
+  function bindSave(){
+    fields().forEach(function(e){
+      e.removeEventListener('input', saveDraft);
+      e.addEventListener('input', saveDraft);
+    });
+  }
+
+  // ---------------- actions
+  $('#gen').addEventListener('click', generate);
+
+  $('#copy').addEventListener('click', function(){
+    var t = $('#out').textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ flash('Copied'); }, function(){ legacyCopy(t); });
+    } else legacyCopy(t);
+  });
+  function legacyCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); flash('Copied'); }catch(e){ flash('Select the text and copy it'); }
+    document.body.removeChild(ta);
+  }
+  function flash(m){
+    var p = $('#checks'); if(!p) return;
+    var old = p.textContent;
+    p.textContent = m;
+    setTimeout(function(){ p.textContent = old; }, 1600);
+  }
+
+  $('#print').addEventListener('click', function(){
+    if($('#out').textContent.indexOf('Fill in the fields')===0) generate();
+    window.print();
+  });
+
+  $('#dl').addEventListener('click', function(){
+    var t = $('#out').textContent;
+    var blob = new Blob([t], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var name = (val('f_to_name')||'demand').replace(/[^A-Za-z0-9]+/g,'_');
+    a.download = 'Demand_Letter_' + name + '.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 800);
+  });
+
+  $('#clear').addEventListener('click', function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    fields().forEach(function(e){ e.value=''; });
+    $('#f_days').value = '14';
+    $('#f_letterdate').value = today();
+    $('#out').textContent = 'Fill in the fields on the left and press Generate the letter.';
+    $('#checks').textContent = '';
+  });
+
+  // ---------------- example
+  var EXAMPLES = {
+    deposit: {f_from_name:'Jordan Avery', f_from_addr:'2140 Maple Street, Apt 5\nPortland, OR 97205', f_from_email:'jordan.avery@example.com', f_from_phone:'(555) 010-2233',
+      f_to_name:'Ana Ruiz', f_to_entity:'Belmont Property Holdings LLC', f_to_addr:'900 Wilshire Blvd, Suite 400\nLos Angeles, CA 90017', f_to_email:'ar@belmont.example',
+      f_property:'148 Belmont Ave., Apt. 3, Los Angeles, CA 90026', f_state:'California', f_lease:'2026-01-04', f_vacate:'2026-06-01', f_keys:'2026-06-01', f_address_given:'2026-06-01',
+      f_principal:'2400', f_addon:'2400', f_costs:'0', f_letterdate:'2027-03-03', f_days:'14',
+      f_pay:'check payable to Jordan Avery at the address above', f_court:'Small Claims Division of the Superior Court of California', f_county:'County of Los Angeles',
+      f_enc:'Lease dated January 4, 2026\nDeposit check and bank record\nDated move-in and move-out photographs\nFebruary 2, 2027 reminder email'},
+    invoice: {f_from_name:'Sam Okafor', f_from_addr:'88 Dean Street, Brooklyn, NY 11201', f_from_email:'sam@okafor.design', f_from_phone:'(555) 442-1180',
+      f_to_name:'Jordan Ellis', f_to_entity:'Northline Marketing LLC', f_to_addr:'12 Hudson Place, New York, NY 10013', f_to_email:'jordan@northline.example',
+      f_agreement:'statement of work', f_agdate:'2026-10-12', f_delivered:'2026-11-14', f_accept:'"this is exactly right, we will launch Monday"',
+      f_invno:'INV-2026-118', f_invdate:'2026-11-14', f_duedate:'2026-12-14', f_rate:'1.5',
+      f_principal:'3600', f_addon:'216', f_costs:'0', f_letterdate:'2027-03-03', f_days:'14',
+      f_pay:'bank transfer to the account on the invoice', f_court:'Civil Court of the City of New York, Small Claims Part', f_county:'County of New York',
+      f_enc:'Statement of work dated October 12, 2026\nInvoice INV-2026-118\nDelivery email and your reply of November 15\nFebruary 2, 2027 email promising payment'},
+    refund: {f_from_name:'Dana Whitfield', f_from_addr:'44 Oak Ridge Drive, Austin, TX 78745', f_from_email:'dana.w@example.com', f_from_phone:'(555) 771-0093',
+      f_to_name:'Luis Ferrer', f_to_entity:'Ferrer HVAC LLC', f_to_addr:'1900 Barton Springs Rd, Austin, TX 78704', f_to_email:'luis@ferrerhvac.example',
+      f_property:'44 Oak Ridge Drive, Austin, TX 78745', f_work:'compressor replacement, full system test', f_workdate:'2027-02-04', f_faildate:'2027-02-13',
+      f_finding:'the compressor was not properly evacuated or charged and the system has leaked since installation',
+      f_estimate:'2400', f_warranty:'12-month parts and labour warranty',
+      f_principal:'1850', f_addon:'550', f_costs:'0', f_letterdate:'2027-03-03', f_days:'14',
+      f_pay:'check payable to Dana Whitfield at the address above', f_court:'Justice of the Peace Court, Precinct 5', f_county:'Travis County, Texas',
+      f_enc:'Invoice 2291 and card receipt\nText messages of February 15 to 16\nInspection report and estimate from Northline Mechanical'},
+    breach: {f_from_name:'Mira Chen, Bright Line Studio LLC', f_from_addr:'700 Pike Street, Seattle, WA 98101', f_from_email:'mira@brightline.example', f_from_phone:'(555) 220-4417',
+      f_to_name:'Alex Moore', f_to_entity:'Harbor Retail LLC', f_to_addr:'88 Harbor Way, Seattle, WA 98104', f_to_email:'alex@harborretail.example',
+      f_contract:'website build agreement', f_agdate:'2026-11-03', f_obligation:'design and build a four-page retail website for $4,500.00',
+      f_section:'section 3', f_breachdate:'2026-12-09', f_breachdesc:'cancelled the project and refused to pay the kill fee in section 3', f_quote:'on cancellation by either party after the design phase, the client pays 50% of the remaining balance as a kill fee',
+      f_principal:'2250', f_addon:'0', f_costs:'0', f_letterdate:'2027-03-03', f_days:'14',
+      f_pay:'bank transfer to the account on our invoices', f_court:'District Court, Small Claims Division', f_county:'King County, Washington',
+      f_enc:'Signed agreement dated November 3, 2026\nDesign delivery email of November 26 and your approval of November 27\nYour email of December 9 pausing the project'}
+  };
+
+  $('#demo').addEventListener('click', function(){
+    var t = D.types[cur];
+    var ex = EXAMPLES[t.id] || {};
+    fields().forEach(function(e){ if(ex[e.id]!==undefined) e.value = ex[e.id]; });
+    if(!val('f_letterdate')) $('#f_letterdate').value = today();
+    $('#out').textContent = build();
+    runChecks($('#out').textContent);
+  });
+
+  // ---------------- init
+  $('#f_letterdate').value = today();
+  renderFields();
+  bindSave();
+  fillFromDraft();
+  if(!val('f_letterdate')) $('#f_letterdate').value = today();
+  generate();
+})();
+</script>
+</body>
+</html>

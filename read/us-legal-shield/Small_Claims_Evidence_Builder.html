@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08211F">
+<title>Small Claims Evidence Builder — 2027 Legal Shield Kit</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:820px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.6em 0}
+.field label{font-size:.76em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.66em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.4em;flex-wrap:wrap;padding:.7rem .9rem .6rem;position:sticky;top:0;z-index:20;
+ background:var(--paper);border-bottom:1px solid var(--rule)}
+.tabs button{font:inherit;font-size:.74em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .9em;cursor:pointer}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.out{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ font-size:.74em;line-height:1.55;background:#fff;color:#15201E;border:1px solid var(--rule);
+ border-radius:10px;padding:1em;max-height:60vh;overflow:auto}
+@media(prefers-color-scheme:dark){.out{background:#F7F4EC;color:#15201E}}
+.score{display:flex;align-items:center;gap:.9em;margin:.6em 0}
+.score .n{font-size:2.1em;font-weight:900;color:var(--forest);line-height:1}
+.score .g{font-size:1.5em;font-weight:900;color:var(--amber)}
+.bar{height:10px;background:var(--rule);border-radius:999px;overflow:hidden;margin:.4em 0 .2em}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--forest));width:0}
+.item{display:flex;gap:.6em;align-items:flex-start;padding:.55em 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:none}
+.item input[type=checkbox]{width:1.15em;height:1.15em;margin-top:.15em;accent-color:#0E3A36}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-size:.8em;font-weight:700;line-height:1.4}
+.item .wh{font-size:.66em;color:var(--muted);line-height:1.45;margin-top:.15em}
+.item .tag{font-size:.6em;font-weight:800;letter-spacing:.04em;padding:.15em .45em;border-radius:999px;
+ background:var(--amber2);color:#6B3E12;white-space:nowrap}
+.item.done .nm{color:var(--forest)}
+.item input[type=text]{margin-top:.35em;font-size:.78em;padding:.35em .5em}
+table.tl{width:100%;border-collapse:collapse;font-size:.76em;margin:.4em 0}
+table.tl th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.72em}
+table.tl td{border-bottom:1px solid var(--rule);padding:.35em .5em;vertical-align:top}
+table.tl input{font-size:.95em;padding:.3em .4em}
+.foot{font-size:.68em;color:var(--muted);text-align:center;margin:1.6em 0 0;line-height:1.6}
+@media print{
+ header,.tabs,.btns,.no-print,.foot{display:none!important}
+ body{background:#fff;color:#000;padding:0}
+ main{max-width:none;padding:0}
+ .out{border:none;max-height:none;font-size:10.5pt;padding:0}
+ .card{border:none;padding:0}
+}
+
+.scorebox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1em;margin:.8em 0}
+.legend{display:flex;gap:1em;flex-wrap:wrap;font-size:.7em;color:var(--muted);margin:.5em 0}
+.legend b{color:var(--ink2)}
+.group{margin:1em 0}
+.grade-note{font-size:.76em;color:var(--ink2);margin:.3em 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">2027 US LEGAL SHIELD KIT · OFFLINE TOOL</div>
+  <h1>Small Claims Evidence Builder</h1>
+  <p>24 items in four groups · live A-to-D readiness grade · case timeline · print for the hearing. Works offline; your work is saved in this browser only.</p>
+</header>
+<main>
+  <section class="scorebox no-print">
+    <div class="score">
+      <div class="n" id="pts">0</div>
+      <div class="g" id="grd">D</div>
+      <div style="flex:1;min-width:0">
+        <div class="bar"><i id="bar"></i></div>
+        <div class="grade-note" id="gtext">Tick the items you hold. A missing required item caps the grade one level.</div>
+      </div>
+    </div>
+    <div class="legend"><span><b>Required</b> — thirteen items without which a claim usually fails</span><span><b>Supporting</b> — strengthens a case that already stands</span><span class="sub">Score out of 100</span></div>
+    <div class="btns no-print">
+      <button class="btn" id="print">Print / Save as PDF</button>
+      <button class="btn ghost" id="demo">Load an example</button>
+      <button class="btn ghost" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <div id="groups"></div>
+
+  <h2>Case timeline</h2>
+  <p class="hint">One event per line, in date order, with the exhibit number. This is the page a judge reads first.</p>
+  <table class="tl" id="tltable">
+    <thead><tr><th style="width:22%">Date</th><th>Event</th><th style="width:20%">Exhibit</th><th class="no-print" style="width:8%"></th></tr></thead>
+    <tbody id="tltb"></tbody>
+  </table>
+  <div class="btns no-print">
+    <button class="btn ghost" id="addrow">Add a line</button>
+    <button class="btn ghost" id="sortrows">Sort by date</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Claim summary</h3>
+    <div class="row">
+      <div class="field"><label>Claimant</label><input type="text" id="c_you" placeholder="Your name"></div>
+      <div class="field"><label>Defendant (legal name)</label><input type="text" id="c_them" placeholder="Entity or person you could serve"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>Amount claimed ($)</label><input type="number" id="c_amt" step="0.01" placeholder="2400"></div>
+      <div class="field"><label>Court</label><input type="text" id="c_court" placeholder="County small claims court"></div>
+      <div class="field"><label>Filing deadline</label><input type="date" id="c_dl"></div>
+    </div>
+  </div>
+
+  <p class="foot">2027 US Small Claims, Lease Deposit &amp; Freelance Contract Shield Kit · KORENART PRESS<br>
+General legal information, not legal advice · scores follow Appendix B · &#8734; lifetime access</p>
+</main>
+<script>window.__DATA__ = {"items": [{"group": "A. The agreement", "items": [{"no": 1, "name": "Signed lease, contract, proposal or statement of work", "weight": 6, "req": true, "what": "The document that creates the duty. A signed copy, or the email that accepted a written offer."}, {"no": 2, "name": "The counterparty's exact legal name, entity type and address", "weight": 4, "req": true, "what": "Who you sue decides whether the judgment is collectible. An LLC name from the state's business search, not a trade name on a sign."}, {"no": 3, "name": "Every amendment, addendum, renewal and rate change", "weight": 3, "req": false, "what": "Later paper overrides earlier paper. Include the lease renewal, the revised estimate, the text that changed the price."}, {"no": 4, "name": "House rules, manuals, or terms incorporated by reference", "weight": 2, "req": false, "what": "The document the other side will quote at the hearing. You want to have read it first."}, {"no": 5, "name": "Your own legal capacity and authority (personal or business)", "weight": 2, "req": false, "what": "If you sue as a business, the registration; if you signed for someone else, the authority."}, {"no": 6, "name": "The other side's registration or licence, if regulated", "weight": 3, "req": false, "what": "State contractor licence, business registration, property manager's licence. It also tells you who is legally responsible."}]}, {"group": "B. The money", "items": [{"no": 7, "name": "Proof you paid: bank statement, card statement, cleared check, Zelle/Cash App receipt", "weight": 6, "req": true, "what": "A screenshot of a transfer is weak. The statement with the line item is evidence."}, {"no": 8, "name": "Invoice, estimate or quote that set the price", "weight": 5, "req": true, "what": "What was promised for what money, in a document created before the dispute."}, {"no": 9, "name": "Your own demand for payment or return, dated", "weight": 5, "req": true, "what": "The letter this kit generates. It converts a complaint into a record."}, {"no": 10, "name": "Proof of delivery of the demand (certified mail receipt, tracking, email header)", "weight": 4, "req": true, "what": "A demand nobody can prove was received is a letter you wrote to yourself."}, {"no": 11, "name": "The arithmetic: principal, interest, fees, total claimed", "weight": 3, "req": true, "what": "One page, line by line. Judges award what they can add up."}, {"no": 12, "name": "Proof of any loss beyond the money paid (lost work, replacement cost, storage)", "weight": 3, "req": false, "what": "Replacement invoices, a second contractor's quote, days of lost income with a basis."}]}, {"group": "C. The conversation", "items": [{"no": 13, "name": "Text messages, complete threads, not cropped", "weight": 5, "req": true, "what": "Export the thread or photograph the screen with the other party's number visible. Cropping looks like editing."}, {"no": 14, "name": "Emails with full headers showing sender, recipient, date", "weight": 5, "req": true, "what": "The header is what makes an email a document rather than a printout."}, {"no": 15, "name": "The other side's admissions in writing", "weight": 5, "req": false, "what": "One sentence — 'we owe you', 'the unit was fine', 'we'll send it' — is worth more than ten pages of argument."}, {"no": 16, "name": "A dated log of calls: who, when, what was said", "weight": 3, "req": false, "what": "Contemporaneous notes. Contemporaneous beats detailed."}, {"no": 17, "name": "Your written notice of the problem at the time it happened", "weight": 4, "req": true, "what": "Sent before the dispute hardened. This is the document that proves you did not sit on the claim."}, {"no": 18, "name": "Any recording, if your state allows it and you made it lawfully", "weight": 2, "req": false, "what": "Check your state's consent rule first. In some states an unlawful recording is a crime, not evidence."}]}, {"group": "D. The condition and the clock", "items": [{"no": 19, "name": "Dated photographs: move-in, move-out, or before/after the work", "weight": 6, "req": true, "what": "Metadata dates or a printed date card. A photo without a date is a picture of a room."}, {"no": 20, "name": "A walkthrough, inspection or handover document signed by both sides", "weight": 4, "req": false, "what": "The single best defence against a damage claim, and the best proof of condition."}, {"no": 21, "name": "Third-party report: inspector, contractor, technician, appraiser", "weight": 5, "req": false, "what": "An expert who will sign a one-page opinion, or come to the hearing."}, {"no": 22, "name": "A witness with a name, an address and a phone number", "weight": 3, "req": false, "what": "Small claims courts take declarations; a willing witness is better."}, {"no": 23, "name": "The timeline: one date per event, in order, with the exhibit number", "weight": 6, "req": true, "what": "The document the judge reads first. Chapter 18 and the Evidence Builder both build it."}, {"no": 24, "name": "The deadline check: limitations period, notice period, deposit clock", "weight": 6, "req": true, "what": "A perfect case filed one day late is a dismissed case."}]}], "cases": [{"name": "Case 1 — $2,400 deposit, Los Angeles, no itemization", "type": "deposit", "state": "California", "claimed": 2400}, {"name": "Case 2 — $3,600 invoice, net 30, month four", "type": "invoice", "state": "New York", "claimed": 3600}, {"name": "Case 3 — $1,850 HVAC repair that did not repair", "type": "refund", "state": "Texas", "claimed": 1850}, {"name": "Case 4 — $6,200 deposit and last month, Miami", "type": "deposit", "state": "Florida", "claimed": 4000}, {"name": "Case 5 — $890 deposit for work never started", "type": "breach", "state": "Illinois", "claimed": 890}, {"name": "Case 6 — $4,500 website build, cancelled at 60%", "type": "breach", "state": "Washington", "claimed": 2250}]};</script>
+<script>
+(function(){
+  var D = window.__DATA__;
+  var $ = function(s){ return document.querySelector(s); };
+  var KEY = 'korenart_evidence_v1';
+  var state = {on:{}, notes:{}, rows:[], claim:{}};
+
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      state.on = o.on || {}; state.notes = o.notes || {};
+      state.rows = o.rows || []; state.claim = o.claim || {};
+    }
+  }catch(e){}
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  // ---------------- groups
+  var host = $('#groups');
+  D.items.forEach(function(g){
+    var sec = document.createElement('section');
+    sec.className = 'group';
+    var h = document.createElement('h3');
+    h.textContent = g.group;
+    sec.appendChild(h);
+    g.items.forEach(function(it){
+      var row = document.createElement('div');
+      row.className = 'item';
+      row.setAttribute('data-no', String(it.no));
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'it' + it.no;
+      cb.checked = !!state.on[it.no];
+      cb.addEventListener('change', function(){
+        state.on[it.no] = cb.checked;
+        row.className = 'item' + (cb.checked ? ' done' : '');
+        score(); save();
+      });
+
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+      var nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.textContent = it.no + '. ' + it.name;
+      var wh = document.createElement('div');
+      wh.className = 'wh';
+      wh.textContent = it.what;
+      var note = document.createElement('input');
+      note.type = 'text';
+      note.placeholder = 'Where it is / what is missing';
+      note.value = state.notes[it.no] || '';
+      note.addEventListener('input', function(){ state.notes[it.no] = note.value; save(); });
+      txt.appendChild(nm); txt.appendChild(wh); txt.appendChild(note);
+
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = (it.req ? 'REQUIRED · ' : 'SUPPORTING · ') + it.weight + ' pts';
+
+      row.appendChild(cb); row.appendChild(txt); row.appendChild(tag);
+      if(cb.checked) row.className = 'item done';
+      sec.appendChild(row);
+    });
+    host.appendChild(sec);
+  });
+
+  // ---------------- score
+  function score(){
+    var max = 0, pts = 0, missingReq = [];
+    D.items.forEach(function(g){
+      g.items.forEach(function(it){
+        max += it.weight;
+        if(state.on[it.no]) pts += it.weight;
+        else if(it.req) missingReq.push(it.no);
+      });
+    });
+    var pct = Math.round(pts / max * 100);
+    var grade = pct >= 85 ? 'A' : pct >= 70 ? 'B' : pct >= 50 ? 'C' : 'D';
+    var capped = missingReq.length > 0;
+    var final = grade;
+    if(capped){
+      final = grade === 'A' ? 'B' : grade === 'B' ? 'C' : 'C' === grade ? 'D' : 'D';
+    }
+    $('#pts').textContent = String(pct);
+    $('#grd').textContent = final;
+    $('#bar').style.width = pct + '%';
+    var msg = pct >= 85 ? 'Court-ready. File when you are ready.' :
+              pct >= 70 ? 'Strong. Two or three gaps a week of work closes.' :
+              pct >= 50 ? 'Arguable but fragile. Expect to win the documented part only.' :
+                          'Not ready. Filing now spends a fee to teach the other side your case.';
+    if(capped) msg += ' Missing required items: ' + missingReq.slice(0,6).join(', ') + (missingReq.length>6? ' …' : '') + '. The grade is capped one level until they are in the file.';
+    $('#gtext').textContent = msg;
+    return {pct:pct, grade:final, raw:grade, missing:missingReq};
+  }
+
+  // ---------------- sync the DOM from state (used by the example and reset)
+  function syncDom(){
+    D.items.forEach(function(g){
+      g.items.forEach(function(it){
+        var cb = document.getElementById('it' + it.no);
+        if(!cb) return;
+        cb.checked = !!state.on[it.no];
+        var row = cb.closest('.item');
+        if(row) row.className = 'item' + (cb.checked ? ' done' : '');
+        var note = row ? row.querySelector('input[type=text]') : null;
+        if(note) note.value = state.notes[it.no] || '';
+      });
+    });
+    cf.forEach(function(p){
+      var e = document.getElementById(p[0]);
+      if(e) e.value = state.claim[p[1]] || '';
+    });
+    renderRows();
+    score();
+  }
+  window.__evi = {state:state, score:score, sync:syncDom};
+
+  // ---------------- timeline
+  function renderRows(){
+    var tb = $('#tltb');
+    tb.innerHTML = '';
+    if(state.rows.length===0) state.rows.push({d:'', e:'', x:''});
+    state.rows.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td');
+      var d = document.createElement('input'); d.type='date'; d.value = r.d || '';
+      d.addEventListener('change', function(){ r.d = d.value; save(); });
+      td1.appendChild(d);
+      var td2 = document.createElement('td');
+      var e = document.createElement('input'); e.type='text'; e.value = r.e || ''; e.placeholder = 'What happened';
+      e.addEventListener('input', function(){ r.e = e.value; save(); });
+      td2.appendChild(e);
+      var td3 = document.createElement('td');
+      var x = document.createElement('input'); x.type='text'; x.value = r.x || ''; x.placeholder = 'Ex. 1';
+      x.addEventListener('input', function(){ r.x = x.value; save(); });
+      td3.appendChild(x);
+      var td4 = document.createElement('td');
+      td4.className = 'no-print';
+      var b = document.createElement('button');
+      b.className = 'btn ghost'; b.textContent = '✕';
+      b.style.padding = '.25em .5em'; b.style.fontSize = '.9em';
+      b.addEventListener('click', function(){ state.rows.splice(i,1); save(); renderRows(); });
+      td4.appendChild(b);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tb.appendChild(tr);
+    });
+  }
+
+  $('#addrow').addEventListener('click', function(){ state.rows.push({d:'',e:'',x:''}); save(); renderRows(); });
+  $('#sortrows').addEventListener('click', function(){
+    state.rows.sort(function(a,b){
+      if(!a.d) return 1; if(!b.d) return -1;
+      return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+    });
+    save(); renderRows();
+  });
+
+  // ---------------- claim fields
+  var cf = [['c_you','you'],['c_them','them'],['c_amt','amt'],['c_court','court'],['c_dl','dl']];
+  cf.forEach(function(p){
+    var e = document.getElementById(p[0]);
+    if(!e) return;
+    e.value = state.claim[p[1]] || '';
+    e.addEventListener('input', function(){ state.claim[p[1]] = e.value; save(); });
+  });
+
+  // ---------------- demo
+  $('#demo').addEventListener('click', function(){
+    var c = D.cases[0];
+    state.on = {};
+    D.items.forEach(function(g){ g.items.forEach(function(it){ state.on[it.no] = true; }); });
+    // a realistic A file still lacks one or two supporting items
+    state.on[4] = false; state.on[18] = false;
+    state.notes = {2:'Registered agent address from the state business search', 11:'$2,400 + $2,400 + $75 = $4,875',
+      17:'Reminder email of February 2, 2027', 24:'Civil Code 1950.5 — 21 days from June 1; filed March 20'};
+    state.rows = [
+      {d:'2026-01-04', e:'Lease signed; $2,400 deposit paid by check', x:'Ex. 1–2'},
+      {d:'2026-06-01', e:'Vacated; keys returned; forwarding address given', x:'Ex. 4–5'},
+      {d:'2026-06-22', e:'21 days elapsed; no refund, no itemisation', x:''},
+      {d:'2027-02-02', e:'Reminder email sent; no reply', x:'Ex. 7'},
+      {d:'2027-03-03', e:'Demand letter sent by certified mail', x:'Ex. 8'},
+      {d:'2027-03-17', e:'Deadline expired; no payment', x:''}
+    ];
+    state.claim = {you:'Jordan Avery', them:'Belmont Property Holdings LLC', amt:'4875',
+      court:'Superior Court of California, County of Los Angeles', dl:'2029-06-01'};
+    save();
+    syncDom();
+  });
+
+  $('#reset').addEventListener('click', function(){
+    if(!confirm('Clear every tick, note and timeline line in this browser?')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    state.on = {}; state.notes = {}; state.rows = [{d:'',e:'',x:''}]; state.claim = {};
+    syncDom();
+  });
+
+  $('#print').addEventListener('click', function(){ window.print(); });
+
+  renderRows();
+  score();
+})();
+</script>
+</body>
+</html>
