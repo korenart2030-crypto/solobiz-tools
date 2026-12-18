@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D2A24">
+<title>確定申告・年末チェックリストプランナー（30項目）｜2027 節税マスターキット</title>
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;
+ --gold:#B4813A;--paper:#FDFBF6;--panel:#FFFFFF;--red:#A6321F;--green:#1F6B52;--amber:#B4711F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;line-height:1.7;
+ -webkit-text-size-adjust:100%}
+header{background:#0D2A24;color:#F7F2E4;padding:14px 16px}
+header .k{font-size:10px;letter-spacing:.22em;color:#E4C68A;font-weight:700}
+header h1{font-size:17px;margin:6px 0 2px;line-height:1.4}
+header p{margin:0;font-size:11px;color:#C9C2B0}
+main{max-width:1040px;margin:0 auto;padding:14px 14px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+section.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 12px;min-width:0}
+section.card h2{font-size:13px;color:var(--forest);margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--forest)}
+label{display:block;font-size:11.5px;color:var(--ink2);margin:7px 0 3px;font-weight:700}
+label small{font-weight:400;color:var(--muted)}
+input[type=number],select{width:100%;max-width:320px;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;
+ font-size:15px;background:#FFFDF8;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.unit{font-size:10.5px;color:var(--muted);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--forest);background:var(--forest);
+ color:#F7F2E4;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFDF8;color:var(--forest)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .t{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:22px;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;word-break:break-word}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:6px 7px;font-weight:700}
+td{border:1px solid var(--rule);padding:5px 7px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;background:#F6EDDD;color:var(--forest)}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.stress{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.stress.ok{background:#EAF1ED;border-left-color:var(--green)}
+.stress b{color:var(--red)}
+.stress.ok b{color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:#E4C68A;color:#141C18}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0D2A24;color:#C9C2B0;font-size:10px;padding:6px 12px;
+ display:flex;justify-content:space-between;gap:8px}
+@media(max-width:560px){footer{font-size:9px;padding:5px 9px;line-height:1.4}
+ footer span:last-child{display:none}
+ main{padding-bottom:90px}
+ input[type=number],select{max-width:none}}
+@media(min-width:700px){
+ header h1{font-size:21px} main{padding:20px 20px 80px}
+ section.card{padding:16px 18px} label{font-size:12px}
+ .kpi .v{font-size:25px}
+}
+@media print{
+ header,footer,.row,.no-print{display:none!important}
+ body{background:#fff} main{padding:0;max-width:none}
+ section.card{border:none;padding:0;margin:0 0 10px;break-inside:avoid}
+ .kpi,.stress{break-inside:avoid}
+}
+
+.types{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.types label{display:flex;align-items:center;gap:7px;border:1.5px solid var(--rule);border-radius:10px;padding:8px 11px;
+ font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;margin:0;background:#FFFDF8;flex:1 1 180px}
+.types input{width:18px;height:18px;accent-color:#1D5B4C}
+.types label.on{border-color:#1D5B4C;background:#EAF1ED;color:#1F6B52}
+.items{display:grid;gap:7px}
+.item{display:flex;gap:9px;align-items:flex-start;background:#FFFDF8;border:1px solid var(--rule);
+ border-radius:9px;padding:9px 10px}
+.item.hidden{display:none}
+.item input{width:20px;height:20px;margin:1px 0 0;accent-color:#1F6B52;flex:none}
+.item .lb{font-size:12.5px;line-height:1.55}
+.item .meta{font-size:10.5px;color:var(--muted);margin-top:2px}
+.item .w{font-size:10px;font-weight:900;color:#B4813A;border:1px solid #B4813A;border-radius:999px;padding:0 6px;margin-left:5px}
+.item .ty{font-size:9.5px;font-weight:700;color:#2C6B5E;background:#E7F0EC;border-radius:999px;padding:1px 6px;margin-left:5px}
+.item.on{background:#EAF1ED;border-color:#1F6B52}
+.item.on .lb{color:#1F6B52;font-weight:700}
+.cat{margin:14px 0 6px;font-size:12.5px;font-weight:900;color:var(--forest);display:flex;justify-content:space-between;align-items:baseline}
+.cat span{font-weight:400;color:var(--muted);font-size:10.5px}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:11px}
+.bar .track{height:10px;background:#EFEAE0;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:#B4813A;border-radius:999px}
+.bar .fill.g{background:#1F6B52}.bar .fill.a{background:#B4711F}.bar .fill.r{background:#A6321F}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scoreBox{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.gradeBig{font-size:46px;font-weight:900;line-height:1;color:var(--forest)}
+.gradeBig.g{color:#1F6B52}.gradeBig.a{color:#B4711F}.gradeBig.r{color:#A6321F}
+.progress{height:12px;background:#EFEAE0;border-radius:999px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--forest2);width:0}
+.top3{margin:6px 0 0;padding-left:1.2em;font-size:12px}
+.top3 li{margin:3px 0}
+.mk{display:inline-block;font-weight:900;font-size:12px;border-radius:6px;padding:1px 7px}
+.mk.o{background:#EAF1ED;color:#1F6B52}.mk.t{background:#F8F0DF;color:#B4711F}.mk.x{background:#F8E4DE;color:#A6321F}
+@media(max-width:560px){.scoreBox{grid-template-columns:1fr}.bar{grid-template-columns:92px 1fr 40px}}
+</style></head><body>
+
+<header>
+<div class="k">KORENART PRESS · TAX SAVING TOOL 02</div>
+<h1>確定申告・年末チェックリストプランナー（30項目）</h1>
+<p>会社員／会社員＋副業／フリーランスのタイプを選び、30項目を確認。未確認の配点からスコアと等級（A〜D）を判定します。</p>
+</header>
+<main>
+<section class="card">
+<h2>あなたのタイプ</h2>
+<div class="types"><label><input type="radio" name="typ" value="employee"> 会社員（給与のみ）</label><label><input type="radio" name="typ" value="side"> 会社員＋副業</label><label><input type="radio" name="typ" value="free"> フリーランス・個人事業主</label></div>
+<p class="note" style="margin-top:6px">タイプに応じて対象項目が切り替わります（会社員＝年末調整・ふるさと納税・医療費・NISA/iDeCo／副業＝副業の確定申告・住民税／フリーランス＝事業用口座など）。</p>
+</section>
+
+<section class="card">
+<h2>進捗と判定</h2>
+<div class="scoreBox">
+ <div>
+  <div style="display:flex;align-items:baseline;gap:10px">
+   <div class="gradeBig" id="grade">A</div>
+   <div><div style="font-size:13px;font-weight:900" id="gradeLabel">—</div>
+   <div class="note" id="scoreTxt">0 / 0 項目 確認済み</div></div>
+  </div>
+  <div class="progress"><i id="pbar"></i></div>
+  <p class="note" id="advice" style="margin-top:8px"></p>
+ </div>
+ <div>
+  <div style="font-size:11px;font-weight:700;color:#6B6659">未確認の配点（対象項目の合計点中）</div>
+  <div style="font-size:26px;font-weight:900;color:#A6321F;font-variant-numeric:tabular-nums" id="riskW">—</div>
+  <div class="note">スコア（未確認の割合） <b id="score">—</b> / 100</div>
+  <div class="bars" id="bars"></div>
+ </div>
+</div>
+<div class="row no-print">
+ <button class="btn" id="save">保存</button>
+ <button class="btn ghost" id="clear">初期化</button>
+ <button class="btn ghost" id="print">印刷 / PDF</button>
+</div>
+<p class="note" style="margin-top:8px">入力はこの端末のブラウザにだけ保存されます（サーバー送信なし）。印刷するとチェック状態と判定が紙に出ます。</p>
+</section>
+
+<section class="card">
+<h2>未確認の重要項目</h2>
+<ol class="top3" id="top3"><li>—</li></ol>
+</section>
+
+<section class="card">
+<h2>30項目チェックリスト</h2>
+<div class="cat" data-cat="年末調整・給与">年末調整・給与<span>未チェックの配点がスコアになります</span></div><div class="items"><label class="item" id="it-e1" data-types="employee,side,free"><input type="checkbox" id="e1" data-item="1" data-cat="年末調整・給与" data-w="4"><span class="lb">源泉徴収票（給与所得）の支払金額・控除額を確認した<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：勤務先・e-Tax</span></span></label><label class="item" id="it-e2" data-types="employee,side,free"><input type="checkbox" id="e2" data-item="1" data-cat="年末調整・給与" data-w="4"><span class="lb">基礎控除・扶養控除等の申告書を提出し、控除額を反映した<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：年末調整</span></span></label><label class="item" id="it-e3" data-types="employee,side,free"><input type="checkbox" id="e3" data-item="1" data-cat="年末調整・給与" data-w="3"><span class="lb">社会保険料（健康保険・厚生年金・国民年金・国保）の年間支払額を確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：源泉徴収票・納付書</span></span></label><label class="item" id="it-e4" data-types="employee,side,free"><input type="checkbox" id="e4" data-item="1" data-cat="年末調整・給与" data-w="3"><span class="lb">年末調整の還付・追徴額を給与明細で確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：12月・1月の給与明細</span></span></label><label class="item" id="it-e5" data-types="side,free"><input type="checkbox" id="e5" data-item="1" data-cat="年末調整・給与" data-w="4"><span class="lb">給与以外の所得（副業・事業・雑所得）の金額を集計した<span class="w">4点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：帳簿・支払調書</span></span></label><div class="cat" data-cat="ふるさと納税">ふるさと納税<span>未チェックの配点がスコアになります</span></div><div class="items"><label class="item" id="it-f1" data-types="employee,side,free"><input type="checkbox" id="f1" data-item="1" data-cat="ふるさと納税" data-w="4"><span class="lb">寄附した自治体の数と合計額を一覧にした（5自治体以内か）<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：寄附の記録</span></span></label><label class="item" id="it-f2" data-types="employee,side,free"><input type="checkbox" id="f2" data-item="1" data-cat="ふるさと納税" data-w="4"><span class="lb">ワンストップ特例申請書を寄附ごとに提出した（翌年1月10日必着）<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：自治体・オンライン申請</span></span></label><label class="item" id="it-f3" data-types="employee,side,free"><input type="checkbox" id="f3" data-item="1" data-cat="ふるさと納税" data-w="3"><span class="lb">寄附金受領証明書（またはワンストップ申請の控え）を保管した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：メール・郵送書類</span></span></label><label class="item" id="it-f4" data-types="side,free"><input type="checkbox" id="f4" data-item="1" data-cat="ふるさと納税" data-w="4"><span class="lb">確定申告する場合、寄附金控除（受領証明書）を申告に含める<span class="w">4点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：確定申告書・e-Tax</span></span></label><label class="item" id="it-f5" data-types="employee,side,free"><input type="checkbox" id="f5" data-item="1" data-cat="ふるさと納税" data-w="3"><span class="lb">自分の限度額（住民税所得割の約2割）をシミュレーターで計算した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：JP_Tax_Saving_Simulator</span></span></label><div class="cat" data-cat="医療費・保険・住宅">医療費・保険・住宅<span>未チェックの配点がスコアになります</span></div><div class="items"><label class="item" id="it-m1" data-types="employee,side,free"><input type="checkbox" id="m1" data-item="1" data-cat="医療費・保険・住宅" data-w="4"><span class="lb">医療費・薬代の領収書を集計した（世帯合算）<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：領収書・明細</span></span></label><label class="item" id="it-m2" data-types="employee,side,free"><input type="checkbox" id="m2" data-item="1" data-cat="医療費・保険・住宅" data-w="3"><span class="lb">生命保険料控除・地震保険料控除の証明書を確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：保険会社の証明書</span></span></label><label class="item" id="it-m3" data-types="employee,side,free"><input type="checkbox" id="m3" data-item="1" data-cat="医療費・保険・住宅" data-w="3"><span class="lb">ふるさと納税と医療費控除の併用（ワンストップ→確定申告）を確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：申告の組み合わせ</span></span></label><label class="item" id="it-m4" data-types="employee,side,free"><input type="checkbox" id="m4" data-item="1" data-cat="医療費・保険・住宅" data-w="2"><span class="lb">セルフメディケーション税制の対象医薬品・健診受診を確認した<span class="w">2点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：レシート・健診結果</span></span></label><label class="item" id="it-m5" data-types="employee,side,free"><input type="checkbox" id="m5" data-item="1" data-cat="医療費・保険・住宅" data-w="3"><span class="lb">住宅ローン控除の残高証明書・控除額を確認した（初年度は確定申告）<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：金融機関・住宅借入金等特別控除</span></span></label><label class="item" id="it-m6" data-types="employee,side,free"><input type="checkbox" id="m6" data-item="1" data-cat="医療費・保険・住宅" data-w="3"><span class="lb">障害者控除・ひとり親控除など該当する控除を確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：戸籍・手帳・申告書</span></span></label><div class="cat" data-cat="副業・事業">副業・事業<span>未チェックの配点がスコアになります</span></div><div class="items"><label class="item" id="it-s1" data-types="side,free"><input type="checkbox" id="s1" data-item="1" data-cat="副業・事業" data-w="5"><span class="lb">副業の所得が20万円を超えるか判定した（収入−必要経費）<span class="w">5点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：帳簿・集計表</span></span></label><label class="item" id="it-s2" data-types="side,free"><input type="checkbox" id="s2" data-item="1" data-cat="副業・事業" data-w="4"><span class="lb">20万円以下でも住民税の申告が必要であることを確認した<span class="w">4点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：市区町村</span></span></label><label class="item" id="it-s3" data-types="side,free"><input type="checkbox" id="s3" data-item="1" data-cat="副業・事業" data-w="4"><span class="lb">開業届・青色申告承認申請書を提出した（青色申告）<span class="w">4点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：税務署・e-Tax</span></span></label><label class="item" id="it-s4" data-types="side,free"><input type="checkbox" id="s4" data-item="1" data-cat="副業・事業" data-w="5"><span class="lb">複式簿記＋e-Taxで申告する（令和9年分から65万円／75万円控除）<span class="w">5点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：会計ソフト・e-Tax</span></span></label><label class="item" id="it-s5" data-types="side,free"><input type="checkbox" id="s5" data-item="1" data-cat="副業・事業" data-w="4"><span class="lb">経費の領収書・帳簿を保存した（家事按分を含む）<span class="w">4点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：帳簿・領収書</span></span></label><label class="item" id="it-s6" data-types="side,free"><input type="checkbox" id="s6" data-item="1" data-cat="副業・事業" data-w="3"><span class="lb">少額減価償却・減価償却の計算をした<span class="w">3点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：固定資産台帳</span></span></label><label class="item" id="it-s7" data-types="free"><input type="checkbox" id="s7" data-item="1" data-cat="副業・事業" data-w="3"><span class="lb">事業用の口座・クレジットカードを分けた<span class="w">3点</span><span class="ty">フリーランス・個人事業主</span><span class="meta">確認する場所：通帳・カード</span></span></label><label class="item" id="it-s8" data-types="side,free"><input type="checkbox" id="s8" data-item="1" data-cat="副業・事業" data-w="3"><span class="lb">住民税の徴収方法（特別徴収／普通徴収）を確認した<span class="w">3点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：確定申告書第二表</span></span></label><div class="cat" data-cat="新NISA・iDeCo">新NISA・iDeCo<span>未チェックの配点がスコアになります</span></div><div class="items"><label class="item" id="it-n1" data-types="employee,side,free"><input type="checkbox" id="n1" data-item="1" data-cat="新NISA・iDeCo" data-w="4"><span class="lb">新NISAの年間投資枠（つみたて120万・成長240万）を確認した<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：証券会社</span></span></label><label class="item" id="it-n2" data-types="employee,side,free"><input type="checkbox" id="n2" data-item="1" data-cat="新NISA・iDeCo" data-w="4"><span class="lb">非課税保有限度額1,800万円（成長投資枠1,200万円内数）の残枠を確認した<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：証券会社の画面</span></span></label><label class="item" id="it-n3" data-types="employee,side,free"><input type="checkbox" id="n3" data-item="1" data-cat="新NISA・iDeCo" data-w="4"><span class="lb">iDeCoの掛金上限（2026年12月改正：会社員62,000円／自営業75,000円）を確認した<span class="w">4点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：iDeCo公式・運営管理機関</span></span></label><label class="item" id="it-n4" data-types="employee,side,free"><input type="checkbox" id="n4" data-item="1" data-cat="新NISA・iDeCo" data-w="3"><span class="lb">iDeCoの掛金を変更・設定した（2026年12月分から引落し）<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：e-iDeCo・運営管理機関</span></span></label><label class="item" id="it-n5" data-types="side,free"><input type="checkbox" id="n5" data-item="1" data-cat="新NISA・iDeCo" data-w="3"><span class="lb">小規模企業共済・iDeCoの掛金払込証明書を整理した<span class="w">3点</span><span class="ty">会社員＋副業・フリーランス・個人事業主</span><span class="meta">確認する場所：国民年金基金連合会</span></span></label><label class="item" id="it-n6" data-types="employee,side,free"><input type="checkbox" id="n6" data-item="1" data-cat="新NISA・iDeCo" data-w="3"><span class="lb">新NISAの売却・枠の再利用（翌年復活）を確認した<span class="w">3点</span><span class="ty">全タイプ</span><span class="meta">確認する場所：証券会社</span></span></label></div>
+<p class="note">配点は「確認できないまま期限を迎えた場合の取りこぼしの大きさ」の目安です。5点＝期限・申告に直結する重要項目。</p>
+</section>
+
+<section class="card">
+<h2>判定の目安</h2>
+<div class="tw"><table>
+<thead><tr><th>スコア（未確認の配点 %）</th><th>等級</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td class="n">0〜10</td><td><b>A 万全</b></td><td>未確認はほぼなし。期限と金額を最後に確認して完了</td></tr>
+<tr><td class="n">10超〜30</td><td><b>B あと少し</b></td><td>大きな抜けはない。未確認の項目を1つずつ潰す</td></tr>
+<tr><td class="n">30超〜60</td><td><b>C 要対応</b></td><td>期限の近い項目（ふるさと納税・年末調整・確定申告）から埋める</td></tr>
+<tr><td class="n">60超〜100</td><td><b>D 未着手</b></td><td>まずふるさと納税と年末調整から。早めに動く</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card">
+<h2>申告パターン早見表</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:22%">パターン</th><th style="width:12%">確定申告</th><th style="width:16%">住民税の申告</th><th style="width:16%">ワンストップ特例</th><th>メモ</th></tr></thead>
+<tbody><tr><td class="b">会社員（給与のみ・年末調整済み）</td><td>不要</td><td>不要（給与支払報告書）</td><td>使える（5自治体以内）</td><td>医療費控除・ふるさと納税（6自治体以上）・住宅ローン初年度などは確定申告</td></tr>
+<tr><td class="b">会社員＋副業（所得20万円以下）</td><td>原則不要</td><td>必要（市区町村へ）</td><td>使える（条件を満たせば）</td><td>副業所得が20万円を超えなければ所得税の申告は不要。住民税は申告</td></tr>
+<tr><td class="b">会社員＋副業（所得20万円超）</td><td>必要</td><td>確定申告で不要</td><td>使えない（確定申告で申告）</td><td>給与1か所なら「所得」で判定。副業が給与の場合は「収入」で判定</td></tr>
+<tr><td class="b">会社員＋副業（医療費控除などで申告）</td><td>必要</td><td>確定申告で不要</td><td>使えない</td><td>申告するなら副業分も含めて全所得を記載</td></tr>
+<tr><td class="b">フリーランス・個人事業主</td><td>必要（青色・白色）</td><td>確定申告で不要</td><td>使えない</td><td>開業届・青色申告承認申請書。令和9年分から青色申告特別控除が変わる</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>経費・控除の判定表（30項目）</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:8%">判定</th><th style="width:10%">区分</th><th style="width:28%">項目</th><th>条件・ひとこと</th></tr></thead>
+<tbody><tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>事業用のPC・モニター</td><td>事業使用割合で按分。10万円以上は減価償却</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>スマホ・通信費</td><td>仕事用の利用割合（通話・データ）で家事按分</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>経費</b></td><td>自宅の家賃・電気代</td><td>事務所として使った面積・時間の割合のみ</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>書籍・セミナー・資格取得費</td><td>業務に必要なもの。趣味・一般教養は×</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>取引先との飲食費（交際費）</td><td>事業との関連が明確なもの。私的な食事は×</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>経費</b></td><td>仕事用のスーツ・衣服</td><td>仕事専用なら可。普段着兼用は×</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>経費</b></td><td>車・ガソリン・駐車場</td><td>事業使用の走行距離割合で按分</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>出張・旅費</td><td>仕事目的の交通・宿泊。観光は×</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>経費</b></td><td>接待・贈答品</td><td>事業関連かつ記録（目的・相手）が必要</td></tr>
+<tr><td><span class="mk x">×</span></td><td><b>経費</b></td><td>家事関連費（日用品・食費）</td><td>事業と明確に区分できないものは経費不可</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>経費</b></td><td>国民健康保険料・国民年金</td><td>経費ではなく社会保険料控除（所得控除）</td></tr>
+<tr><td><span class="mk x">×</span></td><td><b>経費</b></td><td>源泉所得税・住民税の支払</td><td>税金の納付は経費にならない</td></tr>
+<tr><td><span class="mk x">×</span></td><td><b>経費</b></td><td>罰金・延滞税</td><td>経費不可</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>事業用口座の手数料・振込手数料</td><td>事業用口座の手数料は経費</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>経費</b></td><td>少額の備品（10万円未満）</td><td>原則全額経費。青色は30万円未満特例（年300万円まで）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>医療費控除</td><td>10万円超（所得200万円未満は5%）。上限200万円</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>セルフメディケーション税制</td><td>対象OTC年12,000円超、上限88,000円。医療費控除と選択</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>生命保険料控除</td><td>最大12万円（住民税7万円）。23歳未満扶養は一般6万円（2027年分）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>地震保険料控除</td><td>所得税 最大5万円、住民税 最大2.5万円</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>iDeCo（小規模企業共済等掛金控除）</td><td>全額所得控除。2026年12月改正で上限引上げ</td></tr>
+<tr><td><span class="mk t">△</span></td><td><b>控除</b></td><td>小規模企業共済</td><td>個人事業主・会社役員が対象。月7万円まで</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>ふるさと納税（寄附金控除）</td><td>自己負担2,000円の上限は住民税所得割の約2割</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>住宅ローン控除</td><td>初年度は確定申告。年末残高の0.7%（上限あり）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>基礎控除</td><td>所得税 最大104万円（令和8・9年分）、住民税43万円</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>配偶者控除</td><td>配偶者の合計所得62万円以下（給与136万円以下）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>配偶者特別控除</td><td>所得62万円超133万円以下で段階的に控除</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>扶養控除</td><td>16歳以上。特定扶養（19〜22歳）は63万円</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>ひとり親控除</td><td>2027年分から所得税38万円（住民税は2028年度から33万円）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>障害者控除</td><td>普通27万円・特別40万円（所得税）</td></tr>
+<tr><td><span class="mk o">○</span></td><td><b>控除</b></td><td>青色申告特別控除</td><td>令和9年分から最大75万円（e-Tax・複式簿記等が条件）</td></tr></tbody>
+</table></div>
+<p class="note">○＝経費・控除になり得る、△＝条件付き、×＝ならないことが多い。一般的な目安であり、実際の判断は税務署・税理士に確認してください。</p>
+</section>
+
+<p class="note">本ツールは2026年12月18日時点の税制に基づく一般的な情報提供です。個別の税務相談ではありません。確定申告・投資の判断は税理士・国税庁・市区町村・金融機関にご確認ください。</p>
+</main>
+<script>
+(function(){
+ var KEY='jptax_planner_v1';
+ var ITEMS=[["e1", "年末調整・給与", "源泉徴収票（給与所得）の支払金額・控除額を確認した", 4, ["employee", "side", "free"], "勤務先・e-Tax"], ["e2", "年末調整・給与", "基礎控除・扶養控除等の申告書を提出し、控除額を反映した", 4, ["employee", "side", "free"], "年末調整"], ["e3", "年末調整・給与", "社会保険料（健康保険・厚生年金・国民年金・国保）の年間支払額を確認した", 3, ["employee", "side", "free"], "源泉徴収票・納付書"], ["e4", "年末調整・給与", "年末調整の還付・追徴額を給与明細で確認した", 3, ["employee", "side", "free"], "12月・1月の給与明細"], ["e5", "年末調整・給与", "給与以外の所得（副業・事業・雑所得）の金額を集計した", 4, ["side", "free"], "帳簿・支払調書"], ["f1", "ふるさと納税", "寄附した自治体の数と合計額を一覧にした（5自治体以内か）", 4, ["employee", "side", "free"], "寄附の記録"], ["f2", "ふるさと納税", "ワンストップ特例申請書を寄附ごとに提出した（翌年1月10日必着）", 4, ["employee", "side", "free"], "自治体・オンライン申請"], ["f3", "ふるさと納税", "寄附金受領証明書（またはワンストップ申請の控え）を保管した", 3, ["employee", "side", "free"], "メール・郵送書類"], ["f4", "ふるさと納税", "確定申告する場合、寄附金控除（受領証明書）を申告に含める", 4, ["side", "free"], "確定申告書・e-Tax"], ["f5", "ふるさと納税", "自分の限度額（住民税所得割の約2割）をシミュレーターで計算した", 3, ["employee", "side", "free"], "JP_Tax_Saving_Simulator"], ["m1", "医療費・保険・住宅", "医療費・薬代の領収書を集計した（世帯合算）", 4, ["employee", "side", "free"], "領収書・明細"], ["m2", "医療費・保険・住宅", "生命保険料控除・地震保険料控除の証明書を確認した", 3, ["employee", "side", "free"], "保険会社の証明書"], ["m3", "医療費・保険・住宅", "ふるさと納税と医療費控除の併用（ワンストップ→確定申告）を確認した", 3, ["employee", "side", "free"], "申告の組み合わせ"], ["m4", "医療費・保険・住宅", "セルフメディケーション税制の対象医薬品・健診受診を確認した", 2, ["employee", "side", "free"], "レシート・健診結果"], ["m5", "医療費・保険・住宅", "住宅ローン控除の残高証明書・控除額を確認した（初年度は確定申告）", 3, ["employee", "side", "free"], "金融機関・住宅借入金等特別控除"], ["m6", "医療費・保険・住宅", "障害者控除・ひとり親控除など該当する控除を確認した", 3, ["employee", "side", "free"], "戸籍・手帳・申告書"], ["s1", "副業・事業", "副業の所得が20万円を超えるか判定した（収入−必要経費）", 5, ["side", "free"], "帳簿・集計表"], ["s2", "副業・事業", "20万円以下でも住民税の申告が必要であることを確認した", 4, ["side", "free"], "市区町村"], ["s3", "副業・事業", "開業届・青色申告承認申請書を提出した（青色申告）", 4, ["side", "free"], "税務署・e-Tax"], ["s4", "副業・事業", "複式簿記＋e-Taxで申告する（令和9年分から65万円／75万円控除）", 5, ["side", "free"], "会計ソフト・e-Tax"], ["s5", "副業・事業", "経費の領収書・帳簿を保存した（家事按分を含む）", 4, ["side", "free"], "帳簿・領収書"], ["s6", "副業・事業", "少額減価償却・減価償却の計算をした", 3, ["side", "free"], "固定資産台帳"], ["s7", "副業・事業", "事業用の口座・クレジットカードを分けた", 3, ["free"], "通帳・カード"], ["s8", "副業・事業", "住民税の徴収方法（特別徴収／普通徴収）を確認した", 3, ["side", "free"], "確定申告書第二表"], ["n1", "新NISA・iDeCo", "新NISAの年間投資枠（つみたて120万・成長240万）を確認した", 4, ["employee", "side", "free"], "証券会社"], ["n2", "新NISA・iDeCo", "非課税保有限度額1,800万円（成長投資枠1,200万円内数）の残枠を確認した", 4, ["employee", "side", "free"], "証券会社の画面"], ["n3", "新NISA・iDeCo", "iDeCoの掛金上限（2026年12月改正：会社員62,000円／自営業75,000円）を確認した", 4, ["employee", "side", "free"], "iDeCo公式・運営管理機関"], ["n4", "新NISA・iDeCo", "iDeCoの掛金を変更・設定した（2026年12月分から引落し）", 3, ["employee", "side", "free"], "e-iDeCo・運営管理機関"], ["n5", "新NISA・iDeCo", "小規模企業共済・iDeCoの掛金払込証明書を整理した", 3, ["side", "free"], "国民年金基金連合会"], ["n6", "新NISA・iDeCo", "新NISAの売却・枠の再利用（翌年復活）を確認した", 3, ["employee", "side", "free"], "証券会社"]], TYPES=[["employee", "会社員（給与のみ）"], ["side", "会社員＋副業"], ["free", "フリーランス・個人事業主"]], GRADES=[[10.0, "A", "万全", "未確認の項目はほぼありません。期限と金額を最後に確認して完了です。"], [30.0, "B", "あと少し", "大きな抜けはありません。未確認の項目を1つずつ潰せば、取りこぼしは防げます。"], [60.0, "C", "要対応", "未確認の配点が残っています。期限が近い項目（ふるさと納税・年末調整・確定申告）から埋めてください。"], [100.0, "D", "未着手", "確認できていない項目が多すぎます。まず期限の早いふるさと納税と年末調整から始めてください。"]];
+ var TLABEL={}; TYPES.forEach(function(t){TLABEL[t[0]]=t[1];});
+ var ADV={};
+ GRADES.forEach(function(g){ADV[g[1]]=g[3];});
+ function applicable(typ){return ITEMS.filter(function(i){return i[4].indexOf(typ)>=0;});}
+ function totalWeight(typ){return applicable(typ).reduce(function(a,b){return a+b[3];},0);}
+ function evaluate(checkedIds,typ){
+  var set={}; checkedIds.forEach(function(x){set[x]=1;});
+  var items=applicable(typ);
+  var total=0, risk=0;
+  items.forEach(function(i){total+=i[3]; if(!set[i[0]]) risk+=i[3];});
+  var score=total?Math.round(risk/total*1000)/10:0;
+  var grade='D', label='未着手';
+  for(var k=0;k<GRADES.length;k++){ if(score<=GRADES[k][0]){grade=GRADES[k][1];label=GRADES[k][2];break;} }
+  var cats={};
+  items.forEach(function(i){
+   var c=cats[i[1]]||(cats[i[1]]={total:0,risk:0,missing:0});
+   c.total+=i[3];
+   if(!set[i[0]]){c.risk+=i[3];c.missing+=1;}
+  });
+  Object.keys(cats).forEach(function(k){cats[k].pct=Math.round(cats[k].risk/cats[k].total*1000)/10;});
+  var chk=0; items.forEach(function(i){if(set[i[0]]) chk+=1;});
+  var top=items.filter(function(i){return !set[i[0]];}).sort(function(a,b){return b[3]-a[3];}).slice(0,3)
+   .map(function(i){return {id:i[0],cat:i[1],label:i[2],weight:i[3],where:i[5]};});
+  return {checked:chk,count:items.length,riskWeight:risk,totalWeight:total,score:score,grade:grade,label:label,
+   advice:ADV[grade]||'',categories:cats,top:top};
+ }
+ var state={type:'side'};
+ function currentType(){return state.type;}
+ function current(){
+  return [].slice.call(document.querySelectorAll('input[type=checkbox][data-item]'))
+   .filter(function(b){return b.checked && !b.closest('.item').classList.contains('hidden');}).map(function(b){return b.id;});
+ }
+ function applyType(typ){
+  state.type=typ;
+  [].slice.call(document.querySelectorAll('input[name=typ]')).forEach(function(r){r.checked=(r.value===typ);
+   r.closest('label').classList.toggle('on',r.value===typ);});
+  [].slice.call(document.querySelectorAll('.item[data-types]')).forEach(function(el){
+   var ts=el.getAttribute('data-types').split(',');
+   el.classList.toggle('hidden',ts.indexOf(typ)<0);
+  });
+  [].slice.call(document.querySelectorAll('.cat[data-cat]')).forEach(function(el){
+   var any=el.nextElementSibling.querySelectorAll('.item:not(.hidden)').length;
+   el.style.display=any>0?'flex':'none';
+  });
+  paint();
+ }
+ function paint(){
+  var r=evaluate(current(),state.type);
+  var g=document.getElementById('grade');
+  g.textContent=r.grade;
+  g.className='gradeBig'+(r.grade==='A'?' g':(r.grade==='C'?' a':(r.grade==='D'?' r':'')));
+  document.getElementById('gradeLabel').textContent=r.label;
+  document.getElementById('scoreTxt').textContent=r.checked+' / '+r.count+' 項目 確認済み（'+TLABEL[state.type]+'）';
+  document.getElementById('score').textContent=r.score.toFixed(1);
+  document.getElementById('riskW').textContent=r.riskWeight+'点';
+  document.getElementById('advice').textContent=r.advice;
+  document.getElementById('pbar').style.width=(r.count?(r.checked/r.count*100):0)+'%';
+  var html='';
+  Object.keys(r.categories).forEach(function(k){
+   var c=r.categories[k];
+   var cls=c.pct>=66?'r':(c.pct>=41?'a':(c.pct>10?'':'g'));
+   html+='<div class="bar"><div>'+k+'</div><div class="track"><div class="fill '+cls+'" style="width:'+
+    Math.max(2,c.pct)+'%"></div></div><div class="val">'+c.pct.toFixed(0)+'</div></div>';
+  });
+  document.getElementById('bars').innerHTML=html;
+  var t='';
+  r.top.forEach(function(x){t+='<li><b>'+x.weight+'点</b> '+x.label+' <span class="note">（'+x.where+'）</span></li>';});
+  document.getElementById('top3').innerHTML=t||'<li>未確認の項目はありません。</li>';
+  [].slice.call(document.querySelectorAll('input[type=checkbox][data-item]')).forEach(function(b){
+   var box=document.getElementById('it-'+b.id);
+   if(box){box.className='item'+(b.checked?' on':'')+(box.classList.contains('hidden')?' hidden':'');}
+  });
+  try{localStorage.setItem(KEY,JSON.stringify({type:state.type,checked:current()}));}catch(e){}
+ }
+ [].slice.call(document.querySelectorAll('input[type=checkbox][data-item]')).forEach(function(b){
+  b.addEventListener('change',paint);
+ });
+ [].slice.call(document.querySelectorAll('input[name=typ]')).forEach(function(r){
+  r.addEventListener('change',function(){if(r.checked) applyType(r.value);});
+ });
+ document.getElementById('save').addEventListener('click',function(){
+  try{localStorage.setItem(KEY,JSON.stringify({type:state.type,checked:current()}));}catch(e){}
+  this.textContent='保存しました'; var b=this; setTimeout(function(){b.textContent='保存';},1400);
+ });
+ document.getElementById('clear').addEventListener('click',function(){
+  [].slice.call(document.querySelectorAll('input[type=checkbox][data-item]')).forEach(function(b){b.checked=false;});
+  try{localStorage.removeItem(KEY);}catch(e){}
+  paint();
+ });
+ document.getElementById('print').addEventListener('click',function(){window.print();});
+ var s={type:'side',checked:[]};
+ try{var raw=localStorage.getItem(KEY); if(raw){ var j=JSON.parse(raw); if(j&&j.type) s.type=j.type; if(j&&j.checked) s.checked=j.checked; }}catch(e){}
+ s.checked.forEach(function(id){var b=document.getElementById(id); if(b) b.checked=true;});
+ applyType(s.type);
+ window.__chk={evaluate:evaluate,items:ITEMS,types:TYPES,totalWeight:totalWeight,current:current,getType:function(){return state.type;},setType:applyType};
+})();
+</script>
+<footer><span>KORENART PRESS · PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）</span>
+<span>一般情報ツール（税務相談・投資助言ではありません）</span></footer>
+</body></html>

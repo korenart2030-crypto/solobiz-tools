@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D2A24">
+<title>節税シミュレーター（所得税・住民税・ふるさと納税・iDeCo・新NISA）｜2027 節税マスターキット</title>
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;
+ --gold:#B4813A;--paper:#FDFBF6;--panel:#FFFFFF;--red:#A6321F;--green:#1F6B52;--amber:#B4711F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif;line-height:1.7;
+ -webkit-text-size-adjust:100%}
+header{background:#0D2A24;color:#F7F2E4;padding:14px 16px}
+header .k{font-size:10px;letter-spacing:.22em;color:#E4C68A;font-weight:700}
+header h1{font-size:17px;margin:6px 0 2px;line-height:1.4}
+header p{margin:0;font-size:11px;color:#C9C2B0}
+main{max-width:1040px;margin:0 auto;padding:14px 14px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+section.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 12px;min-width:0}
+section.card h2{font-size:13px;color:var(--forest);margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--forest)}
+label{display:block;font-size:11.5px;color:var(--ink2);margin:7px 0 3px;font-weight:700}
+label small{font-weight:400;color:var(--muted)}
+input[type=number],select{width:100%;max-width:320px;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;
+ font-size:15px;background:#FFFDF8;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.unit{font-size:10.5px;color:var(--muted);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--forest);background:var(--forest);
+ color:#F7F2E4;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFDF8;color:var(--forest)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:11px 12px;min-width:0}
+.kpi .t{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:22px;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;word-break:break-word}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:6px 7px;font-weight:700}
+td{border:1px solid var(--rule);padding:5px 7px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;background:#F6EDDD;color:var(--forest)}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.stress{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.stress.ok{background:#EAF1ED;border-left-color:var(--green)}
+.stress b{color:var(--red)}
+.stress.ok b{color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:#E4C68A;color:#141C18}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0D2A24;color:#C9C2B0;font-size:10px;padding:6px 12px;
+ display:flex;justify-content:space-between;gap:8px}
+@media(max-width:560px){footer{font-size:9px;padding:5px 9px;line-height:1.4}
+ footer span:last-child{display:none}
+ main{padding-bottom:90px}
+ input[type=number],select{max-width:none}}
+@media(min-width:700px){
+ header h1{font-size:21px} main{padding:20px 20px 80px}
+ section.card{padding:16px 18px} label{font-size:12px}
+ .kpi .v{font-size:25px}
+}
+@media print{
+ header,footer,.row,.no-print{display:none!important}
+ body{background:#fff} main{padding:0;max-width:none}
+ section.card{border:none;padding:0;margin:0 0 10px;break-inside:avoid}
+ .kpi,.stress{break-inside:avoid}
+}
+
+.hint{font-size:10.5px;color:var(--muted);margin-top:2px}
+.chartbox{margin-top:10px;background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:10px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink2)}
+.chk input{width:18px;height:18px;accent-color:#1D5B4C}
+</style></head><body>
+
+<header>
+<div class="k">KORENART PRESS · TAX SAVING TOOL 01</div>
+<h1>節税シミュレーター — 所得税・住民税・ふるさと納税・iDeCo・新NISA</h1>
+<p>年収・家族構成・iDeCo・保険料・医療費・ふるさと納税額を入れると、税金・手取り・寄附の上限・iDeCoの節税額・新NISAの20年複利を自動計算します（2026年12月18日時点の税制）。</p>
+</header>
+<main>
+<section class="card">
+<h2>1. 給与・家族構成</h2>
+<div class="grid">
+<div><label>給与収入（年収） <small>万円</small></label><input id="salary" type="number" step="10" min="0" value="500"></div>
+<div><label>配偶者（控除対象）</label><select id="spouse"><option value="0">なし（独身・単身）</option><option value="1">あり（配偶者の所得62万円以下）</option></select></div>
+<div><label>一般扶養親族の人数 <small>16歳以上（特定を除く）</small></label><input id="dep_general" type="number" step="1" min="0" max="6" value="0"></div>
+<div><label>特定扶養親族の人数 <small>19〜22歳</small></label><input id="dep_specific" type="number" step="1" min="0" max="6" value="0"></div>
+<div><label>社会保険料 <small>万円/年（年収の約15%が目安）</small></label><input id="social" type="number" step="0.5" min="0" value="75"></div>
+</div>
+<p class="hint">配偶者ありは配偶者の合計所得62万円以下（給与収入136万円以下）の場合。扶養は一般38万円（住民税33万円）・特定63万円（同45万円）で計算します。</p>
+</section>
+
+<section class="card">
+<h2>2. iDeCo・保険・医療費・その他の所得控除</h2>
+<div class="grid">
+<div><label>iDeCoの加入区分 <small>2026年12月改正</small></label><select id="ideco_type">
+<option value="employee_no_pension">会社員・公務員（企業年金なし：月62,000円）</option>
+<option value="employee_dc">会社員（企業型DCあり：62,000円−事業主掛金）</option>
+<option value="employee_db">会社員（企業年金・DB等あり：62,000円−掛金相当）</option>
+<option value="public">公務員・私学教職員（62,000円−共済掛金相当）</option>
+<option value="self">自営業・フリーランス（第1号：月75,000円）</option>
+<option value="spouse">専業主婦・夫（第3号：月23,000円）</option>
+</select></div>
+<div><label>iDeCo 掛金 <small>万円/月（例：2.3＝23,000円）</small></label><input id="ideco_monthly" type="number" step="0.1" min="0" value="2.3"></div>
+<div><label>企業年金等の月額 <small>万円/月（企業型DC事業主掛金・DB掛金相当・共済掛金相当）</small></label><input id="company_pension" type="number" step="0.1" min="0" value="2.0"></div>
+<div><label>生命保険料（一般） <small>万円/年・新契約</small></label><input id="life_general" type="number" step="0.5" min="0" value="6"></div>
+<div><label>生命保険料（介護医療） <small>万円/年</small></label><input id="life_care" type="number" step="0.5" min="0" value="0"></div>
+<div><label>生命保険料（個人年金） <small>万円/年</small></label><input id="life_pension" type="number" step="0.5" min="0" value="0"></div>
+<div><label>地震保険料 <small>万円/年</small></label><input id="earthquake" type="number" step="0.5" min="0" value="0"></div>
+<div><label>医療費（年間） <small>万円</small></label><input id="medical" type="number" step="1" min="0" value="0"></div>
+<div><label>保険金・高額療養費などの補填 <small>万円</small></label><input id="medical_reimb" type="number" step="1" min="0" value="0"></div>
+<div><label>その他の所得控除 <small>万円（小規模企業共済・障害者など）</small></label><input id="other" type="number" step="1" min="0" value="0"></div>
+<div><label>ふるさと納税の寄附額 <small>万円/年</small></label><input id="furusato" type="number" step="0.5" min="0" value="3"></div>
+</div>
+<label class="chk"><input id="young_dependent" type="checkbox"> 23歳未満の扶養親族がいる（一般生命保険料控除の上限6万円・2027年分）</label>
+<p class="hint">生命保険料控除は新契約の計算式（一般・介護医療・個人年金 各最大4万円、合計12万円／住民税7万円）。旧契約が混在する場合は控除証明書で調整してください。</p>
+</section>
+
+<section class="card">
+<h2>3. 計算結果</h2>
+<div class="kpis">
+<div class="kpi"><div class="t">所得税（復興・防衛特別所得税込）</div><div class="v" id="kIncomeTax">—</div><div class="s">所得税×102.1%</div></div>
+<div class="kpi"><div class="t">住民税（所得割＋均等割等）</div><div class="v" id="kResident">—</div><div class="s">所得割10%＋約5,500円</div></div>
+<div class="kpi"><div class="t">手取り（iDeCo掛金を引いた後）</div><div class="v" id="kTakeHome">—</div><div class="s">年収−社会保険料−税金−iDeCo</div></div>
+<div class="kpi good"><div class="t">ふるさと納税の上限</div><div class="v" id="kFurusato">—</div><div class="s">自己負担2,000円で収まる目安</div></div>
+<div class="kpi good"><div class="t">iDeCoの年間節税額</div><div class="v" id="kIdecoSave">—</div><div class="s">所得税＋住民税の軽減</div></div>
+</div>
+<div id="furuNote" class="stress ok"><span id="furuNoteTxt"></span></div>
+<p style="margin-top:10px"><span class="badge" id="rateBadge">—</span> <span class="note" id="rateNote"></span></p>
+<div class="row no-print">
+<button class="btn" id="save">この条件を保存</button>
+<button class="btn ghost" id="reset">初期化</button>
+<button class="btn ghost" id="print">印刷 / PDF</button>
+</div>
+</section>
+
+<section class="card">
+<h2>4. 所得控除と税額の内訳</h2>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th style="width:26%">金額（万円）</th><th style="width:40%">計算・メモ</th></tr></thead>
+<tbody id="dedBody"></tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>5. ふるさと納税の内訳</h2>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th style="width:26%">金額（万円）</th><th style="width:42%">計算・メモ</th></tr></thead>
+<tbody id="furuBody"></tbody>
+</table></div>
+<p class="note">2027年1月1日以後の寄附は、住民税特例分に定額上限193万円が適用されます。寄附額が上限を超えると、超えた分は自己負担になります。</p>
+</section>
+
+<section class="card">
+<h2>6. 新NISA 20年複利シミュレーター</h2>
+<div class="grid">
+<div><label>初期資金 <small>万円</small></label><input id="nisa_initial" type="number" step="10" min="0" value="100"></div>
+<div><label>毎月の積立 <small>万円/月</small></label><input id="nisa_monthly" type="number" step="0.5" min="0" value="3"></div>
+<div><label>想定年率 <small>%</small></label><input id="nisa_rate" type="number" step="0.5" min="0" max="20" value="5"></div>
+<div><label>運用期間 <small>年</small></label><input id="nisa_years" type="number" step="1" min="1" max="40" value="20"></div>
+</div>
+<div class="kpis" style="margin-top:12px">
+<div class="kpi"><div class="t">元本（拠出額）</div><div class="v" id="kNisaPrincipal">—</div><div class="s">初期資金＋毎月積立</div></div>
+<div class="kpi good"><div class="t">新NISA（非課税）</div><div class="v" id="kNisaValue">—</div><div class="s">運用益が非課税</div></div>
+<div class="kpi"><div class="t">課税口座（20.315%課税）</div><div class="v" id="kTaxableValue">—</div><div class="s">売却時に運用益へ課税</div></div>
+<div class="kpi good"><div class="t">非課税の差額</div><div class="v" id="kNisaAdv">—</div><div class="s">新NISA − 課税口座</div></div>
+</div>
+<div id="nisaNote" class="stress ok"><span id="nisaNoteTxt"></span></div>
+<div class="chartbox"><div id="nisaChart"></div></div>
+<p class="note">簡易モデル：月次複利、毎月の積立は月末、拠出は年360万円・生涯1,800万円（簿価）の枠内に制限。課税口座は同じ拠出で最後に運用益へ20.315%課税。手数料・税金の端数処理は省略。実際の運用成果は保証されません。</p>
+</section>
+
+<p class="note">本ツールは概算です。実際の税額・控除額は所得・控除・自治体・金融機関により異なります。申告・投資の判断の前に、税理士・国税庁のタックスアンサー・市区町村・金融機関にご確認ください。入力内容はこの端末のブラウザにだけ保存され、外部に送信されません。</p>
+</main>
+<script>
+(function(){
+ var KEY='jptax_sim_v1';
+ var DEFAULT={"salary": 500, "spouse": 0, "dep_general": 0, "dep_specific": 0, "social": 75, "ideco_type": "employee_no_pension", "ideco_monthly": 2.3, "company_pension": 2.0, "life_general": 6, "life_care": 0, "life_pension": 0, "young_dependent": 0, "earthquake": 0, "medical": 0, "medical_reimb": 0, "furusato": 3, "other": 0, "nisa_initial": 100, "nisa_monthly": 3, "nisa_rate": 5.0, "nisa_years": 20};
+ var NUM_IDS=['salary','spouse','dep_general','dep_specific','social','ideco_monthly','company_pension',
+  'life_general','life_care','life_pension','earthquake','medical','medical_reimb','other','furusato',
+  'nisa_initial','nisa_monthly','nisa_rate','nisa_years'];
+ var SEL=['ideco_type'];
+ var NISA_ANNUAL_CAP=3600000, NISA_TOTAL_CAP=18000000, CG_TAX=0.20315, SURTAX=0.021;
+ var BRACKETS=[[1949000,0.05,0],[3299000,0.10,97500],[6949000,0.20,427500],[8999000,0.23,636000],
+  [17999000,0.33,1536000],[39999000,0.40,2796000],[Infinity,0.45,4796000]];
+ function empDeduction(salary){
+  if(salary<740000) return salary;
+  if(salary<2200000) return 740000;
+  if(salary<=3600000) return salary*0.30+80000;
+  if(salary<=6600000) return salary*0.20+440000;
+  if(salary<=8500000) return salary*0.10+1100000;
+  return 1950000;
+ }
+ function basicDeductionIncome(ti){
+  if(ti<=4890000) return 1040000;
+  if(ti<=6550000) return 670000;
+  if(ti<=23500000) return 620000;
+  if(ti<=24000000) return 480000;
+  if(ti<=24500000) return 320000;
+  if(ti<=25000000) return 160000;
+  return 0;
+ }
+ function lifeInsIncome(prem,isGeneral,young){
+  if(isGeneral&&young){
+   if(prem<=30000) return prem;
+   if(prem<=60000) return prem/2+15000;
+   if(prem<=120000) return prem/4+30000;
+   return 60000;
+  }
+  if(prem<=20000) return prem;
+  if(prem<=40000) return prem/2+10000;
+  if(prem<=80000) return prem/4+20000;
+  return 40000;
+ }
+ function lifeInsResident(prem){
+  if(prem<=12000) return prem;
+  if(prem<=32000) return prem/2+6000;
+  if(prem<=56000) return prem/4+14000;
+  return 28000;
+ }
+ function incomeTaxTable(taxable){
+  if(taxable<=0) return [0,0];
+  for(var i=0;i<BRACKETS.length;i++){
+   if(taxable<=BRACKETS[i][0]) return [Math.max(0,taxable*BRACKETS[i][1]-BRACKETS[i][2]),BRACKETS[i][1]];
+  }
+  return [0,0];
+ }
+ function idecoCap(d){
+  var t=d.ideco_type, cp=(+d.company_pension||0)*10000;
+  if(t==='employee_no_pension') return 62000;
+  if(t==='employee_dc'||t==='employee_db'||t==='public') return Math.max(0,62000-cp);
+  if(t==='self') return 75000;
+  if(t==='spouse') return 23000;
+  return 0;
+ }
+ function taxCore(d,idecoAnnual){
+  var salary=(+d.salary||0)*10000;
+  var ed=empDeduction(salary);
+  var salaryIncome=Math.max(0,salary-ed);
+  var totalIncome=salaryIncome;
+  var social=(+d.social||0)*10000;
+  var basicInc=basicDeductionIncome(totalIncome);
+  var basicRes=430000;
+  var spouseOk=(+d.spouse===1)&&totalIncome<=10000000;
+  var spouseInc=spouseOk?380000:0;
+  var spouseRes=spouseOk?330000:0;
+  var depG=Math.max(0,Math.floor(+d.dep_general||0));
+  var depS=Math.max(0,Math.floor(+d.dep_specific||0));
+  var depInc=depG*380000+depS*630000;
+  var depRes=depG*330000+depS*450000;
+  var lg=(+d.life_general||0)*10000, lc=(+d.life_care||0)*10000, lp=(+d.life_pension||0)*10000;
+  var young=!!(+d.young_dependent);
+  var lifeInc=Math.min(120000,lifeInsIncome(lg,true,young)+lifeInsIncome(lc,false,false)+lifeInsIncome(lp,false,false));
+  var lifeRes=Math.min(70000,lifeInsResident(lg)+lifeInsResident(lc)+lifeInsResident(lp));
+  var quake=(+d.earthquake||0)*10000;
+  var eqInc=Math.min(50000,quake);
+  var eqRes=Math.min(25000,quake*0.5);
+  var medRaw=(+d.medical||0)*10000, reimb=(+d.medical_reimb||0)*10000;
+  var threshold=totalIncome>=2000000?100000:totalIncome*0.05;
+  var medCap=totalIncome>=2000000?2000000:totalIncome;
+  var medicalDed=Math.max(0,Math.min(medCap,medRaw-reimb-threshold));
+  var other=(+d.other||0)*10000;
+  var totalDedInc=social+basicInc+spouseInc+depInc+lifeInc+eqInc+medicalDed+idecoAnnual+other;
+  var taxableInc=Math.max(0,totalIncome-totalDedInc);
+  var it=incomeTaxTable(taxableInc);
+  var taxBase=it[0], marginal=it[1];
+  if(taxableInc<=0) marginal=0;
+  var surtax=taxBase*SURTAX;
+  var incomeTax=taxBase+surtax;
+  var totalDedRes=social+basicRes+spouseRes+depRes+lifeRes+eqRes+medicalDed+idecoAnnual+other;
+  var resTaxable=Math.max(0,totalIncome-totalDedRes);
+  var humanDiff=50000+(spouseOk?50000:0)+depG*50000+depS*180000;
+  var adj;
+  if(resTaxable<=0||totalIncome>25000000) adj=0;
+  else if(resTaxable<=2000000) adj=Math.max(2500,Math.min(humanDiff,resTaxable)*0.05);
+  else adj=Math.max(2500,(humanDiff-50000)*0.05);
+  var resLevy=Math.max(0,resTaxable*0.10-adj);
+  var nonTaxLimit=350000*(1+depG+depS+(spouseOk?1:0))+100000;
+  var percapita=totalIncome<=nonTaxLimit?0:5500;
+  return {salary:salary,empDed:ed,salaryIncome:salaryIncome,totalIncome:totalIncome,social:social,
+   basicInc:basicInc,spouseInc:spouseInc,depInc:depInc,lifeInc:lifeInc,eqInc:eqInc,medicalDed:medicalDed,
+   idecoDed:idecoAnnual,other:other,totalDedInc:totalDedInc,taxableInc:taxableInc,taxBase:taxBase,surtax:surtax,incomeTax:incomeTax,
+   marginal:marginal,resTaxable:resTaxable,adj:adj,resLevy:resLevy,percapita:percapita};
+ }
+ function nisaSim(initial,monthly,ratePct,years){
+  var r=ratePct/100/12, value=0, invested=0, series=[];
+  years=Math.max(0,Math.floor(years));
+  for(var y=1;y<=years;y++){
+   var yearAdded=0;
+   if(y===1&&initial>0){
+    var add0=Math.min(initial,NISA_ANNUAL_CAP,NISA_TOTAL_CAP-invested);
+    add0=Math.max(0,add0); value+=add0; invested+=add0; yearAdded+=add0;
+   }
+   for(var m=0;m<12;m++){
+    value=value*(1+r);
+    var roomA=NISA_ANNUAL_CAP-yearAdded, roomT=NISA_TOTAL_CAP-invested;
+    var add=Math.min(monthly,Math.max(0,roomA),Math.max(0,roomT));
+    if(add>0){value+=add;invested+=add;yearAdded+=add;}
+   }
+   var gain=value-invested;
+   var tax=Math.max(0,gain)*CG_TAX;
+   var taxableNet=value-tax;
+   series.push({year:y,invested:invested,nisa_value:value,taxable_value:taxableNet,taxable_tax:tax});
+  }
+  var final=series.length?series[series.length-1]:{invested:0,nisa_value:0,taxable_tax:0,taxable_value:0};
+  return {principal:final.invested,nisa_value:final.nisa_value,nisa_gain:final.nisa_value-final.invested,
+   taxable_tax:final.taxable_tax,taxable_value:final.taxable_value,
+   nisa_advantage:final.nisa_value-final.taxable_value,series:series};
+ }
+ function calc(d){
+  d=Object.assign({},DEFAULT,d);
+  var cap=idecoCap(d);
+  var monthlyIn=(+d.ideco_monthly||0)*10000;
+  var actualMonthly=Math.min(monthlyIn,cap);
+  var idecoAnnual=actualMonthly*12;
+  var core=taxCore(d,idecoAnnual), core0=taxCore(d,0);
+  var saveInc=core0.incomeTax-core.incomeTax;
+  var saveRes=core0.resLevy-core.resLevy;
+  var ti=core.totalIncome, rl=core.resLevy;
+  var rateTotal=core.marginal*1.021;
+  var limit=0;
+  if(rl>0&&(0.9-rateTotal)>0){
+   var specialCap=Math.min(rl*0.20,1930000);
+   limit=specialCap/(0.9-rateTotal)+2000;
+   limit=Math.min(limit,ti*0.30+2000,ti*0.40+2000);
+  }
+  var limitRounded=Math.floor(limit/1000)*1000;
+  var f=(+d.furusato||0)*10000;
+  var dedInc=0,dedBasic=0,dedSpecial=0,totalDed=0,netCost=0;
+  if(f>2000){
+   var base=f-2000;
+   var baseInc=Math.min(base,ti*0.40), baseRes=Math.min(base,ti*0.30);
+   dedInc=baseInc*rateTotal; dedBasic=baseRes*0.10;
+   var spCap=Math.min(rl*0.20,1930000);
+   dedSpecial=Math.min(base*(0.9-rateTotal),spCap);
+   totalDed=dedInc+dedBasic+dedSpecial;
+   netCost=Math.max(0,f-totalDed);
+  }
+  var beforeIdeco=core.salary-core.social-core.incomeTax-core.resLevy-core.percapita;
+  var takeHome=beforeIdeco-idecoAnnual;
+  var nisa=nisaSim((+d.nisa_initial||0)*10000,(+d.nisa_monthly||0)*10000,(+d.nisa_rate||0),+d.nisa_years||0);
+  return {
+   emp_ded:core.empDed, salary_income:core.salaryIncome, total_income:core.totalIncome, social:core.social,
+   basic_ded:core.basicInc, spouse_ded:core.spouseInc, dep_ded:core.depInc, life_ded:core.lifeInc,
+   eq_ded:core.eqInc, medical_ded:core.medicalDed, ideco_ded:core.idecoDed, other_ded:core.other,
+   total_deduction:core.totalDedInc, taxable_income:core.taxableInc, income_tax_base:core.taxBase,
+   surtax:core.surtax, income_tax:core.incomeTax, marginal_rate:core.marginal,
+   resident_taxable:core.resTaxable, resident_adjustment:core.adj, resident_income_levy:core.resLevy,
+   resident_percapita:core.percapita, take_home:takeHome, take_home_before_ideco:beforeIdeco,
+   furusato_limit:limit, furusato_limit_rounded:limitRounded, furusato_ded_income:dedInc,
+   furusato_ded_res_basic:dedBasic, furusato_ded_res_special:dedSpecial, furusato_total_ded:totalDed,
+   furusato_net_cost:netCost, ideco_cap:cap, ideco_actual_monthly:actualMonthly, ideco_annual:idecoAnnual,
+   ideco_saving_income:saveInc, ideco_saving_resident:saveRes, ideco_saving_total:saveInc+saveRes,
+   nisa_principal:nisa.principal, nisa_value:nisa.nisa_value, nisa_gain:nisa.nisa_gain,
+   taxable_tax:nisa.taxable_tax, taxable_value:nisa.taxable_value, nisa_advantage:nisa.nisa_advantage,
+   _nisa_series:nisa.series
+  };
+ }
+ function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+ function inputs(){
+  var d={};
+  NUM_IDS.forEach(function(k){d[k]=num(k);});
+  SEL.forEach(function(k){d[k]=document.getElementById(k).value;});
+  d.young_dependent=document.getElementById('young_dependent').checked?1:0;
+  return d;
+ }
+ function fmt(n,d){if(n===undefined||n===null||!isFinite(n))return '—';
+  return Number(n).toLocaleString('ja-JP',{minimumFractionDigits:(d===undefined?1:d),maximumFractionDigits:(d===undefined?1:d)});}
+ function man(n,d){return fmt(n/10000,d===undefined?1:d)+'万円';}
+ function pct(n){return fmt(n*100,1)+'%';}
+ var GRADE=['5%','10%','20%','23%','33%','40%','45%'];
+ function renderChart(series,initialMonthly){
+  var el=document.getElementById('nisaChart');
+  if(!series.length){el.innerHTML='<p class="note">期間を入力してください。</p>';return;}
+  var W=760,H=280,PL=62,PR=16,PT=18,PB=36;
+  var maxV=0;
+  series.forEach(function(s){maxV=Math.max(maxV,s.nisa_value);});
+  if(maxV<=0) maxV=1;
+  function x(i){return PL+(W-PL-PR)*(series.length===1?0.5:i/(series.length-1));}
+  function y(v){return PT+(H-PT-PB)*(1-v/maxV);}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="新NISAと課税口座の推移">';
+  for(var g=0;g<=4;g++){
+   var gv=maxV*g/4; var gy=y(gv);
+   out+='<line x1="'+PL+'" y1="'+gy+'" x2="'+(W-PR)+'" y2="'+gy+'" stroke="#E6DFD0" stroke-width="1"/>';
+   out+='<text x="'+(PL-6)+'" y="'+(gy+4)+'" font-size="11" fill="#6B6659" text-anchor="end" font-family="sans-serif">'+fmt(gv/10000,0)+'万円</text>';
+  }
+  var step=Math.max(1,Math.ceil(series.length/8));
+  series.forEach(function(s,i){
+   if(s.year%step===0||i===series.length-1){
+    out+='<text x="'+x(i)+'" y="'+(H-12)+'" font-size="11" fill="#6B6659" text-anchor="middle" font-family="sans-serif">'+s.year+'年</text>';
+   }
+  });
+  var ptsN=series.map(function(s,i){return x(i)+','+y(s.nisa_value);}).join(' ');
+  var ptsT=series.map(function(s,i){return x(i)+','+y(s.taxable_value);}).join(' ');
+  var ptsP=series.map(function(s,i){return x(i)+','+y(s.invested);}).join(' ');
+  out+='<polyline points="'+ptsP+'" fill="none" stroke="#9A9484" stroke-width="2" stroke-dasharray="5 4"/>';
+  out+='<polyline points="'+ptsT+'" fill="none" stroke="#2F5D8A" stroke-width="2.5"/>';
+  out+='<polyline points="'+ptsN+'" fill="none" stroke="#10322B" stroke-width="3.2"/>';
+  var legend=[['#10322B','新NISA（非課税）'],['#2F5D8A','課税口座（20.315%）'],['#9A9484','元本（拠出額）']];
+  legend.forEach(function(l,i){
+   var lx=PL+10+i*220;
+   out+='<line x1="'+lx+'" y1="14" x2="'+(lx+22)+'" y2="14" stroke="'+l[0]+'" stroke-width="3"/>';
+   out+='<text x="'+(lx+28)+'" y="18" font-size="11.5" fill="#17211D" font-family="sans-serif">'+l[1]+'</text>';
+  });
+  out+='</svg>';
+  el.innerHTML=out;
+ }
+ function render(){
+  var d=inputs(), r=calc(d);
+  document.getElementById('kIncomeTax').textContent=man(r.income_tax,1);
+  document.getElementById('kResident').textContent=man(r.resident_income_levy+r.resident_percapita,1);
+  document.getElementById('kTakeHome').textContent=man(r.take_home,1);
+  document.getElementById('kFurusato').textContent=man(r.furusato_limit_rounded,0);
+  document.getElementById('kIdecoSave').textContent=man(r.ideco_saving_total,1);
+  var fn=document.getElementById('furuNote'), ft=document.getElementById('furuNoteTxt');
+  var diff=r.furusato_net_cost-2000;
+  if(d.furusato<=0){fn.className='stress ok';ft.innerHTML='ふるさと納税の寄附額を入れると、自己負担と控除の内訳を表示します。';}
+  else if(diff<=200){fn.className='stress ok';ft.innerHTML='<b>自己負担は約'+fmt(r.furusato_net_cost/10000,2)+'万円</b>。上限（'+man(r.furusato_limit_rounded,0)+'）の範囲内で、実質2,000円の負担に収まっています。';}
+  else{fn.className='stress';ft.innerHTML='<b>上限を約'+fmt(diff/10000,2)+'万円オーバー</b>しています。自己負担は'+fmt(r.furusato_net_cost/10000,2)+'万円。寄附額を上限（'+man(r.furusato_limit_rounded,0)+'）までにするか、iDeCo・保険料控除を確認してください。';}
+  document.getElementById('rateBadge').textContent='所得税の限界税率：'+(r.marginal_rate*100).toFixed(0)+'%';
+  document.getElementById('rateNote').textContent='所得税の実効税率は限界税率×102.1%（防衛特別所得税1%＋復興特別所得税1.1%）。課税所得 '+man(r.taxable_income,1)+'、ふるさと納税の限度額計算に使う税率です。';
+  var rows=[
+   ['給与収入', d.salary, '入力値'],
+   ['給与所得控除', r.emp_ded, '令和8・9年分'],
+   ['給与所得', r.salary_income, '収入−給与所得控除'],
+   ['社会保険料控除', r.social, '入力値'],
+   ['基礎控除（所得税）', r.basic_ded, '104万（所得489万以下）/67万/62万円（令和8・9年分）'],
+   ['配偶者控除', r.spouse_ded, '配偶者の所得62万円以下'],
+   ['扶養控除', r.dep_ded, '一般38万円・特定63万円（所得税）'],
+   ['生命保険料控除', r.life_ded, '新契約・合計12万円が上限'],
+   ['地震保険料控除', r.eq_ded, '上限5万円'],
+   ['医療費控除', r.medical_ded, '医療費−補填−10万円（所得200万円未満は5%）'],
+   ['iDeCo（小規模企業共済等掛金控除）', r.ideco_ded, '年掛金（上限'+fmt(r.ideco_cap/10000,1)+'万円/月）'],
+   ['その他の所得控除', r.other_ded, '入力値']
+  ];
+  var html='';
+  rows.forEach(function(x){html+='<tr><td>'+x[0]+'</td><td class="n">'+fmt(x[1]/10000,1)+'</td><td class="note">'+x[2]+'</td></tr>';});
+  html+='<tr class="tot"><td>所得控除の合計（所得税）</td><td class="n">'+fmt(r.total_deduction/10000,1)+'</td><td class="note">社会保険料〜その他</td></tr>';
+  html+='<tr class="tot"><td>課税所得（所得税）</td><td class="n">'+fmt(r.taxable_income/10000,1)+'</td><td class="note">給与所得−所得控除</td></tr>';
+  html+='<tr><td>所得税（速算表）</td><td class="n">'+fmt(r.income_tax_base/10000,1)+'</td><td class="note">限界税率 '+(r.marginal_rate*100).toFixed(0)+'%</td></tr>';
+  html+='<tr><td>復興・防衛特別所得税</td><td class="n">'+fmt(r.surtax/10000,2)+'</td><td class="note">所得税×2.1%</td></tr>';
+  html+='<tr class="tot"><td>所得税の合計</td><td class="n">'+fmt(r.income_tax/10000,1)+'</td><td class="note">所得税＋付加税</td></tr>';
+  html+='<tr><td>住民税 所得割</td><td class="n">'+fmt((r.resident_income_levy+r.resident_adjustment)/10000,1)+'</td><td class="note">住民税課税所得 '+fmt(r.resident_taxable/10000,1)+'万円×10%</td></tr>';
+  html+='<tr><td>住民税 調整控除</td><td class="n">−'+fmt(r.resident_adjustment/10000,2)+'</td><td class="note">最低2,500円</td></tr>';
+  html+='<tr><td>住民税 均等割・森林環境税</td><td class="n">'+fmt(r.resident_percapita/10000,2)+'</td><td class="note">自治体により異なる（約5,500円）</td></tr>';
+  html+='<tr class="tot"><td>手取り（iDeCo掛金を引いた後）</td><td class="n">'+fmt(r.take_home/10000,1)+'</td><td class="note">年収−社会保険料−税金−iDeCo年掛金（'+fmt(r.ideco_annual/10000,1)+'万円）</td></tr>';
+  document.getElementById('dedBody').innerHTML=html;
+  var fr=[
+   ['寄附額', d.furusato, '入力値'],
+   ['所得税からの控除', r.furusato_ded_income/10000, '（寄附額−2,000円）×限界税率×1.021'],
+   ['住民税 基本分', r.furusato_ded_res_basic/10000, '（寄附額−2,000円）×10%'],
+   ['住民税 特例分', r.furusato_ded_res_special/10000, '（寄附額−2,000円）×（90%−限界税率×1.021）／所得割の20%・193万円が上限'],
+   ['控除の合計', r.furusato_total_ded/10000, '所得税＋住民税基本分＋特例分'],
+   ['自己負担', r.furusato_net_cost/10000, '寄附額−控除の合計（上限内なら2,000円）']
+  ];
+  var fh='';
+  fr.forEach(function(x,i){fh+='<tr'+(i>=4?' class="tot"':'')+'><td>'+x[0]+'</td><td class="n">'+fmt(x[1],2)+'</td><td class="note">'+x[2]+'</td></tr>';});
+  fh+='<tr><td>自己負担2,000円の上限額</td><td class="n">'+fmt(r.furusato_limit_rounded/10000,1)+'</td><td class="note">住民税所得割×20% ÷（90%−限界税率×1.021）＋2,000円</td></tr>';
+  document.getElementById('furuBody').innerHTML=fh;
+  document.getElementById('kNisaPrincipal').textContent=man(r.nisa_principal,0);
+  document.getElementById('kNisaValue').textContent=man(r.nisa_value,0);
+  document.getElementById('kTaxableValue').textContent=man(r.taxable_value,0);
+  document.getElementById('kNisaAdv').textContent='+'+man(r.nisa_advantage,0);
+  var nn=document.getElementById('nisaNote'), nt=document.getElementById('nisaNoteTxt');
+  var totalInvested=r.nisa_principal;
+  if(totalInvested>=17990000){nn.className='stress ok';nt.innerHTML='<b>生涯非課税保有限度額1,800万円に到達</b>しています。年間枠は360万円（つみたて120万円＋成長240万円）、成長投資枠は1,200万円が内数です。';}
+  else{nn.className='stress ok';nt.innerHTML='<b>運用益 '+man(r.nisa_gain,0)+' が非課税</b>。同じ運用を課税口座で行うと税金 '+man(r.taxable_tax,0)+' がかかり、新NISAとの差は <b>+'+man(r.nisa_advantage,0)+'</b> です。拠出額は生涯枠1,800万円のうち '+man(totalInvested,0)+'。';}
+  renderChart(r._nisa_series, d.nisa_monthly);
+  try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+ }
+ NUM_IDS.forEach(function(k){document.getElementById(k).addEventListener('input',render);});
+ SEL.forEach(function(k){document.getElementById(k).addEventListener('change',render);});
+ document.getElementById('young_dependent').addEventListener('change',render);
+ document.getElementById('save').addEventListener('click',function(){
+  try{localStorage.setItem(KEY,JSON.stringify(inputs()));}catch(e){}
+  this.textContent='保存しました'; var b=this; setTimeout(function(){b.textContent='この条件を保存';},1400);
+ });
+ document.getElementById('reset').addEventListener('click',function(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  NUM_IDS.forEach(function(k){document.getElementById(k).value=DEFAULT[k];});
+  SEL.forEach(function(k){document.getElementById(k).value=DEFAULT[k];});
+  document.getElementById('young_dependent').checked=false;
+  render();
+ });
+ document.getElementById('print').addEventListener('click',function(){window.print();});
+ try{var raw=localStorage.getItem(KEY);
+  if(raw){var s=JSON.parse(raw);
+   NUM_IDS.forEach(function(k){if(s[k]!==undefined)document.getElementById(k).value=s[k];});
+   SEL.forEach(function(k){if(s[k]!==undefined)document.getElementById(k).value=s[k];});
+   if(s.young_dependent!==undefined)document.getElementById('young_dependent').checked=!!(+s.young_dependent);}
+ }catch(e){}
+ render();
+ window.__calc={calc:calc,calcAll:calc,inputs:inputs,nisaSim:nisaSim,idecoCap:idecoCap,defaults:DEFAULT};
+})();
+</script>
+<footer><span>KORENART PRESS · PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）</span>
+<span>一般情報ツール（税務相談・投資助言ではありません）</span></footer>
+</body></html>
