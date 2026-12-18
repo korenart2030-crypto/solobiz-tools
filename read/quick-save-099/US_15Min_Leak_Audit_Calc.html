@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 15-Minute US Leak Audit Calculator — 2027 Edition · KORENART PRESS</title>
+<style>
+:root{--ink:#161A24;--ink2:#343C4C;--bg:#F4F1E8;--paper:#FFFDF8;--navy:#111E38;--navy2:#26375E;--gold:#B5842E;--gold2:#F5EAD2;--teal:#1C5A4B;--teal2:#E4EFEA;--red:#A33A2B;--red2:#FAE7E2;--rule:#D8D0BE;--muted:#6B6558}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:16px;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--navy);color:#FBF6EA;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;letter-spacing:.16em;font-size:12px;color:#E4C68A}
+.topbar h1{font-size:15px;margin:2px 0 0;font-weight:700;letter-spacing:.01em}
+.topbar button{background:rgba(255,255,255,.12);color:#FBF6EA;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 70px}
+.hero{margin:2px 0 16px}
+.hero .kick{display:inline-block;background:var(--gold2);color:#5E3C12;font-weight:700;font-size:12px;border-radius:99px;padding:3px 11px;letter-spacing:.04em}
+.hero h2{font-size:28px;line-height:1.15;margin:10px 0 6px;color:var(--navy);letter-spacing:-.01em}
+.hero p{margin:0;color:var(--ink2);max-width:760px;font-size:15px}
+.hero .price{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;background:var(--navy);color:#FBF6EA;border-radius:10px;padding:7px 12px;font-size:14px}
+.hero .price s{color:#B9C0D0;text-decoration-color:#E2B86E;font-weight:400}
+.hero .price b{color:#FFD79A;font-size:18px}
+.hero .price em{font-style:normal;background:#E9C079;color:#141C18;border-radius:6px;padding:2px 8px;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr)}.summary{position:sticky;top:12px;align-self:start}}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;transition:border-color .15s,box-shadow .15s}
+.item.on{border-color:var(--gold);box-shadow:0 2px 12px rgba(181,132,46,.16)}
+.item .chk{width:22px;height:22px;margin-top:2px;accent-color:#1C5A4B;cursor:pointer}
+.item .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item .num{display:inline-block;background:var(--navy);color:#FBF6EA;font-weight:700;font-size:11px;border-radius:4px;padding:1px 6px}
+.item .ttl{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.3}
+.item .block{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}
+.item .desc{font-size:13px;color:var(--ink2);margin:5px 0 8px}
+.fields{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px;min-width:120px;flex:1 1 120px;max-width:210px}
+.field label{font-size:11.5px;color:var(--muted);font-weight:700}
+.inp{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;background:#fff;overflow:hidden}
+.inp .pre,.inp .suf{padding:0 7px;font-size:13px;color:var(--muted);font-weight:700}
+.inp input{flex:1;min-width:0;width:100%;border:none;outline:none;padding:8px 4px;font:inherit;font-size:15px;text-align:right;background:transparent;color:var(--ink)}
+.inp:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px rgba(181,132,46,.18)}
+.inline-out{font-size:13px;color:var(--teal);font-weight:700;margin-top:6px}
+.snap{display:flex;flex-wrap:wrap;gap:8px 10px;background:var(--gold2);border-radius:8px;padding:8px 10px;margin:6px 0 8px;font-size:12.5px;color:#3E2A0C}
+.snap b{color:var(--navy)}
+.btn{display:inline-block;border:none;border-radius:8px;padding:8px 13px;font-weight:700;font-size:13px;background:var(--navy);color:#FBF6EA}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--rule)}
+.btn.gold{background:var(--gold);color:#1B1204}
+.btn:active{opacity:.85}
+.summary{background:var(--navy);color:#F5F0E3;border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 22px rgba(17,30,56,.25)}
+.summary h3{margin:0;font-size:12px;letter-spacing:.14em;color:#E4C68A;text-transform:uppercase}
+.summary .total{font-size:40px;font-weight:800;color:#FFD79A;line-height:1.05;margin:6px 0 0;letter-spacing:-.01em}
+.summary .total small{font-size:16px;color:#D9D0BB;font-weight:700}
+.summary .sub{color:#C9D0DF;font-size:13px;margin-top:4px}
+.summary .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;border-bottom:1px dotted rgba(255,255,255,.16)}
+.summary .row span:last-child{font-weight:700;color:#F1E4C4}
+.summary .row.sub-total{border-bottom:none;font-weight:700;color:#FFD79A}
+.summary .count{margin:10px 0 8px;font-size:13px;color:#EADFC4}
+.break{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.break li{font-size:12.5px;color:#E8E2D2}
+.break .bl{display:flex;justify-content:space-between;gap:8px}
+.break .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:3px;overflow:hidden}
+.break .bar i{display:block;height:100%;background:#E2B86E;border-radius:99px;width:0}
+.summary .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.summary .actions .btn{background:#E9C079;color:#141C18}
+.summary .actions .btn.alt{background:rgba(255,255,255,.1);color:#F5F0E3;border:1px solid rgba(255,255,255,.25)}
+.plan{margin-top:14px;background:#0C1730;border:1px solid rgba(233,192,121,.35);border-radius:10px;padding:12px 12px 10px}
+.plan h4{margin:0 0 4px;color:#FFD79A;font-size:15px}
+.plan .pmeta{font-size:12px;color:#C9D0DF;margin-bottom:8px}
+.plan .blk{margin:9px 0 0;padding:9px 10px;background:rgba(255,255,255,.05);border-radius:8px;border-left:3px solid #E2B86E}
+.plan .blk h5{margin:0 0 4px;font-size:12.5px;color:#E4C68A;letter-spacing:.04em}
+.plan .blk ul{margin:0;padding-left:16px}
+.plan .blk li{font-size:12.5px;margin:3px 0;color:#EFE9DA;line-height:1.45}
+.plan .blk .amt{color:#FFD79A;font-weight:700}
+.plan .note{font-size:11px;color:#AAB4C8;margin-top:8px;line-height:1.45}
+.plan .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.plan .actions .btn{background:rgba(255,255,255,.12);color:#F5F0E3;border:1px solid rgba(255,255,255,.25);font-size:12px;padding:6px 10px}
+.footnote{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.55}
+.footnote b{color:var(--ink2)}
+.copy-ok{font-size:12px;color:#9FE0C9;margin-top:6px;display:none}
+@media(max-width:520px){.hero h2{font-size:23px}.summary .total{font-size:34px}.field{max-width:none}.item{padding:11px 11px}}
+@media print{.topbar,.hero,.items,.footnote,.summary .actions,.plan .actions{display:none!important}.wrap{padding:0}.summary{box-shadow:none;background:#fff;color:#000}.plan{background:#fff;border-color:#999}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">KORENART PRESS · 2027 EDITION</div><h1>The 15-Minute US Leak Audit Calculator</h1></div>
+  <button id="reset" type="button">Reset all</button>
+</header>
+<div data-mz-ad="top-slim"></div>
+<div class="wrap">
+  <section class="hero">
+    <span class="kick">Works offline · no sign-in · nothing leaves your device</span>
+    <h2>Find the leak. Add up the savings. Get your 15-minute plan.</h2>
+    <p>Tick the 10 items you found in <b>The 15-Minute US Credit, 1099 Tax &amp; Subscription Leak Audit Checklist (2027 Edition)</b>. The calculator adds the annual dollar savings, shows the monthly equivalent, and builds a three-block 15-minute action plan.</p>
+    <div class="price"><s>$5.99</s> → <b>$0.99</b> <em>83% OFF</em> <span style="font-weight:400;font-size:12px">· list price of the 2027 Edition</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="items" id="items" aria-label="10 leak items"></section>
+
+    <aside class="summary" aria-live="polite">
+      <h3>Your annual leak total</h3>
+      <div class="total" id="total">$0</div>
+      <div class="sub" id="subline">per year · $0 per month · 0 of 10 items ticked</div>
+      <div class="count" id="countline">Tick an item on the left to start.</div>
+      <ul class="break" id="break"></ul>
+      <div class="actions">
+        <button class="btn" id="gen" type="button">Generate my 15-minute plan →</button>
+        <button class="btn alt" id="clearplan" type="button">Clear plan</button>
+      </div>
+      <div class="plan" id="plan" style="display:none" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <p class="footnote"><b>Tax saving</b> uses your selected marginal rate (tax saved = deduction × rate). <b>Statement-closing paydown</b> estimates the interest avoided by paying the amount above the 9% target about 21 days earlier: amount × APR × 21 ÷ 365 × 12. General educational guide only — not tax, legal, accounting, investment or credit advice. Figures are illustrative — verify tax numbers at IRS.gov or with a licensed professional. <b>KORENART PRESS</b> · Money Saver Series 01 · Global Edition · Reference date December 2026.</p>
+<div data-mz-aff="auto"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ITEMS = [
+    {id:'subMonthly', n:1, block:'fees', title:'Unused monthly subscription', desc:'Cancel one or more monthly services you did not use in the last 30 days.', fields:[{k:'a', label:'Monthly charge', pre:'$', ph:'12.99'}], calc:function(v){return v.a*12;}, plan:function(v){return 'Cancel the unused monthly subscription' + (v.a>0 ? ' ($' + v.a.toFixed(2) + '/mo)' : '') + ' — use the cancel email in Appendix C.';}},
+    {id:'subAnnual', n:2, block:'fees', title:'Unused annual plan or renewal', desc:'An annual subscription or membership you forgot you signed up for.', fields:[{k:'a', label:'Annual charge', pre:'$', ph:'49.99'}], calc:function(v){return v.a;}, plan:function(v){return 'Cancel the annual auto-renewal and ask for a written confirmation.';}},
+    {id:'switchAnnual', n:3, block:'fees', title:'Switch a keeper from monthly to annual', desc:'Annual price ÷ monthly price = break-even months (tick only if you will keep it past that).', fields:[{k:'a', label:'Monthly price', pre:'$', ph:'14.99'},{k:'b', label:'Annual price', pre:'$', ph:'119.99'}], calc:function(v){return Math.max(0, v.a*12 - v.b);}, plan:function(v){var be = v.a>0 ? (v.b/v.a).toFixed(1) : '—'; return 'Switch the keeper to the annual plan (break-even ' + be + ' months) and set a renewal reminder.';}},
+    {id:'annualFee', n:4, block:'credit', title:'Credit card annual fee', desc:'Fee minus the value of benefits you actually used. Downgrade to the no-fee card in the same family or ask for a retention offer.', fields:[{k:'a', label:'Annual fee', pre:'$', ph:'95'},{k:'b', label:'Benefits used', pre:'$', ph:'40'}], calc:function(v){return Math.max(0, v.a - v.b);}, plan:function(v){return 'Call the card issuer: ask for a retention offer or a no-fee product change (script C2).';}},
+    {id:'bankFees', n:5, block:'fees', title:'Bank and money fees', desc:'Monthly maintenance, overdraft, ATM, paper statement, late fees — add up the monthly total.', fields:[{k:'a', label:'Fees per month', pre:'$', ph:'12'}], calc:function(v){return v.a*12;}, plan:function(v){return 'Ask for a fee waiver, switch to a no-minimum account, and set a low-balance alert.';}},
+    {id:'paydown', n:6, block:'credit', title:'Statement-closing paydown (1–9% rule)', desc:'Enter one card’s limit, statement balance and APR. Pay the amount above the 9% target before the closing date.', fields:[{k:'lim', label:'Credit limit', pre:'$', ph:'5000'},{k:'bal', label:'Statement balance', pre:'$', ph:'900'},{k:'apr', label:'APR', suf:'%', ph:'24'}], snap:true, calc:function(v){var extra=Math.max(0, v.bal - v.lim*0.09); return extra * (v.apr/100) * (21/365) * 12;}, plan:function(v){var extra=Math.max(0, v.bal - v.lim*0.09); var util=v.lim>0 ? (v.bal/v.lim*100).toFixed(1) : '0.0'; return 'Pay $' + extra.toFixed(0) + ' before the statement closing date (utilization ' + util + '% → 9.0%), and keep autopay for the full statement by the due date.';}},
+    {id:'phone', n:7, block:'fees', title:'Phone / internet / insurance retention call', desc:'The monthly saving you get with the C-A-L-L script (or a competitor quote).', fields:[{k:'a', label:'Monthly saving', pre:'$', ph:'20'}], calc:function(v){return v.a*12;}, plan:function(v){return 'Make one retention call (script C3): “What’s the best you can do for me today?”';}},
+    {id:'requote', n:8, block:'fees', title:'Insurance or bill re-quote', desc:'The annual difference from a same-limits re-quote (auto, home, or another recurring bill).', fields:[{k:'a', label:'Annual saving', pre:'$', ph:'200'}], calc:function(v){return v.a;}, plan:function(v){return 'Re-quote insurance with the same limits and deductible, and compare the 12-month total.';}},
+    {id:'hsa', n:9, block:'tax', title:'HSA or traditional IRA contribution', desc:'Deduction × your marginal tax rate. HSA and IRA contributions for 2026 can be made until April 15, 2027.', fields:[{k:'a', label:'Contribution', pre:'$', ph:'4400'}], rate:true, calc:function(v,r){return v.a*r;}, plan:function(v,r){return 'Contribute before April 15, 2027 and label it “2026 contribution” — tax saved at ' + Math.round(r*100) + '%.';}},
+    {id:'deductions', n:10, block:'tax', title:'1099 / W-2 missed deductions', desc:'Total of student loan interest (1098-E), educator expenses, business mileage, home office, health insurance premiums and similar missed items.', fields:[{k:'a', label:'Total deductions', pre:'$', ph:'2500'}], rate:true, calc:function(v,r){return v.a*r;}, plan:function(v,r){return 'Gather receipts and forms, then claim the $' + v.a.toFixed(0) + ' of missed deductions (worth $' + (v.a*r).toFixed(0) + ' at ' + Math.round(r*100) + '%).';}}
+  ];
+  var KEY = 'korenart-usleak-calc-v1';
+  var state = {rate:0.22, items:{}};
+  ITEMS.forEach(function(it){ state.items[it.id] = {on:false, v:{}}; it.fields.forEach(function(f){ state.items[it.id].v[f.k] = ''; }); });
+
+  function load(){ try{ var raw=localStorage.getItem(KEY); if(!raw) return; var s=JSON.parse(raw); if(!s||!s.items) return; if(typeof s.rate==='number') state.rate=s.rate; ITEMS.forEach(function(it){ if(s.items[it.id]){ state.items[it.id].on=!!s.items[it.id].on; it.fields.forEach(function(f){ var val=s.items[it.id].v && s.items[it.id].v[f.k]; state.items[it.id].v[f.k] = (val==null?'':String(val)); }); } }); }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function num(s){ var x=parseFloat(String(s).replace(/[^0-9.\-]/g,'')); return isFinite(x)?x:0; }
+  function money(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function money2(x){ return '$' + x.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  var itemsEl = document.getElementById('items');
+  var totalEl = document.getElementById('total');
+  var subEl = document.getElementById('subline');
+  var countEl = document.getElementById('countline');
+  var breakEl = document.getElementById('break');
+  var planEl = document.getElementById('plan');
+  var planShown = false;
+
+  function fieldHTML(it, f){
+    var id = 'f_' + it.id + '_' + f.k;
+    var pre = f.pre ? '<span class="pre">'+f.pre+'</span>' : '';
+    var suf = f.suf ? '<span class="suf">'+f.suf+'</span>' : '';
+    return '<div class="field"><label for="'+id+'">'+f.label+'</label><div class="inp">'+pre+'<input id="'+id+'" data-id="'+it.id+'" data-k="'+f.k+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+f.ph+'" value="'+ String(state.items[it.id].v[f.k]||'').replace(/"/g,'&quot;') +'">'+suf+'</div></div>';
+  }
+
+  function renderItems(){
+    var html = '';
+    ITEMS.forEach(function(it){
+      var st = state.items[it.id];
+      var fields = it.fields.map(function(f){ return fieldHTML(it, f); }).join('');
+      var rateSel = it.rate ? ('<div class="field"><label for="rate_'+it.id+'">Marginal tax rate</label><div class="inp"><select id="rate_'+it.id+'" data-rate="1" style="border:none;outline:none;padding:8px 6px;font:inherit;font-size:14px;background:transparent;width:100%">'
+        + [10,12,22,24,32,35,37].map(function(p){ return '<option value="'+p+'"'+(Math.abs(state.rate*100-p)<0.5?' selected':'')+'>'+p+'%</option>'; }).join('') + '</select></div></div>') : '';
+      var snap = it.snap ? '<div class="snap" id="snap_'+it.id+'">Enter limit and statement balance to see your utilization and 9% target.</div>' : '';
+      html += '<div class="item'+(st.on?' on':'')+'" id="item_'+it.id+'">'
+        + '<input class="chk" type="checkbox" id="chk_'+it.id+'" data-chk="'+it.id+'" '+(st.on?'checked':'')+' aria-label="Tick: '+it.title+'">'
+        + '<div><div class="head"><span class="num">'+it.n+'</span><span class="ttl">'+it.title+'</span><span class="block">'+it.block+'</span></div>'
+        + '<div class="desc">'+it.desc+'</div>'+ snap + '<div class="fields">'+fields+rateSel+'</div>'
+        + '<div class="inline-out" id="out_'+it.id+'"></div></div></div>';
+    });
+    itemsEl.innerHTML = html;
+  }
+
+  function itemValue(it){
+    var st = state.items[it.id];
+    var v = {}; it.fields.forEach(function(f){ v[f.k] = num(st.v[f.k]); });
+    var val = it.calc(v, state.rate);
+    return isFinite(val) && val > 0 ? val : 0;
+  }
+
+  function updateSnap(it){
+    if(!it.snap) return;
+    var st = state.items[it.id];
+    var lim = num(st.v.lim), bal = num(st.v.bal), apr = num(st.v.apr);
+    var el = document.getElementById('snap_'+it.id);
+    if(!el) return;
+    if(lim <= 0){ el.innerHTML = 'Enter limit and statement balance to see your utilization and 9% target.'; return; }
+    var util = bal/lim*100, target = lim*0.09, extra = Math.max(0, bal - target), after = Math.min(bal, target);
+    el.innerHTML = 'Utilization <b>'+util.toFixed(1)+'%</b> → target 9% = <b>'+money(target)+'</b> · pay before closing: <b>'+money(extra)+'</b> → reports '+ (after/lim*100).toFixed(1) +'%' + (apr>0 ? ' · est. interest avoided '+money(extra*(apr/100)*(21/365)*12)+'/yr' : '');
+  }
+
+  function refresh(){
+    var total = 0, count = 0, rows = [];
+    ITEMS.forEach(function(it){
+      var st = state.items[it.id];
+      var val = itemValue(it);
+      var out = document.getElementById('out_'+it.id);
+      if(out) out.textContent = (val>0 ? ('Est. annual saving: ' + money(val)) : (it.rate ? 'Deduction × marginal rate' : 'Enter an amount to see the annual saving'));
+      updateSnap(it);
+      if(st.on && val > 0){ total += val; count++; rows.push({it:it, val:val}); }
+      else if(st.on){ count++; rows.push({it:it, val:0}); }
+    });
+    totalEl.textContent = money(total);
+    subEl.textContent = 'per year · ' + money(total/12) + ' per month · ' + money(total*10) + ' over 10 years';
+    countEl.textContent = count===0 ? 'Tick an item on the left to start.' : (count + ' of 10 items ticked · ' + money(total) + ' found');
+    rows.sort(function(a,b){ return b.val - a.val; });
+    var max = rows.length ? rows[0].val : 1;
+    breakEl.innerHTML = rows.map(function(r){
+      var pct = max>0 ? Math.round(r.val/max*100) : 0;
+      return '<li><div class="bl"><span>'+r.it.n+'. '+r.it.title+'</span><span>'+money(r.val)+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></li>';
+    }).join('');
+    if(planShown) buildPlan();
+    save();
+  }
+
+  function buildPlan(){
+    var blocks = [
+      {key:'credit', label:'MINUTE 0–5 · CREDIT', head:'Credit statement closing audit', def:'Open each card statement, write the closing date and limit, and put a reminder 3 business days before it.'},
+      {key:'fees', label:'MINUTE 5–10 · FEES', head:'Subscription and bank fee cut', def:'Search 90 days of statements for recurring charges and cancel anything you did not use in 30 days.'},
+      {key:'tax', label:'MINUTE 10–15 · TAX', head:'1099 / W-2 missed-deduction sweep', def:'Read W-2 boxes 1, 2 and 12 (D, W) and check HSA, IRA, student loan interest and educator expenses.'}
+    ];
+    var total = 0, lines = '<div class="actions" style="display:none"></div>';
+    var html = '<h4>Your 15-minute action plan</h4><div class="pmeta">Generated from your ticked items · ' + new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) + '</div>';
+    blocks.forEach(function(b){
+      var its = ITEMS.filter(function(it){ return it.block===b.key && state.items[it.id].on; });
+      var btotal = 0;
+      var lis = its.map(function(it){
+        var st = state.items[it.id]; var v = {}; it.fields.forEach(function(f){ v[f.k]=num(st.v[f.k]); });
+        var val = itemValue(it); btotal += val;
+        return '<li>' + it.plan(v, state.rate) + ' <span class="amt">(' + money(val) + '/yr)</span></li>';
+      }).join('');
+      if(!its.length){ lis = '<li>' + b.def + ' <span class="amt">(open the next item)</span></li>'; }
+      total += btotal;
+      html += '<div class="blk"><h5>' + b.label + ' — ' + money(btotal) + '</h5><b style="font-size:12.5px;color:#fff">' + b.head + '</b><ul>' + lis + '</ul></div>';
+    });
+    html += '<div class="blk" style="border-left-color:#9FE0C9"><h5>TOTAL FOUND — ' + money(total) + ' / YEAR</h5><ul><li>Move the monthly equivalent into savings automatically on the day the old charges used to hit.</li><li>Schedule “Leak Audit Day” six months from today and repeat the 25-point checklist.</li></ul></div>';
+    html += '<div class="actions"><button class="btn" id="copyplan" type="button">Copy plan</button><button class="btn" id="printplan" type="button">Print plan</button></div><div class="copy-ok" id="copyok">Copied to clipboard.</div><div class="note">Illustrative estimates only — not tax or financial advice. Tax figures reflect 2026 IRS limits; verify at IRS.gov or with a licensed professional.</div>';
+    planEl.innerHTML = html;
+    planEl.style.display = 'block';
+    document.getElementById('printplan').addEventListener('click', function(){ window.print(); });
+    document.getElementById('copyplan').addEventListener('click', function(){
+      var txt = planEl.innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ var o=document.getElementById('copyok'); if(o) o.style.display='block'; }, function(){}); }
+      else { try{ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); var o2=document.getElementById('copyok'); if(o2) o2.style.display='block'; }catch(e){} }
+    });
+  }
+
+  itemsEl.addEventListener('input', function(e){
+    var t = e.target;
+    if(t && t.dataset && t.dataset.id){ state.items[t.dataset.id].v[t.dataset.k] = t.value; var card=document.getElementById('item_'+t.dataset.id); if(card && !state.items[t.dataset.id].on){ state.items[t.dataset.id].on = true; document.getElementById('chk_'+t.dataset.id).checked = true; card.classList.add('on'); } refresh(); }
+  });
+  itemsEl.addEventListener('change', function(e){
+    var t = e.target;
+    if(t && t.dataset && t.dataset.chk){ var id=t.dataset.chk; state.items[id].on = t.checked; var card=document.getElementById('item_'+id); if(card) card.classList.toggle('on', t.checked); refresh(); }
+    if(t && t.dataset && t.dataset.rate){ state.rate = num(t.value)/100; refresh(); }
+  });
+  document.getElementById('gen').addEventListener('click', function(){ planShown = true; buildPlan(); planEl.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  document.getElementById('clearplan').addEventListener('click', function(){ planShown = false; planEl.style.display='none'; planEl.innerHTML=''; });
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('Reset all ticked items and amounts?')) return;
+    state = {rate:0.22, items:{}};
+    ITEMS.forEach(function(it){ state.items[it.id] = {on:false, v:{}}; it.fields.forEach(function(f){ state.items[it.id].v[f.k]=''; }); });
+    planShown = false; planEl.style.display='none'; planEl.innerHTML='';
+    renderItems(); refresh();
+  });
+
+  load();
+  renderItems();
+  refresh();
+  window.__calc = {itemValue:itemValue, ITEMS:ITEMS, getState:function(){return state;}};
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
+</body>
+</html>

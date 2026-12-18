@@ -1622,6 +1622,24 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "quick-save-990": {
+   "littly": "https://litt.ly/solobiztools/sale/96xe2k2",
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools/sale/96xe2k2",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
+  },
+  "quick-save-099": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -2959,6 +2977,22 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-retirement-401k.html",
    "price": "US$4.99",
+   "in_store": true
+  },
+  "quick-save-990": {
+   "slug": "quick-save-990",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools/sale/96xe2k2",
+   "store": "https://korenart.kr/store/p/ko/quick-save-990.html",
+   "price": "₩990",
+   "in_store": true
+  },
+  "quick-save-099": {
+   "slug": "quick-save-099",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/quick-save-099.html",
+   "price": "US$0.99",
    "in_store": true
   }
  }

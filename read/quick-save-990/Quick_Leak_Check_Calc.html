@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="내 월 고정비·구독·세금 누수 10항목 체크 → 연간 새는 돈 자동 합산 & 30분 절약 실행 플랜 생성기. 인터넷 없이 열리는 오프라인 도구.">
+<title>내 새는 돈 30분 점검 계산기 — KORENART PRESS</title>
+<style>
+:root{--paper:#FBF7EE;--card:#FFFFFF;--ink:#14232B;--ink2:#33454F;--muted:#6B6659;--rule:#DAD2C0;
+ --navy:#10324A;--teal:#1B6B67;--gold:#B8822C;--gold2:#F6EDDD;--green:#E6F0EC;--red:#A6321F;--red2:#F8E4DE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+ line-height:1.62;word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(135deg,#0B2434 0%,#123B4C 60%,#1B5A58 100%);color:#F7F2E4;padding:20px 16px 18px}
+.wrap{max-width:980px;margin:0 auto}
+.kick{font-size:11px;font-weight:700;letter-spacing:.2em;color:#E4C68A}
+h1{margin:6px 0 4px;font-size:23px;line-height:1.28;font-weight:900;color:#FBF6EA}
+header p{margin:4px 0 0;font-size:13px;color:#D6DEE2;line-height:1.6}
+.badge{display:inline-block;margin-top:10px;background:#E4C68A;color:#141C18;font-weight:900;font-size:12px;
+ padding:4px 10px;border-radius:999px}
+main{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.summary{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.96);backdrop-filter:blur(4px);
+ border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;
+ align-items:center;gap:8px 16px;box-shadow:0 4px 16px rgba(16,50,74,.08)}
+.summary .tot{flex:1 1 210px;min-width:0}
+.summary .lbl{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.summary .amt{font-size:27px;font-weight:900;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-all}
+.summary .sub{font-size:12px;color:var(--ink2)}
+.summary .btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font-family:inherit;cursor:pointer}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#FBF6EA;border-radius:10px;padding:9px 14px;
+ font-size:13px;font-weight:800;line-height:1.2}
+.btn.alt{background:#FFFFFF;color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFFFFF}
+.btn:active{transform:translateY(1px)}
+.intro{background:#FFFFFF;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.intro b{color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 13px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.card.on{border-color:var(--teal);background:#FBFFFD;box-shadow:0 0 0 1px var(--teal) inset}
+.tick{flex:0 0 auto;width:24px;height:24px;position:relative;margin-top:2px}
+.tick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.tick span{position:absolute;inset:0;border:2px solid #9AA3A8;border-radius:7px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:900;font-size:15px}
+.tick input:checked + span{background:var(--teal);border-color:var(--teal)}
+.tick input:checked + span::after{content:'✓'}
+.tick input:focus-visible + span{outline:3px solid #E4C68A;outline-offset:2px}
+.body{flex:1;min-width:0}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.bno{font-size:10.5px;font-weight:900;color:#FFFFFF;background:var(--gold);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ctitle{font-size:15px;font-weight:900;color:var(--navy);line-height:1.35}
+.cdesc{font-size:12.5px;color:var(--muted);margin:4px 0 6px;line-height:1.55}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
+.crow label{font-size:12px;color:var(--ink2);font-weight:700}
+.amtin{width:120px;max-width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font-size:14px;
+ font-family:inherit;font-weight:800;color:var(--navy);text-align:right;background:#FFFDF7}
+.amtin:focus{outline:2px solid #E4C68A;border-color:var(--gold)}
+.per{font-size:11.5px;color:var(--muted)}
+.action{font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;line-height:1.5}
+.plan{margin-top:18px;background:#0F2B3C;color:#F4EEDF;border-radius:16px;padding:16px 14px;display:none}
+.plan.show{display:block}
+.plan h2{margin:0 0 4px;font-size:19px;color:#FBF6EA}
+.plan .psub{font-size:12.5px;color:#C9D6DC;margin:0 0 12px}
+.plan .stages{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.plan .stages{grid-template-columns:repeat(3,1fr)}}
+.stage{background:rgba(255,255,255,.07);border:1px solid rgba(228,198,138,.32);border-radius:12px;padding:11px 12px;min-width:0}
+.stage h3{margin:0 0 2px;font-size:14px;color:#FFD79A}
+.stage .smins{font-size:11px;color:#C9D6DC;margin-bottom:6px}
+.stage ul{margin:0;padding-left:16px}
+.stage li{font-size:12.5px;line-height:1.55;margin:4px 0}
+.stage li b{color:#FBF6EA}
+.stage .none{font-size:12px;color:#9FB3BC}
+.planfoot{margin-top:12px;font-size:12px;color:#C9D6DC;border-top:1px solid rgba(228,198,138,.28);padding-top:9px}
+.savehint{font-size:11.5px;color:var(--muted);margin:10px 2px 0}
+.backtop{display:block;text-align:center;margin-top:18px;font-size:12px;color:var(--navy)}
+footer{border-top:1px solid var(--rule);margin-top:22px;padding:14px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--navy)}
+@media(max-width:640px){
+ .summary{position:static}
+}
+@media(max-width:420px){
+ h1{font-size:20px}
+ .summary .amt{font-size:23px}
+ .btn{padding:8px 11px;font-size:12.5px}
+}
+</style></head><body>
+<header><div class="wrap">
+<div class="kick">KORENART PRESS · MONEY SERIES 05</div>
+<h1>내 새는 돈 30분 점검 계산기</h1>
+<p>10개 항목 중 내게 해당되는 것만 체크하세요. 연간 새는 돈이 자동으로 합산되고, 30분 실행 플랜이 만들어집니다.</p>
+<span class="badge">오프라인 실행 · 입력값은 이 기기에만 저장</span>
+</div></header>
+<main><div data-mz-ad="top-slim"></div>
+<div class="summary" id="summary">
+ <div class="tot"><div class="lbl">연간 새는 돈</div><div class="amt" id="total">연 0원</div>
+ <div class="sub"><span id="monthly">월 평균 0원</span> · <span id="cnt">0 / 10 항목 체크</span></div></div>
+ <div class="btns">
+  <button class="btn" id="planBtn" type="button">30분 실행 플랜 만들기</button>
+  <button class="btn alt" id="allBtn" type="button">전체 체크</button>
+  <button class="btn alt" id="resetBtn" type="button">초기화</button>
+ </div>
+</div>
+<div class="intro">체크한 항목의 <b>월 절감 예상액</b>은 내 상황에 맞게 고칠 수 있습니다. 금액은 본책의 계산 예시를 바탕으로 한 기본값이며, 실제 금액은 소득·요금제·보험·사업 형태에 따라 달라집니다. 계산을 누르지 않아도 합계는 실시간으로 바뀝니다.</div>
+<div class="grid">
+<div class="card" id="card-t1">
+ <label class="tick" aria-label="통신 요금제 한 단계 내리기 선택"><input type="checkbox" id="cb-t1"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 01번</span><span class="ctitle">통신 요금제 한 단계 내리기</span></div>
+  <div class="cdesc">최근 3개월 데이터가 남는다면 요금제를 낮춥니다.</div>
+  <div class="crow"><label for="amt-t1">월 절감 예상액</label>
+   <input class="amtin" id="amt-t1" type="number" inputmode="numeric" min="0" step="1000" value="33000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t1" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 통신사 앱에서 요금제 한 단계 낮추기</div>
+ </div>
+</div>
+<div class="card" id="card-t2">
+ <label class="tick" aria-label="알뜰폰·자급제로 갈아타기 선택"><input type="checkbox" id="cb-t2"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 02번</span><span class="ctitle">알뜰폰·자급제로 갈아타기</span></div>
+  <div class="cdesc">기기 할부가 끝났거나 약정이 만료됐다면 비교합니다.</div>
+  <div class="crow"><label for="amt-t2">월 절감 예상액</label>
+   <input class="amtin" id="amt-t2" type="number" inputmode="numeric" min="0" step="1000" value="40000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t2" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 약정 만료일·위약금 확인 후 1회선 번호이동</div>
+ </div>
+</div>
+<div class="card" id="card-t3">
+ <label class="tick" aria-label="가족 결합·인터넷 재약정 선택"><input type="checkbox" id="cb-t3"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 03번</span><span class="ctitle">가족 결합·인터넷 재약정</span></div>
+  <div class="cdesc">가족 회선이 따로 나가고 있다면 결합 할인을 계산합니다.</div>
+  <div class="crow"><label for="amt-t3">월 절감 예상액</label>
+   <input class="amtin" id="amt-t3" type="number" inputmode="numeric" min="0" step="1000" value="17000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t3" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 가족 통신 계약서 모아 결합 할인 문의</div>
+ </div>
+</div>
+<div class="card" id="card-t4">
+ <label class="tick" aria-label="부가서비스·소액결제 해지 선택"><input type="checkbox" id="cb-t4"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 04번</span><span class="ctitle">부가서비스·소액결제 해지</span></div>
+  <div class="cdesc">이름도 모르는 월 3,300원 서비스가 붙어 있다면.</div>
+  <div class="crow"><label for="amt-t4">월 절감 예상액</label>
+   <input class="amtin" id="amt-t4" type="number" inputmode="numeric" min="0" step="1000" value="14900"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t4" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 통신사 앱에서 부가서비스 전부 해지·소액결제 차단</div>
+ </div>
+</div>
+<div class="card" id="card-t5">
+ <label class="tick" aria-label="OTT·앱 구독 정리 선택"><input type="checkbox" id="cb-t5"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 05번</span><span class="ctitle">OTT·앱 구독 정리</span></div>
+  <div class="cdesc">지난달에 보지 않은 구독이 하나 이상 있다면.</div>
+  <div class="crow"><label for="amt-t5">월 절감 예상액</label>
+   <input class="amtin" id="amt-t5" type="number" inputmode="numeric" min="0" step="1000" value="19000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t5" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 폰 구독 메뉴에서 안 쓴 구독 해지</div>
+ </div>
+</div>
+<div class="card" id="card-t6">
+ <label class="tick" aria-label="클라우드·생활 정기결제 선택"><input type="checkbox" id="cb-t6"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 07번</span><span class="ctitle">클라우드·생활 정기결제</span></div>
+  <div class="cdesc">클라우드 2개 이상, 생활 멤버십 2개 이상이라면.</div>
+  <div class="crow"><label for="amt-t6">월 절감 예상액</label>
+   <input class="amtin" id="amt-t6" type="number" inputmode="numeric" min="0" step="1000" value="14000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t6" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 3개월 명세서에서 반복 결제 찾아 정리</div>
+ </div>
+</div>
+<div class="card" id="card-t7">
+ <label class="tick" aria-label="보험 특약·중복 정리 선택"><input type="checkbox" id="cb-t7"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 10번</span><span class="ctitle">보험 특약·중복 정리</span></div>
+  <div class="cdesc">가족 보험을 한 장에 적어 본 적이 없다면.</div>
+  <div class="crow"><label for="amt-t7">월 절감 예상액</label>
+   <input class="amtin" id="amt-t7" type="number" inputmode="numeric" min="0" step="1000" value="25000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t7" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 보험증권 한 장에 모아 중복 특약 표시</div>
+ </div>
+</div>
+<div class="card" id="card-t8">
+ <label class="tick" aria-label="카드 연회비·포인트 선택"><input type="checkbox" id="cb-t8"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 13번</span><span class="ctitle">카드 연회비·포인트</span></div>
+  <div class="cdesc">1년간 안 쓴 카드가 서랍에 있다면.</div>
+  <div class="crow"><label for="amt-t8">월 절감 예상액</label>
+   <input class="amtin" id="amt-t8" type="number" inputmode="numeric" min="0" step="1000" value="8000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t8" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 연회비·포인트 확인 후 안 쓰는 카드 정리</div>
+ </div>
+</div>
+<div class="card" id="card-t9">
+ <label class="tick" aria-label="연말정산 누락(연금·월세·의료비) 선택"><input type="checkbox" id="cb-t9"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 17번</span><span class="ctitle">연말정산 누락(연금·월세·의료비)</span></div>
+  <div class="cdesc">연금저축·IRP 한도가 남았거나 월세 공제를 안 받았다면.</div>
+  <div class="crow"><label for="amt-t9">월 절감 예상액</label>
+   <input class="amtin" id="amt-t9" type="number" inputmode="numeric" min="0" step="1000" value="50000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t9" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 홈택스 납입증명·간소화자료 확인 후 12월 31일 전 입금</div>
+ </div>
+</div>
+<div class="card" id="card-t10">
+ <label class="tick" aria-label="부가세·건보료 점검 선택"><input type="checkbox" id="cb-t10"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">본책 21번</span><span class="ctitle">부가세·건보료 점검</span></div>
+  <div class="cdesc">사업용 카드 미등록, 소득 감소 후 건보료 그대로라면.</div>
+  <div class="crow"><label for="amt-t10">월 절감 예상액</label>
+   <input class="amtin" id="amt-t10" type="number" inputmode="numeric" min="0" step="1000" value="30000"/><span class="per">원 / 월</span>
+   <span class="per" id="yr-t10" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 홈택스 사업용 카드 등록·건보료 조정 신청</div>
+ </div>
+</div></div>
+<div class="plan" id="plan">
+ <h2>나의 30분 절약 실행 플랜</h2>
+ <p class="psub"><b id="planTotal"></b> · 먼저 할 것: <span id="planTop"></span></p>
+ <div class="stages" id="stages"></div>
+ <div class="planfoot">실행 후 3개월 뒤에 다시 열어 같은 항목을 점검하세요. 체크 상태와 금액은 이 브라우저에 자동 저장됩니다. 이 도구는 일반적인 절약 참고 자료이며 세무·보험 자문이 아닙니다.</div>
+</div>
+<p class="savehint">※ 체크 상태와 입력값은 이 기기의 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다. 브라우저 기록을 지우면 함께 사라집니다.</p>
+<a class="backtop" href="#summary">↑ 합계로 돌아가기</a>
+<footer><b>KORENART PRESS</b> · 2027 월급쟁이·1인사업자 새는 돈 막는 30분 절세·고정비 컷 체크리스트 부록 도구<br/>기준: 2026년 12월 18일 기준 계산 예시 · 문의 korenart.kr<br/>이 도구는 일반적인 절약 참고 자료이며 개별 세무 신고·보험·금융 자문이 아닙니다. 세법·요금은 바뀔 수 있으므로 실제 신고·해지 전 국세청 홈택스(126), 국민건강보험공단(1577-1000), 금융감독원(1332) 또는 전문가에게 확인하십시오.</footer>
+<div data-mz-aff="auto"></div></main>
+<script>
+(function(){
+ var ITEMS = [{"id": "t1", "book": "01", "title": "통신 요금제 한 단계 내리기", "desc": "최근 3개월 데이터가 남는다면 요금제를 낮춥니다.", "monthly": 33000, "stage": 1, "action": "통신사 앱에서 요금제 한 단계 낮추기"}, {"id": "t2", "book": "02", "title": "알뜰폰·자급제로 갈아타기", "desc": "기기 할부가 끝났거나 약정이 만료됐다면 비교합니다.", "monthly": 40000, "stage": 2, "action": "약정 만료일·위약금 확인 후 1회선 번호이동"}, {"id": "t3", "book": "03", "title": "가족 결합·인터넷 재약정", "desc": "가족 회선이 따로 나가고 있다면 결합 할인을 계산합니다.", "monthly": 17000, "stage": 2, "action": "가족 통신 계약서 모아 결합 할인 문의"}, {"id": "t4", "book": "04", "title": "부가서비스·소액결제 해지", "desc": "이름도 모르는 월 3,300원 서비스가 붙어 있다면.", "monthly": 14900, "stage": 1, "action": "통신사 앱에서 부가서비스 전부 해지·소액결제 차단"}, {"id": "t5", "book": "05", "title": "OTT·앱 구독 정리", "desc": "지난달에 보지 않은 구독이 하나 이상 있다면.", "monthly": 19000, "stage": 1, "action": "폰 구독 메뉴에서 안 쓴 구독 해지"}, {"id": "t6", "book": "07", "title": "클라우드·생활 정기결제", "desc": "클라우드 2개 이상, 생활 멤버십 2개 이상이라면.", "monthly": 14000, "stage": 2, "action": "3개월 명세서에서 반복 결제 찾아 정리"}, {"id": "t7", "book": "10", "title": "보험 특약·중복 정리", "desc": "가족 보험을 한 장에 적어 본 적이 없다면.", "monthly": 25000, "stage": 2, "action": "보험증권 한 장에 모아 중복 특약 표시"}, {"id": "t8", "book": "13", "title": "카드 연회비·포인트", "desc": "1년간 안 쓴 카드가 서랍에 있다면.", "monthly": 8000, "stage": 1, "action": "연회비·포인트 확인 후 안 쓰는 카드 정리"}, {"id": "t9", "book": "17", "title": "연말정산 누락(연금·월세·의료비)", "desc": "연금저축·IRP 한도가 남았거나 월세 공제를 안 받았다면.", "monthly": 50000, "stage": 3, "action": "홈택스 납입증명·간소화자료 확인 후 12월 31일 전 입금"}, {"id": "t10", "book": "21", "title": "부가세·건보료 점검", "desc": "사업용 카드 미등록, 소득 감소 후 건보료 그대로라면.", "monthly": 30000, "stage": 3, "action": "홈택스 사업용 카드 등록·건보료 조정 신청"}];
+ var KEY = 'quicksave990_calc_v1';
+ var state = {checked:{}, amounts:{}};
+ ITEMS.forEach(function(it){ state.amounts[it.id] = it.monthly; });
+ try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw);
+   if(o && o.checked) state.checked = o.checked;
+   if(o && o.amounts){ ITEMS.forEach(function(it){ if(typeof o.amounts[it.id] === 'number' && o.amounts[it.id] >= 0) state.amounts[it.id] = o.amounts[it.id]; }); }
+ }}catch(e){}
+ function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+ function won(n){ return fmt(n) + '원'; }
+ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+ function annualOf(it){ return Math.round(state.amounts[it.id] || 0) * 12; }
+ function totalAnnual(){ var t = 0; ITEMS.forEach(function(it){ if(state.checked[it.id]) t += annualOf(it); }); return t; }
+ function checkedCount(){ var n = 0; ITEMS.forEach(function(it){ if(state.checked[it.id]) n++; }); return n; }
+ ITEMS.forEach(function(it){
+   var card = document.getElementById('card-' + it.id);
+   var cb = document.getElementById('cb-' + it.id);
+   var inp = document.getElementById('amt-' + it.id);
+   var yel = document.getElementById('yr-' + it.id);
+   cb.checked = !!state.checked[it.id];
+   inp.value = state.amounts[it.id];
+   card.classList.toggle('on', !!state.checked[it.id]);
+   yel.textContent = '연 ' + won(annualOf(it));
+   cb.addEventListener('change', function(){ state.checked[it.id] = cb.checked; card.classList.toggle('on', cb.checked); save(); updateSummary(); });
+   inp.addEventListener('input', function(){
+     var v = parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10);
+     if(isNaN(v)) v = 0;
+     state.amounts[it.id] = v; yel.textContent = '연 ' + won(annualOf(it)); save(); updateSummary();
+   });
+   inp.addEventListener('blur', function(){ inp.value = state.amounts[it.id]; });
+ });
+ function updateSummary(){
+   var t = totalAnnual();
+   document.getElementById('total').textContent = '연 ' + won(t);
+   document.getElementById('monthly').textContent = '월 평균 ' + won(Math.round(t / 12));
+   document.getElementById('cnt').textContent = checkedCount() + ' / ' + ITEMS.length + ' 항목 체크';
+ }
+ function stageBlock(stage, label, mins){
+   var list = ITEMS.filter(function(it){ return state.checked[it.id] && it.stage === stage; });
+   list.sort(function(a,b){ return annualOf(b) - annualOf(a); });
+   var head = '<h3>' + label + '</h3><div class="smins">' + mins + ' · ' + list.length + '개</div>';
+   if(!list.length) return '<div class="stage">' + head + '<div class="none">해당 항목이 없습니다.</div></div>';
+   var ul = '<ul>';
+   list.forEach(function(it){
+     ul += '<li><b>' + it.title + '</b> — ' + it.action + ' <span style="color:#FFD79A;font-weight:800">(연 ' + won(annualOf(it)) + ')</span></li>';
+   });
+   ul += '</ul>';
+   return '<div class="stage">' + head + ul + '</div>';
+ }
+ function buildPlan(){
+   var t = totalAnnual();
+   var plan = document.getElementById('plan');
+   plan.classList.add('show');
+   document.getElementById('planTotal').textContent = '연 ' + won(t) + ' (' + checkedCount() + '개 항목)';
+   var top = ITEMS.filter(function(it){ return state.checked[it.id]; }).sort(function(a,b){ return annualOf(b) - annualOf(a); }).slice(0,3);
+   var topTxt = top.length ? top.map(function(it){ return it.title; }).join(' · ') : '체크된 항목이 없습니다. 위에서 내게 해당되는 항목을 골라 주세요.';
+   document.getElementById('planTop').textContent = topTxt;
+   document.getElementById('stages').innerHTML =
+     stageBlock(1, '1단계 · 지금 5분', '폰에서 바로 끝내는 것') +
+     stageBlock(2, '2단계 · 이번 주 15분', '명세서·계약서를 확인하는 것') +
+     stageBlock(3, '3단계 · 이번 달 10분', '서류·신고가 필요한 것');
+   plan.scrollIntoView({behavior:'smooth', block:'start'});
+   window.__calc.planDone = true;
+ }
+ document.getElementById('planBtn').addEventListener('click', buildPlan);
+ document.getElementById('resetBtn').addEventListener('click', function(){
+   ITEMS.forEach(function(it){ state.checked[it.id] = false; state.amounts[it.id] = it.monthly; });
+   save();
+   ITEMS.forEach(function(it){
+     document.getElementById('cb-' + it.id).checked = false;
+     document.getElementById('amt-' + it.id).value = state.amounts[it.id];
+     document.getElementById('yr-' + it.id).textContent = '연 ' + won(annualOf(it));
+     document.getElementById('card-' + it.id).classList.remove('on');
+   });
+   document.getElementById('plan').classList.remove('show');
+   window.__calc.planDone = false;
+   updateSummary();
+ });
+ document.getElementById('allBtn').addEventListener('click', function(){
+   ITEMS.forEach(function(it){ state.checked[it.id] = true; document.getElementById('cb-' + it.id).checked = true; document.getElementById('card-' + it.id).classList.add('on'); });
+   save(); updateSummary();
+ });
+ updateSummary();
+ window.__calc = { items: ITEMS, state: state, totalAnnual: totalAnnual, checkedCount: checkedCount,
+                   buildPlan: buildPlan, fmt: fmt, planDone: false };
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
+</body></html>
