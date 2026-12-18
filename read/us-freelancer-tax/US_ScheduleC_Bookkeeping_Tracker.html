@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Offline Schedule C bookkeeping tracker: monthly income, the 50 Schedule C deduction categories, automatic 50% meals adjustment, yearly totals, CSV export and a 25-item year-end tax checklist. Saved in your browser.">
+<title>Schedule C Bookkeeping Tracker — 2027 US Freelancer Tax Kit</title>
+<style>
+
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;--good:#1E6B45;--good2:#E2F1E8;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;--good:#87D3A8;--good2:#1D332C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:880px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.6em 0}
+.field label{font-size:.76em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.66em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+
+.mbar{display:flex;align-items:center;gap:.4em;margin:.4em 0 .3em;flex-wrap:wrap}
+.mbar .spacer{flex:1}
+.month-btns{display:grid;grid-template-columns:repeat(6,1fr);gap:.3em;margin:.3em 0 .5em}
+@media(min-width:620px){.month-btns{grid-template-columns:repeat(12,1fr)}}
+.mbtn{font:inherit;font-size:.72em;font-weight:800;padding:.55em .2em;border-radius:8px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.mbtn.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.month-title{font-size:.95em;font-weight:800;color:var(--forest);margin:.5em 0 .2em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;margin:.4em 0}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:.5em .55em}
+.kpi small{display:block;font-size:.6em;color:var(--muted);line-height:1.3}
+.kpi b{display:block;font-size:.92em;color:var(--forest);margin-top:.12em;font-variant-numeric:tabular-nums}
+.inc-grid{display:grid;grid-template-columns:1fr;gap:.4em}
+@media(min-width:640px){.inc-grid{grid-template-columns:repeat(3,1fr)}}
+details.grp{border:1px solid var(--rule);border-radius:10px;margin:.35em 0;background:var(--panel);padding:.25em .55em}
+details.grp summary{cursor:pointer;font-size:.82em;font-weight:800;color:var(--forest);padding:.35em 0;list-style-position:outside}
+.gsum{float:right;color:var(--amber);font-variant-numeric:tabular-nums;font-size:.9em}
+.expitem{display:grid;grid-template-columns:1fr 6.4em;gap:.5em;align-items:center;padding:.32em 0;border-top:1px dotted var(--rule)}
+.expitem label{font-size:.74em;line-height:1.35;color:var(--ink2);min-width:0}
+.expitem input{font-size:.8em;padding:.4em .5em;text-align:right;width:100%}
+.rate{display:inline-block;margin-left:.4em;font-size:.82em;font-weight:800;background:var(--amber2);color:var(--amber);
+ border-radius:999px;padding:0 .5em}
+table.t{width:100%;border-collapse:collapse;font-size:.72em;line-height:1.4;margin:.4em 0 .8em}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .45em;font-size:.94em}
+table.t td{border:1px solid var(--rule);padding:.4em .45em;vertical-align:top}
+table.t td.b{font-weight:800;color:var(--amber);white-space:nowrap}
+table.t.small{font-size:.68em}
+table.t tr.cur td{background:var(--amber2)}
+table.t td.empty{text-align:center;color:var(--muted);padding:1em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.3em 0 .8em}
+.chk-row{display:flex;gap:.55em;align-items:flex-start;padding:.5em .1em;border-bottom:1px dotted var(--rule);font-size:.76em;line-height:1.45;cursor:pointer}
+.chk-row input{margin-top:.25em;width:1.05em;height:1.05em;flex:0 0 auto;accent-color:#0E3A36}
+.chk-row em{font-style:normal;font-size:.82em;color:var(--amber);font-weight:800;margin-left:.3em}
+.chk-row small{color:var(--muted);font-size:.9em;line-height:1.45}
+.pbar{height:.7em;background:var(--rule);border-radius:999px;overflow:hidden;margin:.3em 0}
+.pbar div{height:100%;background:var(--teal);width:0;transition:width .2s}
+.toolbar{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;margin:.5em 0}
+.yearsel{width:auto;font-size:.8em;padding:.45em .55em}
+@media print{header,.toolbar,.month-btns,.no-print{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">KORENART PRESS &middot; 2027 US FREELANCER TAX KIT &middot; OFFLINE TOOL</div>
+  <h1>Schedule C Bookkeeping Tracker</h1>
+  <p>Monthly income &middot; 50 Schedule C deduction categories &middot; 50% meals &middot; yearly totals &middot; CSV export &middot; 25-item year-end checklist</p>
+</header>
+<main>
+
+<section class="card">
+  <div class="mbar">
+    <label for="year" style="font-size:.78em;font-weight:700">Tax year</label>
+    <select id="year" class="yearsel"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
+    <span class="spacer"></span>
+    <button class="btn ghost no-print" id="demo">Load demo year</button>
+    <button class="btn ghost no-print" id="clear">Clear year</button>
+  </div>
+  <div class="month-btns" id="month-btns">
+    <button class="mbtn on" data-m="0">Jan</button><button class="mbtn" data-m="1">Feb</button><button class="mbtn" data-m="2">Mar</button>
+    <button class="mbtn" data-m="3">Apr</button><button class="mbtn" data-m="4">May</button><button class="mbtn" data-m="5">Jun</button>
+    <button class="mbtn" data-m="6">Jul</button><button class="mbtn" data-m="7">Aug</button><button class="mbtn" data-m="8">Sep</button>
+    <button class="mbtn" data-m="9">Oct</button><button class="mbtn" data-m="10">Nov</button><button class="mbtn" data-m="11">Dec</button>
+  </div>
+  <div class="mbar">
+    <button class="btn ghost no-print" id="prev-m" aria-label="Previous month">&#8249; Prev</button>
+    <span class="month-title" id="month-title">January 2026</span>
+    <button class="btn ghost no-print" id="next-m" aria-label="Next month">Next &#8250;</button>
+    <span class="spacer"></span>
+    <button class="btn no-print" id="csv">Export CSV</button>
+    <button class="btn ghost no-print" id="print">Print / Save as PDF</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Month income</small><b id="m-income">$0</b></div>
+    <div class="kpi"><small>Month deductible expenses</small><b id="m-exp">$0</b></div>
+    <div class="kpi"><small>Month net profit</small><b id="m-net">$0</b></div>
+  </div>
+
+  <h3>Income for the month</h3>
+  <div class="inc-grid">
+    <div class="field"><label for="inc-gross">Gross receipts — Schedule C line 1 ($)</label>
+      <span class="sub">All business income before fees and refunds; 1099-K gross, not net</span>
+      <input id="inc-gross" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+    <div class="field"><label for="inc-returns">Returns and allowances — line 2 ($)</label>
+      <span class="sub">Refunds you gave for returned work or cancelled orders</span>
+      <input id="inc-returns" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+    <div class="field"><label for="inc-other">Other business income — line 6 ($)</label>
+      <span class="sub">Supplier rebates, business prizes, business interest</span>
+      <input id="inc-other" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+  </div>
+
+  <h3>Expenses for the month — 50 Schedule C categories</h3>
+  <p class="hint">Enter the full amount you paid. The tool applies the Schedule C rule itself: meals are deductible at 50%, everything else at 100%. The amount beside each line is the deductible total for the month.</p>
+  <div id="exp-groups"></div>
+</section>
+
+<section class="card">
+  <h2>Year totals — <span id="yr-label">2026</span></h2>
+  <div class="kpis">
+    <div class="kpi"><small>Total income</small><b id="sum-income">$0</b></div>
+    <div class="kpi"><small>Deductible expenses</small><b id="sum-ded">$0</b></div>
+    <div class="kpi"><small>Net profit — line 31</small><b id="sum-net">$0</b></div>
+  </div>
+  <p class="note">Gross receipts <b id="sum-gross">$0</b> &middot; returns <b id="sum-returns">$0</b> &middot; expenses as paid <b id="sum-raw">$0</b> &middot; estimated SE tax at 15.3% &times; 92.35%: <b id="sum-se">$0</b> (before any W-2 wage-base sharing; use the calculator for the full picture).</p>
+  <h3>By month</h3>
+  <div class="tw">
+    <table class="t small">
+      <tr><th>Month</th><th>Gross</th><th>Returns</th><th>Other</th><th>Income</th><th>Deductible exp.</th><th>Net profit</th></tr>
+      <tbody id="month-rows"></tbody>
+    </table>
+  </div>
+  <h3>By Schedule C category (annual)</h3>
+  <div class="tw">
+    <table class="t small">
+      <tr><th>#</th><th>Deduction</th><th>Line</th><th>Rate</th><th>Paid</th><th>Deductible</th></tr>
+      <tbody id="cat-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="checklist-card">
+  <h2>Year-end tax prep — 25-item checklist</h2>
+  <p class="note">The same list as Appendix E of the book. Ticked boxes are saved in this browser with your bookkeeping data.</p>
+  <div class="pbar"><div id="chk-bar"></div></div>
+  <p class="note" id="chk-progress">0 / 25 done</p>
+  <div id="checklist"></div>
+</section>
+
+<p class="note">Everything is stored only in this browser (localStorage) on this device. Nothing is uploaded. Export the CSV at the end of each quarter as a backup. This tracker is general bookkeeping information, not tax advice — confirm the final return with a CPA or enrolled agent.</p>
+<p class="note" style="text-align:center"><b>PC &middot; Tablet &middot; Mobile Responsive &middot; &#8734; Lifetime Access</b><br>&copy; 2027 KORENART PRESS &middot; 2027 US Freelancer, 1099 &amp; LLC Tax Deductions + Bookkeeping Kit</p>
+</main>
+<script>
+window.__DATA__ = {"DEDUCTIONS": [{"no": 1, "line": "8", "name": "Online ads (search, social, display)", "rate": 1.0}, {"no": 2, "line": "8", "name": "Website design, hosting and domain", "rate": 1.0}, {"no": 3, "line": "8", "name": "Content production for marketing", "rate": 1.0}, {"no": 4, "line": "8", "name": "Print ads, flyers and business cards", "rate": 1.0}, {"no": 5, "line": "8", "name": "Direct mail and print catalogs", "rate": 1.0}, {"no": 6, "line": "9", "name": "Standard mileage (72.5¢ Jan–Jun · 76¢ Jul–Dec 2026)", "rate": 1.0}, {"no": 7, "line": "9", "name": "Actual vehicle costs × business-use %", "rate": 1.0}, {"no": 8, "line": "9", "name": "Business parking and tolls", "rate": 1.0}, {"no": 9, "line": "10", "name": "Payment processing fees (Stripe, PayPal, Square)", "rate": 1.0}, {"no": 10, "line": "10", "name": "Sales commissions and referral fees", "rate": 1.0}, {"no": 11, "line": "11", "name": "Subcontractors and freelancers", "rate": 1.0}, {"no": 12, "line": "11", "name": "Virtual assistants and contract bookkeepers", "rate": 1.0}, {"no": 13, "line": "13", "name": "Section 179 expensing (computers, cameras, tools)", "rate": 1.0}, {"no": 14, "line": "13", "name": "Bonus depreciation (100% for qualified property)", "rate": 1.0}, {"no": 15, "line": "13", "name": "De minimis safe harbor (items up to $2,500)", "rate": 1.0}, {"no": 16, "line": "13", "name": "Vehicle depreciation (actual method)", "rate": 1.0}, {"no": 17, "line": "14", "name": "Employee health insurance and benefit programs", "rate": 1.0}, {"no": 18, "line": "15", "name": "Professional liability / errors and omissions", "rate": 1.0}, {"no": 19, "line": "15", "name": "Business property and equipment insurance", "rate": 1.0}, {"no": 20, "line": "15", "name": "Business interruption, cyber and workers' comp", "rate": 1.0}, {"no": 21, "line": "16c", "name": "Business loan and credit card interest", "rate": 1.0}, {"no": 22, "line": "16b", "name": "Business vehicle loan interest", "rate": 1.0}, {"no": 23, "line": "17", "name": "Business attorney fees", "rate": 1.0}, {"no": 24, "line": "17", "name": "CPA, tax preparer and bookkeeping fees", "rate": 1.0}, {"no": 25, "line": "17", "name": "LLC formation, registered agent and state filing fees", "rate": 1.0}, {"no": 26, "line": "18", "name": "Postage, printing and stationery", "rate": 1.0}, {"no": 27, "line": "18", "name": "Business phone (business-use %)", "rate": 1.0}, {"no": 28, "line": "18", "name": "Small office equipment and toner", "rate": 1.0}, {"no": 29, "line": "19", "name": "Pension plan contributions for employees", "rate": 1.0}, {"no": 30, "line": "19", "name": "Profit-sharing plan contributions", "rate": 1.0}, {"no": 31, "line": "20b", "name": "Office, studio or coworking rent", "rate": 1.0}, {"no": 32, "line": "20a", "name": "Equipment and vehicle lease (business use)", "rate": 1.0}, {"no": 33, "line": "21", "name": "Repairs and maintenance", "rate": 1.0}, {"no": 34, "line": "22", "name": "Materials, inventory and packaging supplies", "rate": 1.0}, {"no": 35, "line": "22", "name": "Shipping supplies, labels and postage meters", "rate": 1.0}, {"no": 36, "line": "23", "name": "Business licenses, permits and certifications", "rate": 1.0}, {"no": 37, "line": "23", "name": "State and local business taxes", "rate": 1.0}, {"no": 38, "line": "23", "name": "Employer payroll taxes (employer FICA, FUTA, SUTA)", "rate": 1.0}, {"no": 39, "line": "24a", "name": "Airfare, lodging and rental cars for business travel", "rate": 1.0}, {"no": 40, "line": "24b", "name": "Business meals with clients and contractors (50%)", "rate": 0.5}, {"no": 41, "line": "24a", "name": "Travel tips, baggage and business incidentals", "rate": 1.0}, {"no": 42, "line": "25", "name": "Business premises utilities (or home-office share)", "rate": 1.0}, {"no": 43, "line": "25", "name": "Internet service (business-use %)", "rate": 1.0}, {"no": 44, "line": "26", "name": "W-2 employee wages", "rate": 1.0}, {"no": 45, "line": "27b", "name": "Software subscriptions (SaaS)", "rate": 1.0}, {"no": 46, "line": "27b", "name": "Professional development, books and courses", "rate": 1.0}, {"no": 47, "line": "27b", "name": "Business bank fees and merchant account fees", "rate": 1.0}, {"no": 48, "line": "27b", "name": "Business gifts (up to $25 per recipient)", "rate": 1.0}, {"no": 49, "line": "30", "name": "Home office — simplified method", "rate": 1.0}, {"no": 50, "line": "30", "name": "Home office — regular method (Form 8829)", "rate": 1.0}], "GROUPS": [{"line": "8", "name": "Advertising"}, {"line": "9", "name": "Car and truck expenses"}, {"line": "10", "name": "Commissions and fees"}, {"line": "11", "name": "Contract labor"}, {"line": "13", "name": "Depreciation and section 179"}, {"line": "14", "name": "Employee benefit programs"}, {"line": "15", "name": "Insurance (other than health)"}, {"line": "16", "name": "Interest"}, {"line": "17", "name": "Legal and professional services"}, {"line": "18", "name": "Office expense"}, {"line": "19", "name": "Pension and profit-sharing plans"}, {"line": "20", "name": "Rent or lease"}, {"line": "21", "name": "Repairs and maintenance"}, {"line": "22", "name": "Supplies"}, {"line": "23", "name": "Taxes and licenses"}, {"line": "24", "name": "Travel and meals"}, {"line": "25", "name": "Utilities"}, {"line": "26", "name": "Wages"}, {"line": "27", "name": "Other expenses (27b)"}, {"line": "30", "name": "Business use of home"}], "CHECKLIST": [{"no": 1, "group": "Records", "name": "Pull every 1099-NEC, 1099-K and 1099-MISC and match the total to your books", "note": "If the 1099 does not match, fix it now — a mismatch letter is the most common first contact from the IRS."}, {"no": 2, "group": "Records", "name": "Export the year of bank and processor statements for the business account", "note": "One folder: 2026 statements. Save the PDFs or CSVs, not just the app."}, {"no": 3, "group": "Records", "name": "Close the year in the bookkeeping tracker and export the CSV", "note": "The tracker's yearly totals should equal your income and expense totals. Export the CSV into the 2026 folder."}, {"no": 4, "group": "Records", "name": "Total the four estimated-tax payments you actually made", "note": "IRS Direct Pay confirmations, EFTPS history, or cancelled checks. You will enter this on Form 1040 line 26."}, {"no": 5, "group": "Mileage", "name": "Reconstruct and total the year's business miles", "note": "A calendar app, a mileage app, or a log written after each trip. Total miles ÷ by month at the 2026 rate."}, {"no": 6, "group": "Mileage", "name": "Decide standard mileage or actual expenses — and stay with it for the year", "note": "You cannot switch methods mid-year on the same vehicle. Check which one gives the bigger number."}, {"no": 7, "group": "Home office", "name": "Measure the home office and confirm exclusive, regular use", "note": "Write down the total square footage and the office square footage. Exclusive means no guest bed."}, {"no": 8, "group": "Home office", "name": "Choose simplified ($5 × sq ft, max 300) or regular (Form 8829)", "note": "Run both on a sheet: simplified is easy, regular is often larger when rent or mortgage interest is high."}, {"no": 9, "group": "Retirement", "name": "Calculate the biggest Solo 401(k) or SEP IRA contribution you can still make", "note": "2026: $72,000 total ceiling. SEP and employer contributions can be made up to the filing deadline, even with an extension."}, {"no": 10, "group": "Retirement", "name": "Open a Solo 401(k) before December 31 if you want elective deferrals", "note": "The employee deferral election has to be in place by year-end. A SEP IRA can be opened and funded until the return due date."}, {"no": 11, "group": "Health", "name": "Total self-employed health insurance premiums paid for the year", "note": "Eligible if the plan is in the business's name or the policy is under your SSN and the business reimburses it."}, {"no": 12, "group": "Health", "name": "Check HSA eligibility and contribution (if on a high-deductible plan)", "note": "2026: $4,400 self-only / $8,750 family, plus $1,000 if 55+. Contributions for 2026 can be made until April 15, 2027."}, {"no": 13, "group": "Assets", "name": "List every purchase over $2,500 placed in service in 2026", "note": "Computers, cameras, furniture, vehicles. Section 179 and 100% bonus depreciation may write them off now."}, {"no": 14, "group": "Assets", "name": "Confirm the de minimis safe harbor election is on the return", "note": "$2,500 per invoice or item; it turns small tools into supplies instead of a depreciation schedule."}, {"no": 15, "group": "Assets", "name": "Gather start-up costs if the business began in 2026", "note": "Up to $5,000 can be deducted, reduced above $50,000 of start-up costs; the rest is amortized."}, {"no": 16, "group": "Income", "name": "Review every December invoice and decide what is paid in 2026 and what waits", "note": "Cash-method businesses count income when received. Sending an invoice in January moves the tax."}, {"no": 17, "group": "Income", "name": "Do not double count 1099-K gross amounts", "note": "1099-K shows gross payments before fees. Report the gross, then deduct the processor fees on line 10."}, {"no": 18, "group": "Expenses", "name": "Sort every expense into its Schedule C line (the tracker does this)", "note": "Advertising, contract labor, software, supplies, rent, meals. Anything left goes to 'Other' with a description."}, {"no": 19, "group": "Expenses", "name": "Split mixed-use bills: phone, internet, home utilities, vehicle", "note": "Write down the percentage you used and why. A reasonable, consistent method is what an auditor asks for."}, {"no": 20, "group": "Expenses", "name": "Find the prepaid expenses that can be pulled back into 2026", "note": "Cash method: prepaid business insurance, subscriptions or rent for 12 months or less is deductible in 2026."}, {"no": 21, "group": "Expenses", "name": "Put a note on every meal receipt: who, why, how much", "note": "A receipt alone fails the substantiation test. The IRS wants the business purpose and the people present."}, {"no": 22, "group": "Quarterly tax", "name": "Check the safe harbor before January 15", "note": "Pay at least 100% of the prior year's tax (110% if prior AGI above $150,000, $75,000 MFS) to avoid the penalty."}, {"no": 23, "group": "Quarterly tax", "name": "Run the quarterly calculator for the January 15, 2027 payment", "note": "The fourth-quarter 2026 payment is due January 15, 2027 — or skip it if you file and pay the full balance by February 1."}, {"no": 24, "group": "Entity", "name": "Ask the S-corp question once a year with real numbers", "note": "If net profit is heading toward $60,000–$80,000+, run the LLC vs S-Corp tab. The election deadline is March 15."}, {"no": 25, "group": "Entity", "name": "Keep your receipts and logs for at least three years — seven for property", "note": "The IRS generally has three years to audit, six if you omitted more than 25% of income, and no limit for fraud."}]};
+
+(function(){
+  'use strict';
+  var D = window.__DATA__;
+  var KEY = 'us_schedc_tracker_v2';
+  var $ = function(id) { return document.getElementById(id); };
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONTHFULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var state = {year: 2026, month: 0, data: {}, checks: {}};
+
+  function blankMonth() { return {gross: 0, returns: 0, other: 0, exp: {}}; }
+  function key(y, m) { return y + '-' + m; }
+  function months() { return state.data[state.year] || (state.data[state.year] = {}); }
+  function getM(y, m) { var mm = state.data[y] || {}; var cur = mm[m] || blankMonth(); return cur; }
+  function setM(y, m, obj) { if (!state.data[y]) state.data[y] = {}; state.data[y][m] = obj; }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function money(v, dec) { var n = dec ? Math.round(v * 100) / 100 : Math.round(v);
+    return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0}); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var s = JSON.parse(raw); if (s && s.data) { state.data = s.data; state.checks = s.checks || {}; state.year = s.year || 2026; } }
+    } catch (e) {}
+    $('year').value = state.year;
+  }
+
+  function monthTotals(y, m) {
+    var mm = getM(y, m);
+    var inc = num(mm.gross) - num(mm.returns) + num(mm.other);
+    var raw = 0, ded = 0;
+    D.DEDUCTIONS.forEach(function (it) {
+      var v = num((mm.exp || {})[it.no]);
+      raw += v; ded += v * it.rate;
+    });
+    return {income: inc, raw: raw, ded: ded, net: inc - ded};
+  }
+  function yearTotals(y) {
+    var inc = 0, raw = 0, ded = 0, gross = 0, ret = 0, other = 0;
+    for (var m = 0; m < 12; m++) {
+      var mm = getM(y, m);
+      gross += num(mm.gross); ret += num(mm.returns); other += num(mm.other);
+      var t = monthTotals(y, m); inc += t.income; raw += t.raw; ded += t.ded;
+    }
+    var net = inc - ded;
+    var se = net > 0 ? Math.min(net * 0.9235, 184500) * 0.124 + net * 0.9235 * 0.029 : 0;
+    return {gross: gross, returns: ret, other: other, income: inc, raw: raw, ded: ded, net: net, se: se};
+  }
+
+  // ---- build the month expense form once
+  function buildExpenseForm() {
+    var host = $('exp-groups');
+    var html = '';
+    D.GROUPS.forEach(function (g) {
+      var items = D.DEDUCTIONS.filter(function (d) { return String(d.line).indexOf(g.line) === 0; });
+      if (!items.length) return;
+      var open = (g.line === '8' || g.line === '10' || g.line === '27') ? ' open' : '';
+      html += '<details class="grp" data-line="' + g.line + '"' + open + '><summary>' + g.line + ' &middot; ' + esc(g.name) + ' <span class="gsum" id="gs-' + g.line + '"></span></summary>';
+      items.forEach(function (it) {
+        var rate = it.rate === 0.5 ? '<span class="rate">50%</span>' : '';
+        html += '<div class="expitem"><label for="exp-' + it.no + '"><b>' + it.no + '.</b> ' + esc(it.name) + rate + '</label>' +
+          '<input type="number" min="0" step="0.01" inputmode="decimal" class="exp" id="exp-' + it.no + '" data-no="' + it.no + '" placeholder="0.00"></div>';
+      });
+      html += '</details>';
+    });
+    host.innerHTML = html;
+    host.querySelectorAll('.exp').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var mm = getM(state.year, state.month);
+        mm.exp = mm.exp || {};
+        mm.exp[inp.getAttribute('data-no')] = num(inp.value);
+        setM(state.year, state.month, mm); save(); refresh();
+      });
+    });
+  }
+
+  function fillMonth() {
+    var mm = getM(state.year, state.month);
+    $('inc-gross').value = mm.gross || '';
+    $('inc-returns').value = mm.returns || '';
+    $('inc-other').value = mm.other || '';
+    document.querySelectorAll('.exp').forEach(function (inp) {
+      var v = (mm.exp || {})[inp.getAttribute('data-no')];
+      inp.value = v ? v : '';
+    });
+    $('month-title').textContent = MONTHFULL[state.month] + ' ' + state.year;
+    document.querySelectorAll('.mbtn').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-m') === state.month); });
+  }
+
+  function refresh() {
+    // month KPIs
+    var t = monthTotals(state.year, state.month);
+    $('m-income').textContent = money(t.income); $('m-exp').textContent = money(t.ded); $('m-net').textContent = money(t.net);
+    // group sums
+    D.GROUPS.forEach(function (g) {
+      var el = $('gs-' + g.line); if (!el) return;
+      var sum = 0, mm = getM(state.year, state.month);
+      D.DEDUCTIONS.filter(function (d) { return String(d.line).indexOf(g.line) === 0; }).forEach(function (d) {
+        sum += num((mm.exp || {})[d.no]) * d.rate;
+      });
+      el.textContent = sum ? money(sum) : '';
+    });
+    // year KPIs
+    var y = yearTotals(state.year);
+    $('sum-gross').textContent = money(y.gross);
+    $('sum-returns').textContent = money(y.returns);
+    $('sum-income').textContent = money(y.income);
+    $('sum-raw').textContent = money(y.raw);
+    $('sum-ded').textContent = money(y.ded);
+    $('sum-net').textContent = money(y.net);
+    $('sum-se').textContent = money(y.se);
+    // month table
+    var rows = '';
+    for (var m = 0; m < 12; m++) {
+      var mm = getM(state.year, m); var mt = monthTotals(state.year, m);
+      rows += '<tr data-m="' + m + '"' + (m === state.month ? ' class="cur"' : '') + '><td class="b">' + MONTHS[m] + '</td><td>' + money(num(mm.gross)) + '</td><td>' + money(num(mm.returns)) + '</td><td>' + money(num(mm.other)) + '</td><td>' + money(mt.income) + '</td><td>' + money(mt.ded) + '</td><td class="b">' + money(mt.net) + '</td></tr>';
+    }
+    $('month-rows').innerHTML = rows;
+    $('month-rows').querySelectorAll('tr').forEach(function (tr) {
+      tr.addEventListener('click', function () { state.month = +tr.getAttribute('data-m'); save(); fillMonth(); refresh(); });
+    });
+    // category table
+    var crows = '';
+    D.DEDUCTIONS.forEach(function (it) {
+      var yr = 0;
+      for (var m = 0; m < 12; m++) { yr += num((getM(state.year, m).exp || {})[it.no]); }
+      var rateTxt = it.rate === 0.5 ? '50%' : '100%';
+      if (yr) crows += '<tr><td class="b">' + it.no + '</td><td>' + esc(it.name) + '</td><td>' + it.line + '</td><td>' + rateTxt + '</td><td>' + money(yr) + '</td><td class="b">' + money(yr * it.rate) + '</td></tr>';
+    });
+    $('cat-rows').innerHTML = crows || '<tr><td colspan="6" class="empty">No expenses entered yet for ' + state.year + '.</td></tr>';
+    // checklist progress
+    var done = 0;
+    D.CHECKLIST.forEach(function (c) { if (state.checks[c.no]) done++; });
+    $('chk-progress').textContent = done + ' / ' + D.CHECKLIST.length + ' done';
+    $('chk-bar').style.width = (done / D.CHECKLIST.length * 100) + '%';
+    var yl = $('yr-label'); if (yl) yl.textContent = state.year;
+  }
+
+  function csvText() {
+    var y = yearTotals(state.year);
+    var lines = [];
+    lines.push('Schedule C bookkeeping export — ' + state.year + ' — US Freelancer Tax Kit (KORENART PRESS)');
+    lines.push('Type,Category,Line,Rate,' + MONTHS.join(',') + ',Total,Deductible');
+    function row(type, name, line, rate, getter) {
+      var vals = [], tot = 0;
+      for (var m = 0; m < 12; m++) { var v = getter(m); vals.push(v.toFixed(2)); tot += v; }
+      var ded = tot * rate;
+      lines.push([type, '"' + name.replace(/"/g, '""') + '"', line, (rate * 100) + '%'].concat(vals).concat([tot.toFixed(2), ded.toFixed(2)]).join(','));
+    }
+    row('Income', 'Gross receipts', 1, 1, function (m) { return num(getM(state.year, m).gross); });
+    row('Income', 'Returns and allowances', 2, 1, function (m) { return num(getM(state.year, m).returns); });
+    row('Income', 'Other business income', 6, 1, function (m) { return num(getM(state.year, m).other); });
+    D.DEDUCTIONS.forEach(function (it) {
+      row('Expense', it.no + '. ' + it.name, it.line, it.rate, function (m) { return num((getM(state.year, m).exp || {})[it.no]); });
+    });
+    lines.push('');
+    lines.push('Totals');
+    lines.push(['Gross receipts', y.gross.toFixed(2)].join(','));
+    lines.push(['Returns and allowances', y.returns.toFixed(2)].join(','));
+    lines.push(['Other business income', y.other.toFixed(2)].join(','));
+    lines.push(['Total income', y.income.toFixed(2)].join(','));
+    lines.push(['Total expenses (raw)', y.raw.toFixed(2)].join(','));
+    lines.push(['Total deductible expenses', y.ded.toFixed(2)].join(','));
+    lines.push(['Net profit (Schedule C line 31)', y.net.toFixed(2)].join(','));
+    lines.push(['Estimated SE tax at 15.3% (before W-2 wage-base sharing)', y.se.toFixed(2)].join(','));
+    return lines.join('\r\n');
+  }
+  window.__tracker = {state: state, monthTotals: monthTotals, yearTotals: yearTotals, csvText: csvText, refresh: refresh, fillMonth: fillMonth};
+
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], {type: 'text/csv;charset=utf-8'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    } catch (e) {}
+  }
+
+  // ---- checklist
+  function buildChecklist() {
+    var html = '';
+    D.CHECKLIST.forEach(function (c) {
+      html += '<label class="chk-row"><input type="checkbox" class="chk" data-no="' + c.no + '"' + (state.checks[c.no] ? ' checked' : '') + '>' +
+        '<span><b>' + c.no + '. ' + esc(c.name) + '</b> <em>' + esc(c.group) + '</em><br><small>' + esc(c.note) + '</small></span></label>';
+    });
+    $('checklist').innerHTML = html;
+    $('checklist').querySelectorAll('.chk').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        state.checks[cb.getAttribute('data-no')] = cb.checked; save(); refresh();
+      });
+    });
+  }
+
+  // ---- events
+  document.querySelectorAll('.mbtn').forEach(function (b) {
+    b.addEventListener('click', function () { state.month = +b.getAttribute('data-m'); save(); fillMonth(); refresh(); });
+  });
+  ['inc-gross', 'inc-returns', 'inc-other'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var mm = getM(state.year, state.month);
+      mm.gross = id === 'inc-gross' ? num($(id).value) : mm.gross;
+      mm.returns = id === 'inc-returns' ? num($(id).value) : mm.returns;
+      mm.other = id === 'inc-other' ? num($(id).value) : mm.other;
+      setM(state.year, state.month, mm); save(); refresh();
+    });
+  });
+  $('prev-m').addEventListener('click', function () { state.month = (state.month + 11) % 12; save(); fillMonth(); refresh(); });
+  $('next-m').addEventListener('click', function () { state.month = (state.month + 1) % 12; save(); fillMonth(); refresh(); });
+  $('year').addEventListener('change', function () { state.year = parseInt($('year').value, 10) || 2026; save(); fillMonth(); refresh(); });
+  $('csv').addEventListener('click', function () { download('ScheduleC_Bookkeeping_' + state.year + '.csv', csvText()); });
+  $('print').addEventListener('click', function () { window.print(); });
+
+  var clearArmed = false;
+  $('clear').addEventListener('click', function () {
+    if (!clearArmed) { clearArmed = true; $('clear').textContent = 'Click again to clear ' + state.year; setTimeout(function () { clearArmed = false; $('clear').textContent = 'Clear year'; }, 4000); return; }
+    state.data[state.year] = {}; clearArmed = false; $('clear').textContent = 'Clear year'; save(); fillMonth(); refresh();
+  });
+  $('demo').addEventListener('click', function () {
+    var d = {};
+    var gross = [7200, 6800, 8400, 7600, 8100, 9200, 8800, 7400, 9000, 9600, 10200, 8800];
+    for (var m = 0; m < 12; m++) {
+      d[m] = blankMonth();
+      d[m].gross = gross[m];
+      d[m].exp = {};
+      d[m].exp[9] = Math.round(gross[m] * 0.029 * 100) / 100;       // payment processing
+      d[m].exp[45] = 58;                                           // software
+      if (m % 3 === 0) d[m].exp[6] = 420;                          // mileage
+      if (m % 2 === 0) d[m].exp[40] = 86;                          // meals (50%)
+      if (m === 2 || m === 8) d[m].exp[39] = 640;                  // travel
+      if (m === 5) d[m].exp[13] = 2100;                            // equipment
+      if (m === 0 || m === 6) d[m].exp[18] = 95;                   // office
+      if (m === 11) d[m].exp[49] = 1500;                           // home office simplified
+    }
+    d[3].returns = 500;
+    state.data[state.year] = d;
+    state.checks[1] = true; state.checks[3] = true; state.checks[5] = true;
+    save(); buildChecklist(); fillMonth(); refresh();
+  });
+
+  load();
+  buildExpenseForm();
+  buildChecklist();
+  fillMonth();
+  refresh();
+})();
+
+</script>
+</body>
+</html>
