@@ -30,8 +30,9 @@ window.MONETIZE = {
     afId: "AF2713959"
   },
   amazon: {
-    /* Amazon Associates 태그. 예: korenart-20 (US) / korenart-22 (JP) */
-    usTag: "",
+    /* Amazon Associates 태그. 예: solobiztools-20 (US) / korenart-22 (JP)
+       US Associates 공식 태그: solobiztools-20 (2026-12-18 발급) — 영어권·중문권 Amazon.com 링크에 tag= 로 붙습니다. */
+    usTag: "solobiztools-20",
     jpTag: ""
   },
 

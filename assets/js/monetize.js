@@ -3,7 +3,12 @@
    ------------------------------------------------------------
    · 광고 자리  : <div data-mz-ad="in-article"></div>  (공개 페이지만)
    · 도구 카드  : <div data-mz-aff="auto"></div>       (책·상품 상세 끝)
+   · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html 에 자동 렌더
+   · 미리보기 잠금 : /read/{slug}/index.html 앞 20% 무료 → 이후 잠금 모달 + 바로 구매
+       · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
+       · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
    설정은 assets/js/monetize-config.js 한 곳에서만 바꿉니다.
+   결제 링크 매핑은 assets/data/checkout-links.json.
    ============================================================ */
 (function () {
   "use strict";
@@ -73,34 +78,160 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
     else fn();
   }
+  function enc(s) { return encodeURIComponent(s); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* 토스트 (공유·잠금 해제 공용) */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById("mz-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mz-toast"; t.className = "mz-toast";
+      t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+  }
+
+  function fallbackCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(t, cb) {
+    var done = false;
+    function ok() { if (done) return; done = true; cb && cb(); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); ok(); });
+        setTimeout(function () { if (!done) { fallbackCopy(t); ok(); } }, 500);
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(t); ok();
+  }
 
   /* ---------- 1. 스타일 (한 번만 주입) ---------- */
   var CSS = [
     ".mz-ad{max-width:900px;margin:26px auto;padding:0 16px;text-align:center;line-height:0}",
     ".mz-ad ins{display:block}",
-    ".mz-aff{margin:22px 0 6px;padding:11px 14px;border:1px solid rgba(128,120,105,.30);border-radius:10px;",
-    "  background:rgba(128,120,105,.055);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;",
-    "  font-size:12.5px;line-height:1.6;color:inherit;opacity:.92}",
-    ".mz-aff__h{font-weight:800;letter-spacing:-.01em;margin:0 0 3px;font-size:12.5px;opacity:.85}",
-    ".mz-aff__row{margin:0}",
-    ".mz-aff a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,120,105,.55);font-weight:600}",
-    ".mz-aff a:hover{border-bottom-style:solid}",
-    ".mz-aff__sep{opacity:.45;margin:0 6px}",
-    ".mz-aff__note{display:block;margin-top:3px;font-size:11px;opacity:.6;font-weight:400}",
-    "body.dark .mz-aff{border-color:rgba(210,205,190,.32);background:rgba(210,205,190,.07)}",
+    /* 추천 도구 카드 — 선명한 포인트 컬러(고대비 CTA·강조 테두리·'추천' 배지) */
+    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:1.5px solid #F59E0B;border-radius:12px;",
+    "  background:linear-gradient(180deg,#FFF9EC 0%,#FFEFD0 100%);box-shadow:0 3px 14px rgba(245,158,11,.20);",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
+    "  font-size:12.5px;line-height:1.6;color:#33240D}",
+    ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;font-size:13px;color:#241608}",
+    ".mz-aff__badge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;",
+    "  background:linear-gradient(135deg,#FF7A1A 0%,#E0480B 100%);color:#fff;font-size:10.5px;font-weight:900;",
+    "  letter-spacing:.03em;line-height:1.65;white-space:nowrap;box-shadow:0 1px 4px rgba(224,72,11,.35)}",
+    ".mz-aff__row{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}",
+    ".mz-aff a.mz-aff__cta{display:inline-flex;align-items:center;gap:3px;padding:4px 12px;border-radius:999px;",
+    "  background:#E0480B;color:#fff !important;text-decoration:none !important;font-weight:800;font-size:12px;",
+    "  line-height:1.55;border:1px solid #C93E08;box-shadow:0 1px 0 rgba(0,0,0,.10);white-space:nowrap;transition:background .12s}",
+    ".mz-aff a.mz-aff__cta:visited{color:#fff !important}",
+    ".mz-aff a.mz-aff__cta:hover{background:#B93606;border-color:#9E2E05;color:#fff !important}",
+    ".mz-aff__note{display:block;margin-top:5px;font-size:10.5px;color:#7A5B2E;font-weight:500}",
+    "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:linear-gradient(180deg,rgba(255,140,50,.18),rgba(255,140,50,.08));",
+    "  border-color:rgba(251,146,60,.72);color:#F6E7D0}",
+    "body.dark .mz-aff__h,[data-theme=\"dark\"] .mz-aff__h{color:#FFEAD2}",
+    "body.dark .mz-aff__note,[data-theme=\"dark\"] .mz-aff__note{color:#E2C79E}",
+    "body.dark .mz-aff a.mz-aff__cta,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta{background:#FF8A2B;color:#1A1004 !important;border-color:#FFA24D}",
+    "body.dark .mz-aff a.mz-aff__cta:visited,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta:visited{color:#1A1004 !important}",
     /* 목록 페이지 상단 1줄 컴팩트 바 */
-    ".mz-aff--top{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px;max-width:1180px;margin:12px auto 16px;",
-    "  padding:7px 13px;border:1px solid rgba(128,120,105,.22);border-radius:8px;background:rgba(128,120,105,.045);",
-    "  font-size:12px;line-height:1.55;opacity:.9}",
-    ".mz-aff--top .mz-aff__h{margin:0;font-size:12px;font-weight:800;opacity:.8;white-space:nowrap}",
+    ".mz-aff--top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;max-width:1180px;margin:12px auto 16px;",
+    "  padding:7px 13px;border-radius:10px;box-shadow:0 2px 10px rgba(245,158,11,.14)}",
+    ".mz-aff--top .mz-aff__h{margin:0;font-size:12px;font-weight:800;white-space:nowrap;flex:0 0 auto}",
     ".mz-aff--top .mz-aff__row{margin:0;flex:1 1 auto;min-width:0}",
-    ".mz-aff--top .mz-aff__note{display:inline;margin:0;font-size:10.5px;opacity:.55}",
-    ".mz-aff--top .mz-aff__sep{margin:0 4px}",
-    "body.dark .mz-aff--top{border-color:rgba(210,205,190,.28);background:rgba(210,205,190,.06)}",
-    "@media print{.mz-ad,.mz-aff{display:none!important}}",
+    ".mz-aff--top a.mz-aff__cta{font-size:11.5px;padding:3px 10px}",
+    ".mz-aff--top .mz-aff__note{display:inline;margin:0;font-size:10px}",
+    "@media print{.mz-ad,.mz-aff,.mz-share,.mz-gate,.mz-gate-inline{display:none !important}}",
     "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
-    "  .mz-aff--top .mz-aff__h{font-size:11.5px}.mz-aff--top .mz-aff__note{font-size:10px;display:block;width:100%}}"
+    "  .mz-aff--top .mz-aff__h{font-size:11.5px}.mz-aff--top .mz-aff__note{font-size:10px;display:block;width:100%}}",
+    /* 국민 앱 공유 바 — 컴팩트 1줄, 375px 자연 줄바꿈 */
+    ".mz-share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;margin:12px 0;",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
+    "  font-size:12.5px;line-height:1.4;box-sizing:border-box}",
+    ".mz-share *{box-sizing:border-box}",
+    ".mz-share__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;",
+    "  border:1px solid rgba(128,120,105,.42);border-radius:999px;background:rgba(128,120,105,.08);color:inherit;",
+    "  font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.35;text-decoration:none;",
+    "  cursor:pointer;white-space:nowrap;max-width:100%;transition:background .12s,color .12s,border-color .12s}",
+    ".mz-share__btn:hover{background:#141A24;color:#FFF8E7;border-color:#141A24}",
+    ".mz-share__btn--kakao{background:#FEE500;color:#1B1B1B;border-color:#E6CF00}",
+    ".mz-share__btn--kakao:hover{background:#FFD400;color:#1B1B1B;border-color:#D9C200}",
+    ".mz-share__btn--line{background:#06C755;color:#fff;border-color:#05A948}",
+    ".mz-share__btn--line:hover{background:#05A948;color:#fff;border-color:#04893B}",
+    "body.dark .mz-share__btn,[data-theme=\"dark\"] .mz-share__btn{border-color:rgba(210,205,190,.36);background:rgba(210,205,190,.09)}",
+    "body.dark .mz-share__btn:hover,[data-theme=\"dark\"] .mz-share__btn:hover{background:#EDE7D8;color:#101725}",
+    /* 토스트 */
+    ".mz-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);max-width:calc(100vw - 32px);",
+    "  background:#11161F;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.4;",
+    "  text-align:center;z-index:99999;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;",
+    "  box-shadow:0 8px 24px rgba(0,0,0,.32);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif}",
+    ".mz-toast.show{opacity:1;transform:translate(-50%,0)}",
+    /* 미리보기 잠금 — 숨김 단위 + 인라인 게이트 + 모달 */
+    ".mz-off{display:none !important}",
+    ".mz-gate-inline{margin:26px auto;max-width:560px;padding:20px 18px;border:1.5px solid #F59E0B;border-radius:16px;",
+    "  background:linear-gradient(180deg,#FFF9EC,#FFEFD0);color:#33240D;text-align:center;",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
+    ".mz-gate-inline b{display:block;font-size:17px;margin:0 0 4px}",
+    ".mz-gate-inline p{margin:0 0 12px;font-size:13.5px;color:#6B4A1F}",
+    ".mz-gate-inline a.mz-gate__buy{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;",
+    "  border-radius:12px;background:linear-gradient(180deg,#FF7A1A,#E0480B);color:#fff !important;font-weight:900;",
+    "  font-size:15px;text-decoration:none !important;box-shadow:0 4px 14px rgba(224,72,11,.35)}",
+    ".mz-gate-inline button.mz-gate__unlocklink{display:inline-block;margin-top:10px;background:none;border:none;",
+    "  color:#8A5A2B;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit}",
+    ".mz-gate{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;",
+    "  padding:16px;background:rgba(10,14,20,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
+    ".mz-gate.on{display:flex}",
+    ".mz-gate__panel{position:relative;width:100%;max-width:430px;max-height:92vh;overflow:auto;box-sizing:border-box;",
+    "  background:#FCFAF4;color:#141A24;border-radius:18px;padding:26px 22px 18px;text-align:center;",
+    "  box-shadow:0 22px 70px rgba(0,0,0,.42);border:1px solid rgba(128,120,105,.25)}",
+    ".mz-gate__x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:none;border-radius:999px;",
+    "  background:transparent;color:#6B6558;font-size:22px;line-height:1;cursor:pointer;font-weight:700}",
+    ".mz-gate__x:hover{background:rgba(128,120,105,.14)}",
+    ".mz-gate__badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#FEF3C7;",
+    "  color:#92400E;font-size:12px;font-weight:900;letter-spacing:.02em;margin-bottom:10px;border:1px solid #FCD34D}",
+    ".mz-gate__title{font-size:21px;line-height:1.3;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;color:#141A24}",
+    ".mz-gate__sub{font-size:14.5px;line-height:1.55;font-weight:700;color:#8A5A2B;margin:0 0 16px}",
+    ".mz-gate__buy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;",
+    "  padding:14px 18px;border-radius:13px;background:linear-gradient(180deg,#FF7A1A 0%,#E0480B 100%);",
+    "  color:#fff !important;font-weight:900;font-size:17px;letter-spacing:-.01em;text-decoration:none !important;",
+    "  box-shadow:0 6px 18px rgba(224,72,11,.38);margin:0 0 8px}",
+    ".mz-gate__buy:hover{filter:brightness(1.05)}",
+    ".mz-gate__note{font-size:11.5px;color:#6B6558;margin:0 0 10px}",
+    ".mz-gate__store{display:inline-block;font-size:12.5px;font-weight:700;color:#5B5548;text-decoration:underline;margin-bottom:14px}",
+    ".mz-gate__unlock{border-top:1px dashed rgba(128,120,105,.45);padding-top:13px;margin-top:4px}",
+    ".mz-gate__unlock>label{display:block;font-size:12.5px;font-weight:800;color:#4B4638;margin-bottom:6px}",
+    ".mz-gate__row{display:flex;gap:6px;justify-content:center}",
+    ".mz-gate__row input{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;",
+    "  border:1px solid rgba(128,120,105,.5);background:#fff;color:#141A24;font-size:13px;font-family:inherit;font-weight:600}",
+    ".mz-gate__row button{flex:0 0 auto;padding:9px 14px;border-radius:9px;border:1px solid #141A24;background:#141A24;",
+    "  color:#FFF8E7;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}",
+    ".mz-gate__err{min-height:16px;margin:6px 0 0;font-size:11.5px;font-weight:700;color:#B3261E}",
+    "body.dark .mz-gate__panel,[data-theme=\"dark\"] .mz-gate__panel{background:#171E29;color:#F2ECDF;border-color:#3A4454}",
+    "body.dark .mz-gate__title,[data-theme=\"dark\"] .mz-gate__title{color:#F6F0E2}",
+    "body.dark .mz-gate__sub,[data-theme=\"dark\"] .mz-gate__sub{color:#FFC98A}",
+    "body.dark .mz-gate__x,[data-theme=\"dark\"] .mz-gate__x{color:#CFC9BC}",
+    "body.dark .mz-gate__badge,[data-theme=\"dark\"] .mz-gate__badge{background:rgba(251,191,36,.16);color:#FDE68A;border-color:rgba(251,191,36,.4)}",
+    "body.dark .mz-gate__row input,[data-theme=\"dark\"] .mz-gate__row input{background:#0F151D;color:#F2ECDF;border-color:#485468}",
+    "body.dark .mz-gate__row button,[data-theme=\"dark\"] .mz-gate__row button{background:#F2ECDF;color:#101725;border-color:#F2ECDF}",
+    "body.dark .mz-gate-inline,[data-theme=\"dark\"] .mz-gate-inline{background:linear-gradient(180deg,rgba(255,140,50,.18),rgba(255,140,50,.08));",
+    "  border-color:rgba(251,146,60,.7);color:#F6E7D0}",
+    "body.dark .mz-gate-inline p,[data-theme=\"dark\"] .mz-gate-inline p{color:#E2C79E}",
+    "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -229,6 +360,7 @@
       ja: "この資料と一緒に使う道具",
       zh: "配套实用工具"
     };
+    var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦" };
     var notes = {
       ko: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
       en: "As an Amazon Associate we earn from qualifying purchases.",
@@ -241,34 +373,806 @@
       var top = node.getAttribute("data-mz-aff") === "top";   /* 목록 상단 1줄 바 */
       var payCount = 0;
       var wrap = text("div", top ? "mz-aff mz-aff--top" : "mz-aff");
-      wrap.appendChild(text(top ? "span" : "p", "mz-aff__h", heads[C.lang] || heads.ko));
+      wrap.appendChild(text(top ? "span" : "p", "mz-aff__h",
+        '<span class="mz-aff__badge">' + (badges[C.lang] || badges.ko) + "</span> " + (heads[C.lang] || heads.ko)));
 
-      var row = text(top ? "span" : "p", "mz-aff__row");
+      var row = text(top ? "span" : "span", "mz-aff__row");
       function addLink(label, url, paid, store) {
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = paid ? "noopener sponsored" : "noopener";
-        a.textContent = label;
+        a.className = "mz-aff__cta";
+        a.textContent = label + " ↗";
         if (store) a.title = store;
         if (paid) payCount++;
         row.appendChild(a);
       }
-      links.forEach(function (l, i) {
-        if (i) row.appendChild(text("span", "mz-aff__sep", "·"));
-        if (!i && top) row.appendChild(document.createTextNode(" "));
-        addLink(l.label, l.url, l.paid, l.store);
-      });
+      links.forEach(function (l) { addLink(l.label, l.url, l.paid, l.store); });
       refs.forEach(function (r) {
-        if (row.childNodes.length) row.appendChild(text("span", "mz-aff__sep", "·"));
         addLink((r.label || "Tool") + " (" + (refWord[C.lang] || "tool") + ")", r.url, true, "");
       });
       wrap.appendChild(row);
       if (payCount) {
-        var note = text("span", "mz-aff__note", (top ? "" : "") + (notes[C.lang] || notes.ko));
-        wrap.appendChild(note);
+        wrap.appendChild(text("span", "mz-aff__note", notes[C.lang] || notes.ko));
       }
 
       node.parentNode.replaceChild(wrap, node);
     });
+  }
+
+  /* ============================================================
+     4. 국민 앱 공유 바 (나라별)
+     ============================================================ */
+  var SHARE_DEFS = {
+    ko: [["share", "📱 카톡/공유"], ["x", "X"], ["band", "네이버 밴드"], ["copy", "🔗 링크 복사"]],
+    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["reddit", "Reddit"], ["share", "📱 Share"], ["copy", "🔗 Copy Link"]],
+    ja: [["line", "LINE"], ["x", "X"], ["share", "📱 共有"], ["copy", "🔗 URLコピー"]],
+    zh: [["line", "LINE"], ["wa", "WhatsApp"], ["fb", "Facebook"], ["share", "📱 分享"], ["copy", "🔗 複製連結"]]
+  };
+  var SHARE_TOAST = {
+    ko: { copy: "링크를 복사했어요", share: "추천 문구와 링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
+    en: { copy: "Link copied", share: "Copied the text and link — paste it into a chat" },
+    ja: { copy: "URLをコピーしました", share: "おすすめ文とURLをコピーしました — LINEに貼り付けてください" },
+    zh: { copy: "已複製連結", share: "已複製推薦文字與連結 — 貼到 LINE・WhatsApp 即可" }
+  };
+  function shareLang() {
+    var l = C.lang;
+    return (l === "ko" || l === "en" || l === "ja" || l === "zh") ? l : "ko";
+  }
+  function canonicalUrl() {
+    var l = document.querySelector('link[rel="canonical"]');
+    var u = (l && l.href) ? l.href : location.href;
+    return String(u).split("#")[0].split("?")[0];
+  }
+  function shareTitle() {
+    var og = document.querySelector('meta[property="og:title"]');
+    var t = (og && og.content) || document.title || "";
+    return String(t).replace(/\s+/g, " ").trim().slice(0, 130);
+  }
+  function shareHref(kind, textLine, url, title) {
+    switch (kind) {
+      case "x": return "https://twitter.com/intent/tweet?text=" + enc(textLine) + "&url=" + enc(url);
+      case "band": return "https://band.us/plugin/share?body=" + enc(textLine + " " + url) + "&route=" + enc(url);
+      case "fb": return "https://www.facebook.com/sharer/sharer.php?u=" + enc(url);
+      case "reddit": return "https://www.reddit.com/submit?url=" + enc(url) + "&title=" + enc(title);
+      case "wa": return "https://wa.me/?text=" + enc(textLine + " " + url);
+      case "line": return "https://line.me/R/share?text=" + enc(textLine + " " + url);
+    }
+    return url;
+  }
+  function doNativeShare(title, textLine, url, lang) {
+    if (navigator.share) {
+      try {
+        navigator.share({ title: title, text: textLine, url: url }).catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    /* PC 등 미지원 → 추천문구 + URL 복사 토스트 */
+    copyText(textLine + "\n" + url, function () {
+      toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).share);
+    });
+  }
+  function mountShare() {
+    if (!(C.page === "product" || C.page === "read")) return;
+    if (document.querySelector(".mz-share")) return;
+    var lang = shareLang();
+    var defs = SHARE_DEFS[lang] || SHARE_DEFS.ko;
+    var url = canonicalUrl();
+    var title = shareTitle();
+    var textLine = title + " · SoloBiz Tools";
+    var bar = document.createElement("div");
+    bar.className = "mz-share";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", lang === "ko" ? "공유" : lang === "ja" ? "シェア" : lang === "zh" ? "分享" : "Share");
+
+    defs.forEach(function (d) {
+      var kind = d[0], label = d[1];
+      var el;
+      if (kind === "share" || kind === "copy") {
+        el = document.createElement("button");
+        el.type = "button";
+        el.addEventListener("click", function () {
+          if (kind === "share") doNativeShare(title, textLine, url, lang);
+          else copyText(url, function () { toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).copy); });
+        });
+      } else {
+        el = document.createElement("a");
+        el.href = shareHref(kind, textLine, url, title);
+        el.target = "_blank";
+        el.rel = "noopener nofollow";
+      }
+      el.className = "mz-share__btn mz-share__btn--" + kind;
+      el.textContent = label;
+      if (kind === "x") el.setAttribute("aria-label", "X (Twitter)");
+      bar.appendChild(el);
+    });
+
+    if (C.page === "product") {
+      var bb = document.querySelector(".buybox");
+      if (bb && bb.parentNode) bb.parentNode.insertBefore(bar, bb.nextSibling);
+      else (document.querySelector(".wrap") || document.body).insertBefore(bar, (document.querySelector(".wrap") || document.body).firstChild);
+    } else {
+      var host = document.querySelector("main") || document.querySelector(".wrap") || document.querySelector(".container") || document.body;
+      host.insertBefore(bar, host.firstChild);
+    }
+  }
+
+  /* ============================================================
+     5. 웹 바로보기 20% 미리보기 잠금 + 결제 CTA
+     ============================================================ */
+  var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
+  var UNLOCK_KEY = "korenart_unlock_v1";
+  var CHECKOUT = null;
+  var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
+               observer: null, panelObserver: null, afterClose: null, onUnlock: null, initY: 0 };
+
+  var GATE_TXT = {
+    ko: {
+      badge: "🔒 무료 미리보기 20%",
+      title: "무료 미리보기가 끝났어요!",
+      sub: "전체 본문·PDF·EPUB·도구 평생 소장",
+      buy: "바로 구매하기",
+      note: "결제 즉시 전체 열람 · 1회 결제 평생 소장",
+      store: "상품 상세 보기",
+      unlockLabel: "이미 구매하셨나요?",
+      placeholder: "구매 코드 입력 (예: KORENART2027)",
+      confirm: "확인",
+      err: "코드를 확인해 주세요.",
+      close: "닫기",
+      ok: "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
+    },
+    en: {
+      badge: "🔒 Free preview 20%",
+      title: "You've reached the end of the free preview!",
+      sub: "Get the full book, PDF, EPUB and tools — yours forever",
+      buy: "Buy Now",
+      note: "Instant full access · one-time payment · lifetime ownership",
+      store: "View product page",
+      unlockLabel: "Already purchased?",
+      placeholder: "Enter your code (e.g. KORENART2027)",
+      confirm: "Unlock",
+      err: "Please check your code.",
+      close: "Close",
+      ok: "Unlocked — the full content is now available."
+    },
+    ja: {
+      badge: "🔒 無料プレビュー 20%",
+      title: "無料プレビューはここまでです！",
+      sub: "本編・PDF・EPUB・ツールを永久保存",
+      buy: "今すぐ購入",
+      note: "決済後すぐに全文閲覧 · 買い切り・永久保存",
+      store: "商品ページを見る",
+      unlockLabel: "すでに購入済みですか？",
+      placeholder: "購入コードを入力（例: KORENART2027）",
+      confirm: "確認",
+      err: "コードをご確認ください。",
+      close: "閉じる",
+      ok: "ロックを解除しました — 全文を閲覧できます。"
+    },
+    zh: {
+      badge: "🔒 免費試閱 20%",
+      title: "免費試閱到此結束！",
+      sub: "完整正文・PDF・EPUB・工具 永久保存",
+      buy: "立即購買",
+      note: "付款後立即完整閱讀 · 一次付費・永久保存",
+      store: "查看商品頁面",
+      unlockLabel: "已經購買過了？",
+      placeholder: "輸入購買代碼（例如 KORENART2027）",
+      confirm: "確認",
+      err: "請確認代碼。",
+      close: "關閉",
+      ok: "已解鎖 — 可以閱讀完整內容了。"
+    }
+  };
+
+  function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
+  function saveUnlock() { lsSet(UNLOCK_KEY, "1"); }
+  function normalizeLang(l) {
+    l = String(l || "").toLowerCase();
+    if (l.indexOf("ko") === 0 || l === "kr") return "ko";
+    if (l.indexOf("en") === 0) return "en";
+    if (l.indexOf("ja") === 0) return "ja";
+    if (l.indexOf("zh") === 0) return "zh";
+    return "ko";
+  }
+
+  function loadCheckout(cb) {
+    if (CHECKOUT) { cb && cb(); return; }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "/assets/data/checkout-links.json", true);
+      xhr.onload = function () {
+        try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
+        cb && cb();
+      };
+      xhr.onerror = function () { cb && cb(); };
+      xhr.send();
+    } catch (e) { cb && cb(); }
+  }
+
+  /* 리더 페이지의 상품 정보(LD+JSON offers + checkout-links.json) */
+  function productInfo() {
+    var info = { slug: C.slug, lang: normalizeLang(C.lang), url: null, store: null, price: "" };
+    if (CHECKOUT && CHECKOUT.reads && CHECKOUT.reads[C.slug]) {
+      var r = CHECKOUT.reads[C.slug];
+      info.slug = r.slug || info.slug;
+      info.lang = normalizeLang(r.lang || info.lang);
+      info.url = r.url || null;
+      info.store = r.store || null;
+      info.price = r.price || "";
+      return info;
+    }
+    /* JSON-LD offers 에서 상품 URL·가격 추출 */
+    var blocks = [].slice.call(document.querySelectorAll('script[type="application/ld+json"]'));
+    for (var i = 0; i < blocks.length; i++) {
+      try {
+        var d = JSON.parse(blocks[i].textContent || "{}");
+        var offs = d && d.offers;
+        if (!offs) continue;
+        var arr = Object.prototype.toString.call(offs) === "[object Array]" ? offs : [offs];
+        for (var j = 0; j < arr.length; j++) {
+          var o = arr[j] || {};
+          var u = o.url || "";
+          var m = String(u).match(/\/store\/p\/(ko|en|ja|zh)\/([a-z0-9-]+)\.html/);
+          if (m) { info.lang = m[1]; info.slug = m[2]; info.store = u; }
+          if (o.price != null && !info.price) {
+            var cur = o.priceCurrency || "";
+            var n = Number(o.price);
+            if (cur === "KRW") info.price = "₩" + (isFinite(n) ? n.toLocaleString("ko-KR") : o.price);
+            else if (cur === "USD") info.price = "US$" + String(o.price).replace(/\.00$/, "");
+            else if (cur === "JPY") info.price = "¥" + (isFinite(n) ? n.toLocaleString("ja-JP") : o.price);
+          }
+        }
+      } catch (e) {}
+    }
+    if (CHECKOUT && CHECKOUT.links && CHECKOUT.links[info.slug]) {
+      var lk = CHECKOUT.links[info.slug];
+      info.url = lk[info.lang] || lk.ko || null;
+    }
+    if (!info.store) {
+      var base = (CHECKOUT && CHECKOUT.mains) ? CHECKOUT.mains : {};
+      info.store = "/store/p/" + info.lang + "/" + info.slug + ".html";
+      if (!info.url) info.url = base[info.lang] || (info.lang === "ko" ? "https://litt.ly/solobiztools" : "https://payhip.com/KorenartTools");
+    }
+    return info;
+  }
+
+  function buildGateDom() {
+    if (document.getElementById("mz-gate")) return;
+    var g = document.createElement("div");
+    g.id = "mz-gate"; g.className = "mz-gate"; g.setAttribute("aria-hidden", "true");
+    g.innerHTML =
+      '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
+      '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
+      '<div class="mz-gate__badge"></div>' +
+      '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
+      '<p class="mz-gate__sub"></p>' +
+      '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
+      '<p class="mz-gate__note"></p>' +
+      '<a class="mz-gate__store" rel="noopener"></a>' +
+      '<div class="mz-gate__unlock">' +
+      '<label for="mz-gate-code"></label>' +
+      '<div class="mz-gate__row"><input id="mz-gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<button type="button" class="mz-gate__ok"></button></div>' +
+      '<p class="mz-gate__err" role="alert"></p>' +
+      '</div></div>';
+    document.body.appendChild(g);
+  }
+
+  function gateTexts() { return GATE_TXT[shareLang()] || GATE_TXT.ko; }
+
+  function fillGateDom() {
+    var g = document.getElementById("mz-gate");
+    if (!g) return;
+    var t = gateTexts();
+    var info = productInfo();
+    g.querySelector(".mz-gate__badge").textContent = t.badge;
+    g.querySelector(".mz-gate__title").textContent = t.title;
+    g.querySelector(".mz-gate__sub").textContent = t.sub;
+    var buy = g.querySelector(".mz-gate__buy");
+    buy.textContent = t.buy + (info.price ? " — " + info.price : "");
+    if (info.url) buy.href = info.url;
+    g.querySelector(".mz-gate__note").textContent = t.note;
+    var store = g.querySelector(".mz-gate__store");
+    if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
+    else store.style.display = "none";
+    g.querySelector(".mz-gate__x").setAttribute("aria-label", t.close);
+    g.querySelector(".mz-gate__unlock>label").textContent = t.unlockLabel;
+    var inp = g.querySelector("#mz-gate-code");
+    inp.placeholder = t.placeholder;
+    g.querySelector(".mz-gate__ok").textContent = t.confirm;
+    g.querySelector(".mz-gate__err").textContent = "";
+  }
+
+  function openGate() {
+    if (GATE.unlocked) return;
+    buildGateDom();
+    fillGateDom();
+    var g = document.getElementById("mz-gate");
+    g.classList.add("on"); g.setAttribute("aria-hidden", "false");
+    GATE.modalOpen = true;
+  }
+  function closeGate() {
+    var g = document.getElementById("mz-gate");
+    if (g) { g.classList.remove("on"); g.setAttribute("aria-hidden", "true"); }
+    GATE.modalOpen = false;
+  }
+
+  /* 게이트 DOM 이벤트(1회) */
+  var gateBound = false;
+  function bindGateDom() {
+    if (gateBound) return; gateBound = true;
+    buildGateDom();
+    var g = document.getElementById("mz-gate");
+    g.addEventListener("click", function (e) {
+      if (e.target === g) { closeGate(); GATE.afterClose && GATE.afterClose(); }
+    });
+    g.querySelector(".mz-gate__x").addEventListener("click", function () {
+      closeGate(); GATE.afterClose && GATE.afterClose();
+    });
+    function tryCode() {
+      var inp = g.querySelector("#mz-gate-code");
+      var err = g.querySelector(".mz-gate__err");
+      var v = String(inp.value || "").trim().toUpperCase();
+      if (UNLOCK_CODES.indexOf(v) >= 0) {
+        saveUnlock();
+        unlockAndRefresh();
+        toast(gateTexts().ok);
+      } else {
+        err.textContent = gateTexts().err;
+      }
+    }
+    g.querySelector(".mz-gate__ok").addEventListener("click", tryCode);
+    g.querySelector("#mz-gate-code").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); tryCode(); }
+      e.stopPropagation();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && GATE.modalOpen) { closeGate(); GATE.afterClose && GATE.afterClose(); }
+    });
+  }
+
+  /* 잠금 해제 — 숨긴 단위 복원 + 모달 닫기 */
+  function unlockAndRefresh() {
+    GATE.unlocked = true;
+    closeGate();
+    [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
+    [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+    if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
+    if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
+    if (GATE.onUnlock) { try { GATE.onUnlock(); } catch (e) {} }
+  }
+
+  function previewLimit(total) {
+    if (total <= 2) return total;
+    var l = Math.ceil(total * 0.2);
+    if (l < 3) l = 3;
+    if (l > total - 1) l = total - 1;
+    return l;
+  }
+
+  function makeInlineGate() {
+    var t = gateTexts();
+    var info = productInfo();
+    var box = text("div", "mz-gate-inline");
+    box.innerHTML = '<b></b><p></p>' +
+      '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
+      '<br><button type="button" class="mz-gate__unlocklink"></button>';
+    box.querySelector("b").textContent = t.title;
+    box.querySelector("p").textContent = t.sub;
+    var a = box.querySelector("a.mz-gate__buy");
+    a.textContent = t.buy + (info.price ? " — " + info.price : "");
+    if (info.url) a.href = info.url;
+    var ub = box.querySelector("button.mz-gate__unlocklink");
+    ub.textContent = t.unlockLabel;
+    ub.addEventListener("click", function () { openGate(); });
+    return box;
+  }
+
+  function detectUnits() {
+    var secs = [].slice.call(document.querySelectorAll("section.sec"));
+    if (secs.length >= 3) return { kind: "toggle", units: secs, activeClass: "on" };
+    var pages = [].slice.call(document.querySelectorAll("section.page"));
+    if (pages.length >= 3) return { kind: "toggle", units: pages, activeClass: "active" };
+    var chs = [].slice.call(document.querySelectorAll("section.ch"));
+    if (chs.length >= 4) return { kind: "scroll", units: chs };
+    var mainEl = document.querySelector("main");
+    var host0 = mainEl || document.querySelector(".wrap") || document.body;
+    var sc = [].slice.call(host0.children).filter(function (x) { return x.tagName === "SECTION"; });
+    if (sc.length >= 5) return { kind: "scroll", units: sc };
+    if (chs.length >= 2) return { kind: "scroll", units: chs };
+    var chap = [].slice.call(document.querySelectorAll(".chapter"));
+    if (chap.length >= 5) return { kind: "scroll", units: chap };
+    if (window.__CME__ && window.__CME__.panels) return { kind: "webtoon" };
+    var host = mainEl || document.querySelector(".wrap") || document.body;
+    var h2s = [].slice.call(host.querySelectorAll("h2")).filter(function (h) {
+      return !(h.closest && h.closest(".mz-gate, .mz-gate-inline, .mz-share"));
+    });
+    if (h2s.length >= 4) return { kind: "flat", h2s: h2s };
+    var allsec = [].slice.call(document.querySelectorAll("section")).filter(function (x) {
+      return !x.parentElement.closest("section");
+    });
+    if (allsec.length >= 4) return { kind: "scroll", units: allsec };
+    return null;
+  }
+
+  /* activeClass 기반 (section.sec / section.page) */
+  function setupToggle(U) {
+    var units = U.units, cls = U.activeClass, total = units.length;
+    var limit = previewLimit(total);
+    GATE.total = total; GATE.limit = limit;
+    for (var i = limit; i < total; i++) units[i].classList.add("mz-off");
+
+    function activeIndex() {
+      for (var k = 0; k < total; k++) if (units[k].classList.contains(cls)) return k;
+      return -1;
+    }
+    function revertToAllowed() {
+      var target = limit - 1;
+      if (typeof window.show === "function") { try { window.show(target, true); return; } catch (e) {} }
+      if (typeof window.__show === "function") { try { window.__show(target); return; } catch (e) {} }
+      var link = document.querySelector('#tocList button[data-i="' + target + '"]') ||
+                 document.querySelector('a[data-idx="' + target + '"]');
+      if (link) { try { link.click(); return; } catch (e) {} }
+      var t = units[target];
+      if (t && t.id) {
+        var a = document.querySelector('a[href="#' + t.id + '"]');
+        if (a) { try { a.click(); } catch (e) {} }
+      }
+    }
+    GATE.afterClose = function () {
+      var ai = activeIndex();
+      if (ai >= limit) revertToAllowed();
+    };
+
+    /* 1) 상태 변화 감지 — 잠긴 단위가 활성화되면 모달 + 되돌림 */
+    var mo = new MutationObserver(function () {
+      if (GATE.unlocked) return;
+      var ai = activeIndex();
+      if (ai >= limit) {
+        openGate();
+        revertToAllowed();
+      }
+    });
+    units.forEach(function (u) { mo.observe(u, { attributes: true, attributeFilter: ["class"] }); });
+    GATE.panelObserver = mo;
+
+    /* 2) 초기 상태가 잠금 뒤라면 되돌림 */
+    if (activeIndex() >= limit) revertToAllowed();
+
+    /* 3) 클릭 가로채기 — 다음/목차 링크 */
+    function unitIndexOfLink(el) {
+      if (!el) return -1;
+      if (el.id === "next" || el.id === "nextBtn" || el.classList && el.classList.contains("next")) {
+        var cur = activeIndex(); return cur >= 0 ? cur + 1 : -1;
+      }
+      var di = el.getAttribute && el.getAttribute("data-idx");
+      if (di != null && di !== "" && !isNaN(parseInt(di, 10))) return parseInt(di, 10);
+      var i2 = el.getAttribute && el.getAttribute("data-i");
+      if (i2 != null && i2 !== "" && !isNaN(parseInt(i2, 10))) return parseInt(i2, 10);
+      var href = el.getAttribute && el.getAttribute("href");
+      if (href && href.charAt(0) === "#") {
+        var id = href.slice(1);
+        for (var k = 0; k < total; k++) if (units[k].id === id) return k;
+      }
+      return -1;
+    }
+    document.addEventListener("click", function (e) {
+      if (GATE.unlocked) return;
+      var el = e.target && e.target.closest ? e.target.closest('a, button, [data-idx], [data-i]') : null;
+      if (!el) return;
+      var idx = unitIndexOfLink(el);
+      if (idx >= limit) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+
+    /* 4) 키보드로 잠금 경계를 넘으려 할 때 */
+    document.addEventListener("keydown", function (e) {
+      if (GATE.unlocked || GATE.modalOpen) return;
+      if (e.key !== "ArrowRight" && e.key !== "PageDown" && e.key !== " ") return;
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (activeIndex() >= limit - 1) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+
+    /* 5) 스와이프로 잠금 경계를 넘으려 할 때 */
+    var tX = 0, tY = 0, tT = 0;
+    document.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) { tX = e.touches[0].clientX; tY = e.touches[0].clientY; tT = Date.now(); }
+    }, true);
+    document.addEventListener("touchend", function (e) {
+      if (GATE.unlocked || GATE.modalOpen) return;
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY;
+      if (Date.now() - tT > 900) return;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && dx < 0 && activeIndex() >= limit - 1) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+  }
+
+  /* 스크롤형 챕터 리더 (section#ch, section.ch 등) */
+  function setupScroll(U) {
+    var units = U.units, total = units.length;
+    var limit = previewLimit(total);
+    GATE.total = total; GATE.limit = limit;
+    for (var i = limit; i < total; i++) units[i].classList.add("mz-off");
+    var firstLocked = units[limit];
+    var inline = makeInlineGate();
+    if (firstLocked && firstLocked.parentNode) firstLocked.parentNode.insertBefore(inline, firstLocked);
+    else document.body.appendChild(inline);
+
+    /* 마지막 허용 단위가 보이면 게이트 모달 */
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (ents) {
+        if (GATE.unlocked) return;
+        ents.forEach(function (en) { if (en.isIntersecting && Math.abs((window.scrollY || 0) - (GATE.initY || 0)) > 30) openGate(); });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+      io.observe(inline);
+      GATE.observer = io;
+    }
+    /* 목차 링크가 잠긴 단락을 가리키면 모달 */
+    function lockedIdSet() {
+      var s = {};
+      for (var k = limit; k < total; k++) if (units[k].id) s[units[k].id] = 1;
+      return s;
+    }
+    document.addEventListener("click", function (e) {
+      if (GATE.unlocked) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = (a.getAttribute("href") || "").slice(1);
+      if (!id) return;
+      if (lockedIdSet()[id]) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+
+    /* 장 넘기기 버튼·키보드 */
+    function atEnd() {
+      var mid = window.scrollY + window.innerHeight * 0.4;
+      var cur = 0;
+      for (var k = 0; k < limit; k++) {
+        if (units[k].offsetParent === null) continue;
+        if (units[k].offsetTop <= mid) cur = k;
+      }
+      return cur >= limit - 1;
+    }
+    document.addEventListener("click", function (e) {
+      if (GATE.unlocked || GATE.modalOpen) return;
+      var b = e.target && e.target.closest ? e.target.closest("#next, #nextCh, #nextBtn, button.next, a.next") : null;
+      if (!b) return;
+      if (atEnd()) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (GATE.unlocked || GATE.modalOpen) return;
+      if (e.key !== "ArrowRight" && e.key !== "PageDown" && e.key !== " ") return;
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (atEnd()) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        openGate();
+      }
+    }, true);
+  }
+
+  /* 평면 h2 구조(웹툴·도구 페이지) */
+  function setupFlat(U) {
+    var h2s = U.h2s, total = h2s.length;
+    var limit = previewLimit(total);
+    GATE.total = total; GATE.limit = limit;
+    var firstHidden = null;
+    for (var i = limit; i < total; i++) {
+      var h = h2s[i];
+      var group = [h];
+      var n = h.nextElementSibling;
+      while (n && n.tagName !== "H2") { group.push(n); n = n.nextElementSibling; }
+      group.forEach(function (el) { el.classList.add("mz-off"); if (!firstHidden) firstHidden = el; });
+    }
+    var inline = makeInlineGate();
+    if (firstHidden && firstHidden.parentNode) firstHidden.parentNode.insertBefore(inline, firstHidden);
+    else document.body.appendChild(inline);
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (ents) {
+        if (GATE.unlocked) return;
+        ents.forEach(function (en) { if (en.isIntersecting && Math.abs((window.scrollY || 0) - (GATE.initY || 0)) > 30) openGate(); });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+      io.observe(inline);
+      GATE.observer = io;
+    }
+  }
+
+  /* 웹툰 리더 (comic-money-escape* — window.__CME__.panels) */
+  function setupWebtoon() {
+    var DATA = window.__CME__;
+    var panels = DATA.panels || [];
+    var total = panels.length;
+    if (!total) return;
+    var limit = previewLimit(total);   /* 컷 20% (70컷 → 14컷 = 1~2화) */
+    GATE.total = total; GATE.limit = limit;
+
+    /* 에피소드 첫 컷 인덱스 */
+    var epFirst = {}, epAllowed = {};
+    for (var i = 0; i < total; i++) {
+      var ep = panels[i].ep;
+      if (epFirst[ep] == null) epFirst[ep] = i;
+      if (i < limit) epAllowed[ep] = 1;
+    }
+
+    function lockStatics() {
+      var scroller = document.getElementById("scroll");
+      if (scroller) {
+        [].slice.call(scroller.querySelectorAll("img[data-i]")).forEach(function (img) {
+          var idx = parseInt(img.getAttribute("data-i"), 10);
+          if (idx >= limit) {
+            img.classList.add("mz-off");
+            var fig = img.closest("figure"); if (fig) fig.classList.add("mz-off");
+          }
+        });
+        [].slice.call(scroller.querySelectorAll(".ephead")).forEach(function (h) {
+          var id = h.id || ""; var ep = parseInt(id.replace(/^ep/, ""), 10);
+          if (!epAllowed[ep]) h.classList.add("mz-off");
+        });
+      }
+      var pager = document.getElementById("pager");
+      if (pager) {
+        var slides = [].slice.call(pager.querySelectorAll(".slide"));
+        var cum = 0;
+        slides.forEach(function (sl) {
+          var cnt = sl.querySelectorAll("img").length;
+          var isCta = sl.dataset && sl.dataset.s === "cta";
+          if (!isCta) {
+            if (cum >= limit) sl.classList.add("mz-off");
+            cum += cnt;
+          }
+        });
+      }
+    }
+    lockStatics();
+
+    /* 인라인 게이트 카드 (스크롤 모드 마지막 허용 컷 뒤) */
+    var scroller = document.getElementById("scroll");
+    var inline = null;
+    if (scroller) {
+      var lastAllowed = scroller.querySelector('img[data-i="' + (limit - 1) + '"]');
+      inline = makeInlineGate();
+      if (lastAllowed) {
+        var fig = lastAllowed.closest("figure") || lastAllowed;
+        fig.parentNode.insertBefore(inline, fig.nextSibling);
+      } else {
+        scroller.insertBefore(inline, scroller.firstChild);
+      }
+      /* 웹툰은 이미지 지연 로딩으로 레이아웃이 밀리므로, 실제 사용자 스크롤(휠·터치·키)에만 반응 */
+      (function () {
+        var userActed = false;
+        function mark() { userActed = true; }
+        window.addEventListener("wheel", mark, { passive: true });
+        window.addEventListener("touchmove", mark, { passive: true });
+        window.addEventListener("keydown", mark, true);
+        window.addEventListener("scroll", function () {
+          if (GATE.unlocked || !userActed || !inline) return;
+          var r = inline.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.95 && r.bottom > 0) openGate();
+        }, { passive: true });
+      })();
+    }
+
+    /* 리사이즈로 페이지가 다시 그려지면 다시 숨김 적용 */
+    var rz;
+    window.addEventListener("resize", function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () { if (!GATE.unlocked) lockStatics(); }, 300);
+    });
+
+    /* 현재 컷 인덱스 (페이지 모드/스크롤 모드) */
+    function currentIdx() {
+      var body = document.body;
+      var pager = document.getElementById("pager");
+      if (body.classList.contains("page") && pager) {
+        var slides = [].slice.call(pager.querySelectorAll(".slide"));
+        if (!slides.length) return 0;
+        var w = pager.clientWidth || 1;
+        var sl = Math.round(pager.scrollLeft / w);
+        var cum = 0;
+        for (var k = 0; k < slides.length && k < sl; k++) cum += slides[k].querySelectorAll("img").length;
+        return cum;
+      }
+      var imgs = scroller ? [].slice.call(scroller.querySelectorAll("img[data-i]")).filter(function (im) { return im.offsetParent !== null; }) : [];
+      var header = document.querySelector("header.top") || document.querySelector("header");
+      var mid = (header ? header.offsetHeight : 80) + 30, best = 0, bestIdx = 0;
+      for (var j = 0; j < imgs.length; j++) {
+        var r = imgs[j].getBoundingClientRect();
+        if (r.top <= mid) { best = j + 1; bestIdx = parseInt(imgs[j].getAttribute("data-i"), 10) || 0; }
+      }
+      if (window.scrollY < 40) bestIdx = 0;
+      return bestIdx;
+    }
+
+    /* 다음 버튼·키보드·에피소드 선택 가로채기 */
+    function blockIfAtEnd(step) {
+      if (GATE.unlocked || GATE.modalOpen) return false;
+      var cur = currentIdx();
+      var body = document.body;
+      var stepSize = step || 1;
+      if (body.classList.contains("page")) {
+        var pager = document.getElementById("pager");
+        var g = 1;
+        var slides = pager ? pager.querySelectorAll(".slide") : [];
+        if (slides.length) g = slides[0].querySelectorAll("img").length || 1;
+        stepSize = g;
+      }
+      if (cur + stepSize >= limit || cur >= limit) { openGate(); return true; }
+      return false;
+    }
+    document.addEventListener("click", function (e) {
+      if (GATE.unlocked) return;
+      var nxt = e.target && e.target.closest ? e.target.closest("#next") : null;
+      if (nxt && blockIfAtEnd(1)) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      }
+      /* 페이지 모드 클릭존: 오른쪽 32% */
+      var pager = document.getElementById("pager");
+      if (!nxt && pager && document.body.classList.contains("page") && e.target && e.target.tagName === "IMG") {
+        var r = pager.getBoundingClientRect();
+        if (e.clientX > r.left + r.width * 0.68 && blockIfAtEnd(1)) {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        }
+      }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (GATE.unlocked || GATE.modalOpen) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        if (document.body.classList.contains("page") && blockIfAtEnd(1)) {
+          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        }
+      }
+    }, true);
+    document.addEventListener("change", function (e) {
+      if (GATE.unlocked) return;
+      var sel = e.target;
+      if (!sel || sel.id !== "ep") return;
+      var ep = parseInt(sel.value, 10);
+      if (epFirst[ep] != null && epFirst[ep] >= limit) {
+        /* 선택을 현재 에피소드로 되돌림 */
+        var cur = currentIdx();
+        var curEp = panels[Math.max(0, Math.min(total - 1, cur))].ep;
+        try { sel.value = String(curEp); } catch (er) {}
+        openGate();
+      }
+    }, true);
+  }
+
+  function initGate() {
+    if (C.page !== "read") return;
+    if (/^free-/.test(C.slug)) return;   /* 무료 상품은 잠그지 않는다 */
+    /* URL 파라미터 해제: ?unlock=KORENART2027 / ALLACCESS-83-2027 / ?vip=1 */
+    var q = qs.get("unlock");
+    var vip = qs.get("vip");
+    if ((q && UNLOCK_CODES.indexOf(String(q).trim().toUpperCase()) >= 0) || vip === "1") {
+      saveUnlock();
+    }
+    GATE.active = true;
+    GATE.initY = window.scrollY || 0;
+    if (isUnlocked()) { GATE.unlocked = true; bindGateDom(); loadCheckout(); return; }
+
+    bindGateDom();
+    loadCheckout(function () { fillGateDom(); if (GATE.modalOpen) fillGateDom(); });
+
+    var U = detectUnits();
+    if (!U) return;
+    if (U.kind === "toggle") setupToggle(U);
+    else if (U.kind === "scroll") setupScroll(U);
+    else if (U.kind === "flat") setupFlat(U);
+    else if (U.kind === "webtoon") setupWebtoon();
   }
 
   /* ---------- 실행 ---------- */
@@ -278,6 +1182,8 @@
       injectCss();
       mountAds();
       mountAff();
+      mountShare();
+      initGate();
     } catch (e) { if (window.console && console.warn) console.warn("monetize:", e); }
   });
 })();
