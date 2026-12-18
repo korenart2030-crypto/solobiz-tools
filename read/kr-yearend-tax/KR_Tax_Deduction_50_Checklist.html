@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10324A">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 연말정산(2026년 귀속) 공제 50선 체크리스트 — 직장인·맞벌이·1인가구·중도퇴사자·N잡러 유형별로 간소화 자동조회 항목과 직접 챙길 영수증을 구분하고, 맞벌이 부부 유리 배분 판정기로 항목별 공제 주인을 판정합니다. 오프라인 · localStorage 저장 · ♾️ 평생 소장.">
+<title>2027 연말정산 공제 50선 체크리스트 &amp; 맞벌이 배분 판정기 | KORENART PRESS</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#14232B;--ink2:#33454F;--muted:#6B6659;--rule:#D8D0BF;
+ --navy:#10324A;--teal:#1B6B67;--gold:#B8822C;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#E6F0EC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px}
+header{background:var(--navy);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.26em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D6DE}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--gold);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:8px 13px;font-family:inherit;
+ font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#F7F2E4}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.filters button{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 10px;font-family:inherit;
+ font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.filters button.on{background:var(--gold2);border-color:var(--gold);color:var(--navy)}
+.progressbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:4px 0 6px}
+.progressbar i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.progtxt{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ul.items{list-style:none;margin:8px 0 0;padding:0}
+ul.items li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:11px;padding:10px 12px;margin:0 0 8px;background:#fff}
+ul.items li.done{background:var(--green);border-color:#B9D8CC}
+ul.items input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:0 0 auto}
+ul.items .body{flex:1;min-width:0}
+ul.items .title{font-size:14.5px;font-weight:900;color:var(--navy);line-height:1.4}
+ul.items .title .no{display:inline-block;min-width:1.9em;color:var(--gold);font-weight:900}
+ul.items .meta{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+ul.items .desc{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:3px}
+.badge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin-right:4px;white-space:nowrap}
+.badge.auto{background:var(--green);color:var(--navy2,#1B6B67)}
+.badge.manual{background:var(--red2);color:var(--red)}
+.badge.s{background:#E4ECF1;color:var(--navy)}
+.badge.c{background:var(--gold2);color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.unit{position:relative}
+.unit input{padding-right:42px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12.5px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:12px;background:var(--gold);color:#1A1409;
+ font-family:inherit;font-size:16.5px;font-weight:900;cursor:pointer;margin-top:12px}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th{background:var(--navy);color:#FBF6EA;text-align:left;padding:7px 8px;font-weight:700}
+td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+tr:nth-child(even) td{background:rgba(184,130,44,.06)}
+td.b{font-weight:900;color:var(--navy)}
+td .who{display:inline-block;font-weight:900;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.who.h{background:#E4ECF1;color:var(--navy)}
+.who.w{background:var(--gold2);color:var(--navy)}
+.who.both{background:var(--green);color:var(--teal)}
+.tip{background:var(--green);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+footer{max-width:900px;margin:0 auto;padding:0 16px 28px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header,footer,.btn,.tabs,.filters{display:none!important}
+ .card{break-inside:avoid;border:1px solid #bbb;margin:0 0 8mm}
+ main{max-width:none;padding:0}
+ ul.items li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · MONEY SERIES 04</div>
+  <h1>2027 연말정산 공제 50선 체크리스트</h1>
+  <p>유형별 공제 50선 · 간소화 자동조회 vs 직접 챙길 영수증 · 맞벌이 배분 판정기 · 오프라인 · ♾️ 평생 소장</p>
+</header>
+
+<main>
+  <section class="card" id="tabCard">
+    <h2><span class="n">1</span>내 유형을 고르고, 공제 50선을 점검하십시오</h2>
+    <div class="tabs" id="typeTabs">
+      <button data-type="직장인" class="on">직장인</button>
+      <button data-type="맞벌이">맞벌이</button>
+      <button data-type="1인가구">1인가구</button>
+      <button data-type="중도퇴사자">중도퇴사자</button>
+      <button data-type="N잡러">N잡러</button>
+      <button data-type="전체">전체 50</button>
+    </div>
+    <div class="filters" id="methodFilters">
+      <button data-method="all" class="on">전체</button>
+      <button data-method="auto">간소화·자동</button>
+      <button data-method="manual">직접 챙김</button>
+    </div>
+    <div class="progressbar"><i id="progBar"></i></div>
+    <div class="progtxt"><span id="progTxt">0 / 0</span><span id="progPct">0%</span></div>
+    <ul class="items" id="itemList"></ul>
+    <button class="btn ghost" id="printBtn">이 체크리스트 인쇄하기</button>
+    <button class="btn ghost" id="resetChecks">체크 초기화</button>
+    <div class="note">체크 상태와 판정기 입력값은 이 기기 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</div>
+  </section>
+
+  <section class="card" id="coupleCard">
+    <h2><span class="n">2</span>맞벌이 부부 유리 배분 판정기</h2>
+    <div class="grid">
+      <div>
+        <label>남편 총급여</label>
+        <div class="unit"><input type="number" id="hGross" inputmode="numeric" placeholder="5000" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>아내 총급여</label>
+        <div class="unit"><input type="number" id="wGross" inputmode="numeric" placeholder="4500" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>기본공제 대상 자녀 수</label>
+        <div class="unit"><input type="number" id="cChildren" inputmode="numeric" value="1" min="0" max="8" step="1"><span>명</span></div>
+      </div>
+      <div>
+        <label>부양 중인 부모님 수 <span class="hint">(70세 이상 포함)</span></label>
+        <div class="unit"><input type="number" id="cParents" inputmode="numeric" value="0" min="0" max="4" step="1"><span>명</span></div>
+      </div>
+      <div>
+        <label>연간 월세액 <span class="hint">(세대 합계 · 계약자 기준)</span></label>
+        <div class="unit"><input type="number" id="cRent" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>월세 계약자</label>
+        <select id="cRentWho"><option value="남편">남편</option><option value="아내">아내</option><option value="각자(주말부부)">각자(주말부부)</option></select>
+      </div>
+      <div>
+        <label>연간 의료비 <span class="hint">(부양가족 포함)</span></label>
+        <div class="unit"><input type="number" id="cMedical" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>연간 교육비 <span class="hint">(자녀 합계)</span></label>
+        <div class="unit"><input type="number" id="cEdu" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>연간 기부금</label>
+        <div class="unit"><input type="number" id="cDonation" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>남편 신용·체크카드 사용액 <span class="hint">(연간 합계)</span></label>
+        <div class="unit"><input type="number" id="hCard" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+      <div>
+        <label>아내 신용·체크카드 사용액 <span class="hint">(연간 합계)</span></label>
+        <div class="unit"><input type="number" id="wCard" inputmode="numeric" placeholder="0" min="0" step="10"><span>만원</span></div>
+      </div>
+    </div>
+    <button class="btn" id="judgeBtn">유리한 배분 판정하기</button>
+    <button class="btn ghost" id="resetJudge">판정 입력 초기화</button>
+    <div id="judgeResult" style="display:none">
+      <div id="judgeKpi"></div>
+      <table id="judgeTable"></table>
+      <div id="judgeMsg"></div>
+    </div>
+    <div class="note">판정은 총급여에서 근로소득공제·본인 기본공제를 뺀 추정 과세표준의 한계세율과 항목별 문턱·한도만으로 계산한 참고용 결과입니다. 최종 결정은 두 사람을 각각 환급액 시뮬레이터로 계산해 합계 환급액이 큰 쪽을 고르십시오.</div>
+  </section>
+</main>
+
+<footer>
+  2026년 12월 18일 현행 소득세법·국세청 안내 기준(2026년 귀속). 이 체크리스트와 판정기는 일반적인 세무·연말정산 참고 가이드이며 개별 세무 신고·경정청구에 대한 자문이 아닙니다. 실제 신고 전 국세청 홈택스와 국세상담센터(126), 세무사에게 본인 조건을 확인하십시오.<br>
+  © 2026 KORENART PRESS · PC · 태블릿 · 모바일 반응형 · ♾️ 1회 결제 평생 소장 · 문의 korenart.kr
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 공제 50선 (부록 A와 동일 항목) ---------- */
+var ITEMS = [
+ {id:'d01',no:1,name:'근로소득공제',cat:'소득공제',method:'자동',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'총급여 구간별 70~2%, 최대 2,000만원. 회사가 자동 계산합니다.'},
+ {id:'d02',no:2,name:'기본공제 (본인·배우자·자녀·부모)',cat:'소득공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'1명당 150만원. 나이·소득 요건(소득금액 100만원, 총급여 500만원 이하)과 중복공제 여부를 확인합니다.'},
+ {id:'d03',no:3,name:'경로우대 추가공제',cat:'소득공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'70세 이상 1명당 100만원. 부모님 기본공제를 받는 사람이 함께 공제합니다.'},
+ {id:'d04',no:4,name:'장애인 추가공제',cat:'소득공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'1명당 200만원, 나이 제한 없음. 장애인등록증 사본을 제출합니다.'},
+ {id:'d05',no:5,name:'부녀자 추가공제',cat:'소득공제',method:'직접',types:['직장인','1인가구','맞벌이'],desc:'50만원. 배우자가 없는 여성 근로자(세대주) 또는 배우자가 있는 여성 근로자, 종합소득금액 3,000만원 이하. 한부모와 택1.'},
+ {id:'d06',no:6,name:'한부모 추가공제',cat:'소득공제',method:'직접',types:['직장인','1인가구','맞벌이'],desc:'100만원. 배우자가 없고 부양자녀(20세 이하)가 있는 경우. 부녀자와 중복 시 한부모만 적용.'},
+ {id:'d07',no:7,name:'국민연금보험료 공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'본인 부담분 전액. 간소화 서비스에서 자동 반영.'},
+ {id:'d08',no:8,name:'건강보험료·고용보험료 공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'근로자 본인 부담분 전액(특별소득공제). 표준세액공제를 택하면 이 공제는 포기합니다.'},
+ {id:'d09',no:9,name:'주택청약종합저축 소득공제',cat:'소득공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'연 300만원×40%=최대 120만원. 총급여 7,000만원 이하 무주택 세대주·배우자. 무주택확인서를 다음 해 2월 말까지 제출.'},
+ {id:'d10',no:10,name:'전세자금대출 원리금상환 공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구'],desc:'원리금의 40%. 청약저축 공제와 합산 연 400만원 한도. 무주택 세대주·국민주택규모.'},
+ {id:'d11',no:11,name:'장기주택저당차입금 이자상환 공제',cat:'소득공제',method:'직접',types:['직장인','맞벌이'],desc:'이자 전액, 조건별 연 600~2,000만원 한도. 기준시가 6억원 이하·1주택 이하 세대주. 이자상환증명서·등기서류.'},
+ {id:'d12',no:12,name:'신용카드 사용액 소득공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'총급여 25% 초과분×15%. 기본한도 300~400만원(7,000만 초과 250~300만원), 자녀 수별 상향.'},
+ {id:'d13',no:13,name:'체크카드·현금영수증 소득공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'총급여 25% 초과분×30%. 신용카드의 2배. 문턱을 넘긴 뒤에 쓰는 것이 유리.'},
+ {id:'d14',no:14,name:'전통시장 사용액 소득공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'40%·추가한도 300만원(7,000만 초과 200만원). 기본한도와 별도.'},
+ {id:'d15',no:15,name:'대중교통 사용액 소득공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'40%·추가한도 300만원/200만원. 2026년 사용분까지(2027년부터 일반 공제율).'},
+ {id:'d16',no:16,name:'문화체육 사용분 소득공제',cat:'소득공제',method:'간소화',types:['직장인','맞벌이','1인가구'],desc:'30%. 총급여 7,000만원 이하만. 도서·신문·공연·박물관·미술관·영화·수영장·체력단련장.'},
+ {id:'d17',no:17,name:'청년형 장기집합투자증권저축 소득공제',cat:'소득공제',method:'직접',types:['직장인','1인가구'],desc:'납입액 40%, 연 600만원 한도(최대 240만원). 2025년 말까지 가입자만 계속 공제. 납입증명서.'},
+ {id:'d18',no:18,name:'국민성장펀드 소득공제',cat:'소득공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'2026년 5월 12일 이후 전용계좌 3년 이상 투자. 3,000만원 이하 40%·5,000만까지 20%·7,000만까지 10%. 납입증명서.'},
+ {id:'d19',no:19,name:'노란우산공제 소득공제',cat:'소득공제',method:'직접',types:['N잡러'],desc:'소득금액에 따라 연 200~600만원 한도. 사업소득이 있는 경우. 납입증명서.'},
+ {id:'d20',no:20,name:'우리사주조합 출연금 소득공제',cat:'소득공제',method:'직접',types:['직장인'],desc:'연 400만원(벤처기업 1,500만원) 한도. 우리사주조합 출연증명.'},
+ {id:'d21',no:21,name:'벤처투자조합 출자 등 / 개인연금저축',cat:'소득공제',method:'직접',types:['직장인','맞벌이'],desc:'벤처투자 출자액 10%(3,000만원 이하 100%) 등 / 2000.12.31 이전 가입 개인연금저축 40%(240만원).'},
+ {id:'c22',no:22,name:'근로소득세액공제',cat:'세액공제',method:'자동',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'산출세액 55%/30%, 총급여별 한도 74~20만원. 자동 계산.'},
+ {id:'c23',no:23,name:'혼인세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'1인당 50만원. 2024~2026년 혼인신고, 생애 1회. 2026년이 마지막 해. 혼인관계증명서.'},
+ {id:'c24',no:24,name:'자녀세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이'],desc:'9세 이상(2016년생까지, 2017년생 제외) 1명 25만·2명 55만·3명 이상 55만+40만/명. 기본공제 받는 쪽이 함께 공제.'},
+ {id:'c25',no:25,name:'출산·입양 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이'],desc:'첫째 30만·둘째 50만·셋째 이상 70만원. 나이 기준 없음. 출산·입양한 해 1회.'},
+ {id:'c26',no:26,name:'연금저축 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'연 600만원 한도. 12%/15%(지방세 포함 13.2%/16.5%). 12월 31일 입금 마감. 납입증명서.'},
+ {id:'c27',no:27,name:'IRP·DC형 퇴직연금 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','N잡러'],desc:'연금저축과 합산 900만원 한도. 회사 DC 납입분 확인. 회사 퇴직금 전입액은 공제 대상 아님.'},
+ {id:'c28',no:28,name:'ISA 만기 전환 추가 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'ISA 만기일부터 60일 내 연금계좌 전환. 전환액의 10%, 최대 300만원. 합계 최대 1,200만원.'},
+ {id:'c29',no:29,name:'월세액 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'15%/17%, 연 1,000만원 한도. 총급여 8,000만원 이하 무주택 세대주. 계약서·전입신고·영수증. 주말부부 각자(부부 합산 1,000만).'},
+ {id:'c30',no:30,name:'보장성보험료 세액공제',cat:'세액공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'12%, 1명당 연 100만원 한도. 피보험자가 기본공제 대상자. 저축성·연금보험 제외.'},
+ {id:'c31',no:31,name:'장애인 전용 보장성보험료 세액공제',cat:'세액공제',method:'간소화',types:['직장인','맞벌이','1인가구'],desc:'15%, 1명당 연 100만원 한도. 장애인을 피보험자 또는 수익자로 한 전용 보험.'},
+ {id:'c32',no:32,name:'의료비 세액공제 (일반 부양가족)',cat:'세액공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'총급여 3% 초과분 15%, 연 700만원 한도. 결제 명의와 수급자 일치. 실손보험금 차감.'},
+ {id:'c33',no:33,name:'의료비 세액공제 (본인·65세↑·6세↓·장애인)',cat:'세액공제',method:'간소화',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'총급여 3% 초과분 15%, 한도 없음. 부모님 65세 이상이면 한도 없음.'},
+ {id:'c34',no:34,name:'난임시술비 세액공제',cat:'세액공제',method:'간소화',types:['직장인','맞벌이','1인가구'],desc:'30%, 한도 없음. 결혼 여부 무관.'},
+ {id:'c35',no:35,name:'미숙아·선천성이상아 의료비 세액공제',cat:'세액공제',method:'간소화',types:['직장인','맞벌이'],desc:'20%, 한도 없음.'},
+ {id:'c36',no:36,name:'산후조리원 비용 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이'],desc:'15%, 출산 1회당 200만원 한도. 영수증을 직접 제출합니다.'},
+ {id:'c37',no:37,name:'안경·콘택트렌즈 의료비',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'15%, 1인당 연 50만원 한도(시력교정용). 안경원 영수증.'},
+ {id:'c38',no:38,name:'교육비 세액공제 (취학전·초중고)',cat:'세액공제',method:'직접',types:['직장인','맞벌이'],desc:'15%, 1명당 300만원 한도. 2026년부터 9세 미만·초2 이하 예능학원·체육시설 포함. 학원 납입증명서.'},
+ {id:'c39',no:39,name:'교육비 세액공제 (대학생)',cat:'세액공제',method:'직접',types:['직장인','맞벌이'],desc:'15%, 1명당 900만원 한도. 2026년부터 자녀 소득요건 폐지. 등록금 납입증명서.'},
+ {id:'c40',no:40,name:'교육비 세액공제 (본인 대학·대학원·학자금대출)',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자'],desc:'15%, 한도 없음. 본인 학자금대출 원리금 상환액 포함. 증명서.'},
+ {id:'c41',no:41,name:'장애인 특수교육비 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'15%, 한도 없음. 직계존속도 가능.'},
+ {id:'c42',no:42,name:'기부금 세액공제 (일반·특례)',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','N잡러'],desc:'15%(1,000만원 초과분 30%). 한도는 근로소득금액 30%(특례 100%). 한도 초과분은 10년 이월. 기부금영수증.'},
+ {id:'c43',no:43,name:'종교단체 기부금 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'15%/30%. 한도는 근로소득금액 10%+(20%와 종교 외 기부금 중 작은 금액). 기부금영수증.'},
+ {id:'c44',no:44,name:'고향사랑기부금 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'10만원 이하 100/110, 10~20만원 40%, 20만원 초과 15%. 한도 2,000만원. 영수증·이월 없음.'},
+ {id:'c45',no:45,name:'정치자금기부금 세액공제',cat:'세액공제',method:'직접',types:['직장인','맞벌이','1인가구'],desc:'10만원 이하 100/110, 초과분 15%, 3천만원 초과 25%. 근로소득금액 전액 한도. 영수증.'},
+ {id:'c46',no:46,name:'표준세액공제 13만원',cat:'세액공제',method:'자동',types:['직장인','맞벌이','1인가구','중도퇴사자','N잡러'],desc:'특별소득공제(건강·고용보험료·주택자금)·특별세액공제·월세를 신청하지 않았을 때 13만원. 항목별 공제와 비교해 유리한 쪽을 선택.'},
+ {id:'r47',no:47,name:'중소기업 취업자 소득세 감면',cat:'감면·기타',method:'직접',types:['직장인','1인가구','N잡러'],desc:'청년 90% 5년·고령·장애인·경력단절 70% 3년, 연 200만원 한도. 2026.12.31까지 취업. 감면신청서.'},
+ {id:'r48',no:48,name:'외국납부세액공제',cat:'감면·기타',method:'직접',types:['직장인','맞벌이'],desc:'국외 소득에 대해 외국에서 낸 세액 공제. 해외근무·해외소득이 있는 경우.'},
+ {id:'r49',no:49,name:'납세조합공제',cat:'감면·기타',method:'자동',types:['직장인'],desc:'납세조합에 납부한 소득세의 일정 비율. 납세조합원.'},
+ {id:'r50',no:50,name:'기장세액공제 (5월 종소세)',cat:'감면·기타',method:'직접',types:['N잡러'],desc:'간편장부 성실 기장 시 산출세액 20%, 최대 100만원. 사업소득 5월 종합소득세 신고에서 적용.'}
+];
+
+var STORE_KEY='yearend2027_checklist_v1';
+var state={type:'직장인', method:'all', checks:{}};
+try{ var raw=localStorage.getItem(STORE_KEY); if(raw){ var o=JSON.parse(raw); if(o&&o.checks) state.checks=o.checks; if(o&&o.type) state.type=o.type; } }catch(e){}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({type:state.type, checks:state.checks})); }catch(e){} }
+
+function filtered(){
+  return ITEMS.filter(function(it){
+    var tOk = state.type==='전체' || it.types.indexOf(state.type)>=0;
+    var mOk = state.method==='all' || (state.method==='auto' ? (it.method==='자동'||it.method==='간소화') : it.method==='직접');
+    return tOk && mOk;
+  });
+}
+function methodBadge(m){
+  if(m==='자동') return '<span class="badge auto">자동</span>';
+  if(m==='간소화') return '<span class="badge auto">간소화 자동조회</span>';
+  return '<span class="badge manual">직접 챙김</span>';
+}
+function renderList(){
+  var list=filtered();
+  var ul=document.getElementById('itemList');
+  var html='';
+  list.forEach(function(it){
+    var done=!!state.checks[it.id];
+    var catBadge = it.cat==='소득공제' ? '<span class="badge s">소득공제</span>' : (it.cat==='세액공제' ? '<span class="badge c">세액공제</span>' : '<span class="badge c">감면·기타</span>');
+    html+='<li class="'+(done?'done':'')+'" data-id="'+it.id+'">'+
+      '<input type="checkbox" id="ck_'+it.id+'" '+(done?'checked':'')+' aria-label="'+it.name+'">'+
+      '<div class="body"><div class="title"><span class="no">'+it.no+'</span>'+it.name+'</div>'+
+      '<div class="meta">'+catBadge+methodBadge(it.method)+'<span>대상: '+it.types.join('·')+'</span></div>'+
+      '<div class="desc">'+it.desc+'</div></div></li>';
+  });
+  ul.innerHTML=html || '<li><div class="body"><div class="desc">표시할 항목이 없습니다.</div></div></li>';
+  list.forEach(function(it){
+    var el=document.getElementById('ck_'+it.id);
+    if(el) el.addEventListener('change', function(){
+      if(this.checked) state.checks[it.id]=true; else delete state.checks[it.id];
+      save(); renderList();
+    });
+  });
+  var doneCount=list.filter(function(it){return state.checks[it.id];}).length;
+  var pct=list.length?Math.round(doneCount/list.length*100):0;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progTxt').textContent='체크 '+doneCount+' / '+list.length+' (유형: '+state.type+')';
+  document.getElementById('progPct').textContent=pct+'%';
+  Array.prototype.forEach.call(document.querySelectorAll('#typeTabs button'), function(b){
+    b.classList.toggle('on', b.getAttribute('data-type')===state.type);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#methodFilters button'), function(b){
+    b.classList.toggle('on', b.getAttribute('data-method')===state.method);
+  });
+}
+document.getElementById('typeTabs').addEventListener('click', function(e){
+  var b=e.target.closest('button[data-type]'); if(!b) return;
+  state.type=b.getAttribute('data-type'); save(); renderList();
+});
+document.getElementById('methodFilters').addEventListener('click', function(e){
+  var b=e.target.closest('button[data-method]'); if(!b) return;
+  state.method=b.getAttribute('data-method'); renderList();
+});
+document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+document.getElementById('resetChecks').addEventListener('click', function(){
+  state.checks={}; save(); renderList();
+});
+
+/* ---------- 맞벌이 배분 판정기 ---------- */
+var CKEY='yearend2027_couple_v1';
+function workDed(g){
+  if(g<=500) return g*0.70;
+  if(g<=1500) return 350+(g-500)*0.40;
+  if(g<=4500) return 750+(g-1500)*0.15;
+  if(g<=10000) return 1200+(g-4500)*0.05;
+  return Math.min(2000,1475+(g-10000)*0.02);
+}
+function marginal(g){
+  var t=Math.max(0,g-workDed(g)-150);
+  var rate = t<=1400?0.06:(t<=5000?0.15:(t<=8800?0.24:(t<=15000?0.35:0.38)));
+  return {taxable:t, rate:rate};
+}
+function numOr(id,d){ var el=document.getElementById(id); if(!el) return d||0; if(el.value==='') return d||0; var v=parseFloat(el.value); return isNaN(v)?(d||0):v; }
+function splitRent(total, gross){
+  // 부부 합산 1,000만원 한도, 공제율 높은 쪽에 먼저 배분
+  var lim=Math.min(total,1000);
+  var rateH = gross.h<=5500?0.17:0.15, rateW = gross.w<=5500?0.17:0.15;
+  var hElig = gross.h<=8000, wElig = gross.w<=8000;
+  var h=0,w=0;
+  if(!hElig && !wElig) return {h:0,w:0};
+  if(hElig && !wElig){ h=lim; }
+  else if(!hElig && wElig){ w=lim; }
+  else if(rateW>rateH){ w=lim; }
+  else if(rateH>rateW){ h=lim; }
+  else { var hh=Math.min(total/2,lim/2); h=hh; w=lim-hh; }
+  return {h:h,w:w};
+}
+function judge(){
+  var hG=numOr('hGross',0), wG=numOr('wGross',0);
+  var children=numOr('cChildren',0), parents=numOr('cParents',0);
+  var rent=numOr('cRent',0), rentWho=document.getElementById('cRentWho').value;
+  var med=numOr('cMedical',0), edu=numOr('cEdu',0), don=numOr('cDonation',0);
+  var hCard=numOr('hCard',0), wCard=numOr('wCard',0);
+  var h=marginal(hG), w=marginal(wG);
+  var rows=[];
+  function who(x){ return x==='h'?'<span class="who h">남편</span>':(x==='w'?'<span class="who w">아내</span>':'<span class="who both">각자</span>'); }
+  // 1 자녀 기본공제 + 자녀세액
+  if(children>0){
+    var side = h.rate>w.rate?'h':(w.rate>h.rate?'w':(hG>=wG?'h':'w'));
+    var diff = Math.abs(h.rate-w.rate)*150*children;
+    var reason1 = (h.rate===w.rate) ? '세율이 같아 한도·서류 관리가 편한 쪽. 자녀 1명당 한 곳만 공제.' : '세율이 높은 쪽이 유리'+(diff?' ('+Math.round(diff)+'만원 더)':'')+'.';
+    rows.push(['자녀 기본공제 150만×'+children+'명 + 자녀세액공제', who(side),
+      '한계세율 남편 '+Math.round(h.rate*100)+'% / 아내 '+Math.round(w.rate*100)+'%. '+reason1]);
+  }
+  // 2 부모 부양
+  if(parents>0){
+    var side2 = h.rate>w.rate?'h':(w.rate>h.rate?'w':(hG>=wG?'h':'w'));
+    rows.push(['부모님 기본공제(1명당 150만)+경로우대(70세↑ 100만)', who(side2),
+      '1명당 한 곳만 공제. 형제·자매가 있으면 소득이 가장 높은 사람이 받는 것이 유리. 부모 소득 100만원 이하 확인.']);
+  }
+  // 3 월세
+  if(rent>0){
+    var sr=splitRent(rent,{h:hG,w:wG});
+    var side3 = rentWho==='각자(주말부부)'?'both':(rentWho==='남편'?'h':'w');
+    var note='총급여 8,000만원 이하 무주택 세대주·계약자·전입신고자. ';
+    if(rentWho==='각자(주말부부)'){
+      note+='주말부부는 각자 공제(부부 합산 1,000만원) — 공제율 높은 쪽에 먼저 배분: 남편 '+Math.round(sr.h)+'만·아내 '+Math.round(sr.w)+'만.';
+    } else {
+      var rate = side3==='h'?(hG<=5500?17:15):(wG<=5500?17:15);
+      if((side3==='h'&&hG>8000)||(side3==='w'&&wG>8000)) note+='그러나 이 사람은 총급여 8,000만원 초과로 월세 세액공제 대상이 아닙니다 — 다른 쪽(8,000만 이하)을 계약자·공제자로 검토하세요.';
+      else note+='공제율 '+rate+'%. 계약자가 아니면 공제받을 수 없으므로 계약자 기준으로 판단하세요.';
+    }
+    rows.push(['월세 세액공제 ('+Math.round(rent)+'만원)', who(side3), note]);
+  }
+  // 4 의료비
+  if(med>0){
+    var dH=Math.max(0,med-hG*0.03)*0.15, dW=Math.max(0,med-wG*0.03)*0.15;
+    var side4 = dH>dW?'h':(dW>dH?'w':'both');
+    rows.push(['의료비 세액공제 ('+Math.round(med)+'만원)', who(side4),
+      '총급여 3% 문턱: 남편 '+Math.round(hG*0.03)+'만 / 아내 '+Math.round(wG*0.03)+'만. 예상 공제 남편 '+dH.toFixed(1)+'만·아내 '+dW.toFixed(1)+'만. 결제 명의와 수급자 일치.'+(side4==='both'?' 각자 결제분을 각자 공제.':'')]);
+  }
+  // 5 교육비
+  if(edu>0){
+    var side5 = h.rate>w.rate?'h':(w.rate>h.rate?'w':(children>0?'both':'h'));
+    var note5 = '공제율 15%로 동일. 자녀 1명당 한 곳만 공제하므로 '+(children>0?'자녀 기본공제를 받는 쪽과 맞추면 서류 관리가 편합니다.':'산출세액이 남는 쪽.')+' 한도: 취학전·초중고 300만, 대학생 900만.';
+    rows.push(['교육비 세액공제 ('+Math.round(edu)+'만원)', who(side5), note5]);
+  }
+  // 6 기부금
+  if(don>0){
+    var side6 = h.rate>w.rate?'h':(w.rate>h.rate?'w':(hG>=wG?'h':'w'));
+    rows.push(['기부금 세액공제 ('+Math.round(don)+'만원)', who(side6),
+      '본인이 기부한 것만(일반·특례는 가족 합산 가능). 15%, 1,000만원 초과분 30%. 소득금액 30% 한도가 남은 쪽.']);
+  }
+  // 7 카드
+  if(hCard>0 || wCard>0){
+    rows.push(['신용카드 등 사용액 소득공제', who('both'),
+      '각자 명의 기준, 한도도 개인별. 남편 문턱 '+Math.round(hG*0.25)+'만(사용 '+Math.round(hCard)+'만) / 아내 문턱 '+Math.round(wG*0.25)+'만(사용 '+Math.round(wCard)+'만). 문턱을 넘긴 사람만 추가 공제가 생깁니다.']);
+  }
+  // 8 연금·보험·청약
+  rows.push(['연금저축·IRP', who('both'), '각자 연 900만원 한도(연금저축 600+IRP 300). 둘 다 채우면 16.5%(총급여 5,500만 이하)·13.2%로 각각 절세. 한 사람에게 몰아도 한도가 늘지 않습니다.']);
+  rows.push(['보장성보험료·주택청약·주담대', who('both'), '보험료는 계약자(납부자) 기준, 청약·주담대는 세대주·명의자 기준. 중복공제만 피하면 각자 본인 것만 공제받습니다.']);
+
+  document.getElementById('judgeResult').style.display='block';
+  var kpi='<div class="tip"><b>한계세율:</b> 남편 약 '+Math.round(h.rate*100)+'% (추정 과세표준 '+Math.round(h.taxable)+'만원) · 아내 약 '+Math.round(w.rate*100)+'% (추정 과세표준 '+Math.round(w.taxable)+'만원). 소득공제(기본·추가·교육·의료 등)는 세율이 높은 쪽, 세액공제는 항목별 한도·문턱이 남은 쪽이 유리합니다.</div>';
+  document.getElementById('judgeKpi').innerHTML=kpi;
+  var tb='<thead><tr><th style="width:30%">공제 항목</th><th style="width:12%">유리한 쪽</th><th>이유·방법</th></tr></thead><tbody>';
+  rows.forEach(function(r){ tb+='<tr><td class="b">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'; });
+  tb+='</tbody>';
+  document.getElementById('judgeTable').innerHTML=tb;
+  document.getElementById('judgeMsg').innerHTML='<div class="flag"><b>중복공제 금지</b> — 자녀·부모님 기본공제, 월세, 의료비·교육비를 부부가 두 번 공제하면 경정으로 추징됩니다. 이 판정 결과를 회사 제출 전에 배우자와 확인하십시오.</div>';
+  // 저장
+  var data={hGross:hG,wGross:wG,children:children,parents:parents,rent:rent,rentWho:rentWho,med:med,edu:edu,don:don,hCard:hCard,wCard:wCard};
+  try{ localStorage.setItem(CKEY, JSON.stringify(data)); }catch(e){}
+}
+function collectC(){
+  return {hGross:document.getElementById('hGross').value,wGross:document.getElementById('wGross').value,
+    children:document.getElementById('cChildren').value,parents:document.getElementById('cParents').value,
+    rent:document.getElementById('cRent').value,rentWho:document.getElementById('cRentWho').value,
+    med:document.getElementById('cMedical').value,edu:document.getElementById('cEdu').value,don:document.getElementById('cDonation').value,
+    hCard:document.getElementById('hCard').value,wCard:document.getElementById('wCard').value};
+}
+document.getElementById('judgeBtn').addEventListener('click', judge);
+document.getElementById('resetJudge').addEventListener('click', function(){
+  document.getElementById('hGross').value=''; document.getElementById('wGross').value='';
+  document.getElementById('cChildren').value='1'; document.getElementById('cParents').value='0';
+  document.getElementById('cRent').value=''; document.getElementById('cMedical').value='';
+  document.getElementById('cEdu').value=''; document.getElementById('cDonation').value='';
+  document.getElementById('hCard').value=''; document.getElementById('wCard').value='';
+  document.getElementById('cRentWho').selectedIndex=0;
+  document.getElementById('judgeResult').style.display='none';
+  try{ localStorage.removeItem(CKEY); }catch(e){}
+});
+(function(){
+  try{ var raw=localStorage.getItem(CKEY); if(raw){ var d=JSON.parse(raw);
+    document.getElementById('hGross').value=d.hGross||''; document.getElementById('wGross').value=d.wGross||'';
+    document.getElementById('cChildren').value=(d.children===0?0:(d.children||1)); document.getElementById('cParents').value=d.parents||0;
+    document.getElementById('cRent').value=d.rent||''; document.getElementById('cRentWho').value=d.rentWho||'남편';
+    document.getElementById('cMedical').value=d.med||''; document.getElementById('cEdu').value=d.edu||''; document.getElementById('cDonation').value=d.don||'';
+    document.getElementById('hCard').value=d.hCard||''; document.getElementById('wCard').value=d.wCard||'';
+    if(d.hGross!==undefined && d.hGross!=='' ) judge();
+  } }catch(e){}
+})();
+
+renderList();
+window.__check={ITEMS:ITEMS, state:state, judge:judge, marginal:marginal, splitRent:splitRent};
+})();
+</script>
+</body>
+</html>
