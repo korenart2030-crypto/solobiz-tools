@@ -1,8 +1,12 @@
 /* ============================================================
    korenart.kr 수익화 렌더러 (monetize.js)
    ------------------------------------------------------------
-   · 광고 자리  : <div data-mz-ad="in-article"></div>  (공개 페이지만)
-   · 도구 카드  : <div data-mz-aff="auto"></div>       (책·상품 상세 끝)
+   · 상단 슬림 노출형 : 애드센스 1개 ([data-mz-ad] / top-slim) — 페이지 종류별 자동 배치
+       · 상품 상세 /store/p/{lang}/*.html : 구매·체험판 버튼 바로 아래, 설명 본문(.section) 직전
+       · 목록(스토어 메인·언어별·무료·샘플·리더 허브) : 상단 스트립(.mz-topstrip)
+       · 리더 /read/* : 본문 맨 위(상단 바 아래, 첫 화면)
+   · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 그 외=Amazon(solobiztools-20)
+       · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html 에 자동 렌더
    · 미리보기 잠금 : /read/{slug}/index.html 앞 20% 무료 → 이후 잠금 모달 + 바로 구매
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
@@ -47,14 +51,20 @@
       c.adsAllowed = true; c.affAllowed = true;
       return c;
     }
+    /* 리더 허브(/read/) — 스토어 목록과 같은 구조(상단 슬림 노출형 + 하단 클릭형 추천 도구) */
+    if (/^\/read\/(?:index\.html)?$/.test(path)) {
+      c.page = "list"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read";
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
-         한국어 쿠팡 링크가 나오지 않게 ja/en/zh는 해당 언어 설정(Amazon.co.jp 등)만 쓴다 */
+         한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
-      /* 무료 3종만 광고 허용 — 유료 본품 리더와 회원 도서관에는 절대 넣지 않습니다 */
-      c.adsAllowed = /^free-/.test(m[1]);
-      c.affAllowed = !/^free-/.test(m[1]);            /* 유료 본품 끝 = 도구 카드만 */
+      /* 공개 리더 페이지: 상단 슬림 노출형 1개 + 하단 클릭형 추천 도구 1개 (회원 도서관 /store/members 만 제외) */
+      c.adsAllowed = true;
+      c.affAllowed = true;
       return c;
     }
     return c;
@@ -125,6 +135,14 @@
   var CSS = [
     ".mz-ad{max-width:900px;margin:26px auto;padding:0 16px;text-align:center;line-height:0}",
     ".mz-ad ins{display:block}",
+    /* 상단 슬림 노출 배너 — 페이지를 열자마자 보이는 얇은 가로형 1개 */
+    ".mz-ad--slim{max-width:970px;margin:10px auto 14px;padding:0 16px;text-align:center;line-height:0}",
+    ".pdone__body .mz-ad--slim{max-width:100%;margin:12px 0 16px;padding:0}",
+    ".wrap.mz-topstrip{padding-top:4px;padding-bottom:2px}",
+    ".mz-topstrip .mz-ad--slim{max-width:100%;margin:0;padding:0}",
+    ".mz-affwrap{margin-top:26px;margin-bottom:8px}",
+    ".mz-aff--bottom{margin:0;box-sizing:border-box;width:100%}",
+    ".mz-gate-inline{box-sizing:border-box}",
     /* 추천 도구 카드 — 선명한 포인트 컬러(고대비 CTA·강조 테두리·'추천' 배지) */
     ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:1.5px solid #F59E0B;border-radius:12px;",
     "  background:linear-gradient(180deg,#FFF9EC 0%,#FFEFD0 100%);box-shadow:0 3px 14px rgba(245,158,11,.20);",
@@ -240,55 +258,130 @@
     document.head.appendChild(st);
   }
 
-  /* ---------- 2. 애드센스 ---------- */
-  function mountAds() {
+  /* ---------- 2. 애드센스 — 상단 슬림 노출 배너 1개 ----------
+     페이지 종류마다 노출 자리를 '상단 슬림 1개'로 모은다(하단은 클릭형 추천 도구만).
+     · 상품 상세: 구매·체험판 버튼 바로 아래, 설명 본문(.section) 시작 직전
+     · 목록(스토어 메인·언어별·무료·샘플·리더 허브): 상단 스트립(.mz-topstrip)
+     · 리더(/read/*): 본문 맨 위(상단 바 바로 아래, 첫 화면)
+     기존 HTML에 남아 있는 하단 광고 자리(in-article/list-bottom)는 여기서 정리한다. */
+  function placeAdSlot() {
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-ad]"));
-    if (!nodes.length) return;
+    var node = null;
+
+    if (C.page === "product") {
+      var body = document.querySelector(".pdone__body");
+      var firstSec = body ? body.querySelector(".section") : null;
+      node = nodes.shift() || null;
+      if (!node) { node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim"); }
+      nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+      node.setAttribute("data-mz-ad", "top-slim");
+      if (firstSec && firstSec.parentNode) firstSec.parentNode.insertBefore(node, firstSec);
+      else if (body) body.insertBefore(node, body.firstChild);
+      return node;
+    }
+
+    if (C.page === "list") {
+      nodes.forEach(function (n) {
+        var inTop = !!(n.closest && n.closest(".mz-topstrip"));
+        if (inTop && !node) { node = n; n.setAttribute("data-mz-ad", "top-slim"); }
+        else if (n.parentNode) n.parentNode.removeChild(n);
+      });
+      if (!node) {
+        node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
+        var strip = document.querySelector(".mz-topstrip");
+        if (strip) strip.insertBefore(node, strip.firstChild);
+        else {
+          var lm = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+          lm.insertBefore(node, lm.firstChild);
+        }
+      }
+      return node;
+    }
+
+    if (C.page === "read") {
+      nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+      node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
+      var main = document.querySelector("main");
+      if (main) main.insertBefore(node, main.firstChild);
+      else {
+        var hero = document.querySelector("section.hero");
+        var wrap = document.querySelector(".wrap");
+        if (hero && hero.parentNode) hero.parentNode.insertBefore(node, hero);
+        else if (wrap) wrap.insertBefore(node, wrap.firstChild);
+        else document.body.insertBefore(node, document.body.firstChild);
+      }
+      /* 해시(#섹션)로 첫 화면이 본문 쪽으로 스크롤되는 리더에서도 상단 슬림 배너가 바로 보이게
+         — 사용자가 직접 스크롤하기 전에만 맨 위로 되돌린다 */
+      var touched = false;
+      function markTouched() { touched = true; }
+      window.addEventListener("wheel", markTouched, { passive: true, once: true });
+      window.addEventListener("touchmove", markTouched, { passive: true, once: true });
+      window.addEventListener("keydown", markTouched, { once: true });
+      [80, 280, 600].forEach(function (ms) {
+        setTimeout(function () {
+          if (!touched && window.scrollY > 0 && window.scrollY < 600) { try { window.scrollTo(0, 0); } catch (e) {} }
+        }, ms);
+      });
+      return node;
+    }
+
+    /* 그 밖의 페이지(회원 도서관·안내 페이지 등) = 광고 없음 */
+    nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+    return null;
+  }
+
+  function mountAds() {
+    var node = placeAdSlot();
+    if (!node) return;
     var cfg = M.adsense || {};
     var client = (cfg.client || "").trim();
     var slots = cfg.slots || {};
+    var key = node.getAttribute("data-mz-ad") || "top-slim";
+    var slot = (slots[key] || slots["in-article"] || "").trim();
 
-    /* 공개 페이지가 아니거나 게시자 ID 가 없으면 자리를 통째로 지운다(빈 박스 0) */
-    if (!C.adsAllowed || !/^ca-pub-\d+$/.test(client)) {
-      nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+    /* 공개 페이지가 아니거나 게시자 ID·광고 단위가 없으면 자리를 통째로 지운다(빈 박스 0) */
+    if (!C.adsAllowed || !/^ca-pub-\d+$/.test(client) || !slot) {
+      node.parentNode && node.parentNode.removeChild(node);
       return;
     }
     if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
       loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
         encodeURIComponent(client), { crossorigin: "anonymous" });
     }
-    nodes.forEach(function (node) {
-      var key = node.getAttribute("data-mz-ad") || "in-article";
-      var slot = (slots[key] || "").trim();
-      if (!slot) { node.parentNode && node.parentNode.removeChild(node); return; }  /* 광고 단위 미입력 → 숨김 */
-      node.className = (node.className ? node.className + " " : "") + "mz-ad";
-      var ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.setAttribute("data-ad-client", client);
-      ins.setAttribute("data-ad-slot", slot);
-      ins.setAttribute("data-ad-format", "auto");
-      ins.setAttribute("data-full-width-responsive", "true");
-      node.appendChild(ins);
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-      /* 광고가 안 채워지면(unfilled) 곧바로 자리를 접는다 — 빈 공간이 남지 않게 */
-      (function () {
-        var closed = false;
-        function collapse() {
-          if (closed) return; closed = true;
-          node.style.display = "none";
-        }
-        function check() {
-          if (ins.getAttribute("data-ad-status") === "unfilled") collapse();
-        }
-        if (window.MutationObserver) {
-          new MutationObserver(check).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
-        }
-        setTimeout(function () {
-          if (ins.getAttribute("data-ad-status") === "unfilled" || !ins.querySelector("iframe")) collapse();
-        }, 4000);
-      })();
-    });
+    var slim = key === "top-slim";
+    node.className = (node.className ? node.className + " " : "") + "mz-ad mz-ad--slim mz-ad--top";
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", client);
+    ins.setAttribute("data-ad-slot", slot);
+    ins.setAttribute("data-ad-format", slim ? "horizontal" : "auto");
+    if (!slim) ins.setAttribute("data-full-width-responsive", "true");
+    node.appendChild(ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    /* 광고가 안 채워지면(unfilled) 곧바로 자리를 접는다 — 빈 공간이 남지 않게 */
+    (function (host, ad) {
+      var closed = false;
+      function collapse() {
+        if (closed) return; closed = true;
+        host.style.display = "none";
+        host.setAttribute("data-mz-state", "collapsed");
+      }
+      function check() {
+        var st = ad.getAttribute("data-ad-status");
+        if (st === "unfilled") collapse();
+        else if (st === "filled") host.setAttribute("data-mz-state", "filled");
+      }
+      if (window.MutationObserver) {
+        new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
+      }
+      setTimeout(function () {
+        check();
+        if (closed) return;
+        if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
+        else host.setAttribute("data-mz-state", "filled");
+      }, 4000);
+    })(node, ins);
   }
 
   /* ---------- 3. 주제별 도구 카드 ---------- */
@@ -311,18 +404,22 @@
 
     items.forEach(function (it) {
       if (!it || !it.q) return;
-      var url, paid = false;
+      var url, paid = false, store;
       if (lang === "ko") {
         url = "https://www.coupang.com/np/search?q=" + encodeURIComponent(it.q);
         if (/^AF[0-9A-Za-z]+$/.test(cAf)) { url += "&lptag=" + encodeURIComponent(cAf); paid = true; }
-      } else if (lang === "ja") {
+        store = "쿠팡";
+      } else if (lang === "ja" && jpTag) {
         url = "https://www.amazon.co.jp/s?k=" + encodeURIComponent(it.q);
-        if (jpTag) { url += "&tag=" + encodeURIComponent(jpTag); paid = true; }
+        url += "&tag=" + encodeURIComponent(jpTag); paid = true;
+        store = "Amazon.co.jp";
       } else {
+        /* 일본어(jpTag)가 비어 있으면 글로벌 Amazon.com + usTag(solobiztools-20)로 연결 — 한국어 외 전 언어 공통 */
         url = "https://www.amazon.com/s?k=" + encodeURIComponent(it.q);
         if (usTag) { url += "&tag=" + encodeURIComponent(usTag); paid = true; }
+        store = "Amazon.com";
       }
-      out.push({ label: it.label, url: url, paid: paid, store: lang === "ko" ? "쿠팡" : (lang === "ja" ? "Amazon.co.jp" : "Amazon.com") });
+      out.push({ label: it.label, url: url, paid: paid, store: store });
     });
     return out;
   }
@@ -341,6 +438,21 @@
   }
   function mountAff() {
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-aff]"));
+    /* 리더(/read/*)에 하단 추천 도구 자리가 아직 없으면 본문 맨 끝(마지막 장 끝)에 만든다 */
+    if (C.page === "read" && !nodes.length) {
+      var nn = document.createElement("div");
+      nn.setAttribute("data-mz-aff", "auto");
+      var secs = document.querySelectorAll("main section.page, main section.sec, main section.ch");
+      var lastSec = secs.length ? secs[secs.length - 1] : null;
+      if (lastSec) lastSec.appendChild(nn);
+      else {
+        var rhost = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+        var rfoot = null;
+        for (var ri = 0; ri < rhost.children.length; ri++) if (rhost.children[ri].tagName === "FOOTER") { rfoot = rhost.children[ri]; break; }
+        if (rfoot) rhost.insertBefore(nn, rfoot); else rhost.appendChild(nn);
+      }
+      nodes = [nn];
+    }
     if (!nodes.length) return;
     if (!C.affAllowed || (!C.slug && !C.topic)) {
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
@@ -360,6 +472,12 @@
       ja: "この資料と一緒に使う道具",
       zh: "配套实用工具"
     };
+    var headsList = {
+      ko: "함께 쓰면 좋은 실용 도구",
+      en: "Handy tools that go with our kits",
+      ja: "一緒に使うと便利な道具",
+      zh: "配套实用工具"
+    };
     var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦" };
     var notes = {
       ko: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
@@ -370,13 +488,20 @@
     var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具" };
 
     nodes.forEach(function (node) {
-      var top = node.getAttribute("data-mz-aff") === "top";   /* 목록 상단 1줄 바 */
+      var isTop = node.getAttribute("data-mz-aff") === "top";   /* (예전) 목록 상단 1줄 바 */
+      /* 목록 페이지에 예전 상단 자리가 남아 있으면 맨 아래로 내린다 — 상단에는 노출형만 */
+      if (isTop && C.page === "list") {
+        var lhost = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+        if (node.parentNode !== lhost) lhost.appendChild(node);
+      }
       var payCount = 0;
-      var wrap = text("div", top ? "mz-aff mz-aff--top" : "mz-aff");
-      wrap.appendChild(text(top ? "span" : "p", "mz-aff__h",
-        '<span class="mz-aff__badge">' + (badges[C.lang] || badges.ko) + "</span> " + (heads[C.lang] || heads.ko)));
+      var cls = "mz-aff" + (isTop && C.page !== "list" ? " mz-aff--top" : "") + (C.page === "list" ? " mz-aff--bottom" : "");
+      var wrap = text("div", cls);
+      var head = C.page === "list" ? (headsList[C.lang] || headsList.ko) : (heads[C.lang] || heads.ko);
+      wrap.appendChild(text("p", "mz-aff__h",
+        '<span class="mz-aff__badge">' + (badges[C.lang] || badges.ko) + "</span> " + head));
 
-      var row = text(top ? "span" : "span", "mz-aff__row");
+      var row = text("span", "mz-aff__row");
       function addLink(label, url, paid, store) {
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = paid ? "noopener sponsored" : "noopener";

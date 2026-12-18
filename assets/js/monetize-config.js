@@ -17,8 +17,9 @@ window.MONETIZE = {
        비어 있으면 광고 자리는 화면에서 통째로 사라집니다(빈 박스가 남지 않음).
        예: "in-article": "1234567890" */
     slots: {
-      "in-article": "2322607975",   /* 상품 페이지·목록 아래쪽 */
-      "list-bottom": "1009526306"   /* 목록/무료 페이지 맨 아래 */
+      "top-slim": "2322607975",    /* 상단 슬림 노출 배너 — 상품 상세·목록·리더 상단 (기존 in-article 단위 재사용) */
+      "in-article": "2322607975",   /* (예비) 같은 광고 단위 */
+      "list-bottom": "1009526306"   /* (예비) */
     }
   },
 
@@ -31,7 +32,8 @@ window.MONETIZE = {
   },
   amazon: {
     /* Amazon Associates 태그. 예: solobiztools-20 (US) / korenart-22 (JP)
-       US Associates 공식 태그: solobiztools-20 (2026-12-18 발급) — 영어권·중문권 Amazon.com 링크에 tag= 로 붙습니다. */
+       US Associates 공식 태그: solobiztools-20 (2026-12-18 발급) — 한국어 외 전 언어(영어·일본어·중문) 링크에 tag= 로 붙습니다.
+       jpTag(Amazon.co.jp 전용 태그)가 비어 있으면 일본어도 글로벌 Amazon.com + usTag 로 연결합니다. */
     usTag: "solobiztools-20",
     jpTag: ""
   },
@@ -103,7 +105,7 @@ window.MONETIZE = {
       focus:    [{ label: "뽀모도로 타이머", q: "타이머 시계" }, { label: "소음 차단 이어플러그", q: "이어플러그" }],
       mind:     [{ label: "기록용 노트", q: "만년필 노트" }, { label: "디퓨저", q: "아로마 디퓨저" }],
       /* 목록 페이지(메인·분류·무료·샘플) 상단 1줄 바 — 인기 범용 도구 3개 */
-      "default": [{ label: "12자리 계산기", q: "12자리 계산기" }, { label: "무선 마우스", q: "무선 마우스" }, { label: "USB-C 충전기", q: "USB C 충전기" }]
+      "default": [{ label: "12자리 계산기", q: "12자리 계산기" }, { label: "무선 마우스", q: "무선 마우스" }, { label: "USB-C 충전기", q: "USB C 충전기" }, { label: "보조배터리", q: "보조배터리 20000mAh" }]
     },
     en: {
       exam:     [{ label: "Scientific calculator", q: "scientific calculator" }, { label: "Analog exam watch", q: "analog watch for exams" }],
@@ -131,7 +133,7 @@ window.MONETIZE = {
       game:     [{ label: "Go board set", q: "go board game set" }, { label: "Poker chip set", q: "poker chip set" }],
       focus:    [{ label: "Pomodoro timer", q: "pomodoro timer" }, { label: "Noise-reducing earplugs", q: "noise reducing earplugs" }],
       mind:     [{ label: "Journal notebook", q: "hardcover journal notebook" }, { label: "Essential oil diffuser", q: "essential oil diffuser" }],
-      "default": [{ label: "12-digit calculator", q: "12 digit calculator" }, { label: "Wireless mouse", q: "wireless mouse" }, { label: "USB-C charger", q: "usb c charger" }]
+      "default": [{ label: "12-digit calculator", q: "12 digit calculator" }, { label: "Wireless mouse", q: "wireless mouse" }, { label: "USB-C charger", q: "usb c charger" }, { label: "Portable charger", q: "portable charger power bank" }]
     },
     ja: {
       exam:     [{ label: "関数電卓", q: "関数電卓" }, { label: "試験用アナログ腕時計", q: "試験用 アナログ腕時計" }],
@@ -158,7 +160,7 @@ window.MONETIZE = {
       game:     [{ label: "囲碁セット", q: "囲碁 セット" }, { label: "ポーカーセット", q: "ポーカー チップ セット" }],
       focus:    [{ label: "ポモドーロタイマー", q: "タイマー 勉強" }, { label: "耳栓", q: "耳栓 集中" }],
       mind:     [{ label: "ジャーナルノート", q: "ジャーナル ノート" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
-      "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }]
+      "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }, { label: "モバイルバッテリー", q: "モバイルバッテリー" }]
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
     zh: {
@@ -183,7 +185,7 @@ window.MONETIZE = {
       game:     [{ label: "围棋套装", q: "go board game set" }, { label: "扑克筹码套装", q: "poker chip set" }],
       focus:    [{ label: "番茄钟", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
       mind:     [{ label: "手账本", q: "hardcover journal notebook" }, { label: "香薰机", q: "essential oil diffuser" }],
-      "default": [{ label: "12位计算器", q: "12 digit calculator" }, { label: "无线鼠标", q: "wireless mouse" }, { label: "USB-C 充电器", q: "usb c charger" }]
+      "default": [{ label: "12位计算器", q: "12 digit calculator" }, { label: "无线鼠标", q: "wireless mouse" }, { label: "USB-C 充电器", q: "usb c charger" }, { label: "移动电源", q: "portable charger power bank" }]
     }
   },
 
