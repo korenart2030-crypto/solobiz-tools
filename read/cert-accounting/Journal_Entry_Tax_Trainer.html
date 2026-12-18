@@ -1,0 +1,3365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>빈출 분개 60제 · 세무·회계 계산기 5종 · KORENART PRESS</title>
+<style>
+:root{
+  --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#fff; --rule:#DED6C6;
+  --accent:#1F5A8E; --accent2:#E4EDF5; --teal:#0E5C51; --teal2:#E3EFEC;
+  --red:#8E2F2F; --red2:#F7E6E3; --gold:#B0741E; --gold2:#FBF1DE; --muted:#6B6558; --navy:#101725;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:14px 14px 36px}
+h1,h2,h3{margin:0;line-height:1.35}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:700;min-height:46px}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.dark{background:var(--navy)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#F6F2E8;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar .t{font-weight:800;font-size:.95rem}
+.topbar .p{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.13);padding:5px 11px;border-radius:8px;font-size:.85rem}
+.hero{background:linear-gradient(160deg,#0D1725,#173550);color:#F7F3E9;border-radius:16px;padding:20px 18px;margin:6px 0 14px}
+.hero h1{font-size:1.3rem;font-weight:900}
+.hero p{margin:8px 0 0;color:#CBD6E2;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:800;font-size:.9rem}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:700;font-size:.88rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);line-height:1.7}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:.82rem;color:var(--muted)}
+.badge{background:var(--accent2);color:var(--accent);font-weight:800;border-radius:6px;padding:3px 9px;font-size:.78rem}
+.badge.teal{background:var(--teal2);color:var(--teal)}
+.badge.gold{background:var(--gold2);color:var(--gold)}
+.qtext{font-size:1.03rem;font-weight:700;margin:4px 0 12px;line-height:1.65}
+.picksec{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:12px;margin:0 0 12px}
+.picksec h3{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.picksec .hint{font-weight:400;font-size:.78rem}
+.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:8px;background:#FCFAF4;border:1.5px solid var(--rule);border-radius:10px;
+  padding:10px 11px;text-align:left;min-height:46px;font-size:.92rem;line-height:1.45}
+.opt .n{flex:0 0 22px;height:22px;border-radius:50%;background:#EFEADF;color:var(--ink2);font-weight:800;
+  font-size:.74rem;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--accent);background:var(--accent2)}
+.opt.sel .n{background:var(--accent);color:#fff}
+.opt.ok{border-color:var(--teal);background:var(--teal2)}
+.opt.ok .n{background:var(--teal);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red2)}
+.opt.no .n{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.foot{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(252,250,244,0),var(--paper) 40%);
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px}
+.foot .btn{flex:1}
+.sol{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;margin:14px 0}
+.sol .verdict{font-weight:900;font-size:1.05rem;margin-bottom:8px}
+.sol .verdict.ok{color:var(--teal)}
+.sol .verdict.no{color:var(--red)}
+.lines{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.lines th,.lines td{padding:8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.lines th{background:#FAF6EC;color:var(--muted);font-size:.78rem}
+.lines td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cls{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent2);
+  padding:1px 7px;border-radius:999px;margin-left:4px}
+.fb{display:grid;gap:8px;margin:8px 0}
+.fbrow{background:#FBF8EF;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:.86rem}
+.fbrow b{color:var(--ink)}
+.fbrow .good{color:var(--teal);font-weight:800}
+.fbrow .bad{color:var(--red);font-weight:800}
+.why{font-size:.92rem;line-height:1.7}
+.trap{background:var(--gold2);border-left:3px solid var(--gold);padding:10px 12px;border-radius:6px;
+  font-size:.88rem;margin-top:10px;line-height:1.6}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--navy);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:.85rem;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.sumcard{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px}
+.sumcard h3{font-size:1rem;margin-bottom:8px}
+/* calculators */
+.calc{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin:0 0 16px}
+.calc h3{font-size:1.02rem;margin-bottom:4px}
+.calc .formula{font-size:.8rem;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:700}
+.field input,.field select{padding:10px 12px;border:1.5px solid var(--rule);border-radius:8px;font:inherit;font-size:.95rem;
+  background:#FCFAF4;width:100%;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fields{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.out{background:var(--accent2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.out .line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #c7d6e4}
+.out .line:last-child{border-bottom:none;font-weight:800;color:var(--accent)}
+.out .line span:last-child{font-variant-numeric:tabular-nums}
+.out .rule{font-size:.8rem;color:var(--muted);margin-top:4px}
+table.dep{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+table.dep th,table.dep td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:right}
+table.dep th:first-child,table.dep td:first-child{text-align:left}
+table.dep th{background:#FAF6EC;color:var(--muted);font-size:.74rem}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .fields,.fields.three{grid-template-columns:1fr}
+}
+@media(min-width:700px){
+  .opts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" style="display:none">
+  <div class="t" id="topTitle">트레이너</div>
+  <div class="p" id="progress">0 / 0</div>
+</div>
+
+<div class="wrap" id="home">
+  <div class="hero">
+    <h1>빈출 분개 60제 + 세무·회계 계산기 5종</h1>
+    <p>차변·대변 계정과목과 금액을 고르면 즉시 정답·해설·계정 분류를 보여 줍니다. 계산기는 부가가치세·공통매입 안분·감가상각·퇴직급여충당부채·대손충당금을 검산합니다.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabJournal">분개 60제</button>
+    <button class="tab" id="tabCalc">계산기 5종</button>
+  </div>
+
+  <div id="journalHome">
+    <div class="chips" id="catChips">
+      <button class="chip on" data-cat="all">전체 60</button>
+      <button class="chip" data-cat="일반">일반 25</button>
+      <button class="chip" data-cat="부가가치세">부가가치세 15</button>
+      <button class="chip" data-cat="결산">결산 12</button>
+      <button class="chip" data-cat="원천·원가">원천·원가 8</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button class="btn wide" id="startBtn">전체 60문제 시작</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="wrongBtn" style="flex:1">틀린 문제만</button>
+      <button class="btn ghost" id="resetBtn" style="flex:1">기록 초기화</button>
+    </div>
+    <h2 style="font-size:1.05rem;margin:22px 0 8px">푸는 방법</h2>
+    <ul class="note" style="padding-left:20px">
+      <li><b>차변의 주계정 · 대변의 주계정 · 금액(차변 합계 = 대변 합계)</b>을 차례로 고릅니다.</li>
+      <li>정답을 확인하면 <b>전체 분개(부가세·예수금 등 모든 줄)</b>와 해설, 함정, 계정 분류가 열립니다.</li>
+      <li>계정 분류는 ‘자산 · 부채 · 자본 · 수익 · 비용’과 정상잔액 방향을 보여 줍니다.</li>
+      <li>기록은 이 브라우저에 저장됩니다(창을 닫아도 유지).</li>
+    </ul>
+    <p class="note" style="margin-top:16px">모든 분개는 차변 합계 = 대변 합계를 검산했고, 계산기는 파이썬 기준값과 대조 검증했습니다. · KORENART PRESS</p>
+  </div>
+
+  <div id="calcHome" class="hide">
+    <!-- 1. 부가가치세 -->
+    <div class="calc" id="calcVat">
+      <h3>① 부가가치세 계산기</h3>
+      <div class="formula">세액 = 사사오입(공급가액 × 10%) · 합계에서 공급가액 = 사사오입(합계 ÷ 1.1) · 납부세액 = 매출세액 − 공제 매입세액 − 예정신고납부세액 + 가산세</div>
+      <div class="fields three">
+        <div class="field"><label for="vatSupply">공급가액 (원)</label><input id="vatSupply" type="number" inputmode="numeric" value="1000000"></div>
+        <div class="field"><label for="vatTotal">부가세 포함 합계 (원)</label><input id="vatTotal" type="number" inputmode="numeric" value="1100000"></div>
+        <div class="field"><label for="vatPaySales">과세매출 공급가액 (납부세액용)</label><input id="vatPaySales" type="number" inputmode="numeric" value="50000000"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>공급가액 → 세액</span><span id="vatTax">—</span></div>
+        <div class="line"><span>공급가액 → 합계</span><span id="vatSum">—</span></div>
+        <div class="line"><span>합계 → 공급가액 / 세액</span><span id="vatRev">—</span></div>
+      </div>
+      <div class="fields three" style="margin-top:10px">
+        <div class="field"><label for="vatPayInput">공제 매입세액 (원)</label><input id="vatPayInput" type="number" inputmode="numeric" value="3000000"></div>
+        <div class="field"><label for="vatPayPre">예정신고납부세액 (원)</label><input id="vatPayPre" type="number" inputmode="numeric" value="1000000"></div>
+        <div class="field"><label for="vatPayPen">가산세 (원)</label><input id="vatPayPen" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>매출세액</span><span id="vatOut">—</span></div>
+        <div class="line"><span>납부(환급)세액</span><span id="vatPay">—</span></div>
+      </div>
+    </div>
+
+    <!-- 2. 공통매입세액 안분 -->
+    <div class="calc" id="calcApportion">
+      <h3>② 공통매입세액 안분 계산기</h3>
+      <div class="formula">불공제액 = 사사오입(공통매입세액 × 면세공급가액 ÷ 총공급가액) · 공통매입세액 5만 원 미만 → 전액 공제 · 면세비율 5% 미만이고 공통매입세액 500만 원 미만 → 전액 공제</div>
+      <div class="fields three">
+        <div class="field"><label for="apCommon">공통매입세액 (원)</label><input id="apCommon" type="number" inputmode="numeric" value="400000"></div>
+        <div class="field"><label for="apTaxable">과세공급가액 (원)</label><input id="apTaxable" type="number" inputmode="numeric" value="120000000"></div>
+        <div class="field"><label for="apExempt">면세공급가액 (원)</label><input id="apExempt" type="number" inputmode="numeric" value="30000000"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>면세비율</span><span id="apRatio">—</span></div>
+        <div class="line"><span>불공제 매입세액</span><span id="apNon">—</span></div>
+        <div class="line"><span>공제 매입세액</span><span id="apDeduct">—</span></div>
+        <div class="rule" id="apRule"></div>
+      </div>
+    </div>
+
+    <!-- 3. 감가상각 -->
+    <div class="calc" id="calcDep">
+      <h3>③ 감가상각 계산기 (정액법 · 정률법)</h3>
+      <div class="formula">정액법: (취득원가 − 잔존가치) ÷ 내용연수 · 정률법: 기초 장부가액 × 상각률, 상각률 = 1 − (잔존가치 ÷ 취득원가)^(1 ÷ 내용연수)</div>
+      <div class="fields">
+        <div class="field"><label for="depMethod">방법</label>
+          <select id="depMethod"><option value="straight">정액법</option><option value="declining">정률법</option></select></div>
+        <div class="field"><label for="depLife">내용연수 (년)</label><input id="depLife" type="number" inputmode="numeric" value="5"></div>
+        <div class="field"><label for="depCost">취득원가 (원)</label><input id="depCost" type="number" inputmode="numeric" value="10000000"></div>
+        <div class="field"><label for="depResidual">잔존가치 (원)</label><input id="depResidual" type="number" inputmode="numeric" value="1000000"></div>
+        <div class="field"><label for="depRate">정률법 상각률 (%, 비우면 자동 계산)</label><input id="depRate" type="number" step="0.0001" inputmode="decimal" placeholder="자동"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>1년차 감가상각비</span><span id="depAnnual">—</span></div>
+        <div class="line"><span>적용 상각률</span><span id="depRateOut">—</span></div>
+      </div>
+      <table class="dep" id="depTable"><thead><tr><th>연차</th><th>기초 장부가액</th><th>감가상각비</th><th>기말 장부가액</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- 4. 퇴직급여충당부채 -->
+    <div class="calc" id="calcRet">
+      <h3>④ 퇴직급여충당부채 계산기</h3>
+      <div class="formula">기말 필요액 = 1인당 추계액 × 인원 · 조정 전 잔액 = 전기말 잔액 − 당기 지급액 · 당기 전입액 = 기말 필요액 − 조정 전 잔액 (1인당 추계액 = 1일 평균임금 × 30 × 근속연수)</div>
+      <div class="fields">
+        <div class="field"><label for="retMode">1인당 추계액 입력 방식</label>
+          <select id="retMode"><option value="direct">직접 입력</option><option value="wage">1일 평균임금 × 30 × 근속연수</option></select></div>
+        <div class="field"><label for="retPer">1인당 퇴직금 추계액 (원)</label><input id="retPer" type="number" inputmode="numeric" value="10000000"></div>
+        <div class="field"><label for="retDaily">1일 평균임금 (원, 임금 방식)</label><input id="retDaily" type="number" inputmode="numeric" value="100000"></div>
+        <div class="field"><label for="retYears">근속연수 (년, 임금 방식)</label><input id="retYears" type="number" step="0.1" inputmode="decimal" value="8"></div>
+        <div class="field"><label for="retHead">직원 수 (명)</label><input id="retHead" type="number" inputmode="numeric" value="10"></div>
+        <div class="field"><label for="retOpening">전기말 퇴직급여충당부채 (원)</label><input id="retOpening" type="number" inputmode="numeric" value="70000000"></div>
+        <div class="field"><label for="retPaid">당기 중 퇴직금 지급액 (원)</label><input id="retPaid" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>1인당 추계액</span><span id="retPerOut">—</span></div>
+        <div class="line"><span>기말 필요액</span><span id="retRequired">—</span></div>
+        <div class="line"><span>조정 전 잔액</span><span id="retBefore">—</span></div>
+        <div class="line"><span>당기 전입(환입)액</span><span id="retExpense">—</span></div>
+        <div class="rule" id="retEntry"></div>
+      </div>
+    </div>
+
+    <!-- 5. 대손충당금 -->
+    <div class="calc" id="calcBad">
+      <h3>⑤ 대손충당금 계산기</h3>
+      <div class="formula">기말 필요 대손충당금 = 사사오입(기말 채권 × 대손율) · 조정 전 잔액 = 전기말 충당금 − 대손 확정액 · 당기 대손상각비 = 필요액 − 조정 전 잔액</div>
+      <div class="fields">
+        <div class="field"><label for="bdClosing">기말 외상매출금(채권) (원)</label><input id="bdClosing" type="number" inputmode="numeric" value="50000000"></div>
+        <div class="field"><label for="bdRate">대손율 (%)</label><input id="bdRate" type="number" step="0.01" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="bdOpening">전기말 대손충당금 (원)</label><input id="bdOpening" type="number" inputmode="numeric" value="300000"></div>
+        <div class="field"><label for="bdWritten">당기 대손 확정액 (원)</label><input id="bdWritten" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>기말 필요 대손충당금</span><span id="bdRequired">—</span></div>
+        <div class="line"><span>조정 전 충당금 잔액</span><span id="bdBefore">—</span></div>
+        <div class="line"><span>당기 대손상각비 (음수면 환입)</span><span id="bdExpense">—</span></div>
+        <div class="rule" id="bdEntry"></div>
+      </div>
+      <h3 style="font-size:.95rem;margin-top:16px">참고 — 법인세법 대손충당금 한도</h3>
+      <div class="formula">한도 = max(기말 채권 × 1%, 기말 채권 × 대손실적률), 대손실적률 = 당기 대손금 ÷ 전기말 채권</div>
+      <div class="fields three">
+        <div class="field"><label for="bdBad">당기 대손금 (원)</label><input id="bdBad" type="number" inputmode="numeric" value="0"></div>
+        <div class="field"><label for="bdPrior">전기말 채권 (원)</label><input id="bdPrior" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>1% 한도</span><span id="bdOne">—</span></div>
+        <div class="line"><span>대손실적률 한도</span><span id="bdByRatio">—</span></div>
+        <div class="line"><span>세법상 손금 한도</span><span id="bdLimit">—</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hide" id="quiz">
+  <div class="qmeta" id="qmeta"></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="picksec">
+    <h3>1. 차변의 주계정 <span class="hint">— 늘어난 자산·비용, 줄어든 부채·자본·수익</span></h3>
+    <div class="opts" id="dOpts"></div>
+  </div>
+  <div class="picksec">
+    <h3>2. 대변의 주계정 <span class="hint">— 늘어난 부채·자본·수익, 줄어든 자산·비용</span></h3>
+    <div class="opts" id="cOpts"></div>
+  </div>
+  <div class="picksec">
+    <h3>3. 금액 <span class="hint">— 분개 금액(차변 합계 = 대변 합계)</span></h3>
+    <div class="opts" id="aOpts"></div>
+  </div>
+  <div id="sol"></div>
+  <div class="foot">
+    <button class="btn ghost" id="prevBtn">이전</button>
+    <button class="btn" id="checkBtn">정답 확인</button>
+    <button class="btn ghost" id="nextBtn">다음</button>
+  </div>
+</div>
+
+<div class="wrap hide" id="summary"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+{
+"id": "J01",
+"cat": "일반",
+"topic": "상품 매입(외상)",
+"prompt": "상품 2,000,000원(부가가치세 별도)을 외상으로 매입하고 세금계산서를 받았다. (일반과세자)",
+"debit": "상품",
+"credit": "외상매입금",
+"amount": 2200000,
+"lines": [
+[
+"상품",
+2000000,
+0
+],
+[
+"부가가치세대급금",
+200000,
+0
+],
+[
+"외상매입금",
+0,
+2200000
+]
+],
+"why": "매입 상품은 취득원가(상품)로, 세금계산서의 매입세액은 부가가치세대급금으로 차변에 적는다. 대변 외상매입금은 부가세를 포함한 2,200,000원이다.",
+"trap": "부가가치세대급금을 빼고 상품 2,200,000원 한 줄로 처리하면 매입세액 200,000원을 공제받을 수 없다.",
+"d_opts": [
+"소모품",
+"상품",
+"대손금",
+"재고자산평가손실"
+],
+"c_opts": [
+"유형자산처분이익",
+"미지급비용",
+"외상매입금",
+"부가가치세예수금"
+],
+"amt_opts": [
+2200000,
+200000,
+2000000,
+2400000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J02",
+"cat": "일반",
+"topic": "상품 매입(보통예금)",
+"prompt": "상품 3,000,000원(부가가치세 별도)을 매입하고 대금을 보통예금에서 지급하였다.",
+"debit": "상품",
+"credit": "보통예금",
+"amount": 3300000,
+"lines": [
+[
+"상품",
+3000000,
+0
+],
+[
+"부가가치세대급금",
+300000,
+0
+],
+[
+"보통예금",
+0,
+3300000
+]
+],
+"why": "상품 3,000,000 + 부가가치세대급금 300,000 = 보통예금 3,300,000. 차변 합계와 대변 합계가 같아야 한다.",
+"trap": "부가세 10%는 공급가액 기준이다. 3,100,000원(3,000,000 + 100,000)이 아니라 3,300,000원이다.",
+"d_opts": [
+"대여금",
+"급여",
+"상품",
+"제조경비"
+],
+"c_opts": [
+"미지급비용",
+"예수금",
+"이익잉여금",
+"보통예금"
+],
+"amt_opts": [
+3300000,
+300000,
+3000000,
+2700000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J03",
+"cat": "일반",
+"topic": "상품 매출(외상)",
+"prompt": "상품 5,000,000원(부가가치세 별도)을 외상으로 판매하고 세금계산서를 발급하였다.",
+"debit": "외상매출금",
+"credit": "상품매출",
+"amount": 5500000,
+"lines": [
+[
+"외상매출금",
+5500000,
+0
+],
+[
+"상품매출",
+0,
+5000000
+],
+[
+"부가가치세예수금",
+0,
+500000
+]
+],
+"why": "받을 돈(외상매출금)은 부가세를 포함한 5,500,000원. 수익(상품매출) 5,000,000원과 거래처에서 징수한 부가가치세예수금 500,000원으로 대변을 나눈다.",
+"trap": "상품매출을 5,500,000원으로 잡으면 부가세 500,000원이 수익으로 잡혀 매출 과대계상이 된다.",
+"d_opts": [
+"외상매출금",
+"부가가치세대급금",
+"현금",
+"지급수수료"
+],
+"c_opts": [
+"이익잉여금",
+"유형자산처분이익",
+"퇴직급여충당부채",
+"상품매출"
+],
+"amt_opts": [
+5500000,
+4500000,
+5000000,
+500000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J04",
+"cat": "일반",
+"topic": "상품 매출(보통예금)",
+"prompt": "상품 2,000,000원(부가가치세 별도)을 판매하고 대금을 보통예금으로 받았다.",
+"debit": "보통예금",
+"credit": "상품매출",
+"amount": 2200000,
+"lines": [
+[
+"보통예금",
+2200000,
+0
+],
+[
+"상품매출",
+0,
+2000000
+],
+[
+"부가가치세예수금",
+0,
+200000
+]
+],
+"why": "입금액 2,200,000원 중 200,000원은 나중에 세무서에 낼 부가가치세(부가가치세예수금)다.",
+"trap": "부가세 포함 금액에서 공급가액을 뽑을 때는 1.1로 나눈다. 2,200,000 ÷ 1.1 = 2,000,000원.",
+"d_opts": [
+"보통예금",
+"기계장치",
+"원재료",
+"소모품"
+],
+"c_opts": [
+"예수금",
+"감가상각누계액",
+"상품매출",
+"부가가치세예수금"
+],
+"amt_opts": [
+2200000,
+2400000,
+200000,
+2000000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J05",
+"cat": "일반",
+"topic": "상품 반품(매출환입)",
+"prompt": "거래처가 외상으로 사 간 상품 1,100,000원(부가가치세 포함)을 반품하였다. (공급가액 1,000,000원 + 부가가치세 100,000원)",
+"debit": "매출환입",
+"credit": "외상매출금",
+"amount": 1100000,
+"lines": [
+[
+"매출환입",
+1000000,
+0
+],
+[
+"부가가치세예수금",
+100000,
+0
+],
+[
+"외상매출금",
+0,
+1100000
+]
+],
+"why": "반품은 매출의 차감인 매출환입(수익 차감 계정)으로 차변에 적는다. 부가가치세예수금 100,000원도 함께 줄어든다. 외상매출금은 1,100,000원 감소(대변).",
+"trap": "매출환입은 판매비(비용)가 아니라 수익의 차감 계정이다. 매출액에서 차감해 표시한다.",
+"d_opts": [
+"매출환입",
+"재고자산평가손실",
+"급여",
+"정기예금"
+],
+"c_opts": [
+"단기차입금",
+"외상매출금",
+"감가상각누계액",
+"미지급비용"
+],
+"amt_opts": [
+1100000,
+990000,
+100000,
+1000000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J06",
+"cat": "일반",
+"topic": "상품 반품(매입환출)",
+"prompt": "외상으로 매입한 상품 500,000원(부가가치세 별도)을 거래처에 반품하였다. (부가가치세 50,000원)",
+"debit": "외상매입금",
+"credit": "상품",
+"amount": 550000,
+"lines": [
+[
+"외상매입금",
+550000,
+0
+],
+[
+"상품",
+0,
+500000
+],
+[
+"부가가치세대급금",
+0,
+50000
+]
+],
+"why": "매입한 상품을 되돌려 보내면 상품(자산)이 500,000원 줄고, 이미 받은 세금계산서의 매입세액 50,000원도 부가가치세대급금에서 뺀다. 외상매입금은 550,000원 감소.",
+"trap": "매입환출은 매입처에 대한 채무(외상매입금)를 줄이는 것이므로 차변에 온다.",
+"d_opts": [
+"원재료",
+"외상매입금",
+"지급수수료",
+"대손금"
+],
+"c_opts": [
+"유형자산처분이익",
+"상품매출",
+"감가상각누계액",
+"상품"
+],
+"amt_opts": [
+550000,
+500000,
+450000,
+50000
+],
+"d_ans": 1,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J07",
+"cat": "일반",
+"topic": "매출에누리",
+"prompt": "상품 2,000,000원(부가가치세 별도)을 외상으로 판매한 거래처에 매출에누리 100,000원(부가가치세 별도)을 주기로 하고, 부가가치세 10,000원을 포함해 외상매출금을 조정하였다.",
+"debit": "매출에누리와환입",
+"credit": "외상매출금",
+"amount": 110000,
+"lines": [
+[
+"매출에누리와환입",
+100000,
+0
+],
+[
+"부가가치세예수금",
+10000,
+0
+],
+[
+"외상매출금",
+0,
+110000
+]
+],
+"why": "에누리 100,000원은 매출의 차감(수익 차감)으로 차변. 세금계산서를 조정하면 부가가치세 10,000원도 매출세액에서 빠진다. 외상매출금은 110,000원 감소.",
+"trap": "에누리를 받는 쪽(매입자)은 상품원가를 줄이지만, 주는 쪽(매출자)은 매출 차감으로 처리한다.",
+"d_opts": [
+"매출에누리와환입",
+"제조경비",
+"기계장치",
+"재고자산평가손실"
+],
+"c_opts": [
+"외상매출금",
+"상품매출",
+"선수수익",
+"이자수익"
+],
+"amt_opts": [
+110000,
+10000,
+100000,
+220000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J08",
+"cat": "일반",
+"topic": "매입운반비",
+"prompt": "상품을 매입하면서 운반비 50,000원(부가가치세 5,000원 별도)을 현금으로 지급하였다.",
+"debit": "상품",
+"credit": "현금",
+"amount": 55000,
+"lines": [
+[
+"상품",
+50000,
+0
+],
+[
+"부가가치세대급금",
+5000,
+0
+],
+[
+"현금",
+0,
+55000
+]
+],
+"why": "매입운반비는 상품을 판매할 수 있는 상태로 만드는 부대비용이므로 상품(재고자산)의 취득원가에 가산한다.",
+"trap": "판매할 때 낸 운반비(운반비·비용)와 구분한다. 살 때의 운반비는 상품원가다.",
+"d_opts": [
+"사무용품비",
+"상품",
+"정기예금",
+"신용카드매출채권"
+],
+"c_opts": [
+"미지급금",
+"현금",
+"미지급비용",
+"부가가치세예수금"
+],
+"amt_opts": [
+55000,
+5000,
+60000,
+50000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J09",
+"cat": "일반",
+"topic": "매출운반비",
+"prompt": "판매한 상품을 거래처로 보내는 운반비 100,000원(부가가치세 10,000원 별도)을 보통예금에서 지급하였다.",
+"debit": "운반비",
+"credit": "보통예금",
+"amount": 110000,
+"lines": [
+[
+"운반비",
+100000,
+0
+],
+[
+"부가가치세대급금",
+10000,
+0
+],
+[
+"보통예금",
+0,
+110000
+]
+],
+"why": "상품을 판 뒤 보내는 운반비는 판매비와관리비(운반비)로 비용 처리한다. 부가세 10,000원은 매입세액으로 공제한다.",
+"trap": "살 때의 운반비는 상품원가, 팔 때의 운반비는 운반비(비용)다.",
+"d_opts": [
+"지급수수료",
+"부가가치세대급금",
+"운반비",
+"비품"
+],
+"c_opts": [
+"미지급비용",
+"임대료",
+"보통예금",
+"감가상각누계액"
+],
+"amt_opts": [
+110000,
+120000,
+10000,
+100000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J10",
+"cat": "일반",
+"topic": "현금 예입",
+"prompt": "현금 1,000,000원을 보통예금 계좌에 입금하였다.",
+"debit": "보통예금",
+"credit": "현금",
+"amount": 1000000,
+"lines": [
+[
+"보통예금",
+1000000,
+0
+],
+[
+"현금",
+0,
+1000000
+]
+],
+"why": "현금이 줄고 보통예금이 늘었다. 둘 다 자산이므로 늘어난 보통예금을 차변, 줄어든 현금을 대변에 적는다.",
+"trap": "현금과 보통예금 사이의 이동은 수익·비용이 아니다. 손익계산서에 나오지 않는다.",
+"d_opts": [
+"수도광열비",
+"사무용품비",
+"보통예금",
+"차량운반구"
+],
+"c_opts": [
+"이자수익",
+"선수수익",
+"이익잉여금",
+"현금"
+],
+"amt_opts": [
+1000000,
+500000,
+2000000,
+1100000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J11",
+"cat": "일반",
+"topic": "대여금",
+"prompt": "거래처에 5,000,000원을 6개월 만기로 대여하고 보통예금에서 송금하였다.",
+"debit": "대여금",
+"credit": "보통예금",
+"amount": 5000000,
+"lines": [
+[
+"대여금",
+5000000,
+0
+],
+[
+"보통예금",
+0,
+5000000
+]
+],
+"why": "돈을 빌려준 것은 나중에 돌려받을 권리 — 자산(대여금)이 늘었으므로 차변에 적는다.",
+"trap": "빌려준 돈은 비용이 아니라 자산이다. 이자를 받을 때만 이자수익으로 수익이 생긴다.",
+"d_opts": [
+"대여금",
+"부가가치세대급금",
+"세금과공과",
+"매출에누리와환입"
+],
+"c_opts": [
+"유형자산처분이익",
+"부가가치세예수금",
+"임대료",
+"보통예금"
+],
+"amt_opts": [
+5000000,
+4500000,
+5500000,
+500000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J12",
+"cat": "일반",
+"topic": "단기차입금 차입",
+"prompt": "은행에서 10,000,000원을 1년 만기로 차입해 보통예금으로 받았다.",
+"debit": "보통예금",
+"credit": "단기차입금",
+"amount": 10000000,
+"lines": [
+[
+"보통예금",
+10000000,
+0
+],
+[
+"단기차입금",
+0,
+10000000
+]
+],
+"why": "예금이 늘어 차변, 1년 안에 갚아야 할 빚(단기차입금)이 늘어 대변.",
+"trap": "차입금은 수익이 아니다. 빌린 돈에 대한 의무(부채)다.",
+"d_opts": [
+"재고자산평가손실",
+"접대비",
+"제조경비",
+"보통예금"
+],
+"c_opts": [
+"단기차입금",
+"상품매출",
+"예수금",
+"미지급비용"
+],
+"amt_opts": [
+10000000,
+9000000,
+11000000,
+1000000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J13",
+"cat": "일반",
+"topic": "단기차입금 상환",
+"prompt": "은행 단기차입금 10,000,000원을 보통예금에서 상환하였다.",
+"debit": "단기차입금",
+"credit": "보통예금",
+"amount": 10000000,
+"lines": [
+[
+"단기차입금",
+10000000,
+0
+],
+[
+"보통예금",
+0,
+10000000
+]
+],
+"why": "부채(단기차입금)가 줄면 차변, 자산(보통예금)이 줄면 대변. 부채·자본·수익은 늘 때 대변, 줄 때 차변이다.",
+"trap": "상환할 때 내는 이자는 별도로 이자비용(차변)으로 처리한다.",
+"d_opts": [
+"단기차입금",
+"법인세비용",
+"원재료",
+"비품"
+],
+"c_opts": [
+"미지급비용",
+"선수수익",
+"보통예금",
+"감가상각누계액"
+],
+"amt_opts": [
+10000000,
+100000,
+11000000,
+1000000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J14",
+"cat": "일반",
+"topic": "이자비용 지급",
+"prompt": "은행 차입금의 이자 200,000원을 보통예금에서 지급하였다.",
+"debit": "이자비용",
+"credit": "보통예금",
+"amount": 200000,
+"lines": [
+[
+"이자비용",
+200000,
+0
+],
+[
+"보통예금",
+0,
+200000
+]
+],
+"why": "차입금을 쓰는 대가로 낸 이자는 비용(이자비용)이다. 비용이 늘면 차변.",
+"trap": "이자지급액 중 원금 상환분은 단기차입금을 줄이는 것이므로 이자비용에 넣지 않는다.",
+"d_opts": [
+"정기예금",
+"유형자산처분손실",
+"이자비용",
+"기계장치"
+],
+"c_opts": [
+"보통예금",
+"유형자산처분이익",
+"미지급금",
+"자본금"
+],
+"amt_opts": [
+200000,
+220000,
+20000,
+2000000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J15",
+"cat": "일반",
+"topic": "소모품 구입(자산 처리)",
+"prompt": "소모품 300,000원(부가가치세 30,000원 별도)을 구입하고 보통예금에서 지급하였다. (소모품 계정으로 자산 처리)",
+"debit": "소모품",
+"credit": "보통예금",
+"amount": 330000,
+"lines": [
+[
+"소모품",
+300000,
+0
+],
+[
+"부가가치세대급금",
+30000,
+0
+],
+[
+"보통예금",
+0,
+330000
+]
+],
+"why": "구입 시 자산(소모품)으로 계상했다. 결산 때 쓴 만큼을 소모품비로 옮긴다.",
+"trap": "구입할 때 자산으로 잡았으면 결산에 미사용분(기말 소모품)을 남기고 쓴 만큼만 비용으로 대체한다.",
+"d_opts": [
+"토지",
+"선급보험료",
+"소모품",
+"단기매매증권"
+],
+"c_opts": [
+"보통예금",
+"미지급금",
+"예수금",
+"상품매출"
+],
+"amt_opts": [
+330000,
+30000,
+300000,
+280000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J16",
+"cat": "일반",
+"topic": "소모품 구입(즉시 비용)",
+"prompt": "사무용 소모품 300,000원(부가가치세 30,000원 별도)을 구입하고 보통예금에서 지급하였다. (구입 즉시 소모품비로 비용 처리)",
+"debit": "소모품비",
+"credit": "보통예금",
+"amount": 330000,
+"lines": [
+[
+"소모품비",
+300000,
+0
+],
+[
+"부가가치세대급금",
+30000,
+0
+],
+[
+"보통예금",
+0,
+330000
+]
+],
+"why": "구입과 동시에 전액 비용 처리하는 방법(비용처리법)이다. 이 경우 결산에 별도 조정이 필요 없다.",
+"trap": "자산처리법과 비용처리법은 처음 계정만 다르다. 문제의 지시(‘소모품으로 처리’ / ‘즉시 비용’)를 확인한다.",
+"d_opts": [
+"대손금",
+"소모품비",
+"토지",
+"수도광열비"
+],
+"c_opts": [
+"자본금",
+"감가상각누계액",
+"상품매출",
+"보통예금"
+],
+"amt_opts": [
+330000,
+300000,
+280000,
+30000
+],
+"d_ans": 1,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J17",
+"cat": "일반",
+"topic": "선급보험료",
+"prompt": "1년분 보험료 1,200,000원을 보통예금에서 지급하고 선급보험료로 계상하였다. (보험료는 부가가치세 면세)",
+"debit": "선급보험료",
+"credit": "보통예금",
+"amount": 1200000,
+"lines": [
+[
+"선급보험료",
+1200000,
+0
+],
+[
+"보통예금",
+0,
+1200000
+]
+],
+"why": "보험은 부가가치세 면세 용역이라 부가가치세가 없다. 1년분을 먼저 냈으므로 당장은 자산(선급보험료)으로 두고 결산에 경과분을 보험료로 옮긴다.",
+"trap": "보험료에 10% 부가가치세를 붙이지 않는다. 면세라서 세금계산서도 없다.",
+"d_opts": [
+"차량운반구",
+"선급보험료",
+"대여금",
+"미수수익"
+],
+"c_opts": [
+"보통예금",
+"유형자산처분이익",
+"이자수익",
+"부가가치세예수금"
+],
+"amt_opts": [
+1200000,
+1100000,
+100000,
+1320000
+],
+"d_ans": 1,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J18",
+"cat": "일반",
+"topic": "임차료",
+"prompt": "사무실 임차료 2,000,000원(부가가치세 별도)을 보통예금에서 지급하였다.",
+"debit": "임차료",
+"credit": "보통예금",
+"amount": 2200000,
+"lines": [
+[
+"임차료",
+2000000,
+0
+],
+[
+"부가가치세대급금",
+200000,
+0
+],
+[
+"보통예금",
+0,
+2200000
+]
+],
+"why": "사무실을 빌린 사용료는 판매비와관리비(임차료). 부가세 200,000원은 매입세액으로 공제한다.",
+"trap": "건물 임차료의 부가세는 공제된다. 주거용·면세 관련 임차만 다르다.",
+"d_opts": [
+"임차료",
+"미수수익",
+"법인세비용",
+"토지"
+],
+"c_opts": [
+"보통예금",
+"이익잉여금",
+"미지급금",
+"예수금"
+],
+"amt_opts": [
+2200000,
+2000000,
+200000,
+1800000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J19",
+"cat": "일반",
+"topic": "정기예금 예치",
+"prompt": "보통예금에서 10,000,000원을 정기예금으로 예치하였다.",
+"debit": "정기예금",
+"credit": "보통예금",
+"amount": 10000000,
+"lines": [
+[
+"정기예금",
+10000000,
+0
+],
+[
+"보통예금",
+0,
+10000000
+]
+],
+"why": "보통예금이 줄고 정기예금이 늘었다. 둘 다 자산이다.",
+"trap": "정기예금은 만기가 정해진 자산이다. 1년 안에 만기가 오면 유동자산(단기금융상품)으로 분류한다.",
+"d_opts": [
+"선급보험료",
+"토지",
+"대손금",
+"정기예금"
+],
+"c_opts": [
+"이자수익",
+"임대료",
+"보통예금",
+"대손충당금"
+],
+"amt_opts": [
+10000000,
+9000000,
+11000000,
+1000000
+],
+"d_ans": 3,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J20",
+"cat": "일반",
+"topic": "예수금(원천세) 납부",
+"prompt": "급여에서 원천징수한 소득세 200,000원과 지방소득세 20,000원을 보통예금에서 납부하였다.",
+"debit": "예수금",
+"credit": "보통예금",
+"amount": 220000,
+"lines": [
+[
+"예수금",
+220000,
+0
+],
+[
+"보통예금",
+0,
+220000
+]
+],
+"why": "원천징수해 두었던 예수금(부채)을 국가와 지자체에 내면 부채가 줄고 예금이 줄어든다.",
+"trap": "납부기한은 지급한 달의 다음 달 10일이다. 급여 지급 시점이 아니라 원천세 납부 시점에 예수금을 줄인다.",
+"d_opts": [
+"선급보험료",
+"예수금",
+"세금과공과",
+"기계장치"
+],
+"c_opts": [
+"보통예금",
+"임대료",
+"대손충당금",
+"예수금"
+],
+"amt_opts": [
+220000,
+202000,
+20000,
+200000
+],
+"d_ans": 1,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J21",
+"cat": "일반",
+"topic": "부가가치세 납부",
+"prompt": "부가가치세 예정고지세액 1,000,000원을 보통예금에서 납부하였다.",
+"debit": "부가가치세예수금",
+"credit": "보통예금",
+"amount": 1000000,
+"lines": [
+[
+"부가가치세예수금",
+1000000,
+0
+],
+[
+"보통예금",
+0,
+1000000
+]
+],
+"why": "매출에서 징수해 두었던 부가가치세예수금(부채)을 납부해 부채가 줄어든다.",
+"trap": "예정고지는 실적과 관계없이 고지서 금액을 내지만, 회수할 수 있는 부가세예수금(차변)으로 계상하는 경우도 있다. 시험 지시(‘예수금으로 계상’)를 따른다.",
+"d_opts": [
+"보통예금",
+"유형자산처분손실",
+"부가가치세예수금",
+"소모품"
+],
+"c_opts": [
+"상품매출",
+"보통예금",
+"외상매입금",
+"자본금"
+],
+"amt_opts": [
+1000000,
+1100000,
+10000000,
+100000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J22",
+"cat": "일반",
+"topic": "이자수익(원천징수)",
+"prompt": "은행 예금 이자 100,000원이 발생하여 소득세(법인세) 14,000원, 지방소득세 1,400원을 원천징수한 뒤 84,600원이 보통예금에 입금되었다.",
+"debit": "보통예금",
+"credit": "이자수익",
+"amount": 100000,
+"lines": [
+[
+"보통예금",
+84600,
+0
+],
+[
+"법인세비용",
+14000,
+0
+],
+[
+"지방소득세",
+1400,
+0
+],
+[
+"이자수익",
+0,
+100000
+]
+],
+"why": "이자수익은 총액 100,000원으로 인식하고, 원천징수된 15,400원(14% + 1.4%)은 세금 계정으로 처리한다. 실제 입금액은 84,600원.",
+"trap": "입금액 84,600원만 이자수익으로 잡으면 수익이 15,400원 과소계상된다. 원천징수는 나중에 종합소득세에서 정산된다.",
+"d_opts": [
+"보통예금",
+"부가가치세대급금",
+"감가상각비",
+"수도광열비"
+],
+"c_opts": [
+"대손충당금",
+"이자수익",
+"임대료",
+"단기차입금"
+],
+"amt_opts": [
+100000,
+115400,
+84600,
+85400
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J23",
+"cat": "일반",
+"topic": "소프트웨어 취득",
+"prompt": "업무용 소프트웨어 5,000,000원(부가가치세 별도)을 구입하고 보통예금에서 지급하였다.",
+"debit": "소프트웨어",
+"credit": "보통예금",
+"amount": 5500000,
+"lines": [
+[
+"소프트웨어",
+5000000,
+0
+],
+[
+"부가가치세대급금",
+500000,
+0
+],
+[
+"보통예금",
+0,
+5500000
+]
+],
+"why": "업무에 쓸 소프트웨어는 무형자산(소프트웨어)으로 취득원가를 계상하고 내용연수에 걸쳐 상각한다.",
+"trap": "정기적인 사용료(클라우드 구독료)는 소프트웨어가 아니라 지급수수료(비용)다.",
+"d_opts": [
+"소프트웨어",
+"보통예금",
+"비품",
+"제품"
+],
+"c_opts": [
+"단기차입금",
+"보통예금",
+"이자수익",
+"대손충당금"
+],
+"amt_opts": [
+5500000,
+4500000,
+500000,
+5000000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J24",
+"cat": "일반",
+"topic": "기계장치 취득(부대비용)",
+"prompt": "기계장치를 10,000,000원에 구입하고, 취득세 400,000원, 운반비 100,000원, 설치비 200,000원을 함께 현금으로 지급하였다. (부가가치세는 없는 것으로 본다)",
+"debit": "기계장치",
+"credit": "현금",
+"amount": 10700000,
+"lines": [
+[
+"기계장치",
+10700000,
+0
+],
+[
+"현금",
+0,
+10700000
+]
+],
+"why": "취득세·운반비·설치비는 자산을 사용 가능한 상태로 만드는 부대비용이므로 취득원가(10,700,000원)에 포함한다.",
+"trap": "취득세를 세금과공과(비용)로 처리하면 자산 원가가 400,000원 과소계상된다.",
+"d_opts": [
+"기계장치",
+"소프트웨어",
+"퇴직급여",
+"상품"
+],
+"c_opts": [
+"현금",
+"감가상각누계액",
+"예수금",
+"부가가치세예수금"
+],
+"amt_opts": [
+10700000,
+10000000,
+11700000,
+10300000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J25",
+"cat": "일반",
+"topic": "기계장치 처분",
+"prompt": "기계장치(취득원가 10,000,000원, 감가상각누계액 6,000,000원)를 4,400,000원(부가가치세 별도)에 매각하고 대금을 보통예금으로 받았다.",
+"debit": "감가상각누계액",
+"credit": "기계장치",
+"amount": 10840000,
+"lines": [
+[
+"감가상각누계액",
+6000000,
+0
+],
+[
+"보통예금",
+4840000,
+0
+],
+[
+"기계장치",
+0,
+10000000
+],
+[
+"부가가치세예수금",
+0,
+440000
+],
+[
+"유형자산처분이익",
+0,
+400000
+]
+],
+"why": "장부금액 = 10,000,000 − 6,000,000 = 4,000,000. 매각가액(부가세 제외) 4,400,000 → 처분이익 400,000. 감가상각누계액은 차변에 적어 상계하고, 받은 대금(부가세 포함 4,840,000)은 차변, 기계장치 원가는 대변.",
+"trap": "받은 4,840,000원을 전부 매각이익으로 보지 않는다. 부가세 440,000원을 빼고 장부금액과 비교한다.",
+"d_opts": [
+"재고자산평가손실",
+"기계장치",
+"감가상각누계액",
+"부가가치세대급금"
+],
+"c_opts": [
+"유형자산처분이익",
+"퇴직급여충당부채",
+"기계장치",
+"이익잉여금"
+],
+"amt_opts": [
+10840000,
+4840000,
+4400000,
+10000000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J26",
+"cat": "부가가치세",
+"topic": "신용카드 매출",
+"prompt": "상품 1,000,000원(부가가치세 별도)을 신용카드로 판매하였다.",
+"debit": "신용카드매출채권",
+"credit": "상품매출",
+"amount": 1100000,
+"lines": [
+[
+"신용카드매출채권",
+1100000,
+0
+],
+[
+"상품매출",
+0,
+1000000
+],
+[
+"부가가치세예수금",
+0,
+100000
+]
+],
+"why": "카드로 판매하면 매출은 확정되고, 카드사에서 나중에 받을 돈(신용카드매출채권)이 늘어난다. 부가세 100,000원은 부가가치세예수금.",
+"trap": "카드매출은 카드사가 수수료를 떼고 입금하지만, 수수료는 판매 시점이 아니라 결제 시 지급수수료로 처리한다.",
+"d_opts": [
+"유형자산처분손실",
+"수도광열비",
+"신용카드매출채권",
+"제품"
+],
+"c_opts": [
+"상품매출",
+"자본금",
+"선수수익",
+"미지급금"
+],
+"amt_opts": [
+1100000,
+1000000,
+100000,
+990000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J27",
+"cat": "부가가치세",
+"topic": "현금영수증 매출",
+"prompt": "상품 500,000원(부가가치세 별도)을 현금으로 팔고 현금영수증을 발급하였다.",
+"debit": "현금",
+"credit": "상품매출",
+"amount": 550000,
+"lines": [
+[
+"현금",
+550000,
+0
+],
+[
+"상품매출",
+0,
+500000
+],
+[
+"부가가치세예수금",
+0,
+50000
+]
+],
+"why": "현금영수증을 발급한 소매 매출도 부가세 과세 매출이다. 현금 550,000원 중 50,000원은 부가가치세예수금.",
+"trap": "현금영수증 매출을 신고하지 않으면 매출 누락 가산세(공급가액의 10%)와 매입세액 불공제를 받는다.",
+"d_opts": [
+"재고자산평가손실",
+"제조경비",
+"현금",
+"재공품"
+],
+"c_opts": [
+"대손충당금",
+"퇴직급여충당부채",
+"상품매출",
+"임대료"
+],
+"amt_opts": [
+550000,
+500000,
+450000,
+50000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J28",
+"cat": "부가가치세",
+"topic": "영세율 수출",
+"prompt": "수출한 상품의 대금 10,000,000원을 외상매출금으로 계상하였다. (영세율 적용)",
+"debit": "외상매출금",
+"credit": "상품매출",
+"amount": 10000000,
+"lines": [
+[
+"외상매출금",
+10000000,
+0
+],
+[
+"상품매출",
+0,
+10000000
+]
+],
+"why": "수출은 영세율(0%) 과세 매출이다. 세액이 0원이므로 부가가치세예수금이 생기지 않는다. 매입세액은 환급받는다.",
+"trap": "영세율은 면세와 다르다. 영세율은 과세 매출로서 세금계산서를 발급하고 매입세액 공제·환급을 받는다.",
+"d_opts": [
+"감가상각비",
+"보험료",
+"외상매출금",
+"차량운반구"
+],
+"c_opts": [
+"예수금",
+"외상매입금",
+"상품매출",
+"선수수익"
+],
+"amt_opts": [
+10000000,
+9000000,
+1000000,
+11000000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J29",
+"cat": "부가가치세",
+"topic": "면세 매출",
+"prompt": "농산물(면세) 2,000,000원을 현금으로 판매하였다.",
+"debit": "현금",
+"credit": "상품매출",
+"amount": 2000000,
+"lines": [
+[
+"현금",
+2000000,
+0
+],
+[
+"상품매출",
+0,
+2000000
+]
+],
+"why": "면세 재화는 부가가치세가 없고 세금계산서 대신 계산서를 발급한다. 부가가치세예수금 계정을 쓰지 않는다.",
+"trap": "면세 매출에 해당하는 매입세액은 불공제다. 영세율(0%)과 혼동하지 않는다.",
+"d_opts": [
+"소프트웨어",
+"재고자산평가손실",
+"현금",
+"대손상각비"
+],
+"c_opts": [
+"이익잉여금",
+"상품매출",
+"부가가치세예수금",
+"감가상각누계액"
+],
+"amt_opts": [
+2000000,
+200000,
+2020000,
+2200000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J30",
+"cat": "부가가치세",
+"topic": "원재료 매입(외상)",
+"prompt": "원재료 3,000,000원(부가가치세 별도)을 외상으로 매입하고 세금계산서를 받았다.",
+"debit": "원재료",
+"credit": "외상매입금",
+"amount": 3300000,
+"lines": [
+[
+"원재료",
+3000000,
+0
+],
+[
+"부가가치세대급금",
+300000,
+0
+],
+[
+"외상매입금",
+0,
+3300000
+]
+],
+"why": "제조업의 원재료는 제조원가의 재료비가 된다. 매입세액 300,000원은 부가가치세대급금.",
+"trap": "원재료 계정을 썼다고 해서 원재료 매입세액이 불공제되는 것이 아니다. 과세사업에 쓰면 공제된다.",
+"d_opts": [
+"대손상각비",
+"운반비",
+"소프트웨어",
+"원재료"
+],
+"c_opts": [
+"이익잉여금",
+"외상매입금",
+"상품매출",
+"이자수익"
+],
+"amt_opts": [
+3300000,
+3000000,
+300000,
+2700000
+],
+"d_ans": 3,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J31",
+"cat": "부가가치세",
+"topic": "사무용품 카드 구입",
+"prompt": "사무용품 200,000원(부가가치세 20,000원 별도)을 법인카드로 구입하였다.",
+"debit": "사무용품비",
+"credit": "미지급금",
+"amount": 220000,
+"lines": [
+[
+"사무용품비",
+200000,
+0
+],
+[
+"부가가치세대급금",
+20000,
+0
+],
+[
+"미지급금",
+0,
+220000
+]
+],
+"why": "카드 결제는 나중에 대금을 내는 부채(미지급금)가 늘어난다. 세금계산서 대신 신용카드매출전표를 받았어도 매입세액은 공제된다.",
+"trap": "카드 전표도 적격증빙이다. 다만 접대비·비영업용 승용차 등은 카드로 결제해도 불공제다.",
+"d_opts": [
+"감가상각비",
+"사무용품비",
+"급여",
+"매출환입"
+],
+"c_opts": [
+"선수수익",
+"대손충당금",
+"미지급금",
+"예수금"
+],
+"amt_opts": [
+220000,
+20000,
+200000,
+240000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J32",
+"cat": "부가가치세",
+"topic": "비영업용 승용차 구입",
+"prompt": "업무용 승용차(8인승 이하, 개별소비세 과세 대상) 30,000,000원(부가가치세 3,000,000원 별도)을 구입하고 보통예금에서 모두 지급하였다.",
+"debit": "차량운반구",
+"credit": "보통예금",
+"amount": 33000000,
+"lines": [
+[
+"차량운반구",
+33000000,
+0
+],
+[
+"보통예금",
+0,
+33000000
+]
+],
+"why": "비영업용 소형승용차의 매입세액 3,000,000원은 공제하지 못한다(부가가치세법 제39조 제1항 제5호). 불공제 매입세액은 차량의 취득원가에 포함하므로 차량운반구 33,000,000원.",
+"trap": "운수업·자동차판매업·렌터카업이 영업용으로 쓰는 차, 경차(1,000cc 이하), 9인승 이상 승합차, 화물차는 공제된다.",
+"d_opts": [
+"신용카드매출채권",
+"차량운반구",
+"임차료",
+"제품"
+],
+"c_opts": [
+"예수금",
+"감가상각누계액",
+"보통예금",
+"임대료"
+],
+"amt_opts": [
+33000000,
+30300000,
+3000000,
+30000000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J33",
+"cat": "부가가치세",
+"topic": "접대비",
+"prompt": "거래처 접대비 1,000,000원(부가가치세 100,000원 포함)을 보통예금에서 지급하였다.",
+"debit": "접대비",
+"credit": "보통예금",
+"amount": 1100000,
+"lines": [
+[
+"접대비",
+1100000,
+0
+],
+[
+"보통예금",
+0,
+1100000
+]
+],
+"why": "접대비(기업업무추진비) 관련 매입세액은 공제하지 못하므로 부가세를 포함한 1,100,000원 전액을 접대비로 처리한다.",
+"trap": "금액과 상관없이 접대비 관련 매입세액은 불공제다. 직원 회식비(복리후생비)는 공제된다.",
+"d_opts": [
+"매출원가",
+"세금과공과",
+"접대비",
+"지급수수료"
+],
+"c_opts": [
+"보통예금",
+"퇴직급여충당부채",
+"상품매출",
+"자본금"
+],
+"amt_opts": [
+1100000,
+990000,
+1000000,
+100000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J34",
+"cat": "부가가치세",
+"topic": "면세사업 관련 매입",
+"prompt": "면세사업에 사용할 비품 500,000원(부가가치세 50,000원 포함)을 구입하고 보통예금에서 지급하였다.",
+"debit": "비품",
+"credit": "보통예금",
+"amount": 550000,
+"lines": [
+[
+"비품",
+550000,
+0
+],
+[
+"보통예금",
+0,
+550000
+]
+],
+"why": "면세사업 관련 매입세액은 불공제(제39조 제1항 제7호). 부가세를 포함해 자산 원가(비품 550,000원)로 처리한다.",
+"trap": "과세·면세 겸영사업자라면 공통매입세액을 과세·면세 공급가액 비율로 안분한다.",
+"d_opts": [
+"선급보험료",
+"대손상각비",
+"접대비",
+"비품"
+],
+"c_opts": [
+"자본금",
+"단기차입금",
+"보통예금",
+"감가상각누계액"
+],
+"amt_opts": [
+550000,
+500000,
+50000,
+450000
+],
+"d_ans": 3,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J35",
+"cat": "부가가치세",
+"topic": "세금계산서 미수취",
+"prompt": "상품 1,000,000원(부가가치세 별도)을 매입하고 대금 1,100,000원을 보통예금에서 지급하였으나, 세금계산서를 받지 못하였다.",
+"debit": "상품",
+"credit": "보통예금",
+"amount": 1100000,
+"lines": [
+[
+"상품",
+1100000,
+0
+],
+[
+"보통예금",
+0,
+1100000
+]
+],
+"why": "세금계산서를 받지 못한 매입세액 100,000원은 공제하지 못한다(제39조 제1항 제2호). 부가세를 상품 원가에 포함한다.",
+"trap": "대금을 내고 물건을 받았어도 세금계산서·카드전표 같은 적격증빙이 없으면 매입세액은 불공제다.",
+"d_opts": [
+"상품",
+"지방소득세",
+"법인세비용",
+"소모품비"
+],
+"c_opts": [
+"선수수익",
+"보통예금",
+"단기차입금",
+"미지급비용"
+],
+"amt_opts": [
+1100000,
+1000000,
+1210000,
+100000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J36",
+"cat": "부가가치세",
+"topic": "공통매입세액 안분",
+"prompt": "과세사업과 면세사업을 함께 하는 사업자가 사무실 임차료 4,000,000원(부가가치세 400,000원)을 보통예금에서 지급하였다. 이 과세기간 과세공급가액 120,000,000원, 면세공급가액 30,000,000원이다.",
+"debit": "임차료",
+"credit": "보통예금",
+"amount": 4400000,
+"lines": [
+[
+"임차료",
+4080000,
+0
+],
+[
+"부가가치세대급금",
+320000,
+0
+],
+[
+"보통예금",
+0,
+4400000
+]
+],
+"why": "면세공급가액 비율 30,000,000 ÷ 150,000,000 = 20%. 공통매입세액 400,000 × 20% = 80,000원은 불공제되어 임차료에 포함하고, 320,000원만 공제한다.",
+"trap": "안분 비율은 ‘면세 ÷ 총공급가액’이다. 과세 비율(80%)을 불공제액에 곱하면 안 된다. 면세비율이 5% 미만이고 공통매입세액이 500만원 미만이면 전액 공제한다.",
+"d_opts": [
+"대손상각비",
+"유형자산처분손실",
+"임차료",
+"운반비"
+],
+"c_opts": [
+"대손충당금",
+"보통예금",
+"선수수익",
+"부가가치세예수금"
+],
+"amt_opts": [
+4400000,
+4320000,
+400000,
+4000000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J37",
+"cat": "부가가치세",
+"topic": "수입세금계산서",
+"prompt": "외국에서 원재료 5,000,000원어치를 수입하고, 수입부가가치세 500,000원을 포함해 5,500,000원을 외상으로 계상하였다. (수입세금계산서 수취)",
+"debit": "원재료",
+"credit": "외상매입금",
+"amount": 5500000,
+"lines": [
+[
+"원재료",
+5000000,
+0
+],
+[
+"부가가치세대급금",
+500000,
+0
+],
+[
+"외상매입금",
+0,
+5500000
+]
+],
+"why": "수입세금계산서(세관 발급)의 수입부가가치세는 매입세액으로 공제된다. 원재료 5,000,000원과 부가가치세대급금 500,000원.",
+"trap": "수입 시 관세사 수수료 등은 원재료 원가나 지급수수료로 따로 처리한다.",
+"d_opts": [
+"임차료",
+"보통예금",
+"선급보험료",
+"원재료"
+],
+"c_opts": [
+"부가가치세예수금",
+"단기차입금",
+"임대료",
+"외상매입금"
+],
+"amt_opts": [
+5500000,
+5000000,
+4500000,
+500000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J38",
+"cat": "부가가치세",
+"topic": "부가가치세 납부",
+"prompt": "부가가치세 확정신고 결과 납부세액 800,000원을 보통예금에서 납부하였다.",
+"debit": "부가가치세예수금",
+"credit": "보통예금",
+"amount": 800000,
+"lines": [
+[
+"부가가치세예수금",
+800000,
+0
+],
+[
+"보통예금",
+0,
+800000
+]
+],
+"why": "부가가치세예수금(부채)을 납부해 부채가 줄어든다. 납부세액 = 매출세액 − 매입세액 − 예정신고납부세액 + 가산세.",
+"trap": "납부세액이 마이너스면 환급세액이다. 환급은 받은 때 보통예금 증가로 처리한다.",
+"d_opts": [
+"소모품비",
+"부가가치세예수금",
+"선급보험료",
+"운반비"
+],
+"c_opts": [
+"미지급비용",
+"퇴직급여충당부채",
+"보통예금",
+"미지급금"
+],
+"amt_opts": [
+800000,
+880000,
+80000,
+8000000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J39",
+"cat": "부가가치세",
+"topic": "대손세액공제",
+"prompt": "외상매출금 1,100,000원(공급가액 1,000,000원 + 부가가치세 100,000원)이 대손으로 확정되었다. (대손충당금은 사용하지 않고 대손금으로 처리하며, 대손세액공제를 적용한다)",
+"debit": "대손금",
+"credit": "외상매출금",
+"amount": 1100000,
+"lines": [
+[
+"대손금",
+1000000,
+0
+],
+[
+"부가가치세예수금",
+100000,
+0
+],
+[
+"외상매출금",
+0,
+1100000
+]
+],
+"why": "대손세액공제(부가가치세법 제45조): 부가세 포함 채권 1,100,000원 중 공급가액 1,000,000원은 대손금으로, 부가세 100,000원은 부가가치세예수금을 줄여 신고에서 차감한다.",
+"trap": "부가세 포함 채권 전액을 대손금으로 잡으면 안 된다. 부가세 부분은 대손세액공제로 따로 처리한다.",
+"d_opts": [
+"대손금",
+"제조경비",
+"대손상각비",
+"상품"
+],
+"c_opts": [
+"외상매출금",
+"퇴직급여충당부채",
+"이익잉여금",
+"미지급비용"
+],
+"amt_opts": [
+1100000,
+1000000,
+100000,
+990000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J40",
+"cat": "부가가치세",
+"topic": "토지 취득(토지 관련 매입세액)",
+"prompt": "토지 50,000,000원과 토지 취득 중개수수료 500,000원(부가가치세 50,000원)을 보통예금에서 지급하였다.",
+"debit": "토지",
+"credit": "보통예금",
+"amount": 50550000,
+"lines": [
+[
+"토지",
+50550000,
+0
+],
+[
+"보통예금",
+0,
+50550000
+]
+],
+"why": "토지 공급은 면세이고, 토지 관련 중개수수료의 매입세액 50,000원도 불공제(제39조 제1항 제7호)다. 그래서 부가세를 포함한 50,550,000원이 토지의 취득원가.",
+"trap": "토지 위에 지을 ‘건물’의 신축비 매입세액은 공제된다. 토지 취득·조성·철거 관련만 불공제다.",
+"d_opts": [
+"원재료",
+"토지",
+"비품",
+"정기예금"
+],
+"c_opts": [
+"미지급비용",
+"보통예금",
+"이익잉여금",
+"감가상각누계액"
+],
+"amt_opts": [
+50550000,
+50000000,
+50500000,
+55000000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J41",
+"cat": "결산",
+"topic": "감가상각 — 정액법",
+"prompt": "기계장치(취득원가 10,000,000원, 잔존가치 1,000,000원, 내용연수 5년)의 결산 감가상각비를 정액법으로 계산해 계상하였다.",
+"debit": "감가상각비",
+"credit": "감가상각누계액",
+"amount": 1800000,
+"lines": [
+[
+"감가상각비",
+1800000,
+0
+],
+[
+"감가상각누계액",
+0,
+1800000
+]
+],
+"why": "(10,000,000 − 1,000,000) ÷ 5년 = 1,800,000원. 감가상각누계액은 자산의 차감계정으로 대변에 기록한다.",
+"trap": "잔존가치 1,000,000원을 빼지 않고 10,000,000 ÷ 5 = 2,000,000원으로 계산하면 틀린다.",
+"d_opts": [
+"재고자산평가손실",
+"원재료",
+"대손상각비",
+"감가상각비"
+],
+"c_opts": [
+"감가상각누계액",
+"미지급비용",
+"미지급금",
+"이자수익"
+],
+"amt_opts": [
+1800000,
+9000000,
+2000000,
+1000000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J42",
+"cat": "결산",
+"topic": "감가상각 — 정률법",
+"prompt": "비품(취득원가 5,000,000원, 잔존가치 500,000원, 내용연수 5년)의 첫해 감가상각비를 정률법(상각률 40%)으로 계상하였다.",
+"debit": "감가상각비",
+"credit": "감가상각누계액",
+"amount": 2000000,
+"lines": [
+[
+"감가상각비",
+2000000,
+0
+],
+[
+"감가상각누계액",
+0,
+2000000
+]
+],
+"why": "정률법은 기초 장부가액 × 상각률. 첫해 장부가액이 취득원가 5,000,000이므로 5,000,000 × 40% = 2,000,000원. 다음 해부터는 줄어든 장부가액에 같은 상각률을 곱한다.",
+"trap": "정률법은 매년 같은 금액이 아니다. 2년 차는 (5,000,000 − 2,000,000) × 40% = 1,200,000원이다.",
+"d_opts": [
+"재고자산평가손실",
+"감가상각비",
+"법인세비용",
+"접대비"
+],
+"c_opts": [
+"예수금",
+"미지급비용",
+"감가상각누계액",
+"미지급금"
+],
+"amt_opts": [
+2000000,
+2500000,
+4500000,
+1000000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J43",
+"cat": "결산",
+"topic": "대손충당금 설정",
+"prompt": "결산일 현재 외상매출금 잔액 50,000,000원에 대해 1%의 대손율을 적용하고, 전기말 대손충당금 잔액 300,000원을 반영해 대손충당금을 설정하였다.",
+"debit": "대손상각비",
+"credit": "대손충당금",
+"amount": 200000,
+"lines": [
+[
+"대손상각비",
+200000,
+0
+],
+[
+"대손충당금",
+0,
+200000
+]
+],
+"why": "기말 필요 대손충당금 50,000,000 × 1% = 500,000원. 이미 300,000원이 있으므로 추가 설정액 = 500,000 − 300,000 = 200,000원.",
+"trap": "기말 필요액 500,000원을 그대로 대손상각비로 잡지 않는다. 전기말 잔액을 빼고 당기 전입액만 비용이다.",
+"d_opts": [
+"대손상각비",
+"재공품",
+"원재료",
+"미수수익"
+],
+"c_opts": [
+"미지급금",
+"유형자산처분이익",
+"단기차입금",
+"대손충당금"
+],
+"amt_opts": [
+200000,
+50000,
+300000,
+500000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J44",
+"cat": "결산",
+"topic": "대손 확정",
+"prompt": "거래처의 파산으로 외상매출금 2,000,000원을 회수할 수 없게 되었다. 대손충당금 잔액이 충분하므로 충당금과 상계한다.",
+"debit": "대손충당금",
+"credit": "외상매출금",
+"amount": 2000000,
+"lines": [
+[
+"대손충당금",
+2000000,
+0
+],
+[
+"외상매출금",
+0,
+2000000
+]
+],
+"why": "대손충당금을 설정해 둔 경우 대손이 확정되면 먼저 충당금과 상계한다(차변 대손충당금, 대변 외상매출금).",
+"trap": "충당금이 부족하거나 없으면 차액은 대손상각비(또는 대손금)로 처리한다.",
+"d_opts": [
+"이자비용",
+"운반비",
+"대손충당금",
+"재공품"
+],
+"c_opts": [
+"이익잉여금",
+"외상매입금",
+"이자수익",
+"외상매출금"
+],
+"amt_opts": [
+2000000,
+20000000,
+200000,
+4000000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J45",
+"cat": "결산",
+"topic": "퇴직급여충당부채",
+"prompt": "1인당 퇴직금 추계액 10,000,000원, 직원 10명, 전기말 퇴직급여충당부채 70,000,000원, 당기 중 퇴직금 지급액 0원이다. 결산에 필요한 퇴직급여를 계상하였다.",
+"debit": "퇴직급여",
+"credit": "퇴직급여충당부채",
+"amount": 30000000,
+"lines": [
+[
+"퇴직급여",
+30000000,
+0
+],
+[
+"퇴직급여충당부채",
+0,
+30000000
+]
+],
+"why": "기말 필요액 10,000,000 × 10명 = 100,000,000원. 전기말 잔액 70,000,000원을 빼면 당기 전입액 30,000,000원.",
+"trap": "당기 중 퇴직금을 지급했다면 ‘전기말 잔액 − 지급액’을 뺀다. 지급액은 비용이 아니라 충당부채의 감소다.",
+"d_opts": [
+"임차료",
+"감가상각비",
+"퇴직급여",
+"상품"
+],
+"c_opts": [
+"퇴직급여충당부채",
+"감가상각누계액",
+"선수수익",
+"이익잉여금"
+],
+"amt_opts": [
+30000000,
+70000000,
+10000000,
+100000000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J46",
+"cat": "결산",
+"topic": "단기매매증권 취득",
+"prompt": "단기매매증권(주식) 5,000,000원을 취득하면서 수수료 10,000원을 함께 보통예금에서 지급하였다.",
+"debit": "단기매매증권",
+"credit": "보통예금",
+"amount": 5010000,
+"lines": [
+[
+"단기매매증권",
+5010000,
+0
+],
+[
+"보통예금",
+0,
+5010000
+]
+],
+"why": "단기매매증권의 취득원가는 매입가액에 취득부대비용(수수료)을 더한 금액이다.",
+"trap": "수수료 10,000원을 지급수수료(비용)로 처리하면 자산 원가가 과소계상된다.",
+"d_opts": [
+"단기매매증권",
+"제조경비",
+"신용카드매출채권",
+"매출원가"
+],
+"c_opts": [
+"퇴직급여충당부채",
+"유형자산처분이익",
+"보통예금",
+"외상매입금"
+],
+"amt_opts": [
+5010000,
+5000000,
+4990000,
+10000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J47",
+"cat": "결산",
+"topic": "선급비용 조정",
+"prompt": "기초에 1년분 보험료 1,200,000원을 선급보험료로 계상해 두었다. 결산일 현재 3개월이 경과했으므로 경과분을 보험료로 대체하였다.",
+"debit": "보험료",
+"credit": "선급보험료",
+"amount": 300000,
+"lines": [
+[
+"보험료",
+300000,
+0
+],
+[
+"선급보험료",
+0,
+300000
+]
+],
+"why": "1,200,000 × 3/12 = 300,000원이 당기 비용이고, 남은 900,000원은 다음 기간의 선급비용(자산)이다.",
+"trap": "선급비용은 ‘먼저 낸 비용’이다. 결산에 당기 경과분만 비용으로 옮기고 나머지는 자산으로 남긴다.",
+"d_opts": [
+"신용카드매출채권",
+"지방소득세",
+"수도광열비",
+"보험료"
+],
+"c_opts": [
+"퇴직급여충당부채",
+"상품매출",
+"선수수익",
+"선급보험료"
+],
+"amt_opts": [
+300000,
+900000,
+100000,
+1200000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J48",
+"cat": "결산",
+"topic": "선수수익 조정",
+"prompt": "10월 1일에 6개월분 임대료 3,000,000원을 전액 선수수익으로 받아 두었다. 12월 31일 결산에 3개월분을 수익으로 인식하였다.",
+"debit": "선수수익",
+"credit": "임대료",
+"amount": 1500000,
+"lines": [
+[
+"선수수익",
+1500000,
+0
+],
+[
+"임대료",
+0,
+1500000
+]
+],
+"why": "10~12월 3개월분 3,000,000 × 3/6 = 1,500,000원이 당기 수익. 남은 1,500,000원은 다음 해 수익(선수수익)으로 남긴다.",
+"trap": "선수수익(부채)이 줄면 차변, 수익이 늘면 대변. 선급비용과 반대 방향이다.",
+"d_opts": [
+"사무용품비",
+"선수수익",
+"제조경비",
+"재공품"
+],
+"c_opts": [
+"부가가치세예수금",
+"자본금",
+"임대료",
+"이자수익"
+],
+"amt_opts": [
+1500000,
+500000,
+3000000,
+2000000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J49",
+"cat": "결산",
+"topic": "미수수익",
+"prompt": "결산일 현재 예금 이자 중 200,000원이 받을 것으로 확정되었으나 아직 입금되지 않았다.",
+"debit": "미수수익",
+"credit": "이자수익",
+"amount": 200000,
+"lines": [
+[
+"미수수익",
+200000,
+0
+],
+[
+"이자수익",
+0,
+200000
+]
+],
+"why": "발생주의: 받을 수익은 받기 전에 미수수익(자산)과 이자수익(수익)으로 계상한다.",
+"trap": "받지 않았으니 수익이 아니라고 하면 발생주의 위반이다. 이자수익은 발생한 기간에 인식한다.",
+"d_opts": [
+"정기예금",
+"비품",
+"미수수익",
+"현금"
+],
+"c_opts": [
+"임대료",
+"이자수익",
+"외상매입금",
+"부가가치세예수금"
+],
+"amt_opts": [
+200000,
+100000,
+2000000,
+20000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J50",
+"cat": "결산",
+"topic": "미지급비용",
+"prompt": "결산일 현재 지급하지 않은 전기료 400,000원이 발생하였다.",
+"debit": "수도광열비",
+"credit": "미지급비용",
+"amount": 400000,
+"lines": [
+[
+"수도광열비",
+400000,
+0
+],
+[
+"미지급비용",
+0,
+400000
+]
+],
+"why": "썼으면 비용은 발생한 것이다. 지급하지 않았으므로 미지급비용(부채)으로 계상한다.",
+"trap": "다음 해에 지급할 때 다시 비용으로 잡으면 이중 계상이다. 지급 시에는 미지급비용을 줄인다.",
+"d_opts": [
+"사무용품비",
+"선급보험료",
+"매출환입",
+"수도광열비"
+],
+"c_opts": [
+"이자수익",
+"단기차입금",
+"미지급금",
+"미지급비용"
+],
+"amt_opts": [
+400000,
+40000,
+200000,
+4000000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J51",
+"cat": "결산",
+"topic": "미사용 소모품",
+"prompt": "기초 소모품 500,000원, 당기 소모품 구입 300,000원, 결산일 실사한 기말 소모품 200,000원이다. 미사용분을 자산으로 남기고 사용액을 비용으로 계상하였다.",
+"debit": "소모품비",
+"credit": "소모품",
+"amount": 600000,
+"lines": [
+[
+"소모품비",
+600000,
+0
+],
+[
+"소모품",
+0,
+600000
+]
+],
+"why": "쓴 금액 = 기초 500,000 + 구입 300,000 − 기말 200,000 = 600,000원. (차) 소모품비 600,000 / (대) 소모품 600,000, 기말 잔액 200,000원은 자산으로 남는다.",
+"trap": "당기 구입액 300,000원만 비용으로 잡으면 기초 재고의 사용분을 빠뜨린다.",
+"d_opts": [
+"소모품비",
+"소모품",
+"법인세비용",
+"임차료"
+],
+"c_opts": [
+"예수금",
+"소모품",
+"단기차입금",
+"이익잉여금"
+],
+"amt_opts": [
+600000,
+200000,
+300000,
+800000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J52",
+"cat": "결산",
+"topic": "재고자산 평가손실",
+"prompt": "기말 상품의 장부금액은 5,000,000원이나 순실현가능가치가 4,500,000원으로 하락하였다. 저가법으로 평가손실을 계상하였다.",
+"debit": "재고자산평가손실",
+"credit": "상품",
+"amount": 500000,
+"lines": [
+[
+"재고자산평가손실",
+500000,
+0
+],
+[
+"상품",
+0,
+500000
+]
+],
+"why": "저가법: 장부금액 5,000,000 > 순실현가능가치 4,500,000이므로 차액 500,000원을 상품에서 차감하고 재고자산평가손실(비용)로 잡는다.",
+"trap": "평가이익은 인식하지 않는다(보수주의). 원가가 순실현가능가치보다 높을 때만 손실을 잡는다.",
+"d_opts": [
+"법인세비용",
+"재고자산평가손실",
+"신용카드매출채권",
+"사무용품비"
+],
+"c_opts": [
+"미지급금",
+"상품",
+"유형자산처분이익",
+"상품매출"
+],
+"amt_opts": [
+500000,
+50000,
+4500000,
+5000000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J53",
+"cat": "원천·원가",
+"topic": "급여 지급(원천징수)",
+"prompt": "직원 급여 3,000,000원을 지급하면서 소득세 90,000원과 지방소득세 9,000원을 원천징수하고 나머지를 보통예금에서 지급하였다.",
+"debit": "급여",
+"credit": "예수금",
+"amount": 3000000,
+"lines": [
+[
+"급여",
+3000000,
+0
+],
+[
+"예수금",
+0,
+99000
+],
+[
+"보통예금",
+0,
+2901000
+]
+],
+"why": "회사가 직원 대신 국가에 내야 할 원천세는 예수금(부채)으로 잡아 둔다. 급여 총액 3,000,000원이 비용이고, 실지급액은 2,901,000원.",
+"trap": "원천징수한 세금은 회사의 비용이 아니라 국가에 낼 부채(예수금)다.",
+"d_opts": [
+"급여",
+"세금과공과",
+"현금",
+"재공품"
+],
+"c_opts": [
+"상품매출",
+"단기차입금",
+"예수금",
+"선수수익"
+],
+"amt_opts": [
+3000000,
+99000,
+3099000,
+2901000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J54",
+"cat": "원천·원가",
+"topic": "일용직 급여",
+"prompt": "일용근로자에게 5일분 일당 1,000,000원(일 200,000원)을 지급하고, 일용근로소득세 6,750원과 지방소득세 675원을 원천징수하였다.",
+"debit": "급여",
+"credit": "예수금",
+"amount": 1000000,
+"lines": [
+[
+"급여",
+1000000,
+0
+],
+[
+"예수금",
+0,
+7425
+],
+[
+"보통예금",
+0,
+992575
+]
+],
+"why": "일용근로소득세 = (일급 200,000 − 150,000) × 6% × (1 − 55%) = 1,350원/일 × 5일 = 6,750원, 지방소득세 675원. (일급 15만원 이하면 0원)",
+"trap": "일용근로소득공제는 하루 150,000원이다. 5일 합계에서 150,000원을 빼면 안 된다.",
+"d_opts": [
+"급여",
+"세금과공과",
+"사무용품비",
+"소모품"
+],
+"c_opts": [
+"미지급비용",
+"임대료",
+"미지급금",
+"예수금"
+],
+"amt_opts": [
+1000000,
+992575,
+7425,
+945000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J55",
+"cat": "원천·원가",
+"topic": "사업소득 원천징수",
+"prompt": "프리랜서 강사에게 강사료 1,000,000원을 지급하면서 사업소득세 3%와 지방소득세 0.3%를 원천징수하였다.",
+"debit": "지급수수료",
+"credit": "예수금",
+"amount": 1000000,
+"lines": [
+[
+"지급수수료",
+1000000,
+0
+],
+[
+"예수금",
+0,
+33000
+],
+[
+"보통예금",
+0,
+967000
+]
+],
+"why": "원천징수대상 사업소득(인적용역)은 지급액의 3% + 지방소득세 0.3% = 3.3%를 뗀다. 30,000 + 3,000 = 33,000원.",
+"trap": "사업소득은 지급액 전액에 세율을 곱한다. 3.3%는 소득세 3% + 지방소득세 0.3%다.",
+"d_opts": [
+"재고자산평가손실",
+"감가상각비",
+"대손금",
+"지급수수료"
+],
+"c_opts": [
+"단기차입금",
+"예수금",
+"유형자산처분이익",
+"이익잉여금"
+],
+"amt_opts": [
+1000000,
+33000,
+967000,
+970000
+],
+"d_ans": 3,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J56",
+"cat": "원천·원가",
+"topic": "기타소득 원천징수",
+"prompt": "강연료 1,000,000원을 지급하면서 필요경비 60%를 인정해 기타소득세를 원천징수하였다. (지방소득세 포함)",
+"debit": "지급수수료",
+"credit": "예수금",
+"amount": 1000000,
+"lines": [
+[
+"지급수수료",
+1000000,
+0
+],
+[
+"예수금",
+0,
+88000
+],
+[
+"보통예금",
+0,
+912000
+]
+],
+"why": "기타소득금액 = 1,000,000 × (1 − 60%) = 400,000원. 소득세 400,000 × 20% = 80,000원, 지방소득세 8,000원 → 합계 88,000원(지급액의 8.8%).",
+"trap": "기타소득세는 지급액 전액이 아니라 필요경비를 뺀 기타소득금액에 곱한다.",
+"d_opts": [
+"지급수수료",
+"기계장치",
+"세금과공과",
+"보험료"
+],
+"c_opts": [
+"이자수익",
+"외상매입금",
+"부가가치세예수금",
+"예수금"
+],
+"amt_opts": [
+1000000,
+88000,
+900000,
+912000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J57",
+"cat": "원천·원가",
+"topic": "퇴직금 지급(원천징수)",
+"prompt": "퇴직자에게 퇴직금 30,000,000원을 지급하면서 퇴직소득세 1,500,000원과 지방소득세 150,000원을 원천징수하고, 퇴직급여충당부채에서 차감하였다.",
+"debit": "퇴직급여충당부채",
+"credit": "예수금",
+"amount": 30000000,
+"lines": [
+[
+"퇴직급여충당부채",
+30000000,
+0
+],
+[
+"예수금",
+0,
+1650000
+],
+[
+"보통예금",
+0,
+28350000
+]
+],
+"why": "퇴직금 지급은 충당부채와 보통예금을 줄인다. 원천징수한 퇴직소득세·지방소득세는 예수금(부채)으로 잡아 두었다가 다음 달 10일까지 납부한다.",
+"trap": "퇴직금을 퇴직급여(비용)로 다시 잡으면 충당부채를 세워 둔 의미가 없다.",
+"d_opts": [
+"퇴직급여충당부채",
+"수도광열비",
+"접대비",
+"부가가치세대급금"
+],
+"c_opts": [
+"감가상각누계액",
+"예수금",
+"외상매입금",
+"임대료"
+],
+"amt_opts": [
+30000000,
+1650000,
+3000000,
+28350000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J58",
+"cat": "원천·원가",
+"topic": "제조경비(전력비)",
+"prompt": "제조부문에서 사용한 전력비 2,000,000원(부가가치세 별도)이 외상으로 발생하였다.",
+"debit": "제조경비",
+"credit": "외상매입금",
+"amount": 2200000,
+"lines": [
+[
+"제조경비",
+2000000,
+0
+],
+[
+"부가가치세대급금",
+200000,
+0
+],
+[
+"외상매입금",
+0,
+2200000
+]
+],
+"why": "제조와 관련된 전력비는 판매비가 아니라 제조경비(원가)로 처리한다.",
+"trap": "같은 전기료라도 공장용은 제조경비, 사무실용은 수도광열비(판매비)다.",
+"d_opts": [
+"부가가치세대급금",
+"정기예금",
+"제조경비",
+"제품"
+],
+"c_opts": [
+"자본금",
+"이자수익",
+"외상매입금",
+"선수수익"
+],
+"amt_opts": [
+2200000,
+2400000,
+200000,
+2000000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J59",
+"cat": "원천·원가",
+"topic": "제품 완성",
+"prompt": "기초재공품 1,000,000원, 당기총제조비용 9,000,000원, 기말재공품 1,500,000원이다. 당기제품제조원가를 제품으로 대체하였다.",
+"debit": "제품",
+"credit": "재공품",
+"amount": 8500000,
+"lines": [
+[
+"제품",
+8500000,
+0
+],
+[
+"재공품",
+0,
+8500000
+]
+],
+"why": "당기제품제조원가 = 기초재공품 1,000,000 + 당기총제조비용 9,000,000 − 기말재공품 1,500,000 = 8,500,000원. 완성품은 제품으로 옮긴다.",
+"trap": "기말재공품을 빼지 않으면 10,000,000원이 된다. 재공품 → 제품 → 매출원가의 흐름을 기억한다.",
+"d_opts": [
+"제품",
+"보험료",
+"이자비용",
+"미수수익"
+],
+"c_opts": [
+"재공품",
+"미지급비용",
+"이자수익",
+"선수수익"
+],
+"amt_opts": [
+8500000,
+8000000,
+9000000,
+10000000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J60",
+"cat": "원천·원가",
+"topic": "매출원가 대체",
+"prompt": "당기 판매한 제품의 원가 7,000,000원을 매출원가로 대체하였다.",
+"debit": "매출원가",
+"credit": "제품",
+"amount": 7000000,
+"lines": [
+[
+"매출원가",
+7000000,
+0
+],
+[
+"제품",
+0,
+7000000
+]
+],
+"why": "판매한 제품의 원가는 매출원가(비용)로 대체한다. 판매되지 않은 제품은 기말재고(자산)로 남는다.",
+"trap": "제품을 판매할 때 ‘상품매출’만 잡고 ‘매출원가’를 빼먹으면 손익계산서의 매출총이익이 과대계상된다.",
+"d_opts": [
+"단기매매증권",
+"감가상각비",
+"매출원가",
+"매출에누리와환입"
+],
+"c_opts": [
+"상품매출",
+"제품",
+"퇴직급여충당부채",
+"외상매입금"
+],
+"amt_opts": [
+7000000,
+6300000,
+7700000,
+700000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+}
+];
+const ACCT = {"상품": {"cat": "자산", "side": "차변", "desc": "판매할 상품의 취득원가"}, "원재료": {"cat": "자산", "side": "차변", "desc": "제품 제조에 쓸 원재료의 취득원가"}, "재공품": {"cat": "자산", "side": "차변", "desc": "제조 중인 미완성품의 원가"}, "제품": {"cat": "자산", "side": "차변", "desc": "완성된 제품의 원가"}, "현금": {"cat": "자산", "side": "차변", "desc": "지폐·동전 등 즉시 쓸 수 있는 자산"}, "보통예금": {"cat": "자산", "side": "차변", "desc": "요구불 예금(입출금 자유)"}, "정기예금": {"cat": "자산", "side": "차변", "desc": "만기가 정해진 예금"}, "단기매매증권": {"cat": "자산", "side": "차변", "desc": "단기 시세차익 목적의 유가증권"}, "외상매출금": {"cat": "자산", "side": "차변", "desc": "상품 판매 대금 중 아직 받지 못한 돈"}, "신용카드매출채권": {"cat": "자산", "side": "차변", "desc": "카드사에서 나중에 받을 카드 판매 대금"}, "대여금": {"cat": "자산", "side": "차변", "desc": "남에게 빌려준 돈(받을 권리)"}, "미수수익": {"cat": "자산", "side": "차변", "desc": "받을 것으로 확정된 수익 중 미입금액"}, "선급보험료": {"cat": "자산", "side": "차변", "desc": "먼저 낸 보험료 중 다음 기간 몫"}, "소모품": {"cat": "자산", "side": "차변", "desc": "구입해 두고 아직 쓰지 않은 소모품"}, "부가가치세대급금": {"cat": "자산", "side": "차변", "desc": "매입 시 낸 매입세액(공제 대상)"}, "기계장치": {"cat": "자산", "side": "차변", "desc": "생산 설비의 취득원가"}, "차량운반구": {"cat": "자산", "side": "차변", "desc": "차량의 취득원가"}, "비품": {"cat": "자산", "side": "차변", "desc": "사무용 비품의 취득원가"}, "소프트웨어": {"cat": "자산", "side": "차변", "desc": "업무용 소프트웨어의 취득원가"}, "토지": {"cat": "자산", "side": "차변", "desc": "토지의 취득원가(면세)"}, "감가상각누계액": {"cat": "자산(차감)", "side": "대변", "desc": "유형자산의 감가상각 누계 — 자산에서 차감"}, "대손충당금": {"cat": "자산(차감)", "side": "대변", "desc": "외상매출금 등에서 차감하는 대손 추정액"}, "외상매입금": {"cat": "부채", "side": "대변", "desc": "상품·원재료 매입 대금 중 미지급액"}, "미지급금": {"cat": "부채", "side": "대변", "desc": "카드 결제 등으로 나중에 지급할 돈"}, "단기차입금": {"cat": "부채", "side": "대변", "desc": "1년 안에 갚을 차입금"}, "예수금": {"cat": "부채", "side": "대변", "desc": "원천징수한 소득세·지방소득세 등 일시 보관금"}, "부가가치세예수금": {"cat": "부채", "side": "대변", "desc": "매출 시 거래처에서 징수한 매출세액"}, "선수수익": {"cat": "부채", "side": "대변", "desc": "먼저 받은 수익 중 다음 기간 몫"}, "미지급비용": {"cat": "부채", "side": "대변", "desc": "발생했지만 아직 지급하지 않은 비용"}, "퇴직급여충당부채": {"cat": "부채", "side": "대변", "desc": "퇴직금 지급에 대비해 쌓아 둔 충당부채"}, "자본금": {"cat": "자본", "side": "대변", "desc": "주식 발행 등 납입자본"}, "이익잉여금": {"cat": "자본", "side": "대변", "desc": "영업으로 번 이익의 누적액"}, "상품매출": {"cat": "수익", "side": "대변", "desc": "상품 판매로 얻은 수익"}, "이자수익": {"cat": "수익", "side": "대변", "desc": "예금 등에서 얻은 이자 수익"}, "임대료": {"cat": "수익", "side": "대변", "desc": "부동산 등을 빌려주고 받는 임대수익"}, "유형자산처분이익": {"cat": "수익", "side": "대변", "desc": "유형자산을 장부금액보다 높게 팔아 생긴 이익"}, "매출환입": {"cat": "수익(차감)", "side": "차변", "desc": "판매한 상품이 반품되어 줄어드는 매출"}, "매출에누리와환입": {"cat": "수익(차감)", "side": "차변", "desc": "가격 인하(에누리)와 반품으로 줄어드는 매출"}, "매출원가": {"cat": "비용", "side": "차변", "desc": "판매한 제품의 원가"}, "급여": {"cat": "비용", "side": "차변", "desc": "직원에게 지급한 급여(총액)"}, "소모품비": {"cat": "비용", "side": "차변", "desc": "당기 중 사용한 소모품의 원가"}, "사무용품비": {"cat": "비용", "side": "차변", "desc": "사무용품 구입·사용액"}, "보험료": {"cat": "비용", "side": "차변", "desc": "당기 중 경과한 보험료"}, "임차료": {"cat": "비용", "side": "차변", "desc": "사무실·점포 등을 빌린 사용료"}, "운반비": {"cat": "비용", "side": "차변", "desc": "판매한 상품의 운송비"}, "이자비용": {"cat": "비용", "side": "차변", "desc": "차입금 등에 지급한 이자"}, "지급수수료": {"cat": "비용", "side": "차변", "desc": "강사료·자문료 등 용역 대가"}, "접대비": {"cat": "비용", "side": "차변", "desc": "거래처 접대·선물 등 기업업무추진비"}, "세금과공과": {"cat": "비용", "side": "차변", "desc": "취득세 외 각종 공과금"}, "감가상각비": {"cat": "비용", "side": "차변", "desc": "유형자산 원가의 당기 배분액"}, "대손상각비": {"cat": "비용", "side": "차변", "desc": "대손충당금 추가 설정액(추정 손실)"}, "대손금": {"cat": "비용", "side": "차변", "desc": "충당금을 쓰지 않고 직접 처리하는 확정 대손"}, "퇴직급여": {"cat": "비용", "side": "차변", "desc": "퇴직금 지급에 대비한 당기 전입액"}, "유형자산처분손실": {"cat": "비용", "side": "차변", "desc": "유형자산을 장부금액보다 낮게 팔아 생긴 손실"}, "재고자산평가손실": {"cat": "비용", "side": "차변", "desc": "재고자산을 저가법으로 평가해 생긴 손실"}, "수도광열비": {"cat": "비용", "side": "차변", "desc": "전기료·수도료 등"}, "제조경비": {"cat": "비용", "side": "차변", "desc": "제조와 관련된 경비(원가 요소)"}, "법인세비용": {"cat": "비용", "side": "차변", "desc": "법인세 — 여기서는 이자에서 원천징수된 세액"}, "지방소득세": {"cat": "비용", "side": "차변", "desc": "지방소득세 — 원천징수된 세액"}};
+const NUM=[0,1,2,3];
+const K="acct_trainer_v1";
+function load(){ try{return JSON.parse(localStorage.getItem(K)||"{}");}catch(e){return {};} }
+let store=load(); store.done=store.done||{}; store.cat=store.cat||"all";
+function persist(){ try{localStorage.setItem(K,JSON.stringify(store));}catch(e){} }
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1500);}
+function fw(n){ return Math.floor(Number(n) + 0.5); }
+function comma(n){ return Number(n).toLocaleString("ko-KR"); }
+function acctLabel(a){ const x=ACCT[a]; return x ? (x.cat+" · 정상잔액 "+x.side) : ""; }
+
+/* ============================================================ 차트(분개) */
+let qs=[], idx=0, pick={d:null,c:null,a:null}, revealed=false;
+
+function pool(cat){ return QUESTIONS.filter(q=>cat==="all"||q.cat===cat); }
+
+function renderHome(){
+  const done=Object.values(store.done);
+  const okc=done.filter(d=>d.ok).length;
+  const rate=done.length? Math.round(okc/done.length*100):0;
+  $("#stats").innerHTML=`
+    <div class="stat"><b>${done.length}</b><span>푼 문항 / 60</span></div>
+    <div class="stat"><b>${rate}%</b><span>정답률</span></div>
+    <div class="stat"><b>${done.length-okc}</b><span>틀린 문항</span></div>`;
+  document.querySelectorAll("#catChips .chip").forEach(c=>{
+    c.classList.toggle("on", c.dataset.cat===store.cat);
+  });
+  const p=pool(store.cat);
+  $("#startBtn").textContent = store.cat==="all" ? "전체 60문제 시작" : store.cat+" "+p.length+"문제 시작";
+  const wrong=QUESTIONS.filter(q=>store.done[q.id] && !store.done[q.id].ok);
+  $("#wrongBtn").textContent = wrong.length? `틀린 ${wrong.length}문제만` : "틀린 문제만";
+  $("#wrongBtn").disabled = !wrong.length;
+}
+
+function start(list){
+  if(!list.length){ toast("문제가 없습니다"); return; }
+  qs=list; idx=0; pick={d:null,c:null,a:null}; revealed=false;
+  $("#home").classList.add("hide"); $("#summary").classList.add("hide");
+  $("#quiz").classList.remove("hide"); $("#topbar").style.display="flex";
+  $("#topTitle").textContent = "빈출 분개 60제";
+  renderQ(); window.scrollTo(0,0);
+}
+
+function optButton(text, i, chosen, revealed, correct, onPick, cls){
+  const b=document.createElement("button");
+  b.className="opt "+(cls||"");
+  b.innerHTML=`<span class="n">${i+1}</span><span>${esc(text)}</span>`;
+  if(revealed){ if(i===correct) b.classList.add("ok"); if(i===chosen && chosen!==correct) b.classList.add("no"); }
+  else if(chosen===i) b.classList.add("sel");
+  b.disabled = revealed;
+  b.onclick=()=>{ if(revealed) return; onPick(i); };
+  return b;
+}
+
+function renderQ(){
+  const q=qs[idx];
+  $("#progress").textContent=(idx+1)+" / "+qs.length;
+  $("#qmeta").innerHTML=`<span class="badge">${q.id}</span><span class="badge teal">${esc(q.cat)}</span>
+     <span class="badge gold">${esc(q.topic)}</span>`;
+  $("#qtext").textContent=q.prompt;
+  const dBox=$("#dOpts"), cBox=$("#cOpts"), aBox=$("#aOpts");
+  dBox.innerHTML=""; cBox.innerHTML=""; aBox.innerHTML="";
+  q.d_opts.forEach((t,i)=>dBox.appendChild(optButton(t,i,pick.d,revealed,q.d_ans,()=>{pick.d=i;renderQ();})));
+  q.c_opts.forEach((t,i)=>cBox.appendChild(optButton(t,i,pick.c,revealed,q.c_ans,()=>{pick.c=i;renderQ();})));
+  q.amt_opts.forEach((t,i)=>aBox.appendChild(optButton(comma(t)+"원",i,pick.a,revealed,q.amt_ans,()=>{pick.a=i;renderQ();})));
+  $("#prevBtn").disabled = idx===0;
+  $("#nextBtn").disabled = idx===qs.length-1;
+  $("#checkBtn").textContent = revealed ? (idx===qs.length-1 ? "결과 보기" : "다음 문제") : "정답 확인";
+  $("#checkBtn").disabled = !revealed && (pick.d==null || pick.c==null || pick.a==null);
+  renderSol();
+}
+
+function clsSpan(a){ const x=ACCT[a]; if(!x) return ""; return `<span class="cls">${esc(x.cat)} · ${esc(x.side)}</span>`; }
+
+function renderSol(){
+  const q=qs[idx], box=$("#sol");
+  if(!revealed){ box.innerHTML=""; return; }
+  const ok = pick.d===q.d_ans && pick.c===q.c_ans && pick.a===q.amt_ans;
+  const rows=q.lines.map(l=>{
+    const dr=l[1]>0;
+    return `<tr><td>${dr?"차변":"대변"}</td><td><b>${esc(l[0])}</b> ${clsSpan(l[0])}</td>
+      <td class="num">${comma(dr?l[1]:l[2])}</td></tr>`;
+  }).join("");
+  const fb = `
+    <div class="fbrow">차변 계정: <b>${esc(q.debit)}</b> ${clsSpan(q.debit)} — 내 답 ${esc(q.d_opts[pick.d])}
+      ${pick.d===q.d_ans?'<span class="good">정답</span>':'<span class="bad">오답</span>'}</div>
+    <div class="fbrow">대변 계정: <b>${esc(q.credit)}</b> ${clsSpan(q.credit)} — 내 답 ${esc(q.c_opts[pick.c])}
+      ${pick.c===q.c_ans?'<span class="good">정답</span>':'<span class="bad">오답</span>'}</div>
+    <div class="fbrow">금액: <b>${comma(q.amount)}원</b> — 내 답 ${comma(q.amt_opts[pick.a])}원
+      ${pick.a===q.amt_ans?'<span class="good">정답</span>':'<span class="bad">오답</span>'}</div>`;
+  box.innerHTML=`<div class="sol">
+    <div class="verdict ${ok?'ok':'no'}">${ok?"정답입니다":"아쉽습니다 — 아래 전체 분개를 확인하세요"}</div>
+    ${fb}
+    <table class="lines"><thead><tr><th>구분</th><th>계정과목 · 계정 분류</th><th style="text-align:right">금액(원)</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="why"><b>해설</b> — ${esc(q.why)}</p>
+    <div class="trap"><b>함정</b> — ${esc(q.trap)}</div>
+  </div>`;
+}
+
+function check(){
+  if(!revealed){
+    if(pick.d==null || pick.c==null || pick.a==null){ toast("차변·대변·금액을 모두 고르세요"); return; }
+    const q=qs[idx];
+    revealed=true;
+    const ok = pick.d===q.d_ans && pick.c===q.c_ans && pick.a===q.amt_ans;
+    store.done[q.id]={ok, pick:{...pick}};
+    persist();
+    renderQ();
+  } else {
+    if(idx<qs.length-1){ idx++; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); }
+    else showSummary();
+  }
+}
+
+function showSummary(){
+  $("#topbar").style.display="none";
+  $("#quiz").classList.add("hide");
+  const box=$("#summary"); box.classList.remove("hide");
+  const cats=[...new Set(qs.map(q=>q.cat))];
+  const rows=cats.map(c=>{
+    const items=qs.filter(q=>q.cat===c);
+    const ok=items.filter(q=>store.done[q.id]&&store.done[q.id].ok).length;
+    return `<tr><td>${esc(c)}</td><td>${ok}/${items.length}</td><td>${Math.round(ok/items.length*100)}%</td></tr>`;
+  }).join("");
+  const wrong=qs.filter(q=>store.done[q.id]&&!store.done[q.id].ok);
+  const allDone=Object.values(store.done);
+  box.innerHTML=`<h2 style="font-size:1.1rem;margin:8px 0 12px">이번 세션 결과</h2>
+    <div class="sumcard"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="text-align:left">영역</th><th style="text-align:left">정답</th><th style="text-align:left">정답률</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="note">전체 누적: ${allDone.filter(d=>d.ok).length}/${allDone.length} 문항 정답</p></div>
+    ${wrong.length?`<button class="btn wide" id="retryWrong">틀린 ${wrong.length}문제 다시 풀기</button>`:
+      `<div class="sumcard"><b>이번 세션은 모두 맞혔습니다.</b><p class="note">다른 영역으로 넘어가거나, 하루 뒤에 다시 풀어 보세요.</p></div>`}
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="homeBtn" style="flex:1">처음으로</button></div>`;
+  const r=$("#retryWrong"); if(r) r.onclick=()=>start(wrong);
+  $("#homeBtn").onclick=()=>{ $("#summary").classList.add("hide"); $("#home").classList.remove("hide"); renderHome(); };
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("#catChips .chip").forEach(c=>{
+  c.onclick=()=>{ store.cat=c.dataset.cat; persist(); renderHome(); };
+});
+$("#startBtn").onclick=()=>start(pool(store.cat));
+$("#wrongBtn").onclick=()=>start(QUESTIONS.filter(q=>store.done[q.id]&&!store.done[q.id].ok));
+$("#resetBtn").onclick=()=>{ if(confirm("푼 기록을 모두 지울까요?")){ store.done={}; persist(); renderHome(); toast("기록을 지웠습니다"); } };
+$("#prevBtn").onclick=()=>{ if(idx>0){ idx--; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); } };
+$("#nextBtn").onclick=()=>{ if(idx<qs.length-1){ idx++; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); } };
+$("#checkBtn").onclick=check;
+
+/* ============================================================ 탭 */
+$("#tabJournal").onclick=()=>{ $("#tabJournal").classList.add("on"); $("#tabCalc").classList.remove("on");
+  $("#journalHome").classList.remove("hide"); $("#calcHome").classList.add("hide"); };
+$("#tabCalc").onclick=()=>{ $("#tabCalc").classList.add("on"); $("#tabJournal").classList.remove("on");
+  $("#journalHome").classList.add("hide"); $("#calcHome").classList.remove("hide"); };
+$("#tabJournal").onclick();
+
+/* ============================================================ 계산기 (calc.py와 같은 식) */
+function nv(id){ const v=Number($(id).value); return isFinite(v) && v>0 ? v : 0; }
+function won(x){ return fw(Number(x)); }
+
+function vatAll(){
+  const s=nv("#vatSupply"), t=nv("#vatTotal");
+  const tax=won(s*0.1);
+  $("#vatTax").textContent=comma(tax)+"원";
+  $("#vatSum").textContent=comma(s+tax)+"원";
+  const supplyRev=won(t/1.1);
+  $("#vatRev").textContent=comma(supplyRev)+"원 / "+comma(t-supplyRev)+"원";
+  const sales=nv("#vatPaySales"), out=won(sales*0.1);
+  const pay=out - nv("#vatPayInput") - nv("#vatPayPre") + nv("#vatPayPen");
+  $("#vatOut").textContent=comma(out)+"원";
+  $("#vatPay").textContent=comma(pay)+"원"+(pay<0?" (환급)":"");
+}
+
+function apAll(){
+  const c=nv("#apCommon"), tx=nv("#apTaxable"), ex=nv("#apExempt");
+  const total=tx+ex;
+  let ratio=0, non=0, rule="안분계산";
+  if(total>0){ ratio=ex/total; }
+  if(total<=0){ rule="공급가액 없음"; }
+  else if(c<50000){ non=0; rule="공통매입세액 5만원 미만 → 전액 공제"; }
+  else if(ratio<0.05 && c<5000000){ non=0; rule="면세공급가액 5% 미만(공통매입세액 500만원 미만) → 전액 공제"; }
+  else { non=won(c*ratio); }
+  $("#apRatio").textContent=(Math.round(ratio*10000)/100).toFixed(2)+"%";
+  $("#apNon").textContent=comma(non)+"원";
+  $("#apDeduct").textContent=comma(c-non)+"원";
+  $("#apRule").textContent="적용: "+rule;
+}
+
+function depAll(){
+  const method=$("#depMethod").value;
+  const cost=nv("#depCost"), residual=nv("#depResidual"), life=Math.max(0, Math.floor(nv("#depLife")));
+  const body=$("#depTable tbody");
+  if(!life || cost<=0){ body.innerHTML=""; $("#depAnnual").textContent="—"; return; }
+  let ratePct, rows=[], annual=0, bv=cost;
+  if(method==="straight"){
+    annual=won((cost-residual)/life);
+    for(let y=1;y<=life;y++){
+      let dep = (y<life) ? annual : (bv - residual);
+      rows.push([y, bv, dep, bv-dep]); bv -= dep;
+    }
+    ratePct=null;
+  } else {
+    const rateInput=Number($("#depRate").value);
+    if(isFinite(rateInput) && rateInput>0){ ratePct=rateInput; }
+    else { ratePct = residual>0 ? (1-Math.pow(residual/cost, 1/life))*100 : 100; }
+    const rate=ratePct/100;
+    for(let y=1;y<=life;y++){
+      let dep=won(bv*rate);
+      if(bv-dep<residual) dep=bv-residual;
+      if(y===life) dep=bv-residual;
+      if(dep<0) dep=0;
+      rows.push([y, bv, dep, bv-dep]); bv -= dep;
+    }
+    annual=rows.length? rows[0][2] : 0;
+  }
+  $("#depAnnual").textContent=comma(annual)+"원";
+  $("#depRateOut").textContent = ratePct==null ? "정액법(상각률 없음)" : (Math.round(ratePct*100)/100).toFixed(2)+"%";
+  body.innerHTML=rows.map(r=>`<tr><td>${r[0]}년</td><td>${comma(r[1])}</td><td>${comma(r[2])}</td><td>${comma(r[3])}</td></tr>`).join("");
+}
+
+function retAll(){
+  const mode=$("#retMode").value;
+  let per;
+  if(mode==="wage"){ per=won(nv("#retDaily")*30*nv("#retYears")); }
+  else { per=nv("#retPer"); }
+  const head=Math.floor(nv("#retHead")), opening=nv("#retOpening"), paid=nv("#retPaid");
+  const required=per*head, before=opening-paid, expense=required-before;
+  $("#retPerOut").textContent=comma(per)+"원";
+  $("#retRequired").textContent=comma(required)+"원";
+  $("#retBefore").textContent=comma(before)+"원";
+  $("#retExpense").textContent=comma(expense)+"원"+(expense<0?" (환입)":"");
+  const e=$("#retEntry");
+  if(expense>=0){ e.textContent=`분개: (차) 퇴직급여 ${comma(expense)}원 / (대) 퇴직급여충당부채 ${comma(expense)}원`; }
+  else { e.textContent=`분개: (차) 퇴직급여충당부채 ${comma(-expense)}원 / (대) 퇴직급여 ${comma(-expense)}원 (환입)`; }
+}
+
+function bdAll(){
+  const closing=nv("#bdClosing"), rate=nv("#bdRate"), opening=nv("#bdOpening"), written=nv("#bdWritten");
+  const required=won(closing*rate/100), before=opening-written, expense=required-before;
+  $("#bdRequired").textContent=comma(required)+"원";
+  $("#bdBefore").textContent=comma(before)+"원";
+  $("#bdExpense").textContent=comma(expense)+"원"+(expense<0?" (환입)":"");
+  const e=$("#bdEntry");
+  if(expense>=0){ e.textContent=`분개: (차) 대손상각비 ${comma(expense)}원 / (대) 대손충당금 ${comma(expense)}원`; }
+  else { e.textContent=`분개: (차) 대손충당금 ${comma(-expense)}원 / (대) 대손상각비 ${comma(-expense)}원 (환입)`; }
+  const bad=nv("#bdBad"), prior=nv("#bdPrior");
+  const one=won(closing*0.01);
+  const ratio = prior>0 ? bad/prior : 0;
+  const byRatio=won(closing*ratio);
+  const limit=Math.max(one, byRatio);
+  $("#bdOne").textContent=comma(one)+"원";
+  $("#bdByRatio").textContent=comma(byRatio)+"원 (대손실적률 "+(Math.round(ratio*1000000)/10000).toFixed(2)+"%)";
+  $("#bdLimit").textContent=comma(limit)+"원";
+}
+
+document.querySelectorAll("#calcHome input, #calcHome select").forEach(el=>{
+  el.addEventListener("input", ()=>{ vatAll(); apAll(); depAll(); retAll(); bdAll(); });
+  el.addEventListener("change", ()=>{ vatAll(); apAll(); depAll(); retAll(); bdAll(); });
+});
+vatAll(); apAll(); depAll(); retAll(); bdAll();
+renderHome();
+</script>
+</body>
+</html>
