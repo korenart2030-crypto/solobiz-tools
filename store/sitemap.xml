@@ -2842,5 +2842,13 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cert-infoproc-2027-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cert-infoproc-2027-guide.html"/>
   </url>
+  <url><loc>https://korenart.kr/store/guides/cert-khistory-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cert-khistory-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cert-khistory-2027-guide.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/cert-realtor-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cert-realtor-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cert-realtor-2027-guide.html"/>
+  </url>
   <!-- guides:end -->
 </urlset>
