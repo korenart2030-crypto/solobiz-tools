@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22403A">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="목표 거리(5K·10K·하프·풀)와 목표 기록(또는 현재 5K 기록), 안정시·최대 심박을 넣으면 km당 페이스·구간별 랩타임·심박 5존(Zone 1~5)·8주 훈련표를 자동 계산합니다. PC·태블릿·모바일 반응형, 인터넷 없이 동작, ∞ 평생 소장.">
+<title>페이스·심박 존 계산기 — 러닝 10K 완주·체형 교정 실전 키트</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FAF7F1;--panel:#FFFDF7;--ink:#1E2622;--ink2:#3B4741;--muted:#6C6A62;--rule:#DCD5C8;
+ --pine:#22403A;--pine2:#33574E;--copper:#B0783C;--copper2:#F2E3CF;--sage:#4C6B5A;--sage2:#E4EEE7;
+ --danger:#9C3B33;--danger2:#F7E3DE;--blue:#3A5A7A;--blue2:#E6ECF3;--amber:#A56A16;--amber2:#FBEFD8;
+}
+@media (prefers-color-scheme:dark){:root{
+ --paper:#121816;--panel:#1A211E;--ink:#EEEAE0;--ink2:#CFCABD;--muted:#99958A;--rule:#33413B;
+ --pine:#8FC2AF;--pine2:#B2D6C8;--copper:#E0A868;--copper2:#3A2C1C;--sage:#9CC9B0;--sage2:#1E3229;
+ --danger:#F0A08E;--danger2:#3A211C;--blue:#9BB8D8;--blue2:#1E2A38;--amber:#E7B562;--amber2:#33260F;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+ word-break:keep-all;overflow-wrap:break-word;padding-bottom:2.4rem}
+header{background:linear-gradient(158deg,#16261F,#22403A 58%,#315449);color:#FBF6EC;padding:1.2rem 1rem 1.1rem}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.28em;line-height:1.3;margin:.35em 0 .3em;font-weight:900}
+header p{margin:0;font-size:.8em;color:#E4DCCB}
+main{max-width:760px;margin:0 auto;padding:1rem .9rem 2rem}
+.step{margin:1.3em 0 .4em;font-size:.92em;font-weight:900;color:var(--pine2);
+ border-left:4px solid var(--copper);padding-left:.55em}
+.chips{display:flex;flex-wrap:wrap;gap:.45em;margin:.5em 0 .2em}
+.chips button{font:inherit;font-size:.88em;font-weight:700;cursor:pointer;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink);border-radius:999px;padding:.42em .95em;line-height:1.2}
+.chips button small{display:block;font-weight:400;font-size:.74em;color:var(--muted);margin-top:.15em}
+.chips button.on{border-color:var(--pine);background:var(--pine);color:#FBF6EC}
+.chips button.on small{color:#D9E4DE}
+.note{font-size:.76em;color:var(--muted);line-height:1.65;margin:.6em 0 0}
+.btnrow{display:flex;gap:.5em;flex-wrap:wrap;margin:1.1em 0}
+.btnrow button{font:inherit;font-size:.88em;font-weight:800;cursor:pointer;border-radius:11px;
+ padding:.62em 1.05em;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.btnrow button.pri{background:var(--pine);border-color:var(--pine);color:#FBF6EC}
+.btnrow button.ghost{color:var(--muted)}
+footer{max-width:760px;margin:0 auto;padding:1.6rem .9rem 2.4rem;font-size:.72em;color:var(--muted);
+ line-height:1.8;border-top:1px solid var(--rule)}
+.err{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;
+ padding:.6em .85em;font-size:.84em;color:var(--danger);font-weight:700;margin:.6em 0}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7em .8em;margin:.5em 0 .2em}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.field{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.6em .75em}
+.field label{display:block;font-size:.74em;font-weight:800;color:var(--muted);margin-bottom:.25em}
+.field .row{display:flex;align-items:center;gap:.3em}
+.field input{font:inherit;font-size:.95em;width:100%;min-width:0;border:1px solid var(--rule);border-radius:8px;
+ padding:.34em .45em;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input.small{width:3.6em}
+.field .unit{font-size:.76em;color:var(--muted);font-weight:700}
+.field .hint{font-size:.68em;color:var(--muted);margin-top:.25em;line-height:1.45}
+.inlinebtn{font:inherit;font-size:.76em;font-weight:800;cursor:pointer;border:1px solid var(--rule);
+ border-radius:8px;background:var(--panel);color:var(--pine2);padding:.28em .55em;margin-left:.3em;white-space:nowrap}
+.summary{background:var(--panel);border:1.5px solid var(--copper);border-radius:15px;padding:.9em 1em;margin:1em 0 .4em;
+ box-shadow:0 3px 16px rgba(176,120,60,.13)}
+.summary .tag{display:inline-block;font-size:.68em;font-weight:900;letter-spacing:.04em;color:#6E4519;
+ background:var(--copper2);border-radius:999px;padding:.18em .7em;margin-bottom:.35em}
+.summary .main{display:flex;flex-wrap:wrap;gap:.4em 1.1em;align-items:baseline}
+.summary .main b{font-size:1.55em;font-weight:900;color:var(--pine);font-variant-numeric:tabular-nums}
+.summary .main span{font-size:.8em;color:var(--muted);font-weight:700}
+.summary .sub{font-size:.82em;color:var(--ink2);margin-top:.3em}
+.rtable{width:100%;border-collapse:collapse;font-size:.78em;line-height:1.5;margin:.5em 0 .2em}
+.rtable th{background:var(--pine);color:#FBF6EC;text-align:left;padding:.45em .55em;font-size:.92em;font-weight:800}
+.rtable td{border:1px solid var(--rule);padding:.42em .55em;vertical-align:top}
+.rtable td.b{font-weight:900;color:var(--copper);white-space:nowrap}
+.rtable td.z{font-weight:900;white-space:nowrap}
+.rtable tr:nth-child(even) td{background:rgba(176,120,60,.06)}
+.scroll{max-height:360px;overflow-y:auto;border:1px solid var(--rule);border-radius:10px;margin:.5em 0 .2em}
+.scroll .rtable{margin:0;font-size:.78em}
+.scroll thead th{position:sticky;top:0}
+.pgrid{width:100%;border-collapse:collapse;font-size:.74em;line-height:1.45;margin:.5em 0 .2em}
+.pgrid th{background:var(--pine2);color:#FBF6EC;text-align:left;padding:.42em .45em;font-weight:800}
+.pgrid td{border:1px solid var(--rule);padding:.4em .45em;vertical-align:top}
+.pgrid td.w{font-weight:900;color:var(--copper);white-space:nowrap}
+.pgrid td small{display:block;color:var(--muted);font-size:.92em;font-weight:400}
+.pgrid tr.rest td{background:rgba(128,128,128,.07)}
+.chips button .em{font-size:1.05em;margin-right:.25em}
+@media(max-width:560px){
+ .mobilehint{display:block!important}
+ #zones .rtable thead{display:none}
+ #zones .rtable,#zones .rtable tbody,#zones .rtable tr,#zones .rtable td{display:block;width:auto}
+ #zones .rtable tr{border:1px solid var(--rule);border-radius:10px;margin:.55em 0;padding:.5em .75em;background:var(--panel)}
+ #zones .rtable td{border:none;padding:.14em 0}
+ #zones .rtable tr:nth-child(even) td{background:transparent}
+ #zones .rtable td[data-l]::before{content:attr(data-l) " · ";color:var(--muted);font-size:.86em;font-weight:700}
+ #zones .rtable td.b{display:inline;margin-right:.4em}
+ #plan .pgrid{min-width:600px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">RUNNING PACE &amp; HR ZONES</div>
+  <h1>러닝 페이스·심박 존 계산기</h1>
+  <p>목표 거리·기록·심박을 넣으면 km당 페이스, 구간별 랩타임, 심박 5존, 8주 훈련표가 나옵니다.</p>
+</header>
+<main>
+  <div class="step">① 목표 거리</div>
+  <div class="chips" id="dist"></div>
+
+  <div class="step">② 목표 기록 — 모르면 비워 두고 아래 현재 5K 기록 입력</div>
+  <div class="fields">
+    <div class="field">
+      <label for="gh">목표 기록 (시 : 분 : 초)</label>
+      <div class="row">
+        <input id="gh" class="small" type="number" inputmode="numeric" min="0" max="12" placeholder="0" aria-label="목표 기록 시">
+        <span class="unit">시</span>
+        <input id="gm" class="small" type="number" inputmode="numeric" min="0" max="59" placeholder="분" aria-label="목표 기록 분">
+        <span class="unit">분</span>
+        <input id="gs" class="small" type="number" inputmode="numeric" min="0" max="59" placeholder="초" aria-label="목표 기록 초">
+        <span class="unit">초</span>
+      </div>
+      <div class="hint">예: 10K를 1시간에 → 시 1 · 분 0 · 초 0</div>
+    </div>
+    <div class="field">
+      <label for="c5m">현재 5K 기록 (분 : 초) — 목표 기록을 비웠을 때</label>
+      <div class="row">
+        <input id="c5m" class="small" type="number" inputmode="numeric" min="10" max="90" placeholder="분" aria-label="현재 5K 기록 분">
+        <span class="unit">분</span>
+        <input id="c5s" class="small" type="number" inputmode="numeric" min="0" max="59" placeholder="초" aria-label="현재 5K 기록 초">
+        <span class="unit">초</span>
+      </div>
+      <div class="hint">Riegel 공식: T2 = T1 × (거리 ÷ 5)^1.06</div>
+    </div>
+    <div class="field">
+      <label for="rest">안정시 심박 (bpm)</label>
+      <div class="row">
+        <input id="rest" type="number" inputmode="numeric" min="30" max="120" aria-label="안정시 심박">
+        <span class="unit">bpm</span>
+      </div>
+      <div class="hint">아침에 일어나기 전 1분간 잰 값 · 50~80이 흔함</div>
+    </div>
+    <div class="field">
+      <label for="hmax">최대 심박 (bpm)</label>
+      <div class="row">
+        <input id="hmax" type="number" inputmode="numeric" min="120" max="230" aria-label="최대 심박">
+        <span class="unit">bpm</span>
+      </div>
+      <div class="row" style="margin-top:.35em">
+        <input id="age" class="small" type="number" inputmode="numeric" min="15" max="90" placeholder="나이" aria-label="나이">
+        <span class="unit">세</span>
+        <button class="inlinebtn" id="agebtn" type="button">나이로 추정</button>
+      </div>
+      <div class="hint">추정식: 208 − 0.7 × 나이 (개인차 있음)</div>
+    </div>
+  </div>
+
+  <div class="btnrow">
+    <button class="pri" id="calc">계산하기</button>
+    <button class="ghost" id="reset">초기화</button>
+  </div>
+  <div id="err"></div>
+
+  <div class="step">결과 — 목표 페이스</div>
+  <div id="summary"></div>
+
+  <div class="step">km당 페이스 · 훈련 페이스</div>
+  <div class="summary" id="paces">
+    <div class="sub" style="margin-top:0">이지런은 목표 페이스 +60~90초 · 롱런 +50~80초 · 템포 −15~0초 · 인터벌 −35~−15초 · 회복 +90~120초</div>
+  </div>
+
+  <div class="step">구간별 랩타임 (균등 페이스)</div>
+  <div class="scroll" id="splits"></div>
+  <p class="note">대회에서는 전반을 5~10초 늦게 시작해 후반에 올리는 편이 안전합니다. 랩타임은 1km마다의
+  구간 시간과 누적 시간입니다.</p>
+
+  <div class="step">심박 5존 (Zone 1~5 · Karvonen)</div>
+  <div id="zones"></div>
+  <p class="note" id="zonenote"></p>
+
+  <div class="step">8주 훈련표 — 내 기록 기준 자동 생성</div>
+  <p class="note mobilehint" style="display:none">휴대폰에서는 표를 좌우로 밀어 ‘토·일’ 열을 볼 수 있습니다.</p>
+  <div class="scroll" id="plan" style="max-height:none;overflow-x:auto"></div>
+  <p class="note">월·금은 휴식(걷기 20분·코어 10분), 수는 근력·자세 20분, 일은 회복 스트레칭 10분입니다.
+  8주차 일요일이 목표 거리 완주·기록 측정일입니다. 하프·풀 표는 10K 완주 경험자를 위한 참고용입니다.</p>
+
+  <div class="hintline" style="display:flex;justify-content:space-between;gap:.6em;font-size:.76em;color:var(--muted)">
+    <span>입력값은 이 기기 브라우저에만 저장됩니다.</span><span>PC · 태블릿 · 모바일 반응형 · ∞ 평생 소장</span>
+  </div>
+</main>
+<footer>
+  러닝 10K 완주·체형 교정 실전 키트 · KORENART PRESS · ∞ 평생 소장<br>
+  이 계산기는 일반적인 운동 지침을 돕는 도구이며 의학적 진단·치료를 대신하지 않습니다.
+  통증·어지럼·가슴 통증이 있으면 운동을 멈추고 전문의에게 상담하세요.
+</footer>
+<script>window.__RPC_DATA={"distances":[{"key":"5k","label":"5K","km":5.0},{"key":"10k","label":"10K","km":10.0},{"key":"half","label":"하프","km":21.0975},{"key":"full","label":"풀","km":42.195}],"zone_defs":[{"key":"Z1","name":"회복 · 워밍업","pct_lo":50,"pct_hi":60,"use":"숨이 편하고 대화가 자연스럽다. 쿨다운·회복 달리기, 긴 걷기."},{"key":"Z2","name":"지방 연소 · 이지런","pct_lo":60,"pct_hi":70,"use":"대화가 가능한 가장 중요한 구간. 주간 러닝 시간의 60~70%를 여기에 둔다."},{"key":"Z3","name":"유산소 파워 · 템포","pct_lo":70,"pct_hi":80,"use":"짧은 문장만 말할 수 있다. 템포런·중간 강도 지속주."},{"key":"Z4","name":"역치 · 인터벌","pct_lo":80,"pct_hi":90,"use":"호흡이 거칠고 몇 단어만 가능하다. 1~5분 인터벌."},{"key":"Z5","name":"최대 노력","pct_lo":90,"pct_hi":100,"use":"오래 유지할 수 없는 최고 강도. 30초~3분, 주 1회 이하."}],"long_km":{"5k":[3.0,3.5,4.0,4.5,5.0,5.5,6.0,3.0],"10k":[4.0,5.0,5.5,6.5,7.5,8.5,9.5,5.0],"half":[6.0,8.0,10.0,12.0,14.0,16.0,18.0,10.0],"full":[10.0,14.0,18.0,22.0,26.0,30.0,32.0,16.0]},"easy_min":{"5k":[20,22,24,26,28,30,32,15],"10k":[25,28,30,32,35,38,40,20],"half":[35,38,40,42,45,45,40,25],"full":[40,45,45,50,50,55,45,30]},"interval_reps":{"1":4,"3":5,"5":6,"7":6,"8":4},"tempo_min":{"2":10,"4":15,"6":18},"price":19000,"sale":4900};</script>
+<script>
+(function(){
+  const $ = (s)=>document.querySelector(s);
+  const KEY='running_pace_zones_v1';
+  const DIST_KM = {'5k':5,'10k':10,'half':21.0975,'full':42.195};
+  const DIST_LABEL = {'5k':'5K','10k':'10K','half':'하프(21.1km)','full':'풀(42.2km)'};
+  const DIST_KM_STR = {'5k':'5','10k':'10','half':'21.0975','full':'42.195'};
+  const DISTS = [['5k','5K','10K 입문·첫 도전'],['10k','10K','5K를 30분 내에'],['half','하프','21.1km'],['full','풀','42.2km']];
+  const ZONE_DEFS = [
+    ['Z1','회복 · 워밍업',50,60,'숨이 편하고 대화가 자연스럽다. 쿨다운·회복 달리기, 긴 걷기.'],
+    ['Z2','지방 연소 · 이지런',60,70,'대화가 가능한 가장 중요한 구간. 주간 러닝 시간의 60~70%를 여기에 둔다.'],
+    ['Z3','유산소 파워 · 템포',70,80,'짧은 문장만 말할 수 있다. 템포런·중간 강도 지속주.'],
+    ['Z4','역치 · 인터벌',80,90,'호흡이 거칠고 몇 단어만 가능하다. 1~5분 인터벌.'],
+    ['Z5','최대 노력',90,100,'오래 유지할 수 없는 최고 강도. 30초~3분, 주 1회 이하.']
+  ];
+  const LONG_KM = {'5k':[3.0,3.5,4.0,4.5,5.0,5.5,6.0,3.0],
+                   '10k':[4.0,5.0,5.5,6.5,7.5,8.5,9.5,5.0],
+                   'half':[6.0,8.0,10.0,12.0,14.0,16.0,18.0,10.0],
+                   'full':[10.0,14.0,18.0,22.0,26.0,30.0,32.0,16.0]};
+  const EASY_MIN = {'5k':[20,22,24,26,28,30,32,15], '10k':[25,28,30,32,35,38,40,20],
+                    'half':[35,38,40,42,45,45,40,25], 'full':[40,45,45,50,50,55,45,30]};
+  const INTERVAL_REPS = {1:4,3:5,5:6,7:6,8:4};
+  const TEMPO_MIN = {2:10,4:15,6:18};
+
+  function r0(x){ return Math.floor(x + 0.5); }
+  function r1(x){ return Math.floor(x * 10 + 0.5) / 10; }
+  function fmtTime(sec){
+    sec = Math.floor(sec);
+    const h = Math.floor(sec/3600), rem = sec%3600, m = Math.floor(rem/60), s = rem%60;
+    const mm = String(m).padStart(2,'0'), ss = String(s).padStart(2,'0');
+    return h ? (h+':'+mm+':'+ss) : (m+':'+ss);
+  }
+  function paceRange(lo, hi){ return fmtTime(lo)+'~'+fmtTime(hi); }
+  function estimateFrom5k(sec5k, km){ return r0(sec5k * Math.pow(km/5.0, 1.06)); }
+  function trainingPaces(p){
+    p = Math.trunc(p);
+    return {goal:p,
+      easy_lo:p+60, easy_hi:p+90, long_lo:p+50, long_hi:p+80, rec_lo:p+90, rec_hi:p+120,
+      tempo_lo:Math.max(p-15,180), tempo_hi:Math.max(p,195),
+      int_lo:Math.max(p-35,160), int_hi:Math.max(p-15,175)};
+  }
+  function paceAnalysis(distKey, goalSec, current5k){
+    const km = DIST_KM[distKey];
+    let est = false;
+    if(!(goalSec > 0)){ goalSec = estimateFrom5k(current5k, km); est = true; }
+    goalSec = Math.trunc(goalSec);
+    const paceSec = r0(goalSec / km);
+    const tp = trainingPaces(paceSec);
+    const totalKm = Math.ceil(km - 1e-9);
+    const splits = [];
+    let prev = 0;
+    for(let i=1;i<=totalKm;i++){
+      const covered = Math.min(i, km);
+      const cum = r0(goalSec * covered / km);
+      const isPart = (i === totalKm) && (Math.abs(km - i) > 1e-9);
+      const seg = isPart ? km - (i - 1) : 1.0;
+      splits.push({km:i, split:cum-prev, cum:cum, partial:isPart, seg:r1(seg)});
+      prev = cum;
+    }
+    return {goal_sec:goalSec, pace_sec:paceSec, est:est, splits:splits,
+      paces:{easy:[tp.easy_lo,tp.easy_hi], long:[tp.long_lo,tp.long_hi],
+             tempo:[tp.tempo_lo,tp.tempo_hi], interval:[tp.int_lo,tp.int_hi],
+             recovery:[tp.rec_lo,tp.rec_hi]}};
+  }
+  function hrZones(rest, hmax){
+    rest = Math.trunc(rest); hmax = Math.trunc(hmax);
+    const hrr = hmax - rest;
+    return ZONE_DEFS.map(function(z){
+      return {key:z[0], name:z[1], pct_lo:z[2], pct_hi:z[3],
+              lo:r0(rest + hrr * (z[2]/100)), hi:r0(rest + hrr * (z[3]/100)), use:z[4]};
+    });
+  }
+  function plan8(distKey, goalSec, current5k){
+    const km = DIST_KM[distKey];
+    if(!(goalSec > 0)){ goalSec = estimateFrom5k(current5k, km); }
+    goalSec = Math.trunc(goalSec);
+    const paceSec = r0(goalSec / km);
+    const tp = trainingPaces(paceSec);
+    const weeks = [];
+    for(let w=1; w<=8; w++){
+      let phase;
+      if(w<=2) phase='적응'; else if(w<=4) phase='기초'; else if(w<=6) phase='지구력';
+      else if(w===7) phase='피크'; else phase='테이퍼·측정';
+      const days = [];
+      days.push({d:'월', kind:'휴식', title:'휴식 · 걷기 20분', detail:'가볍게 걷고 폼롤러 5분. 전날 피로를 남기지 않는다.', pace:'-', dist:'-'});
+      const emin = EASY_MIN[distKey][w-1];
+      const avg = (tp.easy_lo + tp.easy_hi) / 2;
+      const edist = r1(emin * 60 / avg);
+      days.push({d:'화', kind:'이지런', title:'이지런 '+emin+'분', detail:'대화가 가능한 속도. 숨이 차면 속도를 낮춘다.', pace:paceRange(tp.easy_lo, tp.easy_hi), dist:edist.toFixed(1)+'km'});
+      days.push({d:'수', kind:'근력·자세', title:'근력·자세 20분', detail:'스쿼트 15×3 · 힙 브릿지 15×3 · 플랭크 30초×3 · 월싯 10×3. 사무실 10분 루틴 포함.', pace:'-', dist:'-'});
+      if(INTERVAL_REPS[w] !== undefined){
+        const reps = INTERVAL_REPS[w];
+        const kind = (w===8) ? '자극' : '인터벌';
+        days.push({d:'목', kind:kind, title:kind+' '+reps+'×(1분 빠르게 + 2분 회복)', detail:'빠르게는 인터벌 페이스, 회복은 걷거나 아주 천천히. 워밍업·쿨다운 각 5분.', pace:paceRange(tp.int_lo, tp.int_hi), dist:'-'});
+      } else {
+        const tmin = TEMPO_MIN[w];
+        const tavg = (tp.tempo_lo + tp.tempo_hi) / 2;
+        const tdist = r1(tmin * 60 / tavg);
+        days.push({d:'목', kind:'템포런', title:'템포런 '+tmin+'분', detail:'워밍업 5분 뒤 템포 페이스로 유지, 쿨다운 5분.', pace:paceRange(tp.tempo_lo, tp.tempo_hi), dist:tdist.toFixed(1)+'km'});
+      }
+      days.push({d:'금', kind:'휴식', title:'휴식 · 코어 10분', detail:'플랭크·버드독·데드버그 10분. 무리하지 않는다.', pace:'-', dist:'-'});
+      if(w < 8){
+        const lkm = LONG_KM[distKey][w-1];
+        days.push({d:'토', kind:'롱런', title:'롱런 '+lkm.toFixed(1)+'km', detail:'천천히 거리만 늘린다. 중간에 1분 걷기 허용.', pace:paceRange(tp.long_lo, tp.long_hi), dist:lkm.toFixed(1)+'km'});
+      } else {
+        days.push({d:'토', kind:'가벼운 조깅', title:'가벼운 조깅 2km + 드릴', detail:'스트라이드 4×20초 가볍게. 힘을 비축한다.', pace:paceRange(tp.easy_lo, tp.easy_hi), dist:'2.0km'});
+      }
+      if(w === 8){
+        days.push({d:'일', kind:'기록 측정', title:DIST_LABEL[distKey]+' 완주 · 기록 측정', detail:'초반은 목표 페이스보다 10초 천천히, 후반에 올린다.', pace:fmtTime(paceSec), dist:DIST_KM_STR[distKey]+'km'});
+      } else {
+        days.push({d:'일', kind:'회복', title:'회복 스트레칭 10분 + 걷기 15분', detail:'하체 리커버리 루틴(도구 ②)을 활용. 잠을 충분히 잔다.', pace:'-', dist:'-'});
+      }
+      weeks.push({week:w, phase:phase, days:days});
+    }
+    return weeks;
+  }
+  function compute(inp){
+    const pa = paceAnalysis(inp.dist, inp.goalSec, inp.cur5k);
+    const zones = hrZones(inp.rest, inp.hmax);
+    const plan = plan8(inp.dist, inp.goalSec, inp.cur5k);
+    return {dist:inp.dist, goal_sec:pa.goal_sec, pace_sec:pa.pace_sec, est:pa.est,
+            splits:pa.splits, paces:pa.paces, zones:zones, plan:plan};
+  }
+  window.__rpc = {compute:compute, paceAnalysis:paceAnalysis, hrZones:hrZones, plan8:plan8,
+                  estimateFrom5k:estimateFrom5k, fmtTime:fmtTime, trainingPaces:trainingPaces};
+
+  /* ---------------- UI ---------------- */
+  const st = {dist:'10k', gh:'1', gm:'0', gs:'0', c5m:'', c5s:'', rest:'60', hmax:'190', age:''};
+  try{ const raw=localStorage.getItem(KEY); if(raw) Object.assign(st, JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  function num(v){ const n=parseInt(v,10); return isNaN(n)?0:n; }
+
+  function renderChips(){
+    $('#dist').innerHTML = DISTS.map(function(d){
+      return '<button data-v="'+d[0]+'"'+(st.dist===d[0]?' class="on"':'')+'>'+d[1]+'<small>'+d[2]+'</small></button>';
+    }).join('');
+    document.querySelectorAll('#dist button').forEach(function(b){
+      b.onclick=function(){ st.dist=b.getAttribute('data-v'); save(); renderChips(); run(false); };
+    });
+  }
+  function syncInputs(){
+    $('#gh').value=st.gh; $('#gm').value=st.gm; $('#gs').value=st.gs;
+    $('#c5m').value=st.c5m; $('#c5s').value=st.c5s;
+    $('#rest').value=st.rest; $('#hmax').value=st.hmax; $('#age').value=st.age;
+  }
+  function readInputs(){
+    st.gh=$('#gh').value.trim(); st.gm=$('#gm').value.trim(); st.gs=$('#gs').value.trim();
+    st.c5m=$('#c5m').value.trim(); st.c5s=$('#c5s').value.trim();
+    st.rest=$('#rest').value.trim(); st.hmax=$('#hmax').value.trim(); st.age=$('#age').value.trim();
+    save();
+  }
+
+  function err(msg){ $('#err').innerHTML = msg ? '<div class="err">'+msg+'</div>' : ''; }
+
+  function run(auto){
+    if(auto) syncInputs();
+    readInputs();
+    err('');
+    const dist = st.dist;
+    const goalSec = num(st.gh)*3600 + num(st.gm)*60 + num(st.gs);
+    const cur5k = num(st.c5m)*60 + num(st.c5s);
+    if(goalSec <= 0 && cur5k <= 0){
+      err('목표 기록 또는 현재 5K 기록 중 하나는 넣어 주세요. (예: 목표 10K 1:00:00)');
+      $('#summary').innerHTML=''; $('#splits').innerHTML=''; $('#zones').innerHTML=''; $('#plan').innerHTML='';
+      return;
+    }
+    const rest = num(st.rest), hmax = num(st.hmax);
+    if(rest < 30 || rest > 120){ err('안정시 심박은 30~120 사이로 넣어 주세요.'); return; }
+    if(hmax < 120 || hmax > 230){ err('최대 심박은 120~230 사이로 넣어 주세요.'); return; }
+    if(hmax - rest < 30){ err('최대 심박은 안정시 심박보다 30 이상 높아야 합니다.'); return; }
+
+    const r = compute({dist:dist, goalSec:goalSec, cur5k:cur5k, rest:rest, hmax:hmax});
+    const pa = r.paces;
+    const paceTxt = fmtTime(r.pace_sec)+' /km';
+    const goalTxt = fmtTime(r.goal_sec);
+    const estTag = r.est ? '<span class="tag">Riegel 예상 기록 · 현재 5K 기준</span>' : '<span class="tag">목표 기록 기준</span>';
+    $('#summary').innerHTML =
+      estTag +
+      '<div class="main"><b>'+paceTxt+'</b><span>'+DIST_LABEL[dist]+' · '+goalTxt+'</span><span>목표 페이스</span></div>'+
+      '<div class="sub">이지런 <b>'+paceRange(pa.easy[0],pa.easy[1])+'</b> · 롱런 <b>'+paceRange(pa.long[0],pa.long[1])+'</b> · 템포 <b>'+paceRange(pa.tempo[0],pa.tempo[1])+'</b> · 인터벌 <b>'+paceRange(pa.interval[0],pa.interval[1])+'</b></div>';
+    $('#paces').innerHTML = '<div class="sub" style="margin-top:0">이지런은 목표 페이스 +60~90초 · 롱런 +50~80초 · 템포 −15~0초 · 인터벌 −35~−15초 · 회복 +90~120초</div>' +
+      '<table class="rtable"><thead><tr><th>훈련</th><th>페이스 (/km)</th><th>쓰는 곳</th></tr></thead><tbody>' +
+      '<tr><td class="b">목표 페이스</td><td><b>' + fmtTime(r.pace_sec) + '</b></td><td>' + DIST_LABEL[dist] + ' 완주 페이스</td></tr>' +
+      '<tr><td class="b">이지런</td><td><b>' + paceRange(pa.easy[0], pa.easy[1]) + '</b></td><td>화 이지런 · 주간 러닝의 60~70%</td></tr>' +
+      '<tr><td class="b">롱런</td><td><b>' + paceRange(pa.long[0], pa.long[1]) + '</b></td><td>토 롱런 (대화 가능한 속도)</td></tr>' +
+      '<tr><td class="b">템포</td><td><b>' + paceRange(pa.tempo[0], pa.tempo[1]) + '</b></td><td>목 템포런 10~18분</td></tr>' +
+      '<tr><td class="b">인터벌</td><td><b>' + paceRange(pa.interval[0], pa.interval[1]) + '</b></td><td>목 인터벌 1분 빠르게</td></tr>' +
+      '<tr><td class="b">회복</td><td><b>' + paceRange(pa.recovery[0], pa.recovery[1]) + '</b></td><td>쿨다운 · 회복 달리기</td></tr>' +
+      '</tbody></table>';
+    $('#splits').innerHTML = '<table class="rtable"><thead><tr><th>구간</th><th>구간 거리</th><th>구간 시간</th><th>누적 시간</th></tr></thead><tbody>' +
+      r.splits.map(function(s){
+        return '<tr><td class="b">'+s.km+' km</td><td>'+(s.partial ? ('약 '+s.seg.toFixed(1)+' km') : '1.0 km')+
+          '</td><td>'+(s.partial ? ('약 '+fmtTime(s.split)) : fmtTime(s.split))+'</td><td><b>'+fmtTime(s.cum)+'</b></td></tr>';
+      }).join('') + '</tbody></table>';
+    $('#zones').innerHTML = '<table class="rtable"><thead><tr><th>존</th><th>이름</th><th>%HRR</th><th>심박 (bpm)</th><th>쓰는 훈련</th></tr></thead><tbody>' +
+      r.zones.map(function(z){
+        return '<tr><td class="b">'+z.key+'</td><td class="z" data-l="이름">'+z.name+'</td><td data-l="%HRR">'+z.pct_lo+'~'+z.pct_hi+'%</td>'+
+          '<td data-l="심박"><b>'+z.lo+'~'+z.hi+' bpm</b></td><td data-l="쓰는 훈련">'+z.use+'</td></tr>';
+      }).join('') + '</tbody></table>';
+    $('#zonenote').innerHTML = '안정시 '+rest+' · 최대 '+hmax+' (심박 예비량 '+Math.max(0,hmax-rest)+') 기준 — Z2(이지런)가 주간 러닝의 60~70%입니다.';
+
+    let rows = '';
+    r.plan.forEach(function(wk){
+      const pick = {}; wk.days.forEach(function(d){ pick[d.d] = d; });
+      function cell(d, showPace){
+        if(!d) return '<td></td>';
+        const meta = (d.pace!=='-' ? d.pace : '') + (d.dist!=='-' ? (d.pace!=='-' ? ' · ' : '')+d.dist : '');
+        return '<td><b>'+d.title+'</b>'+(meta ? '<small>'+meta+'</small>' : '')+'</td>';
+      }
+      rows += '<tr><td class="w">'+wk.week+'주<small>'+wk.phase+'</small></td>'+
+        cell(pick['화'])+cell(pick['목'])+cell(pick['토'])+cell(pick['일'])+'</tr>';
+    });
+    $('#plan').innerHTML = '<table class="pgrid"><thead><tr><th>주</th><th>화 · 이지런</th><th>목 · 자극</th><th>토 · 롱런</th><th>일 · 회복/측정</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+
+  document.getElementById('calc').onclick=function(){ run(false); };
+  document.getElementById('reset').onclick=function(){
+    st.dist='10k'; st.gh='1'; st.gm='0'; st.gs='0'; st.c5m=''; st.c5s=''; st.rest='60'; st.hmax='190'; st.age='';
+    save(); syncInputs(); renderChips(); run(false);
+  };
+  $('#agebtn').onclick=function(){
+    const age = num($('#age').value);
+    if(age < 15 || age > 90){ err('나이는 15~90 사이로 넣어 주세요 (208 − 0.7 × 나이로 추정합니다).'); return; }
+    st.age=String(age); st.hmax=String(Math.round(208 - 0.7*age)); save(); syncInputs(); err('');
+  };
+  ['gh','gm','gs','c5m','c5s','rest','hmax','age'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', function(){ run(false); });
+  });
+  renderChips(); syncInputs();
+  const hasSaved = (st.gh || st.gm || st.gs || st.c5m || st.c5s);
+  run(hasSaved ? false : true);
+})();
+</script>
+</body>
+</html>
