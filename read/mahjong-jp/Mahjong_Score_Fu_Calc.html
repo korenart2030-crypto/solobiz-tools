@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2E">
+<meta name="description" content="リーチ麻雀の点数・符計算機。親/子・ロン/ツモ・翻数・符から最終点数を計算し、本場・供託も加算。符の内訳モードと点数早見表付き。オフラインで動作します。">
+<title>麻雀 点数・符計算機 | 2027 リーチ麻雀 実戦戦略キット</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#FBFAF4;--panel:#FFFDF7;--ink:#15201A;--ink2:#37423B;--muted:#6A6558;
+--rule:#DCD6C4;--felt:#0E3B2E;--felt2:#1C5A47;--gold:#A9772A;--gold-soft:#F6E7CF;
+--teal:#2A6A5A;--teal-soft:#E6F0EB;--danger:#9C2E1D;--danger-soft:#F8E4DE;
+--amber:#B3761F;--shadow:0 2px 16px rgba(14,59,46,.10)}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+font-size:16px;line-height:1.7;overflow-wrap:break-word}
+header{background:linear-gradient(150deg,#07211A,#0E3B2E 60%,#1A5544);color:#F7F1E3;padding:1.1rem 1rem .9rem}
+header .k{font-size:.62em;letter-spacing:.2em;color:#E7C89A}
+header h1{margin:.25em 0 .1em;font-size:1.22em;line-height:1.3;font-weight:900}
+header p{margin:0;font-size:.74em;color:#D9CFBA}
+header .dev{font-size:.66em;color:#E7C89A;margin-top:.4em}
+.wrap{max-width:960px;margin:0 auto;padding:.9rem .8rem 3rem}
+.tabs{display:flex;gap:.3rem;margin:0 0 .9rem;flex-wrap:wrap}
+.tabs button{flex:1;min-width:8.5em;font:inherit;font-size:.85em;font-weight:800;padding:.55em .6em;
+border:1px solid var(--rule);background:var(--panel);color:var(--ink2);border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--felt);color:#FBF6EA;border-color:var(--felt)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem .95rem;margin:0 0 .9rem;
+box-shadow:var(--shadow)}
+.card h2{font-size:1em;margin:0 0 .7em;color:var(--felt);letter-spacing:.01em}
+.card h3{font-size:.9em;margin:1.1em 0 .45em;color:var(--felt2)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.45rem 0}
+.field{flex:1 1 8em;min-width:0}
+.field label{display:block;font-size:.72em;font-weight:800;color:var(--muted);margin-bottom:.2em}
+select,input[type=number]{width:100%;font:inherit;font-size:.9em;padding:.45em .5em;border:1px solid var(--rule);
+border-radius:9px;background:#fff;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;width:100%}
+.seg button{flex:1;font:inherit;font-size:.85em;padding:.5em .2em;border:0;background:#fff;color:var(--ink2);
+font-weight:800;cursor:pointer}
+.seg button.on{background:var(--gold-soft);color:#6B4412}
+.result{background:var(--felt);color:#F7F1E3;border-radius:14px;padding:1rem;margin:.2rem 0 .6rem}
+.result .lab{font-size:.7em;color:#CFC5B0;letter-spacing:.14em}
+.result .main{font-size:1.9em;font-weight:900;color:#FFF6E2;line-height:1.15;margin:.1em 0}
+.result .sub{font-size:.86em;color:#E9DFC8}
+.result .badge{display:inline-block;background:var(--gold-soft);color:#6B4412;font-size:.68em;font-weight:900;
+padding:.16em .6em;border-radius:999px;margin-left:.4em;vertical-align:middle}
+.breaks{font-size:.86em;color:var(--ink2)}
+.breaks div{display:flex;justify-content:space-between;border-top:1px dotted var(--rule);padding:.28em 0}
+.breaks div:first-child{border-top:0}
+.breaks b{font-weight:800;color:var(--felt)}
+table{width:100%;border-collapse:collapse;font-size:.8em}
+th,td{border:1px solid var(--rule);padding:.35em .4em;text-align:left;vertical-align:top}
+th{background:var(--felt);color:#FBF6EA;font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:.76em;color:var(--muted);line-height:1.65}
+.tip{background:var(--teal-soft);border-left:4px solid var(--teal);padding:.6em .8em;border-radius:0 10px 10px 0;
+font-size:.8em;margin:.7em 0}
+.tilebtn{background:none;border:0;padding:0;margin:2px;cursor:pointer;border-radius:8px;
+transition:transform .12s,box-shadow .12s;display:inline-block;line-height:0}
+.tilebtn:hover{transform:translateY(-3px)}
+.tilebtn:active{transform:translateY(0)}
+.tilebtn.sel{box-shadow:0 0 0 3px var(--gold);border-radius:8px}
+.hand{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:1px;
+background:#0E3B2E;border-radius:14px;padding:.7rem .4rem}
+.hand .tilebtn{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}
+.qhead .qn{font-weight:900;color:var(--felt);font-size:1.05em}
+.qhead .st{font-size:.74em;color:var(--muted)}
+.btn{font:inherit;font-size:.82em;font-weight:800;border:1px solid var(--rule);background:#fff;color:var(--ink);
+border-radius:10px;padding:.5em .85em;cursor:pointer}
+.btn.primary{background:var(--felt);color:#FBF6EA;border-color:var(--felt)}
+.btn.gold{background:var(--gold-soft);color:#6B4412;border-color:#D9BE8B}
+.btn:disabled{opacity:.4;cursor:default}
+.verdict{border-radius:12px;padding:.75em .9em;font-weight:800;margin:.7rem 0}
+.verdict.ok{background:var(--teal-soft);color:#12503F;border-left:5px solid var(--teal)}
+.verdict.ng{background:var(--danger-soft);color:#7E2416;border-left:5px solid var(--danger)}
+.verdict small{display:block;font-weight:400;font-size:.8em;margin-top:.3em;color:var(--ink2)}
+.uke{display:flex;flex-wrap:wrap;gap:4px;margin:.4rem 0 .2rem}
+.uke .u{display:flex;flex-direction:column;align-items:center;font-size:.62em;color:var(--muted)}
+.uke .u b{font-size:1.1em;color:var(--felt)}
+.bar{height:8px;background:var(--rule);border-radius:99px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.statline{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8em;color:var(--ink2)}
+.statline b{color:var(--felt);font-size:1.15em}
+footer{font-size:.72em;color:var(--muted);text-align:center;padding:1.4rem .8rem 2rem;line-height:1.8}
+@media(max-width:420px){header h1{font-size:1.08em}.result .main{font-size:1.5em}
+ .wrap{padding:.8rem .6rem 2.6rem}.card{padding:.8rem .7rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">KORENART PRESS · MAHJONG TOOL 01</div>
+  <h1>麻雀 点数・符計算機</h1>
+  <p>親/子・ロン/ツモ・翻数・符 → 最終点数。本場・供託も自動で加算します。</p>
+  <div class="dev">PC・タブレット・スマートフォン対応 · インターネットなしで動作 · ∞ 永久保存</div>
+</header>
+<div class="wrap">
+  <div class="tabs">
+    <button id="tab-score" class="on" onclick="showTab('score')">点数計算</button>
+    <button id="tab-fu" onclick="showTab('fu')">符の内訳</button>
+    <button id="tab-table" onclick="showTab('table')">点数表</button>
+  </div>
+
+  <section id="pane-score">
+    <div class="card">
+      <h2>条件を選ぶ</h2>
+      <div class="row">
+        <div class="field"><label>親／子</label>
+          <div class="seg"><button id="b-dealer" onclick="setSeat(true)">親</button><button id="b-nodealer" class="on" onclick="setSeat(false)">子</button></div>
+        </div>
+        <div class="field"><label>和了り方</label>
+          <div class="seg"><button id="b-ron" class="on" onclick="setWin(false)">ロン</button><button id="b-tsumo" onclick="setWin(true)">ツモ</button></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>翻数</label>
+          <select id="han"><option value="1" selected>1翻</option><option value="2">2翻</option><option value="3">3翻</option><option value="4">4翻</option><option value="5">5翻</option><option value="6">6翻</option><option value="7">7翻</option><option value="8">8翻</option><option value="9">9翻</option><option value="10">10翻</option><option value="11">11翻</option><option value="12">12翻</option><option value="13">13翻</option></select>
+        </div>
+        <div class="field"><label>符</label>
+          <select id="fu"><option value="20">20符</option><option value="25">25符</option><option value="30" selected>30符</option><option value="40">40符</option><option value="50">50符</option><option value="60">60符</option><option value="70">70符</option><option value="80">80符</option><option value="90">90符</option><option value="100">100符</option><option value="110">110符</option></select>
+        </div>
+        <div class="field"><label>本場</label>
+          <input id="honba" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="field"><label>供託（リーチ棒）</label>
+          <input id="sticks" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+        </div>
+      </div>
+      <div class="result">
+        <div class="lab">合計（本場・供託込み）</div>
+        <div class="main" id="r-total">—</div>
+        <div class="sub" id="r-pay">—</div>
+        <div class="sub" id="r-extra"></div>
+      </div>
+      <div class="breaks" id="r-breaks"></div>
+      <div class="tip">点数＝基本点×4（子ロン）／×6（親ロン）／子ツモは子1・親2。5翻以上は満貫・跳満・倍満・三倍満・役満で頭打ちになります。</div>
+    </div>
+    <div class="card">
+      <h2>よく使う点数</h2>
+      <table><tr><th>場面</th><th>点数</th></tr>
+        <tr><td>子 30符1翻 ロン</td><td class="n" id="q1">1000</td></tr>
+        <tr><td>子 30符2翻 ロン</td><td class="n" id="q2">2000</td></tr>
+        <tr><td>子 30符3翻 ロン</td><td class="n" id="q3">3900</td></tr>
+        <tr><td>子 30符4翻 ロン</td><td class="n" id="q4">7700</td></tr>
+        <tr><td>満貫（子／親）</td><td class="n">8000／12000</td></tr>
+        <tr><td>跳満（子／親）</td><td class="n">12000／18000</td></tr>
+        <tr><td>倍満（子／親）</td><td class="n">16000／24000</td></tr>
+        <tr><td>役満（子／親）</td><td class="n">32000／48000</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="pane-fu" style="display:none">
+    <div class="card">
+      <h2>符の内訳から計算する</h2>
+      <div class="row">
+        <div class="field"><label>門前／副露</label>
+          <div class="seg"><button id="f-menz" class="on" onclick="setMenzen(true)">門前</button><button id="f-open" onclick="setMenzen(false)">鳴きあり</button></div>
+        </div>
+        <div class="field"><label>和了り方</label>
+          <div class="seg"><button id="f-ron" class="on" onclick="setFuWin(false)">ロン</button><button id="f-tsumo" onclick="setFuWin(true)">ツモ</button></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>雀頭</label>
+          <select id="f-pair">
+            <option value="none">数牌・客風（0符）</option>
+            <option value="yakuhai">役牌（+2符）</option>
+            <option value="double">連風牌（+4符）</option>
+          </select>
+        </div>
+        <div class="field"><label>待ち</label>
+          <select id="f-wait">
+            <option value="ryanmen">両面・シャボ（0符）</option>
+            <option value="kanchan">嵌張（+2符）</option>
+            <option value="penchan">辺張（+2符）</option>
+            <option value="tanki">単騎（+2符）</option>
+          </select>
+        </div>
+        <div class="field"><label>七対子</label>
+          <div class="seg"><button id="f-nochi" class="on" onclick="setChiitoi(false)">いいえ</button><button id="f-chi" onclick="setChiitoi(true)">はい</button></div>
+        </div>
+      </div>
+      <h3>面子（4組）</h3>
+      <div class="row" id="meld-rows"></div>
+      <div class="result">
+        <div class="lab">符</div>
+        <div class="main" id="f-total">30符</div>
+        <div class="sub" id="f-detail">—</div>
+      </div>
+      <div class="breaks" id="f-breaks"></div>
+      <div class="row" style="margin-top:.8rem">
+        <div class="field"><label>翻数（点数まで出す）</label>
+          <select id="f-han"><option value="1" selected>1翻</option><option value="2">2翻</option><option value="3">3翻</option><option value="4">4翻</option><option value="5">5翻</option><option value="6">6翻</option><option value="7">7翻</option><option value="8">8翻</option><option value="9">9翻</option><option value="10">10翻</option><option value="11">11翻</option><option value="12">12翻</option><option value="13">13翻</option></select>
+        </div>
+        <div class="field"><label>親／子</label>
+          <select id="f-seat"><option value="0">子</option><option value="1">親</option></select>
+        </div>
+      </div>
+      <div class="result" style="background:#1C5A47">
+        <div class="lab">点数</div>
+        <div class="main" id="f-score">—</div>
+        <div class="sub" id="f-score-sub"></div>
+      </div>
+      <div class="tip">平和ツモは20符、七対子は25符、喰い平和ロンは30符。それ以外は10符単位に切り上げます。</div>
+    </div>
+  </section>
+
+  <section id="pane-table" style="display:none">
+    <div class="card"><h2>子のロン</h2><div class="tblwrap"><table id="tbl-ko-ron"></table></div></div>
+    <div class="card"><h2>親のロン</h2><div class="tblwrap"><table id="tbl-oya-ron"></table></div></div>
+    <div class="card"><h2>子のツモ（子／親の支払い）</h2><div class="tblwrap"><table id="tbl-ko-tsumo"></table></div></div>
+    <div class="card"><h2>親のツモ（オール）</h2><div class="tblwrap"><table id="tbl-oya-tsumo"></table></div></div>
+    <div class="card"><h2>5翻以上</h2>
+      <table><tr><th>翻数</th><th>名称</th><th>子ロン</th><th>子ツモ</th><th>親ロン</th><th>親ツモ</th></tr>
+      <tr><td>5</td><td>満貫</td><td class="n">8000</td><td class="n">2000/4000</td><td class="n">12000</td><td class="n">4000オール</td></tr>
+      <tr><td>6-7</td><td>跳満</td><td class="n">12000</td><td class="n">3000/6000</td><td class="n">18000</td><td class="n">6000オール</td></tr>
+      <tr><td>8-10</td><td>倍満</td><td class="n">16000</td><td class="n">4000/8000</td><td class="n">24000</td><td class="n">8000オール</td></tr>
+      <tr><td>11-12</td><td>三倍満</td><td class="n">24000</td><td class="n">6000/12000</td><td class="n">36000</td><td class="n">12000オール</td></tr>
+      <tr><td>13+</td><td>数え役満</td><td class="n">32000</td><td class="n">8000/16000</td><td class="n">48000</td><td class="n">16000オール</td></tr>
+      </table>
+      <p class="note">本場1本ごとにロン+300点、ツモ+100点×3。供託1本1000点は和了者が受け取ります。</p>
+    </div>
+  </section>
+</div>
+<footer>2027 リーチ麻雀 実戦戦略キット · 点数・符計算機 — KORENART PRESS<br>
+本ツールは標準的なリーチ麻雀の点数計算に基づきます。ローカルルールがある場合はそちらが優先します。</footer>
+
+<script>
+/* ---------- 計算エンジン（Python版と同じ定義） ---------- */
+function roundUp10(n){ return Math.ceil(n/10 - 1e-9)*10; }
+function roundUp100(n){ return Math.ceil(n/100 - 1e-9)*100; }
+function basePoints(han, fu){
+  if (han >= 13) return 8000;
+  if (han >= 11) return 6000;
+  if (han >= 8) return 4000;
+  if (han >= 6) return 3000;
+  if (han >= 5) return 2000;
+  return Math.min(fu * Math.pow(2, han + 2), 2000);
+}
+function limitName(han, fu){
+  if (han >= 13) return '数え役満';
+  if (han >= 11) return '三倍満';
+  if (han >= 8) return '倍満';
+  if (han >= 6) return '跳満';
+  if (han >= 5) return '満貫';
+  if (fu * Math.pow(2, han + 2) >= 2000) return '満貫';
+  return '';
+}
+function scoreCalc(han, fu, dealer, tsumo, honba, sticks){
+  honba = honba || 0; sticks = sticks || 0;
+  var base = basePoints(han, fu), total, pay = {};
+  if (tsumo){
+    if (dealer){
+      var each = roundUp100(base * 2);
+      total = each * 3 + honba * 300 + sticks * 1000;
+      pay = {each: each, ko: each, oya: each};
+    } else {
+      var fromKo = roundUp100(base), fromOya = roundUp100(base * 2);
+      total = fromKo * 2 + fromOya + honba * 300 + sticks * 1000;
+      pay = {ko: fromKo, oya: fromOya};
+    }
+  } else {
+    var ron = roundUp100(base * (dealer ? 6 : 4));
+    total = ron + honba * 300 + sticks * 1000;
+    pay = {ron: ron};
+  }
+  return {total: total, pay: pay, base: base, limit: limitName(han, fu)};
+}
+function fuTotal(menzenRon, tsumo, pair, wait, melds, chiitoi){
+  if (chiitoi) return 25;
+  var pinfu = melds.every(function(m){ return m === 'shun'; }) && pair === 'none' && wait === 'ryanmen';
+  if (pinfu) return tsumo ? 20 : 30;
+  var fu = 20;
+  if (tsumo) fu += 2;
+  if (menzenRon) fu += 10;
+  fu += ({none:0, yakuhai:2, double:4})[pair] || 0;
+  if (wait === 'kanchan' || wait === 'penchan' || wait === 'tanki') fu += 2;
+  var MF = {shun:0, kotu_simple:2, kotu_term:4, kan_simple:8, kan_term:16};
+  melds.forEach(function(m){ fu += MF[m] || 0; });
+  if (fu === 20) return 30;
+  return roundUp10(fu);
+}
+window.__calc = {roundUp10: roundUp10, roundUp100: roundUp100, basePoints: basePoints, score: scoreCalc, fuTotal: fuTotal};
+
+/* ---------- 点数計算タブ ---------- */
+var S = {dealer:false, tsumo:false};
+function fmt(n){ return n.toLocaleString('en-US'); }
+function setSeat(v){ S.dealer = v; document.getElementById('b-dealer').classList.toggle('on', v);
+  document.getElementById('b-nodealer').classList.toggle('on', !v); renderScore(); }
+function setWin(v){ S.tsumo = v; document.getElementById('b-tsumo').classList.toggle('on', v);
+  document.getElementById('b-ron').classList.toggle('on', !v); renderScore(); }
+function renderScore(){
+  var han = parseInt(document.getElementById('han').value, 10);
+  var fu = parseInt(document.getElementById('fu').value, 10);
+  var honba = Math.max(0, parseInt(document.getElementById('honba').value || '0', 10));
+  var sticks = Math.max(0, parseInt(document.getElementById('sticks').value || '0', 10));
+  var s = scoreCalc(han, fu, S.dealer, S.tsumo, honba, sticks);
+  var pay = '';
+  if (S.tsumo){
+    pay = S.dealer ? (fmt(s.pay.each) + '点オール') : (fmt(s.pay.ko) + ' / ' + fmt(s.pay.oya) + '（子／親）');
+  } else {
+    pay = fmt(s.pay.ron) + '点';
+  }
+  document.getElementById('r-total').innerHTML = fmt(s.total) + '<span style="font-size:.42em">点</span>'
+    + (s.limit ? '<span class="badge">' + s.limit + '</span>' : '');
+  document.getElementById('r-pay').textContent = (S.dealer ? '親' : '子') + '・' + (S.tsumo ? 'ツモ' : 'ロン')
+    + '　' + han + '翻 ' + fu + '符 ＝ ' + pay;
+  var extra = [];
+  if (honba) extra.push('本場' + honba + '（+' + (S.tsumo ? (honba*300) : (honba*300)) + '点）');
+  if (sticks) extra.push('供託' + sticks + '本（+' + (sticks*1000) + '点）');
+  document.getElementById('r-extra').textContent = extra.length ? extra.join('・') : '';
+  document.getElementById('r-breaks').innerHTML =
+      '<div><span>基本点（符×2^(翻+2)）</span><b>' + fmt(s.base) + '</b></div>'
+    + '<div><span>和了の点数（本場・供託を除く）</span><b>' + pay + '</b></div>'
+    + '<div><span>本場 ' + honba + '本</span><b>+' + fmt(honba*300) + '</b></div>'
+    + '<div><span>供託 ' + sticks + '本</span><b>+' + fmt(sticks*1000) + '</b></div>';
+}
+['han','fu','honba','sticks'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', renderScore);
+  document.getElementById(id).addEventListener('change', renderScore);
+});
+
+/* ---------- 符の内訳タブ ---------- */
+var F = {menzen:true, tsumo:false, chiitoi:false};
+var MELD_LABELS = [['shun','順子（0符）'],['kotu_simple','中張の刻子（2符）'],['kotu_term','幺九の刻子（4符）'],
+                   ['kan_simple','中張の槓子（8符）'],['kan_term','幺九の槓子（16符）'],['none','なし']];
+(function(){ var host = document.getElementById('meld-rows'); var html = '';
+  for (var i = 0; i < 4; i++) {
+    html += '<div class="field" style="flex:1 1 46%"><label>面子' + (i+1) + '</label><select id="m' + i + '">';
+    MELD_LABELS.forEach(function(kv){ html += '<option value="' + kv[0] + '"' + (kv[0]==='shun'?' selected':'') + '>' + kv[1] + '</option>'; });
+    html += '</select></div>';
+  }
+  host.innerHTML = html;
+  for (var j = 0; j < 4; j++) { document.getElementById('m' + j).addEventListener('change', renderFu); }
+})();
+function setMenzen(v){ F.menzen = v; document.getElementById('f-menz').classList.toggle('on', v);
+  document.getElementById('f-open').classList.toggle('on', !v); renderFu(); }
+function setFuWin(v){ F.tsumo = v; document.getElementById('f-tsumo').classList.toggle('on', v);
+  document.getElementById('f-ron').classList.toggle('on', !v); renderFu(); }
+function setChiitoi(v){ F.chiitoi = v; document.getElementById('f-chi').classList.toggle('on', v);
+  document.getElementById('f-nochi').classList.toggle('on', !v); renderFu(); }
+function renderFu(){
+  var pair = document.getElementById('f-pair').value;
+  var wait = document.getElementById('f-wait').value;
+  var melds = [];
+  for (var i = 0; i < 4; i++) { melds.push(document.getElementById('m' + i).value); }
+  var meldList = melds.filter(function(m){ return m !== 'none'; });
+  var menzenRon = F.menzen && !F.tsumo;
+  var fu = fuTotal(menzenRon, F.tsumo, pair, wait, meldList, F.chiitoi);
+  document.getElementById('f-total').textContent = fu + '符';
+  var lines = [];
+  if (F.chiitoi) {
+    lines.push(['七対子（固定）', '25']);
+    document.getElementById('f-detail').textContent = '七対子は25符で確定します。';
+  } else {
+    var pinfu = meldList.every(function(m){ return m === 'shun'; }) && pair === 'none' && wait === 'ryanmen';
+    if (pinfu) {
+      lines.push(['平和（' + (F.tsumo ? 'ツモ20符' : 'ロン30符') + '）', F.tsumo ? '20' : '30']);
+      document.getElementById('f-detail').textContent = '平和の例外。ツモは20符、ロンは30符。';
+    } else {
+      lines.push(['基本符', '20']);
+      if (F.tsumo) lines.push(['ツモ', '+2']);
+      if (menzenRon) lines.push(['門前ロン', '+10']);
+      if (pair === 'yakuhai') lines.push(['雀頭（役牌）', '+2']);
+      if (pair === 'double') lines.push(['雀頭（連風牌）', '+4']);
+      if (wait !== 'ryanmen') lines.push(['待ち（' + ({kanchan:'嵌張',penchan:'辺張',tanki:'単騎'})[wait] + '）', '+2']);
+      var MF = {shun:['順子',0], kotu_simple:['中張刻子',2], kotu_term:['幺九刻子',4], kan_simple:['中張槓子',8], kan_term:['幺九槓子',16]};
+      var sum = 20 + (F.tsumo?2:0) + (menzenRon?10:0) + ({none:0,yakuhai:2,double:4})[pair]
+              + (wait !== 'ryanmen' ? 2 : 0);
+      meldList.forEach(function(m){ lines.push([MF[m][0], '+' + MF[m][1]]); sum += MF[m][1]; });
+      document.getElementById('f-detail').textContent = '合計 ' + sum + '符 → 10符単位に切り上げて ' + fu + '符';
+    }
+  }
+  document.getElementById('f-breaks').innerHTML = lines.map(function(l){
+    return '<div><span>' + l[0] + '</span><b>' + l[1] + '</b></div>';
+  }).join('');
+  var han = parseInt(document.getElementById('f-han').value, 10);
+  var dealer = document.getElementById('f-seat').value === '1';
+  var s = scoreCalc(han, fu, dealer, F.tsumo, 0, 0);
+  var pay = F.tsumo ? (dealer ? fmt(s.pay.each) + '点オール' : fmt(s.pay.ko) + ' / ' + fmt(s.pay.oya))
+                    : fmt(s.pay.ron) + '点';
+  document.getElementById('f-score').innerHTML = fmt(s.total) + '<span style="font-size:.42em">点</span>'
+    + (s.limit ? '<span class="badge">' + s.limit + '</span>' : '');
+  document.getElementById('f-score-sub').textContent = (dealer ? '親' : '子') + '・' + (F.tsumo ? 'ツモ' : 'ロン')
+    + '　' + han + '翻 ' + fu + '符 ＝ ' + pay;
+}
+['f-pair','f-wait','f-han','f-seat'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', renderFu);
+});
+
+/* ---------- 点数表タブ ---------- */
+function buildTable(id, dealer, tsumo){
+  var han = [1,2,3,4,5,6,7,8,9,10,11,12];
+  var html = '<tr><th>符＼翻</th>' + han.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr>';
+  [20,25,30,40,50,60,70,80,90,100,110].forEach(function(fu){
+    html += '<tr><td><b>' + fu + '符</b></td>';
+    han.forEach(function(h){
+      var s = scoreCalc(h, fu, dealer, tsumo, 0, 0);
+      var v;
+      if (tsumo) { v = dealer ? fmt(s.pay.each) + 'オール' : fmt(s.pay.ko) + '/' + fmt(s.pay.oya); }
+      else { v = fmt(s.total); }
+      html += '<td class="n">' + v + '</td>';
+    });
+    html += '</tr>';
+  });
+  document.getElementById(id).innerHTML = html;
+}
+buildTable('tbl-ko-ron', false, false);
+buildTable('tbl-oya-ron', true, false);
+buildTable('tbl-ko-tsumo', false, true);
+buildTable('tbl-oya-tsumo', true, true);
+
+/* ---------- タブ切替 ---------- */
+function showTab(name){
+  ['score','fu','table'].forEach(function(n){
+    document.getElementById('pane-' + n).style.display = (n === name ? '' : 'none');
+    document.getElementById('tab-' + n).classList.toggle('on', n === name);
+  });
+  if (name === 'table' && !window.__tablesDone) { window.__tablesDone = true; }
+}
+renderScore(); renderFu();
+</script>
+</body>
+</html>
