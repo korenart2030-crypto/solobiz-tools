@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 전기기사 100문항 CBT · KORENART PRESS</title>
+<title>2027 전기기사 실전 모의고사 100문항 · KORENART PRESS</title>
 <style>
 :root{
   --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#FFFFFF; --rule:#DED6C6;
@@ -109,7 +109,7 @@ details .body{padding:0 14px 14px}
 </head>
 <body>
 <div class="topbar">
-  <div class="t" id="topTitle">전기기사 100문항 CBT</div>
+  <div class="t" id="topTitle">전기기사 실전 모의고사 100문항</div>
   <div class="timer hide" id="timer">150:00</div>
 </div><div data-mz-ad="top-slim"></div>
 <div class="wrap">
@@ -117,7 +117,7 @@ details .body{padding:0 14px 14px}
 <!-- 홈 -->
 <div id="home">
   <div class="hero">
-    <h1>2027 전기기사 100문항 CBT</h1>
+    <h1>2027 전기기사 실전 모의고사 100문항</h1>
     <p>전기기사 필기 5과목 × 20문항 = 100문항 · 150분 · <b>평균 60점 이상 &amp; 과목당 40점 이상(과락)</b> 자동 판정 · 오답노트</p>
   </div>
   <div class="stats">
@@ -362,7 +362,7 @@ function markPrac(v){ const it = PRAC[pIdx]; store.prac[String(it.no)] = v; save
 function showHome(){
   clearInterval(ex.timerId);
   $("#exam").classList.add("hide"); $("#result").classList.add("hide"); $("#pracView").classList.add("hide");
-  $("#timer").classList.add("hide"); $("#home").classList.remove("hide"); $("#topTitle").textContent = "전기기사 100문항 CBT";
+  $("#timer").classList.add("hide"); $("#home").classList.remove("hide"); $("#topTitle").textContent = "전기기사 실전 모의고사 100문항";
   $("#wrongCount").textContent = store.wrong.length; $("#wrongCount2").textContent = store.wrong.length;
   const lastFull = store.history.find(h=>h.mode==="full");
   $("#lastScore").textContent = lastFull ? lastFull.avg.toFixed(0)+"점" : "—";
@@ -422,6 +422,6 @@ document.addEventListener("keydown", e=>{
 
 showHome();
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219a" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219a" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219a" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219b" defer></script>
 </body>
 </html>

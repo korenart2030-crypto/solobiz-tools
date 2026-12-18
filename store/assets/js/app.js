@@ -205,24 +205,24 @@
       cert: {
         badge: "NEW · 7 English exam sets",
         h2: "🎓 2027 exam prep — CompTIA A+ 220-1201 · CompTIA A+ 220-1202 · CompTIA Security+ SY0-801 · CompTIA Network+ N10-009 · AWS CLF-C02 · AWS SAA-C03 · AWS AIF-C01",
-        p: "Each set is a study-guide PDF plus an offline CBT that runs in any browser — no install, no account — at US$4.99. The Korean and Japanese exam sets switch with the language buttons above.",
-        note: "Free cheat sheets and 15-question CBT samples for these exams are on the <a href=\"free/\">free page</a>."
+        p: "Each set is a study-guide PDF plus a practice test that runs in any browser — no install, no account — at US$4.99. The Korean and Japanese exam sets switch with the language buttons above.",
+        note: "Free cheat sheets and 15-question practice test samples for these exams are on the <a href=\"free/\">free page</a>."
       }
     },
     cn: {
       career: {
         badge: "NEW · 中文圈 語言·考試 1 號",
         h2: "🎧 語言·考試 — 2027 多益 TOEIC 850+ 金色證書實戰（繁體中文版）",
-        p: "繁體中文講解、英文練題的多益 850 備考組合：A4 本冊 PDF 63 頁＋A5 大字版 143 頁＋EPUB＋離線 HTML 閱讀器＋英文原聲 MP3 37 軌＋離線 CBT 100 題，定價 US$14.99 → 上市優惠 US$4.99（約 NT$160）。手機・平板・電腦全裝置皆可讀。韓語·英語·日語的考試資料與此卡一起切換語言按鈕即可看到。",
-        note: "這套教材的 15 題 CBT 體驗版與考前速記表可在<a href=\"free/\">免費頁</a>直接下載。"
+        p: "繁體中文講解、英文練題的多益 850 備考組合：A4 本冊 PDF 63 頁＋A5 大字版 143 頁＋EPUB＋離線 HTML 閱讀器＋英文原聲 MP3 37 軌＋離線模擬考 100 題，定價 US$14.99 → 上市優惠 US$4.99（約 NT$160）。手機・平板・電腦全裝置皆可讀。韓語·英語·日語的考試資料與此卡一起切換語言按鈕即可看到。",
+        note: "這套教材的 15 題 模擬考 體驗版與考前速記表可在<a href=\"free/\">免費頁</a>直接下載。"
       }
     },
     jp: {
       cert: {
         badge: "NEW · 日本語 3点",
         h2: "🎓 2027 資格対策 — 基本情報技術者（FE）・危険物取扱者 乙種4類（乙4）・ITパスポート",
-        p: "公式の出題範囲に合わせたテキストPDFと、インストール不要でブラウザだけで解けるオフラインCBT。各¥500。韓国語・英語の資格対策は上の言語ボタンで切り替わります。",
-        note: "これらの試験の無料チートシートとCBT 15問のお試しは<a href=\"free/\">無料ページ</a>で受け取れます。"
+        p: "公式の出題範囲に合わせたテキストPDFと、インストール不要でブラウザだけで解けるオフライン模擬試験。各¥500。韓国語・英語の資格対策は上の言語ボタンで切り替わります。",
+        note: "これらの試験の無料チートシートと模擬試験 15問のお試しは<a href=\"free/\">無料ページ</a>で受け取れます。"
       }
     }
   };

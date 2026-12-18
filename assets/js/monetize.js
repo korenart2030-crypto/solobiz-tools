@@ -11,7 +11,7 @@
    · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 그 외=Amazon(solobiztools-20)
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
-   · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html 에 자동 렌더
+   · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html · 무료 도구/체험판·/store/free/ 에 자동 렌더
    · 미리보기 잠금 : /read/{slug}/index.html 앞 20% 무료 → 이후 잠금 모달 + 바로 구매
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
        · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
@@ -83,7 +83,7 @@
       c.affAllowed = true;
       return c;
     }
-    /* 인터랙티브 도구·무료 체험판 — 계산기·CBT 모의고사·시뮬레이터·체크리스트·trial.html
+    /* 인터랙티브 도구·무료 체험판 — 계산기·모의고사·시뮬레이터·체크리스트·trial.html
          · /read/{slug}/{tool}.html  : slug = 리더 폴더(상품) 이름 → 주제별 추천 도구
          · /store/trial/{kit}/...    : kit = 체험판 폴더 이름 (cert-ko·lang-en·fairy-ja …)
        상단 슬림 노출형 1개 + 하단 클릭형 추천 도구 1개 (공유 바·미리보기 잠금은 붙이지 않는다) */
@@ -320,6 +320,9 @@
     ".mz-share__btn--kakao:hover{background:#FFD400;color:#1B1B1B;border-color:#D9C200}",
     ".mz-share__btn--line{background:#06C755;color:#fff;border-color:#05A948}",
     ".mz-share__btn--line:hover{background:#05A948;color:#fff;border-color:#04893B}",
+    /* 도구·체험판·무료 페이지 공유 바 — 차분한 얇은 테두리, 1줄 컴팩트 */
+    ".mz-share--tool{margin:14px auto;padding:9px 12px;border:1px solid rgba(128,120,105,.28);border-radius:12px;background:rgba(128,120,105,.05)}",
+    ".mz-share__lead{font-weight:800;opacity:.92;margin-right:2px}",
     "body.dark .mz-share__btn,[data-theme=\"dark\"] .mz-share__btn{border-color:rgba(210,205,190,.36);background:rgba(210,205,190,.09)}",
     "body.dark .mz-share__btn:hover,[data-theme=\"dark\"] .mz-share__btn:hover{background:#EDE7D8;color:#101725}",
     /* 토스트 */
@@ -616,6 +619,12 @@
     var l = pageLang();
     [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); });
     [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
+    if (C.lang !== l) {
+      C.lang = l;
+      var oldBar = document.querySelector(".mz-share");
+      if (oldBar && oldBar.parentNode) oldBar.parentNode.removeChild(oldBar);
+      mountShare();
+    }
   }
   function watchLang() {
     if (!window.MutationObserver) return;
@@ -808,6 +817,25 @@
     ja: [["line", "LINE"], ["x", "X"], ["share", "📱 共有"], ["copy", "🔗 URLコピー"]],
     zh: [["line", "LINE"], ["wa", "WhatsApp"], ["fb", "Facebook"], ["share", "📱 分享"], ["copy", "🔗 複製連結"]]
   };
+  /* 무료 도구·체험판·무료 목록용 — '내 결과·이 도구 공유하기' (카카오톡·X·링크 복사) */
+  var TOOL_SHARE_DEFS = {
+    ko: [["kakao", "💬 카카오톡"], ["x", "X"], ["copy", "🔗 링크 복사"]],
+    en: [["share", "📱 Share"], ["x", "X"], ["copy", "🔗 Copy Link"]],
+    ja: [["line", "LINE"], ["x", "X"], ["copy", "🔗 URLコピー"]],
+    zh: [["line", "LINE"], ["x", "X"], ["copy", "🔗 複製連結"]]
+  };
+  var TOOL_SHARE_LEAD = {
+    ko: "💡 내 결과·이 도구가 도움이 됐다면 공유하기",
+    en: "💡 Share your result or this tool",
+    ja: "💡 結果・このツールをシェア",
+    zh: "💡 分享結果或這個工具"
+  };
+  var TOOL_SHARE_PREFIX = {
+    ko: "무료 도구 해봤어요: ",
+    en: "Try this free tool: ",
+    ja: "この無料ツール、試してみて: ",
+    zh: "推薦這個免費工具: "
+  };
   var SHARE_TOAST = {
     ko: { copy: "링크를 복사했어요", share: "추천 문구와 링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
     en: { copy: "Link copied", share: "Copied the text and link — paste it into a chat" },
@@ -851,28 +879,54 @@
       toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).share);
     });
   }
+  function shareMode() {
+    if (C.page === "product" || C.page === "read") return "page";
+    if (C.page === "tool") return "tool";
+    if (isFreeIndex()) return "free";
+    return "";
+  }
+  function findToolShareAnchor() {
+    var cands = ["#result", ".res", "#summary", ".summary", ".result", ".resultbox", ".scorecard", "#score", ".score"];
+    for (var i = 0; i < cands.length; i++) {
+      var el = null;
+      try { el = document.querySelector(cands[i]); } catch (e) {}
+      if (el && el.parentNode) return el;
+    }
+    return null;
+  }
   function mountShare() {
-    if (!(C.page === "product" || C.page === "read")) return;
+    var mode = shareMode();
+    if (!mode) return;
     if (document.querySelector(".mz-share")) return;
     var lang = shareLang();
-    var defs = SHARE_DEFS[lang] || SHARE_DEFS.ko;
+    var isPage = mode === "page";
+    var defs = (isPage ? SHARE_DEFS[lang] : TOOL_SHARE_DEFS[lang]) || (isPage ? SHARE_DEFS.ko : TOOL_SHARE_DEFS.ko);
     var url = canonicalUrl();
     var title = shareTitle();
-    var textLine = title + " · SoloBiz Tools";
+    var textLine = isPage ? (title + " · SoloBiz Tools")
+                          : ((TOOL_SHARE_PREFIX[lang] || TOOL_SHARE_PREFIX.ko) + title + " · SoloBiz Tools");
     var bar = document.createElement("div");
-    bar.className = "mz-share";
+    bar.className = "mz-share" + (isPage ? "" : " mz-share--tool");
     bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", lang === "ko" ? "공유" : lang === "ja" ? "シェア" : lang === "zh" ? "分享" : "Share");
+    bar.setAttribute("aria-label", isPage
+      ? (lang === "ko" ? "공유" : lang === "ja" ? "シェア" : lang === "zh" ? "分享" : "Share")
+      : (lang === "ko" ? "내 결과·이 도구 공유하기" : lang === "ja" ? "結果・ツールをシェア" : lang === "zh" ? "分享結果或工具" : "Share your result or this tool"));
+    if (!isPage) {
+      var lead = document.createElement("span");
+      lead.className = "mz-share__lead";
+      lead.textContent = TOOL_SHARE_LEAD[lang] || TOOL_SHARE_LEAD.ko;
+      bar.appendChild(lead);
+    }
 
     defs.forEach(function (d) {
       var kind = d[0], label = d[1];
       var el;
-      if (kind === "share" || kind === "copy") {
+      if (kind === "share" || kind === "copy" || kind === "kakao") {
         el = document.createElement("button");
         el.type = "button";
         el.addEventListener("click", function () {
-          if (kind === "share") doNativeShare(title, textLine, url, lang);
-          else copyText(url, function () { toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).copy); });
+          if (kind === "copy") copyText(url, function () { toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).copy); });
+          else doNativeShare(title, textLine, url, lang);
         });
       } else {
         el = document.createElement("a");
@@ -883,6 +937,7 @@
       el.className = "mz-share__btn mz-share__btn--" + kind;
       el.textContent = label;
       if (kind === "x") el.setAttribute("aria-label", "X (Twitter)");
+      if (kind === "kakao") el.setAttribute("aria-label", "카카오톡으로 공유 (공유 시트 또는 문구·링크 복사)");
       bar.appendChild(el);
     });
 
@@ -890,9 +945,30 @@
       var bb = document.querySelector(".buybox");
       if (bb && bb.parentNode) bb.parentNode.insertBefore(bar, bb.nextSibling);
       else (document.querySelector(".wrap") || document.body).insertBefore(bar, (document.querySelector(".wrap") || document.body).firstChild);
-    } else {
+    } else if (C.page === "read") {
       var host = document.querySelector("main") || document.querySelector(".wrap") || document.querySelector(".container") || document.body;
       host.insertBefore(bar, host.firstChild);
+    } else if (mode === "tool") {
+      /* 도구·체험판: 결과 상자 바로 아래가 가장 자연스럽다. 없으면 하단 추천 도구 위. */
+      var anchor = findToolShareAnchor();
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+      } else {
+        var aff = document.querySelector('[data-mz-aff="auto"]');
+        if (aff && aff.parentNode) aff.parentNode.insertBefore(bar, aff);
+        else {
+          var hostT = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+          hostT.appendChild(bar);
+        }
+      }
+    } else {
+      /* /store/free/ 무료 목록 — 히어로 아래에 한 줄 */
+      var hero = document.querySelector("header.hero") || document.querySelector(".hero");
+      if (hero && hero.parentNode) hero.parentNode.insertBefore(bar, hero.nextSibling);
+      else {
+        var hostF = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+        hostF.insertBefore(bar, hostF.firstChild);
+      }
     }
   }
 

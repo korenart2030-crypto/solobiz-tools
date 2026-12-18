@@ -49,10 +49,10 @@ window.STORE = {
    "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 파일은 구매자 본인의 업무와 학습에 사용할 수 있으며, 재판매·재배포는 허용되지 않습니다.",
    "footer_currency": "가격은 판매처 기준이며 환율·플랫폼 정책에 따라 달라질 수 있습니다.",
    "lang_bar": "언어",
-   "books_fmt": "PDF {p}쪽 + EPUB",
-   "kit_fmt": "ZIP · HTML 도구 {n}종 (오프라인)",
+   "books_fmt": "PDF {p}쪽 + 전자책(EPUB)",
+   "kit_fmt": "ZIP · 스마트폰·PC로 바로 쓰는 도구 {n}종",
    "fairy_fmt": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-   "conv_fmt": "4개 언어 오디오 + HTML 재생기",
+   "conv_fmt": "4개 언어 오디오 + 웹 재생기",
    "close": "닫기",
    "prev": "이전",
    "next": "다음",
@@ -132,8 +132,8 @@ window.STORE = {
    "footer_rights": "© 2026 KorenArt · SoloBiz Tools. Files are licensed for the buyer's own work and study; resale and redistribution are not permitted.",
    "footer_currency": "Prices are set by each storefront and can change with exchange rates and platform policy.",
    "lang_bar": "Language",
-   "books_fmt": "PDF {p} pages + EPUB",
-   "kit_fmt": "ZIP · {n} offline HTML tools",
+   "books_fmt": "PDF {p} pages + ebook (EPUB)",
+   "kit_fmt": "ZIP · {n} tools that open on your phone and PC",
    "fairy_fmt": "4 language ZIPs + printable picture-book PDF",
    "conv_fmt": "4 language audio + HTML player",
    "close": "Close",
@@ -215,8 +215,8 @@ window.STORE = {
    "footer_rights": "© 2026 KorenArt · SoloBiz Tools. ファイルは購入者本人の業務・学習に使えます。再販・再配布は認められません。",
    "footer_currency": "価格は各ストアの設定で、為替やプラットフォームの方針により変わることがあります。",
    "lang_bar": "言語",
-   "books_fmt": "PDF {p}ページ ＋ EPUB",
-   "kit_fmt": "ZIP · オフラインHTMLツール{n}種",
+   "books_fmt": "PDF {p}ページ ＋ 電子書籍(EPUB)",
+   "kit_fmt": "ZIP · スマホ・PCですぐ使えるツール{n}種",
    "fairy_fmt": "4言語ZIP ＋ 印刷用絵本PDF",
    "conv_fmt": "4言語音声 ＋ HTMLプレーヤー",
    "close": "閉じる",
@@ -298,8 +298,8 @@ window.STORE = {
    "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 文件仅限购买者本人工作与学习使用，不得转售或二次分发。",
    "footer_currency": "价格由各平台设定，可能随汇率与平台政策变动。",
    "lang_bar": "语言",
-   "books_fmt": "PDF {p} 页 ＋ EPUB",
-   "kit_fmt": "ZIP · 离线 HTML 工具 {n} 件",
+   "books_fmt": "PDF {p} 页 ＋ 电子书(EPUB)",
+   "kit_fmt": "ZIP · 手机·电脑即开即用工具 {n} 件",
    "fairy_fmt": "四种语言 ZIP ＋ 可打印绘本 PDF",
    "conv_fmt": "四种语言音频 ＋ HTML 播放器",
    "close": "关闭",
@@ -356,19 +356,19 @@ window.STORE = {
   "kit": {
    "kr": {
     "label": "실무 키트",
-    "blurb": "브라우저에서 바로 쓰는 오프라인 HTML 도구"
+    "blurb": "스마트폰·PC에서 바로 쓰는 도구"
    },
    "en": {
     "label": "Business Kits",
-    "blurb": "Offline HTML tools that run in your browser"
+    "blurb": "Tools that open on your phone and PC — nothing to install"
    },
    "jp": {
     "label": "実務キット",
-    "blurb": "ブラウザでそのまま使うオフラインHTMLツール"
+    "blurb": "ブラウザでそのまま使うスマホ・PCですぐ使えるツール"
    },
    "cn": {
     "label": "实务工具包",
-    "blurb": "在浏览器里直接使用的离线 HTML 工具"
+    "blurb": "在浏览器里直接使用的手机·电脑即开即用工具"
    }
   },
   "biz": {
@@ -486,15 +486,15 @@ window.STORE = {
    },
    "en": {
     "label": "New Offline Tool Kits",
-    "blurb": "Offline HTML tools for shops, interviews, pets, budgets and moving — 12 kits"
+    "blurb": "Tools that open on your phone and PC for shops, interviews, pets, budgets and moving — 12 kits"
    },
    "jp": {
     "label": "新作実務キット",
-    "blurb": "お店・面接・ペット・固定費・引越しを計算するオフラインHTMLツール12種"
+    "blurb": "お店・面接・ペット・固定費・引越しを計算するスマホ・PCですぐ使えるツール12種"
    },
    "cn": {
     "label": "新作实务工具包",
-    "blurb": "算店铺·面试·宠物·订阅·搬家的离线 HTML 工具 12 套"
+    "blurb": "算店铺·面试·宠物·订阅·搬家的手机·电脑即开即用工具 12 套"
    }
   },
   "hobby": {
@@ -536,10 +536,10 @@ window.STORE = {
    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
   },
   "kit": {
-   "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-   "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-   "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-   "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+   "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 스마트폰·PC에서 바로 여는 도구 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
+   "en": "A subscription charges you every month and stops when the connection does. These are four tools that open in your browser. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
+   "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはスマホ・PCですぐ開けるツール4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
+   "cn": "订阅制每月扣费，断网就停。这是四个手机·电脑即开即用的工具。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
   },
   "biz": {
    "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
@@ -572,22 +572,22 @@ window.STORE = {
    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
   },
   "hitbook": {
-   "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
-   "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-   "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-   "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+   "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 전자책(EPUB), 네 개 언어로 출간했습니다.",
+   "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised ebook (EPUB) in four languages.",
+   "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化電子書籍(EPUB)、4か国語で刊行しています。",
+   "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 电子书(EPUB)，四种语言出版。"
   },
   "hitkit": {
-   "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-   "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-   "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-   "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+   "kr": "이 키트들도 스마트폰·PC에서 바로 여는 도구입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
+   "en": "These kits are single-file tools that open in your browser too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
+   "jp": "これらのキットもスマホ・PCですぐ開けるツールです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
+   "cn": "这些工具包同样是 手机·电脑即开即用的工具。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
   },
   "hobby": {
-   "kr": "취미로 두는 바둑과 홀덤은 배우는 순서가 있습니다. 바둑은 활로에서 계가로, 홀덤은 팟 오즈에서 레인지로 올라갑니다. 이 두 책은 그 순서를 건너뛰지 않고, 중간에 필요한 계산을 도구로 만들어 붙였습니다 — 사활 퍼즐 연습판과 팟 오즈 계산기입니다. 둘 다 오프라인 HTML이라 인터넷이 끊겨도, 폰에서 압축을 풀지 않아도 그대로 열립니다.",
-   "en": "Hobbies have an order. Go goes from liberties to counting; poker goes from pot odds to ranges. These two books keep that order and attach the tool each step needs — a puzzle board and a pot-odds calculator. Both are offline HTML: they open without a connection and without unzipping anything on a phone.",
-   "jp": "趣味には順番があります。囲碁は呼吸点から地合いへ、ポーカーはポットオッズからレンジへ。この二冊はその順番を飛ばさず、必要な計算を道具にして付けました — 詰碁練習盤とポットオッズ計算機です。どちらもオフラインHTMLで、通信が切れても、スマホで解凍しなくてもそのまま開けます。",
-   "cn": "興趣有順序：圍棋從氣到計地，撲克從勝率到範圍。這兩本書不跳過順序，並把每一步需要的計算做成工具——死活棋盤與勝率計算機。兩者都是離線 HTML，沒有網路、手機免解壓也能直接開。"
+   "kr": "취미로 두는 바둑과 홀덤은 배우는 순서가 있습니다. 바둑은 활로에서 계가로, 홀덤은 팟 오즈에서 레인지로 올라갑니다. 이 두 책은 그 순서를 건너뛰지 않고, 중간에 필요한 계산을 도구로 만들어 붙였습니다 — 사활 퍼즐 연습판과 팟 오즈 계산기입니다. 둘 다 스마트폰·PC로 바로 열기이라 인터넷이 끊겨도, 폰에서 압축을 풀지 않아도 그대로 열립니다.",
+   "en": "Hobbies have an order. Go goes from liberties to counting; poker goes from pot odds to ranges. These two books keep that order and attach the tool each step needs — a puzzle board and a pot-odds calculator. Both are opens in your browser: they open without a connection and without unzipping anything on a phone.",
+   "jp": "趣味には順番があります。囲碁は呼吸点から地合いへ、ポーカーはポットオッズからレンジへ。この二冊はその順番を飛ばさず、必要な計算を道具にして付けました — 詰碁練習盤とポットオッズ計算機です。どちらもスマホ・PCですぐ開けるで、通信が切れても、スマホで解凍しなくてもそのまま開けます。",
+   "cn": "興趣有順序：圍棋從氣到計地，撲克從勝率到範圍。這兩本書不跳過順序，並把每一步需要的計算做成工具——死活棋盤與勝率計算機。兩者都是手機・電腦即開即用，沒有網路、手機免解壓也能直接開。"
   }
  },
  "who": {
@@ -790,10 +790,10 @@ window.STORE = {
     "cn": "21 套实务工具全集"
    },
    "sub": {
-    "kr": "오프라인 HTML 도구 84종 · 구독 없음 · 평생 소장",
-    "en": "84 offline HTML tools · no subscription · yours for life",
-    "jp": "オフラインHTMLツール84種・サブスクなし・永久保持",
-    "cn": "84 件离线 HTML 工具 · 无订阅 · 永久保存"
+    "kr": "스마트폰·PC로 바로 쓰는 도구 84종 · 구독 없음 · 평생 소장",
+    "en": "84 tools that open on your phone and PC · no subscription · yours for life",
+    "jp": "スマホ・PCですぐ使えるツール84種・サブスクなし・永久保持",
+    "cn": "84 件手机·电脑即开即用工具 · 无订阅 · 永久保存"
    },
    "save": {
     "kr": "키트당 1,857원 꼴",
@@ -830,8 +830,8 @@ window.STORE = {
    "sub": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
     "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees.",
-    "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。",
-    "cn": "5 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "jp": "スマホ・PCですぐ使えるツール5種。インストールも会員登録も不要、買い切りです。",
+    "cn": "5 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1047,10 +1047,10 @@ window.STORE = {
     "cn": "客户与项目管理工具包（离线 4 件）"
    },
    "sub": {
-    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 오프라인 HTML 도구 네 가지.",
-    "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
+    "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four tools that open on your phone and PC for freelancers and solo businesses.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1267,8 +1267,8 @@ window.STORE = {
    "sub": {
     "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종.",
     "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1484,10 +1484,10 @@ window.STORE = {
     "cn": "90 天冲刺工具包——目标·习惯·专注·时间块"
    },
    "sub": {
-    "kr": "90일 스프린트를 위한 오프라인 HTML 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄.",
-    "en": "Four offline HTML tools for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "90일 스프린트를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄.",
+    "en": "Four tools that open on your phone and PC for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1707,9 +1707,9 @@ window.STORE = {
    },
    "sub": {
     "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음.",
-    "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Offline HTML, no account, no spreadsheet.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1927,9 +1927,9 @@ window.STORE = {
    },
    "sub": {
     "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서.",
-    "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Offline HTML, no account, no spreadsheet.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Opens in your browser, no account, no spreadsheet.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2144,10 +2144,10 @@ window.STORE = {
     "cn": "创作者变现与内容日历工具包"
    },
    "sub": {
-    "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 오프라인 HTML 도구 네 개.",
-    "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four offline HTML tools for creators, YouTubers and newsletter writers.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 스마트폰·PC로 바로 쓰는 도구 네 개.",
+    "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four tools that open on your phone and PC for creators, YouTubers and newsletter writers.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2363,10 +2363,10 @@ window.STORE = {
     "cn": "AI 提示词工作台（离线 4 件工具）"
    },
    "sub": {
-    "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML.",
-    "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 스마트폰·PC로 바로 열기.",
+    "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Opens in your browser.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2581,10 +2581,10 @@ window.STORE = {
     "cn": "饮食·热量·TDEE 与训练记录工具包"
    },
    "sub": {
-    "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 오프라인 HTML 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
-    "en": "Four offline HTML tools for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 스마트폰·PC로 바로 쓰는 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
+    "en": "Four tools that open on your phone and PC for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2797,10 +2797,10 @@ window.STORE = {
     "cn": "智能旅行行程·预算·AA 分账与打包清单"
    },
    "sub": {
-    "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 오프라인 HTML 도구 4종.",
-    "en": "Four offline HTML tools: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Four tools that open on your phone and PC: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3013,10 +3013,10 @@ window.STORE = {
     "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩"
    },
    "sub": {
-    "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다.",
-    "en": "Four offline study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3174,7 +3174,7 @@ window.STORE = {
    },
    "seoDesc": {
     "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 스터디 플래너 · 복습 계획 · 시험 공부법. SoloBiz Tools.",
-    "en": "Four offline study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. SoloBiz Tools.",
+    "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. SoloBiz Tools.",
     "jp": "学習・試験オフラインキット — 計画・復習・成績管理 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
@@ -3231,10 +3231,10 @@ window.STORE = {
     "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本"
    },
    "sub": {
-    "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다.",
-    "en": "Four offline meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. Opens in your browser, no account.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3391,7 +3391,7 @@ window.STORE = {
    },
    "seoDesc": {
     "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 회의록 양식 · 아젠다 · 액션 아이템. SoloBiz Tools.",
-    "en": "Four offline meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. SoloBiz Tools.",
+    "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. SoloBiz Tools.",
     "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
@@ -3448,10 +3448,10 @@ window.STORE = {
     "cn": "活动策划工具包——预算·宾客·时间表·供应商比价"
    },
    "sub": {
-    "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다.",
-    "en": "Four offline event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. Opens in your browser, no account.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3608,7 +3608,7 @@ window.STORE = {
    },
    "seoDesc": {
     "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 결혼 준비 체크리스트 · 하객 명단 · 행사 예산. SoloBiz Tools.",
-    "en": "Four offline event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. SoloBiz Tools.",
+    "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. SoloBiz Tools.",
     "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "活动策划工具包——预算·宾客·时间表·供应商比价 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
@@ -3665,10 +3665,10 @@ window.STORE = {
     "cn": "装修·搬家管理工具包（离线 4 件）"
    },
    "sub": {
-    "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 오프라인 HTML 도구 4종.",
-    "en": "Four offline HTML tools: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Four tools that open on your phone and PC: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3884,10 +3884,10 @@ window.STORE = {
     "cn": "小团队人事·薪资·考勤工具包"
    },
    "sub": {
-    "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 오프라인 HTML 도구 4종.",
-    "en": "Four offline HTML tools: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Four tools that open on your phone and PC: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4104,10 +4104,10 @@ window.STORE = {
     "cn": "博客·邮件通讯·SEO 内容规划工具包"
    },
    "sub": {
-    "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 오프라인 HTML 도구 4종.",
-    "en": "Four offline HTML tools: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Four tools that open on your phone and PC: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4324,10 +4324,10 @@ window.STORE = {
     "cn": "视频·YouTube·播客制作工具包"
    },
    "sub": {
-    "kr": "영상 작업용 오프라인 HTML 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기.",
-    "en": "Four offline HTML tools for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "영상 작업용 스마트폰·PC로 바로 쓰는 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기.",
+    "en": "Four tools that open on your phone and PC for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4540,10 +4540,10 @@ window.STORE = {
     "cn": "课程·教练·工作坊运营工具包"
    },
    "sub": {
-    "kr": "수업 운영용 오프라인 HTML 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출.",
-    "en": "Four offline HTML tools for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "수업 운영용 스마트폰·PC로 바로 쓰는 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출.",
+    "en": "Four tools that open on your phone and PC for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4756,10 +4756,10 @@ window.STORE = {
     "cn": "合同·租赁·凭证核查工具包"
    },
    "sub": {
-    "kr": "계약 점검용 오프라인 HTML 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산.",
-    "en": "Four offline HTML tools for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "계약 점검용 스마트폰·PC로 바로 쓰는 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산.",
+    "en": "Four tools that open on your phone and PC for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4973,10 +4973,10 @@ window.STORE = {
     "cn": "一人公司税务·增值税·预扣·经费结算工具包"
    },
    "sub": {
-    "kr": "1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
-    "en": "Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
+    "en": "Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -5190,10 +5190,10 @@ window.STORE = {
     "cn": "创业启动成本·盈亏平衡·简易账簿工具包"
    },
    "sub": {
-    "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 오프라인 HTML 도구 4종.",
-    "en": "Four offline HTML tools: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
-    "jp": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件离线 HTML 工具，无需安装与注册，一次买断。"
+    "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Four tools that open on your phone and PC: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
+    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -20361,9 +20361,9 @@ window.STORE = {
     "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具）"
    },
    "sub": {
-    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함.",
-    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet.",
-    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。",
+    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 스마트폰·PC에서 바로 열기, A4 실행표 포함.",
+    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Opens in your browser for phone and PC, with an A4 action sheet.",
+    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。スマホ・PCですぐ開ける、スマホ/PC両対応、A4実行表つき。",
     "cn": "填八行，自动算出每月与每年白花的钱、5年机会成本、该先取消哪一个。离线HTML，手机电脑通用，附A4执行表。"
    },
    "hook": {
@@ -20604,10 +20604,10 @@ window.STORE = {
     "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半"
    },
    "sub": {
-    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB.",
-    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB.",
-    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。",
-    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋EPUB。"
+    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + 전자책(EPUB).",
+    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + ebook (EPUB).",
+    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋電子書籍(EPUB)。",
+    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋电子书(EPUB)。"
    },
    "hook": {
     "kr": "AI에게 무엇을 물어야 할지 몰라서 검색창만 열었다 닫은 적이 있습니까. 이 무료판은 실제 업무 장면에서 쓴 프롬프트 15개를 전문 그대로 싣고, 같은 요청을 어떻게 쓰면 결과가 달라지는지를 Before/After 표로 붙였습니다.",
@@ -20847,10 +20847,10 @@ window.STORE = {
     "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置"
    },
    "sub": {
-    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB.",
-    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB.",
-    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。",
-    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋EPUB。"
+    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + 전자책(EPUB).",
+    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + ebook (EPUB).",
+    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋電子書籍(EPUB)。",
+    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋电子书(EPUB)。"
    },
    "hook": {
     "kr": "점심을 먹고 두 시간 뒤가 늘 무겁고, 새벽 세 시에 눈이 떠집니까. 이 무료판은 그 두 가지를 같은 뿌리에서 다룹니다 — 첫 세 젓가락의 순서, 한 접시의 비율, 식후 10분, 그리고 잠들기 전 90분의 빛과 온도.",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 산업안전기사 100문항 CBT · KORENART PRESS</title>
+<title>2027 산업안전기사 실전 모의고사 100문항 · KORENART PRESS</title>
 <style>
 :root{
   --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#FFFFFF; --rule:#DED6C6;
@@ -107,13 +107,13 @@ ul.tips li{margin-bottom:6px}
 </head>
 <body>
 <div class="topbar" id="topbar" style="display:none">
-  <div class="t" id="topTitle">산업안전기사 CBT</div>
+  <div class="t" id="topTitle">산업안전기사 실전 모의고사</div>
   <div class="timer" id="timer">150:00</div>
 </div><div data-mz-ad="top-slim"></div>
 
 <div class="wrap" id="home">
   <div class="hero">
-    <h1>2027 산업안전기사 CBT 100문항</h1>
+    <h1>2027 산업안전기사 실전 모의고사 100문항</h1>
     <p>2027 실전 5과목 × 20문항 / 전통 6과목 종합(전기·화학 각 10문항) · 문항당 5점 · 5지선다 · 150분 ·
     제출 즉시 <b>과목당 40점 과락</b>과 <b>평균 60점 합격</b> 판정 · 오답노트 자동</p>
   </div>
@@ -2274,7 +2274,7 @@ function renderQ(){
   const g = ex.group;
   $("#qmeta").innerHTML = `<span class="badge">${ex.idx+1} / ${ex.qs.length}</span>
     <span class="badge teal">${esc(qGName(q, g))}</span><span class="badge gold">${q.p}점</span>
-    <span>${(ex.modeKey==="p27"||ex.modeKey==="p6") ? q.no+"번" : "CBT "+q.id+"번"}</span>`;
+    <span>${(ex.modeKey==="p27"||ex.modeKey==="p6") ? q.no+"번" : "실전 모의고사 "+q.id+"번"}</span>`;
   $("#qtext").textContent = q.q;
   const box = $("#choices"); box.innerHTML = "";
   q.c.forEach((c,i)=>{
@@ -2418,7 +2418,7 @@ function showResult(res){
     <h2 class="sec">문항별 해설 (${res.detail.length}문항)</h2>
     ${expHtml}
     <p class="note">오답노트에 ${wrongList.length}문항이 저장되었습니다. 홈에서 ‘틀린 문항만 다시 풀기’로 반복하세요.</p>
-    <p class="note">KORENART PRESS · 2027 산업안전기사 CBT 100문항</p>`;
+    <p class="note">KORENART PRESS · 2027 산업안전기사 실전 모의고사 100문항</p>`;
   window.scrollTo(0,0);
   const again = $("#againBtn"); if(again) again.onclick = ()=>startExam(ex.modeKey, ex.subIdx);
   const wg = $("#wrongGo"); if(wg) wg.onclick = ()=>startExam("wrong");
@@ -2500,6 +2500,6 @@ document.addEventListener("keydown", e=>{
 
 renderHome();
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219a" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219a" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219a" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219b" defer></script>
 </body>
 </html>

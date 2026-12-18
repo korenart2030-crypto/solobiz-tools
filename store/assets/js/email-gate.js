@@ -35,37 +35,37 @@
     'Free-AI-Prompts-15': 'AI 프롬프트 15선',
     'Free-Blood-Sugar-Sleep-Reset': '혈당·수면 7일 리셋',
     'Free-Otsu4-2027-CheatSheet-CBT12': '乙4 지정수량 치트시트',
-    'Free-Confectionery-2027-CBT15': '제과기능사 CBT 맛보기',
-    'Free-SQLD-2027-CBT15': 'SQLD CBT 맛보기',
-    'Free-ItPassport-2027-CheatSheet-CBT12': 'ITパスポート CBT 맛보기',
-    'Free-FE-2027-CBT12': '基本情報(FE) CBT 맛보기',
-    'Free-KoreanCooking-2027-CBT15': '한식조리기능사 CBT 맛보기',
-    'Free-EIP-2027-CBT15': '정보처리기사 CBT 맛보기',
-    'Free-Forklift-2027-CBT15': '지게차운전기능사 CBT 맛보기',
-    'Free-ComHwal2-2027-CBT15': '컴활 2급 CBT 맛보기',
-    'Free-Hazmat-2027-CBT15': '위험물기능사 CBT 맛보기',
-    'Free-Electrician-2027-CBT15': '전기기능사 CBT 맛보기',
+    'Free-Confectionery-2027-CBT15': '제과기능사 무료 모의고사 맛보기',
+    'Free-SQLD-2027-CBT15': 'SQLD 무료 모의고사 맛보기',
+    'Free-ItPassport-2027-CheatSheet-CBT12': 'ITパスポート 무료 모의고사 맛보기',
+    'Free-FE-2027-CBT12': '基本情報(FE) 무료 모의고사 맛보기',
+    'Free-KoreanCooking-2027-CBT15': '한식조리기능사 무료 모의고사 맛보기',
+    'Free-EIP-2027-CBT15': '정보처리기사 무료 모의고사 맛보기',
+    'Free-Forklift-2027-CBT15': '지게차운전기능사 무료 모의고사 맛보기',
+    'Free-ComHwal2-2027-CBT15': '컴활 2급 무료 모의고사 맛보기',
+    'Free-Hazmat-2027-CBT15': '위험물기능사 무료 모의고사 맛보기',
+    'Free-Electrician-2027-CBT15': '전기기능사 무료 모의고사 맛보기',
     'Free-CompTIA-APlus-220-1201-CheatSheet-CBT15': 'CompTIA A+ 맛보기',
     'Free-AWS-CLF-C02-CheatSheet-CBT15': 'AWS CLF-C02 맛보기',
-    'Free-KHistory-2027-CBT15': '한능검 심화 CBT 맛보기',
+    'Free-KHistory-2027-CBT15': '한능검 심화 무료 모의고사 맛보기',
     'Free-AWS-SAA-C03-CheatSheet-CBT15': 'AWS SAA-C03 맛보기',
     'Free-CompTIA-SecurityPlus-SY0-801-CBT15': 'CompTIA Security+ SY0-801 맛보기',
-    'Free-ElectricalEngineer-2027-CBT15': '전기기사 CBT 맛보기',
-    'Free-Realtor1st-2027-CBT15': '공인중개사 1차 CBT 맛보기',
-    'Free-IndustrialSafety-2027-CBT15': '산업안전기사 CBT 맛보기',
+    'Free-ElectricalEngineer-2027-CBT15': '전기기사 무료 모의고사 맛보기',
+    'Free-Realtor1st-2027-CBT15': '공인중개사 1차 무료 모의고사 맛보기',
+    'Free-IndustrialSafety-2027-CBT15': '산업안전기사 무료 모의고사 맛보기',
     'Free-JeonseShield-2027-Kit': '전세·보증금 지킴이 체험판',
     'Free-SellerMargin-2027-Kit': '셀러 마진 체험판',
     'Free-KidsVocabHanja-2027': '초등 영단어·한자 체험판',
-    'Free-ComHal1-2027-CBT15': '컴활 1급 CBT 맛보기',
-    'Free-TOEIC-2027-CBT15': 'TOEIC CBT 맛보기',
-    'Free-NCS-2027-CBT15': 'NCS CBT 맛보기',
-    'Free-FireElec-2027-CBT15': '소방설비기사 전기 CBT 맛보기',
-    'Free-Baking-2027-CBT15': '제빵기능사 필기 CBT 맛보기',
-    'Free-SocialWorker1-2027-CBT15': '사회복지사 1급 CBT 맛보기',
-    'Free-HazmatInd-2027-CBT15': '위험물산업기사 CBT 맛보기',
+    'Free-ComHal1-2027-CBT15': '컴활 1급 무료 모의고사 맛보기',
+    'Free-TOEIC-2027-CBT15': 'TOEIC 무료 모의고사 맛보기',
+    'Free-NCS-2027-CBT15': 'NCS 무료 모의고사 맛보기',
+    'Free-FireElec-2027-CBT15': '소방설비기사 전기 무료 모의고사 맛보기',
+    'Free-Baking-2027-CBT15': '제빵기능사 필기 무료 모의고사 맛보기',
+    'Free-SocialWorker1-2027-CBT15': '사회복지사 1급 무료 모의고사 맛보기',
+    'Free-HazmatInd-2027-CBT15': '위험물산업기사 무료 모의고사 맛보기',
     'Free-AWS-AIF-C01-2027-CBT15': 'AWS AIF-C01 맛보기',
     'Free-CompTIA-APlus-Core2-2027-CBT15': 'CompTIA A+ Core 2 맛보기',
-    'Free-TOEIC-2027-CBT15-ZH': 'TOEIC 850 번체중문 CBT 맛보기',
+    'Free-TOEIC-2027-CBT15-ZH': 'TOEIC 850 번체중문 무료 모의고사 맛보기',
     'Free-Golf-90Kit': '골프 100타·90타 자가 진단 체험판',
     'Free-UsedCar-Check': '중고차 3분 현장 점검 체험판'
   };
@@ -119,96 +119,96 @@
       zh: {"t": "稳住血糖峰值的餐桌、运动与数值流程", "s": "从糖尿病前期到治疗中的人，12周改变数字的23个设计", "w": "原价 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/zh/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
     },
     'Free-ComHwal2-2027-CBT15': {
-      ko: {"t": "2027 컴퓨터활용능력 2급 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 직접 확인해 쓴 핵심총정리 49쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-computer-skills-lv2.html", "b": "https://litt.ly/solobiztools/sale/2YFHPu8"},
+      ko: {"t": "2027 컴퓨터활용능력 2급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 직접 확인해 쓴 핵심총정리 49쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-computer-skills-lv2.html", "b": "https://litt.ly/solobiztools/sale/2YFHPu8"},
     },
     'Free-Confectionery-2027-CBT15': {
-      ko: {"t": "2027 제과기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
+      ko: {"t": "2027 제과기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
     },
     'Free-CompTIA-NetworkPlus-N10-009-CBT15': {
-      en: {"t": "CompTIA Network+ (N10-009 / V9) 2027 Study Guide + 90-Question Offline CBT", "s": "Built for the exam you can actually book today — N10-009 (V9): 65 pages, subnetting and port tables, and a 90-question o", "u": "https://korenart.kr/store/p/en/cert-comptia-netplus.html", "w": "list US$12.99", "n": "US$4.99", "b": "https://payhip.com/b/0xsTV", "d": "62"},
+      en: {"t": "CompTIA Network+ (N10-009 / V9) 2027 Study Guide + 90-Question Practice Test", "s": "Built for the exam you can actually book today — N10-009 (V9): 65 pages, subnetting and port tables, and a 90-question o", "u": "https://korenart.kr/store/p/en/cert-comptia-netplus.html", "w": "list US$12.99", "n": "US$4.99", "b": "https://payhip.com/b/0xsTV", "d": "62"},
     },
     'Free-SQLD-2027-CBT15': {
-      ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "한국데이터산업진흥원(dataq.or.kr) 출제기준을 2026년 12월 17일에 확인해 쓴 핵심총정리 56쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
+      ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 실전 모의고사 60문항", "s": "한국데이터산업진흥원(dataq.or.kr) 출제기준을 2026년 12월 17일에 확인해 쓴 핵심총정리 56쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
     },
     'Free-ItPassport-2027-CheatSheet-CBT12': {
-      ja: {"t": "2027 ITパスポート試験 最短合格テキスト＋オフラインCBT模試60問", "s": "落ちる場所から順に埋める — 67ページのテキストと、本番と同じ「総合600＋分野別300」の模試60問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-it-passport-jp.html", "b": "https://solobiztools.booth.pm/items/9416740"},
+      ja: {"t": "2027 ITパスポート試験 最短合格テキスト＋オフライン模擬試験60問", "s": "落ちる場所から順に埋める — 67ページのテキストと、本番と同じ「総合600＋分野別300」の模試60問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-it-passport-jp.html", "b": "https://solobiztools.booth.pm/items/9416740"},
     },
     'Free-FE-2027-CBT12': {
-      ja: {"t": "2027 基本情報技術者試験（FE）最短合格テキスト＋オフラインCBT模試60問", "s": "科目Aと科目Bは別々の試験。各600点／1,000点の二重判定を本番と同じ形で — 64ページのテキストと模試60問。", "w": "定価 ¥1,500", "n": "¥500", "d": "55", "u": "https://korenart.kr/store/p/ja/cert-fe-exam-jp.html", "b": "https://solobiztools.booth.pm/items/9420983"},
+      ja: {"t": "2027 基本情報技術者試験（FE）最短合格テキスト＋オフライン模擬試験60問", "s": "科目Aと科目Bは別々の試験。各600点／1,000点の二重判定を本番と同じ形で — 64ページのテキストと模試60問。", "w": "定価 ¥1,500", "n": "¥500", "d": "55", "u": "https://korenart.kr/store/p/ja/cert-fe-exam-jp.html", "b": "https://solobiztools.booth.pm/items/9420983"},
     },
     'Free-KoreanCooking-2027-CBT15': {
-      ko: {"t": "2027 한식조리기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026~2028 출제기준 16개 주요항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-korean-cooking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/i0ZGzHt"},
+      ko: {"t": "2027 한식조리기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026~2028 출제기준 16개 주요항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-korean-cooking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/i0ZGzHt"},
     },
     'Free-EIP-2027-CBT15': {
-      ko: {"t": "2027 정보처리기사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027 출제기준(4과목 80문항·2시간, 소프트웨어 설계 통합)을 직접 확인해 쓴 핵심총정리 50쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-engineer-info-processing.html", "b": "https://litt.ly/solobiztools/sale/8GZ1RDg"},
+      ko: {"t": "2027 정보처리기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준(4과목 80문항·2시간, 소프트웨어 설계 통합)을 직접 확인해 쓴 핵심총정리 50쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-engineer-info-processing.html", "b": "https://litt.ly/solobiztools/sale/8GZ1RDg"},
     },
     'Free-Forklift-2027-CBT15': {
-      ko: {"t": "2027 지게차운전기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2026년 시행 건설기계관리법·도로교통법을 직접 확인해 쓴 핵심총정리 42쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-forklift-craftsman.html", "b": "https://litt.ly/solobiztools/sale/aUajKFT"},
+      ko: {"t": "2027 지게차운전기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026년 시행 건설기계관리법·도로교통법을 직접 확인해 쓴 핵심총정리 42쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-forklift-craftsman.html", "b": "https://litt.ly/solobiztools/sale/aUajKFT"},
     },
     'Free-Hazmat-2027-CBT15': {
-      ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 직접 확인해 쓴 핵심총정리 43쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
+      ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 직접 확인해 쓴 핵심총정리 43쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
     },
     'Free-Electrician-2027-CBT15': {
-      ko: {"t": "2027 전기기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 직접 확인해 쓴 핵심총정리 39쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
+      ko: {"t": "2027 전기기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 직접 확인해 쓴 핵심총정리 39쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
     },
     'Free-ElectricalEngineer-2027-CBT15': {
-      ko: {"t": "2027 전기기사 필기 핵심총정리 + 오프라인 CBT 100문항", "s": "2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 핵심총정리 60쪽 + 설치 없이 폰에서 풀리는 CBT 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
+      ko: {"t": "2027 전기기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 핵심총정리 60쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
     },
     'Free-Otsu4-2027-CheatSheet-CBT12': {
-      ja: {"t": "2027 危険物取扱者 乙種4類（乙4）最短合格テキスト＋オフラインCBT模試70問", "s": "落ちる場所から順に埋める — 58ページのテキストと、本番と同じ3科目60%判定の模試70問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-otsu4-hazmat-jp.html", "b": "https://solobiztools.booth.pm/items/9415827"},
+      ja: {"t": "2027 危険物取扱者 乙種4類（乙4）最短合格テキスト＋オフライン模擬試験70問", "s": "落ちる場所から順に埋める — 58ページのテキストと、本番と同じ3科目60%判定の模試70問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-otsu4-hazmat-jp.html", "b": "https://solobiztools.booth.pm/items/9415827"},
     },
     'Free-CompTIA-APlus-220-1201-CheatSheet-CBT15': {
-      en: {"t": "CompTIA A+ Core 1 (220-1201 / V15) 2027 Exam Prep + 60-Question Offline CBT", "s": "A study set weighted like the exam — 65 pages, comparison tables and worked numbers — plus a 60-question offline simulat", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-a-plus-220-1201.html", "b": "https://payhip.com/b/tXvjI"},
+      en: {"t": "CompTIA A+ Core 1 (220-1201 / V15) 2027 Exam Prep + 60-Question Practice Test", "s": "A study set weighted like the exam — 65 pages, comparison tables and worked numbers — plus a 60-question offline simulat", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-a-plus-220-1201.html", "b": "https://payhip.com/b/tXvjI"},
     },
     'Free-AWS-CLF-C02-CheatSheet-CBT15': {
-      en: {"t": "AWS Certified Cloud Practitioner (CLF-C02) 2027 Exam Prep + Offline CBT Simulator", "s": "A study set weighted like the exam — 51 pages, 21 comparison tables — plus a 65-question offline simulator that keeps a ", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-clf-c02.html", "b": "https://payhip.com/b/1G9xu"},
+      en: {"t": "AWS Certified Cloud Practitioner (CLF-C02) 2027 Exam Prep + Practice Test Simulator", "s": "A study set weighted like the exam — 51 pages, 21 comparison tables — plus a 65-question offline simulator that keeps a ", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-clf-c02.html", "b": "https://payhip.com/b/1G9xu"},
     },
     'Free-AWS-SAA-C03-CheatSheet-CBT15': {
-      en: {"t": "2027 AWS Certified Solutions Architect - Associate (SAA-C03) Study Guide + Offline CBT 65 Questions", "s": "A study set weighted like the blueprint — 59 pages, 25 side-by-side decision tables and worked numbers — plus a 65-quest", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-saa-c03.html", "b": "https://payhip.com/b/s3nJF"},
+      en: {"t": "2027 AWS Certified Solutions Architect - Associate (SAA-C03) Study Guide + Practice Test 65 Questions", "s": "A study set weighted like the blueprint — 59 pages, 25 side-by-side decision tables and worked numbers — plus a 65-quest", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-aws-saa-c03.html", "b": "https://payhip.com/b/s3nJF"},
     },
     'Free-CompTIA-SecurityPlus-SY0-801-CBT15': {
-      en: {"t": "CompTIA Security+ (SY0-801 / V8) 2027 Study Guide + 90-Question Offline CBT", "s": "Built for the current SY0-801 (V8) exam — 64 pages, 25 comparison tables and a 90-question offline simulator that scores", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-secplus.html", "b": "https://payhip.com/b/JuqFW"},
+      en: {"t": "CompTIA Security+ (SY0-801 / V8) 2027 Study Guide + 90-Question Practice Test", "s": "Built for the current SY0-801 (V8) exam — 64 pages, 25 comparison tables and a 90-question offline simulator that scores", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-secplus.html", "b": "https://payhip.com/b/JuqFW"},
     },
     'Free-KHistory-2027-CBT15': {
-      ko: {"t": "2027 한국사능력검정시험(심화) 핵심총정리 + 오프라인 CBT 50문항", "s": "심화 50문항·80분과 1~3점 차등 배점(1점 10·2점 30·3점 10), 1급 80 / 2급 70 / 3급 60 판정을 그대로 따른 핵심총정리 55쪽 + 설치 없이 폰에서 풀리는 오프라인 CBT 50문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-khistory.html"},
+      ko: {"t": "2027 한국사능력검정시험(심화) 핵심총정리 + 실전 모의고사 50문항", "s": "심화 50문항·80분과 1~3점 차등 배점(1점 10·2점 30·3점 10), 1급 80 / 2급 70 / 3급 60 판정을 그대로 따른 핵심총정리 55쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 50문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-khistory.html"},
     },
     'Free-Realtor1st-2027-CBT15': {
-      ko: {"t": "2027 공인중개사 1차 핵심총정리 + 오프라인 CBT 80문항", "s": "2027년 제38회 공인중개사 1차 — 두 과목 80문항·100분·문항당 2.5점, 과목 40점(16문항)과 평균 60점(48문항)을 모두 넘어야 하는 과락 구조를 그대로 따른 핵심총정리 61쪽 + 설치 없이 폰에서", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-realtor-1st.html", "b": "https://litt.ly/solobiztools/sale/0RYdHfM"},
+      ko: {"t": "2027 공인중개사 1차 핵심총정리 + 실전 모의고사 80문항", "s": "2027년 제38회 공인중개사 1차 — 두 과목 80문항·100분·문항당 2.5점, 과목 40점(16문항)과 평균 60점(48문항)을 모두 넘어야 하는 과락 구조를 그대로 따른 핵심총정리 61쪽 + 설치 없이 폰에서", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-realtor-1st.html", "b": "https://litt.ly/solobiztools/sale/0RYdHfM"},
     },
     'Free-IndustrialSafety-2027-CBT15': {
-      ko: {"t": "2027 산업안전기사 필기 핵심총정리 + 오프라인 CBT 100문항", "s": "2027년부터 5과목 100문항으로 바뀐 시험에 맞춘 핵심총정리 52쪽 + 설치 없이 폰에서 풀리는 CBT 100문항 세트", "w": "정가 ₩15,000", "n": "₩4,900", "d": "67", "u": "https://korenart.kr/store/p/ko/cert-industrial-safety.html", "b": "https://litt.ly/solobiztools/sale/eOiSkkq"},
+      ko: {"t": "2027 산업안전기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "2027년부터 5과목 100문항으로 바뀐 시험에 맞춘 핵심총정리 52쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩15,000", "n": "₩4,900", "d": "67", "u": "https://korenart.kr/store/p/ko/cert-industrial-safety.html", "b": "https://litt.ly/solobiztools/sale/eOiSkkq"},
     },
     'Free-ComHal1-2027-CBT15': {
-      ko: {"t": "2027 컴퓨터활용능력 1급 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 반영한 핵심총정리 62쪽 + 설치 없이 폰에서 풀리는 CBT 60문항 세트", "w": "", "n": "₩4,900", "d": "", "u": "https://korenart.kr/store/p/ko/cert-comhal-1.html", "b": "https://litt.ly/solobiztools/sale/qnFxE2W"},
+      ko: {"t": "2027 컴퓨터활용능력 1급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 반영한 핵심총정리 62쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "", "n": "₩4,900", "d": "", "u": "https://korenart.kr/store/p/ko/cert-comhal-1.html", "b": "https://litt.ly/solobiztools/sale/qnFxE2W"},
     },
     'Free-TOEIC-2027-CBT15': {
-      ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 오프라인 CBT 세트", "s": "패러프레이징 100선 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 오프라인 CBT 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
+      ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 실전 모의고사 세트", "s": "패러프레이징 100선 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 실전 모의고사 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
     },
     'Free-NCS-2027-CBT15': {
-      ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 오프라인 CBT 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 오프라인 CBT + 5초 공식 30 + 문항별 해설", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},
+      ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 실전 모의고사 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 실전 모의고사 + 5초 공식 30 + 문항별 해설", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},
     },
     'Free-FireElec-2027-CBT15': {
-      ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 오프라인 CBT 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 오프라인 CBT 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
+      ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 실전 모의고사 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 실전 모의고사 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
     },
     'Free-Baking-2027-CBT15': {
-      ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 핵심총정리 57쪽 + 3배법·4배법·비용적 계산 패턴 24 + 오프라인 CBT 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
+      ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 핵심총정리 57쪽 + 3배법·4배법·비용적 계산 패턴 24 + 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
     },
     'Free-HazmatInd-2027-CBT15': {
-      ko: {"t": "2027 위험물산업기사 필기 핵심총정리 + 오프라인 CBT 60문항", "s": "3과목 60문항·90분 시험을 과목당 40퍼센트 과락(8문항)으로 자동 판정하는 핵심총정리 64쪽 + 큰글씨판 133쪽 + 반응형 HTML 책 뷰어 + EPUB 3.0 + 오프라인 CBT 60문항 세트 (PC·태블릿·모바일 반응형 최적화)", "w": "정가 ₩14,000", "n": "₩4,900", "d": "65", "u": "https://korenart.kr/store/p/ko/cert-hazmat-ind-eng.html", "b": "https://litt.ly/solobiztools/sale/MjaSUWj"},
+      ko: {"t": "2027 위험물산업기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "3과목 60문항·90분 시험을 과목당 40퍼센트 과락(8문항)으로 자동 판정하는 핵심총정리 64쪽 + 큰글씨판 133쪽 + 반응형 HTML 책 뷰어 + EPUB 3.0 + 실전 모의고사 60문항 세트 (PC·태블릿·모바일 반응형 최적화)", "w": "정가 ₩14,000", "n": "₩4,900", "d": "65", "u": "https://korenart.kr/store/p/ko/cert-hazmat-ind-eng.html", "b": "https://litt.ly/solobiztools/sale/MjaSUWj"},
     },
     'Free-SocialWorker1-2027-CBT15': {
-      ko: {"t": "2027 사회복지사 1급 핵심총정리 + 오프라인 CBT 100문항", "s": "3과목 8영역 200문항·1문항 1점 시험을 교시별 40퍼센트 과락(10·16·15문항)으로 자동 판정하는 핵심총정리 60쪽 + 학자·이론 43인 + 함정 30 + 오프라인 CBT 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-social-worker-lv1.html", "b": "https://litt.ly/solobiztools/sale/vj9PKcE"},
+      ko: {"t": "2027 사회복지사 1급 핵심총정리 + 실전 모의고사 100문항", "s": "3과목 8영역 200문항·1문항 1점 시험을 교시별 40퍼센트 과락(10·16·15문항)으로 자동 판정하는 핵심총정리 60쪽 + 학자·이론 43인 + 함정 30 + 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-social-worker-lv1.html", "b": "https://litt.ly/solobiztools/sale/vj9PKcE"},
     },
     'Free-AWS-AIF-C01-2027-CBT15': {
-      en: {"t": "AWS Certified AI Practitioner (AIF-C01) 2027 Study Guide + 90-Question Offline CBT", "s": "Exam guide v1.2 (29 Oct 2026): 64-page PDF + EPUB, 30 comparison tables and a 90-question offline CBT simulator weighted 18/22/25/13/12 to the 20/24/28/14/14 domains, with a 700/1,000 estimate and an automatic wrong-answer notebook", "w": "list US$14.99", "n": "US$4.99", "d": "64", "u": "https://korenart.kr/store/p/en/cert-aws-aif-c01.html", "b": "https://payhip.com/b/V5zX0"},
+      en: {"t": "AWS Certified AI Practitioner (AIF-C01) 2027 Study Guide + 90-Question Practice Test", "s": "Exam guide v1.2 (29 Oct 2026): 64-page PDF + EPUB, 30 comparison tables and a 90-question practice test simulator weighted 18/22/25/13/12 to the 20/24/28/14/14 domains, with a 700/1,000 estimate and an automatic wrong-answer notebook", "w": "list US$14.99", "n": "US$4.99", "d": "64", "u": "https://korenart.kr/store/p/en/cert-aws-aif-c01.html", "b": "https://payhip.com/b/V5zX0"},
     },
     'Free-CompTIA-APlus-Core2-2027-CBT15': {
-      en: {"t": "CompTIA A+ Core 2 (220-1202 / V15) 2027 Study Guide + 90-Question Offline CBT", "s": "220-1202 V15: 63-page PDF + EPUB to all 36 objectives, 30 comparison tables and a 90-question offline CBT simulator weighted 25/25/21/19 to the 28/28/23/21 domains, with a 700/900 estimate and an automatic wrong-answer notebook", "w": "list US$12.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/en/cert-comptia-a-core2.html", "b": "https://payhip.com/b/LeDJk"},
+      en: {"t": "CompTIA A+ Core 2 (220-1202 / V15) 2027 Study Guide + 90-Question Practice Test", "s": "220-1202 V15: 63-page PDF + EPUB to all 36 objectives, 30 comparison tables and a 90-question practice test simulator weighted 25/25/21/19 to the 28/28/23/21 domains, with a 700/900 estimate and an automatic wrong-answer notebook", "w": "list US$12.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/en/cert-comptia-a-core2.html", "b": "https://payhip.com/b/LeDJk"},
     },
     'Free-TOEIC-2027-CBT15-ZH': {
-      zh: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（繁中詳解＋MP3 37 軌＋離線 CBT 100 題）", "s": "A4 本冊 PDF 63 頁＋A5 大字版 143 頁＋EPUB＋離線 HTML 閱讀器＋英文原聲 MP3 37 軌＋離線 CBT 100 題，手機・平板・電腦全裝置自適應", "w": "定價 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
-      ko: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（번체중문판）", "s": "A4 본책 PDF 63쪽＋A5 큰글씨 143쪽＋EPUB＋오프라인 HTML 리더＋영어 원음 MP3 37트랙＋오프라인 CBT 100문항 — 폰·태블릿·PC 모두 대응", "w": "정가 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
-      en: {"t": "2027 TOEIC 850+ Golden Certificate Practice Set (Traditional Chinese Edition)", "s": "63-page A4 PDF + 143-page A5 large-print PDF + EPUB + offline HTML reader + 37 MP3 tracks + a 100-question offline CBT, readable on phone, tablet and desktop", "w": "list US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
+      zh: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（繁中詳解＋MP3 37 軌＋離線模擬考 100 題）", "s": "A4 本冊 PDF 63 頁＋A5 大字版 143 頁＋EPUB＋離線 HTML 閱讀器＋英文原聲 MP3 37 軌＋離線模擬考 100 題，手機・平板・電腦全裝置自適應", "w": "定價 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
+      ko: {"t": "2027 多益 TOEIC 850+ 金色證書實戰（번체중문판）", "s": "A4 본책 PDF 63쪽＋A5 큰글씨 143쪽＋EPUB＋오프라인 HTML 리더＋영어 원음 MP3 37트랙＋실전 모의고사 100문항 — 폰·태블릿·PC 모두 대응", "w": "정가 US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
+      en: {"t": "2027 TOEIC 850+ Golden Certificate Practice Set (Traditional Chinese Edition)", "s": "63-page A4 PDF + 143-page A5 large-print PDF + EPUB + offline HTML reader + 37 MP3 tracks + a 100-question practice test, readable on phone, tablet and desktop", "w": "list US$14.99", "n": "US$4.99", "d": "63", "u": "https://korenart.kr/store/p/zh/toeic-850-zh.html", "b": "https://payhip.com/b/Jx0uV"},
     },
   };
 
@@ -246,10 +246,10 @@
       zh: 'PDF 电子书＋7 天记录表·手机/电脑通用·永久保存'
     },
     cert: {
-      ko: '핵심총정리 PDF + 오프라인 CBT 세트 · 폰·PC 겸용 · 평생 소장',
-      en: 'Study guide PDF + offline CBT set · phone & PC · yours for life',
-      ja: 'テキストPDF＋オフラインCBT・スマホ/PC対応・永久保存',
-      zh: '核心讲义 PDF＋离线 CBT·手机/电脑通用·永久保存'
+      ko: '핵심총정리 PDF + 실전 모의고사 세트 · 폰·PC 겸용 · 평생 소장',
+      en: 'Study guide PDF + practice test set · phone & PC · yours for life',
+      ja: 'テキストPDF＋オフライン模擬試験・スマホ/PC対応・永久保存',
+      zh: '核心讲义 PDF＋离线模拟考·手机/电脑通用·永久保存'
     }
   };
 
@@ -270,7 +270,7 @@
       remember: '다음부터는 이 브라우저에서 이메일 입력 없이 다른 무료 자료도 바로 받을 수 있습니다.',
       ok: '확인',
       upKicker: '이 무료판의 본품 — 지금이 가장 쌉니다',
-      upInc: 'PDF + 오프라인 CBT + 모바일·PC 겸용 · 결제 즉시 다운로드 · 평생 소장',
+      upInc: 'PDF + 실전 모의고사 + 모바일·PC 겸용 · 결제 즉시 다운로드 · 평생 소장',
       upCta: '본품 전체 세트 보기 →',
       upBuy: '바로 구매 →',
       upOff: '{pct}% 할인',
@@ -292,7 +292,7 @@
       remember: 'Next time this browser downloads other free files without asking again.',
       ok: 'OK',
       upKicker: 'The full set behind this free sample — lowest price now',
-      upInc: 'PDF + offline CBT + phone & PC · instant download · yours for life',
+      upInc: 'PDF + practice test + phone & PC · instant download · yours for life',
       upCta: 'See the full set →',
       upBuy: 'Buy now →',
       upOff: '{pct}% off',
@@ -314,7 +314,7 @@
       remember: '次回からはこのブラウザで、メール入力なしで他の無料資料もすぐ受け取れます。',
       ok: 'OK',
       upKicker: 'この無料版の本編 — いまが一番安い',
-      upInc: 'PDF＋オフラインCBT＋スマホ・PC対応・購入後すぐダウンロード・永久保存',
+      upInc: 'PDF＋オフライン模擬試験＋スマホ・PC対応・購入後すぐダウンロード・永久保存',
       upCta: '本編のフルセットを見る →',
       upBuy: '今すぐ購入 →',
       upOff: '{pct}%オフ',
@@ -336,7 +336,7 @@
       remember: '下次用这个浏览器下载其他免费资料时，不用再输入邮箱。',
       ok: '确定',
       upKicker: '这份免费版的完整版 — 现在最便宜',
-      upInc: 'PDF＋离线 CBT＋手机·电脑通用·付款后立即下载·永久保存',
+      upInc: 'PDF＋离线模拟考＋手机·电脑通用·付款后立即下载·永久保存',
       upCta: '查看完整版 →',
       upBuy: '立即购买 →',
       upOff: '省 {pct}%',
