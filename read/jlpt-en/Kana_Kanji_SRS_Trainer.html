@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2440">
+<title>Kana &amp; Kanji SRS Trainer — Japanese JLPT N5–N3 Mastery Kit</title>
+<style>
+
+:root{
+ --bg:#FBFAF5; --panel:#FFFDF8; --ink:#141821; --ink2:#333B49; --muted:#6A6458; --rule:#D9D2C2;
+ --indigo:#1B2440; --indigo2:#2C3A63; --gold:#B8893A; --gold-soft:#F4E8CF; --teal:#1E5A4C;
+ --teal-soft:#E4EFEA; --red:#A63A2C; --red-soft:#F8E6E1; --shadow:0 2px 12px rgba(27,36,64,.10);
+}
+body.dark{
+ --bg:#0E1220; --panel:#161C2E; --ink:#EDEAF0; --ink2:#C8CBD8; --muted:#98A0B4; --rule:#2C3550;
+ --indigo:#9FB6E8; --indigo2:#C3D3F5; --gold:#E2B86E; --gold-soft:#33291A; --teal:#7AD0BA;
+ --teal-soft:#16302B; --red:#F29A86; --red-soft:#3A211C; --shadow:0 2px 12px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;
+ transition:background .2s,color .2s}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6em;padding:.6em .8em;
+ background:var(--indigo);color:#F8F3E7;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.top .brand{flex:1;min-width:0;line-height:1.25}
+.top .brand b{display:block;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .brand span{display:block;font-size:.68em;color:#C9D2E4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#F8F3E7;
+ border-radius:8px;padding:.4em .7em;font-size:.78em;font-weight:700}
+.top button.on{background:var(--gold);color:#10182E;border-color:var(--gold)}
+main{max-width:880px;margin:0 auto;padding:.9rem .85rem 3rem}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.7em .8em;margin-bottom:.8em;box-shadow:var(--shadow)}
+.tabs{display:flex;flex-wrap:wrap;gap:.35em;margin:.1em 0 .5em}
+.tabs button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;
+ padding:.4em .85em;font-size:.84em;font-weight:700}
+.tabs button.on{background:var(--indigo);color:#F8F3E7;border-color:var(--indigo)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin-top:.4em}
+.stats div{background:var(--gold-soft);border-radius:10px;padding:.4em .3em;text-align:center}
+.stats b{display:block;font-size:1.1em;color:var(--indigo)}
+.stats span{font-size:.66em;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.note{font-size:.8em;color:var(--muted)}
+.tip{background:var(--teal-soft);border-left:4px solid var(--teal);padding:.6em .8em;border-radius:0 10px 10px 0;font-size:.86em;margin:.6em 0}
+footer{font-size:.72em;color:var(--muted);text-align:center;line-height:1.8;padding:1.4em .8em 2.4em;border-top:1px solid var(--rule);margin-top:1em}
+@media(min-width:900px){ main{padding:1.2rem 1.2rem 3rem} }
+
+.flash{min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;background:var(--panel);border:2px solid var(--indigo);border-radius:18px;padding:1.2em .9em;
+ cursor:pointer;user-select:none;margin-bottom:.7em;box-shadow:var(--shadow)}
+.flash .glyph{font-family:"Noto Serif JP","Hiragino Mincho ProN",Georgia,serif;font-size:4.4em;line-height:1.1;font-weight:700}
+.flash .glyph.kanji{font-size:4.9em}
+.flash .q{font-size:.82em;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4em}
+.flash .answer{margin-top:.6em;width:100%}
+.flash .answer .rm{font-size:1.4em;font-weight:800;color:var(--indigo)}
+.flash .answer .on,.flash .answer .kun{font-size:1.05em;margin:.15em 0}
+.flash .answer .lbl{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.flash .answer .en{font-size:1.15em;font-weight:800;margin:.2em 0}
+.flash .answer .ex{font-size:1.02em;margin-top:.3em}
+.flash .answer .ex .rm{font-size:.82em;font-weight:400;color:var(--muted)}
+.flash .hint{font-size:.8em;color:var(--muted);margin-top:.5em}
+.flash .tap{font-size:.72em;color:var(--muted);margin-top:.6em}
+.actions{display:flex;gap:.5em;margin:.2em 0 .8em}
+.actions button{flex:1;border-radius:12px;padding:.75em .6em;font-size:.95em;font-weight:800;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.actions button.good{background:var(--teal);color:#fff;border-color:var(--teal)}
+.actions button.again{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.actions button:disabled{opacity:.35}
+.quizcard{background:var(--panel);border:2px solid var(--indigo);border-radius:18px;padding:1em .9em;margin-bottom:.7em;box-shadow:var(--shadow)}
+.quizcard .q{font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3em}
+.quizcard .prompt{font-family:"Noto Serif JP",Georgia,serif;font-size:3em;font-weight:700;text-align:center;line-height:1.15;margin:.15em 0 .5em}
+.quizcard .prompt.kana-quiz{font-size:3.6em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.opts button{border:1px solid var(--rule);background:var(--bg);border-radius:12px;padding:.75em .5em;font-size:1.02em;font-weight:700;color:var(--ink);min-height:2.9em}
+.opts button.correct{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.result{margin-top:.6em;font-size:.9em;min-height:1.4em;font-weight:700}
+.result.ok{color:var(--teal)}
+.result.bad{color:var(--red)}
+#notebook{margin-top:1em}
+#notebook h2{font-size:1.05em;margin:.2em 0 .5em;color:var(--indigo)}
+.nbrow{display:flex;align-items:center;gap:.6em;border:1px solid var(--rule);background:var(--panel);border-radius:12px;padding:.55em .7em;margin-bottom:.45em}
+.nbrow .ch{font-family:"Noto Serif JP",Georgia,serif;font-size:1.8em;font-weight:700;min-width:1.6em;text-align:center}
+.nbrow .meta{flex:1;min-width:0;font-size:.82em;color:var(--ink2);line-height:1.4}
+.nbrow .meta b{display:block;font-size:1.05em;color:var(--ink)}
+.nbrow button{border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:.35em .6em;font-size:.76em}
+.emptynb{font-size:.86em;color:var(--muted);padding:.5em 0}
+.reset{margin-top:1em;font-size:.78em;border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:8px;padding:.4em .7em}
+@media(min-width:700px){ .flash{min-height:320px} .flash .glyph{font-size:5.6em} .flash .glyph.kanji{font-size:6.2em} .quizcard .prompt{font-size:3.6em} }
+@media(max-width:380px){ .opts{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Kana &amp; Kanji SRS Trainer</b><span>46 hiragana + 46 katakana + 120 core kanji · saved on this device</span></div>
+  <button id="dark">Night</button>
+</header>
+<main>
+  <div class="panel">
+    <div class="tabs" id="setTabs">
+      <button data-set="hira" class="on">Hiragana 46</button>
+      <button data-set="kata">Katakana 46</button>
+      <button data-set="kanji">Kanji 120</button>
+      <button data-set="all">All 212</button>
+    </div>
+    <div class="tabs" id="modeTabs">
+      <button data-mode="flash" class="on">Flashcards</button>
+      <button data-mode="quiz">Multiple choice</button>
+    </div>
+    <div class="stats">
+      <div><b id="st-seen">0</b><span>seen</span></div>
+      <div><b id="st-acc">&ndash;</b><span>accuracy</span></div>
+      <div><b id="st-notebook">0</b><span>notebook</span></div>
+      <div><b id="st-streak">0</b><span>streak</span></div>
+    </div>
+  </div>
+
+  <section id="flashArea">
+    <div class="flash" id="flashCard" tabindex="0" aria-label="Flashcard — tap or press Space to flip">
+      <div class="q" id="flashQ">Tap to reveal</div>
+      <div class="glyph" id="flashGlyph">あ</div>
+      <div class="answer" id="flashAnswer" style="display:none"></div>
+      <div class="hint" id="flashHint"></div>
+      <div class="tap">Tap the card or press Space to flip</div>
+    </div>
+    <div class="actions">
+      <button class="again" id="btnAgain">Again</button>
+      <button class="good" id="btnGood">Got it</button>
+    </div>
+  </section>
+
+  <section id="quizArea" style="display:none">
+    <div class="quizcard">
+      <div class="q" id="quizQ">Question</div>
+      <div class="prompt" id="quizPrompt">あ</div>
+      <div class="opts" id="quizOpts"></div>
+      <div class="result" id="quizResult"></div>
+    </div>
+  </section>
+
+  <section id="notebook">
+    <h2>Wrong-answer notebook <span class="note" id="nbCount"></span></h2>
+    <div id="nbList"></div>
+    <p class="note">A card leaves the notebook after two correct answers in a row. Everything is stored only in this browser.</p>
+    <button class="reset" id="btnReset">Reset all progress</button>
+  </section>
+</main>
+<footer>
+  Kana &amp; Kanji SRS Trainer · Japanese JLPT N5–N3 Mastery Kit · KORENART PRESS<br>
+  ∞ Lifetime Access · Fully responsive for phone, tablet &amp; PC · works offline · no account, no internet
+</footer>
+<script>
+var DATA = {"items": [{"id": "h:あ", "kind": "kana", "set": "hira", "ch": "あ", "romaji": "a", "hint": "A cross with a curl — say ‘ah’"}, {"id": "h:い", "kind": "kana", "set": "hira", "ch": "い", "romaji": "i", "hint": "Two strokes, like two eels"}, {"id": "h:う", "kind": "kana", "set": "hira", "ch": "う", "romaji": "u", "hint": "A small ‘u’ with a hat"}, {"id": "h:え", "kind": "kana", "set": "hira", "ch": "え", "romaji": "e", "hint": "An energetic ‘e’ with a loop"}, {"id": "h:お", "kind": "kana", "set": "hira", "ch": "お", "romaji": "o", "hint": "‘o’ with a dot on top"}, {"id": "h:か", "kind": "kana", "set": "hira", "ch": "か", "romaji": "ka", "hint": "A hook — ‘ka’ as in ‘car’"}, {"id": "h:き", "kind": "kana", "set": "hira", "ch": "き", "romaji": "ki", "hint": "A key with two bars"}, {"id": "h:く", "kind": "kana", "set": "hira", "ch": "く", "romaji": "ku", "hint": "A cuckoo’s beak, ‘ku’"}, {"id": "h:け", "kind": "kana", "set": "hira", "ch": "け", "romaji": "ke", "hint": "A ‘k’ with a leg"}, {"id": "h:こ", "kind": "kana", "set": "hira", "ch": "こ", "romaji": "ko", "hint": "Two short lines — ‘ko’"}, {"id": "h:さ", "kind": "kana", "set": "hira", "ch": "さ", "romaji": "sa", "hint": "A ‘sa’ with a sideways slash"}, {"id": "h:し", "kind": "kana", "set": "hira", "ch": "し", "romaji": "shi", "hint": "A fish hook — ‘she’"}, {"id": "h:す", "kind": "kana", "set": "hira", "ch": "す", "romaji": "su", "hint": "A swing with a loop — ‘su’"}, {"id": "h:せ", "kind": "kana", "set": "hira", "ch": "せ", "romaji": "se", "hint": "A ‘se’ with a crossbar"}, {"id": "h:そ", "kind": "kana", "set": "hira", "ch": "そ", "romaji": "so", "hint": "A zig-zag — ‘so’"}, {"id": "h:た", "kind": "kana", "set": "hira", "ch": "た", "romaji": "ta", "hint": "A ‘t’ and an ‘a’ — ‘ta’"}, {"id": "h:ち", "kind": "kana", "set": "hira", "ch": "ち", "romaji": "chi", "hint": "A cheerleader — ‘chi’"}, {"id": "h:つ", "kind": "kana", "set": "hira", "ch": "つ", "romaji": "tsu", "hint": "A tsunami wave — ‘tsu’"}, {"id": "h:て", "kind": "kana", "set": "hira", "ch": "て", "romaji": "te", "hint": "A table — ‘te’"}, {"id": "h:と", "kind": "kana", "set": "hira", "ch": "と", "romaji": "to", "hint": "A toe — ‘to’"}, {"id": "h:な", "kind": "kana", "set": "hira", "ch": "な", "romaji": "na", "hint": "A knot — ‘na’"}, {"id": "h:に", "kind": "kana", "set": "hira", "ch": "に", "romaji": "ni", "hint": "A knee — ‘ni’"}, {"id": "h:ぬ", "kind": "kana", "set": "hira", "ch": "ぬ", "romaji": "nu", "hint": "A noodle — ‘nu’"}, {"id": "h:ね", "kind": "kana", "set": "hira", "ch": "ね", "romaji": "ne", "hint": "A net — ‘ne’"}, {"id": "h:の", "kind": "kana", "set": "hira", "ch": "の", "romaji": "no", "hint": "A ‘no’ entry sign"}, {"id": "h:は", "kind": "kana", "set": "hira", "ch": "は", "romaji": "ha", "hint": "A hand — ‘ha’"}, {"id": "h:ひ", "kind": "kana", "set": "hira", "ch": "ひ", "romaji": "hi", "hint": "A heel — ‘hi’"}, {"id": "h:ふ", "kind": "kana", "set": "hira", "ch": "ふ", "romaji": "fu", "hint": "Mt. Fuji’s hat — ‘fu’"}, {"id": "h:へ", "kind": "kana", "set": "hira", "ch": "へ", "romaji": "he", "hint": "A hill — ‘he’"}, {"id": "h:ほ", "kind": "kana", "set": "hira", "ch": "ほ", "romaji": "ho", "hint": "A hook with a hat — ‘ho’"}, {"id": "h:ま", "kind": "kana", "set": "hira", "ch": "ま", "romaji": "ma", "hint": "A mask — ‘ma’"}, {"id": "h:み", "kind": "kana", "set": "hira", "ch": "み", "romaji": "mi", "hint": "A musical note — ‘mi’"}, {"id": "h:む", "kind": "kana", "set": "hira", "ch": "む", "romaji": "mu", "hint": "A moo-ing cow’s head — ‘mu’"}, {"id": "h:め", "kind": "kana", "set": "hira", "ch": "め", "romaji": "me", "hint": "An eye — ‘me’"}, {"id": "h:も", "kind": "kana", "set": "hira", "ch": "も", "romaji": "mo", "hint": "A more hook — ‘mo’"}, {"id": "h:や", "kind": "kana", "set": "hira", "ch": "や", "romaji": "ya", "hint": "A yacht — ‘ya’"}, {"id": "h:ゆ", "kind": "kana", "set": "hira", "ch": "ゆ", "romaji": "yu", "hint": "A yo-yo path — ‘yu’"}, {"id": "h:よ", "kind": "kana", "set": "hira", "ch": "よ", "romaji": "yo", "hint": "A ‘yo’ sign — ‘yo’"}, {"id": "h:ら", "kind": "kana", "set": "hira", "ch": "ら", "romaji": "ra", "hint": "A rabbit ear — ‘ra’"}, {"id": "h:り", "kind": "kana", "set": "hira", "ch": "り", "romaji": "ri", "hint": "A ripple — ‘ri’"}, {"id": "h:る", "kind": "kana", "set": "hira", "ch": "る", "romaji": "ru", "hint": "A loop — ‘ru’"}, {"id": "h:れ", "kind": "kana", "set": "hira", "ch": "れ", "romaji": "re", "hint": "A ‘re’ turn — ‘re’"}, {"id": "h:ろ", "kind": "kana", "set": "hira", "ch": "ろ", "romaji": "ro", "hint": "A road — ‘ro’"}, {"id": "h:わ", "kind": "kana", "set": "hira", "ch": "わ", "romaji": "wa", "hint": "A ‘wa’ve — ‘wa’"}, {"id": "h:を", "kind": "kana", "set": "hira", "ch": "を", "romaji": "wo", "hint": "An ‘o’ with a tail — ‘wo’"}, {"id": "h:ん", "kind": "kana", "set": "hira", "ch": "ん", "romaji": "n", "hint": "A single ‘n’ sound"}, {"id": "k:ア", "kind": "kana", "set": "kata", "ch": "ア", "romaji": "a", "hint": "A pointed ‘a’"}, {"id": "k:イ", "kind": "kana", "set": "kata", "ch": "イ", "romaji": "i", "hint": "An ‘i’ with a tail"}, {"id": "k:ウ", "kind": "kana", "set": "kata", "ch": "ウ", "romaji": "u", "hint": "A ‘u’ with a roof"}, {"id": "k:エ", "kind": "kana", "set": "kata", "ch": "エ", "romaji": "e", "hint": "An ‘e’ with a base"}, {"id": "k:オ", "kind": "kana", "set": "kata", "ch": "オ", "romaji": "o", "hint": "An ‘o’ with a slash"}, {"id": "k:カ", "kind": "kana", "set": "kata", "ch": "カ", "romaji": "ka", "hint": "A ‘ka’ with a corner"}, {"id": "k:キ", "kind": "kana", "set": "kata", "ch": "キ", "romaji": "ki", "hint": "Two bars and a slash — ‘ki’"}, {"id": "k:ク", "kind": "kana", "set": "kata", "ch": "ク", "romaji": "ku", "hint": "A ‘ku’ wedge"}, {"id": "k:ケ", "kind": "kana", "set": "kata", "ch": "ケ", "romaji": "ke", "hint": "A ‘ke’ roof with legs"}, {"id": "k:コ", "kind": "kana", "set": "kata", "ch": "コ", "romaji": "ko", "hint": "A ‘ko’ box open to the right"}, {"id": "k:サ", "kind": "kana", "set": "kata", "ch": "サ", "romaji": "sa", "hint": "A ‘sa’ with three strokes"}, {"id": "k:シ", "kind": "kana", "set": "kata", "ch": "シ", "romaji": "shi", "hint": "Three drops, ‘shi’"}, {"id": "k:ス", "kind": "kana", "set": "kata", "ch": "ス", "romaji": "su", "hint": "A ‘su’ swing"}, {"id": "k:セ", "kind": "kana", "set": "kata", "ch": "セ", "romaji": "se", "hint": "A ‘se’ cross"}, {"id": "k:ソ", "kind": "kana", "set": "kata", "ch": "ソ", "romaji": "so", "hint": "Two drops — ‘so’"}, {"id": "k:タ", "kind": "kana", "set": "kata", "ch": "タ", "romaji": "ta", "hint": "A ‘ta’ tan"}, {"id": "k:チ", "kind": "kana", "set": "kata", "ch": "チ", "romaji": "chi", "hint": "A ‘chi’ with a stem"}, {"id": "k:ツ", "kind": "kana", "set": "kata", "ch": "ツ", "romaji": "tsu", "hint": "Three drops — ‘tsu’"}, {"id": "k:テ", "kind": "kana", "set": "kata", "ch": "テ", "romaji": "te", "hint": "A ‘te’ table"}, {"id": "k:ト", "kind": "kana", "set": "kata", "ch": "ト", "romaji": "to", "hint": "A ‘to’ post"}, {"id": "k:ナ", "kind": "kana", "set": "kata", "ch": "ナ", "romaji": "na", "hint": "A ‘na’ cross"}, {"id": "k:ニ", "kind": "kana", "set": "kata", "ch": "ニ", "romaji": "ni", "hint": "Two bars — ‘ni’"}, {"id": "k:ヌ", "kind": "kana", "set": "kata", "ch": "ヌ", "romaji": "nu", "hint": "A ‘nu’ wedge"}, {"id": "k:ネ", "kind": "kana", "set": "kata", "ch": "ネ", "romaji": "ne", "hint": "A ‘ne’ shrine"}, {"id": "k:ノ", "kind": "kana", "set": "kata", "ch": "ノ", "romaji": "no", "hint": "A single drop — ‘no’"}, {"id": "k:ハ", "kind": "kana", "set": "kata", "ch": "ハ", "romaji": "ha", "hint": "A ‘ha’ hat"}, {"id": "k:ヒ", "kind": "kana", "set": "kata", "ch": "ヒ", "romaji": "hi", "hint": "A ‘hi’ step"}, {"id": "k:フ", "kind": "kana", "set": "kata", "ch": "フ", "romaji": "fu", "hint": "A ‘fu’ hook"}, {"id": "k:ヘ", "kind": "kana", "set": "kata", "ch": "ヘ", "romaji": "he", "hint": "A flat hill — ‘he’"}, {"id": "k:ホ", "kind": "kana", "set": "kata", "ch": "ホ", "romaji": "ho", "hint": "A ‘ho’ pole"}, {"id": "k:マ", "kind": "kana", "set": "kata", "ch": "マ", "romaji": "ma", "hint": "A ‘ma’ corner"}, {"id": "k:ミ", "kind": "kana", "set": "kata", "ch": "ミ", "romaji": "mi", "hint": "Three marks — ‘mi’"}, {"id": "k:ム", "kind": "kana", "set": "kata", "ch": "ム", "romaji": "mu", "hint": "A ‘mu’ mound"}, {"id": "k:メ", "kind": "kana", "set": "kata", "ch": "メ", "romaji": "me", "hint": "A cross — ‘me’"}, {"id": "k:モ", "kind": "kana", "set": "kata", "ch": "モ", "romaji": "mo", "hint": "A ‘mo’ hook with bars"}, {"id": "k:ヤ", "kind": "kana", "set": "kata", "ch": "ヤ", "romaji": "ya", "hint": "A ‘ya’ wedge"}, {"id": "k:ユ", "kind": "kana", "set": "kata", "ch": "ユ", "romaji": "yu", "hint": "A ‘yu’ hook"}, {"id": "k:ヨ", "kind": "kana", "set": "kata", "ch": "ヨ", "romaji": "yo", "hint": "A ‘yo’ comb"}, {"id": "k:ラ", "kind": "kana", "set": "kata", "ch": "ラ", "romaji": "ra", "hint": "A ‘ra’ step"}, {"id": "k:リ", "kind": "kana", "set": "kata", "ch": "リ", "romaji": "ri", "hint": "A tall ‘ri’"}, {"id": "k:ル", "kind": "kana", "set": "kata", "ch": "ル", "romaji": "ru", "hint": "A ‘ru’ leg"}, {"id": "k:レ", "kind": "kana", "set": "kata", "ch": "レ", "romaji": "re", "hint": "A ‘re’ corner"}, {"id": "k:ロ", "kind": "kana", "set": "kata", "ch": "ロ", "romaji": "ro", "hint": "A ‘ro’ square"}, {"id": "k:ワ", "kind": "kana", "set": "kata", "ch": "ワ", "romaji": "wa", "hint": "A ‘wa’ cup"}, {"id": "k:ヲ", "kind": "kana", "set": "kata", "ch": "ヲ", "romaji": "wo", "hint": "A ‘wo’ bar"}, {"id": "k:ン", "kind": "kana", "set": "kata", "ch": "ン", "romaji": "n", "hint": "A single stroke — ‘n’"}, {"id": "j:日", "kind": "kanji", "set": "kanji", "ch": "日", "on": "ニチ・ジツ", "kun": "ひ・か", "en": "day, sun", "ex": "日本", "exr": "にほん", "exg": "Japan", "level": "N5"}, {"id": "j:一", "kind": "kanji", "set": "kanji", "ch": "一", "on": "イチ・イツ", "kun": "ひと(つ)", "en": "one", "ex": "一つ", "exr": "ひとつ", "exg": "one (thing)", "level": "N5"}, {"id": "j:国", "kind": "kanji", "set": "kanji", "ch": "国", "on": "コク", "kun": "くに", "en": "country", "ex": "外国", "exr": "がいこく", "exg": "foreign country", "level": "N5"}, {"id": "j:人", "kind": "kanji", "set": "kanji", "ch": "人", "on": "ジン・ニン", "kun": "ひと", "en": "person", "ex": "日本人", "exr": "にほんじん", "exg": "Japanese person", "level": "N5"}, {"id": "j:年", "kind": "kanji", "set": "kanji", "ch": "年", "on": "ネン", "kun": "とし", "en": "year", "ex": "今年", "exr": "ことし", "exg": "this year", "level": "N5"}, {"id": "j:大", "kind": "kanji", "set": "kanji", "ch": "大", "on": "ダイ・タイ", "kun": "おお(きい)", "en": "big", "ex": "大学", "exr": "だいがく", "exg": "university", "level": "N5"}, {"id": "j:十", "kind": "kanji", "set": "kanji", "ch": "十", "on": "ジュウ", "kun": "とお", "en": "ten", "ex": "十時", "exr": "じゅうじ", "exg": "ten o'clock", "level": "N5"}, {"id": "j:二", "kind": "kanji", "set": "kanji", "ch": "二", "on": "ニ", "kun": "ふた(つ)", "en": "two", "ex": "二つ", "exr": "ふたつ", "exg": "two (things)", "level": "N5"}, {"id": "j:本", "kind": "kanji", "set": "kanji", "ch": "本", "on": "ホン", "kun": "もと", "en": "book, origin", "ex": "日本", "exr": "にほん", "exg": "Japan", "level": "N5"}, {"id": "j:中", "kind": "kanji", "set": "kanji", "ch": "中", "on": "チュウ", "kun": "なか", "en": "inside, middle", "ex": "中国", "exr": "ちゅうごく", "exg": "China", "level": "N5"}, {"id": "j:長", "kind": "kanji", "set": "kanji", "ch": "長", "on": "チョウ", "kun": "なが(い)", "en": "long", "ex": "長い", "exr": "ながい", "exg": "long", "level": "N5"}, {"id": "j:出", "kind": "kanji", "set": "kanji", "ch": "出", "on": "シュツ", "kun": "で(る)・だ(す)", "en": "exit, go out", "ex": "出口", "exr": "でぐち", "exg": "exit", "level": "N5"}, {"id": "j:三", "kind": "kanji", "set": "kanji", "ch": "三", "on": "サン", "kun": "み(つ)", "en": "three", "ex": "三月", "exr": "さんがつ", "exg": "March", "level": "N5"}, {"id": "j:時", "kind": "kanji", "set": "kanji", "ch": "時", "on": "ジ", "kun": "とき", "en": "time, hour", "ex": "時間", "exr": "じかん", "exg": "time", "level": "N5"}, {"id": "j:行", "kind": "kanji", "set": "kanji", "ch": "行", "on": "コウ", "kun": "い(く)・ゆ(く)", "en": "go", "ex": "行きます", "exr": "いきます", "exg": "to go (polite)", "level": "N5"}, {"id": "j:見", "kind": "kanji", "set": "kanji", "ch": "見", "on": "ケン", "kun": "み(る)", "en": "see", "ex": "見ます", "exr": "みます", "exg": "to see (polite)", "level": "N5"}, {"id": "j:月", "kind": "kanji", "set": "kanji", "ch": "月", "on": "ゲツ・ガツ", "kun": "つき", "en": "month, moon", "ex": "月曜日", "exr": "げつようび", "exg": "Monday", "level": "N5"}, {"id": "j:分", "kind": "kanji", "set": "kanji", "ch": "分", "on": "フン・ブン", "kun": "わ(かる)", "en": "minute, understand", "ex": "十分", "exr": "じゅっぷん", "exg": "ten minutes", "level": "N5"}, {"id": "j:後", "kind": "kanji", "set": "kanji", "ch": "後", "on": "ゴ", "kun": "あと・うし(ろ)", "en": "after, behind", "ex": "午後", "exr": "ごご", "exg": "afternoon", "level": "N5"}, {"id": "j:前", "kind": "kanji", "set": "kanji", "ch": "前", "on": "ゼン", "kun": "まえ", "en": "before, front", "ex": "名前", "exr": "なまえ", "exg": "name", "level": "N5"}, {"id": "j:生", "kind": "kanji", "set": "kanji", "ch": "生", "on": "セイ", "kun": "い(きる)・う(まれる)", "en": "life, birth", "ex": "学生", "exr": "がくせい", "exg": "student", "level": "N5"}, {"id": "j:五", "kind": "kanji", "set": "kanji", "ch": "五", "on": "ゴ", "kun": "いつ(つ)", "en": "five", "ex": "五日", "exr": "いつか", "exg": "fifth day of the month", "level": "N5"}, {"id": "j:間", "kind": "kanji", "set": "kanji", "ch": "間", "on": "カン", "kun": "あいだ", "en": "interval, between", "ex": "時間", "exr": "じかん", "exg": "time", "level": "N5"}, {"id": "j:上", "kind": "kanji", "set": "kanji", "ch": "上", "on": "ジョウ", "kun": "うえ・あ(がる)", "en": "up, above", "ex": "上手", "exr": "じょうず", "exg": "skillful", "level": "N5"}, {"id": "j:東", "kind": "kanji", "set": "kanji", "ch": "東", "on": "トウ", "kun": "ひがし", "en": "east", "ex": "東京", "exr": "とうきょう", "exg": "Tokyo", "level": "N5"}, {"id": "j:四", "kind": "kanji", "set": "kanji", "ch": "四", "on": "シ", "kun": "よん・よ(つ)", "en": "four", "ex": "四月", "exr": "しがつ", "exg": "April", "level": "N5"}, {"id": "j:今", "kind": "kanji", "set": "kanji", "ch": "今", "on": "コン", "kun": "いま", "en": "now", "ex": "今", "exr": "いま", "exg": "now", "level": "N5"}, {"id": "j:金", "kind": "kanji", "set": "kanji", "ch": "金", "on": "キン", "kun": "かね", "en": "gold, money", "ex": "お金", "exr": "おかね", "exg": "money", "level": "N5"}, {"id": "j:九", "kind": "kanji", "set": "kanji", "ch": "九", "on": "キュウ・ク", "kun": "ここの(つ)", "en": "nine", "ex": "九時", "exr": "くじ", "exg": "nine o'clock", "level": "N5"}, {"id": "j:入", "kind": "kanji", "set": "kanji", "ch": "入", "on": "ニュウ", "kun": "はい(る)・い(れる)", "en": "enter", "ex": "入口", "exr": "いりぐち", "exg": "entrance", "level": "N5"}, {"id": "j:学", "kind": "kanji", "set": "kanji", "ch": "学", "on": "ガク", "kun": "まな(ぶ)", "en": "study", "ex": "学校", "exr": "がっこう", "exg": "school", "level": "N5"}, {"id": "j:高", "kind": "kanji", "set": "kanji", "ch": "高", "on": "コウ", "kun": "たか(い)", "en": "high, expensive", "ex": "高い", "exr": "たかい", "exg": "expensive, tall", "level": "N5"}, {"id": "j:円", "kind": "kanji", "set": "kanji", "ch": "円", "on": "エン", "kun": "まる", "en": "yen, circle", "ex": "百円", "exr": "ひゃくえん", "exg": "100 yen", "level": "N5"}, {"id": "j:子", "kind": "kanji", "set": "kanji", "ch": "子", "on": "シ", "kun": "こ", "en": "child", "ex": "子供", "exr": "こども", "exg": "child", "level": "N5"}, {"id": "j:外", "kind": "kanji", "set": "kanji", "ch": "外", "on": "ガイ", "kun": "そと", "en": "outside", "ex": "外国", "exr": "がいこく", "exg": "foreign country", "level": "N5"}, {"id": "j:八", "kind": "kanji", "set": "kanji", "ch": "八", "on": "ハチ", "kun": "や(つ)", "en": "eight", "ex": "八時", "exr": "はちじ", "exg": "eight o'clock", "level": "N5"}, {"id": "j:六", "kind": "kanji", "set": "kanji", "ch": "六", "on": "ロク", "kun": "む(つ)", "en": "six", "ex": "六月", "exr": "ろくがつ", "exg": "June", "level": "N5"}, {"id": "j:下", "kind": "kanji", "set": "kanji", "ch": "下", "on": "カ・ゲ", "kun": "した・さ(がる)", "en": "down, below", "ex": "地下", "exr": "ちか", "exg": "basement", "level": "N5"}, {"id": "j:来", "kind": "kanji", "set": "kanji", "ch": "来", "on": "ライ", "kun": "く(る)", "en": "come", "ex": "来ます", "exr": "きます", "exg": "to come (polite)", "level": "N5"}, {"id": "j:気", "kind": "kanji", "set": "kanji", "ch": "気", "on": "キ", "kun": "—", "en": "spirit, air", "ex": "元気", "exr": "げんき", "exg": "healthy, energetic", "level": "N5"}, {"id": "j:小", "kind": "kanji", "set": "kanji", "ch": "小", "on": "ショウ", "kun": "ちい(さい)", "en": "small", "ex": "小さい", "exr": "ちいさい", "exg": "small", "level": "N5"}, {"id": "j:七", "kind": "kanji", "set": "kanji", "ch": "七", "on": "シチ", "kun": "なな(つ)", "en": "seven", "ex": "七時", "exr": "しちじ", "exg": "seven o'clock", "level": "N5"}, {"id": "j:山", "kind": "kanji", "set": "kanji", "ch": "山", "on": "サン", "kun": "やま", "en": "mountain", "ex": "富士山", "exr": "ふじさん", "exg": "Mt. Fuji", "level": "N5"}, {"id": "j:話", "kind": "kanji", "set": "kanji", "ch": "話", "on": "ワ", "kun": "はな(す)", "en": "talk, story", "ex": "電話", "exr": "でんわ", "exg": "telephone", "level": "N5"}, {"id": "j:女", "kind": "kanji", "set": "kanji", "ch": "女", "on": "ジョ", "kun": "おんな", "en": "woman", "ex": "女性", "exr": "じょせい", "exg": "woman", "level": "N5"}, {"id": "j:北", "kind": "kanji", "set": "kanji", "ch": "北", "on": "ホク", "kun": "きた", "en": "north", "ex": "北", "exr": "きた", "exg": "north", "level": "N5"}, {"id": "j:午", "kind": "kanji", "set": "kanji", "ch": "午", "on": "ゴ", "kun": "—", "en": "noon", "ex": "午前", "exr": "ごぜん", "exg": "morning (a.m.)", "level": "N5"}, {"id": "j:百", "kind": "kanji", "set": "kanji", "ch": "百", "on": "ヒャク", "kun": "もも", "en": "hundred", "ex": "百", "exr": "ひゃく", "exg": "hundred", "level": "N5"}, {"id": "j:書", "kind": "kanji", "set": "kanji", "ch": "書", "on": "ショ", "kun": "か(く)", "en": "write", "ex": "書きます", "exr": "かきます", "exg": "to write (polite)", "level": "N5"}, {"id": "j:先", "kind": "kanji", "set": "kanji", "ch": "先", "on": "セン", "kun": "さき", "en": "ahead, previous", "ex": "先生", "exr": "せんせい", "exg": "teacher", "level": "N5"}, {"id": "j:名", "kind": "kanji", "set": "kanji", "ch": "名", "on": "メイ", "kun": "な", "en": "name", "ex": "名前", "exr": "なまえ", "exg": "name", "level": "N5"}, {"id": "j:川", "kind": "kanji", "set": "kanji", "ch": "川", "on": "セン", "kun": "かわ", "en": "river", "ex": "川", "exr": "かわ", "exg": "river", "level": "N5"}, {"id": "j:千", "kind": "kanji", "set": "kanji", "ch": "千", "on": "セン", "kun": "ち", "en": "thousand", "ex": "千円", "exr": "せんえん", "exg": "1,000 yen", "level": "N5"}, {"id": "j:水", "kind": "kanji", "set": "kanji", "ch": "水", "on": "スイ", "kun": "みず", "en": "water", "ex": "水", "exr": "みず", "exg": "water", "level": "N5"}, {"id": "j:半", "kind": "kanji", "set": "kanji", "ch": "半", "on": "ハン", "kun": "なか(ば)", "en": "half", "ex": "半分", "exr": "はんぶん", "exg": "half", "level": "N5"}, {"id": "j:男", "kind": "kanji", "set": "kanji", "ch": "男", "on": "ダン", "kun": "おとこ", "en": "man", "ex": "男の人", "exr": "おとこのひと", "exg": "man", "level": "N5"}, {"id": "j:西", "kind": "kanji", "set": "kanji", "ch": "西", "on": "セイ", "kun": "にし", "en": "west", "ex": "西", "exr": "にし", "exg": "west", "level": "N5"}, {"id": "j:電", "kind": "kanji", "set": "kanji", "ch": "電", "on": "デン", "kun": "—", "en": "electricity", "ex": "電気", "exr": "でんき", "exg": "electricity, light", "level": "N5"}, {"id": "j:校", "kind": "kanji", "set": "kanji", "ch": "校", "on": "コウ", "kun": "—", "en": "school", "ex": "学校", "exr": "がっこう", "exg": "school", "level": "N5"}, {"id": "j:語", "kind": "kanji", "set": "kanji", "ch": "語", "on": "ゴ", "kun": "かた(る)", "en": "word, language", "ex": "日本語", "exr": "にほんご", "exg": "Japanese language", "level": "N5"}, {"id": "j:土", "kind": "kanji", "set": "kanji", "ch": "土", "on": "ド", "kun": "つち", "en": "earth, soil", "ex": "土曜日", "exr": "どようび", "exg": "Saturday", "level": "N5"}, {"id": "j:木", "kind": "kanji", "set": "kanji", "ch": "木", "on": "モク", "kun": "き", "en": "tree, wood", "ex": "木曜日", "exr": "もくようび", "exg": "Thursday", "level": "N5"}, {"id": "j:聞", "kind": "kanji", "set": "kanji", "ch": "聞", "on": "ブン", "kun": "き(く)", "en": "hear, ask", "ex": "聞きます", "exr": "ききます", "exg": "to listen (polite)", "level": "N5"}, {"id": "j:食", "kind": "kanji", "set": "kanji", "ch": "食", "on": "ショク", "kun": "た(べる)", "en": "eat, food", "ex": "食べます", "exr": "たべます", "exg": "to eat (polite)", "level": "N5"}, {"id": "j:車", "kind": "kanji", "set": "kanji", "ch": "車", "on": "シャ", "kun": "くるま", "en": "car, vehicle", "ex": "電車", "exr": "でんしゃ", "exg": "train", "level": "N5"}, {"id": "j:何", "kind": "kanji", "set": "kanji", "ch": "何", "on": "カ", "kun": "なに・なん", "en": "what", "ex": "何", "exr": "なに", "exg": "what", "level": "N5"}, {"id": "j:南", "kind": "kanji", "set": "kanji", "ch": "南", "on": "ナン", "kun": "みなみ", "en": "south", "ex": "南", "exr": "みなみ", "exg": "south", "level": "N5"}, {"id": "j:万", "kind": "kanji", "set": "kanji", "ch": "万", "on": "マン", "kun": "—", "en": "ten thousand", "ex": "一万", "exr": "いちまん", "exg": "ten thousand", "level": "N5"}, {"id": "j:毎", "kind": "kanji", "set": "kanji", "ch": "毎", "on": "マイ", "kun": "ごと", "en": "every", "ex": "毎日", "exr": "まいにち", "exg": "every day", "level": "N5"}, {"id": "j:白", "kind": "kanji", "set": "kanji", "ch": "白", "on": "ハク", "kun": "しろ(い)", "en": "white", "ex": "白い", "exr": "しろい", "exg": "white", "level": "N5"}, {"id": "j:天", "kind": "kanji", "set": "kanji", "ch": "天", "on": "テン", "kun": "—", "en": "sky, heaven", "ex": "天気", "exr": "てんき", "exg": "weather", "level": "N5"}, {"id": "j:母", "kind": "kanji", "set": "kanji", "ch": "母", "on": "ボ", "kun": "はは", "en": "mother", "ex": "母", "exr": "はは", "exg": "mother", "level": "N5"}, {"id": "j:火", "kind": "kanji", "set": "kanji", "ch": "火", "on": "カ", "kun": "ひ", "en": "fire", "ex": "火曜日", "exr": "かようび", "exg": "Tuesday", "level": "N5"}, {"id": "j:右", "kind": "kanji", "set": "kanji", "ch": "右", "on": "ウ・ユウ", "kun": "みぎ", "en": "right", "ex": "右", "exr": "みぎ", "exg": "right", "level": "N5"}, {"id": "j:読", "kind": "kanji", "set": "kanji", "ch": "読", "on": "ドク", "kun": "よ(む)", "en": "read", "ex": "読みます", "exr": "よみます", "exg": "to read (polite)", "level": "N5"}, {"id": "j:友", "kind": "kanji", "set": "kanji", "ch": "友", "on": "ユウ", "kun": "とも", "en": "friend", "ex": "友達", "exr": "ともだち", "exg": "friend", "level": "N5"}, {"id": "j:左", "kind": "kanji", "set": "kanji", "ch": "左", "on": "サ", "kun": "ひだり", "en": "left", "ex": "左", "exr": "ひだり", "exg": "left", "level": "N5"}, {"id": "j:休", "kind": "kanji", "set": "kanji", "ch": "休", "on": "キュウ", "kun": "やす(む)", "en": "rest", "ex": "休みます", "exr": "やすみます", "exg": "to rest (polite)", "level": "N5"}, {"id": "j:父", "kind": "kanji", "set": "kanji", "ch": "父", "on": "フ", "kun": "ちち", "en": "father", "ex": "父", "exr": "ちち", "exg": "father", "level": "N5"}, {"id": "j:雨", "kind": "kanji", "set": "kanji", "ch": "雨", "on": "ウ", "kun": "あめ", "en": "rain", "ex": "雨", "exr": "あめ", "exg": "rain", "level": "N5"}, {"id": "j:会", "kind": "kanji", "set": "kanji", "ch": "会", "on": "カイ", "kun": "あ(う)", "en": "meet", "ex": "会います", "exr": "あいます", "exg": "to meet (polite)", "level": "N4"}, {"id": "j:同", "kind": "kanji", "set": "kanji", "ch": "同", "on": "ドウ", "kun": "おな(じ)", "en": "same", "ex": "同じ", "exr": "おなじ", "exg": "same", "level": "N4"}, {"id": "j:事", "kind": "kanji", "set": "kanji", "ch": "事", "on": "ジ", "kun": "こと", "en": "thing, matter", "ex": "仕事", "exr": "しごと", "exg": "work, job", "level": "N4"}, {"id": "j:自", "kind": "kanji", "set": "kanji", "ch": "自", "on": "ジ", "kun": "みずか(ら)", "en": "self", "ex": "自分", "exr": "じぶん", "exg": "oneself", "level": "N4"}, {"id": "j:社", "kind": "kanji", "set": "kanji", "ch": "社", "on": "シャ", "kun": "やしろ", "en": "company, shrine", "ex": "会社", "exr": "かいしゃ", "exg": "company", "level": "N4"}, {"id": "j:発", "kind": "kanji", "set": "kanji", "ch": "発", "on": "ハツ", "kun": "—", "en": "depart, emit", "ex": "出発", "exr": "しゅっぱつ", "exg": "departure", "level": "N4"}, {"id": "j:者", "kind": "kanji", "set": "kanji", "ch": "者", "on": "シャ", "kun": "もの", "en": "person", "ex": "医者", "exr": "いしゃ", "exg": "doctor", "level": "N4"}, {"id": "j:地", "kind": "kanji", "set": "kanji", "ch": "地", "on": "チ", "kun": "—", "en": "ground, earth", "ex": "地図", "exr": "ちず", "exg": "map", "level": "N4"}, {"id": "j:業", "kind": "kanji", "set": "kanji", "ch": "業", "on": "ギョウ", "kun": "わざ", "en": "business, work", "ex": "授業", "exr": "じゅぎょう", "exg": "class, lesson", "level": "N4"}, {"id": "j:方", "kind": "kanji", "set": "kanji", "ch": "方", "on": "ホウ", "kun": "かた", "en": "direction, person", "ex": "方法", "exr": "ほうほう", "exg": "method", "level": "N4"}, {"id": "j:新", "kind": "kanji", "set": "kanji", "ch": "新", "on": "シン", "kun": "あたら(しい)", "en": "new", "ex": "新しい", "exr": "あたらしい", "exg": "new", "level": "N4"}, {"id": "j:場", "kind": "kanji", "set": "kanji", "ch": "場", "on": "ジョウ", "kun": "ば", "en": "place", "ex": "場所", "exr": "ばしょ", "exg": "place", "level": "N4"}, {"id": "j:員", "kind": "kanji", "set": "kanji", "ch": "員", "on": "イン", "kun": "—", "en": "member, staff", "ex": "会社員", "exr": "かいしゃいん", "exg": "company employee", "level": "N4"}, {"id": "j:立", "kind": "kanji", "set": "kanji", "ch": "立", "on": "リツ", "kun": "た(つ)", "en": "stand", "ex": "立ちます", "exr": "たちます", "exg": "to stand (polite)", "level": "N4"}, {"id": "j:開", "kind": "kanji", "set": "kanji", "ch": "開", "on": "カイ", "kun": "あ(ける)", "en": "open", "ex": "開けます", "exr": "あけます", "exg": "to open (polite)", "level": "N4"}, {"id": "j:手", "kind": "kanji", "set": "kanji", "ch": "手", "on": "シュ", "kun": "て", "en": "hand", "ex": "手紙", "exr": "てがみ", "exg": "letter", "level": "N4"}, {"id": "j:力", "kind": "kanji", "set": "kanji", "ch": "力", "on": "リョク", "kun": "ちから", "en": "power, strength", "ex": "力", "exr": "ちから", "exg": "strength", "level": "N4"}, {"id": "j:問", "kind": "kanji", "set": "kanji", "ch": "問", "on": "モン", "kun": "と(う)", "en": "ask, question", "ex": "問題", "exr": "もんだい", "exg": "problem, question", "level": "N4"}, {"id": "j:代", "kind": "kanji", "set": "kanji", "ch": "代", "on": "ダイ", "kun": "か(わる)", "en": "substitute, era", "ex": "時代", "exr": "じだい", "exg": "era, age", "level": "N4"}, {"id": "j:明", "kind": "kanji", "set": "kanji", "ch": "明", "on": "メイ", "kun": "あか(るい)", "en": "bright", "ex": "明るい", "exr": "あかるい", "exg": "bright", "level": "N4"}, {"id": "j:動", "kind": "kanji", "set": "kanji", "ch": "動", "on": "ドウ", "kun": "うご(く)", "en": "move", "ex": "動きます", "exr": "うごきます", "exg": "to move (polite)", "level": "N4"}, {"id": "j:京", "kind": "kanji", "set": "kanji", "ch": "京", "on": "キョウ", "kun": "—", "en": "capital", "ex": "東京", "exr": "とうきょう", "exg": "Tokyo", "level": "N4"}, {"id": "j:目", "kind": "kanji", "set": "kanji", "ch": "目", "on": "モク", "kun": "め", "en": "eye", "ex": "目", "exr": "め", "exg": "eye", "level": "N4"}, {"id": "j:通", "kind": "kanji", "set": "kanji", "ch": "通", "on": "ツウ", "kun": "とお(る)", "en": "pass, go through", "ex": "通ります", "exr": "とおります", "exg": "to pass (polite)", "level": "N4"}, {"id": "j:言", "kind": "kanji", "set": "kanji", "ch": "言", "on": "ゲン", "kun": "い(う)", "en": "say", "ex": "言います", "exr": "いいます", "exg": "to say (polite)", "level": "N4"}, {"id": "j:理", "kind": "kanji", "set": "kanji", "ch": "理", "on": "リ", "kun": "—", "en": "reason, principle", "ex": "料理", "exr": "りょうり", "exg": "cooking, dish", "level": "N4"}, {"id": "j:体", "kind": "kanji", "set": "kanji", "ch": "体", "on": "タイ", "kun": "からだ", "en": "body", "ex": "体", "exr": "からだ", "exg": "body", "level": "N4"}, {"id": "j:題", "kind": "kanji", "set": "kanji", "ch": "題", "on": "ダイ", "kun": "—", "en": "topic, title", "ex": "問題", "exr": "もんだい", "exg": "problem, question", "level": "N4"}, {"id": "j:意", "kind": "kanji", "set": "kanji", "ch": "意", "on": "イ", "kun": "—", "en": "intention, meaning", "ex": "意味", "exr": "いみ", "exg": "meaning", "level": "N4"}, {"id": "j:作", "kind": "kanji", "set": "kanji", "ch": "作", "on": "サク", "kun": "つく(る)", "en": "make", "ex": "作ります", "exr": "つくります", "exg": "to make (polite)", "level": "N4"}, {"id": "j:用", "kind": "kanji", "set": "kanji", "ch": "用", "on": "ヨウ", "kun": "もち(いる)", "en": "use", "ex": "使い方", "exr": "つかいかた", "exg": "how to use", "level": "N4"}, {"id": "j:度", "kind": "kanji", "set": "kanji", "ch": "度", "on": "ド", "kun": "たび", "en": "degree, time", "ex": "一度", "exr": "いちど", "exg": "once", "level": "N4"}, {"id": "j:強", "kind": "kanji", "set": "kanji", "ch": "強", "on": "キョウ", "kun": "つよ(い)", "en": "strong", "ex": "強い", "exr": "つよい", "exg": "strong", "level": "N4"}, {"id": "j:持", "kind": "kanji", "set": "kanji", "ch": "持", "on": "ジ", "kun": "も(つ)", "en": "hold", "ex": "持ちます", "exr": "もちます", "exg": "to hold (polite)", "level": "N4"}, {"id": "j:野", "kind": "kanji", "set": "kanji", "ch": "野", "on": "ヤ", "kun": "の", "en": "field, wild", "ex": "野菜", "exr": "やさい", "exg": "vegetable", "level": "N4"}, {"id": "j:思", "kind": "kanji", "set": "kanji", "ch": "思", "on": "シ", "kun": "おも(う)", "en": "think", "ex": "思います", "exr": "おもいます", "exg": "to think (polite)", "level": "N4"}, {"id": "j:家", "kind": "kanji", "set": "kanji", "ch": "家", "on": "カ", "kun": "いえ", "en": "house, family", "ex": "家", "exr": "いえ", "exg": "house", "level": "N4"}, {"id": "j:世", "kind": "kanji", "set": "kanji", "ch": "世", "on": "セイ", "kun": "よ", "en": "world, generation", "ex": "世界", "exr": "せかい", "exg": "world", "level": "N4"}, {"id": "j:多", "kind": "kanji", "set": "kanji", "ch": "多", "on": "タ", "kun": "おお(い)", "en": "many", "ex": "多い", "exr": "おおい", "exg": "many", "level": "N4"}, {"id": "j:正", "kind": "kanji", "set": "kanji", "ch": "正", "on": "セイ", "kun": "ただ(しい)", "en": "correct, justice", "ex": "正しい", "exr": "ただしい", "exg": "correct", "level": "N4"}]};
+(function(){
+  var KEY='jlpt_srs_v1';
+  var items=DATA.items, byId={};
+  items.forEach(function(it){ byId[it.id]=it; });
+  var S={set:'hira', mode:'flash', dark:false, grade:{}, wrong:{}, seen:{}, correct:0, wrongCount:0, streak:0, pos:{}};
+  try{ var raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S, JSON.parse(raw)); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+  var $=function(id){ return document.getElementById(id); };
+  function deck(){
+    if(S.set==='all') return items.slice();
+    return items.filter(function(it){ return it.set===S.set; });
+  }
+  function statSeen(){ return Object.keys(S.seen).length; }
+  function acc(){
+    var t=S.correct+S.wrongCount; if(!t) return '–';
+    return Math.round(100*S.correct/t)+'%';
+  }
+  function renderStats(){
+    $('st-seen').textContent=statSeen();
+    $('st-acc').textContent=acc();
+    $('st-notebook').textContent=Object.keys(S.wrong).length;
+    $('st-streak').textContent=S.streak;
+    $('nbCount').textContent='('+Object.keys(S.wrong).length+')';
+  }
+  function applyDark(){
+    document.body.classList.toggle('dark', !!S.dark);
+    $('dark').classList.toggle('on', !!S.dark);
+    $('dark').textContent=S.dark?'Day':'Night';
+  }
+  $('dark').onclick=function(){ S.dark=!S.dark; applyDark(); save(); };
+
+  // tabs
+  [].slice.call(document.querySelectorAll('#setTabs button')).forEach(function(b){
+    b.onclick=function(){
+      S.set=b.getAttribute('data-set');
+      [].slice.call(document.querySelectorAll('#setTabs button')).forEach(function(x){x.classList.toggle('on',x===b);});
+      S.cur=null; nextCard(); save();
+    };
+  });
+  [].slice.call(document.querySelectorAll('#modeTabs button')).forEach(function(b){
+    b.onclick=function(){
+      S.mode=b.getAttribute('data-mode');
+      [].slice.call(document.querySelectorAll('#modeTabs button')).forEach(function(x){x.classList.toggle('on',x===b);});
+      $('flashArea').style.display=(S.mode==='flash')?'':'none';
+      $('quizArea').style.display=(S.mode==='quiz')?'':'none';
+      if(S.mode==='quiz') nextQuiz(); else nextCard();
+      save();
+    };
+  });
+
+  // ---------------------------------------------------------------- flashcards
+  var cur=null, flipped=false;
+  function pickCard(){
+    var d=deck(); if(!d.length) return null;
+    // prefer wrong-answer notebook items of this set, then unseen, then rotate
+    var nb=d.filter(function(it){ return S.wrong[it.id]; });
+    var unseen=d.filter(function(it){ return !S.seen[it.id]; });
+    var pool=nb.length?nb:(unseen.length?unseen:d);
+    var p=(S.pos[S.set]||0);
+    var it=pool[p % pool.length];
+    S.pos[S.set]=p+1;
+    return it;
+  }
+  function answerHTML(it){
+    if(it.kind==='kana'){
+      return '<div class="rm">'+esc(it.romaji)+'</div><div class="hint">'+esc(it.hint)+'</div>';
+    }
+    return '<div class="on"><span class="lbl">On’yomi </span>'+esc(it.on)+'</div>'+
+           '<div class="kun"><span class="lbl">Kun’yomi </span>'+esc(it.kun)+'</div>'+
+           '<div class="en">'+esc(it.en)+'</div>'+
+           '<div class="ex">'+esc(it.ex)+' <span class="rm">'+esc(it.exr)+'</span> — '+esc(it.exg)+'</div>';
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function showCard(){
+    cur=pickCard(); flipped=false;
+    if(!cur){ $('flashGlyph').textContent='—'; return; }
+    $('flashQ').textContent = cur.kind==='kana' ? (cur.set==='hira'?'Hiragana':'Katakana')+' · what sound?' : 'Kanji '+cur.level+' · '+cur.id.slice(2)+' · tap to reveal readings';
+    $('flashGlyph').textContent=cur.ch;
+    $('flashGlyph').className='glyph'+(cur.kind==='kanji'?' kanji':'');
+    $('flashAnswer').style.display='none';
+    $('flashAnswer').innerHTML=answerHTML(cur);
+    $('flashHint').textContent='';
+    $('btnAgain').disabled=false; $('btnGood').disabled=false;
+  }
+  function flip(){
+    if(!cur) return;
+    flipped=!flipped;
+    $('flashAnswer').style.display=flipped?'block':'none';
+    if(flipped && !S.seen[cur.id]){ S.seen[cur.id]=1; save(); renderStats(); }
+  }
+  $('flashCard').onclick=flip;
+  $('flashCard').onkeydown=function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } };
+  $('btnGood').onclick=function(){
+    if(!cur) return;
+    S.correct++; S.streak++; S.seen[cur.id]=1; S.grade[cur.id]=(S.grade[cur.id]||0)+1;
+    if(S.wrong[cur.id] && S.grade[cur.id]>=2){ delete S.wrong[cur.id]; }
+    save(); renderStats(); renderNotebook(); nextCard();
+  };
+  $('btnAgain').onclick=function(){
+    if(!cur) return;
+    S.wrongCount++; S.streak=0; S.seen[cur.id]=1; S.grade[cur.id]=0;
+    S.wrong[cur.id]=(S.wrong[cur.id]||0)+1;
+    save(); renderStats(); renderNotebook(); nextCard();
+  };
+  function nextCard(){ showCard(); }
+
+  // ---------------------------------------------------------------- quiz
+  var qcur=null, qtype='romaji', qLocked=false;
+  function pickQuiz(){
+    var d=deck(); if(!d.length) return null;
+    var nb=d.filter(function(it){ return S.wrong[it.id]; });
+    var unseen=d.filter(function(it){ return !S.seen[it.id]; });
+    var pool=nb.length?nb:(unseen.length?unseen:d);
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function nextQuiz(){
+    qLocked=false; qcur=pickQuiz();
+    $('quizResult').textContent=''; $('quizResult').className='result';
+    if(!qcur) return;
+    var d=deck(); var opts=[];
+    if(qcur.kind==='kana' || Math.random()<0.5){
+      qtype='romaji';
+      var correct=(qcur.kind==='kana')?qcur.romaji:qcur.en;
+      $('quizQ').textContent = qcur.kind==='kana' ? 'What sound is this kana?' : 'What does this kanji mean?';
+      $('quizPrompt').textContent=qcur.ch;
+      $('quizPrompt').className='prompt'+(qcur.kind==='kana'?' kana-quiz':'');
+      opts.push(correct);
+      var pool=d.filter(function(x){ return x.id!==qcur.id; });
+      shuffle(pool);
+      for(var i=0;i<pool.length && opts.length<4;i++){
+        var cand=(pool[i].kind==='kana')?pool[i].romaji:pool[i].en;
+        if(opts.indexOf(cand)<0) opts.push(cand);
+      }
+    } else {
+      qtype='reading';
+      var cr=(qcur.on && qcur.on!=='—')?qcur.on:qcur.kun;
+      $('quizQ').textContent='Which is a reading of this kanji?';
+      $('quizPrompt').textContent=qcur.ch;
+      $('quizPrompt').className='prompt';
+      opts.push(cr);
+      var pool2=d.filter(function(x){ return x.id!==qcur.id && x.kind==='kanji'; });
+      shuffle(pool2);
+      for(var j=0;j<pool2.length && opts.length<4;j++){
+        var c2=(pool2[j].on && pool2[j].on!=='—')?pool2[j].on:pool2[j].kun;
+        if(opts.indexOf(c2)<0) opts.push(c2);
+      }
+    }
+    qcur._correct=(qtype==='romaji')?((qcur.kind==='kana')?qcur.romaji:qcur.en):((qcur.on && qcur.on!=='—')?qcur.on:qcur.kun);
+    var shuffled=shuffle(opts.slice());
+    var html='';
+    shuffled.forEach(function(o,idx){
+      html+='<button data-opt="'+encodeURIComponent(o)+'">'+esc(o)+'</button>';
+    });
+    $('quizOpts').innerHTML=html;
+    [].slice.call($('quizOpts').children).forEach(function(b){
+      b.onclick=function(){ answerQuiz(b, decodeURIComponent(b.getAttribute('data-opt'))); };
+    });
+  }
+  function answerQuiz(btn, val){
+    if(qLocked||!qcur) return;
+    qLocked=true;
+    var ok = (val===qcur._correct);
+    [].slice.call($('quizOpts').children).forEach(function(b){
+      var v=decodeURIComponent(b.getAttribute('data-opt'));
+      if(v===qcur._correct) b.classList.add('correct');
+      else if(b===btn) b.classList.add('wrong');
+      b.disabled=true;
+    });
+    S.seen[qcur.id]=1;
+    if(ok){
+      S.correct++; S.streak++; S.grade[qcur.id]=(S.grade[qcur.id]||0)+1;
+      if(S.wrong[qcur.id] && S.grade[qcur.id]>=2) delete S.wrong[qcur.id];
+      $('quizResult').className='result ok';
+      $('quizResult').textContent='Correct ✓  '+(qcur.kind==='kana'?qcur.romaji:qcur.en+(qcur.kind==='kanji'?'  ('+(qcur.on!=='—'?qcur.on:qcur.kun)+')':''));
+    } else {
+      S.wrongCount++; S.streak=0; S.grade[qcur.id]=0;
+      S.wrong[qcur.id]=(S.wrong[qcur.id]||0)+1;
+      $('quizResult').className='result bad';
+      $('quizResult').textContent='Not quite — the answer is '+qcur._correct;
+    }
+    save(); renderStats(); renderNotebook();
+    setTimeout(function(){ if(S.mode==='quiz') nextQuiz(); }, 1300);
+  }
+
+  // ---------------------------------------------------------------- notebook
+  function renderNotebook(){
+    var ids=Object.keys(S.wrong);
+    var html='';
+    ids.forEach(function(id){
+      var it=byId[id]; if(!it) return;
+      var ans = it.kind==='kana' ? it.romaji : it.en+' · '+(it.on!=='—'?it.on:it.kun);
+      html+='<div class="nbrow"><span class="ch">'+esc(it.ch)+'</span>'+
+            '<span class="meta"><b>'+esc(ans)+'</b>'+esc(it.kind==='kana'?it.hint:(it.on+' / '+it.kun+' — '+it.ex+' '+it.exr))+'</span>'+
+            '<button data-rm="'+encodeURIComponent(id)+'">Remove</button></div>';
+    });
+    $('nbList').innerHTML = ids.length ? html : '<div class="emptynb">Nothing here yet. Wrong answers from flashcards and quizzes land here until you get them right twice.</div>';
+    [].slice.call($('nbList').querySelectorAll('button[data-rm]')).forEach(function(b){
+      b.onclick=function(){ delete S.wrong[decodeURIComponent(b.getAttribute('data-rm'))]; save(); renderStats(); renderNotebook(); };
+    });
+  }
+  $('btnReset').onclick=function(){
+    if(!confirm('Reset all SRS progress on this device?')) return;
+    S.grade={}; S.wrong={}; S.seen={}; S.correct=0; S.wrongCount=0; S.streak=0; S.pos={};
+    save(); renderStats(); renderNotebook(); showCard();
+  };
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+    if(S.mode==='flash'){
+      if(e.key===' '){ e.preventDefault(); flip(); }
+      else if(e.key==='ArrowRight'){ $('btnGood').click(); }
+      else if(e.key==='ArrowLeft'){ $('btnAgain').click(); }
+    } else if(S.mode==='quiz' && e.key>='1' && e.key<='4'){
+      var b=$('quizOpts').children[parseInt(e.key,10)-1]; if(b && !qLocked) b.click();
+    }
+  });
+
+  // init
+  applyDark();
+  [].slice.call(document.querySelectorAll('#setTabs button')).forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-set')===S.set); });
+  [].slice.call(document.querySelectorAll('#modeTabs button')).forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-mode')===S.mode); });
+  $('flashArea').style.display=(S.mode==='flash')?'':'none';
+  $('quizArea').style.display=(S.mode==='quiz')?'':'none';
+  renderStats(); renderNotebook();
+  if(S.mode==='quiz') nextQuiz(); else showCard();
+})();
+</script>
+</body>
+</html>

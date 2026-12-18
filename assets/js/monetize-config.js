@@ -168,7 +168,7 @@ window.MONETIZE = {
   topics: [
     { topic: "cooking",  re: "^cert-(korean-cooking|confectionery|baking)-craftsman$" },
     { topic: "cooking",  re: "^(food-|home-baking-25$|meal-prep-15$)" },
-    { topic: "language", re: "^(toeic-|korean-topik|lang-|multi-lang-flashcard$)" },
+    { topic: "language", re: "^(toeic-|korean-topik|jlpt-|lang-|multi-lang-flashcard$)" },
     { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$)" },
     { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
