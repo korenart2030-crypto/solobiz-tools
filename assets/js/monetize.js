@@ -4,8 +4,10 @@
    · 상단 슬림 노출형 : 애드센스 1개 ([data-mz-ad] / top-slim) — 페이지 종류별 자동 배치
        · 상품 상세 /store/p/{lang}/*.html : 구매·체험판 버튼 바로 아래, 설명 본문(.section) 직전
        · 목록(스토어 메인·언어별·무료·샘플·리더 허브) : 상단 스트립(.mz-topstrip)
-       · 리더 /read/* : 본문 맨 위(상단 바 아래, 첫 화면)
+       · 유료 웹 리더 /read/{slug}/index.html : 상단 노출형 없음 — 맨 마지막 부록/끝 한 곳에만(추천 도구 + 피클 + 파트너)
        · 도구·체험판 /read/{slug}/*.html · /store/trial/* : 헤더/툴바 바로 아래, 도구 영역 시작 직전
+     · 피클 초대 강조 배너 : 상단 노출형 바로 밑 [data-mz-pickle] — KO·EN·JA 전용, ZH 절대 미표시
+     · 40% 파트너 링크 : 하단 제휴 광고 아래 / 리더 끝 블록 안 [data-mz-partner]
    · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 그 외=Amazon(solobiztools-20)
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
@@ -31,6 +33,16 @@
     var m = l.match(/^(ko|en|ja|zh)/);
     return m ? m[1] : "ko";
   }
+  function legacySlug(p) {
+    if (p.indexOf("/go/en/") === 0) return "go-en";
+    if (p.indexOf("/go/zh/") === 0) return "go-zh";
+    if (p.indexOf("/go/igo-jp/") === 0) return "go-igo-jp";
+    if (p.indexOf("/go/") === 0) return "go-baduk-kr";
+    if (p.indexOf("/holdem/en/") === 0) return "poker-holdem-en";
+    if (p.indexOf("/holdem/") === 0) return "poker-holdem-kr";
+    return "petcare";
+  }
+  function legacyTopic(slug) { return slug === "petcare" ? "pet" : "game"; }
   function ctx() {
     var c = { lang: "ko", slug: "", topic: "", page: "other", adsAllowed: false, affAllowed: false };
     var m;
@@ -65,8 +77,9 @@
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
-      /* 공개 리더 페이지: 상단 슬림 노출형 1개 + 하단 클릭형 추천 도구 1개 (회원 도서관 /store/members 만 제외) */
-      c.adsAllowed = true;
+      /* 유료 웹 리더: 본문 상단 노출형 배너 없음(독서 방해 금지).
+         맨 마지막 부록/끝 한 곳에만 추천 도구 + 피클 초대(KO·EN·JA) + 40% 파트너 안내. */
+      c.adsAllowed = false;
       c.affAllowed = true;
       return c;
     }
@@ -79,8 +92,77 @@
       c.adsAllowed = true; c.affAllowed = true;
       return c;
     }
+    /* /read/{slug}/{sub}/ 처럼 폴더 URL(예: /read/product-photo-kit/trial/) */
+    if ((m = path.match(/^\/read\/([a-z0-9-]+)\/.+\/(?:index\.html)?$/))) {
+      c.slug = m[1]; c.page = "tool"; c.lang = pageLang();
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
     if ((m = path.match(/^\/store\/trial\/([a-z0-9-]+)\/(?:[^\/]+)?$/))) {
       c.slug = m[1]; c.page = "tool"; c.lang = pageLang();
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+
+    /* ---------- 절대 규칙 전수 대상: 사이트 루트·가이드·무료 계산기·레거시 도구·안내 랜딩 ---------- */
+    /* 사이트 대표 메인(/) — 상단 노출형 + 피클 + 하단 제휴 */
+    if (path === "/" || path === "/index.html") {
+      c.page = "list"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 스토어 실무 가이드 — 목록 / 본문 */
+    if (/^\/store\/guides\/(?:(?:en|ja)\/)?(?:index\.html)?$/.test(path)) {
+      c.page = "list"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    if ((m = path.match(/^\/store\/guides\/(?:[a-z]{2}\/)?([a-z0-9-]+)\.html$/))) {
+      c.slug = m[1]; c.page = "guide"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 무료 보너스 계산기 · 생활 계산기 (체험 이메일 안내 대상) */
+    if (/^\/store\/free\/(?:bonus|fee-calculator)(?:\/(?:en|jp|cn))?\/?(?:index\.html)?$/.test(path)) {
+      c.page = "tool"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 레거시 도구(바둑·홀덤·반려동물) — 랜딩 / 리더 / 도구·체험판 */
+    if (/^\/(?:go|holdem|petcare)\/(?:[a-z]{2}\/)?(?:index\.html)?$/.test(path)) {
+      c.page = "landing"; c.lang = pageLang();
+      c.slug = legacySlug(path); c.topic = legacyTopic(c.slug);
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    if (/^\/(?:go|holdem|petcare)\//.test(path)) {
+      var lp = path;
+      try { lp = decodeURIComponent(path); } catch (e) {}
+      var lbase = lp.split("/").pop() || "";
+      c.slug = legacySlug(path); c.topic = legacyTopic(c.slug); c.lang = pageLang();
+      if (/^(?:reader|리더|リーダー)\.html$/i.test(lbase)) {
+        c.page = "read"; c.adsAllowed = false; c.affAllowed = true;   /* 본문 끝 한 곳에만 */
+        return c;
+      }
+      c.page = "tool"; c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 무료 학습 팟캐스트 목록 */
+    if (/^\/podcast\/(?:[a-z0-9-]+\/)?(?:index\.html)?$/.test(path)) {
+      c.page = "list"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 음성 메모 도구(공개 소개 화면만) */
+    if (/^\/voicenotes\/(?:(?:en|ja|zh)\/)?(?:index\.html)?$/.test(path)) {
+      c.page = "tool"; c.lang = pageLang(); c.topic = "default";
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    /* 안내 랜딩 /{slug}/ (바로열기 안내·킷 소개) */
+    if ((m = path.match(/^\/([a-z0-9-]+)\/(?:index\.html)?$/)) &&
+        ["go", "holdem", "petcare", "podcast", "voicenotes", "store", "read", "assets"].indexOf(m[1]) < 0) {
+      c.slug = m[1]; c.page = "landing"; c.lang = pageLang();
       c.adsAllowed = true; c.affAllowed = true;
       return c;
     }
@@ -152,36 +234,66 @@
   var CSS = [
     ".mz-ad{max-width:900px;margin:26px auto;padding:0 16px;text-align:center;line-height:0}",
     ".mz-ad ins{display:block}",
-    /* 상단 슬림 노출 배너 — 페이지를 열자마자 보이는 얇은 가로형 1개 */
-    ".mz-ad--slim{max-width:970px;margin:10px auto 14px;padding:0 16px;text-align:center;line-height:0}",
-    ".pdone__body .mz-ad--slim{max-width:100%;margin:12px 0 16px;padding:0}",
+    /* 상단 슬림 노출 배너 — 차분하고 약한 서브 톤(연한 배경·얇은 테두리)으로 본 상품·구매 버튼과 명확히 분리 */
+    ".mz-ad--slim{max-width:970px;margin:10px auto 14px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
+    ".mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
+    ".pdone__body .mz-ad--slim{max-width:100%;margin:12px 0 16px;padding:7px 10px}",
     ".wrap.mz-topstrip{padding-top:4px;padding-bottom:2px}",
-    ".mz-topstrip .mz-ad--slim{max-width:100%;margin:0;padding:0}",
+    ".mz-topstrip .mz-ad--slim{max-width:100%;margin:0;padding:7px 10px}",
+    /* 피클 초대 강조 배너 — 중간 톤의 깔끔한 강조 구분 박스 (KO·EN·JA 전용, ZH 미표시) */
+    ".mz-pickle-slot,.mz-notice-slot{display:contents}",
+    ".mz-pickle{max-width:970px;margin:0 auto 16px;padding:11px 14px;box-sizing:border-box;border:1.5px solid #8DB0EA;border-radius:12px;",
+    "  background:linear-gradient(180deg,#F4F8FF 0%,#E7F0FE 100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:13.5px;line-height:1.5;color:#17305C;text-align:center}",
+    ".mz-pickle__t{font-weight:800;letter-spacing:-.01em}",
+    ".mz-pickle a.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;color:#fff !important;",
+    "  font-weight:800;font-size:13px;text-decoration:none !important;white-space:nowrap;border:1px solid #245BC0;line-height:1.4}",
+    ".mz-pickle a.mz-pickle__cta:hover{background:#1F59C4;color:#fff !important}",
+    ".mz-topstrip + .mz-pickle-slot .mz-pickle{margin-top:2px}",
+    "body.dark .mz-pickle,[data-theme=\"dark\"] .mz-pickle{background:linear-gradient(180deg,rgba(47,111,224,.22),rgba(47,111,224,.10));border-color:rgba(141,176,234,.7);color:#DCE8FF}",
+    "body.dark .mz-pickle a.mz-pickle__cta,[data-theme=\"dark\"] .mz-pickle a.mz-pickle__cta{background:#5B93F0;border-color:#7FAEF5;color:#0B1A36 !important}",
+    /* 무료 체험판 안내 — 정식 본책은 독서 중 배너 광고가 없다 */
+    ".mz-trialnote{max-width:970px;margin:0 auto 16px;padding:10px 14px;box-sizing:border-box;border:1.5px solid #A9CDBE;border-radius:12px;",
+    "  background:#F1F8F5;color:#1B4A3D;font-size:13px;font-weight:700;line-height:1.55;text-align:center;",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
+    "body.dark .mz-trialnote,[data-theme=\"dark\"] .mz-trialnote{background:rgba(28,120,96,.2);border-color:rgba(140,200,180,.55);color:#D7F0E8}",
+    /* 40% 파트너 모집 링크 — 하단 제휴 광고 아래 */
+    ".mz-partner{max-width:970px;margin:10px auto 0;padding:8px 12px;box-sizing:border-box;border:1px dashed #D9D3C4;border-radius:10px;background:#FBFAF7;",
+    "  text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:12px;line-height:1.5;color:#6B6659}",
+    ".mz-partner a{color:#3B5C8A;font-weight:700;text-decoration:underline}",
+    "body.dark .mz-partner,[data-theme=\"dark\"] .mz-partner{background:rgba(210,205,190,.06);border-color:rgba(210,205,190,.32);color:#C9C3B5}",
+    "body.dark .mz-partner a,[data-theme=\"dark\"] .mz-partner a{color:#9EC0F5}",
+    /* 유료 웹 리더 맨 마지막 부록/끝 한 곳 전용 블록 */
+    ".mz-endnote{max-width:820px;margin:22px auto 8px;padding:14px 12px;box-sizing:border-box;border:1px solid #E3DDCF;border-radius:14px;background:#FBFAF6}",
+    ".mz-endnote .mz-aff{margin:0 0 12px}",
+    ".mz-endnote .mz-pickle{max-width:100%;margin:0 0 10px}",
+    ".mz-endnote .mz-partner{max-width:100%;margin:0}",
     ".mz-affwrap{margin-top:26px;margin-bottom:8px}",
     ".mz-aff--bottom{margin:0;box-sizing:border-box;width:100%}",
     ".mz-gate-inline{box-sizing:border-box}",
-    /* 추천 도구 카드 — 선명한 포인트 컬러(고대비 CTA·강조 테두리·'추천' 배지) */
-    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:1.5px solid #F59E0B;border-radius:12px;",
-    "  background:linear-gradient(180deg,#FFF9EC 0%,#FFEFD0 100%);box-shadow:0 3px 14px rgba(245,158,11,.20);",
+    /* 추천 도구(하단 클릭형 제휴) — 차분하고 약한 서브 톤: 연한 배경·가는 테두리, 구매 CTA를 가리지 않게 */
+    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:1px solid #E3DDCF;border-radius:12px;",
+    "  background:#F8F6F1;",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
-    "  font-size:12.5px;line-height:1.6;color:#33240D}",
-    ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;font-size:13px;color:#241608}",
+    "  font-size:12.5px;line-height:1.6;color:#5B574C}",
+    ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;font-size:13px;color:#57524A}",
     ".mz-aff__badge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;",
-    "  background:linear-gradient(135deg,#FF7A1A 0%,#E0480B 100%);color:#fff;font-size:10.5px;font-weight:900;",
-    "  letter-spacing:.03em;line-height:1.65;white-space:nowrap;box-shadow:0 1px 4px rgba(224,72,11,.35)}",
+    "  background:#EAE5D8;color:#6B6557;font-size:10.5px;font-weight:800;",
+    "  letter-spacing:.03em;line-height:1.65;white-space:nowrap;border:1px solid #DDD6C4}",
     ".mz-aff__row{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}",
     ".mz-aff a.mz-aff__cta{display:inline-flex;align-items:center;gap:3px;padding:4px 12px;border-radius:999px;",
-    "  background:#E0480B;color:#fff !important;text-decoration:none !important;font-weight:800;font-size:12px;",
-    "  line-height:1.55;border:1px solid #C93E08;box-shadow:0 1px 0 rgba(0,0,0,.10);white-space:nowrap;transition:background .12s}",
-    ".mz-aff a.mz-aff__cta:visited{color:#fff !important}",
-    ".mz-aff a.mz-aff__cta:hover{background:#B93606;border-color:#9E2E05;color:#fff !important}",
-    ".mz-aff__note{display:block;margin-top:5px;font-size:10.5px;color:#7A5B2E;font-weight:500}",
-    "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:linear-gradient(180deg,rgba(255,140,50,.18),rgba(255,140,50,.08));",
-    "  border-color:rgba(251,146,60,.72);color:#F6E7D0}",
-    "body.dark .mz-aff__h,[data-theme=\"dark\"] .mz-aff__h{color:#FFEAD2}",
-    "body.dark .mz-aff__note,[data-theme=\"dark\"] .mz-aff__note{color:#E2C79E}",
-    "body.dark .mz-aff a.mz-aff__cta,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta{background:#FF8A2B;color:#1A1004 !important;border-color:#FFA24D}",
-    "body.dark .mz-aff a.mz-aff__cta:visited,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta:visited{color:#1A1004 !important}",
+    "  background:#FFFFFF;color:#44506A !important;text-decoration:none !important;font-weight:700;font-size:12px;",
+    "  line-height:1.55;border:1px solid #D5CFBF;white-space:nowrap;transition:background .12s,border-color .12s}",
+    ".mz-aff a.mz-aff__cta:visited{color:#44506A !important}",
+    ".mz-aff a.mz-aff__cta:hover{background:#EFEBE1;border-color:#BFB7A3;color:#2E3A52 !important}",
+    ".mz-aff__note{display:block;margin-top:5px;font-size:10.5px;color:#8D8674;font-weight:500}",
+    "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:rgba(210,205,190,.06);",
+    "  border-color:rgba(210,205,190,.28);color:#CFC9BB}",
+    "body.dark .mz-aff__h,[data-theme=\"dark\"] .mz-aff__h{color:#DDD7C8}",
+    "body.dark .mz-aff__badge,[data-theme=\"dark\"] .mz-aff__badge{background:rgba(210,205,190,.12);color:#CFC9BB;border-color:rgba(210,205,190,.3)}",
+    "body.dark .mz-aff__note,[data-theme=\"dark\"] .mz-aff__note{color:#A9A394}",
+    "body.dark .mz-aff a.mz-aff__cta,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta{background:rgba(210,205,190,.08);color:#D5D0C2 !important;border-color:rgba(210,205,190,.32)}",
+    "body.dark .mz-aff a.mz-aff__cta:visited,[data-theme=\"dark\"] .mz-aff a.mz-aff__cta:visited{color:#D5D0C2 !important}",
     /* 목록 페이지 상단 1줄 컴팩트 바 */
     ".mz-aff--top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;max-width:1180px;margin:12px auto 16px;",
     "  padding:7px 13px;border-radius:10px;box-shadow:0 2px 10px rgba(245,158,11,.14)}",
@@ -189,7 +301,8 @@
     ".mz-aff--top .mz-aff__row{margin:0;flex:1 1 auto;min-width:0}",
     ".mz-aff--top a.mz-aff__cta{font-size:11.5px;padding:3px 10px}",
     ".mz-aff--top .mz-aff__note{display:inline;margin:0;font-size:10px}",
-    "@media print{.mz-ad,.mz-aff,.mz-share,.mz-gate,.mz-gate-inline{display:none !important}}",
+    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline{display:none !important}}",
+    "@media (max-width:520px){.mz-pickle{font-size:12.5px;padding:10px 12px;gap:6px 10px}.mz-pickle a.mz-pickle__cta{font-size:12.5px;padding:6px 12px}.mz-trialnote{font-size:12px;padding:9px 11px}.mz-partner{font-size:11.5px}}",
     "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
     "  .mz-aff--top .mz-aff__h{font-size:11.5px}.mz-aff--top .mz-aff__note{font-size:10px;display:block;width:100%}}",
@@ -275,6 +388,16 @@
     document.head.appendChild(st);
   }
 
+  function insertTopFallback(node) {
+    var main = document.querySelector("main");
+    if (main) { main.insertBefore(node, main.firstChild); return; }
+    var hdr = document.querySelector("header");
+    if (hdr && hdr.parentNode) { hdr.parentNode.insertBefore(node, hdr.nextSibling); return; }
+    var wrap = document.querySelector(".wrap");
+    if (wrap) { wrap.insertBefore(node, wrap.firstChild); return; }
+    document.body.insertBefore(node, document.body.firstChild);
+  }
+
   /* ---------- 2. 애드센스 — 상단 슬림 노출 배너 1개 ----------
      페이지 종류마다 노출 자리를 '상단 슬림 1개'로 모은다(하단은 클릭형 추천 도구만).
      · 상품 상세: 구매·체험판 버튼 바로 아래, 설명 본문(.section) 시작 직전
@@ -307,57 +430,39 @@
         node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
         var strip = document.querySelector(".mz-topstrip");
         if (strip) strip.insertBefore(node, strip.firstChild);
-        else {
-          var lm = document.querySelector("main") || document.querySelector(".wrap") || document.body;
-          lm.insertBefore(node, lm.firstChild);
-        }
+        else insertTopFallback(node);
       }
       return node;
     }
 
     if (C.page === "read") {
+      /* 유료 웹 리더: 본문 상단 노출형 배너 없음 — 맨 마지막 부록/끝 한 곳에만 */
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
-      node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
-      var main = document.querySelector("main");
-      if (main) main.insertBefore(node, main.firstChild);
-      else {
-        var hero = document.querySelector("section.hero");
-        var wrap = document.querySelector(".wrap");
-        if (hero && hero.parentNode) hero.parentNode.insertBefore(node, hero);
-        else if (wrap) wrap.insertBefore(node, wrap.firstChild);
-        else document.body.insertBefore(node, document.body.firstChild);
-      }
-      /* 해시(#섹션)로 첫 화면이 본문 쪽으로 스크롤되는 리더에서도 상단 슬림 배너가 바로 보이게
-         — 사용자가 직접 스크롤하기 전에만 맨 위로 되돌린다 */
-      var touched = false;
-      function markTouched() { touched = true; }
-      window.addEventListener("wheel", markTouched, { passive: true, once: true });
-      window.addEventListener("touchmove", markTouched, { passive: true, once: true });
-      window.addEventListener("keydown", markTouched, { once: true });
-      [80, 280, 600].forEach(function (ms) {
-        setTimeout(function () {
-          if (!touched && window.scrollY > 0 && window.scrollY < 600) { try { window.scrollTo(0, 0); } catch (e) {} }
-        }, ms);
-      });
-      return node;
+      return null;
     }
 
     if (C.page === "tool") {
       /* 도구·체험판 페이지: HTML에 미리 잡아 둔 상단 슬림 자리 1개만 남기고 나머지는 정리.
-         자리가 없으면 본문(main) 맨 위에 만든다. */
+         자리가 없으면 본문(main) 맨 위(없으면 header 바로 아래)에 만든다. */
       nodes.forEach(function (n) {
         if (!node) { node = n; n.setAttribute("data-mz-ad", "top-slim"); }
         else if (n.parentNode) n.parentNode.removeChild(n);
       });
       if (!node) {
         node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
-        var tmain = document.querySelector("main");
-        if (tmain) tmain.insertBefore(node, tmain.firstChild);
-        else {
-          var twrap = document.querySelector(".wrap") || document.body;
-          twrap.insertBefore(node, twrap.firstChild);
-        }
+        insertTopFallback(node);
       }
+      return node;
+    }
+
+    if (C.page === "landing" || C.page === "guide") {
+      /* 안내 랜딩 /{slug}/ · 실무 가이드 본문 — 자리가 없으면 본문 맨 위에 상단 슬림 배너를 만든다 */
+      nodes.forEach(function (n) { if (!node) node = n; else if (n.parentNode) n.parentNode.removeChild(n); });
+      if (!node) {
+        node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
+        insertTopFallback(node);
+      }
+      node.setAttribute("data-mz-ad", "top-slim");
       return node;
     }
 
@@ -386,6 +491,12 @@
     }
     var slim = key === "top-slim";
     node.className = (node.className ? node.className + " " : "") + "mz-ad mz-ad--slim mz-ad--top";
+    /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
+    var lbl = document.createElement("span");
+    lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "广告" };
+    lbl.textContent = lmap[C.lang] || "AD";
+    node.appendChild(lbl);
     var ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
@@ -418,6 +529,97 @@
         else host.setAttribute("data-mz-state", "filled");
       }, 4000);
     })(node, ins);
+  }
+
+  /* ---------- 2b. 피클 초대 강조 배너 (KO·EN·JA 전용 — ZH 절대 금지) · 체험 안내 · 40% 파트너 ---------- */
+  function pickleBoxFor(lang) {
+    if (lang === "zh") return null;                 /* ZH 페이지에는 절대 표시 금지 */
+    var P = M.pickle || {};
+    var b = (P.banner || {})[lang];
+    if (!b || !b.text) return null;
+    var box = text("div", "mz-pickle");
+    box.setAttribute("data-mz-pickle", "1");
+    box.appendChild(text("span", "mz-pickle__t", b.text));
+    var a = document.createElement("a");
+    a.className = "mz-pickle__cta";
+    a.href = P.url || "https://pickle.com/i/QB4RWFP2K5KR";
+    a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("data-mz-pickle-link", "1");
+    a.textContent = b.cta || "→";
+    box.appendChild(a);
+    return box;
+  }
+  function fillPickleSlot(slot, lang) {
+    if (!slot) return;
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    var box = pickleBoxFor(lang);
+    if (box) slot.appendChild(box);
+  }
+  function noticeTextFor(lang) {
+    var T = M.trialNotice || {};
+    return T[lang] || "";
+  }
+  function fillNoticeSlot(slot, lang) {
+    if (!slot) return;
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    var tx = noticeTextFor(lang);
+    if (!tx) return;
+    var box = text("div", "mz-trialnote");
+    box.setAttribute("data-mz-trialnote", "1");
+    box.textContent = "📖 " + tx;
+    slot.appendChild(box);
+  }
+  function partnerLink() {
+    var P = M.partner || {};
+    var url = P.url || "https://korenart.kr/store/#partner";
+    var tx = (P.text || {})[C.lang] || (P.text || {}).ko || "40% partner program";
+    var box = text("div", "mz-partner");
+    box.setAttribute("data-mz-partner", "1");
+    box.innerHTML = '🤝 <a href="' + url + '" target="_blank" rel="noopener">' + tx + ' →</a>';
+    return box;
+  }
+  function isTrialPath() {
+    var p = path;
+    try { p = decodeURIComponent(path); } catch (e) {}
+    if (/\/trial\.html$/i.test(p)) return true;
+    if (/\/trial\/(?:index\.html)?$/i.test(p)) return true;
+    if (p.indexOf("/store/trial/") === 0) return true;
+    if (/(?:trial|무료체험|無料体験|体験版|체험판|おためし|맛보기)[^\/]*\.html$/i.test(p)) return true;
+    return false;
+  }
+  function isFreeIndex() { return /^\/store\/free\/(?:index\.html)?$/.test(path); }
+
+  /* 상단: 노출형 광고 바로 밑에 피클 초대 배너, 그 아래에 무료 체험 안내(해당 페이지) */
+  function mountPickleTop() {
+    if (C.page === "read" || C.page === "other" || C.page === "members") return;
+    if (!C.adsAllowed) return;
+    var ad = document.querySelector('[data-mz-ad="top-slim"]');
+    if (!ad || !ad.parentNode) return;
+
+    var pSlot = document.createElement("div");
+    pSlot.className = "mz-pickle-slot"; pSlot.setAttribute("data-mz-pickle-slot", "1");
+    var strip = ad.closest ? ad.closest(".mz-topstrip") : null;
+    if (C.page === "list" && strip && strip.parentNode) strip.parentNode.insertBefore(pSlot, strip.nextSibling);
+    else ad.parentNode.insertBefore(pSlot, ad.nextSibling);
+    fillPickleSlot(pSlot, pageLang());
+
+    if (isTrialPath() || isFreeIndex()) {
+      var nSlot = document.createElement("div");
+      nSlot.className = "mz-notice-slot"; nSlot.setAttribute("data-mz-notice-slot", "1");
+      pSlot.parentNode.insertBefore(nSlot, pSlot.nextSibling);
+      fillNoticeSlot(nSlot, pageLang());
+    }
+  }
+  /* 루트 스토어·무료 페이지의 언어 전환(html lang 변경)에 맞춰 피클·안내 문구를 다시 칠한다.
+     ZH로 바뀌면 피클 배너를 DOM에서 완전히 제거한다. */
+  function syncLangSlots() {
+    var l = pageLang();
+    [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); });
+    [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
+  }
+  function watchLang() {
+    if (!window.MutationObserver) return;
+    new MutationObserver(syncLangSlots).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 
   /* ---------- 3. 주제별 도구 카드 ---------- */
@@ -472,8 +674,15 @@
     });
     return out;
   }
+  function appendMainEnd(node) {
+    var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+    var foot = null;
+    for (var i = 0; i < host.children.length; i++) if (host.children[i].tagName === "FOOTER") { foot = host.children[i]; break; }
+    if (foot) host.insertBefore(node, foot); else host.appendChild(node);
+  }
   function mountAff() {
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-aff]"));
+    var canAff = C.affAllowed && (C.page === "read" || C.page === "list" || C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "product");
     /* 리더(/read/*)에 하단 추천 도구 자리가 아직 없으면 본문 맨 끝(마지막 장 끝)에 만든다 */
     if (C.page === "read" && !nodes.length) {
       var nn = document.createElement("div");
@@ -489,6 +698,13 @@
       }
       nodes = [nn];
     }
+    /* 그 밖의 페이지(랜딩·가이드·레거시 도구 등)에 자리가 없으면 본문 끝에 만든다 */
+    if (!nodes.length && canAff) {
+      var an = document.createElement("div");
+      an.setAttribute("data-mz-aff", "auto");
+      appendMainEnd(an);
+      nodes = [an];
+    }
     if (!nodes.length) return;
     if (!C.affAllowed || (!C.slug && !C.topic)) {
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
@@ -498,7 +714,7 @@
     var links = buildLinks(topic);
     /* 도구·체험판 페이지: 추천 도구를 항상 4링크로 — 주제 링크가 모자라면 범용(default)으로 채운다.
        한국어=쿠팡(AF2713959)만, 그 외 언어=Amazon(solobiztools-20)만 (buildLinks가 언어별로 결정). */
-    if (C.page === "tool" && links.length < 4) {
+    if ((C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "read") && links.length < 4) {
       var seenUrl = {};
       links.forEach(function (l) { seenUrl[l.url] = 1; });
       buildLinks("default").forEach(function (l) {
@@ -565,7 +781,21 @@
         wrap.appendChild(text("span", "mz-aff__note", notes[C.lang] || notes.ko));
       }
 
-      node.parentNode.replaceChild(wrap, node);
+      if (C.page === "read") {
+        /* 유료 웹 리더: 맨 마지막 부록/끝 한 곳에만 — 추천 도구(구매형 제휴) + 피클 초대(KO·EN·JA) + 40% 파트너 안내 */
+        var end = text("div", "mz-endnote");
+        end.setAttribute("data-mz-endnote", "1");
+        end.appendChild(wrap);
+        var pb = pickleBoxFor(C.lang);
+        if (pb) end.appendChild(pb);
+        end.appendChild(partnerLink());
+        node.parentNode.replaceChild(end, node);
+      } else {
+        node.parentNode.replaceChild(wrap, node);
+        /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래 */
+        var pl = partnerLink();
+        if (wrap.parentNode) wrap.parentNode.insertBefore(pl, wrap.nextSibling);
+      }
     });
   }
 
@@ -1351,6 +1581,8 @@
       if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
       mountAds();
+      mountPickleTop();
+      watchLang();
       mountAff();
       mountShare();
       initGate();

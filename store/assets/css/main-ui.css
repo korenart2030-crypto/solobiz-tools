@@ -84,3 +84,9 @@
 #store .count{margin:4px 0 10px}
 .hero--slim .hero__cta{margin-top:10px;gap:8px}
 .hero--slim .hero__cta .btn{padding:9px 14px;font-size:13.4px}
+
+/* ── 시각적 위계 (2026-12-19 절대 규칙) ─────────────────────────────
+   강함: 구독형 패스·유료 구매 CTA(진하고 선명한 메인 컬러) / 중간: 무료 체험·피클 초대 배너 / 약함: 광고(연한 배경·가는 테두리, monetize.js) */
+#passes .btn--ghost,.subs .btn--ghost{background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);color:#FFFDF6;border-color:#0C4A3D;font-weight:800;box-shadow:0 6px 16px -8px rgba(12,74,61,.9)}
+#passes .btn--primary,.subs .btn--primary{background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);color:#FFFDF6;border-color:#0C4A3D;font-weight:800;box-shadow:0 6px 16px -8px rgba(12,74,61,.9)}
+#passes .btn--primary:hover,#passes .btn--ghost:hover,.subs .btn--primary:hover,.subs .btn--ghost:hover{filter:brightness(1.06)}

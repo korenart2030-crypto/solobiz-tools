@@ -330,6 +330,14 @@
     $("#grid").innerHTML = dyn.map(cardHtml).join("") + stat.map(function (c) { return c.html; }).join("");
   }
 
+  function detailHref(p) {
+    /* 카드 표지·제목을 누르면 곧바로 상품 상세 페이지로 이동 (언어별 상세가 없으면 상품의 대표 언어 상세로) */
+    var plat = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+    var ls = p.langs || [];
+    var l = state.lang;
+    if (ls.indexOf(l) < 0) l = ls.indexOf("en") >= 0 ? "en" : (ls[0] || "kr");
+    return "p/" + (plat[l] || "ko") + "/" + p.id + ".html";
+  }
   function cardHtml(p) {
     var cover = p.cover[state.lang] || p.cover.en || p.cover.kr || "";
     var big = p.cover["big_" + state.lang] || p.cover.big_en || cover;
@@ -337,9 +345,9 @@
     var isFree = p.cat === "free";
     var was = p.list_price ? (p.list_price[state.lang] || p.list_price.en || "") : "";
     var launch = !!p.launch;
-    return '<button class="card' + (p.kind === 'kit' ? ' card--wide' : '') + (isFree ? ' card--free' : '') +
+    return '<a class="card' + (p.kind === 'kit' ? ' card--wide' : '') + (isFree ? ' card--free' : '') +
       (launch ? ' card--launch' : '') +
-      '" type="button" data-id="' + p.id + '">' +
+      '" href="' + detailHref(p) + '" data-id="' + p.id + '">' +
       '<span class="card__media"><img loading="lazy" src="' + esc(cover) + '" data-big="' + esc(big) +
       '" alt="' + esc(pick(p.title)) + '">' +
       '<span class="card__cat">' + esc(STORE.cats[p.cat][state.lang].label) + "</span>" +
@@ -354,7 +362,7 @@
       (was ? '<s class="price-was">' + esc(was) + '</s> ' : '') + esc(price) +
       "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : (isFree ? t("free_badge") : "")) + "</small></span>" +
       '<span class="card__go">' + esc(isFree ? t("free_section_cta") : t("card_buy")) + "</span></span>" +
-      "</span></button>";
+      "</span></a>";
   }
 
   function renderTop() {
@@ -656,14 +664,16 @@
         renderGrid();
       }, 120);
     });
+    /* 카드는 <a href="p/{lang}/{id}.html"> — 표지·제목·카드 어디를 눌러도 상세 페이지로 바로 이동한다.
+       (예전 모달은 #/p/{id} 딥링크로만 연다) */
     $("#grid").addEventListener("click", function (e) {
       var card = e.target.closest(".card");
-      if (card && card.dataset.id) openProduct(card.dataset.id);
+      if (card && card.dataset.id && card.tagName !== "A" && !card.getAttribute("href")) { e.preventDefault(); openProduct(card.dataset.id); }
     });
     var fg = $("#freegrid");
     if (fg) fg.addEventListener("click", function (e) {
       var card = e.target.closest(".card");
-      if (card) openProduct(card.dataset.id);
+      if (card && card.tagName !== "A" && !card.getAttribute("href")) openProduct(card.dataset.id);
     });
     var tg = $("#topgrid");
     if (tg) tg.addEventListener("click", function (e) {

@@ -241,5 +241,36 @@ window.MONETIZE = {
     { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$|healthy-meeting-guide$)" },
     { topic: "business", re: "^(daily-law$|contract-shield$|contract-check-kit$|one-line-biz$)" },
     { topic: "business", re: "" }
-  ]
+  ],
+
+  /* ---------- 7. 피클(Pickle) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
+     KO · EN · JA 페이지만 표시한다. ZH(중문) 페이지에는 절대 표시하지 않는다(zh 키 없음 + lang==='zh' 차단).
+     사용자 수 문구는 이 파일 한 곳만 고치면 전 페이지에 반영된다(주 1회 갱신 예약). */
+  pickle: {
+    url: "https://pickle.com/i/QB4RWFP2K5KR",
+    banner: {
+      ko: { text: "🤖 100만+ 명이 쓰는 AI 비서 피클 — 일정·자료·생활 업무를 한 번에 맡겨 보세요", cta: "무료로 시작하기 →" },
+      en: { text: "🤖 Meet Pickle, used by 1M+ people — your personal AI assistant", cta: "Try Free →" },
+      ja: { text: "🤖 100万人以上が使うAI秘書「Pickle」— 予定や資料管理をお任せ", cta: "無料で始める →" }
+    }
+  },
+
+  /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */
+  partner: {
+    url: "https://korenart.kr/store/#partner",
+    text: {
+      ko: "판매액의 40%를 평생 자동 정산 — 블로거·유튜버 40% 파트너 모집",
+      en: "Earn 40% of every sale for life — blogger & YouTuber partner program",
+      ja: "売上の40%を生涯自動で受け取る — ブロガー・YouTuberパートナー募集",
+      zh: "终身获得每笔销售额的 40% — 博主与 YouTuber 合作伙伴招募"
+    }
+  },
+
+  /* ---------- 9. 무료 체험판 안내 문구 — "정식 본책은 독서 중 방해되는 배너 광고가 없습니다" ---------- */
+  trialNotice: {
+    ko: "정식 본책은 독서 중 방해되는 배너 광고가 없습니다. 추천 도구 안내는 맨 마지막 부록 한 곳에만 있습니다.",
+    en: "The full book has no distracting banner ads while you read — recommended tools appear only once, in the final appendix.",
+    ja: "正規版の本編は読書中に邪魔なバナー広告がありません。おすすめツールのご案内は最後の付録に一度だけです。",
+    zh: "正版全书在阅读过程中没有干扰阅读的横幅广告 — 推荐工具仅在最后的附录中提示一次。"
+  }
 };
