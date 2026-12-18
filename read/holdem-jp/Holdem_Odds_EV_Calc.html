@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3B2E">
+<title>ポットオッズ・EV計算ツール｜2027 テキサスホールデム実戦戦略キット</title>
+<meta name="description" content="ポットオッズ・アウツ・勝率・期待値（EV）を計算し、コールかフォールドかを判定するオフライン計算ツール。ポット・ベット・コール・アウツ1〜20・3ストリート対応。">
+<style>
+:root{
+ --paper:#FBFAF4; --panel:#FFFDF7; --ink:#151A17; --ink2:#37423B; --muted:#6A6558;
+ --rule:#DCD6C4; --felt:#0F3B2E; --felt2:#1C5A47; --gold:#A9772A; --gold-soft:#F6E7CF;
+ --amber:#B3761F; --amber-soft:#F3DFB8; --teal:#2A6A5A; --teal-soft:#E6F0EB;
+ --danger:#9C2E1D; --danger-soft:#F8E4DE; --ok:#2F6B45; --ok-soft:#E6F2E9;
+ --shadow:0 2px 14px rgba(15,59,46,.10);
+}
+body.dark{
+ --paper:#0E1411; --panel:#161E1A; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#2F3B35; --felt:#9FD3BE; --felt2:#BFE3D2; --gold:#E7A659; --gold-soft:#3A2A1A;
+ --amber:#E4B06A; --amber-soft:#3A2C17; --teal:#8FC9B6; --teal-soft:#1D332C;
+ --danger:#F09A84; --danger-soft:#3A211C; --ok:#9BD3B0; --ok-soft:#1C3326;
+ --shadow:0 2px 14px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+ font-size:16px;line-height:1.7;overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);
+ backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:.6rem .8rem}
+.hrow{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.brand{flex:1;min-width:0;line-height:1.3}
+.brand b{display:block;font-size:.92rem;color:var(--felt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.7rem;color:var(--muted)}
+button{font:inherit;font-size:.82rem;border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+ border-radius:9px;padding:.42em .7em;cursor:pointer;font-weight:700}
+button.on{background:var(--felt);color:#FBF6EA;border-color:var(--felt)}
+nav{max-width:1080px;margin:.55rem auto 0;display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.15rem}
+nav button{white-space:nowrap;flex:0 0 auto}
+main{max-width:1080px;margin:0 auto;padding:1rem .85rem 4rem}
+section{display:none}
+section.show{display:block}
+h2{font-size:1.14rem;color:var(--felt);margin:.4rem 0 .7rem}
+h3{font-size:.98rem;color:var(--felt2);margin:1.3rem 0 .5rem;padding-left:.5em;border-left:4px solid var(--gold)}
+p{margin:.5em 0}
+.note{font-size:.8rem;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:768px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+label{display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin:.55rem 0 .2rem}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:.95rem;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.seg{display:flex;gap:.25rem;margin:.25rem 0;flex-wrap:wrap}
+.seg button{flex:1 1 30%;border-radius:9px;padding:.45em .3em;font-size:.76rem;white-space:nowrap}
+.out{background:var(--felt);color:#F4EEDF;border-radius:14px;padding:1rem 1.1rem;margin-top:.9rem}
+.out .k{font-size:.72rem;letter-spacing:.1em;opacity:.82}
+.out .big{font-size:2rem;font-weight:900;line-height:1.15;color:#F0BE7A}
+.out .line{font-size:.86rem;line-height:1.85;margin-top:.5rem;border-top:1px solid rgba(255,255,255,.18);padding-top:.5rem}
+.out .line b{color:#F0BE7A}
+.verdict{display:inline-block;font-weight:900;font-size:1.02rem;padding:.25em .8em;border-radius:999px;margin-top:.6rem}
+.verdict.call{background:#B7E3C6;color:#14462C}
+.verdict.fold{background:#F3B7A9;color:#5B1C10}
+.verdict.hit{background:#F6E7CF;color:#6B4412}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.5rem 0}
+th{background:var(--felt);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.78rem}
+td{border:1px solid var(--rule);padding:.4em .5em;vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--gold-soft) 34%,transparent)}
+td.b{background:var(--gold-soft);font-weight:800;color:var(--ink)}
+td.ex{white-space:nowrap;font-weight:700}
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{border-collapse:collapse;table-layout:fixed;width:100%;min-width:300px;margin:.4rem 0}
+table.mx th{background:transparent;color:var(--muted);font-size:.6rem;text-align:center;padding:0;border:none;font-weight:700}
+table.mx td{border:1px solid var(--paper);text-align:center;font-size:.58rem;font-weight:700;padding:0;
+ height:1.7rem;line-height:1.7rem;cursor:pointer}
+table.mx td.on{background:var(--felt2);color:#FBF6EA}
+table.mx td.call{background:var(--amber);color:#FFF8E8}
+table.mx td.off{background:color-mix(in srgb,var(--rule) 42%,transparent);color:var(--muted);font-weight:400}
+.posbtns{display:flex;gap:.3rem;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.posbtns button{font-size:.8rem}
+.legend{font-size:.76rem;color:var(--muted);margin-top:.35rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.25em;vertical-align:-.05em}
+.flag{background:var(--danger-soft);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;
+ padding:.7em .9em;font-size:.84rem;margin:.9em 0}
+.tip{background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;
+ padding:.7em .9em;font-size:.84rem;margin:.9em 0}
+.savebar{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;flex-wrap:wrap}
+.qbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1rem;box-shadow:var(--shadow)}
+.qhand{font-size:2rem;font-weight:900;color:var(--felt);text-align:center;margin:.4rem 0}
+.qmeta{text-align:center;font-size:.86rem;color:var(--muted)}
+.qbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin:.9rem 0 .4rem}
+.qbtns button{padding:.7em .3em;font-size:.9rem}
+.qbtns button.raise{background:var(--felt2);color:#FBF6EA;border-color:var(--felt2)}
+.qbtns button.call{background:var(--amber);color:#FFF8E8;border-color:var(--amber)}
+.qbtns button.fold{background:color-mix(in srgb,var(--rule) 55%,transparent);color:var(--ink)}
+.qbtns button:disabled{opacity:.45}
+.fb{margin-top:.7rem;padding:.8em .9em;border-radius:10px;font-size:.88rem;line-height:1.7}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.ng{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.score{display:flex;gap:1rem;align-items:baseline;font-size:.86rem;color:var(--muted)}
+.score b{font-size:1.3rem;color:var(--felt)}
+progress{width:100%;height:.5rem}
+@media(max-width:540px){.brand small{display:none}}
+footer{max-width:1080px;margin:0 auto;padding:2rem .9rem 3rem;font-size:.76rem;color:var(--muted);
+ line-height:1.85;border-top:1px solid var(--rule);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><b>ポットオッズ・EV計算ツール</b><small>アウツ・勝率・期待値 · オフライン · ∞ 永久保存</small></div>
+    <button id="dark">Night</button>
+    <button id="reset">リセット</button>
+  </div>
+  <nav id="tabs">
+    <button data-t="calc" class="on">計算</button>
+    <button data-t="outs">アウツ表</button>
+    <button data-t="size">サイズ・MDF</button>
+    <button data-t="hands">役</button>
+    <button data-t="notes">レビュー</button>
+  </nav>
+</header>
+
+<main>
+<section id="calc" class="show">
+  <h2>コールの値段を計算する</h2>
+  <p class="note">ポットは<b>相手のベットが入る前</b>の額を入れてください。計算はすべてこの端末の中で行い、送信しません。</p>
+  <div class="grid two">
+    <div class="card">
+      <div class="row2">
+        <div><label for="pot">ポット（ベット前）</label><input id="pot" type="number" inputmode="decimal" value="100" min="0" step="1"></div>
+        <div><label for="bet">相手のベット</label><input id="bet" type="number" inputmode="decimal" value="50" min="0" step="1"></div>
+      </div>
+      <div class="row2">
+        <div><label for="call">自分のコール額</label><input id="call" type="number" inputmode="decimal" value="50" min="0" step="1"></div>
+        <div><label for="outs">アウツ（1〜20）</label><input id="outs" type="number" inputmode="numeric" value="9" min="0" max="20" step="1"></div>
+      </div>
+      <label>残りのストリート</label>
+      <div class="seg" id="street">
+        <button data-s="flop_turn">フロップ→ターン</button>
+        <button data-s="turn_river">ターン→リバー</button>
+        <button data-s="flop_river" class="on">フロップ→リバー</button>
+      </div>
+      <label for="implied">インプライドオッズ（当たった後に取れる額・任意）</label>
+      <input id="implied" type="number" inputmode="decimal" value="0" min="0" step="1">
+      <div class="savebar">
+        <button id="calcbtn" class="on">計算する</button>
+        <span class="note" id="hint">ポット 100 · ベット 50 · 9アウツ</span>
+      </div>
+    </div>
+    <div>
+      <div class="out">
+        <div class="k">必要勝率（ポットオッズ）</div>
+        <div class="big" id="need">25.0%</div>
+        <div class="line">あなたの勝率 <b id="eq">35.0%</b> · 差 <b id="diff">+10.0</b></div>
+        <div class="line">2・4の法則の近似 <b id="approx">36%</b> · コール後のポット <b id="potAfter">200</b></div>
+        <div class="line">コールの期待値（EV） <b id="ev">+0</b> · インプライド込み必要勝率 <b id="needImp">25.0%</b></div>
+        <div id="verdict" class="verdict call">コール</div>
+      </div>
+      <div class="tip"><b>式</b> 必要勝率 ＝ コール ÷（ポット＋ベット＋コール）。勝率は正確な組合せ確率
+      （1 − C(47−アウツ,2) ÷ C(47,2)）で計算しています。</div>
+      <div class="flag" id="warn" style="display:none"></div>
+    </div>
+  </div>
+
+  <h3>代表的な場面 <span id="streetName" style="font-size:.8em;color:var(--muted)">フロップ→リバー</span></h3>
+  <table>
+    <tr><th style="width:34%">状況</th><th>アウツ</th><th>フロップ→リバー</th><th>1枚だけ</th></tr>
+    <tr><td class="b">ガットショット</td><td>4</td><td>16.5%</td><td>8.7%</td></tr>
+    <tr><td class="b">オープンエンド</td><td>8</td><td>31.5%</td><td>17.4%</td></tr>
+    <tr><td class="b">フラッシュドロー</td><td>9</td><td>35.0%</td><td>19.6%</td></tr>
+    <tr><td class="b">フラッシュ＋ガット</td><td>12</td><td>45.0%</td><td>26.1%</td></tr>
+    <tr><td class="b">フラッシュ＋オープンエンド</td><td>15</td><td>54.1%</td><td>32.6%</td></tr>
+  </table>
+  <p class="note">アウツは「そのカードで勝てる」枚数だけ数えます。相手のリドローは割り引いてください。</p>
+</section>
+
+<section id="outs">
+  <h2>アウツ別 確率表（1〜20）</h2>
+  <p class="note">フロップ→ターン ＝ アウツ ÷ 47、ターン→リバー ＝ アウツ ÷ 46、
+  フロップ→リバー ＝ 1 − C(47−アウツ, 2) ÷ C(47, 2)。</p>
+  <table id="outstable">
+    <tr><th style="width:16%">アウツ</th><th>フロップ→ターン</th><th>ターン→リバー</th><th>フロップ→リバー</th><th>2・4の近似</th></tr>
+  </table>
+  <div class="tip"><b>覚える3行</b> — 9アウツ 35% · 8アウツ 31.5% · 4アウツ 16.5%（2枚）。
+  アウツが多いときは、近似より正確値のほうが低くなります。</div>
+</section>
+
+<section id="size">
+  <h2>ベットサイズと MDF</h2>
+  <p class="note">ポット100のときの額。必要勝率 ＝ b ÷（1＋2b）、MDF ＝ 1 ÷（1＋b）。</p>
+  <table>
+    <tr><th style="width:22%">サイズ</th><th>額</th><th>必要勝率</th><th>MDF</th><th>ブラフ比率</th></tr>
+    <tr><td class="b">1/4 ポット</td><td>25</td><td>16.7%</td><td>80.0%</td><td>16.7%</td></tr><tr><td class="b">1/3 ポット</td><td>33</td><td>20.0%</td><td>75.0%</td><td>20.0%</td></tr><tr><td class="b">1/2 ポット</td><td>50</td><td>25.0%</td><td>66.7%</td><td>25.0%</td></tr><tr><td class="b">2/3 ポット</td><td>67</td><td>28.6%</td><td>60.0%</td><td>28.6%</td></tr><tr><td class="b">3/4 ポット</td><td>75</td><td>30.0%</td><td>57.1%</td><td>30.0%</td></tr><tr><td class="b">1 ポット</td><td>100</td><td>33.3%</td><td>50.0%</td><td>33.3%</td></tr><tr><td class="b">1.5 ポット</td><td>150</td><td>37.5%</td><td>40.0%</td><td>37.5%</td></tr><tr><td class="b">2 ポット</td><td>200</td><td>40.0%</td><td>33.3%</td><td>40.0%</td></tr>
+  </table>
+  <div class="flag"><b>注意</b> — MDFは相手が完璧にブラフを混ぜる前提の基準線です。
+  相手が降りないならバリューを増やし、降りすぎるならブラフを増やします。</div>
+</section>
+
+<section id="hands">
+  <h2>役の10種</h2>
+  <table>
+    <tr><th style="width:8%">順位</th><th style="width:24%">役</th><th style="width:26%">例</th><th>構成</th></tr>
+    <tr><td class="b">1</td><td><b>ロイヤルフラッシュ</b></td><td class="ex">A♠ K♠ Q♠ J♠ T♠</td><td>同じスートで A-K-Q-J-10 の5枚</td></tr><tr><td class="b">2</td><td><b>ストレートフラッシュ</b></td><td class="ex">9♥ 8♥ 7♥ 6♥ 5♥</td><td>同じスートで連続した5枚</td></tr><tr><td class="b">3</td><td><b>フォーカード</b></td><td class="ex">Q♣ Q♦ Q♥ Q♠ 7♦</td><td>同じ数字4枚</td></tr><tr><td class="b">4</td><td><b>フルハウス</b></td><td class="ex">K♠ K♦ K♣ 9♥ 9♠</td><td>スリーカード＋ワンペア</td></tr><tr><td class="b">5</td><td><b>フラッシュ</b></td><td class="ex">A♦ J♦ 8♦ 6♦ 3♦</td><td>同じスート5枚</td></tr><tr><td class="b">6</td><td><b>ストレート</b></td><td class="ex">T♣ 9♦ 8♠ 7♥ 6♣</td><td>スートを問わず連続した5枚</td></tr><tr><td class="b">7</td><td><b>スリーカード</b></td><td class="ex">8♠ 8♦ 8♣ K♥ 4♠</td><td>同じ数字3枚</td></tr><tr><td class="b">8</td><td><b>ツーペア</b></td><td class="ex">A♣ A♦ 6♥ 6♠ Q♦</td><td>ペア2組</td></tr><tr><td class="b">9</td><td><b>ワンペア</b></td><td class="ex">J♠ J♦ A♣ 8♥ 3♦</td><td>同じ数字2枚</td></tr><tr><td class="b">10</td><td><b>ハイカード</b></td><td class="ex">A♠ Q♦ 9♣ 6♥ 2♠</td><td>役なし</td></tr>
+  </table>
+  <div class="tip"><b>比較</b> — 同じ役なら高いカードから1枚ずつ。5枚すべて同じならスプリット（分割）です。</div>
+</section>
+
+<section id="notes">
+  <h2>レビューメモ</h2>
+  <p class="note">記録はこの端末のブラウザにだけ保存されます。結果ではなく<b>根拠</b>を書いてください。<br>
+  ファイルを直接開いた場合（file://）は、ブラウザによって再読み込み後に保存が残りません。httpで開くと保持されます。</p>
+  <div class="card">
+    <label for="n1">① 状況 — 席・手札・スタック</label>
+    <input id="n1" type="text" placeholder="例: BTN A♠9♠ 100BB">
+    <label for="n2">② 進行 — ボード・ベット</label>
+    <input id="n2" type="text" placeholder="例: K♠7♠4♦ / 相手50ベット">
+    <label for="n3">③ 迷った点</label>
+    <input id="n3" type="text" placeholder="例: コールかレイズか">
+    <label for="n4">④ 根拠 — 必要勝率・勝率</label>
+    <input id="n4" type="text" placeholder="例: 必要28.6%、勝率35%">
+    <div class="savebar">
+      <button id="save" class="on">保存</button>
+      <button id="clear">一覧を消す</button>
+      <span class="note" id="saved"></span>
+    </div>
+  </div>
+  <h3>保存された記録</h3>
+  <div id="notelist" class="note">まだ記録がありません。</div>
+</section>
+</main>
+
+<footer>
+  2027 テキサスホールデム・ポーカー実戦戦略キット · KORENART PRESS 付属ツール · インターネットなしで動作<br>
+  PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）· 追加課金なし<br>
+  このツールは確率の学習用です。金銭を賭けることを勧めるものではなく、実際のプレーでは地域の法令とサービスの規約が優先します。
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const STORE = 'holdem_jp_calc_v1';
+let st = {dark:false};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch(e) {}
+function applyDark(){
+  document.body.classList.toggle('dark', !!st.dark);
+  $('dark').textContent = st.dark ? 'Day' : 'Night';
+}
+function saveSt(){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e) {} }
+applyDark();
+$('dark').onclick = () => { st.dark = !st.dark; applyDark(); saveSt(); };
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('show', s.id === b.dataset.t));
+  window.scrollTo({top:0});
+});
+
+let street = 'flop_river';
+document.querySelectorAll('#street button').forEach(b => b.onclick = () => {
+  street = b.dataset.s;
+  document.querySelectorAll('#street button').forEach(x => x.classList.toggle('on', x === b));
+  calc();
+});
+
+function comb2(n){ return n * (n - 1) / 2; }
+function exact(outs, s){
+  if (outs <= 0) return 0;
+  if (s === 'flop_turn') return outs / 47 * 100;
+  if (s === 'turn_river') return outs / 46 * 100;
+  return (1 - comb2(47 - outs) / comb2(47)) * 100;
+}
+function approx(outs, s){ return outs * (s === 'flop_river' ? 4 : 2); }
+function fmt(n, d = 1){ return n.toFixed(d); }
+
+function calc(){
+  const pot = Math.max(0, +$('pot').value || 0);
+  const bet = Math.max(0, +$('bet').value || 0);
+  const call = Math.max(0, +$('call').value || 0);
+  const outs = Math.min(20, Math.max(0, Math.round(+$('outs').value || 0)));
+  const imp = Math.max(0, +$('implied').value || 0);
+  const need = call / (pot + bet + call) * 100;
+  const eq = exact(outs, street);
+  const ap = approx(outs, street);
+  const diff = eq - need;
+  const ev = eq / 100 * (pot + bet) - (1 - eq / 100) * call;
+  const needImp = call / (pot + bet + call + imp) * 100;
+  $('need').textContent = fmt(need) + '%';
+  $('eq').textContent = fmt(eq) + '%';
+  $('approx').textContent = ap + '%';
+  $('diff').textContent = (diff >= 0 ? '+' : '') + fmt(diff) + '%ポイント';
+  $('ev').textContent = (ev >= 0 ? '+' : '') + fmt(ev);
+  $('potAfter').textContent = fmt(pot + bet + call, 0);
+  $('needImp').textContent = fmt(needImp) + '%';
+  const v = $('verdict');
+  if (Math.abs(diff) < 0.6) { v.className = 'verdict hit'; v.textContent = '境界線 — 相手の傾向で判断'; }
+  else if (diff > 0) { v.className = 'verdict call'; v.textContent = 'コール (+' + fmt(diff) + 'ポイント)'; }
+  else { v.className = 'verdict fold'; v.textContent = 'フォールド (' + fmt(diff) + 'ポイント)'; }
+  $('hint').textContent = 'ポット ' + fmt(pot, 0) + ' · ベット ' + fmt(bet, 0) + ' · ' + outs + 'アウツ · ' + $('streetName').textContent;
+  const w = $('warn');
+  if (outs > 17) { w.style.display = 'block'; w.textContent = 'アウツが17を超えています。重複カードや相手のリドローを確認してください。'; }
+  else if (call > pot + bet) { w.style.display = 'block'; w.textContent = 'コール額がポットより大きい場面です。オールインのコールは必要勝率が大きく上がります。'; }
+  else { w.style.display = 'none'; }
+}
+['pot','bet','call','outs','implied'].forEach(id => $(id).addEventListener('input', calc));
+$('calcbtn').onclick = calc;
+
+// アウツ表
+(function(){
+  const t = $('outstable');
+  for (let o = 1; o <= 20; o++) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="b">' + o + '</td><td>' + fmt(exact(o,'flop_turn')) + '%</td><td>' +
+      fmt(exact(o,'turn_river')) + '%</td><td><b>' + fmt(exact(o,'flop_river')) + '%</b></td><td>' +
+      approx(o,'flop_river') + '%</td>';
+    t.appendChild(tr);
+  }
+})();
+
+// レビューメモ
+const NKEY = 'holdem_jp_notes_v1';
+function notes(){ try { return JSON.parse(localStorage.getItem(NKEY) || '[]'); } catch(e) { return []; } }
+function renderNotes(){
+  const list = notes(); const box = $('notelist');
+  if (!list.length) { box.textContent = 'まだ記録がありません。'; return; }
+  box.innerHTML = list.map(n => '<div style="border-bottom:1px dashed var(--rule);padding:.6em 0">' +
+    '<b>' + n.at + '</b><br>' + [n.a, n.b, n.c, n.d].filter(Boolean).join(' · ') + '</div>').join('');
+}
+$('save').onclick = () => {
+  const n = {a: $('n1').value, b: $('n2').value, c: $('n3').value, d: $('n4').value,
+             at: new Date().toLocaleString('ja-JP')};
+  if (!n.a && !n.b && !n.c && !n.d) { $('saved').textContent = '内容を入力してください。'; return; }
+  const list = notes(); list.unshift(n);
+  try { localStorage.setItem(NKEY, JSON.stringify(list.slice(0, 60))); $('saved').textContent = '保存しました。'; }
+  catch(e) { $('saved').textContent = 'このブラウザでは保存できません。'; }
+  ['n1','n2','n3','n4'].forEach(id => $(id).value = '');
+  renderNotes();
+};
+$('clear').onclick = () => {
+  if (!confirm('レビュー記録をすべて消してもよいですか。')) return;
+  try { localStorage.removeItem(NKEY); } catch(e) {}
+  renderNotes();
+};
+$('reset').onclick = () => {
+  $('pot').value = 100; $('bet').value = 50; $('call').value = 50; $('outs').value = 9; $('implied').value = 0;
+  street = 'flop_river';
+  document.querySelectorAll('#street button').forEach(x => x.classList.toggle('on', x.dataset.s === 'flop_river'));
+  $('streetName').textContent = 'フロップ→リバー';
+  calc();
+};
+renderNotes(); calc();
+</script>
+</body>
+</html>

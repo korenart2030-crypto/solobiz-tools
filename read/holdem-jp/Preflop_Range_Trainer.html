@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3B2E">
+<title>プリフロップ・レンジトレーナー｜2027 テキサスホールデム実戦戦略キット</title>
+<meta name="description" content="6ポジション（UTG・MP・CO・BTN・SB・BB）の13×13ハンドマトリクスでレイズ・コール・フォールドを確認し、ランダム20問のクイズで覚えるオフライン・トレーナー。">
+<style>
+:root{
+ --paper:#FBFAF4; --panel:#FFFDF7; --ink:#151A17; --ink2:#37423B; --muted:#6A6558;
+ --rule:#DCD6C4; --felt:#0F3B2E; --felt2:#1C5A47; --gold:#A9772A; --gold-soft:#F6E7CF;
+ --amber:#B3761F; --amber-soft:#F3DFB8; --teal:#2A6A5A; --teal-soft:#E6F0EB;
+ --danger:#9C2E1D; --danger-soft:#F8E4DE; --ok:#2F6B45; --ok-soft:#E6F2E9;
+ --shadow:0 2px 14px rgba(15,59,46,.10);
+}
+body.dark{
+ --paper:#0E1411; --panel:#161E1A; --ink:#EDE8DA; --ink2:#CFC9B9; --muted:#9A9484;
+ --rule:#2F3B35; --felt:#9FD3BE; --felt2:#BFE3D2; --gold:#E7A659; --gold-soft:#3A2A1A;
+ --amber:#E4B06A; --amber-soft:#3A2C17; --teal:#8FC9B6; --teal-soft:#1D332C;
+ --danger:#F09A84; --danger-soft:#3A211C; --ok:#9BD3B0; --ok-soft:#1C3326;
+ --shadow:0 2px 14px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+ font-size:16px;line-height:1.7;overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);
+ backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:.6rem .8rem}
+.hrow{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.brand{flex:1;min-width:0;line-height:1.3}
+.brand b{display:block;font-size:.92rem;color:var(--felt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.7rem;color:var(--muted)}
+button{font:inherit;font-size:.82rem;border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+ border-radius:9px;padding:.42em .7em;cursor:pointer;font-weight:700}
+button.on{background:var(--felt);color:#FBF6EA;border-color:var(--felt)}
+nav{max-width:1080px;margin:.55rem auto 0;display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.15rem}
+nav button{white-space:nowrap;flex:0 0 auto}
+main{max-width:1080px;margin:0 auto;padding:1rem .85rem 4rem}
+section{display:none}
+section.show{display:block}
+h2{font-size:1.14rem;color:var(--felt);margin:.4rem 0 .7rem}
+h3{font-size:.98rem;color:var(--felt2);margin:1.3rem 0 .5rem;padding-left:.5em;border-left:4px solid var(--gold)}
+p{margin:.5em 0}
+.note{font-size:.8rem;color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:768px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+label{display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin:.55rem 0 .2rem}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:.95rem;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.seg{display:flex;gap:.25rem;margin:.25rem 0;flex-wrap:wrap}
+.seg button{flex:1 1 30%;border-radius:9px;padding:.45em .3em;font-size:.76rem;white-space:nowrap}
+.out{background:var(--felt);color:#F4EEDF;border-radius:14px;padding:1rem 1.1rem;margin-top:.9rem}
+.out .k{font-size:.72rem;letter-spacing:.1em;opacity:.82}
+.out .big{font-size:2rem;font-weight:900;line-height:1.15;color:#F0BE7A}
+.out .line{font-size:.86rem;line-height:1.85;margin-top:.5rem;border-top:1px solid rgba(255,255,255,.18);padding-top:.5rem}
+.out .line b{color:#F0BE7A}
+.verdict{display:inline-block;font-weight:900;font-size:1.02rem;padding:.25em .8em;border-radius:999px;margin-top:.6rem}
+.verdict.call{background:#B7E3C6;color:#14462C}
+.verdict.fold{background:#F3B7A9;color:#5B1C10}
+.verdict.hit{background:#F6E7CF;color:#6B4412}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.5rem 0}
+th{background:var(--felt);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.78rem}
+td{border:1px solid var(--rule);padding:.4em .5em;vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--gold-soft) 34%,transparent)}
+td.b{background:var(--gold-soft);font-weight:800;color:var(--ink)}
+td.ex{white-space:nowrap;font-weight:700}
+.mxwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{border-collapse:collapse;table-layout:fixed;width:100%;min-width:300px;margin:.4rem 0}
+table.mx th{background:transparent;color:var(--muted);font-size:.6rem;text-align:center;padding:0;border:none;font-weight:700}
+table.mx td{border:1px solid var(--paper);text-align:center;font-size:.58rem;font-weight:700;padding:0;
+ height:1.7rem;line-height:1.7rem;cursor:pointer}
+table.mx td.on{background:var(--felt2);color:#FBF6EA}
+table.mx td.call{background:var(--amber);color:#FFF8E8}
+table.mx td.off{background:color-mix(in srgb,var(--rule) 42%,transparent);color:var(--muted);font-weight:400}
+.posbtns{display:flex;gap:.3rem;flex-wrap:wrap;margin:.4rem 0 .6rem}
+.posbtns button{font-size:.8rem}
+.legend{font-size:.76rem;color:var(--muted);margin-top:.35rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.25em;vertical-align:-.05em}
+.flag{background:var(--danger-soft);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;
+ padding:.7em .9em;font-size:.84rem;margin:.9em 0}
+.tip{background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;
+ padding:.7em .9em;font-size:.84rem;margin:.9em 0}
+.savebar{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;flex-wrap:wrap}
+.qbox{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1rem;box-shadow:var(--shadow)}
+.qhand{font-size:2rem;font-weight:900;color:var(--felt);text-align:center;margin:.4rem 0}
+.qmeta{text-align:center;font-size:.86rem;color:var(--muted)}
+.qbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin:.9rem 0 .4rem}
+.qbtns button{padding:.7em .3em;font-size:.9rem}
+.qbtns button.raise{background:var(--felt2);color:#FBF6EA;border-color:var(--felt2)}
+.qbtns button.call{background:var(--amber);color:#FFF8E8;border-color:var(--amber)}
+.qbtns button.fold{background:color-mix(in srgb,var(--rule) 55%,transparent);color:var(--ink)}
+.qbtns button:disabled{opacity:.45}
+.fb{margin-top:.7rem;padding:.8em .9em;border-radius:10px;font-size:.88rem;line-height:1.7}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.ng{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.score{display:flex;gap:1rem;align-items:baseline;font-size:.86rem;color:var(--muted)}
+.score b{font-size:1.3rem;color:var(--felt)}
+progress{width:100%;height:.5rem}
+@media(max-width:540px){.brand small{display:none}}
+footer{max-width:1080px;margin:0 auto;padding:2rem .9rem 3rem;font-size:.76rem;color:var(--muted);
+ line-height:1.85;border-top:1px solid var(--rule);text-align:center}
+
+.qhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem}
+#stat b{color:var(--felt)}
+#rangecap{font-weight:800;color:var(--felt);margin-bottom:.3rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><b>プリフロップ・レンジトレーナー</b><small>6ポジション × 13×13 · クイズ20問 · オフライン · ∞ 永久保存</small></div>
+    <button id="dark">Night</button>
+  </div>
+  <nav id="tabs">
+    <button data-t="matrix" class="on">マトリクス</button>
+    <button data-t="quiz">クイズ20問</button>
+    <button data-t="list">レンジ一覧</button>
+  </nav>
+</header>
+
+<main>
+<section id="matrix" class="show">
+  <h2>13×13 ハンドマトリクス</h2>
+  <p class="note">対角線がポケットペア、右上がスーテッド、左下がオフスート。マスを押すとコンボ数と判定が出ます。</p>
+  <div class="posbtns" id="posbtns"></div>
+  <div class="seg" id="modebtns" style="margin-bottom:.5rem">
+    <button data-m="rfi" class="on">オープン（RFI）</button>
+    <button data-m="vsraise">1レイズに直面</button>
+  </div>
+  <div class="card">
+    <div id="rangecap"></div>
+    <div style="font-size:.82rem;color:var(--muted);margin-bottom:.4rem" id="stat"></div>
+    <div class="mxwrap"><div id="mxbox"></div></div>
+    <div class="legend">
+      <span><i style="background:#1C5A47"></i>レイズ</span>
+      <span><i style="background:#B3761F"></i>コール</span>
+      <span><i style="background:#EDE7D7"></i>フォールド</span>
+    </div>
+    <div id="cellinfo" class="note" style="margin-top:.5rem">マスを押してください。</div>
+  </div>
+  <div class="tip"><b>読み方</b> — 「1レイズに直面」は、1つ前の席のオープンに対する3ベット／コールの基準です。
+  UTGは先にレイズが入らないため、この表示はありません。</div>
+  <div class="flag"><b>免責</b> — レンジは6-max・100BB・標準的な相手を想定した学習用の基準値です。
+  実際の場面では相手の傾向・スタック・人数で調整してください。</div>
+</section>
+
+<section id="quiz">
+  <h2>ランダム20問クイズ</h2>
+  <p class="note">表示された手を、その席・その場面で「レイズ／コール／フォールド」のどれにするか答えます。スコアは端末に保存されます。</p>
+  <div class="qbox">
+    <div class="qhead">
+      <span class="qmeta" id="qcount">1 / 20</span>
+      <span class="score" id="qscore"><b>0</b> / 0</span>
+    </div>
+    <progress id="prog" value="0" max="20"></progress>
+    <div class="qhand" id="qhand">—</div>
+    <div class="qmeta" id="qmeta">—</div>
+    <div class="qbtns" id="qbtns">
+      <button class="raise" data-a="raise">レイズ</button>
+      <button class="call" data-a="call">コール</button>
+      <button class="fold" data-a="fold">フォールド</button>
+    </div>
+    <div class="fb" id="fb" style="display:none"></div>
+    <div class="savebar">
+      <button id="next" class="on" style="display:none">次の問題</button>
+      <button id="restart">最初から（新しい20問）</button>
+      <span class="note">最高 <b id="best">0</b> / 20</span>
+    </div>
+  </div>
+  <h3>これまでのスコア</h3>
+  <div id="history" class="note">まだ記録がありません。</div>
+</section>
+
+<section id="list">
+  <h2>ポジション別レンジ一覧</h2>
+  <p class="note">6-max・100BB・前が全員フォールド（RFI）と、1つ前のオープンへの対応（3ベット／コール）。</p>
+  <table id="rangetable">
+    <tr><th style="width:18%">席</th><th>オープン</th><th>3ベット</th><th>コール</th></tr>
+  </table>
+  <table>
+    <tr><th style="width:22%">表記</th><th>意味</th></tr>
+    <tr><td class="b">66+</td><td>66からAAまで</td></tr>
+    <tr><td class="b">A9s+</td><td>A9sからAKsまで（スーテッド）</td></tr>
+    <tr><td class="b">ATo+</td><td>AToからAKoまで（オフスート）</td></tr>
+    <tr><td class="b">T9s</td><td>そのハンドのみ</td></tr>
+  </table>
+  <div class="tip"><b>コンボ</b> — ペア6、スーテッド4、オフスート12。全体は1,326コンボ。
+  レンジの%はコンボ数を1,326で割った値です。</div>
+</section>
+</main>
+
+<footer>
+  2027 テキサスホールデム・ポーカー実戦戦略キット · KORENART PRESS 付属ツール · インターネットなしで動作<br>
+  PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）· 追加課金なし<br>
+  学習用の基準値です。金銭を賭けることを勧めるものではなく、実際のプレーでは地域の法令とサービスの規約が優先します。
+</footer>
+<script>
+const RANGES = {"UTG": {"name": "UTG", "jp": "アンダー・ザ・ガン", "vs_label": null, "rfi_raise": ["65s", "66", "76s", "77", "87s", "88", "98s", "99", "A3s", "A4s", "A5s", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "JJ", "JTs", "KJo", "KJs", "KK", "KQo", "KQs", "KTs", "QJo", "QJs", "QQ", "QTs", "T9s", "TT"], "rfi_call": [], "rfi_pct": 16.1, "rfi_combos": 214, "vs_raise": [], "vs_call": [], "vs_raise_pct": 0.0, "vs_call_pct": 0.0, "vs_raise_combos": 0, "vs_call_combos": 0}, "MP": {"name": "MP", "jp": "ミドルポジション", "vs_label": "UTGのオープン", "rfi_raise": ["44", "54s", "55", "65s", "66", "76s", "77", "87s", "88", "98s", "99", "A4s", "A8s", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "J9s", "JJ", "JTo", "JTs", "K9s", "KJo", "KJs", "KK", "KQo", "KQs", "KTo", "KTs", "Q9s", "QJo", "QJs", "QQ", "QTs", "T9s", "TT"], "rfi_call": [], "rfi_pct": 19.8, "rfi_combos": 262, "vs_raise": ["A3s", "A4s", "A5s", "AA", "AKo", "AKs", "AQs", "JJ", "KK", "KQs", "QQ", "TT"], "vs_call": ["22", "33", "44", "55", "65s", "66", "76s", "77", "87s", "88", "98s", "99", "AJo", "AJs", "AQo", "ATs", "JTs", "KJs", "KQo", "KTs", "QJs", "QTs", "T9s"], "vs_raise_pct": 5.0, "vs_call_pct": 10.0, "vs_raise_combos": 66, "vs_call_combos": 132}, "CO": {"name": "CO", "jp": "カットオフ", "vs_label": "MPのオープン", "rfi_raise": ["22", "33", "43s", "44", "54s", "55", "65s", "66", "75s", "76s", "77", "86s", "87s", "88", "96s", "97s", "98s", "99", "A3s", "A7s", "A8s", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "J7s", "J8s", "J9o", "J9s", "JJ", "JTo", "JTs", "K5s", "K8s", "K9o", "K9s", "KJo", "KJs", "KK", "KQo", "KQs", "KTo", "KTs", "Q8s", "Q9s", "QJo", "QJs", "QQ", "QTo", "QTs", "T6s", "T7s", "T8s", "T9o", "T9s", "TT"], "rfi_call": [], "rfi_pct": 28.5, "rfi_combos": 378, "vs_raise": ["99", "A2s", "A3s", "A4s", "A5s", "AA", "AKo", "AKs", "AQs", "JJ", "KJs", "KK", "KQs", "QQ", "TT"], "vs_call": ["22", "33", "44", "54s", "55", "65s", "66", "76s", "77", "87s", "88", "98s", "A9s", "AJo", "AJs", "ATo", "ATs", "J9s", "JTs", "K9s", "KJo", "KQo", "KTs", "Q9s", "QJo", "QJs", "QTs", "T9s"], "vs_raise_pct": 6.0, "vs_call_pct": 12.5, "vs_raise_combos": 80, "vs_call_combos": 166}, "BTN": {"name": "BTN", "jp": "ボタン", "vs_label": "COのオープン", "rfi_raise": ["22", "33", "43s", "44", "53s", "54s", "55", "64s", "65s", "66", "75s", "76s", "77", "85s", "86s", "87s", "88", "96s", "97s", "98s", "99", "A2o", "A2s", "A3o", "A3s", "A4o", "A4s", "A5o", "A5s", "A6o", "A6s", "A7o", "A7s", "A8o", "A8s", "A9o", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "J5s", "J6s", "J7s", "J8o", "J8s", "J9o", "J9s", "JJ", "JTo", "JTs", "K2s", "K3s", "K4s", "K5s", "K6s", "K7o", "K7s", "K8o", "K8s", "K9o", "K9s", "KJo", "KJs", "KK", "KQo", "KQs", "KTo", "KTs", "Q4s", "Q5s", "Q6s", "Q7s", "Q8o", "Q8s", "Q9o", "Q9s", "QJo", "QJs", "QQ", "QTo", "QTs", "T6s", "T7s", "T8o", "T8s", "T9o", "T9s", "TT"], "rfi_call": [], "rfi_pct": 46.6, "rfi_combos": 618, "vs_raise": ["77", "88", "99", "A2s", "A3s", "A4s", "A5s", "AA", "AJs", "AKo", "AKs", "AQo", "AQs", "ATs", "JJ", "KJs", "KK", "KQs", "QJs", "QQ", "TT"], "vs_call": ["22", "33", "44", "54s", "55", "65s", "66", "76s", "87s", "98s", "A6s", "A7s", "A8s", "A9s", "AJo", "ATo", "J9s", "JTo", "JTs", "K9s", "KJo", "KQo", "KTs", "Q9s", "QJo", "QTs", "T9s"], "vs_raise_pct": 8.7, "vs_call_pct": 12.5, "vs_raise_combos": 116, "vs_call_combos": 166}, "SB": {"name": "SB", "jp": "スモールブラインド", "vs_label": "BTNのオープン", "rfi_raise": ["22", "33", "42s", "44", "52s", "53s", "54s", "55", "63s", "64s", "65s", "66", "74s", "75s", "76s", "77", "84s", "85s", "86s", "87s", "88", "95s", "96s", "97s", "98o", "98s", "99", "A2o", "A2s", "A3o", "A3s", "A4o", "A4s", "A5o", "A5s", "A6o", "A6s", "A7o", "A7s", "A8o", "A8s", "A9o", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "J6s", "J7s", "J8s", "J9o", "J9s", "JJ", "JTo", "JTs", "K2s", "K3s", "K4s", "K5s", "K6s", "K7s", "K8o", "K8s", "K9o", "K9s", "KJo", "KJs", "KK", "KQo", "KQs", "KTo", "KTs", "Q5s", "Q6s", "Q7s", "Q8s", "Q9o", "Q9s", "QJo", "QJs", "QQ", "QTo", "QTs", "T6s", "T7s", "T8s", "T9o", "T9s", "TT"], "rfi_call": [], "rfi_pct": 44.8, "rfi_combos": 594, "vs_raise": ["55", "66", "77", "88", "99", "A2s", "A3s", "A4s", "A5s", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "JJ", "JTs", "KJs", "KK", "KQo", "KQs", "KTs", "QJs", "QQ", "QTs", "TT"], "vs_call": ["22", "33", "44", "54s", "65s", "76s", "87s", "98o", "98s", "A6s", "A7s", "A8s", "J8s", "J9s", "JTo", "K8s", "K9s", "KJo", "KTo", "Q8s", "Q9s", "QJo", "QTo", "T9o", "T9s"], "vs_raise_pct": 13.6, "vs_call_pct": 12.2, "vs_raise_combos": 180, "vs_call_combos": 162}, "BB": {"name": "BB", "jp": "ビッグブラインド", "vs_label": "BTNのオープン", "rfi_raise": ["22", "32s", "33", "42s", "43s", "44", "52s", "53s", "54s", "55", "62s", "63s", "64s", "65o", "65s", "66", "73s", "74s", "75o", "75s", "76o", "76s", "77", "84s", "85s", "86o", "86s", "87o", "87s", "88", "95s", "96o", "96s", "97o", "97s", "98o", "98s", "99", "A2o", "A2s", "A3o", "A3s", "A4o", "A4s", "A5o", "A5s", "A6o", "A6s", "A7o", "A7s", "A8o", "A8s", "A9o", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "J5s", "J6s", "J7o", "J7s", "J8o", "J8s", "J9o", "J9s", "JJ", "JTo", "JTs", "K2s", "K3s", "K4s", "K5o", "K5s", "K6o", "K6s", "K7o", "K7s", "K8o", "K8s", "K9o", "K9s", "KJo", "KJs", "KK", "KQo", "KQs", "KTo", "KTs", "Q3s", "Q4s", "Q5s", "Q6s", "Q7o", "Q7s", "Q8o", "Q8s", "Q9o", "Q9s", "QJo", "QJs", "QQ", "QTo", "QTs", "T6s", "T7o", "T7s", "T8o", "T8s", "T9o", "T9s", "TT"], "rfi_call": [], "rfi_pct": 61.4, "rfi_combos": 814, "vs_raise": ["66", "77", "88", "99", "A2s", "A3s", "A4s", "A5s", "A9s", "AA", "AJo", "AJs", "AKo", "AKs", "AQo", "AQs", "ATo", "ATs", "JJ", "JTs", "KJs", "KK", "KQo", "KQs", "KTs", "QJs", "QQ", "QTs", "TT"], "vs_call": ["22", "33", "43s", "44", "54s", "55", "64s", "65s", "75s", "76s", "86s", "87o", "87s", "96s", "97s", "98o", "98s", "A2o", "A3o", "A4o", "A5o", "A6o", "A6s", "A7o", "A7s", "A8o", "A8s", "A9o", "J7s", "J8s", "J9o", "J9s", "JTo", "K6s", "K7s", "K8o", "K8s", "K9o", "K9s", "KTo", "Q6s", "Q7s", "Q8s", "Q9o", "Q9s", "QTo", "T7s", "T8s", "T9o", "T9s"], "vs_raise_pct": 13.1, "vs_call_pct": 26.5, "vs_raise_combos": 174, "vs_call_combos": 352}};
+const RANKS = 'AKQJT98765432';
+const ORDER = ['UTG','MP','CO','BTN','SB','BB'];
+const $ = id => document.getElementById(id);
+const STORE = 'holdem_jp_range_v1';
+let st = {dark:false, best:0, plays:0};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch(e) {}
+function saveSt(){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e) {} }
+function applyDark(){
+  document.body.classList.toggle('dark', !!st.dark);
+  $('dark').textContent = st.dark ? 'Day' : 'Night';
+}
+applyDark();
+$('dark').onclick = () => { st.dark = !st.dark; applyDark(); saveSt(); };
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('show', s.id === b.dataset.t));
+  window.scrollTo({top:0});
+});
+
+let mode = 'rfi';
+let pos = 'BTN';
+function chart(p, m){
+  const R = RANGES[p];
+  if (m === 'rfi') return {raise: new Set(R.rfi_raise), call: new Set(R.rfi_call), label: 'オープン（RFI）'};
+  return {raise: new Set(R.vs_raise), call: new Set(R.vs_call), label: R.vs_label || '1レイズに直面'};
+}
+function handAt(i, j){
+  if (i === j) return RANKS[i] + RANKS[j];
+  if (i < j) return RANKS[i] + RANKS[j] + 's';
+  return RANKS[j] + RANKS[i] + 'o';
+}
+function cellCombos(h){ return h.length === 2 ? 6 : (h.endsWith('s') ? 4 : 12); }
+
+function renderMatrix(){
+  const R = RANGES[pos];
+  const c = chart(pos, mode);
+  const rows = [];
+  let head = '<tr><th></th>' + RANKS.split('').map(r => '<th>' + r + '</th>').join('') + '</tr>';
+  for (let i = 0; i < 13; i++) {
+    let cells = '<th>' + RANKS[i] + '</th>';
+    for (let j = 0; j < 13; j++) {
+      const h = handAt(i, j);
+      const cls = c.raise.has(h) ? 'on' : (c.call.has(h) ? 'call' : 'off');
+      cells += '<td class="' + cls + '" data-h="' + h + '">' + h + '</td>';
+    }
+    rows.push('<tr>' + cells + '</tr>');
+  }
+  $('mxbox').innerHTML = '<table class="mx">' + head + rows.join('') + '</table>';
+  const raiseCombos = [...c.raise].reduce((s, h) => s + cellCombos(h), 0);
+  const callCombos = [...c.call].reduce((s, h) => s + cellCombos(h), 0);
+  $('rangecap').textContent = R.name + ' · ' + R.jp + ' · ' + c.label;
+  $('stat').innerHTML = 'レイズ <b>' + (raiseCombos / 1326 * 100).toFixed(1) + '%</b>（' + raiseCombos + 'コンボ）' +
+    ' · コール <b>' + (callCombos / 1326 * 100).toFixed(1) + '%</b>（' + callCombos + 'コンボ）' +
+    ' · 合計 <b>' + ((raiseCombos + callCombos) / 1326 * 100).toFixed(1) + '%</b>';
+  document.querySelectorAll('#mxbox td').forEach(td => td.onclick = () => {
+    const h = td.dataset.h;
+    const k = cellCombos(h);
+    const s = c.raise.has(h) ? 'レイズ' : (c.call.has(h) ? 'コール' : 'フォールド');
+    $('cellinfo').textContent = h + ' — ' + k + 'コンボ（全体の' + (k / 1326 * 100).toFixed(2) + '%）· ' +
+      R.name + 'の' + c.label + 'では ' + s;
+  });
+}
+
+$('posbtns').innerHTML = ORDER.map(k => '<button data-k="' + k + '" class="' + (k === pos ? 'on' : '') + '">' + k + '</button>').join('');
+document.querySelectorAll('#posbtns button').forEach(b => b.onclick = () => {
+  pos = b.dataset.k;
+  document.querySelectorAll('#posbtns button').forEach(x => x.classList.toggle('on', x === b));
+  renderMatrix();
+});
+document.querySelectorAll('#modebtns button').forEach(b => b.onclick = () => {
+  if (b.dataset.m === 'vsraise' && pos === 'UTG') { return; }
+  mode = b.dataset.m;
+  document.querySelectorAll('#modebtns button').forEach(x => x.classList.toggle('on', x === b));
+  renderMatrix();
+});
+
+// レンジ一覧
+(function(){
+  const t = $('rangetable');
+  ORDER.forEach(k => {
+    const R = RANGES[k];
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="b">' + R.name + '</td><td>' + R.rfi_pct + '%</td><td>' + R.vs_raise_pct +
+      '%</td><td>' + R.vs_call_pct + '%</td>';
+    t.appendChild(tr);
+  });
+})();
+
+// クイズ
+const QN = 20;
+let quiz = [], qi = 0, score = 0, answered = false;
+function newQuiz(){
+  quiz = []; qi = 0; score = 0; answered = false;
+  const pool = [];
+  ORDER.forEach(p => {
+    ['rfi', 'vsraise'].forEach(m => {
+      if (m === 'vsraise' && p === 'UTG') return;
+      pool.push({p, m});
+    });
+  });
+  for (let i = 0; i < QN; i++) {
+    const base = pool[Math.floor(Math.random() * pool.length)];
+    const r = Math.floor(Math.random() * 13), c = Math.floor(Math.random() * 13);
+    quiz.push({p: base.p, m: base.m, h: handAt(r, c)});
+  }
+  showQ();
+}
+function answerOf(q){
+  const c = chart(q.p, q.m);
+  return c.raise.has(q.h) ? 'raise' : (c.call.has(q.h) ? 'call' : 'fold');
+}
+function showQ(){
+  answered = false;
+  const q = quiz[qi];
+  const R = RANGES[q.p];
+  $('prog').max = QN; $('prog').value = qi;
+  $('qcount').textContent = (qi + 1) + ' / ' + QN;
+  $('qscore').innerHTML = '<b>' + score + '</b> / ' + qi;
+  $('qhand').textContent = q.h;
+  $('qmeta').textContent = q.p + '（' + R.jp + '）· ' + (q.m === 'rfi' ? 'オープン（RFI）' : (R.vs_label || '1レイズに直面'));
+  $('fb').className = 'fb'; $('fb').style.display = 'none'; $('fb').textContent = '';
+  document.querySelectorAll('#qbtns button').forEach(b => { b.disabled = false; b.classList.remove('on'); });
+  $('next').style.display = 'none';
+}
+function judge(choice){
+  if (answered) return;
+  answered = true;
+  const q = quiz[qi];
+  const ans = answerOf(q);
+  const ok = choice === ans;
+  if (ok) score++;
+  document.querySelectorAll('#qbtns button').forEach(b => { b.disabled = true; });
+  $('qbtns').querySelector('[data-a="' + choice + '"]').classList.add('on');
+  const names = {raise: 'レイズ', call: 'コール', fold: 'フォールド'};
+  const combos = cellCombos(q.h);
+  const fb = $('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'ng');
+  fb.style.display = 'block';
+  let why = '';
+  if (ans === 'raise') {
+    why = q.m === 'rfi'
+      ? 'この席のオープンレンジに含まれる手です。前が全員フォールドならレイズで参加します。'
+      : 'この席の3ベットレンジに含まれる手です。相手のオープンに対して主導権を取りに行きます。';
+  } else if (ans === 'call') {
+    why = q.m === 'rfi'
+      ? 'この席ではリンプ（コンプリート）で参加する手です。ポジションが限られる場面だけ使います。'
+      : 'この席のコールレンジに含まれる手です。3ベットせずにフロップを見ます。';
+  } else {
+    why = 'この席・この場面のレンジには含まれません。フォールドが基準です。';
+  }
+  fb.innerHTML = (ok ? '<b>正解</b> — ' : '<b>不正解</b> — 正解は「' + names[ans] + '」 — ') + q.h +
+    '（' + combos + 'コンボ）: ' + why;
+  $('qscore').innerHTML = '<b>' + score + '</b> / ' + (qi + 1);
+  $('next').style.display = 'inline-block';
+  $('next').textContent = qi + 1 >= QN ? '結果を見る' : '次の問題';
+}
+document.querySelectorAll('#qbtns button').forEach(b => b.onclick = () => judge(b.dataset.a));
+$('next').onclick = () => {
+  if (qi + 1 >= QN) { finish(); return; }
+  qi++; showQ();
+};
+function finish(){
+  st.plays = (st.plays || 0) + 1;
+  st.last = score;
+  st.best = Math.max(st.best || 0, score);
+  st.history = (st.history || []).concat([{at: new Date().toISOString().slice(0, 10), score: score}]).slice(-30);
+  saveSt();
+  $('prog').value = QN;
+  $('qcount').textContent = '完了';
+  $('qhand').textContent = score + ' / ' + QN;
+  $('qmeta').textContent = score >= 18 ? 'すばらしい。レンジが身についています。'
+    : score >= 14 ? 'よくできています。間違えた席を復習しましょう。'
+    : score >= 10 ? '基礎はあります。第18〜20章の表を見直してください。'
+    : 'まずは第18〜20章のマトリクスを1つずつ確認しましょう。';
+  $('fb').className = 'fb ok'; $('fb').style.display = 'block';
+  $('fb').innerHTML = '<b>今回 ' + score + ' / ' + QN + '</b> · これまでの最高 <b>' + st.best + '</b> / ' + QN +
+    ' · 挑戦回数 ' + st.plays + '<br>スコアはこの端末に保存されます（∞ 永久保存のファイルなので、削除しない限り残ります）。';
+  $('next').style.display = 'none';
+  document.querySelectorAll('#qbtns button').forEach(b => { b.disabled = true; });
+  renderHistory();
+}
+$('restart').onclick = newQuiz;
+$('best').textContent = st.best || 0;
+function renderHistory(){
+  const h = st.history || [];
+  $('history').innerHTML = h.length
+    ? h.slice().reverse().map(x => '<div>' + x.at + ' — ' + x.score + ' / ' + QN + '</div>').join('')
+    : 'まだ記録がありません。';
+}
+
+renderMatrix(); newQuiz(); renderHistory();
+</script>
+</body>
+</html>
