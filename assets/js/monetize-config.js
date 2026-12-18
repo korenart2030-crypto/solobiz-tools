@@ -250,9 +250,9 @@ window.MONETIZE = {
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
-      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다 — 나도 피클로 시작하기", cta: "피클로 시작하기 →" },
-      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "Start with Pickle →" },
-      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました — 私もPickleで始める", cta: "Pickleで始める →" }
+      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다 — 나도 피클로 시작하기", cta: "피클 무료 시작 →" },
+      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "Start Pickle Free →" },
+      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました — 私もPickleで始める", cta: "Pickleを無料で始める →" }
     }
   },
 

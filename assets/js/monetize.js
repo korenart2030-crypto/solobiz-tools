@@ -382,7 +382,31 @@
     "body.dark .mz-gate-inline,[data-theme=\"dark\"] .mz-gate-inline{background:linear-gradient(180deg,rgba(255,140,50,.18),rgba(255,140,50,.08));",
     "  border-color:rgba(251,146,60,.7);color:#F6E7D0}",
     "body.dark .mz-gate-inline p,[data-theme=\"dark\"] .mz-gate-inline p{color:#E2C79E}",
-    "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}}"
+    "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}}",
+    /* ===== 통일 카드 양식 — 상단 2개(노출 광고 + 피클 무료 시작) / 하단 2개(현지 제휴 + 40% 파트너) =====
+       같은 폭(970px)·같은 여백·같은 모서리(14px)·같은 글자 크기. 상단 2개와 하단 2개는 각각 한 장의 카드처럼 딱 붙인다.
+       40% 파트너 박스는 같은 크기를 유지하면서 선명한 주황 테두리로 가장 눈에 띄게 한다. */
+    ".mz-ad.mz-ad--top{max-width:970px;width:100%;margin:12px auto 16px;padding:9px 14px;box-sizing:border-box;border:1px solid #E3DDCF;border-radius:14px;background:#F8F6F1;text-align:center;line-height:1.3}",
+    ".mz-ad.mz-ad--top .mz-ad__label{margin:0 0 3px}",
+    ".mz-ad.mz-ad--top.mz-ad--paired{margin-bottom:0;border-bottom:0;border-radius:14px 14px 0 0}",
+    ".mz-pickle{max-width:970px;width:100%;margin:0 auto 16px;padding:12px 16px;box-sizing:border-box;border:1px solid #8DB0EA;border-radius:14px;background:linear-gradient(180deg,#F4F8FF 0%,#E7F0FE 100%)}",
+    ".mz-ad.mz-ad--top.mz-ad--paired:not([data-mz-state='collapsed']) + .mz-pickle-slot .mz-pickle{margin-top:-1px;border-top:0;border-radius:0 0 14px 14px}",
+    ".mz-ad.mz-ad--top.mz-ad--paired[data-mz-state='collapsed'] + .mz-pickle-slot .mz-pickle{margin-top:12px}",
+    ".mz-aff.mz-aff{max-width:970px;width:100%;margin:22px auto 0;padding:12px 16px;box-sizing:border-box;border:1px solid #E3DDCF;border-radius:14px;background:#F8F6F1;font-size:13px;line-height:1.55}",
+    ".mz-aff.mz-aff--pair{border-bottom:0;border-radius:14px 14px 0 0}",
+    ".mz-aff.mz-aff .mz-aff__h{font-size:13px}",
+    ".mz-aff.mz-aff a.mz-aff__cta{font-size:12.5px}",
+    ".mz-partner{max-width:970px;width:100%;margin:0 auto 16px;padding:12px 16px;box-sizing:border-box;border:2px solid #E8590C;border-radius:14px;background:#FFF4E8;font-size:13px;font-weight:800;line-height:1.55;color:#7A3410;box-shadow:0 0 0 2px rgba(232,89,12,.16)}",
+    ".mz-partner.mz-partner--pair{margin-top:-1px;border-radius:0 0 14px 14px}",
+    ".mz-partner a{color:#C2410C;font-weight:900;text-decoration:underline}",
+    "body.dark .mz-ad.mz-ad--top,[data-theme='dark'] .mz-ad.mz-ad--top{background:rgba(210,205,190,.07);border-color:rgba(210,205,190,.3)}",
+    "body.dark .mz-aff.mz-aff,[data-theme='dark'] .mz-aff.mz-aff{background:rgba(210,205,190,.07);border-color:rgba(210,205,190,.3)}",
+    "body.dark .mz-partner,[data-theme='dark'] .mz-partner{background:rgba(232,89,12,.16);border-color:#FB923C;color:#FFD9BF;box-shadow:0 0 0 2px rgba(251,146,60,.2)}",
+    "body.dark .mz-partner a,[data-theme='dark'] .mz-partner a{color:#FFC08A}",
+    "@media (max-width:520px){.mz-ad.mz-ad--top{padding:8px 12px}.mz-pickle{padding:11px 12px}.mz-aff.mz-aff{padding:11px 12px}.mz-partner{padding:11px 12px}}",
+    /* 유료 리더 끝 블록(.mz-endnote) 안에서는 기존 간격 유지 */
+    ".mz-endnote .mz-aff{margin:0 0 12px}",
+    ".mz-endnote .mz-partner{margin:0}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -602,9 +626,11 @@
     var pSlot = document.createElement("div");
     pSlot.className = "mz-pickle-slot"; pSlot.setAttribute("data-mz-pickle-slot", "1");
     var strip = ad.closest ? ad.closest(".mz-topstrip") : null;
-    if (C.page === "list" && strip && strip.parentNode) strip.parentNode.insertBefore(pSlot, strip.nextSibling);
+    /* 목록 페이지: 광고와 같은 .wrap(같은 폭) 안에 바로 붙여 넣어 두 카드를 한 장처럼 맞춘다 */
+    if (strip && strip.contains(ad)) strip.appendChild(pSlot);
     else ad.parentNode.insertBefore(pSlot, ad.nextSibling);
     fillPickleSlot(pSlot, pageLang());
+    syncPicklePair(pSlot);
 
     if (isTrialPath() || isFreeIndex()) {
       var nSlot = document.createElement("div");
@@ -615,9 +641,15 @@
   }
   /* 루트 스토어·무료 페이지의 언어 전환(html lang 변경)에 맞춰 피클·안내 문구를 다시 칠한다.
      ZH로 바뀌면 피클 배너를 DOM에서 완전히 제거한다. */
+  function syncPicklePair(slot) {
+    var prev = slot && slot.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains("mz-ad")) {
+      prev.classList.toggle("mz-ad--paired", !!slot.firstChild);
+    }
+  }
   function syncLangSlots() {
     var l = pageLang();
-    [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); });
+    [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); syncPicklePair(s); });
     [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
     if (C.lang !== l) {
       C.lang = l;
@@ -801,8 +833,10 @@
         node.parentNode.replaceChild(end, node);
       } else {
         node.parentNode.replaceChild(wrap, node);
-        /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래 */
+        /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래, 같은 폭·같은 양식으로 딱 붙임 */
         var pl = partnerLink();
+        wrap.classList.add("mz-aff--pair");
+        pl.classList.add("mz-partner--pair");
         if (wrap.parentNode) wrap.parentNode.insertBefore(pl, wrap.nextSibling);
       }
     });

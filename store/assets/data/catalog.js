@@ -1047,7 +1047,7 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件）"
    },
    "sub": {
-    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
+    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
     "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four tools that open on your phone and PC for freelancers and solo businesses.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
     "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
@@ -1203,7 +1203,7 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. SoloBiz Tools.",
+    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. SoloBiz Tools.",
     "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses. — client CRM · kanban board · billable hours tracker. SoloBiz Tools.",
     "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
@@ -5649,7 +5649,7 @@ window.STORE = {
     "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊"
    },
    "sub": {
-    "kr": "프리랜서·1인 기업 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면",
+    "kr": "프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면",
     "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses",
     "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面",
     "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景"
@@ -5822,7 +5822,7 @@ window.STORE = {
     "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "프리랜서·1인 기업 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면 — 견적서 쓰는 법 · 계약서 조항 · 미수금 대응. SoloBiz Tools.",
+    "kr": "프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면 — 견적서 쓰는 법 · 계약서 조항 · 미수금 대응. SoloBiz Tools.",
     "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses — freelance contract · quote template · late payment. SoloBiz Tools.",
     "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
     "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
