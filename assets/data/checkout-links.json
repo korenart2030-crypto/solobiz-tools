@@ -1595,6 +1595,15 @@
    "en": "https://payhip.com/b/Y4Vu1",
    "ja": "https://payhip.com/b/Y4Vu1",
    "zh": "https://payhip.com/b/Y4Vu1"
+  },
+  "cert-driver": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -2908,6 +2917,14 @@
    "url": "https://litt.ly/solobiztools/sale/HVA0frl",
    "store": "https://korenart.kr/store/p/ko/zero-ad-regulars.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "cert-driver": {
+   "slug": "cert-driver",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/cert-driver.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }
