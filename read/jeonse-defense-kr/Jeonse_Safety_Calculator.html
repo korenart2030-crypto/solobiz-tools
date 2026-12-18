@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 임대차·전세사기 방어 실전 키트 — 깡통전세·보증금 안전율 계산기. 시세 또는 공시가격(×140%·×130%)과 선순위 근저당·선순위 보증금을 합산해 전세가율·총부채비율·위험 등급을 판정하고 HUG·HF·SGI 전세보증보험 가입 가능 여부와 최우선변제 예상액을 알려 줍니다. 계약 전 20항목 체크리스트(자동 저장). PC·태블릿·모바일 반응형, 인터넷 없이 동작.">
+<title>깡통전세·보증금 안전율 계산기 | 2027 임대차·전세사기 방어 실전 키트</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#EAF1ED;
+ --green2:#2C6B5E;--lime:#6E8F2E;--orange:#C16A1E;--deepred:#7A1E12}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:30px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.24em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE;line-height:1.65}
+header .badges{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+header .badges span{font-size:11.5px;font-weight:700;color:#F7F2E4;border:1px solid rgba(228,198,138,.5);
+ border-radius:999px;padding:3px 10px;background:rgba(9,28,26,.35)}
+main{max-width:960px;margin:0 auto;padding:14px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15.5px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px;line-height:1.4}
+.card h2 .n{background:var(--gold);color:#fff;width:21px;height:21px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr 1fr;gap:0 12px}}
+.seg{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px}
+@media(min-width:640px){.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}}
+.seg button{padding:10px 12px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.8px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left;line-height:1.35}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.money-hint{font-size:12px;color:var(--muted);margin-top:3px;min-height:1.2em}
+.verdict{border-radius:14px;padding:14px;margin-top:12px;color:#fff;background:var(--forest);transition:background .2s}
+.verdict .g{font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.9}
+.verdict .gt{font-size:26px;font-weight:900;line-height:1.25;margin:2px 0 2px}
+.verdict .gd{font-size:12.8px;line-height:1.6;opacity:.95}
+.verdict.green{background:#1F5B4A}.verdict.lime{background:#55761F}.verdict.orange{background:#B05E15}
+.verdict.red{background:#9A2D1B}.verdict.deepred{background:#6C1A10}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(min-width:680px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:11px;padding:9px 10px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.4}
+.kpi .v{font-size:17px;font-weight:900;color:var(--forest);line-height:1.35;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--ink2);line-height:1.45}
+.kpi.big .v{font-size:20px}
+.gauge{height:12px;border-radius:999px;background:linear-gradient(90deg,#2C6B5E 0 30%,#8AA02E 30% 50%,#D08A20 50% 70%,#B23A22 70% 88%,#6C1A10 88% 100%);
+ position:relative;margin:12px 2px 18px}
+.gauge i{position:absolute;top:-4px;width:4px;height:20px;border-radius:2px;background:#111;transform:translateX(-2px)}
+.gauge-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin:0 2px;line-height:1.2}
+.ins{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:760px){.ins{grid-template-columns:repeat(3,1fr)}}
+.ins .box{border:1px solid var(--rule);border-radius:11px;padding:10px 11px;background:#fff}
+.ins .box.ok{border-color:#2C6B5E;background:#F1F7F3}
+.ins .box.no{border-color:#C9A29A;background:#FBF1EE}
+.ins .h{font-size:13.5px;font-weight:900;color:var(--forest);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.ins .tag{font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;color:#fff;background:#2C6B5E;white-space:nowrap}
+.ins .box.no .tag{background:#A6321F}
+.ins ul{margin:6px 0 0;padding-left:1.05em;font-size:12px;line-height:1.65;color:var(--ink2)}
+.ins .l{font-size:12px;color:var(--muted);line-height:1.6;margin:5px 0 0}
+.tip{background:var(--green);border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.8px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.8px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+details{margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+details summary{cursor:pointer;font-weight:700;color:var(--forest2)}
+.prog{height:9px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.chk{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:720px){.chk{grid-template-columns:1fr 1fr;gap:6px 14px}}
+.chk label{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13.2px;line-height:1.55;
+ color:var(--ink);margin:0;padding:8px 10px;background:#fff;border:1px solid var(--rule);border-radius:9px;cursor:pointer}
+.chk label.on{border-color:var(--gold);background:#FFF9EC}
+.chk input{margin-top:3px;width:17px;height:17px;flex:0 0 auto;accent-color:var(--gold)}
+.chk b{font-weight:800;color:var(--forest)}
+.chk small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{padding:12px 16px;border:none;border-radius:11px;background:var(--gold);color:#1A1409;font-family:inherit;
+ font-size:14.5px;font-weight:900;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:13.5px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:rgba(16,50,43,.95);color:#F7F2E4;
+ padding:9px 16px;border-radius:20px;font-family:"Noto Sans KR",sans-serif;font-size:13px;opacity:0;transition:opacity .2s;z-index:90;pointer-events:none}
+#toast.show{opacity:1}
+footer{max-width:960px;margin:0 auto;padding:0 16px 26px;font-size:11.5px;color:var(--muted);line-height:1.75}
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 14mm 14mm}
+  html,body{background:#fff}
+  body>*{display:none!important}
+  #printRoot{display:block!important}
+  #printRoot .sheet{font-family:"Noto Sans KR",sans-serif;font-size:10.5pt;line-height:1.65;color:#000}
+  #printRoot h1{font-size:16pt;margin:0 0 4mm}
+  #printRoot table{width:100%;border-collapse:collapse;margin:2mm 0 3mm}
+  #printRoot td,#printRoot th{border:1px solid #888;padding:4px 6px;font-size:10pt;text-align:left;vertical-align:top}
+  #printRoot .pchk{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · LIFE LAW SERIES 02</div>
+  <h1>깡통전세·보증금 안전율 계산기</h1>
+  <p>시세 또는 공시가격 × 140%(HUG·HF)·× 130%(SGI) · 선순위 근저당(채권최고액) + 선순위 보증금 합산 · HUG·HF·SGI 가입 가능 판정 · 위험 등급 · 최우선변제 예상액 · 계약 전 20항목 체크리스트(자동 저장)</p>
+  <div class="badges"><span>PC · 태블릿 · 모바일 반응형</span><span>♾️ 평생 소장</span><span>인터넷 없이 동작</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>집값 기준 — 시세를 알면 시세, 모르면 공시가격</h2>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-mode="market" class="on">시세를 안다 <span style="font-weight:400">(KB시세·실거래·안심전세 시세)</span></button>
+      <button type="button" data-mode="official">공시가격만 안다 <span style="font-weight:400">(HUG·HF ×140%, SGI ×130%)</span></button>
+    </div>
+    <label for="price">집값 <span class="hint" id="priceHint">시세 (원)</span></label>
+    <input type="number" id="price" inputmode="numeric" min="0" step="1000000" placeholder="예: 300000000" value="300000000">
+    <div class="money-hint" id="priceWon"></div>
+    <div class="row two">
+      <div>
+        <label for="region">주택 소재지 (최우선변제·수도권 구분)</label>
+        <select id="region">
+          <option value="seoul">서울특별시 (수도권 · 1억6,500만 / 5,500만)</option>
+          <option value="metro">과밀억제권역(서울 제외)·용인·화성·김포 (수도권 · 1억4,500만 / 4,800만)</option>
+          <option value="sejong">세종특별자치시 (비수도권 · 1억4,500만 / 4,800만)</option>
+          <option value="metro_city">광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택 (8,500만 / 2,800만)</option>
+          <option value="other" selected>그 밖의 지역 (7,500만 / 2,500만)</option>
+        </select>
+      </div>
+      <div>
+        <label for="houseType">주택 유형</label>
+        <select id="houseType">
+          <option value="villa" selected>연립·다세대(빌라)</option>
+          <option value="apartment">아파트</option>
+          <option value="officetel">주거용 오피스텔</option>
+          <option value="detached">단독·다중·다가구</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>선순위와 내 보증금</h2>
+    <div class="row three">
+      <div>
+        <label for="seniorMortgage">선순위 근저당 <span class="hint">채권최고액 합계</span></label>
+        <input type="number" id="seniorMortgage" inputmode="numeric" min="0" step="1000000" placeholder="없으면 0" value="0">
+        <div class="money-hint" id="smWon"></div>
+      </div>
+      <div>
+        <label for="seniorDeposit">선순위 보증금 <span class="hint">다가구·다세대 등</span></label>
+        <input type="number" id="seniorDeposit" inputmode="numeric" min="0" step="1000000" placeholder="없으면 0" value="0">
+        <div class="money-hint" id="sdWon"></div>
+      </div>
+      <div>
+        <label for="deposit">내 보증금 <span class="hint">계약하려는 금액</span></label>
+        <input type="number" id="deposit" inputmode="numeric" min="0" step="1000000" placeholder="예: 200000000" value="200000000">
+        <div class="money-hint" id="dpWon"></div>
+      </div>
+    </div>
+    <label for="monthly">월세가 있으면 입력 <span class="hint">보증부 월세 → HUG 환산 전월세전환율 6%로 전세보증금 환산(선택)</span></label>
+    <input type="number" id="monthly" inputmode="numeric" min="0" step="10000" placeholder="전세면 0 또는 비움" value="0">
+    <div class="money-hint" id="moWon"></div>
+
+    <div class="verdict" id="verdict">
+      <div class="g">위험 등급</div>
+      <div class="gt" id="vGrade">—</div>
+      <div class="gd" id="vDesc"></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi big"><div class="k">총부채비율<br/>(선순위 + 보증금) ÷ 주택가격</div><div class="v" id="kBurden">—</div><div class="s" id="kBurdenSub"></div></div>
+      <div class="kpi"><div class="k">전세가율<br/>환산보증금 ÷ 주택가격</div><div class="v" id="kJeonse">—</div><div class="s" id="kJeonseSub"></div></div>
+      <div class="kpi"><div class="k">여유분 / 안전율</div><div class="v" id="kCushion">—</div><div class="s" id="kCushionSub"></div></div>
+      <div class="kpi"><div class="k">기관 산정 주택가격</div><div class="v" id="kPrice">—</div><div class="s" id="kPriceSub"></div></div>
+    </div>
+    <div class="gauge" title="총부채비율"><i id="gaugeMark" style="left:50%"></i></div>
+    <div class="gauge-l"><span>0%</span><span>70% 안전</span><span>80% 주의</span><span>90% 경계</span><span>100% 위험</span><span>110%+</span></div>
+    <div class="note">위험 등급은 <b>총부채비율 = (선순위 근저당 채권최고액 + 선순위 보증금 + 내 보증금[월세 환산]) ÷ 기관 산정 주택가격</b> 기준입니다. 같은 전세가율이라도 선순위가 많을수록 등급이 올라갑니다. 70% 이하 안전 · 80% 이하 주의 · 90% 이하 경계 · 100% 이하 위험 · 100% 초과 깡통전세.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>전세보증보험 가입 가능 여부 — HUG · HF · SGI</h2>
+    <div class="ins" id="insCards">
+      <div class="box" id="boxHug"><div class="h"><span>HUG 전세반환보증</span><span class="tag" id="tagHug">—</span></div>
+        <div class="l" id="lHugLimit"></div><ul id="ulHug"></ul><div class="l" id="lHugFee"></div></div>
+      <div class="box" id="boxHf"><div class="h"><span>HF 전세지킴보증</span><span class="tag" id="tagHf">—</span></div>
+        <div class="l" id="lHfLimit"></div><ul id="ulHf"></ul><div class="l" id="lHfFee"></div></div>
+      <div class="box" id="boxSgi"><div class="h"><span>SGI 전세금보장신용보험</span><span class="tag" id="tagSgi">—</span></div>
+        <div class="l" id="lSgiLimit"></div><ul id="ulSgi"></ul><div class="l" id="lSgiFee"></div></div>
+    </div>
+    <div class="tip"><b>공통 문턱</b> — 보증금 + 선순위 채권 ≤ 주택가격 × 90%. HUG·HF는 선순위 채권이 주택가액(주택가격×90%)의 60% 이내(단독·다중·다가구는 타 세입자 포함 80%), 보증금 상한은 수도권 7억 원·그 외 5억 원. <b>SGI</b>는 주택가격을 공시가격 × 130%로 낮게 잡고(아파트는 시세 우선), 아파트 외 보증금 상한 10억 원, 임대인이 법인이면 가입할 수 없습니다. HF는 HF 전세자금보증 대출을 이용하는 경우에만 가입됩니다.</div>
+    <div class="ins" style="margin-top:10px">
+      <div class="box" id="boxPriority"><div class="h"><span>최우선변제(소액임차인) 예상</span><span class="tag" id="tagPriority" style="background:#B4813A">—</span></div>
+        <div class="l" id="lPriority"></div><ul id="ulPriority"></ul></div>
+    </div>
+    <details>
+      <summary>계산 규칙·근거 자세히 보기</summary>
+      <p>· HUG·HF 주택가격: 시세(KB시세·한국부동산원 부동산테크 시세)가 확인되면 시세, 없으면 공시가격 × 140%. 연립·다세대·단독·다가구는 보통 공시가격 × 140%에서 시작합니다. 그래서 “공시가격의 126%”가 선순위 없는 빌라의 실질 상한이 됩니다(140% × 담보인정비율 90% = 126%). SGI는 공시가격 × 130% → × 90% = 117%.<br/>
+      · 보증한도 = 주택가격 × 90% − 선순위채권. 선순위채권에는 근저당 <b>채권최고액</b>과 다른 임차인의 <b>선순위 보증금</b>이 들어갑니다.<br/>
+      · 2026년 10월 30일부터 HUG는 신청 전 안심전세 앱에서 <b>사전한도심사</b>를 받고(계약 체결일 ~ 계약 시작일 14일 전), 잔금·전입 후 본심사로 보증서를 받는 순서이며, 보증금 전액 보증입니다. 사전한도심사를 통과해도 보증서가 나오는 것은 아닙니다.<br/>
+      · 2026년 10월 1일부터 HUG·HF·SGI는 보증금을 대신 갚은 임대인 정보를 공유합니다. 한 곳에서 막혔으면 다른 곳에서도 막힙니다.<br/>
+      · 보증료는 연 요율 범위(2026년 12월 기준 안내): HUG 0.097~0.211%, HF 0.04~0.18%, SGI 아파트 0.229%·기타 0.260%. 선순위채권이 주택가액의 50%를 넘으면 HUG는 산출 보증료의 10%를 할증합니다. 실제 보증료는 기관 심사·부채비율 구간에 따라 달라집니다.<br/>
+      · 최우선변제: 소액임차인(보증금이 지역별 기준 이하)이 대항력(인도 + 전입신고)을 갖추고 경매로 매각되면, 배당에서 다른 담보물권자보다 먼저 지역별 한도(주택가액의 1/2 한도)를 변제받습니다. 적용 기준은 계약일이 아니라 <b>근저당 설정일</b>이 기준인 경우가 있어, 등기부 익구의 설정일과 시행령 연혁을 대조해야 합니다. 같은 집에 소액임차인이 여럿이면 한도 합계를 비율로 나눕니다.<br/>
+      · 이 화면은 2026년 12월 18일 현행 주택임대차보호법 시행령·기관 상품안내 기준의 참고 계산입니다. 실제 가입 여부·보증료·배당액은 기관·법원의 심사로 정해집니다.</p>
+    </details>
+    <div class="flag"><b>면책</b> — 이 계산기는 일반 정보 제공용 참고 도구이며 법률 자문이 아닙니다. 계약·대출 실행 전에는 HUG(1566-9009)·HF·SGI와 변호사·법무사(또는 국번없이 132 법률구조공단) 상담으로 확인하세요.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>계약 전 20항목 체크리스트 <span style="font-weight:400;font-size:12px;color:var(--muted)">— 체크 내용은 이 기기에만 자동 저장(localStorage)</span></h2>
+    <div class="prog"><i id="progBar"></i></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2)">
+      <span id="pcount">0 / 20</span>
+      <span id="psaved" style="color:var(--muted)">자동 저장</span>
+    </div>
+    <div class="chk" id="chkList">
+      <label><input type="checkbox" data-k="c1"><span><b>등기부등본 갑구</b> — 소유자가 임대인과 같고, 가압류·가처분·경매개시결정·신탁등기가 없다<small>등기사항전부증명서(신탁원부 포함)로 확인. 계약일 전후·잔금일 직전 총 2회 이상.</small></span></label>
+      <label><input type="checkbox" data-k="c2"><span><b>을구 근저당</b> — 채권최고액과 설정일을 확인하고, 내 보증금보다 먼저 변제받는 금액을 넣어 계산기로 점검했다<small>채권최고액은 실제 대출액보다 크게 잡힌다(보통 대출액의 120~130%).</small></span></label>
+      <label><input type="checkbox" data-k="c3"><span><b>지상권·전세권·임차권등기</b> — 을구에 내 권리를 해칠 등기가 없다<small>지상권은 건물과 함께 경매의 목적이 된다. 전세권설정은 선순위 담보물권.</small></span></label>
+      <label><input type="checkbox" data-k="c4"><span><b>신탁원부</b> — 수탁자가 임대인이고, 위탁자가 임대인이라면 임대 권한(신탁약관)을 확인했다<small>수탁자가 아닌 임대인과 계약하면 무권계약·신탁사기가 될 수 있다.</small></span></label>
+      <label><input type="checkbox" data-k="c5"><span><b>건축물대장</b> — 위반건축물 표시가 없고 주거용으로 등재되어 있다<small>위반건축물이면 HUG 가입 불가. 불법증축·근린생활시설 용도는 별도 확인.</small></span></label>
+      <label><input type="checkbox" data-k="c6"><span><b>공시가격 확인</b> — 공시가격 × 126%(HUG·HF)·117%(SGI)와 시세를 각각 계산했다<small>빌라는 시세가 없어 공시가격 기준이 실질 상한이 된다.</small></span></label>
+      <label><input type="checkbox" data-k="c7"><span><b>선순위 보증금</b> — 다가구·다세대는 다른 임차인의 보증금(확정일자 현황)을 확인했다<small>임대인 동의로 확정일자부 정보 제공을 요청하거나 임대인 정보 제시 의무(§3조의7)를 확인.</small></span></label>
+      <label><input type="checkbox" data-k="c8"><span><b>미납 세금</b> — 국세·지방세 납세증명서를 받거나 미납 세금 열람에 동의받았다<small>체납 세금이 있으면 경매 시 당해세가 먼저 배당된다.</small></span></label>
+      <label><input type="checkbox" data-k="c9"><span><b>임대인 신분</b> — 등기부 소유자와 신분증이 일치하고, 대리인이라면 인감증명 위임장을 확인했다<small>실소유자·학원강사 행세 같은 가짜 임대인에 주의.</small></span></label>
+      <label><input type="checkbox" data-k="c10"><span><b>소유권 이전 이력</b> — 최근 반년~1년 사이 잦은 소유권 변경이나 고액 근저당이 없다<small>등기부 변동사항을 꼼꼼히 봅니다. 매매 직후 전세 계약은 주의.</small></span></label>
+      <label><input type="checkbox" data-k="c11"><span><b>현장 점검</b> — 실제 주소·호수·건물 상태와 계약서의 표시가 같고, 입주 가능 상태다<small>사진·영상 날짜 기록. 공인중개사가 없는 직거래는 더 꼼꼼하게.</small></span></label>
+      <label><input type="checkbox" data-k="c12"><span><b>보증보험 사전한도심사</b> — HUG 안심전세 앱에서 잔금 전에 가입 가능 여부를 미리 심사받았다(또는 받을 수 있다)<small>2026.10.30부터 사전한도심사. 계약 체결일 ~ 계약 시작일 14일 전 신청.</small></span></label>
+      <label><input type="checkbox" data-k="c13"><span><b>보증보험 거절 특약</b> — ‘보증보험 가입 거절 시 계약 해제·계약금 반환’ 특약을 넣었다<small>가입 거절을 이유로 계약금을 잃지 않기 위한 필수 특약.</small></span></label>
+      <label><input type="checkbox" data-k="c14"><span><b>근저당 말소 특약</b> — 잔금일에 기존 근저당 말소(또는 감액) 약정과 말소 서류 제출을 확인했다<small>‘잔금일까지 말소’가 특약에 없으면 선순위가 그대로 남는다.</small></span></label>
+      <label><input type="checkbox" data-k="c15"><span><b>임대차계약 신고·확정일자</b> — 단독 신고 방법과 확정일자 600원을 잔금일에 바로 할 계획이다<small>보증금 6,000만 초과 등은 30일 내 신고. 신고 시 확정일자 자동.</small></span></label>
+      <label><input type="checkbox" data-k="c16"><span><b>전입신고</b> — 잔금일 당일 전입신고를 마치고 전입세대확인서·주민등록등본을 떼 둔다<small>대항력은 현행법상 전입신고 다음 날 0시. 즉시 개정 방안은 국회 계류 중.</small></span></label>
+      <label><input type="checkbox" data-k="c17"><span><b>잔금 송금</b> — 임대인 계좌 명의가 계약서·등기부와 같고, 이체 내역·영수증을 남겼다<small>현금 지급 금지. 계좌이체로 보증금 지급 사실을 증명.</small></span></label>
+      <label><input type="checkbox" data-k="c18"><span><b>대출·보증보험 서류</b> — 계약서(중개사 날인)·등기부·건축물대장·전입세대확인서·소득 서류를 준비했다<small>보증보험은 잔금·전입 후 계약기간 1/2 전까지 신청.</small></span></label>
+      <label><input type="checkbox" data-k="c19"><span><b>손해배상·중개 설명</b> — 중개사가 중개대상물 확인·설명서와 선순위 권리 현황을 설명했고 사본을 받았다<small>설명 의무 위반은 중개사법 위반. 구두 약속은 특약에 적는다.</small></span></label>
+      <label><input type="checkbox" data-k="c20"><span><b>만기 대비</b> — 계약 만료 6개월 전 휴대폰 알림을 맞춰 두고, 갱신·해지 통보는 서면(내용증명)으로 할 계획이다<small>묵시적 갱신 시 해지 통지는 도달 후 3개월. 통지는 만료 6~2개월 전.</small></span></label>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="printBtn" type="button">진단·체크 결과 인쇄(A4)</button>
+      <button class="btn ghost" id="resetBtn" type="button">체크 초기화</button>
+    </div>
+    <div class="note">체크 내용은 이 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 다른 기기와 동기화되지 않습니다.</div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<footer>
+  <b>2027 임대차·전세사기 방어·보증금 반환 실전 키트</b> 부록 도구 1 · KORENART PRESS<br/>
+  PC · 태블릿 · 모바일 반응형 · ♾️ 평생 소장 · 2026년 12월 18일 현행 법령 기준. 이 도구는 일반 정보 참고용이며 법률 자문이 아닙니다. 실제 가입·배당 결과는 기관·법원 심사에 따릅니다.
+</footer>
+
+<div id="printRoot"></div>
+
+<script>
+(function(){
+  var REGIONS = {
+    seoul:{label:"서울특별시",metro:true,small_cap:165000000,priority:55000000},
+    metro:{label:"과밀억제권역(서울 제외)·용인·화성·김포",metro:true,small_cap:145000000,priority:48000000},
+    sejong:{label:"세종특별자치시",metro:false,small_cap:145000000,priority:48000000},
+    metro_city:{label:"광역시(과밀억제권역·군 제외)·안산·광주·파주·이천·평택",metro:false,small_cap:85000000,priority:28000000},
+    other:{label:"그 밖의 지역",metro:false,small_cap:75000000,priority:25000000}
+  };
+  var HUG_MULT=1.40, SGI_MULT=1.30, LTV=0.90, HUG_SENIOR_CAP=0.60, HUG_SENIOR_CAP_DETACHED=0.80;
+  var MONTHLY_CONV_RATE=0.06;
+  var HUG_FEE=[0.00097,0.00211], HF_FEE=[0.00040,0.00180], SGI_FEE={apartment:0.00229,other:0.00260};
+
+  function gradeOf(r){
+    if(r<=0.70+1e-12) return ["안전","green"];
+    if(r<=0.80+1e-12) return ["주의","lime"];
+    if(r<=0.90+1e-12) return ["경계","orange"];
+    if(r<=1.00+1e-12) return ["위험","red"];
+    return ["깡통전세","deepred"];
+  }
+  function calc(inp){
+    var mode=inp.mode||"market", price=parseInt(inp.price||0,10)||0;
+    var region=REGIONS[inp.region||"other"], ht=inp.house_type||"villa";
+    var sm=parseInt(inp.senior_mortgage||0,10)||0, sd=parseInt(inp.senior_deposit||0,10)||0;
+    var dep=parseInt(inp.deposit||0,10)||0, monthly=parseInt(inp.monthly||0,10)||0;
+    var price_h = mode==="official" ? Math.round(price*HUG_MULT) : price;
+    var price_s = mode==="official" ? Math.round(price*SGI_MULT) : price;
+    var conv = dep + (monthly>0 ? Math.round(monthly*12/MONTHLY_CONV_RATE) : 0);
+    var senior_total = sm+sd;
+    var collateral_h = Math.round(price_h*LTV), collateral_s = Math.round(price_s*LTV);
+    var jeonse_rate = price_h ? conv/price_h : 0;
+    var burden_rate = price_h ? (senior_total+conv)/price_h : 0;
+    var cushion = price_h - (senior_total+conv);
+    var safety_ratio = price_h ? cushion/price_h : 0;
+    var g = gradeOf(burden_rate);
+
+    var hug_limit = Math.max(0, collateral_h - senior_total);
+    var senior_cap_rate = (ht==="detached") ? HUG_SENIOR_CAP_DETACHED : HUG_SENIOR_CAP;
+    var senior_cap = Math.round(collateral_h*senior_cap_rate);
+    var dep_cap = region.metro ? 700000000 : 500000000;
+    var hug_ok = (conv<=dep_cap) && (conv<=hug_limit) && (senior_total<=senior_cap) && (price_h>0);
+    var hug_reasons=[];
+    if(price_h<=0) hug_reasons.push("주택가격이 0입니다.");
+    if(conv>dep_cap) hug_reasons.push("보증금이 상한("+(region.metro?"수도권 7억 원":"그 외 지역 5억 원")+")을 넘습니다.");
+    if(conv>hug_limit) hug_reasons.push("보증한도(주택가격×90%−선순위 = "+fmt(hug_limit)+"원)를 넘습니다.");
+    if(senior_total>senior_cap) hug_reasons.push("선순위채권이 주택가액의 "+Math.round(senior_cap_rate*100)+"%("+fmt(senior_cap)+"원)를 넘습니다.");
+
+    var sgi_limit = Math.max(0, collateral_s - senior_total);
+    var sgi_cap = (ht==="apartment") ? null : 1000000000;
+    var sgi_ok = (sgi_cap===null || conv<=sgi_cap) && (conv<=sgi_limit) && (price_s>0);
+    var sgi_reasons=[];
+    if(price_s<=0) sgi_reasons.push("주택가격이 0입니다.");
+    if(sgi_cap!==null && conv>sgi_cap) sgi_reasons.push("아파트 외 주택 보증금 상한 10억 원을 넘습니다.");
+    if(conv>sgi_limit) sgi_reasons.push("보증한도(SGI 주택가격×90%−선순위 = "+fmt(sgi_limit)+"원)를 넘습니다.");
+
+    var priority_ok = dep <= region.small_cap;
+    var priority_amt = priority_ok ? Math.min(region.priority, dep, Math.round(price_h*0.5)) : 0;
+    var sgi_fee_rate = (ht==="apartment") ? SGI_FEE.apartment : SGI_FEE.other;
+    var fee = {
+      hug_min: Math.round(conv*HUG_FEE[0]), hug_max: Math.round(conv*HUG_FEE[1]),
+      hf_min: Math.round(conv*HF_FEE[0]), hf_max: Math.round(conv*HF_FEE[1]),
+      sgi: Math.round(conv*sgi_fee_rate)
+    };
+    var surcharge = senior_total > collateral_h*0.5;
+    return {price_h:price_h, price_s:price_s, collateral_h:collateral_h, collateral_s:collateral_s,
+      senior_total:senior_total, converted_deposit:conv,
+      jeonse_rate:Math.round(jeonse_rate*1e6)/1e6, burden_rate:Math.round(burden_rate*1e6)/1e6,
+      cushion:cushion, safety_ratio:Math.round(safety_ratio*1e6)/1e6,
+      grade:g[0], grade_color:g[1],
+      hug_limit:hug_limit, hug_ok:!!hug_ok, hug_reasons:hug_reasons,
+      senior_cap:senior_cap, senior_cap_rate:senior_cap_rate, deposit_cap:dep_cap,
+      sgi_limit:sgi_limit, sgi_ok:!!sgi_ok, sgi_reasons:sgi_reasons,
+      priority_ok:!!priority_ok, priority_amt:priority_amt,
+      small_cap:region.small_cap, priority:region.priority,
+      fee:fee, surcharge:!!surcharge};
+  }
+  function fmt(n){ n=Math.round(Number(n)||0); return n.toLocaleString("ko-KR"); }
+  function wonText(n){
+    n=Math.round(Number(n)||0);
+    if(n<=0) return "0원";
+    var eok=Math.floor(n/100000000), man=Math.floor((n%100000000)/10000), won=n%10000;
+    var s="";
+    if(eok>0) s+=fmt(eok)+"억 ";
+    if(man>0) s+=fmt(man)+"만 ";
+    if(won>0) s+=fmt(won)+" ";
+    return s.trim()+"원";
+  }
+  function pct(r){ return (Math.round(r*1000)/10).toFixed(1)+"%"; }
+  function el(id){ return document.getElementById(id); }
+
+  var state={mode:"market"};
+  function readInputs(){
+    return {mode:state.mode, price:el("price").value, region:el("region").value, house_type:el("houseType").value,
+      senior_mortgage:el("seniorMortgage").value, senior_deposit:el("seniorDeposit").value,
+      deposit:el("deposit").value, monthly:el("monthly").value};
+  }
+  function render(){
+    var inp=readInputs(), r=calc(inp);
+    el("priceHint").textContent = state.mode==="official" ? "공시가격 (원) — ×140%·×130%로 환산" : "시세 (원)";
+    el("priceWon").textContent = wonText(inp.price);
+    el("smWon").textContent = wonText(inp.senior_mortgage);
+    el("sdWon").textContent = wonText(inp.senior_deposit);
+    el("dpWon").textContent = wonText(inp.deposit) + (Number(inp.monthly)>0 ? " + 월세 " + fmt(inp.monthly) + "원 → 환산 " + wonText(r.converted_deposit) : "");
+    el("moWon").textContent = Number(inp.monthly)>0 ? "환산 보증금 " + wonText(r.converted_deposit) + " (월세×12÷6%)" : "";
+
+    var v=el("verdict");
+    v.className="verdict "+r.grade_color;
+    el("vGrade").textContent = r.grade + " · 총부채비율 " + pct(r.burden_rate);
+    var desc="";
+    if(r.grade==="안전") desc="선순위와 보증금을 합쳐도 주택가격의 70% 이하입니다. 그래도 등기부 재확인과 보증보험 가입은 그대로 하십시오.";
+    else if(r.grade==="주의") desc="70~80% 구간입니다. 시세 하락·선순위 변동에 대비해 보증보험 가입 가능 여부를 반드시 확인하십시오.";
+    else if(r.grade==="경계") desc="80~90% 구간입니다. 보증보험 거절 가능성이 커집니다. 특약(보증 거절 시 해제)과 근저당 말소를 확인하지 않으면 계약하지 마십시오.";
+    else if(r.grade==="위험") desc="90~100% 구간입니다. 경매 시 보증금 전액을 회수하기 어렵습니다. 보증보험 가입이 되지 않으면 계약을 피하십시오.";
+    else desc="100%를 넘었습니다. 보증금이 집값을 넘는 깡통전세 위험입니다. 계약을 피하고, 이미 계약했다면 보증보험·전입·확정일자·내용증명을 즉시 점검하십시오.";
+    el("vDesc").textContent = desc;
+
+    el("kBurden").textContent = pct(r.burden_rate);
+    el("kBurdenSub").textContent = "선순위+보증금 " + wonText(r.senior_total + r.converted_deposit);
+    el("kJeonse").textContent = pct(r.jeonse_rate);
+    el("kJeonseSub").textContent = "환산보증금 " + wonText(r.converted_deposit);
+    el("kCushion").textContent = wonText(r.cushion);
+    el("kCushionSub").textContent = "안전율 " + pct(r.safety_ratio);
+    el("kPrice").textContent = wonText(r.price_h);
+    el("kPriceSub").textContent = state.mode==="official" ? ("공시×140%" + (r.price_s!==r.price_h ? " · SGI " + wonText(r.price_s) : "")) : "시세 기준";
+    var pos=Math.max(0, Math.min(100, r.burden_rate*100/1.1));
+    el("gaugeMark").style.left = pos + "%";
+
+    function paintBox(boxId, tagId, okFlag, limitText){
+      var b=el(boxId); b.className="box " + (okFlag ? "ok" : "no");
+      el(tagId).textContent = okFlag ? "가입 가능" : "가입 불가";
+      el(limitText.id).textContent = limitText.text;
+    }
+    // HUG
+    el("boxHug").className = "box " + (r.hug_ok ? "ok" : "no");
+    el("tagHug").textContent = r.hug_ok ? "가입 가능" : "가입 불가";
+    el("lHugLimit").textContent = "보증한도 " + wonText(r.hug_limit) + " (주택가액 " + wonText(r.collateral_h) + " − 선순위 " + wonText(r.senior_total) + ") · 보증금 상한 " + (r.deposit_cap===700000000?"수도권 7억 원":"5억 원");
+    fillUL("ulHug", r.hug_ok ? ["보증금 " + wonText(r.converted_deposit) + " ≤ 보증한도", "선순위 " + wonText(r.senior_total) + " ≤ 한도 " + wonText(r.senior_cap)] : r.hug_reasons);
+    el("lHugFee").textContent = "연 보증료 참고 " + fmt(r.fee.hug_min) + "~" + fmt(r.fee.hug_max) + "원" + (r.surcharge ? " · 선순위 50% 초과로 10% 할증 대상" : "");
+    // HF
+    el("boxHf").className = "box " + (r.hug_ok ? "ok" : "no");
+    el("tagHf").textContent = r.hug_ok ? "조건부 가능" : "가입 불가";
+    el("lHfLimit").textContent = "한도·요건은 HUG와 동일하되, HF 전세자금보증 대출을 이용하는 경우에만 가입할 수 있습니다.";
+    fillUL("ulHf", r.hug_ok ? ["HUG와 같은 보증한도·선순위 한도 충족", "HF 전세자금보증 대출 이용자만"] : r.hug_reasons);
+    el("lHfFee").textContent = "연 보증료 참고 " + fmt(r.fee.hf_min) + "~" + fmt(r.fee.hf_max) + "원";
+    // SGI
+    el("boxSgi").className = "box " + (r.sgi_ok ? "ok" : "no");
+    el("tagSgi").textContent = r.sgi_ok ? "가입 가능" : "가입 불가";
+    el("lSgiLimit").textContent = "보증한도 " + wonText(r.sgi_limit) + " (SGI 주택가격 " + wonText(r.price_s) + " × 90% − 선순위) · " + (inp.house_type==="apartment" ? "아파트 보증금 상한 없음" : "아파트 외 상한 10억 원");
+    fillUL("ulSgi", r.sgi_ok ? ["LTV 90% 이내 충족", "임대인이 법인이면 가입 불가(개인 임대인 전제)"] : r.sgi_reasons);
+    el("lSgiFee").textContent = "연 보험료 참고 " + fmt(r.fee.sgi) + "원 (" + (inp.house_type==="apartment" ? "아파트 0.229%" : "그 외 0.260%") + ")";
+
+    // 최우선변제
+    el("tagPriority").textContent = r.priority_ok ? "소액임차인 해당" : "해당 없음";
+    el("boxPriority").className = "box " + (r.priority_ok ? "ok" : "no");
+    el("lPriority").textContent = "예상 최우선변제액 " + wonText(r.priority_amt) + " · " + REGIONS[inp.region||"other"].label + " 기준 소액임차인 보증금 " + wonText(r.small_cap) + " 이하 → 한도 " + wonText(r.priority);
+    fillUL("ulPriority", r.priority_ok ? ["대항력(인도+전입신고)·배당요구를 갖춘 경우에 한함", "주택가액의 1/2 한도 적용 · 다른 소액임차인이 있으면 안분 가능", "근저당 설정일의 시행령 기준을 대조(부칙)"] : ["보증금이 지역별 소액임차인 기준을 넘습니다(확정일자·우선변제권은 그대로 가능)"]);
+    return r;
+  }
+  function fillUL(id, arr){
+    var ul=el(id); ul.innerHTML="";
+    (arr||[]).forEach(function(s){ var li=document.createElement("li"); li.textContent=s; ul.appendChild(li); });
+  }
+
+  // 모드 버튼
+  Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"), function(b){
+    b.addEventListener("click", function(){
+      state.mode=b.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"), function(x){ x.classList.toggle("on", x===b); });
+      render();
+    });
+  });
+  ["price","region","houseType","seniorMortgage","seniorDeposit","deposit","monthly"].forEach(function(id){
+    el(id).addEventListener("input", render); el(id).addEventListener("change", render);
+  });
+
+  // 체크리스트
+  var KEY="jeonse_safety_checklist_v1";
+  var boxes=Array.prototype.slice.call(document.querySelectorAll("#chkList input[type=checkbox]"));
+  function loadChk(){
+    try{ var raw=localStorage.getItem(KEY); if(raw){ var obj=JSON.parse(raw); boxes.forEach(function(b){ b.checked=!!obj[b.getAttribute("data-k")]; }); } }catch(e){}
+  }
+  function saveChk(){
+    var obj={}; boxes.forEach(function(b){ obj[b.getAttribute("data-k")]=b.checked; });
+    try{ localStorage.setItem(KEY, JSON.stringify(obj)); el("psaved").textContent="저장됨"; }catch(e){ el("psaved").textContent="저장 불가"; }
+  }
+  function updateChk(){
+    var n=0; boxes.forEach(function(b){ if(b.checked) n++; b.parentElement.classList.toggle("on", b.checked); });
+    el("pcount").textContent = n + " / " + boxes.length;
+    el("progBar").style.width = (boxes.length ? (n/boxes.length*100) : 0) + "%";
+  }
+  boxes.forEach(function(b){ b.addEventListener("change", function(){ saveChk(); updateChk(); }); });
+  el("resetBtn").addEventListener("click", function(){ boxes.forEach(function(b){ b.checked=false; }); saveChk(); updateChk(); toast("체크를 초기화했습니다"); });
+  loadChk(); updateChk();
+
+  function toast(m){ var t=el("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1200); }
+
+  // 인쇄용 요약 생성
+  el("printBtn").addEventListener("click", function(){
+    var inp=readInputs(), r=calc(inp);
+    var rows=[
+      ["집값 기준", (state.mode==="official"?"공시가격 ":"시세 ")+fmt(inp.price)+"원"],
+      ["주택 소재지", REGIONS[inp.region||"other"].label],
+      ["주택 유형", {villa:"연립·다세대(빌라)",apartment:"아파트",officetel:"주거용 오피스텔",detached:"단독·다중·다가구"}[inp.house_type]],
+      ["기관 산정 주택가격", "HUG·HF "+fmt(r.price_h)+"원 / SGI "+fmt(r.price_s)+"원"],
+      ["선순위 근저당(채권최고액)", fmt(inp.senior_mortgage)+"원"],
+      ["선순위 보증금", fmt(inp.senior_deposit)+"원"],
+      ["내 보증금(월세 환산)", fmt(r.converted_deposit)+"원"],
+      ["총부채비율", pct(r.burden_rate)+" → "+r.grade],
+      ["전세가율", pct(r.jeonse_rate)],
+      ["여유분 / 안전율", fmt(r.cushion)+"원 / "+pct(r.safety_ratio)],
+      ["HUG 전세반환보증", (r.hug_ok?"가입 가능":"가입 불가")+" · 한도 "+fmt(r.hug_limit)+"원"+(r.hug_ok?"":" · "+r.hug_reasons.join(" "))],
+      ["HF 전세지킴보증", (r.hug_ok?"조건부 가능(HF 전세자금보증 대출 이용자)":"가입 불가")],
+      ["SGI 전세금보장신용보험", (r.sgi_ok?"가입 가능":"가입 불가")+" · 한도 "+fmt(r.sgi_limit)+"원"+(r.sgi_ok?"":" · "+r.sgi_reasons.join(" "))],
+      ["최우선변제 예상", (r.priority_ok?fmt(r.priority_amt)+"원 (소액임차인 해당)":"해당 없음")],
+      ["진단일", new Date().toLocaleDateString("ko-KR")]
+    ];
+    var html='<div class="sheet"><h1>깡통전세·보증금 안전율 진단 결과</h1><table>';
+    rows.forEach(function(rw){ html+='<tr><th style="width:32%">'+rw[0]+'</th><td>'+rw[1]+'</td></tr>'; });
+    html+='</table><h1 style="font-size:12pt">계약 전 20항목 체크리스트</h1><div class="pchk">';
+    boxes.forEach(function(b,i){ html+='<div>'+(b.checked?"☑":"☐")+' '+(i+1)+'. '+b.parentElement.querySelector("b").textContent+'</div>'; });
+    html+='</div><p style="font-size:9pt;color:#555">KORENART PRESS · 2027 임대차·전세사기 방어·보증금 반환 실전 키트 — 참고용 계산이며 법률 자문이 아닙니다. 실제 가입·배당은 기관·법원 심사에 따릅니다.</p></div>';
+    el("printRoot").innerHTML=html;
+    window.print();
+  });
+
+  window.__jeonseCalc = {calc:calc, fmt:fmt, wonText:wonText, REGIONS:REGIONS};
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10322B">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="2027 임대차·전세사기 방어 실전 키트 — 갱신 거절 통보·계약 해지 통보·보증금 반환 촉구 내용증명·임차권등기명령 신청 취지 초안 생성기. 당사자·주택·보증금·날짜를 넣으면 법적 형식의 문서가 완성됩니다. 원클릭 복사, A4 3부 인쇄, 임차권등기명령 신청 취지 지원, PC·태블릿·모바일 반응형, 인터넷 없이 동작.">
+<title>갱신거절·해지·보증금 반환 내용증명 · 임차권등기명령 초안 생성기 | KORENART PRESS</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;
+ --forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--red2:#F8E4DE;--green:#EAF1ED}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:40px}
+header{background:var(--forest);color:#F7F2E4;padding:18px 16px 16px}
+header .kick{font-size:11px;letter-spacing:.24em;color:#E4C68A;font-weight:700}
+header h1{margin:6px 0 4px;font-size:21px;line-height:1.3}
+header p{margin:0;font-size:13px;color:#C9D3CE;line-height:1.65}
+header .badges{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+header .badges span{font-size:11.5px;font-weight:700;color:#F7F2E4;border:1px solid rgba(228,198,138,.5);
+ border-radius:999px;padding:3px 10px;background:rgba(9,28,26,.35)}
+main{max-width:960px;margin:0 auto;padding:14px}
+.card{background:#FFFDF7;border:1px solid var(--rule);border-radius:14px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-size:15.5px;margin:0 0 10px;color:var(--forest);display:flex;align-items:center;gap:8px;line-height:1.4}
+.card h2 .n{background:var(--gold);color:#fff;width:21px;height:21px;border-radius:50%;font-size:12px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],input[type=date],select,textarea{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--rule);border-radius:10px;
+ background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr;gap:0 14px}.row.three{grid-template-columns:1fr 1fr 1fr;gap:0 12px}}
+.seg{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
+@media(min-width:680px){.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}}
+.seg button{padding:11px 12px;border:1px solid var(--rule);background:#fff;border-radius:10px;font-family:inherit;
+ font-size:13.6px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left;line-height:1.35}
+.seg button b{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--ink2);font-size:11.5px;text-align:center;line-height:20px;margin-right:6px}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.seg button.on b{background:#E4C68A;color:#10322B}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{padding:12px 16px;border:none;border-radius:11px;background:var(--gold);color:#1A1409;font-family:inherit;
+ font-size:14.5px;font-weight:900;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--rule);color:var(--ink2);font-weight:700;font-size:13.5px}
+.docbox{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 16px;margin-top:10px;
+ font-family:"Noto Serif KR","Apple SD Gothic Neo","Batang",serif;font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tip{background:var(--green);border-left:4px solid var(--forest2);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.8px;margin:10px 0 0;line-height:1.7}
+.flag{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12.8px;margin:10px 0 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:rgba(16,50,43,.95);color:#F7F2E4;
+ padding:9px 16px;border-radius:20px;font-family:"Noto Sans KR",sans-serif;font-size:13px;opacity:0;transition:opacity .2s;z-index:90;pointer-events:none}
+#toast.show{opacity:1}
+footer{max-width:960px;margin:0 auto;padding:0 16px 26px;font-size:11.5px;color:var(--muted);line-height:1.75}
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:15mm 15mm 40mm 15mm}
+  html,body{background:#fff}
+  body>*{display:none!important}
+  #printRoot{display:block!important}
+  #printRoot .sheet{font-family:"Noto Serif KR","Batang",serif;font-size:10.8pt;line-height:1.78;color:#000;
+    white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;page-break-after:always;break-after:page}
+  #printRoot .sheet:last-child{page-break-after:auto;break-after:auto}
+  #printRoot .sheet.one{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">KORENART PRESS · LIFE LAW SERIES 02</div>
+  <h1>갱신거절·해지·보증금 반환 내용증명 · 임차권등기명령 초안 생성기</h1>
+  <p>갱신 거절·계약 해지·보증금 반환 촉구 내용증명 + 임차권등기명령 신청 취지 초안 — 당사자·주택·날짜·금액을 넣으면 법적 형식의 문서가 완성됩니다 · 원클릭 복사 · A4 3부 인쇄 · 인터넷 없이 동작</p>
+  <div class="badges"><span>PC · 태블릿 · 모바일 반응형</span><span>♾️ 평생 소장</span><span>인터넷 없이 동작</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="n">1</span>만들 문서의 종류</h2>
+    <div class="seg" id="typeSeg">
+      <button type="button" data-t="renewal_landlord" class="on"><b>1</b>임대인의 갱신 거절 통보 (만료 6~2개월 전)</button>
+      <button type="button" data-t="renewal_tenant"><b>2</b>임차인의 갱신 거절·만료 종료 통보</button>
+      <button type="button" data-t="terminate_mutual"><b>3</b>묵시적 갱신 계약 해지 통보 (도달 후 3개월)</button>
+      <button type="button" data-t="terminate_breach"><b>4</b>임대인 귀책 계약 해지·보증금 반환 청구</button>
+      <button type="button" data-t="deposit_demand"><b>5</b>보증금 반환 촉구 내용증명</button>
+      <button type="button" data-t="registration_order"><b>6</b>임차권등기명령 신청 취지 초안</button>
+    </div>
+    <div class="tip" id="typeTip"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>당사자·주택</h2>
+    <div class="row two">
+      <div>
+        <label for="sName">발신인(보내는 사람) 성명</label>
+        <input type="text" id="sName" value="김임차" autocomplete="off">
+      </div>
+      <div>
+        <label for="sTel">발신인 연락처</label>
+        <input type="text" id="sTel" value="010-0000-0000" autocomplete="off">
+      </div>
+    </div>
+    <label for="sAddr">발신인 주소 <span class="hint">주민등록상 주소</span></label>
+    <input type="text" id="sAddr" value="서울특별시 ○○구 ○○로 100, 101동 1001호" autocomplete="off">
+    <div class="row two">
+      <div>
+        <label for="rName">수신인(받는 사람) 성명</label>
+        <input type="text" id="rName" value="이임대" autocomplete="off">
+      </div>
+      <div>
+        <label for="rTel">수신인 연락처</label>
+        <input type="text" id="rTel" value="010-1111-2222" autocomplete="off">
+      </div>
+    </div>
+    <label for="rAddr">수신인 주소 <span class="hint">등기부등본상 임대인 주소(내용증명은 이 주소로 보낸다)</span></label>
+    <input type="text" id="rAddr" value="서울특별시 ○○구 ○○로 200, 202호" autocomplete="off">
+    <label for="houseAddr">임대차 목적물(주택) 표시 <span class="hint">도로명 주소·동·호수·면적</span></label>
+    <input type="text" id="houseAddr" value="서울특별시 ○○구 ○○로 300, 301호 (전용 54㎡)" autocomplete="off">
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>계약 내용과 날짜</h2>
+    <div class="row three">
+      <div>
+        <label for="contractDate">계약 체결일</label>
+        <input type="date" id="contractDate" value="2024-05-01">
+      </div>
+      <div>
+        <label for="startDate">임대차 시작일 <span class="hint">잔금·인도일</span></label>
+        <input type="date" id="startDate" value="2024-05-20">
+      </div>
+      <div>
+        <label for="endDate">계약 만료일</label>
+        <input type="date" id="endDate" value="2026-05-19">
+      </div>
+    </div>
+    <div class="row three">
+      <div>
+        <label for="moveInDate">전입신고일</label>
+        <input type="date" id="moveInDate" value="2024-05-20">
+      </div>
+      <div>
+        <label for="fixDate">확정일자 부여일</label>
+        <input type="date" id="fixDate" value="2024-05-20">
+      </div>
+      <div>
+        <label for="madeDate">문서 작성일</label>
+        <input type="date" id="madeDate" value="2026-12-18">
+      </div>
+    </div>
+    <div class="row three">
+      <div>
+        <label for="amount">보증금 (원)</label>
+        <input type="number" id="amount" inputmode="numeric" min="0" step="1000000" value="200000000">
+      </div>
+      <div>
+        <label for="monthly">월세 (원) <span class="hint">전세면 0</span></label>
+        <input type="number" id="monthly" inputmode="numeric" min="0" step="10000" value="0">
+      </div>
+      <div>
+        <label for="days">이행 기한(도달일부터 일)</label>
+        <input type="number" id="days" inputmode="numeric" min="1" step="1" value="14">
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="account">보증금 반환받을 계좌 <span class="hint">은행·예금주·계좌번호</span></label>
+        <input type="text" id="account" value="○○은행 000-000-000000 (예금주: 김임차)" autocomplete="off">
+      </div>
+      <div>
+        <label for="court">관할 법원 <span class="hint">임차권등기명령(주택 소재지 지방법원)</span></label>
+        <input type="text" id="court" value="서울○○지방법원" autocomplete="off">
+      </div>
+    </div>
+    <label for="reasonSel">갱신 거절 사유 <span class="hint">임대인의 갱신 거절 통보에만 적용(주택임대차보호법 제6조의3 제1항 각 호)</span></label>
+    <select id="reasonSel">
+      <option value="임대인(또는 그 배우자, 직계존속·직계비속)이 해당 주택에 실제 거주하려는 경우">실제 거주(임대인·배우자·직계존속·직계비속)</option>
+      <option value="임대인이 해당 주택을 철거하거나 재건축·리모델링하여 새로운 건축물을 건축하려는 경우(임대차계약 당시 철거·재건축·리모델링 계획을 고지하고, 계약 체결 당시 임대인이 그 사실을 임차인에게 알려 주지 않은 경우를 제외)">철거·재건축·리모델링</option>
+      <option value="임대인이 해당 주택을 제3자에게 양도하려는 경우(계약 체결 당시 임대인이 양도 계획을 임차인에게 알려 주지 않은 경우를 제외)">제3자에게 양도</option>
+      <option value="임대인이 해당 주택을 본인 또는 배우자의 부모·자녀(직계존속·직계비속)에게 증여·양도하려는 경우">가족에게 증여·양도</option>
+      <option value="임대인이나 그 가족이 해당 주택에 거주하다가 생긴 중대한 사정이나 그 밖에 이에 준하는 사정이 있는 경우">중대한 사정</option>
+      <option value="임차인이 월세를 3회 이상 연체하는 등 임대인의 해지 사유가 있는 경우">차임 연체 등 해지 사유</option>
+      <option value="임차인이 임대인의 동의 없이 전대(전대차)하거나 임대차권을 양도한 경우">무단 전대·양도</option>
+      <option value="그 밖에 「주택임대차보호법」 제6조의3 제1항 각 호의 사유에 해당하는 경우">그 밖의 법정 사유</option>
+    </select>
+    <label for="detail">사실관계·요구 내용 <span class="hint">구체적인 날짜·내용을 적을수록 좋습니다(선택)</span></label>
+    <textarea id="detail">2026년 12월 18일 현재 임대차보증금 반환이 이루어지지 않고 있습니다.</textarea>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>완성된 문서</h2>
+    <div class="btnrow">
+      <button class="btn" id="makeBtn" type="button">문서 만들기</button>
+      <button class="btn ghost" id="copyBtn" type="button">원클릭 복사</button>
+      <button class="btn ghost" id="printBtn" type="button">인쇄 (내용증명은 A4 3부)</button>
+    </div>
+    <div class="docbox" id="doc">— ‘문서 만들기’를 누르면 여기에 완성된 문서가 표시됩니다 —</div>
+    <div class="note">내용증명은 같은 내용의 A4 문서 3부(원본 1통 + 등본 2통)를 우체국 창구에 내거나 인터넷우체국(epost.go.kr)에서 접수합니다. 우체국 문서는 여백 상 15mm·하 40mm·좌우 15mm 규격이며, 이 화면의 인쇄 기능이 그 규격으로 3장을 출력합니다. 임차권등기명령 신청 취지 초안은 1장으로 인쇄됩니다(법원 제출 서식과 인지·송달료는 법원 안내 확인).</div>
+    <div class="flag"><b>꼭 확인하세요</b> — 내용증명은 ‘보냈다’는 사실과 문서 내용을 우체국이 증명할 뿐, 돈을 강제로 받아 주지는 않습니다. 갱신 거절·해지는 「주택임대차보호법」이 정한 기간(갱신 거절은 만료 6개월~2개월 전, 묵시적 갱신 후 임차인 해지는 통지 도달 후 3개월)을 지켜야 효력이 있습니다. 발송 전 변호사·법무사(또는 국번없이 132 대한법률구조공단) 상담을 권합니다.</div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<footer>
+  <b>2027 임대차·전세사기 방어·보증금 반환 실전 키트</b> 부록 도구 2 · KORENART PRESS<br/>
+  PC · 태블릿 · 모바일 반응형 · ♾️ 평생 소장 · 2026년 12월 18일 현행 법령 기준. 일반 법률·계약 참고 가이드이며 개별 사건의 법적 판단·대리는 변호사·법무사 상담을 권합니다.
+</footer>
+
+<div id="printRoot"></div>
+
+<script>
+(function(){
+  var TYPES = {
+    renewal_landlord: {name:"임대인의 갱신 거절 통보", tip:"임대인은 계약 만료 6개월 전부터 2개월 전까지 사이에 갱신 거절을 통지해야 합니다(주택임대차보호법 제6조·제6조의3). 거절 사유는 법이 정한 9가지 중 하나여야 하며, 임차인의 계약갱신요구권 행사(1회, 2년)를 막을 수 있는 경우가 제한적입니다. 발신인·수신인을 실제 역할에 맞게 바꾸어 적으십시오.", three:true},
+    renewal_tenant: {name:"임차인의 갱신 거절·만료 종료 통보", tip:"임차인이 다시 계약하지 않겠다는 뜻을 만료 6개월~2개월 전에 통지하면 계약은 만료일로 종료됩니다. 이 기간을 놓치면 묵시적 갱신(같은 조건으로 2년)이 되므로, 늦었을 때는 ‘해지 통보(도달 후 3개월)’를 쓰십시오.", three:true},
+    terminate_mutual: {name:"묵시적 갱신 계약 해지 통보", tip:"묵시적으로 갱신된 계약은 임차인이 언제든 해지할 수 있으나, 통지가 임대인에게 도달한 날부터 3개월이 지나야 효력이 생깁니다(주택임대차보호법 제6조의2). 3개월 치 차임 상당액이 청구될 수 있으니 날짜를 계산해 통지하십시오.", three:true},
+    terminate_breach: {name:"임대인 귀책 계약 해지·보증금 반환 청구", tip:"임대인이 근저당 설정·말소 미이행·신탁 부동산 무권임대 등으로 계약을 유지할 수 없게 만든 경우, 최고 후 해지하고 보증금과 손해배상을 청구할 수 있습니다. ‘최고(기한 정한 이행 청구) → 해지 → 반환 청구’ 순서를 지키십시오.", three:true},
+    deposit_demand: {name:"보증금 반환 촉구 내용증명", tip:"계약이 종료되고 주택을 인도했는데 보증금을 돌려받지 못했을 때, 반환 기한을 정해 보내는 내용증명입니다. 보내기 전에 전입신고·확정일자를 확인하고, 도달 후에도 지급이 없으면 임차권등기명령·지급명령·소송으로 이어가십시오.", three:true},
+    registration_order: {name:"임차권등기명령 신청 취지 초안", tip:"보증금을 돌려받지 못한 채 이사해야 할 때, 주택임대차보호법 제3조의3에 따라 임차권등기명령을 신청합니다. 임차권등기는 이사 후에도 대항력·우선변제권을 유지시켜 줍니다. 관할은 주택 소재지 지방법원이며, 신청서·소명자료·인지(2,000원)·송달료가 필요합니다.", three:false}
+  };
+  var state={type:"renewal_landlord"};
+  function el(id){ return document.getElementById(id); }
+  function v(id){ return (el(id).value||"").trim(); }
+  function fmtDate(s){
+    if(!s) return "○○○○년 ○월 ○일";
+    var p=s.split("-"); if(p.length!==3) return s;
+    return p[0]+"년 "+parseInt(p[1],10)+"월 "+parseInt(p[2],10)+"일";
+  }
+  function fmt(n){ n=Math.round(Number(n)||0); return n.toLocaleString("ko-KR"); }
+
+  // 금액 한글 변환: 0→"영원", 1000→"일천 원", 15000000→"일천오백만 원"
+  function korAmt(n){
+    n=Math.round(Number(n)||0);
+    if(n===0) return "영원";
+    if(n<0) return "마이너스 "+korAmt(-n);
+    var D=["","일","이","삼","사","오","육","칠","팔","구"];
+    var U=["","십","백","천"];
+    function group4(x){
+      var s="", t=1000;
+      for(var i=3;i>=0;i--){
+        var d=Math.floor(x/t)%10; t/=10;
+        if(!d) continue;
+        if(i===3){ s+=D[d]+"천"; }
+        else if(i===2){ s+=(d===1?"":D[d])+"백"; }
+        else if(i===1){ s+=(d===1?"":D[d])+"십"; }
+        else { s+=D[d]; }
+      }
+      return s;
+    }
+    var eok=Math.floor(n/100000000), man=Math.floor((n%100000000)/10000), rest=n%10000;
+    var out="";
+    if(eok>0) out+=group4(eok)+"억";
+    if(man>0) out+=group4(man)+"만";
+    if(rest>0) out+=group4(rest);
+    return out+" 원";
+  }
+
+  function build(type, f){
+    var amt=Number(f.amount)||0, monthly=Number(f.monthly)||0, days=Number(f.days)||14;
+    var amtLine="금 "+fmt(amt)+"원(일금 "+korAmt(amt)+"정)";
+    var monthlyLine = monthly>0 ? ", 차임 월 "+fmt(monthly)+"원" : "";
+    var sender="발신인: "+f.sName+" ("+f.sAddr+", 연락처 "+f.sTel+")";
+    var receiver="수신인: "+f.rName+" ("+f.rAddr+", 연락처 "+f.rTel+")";
+    var head="내 용 증 명\n\n"+sender+"\n"+receiver+"\n\n";
+    var base="1. 발신인과 수신인은 "+fmtDate(f.contractDate)+" "+f.houseAddr+"에 관하여 임대차계약(보증금 "+amtLine+monthlyLine+", 임대차기간 "+fmtDate(f.startDate)+"부터 "+fmtDate(f.endDate)+"까지)을 체결하였습니다.\n";
+    var sign="\n\n"+fmtDate(f.madeDate)+"\n\n발신인 "+f.sName+" (서명 또는 날인)";
+    var b="";
+
+    if(type==="renewal_landlord"){
+      b=head+"제 목: 임대차계약 갱신 거절 통보\n\n"+base+
+        "2. 위 임대차계약의 기간이 "+fmtDate(f.endDate)+" 만료될 예정이므로, 발신인은 「주택임대차보호법」 제6조·제6조의3에 따라 수신인에게 위 임대차계약의 갱신을 거절한다는 뜻을 통지합니다.\n"+
+        "3. 갱신 거절 사유: "+f.reason+"\n"+
+        "4. 위 임대차계약은 "+fmtDate(f.endDate)+" 계약기간 만료로 종료됩니다. 수신인께서는 만료일까지 주택을 원상으로 인도하고, 임대차계약서 원본 등 관련 서류를 반환하여 주시기 바랍니다.\n"+
+        "5. 보증금은 주택 인도와 미납 차임·공과금·시설 훼손 여부를 확인한 뒤 정산하여 반환합니다. 다만 수신인이 「주택임대차보호법」 제6조의3 제1항에 따른 계약갱신요구권을 적법하게 행사하는 경우에는 그에 따라 처리합니다.\n"+
+        (f.detail?"6. 기타 사실관계: "+f.detail+"\n":"")+sign;
+    } else if(type==="renewal_tenant"){
+      b=head+"제 목: 임대차계약 갱신 거절 및 계약기간 만료 통보\n\n"+base+
+        "2. 위 임대차계약은 "+fmtDate(f.endDate)+" 기간 만료로 종료됩니다. 발신인은 「주택임대차보호법」 제6조에 따라 위 임대차계약의 갱신을 거절한다는 뜻을 통지합니다.\n"+
+        "3. 발신인은 만료일까지 주택을 인도할 예정입니다. 수신인께서는 만료일 다음 날까지 보증금 "+amtLine+"을 발신인 명의 계좌("+f.account+")로 반환하여 주시기 바랍니다.\n"+
+        "4. 주택 인도 시점에 수신인 또는 그 대리인이 현장에서 시설 상태를 확인하여 주시기 바라며, 연락이 닿지 않는 경우에는 주택 열쇠와 함께 인도 사실을 기록으로 남깁니다.\n"+
+        (f.detail?"5. 기타 사실관계: "+f.detail+"\n":"")+sign;
+    } else if(type==="terminate_mutual"){
+      b=head+"제 목: 임대차계약 해지 통보 (묵시적 갱신)\n\n"+base+
+        "2. 위 임대차계약은 "+fmtDate(f.endDate)+" 기간이 만료되었으나, 당사자 사이에 갱신 거절의 통지가 없어 같은 조건으로 묵시적으로 갱신되어 존속 중입니다.\n"+
+        "3. 발신인은 「주택임대차보호법」 제6조의2에 따라 위 임대차계약을 해지합니다. 이 통지가 수신인에게 도달한 날부터 3개월이 지나면 해지의 효력이 발생합니다.\n"+
+        "4. 해지 효력 발생일까지 발신인은 주택을 인도할 예정이며, 수신인께서는 해지 효력 발생일까지 보증금 "+amtLine+"을 발신인 명의 계좌("+f.account+")로 반환하여 주시기 바랍니다.\n"+
+        (f.detail?"5. 기타 사실관계: "+f.detail+"\n":"")+sign;
+    } else if(type==="terminate_breach"){
+      b=head+"제 목: 임대차계약 해지 및 보증금 반환 청구\n\n"+base+
+        "2. 수신인은 위 임대차계약의 존속을 유지할 수 없는 다음 사정을 만들었습니다.\n   "+f.detail+"\n"+
+        "3. 발신인은 이 통지가 수신인에게 도달한 때 위 임대차계약을 해지합니다. 수신인께서는 이 통지 도달일부터 "+days+"일 이내에 주택을 인도받고, 보증금 "+amtLine+" 및 이에 대한 손해배상금을 발신인 명의 계좌("+f.account+")로 반환하여 주시기 바랍니다.\n"+
+        "4. 기한 내에 반환하지 않으면 발신인은 임차권등기명령, 지급명령, 임대차보증금 반환소송 등 법적 절차를 진행할 예정입니다.\n"+
+        sign;
+    } else if(type==="deposit_demand"){
+      b=head+"제 목: 임대차보증금 반환 청구\n\n"+base+
+        "2. 위 임대차계약은 "+fmtDate(f.endDate)+" 기간 만료(또는 해지)로 종료되었고, 발신인은 주택을 인도하고 「주택임대차보호법」에 따른 대항요건을 갖추었습니다(전입신고일 "+fmtDate(f.moveInDate)+", 확정일자 부여일 "+fmtDate(f.fixDate)+").\n"+
+        "3. 수신인은 발신인에게 보증금 "+amtLine+"을 반환할 의무가 있음에도 반환하지 않고 있습니다."+(f.detail?" "+f.detail:"")+"\n"+
+        "4. 따라서 이 문서가 수신인에게 도달한 날부터 "+days+"일 이내에 보증금 "+amtLine+"을 발신인 명의 계좌("+f.account+")로 반환하여 주시기 바랍니다.\n"+
+        "5. 기한 내에 반환하지 않으면 발신인은 「주택임대차보호법」 제3조의3에 따른 임차권등기명령 신청, 「민사소송법」에 따른 지급명령 신청 또는 보증금 반환소송, 강제집행 등 법적 절차를 진행할 예정이며, 그 과정에서 발생하는 비용과 지연손해금(연 12%)도 함께 청구합니다.\n"+
+        sign;
+    } else {
+      b="임차권등기명령 신청 취지 초안\n\n"+
+        "관할 법원: "+f.court+"\n\n"+
+        "신청인: "+f.sName+"\n주소: "+f.sAddr+"\n연락처: "+f.sTel+"\n\n"+
+        "피신청인: "+f.rName+"\n주소: "+f.rAddr+"\n연락처: "+f.rTel+"\n\n"+
+        "부동산의 표시: "+f.houseAddr+"\n\n"+
+        "신 청 취 지\n"+
+        "1. 별지 부동산의 표시 기재 주택에 관하여 신청인과 피신청인 사이에 "+fmtDate(f.contractDate)+" 체결된 임대차계약(임대차보증금 "+amtLine+monthlyLine+", 임대차기간 "+fmtDate(f.startDate)+"부터 "+fmtDate(f.endDate)+"까지)이 "+fmtDate(f.endDate)+" 기간 만료(또는 해지)되었음을 원인으로 한 임차권등기명령을 명한다.\n"+
+        "2. 절차비용은 피신청인이 부담한다.\n\n"+
+        "신 청 원 인\n"+
+        "1. 신청인은 위 주택을 인도받아 입주하고 "+fmtDate(f.moveInDate)+" 전입신고를 마쳤으며, "+fmtDate(f.fixDate)+" 확정일자를 받았습니다. 위 임대차계약은 "+fmtDate(f.endDate)+" 기간 만료로 종료되었습니다.\n"+
+        "2. 피신청인은 보증금 "+amtLine+"을 반환하지 않고 있습니다."+(f.detail?" "+f.detail:"")+"\n"+
+        "3. 신청인은 주거 이전을 위하여 주택을 인도하여야 하나, 이사할 경우 대항력과 우선변제권을 상실할 우려가 가중되므로, 「주택임대차보호법」 제3조의3에 따라 임차권등기명령을 신청합니다.\n\n"+
+        "소 명 자 료\n1. 임대차계약서 사본 1통\n2. 주민등록등본 및 초본 1통\n3. 확정일자부 1통\n4. 주택 등기사항전부증명서 1통\n5. 건축물대장 1통(필요 시)\n6. 보증금 반환을 요청한 내용증명 사본 1통(발송한 경우)\n\n"+
+        "첨 부: 인지 2,000원, 송달료(법원 고지액에 따름)\n\n"+fmtDate(f.madeDate)+"\n\n신청인 "+f.sName+" (서명 또는 날인)";
+    }
+    return b;
+  }
+
+  function readFields(){
+    return {sName:v("sName"),sAddr:v("sAddr"),sTel:v("sTel"),rName:v("rName"),rAddr:v("rAddr"),rTel:v("rTel"),
+      houseAddr:v("houseAddr"),contractDate:v("contractDate"),startDate:v("startDate"),endDate:v("endDate"),
+      moveInDate:v("moveInDate"),fixDate:v("fixDate"),madeDate:v("madeDate"),amount:v("amount"),monthly:v("monthly"),
+      days:v("days"),account:v("account"),court:v("court"),reason:el("reasonSel").value,detail:v("detail")};
+  }
+  function render(){
+    var txt=build(state.type, readFields());
+    el("doc").textContent=txt;
+    el("typeTip").textContent=TYPES[state.type].tip;
+    var rs=el("reasonSel");
+    rs.disabled = state.type!=="renewal_landlord";
+    return txt;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#typeSeg button"), function(b){
+    b.addEventListener("click", function(){
+      state.type=b.getAttribute("data-t");
+      Array.prototype.forEach.call(document.querySelectorAll("#typeSeg button"), function(x){ x.classList.toggle("on", x===b); });
+      render();
+    });
+  });
+  ["sName","sAddr","sTel","rName","rAddr","rTel","houseAddr","contractDate","startDate","endDate","moveInDate","fixDate","madeDate","amount","monthly","days","account","court","reasonSel","detail"].forEach(function(id){
+    el(id).addEventListener("input", function(){ if(el("doc").textContent.indexOf("—")!==0) render(); });
+    el(id).addEventListener("change", function(){ if(el("doc").textContent.indexOf("—")!==0) render(); });
+  });
+  el("makeBtn").addEventListener("click", function(){ render(); toast("문서를 만들었습니다"); });
+  function toast(m){ var t=el("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1200); }
+
+  el("copyBtn").addEventListener("click", function(){
+    var txt = el("doc").textContent.indexOf("—")===0 ? render() : el("doc").textContent;
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("복사했습니다"); }catch(e){ toast("복사할 수 없습니다 — 문서를 길게 눌러 선택하세요"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("복사했습니다"); }, fallback);
+    } else fallback();
+  });
+
+  el("printBtn").addEventListener("click", function(){
+    var txt = el("doc").textContent.indexOf("—")===0 ? render() : el("doc").textContent;
+    var three = TYPES[state.type].three;
+    var root=el("printRoot");
+    if(three){
+      root.innerHTML='<div class="sheet">'+esc(txt)+'</div><div class="sheet">'+esc(txt)+'</div><div class="sheet">'+esc(txt)+'</div>';
+    } else {
+      root.innerHTML='<div class="sheet one">'+esc(txt)+'</div>';
+    }
+    window.print();
+  });
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  window.__jeonseNotice = {build:build, korAmt:korAmt, TYPES:TYPES, getText:function(){ return el("doc").textContent; }, render:render};
+  render();
+})();
+</script>
+</body>
+</html>
