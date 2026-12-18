@@ -59,6 +59,9 @@
     'Free-ComHal1-2027-CBT15': '컴활 1급 무료 모의고사 맛보기',
     'Free-TOEIC-2027-CBT15': 'TOEIC 무료 모의고사 맛보기',
     'Free-TOEIC-850-Full': 'TOEIC 850+ 실전 핵심 총정리 상시 무료판',
+    'Free-US-Credit-Mortgage-Full': '미국 신용점수 800+·모기지 상시 무료판 (EN)',
+    'Free-JP-Tax-NISA-Full': '新NISA·iDeCo 節税マスター 常時無料版 (JA)',
+    'Free-TW-ETF-Cashflow-Full': '台灣 ETF 股息節稅 常時免費版 (ZH)',
     'Free-NCS-2027-CBT15': 'NCS 무료 모의고사 맛보기',
     'Free-FireElec-2027-CBT15': '소방설비기사 전기 무료 모의고사 맛보기',
     'Free-Baking-2027-CBT15': '제빵기능사 필기 무료 모의고사 맛보기',
@@ -74,6 +77,18 @@
   // Free sample → paid main product (upsell shown on the download-complete screen).
   // Generated from each paid product page (title, list price, launch price, one-line spec).
   var UPSELL = {
+    'Free-US-Credit-Mortgage-Full': {
+      ko: {"t": "2027 US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", "s": "FICO 800+ 플레이북 · 명세서 마감 1–9% 활용률 · FCRA 분쟁 서신 5종 · Snowball vs Avalanche · DTI·PMI·재융자 — A4 104쪽 + A5 큰글씨 299쪽 + EPUB + 108화면 리더", "w": "List $19.99", "n": "$4.99", "d": "75", "u": "https://korenart.kr/store/p/en/us-credit-mortgage.html", "b": "https://payhip.com/b/T2H0a"},
+      en: {"t": "2027 US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", "s": "FICO 800+ playbook · 1–9% utilization timing · FCRA dispute letters · Snowball vs Avalanche · DTI, PMI removal, refinance — A4 104 pages + A5 large-print 299 pages + EPUB + 108-screen reader", "w": "List $19.99", "n": "$4.99", "d": "75", "u": "https://korenart.kr/store/p/en/us-credit-mortgage.html", "b": "https://payhip.com/b/T2H0a"}
+    },
+    'Free-JP-Tax-NISA-Full': {
+      ko: {"t": "2027 新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", "s": "全48画面 · 節税シミュレーター · 30項目チェックリスト · A4 95ページ + A5 大きな文字230ページ + EPUB · 広告なし", "w": "定価 ¥2,980", "n": "¥780", "d": "74", "u": "https://korenart.kr/store/p/ja/jp-tax-nisa-ja.html", "b": "https://payhip.com/b/B18z9"},
+      ja: {"t": "2027 新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", "s": "全48画面 · 節税シミュレーター · 30項目チェックリスト · A4 95ページ + A5 大きな文字230ページ + EPUB · 広告なし", "w": "定価 ¥2,980", "n": "¥780", "d": "74", "u": "https://korenart.kr/store/p/ja/jp-tax-nisa-ja.html", "b": "https://payhip.com/b/B18z9"}
+    },
+    'Free-TW-ETF-Cashflow-Full': {
+      ko: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "47 篇閱讀器 · 股息稅負試算器 · 資產配置追蹤器 · A4 83 頁 + A5 大字版 183 頁 + EPUB · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"},
+      zh: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "47 篇閱讀器 · 股息稅負試算器 · 資產配置追蹤器 · A4 83 頁 + A5 大字版 183 頁 + EPUB · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"}
+    },
     'Free-Golf-90Kit': {
       ko: {"t": "골프 100타·90타 자가 진단 & 코스 매니지먼트 키트", "s": "미스샷 12원인 진단 · 처방 카드 12장 · 홀별 클럽 전략 · 10타 배분표 · WHS·신페리오 — 본책 A4 58쪽 + 큰글씨 148쪽 + 오프라인 진단기 2종", "w": "정가 ₩19,000", "n": "₩4,900", "d": "58", "u": "https://korenart.kr/store/p/ko/golf-90-kit.html", "b": "https://litt.ly/solobiztools/sale/sqrDI9y"},
     },
@@ -215,6 +230,9 @@
 
   // 분야별 '무엇이 들어 있나' 한 줄 — 본품 안내 블록에서 쓴다.
   var UPSELL_CAT = {
+    'Free-US-Credit-Mortgage-Full': 'book',
+    'Free-JP-Tax-NISA-Full': 'book',
+    'Free-TW-ETF-Cashflow-Full': 'book',
     'Free-Platform-Fee-Calculator': 'kit',
     'Free-Money-Leak-Kit': 'kit',
     'Free-AI-Prompts-15': 'prompt',
@@ -222,6 +240,12 @@
     'Free-Blood-Sugar-Sleep-Reset': 'health'
   };
   var UPSELL_INC = {
+    book: {
+      ko: 'PDF 전자책 + EPUB + 웹 리더 · 같은 내용의 광고 없는 유료판',
+      en: 'PDF e-book + EPUB + web reader · the ad-free paid edition of the same book',
+      ja: 'PDF電子書籍＋EPUB＋ウェブリーダー・同じ内容の広告なし有料版',
+      zh: 'PDF 電子書＋EPUB＋網頁閱讀器·相同內容的無廣告完整版'
+    },
     kit: {
       ko: '오프라인 HTML 계산기 + PDF 안내서 · 폰·PC 겸용 · 평생 소장',
       en: 'Offline HTML calculators + PDF guide · phone & PC · yours for life',
@@ -389,7 +413,7 @@
     var label = koName + (code ? ' (' + code + ')' : '');
     var interest = 'kit';
     if (/Three-Little-Pigs/i.test(stem)) interest = 'tale';
-    else if (/Blood-Sugar|AI-Prompts|CBT|CheatSheet|TOEIC/i.test(stem)) interest = 'book';
+    else if (/Blood-Sugar|AI-Prompts|CBT|CheatSheet|TOEIC|Mortgage|NISA|ETF/i.test(stem)) interest = 'book';
     else if (/Money-Leak|Fee-Calculator/i.test(stem)) interest = 'kit';
     var heading = '';
     try {

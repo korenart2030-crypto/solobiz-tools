@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10322B">
+<title>股息稅負試算器｜2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--green:#2C6B5E;--panel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:15px}
+header{background:linear-gradient(135deg,#0B241E,#10322B 55%,#1D5B4C);color:#F7F2E4;padding:20px 18px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px;font-weight:900}
+.sub{font-size:13px;color:#D9D2C2;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;border:1px solid rgba(228,198,138,.5);border-radius:999px;padding:3px 10px;color:#F7F2E4;background:rgba(255,255,255,.08)}
+.price{font-weight:900;color:#FFD79A}
+main{max-width:1180px;width:100%;margin:0 auto;padding:14px 14px 40px;overflow-x:clip}
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start;width:100%}
+.layout>div{min-width:0;max-width:100%}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,50,43,.04);min-width:0;max-width:100%;overflow:hidden}
+.card h2{font-size:16px;color:var(--forest);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--forest);font-weight:900}
+.card h3{font-size:13.5px;color:var(--forest2);margin:12px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+input[type=number],select{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;font-size:14px;background:#FFFDF7;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid #B4813A66;border-color:var(--gold)}
+.field{margin-bottom:9px;min-width:0}
+.alloc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cls{border:1px solid var(--rule);border-radius:10px;padding:9px;background:#FFFDF7;min-width:0}
+.cls .t{font-size:12.5px;font-weight:900;color:var(--forest);margin-bottom:6px}
+.cls.g{border-top:3px solid var(--forest)} .cls.d{border-top:3px solid var(--gold)} .cls.b{border-top:3px solid var(--green)}
+.cls .field{margin-bottom:7px}
+.cls input,.cls select{font-size:13px;padding:6px 6px}
+@media(max-width:600px){.alloc{grid-template-columns:1fr}}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;padding:9px 14px;font-size:13.5px;font-weight:800}
+.btn-p{background:var(--forest);color:#F7F2E4}
+.btn-g{background:var(--gold);color:#FFFFFF}
+.btn-o{background:#EEE7D8;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi .v.gold{color:var(--gold)} .kpi .v.red{color:var(--red)}
+.kpi .s{font-size:11px;color:var(--muted)}
+#chart{width:100%;height:auto;display:block;background:#FFFDF7;border:1px solid var(--rule);border-radius:12px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:12.2px;line-height:1.5;min-width:0;table-layout:fixed}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:5px 6px;font-weight:800;white-space:normal;vertical-align:bottom;overflow-wrap:anywhere}
+table.t td{word-break:break-word}
+table.t td{border:1px solid var(--rule);padding:6px 7px;vertical-align:top;overflow-wrap:anywhere}
+table.t tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+table.t td.b{font-weight:900;color:var(--forest)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.pill.ok{background:#DDEBE3;color:#1D5B4C}.pill.bad{background:#F3D2C8;color:#A6321F}.pill.tie{background:#EEE7D8;color:#6B6659}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.verdict{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:13.5px;line-height:1.7;font-weight:700}
+.verdict.ok{background:#EAF1ED;border-left:5px solid var(--forest2);color:#123A2E}
+.verdict.warn{background:#F8E4DE;border-left:5px solid var(--red);color:#6E2115}
+.verdict.gold{background:#F6EDDD;border-left:5px solid var(--gold);color:#4A3315}
+.diag{font-size:13px;line-height:1.75}
+.diag b{color:var(--forest)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#10322B;color:#F7F2E4;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(max-width:380px){h1{font-size:20px}.kpi .v{font-size:17px}}
+@media print{header{background:#10322B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.btnrow{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="kick">KORENART PRESS · 2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件</div>
+  <h1>股息稅負試算器</h1>
+  <p class="sub">TW_ETF_Dividend_Tax_Calc.html — 20 年複利模擬（SVG）・8.5% 合併計稅 vs 28% 分開計稅・二代健保 2.11% 門檻診斷</p>
+  <div class="badges"><span class="badge">PC・平板・手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用・資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
+ </div>
+</header>
+<main><div data-mz-ad="top-slim"></div>
+<div class="layout">
+ <div>
+  <section class="card">
+   <h2>① 資產配置與定期定額</h2>
+   <div class="field"><label>每月定期定額（新台幣元）</label><input type="number" id="monthly" min="0" step="1000" value="10000"></div>
+   <div class="alloc">
+    <div class="cls g"><div class="t">市值型（0050／006208）</div>
+     <div class="field"><label>配置比例 %</label><input type="number" id="wG" min="0" max="100" step="1" value="50"></div>
+     <div class="field"><label>預期年化報酬 %</label><input type="number" id="retG" min="0" max="30" step="0.1" value="8"></div>
+     <div class="field"><label>預期殖利率 %</label><input type="number" id="yldG" min="0" max="30" step="0.1" value="2.5"></div>
+     <div class="field"><label>配息頻率</label><select id="freqG"><option value="12">月配（12 次）</option><option value="4">季配（4 次）</option><option value="2" selected>半年配（2 次）</option><option value="1">年配（1 次）</option></select></div>
+     <div class="field"><label>計費基礎 %（54C 占比）</label><input type="number" id="basisG" min="0" max="100" step="1" value="40"></div>
+    </div>
+    <div class="cls d"><div class="t">高股息（0056／00878／00919）</div>
+     <div class="field"><label>配置比例 %</label><input type="number" id="wD" min="0" max="100" step="1" value="30"></div>
+     <div class="field"><label>預期年化報酬 %</label><input type="number" id="retD" min="0" max="30" step="0.1" value="6"></div>
+     <div class="field"><label>預期殖利率 %</label><input type="number" id="yldD" min="0" max="30" step="0.1" value="7.5"></div>
+     <div class="field"><label>配息頻率</label><select id="freqD"><option value="12">月配（12 次）</option><option value="4" selected>季配（4 次）</option><option value="2">半年配（2 次）</option><option value="1">年配（1 次）</option></select></div>
+     <div class="field"><label>計費基礎 %（54C 占比）</label><input type="number" id="basisD" min="0" max="100" step="1" value="35"></div>
+    </div>
+    <div class="cls b"><div class="t">債券型（00679B／00687B）</div>
+     <div class="field"><label>配置比例 %</label><input type="number" id="wB" min="0" max="100" step="1" value="20"></div>
+     <div class="field"><label>預期年化報酬 %</label><input type="number" id="retB" min="0" max="30" step="0.1" value="4.5"></div>
+     <div class="field"><label>預期殖利率 %</label><input type="number" id="yldB" min="0" max="30" step="0.1" value="4.5"></div>
+     <div class="field"><label>配息頻率</label><select id="freqB"><option value="12">月配（12 次）</option><option value="4" selected>季配（4 次）</option><option value="2">半年配（2 次）</option><option value="1">年配（1 次）</option></select></div>
+     <div class="field"><label>計費基礎 %（利息占比）</label><input type="number" id="basisB" min="0" max="100" step="1" value="100"></div>
+    </div>
+   </div>
+  </section>
+  <section class="card">
+   <h2>② 所得稅與模擬條件</h2>
+   <div class="row">
+    <div class="field"><label>綜合所得稅率級距</label><select id="bracket"><option value="5">5%</option><option value="12">12%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="40">40%</option></select></div>
+    <div class="field"><label>其他綜合所得淨額（0＝以級距下限計）</label><input type="number" id="other" min="0" step="10000" value="0"></div>
+    <div class="field"><label>模擬年數（1～40）</label><input type="number" id="years" min="1" max="40" step="1" value="20"></div>
+   </div>
+   <div class="btnrow">
+    <button class="btn-p" id="save">儲存條件</button>
+    <button class="btn-g" id="reset">重設預設</button>
+    <button class="btn-o" id="print">列印／存 PDF</button>
+   </div>
+   <p class="note" style="margin-top:8px">輸入會存在你目前瀏覽器的 localStorage（鍵：tw_etf_taxcalc_v1），不會上傳。配置比例會自動正規化為 100%。</p>
+  </section>
+ </div>
+ <div>
+  <div class="kpis">
+   <div class="kpi"><div class="l" id="kFinalL">第 20 年資產</div><div class="v" id="kFinal">—</div><div class="s" id="kFinalS">股息再投入・加權報酬</div></div>
+   <div class="kpi"><div class="l">累積投入</div><div class="v" id="kContrib">—</div><div class="s" id="kGainS">報酬 —</div></div>
+   <div class="kpi"><div class="l">加權年化報酬／殖利率</div><div class="v gold" id="kWR">—</div><div class="s" id="kWY">—</div></div>
+   <div class="kpi"><div class="l">4% 法則提領</div><div class="v" id="kAnnual4">—</div><div class="s" id="kMonthly4">每月 —</div></div>
+  </div>
+  <section class="card">
+   <h2>20 年複利模擬</h2>
+   <div id="chartWrap"></div>
+   <p class="note">實線＝資產總值（股息再投入）；虛線＝累積投入。月複利換算：月報酬＝(1＋年化報酬)^(1/12)−1；未計手續費與稅，已依輸入之預期報酬計算。</p>
+  </section>
+  <section class="card">
+   <h2>8.5% 合併計稅 vs 28% 分開計稅</h2>
+   <div id="taxVerdict" class="verdict">—</div>
+   <div class="tw"><table class="t">
+    <thead><tr><th>年度</th><th>預估 54C 股利</th><th>可抵減稅額（8.5%，上限 8 萬）</th><th>合併應納稅額</th><th>分開應納稅額（28%）</th><th>判定</th><th>差額</th></tr></thead>
+    <tbody id="taxBody"></tbody>
+   </table></div>
+   <p class="note" id="taxNote">其他綜合所得淨額未填時，以所選級距下限計算（5%→0、12%→61 萬、20%→138 萬、30%→277 萬、40%→519 萬）。8.5% 抵減與 28% 分開僅適用於 54C 股利所得（市值型＋高股息 ETF 的計費基礎）；債券型配息屬利息所得，不列入股利所得比較。</p>
+  </section>
+  <section class="card">
+   <h2>二代健保 2.11% 門檻診斷（單次給付達 2 萬元）</h2>
+   <div id="nhiVerdict" class="verdict">—</div>
+   <div class="tw"><table class="t">
+    <thead><tr><th>類別</th><th>第 1 年：單次配息</th><th>第 1 年：單次計費基礎</th><th>第 1 年：年保費</th><th>第 <span id="nhiYearL">20</span> 年：單次計費基礎</th><th>第 <span id="nhiYearL2">20</span> 年：年保費</th></tr></thead>
+    <tbody id="nhiBody"></tbody>
+   </table></div>
+   <div id="nhiDiag" class="diag" style="margin-top:8px"></div>
+   <p class="note">單次計費基礎＝單次配息×計費基礎比例；達 20,000 元即整筆×2.11%（單次上限 1,000 萬元，最高扣 211,000 元）。不同 ETF 各自為不同扣費義務人，不跨公司合併；同一檔同一基準日的現金股利與股票股利合併計算。2025 年 11 月提出之「年度累計」草案已暫緩，現行仍為單次判斷。</p>
+  </section>
+  <footer>
+   一般性投資與稅務參考指南，非投資建議、證券分析、法律或稅務諮詢。稅率、費率與門檻以 2026 年 12 月 18 日時點為準（115／116 年度綜所稅級距：61／138／277／519 萬元；所得稅法第 15 條；全民健康保險法第 31 條與扣取及繳納補充保險費辦法第 4 條）。個別申報與投資判斷請諮詢會計師或往來金融機構。<br>
+   © 2026 KORENART PRESS · korenart.kr · PC・平板・手機自適應 · ∞ 永久保存（終身存取）
+  </footer>
+ </div>
+</div>
+<div data-mz-aff="auto"></div></main>
+<div class="toast" id="toast"></div>
+<script>
+
+const TAX_DEFAULT = {wG:50,wD:30,wB:20,monthly:10000,retG:8,retD:6,retB:4.5,yldG:2.5,yldD:7.5,yldB:4.5,
+  freqG:2,freqD:4,freqB:4,basisG:40,basisD:35,basisB:100,bracket:20,other:0,years:20};
+const BRACKETS=[[610000,0.05],[1380000,0.12],[2770000,0.20],[5190000,0.30],[Infinity,0.40]];
+const LOWER={5:0,12:610000,20:1380000,30:2770000,40:5190000};
+const CREDIT_RATE=0.085, CREDIT_CAP=80000, SEP_RATE=0.28, NHI_RATE=0.0211, NHI_THRESHOLD=20000, NHI_CAP=10000000;
+function progressive(x){let t=0,lo=0;for(let i=0;i<BRACKETS.length;i++){const hi=BRACKETS[i][0],r=BRACKETS[i][1];
+  if(x>lo){t+=(Math.min(x,hi)-lo)*r;lo=hi;}else break;}return t;}
+function classFv(w,P,r,months){if(w<=0||P<=0)return 0;const i=r>0?Math.pow(1+r,1/12)-1:0;
+  if(i===0)return w*P*months;return w*P*((Math.pow(1+i,months)-1)/i);}
+function normInput(d){
+  const o={}; for(const k in TAX_DEFAULT){o[k]=(d[k]===undefined||d[k]===null||d[k]===""||isNaN(Number(d[k])))?TAX_DEFAULT[k]:Number(d[k]);}
+  o.bracket=Number(o.bracket); o.years=Math.max(1,Math.min(40,Math.round(o.years)));
+  o.freqG=Math.max(1,Math.round(o.freqG)); o.freqD=Math.max(1,Math.round(o.freqD)); o.freqB=Math.max(1,Math.round(o.freqB));
+  return o;
+}
+function calcAll(input){
+  const d=normInput(input||{});
+  let wG=Number(d.wG),wD=Number(d.wD),wB=Number(d.wB); const s=wG+wD+wB;
+  if(s<=0){wG=wD=wB=1/3;}else{wG/=s;wD/=s;wB/=s;}
+  const P=Number(d.monthly), years=d.years, br=Number(d.bracket);
+  const other=Number(d.other)>0?Number(d.other):(LOWER[br]!==undefined?LOWER[br]:1380000);
+  const cls=[
+    {k:"G",w:wG,r:Number(d.retG)/100,y:Number(d.yldG)/100,f:Number(d.freqG),b:Number(d.basisG)/100},
+    {k:"D",w:wD,r:Number(d.retD)/100,y:Number(d.yldD)/100,f:Number(d.freqD),b:Number(d.basisD)/100},
+    {k:"B",w:wB,r:Number(d.retB)/100,y:Number(d.yldB)/100,f:Number(d.freqB),b:Number(d.basisB)/100}
+  ];
+  function val(c,m){return classFv(c.w,P,c.r,m);}
+  function dist(c,t){const avg=(val(c,12*(t-1))+val(c,12*t))/2;return avg*c.y;}
+  function nhiFor(c,ad){const f=Math.max(1,c.f);const per=ad/f;const chg=per*c.b;
+    const hit=chg>=NHI_THRESHOLD-1e-9;const prem=hit?Math.min(chg,NHI_CAP)*NHI_RATE:0;
+    const mchg=ad*c.b/12;return {per:per,chg:chg,hit:hit,prem_each:prem,prem_year:prem*f,mchg:mchg,
+      monthSafe:mchg<NHI_THRESHOLD-1e-9,capYear:NHI_THRESHOLD*f};}
+  function snapshot(t){
+    const ds={}; cls.forEach(c=>ds[c.k]=dist(c,t));
+    const div54=ds.G*cls[0].b+ds.D*cls[1].b;
+    const interest=ds.B*cls[2].b;
+    const credit=Math.min(div54*CREDIT_RATE,CREDIT_CAP);
+    const progO=progressive(other), progC=progressive(other+div54);
+    const comb=Math.max(0,progC-credit), refund=Math.max(0,credit-progC);
+    const sep=progO+div54*SEP_RATE;
+    let choice="tie"; if(comb<sep-1e-9)choice="combined"; else if(sep<comb-1e-9)choice="separate";
+    const nhi={}; cls.forEach(c=>{nhi[c.k]=nhiFor(c,ds[c.k]);});
+    const status=cls.some(c=>nhi[c.k].hit)?"charged":"safe";
+    const premTotal=nhi.G.prem_year+nhi.D.prem_year+nhi.B.prem_year;
+    return {distG:ds.G,distD:ds.D,distB:ds.B,totalDist:ds.G+ds.D+ds.B,div54:div54,interest5A:interest,
+      credit:credit,combTax:comb,refund:refund,sepTax:sep,choice:choice,saving:Math.abs(comb-sep),
+      nhiG:nhi.G,nhiD:nhi.D,nhiB:nhi.B,premiumTotal:premTotal,nhiStatus:status};
+  }
+  const final=cls.reduce((a,c)=>a+val(c,12*years),0);
+  const totalContrib=P*12*years;
+  const series=[]; for(let yr=0;yr<=years;yr++){series.push({year:yr,value:cls.reduce((a,c)=>a+val(c,12*yr),0),contributed:P*12*yr});}
+  const wret=cls.reduce((a,c)=>a+c.w*c.r,0), wyld=cls.reduce((a,c)=>a+c.w*c.y,0);
+  const s1=snapshot(1), sn=snapshot(years);
+  return {
+    wG:wG,wD:wD,wB:wB,weightedReturn:wret,weightedYield:wyld,finalValue:final,totalContributed:totalContrib,
+    totalGain:final-totalContrib,years:years,other:other,bracket:br,annual4:final*0.04,monthly4:final*0.04/12,
+    series:series,year1:s1,yearN:sn,
+    div54_1:s1.div54,div54_N:sn.div54,combTax1:s1.combTax,sepTax1:s1.sepTax,credit1:s1.credit,refund1:s1.refund,
+    choice1:s1.choice,saving1:s1.saving,combTaxN:sn.combTax,sepTaxN:sn.sepTax,creditN:sn.credit,refundN:sn.refund,
+    choiceN:sn.choice,savingN:sn.saving,premium1:s1.premiumTotal,premiumN:sn.premiumTotal,
+    nhiStatus1:s1.nhiStatus,nhiStatusN:sn.nhiStatus,
+    chgG1:s1.nhiG.chg,chgD1:s1.nhiD.chg,chgB1:s1.nhiB.chg,chgGN:sn.nhiG.chg,chgDN:sn.nhiD.chg,chgBN:sn.nhiB.chg,
+    perPayG1:s1.nhiG.per,perPayD1:s1.nhiD.per,perPayB1:s1.nhiB.per,perPayGN:sn.nhiG.per,perPayDN:sn.nhiD.per,perPayBN:sn.nhiB.per,
+    hitG1:s1.nhiG.hit?1:0,hitD1:s1.nhiD.hit?1:0,hitB1:s1.nhiB.hit?1:0,hitGN:sn.nhiG.hit?1:0,hitDN:sn.nhiD.hit?1:0,hitBN:sn.nhiB.hit?1:0,
+    monthSafeD1:s1.nhiD.monthSafe?1:0,monthSafeDN:sn.nhiD.monthSafe?1:0,capYearD1:s1.nhiD.capYear,capYearDN:sn.nhiD.capYear
+  };
+}
+
+(function(){
+ const KEY='tw_etf_taxcalc_v1';
+ const FMT=n=>{n=Number(n);if(!isFinite(n))return '—';const neg=n<0;n=Math.abs(n);
+   let s=Math.round(n).toLocaleString('en-US');return (neg?'-':'')+s;};
+ const FMT2=n=>{n=Number(n);return (Math.round(n*100)/100).toFixed(2);};
+ const FMTW=n=>{const w=Number(n)/10000;return (w>=100?Math.round(w):Math.round(w*10)/10).toLocaleString('en-US')+' 萬';};
+ const ids=['monthly','wG','retG','yldG','freqG','basisG','wD','retD','yldD','freqD','basisD','wB','retB','yldB','freqB','basisB','bracket','other','years'];
+ const NUM=['monthly','wG','retG','yldG','basisG','wD','retD','yldD','basisD','wB','retB','yldB','basisB','other','years'];
+ function el(id){return document.getElementById(id);}
+ function readInputs(){const d={};ids.forEach(id=>{const v=el(id).value; d[id]= (id==='freqG'||id==='freqD'||id==='freqB'||id==='bracket')?Number(v):(NUM.includes(id)?Number(v):v);});return d;}
+ function writeInputs(d){ids.forEach(id=>{if(d[id]!==undefined&&d[id]!==null&&el(id)) el(id).value=d[id];});}
+ function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);writeInputs(o);}}catch(e){}}
+ function save(silent){try{localStorage.setItem(KEY,JSON.stringify(readInputs()));if(!silent)toast('已儲存條件');}catch(e){if(!silent)toast('無法儲存（瀏覽器限制）');}}
+ function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1400);}
+ function pill(choice){if(choice==='combined')return '<span class="pill ok">合併計較有利</span>';if(choice==='separate')return '<span class="pill bad">分開計較有利</span>';return '<span class="pill tie">兩者相同</span>';}
+ function choiceText(r){if(r.choice1==='combined')return '合併計稅較有利（第 1 年預估少繳 NT$'+FMT(r.saving1)+'）';if(r.choice1==='separate')return '分開計稅較有利（第 1 年預估少繳 NT$'+FMT(r.saving1)+'）';return '兩種方式稅額相同';}
+ function drawChart(r){
+  const W=640,H=300,ml=58,mr=16,mt=18,mb=34,pw=W-ml-mr,ph=H-mt-mb;
+  const maxV=Math.max(r.finalValue,r.totalContributed,1)*1.08;
+  const X=yr=>ml+pw*yr/Math.max(1,r.years), Y=v=>mt+ph-ph*v/maxV;
+  let s='<svg id="chart" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="20年複利模擬圖">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#FFFDF7"/>';
+  let ticks=4; for(let i=0;i<=ticks;i++){const v=maxV*i/ticks;const y=Y(v);s+='<line x1="'+ml+'" y1="'+y.toFixed(1)+'" x2="'+(ml+pw)+'" y2="'+y.toFixed(1)+'" stroke="#E4DCCB" stroke-width="1" stroke-dasharray="3 4"/>';
+    s+='<text x="'+(ml-6)+'" y="'+(y+4).toFixed(1)+'" font-size="10" fill="#6B6659" text-anchor="end">'+FMTW(v)+'</text>';}
+  const step=r.years<=10?1:(r.years<=20?5:10);
+  for(let yr=0;yr<=r.years;yr+=step){const x=X(yr);s+='<line x1="'+x.toFixed(1)+'" y1="'+(mt+ph)+'" x2="'+x.toFixed(1)+'" y2="'+(mt+ph+4)+'" stroke="#6B6659"/><text x="'+x.toFixed(1)+'" y="'+(mt+ph+17)+'" font-size="10" fill="#6B6659" text-anchor="middle">'+yr+'年</text>';}
+  let dA='',dC='';r.series.forEach((p,i)=>{dA+=(i?'L':'M')+X(p.year).toFixed(1)+' '+Y(p.value).toFixed(1)+' ';dC+=(i?'L':'M')+X(p.year).toFixed(1)+' '+Y(p.contributed).toFixed(1)+' ';});
+  s+='<path d="'+dA+' L'+X(r.years).toFixed(1)+' '+Y(0).toFixed(1)+' L'+X(0).toFixed(1)+' '+Y(0).toFixed(1)+' Z" fill="#1D5B4C" opacity="0.10"/>';
+  s+='<path d="'+dA+'" fill="none" stroke="#10322B" stroke-width="2.6" stroke-linejoin="round"/>';
+  s+='<path d="'+dC+'" fill="none" stroke="#B4813A" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+  s+='<circle cx="'+X(r.years).toFixed(1)+'" cy="'+Y(r.finalValue).toFixed(1)+'" r="4" fill="#B4813A"/>';
+  s+='<text x="'+(X(r.years)-4).toFixed(1)+'" y="'+(Y(r.finalValue)-8).toFixed(1)+'" font-size="11" font-weight="900" fill="#10322B" text-anchor="end">'+FMTW(r.finalValue)+'</text>';
+  s+='<rect x="'+(ml+8)+'" y="'+(mt+4)+'" width="12" height="3" fill="#10322B"/><text x="'+(ml+24)+'" y="'+(mt+9)+'" font-size="10.5" fill="#17211D">資產總值</text>';
+  s+='<line x1="'+(ml+88)+'" y1="'+(mt+5.5)+'" x2="'+(ml+104)+'" y2="'+(mt+5.5)+'" stroke="#B4813A" stroke-width="2.2" stroke-dasharray="4 3"/><text x="'+(ml+110)+'" y="'+(mt+9)+'" font-size="10.5" fill="#17211D">累積投入</text>';
+  s+='</svg>';
+  el('chartWrap').innerHTML=s;
+ }
+ function render(){
+  const d=readInputs(); const r=calcAll(d);
+  el('kFinalL').textContent='第 '+r.years+' 年資產';
+  el('nhiYearL').textContent=String(r.years); el('nhiYearL2').textContent=String(r.years);
+  el('kFinal').textContent='NT$ '+FMT(r.finalValue);
+  el('kFinalS').textContent='加權年化報酬 '+FMT2(r.weightedReturn*100)+'%・加權殖利率 '+FMT2(r.weightedYield*100)+'%';
+  el('kContrib').textContent='NT$ '+FMT(r.totalContributed);
+  el('kGainS').textContent='報酬 NT$ '+FMT(r.totalGain)+'（+'+FMT2(r.totalGain/Math.max(1,r.totalContributed)*100)+'%）';
+  el('kWR').textContent=FMT2(r.weightedReturn*100)+'%';
+  el('kWY').textContent='加權殖利率 '+FMT2(r.weightedYield*100)+'%';
+  el('kAnnual4').textContent='NT$ '+FMT(r.annual4)+'／年';
+  el('kMonthly4').textContent='每月 NT$ '+FMT(r.monthly4);
+  drawChart(r);
+  // tax
+  const rows=[['第 1 年',r.year1],['第 '+r.years+' 年',r.yearN]];
+  let tb=''; rows.forEach(([lab,s])=>{
+   tb+='<tr><td class="b">'+lab+'</td><td>NT$ '+FMT(s.div54)+'</td><td>NT$ '+FMT(s.credit)+(s.refund>0?'<br><span class="note">可退稅 NT$ '+FMT(s.refund)+'</span>':'')+'</td><td>NT$ '+FMT(s.combTax)+'</td><td>NT$ '+FMT(s.sepTax)+'</td><td>'+pill(s.choice)+'</td><td>NT$ '+FMT(s.saving)+'</td></tr>';
+  });
+  el('taxBody').innerHTML=tb;
+  const v=el('taxVerdict');
+  const isComb=r.choiceN==='combined';
+  v.className='verdict '+(r.choiceN==='combined'?'ok':(r.choiceN==='separate'?'warn':'gold'));
+  v.innerHTML='第 '+r.years+' 年判定：<b>'+choiceText({choice1:r.choiceN,saving1:r.savingN})+'</b><br><span style="font-weight:400;font-size:12.5px">第 '+r.years+' 年預估 54C 股利 NT$'+FMT(r.div54_N)+'；合併應納 NT$'+FMT(r.combTaxN)+'、分開應納 NT$'+FMT(r.sepTaxN)+'。'+(r.choice1!==r.choiceN?'第 1 年與第 '+r.years+' 年判定不同，代表股利成長後可能跨過臨界點——請提前規劃。':'第 1 年與第 '+r.years+' 年判定相同。')+'</span>';
+  // NHI
+  const names={G:'市值型',D:'高股息',B:'債券型'};
+  function nhiRow(k){const s1=r.year1['nhi'+k], sn=r.yearN['nhi'+k];
+   const per1=r['perPay'+k+'1'], chg1=r['chg'+k+'1'], chgN=r['chg'+k+'N'];
+   const hit1=s1.hit, hitN=sn.hit;
+   return '<tr><td class="b">'+names[k]+'</td><td>NT$ '+FMT(per1)+'</td><td>NT$ '+FMT(chg1)+' '+(hit1?'<span class="pill bad">達門檻</span>':'<span class="pill ok">未達</span>')+'</td><td>NT$ '+FMT(s1.prem_year)+'</td><td>NT$ '+FMT(chgN)+' '+(hitN?'<span class="pill bad">達門檻</span>':'<span class="pill ok">未達</span>')+'</td><td>NT$ '+FMT(sn.prem_year)+'</td></tr>';
+  }
+  el('nhiBody').innerHTML=nhiRow('G')+nhiRow('D')+nhiRow('B');
+  const nv=el('nhiVerdict');
+  nv.className='verdict '+(r.nhiStatusN==='safe'?'ok':'warn');
+  nv.innerHTML='第 1 年：'+(r.nhiStatus1==='safe'?'<b>三類皆未達 2 萬元門檻，預估補充保費 NT$0</b>':('<b>有單次計費基礎達 2 萬元，預估全年保費 NT$'+FMT(r.premium1)+'</b>'))+'<br>第 '+r.years+' 年：'+(r.nhiStatusN==='safe'?'<b>三類皆未達門檻，預估保費 NT$0</b>':('<b>有單次計費基礎達 2 萬元，預估全年保費 NT$'+FMT(r.premiumN)+'</b>'))+'<br><span style="font-weight:400;font-size:12.5px">保費以第 1 年／第 '+r.years+' 年預估年配息平均分配至各次配息計算；實際以收益分配通知書為準。</span>';
+  let dg='';
+  function diagLine(k){const sn=r.yearN['nhi'+k]; const nm=names[k];
+   if(!sn.hit) return '<p>・'+nm+'：第 '+r.years+' 年單次計費基礎 NT$'+FMT(r['chg'+k+'N'])+' 未達 2 萬元，免扣。</p>';
+   let t='<p>・'+nm+'：第 '+r.years+' 年單次計費基礎 NT$'+FMT(r['chg'+k+'N'])+'（≥20,000），每次預估扣 NT$'+FMT(sn.prem_each)+'、全年 NT$'+FMT(sn.prem_year)+'。';
+   if(sn.monthSafe) t+='<b>若改為月配（12 次），單次計費基礎約 NT$'+FMT(sn.mchg)+'（&lt;20,000）→ 可免扣。</b>';
+   else t+='即使改為月配，單次計費基礎仍約 NT$'+FMT(sn.mchg)+'（≥20,000），改頻率無法避開；需降低'+nm+'比重、改選計費基礎占比較低的 ETF，或接受保費。';
+   t+='</p>'; return t;
+  }
+  dg+=diagLine('D')+diagLine('B');
+  if(r.hitG1||r.hitGN){dg+='<p>・市值型：配息頻率較低（半年配／年配），第 '+r.years+' 年單次計費基礎 NT$'+FMT(r.chgGN)+'。'+(r.hitGN?'<b>已達門檻。</b>':'未達門檻。')+'</p>';}
+  dg+='<p>・高股息全年計費基礎若控制在 NT$'+FMT(r.capYearD1)+' 以下（單次 &lt; 20,000 × '+Math.max(1,r.capYearD1/20000)+' 次），即可免扣；月配的安全年上限為 24 萬元、季配 8 萬元、半年配 4 萬元、年配 2 萬元。</p>';
+  el('nhiDiag').innerHTML=dg;
+ }
+ ids.forEach(id=>{const e=el(id); if(e){e.addEventListener('input',()=>{render();save(true);}); e.addEventListener('change',()=>{render();save(true);});}});
+ el('save').onclick=()=>save(false);
+ el('reset').onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){} writeInputs(TAX_DEFAULT); render(); toast('已重設為預設值');};
+ el('print').onclick=()=>window.print();
+ load(); render();
+ window.__calc={calcAll:calcAll, readInputs:readInputs, render:render};
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219f" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219e" defer></script>
+</body>
+</html>

@@ -31,11 +31,15 @@ window.MONETIZE = {
     afId: "AF2713959"
   },
   amazon: {
-    /* Amazon Associates 태그. 예: solobiztools-20 (US) / korenart-22 (JP)
-       US Associates 공식 태그: solobiztools-20 (2026-12-18 발급) — 한국어 외 전 언어(영어·일본어·중문) 링크에 tag= 로 붙습니다.
-       jpTag(Amazon.co.jp 전용 태그)가 비어 있으면 일본어도 글로벌 Amazon.com + usTag 로 연결합니다. */
+    /* Amazon Associates 태그 — 나라별로 나눠 연결합니다.
+       usTag: solobiztools-20 — Amazon.com (미국·기본). 영어(EN)·중문(ZH) 링크에 tag= 로 붙습니다.
+       jpTag: korenart-22 — Amazon.co.jp (일본). 일본어(JA) 페이지의 하단 클릭형 제휴는
+              미국 amazon.com 대신 amazon.co.jp + 일본어 검색어 + 일본 아마존 어소시에이트 고지로 연결합니다.
+       ukTag: korenart-21 — Amazon.co.uk (영국). 영어(EN) 페이지에 영국 독자용 보조 링크 1개(Amazon.co.uk · tag=korenart-21)를 함께 답니다.
+       태그가 비어 있으면 그 나라 링크는 태그 없이 연결됩니다(일본은 미국 amazon.com + usTag 로 대체). */
     usTag: "solobiztools-20",
-    jpTag: ""
+    jpTag: "korenart-22",
+    ukTag: "korenart-21"
   },
 
   /* ---------- 3. 고단가 SaaS 리퍼럴 (영어권) ----------
@@ -268,9 +272,10 @@ window.MONETIZE = {
   },
 
   /* ---------- 10. 무료 책(상시 무료) — 광고 포함 모드 ----------
-     여기 적은 슬러그(그리고 slug 가 free- 로 시작하는 책)는 리더가 20% 잠금 없이 전체 공개되고,
-     상단 노출형 광고 + 읽기/챕터 이동 간격마다 새 광고가 다시 카운팅되는 무료 책 모드로 열린다. */
-  freeBooks: ["toeic-850-free"],
+     여기 적은 슬러그(그리고 slug 가 free- 로 시작하는 책)는 리더가 미리보기 잠금 없이 전체 공개되고,
+     상단 노출형 광고 + 읽기/챕터 이동 간격마다 새 광고가 다시 카운팅되는 무료 책 모드로 열린다.
+     KO toeic-850-free · EN us-credit-mortgage-free · JA jp-tax-nisa-ja-free · ZH tw-etf-cashflow-free */
+  freeBooks: ["toeic-850-free", "us-credit-mortgage-free", "jp-tax-nisa-ja-free", "tw-etf-cashflow-free"],
   freeBookAds: {
     everyPages: 3,      /* 몇 장 넘길 때마다 새 광고를 한 번 더 불러올지 */
     everyChapter: true  /* 챕터(목차)가 바뀔 때도 새 광고 */

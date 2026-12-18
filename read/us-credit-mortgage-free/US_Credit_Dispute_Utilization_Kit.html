@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Offline Credit Dispute & Utilization Kit: per-card utilization diagnostics, statement-date payment calendar, and FCRA 611/623 dispute, debt validation, goodwill, pay-for-delete and identity-theft block letter generators.">
+<title>Credit Dispute &amp; Utilization Kit — KORENART PRESS</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;--good:#1E6B45;--good2:#E2F1E8;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;--good:#87D3A8;--good2:#1D332C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.5em 0;min-width:0}
+.field label{font-size:.74em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.64em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+@media(max-width:720px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.7em .8em;min-width:0}
+.kpi .lab{font-size:.68em;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.kpi .val{font-size:1.3em;font-weight:900;color:var(--forest);line-height:1.2;margin-top:.15em;overflow-wrap:anywhere}
+.kpi .sub{font-size:.68em;color:var(--muted);margin-top:.2em}
+.kpi.good .val{color:var(--good)} .kpi.warn .val{color:var(--amber)} .kpi.bad .val{color:var(--danger)}
+.strat{border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;background:var(--panel);min-width:0}
+.strat.av{border-top:4px solid var(--teal)} .strat.sn{border-top:4px solid var(--amber)} .strat.mn{border-top:4px solid var(--danger)}
+.strat h3{margin:0 0 .2em;border:none;padding:0}
+.strat .big{font-size:1.35em;font-weight:900;color:var(--forest)}
+.strat .line{display:flex;justify-content:space-between;gap:.5em;font-size:.78em;padding:.25em 0;border-top:1px dotted var(--rule)}
+.strat .line b{white-space:nowrap}
+.drow{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.6em;gap:.4em;align-items:center;margin:.35em 0}
+.drow input{padding:.45em .5em;font-size:.8em}
+.drow .rm{font:inherit;border:1px solid var(--rule);background:var(--panel);color:var(--danger);
+ border-radius:8px;font-weight:900;cursor:pointer;padding:.35em 0;font-size:.8em}
+.dhead{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.6em;gap:.4em;font-size:.66em;font-weight:800;
+ color:var(--muted);padding:0 .1em}
+.drow .fld,.crow .fld{display:flex;flex-direction:column;gap:.12em;min-width:0;margin:0}
+.drow .ml,.crow .ml{display:none;font-size:.62em;font-weight:800;color:var(--muted);letter-spacing:.02em}
+@media(max-width:620px){.drow .ml{display:block}}
+@media(max-width:680px){.crow .ml{display:block}}
+@media(max-width:620px){
+ .drow,.dhead{grid-template-columns:1fr 1fr;}
+ .dhead{display:none}
+ .drow .rm{grid-column:1 / -1;padding:.45em}
+}
+.crow{display:grid;grid-template-columns:1.4fr 1fr 1fr .7fr .7fr 1.6em;gap:.4em;align-items:center;margin:.35em 0}
+.crow input{padding:.45em .5em;font-size:.8em}
+.chead{display:grid;grid-template-columns:1.4fr 1fr 1fr .7fr .7fr 1.6em;gap:.4em;font-size:.66em;font-weight:800;color:var(--muted)}
+@media(max-width:680px){.crow,.chead{grid-template-columns:1fr 1fr;} .chead{display:none} .crow .rm{grid-column:1/-1;padding:.45em}}
+.chart{width:100%;overflow:hidden;margin:.6em 0 .2em}
+.chart svg{display:block;width:100%;height:auto}
+.utilbar{height:12px;border-radius:999px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.utilbar > i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+.utilbar.good > i{background:var(--good)} .utilbar.caution > i{background:var(--amber)}
+.utilbar.high > i{background:var(--danger)} .utilbar.severe > i{background:var(--danger)}
+.urow{display:flex;justify-content:space-between;gap:.6em;font-size:.78em;padding:.3em 0;border-top:1px dotted var(--rule)}
+.urow .r{white-space:nowrap;font-weight:800}
+.cal{border-left:3px solid var(--teal);padding:.35em .6em;margin:.45em 0;background:var(--panel);border-radius:0 8px 8px 0;font-size:.78em}
+.cal b{color:var(--forest)}
+pre.letter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74em;line-height:1.55;
+ white-space:pre-wrap;overflow-wrap:break-word;background:var(--panel);border:1px solid var(--rule);
+ border-left:4px solid var(--forest);border-radius:0 10px 10px 0;padding:.8em .9em;margin:.7em 0;max-width:100%}
+.tabs{display:flex;gap:.35em;flex-wrap:wrap;margin:.4em 0 .8em}
+.tabs button{font:inherit;font-size:.76em;font-weight:800;padding:.5em .8em;border-radius:999px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink2);cursor:pointer}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.hidden{display:none}
+.badge{display:inline-block;font-size:.68em;font-weight:800;border-radius:999px;padding:.15em .55em;white-space:nowrap}
+.badge.zero{background:var(--rule);color:var(--ink2)} .badge.optimal{background:var(--good2);color:var(--good)}
+.badge.good{background:var(--teal2);color:var(--teal)} .badge.caution{background:var(--amber2);color:var(--amber)}
+.badge.high{background:var(--danger2);color:var(--danger)} .badge.severe{background:var(--danger);color:#fff}
+footer{font-size:.68em;color:var(--muted);text-align:center;padding:1.4em 1em 2.4em;line-height:1.6}
+
+#k-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(8px);background:#08211F;color:#F7F2E4;
+ font-size:.78em;padding:.5em .9em;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:70}
+#k-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{header,.tabs,.btns,.note-print,#letter-form,.hint{display:none!important} body{background:#fff} main{padding:0} pre.letter{border:none;font-size:11pt}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">KORENART PRESS · 2027 US CREDIT 800+ &amp; MORTGAGE KIT · OFFLINE TOOL</div>
+  <h1>Credit Dispute &amp; Utilization Kit</h1>
+  <p>Per-card utilization diagnostics · 1–9% statement-date calendar · five dispute/negotiation letters + the identity-theft block · PC · Tablet · Mobile Responsive · ∞ Lifetime Access</p>
+</header>
+<main><div data-mz-ad="top-slim"></div>
+  <div class="tip"><b>Offline and private.</b> Everything runs in this file in your browser — no account, no internet, nothing you type leaves this device. Entries are saved on this device only. General credit education, not legal advice; accurate negative information cannot be removed by any letter.</div>
+
+  <h2>1 · Utilization diagnostics</h2>
+  <p class="hint">Enter each card's credit limit, current balance, statement closing day (the day of the month the statement closes — printed on the statement, not the due date) and due day. The sweet spot is <b>1–9%</b> reported on one card and $0 on the rest before a mortgage application (AZEO).</p>
+  <div class="chead"><span>Card</span><span>Limit $</span><span>Balance $</span><span>Close day</span><span>Due day</span><span></span></div>
+  <div id="cards"></div>
+  <div class="btns">
+    <button class="btn ghost" id="btn-add-card">+ Add card</button>
+    <button class="btn ghost" id="btn-demo-cards">Load demo cards</button>
+  </div>
+  <div class="grid4">
+    <div class="kpi"><div class="lab">TOTAL UTILIZATION</div><div class="val" id="u-total-util">—</div><div class="sub" id="u-total-tier">—</div></div>
+    <div class="kpi"><div class="lab">TOTAL BALANCE</div><div class="val" id="u-total-balance">—</div><div class="sub">reported balances</div></div>
+    <div class="kpi"><div class="lab">TOTAL LIMIT</div><div class="val" id="u-total-limit">—</div></div>
+    <div class="kpi good"><div class="lab">PAY TO REACH 9% TOTAL</div><div class="val" id="u-pay-total">—</div><div class="sub">before the next statement close</div></div>
+  </div>
+  <div class="utilbar" id="u-bar"><i style="width:0"></i></div>
+  <div class="card">
+    <h3>Per card — the number that scores</h3>
+    <div id="u-rows"></div>
+  </div>
+  <h3>Statement-date payment calendar</h3>
+  <p class="hint">Pay <b>three days before each statement closing date</b> so the issuer reports the lower balance. FICO 8 reads the balance reported at the close — not today's balance and not the due-date payment.</p>
+  <div id="u-calendar"></div>
+
+  <h2>2 · Dispute and negotiation letter generator</h2>
+  <p class="hint">Choose a template, fill in your details, and the letter is written for you. One item per letter. Mail certified with return receipt; keep a copy and log the date sent. Bureau dispute = 30 days (45 with more info); identity-theft block = 4 business days.</p>
+  <div class="tabs" id="tpl-tabs"></div>
+  <div class="card">
+    <div class="field"><label for="tpl">Template</label><select id="tpl">
+      <option value="bureau">Bureau dispute — inaccurate information (FCRA §611)</option>
+      <option value="furnisher">Direct dispute to the furnisher (FCRA §623)</option>
+      <option value="validation">Debt validation request (FDCPA §809)</option>
+      <option value="goodwill">Goodwill deletion request (creditor or servicer)</option>
+      <option value="pfd">Pay-for-delete offer (collection agency)</option>
+      <option value="identity">Identity-theft block request (FCRA §605B)</option>
+    </select></div>
+    <div class="urow"><span><b>When to use</b></span></div><div class="note" id="tpl-when"></div>
+    <div class="urow"><span><b>Statute</b></span></div><div class="note" id="tpl-statute"></div>
+    <div class="urow"><span><b>What you get</b></span></div><div class="note" id="tpl-gets"></div>
+    <div class="urow"><span><b>Tip</b></span></div><div class="note" id="tpl-tip"></div>
+  </div>
+  <form id="letter-form" onsubmit="return false">
+    <div class="row3">
+      <div class="field"><label for="l-name">Your full name</label><input id="l-name" type="text" placeholder="Jordan Carter"></div>
+      <div class="field"><label for="l-address">Street address</label><input id="l-address" type="text"></div>
+      <div class="field"><label for="l-city">City</label><input id="l-city" type="text"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="l-state">State</label><input id="l-state" type="text"></div>
+      <div class="field"><label for="l-zip">ZIP</label><input id="l-zip" type="text"></div>
+      <div class="field"><label for="l-date">Letter date</label><input id="l-date" type="text"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="l-phone">Phone</label><input id="l-phone" type="text"></div>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="text"></div>
+      <div class="field"><label for="l-recipient">Recipient (bureau / creditor / collector)</label><input id="l-recipient" type="text" placeholder="Equifax Information Services LLC"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="l-recipient-address">Recipient address</label><input id="l-recipient-address" type="text"></div>
+      <div class="field"><label for="l-creditor">Creditor / account name</label><input id="l-creditor" type="text"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="l-account">Account number (as shown)</label><input id="l-account" type="text"></div>
+      <div class="field"><label for="l-report-date">Report date</label><input id="l-report-date" type="text"></div>
+      <div class="field"><label for="l-report-no">Report number</label><input id="l-report-no" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="l-field">Field disputed / account opened year</label><input id="l-field" type="text" placeholder="balance · date opened · payment status · DOFD"></div>
+      <div class="field"><label for="l-report-says">What the report says</label><input id="l-report-says" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="l-correct">What is correct</label><input id="l-correct" type="text"></div>
+      <div class="field"><label for="l-why">Why it is wrong (facts and dates)</label><input id="l-why" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="l-requested">Correction requested</label><input id="l-requested" type="text"></div>
+      <div class="field"><label for="l-evidence">Evidence enclosed</label><input id="l-evidence" type="text"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="l-amount">Amount (balance / settlement balance / original)</label><input id="l-amount" type="text"></div>
+      <div class="field"><label for="l-offer">Your settlement offer ($)</label><input id="l-offer" type="text"></div>
+      <div class="field"><label for="l-late-date">Late payment date (goodwill)</label><input id="l-late-date" type="text"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="l-late-days">Days late</label><input id="l-late-days" type="text"></div>
+      <div class="field"><label for="l-reason">Reason (brief, honest)</label><input id="l-reason" type="text"></div>
+      <div class="field"><label for="l-ftc-no">FTC Identity Theft Report # (block letter)</label><input id="l-ftc-no" type="text"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="l-ftc-date">FTC report filed date</label><input id="l-ftc-date" type="text"></div>
+      <div class="field"><label for="l-details">Additional details (optional)</label><input id="l-details" type="text"></div>
+    </div>
+  </form>
+  <div class="btns">
+    <button class="btn ghost" id="btn-fill" type="button">Fill with sample details</button>
+    <button class="btn" id="btn-copy" type="button">Copy letter</button>
+    <button class="btn ghost" id="btn-print" type="button">Print letter</button>
+  </div>
+  <pre class="letter" id="letter-out"></pre>
+  <p class="note note-print">Never send originals — copies only. Certified mail, return receipt requested. Keep the receipt and the results letter for seven years. Credit repair companies may not charge advance fees under CROA (15 U.S.C. §1679).</p>
+
+  <div class="note" style="margin-top:1.4em">General credit education, not legal or financial advice. Truth about accurate information: under FCRA §611 a bureau must investigate and correct or delete inaccurate, incomplete or unverifiable information — accurate negative information stays until its reporting period ends (7 years; 10 for Chapter 7 bankruptcy). Bureau addresses change; use the address printed on your report. © 2027 KORENART PRESS · Single-user licence · PC · Tablet · Mobile Responsive · ∞ Lifetime Access.</div>
+<div data-mz-aff="auto"></div></main>
+<footer>KORENART PRESS · 2027 US Credit Score 800+, Debt Payoff &amp; Mortgage Mastery Kit · checked December 18, 2026 · works offline</footer>
+<div id="k-toast"></div>
+<script>window.__DEMO__ = {"cards": [{"name": "Everyday rewards card", "limit": 12000, "balance": 3100, "close_day": 18, "due_day": 12}, {"name": "Store card", "limit": 4000, "balance": 1900, "close_day": 5, "due_day": 28}, {"name": "Travel card", "limit": 8000, "balance": 600, "close_day": 25, "due_day": 19}, {"name": "Credit union card", "limit": 6000, "balance": 240, "close_day": 12, "due_day": 3}], "sample": {"l-name": "Jordan Carter", "l-address": "1420 Maple Street", "l-city": "Columbus", "l-state": "OH", "l-zip": "43215", "l-phone": "(614) 555-0142", "l-email": "jordan.carter@example.com", "l-recipient": "Equifax Information Services LLC", "l-recipient-address": "P.O. Box 740256, Atlanta, GA 30374", "l-creditor": "Example Bank / Everyday Rewards Card", "l-account": "•••• 4821", "l-report-date": "December 1, 2026", "l-report-no": "EQ-2026-118273", "l-field": "Payment status — November 2025", "l-report-says": "30 days past due", "l-correct": "Paid on time on November 18, 2025", "l-why": "The payment posted on November 18, 2025 from my checking account; a receipt is enclosed.", "l-requested": "Correct the November 2025 status to “paid as agreed”", "l-evidence": "a copy of the report page with the item circled and the November 2025 payment receipt", "l-amount": "$1,250", "l-offer": "$625", "l-late-date": "March 12, 2026", "l-late-days": "6", "l-reason": "a hospital stay", "l-ftc-no": "ITR-2026-009123", "l-ftc-date": "December 1, 2026", "l-details": ""}};
+window.__TEMPLATES__ = {"bureau": {"no": 1, "name": "Bureau dispute — inaccurate information (FCRA §611)", "statute": "15 U.S.C. §1681i", "when": "Use first when a report from Equifax, Experian or TransUnion shows an account, date, balance, status or inquiry that is wrong or that you do not recognize.", "gets": "A reinvestigation within 30 days (up to 45 days if you send more information during the period), written results within 5 business days after it ends, and a free copy of the revised report if anything changed.", "tip": "Dispute specific fields, one item per account, and attach your ID plus a redacted report page — not a letter that says 'everything is wrong'."}, "furnisher": {"no": 2, "name": "Direct dispute to the furnisher (FCRA §623)", "statute": "15 U.S.C. §1681s-2; Regulation V §1022.43", "when": "Use after the bureau confirms the info or when the creditor's own record is clearly wrong (a late payment that was on time, a balance on a closed account, a collection for a debt you settled).", "gets": "A 30-day investigation by the creditor and a written response. Furnishers must report corrections to the bureaus once they verify an error.", "tip": "A copy to the creditor is not a substitute for a bureau dispute — send both so the credit report itself changes."}, "validation": {"no": 3, "name": "Debt validation request (FDCPA §809)", "statute": "15 U.S.C. §1692g", "when": "Use within 30 days of a collector's first contact — a collection call, a letter or a new collection entry on your report. It asks the collector to prove the debt.", "gets": "The collector must verify the debt and mail evidence; it must stop collecting until it does. It does not, by itself, remove accurate information from a credit report.", "tip": "Send by certified mail, return receipt requested. Keep the receipt with a copy of the letter."}, "goodwill": {"no": 4, "name": "Goodwill deletion request (creditor or servicer)", "statute": "Not a legal right — a discretionary request", "when": "Use for a single, isolated mistake on an otherwise long, clean history — one 30-day late payment on a 5-year-old card, a medical bill that slipped through insurance.", "gets": "A courtesy adjustment if the creditor agrees; no obligation to say yes. Works best with a steady account history, a paid balance and a polite, short letter.", "tip": "Ask once. If the creditor says no, stop — repeated goodwill letters can hurt a relationship."}, "pfd": {"no": 5, "name": "Pay-for-delete offer (collection agency)", "statute": "Negotiated in writing — not a statutory right", "when": "Use when you have the cash to settle a collection and the agency will agree in advance to delete the tradeline after payment clears.", "gets": "Only what the agency agrees to in writing before you pay. Get the deal in writing, pay by a traceable method, and keep every document for seven years.", "tip": "Never pay first and ask later. If the agency will not put deletion in writing, a settled, $0 balance is still better than an open collection — and newer FICO models ignore paid collections."}, "identity": {"no": 6, "name": "Identity-theft block request (FCRA §605B)", "statute": "15 U.S.C. §1681c-2", "when": "Use when an account, inquiry or collection belongs to someone who stole your identity. File an FTC Identity Theft Report first (IdentityTheft.gov), then send this to each bureau.", "gets": "A block of the fraudulent information within 4 business days of a complete request, usually for 7 years (extended if you ask).", "tip": "Do not send this for a genuine account you regret opening — it is a fraud certificate, and filing a false report has consequences."}};</script>
+<script>/* engine + UI below */</script>
+<script>
+(function(){
+  'use strict';
+  function r1(x){ return Math.floor(x*10 + 0.5 + 1e-9)/10; }
+  function r2(x){ return Math.floor(x*100 + 0.5 + 1e-9)/100; }
+  function tier(pct){
+    if(pct <= 0.001) return 'zero';
+    if(pct < 10) return 'optimal';
+    if(pct < 30) return 'good';
+    if(pct < 50) return 'caution';
+    if(pct < 90) return 'high';
+    return 'severe';
+  }
+  function utilization(cards, target){
+    target = target || 0.09;
+    var tl = 0, tb = 0, rows = [];
+    for(var i=0;i<cards.length;i++){
+      var lim = +cards[i].limit || 0, bal = +cards[i].balance || 0;
+      tl += lim; tb += bal;
+      var u = lim > 0 ? bal/lim : 0;
+      var tbal = r2(lim * target);
+      rows.push({name:cards[i].name, limit:lim, balance:bal, util:r1(u*100), tier:tier(u*100),
+                 target_balance:tbal, pay_to_target:r2(Math.max(0, bal - tbal))});
+    }
+    var tu = tl > 0 ? tb/tl : 0;
+    return {cards:rows, total_limit:r2(tl), total_balance:r2(tb), total_util:r1(tu*100),
+            total_tier:tier(tu*100), target_total_balance:r2(tl*target),
+            pay_to_target_total:r2(Math.max(0, tb - tl*target))};
+  }
+  window.__engine = {utilization:utilization, tier:tier, r1:r1, r2:r2};
+
+  // ---------------------------------------------------------------- UI
+  var KEY = 'us_credit_util_kit_v1';
+  var DEMO = window.__DEMO__;
+  var state = {cards:[], form:{}, tpl:'bureau'};
+  function $(id){ return document.getElementById(id); }
+  function money(v, dec){ var d = dec === undefined ? 0 : dec;
+    return '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+  function esc(s){ return String(s === undefined || s === null ? '' : s); }
+
+  function load(){
+    try{ var raw = localStorage.getItem(KEY); if(raw){ var s = JSON.parse(raw);
+      if(s.cards && s.cards.length) state.cards = s.cards;
+      if(s.form) state.form = s.form;
+      if(s.tpl) state.tpl = s.tpl;
+    } }catch(e){}
+    if(!state.cards.length) state.cards = DEMO.cards.map(function(c){ return Object.assign({}, c); });
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({cards:state.cards, form:state.form, tpl:state.tpl})); }catch(e){}
+  }
+
+  function cardRow(c, i){
+    var row = document.createElement('div'); row.className = 'crow';
+    row.innerHTML = '<label class="fld"><span class="ml">Card</span><input class="c-name" aria-label="Card name" placeholder="Card name"></label>' +
+      '<label class="fld"><span class="ml">Limit $</span><input class="c-limit" type="number" min="0" step="100" inputmode="decimal" aria-label="Credit limit" placeholder="Limit $"></label>' +
+      '<label class="fld"><span class="ml">Balance $</span><input class="c-balance" type="number" min="0" step="10" inputmode="decimal" aria-label="Balance" placeholder="Balance $"></label>' +
+      '<label class="fld"><span class="ml">Statement close day (1–31)</span><input class="c-close" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Statement closing day" placeholder="Close day"></label>' +
+      '<label class="fld"><span class="ml">Due day (1–31)</span><input class="c-due" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Due day" placeholder="Due day"></label>' +
+      '<button class="rm" aria-label="Remove card">×</button>';
+    row.querySelector('.c-name').value = c.name || '';
+    row.querySelector('.c-limit').value = c.limit || '';
+    row.querySelector('.c-balance').value = c.balance || '';
+    row.querySelector('.c-close').value = c.close_day || '';
+    row.querySelector('.c-due').value = c.due_day || '';
+    row.querySelectorAll('input').forEach(function(inp){ inp.addEventListener('input', function(){ readCards(); recalc(); }); });
+    row.querySelector('.rm').addEventListener('click', function(){ readCards(); state.cards.splice(i,1); renderCards(); recalc(); });
+    return row;
+  }
+  function renderCards(){ var box = $('cards'); box.innerHTML = ''; state.cards.forEach(function(c,i){ box.appendChild(cardRow(c,i)); }); }
+  function readCards(){
+    var rows = document.querySelectorAll('#cards .crow');
+    state.cards = [].map.call(rows, function(r){
+      return {name: r.querySelector('.c-name').value.trim() || 'Card',
+              limit: parseFloat(r.querySelector('.c-limit').value) || 0,
+              balance: parseFloat(r.querySelector('.c-balance').value) || 0,
+              close_day: parseInt(r.querySelector('.c-close').value, 10) || 1,
+              due_day: parseInt(r.querySelector('.c-due').value, 10) || 1};
+    });
+  }
+
+  function nextDate(day){
+    var now = new Date(); now.setHours(0,0,0,0);
+    var d = new Date(now.getFullYear(), now.getMonth(), Math.min(Math.max(1, day), 28));
+    if(d < now) d = new Date(now.getFullYear(), now.getMonth()+1, Math.min(Math.max(1, day), 28));
+    return d;
+  }
+  function minusDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() - n); return x; }
+  function fmtDate(d){ return d.toLocaleDateString('en-US', {month:'short', day:'numeric'}); }
+  function fmtDateFull(d){ return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'}); }
+  var TIER_LABEL = {zero:'0% — no balance reported', optimal:'Optimal (1–9%)', good:'Good (10–29%)', caution:'Caution (30–49%)', high:'High (50–89%)', severe:'Severe (90%+)'};
+
+  function recalc(){
+    readCards();
+    var res = window.__engine.utilization(state.cards, 0.09);
+    $('u-total-util').textContent = res.total_util.toFixed(1) + '%';
+    $('u-total-tier').textContent = TIER_LABEL[res.total_tier];
+    $('u-total-limit').textContent = money(res.total_limit);
+    $('u-total-balance').textContent = money(res.total_balance);
+    $('u-pay-total').textContent = money(res.pay_to_target_total);
+    var bar = $('u-bar');
+    bar.className = 'utilbar ' + res.total_tier;
+    bar.firstElementChild.style.width = Math.min(100, res.total_util) + '%';
+    var rows = '', cals = [];
+    res.cards.forEach(function(c, i){
+      var close = nextDate(state.cards[i].close_day || 1);
+      var pay = minusDays(close, 3);
+      cals.push({pay:pay, close:close, card:c, i:i});
+      rows += '<div class="urow"><span><b>' + c.name + '</b> · ' + money(c.balance) + ' / ' + money(c.limit) +
+        ' · <span class="badge ' + c.tier + '">' + c.util.toFixed(1) + '% · ' + TIER_LABEL[c.tier].split(' ')[0] + '</span></span>' +
+        '<span class="r">' + (c.pay_to_target > 0 ? 'pay ' + money(c.pay_to_target) + ' → ' + money(c.target_balance) : 'at target') + '</span></div>';
+    });
+    $('u-rows').innerHTML = rows;
+    cals.sort(function(a,b){ return a.pay - b.pay; });
+    var cal = '';
+    cals.forEach(function(x){
+      cal += '<div class="cal"><b>' + fmtDate(x.pay) + '</b> — pay <b>' + x.card.name + '</b> down to ' +
+        money(x.card.target_balance) + ' (≤9% of ' + money(x.card.limit) + ')' +
+        (x.card.pay_to_target > 0 ? ' — pay <b>' + money(x.card.pay_to_target) + '</b>' : ' — already at target') +
+        '<br><span class="note">Statement closes ' + fmtDateFull(x.close) + ' → reports ' + x.card.util.toFixed(1) + '% now; pay by ' + fmtDate(x.pay) + ' to report ≤9%.</span></div>';
+    });
+    $('u-calendar').innerHTML = cal || '<p class="note">Add a card to build the calendar.</p>';
+    save();
+  }
+
+  // ---------------------------------------------------------------- letters
+  var TP = window.__TEMPLATES__;
+  function fval(id, fallback){ var el = $(id); var v = el ? el.value.trim() : ''; return v || fallback || ''; }
+  function readForm(){
+    var ids = ['l-name','l-address','l-city','l-state','l-zip','l-phone','l-email','l-date','l-recipient',
+               'l-recipient-address','l-creditor','l-account','l-report-date','l-report-no','l-field',
+               'l-report-says','l-correct','l-why','l-requested','l-evidence','l-amount','l-offer',
+               'l-late-date','l-late-days','l-reason','l-ftc-no','l-ftc-date','l-details'];
+    var f = {};
+    ids.forEach(function(id){ var el = $(id); f[id] = el ? el.value : ''; });
+    state.form = f;
+  }
+  function writeForm(){
+    var f = state.form || {};
+    Object.keys(f).forEach(function(id){ var el = $(id); if(el && f[id] !== undefined) el.value = f[id]; });
+  }
+  function todayStr(){ var d = new Date(); return d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}); }
+  function block(name, addr, city, st, zip, phone, email, date){
+    return [name, addr, (city + (city && st ? ', ' : '') + st + (zip ? ' ' + zip : '')).trim(), [phone, email].filter(Boolean).join(' · '), date].filter(function(x){ return x !== ''; }).join('\n');
+  }
+  function letter(tpl, f){
+    var name = f['l-name'] || '[Your full name]', addr = f['l-address'] || '[Street address]';
+    var city = f['l-city'] || '[City]', st = f['l-state'] || '[State]', zip = f['l-zip'] || '[ZIP]';
+    var phone = f['l-phone'] || '[Phone]', email = f['l-email'] || '[Email]';
+    var date = f['l-date'] || todayStr();
+    var head = block(name, addr, city, st, zip, phone, email, date);
+    var recipient = (f['l-recipient'] || '[Recipient]') + (f['l-recipient-address'] ? '\n' + f['l-recipient-address'] : '');
+    var creditor = f['l-creditor'] || '[Creditor name]';
+    var acct = f['l-account'] || '[account number as shown]';
+    var details = f['l-details'] ? '\nAdditional details: ' + f['l-details'] + '\n' : '';
+    if(tpl === 'bureau'){
+      return head + '\n\n' + recipient + '\n\nRe: Dispute of inaccurate information — FCRA §611, 15 U.S.C. §1681i\nReport date: ' + (f['l-report-date'] || '[date]') + '   Report number: ' + (f['l-report-no'] || '[number]') + '\n\nTo the Dispute Department:\n\nI am writing to dispute the following information in my credit file, which I believe is inaccurate.\n\nAccount / item: ' + creditor + ' — ' + acct + '\nField disputed: ' + (f['l-field'] || '[balance / date opened / payment status / date of first delinquency / inquiry / duplicate account]') + '\nWhat the report says: “' + (f['l-report-says'] || '[quote the entry exactly]') + '”\nWhat is correct: ' + (f['l-correct'] || '[state the correct fact]') + '\nWhy it is wrong: ' + (f['l-why'] || '[e.g., I paid this account in full on March 4, 2026; a receipt is enclosed.]') + '\nCorrection requested: ' + (f['l-requested'] || '[update the balance to $0 and the status to paid as agreed / delete this tradeline / correct the date]') + '\n' + details + '\nEnclosed: a copy of my government-issued photo ID; ' + (f['l-evidence'] || '[a copy of the report page with the item circled, and supporting proof]') + '.\n\nPlease complete your reinvestigation within 30 days of receiving this letter (45 days if additional information is provided) as required by FCRA §611, notify me of the results in writing, and send me a free copy of my revised report if any information is changed. If this item is verified, please also tell me the method of verification under FCRA §611(a)(7).\n\nSincerely,\n' + name;
+    }
+    if(tpl === 'furnisher'){
+      return head + '\n\n' + recipient + '\n\nRe: Direct dispute under FCRA §623 (15 U.S.C. §1681s-2) and Regulation V §1022.43\nAccount number: ' + acct + '\n\nTo the Dispute Department:\n\nI dispute the accuracy of the information you furnished to ' + (f['l-recipient'] || '[Equifax / Experian / TransUnion]') + ' about the account referenced above.\n\nInformation you reported: ' + (f['l-report-says'] || '[balance / payment status / date opened / date of first delinquency — quote it]') + '\nWhy it is inaccurate: ' + (f['l-why'] || '[specific facts and dates]') + '\nThe correct information: ' + (f['l-correct'] || '[state the correct fact]') + '\nEvidence enclosed: ' + (f['l-evidence'] || '[receipt, statement, settlement letter, paid-in-full letter]') + '\n' + details + '\nPlease conduct an investigation within 30 days of receiving this letter (37 days if I provide additional information during the investigation), correct any information you determine is inaccurate, and update the information you furnished to each consumer reporting agency. Please send me written notice of the results and of any changes made, as required by Regulation V §1022.43(e). If you cannot verify the accuracy of the information, please delete the tradeline from my credit files.\n\nSincerely,\n' + name;
+    }
+    if(tpl === 'validation'){
+      return head + '\n\n' + recipient + '\n\nRe: Validation of debt — FDCPA §809, 15 U.S.C. §1692g\nAccount number: ' + acct + '\n\nTo ' + recipient.split('\n')[0] + ':\n\nI am writing within 30 days of receiving your communication to dispute the validity of this debt and to request verification.\n\nPlease mail me the following:\n1. The amount of the debt' + (f['l-amount'] ? ' (' + f['l-amount'] + ')' : '') + ' and an itemization of the principal, interest, and fees;\n2. The name and address of the original creditor;\n3. Proof that your company owns the debt or is authorized to collect it (a copy of the assignment or purchase agreement);\n4. A copy of the last statement, the signed agreement, or a judgment supporting the debt;\n5. The date of first delinquency and the date of last payment;\n6. Your license or registration number if your state requires one; and\n7. How the amount was calculated.\n' + details + '\nPlease cease all collection activity, including any credit reporting or updates to the credit bureaus, until you have mailed me the verification requested. This letter is not an acknowledgment that I owe the debt and is not a promise to pay. Please communicate with me only in writing at the address above.\n\nSincerely,\n' + name;
+    }
+    if(tpl === 'goodwill'){
+      return head + '\n\n' + recipient + '\n\nRe: Goodwill adjustment request — Account ending ' + (acct.length > 4 ? acct.slice(-4) : acct) + '\n\nDear Customer Relations Team:\n\nI am writing to request a one-time goodwill adjustment on my account ending ' + (acct.length > 4 ? acct.slice(-4) : acct) + '.\n\nOn ' + (f['l-late-date'] || '[date]') + ', my payment was ' + (f['l-late-days'] || '[number of days]') + ' late because ' + (f['l-reason'] || '[brief, honest reason]') + '. It was an isolated event on an account I have held since ' + (f['l-field'] || '[year]') + ', with a current balance of ' + (f['l-amount'] || '[$ amount]') + '. The account is now current and enrolled in automatic payments.\n' + details + '\nI am not asking you to remove an accurate balance or to change anything about the account’s history other than this single late payment mark. If your policy allows, I would be grateful if you would remove that one late payment as a courtesy and update the account with all three credit reporting agencies.\n\nI understand this is entirely at your discretion. Thank you for considering the request.\n\nSincerely,\n' + name;
+    }
+    if(tpl === 'pfd'){
+      return head + '\n\n' + recipient + '\n\nRe: Settlement offer with deletion request — Account ' + acct + ', reported balance ' + (f['l-amount'] || '[$ amount]') + '\n\nTo ' + recipient.split('\n')[0] + ':\n\nWithout admitting liability, I am willing to resolve the account referenced above. I propose to pay ' + (f['l-offer'] || '[$ offer amount]') + ' as full and final settlement, on the following conditions, which would be part of our written agreement:\n\n1. Within 30 days after your receipt of the funds, you will delete the above tradeline from my credit files with Equifax, Experian, and TransUnion (or request its deletion from each) and will not furnish, verify, or reinsert the account;\n2. The account will be reported with a $0 balance and marked as settled/paid in full;\n3. You will cease all collection activity on this account.\n' + details + '\nPlease send me a written settlement agreement confirming these terms before any payment is made. Upon receipt of that written agreement, I will send ' + (f['l-offer'] || '[$ offer amount]') + ' by cashier’s check or money order within 10 business days. If you cannot agree to these terms in writing, I am still open to discussing a payment arrangement.\n\nThis letter is a proposal only. It is not an acknowledgment that the debt is valid and is not a promise to pay.\n\nSincerely,\n' + name;
+    }
+    // identity theft block
+    return head + '\n\n' + recipient + '\n\nRe: Request to block fraudulent information — FCRA §605B, 15 U.S.C. §1681c-2\nIdentity Theft Report: FTC IdentityTheft.gov, filed ' + (f['l-ftc-date'] || '[date]') + ', report number ' + (f['l-ftc-no'] || '[number]') + '\n\nTo the Fraud Department:\n\nI am a victim of identity theft. Enclosed is a copy of my FTC Identity Theft Report filed on ' + (f['l-ftc-date'] || '[date]') + ', along with a copy of my government-issued photo identification and proof of my current address.\n\nThe following information in my credit file resulted from identity theft and is not mine:\n' + creditor + ' — ' + acct + (f['l-report-says'] ? ' — ' + f['l-report-says'] : '') + '\n' + details + '\nUnder FCRA §605B, please block this information from my credit file within 4 business days of receiving this complete request. Please confirm in writing that the block is in place, that the fraudulent information will not be reported or reinserted, and send me a copy of my revised report. I request the block for seven years and an extension if available.\n\nPlease also place an extended fraud alert and a security freeze on my credit file.\n\nSincerely,\n' + name;
+  }
+  function renderLetter(){
+    readForm();
+    state.tpl = $('tpl').value;
+    var txt = letter(state.tpl, state.form);
+    $('letter-out').textContent = txt;
+    var meta = TP[state.tpl];
+    $('tpl-when').textContent = meta.when;
+    $('tpl-statute').textContent = meta.statute;
+    $('tpl-gets').textContent = meta.gets;
+    $('tpl-tip').textContent = meta.tip;
+    save();
+    if(window.__kit) window.__kit.lastLetter = txt;
+    return txt;
+  }
+  function fillSample(){
+    var D = DEMO.sample;
+    Object.keys(D).forEach(function(id){ var el = $(id); if(el) el.value = D[id]; });
+    renderLetter();
+  }
+
+  function init(){
+    load();
+    renderCards();
+    $('btn-add-card').addEventListener('click', function(){ readCards();
+      state.cards.push({name:'New card', limit:5000, balance:1000, close_day:15, due_day:8}); renderCards(); recalc(); });
+    $('btn-demo-cards').addEventListener('click', function(){
+      state.cards = DEMO.cards.map(function(c){ return Object.assign({}, c); }); renderCards(); recalc(); });
+    recalc();
+
+    $('tpl').value = state.tpl || 'bureau';
+    writeForm();
+    if(!state.form || !state.form['l-name']){ $('l-date').value = todayStr(); }
+    $('tpl').addEventListener('change', renderLetter);
+    document.querySelectorAll('#letter-form input, #letter-form textarea').forEach(function(el){
+      el.addEventListener('input', renderLetter);
+    });
+    $('btn-fill').addEventListener('click', fillSample);
+    $('btn-copy').addEventListener('click', function(){
+      var txt = $('letter-out').textContent;
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast('Letter copied'); }, function(){ toast('Select and copy the letter'); }); }
+      else { toast('Select and copy the letter'); }
+    });
+    $('btn-print').addEventListener('click', function(){ window.print(); });
+    window.__kit = {state:state, utilization:window.__engine.utilization, letter:letter, renderLetter:renderLetter, recalc:recalc, lastLetter:''};
+    renderLetter();
+  }
+  function toast(msg){ var t = $('k-toast'); if(!t) return; t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 1500); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+(function(){
+  var sel = document.getElementById('tpl');
+  var tabs = document.getElementById('tpl-tabs');
+  var keys = [['bureau','Bureau §611'],['furnisher','Furnisher §623'],['validation','Debt validation'],['goodwill','Goodwill'],['pfd','Pay-for-delete'],['identity','Identity theft §605B']];
+  keys.forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.dataset.k=k[0]; b.textContent=k[1];
+    b.addEventListener('click', function(){ sel.value=k[0]; sel.dispatchEvent(new Event('change')); syncTabs(); });
+    tabs.appendChild(b);
+  });
+  function syncTabs(){ [].forEach.call(tabs.children, function(b){ b.classList.toggle('on', b.dataset.k===sel.value); }); }
+  sel.addEventListener('change', syncTabs);
+  syncTabs();
+  window.__syncTabs = syncTabs;
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219f" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219e" defer></script>
+</body>
+</html>

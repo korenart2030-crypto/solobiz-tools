@@ -8,11 +8,13 @@
        · 도구·체험판 /read/{slug}/*.html · /store/trial/* : 헤더/툴바 바로 아래, 도구 영역 시작 직전
      · 피클 초대 강조 배너 : 상단 노출형 바로 밑 [data-mz-pickle] — KO·EN·JA 전용, ZH 절대 미표시
      · 40% 파트너 링크 : 하단 제휴 광고 아래 / 리더 끝 블록 안 [data-mz-partner]
-   · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 그 외=Amazon(solobiztools-20)
+   · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 일본어=Amazon.co.jp(korenart-22),
+       영어=Amazon.com(solobiztools-20) + 영국 보조 링크 Amazon.co.uk(korenart-21), 중문=Amazon.com(solobiztools-20)
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html · 무료 도구/체험판·/store/free/ 에 자동 렌더
-   · 미리보기 잠금 : /read/{slug}/index.html 앞 20% 무료 → 이후 잠금 모달 + 바로 구매
+   · 미리보기 잠금 : /read/{slug}/index.html 앞 10%(최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
+       → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
        · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
    설정은 assets/js/monetize-config.js 한 곳에서만 바꿉니다.
@@ -308,7 +310,24 @@
     ".mz-freead{max-width:780px;margin:14px auto 16px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
     ".mz-freead ins{display:block}",
     ".mz-freead .mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
-    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead{display:none !important}}",
+    /* 앞 10% 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
+    ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
+    ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
+    ".mz-progress button.mz-progress__open{display:inline;background:none;border:none;padding:0;margin:0;color:#C2410C !important;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer}",
+    ".mz-progress__track{position:relative;max-width:820px;height:7px;margin:0 auto;border-radius:999px;background:#EADFC4;overflow:hidden}",
+    ".mz-progress__fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#E0480B);transition:width .2s}",
+    ".mz-progress__lock{position:absolute;top:-2px;bottom:-2px;width:2px;background:#9A3412;left:10%}",
+    ".mz-progress__now{max-width:820px;margin:4px auto 0;font-size:11.5px;font-weight:700;color:#8A6A35}",
+    "body.dark .mz-progress,[data-theme='dark'] .mz-progress{background:#2A2011;border-color:#6B5227;color:#F6DFAE}",
+    "body.dark .mz-progress__now,[data-theme='dark'] .mz-progress__now{color:#D8BC86}",
+    "body.dark .mz-progress__track,[data-theme='dark'] .mz-progress__track{background:#4A3B1C}",
+    "body.dark .mz-progress button.mz-progress__open,[data-theme='dark'] .mz-progress button.mz-progress__open{color:#FFB37A !important}",
+    /* 구독 패스 링크 — 잠금 모달·인라인 게이트의 단건 구매 아래 */
+    ".mz-gate a.mz-gate__pass{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1.5px solid #1D4ED8;background:#EEF4FF;color:#1E3A5F !important;font-weight:900;font-size:13.5px;text-decoration:none !important;margin:0 0 10px}",
+    ".mz-gate a.mz-gate__pass:hover{background:#DFEAFF}",
+    ".mz-gate-inline a.mz-gate__pass{display:block;max-width:360px;margin:10px auto 0;padding:9px 14px;border-radius:11px;border:1.5px solid #1D4ED8;background:#EEF4FF;color:#1E3A5F !important;font-weight:900;font-size:13px;text-decoration:none !important}",
+    "body.dark .mz-gate a.mz-gate__pass,[data-theme='dark'] .mz-gate a.mz-gate__pass,body.dark .mz-gate-inline a.mz-gate__pass,[data-theme='dark'] .mz-gate-inline a.mz-gate__pass{background:#1B2A44;color:#CFE0FF !important;border-color:#7FA8F0}",
+    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead,.mz-progress{display:none !important}}",
     "@media (max-width:520px){.mz-pickle{font-size:12.5px;padding:10px 12px;gap:6px 10px}.mz-pickle a.mz-pickle__cta{font-size:12.5px;padding:6px 12px}.mz-trialnote{font-size:12px;padding:9px 11px}.mz-partner{font-size:11.5px}}",
     "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
@@ -699,25 +718,31 @@
     var cAf = ((M.coupang || {}).afId || "").trim();
     var usTag = ((M.amazon || {}).usTag || "").trim();
     var jpTag = ((M.amazon || {}).jpTag || "").trim();
+    var ukTag = ((M.amazon || {}).ukTag || "").trim();
 
     items.forEach(function (it) {
       if (!it || !it.q) return;
-      var url, paid = false, store;
+      var url, paid = false, store, ukUrl = null;
       if (lang === "ko") {
         url = "https://www.coupang.com/np/search?q=" + encodeURIComponent(it.q);
         if (/^AF[0-9A-Za-z]+$/.test(cAf)) { url += "&lptag=" + encodeURIComponent(cAf); paid = true; }
         store = "쿠팡";
       } else if (lang === "ja" && jpTag) {
+        /* 일본어 페이지: 미국 amazon.com 대신 일본 amazon.co.jp + 일본어 검색어 + tag=korenart-22 */
         url = "https://www.amazon.co.jp/s?k=" + encodeURIComponent(it.q);
         url += "&tag=" + encodeURIComponent(jpTag); paid = true;
         store = "Amazon.co.jp";
       } else {
-        /* 일본어(jpTag)가 비어 있으면 글로벌 Amazon.com + usTag(solobiztools-20)로 연결 — 한국어 외 전 언어 공통 */
+        /* 영어·중문(그리고 jpTag 미설정 시 일본어): 글로벌 Amazon.com + usTag(solobiztools-20) */
         url = "https://www.amazon.com/s?k=" + encodeURIComponent(it.q);
         if (usTag) { url += "&tag=" + encodeURIComponent(usTag); paid = true; }
         store = "Amazon.com";
+        /* 영어 페이지: 영국 독자용 보조 링크 1개(같은 검색어 → amazon.co.uk + tag=korenart-21)를 함께 답니다 */
+        if (lang === "en" && ukTag) {
+          ukUrl = "https://www.amazon.co.uk/s?k=" + encodeURIComponent(it.q) + "&tag=" + encodeURIComponent(ukTag);
+        }
       }
-      out.push({ label: it.label, url: url, paid: paid, store: store });
+      out.push({ label: it.label, url: url, paid: paid, store: store, ukUrl: ukUrl });
     });
     return out;
   }
@@ -802,8 +827,8 @@
     var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦" };
     var notes = {
       ko: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-      en: "As an Amazon Associate we earn from qualifying purchases.",
-      ja: "Amazonのアソシエイトとして、適格販売により収入を得ています。",
+      en: "As an Amazon Associate we earn from qualifying purchases. (Amazon.com · Amazon.co.uk)",
+      ja: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。",
       zh: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。"
     };
     var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具" };
@@ -833,6 +858,20 @@
         row.appendChild(a);
       }
       links.forEach(function (l) { addLink(l.label, l.url, l.paid, l.store); });
+      /* 영어 페이지: 영국 독자용 보조 링크 1개 — amazon.co.uk + tag=korenart-21 */
+      if (C.lang === "en") {
+        var ukHref = null;
+        for (var ui = 0; ui < links.length; ui++) { if (links[ui].ukUrl) { ukHref = links[ui].ukUrl; break; } }
+        if (ukHref) {
+          var ua = document.createElement("a");
+          ua.href = ukHref; ua.target = "_blank"; ua.rel = "noopener sponsored";
+          ua.className = "mz-aff__cta mz-aff__cta--uk";
+          ua.textContent = "🇬🇧 UK readers: Amazon.co.uk ↗";
+          ua.title = "Amazon.co.uk (UK)";
+          payCount++;
+          row.appendChild(ua);
+        }
+      }
       refs.forEach(function (r) {
         addLink((r.label || "Tool") + " (" + (refWord[C.lang] || "tool") + ")", r.url, true, "");
       });
@@ -1028,21 +1067,23 @@
   }
 
   /* ============================================================
-     5. 웹 바로보기 20% 미리보기 잠금 + 결제 CTA
+     5. 웹 바로보기 앞 10% 미리보기 잠금 + 상단 진행 바 + 결제 CTA
      ============================================================ */
   var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
   var UNLOCK_KEY = "korenart_unlock_v1";
+  var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
   var CHECKOUT = null;
   var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
                observer: null, panelObserver: null, afterClose: null, onUnlock: null, initY: 0 };
 
   var GATE_TXT = {
     ko: {
-      badge: "🔒 무료 미리보기 20%",
+      badge: "🔒 무료 미리보기 {p}%",
       title: "무료 미리보기가 끝났어요!",
-      sub: "전체 본문·PDF·EPUB·도구 평생 소장",
+      sub: "전체 본문·PDF·EPUB·도구 평생 소장 · 광고 없음",
       buy: "바로 구매하기",
-      note: "결제 즉시 전체 열람 · 1회 결제 평생 소장",
+      note: "결제 즉시 전체 열람 · 1회 결제 평생 소장 · 광고 없음",
+      pass: "💎 구독 패스로 전권 열기 — 연 $39 · 월 $6.99",
       store: "상품 상세 보기",
       unlockLabel: "이미 구매하셨나요?",
       placeholder: "구매 코드 입력 (예: KORENART2027)",
@@ -1052,11 +1093,12 @@
       ok: "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
     },
     en: {
-      badge: "🔒 Free preview 20%",
+      badge: "🔒 Free preview {p}%",
       title: "You've reached the end of the free preview!",
-      sub: "Get the full book, PDF, EPUB and tools — yours forever",
+      sub: "Get the full book, PDF, EPUB and tools — yours forever · Ad-free",
       buy: "Buy Now",
-      note: "Instant full access · one-time payment · lifetime ownership",
+      note: "Instant full access · one-time payment · lifetime ownership · Ad-free",
+      pass: "💎 Open every title with the All-Access Pass — $39/yr · $6.99/mo",
       store: "View product page",
       unlockLabel: "Already purchased?",
       placeholder: "Enter your code (e.g. KORENART2027)",
@@ -1066,11 +1108,12 @@
       ok: "Unlocked — the full content is now available."
     },
     ja: {
-      badge: "🔒 無料プレビュー 20%",
+      badge: "🔒 無料プレビュー {p}%",
       title: "無料プレビューはここまでです！",
-      sub: "本編・PDF・EPUB・ツールを永久保存",
+      sub: "本編・PDF・EPUB・ツールを永久保存 · 広告なし",
       buy: "今すぐ購入",
-      note: "決済後すぐに全文閲覧 · 買い切り・永久保存",
+      note: "決済後すぐに全文閲覧 · 買い切り・永久保存 · 広告なし",
+      pass: "💎 全アクセスパスで全巻を開く — 年$39・月$6.99",
       store: "商品ページを見る",
       unlockLabel: "すでに購入済みですか？",
       placeholder: "購入コードを入力（例: KORENART2027）",
@@ -1080,11 +1123,12 @@
       ok: "ロックを解除しました — 全文を閲覧できます。"
     },
     zh: {
-      badge: "🔒 免費試閱 20%",
+      badge: "🔒 免費試閱 {p}%",
       title: "免費試閱到此結束！",
-      sub: "完整正文・PDF・EPUB・工具 永久保存",
+      sub: "完整正文・PDF・EPUB・工具 永久保存 · 無廣告",
       buy: "立即購買",
-      note: "付款後立即完整閱讀 · 一次付費・永久保存",
+      note: "付款後立即完整閱讀 · 一次付費・永久保存 · 無廣告",
+      pass: "💎 用全站通行證打開全部作品 — 年 $39 · 月 $6.99",
       store: "查看商品頁面",
       unlockLabel: "已經購買過了？",
       placeholder: "輸入購買代碼（例如 KORENART2027）",
@@ -1179,6 +1223,7 @@
       '<p class="mz-gate__sub"></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<p class="mz-gate__note"></p>' +
+      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
@@ -1196,13 +1241,16 @@
     if (!g) return;
     var t = gateTexts();
     var info = productInfo();
-    g.querySelector(".mz-gate__badge").textContent = t.badge;
+    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 10;
+    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 10));
     g.querySelector(".mz-gate__title").textContent = t.title;
     g.querySelector(".mz-gate__sub").textContent = t.sub;
     var buy = g.querySelector(".mz-gate__buy");
     buy.textContent = t.buy + (info.price ? " — " + info.price : "");
     if (info.url) buy.href = info.url;
     g.querySelector(".mz-gate__note").textContent = t.note;
+    var passEl = g.querySelector(".mz-gate__pass");
+    if (passEl) { passEl.href = PASS_URL; passEl.textContent = t.pass; }
     var store = g.querySelector(".mz-gate__store");
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
@@ -1275,10 +1323,86 @@
 
   function previewLimit(total) {
     if (total <= 2) return total;
-    var l = Math.ceil(total * 0.2);
-    if (l < 3) l = 3;
+    /* 앞 10% 무료 미리보기 — 최소 2장, 마지막 1장은 항상 잠금으로 남긴다 */
+    var l = Math.round(total * 0.1);
+    if (l < 2) l = 2;
     if (l > total - 1) l = total - 1;
     return l;
+  }
+
+  /* ---------- 5a. 앞 10% 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
+  var PROGRESS_TXT = {
+    ko: { pre: "📖 전체 {N}장 중 앞 {K}장(약 {P}%) 무료 미리보기 중 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
+    en: { pre: "📖 Free preview: pages 1–{K} of {N} (about {P}%) · Open the remaining {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
+    ja: { pre: "📖 全{N}章のうち先頭{K}章（約{P}%）無料プレビュー中 · 残り{R}%は", open: "広告なしで読む →", now: "現在 {C}/{N}章 · 全体の {Q}%" },
+    zh: { pre: "📖 全{N}章中前{K}章（約{P}%）免費試閱 · 其餘{R}%", open: "無廣告閱讀 →", now: "目前 {C}/{N}章 · 全書的 {Q}%" }
+  };
+  function mountProgress(total, limit, getCur) {
+    if (C.page !== "read" || C.free) return;
+    if (!total || total < 2 || !limit) return;
+    if (document.querySelector("[data-mz-progress]")) return;
+    var lang = shareLang();
+    var tx = PROGRESS_TXT[lang] || PROGRESS_TXT.ko;
+    var pct = Math.round((limit / total) * 100);
+    if (pct > 99) pct = 99;
+    if (pct < 1) pct = 1;
+    var rest = 100 - pct;
+    function fill(s) {
+      return String(s).replace(/\{N\}/g, total).replace(/\{K\}/g, limit).replace(/\{P\}/g, pct).replace(/\{R\}/g, rest);
+    }
+    var bar = text("div", "mz-progress");
+    bar.setAttribute("data-mz-progress", "1");
+    bar.innerHTML = '<div class="mz-progress__msg"><span class="mz-progress__pre"></span><button type="button" class="mz-progress__open"></button></div>' +
+      '<div class="mz-progress__track"><span class="mz-progress__fill"></span><span class="mz-progress__lock"></span></div>' +
+      '<div class="mz-progress__now"></div>';
+    bar.querySelector(".mz-progress__pre").textContent = fill(tx.pre);
+    bar.querySelector(".mz-progress__open").textContent = tx.open;
+    bar.querySelector(".mz-progress__open").addEventListener("click", function () { openGate(); });
+    bar.querySelector(".mz-progress__lock").style.left = Math.min(99, Math.max(1, pct)) + "%";
+
+    var topbar = document.querySelector(".topbar, header.top, header.topbar");
+    if (topbar && topbar.parentNode) topbar.parentNode.insertBefore(bar, topbar.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
+    function pin() {
+      var h = 0;
+      if (topbar && topbar.getBoundingClientRect) h = Math.round(topbar.getBoundingClientRect().height);
+      bar.style.top = (h > 0 && h < 220) ? h + "px" : "0px";
+    }
+    pin();
+
+    var fillEl = bar.querySelector(".mz-progress__fill");
+    var nowEl = bar.querySelector(".mz-progress__now");
+    var lastC = -1;
+    function upd() {
+      if (GATE.unlocked) return;
+      var cur = 0;
+      try { cur = getCur(); } catch (e) { cur = 0; }
+      if (cur == null || isNaN(cur) || cur < 0) cur = 0;
+      var shown = Math.min(total, Math.floor(cur) + 1);
+      if (shown === lastC) return;
+      lastC = shown;
+      var q = Math.round((shown / total) * 100);
+      if (q > 100) q = 100;
+      fillEl.style.width = Math.min(100, Math.round((shown / total) * 100)) + "%";
+      nowEl.textContent = String(tx.now).replace(/\{C\}/g, shown).replace(/\{N\}/g, total).replace(/\{Q\}/g, q);
+    }
+    upd();
+    if (window.MutationObserver) {
+      try {
+        var pmo = new MutationObserver(upd);
+        pmo.observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true });
+      } catch (e) {}
+    }
+    var raf = null;
+    window.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = setTimeout(function () { raf = null; upd(); }, 60);
+    }, { passive: true });
+    window.addEventListener("resize", function () { pin(); upd(); });
+    GATE.onUnlock = function () {
+      var b = document.querySelector("[data-mz-progress]");
+      if (b && b.parentNode) b.parentNode.removeChild(b);
+    };
   }
 
   function makeInlineGate() {
@@ -1287,12 +1411,15 @@
     var box = text("div", "mz-gate-inline");
     box.innerHTML = '<b></b><p></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
+      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
       '<br><button type="button" class="mz-gate__unlocklink"></button>';
     box.querySelector("b").textContent = t.title;
     box.querySelector("p").textContent = t.sub;
     var a = box.querySelector("a.mz-gate__buy");
     a.textContent = t.buy + (info.price ? " — " + info.price : "");
     if (info.url) a.href = info.url;
+    var pa = box.querySelector("a.mz-gate__pass");
+    if (pa) { pa.href = PASS_URL; pa.textContent = t.pass; }
     var ub = box.querySelector("button.mz-gate__unlocklink");
     ub.textContent = t.unlockLabel;
     ub.addEventListener("click", function () { openGate(); });
@@ -1337,6 +1464,7 @@
       for (var k = 0; k < total; k++) if (units[k].classList.contains(cls)) return k;
       return -1;
     }
+    mountProgress(total, limit, activeIndex);
     function revertToAllowed() {
       var target = limit - 1;
       if (typeof window.show === "function") { try { window.show(target, true); return; } catch (e) {} }
@@ -1433,6 +1561,15 @@
     var limit = previewLimit(total);
     GATE.total = total; GATE.limit = limit;
     for (var i = limit; i < total; i++) units[i].classList.add("mz-off");
+    mountProgress(total, limit, function () {
+      var mid = window.scrollY + window.innerHeight * 0.4;
+      var cur = 0;
+      for (var k = 0; k < total; k++) {
+        if (units[k].offsetParent === null) continue;
+        if (units[k].offsetTop <= mid) cur = k;
+      }
+      return cur;
+    });
     var firstLocked = units[limit];
     var inline = makeInlineGate();
     if (firstLocked && firstLocked.parentNode) firstLocked.parentNode.insertBefore(inline, firstLocked);
@@ -1501,6 +1638,16 @@
     var h2s = U.h2s, total = h2s.length;
     var limit = previewLimit(total);
     GATE.total = total; GATE.limit = limit;
+    mountProgress(total, limit, function () {
+      var mid = window.scrollY + window.innerHeight * 0.4;
+      var cur = 0;
+      for (var k = 0; k < total; k++) {
+        var el = h2s[k];
+        if (el.offsetParent === null) continue;
+        if ((el.getBoundingClientRect().top + window.scrollY) <= mid) cur = k;
+      }
+      return cur;
+    });
     var firstHidden = null;
     for (var i = limit; i < total; i++) {
       var h = h2s[i];
@@ -1528,7 +1675,7 @@
     var panels = DATA.panels || [];
     var total = panels.length;
     if (!total) return;
-    var limit = previewLimit(total);   /* 컷 20% (70컷 → 14컷 = 1~2화) */
+    var limit = previewLimit(total);   /* 컷 10% (70컷 → 7컷) */
     GATE.total = total; GATE.limit = limit;
 
     /* 에피소드 첫 컷 인덱스 */
@@ -1629,6 +1776,7 @@
     }
 
     /* 다음 버튼·키보드·에피소드 선택 가로채기 */
+    mountProgress(total, limit, currentIdx);
     function blockIfAtEnd(step) {
       if (GATE.unlocked || GATE.modalOpen) return false;
       var cur = currentIdx();
