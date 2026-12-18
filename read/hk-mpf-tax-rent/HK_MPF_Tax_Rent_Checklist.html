@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40 項檢查表｜2027 香港上班族完全實戰手冊（MPF・薪俸稅・租屋）</title>
+<meta name="description" content="香港上班族 40 項檢查表：MPF 10 項、薪俸稅 15 項、租屋 15 項。可離線勾選、自動保存進度、重設。">
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--rule:#D8D0BF;--red:#A6321F;--paper:#FDFBF6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;line-height:1.75;word-break:normal;overflow-wrap:anywhere}
+header{background:#0B2A31;color:#F7F2E4;padding:22px 16px 18px}
+header .k{font-family:'Noto Sans TC',sans-serif;font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-family:'Noto Sans TC',sans-serif;font-size:21px;line-height:1.35;margin:8px 0 4px}
+header p{margin:0;font-size:12.5px;color:#D9D2C2}
+main{max-width:860px;margin:0 auto;padding:16px 14px 80px}
+.summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:14px 0}
+.summary .big{font-family:'Noto Sans TC',sans-serif;font-size:20px;font-weight:900;color:var(--forest)}
+.summary .lab{font-size:12px;color:var(--muted)}
+.progress{flex:1 1 160px;height:9px;border-radius:99px;background:#EADFC4;overflow:hidden;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1D5B4C,#B4813A);transition:width .2s}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tab{font-family:'Noto Sans TC',sans-serif;border:1px solid var(--rule);background:#fff;color:var(--forest);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.tab.on{background:var(--forest);color:#F7F2E4;border-color:var(--forest)}
+.panel{display:none}
+.panel.on{display:block}
+.panel h2{font-family:'Noto Sans TC',sans-serif;font-size:17px;color:var(--forest);border-bottom:2px solid var(--forest);padding-bottom:.3em;margin:14px 0 10px}
+.items{list-style:none;margin:0;padding:0;counter-reset:c}
+.items li{counter-increment:c;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:1.6}
+.items input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;border:2px solid var(--gold);border-radius:6px;margin:2px 0 0;cursor:pointer;position:relative;background:#FFFDF7}
+.items input[type=checkbox]:checked{background:var(--forest);border-color:var(--forest)}
+.items input[type=checkbox]:checked::after{content:"✓";position:absolute;left:4px;top:-2px;color:#fff;font-size:15px;font-weight:900}
+.items label{flex:1;cursor:pointer}
+.items li:has(input:checked){background:#F1F6F3}
+.items li:has(input:checked) label{color:var(--muted);text-decoration:line-through}
+.items li::before{content:counter(c);font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:900;color:var(--gold);min-width:18px;padding-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button.btn{font-family:'Noto Sans TC',sans-serif;border:1px solid var(--forest);background:var(--forest);color:#F7F2E4;border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:800;cursor:pointer}
+button.btn.ghost{background:#fff;color:var(--forest)}
+.note{font-size:12px;color:var(--muted)}
+footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+@media(max-width:520px){header h1{font-size:18px}.items li{font-size:13.8px;padding:9px 10px}.summary .big{font-size:18px}}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #000}.tabs,.actions,.progress,.summary{display:none}.panel{display:block!important;page-break-inside:auto}.items li{page-break-inside:avoid}}
+</style><link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261219f"></head><body>
+<header>
+<div class="k">KORENART PRESS · 2027 香港上班族完全實戰手冊</div>
+<h1>40 項檢查表：MPF・薪俸稅・租屋</h1>
+<p>可離線使用；勾選進度只儲存在你的瀏覽器（localStorage）。建議每次只做一個部分。</p>
+</header>
+<main><div data-mz-ad="top-slim"></div>
+<div class="summary">
+<div><div class="big" id="total">0 / 40</div><div class="lab">總進度</div></div>
+<div><div class="big" id="cur">0 / 10</div><div class="lab" id="curlab">MPF</div></div>
+<div class="progress"><span id="bar"></span></div>
+</div>
+<div class="tabs" id="tabs">
+<button class="tab on" data-tab="mpf">MPF（10）</button>
+<button class="tab" data-tab="tax">薪俸稅（15）</button>
+<button class="tab" data-tab="rent">租屋（15）</button>
+</div>
+<div class="panel on" id="panel-mpf"><h2>一、MPF 檢查表（10 項）</h2><ul class="items" id="list-mpf"></ul></div>
+<div class="panel" id="panel-tax"><h2>二、薪俸稅檢查表（15 項）</h2><ul class="items" id="list-tax"></ul></div>
+<div class="panel" id="panel-rent"><h2>三、租屋檢查表（15 項）</h2><ul class="items" id="list-rent"></ul></div>
+<div class="actions">
+<button class="btn" id="all-done">標記本部分全部完成</button>
+<button class="btn ghost" id="reset-all">重設全部</button>
+<button class="btn ghost" id="reset-cur">重設本部分</button>
+</div>
+<p class="note">內容與《2027 香港上班族完全實戰手冊》第 26 章一致。資料以 2026 年 12 月 19 日為基準日；實際以稅務局、積金局、差餉物業估價署、房屋局最新公告為準。本清單為一般資訊，非法律、稅務或投資建議。</p>
+<footer>© 2026 KORENART PRESS · korenart.kr · 限購買者個人使用</footer>
+<div data-mz-aff="auto"></div></main>
+<script>
+(function(){
+ var DATA = {"mpf": ["在 eMPF 註冊並查看所有 MPF 帳戶（供款戶口、個人戶口、TVC 帳戶）", "核對最新 MPF 年結的有關入息與供款（包括花紅、佣金、津貼）", "找出所有「個人戶口」，計劃整合到一個低 FER 的計劃", "比較同類基金的 FER，而不是只比較「管理費」", "檢查是否持有保證基金；轉戶前確認會否失去保證", "檢查投資組合是否過於進取或過於保守（按年齡與風險承受能力）", "如從未選基金，查看是否投資於 DIS（CAF／A65F）", "計算每年強制性供款是否已達 HK$18,000 扣除上限", "如考慮 TVC，確認計劃有 TVC 帳戶、扣除上限與鎖定期", "每年檢查 eMPF 供款紀錄；發現欠供即向積金局投訴"], "tax": ["核對僱主 IR56B 的入息是否完整（底薪、花紅、佣金、津貼、住房福利）", "申報 MPF 強制性供款（上限 HK$18,000）", "申報 TVC／合資格年金（合共上限 HK$60,000）", "申報自願醫保保費（每位受保人 HK$8,000）", "如自住物業，計算居所貸款利息（基本 HK$100,000 + 子女 HK$20,000）", "如租樓，確認租約已打釐印並申報住宅租金（最高 HK$120,000）", "檢查自己或配偶是否擁有香港住宅（影響租金扣除）", "申報自我進修開支（上限 HK$100,000）", "申報認可慈善捐款（上限 35%，最少 HK$100）", "申報長者住宿照顧開支（上限 HK$110,000）", "申報供養父母／祖父母（60+ HK$55,000／55–59 HK$27,500；同住另加）", "申報子女免稅額（HK$140,000；2025 年 4 月 1 日或之後出生、未滿 2 歲每名 HK$280,000）", "比較分開評稅與合併評稅（特別是單收入家庭）", "用 eTAX 網上報稅（自動延長 1 個月），並保留文件 6 年", "收到暫繳稅通知後，如收入跌逾 10%，在期限內申請緩繳"], "rent": ["用 IRIS 查冊（HK$10），核對登記業主姓名", "核對對方身份證／公司註冊及授權文件", "檢查土地登記冊的按揭、押記、釘契、訴訟通知", "如為資助房屋，確認已補地價及可合法出租", "如對方是二房東，查看主租約及業主書面同意分租", "實地檢查滲水、電線、水錶、電錶、消防通道", "核對大廈公契、管理費、差餉地租由誰付", "逐項填寫租約 12 條款（租期、租金、按金、免租期、維修、早退等）", "影相／拍片記錄起租日現況及傢具電器清單", "確認業主在簽署後 30 日內打釐印，並索取已加蓋印花的副本", "確認業主在訂立租約後 1 個月內提交 CR109（分間單位為 AR2，60 日內）", "如租分間單位，確認租期 2+2 年、按金不超過 2 個月、水電按單分攤", "如 2027 年 3 月 1 日後租分間單位，要求查看寬限期登記或簡樸房認證", "每月取租金收據，保留轉帳紀錄與水電單", "退租前按通知期書面通知，點收、抄錶、拍照並追討按金"]};
+ var KEY = 'hk_mpf_tax_rent_2027_checklist_v1';
+ var LAB = {mpf:'MPF', tax:'薪俸稅', rent:'租屋'};
+ var counts = {};
+ var state = {tab:'mpf', checked:{}};
+ try{var raw=localStorage.getItem(KEY); if(raw){var s=JSON.parse(raw); if(s&&s.checked) state.checked=s.checked; if(s&&s.tab&&LAB[s.tab]) state.tab=s.tab;}}catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+ function render(){
+   Object.keys(DATA).forEach(function(k){
+     var ul=document.getElementById('list-'+k); ul.innerHTML=''; counts[k]=0;
+     DATA[k].forEach(function(text,i){
+       var id='cb-'+k+'-'+i;
+       var li=document.createElement('li');
+       var cb=document.createElement('input'); cb.type='checkbox'; cb.id=id; cb.setAttribute('data-k',k); cb.setAttribute('data-i',i);
+       if(state.checked[id]) { cb.checked=true; counts[k]++; }
+       cb.addEventListener('change',function(){ state.checked[id]=cb.checked; save(); update(); });
+       var lab=document.createElement('label'); lab.setAttribute('for',id); lab.textContent=text;
+       li.appendChild(cb); li.appendChild(lab); ul.appendChild(li);
+     });
+   });
+   update(); showTab(state.tab);
+ }
+ function update(){
+   var done=0,total=0;
+   Object.keys(DATA).forEach(function(k){ counts[k]=0; DATA[k].forEach(function(_,i){ if(state.checked['cb-'+k+'-'+i]) counts[k]++; }); done+=counts[k]; total+=DATA[k].length; });
+   document.getElementById('total').textContent=done+' / '+total;
+   document.getElementById('cur').textContent=counts[state.tab]+' / '+DATA[state.tab].length;
+   document.getElementById('curlab').textContent=LAB[state.tab];
+   document.getElementById('bar').style.width=(total?Math.round(done/total*100):0)+'%';
+   document.getElementById('cur').setAttribute('data-done',counts[state.tab]);
+ }
+ function showTab(k){
+   state.tab=k;
+   [].slice.call(document.querySelectorAll('.tab')).forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-tab')===k); });
+   [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){ p.classList.toggle('on',p.id==='panel-'+k); });
+   update(); save();
+ }
+ [].slice.call(document.querySelectorAll('.tab')).forEach(function(b){ b.addEventListener('click',function(){ showTab(b.getAttribute('data-tab')); }); });
+ document.getElementById('all-done').onclick=function(){ DATA[state.tab].forEach(function(_,i){ state.checked['cb-'+state.tab+'-'+i]=true; }); render(); save(); };
+ document.getElementById('reset-all').onclick=function(){ state.checked={}; render(); save(); };
+ document.getElementById('reset-cur').onclick=function(){ DATA[state.tab].forEach(function(_,i){ delete state.checked['cb-'+state.tab+'-'+i]; }); render(); save(); };
+ render();
+ window.__checklist={state:state, counts:counts, showTab:showTab, render:render};
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219h" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219g" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219f" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261219f" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261219f" defer></script>
+</body></html>

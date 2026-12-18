@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>強積金 MPF 複利與管理費試算器｜FER 費用差距｜KORENART PRESS</title>
+<meta name="description" content="免費離線 MPF 試算器：輸入年齡、現有結餘、月入、自願供款、毛回報與基金開支比率（FER），估算 65 歲結餘、累計管理費與降低 FER 的差距。">
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--rule:#D8D0BF;--red:#A6321F;--paper:#FDFBF6;--panel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;line-height:1.7;word-break:normal;overflow-wrap:anywhere}
+header{background:#0B2A31;color:#F7F2E4;padding:22px 16px 18px}
+header .k{font-family:'Noto Sans TC',sans-serif;font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-family:'Noto Sans TC',sans-serif;font-size:22px;line-height:1.35;margin:8px 0 5px}
+header p{margin:0;font-size:12.5px;color:#D9D2C2}
+main{max-width:940px;margin:0 auto;padding:16px 14px 80px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 14px 12px;margin:0 0 14px}
+.card h2{font-family:'Noto Sans TC',sans-serif;font-size:16px;color:var(--forest);margin:0 0 10px;padding-bottom:.3em;border-bottom:2px solid var(--forest)}
+.card h3{font-family:'Noto Sans TC',sans-serif;font-size:13.5px;color:var(--forest2);margin:14px 0 6px;border-left:4px solid var(--gold);padding-left:.45em}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.presets button{font-family:'Noto Sans TC',sans-serif;border:1px solid var(--rule);background:#fff;color:var(--forest);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer}
+.presets button:hover{background:var(--gold2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.field input{font:inherit;font-size:14px;padding:8px 9px;border:1px solid var(--rule);border-radius:9px;background:#FFFDF7;color:var(--ink);width:100%}
+.field input:focus{outline:2px solid #9FD3BE;border-color:var(--forest2)}
+.field .hint{font-size:10.5px;color:var(--muted);line-height:1.4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font-family:'Noto Sans TC',sans-serif;border:1px solid var(--forest);background:var(--forest);color:#F7F2E4;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--forest)}
+.result-big{background:var(--forest);color:#F4EEDF;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.result-big .lab{font-family:'Noto Sans TC',sans-serif;font-size:11.5px;letter-spacing:.08em;color:#E4C68A;font-weight:700}
+.result-big .amt{font-family:'Noto Sans TC',sans-serif;font-size:30px;font-weight:900;color:#FFD79A;line-height:1.2;margin:2px 0 4px;overflow-wrap:anywhere}
+.result-big .sub{font-size:11.5px;color:#D9D2C2}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 10px}
+.kpi{background:#FFFDF7;border:1px solid var(--rule);border-radius:11px;padding:9px 10px}
+.kpi .l{font-family:'Noto Sans TC',sans-serif;font-size:10.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-family:'Noto Sans TC',sans-serif;font-size:16.5px;font-weight:900;color:var(--forest);line-height:1.3}
+.break{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+.break td{padding:5px 4px;border-bottom:1px dotted var(--rule);vertical-align:top}
+.break td:last-child{text-align:right;font-family:'Noto Sans TC',sans-serif;font-weight:800;white-space:nowrap}
+.chart{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;padding:8px;margin:8px 0}
+.chart svg{width:100%;height:auto;display:block}
+.tip{background:#EAF1ED;border-left:4px solid var(--forest2);border-radius:0 9px 9px 0;padding:9px 11px;font-size:12px;margin:8px 0;line-height:1.7}
+.warn{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 9px 9px 0;padding:9px 11px;font-size:12px;margin:8px 0;line-height:1.7}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+footer{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}
+@media print{header{background:#fff;color:#000}.presets,.actions{display:none}}
+</style><link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261219f"></head><body>
+<header>
+<div class="k">KORENART PRESS · 強積金 MPF</div>
+<h1>MPF 複利與管理費試算器</h1>
+<p>輸入年齡、月入與基金開支比率（FER），估算 65 歲結餘、累計費用，以及降低 FER 的差距。離線運作，資料只存在你的瀏覽器。</p>
+</header>
+<main><div data-mz-ad="top-slim"></div>
+<div class="grid">
+<section class="card">
+<h2>輸入資料</h2>
+<div class="presets" id="presets">
+<button data-p="age30">30 歲・月薪 30,000</button>
+<button data-p="age40">40 歲・月薪 45,000・結餘 300,000</button>
+<button data-p="age50">50 歲・月薪 60,000・結餘 800,000</button>
+<button data-p="highfee">高收費 FER 1.60%</button>
+</div>
+<div class="row">
+<div class="field"><label for="age">現時年齡（歲）</label><input id="age" type="number" min="18" max="64" step="1" value="30"></div>
+<div class="field"><label for="retire">退休年齡（預設 65）</label><input id="retire" type="number" min="60" max="70" step="1" value="65"></div>
+<div class="field"><label for="balance">現有 MPF 結餘（HK$）</label><input id="balance" type="number" min="0" step="10000" value="0"></div>
+<div class="field"><label for="income">每月有關入息（HK$）</label><input id="income" type="number" min="0" step="1000" value="30000"><span class="hint">上限 HK$30,000；僱主＋僱員合共 10%。</span></div>
+<div class="field"><label for="voluntary">每月自願供款（TVC／SVC，HK$）</label><input id="voluntary" type="number" min="0" step="500" value="0"></div>
+<div class="field"><label for="gross">毛回報率（每年 %）</label><input id="gross" type="number" min="-5" max="15" step="0.1" value="5"></div>
+<div class="field"><label for="fer">現時基金開支比率 FER（%）</label><input id="fer" type="number" min="0" max="5" step="0.01" value="1.34"><span class="hint">平均 1.34%；DIS 上限 0.95%。</span></div>
+<div class="field"><label for="fer2">比較用 FER（%，例如 0.60）</label><input id="fer2" type="number" min="0" max="5" step="0.01" value="0.60"></div>
+</div>
+<div class="actions">
+<button class="btn" id="calc">計算</button>
+<button class="btn ghost" id="reset">重設</button>
+</div>
+<p class="note" style="margin-top:8px">試算假設：每月供款在期末入帳、回報與 FER 固定不變、淨回報 = 毛回報 − FER。未計買賣差價、轉戶空窗期、通脹與稅務。</p>
+</section>
+<section>
+<div class="card">
+<h2>估算結果</h2>
+<div class="result-big">
+<div class="lab">65 歲時估算結餘（現時 FER）</div>
+<div class="amt" id="fv-current">HK$0</div>
+<div class="sub" id="fv-sub">—</div>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="l">每月供款總額</div><div class="v" id="monthly-total">HK$0</div></div>
+<div class="kpi"><div class="l">供款總額（至退休）</div><div class="v" id="contrib-total">HK$0</div></div>
+<div class="kpi"><div class="l">累計費用（對比零費用）</div><div class="v" id="fee-total">HK$0</div></div>
+<div class="kpi"><div class="l">比較 FER 的結餘</div><div class="v" id="fv-compare">HK$0</div></div>
+<div class="kpi"><div class="l">降低 FER 的差額</div><div class="v" id="fv-diff">HK$0</div></div>
+<div class="kpi"><div class="l">投資增長（現時 FER）</div><div class="v" id="growth-total">HK$0</div></div>
+</div>
+<div class="chart" id="chart"></div>
+<table class="break" id="breakdown"></table>
+<div id="tips"></div>
+</div>
+<div class="card">
+<h2>怎樣看這張圖？</h2>
+<p class="note">三條線分別是：① 現時 FER 的估算結餘；② 比較 FER（例如 0.60%）的估算結餘；③ 零費用（毛回報）的估算結餘。三條線的垂直距離，就是費用隨時間複利放大的效果。你可以在上方改動年齡、月入、回報與 FER，看看哪一個變數對你影響最大。</p>
+<div class="warn"><b>提醒</b>——FER 不是唯一考慮：基金類別、風險、回報、保證條件與轉戶成本同樣重要。不要只為節省 0.5% 而把退休投資全部放在與你風險承受能力不符的基金。</div>
+</div>
+</section>
+</div>
+<footer>© 2026 KORENART PRESS · 2027 香港上班族完全實戰手冊 · 一般資訊與退休規劃參考，非投資建議；實際回報可升可跌。</footer>
+<div data-mz-aff="auto"></div></main>
+<script>
+(function(){
+var KEY='hk_mpf_sim_2027_v1';
+var FIELDS=['age','retire','balance','income','voluntary','gross','fer','fer2'];
+var $=function(id){return document.getElementById(id);};
+var fmt=function(n){ if(!isFinite(n)) n=0; return Math.round(n).toLocaleString('en-US'); };
+var hk=function(n){ return 'HK$'+fmt(n); };
+var hkShort=function(n){ if(!isFinite(n)) return 'HK$0'; var a=Math.abs(n); if(a>=1000000) return 'HK$'+(n/1000000).toFixed(2)+'M'; if(a>=10000) return 'HK$'+(n/10000).toFixed(0)+'萬'; return hk(n); };
+
+function stateFromInputs(){ var s={}; FIELDS.forEach(function(k){var el=$(k); s[k]=el?Number(el.value||0):0;}); return s; }
+function setInputs(s){ FIELDS.forEach(function(k){ var el=$(k); if(el && s[k]!==undefined) el.value=s[k]; }); }
+function fv(balance, monthly, years, annualPct){
+  var n=Math.round(years*12); if(n<=0) return balance;
+  var r=annualPct/100/12;
+  if(Math.abs(r)<1e-12) return balance + monthly*n;
+  var g=Math.pow(1+r,n);
+  return balance*g + monthly*((g-1)/r);
+}
+function compute(s){
+  var age=Math.max(0,Math.min(80,s.age||0)), retire=Math.max(60,Math.min(75,s.retire||65));
+  var years=Math.max(0,retire-age);
+  var income=Math.max(0,s.income||0);
+  var mandatory=Math.min(income,30000)*0.10;
+  var voluntary=Math.max(0,s.voluntary||0);
+  var monthly=mandatory+voluntary;
+  var gross=(s.gross!==undefined?s.gross:5);
+  var fer=Math.max(0,s.fer||0), fer2=Math.max(0,s.fer2||0);
+  var balance=Math.max(0,s.balance||0);
+  var fvCur=fv(balance,monthly,years,gross-fer);
+  var fvCmp=fv(balance,monthly,years,gross-fer2);
+  var fvGross=fv(balance,monthly,years,gross);
+  var contrib=balance+monthly*years*12;
+  return {age:age,retire:retire,years:years,income:income,mandatory:mandatory,voluntary:voluntary,monthly:monthly,
+    gross:gross,fer:fer,fer2:fer2,balance:balance,fvCur:fvCur,fvCmp:fvCmp,fvGross:fvGross,
+    contrib:contrib,contribOnly:monthly*years*12,fees:Math.max(0,fvGross-fvCur),diff:Math.max(0,fvCmp-fvCur),
+    growth:Math.max(0,fvCur-contrib),net1:gross-fer,net2:gross-fer2};
+}
+function series(s,r){
+  var pts=[], n=Math.max(1,Math.round(r.years));
+  for(var y=0;y<=n;y++){
+    pts.push({age:r.age+y, cur:fv(r.balance,r.monthly,y,r.gross-r.fer), cmp:fv(r.balance,r.monthly,y,r.gross-r.fer2), gross:fv(r.balance,r.monthly,y,r.gross)});
+  }
+  return pts;
+}
+function drawChart(r){
+  var pts=series(null,r); var W=470,H=230, L=54,R=14,T=18,B=30;
+  var maxv=1; pts.forEach(function(p){ maxv=Math.max(maxv,p.cur,p.cmp,p.gross); });
+  maxv=maxv*1.08;
+  var pw=W-L-R, ph=H-T-B;
+  var x=function(i){ return L + (pts.length<=1?0:i/(pts.length-1)*pw); };
+  var yy=function(v){ return T + ph - (v/maxv)*ph; };
+  var path=function(key){ return pts.map(function(p,i){ return (i?'L':'M')+x(i).toFixed(1)+' '+yy(p[key]).toFixed(1); }).join(' '); };
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img">';
+  for(var k=0;k<=3;k++){
+    var val=maxv*k/3; var y=yy(val);
+    s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#D8D0BF" stroke-width="0.8"/>';
+    s+='<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-family="Noto Sans TC,sans-serif" font-size="9.5" fill="#6B6659">'+hkShort(val)+'</text>';
+  }
+  s+='<line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-R)+'" y2="'+(T+ph)+'" stroke="#6B6659" stroke-width="1.2"/>';
+  s+='<text x="'+L+'" y="'+(H-8)+'" font-family="Noto Sans TC,sans-serif" font-size="9.5" fill="#6B6659">'+r.age+' 歲</text>';
+  s+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-family="Noto Sans TC,sans-serif" font-size="9.5" fill="#6B6659">'+r.retire+' 歲</text>';
+  s+='<path d="'+path('gross')+'" fill="none" stroke="#9BB7AD" stroke-width="2" stroke-dasharray="4 3"/>';
+  s+='<path d="'+path('cmp')+'" fill="none" stroke="#1D5B4C" stroke-width="2.6"/>';
+  s+='<path d="'+path('cur')+'" fill="none" stroke="#A6321F" stroke-width="2.6"/>';
+  // legend
+  var lx=L+4, ly=T+4;
+  var leg=[['現時 FER '+r.fer.toFixed(2)+'%','#A6321F'],['比較 FER '+r.fer2.toFixed(2)+'%','#1D5B4C'],['零費用（毛回報 '+r.gross.toFixed(1)+'%）','#9BB7AD']];
+  leg.forEach(function(it,i){ var xx=lx+i*150; s+='<line x1="'+xx+'" y1="'+ly+'" x2="'+(xx+16)+'" y2="'+ly+'" stroke="'+it[1]+'" stroke-width="3"/>'; s+='<text x="'+(xx+20)+'" y="'+(ly+4)+'" font-family="Noto Sans TC,sans-serif" font-size="9.2" font-weight="700" fill="#37443D">'+it[0]+'</text>'; });
+  s+='</svg>';
+  return s;
+}
+function render(){
+  var s=stateFromInputs(); var r=compute(s);
+  $('fv-current').textContent=hk(r.fvCur);
+  $('fv-sub').textContent=r.years+' 年後（'+r.retire+' 歲）｜淨回報 '+(r.net1).toFixed(2)+'%｜每月供款 '+hk(r.monthly);
+  $('monthly-total').textContent=hk(r.monthly);
+  $('contrib-total').textContent=hk(r.contribOnly);
+  $('fee-total').textContent=hk(r.fees);
+  $('fv-compare').textContent=hk(r.fvCmp);
+  $('fv-diff').textContent=hk(r.diff);
+  $('growth-total').textContent=hk(r.growth);
+  $('chart').innerHTML=drawChart(r);
+  var rows=[
+    ['現時年齡／退休年齡', r.age+' 歲／'+r.retire+' 歲（'+r.years+' 年）'],
+    ['每月有關入息（上限 30,000）', hk(Math.min(r.income,30000))],
+    ['每月強制性供款（10%）', hk(r.mandatory)],
+    ['每月自願供款', hk(r.voluntary)],
+    ['每月供款總額', hk(r.monthly)],
+    ['供款總額（至退休）', hk(r.contribOnly)],
+    ['毛回報率／現時 FER', r.gross.toFixed(2)+'%／'+r.fer.toFixed(2)+'%'],
+    ['淨回報（現時 FER）', r.net1.toFixed(2)+'%'],
+    ['65 歲結餘（現時 FER）', hk(r.fvCur)],
+    ['65 歲結餘（比較 FER '+r.fer2.toFixed(2)+'%）', hk(r.fvCmp)],
+    ['降低 FER 的差額', hk(r.diff)],
+    ['累計費用（對比零費用）', hk(r.fees)],
+    ['投資增長（現時 FER）', hk(r.growth)]
+  ];
+  $('breakdown').innerHTML=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>';}).join('');
+  var tips=[];
+  if(r.fer>0.95) tips.push('你的 FER '+r.fer.toFixed(2)+'% 高於 DIS 費用上限 0.95%；可比較同類基金，看看是否有更低收費的選擇。');
+  if(r.diff>0) tips.push('把 FER 由 '+r.fer.toFixed(2)+'% 降至 '+r.fer2.toFixed(2)+'%，65 歲時估算多 '+hk(r.diff)+'（約每月多 '+hk(r.diff/Math.max(1,r.years*12))+' 的複利效果）。');
+  if(r.voluntary===0 && r.age<60) tips.push('如你有閒錢，可考慮 TVC：每年最多扣稅 HK$60,000，但款項須鎖至 65 歲（法定例外除外）。');
+  if(r.income>30000) tips.push('月入高於 HK$30,000 後，強制性供款已封頂（各 HK$1,500）；超出的部分不會再自動供款，可考慮自願供款或 TVC。');
+  $('tips').innerHTML = '<div class="tip">'+(tips.length?tips.join('<br>'):'調整上面的數字，看看年齡、回報與 FER 對退休結餘的影響。')+'</div>';
+  window.__lastResult=r;
+  return r;
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(stateFromInputs())); }catch(e){} }
+function load(){ try{ var raw=localStorage.getItem(KEY); if(raw){ var s=JSON.parse(raw); if(s) setInputs(s); } }catch(e){} }
+var PRESETS={
+  age30:{age:30,retire:65,balance:0,income:30000,voluntary:0,gross:5,fer:1.34,fer2:0.60},
+  age40:{age:40,retire:65,balance:300000,income:45000,voluntary:0,gross:5,fer:1.34,fer2:0.60},
+  age50:{age:50,retire:65,balance:800000,income:60000,voluntary:1000,gross:5,fer:1.34,fer2:0.60},
+  highfee:{age:30,retire:65,balance:0,income:30000,voluntary:0,gross:5,fer:1.60,fer2:0.60}
+};
+FIELDS.forEach(function(k){ var el=$(k); if(el){ el.addEventListener('input',function(){ save(); render(); }); el.addEventListener('change',function(){ save(); render(); }); } });
+$('calc').onclick=function(){ save(); render(); };
+$('reset').onclick=function(){ localStorage.removeItem(KEY); setInputs(PRESETS.age30); save(); render(); };
+Array.prototype.forEach.call(document.querySelectorAll('#presets button'),function(b){ b.addEventListener('click',function(){ setInputs(PRESETS[b.getAttribute('data-p')]); save(); render(); }); });
+load(); render();
+window.__mpfSim={compute:compute, fv:fv, render:render, state:stateFromInputs, setInputs:setInputs, presets:PRESETS, KEY:KEY};
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219h" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219g" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219f" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261219f" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261219f" defer></script>
+</body></html>
