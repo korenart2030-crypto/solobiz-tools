@@ -8,24 +8,38 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hans" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증·어학·취업 182종 — SoloBiz Tools | 유료 전권 런칭 특가 2,900원부터 · 무료 5종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "런칭 특가 — 유료 전권 2,900원부터, 정가에서 최대 60% 내렸습니다. 15초 미리 듣기 샘플과 무료 5종(0원)도 바로. 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서 31종·어학·취업 3종·신규 분야 5종까지 총 182종."
+      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 182종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 3종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "4개 언어 전체 182종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 3종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "five free kits + paid titles (182 in all): 34 business kits, 53 e-books, 4-language fairy tales, 31 exam-prep sets, 4 new-category kits & 3 language-job sets — SoloBiz Tools | every title from $2.99",
-      desc: "All paid titles are at launch prices from $2.99 — up to 60% off list. Listen to 15-second samples first, and take three complete samples for $0. 182 products, real prices at Littly, Payhip, BOOTH, Pocketsflow and Whop."
+      title: "All 182 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
+      desc: "182 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 3 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "無料5点＋実務キット・電子書籍・4か国語の童話・資格・語学就職 182点 — SoloBiz Tools | 有料全点が発売記念価格 ¥300台から",
-      desc: "有料全点すべてを発売記念価格で（最大60%OFF）。15秒の試聴サンプルと無料5点（0円）もすぐ。フリーランスや1人事業者の計算ツール、AIライティング副業・血液検査・家計・健康・料理の電子書籍、4か国語のオーディオ童話、資格対策31点・語学就職2点まで182点。"
+      title: "4か国語・全182点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
+      desc: "4か国語の全182点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料3点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "免费 5 份＋实务工具·电子书·四语童话·资格考试·语言就业 182 件 — SoloBiz Tools | 177 款全部发售特价 $2.99 起",
-      desc: "177 款付费商品全部发售特价 $2.99 起（最多低 60%），并可先听 15 秒试听、领三份 $0 免费试读。另有自由职业与一人公司的离线计算工具、AI 写作·血检解读·理财·健康·料理电子书，以及四语配音童话、31 份资格考试资料与 2 份语言就业资料，共 182 件。"
+      title: "四种语言共 182 件 — 实务工具包·电子书·童话·资格考试 | SoloBiz Tools — 分类标签一眼看全",
+      desc: "四种语言共 182 件：实务工具包、实用电子书、四语有声童话、资格考试与兴趣资料。3 份免费试读 $0，付费商品 $2.99 起。"
     }
   };
 
-  var state = { lang: "en", cat: "all", q: "", open: null, group: null };
+  var TAB_ORDER = ["all", "deal", "cert", "money", "kit", "book", "fairy", "free"];
+  var TABS = {
+    kr: { all: "전체", deal: "🔥 특가/입문(990원~)", cert: "자격증/수험", money: "재테크/세금/법률",
+          kit: "실무/사업 키트", book: "전자책/만화", fairy: "동화/어학", free: "무료 체험", unit: "종" },
+    en: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep", money: "Money · tax · law",
+          kit: "Business tool kits", book: "E-books & comics", fairy: "Tales & languages", free: "Free samples", unit: " titles" },
+    jp: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
+          kit: "実務・事業キット", book: "電子書籍・マンガ", fairy: "童話・語学", free: "無料お試し", unit: "点" },
+    cn: { all: "全部", deal: "🔥 特价·入门(¥200起)", cert: "资格·考试", money: "理财·税务·法律",
+          kit: "实务·事业工具包", book: "电子书·漫画", fairy: "童话·外语", free: "免费试读", unit: " 件" }
+  };
+  var STATIC_POOL = { ko: [], en: [], ja: [], zh: [] };
+  var staticReady = false;
+
+  var state = { lang: "en", tab: "all", q: "", open: null };
 
   /* ------------------------------------------------ helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -71,6 +85,45 @@
     return p.langs.map(function (l) { return STORE.langName[l]; }).join(" · ");
   }
 
+
+  /* ------------------------------------------------ static pool (자격증·어학·신규 분야 정적 카드) */
+  var LANG_SEG2 = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+  function collectStatic() {
+    if (staticReady) return;
+    staticReady = true;
+    $$("#staticPool a.card[data-lang]").forEach(function (a) {
+      var lg = a.getAttribute("data-lang");
+      if (!STATIC_POOL[lg]) return;
+      var seen = false;
+      STATIC_POOL[lg].forEach(function (x) { if (x.href === a.getAttribute("href")) seen = true; });
+      if (seen) return;
+      STATIC_POOL[lg].push({
+        href: a.getAttribute("href"),
+        html: a.outerHTML,
+        tabs: (a.getAttribute("data-tabs") || "").split(/\s+/).filter(Boolean),
+        text: (a.textContent || "").toLowerCase()
+      });
+    });
+  }
+  function currentStatic() { return STATIC_POOL[LANG_SEG2[state.lang]] || []; }
+  function tabsOfProduct(p) {
+    if (p.tabs && p.tabs.length) return p.tabs;
+    if (p.cat === "free") return ["free"];
+    if (p.cat === "kit" || p.cat === "hitkit") return ["kit"];
+    if (p.cat === "fairy" || p.cat === "conv") return ["fairy"];
+    return ["book"];
+  }
+  function productHay(p) {
+    var hay = [p.id];
+    LANGS.forEach(function (l) {
+      if (p.title && p.title[l]) hay.push(p.title[l]);
+      if (p.sub && p.sub[l]) hay.push(p.sub[l]);
+      if (p.hook && p.hook[l]) hay.push(p.hook[l]);
+      if (p.inside && p.inside[l]) hay.push(p.inside[l].join(" "));
+    });
+    return hay.join(" ").toLowerCase();
+  }
+
   /* ------------------------------------------------ language */
   function detectLang() {
     var saved = null;
@@ -92,9 +145,8 @@
     state.lang = lang;
     try { localStorage.setItem("solobiz.lang", lang); } catch (e) {}
     document.documentElement.setAttribute("lang", HTML_LANG[lang]);
-    filterStatic();
-    renderStaticHeads();
     renderPasses();
+    $$("[data-kr-only]").forEach(function (el) { el.style.display = (state.lang === "kr") ? "" : "none"; });
     var m = META[lang] || META.en;
     document.title = m.title;
     [["meta[name=description]", m.desc],
@@ -194,10 +246,9 @@
 
   function renderStats() {
     var langs = 4;
-    /* 자격증·어학·신규 분야 수험서는 카탈로그 밖 정적 카드로 들어 있으므로 함께 센다(언어판 전체 = 127종) */
-    var certs = document.querySelectorAll("#cert .grid a.card, #career .grid a.card, #new-kit .grid a.card").length;
+    var n = STORE.products.length + currentStatic().length;
     $("#stats").innerHTML =
-      "<li><b>" + (STORE.products.length + certs) + "</b>" + esc(t("stat_products")) + "</li>" +
+      "<li><b>" + n + "</b>" + esc(t("stat_products")) + "</li>" +
       "<li><b>" + langs + "</b>" + esc(t("stat_langs")) + "</li>" +
       "<li><b>5</b>" + esc(t("stat_stores")) + "</li>";
   }
@@ -216,52 +267,9 @@
   }
 
   /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
-     수량: 스토어 전체 127종 = 카탈로그 86종 + 수험서·어학 정적 카드 32종, 패스에는 유료 전권 전부(자격증·어학·취업 수험서 포함)가 들어간다. */
+     수량: 구독 도서관 178종(유료 전권, members/library-data.js 기준) — 카탈로그 + 정적 카드 전부 포함. */
   var passesOrig = null;
-  var PASSES = {
-    en: '<div class="sectionhead"><h2>Start with a pass — $6.99/month \u00b7 $39/year</h2>' +
-      '<p>You do not have to buy everything at once: the annual pass unlocks all paid titles of the 127 in the store \u2014 business kits, e-books, four-language fairy tales and phrasebook, Korean, Japanese and global certification exam books, language and career exam sets \u2014 plus a year of new releases, or the monthly pass that opens ten titles every month.</p></div>' +
-      '<div class="bundlegrid">' +
-      '<article class="bundle bundle--accent"><span class="save">Recommended \u00b7 all paid titles today</span>' +
-      '<div class="bundle__price"><b>$39.00</b><small>USD \u00b7 yearly \u00b7 Whop</small></div>' +
-      '<h3>Annual All-Access Pass \u2014 all paid titles + 1 year of new releases</h3><p>Instantly: 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 27 certification exam books (17 Korean, 3 Japanese, 7 global) and 5 new releases. English, Korean, Japanese, Chinese. PC and mobile, every new title free with the same code for a year.</p>' +
-      '<p class="refundnote"><b>All sales final</b>Because every paid title unlocks instantly, andstantly, no refund is available once payment is made and the files are viewed or downloaded.</p>' +
-      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">Start the annual pass ($39/yr)</a></article>' +
-      '<article class="bundle"><span class="save save--soft">Light start</span>' +
-      '<div class="bundle__price"><b>$6.99</b><small>USD \u00b7 monthly \u00b7 Whop</small></div>' +
-      '<h3>Monthly Drip Pass \u2014 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>' +
-      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">Start the monthly pass ($6.99/mo)</a></article>' +
-      '</div><p class="subnote">Every one of the paid titles is in the pass \u2014 certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>' +
-      '<p class="refundnote refundnote--full"><b>No-refund notice</b>The annual pass opens every paid title the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p>',
-    jp: '<div class="sectionhead"><h2>パスで始める — 月$6.99・年$39</h2>' +
-      '<p>全部を一度に買わなくても大丈夫。ストア全127点のうち無料3点を除く有料全点すべて(実務キット・電子書・4言語童話・会話・韓国/日本/海外の資格対策・語学就職対策)と1年分の新作を解放する年間パス、または毎月10点が開く月額パス。</p></div>' +
-      '<div class="bundlegrid">' +
-      '<article class="bundle bundle--accent"><span class="save">おすすめ・有料全点を今すぐ</span>' +
-      '<div class="bundle__price"><b>$39.00</b><small>USD · 年額 · Whop</small></div>' +
-      '<h3>年間オールアクセスパス — 有料全点すべて + 1年間の新作込み</h3><p>決済と同時にキット33種・電子書38冊・4言語オーディオ童話11編・会話1種・資格対策28点(韓国17・日本3・海外7)・新分野5点のすべて。英語・韓国語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>' +
-      '<p class="refundnote"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>' +
-      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">年間パスを始める($39/年)</a></article>' +
-      '<article class="bundle"><span class="save save--soft">気軽に開始</span>' +
-      '<div class="bundle__price"><b>$6.99</b><small>USD · 月額 · Whop</small></div>' +
-      '<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>' +
-      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">月額パスを始める($6.99/月)</a></article>' +
-      '</div><p class="subnote">有料全点はすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>' +
-      '<p class="refundnote refundnote--full"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル全点が開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p>',
-    cn: '<div class="sectionhead"><h2>用通行证开始 — 每月 $6.99・每年 $39</h2>' +
-      '<p>不必一次买齐:商城全部 127 项中,除 3 项免费外,全部付费内容(实务工具包·电子书·四语童话·会话·韩国/日本/海外资格教材·语言就业考试)全部包含在年度通行证内,并免费获得一年新作;也可选择每月开放 10 项的月订阅。</p></div>' +
-      '<div class="bundlegrid">' +
-      '<article class="bundle bundle--accent"><span class="save">推荐・全部付费内容立即全部</span>' +
-      '<div class="bundle__price"><b>$39.00</b><small>USD · 年付 · Whop</small></div>' +
-      '<h3>年度全能通行证 — 全部付费内容全部 + 一年新作</h3><p>付款即得:33 套工具包、38 本电子书、11 篇四语有声童话、四语会话 1 种、27 项资格教材(韩国 17·日本 3·海外 7)、5 项新领域。英文·韩文·日文·中文,手机与电脑,新作以同一代码免费获取。</p>' +
-      '<p class="refundnote"><b>恕不退款</b>数字全套全部项即时解锁,一旦付款并于访问或下载之后,恕不退款。</p>' +
-      '<a class="btn btn--primary btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/all-83-titles-annual-pass">开始年度通行证($39/年)</a></article>' +
-      '<article class="bundle"><span class="save save--soft">轻量开始</span>' +
-      '<div class="bundle__price"><b>$6.99</b><small>USD · 月付 · Whop</small></div>' +
-      '<h3>月度滴灌通行证 — 首月 10 项,每月再 10 项</h3><p>首月立即获得 10 项核心工具与电子书,之后每月新增 10 项进入你的资料库。随时取消。</p>' +
-      '<a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">开始月度通行证($6.99/月)</a></article>' +
-      '</div><p class="subnote">全部付费内容全部包含在通行证内,资格证与语言就业考试也不例外,今后新作同样包含。5 种套装与单品购买保持不变。</p>' +
-      '<p class="refundnote refundnote--full"><b>退款说明</b>年度通行证在付款后即解锁全部数字内容。付款后一经访问或下载,恕不退款,请在购买前先通过 3 项免费试读和详情页确认内容。月度通行证($6.99/月)可随时取消。</p>'
-  };
+  var PASSES = {"en": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>Start with a pass — $6.99/month · $39/year</h2><p>The 178 paid titles in the subscription library — 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 31 certification exam books (21 Korean, 3 Japanese, 7 global), 11 new releases and 11 hobby titles. The annual pass adds 1 year of new releases; the monthly pass opens 10 titles every month.</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">Recommended · all 178 paid titles today</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · yearly · Whop</small></div>\n<h3>Annual All-Access Pass — all 178 paid titles + 1 year of new releases</h3><p>Instantly opens the whole 178-title library in English, Korean, Japanese and Chinese. PC and mobile; every new title opens with the same code for a year.</p>\n<p class=\"refundnote\"><b>All sales final</b>Because every paid title unlocks instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">Start the annual pass ($39/yr)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">Light start</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · monthly · Whop</small></div>\n<h3>Monthly Drip Pass — 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">Start the monthly pass ($6.99/mo)</a></article>\n</div><p class=\"subnote\">Every one of the 178 paid titles is in the pass — certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>\n<p class=\"refundnote refundnote--full\"><b>No-refund notice</b>The annual pass opens all 178 paid titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p></div></section>", "jp": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>パスで始める — 月$6.99・年$39</h2><p>サブスクライブラリの有料178タイトル全点 — 実務キット34種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策31点(韓国21・日本3・海外7)・新作11点・趣味のマインドスポーツ11点。年間パスは1年分の新作無料、月額パスは毎月10点ずつ開きます。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">おすすめ・有料178タイトルを今すぐ</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年額 · Whop</small></div>\n<h3>年間オールアクセスパス — 有料178タイトル全点 + 1年間の新作込み</h3><p>決済と同時に178タイトルのライブラリ全点が開きます。韓国語・英語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>\n<p class=\"refundnote\"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">年間パスを始める($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">気軽に開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月額 · Whop</small></div>\n<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">月額パスを始める($6.99/月)</a></article>\n</div><p class=\"subnote\">有料178タイトルはすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>\n<p class=\"refundnote refundnote--full\"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル178タイトルが開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p></div></section>", "cn": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>用通行证开始 — 每月 $6.99 · 每年 $39</h2><p>订阅资料库的 178 项付费内容 — 实务工具包 34 套、电子书 38 本、四语有声童话 11 篇、四语会话 1 种、资格证教材 30 项(韩国 21·日本 3·海外 7)、新领域 11 项、兴趣·智力运动 11 项。年度通行证含 1 年新作免费；月度通行证每月开放 10 项。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">推荐・全部 178 项付费内容立即获取</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年付 · Whop</small></div>\n<h3>年度全能通行证 — 全部 178 项付费内容 + 一年新作</h3><p>付款即得 178 项资料库全部内容，含英文·韩文·日文·中文版，手机与电脑皆可，新作以同一代码免费获取。</p>\n<p class=\"refundnote\"><b>恕不退款</b>数字全套全部项即时解锁，一旦付款并于访问或下载之后，恕不退款。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">开始年度通行证($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">轻量开始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月付 · Whop</small></div>\n<h3>月度滴灌通行证 — 首月 10 项，每月再 10 项</h3><p>首月立即获得 10 项核心工具与电子书，之后每月新增 10 项进入你的资料库。随时取消。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">开始月度通行证($6.99/月)</a></article>\n</div><p class=\"subnote\">全部 178 项付费内容全部包含在通行证内，资格证与语言就业考试也不例外，今后新作同样包含。5 种套装与单品购买保持不变。</p>\n<p class=\"refundnote refundnote--full\"><b>退款说明</b>年度通行证在付款后即解锁全部 178 项数字内容。付款后一经访问或下载，恕不退款，请在购买前先通过 3 项免费试读和详情页确认内容。月度通行证($6.99/月)可随时取消。</p></div></section>"};
   function renderPasses() {
     var sec = $("#passes");
     if (!sec) return;
@@ -270,76 +278,56 @@
     wrap.innerHTML = (state.lang === "kr") ? passesOrig : (PASSES[state.lang] || PASSES.en);
   }
 
-  function counts() {
-    var map = { all: STORE.products.length };
-    STORE.products.forEach(function (p) { map[p.cat] = (map[p.cat] || 0) + 1; });
-    return map;
-  }
-
   function renderChips() {
     var box = $("#chips");
     if (!box) return;
-    var base = state.group
-      ? STORE.products.filter(function (p) { return state.group.indexOf(p.cat) !== -1; })
-      : STORE.products;
-    var c = { all: base.length };
-    base.forEach(function (p) { c[p.cat] = (c[p.cat] || 0) + 1; });
-    var keys = STORE.catOrder.filter(function (key) {
-      if (state.group && state.group.indexOf(key) === -1) return false;
-      return !!c[key];
+    var T = TABS[state.lang] || TABS.en;
+    var prods = STORE.products;
+    var stat = currentStatic();
+    var counts = { all: prods.length + stat.length };
+    TAB_ORDER.forEach(function (k) {
+      if (k === "all") return;
+      counts[k] = 0;
+      prods.forEach(function (p) { if (tabsOfProduct(p).indexOf(k) !== -1) counts[k]++; });
+      stat.forEach(function (c) { if (c.tabs.indexOf(k) !== -1) counts[k]++; });
     });
-    function chip(key) {
-      return '<button class="chip' + (key === "free" ? " chip--free" : "") + '" role="tab" data-cat="' + key + '" aria-selected="' +
-        (state.cat === key) + '">' + esc(STORE.cats[key][state.lang].label) +
-        "<em>" + c[key] + "</em></button>";
-    }
-    if (state.group) {
-      /* 상단 catnav 대분류로 이미 걸러진 상태 — 같은 뜻의 '전체' 탭을 되풀이하지 않는다.
-         소분류가 하나뿐이면 탭바 자체를 숨긴다. */
-      if (keys.length <= 1) { box.innerHTML = ""; box.hidden = true; return; }
-      box.hidden = false;
-      box.innerHTML = keys.map(chip).join("");
-      return;
-    }
     box.hidden = false;
-    box.innerHTML = '<button class="chip" role="tab" data-cat="all" aria-selected="' +
-      (state.cat === "all") + '">' + esc(t("filter_all")) + "<em>" + c.all + "</em></button>" +
-      keys.map(chip).join("");
+    box.innerHTML = TAB_ORDER.filter(function (k) { return k === "all" || counts[k] > 0; }).map(function (k) {
+      return '<button class="chip" role="tab" data-tab="' + k + '" aria-selected="' + (state.tab === k) +
+        '">' + esc(T[k]) + "<em>" + counts[k] + "</em></button>";
+    }).join("");
   }
 
-  /* 상단 대분류 바(catnav.js)가 여러 소분류를 묶어 그리드를 걸러 낼 때 쓴다 */
-  window.solobizSetGroup = function (cats) {
-    state.group = (cats && cats.length) ? cats.slice() : null;
-    state.cat = "all";
-    renderChips();
-    renderGrid();
-  };
+  /* 옛 catnav 호환(사용하지 않음) */
+  window.solobizSetGroup = function () {};
 
-  /* ------------------------------------------------ grid */
-  function visibleProducts() {
+  function visibleDynamic() {
     var q = state.q.trim().toLowerCase();
     return STORE.products.filter(function (p) {
-      if (state.group && state.group.indexOf(p.cat) === -1) return false;
-      if (state.cat !== "all" && p.cat !== state.cat) return false;
+      if (state.tab !== "all" && tabsOfProduct(p).indexOf(state.tab) === -1) return false;
       if (!q) return true;
-      var hay = [p.id];
-      LANGS.forEach(function (l) {
-        if (p.title && p.title[l]) hay.push(p.title[l]);
-        if (p.sub && p.sub[l]) hay.push(p.sub[l]);
-        if (p.hook && p.hook[l]) hay.push(p.hook[l]);
-        if (p.inside && p.inside[l]) hay.push(p.inside[l].join(" "));
-      });
-      return hay.join(" ").toLowerCase().indexOf(q) !== -1;
+      return productHay(p).indexOf(q) !== -1;
+    });
+  }
+  function visibleStatic() {
+    var q = state.q.trim().toLowerCase();
+    return currentStatic().filter(function (c) {
+      if (state.tab !== "all" && c.tabs.indexOf(state.tab) === -1) return false;
+      if (!q) return true;
+      return c.text.indexOf(q) !== -1;
     });
   }
 
   function renderGrid() {
-    var list = visibleProducts();
-    var countTxt = t("count").replace("{n}", list.length);
-    if (state.cat === "all" && !state.q.trim() && !state.group) countTxt += t("count_note");
+    var dyn = visibleDynamic();
+    var stat = visibleStatic();
+    var total = dyn.length + stat.length;
+    var T = TABS[state.lang] || TABS.en;
+    var q = state.q.trim();
+    var countTxt = q ? ("\u201c" + q + "\u201d \u2014 " + total + T.unit) : (T[state.tab] + " " + total + T.unit);
     $("#count").textContent = countTxt;
-    $("#empty").hidden = list.length > 0;
-    $("#grid").innerHTML = list.map(cardHtml).join("");
+    $("#empty").hidden = total > 0;
+    $("#grid").innerHTML = dyn.map(cardHtml).join("") + stat.map(function (c) { return c.html; }).join("");
   }
 
   function cardHtml(p) {
@@ -641,11 +629,22 @@
       if (b) setLang(b.dataset.lang);
     });
     $("#chips").addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-cat]");
+      var b = e.target.closest("button[data-tab]");
       if (!b) return;
-      state.cat = b.dataset.cat;
+      state.tab = b.dataset.tab;
       renderChips();
       renderGrid();
+      var on = $("#chips button[data-tab='" + state.tab + "']");
+      if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (err) {} }
+    });
+    $$("[data-tabjump]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var k = a.getAttribute("data-tabjump") || "all";
+        if (TAB_ORDER.indexOf(k) === -1) k = "all";
+        state.tab = k;
+        renderChips();
+        renderGrid();
+      });
     });
     var search = $("#search");
     var timer = null;
@@ -653,12 +652,13 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         state.q = search.value || "";
+        if (state.q.trim() && state.tab !== "all") { state.tab = "all"; renderChips(); }
         renderGrid();
       }, 120);
     });
     $("#grid").addEventListener("click", function (e) {
       var card = e.target.closest(".card");
-      if (card) openProduct(card.dataset.id);
+      if (card && card.dataset.id) openProduct(card.dataset.id);
     });
     var fg = $("#freegrid");
     if (fg) fg.addEventListener("click", function (e) {
@@ -687,8 +687,16 @@
   }
 
   /* ------------------------------------------------ boot */
+  function syncHdr() {
+    var hd = $(".topbar");
+    if (!hd) return;
+    var h = Math.round(hd.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--hdr", h + "px");
+  }
+
   function boot() {
     bind();
+    collectStatic();
     var m = /^#\/p\/(.+)$/.exec(location.hash);
     setLang(detectLang(), { silent: true });
     injectListJsonLd();
@@ -700,6 +708,9 @@
       renderGrid();
     }
     if (m) openProduct(m[1]);
+    syncHdr();
+    window.addEventListener("resize", syncHdr);
+    window.addEventListener("load", syncHdr);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

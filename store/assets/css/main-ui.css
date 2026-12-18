@@ -1,0 +1,86 @@
+/* SoloBiz Tools — 메인 UI 대개편(2026-12-18)
+   상단 슬림 구독형 패스 배너 + 메인 분류 탭 + 전체 상품 통합 그리드 */
+.subbar{background:linear-gradient(90deg,#0F2A24 0%,#154A3C 55%,#1E6B57 100%);color:#F4F1E4;border-bottom:1px solid rgba(255,255,255,.10)}
+.subbar__in{display:flex;align-items:center;justify-content:center;padding:8px 20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subbar__in::-webkit-scrollbar{display:none}
+.subbar__link{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:13px;line-height:1.25}
+.subbar__t{font-weight:800;letter-spacing:-.01em}
+.subbar__s{opacity:.86;font-weight:600}
+.subbar__c{background:#F1D9A2;color:#2B2208;font-weight:800;border-radius:999px;padding:4px 11px;font-size:12px}
+.subbar__link:hover .subbar__c{background:#FFE9AE}
+
+/* 컴팩트 히어로 — 첫 화면에 탭·상품이 바로 보이도록 */
+.hero--slim{padding:20px 0 12px}
+.hero--slim .hero__kicker{margin:0 0 6px;font-size:12.5px}
+.hero--slim .hero__title{font-size:clamp(21px,3vw,32px);max-width:none;line-height:1.2}
+.hero--slim .hero__lede{margin-top:8px;font-size:14.4px;max-width:78ch}
+.hero--slim .stats{margin-top:12px}
+.hero--slim .stats li{padding:5px 10px;font-size:12.5px}
+.hero--slim .hero__cta{margin-top:12px}
+
+/* 메인 카탈로그 */
+.catalog{padding:8px 0 26px}
+.mtabs{display:flex;gap:7px;overflow-x:auto;padding:9px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  position:sticky;top:var(--hdr,56px);z-index:35;background:var(--paper);border-bottom:1px solid var(--line);margin-bottom:2px}
+.mtabs::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:8px 14px;font-size:13.4px;font-weight:700;line-height:1.2;color:var(--ink-2);white-space:nowrap;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.mtab:hover{background:#fff;border-color:#CFC6AE}
+.mtab em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--paper-2);border-radius:999px;padding:1px 6px;min-width:17px;text-align:center}
+.mtab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#F3FBF6;box-shadow:0 4px 14px -8px rgba(18,87,74,.8)}
+.mtab[aria-selected="true"] em{background:rgba(255,255,255,.20);color:#EAF6F0}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 8px}
+.mbar .searchbox{flex:1 1 280px;min-width:min(280px,100%);max-width:440px;padding:8px 14px}
+.mbar .searchbox input{width:100%;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.mcount{margin:0;color:var(--muted);font-size:13.5px;font-weight:700}
+#catalogGrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
+#catalogGrid .card{display:flex;flex-direction:column}
+.card.mhide{display:none!important}
+@keyframes mcardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card.min{animation:mcardIn .22s ease both}
+.ganchor{display:block;height:0;overflow:hidden;scroll-margin-top:calc(var(--hdr,60px) + 12px)}
+
+/* 하단 카테고리 안내(접이식) — 옛 머리말·시험 안내 글 유지 */
+.catguide{margin:6px 0 26px}
+.catguide details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.catguide summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--ink)}
+.catguide .gblock{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.catguide .cathead{font-size:15.5px;margin:8px 0 4px;line-height:1.35}
+.catguide .catblurb{margin:0 0 4px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.catguide .sectionhead h2{font-size:15.5px;line-height:1.4;margin:6px 0}
+.catguide .sectionhead p{font-size:13px;line-height:1.65;color:var(--ink-2)}
+.catguide .launchtag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 8px;margin-right:6px}
+
+/* 루트 스토어(.toolbar)도 분류 탭·검색 한 줄로 */
+#chips{overflow-x:auto;flex:1 1 420px}
+#chips.chips .chip{display:inline-flex;align-items:center;gap:6px}
+#chips .chip em{font-style:normal}
+.store .toolbar{top:var(--hdr,59px)}
+
+@media (max-width:600px){
+  .subbar__s{display:none}
+  .subbar__in{justify-content:center}
+  .mtabs{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),rgba(0,0,0,0) 100%)}
+}
+@media (max-width:720px){
+  .subbar__in{justify-content:flex-start;padding:7px 14px;gap:8px}
+  .subbar__link{font-size:12.2px;gap:8px}
+  .hero--slim{padding:14px 0 8px}
+  .hero--slim .hero__title{font-size:clamp(19px,5.6vw,25px)}
+  .hero--slim .hero__lede{font-size:13.4px}
+  .mtabs{gap:6px;padding:7px 0 6px}
+  .mtab{padding:7px 11px;font-size:12.4px}
+  .mtab em{font-size:11px;padding:1px 5px}
+  #catalogGrid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .mbar .searchbox{max-width:none}
+}
+
+
+/* 루트 스토어(#store) 첫 화면 압축 — 탭·전체 상품이 바로 보이도록 */
+#store.store{padding:8px 0 36px}
+#store .toolbar{padding:8px 0;margin-bottom:8px}
+#store .storewide{margin:6px 0 0;padding:7px 11px;font-size:12.2px;line-height:1.5}
+#store .count{margin:4px 0 10px}
+.hero--slim .hero__cta{margin-top:10px;gap:8px}
+.hero--slim .hero__cta .btn{padding:9px 14px;font-size:13.4px}

@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "무료 5종(0원)은 회원가입 없이 바로, 유료는 실무 키트 34종, 전자책 52종, 4개국어 동화 11편, 4개국어 생활회화 1종, 자격증 수험서 31종, 어학·취업 3종, 신규 분야 4종, 취미·마인드스포츠 11종(바둑 4개 언어·홀덤 3개 언어·장기 한국어·마작 日本語·将棋 日本語·체스 English), 미국 생활법률 1종(소액소송·보증금·프리랜서 계약·English) — 유료 177종·전체 182종. 언어를 고르면 제목·설명·가격·표지까지 그 언어로 바뀝니다. 무료판은 회원가입 없이 바로 받고, 유료 결제는 언어별로 가장 익숙한 판매처에서 — 한국은 리틀리, 일본·중국은 BOOTH, 영어권은 Payhip·Pocketsflow·Whop입니다.",
+   "hero_lede": "실무 키트·전자책·4개국어 동화·자격증 수험서까지 4개 언어 전체 182종. 아래 분류 탭에서 지금 언어의 전체 상품을 한눈에 보고, 무료 3종은 0원에 바로 받습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -57,15 +57,15 @@ window.STORE = {
    "prev": "이전",
    "next": "다음",
    "free_badge": "무료",
-   "free_section_title": "무료 5종 — 0원, 회원가입 없이 바로",
+   "free_section_title": "무료 3종 — 0원, 회원가입 없이 바로",
    "free_section_lede": "생활 절약·할인·세금·대출 이자 통합 계산기, 4개국어 동화 1편, 고정비 진단, AI 프롬프트, 혈당·수면 리셋 — 네 언어로 20개 파일. 이메일을 남기면 새 무료 툴과 보너스 계산기도 받습니다.",
-   "free_section_cta": "무료 5종 보기",
+   "free_section_cta": "무료 3종 보기",
    "free_dl_title": "무료 다운로드 — 언어를 고르세요",
    "free_dl_note": "회원가입도 결제도 없습니다. ZIP을 받아 압축을 풀면 바로 열립니다.",
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "가장 많이 찾는 5종을 제목과 가격만 한 줄씩 모았습니다. 아래 유료 177종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 182종입니다.",
+   "top_lede": "가장 많이 찾는 5종을 제목과 가격만 한 줄씩 모았습니다. 아래 유료 178종이 런칭 기간에만 2,900원부터 — 정가에서 최대 60% 내렸습니다. 결제는 지금 쓰시는 판매처 그대로입니다. 무료까지 포함해 전체 182종입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,11 +73,16 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 177종(전체 182종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 178종(전체 182종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
-   "view_note": "폰·태블릿에서 지금 바로 열기"
+   "view_note": "폰·태블릿에서 지금 바로 열기",
+   "subbar_t": "💎 전권 무제한 패스 · 구독 도서관 178종",
+   "subbar_s": "월 $6.99 · 연간 $39",
+   "subbar_c": "구독 보기 →",
+   "catguide_summary": "📚 카테고리 소개 · 시험 안내 자세히 보기",
+   "tabunit": "종"
   },
   "en": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -86,7 +91,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "One store that reads in four languages",
-   "hero_lede": "Five free kits at $0, then 34 business kits, 52 e-books, 11 four-language fairy tales, the four-language conversation phrasebook and 31 exam-prep sets, 2 language & job sets, 4 new-category sets, 11 hobby titles (Go in four languages, poker in three, mahjong in Japanese, chess in English, Korean janggi, shogi in Japanese), 1 US everyday-law kit (small claims, lease deposits, freelance contracts) — 177 paid titles, 182 products in all. Pick a language and the titles, descriptions, prices and cover art change with it. The free samples download with no account; paid checkout stays with the storefront you already use — Littly in Korea, BOOTH in Japan and China, Payhip, Pocketsflow and Whop in English.",
+   "hero_lede": "All 182 titles in four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse every title by category below; 3 free samples at $0.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -135,15 +140,15 @@ window.STORE = {
    "prev": "Previous",
    "next": "Next",
    "free_badge": "FREE",
-   "free_section_title": "Five free kits — $0, no signup",
+   "free_section_title": "Three free kits — $0, no signup",
    "free_section_lede": "The Everyday Money & Discount Calculator, one complete four-language picture-book audiobook, a fixed-cost audit, 15 AI prompts and a seven-day reset — 20 files in four languages. Leave an email for new free tools and the bonus calculator.",
-   "free_section_cta": "See the five free kits",
+   "free_section_cta": "See the three free kits",
    "free_dl_title": "Free download — pick a language",
    "free_dl_note": "No sign-up and no checkout. Unzip and open.",
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 177 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 182 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 178 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 182 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -151,11 +156,16 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 177 paid titles (182 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 178 paid titles (182 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
-   "view_note": "Opens right now on a phone or tablet"
+   "view_note": "Opens right now on a phone or tablet",
+   "subbar_t": "💎 All-Access Pass · 178-title subscription library",
+   "subbar_s": "$6.99/mo · $39/yr",
+   "subbar_c": "See passes →",
+   "catguide_summary": "📚 Category guides & exam notes",
+   "tabunit": " titles"
   },
   "jp": {
    "brand_sub": "コレンアート · ソロビズツールズ",
@@ -164,7 +174,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "無料5点（0円）は登録なしですぐ、有料は実務キット34種、電子書籍52冊、4か国語の童話11編・4か国語の日常会話1種、資格対策31点、語学・就職3点、新分野4点、趣味・マインドスポーツ11点（囲碁4言語・ポーカー3言語・麻雀日本語版・チェス英語版・チャンギ韓国語版・将棋日本語版）、米国生活法務1点（少額訴訟・保証金・フリーランス契約・英語版）— 有料177点・全体182点。言語を選ぶと、タイトル・説明・価格・表紙までその言語に切り替わります。無料版は会員登録なしですぐ、有料の決済は言語ごとに慣れたストアで — 韓国はLittly、日本・中国はBOOTH、英語圏はPayhip・Pocketsflow・Whopです。",
+   "hero_lede": "4か国語・全182点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料3点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -213,15 +223,15 @@ window.STORE = {
    "prev": "前へ",
    "next": "次へ",
    "free_badge": "無料",
-   "free_section_title": "無料5種 — 0円、登録なしですぐ",
+   "free_section_title": "無料3種 — 0円、登録なしですぐ",
    "free_section_lede": "暮らしの節約・割引・税金・ローン利息 統合計算機、4か国語の童話1編、固定費診断、AIプロンプト15、血糖・睡眠リセット。4言語で20ファイル。メールを残すと新しい無料ツールとボーナス計算機も届きます。",
-   "free_section_cta": "無料5種を見る",
+   "free_section_cta": "無料3種を見る",
    "free_dl_title": "無料ダウンロード — 言語を選んでください",
    "free_dl_note": "会員登録も決済もありません。ZIPを解凍すればすぐ開けます。",
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料177点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体182点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料178点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体182点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -229,11 +239,16 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料177点（全体182点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料178点（全体182点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
-   "view_note": "スマホ・タブレットですぐ開く"
+   "view_note": "スマホ・タブレットですぐ開く",
+   "subbar_t": "💎 全アクセスパス · 178タイトルのサブスクライブラリ",
+   "subbar_s": "月$6.99・年$39",
+   "subbar_c": "パスを見る →",
+   "catguide_summary": "📚 カテゴリ紹介・試験情報を見る",
+   "tabunit": "点"
   },
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
@@ -242,7 +257,7 @@ window.STORE = {
    "nav_policy": "购买说明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "5 份 $0 免费试读之外，还有 34 套实务工具、52 本电子书、11 篇四语童话与四语日常会话 1 种、31 份资格考试资料、3 份语言·就业资料与 4 份新领域资料、11 项兴趣·智力运动（围棋 4 种语言·扑克 3 种语言·麻将日文版·国际象棋英语版·韩国象棋韩文版·将棋日文版）、美国生活法律 1 项（小额诉讼·押金·自由职业合同·英文版）——付费 177 件，共 182 件。选择语言后，标题、说明、价格、封面都会切换到该语言。免费版无需注册直接下载；有料付款仍在熟悉的平台完成——韩国用 Littly，日本·中国用 BOOTH，英语区用 Payhip·Pocketsflow·Whop。",
+   "hero_lede": "四种语言共 182 件 — 实务工具包·电子书·四语童话·资格考试。用下方分类标签一眼看全；3 份免费试读 $0 领取。",
    "stat_products": "件商品",
    "stat_langs": "种语言",
    "stat_stores": "个平台",
@@ -291,15 +306,15 @@ window.STORE = {
    "prev": "上一张",
    "next": "下一张",
    "free_badge": "免费",
-   "free_section_title": "免费 5 份 —— $0，无需注册",
+   "free_section_title": "免费 3 份 —— $0，无需注册",
    "free_section_lede": "日常生活省钱·折扣·税费·贷款利息 综合计算器、一篇完整四语童话、固定支出诊断、15 条 AI 提示词、血糖·睡眠 7 日重置。四种语言共 20 个文件。留下邮箱可获取新免费工具与奖励计算器。",
-   "free_section_cta": "查看免费 5 份",
+   "free_section_cta": "查看免费 3 份",
    "free_dl_title": "免费下载——选择语言",
    "free_dl_note": "无需注册，也不用付款。下载 ZIP 解压即可打开。",
    "free_paid_title": "这份免费版之后——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人气 TOP · 发售特价",
-   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。177 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 182 件。",
+   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。178 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 182 件。",
    "top_cta": "查看特价商品",
    "launch_badge": "🔥 发售特价",
    "launch_was": "原价",
@@ -307,11 +322,16 @@ window.STORE = {
    "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
    "sample_all": "全部试听",
    "launch_section_note": "限时特价 · 最终金额以结账页面为准",
-   "storewide_note": "🔥 177 款（共 182 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准",
+   "storewide_note": "🔥 178 款（共 182 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
-   "view_note": "手機·平板立即開啟"
+   "view_note": "手機·平板立即開啟",
+   "subbar_t": "💎 全能通行证 · 178 项订阅资料库",
+   "subbar_s": "每月 $6.99 · 每年 $39",
+   "subbar_c": "查看通行证 →",
+   "catguide_summary": "📚 分类介绍·考试信息",
+   "tabunit": " 件"
   }
  },
  "cats": {
@@ -1007,7 +1027,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "client-ops-kit",
@@ -1222,7 +1245,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "finance-kit",
@@ -1437,7 +1463,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "goal-sprint-kit",
@@ -1656,7 +1686,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "ecom-profit-kit",
@@ -1872,7 +1905,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "realestate-kit",
@@ -2086,7 +2123,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "creator-kit",
@@ -2302,7 +2343,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "prompt-workbench-kit",
@@ -2517,7 +2561,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "fitness-kit",
@@ -2730,7 +2777,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "travel-kit",
@@ -2943,7 +2993,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "study-exam-kit",
@@ -3158,7 +3211,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "meeting-notes-kit",
@@ -3372,7 +3428,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "wedding-event-kit",
@@ -3586,7 +3645,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "home-reno-kit",
@@ -3802,7 +3864,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "small-team-hr-kit",
@@ -4019,7 +4084,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "content-seo-kit",
@@ -4236,7 +4304,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "video-prod-kit",
@@ -4449,7 +4520,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "coaching-class-kit",
@@ -4662,7 +4736,10 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "contract-check-kit",
@@ -4875,7 +4952,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "tax-prep-kit",
@@ -5088,7 +5169,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "startup-kit",
@@ -5301,7 +5386,11 @@ window.STORE = {
     "en": "Business Kits",
     "jp": "実務キット",
     "cn": "实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "calm-boundary",
@@ -5538,7 +5627,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "contract-shield",
@@ -5772,7 +5864,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "digital-asset-playbook",
@@ -6004,7 +6099,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "everyday-defense",
@@ -6238,7 +6336,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "first-year-numbers",
@@ -6473,7 +6574,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "money-leaks",
@@ -6707,7 +6811,11 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "money",
+    "book"
+   ]
   },
   {
    "id": "one-line-biz",
@@ -6939,7 +7047,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "quiet-closer",
@@ -7175,7 +7286,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "two-hour-focus",
@@ -7407,7 +7521,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "zero-ad-regulars",
@@ -7639,7 +7756,10 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "stock-chart-starter",
@@ -7875,7 +7995,11 @@ window.STORE = {
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
     "cn": "商业·投资"
-   }
+   },
+   "tabs": [
+    "money",
+    "book"
+   ]
   },
   {
    "id": "health-diabetes",
@@ -8118,7 +8242,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "health-hypertension",
@@ -8361,7 +8488,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "health-hyperlipidemia",
@@ -8603,7 +8733,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "health-aging",
@@ -8846,7 +8979,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "food-korean",
@@ -9085,7 +9221,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "food-chinese",
@@ -9324,7 +9463,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "food-western",
@@ -9558,7 +9700,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "food-world",
@@ -9802,7 +9947,10 @@ window.STORE = {
     "en": "Health & Cooking",
     "jp": "健康・料理",
     "cn": "健康·料理"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "fairy-three-little-pigs",
@@ -10048,7 +10196,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-red-riding-hood",
@@ -10294,7 +10446,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-hansel-gretel",
@@ -10540,7 +10696,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-ugly-duckling",
@@ -10779,7 +10939,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-puss-in-boots",
@@ -11018,7 +11182,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-bremen-musicians",
@@ -11257,7 +11425,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-emperors-new-clothes",
@@ -11496,7 +11668,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-snow-white",
@@ -11735,7 +11911,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-cinderella",
@@ -11974,7 +12154,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-jack-and-the-beanstalk",
@@ -12213,7 +12397,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "fairy-thumbelina",
@@ -12452,7 +12640,11 @@ window.STORE = {
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
     "cn": "四语经典童话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "lang-daily-conversations",
@@ -12709,7 +12901,11 @@ window.STORE = {
     "en": "4-Language Everyday Conversation",
     "jp": "4か国語 日常会話",
     "cn": "四语日常会话"
-   }
+   },
+   "tabs": [
+    "deal",
+    "fairy"
+   ]
   },
   {
    "id": "ai-workflow",
@@ -12939,7 +13135,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "neck-back-reset",
@@ -13169,7 +13368,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "study-habit-kids",
@@ -13399,7 +13601,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "career-40-reset",
@@ -13628,7 +13833,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "deep-sleep-routine",
@@ -13857,7 +14065,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "gut-health-reset",
@@ -14088,7 +14299,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "shortform-ops",
@@ -14316,7 +14530,10 @@ window.STORE = {
     "en": "New & Bestselling",
     "jp": "新作ベスト",
     "cn": "新品·畅销"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "ai-writing-income",
@@ -14554,7 +14771,10 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "sheet-automation-30",
@@ -14792,7 +15012,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "deal",
+    "book"
+   ]
   },
   {
    "id": "phone-photo-reels",
@@ -15031,7 +15255,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "deal",
+    "book"
+   ]
   },
   {
    "id": "blood-test-decoder",
@@ -15270,7 +15498,10 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "burnout-reset-21",
@@ -15509,7 +15740,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "deal",
+    "book"
+   ]
   },
   {
    "id": "meal-prep-15",
@@ -15748,7 +15983,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "deal",
+    "book"
+   ]
   },
   {
    "id": "home-baking-25",
@@ -15987,7 +16226,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "deal",
+    "book"
+   ]
   },
   {
    "id": "family-talk-24",
@@ -16225,7 +16468,10 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "salary-split-plan",
@@ -16465,7 +16711,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "money",
+    "book"
+   ]
   },
   {
    "id": "etf-dividend-start",
@@ -16703,7 +16953,11 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "money",
+    "book"
+   ]
   },
   {
    "id": "sns-first-10k",
@@ -16941,7 +17195,10 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "eldercare-guide",
@@ -17180,7 +17437,10 @@ window.STORE = {
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
     "cn": "高需求新书"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "cafe-cost-kit",
@@ -17419,7 +17679,10 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "job-interview-kit",
@@ -17657,7 +17920,10 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "pet-care-kit",
@@ -17895,7 +18161,10 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "subscription-cut-kit",
@@ -18134,7 +18403,12 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "deal",
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "focus-pomodoro-kit",
@@ -18372,7 +18646,11 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "deal",
+    "kit"
+   ]
   },
   {
    "id": "diet-fasting-kit",
@@ -18610,7 +18888,11 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "deal",
+    "kit"
+   ]
   },
   {
    "id": "sleep-condition-kit",
@@ -18848,7 +19130,11 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "deal",
+    "kit"
+   ]
   },
   {
    "id": "multi-lang-flashcard",
@@ -19085,7 +19371,10 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "resale-margin-kit",
@@ -19323,7 +19612,12 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "deal",
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "moving-house-kit",
@@ -19561,7 +19855,10 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit"
+   ]
   },
   {
    "id": "side-income-tracker",
@@ -19800,7 +20097,11 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "medical-claim-kit",
@@ -20037,7 +20338,11 @@ window.STORE = {
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
     "cn": "新作实务工具包"
-   }
+   },
+   "tabs": [
+    "kit",
+    "money"
+   ]
   },
   {
    "id": "free-money-leak-kit",
@@ -20277,7 +20582,10 @@ window.STORE = {
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
     "cn": "免费试读 ($0)"
-   }
+   },
+   "tabs": [
+    "free"
+   ]
   },
   {
    "id": "free-ai-prompts-15",
@@ -20517,7 +20825,10 @@ window.STORE = {
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
     "cn": "免费试读 ($0)"
-   }
+   },
+   "tabs": [
+    "free"
+   ]
   },
   {
    "id": "free-blood-sugar-sleep-reset",
@@ -20757,7 +21068,10 @@ window.STORE = {
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
     "cn": "免费试读 ($0)"
-   }
+   },
+   "tabs": [
+    "free"
+   ]
   },
   {
    "id": "go-baduk-kr",
@@ -20934,7 +21248,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "go-igo-jp",
@@ -21111,7 +21428,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "go-en",
@@ -21288,7 +21608,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "go-zh",
@@ -21465,7 +21788,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "poker-holdem-kr",
@@ -21642,7 +21968,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   },
   {
    "id": "poker-holdem-en",
@@ -21819,7 +22148,10 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
-   }
+   },
+   "tabs": [
+    "book"
+   ]
   }
  ]
 };
