@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중개보수 계산기 + 빈출 OX 60 · 2027 공인중개사 실전 키트</title>
+<style>
+:root{
+  --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#FFFFFF; --rule:#DED6C6;
+  --accent:#1F5A8E; --accent2:#E4EDF5; --teal:#0E5C51; --teal2:#E3EFEC;
+  --red:#8E2F2F; --red2:#F7E6E3; --gold:#B0741E; --gold2:#FBF1DE; --muted:#6B6558; --navy:#101725;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:14px 14px 44px}
+h1,h2,h3{margin:0;line-height:1.35}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.hero{background:linear-gradient(160deg,#0D1725,#1A3A2C);color:#F7F3E9;border-radius:16px;padding:20px 18px;margin:6px 0 14px}
+.hero h1{font-size:1.3rem;font-weight:900}
+.hero p{margin:8px 0 0;color:#CBD6E2;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1;min-width:140px;padding:12px 10px;border-radius:12px;border:1.5px solid var(--rule);background:#fff;
+  font-weight:800;color:var(--ink2);text-align:center}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.84rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+select,input[type=number],input[type=text]{width:100%;padding:11px 12px;border:1.5px solid var(--rule);border-radius:10px;
+  font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field{margin-bottom:10px}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:800;min-height:46px}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.dark{background:var(--navy)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.rescard{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:12px}
+.calcrow{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px dotted var(--rule);font-size:.93rem}
+.calcrow:first-child{border-top:none}
+.calcrow span:last-child{font-weight:800;text-align:right}
+.calcrow.big{background:var(--accent2);border-radius:8px;padding:10px 12px;color:#14395C;font-weight:900}
+.warn{font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:10px}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--accent2);color:var(--accent)}
+.ox-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.progress{font-size:.86rem;color:var(--muted);font-weight:700}
+.qtext{font-size:1.04rem;font-weight:700;line-height:1.66;margin:8px 0 14px}
+.oxbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oxbtn{height:64px;border-radius:14px;border:2px solid var(--rule);background:#fff;font-size:1.5rem;font-weight:900;color:var(--ink2)}
+.oxbtn.o{border-color:#9CC7AE;color:var(--teal)}
+.oxbtn.x{border-color:#D9A19A;color:var(--red)}
+.oxbtn.ok{background:var(--teal2);border-color:var(--teal);color:var(--teal)}
+.oxbtn.no{background:var(--red2);border-color:var(--red);color:var(--red)}
+.oxbtn:disabled{cursor:default}
+.feedback{margin-top:12px;border:1px solid var(--rule);border-radius:12px;padding:12px;background:#FFFDF8}
+.feedback.ok{background:var(--teal2);border-color:var(--teal)}
+.feedback.no{background:var(--red2);border-color:var(--red)}
+.feedback .ans{font-weight:900;margin-bottom:4px}
+.feedback .e{font-size:.93rem;line-height:1.7;color:var(--ink2)}
+.bar{height:8px;background:#EDE8DC;border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:8px 12px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;font-weight:800;font-size:.84rem;color:var(--ink2)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sumline{font-size:.95rem;color:var(--ink2);margin-bottom:10px}
+.ox-item{border-bottom:1px dotted var(--rule);padding:10px 4px;font-size:.93rem}
+.ox-item b{color:var(--accent)}
+@media(max-width:480px){
+  .wrap{padding:10px 10px 36px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .hero h1{font-size:1.16rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>중개보수 계산기 + 빈출 OX 60</h1>
+    <p>2027 공인중개사 1·2차 실전 키트 · 공인중개사법 시행규칙(시행 2026. 8. 28.) 상한요율 기준 · 5과목 OX 60문항 즉시 채점</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="fee">중개보수 계산기</button>
+    <button class="tab" data-tab="ox">빈출 OX 60</button>
+  </div>
+
+  <!-- ================= FEE ================= -->
+  <section id="feeTab">
+    <div class="card">
+      <div class="field">
+        <label for="target">중개대상물 종류</label>
+        <select id="target">
+          <option value="house">주택 (부속토지 포함 · 주택 면적 1/2 이상)</option>
+          <option value="officetel">오피스텔 (전용 85㎡ 이하 · 전용입식 부엌·수세식 화장실·목욕시설 갖춤)</option>
+          <option value="other">그 밖의 주택 외 (토지·상가·요건 미달 오피스텔 등)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deal">거래 종류</label>
+        <select id="deal">
+          <option value="trade">매매 · 교환</option>
+          <option value="lease">임대차 (전세·월세)</option>
+          <option value="presale">분양권 매매</option>
+        </select>
+      </div>
+
+      <div id="amountBox">
+        <div class="field">
+          <label for="price">거래금액 (원)</label>
+          <input type="number" id="price" inputmode="numeric" min="0" step="10000" placeholder="예: 300000000">
+          <div class="row" style="margin-top:8px;gap:6px" id="quick"></div>
+        </div>
+      </div>
+
+      <div id="leaseBox" class="hide">
+        <div class="grid2">
+          <div class="field">
+            <label for="deposit">보증금 (원)</label>
+            <input type="number" id="deposit" inputmode="numeric" min="0" step="10000" placeholder="예: 10000000">
+          </div>
+          <div class="field">
+            <label for="monthly">월세 (원 · 전세면 0)</label>
+            <input type="number" id="monthly" inputmode="numeric" min="0" step="10000" placeholder="예: 500000">
+          </div>
+        </div>
+      </div>
+
+      <div id="presaleBox" class="hide">
+        <div class="grid2">
+          <div class="field">
+            <label for="paid">거래 당시까지 불입한 금액 (원 · 융자 포함)</label>
+            <input type="number" id="paid" inputmode="numeric" min="0" step="10000" placeholder="예: 200000000">
+          </div>
+          <div class="field">
+            <label for="premium">프리미엄 (원 · 음수 가능)</label>
+            <input type="number" id="premium" inputmode="numeric" step="10000" placeholder="예: 50000000">
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="calcBtn" style="flex:1">계산하기</button>
+        <button class="btn ghost" id="clearBtn">지우기</button>
+      </div>
+    </div>
+
+    <div id="result" class="hide"></div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:8px">요율표 빠르게 보기</h3>
+      <div class="badge">주택 매매·교환</div>
+      <div id="tableTrade" style="margin:8px 0 12px"></div>
+      <div class="badge">주택 임대차 등</div>
+      <div id="tableLease" style="margin:8px 0 0"></div>
+      <div class="warn">중개보수는 중개의뢰인 <b>쌍방으로부터 각각</b> 받되, 위 상한요율·한도액 이내에서 협의해 정합니다.
+      부가가치세는 별도이며, 약정이 없으면 거래대금 지급이 완료된 날이 지급 시기입니다(시행령 제27조의2).
+      월세는 보증금+(월차임×100), 그 합이 5천만원 미만이면 보증금+(월차임×70)으로 환산합니다.
+      조례·법령 개정 여부는 접수 전 확인하세요. 이 계산기는 학습·참고용입니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= OX ================= -->
+  <section id="oxTab" class="hide">
+    <div class="card" id="oxHome">
+      <h2 style="font-size:1.05rem;margin-bottom:8px">빈출 OX 60 — 5과목 × 12문항</h2>
+      <p class="sumline" id="oxSummary"></p>
+      <div class="chips" id="oxChips"></div>
+      <div class="row">
+        <button class="btn" id="oxStartAll" style="flex:1">전체 60문항 시작</button>
+        <button class="btn ghost" id="oxWrongBtn">틀린 문항만 다시</button>
+        <button class="btn ghost" id="oxResetBtn">기록 지우기</button>
+      </div>
+    </div>
+    <div class="card hide" id="oxCard">
+      <div class="ox-top">
+        <span class="badge" id="oxMeta"></span>
+        <span class="progress" id="oxProg"></span>
+      </div>
+      <div class="bar"><i id="oxBar"></i></div>
+      <div class="qtext" id="oxQ"></div>
+      <div class="oxbtns">
+        <button class="oxbtn o" id="oxO">O</button>
+        <button class="oxbtn x" id="oxX">X</button>
+      </div>
+      <div class="feedback hide" id="oxFb"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="oxHomeBtn">그만하기</button>
+        <button class="btn hide" id="oxNextBtn" style="flex:1">다음 문항</button>
+      </div>
+    </div>
+    <div class="card hide" id="oxDone"></div>
+  </section>
+
+  <p style="font-size:.8rem;color:var(--muted);margin-top:14px">KORENART PRESS · 2027 공인중개사 1·2차 한권끝장 실전 키트 · 기록은 이 브라우저에 저장됩니다.</p>
+</div>
+
+<script>
+const DATA = {"trade": [{"from": 0, "to": 50000000, "rate": 0.006, "cap": 250000, "label": "5천만원 미만"}, {"from": 50000000, "to": 200000000, "rate": 0.005, "cap": 800000, "label": "5천만원 이상 ~ 2억원 미만"}, {"from": 200000000, "to": 900000000, "rate": 0.004, "cap": null, "label": "2억원 이상 ~ 9억원 미만"}, {"from": 900000000, "to": 1200000000, "rate": 0.005, "cap": null, "label": "9억원 이상 ~ 12억원 미만"}, {"from": 1200000000, "to": 1500000000, "rate": 0.006, "cap": null, "label": "12억원 이상 ~ 15억원 미만"}, {"from": 1500000000, "to": null, "rate": 0.007, "cap": null, "label": "15억원 이상"}], "lease": [{"from": 0, "to": 50000000, "rate": 0.005, "cap": 200000, "label": "5천만원 미만"}, {"from": 50000000, "to": 100000000, "rate": 0.004, "cap": 300000, "label": "5천만원 이상 ~ 1억원 미만"}, {"from": 100000000, "to": 600000000, "rate": 0.003, "cap": null, "label": "1억원 이상 ~ 6억원 미만"}, {"from": 600000000, "to": 1200000000, "rate": 0.004, "cap": null, "label": "6억원 이상 ~ 12억원 미만"}, {"from": 1200000000, "to": 1500000000, "rate": 0.005, "cap": null, "label": "12억원 이상 ~ 15억원 미만"}, {"from": 1500000000, "to": null, "rate": 0.006, "cap": null, "label": "15억원 이상"}], "ox": [{"id": 1, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "부동산의 자연적 특성에는 부동성, 부증성, 영구성, 개별성이 있다.", "a": true, "e": "자연적 특성 4가지는 부동성(위치 고정성), 부증성, 영구성(내구성), 개별성(이질성)이며 분해·결합 가능성이 더해집니다."}, {"id": 2, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "아파트 가격이 하락하면 수요곡선 자체가 왼쪽으로 이동한다.", "a": false, "e": "가격 변동에 따른 양의 변화는 '수요량의 변화'로 같은 수요곡선 위를 움직이는 것입니다. 수요곡선의 이동은 소득·인구·금리 등 가격 외 요인으로 일어납니다."}, {"id": 3, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "수요의 가격탄력성이 1보다 크면 가격을 인하할 때 판매수입이 증가한다.", "a": true, "e": "탄력적 수요에서는 가격 인하율보다 수요량 증가율이 커서 총수입(판매수입)이 증가합니다."}, {"id": 4, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "부동산 공급은 단기보다 장기에 더 비탄력적이다.", "a": false, "e": "단기에는 공급이 거의 늘지 않아 비탄력적이고, 장기에는 신규 건설·용도 전환 등으로 상대적으로 탄력적입니다."}, {"id": 5, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "수요와 공급이 모두 증가하면 균형거래량은 증가하지만 균형가격은 불확정이다.", "a": true, "e": "수요 증가는 가격을 올리고 공급 증가는 가격을 내리므로 가격 방향은 불확정, 거래량은 증가합니다."}, {"id": 6, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "순현재가치(NPV)가 0보다 작으면 그 투자안을 채택한다.", "a": false, "e": "NPV가 0 이상이면 채택합니다. NPV가 0보다 작으면 요구수익률을 달성하지 못하는 투자입니다."}, {"id": 7, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "자기자본수익률에서 총투자수익률이 차입이자율보다 낮으면 레버리지 효과는 정(+)이다.", "a": false, "e": "재 = 아르 + (아르 − 이) × 엘 공식에서 아르가 이보다 작으면 자기자본수익률이 낮아지는 역(−)의 레버리지입니다."}, {"id": 8, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "자본환원율이 상승하면 동일한 순영업소득의 부동산 가치는 하락한다.", "a": true, "e": "가치 = 순영업소득 ÷ 자본환원율이므로 환원율이 상승하면 가치가 하락합니다."}, {"id": 9, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "감정평가의 거래사례비교법은 수익성의 원칙에 바탕을 둔다.", "a": false, "e": "거래사례비교법은 시장성의 원칙, 수익환원법은 수익성의 원칙, 원가법은 비용성의 원칙에 바탕을 둡니다."}, {"id": 10, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "최유효이용은 합법성·물리적 가능성·경제적 합리성을 갖춘 최고·최선의 이용이다.", "a": true, "e": "최유효이용은 대상·시기·조건을 정하고 합법성, 물리적 가능성, 경제적 합리성을 모두 충족하는 이용입니다."}, {"id": 11, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "LTV는 대출금을 연소득으로 나눈 비율이다.", "a": false, "e": "LTV는 대출금 ÷ 담보가치입니다. 소득 대비 상환 부담은 DTI·DSR입니다."}, {"id": 12, "s": 1, "sname": "부동산학개론", "code": "hak", "q": "공시지가는 조세·보상 등 정부 정책의 기준으로 활용된다.", "a": true, "e": "표준지공시지가·개별공시지가는 과세, 보상, 국토계획 수립 등의 기준으로 쓰입니다."}, {"id": 13, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "부동산 물권변동은 등기를 해야 효력이 생기는 것이 원칙이다.", "a": true, "e": "법률행위에 의한 부동산 물권의 득실·변경은 등기를 해야 효력이 생깁니다(민법 제186조)."}, {"id": 14, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "착오에 의한 의사표시는 무효이다.", "a": false, "e": "중요부분의 착오가 있고 표의자에게 과실이 없으면 취소할 수 있습니다(제109조). 무효가 아닙니다."}, {"id": 15, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "통정허위표시는 무효이며 선의의 제3자에게 대항할 수 없다.", "a": true, "e": "제108조에 따라 당사자 사이 무효이고, 선의의 제3자에게 대항하지 못합니다."}, {"id": 16, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "비진의표시는 항상 무효이다.", "a": false, "e": "원칙적으로 유효하고, 상대방이 진의가 아님을 알았거나 알 수 있었을 때 무효입니다(제107조)."}, {"id": 17, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "무권대리의 상대방은 본인에게 추인 여부의 최고를 할 수 있다.", "a": true, "e": "무권대리의 상대방은 본인에게 추인의 최고권과 추인 전 철회권을 가집니다(제130조)."}, {"id": 18, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "지상권의 존속기간은 견고한 건물이나 수목의 소유를 목적으로 하는 경우 15년 이상이어야 한다.", "a": false, "e": "견고한 건물·수목은 30년, 일반 건물은 15년, 공작물은 5년 이상입니다(제280조)."}, {"id": 19, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "전세권의 존속기간은 10년을 넘지 못한다.", "a": true, "e": "전세권 존속기간은 최장 10년이며, 건물 전세권은 최단 1년입니다(제312조)."}, {"id": 20, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "점유회수청구권은 점유를 빼앗긴 날부터 3년 안에 행사해야 한다.", "a": false, "e": "점유를 빼앗긴 날부터 1년 이내에 행사해야 합니다(제210조)."}, {"id": 21, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "주택임대차에서 대항력은 인도와 주민등록을 마친 때부터 효력이 생긴다.", "a": false, "e": "인도와 주민등록(전입신고)을 마치면 그 다음 날부터 효력이 생깁니다(주택임대차보호법 제3조)."}, {"id": 22, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "주택임대차 계약갱신요구권은 1회에 한하여 행사할 수 있고 갱신 기간은 2년이다.", "a": true, "e": "제6조의3에 따라 1회에 한정되고 갱신 기간은 2년입니다. 최초 2년과 합쳐 최대 4년 거주가 가능합니다."}, {"id": 23, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "주택임대차 차임 증액청구는 약정 차임의 1/20(5%)을 초과할 수 없다.", "a": true, "e": "제7조 제2항에 따라 1/20을 초과하지 못하고, 증액 후 1년 내에는 다시 청구하지 못합니다."}, {"id": 24, "s": 2, "sname": "민법 및 민사특별법", "code": "min", "q": "상가건물임대차에서 환산보증금이 기준을 초과해도 우선변제권은 적용된다.", "a": false, "e": "환산보증금이 기준을 초과하면 확정일자에 의한 우선변제권, 5% 증액 상한 등은 적용되지 않습니다. 대항력·갱신요구권·권리금 보호는 적용됩니다."}, {"id": 25, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "중개사무소 개설등록은 시·도지사에게 한다.", "a": false, "e": "중개사무소를 두려는 지역을 관할하는 시장·군수·구청장에게 개설등록을 합니다(제9조)."}, {"id": 26, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "금고 이상의 실형을 선고받고 집행이 종료된 날부터 3년이 지나지 않으면 결격사유이다.", "a": true, "e": "제10조 제1항 제4호의 결격사유입니다. 어떤 법을 위반했든 금고 이상의 실형이면 해당합니다."}, {"id": 27, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "금고 이상의 형의 집행유예를 받은 자는 유예기간이 만료된 날부터 2년이 지나지 않으면 결격사유이다.", "a": true, "e": "2023년 개정으로 강화되어 유예기간 만료일부터 2년까지 결격입니다."}, {"id": 28, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "이 법 위반으로 200만원의 벌금을 선고받은 자는 결격사유이다.", "a": false, "e": "이 법 위반으로 300만원 이상의 벌금형이 결격사유입니다(제10조 제1항 제11호). 300만원 미만은 해당하지 않습니다."}, {"id": 29, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "중개보조원은 중개대상물의 확인·설명을 할 수 있다.", "a": false, "e": "확인·설명은 개업공인중개사와 소속공인중개사가 하며, 중개보조원은 보조 업무만 합니다."}, {"id": 30, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "중개대상물 확인·설명서는 5년간 보존해야 한다.", "a": false, "e": "시행령 제21조 제4항에 따라 3년간 보존합니다."}, {"id": 31, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "법인이 아닌 개업공인중개사는 업무 시작 전 2억원 이상의 손해배상 보증을 설정해야 한다.", "a": true, "e": "시행령 제24조에 따라 법인 아닌 경우 2억원 이상, 법인은 4억원 이상(분사무소마다 2억원 이상 추가)입니다."}, {"id": 32, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "월세의 거래금액은 보증금 + (월차임 × 100)으로 하되, 그 합이 5천만원 미만이면 보증금 + (월차임 × 70)으로 한다.", "a": true, "e": "시행규칙 제20조 제5항 제1호의 규정입니다."}, {"id": 33, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "주택 매매 거래금액이 8억원이면 중개보수 상한요율은 0.4%이다.", "a": true, "e": "2억원 이상 9억원 미만은 0.4% 구간입니다. 한도액은 없습니다."}, {"id": 34, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "주택 매매 거래금액 1억 9천만원의 경우 0.5%를 곱한 95만원이 중개보수 상한이다.", "a": false, "e": "0.5% 구간이지만 한도액 80만원이므로 상한은 80만원입니다."}, {"id": 35, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "중개보수는 특별한 약정이 없으면 거래대금 지급이 완료된 날 지급한다.", "a": true, "e": "시행령 제27조의2에 따라 약정이 있으면 그에 따르고, 없으면 거래대금 지급 완료일이 지급 시기입니다."}, {"id": 36, "s": 3, "sname": "공인중개사법령 및 중개실무", "code": "broker", "q": "오피스텔(전용 85㎡ 이하, 전용입식 부엌·수세식 화장실·목욕시설 갖춤) 매매의 상한요율은 1천분의 5(0.5%)이다.", "a": true, "e": "시행규칙 제20조 제4항 제1호·별표 2의 요건을 갖춘 오피스텔은 매매·교환 0.5%, 임대차 0.4% 이내에서 협의합니다."}, {"id": 37, "s": 4, "sname": "부동산공법", "code": "pub", "q": "국토계획법상 용도지역은 도시지역·관리지역·농림지역·자연환경보전지역의 4개 대분류로 나뉜다.", "a": true, "e": "대분류 4개이며 세부 용도지역은 21개입니다."}, {"id": 38, "s": 4, "sname": "부동산공법", "code": "pub", "q": "계획관리지역의 건폐율 최대한도는 20%이다.", "a": false, "e": "계획관리지역은 40% 이하이고, 보전관리·생산관리지역이 20% 이하입니다."}, {"id": 39, "s": 4, "sname": "부동산공법", "code": "pub", "q": "제2종일반주거지역의 용적률 최대한도는 250%이다.", "a": true, "e": "제2종일반주거지역 용적률은 100% 이상 250% 이하입니다."}, {"id": 40, "s": 4, "sname": "부동산공법", "code": "pub", "q": "개발행위허가는 원칙적으로 특별시장·광역시장·도지사가 한다.", "a": false, "e": "국토계획법상 개발행위허가권자는 원칙적으로 시장·군수·구청장입니다."}, {"id": 41, "s": 4, "sname": "부동산공법", "code": "pub", "q": "개발제한구역에서는 원칙적으로 상업·업무용 건축물의 신축이 허용된다.", "a": false, "e": "개발제한구역은 원칙적으로 개발행위가 금지되고, 주택의 증축·개축 등 예외적 허용 행위만 가능합니다."}, {"id": 42, "s": 4, "sname": "부동산공법", "code": "pub", "q": "건축물을 건축하려는 자는 원칙적으로 특별시장·광역시장·시장·군수·구청장의 허가를 받아야 한다.", "a": true, "e": "건축허가권자는 특별시장·광역시장·시장·군수·구청장이며, 소규모 건축물은 건축신고 대상이 됩니다."}, {"id": 43, "s": 4, "sname": "부동산공법", "code": "pub", "q": "농지 소유 자격은 원칙적으로 누구나 인정된다.", "a": false, "e": "농지는 원칙적으로 농업인 또는 농업법인만 자기 농업경영에 이용할 목적으로 소유할 수 있습니다."}, {"id": 44, "s": 4, "sname": "부동산공법", "code": "pub", "q": "주말·체험영농을 목적으로 하는 경우 농업진흥지역 밖의 농지로 세대원 전부 합계 1천㎡ 미만까지 소유할 수 있다.", "a": true, "e": "농지법 제6조 제2항 제3호·제7조 제3항에 따른 예외입니다."}, {"id": 45, "s": 4, "sname": "부동산공법", "code": "pub", "q": "산지는 보전산지와 준보전산지로 구분된다.", "a": true, "e": "보전산지는 다시 임업용 산지와 공익용 산지로 나뉩니다."}, {"id": 46, "s": 4, "sname": "부동산공법", "code": "pub", "q": "도시개발사업은 수용·사용 방식으로만 시행할 수 있다.", "a": false, "e": "환지 방식, 수용·사용 방식, 혼합 방식이 모두 가능합니다."}, {"id": 47, "s": 4, "sname": "부동산공법", "code": "pub", "q": "도시 및 주거환경정비법상 정비사업에는 재개발·재건축이 포함되지 않는다.", "a": false, "e": "주거환경개선사업, 재개발사업, 재건축사업, 재정비촉진사업 등이 정비사업에 포함됩니다."}, {"id": 48, "s": 4, "sname": "부동산공법", "code": "pub", "q": "국토계획법상 용도구역에는 개발제한구역, 토지거래계약허가구역, 수산자원보호구역 등이 있다.", "a": true, "e": "용도구역은 용도지역과 중복해 지정할 수 있으며 개발제한구역·토지거래계약허가구역·유보구역·수산자원보호구역이 있습니다."}, {"id": 49, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "지적공부에는 토지대장, 임야대장, 지적도, 임야도 등이 있다.", "a": true, "e": "공간정보법상 지적공부에는 토지대장·임야대장·지적도·임야도·공유지연명부·대지권등록부 등이 있습니다."}, {"id": 50, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "등기부의 갑구에는 소유권에 관한 사항을, 을구에는 소유권 이외의 권리에 관한 사항을 기록한다.", "a": true, "e": "표제부는 부동산의 표시, 갑구는 소유권, 을구는 소유권 외의 권리(근저당권·전세권 등)입니다."}, {"id": 51, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "부동산 등기에는 공신력이 인정된다.", "a": false, "e": "우리 민법은 부동산 등기의 공신력을 인정하지 않습니다. 등기는 실체관계에 부합해야 유효합니다."}, {"id": 52, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "등기는 원칙적으로 등기권리자와 등기의무자가 공동으로 신청한다.", "a": true, "e": "부동산등기법 제23조의 공동신청 원칙입니다. 판결·상속·경매 등은 단독신청 예외입니다."}, {"id": 53, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "판결에 의한 등기도 등기권리자와 등기의무자가 공동으로 신청하는 것이 원칙이다.", "a": false, "e": "판결에 의한 등기는 등기권리자가 단독으로 신청할 수 있습니다."}, {"id": 54, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "주택 취득세율은 취득가액이 6억원 이하인 경우 1%이다.", "a": true, "e": "지방세법상 주택 취득세율은 6억원 이하 1%, 6억원 초과 9억원 이하 1~3% 누진, 9억원 초과 3%입니다."}, {"id": 55, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "취득세는 취득일부터 30일 이내에 납부해야 한다.", "a": false, "e": "취득세는 취득일부터 60일 이내(상속은 6개월 이내)에 납부합니다."}, {"id": 56, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "재산세의 과세기준일은 매년 6월 1일이다.", "a": true, "e": "6월 1일 현재 소유자가 재산세 납세의무자입니다."}, {"id": 57, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "종합부동산세의 과세기준일은 1월 1일이다.", "a": false, "e": "종합부동산세도 매년 6월 1일이 과세기준일입니다."}, {"id": 58, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "양도소득세의 양도시기는 등기일만 기준으로 한다.", "a": false, "e": "대금 청산일과 등기일 중 빠른 날이 양도시기입니다."}, {"id": 59, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "1세대 1주택 비과세는 보유 2년 이상과 양도가액 12억원 이하를 요건으로 하는 것이 일반적이다.", "a": true, "e": "1세대 1주택 고가주택 기준은 양도가액 12억원이며, 조정대상지역 취득 시 거주 2년 요건이 추가됩니다."}, {"id": 60, "s": 5, "sname": "부동산공시법령", "code": "gongsi", "q": "부동산을 1년 미만 보유하고 양도해도 단기보유 중과세율은 적용되지 않는다.", "a": false, "e": "1년 미만 보유 70%, 1년 이상 2년 미만 보유 60%의 단기보유 중과세율이 적용됩니다(일부 예외 있음)."}], "subjects": {"1": "부동산학개론", "2": "민법 및 민사특별법", "3": "공인중개사법령 및 중개실무", "4": "부동산공법", "5": "부동산공시법령"}};
+
+/* ---------- utils ---------- */
+const $ = s=>document.querySelector(s);
+const won = n => Math.floor(Math.max(0,n)).toLocaleString("ko-KR")+"원";
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function load(){ try{ return JSON.parse(localStorage.getItem("realtor_ox_v1")||"{}"); }catch(e){ return {}; } }
+function save(o){ try{ localStorage.setItem("realtor_ox_v1", JSON.stringify(o)); }catch(e){} }
+let store = load(); store.ox = store.ox || {};
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    $("#feeTab").classList.toggle("hide", t.dataset.tab!=="fee");
+    $("#oxTab").classList.toggle("hide", t.dataset.tab!=="ox");
+    if(t.dataset.tab==="ox") renderOxHome();
+    window.scrollTo(0,0);
+  };
+});
+
+/* ================= FEE CALCULATOR ================= */
+function bracket(table, amount){
+  for(const b of table){
+    if(amount >= b.from && (b.to===null || amount < b.to)) return b;
+  }
+  return table[table.length-1];
+}
+function rowsTable(table){
+  return table.map(b=>{
+    const cap = b.cap ? won(b.cap) : "없음";
+    const rate = (b.rate*100).toFixed(1)+"%";
+    return `<div class="calcrow"><span>${esc(b.label)}</span><span>${rate} · 한도 ${cap}</span></div>`;
+  }).join("");
+}
+$("#tableTrade").innerHTML = rowsTable(DATA.trade);
+$("#tableLease").innerHTML = rowsTable(DATA.lease);
+
+function syncForm(){
+  const deal = $("#deal").value;
+  $("#leaseBox").classList.toggle("hide", deal!=="lease");
+  $("#presaleBox").classList.toggle("hide", deal!=="presale");
+  $("#amountBox").classList.toggle("hide", deal==="lease");
+}
+$("#deal").onchange = syncForm;
+syncForm();
+
+const QUICK = [50000000, 100000000, 200000000, 300000000, 600000000, 900000000];
+function renderQuick(){
+  const deal = $("#deal").value;
+  $("#quick").innerHTML = deal==="lease" ? "" : QUICK.map(v=>`<button class="chip" data-q="${v}">${(v/100000000).toFixed(1).replace(".0","")}억</button>`).join("");
+  document.querySelectorAll("#quick [data-q]").forEach(b=>b.onclick=()=>{
+    const el = deal==="presale" ? $("#paid") : $("#price");
+    el.value = b.dataset.q;
+  });
+}
+$("#deal").addEventListener("change", renderQuick);
+renderQuick();
+
+$("#clearBtn").onclick = ()=>{
+  ["price","deposit","monthly","paid","premium"].forEach(id=>$("#"+id).value="");
+  $("#result").classList.add("hide");
+};
+
+$("#calcBtn").onclick = ()=>{
+  const target = $("#target").value;
+  const deal = $("#deal").value;
+  const num = id => Math.max(0, Number($("#"+id).value||0));
+  let amount = 0, notes = [], calcRows = [];
+
+  if(deal==="lease"){
+    const dep = num("deposit"), mon = num("monthly");
+    if(dep<=0 && mon<=0){ alert("보증금 또는 월세를 입력하세요."); return; }
+    if(mon > 0){
+      const base = dep + mon*100;
+      if(base < 50000000){
+        amount = dep + mon*70;
+        notes.push("보증금 + (월세 × 100) = "+won(base)+" → <b>5천만원 미만</b>이므로 보증금 + (월세 × 70)으로 재산정");
+      } else {
+        amount = base;
+        notes.push("거래금액 = 보증금 + (월세 × 100) = "+won(dep)+" + "+won(mon)+" × 100");
+      }
+    } else {
+      amount = dep;
+      notes.push("전세: 거래금액 = 보증금 전액");
+    }
+  } else if(deal==="presale"){
+    const paid = num("paid"), prem = Number($("#premium").value||0);
+    amount = Math.max(0, paid + prem);
+    notes.push("분양권 거래금액 = 거래 당시까지 불입한 금액(융자 포함) + 프리미엄 = "+won(paid)+" + "+won(prem));
+  } else {
+    amount = num("price");
+    if(amount<=0){ alert("거래금액을 입력하세요."); return; }
+  }
+
+  let rate, cap = null, label = "", kind = "";
+  if(target==="house"){
+    if(deal==="lease"){ const b = bracket(DATA.lease, amount); rate=b.rate; cap=b.cap; label=b.label; kind="주택 임대차 등"; }
+    else { const b = bracket(DATA.trade, amount); rate=b.rate; cap=b.cap; label=b.label; kind="주택 매매·교환"; }
+  } else if(target==="officetel"){
+    if(deal==="lease"){ rate=0.004; kind="요건 충족 오피스텔 임대차"; label="전체 금액"; }
+    else { rate=0.005; kind="요건 충족 오피스텔 매매·교환"; label="전체 금액"; }
+  } else {
+    rate=0.009; kind="주택 외 중개대상물 (상한요율 이내 협의 · 최대 0.9%)"; label="전체 금액";
+  }
+  let fee = amount * rate;
+  let capped = false;
+  if(cap!==null && fee > cap + 1e-6){ fee = cap; capped = true; }
+  fee = Math.floor(fee + 1e-6);
+  const vat = Math.floor(fee * 0.1);
+  const total = fee + vat;
+
+  calcRows.push(`<div class="calcrow"><span>대상 · 거래</span><span>${esc(kind)}</span></div>`);
+  calcRows.push(`<div class="calcrow big"><span>거래금액</span><span>${won(amount)}</span></div>`);
+  notes.forEach(n=>calcRows.push(`<div class="calcrow"><span>산정</span><span style="font-weight:600;font-size:.86rem">${n}</span></div>`));
+  calcRows.push(`<div class="calcrow"><span>적용 구간</span><span>${esc(label)}</span></div>`);
+  calcRows.push(`<div class="calcrow"><span>상한요율</span><span>${(rate*100).toFixed(1)}%</span></div>`);
+  calcRows.push(`<div class="calcrow"><span>한도액</span><span>${cap!==null ? won(cap) : "없음"}</span></div>`);
+  calcRows.push(`<div class="calcrow big"><span>중개보수 상한 (일방)</span><span>${won(fee)}</span></div>`);
+  calcRows.push(`<div class="calcrow"><span>부가가치세(10%) 포함</span><span>${won(total)}</span></div>`);
+  calcRows.push(`<div class="calcrow"><span>쌍방 각각 부담 시 합계(부가세 별도)</span><span>${won(fee*2)}</span></div>`);
+
+  const capNote = capped ? `<div class="warn" style="color:var(--red)"><b>한도액 적용</b> — 요율을 곱한 금액(${won(Math.floor(amount*rate + 1e-6))})이 한도액 ${won(cap)}을 넘어 한도액으로 제한했습니다.</div>` : "";
+  $("#result").classList.remove("hide");
+  $("#result").innerHTML = `<div class="rescard">
+      <h2 style="font-size:1.05rem;margin-bottom:6px">계산 결과</h2>
+      ${calcRows.join("")}
+      ${capNote}
+      <div class="warn">이 금액은 시행규칙상 <b>상한</b>입니다. 실제 중개보수는 중개의뢰인과 개업공인중개사가 이 범위 안에서 협의해 정합니다.
+      부가가치세는 별도입니다. 건축물 중 주택 면적이 1/2 이상이면 주택 요율, 1/2 미만이면 주택 외 요율을 적용합니다(시행규칙 제20조 제6항).</div>
+    </div>`;
+  $("#result").scrollIntoView({behavior:"smooth", block:"nearest"});
+};
+
+/* ================= OX 60 ================= */
+let ox = null;
+function oxSummaryText(){
+  const total = DATA.ox.length;
+  const done = Object.keys(store.ox).length;
+  const right = Object.values(store.ox).filter(x=>x.ok).length;
+  const wrong = Object.values(store.ox).filter(x=>!x.ok).length;
+  return `전체 ${total}문항 · 푼 문항 ${done} · 맞힘 ${right} · 틀림 ${wrong}`;
+}
+function renderOxHome(){
+  $("#oxHome").classList.remove("hide"); $("#oxCard").classList.add("hide"); $("#oxDone").classList.add("hide");
+  $("#oxSummary").textContent = oxSummaryText();
+  const subs = Object.keys(DATA.subjects).map(Number);
+  $("#oxChips").innerHTML = subs.map(s=>{
+    const n = DATA.ox.filter(q=>q.s===s).length;
+    return `<button class="chip" data-s="${s}">${esc(DATA.subjects[s])} (${n})</button>`;
+  }).join("");
+  document.querySelectorAll("#oxChips [data-s]").forEach(b=>b.onclick=()=>startOx(Number(b.dataset.s), "subject"));
+  $("#oxWrongBtn").disabled = Object.values(store.ox).filter(x=>!x.ok).length===0;
+}
+function startOx(subject, mode){
+  let list;
+  if(mode==="subject") list = DATA.ox.filter(q=>q.s===subject);
+  else if(mode==="wrong") list = DATA.ox.filter(q=>store.ox[q.id] && !store.ox[q.id].ok);
+  else list = DATA.ox.slice();
+  if(!list.length){ alert("문항이 없습니다."); return; }
+  ox = {list, idx:0, ok:0, done:0, answered:false, mode, subject};
+  $("#oxHome").classList.add("hide"); $("#oxDone").classList.add("hide"); $("#oxCard").classList.remove("hide");
+  drawOx();
+}
+function drawOx(){
+  const q = ox.list[ox.idx];
+  ox.answered = false;
+  $("#oxMeta").textContent = q.sname;
+  $("#oxProg").textContent = (ox.idx+1) + " / " + ox.list.length;
+  $("#oxBar").style.width = ((ox.idx)/ox.list.length*100)+"%";
+  $("#oxQ").textContent = q.q;
+  const o = $("#oxO"), x = $("#oxX");
+  o.className = "oxbtn o"; x.className = "oxbtn x";
+  o.disabled = false; x.disabled = false;
+  $("#oxFb").className = "feedback hide"; $("#oxFb").innerHTML = "";
+  $("#oxNextBtn").classList.add("hide");
+  window.scrollTo(0,0);
+}
+function answerOx(val){
+  if(!ox || ox.answered) return;
+  const q = ox.list[ox.idx];
+  ox.answered = true; ox.done++;
+  const ok = (val === q.a);
+  if(ok) ox.ok++;
+  store.ox[q.id] = {ok, a:q.a, at:Date.now()};
+  save(store);
+  const o = $("#oxO"), x = $("#oxX");
+  o.disabled = true; x.disabled = true;
+  const correctBtn = q.a ? o : x;
+  const wrongBtn = q.a ? x : o;
+  correctBtn.classList.add("ok");
+  if(!ok) (val ? o : x).classList.add("no");
+  const fb = $("#oxFb");
+  fb.className = "feedback " + (ok ? "ok" : "no");
+  fb.innerHTML = `<div class="ans">${ok ? "정답입니다" : "아쉽습니다"} — 정답 ${q.a ? "O" : "X"}</div>
+    <div class="e">${esc(q.e)}</div>`;
+  $("#oxBar").style.width = ((ox.idx+1)/ox.list.length*100)+"%";
+  const nb = $("#oxNextBtn");
+  nb.classList.remove("hide");
+  nb.textContent = (ox.idx === ox.list.length-1) ? "결과 보기" : "다음 문항";
+}
+$("#oxO").onclick = ()=>answerOx(true);
+$("#oxX").onclick = ()=>answerOx(false);
+$("#oxNextBtn").onclick = ()=>{
+  if(ox.idx < ox.list.length-1){ ox.idx++; drawOx(); }
+  else showOxDone();
+};
+$("#oxHomeBtn").onclick = ()=>renderOxHome();
+$("#oxStartAll").onclick = ()=>startOx(null, "all");
+$("#oxWrongBtn").onclick = ()=>startOx(null, "wrong");
+$("#oxResetBtn").onclick = ()=>{
+  if(confirm("OX 기록을 지울까요?")){ store.ox = {}; save(store); renderOxHome(); }
+};
+function showOxDone(){
+  $("#oxCard").classList.add("hide"); $("#oxDone").classList.remove("hide");
+  const total = ox.list.length, right = ox.ok, pct = Math.round(right/total*100);
+  const wrongItems = ox.list.filter(q=>store.ox[q.id] && !store.ox[q.id].ok);
+  const wrongHtml = wrongItems.length ? wrongItems.map(q=>`<div class="ox-item"><b>${q.a?"O":"X"}</b> · ${esc(q.q)}</div>`).join("")
+    : `<p class="sumline">틀린 문항이 없습니다.</p>`;
+  $("#oxDone").innerHTML = `<h2 style="font-size:1.05rem;margin-bottom:8px">채점 결과</h2>
+    <p class="sumline"><b>${total}문항 중 ${right}문항 정답</b> · 정답률 ${pct}% · 점수 ${Math.round(right/total*100)}점</p>
+    <h3 style="font-size:.95rem;margin:10px 0 4px">틀린 문항 (${wrongItems.length})</h3>
+    ${wrongHtml}
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="renderOxHome()">처음으로</button>
+      <button class="btn ghost" onclick="startOx(null,'wrong')">틀린 문항만 다시</button>
+    </div>`;
+  window.scrollTo(0,0);
+}
+renderOxHome();
+</script>
+</body>
+</html>
