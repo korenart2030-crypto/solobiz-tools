@@ -1604,6 +1604,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "tw-labor-tax-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -2925,6 +2934,14 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/cert-driver.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "tw-labor-tax-zh": {
+   "slug": "tw-labor-tax-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-labor-tax-zh.html",
+   "price": "US$4.99",
    "in_store": true
   }
  }

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10322B">
+<title>退休金與稅務試算器｜2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--green:#2C6B5E;--panel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:15px}
+header{background:linear-gradient(135deg,#0B241E,#10322B 55%,#1D5B4C);color:#F7F2E4;padding:20px 18px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px;font-weight:900}
+.sub{font-size:13px;color:#D9D2C2;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;border:1px solid rgba(228,198,138,.5);border-radius:999px;padding:3px 10px;color:#F7F2E4;background:rgba(255,255,255,.08)}
+.price{font-weight:900;color:#FFD79A}
+main{max-width:1180px;width:100%;margin:0 auto;padding:14px 14px 40px;overflow-x:clip}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.tabbtn{font-family:inherit;cursor:pointer;border:1px solid var(--rule);background:#FFFDF7;color:var(--forest);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.tabbtn.on{background:var(--forest);color:#F7F2E4;border-color:var(--forest)}
+.panel{display:none}
+.panel.on{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start;width:100%}
+.layout>div{min-width:0;max-width:100%}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,50,43,.04);min-width:0;max-width:100%;overflow:hidden}
+.card h2{font-size:16px;color:var(--forest);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--forest);font-weight:900}
+.card h3{font-size:13.5px;color:var(--forest2);margin:12px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+input[type=number],select{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;font-size:14px;background:#FFFDF7;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid #B4813A66;border-color:var(--gold)}
+.field{margin-bottom:9px;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:10px 16px;margin:4px 0 10px}
+.checks label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:700;margin:0}
+.checks input{width:17px;height:17px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;padding:9px 14px;font-size:13.5px;font-weight:800}
+.btn-p{background:var(--forest);color:#F7F2E4}
+.btn-g{background:var(--gold);color:#FFFFFF}
+.btn-o{background:#EEE7D8;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi .v.gold{color:var(--gold)} .kpi .v.red{color:var(--red)}
+.kpi .s{font-size:11px;color:var(--muted)}
+svg.chart{width:100%;height:auto;display:block;background:#FFFDF7;border:1px solid var(--rule);border-radius:12px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:12.2px;line-height:1.5;min-width:0;table-layout:fixed}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:5px 6px;font-weight:800;white-space:normal;vertical-align:bottom;overflow-wrap:anywhere}
+table.t td{border:1px solid var(--rule);padding:6px 7px;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+table.t tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+table.t td.b{font-weight:900;color:var(--forest)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.pill.ok{background:#DDEBE3;color:#1D5B4C}.pill.bad{background:#F3D2C8;color:#A6321F}.pill.tie{background:#EEE7D8;color:#6B6659}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.verdict{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:13.5px;line-height:1.7;font-weight:700}
+.verdict.ok{background:#EAF1ED;border-left:5px solid var(--forest2);color:#123A2E}
+.verdict.warn{background:#F8E4DE;border-left:5px solid var(--red);color:#6E2115}
+.verdict.gold{background:#F6EDDD;border-left:5px solid var(--gold);color:#4A3315}
+.diag{font-size:13px;line-height:1.75}
+.diag b{color:var(--forest)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#10322B;color:#F7F2E4;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(max-width:380px){h1{font-size:20px}.kpi .v{font-size:17px}}
+@media print{header{background:#10322B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.btnrow,.tabs,.tabbtn{display:none}.panel{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="kick">KORENART PRESS · 2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</div>
+  <h1>退休金與稅務試算器</h1>
+  <p class="sub">TW_Pension_Tax_Simulator.html — 勞保老年年金 vs 一次領損益平衡（SVG）・勞退 6% 自提節稅與複利・綜所稅 5 段累進與標準 vs 列舉判定（SVG）</p>
+  <div class="badges"><span class="badge">PC・平板・手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用・資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
+ </div>
+</header>
+<main>
+<div class="tabs">
+ <button class="tabbtn on" data-tab="pension">① 勞保年金 vs 一次領</button>
+ <button class="tabbtn" data-tab="labor">② 勞退 6% 自提節稅</button>
+ <button class="tabbtn" data-tab="tax">③ 綜合所得稅：標準 vs 列舉</button>
+</div>
+
+<!-- ================= ① 勞保年金 ================= -->
+<section class="panel on" id="panel-pension">
+<div class="layout">
+ <div>
+  <section class="card">
+   <h2>① 勞保老年給付：輸入資料</h2>
+   <div class="row">
+    <div class="field"><label>平均月投保薪資（元，上限 45,800）</label><input type="number" id="p_avgSalary" min="0" max="45800" step="100" value="42000"></div>
+    <div class="field"><label>勞保年資（年，可含小數）</label><input type="number" id="p_years" min="0" max="60" step="0.5" value="30"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>法定請領年齡（依出生年次）</label><select id="p_legalAge"><option>60</option><option>61</option><option>62</option><option>63</option><option>64</option><option selected>65</option></select></div>
+    <div class="field"><label>提前（-）/ 延後（+）年數（-5～+5）</label><input type="number" id="p_offset" min="-5" max="5" step="1" value="0"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>折現率（%，0＝名目累計）</label><input type="number" id="p_discount" min="0" max="10" step="0.5" value="0"></div>
+    <div class="field"><label>預期壽命（歲，用於累計比較）</label><input type="number" id="p_lifeAge" min="60" max="105" step="1" value="85"></div>
+   </div>
+   <div class="note">勞保老年年金：年資滿 15 年、達法定請領年齡；A 式＝平均月投保薪資×年資×0.775%＋3,000、B 式＝×1.55%，擇優。提前每 1 年減 4%、延後每 1 年增 4%，最多 ±5 年（±20%）。一次請領（限 97-12-31 前有勞保年資者）：前 15 年 1 個月、後 15 年 2 個月，上限 45 個月。</div>
+   <div class="btnrow"><button class="btn-p" id="p_save">儲存條件</button><button class="btn-o" id="p_reset">重設</button><button class="btn-g" onclick="window.print()">列印</button></div>
+  </section>
+ </div>
+ <div>
+  <div class="kpis">
+   <div class="kpi"><div class="l">擇優月領年金</div><div class="v" id="kMonthly">—</div><div class="s" id="sMonthly">—</div></div>
+   <div class="kpi"><div class="l">一次請領金額</div><div class="v gold" id="kLump">—</div><div class="s" id="sLump">—</div></div>
+   <div class="kpi"><div class="l">損益平衡年齡</div><div class="v" id="kBe">—</div><div class="s" id="sBe">—</div></div>
+   <div class="kpi"><div class="l">預期壽命累計差</div><div class="v" id="kDiff">—</div><div class="s" id="sDiff">—</div></div>
+  </div>
+  <section class="card"><h2>累積月領 vs 一次領（SVG）</h2><svg class="chart" id="pensionChart" viewBox="0 0 640 290" role="img" aria-label="月領累計與一次領比較圖"></svg>
+   <div class="verdict ok" id="pensionVerdict">—</div>
+  </section>
+  <section class="card"><h2>60～70 歲請領月領對照表</h2><div class="tw"><table class="t" id="pensionTable"><thead><tr><th>請領年齡</th><th>提前／延後</th><th>比例</th><th>月領金額</th><th>損益平衡年齡（該年齡請領）</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">平均月投保薪資為最高 60 個月平均；一次請領之平均月投保薪資為退保前 3 年平均（實際可能略低）。金額四捨五入至元，僅供試算，實際以勞動部勞工保險局核定為準。勞保老年給付免納所得稅。</p>
+  </section>
+ </div>
+</div>
+</section>
+
+<!-- ================= ② 勞退自提 ================= -->
+<section class="panel" id="panel-labor">
+<div class="layout">
+ <div>
+  <section class="card">
+   <h2>② 勞退 6% 自提：輸入資料</h2>
+   <div class="row">
+    <div class="field"><label>月提繳工資（元，上限 150,000）</label><input type="number" id="l_salary" min="0" max="150000" step="100" value="45800"></div>
+    <div class="field"><label>自願提繳比率（%，0～6）</label><input type="number" id="l_selfRate" min="0" max="6" step="0.5" value="6"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>現有專戶餘額（元）</label><input type="number" id="l_balance" min="0" step="1000" value="0"></div>
+    <div class="field"><label>距 60 歲提繳年數（年）</label><input type="number" id="l_years" min="0" max="45" step="1" value="30"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>勞退基金年化報酬率（%）</label><input type="number" id="l_ret" min="0" max="12" step="0.5" value="4"></div>
+    <div class="field"><label>邊際所得稅率（%）</label><select id="l_bracket"><option>5</option><option selected>12</option><option>20</option><option>30</option><option>40</option></select></div>
+   </div>
+   <div class="note">雇主每月提繳 6%（不得低於）；自願提繳 0～6% 不計入當年度薪資所得（勞工退休金條例第 14 條第 3 項），一年可調整 2 次。專戶收益不低於 2 年定存利率，不足由國庫補足。月退休金＝專戶金額÷20.2397÷12（60 歲、平均餘命 23 年、利率 1.1473%）。</div>
+   <div class="btnrow"><button class="btn-p" id="l_save">儲存條件</button><button class="btn-o" id="l_reset">重設</button><button class="btn-g" onclick="window.print()">列印</button></div>
+  </section>
+ </div>
+ <div>
+  <div class="kpis">
+   <div class="kpi"><div class="l">每月自提</div><div class="v" id="kSelfM">—</div><div class="s" id="sSelfM">—</div></div>
+   <div class="kpi"><div class="l">每年節稅</div><div class="v gold" id="kSaving">—</div><div class="s" id="sSaving">—</div></div>
+   <div class="kpi"><div class="l">專戶終值（雇主＋自提）</div><div class="v" id="kFvTotal">—</div><div class="s" id="sFvTotal">—</div></div>
+   <div class="kpi"><div class="l">60 歲月退休金估算</div><div class="v" id="kPensionM">—</div><div class="s" id="sPensionM">—</div></div>
+  </div>
+  <section class="card"><h2>專戶累積曲線（SVG）</h2><svg class="chart" id="laborChart" viewBox="0 0 640 280" role="img" aria-label="勞退專戶累積比較圖"></svg>
+   <div class="verdict ok" id="laborVerdict">—</div>
+  </section>
+  <section class="card"><h2>自提 6% 一年節稅對照（月提繳工資 × 邊際稅率）</h2><div class="tw"><table class="t"><thead><tr><th>月提繳工資</th><th>年自提 6%</th><th>5%</th><th>12%</th><th>20%</th><th>30%</th><th>40%</th></tr></thead><tbody>
+<tr><td class='b'>30,300</td><td>21,816</td><td>1,091</td><td>2,618</td><td>4,363</td><td>6,545</td><td>8,726</td></tr>
+<tr><td class='b'>45,800</td><td>32,976</td><td>1,649</td><td>3,957</td><td>6,595</td><td>9,893</td><td>13,190</td></tr>
+<tr><td class='b'>60,800</td><td>43,776</td><td>2,189</td><td>5,253</td><td>8,755</td><td>13,133</td><td>17,510</td></tr>
+<tr><td class='b'>80,200</td><td>57,744</td><td>2,887</td><td>6,929</td><td>11,549</td><td>17,323</td><td>23,098</td></tr>
+<tr><td class='b'>150,000</td><td>108,000</td><td>5,400</td><td>12,960</td><td>21,600</td><td>32,400</td><td>43,200</td></tr>
+</tbody></table></div>
+   <p class="note">以年自提×邊際稅率概算，未計扣除後級距變動；實際稅額以財政部報稅系統為準。自提金額於請領時屬退職所得（一次領 206,000 元×年資以下免稅；分期領全年減 894,000 元）。</p>
+  </section>
+ </div>
+</div>
+</section>
+
+<!-- ================= ③ 綜合所得稅 ================= -->
+<section class="panel" id="panel-tax">
+<div class="layout">
+ <div>
+  <section class="card">
+   <h2>③ 綜合所得稅（115・116 年度）：輸入資料</h2>
+   <div class="row">
+    <div class="field"><label>薪資所得總額（元）</label><input type="number" id="t_salaryIncome" min="0" step="10000" value="900000"></div>
+    <div class="field"><label>其他所得（利息、股利、租金等，元）</label><input type="number" id="t_otherIncome" min="0" step="10000" value="0"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>有薪資的人數（每人薪資特別扣除上限 227,000）</label><input type="number" id="t_earners" min="0" max="10" step="1" value="1"></div>
+    <div class="field"><label>免稅額人數（一般，每人 101,000）</label><input type="number" id="t_generalExempt" min="0" max="20" step="1" value="1"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>加成免稅額人數（70 歲以上本人配偶直系尊親屬／未成年子女，151,500）</label><input type="number" id="t_bonusExempt" min="0" max="20" step="1" value="0"></div>
+    <div class="field"><label>基本生活費人數（每人 220,000）</label><input type="number" id="t_household" min="1" max="30" step="1" value="1"></div>
+   </div>
+   <div class="checks"><label><input type="checkbox" id="t_couple"> 有配偶（標準扣除額 272,000）</label></div>
+   <h3>列舉扣除額</h3>
+   <div class="row">
+    <div class="field"><label>捐贈（元，一般上限所得總額 20%）</label><input type="number" id="t_donation" min="0" step="1000" value="10000"></div>
+    <div class="field"><label>人身保險費（元，每人上限 24,000）</label><input type="number" id="t_lifeIns" min="0" step="1000" value="24000"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>保險人數（人身保險上限人數）</label><input type="number" id="t_insured" min="0" max="20" step="1" value="1"></div>
+    <div class="field"><label>社會保險費（勞保、健保、國保，全額）</label><input type="number" id="t_socialIns" min="0" step="1000" value="36000"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>醫藥及生育費（元）</label><input type="number" id="t_medical" min="0" step="1000" value="20000"></div>
+    <div class="field"><label>自用住宅購屋借款利息（每戶上限 300,000）</label><input type="number" id="t_mortgage" min="0" step="10000" value="0"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>災害損失（元）</label><input type="number" id="t_disaster" min="0" step="1000" value="0"></div>
+    <div class="field"><label>其他列舉（政治獻金等，元）</label><input type="number" id="t_otherDed" min="0" step="1000" value="0"></div>
+   </div>
+   <h3>特別扣除額</h3>
+   <div class="row">
+    <div class="field"><label>6 歲以下子女數（第 1 名 150,000；第 2 名起 225,000）</label><input type="number" id="t_young" min="0" max="10" step="1" value="0"></div>
+    <div class="field"><label>長期照顧人數（每人 180,000）</label><input type="number" id="t_ltc" min="0" max="10" step="1" value="0"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>身心障礙人數（每人 227,000）</label><input type="number" id="t_dis" min="0" max="10" step="1" value="0"></div>
+    <div class="field"><label>大專以上子女人數（每名 25,000）</label><input type="number" id="t_edu" min="0" max="10" step="1" value="0"></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>儲蓄投資（利息等，每戶上限 270,000）</label><input type="number" id="t_savings" min="0" step="1000" value="5000"></div>
+    <div class="field"><label>房屋租金（每戶上限 180,000）</label><input type="number" id="t_rent" min="0" step="1000" value="0"></div>
+   </div>
+   <div class="note">115 年度（2027 年 5 月申報；116 年度金額相同）：免稅額 101,000／加成 151,500；標準扣除額 136,000（夫妻 272,000）；薪資特別扣除 227,000／人；身障 227,000；儲蓄投資 270,000／戶；幼兒 150,000／225,000；教育 25,000；長照 180,000；租金 180,000（排富）；基本生活費 220,000／人。幼兒、長照、租金三項：不扣時淨額超過 138 萬（稅率 20% 以上）不適用。</div>
+   <div class="btnrow"><button class="btn-p" id="t_save">儲存條件</button><button class="btn-o" id="t_reset">重設</button><button class="btn-g" onclick="window.print()">列印</button></div>
+  </section>
+ </div>
+ <div>
+  <div class="kpis">
+   <div class="kpi"><div class="l">判定（標準 vs 列舉）</div><div class="v" id="kTaxVerdict">—</div><div class="s" id="sTaxVerdict">—</div></div>
+   <div class="kpi"><div class="l">應納稅額（較有利者）</div><div class="v gold" id="kTax">—</div><div class="s" id="sTax">—</div></div>
+   <div class="kpi"><div class="l">綜合所得淨額</div><div class="v" id="kNet">—</div><div class="s" id="sNet">—</div></div>
+   <div class="kpi"><div class="l">邊際稅率／有效稅率</div><div class="v" id="kRate">—</div><div class="s" id="sRate">—</div></div>
+  </div>
+  <section class="card"><h2>5 段累進稅率階梯（SVG）</h2><svg class="chart" id="taxChart" viewBox="0 0 640 290" role="img" aria-label="5 段累進稅率階梯圖"></svg>
+   <div class="verdict gold" id="taxAdvice">—</div>
+   <div class="verdict warn" id="richWarn" style="display:none">排富條款：不扣幼兒學前／長照／租金時，適用稅率達 20% 以上（淨額超過 138 萬元），此三項特別扣除額不適用。</div>
+  </section>
+  <section class="card"><h2>標準 vs 列舉：並列比較</h2><div class="tw"><table class="t" id="taxCompare"><thead><tr><th>項目</th><th>標準扣除額</th><th>列舉扣除額</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">基本生活費差額＝220,000×人數－（免稅額＋一般扣除＋儲蓄投資＋身障＋教育＋幼兒＋長照＋租金），不含薪資特別扣除額。捐贈一般上限為所得總額 20%；人身保險每人上限 24,000；房貸利息每戶上限 300,000；租金與房貸利息互斥。排富以「不扣幼兒／長照／租金」之最高淨額判定。僅供試算，實際以財政部國稅局申報系統為準。</p>
+  </section>
+ </div>
+</div>
+</section>
+
+<footer>
+ 本工具為一般稅務與退休財務參考指南，非投資建議、法律或稅務諮詢；金額以 2026 年 12 月 18 日時點之法令與公告為準。個別申報與請領請洽財政部國稅局、勞動部勞工保險局（勞保局）或合格會計師、記帳士。© 2026 KORENART PRESS · ∞ 永久保存（終身存取）· 原價 US$19.99 → 特價 US$4.99（75% OFF）· korenart.kr
+</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+
+const PENSION_DEFAULT = {avgSalary:42000, years:30, legalAge:65, offset:0, discount:0, lifeAge:85};
+const LABOR_DEFAULT = {salary:45800, selfRate:6, balance:0, years:30, ret:4, bracket:12};
+const TAX_DEFAULT = {salaryIncome:900000, otherIncome:0, earners:1, couple:0, generalExempt:1, bonusExempt:0, household:1,
+  donation:10000, lifeIns:24000, insured:1, socialIns:36000, medical:20000, mortgage:0, disaster:0, otherDed:0,
+  young:0, ltc:0, dis:0, edu:0, savings:5000, rent:0};
+const BRACKETS = [[610000,0.05,0],[1380000,0.12,42700],[2770000,0.20,153100],[5190000,0.30,430100],[Infinity,0.40,949100]];
+const EXEMPT=101000, EXEMPT_BONUS=151500, STANDARD_SINGLE=136000, STANDARD_COUPLE=272000, SALARY_DED=227000,
+  DISABILITY_DED=227000, SAVINGS_CAP=270000, EDU_DED=25000, YOUNG1=150000, YOUNG2=225000, LTC_DED=180000,
+  RENT_CAP=180000, BASIC_LIVING=220000, LIFE_INS_CAP=24000, MORTGAGE_CAP=300000, DONATION_RATE=0.20,
+  PVIFA_60=20.239737682, LABOR_INS_RATE=0.125, LABOR_INS_MAX=45800, CONTRIB_MAX=150000;
+function rnd(x){return x>=0?Math.floor(x+0.5):-Math.floor(-x+0.5);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function num(d,k,def){const v=(d&&d[k]!==undefined&&d[k]!==null&&d[k]!=="")?Number(d[k]):NaN;return isNaN(v)?def:v;}
+function progressive(net){if(net<=0)return 0;for(let i=0;i<BRACKETS.length;i++){const b=BRACKETS[i];if(net<=b[0])return Math.max(0,net*b[1]-b[2]);}return 0;}
+function bracketRate(net){if(net<=0)return 5;for(let i=0;i<BRACKETS.length;i++){if(net<=BRACKETS[i][0])return Math.round(BRACKETS[i][1]*100);}return 40;}
+
+function calcPension(input){
+  const d=Object.assign({},PENSION_DEFAULT);
+  for(const k in PENSION_DEFAULT){if(input&&input[k]!==undefined&&input[k]!==null&&input[k]!=="")d[k]=Number(input[k]);}
+  const avg=Math.max(0,Math.min(45800,num(d,"avgSalary",42000)));
+  const years=Math.max(0,Math.min(60,num(d,"years",30)));
+  const legalAge=Math.round(Math.max(55,Math.min(70,num(d,"legalAge",65))));
+  const offset=Math.round(Math.max(-5,Math.min(5,num(d,"offset",0))));
+  const discount=Math.max(0,Math.min(10,num(d,"discount",0)))/100;
+  const lifeAge=Math.max(60,Math.min(105,num(d,"lifeAge",85)));
+  const eligible=years>=15-1e-9;
+  const aRaw=avg*years*0.00775+3000;
+  const bRaw=avg*years*0.0155;
+  const baseRaw=eligible?Math.max(aRaw,bRaw):0;
+  const baseStyle=(bRaw>=aRaw)?"B":"A";
+  const base=eligible?rnd(baseRaw):0;
+  const factor=1+0.04*offset;
+  const startAge=legalAge+offset;
+  const monthly=eligible?rnd(base*factor):0;
+  const annual=monthly*12;
+  const lumpMonths=Math.min(45, years<=15?years:15+(years-15)*2);
+  const lumpAmount=rnd(avg*lumpMonths);
+  let oneTimeBasic=years<15?rnd(avg*years):rnd(avg*Math.min(years,20));
+  const beYears=(monthly>0&&annual>0)?lumpAmount/annual:-1;
+  const beAge=beYears>=0?startAge+beYears:-1;
+  let beDiscYears=-1;
+  if(monthly>0&&annual>0){
+    if(discount>0){ if(annual>lumpAmount*discount){beDiscYears=-Math.log(1-lumpAmount*discount/annual)/Math.log(1+discount);} }
+    else beDiscYears=beYears;
+  }
+  const beDiscAge=beDiscYears>=0?startAge+beDiscYears:-1;
+  const cumLife=annual*Math.max(0,lifeAge-startAge);
+  const diffLife=cumLife-lumpAmount;
+  const ageTable=[];
+  for(let a=legalAge-5;a<=legalAge+5;a++){
+    const off=a-legalAge;
+    const m=eligible?rnd(base*(1+0.04*off)):0;
+    const be=m>0?(lumpAmount/(m*12)+a):-1;
+    ageTable.push({age:a,offset:off,monthly:m,beAge:be});
+  }
+  const series=[];
+  for(let a=startAge;a<=95;a++) series.push({age:a,value:annual*(a-startAge)});
+  return {avgSalary:avg,years:years,legalAge:legalAge,offset:offset,startAge:startAge,discount:discount,lifeAge:lifeAge,
+    eligible:eligible?1:0,aRaw:aRaw,bRaw:bRaw,baseStyle:baseStyle,base:base,factor:factor,monthly:monthly,annual:annual,
+    lumpMonths:lumpMonths,lumpAmount:lumpAmount,oneTimeBasic:oneTimeBasic,beYears:beYears,beAge:beAge,
+    beDiscYears:beDiscYears,beDiscAge:beDiscAge,cumLife:cumLife,diffLife:diffLife,ageTable:ageTable,series:series};
+}
+
+function calcLabor(input){
+  const d=Object.assign({},LABOR_DEFAULT);
+  for(const k in LABOR_DEFAULT){if(input&&input[k]!==undefined&&input[k]!==null&&input[k]!=="")d[k]=Number(input[k]);}
+  const salary=Math.max(0,Math.min(CONTRIB_MAX,num(d,"salary",45800)));
+  const selfRate=Math.max(0,Math.min(6,num(d,"selfRate",6)));
+  const balance=Math.max(0,num(d,"balance",0));
+  const years=Math.max(0,Math.min(45,num(d,"years",30)));
+  const ret=Math.max(0,Math.min(12,num(d,"ret",4)))/100;
+  let bracket=Math.round(num(d,"bracket",12));
+  if([5,12,20,30,40].indexOf(bracket)<0) bracket=12;
+  const employerMonthly=rnd(salary*0.06);
+  const selfMonthly=rnd(salary*selfRate/100);
+  const totalMonthly=employerMonthly+selfMonthly;
+  const annualSelf=selfMonthly*12;
+  const annualSaving=annualSelf*bracket/100;
+  const cumSaving=annualSaving*years;
+  const effectiveCost=annualSelf-annualSaving;
+  const N=Math.round(years*12);
+  const i=ret>0?Math.pow(1+ret,1/12)-1:0;
+  function fv(p,n){ if(n<=0)return balance; if(i===0)return balance+p*n;
+    return balance*Math.pow(1+i,n)+p*((Math.pow(1+i,n)-1)/i); }
+  const fvTotal=fv(totalMonthly,N), fvEmployer=fv(employerMonthly,N), selfFV=fvTotal-fvEmployer;
+  const totalContrib=totalMonthly*N, selfContrib=selfMonthly*N, employerContrib=employerMonthly*N;
+  const monthlyPension=fvTotal/PVIFA_60/12, monthlyPensionEmployerOnly=fvEmployer/PVIFA_60/12, monthlySelfPart=selfFV/PVIFA_60/12;
+  const series=[];
+  for(let yr=0;yr<=Math.round(years);yr++){const n=yr*12; series.push({year:yr,fvTotal:fv(totalMonthly,n),fvEmployer:fv(employerMonthly,n)});}
+  return {salary:salary,selfRate:selfRate,balance:balance,years:years,ret:ret,bracket:bracket,
+    employerMonthly:employerMonthly,selfMonthly:selfMonthly,totalMonthly:totalMonthly,annualSelf:annualSelf,
+    annualSaving:annualSaving,cumSaving:cumSaving,effectiveCost:effectiveCost,N:N,fvTotal:fvTotal,fvEmployer:fvEmployer,
+    selfFV:selfFV,totalContrib:totalContrib,selfContrib:selfContrib,employerContrib:employerContrib,
+    monthlyPension:monthlyPension,monthlyPensionEmployerOnly:monthlyPensionEmployerOnly,monthlySelfPart:monthlySelfPart,series:series};
+}
+
+function calcTax(input){
+  const d=Object.assign({},TAX_DEFAULT);
+  for(const k in TAX_DEFAULT){if(input&&input[k]!==undefined&&input[k]!==null&&input[k]!=="")d[k]=Number(input[k]);}
+  const salaryIncome=Math.max(0,num(d,"salaryIncome",900000));
+  const otherIncome=Math.max(0,num(d,"otherIncome",0));
+  const earners=Math.round(Math.max(0,Math.min(10,num(d,"earners",1))));
+  const couple=num(d,"couple",0)?1:0;
+  const generalExempt=Math.round(Math.max(0,Math.min(20,num(d,"generalExempt",1))));
+  const bonusExempt=Math.round(Math.max(0,Math.min(20,num(d,"bonusExempt",0))));
+  const household=Math.round(Math.max(1,Math.min(30,num(d,"household",1))));
+  const donation=Math.max(0,num(d,"donation",0));
+  const lifeIns=Math.max(0,num(d,"lifeIns",0));
+  const insured=Math.round(Math.max(0,Math.min(20,num(d,"insured",1))));
+  const socialIns=Math.max(0,num(d,"socialIns",0));
+  const medical=Math.max(0,num(d,"medical",0));
+  const mortgage=Math.max(0,num(d,"mortgage",0));
+  const disaster=Math.max(0,num(d,"disaster",0));
+  const otherDed=Math.max(0,num(d,"otherDed",0));
+  const young=Math.round(Math.max(0,Math.min(10,num(d,"young",0))));
+  const ltc=Math.round(Math.max(0,Math.min(10,num(d,"ltc",0))));
+  const dis=Math.round(Math.max(0,Math.min(10,num(d,"dis",0))));
+  const edu=Math.round(Math.max(0,Math.min(10,num(d,"edu",0))));
+  const savings=Math.max(0,num(d,"savings",0));
+  const rent=Math.max(0,num(d,"rent",0));
+  const gross=salaryIncome+otherIncome;
+  const exemption=EXEMPT*generalExempt+EXEMPT_BONUS*bonusExempt;
+  const salaryDed=Math.min(salaryIncome,SALARY_DED*earners);
+  const disabilityDed=DISABILITY_DED*dis;
+  const eduDed=EDU_DED*edu;
+  const savingsDed=Math.min(savings,SAVINGS_CAP);
+  const youngAll=young<=0?0:(YOUNG1+YOUNG2*Math.max(0,young-1));
+  const ltcAll=LTC_DED*ltc;
+  const rentAll=Math.min(rent,RENT_CAP);
+  const donDed=Math.min(donation,DONATION_RATE*gross);
+  const lifeDed=Math.min(lifeIns,LIFE_INS_CAP*insured);
+  const mortDed=Math.min(mortgage,MORTGAGE_CAP);
+  const itemized=donDed+lifeDed+socialIns+medical+mortDed+disaster+otherDed;
+  const standard=couple?STANDARD_COUPLE:STANDARD_SINGLE;
+  const specialCore=salaryDed+disabilityDed+eduDed+savingsDed;
+  const netNoRichStd=Math.max(0,gross-exemption-standard-specialCore);
+  const netNoRichItem=Math.max(0,gross-exemption-itemized-specialCore);
+  const richFlag=Math.max(netNoRichStd,netNoRichItem)>1380000-1e-9?1:0;
+  const youngDed=richFlag?0:youngAll, ltcDed=richFlag?0:ltcAll, rentDed=richFlag?0:rentAll;
+  const special=specialCore+youngDed+ltcDed+rentDed;
+  const cmpCore=exemption+savingsDed+disabilityDed+eduDed+youngDed+ltcDed+rentDed;
+  const basicStd=Math.max(0,BASIC_LIVING*household-(cmpCore+standard));
+  const basicItem=Math.max(0,BASIC_LIVING*household-(cmpCore+itemized));
+  const netStd=Math.max(0,gross-exemption-standard-special-basicStd);
+  const netItem=Math.max(0,gross-exemption-itemized-special-basicItem);
+  const taxStd=progressive(netStd), taxItem=progressive(netItem);
+  let verdict="tie";
+  if(taxItem<taxStd-1e-9)verdict="itemized"; else if(taxStd<taxItem-1e-9)verdict="standard";
+  const chooseNet=verdict==="itemized"?netItem:netStd;
+  const chooseTax=verdict==="itemized"?taxItem:taxStd;
+  const chooseBasic=verdict==="itemized"?basicItem:basicStd;
+  const marginal=bracketRate(chooseNet);
+  const effective=gross>0?chooseTax/gross:0;
+  return {gross:gross,salaryIncome:salaryIncome,otherIncome:otherIncome,earners:earners,couple:couple,
+    generalExempt:generalExempt,bonusExempt:bonusExempt,household:household,exemption:exemption,standard:standard,
+    itemized:itemized,salaryDed:salaryDed,disabilityDed:disabilityDed,eduDed:eduDed,savingsDed:savingsDed,
+    youngAll:youngAll,ltcAll:ltcAll,rentAll:rentAll,youngDed:youngDed,ltcDed:ltcDed,rentDed:rentDed,
+    special:special,specialCore:specialCore,donDed:donDed,lifeDed:lifeDed,mortDed:mortDed,socialIns:socialIns,
+    medical:medical,disaster:disaster,otherDed:otherDed,richFlag:richFlag,basicStd:basicStd,basicItem:basicItem,
+    netStd:netStd,netItem:netItem,taxStd:taxStd,taxItem:taxItem,bracketStd:bracketRate(netStd),bracketItem:bracketRate(netItem),
+    verdict:verdict,taxSaving:Math.abs(taxStd-taxItem),chooseNet:chooseNet,chooseTax:chooseTax,chooseBasic:chooseBasic,
+    marginal:marginal,effective:effective};
+}
+function savingTable(){const sals=[30300,45800,60800,80200,150000], rates=[5,12,20,30,40]; return sals.map(s=>{const annual=s*0.06*12; return {salary:s, annual:annual, savings:rates.map(r=>annual*r/100)};});}
+
+(function(){
+ var KEY='tw_pension_tax_sim_v1';
+ function $(id){return document.getElementById(id);}
+ function fmt(n){return Math.round(Number(n)).toLocaleString('en-US');}
+ function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1100);}
+ window.__tool={calcPension:calcPension,calcLabor:calcLabor,calcTax:calcTax,savingTable:savingTable,defaults:{pension:PENSION_DEFAULT,labor:LABOR_DEFAULT,tax:TAX_DEFAULT}};
+
+ // tabs
+ var tabs=[].slice.call(document.querySelectorAll('.tabbtn'));
+ tabs.forEach(function(b){b.onclick=function(){
+   tabs.forEach(function(x){x.classList.toggle('on',x===b);});
+   ['pension','labor','tax'].forEach(function(k){$('panel-'+k).classList.toggle('on',k===b.getAttribute('data-tab'));});
+ };});
+
+ // ---------- Pension ----------
+ var P_FIELDS=['avgSalary','years','legalAge','offset','discount','lifeAge'];
+ var P_TYPES={avgSalary:'number',years:'number',legalAge:'number',offset:'number',discount:'number',lifeAge:'number'};
+ function readPension(){
+   var o={};
+   P_FIELDS.forEach(function(k){var el=$('p_'+k);o[k]=el.type==='number'?Number(el.value):Number(el.value);});
+   return o;
+ }
+ function writePension(d){
+   P_FIELDS.forEach(function(k){$('p_'+k).value=d[k];});
+ }
+ function drawPension(r){
+   var W=640,H=290,L=56,R=16,T=18,B=34;
+   var maxAge=95, xmin=r.startAge, xmax=maxAge;
+   var ymax=Math.max(r.lumpAmount, r.annual*(maxAge-r.startAge), 1000)*1.1;
+   function X(age){return L+(age-xmin)/(xmax-xmin)*(W-L-R);}
+   function Y(v){return T+(1-v/ymax)*(H-T-B);}
+   var s='<rect x="0" y="0" width="640" height="290" fill="#FFFDF7"/>';
+   for(var i=0;i<=4;i++){var v=ymax*i/4;var y=Y(v);
+     s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#D8D0BF" stroke-width="1" stroke-dasharray="3 4"/>';
+     s+='<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" font-size="12" fill="#6B6659" text-anchor="end">'+Math.round(v/10000)+'萬</text>';}
+   var ageStep=(maxAge-xmin)<=20?5:10;
+   for(var a=Math.ceil(xmin/ageStep)*ageStep;a<=maxAge;a+=ageStep){
+     s+='<line x1="'+X(a).toFixed(1)+'" y1="'+(H-B)+'" x2="'+X(a).toFixed(1)+'" y2="'+(H-B+5)+'" stroke="#6B6659"/>';
+     s+='<text x="'+X(a).toFixed(1)+'" y="'+(H-B+18)+'" font-size="12" fill="#6B6659" text-anchor="middle">'+a+'歲</text>';}
+   var yl=Y(r.lumpAmount);
+   s+='<line x1="'+L+'" y1="'+yl.toFixed(1)+'" x2="'+(W-R)+'" y2="'+yl.toFixed(1)+'" stroke="#B4813A" stroke-width="2.4" stroke-dasharray="8 4"/>';
+   s+='<text x="'+(W-R-4)+'" y="'+(yl-6).toFixed(1)+'" font-size="12.5" fill="#B4813A" font-weight="700" text-anchor="end">一次領 '+fmt(r.lumpAmount)+' 元</text>';
+   if(r.monthly>0){
+     var pts=[];
+     for(var k=0;k<r.series.length;k++){var p=r.series[k];pts.push((k===0?'M':'L')+X(p.age).toFixed(1)+' '+Y(Math.min(p.value,ymax)).toFixed(1));}
+     s+='<path d="'+pts.join(' ')+'" fill="none" stroke="#10322B" stroke-width="3" stroke-linejoin="round"/>';
+     if(r.beAge>=0&&r.beAge<=maxAge){var bx=X(r.beAge), by=Y(r.lumpAmount);
+       s+='<line x1="'+bx.toFixed(1)+'" y1="'+T+'" x2="'+bx.toFixed(1)+'" y2="'+(H-B)+'" stroke="#A6321F" stroke-width="1.8" stroke-dasharray="5 4"/>';
+       s+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="5" fill="#A6321F"/>';
+       s+='<text x="'+(bx+6).toFixed(1)+'" y="'+(T+16)+'" font-size="13" fill="#A6321F" font-weight="900">損益平衡 '+r.beAge.toFixed(1)+' 歲</text>';}
+   } else {
+     s+='<text x="'+(W/2)+'" y="'+(H/2)+'" font-size="13" fill="#A6321F" text-anchor="middle" font-weight="900">年資未滿 15 年：不得請領老年年金（只能老年一次金）</text>';
+   }
+   $('pensionChart').innerHTML=s;
+ }
+ function renderPension(){
+   var r=calcPension(readPension());
+   $('kMonthly').textContent=r.eligible?('NT$ '+fmt(r.monthly)):'不可月領';
+   $('sMonthly').textContent=r.eligible?((r.baseStyle==='B'?'B 式':'A 式')+'・'+Math.round(r.factor*100)+'%・年領 '+fmt(r.annual)):('年資 '+r.years+' 年（需滿 15 年）');
+   $('kLump').textContent='NT$ '+fmt(r.lumpAmount);
+   $('sLump').textContent=r.lumpMonths+' 個月×'+fmt(r.avgSalary)+'（老年一次金 '+fmt(r.oneTimeBasic)+'）';
+   if(r.beAge>=0){$('kBe').textContent=r.beAge.toFixed(1)+' 歲';$('sBe').textContent='第 '+r.beYears.toFixed(2)+' 年追平'+(r.discount>0?('・折現 '+r.discount*100+'%：'+(r.beDiscAge>=0?r.beDiscAge.toFixed(1)+' 歲':'永不追平')):'');}
+   else {$('kBe').textContent='—';$('sBe').textContent='年資未滿 15 年';}
+   $('kDiff').textContent=fmt(r.lifeAge)+' 歲：'+(r.diffLife>=0?'+':'')+fmt(r.diffLife)+' 元';
+   $('sDiff').textContent='累計月領 '+fmt(r.cumLife)+' − 一次領 '+fmt(r.lumpAmount);
+   var vd=$('pensionVerdict');
+   if(!r.eligible){vd.className='verdict warn';vd.innerHTML='年資未滿 15 年：不能請領勞保老年年金，只能領老年一次金 '+fmt(r.oneTimeBasic)+' 元（年資×1 個月）。可透過繼續工作或國民年金年資併計至 15 年。';}
+   else if(r.beAge>=0&&r.lifeAge>r.beAge){vd.className='verdict ok';vd.innerHTML='以預期壽命 '+r.lifeAge+' 歲比較：月領累計 '+fmt(r.cumLife)+' 元，高於一次領 '+fmt(r.lumpAmount)+' 元（多 '+fmt(r.diffLife)+' 元）；損益平衡年齡 '+r.beAge.toFixed(1)+' 歲。';}
+   else if(r.beAge>=0){vd.className='verdict gold';vd.innerHTML='以預期壽命 '+r.lifeAge+' 歲比較：月領累計 '+fmt(r.cumLife)+' 元，低於一次領 '+fmt(r.lumpAmount)+' 元；損益平衡年齡 '+r.beAge.toFixed(1)+' 歲，活得越久月領越有利。';}
+   else {vd.className='verdict gold';vd.textContent='請調整輸入數值。';}
+   var tb=$('pensionTable').querySelector('tbody'); var h='';
+   r.ageTable.forEach(function(row){
+     var pct=row.offset*4; var ptxt=pct===0?'正常':(pct>0?'+'+pct+'%':pct+'%');
+     var off=row.offset===0?'—':(row.offset>0?'延後 '+row.offset+' 年':'提前 '+(-row.offset)+' 年');
+     h+='<tr><td>'+row.age+' 歲</td><td>'+off+'</td><td>'+ptxt+'</td><td class="b">'+(row.monthly>0?fmt(row.monthly):'—')+'</td><td>'+(row.beAge>0?row.beAge.toFixed(1)+' 歲':'—')+'</td></tr>';
+   });
+   tb.innerHTML=h;
+   drawPension(r);
+ }
+
+ // ---------- Labor ----------
+ var L_FIELDS=['salary','selfRate','balance','years','ret','bracket'];
+ function readLabor(){var o={};L_FIELDS.forEach(function(k){o[k]=Number($('l_'+k).value);});return o;}
+ function writeLabor(d){L_FIELDS.forEach(function(k){$('l_'+k).value=d[k];});}
+ function drawLabor(r){
+   var W=640,H=280,L=62,R=16,T=18,B=34;
+   var xmax=Math.max(1,Math.round(r.years));
+   var ymax=Math.max(r.fvTotal,r.fvEmployer,1000)*1.08;
+   function X(yr){return L+(yr/xmax)*(W-L-R);}
+   function Y(v){return T+(1-v/ymax)*(H-T-B);}
+   var s='<rect x="0" y="0" width="640" height="280" fill="#FFFDF7"/>';
+   for(var i=0;i<=4;i++){var v=ymax*i/4;var y=Y(v);
+     s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#D8D0BF" stroke-width="1" stroke-dasharray="3 4"/>';
+     s+='<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" font-size="12" fill="#6B6659" text-anchor="end">'+Math.round(v/10000)+'萬</text>';}
+   var step=xmax<=10?2:(xmax<=25?5:5);
+   for(var yr=0;yr<=xmax;yr+=step){s+='<line x1="'+X(yr).toFixed(1)+'" y1="'+(H-B)+'" x2="'+X(yr).toFixed(1)+'" y2="'+(H-B+5)+'" stroke="#6B6659"/>';
+     s+='<text x="'+X(yr).toFixed(1)+'" y="'+(H-B+18)+'" font-size="12" fill="#6B6659" text-anchor="middle">'+yr+'年</text>';}
+   function path(key){var pts=[];r.series.forEach(function(p,i){pts.push((i===0?'M':'L')+X(p.year).toFixed(1)+' '+Y(p[key]).toFixed(1));});return pts.join(' ');}
+   s+='<path d="'+path('fvEmployer')+'" fill="none" stroke="#B4813A" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+   s+='<path d="'+path('fvTotal')+'" fill="none" stroke="#10322B" stroke-width="3" stroke-linejoin="round"/>';
+   s+='<text x="'+(W-R-4)+'" y="'+(T+14)+'" font-size="12.5" fill="#10322B" font-weight="700" text-anchor="end">雇主6%＋自提 '+fmt(r.totalMonthly)+'／月</text>';
+   s+='<text x="'+(W-R-4)+'" y="'+(T+30)+'" font-size="12.5" fill="#B4813A" font-weight="700" text-anchor="end">只有雇主6% '+fmt(r.employerMonthly)+'／月</text>';
+   $('laborChart').innerHTML=s;
+ }
+ function renderLabor(){
+   var r=calcLabor(readLabor());
+   $('kSelfM').textContent='NT$ '+fmt(r.selfMonthly);
+   $('sSelfM').textContent='年自提 '+fmt(r.annualSelf)+' 元・雇主 '+fmt(r.employerMonthly)+' 元';
+   $('kSaving').textContent='NT$ '+fmt(r.annualSaving);
+   $('sSaving').textContent='稅率 '+r.bracket+'%・'+r.years+' 年累計 '+fmt(r.cumSaving)+' 元（名目）';
+   $('kFvTotal').textContent='NT$ '+fmt(r.fvTotal);
+   $('sFvTotal').textContent=r.years+' 年・報酬 '+Math.round(r.ret*100)+'%・自提部分 '+fmt(r.selfFV);
+   $('kPensionM').textContent='NT$ '+fmt(r.monthlyPension);
+   $('sPensionM').textContent='（只有雇主：'+fmt(r.monthlyPensionEmployerOnly)+'）';
+   var vd=$('laborVerdict');
+   vd.className='verdict ok';
+   vd.innerHTML='每月自提 '+fmt(r.selfMonthly)+' 元 → 每年節稅約 '+fmt(r.annualSaving)+' 元（'+r.bracket+'% 稅率），'+r.years+' 年累計節稅 '+fmt(r.cumSaving)+' 元；專戶終值 '+fmt(r.fvTotal)+' 元（雇主 '+fmt(r.fvEmployer)+' ＋ 自提 '+fmt(r.selfFV)+'）。60 歲月退休金估算 '+fmt(r.monthlyPension)+' 元／月。';
+   drawLabor(r);
+ }
+
+ // ---------- Tax ----------
+ var T_NUM=['salaryIncome','otherIncome','earners','generalExempt','bonusExempt','household','donation','lifeIns','insured','socialIns','medical','mortgage','disaster','otherDed','young','ltc','dis','edu','savings','rent'];
+ function readTax(){var o={};T_NUM.forEach(function(k){o[k]=Number($('t_'+k).value);});o.couple=$('t_couple').checked?1:0;return o;}
+ function writeTax(d){T_NUM.forEach(function(k){$('t_'+k).value=d[k];});$('t_couple').checked=!!Number(d.couple);}
+ function drawTax(r){
+   var W=640,H=290,L=62,R=16,T=18,B=34, xmax=5500000, ymax=2200000;
+   function X(v){return L+(v/xmax)*(W-L-R);}
+   function Y(v){return T+(1-v/ymax)*(H-T-B);}
+   var s='<rect x="0" y="0" width="640" height="290" fill="#FFFDF7"/>';
+   for(var i=0;i<=4;i++){var v=ymax*i/4;var y=Y(v);
+     s+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#D8D0BF" stroke-width="1" stroke-dasharray="3 4"/>';
+     s+='<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" font-size="12" fill="#6B6659" text-anchor="end">'+Math.round(v/10000)+'萬</text>';}
+   var marks=[0,610000,1380000,2770000,5190000];
+   marks.forEach(function(mv){s+='<line x1="'+X(mv).toFixed(1)+'" y1="'+(H-B)+'" x2="'+X(mv).toFixed(1)+'" y2="'+(H-B+5)+'" stroke="#6B6659"/>';
+     s+='<text x="'+X(mv).toFixed(1)+'" y="'+(H-B+18)+'" font-size="12" fill="#6B6659" text-anchor="middle">'+(mv===0?'0':Math.round(mv/10000)+'萬')+'</text>';});
+   var pts=[];
+   for(var x=0;x<=5500000;x+=25000){pts.push((x===0?'M':'L')+X(x).toFixed(1)+' '+Y(progressive(x)).toFixed(1));}
+   s+='<path d="'+pts.join(' ')+'" fill="none" stroke="#10322B" stroke-width="3"/>';
+   var nx=Math.min(r.chooseNet,xmax), tx=progressive(r.chooseNet);
+   if(r.chooseNet>0){var px=X(nx), py=Y(Math.min(tx,ymax));
+     s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" fill="#A6321F"/>';
+     s+='<text x="'+(px+8)+'" y="'+(py-10)+'" font-size="13" fill="#A6321F" font-weight="900" stroke="#FFFDF7" stroke-width="4" paint-order="stroke">淨額 '+fmt(r.chooseNet)+' → 稅 '+fmt(r.chooseTax)+'</text>';}
+   $('taxChart').innerHTML=s;
+ }
+ function renderTax(){
+   var r=calcTax(readTax());
+   var vd=$('kTaxVerdict'); var vt=$('sTaxVerdict');
+   if(r.verdict==='itemized'){vd.textContent='列舉較有利';vd.className='v gold';vt.textContent='比標準省 '+fmt(r.taxSaving)+' 元';}
+   else if(r.verdict==='standard'){vd.textContent='標準較有利';vd.className='v';vt.textContent='比列舉省 '+fmt(r.taxSaving)+' 元';}
+   else {vd.textContent='兩者相同';vd.className='v';vt.textContent='稅額相同';}
+   $('kTax').textContent='NT$ '+fmt(r.chooseTax);
+   $('sTax').textContent='標準 '+fmt(r.taxStd)+' ／ 列舉 '+fmt(r.taxItem);
+   $('kNet').textContent='NT$ '+fmt(r.chooseNet);
+   $('sNet').textContent='總額 '+fmt(r.gross)+'・基本生活費差額 '+fmt(r.chooseBasic);
+   $('kRate').textContent=r.marginal+'% ／ '+(r.effective*100).toFixed(2)+'%';
+   $('sRate').textContent='邊際稅率／有效稅率';
+   var adv=$('taxAdvice');
+   if(r.verdict==='itemized'){adv.className='verdict gold';adv.innerHTML='列舉扣除額合計 '+fmt(r.itemized)+' 元，超過標準扣除額 '+fmt(r.standard)+' 元 → 採列舉，稅額 '+fmt(r.taxItem)+' 元（比標準少 '+fmt(r.taxSaving)+' 元）。';}
+   else if(r.verdict==='standard'){adv.className='verdict ok';adv.innerHTML='列舉扣除額合計只有 '+fmt(r.itemized)+' 元，未超過標準扣除額 '+fmt(r.standard)+' 元 → 採標準，稅額 '+fmt(r.taxStd)+' 元（比列舉少 '+fmt(r.taxSaving)+' 元），不必附單據。';}
+   else {adv.className='verdict ok';adv.innerHTML='標準與列舉稅額相同（'+fmt(r.taxStd)+' 元）→ 用標準即可，不必附單據。';}
+   $('richWarn').style.display=r.richFlag?'block':'none';
+   var tb=$('taxCompare').querySelector('tbody');
+   var rows=[
+     ['所得總額',fmt(r.gross),fmt(r.gross)],
+     ['免稅額',fmt(r.exemption),fmt(r.exemption)],
+     ['一般扣除額',fmt(r.standard),fmt(r.itemized)],
+     ['　捐贈（上限 '+fmt(r.gross*0.2)+'）','—',fmt(r.donDed)],
+     ['　人身保險（上限 '+fmt(24000*r.insured)+'）','—',fmt(r.lifeDed)],
+     ['　社會保險費（全額）','—',fmt(r.socialIns)],
+     ['　醫藥及生育費','—',fmt(r.medical)],
+     ['　房貸利息（上限 300,000）','—',fmt(r.mortDed)],
+     ['　災害損失＋其他','—',fmt(r.disaster+r.otherDed)],
+     ['特別扣除額（薪資 '+fmt(r.salaryDed)+'＋身障 '+fmt(r.disabilityDed)+'＋教育 '+fmt(r.eduDed)+'＋儲蓄 '+fmt(r.savingsDed)+'＋幼兒 '+fmt(r.youngDed)+'＋長照 '+fmt(r.ltcDed)+'＋租金 '+fmt(r.rentDed)+'）',fmt(r.special),fmt(r.special)],
+     ['基本生活費差額',fmt(r.basicStd),fmt(r.basicItem)],
+     ['綜合所得淨額',fmt(r.netStd),fmt(r.netItem)],
+     ['稅率級距',r.bracketStd+'%',r.bracketItem+'%'],
+     ['應納稅額','<b>'+fmt(r.taxStd)+'</b>','<b>'+fmt(r.taxItem)+'</b>']
+   ];
+   var h='';
+   rows.forEach(function(row,i){h+='<tr'+(i>=rows.length-1?' style="background:#F6EDDD"':'')+'><td>'+row[0]+'</td><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>';});
+   tb.innerHTML=h;
+   drawTax(r);
+ }
+
+ function simStore(){var o={p:null,l:null,t:null};try{o.p=localStorage.getItem(KEY+'_pension');o.l=localStorage.getItem(KEY+'_labor');o.t=localStorage.getItem(KEY+'_tax');}catch(e){} if(!o.p&&!o.l&&!o.t){try{if(window.name&&window.name.indexOf('TWSIM:')===0)o=JSON.parse(window.name.slice(6));}catch(e){}} return o;}
+ function simPersist(k,val){var o=simStore();o[k]=val;try{window.name='TWSIM:'+JSON.stringify(o);}catch(e){}
+   var nm={p:'pension',l:'labor',t:'tax'}[k];
+   try{if(val===null)localStorage.removeItem(KEY+'_'+nm); else localStorage.setItem(KEY+'_'+nm,val);}catch(e){}}
+ $('p_save').onclick=function(){simPersist('p',JSON.stringify(readPension()));toast('已儲存勞保條件');};
+ $('l_save').onclick=function(){simPersist('l',JSON.stringify(readLabor()));toast('已儲存勞退條件');};
+ $('t_save').onclick=function(){simPersist('t',JSON.stringify(readTax()));toast('已儲存稅務條件');};
+ $('p_reset').onclick=function(){writePension(PENSION_DEFAULT);simPersist('p',null);renderAll();toast('已重設勞保條件');};
+ $('l_reset').onclick=function(){writeLabor(LABOR_DEFAULT);simPersist('l',null);renderAll();toast('已重設勞退條件');};
+ $('t_reset').onclick=function(){writeTax(TAX_DEFAULT);simPersist('t',null);renderAll();toast('已重設稅務條件');};
+ function loadAll(){
+   try{
+     var st=simStore();
+     var p=st.p; if(p){var pd=JSON.parse(p);P_FIELDS.forEach(function(k){if(pd[k]!==undefined)$('p_'+k).value=pd[k];});}
+     var l=st.l; if(l){var ld=JSON.parse(l);L_FIELDS.forEach(function(k){if(ld[k]!==undefined)$('l_'+k).value=ld[k];});}
+     var t=st.t; if(t){var td=JSON.parse(t);T_NUM.forEach(function(k){if(td[k]!==undefined)$('t_'+k).value=td[k];}); $('t_couple').checked=!!Number(td.couple);}
+   }catch(e){}
+ }
+ function renderAll(){renderPension();renderLabor();renderTax();}
+ P_FIELDS.forEach(function(k){$('p_'+k).addEventListener('input',renderPension);$('p_'+k).addEventListener('change',renderPension);});
+ L_FIELDS.forEach(function(k){$('l_'+k).addEventListener('input',renderLabor);$('l_'+k).addEventListener('change',renderLabor);});
+ T_NUM.forEach(function(k){$('t_'+k).addEventListener('input',renderTax);$('t_'+k).addEventListener('change',renderTax);});
+ $('t_couple').addEventListener('change',renderTax);
+ loadAll(); renderAll();
+})();
+</script>
+</body></html>

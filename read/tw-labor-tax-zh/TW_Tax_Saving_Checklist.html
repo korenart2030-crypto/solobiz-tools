@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10322B">
+<title>報稅節稅檢查表｜2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--green:#2C6B5E;--panel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:15px}
+header{background:linear-gradient(135deg,#0B241E,#10322B 55%,#1D5B4C);color:#F7F2E4;padding:20px 18px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px;font-weight:900}
+.sub{font-size:13px;color:#D9D2C2;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;border:1px solid rgba(228,198,138,.5);border-radius:999px;padding:3px 10px;color:#F7F2E4;background:rgba(255,255,255,.08)}
+.price{font-weight:900;color:#FFD79A}
+main{max-width:1180px;width:100%;margin:0 auto;padding:14px 14px 40px;overflow-x:clip}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.tabbtn{font-family:inherit;cursor:pointer;border:1px solid var(--rule);background:#FFFDF7;color:var(--forest);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.tabbtn.on{background:var(--forest);color:#F7F2E4;border-color:var(--forest)}
+.panel{display:none}
+.panel.on{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start;width:100%}
+.layout>div{min-width:0;max-width:100%}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,50,43,.04);min-width:0;max-width:100%;overflow:hidden}
+.card h2{font-size:16px;color:var(--forest);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--forest);font-weight:900}
+.card h3{font-size:13.5px;color:var(--forest2);margin:12px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+input[type=number],select{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;font-size:14px;background:#FFFDF7;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:2px solid #B4813A66;border-color:var(--gold)}
+.field{margin-bottom:9px;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:10px 16px;margin:4px 0 10px}
+.checks label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:700;margin:0}
+.checks input{width:17px;height:17px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;padding:9px 14px;font-size:13.5px;font-weight:800}
+.btn-p{background:var(--forest);color:#F7F2E4}
+.btn-g{background:var(--gold);color:#FFFFFF}
+.btn-o{background:#EEE7D8;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi .v.gold{color:var(--gold)} .kpi .v.red{color:var(--red)}
+.kpi .s{font-size:11px;color:var(--muted)}
+svg.chart{width:100%;height:auto;display:block;background:#FFFDF7;border:1px solid var(--rule);border-radius:12px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:12.2px;line-height:1.5;min-width:0;table-layout:fixed}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:5px 6px;font-weight:800;white-space:normal;vertical-align:bottom;overflow-wrap:anywhere}
+table.t td{border:1px solid var(--rule);padding:6px 7px;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+table.t tr:nth-child(even) td{background:rgba(180,129,58,.06)}
+table.t td.b{font-weight:900;color:var(--forest)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.pill.ok{background:#DDEBE3;color:#1D5B4C}.pill.bad{background:#F3D2C8;color:#A6321F}.pill.tie{background:#EEE7D8;color:#6B6659}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.verdict{border-radius:12px;padding:11px 13px;margin:10px 0;font-size:13.5px;line-height:1.7;font-weight:700}
+.verdict.ok{background:#EAF1ED;border-left:5px solid var(--forest2);color:#123A2E}
+.verdict.warn{background:#F8E4DE;border-left:5px solid var(--red);color:#6E2115}
+.verdict.gold{background:#F6EDDD;border-left:5px solid var(--gold);color:#4A3315}
+.diag{font-size:13px;line-height:1.75}
+.diag b{color:var(--forest)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#10322B;color:#F7F2E4;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(max-width:380px){h1{font-size:20px}.kpi .v{font-size:17px}}
+@media print{header{background:#10322B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.btnrow,.tabs,.tabbtn{display:none}.panel{display:block!important}body{background:#fff}}
+
+.progressline{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.pbar{flex:1;height:10px;background:#EEE7D8;border-radius:999px;overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,#1D5B4C,#B4813A);border-radius:999px;transition:width .2s}
+.pnum{font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:900;color:var(--forest);white-space:nowrap}
+.items{display:grid;grid-template-columns:1fr;gap:8px}
+label.item{display:flex;align-items:flex-start;gap:10px;background:#FFFDF7;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55;font-weight:700;color:var(--ink);cursor:pointer}
+label.item input{width:19px;height:19px;margin-top:2px;flex:0 0 auto}
+label.item.done{background:#EAF1ED;border-color:#1D5B4C;color:#1D5B4C;text-decoration:line-through;text-decoration-color:#9DBFB2}
+.calgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.monthcard{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 12px;min-width:0}
+.mhead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--forest);padding-bottom:5px;margin-bottom:8px}
+.mhead b{font-size:15px;color:var(--forest);font-weight:900}
+.monthcard label.item{font-size:12.8px;padding:8px 10px}
+.overall{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.overall .kpi{flex:1;min-width:160px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="kick">KORENART PRESS · 2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</div>
+  <h1>報稅節稅檢查表</h1>
+  <p class="sub">TW_Tax_Saving_Checklist.html — 職場上班族／自營作業者／雙薪家庭／扶養親屬 4 類 × 10 項＝40 項檢查表 ＋ 12 個月節稅時機日曆（localStorage 儲存）</p>
+  <div class="badges"><span class="badge">PC・平板・手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用・資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
+ </div>
+</header>
+<main>
+ <div class="overall">
+  <div class="kpi"><div class="l">檢查表完成（40 項）</div><div class="v" id="kCheck">0 / 40</div><div class="s" id="sCheck">未開始</div></div>
+  <div class="kpi"><div class="l">節稅日曆完成（30 項）</div><div class="v" id="kCal">0 / 30</div><div class="s">12 個月的節稅動作</div></div>
+  <div class="kpi"><div class="l">整體進度</div><div class="v gold" id="kAll">0%</div><div class="s">檢查表＋日曆合計</div></div>
+ </div>
+ <div class="tabs" id="tabs"><button class="tabbtn on" data-tab="employee">職場上班族</button><button class="tabbtn" data-tab="freelancer">自營作業者／接案族</button><button class="tabbtn" data-tab="dualincome">雙薪家庭</button><button class="tabbtn" data-tab="dependents">扶養親屬</button><button class="tabbtn" data-tab="calendar">節稅時機日曆</button></div>
+ <section class="panel cat on" id="panel-employee" data-cat="employee">
+ <div class="card"><h2>職場上班族 <span class="note">（領固定薪水、公司加勞保與提繳勞退的人）</span></h2>
+ <div class="progressline"><div class="pbar"><div class="pfill" id="fill-employee"></div></div><span class="pnum" id="prog-employee">0 / 10</span></div>
+ <div class="items"><label class="item"><input type="checkbox" class="ck" id="ck-employee-0" data-cat="employee" data-i="0"><span>確認雇主申報的勞保投保薪資是否按實際月薪資總額（未高薪低報）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-1" data-cat="employee" data-i="1"><span>查詢勞保年資是否滿 15 年（勞保局 e 化服務系統投保資料明細）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-2" data-cat="employee" data-i="2"><span>下載扣繳憑單，核對薪資給付總額與自提勞退金額</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-3" data-cat="employee" data-i="3"><span>檢查是否有勞保費、健保費繳費證明可列舉扣除（115 年度起全額）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-4" data-cat="employee" data-i="4"><span>評估勞退自願提繳比率（1%～6%，一年可調整 2 次）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-5" data-cat="employee" data-i="5"><span>確認自提金額是否已從薪資所得中扣除（每月上限 9,000 元）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-6" data-cat="employee" data-i="6"><span>試算勞保老年年金 A 式、B 式與提前／延後請領金額</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-7" data-cat="employee" data-i="7"><span>試算月領與一次領的損益平衡年齡</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-8" data-cat="employee" data-i="8"><span>檢查薪資所得特別扣除額 227,000 元是否足額扣除</span></label><label class="item"><input type="checkbox" class="ck" id="ck-employee-9" data-cat="employee" data-i="9"><span>檢查儲蓄投資特別扣除額（利息、股利合計每戶 27 萬元）是否漏列</span></label></div></div></section><section class="panel cat" id="panel-freelancer" data-cat="freelancer">
+ <div class="card"><h2>自營作業者／接案族 <span class="note">（透過職業工會加保、接案或自己開業的人）</span></h2>
+ <div class="progressline"><div class="pbar"><div class="pfill" id="fill-freelancer"></div></div><span class="pnum" id="prog-freelancer">0 / 10</span></div>
+ <div class="items"><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-0" data-cat="freelancer" data-i="0"><span>確認職業工會勞保投保薪資是否與實際收入相當</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-1" data-cat="freelancer" data-i="1"><span>確認工會勞保保費負擔（政府補助 40%、自費 60%）與繳費紀錄</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-2" data-cat="freelancer" data-i="2"><span>自營作業者沒有就業保險，評估自有醫療、失能與意外保障</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-3" data-cat="freelancer" data-i="3"><span>申請自營作業者自願提繳勞工退休金（每月所得 6% 範圍內）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-4" data-cat="freelancer" data-i="4"><span>整理執行業務所得（9A）的收入憑證與成本費用單據</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-5" data-cat="freelancer" data-i="5"><span>檢查稿費、版稅、漫畫、講演鐘點費等（9B）全年 18 萬元免稅額</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-6" data-cat="freelancer" data-i="6"><span>9A 執行業務所得比較核實扣除與財政部各業別費用率</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-7" data-cat="freelancer" data-i="7"><span>檢查二代健保補充保費（兼職薪資、租金、股利、利息單次達 2 萬元）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-8" data-cat="freelancer" data-i="8"><span>有出租房屋：租賃所得採 43% 標準費用率或核實扣除</span></label><label class="item"><input type="checkbox" class="ck" id="ck-freelancer-9" data-cat="freelancer" data-i="9"><span>確認免用統一發票／小規模營業人的營業稅與綜所稅申報方式</span></label></div></div></section><section class="panel cat" id="panel-dualincome" data-cat="dualincome">
+ <div class="card"><h2>雙薪家庭 <span class="note">（夫妻都有收入、可能還有子女的人）</span></h2>
+ <div class="progressline"><div class="pbar"><div class="pfill" id="fill-dualincome"></div></div><span class="pnum" id="prog-dualincome">0 / 10</span></div>
+ <div class="items"><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-0" data-cat="dualincome" data-i="0"><span>夫妻合併申報，比較合併計稅、薪資所得分開計稅、各類所得分開計稅</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-1" data-cat="dualincome" data-i="1"><span>確認兩人薪資所得特別扣除額各 227,000 元（以各自薪資為限）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-2" data-cat="dualincome" data-i="2"><span>比較標準扣除額 272,000 元與兩人列舉扣除額合計</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-3" data-cat="dualincome" data-i="3"><span>分配扶養親屬（子女、父母）給邊際稅率較高的一方列報</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-4" data-cat="dualincome" data-i="4"><span>受扶養未成年子女免稅額每人 151,500 元（115 年度起加 50%）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-5" data-cat="dualincome" data-i="5"><span>6 歲以下子女申請幼兒學前特別扣除額（第 1 名 150,000、第 2 名起 225,000）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-6" data-cat="dualincome" data-i="6"><span>檢查幼兒學前、長照、租金三項排富條款是否適用</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-7" data-cat="dualincome" data-i="7"><span>夫妻各自的保險費列舉（人身保險 24,000 元、勞保與健保全額）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-8" data-cat="dualincome" data-i="8"><span>股利 8.5% 抵減以每申報戶 8 萬元為上限，比較合併或 28% 分開</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dualincome-9" data-cat="dualincome" data-i="9"><span>租金特別扣除額每戶 180,000 元（與購屋借款利息擇一）</span></label></div></div></section><section class="panel cat" id="panel-dependents" data-cat="dependents">
+ <div class="card"><h2>扶養親屬 <span class="note">（扶養父母、子女或其他親屬的人）</span></h2>
+ <div class="progressline"><div class="pbar"><div class="pfill" id="fill-dependents"></div></div><span class="pnum" id="prog-dependents">0 / 10</span></div>
+ <div class="items"><label class="item"><input type="checkbox" class="ck" id="ck-dependents-0" data-cat="dependents" data-i="0"><span>確認受扶養直系尊親屬年滿 60 歲或無謀生能力</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-1" data-cat="dependents" data-i="1"><span>70 歲以上本人、配偶、受扶養直系尊親屬免稅額 151,500 元</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-2" data-cat="dependents" data-i="2"><span>受扶養未成年子女免稅額 151,500 元（115 年度起）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-3" data-cat="dependents" data-i="3"><span>受扶養子女就讀大專以上：教育學費特別扣除額每名 25,000 元</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-4" data-cat="dependents" data-i="4"><span>受扶養親屬有身心障礙證明：每人特別扣除 227,000 元</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-5" data-cat="dependents" data-i="5"><span>受扶養親屬符合長照失能條件：每人特別扣除 180,000 元（排富）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-6" data-cat="dependents" data-i="6"><span>確認沒有與其他親屬重複列報扶養（預先書面協議）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-7" data-cat="dependents" data-i="7"><span>收集受扶養親屬的保險費、醫療及生育費收據</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-8" data-cat="dependents" data-i="8"><span>計算基本生活費差額（每人 220,000 元 × 申報戶人數）</span></label><label class="item"><input type="checkbox" class="ck" id="ck-dependents-9" data-cat="dependents" data-i="9"><span>試算扶養後所得淨額是否跨越稅率級距（61／138／277／519 萬）</span></label></div></div></section>
+ <section class="panel" id="panel-calendar">
+  <div class="card"><h2>節稅時機日曆（12 個月）</h2>
+   <div class="progressline"><div class="pbar"><div class="pfill" id="fill-cal"></div></div><span class="pnum" id="prog-cal">0 / 30</span></div>
+   <div class="calgrid"><div class="monthcard" data-m="0"><div class="mhead"><b>1月</b><span class="pnum" id="calprog-0">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-0-0" data-cal="1" data-m="0" data-i="0"><span>確認勞退自願提繳率（一年可調整 2 次）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-0-1" data-cal="1" data-m="0" data-i="1"><span>收集上年度醫療及生育費收據</span></label><label class="item"><input type="checkbox" class="ck" id="cal-0-2" data-cal="1" data-m="0" data-i="2"><span>試算新年度的所得與稅率級距</span></label></div><div class="monthcard" data-m="1"><div class="mhead"><b>2月</b><span class="pnum" id="calprog-1">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-1-0" data-cal="1" data-m="1" data-i="0"><span>查調扣繳憑單與勞保、健保繳費證明</span></label><label class="item"><input type="checkbox" class="ck" id="cal-1-1" data-cal="1" data-m="1" data-i="1"><span>向雇主確認扣繳憑單已扣除自提勞退金額</span></label></div><div class="monthcard" data-m="2"><div class="mhead"><b>3月</b><span class="pnum" id="calprog-2">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-2-0" data-cal="1" data-m="2" data-i="0"><span>用試算器試算 115 年度綜合所得稅</span></label><label class="item"><input type="checkbox" class="ck" id="cal-2-1" data-cal="1" data-m="2" data-i="1"><span>比較標準與列舉扣除額</span></label><label class="item"><input type="checkbox" class="ck" id="cal-2-2" data-cal="1" data-m="2" data-i="2"><span>檢查扶養親屬與特別扣除額</span></label></div><div class="monthcard" data-m="3"><div class="mhead"><b>4月</b><span class="pnum" id="calprog-3">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-3-0" data-cal="1" data-m="3" data-i="0"><span>整理捐贈、保險、房貸利息單據</span></label><label class="item"><input type="checkbox" class="ck" id="cal-3-1" data-cal="1" data-m="3" data-i="1"><span>牌照稅開徵（4/1～4/30）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-3-2" data-cal="1" data-m="3" data-i="2"><span>決定捐贈金額（所得總額 20% 內）</span></label></div><div class="monthcard" data-m="4"><div class="mhead"><b>5月</b><span class="pnum" id="calprog-4">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-4-0" data-cal="1" data-m="4" data-i="0"><span>綜合所得稅結算申報（5/1～5/31）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-4-1" data-cal="1" data-m="4" data-i="1"><span>房屋稅開徵（5/1～5/31）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-4-2" data-cal="1" data-m="4" data-i="2"><span>繳稅或確認退稅帳戶</span></label></div><div class="monthcard" data-m="5"><div class="mhead"><b>6月</b><span class="pnum" id="calprog-5">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-5-0" data-cal="1" data-m="5" data-i="0"><span>檢視股利所得與 ETF 配息組成</span></label><label class="item"><input type="checkbox" class="ck" id="cal-5-1" data-cal="1" data-m="5" data-i="1"><span>檢查股息再投入</span></label><label class="item"><input type="checkbox" class="ck" id="cal-5-2" data-cal="1" data-m="5" data-i="2"><span>確認扶養親屬有無變動</span></label></div><div class="monthcard" data-m="6"><div class="mhead"><b>7月</b><span class="pnum" id="calprog-6">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-6-0" data-cal="1" data-m="6" data-i="0"><span>查詢勞退專戶上半年提繳與收益分配</span></label><label class="item"><input type="checkbox" class="ck" id="cal-6-1" data-cal="1" data-m="6" data-i="1"><span>檢查勞保投保薪資有無調整</span></label></div><div class="monthcard" data-m="7"><div class="mhead"><b>8月</b><span class="pnum" id="calprog-7">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-7-0" data-cal="1" data-m="7" data-i="0"><span>核對勞保年資與投保資料明細</span></label><label class="item"><input type="checkbox" class="ck" id="cal-7-1" data-cal="1" data-m="7" data-i="1"><span>評估提前或延後請領勞保年金的試算</span></label></div><div class="monthcard" data-m="8"><div class="mhead"><b>9月</b><span class="pnum" id="calprog-8">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-8-0" data-cal="1" data-m="8" data-i="0"><span>子女大專以上教育學費收據（每名 25,000）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-8-1" data-cal="1" data-m="8" data-i="1"><span>地價稅開徵前確認自用住宅用地稅率</span></label></div><div class="monthcard" data-m="9"><div class="mhead"><b>10月</b><span class="pnum" id="calprog-9">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-9-0" data-cal="1" data-m="9" data-i="0"><span>規劃年末捐贈（所得總額 20% 上限）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-9-1" data-cal="1" data-m="9" data-i="1"><span>檢查長照、身障證明是否仍有效</span></label></div><div class="monthcard" data-m="10"><div class="mhead"><b>11月</b><span class="pnum" id="calprog-10">0 / 2</span></div><label class="item"><input type="checkbox" class="ck" id="cal-10-0" data-cal="1" data-m="10" data-i="0"><span>地價稅開徵（11/1～11/30）</span></label><label class="item"><input type="checkbox" class="ck" id="cal-10-1" data-cal="1" data-m="10" data-i="1"><span>盤點自費醫療與醫藥生育費單據</span></label></div><div class="monthcard" data-m="11"><div class="mhead"><b>12月</b><span class="pnum" id="calprog-11">0 / 3</span></div><label class="item"><input type="checkbox" class="ck" id="cal-11-0" data-cal="1" data-m="11" data-i="0"><span>年末醫療費結清與收據整理</span></label><label class="item"><input type="checkbox" class="ck" id="cal-11-1" data-cal="1" data-m="11" data-i="1"><span>完成捐款並取得收據</span></label><label class="item"><input type="checkbox" class="ck" id="cal-11-2" data-cal="1" data-m="11" data-i="2"><span>決定明年勞退自提比率</span></label></div></div>
+  </div>
+ </section>
+ <section class="card">
+  <div class="btnrow" style="margin-top:0"><button class="btn-p" id="save">儲存進度</button><button class="btn-o" id="reset">重設全部</button><button class="btn-g" onclick="window.print()">列印</button></div>
+  <p class="note">勾選後自動儲存在你瀏覽器的 localStorage（鍵：tw_tax_checklist_v1），換裝置或清除瀏覽器資料會消失；重要結果請列印或截圖。金額與規定以 2026 年 12 月 18 日時點為準（115・116 年度）。一般資訊指南，非法律或稅務諮詢；請領與申報請洽財政部國稅局、勞動部勞工保險局（勞保局）。</p>
+ </section>
+<footer>© 2026 KORENART PRESS · ∞ 永久保存（終身存取）· 原價 US$19.99 → 特價 US$4.99（75% OFF）· korenart.kr</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+ var KEY='tw_tax_checklist_v1';
+ var TOTAL_CHECK=40, TOTAL_CAL=30;
+ var checks=[].slice.call(document.querySelectorAll('input.ck[data-cat]'));
+ var cals=[].slice.call(document.querySelectorAll('input.ck[data-cal]'));
+ var state={check:{},cal:{},tab:'employee'};
+ function readState(){var raw=null; try{raw=localStorage.getItem(KEY);}catch(e){}
+   if(!raw){try{if(window.name&&window.name.indexOf('TWCHK:')===0)raw=window.name.slice(6);}catch(e){}}
+   if(raw){try{var p=JSON.parse(raw); if(p&&p.check)state.check=p.check; if(p&&p.cal)state.cal=p.cal; if(p&&p.tab)state.tab=p.tab; return true;}catch(e){}} return false;}
+ function saveToDisk(){var _s=JSON.stringify(state); try{localStorage.setItem(KEY,_s);}catch(e){} try{window.name='TWCHK:'+_s;}catch(e){}}
+ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1100);}
+ function update(){var n=0; checks.forEach(function(c){c.checked=!!state.check[c.id]; c.parentNode.classList.toggle('done',c.checked); if(c.checked)n++;});
+   var m=0; cals.forEach(function(c){c.checked=!!state.cal[c.id]; c.parentNode.classList.toggle('done',c.checked); if(c.checked)m++;});
+   document.getElementById('kCheck').textContent=n+' / '+TOTAL_CHECK;
+   document.getElementById('sCheck').textContent=n===0?'未開始':(n>=TOTAL_CHECK?'全部完成！':'進行中');
+   document.getElementById('kCal').textContent=m+' / '+TOTAL_CAL;
+   var pct=Math.round((n+m)/(TOTAL_CHECK+TOTAL_CAL)*100);
+   document.getElementById('kAll').textContent=pct+'%';
+   ['employee','freelancer','dualincome','dependents'].forEach(function(cat){
+     var items=checks.filter(function(c){return c.getAttribute('data-cat')===cat;});
+     var done=items.filter(function(c){return c.checked;}).length;
+     var f=document.getElementById('fill-'+cat); if(f)f.style.width=(done/items.length*100)+'%';
+     var pr=document.getElementById('prog-'+cat); if(pr)pr.textContent=done+' / '+items.length;
+   });
+   var calDone=0;
+   for(var mi=0;mi<12;mi++){
+     var miItems=cals.filter(function(c){return Number(c.getAttribute('data-m'))===mi;});
+     var d=miItems.filter(function(c){return c.checked;}).length; calDone+=d;
+     var cp=document.getElementById('calprog-'+mi); if(cp)cp.textContent=d+' / '+miItems.length;
+   }
+   var fc=document.getElementById('fill-cal'); if(fc)fc.style.width=(calDone/TOTAL_CAL*100)+'%';
+   var pc=document.getElementById('prog-cal'); if(pc)pc.textContent=calDone+' / '+TOTAL_CAL;
+ }
+ checks.forEach(function(c){c.addEventListener('change',function(){if(c.checked)state.check[c.id]=true; else delete state.check[c.id]; update(); saveToDisk();});});
+ cals.forEach(function(c){c.addEventListener('change',function(){if(c.checked)state.cal[c.id]=true; else delete state.cal[c.id]; update(); saveToDisk();});});
+ var tabs=[].slice.call(document.querySelectorAll('.tabbtn'));
+ function activate(tb,skipSave){tabs.forEach(function(x){x.classList.toggle('on',x===tb);});
+   var id=tb.getAttribute('data-tab');
+   ['employee','freelancer','dualincome','dependents','calendar'].forEach(function(k){document.getElementById('panel-'+k).classList.toggle('on',k===id);});
+   state.tab=id; if(skipSave!==false)saveToDisk();}
+ tabs.forEach(function(tb){tb.addEventListener('click',function(){activate(tb);});});
+ document.getElementById('save').addEventListener('click',function(){saveToDisk();toast('已儲存進度');});
+ document.getElementById('reset').addEventListener('click',function(){state={check:{},cal:{},tab:state.tab};saveToDisk();update();toast('已重設全部');});
+ readState();
+ var initTab=tabs.filter(function(x){return x.getAttribute('data-tab')===state.tab;})[0]||tabs[0];
+ update(); activate(initTab,false);
+ window.addEventListener('pageshow',function(){ if(readState()){ update(); var t=tabs.filter(function(x){return x.getAttribute('data-tab')===state.tab;})[0]; if(t){tabs.forEach(function(x){x.classList.toggle('on',x===t);}); ['employee','freelancer','dualincome','dependents','calendar'].forEach(function(k){document.getElementById('panel-'+k).classList.toggle('on',k===t.getAttribute('data-tab'));});} } });
+ window.__checklist={state:state,totalCheck:TOTAL_CHECK,totalCal:TOTAL_CAL,saveToDisk:saveToDisk};
+})();
+</script>
+</body></html>
