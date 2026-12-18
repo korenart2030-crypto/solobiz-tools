@@ -253,84 +253,84 @@ window.STORE = {
   "cn": {
    "brand_sub": "KorenArt · SoloBiz Tools",
    "nav_store": "商店",
-   "nav_bundles": "套装",
-   "nav_policy": "购买说明",
+   "nav_bundles": "套裝",
+   "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
-   "hero_title": "四种语言都能读，也能直接下单的商店",
-   "hero_lede": "四种语言共 184 件 — 实务工具包·电子书·四语童话·资格考试。用下方分类标签一眼看全；3 份免费试读 $0 领取。",
+   "hero_title": "四種語言都能讀，也能直接下單的商店",
+   "hero_lede": "四種語言共 184 件 — 實務工具包·電子書·四語童話·資格考試。用下方分類標籤一眼看全；3 份免費試讀 $0 領取。",
    "stat_products": "件商品",
-   "stat_langs": "种语言",
-   "stat_stores": "个平台",
-   "bundle_title": "组合包 5 款 — 三款主题包＋两款全集",
-   "bundle_lede": "在 Payhip 以美元结算，付款后立即下载、永久保存。韩元为参考价。",
-   "bundle_buy": "购买套装",
+   "stat_langs": "種語言",
+   "stat_stores": "個平臺",
+   "bundle_title": "組合包 5 款 — 三款主題包＋兩款全集",
+   "bundle_lede": "在 Payhip 以美元結算，付款後立即下載、永久儲存。韓元為參考價。",
+   "bundle_buy": "購買套裝",
    "bundle_currency": "USD · Payhip",
-   "search_ph": "搜索标题与关键词（例如：血糖、童话、计算器、谈判）",
+   "search_ph": "搜尋標題與關鍵詞（例如：血糖、童話、計算器、談判）",
    "filter_all": "全部",
    "count": "{n} 件",
-   "count_note": "（25 份资格考试、2 份语言就业与 4 份新领域资料在上方 NEW 区块）",
-   "no_result": "没有找到商品，换个词试试。",
-   "card_more": "查看详情",
-   "card_buy": "购买",
-   "modal_s1": "问题在哪里",
-   "modal_s2": "怎么解决的",
-   "modal_s3": "包含什么",
-   "modal_s4": "适合谁",
-   "modal_s5": "购买说明",
-   "modal_spec": "规格",
-   "modal_preview": "预览",
-   "modal_buy_title": "选择购买平台",
-   "buy_on_littly": "在 Littly 购买",
-   "buy_on_payhip": "在 Payhip 购买",
-   "buy_on_booth": "在 BOOTH 购买",
-   "buy_on_pocketsflow": "在 Pocketsflow 购买",
-   "buy_note_littly": "韩国结算 · KRW · KakaoPay·信用卡",
-   "buy_note_payhip": "海外结算 · USD · 信用卡·PayPal",
-   "buy_note_booth": "日本结算 · JPY · BOOTH 账号",
-   "buy_note_pocketsflow": "海外结算 · USD · 信用卡·PayPal",
-   "editions": "销售语言",
-   "all_langs": "四种语言齐全",
-   "littly_caveat": "可在 Littly 商店按商品名查找。",
-   "footer_about": "KORENART PRESS 是一家面向全球的数字出版工作室，制作实务工具、考试辅导、语言与生活指南，以及四语儿童有声书。也为独自工作的人制作无需每月订阅的计算器和清单。",
-   "footer_stores": "购买平台",
-   "footer_policy": "购买说明",
-   "footer_contact": "联系",
-   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 文件仅限购买者本人工作与学习使用，不得转售或二次分发。",
-   "footer_currency": "价格由各平台设定，可能随汇率与平台政策变动。",
-   "lang_bar": "语言",
-   "books_fmt": "PDF {p} 页 ＋ 电子书(EPUB)",
-   "kit_fmt": "ZIP · 手机·电脑即开即用工具 {n} 件",
-   "fairy_fmt": "四种语言 ZIP ＋ 可打印绘本 PDF",
-   "conv_fmt": "四种语言音频 ＋ HTML 播放器",
-   "close": "关闭",
-   "prev": "上一张",
-   "next": "下一张",
-   "free_badge": "免费",
-   "free_section_title": "免费 3 份 —— $0，无需注册",
-   "free_section_lede": "日常生活省钱·折扣·税费·贷款利息 综合计算器、一篇完整四语童话、固定支出诊断、15 条 AI 提示词、血糖·睡眠 7 日重置。四种语言共 20 个文件。留下邮箱可获取新免费工具与奖励计算器。",
-   "free_section_cta": "查看免费 3 份",
-   "free_dl_title": "免费下载——选择语言",
-   "free_dl_note": "无需注册，也不用付款。下载 ZIP 解压即可打开。",
-   "free_paid_title": "这份免费版之后——有料版",
+   "count_note": "（25 份資格考試、2 份語言就業與 4 份新領域資料在上方 NEW 區塊）",
+   "no_result": "沒有找到商品，換個詞試試。",
+   "card_more": "檢視詳情",
+   "card_buy": "購買",
+   "modal_s1": "問題在哪裡",
+   "modal_s2": "怎麼解決的",
+   "modal_s3": "包含什麼",
+   "modal_s4": "適合誰",
+   "modal_s5": "購買說明",
+   "modal_spec": "規格",
+   "modal_preview": "預覽",
+   "modal_buy_title": "選擇購買平臺",
+   "buy_on_littly": "在 Littly 購買",
+   "buy_on_payhip": "在 Payhip 購買",
+   "buy_on_booth": "在 BOOTH 購買",
+   "buy_on_pocketsflow": "在 Pocketsflow 購買",
+   "buy_note_littly": "韓國結算 · KRW · KakaoPay·信用卡",
+   "buy_note_payhip": "海外結算 · USD · 信用卡·PayPal",
+   "buy_note_booth": "日本結算 · JPY · BOOTH 帳號",
+   "buy_note_pocketsflow": "海外結算 · USD · 信用卡·PayPal",
+   "editions": "銷售語言",
+   "all_langs": "四種語言齊全",
+   "littly_caveat": "可在 Littly 商店按商品名查詢。",
+   "footer_about": "KORENART PRESS 是一家面向全球的數字出版工作室，製作實務工具、考試輔導、語言與生活指南，以及四語兒童有聲書。也為獨自工作的人制作無需每月訂閱的計算器和清單。",
+   "footer_stores": "購買平臺",
+   "footer_policy": "購買說明",
+   "footer_contact": "聯絡",
+   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 檔案僅限購買者本人工作與學習使用，不得轉售或二次分發。",
+   "footer_currency": "價格由各平臺設定，可能隨匯率與平臺政策變動。",
+   "lang_bar": "語言",
+   "books_fmt": "PDF {p} 頁 ＋ 電子書(EPUB)",
+   "kit_fmt": "ZIP · 手機·電腦即開即用工具 {n} 件",
+   "fairy_fmt": "四種語言 ZIP ＋ 可列印繪本 PDF",
+   "conv_fmt": "四種語言音訊 ＋ HTML 播放器",
+   "close": "關閉",
+   "prev": "上一張",
+   "next": "下一張",
+   "free_badge": "免費",
+   "free_section_title": "免費 3 份 —— $0，無需註冊",
+   "free_section_lede": "日常生活省錢·折扣·稅費·貸款利息 綜合計算器、一篇完整四語童話、固定支出診斷、15 條 AI 提示詞、血糖·睡眠 7 日重置。四種語言共 20 個檔案。留下郵箱可獲取新免費工具與獎勵計算器。",
+   "free_section_cta": "檢視免費 3 份",
+   "free_dl_title": "免費下載——選擇語言",
+   "free_dl_note": "無需註冊，也不用付款。下載 ZIP 解壓即可開啟。",
+   "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
-   "top_title": "🔥 人气 TOP · 发售特价",
-   "top_lede": "最受欢迎的 5 款各占一行，点击直达商品。180 款付费商品在发售期间全部 $2.99 起，比原价最多低 60%。结账仍在您熟悉的老平台。含免费共 184 件。",
-   "top_cta": "查看特价商品",
-   "launch_badge": "🔥 发售特价",
-   "launch_was": "原价",
-   "sample_title": "15 秒试听",
-   "sample_note": "真实配音的开头 15 秒，购买前先确认音质与发音。",
-   "sample_all": "全部试听",
-   "launch_section_note": "限时特价 · 最终金额以结账页面为准",
-   "storewide_note": "🔥 180 款（共 184 件）全部发售特价 — $2.99~$4.99 · 限时，最终金额以结账页面为准",
+   "top_title": "🔥 人氣 TOP · 發售特價",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 184 件。",
+   "top_cta": "檢視特價商品",
+   "launch_badge": "🔥 發售特價",
+   "launch_was": "原價",
+   "sample_title": "15 秒試聽",
+   "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
+   "sample_all": "全部試聽",
+   "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 184 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
    "view_note": "手機·平板立即開啟",
-   "subbar_t": "💎 全能通行证 · 180 项订阅资料库",
+   "subbar_t": "💎 全能通行證 · 180 項訂閱資料庫",
    "subbar_s": "每月 $6.99 · 每年 $39",
-   "subbar_c": "查看通行证 →",
-   "catguide_summary": "📚 分类介绍·考试信息",
+   "subbar_c": "檢視通行證 →",
+   "catguide_summary": "📚 分類介紹·考試資訊",
    "tabunit": " 件"
   }
  },
@@ -349,8 +349,8 @@ window.STORE = {
     "blurb": "買う前にまず3冊を無料で — 会員登録なしでそのままダウンロード"
    },
    "cn": {
-    "label": "免费试读 ($0)",
-    "blurb": "先免费用三份再决定——无需注册，直接下载"
+    "label": "免費試讀 ($0)",
+    "blurb": "先免費用三份再決定——無需註冊，直接下載"
    }
   },
   "kit": {
@@ -367,8 +367,8 @@ window.STORE = {
     "blurb": "ブラウザでそのまま使うスマホ・PCですぐ使えるツール"
    },
    "cn": {
-    "label": "实务工具包",
-    "blurb": "在浏览器里直接使用的手机·电脑即开即用工具"
+    "label": "實務工具包",
+    "blurb": "在瀏覽器裡直接使用的手機·電腦即開即用工具"
    }
   },
   "biz": {
@@ -385,8 +385,8 @@ window.STORE = {
     "blurb": "交渉・お金・契約・株式の実践書"
    },
    "cn": {
-    "label": "商业·投资",
-    "blurb": "谈判、金钱、合同与股票的实战书"
+    "label": "商業·投資",
+    "blurb": "談判、金錢、合同與股票的實戰書"
    }
   },
   "health": {
@@ -404,7 +404,7 @@ window.STORE = {
    },
    "cn": {
     "label": "健康·料理",
-    "blurb": "用数字管理身体，用比例管理餐桌"
+    "blurb": "用數字管理身體，用比例管理餐桌"
    }
   },
   "fairy": {
@@ -421,8 +421,8 @@ window.STORE = {
     "blurb": "役ごとに声が変わる朗読＋印刷できる絵本"
    },
    "cn": {
-    "label": "四语经典童话",
-    "blurb": "分角色配音的有声童话＋可打印绘本"
+    "label": "四語經典童話",
+    "blurb": "分角色配音的有聲童話＋可列印繪本"
    }
   },
   "conv": {
@@ -439,8 +439,8 @@ window.STORE = {
     "blurb": "旅行・病院・電話ですぐ使う40文、4言語の音声"
    },
    "cn": {
-    "label": "四语日常会话",
-    "blurb": "旅行、医院、电话里立刻能用的 40 句，四种语言配音"
+    "label": "四語日常會話",
+    "blurb": "旅行、醫院、電話裡立刻能用的 40 句，四種語言配音"
    }
   },
   "new": {
@@ -457,8 +457,8 @@ window.STORE = {
     "blurb": "2026年12月の新刊"
    },
    "cn": {
-    "label": "新品·畅销",
-    "blurb": "2026 年 12 月新书"
+    "label": "新品·暢銷",
+    "blurb": "2026 年 12 月新書"
    }
   },
   "hitbook": {
@@ -475,8 +475,8 @@ window.STORE = {
     "blurb": "AI副業・健康診断・家計・暮らし — 検索量の多い12冊"
    },
    "cn": {
-    "label": "高需求新书",
-    "blurb": "AI 副业·体检·理财·居家——真正被高频搜索的 12 本"
+    "label": "高需求新書",
+    "blurb": "AI 副業·體檢·理財·居家——真正被高頻搜尋的 12 本"
    }
   },
   "hitkit": {
@@ -493,8 +493,8 @@ window.STORE = {
     "blurb": "お店・面接・ペット・固定費・引越しを計算するスマホ・PCですぐ使えるツール12種"
    },
    "cn": {
-    "label": "新作实务工具包",
-    "blurb": "算店铺·面试·宠物·订阅·搬家的手机·电脑即开即用工具 12 套"
+    "label": "新作實務工具包",
+    "blurb": "算店鋪·面試·寵物·訂閱·搬家的手機·電腦即開即用工具 12 套"
    }
   },
   "hobby": {
@@ -533,55 +533,55 @@ window.STORE = {
    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
    "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
-   "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+   "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
   },
   "kit": {
    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 스마트폰·PC에서 바로 여는 도구 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
    "en": "A subscription charges you every month and stops when the connection does. These are four tools that open in your browser. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはスマホ・PCですぐ開けるツール4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-   "cn": "订阅制每月扣费，断网就停。这是四个手机·电脑即开即用的工具。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+   "cn": "訂閱制每月扣費，斷網就停。這是四個手機·電腦即開即用的工具。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
   },
   "biz": {
    "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
    "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
    "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-   "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+   "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
   },
   "health": {
    "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
    "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
    "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-   "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+   "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
   },
   "fairy": {
    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-   "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+   "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
   },
   "conv": {
    "kr": "회화는 단어를 아는 것으로 되지 않습니다. 문장이 입에 붙어야 하는데, 책으로 익힌 문장은 말할 때 나오지 않습니다. 여기서는 40문장을 네 언어 성우가 두 사람의 대화로 읽어 주고, 문장을 누르면 그 줄만 다시 들려줍니다. 8가지 상황마다 다섯 문장씩, 여행·병원·전화에서 그대로 꺼내 쓰는 문장입니다.",
    "en": "Conversation does not come from knowing words. The sentence has to be in your mouth, and sentences learned from paper do not arrive when you speak. Here forty sentences are read as two-person exchanges by studio voices in four languages, and tapping a line replays just that line. Five sentences for each of eight situations — the ones you actually need when travelling, at a clinic, or on the phone.",
    "jp": "会話は単語を知っているだけでは身につきません。文が口に残っていないと、いざ話すときに出てきません。ここでは40文を4言語の音声が二人の会話として読み、文を押せばその行だけを聞き直せます。8つの場面に5文ずつ、旅行・病院・電話でそのまま使う文です。",
-   "cn": "会话不是知道单词就行。句子得进了嘴，而只在纸上学会的句子，开口时说不出来。这里 40 句由四种语言的配音以两人对话的方式读出，点一句就只重读那一句。八个场景各五句，都是旅行、医院、电话里直接能用的句子。"
+   "cn": "會話不是知道單詞就行。句子得進了嘴，而只在紙上學會的句子，開口時說不出來。這裡 40 句由四種語言的配音以兩人對話的方式讀出，點一句就只重讀那一句。八個場景各五句，都是旅行、醫院、電話裡直接能用的句子。"
   },
   "new": {
    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-   "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+   "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
   },
   "hitbook": {
    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 전자책(EPUB), 네 개 언어로 출간했습니다.",
    "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised ebook (EPUB) in four languages.",
    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化電子書籍(EPUB)、4か国語で刊行しています。",
-   "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 电子书(EPUB)，四种语言出版。"
+   "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 電子書(EPUB)，四種語言出版。"
   },
   "hitkit": {
    "kr": "이 키트들도 스마트폰·PC에서 바로 여는 도구입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
    "en": "These kits are single-file tools that open in your browser too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
    "jp": "これらのキットもスマホ・PCですぐ開けるツールです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-   "cn": "这些工具包同样是 手机·电脑即开即用的工具。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+   "cn": "這些工具包同樣是 手機·電腦即開即用的工具。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
   },
   "hobby": {
    "kr": "취미로 두는 바둑과 홀덤은 배우는 순서가 있습니다. 바둑은 활로에서 계가로, 홀덤은 팟 오즈에서 레인지로 올라갑니다. 이 두 책은 그 순서를 건너뛰지 않고, 중간에 필요한 계산을 도구로 만들어 붙였습니다 — 사활 퍼즐 연습판과 팟 오즈 계산기입니다. 둘 다 스마트폰·PC로 바로 열기이라 인터넷이 끊겨도, 폰에서 압축을 풀지 않아도 그대로 열립니다.",
@@ -595,55 +595,55 @@ window.STORE = {
    "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
    "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
    "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
-   "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+   "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
   },
   "kit": {
    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-   "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+   "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
   },
   "biz": {
    "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
    "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
    "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-   "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+   "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
   },
   "health": {
    "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
    "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
    "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-   "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+   "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
   },
   "fairy": {
    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
    "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
    "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-   "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+   "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
   },
   "conv": {
    "kr": "여행이나 출장을 앞두고 문장이 막히는 사람. 회화 학원에 시간을 내기 어려워 이동 시간에 귀로 익히려는 사람.",
    "en": "Anyone who freezes on a sentence before a trip or a work visit, and would rather learn by ear on the commute than book a class.",
    "jp": "旅行や出張を前に文が出てこない人。教室に通う時間がなく、移動中に耳で覚えたい人。",
-   "cn": "出差或旅行前卡在一句话上的人。没时间上会话班，想在路上用耳朵记住的人。"
+   "cn": "出差或旅行前卡在一句話上的人。沒時間上會話班，想在路上用耳朵記住的人。"
   },
   "new": {
    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-   "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+   "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
   },
   "hitbook": {
    "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
    "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
    "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-   "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+   "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
   },
   "hitkit": {
    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-   "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+   "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
   },
   "hobby": {
    "kr": "규칙은 아는데 다음 한 수에서 멈추는 분 · 아이와 같이 두려는 부모 · 감이 아니라 숫자로 홀덤을 이해하고 싶은 분 · 폰에서 압축 풀지 않고 바로 읽고 싶은 분께 맞습니다. 기원 5급이나 프로 지향, 카지노 체험담을 원하시는 분에게는 맞지 않습니다.",
@@ -656,13 +656,13 @@ window.STORE = {
   "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
   "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
   "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-  "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+  "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
  },
  "editionNote": {
   "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
   "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
   "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-  "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+  "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
  },
  "langLabel": {
   "kr": "한국어",
@@ -699,13 +699,13 @@ window.STORE = {
     "kr": "계산기·계약·세금·클라이언트·SEO — 개별 합계 $21.95",
     "en": "Calculators, contracts, tax, client ops, SEO — $21.95 if bought separately",
     "jp": "計算・契約・税務・顧客管理・SEO。単品合計$21.95",
-    "cn": "计算器·合同·税务·客户管理·SEO，单买合计 $21.95"
+    "cn": "計算器·合同·稅務·客戶管理·SEO，單買合計 $21.95"
    },
    "save": {
     "kr": "단품 합계 21,500원 · 묶음 14,900원",
     "en": "$21.95 separately · $11.99 as a pack",
     "jp": "単品合計 $21.95・セット $11.99",
-    "cn": "单买合计 $21.95 · 套装 $11.99"
+    "cn": "單買合計 $21.95 · 套裝 $11.99"
    }
   },
   {
@@ -717,19 +717,19 @@ window.STORE = {
     "kr": "건강·수면·식단 4종 풀팩",
     "en": "Health, Sleep & Nutrition 4-Pack",
     "jp": "健康・睡眠・食事 4種フルパック",
-    "cn": "健康·睡眠·饮食 4 件套"
+    "cn": "健康·睡眠·飲食 4 件套"
    },
    "sub": {
     "kr": "수면 로그 · 칼로리·단식 · 장 건강 · 운동·매크로",
     "en": "Sleep log, calorie & fasting, gut reset, fitness & macros",
     "jp": "睡眠ログ・カロリー/断食・腸内リセット・運動/マクロ",
-    "cn": "睡眠记录·卡路里断食·肠道重置·运动/营养"
+    "cn": "睡眠記錄·卡路里斷食·腸道重置·運動/營養"
    },
    "save": {
     "kr": "4종 한 번에 · 평생 소장",
     "en": "Four titles, one payment",
     "jp": "4種を一度に・永久保存",
-    "cn": "四件一次拥有"
+    "cn": "四件一次擁有"
    }
   },
   {
@@ -741,19 +741,19 @@ window.STORE = {
     "kr": "4개국어 명작 동화 11편 + 생활회화 전집",
     "en": "11 Bedtime Tales + Conversation Audio (4 languages)",
     "jp": "4か国語 名作童話11編＋生活会話全集",
-    "cn": "四语经典童话 11 篇＋生活会话全集"
+    "cn": "四語經典童話 11 篇＋生活會話全集"
    },
    "sub": {
     "kr": "오디오북 11편(배역 5~6목소리) + 생활회화 + 그림책 PDF · 4개 언어",
     "en": "11 multi-voice audiobooks, conversation audio, picture-book PDFs — in four languages",
     "jp": "5〜6役の朗読11編＋生活会話＋絵本PDF・4言語",
-    "cn": "11 篇多角色配音＋生活会话＋绘本 PDF·四种语言"
+    "cn": "11 篇多角色配音＋生活會話＋繪本 PDF·四種語言"
    },
    "save": {
     "kr": "12종 한 번에 · 단품 합계 34,800원",
     "en": "12 titles · $35.88 if bought separately",
     "jp": "12種を一度に・単品合計$35.88",
-    "cn": "12 件一次拥有 · 单买合计 $35.88"
+    "cn": "12 件一次擁有 · 單買合計 $35.88"
    }
   },
   {
@@ -764,19 +764,19 @@ window.STORE = {
     "kr": "전자책 19종 전체",
     "en": "All 19 E-Books",
     "jp": "電子書籍19冊 全部",
-    "cn": "19 本电子书全集"
+    "cn": "19 本電子書全集"
    },
    "sub": {
     "kr": "비즈니스·돈·건강·요리 19권 · 10권은 4개국어, 9권은 EN+KR",
     "en": "Business, money, health, cooking · 10 in four languages, 9 in EN+KR",
     "jp": "ビジネス・お金・健康・料理の19冊（10冊は4か国語、9冊はEN+KR）",
-    "cn": "商业·金钱·健康·料理 19 本（10 本四语，9 本英韩）"
+    "cn": "商業·金錢·健康·料理 19 本（10 本四語，9 本英韓）"
    },
    "save": {
     "kr": "권당 2,050원 꼴",
     "en": "about $2.05 a book",
     "jp": "1冊あたり約300円",
-    "cn": "每本约 2 美元"
+    "cn": "每本約 2 美元"
    }
   },
   {
@@ -787,19 +787,19 @@ window.STORE = {
     "kr": "실무 키트 21종 전체",
     "en": "All 21 Business Kits",
     "jp": "実務キット21種 全部",
-    "cn": "21 套实务工具全集"
+    "cn": "21 套實務工具全集"
    },
    "sub": {
     "kr": "스마트폰·PC로 바로 쓰는 도구 84종 · 구독 없음 · 평생 소장",
     "en": "84 tools that open on your phone and PC · no subscription · yours for life",
     "jp": "スマホ・PCですぐ使えるツール84種・サブスクなし・永久保持",
-    "cn": "84 件手机·电脑即开即用工具 · 无订阅 · 永久保存"
+    "cn": "84 件手機·電腦即開即用工具 · 無訂閱 · 永久儲存"
    },
    "save": {
     "kr": "키트당 1,857원 꼴",
     "en": "about $1.86 a kit",
     "jp": "1キットあたり約290円",
-    "cn": "每套约 1.9 美元"
+    "cn": "每套約 1.9 美元"
    }
   }
  ],
@@ -825,19 +825,19 @@ window.STORE = {
     "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트",
     "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools",
     "jp": "1人事業者・フリーランスの単価計算ツール 5種キット",
-    "cn": "一人公司计算器·自由职业报价 5 件套"
+    "cn": "一人公司計算器·自由職業報價 5 件套"
    },
    "sub": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
     "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees.",
     "jp": "スマホ・PCですぐ使えるツール5種。インストールも会員登録も不要、買い切りです。",
-    "cn": "5 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "5 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -885,7 +885,7 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 5종 (오프라인)",
     "en": "ZIP · 5 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール5種",
-    "cn": "ZIP · 离线 HTML 工具 5 件"
+    "cn": "ZIP · 離線 HTML 工具 5 件"
    },
    "launch": true,
    "rank": 3,
@@ -898,7 +898,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "rawKw": {
     "kr": [
@@ -924,35 +924,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -974,25 +974,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "一人公司计算器",
-     "自由职业报价 5 件套"
+     "無需訂閱",
+     "一人公司計算器",
+     "自由職業報價 5 件套"
     ]
    },
    "seoTitle": {
     "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트 | 마진 계산기 · 부가세 계산",
     "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools | freelance rate calculator · profit mar…",
     "jp": "1人事業者・フリーランスの単価計算ツール 5種キット | オフライン計算ツール · テンプレート",
-    "cn": "一人公司计算器·自由职业报价 5 件套 | 离线计算工具 · 表格模板"
+    "cn": "一人公司計算器·自由職業報價 5 件套 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 1인 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. SoloBiz Tools.",
     "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees. — freelance rate calculator · profit margin calculator · VAT calculator. SoloBiz Tools.",
     "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "5 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/bizcalc-kit-kr-card.webp",
@@ -1026,7 +1026,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -1044,19 +1044,19 @@ window.STORE = {
     "kr": "클라이언트 운영 키트",
     "en": "Client & Project Ops Kit",
     "jp": "クライアント・プロジェクト管理キット（オフライン4ツール）",
-    "cn": "客户与项目管理工具包（离线 4 件）"
+    "cn": "客戶與專案管理工具包（離線 4 件）"
    },
    "sub": {
     "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
     "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four tools that open on your phone and PC for freelancers and solo businesses.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -1102,13 +1102,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -1140,35 +1140,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -1190,23 +1190,23 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "seoTitle": {
     "kr": "클라이언트 운영 키트 | 프리랜서 고객 관리 · 칸반 보드",
     "en": "Client & Project Ops Kit | client CRM · kanban board",
     "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） | オフライン計算ツール · テンプレート",
-    "cn": "客户与项目管理工具包（离线 4 件） | 离线计算工具 · 表格模板"
+    "cn": "客戶與專案管理工具包（離線 4 件） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서와 1인 기업을 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. SoloBiz Tools.",
     "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses. — client CRM · kanban board · billable hours tracker. SoloBiz Tools.",
     "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "客户与项目管理工具包（离线 4 件） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/client-ops-kit-kr-card.webp",
@@ -1244,7 +1244,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -1262,19 +1262,19 @@ window.STORE = {
     "kr": "핀트랙 가계 재무 키트",
     "en": "FinTrack Offline Kit",
     "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄",
-    "cn": "家庭财务工具包——记账·订阅·债务·储蓄"
+    "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄"
    },
    "sub": {
     "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종.",
     "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -1320,13 +1320,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -1358,35 +1358,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -1410,25 +1410,25 @@ window.STORE = {
      "家計簿・サブスク・借金・貯蓄"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "家庭财务工具包",
-     "记账"
+     "無需訂閱",
+     "家庭財務工具包",
+     "記帳"
     ]
    },
    "seoTitle": {
     "kr": "핀트랙 가계 재무 키트 | 가계부 양식 · 구독 정리",
     "en": "FinTrack Offline Kit | budget planner · subscription audit",
     "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄 | オフライン計算ツール · テンプレート",
-    "cn": "家庭财务工具包——记账·订阅·债务·储蓄 | 离线计算工具 · 表格模板"
+    "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종. — 가계부 양식 · 구독 정리 · 빚 상환 계산. SoloBiz Tools.",
     "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker. — budget planner · subscription audit · debt payoff. SoloBiz Tools.",
     "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "家庭财务工具包——记账·订阅·债务·储蓄 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/finance-kit-kr-card.webp",
@@ -1462,7 +1462,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -1481,19 +1481,19 @@ window.STORE = {
     "kr": "90일 스프린트 키트",
     "en": "Goal Sprint Kit",
     "jp": "90日スプリントキット — 目標・習慣・集中・時間術",
-    "cn": "90 天冲刺工具包——目标·习惯·专注·时间块"
+    "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊"
    },
    "sub": {
     "kr": "90일 스프린트를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄.",
     "en": "Four tools that open on your phone and PC for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -1539,13 +1539,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -1577,35 +1577,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -1629,25 +1629,25 @@ window.STORE = {
      "目標・習慣・集中・時間術"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "90 天冲刺工具包",
-     "目标"
+     "無需訂閱",
+     "90 天衝刺工具包",
+     "目標"
     ]
    },
    "seoTitle": {
     "kr": "90일 스프린트 키트 | 90일 목표 관리 · 습관 트래커",
     "en": "Goal Sprint Kit | 90 day plan · habit tracker",
     "jp": "90日スプリントキット — 目標・習慣・集中・時間術 | オフライン計算ツール · テンプレート",
-    "cn": "90 天冲刺工具包——目标·习惯·专注·时间块 | 离线计算工具 · 表格模板"
+    "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "90일 스프린트를 위한 오프라인 HTML 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄. — 90일 목표 관리 · 습관 트래커 · 타임블록. SoloBiz Tools.",
     "en": "Four offline HTML tools for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer. — 90 day plan · habit tracker · time blocking. SoloBiz Tools.",
     "jp": "90日スプリントキット — 目標・習慣・集中・時間術 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "90 天冲刺工具包——目标·习惯·专注·时间块 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/goal-sprint-kit-kr-card.webp",
@@ -1685,7 +1685,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -1703,19 +1703,19 @@ window.STORE = {
     "kr": "이커머스·스마트스토어·쿠팡 셀러 마진 & ROAS 키트",
     "en": "Ecom & Marketplace Profit & ROAS Kit",
     "jp": "EC・マーケットプレイス 利益率＆ROASキット",
-    "cn": "电商·平台利润与 ROAS 计算器套装"
+    "cn": "電商·平臺利潤與 ROAS 計算器套裝"
    },
    "sub": {
     "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음.",
     "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -1761,13 +1761,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -1799,35 +1799,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -1849,24 +1849,24 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "电商"
+     "無需訂閱",
+     "電商"
     ]
    },
    "seoTitle": {
     "kr": "이커머스·스마트스토어·쿠팡 셀러 마진 & ROAS 키트 | 스마트스토어 마진 · 쿠팡 수수료 계산",
     "en": "Ecom & Marketplace Profit & ROAS Kit | ecommerce profit calculator · marketplace fees",
     "jp": "EC・マーケットプレイス 利益率＆ROASキット | オフライン計算ツール · テンプレート",
-    "cn": "电商·平台利润与 ROAS 计算器套装 | 离线计算工具 · 表格模板"
+    "cn": "電商·平臺利潤與 ROAS 計算器套裝 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음. — 스마트스토어 마진 · 쿠팡 수수료 계산 · ROAS 계산. SoloBiz Tools.",
     "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Offline HTML, no account, no spreadsheet. — ecommerce profit calculator · marketplace fees · ROAS. SoloBiz Tools.",
     "jp": "EC・マーケットプレイス 利益率＆ROASキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "电商·平台利润与 ROAS 计算器套装 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "電商·平臺利潤與 ROAS 計算器套裝 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/ecom-profit-kit-kr-card.webp",
@@ -1904,7 +1904,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -1923,19 +1923,19 @@ window.STORE = {
     "kr": "부동산 매매·전월세·주담대·수익률 비교 계산기",
     "en": "Real Estate, Mortgage & Rental Yield Kit",
     "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種",
-    "cn": "房产买卖·全租月租·房贷·收益率计算器 4 件"
+    "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件"
    },
    "sub": {
     "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서.",
     "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Opens in your browser, no account, no spreadsheet.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -1981,13 +1981,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -2019,35 +2019,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -2069,11 +2069,11 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "房产买卖",
+     "無需訂閱",
+     "房產買賣",
      "全租月租"
     ]
    },
@@ -2081,13 +2081,13 @@ window.STORE = {
     "kr": "부동산 매매·전월세·주담대·수익률 비교 계산기 | 부동산 계산기 · 전세 월세 비교",
     "en": "Real Estate, Mortgage & Rental Yield Kit | real estate calculator · rent vs buy",
     "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種 | オフライン計算ツール · テンプレート",
-    "cn": "房产买卖·全租月租·房贷·收益率计算器 4 件 | 离线计算工具 · 表格模板"
+    "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서. — 부동산 계산기 · 전세 월세 비교 · 주담대 이자 계산. SoloBiz Tools.",
     "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Offline HTML, no account, no spreadsheet. — real estate calculator · rent vs buy · mortgage calculator. SoloBiz Tools.",
     "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "房产买卖·全租月租·房贷·收益率计算器 4 件 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/realestate-kit-kr-card.webp",
@@ -2122,7 +2122,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -2141,19 +2141,19 @@ window.STORE = {
     "kr": "크리에이터 수익화·콘텐츠 캘린더 키트",
     "en": "Creator Monetization & Content Calendar Kit",
     "jp": "クリエイター収益化・コンテンツカレンダーキット",
-    "cn": "创作者变现与内容日历工具包"
+    "cn": "創作者變現與內容日曆工具包"
    },
    "sub": {
     "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 스마트폰·PC로 바로 쓰는 도구 네 개.",
     "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four tools that open on your phone and PC for creators, YouTubers and newsletter writers.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -2199,13 +2199,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -2237,35 +2237,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -2287,24 +2287,24 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "创作者变现与内容日历工具包"
+     "無需訂閱",
+     "創作者變現與內容日曆工具包"
     ]
    },
    "seoTitle": {
     "kr": "크리에이터 수익화·콘텐츠 캘린더 키트 | 협찬 단가 · 수익 시뮬레이터",
     "en": "Creator Monetization & Content Calendar Kit | creator income · sponsorship rate",
     "jp": "クリエイター収益化・コンテンツカレンダーキット | オフライン計算ツール · テンプレート",
-    "cn": "创作者变现与内容日历工具包 | 离线计算工具 · 表格模板"
+    "cn": "創作者變現與內容日曆工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 오프라인 HTML 도구 네 개. — 크리에이터 수익 · 협찬 단가 · 콘텐츠 캘린더. SoloBiz Tools.",
     "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four offline HTML tools for creators, YouTubers and newsletter writers. — creator income · sponsorship rate · content calendar. SoloBiz Tools.",
     "jp": "クリエイター収益化・コンテンツカレンダーキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "创作者变现与内容日历工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "創作者變現與內容日曆工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/creator-kit-kr-card.webp",
@@ -2342,7 +2342,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -2360,19 +2360,19 @@ window.STORE = {
     "kr": "AI 프롬프트 워크벤치",
     "en": "AI Prompt Workbench",
     "jp": "AIプロンプト・ワークベンチ（オフライン4ツール）",
-    "cn": "AI 提示词工作台（离线 4 件工具）"
+    "cn": "AI 提示詞工作臺（離線 4 件工具）"
    },
    "sub": {
     "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 스마트폰·PC로 바로 열기.",
     "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Opens in your browser.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -2418,13 +2418,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -2456,35 +2456,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -2506,23 +2506,23 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "seoTitle": {
     "kr": "AI 프롬프트 워크벤치 | 프롬프트 템플릿 · 비즈니스 이메일",
     "en": "AI Prompt Workbench | AI prompt template · prompt builder",
     "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） | オフライン計算ツール · テンプレート",
-    "cn": "AI 提示词工作台（离线 4 件工具） | 离线计算工具 · 表格模板"
+    "cn": "AI 提示詞工作臺（離線 4 件工具） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML. — AI 프롬프트 · 프롬프트 템플릿 · 비즈니스 이메일. SoloBiz Tools.",
     "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML. — AI prompt template · prompt builder · business email. SoloBiz Tools.",
     "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "AI 提示词工作台（离线 4 件工具） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "AI 提示詞工作臺（離線 4 件工具） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/prompt-workbench-kit-kr-card.webp",
@@ -2560,7 +2560,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -2578,19 +2578,19 @@ window.STORE = {
     "kr": "식단·칼로리·TDEE & 운동 루틴 트래커 키트 - 오프라인 도구 4종",
     "en": "Fitness, Macro & Workout Log Kit - 4 offline tools",
     "jp": "食事・カロリー・TDEE＆運動ログキット",
-    "cn": "饮食·热量·TDEE 与训练记录工具包"
+    "cn": "飲食·熱量·TDEE 與訓練記錄工具包"
    },
    "sub": {
     "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 스마트폰·PC로 바로 쓰는 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
     "en": "Four tools that open on your phone and PC for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -2636,13 +2636,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -2674,35 +2674,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -2724,25 +2724,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "饮食",
-     "热量"
+     "無需訂閱",
+     "飲食",
+     "熱量"
     ]
    },
    "seoTitle": {
     "kr": "식단·칼로리·TDEE & 운동 루틴 트래커 키트 - 오프라인 도구 4종 | 식단 기록 · 칼로리 계산",
     "en": "Fitness, Macro & Workout Log Kit - 4 offline tools | macro calculator · TDEE",
     "jp": "食事・カロリー・TDEE＆運動ログキット | オフライン計算ツール · テンプレート",
-    "cn": "饮食·热量·TDEE 与训练记录工具包 | 离线计算工具 · 表格模板"
+    "cn": "飲食·熱量·TDEE 與訓練記錄工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 오프라인 HTML 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다. — 식단 기록 · 칼로리 계산 · TDEE 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer. — macro calculator · TDEE · calorie tracker. SoloBiz Tools.",
     "jp": "食事・カロリー・TDEE＆運動ログキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "饮食·热量·TDEE 与训练记录工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "飲食·熱量·TDEE 與訓練記錄工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fitness-kit-kr-card.webp",
@@ -2776,7 +2776,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -2794,19 +2794,19 @@ window.STORE = {
     "kr": "스마트 여행 일정·예산·더치페이 & 짐 싸기 플래너 키트 - 오프라인 도구 4종",
     "en": "Smart Travel Itinerary, Budget & Split Kit - 4 offline tools",
     "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット",
-    "cn": "智能旅行行程·预算·AA 分账与打包清单"
+    "cn": "智慧旅行行程·預算·AA 分帳與打包清單"
    },
    "sub": {
     "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 스마트폰·PC로 바로 쓰는 도구 4종.",
     "en": "Four tools that open on your phone and PC: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -2852,13 +2852,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -2890,35 +2890,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -2940,25 +2940,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "智能旅行行程",
-     "预算"
+     "無需訂閱",
+     "智慧旅行行程",
+     "預算"
     ]
    },
    "seoTitle": {
     "kr": "스마트 여행 일정·예산·더치페이 & 짐 싸기 플래너 키트 - 오프라인 도구 4종 | 여행 일정표 · 여행 예산",
     "en": "Smart Travel Itinerary, Budget & Split Kit - 4 offline tools | trip budget · expense split",
     "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット | オフライン計算ツール · テンプレート",
-    "cn": "智能旅行行程·预算·AA 分账与打包清单 | 离线计算工具 · 表格模板"
+    "cn": "智慧旅行行程·預算·AA 分帳與打包清單 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 오프라인 HTML 도구 4종. — 여행 일정표 · 여행 예산 · 더치페이 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault. — travel itinerary · trip budget · expense split. SoloBiz Tools.",
     "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "智能旅行行程·预算·AA 分账与打包清单 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "智慧旅行行程·預算·AA 分帳與打包清單 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/travel-kit-kr-card.webp",
@@ -2992,7 +2992,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -3010,19 +3010,19 @@ window.STORE = {
     "kr": "스터디·시험 오프라인 키트",
     "en": "StudyExam Offline Kit",
     "jp": "学習・試験オフラインキット — 計画・復習・成績管理",
-    "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩"
+    "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績"
    },
    "sub": {
     "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
     "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -3068,13 +3068,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -3106,35 +3106,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -3158,25 +3158,25 @@ window.STORE = {
      "計画・復習・成績管理"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "备考离线工具包",
-     "学习计划"
+     "無需訂閱",
+     "備考離線工具包",
+     "學習計劃"
     ]
    },
    "seoTitle": {
     "kr": "스터디·시험 오프라인 키트 | 스터디 플래너 · 복습 계획",
     "en": "StudyExam Offline Kit | study planner · spaced repetition",
     "jp": "学習・試験オフラインキット — 計画・復習・成績管理 | オフライン計算ツール · テンプレート",
-    "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩 | 离线计算工具 · 表格模板"
+    "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 스터디 플래너 · 복습 계획 · 시험 공부법. SoloBiz Tools.",
     "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. SoloBiz Tools.",
     "jp": "学習・試験オフラインキット — 計画・復習・成績管理 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "备考离线工具包——学习计划·遗忘曲线复习·成绩 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/study-exam-kit-kr-card.webp",
@@ -3210,7 +3210,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -3228,19 +3228,19 @@ window.STORE = {
     "kr": "회의 운영 오프라인 키트",
     "en": "MeetingOps Offline Kit",
     "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト",
-    "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本"
+    "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本"
    },
    "sub": {
     "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
     "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. Opens in your browser, no account.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -3286,13 +3286,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -3324,35 +3324,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -3375,25 +3375,25 @@ window.STORE = {
      "会議運営オフラインキット"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "会议运营离线工具包",
-     "议程"
+     "無需訂閱",
+     "會議運營離線工具包",
+     "議程"
     ]
    },
    "seoTitle": {
     "kr": "회의 운영 오프라인 키트 | 회의록 양식 · 아젠다",
     "en": "MeetingOps Offline Kit | meeting minutes · agenda template",
     "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト | オフライン計算ツール · テンプレート",
-    "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本 | 离线计算工具 · 表格模板"
+    "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 회의록 양식 · 아젠다 · 액션 아이템. SoloBiz Tools.",
     "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. SoloBiz Tools.",
     "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "会议运营离线工具包——议程·纪要·行动项·会议成本 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/meeting-notes-kit-kr-card.webp",
@@ -3427,7 +3427,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -3445,19 +3445,19 @@ window.STORE = {
     "kr": "이벤트 플랜 오프라인 키트",
     "en": "EventPlan Offline Kit",
     "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較",
-    "cn": "活动策划工具包——预算·宾客·时间表·供应商比价"
+    "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價"
    },
    "sub": {
     "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
     "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. Opens in your browser, no account.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -3503,13 +3503,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -3541,35 +3541,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -3592,25 +3592,25 @@ window.STORE = {
      "イベントプラン キット"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "活动策划工具包",
-     "预算"
+     "無需訂閱",
+     "活動策劃工具包",
+     "預算"
     ]
    },
    "seoTitle": {
     "kr": "이벤트 플랜 오프라인 키트 | 결혼 준비 체크리스트 · 하객 명단",
     "en": "EventPlan Offline Kit | wedding budget · guest list",
     "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 | オフライン計算ツール · テンプレート",
-    "cn": "活动策划工具包——预算·宾客·时间表·供应商比价 | 离线计算工具 · 表格模板"
+    "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 결혼 준비 체크리스트 · 하객 명단 · 행사 예산. SoloBiz Tools.",
     "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. SoloBiz Tools.",
     "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "活动策划工具包——预算·宾客·时间表·供应商比价 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/wedding-event-kit-kr-card.webp",
@@ -3644,7 +3644,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -3662,19 +3662,19 @@ window.STORE = {
     "kr": "인테리어·리모델링·이사 관리 키트 - 오프라인 도구 4종",
     "en": "Home Renovation, Move & Contractor Quote Kit - 4 offline tools",
     "jp": "リフォーム・引越し管理キット（オフライン4ツール）",
-    "cn": "装修·搬家管理工具包（离线 4 件）"
+    "cn": "裝修·搬家管理工具包（離線 4 件）"
    },
    "sub": {
     "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 스마트폰·PC로 바로 쓰는 도구 4종.",
     "en": "Four tools that open on your phone and PC: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -3720,13 +3720,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -3758,35 +3758,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -3808,24 +3808,24 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "装修"
+     "無需訂閱",
+     "裝修"
     ]
    },
    "seoTitle": {
     "kr": "인테리어·리모델링·이사 관리 키트 - 오프라인 도구 4종 | 인테리어 견적 · 리모델링 예산",
     "en": "Home Renovation, Move & Contractor Quote Kit - 4 offline tools | renovation budget · moving checklist",
     "jp": "リフォーム・引越し管理キット（オフライン4ツール） | オフライン計算ツール · テンプレート",
-    "cn": "装修·搬家管理工具包（离线 4 件） | 离线计算工具 · 表格模板"
+    "cn": "裝修·搬家管理工具包（離線 4 件） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 오프라인 HTML 도구 4종. — 인테리어 견적 · 리모델링 예산 · 이사 체크리스트. SoloBiz Tools.",
     "en": "Four offline HTML tools: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker. — renovation budget · contractor quote · moving checklist. SoloBiz Tools.",
     "jp": "リフォーム・引越し管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "装修·搬家管理工具包（离线 4 件） — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "裝修·搬家管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/home-reno-kit-kr-card.webp",
@@ -3863,7 +3863,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -3881,19 +3881,19 @@ window.STORE = {
     "kr": "소규모 팀 인사·급여·근태 키트 - 오프라인 도구 4종",
     "en": "Small Team Payroll, Leave, Hours & Interview Kit - 4 offline tools",
     "jp": "小規模チームの人事・給与・勤怠キット",
-    "cn": "小团队人事·薪资·考勤工具包"
+    "cn": "小團隊人事·薪資·考勤工具包"
    },
    "sub": {
     "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 스마트폰·PC로 바로 쓰는 도구 4종.",
     "en": "Four tools that open on your phone and PC: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -3939,13 +3939,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -3977,35 +3977,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -4027,25 +4027,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "小团队人事",
-     "薪资"
+     "無需訂閱",
+     "小團隊人事",
+     "薪資"
     ]
    },
    "seoTitle": {
     "kr": "소규모 팀 인사·급여·근태 키트 - 오프라인 도구 4종 | 급여 계산 · 연차 관리",
     "en": "Small Team Payroll, Leave, Hours & Interview Kit - 4 offline tools | leave tracker · timesheet",
     "jp": "小規模チームの人事・給与・勤怠キット | オフライン計算ツール · テンプレート",
-    "cn": "小团队人事·薪资·考勤工具包 | 离线计算工具 · 表格模板"
+    "cn": "小團隊人事·薪資·考勤工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 오프라인 HTML 도구 4종. — 급여 계산 · 연차 관리 · 근태 기록. SoloBiz Tools.",
     "en": "Four offline HTML tools: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards. — payroll · leave tracker · timesheet. SoloBiz Tools.",
     "jp": "小規模チームの人事・給与・勤怠キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "小团队人事·薪资·考勤工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "小團隊人事·薪資·考勤工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/small-team-hr-kit-kr-card.webp",
@@ -4083,7 +4083,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -4101,19 +4101,19 @@ window.STORE = {
     "kr": "뉴스레터·블로그·SEO 콘텐츠 기획 키트 - 오프라인 도구 4종",
     "en": "Newsletter, Blog & SEO Content Planning Kit - 4 offline tools",
     "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット",
-    "cn": "博客·邮件通讯·SEO 内容规划工具包"
+    "cn": "部落格·郵件通訊·SEO 內容規劃工具包"
    },
    "sub": {
     "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 스마트폰·PC로 바로 쓰는 도구 4종.",
     "en": "Four tools that open on your phone and PC: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -4159,13 +4159,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -4197,35 +4197,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -4247,25 +4247,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "博客",
-     "邮件通讯"
+     "無需訂閱",
+     "部落格",
+     "郵件通訊"
     ]
    },
    "seoTitle": {
     "kr": "뉴스레터·블로그·SEO 콘텐츠 기획 키트 - 오프라인 도구 4종 | SEO 블로그 · 키워드 클러스터",
     "en": "Newsletter, Blog & SEO Content Planning Kit - 4 offline tools | keyword cluster · newsletter planning",
     "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット | オフライン計算ツール · テンプレート",
-    "cn": "博客·邮件通讯·SEO 内容规划工具包 | 离线计算工具 · 表格模板"
+    "cn": "部落格·郵件通訊·SEO 內容規劃工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 오프라인 HTML 도구 4종. — SEO 블로그 · 키워드 클러스터 · 뉴스레터 기획. SoloBiz Tools.",
     "en": "Four offline HTML tools: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector. — SEO content plan · keyword cluster · newsletter planning. SoloBiz Tools.",
     "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "博客·邮件通讯·SEO 内容规划工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "部落格·郵件通訊·SEO 內容規劃工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/content-seo-kit-kr-card.webp",
@@ -4303,7 +4303,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -4321,19 +4321,19 @@ window.STORE = {
     "kr": "영상·유튜브·팟캐스트 제작 키트 - 오프라인 도구 4종",
     "en": "Video, YouTube & Podcast Production Kit - 4 offline tools",
     "jp": "動画・YouTube・ポッドキャスト制作キット",
-    "cn": "视频·YouTube·播客制作工具包"
+    "cn": "影片·YouTube·播客製作工具包"
    },
    "sub": {
     "kr": "영상 작업용 스마트폰·PC로 바로 쓰는 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기.",
     "en": "Four tools that open on your phone and PC for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -4379,13 +4379,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -4417,35 +4417,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -4467,11 +4467,11 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "视频",
+     "無需訂閱",
+     "影片",
      "YouTube"
     ]
    },
@@ -4479,13 +4479,13 @@ window.STORE = {
     "kr": "영상·유튜브·팟캐스트 제작 키트 - 오프라인 도구 4종 | 유튜브 제작 · 영상 단가",
     "en": "Video, YouTube & Podcast Production Kit - 4 offline tools | YouTube production · video quote",
     "jp": "動画・YouTube・ポッドキャスト制作キット | オフライン計算ツール · テンプレート",
-    "cn": "视频·YouTube·播客制作工具包 | 离线计算工具 · 表格模板"
+    "cn": "影片·YouTube·播客製作工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "영상 작업용 오프라인 HTML 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기. — 유튜브 제작 · 영상 단가 · 촬영 견적. SoloBiz Tools.",
     "en": "Four offline HTML tools for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator. — YouTube production · video quote · shoot budget. SoloBiz Tools.",
     "jp": "動画・YouTube・ポッドキャスト制作キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "视频·YouTube·播客制作工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "影片·YouTube·播客製作工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/video-prod-kit-kr-card.webp",
@@ -4519,7 +4519,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -4537,19 +4537,19 @@ window.STORE = {
     "kr": "강연·코칭·원데이클래스 운영 키트 - 오프라인 도구 4종",
     "en": "Coaching, Class & Workshop Operations Kit - 4 offline tools",
     "jp": "講座・コーチング・ワークショップ運営キット",
-    "cn": "课程·教练·工作坊运营工具包"
+    "cn": "課程·教練·工作坊運營工具包"
    },
    "sub": {
     "kr": "수업 운영용 스마트폰·PC로 바로 쓰는 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출.",
     "en": "Four tools that open on your phone and PC for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -4595,13 +4595,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -4633,35 +4633,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -4683,25 +4683,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "课程",
-     "教练"
+     "無需訂閱",
+     "課程",
+     "教練"
     ]
    },
    "seoTitle": {
     "kr": "강연·코칭·원데이클래스 운영 키트 - 오프라인 도구 4종 | 강의 수익 · 수강료 계산",
     "en": "Coaching, Class & Workshop Operations Kit - 4 offline tools | class fee · workshop planning",
     "jp": "講座・コーチング・ワークショップ運営キット | オフライン計算ツール · テンプレート",
-    "cn": "课程·教练·工作坊运营工具包 | 离线计算工具 · 表格模板"
+    "cn": "課程·教練·工作坊運營工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "수업 운영용 오프라인 HTML 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출. — 원데이클래스 · 강의 수익 · 수강료 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class. — class fee · workshop planning · attendance. SoloBiz Tools.",
     "jp": "講座・コーチング・ワークショップ運営キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "课程·教练·工作坊运营工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "課程·教練·工作坊運營工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/coaching-class-kit-kr-card.webp",
@@ -4735,7 +4735,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit"
@@ -4753,19 +4753,19 @@ window.STORE = {
     "kr": "계약·임대차·증빙 점검 체크리스트 키트 - 오프라인 도구 4종",
     "en": "Contract, Lease & Evidence Check Kit - 4 offline tools",
     "jp": "契約・賃貸・証憑チェックキット",
-    "cn": "合同·租赁·凭证核查工具包"
+    "cn": "合同·租賃·憑證核查工具包"
    },
    "sub": {
     "kr": "계약 점검용 스마트폰·PC로 바로 쓰는 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산.",
     "en": "Four tools that open on your phone and PC for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -4811,13 +4811,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -4849,35 +4849,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -4899,25 +4899,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
+     "無需訂閱",
      "合同",
-     "租赁"
+     "租賃"
     ]
    },
    "seoTitle": {
     "kr": "계약·임대차·증빙 점검 체크리스트 키트 - 오프라인 도구 4종 | 계약서 체크리스트 · 임대차 계약",
     "en": "Contract, Lease & Evidence Check Kit - 4 offline tools | contract checklist · lease agreement",
     "jp": "契約・賃貸・証憑チェックキット | オフライン計算ツール · テンプレート",
-    "cn": "合同·租赁·凭证核查工具包 | 离线计算工具 · 表格模板"
+    "cn": "合同·租賃·憑證核查工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "계약 점검용 오프라인 HTML 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산. — 계약서 체크리스트 · 임대차 계약 · 증빙 서류. SoloBiz Tools.",
     "en": "Four offline HTML tools for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator. — contract checklist · lease agreement · evidence. SoloBiz Tools.",
     "jp": "契約・賃貸・証憑チェックキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "合同·租赁·凭证核查工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "合同·租賃·憑證核查工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/contract-check-kit-kr-card.webp",
@@ -4951,7 +4951,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -4970,19 +4970,19 @@ window.STORE = {
     "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종",
     "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット",
-    "cn": "一人公司税务·增值税·预扣·经费结算工具包"
+    "cn": "一人公司稅務·增值稅·預扣·經費結算工具包"
    },
    "sub": {
     "kr": "1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
     "en": "Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -5028,13 +5028,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -5066,35 +5066,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -5116,25 +5116,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "一人公司税务",
-     "增值税"
+     "無需訂閱",
+     "一人公司稅務",
+     "增值稅"
     ]
    },
    "seoTitle": {
     "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종 | 부가세 신고 · 3.3% 원천징수",
     "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools | VAT return · withholding tax",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット | オフライン計算ツール · テンプレート",
-    "cn": "一人公司税务·增值税·预扣·经费结算工具包 | 离线计算工具 · 表格模板"
+    "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 1인 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
     "en": "Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "一人公司税务·增值税·预扣·经费结算工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/tax-prep-kit-kr-card.webp",
@@ -5168,7 +5168,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -5187,19 +5187,19 @@ window.STORE = {
     "kr": "소상공인·스타트업 창업 초기비용·손익분기·간이장부 키트 - 오프라인 도구 4종",
     "en": "Startup Launch, Burn-Rate & P&L Kit - 4 offline tools",
     "jp": "起業初期費用・損益分岐・簡易帳簿キット",
-    "cn": "创业启动成本·盈亏平衡·简易账簿工具包"
+    "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包"
    },
    "sub": {
     "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 스마트폰·PC로 바로 쓰는 도구 4종.",
     "en": "Four tools that open on your phone and PC: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
     "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手机·电脑即开即用工具，无需安装与注册，一次买断。"
+    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
     "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
     "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的价格是靠猜的吗？猜出来的数字，要么丢单，要么丢毛利。这套工具用四个文件把计算做完。"
+    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
    },
    "inside": {
     "en": [
@@ -5245,13 +5245,13 @@ window.STORE = {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -5283,35 +5283,35 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅"
+     "無需訂閱"
     ]
    },
    "why": {
     "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
     "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "订阅制每月扣费，断网就停。这是四个 HTML 文件。整个文件夹存下来，飞机上、客户等你的三分钟里照样打开。输入的内容只留在浏览器里，不会上传到任何地方。"
+    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
     "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一个人干活的人——自由职业者、一人公司、小店老板。需要在 Excel 打开之前就拿到数字的人。"
+    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -5333,25 +5333,25 @@ window.STORE = {
      "サブスク不要"
     ],
     "cn": [
-     "离线计算工具",
+     "離線計算工具",
      "表格模板",
      "效率工具",
-     "无需订阅",
-     "创业启动成本",
-     "盈亏平衡"
+     "無需訂閱",
+     "創業啟動成本",
+     "盈虧平衡"
     ]
    },
    "seoTitle": {
     "kr": "소상공인·스타트업 창업 초기비용·손익분기·간이장부 키트 - 오프라인 도구 4종 | 런웨이 계산",
     "en": "Startup Launch, Burn-Rate & P&L Kit - 4 offline tools | startup costs · burn rate",
     "jp": "起業初期費用・損益分岐・簡易帳簿キット | オフライン計算ツール · テンプレート",
-    "cn": "创业启动成本·盈亏平衡·简易账簿工具包 | 离线计算工具 · 表格模板"
+    "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
     "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 오프라인 HTML 도구 4종. — 창업 초기비용 · 손익분기 · 런웨이 계산. SoloBiz Tools.",
     "en": "Four offline HTML tools: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger. — startup costs · burn rate · runway. SoloBiz Tools.",
     "jp": "起業初期費用・損益分岐・簡易帳簿キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "创业启动成本·盈亏平衡·简易账簿工具包 — 4 件离线 HTML 工具，无需安装与注册，一次买断。 — 离线计算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/startup-kit-kr-card.webp",
@@ -5385,7 +5385,7 @@ window.STORE = {
     "kr": "실무 키트",
     "en": "Business Kits",
     "jp": "実務キット",
-    "cn": "实务工具包"
+    "cn": "實務工具包"
    },
    "tabs": [
     "kit",
@@ -5406,19 +5406,19 @@ window.STORE = {
     "kr": "까칠한 사람·진상 고객·어려운 부탁을 웃으며 넘기는 심리 방어술 25",
     "en": "Calm Boundaries: 25 Psychological Scripts to Handle Difficult People Without Losing Your Cool",
     "jp": "扱いにくい人・厄介な客・難しい頼みを笑顔でかわす心理防衛術25",
-    "cn": "笑着化解难缠的人、极品客户与难开口的请求：心理防御术25"
+    "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25"
    },
    "sub": {
     "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 75와 심리 원리",
     "en": "Draw the line without raising your voice — 25 situations, 75 scripts, and the psychology behind each one",
     "jp": "声を張らずに線を引く文 — 場面別台本75と心理原理",
-    "cn": "不提高嗓门也能划线的句子 — 场景话术75与心理原理"
+    "cn": "不提高嗓門也能劃線的句子 — 場景話術75與心理原理"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하기’가 아니라 ‘같은 말을 다르게 하기’를 다룬다.",
     "en": "This book is not about talking tougher. It is about saying the same thing differently.",
     "jp": "この本は「強く言う」ではなく「同じことを違う言い方で」を扱う。",
-    "cn": "这本书不是教你“说得狠”，而是教你“把同一句话说成另一个样子”。"
+    "cn": "這本書不是教你“說得狠”，而是教你“把同一句話說成另一個樣子”。"
    },
    "inside": {
     "kr": [
@@ -5443,11 +5443,11 @@ window.STORE = {
      "関係を立て直す法 — 謝罪の構造、再発防止の合意、関係の再設定、断つべきとき、そして自分自身への境界。線を引いても残る関係をつくる五章。"
     ],
     "cn": [
-     "边界的原理 — 拒绝不是关系的终点。拒绝的结构、情绪与事实的分离、沉默的用法，还有三句法。读完这部分，“不想”的说话方式会不一样。",
-     "难开口的请求 — 请求不会只来一次。重复请求、家人的托付、上司加的活、钱的事——最容易失守的五个场合。",
-     "难缠的人 — 怒气、指责、被动攻击、闲话、独白。不被对方情绪卷走，把对话维持住的五个方法。",
-     "极品客户与投诉 — 退款要求、辱骂、带威胁的投诉、社交平台曝光、超额补偿。用标准而不是情绪应答的五套台词。",
-     "重建关系的方法 — 道歉的结构、防复发的约定、关系重设、什么时候该断，以及对自己的边界。划了线关系还在的五章。"
+     "邊界的原理 — 拒絕不是關係的終點。拒絕的結構、情緒與事實的分離、沉默的用法，還有三句法。讀完這部分，“不想”的說話方式會不一樣。",
+     "難開口的請求 — 請求不會只來一次。重複請求、家人的託付、上司加的活、錢的事——最容易失守的五個場合。",
+     "難纏的人 — 怒氣、指責、被動攻擊、閒話、獨白。不被對方情緒捲走，把對話維持住的五個方法。",
+     "極品客戶與投訴 — 退款要求、辱罵、帶威脅的投訴、社交平臺曝光、超額補償。用標準而不是情緒應答的五套臺詞。",
+     "重建關係的方法 — 道歉的結構、防復發的約定、關係重設、什麼時候該斷，以及對自己的邊界。劃了線關係還在的五章。"
     ]
    },
    "price": {
@@ -5482,13 +5482,13 @@ window.STORE = {
     "kr": "PDF 68쪽 + EPUB",
     "en": "PDF 68 pages + EPUB",
     "jp": "PDF 68ページ ＋ EPUB",
-    "cn": "PDF 68 页 ＋ EPUB"
+    "cn": "PDF 68 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -5521,35 +5521,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -5571,24 +5571,24 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "笑着化解难缠的人"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "笑著化解難纏的人"
     ]
    },
    "seoTitle": {
     "kr": "까칠한 사람·진상 고객·어려운 부탁을 웃으며 넘기는 심리 방어술 25 | 협상 잘하는 법 · 거절하는 말",
     "en": "Calm Boundaries: 25 Psychological Scripts to Handle Difficult People Without Losing Your Cool | boundary scri…",
     "jp": "扱いにくい人・厄介な客・難しい頼みを笑顔でかわす心理防衛術25 | ビジネス書 · 交渉術",
-    "cn": "笑着化解难缠的人、极品客户与难开口的请求：心理防御术25 | 商业书 · 谈判技巧"
+    "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 75와 심리 원리 — 협상 잘하는 법 · 거절하는 말 · 진상 고객 대응. SoloBiz Tools.",
     "en": "Draw the line without raising your voice — 25 situations, 75 scripts, and the psychology behind each one — boundary scripts · how to say no · difficult people. SoloBiz Tools.",
     "jp": "声を張らずに線を引く文 — 場面別台本75と心理原理 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "不提高嗓门也能划线的句子 — 场景话术75与心理原理 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "不提高嗓門也能劃線的句子 — 場景話術75與心理原理 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/calm-boundary-kr-card.webp",
@@ -5626,7 +5626,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -5646,19 +5646,19 @@ window.STORE = {
     "kr": "호구 안 잡히는 계약서·견적서·미수금 방어 실전 매뉴얼",
     "en": "The Contract Shield",
     "jp": "足元を見られない 見積書・契約書・未収金の防御実務マニュアル",
-    "cn": "不再被牵着走 报价单·合同·欠款防御实战手册"
+    "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊"
    },
    "sub": {
     "kr": "프리랜서·1인 기업 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면",
     "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses",
     "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面",
-    "cn": "自由职业者与一人公司的生存术 — 报价三栏、合同八条款、欠款四阶段、事故应对五场景"
+    "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景"
    },
    "hook": {
     "kr": "이 책은 싸우는 법이 아니라, 싸우지 않아도 되는 구조를 만드는 법이다.",
     "en": "This is not a book about winning fights. It is a book about the structure that prevents them.",
     "jp": "本書は戦い方ではなく、戦わなくて済む構造のつくり方を扱う。",
-    "cn": "本书讲的不是怎么吵赢，而是怎么搭起不必吵的结构。"
+    "cn": "本書講的不是怎麼吵贏，而是怎麼搭起不必吵的結構。"
    },
    "inside": {
     "kr": [
@@ -5680,10 +5680,10 @@ window.STORE = {
      "話がこじれたときの対応 — 条件変更、作業中止、追加要求、評判による圧力、破棄の通告。五つの場面で損を減らす文。"
     ],
     "cn": [
-     "报价单就是防御的一半 — 范围、金额、条件、不含项、三个方案、有效期、修改次数。在报价阶段定好，签约阶段的纠纷就少一半。",
-     "合同里必须守住的八个条款 — 价款与付款期限、迟延利息、变更管理、知识产权、保密、解约、赔偿上限、管辖。八行字改变回收率。",
-     "追回欠款的程序 — 请款时点、一次提醒、二次升级、内容证明、支付令、分期合意。不带情绪地收钱的四个阶段。",
-     "事情搞砸时的应对 — 条件变更、停工、追加要求、口碑施压、解约通知。五个场景里少亏一点的句子。"
+     "報價單就是防禦的一半 — 範圍、金額、條件、不含項、三個方案、有效期、修改次數。在報價階段定好，簽約階段的糾紛就少一半。",
+     "合同裡必須守住的八個條款 — 價款與付款期限、遲延利息、變更管理、智慧財產權、保密、解約、賠償上限、管轄。八行字改變回收率。",
+     "追回欠款的程式 — 請款時點、一次提醒、二次升級、內容證明、支付令、分期合意。不帶情緒地收錢的四個階段。",
+     "事情搞砸時的應對 — 條件變更、停工、追加要求、口碑施壓、解約通知。五個場景裡少虧一點的句子。"
     ]
    },
    "price": {
@@ -5718,13 +5718,13 @@ window.STORE = {
     "kr": "PDF 44쪽 + EPUB",
     "en": "PDF 44 pages + EPUB",
     "jp": "PDF 45ページ ＋ EPUB",
-    "cn": "PDF 44 页 ＋ EPUB"
+    "cn": "PDF 44 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -5757,35 +5757,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -5807,11 +5807,11 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "不再被牵着走 报价单",
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "不再被牽著走 報價單",
      "合同"
     ]
    },
@@ -5819,13 +5819,13 @@ window.STORE = {
     "kr": "호구 안 잡히는 계약서·견적서·미수금 방어 실전 매뉴얼 | 견적서 쓰는 법 · 계약서 조항",
     "en": "The Contract Shield | freelance contract · quote template",
     "jp": "足元を見られない 見積書・契約書・未収金の防御実務マニュアル | ビジネス書 · 交渉術",
-    "cn": "不再被牵着走 报价单·合同·欠款防御实战手册 | 商业书 · 谈判技巧"
+    "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "프리랜서·1인 기업 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면 — 견적서 쓰는 법 · 계약서 조항 · 미수금 대응. SoloBiz Tools.",
     "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses — freelance contract · quote template · late payment. SoloBiz Tools.",
     "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "自由职业者与一人公司的生存术 — 报价三栏、合同八条款、欠款四阶段、事故应对五场景 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/contract-shield-kr-card.webp",
@@ -5863,7 +5863,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -5883,19 +5883,19 @@ window.STORE = {
     "kr": "매달 100만 원 더 버는 1인 디지털 상품·자동 수익 파이프라인 설계도",
     "en": "The Micro-Product Engine: Building and Selling Low-Maintenance Digital Assets That Compound",
     "jp": "毎月10万円多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図",
-    "cn": "每月多赚100万韩元的个人数字产品与自动收入管道设计图"
+    "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖"
    },
    "sub": {
     "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 16단계",
     "en": "Make once, sell many times — 16 steps from problem selection to a pipeline that runs without you",
     "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の16ステップ",
-    "cn": "做一次卖很多次的结构 — 产品设计·销售结构·自动化·扩张的16个步骤"
+    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的16個步驟"
    },
    "hook": {
     "kr": "이 책은 ‘더 많이 일하기’가 아니라 ‘같은 일을 여러 번 팔기’를 다룬다.",
     "en": "This book is not about working more. It is about selling the same work more than once.",
     "jp": "この本が扱うのは「もっと働く」ではなく「同じ仕事を何度も売る」だ。",
-    "cn": "这本书讲的不是“多干点”，而是“同一件事卖很多次”。"
+    "cn": "這本書講的不是“多幹點”，而是“同一件事賣很多次”。"
    },
    "inside": {
     "kr": [
@@ -5917,10 +5917,10 @@ window.STORE = {
      "どう増やすか — 一つから五つに増やす法。ライン拡張、バンドル・サブスク、改訂と値上げ、そして月1回の指標点検。"
     ],
     "cn": [
-     "做什么 — 产品不是来自点子，是来自问题。选问题、最小产品、复用结构、事前验证——四周内发出第一个产品的四步。",
-     "在哪卖、怎么卖 — 同样的产品，结构不同收入能差三倍。选店铺、价格阶梯、详情页、证据与评价——销售的四个支柱。",
-     "怎么把手松开 — 自动不是偷懒，是设计。支付交付自动化、名单、内容复用、客服最小化——减少介入的四种结构。",
-     "怎么放大 — 从一个变成五个。产品线扩张、组合包与订阅、改版与涨价，以及每月一次的指标检查。"
+     "做什麼 — 產品不是來自點子，是來自問題。選問題、最小產品、複用結構、事前驗證——四周內發出第一個產品的四步。",
+     "在哪賣、怎麼賣 — 同樣的產品，結構不同收入能差三倍。選店鋪、價格階梯、詳情頁、證據與評價——銷售的四個支柱。",
+     "怎麼把手鬆開 — 自動不是偷懶，是設計。支付交付自動化、名單、內容複用、客服最小化——減少介入的四種結構。",
+     "怎麼放大 — 從一個變成五個。產品線擴張、組合包與訂閱、改版與漲價，以及每月一次的指標檢查。"
     ]
    },
    "price": {
@@ -5955,13 +5955,13 @@ window.STORE = {
     "kr": "PDF 49쪽 + EPUB",
     "en": "PDF 49 pages + EPUB",
     "jp": "PDF 49ページ ＋ EPUB",
-    "cn": "PDF 49 页 ＋ EPUB"
+    "cn": "PDF 49 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -5994,35 +5994,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -6044,23 +6044,23 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "seoTitle": {
     "kr": "매달 100만 원 더 버는 1인 디지털 상품·자동 수익 파이프라인 설계도 | 디지털 상품 판매 · 부업 아이디어",
     "en": "The Micro-Product Engine: Building and Selling Low-Maintenance Digital Assets That Compound | digital product…",
     "jp": "毎月10万円多く稼ぐ ひとりデジタル商品・自動収益パイプライン設計図 | ビジネス書 · 交渉術",
-    "cn": "每月多赚100万韩元的个人数字产品与自动收入管道设计图 | 商业书 · 谈判技巧"
+    "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 16단계 — 디지털 상품 판매 · 부업 아이디어 · 전자책 만들기. SoloBiz Tools.",
     "en": "Make once, sell many times — 16 steps from problem selection to a pipeline that runs without you — digital product ideas · sell ebooks · passive income. SoloBiz Tools.",
     "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の16ステップ — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "做一次卖很多次的结构 — 产品设计·销售结构·自动化·扩张的16个步骤 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的16個步驟 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/digital-asset-playbook-kr-card.webp",
@@ -6098,7 +6098,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -6118,19 +6118,19 @@ window.STORE = {
     "kr": "집주인·인테리어·중고차·병원에서 손해 안 보는 생활 협상과 호구 탈출 사전",
     "en": "Never Overpay: Practical Scripts for Rent, Repairs, Cars, and Everyday High-Ticket Deals",
     "jp": "大家・リフォーム・中古車・病院で損をしない生活交渉とカモられ回避事典",
-    "cn": "房东·装修·二手车·医院里不吃亏的生活谈判与防坑词典"
+    "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典"
    },
    "sub": {
     "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
     "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
     "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
-    "cn": "一句话决定几百万韩元的瞬间 — 要核对的文件、该问的问题、可以直接照读的句子60"
+    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하는 법’이 아니라 ‘확인하고 한 줄을 넣는 법’을 다룬다.",
     "en": "This book is not about talking tougher. It is about checking, and adding one sentence.",
     "jp": "この本は「強く言う方法」ではなく「確認して一行を入れる方法」を扱う。",
-    "cn": "这本书讲的不是“怎么说得狠”，而是“怎么核对、怎么加一行”。"
+    "cn": "這本書講的不是“怎麼說得狠”，而是“怎麼核對、怎麼加一行”。"
    },
    "inside": {
     "kr": [
@@ -6152,10 +6152,10 @@ window.STORE = {
      "病院と生活サービス — 知らなければ多く払う — 自由診療、過剰診療、パッケージ返金、保険請求、返金要求。病院とサービスで「知らない値段」を払わない方法。"
     ],
     "cn": [
-     "房子——签约前的30分钟决定两年 — 押金从签下合同那刻起就有风险。登记簿、特别约定、管理费、入住瑕疵、续约——在房子上不吃亏的五项核对。",
-     "维修与装修——读懂报价单 — 同样的活报价差一倍，原因不是技术，是范围。比较报价、定义范围、定金、延误与瑕疵、上门维修。",
-     "二手车与大额交易——文件比车重要 — 车是凭感觉买、凭文件后悔。检测、履历、行情、特别约定、安全交易——二手车不吃亏的五个步骤。",
-     "医院与生活服务——不知道就多付 — 自费项目、过度治疗、套餐退款、保险理赔、退款要求。在医院与服务里不为“不知道的价格”买单的方法。"
+     "房子——簽約前的30分鐘決定兩年 — 押金從簽下合同那刻起就有風險。登記簿、特別約定、管理費、入住瑕疵、續約——在房子上不吃虧的五項核對。",
+     "維修與裝修——讀懂報價單 — 同樣的活報價差一倍，原因不是技術，是範圍。比較報價、定義範圍、定金、延誤與瑕疵、上門維修。",
+     "二手車與大額交易——檔案比車重要 — 車是憑感覺買、憑檔案後悔。檢測、履歷、行情、特別約定、安全交易——二手車不吃虧的五個步驟。",
+     "醫院與生活服務——不知道就多付 — 自費專案、過度治療、套餐退款、保險理賠、退款要求。在醫院與服務裡不為“不知道的價格”買單的方法。"
     ]
    },
    "price": {
@@ -6190,13 +6190,13 @@ window.STORE = {
     "kr": "PDF 57쪽 + EPUB",
     "en": "PDF 57 pages + EPUB",
     "jp": "PDF 57ページ ＋ EPUB",
-    "cn": "PDF 57 页 ＋ EPUB"
+    "cn": "PDF 57 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -6229,35 +6229,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -6279,25 +6279,25 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "房东",
-     "装修"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "房東",
+     "裝修"
     ]
    },
    "seoTitle": {
     "kr": "집주인·인테리어·중고차·병원에서 손해 안 보는 생활 협상과 호구 탈출 사전 | 바가지 안 쓰는 법 · 전세 계약 주의",
     "en": "Never Overpay: Practical Scripts for Rent, Repairs, Cars, and Everyday High-Ticket Deals | avoid overpaying ·…",
     "jp": "大家・リフォーム・中古車・病院で損をしない生活交渉とカモられ回避事典 | ビジネス書 · 交渉術",
-    "cn": "房东·装修·二手车·医院里不吃亏的生活谈判与防坑词典 | 商业书 · 谈判技巧"
+    "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60 — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. SoloBiz Tools.",
     "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances — avoid overpaying · negotiate price · consumer protection. SoloBiz Tools.",
     "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "一句话决定几百万韩元的瞬间 — 要核对的文件、该问的问题、可以直接照读的句子60 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/everyday-defense-kr-card.webp",
@@ -6335,7 +6335,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -6355,19 +6355,19 @@ window.STORE = {
     "kr": "초보 사장님이 첫해에 꼭 빠지는 21가지 함정과 살아남는 숫자 감각",
     "en": "Survive Year One: 21 Cash-Flow Traps and Pricing Rules Every New Founder Learns the Hard Way",
     "jp": "新人社長が最初の一年で必ず踏む21の罠と、生き残る数字の感覚",
-    "cn": "新老板第一年必踩的21个坑，与能活下来的数字感"
+    "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感"
    },
    "sub": {
     "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21",
     "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business",
     "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21",
-    "cn": "销售额是错觉，剩下的钱是计算 —— 给开业第一年老板的数字防御手册21条"
+    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條"
    },
    "hook": {
     "kr": "이 책은 ‘열심히 하면 된다’는 말을 숫자로 바꾸는 책이다.",
     "en": "This book turns “work hard and it will work out” into numbers you can check on a Tuesday.",
     "jp": "この本は「一生懸命やれば何とかなる」を数字に変える本だ。",
-    "cn": "这本书把“努力干总会有办法”翻译成数字。"
+    "cn": "這本書把“努力幹總會有辦法”翻譯成數字。"
    },
    "inside": {
     "kr": [
@@ -6389,10 +6389,10 @@ window.STORE = {
      "人と契約、そして毎月の点検 — 最初の従業員を採るタイミング、契約書なしで始める習慣、悪い客の原価、一人で全部やることの限界、そして毎月同じ日に数字を見るルーティンを扱う。"
     ],
     "cn": [
-     "开业前90天定下的数字 — 第一年的一半，在开门之前就定了。盈亏平衡点、固定成本、能撑多久、行业代码，以及最初五个客人的话。这一部分讲开业前必须写在纸上的五个数字。",
-     "定价的第一年 — 价格不是感觉，是结构。从把时间算进成本，到不追同行价格，把折扣换成条件，把涨价说成通知 —— 这一部分讲第一年漏得最多的地方。",
-     "现金枯竭的顺序 — 公司倒闭不是因为没利润，是因为账户空了。账户分离、增值税、库存、应收账款、手续费 —— 这一部分讲现金漏掉的五个洞。",
-     "人与合同，以及每月的检查 — 招第一个人的时机、不签合同就开始的习惯、坏客人的成本、一个人全干的极限，还有每月同一天看数字的例行。"
+     "開業前90天定下的數字 — 第一年的一半，在開門之前就定了。盈虧平衡點、固定成本、能撐多久、行業程式碼，以及最初五個客人的話。這一部分講開業前必須寫在紙上的五個數字。",
+     "定價的第一年 — 價格不是感覺，是結構。從把時間算進成本，到不追同行價格，把折扣換成條件，把漲價說成通知 —— 這一部分講第一年漏得最多的地方。",
+     "現金枯竭的順序 — 公司倒閉不是因為沒利潤，是因為帳戶空了。帳戶分離、增值稅、庫存、應收帳款、手續費 —— 這一部分講現金漏掉的五個洞。",
+     "人與合同，以及每月的檢查 — 招第一個人的時機、不籤合同就開始的習慣、壞客人的成本、一個人全乾的極限，還有每月同一天看數字的例行。"
     ]
    },
    "price": {
@@ -6427,13 +6427,13 @@ window.STORE = {
     "kr": "PDF 59쪽 + EPUB",
     "en": "PDF 59 pages + EPUB",
     "jp": "PDF 59ページ ＋ EPUB",
-    "cn": "PDF 59 页 ＋ EPUB"
+    "cn": "PDF 59 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -6466,35 +6466,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -6517,25 +6517,25 @@ window.STORE = {
      "生き残る数字の感覚"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "新老板第一年必踩的21个坑",
-     "与能活下来的数字感"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "新老闆第一年必踩的21個坑",
+     "與能活下來的數字感"
     ]
    },
    "seoTitle": {
     "kr": "초보 사장님이 첫해에 꼭 빠지는 21가지 함정과 살아남는 숫자 감각 | 첫해 사업 · 사업 숫자",
     "en": "Survive Year One: 21 Cash-Flow Traps and Pricing Rules Every New Founder Learns the Hard Way | first year bus…",
     "jp": "新人社長が最初の一年で必ず踏む21の罠と、生き残る数字の感覚 | ビジネス書 · 交渉術",
-    "cn": "新老板第一年必踩的21个坑，与能活下来的数字感 | 商业书 · 谈判技巧"
+    "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21 — 첫해 사업 · 사업 숫자 · 현금흐름 관리. SoloBiz Tools.",
     "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business — first year business · cash flow · margin. SoloBiz Tools.",
     "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "销售额是错觉，剩下的钱是计算 —— 给开业第一年老板的数字防御手册21条 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/first-year-numbers-kr-card.webp",
@@ -6573,7 +6573,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -6593,19 +6593,19 @@ window.STORE = {
     "kr": "내 돈 새는 구멍 33가지",
     "en": "33 Silent Money Leaks",
     "jp": "お金が漏れる穴 33",
-    "cn": "钱漏掉的33个洞"
+    "cn": "錢漏掉的33個洞"
    },
    "sub": {
     "kr": "직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서",
     "en": "How Solopreneurs and Professionals Stop Losing Cash Every Month",
     "jp": "会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書",
-    "cn": "上班族与一人公司忽略的税金·固定费用·订阅实用省钱白皮书"
+    "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書"
    },
    "hook": {
     "kr": "이 책은 절약 예찬이 아니다. 새는 곳을 찾아 막는 구조에 대한 책이다.",
     "en": "This is not a book in praise of frugality. It is a book about the machinery that lets money escape.",
     "jp": "本書は節約讃美ではない。漏れる場所を見つけて止める構造についての本だ。",
-    "cn": "本书不是赞美节俭，而是关于找到漏点并堵住它的结构。"
+    "cn": "本書不是讚美節儉，而是關於找到漏點並堵住它的結構。"
    },
    "inside": {
     "kr": [
@@ -6627,10 +6627,10 @@ window.STORE = {
      "習慣とシステムで止める — 領収書、固定費一覧、更新点検、先取り貯金。止める技術が習慣になれば、翌年の支出構造が変わる。この部が33項目の締めくくりだ。"
     ],
     "cn": [
-     "漏钱的地方多半是“自动” — 订阅、续费、自动扣款。先处理不确认也会出钱的结构。堵住这一部的九项，你就第一次拿到了每月支出的地图。",
-     "从税金和单据里漏掉的钱 — 凭证、课税类型、预扣、抵扣、保险费。制度只回报知道它的人。这一部是减少“因为不懂而多交的税”的九个方法。",
-     "手续费、积分、应收款 — 刷卡手续费、平台结算、换汇、积分过期、分期利息、账单。处理从营业额旁边安静溜走的钱。",
-     "用习惯和系统堵住 — 收据、固定费用清单、续费检查、先储蓄。堵住的技术变成习惯，明年的支出结构就会变。这一部是33项的收尾。"
+     "漏錢的地方多半是“自動” — 訂閱、續費、自動扣款。先處理不確認也會出錢的結構。堵住這一部的九項，你就第一次拿到了每月支出的地圖。",
+     "從稅金和單據裡漏掉的錢 — 憑證、課稅型別、預扣、抵扣、保險費。制度只回報知道它的人。這一部是減少“因為不懂而多交的稅”的九個方法。",
+     "手續費、積分、應收款 — 刷卡手續費、平臺結算、換匯、積分過期、分期利息、帳單。處理從營業額旁邊安靜溜走的錢。",
+     "用習慣和系統堵住 — 收據、固定費用清單、續費檢查、先儲蓄。堵住的技術變成習慣，明年的支出結構就會變。這一部是33項的收尾。"
     ]
    },
    "price": {
@@ -6665,13 +6665,13 @@ window.STORE = {
     "kr": "PDF 57쪽 + EPUB",
     "en": "PDF 58 pages + EPUB",
     "jp": "PDF 61ページ ＋ EPUB",
-    "cn": "PDF 56 页 ＋ EPUB"
+    "cn": "PDF 56 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -6704,35 +6704,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -6755,24 +6755,24 @@ window.STORE = {
      "お金が漏れる穴 33"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "钱漏掉的33个洞"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "錢漏掉的33個洞"
     ]
    },
    "seoTitle": {
     "kr": "내 돈 새는 구멍 33가지 | 돈 새는 곳 · 구독 정리",
     "en": "33 Silent Money Leaks | subscription audit · cut expenses",
     "jp": "お金が漏れる穴 33 | ビジネス書 · 交渉術",
-    "cn": "钱漏掉的33个洞 | 商业书 · 谈判技巧"
+    "cn": "錢漏掉的33個洞 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서 — 돈 새는 곳 · 구독 정리 · 고정비 줄이기. SoloBiz Tools.",
     "en": "How Solopreneurs and Professionals Stop Losing Cash Every Month — money leaks · subscription audit · cut expenses. SoloBiz Tools.",
     "jp": "会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "上班族与一人公司忽略的税金·固定费用·订阅实用省钱白皮书 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/money-leaks-kr-card.webp",
@@ -6810,7 +6810,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "money",
@@ -6831,19 +6831,19 @@ window.STORE = {
     "kr": "상사·거래처·고객을 한 줄로 움직이는 비즈니스 글쓰기 & 템플릿 50",
     "en": "One-Line Leverage",
     "jp": "一行で人を動かすビジネス文章術 & テンプレート50",
-    "cn": "一行字让人行动 商务写作 & 模板50"
+    "cn": "一行字讓人行動 商務寫作 & 模板50"
    },
    "sub": {
     "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
     "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
     "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
-    "cn": "请求、汇报、拒绝、提案、道歉、催款 — 今天就能照抄的聊天与邮件模板50"
+    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50"
    },
    "hook": {
     "kr": "이 책은 글을 잘 쓰는 법이 아니라, 일이 되게 쓰는 법이다.",
     "en": "This is not a book about writing well. It's a book about writing so that things happen.",
     "jp": "本書は文章をうまく書く方法ではなく、仕事が動くように書く方法だ。",
-    "cn": "本书讲的不是把文章写漂亮，而是让事情办成。"
+    "cn": "本書講的不是把文章寫漂亮，而是讓事情辦成。"
    },
    "inside": {
     "kr": [
@@ -6865,10 +6865,10 @@ window.STORE = {
      "提案と締めくくり — 提案書の最初の段落は診断、フォローアップは三つの違う角度、締めくくりは次の仕事の予約。"
     ],
     "cn": [
-     "请求与汇报 — 做什么、什么时候之前、为什么。请求变成一行，回信就快一倍。结论在前的汇报、提前说的改期、带替代方案的拒绝。",
-     "客户与合作方 — 第一次提案从对方的问题开始，涨价用数字和日期，道歉用事实和替代方案，催款只用事实。",
-     "聊天与即时通讯 — 即时通讯不是聊天而是记录。三句规则、群公告只有一个原本、帮忙与拒绝的边界。",
-     "提案与收尾 — 提案书第一段是诊断，跟进是三个不同角度，收尾是预约下一件事。"
+     "請求與彙報 — 做什麼、什麼時候之前、為什麼。請求變成一行，回信就快一倍。結論在前的彙報、提前說的改期、帶替代方案的拒絕。",
+     "客戶與合作方 — 第一次提案從對方的問題開始，漲價用數字和日期，道歉用事實和替代方案，催款只用事實。",
+     "聊天與即時通訊 — 即時通訊不是聊天而是記錄。三句規則、群公告只有一個原本、幫忙與拒絕的邊界。",
+     "提案與收尾 — 提案書第一段是診斷，跟進是三個不同角度，收尾是預約下一件事。"
     ]
    },
    "price": {
@@ -6903,13 +6903,13 @@ window.STORE = {
     "kr": "PDF 38쪽 + EPUB",
     "en": "PDF 38 pages + EPUB",
     "jp": "PDF 38ページ ＋ EPUB",
-    "cn": "PDF 38 页 ＋ EPUB"
+    "cn": "PDF 38 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -6942,35 +6942,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -6992,23 +6992,23 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "seoTitle": {
     "kr": "상사·거래처·고객을 한 줄로 움직이는 비즈니스 글쓰기 & 템플릿 50 | 이메일 템플릿 · 보고 문장",
     "en": "One-Line Leverage | business writing · email templates",
     "jp": "一行で人を動かすビジネス文章術 & テンプレート50 | ビジネス書 · 交渉術",
-    "cn": "一行字让人行动 商务写作 & 模板50 | 商业书 · 谈判技巧"
+    "cn": "一行字讓人行動 商務寫作 & 模板50 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50 — 비즈니스 글쓰기 · 이메일 템플릿 · 보고 문장. SoloBiz Tools.",
     "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes — business writing · email templates · chat scripts. SoloBiz Tools.",
     "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "请求、汇报、拒绝、提案、道歉、催款 — 今天就能照抄的聊天与邮件模板50 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/one-line-biz-kr-card.webp",
@@ -7046,7 +7046,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -7066,19 +7066,19 @@ window.STORE = {
     "kr": "가격 깎자고 할 때 웃으면서 방어하는 법",
     "en": "The Quiet Closer",
     "jp": "値引きを求められたとき、笑顔で守る方法",
-    "cn": "被要求降价时，微笑着守住价格的方法"
+    "cn": "被要求降價時，微笑著守住價格的方法"
    },
    "sub": {
     "kr": "일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25",
     "en": "25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice",
     "jp": "日常とビジネスの流れをひっくり返す実践心理交渉術25",
-    "cn": "颠覆日常与商业局势的实战心理谈判术25"
+    "cn": "顛覆日常與商業局勢的實戰心理談判術25"
    },
    "hook": {
     "kr": "이 책은 ‘센 사람’이 되는 법이 아니라, 같은 말을 다르게 하는 법을 다룬다.",
     "en": "This book is not about becoming tougher. It is about saying the same thing differently.",
     "jp": "本書は「強い人」になる方法ではなく、同じことを別の言い方で伝える方法を扱う。",
-    "cn": "本书讲的不是如何变成“强势的人”，而是如何把同一件事换个说法。"
+    "cn": "本書講的不是如何變成“強勢的人”，而是如何把同一件事換個說法。"
    },
    "inside": {
     "kr": [
@@ -7100,10 +7100,10 @@ window.STORE = {
      "時間と場を使う技術 — 期限と待つこと、文書と締めくくり。交渉の最後の半分は時間の上で決まる。この部はその時間をどう使うかを扱う。"
     ],
     "cn": [
-     "先读懂局势 — 谈判在开口之前就已经决定了一半。第一个数字、第一次沉默、头一份情绪——第1部讲的是在对方说出价格之前该做什么。",
-     "在价格面前不摇晃 — “便宜一点吧”不是请求，而是开始的信号。这一部讲守住价格的结构——阶梯、上限线、条件交换、价值话术。",
-     "应对人的话 — 价格是通过人流动的。这一部讲身份、提问、权限、道歉、具体性、选择设计——六句能推动人的话。",
-     "用好时间与局面 — 期限与等待、文件与收尾。谈判的后半程是在时间上决定的。这一部讲那段时间该怎么用。"
+     "先讀懂局勢 — 談判在開口之前就已經決定了一半。第一個數字、第一次沉默、頭一份情緒——第1部講的是在對方說出價格之前該做什麼。",
+     "在價格面前不搖晃 — “便宜一點吧”不是請求，而是開始的訊號。這一部講守住價格的結構——階梯、上限線、條件交換、價值話術。",
+     "應對人的話 — 價格是透過人流動的。這一部講身份、提問、許可權、道歉、具體性、選擇設計——六句能推動人的話。",
+     "用好時間與局面 — 期限與等待、檔案與收尾。談判的後半程是在時間上決定的。這一部講那段時間該怎麼用。"
     ]
    },
    "price": {
@@ -7138,13 +7138,13 @@ window.STORE = {
     "kr": "PDF 58쪽 + EPUB",
     "en": "PDF 58 pages + EPUB",
     "jp": "PDF 60ページ ＋ EPUB",
-    "cn": "PDF 54 页 ＋ EPUB"
+    "cn": "PDF 54 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -7177,35 +7177,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -7229,25 +7229,25 @@ window.STORE = {
      "笑顔で守る方法"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业",
-     "被要求降价时",
-     "微笑着守住价格的方法"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業",
+     "被要求降價時",
+     "微笑著守住價格的方法"
     ]
    },
    "seoTitle": {
     "kr": "가격 깎자고 할 때 웃으면서 방어하는 법 | 가격 협상 · 할인 요구 대응",
     "en": "The Quiet Closer | price negotiation · discount pushback",
     "jp": "値引きを求められたとき、笑顔で守る方法 | ビジネス書 · 交渉術",
-    "cn": "被要求降价时，微笑着守住价格的方法 | 商业书 · 谈判技巧"
+    "cn": "被要求降價時，微笑著守住價格的方法 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 가격 협상 · 할인 요구 대응 · 영업 심리. SoloBiz Tools.",
     "en": "25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — price negotiation · discount pushback · sales psychology. SoloBiz Tools.",
     "jp": "日常とビジネスの流れをひっくり返す実践心理交渉術25 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "颠覆日常与商业局势的实战心理谈判术25 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "顛覆日常與商業局勢的實戰心理談判術25 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/quiet-closer-kr-card.webp",
@@ -7285,7 +7285,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -7305,19 +7305,19 @@ window.STORE = {
     "kr": "하루 2시간이 남는 실전 시간 설계와 집중력 해킹",
     "en": "The Two-Hour Edge: 24 Behavioral Design Rules to Kill Procrastination and Reclaim Your Day",
     "jp": "一日2時間が残る実践タイムデザインと集中力ハック",
-    "cn": "每天多出两小时的实战时间设计与专注力破解"
+    "cn": "每天多出兩小時的實戰時間設計與專注力破解"
    },
    "sub": {
     "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도",
     "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time",
     "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図",
-    "cn": "终结拖延的行为心理学24 — 不靠意志力，改造环境的实战设计图"
+    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘덜 막히게’를 다룬다.",
     "en": "This book is not about trying harder. It is about being blocked less.",
     "jp": "この本が扱うのは「もっと頑張る」ではなく「もっと詰まらせない」だ。",
-    "cn": "这本书讲的是“少被卡住”，不是“更努力”。"
+    "cn": "這本書講的是“少被卡住”，不是“更努力”。"
    },
    "inside": {
     "kr": [
@@ -7339,10 +7339,10 @@ window.STORE = {
      "崩れた日を立て直す装置 — 開始の合図、終わりを決める、2日ルール、公開の約束、即時報酬、週次振り返り。一日ではなく30日を続かせる六つの装置。"
     ],
     "cn": [
-     "拖延的真相 — 拖延不是性格，是结构。这一部分讲挡住开始的五种摩擦，以及打开一天的最初90分钟。读完这一部分，“因为意志力弱”这句话就不用再说了。",
-     "造出两小时的时间设计 — 每天两小时不是省下来的，是先占住的。块日历、会议、切换成本、时间记录、能量、夜晚的边界——真正造出两小时的六种方法。",
-     "做出专注力的身体与大脑 — 专注不是精神力量，是生理现象。睡眠、咖啡因与血糖、短刺激、90分钟周期、动作、噪音。身体调好了，专注会跟上来。",
-     "把崩掉的日子重新立起来的装置 — 开始信号、定结束、两天规则、公开承诺、即时奖励、周复盘。让事情持续30天而不只是一天的六个装置。"
+     "拖延的真相 — 拖延不是性格，是結構。這一部分講擋住開始的五種摩擦，以及開啟一天的最初90分鐘。讀完這一部分，“因為意志力弱”這句話就不用再說了。",
+     "造出兩小時的時間設計 — 每天兩小時不是省下來的，是先佔住的。塊日曆、會議、切換成本、時間記錄、能量、夜晚的邊界——真正造出兩小時的六種方法。",
+     "做出專注力的身體與大腦 — 專注不是精神力量，是生理現象。睡眠、咖啡因與血糖、短刺激、90分鐘週期、動作、噪音。身體調好了，專注會跟上來。",
+     "把崩掉的日子重新立起來的裝置 — 開始訊號、定結束、兩天規則、公開承諾、即時獎勵、周覆盤。讓事情持續30天而不只是一天的六個裝置。"
     ]
    },
    "price": {
@@ -7377,13 +7377,13 @@ window.STORE = {
     "kr": "PDF 65쪽 + EPUB",
     "en": "PDF 66 pages + EPUB",
     "jp": "PDF 65ページ ＋ EPUB",
-    "cn": "PDF 65 页 ＋ EPUB"
+    "cn": "PDF 65 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -7416,35 +7416,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -7466,23 +7466,23 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "seoTitle": {
     "kr": "하루 2시간이 남는 실전 시간 설계와 집중력 해킹 | 시간 관리 · 집중력 높이는 법",
     "en": "The Two-Hour Edge: 24 Behavioral Design Rules to Kill Procrastination and Reclaim Your Day | time management…",
     "jp": "一日2時間が残る実践タイムデザインと集中力ハック | ビジネス書 · 交渉術",
-    "cn": "每天多出两小时的实战时间设计与专注力破解 | 商业书 · 谈判技巧"
+    "cn": "每天多出兩小時的實戰時間設計與專注力破解 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도 — 시간 관리 · 집중력 높이는 법 · 미루는 습관. SoloBiz Tools.",
     "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time — time management · beat procrastination · deep focus. SoloBiz Tools.",
     "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "终结拖延的行为心理学24 — 不靠意志力，改造环境的实战设计图 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/two-hour-focus-kr-card.webp",
@@ -7520,7 +7520,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -7540,19 +7540,19 @@ window.STORE = {
     "kr": "광고비 0원으로 단골 만드는 장사 심리학 25",
     "en": "Zero-Ad Regulars",
     "jp": "広告費ゼロで常連をつくる商売の心理学 25",
-    "cn": "零广告费做常客的生意心理学 25"
+    "cn": "零廣告費做常客的生意心理學 25"
    },
    "sub": {
     "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 1인 브랜드를 위한 25개의 장면",
     "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans",
     "jp": "初回来店を常連に、常連を紹介に — 小さな店と一人ブランドのための25の場面",
-    "cn": "把第一次变成常客，把常客变成介绍 — 小店与一人品牌的25个场景"
+    "cn": "把第一次變成常客，把常客變成介紹 — 小店與一人品牌的25個場景"
    },
    "hook": {
     "kr": "이 책은 돈을 쓰는 법이 아니라, 이미 온 사람을 붙잡는 법에 대한 책이다.",
     "en": "This is not a book about spending money. It is a book about keeping the people who already came.",
     "jp": "本書はお金の使い方ではなく、すでに来た人を引き止める方法の本だ。",
-    "cn": "本书讲的不是怎么花钱，而是怎么留住已经来过的人。"
+    "cn": "本書講的不是怎麼花錢，而是怎麼留住已經來過的人。"
    },
    "inside": {
     "kr": [
@@ -7574,10 +7574,10 @@ window.STORE = {
      "価格・メニュー・動線の設計 — アンカー、セット、サイズ、動線、値上げの告知、次の段階。広告費の代わりに構造で売る六つの方法。"
     ],
     "cn": [
-     "初访的3分钟 — 开门进来的客人最先遇到的三样——视线、话、等待。这3分钟决定回头客的一半。",
-     "让人再回来的装置 — 联系周期、限定菜单、目标梯度、补救、预约、提问。让客人说出“下次还来”的六个装置。",
-     "话成为广告的条件 — 口碑不是感想，而是说明。评价、照片、客人的句子、社区、介绍的结构。",
-     "价格·菜单·动线的设计 — 锚定、套餐、尺寸、动线、涨价告知、下一阶段。不用广告费而用结构来卖的六个方法。"
+     "初訪的3分鐘 — 開門進來的客人最先遇到的三樣——視線、話、等待。這3分鐘決定回頭客的一半。",
+     "讓人再回來的裝置 — 聯絡週期、限定選單、目標梯度、補救、預約、提問。讓客人說出“下次還來”的六個裝置。",
+     "話成為廣告的條件 — 口碑不是感想，而是說明。評價、照片、客人的句子、社群、介紹的結構。",
+     "價格·選單·動線的設計 — 錨定、套餐、尺寸、動線、漲價告知、下一階段。不用廣告費而用結構來賣的六個方法。"
     ]
    },
    "price": {
@@ -7612,13 +7612,13 @@ window.STORE = {
     "kr": "PDF 45쪽 + EPUB",
     "en": "PDF 46 pages + EPUB",
     "jp": "PDF 46ページ ＋ EPUB",
-    "cn": "PDF 45 页 ＋ EPUB"
+    "cn": "PDF 45 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -7651,35 +7651,35 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -7701,23 +7701,23 @@ window.STORE = {
      "副業"
     ],
     "cn": [
-     "商业书",
-     "谈判技巧",
-     "电子书",
-     "副业"
+     "商業書",
+     "談判技巧",
+     "電子書",
+     "副業"
     ]
    },
    "seoTitle": {
     "kr": "광고비 0원으로 단골 만드는 장사 심리학 25 | 단골 만들기 · 광고 없이 장사",
     "en": "Zero-Ad Regulars | repeat customers · no ads marketing",
     "jp": "広告費ゼロで常連をつくる商売の心理学 25 | ビジネス書 · 交渉術",
-    "cn": "零广告费做常客的生意心理学 25 | 商业书 · 谈判技巧"
+    "cn": "零廣告費做常客的生意心理學 25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
     "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 1인 브랜드를 위한 25개의 장면 — 단골 만들기 · 광고 없이 장사 · 리뷰 요청. SoloBiz Tools.",
     "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans — repeat customers · no ads marketing · review request. SoloBiz Tools.",
     "jp": "初回来店を常連に、常連を紹介に — 小さな店と一人ブランドのための25の場面 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "把第一次变成常客，把常客变成介绍 — 小店与一人品牌的25个场景 — 商业书 · 谈判技巧 · 电子书. SoloBiz Tools."
+    "cn": "把第一次變成常客，把常客變成介紹 — 小店與一人品牌的25個場景 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/zero-ad-regulars-kr-card.webp",
@@ -7755,7 +7755,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "book"
@@ -7775,19 +7775,19 @@ window.STORE = {
     "kr": "주식 차트·단타 실전 32",
     "en": "Charts Without Jargon — 32 Visual Patterns",
     "jp": "超初心者でも一目で読める 株チャート・出来高・大口の足跡 実践入門",
-    "cn": "零基础也能一眼看懂：股票K线・成交量・主力痕迹实战入门"
+    "cn": "零基礎也能一眼看懂：股票K線・成交量・主力痕跡實戰入門"
    },
    "sub": {
     "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중",
     "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading",
     "jp": "口座を守るテクニカル分析 32",
-    "cn": "守住账户的技术分析 32"
+    "cn": "守住帳戶的技術分析 32"
    },
    "hook": {
     "kr": "예측을 위해서가 아니라, 지금 무슨 일이 일어났는지 알기 위해서다.",
     "en": "Not to predict. To find out what actually happened.",
     "jp": "予測のためではなく、いま何が起きたのかを知るために。",
-    "cn": "不是为了预测，而是为了知道此刻发生了什么。"
+    "cn": "不是為了預測，而是為了知道此刻發生了什麼。"
    },
    "inside": {
     "kr": [
@@ -7812,11 +7812,11 @@ window.STORE = {
      "デイトレ実践 — 一日のうちに終える取引 — デイトレは予測ではなく手順だ。寄り前の準備、始値と最初の30分、分足の読み方、二つのエントリーパターン、そして機械的な損切りまで — 一日の順序をそのまま身につける。教育目的の内容であり、特定の銘柄や利益を約束しない。"
     ],
     "cn": [
-     "K线 — 读懂一天的记录 — 从图表最小的单位——一根K线——开始，学会能读出什么。过完六章，打开任何一张图都能说出“今天发生了什么”。",
-     "趋势 — 定方向和位置的工具 — 均线、趋势线、支撑与阻力，是决定“看哪里”的坐标。同一根K线，放在坐标上读才有意义。",
-     "成交量 — 大资金留下的脚印 — 市场里说的“主力”，不是神秘的团体，而是下大单的资金流向的习惯说法。这股流向会在成交量与价格这些确定的数字上留下痕迹。六章讲怎样读这些痕迹。",
-     "分散与风险 — 守住账户的技术 — 比猜得准更长久的技术是风险管理。分批建仓、用数字定止损、让一次失误不至于终结账户，这一部讲这套流程。",
-     "短线实战 — 一天之内做完的交易 — 短线不是预测，是流程。盘前准备、开盘价与头三十分钟、分时图的读法、两种进场形态，到机械止损——把一天的顺序照原样学下来。本书为教育内容，不承诺任何个股或收益。"
+     "K線 — 讀懂一天的記錄 — 從圖表最小的單位——一根K線——開始，學會能讀出什麼。過完六章，開啟任何一張圖都能說出“今天發生了什麼”。",
+     "趨勢 — 定方向和位置的工具 — 均線、趨勢線、支撐與阻力，是決定“看哪裡”的座標。同一根K線，放在座標上讀才有意義。",
+     "成交量 — 大資金留下的腳印 — 市場裡說的“主力”，不是神秘的團體，而是下大單的資金流向的習慣說法。這股流向會在成交量與價格這些確定的數字上留下痕跡。六章講怎樣讀這些痕跡。",
+     "分散與風險 — 守住帳戶的技術 — 比猜得準更長久的技術是風險管理。分批建倉、用數字定止損、讓一次失誤不至於終結帳戶，這一部講這套流程。",
+     "短線實戰 — 一天之內做完的交易 — 短線不是預測，是流程。盤前準備、開盤價與頭三十分鐘、分時圖的讀法、兩種進場形態，到機械止損——把一天的順序照原樣學下來。本書為教育內容，不承諾任何個股或收益。"
     ]
    },
    "price": {
@@ -7851,13 +7851,13 @@ window.STORE = {
     "kr": "PDF 84쪽 + EPUB",
     "en": "PDF 84 pages + EPUB",
     "jp": "PDF 84ページ ＋ EPUB",
-    "cn": "PDF 84 页 ＋ EPUB"
+    "cn": "PDF 84 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -7890,35 +7890,35 @@ window.STORE = {
      "出来高"
     ],
     "cn": [
-     "股票 入门",
-     "K线 怎么看",
+     "股票 入門",
+     "K線 怎麼看",
      "成交量",
-     "技术分析"
+     "技術分析"
     ]
    },
    "why": {
     "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
     "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
     "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不顺，多半不是意志问题，而是措辞和顺序问题。每一章都按五步走：真实发生的场景、崩掉的那句话与站得住的那句话、差别背后的原理、可以直接念出口的话术、用错时的反效果。读完会给你留下一句今天就能用的话。"
+    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
    },
    "who": {
     "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
     "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
     "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "总因为一句话吃亏的人。想在情绪上头之前就把话说准备好的人。"
+    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -7940,23 +7940,23 @@ window.STORE = {
      "出来高"
     ],
     "cn": [
-     "股票 入门",
-     "K线 怎么看",
+     "股票 入門",
+     "K線 怎麼看",
      "成交量",
-     "技术分析"
+     "技術分析"
     ]
    },
    "seoTitle": {
     "kr": "주식 차트·단타 실전 32 | 주식 차트 보는 법 · 캔들 차트",
     "en": "Charts Without Jargon — 32 Visual Patterns | stock chart patterns · candlestick",
     "jp": "超初心者でも一目で読める 株チャート・出来高・大口の足跡 実践入門 | 株 初心者 · チャート 見方",
-    "cn": "零基础也能一眼看懂：股票K线・成交量・主力痕迹实战入门 | 股票 入门 · K线 怎么看"
+    "cn": "零基礎也能一眼看懂：股票K線・成交量・主力痕跡實戰入門 | 股票 入門 · K線 怎麼看"
    },
    "seoDesc": {
     "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중 — 주식 차트 보는 법 · 캔들 차트 · 거래량 분석. SoloBiz Tools.",
     "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading — stock chart patterns · candlestick · volume. SoloBiz Tools.",
     "jp": "口座を守るテクニカル分析 32 — 株 初心者 · チャート 見方 · ローソク足. SoloBiz Tools.",
-    "cn": "守住账户的技术分析 32 — 股票 入门 · K线 怎么看 · 成交量. SoloBiz Tools."
+    "cn": "守住帳戶的技術分析 32 — 股票 入門 · K線 怎麼看 · 成交量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/stock-chart-starter-kr-card.webp",
@@ -7994,7 +7994,7 @@ window.STORE = {
     "kr": "비즈니스·투자",
     "en": "Business & Investing",
     "jp": "ビジネス・投資",
-    "cn": "商业·投资"
+    "cn": "商業·投資"
    },
    "tabs": [
     "money",
@@ -8015,19 +8015,19 @@ window.STORE = {
     "kr": "혈당 스파이크 잡는 식탁·운동·수치 루틴",
     "en": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers",
     "jp": "血糖スパイクを抑える食卓・運動・数値ルーティン",
-    "cn": "稳住血糖峰值的餐桌、运动与数值流程"
+    "cn": "穩住血糖峰值的餐桌、運動與數值流程"
    },
    "sub": {
     "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계",
     "en": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management",
     "jp": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計",
-    "cn": "从糖尿病前期到治疗中的人，12周改变数字的23个设计"
+    "cn": "從糖尿病前期到治療中的人，12周改變數字的23個設計"
    },
    "hook": {
     "kr": "혈당 관리는 참는 일이 아니라 설계하는 일이다. 이 책은 그 설계를 23개의 장에 나눠 담았다.",
     "en": "Glucose management is not endurance. It is design. This book splits that design into twenty-three chapters.",
     "jp": "血糖管理は我慢する仕事ではなく設計する仕事だ。この本はその設計を23の章に分けて収めた。",
-    "cn": "血糖管理不是忍耐的工作，而是设计的工作。这本书把这个设计分成23章。"
+    "cn": "血糖管理不是忍耐的工作，而是設計的工作。這本書把這個設計分成23章。"
    },
    "inside": {
     "kr": [
@@ -8052,11 +8052,11 @@ window.STORE = {
      "揺れる日、そして三か月後 — 旅行・出張・祝日、家族の食卓、三か月ごとに見直す表。血糖管理は一度の成功ではなく循環だ。この部の三章がその循環をつくる。"
     ],
     "cn": [
-     "同样的饭，不同的血糖 — 不是食物，而是顺序、分量和速度。这一部的五章，是今天中午就能套用的餐桌设计。不必买新食材，峰值也会降下来。",
-     "读懂数字的方法 — 糖化血红蛋白、空腹血糖、餐后血糖、动态血糖监测，以及体检单上容易漏掉的指标。要做到不怕数字，就得知道哪个数字在说什么。",
-     "活动在吃掉血糖 — 餐后走10分钟、肌肉这个蓄水池、坐着的时间、高强度运动的悖论，以及把运动插进一天的方法。这一部的五章最便宜。",
-     "睡眠、压力、医院 — 睡眠与皮质醇、药与保健品、在诊室该问的三件事，还有12周流程。这一部是让前三部长期撑住的地板。",
-     "会摇晃的日子，以及三个月后 — 旅行、出差、节日，家人的餐桌，每三个月重看一次的表格。血糖管理不是一次成功，而是循环。这一部的三章造出那个循环。"
+     "同樣的飯，不同的血糖 — 不是食物，而是順序、分量和速度。這一部的五章，是今天中午就能套用的餐桌設計。不必買新食材，峰值也會降下來。",
+     "讀懂數字的方法 — 糖化血紅蛋白、空腹血糖、餐後血糖、動態血糖監測，以及體檢單上容易漏掉的指標。要做到不怕數字，就得知道哪個數字在說什麼。",
+     "活動在吃掉血糖 — 餐後走10分鐘、肌肉這個蓄水池、坐著的時間、高強度運動的悖論，以及把運動插進一天的方法。這一部的五章最便宜。",
+     "睡眠、壓力、醫院 — 睡眠與皮質醇、藥與保健品、在診室該問的三件事，還有12周流程。這一部是讓前三部長期撐住的地板。",
+     "會搖晃的日子，以及三個月後 — 旅行、出差、節日，家人的餐桌，每三個月重看一次的表格。血糖管理不是一次成功，而是迴圈。這一部的三章造出那個迴圈。"
     ]
    },
    "price": {
@@ -8096,13 +8096,13 @@ window.STORE = {
     "kr": "PDF 48쪽 + EPUB",
     "en": "PDF 49 pages + EPUB",
     "jp": "PDF 49ページ ＋ EPUB",
-    "cn": "PDF 48 页 ＋ EPUB"
+    "cn": "PDF 48 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -8137,33 +8137,33 @@ window.STORE = {
     "cn": [
      "血糖",
      "糖尿病前期",
-     "餐后血糖",
-     "糖化血红蛋白"
+     "餐後血糖",
+     "糖化血紅蛋白"
     ]
    },
    "why": {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -8187,23 +8187,23 @@ window.STORE = {
     "cn": [
      "血糖",
      "糖尿病前期",
-     "餐后血糖",
-     "糖化血红蛋白",
-     "稳住血糖峰值的餐桌",
-     "运动与数值流程"
+     "餐後血糖",
+     "糖化血紅蛋白",
+     "穩住血糖峰值的餐桌",
+     "運動與數值流程"
     ]
    },
    "seoTitle": {
     "kr": "혈당 스파이크 잡는 식탁·운동·수치 루틴 | 혈당 관리 · 당뇨 전단계",
     "en": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers | blood sugar · prediabetes",
     "jp": "血糖スパイクを抑える食卓・運動・数値ルーティン | 血糖値 · 糖尿病前段階",
-    "cn": "稳住血糖峰值的餐桌、运动与数值流程 | 糖尿病前期 · 餐后血糖"
+    "cn": "穩住血糖峰值的餐桌、運動與數值流程 | 糖尿病前期 · 餐後血糖"
    },
    "seoDesc": {
     "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계 — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
     "en": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management — blood sugar · prediabetes · glucose spike. SoloBiz Tools.",
     "jp": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計 — 血糖値 · 糖尿病前段階 · 食後血糖. SoloBiz Tools.",
-    "cn": "从糖尿病前期到治疗中的人，12周改变数字的23个设计 — 血糖 · 糖尿病前期 · 餐后血糖. SoloBiz Tools."
+    "cn": "從糖尿病前期到治療中的人，12周改變數字的23個設計 — 血糖 · 糖尿病前期 · 餐後血糖. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-diabetes-kr-card.webp",
@@ -8261,19 +8261,19 @@ window.STORE = {
     "kr": "약 줄이고 혈압 잡는 24시간 나트륨·수면·호흡 설계",
     "en": "Calm Pressure: 24-Hour Sodium, Sleep & Breath Playbook",
     "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計",
-    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计"
+    "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計"
    },
    "sub": {
     "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지",
     "en": "Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement",
     "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法",
-    "cn": "改变一天的钠、睡眠、呼吸与测量，把血压的基准线降下来的23个方法"
+    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的23個方法"
    },
    "hook": {
     "kr": "한 번의 측정이 아니라 24시간의 반복이 혈압을 만든다. 이 책은 그 24시간을 23개의 장으로 나눴다.",
     "en": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book divides that day into twenty-three chapters.",
     "jp": "一度の測定ではなく、24時間の繰り返しが血圧をつくる。この本はその24時間を23の章に分けた。",
-    "cn": "不是一次测量，而是24小时的重复在造出血压。这本书把那24小时分成23章。"
+    "cn": "不是一次測量，而是24小時的重複在造出血壓。這本書把那24小時分成23章。"
    },
    "inside": {
     "kr": [
@@ -8298,11 +8298,11 @@ window.STORE = {
      "揺れる24時間 — 会食、季節、旅行、そして三か月ごとに見直す表。血圧管理は一度の成功ではなく循環だ。"
     ],
     "cn": [
-     "盐的真相 — 汤、拉面、泡菜、营养标示。钠比咸味扩散得更广。这一部的五章，找的是今天餐桌上就能减掉的地方。",
-     "24小时的测量 — 早上血压、在家怎么测、白大衣与隐匿性高血压、夜间血压与呼吸暂停、机器与记录。要相信数字，先得知道条件。",
-     "睡眠、呼吸、活动 — 七小时睡眠、慢呼吸、皮质醇、咖啡因与酒、有氧与力量。给药物效果加分的五个生活装置。",
-     "用药与管理 — 为什么不能自己减药、服药时间、副作用与沟通、并发症检查、12周流程。这一部是这本书的安全装置。",
-     "会摇晃的24小时 — 应酬、季节、旅行，还有每三个月重看一次的表格。血压管理不是一次成功，而是循环。"
+     "鹽的真相 — 湯、拉麵、泡菜、營養標示。鈉比鹹味擴散得更廣。這一部的五章，找的是今天餐桌上就能減掉的地方。",
+     "24小時的測量 — 早上血壓、在家怎麼測、白大衣與隱匿性高血壓、夜間血壓與呼吸暫停、機器與記錄。要相信數字，先得知道條件。",
+     "睡眠、呼吸、活動 — 七小時睡眠、慢呼吸、皮質醇、咖啡因與酒、有氧與力量。給藥物效果加分的五個生活裝置。",
+     "用藥與管理 — 為什麼不能自己減藥、服藥時間、副作用與溝通、併發症檢查、12周流程。這一部是這本書的安全裝置。",
+     "會搖晃的24小時 — 應酬、季節、旅行，還有每三個月重看一次的表格。血壓管理不是一次成功，而是迴圈。"
     ]
    },
    "price": {
@@ -8342,13 +8342,13 @@ window.STORE = {
     "kr": "PDF 48쪽 + EPUB",
     "en": "PDF 48 pages + EPUB",
     "jp": "PDF 49ページ ＋ EPUB",
-    "cn": "PDF 46 页 ＋ EPUB"
+    "cn": "PDF 46 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -8381,35 +8381,35 @@ window.STORE = {
      "家庭血圧"
     ],
     "cn": [
-     "血压",
-     "高血压",
-     "减盐",
-     "家庭血压"
+     "血壓",
+     "高血壓",
+     "減鹽",
+     "家庭血壓"
     ]
    },
    "why": {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -8431,25 +8431,25 @@ window.STORE = {
      "家庭血圧"
     ],
     "cn": [
-     "血压",
-     "高血压",
-     "减盐",
-     "家庭血压",
+     "血壓",
+     "高血壓",
+     "減鹽",
+     "家庭血壓",
      "睡眠",
-     "呼吸的设计"
+     "呼吸的設計"
     ]
    },
    "seoTitle": {
     "kr": "약 줄이고 혈압 잡는 24시간 나트륨·수면·호흡 설계 | 혈압 낮추는 방법 · 고혈압 관리",
     "en": "Calm Pressure: 24-Hour Sodium, Sleep & Breath Playbook | lower blood pressure · hypertension",
     "jp": "薬を増やさず血圧を下げる24時間 ナトリウム・睡眠・呼吸の設計 | 高血圧 · 減塩",
-    "cn": "不加药也能降血压的24小时 钠、睡眠、呼吸的设计 | 高血压 · 减盐"
+    "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計 | 高血壓 · 減鹽"
    },
    "seoDesc": {
     "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
     "en": "Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement — lower blood pressure · hypertension · sodium. SoloBiz Tools.",
     "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法 — 血圧 · 高血圧 · 減塩. SoloBiz Tools.",
-    "cn": "改变一天的钠、睡眠、呼吸与测量，把血压的基准线降下来的23个方法 — 血压 · 高血压 · 减盐. SoloBiz Tools."
+    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的23個方法 — 血壓 · 高血壓 · 減鹽. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hypertension-kr-card.webp",
@@ -8507,19 +8507,19 @@ window.STORE = {
     "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법",
     "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store",
     "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ",
-    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养"
+    "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養"
    },
    "sub": {
     "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지",
     "en": "Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
     "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法",
-    "cn": "用购物车与烹调油、检查数值与12周流程改变血脂的23个方法"
+    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的23個方法"
    },
    "hook": {
     "kr": "지질은 약속이 아니라 장보기와 조리에서 바뀐다. 이 책은 그 경로를 23개의 장으로 따라간다.",
     "en": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in twenty-three chapters.",
     "jp": "脂質は約束ではなく、買い物と調理で変わる。この本はその道を23の章でたどる。",
-    "cn": "血脂不是靠承诺，而是靠买菜和做饭改变的。这本书用23章走完那条路。"
+    "cn": "血脂不是靠承諾，而是靠買菜和做飯改變的。這本書用23章走完那條路。"
    },
    "inside": {
     "kr": [
@@ -8544,11 +8544,11 @@ window.STORE = {
      "数字が保たれる24時間 — 祝日と外食の繰り返し、家族歴と検査周期、三か月ごとに見直す表。維持は記憶ではなく表から生まれる。"
     ],
     "cn": [
-     "买菜就能改变LDL — 找出饱和脂肪，避开反式脂肪，替换蛋白质。购物车里装什么，决定一周的餐桌。",
-     "油的种类 — 烹调油、坚果、青鱼、植物固醇、鸡蛋。同是“油”，作用相反的缘由要分清。",
-     "理解数字 — LDL目标由风险决定。甘油三酯看酒和碳水，HDL没有药。还有检查条件与他汀的事实。",
-     "保护血管的生活 — 水溶性纤维、运动、戒烟与饮酒、体重5%、12周流程。这一部是不用药能做到的全部。",
-     "数字能维持住的24小时 — 节日和外食的重复、家族史与检查周期、每三个月重看一次的表格。维持来自表格，不来自记忆。"
+     "買菜就能改變LDL — 找出飽和脂肪，避開反式脂肪，替換蛋白質。購物車裡裝什麼，決定一週的餐桌。",
+     "油的種類 — 烹調油、堅果、青魚、植物固醇、雞蛋。同是“油”，作用相反的緣由要分清。",
+     "理解數字 — LDL目標由風險決定。甘油三酯看酒和碳水，HDL沒有藥。還有檢查條件與他汀的事實。",
+     "保護血管的生活 — 水溶性纖維、運動、戒菸與飲酒、體重5%、12周流程。這一部是不用藥能做到的全部。",
+     "數字能維持住的24小時 — 節日和外食的重複、家族史與檢查週期、每三個月重看一次的表格。維持來自表格，不來自記憶。"
     ]
    },
    "price": {
@@ -8588,13 +8588,13 @@ window.STORE = {
     "kr": "PDF 46쪽 + EPUB",
     "en": "PDF 47 pages + EPUB",
     "jp": "PDF 49ページ ＋ EPUB",
-    "cn": "PDF 46 页 ＋ EPUB"
+    "cn": "PDF 46 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -8629,7 +8629,7 @@ window.STORE = {
     "cn": [
      "低密度脂蛋白",
      "甘油三酯",
-     "胆固醇",
+     "膽固醇",
      "血脂"
     ]
    },
@@ -8637,25 +8637,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -8679,22 +8679,22 @@ window.STORE = {
     "cn": [
      "低密度脂蛋白",
      "甘油三酯",
-     "胆固醇",
+     "膽固醇",
      "血脂",
-     "用油与血管保养"
+     "用油與血管保養"
     ]
    },
    "seoTitle": {
     "kr": "LDL·중성지방 숫자를 바꾸는 장보기·기름·혈관 청소법 | LDL 낮추기 · 콜레스테롤 관리",
     "en": "Clear Arteries: Changing LDL & Triglycerides at the Grocery Store | lower LDL · cholesterol diet",
     "jp": "LDL・中性脂肪の数字を変える買い物・油・血管の手入れ | コレステロール · 脂質異常症",
-    "cn": "改变LDL与甘油三酯数字的买菜、用油与血管保养 | 低密度脂蛋白 · 胆固醇"
+    "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養 | 低密度脂蛋白 · 膽固醇"
    },
    "seoDesc": {
     "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지 — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
     "en": "Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine — lower LDL · triglycerides · cholesterol diet. SoloBiz Tools.",
     "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法 — LDL · 中性脂肪 · コレステロール. SoloBiz Tools.",
-    "cn": "用购物车与烹调油、检查数值与12周流程改变血脂的23个方法 — 低密度脂蛋白 · 甘油三酯 · 胆固醇. SoloBiz Tools."
+    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的23個方法 — 低密度脂蛋白 · 甘油三酯 · 膽固醇. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hyperlipidemia-kr-card.webp",
@@ -8752,19 +8752,19 @@ window.STORE = {
     "kr": "10년 천천히 늙는 근육·혈당·수면·염증 4대 설계",
     "en": "Slow Aging: Muscle, Glucose, Sleep & Inflammation Protocol",
     "jp": "十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症の4大設計",
-    "cn": "十年慢慢变老 肌肉、血糖、睡眠、炎症四大设计"
+    "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計"
    },
    "sub": {
     "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
     "en": "Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time",
     "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
-    "cn": "肌肉、血糖、睡眠、炎症，每三周加一样，12周做出四样的低速度老化实践书"
+    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書"
    },
    "hook": {
     "kr": "노화는 멈출 수 없지만 속도는 바뀐다. 이 책은 그 속도를 만드는 네 가지를 다룬다.",
     "en": "Ageing cannot be stopped, but its speed can change. This book deals with the four things that set it.",
     "jp": "老化は止められないが、速度は変えられる。この本はその速度をつくる四つを扱う。",
-    "cn": "老化无法停止，速度却可以变。这本书处理造出速度的四样。"
+    "cn": "老化無法停止，速度卻可以變。這本書處理造出速度的四樣。"
    },
    "inside": {
     "kr": [
@@ -8789,11 +8789,11 @@ window.STORE = {
      "十年をつくる習慣 — 転倒を防ぐ環境、検診の周期と筋肉の測定、十年のグラフ。一度の成功ではなく四十回の12週間。"
     ],
     "cn": [
-     "肌肉让年龄变慢 — 三十岁以后的肌肉、蛋白质分配、深蹲与握力、平衡与跌倒、坐立测试。这一部五章排在最先。",
-     "血糖在造年龄 — 肌肉是血糖的容器。餐后走路、运动顺序、夜间血糖、代谢指标。没有糖尿病也该看的五章。",
-     "睡眠造出恢复 — 七小时、光与温度、打呼与呼吸暂停、20分钟午睡、咖啡因截止。睡眠是抗老管理的第一项。",
-     "炎症在烧掉年龄 — 慢性炎症、地中海式餐桌、牙龈与牙齿、社会连接、12周流程。处理看不见的那簇火。",
-     "造出十年的习惯 — 防跌倒的环境、检查周期与肌肉测量、十年的曲线。不是一次成功，而是四十个12周。"
+     "肌肉讓年齡變慢 — 三十歲以後的肌肉、蛋白質分配、深蹲與握力、平衡與跌倒、坐立測試。這一部五章排在最先。",
+     "血糖在造年齡 — 肌肉是血糖的容器。餐後走路、運動順序、夜間血糖、代謝指標。沒有糖尿病也該看的五章。",
+     "睡眠造出恢復 — 七小時、光與溫度、打呼與呼吸暫停、20分鐘午睡、咖啡因截止。睡眠是抗老管理的第一項。",
+     "炎症在燒掉年齡 — 慢性炎症、地中海式餐桌、牙齦與牙齒、社會連線、12周流程。處理看不見的那簇火。",
+     "造出十年的習慣 — 防跌倒的環境、檢查週期與肌肉測量、十年的曲線。不是一次成功，而是四十個12周。"
     ]
    },
    "price": {
@@ -8833,13 +8833,13 @@ window.STORE = {
     "kr": "PDF 46쪽 + EPUB",
     "en": "PDF 46 pages + EPUB",
     "jp": "PDF 47ページ ＋ EPUB",
-    "cn": "PDF 45 页 ＋ EPUB"
+    "cn": "PDF 45 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -8874,7 +8874,7 @@ window.STORE = {
     "cn": [
      "抗衰老",
      "肌力",
-     "睡眠质量",
+     "睡眠質量",
      "慢性炎症"
     ]
    },
@@ -8882,25 +8882,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -8924,9 +8924,9 @@ window.STORE = {
     "cn": [
      "抗衰老",
      "肌力",
-     "睡眠质量",
+     "睡眠質量",
      "慢性炎症",
-     "十年慢慢变老 肌肉",
+     "十年慢慢變老 肌肉",
      "血糖"
     ]
    },
@@ -8934,13 +8934,13 @@ window.STORE = {
     "kr": "10년 천천히 늙는 근육·혈당·수면·염증 4대 설계 | 노화 늦추기 · 근력 운동",
     "en": "Slow Aging: Muscle, Glucose, Sleep & Inflammation Protocol | healthy aging · longevity",
     "jp": "十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症の4大設計 | アンチエイジング · 筋力",
-    "cn": "十年慢慢变老 肌肉、血糖、睡眠、炎症四大设计 | 抗衰老 · 肌力"
+    "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計 | 抗衰老 · 肌力"
    },
    "seoDesc": {
     "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서 — 노화 늦추기 · 근력 운동 · 건강수명. SoloBiz Tools.",
     "en": "Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time — healthy aging · longevity · muscle strength. SoloBiz Tools.",
     "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書 — アンチエイジング · 筋力 · 睡眠の質. SoloBiz Tools.",
-    "cn": "肌肉、血糖、睡眠、炎症，每三周加一样，12周做出四样的低速度老化实践书 — 抗衰老 · 肌力 · 睡眠质量. SoloBiz Tools."
+    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書 — 抗衰老 · 肌力 · 睡眠質量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-aging-kr-card.webp",
@@ -8998,19 +8998,19 @@ window.STORE = {
     "kr": "한식의 맛을 결정하는 육수·양념·발효 황금비율 25",
     "en": "The Korean Kitchen Ratio",
     "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25",
-    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25"
+    "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25"
    },
    "sub": {
     "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
     "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
     "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
-    "cn": "水10：骨1、酱油1：水3：糖0.5、泡菜咸度2.5% — 用25个数字定住韩国料理的味道"
+    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道"
    },
    "hook": {
     "kr": "이 책은 ‘맛있게 하세요’라고 말하지 않는다. 몇 그램, 몇 도, 몇 분을 말한다.",
     "en": "This book never says “season to taste”. It says how many grams, how many degrees, how many minutes.",
     "jp": "この本は「おいしく作ってください」とは言わない。何グラム、何度、何分を言う。",
-    "cn": "这本书不说“做得好吃一点”。它说几克、几度、几分钟。"
+    "cn": "這本書不說“做得好吃一點”。它說幾克、幾度、幾分鐘。"
    },
    "inside": {
     "kr": [
@@ -9032,10 +9032,10 @@ window.STORE = {
      "毎日の副菜、一食の完成 — ナムルのゆで方、煮物の三区間、炒め物200℃、汁の15分、チヂミ170℃、ビビンバの均衡。"
     ],
     "cn": [
-     "高汤是味道的一半 — 水10：骨1，昆布60℃，小鱼干90℃，汤的咸度0.8%。立起汤骨架的七个数字。",
-     "调味与酱，比例决定味道 — 炖菜酱油1：水3、辣椒酱1：辣椒粉0.3、大酱1：水10、醋0.3%。调味不是“几勺”，是比例。",
-     "发酵，盐与温度造出时间 — 泡菜咸度2.5%、18℃放两天、汤汁咸度1.5%、酱菜1：1：1、盐辛的咸度计算。",
-     "每天的小菜，一餐的完成 — 野菜焯水、炖菜三段、炒菜200℃、汤的15分钟、煎饼170℃、拌饭的平衡。"
+     "高湯是味道的一半 — 水10：骨1，昆布60℃，小魚乾90℃，湯的鹹度0.8%。立起湯骨架的七個數字。",
+     "調味與醬，比例決定味道 — 燉菜醬油1：水3、辣椒醬1：辣椒粉0.3、大醬1：水10、醋0.3%。調味不是“幾勺”，是比例。",
+     "發酵，鹽與溫度造出時間 — 泡菜鹹度2.5%、18℃放兩天、湯汁鹹度1.5%、醬菜1：1：1、鹽辛的鹹度計算。",
+     "每天的小菜，一餐的完成 — 野菜焯水、燉菜三段、炒菜200℃、湯的15分鐘、煎餅170℃、拌飯的平衡。"
     ]
    },
    "price": {
@@ -9075,13 +9075,13 @@ window.STORE = {
     "kr": "PDF 48쪽 + EPUB",
     "en": "PDF 47 pages + EPUB",
     "jp": "PDF 48ページ ＋ EPUB",
-    "cn": "PDF 47 页 ＋ EPUB"
+    "cn": "PDF 47 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -9114,9 +9114,9 @@ window.STORE = {
      "キムチ"
     ],
     "cn": [
-     "韩国料理",
-     "食谱",
-     "黄金比例",
+     "韓國料理",
+     "食譜",
+     "黃金比例",
      "泡菜"
     ]
    },
@@ -9124,25 +9124,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -9164,25 +9164,25 @@ window.STORE = {
      "キムチ"
     ],
     "cn": [
-     "韩国料理",
-     "食谱",
-     "黄金比例",
+     "韓國料理",
+     "食譜",
+     "黃金比例",
      "泡菜",
-     "决定韩国料理味道的高汤",
-     "调味"
+     "決定韓國料理味道的高湯",
+     "調味"
     ]
    },
    "seoTitle": {
     "kr": "한식의 맛을 결정하는 육수·양념·발효 황금비율 25 | 한식 레시피 · 양념 비율",
     "en": "The Korean Kitchen Ratio | Korean recipes · sauce ratio",
     "jp": "韓国料理の味を決める 出汁・薬味・発酵の黄金比率25 | レシピ · キムチ",
-    "cn": "决定韩国料理味道的高汤、调味、发酵黄金比例25 | 食谱 · 泡菜"
+    "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25 | 食譜 · 泡菜"
    },
    "seoDesc": {
     "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다 — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
     "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5% — Korean recipes · sauce ratio · broth. SoloBiz Tools.",
     "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める — 韓国料理 · レシピ · 黄金比率. SoloBiz Tools.",
-    "cn": "水10：骨1、酱油1：水3：糖0.5、泡菜咸度2.5% — 用25个数字定住韩国料理的味道 — 韩国料理 · 食谱 · 黄金比例. SoloBiz Tools."
+    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道 — 韓國料理 · 食譜 · 黃金比例. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-korean-kr-card.webp",
@@ -9240,19 +9240,19 @@ window.STORE = {
     "kr": "집에서 불맛 내는 중식 화력·기름·소스 22가지 법칙",
     "en": "Wok Heat at Home",
     "jp": "家庭で「火の香り」を出す 中華の火力・油・ソース22の法則",
-    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则"
+    "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則"
    },
    "sub": {
     "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
     "en": "22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
     "jp": "鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
-    "cn": "锅200℃、油炸175℃、水淀粉分两次 — 用家用火力的七分之一做出饭店味道的22条规则"
+    "cn": "鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則"
    },
    "hook": {
     "kr": "업소의 15kW를 가정의 2kW로 흉내 내는 방법은 하나뿐이다. 온도와 양과 순서를 바꾸는 것.",
     "en": "A restaurant has 15 kW, a home kitchen 2 kW. There is only one way to close that gap: change the temperature, the quantity and the order.",
     "jp": "店の15kWを家庭の2kWでまねる方法は一つだけ。温度と量と順序を変えることだ。",
-    "cn": "把饭店的15千瓦搬进家里的2千瓦，只有一个办法：改温度、改量、改顺序。"
+    "cn": "把飯店的15千瓦搬進家裡的2千瓦，只有一個辦法：改溫度、改量、改順序。"
    },
    "inside": {
     "kr": [
@@ -9274,10 +9274,10 @@ window.STORE = {
      "代表料理 五皿 — 麻婆豆腐、酢豚、チャーハン、鶏の唐辛子炒め、ジャージャー麺と湯麺。数字で書き直した五つのレシピ。"
     ],
     "cn": [
-     "火力 — 锅热了才能炒 — 预热三分钟、表面200℃、油175/190℃、水分0%、材料400克、火力补偿五法。",
-     "酱汁 — 咸味、鲜味与辣味 — 生抽与老抽、蚝油一大匙的盐、豆瓣酱与辣椒油两层、水淀粉两次、香香油最后。",
-     "技法 — 处理肉和菜 — 上浆二十分钟、复炸160→190℃、焯水三十秒、蒸的蒸汽量、红烧的焦糖。",
-     "五道代表菜 — 麻婆豆腐、糖醋肉、炒饭、辣子鸡、炸酱面与汤面。用数字重写的五份食谱。"
+     "火力 — 鍋熱了才能炒 — 預熱三分鐘、表面200℃、油175/190℃、水分0%、材料400克、火力補償五法。",
+     "醬汁 — 鹹味、鮮味與辣味 — 生抽與老抽、蠔油一大匙的鹽、豆瓣醬與辣椒油兩層、水澱粉兩次、香香油最後。",
+     "技法 — 處理肉和菜 — 上漿二十分鐘、復炸160→190℃、焯水三十秒、蒸的蒸汽量、紅燒的焦糖。",
+     "五道代表菜 — 麻婆豆腐、糖醋肉、炒飯、辣子雞、炸醬麵與湯麵。用數字重寫的五份食譜。"
     ]
    },
    "price": {
@@ -9317,13 +9317,13 @@ window.STORE = {
     "kr": "PDF 47쪽 + EPUB",
     "en": "PDF 45 pages + EPUB",
     "jp": "PDF 47ページ ＋ EPUB",
-    "cn": "PDF 46 页 ＋ EPUB"
+    "cn": "PDF 46 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -9357,7 +9357,7 @@ window.STORE = {
     ],
     "cn": [
      "中餐",
-     "食谱",
+     "食譜",
      "爆炒",
      "火候"
     ]
@@ -9366,25 +9366,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -9407,24 +9407,24 @@ window.STORE = {
     ],
     "cn": [
      "中餐",
-     "食谱",
+     "食譜",
      "爆炒",
      "火候",
      "在家做出“火香” 中餐火力",
-     "酱汁22条法则"
+     "醬汁22條法則"
     ]
    },
    "seoTitle": {
     "kr": "집에서 불맛 내는 중식 화력·기름·소스 22가지 법칙 | 중식 레시피 · 볶음 요령",
     "en": "Wok Heat at Home | Chinese cooking · stir fry",
     "jp": "家庭で「火の香り」を出す 中華の火力・油・ソース22の法則 | 中華料理 · レシピ",
-    "cn": "在家做出“火香” 中餐火力、油、酱汁22条法则 | 食谱 · 爆炒"
+    "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則 | 食譜 · 爆炒"
    },
    "seoDesc": {
     "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
     "en": "22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. SoloBiz Tools.",
     "jp": "鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. SoloBiz Tools.",
-    "cn": "锅200℃、油炸175℃、水淀粉分两次 — 用家用火力的七分之一做出饭店味道的22条规则 — 中餐 · 食谱 · 爆炒. SoloBiz Tools."
+    "cn": "鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-chinese-kr-card.webp",
@@ -9482,19 +9482,19 @@ window.STORE = {
     "kr": "레스토랑 파스타·스테이크·소스 3대 원리 마스터",
     "en": "Western Classics",
     "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター",
-    "cn": "餐厅意面、牛排、酱汁三大原理"
+    "cn": "餐廳意麵、牛排、醬汁三大原理"
    },
    "sub": {
     "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
     "en": "Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
     "jp": "熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
-    "cn": "热、乳化、浓度 — 中心54℃、盐1%、油面酱1：1。用24章讲清西餐的三条原理"
+    "cn": "熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理"
    },
    "hook": {
     "kr": "열, 유화, 농도. 이 셋을 알면 레시피를 외우지 않아도 된다.",
     "en": "Heat, emulsion, reduction. Know these three and you can stop memorising recipes.",
     "jp": "熱、乳化、濃度。この三つが分かればレシピを覚えなくていい。",
-    "cn": "热、乳化、浓度。懂这三条，就不用背食谱。"
+    "cn": "熱、乳化、濃度。懂這三條，就不用背食譜。"
    },
    "inside": {
     "kr": [
@@ -9513,9 +9513,9 @@ window.STORE = {
      "濃度 — 五つのマザーソース — ルー1：1、ベシャメル、ブルーテ、エスパニョール、ドミグラス、オランデーズ、トマト、最後の3分。"
     ],
     "cn": [
-     "热 — 牛排的壳 — 厚两厘米半、盐1%提前四十分钟、锅230℃、中心54℃、静置五分钟、锅底酱汁、反向煎。",
-     "乳化 — 意面的酱汁 — 水1升放盐10克、煮面水两大匙、蒜油意面的晃、培根蛋面70℃、芝士酱。",
-     "浓度 — 五大母酱 — 油面酱1：1、白酱、白汤酱、棕色高汤酱、半釉汁、荷兰酱、番茄酱、最后三分钟。"
+     "熱 — 牛排的殼 — 厚兩釐米半、鹽1%提前四十分鐘、鍋230℃、中心54℃、靜置五分鐘、鍋底醬汁、反向煎。",
+     "乳化 — 意麵的醬汁 — 水1升放鹽10克、煮麵水兩大匙、蒜油意麵的晃、培根蛋面70℃、芝士醬。",
+     "濃度 — 五大母醬 — 油麵醬1：1、白醬、白湯醬、棕色高湯醬、半釉汁、荷蘭醬、番茄醬、最後三分鐘。"
     ]
    },
    "price": {
@@ -9555,13 +9555,13 @@ window.STORE = {
     "kr": "PDF 47쪽 + EPUB",
     "en": "PDF 46 pages + EPUB",
     "jp": "PDF 47ページ ＋ EPUB",
-    "cn": "PDF 46 页 ＋ EPUB"
+    "cn": "PDF 46 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -9594,9 +9594,9 @@ window.STORE = {
      "西洋料理"
     ],
     "cn": [
-     "意大利面",
+     "義大利麵",
      "牛排",
-     "酱汁",
+     "醬汁",
      "西餐"
     ]
    },
@@ -9604,25 +9604,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -9644,24 +9644,24 @@ window.STORE = {
      "西洋料理"
     ],
     "cn": [
-     "意大利面",
+     "義大利麵",
      "牛排",
-     "酱汁",
+     "醬汁",
      "西餐",
-     "餐厅意面"
+     "餐廳意麵"
     ]
    },
    "seoTitle": {
     "kr": "레스토랑 파스타·스테이크·소스 3대 원리 마스터 | 스테이크 굽기 · 파스타 소스",
     "en": "Western Classics | steak doneness · pasta sauce",
     "jp": "レストランのパスタ・ステーキ・ソース 三大原理マスター | 西洋料理",
-    "cn": "餐厅意面、牛排、酱汁三大原理 | 意大利面 · 西餐"
+    "cn": "餐廳意麵、牛排、醬汁三大原理 | 義大利麵 · 西餐"
    },
    "seoDesc": {
     "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
     "en": "Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. SoloBiz Tools.",
     "jp": "熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. SoloBiz Tools.",
-    "cn": "热、乳化、浓度 — 中心54℃、盐1%、油面酱1：1。用24章讲清西餐的三条原理 — 意大利面 · 牛排 · 酱汁. SoloBiz Tools."
+    "cn": "熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-western-kr-card.webp",
@@ -9719,19 +9719,19 @@ window.STORE = {
     "kr": "집에서 떠나는 세계 미식 여행 — 일본·태국·인도·멕시코·이탈리아 25선",
     "en": "25 Iconic Dishes Around the World",
     "jp": "家で巡る世界の美食旅行 — 日本・タイ・インド・メキシコ・イタリア25選",
-    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选"
+    "cn": "在家環遊世界美食 — 日本、泰國、印度、墨西哥、義大利25選"
    },
    "sub": {
     "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자",
     "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C",
     "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字",
-    "cn": "高汤1升配酱油15毫升、鱼露1：青柠1、洋葱二十分钟、莎莎250℃ — 五国餐桌的25个数字"
+    "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字"
    },
    "hook": {
     "kr": "다섯 나라의 식탁을, 집에서 살 수 있는 재료와 우리 집 화력으로 다시 계산했다.",
     "en": "Five tables, recalculated with ingredients you can buy at home and the heat your kitchen actually has.",
     "jp": "五つの国の食卓を、家で買える材料とうちの火力で計算し直した。",
-    "cn": "五国的餐桌，用能买到的材料和自家的火力重算了一遍。"
+    "cn": "五國的餐桌，用能買到的材料和自家的火力重算了一遍。"
    },
    "inside": {
     "kr": [
@@ -9756,11 +9756,11 @@ window.STORE = {
      "イタリア — 酸と乳化 — リゾット1：4に60℃のだし、ピザは水65%で24時間、ティラミス65℃、ポルペッタのパン粉、アンティパスト3：1。"
     ],
     "cn": [
-     "日本 — 高汤与酱油的平衡 — 高汤1升配酱油15毫升、寿司饭醋6%、豚骨八小时、天妇罗的冷面糊、照烧2：2：1。",
-     "泰国 — 咸、酸、甜的三角 — 鱼露1：青柠1：糖0.5、冬阴功的香料、椰奶出油、炒粉的罗望子。",
-     "印度 — 香料在油里才开 — 炝香三十秒、洋葱二十分钟、酸奶腌四小时、馕250℃、手抓饭七成。",
-     "墨西哥 — 烤与水分的平衡 — 莎莎250℃十五分钟、玉米粉1：0.9、塔可两张配60克、莫莱的巧克力20克、牛油果酱的青柠。",
-     "意大利 — 酸与乳化 — 炖饭1：4配60℃高汤、披萨水65%发二十四小时、提拉米苏65℃、肉丸的面包糠、前菜3：1。"
+     "日本 — 高湯與醬油的平衡 — 高湯1升配醬油15毫升、壽司飯醋6%、豚骨八小時、天婦羅的冷麵糊、照燒2：2：1。",
+     "泰國 — 鹹、酸、甜的三角 — 魚露1：青檸1：糖0.5、冬陰功的香料、椰奶出油、炒粉的羅望子。",
+     "印度 — 香料在油裡才開 — 熗香三十秒、洋蔥二十分鐘、酸奶醃四小時、饢250℃、手抓飯七成。",
+     "墨西哥 — 烤與水分的平衡 — 莎莎250℃十五分鐘、玉米粉1：0.9、塔可兩張配60克、莫萊的巧克力20克、牛油果醬的青檸。",
+     "義大利 — 酸與乳化 — 燉飯1：4配60℃高湯、披薩水65%發二十四小時、提拉米蘇65℃、肉丸的麵包糠、前菜3：1。"
     ]
    },
    "price": {
@@ -9800,13 +9800,13 @@ window.STORE = {
     "kr": "PDF 49쪽 + EPUB",
     "en": "PDF 50 pages + EPUB",
     "jp": "PDF 51ページ ＋ EPUB",
-    "cn": "PDF 49 页 ＋ EPUB"
+    "cn": "PDF 49 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -9840,8 +9840,8 @@ window.STORE = {
     ],
     "cn": [
      "世界美食",
-     "食谱",
-     "泰国菜",
+     "食譜",
+     "泰國菜",
      "印度菜"
     ]
    },
@@ -9849,25 +9849,25 @@ window.STORE = {
     "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
     "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
     "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身体靠设计改变，不靠决心。每本书都是同一个结构：你现在的数字、为什么会这样、今天要改的一件事、十二周清单。指标和餐桌必须一起动，所以每一章都落到“做什么、什么时候、多少”。"
+    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
    },
    "who": {
     "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
     "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
     "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到体检数字却不知道从哪改的人。把饮食当成“忍耐”的人。"
+    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -9891,10 +9891,10 @@ window.STORE = {
     ],
     "cn": [
      "世界美食",
-     "食谱",
-     "泰国菜",
+     "食譜",
+     "泰國菜",
      "印度菜",
-     "在家环游世界美食",
+     "在家環遊世界美食",
      "日本"
     ]
    },
@@ -9902,13 +9902,13 @@ window.STORE = {
     "kr": "집에서 떠나는 세계 미식 여행 — 일본·태국·인도·멕시코·이탈리아 25선 | 세계 음식 · 태국 요리",
     "en": "25 Iconic Dishes Around the World | world recipes · Thai food",
     "jp": "家で巡る世界の美食旅行 — 日本・タイ・インド・メキシコ・イタリア25選 | 世界の料理 · レシピ",
-    "cn": "在家环游世界美食 — 日本、泰国、印度、墨西哥、意大利25选 | 食谱 · 泰国菜"
+    "cn": "在家環遊世界美食 — 日本、泰國、印度、墨西哥、義大利25選 | 食譜 · 泰國菜"
    },
    "seoDesc": {
     "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 — 세계 음식 · 태국 요리 · 인도 커리. SoloBiz Tools.",
     "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C — world recipes · Thai food · Indian curry. SoloBiz Tools.",
     "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字 — 世界の料理 · レシピ · タイ料理. SoloBiz Tools.",
-    "cn": "高汤1升配酱油15毫升、鱼露1：青柠1、洋葱二十分钟、莎莎250℃ — 五国餐桌的25个数字 — 世界美食 · 食谱 · 泰国菜. SoloBiz Tools."
+    "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 — 世界美食 · 食譜 · 泰國菜. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-world-kr-card.webp",
@@ -9966,19 +9966,19 @@ window.STORE = {
     "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북",
     "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook",
     "jp": "英語の童話 三匹のこぶた — 4か国語オーディオブック",
-    "cn": "英语童话 三只小猪 — 四语有声绘本"
+    "cn": "英語童話 三隻小豬 — 四語有聲繪本"
    },
    "sub": {
     "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
     "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages",
     "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
-    "cn": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言"
+    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "늑대가 문을 두드리는 소리, 아이가 웃음을 참지 못하는 가장 짧은 이야기.",
     "en": "Three knocks at the door, and the shortest, funniest story in the series.",
     "jp": "オオカミが何度もドアを叩く、いちばん短くていちばん笑える一編。",
-    "cn": "大灰狼一次次敲门，最短也最好笑的一篇。"
+    "cn": "大灰狼一次次敲門，最短也最好笑的一篇。"
    },
    "inside": {
     "kr": [
@@ -10003,11 +10003,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "5 个角色分句配音 —— 每句都由说这句的角色来读",
-     "9 个场景 · 32 句 · 全长 2분 26초",
-     "可打印绘本 PDF 14 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "5 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "9 個場景 · 32 句 · 全長 2분 26초",
+     "可列印繪本 PDF 14 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -10020,7 +10020,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -10049,13 +10049,13 @@ window.STORE = {
     "kr": "아기 돼지 삼형제",
     "en": "The Three Little Pigs",
     "jp": "三匹のこぶた",
-    "cn": "三只小猪"
+    "cn": "三隻小豬"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
    "rank": 2,
@@ -10092,34 +10092,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -10141,23 +10141,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "三只小猪 童话 四语有声书",
-     "四语有声书",
+     "三隻小豬 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북 | 아기 돼지 삼형제 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook | The Three Little Pigs audiobook 4 languages · 4-…",
     "jp": "英語の童話 三匹のこぶた — 4か国語オーディオブック | 三匹のこぶた 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英语童话 三只小猪 — 四语有声绘本 | 三只小猪 童话 四语有声书 · 睡前故事"
+    "cn": "英語童話 三隻小豬 — 四語有聲繪本 | 三隻小豬 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The Three Little Pigs audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語 — 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言 — 三只小猪 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言 — 三隻小豬 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-three-little-pigs-kr-card.webp",
@@ -10195,7 +10195,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -10216,19 +10216,19 @@ window.STORE = {
     "kr": "영어 동화 빨간 모자 — 4개국어 오디오북",
     "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook",
     "jp": "英語の童話 赤ずきん — 4か国語オーディオブック",
-    "cn": "英语童话 小红帽 — 四语有声绘本"
+    "cn": "英語童話 小紅帽 — 四語有聲繪本"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "숲길, 빨간 망토, 그리고 할머니 집의 커다란 귀.",
     "en": "A forest path, a red hood, and a very large ear at grandmother's house.",
     "jp": "森の道、赤いずきん、そしておばあさんの家の大きな耳。",
-    "cn": "森林小路、红斗篷，还有奶奶家那双大耳朵。"
+    "cn": "森林小路、紅斗篷，還有奶奶家那雙大耳朵。"
    },
    "inside": {
     "kr": [
@@ -10253,11 +10253,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "12 个场景 · 44 句 · 全长 3分42秒",
-     "可打印绘本 PDF 18 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "12 個場景 · 44 句 · 全長 3分42秒",
+     "可列印繪本 PDF 18 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -10270,7 +10270,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -10299,13 +10299,13 @@ window.STORE = {
     "kr": "빨간 모자",
     "en": "Little Red Riding Hood",
     "jp": "赤ずきん",
-    "cn": "小红帽"
+    "cn": "小紅帽"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
    "rank": 6,
@@ -10342,34 +10342,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -10391,23 +10391,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "小红帽 童话 四语有声书",
-     "四语有声书",
+     "小紅帽 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "영어 동화 빨간 모자 — 4개국어 오디오북 | 빨간 모자 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook | Little Red Riding Hood audiobook 4 languages ·…",
     "jp": "英語の童話 赤ずきん — 4か国語オーディオブック | 赤ずきん 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英语童话 小红帽 — 四语有声绘本 | 小红帽 童话 四语有声书 · 睡前故事"
+    "cn": "英語童話 小紅帽 — 四語有聲繪本 | 小紅帽 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little Red Riding Hood audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 小红帽 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 小紅帽 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-red-riding-hood-kr-card.webp",
@@ -10445,7 +10445,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -10466,19 +10466,19 @@ window.STORE = {
     "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북",
     "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook",
     "jp": "英語の童話 ヘンゼルとグレーテル — 4か国語オーディオブック",
-    "cn": "英语童话 汉赛尔与格莱特 — 四语有声绘本"
+    "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "어두운 숲에 떨어뜨린 조약돌과 두 아이가 손을 잡는 소리.",
     "en": "Pebbles dropped in a dark wood, and the sound of two children holding hands.",
     "jp": "暗い森に落とす小石と、ふたりが手をつなぐ音。",
-    "cn": "丢在黑暗森林里的小石子，和两人牵手的声音。"
+    "cn": "丟在黑暗森林裡的小石子，和兩人牽手的聲音。"
    },
    "inside": {
     "kr": [
@@ -10503,11 +10503,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "12 个场景 · 44 句 · 全长 4分10秒",
-     "可打印绘本 PDF 18 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "12 個場景 · 44 句 · 全長 4分10秒",
+     "可列印繪本 PDF 18 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -10520,7 +10520,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -10549,13 +10549,13 @@ window.STORE = {
     "kr": "헨젤과 그레텔",
     "en": "Hansel and Gretel",
     "jp": "ヘンゼルとグレーテル",
-    "cn": "汉赛尔与格莱特"
+    "cn": "漢賽爾與格萊特"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
    "rank": 7,
@@ -10592,34 +10592,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -10641,23 +10641,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "汉赛尔与格莱特 童话 四语有声书",
-     "四语有声书",
+     "漢賽爾與格萊特 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북 | 헨젤과 그레텔 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook | Hansel and Gretel audiobook 4 languages · 4-language…",
     "jp": "英語の童話 ヘンゼルとグレーテル — 4か国語オーディオブック | ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英语童话 汉赛尔与格莱特 — 四语有声绘本 | 汉赛尔与格莱特 童话 四语有声书 · 睡前故事"
+    "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本 | 漢賽爾與格萊特 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel and Gretel audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 汉赛尔与格莱特 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 漢賽爾與格萊特 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-hansel-gretel-kr-card.webp",
@@ -10695,7 +10695,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -10716,19 +10716,19 @@ window.STORE = {
     "kr": "미운 오리 새끼 4개국어 오디오북",
     "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook",
     "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック",
-    "cn": "丑小鸭 · 四语分角色有声童话"
+    "cn": "醜小鴨 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "‘나는 왜 다를까’ 묻는 아이에게 다름이 날개가 되는 순간.",
     "en": "For the child who asks why they are different — the moment difference becomes wings.",
     "jp": "「なぜぼくだけ違うの」と聞く子に。",
-    "cn": "送给问“为什么只有我不一样”的孩子。"
+    "cn": "送給問“為什麼只有我不一樣”的孩子。"
    },
    "inside": {
     "kr": [
@@ -10753,11 +10753,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "12 个场景 · 44 句 · 全长 4分01秒",
-     "可打印绘本 PDF 18 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "12 個場景 · 44 句 · 全長 4分01秒",
+     "可列印繪本 PDF 18 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -10770,7 +10770,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -10799,13 +10799,13 @@ window.STORE = {
     "kr": "미운 오리 새끼",
     "en": "The Ugly Duckling",
     "jp": "みにくいアヒルの子",
-    "cn": "丑小鸭"
+    "cn": "醜小鴨"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -10835,34 +10835,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -10884,23 +10884,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "丑小鸭 童话 四语有声书",
-     "四语有声书",
+     "醜小鴨 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 오리 새끼 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook | The Ugly Duckling audiobook 4 languages · 4-language a…",
     "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック | みにくいアヒルの子 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "丑小鸭 · 四语分角色有声童话 | 丑小鸭 童话 四语有声书 · 睡前故事"
+    "cn": "醜小鴨 · 四語分角色有聲童話 | 醜小鴨 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Ugly Duckling audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 丑小鸭 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 醜小鴨 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-ugly-duckling-kr-card.webp",
@@ -10938,7 +10938,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -10959,19 +10959,19 @@ window.STORE = {
     "kr": "장화 신은 고양이 4개국어 오디오북",
     "en": "Puss in Boots · 4-Language Multi-Voice Audiobook",
     "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック",
-    "cn": "穿靴子的猫 · 四语分角色有声童话"
+    "cn": "穿靴子的貓 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "장화 한 켤레로 왕까지 닿는 고양이의 꾀.",
     "en": "One pair of boots, one sack, and the cleverest cat in the world gets to work.",
     "jp": "長靴ひと足で王さままで届く、ねこの知恵。",
-    "cn": "一双靴子直达国王，猫的机智。"
+    "cn": "一雙靴子直達國王，貓的機智。"
    },
    "inside": {
     "kr": [
@@ -10996,11 +10996,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "12 个场景 · 44 句 · 全长 4分12秒",
-     "可打印绘本 PDF 18 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "12 個場景 · 44 句 · 全長 4分12秒",
+     "可列印繪本 PDF 18 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -11013,7 +11013,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -11042,13 +11042,13 @@ window.STORE = {
     "kr": "장화 신은 고양이",
     "en": "Puss in Boots",
     "jp": "長靴をはいた猫",
-    "cn": "穿靴子的猫"
+    "cn": "穿靴子的貓"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -11078,34 +11078,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -11127,23 +11127,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "穿靴子的猫 童话 四语有声书",
-     "四语有声书",
+     "穿靴子的貓 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 신은 고양이 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Puss in Boots · 4-Language Multi-Voice Audiobook | Puss in Boots audiobook 4 languages · 4-language audiobook",
     "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック | 長靴をはいた猫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "穿靴子的猫 · 四语分角色有声童话 | 穿靴子的猫 童话 四语有声书 · 睡前故事"
+    "cn": "穿靴子的貓 · 四語分角色有聲童話 | 穿靴子的貓 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss in Boots audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 穿靴子的猫 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 穿靴子的貓 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-puss-in-boots-kr-card.webp",
@@ -11181,7 +11181,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -11202,19 +11202,19 @@ window.STORE = {
     "kr": "브레멘 음악대 4개국어 오디오북",
     "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook",
     "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック",
-    "cn": "不来梅的音乐家 · 四语分角色有声童话"
+    "cn": "不來梅的音樂家 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "쫓겨난 동물 넷이 노래를 시작한 밤.",
     "en": "Four animals too old to be useful decide to become musicians.",
     "jp": "年を取りすぎた4匹が、歌い始めた夜。",
-    "cn": "四只不再年轻的动物，开始歌唱的夜晚。"
+    "cn": "四隻不再年輕的動物，開始歌唱的夜晚。"
    },
    "inside": {
     "kr": [
@@ -11239,11 +11239,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "12 个场景 · 44 句 · 全长 3分41秒",
-     "可打印绘本 PDF 18 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "12 個場景 · 44 句 · 全長 3分41秒",
+     "可列印繪本 PDF 18 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -11256,7 +11256,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -11285,13 +11285,13 @@ window.STORE = {
     "kr": "브레멘 음악대",
     "en": "The Bremen Town Musicians",
     "jp": "ブレーメンの音楽隊",
-    "cn": "不来梅的音乐家"
+    "cn": "不來梅的音樂家"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -11321,34 +11321,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -11370,23 +11370,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "不来梅的音乐家 童话 四语有声书",
-     "四语有声书",
+     "不來梅的音樂家 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 음악대 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook | The Bremen Town Musicians audiobook 4 language…",
     "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック | ブレーメンの音楽隊 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "不来梅的音乐家 · 四语分角色有声童话 | 不来梅的音乐家 童话 四语有声书 · 睡前故事"
+    "cn": "不來梅的音樂家 · 四語分角色有聲童話 | 不來梅的音樂家 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Bremen Town Musicians audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 12 个场景 · 18 页可打印绘本 —— 四种语言 — 不来梅的音乐家 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 不來梅的音樂家 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-bremen-musicians-kr-card.webp",
@@ -11424,7 +11424,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -11445,19 +11445,19 @@ window.STORE = {
     "kr": "벌거벗은 임금님 4개국어 오디오북",
     "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook",
     "jp": "裸の王様 — 4言語マルチボイス・オーディオブック",
-    "cn": "皇帝的新装 · 四语分角色有声童话"
+    "cn": "皇帝的新裝 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "보이지 않는 옷을 ‘보인다’고 말하는 순간 아이는 용기를 배웁니다.",
     "en": "The moment a child learns courage is saying they can see an invisible coat.",
     "jp": "見えない服を「見える」と言う勇気。",
-    "cn": "说出“我看得见”那件看不见的衣服所需的勇气。"
+    "cn": "說出“我看得見”那件看不見的衣服所需的勇氣。"
    },
    "inside": {
     "kr": [
@@ -11482,11 +11482,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "13 个场景 · 56 句 · 全长 3分56秒",
-     "可打印绘本 PDF 19 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "13 個場景 · 56 句 · 全長 3分56秒",
+     "可列印繪本 PDF 19 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -11499,7 +11499,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -11528,13 +11528,13 @@ window.STORE = {
     "kr": "벌거벗은 임금님",
     "en": "The Emperor's New Clothes",
     "jp": "裸の王様",
-    "cn": "皇帝的新装"
+    "cn": "皇帝的新裝"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -11564,34 +11564,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -11613,23 +11613,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "皇帝的新装 童话 四语有声书",
-     "四语有声书",
+     "皇帝的新裝 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 임금님 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook | The Emperor's New Clothes audiobook 4 language…",
     "jp": "裸の王様 — 4言語マルチボイス・オーディオブック | 裸の王様 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "皇帝的新装 · 四语分角色有声童话 | 皇帝的新装 童话 四语有声书 · 睡前故事"
+    "cn": "皇帝的新裝 · 四語分角色有聲童話 | 皇帝的新裝 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The Emperor's New Clothes audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言 — 皇帝的新装 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 皇帝的新裝 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-emperors-new-clothes-kr-card.webp",
@@ -11667,7 +11667,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -11688,19 +11688,19 @@ window.STORE = {
     "kr": "백설 공주 4개국어 오디오북",
     "en": "Snow White · 4-Language Multi-Voice Audiobook",
     "jp": "白雪姫 — 4言語マルチボイス・オーディオブック",
-    "cn": "白雪公主 · 四语分角色有声童话"
+    "cn": "白雪公主 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "거울아 거울아, 목소리로 듣는 백설 공주.",
     "en": "Mirror, mirror on the wall — Snow White, heard through six voices.",
     "jp": "鏡よ鏡、声で聴く白雪姫。",
-    "cn": "魔镜魔镜，用声音听的《白雪公主》。"
+    "cn": "魔鏡魔鏡，用聲音聽的《白雪公主》。"
    },
    "inside": {
     "kr": [
@@ -11725,11 +11725,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "13 个场景 · 70 句 · 全长 5分54秒",
-     "可打印绘本 PDF 19 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "13 個場景 · 70 句 · 全長 5分54秒",
+     "可列印繪本 PDF 19 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -11742,7 +11742,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -11777,7 +11777,7 @@ window.STORE = {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -11807,34 +11807,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -11856,23 +11856,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "白雪公主 童话 四语有声书",
-     "四语有声书",
+     "白雪公主 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "백설 공주 4개국어 오디오북 | 백설 공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Snow White · 4-Language Multi-Voice Audiobook | Snow White audiobook 4 languages · 4-language audiobook",
     "jp": "白雪姫 — 4言語マルチボイス・オーディオブック | 白雪姫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "白雪公主 · 四语分角色有声童话 | 白雪公主 童话 四语有声书 · 睡前故事"
+    "cn": "白雪公主 · 四語分角色有聲童話 | 白雪公主 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow White audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言 — 白雪公主 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 白雪公主 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-snow-white-kr-card.webp",
@@ -11910,7 +11910,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -11931,19 +11931,19 @@ window.STORE = {
     "kr": "신데렐라 4개국어 오디오북",
     "en": "Cinderella · 4-Language Multi-Voice Audiobook",
     "jp": "シンデレラ — 4言語マルチボイス・オーディオブック",
-    "cn": "灰姑娘 · 四语分角色有声童话"
+    "cn": "灰姑娘 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "자정 종이 울리기 전, 아이가 쥐는 건 유리구두가 아니라 ‘나는 소중하다’는 감각.",
     "en": "Before the clock strikes twelve, what a child holds is not a glass slipper.",
     "jp": "十二時の鐘の前に、子どもが握るもの。",
-    "cn": "午夜钟声之前，孩子握住的东西。"
+    "cn": "午夜鐘聲之前，孩子握住的東西。"
    },
    "inside": {
     "kr": [
@@ -11968,11 +11968,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "14 个场景 · 75 句 · 全长 5分40秒",
-     "可打印绘本 PDF 20 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "14 個場景 · 75 句 · 全長 5分40秒",
+     "可列印繪本 PDF 20 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -11985,7 +11985,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -12020,7 +12020,7 @@ window.STORE = {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -12050,34 +12050,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -12099,23 +12099,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "灰姑娘 童话 四语有声书",
-     "四语有声书",
+     "灰姑娘 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "신데렐라 4개국어 오디오북 | 신데렐라 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Cinderella · 4-Language Multi-Voice Audiobook | Cinderella audiobook 4 languages · 4-language audiobook",
     "jp": "シンデレラ — 4言語マルチボイス・オーディオブック | シンデレラ 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "灰姑娘 · 四语分角色有声童话 | 灰姑娘 童话 四语有声书 · 睡前故事"
+    "cn": "灰姑娘 · 四語分角色有聲童話 | 灰姑娘 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 신데렐라 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Cinderella audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — シンデレラ 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言 — 灰姑娘 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 灰姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-cinderella-kr-card.webp",
@@ -12153,7 +12153,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -12174,19 +12174,19 @@ window.STORE = {
     "kr": "잭과 콩나무 4개국어 오디오북",
     "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook",
     "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック",
-    "cn": "杰克与豆茎 · 四语分角色有声童话"
+    "cn": "傑克與豆莖 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "콩나무를 타고 올라간 아이의 두근거림을 그대로.",
     "en": "A boy trades the cow for five beans — and the stalk grows to the clouds.",
     "jp": "雲までのびた豆の木、登る前の鼓動。",
-    "cn": "长到云端的豆茎，爬上去之前的心跳。"
+    "cn": "長到雲端的豆莖，爬上去之前的心跳。"
    },
    "inside": {
     "kr": [
@@ -12211,11 +12211,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "14 个场景 · 73 句 · 全长 5分26秒",
-     "可打印绘本 PDF 20 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "14 個場景 · 73 句 · 全長 5分26秒",
+     "可列印繪本 PDF 20 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -12228,7 +12228,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -12257,13 +12257,13 @@ window.STORE = {
     "kr": "잭과 콩나무",
     "en": "Jack and the Beanstalk",
     "jp": "ジャックと豆の木",
-    "cn": "杰克与豆茎"
+    "cn": "傑克與豆莖"
    },
    "spec": {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -12293,34 +12293,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -12342,23 +12342,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "杰克与豆茎 童话 四语有声书",
-     "四语有声书",
+     "傑克與豆莖 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 콩나무 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook | Jack and the Beanstalk audiobook 4 languages · 4-…",
     "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック | ジャックと豆の木 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "杰克与豆茎 · 四语分角色有声童话 | 杰克与豆茎 童话 四语有声书 · 睡前故事"
+    "cn": "傑克與豆莖 · 四語分角色有聲童話 | 傑克與豆莖 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack and the Beanstalk audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 14 个场景 · 20 页可打印绘本 —— 四种语言 — 杰克与豆茎 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 傑克與豆莖 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card.webp",
@@ -12396,7 +12396,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -12417,19 +12417,19 @@ window.STORE = {
     "kr": "엄지공주 4개국어 오디오북",
     "en": "Thumbelina · 4-Language Multi-Voice Audiobook",
     "jp": "おやゆび姫 — 4言語マルチボイス・オーディオブック",
-    "cn": "拇指姑娘 · 四语分角色有声童话"
+    "cn": "拇指姑娘 · 四語分角色有聲童話"
    },
    "sub": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言"
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "손바닥만 한 아이가 세상만 한 용기를 냅니다.",
     "en": "A girl the size of a thumb shows the biggest heart in the series.",
     "jp": "手のひらほどの子が、世界ほどの勇気を出す。",
-    "cn": "拇指大小的孩子，拿出世界那么大的勇气。"
+    "cn": "拇指大小的孩子，拿出世界那麼大的勇氣。"
    },
    "inside": {
     "kr": [
@@ -12454,11 +12454,11 @@ window.STORE = {
      "オフライン100% — 解凍してindex.htmlを開くだけ"
     ],
     "cn": [
-     "6 个角色分句配音 —— 每句都由说这句的角色来读",
-     "13 个场景 · 75 句 · 全长 5分53秒",
-     "可打印绘本 PDF 19 页 ＋ 涂色 2 张",
-     "单词卡 · 0.8/1.0/1.15 倍速 · 夜间模式",
-     "100% 离线 —— 解压后打开 index.html 即可播放"
+     "6 個角色分句配音 —— 每句都由說這句的角色來讀",
+     "13 個場景 · 75 句 · 全長 5分53秒",
+     "可列印繪本 PDF 19 頁 ＋ 塗色 2 張",
+     "單詞卡 · 0.8/1.0/1.15 倍速 · 夜間模式",
+     "100% 離線 —— 解壓後開啟 index.html 即可播放"
     ]
    },
    "price": {
@@ -12471,7 +12471,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -12506,7 +12506,7 @@ window.STORE = {
     "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
     "en": "4 language ZIPs + printable picture-book PDF",
     "jp": "4言語ZIP ＋ 印刷用絵本PDF",
-    "cn": "四种语言 ZIP ＋ 可打印绘本 PDF"
+    "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
     "kr": "₩5,500~",
@@ -12536,34 +12536,34 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "四语有声书",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "why": {
     "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
     "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
     "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
-    "cn": "一个人从头读到尾，孩子很快就腻。这里每一句都由说这句话的角色来读。点一下句子（电脑上把鼠标移上去），那一句就用那个声音重读。所以同一本书会用四种语言反复听很多遍。"
+    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
     "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
-    "cn": "睡前总要“再读一遍”的孩子，和想把第二语言当游戏听的父母。"
+    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -12585,23 +12585,23 @@ window.STORE = {
      "印刷できる絵本"
     ],
     "cn": [
-     "拇指姑娘 童话 四语有声书",
-     "四语有声书",
+     "拇指姑娘 童話 四語有聲書",
+     "四語有聲書",
      "睡前故事",
-     "可打印绘本"
+     "可列印繪本"
     ]
    },
    "seoTitle": {
     "kr": "엄지공주 4개국어 오디오북 | 엄지공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
     "en": "Thumbelina · 4-Language Multi-Voice Audiobook | Thumbelina audiobook 4 languages · 4-language audiobook",
     "jp": "おやゆび姫 — 4言語マルチボイス・オーディオブック | おやゆび姫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "拇指姑娘 · 四语分角色有声童话 | 拇指姑娘 童话 四语有声书 · 睡前故事"
+    "cn": "拇指姑娘 · 四語分角色有聲童話 | 拇指姑娘 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
     "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 엄지공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
     "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Thumbelina audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
     "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — おやゆび姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 个角色配音 · 13 个场景 · 19 页可打印绘本 —— 四种语言 — 拇指姑娘 童话 四语有声书 · 四语有声书 · 睡前故事. SoloBiz Tools."
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 拇指姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/fairy-thumbelina-kr-card.webp",
@@ -12639,7 +12639,7 @@ window.STORE = {
     "kr": "4개국어 명작 동화",
     "en": "4-Language Fairy Tales",
     "jp": "4か国語 名作童話",
-    "cn": "四语经典童话"
+    "cn": "四語經典童話"
    },
    "tabs": [
     "deal",
@@ -12660,19 +12660,19 @@ window.STORE = {
     "kr": "생활 영어회화·여행 영어 4개국어 오디오북 40",
     "en": "Everyday Conversation & Travel Phrases — 4-Language Audio Phrasebook (40)",
     "jp": "旅行英会話・日常会話 4か国語オーディオブック40",
-    "cn": "日常会话·旅行外语 四语有声书 40"
+    "cn": "日常會話·旅行外語 四語有聲書 40"
    },
    "sub": {
     "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어",
     "en": "Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages.",
     "jp": "文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。",
-    "cn": "把鼠标移到句子上，就地朗读的 40 句、8 个场景、四种语言。"
+    "cn": "把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。"
    },
    "hook": {
     "kr": "여행지에서, 병원에서, 전화로 예약할 때 — 문장 하나가 막혀서 일이 안 풀린 적이 있습니까. 이 책은 그 문장 40개를 네 언어로, 눈으로만이 아니라 귀로도 익히게 합니다.",
     "en": "Abroad, at a clinic, making a call in a language that is not yours — one sentence is often what stops everything. Forty sentences, four languages, learned by ear and not only by eye.",
     "jp": "旅先で、病院で、電話予約で — 一文が言えずに止まったことはありませんか。その40文を4言語で、目だけでなく耳でも覚えます。",
-    "cn": "在旅途中、在医院、在打电话预约时——有没有因为一句话说不出来而卡住？这 40 句用四种语言，不只是用眼睛，也用耳朵记住。"
+    "cn": "在旅途中、在醫院、在打電話預約時——有沒有因為一句話說不出來而卡住？這 40 句用四種語言，不只是用眼睛，也用耳朵記住。"
    },
    "inside": {
     "kr": [
@@ -12709,15 +12709,15 @@ window.STORE = {
      "8. 緊急時"
     ],
     "cn": [
-     "40 句 · 40 个词 · 四种语言录音",
-     "1. 咖啡店点单",
-     "2. 超市购物",
-     "3. 餐厅预约·点餐",
-     "4. 医院·药房",
-     "5. 公交与问路",
-     "6. 电话预约",
-     "7. 职场寒暄",
-     "8. 紧急情况"
+     "40 句 · 40 個詞 · 四種語言錄音",
+     "1. 咖啡店點單",
+     "2. 超市購物",
+     "3. 餐廳預約·點餐",
+     "4. 醫院·藥房",
+     "5. 公交與問路",
+     "6. 電話預約",
+     "7. 職場寒暄",
+     "8. 緊急情況"
     ]
    },
    "price": {
@@ -12730,7 +12730,7 @@ window.STORE = {
     "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
     "en": "Launch price — single language $2.99 · all four $4.99",
     "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "发售特价 — 单语 $2.99 · 四语 $4.99"
+    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
    },
    "buy": {
     "kr": {
@@ -12758,7 +12758,7 @@ window.STORE = {
     "kr": "4개 언어 오디오 + HTML 재생기",
     "en": "4 language audio + HTML player",
     "jp": "4言語音声 ＋ HTMLプレーヤー",
-    "cn": "四种语言音频 ＋ HTML 播放器"
+    "cn": "四種語言音訊 ＋ HTML 播放器"
    },
    "launch": true,
    "rank": 1,
@@ -12798,35 +12798,35 @@ window.STORE = {
      "英会話"
     ],
     "cn": [
-     "四语会话",
+     "四語會話",
      "旅行常用句",
-     "有声",
-     "英语口语"
+     "有聲",
+     "英語口語"
     ]
    },
    "why": {
     "kr": "회화는 단어를 아는 것으로 되지 않습니다. 문장이 입에 붙어야 하는데, 책으로 익힌 문장은 말할 때 나오지 않습니다. 여기서는 40문장을 네 언어 성우가 두 사람의 대화로 읽어 주고, 문장을 누르면 그 줄만 다시 들려줍니다. 8가지 상황마다 다섯 문장씩, 여행·병원·전화에서 그대로 꺼내 쓰는 문장입니다.",
     "en": "Conversation does not come from knowing words. The sentence has to be in your mouth, and sentences learned from paper do not arrive when you speak. Here forty sentences are read as two-person exchanges by studio voices in four languages, and tapping a line replays just that line. Five sentences for each of eight situations — the ones you actually need when travelling, at a clinic, or on the phone.",
     "jp": "会話は単語を知っているだけでは身につきません。文が口に残っていないと、いざ話すときに出てきません。ここでは40文を4言語の音声が二人の会話として読み、文を押せばその行だけを聞き直せます。8つの場面に5文ずつ、旅行・病院・電話でそのまま使う文です。",
-    "cn": "会话不是知道单词就行。句子得进了嘴，而只在纸上学会的句子，开口时说不出来。这里 40 句由四种语言的配音以两人对话的方式读出，点一句就只重读那一句。八个场景各五句，都是旅行、医院、电话里直接能用的句子。"
+    "cn": "會話不是知道單詞就行。句子得進了嘴，而只在紙上學會的句子，開口時說不出來。這裡 40 句由四種語言的配音以兩人對話的方式讀出，點一句就只重讀那一句。八個場景各五句，都是旅行、醫院、電話裡直接能用的句子。"
    },
    "who": {
     "kr": "여행이나 출장을 앞두고 문장이 막히는 사람. 회화 학원에 시간을 내기 어려워 이동 시간에 귀로 익히려는 사람.",
     "en": "Anyone who freezes on a sentence before a trip or a work visit, and would rather learn by ear on the commute than book a class.",
     "jp": "旅行や出張を前に文が出てこない人。教室に通う時間がなく、移動中に耳で覚えたい人。",
-    "cn": "出差或旅行前卡在一句话上的人。没时间上会话班，想在路上用耳朵记住的人。"
+    "cn": "出差或旅行前卡在一句話上的人。沒時間上會話班，想在路上用耳朵記住的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -12848,25 +12848,25 @@ window.STORE = {
      "英会話"
     ],
     "cn": [
-     "四语会话",
+     "四語會話",
      "旅行常用句",
-     "有声",
-     "英语口语",
-     "日常会话",
-     "旅行外语 四语有声书 40"
+     "有聲",
+     "英語口語",
+     "日常會話",
+     "旅行外語 四語有聲書 40"
     ]
    },
    "seoTitle": {
     "kr": "생활 영어회화·여행 영어 4개국어 오디오북 40 | 4개국어 회화 · 영어 오디오북",
     "en": "Everyday Conversation & Travel Phrases — 4-Language Audio Phrasebook (40) | 4-language phrasebook",
     "jp": "旅行英会話・日常会話 4か国語オーディオブック40 | 4か国語 会話 · 旅行フレーズ",
-    "cn": "日常会话·旅行外语 四语有声书 40 | 四语会话 · 旅行常用句"
+    "cn": "日常會話·旅行外語 四語有聲書 40 | 四語會話 · 旅行常用句"
    },
    "seoDesc": {
     "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
     "en": "Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages. — everyday conversation · travel phrases · 4-language phrasebook. SoloBiz Tools.",
     "jp": "文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。 — 4か国語 会話 · 旅行フレーズ · 音声. SoloBiz Tools.",
-    "cn": "把鼠标移到句子上，就地朗读的 40 句、8 个场景、四种语言。 — 四语会话 · 旅行常用句 · 有声. SoloBiz Tools."
+    "cn": "把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。 — 四語會話 · 旅行常用句 · 有聲. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/lang-daily-conversations-kr-card.webp",
@@ -12900,7 +12900,7 @@ window.STORE = {
     "kr": "4개국어 생활회화",
     "en": "4-Language Everyday Conversation",
     "jp": "4か国語 日常会話",
-    "cn": "四语日常会话"
+    "cn": "四語日常會話"
    },
    "tabs": [
     "deal",
@@ -12921,19 +12921,19 @@ window.STORE = {
     "kr": "AI 업무 자동화·엑셀 자동화 12 워크플로",
     "en": "AI Workflow Automation — 12 ChatGPT & Excel Workflows",
     "jp": "AI業務自動化・Excel自動化 12ワークフロー",
-    "cn": "AI 办公自动化·Excel 自动化 12 个工作流"
+    "cn": "AI 辦公自動化·Excel 自動化 12 個工作流"
    },
    "sub": {
     "kr": "프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
     "en": "Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow",
     "jp": "プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践",
-    "cn": "不是提示词，而是能走完的流程——完成、材料、角色、检查四原则与12个实战"
+    "cn": "不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰"
    },
    "hook": {
     "kr": "이 책은 ‘무엇을 시킬까’가 아니라 ‘무엇이 나오면 끝인가’를 다룬다.",
     "en": "This book is not about what to ask. It is about what has to exist for the work to be over.",
     "jp": "この本は「何を頼むか」ではなく「何があれば終わりか」を扱う。",
-    "cn": "这本书谈的不是“交代什么”，而是“什么出现才算结束”。"
+    "cn": "這本書談的不是“交代什麼”，而是“什麼出現才算結束”。"
    },
    "inside": {
     "kr": [
@@ -12952,9 +12952,9 @@ window.STORE = {
      "継続と境界 — 自分の語調を着せ、表で受け取り、間違える場所に線を引き、2週に一つずつ増やす。自動化が崩れないための4つの装置。"
     ],
     "cn": [
-     "交代之前的四个决定 — 完成、材料、角色、检查。这四样不定，AI 只会给你世上最常见的文档。第一部分决定自动化能否成立。",
-     "每天重复的四件实战 — 会议纪要、周报、客户回复、提案。每周重复的工作里各节二十分钟的具体流程和可直接使用的句子。",
-     "持续与边界 — 加上自己的语气、用表格接收、在会错的地方画线、每两周加一个。让自动化不塌的四个装置。"
+     "交代之前的四個決定 — 完成、材料、角色、檢查。這四樣不定，AI 只會給你世上最常見的文件。第一部分決定自動化能否成立。",
+     "每天重複的四件實戰 — 會議紀要、週報、客戶回覆、提案。每週重複的工作裡各節二十分鐘的具體流程和可直接使用的句子。",
+     "持續與邊界 — 加上自己的語氣、用表格接收、在會錯的地方畫線、每兩週加一個。讓自動化不塌的四個裝置。"
     ]
    },
    "price": {
@@ -12967,7 +12967,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -12995,7 +12995,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "launch": true,
    "rank": 5,
@@ -13029,35 +13029,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -13079,24 +13079,24 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "AI 办公自动化"
+     "習慣養成",
+     "電子書",
+     "AI 辦公自動化"
     ]
    },
    "seoTitle": {
     "kr": "AI 업무 자동화·엑셀 자동화 12 워크플로 | ChatGPT 업무 활용 · 생산성",
     "en": "AI Workflow Automation — 12 ChatGPT & Excel Workflows | ChatGPT for work · productivity",
     "jp": "AI業務自動化・Excel自動化 12ワークフロー | 新刊 · AI仕事術",
-    "cn": "AI 办公自动化·Excel 自动化 12 个工作流 | 新书 · AI 工作流"
+    "cn": "AI 辦公自動化·Excel 自動化 12 個工作流 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. SoloBiz Tools.",
     "en": "Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow — AI workflow · ChatGPT for work · automation. SoloBiz Tools.",
     "jp": "プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "不是提示词，而是能走完的流程——完成、材料、角色、检查四原则与12个实战 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/ai-workflow-kr-card.webp",
@@ -13134,7 +13134,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -13154,19 +13154,19 @@ window.STORE = {
     "kr": "목·어깨·허리 15분 리셋",
     "en": "The 15-Minute Neck & Back Reset",
     "jp": "首・肩・腰 15分リセット",
-    "cn": "颈·肩·腰 15分钟重置"
+    "cn": "頸·肩·腰 15分鐘重置"
    },
    "sub": {
     "kr": "하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정",
     "en": "Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure",
     "jp": "1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定",
-    "cn": "一天三次五分钟——切断久坐的12个装置与四周复测"
+    "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測"
    },
    "hook": {
     "kr": "이 책은 ‘더 세게’가 아니라 ‘더 자주’를 다룬다.",
     "en": "This book is about more often, not harder.",
     "jp": "この本は『もっと強く』ではなく『もっと頻繁に』を扱う。",
-    "cn": "这本书讲的是“更频繁”，而不是“更用力”。"
+    "cn": "這本書講的是“更頻繁”，而不是“更用力”。"
    },
    "inside": {
     "kr": [
@@ -13185,9 +13185,9 @@ window.STORE = {
      "継続と境界 — 3行の痛みの記録、忙しい週にも続く配置、病院に行くべき合図、4週後の機能測定。長く続ける4章。"
     ],
     "cn": [
-     "为什么会疼 — 疼由时间造成，颈由屏幕高度造成，肩由不动的肩胛造成，腰由扭转造成。先认识原因的四章。",
-     "一天十五分钟 — 早晨五分钟给颈，中午五分钟给胸与胸椎，晚上五分钟给臀与腹，加上桌面三点。今天就能开始的四章。",
-     "持续与边界 — 三行疼痛日记、忙的时候也不断的摆放、必须就医的信号、四周功能复测。让它长久的四章。"
+     "為什麼會疼 — 疼由時間造成，頸由螢幕高度造成，肩由不動的肩胛造成，腰由扭轉造成。先認識原因的四章。",
+     "一天十五分鐘 — 早晨五分鐘給頸，中午五分鐘給胸與胸椎，晚上五分鐘給臀與腹，加上桌面三點。今天就能開始的四章。",
+     "持續與邊界 — 三行疼痛日記、忙的時候也不斷的擺放、必須就醫的訊號、四周功能複測。讓它長久的四章。"
     ]
    },
    "price": {
@@ -13200,7 +13200,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -13228,7 +13228,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13261,35 +13261,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -13312,24 +13312,24 @@ window.STORE = {
      "首・肩・腰 15分リセット"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "腰 15分钟重置"
+     "習慣養成",
+     "電子書",
+     "腰 15分鐘重置"
     ]
    },
    "seoTitle": {
     "kr": "목·어깨·허리 15분 리셋 | 거북목 스트레칭 · 어깨 결림 운동",
     "en": "The 15-Minute Neck & Back Reset | neck pain stretches · posture fix",
     "jp": "首・肩・腰 15分リセット | 新刊 · AI仕事術",
-    "cn": "颈·肩·腰 15分钟重置 | 新书 · AI 工作流"
+    "cn": "頸·肩·腰 15分鐘重置 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정 — 거북목 스트레칭 · 어깨 결림 운동 · 허리 통증. SoloBiz Tools.",
     "en": "Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure — neck pain stretches · posture fix · back pain. SoloBiz Tools.",
     "jp": "1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "一天三次五分钟——切断久坐的12个装置与四周复测 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/neck-back-reset-kr-card.webp",
@@ -13367,7 +13367,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -13387,19 +13387,19 @@ window.STORE = {
     "kr": "자녀 공부 습관 12 설계",
     "en": "12 Study Habits for Your Child",
     "jp": "子どもの勉強習慣 12の設計",
-    "cn": "孩子学习习惯的12个设计"
+    "cn": "孩子學習習慣的12個設計"
    },
    "sub": {
     "kr": "감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계",
     "en": "Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15",
     "jp": "監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計",
-    "cn": "不靠监督，靠环境——10~15岁每天20分钟的装置与12周学期设计"
+    "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計"
    },
    "hook": {
     "kr": "이 책은 ‘더 시키기’가 아니라 ‘덜 막히게’를 다룬다.",
     "en": "This book is about removing friction, not adding pressure.",
     "jp": "この本は『もっとさせる』ではなく『つまずきを減らす』を扱う。",
-    "cn": "这本书讲的是减少摩擦，不是增加压力。"
+    "cn": "這本書講的是減少摩擦，不是增加壓力。"
    },
    "inside": {
     "kr": [
@@ -13418,9 +13418,9 @@ window.STORE = {
      "継続と葛藤 — 即時・小さく・予測可能な報酬、家族で1つの規則、2日規則、12週間の学期表。"
     ],
     "cn": [
-     "家长能改的东西 — 孩子靠环境和顺序行动，不靠意志。桌上三样、第一个动作、手机时间表、家长三句话。",
-     "考试与科目的装置 — 三周倒推表、错题原因三分类、每天十分钟提取、一句话摘要。改变成绩的四个结构。",
-     "持续与冲突 — 即时、小、可预期的奖励；全家一套规则；两天恢复规则；12周学期表。"
+     "家長能改的東西 — 孩子靠環境和順序行動，不靠意志。桌上三樣、第一個動作、手機時間表、家長三句話。",
+     "考試與科目的裝置 — 三週倒推表、錯題原因三分類、每天十分鐘提取、一句話摘要。改變成績的四個結構。",
+     "持續與衝突 — 即時、小、可預期的獎勵；全家一套規則；兩天恢復規則；12周學期表。"
     ]
    },
    "price": {
@@ -13433,7 +13433,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -13461,7 +13461,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13494,35 +13494,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -13545,24 +13545,24 @@ window.STORE = {
      "子どもの勉強習慣 12の設計"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "孩子学习习惯的12个设计"
+     "習慣養成",
+     "電子書",
+     "孩子學習習慣的12個設計"
     ]
    },
    "seoTitle": {
     "kr": "자녀 공부 습관 12 설계 | 초등 공부 습관 · 스스로 공부",
     "en": "12 Study Habits for Your Child | study habits for kids · homework routine",
     "jp": "子どもの勉強習慣 12の設計 | 新刊 · AI仕事術",
-    "cn": "孩子学习习惯的12个设计 | 新书 · AI 工作流"
+    "cn": "孩子學習習慣的12個設計 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계 — 자녀 공부 습관 · 초등 공부 습관 · 스스로 공부. SoloBiz Tools.",
     "en": "Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15 — study habits for kids · homework routine · parenting. SoloBiz Tools.",
     "jp": "監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "不靠监督，靠环境——10~15岁每天20分钟的装置与12周学期设计 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/study-habit-kids-kr-card.webp",
@@ -13600,7 +13600,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -13620,19 +13620,19 @@ window.STORE = {
     "kr": "40+ 커리어·자산 재설계",
     "en": "40+ Career & Asset Reset",
     "jp": "40代からのキャリア・資産再設計",
-    "cn": "40岁后的职业与资产重构"
+    "cn": "40歲後的職業與資產重構"
    },
    "sub": {
     "kr": "마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장",
     "en": "The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters",
     "jp": "再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章",
-    "cn": "既不是重新就业也不是创业的第三条路 — 职业资产、现金流、90天实验与资产配置12章"
+    "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘다시 계산하기’를 다룬다.",
     "en": "This book is not about working harder. It is about recalculating.",
     "jp": "この本は「もっと頑張る」ではなく「計算し直す」を扱う。",
-    "cn": "这本书谈的不是“更努力”，而是“重新算一遍”。"
+    "cn": "這本書談的不是“更努力”，而是“重新算一遍”。"
    },
    "inside": {
     "kr": [
@@ -13651,9 +13651,9 @@ window.STORE = {
      "移る方法 — 退職の判断、資産配分、体力、家族との合意。移る人が崩れないための四つの装置。"
     ],
     "cn": [
-     "重新算的四件事 — 职业资产、现金流、时间与体力、问题的语言。在决心之前先用数字确认现在。没有第一部分，后面每个实验都会晃。",
-     "先确认它能不能换钱 — 第一个一百元、定价、只留一个渠道、九十天实验。四个程序：先问市场，而不是继续准备。",
-     "怎么走过去 — 辞职判断、资产配置、体力、与家人的共识。让转型的人不垮掉的四个装置。"
+     "重新算的四件事 — 職業資產、現金流、時間與體力、問題的語言。在決心之前先用數字確認現在。沒有第一部分，後面每個實驗都會晃。",
+     "先確認它能不能換錢 — 第一個一百元、定價、只留一個渠道、九十天實驗。四個程式：先問市場，而不是繼續準備。",
+     "怎麼走過去 — 辭職判斷、資產配置、體力、與家人的共識。讓轉型的人不垮掉的四個裝置。"
     ]
    },
    "price": {
@@ -13666,7 +13666,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -13694,7 +13694,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13727,35 +13727,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -13777,24 +13777,24 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "40岁后的职业与资产重构"
+     "習慣養成",
+     "電子書",
+     "40歲後的職業與資產重構"
     ]
    },
    "seoTitle": {
     "kr": "40+ 커리어·자산 재설계 | 40대 이직 · 중년 재취업",
     "en": "40+ Career & Asset Reset | career change 40s · midlife career",
     "jp": "40代からのキャリア・資産再設計 | 新刊 · AI仕事術",
-    "cn": "40岁后的职业与资产重构 | 新书 · AI 工作流"
+    "cn": "40歲後的職業與資產重構 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장 — 40대 이직 · 중년 재취업 · N잡. SoloBiz Tools.",
     "en": "The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters — career change 40s · midlife career · second career. SoloBiz Tools.",
     "jp": "再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "既不是重新就业也不是创业的第三条路 — 职业资产、现金流、90天实验与资产配置12章 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/career-40-reset-kr-card.webp",
@@ -13832,7 +13832,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -13852,19 +13852,19 @@ window.STORE = {
     "kr": "깊은 잠을 부르는 20분 밤 루틴",
     "en": "The 20-Minute Night Routine for Deep Sleep",
     "jp": "深い眠りを呼ぶ20分の夜ルーティン",
-    "cn": "召唤深睡的20分钟夜间流程"
+    "cn": "召喚深睡的20分鐘夜間流程"
    },
    "sub": {
     "kr": "잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋",
     "en": "Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset",
     "jp": "眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット",
-    "cn": "睡眠不是意志，而是顺序 — 晚间20分钟六步与14天睡眠重置"
+    "cn": "睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置"
    },
    "hook": {
     "kr": "이 책은 ‘더 노력해서 자기’가 아니라 ‘잠이 오는 순서 만들기’를 다룬다.",
     "en": "This book is not about trying harder to sleep. It is about building the sequence in which sleep arrives.",
     "jp": "この本は「もっと努力して眠る」ではなく「眠りが来る順序を作る」を扱う。",
-    "cn": "这本书谈的不是“更努力地睡”，而是“造出 sleep 会来的顺序”。"
+    "cn": "這本書談的不是“更努力地睡”，而是“造出 sleep 會來的順序”。"
    },
    "inside": {
     "kr": [
@@ -13883,9 +13883,9 @@ window.STORE = {
      "揺れる夜 — 眠れない夜、明け方に目が覚める夜、旅行と交代勤務、記録と受診。完璧な夜ではなく、崩れた夜を扱う四つ。"
     ],
     "cn": [
-     "造出夜晚的白天 — 起床时间、早晨的光、咖啡因、夜晚的温度。睡眠不是从夜里开始的。第一部分是在白天就造好夜晚的四个条件。",
-     "晚间二十分钟流程 — 同一时刻、同一顺序的二十分钟。六步流程、把念头放下、切断屏幕、呼吸。每天重复的四件事。",
-     "失控的夜晚 — 睡不着的夜晚、凌晨醒来的夜晚、出差与轮班、记录与就诊。处理的不是完美的夜晚，而是被打乱的夜晚。"
+     "造出夜晚的白天 — 起床時間、早晨的光、咖啡因、夜晚的溫度。睡眠不是從夜裡開始的。第一部分是在白天就造好夜晚的四個條件。",
+     "晚間二十分鐘流程 — 同一時刻、同一順序的二十分鐘。六步流程、把念頭放下、切斷螢幕、呼吸。每天重複的四件事。",
+     "失控的夜晚 — 睡不著的夜晚、凌晨醒來的夜晚、出差與輪班、記錄與就診。處理的不是完美的夜晚，而是被打亂的夜晚。"
     ]
    },
    "price": {
@@ -13898,7 +13898,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -13926,7 +13926,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13959,35 +13959,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -14009,24 +14009,24 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "召唤深睡的20分钟夜间流程"
+     "習慣養成",
+     "電子書",
+     "召喚深睡的20分鐘夜間流程"
     ]
    },
    "seoTitle": {
     "kr": "깊은 잠을 부르는 20분 밤 루틴 | 불면증 극복 · 수면 루틴",
     "en": "The 20-Minute Night Routine for Deep Sleep | sleep routine · insomnia",
     "jp": "深い眠りを呼ぶ20分の夜ルーティン | 新刊 · AI仕事術",
-    "cn": "召唤深睡的20分钟夜间流程 | 新书 · AI 工作流"
+    "cn": "召喚深睡的20分鐘夜間流程 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋 — 불면증 극복 · 수면 루틴 · 잠 잘 오는 방법. SoloBiz Tools.",
     "en": "Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset — sleep routine · insomnia · fall asleep faster. SoloBiz Tools.",
     "jp": "眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "睡眠不是意志，而是顺序 — 晚间20分钟六步与14天睡眠重置 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/deep-sleep-routine-kr-card.webp",
@@ -14064,7 +14064,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -14084,19 +14084,19 @@ window.STORE = {
     "kr": "장 건강·식단 리셋 21일",
     "en": "Gut Health Reset: 21 Days",
     "jp": "腸内環境・食リセット 21日",
-    "cn": "肠道健康·饮食重置21天"
+    "cn": "腸道健康·飲食重置21天"
    },
    "sub": {
     "kr": "변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록",
     "en": "The one-plate order and 21-day log that change constipation, bloating and the afternoon slump",
     "jp": "便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録",
-    "cn": "改变便秘、腹胀和午后困倦的一盘顺序与21天记录"
+    "cn": "改變便秘、腹脹和午後睏倦的一盤順序與21天記錄"
    },
    "hook": {
     "kr": "이 책은 ‘좋은 음식 목록’이 아니라 ‘바꾸는 순서’를 다룬다.",
     "en": "This book is not a list of good foods. It is the order in which to change.",
     "jp": "この本は「よい食品リスト」ではなく「変える順番」を扱います。",
-    "cn": "这本书不是“好食物清单”，而是“改变的顺序”。"
+    "cn": "這本書不是“好食物清單”，而是“改變的順序”。"
    },
    "inside": {
     "kr": [
@@ -14115,9 +14115,9 @@ window.STORE = {
      "習慣と継続 — 食事の時刻、食後の歩行、睡眠とストレス、受診の基準。第3部は21日を保ち、やめる時を知る四章です。"
     ],
     "cn": [
-     "肠道发来的信号 — 排便次数、腹胀、餐后困倦，以及记录。第一部是改变之前要读的四章。",
-     "一盘重置 — 盘子比例、两种纤维、发酵食品、水。第二部是今晚就能动手的四件事。",
-     "习惯与坚持 — 吃饭时间、饭后走路、睡眠与压力、就诊标准。第三部是守住21天、也知道何时该停的四章。"
+     "腸道發來的訊號 — 排便次數、腹脹、餐後睏倦，以及記錄。第一部是改變之前要讀的四章。",
+     "一盤重置 — 盤子比例、兩種纖維、發酵食品、水。第二部是今晚就能動手的四件事。",
+     "習慣與堅持 — 吃飯時間、飯後走路、睡眠與壓力、就診標準。第三部是守住21天、也知道何時該停的四章。"
     ]
    },
    "price": {
@@ -14130,7 +14130,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -14158,7 +14158,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -14191,35 +14191,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -14242,25 +14242,25 @@ window.STORE = {
      "腸内環境・食リセット 21日"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书",
-     "肠道健康",
-     "饮食重置21天"
+     "習慣養成",
+     "電子書",
+     "腸道健康",
+     "飲食重置21天"
     ]
    },
    "seoTitle": {
     "kr": "장 건강·식단 리셋 21일 | 변비 탈출 · 복부 팽만",
     "en": "Gut Health Reset: 21 Days | bloating · constipation relief",
     "jp": "腸内環境・食リセット 21日 | 新刊 · AI仕事術",
-    "cn": "肠道健康·饮食重置21天 | 新书 · AI 工作流"
+    "cn": "腸道健康·飲食重置21天 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. SoloBiz Tools.",
     "en": "The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. SoloBiz Tools.",
     "jp": "便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "改变便秘、腹胀和午后困倦的一盘顺序与21天记录 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "改變便秘、腹脹和午後睏倦的一盤順序與21天記錄 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/gut-health-reset-kr-card.webp",
@@ -14298,7 +14298,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -14318,19 +14318,19 @@ window.STORE = {
     "kr": "1인 사업자 숏폼 제작·수익화 30일",
     "en": "Shortform for Solo Business: 30 Days",
     "jp": "ひとり屋のショート動画 制作・収益化30日",
-    "cn": "一人企业的短视频制作与变现30天"
+    "cn": "一人企業的短影片製作與變現30天"
    },
    "sub": {
     "kr": "혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화",
     "en": "The 30-video calendar and three-stage monetisation for filming and posting alone",
     "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化",
-    "cn": "一个人拍、一个人发，用30条日历把播放变成咨询的三阶段变现"
+    "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現"
    },
    "hook": {
     "kr": "이 책은 ‘잘 찍는 법’이 아니라 ‘30편을 끝내는 순서’를 다룬다.",
     "en": "This book is not about filming beautifully. It is about finishing thirty.",
     "jp": "この本は「きれいに撮る方法」ではなく「30本を終える順番」を扱います。",
-    "cn": "这本书不教“拍得好看”，只讲“走完三十条的顺序”。"
+    "cn": "這本書不教“拍得好看”，只講“走完三十條的順序”。"
    },
    "inside": {
     "kr": [
@@ -14349,9 +14349,9 @@ window.STORE = {
      "運用と収益化 — 指標三つ、三文の対応、三段階の収益化、30日判定。第3部は作ったものをお金と次の判断に変える四つです。"
     ],
     "cn": [
-     "策划 — 先定下三十条 — 系列、主题、前1.5秒、日历。第一部是开拍之前要完成的四件事。",
-     "制作 — 一次拍十条 — 拍摄设置、三句脚本、字幕与切点、批量拍摄。第二部是用更少时间留下更多的四件事。",
-     "运营与变现 — 三个指标、三句回复、三阶段变现、30天判定。第三部是把内容换成钱和下一步决定的四件事。"
+     "策劃 — 先定下三十條 — 系列、主題、前1.5秒、日曆。第一部是開拍之前要完成的四件事。",
+     "製作 — 一次拍十條 — 拍攝設定、三句指令碼、字幕與切點、批次拍攝。第二部是用更少時間留下更多的四件事。",
+     "運營與變現 — 三個指標、三句回覆、三階段變現、30天判定。第三部是把內容換成錢和下一步決定的四件事。"
     ]
    },
    "price": {
@@ -14364,7 +14364,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -14392,7 +14392,7 @@ window.STORE = {
     "kr": "PDF 40쪽 + EPUB",
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 页 ＋ EPUB"
+    "cn": "PDF 40 頁 ＋ EPUB"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -14425,35 +14425,35 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "why": {
     "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
     "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
     "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新书遵循同一条编辑原则：场景 → 原理 → 今天要用的话 → 常见错误 → 一行规则。不解释理论，而是写清周一早上先做什么。"
+    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
    },
    "who": {
     "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
     "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
     "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望读完之后真的会变的人。要的是流程，不是摘要。"
+    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -14475,23 +14475,23 @@ window.STORE = {
      "電子書籍"
     ],
     "cn": [
-     "新书",
+     "新書",
      "AI 工作流",
-     "习惯养成",
-     "电子书"
+     "習慣養成",
+     "電子書"
     ]
    },
    "seoTitle": {
     "kr": "1인 사업자 숏폼 제작·수익화 30일 | 릴스 30일 · 1인 사업자 마케팅",
     "en": "Shortform for Solo Business: 30 Days | short-form video · reels content plan",
     "jp": "ひとり屋のショート動画 制作・収益化30日 | 新刊 · AI仕事術",
-    "cn": "一人企业的短视频制作与变现30天 | 新书 · AI 工作流"
+    "cn": "一人企業的短影片製作與變現30天 | 新書 · AI 工作流"
    },
    "seoDesc": {
     "kr": "혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화 — 숏폼 제작 · 릴스 30일 · 1인 사업자 마케팅. SoloBiz Tools.",
     "en": "The 30-video calendar and three-stage monetisation for filming and posting alone — short-form video · reels content plan · shortform marketing. SoloBiz Tools.",
     "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "一个人拍、一个人发，用30条日历把播放变成咨询的三阶段变现 — 新书 · AI 工作流 · 习惯养成. SoloBiz Tools."
+    "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/shortform-ops-kr-card.webp",
@@ -14529,7 +14529,7 @@ window.STORE = {
     "kr": "신작 베스트",
     "en": "New & Bestselling",
     "jp": "新作ベスト",
-    "cn": "新品·畅销"
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
@@ -14549,19 +14549,19 @@ window.STORE = {
     "kr": "AI 글쓰기로 월 100만 원 만드는 30일 파이프라인",
     "en": "The 30-Day AI Writing Income Pipeline",
     "jp": "AIライティングで月10万円をつくる30日パイプライン",
-    "cn": "AI写作月入过万的30天流水线"
+    "cn": "AI寫作月入過萬的30天流水線"
    },
    "sub": {
     "kr": "글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분",
     "en": "Sequence beats talent — from picking a topic to your first sale, 90 minutes a day",
     "jp": "才能より順番 — テーマ選びから初販売まで、1日90分",
-    "cn": "靠顺序不靠文笔——从选题到第一笔订单，每天90分钟"
+    "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘"
    },
    "hook": {
     "kr": "글재주 없이도 'AI에게 시키는 순서'만 갖추면 원고가 상품이 됩니다.",
     "en": "You do not need talent. You need a repeatable pipeline that turns prompts into paid pages.",
     "jp": "文章力はいりません。「AIに指示する順番」さえ決まれば、原稿は商品になります。",
-    "cn": "不需要文笔，只需要一套把提示词变成稿费的顺序。"
+    "cn": "不需要文筆，只需要一套把提示詞變成稿費的順序。"
    },
    "inside": {
     "kr": [
@@ -14636,24 +14636,24 @@ window.STORE = {
      "AI 記事作成"
     ],
     "cn": [
-     "AI写作兼职",
-     "ChatGPT赚钱",
-     "公众号变现",
-     "小红书文案",
-     "AI写作副业"
+     "AI寫作兼職",
+     "ChatGPT賺錢",
+     "公眾號變現",
+     "小紅書文案",
+     "AI寫作副業"
     ]
    },
    "spec": {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -14672,25 +14672,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -14715,24 +14715,24 @@ window.STORE = {
      "AI 記事作成"
     ],
     "cn": [
-     "AI写作兼职",
-     "ChatGPT赚钱",
-     "公众号变现",
-     "小红书文案",
-     "AI写作副业"
+     "AI寫作兼職",
+     "ChatGPT賺錢",
+     "公眾號變現",
+     "小紅書文案",
+     "AI寫作副業"
     ]
    },
    "seoTitle": {
     "kr": "AI 글쓰기로 월 100만 원 만드는 30일 파이프라인 | AI 글쓰기 부업 · 챗GPT 수익화",
     "en": "The 30-Day AI Writing Income Pipeline | AI writing side hustle · ChatGPT passive income",
     "jp": "AIライティングで月10万円をつくる30日パイプライン | AI ライティング 副業 · ChatGPT 稼ぐ",
-    "cn": "AI写作月入过万的30天流水线 | AI写作兼职 · ChatGPT赚钱"
+    "cn": "AI寫作月入過萬的30天流水線 | AI寫作兼職 · ChatGPT賺錢"
    },
    "seoDesc": {
     "kr": "글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분 — AI 글쓰기 부업 · 챗GPT 수익화 · 블로그 자동화. SoloBiz Tools.",
     "en": "Sequence beats talent — from picking a topic to your first sale, 90 minutes a day — AI writing side hustle · ChatGPT passive income · newsletter monetization. SoloBiz Tools.",
     "jp": "才能より順番 — テーマ選びから初販売まで、1日90分 — AI ライティング 副業 · ChatGPT 稼ぐ · ブログ 自動化. SoloBiz Tools.",
-    "cn": "靠顺序不靠文笔——从选题到第一笔订单，每天90分钟 — AI写作兼职 · ChatGPT赚钱 · 公众号变现. SoloBiz Tools."
+    "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 — AI寫作兼職 · ChatGPT賺錢 · 公眾號變現. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/ai-writing-income-kr-card.webp",
@@ -14770,7 +14770,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "book"
@@ -14790,19 +14790,19 @@ window.STORE = {
     "kr": "엑셀·구글시트 실무 함수·자동화 30",
     "en": "Excel & Google Sheets: 30 Formulas That Do the Work",
     "jp": "エクセル・スプレッドシート 仕事で使う関数・自動化30",
-    "cn": "Excel与在线表格：30个真正省时间的函数与自动化"
+    "cn": "Excel與線上表格：30個真正省時間的函式與自動化"
    },
    "sub": {
     "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차",
     "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them",
     "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順",
-    "cn": "半天的月报压缩到三分钟——可直接套用的30个函数与自动化流程"
+    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程"
    },
    "hook": {
     "kr": "매달 반나절 걸리던 집계를 3분으로. 복사해서 바로 쓰는 함수 30개와 자동화 절차.",
     "en": "The half-day monthly report becomes three minutes. Thirty formulas you can paste, with the logic explained.",
     "jp": "半日かかっていた集計が3分に。コピペで使える関数30個と自動化の手順。",
-    "cn": "把半天的月报压缩到三分钟，30个可直接套用的函数与自动化流程。"
+    "cn": "把半天的月報壓縮到三分鐘，30個可直接套用的函式與自動化流程。"
    },
    "inside": {
     "kr": [
@@ -14877,10 +14877,10 @@ window.STORE = {
      "業務効率化"
     ],
     "cn": [
-     "Excel函数大全",
-     "表格自动化",
+     "Excel函式大全",
+     "表格自動化",
      "VLOOKUP用法",
-     "办公效率",
+     "辦公效率",
      "Excel教程"
     ]
    },
@@ -14888,13 +14888,13 @@ window.STORE = {
     "kr": "PDF 37쪽 + EPUB",
     "en": "PDF 37 pages + EPUB",
     "jp": "PDF 37ページ ＋ EPUB",
-    "cn": "PDF 37 页 ＋ EPUB"
+    "cn": "PDF 37 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -14913,25 +14913,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -14956,10 +14956,10 @@ window.STORE = {
      "業務効率化"
     ],
     "cn": [
-     "Excel函数大全",
-     "表格自动化",
+     "Excel函式大全",
+     "表格自動化",
      "VLOOKUP用法",
-     "办公效率",
+     "辦公效率",
      "Excel教程"
     ]
    },
@@ -14967,13 +14967,13 @@ window.STORE = {
     "kr": "엑셀·구글시트 실무 함수·자동화 30 | 엑셀 함수 정리 · 구글시트 자동화",
     "en": "Excel & Google Sheets: 30 Formulas That Do the Work | excel formulas cheat sheet · google sheets automation",
     "jp": "エクセル・スプレッドシート 仕事で使う関数・自動化30 | エクセル 関数 一覧 · スプレッドシート 自動化",
-    "cn": "Excel与在线表格：30个真正省时间的函数与自动化 | Excel函数大全 · 表格自动化"
+    "cn": "Excel與線上表格：30個真正省時間的函式與自動化 | Excel函式大全 · 表格自動化"
    },
    "seoDesc": {
     "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차 — 엑셀 함수 정리 · 구글시트 자동화 · 엑셀 배우기. SoloBiz Tools.",
     "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them — excel formulas cheat sheet · google sheets automation · spreadsheet templates. SoloBiz Tools.",
     "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順 — エクセル 関数 一覧 · スプレッドシート 自動化 · Excel 時短. SoloBiz Tools.",
-    "cn": "半天的月报压缩到三分钟——可直接套用的30个函数与自动化流程 — Excel函数大全 · 表格自动化 · VLOOKUP用法. SoloBiz Tools."
+    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程 — Excel函式大全 · 表格自動化 · VLOOKUP用法. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/sheet-automation-30-kr-card.webp",
@@ -15011,7 +15011,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "deal",
@@ -15032,19 +15032,19 @@ window.STORE = {
     "kr": "스마트폰 사진·릴스 보정 25 — 감성 촬영에서 업로드까지",
     "en": "Phone Photo & Reels Fixes: 25 Recipes from Shot to Upload",
     "jp": "スマホ写真・リール補正25 — 撮影から投稿まで",
-    "cn": "手机摄影与短视频修图25例：从拍到发"
+    "cn": "手機攝影與短影片修圖25例：從拍到發"
    },
    "sub": {
     "kr": "장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방",
     "en": "No camera, no studio — light, framing, colour, editing and upload in 25 fixes",
     "jp": "機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方",
-    "cn": "不用相机和影棚——光、构图、色彩、剪辑、发布，25个方法"
+    "cn": "不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法"
    },
    "hook": {
     "kr": "장비 없이, 폰 하나로. 카페·음식·사람·제품을 '팔리는 사진'으로 만드는 25가지 처방.",
     "en": "No camera, no studio. Twenty-five fixes that turn phone snapshots into photos people stop for.",
     "jp": "機材はいらない。スマホ1台で「止まって見られる写真」をつくる25の処方。",
-    "cn": "不用相机和影棚，25个方法让手机照片变成让人停下滑动的画面。"
+    "cn": "不用相機和影棚，25個方法讓手機照片變成讓人停下滑動的畫面。"
    },
    "inside": {
     "kr": [
@@ -15119,24 +15119,24 @@ window.STORE = {
      "Instagram 写真"
     ],
     "cn": [
-     "手机拍照技巧",
-     "短视频剪辑",
-     "修图app",
-     "商品拍摄",
-     "小红书图片"
+     "手機拍照技巧",
+     "短影片剪輯",
+     "修圖app",
+     "商品拍攝",
+     "小紅書圖片"
     ]
    },
    "spec": {
     "kr": "PDF 34쪽 + EPUB",
     "en": "PDF 34 pages + EPUB",
     "jp": "PDF 34ページ ＋ EPUB",
-    "cn": "PDF 34 页 ＋ EPUB"
+    "cn": "PDF 34 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩5,900",
@@ -15155,25 +15155,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -15199,24 +15199,24 @@ window.STORE = {
      "スマホ写真・リール補正25"
     ],
     "cn": [
-     "手机拍照技巧",
-     "短视频剪辑",
-     "修图app",
-     "商品拍摄",
-     "小红书图片"
+     "手機拍照技巧",
+     "短影片剪輯",
+     "修圖app",
+     "商品拍攝",
+     "小紅書圖片"
     ]
    },
    "seoTitle": {
     "kr": "스마트폰 사진·릴스 보정 25 — 감성 촬영에서 업로드까지 | 스마트폰 사진 잘 찍는 법 · 릴스 편집",
     "en": "Phone Photo & Reels Fixes: 25 Recipes from Shot to Upload | iphone photography tips · reels editing",
     "jp": "スマホ写真・リール補正25 — 撮影から投稿まで | スマホ 写真 撮り方 · リール 編集",
-    "cn": "手机摄影与短视频修图25例：从拍到发 | 手机拍照技巧 · 短视频剪辑"
+    "cn": "手機攝影與短影片修圖25例：從拍到發 | 手機拍照技巧 · 短影片剪輯"
    },
    "seoDesc": {
     "kr": "장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 — 스마트폰 사진 잘 찍는 법 · 릴스 편집 · 사진 보정 앱. SoloBiz Tools.",
     "en": "No camera, no studio — light, framing, colour, editing and upload in 25 fixes — iphone photography tips · reels editing · lightroom mobile presets. SoloBiz Tools.",
     "jp": "機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 — スマホ 写真 撮り方 · リール 編集 · 写真 加工 アプリ. SoloBiz Tools.",
-    "cn": "不用相机和影棚——光、构图、色彩、剪辑、发布，25个方法 — 手机拍照技巧 · 短视频剪辑 · 修图app. SoloBiz Tools."
+    "cn": "不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/phone-photo-reels-kr-card.webp",
@@ -15254,7 +15254,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "deal",
@@ -15275,19 +15275,19 @@ window.STORE = {
     "kr": "혈액검사 수치 해독 가이드",
     "en": "Reading Your Blood Test: A 30-Minute Guide to Lab Results",
     "jp": "血液検査の数値を読み解く — 健診結果を30分で理解する",
-    "cn": "看懂体检报告：30分钟读懂血液指标"
+    "cn": "看懂體檢報告：30分鐘讀懂血液指標"
    },
    "sub": {
     "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호",
     "en": "What each number means, what the reference range is, and when a value needs a doctor this week",
     "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で",
-    "cn": "每个数字什么意思、正常范围到哪、哪种情况这周就该去医院"
+    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院"
    },
    "hook": {
     "kr": "결과표의 숫자가 무슨 말인지, 어디까지가 정상이고 언제 병원에 가야 하는지 30분에 정리합니다.",
     "en": "What each number means, what the normal range really is, and when a value needs a doctor this week.",
     "jp": "結果表の数字が何を意味するのか、どこまでが正常で、いつ病院へ行くべきかを30分で。",
-    "cn": "每个数字是什么意思、正常范围到哪里、哪种情况这周就该去医院。"
+    "cn": "每個數字是什麼意思、正常範圍到哪裡、哪種情況這周就該去醫院。"
    },
    "inside": {
     "kr": [
@@ -15362,24 +15362,24 @@ window.STORE = {
      "血糖値 正常値"
     ],
     "cn": [
-     "血常规指标解读",
-     "体检报告怎么看",
-     "胆固醇正常值",
-     "肝功能指标",
-     "血糖标准"
+     "血常規指標解讀",
+     "體檢報告怎麼看",
+     "膽固醇正常值",
+     "肝功能指標",
+     "血糖標準"
     ]
    },
    "spec": {
     "kr": "PDF 34쪽 + EPUB",
     "en": "PDF 34 pages + EPUB",
     "jp": "PDF 34ページ ＋ EPUB",
-    "cn": "PDF 34 页 ＋ EPUB"
+    "cn": "PDF 34 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -15398,25 +15398,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -15442,24 +15442,24 @@ window.STORE = {
      "血液検査の数値を読み解く"
     ],
     "cn": [
-     "血常规指标解读",
-     "体检报告怎么看",
-     "胆固醇正常值",
-     "肝功能指标",
-     "血糖标准"
+     "血常規指標解讀",
+     "體檢報告怎麼看",
+     "膽固醇正常值",
+     "肝功能指標",
+     "血糖標準"
     ]
    },
    "seoTitle": {
     "kr": "혈액검사 수치 해독 가이드 | 혈액검사 수치 보는법 · 건강검진 결과 해석",
     "en": "Reading Your Blood Test: A 30-Minute Guide to Lab Results | blood test results explained · cholesterol numbers",
     "jp": "血液検査の数値を読み解く — 健診結果を30分で理解する | 血液検査 数値 見方 · 健康診断 結果 見方",
-    "cn": "看懂体检报告：30分钟读懂血液指标 | 血常规指标解读 · 体检报告怎么看"
+    "cn": "看懂體檢報告：30分鐘讀懂血液指標 | 血常規指標解讀 · 體檢報告怎麼看"
    },
    "seoDesc": {
     "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호 — 혈액검사 수치 보는법 · 건강검진 결과 해석 · 콜레스테롤 수치. SoloBiz Tools.",
     "en": "What each number means, what the reference range is, and when a value needs a doctor this week — blood test results explained · cholesterol numbers · liver enzymes high. SoloBiz Tools.",
     "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で — 血液検査 数値 見方 · 健康診断 結果 見方 · コレステロール 基準値. SoloBiz Tools.",
-    "cn": "每个数字什么意思、正常范围到哪、哪种情况这周就该去医院 — 血常规指标解读 · 体检报告怎么看 · 胆固醇正常值. SoloBiz Tools."
+    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院 — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/blood-test-decoder-kr-card.webp",
@@ -15497,7 +15497,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "book"
@@ -15517,19 +15517,19 @@ window.STORE = {
     "kr": "만성 피로·번아웃 21일 리셋",
     "en": "The 21-Day Burnout & Fatigue Reset",
     "jp": "慢性疲労・バーンアウト 21日リセット",
-    "cn": "慢性疲劳与倦怠21天重置"
+    "cn": "慢性疲勞與倦怠21天重置"
    },
    "sub": {
     "kr": "잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일",
     "en": "Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days",
     "jp": "睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間",
-    "cn": "睡再多也缓不过来 —— 21天，每天改一个恢复顺序"
+    "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序"
    },
    "hook": {
     "kr": "잠을 늘려도 안 풀리는 피로는 '회복 순서'가 틀어져 있습니다. 21일 동안 하루 하나씩.",
     "en": "Sleeping more did not fix it, because recovery is a sequence. One change a day for twenty-one days.",
     "jp": "睡眠を増やしても取れない疲れは「回復の順番」が崩れているから。1日1つ、21日間。",
-    "cn": "睡再多也缓不过来，是因为恢复的顺序错了。21天，每天只改一件事。"
+    "cn": "睡再多也緩不過來，是因為恢復的順序錯了。21天，每天只改一件事。"
    },
    "inside": {
     "kr": [
@@ -15548,9 +15548,9 @@ window.STORE = {
      "もう崩れないために — 仕事とエネルギーの境界、バーンアウトのサインと復帰の順番、21日後の維持ルーティン。"
     ],
     "cn": [
-     "为什么恢复不了 — 不是睡眠而是顺序、精力的四个桶、早晨最初的90分钟。",
-     "21天重置 — 第1周固定起床时间，第2周换燃料（饮食、咖啡因、水），第3周建立节律与边界。",
-     "不再垮掉 — 工作与精力的边界、倦怠信号与恢复顺序、21天之后的维持习惯。"
+     "為什麼恢復不了 — 不是睡眠而是順序、精力的四個桶、早晨最初的90分鐘。",
+     "21天重置 — 第1周固定起床時間，第2周換燃料（飲食、咖啡因、水），第3周建立節律與邊界。",
+     "不再垮掉 — 工作與精力的邊界、倦怠訊號與恢復順序、21天之後的維持習慣。"
     ]
    },
    "price": {
@@ -15604,24 +15604,24 @@ window.STORE = {
      "疲労回復"
     ],
     "cn": [
-     "慢性疲劳恢复",
-     "职业倦怠",
-     "早上起不来",
+     "慢性疲勞恢復",
+     "職業倦怠",
+     "早上起不來",
      "精力管理",
-     "上班族疲劳"
+     "上班族疲勞"
     ]
    },
    "spec": {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -15640,25 +15640,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -15683,25 +15683,25 @@ window.STORE = {
      "疲労回復"
     ],
     "cn": [
-     "慢性疲劳恢复",
-     "职业倦怠",
-     "早上起不来",
+     "慢性疲勞恢復",
+     "職業倦怠",
+     "早上起不來",
      "精力管理",
-     "上班族疲劳",
-     "慢性疲劳与倦怠21天重置"
+     "上班族疲勞",
+     "慢性疲勞與倦怠21天重置"
     ]
    },
    "seoTitle": {
     "kr": "만성 피로·번아웃 21일 리셋 | 만성 피로 회복 · 번아웃 증후군",
     "en": "The 21-Day Burnout & Fatigue Reset | burnout recovery · chronic fatigue",
     "jp": "慢性疲労・バーンアウト 21日リセット | 疲れが取れない · バーンアウト 回復",
-    "cn": "慢性疲劳与倦怠21天重置 | 慢性疲劳恢复 · 职业倦怠"
+    "cn": "慢性疲勞與倦怠21天重置 | 慢性疲勞恢復 · 職業倦怠"
    },
    "seoDesc": {
     "kr": "잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일 — 만성 피로 회복 · 번아웃 증후군 · 아침에 일어나기. SoloBiz Tools.",
     "en": "Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days — burnout recovery · chronic fatigue · energy management. SoloBiz Tools.",
     "jp": "睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間 — 疲れが取れない · バーンアウト 回復 · 朝 起きられない. SoloBiz Tools.",
-    "cn": "睡再多也缓不过来 —— 21天，每天改一个恢复顺序 — 慢性疲劳恢复 · 职业倦怠 · 早上起不来. SoloBiz Tools."
+    "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序 — 慢性疲勞恢復 · 職業倦怠 · 早上起不來. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/burnout-reset-21-kr-card.webp",
@@ -15739,7 +15739,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "deal",
@@ -15760,19 +15760,19 @@ window.STORE = {
     "kr": "15분 밀프렙 30 — 1인 가구·맞벌이 장보기부터 담기까지",
     "en": "15-Minute Meal Prep: 30 Sets, Shopping List Included",
     "jp": "15分ミールプレップ30 — 買い物から詰めるまで",
-    "cn": "15分钟备餐30套：从采购到装盒"
+    "cn": "15分鐘備餐30套：從採購到裝盒"
    },
    "sub": {
     "kr": "일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트",
     "en": "Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you",
     "jp": "日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット",
-    "cn": "周日90分钟，换来工作日晚饭15分钟 —— 从采购、备菜到装盒全流程，30套照做"
+    "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做"
    },
    "hook": {
     "kr": "일요일 90분으로 평일 저녁 15분. 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트.",
     "en": "Ninety minutes on Sunday buys fifteen-minute weeknights. Thirty sets with the shopping list done for you.",
     "jp": "日曜の90分で平日の夜が15分に。買い物・下ごしらえ・詰める順までそのまま真似できる30セット。",
-    "cn": "周日90分钟，换来工作日晚饭15分钟。30套连购物清单都替你列好。"
+    "cn": "週日90分鐘，換來工作日晚飯15分鐘。30套連購物清單都替你列好。"
    },
    "inside": {
     "kr": [
@@ -15791,9 +15791,9 @@ window.STORE = {
      "回す — 残り材料と週次ローテーション、食費の家計簿、崩れた週の立て直しと30日運用表。"
     ],
     "cn": [
-     "先设计 — 周日90分钟的分工、三段采购单与预算、安全装盒与解冻原则。",
-     "15分钟的30套 — 炒菜盖饭10套、汤锅面类10套、小菜沙拉便当10套。",
-     "让它转起来 — 剩食材的一周轮换、伙食账本、垮掉一周的恢复和30天运营表。"
+     "先設計 — 週日90分鐘的分工、三段採購單與預算、安全裝盒與解凍原則。",
+     "15分鐘的30套 — 炒菜蓋飯10套、湯鍋面類10套、小菜沙拉便當10套。",
+     "讓它轉起來 — 剩食材的一週輪換、伙食帳本、垮掉一週的恢復和30天運營表。"
     ]
    },
    "price": {
@@ -15847,24 +15847,24 @@ window.STORE = {
      "時短 料理"
     ],
     "cn": [
-     "备餐食谱",
+     "備餐食譜",
      "一人食",
      "上班族晚餐",
-     "采购清单",
-     "省钱做饭"
+     "採購清單",
+     "省錢做飯"
     ]
    },
    "spec": {
     "kr": "PDF 38쪽 + EPUB",
     "en": "PDF 38 pages + EPUB",
     "jp": "PDF 38ページ ＋ EPUB",
-    "cn": "PDF 38 页 ＋ EPUB"
+    "cn": "PDF 38 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩5,900",
@@ -15883,25 +15883,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -15927,24 +15927,24 @@ window.STORE = {
      "15分ミールプレップ30"
     ],
     "cn": [
-     "备餐食谱",
+     "備餐食譜",
      "一人食",
      "上班族晚餐",
-     "采购清单",
-     "省钱做饭"
+     "採購清單",
+     "省錢做飯"
     ]
    },
    "seoTitle": {
     "kr": "15분 밀프렙 30 — 1인 가구·맞벌이 장보기부터 담기까지 | 1인가구 반찬 · 간단한 저녁",
     "en": "15-Minute Meal Prep: 30 Sets, Shopping List Included | meal prep for one · weekly meal plan",
     "jp": "15分ミールプレップ30 — 買い物から詰めるまで | 作り置き レシピ · ひとり暮らし ごはん",
-    "cn": "15分钟备餐30套：从采购到装盒 | 备餐食谱 · 一人食"
+    "cn": "15分鐘備餐30套：從採購到裝盒 | 備餐食譜 · 一人食"
    },
    "seoDesc": {
     "kr": "일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트 — 밀프렙 · 1인가구 반찬 · 간단한 저녁. SoloBiz Tools.",
     "en": "Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you — meal prep for one · weekly meal plan · quick dinner. SoloBiz Tools.",
     "jp": "日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット — ミールプレップ · 作り置き レシピ · ひとり暮らし ごはん. SoloBiz Tools.",
-    "cn": "周日90分钟，换来工作日晚饭15分钟 —— 从采购、备菜到装盒全流程，30套照做 — 备餐食谱 · 一人食 · 上班族晚餐. SoloBiz Tools."
+    "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做 — 備餐食譜 · 一人食 · 上班族晚餐. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/meal-prep-15-kr-card.webp",
@@ -15982,7 +15982,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "deal",
@@ -16003,19 +16003,19 @@ window.STORE = {
     "kr": "홈베이킹 실패 없는 황금레시피 25",
     "en": "Home Baking Without Failures: 25 Recipes That Explain Why",
     "jp": "失敗しないホームベーキング黄金レシピ25",
-    "cn": "零失败家庭烘焙黄金配方25款"
+    "cn": "零失敗家庭烘焙黃金配方25款"
    },
    "sub": {
     "kr": "왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피",
     "en": "Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order",
     "jp": "なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ",
-    "cn": "为什么每次都干裂掉渣？把温度、水分、搅拌顺序讲清楚的25个配方"
+    "cn": "為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方"
    },
    "hook": {
     "kr": "왜 매번 퍼석하고 갈라질까. 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피.",
     "en": "Why it crumbles every time, and the twenty-five recipes that fix the cause instead of the symptom.",
     "jp": "なぜ毎回ぼそぼそ、ひび割れるのか。温度・水分・混ぜる順の理由まで書いた25レシピ。",
-    "cn": "为什么每次都干裂掉渣？把温度、水分、搅拌顺序讲清楚的25个配方。"
+    "cn": "為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方。"
    },
    "inside": {
     "kr": [
@@ -16034,9 +16034,9 @@ window.STORE = {
      "焼いて、贈って、売る — 失敗診断チャート、包装・保存・ギフト、小資本のおうちカフェ販売の原価と決まり。"
     ],
     "cn": [
-     "抓住失败的原因 — 称量、温度、水量三个变量；烤箱温度校准与预热；搅拌顺序与静置。",
-     "25个黄金配方 — 饼干8、玛芬·司康·磅蛋糕9、吐司·小餐包·挞8。",
-     "烤好、送人、开卖 — 失败诊断表、包装保存送礼、小成本家庭咖啡馆售卖的成本与规定。"
+     "抓住失敗的原因 — 稱量、溫度、水量三個變數；烤箱溫度校準與預熱；攪拌順序與靜置。",
+     "25個黃金配方 — 餅乾8、瑪芬·司康·磅蛋糕9、吐司·小餐包·撻8。",
+     "烤好、送人、開賣 — 失敗診斷表、包裝儲存送禮、小成本家庭咖啡館售賣的成本與規定。"
     ]
    },
    "price": {
@@ -16091,23 +16091,23 @@ window.STORE = {
     ],
     "cn": [
      "家庭烘焙",
-     "饼干配方",
-     "烘焙失败原因",
-     "家庭咖啡馆",
-     "小成本创业"
+     "餅乾配方",
+     "烘焙失敗原因",
+     "家庭咖啡館",
+     "小成本創業"
     ]
    },
    "spec": {
     "kr": "PDF 37쪽 + EPUB",
     "en": "PDF 37 pages + EPUB",
     "jp": "PDF 37ページ ＋ EPUB",
-    "cn": "PDF 37 页 ＋ EPUB"
+    "cn": "PDF 37 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩5,900",
@@ -16126,25 +16126,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -16170,24 +16170,24 @@ window.STORE = {
     ],
     "cn": [
      "家庭烘焙",
-     "饼干配方",
-     "烘焙失败原因",
-     "家庭咖啡馆",
-     "小成本创业",
-     "零失败家庭烘焙黄金配方25款"
+     "餅乾配方",
+     "烘焙失敗原因",
+     "家庭咖啡館",
+     "小成本創業",
+     "零失敗家庭烘焙黃金配方25款"
     ]
    },
    "seoTitle": {
     "kr": "홈베이킹 실패 없는 황금레시피 25 | 쿠키 레시피 · 베이킹 실패 이유",
     "en": "Home Baking Without Failures: 25 Recipes That Explain Why | home baking recipes · cookie recipe",
     "jp": "失敗しないホームベーキング黄金レシピ25 | お菓子 レシピ · クッキー 作り方",
-    "cn": "零失败家庭烘焙黄金配方25款 | 饼干配方 · 烘焙失败原因"
+    "cn": "零失敗家庭烘焙黃金配方25款 | 餅乾配方 · 烘焙失敗原因"
    },
    "seoDesc": {
     "kr": "왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. SoloBiz Tools.",
     "en": "Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order — home baking recipes · cookie recipe · why did my cake fail. SoloBiz Tools.",
     "jp": "なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ — お菓子 レシピ · クッキー 作り方 · ベイキング 失敗. SoloBiz Tools.",
-    "cn": "为什么每次都干裂掉渣？把温度、水分、搅拌顺序讲清楚的25个配方 — 家庭烘焙 · 饼干配方 · 烘焙失败原因. SoloBiz Tools."
+    "cn": "為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/home-baking-25-kr-card.webp",
@@ -16225,7 +16225,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "deal",
@@ -16246,19 +16246,19 @@ window.STORE = {
     "kr": "부부·가족 갈등 없이 말하는 대화 기술 24",
     "en": "24 Ways to Talk Without a Family Fight",
     "jp": "夫婦・家族がぶつからない会話術24",
-    "cn": "夫妻与家人不吵架的24个说话方式"
+    "cn": "夫妻與家人不吵架的24個說話方式"
    },
    "sub": {
     "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례",
     "en": "The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them",
     "jp": "同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例",
-    "cn": "同一句话换个顺序就不再是争吵 —— 24个可直接套用的说法与失败案例"
+    "cn": "同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例"
    },
    "hook": {
     "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다. 그대로 쓰는 문장 24개와 실패 사례.",
     "en": "The same words in a different order stop being a fight. Twenty-four scripts and the mistakes beside them.",
     "jp": "同じ言葉でも順番を変えれば喧嘩になりません。そのまま使える24の言い方と失敗例。",
-    "cn": "同一句话换个顺序就不再是争吵，24个可直接套用的说法与失败案例。"
+    "cn": "同一句話換個順序就不再是爭吵，24個可直接套用的說法與失敗案例。"
    },
    "inside": {
     "kr": [
@@ -16277,9 +16277,9 @@ window.STORE = {
      "続ける — よい謝罪の5要素、週1回20分の家族会議、30日の会話ルーティン。"
     ],
     "cn": [
-     "为什么会吵起来 — 一句话的四步顺序、分清感受与事实、倾听三步。",
-     "24个可直接用的话术 — 夫妻8、亲子8、大家庭·钱·家务8。",
-     "维持下去 — 好道歉的五要素、每周20分钟家庭会议、30天对话习惯。"
+     "為什麼會吵起來 — 一句話的四步順序、分清感受與事實、傾聽三步。",
+     "24個可直接用的話術 — 夫妻8、親子8、大家庭·錢·家務8。",
+     "維持下去 — 好道歉的五要素、每週20分鐘家庭會議、30天對話習慣。"
     ]
    },
    "price": {
@@ -16333,24 +16333,24 @@ window.STORE = {
      "親子 会話"
     ],
     "cn": [
-     "夫妻沟通",
+     "夫妻溝通",
      "家庭矛盾",
-     "吵架怎么办",
-     "非暴力沟通",
-     "亲子对话"
+     "吵架怎麼辦",
+     "非暴力溝通",
+     "親子對話"
     ]
    },
    "spec": {
     "kr": "PDF 37쪽 + EPUB",
     "en": "PDF 37 pages + EPUB",
     "jp": "PDF 37ページ ＋ EPUB",
-    "cn": "PDF 37 页 ＋ EPUB"
+    "cn": "PDF 37 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -16369,25 +16369,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -16412,24 +16412,24 @@ window.STORE = {
      "親子 会話"
     ],
     "cn": [
-     "夫妻沟通",
+     "夫妻溝通",
      "家庭矛盾",
-     "吵架怎么办",
-     "非暴力沟通",
-     "亲子对话"
+     "吵架怎麼辦",
+     "非暴力溝通",
+     "親子對話"
     ]
    },
    "seoTitle": {
     "kr": "부부·가족 갈등 없이 말하는 대화 기술 24 | 부부 대화법 · 가족 갈등 해결",
     "en": "24 Ways to Talk Without a Family Fight | couples communication · family conflict",
     "jp": "夫婦・家族がぶつからない会話術24 | 夫婦 会話 · 家族 喧嘩",
-    "cn": "夫妻与家人不吵架的24个说话方式 | 夫妻沟通 · 家庭矛盾"
+    "cn": "夫妻與家人不吵架的24個說話方式 | 夫妻溝通 · 家庭矛盾"
    },
    "seoDesc": {
     "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례 — 부부 대화법 · 가족 갈등 해결 · 말다툼 줄이는 법. SoloBiz Tools.",
     "en": "The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them — couples communication · family conflict · how to stop arguing. SoloBiz Tools.",
     "jp": "同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例 — 夫婦 会話 · 家族 喧嘩 · 言い方 変える. SoloBiz Tools.",
-    "cn": "同一句话换个顺序就不再是争吵 —— 24个可直接套用的说法与失败案例 — 夫妻沟通 · 家庭矛盾 · 吵架怎么办. SoloBiz Tools."
+    "cn": "同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/family-talk-24-kr-card.webp",
@@ -16467,7 +16467,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "book"
@@ -16487,19 +16487,19 @@ window.STORE = {
     "kr": "월급 쪼개기 설계 — 비상금·고정비·연금 자동이체",
     "en": "Split Your Salary: Emergency Fund, Fixed Costs, Pension on Autopilot",
     "jp": "給料の分け方設計 — 生活防衛費・固定費・年金を自動化",
-    "cn": "工资分配设计：应急金、固定支出、养老自动扣款"
+    "cn": "工資分配設計：應急金、固定支出、養老自動扣款"
    },
    "sub": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영",
     "en": "Stop saving what is left and split what arrives — a five-account structure and twelve months of running it",
     "jp": "残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用",
-    "cn": "不是把剩下的钱存起来，而是钱一到账就先分开——五个账户的结构与12个月运营"
+    "cn": "不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營"
    },
    "hook": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 쪼개 두는 구조를 만듭니다. 계좌 5개 설계.",
     "en": "Stop saving what is left and split what arrives. A five-account structure you set once.",
     "jp": "残ったお金を貯めるのではなく、入った瞬間に分ける仕組みをつくります。5口座の設計。",
-    "cn": "不是把剩下的钱存起来，而是钱一到账就先分开。五个账户的结构。"
+    "cn": "不是把剩下的錢存起來，而是錢一到帳就先分開。五個帳戶的結構。"
    },
    "inside": {
     "kr": [
@@ -16518,9 +16518,9 @@ window.STORE = {
      "12か月の運用 — 月20分の点検、昇給・ボーナスの処理、1年の見直し。"
     ],
     "cn": [
-     "先搭结构 — 发薪日与五个账户、固定支出清单、三个月应急金。",
-     "比例与税 — 用自己的数字定比例、养老抵扣、卡与自动扣款的顺序。",
-     "12个月运营 — 每月二十分钟点检、加薪与奖金的处理、年度复盘与调整。"
+     "先搭結構 — 發薪日與五個帳戶、固定支出清單、三個月應急金。",
+     "比例與稅 — 用自己的數字定比例、養老抵扣、卡與自動扣款的順序。",
+     "12個月運營 — 每月二十分鐘點檢、加薪與獎金的處理、年度覆盤與調整。"
     ]
    },
    "price": {
@@ -16574,24 +16574,24 @@ window.STORE = {
      "口座 分け"
     ],
     "cn": [
-     "工资管理",
-     "应急金",
+     "工資管理",
+     "應急金",
      "固定支出",
-     "自动储蓄",
-     "存钱方法"
+     "自動儲蓄",
+     "存錢方法"
     ]
    },
    "spec": {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -16610,25 +16610,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -16654,25 +16654,25 @@ window.STORE = {
      "給料の分け方設計"
     ],
     "cn": [
-     "工资管理",
-     "应急金",
+     "工資管理",
+     "應急金",
      "固定支出",
-     "自动储蓄",
-     "存钱方法",
-     "工资分配设计：应急金"
+     "自動儲蓄",
+     "存錢方法",
+     "工資分配設計：應急金"
     ]
    },
    "seoTitle": {
     "kr": "월급 쪼개기 설계 — 비상금·고정비·연금 자동이체 | 월급 관리 · 비상금 만드는 법",
     "en": "Split Your Salary: Emergency Fund, Fixed Costs, Pension on Autopilot | budget by paycheck · cut fixed costs",
     "jp": "給料の分け方設計 — 生活防衛費・固定費・年金を自動化 | 給料 管理 · 固定費 見直し",
-    "cn": "工资分配设计：应急金、固定支出、养老自动扣款 | 工资管理 · 自动储蓄"
+    "cn": "工資分配設計：應急金、固定支出、養老自動扣款 | 工資管理 · 自動儲蓄"
    },
    "seoDesc": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. SoloBiz Tools.",
     "en": "Stop saving what is left and split what arrives — a five-account structure and twelve months of running it — budget by paycheck · emergency fund · cut fixed costs. SoloBiz Tools.",
     "jp": "残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用 — 給料 管理 · 生活防衛費 · 固定費 見直し. SoloBiz Tools.",
-    "cn": "不是把剩下的钱存起来，而是钱一到账就先分开——五个账户的结构与12个月运营 — 工资管理 · 应急金 · 固定支出. SoloBiz Tools."
+    "cn": "不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/salary-split-plan-kr-card.webp",
@@ -16710,7 +16710,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "money",
@@ -16731,19 +16731,19 @@ window.STORE = {
     "kr": "초보 ETF·배당주 적립식 투자 입문 25",
     "en": "First ETF & Dividend Investing: 25 Rules for Beginners",
     "jp": "はじめてのETF・配当株 積立投資25のルール",
-    "cn": "新手ETF与分红股定投入门25条"
+    "cn": "新手ETF與分紅股定投入門25條"
    },
    "sub": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의",
     "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words",
     "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で",
-    "cn": "买什么、买多少、什么时候买、什么时候什么都不做——25条判断标准，风险用大白话讲清"
+    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清"
    },
    "hook": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 팔지 모르겠는 사람을 위한 25개 판단 기준. 투자 유의 문구 포함.",
     "en": "What to buy, how much, and when to do nothing — twenty-five rules, with risk warnings in plain words.",
     "jp": "何を、いくら、いつ買っていつ何もしないか。判断の基準を25に絞りました。",
-    "cn": "买什么、买多少、什么时候什么都不做——25条判断标准，风险提示用大白话。"
+    "cn": "買什麼、買多少、什麼時候什麼都不做——25條判斷標準，風險提示用大白話。"
    },
    "inside": {
     "kr": [
@@ -16762,9 +16762,9 @@ window.STORE = {
      "配当・税金・記録 — 分配金と権利落ち、口座別の税金、10年の記録。"
     ],
     "cn": [
-     "开始前先定 — 四类账户、ETF的结构、预期收益与最大回撤。",
-     "25条判断标准 — 买什么（1~8）、买多少（9~17）、何时卖与何时停（18~25）。",
-     "分红·税·记录 — 分配与除息日、按账户区分的税、十年的记录。"
+     "開始前先定 — 四類帳戶、ETF的結構、預期收益與最大回撤。",
+     "25條判斷標準 — 買什麼（1~8）、買多少（9~17）、何時賣與何時停（18~25）。",
+     "分紅·稅·記錄 — 分配與除息日、按帳戶區分的稅、十年的記錄。"
     ]
    },
    "price": {
@@ -16818,24 +16818,24 @@ window.STORE = {
      "投資 始め方"
     ],
     "cn": [
-     "ETF入门",
-     "分红股",
+     "ETF入門",
+     "分紅股",
      "定投",
-     "指数基金",
-     "理财新手"
+     "指數基金",
+     "理財新手"
     ]
    },
    "spec": {
     "kr": "PDF 37쪽 + EPUB",
     "en": "PDF 37 pages + EPUB",
     "jp": "PDF 37ページ ＋ EPUB",
-    "cn": "PDF 37 页 ＋ EPUB"
+    "cn": "PDF 37 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩8,900",
@@ -16854,25 +16854,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -16897,24 +16897,24 @@ window.STORE = {
      "投資 始め方"
     ],
     "cn": [
-     "ETF入门",
-     "分红股",
+     "ETF入門",
+     "分紅股",
      "定投",
-     "指数基金",
-     "理财新手"
+     "指數基金",
+     "理財新手"
     ]
    },
    "seoTitle": {
     "kr": "초보 ETF·배당주 적립식 투자 입문 25 | ETF 투자 초보 · 배당주 추천",
     "en": "First ETF & Dividend Investing: 25 Rules for Beginners | ETF for beginners · dollar cost averaging",
     "jp": "はじめてのETF・配当株 積立投資25のルール | ETF 初心者 · インデックス投資",
-    "cn": "新手ETF与分红股定投入门25条 | ETF入门 · 指数基金"
+    "cn": "新手ETF與分紅股定投入門25條 | ETF入門 · 指數基金"
    },
    "seoDesc": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의 — ETF 투자 초보 · 배당주 추천 · 적립식 투자. SoloBiz Tools.",
     "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words — ETF for beginners · dividend investing · dollar cost averaging. SoloBiz Tools.",
     "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で — ETF 初心者 · 配当株 · 積立投資. SoloBiz Tools.",
-    "cn": "买什么、买多少、什么时候买、什么时候什么都不做——25条判断标准，风险用大白话讲清 — ETF入门 · 分红股 · 定投. SoloBiz Tools."
+    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清 — ETF入門 · 分紅股 · 定投. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/etf-dividend-start-kr-card.webp",
@@ -16952,7 +16952,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "money",
@@ -16973,19 +16973,19 @@ window.STORE = {
     "kr": "인스타·스레드 팔로워 0→1만 첫 30일",
     "en": "From 0 to 10K: Your First 30 Days on Instagram & Threads",
     "jp": "Instagram・Threads フォロワー0→1万 最初の30日",
-    "cn": "Instagram与Threads粉丝从0到1万的前30天"
+    "cn": "Instagram與Threads粉絲從0到1萬的前30天"
    },
    "sub": {
     "kr": "팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개",
     "en": "No bought followers — just what to post, in which order, and how to read the numbers",
     "jp": "フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30",
-    "cn": "不买粉丝，只定好前30天发什么、按什么顺序发、数字怎么看——30天日历与30个开头"
+    "cn": "不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭"
    },
    "hook": {
     "kr": "팔로워를 사지 않고, 첫 30일에 무엇을 어떤 순서로 올릴지 정해 드립니다.",
     "en": "No bought followers — just what to post in which order for thirty days, and how to read the numbers.",
     "jp": "フォロワーは買いません。最初の30日に何をどの順で投稿するかを決めます。",
-    "cn": "不买粉丝，只定好前30天发什么、按什么顺序发、数字怎么看。"
+    "cn": "不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看。"
    },
    "inside": {
     "kr": [
@@ -17004,9 +17004,9 @@ window.STORE = {
      "数字と継続 — 指標4つ、購入までの動線、60〜90日の整理。"
     ],
     "cn": [
-     "账号的基础 — 一句话定位、三个资料要素、前9条。",
-     "30天内容 — 每周4条的日历、30个开头、会被收藏的形式。",
-     "数字与持续 — 四个指标、购买路径、60~90天整理。"
+     "帳號的基礎 — 一句話定位、三個資料要素、前9條。",
+     "30天內容 — 每週4條的日曆、30個開頭、會被收藏的形式。",
+     "數字與持續 — 四個指標、購買路徑、60~90天整理。"
     ]
    },
    "price": {
@@ -17060,24 +17060,24 @@ window.STORE = {
      "投稿 ネタ"
     ],
     "cn": [
-     "Instagram涨粉",
-     "Threads运营",
-     "自然涨粉",
+     "Instagram漲粉",
+     "Threads運營",
+     "自然漲粉",
      "小店主社交",
-     "内容日历"
+     "內容日曆"
     ]
    },
    "spec": {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩8,900",
@@ -17096,25 +17096,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -17139,24 +17139,24 @@ window.STORE = {
      "投稿 ネタ"
     ],
     "cn": [
-     "Instagram涨粉",
-     "Threads运营",
-     "自然涨粉",
+     "Instagram漲粉",
+     "Threads運營",
+     "自然漲粉",
      "小店主社交",
-     "内容日历"
+     "內容日曆"
     ]
    },
    "seoTitle": {
     "kr": "인스타·스레드 팔로워 0→1만 첫 30일 | 인스타 팔로워 늘리기 · 스레드 마케팅",
     "en": "From 0 to 10K: Your First 30 Days on Instagram & Threads | instagram growth · threads marketing",
     "jp": "Instagram・Threads フォロワー0→1万 最初の30日 | インスタ フォロワー 増やす · Threads 運用",
-    "cn": "Instagram与Threads粉丝从0到1万的前30天 | Instagram涨粉 · Threads运营"
+    "cn": "Instagram與Threads粉絲從0到1萬的前30天 | Instagram漲粉 · Threads運營"
    },
    "seoDesc": {
     "kr": "팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 — 인스타 팔로워 늘리기 · 스레드 마케팅 · 인스타그램 운영. SoloBiz Tools.",
     "en": "No bought followers — just what to post, in which order, and how to read the numbers — instagram growth · threads marketing · grow followers organically. SoloBiz Tools.",
     "jp": "フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 — インスタ フォロワー 増やす · Threads 運用 · SNS 集客. SoloBiz Tools.",
-    "cn": "不买粉丝，只定好前30天发什么、按什么顺序发、数字怎么看——30天日历与30个开头 — Instagram涨粉 · Threads运营 · 自然涨粉. SoloBiz Tools."
+    "cn": "不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/sns-first-10k-kr-card.webp",
@@ -17194,7 +17194,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "book"
@@ -17214,19 +17214,19 @@ window.STORE = {
     "kr": "부모님 병원 동행·간병 실무 가이드",
     "en": "Caring for Aging Parents: Hospital, Nursing and Paperwork, Step by Step",
     "jp": "親の病院付き添い・介護の実務ガイド",
-    "cn": "陪父母看病与照护实务指南"
+    "cn": "陪父母看病與照護實務指南"
    },
    "sub": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지",
     "en": "The first admission, the surgery, the long-term care application — documents, order, and the exact words to use",
     "jp": "はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで",
-    "cn": "第一次住院、手术、护理申请：从材料到顺序，连在医院怎么开口都写好"
+    "cn": "第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好"
    },
    "hook": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로. 병원에서 바로 쓰는 대화 문장까지.",
     "en": "The first admission, the surgery, the long-term care application — documents, order and the words to use.",
     "jp": "はじめての入院・手術・要介護申請を、書類から順番に。病院でそのまま使える言い方も。",
-    "cn": "第一次住院、手术、护理申请：从材料到顺序，连在医院怎么开口都写好。"
+    "cn": "第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好。"
    },
    "inside": {
     "kr": [
@@ -17245,9 +17245,9 @@ window.STORE = {
      "長く続ける — 役割分担、親との対話、介護者の疲弊管理。"
     ],
     "cn": [
-     "突然住院时 — 紧急信号、陪诊第一天、照护方式选择。",
-     "材料与费用 — 护理评估、保险理赔、住院费与救助制度。",
-     "长期照护 — 分工、与父母的对话、照护者耗竭管理。"
+     "突然住院時 — 緊急訊號、陪診第一天、照護方式選擇。",
+     "材料與費用 — 護理評估、保險理賠、住院費與救助制度。",
+     "長期照護 — 分工、與父母的對話、照護者耗竭管理。"
     ]
    },
    "price": {
@@ -17302,23 +17302,23 @@ window.STORE = {
     ],
     "cn": [
      "陪父母看病",
-     "长期护理保险",
-     "照护清单",
-     "住院准备",
-     "老人护理"
+     "長期護理保險",
+     "照護清單",
+     "住院準備",
+     "老人護理"
     ]
    },
    "spec": {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩8,900",
@@ -17337,25 +17337,25 @@ window.STORE = {
     "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
     "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜索量最高的 12 个主题做成同一套格式：场景 → Before/After 对照表 → 原理 → 可直接套用的句子与公式 → 注意事项 → 一行规则，另有 5 个附录（一行规则·30 天日历·模板·清单·参考资料）。A4 PDF 与手机优化 EPUB，四种语言出版。"
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
     "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
     "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 开始副业的上班族、看不懂体检报告的人、想把工资拆开打理的职场新人、独自照顾父母就医的子女。"
+    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -17381,24 +17381,24 @@ window.STORE = {
     ],
     "cn": [
      "陪父母看病",
-     "长期护理保险",
-     "照护清单",
-     "住院准备",
-     "老人护理",
-     "陪父母看病与照护实务指南"
+     "長期護理保險",
+     "照護清單",
+     "住院準備",
+     "老人護理",
+     "陪父母看病與照護實務指南"
     ]
    },
    "seoTitle": {
     "kr": "부모님 병원 동행·간병 실무 가이드 | 간병 보험 신청 · 요양등급 신청",
     "en": "Caring for Aging Parents: Hospital, Nursing and Paperwork, Step by Step | aging parent care · hospital compan…",
     "jp": "親の病院付き添い・介護の実務ガイド | 親 入院 付き添い · 介護保険 申請",
-    "cn": "陪父母看病与照护实务指南 | 长期护理保险 · 照护清单"
+    "cn": "陪父母看病與照護實務指南 | 長期護理保險 · 照護清單"
    },
    "seoDesc": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. SoloBiz Tools.",
     "en": "The first admission, the surgery, the long-term care application — documents, order, and the exact words to use — aging parent care · hospital companion · long term care insurance. SoloBiz Tools.",
     "jp": "はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで — 親 入院 付き添い · 介護保険 申請 · 要介護認定. SoloBiz Tools.",
-    "cn": "第一次住院、手术、护理申请：从材料到顺序，连在医院怎么开口都写好 — 陪父母看病 · 长期护理保险 · 照护清单. SoloBiz Tools."
+    "cn": "第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/eldercare-guide-kr-card.webp",
@@ -17436,7 +17436,7 @@ window.STORE = {
     "kr": "고수요 신작 전자책",
     "en": "High-Demand E-Books",
     "jp": "高需要の新刊電子書籍",
-    "cn": "高需求新书"
+    "cn": "高需求新書"
    },
    "tabs": [
     "book"
@@ -17456,19 +17456,19 @@ window.STORE = {
     "kr": "카페 원가율·손익분기 계산 키트",
     "en": "Cafe Cost Ratio & Break-Even Calculator Kit",
     "jp": "カフェ原価率・損益分岐点 計算キット",
-    "cn": "咖啡店成本率·盈亏平衡计算工具包"
+    "cn": "咖啡店成本率·盈虧平衡計算工具包"
    },
    "sub": {
     "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
     "en": "From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes.",
     "jp": "1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。",
-    "cn": "从一杯的成本到今天要卖多少杯，输入数字三分钟出结果。"
+    "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。"
    },
    "hook": {
     "kr": "메뉴 하나의 원가부터 하루 손익분기 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
     "en": "From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes.",
     "jp": "1メニューの原価から今日の損益分岐の杯数まで、数字を入れるだけで3分。",
-    "cn": "从一杯的成本到今天要卖多少杯才不亏，输入数字三分钟出结果。"
+    "cn": "從一杯的成本到今天要賣多少杯才不虧，輸入數字三分鐘出結果。"
    },
    "inside": {
     "kr": [
@@ -17490,10 +17490,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 单品成本率与建议售价",
-     "② 每日盈亏平衡数量",
-     "③ 三个菜单对比",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 單品成本率與建議售價",
+     "② 每日盈虧平衡數量",
+     "③ 三個選單對比",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -17546,18 +17546,18 @@ window.STORE = {
      "開業 収支"
     ],
     "cn": [
-     "餐饮成本率",
-     "咖啡店利润",
-     "盈亏平衡点",
-     "菜单定价",
-     "开店测算"
+     "餐飲成本率",
+     "咖啡店利潤",
+     "盈虧平衡點",
+     "選單定價",
+     "開店測算"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "launch": true,
    "rank": 8,
@@ -17571,7 +17571,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "catKw": {
     "kr": [],
@@ -17583,25 +17583,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -17626,11 +17626,11 @@ window.STORE = {
      "開業 収支"
     ],
     "cn": [
-     "餐饮成本率",
-     "咖啡店利润",
-     "盈亏平衡点",
-     "菜单定价",
-     "开店测算",
+     "餐飲成本率",
+     "咖啡店利潤",
+     "盈虧平衡點",
+     "選單定價",
+     "開店測算",
      "咖啡店成本率"
     ]
    },
@@ -17638,13 +17638,13 @@ window.STORE = {
     "kr": "카페 원가율·손익분기 계산 키트 | 음식점 손익분기 · 메뉴 원가 계산",
     "en": "Cafe Cost Ratio & Break-Even Calculator Kit | restaurant food cost calculator · cafe margin",
     "jp": "カフェ原価率・損益分岐点 計算キット | 飲食店 原価率 · カフェ 利益計算",
-    "cn": "咖啡店成本率·盈亏平衡计算工具包 | 餐饮成本率 · 咖啡店利润"
+    "cn": "咖啡店成本率·盈虧平衡計算工具包 | 餐飲成本率 · 咖啡店利潤"
    },
    "seoDesc": {
     "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다. — 카페 원가율 · 음식점 손익분기 · 메뉴 원가 계산. SoloBiz Tools.",
     "en": "From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes. — restaurant food cost calculator · cafe margin · break even covers. SoloBiz Tools.",
     "jp": "1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。 — 飲食店 原価率 · カフェ 利益計算 · 損益分岐点. SoloBiz Tools.",
-    "cn": "从一杯的成本到今天要卖多少杯，输入数字三分钟出结果。 — 餐饮成本率 · 咖啡店利润 · 盈亏平衡点. SoloBiz Tools."
+    "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。 — 餐飲成本率 · 咖啡店利潤 · 盈虧平衡點. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/cafe-cost-kit-kr-card.webp",
@@ -17678,7 +17678,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit"
@@ -17698,19 +17698,19 @@ window.STORE = {
     "kr": "면접·연봉 협상 시뮬레이터 키트",
     "en": "Interview & Salary Negotiation Kit",
     "jp": "面接・年収交渉シミュレーターキット",
-    "cn": "面试与薪资谈判模拟工具包"
+    "cn": "面試與薪資談判模擬工具包"
    },
    "sub": {
     "kr": "총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다.",
     "en": "Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate.",
     "jp": "総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。",
-    "cn": "总包对比、回答自评、通勤时间价值——谈判前先把数字理清。"
+    "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。"
    },
    "hook": {
     "kr": "예상 질문 120개와 답변 골격, 연봉 숫자 계산까지 한 화면에서 연습합니다.",
     "en": "120 questions, answer skeletons and the salary arithmetic, rehearsed on one screen.",
     "jp": "想定質問120と回答の骨格、年収の計算まで1画面で練習できます。",
-    "cn": "120个问题、回答骨架和薪资计算，都在一个页面里练。"
+    "cn": "120個問題、回答骨架和薪資計算，都在一個頁面裡練。"
    },
    "inside": {
     "kr": [
@@ -17732,10 +17732,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 总包对比与回本月份",
-     "② 回答自评",
-     "③ 通勤时间的价值",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 總包對比與回本月份",
+     "② 回答自評",
+     "③ 通勤時間的價值",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -17788,24 +17788,24 @@ window.STORE = {
      "退職 理由"
     ],
     "cn": [
-     "面试常见问题",
-     "薪资谈判",
-     "自我介绍",
-     "跳槽准备",
-     "offer谈判"
+     "面試常見問題",
+     "薪資談判",
+     "自我介紹",
+     "跳槽準備",
+     "offer談判"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩8,900",
@@ -17824,25 +17824,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -17867,25 +17867,25 @@ window.STORE = {
      "退職 理由"
     ],
     "cn": [
-     "面试常见问题",
-     "薪资谈判",
-     "自我介绍",
-     "跳槽准备",
-     "offer谈判",
-     "面试与薪资谈判模拟工具包"
+     "面試常見問題",
+     "薪資談判",
+     "自我介紹",
+     "跳槽準備",
+     "offer談判",
+     "面試與薪資談判模擬工具包"
     ]
    },
    "seoTitle": {
     "kr": "면접·연봉 협상 시뮬레이터 키트 | 면접 예상질문 · 연봉 협상 방법",
     "en": "Interview & Salary Negotiation Kit | interview questions answers · salary negotiation script",
     "jp": "面接・年収交渉シミュレーターキット | 面接 質問 答え方 · 自己PR",
-    "cn": "面试与薪资谈判模拟工具包 | 面试常见问题 · 自我介绍"
+    "cn": "面試與薪資談判模擬工具包 | 面試常見問題 · 自我介紹"
    },
    "seoDesc": {
     "kr": "총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다. — 면접 예상질문 · 연봉 협상 방법 · 자기소개 스크립트. SoloBiz Tools.",
     "en": "Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate. — interview questions answers · salary negotiation script · tell me about yourself. SoloBiz Tools.",
     "jp": "総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。 — 面接 質問 答え方 · 年収交渉 · 自己PR. SoloBiz Tools.",
-    "cn": "总包对比、回答自评、通勤时间价值——谈判前先把数字理清。 — 面试常见问题 · 薪资谈判 · 自我介绍. SoloBiz Tools."
+    "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。 — 面試常見問題 · 薪資談判 · 自我介紹. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/job-interview-kit-kr-card.webp",
@@ -17919,7 +17919,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit"
@@ -17939,19 +17939,19 @@ window.STORE = {
     "kr": "반려동물 병원비·예방접종·급여 관리 키트",
     "en": "Pet Health, Vaccine and Food Kit",
     "jp": "ペットの通院費・ワクチン・フード管理キット",
-    "cn": "宠物医疗费、疫苗与喂食管理工具包"
+    "cn": "寵物醫療費、疫苗與餵食管理工具包"
    },
    "sub": {
     "kr": "몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다.",
     "en": "Enter the weight for a daily portion; enter the last vaccine date for the next one.",
     "jp": "体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。",
-    "cn": "输入体重就有每日喂食量，输入上次接种日就有下次时间。"
+    "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。"
    },
    "hook": {
     "kr": "접종일·심장사상충·급여량·병원비를 한 곳에. 몸무게만 넣으면 급여량이 나옵니다.",
     "en": "Vaccines, parasite dates, feeding amounts and vet bills in one place. Enter the weight, get the portion.",
     "jp": "ワクチン・ノミダニ・給与量・通院費を1か所に。体重を入れれば給与量が出ます。",
-    "cn": "疫苗、驱虫、喂食量、看病花销都放一处，输入体重就有喂食量。"
+    "cn": "疫苗、驅蟲、餵食量、看病花銷都放一處，輸入體重就有餵食量。"
    },
    "inside": {
     "kr": [
@@ -17973,10 +17973,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 每日喂食量",
-     "② 年度照护花费",
-     "③ 疫苗与复查时间",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 每日餵食量",
+     "② 年度照護花費",
+     "③ 疫苗與複查時間",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -18029,24 +18029,24 @@ window.STORE = {
      "ペット 健康管理"
     ],
     "cn": [
-     "狗狗疫苗时间表",
-     "宠物医疗费用",
-     "猫粮喂食量",
-     "宠物健康记录",
-     "养宠开销"
+     "狗狗疫苗時間表",
+     "寵物醫療費用",
+     "貓糧餵食量",
+     "寵物健康記錄",
+     "養寵開銷"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -18065,25 +18065,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -18108,25 +18108,25 @@ window.STORE = {
      "ペット 健康管理"
     ],
     "cn": [
-     "狗狗疫苗时间表",
-     "宠物医疗费用",
-     "猫粮喂食量",
-     "宠物健康记录",
-     "养宠开销",
-     "宠物医疗费"
+     "狗狗疫苗時間表",
+     "寵物醫療費用",
+     "貓糧餵食量",
+     "寵物健康記錄",
+     "養寵開銷",
+     "寵物醫療費"
     ]
    },
    "seoTitle": {
     "kr": "반려동물 병원비·예방접종·급여 관리 키트 | 강아지 예방접종 일정 · 사료 급여량",
     "en": "Pet Health, Vaccine and Food Kit | dog vaccination schedule · pet food portion calculator",
     "jp": "ペットの通院費・ワクチン・フード管理キット | 犬 ワクチン スケジュール · ペット 病院代",
-    "cn": "宠物医疗费、疫苗与喂食管理工具包 | 狗狗疫苗时间表 · 宠物医疗费用"
+    "cn": "寵物醫療費、疫苗與餵食管理工具包 | 狗狗疫苗時間表 · 寵物醫療費用"
    },
    "seoDesc": {
     "kr": "몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다. — 강아지 예방접종 일정 · 반려동물 병원비 · 사료 급여량. SoloBiz Tools.",
     "en": "Enter the weight for a daily portion; enter the last vaccine date for the next one. — dog vaccination schedule · pet food portion calculator · pet medical cost tracker. SoloBiz Tools.",
     "jp": "体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。 — 犬 ワクチン スケジュール · ペット 病院代 · フード 給与量. SoloBiz Tools.",
-    "cn": "输入体重就有每日喂食量，输入上次接种日就有下次时间。 — 狗狗疫苗时间表 · 宠物医疗费用 · 猫粮喂食量. SoloBiz Tools."
+    "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。 — 狗狗疫苗時間表 · 寵物醫療費用 · 貓糧餵食量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/pet-care-kit-kr-card.webp",
@@ -18160,7 +18160,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit"
@@ -18180,19 +18180,19 @@ window.STORE = {
     "kr": "구독료 절약·고정비 점검 10분 계산기",
     "en": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit",
     "jp": "サブスク・固定費の見直し計算キット",
-    "cn": "订阅费·固定支出 10 分钟体检工具包"
+    "cn": "訂閱費·固定支出 10 分鐘體檢工具包"
    },
    "sub": {
     "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.",
     "en": "Find the subscriptions you forgot, and see what a year of cancelling them returns.",
     "jp": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。",
-    "cn": "找出被遗忘的订阅，算出取消后一年能留下多少。"
+    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。"
    },
    "hook": {
     "kr": "새는 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산해 보여 줍니다.",
     "en": "Find the subscriptions you forgot and see what a year of cancelling them actually returns.",
     "jp": "忘れていたサブスクを見つけ、解約したら1年でいくら残るかを数字で出します。",
-    "cn": "找出被遗忘的订阅，算出取消后一年能留下多少钱。"
+    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少錢。"
    },
    "inside": {
     "kr": [
@@ -18214,10 +18214,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 检查六个订阅",
-     "② 固定支出占比",
-     "③ 水电燃气节省",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 檢查六個訂閱",
+     "② 固定支出佔比",
+     "③ 水電燃氣節省",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -18270,18 +18270,18 @@ window.STORE = {
      "家計 計算"
     ],
     "cn": [
-     "订阅管理",
+     "訂閱管理",
      "降低固定支出",
-     "通信费省钱",
-     "水电费节省",
-     "家庭预算"
+     "通訊費省錢",
+     "水電費節省",
+     "家庭預算"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "launch": true,
    "rank": 9,
@@ -18295,7 +18295,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "catKw": {
     "kr": [],
@@ -18307,25 +18307,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -18350,25 +18350,25 @@ window.STORE = {
      "家計 計算"
     ],
     "cn": [
-     "订阅管理",
+     "訂閱管理",
      "降低固定支出",
-     "通信费省钱",
-     "水电费节省",
-     "家庭预算",
-     "订阅费"
+     "通訊費省錢",
+     "水電費節省",
+     "家庭預算",
+     "訂閱費"
     ]
    },
    "seoTitle": {
     "kr": "구독료 절약·고정비 점검 10분 계산기 | 구독 정리 · 고정비 줄이기",
     "en": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit | cancel subscriptions · cut monthly bills",
     "jp": "サブスク・固定費の見直し計算キット | サブスク 見直し · 固定費 削減",
-    "cn": "订阅费·固定支出 10 分钟体检工具包 | 订阅管理 · 降低固定支出"
+    "cn": "訂閱費·固定支出 10 分鐘體檢工具包 | 訂閱管理 · 降低固定支出"
    },
    "seoDesc": {
     "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다. — 구독 정리 · 고정비 줄이기 · 통신비 절약. SoloBiz Tools.",
     "en": "Find the subscriptions you forgot, and see what a year of cancelling them returns. — cancel subscriptions · cut monthly bills · subscription audit. SoloBiz Tools.",
     "jp": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。 — サブスク 見直し · 固定費 削減 · 通信費 節約. SoloBiz Tools.",
-    "cn": "找出被遗忘的订阅，算出取消后一年能留下多少。 — 订阅管理 · 降低固定支出 · 通信费省钱. SoloBiz Tools."
+    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。 — 訂閱管理 · 降低固定支出 · 通訊費省錢. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/subscription-cut-kit-kr-card.webp",
@@ -18402,7 +18402,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "deal",
@@ -18424,19 +18424,19 @@ window.STORE = {
     "kr": "뽀모도로 집중 타이머·주간 회고 보드 키트",
     "en": "Pomodoro Focus Timer & Weekly Review Board",
     "jp": "ポモドーロ集中タイマー＆週次レビューキット",
-    "cn": "番茄钟专注计时与周复盘工具包"
+    "cn": "番茄鍾專注計時與周覆盤工具包"
    },
    "sub": {
     "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.",
     "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
     "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
-    "cn": "25分钟计时和周复盘放在一页，记录积累后专注就变成看得见的数字。"
+    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
    },
    "hook": {
     "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 보입니다.",
     "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
     "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
-    "cn": "25分钟计时和周复盘放在一页，记录积累后专注就变成看得见的数字。"
+    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
    },
    "inside": {
     "kr": [
@@ -18458,10 +18458,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 每日番茄钟规划",
-     "② 干扰成本计算",
-     "③ 周复盘得分",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 每日番茄鍾規劃",
+     "② 干擾成本計算",
+     "③ 周覆盤得分",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -18514,24 +18514,24 @@ window.STORE = {
      "勉強 タイマー"
     ],
     "cn": [
-     "番茄钟",
-     "提高专注力",
-     "周复盘",
-     "时间管理",
-     "学习计时"
+     "番茄鍾",
+     "提高專注力",
+     "周覆盤",
+     "時間管理",
+     "學習計時"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -18550,25 +18550,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -18593,25 +18593,25 @@ window.STORE = {
      "勉強 タイマー"
     ],
     "cn": [
-     "番茄钟",
-     "提高专注力",
-     "周复盘",
-     "时间管理",
-     "学习计时",
-     "番茄钟专注计时与周复盘工具包"
+     "番茄鍾",
+     "提高專注力",
+     "周覆盤",
+     "時間管理",
+     "學習計時",
+     "番茄鍾專注計時與周覆盤工具包"
     ]
    },
    "seoTitle": {
     "kr": "뽀모도로 집중 타이머·주간 회고 보드 키트 | 뽀모도로 타이머 · 집중력 높이는 법",
     "en": "Pomodoro Focus Timer & Weekly Review Board | pomodoro timer · focus app",
     "jp": "ポモドーロ集中タイマー＆週次レビューキット | ポモドーロ タイマー · 集中力 上げる",
-    "cn": "番茄钟专注计时与周复盘工具包 | 提高专注力 · 时间管理"
+    "cn": "番茄鍾專注計時與周覆盤工具包 | 提高專注力 · 時間管理"
    },
    "seoDesc": {
     "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다. — 뽀모도로 타이머 · 집중력 높이는 법 · 주간 회고. SoloBiz Tools.",
     "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see. — pomodoro timer · focus app · weekly review template. SoloBiz Tools.",
     "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。 — ポモドーロ タイマー · 集中力 上げる · 週次レビュー. SoloBiz Tools.",
-    "cn": "25分钟计时和周复盘放在一页，记录积累后专注就变成看得见的数字。 — 番茄钟 · 提高专注力 · 周复盘. SoloBiz Tools."
+    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。 — 番茄鍾 · 提高專注力 · 周覆盤. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/focus-pomodoro-kit-kr-card.webp",
@@ -18645,7 +18645,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "deal",
@@ -18666,19 +18666,19 @@ window.STORE = {
     "kr": "칼로리·간헐적 단식·수분 트래커 키트",
     "en": "Calorie, Intermittent Fasting and Water Tracker Kit",
     "jp": "カロリー・プチ断食・水分トラッカーキット",
-    "cn": "卡路里、轻断食与饮水记录工具包"
+    "cn": "卡路里、輕斷食與飲水記錄工具包"
    },
    "sub": {
     "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
     "en": "Three columns — eating window, calories, water — and the fasting clock runs itself.",
     "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
-    "cn": "进食时间、卡路里、喝水量三栏，断食时长自动算。"
+    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。"
    },
    "hook": {
     "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
     "en": "Three columns — eating window, calories, water — and the fasting clock runs itself.",
     "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
-    "cn": "进食时间、卡路里、喝水量三栏，断食时长自动算。"
+    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。"
    },
    "inside": {
     "kr": [
@@ -18700,10 +18700,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 基础代谢与目标热量",
-     "② 轻断食计时",
-     "③ 饮水",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 基礎代謝與目標熱量",
+     "② 輕斷食計時",
+     "③ 飲水",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -18756,24 +18756,24 @@ window.STORE = {
      "体重 落とす"
     ],
     "cn": [
-     "轻断食方法",
-     "卡路里计算",
-     "减肥记录",
+     "輕斷食方法",
+     "卡路里計算",
+     "減肥記錄",
      "喝水提醒",
-     "体重管理"
+     "體重管理"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -18792,25 +18792,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -18835,11 +18835,11 @@ window.STORE = {
      "体重 落とす"
     ],
     "cn": [
-     "轻断食方法",
-     "卡路里计算",
-     "减肥记录",
+     "輕斷食方法",
+     "卡路里計算",
+     "減肥記錄",
      "喝水提醒",
-     "体重管理",
+     "體重管理",
      "卡路里"
     ]
    },
@@ -18847,13 +18847,13 @@ window.STORE = {
     "kr": "칼로리·간헐적 단식·수분 트래커 키트 | 간헐적 단식 방법 · 칼로리 계산",
     "en": "Calorie, Intermittent Fasting and Water Tracker Kit | intermittent fasting tracker · calorie calculator",
     "jp": "カロリー・プチ断食・水分トラッカーキット | プチ断食 やり方 · カロリー 計算",
-    "cn": "卡路里、轻断食与饮水记录工具包 | 轻断食方法 · 卡路里计算"
+    "cn": "卡路里、輕斷食與飲水記錄工具包 | 輕斷食方法 · 卡路里計算"
    },
    "seoDesc": {
     "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다. — 간헐적 단식 방법 · 칼로리 계산 · 다이어트 기록. SoloBiz Tools.",
     "en": "Three columns — eating window, calories, water — and the fasting clock runs itself. — intermittent fasting tracker · calorie calculator · weight loss log. SoloBiz Tools.",
     "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。 — プチ断食 やり方 · カロリー 計算 · ダイエット 記録. SoloBiz Tools.",
-    "cn": "进食时间、卡路里、喝水量三栏，断食时长自动算。 — 轻断食方法 · 卡路里计算 · 减肥记录. SoloBiz Tools."
+    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。 — 輕斷食方法 · 卡路里計算 · 減肥記錄. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/diet-fasting-kit-kr-card.webp",
@@ -18887,7 +18887,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "deal",
@@ -18908,19 +18908,19 @@ window.STORE = {
     "kr": "수면·카페인·컨디션 데일리 기록 키트",
     "en": "Sleep, Caffeine and Daily Condition Log",
     "jp": "睡眠・カフェイン・体調デイリーログキット",
-    "cn": "睡眠、咖啡因与每日状态记录工具包"
+    "cn": "睡眠、咖啡因與每日狀態記錄工具包"
    },
    "sub": {
     "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.",
     "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number.",
     "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。",
-    "cn": "输入杯数和时间就自动算残留咖啡因，睡眠和状态会留下数字。"
+    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。"
    },
    "hook": {
     "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 그래프로 남습니다.",
     "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a trend.",
     "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が傾向で残ります。",
-    "cn": "输入杯数和时间就自动算残留咖啡因，睡眠和状态会留下趋势。"
+    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下趨勢。"
    },
    "inside": {
     "kr": [
@@ -18942,10 +18942,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 残留咖啡因计算",
-     "② 睡眠时长与效率",
-     "③ 今日状态分",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 殘留咖啡因計算",
+     "② 睡眠時長與效率",
+     "③ 今日狀態分",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -18998,24 +18998,24 @@ window.STORE = {
      "頭痛 記録"
     ],
     "cn": [
-     "睡眠记录",
-     "咖啡因计算",
-     "状态管理",
-     "睡眠质量",
-     "头痛记录"
+     "睡眠記錄",
+     "咖啡因計算",
+     "狀態管理",
+     "睡眠質量",
+     "頭痛記錄"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -19034,25 +19034,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -19077,11 +19077,11 @@ window.STORE = {
      "頭痛 記録"
     ],
     "cn": [
-     "睡眠记录",
-     "咖啡因计算",
-     "状态管理",
-     "睡眠质量",
-     "头痛记录",
+     "睡眠記錄",
+     "咖啡因計算",
+     "狀態管理",
+     "睡眠質量",
+     "頭痛記錄",
      "睡眠"
     ]
    },
@@ -19089,13 +19089,13 @@ window.STORE = {
     "kr": "수면·카페인·컨디션 데일리 기록 키트 | 수면 기록 · 카페인 계산",
     "en": "Sleep, Caffeine and Daily Condition Log | sleep tracker · caffeine half life calculator",
     "jp": "睡眠・カフェイン・体調デイリーログキット | 睡眠記録 · カフェイン 計算",
-    "cn": "睡眠、咖啡因与每日状态记录工具包 | 睡眠记录 · 咖啡因计算"
+    "cn": "睡眠、咖啡因與每日狀態記錄工具包 | 睡眠記錄 · 咖啡因計算"
    },
    "seoDesc": {
     "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다. — 수면 기록 · 카페인 계산 · 컨디션 관리. SoloBiz Tools.",
     "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number. — sleep tracker · caffeine half life calculator · sleep quality. SoloBiz Tools.",
     "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。 — 睡眠記録 · カフェイン 計算 · 体調管理. SoloBiz Tools.",
-    "cn": "输入杯数和时间就自动算残留咖啡因，睡眠和状态会留下数字。 — 睡眠记录 · 咖啡因计算 · 状态管理. SoloBiz Tools."
+    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。 — 睡眠記錄 · 咖啡因計算 · 狀態管理. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/sleep-condition-kit-kr-card.webp",
@@ -19129,7 +19129,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "deal",
@@ -19150,19 +19150,19 @@ window.STORE = {
     "kr": "영어·일본어·중국어 매일 10단어 플래시카드",
     "en": "Daily 10 Words: English, Japanese, Chinese Flashcards",
     "jp": "毎日10単語 英・日・中フラッシュカード",
-    "cn": "每天10个单词：英日汉闪卡工具包"
+    "cn": "每天10個單詞：英日漢閃卡工具包"
    },
    "sub": {
     "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
     "en": "Ten words a day across three languages, spaced repetition built in, five minutes flat.",
     "jp": "1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。",
-    "cn": "每天10个词、三种语言一页搞定，内置间隔复习，5分钟结束。"
+    "cn": "每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。"
    },
    "hook": {
     "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
     "en": "Ten words a day across three languages, spaced repetition built in, five minutes flat.",
     "jp": "1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。",
-    "cn": "每天10个词、三种语言一页搞定，内置间隔复习，5分钟结束。"
+    "cn": "每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。"
    },
    "inside": {
     "kr": [
@@ -19184,10 +19184,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 每日学习量规划",
-     "② 今天正确率与下次复习",
-     "③ 30天完成预测",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 每日學習量規劃",
+     "② 今天正確率與下次複習",
+     "③ 30天完成預測",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -19240,24 +19240,24 @@ window.STORE = {
      "間隔反復"
     ],
     "cn": [
-     "背单词",
-     "闪卡记忆",
-     "日语单词",
-     "英语单词",
-     "每天10个单词"
+     "背單詞",
+     "閃卡記憶",
+     "日語單詞",
+     "英語單詞",
+     "每天10個單詞"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -19276,25 +19276,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -19319,24 +19319,24 @@ window.STORE = {
      "間隔反復"
     ],
     "cn": [
-     "背单词",
-     "闪卡记忆",
-     "日语单词",
-     "英语单词",
-     "每天10个单词"
+     "背單詞",
+     "閃卡記憶",
+     "日語單詞",
+     "英語單詞",
+     "每天10個單詞"
     ]
    },
    "seoTitle": {
     "kr": "영어·일본어·중국어 매일 10단어 플래시카드 | 영어 단어 암기 · 플래시카드 앱",
     "en": "Daily 10 Words: English, Japanese, Chinese Flashcards | flashcard app · vocabulary spaced repetition",
     "jp": "毎日10単語 英・日・中フラッシュカード | 英単語 暗記 · 単語カード アプリ",
-    "cn": "每天10个单词：英日汉闪卡工具包 | 背单词 · 闪卡记忆"
+    "cn": "每天10個單詞：英日漢閃卡工具包 | 背單詞 · 閃卡記憶"
    },
    "seoDesc": {
     "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다. — 영어 단어 암기 · 플래시카드 앱 · 일본어 단어. SoloBiz Tools.",
     "en": "Ten words a day across three languages, spaced repetition built in, five minutes flat. — flashcard app · vocabulary spaced repetition · learn japanese words. SoloBiz Tools.",
     "jp": "1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。 — 英単語 暗記 · 単語カード アプリ · 中国語 単語. SoloBiz Tools.",
-    "cn": "每天10个词、三种语言一页搞定，内置间隔复习，5分钟结束。 — 背单词 · 闪卡记忆 · 日语单词. SoloBiz Tools."
+    "cn": "每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。 — 背單詞 · 閃卡記憶 · 日語單詞. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/multi-lang-flashcard-kr-card.webp",
@@ -19370,7 +19370,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit"
@@ -19390,19 +19390,19 @@ window.STORE = {
     "kr": "중고거래 판매가·수수료·배송비 마진 키트",
     "en": "Resale Pricing, Fees and Shipping Margin Kit",
     "jp": "フリマ出品の価格・手数料・送料マージンキット",
-    "cn": "二手交易定价、手续费与运费利润工具包"
+    "cn": "二手交易定價、手續費與運費利潤工具包"
    },
    "sub": {
     "kr": "팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서.",
     "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
     "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。",
-    "cn": "上架前就算清到手多少钱：平台费、运费、包装费一屏算完。"
+    "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。"
    },
    "hook": {
     "kr": "팔고 나서 남는 돈이 얼마인지 미리 계산합니다. 수수료·배송비·포장비까지.",
     "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
     "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで。",
-    "cn": "上架前就知道到手多少钱：平台费、运费、包装费一起算。"
+    "cn": "上架前就知道到手多少錢：平臺費、運費、包裝費一起算。"
    },
    "inside": {
     "kr": [
@@ -19424,10 +19424,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 售价→到手与利润",
-     "② 目标利润→最低售价",
-     "③ 打包与包邮比较",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 售價→到手與利潤",
+     "② 目標利潤→最低售價",
+     "③ 打包與包郵比較",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -19480,24 +19480,24 @@ window.STORE = {
      "せどり"
     ],
     "cn": [
-     "二手平台手续费",
-     "闲鱼卖货",
-     "运费计算",
-     "二手定价",
-     "转卖利润"
+     "二手平臺手續費",
+     "閒魚賣貨",
+     "運費計算",
+     "二手定價",
+     "轉賣利潤"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩6,900",
@@ -19516,25 +19516,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -19559,25 +19559,25 @@ window.STORE = {
      "せどり"
     ],
     "cn": [
-     "二手平台手续费",
-     "闲鱼卖货",
-     "运费计算",
-     "二手定价",
-     "转卖利润",
-     "二手交易定价"
+     "二手平臺手續費",
+     "閒魚賣貨",
+     "運費計算",
+     "二手定價",
+     "轉賣利潤",
+     "二手交易定價"
     ]
    },
    "seoTitle": {
     "kr": "중고거래 판매가·수수료·배송비 마진 키트 | 중고거래 수수료 · 당근마켓 판매",
     "en": "Resale Pricing, Fees and Shipping Margin Kit | resale fee calculator · sell secondhand profit",
     "jp": "フリマ出品の価格・手数料・送料マージンキット | フリマ 手数料 · メルカリ 利益",
-    "cn": "二手交易定价、手续费与运费利润工具包 | 二手平台手续费 · 闲鱼卖货"
+    "cn": "二手交易定價、手續費與運費利潤工具包 | 二手平臺手續費 · 閒魚賣貨"
    },
    "seoDesc": {
     "kr": "팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서. — 중고거래 수수료 · 당근마켓 판매 · 번개장터 수수료. SoloBiz Tools.",
     "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells. — resale fee calculator · sell secondhand profit · shipping cost. SoloBiz Tools.",
     "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。 — フリマ 手数料 · メルカリ 利益 · 送料 計算. SoloBiz Tools.",
-    "cn": "上架前就算清到手多少钱：平台费、运费、包装费一屏算完。 — 二手平台手续费 · 闲鱼卖货 · 运费计算. SoloBiz Tools."
+    "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。 — 二手平臺手續費 · 閒魚賣貨 · 運費計算. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/resale-margin-kit-kr-card.webp",
@@ -19611,7 +19611,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "deal",
@@ -19633,19 +19633,19 @@ window.STORE = {
     "kr": "이사 준비 체크리스트·비용·일정 키트",
     "en": "Moving House: Checklist, Costs and Timeline Kit",
     "jp": "引っ越し準備チェックリスト・費用・スケジュールキット",
-    "cn": "搬家准备清单、费用与时间表工具包"
+    "cn": "搬家準備清單、費用與時間表工具包"
    },
    "sub": {
     "kr": "D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로.",
     "en": "From D-30 to moving day, in order, with the items that quietly cost money if you forget them.",
     "jp": "30日前から当日まで。忘れるとお金がかかる項目だけを順番に。",
-    "cn": "从D-30到搬家当天，按顺序列出忘记就要多花钱的每一项。"
+    "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。"
    },
    "hook": {
     "kr": "D-30부터 이사 당일까지, 빠뜨리면 돈 드는 항목만 모아 순서대로 정리했습니다.",
     "en": "From D-30 to moving day, in order, with the items that quietly cost money if you forget them.",
     "jp": "30日前から当日まで、忘れるとお金がかかる項目だけを順番にまとめました。",
-    "cn": "从D-30到搬家当天，按顺序列出忘记就要多花钱的每一项。"
+    "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。"
    },
    "inside": {
     "kr": [
@@ -19667,10 +19667,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 搬家总费用",
-     "② 现在该做的事",
-     "③ 预算与节省",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 搬家總費用",
+     "② 現在該做的事",
+     "③ 預算與節省",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -19723,24 +19723,24 @@ window.STORE = {
      "梱包 リスト"
     ],
     "cn": [
-     "搬家清单",
-     "搬家费用",
-     "迁户口",
-     "打包清单",
-     "搬家当天"
+     "搬家清單",
+     "搬家費用",
+     "遷戶口",
+     "打包清單",
+     "搬家當天"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -19759,25 +19759,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -19802,25 +19802,25 @@ window.STORE = {
      "梱包 リスト"
     ],
     "cn": [
-     "搬家清单",
-     "搬家费用",
-     "迁户口",
-     "打包清单",
-     "搬家当天",
-     "搬家准备清单"
+     "搬家清單",
+     "搬家費用",
+     "遷戶口",
+     "打包清單",
+     "搬家當天",
+     "搬家準備清單"
     ]
    },
    "seoTitle": {
     "kr": "이사 준비 체크리스트·비용·일정 키트 | 이사 준비물 · 이사 비용",
     "en": "Moving House: Checklist, Costs and Timeline Kit | moving checklist · moving cost calculator",
     "jp": "引っ越し準備チェックリスト・費用・スケジュールキット | 引っ越し 費用 · 転居届",
-    "cn": "搬家准备清单、费用与时间表工具包 | 搬家清单 · 搬家费用"
+    "cn": "搬家準備清單、費用與時間表工具包 | 搬家清單 · 搬家費用"
    },
    "seoDesc": {
     "kr": "D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로. — 이사 준비물 · 이사 비용 · 포장이사 체크리스트. SoloBiz Tools.",
     "en": "From D-30 to moving day, in order, with the items that quietly cost money if you forget them. — moving checklist · moving cost calculator · change of address. SoloBiz Tools.",
     "jp": "30日前から当日まで。忘れるとお金がかかる項目だけを順番に。 — 引っ越し 準備 · 引っ越し 費用 · 転居届. SoloBiz Tools.",
-    "cn": "从D-30到搬家当天，按顺序列出忘记就要多花钱的每一项。 — 搬家清单 · 搬家费用 · 迁户口. SoloBiz Tools."
+    "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。 — 搬家清單 · 搬家費用 · 遷戶口. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/moving-house-kit-kr-card.webp",
@@ -19854,7 +19854,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit"
@@ -19874,19 +19874,19 @@ window.STORE = {
     "kr": "부업 3.3% 원천징수·종합소득세 환급 계산 키트",
     "en": "Side Income Tax Kit — 3.3% Withholding & Income Tax Refund Calculator",
     "jp": "副業の源泉徴収・確定申告 計算キット",
-    "cn": "副业 3.3% 预扣税·综合所得税退税计算工具包"
+    "cn": "副業 3.3% 預扣稅·綜合所得稅退稅計算工具包"
    },
    "sub": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
     "en": "Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts.",
     "jp": "副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。",
-    "cn": "副业收入、被代扣的税、能退回来多少，提前算清楚。"
+    "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。"
    },
    "hook": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
     "en": "Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts.",
     "jp": "副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。",
-    "cn": "副业收入、被代扣的税、能退回来多少，提前算清楚。"
+    "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。"
    },
    "inside": {
     "kr": [
@@ -19908,10 +19908,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 3.3%代扣计算",
-     "② 年度预计税额（万韩元）",
-     "③ 申报准备度",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 3.3%代扣計算",
+     "② 年度預計稅額（萬韓元）",
+     "③ 申報準備度",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -19964,18 +19964,18 @@ window.STORE = {
      "雑所得"
     ],
     "cn": [
-     "副业交税",
-     "代扣税",
-     "个税申报",
-     "副业收入管理",
-     "自由职业报税"
+     "副業交稅",
+     "代扣稅",
+     "個稅申報",
+     "副業收入管理",
+     "自由職業報稅"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "launch": true,
    "rank": 4,
@@ -19989,7 +19989,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "catKw": {
     "kr": [],
@@ -20001,25 +20001,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -20044,25 +20044,25 @@ window.STORE = {
      "雑所得"
     ],
     "cn": [
-     "副业交税",
-     "代扣税",
-     "个税申报",
-     "副业收入管理",
-     "自由职业报税",
-     "副业 3.3% 预扣税"
+     "副業交稅",
+     "代扣稅",
+     "個稅申報",
+     "副業收入管理",
+     "自由職業報稅",
+     "副業 3.3% 預扣稅"
     ]
    },
    "seoTitle": {
     "kr": "부업 3.3% 원천징수·종합소득세 환급 계산 키트 | 부업 세금 · N잡 수입 관리",
     "en": "Side Income Tax Kit — 3.3% Withholding & Income Tax Refund Calculator | freelance withholding · self employme…",
     "jp": "副業の源泉徴収・確定申告 計算キット | 副業 税金 · 副業 収入 管理",
-    "cn": "副业 3.3% 预扣税·综合所得税退税计算工具包 | 副业交税 · 代扣税"
+    "cn": "副業 3.3% 預扣稅·綜合所得稅退稅計算工具包 | 副業交稅 · 代扣稅"
    },
    "seoDesc": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다. — 부업 세금 · 3.3% 원천징수 · 종합소득세. SoloBiz Tools.",
     "en": "Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts. — side income tax · freelance withholding · self employment tax. SoloBiz Tools.",
     "jp": "副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。 — 副業 税金 · 源泉徴収 · 確定申告. SoloBiz Tools.",
-    "cn": "副业收入、被代扣的税、能退回来多少，提前算清楚。 — 副业交税 · 代扣税 · 个税申报. SoloBiz Tools."
+    "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。 — 副業交稅 · 代扣稅 · 個稅申報. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/side-income-tracker-kr-card.webp",
@@ -20096,7 +20096,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit",
@@ -20117,19 +20117,19 @@ window.STORE = {
     "kr": "실손보험 청구·병원비 점검 키트",
     "en": "Health Insurance Claim and Medical Bill Check Kit",
     "jp": "医療保険請求・病院代チェックキット",
-    "cn": "医疗险理赔与看病花费核对工具包"
+    "cn": "醫療險理賠與看病花費核對工具包"
    },
    "sub": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
     "en": "The documents, the deductible and the amount you should get back, worked out before you submit.",
     "jp": "請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。",
-    "cn": "把每次理赔都搞不清的材料和自付部分整理好，算清能报回多少。"
+    "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。"
    },
    "hook": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
     "en": "The documents, the deductible and the amount you should get back, worked out before you submit.",
     "jp": "請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。",
-    "cn": "把每次理赔都搞不清的材料和自付部分整理好，算清能报回多少。"
+    "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。"
    },
    "inside": {
     "kr": [
@@ -20151,10 +20151,10 @@ window.STORE = {
      "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
     ],
     "cn": [
-     "① 预计报销额",
-     "② 费用三段拆分",
-     "③ 年度累计与限额",
-     "含 A4 打印 / PDF 报表与指南（离线运行）"
+     "① 預計報銷額",
+     "② 費用三段拆分",
+     "③ 年度累計與限額",
+     "含 A4 列印 / PDF 報表與指南（離線執行）"
     ]
    },
    "price": {
@@ -20207,24 +20207,24 @@ window.STORE = {
      "病院代"
     ],
     "cn": [
-     "医疗险理赔",
-     "住院报销",
-     "理赔材料",
-     "医保报销",
-     "医疗费用"
+     "醫療險理賠",
+     "住院報銷",
+     "理賠材料",
+     "醫保報銷",
+     "醫療費用"
     ]
    },
    "spec": {
     "kr": "ZIP · HTML 도구 4종 (오프라인)",
     "en": "ZIP · 4 offline HTML tools",
     "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 离线 HTML 工具 4 件"
+    "cn": "ZIP · 離線 HTML 工具 4 件"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
     "kr": "₩8,900",
@@ -20243,25 +20243,25 @@ window.STORE = {
     "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
     "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
     "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "这些工具包同样是 HTML 文件。整个文件夹存下来，没网也能在手机上打开，输入的数字只留在浏览器里。每套含 3 个计算工具、A4 打印/PDF 报表、指南与清单，已在 375px 手机屏幕上验证。"
+    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
    },
    "who": {
     "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
     "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
     "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、准备面试或谈薪的职场人、养宠物的家庭、想砍掉订阅的人，以及想把搬家、二手交易、医疗险理赔算清楚的人。"
+    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -20286,24 +20286,24 @@ window.STORE = {
      "病院代"
     ],
     "cn": [
-     "医疗险理赔",
-     "住院报销",
-     "理赔材料",
-     "医保报销",
-     "医疗费用"
+     "醫療險理賠",
+     "住院報銷",
+     "理賠材料",
+     "醫保報銷",
+     "醫療費用"
     ]
    },
    "seoTitle": {
     "kr": "실손보험 청구·병원비 점검 키트 | 병원비 돌려받기 · 보험금 청구 서류",
     "en": "Health Insurance Claim and Medical Bill Check Kit | medical reimbursement · claim documents",
     "jp": "医療保険請求・病院代チェックキット | 高額療養費 · 診療明細 見方",
-    "cn": "医疗险理赔与看病花费核对工具包 | 住院报销 · 理赔材料"
+    "cn": "醫療險理賠與看病花費核對工具包 | 住院報銷 · 理賠材料"
    },
    "seoDesc": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다. — 실손보험 청구 · 병원비 돌려받기 · 보험금 청구 서류. SoloBiz Tools.",
     "en": "The documents, the deductible and the amount you should get back, worked out before you submit. — health insurance claim · medical reimbursement · claim documents. SoloBiz Tools.",
     "jp": "請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。 — 医療保険 請求 · 高額療養費 · 診療明細 見方. SoloBiz Tools.",
-    "cn": "把每次理赔都搞不清的材料和自付部分整理好，算清能报回多少。 — 医疗险理赔 · 住院报销 · 理赔材料. SoloBiz Tools."
+    "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。 — 醫療險理賠 · 住院報銷 · 理賠材料. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/medical-claim-kit-kr-card.webp",
@@ -20337,7 +20337,7 @@ window.STORE = {
     "kr": "신규 실무 웹툴 키트",
     "en": "New Offline Tool Kits",
     "jp": "新作実務キット",
-    "cn": "新作实务工具包"
+    "cn": "新作實務工具包"
    },
    "tabs": [
     "kit",
@@ -20358,19 +20358,19 @@ window.STORE = {
     "kr": "[무료] 월 고정비·구독·숨은 지출 3분 진단 & 절감 계산기 (2종)",
     "en": "[FREE] Fixed costs, subscriptions & hidden charges — 3-minute check + savings calculator",
     "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種）",
-    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具）"
+    "cn": "【免費】固定支出·訂閱·隱性花費3分鐘診斷與省錢計算（兩個工具）"
    },
    "sub": {
     "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 스마트폰·PC에서 바로 열기, A4 실행표 포함.",
     "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Opens in your browser for phone and PC, with an A4 action sheet.",
     "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。スマホ・PCですぐ開ける、スマホ/PC両対応、A4実行表つき。",
-    "cn": "填八行，自动算出每月与每年白花的钱、5年机会成本、该先取消哪一个。离线HTML，手机电脑通用，附A4执行表。"
+    "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。"
    },
    "hook": {
     "kr": "구독이 열 개를 넘는데 어디에 얼마를 내는지 답하지 못하겠습니까. 이 무료판은 여덟 줄을 받아 월·연 낭비액과 5년 기회비용을 계산하고, 무엇부터 해지할지 순서까지 정해 줍니다. 설치도 회원가입도 없습니다.",
     "en": "Ten subscriptions, and you could not say what each one costs. This free kit takes eight lines and returns the monthly and yearly leak, the five-year opportunity cost, and the order in which to cancel. No install, no account.",
     "jp": "サブスクが10個を超え、どこにいくら払っているか答えられませんか。この無料版は8行から月・年のムダ額と5年の機会費用を出し、どれから解約するか順番まで決めます。インストールも会員登録も不要です。",
-    "cn": "订阅超过十个，却说不出每个多少钱？这份免费工具只要八行，就算出每月与每年白花的钱、5年机会成本，并排出先取消哪一个。不用安装，不用注册。"
+    "cn": "訂閱超過十個，卻說不出每個多少錢？這份免費工具只要八行，就算出每月與每年白花的錢、5年機會成本，並排出先取消哪一個。不用安裝，不用註冊。"
    },
    "inside": {
     "kr": [
@@ -20392,10 +20392,10 @@ window.STORE = {
      "オフラインHTML — 入力した数字はブラウザの外に出ません"
     ],
     "cn": [
-     "① 订阅与固定支出漏损诊断——每月与每年白花的钱、5年复利机会成本、取消顺序自动算出",
-     "② 通信、保险、生活开销节省模拟——按金额排出可以砍掉的项",
-     "A4 可打印执行表 6 页——最后一页是 7/14/30 天检查表",
-     "离线 HTML——输入的数字不会离开浏览器"
+     "① 訂閱與固定支出漏損診斷——每月與每年白花的錢、5年複利機會成本、取消順序自動算出",
+     "② 通訊、保險、生活開銷節省模擬——按金額排出可以砍掉的項",
+     "A4 可列印執行表 6 頁——最後一頁是 7/14/30 天檢查表",
+     "離線 HTML——輸入的數字不會離開瀏覽器"
     ]
    },
    "price": {
@@ -20408,7 +20408,7 @@ window.STORE = {
     "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
     "en": "Free ($0) · download now, no account needed",
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
-    "cn": "免费发布（$0）· 无需注册，直接下载"
+    "cn": "免費釋出（$0）· 無需註冊，直接下載"
    },
    "buy": {
     "en": {
@@ -20475,35 +20475,35 @@ window.STORE = {
      "オフライン"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線"
     ]
    },
    "why": {
     "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
     "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
-    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+    "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {
     "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
     "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
     "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
-    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+    "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -20525,25 +20525,25 @@ window.STORE = {
      "オフライン"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线",
-     "【免费】固定支出",
-     "订阅"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線",
+     "【免費】固定支出",
+     "訂閱"
     ]
    },
    "seoTitle": {
     "kr": "[무료] 월 고정비·구독·숨은 지출 3분 진단 & 절감 계산기 (2종) | 구독 정리 · 고정비 절감",
     "en": "[FREE] Fixed costs, subscriptions & hidden charges — 3-minute check + savings calculator | subscription audit…",
     "jp": "【無料】固定費・サブスク・隠れ支出の3分診断＆節約計算ツール（2種） | お試し · オフライン",
-    "cn": "【免费】固定支出·订阅·隐性花费3分钟诊断与省钱计算（两个工具） | 试读 · 离线"
+    "cn": "【免費】固定支出·訂閱·隱性花費3分鐘診斷與省錢計算（兩個工具） | 試讀 · 離線"
    },
    "seoDesc": {
     "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절감 · 숨은 지출. SoloBiz Tools.",
     "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet. — subscription audit · cut fixed costs · hidden charges. SoloBiz Tools.",
     "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "填八行，自动算出每月与每年白花的钱、5年机会成本、该先取消哪一个。离线HTML，手机电脑通用，附A4执行表。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+    "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/free-money-leak-kit-kr-card.webp",
@@ -20581,7 +20581,7 @@ window.STORE = {
     "kr": "무료 체험판 (0원)",
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
-    "cn": "免费试读 ($0)"
+    "cn": "免費試讀 ($0)"
    },
    "tabs": [
     "free"
@@ -20601,19 +20601,19 @@ window.STORE = {
     "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기",
     "en": "[FREE] 15 AI Prompts You Can Paste Right Now — halve the work",
     "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に",
-    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半"
+    "cn": "【免費】複製即用的AI提示詞15選 — 讓工作時間減半"
    },
    "sub": {
     "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + 전자책(EPUB).",
     "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + ebook (EPUB).",
     "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋電子書籍(EPUB)。",
-    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋电子书(EPUB)。"
+    "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋電子書(EPUB)。"
    },
    "hook": {
     "kr": "AI에게 무엇을 물어야 할지 몰라서 검색창만 열었다 닫은 적이 있습니까. 이 무료판은 실제 업무 장면에서 쓴 프롬프트 15개를 전문 그대로 싣고, 같은 요청을 어떻게 쓰면 결과가 달라지는지를 Before/After 표로 붙였습니다.",
     "en": "You opened the box, typed nothing, and closed it. This free book prints fifteen prompts exactly as they were used in real work, each next to a Before/After table that shows what changes when the request is written properly.",
     "jp": "AIに何を聞けばいいか分からず、入力欄を開いて閉じたことはありませんか。この無料版は実際の仕事で使った15個を全文そのまま載せ、同じ依頼がどう書くと結果が変わるかをBefore/After表で並べました。",
-    "cn": "不知道让 AI 做什么，打开输入框又关掉过吗？这本免费书把真实工作场景里用过的 15 个提示词全文照登，并配上 Before/After 对照表，说明同一个请求换个写法结果会差多少。"
+    "cn": "不知道讓 AI 做什麼，開啟輸入框又關掉過嗎？這本免費書把真實工作場景裡用過的 15 個提示詞全文照登，並配上 Before/After 對照表，說明同一個請求換個寫法結果會差多少。"
    },
    "inside": {
     "kr": [
@@ -20635,10 +20635,10 @@ window.STORE = {
      "A4 PDF 37ページ ＋ EPUB ・4か国語"
     ],
     "cn": [
-     "15个提示词全文与Before/After表",
-     "追问三次、模板三格的请求结构",
-     "七天应用日历与检查清单",
-     "A4 PDF 37 页 ＋ EPUB · 四种语言"
+     "15個提示詞全文與Before/After表",
+     "追問三次、模板三格的請求結構",
+     "七天應用日曆與檢查清單",
+     "A4 PDF 37 頁 ＋ EPUB · 四種語言"
     ]
    },
    "price": {
@@ -20651,7 +20651,7 @@ window.STORE = {
     "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
     "en": "Free ($0) · download now, no account needed",
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
-    "cn": "免费发布（$0）· 无需注册，直接下载"
+    "cn": "免費釋出（$0）· 無需註冊，直接下載"
    },
    "buy": {
     "en": {
@@ -20706,7 +20706,7 @@ window.STORE = {
     "kr": "PDF 37쪽 + EPUB",
     "en": "PDF 37 pages + EPUB",
     "jp": "PDF 37ページ ＋ EPUB",
-    "cn": "PDF 37 页 ＋ EPUB"
+    "cn": "PDF 37 頁 ＋ EPUB"
    },
    "catKw": {
     "kr": [],
@@ -20718,35 +20718,35 @@ window.STORE = {
      "オフライン"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線"
     ]
    },
    "why": {
     "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
     "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
-    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+    "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {
     "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
     "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
     "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
-    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+    "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -20769,24 +20769,24 @@ window.STORE = {
      "仕事の時間を半分に"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线",
-     "让工作时间减半"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線",
+     "讓工作時間減半"
     ]
    },
    "seoTitle": {
     "kr": "[무료] 복사해서 바로 쓰는 AI 프롬프트 15선 — 업무 시간 절반 줄이기 | 챗GPT 업무 활용 · 회의록 자동화",
     "en": "[FREE] 15 AI Prompts You Can Paste Right Now — halve the work | free AI prompts · ChatGPT prompts",
     "jp": "【無料】コピペで使えるAIプロンプト15選 — 仕事の時間を半分に | お試し · 節約",
-    "cn": "【免费】复制即用的AI提示词15选 — 让工作时间减半 | 试读 · 省钱"
+    "cn": "【免費】複製即用的AI提示詞15選 — 讓工作時間減半 | 試讀 · 省錢"
    },
    "seoDesc": {
     "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB. — AI 프롬프트 · 챗GPT 업무 활용 · 회의록 자동화. SoloBiz Tools.",
     "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB. — free AI prompts · ChatGPT prompts · meeting notes. SoloBiz Tools.",
     "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "邮件、会议记录、企划、客户回复、表格，加四个日常场景，15 个可直接粘贴的提示词与 Before/After 示例，7 天应用表。A4 PDF＋EPUB。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+    "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/free-ai-prompts-15-kr-card.webp",
@@ -20824,7 +20824,7 @@ window.STORE = {
     "kr": "무료 체험판 (0원)",
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
-    "cn": "免费试读 ($0)"
+    "cn": "免費試讀 ($0)"
    },
    "tabs": [
     "free"
@@ -20844,19 +20844,19 @@ window.STORE = {
     "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋",
     "en": "[FREE] The 7-Day Blood Sugar & Sleep Reset",
     "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット",
-    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置"
+    "cn": "【免費】血糖波動·飯後睏倦·睡眠疲勞 7天實戰重置"
    },
    "sub": {
     "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + 전자책(EPUB).",
     "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + ebook (EPUB).",
     "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋電子書籍(EPUB)。",
-    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋电子书(EPUB)。"
+    "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋電子書(EPUB)。"
    },
    "hook": {
     "kr": "점심을 먹고 두 시간 뒤가 늘 무겁고, 새벽 세 시에 눈이 떠집니까. 이 무료판은 그 두 가지를 같은 뿌리에서 다룹니다 — 첫 세 젓가락의 순서, 한 접시의 비율, 식후 10분, 그리고 잠들기 전 90분의 빛과 온도.",
     "en": "Two hours after lunch you are heavy again, and you wake at three. This free guide treats both from one root: the order of your first three bites, the ratio on the plate, ten minutes after eating, and the light and temperature of the last ninety minutes.",
     "jp": "昼食の2時間後に必ず重く、明け方3時に目が覚める。この無料版はその二つを同じ根から扱います — 最初の三口の順番、一皿の比率、食後10分、そして寝る前90分の光と温度。",
-    "cn": "午饭后两小时总是发沉，凌晨三点又醒。这份免费指南把这两件事放在同一个根上处理——前三口的顺序、一盘的比例、饭后十分钟，以及睡前九十分钟的光和温度。"
+    "cn": "午飯後兩小時總是發沉，凌晨三點又醒。這份免費指南把這兩件事放在同一個根上處理——前三口的順序、一盤的比例、飯後十分鐘，以及睡前九十分鐘的光和溫度。"
    },
    "inside": {
     "kr": [
@@ -20878,10 +20878,10 @@ window.STORE = {
      "A4 PDF 36ページ ＋ EPUB ・医療免責と受診基準を明記"
     ],
     "cn": [
-     "前三口、一盘比例、饭后十分钟",
-     "睡前九十分钟（光·温度·咖啡因）与七天执行表",
-     "四国饮食搭配表与五条需要就医的信号",
-     "A4 PDF 36 页 ＋ EPUB · 已注明医疗免责与就医标准"
+     "前三口、一盤比例、飯後十分鐘",
+     "睡前九十分鐘（光·溫度·咖啡因）與七天執行表",
+     "四國飲食搭配表與五條需要就醫的訊號",
+     "A4 PDF 36 頁 ＋ EPUB · 已註明醫療免責與就醫標準"
     ]
    },
    "price": {
@@ -20894,7 +20894,7 @@ window.STORE = {
     "kr": "무료 배포 (0원) · 회원가입 없이 바로 다운로드",
     "en": "Free ($0) · download now, no account needed",
     "jp": "無料配布（0円）・会員登録なしですぐダウンロード",
-    "cn": "免费发布（$0）· 无需注册，直接下载"
+    "cn": "免費釋出（$0）· 無需註冊，直接下載"
    },
    "buy": {
     "en": {
@@ -20949,7 +20949,7 @@ window.STORE = {
     "kr": "PDF 36쪽 + EPUB",
     "en": "PDF 36 pages + EPUB",
     "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 页 ＋ EPUB"
+    "cn": "PDF 36 頁 ＋ EPUB"
    },
    "catKw": {
     "kr": [],
@@ -20961,35 +20961,35 @@ window.STORE = {
      "オフライン"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線"
     ]
    },
    "why": {
     "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
     "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
-    "cn": "因为是免费版，所以没有删减。它和有料商品用的是同一套编辑与验证标准，这里写的 A4 页数和工具数都是把实际文件数出来的。四种语言，断网也能打开。用得顺手，就接着看每份免费版最后一页写的有料版。"
+    "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {
     "kr": "고정비가 새는 느낌은 있는데 어디서 새는지 모르는 사람, AI를 업무에 써 보고 싶지만 무엇을 시켜야 할지 모르는 사람, 오후의 처짐과 새벽 각성을 바꾸고 싶은 사람.",
     "en": "Anyone whose money leaks somewhere they cannot name, anyone who wants AI at work but does not know what to ask it, and anyone tired of the afternoon slump and the three a.m. wake-up.",
     "jp": "固定費が漏れている気はするが、どこで漏れているか分からない人。仕事でAIを使ってみたいが、何を頼めばいいか分からない人。午後のだるさと明け方の目覚めを変えたい人。",
-    "cn": "觉得钱在某处漏掉却说不清漏在哪里的人，想在工作中用 AI 却不知道让它做什么的人，想改变下午的塌陷和凌晨醒来的人。"
+    "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
     "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
-    "cn": "付款后立即下载。无需安装、无需注册，文件永久保存，手机、平板、电脑都能打开。数字文件下载后无法退款；若文件损坏或内容有误，我们会重新发送。"
+    "cn": "付款後立即下載。無需安裝、無需註冊，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
     "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
     "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "销售语言：{langs}。目前还没有你正在阅读的该语言版本。"
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
    },
    "kw": {
     "kr": [
@@ -21011,25 +21011,25 @@ window.STORE = {
      "オフライン"
     ],
     "cn": [
-     "免费",
-     "试读",
-     "省钱",
-     "离线",
-     "【免费】血糖波动",
-     "饭后困倦"
+     "免費",
+     "試讀",
+     "省錢",
+     "離線",
+     "【免費】血糖波動",
+     "飯後睏倦"
     ]
    },
    "seoTitle": {
     "kr": "[무료] 혈당 스파이크·식곤증·수면 피로 잡는 7일 실전 리셋 | 새벽 각성 · 7일 리셋",
     "en": "[FREE] The 7-Day Blood Sugar & Sleep Reset | blood sugar spike · food coma",
     "jp": "【無料】血糖スパイク・食後の眠気・睡眠疲労を整える7日リセット | お試し · 節約",
-    "cn": "【免费】血糖波动·饭后困倦·睡眠疲劳 7天实战重置 | 试读 · 省钱"
+    "cn": "【免費】血糖波動·飯後睏倦·睡眠疲勞 7天實戰重置 | 試讀 · 省錢"
    },
    "seoDesc": {
     "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB. — 혈당 스파이크 · 식곤증 · 새벽 각성. SoloBiz Tools.",
     "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB. — blood sugar spike · food coma · wake at 3am. SoloBiz Tools.",
     "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "用进食顺序和睡前九十分钟，改变下午的塌陷与凌晨醒来。四国餐桌搭配表、自检清单、五条就医信号。A4 PDF＋EPUB。 — 免费 · 试读 · 省钱. SoloBiz Tools."
+    "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card.webp",
@@ -21067,7 +21067,7 @@ window.STORE = {
     "kr": "무료 체험판 (0원)",
     "en": "Free samples ($0)",
     "jp": "無料お試し (0円)",
-    "cn": "免费试读 ($0)"
+    "cn": "免費試讀 ($0)"
    },
    "tabs": [
     "free"
@@ -21090,7 +21090,7 @@ window.STORE = {
     "kr": "판 그림 40여 장으로 활로·따냄·두 눈·패를 익히고, 클릭해서 푸는 사활 퍼즐 33문제와 계가 연습기, 원어민 해설 MP3 17트랙. 폰에서는 압축 없이 웹 바로보기.",
     "en": "40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
     "jp": "図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "40 餘幅圖解學會氣、提子、兩眼與劫，加上 30 餘道可點擊的死活題與計分練習、18 段語音。手機免解壓。"
+    "cn": "40 餘幅圖解學會氣、提子、兩眼與劫，加上 30 餘道可點選的死活題與計分練習、18 段語音。手機免解壓。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 초보가 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다. 이 책은 활로에서 시작해 14장 뒤 계가로 끝납니다.",
@@ -21127,7 +21127,7 @@ window.STORE = {
      "A4 本冊 56 頁 — 40 餘幅圖、33 題、解答、附錄 A~F",
      "A5 大字 109 頁 — 正文 14.1pt",
      "單檔閱讀器 — 滑動·方向鍵翻頁、S/M/L、深色模式、內嵌 17 段語音",
-     "33 道死活題＋計分練習 — 點擊即判定、貼 6.5 目",
+     "33 道死活題＋計分練習 — 點選即判定、貼 6.5 目",
      "17 段語音（17 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
      "附贈 2 件（單頁速查表、14 天追蹤表）· 購買者 ZIP 27 項 10.7MB"
     ]
@@ -21148,7 +21148,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -21270,7 +21270,7 @@ window.STORE = {
     "kr": "図版 40여 점으로 호흡점·따냄·두 눈·코우를 익히고, 클릭해서 푸는 詰碁 33문제와 지합 연습기, 해설 음성 17트랙. 폰에서는 압축 없이 웹 바로보기.",
     "en": "40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-solve life-and-death problems, a counting board and 17 narrated tracks.",
     "jp": "図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "40 餘幅圖解學習氣、提子、兩眼與劫，33 道可點擊的死活題、計分練習與 17 段語音。"
+    "cn": "40 餘幅圖解學習氣、提子、兩眼與劫，33 道可點選的死活題、計分練習與 17 段語音。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 한 판을 끝까지 두는 사람은 드뭅니다. 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다.",
@@ -21307,7 +21307,7 @@ window.STORE = {
      "A4 本冊 57 頁 — 40 餘幅圖、33 題、解答、附錄 A~G",
      "A5 大字 110 頁 — 正文 14.1pt",
      "單檔閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 17 段語音",
-     "33 道死活題＋計分練習 — 點擊即判定、日本規則（貼 6.5 目）",
+     "33 道死活題＋計分練習 — 點選即判定、日本規則（貼 6.5 目）",
      "17 段語音（16 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
      "附贈 2 件（單頁速查表、14 天追蹤表）· 購買者 ZIP 26 項 9.3MB"
     ]
@@ -21328,7 +21328,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -21508,7 +21508,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -21667,7 +21667,7 @@ window.STORE = {
      "A4 本冊 55 頁 — 40 餘幅圖、30 題、附錄 A~D",
      "A5 大字 134 頁 — 正文 13.5pt",
      "單檔閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
-     "30 題棋盤＋計分練習 — 點擊即時判定、數子法與比目法並列",
+     "30 題棋盤＋計分練習 — 點選即時判定、數子法與比目法並列",
      "18 段語音（8 分 42 秒）· EPUB 3.0（epubcheck 0/0/0）",
      "附贈 2 件（單頁速查表、14 天紀錄表）· 購買者 ZIP 28 項 13.9MB"
     ]
@@ -21688,7 +21688,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -21868,7 +21868,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -22048,7 +22048,7 @@ window.STORE = {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "发售特价·限时 — 最终金额以结账页面为准"
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "buy": {
     "kr": {
@@ -22155,3 +22155,4 @@ window.STORE = {
   }
  ]
 };
+

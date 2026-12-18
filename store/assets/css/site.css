@@ -481,7 +481,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pdone__media img{max-width:100%}
 
 /* 2026-12-17 일본어·중국어 페이지는 글자 단위 줄바꿈 허용(한국어 keep-all 유지) */
-html[lang="ja"] body,html[lang="zh-Hans"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:strict}
+html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:strict}
 /* 2026-12-17 무료 페이지 파트너 블록 가로 넘침 방지 */
 .wrap>.partner,.wrap>section{min-width:0;box-sizing:border-box}
 .partner{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}

@@ -497,7 +497,7 @@
     /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
     var lbl = document.createElement("span");
     lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "广告" };
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
     lbl.textContent = lmap[C.lang] || "AD";
     node.appendChild(lbl);
     var ins = document.createElement("ins");
@@ -740,20 +740,20 @@
       ko: "이 자료와 함께 쓰면 좋은 도구",
       en: "Tools that go with this",
       ja: "この資料と一緒に使う道具",
-      zh: "配套实用工具"
+      zh: "配套實用工具"
     };
     var headsList = {
       ko: "함께 쓰면 좋은 실용 도구",
       en: "Handy tools that go with our kits",
       ja: "一緒に使うと便利な道具",
-      zh: "配套实用工具"
+      zh: "配套實用工具"
     };
     var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦" };
     var notes = {
       ko: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
       en: "As an Amazon Associate we earn from qualifying purchases.",
       ja: "Amazonのアソシエイトとして、適格販売により収入を得ています。",
-      zh: "作为 Amazon Associates 成员，我们会从符合条件的购买中获得佣金。"
+      zh: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。"
     };
     var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具" };
 

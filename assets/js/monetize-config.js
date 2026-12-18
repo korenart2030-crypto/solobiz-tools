@@ -167,29 +167,29 @@ window.MONETIZE = {
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
     zh: {
-      exam:     [{ label: "科学计算器", q: "scientific calculator" }, { label: "考试用指针手表", q: "analog watch for exams" }],
-      language: [{ label: "无线耳机", q: "wireless earbuds" }, { label: "单词本", q: "vocabulary notebook" }],
-      health:   [{ label: "家用血压计", q: "blood pressure monitor" }, { label: "泡沫轴", q: "foam roller" }],
+      exam:     [{ label: "科學計算器", q: "scientific calculator" }, { label: "考試用指標手錶", q: "analog watch for exams" }],
+      language: [{ label: "無線耳機", q: "wireless earbuds" }, { label: "單詞本", q: "vocabulary notebook" }],
+      health:   [{ label: "家用血壓計", q: "blood pressure monitor" }, { label: "泡沫軸", q: "foam roller" }],
       sleep:    [{ label: "睡眠眼罩", q: "sleep mask" }, { label: "耳塞", q: "sleep earplugs" }],
-      cooking:  [{ label: "厨房电子秤", q: "digital kitchen scale" }, { label: "探针温度计", q: "instant read meat thermometer" }],
-      pet:      [{ label: "自动喂食器", q: "automatic pet feeder" }, { label: "宠物梳", q: "pet grooming brush" }],
-      kids:     [{ label: "蓝牙音箱", q: "bluetooth speaker" }, { label: "识字卡", q: "flash cards for toddlers" }],
-      business: [{ label: "无线数字键盘", q: "wireless numeric keypad" }, { label: "USB-C 扩展坞", q: "usb c hub" }],
-      money:    [{ label: "财务计算器", q: "financial calculator" }, { label: "记账本", q: "budget planner notebook" }],
-      "tw-etf": [{ label: "財務計算機", q: "financial calculator" }, { label: "12位計算機", q: "12 digit calculator" }, { label: "記帳本", q: "budget planner notebook" }, { label: "文件收納夾", q: "document organizer folder" }],
-      "tw-labor-tax": [{ label: "12位計算機", q: "12 digit calculator" }, { label: "文件掃描器", q: "document scanner" }, { label: "文件收納夾", q: "document organizer folder" }, { label: "碎紙機", q: "paper shredder" }],
-      "quick-save": [{ label: "12位計算機", q: "12 digit calculator" }, { label: "記帳本", q: "budget planner notebook" }, { label: "收據掃描器", q: "receipt scanner" }, { label: "文件收納夾", q: "document organizer folder" }],
-      auto:     [{ label: "行车记录仪", q: "dash cam" }, { label: "车载充气泵", q: "portable tire inflator" }],
-      home:     [{ label: "激光测距仪", q: "laser distance measure" }, { label: "充电螺丝刀", q: "cordless electric screwdriver" }],
-      travel:   [{ label: "行李箱秤", q: "luggage scale" }, { label: "压缩收纳袋", q: "travel compression bags" }],
-      camping:  [{ label: "露营灯", q: "camping lantern" }, { label: "户外电源", q: "portable power station" }],
-      "senior-care": [{ label: "家用血压计", q: "blood pressure monitor" }, { label: "浴室扶手", q: "bathroom grab bar" }],
-      "running-posture": [{ label: "泡沫轴", q: "foam roller" }, { label: "瑜伽垫", q: "yoga mat" }],
-      "music-hobby": [{ label: "夹式吉他调音器", q: "clip on guitar tuner" }, { label: "节拍器", q: "metronome" }],
-      game:     [{ label: "围棋套装", q: "go board game set" }, { label: "扑克筹码套装", q: "poker chip set" }],
-      focus:    [{ label: "番茄钟", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
-      mind:     [{ label: "手账本", q: "hardcover journal notebook" }, { label: "香薰机", q: "essential oil diffuser" }],
-      "default": [{ label: "12位计算器", q: "12 digit calculator" }, { label: "无线鼠标", q: "wireless mouse" }, { label: "USB-C 充电器", q: "usb c charger" }, { label: "移动电源", q: "portable charger power bank" }]
+      cooking:  [{ label: "廚房電子秤", q: "digital kitchen scale" }, { label: "探針溫度計", q: "instant read meat thermometer" }],
+      pet:      [{ label: "自動餵食器", q: "automatic pet feeder" }, { label: "寵物梳", q: "pet grooming brush" }],
+      kids:     [{ label: "藍芽音箱", q: "bluetooth speaker" }, { label: "識字卡", q: "flash cards for toddlers" }],
+      business: [{ label: "無線數字鍵盤", q: "wireless numeric keypad" }, { label: "USB-C 擴充套件塢", q: "usb c hub" }],
+      money:    [{ label: "財務計算器", q: "financial calculator" }, { label: "記帳本", q: "budget planner notebook" }],
+      "tw-etf": [{ label: "財務計算機", q: "financial calculator" }, { label: "12位計算機", q: "12 digit calculator" }, { label: "記帳本", q: "budget planner notebook" }, { label: "檔案收納夾", q: "document organizer folder" }],
+      "tw-labor-tax": [{ label: "12位計算機", q: "12 digit calculator" }, { label: "檔案掃描器", q: "document scanner" }, { label: "檔案收納夾", q: "document organizer folder" }, { label: "碎紙機", q: "paper shredder" }],
+      "quick-save": [{ label: "12位計算機", q: "12 digit calculator" }, { label: "記帳本", q: "budget planner notebook" }, { label: "收據掃描器", q: "receipt scanner" }, { label: "檔案收納夾", q: "document organizer folder" }],
+      auto:     [{ label: "行車記錄儀", q: "dash cam" }, { label: "車載充氣泵", q: "portable tire inflator" }],
+      home:     [{ label: "鐳射測距儀", q: "laser distance measure" }, { label: "充電螺絲刀", q: "cordless electric screwdriver" }],
+      travel:   [{ label: "行李箱秤", q: "luggage scale" }, { label: "壓縮收納袋", q: "travel compression bags" }],
+      camping:  [{ label: "露營燈", q: "camping lantern" }, { label: "戶外電源", q: "portable power station" }],
+      "senior-care": [{ label: "家用血壓計", q: "blood pressure monitor" }, { label: "浴室扶手", q: "bathroom grab bar" }],
+      "running-posture": [{ label: "泡沫軸", q: "foam roller" }, { label: "瑜伽墊", q: "yoga mat" }],
+      "music-hobby": [{ label: "夾式吉他調音器", q: "clip on guitar tuner" }, { label: "節拍器", q: "metronome" }],
+      game:     [{ label: "圍棋套裝", q: "go board game set" }, { label: "撲克籌碼套裝", q: "poker chip set" }],
+      focus:    [{ label: "番茄鍾", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
+      mind:     [{ label: "手帳本", q: "hardcover journal notebook" }, { label: "香薰機", q: "essential oil diffuser" }],
+      "default": [{ label: "12位計算器", q: "12 digit calculator" }, { label: "無線滑鼠", q: "wireless mouse" }, { label: "USB-C 充電器", q: "usb c charger" }, { label: "移動電源", q: "portable charger power bank" }]
     }
   },
 
@@ -262,7 +262,7 @@ window.MONETIZE = {
       ko: "판매액의 40%를 평생 자동 정산 — 블로거·유튜버 40% 파트너 모집",
       en: "Earn 40% of every sale for life — blogger & YouTuber partner program",
       ja: "売上の40%を生涯自動で受け取る — ブロガー・YouTuberパートナー募集",
-      zh: "终身获得每笔销售额的 40% — 博主与 YouTuber 合作伙伴招募"
+      zh: "終身獲得每筆銷售額的 40% — 部落客與 YouTuber 夥伴招募"
     }
   },
 
@@ -271,6 +271,6 @@ window.MONETIZE = {
     ko: "정식 본책은 독서 중 방해되는 배너 광고가 없습니다. 추천 도구 안내는 맨 마지막 부록 한 곳에만 있습니다.",
     en: "The full book has no distracting banner ads while you read — recommended tools appear only once, in the final appendix.",
     ja: "正規版の本編は読書中に邪魔なバナー広告がありません。おすすめツールのご案内は最後の付録に一度だけです。",
-    zh: "正版全书在阅读过程中没有干扰阅读的横幅广告 — 推荐工具仅在最后的附录中提示一次。"
+    zh: "正版全書在閱讀過程中沒有干擾閱讀的橫幅廣告 — 推薦工具僅在最後的附錄中提示一次。"
   }
 };

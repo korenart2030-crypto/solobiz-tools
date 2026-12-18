@@ -92,31 +92,31 @@
       ko: {"t": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트", "s": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.", "w": "정가 ₩9,900", "n": "₩3,900", "d": "61", "u": "https://korenart.kr/store/p/ko/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       en: {"t": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools", "s": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote,", "w": "List $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/en/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       ja: {"t": "1人事業者・フリーランスの単価計算ツール 5種キット", "s": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。", "w": "定価 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/ja/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
-      zh: {"t": "一人公司计算器·自由职业报价 5 件套", "s": "5 件离线 HTML 工具，无需安装与注册，一次买断。", "w": "原价 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/zh/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+      zh: {"t": "一人公司計算器·自由職業報價 5 件套", "s": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。", "w": "原價 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/zh/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
     },
     'Free-Three-Little-Pigs': {
       ko: {"t": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북", "s": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어", "w": "정가 ₩5,500~", "n": "₩2,900~", "d": "47", "u": "https://korenart.kr/store/p/ko/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
       en: {"t": "The Three Little Pigs — 4-Language Bedtime Story Audiobook", "s": "5 voices · 9 scenes · 14-page printable picture book — in four languages", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
       ja: {"t": "英語の童話 三匹のこぶた — 4か国語オーディオブック", "s": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語", "w": "定価 ¥990", "n": "¥500", "d": "49", "u": "https://korenart.kr/store/p/ja/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
-      zh: {"t": "英语童话 三只小猪 — 四语有声绘本", "s": "5 个角色配音 · 9 个场景 · 14 页可打印绘本 —— 四种语言", "w": "原价 $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/zh/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      zh: {"t": "英語童話 三隻小豬 — 四語有聲繪本", "s": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言", "w": "原價 $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/zh/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
     },
     'Free-Money-Leak-Kit': {
       ko: {"t": "구독료 절약·고정비 점검 10분 계산기", "s": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.", "w": "정가 ₩7,900", "n": "₩2,900", "d": "63", "u": "https://korenart.kr/store/p/ko/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
       en: {"t": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit", "s": "Find the subscriptions you forgot, and see what a year of cancelling them returns.", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
       ja: {"t": "サブスク・固定費の見直し計算キット", "s": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。", "w": "定価 ¥800", "n": "¥400", "d": "50", "u": "https://korenart.kr/store/p/ja/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
-      zh: {"t": "订阅费·固定支出 10 分钟体检工具包", "s": "找出被遗忘的订阅，算出取消后一年能留下多少。", "w": "原价 ¥800", "n": "¥400", "d": "50", "u": "https://korenart.kr/store/p/zh/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
+      zh: {"t": "訂閱費·固定支出 10 分鐘體檢工具包", "s": "找出被遺忘的訂閱，算出取消後一年能留下多少。", "w": "原價 ¥800", "n": "¥400", "d": "50", "u": "https://korenart.kr/store/p/zh/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
     },
     'Free-AI-Prompts-15': {
       ko: {"t": "AI 프롬프트 워크벤치", "s": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML.", "w": "정가 ₩7,900", "n": "₩3,900", "d": "51", "u": "https://korenart.kr/store/p/ko/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
       en: {"t": "AI Prompt Workbench", "s": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality sco", "w": "List $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/en/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
       ja: {"t": "AIプロンプト・ワークベンチ（オフライン4ツール）", "s": "オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。", "w": "定価 $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/ja/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
-      zh: {"t": "AI 提示词工作台（离线 4 件工具）", "s": "4 件离线 HTML 工具，无需安装与注册，一次买断。", "w": "原价 $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/zh/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
+      zh: {"t": "AI 提示詞工作臺（離線 4 件工具）", "s": "4 件離線 HTML 工具，無需安裝與註冊，一次買斷。", "w": "原價 $6.99", "n": "$3.99", "d": "43", "u": "https://korenart.kr/store/p/zh/prompt-workbench-kit.html", "b": "https://litt.ly/solobiztools/sale/aYPzAlx"},
     },
     'Free-Blood-Sugar-Sleep-Reset': {
       ko: {"t": "혈당 스파이크 잡는 식탁·운동·수치 루틴", "s": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계", "w": "정가 ₩9,900", "n": "₩4,900", "d": "51", "u": "https://korenart.kr/store/p/ko/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
       en: {"t": "Steady Glucose: Daily Habits, Meal Order & Lab Numbers", "s": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management", "w": "List $9.99", "n": "$4.99", "d": "50", "u": "https://korenart.kr/store/p/en/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
       ja: {"t": "血糖スパイクを抑える食卓・運動・数値ルーティン", "s": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計", "w": "定価 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/ja/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
-      zh: {"t": "稳住血糖峰值的餐桌、运动与数值流程", "s": "从糖尿病前期到治疗中的人，12周改变数字的23个设计", "w": "原价 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/zh/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
+      zh: {"t": "穩住血糖峰值的餐桌、運動與數值流程", "s": "從糖尿病前期到治療中的人，12周改變數字的23個設計", "w": "原價 ¥900", "n": "¥500", "d": "44", "u": "https://korenart.kr/store/p/zh/health-diabetes.html", "b": "https://litt.ly/solobiztools/sale/PrNpd2f"},
     },
     'Free-ComHwal2-2027-CBT15': {
       ko: {"t": "2027 컴퓨터활용능력 2급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 직접 확인해 쓴 핵심총정리 49쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-computer-skills-lv2.html", "b": "https://litt.ly/solobiztools/sale/2YFHPu8"},
@@ -225,31 +225,31 @@
       ko: '오프라인 HTML 계산기 + PDF 안내서 · 폰·PC 겸용 · 평생 소장',
       en: 'Offline HTML calculators + PDF guide · phone & PC · yours for life',
       ja: 'オフラインHTML計算ツール＋PDFガイド・スマホ/PC対応・永久保存',
-      zh: '离线 HTML 计算器＋PDF 指南·手机/电脑通用·永久保存'
+      zh: '離線 HTML 計算器＋PDF 指南·手機/電腦通用·永久儲存'
     },
     prompt: {
       ko: '오프라인 HTML 도구 + PDF 프롬프트 시트 · 폰·PC 겸용 · 평생 소장',
       en: 'Offline HTML tool + PDF prompt sheets · phone & PC · yours for life',
       ja: 'オフラインHTMLツール＋PDFプロンプト集・スマホ/PC対応・永久保存',
-      zh: '离线 HTML 工具＋PDF 提示词表·手机/电脑通用·永久保存'
+      zh: '離線 HTML 工具＋PDF 提示詞表·手機/電腦通用·永久儲存'
     },
     tale: {
       ko: '4개국어 오디오(MP3) + 인쇄용 그림책 PDF · 11편 전집으로 이어집니다',
       en: 'Four-language audio (MP3) + printable picture book PDF · continues into the 11-story set',
       ja: '4か国語音声(MP3)＋印刷用絵本PDF・全11編セットへ',
-      zh: '四语音频(MP3)＋可打印绘本 PDF·可延伸至 11 篇全集'
+      zh: '四語音訊(MP3)＋可列印繪本 PDF·可延伸至 11 篇全集'
     },
     health: {
       ko: 'PDF 전자책 + 7일 기록지 · 폰·PC 겸용 · 평생 소장',
       en: 'PDF e-book + 7-day tracker · phone & PC · yours for life',
       ja: 'PDF電子書籍＋7日記録シート・スマホ/PC対応・永久保存',
-      zh: 'PDF 电子书＋7 天记录表·手机/电脑通用·永久保存'
+      zh: 'PDF 電子書＋7 天記錄表·手機/電腦通用·永久儲存'
     },
     cert: {
       ko: '핵심총정리 PDF + 실전 모의고사 세트 · 폰·PC 겸용 · 평생 소장',
       en: 'Study guide PDF + practice test set · phone & PC · yours for life',
       ja: 'テキストPDF＋オフライン模擬試験・スマホ/PC対応・永久保存',
-      zh: '核心讲义 PDF＋离线模拟考·手机/电脑通用·永久保存'
+      zh: '核心講義 PDF＋離線模擬考·手機/電腦通用·永久儲存'
     }
   };
 
@@ -321,24 +321,24 @@
       upNone: '',
     },
     zh: {
-      badge: '免费 · 0 元',
-      title: '下载前，只需填写一个邮箱',
-      sub: '<b>{name}</b> — 填好邮箱后<b>立即开始下载</b>，同时把同一文件和<b>奖励表也发送到您的邮箱</b>。',
-      label: '邮箱地址',
+      badge: '免費 · 0 元',
+      title: '下載前，只需填寫一個郵箱',
+      sub: '<b>{name}</b> — 填好郵箱後<b>立即開始下載</b>，同時把同一檔案和<b>獎勵表也傳送到您的郵箱</b>。',
+      label: '郵箱地址',
       placeholder: 'name@example.com',
-      consent: '提交即表示同意接收免费资料说明邮件，以及 3 天后、7 天后的使用技巧和优惠信息。如不想收到，随时回复“退订”即可。',
-      button: '领取（立即下载）',
-      sending: '发送中…',
-      invalid: '请检查邮箱地址格式。',
-      close: '关闭',
-      successTitle: '已开始下载',
-      successBody: '同一文件的链接和<b>奖励表</b>也已发送到您的邮箱，通常 1~2 秒内到达，请查收。',
-      remember: '下次用这个浏览器下载其他免费资料时，不用再输入邮箱。',
-      ok: '确定',
-      upKicker: '这份免费版的完整版 — 现在最便宜',
-      upInc: 'PDF＋离线模拟考＋手机·电脑通用·付款后立即下载·永久保存',
-      upCta: '查看完整版 →',
-      upBuy: '立即购买 →',
+      consent: '提交即表示同意接收免費資料說明郵件，以及 3 天後、7 天後的使用技巧和優惠資訊。如不想收到，隨時回覆“退訂”即可。',
+      button: '領取（立即下載）',
+      sending: '傳送中…',
+      invalid: '請檢查郵箱地址格式。',
+      close: '關閉',
+      successTitle: '已開始下載',
+      successBody: '同一檔案的連結和<b>獎勵表</b>也已傳送到您的郵箱，通常 1~2 秒內到達，請查收。',
+      remember: '下次用這個瀏覽器下載其他免費資料時，不用再輸入郵箱。',
+      ok: '確定',
+      upKicker: '這份免費版的完整版 — 現在最便宜',
+      upInc: 'PDF＋離線模擬考＋手機·電腦通用·付款後立即下載·永久儲存',
+      upCta: '檢視完整版 →',
+      upBuy: '立即購買 →',
       upOff: '省 {pct}%',
       upNone: '',
     }
