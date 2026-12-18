@@ -1682,6 +1682,24 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "taikyo-38": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": "https://payhip.com/KorenartTools"
+  },
+  "tw-deposit-defense": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3066,6 +3084,22 @@
    "lang": "en",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/unpaid-invoice-72h.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "taikyo-38": {
+   "slug": "taikyo-38",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/taikyo-38.html",
+   "price": "¥200",
+   "in_store": true
+  },
+  "tw-deposit-defense": {
+   "slug": "tw-deposit-defense",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-deposit-defense.html",
    "price": "US$1.99",
    "in_store": true
   }
