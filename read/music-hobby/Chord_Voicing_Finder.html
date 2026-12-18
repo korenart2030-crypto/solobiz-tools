@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A2344">
+<title>코드 · 보이싱 파인더 — 통기타·피아노 입문 키트</title>
+<meta name="description" content="근음 12개 × 코드 5종(Major·Minor·7th·Maj7·m7)의 기타 지판과 피아노 건반을 동시에. 화음 재생과 4마디 진행 미리듣기. 인터넷 없이 동작.">
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#FAF7F1;--panel:#FFFDF7;--ink:#1F1B2C;--ink2:#3D374D;--muted:#6C6A62;
+ --rule:#DCD5C8;--violet:#2A2344;--violet2:#3E3560;--amber:#B4762F;--amber2:#F2E2CC;
+ --sage:#4C6B5A;--sage2:#E4EEE7;--blue:#3A4F7A;--blue2:#E6EBF3;--danger:#9C3B33}
+@media(prefers-color-scheme:dark){:root{--paper:#14121C;--panel:#1C1926;--ink:#EFEBE2;--ink2:#D2CCC0;
+ --muted:#9C968A;--rule:#383246;--violet:#9E8FD0;--violet2:#B7A9E0;--amber:#E0A868;--amber2:#2E2618;
+ --sage:#9CC9B0;--sage2:#1E2E26;--blue:#9FB6DD;--blue2:#1C2434}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ font-size:16px;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(158deg,#1B1630,#2A2344 55%,#443966);color:#FBF6EC;padding:1.2rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.22em;opacity:.85}
+header h1{font-size:1.32em;margin:.3em 0 .2em;font-weight:900;line-height:1.25}
+header h1 em{font-style:normal;color:#F2C58C}
+header p{margin:0;font-size:.8em;color:#E4DCCB}
+main{max-width:760px;margin:0 auto;padding:1rem .9rem 3rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1rem;margin:.8rem 0}
+h2{font-size:.92em;color:var(--violet);margin:.2rem 0 .6rem;letter-spacing:.02em}
+.tabs{display:flex;gap:.4rem;margin:.6rem 0 .2rem}
+.tabs button{flex:1;padding:.7rem .4rem;border:1px solid var(--rule);background:var(--panel);
+ color:var(--ink2);border-radius:10px;font-size:.9em;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button.chip{border:1px solid var(--rule);background:var(--panel);color:var(--ink2);border-radius:999px;
+ padding:.42rem .8rem;font-size:.85em;font-weight:700;cursor:pointer}
+button.chip.on{background:var(--amber2);border-color:var(--amber);color:var(--ink)}
+.bpm{font-variant-numeric:tabular-nums;font-weight:900;font-size:2.6em;color:var(--violet);line-height:1}
+.bpm small{font-size:.32em;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.ctrl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.ctrl button{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:.55rem .9rem;
+ font-size:.9em;font-weight:700;color:var(--ink2);cursor:pointer}
+.ctrl button.primary{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.ctrl button.stop{background:var(--danger);color:#fff;border-color:var(--danger)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--amber)}
+.dots{display:flex;gap:.45rem;margin:.8rem 0 .2rem;flex-wrap:wrap}
+.dot{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--rule);display:flex;
+ align-items:center;justify-content:center;font-size:.8em;font-weight:900;color:var(--muted);background:var(--panel)}
+.dot.strong{border-color:var(--amber);color:var(--amber)}
+.dot.hit{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.06)}
+.dot.hit.strong{background:var(--amber);border-color:var(--amber);color:#2A2344}
+.meters button{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:.45rem .8rem;
+ font-weight:800;font-size:.85em;color:var(--ink2);cursor:pointer}
+.meters button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.tone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.45rem}
+.tone-grid button{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:.55rem .3rem;
+ cursor:pointer;font-size:.82em;font-weight:700;color:var(--ink2);line-height:1.25}
+.tone-grid button b{display:block;font-size:1.05em;color:var(--violet)}
+.tone-grid button span{font-size:.82em;color:var(--muted);font-weight:600}
+.tone-grid button:active{background:var(--amber2)}
+.hint{font-size:.78em;color:var(--muted);margin:.4rem 0 0}
+.note-list{font-size:.85em;color:var(--ink2);margin:.4rem 0 0}
+.chordname{font-size:1.6em;font-weight:900;color:var(--violet);min-width:4.5em}
+svg{display:block;width:100%;height:auto}
+.instrument{display:flex;gap:.4rem;margin:.2rem 0 .6rem}
+.instrument button{flex:1;border:1px solid var(--rule);background:var(--panel);border-radius:10px;
+ padding:.6rem;font-weight:800;color:var(--ink2);cursor:pointer;font-size:.88em}
+.instrument button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.roots{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.4rem 0}
+.roots button, .types button{border:1px solid var(--rule);background:var(--panel);border-radius:9px;
+ padding:.5rem .2rem;font-weight:800;font-size:.9em;color:var(--ink2);cursor:pointer}
+.roots button.on,.types button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.35rem;margin:.4rem 0}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.7rem;margin:.6rem 0}
+.panel h3{margin:0 0 .4rem;font-size:.82em;color:var(--muted);letter-spacing:.08em}
+footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.4rem;font-size:.74em;color:var(--muted);line-height:1.7}
+@media(max-width:420px){
+ header h1{font-size:1.16em}
+ .bpm{font-size:2.1em}
+ .roots{grid-template-columns:repeat(4,1fr)}
+ .tone-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">GUITAR · PIANO · VOCAL — OFFLINE TOOL 2</div>
+  <h1>코드 <em>· 보이싱 파인더</em></h1>
+  <p>근음 12 × 5종 — 지판과 건반을 눈으로, 소리를 귀로. PC · 태블릿 · 모바일 반응형 · ∞ 평생 소장</p>
+</header>
+<main>
+  <div class="card">
+    <div class="instrument" id="inst">
+      <button data-i="guitar" class="on">통기타</button>
+      <button data-i="piano">피아노</button>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div class="chordname" id="cname">C</div>
+      <button id="play" class="chip on" style="padding:.6rem 1rem">▶ 화음 듣기</button>
+    </div>
+    <h3 style="margin:.6rem 0 .2rem;font-size:.78em;color:var(--muted);letter-spacing:.08em">근음</h3>
+    <div class="roots" id="roots"></div>
+    <h3 style="margin:.6rem 0 .2rem;font-size:.78em;color:var(--muted);letter-spacing:.08em">코드 종류</h3>
+    <div class="types" id="types"></div>
+    <div class="note-list" id="notes"></div>
+  </div>
+
+  <div class="panel" id="fretpanel">
+    <h3>기타 지판 — 6번줄(왼쪽) → 1번줄</h3>
+    <div id="fret"></div>
+  </div>
+  <div class="panel" id="keypanel">
+    <h3>피아노 건반 — C4 ~ C6</h3>
+    <div id="keys"></div>
+  </div>
+
+  <div class="card">
+    <h2>4마디 진행 미리듣기</h2>
+    <div class="row" id="progs"></div>
+    <p class="hint" id="prognote">진행을 고르고 재생을 누르면 4마디가 이어집니다. BPM 80, 한 마디에 한 코드.</p>
+    <div class="ctrl">
+      <button id="progplay" class="primary">▶ 진행 재생</button>
+      <button id="stop" class="stop">정지</button>
+    </div>
+    <div class="note-list" id="progline"></div>
+  </div>
+</main>
+<footer>
+  <div>KORENART PRESS · 2027 통기타·피아노·보컬 독학 입문 키트 · 오프라인 도구 ②</div>
+  <div>PC · 태블릿 · 모바일 반응형 · ∞ 평생 소장 · 인터넷 없이 동작합니다. 선택은 이 기기에만 저장됩니다.</div>
+</footer>
+<script>
+(function(){
+"use strict";
+var NOTES=["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var TYPES=[{"key": "M", "label": "Major", "suffix": "", "iv": [0, 4, 7]}, {"key": "m", "label": "Minor", "suffix": "m", "iv": [0, 3, 7]}, {"key": "7", "label": "7th", "suffix": "7", "iv": [0, 4, 7, 10]}, {"key": "maj7", "label": "Maj7", "suffix": "maj7", "iv": [0, 4, 7, 11]}, {"key": "m7", "label": "m7", "suffix": "m7", "iv": [0, 3, 7, 10]}];
+var OPEN={"0|M": [-1, 3, 2, 0, 1, 0], "7|M": [3, 2, 0, 0, 0, 3], "2|M": [-1, -1, 0, 2, 3, 2], "9|M": [-1, 0, 2, 2, 2, 0], "4|M": [0, 2, 2, 1, 0, 0], "5|M": [-1, -1, 3, 2, 1, 1], "9|m": [-1, 0, 2, 2, 1, 0], "4|m": [0, 2, 2, 0, 0, 0], "2|m": [-1, -1, 0, 2, 3, 1], "11|m": [-1, 2, 4, 4, 3, 2], "6|m": [2, 4, 4, 2, 2, 2], "0|7": [-1, 3, 2, 3, 1, 0], "7|7": [3, 2, 0, 0, 0, 1], "2|7": [-1, -1, 0, 2, 1, 2], "9|7": [-1, 0, 2, 0, 2, 0], "4|7": [0, 2, 0, 1, 0, 0], "11|7": [-1, 2, 1, 2, 0, 2], "0|maj7": [-1, 3, 2, 0, 0, 0], "5|maj7": [-1, -1, 3, 2, 1, 0], "7|maj7": [3, 2, 0, 0, 0, 2], "2|maj7": [-1, -1, 0, 2, 2, 2], "9|maj7": [-1, 0, 2, 1, 2, 0], "9|m7": [-1, 0, 2, 0, 1, 0], "4|m7": [0, 2, 0, 0, 0, 0], "2|m7": [-1, -1, 0, 2, 1, 1], "11|m7": [-1, 2, 4, 2, 3, 2]};
+var OVERRIDE={"11|m": [2, 1, 5], "11|m7": [2, 1, 5], "6|m": [2, 0, 5], "5|M": [1, 4, 5]};
+var SHAPES={
+  E:{M:[0,2,2,1,0,0],m:[0,2,2,0,0,0],7:[0,2,0,1,0,0],maj7:[0,2,1,1,0,0],m7:[0,2,0,0,0,0]},
+  A:{M:[-1,0,2,2,2,0],m:[-1,0,2,2,1,0],7:[-1,0,2,0,2,0],maj7:[-1,0,2,1,2,0],m7:[-1,0,2,0,1,0]}
+};
+var ROOTPC={E:4,A:9};
+var PROGS=[{"key": "pop", "name": "C–G–Am–F", "ko": "팝의 1–5–6–4", "note": "가장 많이 쓰이는 진행. 이 네 개만 익혀도 부를 수 있는 곡이 수십 곡입니다.", "chords": [["C", "M"], ["G", "M"], ["A", "m"], ["F", "M"]]}, {"key": "fifties", "name": "C–Am–Dm–G7", "ko": "50년대 진행 1–6–2–5", "note": "옛 가요·재즈 스탠더드의 뼈대. 마지막 G7이 C로 돌아가려는 힘을 만듭니다.", "chords": [["C", "M"], ["A", "m"], ["D", "m"], ["G", "7"]]}, {"key": "sixfour", "name": "Am–F–C–G", "ko": "6–4–1–5", "note": "차분하게 시작해 밝게 풀리는 진행. 발라드에 잘 맞습니다.", "chords": [["A", "m"], ["F", "M"], ["C", "M"], ["G", "M"]]}, {"key": "canon", "name": "F–G–Em–Am", "ko": "캐논 진행", "note": "계단처럼 내려가는 베이스가 특징. 피아노 아르페지오와 잘 어울립니다.", "chords": [["F", "M"], ["G", "M"], ["E", "m"], ["A", "m"]]}, {"key": "blues", "name": "C–F–C–G7", "ko": "12마디 블루스의 앞 4마디", "note": "블루스·록의 기본. 왼손 근음만 바꿔도 반주가 됩니다.", "chords": [["C", "M"], ["F", "M"], ["C", "M"], ["G", "7"]]}, {"key": "jazz", "name": "Dm7–G7–Cmaj7–Cmaj7", "ko": "2–5–1 재즈", "note": "재즈의 마침표. 7화음 세 개로 감성적인 마무리를 만듭니다.", "chords": [["Dm", "m7"], ["G", "7"], ["C", "maj7"], ["C", "maj7"]]}];
+var MIDI=[40,45,50,55,59,64];
+var WHITE=[0,2,4,5,7,9,11], BLACK=[1,3,6,8,10];
+var st={root:0,type:"M",inst:"guitar",prog:"pop"};
+
+function suffix(k){ for(var i=0;i<TYPES.length;i++) if(TYPES[i].key===k) return TYPES[i].suffix; return ""; }
+function label(k){ for(var i=0;i<TYPES.length;i++) if(TYPES[i].key===k) return TYPES[i].label; return k; }
+function ivs(k){ for(var i=0;i<TYPES.length;i++) if(TYPES[i].key===k) return TYPES[i].iv; return [0,4,7]; }
+function chordName(r,k){ return NOTES[r]+suffix(k); }
+
+function shapeFor(root,k){
+  var best=null;
+  ["E","A"].forEach(function(sh){
+    var fret=((root-ROOTPC[sh])%12+12)%12;
+    var cand=[fret, sh==="E"?0:1, sh, fret];
+    if(best===null || cand[0]<best[0] || (cand[0]===best[0] && cand[1]<best[1])) best=cand;
+  });
+  var sh=best[2], fret=best[3], base=SHAPES[sh][k], out=[];
+  for(var i=0;i<6;i++) out.push(base[i]<0?-1:base[i]+fret);
+  var barre = fret>0 ? [fret, sh==="E"?0:1, 5] : null;
+  return {frets:out, barre:barre};
+}
+function voicing(root,k){
+  var key=root+"|"+k, frets, barre=null;
+  if(OPEN.hasOwnProperty(key)){ frets=OPEN[key].slice(); barre=OVERRIDE.hasOwnProperty(key)?OVERRIDE[key].slice():null; }
+  else { var s=shapeFor(root,k); frets=s.frets; barre=s.barre; }
+  var pos=frets.filter(function(f){return f>0;});
+  var base = (!pos.length || Math.max.apply(null,pos)<=4) ? 1 : Math.min.apply(null,pos);
+  return {name:chordName(root,k), frets:frets, base:base, barre:barre};
+}
+function pianoNotes(root,k){
+  var base=60+root, iv=ivs(k), out=[];
+  for(var i=0;i<iv.length;i++) out.push(base+iv[i]);
+  return out;
+}
+function noteName(m){ return NOTES[m%12]+Math.floor(m/12-1); }
+
+/* ---------- 지판 SVG ---------- */
+function fretSVG(v){
+  var w=420,h=210,left=34,top=34,sw=(w-left-24)/5,fh=32;
+  var s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+v.name+' 기타 지판">';
+  s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none"/>';
+  s+='<text x="'+(w/2)+'" y="20" text-anchor="middle" font-size="15" font-weight="900" fill="#2A2344">'+v.name+'</text>';
+  if(v.base===1) s+='<rect x="'+(left-2)+'" y="'+(top-4)+'" width="'+(sw*5+4)+'" height="5" fill="#2A2344"/>';
+  else s+='<text x="'+(left-8)+'" y="'+(top+fh*0.8)+'" text-anchor="end" font-size="11" font-weight="700" fill="#6C6A62">'+v.base+'</text>';
+  for(var i=0;i<6;i++){
+    var x=left+sw*i;
+    s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(top+fh*4)+'" stroke="#B6A79C" stroke-width="1.4"/>';
+  }
+  for(var j=1;j<=4;j++){
+    var y=top+fh*j;
+    s+='<line x1="'+left+'" y1="'+y+'" x2="'+(left+sw*5)+'" y2="'+y+'" stroke="#DCD0C6" stroke-width="1"/>';
+  }
+  if(v.barre){
+    var bf=v.barre[0], i0=v.barre[1], i1=v.barre[2], rel=bf-v.base;
+    if(rel>=0 && rel<=3){
+      var yy=top+fh*rel+fh/2;
+      s+='<rect x="'+(left+sw*i0-6)+'" y="'+(yy-6)+'" width="'+(sw*(i1-i0)+12)+'" height="12" rx="6" fill="#B4762F"/>';
+    }
+  }
+  for(var k2=0;k2<6;k2++){
+    var f=v.frets[k2], xx=left+sw*k2;
+    if(f<0) s+='<text x="'+xx+'" y="'+(top-10)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#9C3B33">×</text>';
+    else if(f===0) s+='<circle cx="'+xx+'" cy="'+(top-12)+'" r="4.5" fill="none" stroke="#4C6B5A" stroke-width="1.8"/>';
+    else {
+      var rel2=f-v.base;
+      if(!(v.barre && v.barre[1]<=k2 && k2<=v.barre[2] && f===v.barre[0]) && rel2>=0 && rel2<=3){
+        var y2=top+fh*rel2+fh/2;
+        s+='<circle cx="'+xx+'" cy="'+y2+'" r="7" fill="#2A2344"/>';
+      }
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- 건반 SVG ---------- */
+function keySVG(notes){
+  var pcs={}; notes.forEach(function(m){ pcs[m]=true; });
+  var start=60,end=84;
+  var whites=[], m;
+  for(m=start;m<=end;m++) if(WHITE.indexOf(m%12)>=0) whites.push(m);
+  var w=560,h=150,kw=w/whites.length,top=22;
+  var s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="피아노 건반 코드 위치">';
+  var pos={};
+  whites.forEach(function(mm,i){
+    var x=i*kw; pos[mm]=x;
+    var on=!!pcs[mm];
+    s+='<rect x="'+x+'" y="'+top+'" width="'+(kw+0.4)+'" height="104" fill="'+(on?'#B4762F':'#FFFFFF')+'" stroke="#8A7E75" stroke-width="1"/>';
+    if(mm%12===0) s+='<text x="'+(x+kw/2)+'" y="'+(top+98)+'" text-anchor="middle" font-size="8" fill="'+(on?'#fff':'#6C6A62')+'" font-weight="700">'+noteName(mm)+'</text>';
+  });
+  for(m=start;m<=end;m++){
+    if(BLACK.indexOf(m%12)>=0){
+      var left=pos[m-1]; if(left===undefined) continue;
+      var bw=kw*0.62, x2=left+kw-bw/2;
+      var on2=!!pcs[m];
+      s+='<rect x="'+x2+'" y="'+top+'" width="'+bw+'" height="64" rx="2" fill="'+(on2?'#B4762F':'#2B2B2B')+'" stroke="#1A1A1A" stroke-width=".8"/>';
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- 오디오 ---------- */
+var ac=null;
+function ctx(){
+  if(!ac){ var C=window.AudioContext||window.webkitAudioContext; ac=new C(); }
+  if(ac.state==="suspended") ac.resume();
+  return ac;
+}
+function playMidi(m, when, dur){
+  var a=ctx(), f=440*Math.pow(2,(m-69)/12), t=when||a.currentTime, g=a.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.22,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  g.connect(a.destination);
+  var parts = st.inst==="guitar" ? [[1,1],[2,.4],[3,.18]] : [[1,1],[2,.25]];
+  parts.forEach(function(p){
+    var o=a.createOscillator(), gg=a.createGain();
+    o.type="triangle"; o.frequency.value=f*p[0]; gg.gain.value=p[1];
+    o.connect(gg).connect(g); o.start(t); o.stop(t+dur+0.03);
+  });
+}
+function playChord(root,k,dur){
+  var ns=pianoNotes(root,k), t=ctx().currentTime+0.02;
+  ns.forEach(function(m,i){ playMidi(m, t+i*0.045, dur||1.1); });
+}
+var progTimer=null;
+function playProg(){
+  stopProg();
+  var p=null; PROGS.forEach(function(x){ if(x.key===st.prog) p=x; });
+  if(!p) return;
+  var t=ctx().currentTime+0.05, beat=60/80*2;
+  p.chords.forEach(function(c,i){
+    var r=NOTES.indexOf(c[0]);
+    var ns=pianoNotes(r,c[1]);
+    ns.forEach(function(m,j){ playMidi(m, t+i*beat+j*0.04, beat*0.95); });
+  });
+  document.getElementById("progline").textContent = "재생 중 · "+p.name+" ("+p.ko+")";
+  progTimer=setTimeout(function(){ document.getElementById("progline").textContent="재생 완료 · "+p.name; }, p.chords.length*beat*1000);
+}
+function stopProg(){ if(progTimer) clearTimeout(progTimer); progTimer=null; }
+
+/* ---------- 렌더 ---------- */
+function render(){
+  var v=voicing(st.root,st.type), ns=pianoNotes(st.root,st.type);
+  document.getElementById("cname").textContent=v.name;
+  document.getElementById("fret").innerHTML=fretSVG(v);
+  document.getElementById("keys").innerHTML=keySVG(ns);
+  document.getElementById("notes").textContent =
+    "구성음 "+ns.map(noteName).join(" · ")+"   |   기타 운지 "+v.frets.map(function(f){return f<0?"x":f;}).join(" ")+"   |   프렛 "+v.base+"부터";
+  document.getElementById("fretpanel").style.opacity = st.inst==="guitar" ? "1" : ".72";
+  document.getElementById("keypanel").style.opacity = st.inst==="piano" ? "1" : ".72";
+  var rs=document.querySelectorAll("#roots button");
+  for(var i=0;i<rs.length;i++) rs[i].classList.toggle("on", i===st.root);
+  var ts=document.querySelectorAll("#types button");
+  for(var j=0;j<ts.length;j++) ts[j].classList.toggle("on", ts[j].getAttribute("data-t")===st.type);
+  var ins=document.querySelectorAll("#inst button");
+  for(var q=0;q<ins.length;q++) ins[q].classList.toggle("on", ins[q].getAttribute("data-i")===st.inst);
+  var ps=document.querySelectorAll("#progs button");
+  for(var r2=0;r2<ps.length;r2++) ps[r2].classList.toggle("on", ps[r2].getAttribute("data-p")===st.prog);
+  try{ localStorage.setItem("cv_state", JSON.stringify(st)); }catch(e){}
+}
+function init(){
+  document.getElementById("roots").innerHTML = NOTES.map(function(n,i){
+    return '<button data-r="'+i+'" class="'+(i===st.root?"on":"")+'">'+n+'</button>';
+  }).join("");
+  document.getElementById("types").innerHTML = TYPES.map(function(t){
+    return '<button data-t="'+t.key+'" class="'+(t.key===st.type?"on":"")+'">'+t.label+'</button>';
+  }).join("");
+  document.getElementById("progs").innerHTML = PROGS.map(function(p){
+    return '<button class="chip'+(p.key===st.prog?" on":"")+'" data-p="'+p.key+'">'+p.name+'</button>';
+  }).join("");
+  var note=PROGS.filter(function(p){return p.key===st.prog;})[0];
+  if(note) document.getElementById("prognote").textContent = note.ko+" — "+note.note;
+}
+
+document.addEventListener("click", function(e){
+  var t=e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-r")){ st.root=parseInt(t.getAttribute("data-r"),10); return render(); }
+  if(t.hasAttribute("data-t")){ st.type=t.getAttribute("data-t"); return render(); }
+  if(t.hasAttribute("data-i")){ st.inst=t.getAttribute("data-i"); return render(); }
+  if(t.hasAttribute("data-p")){
+    st.prog=t.getAttribute("data-p");
+    var p=PROGS.filter(function(x){return x.key===st.prog;})[0];
+    if(p) document.getElementById("prognote").textContent = p.ko+" — "+p.note;
+    return render();
+  }
+  if(t.id==="play") return playChord(st.root, st.type, 1.3);
+  if(t.id==="progplay") return playProg();
+  if(t.id==="stop") return stopProg();
+});
+
+try{
+  var sv=JSON.parse(localStorage.getItem("cv_state")||"null");
+  if(sv && typeof sv.root==="number") { st.root=sv.root; st.type=sv.type||"M"; st.inst=sv.inst||"guitar"; st.prog=sv.prog||"pop"; }
+}catch(e){}
+init(); render();
+
+window.__chord={
+  getVoicing: function(r,k){ return voicing(r,k); },
+  pianoNotes: pianoNotes,
+  noteName: noteName,
+  progressions: function(){ return PROGS.slice(); },
+  current: function(){ return {root:st.root, type:st.type, name:chordName(st.root,st.type), inst:st.inst, prog:st.prog}; },
+  set: function(r,k){ st.root=r; st.type=k; render(); },
+  setInst: function(i){ st.inst=i; render(); },
+  playChord: playChord,
+  playProg: playProg
+};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A2344">
+<title>메트로놈 · 튜너 — 통기타·피아노·보컬 입문 키트</title>
+<meta name="description" content="BPM 40~220 메트로놈(2/4·3/4·4/4·6/8, 강박·약박)과 기타 6현·피아노 A440·발성 C3~C5 기준음 튜너. 인터넷 없이 동작하는 오프라인 도구.">
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#FAF7F1;--panel:#FFFDF7;--ink:#1F1B2C;--ink2:#3D374D;--muted:#6C6A62;
+ --rule:#DCD5C8;--violet:#2A2344;--violet2:#3E3560;--amber:#B4762F;--amber2:#F2E2CC;
+ --sage:#4C6B5A;--sage2:#E4EEE7;--blue:#3A4F7A;--blue2:#E6EBF3;--danger:#9C3B33}
+@media(prefers-color-scheme:dark){:root{--paper:#14121C;--panel:#1C1926;--ink:#EFEBE2;--ink2:#D2CCC0;
+ --muted:#9C968A;--rule:#383246;--violet:#9E8FD0;--violet2:#B7A9E0;--amber:#E0A868;--amber2:#2E2618;
+ --sage:#9CC9B0;--sage2:#1E2E26;--blue:#9FB6DD;--blue2:#1C2434}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ font-size:16px;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(158deg,#1B1630,#2A2344 55%,#443966);color:#FBF6EC;padding:1.2rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.22em;opacity:.85}
+header h1{font-size:1.32em;margin:.3em 0 .2em;font-weight:900;line-height:1.25}
+header h1 em{font-style:normal;color:#F2C58C}
+header p{margin:0;font-size:.8em;color:#E4DCCB}
+main{max-width:760px;margin:0 auto;padding:1rem .9rem 3rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1rem;margin:.8rem 0}
+h2{font-size:.92em;color:var(--violet);margin:.2rem 0 .6rem;letter-spacing:.02em}
+.tabs{display:flex;gap:.4rem;margin:.6rem 0 .2rem}
+.tabs button{flex:1;padding:.7rem .4rem;border:1px solid var(--rule);background:var(--panel);
+ color:var(--ink2);border-radius:10px;font-size:.9em;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button.chip{border:1px solid var(--rule);background:var(--panel);color:var(--ink2);border-radius:999px;
+ padding:.42rem .8rem;font-size:.85em;font-weight:700;cursor:pointer}
+button.chip.on{background:var(--amber2);border-color:var(--amber);color:var(--ink)}
+.bpm{font-variant-numeric:tabular-nums;font-weight:900;font-size:2.6em;color:var(--violet);line-height:1}
+.bpm small{font-size:.32em;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.ctrl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.ctrl button{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:.55rem .9rem;
+ font-size:.9em;font-weight:700;color:var(--ink2);cursor:pointer}
+.ctrl button.primary{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.ctrl button.stop{background:var(--danger);color:#fff;border-color:var(--danger)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--amber)}
+.dots{display:flex;gap:.45rem;margin:.8rem 0 .2rem;flex-wrap:wrap}
+.dot{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--rule);display:flex;
+ align-items:center;justify-content:center;font-size:.8em;font-weight:900;color:var(--muted);background:var(--panel)}
+.dot.strong{border-color:var(--amber);color:var(--amber)}
+.dot.hit{background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.06)}
+.dot.hit.strong{background:var(--amber);border-color:var(--amber);color:#2A2344}
+.meters button{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:.45rem .8rem;
+ font-weight:800;font-size:.85em;color:var(--ink2);cursor:pointer}
+.meters button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.tone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.45rem}
+.tone-grid button{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:.55rem .3rem;
+ cursor:pointer;font-size:.82em;font-weight:700;color:var(--ink2);line-height:1.25}
+.tone-grid button b{display:block;font-size:1.05em;color:var(--violet)}
+.tone-grid button span{font-size:.82em;color:var(--muted);font-weight:600}
+.tone-grid button:active{background:var(--amber2)}
+.hint{font-size:.78em;color:var(--muted);margin:.4rem 0 0}
+.note-list{font-size:.85em;color:var(--ink2);margin:.4rem 0 0}
+.chordname{font-size:1.6em;font-weight:900;color:var(--violet);min-width:4.5em}
+svg{display:block;width:100%;height:auto}
+.instrument{display:flex;gap:.4rem;margin:.2rem 0 .6rem}
+.instrument button{flex:1;border:1px solid var(--rule);background:var(--panel);border-radius:10px;
+ padding:.6rem;font-weight:800;color:var(--ink2);cursor:pointer;font-size:.88em}
+.instrument button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.roots{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.4rem 0}
+.roots button, .types button{border:1px solid var(--rule);background:var(--panel);border-radius:9px;
+ padding:.5rem .2rem;font-weight:800;font-size:.9em;color:var(--ink2);cursor:pointer}
+.roots button.on,.types button.on{background:var(--violet);color:#FBF6EC;border-color:var(--violet)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.35rem;margin:.4rem 0}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.7rem;margin:.6rem 0}
+.panel h3{margin:0 0 .4rem;font-size:.82em;color:var(--muted);letter-spacing:.08em}
+footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.4rem;font-size:.74em;color:var(--muted);line-height:1.7}
+@media(max-width:420px){
+ header h1{font-size:1.16em}
+ .bpm{font-size:2.1em}
+ .roots{grid-template-columns:repeat(4,1fr)}
+ .tone-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">GUITAR · PIANO · VOCAL — OFFLINE TOOL 1</div>
+  <h1>메트로놈 <em>· 튜너</em></h1>
+  <p>리듬과 기준음 — 하루 15분의 시작. PC · 태블릿 · 모바일 반응형 · ∞ 평생 소장</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-mt" class="on" role="tab" aria-selected="true">메트로놈</button>
+    <button id="tab-tn" role="tab" aria-selected="false">튜너 · 기준음</button>
+  </div>
+
+  <section id="panel-mt">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="bpm"><span id="bpmval">80</span><small> BPM</small></div>
+        <div class="meters row" id="meters"></div>
+      </div>
+      <div class="dots" id="dots" aria-label="박자 표시"></div>
+      <div class="ctrl">
+        <button id="minus" aria-label="BPM 5 줄이기">−5</button>
+        <input id="bpmrange" type="range" min="40" max="220" value="80" step="1" aria-label="BPM">
+        <button id="plus" aria-label="BPM 5 늘리기">+5</button>
+        <button id="tap">탭 템포</button>
+      </div>
+      <div class="ctrl">
+        <button id="start" class="primary">시작</button>
+        <button id="stop" class="stop">정지</button>
+        <label style="font-size:.8em;color:var(--muted)">소리
+          <input id="vol" type="range" min="0" max="100" value="80" style="width:110px;vertical-align:middle">
+        </label>
+      </div>
+      <p class="hint">강박(1·3박)은 높은 소리, 약박은 낮은 소리. 6/8은 1·4박이 강박입니다. BPM은 40~220.</p>
+    </div>
+  </section>
+
+  <section id="panel-tn" hidden>
+    <div class="card">
+      <h2>기타 6현 — 표준 튜닝 EADGBE</h2>
+      <div class="tone-grid" id="guitar"></div>
+      <p class="hint">줄을 고르면 그 줄의 기준음이 납니다. 소리를 들으며 페그를 돌려 맞추십시오.</p>
+    </div>
+    <div class="card">
+      <h2>피아노 · 발성 기준음</h2>
+      <div class="row" id="piano" style="margin-bottom:.5rem"></div>
+      <div class="tone-grid" id="vocal"></div>
+      <p class="hint">피아노 A4 = 440Hz. 발성은 C3~C5 — 음을 듣고 ‘아-’로 따라 부르십시오.</p>
+    </div>
+    <div class="card">
+      <h2>지금 낸 소리</h2>
+      <div class="note-list" id="toneinfo">버튼을 누르면 음이름과 주파수가 표시됩니다.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>KORENART PRESS · 2027 통기타·피아노·보컬 독학 입문 키트 · 오프라인 도구 ①</div>
+  <div>PC · 태블릿 · 모바일 반응형 · ∞ 평생 소장 · 인터넷 없이 동작합니다. 설정은 이 기기에만 저장됩니다.</div>
+</footer>
+<script>
+(function(){
+"use strict";
+var METERS=[{"key": "2/4", "beats": 2, "unit": 4, "accent": [1, 0]}, {"key": "3/4", "beats": 3, "unit": 4, "accent": [1, 0, 0]}, {"key": "4/4", "beats": 4, "unit": 4, "accent": [1, 0, 1, 0]}, {"key": "6/8", "beats": 6, "unit": 8, "accent": [1, 0, 0, 1, 0, 0]}];
+var TUNING=[{"name": "E2", "ko": "6번줄", "freq": 82.41, "midi": 40}, {"name": "A2", "ko": "5번줄", "freq": 110.0, "midi": 45}, {"name": "D3", "ko": "4번줄", "freq": 146.83, "midi": 50}, {"name": "G3", "ko": "3번줄", "freq": 196.0, "midi": 55}, {"name": "B3", "ko": "2번줄", "freq": 246.94, "midi": 59}, {"name": "E4", "ko": "1번줄", "freq": 329.63, "midi": 64}];
+var VOCAL=[{"name": "C3", "freq": 130.81, "midi": 48}, {"name": "C#3", "freq": 138.59, "midi": 49}, {"name": "D3", "freq": 146.83, "midi": 50}, {"name": "D#3", "freq": 155.56, "midi": 51}, {"name": "E3", "freq": 164.81, "midi": 52}, {"name": "F3", "freq": 174.61, "midi": 53}, {"name": "F#3", "freq": 185.0, "midi": 54}, {"name": "G3", "freq": 196.0, "midi": 55}, {"name": "G#3", "freq": 207.65, "midi": 56}, {"name": "A3", "freq": 220.0, "midi": 57}, {"name": "A#3", "freq": 233.08, "midi": 58}, {"name": "B3", "freq": 246.94, "midi": 59}, {"name": "C4", "freq": 261.63, "midi": 60}, {"name": "C#4", "freq": 277.18, "midi": 61}, {"name": "D4", "freq": 293.66, "midi": 62}, {"name": "D#4", "freq": 311.13, "midi": 63}, {"name": "E4", "freq": 329.63, "midi": 64}, {"name": "F4", "freq": 349.23, "midi": 65}, {"name": "F#4", "freq": 369.99, "midi": 66}, {"name": "G4", "freq": 392.0, "midi": 67}, {"name": "G#4", "freq": 415.3, "midi": 68}, {"name": "A4", "freq": 440.0, "midi": 69}, {"name": "A#4", "freq": 466.16, "midi": 70}, {"name": "B4", "freq": 493.88, "midi": 71}, {"name": "C5", "freq": 523.25, "midi": 72}];
+var BPM_MIN=40, BPM_MAX=220;
+
+var st={bpm:80, meter:"4/4", playing:false, volume:0.8, beat:0, taps:[]};
+var ac=null, timer=null, nextTime=0, beatCount=0, curBeat=-1;
+
+function saved(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} }
+function meterDef(k){ for(var i=0;i<METERS.length;i++) if(METERS[i].key===k) return METERS[i]; return METERS[2]; }
+function accentPattern(k){ return meterDef(k).accent.slice(); }
+function beats(k){ return meterDef(k).beats; }
+
+function ctx(){
+  if(!ac){ var C=window.AudioContext||window.webkitAudioContext; ac=new C(); }
+  if(ac.state==="suspended") ac.resume();
+  return ac;
+}
+function click(when, strong){
+  var a=ctx(), o=a.createOscillator(), g=a.createGain();
+  o.type="square"; o.frequency.value = strong?1568:1046;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.02, st.volume*0.5), when+0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, when+0.055);
+  o.connect(g).connect(a.destination); o.start(when); o.stop(when+0.07);
+}
+
+function renderDots(){
+  var d=document.getElementById("dots"), k=beats(st.meter), pat=accentPattern(st.meter), h="";
+  for(var i=0;i<k;i++) h+='<div class="dot'+(pat[i]?" strong":"")+'" data-i="'+i+'">'+(i+1)+'</div>';
+  d.innerHTML=h;
+}
+function renderMeters(){
+  var w=document.getElementById("meters"), h="";
+  for(var i=0;i<METERS.length;i++){
+    var m=METERS[i];
+    h+='<button data-m="'+m.key+'" class="'+(m.key===st.meter?"on":"")+'">'+m.key+'</button>';
+  }
+  w.innerHTML=h;
+}
+function paintBeat(i){
+  var ds=document.querySelectorAll(".dot");
+  for(var j=0;j<ds.length;j++) ds[j].classList.remove("hit");
+  if(i>=0 && ds[i]) ds[i].classList.add("hit");
+}
+
+function scheduler(){
+  var a=ctx();
+  while(nextTime < a.currentTime + 0.12){
+    var pat=accentPattern(st.meter), n=beats(st.meter);
+    var strong=!!pat[curBeat<0?0:(beatCount%n)];
+    click(nextTime, strong);
+    (function(idx, t){
+      setTimeout(function(){
+        paintBeat(idx);
+        if(!st.playing) paintBeat(-1);
+      }, Math.max(0,(t-a.currentTime)*1000));
+    })(beatCount%n, nextTime);
+    beatCount++;
+    nextTime += 60/st.bpm;
+  }
+}
+function start(){
+  if(st.playing) return;
+  ctx(); st.playing=true; beatCount=0; curBeat=0; nextTime=ctx().currentTime+0.06;
+  scheduler();
+  timer=setInterval(scheduler, 25);
+}
+function stop(){
+  st.playing=false;
+  if(timer) clearInterval(timer);
+  timer=null; paintBeat(-1);
+}
+function setBpm(v){
+  v=Math.round(v); if(isNaN(v)) v=st.bpm;
+  v=Math.max(BPM_MIN, Math.min(BPM_MAX, v));
+  st.bpm=v; document.getElementById("bpmval").textContent=v;
+  document.getElementById("bpmrange").value=v; saved("mt_bpm", String(v));
+}
+function setMeter(k){
+  st.meter=k; renderMeters(); renderDots(); saved("mt_meter", k);
+}
+function tap(){
+  var now=Date.now();
+  st.taps=st.taps.filter(function(t){return now-t<2500;});
+  st.taps.push(now);
+  if(st.taps.length>=2){
+    var d=(st.taps[st.taps.length-1]-st.taps[0])/(st.taps.length-1);
+    setBpm(60000/d);
+  }
+}
+
+function tone(freq, dur, kind){
+  var a=ctx(), now=a.currentTime, g=a.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.28*st.volume, now+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+  g.connect(a.destination);
+  var parts = kind==="guitar" ? [[1,1],[2,0.45],[3,0.22],[4,0.1]] : [[1,1]];
+  for(var i=0;i<parts.length;i++){
+    var o=a.createOscillator(), gg=a.createGain();
+    o.type = kind==="sine" ? "sine" : "triangle";
+    o.frequency.value = freq*parts[i][0];
+    gg.gain.value = parts[i][1];
+    o.connect(gg).connect(g); o.start(now); o.stop(now+dur+0.02);
+  }
+}
+
+function initGuitar(){
+  document.getElementById("guitar").innerHTML = TUNING.map(function(t,i){
+    return '<button data-f="'+t.freq+'" data-kind="guitar" data-name="'+t.name+'"><b>'+t.name+'</b><span>'+t.ko+'</span></button>';
+  }).join("");
+}
+function initVocal(){
+  document.getElementById("vocal").innerHTML = VOCAL.map(function(v){
+    return '<button data-f="'+v.freq+'" data-kind="sine" data-name="'+v.name+'"><b>'+v.name+'</b><span>'+v.freq+'</span></button>';
+  }).join("");
+}
+function initPiano(){
+  document.getElementById("piano").innerHTML =
+    '<button class="chip" data-f="440" data-kind="sine" data-name="A4">피아노 A4 · 440Hz</button>'+
+    '<button class="chip" data-f="261.63" data-kind="sine" data-name="C4">가운데 도 C4 · 261.63Hz</button>';
+}
+
+document.addEventListener("click", function(e){
+  var t=e.target.closest("button"); if(!t) return;
+  if(t.id==="start") return start();
+  if(t.id==="stop") return stop();
+  if(t.id==="plus") return setBpm(st.bpm+5);
+  if(t.id==="minus") return setBpm(st.bpm-5);
+  if(t.id==="tap") return tap();
+  if(t.parentNode && t.parentNode.id==="meters") return setMeter(t.getAttribute("data-m"));
+  if(t.hasAttribute("data-f")){
+    var f=parseFloat(t.getAttribute("data-f"));
+    tone(f, t.getAttribute("data-kind")==="guitar"?2.2:1.4, t.getAttribute("data-kind"));
+    document.getElementById("toneinfo").textContent =
+      t.getAttribute("data-name")+" · "+f.toFixed(2)+" Hz 를 재생했습니다.";
+  }
+});
+
+document.getElementById("tab-mt").addEventListener("click", function(){
+  document.getElementById("panel-mt").hidden=false;
+  document.getElementById("panel-tn").hidden=true;
+  this.classList.add("on"); this.setAttribute("aria-selected","true");
+  document.getElementById("tab-tn").classList.remove("on");
+  document.getElementById("tab-tn").setAttribute("aria-selected","false");
+});
+document.getElementById("tab-tn").addEventListener("click", function(){
+  document.getElementById("panel-mt").hidden=true;
+  document.getElementById("panel-tn").hidden=false;
+  this.classList.add("on"); this.setAttribute("aria-selected","true");
+  document.getElementById("tab-mt").classList.remove("on");
+  document.getElementById("tab-mt").setAttribute("aria-selected","false");
+});
+document.getElementById("bpmrange").addEventListener("input", function(){ setBpm(parseInt(this.value,10)); });
+document.getElementById("vol").addEventListener("input", function(){ st.volume=parseInt(this.value,10)/100; });
+
+renderMeters(); renderDots(); initGuitar(); initVocal(); initPiano();
+var sv=saved("mt_bpm"), sm=saved("mt_meter");
+if(sv) setBpm(parseInt(sv,10)); else setBpm(80);
+if(sm) setMeter(sm);
+
+window.__mt={
+  get bpm(){ return st.bpm; },
+  setBpm: setBpm,
+  get meter(){ return st.meter; },
+  setMeter: setMeter,
+  accentPattern: accentPattern,
+  beats: beats,
+  meters: function(){ return METERS.map(function(m){return m.key;}); },
+  start: start, stop: stop,
+  get playing(){ return st.playing; },
+  beatCount: function(){ return beatCount; },
+  tuning: function(){ return TUNING.slice(); },
+  vocal: function(){ return VOCAL.slice(); },
+  tap: tap,
+  playTone: tone
+};
+})();
+</script>
+</body>
+</html>
