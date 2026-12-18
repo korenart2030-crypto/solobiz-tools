@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D2A24">
+<title>老屋・法拍屋 風險檢核表（24項）｜2027 台灣法拍屋・低總價老屋 實戰攻略套件</title>
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;
+ --gold:#B4813A;--paper:#FDFBF6;--panel:#FFFFFF;--red:#A6321F;--green:#1F6B52;--amber:#B4711F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.7;
+ -webkit-text-size-adjust:100%}
+header{background:#0D2A24;color:#F7F2E4;padding:14px 16px}
+header .k{font-size:10px;letter-spacing:.22em;color:#E4C68A;font-weight:700}
+header h1{font-size:17px;margin:6px 0 2px;line-height:1.4}
+header p{margin:0;font-size:11px;color:#C9C2B0}
+main{max-width:980px;margin:0 auto;padding:14px 14px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+section.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 12px}
+section.card h2{font-size:13px;color:var(--forest);margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--forest)}
+label{display:block;font-size:11.5px;color:var(--ink2);margin:7px 0 3px;font-weight:700}
+label small{font-weight:400;color:var(--muted)}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:12px}
+label.chk input{width:18px;height:18px;accent-color:#1F6B52}
+input[type=number],select{width:100%;max-width:300px;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;
+ font-size:15px;background:#FFFDF8;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--forest);background:var(--forest);
+ color:#F7F2E4;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFDF8;color:var(--forest)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:11px 12px}
+.kpi .t{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:24px;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:6px 7px;font-weight:700}
+td{border:1px solid var(--rule);padding:5px 7px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;background:#F6EDDD;color:var(--forest)}
+tr.sel td{background:#EAF1ED;color:#1F6B52;font-weight:900}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.stress{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.stress.ok{background:#EAF1ED;border-left-color:var(--green)}
+.stress b{color:var(--red)}
+.stress.ok b{color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:#E4C68A;color:#141C18}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0D2A24;color:#C9C2B0;font-size:10px;padding:6px 12px;
+ display:flex;justify-content:space-between;gap:8px;z-index:5}
+@media(max-width:560px){footer{font-size:9px;padding:5px 9px;line-height:1.4}
+ footer span:last-child{display:none}
+ main{padding-bottom:90px}
+ input[type=number],select{max-width:none}}
+@media(min-width:700px){
+ header h1{font-size:21px} main{padding:20px 20px 80px}
+ section.card{padding:16px 18px} label{font-size:12px}
+ .kpi .v{font-size:27px}
+}
+@media print{
+ header,footer,.row,.no-print{display:none!important}
+ body{background:#fff} main{padding:0;max-width:none}
+ section.card{border:none;padding:0;margin:0 0 10px;break-inside:avoid}
+ .kpi,.stress{break-inside:avoid}
+}
+
+.items{display:grid;gap:7px}
+.item{display:flex;gap:9px;align-items:flex-start;background:#FFFDF8;border:1px solid var(--rule);
+ border-radius:9px;padding:9px 10px}
+.item input{width:20px;height:20px;margin:1px 0 0;accent-color:#1F6B52;flex:none}
+.item .lb{font-size:12.5px;line-height:1.55}
+.item .meta{font-size:10.5px;color:var(--muted);margin-top:2px;display:block}
+.item .w{font-size:10px;font-weight:900;color:#B4813A;border:1px solid #B4813A;border-radius:999px;padding:0 6px;margin-left:5px}
+.item.on{background:#EAF1ED;border-color:#1F6B52}
+.item.on .lb{color:#1F6B52;font-weight:700}
+.cat{margin:14px 0 6px;font-size:12.5px;font-weight:900;color:var(--forest);display:flex;justify-content:space-between;align-items:baseline}
+.cat span{font-weight:400;color:var(--muted);font-size:10.5px}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:11px}
+.bar .track{height:10px;background:#EFEAE0;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:#B4813A;border-radius:999px}
+.bar .fill.g{background:#1F6B52}.bar .fill.a{background:#B4711F}.bar .fill.r{background:#A6321F}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scoreBox{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.gradeBig{font-size:46px;font-weight:900;line-height:1;color:var(--forest)}
+.gradeBig.g{color:#1F6B52}.gradeBig.a{color:#B4711F}.gradeBig.r{color:#A6321F}
+.progress{height:12px;background:#EFEAE0;border-radius:999px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--forest2);width:0}
+.top3{margin:6px 0 0;padding-left:1.2em;font-size:12px}
+.top3 li{margin:3px 0}
+@media(max-width:520px){.scoreBox{grid-template-columns:1fr}.bar{grid-template-columns:88px 1fr 40px}}
+</style></head><body>
+
+<header>
+<div class="k">KORENART PRESS · 台灣法拍屋工具 02</div>
+<h1>老屋・法拍屋 風險檢核表（24項）</h1>
+<p>法拍公告、產權持分、屋況結構、增建違建、環境災害、重建土地、修繕成本、資金稅務8大類24項。確認「沒問題」的才打勾。</p>
+</header>
+<main>
+<section class="card">
+<h2>風險判定</h2>
+<div class="scoreBox">
+ <div>
+  <div style="display:flex;align-items:baseline;gap:10px">
+   <div class="gradeBig" id="grade">D</div>
+   <div><div style="font-size:13px;font-weight:900" id="gradeLabel">建議放棄</div>
+   <div class="note" id="scoreTxt">0 / 24 項已確認</div></div>
+  </div>
+  <div class="progress"><i id="pbar"></i></div>
+  <p class="note" id="advice" style="margin-top:8px"></p>
+ </div>
+ <div>
+  <div style="font-size:11px;font-weight:700;color:#6B6659">未確認的權重</div>
+  <div style="font-size:26px;font-weight:900;color:#A6321F;font-variant-numeric:tabular-nums" id="riskW">—</div>
+  <div class="note">風險分數 <b id="score">—</b> / 100</div>
+  <div class="bars" id="bars"></div>
+ </div>
+</div>
+<div class="row no-print">
+ <button class="btn" id="save">儲存</button>
+ <button class="btn ghost" id="clear">重新開始</button>
+ <button class="btn ghost" id="print">列印／PDF</button>
+</div>
+<p class="note" style="margin-top:8px">輸入只儲存在你這台裝置的瀏覽器（不會上傳）。列印時會把勾選狀態與判定印成紙本。</p>
+</section>
+
+<section class="card">
+<h2>最該優先確認的3項</h2>
+<ol class="top3" id="top3"><li>—</li></ol>
+</section>
+
+<section class="card">
+<h2>24項檢核</h2>
+<div class="cat">法拍公告<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-r1"><input type="checkbox" id="r1" data-cat="法拍公告" data-w="5"><span class="lb">公告載明「點交」或「已除去租賃」<span class="w">5點</span><span class="meta">看哪裡：拍賣公告</span></span></label><label class="item" id="it-r2"><input type="checkbox" id="r2" data-cat="法拍公告" data-w="4"><span class="lb">公告與查封筆錄載明無第三人租約或占有權源爭議<span class="w">4點</span><span class="meta">看哪裡：公告、查封筆錄</span></span></label><label class="item" id="it-r3"><input type="checkbox" id="r3" data-cat="法拍公告" data-w="3"><span class="lb">無優先購買權人，或已確認優先購買權人不致影響<span class="w">3點</span><span class="meta">看哪裡：公告、謄本</span></span></label><label class="item" id="it-r4"><input type="checkbox" id="r4" data-cat="法拍公告" data-w="2"><span class="lb">已查清欠繳管理費、水電、瓦斯、稅費並計入成本<span class="w">2點</span><span class="meta">看哪裡：管委會、各事業單位</span></span></label></div><div class="cat">產權持分<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-p1"><input type="checkbox" id="p1" data-cat="產權持分" data-w="5"><span class="lb">標的為完整所有權（非持分、非道路地、非僅土地或建物）<span class="w">5點</span><span class="meta">看哪裡：謄本、公告</span></span></label><label class="item" id="it-p2"><input type="checkbox" id="p2" data-cat="產權持分" data-w="4"><span class="lb">土地與建物同屬一拍標的，且設定時同屬一人<span class="w">4點</span><span class="meta">看哪裡：謄本、公告</span></span></label><label class="item" id="it-p3"><input type="checkbox" id="p3" data-cat="產權持分" data-w="2"><span class="lb">謄本他項權利無地上權、典權、地役權、預告登記等負擔<span class="w">2點</span><span class="meta">看哪裡：登記謄本</span></span></label></div><div class="cat">屋況結構<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-s1"><input type="checkbox" id="s1" data-cat="屋況結構" data-w="5"><span class="lb">非海砂屋（氯離子未超標或非列管）<span class="w">5點</span><span class="meta">看哪裡：建管處列管清冊、檢測</span></span></label><label class="item" id="it-s2"><input type="checkbox" id="s2" data-cat="屋況結構" data-w="4"><span class="lb">非輻射屋（71～73年使照者已查詢或檢測）<span class="w">4點</span><span class="meta">看哪裡：核安會查詢系統</span></span></label><label class="item" id="it-s3"><input type="checkbox" id="s3" data-cat="屋況結構" data-w="4"><span class="lb">無嚴重滲漏水、壁癌、鋼筋外露<span class="w">4點</span><span class="meta">看哪裡：現場、查封筆錄、照片</span></span></label><label class="item" id="it-s4"><input type="checkbox" id="s4" data-cat="屋況結構" data-w="5"><span class="lb">非凶宅（建物專有部分無非自然死亡）<span class="w">5點</span><span class="meta">看哪裡：公告、鄰里查訪、網路</span></span></label></div><div class="cat">增建違建<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-b1"><input type="checkbox" id="b1" data-cat="增建違建" data-w="3"><span class="lb">無未登記增建、頂樓加蓋、陽台外推等違建<span class="w">3點</span><span class="meta">看哪裡：測量成果圖、現場</span></span></label><label class="item" id="it-b2"><input type="checkbox" id="b2" data-cat="增建違建" data-w="2"><span class="lb">建物面積與權狀、測量成果圖相符<span class="w">2點</span><span class="meta">看哪裡：謄本、測量成果圖</span></span></label></div><div class="cat">環境災害<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-e1"><input type="checkbox" id="e1" data-cat="環境災害" data-w="4"><span class="lb">非土壤液化高潛勢區，或已評估地盤改良<span class="w">4點</span><span class="meta">看哪裡：地質調查及礦業管理中心查詢</span></span></label><label class="item" id="it-e2"><input type="checkbox" id="e2" data-cat="環境災害" data-w="3"><span class="lb">非淹水、土石流、活動斷層高風險區<span class="w">3點</span><span class="meta">看哪裡：災害潛勢圖資</span></span></label><label class="item" id="it-e3"><input type="checkbox" id="e3" data-cat="環境災害" data-w="2"><span class="lb">周邊無強烈嫌惡設施（宮廟、加油站、殯儀館、高壓電塔、基地台等）<span class="w">2點</span><span class="meta">看哪裡：現場、地圖</span></span></label></div><div class="cat">重建土地<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-l1"><input type="checkbox" id="l1" data-cat="重建土地" data-w="4"><span class="lb">土地使用分區可合法重建或使用<span class="w">4點</span><span class="meta">看哪裡：土地使用分區證明</span></span></label><label class="item" id="it-l2"><input type="checkbox" id="l2" data-cat="重建土地" data-w="2"><span class="lb">臨路寬度與建築線已確認（非袋地、可指定建築線）<span class="w">2點</span><span class="meta">看哪裡：地籍圖、建管單位</span></span></label></div><div class="cat">修繕成本<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-c1"><input type="checkbox" id="c1" data-cat="修繕成本" data-w="4"><span class="lb">修繕費已有2家以上現場或照片估價<span class="w">4點</span><span class="meta">看哪裡：估價單</span></span></label><label class="item" id="it-c2"><input type="checkbox" id="c2" data-cat="修繕成本" data-w="4"><span class="lb">總投入資金與10%預備費已備妥<span class="w">4點</span><span class="meta">看哪裡：資金計畫</span></span></label></div><div class="cat">資金稅務<span>未確認的權重會加進風險分</span></div><div class="items"><label class="item" id="it-m1"><input type="checkbox" id="m1" data-cat="資金稅務" data-w="5"><span class="lb">自備款與7日內尾款現金到位（房貸已預審或已備現）<span class="w">5點</span><span class="meta">看哪裡：銀行、資金計畫</span></span></label><label class="item" id="it-m2"><input type="checkbox" id="m2" data-cat="資金稅務" data-w="4"><span class="lb">空置20%壓力下月現金流仍為正<span class="w">4點</span><span class="meta">看哪裡：收益試算表</span></span></label><label class="item" id="it-m3"><input type="checkbox" id="m3" data-cat="資金稅務" data-w="3"><span class="lb">房地合一稅2.0持有期間稅率已試算<span class="w">3點</span><span class="meta">看哪裡：試算表、國稅局</span></span></label><label class="item" id="it-m4"><input type="checkbox" id="m4" data-cat="資金稅務" data-w="2"><span class="lb">已寫下投標上限價，且不隨現場加價<span class="w">2點</span><span class="meta">看哪裡：自己的投標計畫</span></span></label></div>
+<p class="note">權重代表「沒確認就買下時可能的損失大小」：5點＝重大紅旗（未確認可能導致虧損、無法點交或資金缺口）。合計85點。</p>
+</section>
+
+<section class="card">
+<h2>判定標準</h2>
+<table>
+<thead><tr><th>分數</th><th>等級</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td class="n">0～20</td><td><b>A 安全圈</b></td><td>沒有重大紅旗；補齊剩下項目再投標</td></tr>
+<tr><td class="n">21～40</td><td><b>B 要注意</b></td><td>把未確認風險反映在價格，或從上限價扣除</td></tr>
+<tr><td class="n">41～65</td><td><b>C 危險</b></td><td>主要項目未確認，此時投標容易虧損</td></tr>
+<tr><td class="n">66～100</td><td><b>D 建議放棄</b></td><td>放棄，或請專業人士調查</td></tr>
+</tbody></table>
+<p class="note">本工具是判斷輔助。最終判斷仍應依拍賣公告、謄本、現場、建管單位與地政士、律師、會計師的意見。</p>
+</section>
+</main>
+<script>
+(function(){
+ var KEY='tw_redflag_v1';
+ var ITEMS=[["r1", "法拍公告", "公告載明「點交」或「已除去租賃」", 5, "拍賣公告"], ["r2", "法拍公告", "公告與查封筆錄載明無第三人租約或占有權源爭議", 4, "公告、查封筆錄"], ["r3", "法拍公告", "無優先購買權人，或已確認優先購買權人不致影響", 3, "公告、謄本"], ["r4", "法拍公告", "已查清欠繳管理費、水電、瓦斯、稅費並計入成本", 2, "管委會、各事業單位"], ["p1", "產權持分", "標的為完整所有權（非持分、非道路地、非僅土地或建物）", 5, "謄本、公告"], ["p2", "產權持分", "土地與建物同屬一拍標的，且設定時同屬一人", 4, "謄本、公告"], ["p3", "產權持分", "謄本他項權利無地上權、典權、地役權、預告登記等負擔", 2, "登記謄本"], ["s1", "屋況結構", "非海砂屋（氯離子未超標或非列管）", 5, "建管處列管清冊、檢測"], ["s2", "屋況結構", "非輻射屋（71～73年使照者已查詢或檢測）", 4, "核安會查詢系統"], ["s3", "屋況結構", "無嚴重滲漏水、壁癌、鋼筋外露", 4, "現場、查封筆錄、照片"], ["s4", "屋況結構", "非凶宅（建物專有部分無非自然死亡）", 5, "公告、鄰里查訪、網路"], ["b1", "增建違建", "無未登記增建、頂樓加蓋、陽台外推等違建", 3, "測量成果圖、現場"], ["b2", "增建違建", "建物面積與權狀、測量成果圖相符", 2, "謄本、測量成果圖"], ["e1", "環境災害", "非土壤液化高潛勢區，或已評估地盤改良", 4, "地質調查及礦業管理中心查詢"], ["e2", "環境災害", "非淹水、土石流、活動斷層高風險區", 3, "災害潛勢圖資"], ["e3", "環境災害", "周邊無強烈嫌惡設施（宮廟、加油站、殯儀館、高壓電塔、基地台等）", 2, "現場、地圖"], ["l1", "重建土地", "土地使用分區可合法重建或使用", 4, "土地使用分區證明"], ["l2", "重建土地", "臨路寬度與建築線已確認（非袋地、可指定建築線）", 2, "地籍圖、建管單位"], ["c1", "修繕成本", "修繕費已有2家以上現場或照片估價", 4, "估價單"], ["c2", "修繕成本", "總投入資金與10%預備費已備妥", 4, "資金計畫"], ["m1", "資金稅務", "自備款與7日內尾款現金到位（房貸已預審或已備現）", 5, "銀行、資金計畫"], ["m2", "資金稅務", "空置20%壓力下月現金流仍為正", 4, "收益試算表"], ["m3", "資金稅務", "房地合一稅2.0持有期間稅率已試算", 3, "試算表、國稅局"], ["m4", "資金稅務", "已寫下投標上限價，且不隨現場加價", 2, "自己的投標計畫"]];
+ var GRADES=[[20,'A','安全圈'],[40,'B','要注意'],[65,'C','危險'],[100,'D','建議放棄']];
+ var ADV={'A':'沒有重大紅旗。把剩下未確認的項目補齊後再投標。',
+   'B':'有應反映在價格的風險。把未確認項目的最大損失從上限價扣掉。',
+   'C':'主要項目未確認。此時投標容易因修繕、點交或稅費而虧損。',
+   'D':'重要項目多未確認。建議放棄，或請專業人士調查。'};
+ var TOTAL=ITEMS.reduce(function(a,b){return a+b[3];},0);
+ function evaluate(checked){
+   var set={}; checked.forEach(function(x){set[x]=1;});
+   var risk=0; ITEMS.forEach(function(i){if(!set[i[0]])risk+=i[3];});
+   var score=Math.round(risk/TOTAL*1000)/10;
+   var grade='D', label='建議放棄';
+   for(var k=0;k<GRADES.length;k++){var g=GRADES[k]; if(score<=g[0]){grade=g[1];label=g[2];break;}}
+   var cats={};
+   ITEMS.forEach(function(i){
+     var c=cats[i[1]]||(cats[i[1]]={total:0,risk:0,missing:0});
+     c.total+=i[3];
+     if(!set[i[0]]){c.risk+=i[3];c.missing+=1;}
+   });
+   Object.keys(cats).forEach(function(k){cats[k].pct=Math.round(cats[k].risk/cats[k].total*1000)/10;});
+   var missing=ITEMS.filter(function(i){return !set[i[0]];}).sort(function(a,b){return b[3]-a[3];}).slice(0,3)
+     .map(function(i){return {id:i[0],cat:i[1],label:i[2],weight:i[3],where:i[4]};});
+   return {checked:checked.length,count:ITEMS.length,riskWeight:risk,totalWeight:TOTAL,score:score,
+     grade:grade,label:label,advice:ADV[grade],categories:cats,top:missing};
+ }
+ function current(){
+   return [].slice.call(document.querySelectorAll('input[type=checkbox]'))
+     .filter(function(b){return b.checked;}).map(function(b){return b.id;});
+ }
+ function paint(){
+   var r=evaluate(current());
+   document.getElementById('grade').textContent=r.grade;
+   var g=document.getElementById('grade');
+   g.className='gradeBig'+(r.grade==='A'?' g':(r.grade==='C'?' a':(r.grade==='D'?' r':'')));
+   document.getElementById('gradeLabel').textContent=r.label;
+   document.getElementById('scoreTxt').textContent=r.checked+' / '+r.count+' 項已確認';
+   document.getElementById('score').textContent=r.score.toFixed(1);
+   document.getElementById('riskW').textContent=r.riskWeight+'點';
+   document.getElementById('advice').textContent=r.advice;
+   document.getElementById('pbar').style.width=(r.checked/r.count*100)+'%';
+   var html='';
+   Object.keys(r.categories).forEach(function(k){
+     var c=r.categories[k];
+     var cls=c.pct>=66?'r':(c.pct>=41?'a':(c.pct>20?'':'g'));
+     html+='<div class="bar"><div>'+k+'</div><div class="track"><div class="fill '+cls+'" style="width:'+
+       Math.max(2,c.pct)+'%"></div></div><div class="val">'+c.pct.toFixed(0)+'</div></div>';
+   });
+   document.getElementById('bars').innerHTML=html;
+   var t='';
+   r.top.forEach(function(x){t+='<li><b>'+x.weight+'點</b> '+x.label+' <span class="note">（'+x.where+'）</span></li>';});
+   document.getElementById('top3').innerHTML=t||'<li>未確認的項目沒有了。</li>';
+   [].slice.call(document.querySelectorAll('input[type=checkbox]')).forEach(function(b){
+     var box=document.getElementById('it-'+b.id);
+     if(box){box.className='item'+(b.checked?' on':'');}
+   });
+   try{localStorage.setItem(KEY,JSON.stringify(current()));}catch(e){}
+ }
+ [].slice.call(document.querySelectorAll('input[type=checkbox]')).forEach(function(b){
+   b.addEventListener('change',paint);
+ });
+ document.getElementById('save').addEventListener('click',function(){
+   try{localStorage.setItem(KEY,JSON.stringify(current()));}catch(e){}
+   this.textContent='已儲存'; var b=this; setTimeout(function(){b.textContent='儲存';},1400);
+ });
+ document.getElementById('clear').addEventListener('click',function(){
+   [].slice.call(document.querySelectorAll('input[type=checkbox]')).forEach(function(b){b.checked=false;});
+   try{localStorage.removeItem(KEY);}catch(e){}
+   paint();
+ });
+ document.getElementById('print').addEventListener('click',function(){window.print();});
+ try{var raw=localStorage.getItem(KEY); if(raw){var arr=JSON.parse(raw)||[];
+   arr.forEach(function(id){var b=document.getElementById(id); if(b)b.checked=true;});}}catch(e){}
+ paint();
+ window.__chk={evaluate:evaluate,items:ITEMS,total:TOTAL,current:current};
+})();
+</script>
+<footer><span>KORENART PRESS · PC・平板・手機皆可 · ∞ 永久保存（終身瀏覽）</span>
+<span>一般資訊工具（非投資建議、法律或稅務諮詢）</span></footer>
+</body></html>

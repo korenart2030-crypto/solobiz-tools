@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D2A24">
+<title>法拍屋收益試算表｜2027 台灣法拍屋・低總價老屋 實戰攻略套件</title>
+<style>
+:root{--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;
+ --gold:#B4813A;--paper:#FDFBF6;--panel:#FFFFFF;--red:#A6321F;--green:#1F6B52;--amber:#B4711F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.7;
+ -webkit-text-size-adjust:100%}
+header{background:#0D2A24;color:#F7F2E4;padding:14px 16px}
+header .k{font-size:10px;letter-spacing:.22em;color:#E4C68A;font-weight:700}
+header h1{font-size:17px;margin:6px 0 2px;line-height:1.4}
+header p{margin:0;font-size:11px;color:#C9C2B0}
+main{max-width:980px;margin:0 auto;padding:14px 14px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+section.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;margin:0 0 12px}
+section.card h2{font-size:13px;color:var(--forest);margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--forest)}
+label{display:block;font-size:11.5px;color:var(--ink2);margin:7px 0 3px;font-weight:700}
+label small{font-weight:400;color:var(--muted)}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:12px}
+label.chk input{width:18px;height:18px;accent-color:#1F6B52}
+input[type=number],select{width:100%;max-width:300px;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;
+ font-size:15px;background:#FFFDF8;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--forest);background:var(--forest);
+ color:#F7F2E4;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#FFFDF8;color:var(--forest)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#FFFDF8;border:1px solid var(--rule);border-radius:12px;padding:11px 12px}
+.kpi .t{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:24px;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.kpi.warn .v{color:var(--red)}
+.kpi.good .v{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th{background:var(--forest);color:#FBF6EA;text-align:left;padding:6px 7px;font-weight:700}
+td{border:1px solid var(--rule);padding:5px 7px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:900;background:#F6EDDD;color:var(--forest)}
+tr.sel td{background:#EAF1ED;color:#1F6B52;font-weight:900}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.stress{background:#F8E4DE;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.stress.ok{background:#EAF1ED;border-left-color:var(--green)}
+.stress b{color:var(--red)}
+.stress.ok b{color:var(--green)}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:#E4C68A;color:#141C18}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0D2A24;color:#C9C2B0;font-size:10px;padding:6px 12px;
+ display:flex;justify-content:space-between;gap:8px;z-index:5}
+@media(max-width:560px){footer{font-size:9px;padding:5px 9px;line-height:1.4}
+ footer span:last-child{display:none}
+ main{padding-bottom:90px}
+ input[type=number],select{max-width:none}}
+@media(min-width:700px){
+ header h1{font-size:21px} main{padding:20px 20px 80px}
+ section.card{padding:16px 18px} label{font-size:12px}
+ .kpi .v{font-size:27px}
+}
+@media print{
+ header,footer,.row,.no-print{display:none!important}
+ body{background:#fff} main{padding:0;max-width:none}
+ section.card{border:none;padding:0;margin:0 0 10px;break-inside:avoid}
+ .kpi,.stress{break-inside:avoid}
+}
+
+.sect{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hint{font-size:10.5px;color:var(--muted);margin-top:-2px}
+</style></head><body>
+
+<header>
+<div class="k">KORENART PRESS · 台灣法拍屋工具 01</div>
+<h1>法拍屋收益試算表</h1>
+<p>輸入拍定價、稅費、修繕、貸款、租金與空置率，自動計算總投入資金、毛投報率、淨投報率、月現金流，並試算房地合一稅2.0。</p>
+</header>
+<main>
+<section class="card">
+<h2>1. 物件與取得</h2>
+<div class="grid">
+<div><label>預估拍定價 <small>萬元</small></label><input id="bid" type="number" step="1" min="0" value="800"></div>
+<div><label>房屋評定現值 <small>萬元（房屋稅單）</small></label><input id="bldg" type="number" step="1" min="0" value="60"></div>
+<div><label>土地申報地價總額 <small>萬元（地價稅單）</small></label><input id="land" type="number" step="1" min="0" value="200"></div>
+<div><label>裝潢修繕費 <small>萬元</small></label><input id="repair" type="number" step="1" min="0" value="120"></div>
+<div><label>代書費 <small>萬元</small></label><input id="deed" type="number" step="0.1" min="0" value="1.5"></div>
+<div><label>其他規費、雜費 <small>萬元</small></label><input id="other" type="number" step="0.1" min="0" value="1.2"></div>
+</div>
+<p class="hint">契稅＝房屋評定現值（或拍定價，從低）×6%；印花稅與登記規費各以（評定現值＋申報地價）×0.1% 估算；土地增值稅由法院代扣，不計入。</p>
+</section>
+
+<section class="card">
+<h2>2. 收入與費用</h2>
+<div class="grid">
+<div><label>預估月租金 <small>萬元</small></label><input id="rent" type="number" step="0.1" min="0" value="3.2"></div>
+<div><label>空置率 <small>%</small></label><input id="vacancy" type="number" step="1" min="0" max="90" value="8"></div>
+<div><label>管理費率 <small>%（年租金比）</small></label><input id="mgmt_pct" type="number" step="0.5" min="0" value="5"></div>
+<div><label>房屋稅 <small>萬元／年</small></label><input id="house_tax" type="number" step="0.1" min="0" value="1.2"></div>
+<div><label>地價稅 <small>萬元／年</small></label><input id="land_tax" type="number" step="0.1" min="0" value="0.4"></div>
+<div><label>火險與地震險 <small>萬元／年</small></label><input id="insurance" type="number" step="0.1" min="0" value="0.2"></div>
+<div><label>維護修繕準備 <small>萬元／年</small></label><input id="maint" type="number" step="0.1" min="0" value="1.0"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. 貸款</h2>
+<div class="grid">
+<div><label>貸款成數 <small>%（以拍定價計）</small></label><input id="loan_pct" type="number" step="5" min="0" max="100" value="60"></div>
+<div><label>貸款年利率 <small>%</small></label><input id="rate" type="number" step="0.05" min="0" value="2.85"></div>
+<div><label>還款年限 <small>年</small></label><input id="years" type="number" step="1" min="1" max="50" value="20"></div>
+</div>
+<p class="hint">本息平均攤還。貸款成數0表示不貸款。2026年12月央行升息半碼後，首購房貸利率約2.6%～3.0%，實際依各行庫。</p>
+<div class="row no-print"><button class="btn" id="save">儲存這組條件</button><button class="btn ghost" id="reset">重新開始</button><button class="btn ghost" id="print">列印／PDF</button></div></section>
+
+<section class="card">
+<h2>4. 出售與房地合一稅2.0</h2>
+<div class="grid">
+<div><label>預估出售價 <small>萬元</small></label><input id="sale" type="number" step="10" min="0" value="1000"></div>
+<div><label>預計持有年數 <small>年</small></label><input id="hold_years" type="number" step="0.5" min="0" max="50" value="5"></div>
+<div><label>土地漲價總數額 <small>萬元（可填0）</small></label><input id="land_gain" type="number" step="1" min="0" value="0"></div>
+</div>
+<label class="chk"><input id="self_live" type="checkbox"> 自住設籍並居住連續滿6年（自住優惠：課稅所得400萬元以下免稅、超過部分10%）</label>
+<p class="hint">課稅所得＝出售價－取得成本（拍定價＋稅費＋代書＋修繕）－移轉費用（按出售價3%、上限30萬元）－土地漲價總數額。</p>
+</section>
+
+<section class="card">
+<h2>5. 計算結果</h2>
+<div class="kpis">
+<div class="kpi"><div class="t">毛投報率</div><div class="v" id="kGross">—</div><div class="s">年租金 ÷ 總投入資金</div></div>
+<div class="kpi" id="kNetBox"><div class="t">淨投報率</div><div class="v" id="kNet">—</div><div class="s">(年有效租金－營運費用) ÷ 總投入</div></div>
+<div class="kpi"><div class="t">回本期間</div><div class="v" id="kPayback">—</div><div class="s">總投入 ÷ 年淨營運收益</div></div>
+<div class="kpi" id="kCfBox"><div class="t">月現金流</div><div class="v" id="kCf">—</div><div class="s">扣房貸後的每月現金</div></div>
+</div>
+<div id="stress" class="stress"><span id="stressTxt"></span></div>
+<p style="margin-top:10px"><span class="badge" id="verdict">—</span> <span class="note" id="verdictNote"></span></p>
+</section>
+
+<section class="card">
+<h2>6. 總投入資金明細</h2>
+<table>
+<thead><tr><th>項目</th><th style="width:24%">金額</th><th style="width:44%">計算方式</th></tr></thead>
+<tbody id="costBody"></tbody>
+</table>
+<p class="note">土地增值稅由原所有權人負擔、法院自拍定價款代扣，拍定人免申報，故未列入。實際稅額以地方稅捐機關與地政事務所核定為準；建議另備總額5～10%預備費。</p>
+</section>
+
+<section class="card">
+<h2>7. 年度收支</h2>
+<table>
+<thead><tr><th>項目</th><th style="width:26%">金額（萬元／年）</th></tr></thead>
+<tbody id="plBody"></tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>8. 房地合一稅2.0 試算</h2>
+<table>
+<thead><tr><th>持有期間</th><th style="width:22%">稅率</th><th style="width:26%">預估稅額</th><th>說明</th></tr></thead>
+<tbody id="taxBody"></tbody>
+</table>
+<p class="note" id="taxNote" style="margin-top:8px"></p>
+</section>
+<p class="note">本工具為概算，不是投資建議、法律或稅務諮詢。實際稅率、成數、費用依個人條件、銀行核貸與主管機關核定。投資前請諮詢地政士、律師、會計師與銀行。</p>
+</main>
+<script>
+(function(){
+ var KEY='tw_auction_yield_v1';
+ var ids=['bid','bldg','land','repair','deed','other','rent','vacancy','mgmt_pct','house_tax','land_tax','insurance','maint','loan_pct','rate','years','sale','hold_years','land_gain'];
+ function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+ function fmt(n,d){if(n===null||n===undefined||!isFinite(n))return '—';
+   return n.toLocaleString('zh-TW',{minimumFractionDigits:(d===undefined?1:d),maximumFractionDigits:(d===undefined?1:d)});}
+ function loanAnnual(loan,ratePct,years){
+   if(loan<=0||years<=0) return 0;
+   var r=ratePct/100/12, n=years*12, m;
+   if(r===0){m=loan/n;} else {m=loan*r/(1-Math.pow(1+r,-n));}
+   return m*12;
+ }
+ function calc(d){
+   var bid=+d.bid, bldg=+d.bldg, land=+d.land, repair=+d.repair, deed=+d.deed, other=+d.other,
+       loanPct=+d.loan_pct, rate=+d.rate, years=+d.years, rent=+d.rent, vacancy=+d.vacancy,
+       mgmt=+d.mgmt_pct, houseTax=+d.house_tax, landTax=+d.land_tax, ins=+d.insurance, maint=+d.maint,
+       sale=+d.sale, hold=+d.hold_years, landGain=+d.land_gain, selfLive=!!d.self_live;
+   var deedTax=Math.min(bid,bldg)*0.06;
+   var stamp=(bldg+land)*0.001;
+   var regFee=(bldg+land)*0.001;
+   var purchaseCost=deedTax+stamp+regFee+deed+other;
+   var totalInv=bid+repair+purchaseCost;
+   var loan=Math.min(totalInv, bid*loanPct/100);
+   var down=totalInv-loan;
+   var annualRent=rent*12;
+   var effIncome=annualRent*(1-vacancy/100);
+   var mgmtCost=annualRent*mgmt/100;
+   var expenses=mgmtCost+houseTax+landTax+ins+maint;
+   var noi=effIncome-expenses;
+   var annualPay=loanAnnual(loan,rate,years);
+   var monthlyCf=(noi-annualPay)/12;
+   var grossYield=totalInv>0?annualRent/totalInv*100:0;
+   var netYield=totalInv>0?noi/totalInv*100:0;
+   var payback=noi>0?totalInv/noi:null;
+   var eff20=annualRent*0.8;
+   var noi20=eff20-expenses;
+   var netYield20=totalInv>0?noi20/totalInv*100:0;
+   var monthlyCf20=(noi20-annualPay)/12;
+   var payback20=noi20>0?totalInv/noi20:null;
+   var verdict;
+   if(noi<=0){verdict='赤字';}
+   else if(monthlyCf20>0&&netYield20>=4.0){verdict='強';}
+   else if(monthlyCf20>0){verdict='可';}
+   else if(monthlyCf20>-0.2){verdict='勉強';}
+   else {verdict='危險';}
+   var costBasis=bid+deedTax+stamp+regFee+deed+other+repair;
+   var transferFee=Math.min(sale*0.03,30);
+   var gain=sale-costBasis-transferFee-landGain;
+   if(gain<0)gain=0;
+   var tax2=gain*0.45, tax25=gain*0.35, tax510=gain*0.20, tax10=gain*0.15;
+   var taxSel, bracket, selIdx;
+   if(hold<=2){taxSel=tax2;bracket='2年以內（45%）';selIdx=0;}
+   else if(hold<=5){taxSel=tax25;bracket='超過2年未逾5年（35%）';selIdx=1;}
+   else if(hold<=10){taxSel=tax510;bracket='超過5年未逾10年（20%）';selIdx=2;}
+   else {taxSel=tax10;bracket='超過10年（15%）';selIdx=3;}
+   var selfTax=null;
+   if(selfLive&&hold>=6){selfTax=Math.max(0,gain-400)*0.10;}
+   return {deed_tax:deedTax,stamp:stamp,reg_fee:regFee,purchase_cost:purchaseCost,total_inv:totalInv,
+     loan:loan,down_payment:down,annual_rent:annualRent,eff_income:effIncome,mgmt_cost:mgmtCost,
+     expenses:expenses,noi:noi,annual_pay:annualPay,gross_yield:grossYield,net_yield:netYield,
+     payback:payback,monthly_cf:monthlyCf,noi20:noi20,net_yield20:netYield20,monthly_cf20:monthlyCf20,
+     payback20:payback20,verdict:verdict,cost_basis:costBasis,transfer_fee:transferFee,gain:gain,
+     tax_2:tax2,tax_2_5:tax25,tax_5_10:tax510,tax_10:tax10,tax_selected:taxSel,bracket:bracket,sel_index:selIdx,self_use_tax:selfTax};
+ }
+ function inputs(){
+   var d={}; ids.forEach(function(k){d[k]=num(k);});
+   d.self_live=document.getElementById('self_live').checked;
+   return d;
+ }
+ function render(){
+   var d=inputs(), r=calc(d);
+   document.getElementById('kGross').textContent=fmt(r.gross_yield,2)+'%';
+   var nb=document.getElementById('kNetBox'), nbv=document.getElementById('kNet');
+   nbv.textContent=fmt(r.net_yield,2)+'%';
+   nb.className='kpi'+(r.net_yield<4?' warn':' good');
+   document.getElementById('kPayback').textContent=(r.payback===null)?'—':fmt(r.payback,1)+'年';
+   var cb=document.getElementById('kCfBox'), cbv=document.getElementById('kCf');
+   cbv.textContent=(r.monthly_cf>=0?'+':'')+fmt(r.monthly_cf,2)+'萬元';
+   cb.className='kpi'+(r.monthly_cf<0?' warn':' good');
+   var st=document.getElementById('stress');
+   st.className='stress'+(r.monthly_cf20>0?' ok':'');
+   document.getElementById('stressTxt').innerHTML=
+     '<b>空置20%壓力測試</b>：年淨營運收益 '+fmt(r.noi20,1)+'萬元／月現金流 '+
+     (r.monthly_cf20>=0?'+':'')+fmt(r.monthly_cf20,2)+'萬元／淨投報率 '+fmt(r.net_yield20,2)+'%'+
+     (r.monthly_cf20>0?' — 空置20%仍可負擔房貸。':' — 空置20%時月現金流轉為負。');
+   var vd=document.getElementById('verdict');
+   vd.textContent='判定：'+r.verdict;
+   var notes={'強':'空置20%仍為正、淨投報率4%以上。投標前再確認價格、修繕與退出條件。',
+     '可':'空置20%仍為正，但報酬偏低。留意修繕追加與利率上升空間。',
+     '勉強':'空置20%時略為負現金流。考慮降低貸款成數、提高自備款或價格下修。',
+     '危險':'空置20%時明顯負現金流。不建議在目前條件下投標。',
+     '赤字':'營運費用已超過有效租金。租金、空置率或費用要重新檢討。'};
+   document.getElementById('verdictNote').textContent=notes[r.verdict]||'';
+   var rows=[
+     ['預估拍定價', d.bid, '輸入值'],
+     ['契稅（6%）', r.deed_tax, '房屋評定現值（或拍定價，從低）×6%'],
+     ['印花稅', r.stamp, '（評定現值＋申報地價）×0.1%'],
+     ['登記規費', r.reg_fee, '（評定現值＋申報地價）×0.1%'],
+     ['代書費', d.deed, '輸入值'],
+     ['其他規費、雜費', d.other, '輸入值'],
+     ['裝潢修繕費', d.repair, '輸入值']
+   ];
+   var html='';
+   rows.forEach(function(x){
+     html+='<tr><td>'+x[0]+'</td><td class="n">'+fmt(x[1],2)+'萬元</td><td style="color:#6B6659">'+x[2]+'</td></tr>';
+   });
+   html+='<tr class="tot"><td>購入稅費合計</td><td class="n">'+fmt(r.purchase_cost,2)+'萬元</td><td>契稅＋印花稅＋規費＋代書＋其他</td></tr>';
+   html+='<tr class="tot"><td>總投入資金</td><td class="n">'+fmt(r.total_inv,2)+'萬元</td><td>拍定價＋修繕＋購入稅費</td></tr>';
+   html+='<tr><td>貸款金額</td><td class="n">'+fmt(r.loan,1)+'萬元</td><td>拍定價×'+d.loan_pct+'%（不超過總投入）</td></tr>';
+   html+='<tr class="tot"><td>自備款</td><td class="n">'+fmt(r.down_payment,1)+'萬元</td><td>總投入－貸款</td></tr>';
+   document.getElementById('costBody').innerHTML=html;
+   var pl=[
+     ['年租金（滿租）', r.annual_rent],
+     ['空置損失（'+d.vacancy+'%）', -(r.annual_rent-r.eff_income)],
+     ['年有效租金', r.eff_income],
+     ['管理費', -r.mgmt_cost],
+     ['房屋稅', -d.house_tax],
+     ['地價稅', -d.land_tax],
+     ['火險與地震險', -d.insurance],
+     ['維護修繕準備', -d.maint],
+     ['淨營運收益（NOI）', r.noi],
+     ['年房貸本息', -r.annual_pay],
+     ['年現金流', r.noi-r.annual_pay]
+   ];
+   var ph='';
+   pl.forEach(function(x){
+     var cls=(x[0]==='淨營運收益（NOI）'||x[0]==='年現金流')?' class="tot"':'';
+     ph+='<tr'+cls+'><td>'+x[0]+'</td><td class="n">'+(x[1]>=0?'':'−')+fmt(Math.abs(x[1]),1)+'萬元</td></tr>';
+   });
+   document.getElementById('plBody').innerHTML=ph;
+   var taxRows=[
+     ['2年以內','45%',r.tax_2,'短期交易最重'],
+     ['超過2年未逾5年','35%',r.tax_2_5,'整理轉售常見'],
+     ['超過5年未逾10年','20%',r.tax_5_10,'持有滿5年大幅下降'],
+     ['超過10年','15%',r.tax_10,'長期持有優惠']
+   ];
+   var th='';
+   taxRows.forEach(function(x,i){
+     th+='<tr'+(i===r.sel_index?' class="sel"':'')+'><td>'+x[0]+'</td><td>'+x[1]+'</td><td class="n">'+fmt(x[2],1)+'萬元</td><td style="color:#6B6659">'+x[3]+'</td></tr>';
+   });
+   document.getElementById('taxBody').innerHTML=th;
+   var note='課稅所得 '+fmt(r.gain,1)+'萬元（出售價 '+fmt(d.sale,0)+' － 取得成本 '+fmt(r.cost_basis,1)+' － 移轉費用 '+fmt(r.transfer_fee,1)+' － 土地漲價總數額 '+fmt(d.land_gain,1)+'）。';
+   note+=' 依預計持有 '+d.hold_years+' 年，適用「'+r.bracket+'」，預估稅額 '+fmt(r.tax_selected,1)+'萬元。';
+   if(r.self_use_tax!==null){note+=' 自住優惠（滿6年）：預估稅額 '+fmt(r.self_use_tax,1)+'萬元。';}
+   document.getElementById('taxNote').textContent=note;
+   try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+ }
+ ids.forEach(function(k){document.getElementById(k).addEventListener('input',render);});
+ document.getElementById('self_live').addEventListener('change',render);
+ document.getElementById('save').addEventListener('click',function(){
+   try{localStorage.setItem(KEY,JSON.stringify(inputs()));}catch(e){}
+   this.textContent='已儲存'; var b=this;
+   setTimeout(function(){b.textContent='儲存這組條件';},1400);
+ });
+ document.getElementById('reset').addEventListener('click',function(){
+   try{localStorage.removeItem(KEY);}catch(e){}
+   var def={bid:800,bldg:60,land:200,repair:120,deed:1.5,other:1.2,rent:3.2,vacancy:8,mgmt_pct:5,
+            house_tax:1.2,land_tax:0.4,insurance:0.2,maint:1.0,loan_pct:60,rate:2.85,years:20,
+            sale:1000,hold_years:5,land_gain:0};
+   ids.forEach(function(k){document.getElementById(k).value=def[k];});
+   document.getElementById('self_live').checked=false;
+   render();
+ });
+ document.getElementById('print').addEventListener('click',function(){window.print();});
+ try{var raw=localStorage.getItem(KEY);
+   if(raw){var s=JSON.parse(raw); ids.forEach(function(k){if(s[k]!==undefined)document.getElementById(k).value=s[k];});
+     document.getElementById('self_live').checked=!!s.self_live;}}catch(e){}
+ render();
+ window.__calc={calcAll:calc, calc:calc, loanAnnual:loanAnnual, inputs:inputs};
+})();
+</script>
+<footer><span>KORENART PRESS · PC・平板・手機皆可 · ∞ 永久保存（終身瀏覽）</span>
+<span>一般資訊工具（非投資建議、法律或稅務諮詢）</span></footer>
+</body></html>
