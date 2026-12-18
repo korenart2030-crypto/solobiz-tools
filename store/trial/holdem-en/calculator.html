@@ -22,7 +22,7 @@ button{font:inherit;font-weight:700;background:var(--felt);color:#FBF6EA;border:
 footer{font-size:.72rem;color:var(--muted);text-align:center;padding:2rem 1rem}
 </style></head><body>
 <header><h1>Pot odds mini calculator</h1><p>Sampler — the full edition adds ranges, the outs table and a review log</p></header>
-<main>
+<main><div data-mz-ad="top-slim"></div>
 <label for="pot">Pot (before their bet)</label><input id="pot" type="number" value="100">
 <label for="bet">Their bet</label><input id="bet" type="number" value="50">
 <label for="outs">Your outs</label><input id="outs" type="number" value="9">
@@ -33,7 +33,7 @@ footer{font-size:.72rem;color:var(--muted);text-align:center;padding:2rem 1rem}
   <div>Your equity <b id="eq">35.0%</b> · verdict <b id="verdict">Call</b></div>
 </div>
 <p class="note">Required equity = call ÷ (pot + bet + call). Two cards = 1 − C(47−o,2)/C(47,2).</p>
-</main>
+<div data-mz-aff="auto"></div></main>
 <footer>KORENART · Texas Hold'em Strategy sampler</footer>
 <script>
 function calc(){
@@ -49,4 +49,5 @@ function calc(){
 ['pot','bet','outs','street'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
 </body></html>

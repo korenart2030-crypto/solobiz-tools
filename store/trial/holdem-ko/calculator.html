@@ -22,7 +22,7 @@ button{font:inherit;font-weight:700;background:var(--felt);color:#FBF6EA;border:
 footer{font-size:.72rem;color:var(--muted);text-align:center;padding:2rem 1rem}
 </style></head><body>
 <header><h1>팟 오즈 미니 계산기</h1><p>맛보기용 — 전체판에는 레인지·아웃츠 표·복기가 더 있습니다</p></header>
-<main>
+<main><div data-mz-ad="top-slim"></div>
 <label for="pot">팟 크기 (상대 벳 전)</label><input id="pot" type="number" value="100">
 <label for="bet">상대 벳</label><input id="bet" type="number" value="50">
 <label for="outs">내 아웃츠</label><input id="outs" type="number" value="9">
@@ -33,7 +33,7 @@ footer{font-size:.72rem;color:var(--muted);text-align:center;padding:2rem 1rem}
   <div>내 승률 <b id="eq">35.0%</b> · 판단 <b id="verdict">콜</b></div>
 </div>
 <p class="note">공식: 필요 승률 = 콜 ÷ (팟 + 벳 + 콜). 두 장 확률 = 1 − C(47−o,2)/C(47,2).</p>
-</main>
+<div data-mz-aff="auto"></div></main>
 <footer>코렌아트 · 텍사스 홀덤 포커 전략 맛보기</footer>
 <script>
 function calc(){
@@ -49,4 +49,5 @@ function calc(){
 ['pot','bet','outs','street'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
 </body></html>

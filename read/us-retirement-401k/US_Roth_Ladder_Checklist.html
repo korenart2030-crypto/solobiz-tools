@@ -105,7 +105,7 @@ footer{max-width:900px;margin:0 auto;padding:1.2em .9em 2em;font-size:.68em;colo
   <h1>Roth Ladder Planner &amp; 40-Step Retirement Checklist</h1>
   <p>Build the 5-year conversion timeline, see each conversion's unlock year and your age-59 1/2 date, and work the 40-step checklist filtered by decade. Works offline; nothing you type leaves your device.</p>
 </header>
-<main>
+<main><div data-mz-ad="top-slim"></div>
   <h2>1 · The 5-year rule timeline builder</h2>
   <p class="hint">Enter your birth year, the first conversion year (2027), the annual amount and how many years you plan to convert. Each row gets its own 5-tax-year clock: a conversion made in tax year 2027 unlocks on January 1, 2032. Add one-off conversions below if your plan changes.</p>
   <div class="row3">
@@ -151,7 +151,7 @@ footer{max-width:900px;margin:0 auto;padding:1.2em .9em 2em;font-size:.68em;colo
   </div>
   <div id="chk-list"></div>
   <div class="btns"><button class="btn warn" id="chk-reset" type="button">Reset checklist</button></div>
-</main>
+<div data-mz-aff="auto"></div></main>
 <footer>
   <b>2027 US 401(k), Roth IRA, HSA &amp; Social Security Optimization Kit</b> · US_Roth_Ladder_Checklist.html · KORENART PRESS · checked December 18, 2026.<br>
   General retirement and personal-finance education for U.S. readers — not investment, tax or legal advice. Confirm your individual retirement and tax decisions with a CFP professional, a CPA, and SSA.gov. 2027 figures: IRS Notice 2026-66, Rev. Proc. 2026-35, Rev. Proc. 2026-24, SSA 2027 fact sheet. PC · Tablet · Mobile Responsive · &#8734; Lifetime Access. Works offline; saves only in this browser.
@@ -538,5 +538,6 @@ window.__engine = E;
   window.__checklist = {items: ITEMS, checked: function(){ return checked; }, reset: function(){ checked = {}; saveChecked(); renderChecklist(); }, setBand: function(b){ bandFilter = b; [].slice.call(document.querySelectorAll('.chip')).forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-band') === b); }); [].slice.call(document.querySelectorAll('.item')).forEach(function(el){ el.style.display = (b === 'all' || el.getAttribute('data-band') === b) ? '' : 'none'; }); updateProgress(); }};
 })();
 </script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
 </body>
 </html>

@@ -5,8 +5,10 @@
        · 상품 상세 /store/p/{lang}/*.html : 구매·체험판 버튼 바로 아래, 설명 본문(.section) 직전
        · 목록(스토어 메인·언어별·무료·샘플·리더 허브) : 상단 스트립(.mz-topstrip)
        · 리더 /read/* : 본문 맨 위(상단 바 아래, 첫 화면)
+       · 도구·체험판 /read/{slug}/*.html · /store/trial/* : 헤더/툴바 바로 아래, 도구 영역 시작 직전
    · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 그 외=Amazon(solobiztools-20)
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
+       · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html 에 자동 렌더
    · 미리보기 잠금 : /read/{slug}/index.html 앞 20% 무료 → 이후 잠금 모달 + 바로 구매
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
@@ -25,6 +27,7 @@
   /* 목록 페이지는 URL에 언어가 없을 수 있으므로 <html lang> → 없으면 ko */
   function pageLang() {
     var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (l.indexOf("kr") === 0) return "ko";   /* 일부 도구 페이지가 <html lang="kr"> */
     var m = l.match(/^(ko|en|ja|zh)/);
     return m ? m[1] : "ko";
   }
@@ -65,6 +68,20 @@
       /* 공개 리더 페이지: 상단 슬림 노출형 1개 + 하단 클릭형 추천 도구 1개 (회원 도서관 /store/members 만 제외) */
       c.adsAllowed = true;
       c.affAllowed = true;
+      return c;
+    }
+    /* 인터랙티브 도구·무료 체험판 — 계산기·CBT 모의고사·시뮬레이터·체크리스트·trial.html
+         · /read/{slug}/{tool}.html  : slug = 리더 폴더(상품) 이름 → 주제별 추천 도구
+         · /store/trial/{kit}/...    : kit = 체험판 폴더 이름 (cert-ko·lang-en·fairy-ja …)
+       상단 슬림 노출형 1개 + 하단 클릭형 추천 도구 1개 (공유 바·미리보기 잠금은 붙이지 않는다) */
+    if ((m = path.match(/^\/read\/([a-z0-9-]+)\/.+\.html$/))) {
+      c.slug = m[1]; c.page = "tool"; c.lang = pageLang();
+      c.adsAllowed = true; c.affAllowed = true;
+      return c;
+    }
+    if ((m = path.match(/^\/store\/trial\/([a-z0-9-]+)\/(?:[^\/]+)?$/))) {
+      c.slug = m[1]; c.page = "tool"; c.lang = pageLang();
+      c.adsAllowed = true; c.affAllowed = true;
       return c;
     }
     return c;
@@ -325,6 +342,25 @@
       return node;
     }
 
+    if (C.page === "tool") {
+      /* 도구·체험판 페이지: HTML에 미리 잡아 둔 상단 슬림 자리 1개만 남기고 나머지는 정리.
+         자리가 없으면 본문(main) 맨 위에 만든다. */
+      nodes.forEach(function (n) {
+        if (!node) { node = n; n.setAttribute("data-mz-ad", "top-slim"); }
+        else if (n.parentNode) n.parentNode.removeChild(n);
+      });
+      if (!node) {
+        node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim");
+        var tmain = document.querySelector("main");
+        if (tmain) tmain.insertBefore(node, tmain.firstChild);
+        else {
+          var twrap = document.querySelector(".wrap") || document.body;
+          twrap.insertBefore(node, twrap.firstChild);
+        }
+      }
+      return node;
+    }
+
     /* 그 밖의 페이지(회원 도서관·안내 페이지 등) = 광고 없음 */
     nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
     return null;
@@ -460,6 +496,15 @@
     }
     var topic = C.topic || topicOf(C.slug);
     var links = buildLinks(topic);
+    /* 도구·체험판 페이지: 추천 도구를 항상 4링크로 — 주제 링크가 모자라면 범용(default)으로 채운다.
+       한국어=쿠팡(AF2713959)만, 그 외 언어=Amazon(solobiztools-20)만 (buildLinks가 언어별로 결정). */
+    if (C.page === "tool" && links.length < 4) {
+      var seenUrl = {};
+      links.forEach(function (l) { seenUrl[l.url] = 1; });
+      buildLinks("default").forEach(function (l) {
+        if (links.length < 4 && !seenUrl[l.url]) { seenUrl[l.url] = 1; links.push(l); }
+      });
+    }
     var refs = buildReferrals(topic);
     if (!links.length && !refs.length) {
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });

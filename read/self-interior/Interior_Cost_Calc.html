@@ -97,7 +97,7 @@ a{color:var(--teal)}
   <p>공간과 면적을 넣으면 벽지 롤·페인트 L·데코타일 박스·실리콘 관 수와 셀프·업체 비용이 나옵니다.</p>
   <div class="badge">PC · 태블릿 · 모바일 반응형 · 인터넷 없이 작동 · ♾️ 평생 소장</div>
 </header>
-<main>
+<main><div data-mz-ad="top-slim"></div>
   <section class="panel">
     <h2>1. 공간과 면적</h2>
     <div class="chips" id="spaces" aria-label="공간 선택"></div>
@@ -136,7 +136,7 @@ a{color:var(--teal)}
     중간값이며 천장 제외 시 12%를 뺍니다. 실리콘 업체가는 공간별 고정값(욕실 13만·주방 9.5만·기타 6.5만 원)입니다.
     이 화면의 계산과 저장은 기기에서만 처리되며 어디로도 전송되지 않습니다.
   </div>
-  <footer>© 2026 KORENART PRESS · 셀프 인테리어·원상복구 키트</footer>
+  <div data-mz-aff="auto"></div><footer>© 2026 KORENART PRESS · 셀프 인테리어·원상복구 키트</footer>
 </main>
 <script>
 const DATA = {"PY_M2": 3.3058, "LOSS": 1.15, "SPACES": [{"key": "거실", "label": "거실", "emoji": "🛋", "py": 10.0, "height": 2.4, "opening": 0.18, "silicone_perim": 0.0, "silicone_extra": 4.0, "vendor_silicone": 65000, "hours": 1.3, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "방", "label": "방(침실·작은방)", "emoji": "🛏", "py": 5.0, "height": 2.4, "opening": 0.15, "silicone_perim": 0.0, "silicone_extra": 4.0, "vendor_silicone": 65000, "hours": 1.3, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "주방", "label": "주방", "emoji": "🍳", "py": 4.0, "height": 2.4, "opening": 0.15, "silicone_perim": 1.0, "silicone_extra": 5.0, "vendor_silicone": 95000, "hours": 1.25, "default_items": ["wallpaper", "paint", "deck", "silicone"]}, {"key": "욕실", "label": "욕실", "emoji": "🚿", "py": 1.5, "height": 2.2, "opening": 0.1, "silicone_perim": 2.0, "silicone_extra": 8.0, "vendor_silicone": 130000, "hours": 1.6, "default_items": ["deck", "silicone"]}], "WALLPAPER": {"silk": {"key": "silk", "name": "실크벽지", "roll_m2": 16.5, "roll_price": 18000, "glue_per_m2": 300, "tool_fee": 3000, "vendor_per_py": 40000, "unit": "1.06m × 15.6m = 16.5m²/롤", "note": "오염에 강하고 이음매가 적다. 셀프 도배 입문은 광폭합지"}, "wide": {"key": "wide", "name": "광폭합지", "roll_m2": 16.3, "roll_price": 12000, "glue_per_m2": 260, "tool_fee": 3000, "vendor_per_py": 27000, "unit": "0.93m × 17.5m = 16.3m²/롤", "note": "도배기 없이 요철이 적은 벽에 붙이기 쉽다"}, "std": {"key": "std", "name": "일반합지", "roll_m2": 6.6, "roll_price": 6500, "glue_per_m2": 260, "tool_fee": 3000, "vendor_per_py": 24000, "unit": "0.53m × 12.5m = 6.6m²/롤", "note": "가장 싸지만 이음매가 많고 셀프 작업이 어렵다"}}, "WP_ORDER": ["silk", "wide", "std"], "PAINT": {"coverage": 10.0, "price_per_l": 7500, "can4l_price": 30000, "primer_per_l": 4000, "consumables": 25000, "vendor_per_py": 31000, "note": "수성 페인트 1L로 1회 도포 약 10m². 흡수 심한 벽은 하도 1회를 더한다"}, "DECK": {"tile_size": "500×500mm", "per_box": 16, "box_m2": 4.0, "box_price": 20000, "glue_per_box": 6000, "vendor_per_py": 52000, "note": "1박스 16장 = 4.0m². 부직포·경화형 접착제는 박스당 1포 비율"}, "SHEET": {"width": 2.0, "price_per_m": 8000, "vendor_per_py": 39000, "note": "폭 2.0m 장판 기준. 절단 판매(0.5m 단위) 시 길이 = 면적 ÷ 2.0 × 1.12"}, "SILICONE": {"tube_ml": 300, "tube_price": 4500, "cover_m": 9.0, "gun_price": 6500, "consumables": 5000, "loss": 1.15, "note": "300ml 1관으로 6mm 비드 약 9m. 실리콘건·크리너·헤라·마스킹테이프 별도"}};
@@ -377,5 +377,6 @@ window.__calc = {calcAll: calcAll, roomMetrics: roomMetrics, wallpaperCalc: wall
   getState: function(){ return JSON.parse(JSON.stringify(st)); },
   calcAllArgs: function(space, area, unit, ceiling, items, wp, coats){ return calcAll(space, area, unit, ceiling, items, wp, coats); }};
 </script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
 </body>
 </html>
