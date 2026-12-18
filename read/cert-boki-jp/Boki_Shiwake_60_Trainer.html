@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>頻出仕訳60問 ・ 計算機5種 ・ KORENART PRESS</title>
+<style>
+:root{
+  --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#fff; --rule:#DED6C6;
+  --accent:#1F5A8E; --accent2:#E4EDF5; --teal:#0E5C51; --teal2:#E3EFEC;
+  --red:#8E2F2F; --red2:#F7E6E3; --gold:#B0741E; --gold2:#FBF1DE; --muted:#6B6558; --navy:#101725;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;line-break:strict;overflow-wrap:break-word}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:14px 14px 36px}
+h1,h2,h3{margin:0;line-height:1.35}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:700;min-height:46px}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.dark{background:var(--navy)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#F6F2E8;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar .t{font-weight:800;font-size:.95rem}
+.topbar .p{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.13);padding:5px 11px;border-radius:8px;font-size:.85rem}
+.hero{background:linear-gradient(160deg,#0D1725,#173550);color:#F7F3E9;border-radius:16px;padding:20px 18px;margin:6px 0 14px}
+.hero h1{font-size:1.3rem;font-weight:900}
+.hero p{margin:8px 0 0;color:#CBD6E2;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:800;font-size:.9rem}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:700;font-size:.88rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.2rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);line-height:1.7}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:.82rem;color:var(--muted)}
+.badge{background:var(--accent2);color:var(--accent);font-weight:800;border-radius:6px;padding:3px 9px;font-size:.78rem}
+.badge.teal{background:var(--teal2);color:var(--teal)}
+.badge.gold{background:var(--gold2);color:var(--gold)}
+.qtext{font-size:1.03rem;font-weight:700;margin:4px 0 12px;line-height:1.65}
+.picksec{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:12px;margin:0 0 12px}
+.picksec h3{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.picksec .hint{font-weight:400;font-size:.78rem}
+.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:8px;background:#FCFAF4;border:1.5px solid var(--rule);border-radius:10px;
+  padding:10px 11px;text-align:left;min-height:46px;font-size:.92rem;line-height:1.45}
+.opt .n{flex:0 0 22px;height:22px;border-radius:50%;background:#EFEADF;color:var(--ink2);font-weight:800;
+  font-size:.74rem;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--accent);background:var(--accent2)}
+.opt.sel .n{background:var(--accent);color:#fff}
+.opt.ok{border-color:var(--teal);background:var(--teal2)}
+.opt.ok .n{background:var(--teal);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red2)}
+.opt.no .n{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.foot{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(252,250,244,0),var(--paper) 40%);
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px}
+.foot .btn{flex:1}
+.sol{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;margin:14px 0}
+.sol .verdict{font-weight:900;font-size:1.05rem;margin-bottom:8px}
+.sol .verdict.ok{color:var(--teal)}
+.sol .verdict.no{color:var(--red)}
+.lines{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.lines th,.lines td{padding:8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.lines th{background:#FAF6EC;color:var(--muted);font-size:.78rem}
+.lines td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cls{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent2);
+  padding:1px 7px;border-radius:999px;margin-left:4px}
+.taccount{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem;table-layout:fixed}
+.taccount th{background:var(--ink);color:#FCF8EE;font-size:.8rem;padding:6px 8px;text-align:left}
+.taccount td{border:1px solid var(--rule);padding:7px 8px;vertical-align:top;width:50%}
+.taccount td div{margin:2px 0}
+.taccount .tot{font-weight:800;background:var(--accent2);color:#14395C}
+.fb{display:grid;gap:8px;margin:8px 0}
+.fbrow{background:#FBF8EF;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:.86rem}
+.fbrow b{color:var(--ink)}
+.fbrow .good{color:var(--teal);font-weight:800}
+.fbrow .bad{color:var(--red);font-weight:800}
+.why{font-size:.92rem;line-height:1.7}
+.trap{background:var(--gold2);border-left:3px solid var(--gold);padding:10px 12px;border-radius:6px;
+  font-size:.88rem;margin-top:10px;line-height:1.6}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--navy);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:.85rem;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.sumcard{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px}
+.sumcard h3{font-size:1rem;margin-bottom:8px}
+/* calculators */
+.calc{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin:0 0 16px}
+.calc h3{font-size:1.02rem;margin-bottom:4px}
+.calc .formula{font-size:.8rem;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:700}
+.field input,.field select{padding:10px 12px;border:1.5px solid var(--rule);border-radius:8px;font:inherit;font-size:.95rem;
+  background:#FCFAF4;width:100%;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fields{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.out{background:var(--accent2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.out .line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #c7d6e4}
+.out .line:last-child{border-bottom:none;font-weight:800;color:var(--accent)}
+.out .line span:last-child{font-variant-numeric:tabular-nums}
+.out .rule{font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.6}
+.neg{color:var(--red)}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr}
+  .fields,.fields.three{grid-template-columns:1fr}
+}
+@media(min-width:700px){
+  .opts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" style="display:none">
+  <div class="t" id="topTitle">仕訳トレーナー</div>
+  <div class="p" id="progress">0 / 0</div>
+</div>
+
+<div class="wrap" id="home">
+  <div class="hero">
+    <h1>頻出仕訳60問 ＋ 計算機5種</h1>
+    <p>借方・貸方の勘定科目と金額を選ぶと、すぐに正解・解説・T字勘定（勘定の増減）を表示します。計算機は減価償却・貸倒引当金・経過勘定・CVP損益分岐点・標準原価差異の検算に。</p>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tabJournal">仕訳60問</button>
+    <button class="tab" id="tabCalc">計算機5種</button>
+  </div>
+
+  <div id="journalHome">
+    <div class="chips" id="catChips">
+      <button class="chip on" data-cat="all">全部 60</button>
+      <button class="chip" data-cat="3級基本">3級基本 16</button>
+      <button class="chip" data-cat="3級決算">3級決算 16</button>
+      <button class="chip" data-cat="2級商業">2級商業 18</button>
+      <button class="chip" data-cat="2級工業">2級工業 10</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button class="btn wide" id="startBtn">全60問をはじめる</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="wrongBtn" style="flex:1">間違えた問題だけ</button>
+      <button class="btn ghost" id="resetBtn" style="flex:1">記録をリセット</button>
+    </div>
+    <h2 style="font-size:1.05rem;margin:22px 0 8px">解き方</h2>
+    <ul class="note" style="padding-left:20px">
+      <li><b>借方の主な勘定科目・貸方の主な勘定科目・金額（借方合計）</b>を順に選びます。</li>
+      <li>解答を確認すると、<b>全体の仕訳（消費税・預り金などのすべての行）</b>と、T字勘定、解説、落とし穴、勘定科目の分類が表示されます。</li>
+      <li>金額はすべて「借方合計＝貸方合計」を検算しています。消費税は問題文に指定がある場合のみ処理します。</li>
+      <li>記録はこのブラウザに保存されます（タブを閉じても残ります）。</li>
+    </ul>
+    <p class="note" style="margin-top:16px">計算機5種は、問題データとPythonの検算用計算で同じ値になることを確認しています。 ・ KORENART PRESS</p>
+  </div>
+
+  <div id="calcHome" class="hide">
+    <!-- 1. 減価償却 -->
+    <div class="calc" id="calcDep">
+      <h3>① 減価償却計算機（定額法・定率法）</h3>
+      <div class="formula">定額法：（取得原価 − 残存価額）÷ 耐用年数 ・ 定率法：（取得原価 − 前期末の減価償却累計額）× 償却率</div>
+      <div class="fields">
+        <div class="field"><label for="depMethod">方法</label>
+          <select id="depMethod"><option value="straight">定額法</option><option value="declining">定率法</option></select></div>
+        <div class="field"><label for="depLife">耐用年数（年）</label><input id="depLife" type="number" inputmode="numeric" value="5"></div>
+        <div class="field"><label for="depCost">取得原価（円）</label><input id="depCost" type="number" inputmode="numeric" value="600000"></div>
+        <div class="field"><label for="depResidual">残存価額（円）</label><input id="depResidual" type="number" inputmode="numeric" value="0"></div>
+        <div class="field"><label for="depRate">定率法の償却率（％）</label><input id="depRate" type="number" step="0.01" inputmode="decimal" value="20"></div>
+        <div class="field"><label for="depAccum">前期末の減価償却累計額（円）</label><input id="depAccum" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>当期の減価償却費</span><span id="depAnnual">—</span></div>
+        <div class="line"><span>期末の帳簿価額</span><span id="depBook">—</span></div>
+        <div class="rule" id="depJe"></div>
+      </div>
+    </div>
+
+    <!-- 2. 貸倒引当金 -->
+    <div class="calc" id="calcBad">
+      <h3>② 貸倒引当金計算機（差額補充法・洗替法）</h3>
+      <div class="formula">必要額 ＝ 売掛金残高 × 設定率 ・ 差額補充法：繰入額 ＝ 必要額 − 決算整理前残高（負なら戻入） ・ 洗替法：既存残高を戻入し、必要額を全額繰入</div>
+      <div class="fields">
+        <div class="field"><label for="badMethod">方法</label>
+          <select id="badMethod"><option value="sabun">差額補充法</option><option value="arai">洗替法</option></select></div>
+        <div class="field"><label for="badRecv">売掛金残高（円）</label><input id="badRecv" type="number" inputmode="numeric" value="800000"></div>
+        <div class="field"><label for="badRate">設定率（％）</label><input id="badRate" type="number" step="0.01" inputmode="decimal" value="2"></div>
+        <div class="field"><label for="badPrev">決算整理前の貸倒引当金残高（円）</label><input id="badPrev" type="number" inputmode="numeric" value="10000"></div>
+        <div class="field"><label for="badLoss">貸倒れ額（円・任意）</label><input id="badLoss" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>必要額</span><span id="badNeed">—</span></div>
+        <div class="line"><span>貸倒引当金繰入額</span><span id="badExpense">—</span></div>
+        <div class="line"><span>貸倒引当金戻入額</span><span id="badBack">—</span></div>
+        <div class="line"><span>貸倒損失（引当金で足りない分）</span><span id="badLossOut">—</span></div>
+        <div class="rule" id="badJe"></div>
+      </div>
+    </div>
+
+    <!-- 3. 経過勘定 -->
+    <div class="calc" id="calcInt">
+      <h3>③ 経過勘定計算機（前払・前受・未払・未収）</h3>
+      <div class="formula">仕訳する金額 ＝ 年額 × 対象月数 ÷ 12 ・ 前払・前受は翌期分を繰り延べ、未払・未収は当期分を見越して計上します。</div>
+      <div class="fields">
+        <div class="field"><label for="intType">種類</label>
+          <select id="intType">
+            <option value="maebarai">前払費用（前払保険料／保険料）</option>
+            <option value="maeuke">前受収益（受取家賃／前受収益）</option>
+            <option value="mibarai">未払費用（支払家賃／未払費用）</option>
+            <option value="mishuu">未収収益（未収収益／受取利息）</option>
+          </select></div>
+        <div class="field"><label for="intAnnual">年額（円）</label><input id="intAnnual" type="number" inputmode="numeric" value="60000"></div>
+        <div class="field"><label for="intMonths">対象月数（前払・前受＝翌期分の月数 ／ 未払・未収＝当期の未処理月数）</label><input id="intMonths" type="number" inputmode="numeric" value="3"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>仕訳する金額</span><span id="intTarget">—</span></div>
+        <div class="line"><span>残りの期間分（年額 − 仕訳分）</span><span id="intRest">—</span></div>
+        <div class="rule" id="intJe"></div>
+      </div>
+    </div>
+
+    <!-- 4. CVP -->
+    <div class="calc" id="calcCvp">
+      <h3>④ CVP損益分岐点計算機</h3>
+      <div class="formula">限界利益率 ＝ 1 − 変動費率 ・ 損益分岐点売上高 ＝ 固定費 ÷ 限界利益率 ・ 安全余裕率 ＝（実際売上高 − 損益分岐点売上高）÷ 実際売上高</div>
+      <div class="fields">
+        <div class="field"><label for="cvpFixed">固定費（円）</label><input id="cvpFixed" type="number" inputmode="numeric" value="400000"></div>
+        <div class="field"><label for="cvpVarRate">変動費率（％）</label><input id="cvpVarRate" type="number" step="0.01" inputmode="decimal" value="60"></div>
+        <div class="field"><label for="cvpSales">実際売上高（円）</label><input id="cvpSales" type="number" inputmode="numeric" value="1250000"></div>
+        <div class="field"><label for="cvpTarget">目標営業利益（円）</label><input id="cvpTarget" type="number" inputmode="numeric" value="200000"></div>
+        <div class="field"><label for="cvpPrice">製品1個の売価（円・任意）</label><input id="cvpPrice" type="number" inputmode="numeric" value="1000"></div>
+        <div class="field"><label for="cvpVarUnit">製品1個の変動費（円・任意）</label><input id="cvpVarUnit" type="number" inputmode="numeric" value="600"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>限界利益率</span><span id="cvpRate">—</span></div>
+        <div class="line"><span>損益分岐点売上高</span><span id="cvpBep">—</span></div>
+        <div class="line"><span>損益分岐点数量</span><span id="cvpQ">—</span></div>
+        <div class="line"><span>安全余裕率</span><span id="cvpSafety">—</span></div>
+        <div class="line"><span>目標営業利益を達成する売上高</span><span id="cvpTargetSales">—</span></div>
+      </div>
+    </div>
+
+    <!-- 5. 標準原価差異 -->
+    <div class="calc" id="calcStd">
+      <h3>⑤ 標準原価差異計算機（材料・労務・製造間接費）</h3>
+      <div class="formula">価格差異＝（実際単価−標準単価）×実際数量 ・ 数量差異＝（実際数量−標準数量）×標準単価 ・ 賃率差異＝（実際賃率−標準賃率）×実際時間 ・ 時間差異＝（実際時間−標準時間）×標準賃率 ・ 予算差異＝実際発生額−（固定費予算＋変動費率×実際操業度） ・ 操業度差異＝（実際操業度−基準操業度）×固定費配賦率</div>
+      <div class="fields">
+        <div class="field"><label for="stdMatStdPrice">材料 標準単価（円）</label><input id="stdMatStdPrice" type="number" inputmode="numeric" value="500"></div>
+        <div class="field"><label for="stdMatActPrice">材料 実際単価（円）</label><input id="stdMatActPrice" type="number" inputmode="numeric" value="520"></div>
+        <div class="field"><label for="stdMatStdQty">材料 標準数量</label><input id="stdMatStdQty" type="number" inputmode="numeric" value="200"></div>
+        <div class="field"><label for="stdMatActQty">材料 実際数量</label><input id="stdMatActQty" type="number" inputmode="numeric" value="210"></div>
+        <div class="field"><label for="stdLabStdRate">労務 標準賃率（円）</label><input id="stdLabStdRate" type="number" inputmode="numeric" value="1000"></div>
+        <div class="field"><label for="stdLabActRate">労務 実際賃率（円）</label><input id="stdLabActRate" type="number" inputmode="numeric" value="1050"></div>
+        <div class="field"><label for="stdLabStdHrs">労務 標準時間</label><input id="stdLabStdHrs" type="number" inputmode="numeric" value="200"></div>
+        <div class="field"><label for="stdLabActHrs">労務 実際時間</label><input id="stdLabActHrs" type="number" inputmode="numeric" value="205"></div>
+        <div class="field"><label for="stdOhFixedBudget">間接費 固定費予算（円）</label><input id="stdOhFixedBudget" type="number" inputmode="numeric" value="200000"></div>
+        <div class="field"><label for="stdOhVarRate">間接費 変動費率（円／時間）</label><input id="stdOhVarRate" type="number" inputmode="numeric" value="200"></div>
+        <div class="field"><label for="stdOhActAmount">間接費 実際発生額（円）</label><input id="stdOhActAmount" type="number" inputmode="numeric" value="360000"></div>
+        <div class="field"><label for="stdOhActQty">間接費 実際操業度（時間）</label><input id="stdOhActQty" type="number" inputmode="numeric" value="600"></div>
+        <div class="field"><label for="stdOhBaseQty">間接費 基準操業度（時間）</label><input id="stdOhBaseQty" type="number" inputmode="numeric" value="800"></div>
+        <div class="field"><label for="stdOhFixedRate">間接費 固定費配賦率（円／時間）</label><input id="stdOhFixedRate" type="number" inputmode="numeric" value="250"></div>
+      </div>
+      <div class="out">
+        <div class="line"><span>直接材料費 価格差異</span><span id="stdMatPrice">—</span></div>
+        <div class="line"><span>直接材料費 数量差異</span><span id="stdMatQty">—</span></div>
+        <div class="line"><span>直接労務費 賃率差異</span><span id="stdLabRate">—</span></div>
+        <div class="line"><span>直接労務費 時間差異</span><span id="stdLabTime">—</span></div>
+        <div class="line"><span>製造間接費 予算差異</span><span id="stdOhBudget">—</span></div>
+        <div class="line"><span>製造間接費 操業度差異</span><span id="stdOhVol">—</span></div>
+        <div class="rule">正の数は不利差異（借方差異）、負の数は有利差異（貸方差異）です。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hide" id="quiz">
+  <div class="qmeta" id="qmeta"></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="picksec">
+    <h3>1. 借方の主な勘定科目 <span class="hint">— 増えた資産・費用、減った負債・純資産・収益</span></h3>
+    <div class="opts" id="dOpts"></div>
+  </div>
+  <div class="picksec">
+    <h3>2. 貸方の主な勘定科目 <span class="hint">— 増えた負債・純資産・収益、減った資産・費用</span></h3>
+    <div class="opts" id="cOpts"></div>
+  </div>
+  <div class="picksec">
+    <h3>3. 金額 <span class="hint">— 借方合計（＝貸方合計）</span></h3>
+    <div class="opts" id="aOpts"></div>
+  </div>
+  <div id="sol"></div>
+  <div class="foot">
+    <button class="btn ghost" id="prevBtn">前へ</button>
+    <button class="btn" id="checkBtn">解答を確認</button>
+    <button class="btn ghost" id="nextBtn">次へ</button>
+  </div>
+</div>
+
+<div class="wrap hide" id="summary"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+{
+"id": "J01",
+"cat": "3級基本",
+"topic": "現金過不足（不足）",
+"prompt": "現金の実際有高を調べたところ、帳簿残高￥50,000より￥2,000少なかった。原因は不明である。",
+"debit": "現金過不足",
+"credit": "現金",
+"amount": 2000,
+"lines": [
+[
+"現金過不足",
+2000,
+0
+],
+[
+"現金",
+0,
+2000
+]
+],
+"why": "実際の現金が帳簿より少ないので、帳簿の現金を減らす。原因が分かるまでは一時的に「現金過不足」勘定（借方）に置く。原因判明時は該当科目へ振り替え、決算時に不明なら雑損（不足時）・雑益（超過時）にする。",
+"trap": "実際有高が帳簿より「多い（超過）」なら（借）現金／（貸）現金過不足。向きを逆に覚えないこと。",
+"d_opts": [
+"現金過不足",
+"自己株式",
+"繰延税金資産",
+"受取家賃"
+],
+"c_opts": [
+"現金",
+"有価証券売却益",
+"法人税等調整額",
+"仕入"
+],
+"amt_opts": [
+2000,
+20000,
+2200,
+1800
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J02",
+"cat": "3級基本",
+"topic": "現金の預入れ",
+"prompt": "現金￥100,000を普通預金口座に預け入れた。",
+"debit": "普通預金",
+"credit": "現金",
+"amount": 100000,
+"lines": [
+[
+"普通預金",
+100000,
+0
+],
+[
+"現金",
+0,
+100000
+]
+],
+"why": "普通預金が増え（借方）、現金が減る（貸方）。2027年度からの出題区分表で普通預金が3級の範囲に明記された。",
+"trap": "当座預金と混同しないこと。2027年度から紙の小切手・手形は出題されないため、普通預金の処理が基本になる。",
+"d_opts": [
+"備品",
+"製造間接費",
+"普通預金",
+"貸倒引当金繰入額"
+],
+"c_opts": [
+"備品",
+"有価証券売却益",
+"繰越商品",
+"現金"
+],
+"amt_opts": [
+100000,
+110000,
+10000,
+90000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J03",
+"cat": "3級基本",
+"topic": "商品の仕入れ（掛け・税抜方式）",
+"prompt": "商品￥500,000を仕入れ、代金は掛けとした。なお、消費税の処理は税抜方式による（消費税率10%）。",
+"debit": "仕入",
+"credit": "買掛金",
+"amount": 550000,
+"lines": [
+[
+"仕入",
+500000,
+0
+],
+[
+"仮払消費税等",
+50000,
+0
+],
+[
+"買掛金",
+0,
+550000
+]
+],
+"why": "仕入原価￥500,000は「仕入」、支払った消費税￥50,000は「仮払消費税等」を借方に。買掛金は税込の￥550,000になる。",
+"trap": "買掛金を￥500,000にしないこと。消費税は仕入原価に含めず、仮払消費税等として区分する（税抜方式）。",
+"d_opts": [
+"仕入",
+"減価償却費",
+"資本金",
+"資本準備金"
+],
+"c_opts": [
+"仕掛品",
+"車両運搬具",
+"前受収益",
+"買掛金"
+],
+"amt_opts": [
+550000,
+450000,
+500000,
+55000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J04",
+"cat": "3級基本",
+"topic": "商品の売り上げ（掛け・税抜方式）",
+"prompt": "商品￥600,000を掛けで売り上げた。なお、消費税の処理は税抜方式による（消費税率10%）。",
+"debit": "売掛金",
+"credit": "売上",
+"amount": 660000,
+"lines": [
+[
+"売掛金",
+660000,
+0
+],
+[
+"売上",
+0,
+600000
+],
+[
+"仮受消費税等",
+0,
+60000
+]
+],
+"why": "売上高は￥600,000、預かった消費税￥60,000は仮受消費税等（貸方）。売掛金は税込の￥660,000で計上する。",
+"trap": "売上を￥660,000にしないこと。仮受消費税等は負債なので貸方に記入する。",
+"d_opts": [
+"受取家賃",
+"売掛金",
+"資本金",
+"のれん"
+],
+"c_opts": [
+"未払配当金",
+"有価証券売却益",
+"売上",
+"受取利息"
+],
+"amt_opts": [
+660000,
+60000,
+540000,
+600000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J05",
+"cat": "3級基本",
+"topic": "クレジット売掛金（2027年度から3級）",
+"prompt": "商品￥80,000をクレジットカードで販売した。消費税の処理は税抜方式（10%）とし、信販会社に対する債権として処理する。",
+"debit": "クレジット売掛金",
+"credit": "売上",
+"amount": 88000,
+"lines": [
+[
+"クレジット売掛金",
+88000,
+0
+],
+[
+"売上",
+0,
+80000
+],
+[
+"仮受消費税等",
+0,
+8000
+]
+],
+"why": "カード販売では、得意先ではなく信販会社に対して代金を受け取る権利が生じるため「クレジット売掛金」を使う。2027年度からキャッシュレス決済による売上もこの勘定で処理する。",
+"trap": "通常の「売掛金」を使わないこと。2026年度以前は2級の範囲だったが、2027年度から3級に移行した。",
+"d_opts": [
+"クレジット売掛金",
+"自己株式",
+"支払家賃",
+"使用権資産"
+],
+"c_opts": [
+"所得税預り金",
+"売上",
+"その他有価証券評価差額金",
+"社会保険料預り金"
+],
+"amt_opts": [
+88000,
+79200,
+8000,
+80000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J06",
+"cat": "3級基本",
+"topic": "クレジット売掛金の回収（手数料）",
+"prompt": "信販会社からクレジット売掛金￥88,000の口座振替を受け、手数料￥2,640を差し引いた残額が普通預金に振り込まれた。",
+"debit": "普通預金",
+"credit": "クレジット売掛金",
+"amount": 88000,
+"lines": [
+[
+"普通預金",
+85360,
+0
+],
+[
+"支払手数料",
+2640,
+0
+],
+[
+"クレジット売掛金",
+0,
+88000
+]
+],
+"why": "入金された￥85,360を普通預金、差し引かれた￥2,640を支払手数料（費用）にし、クレジット売掛金￥88,000を消し込む。",
+"trap": "手数料を「売上」や「売掛債権売却損」にしないこと。クレジットカード売上の回収手数料は支払手数料。",
+"d_opts": [
+"のれん",
+"普通預金",
+"現金過不足",
+"資本準備金"
+],
+"c_opts": [
+"繰越商品",
+"為替差益",
+"クレジット売掛金",
+"社会保険料預り金"
+],
+"amt_opts": [
+88000,
+2640,
+79200,
+85000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J07",
+"cat": "3級基本",
+"topic": "電子記録債権の発生",
+"prompt": "売掛金￥400,000について、得意先の承認を得て電子記録債権の記録を行った。",
+"debit": "電子記録債権",
+"credit": "売掛金",
+"amount": 400000,
+"lines": [
+[
+"電子記録債権",
+400000,
+0
+],
+[
+"売掛金",
+0,
+400000
+]
+],
+"why": "売掛金が電子債権記録機関の記録によって「電子記録債権」に姿を変えた。資産の総額は変わらないので、売掛金を減らし電子記録債権を増やす。",
+"trap": "紙の手形・小切手は2027年度から出題範囲外。電子記録債権・債務が決済の中心になる。",
+"d_opts": [
+"繰越商品",
+"売掛債権売却損",
+"製品",
+"電子記録債権"
+],
+"c_opts": [
+"資本準備金",
+"非支配株主持分",
+"材料",
+"売掛金"
+],
+"amt_opts": [
+400000,
+40000,
+360000,
+4000000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J08",
+"cat": "3級基本",
+"topic": "電子記録債務の発生",
+"prompt": "買掛金￥300,000について、電子記録債務の記録を行った。",
+"debit": "買掛金",
+"credit": "電子記録債務",
+"amount": 300000,
+"lines": [
+[
+"買掛金",
+300000,
+0
+],
+[
+"電子記録債務",
+0,
+300000
+]
+],
+"why": "買掛金が電子記録債務に転化した。支払義務は変わらないので、買掛金を消して電子記録債務を立てる。",
+"trap": "借入側と貸入側の勘定を逆にしないこと。発生時は（借）買掛金／（貸）電子記録債務。",
+"d_opts": [
+"買掛金",
+"借入金",
+"資本準備金",
+"仕掛品"
+],
+"c_opts": [
+"非支配株主持分",
+"電子記録債務",
+"未払法人税等",
+"賃金"
+],
+"amt_opts": [
+300000,
+330000,
+270000,
+30000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J09",
+"cat": "3級基本",
+"topic": "銀行からの借入れ",
+"prompt": "銀行から￥1,000,000を借り入れ、普通預金口座に預け入れた。",
+"debit": "普通預金",
+"credit": "借入金",
+"amount": 1000000,
+"lines": [
+[
+"普通預金",
+1000000,
+0
+],
+[
+"借入金",
+0,
+1000000
+]
+],
+"why": "預金が増えて（借方）借入金という返済義務が増える（貸方）。",
+"trap": "借入金は負債。返済義務が増えるので貸方に記入する。",
+"d_opts": [
+"減価償却費",
+"売上原価",
+"普通預金",
+"売買目的有価証券"
+],
+"c_opts": [
+"繰越商品",
+"法人税等調整額",
+"借入金",
+"仕入"
+],
+"amt_opts": [
+1000000,
+900000,
+1100000,
+100000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J10",
+"cat": "3級基本",
+"topic": "借入金の返済（利息付き）",
+"prompt": "借入金￥1,000,000を利息￥10,000とともに現金で返済した。",
+"debit": "借入金",
+"credit": "現金",
+"amount": 1010000,
+"lines": [
+[
+"借入金",
+1000000,
+0
+],
+[
+"支払利息",
+10000,
+0
+],
+[
+"現金",
+0,
+1010000
+]
+],
+"why": "借入金の返済は負債の減少（借方）、利息￥10,000は費用の発生（借方）、支払った現金￥1,010,000は減少（貸方）。",
+"trap": "利息分を借入金に含めないこと。利息は「支払利息」として費用処理する。",
+"d_opts": [
+"製品",
+"普通預金",
+"借入金",
+"売掛金"
+],
+"c_opts": [
+"未払配当金",
+"消耗品費",
+"電子記録債務",
+"現金"
+],
+"amt_opts": [
+1010000,
+10000,
+1000000,
+990000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J11",
+"cat": "3級基本",
+"topic": "売買目的有価証券の購入",
+"prompt": "売買目的でA社株式を￥500,000で購入し、手数料￥5,000とともに普通預金から支払った。",
+"debit": "売買目的有価証券",
+"credit": "普通預金",
+"amount": 505000,
+"lines": [
+[
+"売買目的有価証券",
+505000,
+0
+],
+[
+"普通預金",
+0,
+505000
+]
+],
+"why": "有価証券の取得に要した付随費用（手数料）は取得原価に含めるので、取得原価は￥505,000。",
+"trap": "手数料を支払手数料にしないこと。有価証券の購入時の手数料は取得原価に含める。",
+"d_opts": [
+"売買目的有価証券",
+"固定資産除却損",
+"直接材料費差異",
+"支払リース料"
+],
+"c_opts": [
+"未払配当金",
+"利益準備金",
+"本社",
+"普通預金"
+],
+"amt_opts": [
+505000,
+510000,
+5000,
+500000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J12",
+"cat": "3級基本",
+"topic": "売買目的有価証券の売却",
+"prompt": "売買目的で保有していたB社株式（帳簿価額￥300,000）を￥360,000で売却し、代金は普通預金に振り込まれた。",
+"debit": "普通預金",
+"credit": "売買目的有価証券",
+"amount": 360000,
+"lines": [
+[
+"普通預金",
+360000,
+0
+],
+[
+"売買目的有価証券",
+0,
+300000
+],
+[
+"有価証券売却益",
+0,
+60000
+]
+],
+"why": "受け取った￥360,000（借方）と、手放した株式の帳簿価額￥300,000（貸方）の差￥60,000は有価証券売却益（貸方）。",
+"trap": "売却益を売上にしないこと。有価証券の売却損益は営業外の「有価証券売却益・売却損」。",
+"d_opts": [
+"自己株式",
+"現金過不足",
+"貸倒引当金",
+"普通預金"
+],
+"c_opts": [
+"売買目的有価証券",
+"所得税預り金",
+"買掛金",
+"車両運搬具"
+],
+"amt_opts": [
+360000,
+330000,
+60000,
+300000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J13",
+"cat": "3級基本",
+"topic": "備品の取得（付随費用を含める）",
+"prompt": "備品￥200,000を購入し、送料￥10,000と設置費￥5,000を含めた代金を普通預金から支払った。",
+"debit": "備品",
+"credit": "普通預金",
+"amount": 215000,
+"lines": [
+[
+"備品",
+215000,
+0
+],
+[
+"普通預金",
+0,
+215000
+]
+],
+"why": "固定資産の取得に必要な付随費用（送料・設置費・登記費用など）は取得原価に含める。￥200,000＋￥10,000＋￥5,000＝￥215,000。",
+"trap": "送料・設置費を修繕費や支払手数料にしないこと。取得原価に含めるのが原則。",
+"d_opts": [
+"備品",
+"買掛金",
+"のれん",
+"資本金"
+],
+"c_opts": [
+"為替差益",
+"クレジット売掛金",
+"普通預金",
+"売掛金"
+],
+"amt_opts": [
+215000,
+210000,
+15000,
+200000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J14",
+"cat": "3級基本",
+"topic": "車両運搬具の売却（間接法）",
+"prompt": "取得原価￥600,000、減価償却累計額￥360,000の車両運搬具を￥250,000で売却し、代金は普通預金に振り込まれた。",
+"debit": "普通預金",
+"credit": "車両運搬具",
+"amount": 610000,
+"lines": [
+[
+"普通預金",
+250000,
+0
+],
+[
+"車両運搬具減価償却累計額",
+360000,
+0
+],
+[
+"車両運搬具",
+0,
+600000
+],
+[
+"固定資産売却益",
+0,
+10000
+]
+],
+"why": "借方合計 250,000＋360,000＝610,000、貸方 600,000、差額￥10,000が固定資産売却益。帳簿価額（600,000−360,000＝240,000）より￥10,000高く売った利益。",
+"trap": "減価償却累計額を借方に置いて相殺する。売却益と売却損の向きを間違えないこと。",
+"d_opts": [
+"仮払消費税等",
+"繰越商品",
+"普通預金",
+"売掛債権売却損"
+],
+"c_opts": [
+"車両運搬具",
+"賃金",
+"固定資産売却益",
+"普通預金"
+],
+"amt_opts": [
+610000,
+250000,
+600000,
+240000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J15",
+"cat": "3級基本",
+"topic": "備品の除却（2027年度から3級）",
+"prompt": "取得原価￥300,000、減価償却累計額￥180,000の備品を除却した。処分価額はなく、間接法で記帳している。",
+"debit": "固定資産除却損",
+"credit": "備品",
+"amount": 300000,
+"lines": [
+[
+"備品減価償却累計額",
+180000,
+0
+],
+[
+"固定資産除却損",
+120000,
+0
+],
+[
+"備品",
+0,
+300000
+]
+],
+"why": "帳簿価額（300,000−180,000＝120,000）は回収できないので固定資産除却損（費用）。備品を貸方で減らし、累計額を借方で相殺する。",
+"trap": "除却は「売却」と違い処分価額がない。2027年度から3級の範囲に入った。",
+"d_opts": [
+"当座借越",
+"受取家賃",
+"固定資産除却損",
+"使用権資産"
+],
+"c_opts": [
+"備品",
+"社債",
+"使用権資産減価償却累計額",
+"有価証券売却益"
+],
+"amt_opts": [
+300000,
+120000,
+180000,
+270000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J16",
+"cat": "3級基本",
+"topic": "給料の支払い（控除あり）",
+"prompt": "従業員の給料総額￥300,000から所得税預り金￥10,000と社会保険料預り金￥30,000を差し引き、残額を普通預金から支払った。",
+"debit": "給料",
+"credit": "普通預金",
+"amount": 300000,
+"lines": [
+[
+"給料",
+300000,
+0
+],
+[
+"所得税預り金",
+0,
+10000
+],
+[
+"社会保険料預り金",
+0,
+30000
+],
+[
+"普通預金",
+0,
+260000
+]
+],
+"why": "費用は控除前の総額￥300,000で計上する（借方）。差し引いた税金・社会保険料は預り金（貸方）、実際に振り込んだ残額￥260,000は普通預金の減少（貸方）。",
+"trap": "給料を手取り額の￥260,000にしないこと。控除額は会社が一時的に預かる負債。",
+"d_opts": [
+"製品",
+"給料",
+"繰延税金資産",
+"車両運搬具減価償却累計額"
+],
+"c_opts": [
+"その他有価証券評価差額金",
+"非支配株主持分",
+"子会社株式",
+"普通預金"
+],
+"amt_opts": [
+300000,
+260000,
+270000,
+40000
+],
+"d_ans": 1,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J17",
+"cat": "3級決算",
+"topic": "期首商品棚卸高の振替",
+"prompt": "決算において、期首商品棚卸高￥100,000を仕入勘定へ振り替える（3分法）。",
+"debit": "仕入",
+"credit": "繰越商品",
+"amount": 100000,
+"lines": [
+[
+"仕入",
+100000,
+0
+],
+[
+"繰越商品",
+0,
+100000
+]
+],
+"why": "期首の繰越商品を当期の仕入に加えることで、当期に売れた商品の原価の計算準備をする（「しーくり」）。",
+"trap": "期末の振替（「くりしー」）は（借）繰越商品／（貸）仕入。向きをセットで覚える。",
+"d_opts": [
+"受取家賃",
+"売掛金",
+"前払保険料",
+"仕入"
+],
+"c_opts": [
+"前受収益",
+"繰越商品",
+"未払費用",
+"備品"
+],
+"amt_opts": [
+100000,
+120000,
+10000,
+90000
+],
+"d_ans": 3,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J18",
+"cat": "3級決算",
+"topic": "期末商品棚卸高の振替",
+"prompt": "決算において、期末商品棚卸高￥120,000を繰越商品勘定へ振り替える（3分法）。",
+"debit": "繰越商品",
+"credit": "仕入",
+"amount": 120000,
+"lines": [
+[
+"繰越商品",
+120000,
+0
+],
+[
+"仕入",
+0,
+120000
+]
+],
+"why": "売れ残った商品は来期に繰り越すので繰越商品（借方）に戻し、当期の仕入から除く（貸方）。",
+"trap": "棚卸高は原価（仕入価額）で評価する。売価ではない。",
+"d_opts": [
+"繰越商品",
+"資本準備金",
+"貯蔵品",
+"前払保険料"
+],
+"c_opts": [
+"仕入",
+"所得税預り金",
+"使用権資産減価償却累計額",
+"車両運搬具"
+],
+"amt_opts": [
+120000,
+12000,
+100000,
+110000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J19",
+"cat": "3級決算",
+"topic": "貸倒引当金（差額補充法）",
+"prompt": "決算において、売掛金残高￥800,000に対して2%の貸倒引当金を設定する。貸倒引当金の決算整理前残高は￥10,000である（差額補充法）。",
+"debit": "貸倒引当金繰入額",
+"credit": "貸倒引当金",
+"amount": 6000,
+"lines": [
+[
+"貸倒引当金繰入額",
+6000,
+0
+],
+[
+"貸倒引当金",
+0,
+6000
+]
+],
+"why": "必要額 800,000×2%＝16,000、既存残高 10,000 → 差額 6,000を追加計上する。",
+"trap": "売掛金の2%をそのまま繰り入れないこと。差額補充法は必要額と既存残高の差だけを計上する。",
+"d_opts": [
+"前払保険料",
+"車両運搬具減価償却累計額",
+"工場",
+"貸倒引当金繰入額"
+],
+"c_opts": [
+"資本準備金",
+"社会保険料預り金",
+"社債",
+"貸倒引当金"
+],
+"amt_opts": [
+6000,
+3000,
+10000,
+16000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J20",
+"cat": "3級決算",
+"topic": "貸倒引当金（洗替法）",
+"prompt": "決算において、貸倒引当金の決算整理前残高￥4,000を洗い替え、売掛金残高￥500,000の2%を新たに設定する（洗替法）。",
+"debit": "貸倒引当金繰入額",
+"credit": "貸倒引当金",
+"amount": 10000,
+"lines": [
+[
+"貸倒引当金繰入額",
+10000,
+0
+],
+[
+"貸倒引当金",
+0,
+10000
+]
+],
+"why": "洗替法ではまず（借）貸倒引当金 4,000／（貸）貸倒引当金戻入額 4,000で残高をいったん消し、次に必要額 500,000×2%＝10,000を新たに計上する。",
+"trap": "洗替法では毎期「必要額の全額」を繰り入れる。差額補充法の6,000のような引き算はしない。",
+"d_opts": [
+"受取家賃",
+"売掛債権売却損",
+"直接材料費差異",
+"貸倒引当金繰入額"
+],
+"c_opts": [
+"自己株式",
+"貸倒引当金",
+"買掛金",
+"非支配株主持分"
+],
+"amt_opts": [
+10000,
+4000,
+6000,
+8000
+],
+"d_ans": 3,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J21",
+"cat": "3級決算",
+"topic": "貸倒れ（引当金を充当）",
+"prompt": "得意先が倒産し、売掛金￥40,000が回収不能となった。貸倒引当金の残高は￥30,000ある。",
+"debit": "貸倒引当金",
+"credit": "売掛金",
+"amount": 40000,
+"lines": [
+[
+"貸倒引当金",
+30000,
+0
+],
+[
+"貸倒損失",
+10000,
+0
+],
+[
+"売掛金",
+0,
+40000
+]
+],
+"why": "貸倒れはまず貸倒引当金を充当し（借）貸倒引当金 30,000、不足額￥10,000は貸倒損失（費用）にする。",
+"trap": "引当金残高を超える部分は貸倒損失。引当金が足りているときに貸倒損失を出さない。",
+"d_opts": [
+"仕掛品",
+"繰越商品",
+"貸倒引当金",
+"固定資産除却損"
+],
+"c_opts": [
+"未払配当金",
+"売掛金",
+"備品減価償却累計額",
+"貸倒引当金"
+],
+"amt_opts": [
+40000,
+36000,
+10000,
+30000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J22",
+"cat": "3級決算",
+"topic": "減価償却（定額法・間接法）",
+"prompt": "決算において、備品（取得原価￥600,000、残存価額￥0、耐用年数5年）を定額法により減価償却する（間接法）。",
+"debit": "減価償却費",
+"credit": "備品減価償却累計額",
+"amount": 120000,
+"lines": [
+[
+"減価償却費",
+120000,
+0
+],
+[
+"備品減価償却累計額",
+0,
+120000
+]
+],
+"why": "定額法の年額は（取得原価−残存価額）÷耐用年数 ＝ 600,000÷5＝120,000。間接法なので貸方は「備品減価償却累計額」。",
+"trap": "残存価額が￥0のときは取得原価÷耐用年数。直接法なら（貸）備品となるが、3級は間接法。",
+"d_opts": [
+"減価償却費",
+"固定資産除却損",
+"社債利息",
+"製品"
+],
+"c_opts": [
+"非支配株主持分",
+"備品減価償却累計額",
+"所得税預り金",
+"仕掛品"
+],
+"amt_opts": [
+120000,
+130000,
+600000,
+100000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J23",
+"cat": "3級決算",
+"topic": "減価償却（定率法・2027年度から3級）",
+"prompt": "決算において、備品（取得原価￥500,000、償却率20%、間接法）の減価償却を定率法により行う。前期までの減価償却累計額は￥100,000である。",
+"debit": "減価償却費",
+"credit": "備品減価償却累計額",
+"amount": 80000,
+"lines": [
+[
+"減価償却費",
+80000,
+0
+],
+[
+"備品減価償却累計額",
+0,
+80000
+]
+],
+"why": "定率法は期首帳簿価額（取得原価−減価償却累計額）×償却率。 (500,000−100,000)×20%＝80,000。",
+"trap": "取得原価に償却率を掛けないこと。期首の帳簿価額に掛ける。2027年度から3級に移行（保証率・改定償却率は2級のまま）。",
+"d_opts": [
+"減価償却費",
+"仕掛品",
+"売買目的有価証券",
+"リース負債"
+],
+"c_opts": [
+"売買目的有価証券",
+"備品減価償却累計額",
+"本社",
+"仮払法人税等"
+],
+"amt_opts": [
+80000,
+90000,
+20000,
+100000
+],
+"d_ans": 0,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J24",
+"cat": "3級決算",
+"topic": "前払保険料（経過勘定）",
+"prompt": "決算において、保険料￥60,000のうち来期分￥15,000を前払保険料に振り替える。",
+"debit": "前払保険料",
+"credit": "保険料",
+"amount": 15000,
+"lines": [
+[
+"前払保険料",
+15000,
+0
+],
+[
+"保険料",
+0,
+15000
+]
+],
+"why": "来期分の費用を当期から除き、資産（前払保険料）として繰り越す。",
+"trap": "費用の前払いは「前払費用（資産）」。逆に前受（収益）は「前受収益（負債）」。",
+"d_opts": [
+"前払保険料",
+"工場",
+"繰越利益剰余金",
+"その他有価証券"
+],
+"c_opts": [
+"保険料",
+"仕入",
+"利益準備金",
+"本社"
+],
+"amt_opts": [
+15000,
+60000,
+12000,
+45000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J25",
+"cat": "3級決算",
+"topic": "前受収益（経過勘定）",
+"prompt": "決算において、受取家賃￥120,000のうち￥20,000は次期の分である。",
+"debit": "受取家賃",
+"credit": "前受収益",
+"amount": 20000,
+"lines": [
+[
+"受取家賃",
+20000,
+0
+],
+[
+"前受収益",
+0,
+20000
+]
+],
+"why": "まだ当期の収益ではない部分を収益から控え（借方）、負債（前受収益）として次期へ繰り越す。",
+"trap": "前受収益は負債。貸方に記入する。",
+"d_opts": [
+"受取家賃",
+"売掛債権売却損",
+"売掛金",
+"製品"
+],
+"c_opts": [
+"自己株式",
+"備品減価償却累計額",
+"前受収益",
+"所得税預り金"
+],
+"amt_opts": [
+20000,
+120000,
+22000,
+100000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J26",
+"cat": "3級決算",
+"topic": "未払費用（経過勘定）",
+"prompt": "決算において、当月分の支払家賃￥30,000が未払いである（月額￥30,000の1か月分）。",
+"debit": "支払家賃",
+"credit": "未払費用",
+"amount": 30000,
+"lines": [
+[
+"支払家賃",
+30000,
+0
+],
+[
+"未払費用",
+0,
+30000
+]
+],
+"why": "当期に発生した費用はまだ払っていなくても費用計上し（借方）、支払う義務を未払費用（負債）に立てる。",
+"trap": "未払いの「費用」は未払費用。「商品以外の未払い」は未払金なので区別する。",
+"d_opts": [
+"繰越商品",
+"製品",
+"支払家賃",
+"リース負債"
+],
+"c_opts": [
+"未払費用",
+"賃金",
+"消耗品費",
+"固定資産売却益"
+],
+"amt_opts": [
+30000,
+300000,
+3000,
+27000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J27",
+"cat": "3級決算",
+"topic": "未収収益（経過勘定）",
+"prompt": "決算において、受取利息の未収分￥8,000を計上する。",
+"debit": "未収収益",
+"credit": "受取利息",
+"amount": 8000,
+"lines": [
+[
+"未収収益",
+8000,
+0
+],
+[
+"受取利息",
+0,
+8000
+]
+],
+"why": "当期に発生した収益はまだ受け取っていなくても収益計上し（貸方）、受け取る権利を未収収益（資産）に立てる（借方）。",
+"trap": "未収収益は資産。未収入金（商品以外の取引）とは区別する。",
+"d_opts": [
+"自己株式",
+"未収収益",
+"製造間接費",
+"クレジット売掛金"
+],
+"c_opts": [
+"クレジット売掛金",
+"仮払法人税等",
+"自己株式",
+"受取利息"
+],
+"amt_opts": [
+8000,
+80000,
+4000,
+800
+],
+"d_ans": 1,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J28",
+"cat": "3級決算",
+"topic": "貯蔵品の棚卸",
+"prompt": "決算において、消耗品の未使用高￥12,000を貯蔵品に振り替える。",
+"debit": "貯蔵品",
+"credit": "消耗品費",
+"amount": 12000,
+"lines": [
+[
+"貯蔵品",
+12000,
+0
+],
+[
+"消耗品費",
+0,
+12000
+]
+],
+"why": "未使用の消耗品は次期に使うので資産（貯蔵品）に振り替え、当期の消耗品費から減らす。",
+"trap": "購入時に消耗品費に計上している場合の決算整理であることに注意（購入時に貯蔵品に計上する方法もある）。",
+"d_opts": [
+"直接材料費差異",
+"普通預金",
+"貯蔵品",
+"売掛債権売却損"
+],
+"c_opts": [
+"有価証券評価益",
+"保険料",
+"消耗品費",
+"為替差益"
+],
+"amt_opts": [
+12000,
+1200,
+10000,
+120000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J29",
+"cat": "3級決算",
+"topic": "当座借越の振替",
+"prompt": "決算において、当座借越￥50,000を借入金に振り替える。",
+"debit": "当座借越",
+"credit": "借入金",
+"amount": 50000,
+"lines": [
+[
+"当座借越",
+50000,
+0
+],
+[
+"借入金",
+0,
+50000
+]
+],
+"why": "当座預金の貸越しは決算で借入金として表示し直す。負債から負債への振替なので、当座借越を借方で消し、借入金を貸方に立てる。",
+"trap": "当座借越は負債。当座預金勘定の貸方残高を「当座借越」勘定へ振り替える。",
+"d_opts": [
+"売買目的有価証券",
+"自己株式",
+"当座借越",
+"給料"
+],
+"c_opts": [
+"車両運搬具",
+"借入金",
+"未払配当金",
+"リース負債"
+],
+"amt_opts": [
+50000,
+40000,
+500000,
+5000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J30",
+"cat": "3級決算",
+"topic": "売買目的有価証券の評価替",
+"prompt": "決算において、売買目的有価証券の帳簿価額￥500,000を時価￥530,000に評価替する。",
+"debit": "売買目的有価証券",
+"credit": "有価証券評価益",
+"amount": 30000,
+"lines": [
+[
+"売買目的有価証券",
+30000,
+0
+],
+[
+"有価証券評価益",
+0,
+30000
+]
+],
+"why": "売買目的有価証券は時価法で評価する。時価が帳簿価額を￥30,000上回るので、有価証券を増額し、評価益を計上する。",
+"trap": "時価が下がった場合は（借）有価証券評価損／（貸）売買目的有価証券。評価差額は損益に入る。",
+"d_opts": [
+"工場",
+"棚卸減耗損",
+"給料",
+"売買目的有価証券"
+],
+"c_opts": [
+"資本準備金",
+"有価証券評価益",
+"賃金",
+"法人税等調整額"
+],
+"amt_opts": [
+30000,
+27000,
+3000,
+500000
+],
+"d_ans": 3,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J31",
+"cat": "3級決算",
+"topic": "棚卸減耗損（商品評価損を含む）",
+"prompt": "決算において、帳簿棚卸数量100個（原価単価￥2,000）、実地棚卸数量95個、正味売却価額は1個￥1,800である。棚卸減耗損を計上する。",
+"debit": "棚卸減耗損",
+"credit": "繰越商品",
+"amount": 10000,
+"lines": [
+[
+"棚卸減耗損",
+10000,
+0
+],
+[
+"繰越商品",
+0,
+10000
+]
+],
+"why": "棚卸減耗損＝(100−95)×2,000＝10,000。なお商品評価損＝(2,000−1,800)×95個＝19,000もあわせて計上する。",
+"trap": "棚卸減耗損は帳簿数量と実地数量の差（数量差）、商品評価損は原価と正味売却価額の差（価額差）。混同しないこと。",
+"d_opts": [
+"社債利息",
+"棚卸減耗損",
+"支払家賃",
+"支店"
+],
+"c_opts": [
+"未払費用",
+"仮受消費税等",
+"繰越商品",
+"売買目的有価証券"
+],
+"amt_opts": [
+10000,
+20000,
+19000,
+9000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J32",
+"cat": "3級決算",
+"topic": "法人税等の計上",
+"prompt": "決算において、法人税・住民税及び事業税の年税額￥200,000を計上する。中間納付額￥60,000は仮払法人税等に計上済みである。",
+"debit": "法人税等",
+"credit": "未払法人税等",
+"amount": 200000,
+"lines": [
+[
+"法人税等",
+200000,
+0
+],
+[
+"仮払法人税等",
+0,
+60000
+],
+[
+"未払法人税等",
+0,
+140000
+]
+],
+"why": "年税額￥200,000を法人税等（費用）に計上し、中間纳付済みの仮払法人税等￥60,000を取り崩して、残り￥140,000を未払法人税等にする。",
+"trap": "仮払法人税等は資産。納付時に支払済みの分を二重に費用計上しないよう相殺する。",
+"d_opts": [
+"備品",
+"法人税等",
+"リース負債",
+"未収収益"
+],
+"c_opts": [
+"備品",
+"子会社株式",
+"未払法人税等",
+"リース負債"
+],
+"amt_opts": [
+200000,
+180000,
+140000,
+60000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J33",
+"cat": "2級商業",
+"topic": "株式会社の設立（株式の発行）",
+"prompt": "株式会社を設立し、株式1,000株を1株につき￥5,000で発行して、全額の払込みを普通預金で受けた。",
+"debit": "普通預金",
+"credit": "資本金",
+"amount": 5000000,
+"lines": [
+[
+"普通預金",
+5000000,
+0
+],
+[
+"資本金",
+0,
+5000000
+]
+],
+"why": "設立時の株式発行では、払込金額の全額を資本金とする。会社法上、設立時には資本準備金を積み立てることはできない。",
+"trap": "設立時の払込金額は全額資本金。資本準備金に分けるのは増資のとき。",
+"d_opts": [
+"支払利息",
+"普通預金",
+"現金過不足",
+"直接材料費差異"
+],
+"c_opts": [
+"所得税預り金",
+"製造間接費",
+"資本金",
+"普通預金"
+],
+"amt_opts": [
+5000000,
+5500000,
+500000,
+4500000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J34",
+"cat": "2級商業",
+"topic": "増資（資本準備金の組入れ）",
+"prompt": "増資により株式500株を1株￥6,000で発行し、払込金額の総額を普通預金で受けた。会社法に基づき、払込金額の2分の1を資本金、残りを資本準備金とする。",
+"debit": "普通預金",
+"credit": "資本金",
+"amount": 3000000,
+"lines": [
+[
+"普通預金",
+3000000,
+0
+],
+[
+"資本金",
+0,
+1500000
+],
+[
+"資本準備金",
+0,
+1500000
+]
+],
+"why": "払込金額の総額＝500株×6,000＝3,000,000。その2分の1（1,500,000）を資本金、残り1,500,000を資本準備金とする。",
+"trap": "増資では2分の1を資本準備金にできる（任意）。設立時は全額資本金。",
+"d_opts": [
+"受取家賃",
+"普通預金",
+"現金過不足",
+"給料"
+],
+"c_opts": [
+"買掛金",
+"資本金",
+"社債",
+"非支配株主持分"
+],
+"amt_opts": [
+3000000,
+2700000,
+1500000,
+2000000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J35",
+"cat": "2級商業",
+"topic": "剰余金の配当と利益準備金",
+"prompt": "株主総会で、繰越利益剰余金を財源とする配当金￥400,000を支払うことが決まった。会社法に基づき利益準備金を積み立てる。資本金￥5,000,000、資本準備金￥1,000,000、利益準備金の残高は￥0である。",
+"debit": "繰越利益剰余金",
+"credit": "未払配当金",
+"amount": 440000,
+"lines": [
+[
+"繰越利益剰余金",
+440000,
+0
+],
+[
+"未払配当金",
+0,
+400000
+],
+[
+"利益準備金",
+0,
+40000
+]
+],
+"why": "利益準備金の積立額は「配当額×1/10」と「資本金の1/4−（資本準備金＋利益準備金）の残額」の小さい方。配当×1/10＝40,000、上限までの残額＝1,250,000−1,000,000＝250,000 → 40,000を積み立てる。",
+"trap": "会社法の準備金の積立は配当額の10分の1が上限。資本金の4分の1に達するまで積み立てる。",
+"d_opts": [
+"貯蔵品",
+"貸倒引当金",
+"支払家賃",
+"繰越利益剰余金"
+],
+"c_opts": [
+"売掛金",
+"賃金",
+"製品",
+"未払配当金"
+],
+"amt_opts": [
+440000,
+80000,
+400000,
+50000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J36",
+"cat": "2級商業",
+"topic": "自己株式の取得",
+"prompt": "自己株式100株を1株につき￥4,000で取得し、代金は普通預金から支払った。",
+"debit": "自己株式",
+"credit": "普通預金",
+"amount": 400000,
+"lines": [
+[
+"自己株式",
+400000,
+0
+],
+[
+"普通預金",
+0,
+400000
+]
+],
+"why": "自社株式の取得は純資産のマイナス項目「自己株式」として処理する。",
+"trap": "自己株式は貸借対照表の純資産の部の控除項目。費用にしない。",
+"d_opts": [
+"社債利息",
+"繰越利益剰余金",
+"自己株式",
+"材料"
+],
+"c_opts": [
+"仕入",
+"普通預金",
+"現金",
+"材料"
+],
+"amt_opts": [
+400000,
+4000000,
+360000,
+40000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J37",
+"cat": "2級商業",
+"topic": "自己株式の消却",
+"prompt": "自己株式￥400,000を消却し、資本準備金￥400,000をその財源とした。",
+"debit": "資本準備金",
+"credit": "自己株式",
+"amount": 400000,
+"lines": [
+[
+"資本準備金",
+400000,
+0
+],
+[
+"自己株式",
+0,
+400000
+]
+],
+"why": "自己株式を消却すると株式数が減る。純資産の減少として資本準備金を取り崩し、自己株式を消す。",
+"trap": "自己株式の消却は「資本金」ではなく資本剰余金（資本準備金・その他資本剰余金）から。",
+"d_opts": [
+"未収収益",
+"仕入",
+"前払保険料",
+"資本準備金"
+],
+"c_opts": [
+"所得税預り金",
+"利益準備金",
+"受取利息",
+"自己株式"
+],
+"amt_opts": [
+400000,
+40000,
+300000,
+4000000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J38",
+"cat": "2級商業",
+"topic": "社債の発行（発行価額で計上）",
+"prompt": "額面総額￥1,000,000の社債を額面100円につき95円で発行し、全額を普通預金で受けた。",
+"debit": "普通預金",
+"credit": "社債",
+"amount": 950000,
+"lines": [
+[
+"普通預金",
+950000,
+0
+],
+[
+"社債",
+0,
+950000
+]
+],
+"why": "2級の社債は発行価額で計上する。額面100円につき95円なので、1,000,000×95/100＝950,000が社債の帳簿価額になる。",
+"trap": "額面￥1,000,000で計上しないこと。差額は償却原価法で毎期社債の帳簿価額に加えていく。",
+"d_opts": [
+"支払手数料",
+"普通預金",
+"受取家賃",
+"法人税等"
+],
+"c_opts": [
+"前受収益",
+"車両運搬具",
+"社債",
+"子会社株式"
+],
+"amt_opts": [
+950000,
+900000,
+1000000,
+50000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J39",
+"cat": "2級商業",
+"topic": "社債の償却原価法（定額法）",
+"prompt": "決算において、額面￥1,000,000、発行価額￥950,000、償還期限5年の社債について、償却原価法（定額法）により償却する（発行から1年経過）。",
+"debit": "社債利息",
+"credit": "社債",
+"amount": 10000,
+"lines": [
+[
+"社債利息",
+10000,
+0
+],
+[
+"社債",
+0,
+10000
+]
+],
+"why": "償却差額＝(額面1,000,000−発行価額950,000)÷5年＝10,000を、社債利息として計上しつつ社債の帳簿価額に加える。",
+"trap": "差額の計算は「額面−発行価額」を償還期間で割る。社債の帳簿価額は毎期増えていく。",
+"d_opts": [
+"貸倒損失",
+"その他有価証券",
+"社債利息",
+"製造間接費"
+],
+"c_opts": [
+"社会保険料預り金",
+"社債",
+"製造間接費",
+"資本準備金"
+],
+"amt_opts": [
+10000,
+9500,
+50000,
+20000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J40",
+"cat": "2級商業",
+"topic": "リース開始時（新リース基準・利子抜き法）",
+"prompt": "期首にリースにより営業用トラックを調達し、使用を開始した。リース期間5年、リース料は年額￥800,000（後払い）、利息相当額は￥400,000（定額法）であり、利子抜き法による。",
+"debit": "使用権資産",
+"credit": "リース負債",
+"amount": 3600000,
+"lines": [
+[
+"使用権資産",
+3600000,
+0
+],
+[
+"リース負債",
+0,
+3600000
+]
+],
+"why": "リース料総額 800,000×5年＝4,000,000から利息相当額400,000を除いた3,600,000を使用権資産・リース負債の両方に計上する（利子抜き法）。",
+"trap": "2027年度からの新リース基準ではファイナンス・リースとオペレーティング・リースの区分がない。勘定科目は「使用権資産」「リース負債」。",
+"d_opts": [
+"のれん",
+"使用権資産",
+"工場",
+"仮払消費税等"
+],
+"c_opts": [
+"社債",
+"リース負債",
+"非支配株主持分",
+"クレジット売掛金"
+],
+"amt_opts": [
+3600000,
+4000000,
+800000,
+400000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J41",
+"cat": "2級商業",
+"topic": "リース料の支払い（利子抜き法）",
+"prompt": "上記リースについて、1回分のリース料￥800,000を現金で支払った。当期に生じた利息は￥80,000である（利息はリース料の支払時に計上）。",
+"debit": "リース負債",
+"credit": "現金",
+"amount": 800000,
+"lines": [
+[
+"リース負債",
+720000,
+0
+],
+[
+"支払利息",
+80000,
+0
+],
+[
+"現金",
+0,
+800000
+]
+],
+"why": "リース料800,000のうち利息80,000を支払利息とし、残りの720,000だけリース負債を減らす。",
+"trap": "利息相当額は「支払利息」。リース料全額をリース負債の減少にしないこと。",
+"d_opts": [
+"自己株式",
+"のれん",
+"給料",
+"リース負債"
+],
+"c_opts": [
+"現金",
+"備品減価償却累計額",
+"自己株式",
+"消耗品費"
+],
+"amt_opts": [
+800000,
+880000,
+80000,
+720000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J42",
+"cat": "2級商業",
+"topic": "リースの減価償却（使用権資産）",
+"prompt": "決算において、上記の使用権資産（3,600,000）について、耐用年数5年、残存価額ゼロ、定額法（間接法）により減価償却を行う。",
+"debit": "減価償却費",
+"credit": "使用権資産減価償却累計額",
+"amount": 720000,
+"lines": [
+[
+"減価償却費",
+720000,
+0
+],
+[
+"使用権資産減価償却累計額",
+0,
+720000
+]
+],
+"why": "使用権資産は減価償却する。3,600,000÷5年＝720,000。貸方は「使用権資産減価償却累計額」。",
+"trap": "リース資産（旧基準）ではなく「使用権資産」を使う。減価償却累計額も「使用権資産減価償却累計額」。",
+"d_opts": [
+"自己株式",
+"貸倒引当金繰入額",
+"貸倒損失",
+"減価償却費"
+],
+"c_opts": [
+"使用権資産減価償却累計額",
+"貸倒引当金",
+"現金",
+"備品減価償却累計額"
+],
+"amt_opts": [
+720000,
+800000,
+600000,
+3600000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J43",
+"cat": "2級商業",
+"topic": "短期リース・少額リース（賃貸借処理）",
+"prompt": "事務所用のスペースの家賃￥90,000を現金で支払った。当該賃貸借契約は短期リースとして処理する。",
+"debit": "支払リース料",
+"credit": "現金",
+"amount": 90000,
+"lines": [
+[
+"支払リース料",
+90000,
+0
+],
+[
+"現金",
+0,
+90000
+]
+],
+"why": "短期リース・少額リースはオンバランスせず、賃貸借処理（支払リース料）が認められる。2級以上では不動産の賃借でも「支払リース料」を使う。",
+"trap": "2級以上では「支払家賃」ではなく「支払リース料」。3級は引き続き支払家賃・支払地代。",
+"d_opts": [
+"支払リース料",
+"クレジット売掛金",
+"のれん",
+"前払保険料"
+],
+"c_opts": [
+"借入金",
+"固定資産売却益",
+"受取利息",
+"現金"
+],
+"amt_opts": [
+90000,
+80000,
+900000,
+9000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J44",
+"cat": "2級商業",
+"topic": "外貨建売上（取引時）",
+"prompt": "アメリカの得意先に商品$10,000を掛けで売り上げた。取引時の直物為替相場は1ドル＝￥150である。",
+"debit": "売掛金",
+"credit": "売上",
+"amount": 1500000,
+"lines": [
+[
+"売掛金",
+1500000,
+0
+],
+[
+"売上",
+0,
+1500000
+]
+],
+"why": "外貨建取引は取引時の直物為替相場で円換算する。$10,000×￥150＝￥1,500,000。",
+"trap": "決算時の相場ではなく取引時の相場。売掛金と売上は同じ換算額になる。",
+"d_opts": [
+"減価償却費",
+"クレジット売掛金",
+"法人税等",
+"売掛金"
+],
+"c_opts": [
+"非支配株主持分",
+"仮受消費税等",
+"備品",
+"売上"
+],
+"amt_opts": [
+1500000,
+1550000,
+150000,
+1450000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J45",
+"cat": "2級商業",
+"topic": "外貨建債権の決算換算（為替差益）",
+"prompt": "決算において、売掛金$10,000（帳簿価額￥1,500,000）を決算時の為替相場1ドル＝￥155で換算する。",
+"debit": "売掛金",
+"credit": "為替差益",
+"amount": 50000,
+"lines": [
+[
+"売掛金",
+50000,
+0
+],
+[
+"為替差益",
+0,
+50000
+]
+],
+"why": "決算換算額 $10,000×￥155＝￥1,555,000。帳簿価額￥1,500,000との差￥50,000は円安による為替差益。",
+"trap": "円安なら外貨建債権は増えて為替差益、円高なら減って為替差損。",
+"d_opts": [
+"電子記録債権",
+"棚卸減耗損",
+"売掛金",
+"給料"
+],
+"c_opts": [
+"為替差益",
+"材料",
+"その他有価証券評価差額金",
+"クレジット売掛金"
+],
+"amt_opts": [
+50000,
+500000,
+155000,
+1550000
+],
+"d_ans": 2,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J46",
+"cat": "2級商業",
+"topic": "税効果会計（繰延税金資産）",
+"prompt": "決算において、貸倒引当金繰入額￥100,000が税法上は損金不算入であるため、将来減算一時差異￥100,000について税効果会計を適用する。実効税率は30%とする。",
+"debit": "繰延税金資産",
+"credit": "法人税等調整額",
+"amount": 30000,
+"lines": [
+[
+"繰延税金資産",
+30000,
+0
+],
+[
+"法人税等調整額",
+0,
+30000
+]
+],
+"why": "将来減算一時差異100,000×実効税率30%＝30,000の繰延税金資産を計上し、法人税等調整額（貸方）で法人税等を減らす。",
+"trap": "将来減算一時差異は繰延税金資産（借方）、将来加算一時差異は繰延税金負債（貸方）。",
+"d_opts": [
+"繰延税金資産",
+"製造間接費",
+"借入金",
+"支払リース料"
+],
+"c_opts": [
+"自己株式",
+"備品",
+"法人税等調整額",
+"仕掛品"
+],
+"amt_opts": [
+30000,
+100000,
+3000,
+70000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J47",
+"cat": "2級商業",
+"topic": "その他有価証券の評価替（全部純資産直入法）",
+"prompt": "決算において、その他有価証券の帳簿価額￥1,000,000を時価￥1,080,000に評価替する（全部純資産直入法、税率は考慮しない）。",
+"debit": "その他有価証券",
+"credit": "その他有価証券評価差額金",
+"amount": 80000,
+"lines": [
+[
+"その他有価証券",
+80000,
+0
+],
+[
+"その他有価証券評価差額金",
+0,
+80000
+]
+],
+"why": "その他有価証券の評価差額は損益にせず、純資産の部の「その他有価証券評価差額金」として計上する（全部純資産直入法）。",
+"trap": "売買目的有価証券の評価損益は損益（有価証券評価益）。その他有価証券は純資産直入。",
+"d_opts": [
+"備品減価償却累計額",
+"買掛金",
+"製品",
+"その他有価証券"
+],
+"c_opts": [
+"買掛金",
+"未払配当金",
+"法人税等調整額",
+"その他有価証券評価差額金"
+],
+"amt_opts": [
+80000,
+1080000,
+72000,
+8000
+],
+"d_ans": 3,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J48",
+"cat": "2級商業",
+"topic": "ファクタリング（2社間・買取型）",
+"prompt": "売掛債権￥700,000をファクタリング会社に譲渡する2社間ファクタリング契約を締結し（債権譲渡登記済み）、手数料10%を差し引いた手取額が普通預金に振り込まれた。",
+"debit": "普通預金",
+"credit": "売掛金",
+"amount": 700000,
+"lines": [
+[
+"普通預金",
+630000,
+0
+],
+[
+"売掛債権売却損",
+70000,
+0
+],
+[
+"売掛金",
+0,
+700000
+]
+],
+"why": "買取型のファクタリングは売掛金を売却して消滅させる。手数料70,000は売掛債権売却損。手取額630,000を普通預金で受ける。",
+"trap": "2社間ファクタリングでは、得意先から回収したお金は預り金として処理し、ファクタリング会社へ返済する（2027年度の出題区分表に追加）。",
+"d_opts": [
+"未収収益",
+"普通預金",
+"貸倒損失",
+"貯蔵品"
+],
+"c_opts": [
+"未払配当金",
+"資本金",
+"売掛金",
+"リース負債"
+],
+"amt_opts": [
+700000,
+650000,
+70000,
+630000
+],
+"d_ans": 1,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J49",
+"cat": "2級商業",
+"topic": "本支店間取引（本店から支店へ商品送付）",
+"prompt": "本店は支店に商品￥200,000（原価）を送付した。本店の仕訳として処理する。",
+"debit": "支店",
+"credit": "仕入",
+"amount": 200000,
+"lines": [
+[
+"支店",
+200000,
+0
+],
+[
+"仕入",
+0,
+200000
+]
+],
+"why": "本店から支店へ商品を送る場合、本店の帳簿では支店勘定を借方に、仕入を減らして（貸方）処理する。支店側は（借）仕入／（貸）本店とする。",
+"trap": "本店と支店で勘定の向きが反対になる。支店側は「本店」勘定を貸方に立てる。",
+"d_opts": [
+"仮払消費税等",
+"売掛金",
+"支店",
+"仕入"
+],
+"c_opts": [
+"借入金",
+"仕掛品",
+"未払費用",
+"仕入"
+],
+"amt_opts": [
+200000,
+180000,
+20000,
+220000
+],
+"d_ans": 2,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J50",
+"cat": "2級商業",
+"topic": "連結会計（資本連結・支配獲得日）",
+"prompt": "親会社P社は子会社S社の株式80%を￥1,000,000で取得した。支配獲得日のS社の資本金は￥500,000、繰越利益剰余金は￥300,000であり、時価評価差額はない。支配獲得日の資本連結の仕訳。",
+"debit": "資本金",
+"credit": "子会社株式",
+"amount": 1160000,
+"lines": [
+[
+"資本金",
+500000,
+0
+],
+[
+"繰越利益剰余金",
+300000,
+0
+],
+[
+"のれん",
+360000,
+0
+],
+[
+"子会社株式",
+0,
+1000000
+],
+[
+"非支配株主持分",
+0,
+160000
+]
+],
+"why": "S社の純資産800,000のうち親会社80%＝640,000と投資1,000,000の差360,000がのれん。非支配株主持分＝800,000×20%＝160,000。S社の資本金・繰越利益剰余金を消去して子会社株式と相殺する。",
+"trap": "のれん＝投資額−子会社純資産×持分比率。非支配株主持分は子会社純資産×少数持分。",
+"d_opts": [
+"受取家賃",
+"資本金",
+"支店",
+"普通預金"
+],
+"c_opts": [
+"子会社株式",
+"所得税預り金",
+"為替差益",
+"受取利息"
+],
+"amt_opts": [
+1160000,
+1000000,
+500000,
+640000
+],
+"d_ans": 1,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J51",
+"cat": "2級工業",
+"topic": "材料の購入",
+"prompt": "工場で使用する材料￥300,000を掛けで購入した。",
+"debit": "材料",
+"credit": "買掛金",
+"amount": 300000,
+"lines": [
+[
+"材料",
+300000,
+0
+],
+[
+"買掛金",
+0,
+300000
+]
+],
+"why": "工業簿記では材料の購入時に「材料」勘定（資産）に計上する。使用したときに費用（仕掛品・製造間接費）へ振り替える。",
+"trap": "3級商業の「仕入」勘定ではなく「材料」勘定を使う。",
+"d_opts": [
+"材料",
+"資本準備金",
+"未収収益",
+"貯蔵品"
+],
+"c_opts": [
+"有価証券売却益",
+"非支配株主持分",
+"前受収益",
+"買掛金"
+],
+"amt_opts": [
+300000,
+270000,
+30000,
+330000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J52",
+"cat": "2級工業",
+"topic": "材料の消費（直接材料費と間接材料費）",
+"prompt": "当月の材料消費高のうち、直接材料費￥200,000、間接材料費￥30,000である。",
+"debit": "仕掛品",
+"credit": "材料",
+"amount": 230000,
+"lines": [
+[
+"仕掛品",
+200000,
+0
+],
+[
+"製造間接費",
+30000,
+0
+],
+[
+"材料",
+0,
+230000
+]
+],
+"why": "直接材料費は深く製品に集計するので「仕掛品」、間接材料費は「製造間接費」に集計し、材料勘定を減らす。",
+"trap": "直接材料費は仕掛品、間接材料費は製造間接費。材料消費時に材料勘定をクレジットする。",
+"d_opts": [
+"未収収益",
+"仕掛品",
+"貯蔵品",
+"電子記録債権"
+],
+"c_opts": [
+"未払法人税等",
+"材料",
+"利益準備金",
+"借入金"
+],
+"amt_opts": [
+230000,
+207000,
+30000,
+200000
+],
+"d_ans": 1,
+"c_ans": 1,
+"amt_ans": 0
+},
+{
+"id": "J53",
+"cat": "2級工業",
+"topic": "直接労務費の計上",
+"prompt": "当月の賃金消費高のうち、直接工の直接作業時間分￥150,000を直接労務費として計上する。",
+"debit": "仕掛品",
+"credit": "賃金",
+"amount": 150000,
+"lines": [
+[
+"仕掛品",
+150000,
+0
+],
+[
+"賃金",
+0,
+150000
+]
+],
+"why": "直接作業時間に対応する賃金は直接労務費として「仕掛品」に集計する。賃金勘定を減らす。",
+"trap": "間接作業時間分は「製造間接費」へ。直接作業時間分だけが仕掛品。",
+"d_opts": [
+"仕掛品",
+"直接材料費差異",
+"仕入",
+"クレジット売掛金"
+],
+"c_opts": [
+"電子記録債務",
+"売上",
+"賃金",
+"未払配当金"
+],
+"amt_opts": [
+150000,
+165000,
+135000,
+15000
+],
+"d_ans": 0,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J54",
+"cat": "2級工業",
+"topic": "製造間接費の配賦",
+"prompt": "当月の製造間接費￥240,000を、予定配賦率に基づいて各指図書に配賦した。",
+"debit": "仕掛品",
+"credit": "製造間接費",
+"amount": 240000,
+"lines": [
+[
+"仕掛品",
+240000,
+0
+],
+[
+"製造間接費",
+0,
+240000
+]
+],
+"why": "個別原価計算・標準原価計算では、製造間接費を予定配賦率×実際配賦基準で各指図書に配賦し、仕掛品へ振り替える。",
+"trap": "配賦差異が出たら「製造間接費配賦差異」で処理する。",
+"d_opts": [
+"仕掛品",
+"直接材料費差異",
+"普通預金",
+"売上原価"
+],
+"c_opts": [
+"現金",
+"前受収益",
+"材料",
+"製造間接費"
+],
+"amt_opts": [
+240000,
+24000,
+264000,
+216000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J55",
+"cat": "2級工業",
+"topic": "製品の完成",
+"prompt": "当月完成した製品の製造原価￥500,000を仕掛品から製品勘定へ振り替えた。",
+"debit": "製品",
+"credit": "仕掛品",
+"amount": 500000,
+"lines": [
+[
+"製品",
+500000,
+0
+],
+[
+"仕掛品",
+0,
+500000
+]
+],
+"why": "完成した製品の原価は仕掛品から製品へ振り替える。総合原価計算では「完成品総合原価」を振り替える。",
+"trap": "仕掛品はまだ完成していないもの、製品は完成したもの。原価の流れは材料→仕掛品→製品→売上原価。",
+"d_opts": [
+"繰越商品",
+"直接材料費差異",
+"給料",
+"製品"
+],
+"c_opts": [
+"仕掛品",
+"子会社株式",
+"本社",
+"資本金"
+],
+"amt_opts": [
+500000,
+550000,
+50000,
+450000
+],
+"d_ans": 3,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J56",
+"cat": "2級工業",
+"topic": "売上原価への振替",
+"prompt": "当月販売した製品の原価￥420,000を製品勘定から売上原価勘定へ振り替えた。",
+"debit": "売上原価",
+"credit": "製品",
+"amount": 420000,
+"lines": [
+[
+"売上原価",
+420000,
+0
+],
+[
+"製品",
+0,
+420000
+]
+],
+"why": "製品を販売したとき、その原価を「売上原価」へ振り替える。製品勘定は在庫（期末製品）の原価だけが残る。",
+"trap": "商業簿記の「仕入」ではない。工業簿記では完成品原価は「製品」に集計し、販売時に売上原価へ。",
+"d_opts": [
+"売上原価",
+"車両運搬具減価償却累計額",
+"直接材料費差異",
+"材料"
+],
+"c_opts": [
+"固定資産売却益",
+"借入金",
+"有価証券売却益",
+"製品"
+],
+"amt_opts": [
+420000,
+462000,
+378000,
+42000
+],
+"d_ans": 0,
+"c_ans": 3,
+"amt_ans": 0
+},
+{
+"id": "J57",
+"cat": "2級工業",
+"topic": "標準原価差異（直接材料費差異）",
+"prompt": "標準原価計算において、当月の材料消費の実際額は￥230,000、標準直接材料費は￥210,000であった。直接材料費差異￥20,000（不利差異）を計上する。",
+"debit": "仕掛品",
+"credit": "材料",
+"amount": 230000,
+"lines": [
+[
+"仕掛品",
+210000,
+0
+],
+[
+"直接材料費差異",
+20000,
+0
+],
+[
+"材料",
+0,
+230000
+]
+],
+"why": "材料を標準原価で仕掛品に計上し、実際との差は直接材料費差異とする。実際230,000＞標準210,000なので不利差異（借方）。",
+"trap": "実際原価が標準原価を上回れば不利差異（借方）、下回れば有利差異（貸方）。",
+"d_opts": [
+"仕掛品",
+"直接材料費差異",
+"製造間接費",
+"売掛債権売却損"
+],
+"c_opts": [
+"材料",
+"有価証券売却益",
+"備品",
+"クレジット売掛金"
+],
+"amt_opts": [
+230000,
+20000,
+207000,
+210000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J58",
+"cat": "2級工業",
+"topic": "原価差異の売上原価賦課",
+"prompt": "決算において、当期の原価差異の合計￥50,000（不利差異）を売上原価に賦課する。",
+"debit": "売上原価",
+"credit": "直接材料費差異",
+"amount": 50000,
+"lines": [
+[
+"売上原価",
+50000,
+0
+],
+[
+"直接材料費差異",
+0,
+50000
+]
+],
+"why": "不利差異（借方残高）を売上原価に振り替えて消し込む。有利差異（貸方残高）なら（借）差異勘定／（貸）売上原価となる。",
+"trap": "不利差異は売上原価を増やす（借）売上原価。有利差異は売上原価を減らす（貸）売上原価。",
+"d_opts": [
+"貸倒引当金繰入額",
+"売掛債権売却損",
+"売上原価",
+"仮払消費税等"
+],
+"c_opts": [
+"未払配当金",
+"自己株式",
+"直接材料費差異",
+"仕入"
+],
+"amt_opts": [
+50000,
+45000,
+5000,
+500000
+],
+"d_ans": 2,
+"c_ans": 2,
+"amt_ans": 0
+},
+{
+"id": "J59",
+"cat": "2級工業",
+"topic": "本社工場会計（本社から工場へ材料送付）",
+"prompt": "本社は工場に材料￥100,000を送付した。本社の帳簿における仕訳。",
+"debit": "工場",
+"credit": "材料",
+"amount": 100000,
+"lines": [
+[
+"工場",
+100000,
+0
+],
+[
+"材料",
+0,
+100000
+]
+],
+"why": "本社工場会計では、本社は「工場」勘定、工場は「本社」勘定を使って両者の取引を記録する。本社の仕訳は（借）工場／（貸）材料。",
+"trap": "工場側の仕訳は（借）材料／（貸）本社。本社と工場で勘定が反対になる。",
+"d_opts": [
+"工場",
+"未収収益",
+"貸倒引当金繰入額",
+"備品減価償却累計額"
+],
+"c_opts": [
+"材料",
+"固定資産売却益",
+"社会保険料預り金",
+"法人税等調整額"
+],
+"amt_opts": [
+100000,
+90000,
+10000,
+110000
+],
+"d_ans": 0,
+"c_ans": 0,
+"amt_ans": 0
+},
+{
+"id": "J60",
+"cat": "2級工業",
+"topic": "本社工場会計（工場側の受け取り）",
+"prompt": "工場は本社から送付された材料￥100,000を受け取った。工場の帳簿における仕訳。",
+"debit": "材料",
+"credit": "本社",
+"amount": 100000,
+"lines": [
+[
+"材料",
+100000,
+0
+],
+[
+"本社",
+0,
+100000
+]
+],
+"why": "工場側は材料の増加（借方）と、本社に対する債務「本社」勘定（貸方）を計上する。",
+"trap": "本社側は「工場」勘定、工場側は「本社」勘定。名称を混同しないこと。",
+"d_opts": [
+"使用権資産",
+"社債利息",
+"材料",
+"支払リース料"
+],
+"c_opts": [
+"未払費用",
+"本社",
+"製品",
+"備品減価償却累計額"
+],
+"amt_opts": [
+100000,
+90000,
+10000,
+110000
+],
+"d_ans": 2,
+"c_ans": 1,
+"amt_ans": 0
+}
+];
+const ACCT = {"現金": {"cat": "資産", "side": "借方", "desc": "紙幣・硬貨などすぐ使えるお金"}, "小口現金": {"cat": "資産", "side": "借方", "desc": "寄付金・交通費など少額支払い用の現金"}, "普通預金": {"cat": "資産", "side": "借方", "desc": "いつでも入出金できる銀行預金"}, "当座預金": {"cat": "資産", "side": "借方", "desc": "小切手・電子記録債務の支払いに使う無利息の預金"}, "当座借越": {"cat": "負債", "side": "貸方", "desc": "当座預金の残高を超えて借りた部分"}, "現金過不足": {"cat": "資産", "side": "借方", "desc": "現金の帳簿と実際の差を一時的に置く勘定"}, "売掛金": {"cat": "資産", "side": "借方", "desc": "商品を掛けで売ったときの代金を受け取る権利"}, "クレジット売掛金": {"cat": "資産", "side": "借方", "desc": "クレジットカード・キャッシュレス決済で信販会社に持つ債権"}, "電子記録債権": {"cat": "資産", "side": "借方", "desc": "電子債権記録機関に記録された売掛債権"}, "売買目的有価証券": {"cat": "資産", "side": "借方", "desc": "値上がりをねらって保有する有価証券"}, "子会社株式": {"cat": "資産", "side": "借方", "desc": "子会社を支配するために保有する株式"}, "その他有価証券": {"cat": "資産", "side": "借方", "desc": "売買目的でも満期保有でもない有価証券"}, "未収収益": {"cat": "資産", "side": "借方", "desc": "当期の収益のうちまだ受け取っていないもの"}, "未収入金": {"cat": "資産", "side": "借方", "desc": "商品以外の取引で発生した未回収の金銭債権"}, "前払保険料": {"cat": "資産", "side": "借方", "desc": "支払済みの保険料のうち次期分"}, "前払費用": {"cat": "資産", "side": "借方", "desc": "支払済みの費用のうち次期分"}, "前払金": {"cat": "資産", "side": "借方", "desc": "商品を受け取る前に支払った手付金"}, "立替金": {"cat": "資産", "side": "借方", "desc": "本来他人が負担すべきものを立て替えた金額"}, "仮払金": {"cat": "資産", "side": "借方", "desc": "支払先・使途が未確定の支払いを一時的に置く勘定"}, "仮払法人税等": {"cat": "資産", "side": "借方", "desc": "中間納付した法人税等"}, "仮払消費税等": {"cat": "資産", "side": "借方", "desc": "仕入れ時に支払った消費税"}, "貯蔵品": {"cat": "資産", "side": "借方", "desc": "未使用の消耗品・切手・印紙など"}, "繰越商品": {"cat": "資産", "side": "借方", "desc": "当期に売れ残った商品の棚卸高"}, "商品": {"cat": "資産", "side": "借方", "desc": "販売用に仕入れた商品"}, "材料": {"cat": "資産", "side": "借方", "desc": "製品の製造に使う素材の在庫"}, "仕掛品": {"cat": "資産", "side": "借方", "desc": "まだ完成していない製品に使った原価"}, "製品": {"cat": "資産", "side": "借方", "desc": "完成して販売を待つ製品の原価"}, "備品": {"cat": "資産", "side": "借方", "desc": "事務所・工場で長く使う器具や備品"}, "建物": {"cat": "資産", "side": "借方", "desc": "会社が所有する建物"}, "機械装置": {"cat": "資産", "side": "借方", "desc": "生産に使う機械"}, "車両運搬具": {"cat": "資産", "side": "借方", "desc": "自動車・トラックなど"}, "土地": {"cat": "資産", "side": "借方", "desc": "事業に使う土地"}, "使用権資産": {"cat": "資産", "side": "借方", "desc": "リースで得た資産を使う権利（新リース基準）"}, "ソフトウェア": {"cat": "資産", "side": "借方", "desc": "自社利用のコンピュータソフト"}, "のれん": {"cat": "資産", "side": "借方", "desc": "連結で子会社の時価純資産を上回って払った金額"}, "差入保証金": {"cat": "資産", "side": "借方", "desc": "賃貸借契約で貸主に預けている保証金"}, "繰延税金資産": {"cat": "資産", "side": "借方", "desc": "将来の法人税等を減らしてくれる効果"}, "支店": {"cat": "資産", "side": "借方", "desc": "本店帳簿の支店勘定。支店に請求する権利"}, "工場": {"cat": "資産", "side": "借方", "desc": "本社帳簿の工場勘定。工場に持たせる資産"}, "本社": {"cat": "負債", "side": "貸方", "desc": "工場帳簿の本社勘定。本社に返す義務"}, "貸倒引当金": {"cat": "評価勘定", "side": "貸方", "desc": "貸倒れに備えて売掛金などから差し引く見積額"}, "減価償却累計額": {"cat": "評価勘定", "side": "貸方", "desc": "固定資産の減価償却の累計額（間接法）"}, "備品減価償却累計額": {"cat": "評価勘定", "side": "貸方", "desc": "備品の減価償却の累計額"}, "車両運搬具減価償却累計額": {"cat": "評価勘定", "side": "貸方", "desc": "車両運搬具の減価償却の累計額"}, "使用権資産減価償却累計額": {"cat": "評価勘定", "side": "貸方", "desc": "使用権資産の減価償却の累計額"}, "自己株式": {"cat": "純資産", "side": "借方", "desc": "非表示勘定。会社が買い戻した自社の株式"}, "買掛金": {"cat": "負債", "side": "貸方", "desc": "商品を掛けで仕入れたときの支払う義務"}, "電子記録債務": {"cat": "負債", "side": "貸方", "desc": "電子債権記録機関に記録された買掛債務"}, "借入金": {"cat": "負債", "side": "貸方", "desc": "銀行などから借りたお金"}, "社債": {"cat": "負債", "side": "貸方", "desc": "会社が広く投資家から借りる長期資金"}, "リース負債": {"cat": "負債", "side": "貸方", "desc": "リース料を支払う義務（新リース基準）"}, "未払費用": {"cat": "負債", "side": "貸方", "desc": "当期の費用のうちまだ支払っていないもの"}, "未払金": {"cat": "負債", "side": "貸方", "desc": "商品以外の取引で発生した未払いの金銭債務"}, "未払消費税等": {"cat": "負債", "side": "貸方", "desc": "納付すべき消費税の未払額"}, "未払法人税等": {"cat": "負債", "side": "貸方", "desc": "納付すべき法人税等の未払額"}, "未払配当金": {"cat": "負債", "side": "貸方", "desc": "決議済みでまだ株主に支払っていない配当"}, "前受収益": {"cat": "負債", "side": "貸方", "desc": "受け取った収益のうち次期分"}, "前受金": {"cat": "負債", "side": "貸方", "desc": "商品を渡す前に受け取った手付金"}, "預り金": {"cat": "負債", "side": "貸方", "desc": "他人から預かったお金"}, "所得税預り金": {"cat": "負債", "side": "貸方", "desc": "給料から差し引いて預かる所得税"}, "社会保険料預り金": {"cat": "負債", "side": "貸方", "desc": "給料から差し引いて預かる社会保険料"}, "本店": {"cat": "負債", "side": "貸方", "desc": "支店帳簿の本店勘定。本店に返す義務"}, "退職給付引当金": {"cat": "負債", "side": "貸方", "desc": "従業員の退職に備えて積み立てる引当金"}, "賞与引当金": {"cat": "負債", "side": "貸方", "desc": "将来支払う賞与に備える引当金"}, "非支配株主持分": {"cat": "純資産", "side": "貸方", "desc": "連結上の少数株主に属する株主持分"}, "繰延税金負債": {"cat": "負債", "side": "貸方", "desc": "将来の法人税等を増やしてしまう効果"}, "資本金": {"cat": "純資産", "side": "貸方", "desc": "株主から払い込まれた元手"}, "資本準備金": {"cat": "純資産", "side": "貸方", "desc": "払込金額のうち資本金にしない部分"}, "利益準備金": {"cat": "純資産", "side": "貸方", "desc": "会社法の定めで配当から積み立てる準備金"}, "繰越利益剰余金": {"cat": "純資産", "side": "貸方", "desc": "利益の累計額"}, "その他有価証券評価差額金": {"cat": "純資産", "side": "貸方", "desc": "その他有価証券の評価替の差額"}, "売上": {"cat": "収益", "side": "貸方", "desc": "商品・製品の販売による収益"}, "受取利息": {"cat": "収益", "side": "貸方", "desc": "預金・貸付金の利息"}, "受取家賃": {"cat": "収益", "side": "貸方", "desc": "不動産を貸して得る賃料"}, "有価証券評価益": {"cat": "収益", "side": "貸方", "desc": "売買目的有価証券の時価値上がり"}, "有価証券売却益": {"cat": "収益", "side": "貸方", "desc": "有価証券を帳簿価額より高く売った利益"}, "固定資産売却益": {"cat": "収益", "side": "貸方", "desc": "固定資産を帳簿価額より高く売った利益"}, "償却債権取立益": {"cat": "収益", "side": "貸方", "desc": "前期に貸倒れ処理した債権を回収した収益"}, "貸倒引当金戻入額": {"cat": "収益", "side": "貸方", "desc": "洗替法で引当金を戻し入れた収益"}, "為替差益": {"cat": "収益", "side": "貸方", "desc": "円安などで外貨建債権が増えた差額"}, "仮受消費税等": {"cat": "負債", "side": "貸方", "desc": "売上時に預かった消費税"}, "仕入": {"cat": "費用", "side": "借方", "desc": "商品の仕入原価"}, "売上原価": {"cat": "費用", "side": "借方", "desc": "販売した製品・商品の原価"}, "給料": {"cat": "費用", "side": "借方", "desc": "従業員に支払う給料の総額"}, "法定福利費": {"cat": "費用", "side": "借方", "desc": "会社が負担する社会保険料など"}, "支払家賃": {"cat": "費用", "side": "借方", "desc": "事務所・店舗を借りる賃料（3級）"}, "支払リース料": {"cat": "費用", "side": "借方", "desc": "リース料（賃貸借処理）"}, "支払利息": {"cat": "費用", "side": "借方", "desc": "借入金・社債・リース負債などの利息"}, "支払手数料": {"cat": "費用", "side": "借方", "desc": "振込・取引などの手数料"}, "保険料": {"cat": "費用", "side": "借方", "desc": "支払った保険料"}, "消耗品費": {"cat": "費用", "side": "借方", "desc": "事務用品などの消耗品"}, "減価償却費": {"cat": "費用", "side": "借方", "desc": "固定資産・使用権資産の価値の減少分"}, "貸倒引当金繰入額": {"cat": "費用", "side": "借方", "desc": "貸倒引当金を今年度分として設定する額"}, "貸倒損失": {"cat": "費用", "side": "借方", "desc": "引当金でおおえない貸倒れ"}, "固定資産除却損": {"cat": "費用", "side": "借方", "desc": "固定資産を廃棄したときの帳簿価額"}, "固定資産売却損": {"cat": "費用", "side": "借方", "desc": "固定資産を帳簿価額より安く売った損失"}, "棚卸減耗損": {"cat": "費用", "side": "借方", "desc": "帳簿の数量より実地に減っていた分"}, "商品評価損": {"cat": "費用", "side": "借方", "desc": "正味売却価額が原価を下回った分"}, "法人税等": {"cat": "費用", "side": "借方", "desc": "当期の法人税・住民税・事業税"}, "社債利息": {"cat": "費用", "side": "借方", "desc": "社債の利息と償却原価法の償却差額"}, "法人税等調整額": {"cat": "費用", "side": "借方", "desc": "税効果会計で法人税等を調整する勘定"}, "売掛債権売却損": {"cat": "費用", "side": "借方", "desc": "ファクタリングの手数料・売却損"}, "賃金": {"cat": "費用", "side": "借方", "desc": "工場従業員の給与（原価要素）"}, "直接材料費差異": {"cat": "費用", "side": "借方", "desc": "直接材料費の標準と実際の差（不利は借方）"}, "製造間接費": {"cat": "費用", "side": "借方", "desc": "間接材料費・間接労務費・間接経費の集計"}, "損益": {"cat": "収益", "side": "貸方", "desc": "決算で収益・費用を集めて当期純損益を出す勘定"}};
+const K="boki_trainer_v1";
+function load(){ try{return JSON.parse(localStorage.getItem(K)||"{}");}catch(e){return {};} }
+let store=load(); store.done=store.done||{}; store.cat=store.cat||"all";
+function persist(){ try{localStorage.setItem(K,JSON.stringify(store));}catch(e){} }
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1500);}
+function fw(n){ const x=Number(n); return x>=0 ? Math.floor(x+0.5) : -Math.floor(-x+0.5); }
+function comma(n){ return Number(n).toLocaleString("ja-JP"); }
+
+/* ============================================================ 仕訳トレーナー */
+let qs=[], idx=0, pick={d:null,c:null,a:null}, revealed=false;
+
+function pool(cat){ return QUESTIONS.filter(q=>cat==="all"||q.cat===cat); }
+
+function renderHome(){
+  const done=Object.values(store.done);
+  const okc=done.filter(d=>d.ok).length;
+  const rate=done.length? Math.round(okc/done.length*100):0;
+  $("#stats").innerHTML=`
+    <div class="stat"><b>${done.length}</b><span>解いた問題 / 60</span></div>
+    <div class="stat"><b>${rate}%</b><span>正答率</span></div>
+    <div class="stat"><b>${done.length-okc}</b><span>間違えた問題</span></div>`;
+  document.querySelectorAll("#catChips .chip").forEach(c=>{
+    c.classList.toggle("on", c.dataset.cat===store.cat);
+  });
+  const p=pool(store.cat);
+  $("#startBtn").textContent = store.cat==="all" ? "全60問をはじめる" : store.cat+" "+p.length+"問をはじめる";
+  const wrong=QUESTIONS.filter(q=>store.done[q.id] && !store.done[q.id].ok);
+  $("#wrongBtn").textContent = wrong.length? `間違えた ${wrong.length}問だけ` : "間違えた問題だけ";
+  $("#wrongBtn").disabled = !wrong.length;
+}
+
+function start(list){
+  if(!list.length){ toast("問題がありません"); return; }
+  qs=list; idx=0; pick={d:null,c:null,a:null}; revealed=false;
+  $("#home").classList.add("hide"); $("#summary").classList.add("hide");
+  $("#quiz").classList.remove("hide"); $("#topbar").style.display="flex";
+  $("#topTitle").textContent = "頻出仕訳60問";
+  renderQ(); window.scrollTo(0,0);
+}
+
+function optButton(text, i, chosen, revealed, correct, onPick, cls){
+  const b=document.createElement("button");
+  b.className="opt "+(cls||"");
+  b.innerHTML=`<span class="n">${i+1}</span><span>${esc(text)}</span>`;
+  if(revealed){ if(i===correct) b.classList.add("ok"); if(i===chosen && chosen!==correct) b.classList.add("no"); }
+  else if(chosen===i) b.classList.add("sel");
+  b.disabled = revealed;
+  b.onclick=()=>{ if(revealed) return; onPick(i); };
+  return b;
+}
+
+function renderQ(){
+  const q=qs[idx];
+  $("#progress").textContent=(idx+1)+" / "+qs.length;
+  $("#qmeta").innerHTML=`<span class="badge">${q.id}</span><span class="badge teal">${esc(q.cat)}</span>
+     <span class="badge gold">${esc(q.topic)}</span>`;
+  $("#qtext").textContent=q.prompt;
+  const dBox=$("#dOpts"), cBox=$("#cOpts"), aBox=$("#aOpts");
+  dBox.innerHTML=""; cBox.innerHTML=""; aBox.innerHTML="";
+  q.d_opts.forEach((t,i)=>dBox.appendChild(optButton(t,i,pick.d,revealed,q.d_ans,()=>{pick.d=i;renderQ();})));
+  q.c_opts.forEach((t,i)=>cBox.appendChild(optButton(t,i,pick.c,revealed,q.c_ans,()=>{pick.c=i;renderQ();})));
+  q.amt_opts.forEach((t,i)=>aBox.appendChild(optButton(comma(t)+"円",i,pick.a,revealed,q.amt_ans,()=>{pick.a=i;renderQ();})));
+  $("#prevBtn").disabled = idx===0;
+  $("#nextBtn").disabled = idx===qs.length-1;
+  $("#checkBtn").textContent = revealed ? (idx===qs.length-1 ? "結果を見る" : "次の問題") : "解答を確認";
+  $("#checkBtn").disabled = !revealed && (pick.d==null || pick.c==null || pick.a==null);
+  renderSol();
+}
+
+function clsSpan(a){ const x=ACCT[a]; if(!x) return ""; return `<span class="cls">${esc(x.cat)}・${x.side==="借方"?"増加は借方":"増加は貸方"}</span>`; }
+
+function renderSol(){
+  const q=qs[idx], box=$("#sol");
+  if(!revealed){ box.innerHTML=""; return; }
+  const ok = pick.d===q.d_ans && pick.c===q.c_ans && pick.a===q.amt_ans;
+  const drs=q.lines.filter(l=>l[1]>0), crs=q.lines.filter(l=>l[2]>0);
+  const rows=q.lines.map(l=>{
+    const dr=l[1]>0;
+    return `<tr><td>${dr?"借方":"貸方"}</td><td><b>${esc(l[0])}</b> ${clsSpan(l[0])}</td>
+      <td class="num">${comma(dr?l[1]:l[2])}</td></tr>`;
+  }).join("");
+  const tdr=drs.map(l=>`<div>${esc(l[0])}　<b>${comma(l[1])}</b></div>`).join("");
+  const tcr=crs.map(l=>`<div>${esc(l[0])}　<b>${comma(l[2])}</b></div>`).join("");
+  const fb = `
+    <div class="fbrow">借方の勘定: <b>${esc(q.debit)}</b> ${clsSpan(q.debit)} — あなたの答え ${esc(q.d_opts[pick.d])}
+      ${pick.d===q.d_ans?'<span class="good">正解</span>':'<span class="bad">不正解</span>'}</div>
+    <div class="fbrow">貸方の勘定: <b>${esc(q.credit)}</b> ${clsSpan(q.credit)} — あなたの答え ${esc(q.c_opts[pick.c])}
+      ${pick.c===q.c_ans?'<span class="good">正解</span>':'<span class="bad">不正解</span>'}</div>
+    <div class="fbrow">金額（借方合計）: <b>${comma(q.amount)}円</b> — あなたの答え ${comma(q.amt_opts[pick.a])}円
+      ${pick.a===q.amt_ans?'<span class="good">正解</span>':'<span class="bad">不正解</span>'}</div>`;
+  box.innerHTML=`<div class="sol">
+    <div class="verdict ${ok?'ok':'no'}">${ok?"正解です":"残念 — 下の仕訳を確認しましょう"}</div>
+    ${fb}
+    <table class="lines"><thead><tr><th>区分</th><th>勘定科目・分類</th><th style="text-align:right">金額（円）</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <table class="taccount"><thead><tr><th>借方（左）</th><th>貸方（右）</th></tr></thead>
+    <tbody><tr><td>${tdr}<div class="tot">借方合計 ${comma(q.amount)}</div></td>
+    <td>${tcr}<div class="tot">貸方合計 ${comma(q.amount)}</div></td></tr></tbody></table>
+    <p class="why"><b>解説</b> — ${esc(q.why)}</p>
+    <div class="trap"><b>落とし穴</b> — ${esc(q.trap)}</div>
+  </div>`;
+}
+
+function check(){
+  if(!revealed){
+    if(pick.d==null || pick.c==null || pick.a==null){ toast("借方・貸方・金額をすべて選んでください"); return; }
+    const q=qs[idx];
+    revealed=true;
+    const ok = pick.d===q.d_ans && pick.c===q.c_ans && pick.a===q.amt_ans;
+    store.done[q.id]={ok, pick:{...pick}};
+    persist();
+    renderQ();
+  } else {
+    if(idx<qs.length-1){ idx++; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); }
+    else showSummary();
+  }
+}
+
+function showSummary(){
+  $("#topbar").style.display="none";
+  $("#quiz").classList.add("hide");
+  const box=$("#summary"); box.classList.remove("hide");
+  const cats=[...new Set(qs.map(q=>q.cat))];
+  const rows=cats.map(c=>{
+    const items=qs.filter(q=>q.cat===c);
+    const ok=items.filter(q=>store.done[q.id]&&store.done[q.id].ok).length;
+    return `<tr><td>${esc(c)}</td><td>${ok}/${items.length}</td><td>${Math.round(ok/items.length*100)}%</td></tr>`;
+  }).join("");
+  const wrong=qs.filter(q=>store.done[q.id]&&!store.done[q.id].ok);
+  const allDone=Object.values(store.done);
+  box.innerHTML=`<h2 style="font-size:1.1rem;margin:8px 0 12px">今回の結果</h2>
+    <div class="sumcard"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th style="text-align:left">分野</th><th style="text-align:left">正解</th><th style="text-align:left">正答率</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="note">累計: ${allDone.filter(d=>d.ok).length}/${allDone.length} 問正解</p></div>
+    ${wrong.length?`<button class="btn wide" id="retryWrong">間違えた ${wrong.length}問をもう一度</button>`:
+      `<div class="sumcard"><b>今回はすべて正解でした。</b><p class="note">別の分野に進むか、翌日にもう一度解いてみましょう。</p></div>`}
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="homeBtn" style="flex:1">最初に戻る</button></div>`;
+  const r=$("#retryWrong"); if(r) r.onclick=()=>start(wrong);
+  $("#homeBtn").onclick=()=>{ $("#summary").classList.add("hide"); $("#home").classList.remove("hide"); renderHome(); };
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("#catChips .chip").forEach(c=>{
+  c.onclick=()=>{ store.cat=c.dataset.cat; persist(); renderHome(); };
+});
+$("#startBtn").onclick=()=>start(pool(store.cat));
+$("#wrongBtn").onclick=()=>start(QUESTIONS.filter(q=>store.done[q.id]&&!store.done[q.id].ok));
+$("#resetBtn").onclick=()=>{ if(confirm("解いた記録をすべて消しますか？")){ store.done={}; persist(); renderHome(); toast("記録を消しました"); } };
+$("#prevBtn").onclick=()=>{ if(idx>0){ idx--; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); } };
+$("#nextBtn").onclick=()=>{ if(idx<qs.length-1){ idx++; pick={d:null,c:null,a:null}; revealed=false; renderQ(); window.scrollTo(0,0); } };
+$("#checkBtn").onclick=check;
+
+/* ============================================================ タブ */
+$("#tabJournal").onclick=()=>{ $("#tabJournal").classList.add("on"); $("#tabCalc").classList.remove("on");
+  $("#journalHome").classList.remove("hide"); $("#calcHome").classList.add("hide"); };
+$("#tabCalc").onclick=()=>{ $("#tabCalc").classList.add("on"); $("#tabJournal").classList.remove("on");
+  $("#journalHome").classList.add("hide"); $("#calcHome").classList.remove("hide"); };
+$("#tabJournal").onclick();
+
+/* ============================================================ 計算機（calc.pyと同じ式） */
+function nv(id){ const v=Number($(id).value); return isFinite(v) && v>0 ? v : 0; }
+function signedText(x){
+  const n=Math.round(x);
+  if(n===0) return "0 円（差異なし）";
+  return comma(Math.abs(n))+" 円（"+(n>0?"不利差異・借方":"有利差異・貸方")+"）";
+}
+
+function depAll(){
+  const method=$("#depMethod").value;
+  const cost=nv("#depCost"), residual=nv("#depResidual"), life=Math.max(0, Math.floor(nv("#depLife")));
+  const rate=Number($("#depRate").value)||0, accum=Number($("#depAccum").value)||0;
+  if(cost<=0 || life<=0){ $("#depAnnual").textContent="—"; $("#depBook").textContent="—"; $("#depJe").textContent=""; return; }
+  let annual;
+  if(method==="straight"){ annual=fw((cost-residual)/life); }
+  else { annual=fw((cost-accum)*rate/100); if(annual<0) annual=0; }
+  const book=cost-accum-annual;
+  $("#depAnnual").textContent=comma(annual)+" 円";
+  $("#depBook").textContent=comma(book)+" 円";
+  $("#depJe").textContent=`仕訳: （借）減価償却費 ${comma(annual)} ／ （貸）${method==="straight"?"備品減価償却累計額":"備品減価償却累計額"} ${comma(annual)}`;
+}
+
+function badAll(){
+  const method=$("#badMethod").value;
+  const recv=nv("#badRecv"), rate=Number($("#badRate").value)||0, prev=Number($("#badPrev").value)||0;
+  const loss=Number($("#badLoss").value)||0;
+  const need=fw(recv*rate/100);
+  let expense=0, back=0;
+  if(method==="sabun"){
+    if(need>=prev){ expense=need-prev; back=0; } else { expense=0; back=prev-need; }
+  } else { expense=need; back=prev; }
+  const lossOut=Math.max(0, loss-prev);
+  $("#badNeed").textContent=comma(need)+" 円";
+  $("#badExpense").textContent=comma(expense)+" 円";
+  $("#badBack").textContent=comma(back)+" 円";
+  $("#badLossOut").textContent=comma(lossOut)+" 円";
+  let je="";
+  if(method==="sabun"){
+    if(expense>0) je=`仕訳: （借）貸倒引当金繰入額 ${comma(expense)} ／ （貸）貸倒引当金 ${comma(expense)}`;
+    else if(back>0) je=`仕訳: （借）貸倒引当金 ${comma(back)} ／ （貸）貸倒引当金戻入額 ${comma(back)}`;
+    else je="仕訳: 差額なし（繰入・戻入なし）";
+  } else {
+    je=`仕訳①: （借）貸倒引当金 ${comma(prev)} ／ （貸）貸倒引当金戻入額 ${comma(prev)}　／　仕訳②: （借）貸倒引当金繰入額 ${comma(need)} ／ （貸）貸倒引当金 ${comma(need)}`;
+  }
+  if(lossOut>0) je += `　／　貸倒れ: （借）貸倒損失 ${comma(lossOut)} ／ （貸）売掛金 ${comma(loss)}`;
+  $("#badJe").textContent=je;
+}
+
+function intAll(){
+  const type=$("#intType").value;
+  const annual=nv("#intAnnual"), months=Number($("#intMonths").value)||0;
+  const target=fw(annual*months/12);
+  const rest=annual-target;
+  $("#intTarget").textContent=comma(target)+" 円";
+  $("#intRest").textContent=comma(rest)+" 円";
+  const map={
+    maebarai:["前払保険料","保険料"],
+    maeuke:["受取家賃","前受収益"],
+    mibarai:["支払家賃","未払費用"],
+    mishuu:["未収収益","受取利息"]
+  };
+  const [dr,cr]=map[type];
+  $("#intJe").textContent=`仕訳: （借）${dr} ${comma(target)} ／ （貸）${cr} ${comma(target)}`;
+}
+
+function cvpAll(){
+  const fixed=nv("#cvpFixed"), vr=Number($("#cvpVarRate").value)||0;
+  const sales=Number($("#cvpSales").value)||0, target=Number($("#cvpTarget").value)||0;
+  const price=Number($("#cvpPrice").value)||0, vu=Number($("#cvpVarUnit").value)||0;
+  const mr=1-vr/100;
+  const rateOut=(mr*100).toFixed(1);
+  const bep = mr>0 ? fw(fixed/mr) : 0;
+  const safe = sales>0 ? ((sales-bep)/sales*100) : 0;
+  const tsales = mr>0 ? fw((fixed+target)/mr) : 0;
+  const q = price>vu ? fw(fixed/(price-vu)) : 0;
+  $("#cvpRate").textContent=rateOut+"%";
+  $("#cvpBep").textContent=comma(bep)+" 円";
+  $("#cvpQ").textContent=(q>0? comma(q)+" 個":"—");
+  $("#cvpSafety").textContent=(Math.round(safe*10)/10).toFixed(1)+"%";
+  $("#cvpTargetSales").textContent=comma(tsales)+" 円";
+}
+
+function stdAll(){
+  const msp=Number($("#stdMatStdPrice").value)||0, map_=Number($("#stdMatActPrice").value)||0;
+  const msq=Number($("#stdMatStdQty").value)||0, maq=Number($("#stdMatActQty").value)||0;
+  const lsr=Number($("#stdLabStdRate").value)||0, lar=Number($("#stdLabActRate").value)||0;
+  const lsh=Number($("#stdLabStdHrs").value)||0, lah=Number($("#stdLabActHrs").value)||0;
+  const fb=Number($("#stdOhFixedBudget").value)||0, vr=Number($("#stdOhVarRate").value)||0;
+  const act=Number($("#stdOhActAmount").value)||0, aq=Number($("#stdOhActQty").value)||0;
+  const bq=Number($("#stdOhBaseQty").value)||0, fr=Number($("#stdOhFixedRate").value)||0;
+  const price=(map_-msp)*maq;
+  const qty=(maq-msq)*msp;
+  const rate=(lar-lsr)*lah;
+  const time=(lah-lsh)*lsr;
+  const budget=act-(fb+vr*aq);
+  const vol=(aq-bq)*fr;
+  $("#stdMatPrice").textContent=signedText(price);
+  $("#stdMatQty").textContent=signedText(qty);
+  $("#stdLabRate").textContent=signedText(rate);
+  $("#stdLabTime").textContent=signedText(time);
+  $("#stdOhBudget").textContent=signedText(budget);
+  $("#stdOhVol").textContent=signedText(vol);
+}
+
+document.querySelectorAll("#calcHome input, #calcHome select").forEach(el=>{
+  el.addEventListener("input", ()=>{ depAll(); badAll(); intAll(); cvpAll(); stdAll(); });
+  el.addEventListener("change", ()=>{ depAll(); badAll(); intAll(); cvpAll(); stdAll(); });
+});
+depAll(); badAll(); intAll(); cvpAll(); stdAll();
+renderHome();
+</script>
+</body>
+</html>
