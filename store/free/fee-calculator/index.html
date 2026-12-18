@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>플랫폼 수수료·마진 역산 계산기 — SoloBiz Tools</title>
-<meta name="description" content="플랫폼 수수료와 마진을 역산해 실수령액·필요 판매가를 계산하는 오프라인 도구. 리틀리·크몽·Payhip·Gumroad·BOOTH·Whop·Creem 등 11개 프리셋, 한국어·영어·일본어·중국어.">
+<title>생활 절약·할인·세금·대출 이자 통합 계산기 — SoloBiz Tools</title>
+<meta name="description" content="정가·할인율·적립금 실구매가, 연이율 원리금균등 대출 이자, 목표액·월 적립 복리, 간단 세후·수수료, 그리고 셀러·창작자용 판매처 수수료까지 한 페이지에서 계산하는 무료 오프라인 도구. 설치·회원가입 없이 휴대폰과 PC에서 열립니다.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://korenart.kr/store/free/fee-calculator/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/free/fee-calculator/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/free/fee-calculator/en/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/free/fee-calculator/jp/">
+<link rel="alternate" hreflang="zh" href="https://korenart.kr/store/free/fee-calculator/cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생활 절약·할인·세금·대출 이자 통합 계산기 — SoloBiz Tools">
+<meta property="og:description" content="정가·할인율·적립금 실구매가, 연이율 원리금균등 대출 이자, 목표액·월 적립 복리, 간단 세후·수수료, 그리고 셀러·창작자용 판매처 수수료까지 한 페이지에서 계산하는 무료 오프라인 도구. 설치·회원가입 없이 휴대폰과 PC에서 열립니다.">
+<meta property="og:url" content="https://korenart.kr/store/free/fee-calculator/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "생활 절약·할인·세금·대출 이자 통합 계산기", "url": "https://korenart.kr/store/free/fee-calculator/", "description": "정가·할인율·적립금 실구매가, 연이율 원리금균등 대출 이자, 목표액·월 적립 복리, 간단 세후·수수료, 그리고 셀러·창작자용 판매처 수수료까지 한 페이지에서 계산하는 무료 오프라인 도구. 설치·회원가입 없이 휴대폰과 PC에서 열립니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (HTML, offline)", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "SoloBiz Tools", "url": "https://korenart.kr/"}}</script>
 <style>
 :root{
  --ink:#14170F;--ink2:#33372C;--muted:#6F7367;--paper:#FAF7EE;--paper2:#F2EDDE;--card:#FFFDF7;
@@ -14,44 +24,56 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(18,87,74,.25)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 .hero{padding:44px 0 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDF7 0%,#FAF7EE 100%)}
 .badge{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px}
-.lede{color:var(--ink2);max-width:70ch;margin:0 0 16px;font-size:15.5px}
+.lede{color:var(--ink2);max-width:72ch;margin:0 0 16px;font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
 .chips li{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);font-weight:600}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .toolbar label{font-size:13px;font-weight:700;color:var(--ink2)}
 select,input[type=number],input[type=text]{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
-select{width:auto;min-width:150px}
+select{width:auto;min-width:140px;max-width:100%}
 button{font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 13px;cursor:pointer}
 button:hover{border-color:var(--green);color:var(--green)}
 button.primary{background:var(--green);color:#F7F4E9;border-color:var(--green)}
 button.primary:hover{background:var(--green2);color:#fff}
-main{padding:26px 0 40px}
+main{padding:22px 0 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0}
+.tab{font:inherit;font-weight:800;font-size:14px;line-height:1.3;border:1px solid var(--line);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:10px 15px;cursor:pointer;text-align:left;white-space:normal;max-width:100%}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#F7F4E9}
+.tab--seller{border-color:#D9C38C;background:#FBF3DF;color:#5F4A12}
+.tab--seller[aria-selected="true"]{background:#A97A16;border-color:#A97A16;color:#fff}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px}
-h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.card h3.subhead{font-size:15px;margin:18px 0 2px}
 .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.field{display:flex;flex-direction:column;gap:5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field span{font-size:12.5px;font-weight:700;color:var(--ink2)}
 .fxbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .fxbox summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
 .fxbox p{font-size:12.5px;color:var(--muted);margin:8px 0}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
-.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:18px}
+.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px;min-width:0}
 .kpi small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
-.kpi b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi.hot{background:var(--green);color:#F7F4E9}
 .kpi.hot small{color:rgba(247,244,233,.75)}
-.hook{margin:16px 0 0;padding:12px 14px;background:var(--badsoft);border-left:4px solid var(--bad);border-radius:0 10px 10px 0;font-size:14.5px;color:#5C1B11}
+.hook{margin:16px 0 0;padding:12px 14px;background:var(--soft);border-left:4px solid var(--green);border-radius:0 10px 10px 0;font-size:14.5px;color:#0E4438}
 .hook b{font-variant-numeric:tabular-nums}
+.hook.vary{background:var(--badsoft);border-left-color:var(--bad);color:#5C1B11}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tw table{min-width:430px}
+.tw--wide table{min-width:600px}
 th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th{font-size:12px;color:var(--muted);font-weight:800;text-transform:none}
+th{font-size:12px;color:var(--muted);font-weight:800}
 th:first-child,td:first-child{text-align:left}
 tbody tr:hover{background:var(--paper2)}
 tr.sel{background:var(--soft)!important}
@@ -59,31 +81,39 @@ tr.sel td{font-weight:700}
 tr.best td{color:var(--green)}
 tr.best td:first-child::after{content:" ★";color:var(--gold)}
 td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
-.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));margin-top:16px}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
 .out small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
-.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .out.accent{background:var(--green);border-color:var(--green);color:#F7F4E9}
 .out.accent small{color:rgba(247,244,233,.78)}
 .alt{margin-top:14px;font-size:14px;background:var(--soft);border-radius:10px;padding:11px 14px;color:#0E4438}
-.checklist{margin:14px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
+.subcard{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.subcard h3{font-size:16px;margin:0 0 8px}
+.checklist{margin:8px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
 .checklist li{margin-bottom:7px}
 .cross{background:var(--paper2)}
-.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .cross li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
 .cross li a{border:0}
 footer{padding:22px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 footer p{margin:6px 0}
-.src{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.src{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 0 0}
 .warn{color:var(--bad);font-weight:700}
+.cap{font-size:12.5px;color:var(--muted)}
+.bonus-sheet td input{border:0;border-bottom:1px dotted #C9C0A6;width:100%;font:inherit;font-size:13.4px;background:transparent;padding:2px 0}
+.bonus-sheet .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.bonus-sheet ol{margin:0;padding-left:18px;font-size:14px}
+.bonus-sheet li{margin-bottom:6px}
 @media (max-width:560px){
- h1{font-size:26px}.card{padding:17px}.kpi b,.out b{font-size:18px}
- th,td{padding:7px 5px;font-size:13px}th:nth-child(2),td:nth-child(2){display:none}
+ h1{font-size:26px}.card{padding:16px}.kpi b,.out b{font-size:18px}
+ .tab{font-size:13px;padding:9px 12px}
+ th,td{padding:7px 6px;font-size:13px}
 }
 @media print{
  body{background:#fff;font-size:11pt}
  .hero{background:#fff;border:0;padding:0 0 8pt}
- .toolbar,.noprint,.cross,button{display:none!important}
+ .toolbar,.noprint,.tabs,button,.cross{display:none!important}
  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:10pt;margin-bottom:8pt}
  h1{font-size:18pt}h2{font-size:12.5pt}
  .hook{background:#fff;border-left:3px solid #000}
@@ -95,39 +125,148 @@ footer p{margin:6px 0}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <span class="badge">무료 배포 · 도구 완결판</span>
-  <h1>플랫폼 수수료·마진 역산 계산기</h1>
-  <p class="lede">15,000원짜리를 팔면 통장에 얼마가 들어올까요. 크몽은 3,250원(21.7%), 리틀리는 1,303원(8.7%), Gumroad는 12.9%에 건당 $0.80을 먼저 가져갑니다. 같은 상품, 같은 가격인데 플랫폼만 바꿔도 건당 만 원이 갈립니다. 이 계산기는 ① 지금 가격의 실수령액, ② 받고 싶은 순이익에서 거꾸로 계산한 판매가, ③ 플랫폼별 실수령 비교, ④ 월 목표 순이익에 필요한 가격을 한 화면에서 계산합니다. 요율은 직접 고칠 수 있고, 인터넷 없이 열립니다.</p>
-  <ul class="chips"><li>오프라인 작동</li><li>설치·회원가입 없음</li><li>휴대폰·PC 공용</li><li>A4 인쇄</li><li>11개 플랫폼 프리셋</li></ul>
+  <span class="badge">무료 배포 · 오프라인 계산기</span>
+  <h1>생활 절약·할인·세금·대출 이자 통합 계산기</h1>
+  <p class="lede">장바구니 할인가가 진짜 싼지, 대출 이자가 얼마나 붙는지, 매달 적립하면 얼마가 되는지 — 숫자만 넣으면 바로 나옵니다. ① 할인·적립 실구매가 ② 원리금균등 대출 이자 ③ 목표액·월 적립 복리 ④ 간단 세후·수수료를 한 화면에 담았고, 판매·창작 활동을 할 때 쓰는 셀러용 판매처 수수료 계산도 탭 하나로 함께 들어 있습니다. 설치·회원가입 없이, 인터넷 없이도 열립니다.</p>
+  <ul class="chips"><li>오프라인 작동</li><li>설치·회원가입 없음</li><li>휴대폰·PC 공용</li><li>A4 인쇄</li><li>4개 생활 계산기 + 셀러 도구</li></ul>
   <div class="toolbar noprint">
     <label for="cur">표시 통화</label>
     <select id="cur"></select>
-    <button id="btnPrint" class="primary">A4 인쇄</button>
-    <button id="btnSave">내보내기</button>
-    <button id="btnLoad">불러오기</button>
-    <button id="btnReset">초기화</button>
+    <button id="btnPrint" class="primary" type="button">A4 인쇄</button>
+    <button id="btnSave" type="button">내보내기</button>
+    <button id="btnLoad" type="button">불러오기</button>
+    <button id="btnReset" type="button">초기화</button>
   </div>
 </div></header>
-
 <main class="wrap">
-  <section class="card">
+<nav class="tabs noprint" role="tablist" aria-label="계산기 종류">
+  <button type="button" class="tab" role="tab" id="tab-discount" data-tab="discount" aria-controls="panel-discount" aria-selected="true">① 할인·적립 실구매가</button>
+  <button type="button" class="tab" role="tab" id="tab-loan" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">② 대출 이자</button>
+  <button type="button" class="tab" role="tab" id="tab-compound" data-tab="compound" aria-controls="panel-compound" aria-selected="false" tabindex="-1">③ 복리·목표액</button>
+  <button type="button" class="tab" role="tab" id="tab-aftertax" data-tab="aftertax" aria-controls="panel-aftertax" aria-selected="false" tabindex="-1">④ 세후·수수료</button>
+  <button type="button" class="tab tab--seller" role="tab" id="tab-seller" data-tab="seller" aria-controls="panel-seller" aria-selected="false" tabindex="-1">셀러/창작자용 판매처 수수료 계산</button>
+</nav>
+<section class="panel" id="panel-discount" data-panel="discount" role="tabpanel" aria-labelledby="tab-discount">
+  <div class="card">
+    <h2>정가·할인율·최종가·적립금 실구매가</h2>
+    <p class="hint">정가와 할인율을 넣어 보세요. 쿠폰·배송비·적립금까지 더하면 실제로 내는 돈이 보입니다.</p>
+    <div class="grid">
+      <label class="field"><span>정가</span><input type="number" id="dPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>할인율 (%)</span><input type="number" id="dDisc" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>추가 쿠폰 (금액)</span><input type="number" id="dCoupon" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>배송비</span><input type="number" id="dShip" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>적립률 (%)</span><input type="number" id="dPoints" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>최종 결제가</small><b id="dK1">—</b></div>
+      <div class="kpi"><small>할인·쿠폰 절약액</small><b id="dK2">—</b></div>
+      <div class="kpi"><small>적립금</small><b id="dK3">—</b></div>
+      <div class="kpi"><small>실구매가</small><b id="dK4">—</b></div>
+      <div class="kpi"><small>실질 할인율</small><b id="dK5">—</b></div>
+    </div>
+    <p class="hook" id="dHook"></p>
+    <h3 class="subhead">결제 내역</h3>
+    <div class="tw"><table><thead><tr><th>결제 내역</th><th></th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+    <p class="src">적립금은 배송비를 뺀 상품 결제가 기준으로 계산했습니다. 카드 청구 할인·무이자 할부 혜택은 쿠폰 금액에 넣어 보세요.</p>
+  </div>
+  <div class="card">
+    <h2>바로 써 보는 예</h2>
+    <ul class="checklist"><li>30% 세일 + 5% 적립이면 진짜 할인율은 몇 %인지 적립금까지 빼서 확인</li><li>쿠폰과 배송비를 넣기 전후의 최종 결제가를 나란히 비교</li><li>정가만 보고 판단하지 말고 실구매가로 비교</li></ul>
+  </div>
+</section>
+<section class="panel" id="panel-loan" data-panel="loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+  <div class="card">
+    <h2>연이율·원리금균등 대출 이자</h2>
+    <p class="hint">대출 원금, 연이율, 상환 기간을 넣으면 매달 같은 금액으로 갚는 원리금균등 상환액과 총 이자를 계산합니다.</p>
+    <div class="grid">
+      <label class="field"><span>대출 원금</span><input type="number" id="lP" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>연이율 (%)</span><input type="number" id="lRate" step="0.01" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>상환 기간 (개월)</span><input type="number" id="lMonths" step="1" min="1" max="600" inputmode="numeric"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>월 상환액</small><b id="lK1">—</b></div>
+      <div class="kpi"><small>총 이자</small><b id="lK2">—</b></div>
+      <div class="kpi"><small>총 상환액</small><b id="lK3">—</b></div>
+      <div class="kpi"><small>첫 달 이자</small><b id="lK4">—</b></div>
+      <div class="kpi"><small>이자 비중</small><b id="lK5">—</b></div>
+    </div>
+    <p class="hook" id="lHook"></p>
+    <div class="tw"><table><thead><tr><th>연차</th><th>납입액</th><th>이자</th><th>원금</th><th>남은 원금</th></tr></thead><tbody id="lBody"></tbody></table></div>
+    <p class="src">원리금균등 상환(매달 원금+이자 합계가 같은 방식) 기준입니다. 실제 대출은 수수료·보험료·중도상환수수료·금리 변동에 따라 달라지므로 참고 숫자로만 쓰세요.</p>
+  </div>
+</section>
+<section class="panel" id="panel-compound" data-panel="compound" role="tabpanel" aria-labelledby="tab-compound" hidden>
+  <div class="card">
+    <h2>목표액·월 적립 복리</h2>
+    <p class="hint">매달 적립금과 가정 수익률을 넣으면 적립 기간이 끝날 때 모이는 금액을 계산합니다. 반대로 목표 금액을 넣으면 필요한 월 적립금을 알려 줍니다.</p>
+    <div class="grid">
+      <label class="field"><span>월 적립금</span><input type="number" id="cMonthly" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>연 수익률 (%)</span><input type="number" id="cRate" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>적립 기간 (년)</span><input type="number" id="cYears" step="1" min="0" max="60" inputmode="numeric"></label>
+      <label class="field"><span>목표 금액</span><input type="number" id="cTarget" step="any" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>적립 후 최종 금액</small><b id="cK1">—</b></div>
+      <div class="kpi"><small>납입 원금</small><b id="cK2">—</b></div>
+      <div class="kpi"><small>운용 수익</small><b id="cK3">—</b></div>
+      <div class="kpi"><small>목표 달성까지</small><b id="cK4">—</b></div>
+      <div class="kpi"><small>목표에 필요한 월 적립금</small><b id="cK5">—</b></div>
+    </div>
+    <p class="hook" id="cHook"></p>
+    <div class="tw"><table><thead><tr><th>연차</th><th>납입 누계</th><th>평가액</th><th>수익</th></tr></thead><tbody id="cBody"></tbody></table></div>
+    <p class="src">연 수익률을 매달 복리로 굴린 가정값이며 세금·수수료·물가 상승은 반영하지 않았습니다. 수익률은 보장되지 않습니다.</p>
+  </div>
+</section>
+<section class="panel" id="panel-aftertax" data-panel="aftertax" role="tabpanel" aria-labelledby="tab-aftertax" hidden>
+  <div class="card">
+    <h2>간단 세후·수수료</h2>
+    <p class="hint">세전 금액과 세율, 수수료율만 넣으면 실제로 손에 남는 금액이 나옵니다. 받고 싶은 세후 금액을 넣으면 필요한 세전 금액도 계산합니다.</p>
+    <div class="grid">
+      <label class="field"><span>세전 금액</span><input type="number" id="aGross" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>세율 (%)</span><input type="number" id="aTax" step="0.001" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>수수료율 (%)</span><input type="number" id="aFee" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>세후 실수령액</small><b id="aK1">—</b></div>
+      <div class="kpi"><small>세금</small><b id="aK2">—</b></div>
+      <div class="kpi"><small>수수료</small><b id="aK3">—</b></div>
+      <div class="kpi"><small>공제 합계</small><b id="aK4">—</b></div>
+      <div class="kpi"><small>실효 공제율</small><b id="aK5">—</b></div>
+    </div>
+    <p class="hook" id="aHook"></p>
+    <h3 class="subhead">계산 내역</h3>
+    <div class="tw"><table><thead><tr><th>계산 내역</th><th></th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
+    <div class="subcard">
+      <h3>역산 — 받고 싶은 세후 금액이 있다면</h3>
+      <div class="grid">
+        <label class="field"><span>받고 싶은 세후 금액</span><input type="number" id="aWant" step="any" min="0" inputmode="decimal"></label>
+        <div class="out accent"><small>필요한 세전 금액</small><b id="aNeed">—</b></div>
+      </div>
+      <p class="hint" id="aNeedNote" style="margin:10px 0 0">세후 금액을 기준으로 세전 금액을 거꾸로 계산합니다.</p>
+    </div>
+    <p class="src">부가세 10%처럼 따로 붙는 세금은 세율에 더해 넣으세요. 실제 세금은 소득·공제·거주지에 따라 달라지므로 참고용입니다.</p>
+  </div>
+</section>
+<section class="panel" id="panel-seller" data-panel="seller" role="tabpanel" aria-labelledby="tab-seller" hidden>
+  <p class="hint" style="margin:0 0 12px">판매·창작 활동을 할 때 쓰는 도구입니다. 구매자·독자라면 ①~④ 탭만으로 충분합니다. 11개 플랫폼 프리셋과 요율 수정, 목표 순이익 역산, 플랫폼별 비교, 월 목표 계산을 그대로 담았습니다.</p>
+  <div class="card">
     <h2>① 지금 가격, 실제로 얼마 남습니까</h2>
     <p class="hint">판매가와 월 판매량을 넣으세요. 수수료는 선택한 플랫폼 요율로 자동 계산됩니다.</p>
     <div class="grid">
-      <label class="field"><span>판매가</span><input type="number" id="price" step="any" min="0"></label>
-      <label class="field"><span>월 판매 건수</span><input type="number" id="monthly" step="1" min="0"></label>
+      <label class="field"><span>판매가</span><input type="number" id="sPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>월 판매 건수</span><input type="number" id="sMonthly" step="1" min="0" inputmode="numeric"></label>
       <label class="field"><span>판매 플랫폼</span><select id="pf"></select></label>
-      <label class="field"><span>세금·예비비 (%)</span><input type="number" id="taxPct" step="0.1" min="0"></label>
+      <label class="field"><span>세금·예비비 (%)</span><input type="number" id="sTax" step="0.1" min="0" inputmode="decimal"></label>
     </div>
     <p class="hint" id="presetNote" style="margin:10px 0 0"></p>
     <details class="fxbox noprint" id="manual">
-      <summary>요율 직접 수정 (플랫폼 수수료·고정비)</summary>
+      <summary>요율 수정 (플랫폼 수수료·고정비)</summary>
       <div class="grid" style="margin-top:10px">
         <label class="field"><span>플랫폼 수수료 (%)</span><input type="number" id="mpf" step="0.1"></label>
-        <label class="field"><span>고정 수수료</span><input type="number" id="mpfFix" step="0.01"></label>
-        <label class="field"><span>결제 수수료 (%)</span><input type="number" id="mproc" step="0.1"></label>
-        <label class="field"><span>결제 고정비</span><input type="number" id="mprocFix" step="0.01"></label>
-        <label class="field"><span>수수료 부가세 (%)</span><input type="number" id="mvat" step="0.1"></label>
+        <label class="field"><span>플랫폼 수수료 — 고정</span><input type="number" id="mpfFix" step="0.01"></label>
+        <label class="field"><span>결제·PG 수수료 (%)</span><input type="number" id="mproc" step="0.1"></label>
+        <label class="field"><span>결제·PG 수수료 — 고정</span><input type="number" id="mprocFix" step="0.01"></label>
+        <label class="field"><span>부가세(수수료분) (%)</span><input type="number" id="mvat" step="0.1"></label>
       </div>
     </details>
     <details class="fxbox noprint">
@@ -140,119 +279,253 @@ footer p{margin:6px 0}
       </div>
     </details>
     <div class="kpis">
-      <div class="kpi hot"><small>건당 실수령</small><b id="k1">—</b></div>
-      <div class="kpi"><small>건당 수수료</small><b id="k2">—</b></div>
-      <div class="kpi"><small>실효 수수료율</small><b id="k3">—</b></div>
-      <div class="kpi"><small>월 실수령</small><b id="k4">—</b></div>
-      <div class="kpi"><small>연간 수수료</small><b id="k5">—</b></div>
+      <div class="kpi hot"><small>건당 실수령</small><b id="sK1">—</b></div>
+      <div class="kpi"><small>건당 수수료</small><b id="sK2">—</b></div>
+      <div class="kpi"><small>실효 수수료율</small><b id="sK3">—</b></div>
+      <div class="kpi"><small>월 실수령</small><b id="sK4">—</b></div>
+      <div class="kpi"><small>연간 수수료</small><b id="sK5">—</b></div>
     </div>
-    <p class="hook" id="hook"></p>
-    <table><thead><tr><th>수수료 내역</th><th></th><th></th></tr></thead><tbody id="bdBody"></tbody></table>
-  </section>
+    <p class="hook" id="sHook"></p>
+    <h3 class="subhead">수수료 내역</h3>
+    <div class="tw"><table><thead><tr><th>수수료 내역</th><th></th><th></th></tr></thead><tbody id="sBdBody"></tbody></table></div>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>② 목표 순이익에서 판매가를 역산</h2>
     <p class="hint">받고 싶은 금액을 먼저 정하세요. 수수료를 얹은 표시가가 나옵니다.</p>
     <div class="grid">
-      <label class="field"><span>건당 목표 순이익</span><input type="number" id="target" step="any" min="0"></label>
+      <label class="field"><span>건당 목표 순이익</span><input type="number" id="sTarget" step="any" min="0" inputmode="decimal"></label>
     </div>
     <div class="outs">
-      <div class="out"><small>필요 판매가(정확)</small><b id="p1">—</b></div>
-      <div class="out accent"><small>권장 표시가</small><b id="p2">—</b></div>
-      <div class="out"><small>현재가 대비</small><b id="p3">—</b></div>
-      <div class="out"><small>이 가격의 실수령</small><b id="p4">—</b></div>
+      <div class="out"><small>필요 판매가(정확)</small><b id="sP1">—</b></div>
+      <div class="out accent"><small>권장 표시가</small><b id="sP2">—</b></div>
+      <div class="out"><small>현재가 대비</small><b id="sP3">—</b></div>
+      <div class="out"><small>이 가격의 실수령</small><b id="sP4">—</b></div>
     </div>
-    <p class="alt"><b>가격을 올리지 않으려면</b> — <span id="altLine"></span></p>
-  </section>
+    <p class="alt"><b>가격을 올리지 않으려면</b> — <span id="sAltLine"></span></p>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>③ 같은 가격, 플랫폼별 실수령 비교</h2>
     <p class="hint">행을 누르면 그 플랫폼으로 계산이 바뀝니다. 고정 수수료는 아래 환율로 환산했습니다.</p>
-    <div style="overflow-x:auto">
+    <div class="tw tw--wide">
       <table><thead><tr><th>플랫폼</th><th>실효 수수료</th><th>건당 수수료</th><th>건당 실수령</th><th>월 실수령</th></tr></thead>
-      <tbody id="cmpBody"></tbody></table>
+      <tbody id="sCmpBody"></tbody></table>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>④ 월 목표 순이익에 필요한 가격</h2>
     <p class="hint">목표를 먼저 정하고, 건당 얼마를 남겨야 하는지 거꾸로 계산합니다.</p>
     <div class="grid">
-      <label class="field"><span>월 목표 순이익</span><input type="number" id="goal" step="any" min="0"></label>
-      <label class="field"><span>월 판매 건수</span><input type="number" id="count" step="1" min="1"></label>
+      <label class="field"><span>월 목표 순이익</span><input type="number" id="sGoal" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>월 판매 건수</span><input type="number" id="sCount" step="1" min="1" inputmode="numeric"></label>
     </div>
     <div class="outs">
-      <div class="out"><small>건당 필요 순이익</small><b id="m1">—</b></div>
-      <div class="out"><small>필요 판매가</small><b id="m2">—</b></div>
-      <div class="out accent"><small>권장 표시가</small><b id="m3">—</b></div>
-      <div class="out"><small>지금 가격이면 월 순이익</small><b id="m4">—</b></div>
-      <div class="out"><small>목표 대비 부족액</small><b id="m5" class="warn">—</b></div>
+      <div class="out"><small>건당 필요 순이익</small><b id="sM1">—</b></div>
+      <div class="out"><small>필요 판매가</small><b id="sM2">—</b></div>
+      <div class="out accent"><small>권장 표시가</small><b id="sM3">—</b></div>
+      <div class="out"><small>지금 가격이면 월 순이익</small><b id="sM4">—</b></div>
+      <div class="out"><small>목표 대비 부족액</small><b id="sM5" class="warn">—</b></div>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>⑤ 가격을 올리면 얼마가 남습니까</h2>
     <p class="hint">가격을 한 번에 올리지 말고 5%씩 올리세요. 같은 판매량에서 월 순이익이 어떻게 바뀌는지 그 자리에서 보입니다.</p>
-    <div style="overflow-x:auto"><table><thead><tr><th>가격 변동</th><th>판매가</th><th>건당 실수령</th><th>월 순이익</th><th>목표 대비</th></tr></thead><tbody id="marginBody"></tbody></table></div>
-  </section>
+    <div class="tw"><table><thead><tr><th>가격 변동</th><th>판매가</th><th>건당 실수령</th><th>월 순이익</th><th>목표 대비</th></tr></thead>
+    <tbody id="sMarginBody"></tbody></table></div>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>⑥ 인쇄해서 붙여 두세요</h2>
-    <table><thead><tr><th>가격 결정 요약</th><th></th></tr></thead><tbody id="sumBody"></tbody></table>
-    <h2 style="font-size:16px;margin:18px 0 0">가격표를 쓰다가 자주 하는 실수 5가지</h2>
+    <div class="tw"><table><thead><tr><th>가격 결정 요약</th><th></th></tr></thead><tbody id="sSumBody"></tbody></table></div>
+    <h3 class="subhead">가격표를 쓰다가 자주 하는 실수 5가지</h3>
     <ul class="checklist"><li>3,000원 이하 상품은 고정 수수료 때문에 실효 수수료율이 두 배가 됩니다. 저가 상품은 묶어서 파세요.</li><li>플랫폼을 바꾸면 같은 가격에도 건당 실수령이 달라집니다. 옮기기 전에 이 표로 먼저 계산하세요.</li><li>목표 순이익을 먼저 정하고 가격을 역산하면, 할인 쿠폰을 써도 마진이 무너지지 않습니다.</li><li>부가세 포함 가격에 수수료가 붙는지 확인하세요. 리틀리·크몽은 수수료에 부가세 10%가 더 붙습니다.</li><li>가격은 한 번에 올리지 말고, 리뷰가 쌓일 때 3%씩 올리세요. 이 계산기로 올릴 때마다 확인하면 됩니다.</li></ul>
-  </section>
+  </div>
 
-  <section class="card cross noprint">
+  <div class="card cross noprint">
     <h2>다음 단계 — 이 숫자를 실제 상품에 적용하기</h2>
     <ul>
-      <li><a href="https://korenart.kr/store/#bundles">올인원 묶음팩 3종 (9,900~14,900원)</a></li>
-      <li><a href="https://korenart.kr/store/">스토어 전체 보기</a></li>
-      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29">무료 보너스 시트 신청</a></li>
-      <li><a href="https://korenart.kr/store/samples/">15초 미리 듣기</a></li>
+      <li><a href="https://korenart.kr/store/#bundles" rel="noopener">올인원 묶음팩 3종 (9,900~14,900원)</a></li>
+      <li><a href="https://korenart.kr/store/ko/" rel="noopener">스토어 전체 보기</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29" rel="noopener">무료 보너스 계산기·시트 신청</a></li>
+      <li><a href="https://korenart.kr/store/samples/" rel="noopener">15초 미리 듣기</a></li>
     </ul>
     <p class="hint" style="margin:12px 0 0">새 무료 툴과 보너스 시트를 메일로 보내 드립니다. 스팸은 보내지 않습니다.</p>
-  </section>
-
-  <p class="cap" style="font-size:12.5px;color:var(--muted)">무료판 · 자유롭게 공유하세요</p>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap">
   <p class="src">요율 기준일 2026-12-17 · 리틀리 5%+PG2.9%+부가세, 크몽 16.4%+3.3%+부가세, Payhip 5%/2%/0%, Gumroad 10%+$0.50+카드 2.9%+$0.30, BOOTH 5.6%+45엔, Whop 2.7%+$0.30, Creem 3.9%+$0.40, Etsy 6.5%+3%+$0.25+$0.20, itch.io 10%. 요율은 바뀝니다 — 결제 전 공식 안내를 확인하세요.</p>
   <p>SoloBiz Tools · KORENART(송중화) · 개인·사업용 자유 사용, 재배포 시 출처 표기.</p>
+  <p>입력한 숫자는 서버로 보내지 않습니다. 모든 계산과 저장은 지금 쓰는 브라우저 안에서만 이뤄집니다.</p>
+  <p><a href="../">무료 자료 전체</a> · <a href="../../">스토어</a> · <a href="../../../terms.html">이용약관</a> · <a href="../../../privacy.html">개인정보처리방침</a></p>
 </div></footer>
 <input type="file" id="fileIn" accept="application/json" hidden>
-<script>window.__L={"badge": "무료 배포 · 도구 완결판", "h1": "플랫폼 수수료·마진 역산 계산기", "lede": "15,000원짜리를 팔면 통장에 얼마가 들어올까요. 크몽은 3,250원(21.7%), 리틀리는 1,303원(8.7%), Gumroad는 12.9%에 건당 $0.80을 먼저 가져갑니다. 같은 상품, 같은 가격인데 플랫폼만 바꿔도 건당 만 원이 갈립니다. 이 계산기는 ① 지금 가격의 실수령액, ② 받고 싶은 순이익에서 거꾸로 계산한 판매가, ③ 플랫폼별 실수령 비교, ④ 월 목표 순이익에 필요한 가격을 한 화면에서 계산합니다. 요율은 직접 고칠 수 있고, 인터넷 없이 열립니다.", "chips": ["오프라인 작동", "설치·회원가입 없음", "휴대폰·PC 공용", "A4 인쇄", "11개 플랫폼 프리셋"], "print": "A4 인쇄", "save": "내보내기", "load": "불러오기", "reset": "초기화", "currency": "표시 통화", "fxTitle": "환율 (고정 수수료 환산용)", "fxNote": "달러·엔 고정 수수료를 표시 통화로 바꿀 때만 씁니다.", "s1": "① 지금 가격, 실제로 얼마 남습니까", "s1h": "판매가와 월 판매량을 넣으세요. 수수료는 선택한 플랫폼 요율로 자동 계산됩니다.", "price": "판매가", "monthly": "월 판매 건수", "platform": "판매 플랫폼", "taxPct": "세금·예비비 (%)", "k1": "건당 실수령", "k2": "건당 수수료", "k3": "실효 수수료율", "k4": "월 실수령", "k5": "연간 수수료", "hook": "이 설정이면 1년에 수수료로 <b>{annual}</b>이 나갑니다. 한 달 {n}건을 팔면 손에 남는 건 <b>{net}</b>입니다.", "bd": "수수료 내역", "r1": "표시가", "r2": "플랫폼 수수료", "r3": "결제·PG 수수료", "r4": "부가세(수수료분)", "r5": "세금·예비비", "r6": "합계", "r7": "실수령액", "s2": "② 목표 순이익에서 판매가를 역산", "s2h": "받고 싶은 금액을 먼저 정하세요. 수수료를 얹은 표시가가 나옵니다.", "tn": "건당 목표 순이익", "p1": "필요 판매가(정확)", "p2": "권장 표시가", "p3": "현재가 대비", "p4": "이 가격의 실수령", "alt": "가격을 올리지 않으려면", "altLine": "{cur} 대신 <b>{best}</b>로 옮기면 건당 <b>{gain}</b>이 더 남습니다.", "altNone": "지금 플랫폼이 이미 가장 유리합니다.", "s3": "③ 같은 가격, 플랫폼별 실수령 비교", "s3h": "행을 누르면 그 플랫폼으로 계산이 바뀝니다. 고정 수수료는 아래 환율로 환산했습니다.", "c1": "플랫폼", "c2": "실효 수수료", "c3": "건당 수수료", "c4": "건당 실수령", "c5": "월 실수령", "s4": "④ 월 목표 순이익에 필요한 가격", "s4h": "목표를 먼저 정하고, 건당 얼마를 남겨야 하는지 거꾸로 계산합니다.", "mg": "월 목표 순이익", "cnt": "월 판매 건수", "m1": "건당 필요 순이익", "m2": "필요 판매가", "m3": "권장 표시가", "m4": "지금 가격이면 월 순이익", "m5": "목표 대비 부족액", "s5": "⑤ 가격을 올리면 얼마가 남습니까", "s5h": "가격을 한 번에 올리지 말고 5%씩 올리세요. 같은 판매량에서 월 순이익이 어떻게 바뀌는지 그 자리에서 보입니다.", "u1": "가격 변동", "u2": "판매가", "u3": "건당 실수령", "u4": "월 순이익", "u5": "목표 대비", "uNow": "현재", "s6": "⑥ 인쇄해서 붙여 두세요", "printHead": "가격 결정 요약", "chkTitle": "가격표를 쓰다가 자주 하는 실수 5가지", "chk": ["3,000원 이하 상품은 고정 수수료 때문에 실효 수수료율이 두 배가 됩니다. 저가 상품은 묶어서 파세요.", "플랫폼을 바꾸면 같은 가격에도 건당 실수령이 달라집니다. 옮기기 전에 이 표로 먼저 계산하세요.", "목표 순이익을 먼저 정하고 가격을 역산하면, 할인 쿠폰을 써도 마진이 무너지지 않습니다.", "부가세 포함 가격에 수수료가 붙는지 확인하세요. 리틀리·크몽은 수수료에 부가세 10%가 더 붙습니다.", "가격은 한 번에 올리지 말고, 리뷰가 쌓일 때 3%씩 올리세요. 이 계산기로 올릴 때마다 확인하면 됩니다."], "cross": "다음 단계 — 이 숫자를 실제 상품에 적용하기", "cb": "올인원 묶음팩 3종 (9,900~14,900원)", "cs": "스토어 전체 보기", "cbonus": "무료 보너스 시트 신청", "csam": "15초 미리 듣기", "src": "요율 기준일 2026-12-17 · 리틀리 5%+PG2.9%+부가세, 크몽 16.4%+3.3%+부가세, Payhip 5%/2%/0%, Gumroad 10%+$0.50+카드 2.9%+$0.30, BOOTH 5.6%+45엔, Whop 2.7%+$0.30, Creem 3.9%+$0.40, Etsy 6.5%+3%+$0.25+$0.20, itch.io 10%. 요율은 바뀝니다 — 결제 전 공식 안내를 확인하세요.", "lic": "SoloBiz Tools · KORENART(송중화) · 개인·사업용 자유 사용, 재배포 시 출처 표기.", "mailCta": "보너스 시트 받기 (메일)", "mailSubject": "무료 툴·보너스 시트 신청", "bonusNote": "새 무료 툴과 보너스 시트를 메일로 보내 드립니다. 스팸은 보내지 않습니다.", "cap": "무료판 · 자유롭게 공유하세요", "margins": [40, 50, 60, 70, 80], "customName": "직접 입력", "customNote": "직접 입력한 요율로 계산합니다."};window.__P=[{"key": "littly", "name": "리틀리", "cur": "KRW", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0, "list": 0, "vat": 10, "note": "이용료 5% + PG 2.9% + 부가세 10%. 누적 1,000만 원부터 4%."}, {"key": "kmong", "name": "크몽", "cur": "KRW", "pf": 16.4, "pfFix": 0, "proc": 3.3, "procFix": 0, "list": 0, "vat": 10, "note": "서비스 이용료 16.4%(70만 원 이하) + 결제망 3.3% + 부가세 10% = 약 21.7%."}, {"key": "payhip_free", "name": "Payhip 무료", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "거래 수수료 5% + Stripe/PayPal 2.9% + $0.30."}, {"key": "payhip_plus", "name": "Payhip Plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "월 $29 + 2% + 결제 2.9% + $0.30."}, {"key": "gumroad", "name": "Gumroad 직접", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "10% + $0.50 + 카드 2.9% + $0.30 = 12.9% + $0.80."}, {"key": "gumroad_discover", "name": "Gumroad 디스커버", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "마켓 유입 판매는 30% 정액(결제 수수료 포함)."}, {"key": "booth", "name": "BOOTH", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "다운로드 상품 5.6% + 45엔(올림). 무료 배포는 0엔."}, {"key": "whop", "name": "Whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "note": "플랫폼 수수료 없음(2026년 8월부터) + 카드 2.7% + $0.30."}, {"key": "creem", "name": "Creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "3.9% + $0.40 올인(판매자 대신 세금 신고)."}, {"key": "etsy", "name": "Etsy 디지털", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "note": "등록 $0.20 + 6.5% + 결제 3% + $0.25."}, {"key": "itchio", "name": "itch.io", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "기본 배분 10%(판매자가 조정 가능)."}, {"key": "stripe", "name": "Stripe 직판", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "플랫폼 없이 카드 결제만 2.9% + $0.30."}];window.__CURDEF="KRW";window.__DEF={"price": 14900, "target": 11000, "goal": 10000000, "count": 120};</script>
+<script>window.__L={"code": "ko", "htmlLang": "ko", "out": "store/free/fee-calculator/index.html", "canonical": "https://korenart.kr/store/free/fee-calculator/", "title": "생활 절약·할인·세금·대출 이자 통합 계산기 — SoloBiz Tools", "desc": "정가·할인율·적립금 실구매가, 연이율 원리금균등 대출 이자, 목표액·월 적립 복리, 간단 세후·수수료, 그리고 셀러·창작자용 판매처 수수료까지 한 페이지에서 계산하는 무료 오프라인 도구. 설치·회원가입 없이 휴대폰과 PC에서 열립니다.", "badge": "무료 배포 · 오프라인 계산기", "h1": "생활 절약·할인·세금·대출 이자 통합 계산기", "lede": "장바구니 할인가가 진짜 싼지, 대출 이자가 얼마나 붙는지, 매달 적립하면 얼마가 되는지 — 숫자만 넣으면 바로 나옵니다. ① 할인·적립 실구매가 ② 원리금균등 대출 이자 ③ 목표액·월 적립 복리 ④ 간단 세후·수수료를 한 화면에 담았고, 판매·창작 활동을 할 때 쓰는 셀러용 판매처 수수료 계산도 탭 하나로 함께 들어 있습니다. 설치·회원가입 없이, 인터넷 없이도 열립니다.", "chips": ["오프라인 작동", "설치·회원가입 없음", "휴대폰·PC 공용", "A4 인쇄", "4개 생활 계산기 + 셀러 도구"], "currency": "표시 통화", "print": "A4 인쇄", "save": "내보내기", "load": "불러오기", "reset": "초기화", "tabsAria": "계산기 종류", "tabDiscount": "① 할인·적립 실구매가", "tabLoan": "② 대출 이자", "tabCompound": "③ 복리·목표액", "tabAftertax": "④ 세후·수수료", "tabSeller": "셀러/창작자용 판매처 수수료 계산", "dTitle": "정가·할인율·최종가·적립금 실구매가", "dHint": "정가와 할인율을 넣어 보세요. 쿠폰·배송비·적립금까지 더하면 실제로 내는 돈이 보입니다.", "dPrice": "정가", "dDisc": "할인율 (%)", "dCoupon": "추가 쿠폰 (금액)", "dShip": "배송비", "dPoints": "적립률 (%)", "dK1": "최종 결제가", "dK2": "할인·쿠폰 절약액", "dK3": "적립금", "dK4": "실구매가", "dK5": "실질 할인율", "dHook": "정가 {price} → 최종 결제가 {final} · 적립금 {points}을 빼면 실구매가는 {eff} ({pct} 절약).", "dBreak": "결제 내역", "rD1": "정가", "rD2": "할인", "rD3": "추가 쿠폰", "rD4": "배송비", "rD5": "최종 결제가", "rD6": "적립금 (−)", "rD7": "실구매가", "dNote": "적립금은 배송비를 뺀 상품 결제가 기준으로 계산했습니다. 카드 청구 할인·무이자 할부 혜택은 쿠폰 금액에 넣어 보세요.", "tipsTitle": "바로 써 보는 예", "dTips": ["30% 세일 + 5% 적립이면 진짜 할인율은 몇 %인지 적립금까지 빼서 확인", "쿠폰과 배송비를 넣기 전후의 최종 결제가를 나란히 비교", "정가만 보고 판단하지 말고 실구매가로 비교"], "lTitle": "연이율·원리금균등 대출 이자", "lHint": "대출 원금, 연이율, 상환 기간을 넣으면 매달 같은 금액으로 갚는 원리금균등 상환액과 총 이자를 계산합니다.", "lP": "대출 원금", "lRate": "연이율 (%)", "lMonths": "상환 기간 (개월)", "lK1": "월 상환액", "lK2": "총 이자", "lK3": "총 상환액", "lK4": "첫 달 이자", "lK5": "이자 비중", "lHook": "원금 {p}을 연 {rate}로 {m}개월 갚으면 매달 {pay}, 총 이자는 {interest}입니다.", "lTableHead": ["연차", "납입액", "이자", "원금", "남은 원금"], "lYearFmt": "{y}년차", "lNote": "원리금균등 상환(매달 원금+이자 합계가 같은 방식) 기준입니다. 실제 대출은 수수료·보험료·중도상환수수료·금리 변동에 따라 달라지므로 참고 숫자로만 쓰세요.", "cTitle": "목표액·월 적립 복리", "cHint": "매달 적립금과 가정 수익률을 넣으면 적립 기간이 끝날 때 모이는 금액을 계산합니다. 반대로 목표 금액을 넣으면 필요한 월 적립금을 알려 줍니다.", "cMonthly": "월 적립금", "cRate": "연 수익률 (%)", "cYears": "적립 기간 (년)", "cTarget": "목표 금액", "cK1": "적립 후 최종 금액", "cK2": "납입 원금", "cK3": "운용 수익", "cK4": "목표 달성까지", "cK5": "목표에 필요한 월 적립금", "cHook": "매달 {m}씩 {y}년 넣으면 연 {rate} 가정 시 {fv} — 납입 원금 {principal}보다 {gain} 많습니다.", "cTableHead": ["연차", "납입 누계", "평가액", "수익"], "cYearsMonths": "{y}년 {m}개월", "cNote": "연 수익률을 매달 복리로 굴린 가정값이며 세금·수수료·물가 상승은 반영하지 않았습니다. 수익률은 보장되지 않습니다.", "aTitle": "간단 세후·수수료", "aHint": "세전 금액과 세율, 수수료율만 넣으면 실제로 손에 남는 금액이 나옵니다. 받고 싶은 세후 금액을 넣으면 필요한 세전 금액도 계산합니다.", "aGross": "세전 금액", "aTax": "세율 (%)", "aFee": "수수료율 (%)", "aWant": "받고 싶은 세후 금액", "aK1": "세후 실수령액", "aK2": "세금", "aK3": "수수료", "aK4": "공제 합계", "aK5": "실효 공제율", "aNeed": "필요한 세전 금액", "aHook": "세전 {g}에서 세율 {t}·수수료율 {f}를 빼면 {net}이 남습니다.", "aBreak": "계산 내역", "aR1": "세전 금액", "aR2": "세금 (−)", "aR3": "수수료 (−)", "aR4": "세후 실수령액", "aWantTitle": "역산 — 받고 싶은 세후 금액이 있다면", "aNeedNote": "세후 금액을 기준으로 세전 금액을 거꾸로 계산합니다.", "aDenomError": "세율과 수수료율의 합이 100% 이상이면 계산할 수 없습니다.", "aNote": "부가세 10%처럼 따로 붙는 세금은 세율에 더해 넣으세요. 실제 세금은 소득·공제·거주지에 따라 달라지므로 참고용입니다.", "sIntro": "판매·창작 활동을 할 때 쓰는 도구입니다. 구매자·독자라면 ①~④ 탭만으로 충분합니다. 11개 플랫폼 프리셋과 요율 수정, 목표 순이익 역산, 플랫폼별 비교, 월 목표 계산을 그대로 담았습니다.", "s1": "① 지금 가격, 실제로 얼마 남습니까", "s1h": "판매가와 월 판매량을 넣으세요. 수수료는 선택한 플랫폼 요율로 자동 계산됩니다.", "price": "판매가", "monthly": "월 판매 건수", "platform": "판매 플랫폼", "taxPct": "세금·예비비 (%)", "sK1": "건당 실수령", "sK2": "건당 수수료", "sK3": "실효 수수료율", "sK4": "월 실수령", "sK5": "연간 수수료", "sHook": "이 설정이면 1년에 수수료로 <b>{annual}<\/b>이 나갑니다. 한 달 {n}건을 팔면 손에 남는 건 <b>{net}<\/b>입니다.", "bd": "수수료 내역", "r1": "표시가", "r2": "플랫폼 수수료", "r3": "결제·PG 수수료", "r4": "부가세(수수료분)", "r5": "세금·예비비", "r6": "합계", "r7": "실수령액", "s2": "② 목표 순이익에서 판매가를 역산", "s2h": "받고 싶은 금액을 먼저 정하세요. 수수료를 얹은 표시가가 나옵니다.", "tn": "건당 목표 순이익", "sP1": "필요 판매가(정확)", "sP2": "권장 표시가", "sP3": "현재가 대비", "sP4": "이 가격의 실수령", "alt": "가격을 올리지 않으려면", "altLine": "{cur} 대신 <b>{best}<\/b>로 옮기면 건당 <b>{gain}<\/b>이 더 남습니다.", "altNone": "지금 플랫폼이 이미 가장 유리합니다.", "s3": "③ 같은 가격, 플랫폼별 실수령 비교", "s3h": "행을 누르면 그 플랫폼으로 계산이 바뀝니다. 고정 수수료는 아래 환율로 환산했습니다.", "c1": "플랫폼", "c2": "실효 수수료", "c3": "건당 수수료", "c4": "건당 실수령", "c5": "월 실수령", "s4": "④ 월 목표 순이익에 필요한 가격", "s4h": "목표를 먼저 정하고, 건당 얼마를 남겨야 하는지 거꾸로 계산합니다.", "mg": "월 목표 순이익", "cnt": "월 판매 건수", "sM1": "건당 필요 순이익", "sM2": "필요 판매가", "sM3": "권장 표시가", "sM4": "지금 가격이면 월 순이익", "sM5": "목표 대비 부족액", "s5": "⑤ 가격을 올리면 얼마가 남습니까", "s5h": "가격을 한 번에 올리지 말고 5%씩 올리세요. 같은 판매량에서 월 순이익이 어떻게 바뀌는지 그 자리에서 보입니다.", "u1": "가격 변동", "u2": "판매가", "u3": "건당 실수령", "u4": "월 순이익", "u5": "목표 대비", "uNow": "현재", "s6": "⑥ 인쇄해서 붙여 두세요", "printHead": "가격 결정 요약", "chkTitle": "가격표를 쓰다가 자주 하는 실수 5가지", "chk": ["3,000원 이하 상품은 고정 수수료 때문에 실효 수수료율이 두 배가 됩니다. 저가 상품은 묶어서 파세요.", "플랫폼을 바꾸면 같은 가격에도 건당 실수령이 달라집니다. 옮기기 전에 이 표로 먼저 계산하세요.", "목표 순이익을 먼저 정하고 가격을 역산하면, 할인 쿠폰을 써도 마진이 무너지지 않습니다.", "부가세 포함 가격에 수수료가 붙는지 확인하세요. 리틀리·크몽은 수수료에 부가세 10%가 더 붙습니다.", "가격은 한 번에 올리지 말고, 리뷰가 쌓일 때 3%씩 올리세요. 이 계산기로 올릴 때마다 확인하면 됩니다."], "manualTitle": "요율 수정 (플랫폼 수수료·고정비)", "fixed": "고정", "fxTitle": "환율 (고정 수수료 환산용)", "fxNote": "달러·엔 고정 수수료를 표시 통화로 바꿀 때만 씁니다.", "customName": "내 요율 입력", "customNote": "내가 넣은 요율로 계산합니다.", "cross": "다음 단계 — 이 숫자를 실제 상품에 적용하기", "cb": "올인원 묶음팩 3종 (9,900~14,900원)", "cbUrl": "https://korenart.kr/store/#bundles", "cs": "스토어 전체 보기", "csUrl": "https://korenart.kr/store/ko/", "cbonus": "무료 보너스 계산기·시트 신청", "cbonusUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29", "csam": "15초 미리 듣기", "csamUrl": "https://korenart.kr/store/samples/", "bonusNote": "새 무료 툴과 보너스 시트를 메일로 보내 드립니다. 스팸은 보내지 않습니다.", "src": "요율 기준일 2026-12-17 · 리틀리 5%+PG2.9%+부가세, 크몽 16.4%+3.3%+부가세, Payhip 5%/2%/0%, Gumroad 10%+$0.50+카드 2.9%+$0.30, BOOTH 5.6%+45엔, Whop 2.7%+$0.30, Creem 3.9%+$0.40, Etsy 6.5%+3%+$0.25+$0.20, itch.io 10%. 요율은 바뀝니다 — 결제 전 공식 안내를 확인하세요.", "lic": "SoloBiz Tools · KORENART(송중화) · 개인·사업용 자유 사용, 재배포 시 출처 표기.", "cap": "무료판 · 자유롭게 공유하세요", "footerNote": "입력한 숫자는 서버로 보내지 않습니다. 모든 계산과 저장은 지금 쓰는 브라우저 안에서만 이뤄집니다.", "footerLinks": [["무료 자료 전체", "../"], ["스토어", "../../"], ["이용약관", "../../../terms.html"], ["개인정보처리방침", "../../../privacy.html"]], "jsonld_name": "생활 절약·할인·세금·대출 이자 통합 계산기", "CURDEF": "KRW", "DEF": {"dPrice": 129000, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 30000000, "lRate": 4.5, "lMonths": 60, "cMonthly": 300000, "cRate": 5, "cYears": 10, "cTarget": 100000000, "aGross": 1000000, "aTax": 3.3, "aFee": 0, "aWant": 1000000, "sPrice": 14900, "sMonthly": 120, "sTax": 0, "sTarget": 11000, "sGoal": 10000000, "sCount": 120}};window.__P=[{"key": "littly", "cur": "KRW", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0, "list": 0, "vat": 10, "name": "리틀리", "note": "이용료 5% + PG 2.9% + 부가세 10%. 누적 1,000만 원부터 4%."}, {"key": "kmong", "cur": "KRW", "pf": 16.4, "pfFix": 0, "proc": 3.3, "procFix": 0, "list": 0, "vat": 10, "name": "크몽", "note": "서비스 이용료 16.4%(70만 원 이하) + 결제망 3.3% + 부가세 10% = 약 21.7%."}, {"key": "payhip_free", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip 무료", "note": "거래 수수료 5% + Stripe/PayPal 2.9% + $0.30."}, {"key": "payhip_plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip Plus", "note": "월 $29 + 2% + 결제 2.9% + $0.30."}, {"key": "gumroad", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Gumroad 기본", "note": "10% + $0.50 + 카드 2.9% + $0.30 = 12.9% + $0.80."}, {"key": "gumroad_discover", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Gumroad 디스커버", "note": "마켓 유입 판매는 30% 정액(결제 수수료 포함)."}, {"key": "booth", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "BOOTH", "note": "다운로드 상품 5.6% + 45엔(올림). 무료 배포는 0엔."}, {"key": "whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "name": "Whop", "note": "플랫폼 수수료 없음(2026년 8월부터) + 카드 2.7% + $0.30."}, {"key": "creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Creem", "note": "3.9% + $0.40 올인(판매자 대신 세금 신고)."}, {"key": "etsy", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "name": "Etsy 디지털", "note": "등록 $0.20 + 6.5% + 결제 3% + $0.25."}, {"key": "itchio", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "itch.io", "note": "기본 배분 10%(판매자가 조정 가능)."}, {"key": "stripe", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Stripe 결제", "note": "플랫폼 없이 카드 결제만 2.9% + $0.30."}];window.__CURDEF="KRW";window.__DEF={"dPrice": 129000, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 30000000, "lRate": 4.5, "lMonths": 60, "cMonthly": 300000, "cRate": 5, "cYears": 10, "cTarget": 100000000, "aGross": 1000000, "aTax": 3.3, "aFee": 0, "aWant": 1000000, "sPrice": 14900, "sMonthly": 120, "sTax": 0, "sTarget": 11000, "sGoal": 10000000, "sCount": 120};</script>
 <script>
-var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEFAULTS=window.__DEF;
+(function(){
+'use strict';
+var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEF=window.__DEF;
 var LOC={KRW:'ko-KR',USD:'en-US',JPY:'ja-JP',CNY:'zh-CN'};
 var SYM={KRW:'\u20A9',USD:'$',JPY:'\u00A5',CNY:'\u00A5'};
 var RATES={KRW:1,USD:1450,JPY:9.4,CNY:199};
-var state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:'',taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
-var KEY='sbt-fee-calc-v1';
+var KEY='sbt-money-calc-v2-'+L.code;
+var TABS=['discount','loan','compound','aftertax','seller'];
+var MONEY_FIELDS=['dPrice','dCoupon','dShip','lP','cMonthly','cTarget','aGross','aWant','sPrice','sTarget','sGoal'];
+var NUM_FIELDS=['dPrice','dDisc','dCoupon','dShip','dPoints','lP','lRate','lMonths',
+  'cMonthly','cRate','cYears','cTarget','aGross','aTax','aFee','aWant',
+  'sPrice','sMonthly','sTax','sTarget','sGoal','sCount'];
+var MAN_FIELDS=['mpf','mpfFix','mproc','mprocFix','mvat'];
 
-function $(s){return document.querySelector(s);}
-function num(id){var v=parseFloat($('#'+id).value);return isFinite(v)?v:0;}
-function setv(id,v){var el=$('#'+id);if(el)el.value=v;}
-function SBnum(v){return (Math.round(v*100)/100).toLocaleString();}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function $(id){return document.getElementById(id);}
+function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function setv(id,v){var el=$(id);if(el)el.value=v;}
+function clamp(v,a,b){v=+v;if(!isFinite(v))return a;return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function pct(v,d){if(v===null||v===undefined||!isFinite(v))return '\u2014';return (+v).toFixed(d===undefined?1:d)+'%';}
+function rateStr(v){return (+v).toFixed(2).replace(/\.?0+$/,'');}
 function money(v,c){
-  if(!isFinite(v))return '\u2014';
+  if(v===null||v===undefined||!isFinite(v))return '\u2014';
   c=c||state.cur;
-  try{return new Intl.NumberFormat(LOC[c],{style:'currency',currency:c,minimumFractionDigits:c==='USD'?2:0,maximumFractionDigits:c==='USD'?2:0}).format(v);}
-  catch(e){return (SYM[c]||'')+Math.round(v).toLocaleString();}
+  var dec=(c==='USD')?2:0;
+  try{return new Intl.NumberFormat(LOC[c]||'en-US',{style:'currency',currency:c,minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);}
+  catch(e){return (SYM[c]||'')+v.toFixed(dec);}
 }
-function pct(v,d){if(!isFinite(v))return '\u2014';return v.toFixed(d===undefined?1:d)+'%';}
-function fx(v,from,to){if(from===to)return v;return v*RATES[from]/RATES[to];}
+function fill(t,o){return String(t).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m;});}
+function fx(v,from,to){if(!from||!to||from===to)return v;return v*RATES[from]/RATES[to];}
 function preset(key){for(var i=0;i<P.length;i++){if(P[i].key===key)return P[i];}return P[0];}
+function SBnum(v){return (Math.round(v*100)/100).toLocaleString();}
+function rnd(v,c){if(!isFinite(v))return 0;return c==='USD'?Math.round(v*100)/100:Math.round(v);}
+
+var state=clone(DEF);
+state.cur=CURDEF; state.tab='discount'; state.platform=P[0].key;
+state.m={pf:P[0].pf,pfFix:0,proc:P[0].proc,procFix:0,vat:P[0].vat};
+
+/* ---------------- discount ---------------- */
+function renderDiscount(){
+  var price=Math.max(0,num('dPrice')), disc=clamp(num('dDisc'),0,100), coupon=Math.max(0,num('dCoupon')),
+      ship=Math.max(0,num('dShip')), ptsR=clamp(num('dPoints'),0,100);
+  var discAmt=price*disc/100;
+  var sub=Math.max(0,price-discAmt-coupon);
+  var finalP=sub+ship;
+  var pts=sub*ptsR/100;
+  var eff=finalP-pts;
+  var saved=price-eff;
+  var effRate=price>0?saved/price*100:0;
+  $('dK1').textContent=money(finalP);
+  $('dK2').textContent=money(discAmt+coupon);
+  $('dK3').textContent=money(pts);
+  $('dK4').textContent=money(eff);
+  $('dK5').textContent=pct(effRate);
+  $('dHook').innerHTML=fill(L.dHook,{price:money(price),final:money(finalP),points:money(pts),eff:money(eff),pct:pct(effRate)});
+  var rows=[
+    [L.rD1,money(price),''],
+    [L.rD2,'\u2212'+money(discAmt),pct(disc)],
+    [L.rD3,'\u2212'+money(coupon),''],
+    [L.rD4,'+'+money(ship),''],
+    [L.rD5,money(finalP),''],
+    [L.rD6,'\u2212'+money(pts),pct(ptsR)],
+    [L.rD7,money(eff),pct(price>0?eff/price*100:0)]
+  ];
+  $('dBody').innerHTML=rows.map(function(r,i){
+    var st=(i===4||i===6)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+}
+
+/* ---------------- loan ---------------- */
+function renderLoan(){
+  var P0=Math.max(0,num('lP')), rate=Math.max(0,num('lRate')), n=clamp(Math.round(num('lMonths')),1,600);
+  var r=rate/100/12;
+  var pow=Math.pow(1+r,n);
+  var pay=r>0?(P0*r*pow)/(pow-1):P0/n;
+  var total=pay*n, interest=total-P0;
+  $('lK1').textContent=money(pay);
+  $('lK2').textContent=money(interest);
+  $('lK3').textContent=money(total);
+  $('lK4').textContent=money(P0*r);
+  $('lK5').textContent=pct(total>0?interest/total*100:0);
+  $('lHook').innerHTML=fill(L.lHook,{p:money(P0),rate:rateStr(rate)+'%',m:String(n),pay:money(pay),interest:money(interest)});
+  var bal=P0, rows=[], yPay=0, yInt=0, yPrin=0;
+  for(var m=1;m<=n;m++){
+    var intM=bal*r;
+    var prin=pay-intM; if(prin>bal)prin=bal; if(prin<0)prin=0;
+    bal=Math.max(0,bal-prin);
+    yPay+=pay; yInt+=intM; yPrin+=prin;
+    if(m%12===0||m===n){
+      var y=Math.ceil(m/12);
+      rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(y)}))+'</td><td>'+money(yPay)+'</td><td>'+money(yInt)+'</td><td>'+money(yPrin)+'</td><td>'+money(bal)+'</td></tr>');
+      yPay=0;yInt=0;yPrin=0;
+    }
+  }
+  $('lBody').innerHTML=rows.join('');
+}
+
+/* ---------------- compound ---------------- */
+function fmtDur(months){
+  var y=Math.floor(months/12), m=Math.round(months-y*12);
+  if(m===12){y+=1;m=0;}
+  return fill(L.cYearsMonths,{y:String(y),m:String(m)});
+}
+function renderCompound(){
+  var M=Math.max(0,num('cMonthly')), rate=Math.max(0,num('cRate')), yrs=clamp(num('cYears'),0,60), target=Math.max(0,num('cTarget'));
+  var i=rate/100/12, n=Math.round(yrs*12);
+  var fv=i>0?M*(Math.pow(1+i,n)-1)/i:M*n;
+  var principal=M*n, gain=fv-principal;
+  $('cK1').textContent=money(fv);
+  $('cK2').textContent=money(principal);
+  $('cK3').textContent=money(gain);
+  var months=-1;
+  if(M>0&&target>0){
+    if(i>0){var z=1+target*i/M;if(z>0)months=Math.log(z)/Math.log(1+i);}
+    else{months=target/M;}
+  }
+  $('cK4').textContent=(months>=0&&isFinite(months))?fmtDur(months):'\u2014';
+  var needM=n>0?(i>0?target*i/(Math.pow(1+i,n)-1):target/n):NaN;
+  $('cK5').textContent=isFinite(needM)?money(needM):'\u2014';
+  $('cHook').innerHTML=fill(L.cHook,{m:money(M),y:String(yrs),rate:rateStr(rate)+'%',fv:money(fv),principal:money(principal),gain:money(gain)});
+  var rows=[], yy=Math.max(0,Math.round(yrs));
+  for(var k=1;k<=yy;k++){
+    var nn=k*12;
+    var fvk=i>0?M*(Math.pow(1+i,nn)-1)/i:M*nn;
+    var pk=M*nn;
+    rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(k)}))+'</td><td>'+money(pk)+'</td><td>'+money(fvk)+'</td><td>'+money(fvk-pk)+'</td></tr>');
+  }
+  $('cBody').innerHTML=rows.join('');
+}
+
+/* ---------------- aftertax ---------------- */
+function renderAftertax(){
+  var g=Math.max(0,num('aGross')), t=clamp(num('aTax'),0,100), f=clamp(num('aFee'),0,100);
+  var tax=g*t/100, fee=g*f/100, net=g-tax-fee;
+  $('aK1').textContent=money(net);
+  $('aK2').textContent=money(tax);
+  $('aK3').textContent=money(fee);
+  $('aK4').textContent=money(tax+fee);
+  $('aK5').textContent=pct(t+f);
+  $('aHook').innerHTML=fill(L.aHook,{g:money(g),t:pct(t,1),f:pct(f,1),net:money(net)});
+  var rows=[[L.aR1,money(g),''],[L.aR2,'\u2212'+money(tax),pct(t)],[L.aR3,'\u2212'+money(fee),pct(f)],[L.aR4,money(net),pct(g>0?net/g*100:0)]];
+  $('aBody').innerHTML=rows.map(function(r,i){
+    var st=(i===3)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+  var want=Math.max(0,num('aWant'));
+  var denom=1-(t+f)/100;
+  if(denom>0.0001){$('aNeed').textContent=money(want/denom);$('aNeedNote').textContent=L.aNeedNote;$('aNeedNote').className='hint';}
+  else{$('aNeed').textContent='\u2014';$('aNeedNote').textContent=L.aDenomError;$('aNeedNote').className='hint warn';}
+}
+
+/* ---------------- seller (legacy full tool) ---------------- */
 function cfg(){
   var p=preset(state.platform);
   var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),
          list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
-  var man=$('#manual');
-  if((man&&man.open)||state.platform==='custom'){
-    o.pf=num('mpf');o.pfFix=num('mpfFix');o.proc=num('mproc');o.procFix=num('mprocFix');o.vat=num('mvat');
-    var mp=$('#mpf');
-    if(state.platform!=='custom'&&mp&&mp.dataset.dirty==='1')o.key='custom';
+  if(state.platform==='custom'){
+    o.pf=+state.m.pf||0;o.pfFix=+state.m.pfFix||0;o.proc=+state.m.proc||0;o.procFix=+state.m.procFix||0;o.vat=+state.m.vat||0;o.list=0;o.key='custom';
   }
   return o;
 }
@@ -262,7 +535,7 @@ function fees(o,price){
   var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
   var gross=price*pctAll+F;
   var vat=gross*((+o.vat||0)/100);
-  var tax=price*((+state.taxPct||0)/100);
+  var tax=price*((+state.sTax||0)/100);
   var total=gross+vat+tax;
   if(total>price&&price>0)total=price;
   var net=price-total;
@@ -270,7 +543,7 @@ function fees(o,price){
           eff:price>0?total/price*100:0,pctAll:pctAll,fixed:F};
 }
 function priceForNet(o,target){
-  var v=(+o.vat||0)/100, t=(+state.taxPct||0)/100;
+  var v=(+o.vat||0)/100,t=(+state.sTax||0)/100;
   var pctAll=(+o.pf||0)/100+(+o.proc||0)/100;
   var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
   var denom=1-pctAll*(1+v)-t;
@@ -285,7 +558,7 @@ function friendly(v,c){
   if(c==='JPY'){return Math.ceil(v/100)*100;}
   return Math.ceil(v);
 }
-
+function platformName(){return state.platform==='custom'?L.customName:preset(state.platform).name;}
 function renderTable(price){
   var rows=P.map(function(p){
     var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
@@ -295,162 +568,213 @@ function renderTable(price){
   var best=rows.slice().sort(function(a,b){return b.f.net-a.f.net;})[0];
   var html=rows.map(function(r){
     var cls=(r.p.key===state.platform?'sel ':'')+(best&&r.p.key===best.p.key?'best':'');
-    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+r.p.name+'<small>'+(r.p.note||'')+'</small></td>'+
-      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.monthly)+'</td></tr>';
+    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+esc(r.p.name)+'<small>'+esc(r.p.note||'')+'</small></td>'+
+      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.sMonthly)+'</td></tr>';
   }).join('');
-  $('#cmpBody').innerHTML=html;
-  $('#cmpBody').querySelectorAll('tr').forEach(function(tr){
-    tr.addEventListener('click',function(){choosePlatform(tr.dataset.key);});
-  });
+  $('sCmpBody').innerHTML=html;
+  var trs=$('sCmpBody').querySelectorAll('tr');
+  for(var i=0;i<trs.length;i++){
+    trs[i].addEventListener('click',function(){choosePlatform(this.getAttribute('data-key'));});
+  }
   return best;
 }
-
 function choosePlatform(key){
+  if(key==='custom'){
+    state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;renderAll();return;
+  }
   state.platform=key;
   var p=preset(key);
-  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
-  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
-  $('#pf').value=key;
-  $('#presetNote').textContent=p.note||'';
-  render();
+  state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  $('pf').value=key;
+  $('presetNote').textContent=p.note||'';
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+  renderAll();
 }
-
-function render(){
-  var o=cfg(), price=state.price, f=fees(o,price);
-  $('#k1').textContent=money(f.net);
-  $('#k2').textContent=money(f.total);
-  $('#k3').textContent=pct(f.eff);
-  $('#k4').textContent=money(f.net*state.monthly);
-  $('#k5').textContent=money(f.total*state.monthly*12);
-  var annual=f.total*state.monthly*12;
-  $('#hook').innerHTML=L.hook.replace('{annual}',money(annual)).replace('{n}',SBnum(state.monthly)).replace('{net}',money(f.net));
-
+function renderSeller(){
+  var o=cfg(), price=Math.max(0,state.sPrice), f=fees(o,price);
+  $('sK1').textContent=money(f.net);
+  $('sK2').textContent=money(f.total);
+  $('sK3').textContent=pct(f.eff);
+  $('sK4').textContent=money(f.net*state.sMonthly);
+  $('sK5').textContent=money(f.total*state.sMonthly*12);
+  var annual=f.total*state.sMonthly*12;
+  $('sHook').innerHTML=fill(L.sHook,{annual:money(annual),n:SBnum(state.sMonthly),net:money(f.net)});
   var bd=[[L.r1,money(price),''],[L.r2,'\u2212'+money(f.pf),pct(o.pf)],
           [L.r3,'\u2212'+money(f.proc),pct(o.proc)+(o.procFix?' + '+money(o.procFix):'')],
-          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.taxPct,0)],
+          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.sTax,0)],
           [L.r6,'\u2212'+money(f.total),pct(f.eff)],[L.r7,money(f.net),pct(price>0?f.net/price*100:0)]];
-  $('#bdBody').innerHTML=bd.map(function(r,i){
+  $('sBdBody').innerHTML=bd.map(function(r,i){
     var last=(i>=bd.length-2)?' style="border-top:2px solid var(--line);font-weight:700"':'';
     return '<tr'+last+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   }).join('');
-
-  var need=priceForNet(o,state.target);
-  var rec=friendly(need);
-  var fRec=fees(o,rec);
-  $('#p1').textContent=isFinite(need)?money(need):'\u2014';
-  $('#p2').textContent=isFinite(rec)?money(rec):'\u2014';
+  var need=priceForNet(o,state.sTarget), rec=friendly(need), fRec=fees(o,rec);
+  $('sP1').textContent=isFinite(need)?money(need):'\u2014';
+  $('sP2').textContent=isFinite(rec)?money(rec):'\u2014';
   var diff=need-price;
-  $('#p3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
-  $('#p4').textContent=money(fRec.net);
-
+  $('sP3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
+  $('sP4').textContent=money(fRec.net);
   var best=renderTable(price);
   if(best&&best.p.key!==state.platform){
     var gain=best.f.net-f.net;
-    $('#altLine').innerHTML=L.altLine.replace('{cur}',preset(state.platform).name).replace('{best}',best.p.name).replace('{gain}',money(gain));
+    $('sAltLine').innerHTML=fill(L.altLine,{cur:esc(platformName()),best:esc(best.p.name),gain:money(gain)});
   }else{
-    $('#altLine').textContent=L.altNone;
+    $('sAltLine').textContent=L.altNone;
   }
-
-  var needPer=state.count>0?state.goal/state.count:0;
+  var needPer=state.sCount>0?state.sGoal/state.sCount:0;
   var need2=priceForNet(o,needPer);
-  $('#m1').textContent=money(needPer);
-  $('#m2').textContent=isFinite(need2)?money(need2):'\u2014';
-  $('#m3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
-  var nowNet=f.net*state.monthly;
-  $('#m4').textContent=money(nowNet);
-  var gap=state.goal-nowNet;
-  $('#m5').textContent=(gap>0?money(gap):'\u2014');
-  $('#m5').parentNode.classList.toggle('warnbox',gap>0);
-
+  $('sM1').textContent=money(needPer);
+  $('sM2').textContent=isFinite(need2)?money(need2):'\u2014';
+  $('sM3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
+  var nowNet=f.net*state.sMonthly;
+  $('sM4').textContent=money(nowNet);
+  var gap=state.sGoal-nowNet;
+  $('sM5').textContent=(gap>0?money(gap):'\u2014');
   var steps=[-10,0,5,10,15,20];
-  $('#marginBody').innerHTML=steps.map(function(st){
-    var pp=state.price*(1+st/100);
-    var ff=fees(o,pp);
-    var lab=(st>0?'+':'')+st+'%';
-    var mnet=ff.net*state.monthly;
-    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.goal?'\u2713':money(state.goal-mnet))+'</td></tr>';
+  $('sMarginBody').innerHTML=steps.map(function(st){
+    var pp=state.sPrice*(1+st/100), ff=fees(o,pp), lab=(st>0?'+':'')+st+'%';
+    var mnet=ff.net*state.sMonthly;
+    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.sGoal?'\u2713':money(state.sGoal-mnet))+'</td></tr>';
   }).join('');
-
-  $('#sumBody').innerHTML=
-    '<tr><td>'+L.c1+'</td><td>'+preset(state.platform).name+'</td></tr>'+
+  $('sSumBody').innerHTML=
+    '<tr><td>'+L.c1+'</td><td>'+esc(platformName())+'</td></tr>'+
     '<tr><td>'+L.price+'</td><td>'+money(price)+'</td></tr>'+
     '<tr><td>'+L.r6+'</td><td>'+money(f.total)+' ('+pct(f.eff)+')</td></tr>'+
     '<tr><td>'+L.r7+'</td><td><b>'+money(f.net)+'</b></td></tr>'+
-    '<tr><td>'+L.p2+' ('+L.tn+' '+money(state.target)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
-    '<tr><td>'+L.m3+' ('+L.mg+' '+money(state.goal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+    '<tr><td>'+L.sP2+' ('+L.tn+' '+money(state.sTarget)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
+    '<tr><td>'+L.sM3+' ('+L.mg+' '+money(state.sGoal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+}
+
+function renderAll(){
+  renderDiscount();renderLoan();renderCompound();renderAftertax();renderSeller();save();
+}
+
+function syncInputs(){
+  $('cur').value=state.cur;
+  for(var i=0;i<NUM_FIELDS.length;i++){setv(NUM_FIELDS[i],state[NUM_FIELDS[i]]);}
+  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*100));setv('fxCNY',RATES.CNY);
+  $('pf').value=state.platform;
+  if(state.platform!=='custom'){
+    var p=preset(state.platform);
+    $('presetNote').textContent=p.note||'';
+    state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  }else{
+    $('presetNote').textContent=L.customNote;
+  }
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+}
+
+function switchTab(name,skipHash){
+  if(TABS.indexOf(name)<0)name='discount';
+  state.tab=name;
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute('data-tab')===name;
+    btns[i].setAttribute('aria-selected',on?'true':'false');
+    btns[i].tabIndex=on?0:-1;
+  }
+  var panels=document.querySelectorAll('.panel');
+  for(var j=0;j<panels.length;j++){panels[j].hidden=panels[j].getAttribute('data-panel')!==name;}
+  if(!skipHash){try{history.replaceState(null,'','#'+name);}catch(e){}}
   save();
 }
 
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function load(){
-  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.platform){state=Object.assign(state,s);}}catch(e){}
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&typeof s==='object'){
+      for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+    }
+  }catch(e){}
 }
-function rnd(v,c){if(!isFinite(v))return 0;if(c==='USD')return Math.round(v*100)/100;return Math.round(v);}
+
 function changeCur(next){
   if(!next||next===state.cur)return;
   var k=RATES[state.cur]/RATES[next];
-  state.price=rnd(state.price*k,next);
-  state.target=rnd(state.target*k,next);
-  state.goal=rnd(state.goal*k,next);
+  for(var i=0;i<MONEY_FIELDS.length;i++){var id=MONEY_FIELDS[i];state[id]=rnd((+state[id]||0)*k,next);}
+  state.m.pfFix=rnd((+state.m.pfFix||0)*k,next);
+  state.m.procFix=rnd((+state.m.procFix||0)*k,next);
   state.cur=next;
-  sync();render();
+  syncInputs();renderAll();
 }
+
 function bind(){
-  $('#cur').addEventListener('change',function(){changeCur(this.value);});
-  ['price','monthly','taxPct','target','goal','count'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){
-      var m={price:'price',monthly:'monthly',taxPct:'taxPct',target:'target',goal:'goal',count:'count'};
-      state[m[id]]=num(id);render();
-    });
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  }
+  $('cur').addEventListener('change',function(){changeCur(this.value);});
+  NUM_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){state[this.id]=num(this.id);renderAll();});
   });
-  $('#pf').addEventListener('change',function(){choosePlatform(this.value);});
-  ['mpf','mpfFix','mproc','mprocFix','mvat'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){this.dataset.dirty='1';state.platform='custom';$('#pf').value='custom';$('#presetNote').textContent=L.customNote||'';render();});
+  $('pf').addEventListener('change',function(){choosePlatform(this.value);});
+  var mm={mpf:'pf',mpfFix:'pfFix',mproc:'proc',mprocFix:'procFix',mvat:'vat'};
+  MAN_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      state.m[mm[this.id]]=num(this.id);
+      state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;
+      renderAll();
+    });
   });
   ['fxUSD','fxJPY','fxCNY'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){
-      RATES.USD=num('fxUSD')||1450;RATES.JPY=(num('fxJPY')||940)/100;RATES.CNY=num('fxCNY')||199;render();
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      RATES.USD=num('fxUSD')||1450;RATES.JPY=(num('fxJPY')||940)/100;RATES.CNY=num('fxCNY')||199;renderAll();
     });
   });
-  $('#btnPrint').addEventListener('click',function(){window.print();});
-  $('#btnReset').addEventListener('click',function(){
+  $('btnPrint').addEventListener('click',function(){window.print();});
+  $('btnReset').addEventListener('click',function(){
     try{localStorage.removeItem(KEY);}catch(e){}
-    state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:window.__FIRST,taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
-    sync();render();
+    var keepTab=state.tab;
+    state=clone(DEF);state.cur=CURDEF;state.tab=keepTab;state.platform=P[0].key;
+    var p=P[0];state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+    syncInputs();renderAll();
   });
-  $('#btnSave').addEventListener('click',function(){
+  $('btnSave').addEventListener('click',function(){
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fee-calc-backup.json';a.click();
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='money-calc-backup.json';a.click();
   });
-  $('#btnLoad').addEventListener('click',function(){$('#fileIn').click();});
-  $('#fileIn').addEventListener('change',function(){
+  $('btnLoad').addEventListener('click',function(){$('fileIn').click();});
+  $('fileIn').addEventListener('change',function(){
     var f=this.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.platform){state=Object.assign(state,s);sync();render();}}catch(e){}};
+    r.onload=function(){
+      try{
+        var s=JSON.parse(r.result);
+        if(s&&typeof s==='object'){
+          for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+          if(TABS.indexOf(state.tab)<0)state.tab='discount';
+          if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+          if(!state.platform||(state.platform!=='custom'&&state.platform!==preset(state.platform).key))state.platform=P[0].key;
+          syncInputs();switchTab(state.tab,true);renderAll();
+        }
+      }catch(e){}
+    };
     r.readAsText(f);
   });
 }
-function sync(){
-  $('#cur').value=state.cur;
-  setv('price',state.price);setv('monthly',state.monthly);setv('taxPct',state.taxPct);
-  setv('target',state.target);setv('goal',state.goal);setv('count',state.count);
-  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*100));setv('fxCNY',RATES.CNY);
-  var p=preset(state.platform);
-  $('#pf').value=state.platform;$('#presetNote').textContent=p.note||'';
-  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
-  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
-}
+
 function boot(){
   load();
-  var opts=P.map(function(p){return '<option value="'+p.key+'">'+p.name+'</option>';}).join('')+'<option value="custom">'+(L.customName||'Custom')+'</option>';
-  $('#pf').innerHTML=opts;
-  $('#cur').innerHTML=['KRW','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
-  window.__FIRST=state.platform||P[0].key;
-  if(!state.platform)state.platform=window.__FIRST;
-  bind();sync();render();
+  if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+  if(!state.platform)state.platform=P[0].key;
+  if(state.platform!=='custom'&&preset(state.platform).key!==state.platform)state.platform=P[0].key;
+  if(TABS.indexOf(state.tab)<0)state.tab='discount';
+  if(!state.m||typeof state.m!=='object'){var p0=P[0];state.m={pf:p0.pf,pfFix:fx(p0.pfFix,p0.cur,state.cur),proc:p0.proc,procFix:fx(p0.procFix,p0.cur,state.cur),vat:p0.vat};}
+  $('cur').innerHTML=['KRW','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+  $('pf').innerHTML=P.map(function(p){return '<option value="'+p.key+'">'+esc(p.name)+'</option>';}).join('')+'<option value="custom">'+esc(L.customName)+'</option>';
+  bind();
+  var h=(location.hash||'').replace('#','');
+  if(TABS.indexOf(h)>-1)state.tab=h;
+  switchTab(state.tab,true);
+  syncInputs();
+  renderAll();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
 </script>
 </body>
 </html>

@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Platform Fee & Margin Reverse Calculator — SoloBiz Tools</title>
-<meta name="description" content="Offline calculator for platform fees and margins: take-home pay and the price that hits your target profit. 11 presets including Payhip, Gumroad, BOOTH, Whop and Creem.">
+<title>Everyday Money &amp; Discount Calculator — Discounts, Loans, Compound Interest, Tax | SoloBiz Tools</title>
+<meta name="description" content="Free offline calculator for everyday money: list price, discount and points (real price paid), equal-payment loan interest, monthly savings compound growth, simple after-tax and fee take-home, plus a seller platform-fee calculator. No install, works on phone and PC.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://korenart.kr/store/free/fee-calculator/en/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/free/fee-calculator/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/free/fee-calculator/en/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/free/fee-calculator/jp/">
+<link rel="alternate" hreflang="zh" href="https://korenart.kr/store/free/fee-calculator/cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Everyday Money &amp; Discount Calculator — Discounts, Loans, Compound Interest, Tax | SoloBiz Tools">
+<meta property="og:description" content="Free offline calculator for everyday money: list price, discount and points (real price paid), equal-payment loan interest, monthly savings compound growth, simple after-tax and fee take-home, plus a seller platform-fee calculator. No install, works on phone and PC.">
+<meta property="og:url" content="https://korenart.kr/store/free/fee-calculator/en/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Everyday Money & Discount Calculator", "url": "https://korenart.kr/store/free/fee-calculator/en/", "description": "Free offline calculator for everyday money: list price, discount and points (real price paid), equal-payment loan interest, monthly savings compound growth, simple after-tax and fee take-home, plus a seller platform-fee calculator. No install, works on phone and PC.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (HTML, offline)", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "SoloBiz Tools", "url": "https://korenart.kr/"}}</script>
 <style>
 :root{
  --ink:#14170F;--ink2:#33372C;--muted:#6F7367;--paper:#FAF7EE;--paper2:#F2EDDE;--card:#FFFDF7;
@@ -14,44 +24,56 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(18,87,74,.25)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 .hero{padding:44px 0 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDF7 0%,#FAF7EE 100%)}
 .badge{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px}
-.lede{color:var(--ink2);max-width:70ch;margin:0 0 16px;font-size:15.5px}
+.lede{color:var(--ink2);max-width:72ch;margin:0 0 16px;font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
 .chips li{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);font-weight:600}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .toolbar label{font-size:13px;font-weight:700;color:var(--ink2)}
 select,input[type=number],input[type=text]{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
-select{width:auto;min-width:150px}
+select{width:auto;min-width:140px;max-width:100%}
 button{font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 13px;cursor:pointer}
 button:hover{border-color:var(--green);color:var(--green)}
 button.primary{background:var(--green);color:#F7F4E9;border-color:var(--green)}
 button.primary:hover{background:var(--green2);color:#fff}
-main{padding:26px 0 40px}
+main{padding:22px 0 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0}
+.tab{font:inherit;font-weight:800;font-size:14px;line-height:1.3;border:1px solid var(--line);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:10px 15px;cursor:pointer;text-align:left;white-space:normal;max-width:100%}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#F7F4E9}
+.tab--seller{border-color:#D9C38C;background:#FBF3DF;color:#5F4A12}
+.tab--seller[aria-selected="true"]{background:#A97A16;border-color:#A97A16;color:#fff}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px}
-h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.card h3.subhead{font-size:15px;margin:18px 0 2px}
 .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.field{display:flex;flex-direction:column;gap:5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field span{font-size:12.5px;font-weight:700;color:var(--ink2)}
 .fxbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .fxbox summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
 .fxbox p{font-size:12.5px;color:var(--muted);margin:8px 0}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
-.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:18px}
+.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px;min-width:0}
 .kpi small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
-.kpi b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi.hot{background:var(--green);color:#F7F4E9}
 .kpi.hot small{color:rgba(247,244,233,.75)}
-.hook{margin:16px 0 0;padding:12px 14px;background:var(--badsoft);border-left:4px solid var(--bad);border-radius:0 10px 10px 0;font-size:14.5px;color:#5C1B11}
+.hook{margin:16px 0 0;padding:12px 14px;background:var(--soft);border-left:4px solid var(--green);border-radius:0 10px 10px 0;font-size:14.5px;color:#0E4438}
 .hook b{font-variant-numeric:tabular-nums}
+.hook.vary{background:var(--badsoft);border-left-color:var(--bad);color:#5C1B11}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tw table{min-width:430px}
+.tw--wide table{min-width:600px}
 th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th{font-size:12px;color:var(--muted);font-weight:800;text-transform:none}
+th{font-size:12px;color:var(--muted);font-weight:800}
 th:first-child,td:first-child{text-align:left}
 tbody tr:hover{background:var(--paper2)}
 tr.sel{background:var(--soft)!important}
@@ -59,31 +81,39 @@ tr.sel td{font-weight:700}
 tr.best td{color:var(--green)}
 tr.best td:first-child::after{content:" ★";color:var(--gold)}
 td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
-.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));margin-top:16px}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
 .out small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
-.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .out.accent{background:var(--green);border-color:var(--green);color:#F7F4E9}
 .out.accent small{color:rgba(247,244,233,.78)}
 .alt{margin-top:14px;font-size:14px;background:var(--soft);border-radius:10px;padding:11px 14px;color:#0E4438}
-.checklist{margin:14px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
+.subcard{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.subcard h3{font-size:16px;margin:0 0 8px}
+.checklist{margin:8px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
 .checklist li{margin-bottom:7px}
 .cross{background:var(--paper2)}
-.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .cross li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
 .cross li a{border:0}
 footer{padding:22px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 footer p{margin:6px 0}
-.src{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.src{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 0 0}
 .warn{color:var(--bad);font-weight:700}
+.cap{font-size:12.5px;color:var(--muted)}
+.bonus-sheet td input{border:0;border-bottom:1px dotted #C9C0A6;width:100%;font:inherit;font-size:13.4px;background:transparent;padding:2px 0}
+.bonus-sheet .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.bonus-sheet ol{margin:0;padding-left:18px;font-size:14px}
+.bonus-sheet li{margin-bottom:6px}
 @media (max-width:560px){
- h1{font-size:26px}.card{padding:17px}.kpi b,.out b{font-size:18px}
- th,td{padding:7px 5px;font-size:13px}th:nth-child(2),td:nth-child(2){display:none}
+ h1{font-size:26px}.card{padding:16px}.kpi b,.out b{font-size:18px}
+ .tab{font-size:13px;padding:9px 12px}
+ th,td{padding:7px 6px;font-size:13px}
 }
 @media print{
  body{background:#fff;font-size:11pt}
  .hero{background:#fff;border:0;padding:0 0 8pt}
- .toolbar,.noprint,.cross,button{display:none!important}
+ .toolbar,.noprint,.tabs,button,.cross{display:none!important}
  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:10pt;margin-bottom:8pt}
  h1{font-size:18pt}h2{font-size:12.5pt}
  .hook{background:#fff;border-left:3px solid #000}
@@ -95,38 +125,147 @@ footer p{margin:6px 0}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <span class="badge">Free · complete tool</span>
-  <h1>Platform Fee & Margin Reverse Calculator</h1>
-  <p class="lede">Sell a $14.99 kit and what actually reaches your account? Kmong keeps 21.7%, Littly 8.7%, Gumroad 12.9% + $0.80 per sale. Same product, same price — the platform alone changes what you keep by several dollars per sale. This calculator gives you ① take-home at your current price, ② the price that produces the net profit you want, ③ every platform side by side, ④ the price your monthly goal requires. Rates are editable, and the file opens with no internet.</p>
-  <ul class="chips"><li>Works offline</li><li>No install, no signup</li><li>Phone + desktop</li><li>A4 print</li><li>11 platform presets</li></ul>
+  <span class="badge">Free · offline calculator</span>
+  <h1>Everyday Money &amp; Discount Calculator</h1>
+  <p class="lede">Is that sale price really a bargain? How much interest does the loan add? What will monthly savings grow to? Enter a few numbers and see the answer at once — ① discount, coupon and points real price, ② equal-payment loan interest, ③ monthly savings compound growth, ④ simple after-tax and fee take-home. A separate tab also keeps the platform-fee calculator for sellers and creators. No install, no sign-up, works offline.</p>
+  <ul class="chips"><li>Works offline</li><li>No install, no signup</li><li>Phone + desktop</li><li>A4 print</li><li>4 everyday calculators + seller tool</li></ul>
   <div class="toolbar noprint">
     <label for="cur">Display currency</label>
     <select id="cur"></select>
-    <button id="btnPrint" class="primary">Print A4</button>
-    <button id="btnSave">Export</button>
-    <button id="btnLoad">Import</button>
-    <button id="btnReset">Reset</button>
+    <button id="btnPrint" class="primary" type="button">Print A4</button>
+    <button id="btnSave" type="button">Export</button>
+    <button id="btnLoad" type="button">Import</button>
+    <button id="btnReset" type="button">Reset</button>
   </div>
 </div></header>
-
 <main class="wrap">
-  <section class="card">
-    <h2>① What today's price really pays you</h2>
-    <p class="hint">Enter your price and monthly sales; fees follow the selected platform's rates.</p>
+<nav class="tabs noprint" role="tablist" aria-label="Calculator type">
+  <button type="button" class="tab" role="tab" id="tab-discount" data-tab="discount" aria-controls="panel-discount" aria-selected="true">① Discount &amp; points</button>
+  <button type="button" class="tab" role="tab" id="tab-loan" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">② Loan interest</button>
+  <button type="button" class="tab" role="tab" id="tab-compound" data-tab="compound" aria-controls="panel-compound" aria-selected="false" tabindex="-1">③ Compound goal</button>
+  <button type="button" class="tab" role="tab" id="tab-aftertax" data-tab="aftertax" aria-controls="panel-aftertax" aria-selected="false" tabindex="-1">④ After-tax &amp; fee</button>
+  <button type="button" class="tab tab--seller" role="tab" id="tab-seller" data-tab="seller" aria-controls="panel-seller" aria-selected="false" tabindex="-1">Seller / Creator Platform Fee Calculator</button>
+</nav>
+<section class="panel" id="panel-discount" data-panel="discount" role="tabpanel" aria-labelledby="tab-discount">
+  <div class="card">
+    <h2>List price, discount, final price and points — what you really pay</h2>
+    <p class="hint">Enter the list price and the discount. Add a coupon, shipping and points to see the money that actually leaves your account.</p>
     <div class="grid">
-      <label class="field"><span>Price</span><input type="number" id="price" step="any" min="0"></label>
-      <label class="field"><span>Sales per month</span><input type="number" id="monthly" step="1" min="0"></label>
+      <label class="field"><span>List price</span><input type="number" id="dPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Discount (%)</span><input type="number" id="dDisc" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>Extra coupon (amount)</span><input type="number" id="dCoupon" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Shipping</span><input type="number" id="dShip" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Points rate (%)</span><input type="number" id="dPoints" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>Final price</small><b id="dK1">—</b></div>
+      <div class="kpi"><small>Discount + coupon saved</small><b id="dK2">—</b></div>
+      <div class="kpi"><small>Points earned</small><b id="dK3">—</b></div>
+      <div class="kpi"><small>Real cost</small><b id="dK4">—</b></div>
+      <div class="kpi"><small>Effective discount</small><b id="dK5">—</b></div>
+    </div>
+    <p class="hook" id="dHook"></p>
+    <h3 class="subhead">Breakdown</h3>
+    <div class="tw"><table><thead><tr><th>Breakdown</th><th></th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+    <p class="src">Points are calculated on the product price before shipping. Card-statement rebates and interest-free instalments can go in the coupon field.</p>
+  </div>
+  <div class="card">
+    <h2>Try it on</h2>
+    <ul class="checklist"><li>A 30% sale plus 5% back — take the points off to see the true discount</li><li>Compare the final price with and without the coupon and shipping</li><li>Never judge by the list price; judge by the real cost</li></ul>
+  </div>
+</section>
+<section class="panel" id="panel-loan" data-panel="loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+  <div class="card">
+    <h2>Annual rate and equal-payment loan interest</h2>
+    <p class="hint">Enter the principal, annual rate and term to get the fixed monthly payment (equal principal + interest) and the total interest.</p>
+    <div class="grid">
+      <label class="field"><span>Loan principal</span><input type="number" id="lP" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Annual rate (%)</span><input type="number" id="lRate" step="0.01" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>Term (months)</span><input type="number" id="lMonths" step="1" min="1" max="600" inputmode="numeric"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>Monthly payment</small><b id="lK1">—</b></div>
+      <div class="kpi"><small>Total interest</small><b id="lK2">—</b></div>
+      <div class="kpi"><small>Total repaid</small><b id="lK3">—</b></div>
+      <div class="kpi"><small>First-month interest</small><b id="lK4">—</b></div>
+      <div class="kpi"><small>Interest share</small><b id="lK5">—</b></div>
+    </div>
+    <p class="hook" id="lHook"></p>
+    <div class="tw"><table><thead><tr><th>Year</th><th>Paid</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead><tbody id="lBody"></tbody></table></div>
+    <p class="src">Equal-payment (annuity) schedule, where principal + interest stays the same each month. Real loans differ with fees, insurance, early-repayment charges and rate changes — use this as a reference only.</p>
+  </div>
+</section>
+<section class="panel" id="panel-compound" data-panel="compound" role="tabpanel" aria-labelledby="tab-compound" hidden>
+  <div class="card">
+    <h2>Goal amount and monthly savings with compound growth</h2>
+    <p class="hint">Enter a monthly contribution and an assumed return to see the balance at the end of the term. Or enter a goal amount to see the monthly amount you would need.</p>
+    <div class="grid">
+      <label class="field"><span>Monthly contribution</span><input type="number" id="cMonthly" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Annual return (%)</span><input type="number" id="cRate" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>Years</span><input type="number" id="cYears" step="1" min="0" max="60" inputmode="numeric"></label>
+      <label class="field"><span>Goal amount</span><input type="number" id="cTarget" step="any" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>Final balance</small><b id="cK1">—</b></div>
+      <div class="kpi"><small>Total contributed</small><b id="cK2">—</b></div>
+      <div class="kpi"><small>Investment gain</small><b id="cK3">—</b></div>
+      <div class="kpi"><small>Time to reach goal</small><b id="cK4">—</b></div>
+      <div class="kpi"><small>Monthly needed for goal</small><b id="cK5">—</b></div>
+    </div>
+    <p class="hook" id="cHook"></p>
+    <div class="tw"><table><thead><tr><th>Year</th><th>Contributed</th><th>Value</th><th>Gain</th></tr></thead><tbody id="cBody"></tbody></table></div>
+    <p class="src">An assumption that compounds the annual return monthly; taxes, fees and inflation are not included. Returns are never guaranteed.</p>
+  </div>
+</section>
+<section class="panel" id="panel-aftertax" data-panel="aftertax" role="tabpanel" aria-labelledby="tab-aftertax" hidden>
+  <div class="card">
+    <h2>Simple after-tax &amp; fee take-home</h2>
+    <p class="hint">Enter the gross amount, a tax rate and a fee rate to see what is actually left. Enter a net amount you want to receive and it works back to the gross you need.</p>
+    <div class="grid">
+      <label class="field"><span>Gross amount</span><input type="number" id="aGross" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Tax rate (%)</span><input type="number" id="aTax" step="0.001" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>Fee rate (%)</span><input type="number" id="aFee" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>Net take-home</small><b id="aK1">—</b></div>
+      <div class="kpi"><small>Tax</small><b id="aK2">—</b></div>
+      <div class="kpi"><small>Fee</small><b id="aK3">—</b></div>
+      <div class="kpi"><small>Total deducted</small><b id="aK4">—</b></div>
+      <div class="kpi"><small>Effective deduction rate</small><b id="aK5">—</b></div>
+    </div>
+    <p class="hook" id="aHook"></p>
+    <h3 class="subhead">Breakdown</h3>
+    <div class="tw"><table><thead><tr><th>Breakdown</th><th></th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
+    <div class="subcard">
+      <h3>Reverse — if there is a net amount you want to receive</h3>
+      <div class="grid">
+        <label class="field"><span>Net amount you want</span><input type="number" id="aWant" step="any" min="0" inputmode="decimal"></label>
+        <div class="out accent"><small>Gross amount needed</small><b id="aNeed">—</b></div>
+      </div>
+      <p class="hint" id="aNeedNote" style="margin:10px 0 0">Works backwards from the net amount to the gross amount you need.</p>
+    </div>
+    <p class="src">Add separately charged taxes such as 10% VAT to the tax rate. Real tax depends on income, deductions and where you live — reference only.</p>
+  </div>
+</section>
+<section class="panel" id="panel-seller" data-panel="seller" role="tabpanel" aria-labelledby="tab-seller" hidden>
+  <p class="hint" style="margin:0 0 12px">This tab is for selling and creating. If you are buying or reading, tabs ①–④ are all you need. The 11 platform presets, editable rates, reverse pricing from a target profit, platform comparison and monthly goal are all kept here.</p>
+  <div class="card">
+    <h2>① What today&#x27;s price really pays you</h2>
+    <p class="hint">Enter your price and monthly sales; fees follow the selected platform&#x27;s rates.</p>
+    <div class="grid">
+      <label class="field"><span>Price</span><input type="number" id="sPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Sales per month</span><input type="number" id="sMonthly" step="1" min="0" inputmode="numeric"></label>
       <label class="field"><span>Platform</span><select id="pf"></select></label>
-      <label class="field"><span>Tax reserve (%)</span><input type="number" id="taxPct" step="0.1" min="0"></label>
+      <label class="field"><span>Tax reserve (%)</span><input type="number" id="sTax" step="0.1" min="0" inputmode="decimal"></label>
     </div>
     <p class="hint" id="presetNote" style="margin:10px 0 0"></p>
     <details class="fxbox noprint" id="manual">
-      <summary>Edit the rates (platform fee and fixed costs)</summary>
+      <summary>Edit rates (platform fee and fixed costs)</summary>
       <div class="grid" style="margin-top:10px">
         <label class="field"><span>Platform fee (%)</span><input type="number" id="mpf" step="0.1"></label>
-        <label class="field"><span>Fixed platform fee</span><input type="number" id="mpfFix" step="0.01"></label>
-        <label class="field"><span>Processing (%)</span><input type="number" id="mproc" step="0.1"></label>
-        <label class="field"><span>Fixed processing</span><input type="number" id="mprocFix" step="0.01"></label>
+        <label class="field"><span>Platform fee — fixed</span><input type="number" id="mpfFix" step="0.01"></label>
+        <label class="field"><span>Payment processing (%)</span><input type="number" id="mproc" step="0.1"></label>
+        <label class="field"><span>Payment processing — fixed</span><input type="number" id="mprocFix" step="0.01"></label>
         <label class="field"><span>VAT on fees (%)</span><input type="number" id="mvat" step="0.1"></label>
       </div>
     </details>
@@ -140,119 +279,253 @@ footer p{margin:6px 0}
       </div>
     </details>
     <div class="kpis">
-      <div class="kpi hot"><small>Take-home per sale</small><b id="k1">—</b></div>
-      <div class="kpi"><small>Fees per sale</small><b id="k2">—</b></div>
-      <div class="kpi"><small>Effective fee rate</small><b id="k3">—</b></div>
-      <div class="kpi"><small>Monthly take-home</small><b id="k4">—</b></div>
-      <div class="kpi"><small>Fees per year</small><b id="k5">—</b></div>
+      <div class="kpi hot"><small>Take-home per sale</small><b id="sK1">—</b></div>
+      <div class="kpi"><small>Fees per sale</small><b id="sK2">—</b></div>
+      <div class="kpi"><small>Effective fee rate</small><b id="sK3">—</b></div>
+      <div class="kpi"><small>Monthly take-home</small><b id="sK4">—</b></div>
+      <div class="kpi"><small>Fees per year</small><b id="sK5">—</b></div>
     </div>
-    <p class="hook" id="hook"></p>
-    <table><thead><tr><th>Fee breakdown</th><th></th><th></th></tr></thead><tbody id="bdBody"></tbody></table>
-  </section>
+    <p class="hook" id="sHook"></p>
+    <h3 class="subhead">Fee breakdown</h3>
+    <div class="tw"><table><thead><tr><th>Fee breakdown</th><th></th><th></th></tr></thead><tbody id="sBdBody"></tbody></table></div>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>② Reverse the price from your target profit</h2>
     <p class="hint">Name the amount you want to keep first; the calculator adds the fees back.</p>
     <div class="grid">
-      <label class="field"><span>Target net profit per sale</span><input type="number" id="target" step="any" min="0"></label>
+      <label class="field"><span>Target net profit per sale</span><input type="number" id="sTarget" step="any" min="0" inputmode="decimal"></label>
     </div>
     <div class="outs">
-      <div class="out"><small>Required price (exact)</small><b id="p1">—</b></div>
-      <div class="out accent"><small>Recommended price</small><b id="p2">—</b></div>
-      <div class="out"><small>vs. today's price</small><b id="p3">—</b></div>
-      <div class="out"><small>Take-home at that price</small><b id="p4">—</b></div>
+      <div class="out"><small>Required price (exact)</small><b id="sP1">—</b></div>
+      <div class="out accent"><small>Recommended price</small><b id="sP2">—</b></div>
+      <div class="out"><small>vs. today&#x27;s price</small><b id="sP3">—</b></div>
+      <div class="out"><small>Take-home at that price</small><b id="sP4">—</b></div>
     </div>
-    <p class="alt"><b>If you would rather not raise the price</b> — <span id="altLine"></span></p>
-  </section>
+    <p class="alt"><b>If you would rather not raise the price</b> — <span id="sAltLine"></span></p>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>③ Same price, every platform</h2>
     <p class="hint">Tap a row to switch the whole calculation. Fixed fees are converted at the rates below.</p>
-    <div style="overflow-x:auto">
+    <div class="tw tw--wide">
       <table><thead><tr><th>Platform</th><th>Effective rate</th><th>Fees</th><th>You keep</th><th>Per month</th></tr></thead>
-      <tbody id="cmpBody"></tbody></table>
+      <tbody id="sCmpBody"></tbody></table>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>④ The price your monthly goal needs</h2>
     <p class="hint">Set the goal, then work back to the profit each sale must carry.</p>
     <div class="grid">
-      <label class="field"><span>Target monthly profit</span><input type="number" id="goal" step="any" min="0"></label>
-      <label class="field"><span>Sales per month</span><input type="number" id="count" step="1" min="1"></label>
+      <label class="field"><span>Target monthly profit</span><input type="number" id="sGoal" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>Sales per month</span><input type="number" id="sCount" step="1" min="1" inputmode="numeric"></label>
     </div>
     <div class="outs">
-      <div class="out"><small>Needed profit per sale</small><b id="m1">—</b></div>
-      <div class="out"><small>Required price</small><b id="m2">—</b></div>
-      <div class="out accent"><small>Recommended price</small><b id="m3">—</b></div>
-      <div class="out"><small>Monthly profit at today's price</small><b id="m4">—</b></div>
-      <div class="out"><small>Short of goal by</small><b id="m5" class="warn">—</b></div>
+      <div class="out"><small>Needed profit per sale</small><b id="sM1">—</b></div>
+      <div class="out"><small>Required price</small><b id="sM2">—</b></div>
+      <div class="out accent"><small>Recommended price</small><b id="sM3">—</b></div>
+      <div class="out"><small>Monthly profit at today&#x27;s price</small><b id="sM4">—</b></div>
+      <div class="out"><small>Short of goal by</small><b id="sM5" class="warn">—</b></div>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>⑤ What each price increase pays you</h2>
     <p class="hint">Raise the price in 5% steps, not at once. Here is what each step does to the monthly profit at the same sales volume.</p>
-    <div style="overflow-x:auto"><table><thead><tr><th>Change</th><th>Price</th><th>Take-home per sale</th><th>Monthly profit</th><th>vs. goal</th></tr></thead><tbody id="marginBody"></tbody></table></div>
-  </section>
+    <div class="tw"><table><thead><tr><th>Change</th><th>Price</th><th>Take-home per sale</th><th>Monthly profit</th><th>vs. goal</th></tr></thead>
+    <tbody id="sMarginBody"></tbody></table></div>
+  </div>
 
-  <section class="card">
+  <div class="card">
     <h2>⑥ Print it and keep it in sight</h2>
-    <table><thead><tr><th>Pricing summary</th><th></th></tr></thead><tbody id="sumBody"></tbody></table>
-    <h2 style="font-size:16px;margin:18px 0 0">Five pricing mistakes this page prevents</h2>
+    <div class="tw"><table><thead><tr><th>Pricing summary</th><th></th></tr></thead><tbody id="sSumBody"></tbody></table></div>
+    <h3 class="subhead">Five pricing mistakes this page prevents</h3>
     <ul class="checklist"><li>Fixed fees double the effective rate on anything under $5. Bundle the cheap items.</li><li>The same price pays differently on each platform. Run this table before you move.</li><li>Set the target profit first, then reverse the price — discounts no longer eat the margin you planned.</li><li>Check whether the platform charges fees on the tax-inclusive total. Littly and Kmong add 10% VAT on their fees.</li><li>Raise prices 3% at a time as reviews accumulate, and re-run this calculator at every step.</li></ul>
-  </section>
+  </div>
 
-  <section class="card cross noprint">
+  <div class="card cross noprint">
     <h2>Next — apply the numbers to a real product</h2>
     <ul>
-      <li><a href="https://korenart.kr/store/#bundles">Three all-in-one bundles (₩9,900–14,900 / $7.99–11.99)</a></li>
-      <li><a href="https://korenart.kr/store/">Browse all 103 titles</a></li>
-      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29">Request the free bonus sheet</a></li>
-      <li><a href="https://korenart.kr/store/samples/">15-second samples</a></li>
+      <li><a href="https://korenart.kr/store/en/#bundles" rel="noopener">Three all-in-one bundles (US$7.99–11.99)</a></li>
+      <li><a href="https://korenart.kr/store/en/" rel="noopener">Browse the store</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29" rel="noopener">Get the free bonus calculator &amp; sheet</a></li>
+      <li><a href="https://korenart.kr/store/samples/" rel="noopener">15-second samples</a></li>
     </ul>
     <p class="hint" style="margin:12px 0 0">New free tools and bonus sheets by email. No spam.</p>
-  </section>
-
-  <p class="cap" style="font-size:12.5px;color:var(--muted)">Free edition · share it freely</p>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap">
-  <p class="src">Rates checked 2026-12-17 · Littly 5% + PG 2.9% + VAT, Kmong 16.4% + 3.3% + VAT, Payhip 5%/2%/0%, Gumroad 10% + $0.50 + card 2.9% + $0.30, BOOTH 5.6% + ¥45, Whop 2.7% + $0.30, Creem 3.9% + $0.40, Etsy 6.5% + 3% + $0.25 + $0.20, itch.io 10%. Rates change — confirm on the platform's own page before you price.</p>
-  <p>SoloBiz Tools · KORENART (Song Junghwa) · Free for personal and business use; keep the credit when you share.</p>
+  <p class="src">Rates checked 2026-12-17 · Littly 5% + PG 2.9% + VAT, Kmong 16.4% + 3.3% + VAT, Payhip 5%/2%/0%, Gumroad 10% + $0.50 + card 2.9% + $0.30, BOOTH 5.6% + ¥45, Whop 2.7% + $0.30, Creem 3.9% + $0.40, Etsy 6.5% + 3% + $0.25 + $0.20, itch.io 10%. Rates change — confirm on the platform&#x27;s own page before you price.</p>
+  <p>SoloBiz Tools · KORENART · Free for personal and business use; keep the credit when you share.</p>
+  <p>Nothing you type is sent to a server. Every calculation and saved value stays in this browser.</p>
+  <p><a href="../">All free downloads</a> · <a href="../../">Store</a></p>
 </div></footer>
 <input type="file" id="fileIn" accept="application/json" hidden>
-<script>window.__L={"badge": "Free · complete tool", "h1": "Platform Fee & Margin Reverse Calculator", "lede": "Sell a $14.99 kit and what actually reaches your account? Kmong keeps 21.7%, Littly 8.7%, Gumroad 12.9% + $0.80 per sale. Same product, same price — the platform alone changes what you keep by several dollars per sale. This calculator gives you ① take-home at your current price, ② the price that produces the net profit you want, ③ every platform side by side, ④ the price your monthly goal requires. Rates are editable, and the file opens with no internet.", "chips": ["Works offline", "No install, no signup", "Phone + desktop", "A4 print", "11 platform presets"], "print": "Print A4", "save": "Export", "load": "Import", "reset": "Reset", "currency": "Display currency", "fxTitle": "Exchange rates (for fixed fees)", "fxNote": "Used only to convert USD/JPY fixed fees into the display currency.", "s1": "① What today's price really pays you", "s1h": "Enter your price and monthly sales; fees follow the selected platform's rates.", "price": "Price", "monthly": "Sales per month", "platform": "Platform", "taxPct": "Tax reserve (%)", "k1": "Take-home per sale", "k2": "Fees per sale", "k3": "Effective fee rate", "k4": "Monthly take-home", "k5": "Fees per year", "hook": "At these numbers fees take <b>{annual}</b> a year, and {n} sales a month leave you <b>{net}</b>.", "bd": "Fee breakdown", "r1": "List price", "r2": "Platform fee", "r3": "Payment processing", "r4": "VAT on fees", "r5": "Tax reserve", "r6": "Total fees", "r7": "You keep", "s2": "② Reverse the price from your target profit", "s2h": "Name the amount you want to keep first; the calculator adds the fees back.", "tn": "Target net profit per sale", "p1": "Required price (exact)", "p2": "Recommended price", "p3": "vs. today's price", "p4": "Take-home at that price", "alt": "If you would rather not raise the price", "altLine": "Moving from {cur} to <b>{best}</b> keeps <b>{gain}</b> more per sale.", "altNone": "Your current platform is already the best of the eleven.", "s3": "③ Same price, every platform", "s3h": "Tap a row to switch the whole calculation. Fixed fees are converted at the rates below.", "c1": "Platform", "c2": "Effective rate", "c3": "Fees", "c4": "You keep", "c5": "Per month", "s4": "④ The price your monthly goal needs", "s4h": "Set the goal, then work back to the profit each sale must carry.", "mg": "Target monthly profit", "cnt": "Sales per month", "m1": "Needed profit per sale", "m2": "Required price", "m3": "Recommended price", "m4": "Monthly profit at today's price", "m5": "Short of goal by", "s5": "⑤ What each price increase pays you", "s5h": "Raise the price in 5% steps, not at once. Here is what each step does to the monthly profit at the same sales volume.", "u1": "Change", "u2": "Price", "u3": "Take-home per sale", "u4": "Monthly profit", "u5": "vs. goal", "uNow": "Today", "s6": "⑥ Print it and keep it in sight", "printHead": "Pricing summary", "chkTitle": "Five pricing mistakes this page prevents", "chk": ["Fixed fees double the effective rate on anything under $5. Bundle the cheap items.", "The same price pays differently on each platform. Run this table before you move.", "Set the target profit first, then reverse the price — discounts no longer eat the margin you planned.", "Check whether the platform charges fees on the tax-inclusive total. Littly and Kmong add 10% VAT on their fees.", "Raise prices 3% at a time as reviews accumulate, and re-run this calculator at every step."], "cross": "Next — apply the numbers to a real product", "cb": "Three all-in-one bundles (₩9,900–14,900 / $7.99–11.99)", "cs": "Browse all 103 titles", "cbonus": "Request the free bonus sheet", "csam": "15-second samples", "src": "Rates checked 2026-12-17 · Littly 5% + PG 2.9% + VAT, Kmong 16.4% + 3.3% + VAT, Payhip 5%/2%/0%, Gumroad 10% + $0.50 + card 2.9% + $0.30, BOOTH 5.6% + ¥45, Whop 2.7% + $0.30, Creem 3.9% + $0.40, Etsy 6.5% + 3% + $0.25 + $0.20, itch.io 10%. Rates change — confirm on the platform's own page before you price.", "lic": "SoloBiz Tools · KORENART (Song Junghwa) · Free for personal and business use; keep the credit when you share.", "mailCta": "Get the bonus sheet by email", "mailSubject": "Free tool + bonus sheet request", "bonusNote": "New free tools and bonus sheets by email. No spam.", "cap": "Free edition · share it freely", "margins": [40, 50, 60, 70, 80], "customName": "Custom", "customNote": "Calculating with the rates you entered."};window.__P=[{"key": "littly", "name": "리틀리", "cur": "KRW", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0, "list": 0, "vat": 10, "note": "5% fee + 2.9% PG + 10% VAT on fees. 4% above ₩10M lifetime."}, {"key": "kmong", "name": "크몽", "cur": "KRW", "pf": 16.4, "pfFix": 0, "proc": 3.3, "procFix": 0, "list": 0, "vat": 10, "note": "16.4% service fee (first ₩700k) + 3.3% payment + 10% VAT on fees ≈ 21.7%."}, {"key": "payhip_free", "name": "Payhip 무료", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "5% Payhip fee + Stripe/PayPal 2.9% + $0.30."}, {"key": "payhip_plus", "name": "Payhip Plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "$29/mo + 2% + processing 2.9% + $0.30."}, {"key": "gumroad", "name": "Gumroad 직접", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "10% + $0.50 + card 2.9% + $0.30 = 12.9% + $0.80."}, {"key": "gumroad_discover", "name": "Gumroad 디스커버", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "Flat 30% for marketplace sales, processing included."}, {"key": "booth", "name": "BOOTH", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "Download items: 5.6% + ¥45 (rounded up). Free items cost nothing."}, {"key": "whop", "name": "Whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "note": "No platform fee since Aug 2026 + card 2.7% + $0.30."}, {"key": "creem", "name": "Creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "3.9% + $0.40 all-in, merchant of record."}, {"key": "etsy", "name": "Etsy 디지털", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "note": "$0.20 listing + 6.5% + 3% + $0.25."}, {"key": "itchio", "name": "itch.io", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "note": "Default 10% revenue share (adjustable)."}, {"key": "stripe", "name": "Stripe 직판", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "note": "No platform, card processing 2.9% + $0.30 only."}];window.__CURDEF="USD";window.__DEF={"price": 11.99, "target": 9.0, "goal": 7000, "count": 120};</script>
+<script>window.__L={"code": "en", "htmlLang": "en", "out": "store/free/fee-calculator/en/index.html", "canonical": "https://korenart.kr/store/free/fee-calculator/en/", "title": "Everyday Money & Discount Calculator — Discounts, Loans, Compound Interest, Tax | SoloBiz Tools", "desc": "Free offline calculator for everyday money: list price, discount and points (real price paid), equal-payment loan interest, monthly savings compound growth, simple after-tax and fee take-home, plus a seller platform-fee calculator. No install, works on phone and PC.", "badge": "Free · offline calculator", "h1": "Everyday Money & Discount Calculator", "lede": "Is that sale price really a bargain? How much interest does the loan add? What will monthly savings grow to? Enter a few numbers and see the answer at once — ① discount, coupon and points real price, ② equal-payment loan interest, ③ monthly savings compound growth, ④ simple after-tax and fee take-home. A separate tab also keeps the platform-fee calculator for sellers and creators. No install, no sign-up, works offline.", "chips": ["Works offline", "No install, no signup", "Phone + desktop", "A4 print", "4 everyday calculators + seller tool"], "currency": "Display currency", "print": "Print A4", "save": "Export", "load": "Import", "reset": "Reset", "tabsAria": "Calculator type", "tabDiscount": "① Discount & points", "tabLoan": "② Loan interest", "tabCompound": "③ Compound goal", "tabAftertax": "④ After-tax & fee", "tabSeller": "Seller / Creator Platform Fee Calculator", "dTitle": "List price, discount, final price and points — what you really pay", "dHint": "Enter the list price and the discount. Add a coupon, shipping and points to see the money that actually leaves your account.", "dPrice": "List price", "dDisc": "Discount (%)", "dCoupon": "Extra coupon (amount)", "dShip": "Shipping", "dPoints": "Points rate (%)", "dK1": "Final price", "dK2": "Discount + coupon saved", "dK3": "Points earned", "dK4": "Real cost", "dK5": "Effective discount", "dHook": "List {price} → you pay {final}, and after {points} in points the real cost is {eff} ({pct} off).", "dBreak": "Breakdown", "rD1": "List price", "rD2": "Discount", "rD3": "Extra coupon", "rD4": "Shipping", "rD5": "Final price", "rD6": "Points (−)", "rD7": "Real cost", "dNote": "Points are calculated on the product price before shipping. Card-statement rebates and interest-free instalments can go in the coupon field.", "tipsTitle": "Try it on", "dTips": ["A 30% sale plus 5% back — take the points off to see the true discount", "Compare the final price with and without the coupon and shipping", "Never judge by the list price; judge by the real cost"], "lTitle": "Annual rate and equal-payment loan interest", "lHint": "Enter the principal, annual rate and term to get the fixed monthly payment (equal principal + interest) and the total interest.", "lP": "Loan principal", "lRate": "Annual rate (%)", "lMonths": "Term (months)", "lK1": "Monthly payment", "lK2": "Total interest", "lK3": "Total repaid", "lK4": "First-month interest", "lK5": "Interest share", "lHook": "Repaying {p} at {rate} over {m} months costs {pay} a month, with {interest} in total interest.", "lTableHead": ["Year", "Paid", "Interest", "Principal", "Balance"], "lYearFmt": "Year {y}", "lNote": "Equal-payment (annuity) schedule, where principal + interest stays the same each month. Real loans differ with fees, insurance, early-repayment charges and rate changes — use this as a reference only.", "cTitle": "Goal amount and monthly savings with compound growth", "cHint": "Enter a monthly contribution and an assumed return to see the balance at the end of the term. Or enter a goal amount to see the monthly amount you would need.", "cMonthly": "Monthly contribution", "cRate": "Annual return (%)", "cYears": "Years", "cTarget": "Goal amount", "cK1": "Final balance", "cK2": "Total contributed", "cK3": "Investment gain", "cK4": "Time to reach goal", "cK5": "Monthly needed for goal", "cHook": "Putting away {m} a month for {y} years at {rate} a year gives {fv} — {gain} more than the {principal} you paid in.", "cTableHead": ["Year", "Contributed", "Value", "Gain"], "cYearsMonths": "{y} yr {m} mo", "cNote": "An assumption that compounds the annual return monthly; taxes, fees and inflation are not included. Returns are never guaranteed.", "aTitle": "Simple after-tax & fee take-home", "aHint": "Enter the gross amount, a tax rate and a fee rate to see what is actually left. Enter a net amount you want to receive and it works back to the gross you need.", "aGross": "Gross amount", "aTax": "Tax rate (%)", "aFee": "Fee rate (%)", "aWant": "Net amount you want", "aK1": "Net take-home", "aK2": "Tax", "aK3": "Fee", "aK4": "Total deducted", "aK5": "Effective deduction rate", "aNeed": "Gross amount needed", "aHook": "From {g} gross, a {t} tax rate and a {f} fee rate leave {net}.", "aBreak": "Breakdown", "aR1": "Gross amount", "aR2": "Tax (−)", "aR3": "Fee (−)", "aR4": "Net take-home", "aWantTitle": "Reverse — if there is a net amount you want to receive", "aNeedNote": "Works backwards from the net amount to the gross amount you need.", "aDenomError": "Tax plus fee is 100% or more, so this cannot be calculated.", "aNote": "Add separately charged taxes such as 10% VAT to the tax rate. Real tax depends on income, deductions and where you live — reference only.", "sIntro": "This tab is for selling and creating. If you are buying or reading, tabs ①–④ are all you need. The 11 platform presets, editable rates, reverse pricing from a target profit, platform comparison and monthly goal are all kept here.", "s1": "① What today's price really pays you", "s1h": "Enter your price and monthly sales; fees follow the selected platform's rates.", "price": "Price", "monthly": "Sales per month", "platform": "Platform", "taxPct": "Tax reserve (%)", "sK1": "Take-home per sale", "sK2": "Fees per sale", "sK3": "Effective fee rate", "sK4": "Monthly take-home", "sK5": "Fees per year", "sHook": "At these numbers fees take <b>{annual}<\/b> a year, and {n} sales a month leave you <b>{net}<\/b>.", "bd": "Fee breakdown", "r1": "List price", "r2": "Platform fee", "r3": "Payment processing", "r4": "VAT on fees", "r5": "Tax reserve", "r6": "Total fees", "r7": "You keep", "s2": "② Reverse the price from your target profit", "s2h": "Name the amount you want to keep first; the calculator adds the fees back.", "tn": "Target net profit per sale", "sP1": "Required price (exact)", "sP2": "Recommended price", "sP3": "vs. today's price", "sP4": "Take-home at that price", "alt": "If you would rather not raise the price", "altLine": "Moving from {cur} to <b>{best}<\/b> keeps <b>{gain}<\/b> more per sale.", "altNone": "Your current platform is already the most favourable.", "s3": "③ Same price, every platform", "s3h": "Tap a row to switch the whole calculation. Fixed fees are converted at the rates below.", "c1": "Platform", "c2": "Effective rate", "c3": "Fees", "c4": "You keep", "c5": "Per month", "s4": "④ The price your monthly goal needs", "s4h": "Set the goal, then work back to the profit each sale must carry.", "mg": "Target monthly profit", "cnt": "Sales per month", "sM1": "Needed profit per sale", "sM2": "Required price", "sM3": "Recommended price", "sM4": "Monthly profit at today's price", "sM5": "Short of goal by", "s5": "⑤ What each price increase pays you", "s5h": "Raise the price in 5% steps, not at once. Here is what each step does to the monthly profit at the same sales volume.", "u1": "Change", "u2": "Price", "u3": "Take-home per sale", "u4": "Monthly profit", "u5": "vs. goal", "uNow": "Today", "s6": "⑥ Print it and keep it in sight", "printHead": "Pricing summary", "chkTitle": "Five pricing mistakes this page prevents", "chk": ["Fixed fees double the effective rate on anything under $5. Bundle the cheap items.", "The same price pays differently on each platform. Run this table before you move.", "Set the target profit first, then reverse the price — discounts no longer eat the margin you planned.", "Check whether the platform charges fees on the tax-inclusive total. Littly and Kmong add 10% VAT on their fees.", "Raise prices 3% at a time as reviews accumulate, and re-run this calculator at every step."], "manualTitle": "Edit rates (platform fee and fixed costs)", "fixed": "fixed", "fxTitle": "Exchange rates (for fixed fees)", "fxNote": "Used only to convert USD/JPY fixed fees into the display currency.", "customName": "Custom rates", "customNote": "Calculating with the rates you entered.", "cross": "Next — apply the numbers to a real product", "cb": "Three all-in-one bundles (US$7.99–11.99)", "cbUrl": "https://korenart.kr/store/en/#bundles", "cs": "Browse the store", "csUrl": "https://korenart.kr/store/en/", "cbonus": "Get the free bonus calculator & sheet", "cbonusUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform?usp=pp_url&entry.529968802=%EC%9B%B9%EC%8A%A4%ED%86%A0%EC%96%B4%28korenart.kr%29", "csam": "15-second samples", "csamUrl": "https://korenart.kr/store/samples/", "bonusNote": "New free tools and bonus sheets by email. No spam.", "src": "Rates checked 2026-12-17 · Littly 5% + PG 2.9% + VAT, Kmong 16.4% + 3.3% + VAT, Payhip 5%/2%/0%, Gumroad 10% + $0.50 + card 2.9% + $0.30, BOOTH 5.6% + ¥45, Whop 2.7% + $0.30, Creem 3.9% + $0.40, Etsy 6.5% + 3% + $0.25 + $0.20, itch.io 10%. Rates change — confirm on the platform's own page before you price.", "lic": "SoloBiz Tools · KORENART · Free for personal and business use; keep the credit when you share.", "cap": "Free edition · share it freely", "footerNote": "Nothing you type is sent to a server. Every calculation and saved value stays in this browser.", "footerLinks": [["All free downloads", "../"], ["Store", "../../"]], "jsonld_name": "Everyday Money & Discount Calculator", "CURDEF": "USD", "DEF": {"dPrice": 129, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 25000, "lRate": 6.5, "lMonths": 60, "cMonthly": 300, "cRate": 6, "cYears": 10, "cTarget": 100000, "aGross": 3000, "aTax": 15, "aFee": 0, "aWant": 3000, "sPrice": 14.99, "sMonthly": 120, "sTax": 0, "sTarget": 9.99, "sGoal": 8000, "sCount": 120}};window.__P=[{"key": "littly", "cur": "KRW", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0, "list": 0, "vat": 10, "name": "Littly", "note": "5% fee + 2.9% PG + 10% VAT on fees. 4% above KRW 10M lifetime."}, {"key": "kmong", "cur": "KRW", "pf": 16.4, "pfFix": 0, "proc": 3.3, "procFix": 0, "list": 0, "vat": 10, "name": "Kmong", "note": "16.4% service fee (first KRW 700k) + 3.3% payment + 10% VAT on fees ≈ 21.7%."}, {"key": "payhip_free", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip Free", "note": "5% Payhip fee + Stripe/PayPal 2.9% + $0.30."}, {"key": "payhip_plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip Plus", "note": "$29/mo + 2% + processing 2.9% + $0.30."}, {"key": "gumroad", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Gumroad Standard", "note": "10% + $0.50 + card 2.9% + $0.30 = 12.9% + $0.80."}, {"key": "gumroad_discover", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Gumroad Discover", "note": "Flat 30% for marketplace sales, processing included."}, {"key": "booth", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "BOOTH", "note": "Download items: 5.6% + ¥45 (rounded up). Free items cost nothing."}, {"key": "whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "name": "Whop", "note": "No platform fee since Aug 2026 + card 2.7% + $0.30."}, {"key": "creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Creem", "note": "3.9% + $0.40 all-in (they file the tax for you)."}, {"key": "etsy", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "name": "Etsy Digital", "note": "$0.20 listing + 6.5% + payment 3% + $0.25."}, {"key": "itchio", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "itch.io", "note": "Default 10% share (the seller can adjust it)."}, {"key": "stripe", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Stripe Direct", "note": "No platform — card processing alone at 2.9% + $0.30."}];window.__CURDEF="USD";window.__DEF={"dPrice": 129, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 25000, "lRate": 6.5, "lMonths": 60, "cMonthly": 300, "cRate": 6, "cYears": 10, "cTarget": 100000, "aGross": 3000, "aTax": 15, "aFee": 0, "aWant": 3000, "sPrice": 14.99, "sMonthly": 120, "sTax": 0, "sTarget": 9.99, "sGoal": 8000, "sCount": 120};</script>
 <script>
-var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEFAULTS=window.__DEF;
+(function(){
+'use strict';
+var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEF=window.__DEF;
 var LOC={KRW:'ko-KR',USD:'en-US',JPY:'ja-JP',CNY:'zh-CN'};
 var SYM={KRW:'\u20A9',USD:'$',JPY:'\u00A5',CNY:'\u00A5'};
 var RATES={KRW:1,USD:1450,JPY:9.4,CNY:199};
-var state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:'',taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
-var KEY='sbt-fee-calc-v1';
+var KEY='sbt-money-calc-v2-'+L.code;
+var TABS=['discount','loan','compound','aftertax','seller'];
+var MONEY_FIELDS=['dPrice','dCoupon','dShip','lP','cMonthly','cTarget','aGross','aWant','sPrice','sTarget','sGoal'];
+var NUM_FIELDS=['dPrice','dDisc','dCoupon','dShip','dPoints','lP','lRate','lMonths',
+  'cMonthly','cRate','cYears','cTarget','aGross','aTax','aFee','aWant',
+  'sPrice','sMonthly','sTax','sTarget','sGoal','sCount'];
+var MAN_FIELDS=['mpf','mpfFix','mproc','mprocFix','mvat'];
 
-function $(s){return document.querySelector(s);}
-function num(id){var v=parseFloat($('#'+id).value);return isFinite(v)?v:0;}
-function setv(id,v){var el=$('#'+id);if(el)el.value=v;}
-function SBnum(v){return (Math.round(v*100)/100).toLocaleString();}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function $(id){return document.getElementById(id);}
+function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function setv(id,v){var el=$(id);if(el)el.value=v;}
+function clamp(v,a,b){v=+v;if(!isFinite(v))return a;return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function pct(v,d){if(v===null||v===undefined||!isFinite(v))return '\u2014';return (+v).toFixed(d===undefined?1:d)+'%';}
+function rateStr(v){return (+v).toFixed(2).replace(/\.?0+$/,'');}
 function money(v,c){
-  if(!isFinite(v))return '\u2014';
+  if(v===null||v===undefined||!isFinite(v))return '\u2014';
   c=c||state.cur;
-  try{return new Intl.NumberFormat(LOC[c],{style:'currency',currency:c,minimumFractionDigits:c==='USD'?2:0,maximumFractionDigits:c==='USD'?2:0}).format(v);}
-  catch(e){return (SYM[c]||'')+Math.round(v).toLocaleString();}
+  var dec=(c==='USD')?2:0;
+  try{return new Intl.NumberFormat(LOC[c]||'en-US',{style:'currency',currency:c,minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);}
+  catch(e){return (SYM[c]||'')+v.toFixed(dec);}
 }
-function pct(v,d){if(!isFinite(v))return '\u2014';return v.toFixed(d===undefined?1:d)+'%';}
-function fx(v,from,to){if(from===to)return v;return v*RATES[from]/RATES[to];}
+function fill(t,o){return String(t).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m;});}
+function fx(v,from,to){if(!from||!to||from===to)return v;return v*RATES[from]/RATES[to];}
 function preset(key){for(var i=0;i<P.length;i++){if(P[i].key===key)return P[i];}return P[0];}
+function SBnum(v){return (Math.round(v*100)/100).toLocaleString();}
+function rnd(v,c){if(!isFinite(v))return 0;return c==='USD'?Math.round(v*100)/100:Math.round(v);}
+
+var state=clone(DEF);
+state.cur=CURDEF; state.tab='discount'; state.platform=P[0].key;
+state.m={pf:P[0].pf,pfFix:0,proc:P[0].proc,procFix:0,vat:P[0].vat};
+
+/* ---------------- discount ---------------- */
+function renderDiscount(){
+  var price=Math.max(0,num('dPrice')), disc=clamp(num('dDisc'),0,100), coupon=Math.max(0,num('dCoupon')),
+      ship=Math.max(0,num('dShip')), ptsR=clamp(num('dPoints'),0,100);
+  var discAmt=price*disc/100;
+  var sub=Math.max(0,price-discAmt-coupon);
+  var finalP=sub+ship;
+  var pts=sub*ptsR/100;
+  var eff=finalP-pts;
+  var saved=price-eff;
+  var effRate=price>0?saved/price*100:0;
+  $('dK1').textContent=money(finalP);
+  $('dK2').textContent=money(discAmt+coupon);
+  $('dK3').textContent=money(pts);
+  $('dK4').textContent=money(eff);
+  $('dK5').textContent=pct(effRate);
+  $('dHook').innerHTML=fill(L.dHook,{price:money(price),final:money(finalP),points:money(pts),eff:money(eff),pct:pct(effRate)});
+  var rows=[
+    [L.rD1,money(price),''],
+    [L.rD2,'\u2212'+money(discAmt),pct(disc)],
+    [L.rD3,'\u2212'+money(coupon),''],
+    [L.rD4,'+'+money(ship),''],
+    [L.rD5,money(finalP),''],
+    [L.rD6,'\u2212'+money(pts),pct(ptsR)],
+    [L.rD7,money(eff),pct(price>0?eff/price*100:0)]
+  ];
+  $('dBody').innerHTML=rows.map(function(r,i){
+    var st=(i===4||i===6)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+}
+
+/* ---------------- loan ---------------- */
+function renderLoan(){
+  var P0=Math.max(0,num('lP')), rate=Math.max(0,num('lRate')), n=clamp(Math.round(num('lMonths')),1,600);
+  var r=rate/100/12;
+  var pow=Math.pow(1+r,n);
+  var pay=r>0?(P0*r*pow)/(pow-1):P0/n;
+  var total=pay*n, interest=total-P0;
+  $('lK1').textContent=money(pay);
+  $('lK2').textContent=money(interest);
+  $('lK3').textContent=money(total);
+  $('lK4').textContent=money(P0*r);
+  $('lK5').textContent=pct(total>0?interest/total*100:0);
+  $('lHook').innerHTML=fill(L.lHook,{p:money(P0),rate:rateStr(rate)+'%',m:String(n),pay:money(pay),interest:money(interest)});
+  var bal=P0, rows=[], yPay=0, yInt=0, yPrin=0;
+  for(var m=1;m<=n;m++){
+    var intM=bal*r;
+    var prin=pay-intM; if(prin>bal)prin=bal; if(prin<0)prin=0;
+    bal=Math.max(0,bal-prin);
+    yPay+=pay; yInt+=intM; yPrin+=prin;
+    if(m%12===0||m===n){
+      var y=Math.ceil(m/12);
+      rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(y)}))+'</td><td>'+money(yPay)+'</td><td>'+money(yInt)+'</td><td>'+money(yPrin)+'</td><td>'+money(bal)+'</td></tr>');
+      yPay=0;yInt=0;yPrin=0;
+    }
+  }
+  $('lBody').innerHTML=rows.join('');
+}
+
+/* ---------------- compound ---------------- */
+function fmtDur(months){
+  var y=Math.floor(months/12), m=Math.round(months-y*12);
+  if(m===12){y+=1;m=0;}
+  return fill(L.cYearsMonths,{y:String(y),m:String(m)});
+}
+function renderCompound(){
+  var M=Math.max(0,num('cMonthly')), rate=Math.max(0,num('cRate')), yrs=clamp(num('cYears'),0,60), target=Math.max(0,num('cTarget'));
+  var i=rate/100/12, n=Math.round(yrs*12);
+  var fv=i>0?M*(Math.pow(1+i,n)-1)/i:M*n;
+  var principal=M*n, gain=fv-principal;
+  $('cK1').textContent=money(fv);
+  $('cK2').textContent=money(principal);
+  $('cK3').textContent=money(gain);
+  var months=-1;
+  if(M>0&&target>0){
+    if(i>0){var z=1+target*i/M;if(z>0)months=Math.log(z)/Math.log(1+i);}
+    else{months=target/M;}
+  }
+  $('cK4').textContent=(months>=0&&isFinite(months))?fmtDur(months):'\u2014';
+  var needM=n>0?(i>0?target*i/(Math.pow(1+i,n)-1):target/n):NaN;
+  $('cK5').textContent=isFinite(needM)?money(needM):'\u2014';
+  $('cHook').innerHTML=fill(L.cHook,{m:money(M),y:String(yrs),rate:rateStr(rate)+'%',fv:money(fv),principal:money(principal),gain:money(gain)});
+  var rows=[], yy=Math.max(0,Math.round(yrs));
+  for(var k=1;k<=yy;k++){
+    var nn=k*12;
+    var fvk=i>0?M*(Math.pow(1+i,nn)-1)/i:M*nn;
+    var pk=M*nn;
+    rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(k)}))+'</td><td>'+money(pk)+'</td><td>'+money(fvk)+'</td><td>'+money(fvk-pk)+'</td></tr>');
+  }
+  $('cBody').innerHTML=rows.join('');
+}
+
+/* ---------------- aftertax ---------------- */
+function renderAftertax(){
+  var g=Math.max(0,num('aGross')), t=clamp(num('aTax'),0,100), f=clamp(num('aFee'),0,100);
+  var tax=g*t/100, fee=g*f/100, net=g-tax-fee;
+  $('aK1').textContent=money(net);
+  $('aK2').textContent=money(tax);
+  $('aK3').textContent=money(fee);
+  $('aK4').textContent=money(tax+fee);
+  $('aK5').textContent=pct(t+f);
+  $('aHook').innerHTML=fill(L.aHook,{g:money(g),t:pct(t,1),f:pct(f,1),net:money(net)});
+  var rows=[[L.aR1,money(g),''],[L.aR2,'\u2212'+money(tax),pct(t)],[L.aR3,'\u2212'+money(fee),pct(f)],[L.aR4,money(net),pct(g>0?net/g*100:0)]];
+  $('aBody').innerHTML=rows.map(function(r,i){
+    var st=(i===3)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+  var want=Math.max(0,num('aWant'));
+  var denom=1-(t+f)/100;
+  if(denom>0.0001){$('aNeed').textContent=money(want/denom);$('aNeedNote').textContent=L.aNeedNote;$('aNeedNote').className='hint';}
+  else{$('aNeed').textContent='\u2014';$('aNeedNote').textContent=L.aDenomError;$('aNeedNote').className='hint warn';}
+}
+
+/* ---------------- seller (legacy full tool) ---------------- */
 function cfg(){
   var p=preset(state.platform);
   var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),
          list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
-  var man=$('#manual');
-  if((man&&man.open)||state.platform==='custom'){
-    o.pf=num('mpf');o.pfFix=num('mpfFix');o.proc=num('mproc');o.procFix=num('mprocFix');o.vat=num('mvat');
-    var mp=$('#mpf');
-    if(state.platform!=='custom'&&mp&&mp.dataset.dirty==='1')o.key='custom';
+  if(state.platform==='custom'){
+    o.pf=+state.m.pf||0;o.pfFix=+state.m.pfFix||0;o.proc=+state.m.proc||0;o.procFix=+state.m.procFix||0;o.vat=+state.m.vat||0;o.list=0;o.key='custom';
   }
   return o;
 }
@@ -262,7 +535,7 @@ function fees(o,price){
   var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
   var gross=price*pctAll+F;
   var vat=gross*((+o.vat||0)/100);
-  var tax=price*((+state.taxPct||0)/100);
+  var tax=price*((+state.sTax||0)/100);
   var total=gross+vat+tax;
   if(total>price&&price>0)total=price;
   var net=price-total;
@@ -270,7 +543,7 @@ function fees(o,price){
           eff:price>0?total/price*100:0,pctAll:pctAll,fixed:F};
 }
 function priceForNet(o,target){
-  var v=(+o.vat||0)/100, t=(+state.taxPct||0)/100;
+  var v=(+o.vat||0)/100,t=(+state.sTax||0)/100;
   var pctAll=(+o.pf||0)/100+(+o.proc||0)/100;
   var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
   var denom=1-pctAll*(1+v)-t;
@@ -285,7 +558,7 @@ function friendly(v,c){
   if(c==='JPY'){return Math.ceil(v/100)*100;}
   return Math.ceil(v);
 }
-
+function platformName(){return state.platform==='custom'?L.customName:preset(state.platform).name;}
 function renderTable(price){
   var rows=P.map(function(p){
     var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
@@ -295,162 +568,213 @@ function renderTable(price){
   var best=rows.slice().sort(function(a,b){return b.f.net-a.f.net;})[0];
   var html=rows.map(function(r){
     var cls=(r.p.key===state.platform?'sel ':'')+(best&&r.p.key===best.p.key?'best':'');
-    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+r.p.name+'<small>'+(r.p.note||'')+'</small></td>'+
-      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.monthly)+'</td></tr>';
+    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+esc(r.p.name)+'<small>'+esc(r.p.note||'')+'</small></td>'+
+      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.sMonthly)+'</td></tr>';
   }).join('');
-  $('#cmpBody').innerHTML=html;
-  $('#cmpBody').querySelectorAll('tr').forEach(function(tr){
-    tr.addEventListener('click',function(){choosePlatform(tr.dataset.key);});
-  });
+  $('sCmpBody').innerHTML=html;
+  var trs=$('sCmpBody').querySelectorAll('tr');
+  for(var i=0;i<trs.length;i++){
+    trs[i].addEventListener('click',function(){choosePlatform(this.getAttribute('data-key'));});
+  }
   return best;
 }
-
 function choosePlatform(key){
+  if(key==='custom'){
+    state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;renderAll();return;
+  }
   state.platform=key;
   var p=preset(key);
-  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
-  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
-  $('#pf').value=key;
-  $('#presetNote').textContent=p.note||'';
-  render();
+  state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  $('pf').value=key;
+  $('presetNote').textContent=p.note||'';
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+  renderAll();
 }
-
-function render(){
-  var o=cfg(), price=state.price, f=fees(o,price);
-  $('#k1').textContent=money(f.net);
-  $('#k2').textContent=money(f.total);
-  $('#k3').textContent=pct(f.eff);
-  $('#k4').textContent=money(f.net*state.monthly);
-  $('#k5').textContent=money(f.total*state.monthly*12);
-  var annual=f.total*state.monthly*12;
-  $('#hook').innerHTML=L.hook.replace('{annual}',money(annual)).replace('{n}',SBnum(state.monthly)).replace('{net}',money(f.net));
-
+function renderSeller(){
+  var o=cfg(), price=Math.max(0,state.sPrice), f=fees(o,price);
+  $('sK1').textContent=money(f.net);
+  $('sK2').textContent=money(f.total);
+  $('sK3').textContent=pct(f.eff);
+  $('sK4').textContent=money(f.net*state.sMonthly);
+  $('sK5').textContent=money(f.total*state.sMonthly*12);
+  var annual=f.total*state.sMonthly*12;
+  $('sHook').innerHTML=fill(L.sHook,{annual:money(annual),n:SBnum(state.sMonthly),net:money(f.net)});
   var bd=[[L.r1,money(price),''],[L.r2,'\u2212'+money(f.pf),pct(o.pf)],
           [L.r3,'\u2212'+money(f.proc),pct(o.proc)+(o.procFix?' + '+money(o.procFix):'')],
-          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.taxPct,0)],
+          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.sTax,0)],
           [L.r6,'\u2212'+money(f.total),pct(f.eff)],[L.r7,money(f.net),pct(price>0?f.net/price*100:0)]];
-  $('#bdBody').innerHTML=bd.map(function(r,i){
+  $('sBdBody').innerHTML=bd.map(function(r,i){
     var last=(i>=bd.length-2)?' style="border-top:2px solid var(--line);font-weight:700"':'';
     return '<tr'+last+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
   }).join('');
-
-  var need=priceForNet(o,state.target);
-  var rec=friendly(need);
-  var fRec=fees(o,rec);
-  $('#p1').textContent=isFinite(need)?money(need):'\u2014';
-  $('#p2').textContent=isFinite(rec)?money(rec):'\u2014';
+  var need=priceForNet(o,state.sTarget), rec=friendly(need), fRec=fees(o,rec);
+  $('sP1').textContent=isFinite(need)?money(need):'\u2014';
+  $('sP2').textContent=isFinite(rec)?money(rec):'\u2014';
   var diff=need-price;
-  $('#p3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
-  $('#p4').textContent=money(fRec.net);
-
+  $('sP3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
+  $('sP4').textContent=money(fRec.net);
   var best=renderTable(price);
   if(best&&best.p.key!==state.platform){
     var gain=best.f.net-f.net;
-    $('#altLine').innerHTML=L.altLine.replace('{cur}',preset(state.platform).name).replace('{best}',best.p.name).replace('{gain}',money(gain));
+    $('sAltLine').innerHTML=fill(L.altLine,{cur:esc(platformName()),best:esc(best.p.name),gain:money(gain)});
   }else{
-    $('#altLine').textContent=L.altNone;
+    $('sAltLine').textContent=L.altNone;
   }
-
-  var needPer=state.count>0?state.goal/state.count:0;
+  var needPer=state.sCount>0?state.sGoal/state.sCount:0;
   var need2=priceForNet(o,needPer);
-  $('#m1').textContent=money(needPer);
-  $('#m2').textContent=isFinite(need2)?money(need2):'\u2014';
-  $('#m3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
-  var nowNet=f.net*state.monthly;
-  $('#m4').textContent=money(nowNet);
-  var gap=state.goal-nowNet;
-  $('#m5').textContent=(gap>0?money(gap):'\u2014');
-  $('#m5').parentNode.classList.toggle('warnbox',gap>0);
-
+  $('sM1').textContent=money(needPer);
+  $('sM2').textContent=isFinite(need2)?money(need2):'\u2014';
+  $('sM3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
+  var nowNet=f.net*state.sMonthly;
+  $('sM4').textContent=money(nowNet);
+  var gap=state.sGoal-nowNet;
+  $('sM5').textContent=(gap>0?money(gap):'\u2014');
   var steps=[-10,0,5,10,15,20];
-  $('#marginBody').innerHTML=steps.map(function(st){
-    var pp=state.price*(1+st/100);
-    var ff=fees(o,pp);
-    var lab=(st>0?'+':'')+st+'%';
-    var mnet=ff.net*state.monthly;
-    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.goal?'\u2713':money(state.goal-mnet))+'</td></tr>';
+  $('sMarginBody').innerHTML=steps.map(function(st){
+    var pp=state.sPrice*(1+st/100), ff=fees(o,pp), lab=(st>0?'+':'')+st+'%';
+    var mnet=ff.net*state.sMonthly;
+    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.sGoal?'\u2713':money(state.sGoal-mnet))+'</td></tr>';
   }).join('');
-
-  $('#sumBody').innerHTML=
-    '<tr><td>'+L.c1+'</td><td>'+preset(state.platform).name+'</td></tr>'+
+  $('sSumBody').innerHTML=
+    '<tr><td>'+L.c1+'</td><td>'+esc(platformName())+'</td></tr>'+
     '<tr><td>'+L.price+'</td><td>'+money(price)+'</td></tr>'+
     '<tr><td>'+L.r6+'</td><td>'+money(f.total)+' ('+pct(f.eff)+')</td></tr>'+
     '<tr><td>'+L.r7+'</td><td><b>'+money(f.net)+'</b></td></tr>'+
-    '<tr><td>'+L.p2+' ('+L.tn+' '+money(state.target)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
-    '<tr><td>'+L.m3+' ('+L.mg+' '+money(state.goal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+    '<tr><td>'+L.sP2+' ('+L.tn+' '+money(state.sTarget)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
+    '<tr><td>'+L.sM3+' ('+L.mg+' '+money(state.sGoal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+}
+
+function renderAll(){
+  renderDiscount();renderLoan();renderCompound();renderAftertax();renderSeller();save();
+}
+
+function syncInputs(){
+  $('cur').value=state.cur;
+  for(var i=0;i<NUM_FIELDS.length;i++){setv(NUM_FIELDS[i],state[NUM_FIELDS[i]]);}
+  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*100));setv('fxCNY',RATES.CNY);
+  $('pf').value=state.platform;
+  if(state.platform!=='custom'){
+    var p=preset(state.platform);
+    $('presetNote').textContent=p.note||'';
+    state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  }else{
+    $('presetNote').textContent=L.customNote;
+  }
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+}
+
+function switchTab(name,skipHash){
+  if(TABS.indexOf(name)<0)name='discount';
+  state.tab=name;
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute('data-tab')===name;
+    btns[i].setAttribute('aria-selected',on?'true':'false');
+    btns[i].tabIndex=on?0:-1;
+  }
+  var panels=document.querySelectorAll('.panel');
+  for(var j=0;j<panels.length;j++){panels[j].hidden=panels[j].getAttribute('data-panel')!==name;}
+  if(!skipHash){try{history.replaceState(null,'','#'+name);}catch(e){}}
   save();
 }
 
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function load(){
-  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.platform){state=Object.assign(state,s);}}catch(e){}
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&typeof s==='object'){
+      for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+    }
+  }catch(e){}
 }
-function rnd(v,c){if(!isFinite(v))return 0;if(c==='USD')return Math.round(v*100)/100;return Math.round(v);}
+
 function changeCur(next){
   if(!next||next===state.cur)return;
   var k=RATES[state.cur]/RATES[next];
-  state.price=rnd(state.price*k,next);
-  state.target=rnd(state.target*k,next);
-  state.goal=rnd(state.goal*k,next);
+  for(var i=0;i<MONEY_FIELDS.length;i++){var id=MONEY_FIELDS[i];state[id]=rnd((+state[id]||0)*k,next);}
+  state.m.pfFix=rnd((+state.m.pfFix||0)*k,next);
+  state.m.procFix=rnd((+state.m.procFix||0)*k,next);
   state.cur=next;
-  sync();render();
+  syncInputs();renderAll();
 }
+
 function bind(){
-  $('#cur').addEventListener('change',function(){changeCur(this.value);});
-  ['price','monthly','taxPct','target','goal','count'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){
-      var m={price:'price',monthly:'monthly',taxPct:'taxPct',target:'target',goal:'goal',count:'count'};
-      state[m[id]]=num(id);render();
-    });
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  }
+  $('cur').addEventListener('change',function(){changeCur(this.value);});
+  NUM_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){state[this.id]=num(this.id);renderAll();});
   });
-  $('#pf').addEventListener('change',function(){choosePlatform(this.value);});
-  ['mpf','mpfFix','mproc','mprocFix','mvat'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){this.dataset.dirty='1';state.platform='custom';$('#pf').value='custom';$('#presetNote').textContent=L.customNote||'';render();});
+  $('pf').addEventListener('change',function(){choosePlatform(this.value);});
+  var mm={mpf:'pf',mpfFix:'pfFix',mproc:'proc',mprocFix:'procFix',mvat:'vat'};
+  MAN_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      state.m[mm[this.id]]=num(this.id);
+      state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;
+      renderAll();
+    });
   });
   ['fxUSD','fxJPY','fxCNY'].forEach(function(id){
-    $('#'+id).addEventListener('input',function(){
-      RATES.USD=num('fxUSD')||1450;RATES.JPY=(num('fxJPY')||940)/100;RATES.CNY=num('fxCNY')||199;render();
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      RATES.USD=num('fxUSD')||1450;RATES.JPY=(num('fxJPY')||940)/100;RATES.CNY=num('fxCNY')||199;renderAll();
     });
   });
-  $('#btnPrint').addEventListener('click',function(){window.print();});
-  $('#btnReset').addEventListener('click',function(){
+  $('btnPrint').addEventListener('click',function(){window.print();});
+  $('btnReset').addEventListener('click',function(){
     try{localStorage.removeItem(KEY);}catch(e){}
-    state={cur:CURDEF,price:DEFAULTS.price,monthly:120,platform:window.__FIRST,taxPct:0,target:DEFAULTS.target,goal:DEFAULTS.goal,count:DEFAULTS.count};
-    sync();render();
+    var keepTab=state.tab;
+    state=clone(DEF);state.cur=CURDEF;state.tab=keepTab;state.platform=P[0].key;
+    var p=P[0];state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+    syncInputs();renderAll();
   });
-  $('#btnSave').addEventListener('click',function(){
+  $('btnSave').addEventListener('click',function(){
     var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fee-calc-backup.json';a.click();
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='money-calc-backup.json';a.click();
   });
-  $('#btnLoad').addEventListener('click',function(){$('#fileIn').click();});
-  $('#fileIn').addEventListener('change',function(){
+  $('btnLoad').addEventListener('click',function(){$('fileIn').click();});
+  $('fileIn').addEventListener('change',function(){
     var f=this.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.platform){state=Object.assign(state,s);sync();render();}}catch(e){}};
+    r.onload=function(){
+      try{
+        var s=JSON.parse(r.result);
+        if(s&&typeof s==='object'){
+          for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+          if(TABS.indexOf(state.tab)<0)state.tab='discount';
+          if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+          if(!state.platform||(state.platform!=='custom'&&state.platform!==preset(state.platform).key))state.platform=P[0].key;
+          syncInputs();switchTab(state.tab,true);renderAll();
+        }
+      }catch(e){}
+    };
     r.readAsText(f);
   });
 }
-function sync(){
-  $('#cur').value=state.cur;
-  setv('price',state.price);setv('monthly',state.monthly);setv('taxPct',state.taxPct);
-  setv('target',state.target);setv('goal',state.goal);setv('count',state.count);
-  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*100));setv('fxCNY',RATES.CNY);
-  var p=preset(state.platform);
-  $('#pf').value=state.platform;$('#presetNote').textContent=p.note||'';
-  setv('mpf',p.pf);setv('mpfFix',fx(p.pfFix,p.cur,state.cur).toFixed(2));setv('mproc',p.proc);
-  setv('mprocFix',fx(p.procFix,p.cur,state.cur).toFixed(2));setv('mvat',p.vat);
-}
+
 function boot(){
   load();
-  var opts=P.map(function(p){return '<option value="'+p.key+'">'+p.name+'</option>';}).join('')+'<option value="custom">'+(L.customName||'Custom')+'</option>';
-  $('#pf').innerHTML=opts;
-  $('#cur').innerHTML=['KRW','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
-  window.__FIRST=state.platform||P[0].key;
-  if(!state.platform)state.platform=window.__FIRST;
-  bind();sync();render();
+  if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+  if(!state.platform)state.platform=P[0].key;
+  if(state.platform!=='custom'&&preset(state.platform).key!==state.platform)state.platform=P[0].key;
+  if(TABS.indexOf(state.tab)<0)state.tab='discount';
+  if(!state.m||typeof state.m!=='object'){var p0=P[0];state.m={pf:p0.pf,pfFix:fx(p0.pfFix,p0.cur,state.cur),proc:p0.proc,procFix:fx(p0.procFix,p0.cur,state.cur),vat:p0.vat};}
+  $('cur').innerHTML=['KRW','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+  $('pf').innerHTML=P.map(function(p){return '<option value="'+p.key+'">'+esc(p.name)+'</option>';}).join('')+'<option value="custom">'+esc(L.customName)+'</option>';
+  bind();
+  var h=(location.hash||'').replace('#','');
+  if(TABS.indexOf(h)>-1)state.tab=h;
+  switchTab(state.tab,true);
+  syncInputs();
+  renderAll();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
 </script>
 </body>
 </html>
