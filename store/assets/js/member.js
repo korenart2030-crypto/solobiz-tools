@@ -1,0 +1,1411 @@
+/* ============================================================
+   korenart.kr 웹스토어 — 📩 이메일 무료 등록 · 무료 열람권 쿠폰 · 주간 뉴스레터 회원 UI (member.js)
+   ------------------------------------------------------------
+   · 비밀번호·로그인 없음. 이메일 주소 + 관심 분야 + 동의 2개만으로 3초 📩 이메일 무료 등록.
+   · 1명 초대하면 원하는 책 1권, 100명 초대하면 100권 전부 무료! (쿠폰은 등록 이메일로 즉시 발송)
+   · API 주소: window.KORENART_MEMBER_API_URL (member-config.js). 비어 있으면 화면은 그대로
+     동작하고 전송 시에만 "서버 준비 중" 안내가 나온다.
+   · localStorage 키
+       korenart_member_token_v1             세션 토큰(64hex)
+       korenart_member_v1                   마지막 member 캐시(JSON)
+       korenart_ref_v1                      ?ref= 추천 코드(2시간)
+       korenart_member_prefill_coupon_v1    ?coupon= 쿠폰 코드
+     **korenart_unlock_v1 (관리자 구매 코드 잠금)은 절대 건드리지 않는다.**
+   · 매직 토큰·쿠폰 코드는 URL 파라미터로만 받고 처리 후 history.replaceState로 URL에서 지운다.
+   ============================================================ */
+(function () {
+  "use strict";
+  if (window.KorenartMember) return;
+
+  var D = window.KORENART_MEMBER_DATA || { version: "2026-12-19", interests: [], langs: {}, banner: {}, books: { redeem: {}, free: {} } };
+  if (!D.langs) D.langs = {};
+  if (!D.books) D.books = { redeem: {}, free: {} };
+  if (!D.books.redeem) D.books.redeem = {};
+  if (!D.books.free) D.books.free = {};
+
+  var K = {
+    token: "korenart_member_token_v1",
+    member: "korenart_member_v1",
+    ref: "korenart_ref_v1",
+    coupon: "korenart_member_prefill_coupon_v1"
+  };
+  var REF_TTL_MS = 2 * 60 * 60 * 1000;
+
+  function timeoutMs() { return Math.max(2000, Number(window.KORENART_MEMBER_API_TIMEOUT_MS) || 9000); }
+  function apiBase() { return String(window.KORENART_MEMBER_API_URL || "").trim(); }
+  function hasApi() { return /^https?:\/\//i.test(apiBase()); }
+
+  /* ------------------------------------------------ storage */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function readMember() {
+    var raw = lsGet(K.member);
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); return (o && typeof o === "object") ? o : null; } catch (e) { return null; }
+  }
+  function readToken() { return lsGet(K.token) || ""; }
+
+  function getRef() {
+    var raw = lsGet(K.ref);
+    if (!raw) return "";
+    try {
+      var o = JSON.parse(raw);
+      if (o && o.code && (!o.at || (Date.now() - o.at) < REF_TTL_MS)) return String(o.code).toUpperCase();
+    } catch (e) {
+      if (/^[A-Za-z0-9-]{4,20}$/.test(raw)) return raw.toUpperCase();
+    }
+    lsDel(K.ref);
+    return "";
+  }
+  function setRef(code) {
+    code = String(code || "").trim().toUpperCase();
+    if (!code) return;
+    lsSet(K.ref, JSON.stringify({ code: code, at: Date.now() }));
+  }
+
+  /* ------------------------------------------------ language */
+  function normLang(l) {
+    l = String(l || "").toLowerCase();
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("ja") === 0 || l === "jp") return "ja";
+    if (l.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+  function htmlLang() { return normLang(document.documentElement.getAttribute("lang")); }
+  function pathInfo() {
+    var path = location.pathname;
+    var info = { type: "other", lang: htmlLang(), slug: "", pLang: "" };
+    var m;
+    if ((m = path.match(/^\/store\/p\/(ko|en|ja|zh)\/([a-z0-9-]+?)(?:\.html)?$/))) {
+      info.type = "product"; info.pLang = m[1]; info.lang = m[1]; info.slug = m[2]; return info;
+    }
+    if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
+      info.type = "reader"; info.slug = m[1]; return info;
+    }
+    if (/^\/store\/member(?:\/index\.html)?\/?$/.test(path)) { info.type = "member"; return info; }
+    if (/^\/store\/(?:index\.html)?$/.test(path) || /^\/store\/(ko|en|ja|zh)\/(?:index\.html)?$/.test(path) || path === "/" || path === "/index.html") {
+      info.type = "main";
+      if ((m = path.match(/^\/store\/(ko|en|ja|zh)\//))) info.lang = m[1];
+      return info;
+    }
+    return info;
+  }
+  function currentLang() {
+    var i = pathInfo();
+    if (i.pLang) return i.pLang;
+    if (i.type === "member" && state.memberLang) return state.memberLang;
+    return htmlLang();
+  }
+
+  function T(lang) { return D.langs[lang] || D.langs.ko || { ui: {} }; }
+  function UI(lang) { return T(lang).ui || {}; }
+  function bannerFor(lang) { return (D.banner && (D.banner[lang] || D.banner.ko)) || ""; }
+
+  /* ------------------------------------------------ extra copy (4개국어) */
+  var X = {
+    coupon_cta: {
+      ko: "🎟️ 무료 쿠폰 코드 입력 / 이메일 등록으로 무료 받기",
+      en: "🎟️ Enter free coupon code / get it free by email sign-up",
+      ja: "🎟️ 無料クーポンコードを入力 / メール登録で無料で受け取る",
+      zh: "🎟️ 輸入免費優惠券代碼 / 電子郵件註冊免費領取"
+    },
+    coupon_title: {
+      ko: "🎟️ 무료 쿠폰 코드로 책 열기",
+      en: "🎟️ Open a book with your free coupon code",
+      ja: "🎟️ 無料クーポンコードで本を開く",
+      zh: "🎟️ 用免費優惠券代碼開啟書籍"
+    },
+    coupon_label: { ko: "쿠폰 코드", en: "Coupon code", ja: "クーポンコード", zh: "優惠券代碼" },
+    coupon_apply: {
+      ko: "쿠폰 적용하고 무료로 열기",
+      en: "Apply coupon and open for free",
+      ja: "クーポンを適用して無料で開く",
+      zh: "套用優惠券並免費開啟"
+    },
+    coupon_book: { ko: "이 쿠폰으로 열 책", en: "Book to unlock with this coupon", ja: "このクーポンで開く本", zh: "用此優惠券開啟的書" },
+    coupon_pick: { ko: "책 선택", en: "Choose a book", ja: "本を選択", zh: "選擇書籍" },
+    coupon_need_book: {
+      ko: "이 쿠폰으로 열 책을 골라 주세요.",
+      en: "Please choose the book to unlock.",
+      ja: "このクーポンで開く本を選んでください。",
+      zh: "請選擇要解鎖的書籍。"
+    },
+    coupon_success: {
+      ko: "쿠폰이 적용되었어요 — 이 책을 무료로 열었습니다!",
+      en: "Coupon applied — this book is now unlocked for free!",
+      ja: "クーポンを適用しました — この本を無料で開きました！",
+      zh: "優惠券已套用 — 這本書已免費解鎖！"
+    },
+    coupon_working: { ko: "확인 중…", en: "Checking…", ja: "確認中…", zh: "確認中…" },
+    open_book: { ko: "📖 책 열기", en: "📖 Open the book", ja: "📖 本を開く", zh: "📖 開啟書籍" },
+    email_signup_instead: {
+      ko: "📩 이메일 등록으로 무료 받기",
+      en: "📩 Get it free by email sign-up",
+      ja: "📩 メール登録で無料で受け取る",
+      zh: "📩 以電子郵件註冊免費領取"
+    },
+    service_pending: {
+      ko: "이메일 무료 등록 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.",
+      en: "The free email sign-up service is being prepared. Please come back shortly.",
+      ja: "メール無料登録サーバーを準備中です。しばらくしてお試しください。",
+      zh: "電子郵件免費註冊服務正在準備中，請稍後再試。"
+    },
+    net_error: {
+      ko: "네트워크 연결을 확인하고 다시 시도해 주세요.",
+      en: "Please check your connection and try again.",
+      ja: "ネットワーク接続を確認してもう一度お試しください。",
+      zh: "請檢查網路連線後再試一次。"
+    },
+    timeout_error: {
+      ko: "응답이 늦어지고 있습니다. 다시 시도해 주세요.",
+      en: "The response is taking too long. Please try again.",
+      ja: "応答がありません。もう一度お試しください。",
+      zh: "回應逾時，請再試一次。"
+    },
+    need_email: { ko: "이메일 주소를 확인해 주세요.", en: "Please check your email address.", ja: "メールアドレスをご確認ください。", zh: "請檢查您的電子郵件地址。" },
+    need_interests: { ko: "관심 분야를 1개 이상 선택해 주세요.", en: "Please choose at least one interest.", ja: "興味分野を1つ以上選んでください。", zh: "請至少選擇 1 項興趣領域。" },
+    need_consents: {
+      ko: "개인정보 동의와 뉴스레터 수신 동의가 모두 필요합니다.",
+      en: "Both the privacy consent and the newsletter consent are required.",
+      ja: "個人情報への同意とニュースレター受信の同意がどちらも必要です。",
+      zh: "個人資料同意與電子報訂閱同意兩者皆必須。"
+    },
+    need_coupon: {
+      ko: "쿠폰 코드를 확인해 주세요. (예: KRN-AB12-CD34)",
+      en: "Please check your coupon code. (e.g. KRN-AB12-CD34)",
+      ja: "クーポンコードをご確認ください。（例：KRN-AB12-CD34）",
+      zh: "請確認優惠券代碼。（例如：KRN-AB12-CD34）"
+    },
+    close: { ko: "닫기", en: "Close", ja: "閉じる", zh: "關閉" },
+    privacy_link: { ko: "개인정보처리방침", en: "Privacy Policy", ja: "プライバシーポリシー", zh: "隱私權政策" },
+    referral_terms_link: { ko: "추천 규정", en: "Referral terms", ja: "紹介規約", zh: "推薦規範" },
+    share: { ko: "공유", en: "Share", ja: "シェア", zh: "分享" },
+    save: { ko: "저장", en: "Save", ja: "保存", zh: "儲存" },
+    newsletter_title: { ko: "주간 뉴스레터 수신", en: "Weekly newsletter", ja: "週刊ニュースレターの受信", zh: "每週電子報訂閱" },
+    find_sent_title: { ko: "📬 메일함을 확인해 주세요", en: "📬 Check your inbox", ja: "📬 受信トレイをご確認ください", zh: "📬 請查看您的信箱" },
+    back: { ko: "← 돌아가기", en: "← Back", ja: "← 戻る", zh: "← 返回" },
+    find_result_note: {
+      ko: "메일에 담긴 매직 링크를 누르면 내 추천 코드와 무료 열람권을 바로 볼 수 있어요.",
+      en: "Tap the magic link in the email to see your referral code and free credits right away.",
+      ja: "メール内のマジックリンクを押すと、紹介コードと無料閲覧券をすぐに確認できます。",
+      zh: "點擊郵件中的魔術連結，即可立即查看推薦代碼與免費閱覽券。"
+    }
+  };
+  function x(key, lang) { return (X[key] && (X[key][lang] || X[key].ko)) || ""; }
+
+  var ERR = {
+    ko: {
+      BAD_ACTION: "알 수 없는 요청입니다.", BAD_REQUEST: "요청 형식이 올바르지 않습니다.",
+      INVALID_EMAIL: "이메일 주소를 확인해 주세요.", INVALID_LANG: "지원하지 않는 언어입니다. (ko/en/ja/zh)",
+      INVALID_INTERESTS: "관심 분야를 1개 이상 선택해 주세요.",
+      CONSENT_REQUIRED: "📩 이메일 무료 등록을 위해 개인정보처리방침 동의와 뉴스레터 수신 동의가 모두 필요합니다.",
+      EMAIL_EXISTS: "이미 📩 이메일 무료 등록된 이메일입니다. 이메일로 내 추천 코드·무료 열람권을 받아 보세요.",
+      RATE_LIMITED: "요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요.",
+      UNAUTHORIZED: "회원 확인이 필요합니다.", INVALID_TOKEN: "회원 정보를 확인할 수 없습니다. 이메일로 매직 링크를 다시 받아 주세요.",
+      TOKEN_EXPIRED: "세션이 만료되었습니다. 이메일로 내 추천 코드·무료 열람권을 다시 받아 주세요.",
+      ACCOUNT_DISABLED: "이용할 수 없는 계정입니다.", NOT_FOUND: "도서를 찾을 수 없습니다.",
+      NOT_REDEEMABLE: "이 책은 무료 열람권 대상이 아닙니다. 무료 책은 그냥 보시면 됩니다.",
+      ALREADY_UNLOCKED: "이미 무료 열람권으로 열어 둔 책입니다.", NO_CREDITS: "무료 열람권이 없습니다. 친구 1명을 초대하면 1장이 생깁니다.",
+      INVALID_CODE: "추천 코드를 찾을 수 없습니다.",
+      INVALID_MAGIC: "매직 링크가 만료되었거나 이미 사용되었습니다. 이메일로 다시 받아 주세요.",
+      INVALID_COUPON: "쿠폰 코드를 확인해 주세요. (예: KRN-AB12-CD34)", COUPON_USED: "이미 사용된 쿠폰입니다. 쿠폰은 1회만 사용할 수 있습니다.",
+      MAIL_UNAVAILABLE: "메일 발송 한도를 초과해 잠시 보낼 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      SERVER_ERROR: "일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+    },
+    en: {
+      BAD_ACTION: "Unknown request.", BAD_REQUEST: "Invalid request format.", INVALID_EMAIL: "Please check your email address.",
+      INVALID_LANG: "Unsupported language. (ko/en/ja/zh)", INVALID_INTERESTS: "Please choose at least one interest.",
+      CONSENT_REQUIRED: "For the 📩 Free Email Sign-Up, both the privacy-policy consent and the newsletter consent are required.",
+      EMAIL_EXISTS: "This email already completed a 📩 Free Email Sign-Up. Request a magic link by email to see your referral code and credits.",
+      RATE_LIMITED: "Too many requests. Please try again later.", UNAUTHORIZED: "Member verification is required.",
+      INVALID_TOKEN: "Your member session could not be verified. Please request a magic link by email.",
+      TOKEN_EXPIRED: "Your session has expired. Request a magic link by email to continue.",
+      ACCOUNT_DISABLED: "This account is not available.", NOT_FOUND: "Book not found.",
+      NOT_REDEEMABLE: "This book is not eligible for a free credit. Free books can be read without one.",
+      ALREADY_UNLOCKED: "This book is already unlocked with a credit.", NO_CREDITS: "You have no free credits. Invite one friend to get one.",
+      INVALID_CODE: "Referral code not found.",
+      INVALID_MAGIC: "This magic link has expired or was already used. Please request a new one by email.",
+      INVALID_COUPON: "Please check the coupon code. (e.g. KRN-AB12-CD34)", COUPON_USED: "This coupon has already been used. Each coupon works once.",
+      MAIL_UNAVAILABLE: "Sending is temporarily paused by the daily limit. Please try again later.",
+      SERVER_ERROR: "Something went wrong. Please try again shortly."
+    },
+    ja: {
+      BAD_ACTION: "不明なリクエストです。", BAD_REQUEST: "リクエスト形式が正しくありません。", INVALID_EMAIL: "メールアドレスをご確認ください。",
+      INVALID_LANG: "対応していない言語です。(ko/en/ja/zh)", INVALID_INTERESTS: "興味分野を1つ以上選択してください。",
+      CONSENT_REQUIRED: "📩 メールで無料登録には、プライバシーポリシーへの同意とニュースレター受信同意の両方が必要です。",
+      EMAIL_EXISTS: "このメールアドレスはすでに 📩 メールで無料登録 済みです。メールで紹介コード・無料閲覧券を受け取ってください。",
+      RATE_LIMITED: "リクエストが多すぎます。しばらくしてから再度お試しください。", UNAUTHORIZED: "会員確認が必要です。",
+      INVALID_TOKEN: "会員情報を確認できません。メールでマジックリンクを再送してください。",
+      TOKEN_EXPIRED: "セッションの有効期限が切れました。メールでマジックリンクを再送してください。",
+      ACCOUNT_DISABLED: "このアカウントは利用できません。", NOT_FOUND: "本が見つかりません。",
+      NOT_REDEEMABLE: "この本は無料閲覧券の対象外です。無料の本はそのままお読みいただけます。",
+      ALREADY_UNLOCKED: "すでに閲覧券で開いた本です。", NO_CREDITS: "無料閲覧券がありません。友だち1名を紹介すると1枚もらえます。",
+      INVALID_CODE: "紹介コードが見つかりません。",
+      INVALID_MAGIC: "マジックリンクの有効期限が切れているか、すでに使用されています。メールで再度受け取ってください。",
+      INVALID_COUPON: "クーポンコードをご確認ください。（例：KRN-AB12-CD34）", COUPON_USED: "このクーポンはすでに使用されています。クーポンは1回のみ有効です。",
+      MAIL_UNAVAILABLE: "1日の送信上限に達したため、しばらく送信できません。後ほどお試しください。",
+      SERVER_ERROR: "一時的なエラーが発生しました。しばらくしてから再度お試しください。"
+    },
+    zh: {
+      BAD_ACTION: "不明的要求。", BAD_REQUEST: "要求格式不正確。", INVALID_EMAIL: "請確認電子郵件地址。",
+      INVALID_LANG: "不支援的語言。(ko/en/ja/zh)", INVALID_INTERESTS: "請至少選擇 1 個興趣領域。",
+      CONSENT_REQUIRED: "📩 電子郵件免費註冊 需要同時同意隱私權政策與電子報收件。",
+      EMAIL_EXISTS: "此電子郵件已完成 📩 電子郵件免費註冊，請以電子郵件取得推薦代碼與免費閱覽券。",
+      RATE_LIMITED: "請求過於頻繁，請稍後再試。", UNAUTHORIZED: "需要會員身分確認。",
+      INVALID_TOKEN: "無法確認會員工作階段，請以電子郵件重新取得魔術連結。",
+      TOKEN_EXPIRED: "工作階段已逾時，請以電子郵件重新取得魔術連結。",
+      ACCOUNT_DISABLED: "此帳號無法使用。", NOT_FOUND: "找不到書籍。",
+      NOT_REDEEMABLE: "此書不適用免費閱覽券。免費書可直接閱讀。",
+      ALREADY_UNLOCKED: "此書已以免費閱覽券開啟。", NO_CREDITS: "目前沒有免費閱覽券。推薦 1 位朋友即可獲得 1 張。",
+      INVALID_CODE: "找不到推薦代碼。",
+      INVALID_MAGIC: "魔術連結已過期或已使用過，請重新以電子郵件申請。",
+      INVALID_COUPON: "請確認優惠券代碼。（例：KRN-AB12-CD34）", COUPON_USED: "此優惠券已使用過。每張優惠券限用 1 次。",
+      MAIL_UNAVAILABLE: "已達每日寄送上限，暫時無法寄送，請稍後再試。",
+      SERVER_ERROR: "發生暫時性錯誤，請稍後再試。"
+    }
+  };
+  function errText(err, lang) {
+    lang = lang || currentLang();
+    var code = (err && err.code) || "SERVER_ERROR";
+    if (code === "NO_API") return x("service_pending", lang);
+    if (code === "NETWORK") return x("net_error", lang);
+    if (code === "TIMEOUT") return x("timeout_error", lang);
+    if (err && err.message) return String(err.message);
+    var table = ERR[lang] || ERR.ko;
+    return table[code] || table.SERVER_ERROR;
+  }
+
+  /* ------------------------------------------------ dom utils */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ------------------------------------------------ state */
+  var state = {
+    token: readToken(),
+    member: readMember(),
+    access: null,
+    readerSlug: "",
+    modalOpen: false,
+    modalView: "",
+    modalCtx: {},
+    modalBack: "",
+    memberLang: "",
+    magicError: "",
+    legalLoaded: {}
+  };
+  function isLoggedIn() { return !!(state.token && state.member); }
+
+  function emitMember() {
+    try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
+  }
+  function setSession(token, member) {
+    if (token) { state.token = token; lsSet(K.token, token); }
+    if (member) { state.member = member; lsSet(K.member, JSON.stringify(member)); }
+    emitMember();
+  }
+  function clearSession() {
+    state.token = ""; state.member = null;
+    lsDel(K.token); lsDel(K.member);
+    emitMember();
+  }
+
+  /* ------------------------------------------------ API */
+  function apiUrl(action, params) {
+    var u = apiBase();
+    if (!u) return "";
+    var q = ["action=" + encodeURIComponent(action)];
+    for (var k in (params || {})) {
+      if (!Object.prototype.hasOwnProperty.call(params, k)) continue;
+      var v = params[k];
+      if (v === undefined || v === null || v === "") continue;
+      q.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+    }
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + q.join("&");
+  }
+
+  function apiPost(action, payload) {
+    return new Promise(function (resolve, reject) {
+      if (!hasApi()) { reject({ code: "NO_API" }); return; }
+      var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+      var ctrl = null, timer = null;
+      try { if (window.AbortController) ctrl = new AbortController(); } catch (e) {}
+      if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs());
+      var opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(apiBase(), opts).then(function (r) {
+        return r.text().then(function (t) {
+          var j = null; try { j = JSON.parse(t); } catch (e) {}
+          return j;
+        });
+      }).then(function (j) {
+        if (timer) clearTimeout(timer);
+        if (!j || typeof j !== "object") { reject({ code: "SERVER_ERROR" }); return; }
+        if (j.ok === true) resolve(j.data || {});
+        else reject(j.error || { code: "SERVER_ERROR" });
+      }).catch(function (err) {
+        if (timer) clearTimeout(timer);
+        if (err && err.code) reject(err);
+        else reject({ code: (err && err.name === "AbortError") ? "TIMEOUT" : "NETWORK" });
+      });
+    });
+  }
+
+  var cbSeq = 0;
+  function apiJsonp(action, params) {
+    return new Promise(function (resolve, reject) {
+      if (!hasApi()) { reject({ code: "NO_API" }); return; }
+      var cb = "__km_cb_" + Date.now().toString(36) + "_" + (++cbSeq);
+      var u = apiUrl(action, Object.assign({}, params || {}, { callback: cb }));
+      var s = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function () { if (done) return; done = true; cleanup(); reject({ code: "TIMEOUT" }); }, timeoutMs());
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[cb] = function (res) {
+        if (done) return; done = true; cleanup();
+        if (res && res.ok === true) resolve(res.data || {});
+        else reject((res && res.error) || { code: "SERVER_ERROR" });
+      };
+      s.onerror = function () { if (done) return; done = true; cleanup(); reject({ code: "NETWORK" }); };
+      s.async = true; s.src = u;
+      document.head.appendChild(s);
+    });
+  }
+
+  /* 옵션: legal을 한 번 받아 두면 문구·약관이 서버 최신본으로 갱신된다(실패해도 내장 문구 사용). */
+  function ensureLegal(lang) {
+    if (!hasApi() || state.legalLoaded[lang]) return;
+    state.legalLoaded[lang] = true;
+    apiPost("legal", { lang: lang }).then(function (d) {
+      if (!d || !d.ui) return;
+      var cur = D.langs[lang] || {};
+      cur.privacy = d.privacy || cur.privacy;
+      cur.consent_privacy = d.consent_privacy || cur.consent_privacy;
+      cur.consent_newsletter = d.consent_newsletter || cur.consent_newsletter;
+      cur.referral_terms = d.referral_terms || cur.referral_terms;
+      cur.ad_disclosure = d.ad_disclosure || cur.ad_disclosure;
+      cur.signup_cta = d.signup_cta || cur.signup_cta;
+      cur.magic_cta = d.magic_cta || cur.magic_cta;
+      cur.referral_tagline = d.referral_tagline || cur.referral_tagline;
+      cur.coupon_email_notice = d.coupon_email_notice || cur.coupon_email_notice;
+      cur.ui = Object.assign({}, cur.ui || {}, d.ui || {});
+      D.langs[lang] = cur;
+      if (state.modalOpen && (state.modalView === "signup" || state.modalView === "privacy" || state.modalView === "terms")) renderModal();
+    }).catch(function () {});
+  }
+
+  /* ------------------------------------------------ toast / copy / share */
+  var toastTimer = null;
+  function toast(msg, ms) {
+    if (!msg) return;
+    var el = document.getElementById("km-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "km-toast"; el.className = "km-toast"; el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("on"); }, ms || 3600);
+  }
+  function copyText(t, cb) {
+    function ok() { if (cb) cb(); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(ok, function () { fallbackCopy(t); ok(); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(t); ok();
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function shareMember(lang) {
+    var m = state.member;
+    if (!m || !m.referral_link) return;
+    var ui = UI(lang);
+    var text = m.referral_share_text || String(ui.share_text || "").replace("{link}", m.referral_link);
+    if (navigator.share) {
+      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: m.referral_link }).catch(function () {}); return; } catch (e) {}
+    }
+    copyText(text, function () { toast(ui.copied || "copied"); });
+  }
+
+  /* ------------------------------------------------ modal */
+  var overlay = null, viewEl = null;
+  function ensureOverlay() {
+    if (overlay) return;
+    overlay = document.createElement("div");
+    overlay.className = "km-overlay"; overlay.id = "km-overlay"; overlay.hidden = true;
+    overlay.innerHTML = '<div class="km-dialog" role="dialog" aria-modal="true" aria-labelledby="km-title">' +
+      '<button type="button" class="km-x" data-km-act="close" aria-label="Close">&times;</button>' +
+      '<div id="km-view"></div></div>';
+    document.body.appendChild(overlay);
+    viewEl = document.getElementById("km-view");
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.modalOpen) closeModal(); });
+  }
+  function openModal(viewName, ctx) {
+    ensureOverlay();
+    state.modalOpen = true;
+    state.modalView = viewName;
+    state.modalCtx = ctx || {};
+    state.modalBack = "";
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    ensureLegal(modalLang());
+    renderModal();
+    prepareModalFocus();
+  }
+  function modalLang() { return state.modalCtx.lang || currentLang(); }
+  function closeModal() {
+    if (!overlay) return;
+    state.modalOpen = false;
+    state.modalView = "";
+    state.modalCtx = {};
+    overlay.hidden = true;
+    overlay.setAttribute("aria-hidden", "true");
+  }
+  function renderModal() {
+    if (!viewEl) return;
+    var lang = modalLang();
+    viewEl.innerHTML = renderView(state.modalView, state.modalCtx, lang);
+    var xb = overlay.querySelector(".km-x");
+    if (xb) xb.setAttribute("aria-label", x("close", lang));
+  }
+  function prepareModalFocus() {
+    setTimeout(function () {
+      if (!state.modalOpen || !viewEl) return;
+      var f = viewEl.querySelector("input:not([type=checkbox]):not([type=radio]), select");
+      if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+    }, 60);
+  }
+
+  /* ------------------------------------------------ views */
+  function interestChipsHtml(selected, lang) {
+    var ui = UI(lang);
+    var keys = D.interests && D.interests.length ? D.interests : ["money", "estate", "exam", "ai", "living"];
+    selected = selected || [];
+    return keys.map(function (k) {
+      var on = selected.indexOf(k) >= 0;
+      return '<button type="button" class="km-chip" data-km-act="interest" data-km-interest="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ui["interest_" + k] || k) + "</button>";
+    }).join("");
+  }
+
+  function viewSignup(ctx, lang) {
+    var ui = UI(lang);
+    var ref = (ctx && ctx.ref != null) ? ctx.ref : getRef();
+    var langs = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"]];
+    var opts = langs.map(function (p) {
+      return '<option value="' + p[0] + '"' + (p[0] === lang ? " selected" : "") + ">" + p[1] + "</option>";
+    }).join("");
+    return '<h2 class="km-title" id="km-title">' + esc(ui.signup_title || "") + "</h2>" +
+      '<p class="km-sub">' + esc(ui.signup_subtitle || "") + "</p>" +
+      '<div class="km-tagbox" data-km-banner>' + esc(bannerFor(lang)) + "</div>" +
+      '<label class="km-label" for="km-su-email">' + esc(ui.email_label || "") + "</label>" +
+      '<input id="km-su-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
+      '<label class="km-label" for="km-su-lang">' + esc(ui.lang_label || "") + "</label>" +
+      '<select id="km-su-lang" class="km-select">' + opts + "</select>" +
+      '<div class="km-label">' + esc(ui.interests_label || "") + "</div>" +
+      '<div class="km-chips" id="km-su-interests">' + interestChipsHtml((ctx && ctx.interests) || [], lang) + "</div>" +
+      '<p class="km-hint">' + esc(ui.interests_hint || "") + "</p>" +
+      '<label class="km-label" for="km-su-ref">' + esc(ui.referral_label || "") + "</label>" +
+      '<input id="km-su-ref" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(ui.referral_placeholder || "KR-A1B2C3") + '" value="' + esc(ref) + '">' +
+      '<label class="km-check" id="km-su-news-wrap"><input type="checkbox" id="km-su-news"><span>' + esc((T(lang).consent_newsletter || {}).label || "") + "</span></label>" +
+      '<label class="km-check" id="km-su-priv-wrap"><input type="checkbox" id="km-su-priv"><span>' + esc((T(lang).consent_privacy || {}).label || "") + "</span></label>" +
+      '<div class="km-links"><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + '</button><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></div>" +
+      '<p class="km-err" id="km-su-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-su-submit" data-km-act="signup-submit">' + esc(ui.submit_signup || "") + "</button>" +
+      '<button type="button" class="km-link km-center" data-km-act="find">' + esc(ui.have_member || "") + "</button>" +
+      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
+  }
+
+  function referralCardHtml(m, lang) {
+    var ui = UI(lang);
+    return '<div class="km-label">' + esc(ui.referral_code_label || "") + "</div>" +
+      '<div class="km-code"><b>' + esc(m.referral_code || "") + '</b><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_code || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
+      '<div class="km-label">' + esc(ui.referral_link_label || "") + "</div>" +
+      '<div class="km-code"><span>' + esc(m.referral_link || "") + '</span><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_link || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
+      '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--gold km-btn--sm" data-km-act="share">' + esc(x("share", lang)) + "</button></div>" +
+      '<p class="km-note">' + esc(ui.referral_explain || "") + "</p>";
+  }
+
+  function viewDone(ctx, lang) {
+    var ui = UI(lang);
+    var data = ctx.signupData || {};
+    var m = data.member || state.member || {};
+    var html = '<h2 class="km-title" id="km-title">' + esc(ui.signup_done_title || "") + "</h2>" +
+      '<p class="km-sub">' + esc(ui.signup_done_subtitle || "") + "</p>" +
+      referralCardHtml(m, lang) +
+      '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>" +
+      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + " · " + esc(ui.welcome_mail_note || "") + "</p>";
+    if (data.magic_link) {
+      html += '<a class="km-btn km-btn--ghost km-btn--block" style="margin-top:10px" href="' + esc(data.magic_link) + '">' + esc(ui.magic_open_button || "") + "</a>";
+    }
+    if (ctx.slug && (Number(m.free_credits) || 0) >= 1) {
+      html += '<button type="button" class="km-btn km-btn--green km-btn--block" style="margin-top:8px" data-km-act="redeem" data-km-slug="' + esc(ctx.slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>";
+    }
+    html += '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:8px" data-km-act="close">' + esc(x("close", lang)) + "</button>";
+    return html;
+  }
+
+  function viewFind(ctx, lang) {
+    var ui = UI(lang);
+    return '<h2 class="km-title" id="km-title">' + esc(ui.magic_title || "") + "</h2>" +
+      '<p class="km-sub">' + esc(ui.magic_subtitle || "") + "</p>" +
+      '<label class="km-label" for="km-find-email">' + esc(ui.magic_email_label || "") + "</label>" +
+      '<input id="km-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
+      '<p class="km-err" id="km-find-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(ui.magic_button || "") + "</button>" +
+      '<button type="button" class="km-link km-center" data-km-act="signup">' + esc(ui.no_account || "") + "</button>";
+  }
+
+  function viewMessage(title, body, lang, extraHtml) {
+    return '<h2 class="km-title" id="km-title">' + esc(title) + "</h2>" +
+      '<p class="km-sub">' + esc(body) + "</p>" + (extraHtml || "") +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="close">' + esc(x("close", lang)) + "</button>";
+  }
+
+  function viewCoupon(ctx, lang) {
+    var ui = UI(lang);
+    var prefill = ctx.prefill != null ? ctx.prefill : (lsGet(K.coupon) || "");
+    var book = ctx.bookTitle || "";
+    return '<h2 class="km-title" id="km-title">' + esc(x("coupon_title", lang)) + "</h2>" +
+      '<p class="km-sub">' + esc(ui.referral_tagline || "") + " " + esc(ui.coupon_email_notice || "") + "</p>" +
+      (book ? '<div class="km-book">' + esc(x("coupon_book", lang)) + ": <b>" + esc(book) + "</b></div>" : "") +
+      '<label class="km-label" for="km-coupon-code">' + esc(x("coupon_label", lang)) + "</label>" +
+      '<input id="km-coupon-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(prefill) + '">' +
+      '<p class="km-err" id="km-coupon-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-coupon-apply" data-km-act="coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
+      '<div class="km-divider"></div>' +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="signup">' + esc(ui.signup_cta || "") + " — " + esc(ui.referral_tagline || "") + "</button>" +
+      '<p class="km-note">' + esc(x("email_signup_instead", lang)) + " · " + esc(ui.coupon_email_notice || "") + "</p>";
+  }
+
+  function viewCouponDone(ctx, lang) {
+    var ui = UI(lang);
+    var d = ctx.result || {};
+    var note = d.ad_supported === false ? "" : (ui.credit_reader_ad_note || "");
+    return '<h2 class="km-title" id="km-title">' + esc(x("coupon_success", lang)) + "</h2>" +
+      (d.title ? '<div class="km-book"><b>' + esc(d.title) + "</b></div>" : "") +
+      '<p class="km-sub">' + esc(note) + "</p>" +
+      '<a class="km-btn km-btn--green km-btn--block" href="' + esc(d.reader_url || ("/read/" + (d.unlocked_slug || ctx.slug || "") + "/")) + '">' + esc(x("open_book", lang)) + "</a>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:8px" data-km-act="close">' + esc(x("close", lang)) + "</button>";
+  }
+
+  function viewPrivacy(ctx, lang) {
+    var t = T(lang), ui = t.ui || {};
+    var pr = t.privacy || { title: "", sections: [] };
+    var secs = (pr.sections || []).map(function (s) {
+      var head = Array.isArray(s) ? s[0] : "";
+      var paras = Array.isArray(s) ? (s[1] || []) : [];
+      return "<h3>" + esc(head) + "</h3>" + paras.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    }).join("");
+    return '<h2 class="km-title" id="km-title">' + esc(pr.title || x("privacy_link", lang)) + "</h2>" +
+      '<div class="km-privacy">' + secs +
+      '<h3>' + esc((t.consent_privacy || {}).label || "") + "</h3><p>" + esc((t.consent_privacy || {}).full || "") + "</p>" +
+      '<h3>' + esc((t.consent_newsletter || {}).label || "") + "</h3><p>" + esc((t.consent_newsletter || {}).full || "") + "</p>" +
+      '<h3>' + esc(x("referral_terms_link", lang)) + "</h3><p>" + esc(t.ad_disclosure || "") + "</p>" +
+      "</div>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:10px" data-km-act="back">' + esc(x("back", lang)) + "</button>";
+  }
+
+  function viewTerms(ctx, lang) {
+    var t = T(lang);
+    var rt = t.referral_terms || { title: "", items: [] };
+    return '<h2 class="km-title" id="km-title">' + esc(rt.title || x("referral_terms_link", lang)) + "</h2>" +
+      '<ul class="km-list">' + (rt.items || []).map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") + "</ul>" +
+      '<p class="km-note">' + esc(t.ad_disclosure || "") + "</p>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:10px" data-km-act="back">' + esc(x("back", lang)) + "</button>";
+  }
+
+  function renderView(name, ctx, lang) {
+    switch (name) {
+      case "signup": return viewSignup(ctx, lang);
+      case "done": return viewDone(ctx, lang);
+      case "find": return viewFind(ctx, lang);
+      case "findSent":
+        return viewMessage(x("find_sent_title", lang), ctx.message || UI(lang).magic_sent || "", lang);
+      case "coupon": return viewCoupon(ctx, lang);
+      case "couponDone": return viewCouponDone(ctx, lang);
+      case "privacy": return viewPrivacy(ctx, lang);
+      case "terms": return viewTerms(ctx, lang);
+      default: return viewMessage("korenart.kr", "", lang);
+    }
+  }
+
+  /* ------------------------------------------------ actions */
+  function ctxFromEl(el) {
+    var pi = pathInfo();
+    var slug = el.getAttribute("data-km-slug") || "";
+    if (!slug && (pi.type === "reader" || pi.type === "product")) slug = pi.slug;
+    var lang = currentLang();
+    var title = "";
+    if (slug) {
+      var h1 = document.querySelector(".pdone__body h1, main h1, h1");
+      if (pi.type === "product" && pi.slug === slug && h1) title = (h1.textContent || "").trim();
+      if (!title) title = bookTitleOf(slug, lang);
+    }
+    var ctx = { slug: slug, bookTitle: title, lang: lang };
+    if (pi.type === "reader") ctx.onUnlocked = readerApplied;
+    return ctx;
+  }
+  function bookTitleOf(slug, lang) {
+    var lists = [D.books.redeem[lang] || [], D.books.redeem.ko || []];
+    for (var i = 0; i < lists.length; i++) {
+      for (var j = 0; j < lists[i].length; j++) if (lists[i][j].s === slug) return lists[i][j].t || "";
+    }
+    return "";
+  }
+  function isFreeReaderSlug(slug) {
+    if (/^free-/.test(slug)) return true;
+    var langs = ["ko", "en", "ja", "zh"];
+    for (var i = 0; i < langs.length; i++) if ((D.books.free[langs[i]] || []).indexOf(slug) >= 0) return true;
+    try {
+      var fb = (window.MONETIZE && window.MONETIZE.freeBooks) || [];
+      if (fb.indexOf(slug) >= 0) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function doSignupSubmit() {
+    var lang = modalLang();
+    var errEl = document.getElementById("km-su-err");
+    var email = (($("#km-su-email") || {}).value || "").trim();
+    var selLang = (($("#km-su-lang") || {}).value || lang);
+    var ref = (($("#km-su-ref") || {}).value || "").trim().toUpperCase();
+    var interests = $$("#km-su-interests .km-chip[aria-pressed='true']").map(function (b) { return b.getAttribute("data-km-interest"); });
+    var consNews = !!($("#km-su-news") && $("#km-su-news").checked);
+    var consPriv = !!($("#km-su-priv") && $("#km-su-priv").checked);
+    function err(msg) { if (errEl) errEl.textContent = msg; }
+    err("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(x("need_email", lang)); var em = $("#km-su-email"); if (em) { em.setAttribute("aria-invalid", "true"); em.focus(); } return; }
+    if (!interests.length) { err(x("need_interests", lang)); return; }
+    if (!consNews || !consPriv) {
+      err(x("need_consents", lang));
+      var wn = $("#km-su-news-wrap"), wp = $("#km-su-priv-wrap");
+      if (wn) wn.setAttribute("aria-invalid", consNews ? "false" : "true");
+      if (wp) wp.setAttribute("aria-invalid", consPriv ? "false" : "true");
+      return;
+    }
+    var btn = $("#km-su-submit");
+    if (!hasApi()) { err(x("service_pending", lang)); return; }
+    if (btn) { btn.disabled = true; btn.textContent = UI(modalLang()).submitting || "…"; }
+    var payload = { email: email, lang: selLang, interests: interests, consent_newsletter: true, consent_privacy: true };
+    if (ref) payload.referred_by = ref;
+    apiPost("signup", payload).then(function (data) {
+      if (btn) { btn.disabled = false; btn.textContent = UI(modalLang()).submit_signup || ""; }
+      if (data && data.token) setSession(data.token, data.member);
+      lsDel(K.ref);
+      state.modalCtx = { lang: normLang(selLang), slug: state.modalCtx.slug || "", bookTitle: state.modalCtx.bookTitle || "", signupData: data };
+      state.modalView = "done";
+      ensureLegal(normLang(selLang));
+      renderModal();
+      prepareModalFocus();
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; btn.textContent = UI(modalLang()).submit_signup || ""; }
+      err(errText(e, lang));
+      if (e && e.code === "EMAIL_EXISTS") {
+        var box = $("#km-su-err");
+        if (box && !document.getElementById("km-su-find")) {
+          var b = document.createElement("button");
+          b.type = "button"; b.id = "km-su-find"; b.className = "km-link km-center";
+          b.setAttribute("data-km-act", "find"); b.setAttribute("data-km-email", email);
+          b.textContent = UI(lang).magic_cta || "";
+          box.parentNode.insertBefore(b, box.nextSibling);
+        }
+      }
+      if (e && (e.code === "INVALID_EMAIL")) { var em2 = $("#km-su-email"); if (em2) em2.setAttribute("aria-invalid", "true"); }
+      if (e && e.code === "CONSENT_REQUIRED") {
+        var wn2 = $("#km-su-news-wrap"), wp2 = $("#km-su-priv-wrap");
+        if (wn2 && !consNews) wn2.setAttribute("aria-invalid", "true");
+        if (wp2 && !consPriv) wp2.setAttribute("aria-invalid", "true");
+      }
+      if (e && e.code === "INVALID_INTERESTS") err(x("need_interests", lang));
+    });
+  }
+
+  function doFindSubmit(inline) {
+    var lang = modalLang();
+    var emailInput = inline ? $("#km-mp-find-email") : $("#km-find-email");
+    var errBox = inline ? $("#km-mp-find-err") : $("#km-find-err");
+    var email = ((emailInput || {}).value || "").trim();
+    function err(msg) { if (errBox) errBox.textContent = msg; }
+    err("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(x("need_email", lang)); return; }
+    if (!hasApi()) { err(x("service_pending", lang)); return; }
+    var btn = inline ? $("#km-mp-find-submit") : $("#km-find-submit");
+    if (btn) { btn.disabled = true; btn.textContent = UI(lang).magic_working || "…"; }
+    apiPost("request_magic_link", { email: email, lang: lang }).then(function (data) {
+      if (inline) {
+        var box = document.getElementById("km-mp-find-done");
+        if (box) box.innerHTML = '<p class="km-ok">' + esc((data && data.message) || UI(lang).magic_sent || "") + "</p>";
+        if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
+      } else {
+        state.modalCtx = { lang: lang, message: (data && data.message) || UI(lang).magic_sent || "" };
+        state.modalView = "findSent";
+        renderModal();
+      }
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
+      err(errText(e, lang));
+    });
+  }
+
+  function doCouponApply(inline) {
+    var lang = modalLang();
+    var ctx = state.modalCtx || {};
+    var codeInput = inline ? $("#km-mp-code") : $("#km-coupon-code");
+    var errBox = inline ? $("#km-mp-err") : $("#km-coupon-err");
+    var code = ((codeInput && codeInput.value) || "").trim().toUpperCase().replace(/\s+/g, "");
+    var slug = inline ? (($("#km-mp-book") || {}).value || "") : ctx.slug;
+    function err(msg) { if (errBox) errBox.textContent = msg; }
+    err("");
+    if (!code || code.replace(/[^A-Z0-9]/g, "").length < 8) {
+      err(x("need_coupon", lang));
+      if (codeInput) { codeInput.setAttribute("aria-invalid", "true"); codeInput.focus(); }
+      return;
+    }
+    if (!slug) { err(x("coupon_need_book", lang)); return; }
+    if (!hasApi()) { err(x("service_pending", lang)); return; }
+    var btn = inline ? $("[data-km-act='mp-coupon-apply']") : $("#km-coupon-apply");
+    if (btn) { btn.disabled = true; btn.textContent = x("coupon_working", lang); }
+    apiPost("redeem_coupon", { coupon_code: code, slug: slug }).then(function (data) {
+      if (btn) { btn.disabled = false; btn.textContent = x("coupon_apply", lang); }
+      if (!data || data.unlocked_slug !== slug) { err(errText({ code: "SERVER_ERROR" }, lang)); return; }
+      lsDel(K.coupon);
+      if (state.token && data.member) setSession(state.token, data.member);
+      else if (data.member && !state.token) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
+      if (inline) {
+        renderMemberPage();
+        var done = document.getElementById("km-mp-coupon-done");
+        if (done) {
+          done.innerHTML = '<p class="km-ok">' + esc(x("coupon_success", lang)) + "</p>" +
+            '<a class="km-btn km-btn--green km-btn--block" href="' + esc(data.reader_url || ("/read/" + slug + "/")) + '">' + esc(x("open_book", lang)) + "</a>" +
+            '<p class="km-note">' + esc(data.ad_supported === false ? "" : (UI(lang).credit_reader_ad_note || "")) + "</p>";
+        }
+        toast(x("coupon_success", lang), 4200);
+      } else if (typeof ctx.onUnlocked === "function") {
+        closeModal();
+        ctx.onUnlocked(data);
+      } else {
+        state.modalCtx = { lang: lang, slug: slug, result: data };
+        state.modalView = "couponDone";
+        renderModal();
+        prepareModalFocus();
+      }
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; btn.textContent = x("coupon_apply", lang); }
+      err(errText(e, lang));
+      if (e && (e.code === "INVALID_COUPON" || e.code === "COUPON_USED")) {
+        if (codeInput) { codeInput.setAttribute("aria-invalid", "true"); codeInput.focus(); }
+      }
+    });
+  }
+
+  function doRedeem(el) {
+    var lang = currentLang();
+    var ui = UI(lang);
+    var slug = el.getAttribute("data-km-slug") || pathInfo().slug || "";
+    if (!slug) return;
+    if (!isLoggedIn()) { openModal("signup", ctxFromEl(el)); return; }
+    if (!hasApi()) { toast(x("service_pending", lang)); return; }
+    var ok = true;
+    try { ok = window.confirm(ui.redeem_confirm || ""); } catch (e) { ok = true; }
+    if (!ok) return;
+    el.disabled = true;
+    apiPost("redeem", { token: state.token, slug: slug }).then(function (data) {
+      el.disabled = false;
+      if (data && data.member) setSession(state.token, data.member);
+      var ctx = state.modalCtx || {};
+      var pi = pathInfo();
+      if (pi.type === "reader" || typeof ctx.onUnlocked === "function") {
+        if (state.modalOpen) closeModal();
+        var onU = (pi.type === "reader") ? readerApplied : ctx.onUnlocked;
+        onU(data);
+      } else if (data && data.reader_url) {
+        location.href = data.reader_url;
+      }
+    }).catch(function (e) {
+      el.disabled = false;
+      toast(errText(e, lang), 4800);
+      if (e && e.code === "ALREADY_UNLOCKED") {
+        var url = "/read/" + slug + "/";
+        if (pathInfo().type !== "reader") location.href = url; else readerApplied({ unlocked_slug: slug, ad_supported: true });
+      }
+      if (e && (e.code === "INVALID_TOKEN" || e.code === "TOKEN_EXPIRED")) { clearSession(); openModal("find", { lang: lang }); }
+    });
+  }
+
+  function doLogout() {
+    var token = state.token;
+    if (token && hasApi()) { apiPost("logout", { token: token }).catch(function () {}); }
+    clearSession();
+    if (pathInfo().type === "member") renderMemberPage();
+  }
+
+  /* ------------------------------------------------ nav */
+  function navHtml(lang) {
+    var ui = UI(lang);
+    if (isLoggedIn()) {
+      var credits = Number(state.member.free_credits) || 0;
+      return '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
+        '<span class="km-credit" data-km-credit="1">🎟 ' + credits + "</span>" +
+        '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="logout">' + esc(ui.nav_logout || "로그아웃") + "</button>";
+    }
+    return '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
+  }
+  function mountNav() {
+    var pi = pathInfo();
+    if (pi.type === "member") return;
+    var old = document.getElementById("km-nav");
+    var host = null;
+    var selectors = [".topbar__inner", ".topin", ".topbar", "header.nav .nav-right", ".site-header .wrap", ".site-header", "header.nav", "header.site-header"];
+    for (var i = 0; i < selectors.length && !host; i++) {
+      var cand = document.querySelector(selectors[i]);
+      if (cand && cand.closest && cand.closest(".km-overlay")) continue;
+      if (cand) host = cand;
+    }
+    if (!host) return;
+    if (!old) {
+      old = document.createElement("span");
+      old.id = "km-nav"; old.className = "km-nav";
+    }
+    old.innerHTML = navHtml(currentLang());
+    if (host.classList) host.classList.add("km-nav-host");
+    if (host !== old.parentNode) host.appendChild(old);
+  }
+
+  /* ------------------------------------------------ banner (main pages) */
+  function mountBanner() {
+    if (document.getElementById("km-banner")) return;
+    var host = document.querySelector("header.topbar") || document.querySelector("header.site-header") || document.querySelector("header");
+    var sec = document.createElement("section");
+    sec.id = "km-banner"; sec.className = "km-banner";
+    sec.setAttribute("aria-label", UI(currentLang()).signup_title || "");
+    sec.innerHTML = '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>';
+    if (host && host.parentNode) host.parentNode.insertBefore(sec, host.nextSibling);
+    else {
+      var main = document.querySelector("main") || document.body;
+      main.insertBefore(sec, main.firstChild);
+    }
+    updateBannerText();
+  }
+  function updateBannerText() {
+    var b = document.getElementById("km-banner");
+    if (!b) return;
+    var lang = currentLang();
+    b.querySelector(".km-banner__t").textContent = bannerFor(lang);
+    b.setAttribute("aria-label", UI(lang).signup_title || "");
+    b.querySelector(".km-banner__in").setAttribute("data-lang", lang);
+  }
+
+  /* ------------------------------------------------ product page box */
+  function parseProductLd() {
+    var out = {};
+    $$('script[type="application/ld+json"]').forEach(function (s) {
+      try {
+        var d = JSON.parse(s.textContent || "{}");
+        if (!d) return;
+        var offs = d.offers;
+        if (offs) {
+          var arr = Array.isArray(offs) ? offs : [offs];
+          arr.forEach(function (o) {
+            if (o && o.price != null && out.price == null) {
+              out.price = Number(o.price);
+              out.cur = o.priceCurrency || "";
+            }
+          });
+        }
+      } catch (e) {}
+    });
+    return out;
+  }
+  function bookFlags(slug, lang) {
+    var free = (D.books.free[lang] || []).indexOf(slug) >= 0;
+    var red = (D.books.redeem[lang] || []).some(function (x) { return x.s === slug; });
+    var known = free || red;
+    if (!known) {
+      var hasReader = !!document.querySelector('a[href*="/read/' + slug + '/"]');
+      var ld = parseProductLd();
+      if (ld.price === 0) free = true;
+      if (!free && hasReader) red = true;
+    }
+    return { free: free, redeemable: red && !free };
+  }
+  function mountProduct() {
+    if (document.getElementById("km-pd")) return;
+    var pi = pathInfo();
+    var fl = bookFlags(pi.slug, pi.lang);
+    if (!fl.redeemable) return;
+    var body = document.querySelector(".pdone__body");
+    if (!body) return;
+    var box = document.createElement("section");
+    box.id = "km-pd"; box.className = "km-pd";
+    var firstSec = body.querySelector(".section");
+    if (firstSec && firstSec.parentNode) firstSec.parentNode.insertBefore(box, firstSec);
+    else body.appendChild(box);
+    renderProductBox();
+  }
+  function renderProductBox() {
+    var box = document.getElementById("km-pd");
+    if (!box) return;
+    var pi = pathInfo();
+    var lang = currentLang();
+    var ui = UI(lang);
+    if (state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0 && isLoggedIn()) {
+      box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
+        '<p class="km-pd__line">' + esc(ui.reader_unlocked || "") + "</p>" +
+        '<a class="km-btn km-btn--green" href="/read/' + esc(pi.slug) + '/">' + esc(x("open_book", lang)) + "</a>";
+      return;
+    }
+    var h = '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>" +
+      '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>";
+    if (isLoggedIn()) {
+      var credits = Number(state.member.free_credits) || 0;
+      if (credits >= 1) {
+        h += '<p class="km-pd__line">' + esc(ui.credits_label || "") + " " + credits + esc(ui.credits_unit || "") + "</p>";
+        h += '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--green" data-km-act="redeem" data-km-slug="' + esc(pi.slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>" +
+          '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button></div>";
+      } else {
+        h += '<p class="km-pd__state">' + esc(ui.no_credits_hint || "") + "</p>";
+        h += '<div class="km-pd__btns">' +
+          '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button>" +
+          '<button type="button" class="km-btn km-btn--ghost" data-km-act="share">' + esc(x("share", lang)) + "</button></div>";
+      }
+    } else {
+      h += '<div class="km-pd__btns">' +
+        '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button>" +
+        '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(ui.reader_member_cta || "") + "</button>" +
+        '<button type="button" class="km-btn km-btn--ghost" data-km-act="find">' + esc(ui.reader_find || "") + "</button></div>";
+    }
+    h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
+    box.innerHTML = h;
+  }
+
+  /* ------------------------------------------------ reader gate + access */
+  function renderGate(el) {
+    if (!el) return;
+    var slug = el.getAttribute("data-km-slug") || "";
+    var lang = normalizeGateLang(htmlLang());
+    var ui = UI(lang);
+    var h = '<div class="km-gate">' +
+      '<p class="km-gate__tg">' + esc(bannerFor(lang)) + "</p>";
+    if (isLoggedIn()) {
+      var unlocked = (state.member.unlocked_slugs || []).indexOf(slug) >= 0 || (state.access && state.access.unlocked === true && state.readerSlug === slug);
+      var credits = Number(state.member.free_credits) || 0;
+      if (unlocked) {
+        h += '<button type="button" class="km-btn km-btn--green" data-km-act="gate-reader" data-km-slug="' + esc(slug) + '">✅ ' + esc(ui.reader_unlocked || ui.unlocked_badge || "") + "</button>";
+      } else if (credits >= 1) {
+        h += '<button type="button" class="km-btn km-btn--green" data-km-act="redeem" data-km-slug="' + esc(slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>";
+      } else {
+        h += '<p class="km-gate__hint">' + esc(ui.no_credits_hint || "") + "</p>";
+        h += '<button type="button" class="km-btn km-btn--ghost" data-km-act="share">' + esc(x("share", lang)) + "</button>";
+      }
+    }
+    h += '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(slug) + '">' + esc(x("coupon_cta", lang)) + "</button>";
+    if (!isLoggedIn()) {
+      h += '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(slug) + '">' + esc(ui.reader_member_cta || "") + "</button>";
+      h += '<button type="button" class="km-link" data-km-act="find">' + esc(ui.reader_find || "") + "</button>";
+    }
+    h += '<p class="km-gate__note">' + esc(ui.coupon_email_notice || "") + "</p></div>";
+    el.innerHTML = h;
+  }
+  function normalizeGateLang(l) {
+    l = String(l || "").toLowerCase();
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("ja") === 0) return "ja";
+    if (l.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+  function mountGate(el, opts) {
+    if (!el) return;
+    opts = opts || {};
+    el.setAttribute("data-km-gate", "1");
+    if (opts.slug) el.setAttribute("data-km-slug", opts.slug);
+    renderGate(el);
+  }
+  function refreshGates() {
+    $$("[data-km-gate]").forEach(function (el) { renderGate(el); });
+  }
+  function patchGateDom() {
+    var gm = document.getElementById("mz-gate-member");
+    if (!gm) return;
+    var pi = pathInfo();
+    var slug = pi.slug || state.readerSlug || "";
+    if (!gm.getAttribute("data-km-slug") && slug) gm.setAttribute("data-km-slug", slug);
+    if (gm.getAttribute("data-km-gate") !== "1" || !gm.firstChild) {
+      gm.setAttribute("data-km-gate", "1");
+      if (slug) gm.setAttribute("data-km-slug", slug);
+      renderGate(gm);
+    }
+  }
+
+  function readerApplied(data) {
+    var lang = normalizeGateLang(htmlLang());
+    var ui = UI(lang);
+    window.__kmReaderUnlocked = true;
+    var ad = !(data && data.ad_supported === false);
+    window.__kmReaderAdSupported = ad;
+    state.access = Object.assign({}, state.access || {}, { unlocked: true, ad_supported: ad, unlocked_slug: data && data.unlocked_slug });
+    if (window.KorenartGate && typeof window.KorenartGate.unlock === "function") {
+      try { window.KorenartGate.unlock(ad); } catch (e) {}
+    }
+    var msg = (data && data.unlocked_slug) ? x("coupon_success", lang) : (ui.reader_unlocked || "");
+    if (ad && ui.credit_reader_ad_note) msg += " " + ui.credit_reader_ad_note;
+    toast(msg, 6000);
+    refreshGates();
+  }
+
+  function bootReader(pi) {
+    state.readerSlug = pi.slug;
+    var lang = normalizeGateLang(htmlLang());
+    if (isFreeReaderSlug(pi.slug)) return;
+    patchGateDom();
+    if (!hasApi()) return;
+    var params = { slug: pi.slug };
+    if (state.token) params.token = state.token;
+    apiJsonp("access", params).then(function (data) {
+      state.access = data;
+      window.__kmReaderAccess = data;
+      if (data && data.unlocked === true) {
+        window.__kmReaderUnlocked = true;
+        window.__kmReaderAdSupported = data.ad_supported !== false;
+        try {
+          if (window.KorenartGate && typeof window.KorenartGate.unlock === "function") {
+            window.KorenartGate.unlock(data.ad_supported !== false);
+          }
+        } catch (e) {}
+        refreshGates();
+      } else if (data && (data.reason === "invalid_token" || data.reason === "token_expired")) {
+        clearSession();
+        refreshGates();
+      }
+      if (data && typeof data.credits === "number" && state.member) {
+        state.member.free_credits = data.credits;
+        lsSet(K.member, JSON.stringify(state.member));
+        mountNav();
+        refreshGates();
+      }
+    }).catch(function () {});
+  }
+
+  /* ------------------------------------------------ member page (/store/member/) */
+  function bookSelectHtml(blang, lang, id) {
+    var list = (D.books.redeem[blang] || D.books.redeem[lang] || []).slice();
+    list.sort(function (a, b) { return String(a.t).localeCompare(String(b.t)); });
+    var opts = list.map(function (b) { return '<option value="' + esc(b.s) + '">' + esc(b.t) + "</option>"; }).join("");
+    return '<select id="' + id + '" class="km-select">' + opts + "</select>";
+  }
+  function viewFindInline(lang) {
+    var ui = UI(lang);
+    return '<section class="km-mcard">' +
+      '<h2 class="km-title" style="font-size:18px">' + esc(ui.magic_title || "") + "</h2>" +
+      '<p class="km-sub">' + esc(ui.magic_subtitle || "") + "</p>" +
+      '<label class="km-label" for="km-mp-find-email">' + esc(ui.magic_email_label || "") + "</label>" +
+      '<input id="km-mp-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '">' +
+      '<p class="km-err" id="km-mp-find-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-mp-find-submit" data-km-act="find-submit-inline">' + esc(ui.magic_button || "") + "</button>" +
+      '<div id="km-mp-find-done"></div>' +
+      "</section>";
+  }
+
+  function renderMemberPage() {
+    var root = document.getElementById("km-member-app");
+    if (!root) return;
+    var lang = state.memberLang || htmlLang();
+    var ui = UI(lang);
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
+    $$("[data-km-mplang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", normLang(b.getAttribute("data-km-mplang")) === lang ? "true" : "false");
+    });
+    var h = "";
+    if (state.magicError === "expired") {
+      h += '<div class="km-mcard"><p class="km-err" role="alert">' + esc(ui.magic_expired || "") + "</p></div>";
+    }
+    if (!isLoggedIn()) {
+      h += '<h1>' + esc(ui.member_title || "") + "</h1>";
+      h += '<p class="km-lede">' + esc(bannerFor(lang)) + "</p>";
+      h += viewFindInline(lang);
+      h += '<section class="km-mcard"><p class="km-sub">' + esc(ui.signup_subtitle || "") + "</p>" +
+        '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="signup">' + esc(ui.signup_cta || "") + "</button></section>";
+      root.innerHTML = h;
+      return;
+    }
+    var m = state.member;
+    h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
+    h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
+    h += '<section class="km-mcard"><h2>' + esc(ui.credits_label || "") + "</h2>" +
+      '<div class="km-mstat"><b>' + (Number(m.free_credits) || 0) + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>" +
+      '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>" +
+      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
+    h += '<section class="km-mcard">' + referralCardHtml(m, lang) + "</section>";
+    h += '<section class="km-mcard"><h2>' + esc(x("coupon_title", lang)) + "</h2>" +
+      '<label class="km-label" for="km-mp-code">' + esc(x("coupon_label", lang)) + "</label>" +
+      '<input id="km-mp-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(lsGet(K.coupon) || "") + '">' +
+      '<label class="km-label" for="km-mp-book">' + esc(x("coupon_pick", lang)) + "</label>" +
+      bookSelectHtml(m.lang || lang, lang, "km-mp-book") +
+      '<p class="km-err" id="km-mp-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="mp-coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
+      '<div id="km-mp-coupon-done"></div>' +
+      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
+
+    var ud = m.unlocked_details || [];
+    h += '<section class="km-mcard"><h2>' + esc(ui.unlocked_title || "") + "</h2>";
+    if (!ud.length) h += '<p class="km-note">' + esc(ui.no_unlocked || "") + "</p>";
+    else {
+      ud.forEach(function (b) {
+        h += '<div class="km-mbook">' + (b.cover_url ? '<img loading="lazy" src="' + esc(b.cover_url) + '" alt="">' : "") +
+          '<div class="km-mbook__b"><b>' + esc(b.title || b.slug) + '</b><small>' + esc(ui.unlocked_badge || "") + "</small></div>" +
+          '<a class="km-btn km-btn--green km-btn--sm" href="' + esc(b.reader_url || ("/read/" + b.slug + "/")) + '">' + esc(x("open_book", lang)) + "</a></div>";
+      });
+    }
+    h += "</section>";
+
+    h += '<section class="km-mcard"><h2>' + esc(ui.interests_label || "") + "</h2>" +
+      '<div class="km-chips" id="km-mp-interests">' + interestChipsHtml(m.interests || [], lang) + "</div>" +
+      '<p class="km-hint">' + esc(ui.interests_hint || "") + "</p>" +
+      '<button type="button" class="km-btn km-btn--green km-btn--sm" data-km-act="mp-save-interests">' + esc(x("save", lang)) + "</button></section>";
+
+    h += '<section class="km-mcard"><h2>' + esc(x("newsletter_title", lang)) + "</h2>" +
+      '<label class="km-check"><input type="checkbox" id="km-mp-news"' + (m.consent_newsletter ? " checked" : "") + "><span>" + esc((T(lang).consent_newsletter || {}).label || "") + "</span></label></section>";
+
+    h += '<section class="km-mcard"><div class="km-links"><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + '</button><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + "</button></div></section>";
+    root.innerHTML = h;
+    var nw = document.getElementById("km-mp-news");
+    if (nw) nw.addEventListener("change", onNewsletterToggle);
+  }
+
+  function onNewsletterToggle(e) {
+    var cb = e.target;
+    if (!cb || cb.id !== "km-mp-news") return;
+    var lang = modalLang();
+    var want = !!cb.checked;
+    if (!hasApi() || !state.token) { cb.checked = !want; toast(x("service_pending", lang)); return; }
+    cb.disabled = true;
+    apiPost(want ? "subscribe_newsletter" : "unsubscribe", { token: state.token }).then(function (d) {
+      cb.disabled = false;
+      if (d && d.member) { state.member = d.member; lsSet(K.member, JSON.stringify(d.member)); }
+      else if (state.member) { state.member.consent_newsletter = want; lsSet(K.member, JSON.stringify(state.member)); }
+      toast(want ? (UI(lang).newsletter_on || "ON") : (UI(lang).newsletter_off || "OFF"));
+    }).catch(function (err) {
+      cb.disabled = false; cb.checked = !want;
+      toast(errText(err, lang), 4200);
+    });
+  }
+
+  function memberSaveInterests() {
+    var lang = modalLang();
+    var interests = $$("#km-mp-interests .km-chip[aria-pressed='true']").map(function (b) { return b.getAttribute("data-km-interest"); });
+    if (!interests.length) { toast(x("need_interests", lang)); return; }
+    if (!hasApi() || !state.token) { toast(x("service_pending", lang)); return; }
+    apiPost("update_interests", { token: state.token, interests: interests, lang: state.member && state.member.lang }).then(function (d) {
+      if (d && d.member) { state.member = d.member; lsSet(K.member, JSON.stringify(d.member)); }
+      setSession(state.token, state.member);
+      toast(UI(lang).saved || "OK");
+    }).catch(function (err) { toast(errText(err, lang), 4200); });
+  }
+
+  /* 매직 링크·쿠폰 URL 파라미터 정리 */
+  function removeUrlParam(name) {
+    try {
+      var u = new URL(location.href);
+      if (!u.searchParams.has(name)) return;
+      u.searchParams.delete(name);
+      history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "") + u.hash);
+    } catch (e) {}
+  }
+
+  function bootMemberPage() {
+    var root = document.getElementById("km-member-app");
+    if (root) {
+      $$("[data-km-mplang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.memberLang = normLang(b.getAttribute("data-km-mplang"));
+          try {
+            var u = new URL(location.href);
+            u.searchParams.set("lang", state.memberLang);
+            history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString());
+          } catch (e) {}
+          renderMemberPage();
+        });
+      });
+    }
+    var sp = new URLSearchParams(location.search);
+    var mplang = sp.get("lang");
+    state.memberLang = mplang ? normLang(mplang) : htmlLang();
+    var cp = sp.get("coupon");
+    if (cp) { lsSet(K.coupon, String(cp).trim().toUpperCase()); removeUrlParam("coupon"); }
+    var magic = sp.get("magic");
+    if (magic) {
+      removeUrlParam("magic");
+      if (!hasApi()) { state.magicError = "offline"; renderMemberPage(); return; }
+      apiPost("magic", { m: magic }).then(function (data) {
+        if (data && data.token) setSession(data.token, data.member);
+        renderMemberPage();
+      }).catch(function (err) {
+        state.magicError = (err && err.code === "INVALID_MAGIC") ? "expired" : "error";
+        renderMemberPage();
+      });
+      return;
+    }
+    if (state.token) {
+      if (!hasApi()) { renderMemberPage(); return; }
+      apiPost("me", { token: state.token }).then(function (data) {
+        if (data && data.member) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
+        renderMemberPage();
+      }).catch(function (err) {
+        if (err && (err.code === "TOKEN_EXPIRED" || err.code === "INVALID_TOKEN")) clearSession();
+        renderMemberPage();
+      });
+      return;
+    }
+    renderMemberPage();
+  }
+
+  /* ------------------------------------------------ delegated clicks */
+  function onClick(e) {
+    var t = e.target;
+    var el = t && t.closest ? t.closest("[data-km-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-km-act");
+    if (!act) return;
+
+    if (act === "close") { e.preventDefault(); closeModal(); return; }
+    if (act === "back") { e.preventDefault(); state.modalView = state.modalBack || "signup"; state.modalBack = ""; renderModal(); return; }
+    if (act === "interest") {
+      e.preventDefault();
+      var on = el.getAttribute("aria-pressed") === "true";
+      el.setAttribute("aria-pressed", on ? "false" : "true");
+      return;
+    }
+    if (act === "signup") {
+      e.preventDefault();
+      if (state.modalOpen && (state.modalView === "privacy" || state.modalView === "terms")) state.modalBack = "signup";
+      var c = ctxFromEl(el);
+      c.ref = getRef();
+      openModal("signup", c);
+      return;
+    }
+    if (act === "find") {
+      e.preventDefault();
+      openModal("find", { lang: currentLang(), email: el.getAttribute("data-km-email") || "" });
+      return;
+    }
+    if (act === "coupon") {
+      e.preventDefault();
+      openModal("coupon", ctxFromEl(el));
+      return;
+    }
+    if (act === "signup-submit") { e.preventDefault(); doSignupSubmit(); return; }
+    if (act === "find-submit") { e.preventDefault(); doFindSubmit(false); return; }
+    if (act === "find-submit-inline") { e.preventDefault(); doFindSubmit(true); return; }
+    if (act === "coupon-apply") { e.preventDefault(); doCouponApply(false); return; }
+    if (act === "mp-coupon-apply") { e.preventDefault(); doCouponApply(true); return; }
+    if (act === "redeem") { e.preventDefault(); doRedeem(el); return; }
+    if (act === "gate-reader") { e.preventDefault(); readerApplied({ ad_supported: true }); return; }
+    if (act === "logout") { e.preventDefault(); doLogout(); return; }
+    if (act === "copy") {
+      e.preventDefault();
+      var txt = el.getAttribute("data-km-copy") || "";
+      copyText(txt, function () { toast(el.getAttribute("data-km-copied") || UI(currentLang()).copied || "copied"); });
+      return;
+    }
+    if (act === "share") { e.preventDefault(); shareMember(modalLang()); return; }
+    if (act === "privacy" || act === "terms") {
+      e.preventDefault();
+      state.modalBack = state.modalOpen ? (state.modalView || "signup") : "";
+      state.modalView = act;
+      state.modalOpen = true;
+      ensureOverlay();
+      overlay.hidden = false;
+      ensureLegal(modalLang());
+      renderModal();
+      return;
+    }
+    if (act === "mp-save-interests") { e.preventDefault(); memberSaveInterests(); return; }
+  }
+
+  /* ------------------------------------------------ boot */
+  function refreshLang() {
+    updateBannerText();
+    mountNav();
+    renderProductBox();
+    refreshGates();
+  }
+
+  function boot() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var ref = sp.get("ref");
+      if (ref) setRef(ref);
+    } catch (e) {}
+
+    var pi = pathInfo();
+    ensureOverlay();
+    document.addEventListener("click", onClick);
+
+    if (pi.type === "member") {
+      bootMemberPage();
+      return;
+    }
+    mountNav();
+    if (pi.type === "main") mountBanner();
+    if (pi.type === "product") mountProduct();
+    if (pi.type === "reader") bootReader(pi);
+
+    document.addEventListener("km:member", function () {
+      mountNav();
+      renderProductBox();
+      refreshGates();
+    });
+    document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
+
+    /* 토큰은 있는데 캐시가 없으면 me로 복구 */
+    if (state.token && !state.member && hasApi()) {
+      apiPost("me", { token: state.token }).then(function (d) {
+        if (d && d.member) setSession(state.token, d.member);
+      }).catch(function (err) {
+        if (err && (err.code === "TOKEN_EXPIRED" || err.code === "INVALID_TOKEN")) clearSession();
+      });
+    }
+  }
+
+  /* 공개 API */
+  window.KorenartMember = {
+    openSignup: function (ctx) { openModal("signup", Object.assign({ ref: getRef() }, ctx || {})); },
+    openCoupon: function (slug, ctx) { openModal("coupon", Object.assign({ slug: slug || "", lang: currentLang() }, ctx || {})); },
+    openFind: function (ctx) { openModal("find", Object.assign({ lang: currentLang() }, ctx || {})); },
+    close: closeModal,
+    mountGate: mountGate,
+    refreshGates: refreshGates,
+    getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
+    setSession: setSession,
+    clearSession: clearSession,
+    apiBase: apiBase,
+    hasApi: hasApi,
+    version: D.version
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

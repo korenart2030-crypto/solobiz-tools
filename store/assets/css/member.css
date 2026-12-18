@@ -1,0 +1,126 @@
+/* ============================================================
+   korenart.kr — 📩 이메일 무료 등록 · 무료 열람권 쿠폰 · 회원 화면 스타일 (member.css)
+   기존 웹스토어 톤: paper #FBF8F0 · ink #15170F · green #12574A · gold #B58420
+   ============================================================ */
+.km-banner{background:linear-gradient(90deg,#0F2A24 0%,#12574A 52%,#1E6B57 100%);border-bottom:1px solid rgba(255,255,255,.12)}
+.km-banner__in{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:var(--page,1120px);margin:0 auto;padding:11px 18px;border:0;background:transparent;color:#FFF6DC;font:inherit;font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;cursor:pointer;text-align:center}
+.km-banner__in:hover{color:#fff}
+.km-banner__t{word-break:keep-all}
+.km-banner__go{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#F1D9A2;color:#2B2208;font-size:13px;font-weight:900}
+.km-banner__in:hover .km-banner__go{background:#FFE9AE}
+@media (max-width:640px){.km-banner__in{font-size:12.4px;padding:9px 12px;gap:6px}.km-banner__go{width:20px;height:20px;font-size:11px}}
+
+.km-nav{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:8px;max-width:100%}
+.km-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #12574A;background:#12574A;color:#F4F9F5;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.8px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
+.km-navbtn:hover{filter:brightness(1.08)}
+.km-navbtn--ghost{background:transparent;color:#12574A}
+.km-navbtn--ghost:hover{background:#E6EFEA}
+.km-navbtn--me{background:#F1D9A2;border-color:#D8B768;color:#2B2208}
+.km-credit{display:inline-grid;place-items:center;border:1px solid #D8B768;background:#FFF7E0;color:#5A4409;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:900;white-space:nowrap}
+@media (max-width:640px){.km-navbtn{padding:6px 9px;font-size:11.6px}.km-nav{margin-left:4px}}
+@media (max-width:720px){
+  .topbar__inner.km-nav-host,.site-header .wrap.km-nav-host{flex-wrap:wrap;row-gap:6px}
+  .topbar__inner.km-nav-host .km-nav{margin-left:auto}
+  .topbar.km-nav-host,.topin.km-nav-host,header.nav .nav-right.km-nav-host{flex-wrap:wrap;row-gap:6px;row-gap:6px}
+  .km-nav.km-nav--wrap{flex-basis:100%;justify-content:flex-end}
+}
+
+.km-pd{margin:18px 0 6px;padding:16px 18px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF8E6,#FFFDF6);box-shadow:0 10px 26px -22px rgba(21,23,15,.6)}
+.km-pd__h{margin:0 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:#15170F}
+.km-pd__tg{margin:0 0 4px;font-size:13.2px;font-weight:800;line-height:1.55;color:#7A4E0C;word-break:keep-all}
+.km-pd__line{margin:0 0 10px;font-size:12.8px;line-height:1.55;color:#5B5548}
+.km-pd__btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.km-pd .km-note{margin-top:8px}
+.km-pd__state{margin:8px 0 0;font-size:13px;font-weight:800;color:#12574A}
+
+.km-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #12574A;background:#12574A;color:#F4F9F5;border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;font-weight:900;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center}
+.km-btn:hover{filter:brightness(1.07)}
+.km-btn:disabled{opacity:.55;cursor:progress}
+.km-btn--gold{background:#B58420;border-color:#B58420;color:#FFF9E8}
+.km-btn--green{background:#12574A;border-color:#12574A;color:#F4F9F5}
+.km-btn--ghost{background:#FFFDF6;border-color:#CFC6AE;color:#15170F}
+.km-btn--ghost:hover{background:#fff}
+.km-btn--block{display:flex;width:100%}
+.km-btn--sm{padding:8px 12px;font-size:12.8px;border-radius:10px}
+.km-link{display:inline-block;margin:8px auto 0;border:0;background:transparent;padding:2px 4px;font:inherit;font-size:12.8px;font-weight:800;color:#12574A;text-decoration:underline;cursor:pointer}
+.km-center{display:block;text-align:center}
+.km-note{margin:8px 0 0;font-size:11.8px;line-height:1.55;color:#6B6558;word-break:keep-all}
+.km-hint{margin:2px 0 8px;font-size:12px;color:#6B6558;line-height:1.5}
+.km-err{min-height:16px;margin:6px 0 2px;font-size:12.4px;font-weight:800;color:#B3261E;line-height:1.45}
+.km-ok{margin:6px 0 2px;font-size:12.8px;font-weight:800;color:#12574A;line-height:1.5}
+
+.km-overlay{position:fixed;inset:0;z-index:99995;display:flex;align-items:flex-start;justify-content:center;padding:max(18px,4vh) 12px 24px;background:rgba(12,22,18,.62);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.km-overlay[hidden]{display:none!important}
+.km-dialog{position:relative;width:100%;max-width:470px;box-sizing:border-box;background:#FFFDF6;border:1px solid #E2DAC7;border-radius:20px;padding:24px 22px 20px;color:#15170F;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Microsoft YaHei",sans-serif;text-align:left}
+.km-x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:#4B4638;font-size:22px;line-height:1;cursor:pointer}
+.km-x:hover{background:rgba(128,120,105,.14)}
+.km-title{margin:0 0 8px;padding-right:26px;font-size:20px;line-height:1.3;font-weight:900;letter-spacing:-.02em;color:#141A24;word-break:keep-all}
+.km-sub{margin:0 0 12px;font-size:13.2px;line-height:1.6;color:#5B5548;word-break:keep-all}
+.km-tagbox{margin:0 0 14px;padding:10px 12px;border:1px solid #E7C99A;border-radius:12px;background:#FFF5DE;font-size:12.9px;font-weight:800;line-height:1.55;color:#7A4E0C;word-break:keep-all}
+.km-label{display:block;margin:12px 0 5px;font-size:12.6px;font-weight:800;color:#3A3A32}
+.km-input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1.5px solid #D5CCB6;border-radius:11px;background:#fff;font:inherit;font-size:15px;color:#15170F}
+.km-input:focus{outline:none;border-color:#12574A;box-shadow:0 0 0 3px rgba(18,87,74,.14)}
+.km-input--code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.km-input[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.km-select{width:100%;box-sizing:border-box;min-height:46px;padding:9px 10px;border:1.5px solid #D5CCB6;border-radius:11px;background:#fff;font:inherit;font-size:14px;color:#15170F}
+.km-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
+.km-chip{border:1.5px solid #D5CCB6;background:#fff;color:#3A3A32;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer;line-height:1.2}
+.km-chip[aria-pressed="true"]{background:#12574A;border-color:#12574A;color:#F4F9F5}
+.km-check{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;font-size:12.3px;line-height:1.55;color:#3A3A32;cursor:pointer}
+.km-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#12574A}
+.km-check[aria-invalid="true"]{color:#B3261E}
+.km-links{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;font-size:12px}
+.km-links button{border:0;background:transparent;padding:0;font:inherit;font-weight:800;color:#12574A;text-decoration:underline;cursor:pointer}
+.km-divider{height:1px;margin:14px 0 12px;background:repeating-linear-gradient(90deg,#CFC6AE 0 4px,transparent 4px 8px)}
+.km-code{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px;padding:10px 12px;border:1.5px dashed #B58420;border-radius:12px;background:#FFF8E6}
+.km-code b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;letter-spacing:.08em;color:#15170F;word-break:break-all}
+.km-code span{font-size:12.6px;color:#3A3A32;word-break:break-all;line-height:1.4}
+.km-copy{flex:none;border:1px solid #CFC6AE;background:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;color:#12574A;cursor:pointer}
+.km-copy:hover{background:#F4F0E4}
+.km-list{margin:8px 0 0;padding-left:18px;font-size:12.6px;line-height:1.65;color:#3A3A32}
+.km-privacy{max-height:52vh;overflow:auto;padding-right:4px}
+.km-privacy h3{margin:14px 0 4px;font-size:13.6px;font-weight:900;color:#141A24}
+.km-privacy p{margin:0 0 6px;font-size:12.3px;line-height:1.6;color:#3A3A32;word-break:keep-all}
+.km-book{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#F4F0E4;font-size:12.6px;line-height:1.45;color:#3A3A32}
+.km-book b{color:#15170F}
+
+/* 유료 리더 10% 잠금 모달 안 회원 블록 */
+.mz-gate__member{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(128,120,105,.45)}
+.km-gate{display:block}
+.km-gate__tg{margin:0 0 9px;font-size:12.4px;font-weight:800;line-height:1.55;color:#6B4A0B;word-break:keep-all}
+.km-gate__hint{margin:0 0 8px;font-size:12.3px;line-height:1.5;color:#5B5548}
+.km-gate__note{margin:8px 0 0;font-size:11.4px;line-height:1.5;color:#6B6558}
+.km-gate .km-btn{width:100%;margin:0 0 8px;font-size:13.4px;padding:10px 12px}
+.km-gate .km-link{display:block;text-align:center;margin:2px auto 0}
+
+.km-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:99999;max-width:min(92vw,520px);padding:11px 16px;border-radius:14px;background:#0F2A24;color:#F7F2E4;font-size:13px;font-weight:800;line-height:1.5;box-shadow:0 16px 40px -18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.km-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 회원 화면 (/store/member/) */
+.km-mp{padding:26px 0 60px;min-height:56vh;background:#FBF8F0}
+.km-mp__wrap{max-width:840px;margin:0 auto;padding:0 18px}
+.km-mp h1{font-size:clamp(22px,3.6vw,30px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.25}
+.km-mp .km-lede{margin:0 0 18px;color:#5B5548;font-size:13.6px;line-height:1.6}
+.km-mcard{background:#FFFDF6;border:1px solid #E2DAC7;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(21,23,15,.04),0 10px 26px -22px rgba(21,23,15,.5)}
+.km-mcard h2{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;line-height:1.35}
+.km-mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.km-mstat{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px}
+.km-mstat b{font-size:32px;font-weight:900;color:#12574A;line-height:1.1}
+.km-mstat span{font-size:13px;font-weight:800;color:#5B5548}
+.km-mbook{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #EFE8D6}
+.km-mbook:first-child{border-top:0}
+.km-mbook img{width:46px;height:66px;object-fit:cover;border-radius:6px;flex:none;background:#EFE8D6}
+.km-mbook__b{flex:1;min-width:0}
+.km-mbook__b b{display:block;font-size:13.2px;line-height:1.4}
+.km-mbook__b small{display:block;color:#12574A;font-weight:800;font-size:11.6px}
+.km-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#E6EFEA;color:#12574A;margin-left:4px}
+.km-mlangs{display:flex;gap:4px}
+.km-mlangs button{border:1px solid var(--line,#E2DAC7);background:#FBF8F0;color:#15170F;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.km-mlangs button[aria-pressed="true"]{background:#15170F;border-color:#15170F;color:#FFF8E7}
+@media (max-width:640px){
+  .km-dialog{padding:20px 15px 16px;border-radius:16px}
+  .km-title{font-size:18px}
+  .km-banner__t{word-break:normal}
+  .km-pd{padding:13px 13px}
+  .km-btn{font-size:13.2px;padding:10px 12px}
+}

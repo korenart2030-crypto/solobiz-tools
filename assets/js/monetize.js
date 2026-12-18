@@ -1075,6 +1075,7 @@
   var CHECKOUT = null;
   var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
                observer: null, panelObserver: null, afterClose: null, onUnlock: null, initY: 0 };
+  var MZ_READY = false;   /* monetize 초기화 완료 여부 (회원 열람권 해제가 먼저 도착할 수 있다) */
 
   var GATE_TXT = {
     ko: {
@@ -1230,7 +1231,9 @@
       '<div class="mz-gate__row"><input id="mz-gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
       '<button type="button" class="mz-gate__ok"></button></div>' +
       '<p class="mz-gate__err" role="alert"></p>' +
-      '</div></div>';
+      '</div>' +
+      '<div class="mz-gate__member" id="mz-gate-member"></div>' +
+      '</div>';
     document.body.appendChild(g);
   }
 
@@ -1260,6 +1263,17 @@
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
+    /* 📩 이메일 무료 등록 · 무료 열람권 쿠폰 (member.js) — 게이트 모달 안에 연결 */
+    var mslot = g.querySelector("#mz-gate-member");
+    if (mslot && window.KorenartMember && window.KorenartMember.mountGate) {
+      try {
+        window.KorenartMember.mountGate(mslot, {
+          slug: (info && info.slug) || C.slug,
+          lang: normalizeLang(C.lang),
+          onUnlocked: function (data) { applyMemberUnlock(data && data.ad_supported !== false); }
+        });
+      } catch (e) {}
+    }
   }
 
   function openGate() {
@@ -1320,6 +1334,37 @@
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
     if (GATE.onUnlock) { try { GATE.onUnlock(); } catch (e) {} }
   }
+
+  /* ---------- 회원 무료 열람권(쿠폰)으로 잠금 해제됨 — 전체 공개 + 광고 포함 리더 모드 ----------
+     · 관리자 구매 코드(korenart_unlock_v1 · UNLOCK_CODES)와는 완전히 별개다. 그 로직은 건드리지 않는다.
+     · ad_supported:true(무료 열람권·쿠폰으로 연 책)면 무료 책과 같은 "광고 포함 리더 모드"로 전환한다. */
+  function enableAdSupportedMode() {
+    if (C.free) return;
+    C.free = true;
+    C.adsAllowed = true;
+    var rf = document.querySelector(".mz-readflag");
+    if (rf && rf.parentNode) rf.parentNode.removeChild(rf);
+    mountReaderFlag();
+    mountAds();
+    mountPickleTop();
+    initFreeBookAds();
+  }
+  function applyMemberUnlock(adSupported) {
+    GATE.unlocked = true;
+    if (GATE.active) unlockAndRefresh();
+    else if (document.getElementById("mz-gate")) closeGate();
+    if (adSupported === true) {
+      if (!MZ_READY) { C.free = true; C.adsAllowed = true; return; }
+      enableAdSupportedMode();
+    }
+  }
+  window.KorenartGate = {
+    unlock: function (adSupported) { try { applyMemberUnlock(adSupported !== false); } catch (e) {} },
+    isActive: function () { return !!GATE.active; },
+    isUnlocked: function () { return !!GATE.unlocked; },
+    open: function () { try { openGate(); } catch (e) {} },
+    context: function () { return { page: C.page, slug: C.slug, lang: C.lang, free: !!C.free }; }
+  };
 
   function previewLimit(total) {
     if (total <= 2) return total;
@@ -1952,14 +1997,21 @@
     units = units.filter(function (u, i, arr) { return arr.indexOf(u) === i && !(u.parentElement && u.parentElement.closest("section.sec, section.ch")); });
     if (units.length >= 3) {
       var hosts = [];
+      var fhIdx = 0;
       units.forEach(function (u, i) {
         if (i > 0 && i % every === 0) {
           var h = text("div", "mz-freead");
           h.setAttribute("data-mz-free-ad", "1");
           if (u.parentNode) u.parentNode.insertBefore(h, u.nextSibling);
           hosts.push(h);
-          freeAdUnit(h);
-          h.setAttribute("data-mz-ad-reason", "interval");
+          var n = fhIdx++;
+          if (n === 0) {
+            /* 첫 자리는 아래 onScroll()가 즉시 채운다 */
+            h.setAttribute("data-mz-ad-reason", "interval");
+          } else {
+            /* 여러 자리를 한꺼번에 push하면 AdSense가 중복 요청 오류를 내므로 자리마다 살짝 시차를 둔다 */
+            setTimeout(function () { freeAdUnit(h); h.setAttribute("data-mz-ad-reason", "interval"); }, 260 * n);
+          }
         }
       });
       /* 스크롤로 단위 경계를 지날 때마다 가장 가까운 광고 자리를 새로 카운팅 */
@@ -1994,6 +2046,13 @@
   function initGate() {
     if (C.page !== "read") return;
     if (C.free || /^free-/.test(C.slug)) return;   /* 무료 책은 잠그지 않는다 — 전체 공개 */
+    /* 회원 열람권(쿠폰)으로 이미 열린 책이면 게이트를 세우지 않는다 — 전체 공개 + 광고 포함 리더 모드 */
+    if (window.__kmReaderUnlocked === true) {
+      GATE.active = true; GATE.unlocked = true;
+      if (window.__kmReaderAdSupported !== false) { C.free = true; C.adsAllowed = true; }
+      bindGateDom(); loadCheckout();
+      return;
+    }
     /* URL 파라미터 해제: ?unlock=KORENART2027 / ALLACCESS-83-2027 / ?vip=1 */
     var q = qs.get("unlock");
     var vip = qs.get("vip");
@@ -2028,6 +2087,12 @@
       mountShare();
       initGate();
       initFreeBookAds();
+      MZ_READY = true;
+      /* 회원 열람권 해제가 초기화보다 먼저 도착한 경우(광고 포함 모드 플래그만 세워 둔 상태) 후처리 */
+      if (window.__kmReaderUnlocked === true && GATE.active) {
+        GATE.unlocked = true;
+        if (window.__kmReaderAdSupported !== false && C.page === "read" && !C.free) enableAdSupportedMode();
+      }
     } catch (e) { if (window.console && console.warn) console.warn("monetize:", e); }
   });
 })();

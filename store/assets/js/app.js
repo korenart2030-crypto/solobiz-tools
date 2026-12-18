@@ -25,16 +25,16 @@
     }
   };
 
-  var TAB_ORDER = ["all", "deal", "cert", "money", "kit", "book", "fairy", "free"];
+  var TAB_ORDER = ["all", "deal", "cert", "money", "kit", "book", "comic", "fairy", "free"];
   var TABS = {
     kr: { all: "전체", deal: "🔥 특가/입문(990원~)", cert: "자격증/수험", money: "재테크/세금/법률",
-          kit: "실무/사업 키트", book: "전자책/만화", fairy: "동화/어학", free: "무료 체험", unit: "종" },
+          kit: "실무/사업 키트", book: "전자책", comic: "만화(웹툰)", fairy: "동화/어학", free: "무료 체험", unit: "종" },
     en: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep", money: "Money · tax · law",
-          kit: "Business tool kits", book: "E-books & comics", fairy: "Tales & languages", free: "Free samples", unit: " titles" },
+          kit: "Business tool kits", book: "E-books", comic: "Comics & Webtoons", fairy: "Tales & languages", free: "Free samples", unit: " titles" },
     jp: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
-          kit: "実務・事業キット", book: "電子書籍・マンガ", fairy: "童話・語学", free: "無料お試し", unit: "点" },
+          kit: "実務・事業キット", book: "電子書籍", comic: "漫画・ウェブトゥーン", fairy: "童話・語学", free: "無料お試し", unit: "点" },
     cn: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
-          kit: "實務·事業工具包", book: "電子書·漫畫", fairy: "童話·外語", free: "免費試讀", unit: " 件" }
+          kit: "實務·事業工具包", book: "電子書", comic: "漫畫（條漫）", fairy: "童話·外語", free: "免費試讀", unit: " 件" }
   };
   var STATIC_POOL = { ko: [], en: [], ja: [], zh: [] };
   var staticReady = false;
@@ -108,6 +108,7 @@
   function currentStatic() { return STATIC_POOL[LANG_SEG2[state.lang]] || []; }
   function tabsOfProduct(p) {
     if (p.tabs && p.tabs.length) return p.tabs;
+    if (p.cat === "comic") return ["comic"];
     if (p.cat === "free") return ["free"];
     if (p.cat === "kit" || p.cat === "hitkit") return ["kit"];
     if (p.cat === "fairy" || p.cat === "conv") return ["fairy"];

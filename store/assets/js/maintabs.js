@@ -7,34 +7,34 @@
 (function () {
   "use strict";
 
-  var ORDER = ["all", "deal", "cert", "money", "kit", "book", "fairy", "free"];
+  var ORDER = ["all", "deal", "cert", "money", "kit", "book", "comic", "fairy", "free"];
 
   var L = {
     ko: {
       tabs: { all: "전체", deal: "🔥 특가/입문(990원~)", cert: "자격증/수험", money: "재테크/세금/법률",
-              kit: "실무/사업 키트", book: "전자책/만화", fairy: "동화/어학", free: "무료 체험" },
+              kit: "실무/사업 키트", book: "전자책", comic: "만화(웹툰)", fairy: "동화/어학", free: "무료 체험" },
       unit: "종",
       result: function (q, n) { return "‘" + q + "’ 검색 결과 " + n + "종"; },
       nores: "조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요."
     },
     en: {
       tabs: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep",
-              money: "Money · tax · law", kit: "Business tool kits", book: "E-books & comics",
-              fairy: "Tales & languages", free: "Free samples" },
+              money: "Money · tax · law", kit: "Business tool kits", book: "E-books",
+              comic: "Comics & Webtoons", fairy: "Tales & languages", free: "Free samples" },
       unit: " titles",
       result: function (q, n) { return "“" + q + "” — " + n + " titles"; },
       nores: "No matching titles. Try another word or category."
     },
     ja: {
       tabs: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
-              kit: "実務・事業キット", book: "電子書籍・マンガ", fairy: "童話・語学", free: "無料お試し" },
+              kit: "実務・事業キット", book: "電子書籍", comic: "漫画・ウェブトゥーン", fairy: "童話・語学", free: "無料お試し" },
       unit: "点",
       result: function (q, n) { return "「" + q + "」の検索結果 " + n + "点"; },
       nores: "条件に合う商品がありません。別の言葉や分類でお試しください。"
     },
     zh: {
       tabs: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
-              kit: "實務·事業工具包", book: "電子書·漫畫", fairy: "童話·外語", free: "免費試讀" },
+              kit: "實務·事業工具包", book: "電子書", comic: "漫畫（條漫）", fairy: "童話·外語", free: "免費試讀" },
       unit: "件",
       result: function (q, n) { return "“" + q + "” 搜尋結果 " + n + " 件"; },
       nores: "沒有符合條件的商品，換個詞或分類試試。"
@@ -46,6 +46,7 @@
     career: "fairy", lang: "fairy", toeic: "fairy", ncs: "fairy", langjob: "fairy", conv: "fairy",
     biz: "book", hitbook: "book", new: "book", ebook: "book", ebooks: "book", book: "book", books: "book",
     health: "book", hobby: "book", life: "book",
+    comic: "comic", comics: "comic", webtoon: "comic", webtoons: "comic", manga: "comic", cartoon: "comic",
     kit: "kit", hitkit: "kit", "new-kit": "kit",
     fairy: "fairy", fairytale: "fairy", audio: "fairy",
     free: "free", sample: "free", samples: "free"

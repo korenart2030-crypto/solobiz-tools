@@ -34,6 +34,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/ko/"/>
   </url>
+  <url><loc>https://korenart.kr/store/member/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/member/"/>
+  </url>
   <url><loc>https://korenart.kr/store/p/ko/bizcalc-kit.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/p/ko/bizcalc-kit.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/p/en/bizcalc-kit.html"/>
