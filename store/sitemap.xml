@@ -2810,5 +2810,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/ai-prompt-engineering-2027.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/en/ai-prompt-engineering-2027.html"/>
   </url>
+  <url><loc>https://korenart.kr/store/guides/zh/tw-etf-dividend-tax-2027.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/tw-etf-dividend-tax-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/tw-etf-dividend-tax-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/zh/tw-labor-pension-tax-2027.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/tw-labor-pension-tax-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/tw-labor-pension-tax-2027.html"/>
+  </url>
   <!-- guides:end -->
 </urlset>
