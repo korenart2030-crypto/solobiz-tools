@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Tax lien and foreclosure ROI calculator — statutory interest, penalty per six months, redemption premium, the Florida 5% floor, and deed maximum allowable offer from ARV and repairs, with net profit and annualized return.">
+<title>ROI &amp; MAO Calculator — US Tax Lien and Foreclosure</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:2.4rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ position:relative;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.58em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.06em;margin:.25em 0 .1em;line-height:1.3}
+header p{margin:0;font-size:.7em;color:#CDE0D8}
+.tabs{display:flex;gap:.3em;overflow-x:auto;padding:.6rem .8rem .1rem;background:var(--paper);
+ position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule)}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.76em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .95em;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:740px;margin:0 auto;padding:.9rem .85rem 5.5rem}
+section{display:none}
+section.on{display:block}
+h2{font-size:.96em;color:var(--forest);margin:.5em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.2em 0 .4em;border-left:4px solid var(--amber);padding-left:.5em}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;align-items:center;gap:.5em;margin:.5em 0;flex-wrap:wrap}
+.field label{font-size:.8em;font-weight:700;min-width:8.4em}
+.field .sub{font-size:.68em;color:var(--muted);font-weight:600;flex:0 0 auto}
+input[type=number],input[type=text],input[type=date],select{font:inherit;font-size:.88em;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);min-width:0;width:9.2em}
+input[type=number]{text-align:right}
+input[type=text]{width:100%;max-width:22em}
+input[type=date]{width:auto}
+select{width:auto;max-width:100%}
+.radio{display:flex;gap:.4em;flex-wrap:wrap}
+.radio button{font:inherit;font-size:.8em;font-weight:800;padding:.5em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.radio button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85em .95em;margin:.6em 0}
+.badge{display:inline-block;font-size:.6em;font-weight:800;padding:.16em .5em;border-radius:99px;
+ background:var(--amber2);color:var(--amber);vertical-align:middle;margin-left:.3em}
+.badge.g{background:var(--teal2);color:var(--teal)}
+.badge.r{background:var(--danger2);color:var(--danger)}
+.result{background:linear-gradient(157deg,#0E3A36,#185B52);color:#F6F0E2;border-radius:14px;padding:.95em 1em;margin:.9em 0}
+.result .row{display:flex;justify-content:space-between;gap:.8em;font-size:.82em;padding:.24em 0;
+ border-bottom:1px solid rgba(255,255,255,.14)}
+.result .row:last-child{border-bottom:none}
+.result .row span:first-child{color:#CFE0D8}
+.result .big{font-size:1.12em;font-weight:900;color:#F2BE79}
+.result .verdict{font-size:.92em;font-weight:900;margin-top:.5em}
+.ok{color:#9FE0C8}.no{color:#F3B4A1}
+.big-out{font-size:1.45em;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums}
+.unit{font-size:.68em;color:var(--muted);font-weight:700}
+.note{font-size:.7em;color:var(--muted);line-height:1.6;border-top:1px solid var(--rule);padding-top:.7em;margin-top:1em}
+.warn{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.74em;line-height:1.55;margin:.6em 0}
+.tipbox{background:var(--teal2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.74em;line-height:1.55;margin:.7em 0}
+.wlist{margin:.5em 0 0;padding-left:1.1em;font-size:.76em;line-height:1.6}
+.wlist li{margin:.3em 0}
+.btns{display:flex;gap:.5em;margin:.9em 0 .3em;flex-wrap:wrap}
+.btns button{flex:1;min-width:8em;font:inherit;font-size:.82em;font-weight:800;padding:.7em;border-radius:12px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.btns button.pri{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+footer{font-size:.7em;color:var(--muted);text-align:center;padding:1.4em .9em 2.4em;line-height:1.7}
+.check{display:flex;gap:.65em;align-items:flex-start;padding:.55em .2em;border-bottom:1px dotted var(--rule)}
+.check input{width:1.15em;height:1.15em;margin:.15em 0 0;flex:0 0 auto;accent-color:#0E3A36}
+.check label{font-size:.82em;line-height:1.45;font-weight:600}
+.check textarea{font:inherit;font-size:.74em;width:100%;min-height:2.4em;margin-top:.35em;padding:.4em .5em;
+ border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.check .body{flex:1;min-width:0}
+.progress{height:.55em;background:var(--rule);border-radius:99px;overflow:hidden;margin:.5em 0 .2em}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.pcount{font-size:.8em;font-weight:800;color:var(--forest)}
+@media(min-width:760px){:root{--fs:17px}main{max-width:860px}}
+@media print{
+ header,.tabs,.btns,.progress{display:none}
+ section{display:block!important;page-break-before:always}
+ body{font-size:11pt;padding:0}
+ .result{background:#fff;color:#15201E;border:1px solid #999}
+ .result .row span:first-child{color:#444}
+ .result .big{color:#0E3A36}
+ .check{border-bottom:1px solid #ccc}
+ input,textarea{border:none!important;background:transparent!important}
+}
+
+.split{display:grid;grid-template-columns:1fr;gap:.2em}
+@media(min-width:700px){.split{grid-template-columns:1fr 1fr;gap:.2em 1em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">US TAX LIEN &amp; FORECLOSURE KIT · OFFLINE</div>
+  <h1>ROI &amp; MAO Calculator</h1>
+  <p>Works without internet · figures checked December 18, 2026</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="lien">Lien yield</button>
+  <button data-tab="mao">Deed / MAO</button>
+  <button data-tab="how">How it computes</button>
+</div>
+<main>
+
+<section class="on" id="lien">
+  <h2>1. The certificate</h2>
+  <p class="hint">Return type decides the formula: Florida and Arizona pay annual interest; Illinois pays a penalty every six months; Texas and Georgia pay a premium on the purchase price.</p>
+  <div class="field"><label>Return type</label>
+    <select id="mode">
+      <option value="annual">Annual interest (FL, AZ, OH, NJ…)</option>
+      <option value="semiannual">Penalty per 6 months (IL)</option>
+      <option value="premium">Redemption premium (TX, GA)</option>
+    </select>
+  </div>
+  <div class="field"><label id="lblFace">Face amount</label><input type="number" id="lien" value="2400" step="100" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label id="lblRate">Rate (annual %)</label><input type="number" id="rate" value="0.25" step="0.05" inputmode="decimal"> <span class="sub" id="rateUnit">% a year</span></div>
+  <div class="field" id="rowRate2"><label>Each later year (%)</label><input type="number" id="rate2" value="10" step="1" inputmode="decimal"> <span class="sub">added per year</span></div>
+  <div class="field"><label>Months held</label><input type="number" id="months" value="5" step="1" inputmode="numeric"> <span class="sub">months</span></div>
+  <div class="field"><label>Fees paid</label><input type="number" id="fees" value="65" step="5" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label>Subsequent taxes</label><input type="number" id="subtax" value="0" step="100" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label>Florida 5% floor</label>
+    <div class="radio" id="floorBtns">
+      <button data-f="0">No floor</button>
+      <button data-f="5" class="on">5% minimum</button>
+    </div>
+  </div>
+  <div class="field"><label>Load an example</label><select id="caseSel"><option value="">— choose —</option></select></div>
+  <div class="btns"><button class="pri" id="calc">Calculate</button><button id="reset">Reset</button></div>
+
+  <div class="result" id="out"></div>
+  <div id="warns"></div>
+  <div class="tipbox"><b>The rules</b> — annual: face × rate × months ÷ 12. Six-month penalty: face × rate × periods (a part period counts). Premium: face × (first-year rate + later-year rate × additional years; Texas caps at year two). The 5% floor applies to the face amount, never to a 0% bid. Fees are treated as unrecovered.</div>
+  <div class="warn"><b>Conservative by design</b> — counties return part of your fees at redemption and some add them to the redemption amount. The tool assumes none come back. Always compare with the county's redemption statement.</div>
+</section>
+
+<section id="mao">
+  <h2>1. The property</h2>
+  <p class="hint">ARV is after-repair value from sold comparables. Repairs should include a contingency — the tool adds none for you.</p>
+  <div class="field"><label>ARV</label><input type="number" id="arv" value="220000" step="1000" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label>Repair cost</label><input type="number" id="repair" value="30000" step="500" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label>Bid / purchase</label><input type="number" id="bid" value="118000" step="1000" inputmode="decimal"> <span class="sub">USD</span></div>
+  <div class="field"><label>Purchase costs</label><input type="number" id="buyCost" value="4200" step="100" inputmode="decimal"> <span class="sub">title, attorney, fees</span></div>
+  <div class="field"><label>Holding months</label><input type="number" id="holdMonths" value="6" step="1" inputmode="numeric"></div>
+  <div class="field"><label>Holding per month</label><input type="number" id="holdCost" value="480" step="20" inputmode="decimal"> <span class="sub">per month</span></div>
+  <div class="field"><label>Selling costs (%)</label><input type="number" id="sellCost" value="7" step="0.5" inputmode="decimal"> <span class="sub">of ARV</span></div>
+  <div class="field"><label>Target profit (%)</label><input type="number" id="target" value="20" step="1" inputmode="decimal"> <span class="sub">of ARV</span></div>
+
+  <h2>2. The same bid as a certificate</h2>
+  <p class="hint">Optional cross-check: if this amount were a lien certificate instead of a purchase, what would it earn?</p>
+  <div class="field"><label>Statutory rate (%)</label><input type="number" id="xRate" value="16" step="0.25" inputmode="decimal"></div>
+  <div class="field"><label>Months to redemption</label><input type="number" id="xMonths" value="24" step="1" inputmode="numeric"></div>
+
+  <div class="btns"><button class="pri" id="calcMao">Calculate</button><button id="resetMao">Reset</button></div>
+
+  <div class="result" id="outMao"></div>
+  <h3>Line by line</h3>
+  <div id="maoLines"></div>
+  <div class="tipbox"><b>The 70% rule</b> — MAO = 70% of ARV − repairs. The 30% withheld covers selling costs, holding time and the profit that survives one wrong input. Adjust the percentage, not the discipline: 65% in a falling market, 75% only after you have seen the interior and cleared title.</div>
+  <div class="warn"><b>What this does not know</b> — what you cannot see: foundation, sewer, mould, a code lien, a tenant. Add a line for it before you bid, and keep the number under your written maximum.</div>
+</section>
+
+<section id="how">
+  <h2>How the numbers are computed</h2>
+  <h3>Lien yield</h3>
+  <div class="card"><p><b>Annual interest</b> — interest = face × rate ÷ 100 × months ÷ 12. Subsequent taxes earn the same rate from the midpoint of the hold. If the 5% floor is on and the bid rate is above zero, interest = the greater of the bid interest and 5% of the face amount.</p></div>
+  <div class="card"><p><b>Penalty per six months (Illinois)</b> — interest = face × rate ÷ 100 × periods, where periods = months ÷ 6 rounded up. Subsequent taxes earn a fixed 12% a year from the midpoint.</p></div>
+  <div class="card"><p><b>Redemption premium (Texas, Georgia)</b> — interest = face × (first-year rate + later-year rate × (years − 1)) ÷ 100, years rounded up. Texas is capped at year two; Georgia adds 10 points each year.</p></div>
+  <div class="card"><p><b>Return measures</b> — invested = face + subsequent taxes + fees. Net = interest − fees. ROI = net ÷ invested. Annualized = ROI × 12 ÷ months. Effective annual rate = interest ÷ face × 12 ÷ months.</p></div>
+  <h3>Deed / MAO</h3>
+  <div class="card"><p><b>MAO</b> = 0.70 × ARV − repairs. <b>All-in</b> = bid + purchase costs + repairs + holding. <b>Selling</b> = ARV × selling %. <b>Net</b> = ARV − all-in − selling. <b>ROI</b> = net ÷ all-in. <b>Annualized</b> = ROI × 12 ÷ months held.</p></div>
+  <div class="card"><p><b>Break-even bid</b> = ARV − selling − repairs − holding − purchase costs. <b>Max bid for a target margin</b> = break-even bid − ARV × target %.</p></div>
+  <div class="note">Nothing you type leaves this device: the values are stored in this browser's local storage only. Clear them with the Reset button, or by clearing site data.</div>
+</section>
+
+</main>
+<footer>© 2026 KORENART PRESS · Reference date December 18, 2026 · Educational tool, not legal or investment advice</footer>
+<script>
+const DATA = {"cases": [{"name": "Case 1 — Florida certificate, redeemed in month 5", "mode": "annual", "lien": 2400, "rate": 0.25, "rate2": 0, "floor": 5.0, "months": 5, "fees": 65, "subtax": 0, "arv": 0, "repair": 0, "bid": 0, "buy_cost": 0, "hold": 0, "hold_cost": 0, "sell_cost": 0}, {"name": "Case 2 — Arizona 16% lien, foreclosed at year 3", "mode": "annual", "lien": 4200, "rate": 16.0, "rate2": 0, "floor": 0, "months": 38, "fees": 90, "subtax": 1800, "arv": 0, "repair": 0, "bid": 0, "buy_cost": 0, "hold": 0, "hold_cost": 0, "sell_cost": 0}, {"name": "Case 3 — Illinois 9% penalty, redeemed at 18 months", "mode": "semiannual", "lien": 5800, "rate": 9.0, "rate2": 0, "floor": 0, "months": 18, "fees": 120, "subtax": 0, "arv": 0, "repair": 0, "bid": 0, "buy_cost": 0, "hold": 0, "hold_cost": 0, "sell_cost": 0}, {"name": "Case 4 — Texas tax deed, homestead redeemed in year 2", "mode": "premium", "lien": 40150, "rate": 25.0, "rate2": 25.0, "floor": 0, "months": 18, "fees": 0, "subtax": 0, "arv": 0, "repair": 0, "bid": 0, "buy_cost": 0, "hold": 0, "hold_cost": 0, "sell_cost": 0}, {"name": "Case 5 — Georgia tax deed, barred and flipped", "mode": "premium", "lien": 26500, "rate": 20.0, "rate2": 10.0, "floor": 0, "months": 14, "fees": 0, "subtax": 0, "arv": 0, "repair": 0, "bid": 0, "buy_cost": 0, "hold": 0, "hold_cost": 0, "sell_cost": 0}]};
+(function(){
+  const $=s=>document.querySelector(s);
+  const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+  const usd=n=>{const a=Math.abs(n);const d=(a>0&&a<10)?2:0;
+    return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});};
+  const pct=n=>(Math.round(n*10)/10).toFixed(1)+'%';
+  const KEY='us_taxlien_tools_v1';
+  const st={mode:'annual',lien:2400,rate:0.25,rate2:10,months:5,fees:65,subtax:0,floor:5,
+            arv:220000,repair:30000,bid:118000,buyCost:4200,holdMonths:6,holdCost:480,
+            sellCost:7,target:20,xRate:16,xMonths:24};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  function lien(o){
+    const mode=o.mode||'annual';
+    const lien=num(o.lien), rate=num(o.rate), rate2=num(o.rate2), months=num(o.months),
+          fees=num(o.fees), subtax=num(o.subtax), floorPct=num(o.floor), maxYear=num(o.maxYear||99);
+    const principal=lien+subtax;
+    let interestFace=0, interestSub=0, periods=0;
+    if(mode==='semiannual'){
+      periods=months>0?Math.ceil(months/6):0;
+      interestFace=lien*rate/100*periods;
+      interestSub=subtax*12/100*(months/24);
+    }else if(mode==='premium'){
+      let years=months>0?Math.ceil(months/12):0;
+      years=maxYear>0?Math.min(years,maxYear):years;
+      const p=(years>0)?(rate+rate2*(years-1)):0;
+      interestFace=lien*p/100; periods=years;
+    }else{
+      interestFace=lien*rate/100*months/12;
+      interestSub=subtax*rate/100*(months/24);
+    }
+    let interest=interestFace+interestSub, floorApplied=false;
+    if(mode==='annual'&&floorPct>0&&rate>0){
+      const fa=lien*floorPct/100;
+      if(fa>interest){interest=fa; floorApplied=true;}
+    }
+    const invested=principal+fees, net=interest-fees;
+    const roi=invested>0?net/invested*100:0;
+    const annualized=months>0?roi*12/months:0;
+    const monthly=months>0?interest/months:0;
+    let perMonth=0;
+    if(mode==='annual'){
+      perMonth=lien*rate/1200;
+      if(floorPct>0&&rate>0) perMonth=Math.max(perMonth,lien*floorPct/100/12);
+    }else if(mode==='semiannual'){
+      perMonth=lien*rate/100/6;
+    }else{
+      perMonth=months>0?interest/months:0;
+    }
+    return {mode:mode,periods:periods,principal:principal,interest:interest,
+            interest_face:interestFace,interest_sub:interestSub,floor_applied:floorApplied,
+            invested:invested,net:net,roi:roi,annualized:annualized,monthly:monthly,
+            total_return:principal+interest,
+            breakeven_months:perMonth>0?fees/perMonth:0,
+            effective_rate:(lien>0&&months>0)?(interest/lien*12/months*100):0};
+  }
+
+  function mao(o){
+    const arv=num(o.arv), repair=num(o.repair), bid=num(o.bid), buyCost=num(o.buyCost||0),
+          holdMonths=num(o.holdMonths), holdCost=num(o.holdCost||0),
+          sellCost=o.sellCost===undefined?7:num(o.sellCost), target=o.target===undefined?20:num(o.target);
+    const mao70=0.70*arv-repair;
+    const holding=holdMonths*holdCost;
+    const allIn=bid+buyCost+repair+holding;
+    const selling=arv*sellCost/100;
+    const net=arv-allIn-selling;
+    const roi=allIn>0?net/allIn*100:0;
+    const annualized=holdMonths>0?roi*12/holdMonths:0;
+    const breakeven=arv-selling-repair-holding-buyCost;
+    const maxTarget=breakeven-arv*target/100;
+    const room=mao70-bid;
+    const verdict=(bid<=mao70&&net>0)?'inside':(net>0?'thin':'over');
+    return {mao70:mao70,holding:holding,all_in:allIn,selling:selling,net:net,roi:roi,
+            annualized:annualized,breakeven_bid:breakeven,max_bid_target:maxTarget,room:room,verdict:verdict};
+  }
+
+  // ---------------------------------------------------------------- lien UI
+  const modeSel=$('#mode');
+  DATA.cases.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=c.name;$('#caseSel').appendChild(o)});
+
+  function syncMode(){
+    const m=st.mode;
+    $('#lblFace').textContent = m==='premium' ? 'Purchase price' : 'Face amount';
+    $('#lblRate').textContent = m==='annual' ? 'Rate (annual %)' : (m==='semiannual' ? 'Penalty % per 6 months' : 'First-year premium %');
+    $('#rateUnit').textContent = m==='annual' ? '% a year' : (m==='semiannual' ? '% per period' : '% of price, year 1');
+    $('#rowRate2').style.display = (m==='premium') ? 'flex' : 'none';
+    $('#floorBtns').parentElement.style.display = (m==='annual') ? 'flex' : 'none';
+  }
+  function sync(){
+    $('#lien').value=st.lien; $('#rate').value=st.rate; $('#rate2').value=st.rate2;
+    $('#months').value=st.months; $('#fees').value=st.fees; $('#subtax').value=st.subtax;
+    $('#arv').value=st.arv; $('#repair').value=st.repair; $('#bid').value=st.bid;
+    $('#buyCost').value=st.buyCost; $('#holdMonths').value=st.holdMonths; $('#holdCost').value=st.holdCost;
+    $('#sellCost').value=st.sellCost; $('#target').value=st.target;
+    $('#xRate').value=st.xRate; $('#xMonths').value=st.xMonths;
+    modeSel.value=st.mode;
+    document.querySelectorAll('#floorBtns button').forEach(b=>b.classList.toggle('on',Number(b.dataset.f)===Number(st.floor)));
+    syncMode();
+  }
+  function renderLien(){
+    const r=lien({mode:st.mode,lien:st.lien,rate:st.rate,rate2:st.rate2,months:st.months,
+                  fees:st.fees,subtax:st.subtax,floor:st.floor,maxYear:(st.mode==='premium'?(st.rate2>0?2:99):99)});
+    const good = r.net>0;
+    $('#out').innerHTML =
+      '<div class="row"><span>Return paid by the statute</span><span><b>'+usd(r.interest)+'</b>'+(r.floor_applied?' <span class="badge">5% floor</span>':'')+'</span></div>'+
+      '<div class="row"><span>of which face / subsequent taxes</span><span>'+usd(r.interest_face)+' / '+usd(r.interest_sub)+'</span></div>'+
+      '<div class="row"><span>Invested (face + sub-taxes + fees)</span><span>'+usd(r.invested)+'</span></div>'+
+      '<div class="row"><span>Net after fees</span><span>'+usd(r.net)+'</span></div>'+
+      '<div class="row big"><span>Annualized return</span><span>'+pct(r.annualized)+'</span></div>'+
+      '<div class="row"><span>Effective rate on the face amount</span><span>'+pct(r.effective_rate)+' a year</span></div>'+
+      '<div class="row"><span>Total return on capital</span><span>'+pct(r.roi)+' over '+st.months+' months</span></div>'+
+      '<div class="row"><span>Fees break even at</span><span>'+(r.breakeven_months>0?('month '+r.breakeven_months.toFixed(1)):'—')+'</span></div>'+
+      '<div class="verdict '+(good?'ok':'no')+'">'+(good?'Above water after fees':'Fees exceed the return — this is a deed play, not income')+'</div>';
+    const w=[];
+    if(st.mode==='annual'&&Number(st.floor)>0&&Number(st.rate)===0) w.push('A 0% bid forfeits the Florida floor: interest is zero until redemption, and you are funding a deed.');
+    if(st.mode==='annual'&&Number(st.rate)>0&&Number(st.rate)<2) w.push('Below 2%: the floor, not the bid, is doing the work. Check how quickly owners redeem in this county.');
+    if(st.mode==='semiannual'&&Number(st.rate)>9) w.push('Illinois caps the penalty bid at 9% per six-month period — a higher entry will not be accepted.');
+    if(st.mode==='premium'&&Number(st.months)>24) w.push('Beyond 24 months the premium is no longer statutory in Texas; check the redemption actually occurred.');
+    if(Number(st.months)<12&&Number(st.fees)>0) w.push('Short holds are fee-dominated: '+usd(Number(st.fees))+' of fees against '+usd(r.interest)+' of return.');
+    if(Number(st.lien)>0&&Number(st.subtax)>Number(st.lien)) w.push('Subsequent taxes exceed the face amount — the lien has been held for years and the reserve question matters.');
+    $('#warns').innerHTML=w.length?('<ul class="wlist">'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>'):'';
+  }
+
+  // ---------------------------------------------------------------- MAO UI
+  function renderMao(){
+    const r=mao({arv:st.arv,repair:st.repair,bid:st.bid,buyCost:st.buyCost,holdMonths:st.holdMonths,
+                 holdCost:st.holdCost,sellCost:st.sellCost,target:st.target});
+    const badge = r.verdict==='inside'?'<span class="badge g">Inside the 70% rule</span>'
+                 : r.verdict==='thin'?'<span class="badge">Thin — above MAO</span>'
+                 : '<span class="badge r">Over MAO — loss</span>';
+    $('#outMao').innerHTML =
+      '<div class="row"><span>Maximum allowable offer (70%)</span><span><b>'+usd(r.mao70)+'</b></span></div>'+
+      '<div class="row"><span>Room under MAO</span><span>'+usd(r.room)+'</span></div>'+
+      '<div class="row"><span>All-in cost</span><span>'+usd(r.all_in)+'</span></div>'+
+      '<div class="row"><span>Selling costs</span><span>'+usd(r.selling)+'</span></div>'+
+      '<div class="row"><span>Net profit</span><span>'+usd(r.net)+'</span></div>'+
+      '<div class="row big"><span>ROI / annualized</span><span>'+pct(r.roi)+' / '+pct(r.annualized)+'</span></div>'+
+      '<div class="row"><span>Break-even bid</span><span>'+usd(r.breakeven_bid)+'</span></div>'+
+      '<div class="row"><span>Max bid for '+pct(Number(st.target))+' margin</span><span>'+usd(r.max_bid_target)+'</span></div>'+
+      '<div class="verdict '+(r.verdict==='over'?'no':'ok')+'">'+(r.verdict==='inside'?'Bid only to the written maximum':(r.verdict==='thin'?'Above MAO: reduce the bid or the repairs':'Above MAO and unprofitable — pass'))+' '+badge+'</div>';
+    const xr=lien({mode:'annual',lien:st.bid,rate:st.xRate,rate2:0,months:st.xMonths,fees:0,subtax:0,floor:0});
+    $('#maoLines').innerHTML =
+      '<div class="card"><p><b>If the same '+usd(Number(st.bid))+' were a certificate</b> at '+pct(Number(st.xRate))+' for '+st.xMonths+' months: '
+      +usd(xr.interest)+' of interest, '+pct(xr.annualized)+' annualized, before fees. Compare that with the '+pct(r.annualized)+' the deed model produces on the same money.</p></div>'
+      +'<div class="calcbox" style="border:1px solid var(--rule);border-radius:12px;padding:.7em .9em;background:var(--panel)">'
+      +'<div class="calcrow" style="border-top:none">ARV '+usd(Number(st.arv))+' · repairs '+usd(Number(st.repair))+' · MAO '+usd(r.mao70)+'</div>'
+      +'<div class="calcrow">Bid '+usd(Number(st.bid))+' + purchase costs '+usd(Number(st.buyCost))+' + repairs '+usd(Number(st.repair))+' + holding '+usd(r.holding)+' = '+usd(r.all_in)+'</div>'
+      +'<div class="calcrow">ARV − all-in − selling '+usd(r.selling)+' = net '+usd(r.net)+'</div>'
+      +'<div class="calcrow">ROI '+pct(r.roi)+' × 12 ÷ '+st.holdMonths+' months = '+pct(r.annualized)+' annualized</div>'
+      +'<div class="calcrow" style="font-weight:800">Break-even bid '+usd(r.breakeven_bid)+' · max bid at '+pct(Number(st.target))+' margin '+usd(r.max_bid_target)+'</div></div>';
+  }
+
+  // ---------------------------------------------------------------- events
+  document.querySelectorAll('.tabs button').forEach(b=>{
+    b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+      document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));};
+  });
+  document.querySelectorAll('#floorBtns button').forEach(b=>{
+    b.onclick=()=>{st.floor=Number(b.dataset.f);sync();renderLien();save();};
+  });
+  modeSel.addEventListener('change',()=>{
+    st.mode=modeSel.value;
+    if(st.mode==='semiannual'){st.rate=9;st.rate2=0;st.floor=0;st.lien=5800;st.months=18;st.fees=120;}
+    if(st.mode==='premium'){st.rate=25;st.rate2=25;st.floor=0;st.lien=40150;st.months=18;st.fees=0;}
+    if(st.mode==='annual'){st.rate=0.25;st.rate2=0;st.lien=2400;st.months=5;st.fees=65;st.floor=5;}
+    sync();renderLien();save();
+  });
+  ['lien','rate','rate2','months','fees','subtax'].forEach(id=>{
+    const el=document.getElementById(id);
+    const h=()=>{st[id]=el.value;renderLien();save();};
+    el.addEventListener('input',h); el.addEventListener('change',h);
+  });
+  ['arv','repair','bid','buyCost','holdMonths','holdCost','sellCost','target','xRate','xMonths'].forEach(id=>{
+    const el=document.getElementById(id);
+    const h=()=>{st[id]=el.value;renderMao();save();};
+    el.addEventListener('input',h); el.addEventListener('change',h);
+  });
+  $('#caseSel').addEventListener('change',()=>{
+    const i=$('#caseSel').value; if(i===''){return;}
+    const c=DATA.cases[Number(i)];
+    st.mode=c.mode; st.lien=c.lien; st.rate=c.rate; st.rate2=c.rate2||0; st.months=c.months;
+    st.fees=c.fees||0; st.subtax=c.subtax||0; st.floor=c.floor||0;
+    if(c.arv){st.arv=c.arv;st.repair=c.repair;st.bid=c.bid;st.buyCost=c.buy_cost||0;
+      st.holdMonths=c.hold||0;st.holdCost=c.hold_cost||0;st.sellCost=c.sell_cost||7;}
+    sync();renderLien();renderMao();save();
+  });
+  $('#calc').onclick=renderLien;
+  $('#calcMao').onclick=renderMao;
+  $('#reset').onclick=()=>{st.mode='annual';st.lien=2400;st.rate=0.25;st.rate2=10;st.months=5;
+    st.fees=65;st.subtax=0;st.floor=5;sync();renderLien();save();};
+  $('#resetMao').onclick=()=>{st.arv=220000;st.repair=30000;st.bid=118000;st.buyCost=4200;
+    st.holdMonths=6;st.holdCost=480;st.sellCost=7;st.target=20;sync();renderMao();save();};
+  window.__calc={lien:lien,mao:mao};
+  sync();renderLien();renderMao();
+})();
+</script>
+</body>
+</html>

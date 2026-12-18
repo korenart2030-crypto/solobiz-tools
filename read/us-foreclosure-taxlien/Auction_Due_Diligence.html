@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Pre-auction due diligence checklist for US tax lien, tax deed and foreclosure purchases: twenty questions across title, money, property and process, with notes, a score and a proceed, caution or stop verdict. Saves and prints.">
+<title>Pre-Auction Due Diligence — 20-Point Checklist</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--fs:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:2.4rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ position:relative;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.58em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.06em;margin:.25em 0 .1em;line-height:1.3}
+header p{margin:0;font-size:.7em;color:#CDE0D8}
+.tabs{display:flex;gap:.3em;overflow-x:auto;padding:.6rem .8rem .1rem;background:var(--paper);
+ position:sticky;top:0;z-index:10;border-bottom:1px solid var(--rule)}
+.tabs button{flex:0 0 auto;font:inherit;font-size:.76em;font-weight:800;color:var(--ink2);background:var(--panel);
+ border:1px solid var(--rule);border-radius:999px;padding:.5em .95em;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+main{max-width:740px;margin:0 auto;padding:.9rem .85rem 5.5rem}
+section{display:none}
+section.on{display:block}
+h2{font-size:.96em;color:var(--forest);margin:.5em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.2em 0 .4em;border-left:4px solid var(--amber);padding-left:.5em}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;align-items:center;gap:.5em;margin:.5em 0;flex-wrap:wrap}
+.field label{font-size:.8em;font-weight:700;min-width:8.4em}
+.field .sub{font-size:.68em;color:var(--muted);font-weight:600;flex:0 0 auto}
+input[type=number],input[type=text],input[type=date],select{font:inherit;font-size:.88em;padding:.5em .6em;
+ border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);min-width:0;width:9.2em}
+input[type=number]{text-align:right}
+input[type=text]{width:100%;max-width:22em}
+input[type=date]{width:auto}
+select{width:auto;max-width:100%}
+.radio{display:flex;gap:.4em;flex-wrap:wrap}
+.radio button{font:inherit;font-size:.8em;font-weight:800;padding:.5em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.radio button.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85em .95em;margin:.6em 0}
+.badge{display:inline-block;font-size:.6em;font-weight:800;padding:.16em .5em;border-radius:99px;
+ background:var(--amber2);color:var(--amber);vertical-align:middle;margin-left:.3em}
+.badge.g{background:var(--teal2);color:var(--teal)}
+.badge.r{background:var(--danger2);color:var(--danger)}
+.result{background:linear-gradient(157deg,#0E3A36,#185B52);color:#F6F0E2;border-radius:14px;padding:.95em 1em;margin:.9em 0}
+.result .row{display:flex;justify-content:space-between;gap:.8em;font-size:.82em;padding:.24em 0;
+ border-bottom:1px solid rgba(255,255,255,.14)}
+.result .row:last-child{border-bottom:none}
+.result .row span:first-child{color:#CFE0D8}
+.result .big{font-size:1.12em;font-weight:900;color:#F2BE79}
+.result .verdict{font-size:.92em;font-weight:900;margin-top:.5em}
+.ok{color:#9FE0C8}.no{color:#F3B4A1}
+.big-out{font-size:1.45em;font-weight:900;color:var(--forest);font-variant-numeric:tabular-nums}
+.unit{font-size:.68em;color:var(--muted);font-weight:700}
+.note{font-size:.7em;color:var(--muted);line-height:1.6;border-top:1px solid var(--rule);padding-top:.7em;margin-top:1em}
+.warn{background:var(--danger2);border-left:4px solid var(--danger);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.74em;line-height:1.55;margin:.6em 0}
+.tipbox{background:var(--teal2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:.6em .8em;
+ font-size:.74em;line-height:1.55;margin:.7em 0}
+.wlist{margin:.5em 0 0;padding-left:1.1em;font-size:.76em;line-height:1.6}
+.wlist li{margin:.3em 0}
+.btns{display:flex;gap:.5em;margin:.9em 0 .3em;flex-wrap:wrap}
+.btns button{flex:1;min-width:8em;font:inherit;font-size:.82em;font-weight:800;padding:.7em;border-radius:12px;
+ border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.btns button.pri{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+footer{font-size:.7em;color:var(--muted);text-align:center;padding:1.4em .9em 2.4em;line-height:1.7}
+.check{display:flex;gap:.65em;align-items:flex-start;padding:.55em .2em;border-bottom:1px dotted var(--rule)}
+.check input{width:1.15em;height:1.15em;margin:.15em 0 0;flex:0 0 auto;accent-color:#0E3A36}
+.check label{font-size:.82em;line-height:1.45;font-weight:600}
+.check textarea{font:inherit;font-size:.74em;width:100%;min-height:2.4em;margin-top:.35em;padding:.4em .5em;
+ border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.check .body{flex:1;min-width:0}
+.progress{height:.55em;background:var(--rule);border-radius:99px;overflow:hidden;margin:.5em 0 .2em}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.pcount{font-size:.8em;font-weight:800;color:var(--forest)}
+@media(min-width:760px){:root{--fs:17px}main{max-width:860px}}
+@media print{
+ header,.tabs,.btns,.progress{display:none}
+ section{display:block!important;page-break-before:always}
+ body{font-size:11pt;padding:0}
+ .result{background:#fff;color:#15201E;border:1px solid #999}
+ .result .row span:first-child{color:#444}
+ .result .big{color:#0E3A36}
+ .check{border-bottom:1px solid #ccc}
+ input,textarea{border:none!important;background:transparent!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">US TAX LIEN &amp; FORECLOSURE KIT · OFFLINE</div>
+  <h1>Pre-Auction Due Diligence</h1>
+  <p>Twenty questions · four groups · saves on this device and prints</p>
+</header>
+<main>
+  <div class="card">
+    <div class="field"><label style="min-width:5.4em">Parcel</label><input type="text" id="parcel" placeholder="Address or parcel ID"></div>
+    <div class="field"><label style="min-width:5.4em">Sale date</label><input type="date" id="saleDate"></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.3em">
+      <span class="pcount" id="count">0 of 20 answered</span>
+      <span id="verdict"></span>
+    </div>
+  </div>
+
+  <h2>A · Ownership and title</h2>
+  <div id="gA"></div>
+  <h2>B · Money and liens</h2>
+  <div id="gB"></div>
+  <h2>C · Property and occupancy</h2>
+  <div id="gC"></div>
+  <h2>D · Process and paperwork</h2>
+  <div id="gD"></div>
+
+  <div class="btns">
+    <button class="pri" id="saveBtn">Save</button>
+    <button id="printBtn">Print / PDF</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+  <div class="tipbox"><b>How to use it</b> — answer each line from a document, not from memory. Eighteen or more answered is a proceed; fourteen to seventeen is a caution; below fourteen is a stop. Tick a box only when you have the answer, and put the source in the note.</div>
+  <div class="warn"><b>Two blanks means no bid</b> — the blank lines are the ones that cost money. There is another sale next month; there is no second chance on this parcel.</div>
+  <div class="note" id="saved">Nothing saved yet.</div>
+</main>
+<footer>© 2026 KORENART PRESS · Educational checklist, not legal advice · Reference date December 18, 2026</footer>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const ITEMS=[
+    ['A','Owner of record matches the tax roll'],
+    ['A','Mortgages or deeds of trust on record'],
+    ['A','Judgment liens and federal tax lien searched'],
+    ['A','Legal description consistent across deed, roll and assessment'],
+    ['A','Probate, divorce or bankruptcy checked'],
+    ['A','Easements, restrictions and access confirmed'],
+    ['B','All delinquent years and the total owed'],
+    ['B','Municipal code, nuisance or abatement liens'],
+    ['B','HOA or condominium arrears and their priority'],
+    ['B','Current taxes and insurance cost'],
+    ['B','Cost to clear title estimated'],
+    ['C','Who occupies, and under what agreement'],
+    ['C','Condition: roof, systems, water, vacancy'],
+    ['C','Legally usable: permits, zoning, flood, septic'],
+    ['C','Environmental red flags checked'],
+    ['C','Repair tier and total, with contingency'],
+    ['D','Instrument: certificate, redeemable deed or fee title'],
+    ['D','Registration, deposit and payment deadlines'],
+    ['D','Redemption period and the action required at its end'],
+    ['D','Exit, walk-away bid, annualized return and reserve written down']
+  ];
+  const KEY='us_taxlien_checklist_v1';
+  let state={parcel:'',saleDate:'',checks:{},notes:{}};
+  try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+  const groups={A:$('#gA'),B:$('#gB'),C:$('#gC'),D:$('#gD')};
+  ITEMS.forEach((it,i)=>{
+    const [g,text]=it;
+    const wrap=document.createElement('div'); wrap.className='check';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id='c'+i; cb.checked=!!state.checks[i];
+    const body=document.createElement('div'); body.className='body';
+    const lab=document.createElement('label'); lab.setAttribute('for','c'+i);
+    lab.textContent=(i+1)+'. '+text;
+    const ta=document.createElement('textarea'); ta.id='n'+i; ta.placeholder='Answer, source, date';
+    ta.value=state.notes[i]||'';
+    body.appendChild(lab); body.appendChild(ta);
+    wrap.appendChild(cb); wrap.appendChild(body);
+    groups[g].appendChild(wrap);
+    cb.addEventListener('change',()=>{state.checks[i]=cb.checked;update();save();});
+    ta.addEventListener('input',()=>{state.notes[i]=ta.value;save();});
+  });
+  function update(){
+    const done=ITEMS.filter((_,i)=>state.checks[i]).length;
+    $('#count').textContent=done+' of 20 answered';
+    $('#bar').style.width=(done/20*100)+'%';
+    let v,cls;
+    if(done>=18){v='Proceed to the written maximum';cls='badge g';}
+    else if(done>=14){v='Caution — resolve or reduce the maximum';cls='badge';}
+    else {v='Stop — not enough answered';cls='badge r';}
+    $('#verdict').innerHTML='<span class="'+cls+'">'+v+'</span>';
+  }
+  function save(){
+    state.parcel=$('#parcel').value; state.saleDate=$('#saleDate').value;
+    try{localStorage.setItem(KEY,JSON.stringify(state));
+      $('#saved').textContent='Saved on this device · '+new Date().toLocaleString('en-US');}catch(e){}
+  }
+  $('#parcel').value=state.parcel||''; $('#saleDate').value=state.saleDate||'';
+  $('#parcel').addEventListener('input',save); $('#saleDate').addEventListener('change',save);
+  $('#saveBtn').onclick=()=>{save();$('#saved').textContent='Saved on this device · '+new Date().toLocaleString('en-US');};
+  $('#printBtn').onclick=()=>window.print();
+  $('#clearBtn').onclick=()=>{
+    if(!confirm('Clear the checklist and every note on this device?')) return;
+    state={parcel:'',saleDate:'',checks:{},notes:{}};
+    try{localStorage.removeItem(KEY)}catch(e){}
+    document.querySelectorAll('.check input').forEach(cb=>cb.checked=false);
+    document.querySelectorAll('.check textarea').forEach(ta=>ta.value='');
+    $('#parcel').value='';$('#saleDate').value='';$('#saved').textContent='Cleared.';
+    update();
+  };
+  window.__checklist={items:ITEMS,state:state};
+  update();
+})();
+</script>
+</body>
+</html>

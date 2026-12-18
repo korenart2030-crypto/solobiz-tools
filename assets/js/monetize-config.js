@@ -161,7 +161,7 @@ window.MONETIZE = {
     { topic: "game",     re: "^(go-(baduk|en|igo|zh)|poker-holdem)" },
     { topic: "money",    re: "^(comic-money-escape$|product-photo-kit$|finance-kit$|salary-split-plan$|etf-dividend-start$|stock-chart-starter$|side-income-tracker$|money-leaks$|free-money-leak|subscription-cut-kit$|resale-margin-kit$|seller-margin|ecom-profit-kit$|tax-prep-kit$|bizcalc-kit$|pension-tax-saving$|loan-credit-refinance$|gift-inheritance-tax$|sidejob-tax-healthins$)" },
     { topic: "auto",     re: "^(car-maintenance$|used-car-check$)" },
-    { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$)" },
+    { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$|us-foreclosure-taxlien$)" },
     { topic: "travel",   re: "^(travel-kit$|travel-japan-cheat$)" },
     { topic: "focus",    re: "^(focus-pomodoro-kit$|two-hour-focus$|goal-sprint-kit$)" },
     { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$)" },
