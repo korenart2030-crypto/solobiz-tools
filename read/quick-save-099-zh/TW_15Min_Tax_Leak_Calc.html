@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15分鐘省稅健檢計算機 — 2027 台灣版 · KORENART PRESS</title>
+<style>
+:root{--ink:#161A24;--ink2:#343C4C;--bg:#F4F1E8;--paper:#FFFDF8;--navy:#111E38;--navy2:#26375E;--gold:#B5842E;--gold2:#F5EAD2;--teal:#1C5A4B;--teal2:#E4EFEA;--red:#A33A2B;--red2:#FAE7E2;--rule:#D8D0BE;--muted:#6B6558}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:16px;overflow-x:hidden;letter-spacing:.01em}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--navy);color:#FBF6EA;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;letter-spacing:.16em;font-size:12px;color:#E4C68A}
+.topbar h1{font-size:15px;margin:2px 0 0;font-weight:700;letter-spacing:.01em}
+.topbar button{background:rgba(255,255,255,.12);color:#FBF6EA;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 70px}
+.hero{margin:2px 0 16px}
+.hero .kick{display:inline-block;background:var(--gold2);color:#5E3C12;font-weight:700;font-size:12px;border-radius:99px;padding:3px 11px;letter-spacing:.04em}
+.hero h2{font-size:28px;line-height:1.25;margin:10px 0 6px;color:var(--navy);letter-spacing:.01em}
+.hero p{margin:0;color:var(--ink2);max-width:780px;font-size:15px}
+.hero .price{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;background:var(--navy);color:#FBF6EA;border-radius:10px;padding:7px 12px;font-size:14px}
+.hero .price s{color:#B9C0D0;text-decoration-color:#E2B86E;font-weight:400}
+.hero .price b{color:#FFD79A;font-size:18px}
+.hero .price em{font-style:normal;background:#E9C079;color:#141C18;border-radius:6px;padding:2px 8px;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr)}.summary{position:sticky;top:12px;align-self:start}}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;transition:border-color .15s,box-shadow .15s}
+.item.on{border-color:var(--gold);box-shadow:0 2px 12px rgba(181,132,46,.16)}
+.item .chk{width:22px;height:22px;margin-top:2px;accent-color:#1C5A4B;cursor:pointer}
+.item .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item .num{display:inline-block;background:var(--navy);color:#FBF6EA;font-weight:700;font-size:11px;border-radius:4px;padding:1px 6px}
+.item .ttl{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.4}
+.item .block{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.05em}
+.item .desc{font-size:13px;color:var(--ink2);margin:5px 0 8px}
+.fields{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px;min-width:120px;flex:1 1 120px;max-width:210px}
+.field label{font-size:11.5px;color:var(--muted);font-weight:700}
+.inp{display:flex;align-items:center;border:1px solid var(--rule);border-radius:8px;background:#fff;overflow:hidden}
+.inp .pre,.inp .suf{padding:0 7px;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.inp input{flex:1;min-width:0;width:100%;border:none;outline:none;padding:8px 4px;font:inherit;font-size:15px;text-align:right;background:transparent;color:var(--ink)}
+.inp select{border:none;outline:none;padding:8px 6px;font:inherit;font-size:14px;background:transparent;width:100%}
+.inp:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px rgba(181,132,46,.18)}
+.inline-out{font-size:13px;color:var(--teal);font-weight:700;margin-top:6px}
+.snap{display:flex;flex-wrap:wrap;gap:6px 12px;background:var(--gold2);border-radius:8px;padding:8px 10px;margin:6px 0 8px;font-size:12.5px;color:#3E2A0C;line-height:1.55}
+.snap b{color:var(--navy)}
+.btn{display:inline-block;border:none;border-radius:8px;padding:8px 13px;font-weight:700;font-size:13px;background:var(--navy);color:#FBF6EA}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--rule)}
+.summary{background:var(--navy);color:#F5F0E3;border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 22px rgba(17,30,56,.25)}
+.summary h3{margin:0;font-size:12px;letter-spacing:.14em;color:#E4C68A}
+.summary .total{font-size:38px;font-weight:800;color:#FFD79A;line-height:1.1;margin:6px 0 0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.summary .sub{color:#C9D0DF;font-size:13px;margin-top:4px}
+.summary .count{margin:10px 0 8px;font-size:13px;color:#EADFC4}
+.break{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.break li{font-size:12.5px;color:#E8E2D2}
+.break .bl{display:flex;justify-content:space-between;gap:8px}
+.break .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:3px;overflow:hidden}
+.break .bar i{display:block;height:100%;background:#E2B86E;border-radius:99px;width:0}
+.summary .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.summary .actions .btn{background:#E9C079;color:#141C18}
+.summary .actions .btn.alt{background:rgba(255,255,255,.1);color:#F5F0E3;border:1px solid rgba(255,255,255,.25)}
+.plan{margin-top:14px;background:#0C1730;border:1px solid rgba(233,192,121,.35);border-radius:10px;padding:12px 12px 10px}
+.plan h4{margin:0 0 4px;color:#FFD79A;font-size:15px}
+.plan .pmeta{font-size:12px;color:#C9D0DF;margin-bottom:8px}
+.plan .blk{margin:9px 0 0;padding:9px 10px;background:rgba(255,255,255,.05);border-radius:8px;border-left:3px solid #E2B86E}
+.plan .blk h5{margin:0 0 4px;font-size:12.5px;color:#E4C68A;letter-spacing:.04em}
+.plan .blk ul{margin:0;padding-left:16px}
+.plan .blk li{font-size:12.5px;margin:3px 0;color:#EFE9DA;line-height:1.55}
+.plan .blk .amt{color:#FFD79A;font-weight:700}
+.plan .note{font-size:11px;color:#AAB4C8;margin-top:8px;line-height:1.55}
+.plan .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.plan .actions .btn{background:rgba(255,255,255,.12);color:#F5F0E3;border:1px solid rgba(255,255,255,.25);font-size:12px;padding:6px 10px}
+.footnote{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.65}
+.footnote b{color:var(--ink2)}
+.copy-ok{font-size:12px;color:#9FE0C9;margin-top:6px;display:none}
+@media(max-width:520px){.hero h2{font-size:22px}.summary .total{font-size:30px}.field{max-width:none}.item{padding:11px 11px}}
+@media print{.topbar,.hero,.items,.footnote,.summary .actions,.plan .actions{display:none!important}.wrap{padding:0}.summary{box-shadow:none;background:#fff;color:#000}.plan{background:#fff;border-color:#999}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">KORENART PRESS · 2027 年版 · 台灣版</div><h1>15分鐘省稅健檢計算機</h1></div>
+  <button id="reset" type="button">全部重設</button>
+</header>
+<div data-mz-ad="top-slim"></div>
+<div class="wrap">
+  <section class="hero">
+    <span class="kick">離線可用 · 免登入 · 資料只留在你的裝置</span>
+    <h2>找出漏水點，加總一年省多少，產生你的 15 分鐘行動計畫。</h2>
+    <p>把你在<b>《2027 台灣勞保·ETF 股利·綜所稅·固定費 15分鐘省稅健檢清單》</b>找到的項目打勾，輸入金額。計算機自動加總一年可省的新台幣、換算每月金額，並產生三段式 15 分鐘行動計畫。</p>
+    <div class="price"><s>US$5.99</s> → <b>US$0.99</b> <em>83% OFF</em> <span style="font-weight:400;font-size:12px">· 2027 年版定價</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="items" id="items" aria-label="10 個省稅與節費項目"></section>
+
+    <aside class="summary" aria-live="polite">
+      <h3>你的年度省稅健檢總計</h3>
+      <div class="total" id="total">NT$0</div>
+      <div class="sub" id="subline">每年 · 每月 NT$0 · 10 年 NT$0</div>
+      <div class="count" id="countline">在左邊打勾一個項目開始。</div>
+      <ul class="break" id="break"></ul>
+      <div class="actions">
+        <button class="btn" id="gen" type="button">產生我的 15 分鐘計畫 →</button>
+        <button class="btn alt" id="clearplan" type="button">清除計畫</button>
+      </div>
+      <div class="plan" id="plan" style="display:none" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <p class="footnote"><b>計算方式：</b>勞退自提＝月提繳工資 × 自提率（上限 6%）× 12 × 邊際稅率。股利＝比較「合併計稅（股利 × 稅率 − min(股利 × 8.5%, 80,000)）」與「28% 分開計稅（股利 × 28%）」的差額。二代健保＝單次配息達 2 萬元時，單次金額（上限 1,000 萬）× 2.11% × 每年次數。綜所稅扣除額＝漏列金額 × 邊際稅率。
+  一般教育指南，非稅務、法律、會計、投資或保險建議；數字為示例與概算，實際以國稅局申報系統、勞保局與健保署公告為準。<b>KORENART PRESS</b> · 省錢系列 01 · 台灣版 · 基準日 2026 年 12 月。</p>
+
+<div data-mz-aff="auto"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ITEMS = [
+    {id:'subMonthly', n:1, block:'fixed', title:'未使用的月訂閱', desc:'取消 30 天內沒用過的月繳服務（串流、App、AI 工具、雲端…）。', fields:[{k:'a', label:'每月扣款', pre:'NT$', ph:'270'}], calc:function(v){return v.a*12;}, plan:function(v){return '取消未使用的月訂閱' + (v.a>0 ? '（NT$' + v.a.toFixed(0) + '／月）' : '') + ' — 用附錄 C 的取消範本。';}},
+    {id:'subAnnual', n:2, block:'fixed', title:'未使用的年繳會員或自動續約', desc:'忘了取消的年費會員、年繳方案。', fields:[{k:'a', label:'每年扣款', pre:'NT$', ph:'1490'}], calc:function(v){return v.a;}, plan:function(v){return '取消年繳自動續約，並索取書面確認（附錄 C3）。';}},
+    {id:'phone', n:3, block:'fixed', title:'手機資費降級或攜碼（NP）', desc:'每月可省下的金額（例：NT$699 吃到飽 → NT$399 方案，每月 NT$300）。', fields:[{k:'a', label:'每月省下', pre:'NT$', ph:'300'}], calc:function(v){return v.a*12;}, plan:function(v){return '打客服說：「我看到別家新客戶同方案是 NT$…」——用 F11 的四句話要續約價。';}},
+    {id:'broadband', n:4, block:'fixed', title:'寬頻／有線電視降速或退租', desc:'每月可省下的金額（降速、換方案或退租改串流）。', fields:[{k:'a', label:'每月省下', pre:'NT$', ph:'200'}], calc:function(v){return v.a*12;}, plan:function(v){return '查寬頻與有線電視的「優惠到期日」，重新談約、降速或退租（F13、F14）。';}},
+    {id:'insurance', n:5, block:'fixed', title:'保險保費優化（年繳、重複保障）', desc:'月繳改年繳、降掉重複保障後，每年可省下的保費。', fields:[{k:'a', label:'每年省下', pre:'NT$', ph:'2400'}], calc:function(v){return v.a;}, plan:function(v){return '把保單改成一年一繳，並清點重複保障（F18、F19）；解舊約前先確認新約核保。';}},
+    {id:'laborSelf', n:6, block:'tax', title:'勞退 6% 自願提繳節稅', desc:'月提繳工資 × 自提率（上限 6%）× 12 × 邊際稅率。提繳的錢仍是你的，60 歲請領。', fields:[{k:'w', label:'月提繳工資', pre:'NT$', ph:'45800'},{k:'p', label:'自提率', suf:'%', ph:'6'}], rate:true, snap:true, calc:function(v,r){var p=Math.min(Math.max(v.p,0),6); return v.w*p/100*12*r;}, plan:function(v,r){var p=Math.min(Math.max(v.p,0),6); return '向人資申請勞退自願提繳 ' + p.toFixed(0) + '%（年自提 NT$' + Math.round(v.w*p/100*12).toLocaleString('en-US') + '，稅率 ' + Math.round(r*100) + '% 省稅）；一年可調整 2 次。';}},
+    {id:'dividend', n:7, block:'div', title:'股利計稅方式（合併 8.5% 抵減 vs 28% 分開）', desc:'輸入全戶年度股利與邊際稅率；自動比較兩種方式，差額就是選對可省的稅。', fields:[{k:'a', label:'年度股利', pre:'NT$', ph:'300000'}], rate:true, snap:true, calc:function(v,r){var comb=v.a*r-Math.min(v.a*0.085,80000); var sep=v.a*0.28; return Math.max(0, Math.abs(comb-sep));}, plan:function(v,r){var comb=v.a*r-Math.min(v.a*0.085,80000); var sep=v.a*0.28; var better=comb<=sep?'合併計稅':'28% 分開計稅'; return '股利 ' + v.a.toLocaleString('en-US') + ' 元：選「' + better + '」較有利（合併估 NT$' + Math.round(comb).toLocaleString('en-US') + '、分開 NT$' + Math.round(sep).toLocaleString('en-US') + '）。';}},
+    {id:'supplement', n:8, block:'div', title:'二代健保補充保費（改小額配息可省）', desc:'年股利 ÷ 每年配息次數＝單次配息；單次達 NT$20,000 全額扣 2.11%。改成每次低於 2 萬即可免扣。', fields:[{k:'a', label:'年度股利', pre:'NT$', ph:'120000'},{k:'n', label:'每年配息次數', suf:'次', ph:'4'}], snap:true, calc:function(v){var per=v.n>0?v.a/v.n:0; if(per<20000) return 0; return Math.min(per,10000000)*0.0211*v.n;}, plan:function(v){var per=v.n>0?v.a/v.n:0; return '目前每次配息約 NT$' + Math.round(per).toLocaleString('en-US') + (per>=20000?'（達 2 萬元，會被扣 2.11%）':'（未達 2 萬元，免扣）') + '——可考慮月配或分散持有，讓每次低於 2 萬元。';}},
+    {id:'deduct', n:9, block:'tax', title:'綜所稅列舉扣除額漏列', desc:'勞保費全額、健保費、人身保險 24,000／人、捐贈、房貸利息 30 萬… 漏列金額 × 邊際稅率。', fields:[{k:'a', label:'漏列金額', pre:'NT$', ph:'100000'}], rate:true, calc:function(v,r){return v.a*r;}, plan:function(v,r){return '把漏列的列舉扣除額 NT$' + v.a.toLocaleString('en-US') + ' 單據找齊（勞保繳費證明、房貸利息單、捐贈收據），可省約 NT$' + Math.round(v.a*r).toLocaleString('en-US') + '。';}},
+    {id:'special', n:10, block:'tax', title:'綜所稅特別扣除額／基本生活費差額漏列', desc:'租金 18 萬、幼兒 15／22.5 萬、長照 18 萬、身心障礙 22.7 萬、基本生活費差額… × 邊際稅率。', fields:[{k:'a', label:'漏列金額', pre:'NT$', ph:'180000'}], rate:true, calc:function(v,r){return v.a*r;}, plan:function(v,r){return '檢查七大特別扣除額與基本生活費差額（租金 18 萬、幼兒、長照…），漏列 NT$' + v.a.toLocaleString('en-US') + ' 可省約 NT$' + Math.round(v.a*r).toLocaleString('en-US') + '。';}}
+  ];
+  var KEY = 'korenart-twtaxleak-calc-v1';
+  var state = {rate:0.12, items:{}};
+  ITEMS.forEach(function(it){ state.items[it.id] = {on:false, v:{}}; it.fields.forEach(function(f){ state.items[it.id].v[f.k] = ''; }); });
+
+  function load(){ var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){} if(!raw){ try{ var nm=window.name||''; if(nm.indexOf('TWLEAK:')===0) raw=nm.slice(7); }catch(e){} } if(!raw) return; var s=JSON.parse(raw); if(!s||!s.items) return; if(typeof s.rate==='number') state.rate=s.rate; ITEMS.forEach(function(it){ if(s.items[it.id]){ state.items[it.id].on=!!s.items[it.id].on; it.fields.forEach(function(f){ var val=s.items[it.id].v && s.items[it.id].v[f.k]; state.items[it.id].v[f.k] = (val==null?'':String(val)); }); } }); }
+  function save(){ var str=JSON.stringify(state); try{ localStorage.setItem(KEY, str); }catch(e){} try{ window.name='TWLEAK:'+str; }catch(e){} }
+  function num(s){ var x=parseFloat(String(s).replace(/[^0-9.\-]/g,'')); return isFinite(x)?x:0; }
+  function money(x){ return 'NT$' + Math.round(x).toLocaleString('en-US'); }
+
+  var itemsEl = document.getElementById('items');
+  var totalEl = document.getElementById('total');
+  var subEl = document.getElementById('subline');
+  var countEl = document.getElementById('countline');
+  var breakEl = document.getElementById('break');
+  var planEl = document.getElementById('plan');
+  var planShown = false;
+  var BLOCK_LABEL = {fixed:'固定費', div:'ETF 股利·二代健保', tax:'勞保勞退·綜所稅'};
+
+  function fieldHTML(it, f){
+    var id = 'f_' + it.id + '_' + f.k;
+    var pre = f.pre ? '<span class="pre">'+f.pre+'</span>' : '';
+    var suf = f.suf ? '<span class="suf">'+f.suf+'</span>' : '';
+    return '<div class="field"><label for="'+id+'">'+f.label+'</label><div class="inp">'+pre+'<input id="'+id+'" data-id="'+it.id+'" data-k="'+f.k+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+f.ph+'" value="'+ String(state.items[it.id].v[f.k]||'').replace(/"/g,'&quot;') +'">'+suf+'</div></div>';
+  }
+
+  function renderItems(){
+    var html = '';
+    ITEMS.forEach(function(it){
+      var st = state.items[it.id];
+      var fields = it.fields.map(function(f){ return fieldHTML(it, f); }).join('');
+      var rateSel = it.rate ? ('<div class="field"><label for="rate_'+it.id+'">邊際稅率</label><div class="inp"><select id="rate_'+it.id+'" data-rate="1">'
+        + [5,12,20,30,40].map(function(p){ return '<option value="'+p+'"'+(Math.abs(state.rate*100-p)<0.5?' selected':'')+'>'+p+'%</option>'; }).join('') + '</select></div></div>') : '';
+      var snap = it.snap ? '<div class="snap" id="snap_'+it.id+'"></div>' : '';
+      html += '<div class="item'+(st.on?' on':'')+'" id="item_'+it.id+'">'
+        + '<input class="chk" type="checkbox" id="chk_'+it.id+'" data-chk="'+it.id+'" '+(st.on?'checked':'')+' aria-label="打勾：'+it.title+'">'
+        + '<div><div class="head"><span class="num">'+it.n+'</span><span class="ttl">'+it.title+'</span><span class="block">'+(BLOCK_LABEL[it.block]||'')+'</span></div>'
+        + '<div class="desc">'+it.desc+'</div>'+ snap + '<div class="fields">'+fields+rateSel+'</div>'
+        + '<div class="inline-out" id="out_'+it.id+'"></div></div></div>';
+    });
+    itemsEl.innerHTML = html;
+  }
+
+  function itemValue(it){
+    var st = state.items[it.id];
+    var v = {}; it.fields.forEach(function(f){ v[f.k] = num(st.v[f.k]); });
+    var val = it.calc(v, state.rate);
+    return isFinite(val) && val > 0 ? val : 0;
+  }
+
+  function updateSnap(it){
+    if(!it.snap) return;
+    var st = state.items[it.id];
+    var el = document.getElementById('snap_'+it.id);
+    if(!el) return;
+    if(it.id==='laborSelf'){
+      var p=Math.min(Math.max(num(st.v.p),0),6), w=num(st.v.w), annual=w*p/100*12;
+      if(w<=0){ el.innerHTML = '輸入月提繳工資與自提率（上限 6%），看年自提與省稅。'; return; }
+      el.innerHTML = '年自提 <b>'+money(annual)+'</b> · 邊際稅率 '+Math.round(state.rate*100)+'% → 年省稅 <b>'+money(annual*state.rate)+'</b> · 60 歲請領仍是你的錢';
+    } else if(it.id==='dividend'){
+      var a=num(st.v.a);
+      if(a<=0){ el.innerHTML = '輸入年度股利，看合併與分開兩種算法的稅額。'; return; }
+      var comb=a*state.rate-Math.min(a*0.085,80000), sep=a*0.28;
+      el.innerHTML = '合併計稅（'+Math.round(state.rate*100)+'%）約 <b>'+money(Math.max(0,comb))+'</b> · 28% 分開約 <b>'+money(sep)+'</b> · ' + (comb<=sep ? '合併較有利' : '分開較有利');
+    } else if(it.id==='supplement'){
+      var a2=num(st.v.a), n2=num(st.v.n);
+      if(a2<=0 || n2<=0){ el.innerHTML = '輸入年度股利與每年配息次數，看單次配息與補充保費。'; return; }
+      var per=a2/n2;
+      el.innerHTML = '單次配息約 <b>'+money(per)+'</b> · ' + (per>=20000 ? '達 2 萬元 → 每次扣 2.11%，年扣 <b>'+money(Math.min(per,10000000)*0.0211*n2)+'</b>' : '未達 2 萬元 → <b>免扣</b>');
+    }
+  }
+
+  function refresh(){
+    var total = 0, count = 0, rows = [];
+    ITEMS.forEach(function(it){
+      var st = state.items[it.id];
+      var val = itemValue(it);
+      var out = document.getElementById('out_'+it.id);
+      if(out) out.textContent = (val>0 ? ('預估年度省下：' + money(val)) : (it.rate ? '金額 × 邊際稅率' : '輸入金額，看年度省下'));
+      updateSnap(it);
+      if(st.on && val > 0){ total += val; count++; rows.push({it:it, val:val}); }
+      else if(st.on){ count++; rows.push({it:it, val:0}); }
+    });
+    totalEl.textContent = money(total);
+    subEl.textContent = '每年 · 每月 ' + money(total/12) + ' · 10 年 ' + money(total*10);
+    countEl.textContent = count===0 ? '在左邊打勾一個項目開始。' : (count + ' / 10 項已打勾 · 找到 ' + money(total));
+    rows.sort(function(a,b){ return b.val - a.val; });
+    var max = rows.length ? rows[0].val : 1;
+    breakEl.innerHTML = rows.map(function(r){
+      var pct = max>0 ? Math.round(r.val/max*100) : 0;
+      return '<li><div class="bl"><span>'+r.it.n+'. '+r.it.title+'</span><span>'+money(r.val)+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></li>';
+    }).join('');
+    if(planShown) buildPlan();
+    save();
+  }
+
+  function buildPlan(){
+    var blocks = [
+      {key:'fixed', label:'第 0–5 分鐘 · 固定費', head:'帳單掃描與取消', def:'打開最近三個月的帳單，搜尋固定扣款，取消一個 30 天內沒用過的服務（F1–F9）。'},
+      {key:'div', label:'第 5–10 分鐘 · ETF 股利與二代健保', head:'股利計稅與補充保費', def:'查每檔 ETF 的 54C 比例、配息次數與每次金額，試算合併 8.5% 抵減 vs 28% 分開（D1–D6）。'},
+      {key:'tax', label:'第 10–15 分鐘 · 勞保勞退與綜所稅', head:'6% 自提與扣除額', def:'申請勞退自願提繳 6%，並核對 115 年度免稅額 10.1 萬、標準 13.6 萬、基本生活費 22 萬與七大特別扣除（L2、T1–T7）。'}
+    ];
+    var total = 0;
+    var html = '<h4>你的 15 分鐘行動計畫</h4><div class="pmeta">依你打勾的項目產生 · ' + new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric'}) + '</div>';
+    blocks.forEach(function(b){
+      var its = ITEMS.filter(function(it){ return it.block===b.key && state.items[it.id].on; });
+      var btotal = 0;
+      var lis = its.map(function(it){
+        var st = state.items[it.id]; var v = {}; it.fields.forEach(function(f){ v[f.k]=num(st.v[f.k]); });
+        var val = itemValue(it); btotal += val;
+        return '<li>' + it.plan(v, state.rate) + ' <span class="amt">(' + money(val) + '／年)</span></li>';
+      }).join('');
+      if(!its.length){ lis = '<li>' + b.def + ' <span class="amt">(尚未打勾)</span></li>'; }
+      total += btotal;
+      html += '<div class="blk"><h5>' + b.label + ' — ' + money(btotal) + '</h5><b style="font-size:12.5px;color:#fff">' + b.head + '</b><ul>' + lis + '</ul></div>';
+    });
+    html += '<div class="blk" style="border-left-color:#9FE0C9"><h5>總計找到 — ' + money(total) + ' ／年</h5><ul><li>把每月省下的金額，在原本扣款日自動轉進儲蓄帳戶。</li><li>設六個月後的「節稅健檢日」，再跑一次 25 項固定費檢查表與 10 個項目。</li></ul></div>';
+    html += '<div class="actions"><button class="btn" id="copyplan" type="button">複製計畫</button><button class="btn" id="printplan" type="button">列印計畫</button></div><div class="copy-ok" id="copyok">已複製到剪貼簿。</div><div class="note">只是示例概算，非稅務或投資建議。稅務數字依 115 年度公告；申報前請以國稅局試算或專業人士為準。</div>';
+    planEl.innerHTML = html;
+    planEl.style.display = 'block';
+    document.getElementById('printplan').addEventListener('click', function(){ window.print(); });
+    document.getElementById('copyplan').addEventListener('click', function(){
+      var txt = planEl.innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ var o=document.getElementById('copyok'); if(o) o.style.display='block'; }, function(){}); }
+      else { try{ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); var o2=document.getElementById('copyok'); if(o2) o2.style.display='block'; }catch(e){} }
+    });
+  }
+
+  itemsEl.addEventListener('input', function(e){
+    var t = e.target;
+    if(t && t.dataset && t.dataset.id){ state.items[t.dataset.id].v[t.dataset.k] = t.value; var card=document.getElementById('item_'+t.dataset.id); if(card && !state.items[t.dataset.id].on){ state.items[t.dataset.id].on = true; document.getElementById('chk_'+t.dataset.id).checked = true; card.classList.add('on'); } refresh(); }
+  });
+  itemsEl.addEventListener('change', function(e){
+    var t = e.target;
+    if(t && t.dataset && t.dataset.chk){ var id=t.dataset.chk; state.items[id].on = t.checked; var card=document.getElementById('item_'+id); if(card) card.classList.toggle('on', t.checked); refresh(); }
+    if(t && t.dataset && t.dataset.rate){ state.rate = num(t.value)/100; refresh(); }
+  });
+  document.getElementById('gen').addEventListener('click', function(){ planShown = true; buildPlan(); planEl.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  document.getElementById('clearplan').addEventListener('click', function(){ planShown = false; planEl.style.display='none'; planEl.innerHTML=''; });
+  document.getElementById('reset').addEventListener('click', function(){
+    if(!confirm('要重設所有打勾項目與金額嗎？')) return;
+    state = {rate:0.12, items:{}};
+    ITEMS.forEach(function(it){ state.items[it.id] = {on:false, v:{}}; it.fields.forEach(function(f){ state.items[it.id].v[f.k]=''; }); });
+    planShown = false; planEl.style.display='none'; planEl.innerHTML='';
+    renderItems(); refresh();
+  });
+
+  load();
+  renderItems();
+  refresh();
+  window.__calc = {itemValue:itemValue, ITEMS:ITEMS, getState:function(){return state;}};
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
+</body>
+</html>

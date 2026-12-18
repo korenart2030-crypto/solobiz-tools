@@ -1634,12 +1634,36 @@
   },
   "quick-save-099": {
    "littly": null,
-   "payhip": null,
+   "payhip": "https://payhip.com/b/MSDQ5",
    "booth": null,
    "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
+   "en": "https://payhip.com/b/MSDQ5",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "quick-save-200-jp": {
+   "littly": null,
+   "payhip": "https://payhip.com/b/3EUBj",
+   "booth": "https://solobiztools.booth.pm/items/9432812",
+   "ko": "https://payhip.com/b/3EUBj",
+   "en": "https://payhip.com/b/3EUBj",
+   "ja": "https://payhip.com/b/3EUBj",
+   "zh": "https://payhip.com/b/3EUBj",
+   "bylang": {
+    "ja": {
+     "payhip": "https://payhip.com/b/3EUBj",
+     "booth": "https://solobiztools.booth.pm/items/9432812"
+    }
+   }
+  },
+  "quick-save-099-zh": {
+   "littly": null,
+   "payhip": "https://payhip.com/b/uLkCU",
+   "booth": null,
+   "ko": "https://payhip.com/b/uLkCU",
+   "en": "https://payhip.com/b/uLkCU",
+   "ja": "https://payhip.com/b/uLkCU",
+   "zh": "https://payhip.com/b/uLkCU"
   }
  },
  "reads": {
@@ -2990,8 +3014,24 @@
   "quick-save-099": {
    "slug": "quick-save-099",
    "lang": "en",
-   "url": "https://payhip.com/KorenartTools",
+   "url": "https://payhip.com/b/MSDQ5",
    "store": "https://korenart.kr/store/p/en/quick-save-099.html",
+   "price": "US$0.99",
+   "in_store": true
+  },
+  "quick-save-200-jp": {
+   "slug": "quick-save-200-jp",
+   "lang": "ja",
+   "url": "https://payhip.com/b/3EUBj",
+   "store": "https://korenart.kr/store/p/ja/quick-save-200-jp.html",
+   "price": "¥200",
+   "in_store": true
+  },
+  "quick-save-099-zh": {
+   "slug": "quick-save-099-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/b/uLkCU",
+   "store": "https://korenart.kr/store/p/zh/quick-save-099-zh.html",
    "price": "US$0.99",
    "in_store": true
   }

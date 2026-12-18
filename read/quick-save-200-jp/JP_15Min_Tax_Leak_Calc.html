@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="固定費・税金の漏れ10項目をチェック → 年間の見直し額を自動合計 & 15分実行プランを作るオフライン計算機。インターネットなしで開けます。">
+<title>15分節税・固定費チェック計算機 — KORENART PRESS</title>
+<style>
+:root{--paper:#FBF7EE;--card:#FFFFFF;--ink:#14232B;--ink2:#33454F;--muted:#6B6659;--rule:#DAD2C0;
+ --navy:#10324A;--teal:#1B6B67;--gold:#B8822C;--gold2:#F6EDDD;--green:#E6F0EC;--red:#A6321F;--red2:#F8E4DE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif;
+ line-height:1.68;word-break:normal;overflow-wrap:break-word;line-break:strict}
+header{background:linear-gradient(135deg,#0B2434 0%,#123B4C 60%,#1B5A58 100%);color:#F7F2E4;padding:20px 16px 18px}
+.wrap{max-width:980px;margin:0 auto}
+.kick{font-size:11px;font-weight:700;letter-spacing:.2em;color:#E4C68A}
+h1{margin:6px 0 4px;font-size:23px;line-height:1.32;font-weight:900;color:#FBF6EA}
+header p{margin:4px 0 0;font-size:13px;color:#D6DEE2;line-height:1.65}
+.badge{display:inline-block;margin-top:10px;background:#E4C68A;color:#141C18;font-weight:900;font-size:12px;
+ padding:4px 10px;border-radius:999px}
+main{max-width:980px;margin:0 auto;padding:14px 12px 60px}
+.summary{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.96);backdrop-filter:blur(4px);
+ border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;flex-wrap:wrap;
+ align-items:center;gap:8px 16px;box-shadow:0 4px 16px rgba(16,50,74,.08)}
+.summary .tot{flex:1 1 210px;min-width:0}
+.summary .lbl{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.summary .amt{font-size:27px;font-weight:900;color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums;word-break:break-all}
+.summary .sub{font-size:12px;color:var(--ink2)}
+.summary .btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font-family:inherit;cursor:pointer}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#FBF6EA;border-radius:10px;padding:9px 14px;
+ font-size:13px;font-weight:800;line-height:1.2}
+.btn.alt{background:#FFFFFF;color:var(--navy)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#FFFFFF}
+.btn:active{transform:translateY(1px)}
+.intro{background:#FFFFFF;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.intro b{color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 13px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.card.on{border-color:var(--teal);background:#FBFFFD;box-shadow:0 0 0 1px var(--teal) inset}
+.tick{flex:0 0 auto;width:24px;height:24px;position:relative;margin-top:2px}
+.tick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.tick span{position:absolute;inset:0;border:2px solid #9AA3A8;border-radius:7px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:900;font-size:15px}
+.tick input:checked + span{background:var(--teal);border-color:var(--teal)}
+.tick input:checked + span::after{content:'✓'}
+.tick input:focus-visible + span{outline:3px solid #E4C68A;outline-offset:2px}
+.body{flex:1;min-width:0}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.bno{font-size:10.5px;font-weight:900;color:#FFFFFF;background:var(--gold);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ctitle{font-size:15px;font-weight:900;color:var(--navy);line-height:1.4}
+.cdesc{font-size:12.5px;color:var(--muted);margin:4px 0 6px;line-height:1.6}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px}
+.crow label{font-size:12px;color:var(--ink2);font-weight:700}
+.amtin{width:120px;max-width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font-size:14px;
+ font-family:inherit;font-weight:800;color:var(--navy);text-align:right;background:#FFFDF7}
+.amtin:focus{outline:2px solid #E4C68A;border-color:var(--gold)}
+.per{font-size:11.5px;color:var(--muted)}
+.action{font-size:12px;color:var(--teal);font-weight:700;margin-top:6px;line-height:1.55}
+.plan{margin-top:18px;background:#0F2B3C;color:#F4EEDF;border-radius:16px;padding:16px 14px;display:none}
+.plan.show{display:block}
+.plan h2{margin:0 0 4px;font-size:19px;color:#FBF6EA}
+.plan .psub{font-size:12.5px;color:#C9D6DC;margin:0 0 12px}
+.plan .stages{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.plan .stages{grid-template-columns:repeat(3,1fr)}}
+.stage{background:rgba(255,255,255,.07);border:1px solid rgba(228,198,138,.32);border-radius:12px;padding:11px 12px;min-width:0}
+.stage h3{margin:0 0 2px;font-size:14px;color:#FFD79A}
+.stage .smins{font-size:11px;color:#C9D6DC;margin-bottom:6px}
+.stage ul{margin:0;padding-left:16px}
+.stage li{font-size:12.5px;line-height:1.6;margin:4px 0}
+.stage li b{color:#FBF6EA}
+.stage .none{font-size:12px;color:#9FB3BC}
+.planfoot{margin-top:12px;font-size:12px;color:#C9D6DC;border-top:1px solid rgba(228,198,138,.28);padding-top:9px}
+.savehint{font-size:11.5px;color:var(--muted);margin:10px 2px 0}
+.backtop{display:block;text-align:center;margin-top:18px;font-size:12px;color:var(--navy)}
+footer{border-top:1px solid var(--rule);margin-top:22px;padding:14px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.75}
+footer b{color:var(--navy)}
+@media(max-width:640px){
+ .summary{position:static}
+}
+@media(max-width:420px){
+ h1{font-size:20px}
+ .summary .amt{font-size:23px}
+ .btn{padding:8px 11px;font-size:12.5px}
+}
+</style></head><body>
+<header><div class="wrap">
+<div class="kick">KORENART PRESS · MONEY SERIES 06 · JAPAN EDITION</div>
+<h1>15分節税・固定費チェック計算機</h1>
+<p>10項目のうち、自分に当てはまるものだけチェックしてください。年間の見直し額が自動で合計され、15分実行プランが作られます。</p>
+<span class="badge">オフラインで動作 · 入力内容はこの端末にのみ保存</span>
+</div></header>
+<main><div data-mz-ad="top-slim"></div>
+<div class="summary" id="summary">
+ <div class="tot"><div class="lbl">年間の見直し額</div><div class="amt" id="total">年 0円</div>
+ <div class="sub"><span id="monthly">月平均 0円</span> · <span id="cnt">0 / 10 項目チェック</span></div></div>
+ <div class="btns">
+  <button class="btn" id="planBtn" type="button">15分実行プランを作る</button>
+  <button class="btn alt" id="allBtn" type="button">すべてチェック</button>
+  <button class="btn alt" id="resetBtn" type="button">リセット</button>
+ </div>
+</div>
+<div class="intro">チェックした項目の<b>月あたりの見直し額の目安</b>は、自分の状況に合わせて書き換えられます。金額は本編の計算例をもとにした初期値で、実際の金額は収入・料金プラン・保険・契約内容によって変わります。ボタンを押さなくても、合計はリアルタイムで変わります。</div>
+<div class="grid">
+<div class="card" id="card-t1">
+ <label class="tick" aria-label="格安SIM・MVNOへ乗り換え を選択"><input type="checkbox" id="cb-t1"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 01番</span><span class="ctitle">格安SIM・MVNOへ乗り換え</span></div>
+  <div class="cdesc">スマホ代が月8,000円を超えていて、データは月20GBも使っていない。</div>
+  <div class="crow"><label for="amt-t1">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t1" type="number" inputmode="numeric" min="0" step="1000" value="6000"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t1" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 3か月の使用量を確認し、格安SIMに乗り換える</div>
+ </div>
+</div>
+<div class="card" id="card-t2">
+ <label class="tick" aria-label="料金プランの見直し を選択"><input type="checkbox" id="cb-t2"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 02番</span><span class="ctitle">料金プランの見直し</span></div>
+  <div class="cdesc">大容量プランを契約しているが、半分も使っていない。</div>
+  <div class="crow"><label for="amt-t2">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t2" type="number" inputmode="numeric" min="0" step="1000" value="2500"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t2" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ キャリアアプリでプランを1段階下げる</div>
+ </div>
+</div>
+<div class="card" id="card-t3">
+ <label class="tick" aria-label="オプション・有料サービスの解約 を選択"><input type="checkbox" id="cb-t3"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 04番</span><span class="ctitle">オプション・有料サービスの解約</span></div>
+  <div class="cdesc">名前も知らない月額オプションが請求書に並んでいる。</div>
+  <div class="crow"><label for="amt-t3">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t3" type="number" inputmode="numeric" min="0" step="1000" value="2300"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t3" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ マイページから使っていないオプションを全部解約する</div>
+ </div>
+</div>
+<div class="card" id="card-t4">
+ <label class="tick" aria-label="動画配信の重複解約 を選択"><input type="checkbox" id="cb-t4"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 05番</span><span class="ctitle">動画配信の重複解約</span></div>
+  <div class="cdesc">動画配信を2本以上契約していて、片方はほとんど見ていない。</div>
+  <div class="crow"><label for="amt-t4">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t4" type="number" inputmode="numeric" min="0" step="1000" value="1490"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t4" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 視聴履歴が少ない動画配信を解約する</div>
+ </div>
+</div>
+<div class="card" id="card-t5">
+ <label class="tick" aria-label="アプリ・クラウドの月額整理 を選択"><input type="checkbox" id="cb-t5"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 06番</span><span class="ctitle">アプリ・クラウドの月額整理</span></div>
+  <div class="cdesc">無料トライアルのあと、そのまま毎月引き落とされているアプリがある。</div>
+  <div class="crow"><label for="amt-t5">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t5" type="number" inputmode="numeric" min="0" step="1000" value="1200"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t5" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ サブスク管理画面から使っていないアプリを解約する</div>
+ </div>
+</div>
+<div class="card" id="card-t6">
+ <label class="tick" aria-label="保険の重複・特約の整理 を選択"><input type="checkbox" id="cb-t6"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 09番</span><span class="ctitle">保険の重複・特約の整理</span></div>
+  <div class="cdesc">家族の保険を1枚の紙にまとめたことがない。</div>
+  <div class="crow"><label for="amt-t6">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t6" type="number" inputmode="numeric" min="0" step="1000" value="2500"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t6" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 保険証券を1枚にまとめ、重複する特約を確認する</div>
+ </div>
+</div>
+<div class="card" id="card-t7">
+ <label class="tick" aria-label="年末調整の出し忘れ を選択"><input type="checkbox" id="cb-t7"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 15番</span><span class="ctitle">年末調整の出し忘れ</span></div>
+  <div class="cdesc">生命保険料・地震保険料・iDeCoの控除証明書を出し忘れている。</div>
+  <div class="crow"><label for="amt-t7">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t7" type="number" inputmode="numeric" min="0" step="1000" value="5600"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t7" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 控除証明書3枚をそろえて年末調整の申告書に添付する</div>
+ </div>
+</div>
+<div class="card" id="card-t8">
+ <label class="tick" aria-label="iDeCoの掛金（月62,000円） を選択"><input type="checkbox" id="cb-t8"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 20番</span><span class="ctitle">iDeCoの掛金（月62,000円）</span></div>
+  <div class="cdesc">会社員・公務員などで、iDeCoの掛金をまだ使っていない。</div>
+  <div class="crow"><label for="amt-t8">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t8" type="number" inputmode="numeric" min="0" step="1000" value="18800"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t8" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ iDeCoの区分別上限を確認し、掛金を設定・変更する</div>
+ </div>
+</div>
+<div class="card" id="card-t9">
+ <label class="tick" aria-label="ふるさと納税 を選択"><input type="checkbox" id="cb-t9"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 21番</span><span class="ctitle">ふるさと納税</span></div>
+  <div class="cdesc">ふるさと納税をしたことがない、または上限を計算していない。</div>
+  <div class="crow"><label for="amt-t9">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t9" type="number" inputmode="numeric" min="0" step="1000" value="1400"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t9" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 住民税所得割から上限を計算して寄附し、ワンストップ申請書を出す</div>
+ </div>
+</div>
+<div class="card" id="card-t10">
+ <label class="tick" aria-label="住宅ローン控除 を選択"><input type="checkbox" id="cb-t10"/><span></span></label>
+ <div class="body">
+  <div class="chead"><span class="bno">本編 23番</span><span class="ctitle">住宅ローン控除</span></div>
+  <div class="cdesc">住宅ローンで家を買って入居した年がある、または控除を確認していない。</div>
+  <div class="crow"><label for="amt-t10">月あたりの見直し額の目安</label>
+   <input class="amtin" id="amt-t10" type="number" inputmode="numeric" min="0" step="1000" value="20400"/><span class="per">円 / 月</span>
+   <span class="per" id="yr-t10" style="font-weight:800;color:#B8822C"></span></div>
+  <div class="action">▶ 年末残高証明書で控除額を計算し、確定申告または年末調整で申告する</div>
+ </div>
+</div></div>
+<div class="plan" id="plan">
+ <h2>あなたの15分実行プラン</h2>
+ <p class="psub"><b id="planTotal"></b> · まずやること: <span id="planTop"></span></p>
+ <div class="stages" id="stages"></div>
+ <div class="planfoot">実行したら3か月後にもう一度開いて、同じ項目を確認しましょう。チェックと金額はこのブラウザに自動保存されます。この道具は一般的な節約の参考資料であり、税務・投資の助言ではありません。</div>
+</div>
+<p class="savehint">※ チェック状態と入力値はこの端末のブラウザ（localStorage）にのみ保存され、どこにも送信されません。ブラウザの履歴を消すと一緒に消えます。</p>
+<a class="backtop" href="#summary">↑ 合計に戻る</a>
+<footer><b>KORENART PRESS</b> · 2027 新NISA・基礎控除104万円・固定費カット 15分節税チェックリスト 付録ツール<br/>基準: 2026年12月18日時点の法令・公表資料と一般的な料金水準にもとづく計算例 · お問い合わせ korenart.kr<br/>この道具は一般的な節約・税制の情報ガイドであり、個別の税務相談・投資助言ではありません。税制・料金は変わることがあるので、実際の申告・解約・乗り換えの前に、国税庁のタックスアンサー・e-Tax・税務署、お住まいの市区町村、または専門家にご自身の条件で確認してください。</footer>
+<div data-mz-aff="auto"></div></main>
+<script>
+(function(){
+ var ITEMS = [{"id": "t1", "book": "01", "title": "格安SIM・MVNOへ乗り換え", "desc": "スマホ代が月8,000円を超えていて、データは月20GBも使っていない。", "monthly": 6000, "stage": 1, "action": "3か月の使用量を確認し、格安SIMに乗り換える"}, {"id": "t2", "book": "02", "title": "料金プランの見直し", "desc": "大容量プランを契約しているが、半分も使っていない。", "monthly": 2500, "stage": 1, "action": "キャリアアプリでプランを1段階下げる"}, {"id": "t3", "book": "04", "title": "オプション・有料サービスの解約", "desc": "名前も知らない月額オプションが請求書に並んでいる。", "monthly": 2300, "stage": 1, "action": "マイページから使っていないオプションを全部解約する"}, {"id": "t4", "book": "05", "title": "動画配信の重複解約", "desc": "動画配信を2本以上契約していて、片方はほとんど見ていない。", "monthly": 1490, "stage": 1, "action": "視聴履歴が少ない動画配信を解約する"}, {"id": "t5", "book": "06", "title": "アプリ・クラウドの月額整理", "desc": "無料トライアルのあと、そのまま毎月引き落とされているアプリがある。", "monthly": 1200, "stage": 2, "action": "サブスク管理画面から使っていないアプリを解約する"}, {"id": "t6", "book": "09", "title": "保険の重複・特約の整理", "desc": "家族の保険を1枚の紙にまとめたことがない。", "monthly": 2500, "stage": 2, "action": "保険証券を1枚にまとめ、重複する特約を確認する"}, {"id": "t7", "book": "15", "title": "年末調整の出し忘れ", "desc": "生命保険料・地震保険料・iDeCoの控除証明書を出し忘れている。", "monthly": 5600, "stage": 3, "action": "控除証明書3枚をそろえて年末調整の申告書に添付する"}, {"id": "t8", "book": "20", "title": "iDeCoの掛金（月62,000円）", "desc": "会社員・公務員などで、iDeCoの掛金をまだ使っていない。", "monthly": 18800, "stage": 3, "action": "iDeCoの区分別上限を確認し、掛金を設定・変更する"}, {"id": "t9", "book": "21", "title": "ふるさと納税", "desc": "ふるさと納税をしたことがない、または上限を計算していない。", "monthly": 1400, "stage": 3, "action": "住民税所得割から上限を計算して寄附し、ワンストップ申請書を出す"}, {"id": "t10", "book": "23", "title": "住宅ローン控除", "desc": "住宅ローンで家を買って入居した年がある、または控除を確認していない。", "monthly": 20400, "stage": 3, "action": "年末残高証明書で控除額を計算し、確定申告または年末調整で申告する"}];
+ var KEY = 'quicksave200jp_calc_v1';
+ var state = {checked:{}, amounts:{}};
+ ITEMS.forEach(function(it){ state.amounts[it.id] = it.monthly; });
+ try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw);
+   if(o && o.checked) state.checked = o.checked;
+   if(o && o.amounts){ ITEMS.forEach(function(it){ if(typeof o.amounts[it.id] === 'number' && o.amounts[it.id] >= 0) state.amounts[it.id] = o.amounts[it.id]; }); }
+ }}catch(e){}
+ function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+ function yen(n){ return fmt(n) + '円'; }
+ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+ function annualOf(it){ return Math.round(state.amounts[it.id] || 0) * 12; }
+ function totalAnnual(){ var t = 0; ITEMS.forEach(function(it){ if(state.checked[it.id]) t += annualOf(it); }); return t; }
+ function checkedCount(){ var n = 0; ITEMS.forEach(function(it){ if(state.checked[it.id]) n++; }); return n; }
+ ITEMS.forEach(function(it){
+   var card = document.getElementById('card-' + it.id);
+   var cb = document.getElementById('cb-' + it.id);
+   var inp = document.getElementById('amt-' + it.id);
+   var yel = document.getElementById('yr-' + it.id);
+   cb.checked = !!state.checked[it.id];
+   inp.value = state.amounts[it.id];
+   card.classList.toggle('on', !!state.checked[it.id]);
+   yel.textContent = '年 ' + yen(annualOf(it));
+   cb.addEventListener('change', function(){ state.checked[it.id] = cb.checked; card.classList.toggle('on', cb.checked); save(); updateSummary(); });
+   inp.addEventListener('input', function(){
+     var v = parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10);
+     if(isNaN(v)) v = 0;
+     state.amounts[it.id] = v; yel.textContent = '年 ' + yen(annualOf(it)); save(); updateSummary();
+   });
+   inp.addEventListener('blur', function(){ inp.value = state.amounts[it.id]; });
+ });
+ function updateSummary(){
+   var t = totalAnnual();
+   document.getElementById('total').textContent = '年 ' + yen(t);
+   document.getElementById('monthly').textContent = '月平均 ' + yen(Math.round(t / 12));
+   document.getElementById('cnt').textContent = checkedCount() + ' / ' + ITEMS.length + ' 項目チェック';
+ }
+ function stageBlock(stage, label, mins){
+   var list = ITEMS.filter(function(it){ return state.checked[it.id] && it.stage === stage; });
+   list.sort(function(a,b){ return annualOf(b) - annualOf(a); });
+   var head = '<h3>' + label + '</h3><div class="smins">' + mins + ' · ' + list.length + '件</div>';
+   if(!list.length) return '<div class="stage">' + head + '<div class="none">該当する項目はありません。</div></div>';
+   var ul = '<ul>';
+   list.forEach(function(it){
+     ul += '<li><b>' + it.title + '</b> — ' + it.action + ' <span style="color:#FFD79A;font-weight:800">(年 ' + yen(annualOf(it)) + ')</span></li>';
+   });
+   ul += '</ul>';
+   return '<div class="stage">' + head + ul + '</div>';
+ }
+ function buildPlan(){
+   var t = totalAnnual();
+   var plan = document.getElementById('plan');
+   plan.classList.add('show');
+   document.getElementById('planTotal').textContent = '年 ' + yen(t) + '（' + checkedCount() + '項目）';
+   var top = ITEMS.filter(function(it){ return state.checked[it.id]; }).sort(function(a,b){ return annualOf(b) - annualOf(a); }).slice(0,3);
+   var topTxt = top.length ? top.map(function(it){ return it.title; }).join(' · ') : 'チェックされた項目がありません。上から自分に当てはまる項目を選んでください。';
+   document.getElementById('planTop').textContent = topTxt;
+   document.getElementById('stages').innerHTML =
+     stageBlock(1, '1段階 · いますぐ5分', 'スマホで今すぐ終わるもの') +
+     stageBlock(2, '2段階 · 今週中10分', '明細・証券を確認するもの') +
+     stageBlock(3, '3段階 · 今月中', '書類・申告が必要なもの');
+   plan.scrollIntoView({behavior:'smooth', block:'start'});
+   window.__calc.planDone = true;
+ }
+ document.getElementById('planBtn').addEventListener('click', buildPlan);
+ document.getElementById('resetBtn').addEventListener('click', function(){
+   ITEMS.forEach(function(it){ state.checked[it.id] = false; state.amounts[it.id] = it.monthly; });
+   save();
+   ITEMS.forEach(function(it){
+     document.getElementById('cb-' + it.id).checked = false;
+     document.getElementById('amt-' + it.id).value = state.amounts[it.id];
+     document.getElementById('yr-' + it.id).textContent = '年 ' + yen(annualOf(it));
+     document.getElementById('card-' + it.id).classList.remove('on');
+   });
+   document.getElementById('plan').classList.remove('show');
+   window.__calc.planDone = false;
+   updateSummary();
+ });
+ document.getElementById('allBtn').addEventListener('click', function(){
+   ITEMS.forEach(function(it){ state.checked[it.id] = true; document.getElementById('cb-' + it.id).checked = true; document.getElementById('card-' + it.id).classList.add('on'); });
+   save(); updateSummary();
+ });
+ updateSummary();
+ window.__calc = { items: ITEMS, state: state, totalAnnual: totalAnnual, checkedCount: checkedCount,
+                   buildPlan: buildPlan, fmt: fmt, planDone: false };
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261218b" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261218b" defer></script>
+</body></html>
