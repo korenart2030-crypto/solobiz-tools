@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1420">
+<title>가족 규칙 만들기 — 합의서 생성 · 양육 스트레스 체크</title>
+<meta name="description" content="연령을 고르고 화면·게임·숙제·잠·집안일·가족 시간 조항을 골라 인쇄할 수 있는 가족 규칙 합의서를 만듭니다. 양육 스트레스 20문항 채점. 인터넷 없이 동작.">
+<style>
+:root{
+ --paper:#FBF7F4; --panel:#FFFCF9; --ink:#241C20; --ink2:#43353B; --muted:#6F6267;
+ --rule:#E1D5CF; --plum:#3E2233; --plum2:#5C3346; --copper:#B37B4A; --copper2:#F3E2D0;
+ --sage:#4C6B5A; --sage2:#E4EEE7; --danger:#9C3B33; --danger2:#F7E3DE; --blue:#3A5A7A; --blue2:#E6ECF3;
+ --shadow:0 2px 14px rgba(62,34,51,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.68;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#2A1420,#3E2233 60%,#4E3244);color:#FAF3EC;padding:1rem 1rem .75rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.12em;margin:.3em 0 .15em;font-weight:900;line-height:1.3}
+header p{margin:0;font-size:.76em;color:#E4D3C8}
+.tabs{display:flex;gap:.3rem;padding:.55rem .8rem 0;background:var(--plum);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-size:.8em;font-weight:800;border:none;border-radius:10px 10px 0 0;padding:.5em .9em;
+ background:rgba(255,255,255,.14);color:#F3E7DF;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--plum)}
+main{max-width:760px;margin:0 auto;padding:.9rem .9rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.02em;color:var(--plum);margin:1.1em 0 .5em;border-bottom:2px solid var(--plum);padding-bottom:.3em}
+h3{font-size:.94em;color:var(--plum2);margin:1em 0 .4em;padding-left:.5em;border-left:3px solid var(--copper)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.62}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .95em;margin:.6em 0}
+.card.hl{border-color:var(--copper);box-shadow:var(--shadow)}
+.card.warn{border-color:var(--danger);background:var(--danger2)}
+.badge{display:inline-block;font-size:.7em;font-weight:900;padding:.12em .55em;border-radius:99px;
+ background:var(--copper2);color:var(--copper)}
+.badge.t{background:var(--sage2);color:var(--sage)}
+.badge.d{background:var(--danger2);color:var(--danger)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.25em;font-size:.78em;color:var(--muted);font-weight:700}
+input,select,textarea{font:inherit;font-size:.95em;padding:.42em .5em;border:1px solid var(--rule);border-radius:9px;
+ background:var(--panel);color:var(--ink);min-width:0}
+input[type=number]{width:6.4em}
+textarea{width:100%;min-height:6em;line-height:1.65}
+button.primary{font:inherit;font-size:.9em;font-weight:900;background:var(--plum);color:#FAF4EC;border:none;
+ border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+button.ghost{font:inherit;font-size:.82em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:10px;padding:.5em .9em;cursor:pointer}
+button.ghost.on{background:var(--copper);color:#241609;border-color:var(--copper)}
+.seg{display:flex;gap:.35em;flex-wrap:wrap;margin:.4em 0 .8em}
+.seg button{font:inherit;font-size:.8em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:1px solid var(--rule);border-radius:99px;padding:.42em .8em;cursor:pointer}
+.seg button.on{background:var(--plum);color:#FAF4EC;border-color:var(--plum)}
+table{width:100%;border-collapse:collapse;font-size:.82em;line-height:1.5}
+th{background:var(--plum);color:#FAF4EC;text-align:left;padding:.45em .5em;font-size:.92em;font-weight:800}
+td{border:1px solid var(--rule);padding:.35em .45em;vertical-align:top}
+td.b{font-weight:800;color:var(--copper);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(179,123,74,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.meter{height:8px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.3em 0 .2em}
+.meter i{display:block;height:100%;background:var(--copper)}
+.steps{margin:.4em 0 .5em;padding-left:1.2em;font-size:.9em}
+.steps li{margin:.25em 0}
+.pill{font-size:.74em;font-weight:800;color:var(--ink2);background:rgba(128,128,128,.1);border-radius:99px;
+ padding:.2em .6em}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2em;line-height:1.8}
+@media(max-width:520px){ body{font-size:15px} main{padding:.8rem .7rem 5rem} }
+
+.pick{display:flex;gap:.6em;align-items:flex-start;border-bottom:1px dotted var(--rule);padding:.55em 0}
+.pick input{width:1.2em;height:1.2em;margin-top:.25em}
+.pick .t{flex:1}
+.pick .t b{font-size:.92em;color:var(--plum2)}
+.pick .t input{width:100%;font-size:.88em;margin-top:.25em}
+.pick .own{flex:0 0 5.4em}
+.doc{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:1em 1.1em;margin:.8em 0}
+.doc h3{border:none;padding:0;margin:0 0 .2em;font-size:1.04em;color:var(--plum)}
+.doc .meta{font-size:.76em;color:var(--muted);margin-bottom:.6em}
+.doc ol{padding-left:1.2em;font-size:.9em;line-height:1.75}
+.doc ol li{margin:.25em 0}
+.sign{display:flex;gap:1.2em;margin-top:1em;font-size:.8em;color:var(--muted)}
+.sign div{flex:1;border-top:1px solid var(--ink2);padding-top:.3em}
+@media print{
+  header,.tabs,footer,.noprint,#tab-set, .print-hint{display:none!important}
+  main{max-width:none;padding:0}
+  .doc{border:none;padding:0}
+  body{background:#fff;font-size:12pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">PARENTING · FAMILY RULE MAKER</div>
+  <h1>가족 규칙 만들기 — 합의서 · 스트레스 체크</h1>
+  <p>조항을 골라 인쇄할 수 있는 합의서를 만들고, 양육 스트레스 20문항을 채점합니다.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="rule">규칙 합의서</button>
+  <button data-tab="stress">스트레스 체크</button>
+  <button data-tab="about">쓰는 법</button>
+</div>
+<main>
+  <section class="tab on" id="tab-rule">
+    <p class="small">연령을 고르면 기본 조항이 나옵니다. 필요한 것만 고르고, 문장은 우리 집에 맞게 고쳐 쓰세요. 조항은 3~5개가 적당합니다.</p>
+    <div class="seg" id="ageSeg"></div>
+    <div id="pickList"></div>
+    <div class="row" style="margin:.8em 0">
+      <label class="field">아이 이름<input id="kid" placeholder="예: 지우" style="width:8em"></label>
+      <label class="field">정한 날<input type="date" id="day"></label>
+      <label class="field">다시 보는 날<input type="date" id="review"></label>
+    </div>
+    <div class="row noprint">
+      <button class="primary" id="btnMake">합의서 만들기</button>
+      <button class="ghost" id="btnPrintRule">인쇄</button>
+      <button class="ghost" id="btnResetRule">처음부터</button>
+    </div>
+    <div id="docOut"></div>
+    <p class="small print-hint">인쇄가 안 되면 화면을 사진으로 찍어 두십시오. 서명은 아이 손으로.</p>
+  </section>
+
+  <section class="tab" id="tab-stress">
+    <p class="small">지난 2주를 기준으로 답하세요. 0 = 전혀 아니다, 1 = 가끔, 2 = 자주, 3 = 거의 매일. 결과는 아이 평가가 아니라 부모의 상태입니다.</p>
+    <div id="stressList"></div>
+    <div class="row" style="margin:.8em 0">
+      <button class="primary" id="btnStress">채점</button>
+      <button class="ghost" id="btnResetStress">지우기</button>
+    </div>
+    <div id="stressOut"></div>
+  </section>
+
+  <section class="tab" id="tab-about">
+    <h2>쓰는 법</h2>
+    <ol class="steps">
+      <li><b>규칙 합의서</b> — 연령 선택 → 조항 고르기 → 문장 고치기 → 이름·날짜 → 만들기 → 인쇄.</li>
+      <li><b>스트레스 체크</b> — 20문항 채점. 가장 높은 영역 하나만 이번 주에 줄입니다.</li>
+    </ol>
+    <div class="card"><p class="small"><b>기록은 기기에만</b> — 입력한 내용은 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</p></div>
+    <div class="card"><p class="small"><b>합의서 원칙</b> — 아이가 문장을 쓰고, 대가는 시간으로 정하고, 2주 뒤 다시 봅니다.
+    벌은 그 자리에서 끝나지만 결과는 내일로 이어집니다.</p></div>
+  </section>
+</main>
+<footer>© 2026 KORENART PRESS · 영유아·초등·사춘기 자녀 대화·스마트폰·학습 습관 실전 키트 수록 도구</footer>
+<script>
+const D = {"ages": [{"id": "toddler", "name": "유아 (3~6세)", "short": "유아"}, {"id": "elem-low", "name": "초등 저학년 (7~9세)", "short": "초등저"}, {"id": "elem-high", "name": "초등 고학년 (10~12세)", "short": "초등고"}, {"id": "teen", "name": "중·고등 (13~18세)", "short": "중고등"}], "ruleCats": [{"id": "screen", "name": "화면(스마트폰·태블릿)"}, {"id": "game", "name": "게임"}, {"id": "homework", "name": "숙제·공부"}, {"id": "sleep", "name": "잠"}, {"id": "chore", "name": "집안일"}, {"id": "family", "name": "가족 시간"}], "rules": {"toddler": {"screen": {"clause": "영상은 밥 먹을 때·잠들기 전에 보지 않는다", "options": ["하루 두 번, 한 번에 15분", "밥상에서는 화면을 끈다", "잠들기 1시간 전에는 화면을 끈다"], "owner": "부모"}, "game": {"clause": "게임은 보호자와 함께 10분씩만 한다", "options": ["함께 앉아서만", "하루 10분", "주말에만"], "owner": "부모"}, "homework": {"clause": "놀이·책은 정해진 자리에서 하고, 끝나면 스스로 정리한다", "options": ["같은 자리에서", "끝나면 정리", "5분씩"], "owner": "함께"}, "sleep": {"clause": "저녁 9시에 이불에 눕고, 책 한 권 읽고 잔다", "options": ["9시 취침", "책 한 권", "불 끄고 노래 한 곡"], "owner": "부모"}, "chore": {"clause": "식사 후 그릇을 자기 그릇만이라도 싱크대에 놓는다", "options": ["자기 그릇", "장난감 정리", "빨래통에 옷 넣기"], "owner": "아이"}, "family": {"clause": "저녁 식사는 함께 앉아 15분", "options": ["저녁 함께", "주말 산책", "잠들기 전 이야기"], "owner": "가족"}}, "elem-low": {"screen": {"clause": "숙제를 끝낸 뒤 20분, 타이머가 울리면 내가 끈다", "options": ["숙제 뒤 20분", "주말 40분", "식사 시간엔 끄기"], "owner": "함께"}, "game": {"clause": "게임은 평일 30분, 주말 1시간", "options": ["평일 30분", "주말 1시간", "친구와 하면 40분"], "owner": "함께"}, "homework": {"clause": "숙제는 저녁 7시 전에 시작하고, 가방은 자기 전에 함께 확인한다", "options": ["7시 전 시작", "가방 확인", "준비물 체크표"], "owner": "함께"}, "sleep": {"clause": "9시 30분에 이불, 폰은 거실 충전", "options": ["9시 30분", "10시", "폰 거실"], "owner": "부모"}, "chore": {"clause": "내 물건 정리와 식탁 닦기를 주 3회", "options": ["식탁 닦기", "분리수거", "방 정리"], "owner": "아이"}, "family": {"clause": "주 1회 가족 영화 또는 보드게임", "options": ["금요일 저녁", "주말 오후", "보드게임"], "owner": "가족"}}, "elem-high": {"screen": {"clause": "평일 화면 1시간(숙제 제외), 밤 10시에 거실 충전", "options": ["평일 1시간", "10시 거실 충전", "식사 중 금지"], "owner": "함께"}, "game": {"clause": "게임은 평일 1시간, 주말 2시간. 끝나는 시간을 내가 정한다", "options": ["평일 1시간", "주말 2시간", "시험 2주 전 절반"], "owner": "함께"}, "homework": {"clause": "숙제는 저녁 8시 전에 시작, 계획은 내가 종이에 적는다", "options": ["8시 전", "계획 종이", "주 1회 점검"], "owner": "아이"}, "sleep": {"clause": "11시 취침, 폰은 거실에서 충전", "options": ["11시", "10시 30분", "폰 거실"], "owner": "함께"}, "chore": {"clause": "내 방 청소 주 1회, 설거지 주 2회", "options": ["방 청소", "설거지", "빨래 개기"], "owner": "아이"}, "family": {"clause": "일요일 저녁 30분 가족 시간(폰 내려놓기)", "options": ["일요일 저녁", "토요일 아침", "산책"], "owner": "가족"}}, "teen": {"screen": {"clause": "잠자는 방에는 폰을 두지 않는다. 충전은 거실", "options": ["방에 폰 없음", "새벽 알림 끄기", "식사 중 폰 내려놓기"], "owner": "함께"}, "game": {"clause": "평일 게임 1시간 30분, 주말 3시간. 시험 기간은 함께 조정", "options": ["평일 1시간 30분", "주말 3시간", "시험 기간 조정"], "owner": "아이"}, "homework": {"clause": "평일 공부는 10시까지, 그 뒤엔 쉰다", "options": ["10시까지", "자기 전 30분", "주간 계획 공유"], "owner": "아이"}, "sleep": {"clause": "평일 12시 취침, 주말 1시간 늦게까지", "options": ["12시", "11시 30분", "주말 1시간 연장"], "owner": "함께"}, "chore": {"clause": "내 빨래와 방 청소는 내가, 주 1회 공용 청소 돕기", "options": ["내 빨래", "방 청소", "주 1회 공용"], "owner": "아이"}, "family": {"clause": "주 1회 저녁 식사는 함께, 폰은 바구니에", "options": ["주 1회 저녁", "일요일 점심", "차 안 대화"], "owner": "가족"}}}, "stress": [{"id": "s1", "q": "아이 일로 잠이 부족하거나 잠들기 어렵다", "area": "몸"}, {"id": "s2", "q": "어깨·목·등이 뻣뻣하고 두통이 잦다", "area": "몸"}, {"id": "s3", "q": "밥을 거르거나 급하게 먹는 날이 많다", "area": "몸"}, {"id": "s4", "q": "쉬어도 피로가 풀리지 않는다", "area": "몸"}, {"id": "s5", "q": "가슴이 두근거리거나 숨이 답답할 때가 있다", "area": "몸"}, {"id": "s6", "q": "아이 앞에서 소리를 지르고 나서 후회한다", "area": "마음"}, {"id": "s7", "q": "아이에게 나쁜 부모라는 생각이 든다", "area": "마음"}, {"id": "s8", "q": "아이의 말에 쉽게 짜증이 오른다", "area": "마음"}, {"id": "s9", "q": "웃는 날이 거의 없다고 느낀다", "area": "마음"}, {"id": "s10", "q": "아이 걱정이 머리에서 떠나지 않는다", "area": "마음"}, {"id": "s11", "q": "배우자·가족과 육아 이야기로 다툰다", "area": "관계"}, {"id": "s12", "q": "내가 혼자 다 하는 것 같다", "area": "관계"}, {"id": "s13", "q": "도움을 청할 사람이 없다고 느낀다", "area": "관계"}, {"id": "s14", "q": "친구·지인을 만나는 일이 줄었다", "area": "관계"}, {"id": "s15", "q": "아이의 학교·학원 일이 나를 압박한다", "area": "관계"}, {"id": "s16", "q": "일·집안일·육아를 동시에 하느라 시간이 없다", "area": "일상"}, {"id": "s17", "q": "휴식·취미에 쓰는 시간이 사실상 없다", "area": "일상"}, {"id": "s18", "q": "아이의 화면·게임 시간 때문에 매일 부딪힌다", "area": "일상"}, {"id": "s19", "q": "경제적 부담이 아이 일과 연결되어 걱정된다", "area": "일상"}, {"id": "s20", "q": "아이의 성적·행동을 다른 집과 비교하게 된다", "area": "일상"}], "bands": [[14, "안정", "지금의 리듬을 유지하세요. 주 1회 30분, 나만의 시간을 지키면 충분합니다."], [29, "주의", "한 영역이 이미 눌려 있습니다. 이번 주에 가장 낮은 영역 하나만 줄여 보세요."], [44, "높음", "몸과 마음이 함께 지쳐 있습니다. 배우자·가족에게 구체적으로 하나를 부탁하고, 수면을 먼저 되찾으세요."], [60, "위험", "혼자 버티는 구간이 아닙니다. 30일 안에 상담(가족센터·정신건강복지센터 1577-0199)을 한 번 예약하세요. 아이를 혼내는 횟수가 줄지 않으면 더 서두르십시오."]]};
+const KEY='parenting_rule_maker_v1';
+let state={age:'elem-high', picks:{}, custom:{}, kid:'', day:'', review:'', stress:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) state=Object.assign(state, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+    window.scrollTo(0,0); };
+});
+
+/* ---------- 규칙 ---------- */
+function ruleClauses(age, picks){
+  const out=[];
+  D.ruleCats.forEach(c=>{
+    if(picks.indexOf(c.id)<0) return;
+    const r=D.rules[age][c.id];
+    out.push(c.name+': '+r.clause+' (확인: '+r.owner+')');
+  });
+  return out;
+}
+const ageSeg=document.getElementById('ageSeg');
+ageSeg.innerHTML=D.ages.map(a=>`<button data-id="${a.id}">${a.name}</button>`).join('');
+if(!Object.keys(state.picks).length){ ['screen','game','sleep'].forEach(k=>state.picks[k]=true); }
+function fillPicks(){
+  ageSeg.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.id===state.age));
+  const list=document.getElementById('pickList');
+  list.innerHTML = D.ruleCats.map(c=>{
+    const r=D.rules[state.age][c.id];
+    const cur = state.custom[c.id]!==undefined ? state.custom[c.id] : r.clause;
+    const on = !!state.picks[c.id];
+    return `<label class="pick"><input type="checkbox" data-cat="${c.id}" ${on?'checked':''}>
+      <span class="t"><b>${c.name}</b> <span class="pill">${r.options.join(' / ')}</span>
+      <input type="text" data-text="${c.id}" value="${cur.replace(/"/g,'&quot;')}"></span>
+      <select class="own" data-own="${c.id}">
+        <option value="부모" ${r.owner==='부모'?'selected':''}>부모</option>
+        <option value="아이" ${r.owner==='아이'?'selected':''}>아이</option>
+        <option value="함께" ${r.owner==='함께'?'selected':''}>함께</option>
+        <option value="가족" ${r.owner==='가족'?'selected':''}>가족</option>
+      </select></label>`;
+  }).join('');
+  list.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.onchange=()=>{ state.picks[cb.dataset.cat]=cb.checked; save(); };
+  });
+  list.querySelectorAll('input[type=text]').forEach(inp=>{
+    inp.oninput=()=>{ state.custom[inp.dataset.text]=inp.value; save(); };
+  });
+  list.querySelectorAll('select').forEach(sel=>{
+    sel.onchange=()=>{ state.own=state.own||{}; state.own[sel.dataset.own]=sel.value; save(); };
+  });
+}
+ageSeg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.age=b.dataset.id; save(); fillPicks(); document.getElementById('docOut').innerHTML=''; });
+fillPicks();
+const kidEl=document.getElementById('kid'), dayEl=document.getElementById('day'), revEl=document.getElementById('review');
+kidEl.value=state.kid||''; dayEl.value=state.day||''; revEl.value=state.review||'';
+kidEl.oninput=()=>{ state.kid=kidEl.value; save(); };
+dayEl.onchange=()=>{ state.day=dayEl.value; save(); };
+revEl.onchange=()=>{ state.review=revEl.value; save(); };
+document.getElementById('btnResetRule').onclick=()=>{ state.picks={screen:true,game:true,sleep:true}; state.custom={}; save();
+  fillPicks(); document.getElementById('docOut').innerHTML=''; };
+function buildDoc(){
+  const ids = D.ruleCats.filter(c=>state.picks[c.id]).map(c=>c.id);
+  const items = D.ruleCats.filter(c=>state.picks[c.id]).map(c=>{
+    const text = state.custom[c.id]!==undefined ? state.custom[c.id] : D.rules[state.age][c.id].clause;
+    const own = (state.own||{})[c.id] || D.rules[state.age][c.id].owner;
+    return `<li><b>${c.name}</b> — ${text} <span class="small">(확인: ${own})</span></li>`;
+  }).join('');
+  const kid = (state.kid||'○○').trim();
+  return `<div class="doc" id="doc">
+    <h3>우리 가족 규칙 합의서</h3>
+    <div class="meta">${kid} · ${state.age? D.ages.find(a=>a.id===state.age).name : ''} · 정한 날 ${state.day||'____년 __월 __일'} · 다시 보는 날 ${state.review||'2주 뒤'}</div>
+    <ol>${items || '<li>조항을 하나 이상 골라 주세요.</li>'}</ol>
+    <p class="small">이 규칙은 영원한 판결이 아니라 2주 뒤에 다시 이야기하는 임시 합의입니다.</p>
+    <div class="sign"><div>아이 서명</div><div>보호자 서명</div></div>
+  </div>`;
+}
+document.getElementById('btnMake').onclick=()=>{
+  document.getElementById('docOut').innerHTML=buildDoc();
+  state.built=buildDoc(); save();
+};
+if(state.built) document.getElementById('docOut').innerHTML=state.built;
+document.getElementById('btnPrintRule').onclick=()=>{
+  if(!document.getElementById('doc')) document.getElementById('docOut').innerHTML=buildDoc();
+  window.print();
+};
+
+/* ---------- 스트레스 ---------- */
+function stressLevel(answers){
+  const area={몸:0,마음:0,관계:0,일상:0}, cnt={몸:0,마음:0,관계:0,일상:0};
+  let total=0;
+  D.stress.forEach(it=>{
+    const v = answers[it.id];
+    if(v===undefined || v===null) return;
+    const n=Math.max(0,Math.min(3,Number(v)));
+    total+=n; area[it.area]+=n; cnt[it.area]+=1;
+  });
+  let band='미응답', advice='';
+  D.bands.forEach(b=>{ if(total<=b[0] && band==='미응답'){ band=b[1]; advice=b[2]; } });
+  const avg={}; Object.keys(area).forEach(k=>{ avg[k]= cnt[k]? area[k]/cnt[k] : 0; });
+  let top=Object.keys(avg)[0];
+  Object.keys(avg).forEach(k=>{ if(avg[k]>avg[top]) top=k; });
+  const answered=Object.keys(cnt).reduce((s,k)=>s+cnt[k],0);
+  const rounded={}; Object.keys(avg).forEach(k=>{ rounded[k]=Math.round(avg[k]*100)/100; });
+  return {total:total, answered:answered, band:band, advice:advice, top:top, top_id:'', area:rounded};
+}
+const sl=document.getElementById('stressList');
+sl.innerHTML = D.stress.map((it,i)=>{
+  const cur=state.stress[it.id];
+  const opts=[0,1,2,3].map(v=>`<button type="button" data-id="${it.id}" data-v="${v}" class="${cur===v?'on':''}">${v}</button>`).join('');
+  return `<div class="card" style="padding:.55em .7em"><div style="font-size:.9em"><b>${i+1}.</b> ${it.q} <span class="pill">${it.area}</span></div>
+    <div class="seg" style="margin:.35em 0 0">${opts}</div></div>`;
+}).join('');
+sl.querySelectorAll('.seg button').forEach(b=>{
+  b.onclick=()=>{ state.stress[b.dataset.id]=Number(b.dataset.v); save();
+    b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); };
+});
+document.getElementById('btnResetStress').onclick=()=>{ state.stress={}; save();
+  sl.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); document.getElementById('stressOut').innerHTML=''; };
+document.getElementById('btnStress').onclick=()=>{
+  const r=stressLevel(state.stress);
+  const rows=Object.keys(r.area).map(k=>{
+    const pct=Math.round(r.area[k]/3*100);
+    return `<div style="margin:.5em 0"><div class="row" style="justify-content:space-between;font-size:.84em;font-weight:800">
+      <span>${k}</span><span>${r.area[k].toFixed(2)} / 3</span></div>
+      <div class="meter"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  document.getElementById('stressOut').innerHTML =
+    `<div class="card hl"><span class="badge">총점 ${r.total} / 60</span> <span class="badge t">${r.answered}문항 응답</span>
+       <p class="small" style="margin:.5em 0 .2em"><b>${r.band}</b> — ${r.advice}</p></div>
+     <h3>영역별 평균</h3>${rows}
+     <p class="small">가장 높은 영역은 <b>${r.top}</b>입니다. 이번 주에는 이 영역 하나만 줄여 보세요.</p>
+     ${r.total>=45?'<div class="card warn"><b>지금은 혼자 버티는 구간이 아닙니다.</b> 1577-0199(정신건강복지센터) · 1388(청소년전화) · 129(보건복지상담센터)로 상담을 예약하십시오.</div>':''}`;
+};
+</script>
+</body>
+</html>

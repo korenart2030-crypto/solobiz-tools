@@ -154,7 +154,7 @@ window.MONETIZE = {
     { topic: "cooking",  re: "^(food-|home-baking-25$|meal-prep-15$)" },
     { topic: "language", re: "^(toeic-|korean-topik|lang-|multi-lang-flashcard$)" },
     { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$)" },
-    { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$)" },
+    { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
     { topic: "health",   re: "^(health-|blood-test-decoder$|gut-health-reset$|neck-back-reset$|diet-fasting-kit$|fitness-kit$|burnout-reset-21$|eldercare-guide$|medical-claim-kit$|free-blood-sugar)" },
