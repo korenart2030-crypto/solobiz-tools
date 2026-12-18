@@ -164,7 +164,7 @@ window.MONETIZE = {
     { topic: "home",     re: "^(home-reno-kit$|moving-house-kit$|realestate-(kit|auction)$|jeonse-shield-kit$|us-foreclosure-taxlien$|self-interior$)" },
     { topic: "travel",   re: "^(travel-kit$|travel-japan-cheat$|travel-bangkok-chiangmai$)" },
     { topic: "focus",    re: "^(focus-pomodoro-kit$|two-hour-focus$|goal-sprint-kit$)" },
-    { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$)" },
+    { topic: "mind",     re: "^(calm-boundary$|family-talk-24$|everyday-defense$|quiet-closer$|healthy-meeting-guide$)" },
     { topic: "business", re: "^(daily-law$|contract-shield$|contract-check-kit$|one-line-biz$)" },
     { topic: "business", re: "" }
   ]
