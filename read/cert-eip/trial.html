@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 체험판 — 2027 정보처리기사 필기·실기 단기합격 실전 키트 · CBT 15문항 + 맛보기 PDF 13쪽</title>
+<style>
+:root{--ink:#141A24;--paper:#FCFAF4;--accent:#1F5A8E;--accent2:#E4EDF5;--teal:#0E5C51;--teal2:#E3EFEC;--red:#8E2F2F;--rule:#DED6C6;--muted:#6B6558}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+ line-height:1.65;font-size:16px;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.25rem;line-height:1.4;margin:.2em 0 .5em}
+.lead{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:14px}
+.meta{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.q{font-weight:700;margin:.2em 0 .8em;line-height:1.6}
+.choice{display:block;width:100%;text-align:left;border:1.5px solid var(--rule);background:#fff;border-radius:10px;
+ padding:11px 13px;margin-bottom:8px;font:inherit;cursor:pointer}
+.choice.ok{border-color:var(--teal);background:var(--teal2)}
+.choice.no{border-color:var(--red);background:#F7E6E3}
+.exp{margin-top:8px;font-size:.9rem;background:var(--accent2);border-radius:8px;padding:10px 12px;display:none}
+.exp.on{display:block}
+.bar{height:7px;background:#EDE8DC;border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;
+ font-weight:700;font-size:1rem;cursor:pointer}
+.hide{display:none}
+.note{font-size:.85rem;color:var(--muted)}
+</style><meta name="description" content="2027 정보처리기사 필기·실기 단기합격 실전 키트의 무료 체험판. 고르면 즉시 정답과 해설이 열리는 CBT 15문항, 맛보기 A5 PDF 13쪽(미리보기·도해 2·실기 1문제·10분 암기표). 완결판은 정가 29,000원 → 특가 4,900원(83% 할인).">
+<link rel="canonical" href="https://korenart.kr/read/cert-eip/trial.html">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="KORENART PRESS">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoloBiz Tools">
+<meta property="og:title" content="무료 체험판 — 2027 정보처리기사 필기·실기 단기합격 실전 키트">
+<meta property="og:image" content="https://korenart.kr/store/assets/covers/cert-eip-kr-card.webp">
+<meta property="og:url" content="https://korenart.kr/read/cert-eip/trial.html">
+<meta name="theme-color" content="#101725">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<style>
+.quick{background:var(--accent2);border:1px solid #C9D8E7;border-radius:12px;padding:.7em .95em;font-size:.86em;line-height:2;margin:.2em 0 1em}
+.quick a{color:#1F5A8E;font-weight:800;text-decoration:none;border-bottom:1px solid #BFD1E2}
+.quick a.gold{color:#8A5A2B;border-bottom-color:#D8CFBC}
+.cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;
+ border-radius:12px;padding:.9em 1.1em;margin:1.16em 0 .4em;font-size:.95em;line-height:1.5}
+.cta small{display:block;font-weight:600;font-size:.78em;color:#E4EDF5;margin-top:.25em}
+.zipbox{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.8em .95em;margin:.8em 0;font-size:.86em;line-height:1.8}
+.zipbox a{color:#0E5C51;font-weight:800}
+</style>
+</head><body><div class="wrap">
+<div class="quick"><b>바로 열기</b> — <a href="./">📱 리더로 본책 읽기(27장)</a> · <a href="EIP_CBT_100.html">📝 필기 CBT 100문항</a> · <a href="EIP_Code_SQL_Trainer.html">💻 실기 코드·SQL 트레이너 30문제</a> · <a class="gold" href="https://korenart.kr/store/p/ko/cert-eip.html">📘 완결판 4,900원</a></div>
+<h1>정보처리기사 실전 키트 — 무료 체험판 15문항</h1>
+<p class="lead">정식판은 100문항 문제은행(2027 실전 80문항 + 5과목 100문항)·과락 자동 판정·오답노트·상세 해설입니다.
+아래 15문항은 맛보기로, 고르면 바로 정답과 해설이 열립니다.</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta" id="pos"></div>
+<div class="card" id="card"></div>
+<div id="done" class="card hide"></div>
+<p class="note">본 체험판은 KORENART PRESS의 2027 정보처리기사 필기·실기 실전 키트 맛보기입니다. 문항은 출제기준 세세항목에 맞춰 새로 만든 자체 출제입니다.</p>
+<h1 style="font-size:1.05rem;margin-top:1.4em">체험판에 들어 있는 것</h1>
+<div class="zipbox"><b>① CBT 체험판 15문항</b> — 위에서 고르면 즉시 정답과 해설이 열립니다. 2027 개편 4과목(소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축 관리)의 맛보기 문항입니다.<br>
+<b>② 맛보기 A5 PDF 13쪽</b> — 미리보기·도해 2·실기 1문제·10분 암기표·정식판 안내 (무료 ZIP에 동봉)<br>
+<b>③ 바로열기 안내 PDF</b> — 기기별 여는 방법 (무료 ZIP에 동봉)<br>
+<a href="https://korenart.kr/store/free/Free-EIP-Kit-2027-Trial-KR-v1.0.zip" download>⬇ 무료 체험판 ZIP 내려받기 (CBT 15문항 HTML + 맛보기 PDF 13쪽 + 바로열기 안내)</a></div>
+<a class="cta" href="https://korenart.kr/store/p/ko/cert-eip.html">완결판 보기 — 정가 29,000원 → 특가 4,900원 (83% 할인)
+<small>A4 106쪽 + A5 큰글씨 223쪽 + EPUB 2종 + 리더 27장 + CBT 100문항 + 실기 코드·SQL 트레이너 30문제 + 암기 MP3 15트랙 · ♾️ 평생 소장</small></a>
+<p class="note" style="text-align:center">정식판은 100문항 문제은행(2027 실전 80문항·120분 + 5과목 100문항·150분) · 과락 자동 판정 · 오답노트 · 문항별 상세 해설입니다.</p>
+
+</div>
+<script>
+const QS = [{"sname": "소프트웨어 설계", "q": "UML 다이어그램 중 클래스의 속성(Attribute)과 연산(Operation), 클래스 사이의 연관·집합·합성 관계를 표현하는 것은?", "c": ["클래스 다이어그램", "유스케이스 다이어그램", "시퀀스 다이어그램", "상태 다이어그램"], "a": 0, "e": "클래스 다이어그램은 시스템을 구성하는 클래스와 그 속성·연산, 클래스 간의 관계(연관·집합·합성·일반화·의존)를 표현한다. 유스케이스 다이어그램은 사용자(액터)와 시스템 기능의 관계, 시퀀스 다이어그램은 시간 순서에 따른 객체 간 메시지 교환, 상태 다이어그램은 객체의 상태 변화를 표현한다."}, {"sname": "소프트웨어 설계", "q": "모듈 내부의 모든 요소가 단 하나의 기능을 수행하기 위해 긴밀하게 관련된 경우로, 가장 높은 응집도는?", "c": ["기능적 응집도", "순차적 응집도", "통신적 응집도", "절차적 응집도"], "a": 0, "e": "응집도는 우연적 → 논리적 → 시간적 → 절차적 → 통신적 → 순차적 → 기능적 응집도의 순으로 강해지며 기능적 응집도가 가장 높다. 순차적 응집도는 한 요소의 출력이 다음 요소의 입력으로 쓰이는 경우다."}, {"sname": "소프트웨어 설계", "q": "소프트웨어 아키텍처의 4+1 뷰에서 동시성, 성능, 확장성 등 실행 중 품질 속성을 다루는 뷰는?", "c": ["논리 뷰", "개발(구현) 뷰", "프로세스 뷰", "물리(배치) 뷰"], "a": 2, "e": "4+1 뷰는 논리 뷰(기능), 프로세스 뷰(동시성·성능·확장성), 개발 뷰(모듈 구성), 물리 뷰(배치·통신), 그리고 이들을 연결하는 시나리오(유스케이스) 뷰로 구성된다."}, {"sname": "소프트웨어 설계", "q": "요구사항 도출 기법 중 여러 전문가의 의견을 반복적으로 수렴해 합의를 이끌어 내는 방법으로, 익명으로 응답하고 조정자(진행자)가 결과를 정리해 다시 배포하는 기법은?", "c": ["브레인스토밍", "워크숍", "델파이 기법", "인터뷰"], "a": 2, "e": "델파이 기법은 전문가 집단에 익명 설문을 여러 차례 돌려 의견을 수렴한다. 대면 토론에서 생기는 영향력을 줄이는 것이 목적이다. 브레인스토밍·워크숍은 대면에서 자유롭게 의견을 내는 기법이다."}, {"sname": "소프트웨어 개발", "q": "익스트림 프로그래밍(XP)의 5가지 가치에 해당하지 않는 것은?", "c": ["의사소통", "단순성", "용기", "계획"], "a": 3, "e": "XP의 5대 가치는 의사소통(Communication), 단순성(Simplicity), 용기(Courage), 존중(Respect), 피드백(Feedback)이다. '계획'은 XP의 실천 방법인 '계획 세우기(Planning Game)'에 나오는 말이지 가치가 아니다."}, {"sname": "소프트웨어 개발", "q": "LOC 기법으로 LOC 20,000, 개발자 4명, 개발자 1인당 월 생산성 400 LOC/인월일 때 개발 기간은?", "c": ["10개월", "15개월", "25개월", "12.5개월"], "a": 3, "e": "노력(인월) = LOC ÷ 생산성 = 20,000 ÷ 400 = 50인월. 개발 기간 = 노력 ÷ 인원 = 50 ÷ 4 = 12.5개월이다."}, {"sname": "소프트웨어 개발", "q": "ISO/IEC 25010의 소프트웨어 제품 품질 특성 8가지에 해당하지 않는 것은?", "c": ["확장성", "이식성", "유지보수성", "호환성"], "a": 0, "e": "ISO/IEC 25010의 8가지 품질 특성은 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성이다. 확장성은 8가지 특성에 포함되지 않는다."}, {"sname": "소프트웨어 개발", "q": "비용 산정 기법 중 상향식( Bottom-up)에 해당하는 것은?", "c": ["LOC 기법", "전문가 감정 기법", "델파이 기법", "기능점수(FP) 기법"], "a": 0, "e": "LOC와 기능점수(FP)는 모듈·기능 단위로 규모를 계산해 비용을 산정하는 상향식 기법이다. 전문가 감정과 델파이는 전체를 전문가가 판단하는 하향식 기법이다."}, {"sname": "데이터베이스 구축", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL의 실행 결과로 반환되는 행 수는?\nSELECT dept_id, COUNT(*) AS cnt FROM emp WHERE salary >= 300 GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id", "c": ["3", "1", "2", "4"], "a": 0, "e": "WHERE salary >= 300을 먼저 적용하면 급여가 NULL인 한지민이 빠지고, dept_id별로 묶으면 10번 2명(김민수·임수아), 20번 3명(이서연·박지훈·정도현), 30번 2명(최수아·오세훈), 50번 1명(윤도현)이다. HAVING COUNT(*) >= 2로 50번을 제외하면 3행(10번 2명 / 20번 3명 / 30번 2명)이 남는다."}, {"sname": "데이터베이스 구축", "q": "트랜잭션의 특성 중 '트랜잭션이 성공적으로 완료되면 그 결과가 영구적으로 보존되어야 한다'에 해당하는 것은?", "c": ["지속성(Durability)", "원자성(Atomicity)", "일관성(Consistency)", "격리성(Isolation)"], "a": 0, "e": "ACID 특성: 원자성은 전부 또는 전무(all or nothing), 일관성은 트랜잭션 전후 데이터의 일관성 유지, 격리성은 실행 중인 트랜잭션의 결과가 다른 트랜잭션에 보이지 않음, 지속성은 완료된 결과가 영구적으로 보존됨이다."}, {"sname": "데이터베이스 구축", "q": "[표본 테이블] dept(dept_id, dname): 10 기획, 20 개발, 30 영업, 40 인사. emp(emp_id, name, dept_id, salary, bonus): 10행 — 김민수(10,350,NULL), 이서연(20,420,50), 박지훈(20,380,NULL), 최수아(30,350,30), 정도현(20,450,80), 강예린(30,280,NULL), 윤도현(50,320,20), 임수아(10,390,10), 한지민(20,NULL,5), 오세훈(30,410,NULL).\n다음 SQL에서 급여가 320인 사원(윤도현)의 DENSE_RANK() 결과값은?\nSELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS dr FROM emp WHERE salary IS NOT NULL", "c": ["7", "6", "8", "9"], "a": 0, "e": "salary 내림차순 순위는 450(1), 420(2), 410(3), 390(4), 380(5), 350(6·6 동점), 320, 280이다. DENSE_RANK()는 동점자에게 같은 순위를 주고 다음 순위를 건너뛰지 않으므로 320은 7위다. RANK()라면 동점 2명 다음을 건너뛰어 8위가 된다."}, {"sname": "프로그래밍 언어 활용", "q": "다음 C 프로그램의 실행 결과는? (printf는 표준 출력)\nint a = 0x3C, b = 0x0F;\nprintf(\"%d %d\", a & b, a ^ b);", "c": ["12 63", "60 15", "12 51", "51 12"], "a": 2, "e": "0x3C = 60 = 0011 1100(2), 0x0F = 15 = 0000 1111(2)이다. AND(&) = 0000 1100 = 12, XOR(^) = 0011 0011 = 51 = 51이다. OR(|)라면 0011 1111 = 63이 된다."}, {"sname": "프로그래밍 언어 활용", "q": "다음 Java 프로그램의 실행 결과는?\nclass A { public int x() { return 1; } }\nclass B extends A { public int x() { return super.x() + 2; } }\nclass Main { public static void main(String[] args) { A a = new B(); System.out.println(a.x()); } }", "c": ["1", "3", "2", "4"], "a": 1, "e": "A 타입 변수 a에 B 객체를 대입해도 x()는 객체의 실제 타입(B)의 메서드가 호출된다(동적 바인딩·오버라이딩). B.x()는 super.x()로 부모 A.x()를 불러 1을 얻고 2를 더해 3을 반환한다."}, {"sname": "정보시스템 구축 관리", "q": "객체마다 보안 등급(기밀·대외비·일반)을 부여하고, 주체의 허가 등급과 비교해 접근을 허용하는 접근통제 방식은?", "c": ["임의적 접근통제(DAC)", "역할 기반 접근통제(RBAC)", "속성 기반 접근통제(ABAC)", "강제적 접근통제(MAC)"], "a": 3, "e": "강제적 접근통제(MAC)는 관리자가 정한 보안 등급표에 따라 주체와 객체의 등급을 비교해 강제로 접근을 결정한다. 임의적 접근통제(DAC)는 데이터 소유자가 권한을 임의로 부여하고, 역할 기반(RBAC)은 직무·역할에 권한을 부여한다."}, {"sname": "정보시스템 구축 관리", "q": "네트워크 장비의 제어 평면(Control Plane)과 데이터 평면(Data Plane)을 분리하고, 중앙 집중식 컨트롤러가 전체 흐름을 제어하는 기술은?", "c": ["SDN", "NFV", "VPN", "DAS"], "a": 0, "e": "SDN(Software Defined Networking)은 제어 평면과 데이터 평면을 분리해 소프트웨어 컨트롤러가 네트워크 전체를 중앙에서 제어하는 기술이다. NFV(Network Function Virtualization)는 방화벽·라우터 같은 네트워크 기능을 가상 머신·컨테이너로 가상화하는 기술이다."}];
+const NUM = ["①","②","③","④"];
+let i = 0, ok = 0;
+function draw(){
+  const q = QS[i];
+  document.querySelector("#pos").textContent = (i+1)+" / "+QS.length+" · "+q.sname;
+  document.querySelector("#bar").style.width = ((i+1)/QS.length*100)+"%";
+  const c = document.querySelector("#card");
+  c.innerHTML = '<div class="q">'+q.q.replace(/</g,"&lt;")+'</div>';
+  q.c.forEach((ch, k)=>{
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = NUM[k]+" "+ch;
+    b.onclick = ()=>{
+      if(c.dataset.done) return;
+      c.dataset.done = "1";
+      [...c.querySelectorAll(".choice")].forEach((x, j)=>{
+        if(j===q.a) x.classList.add("ok");
+        if(j===k && k!==q.a) x.classList.add("no");
+      });
+      if(k===q.a) ok++;
+      const e = document.createElement("div");
+      e.className = "exp on";
+      e.innerHTML = "<b>정답 "+NUM[q.a]+"</b> — "+q.c[q.a].replace(/</g,"&lt;")+"<br>"+q.e.replace(/</g,"&lt;");
+      c.appendChild(e);
+      const n = document.createElement("button");
+      n.className = "btn"; n.style.marginTop = "12px";
+      n.textContent = i < QS.length-1 ? "다음 문항" : "결과 보기";
+      n.onclick = ()=>{
+        if(i < QS.length-1){ i++; c.dataset.done=""; draw(); window.scrollTo(0,0); }
+        else showDone();
+      };
+      c.appendChild(n);
+      n.scrollIntoView({block:"nearest", behavior:"smooth"});
+    };
+    c.appendChild(b);
+  });
+}
+function showDone(){
+  document.querySelector("#bar").style.width = "100%";
+  document.querySelector("#pos").textContent = "체험 완료";
+  document.querySelector("#card").classList.add("hide");
+  const d = document.querySelector("#done");
+  d.classList.remove("hide");
+  d.innerHTML = '<h1 style="font-size:1.1rem">15문항 중 '+ok+'문항 정답</h1>'+
+    '<p class="lead">정식판은 100문항 문제은행 · 2027 실전 80문항(120분) · 과목별 40점 과락 판정 · 오답노트 · 문항별 상세 해설입니다.</p>'+
+    '<button class="btn" onclick="i=0;ok=0;document.querySelector(\'#done\').classList.add(\'hide\');document.querySelector(\'#card\').classList.remove(\'hide\');document.querySelector(\'#card\').dataset.done=\'\';draw()">다시 풀기</button>';
+  window.scrollTo(0,0);
+}
+draw();
+</script></body></html>
