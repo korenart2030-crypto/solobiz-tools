@@ -155,12 +155,12 @@
   },
   "cert-boki-jp": {
    "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "payhip": "https://payhip.com/b/rX0p8",
+   "booth": "https://solobiztools.booth.pm/items/9431510",
+   "ko": "https://payhip.com/b/rX0p8",
+   "en": "https://payhip.com/b/rX0p8",
+   "ja": "https://solobiztools.booth.pm/items/9431510",
+   "zh": "https://payhip.com/b/rX0p8"
   },
   "cert-civil-adminlaw": {
    "littly": "https://litt.ly/solobiztools/sale/fVF8epB",
@@ -271,10 +271,10 @@
    "zh": "https://litt.ly/solobiztools/sale/W5nk2Iy"
   },
   "cert-electrical": {
-   "littly": null,
+   "littly": "https://litt.ly/solobiztools/sale/ERIjrqG",
    "payhip": null,
    "booth": null,
-   "ko": "https://litt.ly/solobiztools",
+   "ko": "https://litt.ly/solobiztools/sale/ERIjrqG",
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
@@ -1597,6 +1597,15 @@
    "zh": "https://payhip.com/b/Y4Vu1"
   },
   "cert-driver": {
+   "littly": "https://litt.ly/solobiztools/sale/aQZ9NDB",
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools/sale/aQZ9NDB",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
+  },
+  "tw-labor-tax-zh": {
    "littly": null,
    "payhip": null,
    "booth": null,
@@ -1605,7 +1614,7 @@
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
   },
-  "tw-labor-tax-zh": {
+  "us-retirement-401k": {
    "littly": null,
    "payhip": null,
    "booth": null,
@@ -1723,7 +1732,7 @@
   "cert-boki-jp": {
    "slug": "cert-boki-jp",
    "lang": "ja",
-   "url": "https://payhip.com/KorenartTools",
+   "url": "https://solobiztools.booth.pm/items/9431510",
    "store": "https://korenart.kr/store/p/ja/cert-boki-jp.html",
    "price": "¥780",
    "in_store": true
@@ -1755,7 +1764,7 @@
   "cert-electrical": {
    "slug": "cert-electrical",
    "lang": "ko",
-   "url": "https://litt.ly/solobiztools",
+   "url": "https://litt.ly/solobiztools/sale/ERIjrqG",
    "store": "https://korenart.kr/store/p/ko/cert-electrical.html",
    "price": "₩4,900",
    "in_store": true
@@ -2931,7 +2940,7 @@
   "cert-driver": {
    "slug": "cert-driver",
    "lang": "ko",
-   "url": "https://litt.ly/solobiztools",
+   "url": "https://litt.ly/solobiztools/sale/aQZ9NDB",
    "store": "https://korenart.kr/store/p/ko/cert-driver.html",
    "price": "₩4,900",
    "in_store": true
@@ -2941,6 +2950,14 @@
    "lang": "zh",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-labor-tax-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "us-retirement-401k": {
+   "slug": "us-retirement-401k",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/us-retirement-401k.html",
    "price": "US$4.99",
    "in_store": true
   }

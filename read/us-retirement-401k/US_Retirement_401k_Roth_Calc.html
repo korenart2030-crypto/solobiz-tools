@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Offline 2027 US retirement calculator: 401(k) + Roth IRA + HSA growth with employer match and inflation, Social Security 62 vs 67 vs 70 breakeven with SVG curves, Roth vs Traditional comparison, Roth conversion tax and RMD estimator.">
+<title>2027 US Retirement Tax Calculator — 401(k), Roth IRA, HSA, Social Security &amp; RMD</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--blue:#2F5D8A;--blue2:#DEE8F1;--fs:16px;--good:#1E6B45;--good2:#E2F1E8;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;--blue:#93B8E0;--blue2:#1D2C3A;--good:#87D3A8;--good2:#1D332C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:900px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.6em 0;min-width:0}
+.field label{font-size:.76em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.66em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.tabs{display:flex;gap:.35em;flex-wrap:wrap;margin:.2em 0 .8em}
+.tab{font:inherit;font-size:.78em;font-weight:800;padding:.55em .8em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.tab.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.panel{display:none}
+.panel.on{display:block}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6em 0}
+@media(min-width:700px){.res{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:11px;padding:.55em .65em;min-width:0}
+.kpi .lab{font-size:.64em;color:var(--muted);line-height:1.3}
+.kpi .val{font-size:1.02em;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi.amber .val{color:var(--amber)}
+.kpi.teal .val{color:var(--teal)}
+.kpi.danger .val{color:var(--danger)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 .8em;max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:.76em;line-height:1.45}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.94em}
+table.t td{border:1px solid var(--rule);padding:.4em .5em;vertical-align:top}
+table.t tr:nth-child(even) td{background:rgba(180,113,42,.07)}
+table.t td.b{font-weight:800;color:var(--amber)}
+table.t.small{font-size:.72em}
+.chart{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.5em;margin:.6em 0}
+.chart svg{display:block;width:100%;height:auto}
+footer{max-width:900px;margin:0 auto;padding:1.2em .9em 2em;font-size:.68em;color:var(--muted);line-height:1.6;
+ border-top:1px solid var(--rule)}
+.chips{display:flex;gap:.35em;flex-wrap:wrap;margin:.5em 0}
+.chip{font:inherit;font-size:.74em;font-weight:800;padding:.45em .75em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#1A1206}
+.item{display:flex;gap:.65em;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);
+ border-radius:11px;padding:.65em .7em;margin:.45em 0}
+.item.done{opacity:.62}
+.item input[type=checkbox]{width:1.25em;height:1.25em;margin:.15em 0 0;flex:0 0 auto;accent-color:#185B52}
+.item .no{font-size:.68em;font-weight:900;color:var(--amber);flex:0 0 1.9em}
+.item .body{flex:1;min-width:0}
+.item .title{font-size:.82em;font-weight:800;color:var(--ink);line-height:1.35}
+.item .detail{font-size:.72em;color:var(--ink2);line-height:1.5;margin-top:.2em}
+.item .band{display:inline-block;font-size:.6em;font-weight:900;letter-spacing:.06em;color:#FBF6EA;
+ background:var(--forest2);border-radius:4px;padding:.1em .45em;margin-right:.4em;vertical-align:middle}
+.pbar{height:.7em;background:var(--rule);border-radius:999px;overflow:hidden;margin:.4em 0 .2em}
+.pbar > div{height:100%;background:linear-gradient(90deg,var(--teal),var(--forest2));width:0%}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">KORENART PRESS · 2027 EDITION · PC · TABLET · MOBILE RESPONSIVE · &#8734; LIFETIME ACCESS</div>
+  <h1>The 2027 US Retirement Tax Calculator</h1>
+  <p>401(k) + Roth IRA + HSA growth · Social Security 62 vs 67 vs 70 breakeven · Roth vs Traditional · conversion tax · RMD estimator. Works offline; nothing you type leaves your device.</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-panel="growth" type="button">1 · 401(k) + Roth + HSA growth</button>
+    <button class="tab" data-panel="ss" type="button">2 · Social Security 62 vs 67 vs 70</button>
+    <button class="tab" data-panel="rt" type="button">3 · Roth vs Traditional + RMD</button>
+  </div>
+
+  <section class="panel on" id="growth">
+    <h2>1 · 401(k) + Roth IRA + HSA compound simulator</h2>
+    <p class="hint">Enter your numbers. Contributions are added at year end; the employer match is matched on your deferral up to the cap, inside the 2027 415(c) total of $75,000. Catch-ups turn on automatically at age 50, 55 (HSA) and 60-63 (401(k) super catch-up). Inflation shows the result in today's dollars.</p>
+    <div class="row3">
+      <div class="field"><label for="g_year">Tax year limits</label><select id="g_year"><option value="2027">2027 (current)</option><option value="2026">2026</option></select></div>
+      <div class="field"><label for="g_age">Current age</label><input id="g_age" type="number" inputmode="numeric" value="35" min="18" max="80"></div>
+      <div class="field"><label for="g_ret">Retirement age</label><input id="g_ret" type="number" inputmode="numeric" value="67" min="19" max="90"></div>
+      <div class="field"><label for="g_salary">Annual salary</label><input id="g_salary" type="number" inputmode="numeric" value="80000" min="0" step="1000"></div>
+      <div class="field"><label for="g_growth">Salary growth % / yr</label><input id="g_growth" type="number" value="3" min="0" max="15" step="0.1"></div>
+      <div class="field"><label for="g_pct">Your 401(k) deferral %</label><input id="g_pct" type="number" value="10" min="0" max="100" step="0.5"></div>
+      <div class="field"><label for="g_bal">Current 401(k) balance</label><input id="g_bal" type="number" inputmode="numeric" value="40000" min="0" step="1000"></div>
+      <div class="field"><label for="g_ret_rate">Annual return %</label><input id="g_ret_rate" type="number" value="7" min="-5" max="15" step="0.1"></div>
+      <div class="field"><label for="g_infl">Inflation %</label><input id="g_infl" type="number" value="2.5" min="0" max="10" step="0.1"></div>
+      <div class="field"><label for="g_match">Employer match rate %</label><input id="g_match" type="number" value="100" min="0" max="200" step="5"><span class="sub">% of your contribution</span></div>
+      <div class="field"><label for="g_cap">Match cap % of salary</label><input id="g_cap" type="number" value="4" min="0" max="25" step="0.5"><span class="sub">up to this % of pay</span></div>
+      <div class="field"><label for="g_roth">Annual Roth IRA / IRA</label><input id="g_roth" type="number" inputmode="numeric" value="7500" min="0" step="500"><span class="sub">+$1,100 at 50+ automatic</span></div>
+      <div class="field"><label for="g_hsa">Annual HSA (base)</label><input id="g_hsa" type="number" inputmode="numeric" value="4500" min="0" step="500"><span class="sub">+$1,000 at 55+ automatic</span></div>
+      <div class="field"><label for="g_hsacov">HSA coverage</label><select id="g_hsacov"><option value="0">Self-only ($4,500 in 2027)</option><option value="1">Family ($9,000 in 2027)</option></select></div>
+    </div>
+    <div class="btns"><button class="btn" id="demo" type="button">Load sample numbers</button><button class="btn ghost" id="print" type="button">Print / Save PDF</button></div>
+    <div class="res">
+      <div class="kpi"><div class="lab">401(k) at retirement</div><div class="val" id="out-401k">$0</div></div>
+      <div class="kpi amber"><div class="lab">Employer match total</div><div class="val" id="out-match">$0</div></div>
+      <div class="kpi teal"><div class="lab">Roth IRA at retirement</div><div class="val" id="out-roth">$0</div></div>
+      <div class="kpi"><div class="lab">HSA at retirement</div><div class="val" id="out-hsa">$0</div></div>
+      <div class="kpi"><div class="lab">Total (nominal)</div><div class="val" id="out-total">$0</div></div>
+      <div class="kpi"><div class="lab">Total in today's dollars</div><div class="val" id="out-today">$0</div></div>
+      <div class="kpi"><div class="lab">Total contributions</div><div class="val" id="out-contrib">$0</div></div>
+      <div class="kpi"><div class="lab">Investment growth</div><div class="val" id="out-growth">$0</div></div>
+    </div>
+    <p class="note" id="g-note"></p>
+    <div class="chart"><svg id="g-chart" viewBox="0 0 680 260" role="img" aria-label="Retirement balance growth chart"></svg></div>
+    <div class="tw"><table class="t"><thead><tr><th>Age</th><th>401(k)</th><th>Roth IRA</th><th>HSA</th><th>Total (nominal)</th><th>Today's dollars</th></tr></thead><tbody id="g-table"></tbody></table></div>
+    <div class="tip"><b>2027 limits used:</b> 401(k) deferral $25,500 · catch-up 50+ $8,500 · ages 60-63 $11,750 · 415(c) total $75,000 · IRA $7,500 + $1,100 at 50+ · HSA $4,500 self / $9,000 family + $1,000 at 55+. The tool does not model income limits on Roth IRA contributions (the backdoor Roth is Chapter 7) or the employer match as Roth.</div>
+  </section>
+
+  <section class="panel" id="ss">
+    <h2>2 · Social Security 62 vs 67 (FRA) vs 70 breakeven calculator</h2>
+    <p class="hint">Enter your PIA (primary insurance amount, the monthly benefit at full retirement age from ssa.gov), your FRA and assumptions. The SVG curves show cumulative benefits; the breakevens are the ages at which the later claim overtakes the earlier one.</p>
+    <div class="row3">
+      <div class="field"><label for="ss_pia">PIA at FRA ($ / month)</label><input id="ss_pia" type="number" inputmode="numeric" value="2000" min="0" step="50"></div>
+      <div class="field"><label for="ss_fra">Full retirement age</label><select id="ss_fra"><option value="66">66</option><option value="66.1667">66 &amp; 2 mo</option><option value="66.3333">66 &amp; 4 mo</option><option value="66.5">66 &amp; 6 mo</option><option value="66.6667">66 &amp; 8 mo</option><option value="66.8333">66 &amp; 10 mo</option><option value="67" selected>67 (born 1960+)</option></select></div>
+      <div class="field"><label for="ss_cola">COLA % / year</label><input id="ss_cola" type="number" value="2.4" min="0" max="6" step="0.1"></div>
+      <div class="field"><label for="ss_disc">Discount / inflation %</label><input id="ss_disc" type="number" value="2.4" min="0" max="10" step="0.1"><span class="sub">set = COLA for today's dollars</span></div>
+    </div>
+    <div class="res">
+      <div class="kpi teal"><div class="lab">Monthly at 62</div><div class="val" id="ss-m62">$0</div></div>
+      <div class="kpi"><div class="lab">Monthly at FRA</div><div class="val" id="ss-mfra">$0</div></div>
+      <div class="kpi amber"><div class="lab">Monthly at 70</div><div class="val" id="ss-m70">$0</div></div>
+      <div class="kpi danger"><div class="lab">Breakeven 62 vs 67</div><div class="val" id="ss-be1">-</div></div>
+      <div class="kpi danger"><div class="lab">Breakeven 67 vs 70</div><div class="val" id="ss-be2">-</div></div>
+      <div class="kpi danger"><div class="lab">Breakeven 62 vs 70</div><div class="val" id="ss-be3">-</div></div>
+    </div>
+    <p class="note" id="ss-note"></p>
+    <div class="chart"><svg id="ss-chart" viewBox="0 0 680 270" role="img" aria-label="Social Security 62 vs 67 vs 70 cumulative benefit curves"></svg></div>
+    <div class="tw"><table class="t"><thead><tr><th>Lives to age</th><th>Claim at 62</th><th>Claim at FRA</th><th>Claim at 70</th></tr></thead><tbody id="ss-table"></tbody></table></div>
+    <div class="flag"><b>Not advice.</b> The tool uses the PIA you enter and does not model spousal, survivor, disability or family benefits. The 2027 rules: claiming at 62 with FRA 67 pays 70% of PIA; at 70, 124%; the 8% delayed credit stops at 70. Verify your PIA and FRA at SSA.gov and confirm the decision with a CFP professional.</div>
+  </section>
+
+  <section class="panel" id="rt">
+    <h2>3 · Roth vs Traditional, conversion tax and RMD estimator</h2>
+    <h3>A · 2027 bracket finder</h3>
+    <div class="row3">
+      <div class="field"><label for="bf_income">Gross ordinary income</label><input id="bf_income" type="number" inputmode="numeric" value="150000" min="0" step="1000"></div>
+      <div class="field"><label for="bf_status">Filing status</label><select id="bf_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+      <div class="field"><label>&nbsp;</label><button class="btn ghost" id="bf-use" type="button">Use this bracket for Roth comparison</button></div>
+    </div>
+    <p class="note">Using the 2027 single standard deduction ($16,600): your marginal rate is <b id="bf-marginal">-</b> and the top of this bracket is <b id="bf-top">-</b> of gross income.</p>
+
+    <h3>B · Roth vs Traditional after-tax value</h3>
+    <div class="row3">
+      <div class="field"><label for="rt_amount">Annual contribution ($)</label><input id="rt_amount" type="number" inputmode="numeric" value="7500" min="0" step="500"></div>
+      <div class="field"><label for="rt_years">Years to retirement</label><input id="rt_years" type="number" value="30" min="1" max="50"></div>
+      <div class="field"><label for="rt_ret">Annual return %</label><input id="rt_ret" type="number" value="7" min="-5" max="15" step="0.1"></div>
+      <div class="field"><label for="rt_cur">Your marginal rate today %</label><input id="rt_cur" type="number" value="24" min="0" max="50" step="1"></div>
+      <div class="field"><label for="rt_later">Expected retirement rate %</label><input id="rt_later" type="number" value="22" min="0" max="50" step="1"></div>
+    </div>
+    <div class="res">
+      <div class="kpi amber"><div class="lab">Traditional after tax</div><div class="val" id="rt-trad">$0</div></div>
+      <div class="kpi teal"><div class="lab">Roth after tax</div><div class="val" id="rt-roth">$0</div></div>
+      <div class="kpi"><div class="lab">Roth advantage</div><div class="val" id="rt-diff">$0</div></div>
+      <div class="kpi"><div class="lab">Break-even retirement rate</div><div class="val" id="rt-be">-</div></div>
+    </div>
+    <p class="note">One year's contribution compounded at the return you enter. Traditional = amount x (1 + r)^n x (1 - retirement rate); Roth = amount x (1 - today's rate) x (1 + r)^n. The break-even is exactly today's marginal rate.</p>
+
+    <h3>C · Roth conversion federal tax (2027 brackets)</h3>
+    <div class="row3">
+      <div class="field"><label for="cv_income">Other ordinary income ($)</label><input id="cv_income" type="number" inputmode="numeric" value="60000" min="0" step="1000"></div>
+      <div class="field"><label for="cv_conv">Conversion amount ($)</label><input id="cv_conv" type="number" inputmode="numeric" value="50000" min="0" step="1000"></div>
+      <div class="field"><label for="cv_status">Filing status</label><select id="cv_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+      <div class="field"><label for="cv_age65">Age 65+ or blind (number)</label><select id="cv_age65"><option value="0">No</option><option value="1">One spouse / self</option><option value="2">Both spouses</option></select></div>
+    </div>
+    <div class="res">
+      <div class="kpi amber"><div class="lab">Federal tax on conversion</div><div class="val" id="cv-tax">$0</div></div>
+      <div class="kpi"><div class="lab">Effective rate on conversion</div><div class="val" id="cv-eff">0%</div></div>
+      <div class="kpi"><div class="lab">Marginal rate after</div><div class="val" id="cv-marg">0%</div></div>
+      <div class="kpi danger"><div class="lab">Pay the tax from outside</div><div class="val" style="font-size:.78em">not withheld</div></div>
+    </div>
+    <p class="note" id="cv-note"></p>
+
+    <h3>D · RMD estimator (Uniform Lifetime Table, age 73 or 75)</h3>
+    <div class="row3">
+      <div class="field"><label for="rmd_bal">Traditional IRA balance ($)</label><input id="rmd_bal" type="number" inputmode="numeric" value="1000000" min="0" step="10000"></div>
+      <div class="field"><label for="rmd_birth">Birth year</label><input id="rmd_birth" type="number" inputmode="numeric" value="1960" min="1930" max="2010"></div>
+      <div class="field"><label for="rmd_age">Current age</label><input id="rmd_age" type="number" inputmode="numeric" value="60" min="50" max="95"></div>
+      <div class="field"><label for="rmd_ret">Growth % / yr</label><input id="rmd_ret" type="number" value="5" min="0" max="12" step="0.1"></div>
+    </div>
+    <div class="res">
+      <div class="kpi"><div class="lab">RMD starts at</div><div class="val" id="rmd-start">-</div></div>
+      <div class="kpi"><div class="lab">First RMD year</div><div class="val" id="rmd-year">-</div></div>
+      <div class="kpi amber"><div class="lab">Projected balance at first RMD</div><div class="val" id="rmd-first">$0</div></div>
+      <div class="kpi danger"><div class="lab">First RMD amount</div><div class="val" id="rmd-amount">$0</div></div>
+    </div>
+    <p class="note" id="rmd-note"></p>
+    <div class="tw"><table class="t"><thead><tr><th>Age</th><th>Year</th><th>Divisor</th><th>Prior Dec 31 balance</th><th>RMD</th></tr></thead><tbody id="rmd-table"></tbody></table></div>
+    <div class="tip"><b>2027 QCD:</b> from age 70 1/2, a direct IRA-to-charity transfer of up to $114,000 per person is excluded from income and counts toward the RMD. The 2027 IRMAA tiers start at $112,000 single / $224,000 joint (based on 2025 MAGI for 2027 premiums) - a conversion can push you over a tier two years later (Chapter 19).</div>
+  </section>
+</main>
+<footer>
+  <b>2027 US 401(k), Roth IRA, HSA &amp; Social Security Optimization Kit</b> · US_Retirement_401k_Roth_Calc.html · KORENART PRESS · checked December 18, 2026.<br>
+  General retirement and personal-finance education for U.S. readers — not investment, tax or legal advice. Confirm your individual retirement and tax decisions with a CFP professional, a CPA, and SSA.gov. Figures: IRS Notice 2026-66, Rev. Proc. 2026-35, Rev. Proc. 2026-24, SSA 2027 fact sheet, CMS 2027 Part B fact sheet. PC · Tablet · Mobile Responsive · &#8734; Lifetime Access. Works offline; saves only in this browser.
+</footer>
+<script>
+var E = (function(){
+  'use strict';
+  var LIMITS = {
+    2026: {deferral_401k:24500, catchup_50:8000, catchup_60_63:11250, dc_total:72000,
+           ira:7500, ira_catchup:1100, hsa_catchup:1000},
+    2027: {deferral_401k:25500, catchup_50:8500, catchup_60_63:11750, dc_total:75000,
+           ira:7500, ira_catchup:1100, hsa_catchup:1000}
+  };
+  var BR = {
+    2026: {
+      single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+      mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+      hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]],
+      mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]]
+    },
+    2027: {
+      single:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
+      mfj:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]],
+      hoh:[[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[Infinity,.37]],
+      mfs:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[396825,.35],[Infinity,.37]]
+    }
+  };
+  var STD = {2026:{single:16100,mfj:32200,hoh:24150,mfs:16100},
+             2027:{single:16600,mfj:33200,hoh:24925,mfs:16600}};
+  var ADDL = {2026:{unmarried:2050,married:1650}, 2027:{unmarried:2100,married:1700}};
+  var SENIOR = {amount:6000, phase:{single:75000,hoh:75000,mfj:150000,mfs:75000}, rate:0.06};
+  var RMD = {72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,
+    82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,
+    93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4,101:6.0,102:5.6,103:5.2,104:4.9,
+    105:4.6,106:4.3,107:4.1,108:3.9,109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,115:2.9,
+    116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
+  function r2(x){ return Math.round(x * 100) / 100; }
+  function federalTax(taxable, status, year){
+    taxable = Math.max(0, taxable); var tax = 0, lower = 0, b = BR[year][status];
+    for (var i = 0; i < b.length; i++) {
+      var upper = b[i][0], rate = b[i][1];
+      if (taxable > lower) tax += (Math.min(taxable, upper) - lower) * rate;
+      lower = upper;
+      if (taxable <= upper) break;
+    }
+    return tax;
+  }
+  function marginalRate(taxable, status, year){
+    taxable = Math.max(0, taxable); var b = BR[year][status];
+    for (var i = 0; i < b.length; i++) { if (taxable <= b[i][0]) return b[i][1]; }
+    return b[b.length - 1][1];
+  }
+  function bracketTop(taxable, status, year){
+    taxable = Math.max(0, taxable); var b = BR[year][status];
+    for (var i = 0; i < b.length; i++) { if (taxable <= b[i][0]) return b[i][0]; }
+    return Infinity;
+  }
+  function deductions(status, year, age65, magi){
+    var base = STD[year][status], aged = 0, senior = 0;
+    age65 = age65 || 0; magi = magi || 0;
+    if (age65 > 0) {
+      var per = (status === 'mfj' || status === 'mfs') ? ADDL[year].married : ADDL[year].unmarried;
+      aged = Math.min(2, age65) * per;
+      if (year <= 2028) {
+        var thr = SENIOR.phase[status], excess = Math.max(0, magi - thr);
+        var each = Math.max(0, SENIOR.amount - excess * SENIOR.rate);
+        senior = Math.min(2, age65) * each;
+      }
+    }
+    return base + aged + senior;
+  }
+  function conversionTax(otherIncome, conversion, status, year, age65){
+    age65 = age65 || 0;
+    var bd = deductions(status, year, age65, otherIncome);
+    var ad = deductions(status, year, age65, otherIncome + conversion);
+    var tb = Math.max(0, otherIncome - bd), ta = Math.max(0, otherIncome + conversion - ad);
+    var before = federalTax(tb, status, year), after = federalTax(ta, status, year);
+    var inc = after - before;
+    return {tax_before:r2(before), tax_after:r2(after), tax_increase:r2(inc),
+      effective_rate: conversion > 0 ? inc / conversion : 0,
+      marginal_rate: marginalRate(ta, status, year),
+      taxable_before:r2(tb), taxable_after:r2(ta), bracket_top: bracketTop(ta, status, year)};
+  }
+  function project(o){
+    var year = o.year || 2027, L = LIMITS[year];
+    var age0 = o.age0, ageRet = o.ageRet, salary = o.salary, sg = o.salaryGrowth;
+    var pct = o.deferralPct, b401 = o.balance, rr = o.returnRate, infl = o.inflation;
+    var mr = o.matchRate, mc = o.matchCapPct, rothIra = o.rothIra, hsaAnnual = o.hsaAnnual;
+    var rows = [], broth = 0, bhsa = 0, empTotal = 0, matchTotal = 0;
+    var rothTotal = 0, hsaTotal = 0, empContribTotal = 0, growthTotal = 0;
+    var years = Math.max(0, ageRet - age0);
+    for (var i = 0; i < years; i++) {
+      var age = age0 + i;
+      var sal = salary * Math.pow(1 + sg, i);
+      var room = L.deferral_401k + (age >= 60 && age <= 63 ? L.catchup_60_63 : (age >= 50 ? L.catchup_50 : 0));
+      var defer = Math.min(sal * pct / 100, room);
+      var rawMatch = Math.min(defer, sal * mc / 100) * mr / 100;
+      var match = Math.min(rawMatch, Math.max(0, L.dc_total - defer));
+      if (match < 0) match = 0;
+      var roth = rothIra + (age >= 50 ? L.ira_catchup : 0);
+      var hsa = hsaAnnual + (age >= 55 ? L.hsa_catchup : 0);
+      var g401 = b401 * rr, brothG = broth * rr, bhsaG = bhsa * rr;
+      b401 = b401 + g401 + defer + match;
+      broth = broth + brothG + roth;
+      bhsa = bhsa + bhsaG + hsa;
+      empTotal += defer; matchTotal += match; rothTotal += roth; hsaTotal += hsa;
+      empContribTotal += defer + roth + hsa; growthTotal += g401 + brothG + bhsaG;
+      var yrs = i + 1, nominal = b401 + broth + bhsa;
+      rows.push({age:age+1, year:year+i, salary:r2(sal), deferral:r2(defer), match:r2(match),
+        roth_ira:r2(roth), hsa:r2(hsa), b401:r2(b401), broth:r2(broth), bhsa:r2(bhsa),
+        total:r2(nominal), real:r2(nominal / Math.pow(1 + infl, yrs))});
+    }
+    var nominal = b401 + broth + bhsa, yt = Math.max(1, years);
+    return {years:yt, final_401k:r2(b401), final_roth:r2(broth), final_hsa:r2(bhsa),
+      total:r2(nominal), total_today:r2(nominal / Math.pow(1 + infl, yt)),
+      employee_total:r2(empTotal), match_total:r2(matchTotal), roth_total:r2(rothTotal),
+      hsa_total:r2(hsaTotal), contributions_total:r2(empContribTotal + matchTotal),
+      growth_total:r2(growthTotal), rows:rows};
+  }
+  function ssFactor(claimAge, fra){
+    var months = Math.round((claimAge - fra) * 12);
+    if (months < 0) {
+      var early = -months;
+      var red = Math.min(36, early) * (5.0/9.0) / 100.0 + Math.max(0, early - 36) * (5.0/12.0) / 100.0;
+      return Math.max(0, 1 - red);
+    }
+    if (months > 0) {
+      var delayed = Math.min(months, Math.round((70 - fra) * 12));
+      return 1 + delayed * (0.08 / 12);
+    }
+    return 1;
+  }
+  function ssMonthly(pia, claimAge, fra){ return pia * ssFactor(claimAge, fra); }
+  function ssCurves(pia, fra, cola, discount, toAge){
+    fra = fra || 67; cola = cola || 0; discount = discount || 0; toAge = toAge || 95;
+    var ages = [62, fra, 70], curves = {}, totalsByAge = {};
+    var nMonths = Math.round((toAge - 62) * 12);
+    for (var k = 0; k < ages.length; k++) {
+      var ca = ages[k];
+      var monthly0 = ssMonthly(pia, ca, fra) * Math.pow(1 + cola, ca - 62);
+      var startM = Math.round((ca - 62) * 12) + 1;
+      var cum = 0, curve = [];
+      for (var m = 0; m <= nMonths; m++) {
+        if (m >= startM) {
+          var yrsIn = Math.floor((m - startM) / 12);
+          var pay = monthly0 * Math.pow(1 + cola, yrsIn);
+          cum += pay / Math.pow(1 + discount, m / 12);
+        }
+        curve.push(r2(cum));
+      }
+      curves[String(ca)] = curve;
+      totalsByAge[String(ca)] = {};
+      var marks = [75, 80, 85, 90, 95];
+      for (var j = 0; j < marks.length; j++) {
+        var mm = Math.round((marks[j] - 62) * 12);
+        totalsByAge[String(ca)][String(marks[j])] = mm < curve.length ? curve[mm] : curve[curve.length - 1];
+      }
+    }
+    function breakeven(a, b) {
+      var c1 = curves[String(a)], c2 = curves[String(b)];
+      for (var m = 0; m < c1.length; m++) {
+        if (c2[m] >= c1[m] && m >= Math.round((b - 62) * 12) + 1) return r2(62 + m / 12);
+      }
+      return null;
+    }
+    var monthly = {}, factors = {};
+    for (var q = 0; q < ages.length; q++) {
+      monthly[String(ages[q])] = r2(ssMonthly(pia, ages[q], fra));
+      factors[String(ages[q])] = Math.round(ssFactor(ages[q], fra) * 10000) / 10000;
+    }
+    return {monthly:monthly, factors:factors, curves:curves, totals:totalsByAge,
+      breakeven:{'62_67':breakeven(62, fra), '67_70':breakeven(fra, 70), '62_70':breakeven(62, 70)}};
+  }
+  function rothVsTrad(amount, years, ret, curRate, retRate){
+    var tradFv = amount * Math.pow(1 + ret, years);
+    var tradAfter = tradFv * (1 - retRate);
+    var rothFv = amount * (1 - curRate) * Math.pow(1 + ret, years);
+    return {trad_fv:r2(tradFv), trad_after_tax:r2(tradAfter), roth_after_tax:r2(rothFv),
+      roth_advantage:r2(rothFv - tradAfter), breakeven_ret_rate:Math.round(curRate*10000)/10000,
+      tax_paid_now:r2(amount * curRate), tax_paid_later:r2(tradFv * retRate)};
+  }
+  function rmdAgeForBirthYear(y){ return y >= 1960 ? 75 : 73; }
+  function rmdDivisor(age){
+    if (age <= 72) return RMD[72];
+    if (age >= 120) return 2.0;
+    return RMD[age];
+  }
+  function rmdProjection(balance, birthYear, currentAge, ret, year, endAge){
+    ret = ret || 0.05; year = year || 2027; endAge = endAge || 95;
+    var startAge = rmdAgeForBirthYear(birthYear), bal = balance;
+    if (currentAge < startAge) bal = bal * Math.pow(1 + ret, startAge - currentAge);
+    var rows = [], total = 0, firstRmd = 0, a0 = Math.max(currentAge, startAge);
+    for (var a = a0; a <= endAge; a++) {
+      var div = rmdDivisor(a), rmd = bal / div;
+      if (a === startAge) firstRmd = rmd;
+      rows.push({age:a, year:year + (a - currentAge), divisor:div, rmd:r2(rmd), balance:r2(bal)});
+      total += rmd;
+      bal = (bal - rmd) * (1 + ret);
+    }
+    return {start_age:startAge, first_year:year + Math.max(0, startAge - currentAge),
+      balance_at_start: rows.length ? rows[0].balance : 0, first_rmd:r2(firstRmd),
+      rows:rows, total_rmd:r2(total), balance_at_end:r2(bal)};
+  }
+  return {LIMITS:LIMITS, BR:BR, STD:STD, RMD:RMD, r2:r2, federalTax:federalTax, marginalRate:marginalRate,
+    bracketTop:bracketTop, deductions:deductions, conversionTax:conversionTax, project:project,
+    ssFactor:ssFactor, ssMonthly:ssMonthly, ssCurves:ssCurves, rothVsTrad:rothVsTrad,
+    rmdAgeForBirthYear:rmdAgeForBirthYear, rmdDivisor:rmdDivisor, rmdProjection:rmdProjection};
+})();
+window.__engine = E;
+</script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'us_ret_calc_v1';
+  function $(id){ return document.getElementById(id); }
+  function n(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function money(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  function money2(x){ return '$' + (Math.round(x * 100) / 100).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function pct(x){ return (Math.round(x * 100) / 100).toFixed(1) + '%'; }
+
+  // ---- tabs
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.toggle('on', x === b); });
+      [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){
+        p.classList.toggle('on', p.id === b.getAttribute('data-panel'));
+      });
+      localStorage.setItem(KEY + '_tab', b.getAttribute('data-panel'));
+    });
+  });
+
+  // ---- growth
+  function drawGrowth(res){
+    var svg = $('g-chart');
+    var rows = res.rows, w = 680, h = 260, padL = 62, padR = 14, padT = 18, padB = 32;
+    var max = 0; rows.forEach(function(r){ if (r.total > max) max = r.total; });
+    if (max <= 0) max = 1;
+    // pick up to 8 rows evenly
+    var picks = [], stepN = Math.max(1, Math.ceil(rows.length / 8));
+    for (var i = rows.length - 1; i >= 0; i -= stepN) picks.unshift(rows[i]);
+    var bw = (w - padL - padR) / Math.max(1, picks.length) * 0.62;
+    var out = ['<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="none"/>'];
+    for (var k = 0; k <= 4; k++) {
+      var yv = max * k / 4, yy = padT + (h - padT - padB) * (1 - k / 4);
+      out.push('<line x1="'+padL+'" y1="'+yy.toFixed(1)+'" x2="'+(w-padR)+'" y2="'+yy.toFixed(1)+'" stroke="#DED6C4" stroke-width="1"/>');
+      out.push('<text x="'+(padL-6)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#6B6659">$'+(yv/1000000).toFixed(1)+'M</text>');
+    }
+    picks.forEach(function(r, idx){
+      var cx = padL + (w - padL - padR) * (idx + 0.5) / picks.length;
+      var x = cx - bw / 2;
+      var base = padT + (h - padT - padB);
+      var h1 = (r.b401 / max) * (h - padT - padB);
+      var h2 = (r.broth / max) * (h - padT - padB);
+      var h3 = (r.bhsa / max) * (h - padT - padB);
+      var y = base;
+      out.push('<rect x="'+x.toFixed(1)+'" y="'+(y-h1).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h1.toFixed(1)+'" fill="#0E3A36"/>');
+      y -= h1;
+      out.push('<rect x="'+x.toFixed(1)+'" y="'+(y-h2).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h2.toFixed(1)+'" fill="#B4712A"/>');
+      y -= h2;
+      out.push('<rect x="'+x.toFixed(1)+'" y="'+(y-h3).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h3.toFixed(1)+'" fill="#2A6C63"/>');
+      out.push('<text x="'+cx.toFixed(1)+'" y="'+(base+15)+'" text-anchor="middle" font-size="10" fill="#6B6659">'+r.age+'</text>');
+    });
+    out.push('<text x="'+padL+'" y="12" font-size="11" fill="#15201E" font-weight="700">Balance by age (nominal) - green 401(k), amber Roth, teal HSA</text>');
+    svg.innerHTML = out.join('');
+  }
+  function updateGrowth(){
+    var hsaBase = n('g_hsa');
+    var res = E.project({age0:n('g_age'), ageRet:n('g_ret'), salary:n('g_salary'), salaryGrowth:n('g_growth')/100,
+      deferralPct:n('g_pct'), balance:n('g_bal'), returnRate:n('g_ret_rate')/100, inflation:n('g_infl')/100,
+      matchRate:n('g_match'), matchCapPct:n('g_cap'), rothIra:n('g_roth'), hsaAnnual:hsaBase, year:parseInt($('g_year').value,10)});
+    $('out-401k').textContent = money(res.final_401k);
+    $('out-match').textContent = money(res.match_total);
+    $('out-roth').textContent = money(res.final_roth);
+    $('out-hsa').textContent = money(res.final_hsa);
+    $('out-total').textContent = money(res.total);
+    $('out-today').textContent = money(res.total_today);
+    $('out-contrib').textContent = money(res.contributions_total);
+    $('out-growth').textContent = money(res.growth_total);
+    var note = $('g-note');
+    var finalRow = res.rows.length ? res.rows[res.rows.length - 1] : null;
+    note.textContent = finalRow && finalRow.deferral >= E.LIMITS[parseInt($('g_year').value,10)].deferral_401k - 0.5
+      ? 'Your deferral hits the ' + $('g_year').value + ' 401(k) limit ($' + E.LIMITS[parseInt($('g_year').value,10)].deferral_401k.toLocaleString() + '); employer match is calculated within the 415(c) total.'
+      : 'Contributions are added at year end; the employer match is capped at ' + n('g_cap') + '% of pay. Try raising the deferral % to see the match effect.';
+    drawGrowth(res);
+    // table every 5 years + final
+    var rows = res.rows, html = '', nextMark = 5;
+    rows.forEach(function(r, i){
+      if ((i + 1) === rows.length || (i + 1) === nextMark) {
+        html += '<tr><td class="b">' + r.age + '</td><td>' + money(r.b401) + '</td><td>' + money(r.broth) +
+          '</td><td>' + money(r.bhsa) + '</td><td><b>' + money(r.total) + '</b></td><td>' + money(r.real) + '</td></tr>';
+        if ((i + 1) === nextMark) nextMark += 5;
+      }
+    });
+    $('g-table').innerHTML = html;
+  }
+
+  // ---- social security
+  function drawSS(res){
+    var svg = $('ss-chart'), w = 680, h = 270, padL = 64, padR = 14, padT = 30, padB = 34;
+    var max = 0; Object.keys(res.curves).forEach(function(k){ res.curves[k].forEach(function(v){ if (v > max) max = v; }); });
+    if (max <= 0) max = 1;
+    var colors = {'62':'#2A6C63', '67':'#0E3A36', '70':'#B4712A'};
+    var out = [];
+    for (var k = 0; k <= 4; k++) {
+      var yy = padT + (h - padT - padB) * (1 - k / 4);
+      out.push('<line x1="'+padL+'" y1="'+yy.toFixed(1)+'" x2="'+(w-padR)+'" y2="'+yy.toFixed(1)+'" stroke="#DED6C4" stroke-width="1"/>');
+      out.push('<text x="'+(padL-6)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="10" fill="#6B6659">$'+Math.round(max*k/4/1000)+'k</text>');
+    }
+    for (var age = 62; age <= 95; age += 3) {
+      var xx = padL + (w - padL - padR) * (age - 62) / 33;
+      out.push('<line x1="'+xx.toFixed(1)+'" y1="'+padT+'" x2="'+xx.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#EFE9DA" stroke-width="1" stroke-dasharray="2,3"/>');
+      out.push('<text x="'+xx.toFixed(1)+'" y="'+(h-padB+16)+'" text-anchor="middle" font-size="10" fill="#6B6659">'+age+'</text>');
+    }
+    Object.keys(res.curves).forEach(function(k){
+      var pts = [];
+      for (var age = 62; age <= 95; age++) {
+        var m = Math.round((age - 62) * 12), v = res.curves[k][m] || 0;
+        pts.push((padL + (w - padL - padR) * (age - 62) / 33).toFixed(1) + ',' + (h - padB - (v / max) * (h - padT - padB)).toFixed(1));
+      }
+      out.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+colors[k]+'" stroke-width="2.6"/>');
+    });
+    var beKeys = ['62_67','67_70','62_70'], beNames = ['62 vs 67','67 vs 70','62 vs 70'];
+    beKeys.forEach(function(key, i){
+      var age = res.breakeven[key]; if (!age) return;
+      var xx = padL + (w - padL - padR) * (age - 62) / 33;
+      out.push('<line x1="'+xx.toFixed(1)+'" y1="'+padT+'" x2="'+xx.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#9F3421" stroke-width="1" stroke-dasharray="4,3"/>');
+      out.push('<text x="'+(xx+4).toFixed(1)+'" y="'+(padT+12+i*12)+'" font-size="9" fill="#9F3421" font-weight="700">'+beNames[i]+': '+age.toFixed(1)+'</text>');
+    });
+    out.push('<text x="'+padL+'" y="14" font-size="11" fill="#15201E" font-weight="700">Cumulative benefits by age (today\'s dollars; teal 62, green 67, amber 70)</text>');
+    out.push('<text x="'+(w-padR)+'" y="'+(h-4)+'" text-anchor="end" font-size="9" fill="#6B6659">Age</text>');
+    svg.innerHTML = out.join('');
+  }
+  function updateSS(){
+    var pia = n('ss_pia'), fra = parseFloat($('ss_fra').value), cola = n('ss_cola')/100, disc = n('ss_disc')/100;
+    var res = E.ssCurves(pia, fra, cola, disc, 95);
+    var keys = ['62', String(fra), '70'];
+    $('ss-m62').textContent = money(res.monthly['62']);
+    $('ss-mfra').textContent = money(res.monthly[String(fra)]);
+    $('ss-m70').textContent = money(res.monthly['70']);
+    $('ss-be1').textContent = res.breakeven['62_67'] ? res.breakeven['62_67'].toFixed(1) : '-';
+    $('ss-be2').textContent = res.breakeven['67_70'] ? res.breakeven['67_70'].toFixed(1) : '-';
+    $('ss-be3').textContent = res.breakeven['62_70'] ? res.breakeven['62_70'].toFixed(1) : '-';
+    var html = '';
+    [75, 80, 85, 90, 95].forEach(function(a){
+      html += '<tr><td class="b">' + a + '</td><td>' + money(res.totals['62'][String(a)]) + '</td><td>' +
+        money(res.totals[String(fra)][String(a)]) + '</td><td>' + money(res.totals['70'][String(a)]) + '</td></tr>';
+    });
+    $('ss-table').innerHTML = html;
+    $('ss-note').textContent = 'FRA ' + fra + ': claiming at 62 pays ' + Math.round(res.factors['62']*100) + '% of PIA and at 70 pays ' + Math.round(res.factors['70']*100) + '%. Breakevens are in the dollars you enter; set the discount rate equal to the COLA to compare in today\'s dollars.';
+    drawSS(res);
+  }
+
+  // ---- roth vs traditional, bracket finder, conversion, RMD
+  function updateRT(){
+    var status = $('bf_status').value, year = 2027;
+    var inc = n('bf_income');
+    var ded = E.deductions(status, year, 0, 0);
+    var taxable = Math.max(0, inc - ded);
+    var mr = E.marginalRate(taxable, status, year), top = E.bracketTop(taxable, status, year);
+    $('bf-marginal').textContent = Math.round(mr * 100) + '%';
+    $('bf-top').textContent = top === Infinity ? 'top bracket' : money(top + ded);
+    var res = E.rothVsTrad(n('rt_amount'), n('rt_years'), n('rt_ret')/100, n('rt_cur')/100, n('rt_later')/100);
+    $('rt-trad').textContent = money(res.trad_after_tax);
+    $('rt-roth').textContent = money(res.roth_after_tax);
+    $('rt-diff').textContent = (res.roth_advantage >= 0 ? '+' : '-') + money(Math.abs(res.roth_advantage));
+    $('rt-diff').style.color = res.roth_advantage >= 0 ? '#185B52' : '#9F3421';
+    $('rt-be').textContent = Math.round(res.breakeven_ret_rate * 100) + '%';
+    var cv = E.conversionTax(n('cv_income'), n('cv_conv'), $('cv_status').value, 2027, parseInt($('cv_age65').value, 10));
+    $('cv-tax').textContent = money2(cv.tax_increase);
+    $('cv-eff').textContent = pct(cv.effective_rate * 100);
+    $('cv-marg').textContent = Math.round(cv.marginal_rate * 100) + '%';
+    $('cv-note').textContent = 'Taxable income after the conversion: ' + money(cv.taxable_after) + ' (top of the ' + Math.round(cv.marginal_rate*100) + '% bracket at ' + money(cv.bracket_top + E.deductions($('cv_status').value, 2027, parseInt($('cv_age65').value,10), n('cv_income') + n('cv_conv'))) + ' of gross income). Pay the tax from outside the conversion.';
+    var rp = E.rmdProjection(n('rmd_bal'), parseInt($('rmd_birth').value, 10), parseInt($('rmd_age').value, 10), n('rmd_ret')/100, 2027, 95);
+    $('rmd-start').textContent = 'Age ' + rp.start_age;
+    $('rmd-year').textContent = rp.first_year;
+    $('rmd-amount').textContent = money(rp.first_rmd);
+    $('rmd-first').textContent = money(rp.balance_at_start);
+    var rhtml = '', nRows = 0;
+    rp.rows.forEach(function(r){
+      if (r.age <= rp.start_age + 2 || r.age % 5 === 0) {
+        rhtml += '<tr><td class="b">' + r.age + '</td><td>' + r.year + '</td><td>' + r.divisor.toFixed(1) +
+          '</td><td>' + money(r.balance) + '</td><td><b>' + money(r.rmd) + '</b></td></tr>';
+        nRows++;
+      }
+    });
+    $('rmd-table').innerHTML = rhtml;
+    $('rmd-note').textContent = 'Birth year ' + $('rmd_birth').value + ': RMD age ' + rp.start_age + '. First RMD year ' + rp.first_year + '. The 2027 QCD limit is $114,000 per person (age 70 1/2+), which can cover the RMD if you give to charity.';
+  }
+
+  function updateAll(){ updateGrowth(); updateSS(); updateRT(); save(); }
+
+  // ---- persistence
+  var ids = [].slice.call(document.querySelectorAll('input[id],select[id]'));
+  function save(){
+    var st = {};
+    ids.forEach(function(el){ st[el.id] = el.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var st = JSON.parse(raw);
+        ids.forEach(function(el){ if (st[el.id] !== undefined && el.id !== 'demo') el.value = st[el.id]; });
+      }
+    } catch(e) {}
+  }
+  ids.forEach(function(el){
+    if (el.type === 'button') return;
+    el.addEventListener('input', updateAll);
+    el.addEventListener('change', updateAll);
+  });
+  $('bf-use').addEventListener('click', function(){
+    var status = $('bf_status').value, inc = n('bf_income');
+    var taxable = Math.max(0, inc - E.deductions(status, 2027, 0, 0));
+    var mr = E.marginalRate(taxable, status, 2027);
+    $('rt_cur').value = Math.round(mr * 100);
+    updateAll();
+  });
+  $('g_hsacov').addEventListener('change', function(){
+    $('g_hsa').value = $('g_hsacov').value === '1' ? 9000 : 4500;
+    updateAll();
+  });
+  $('demo').addEventListener('click', function(){
+    var v = {'g_age':'40','g_ret':'67','g_salary':'80000','g_growth':'3','g_pct':'10','g_bal':'40000',
+      'g_ret_rate':'7','g_infl':'2.5','g_match':'100','g_cap':'4','g_roth':'7500','g_hsa':'4500',
+      'g_hsacov':'0','g_year':'2027','ss_pia':'2000','ss_fra':'67','ss_cola':'2.4','ss_disc':'2.4',
+      'bf_income':'150000','bf_status':'single','rt_amount':'7500','rt_years':'30','rt_ret':'7',
+      'rt_cur':'24','rt_later':'22','cv_income':'60000','cv_conv':'50000','cv_status':'single','cv_age65':'0',
+      'rmd_bal':'1000000','rmd_birth':'1960','rmd_age':'60','rmd_ret':'5'};
+    Object.keys(v).forEach(function(k){ if ($(k)) $(k).value = v[k]; });
+    updateAll();
+    showTab('growth');
+  });
+  $('print').addEventListener('click', function(){ window.print(); });
+  function showTab(id){
+    tabs.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-panel') === id); });
+    [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){ p.classList.toggle('on', p.id === id); });
+  }
+  load();
+  var savedTab = null;
+  try { savedTab = localStorage.getItem(KEY + '_tab'); } catch(e) {}
+  if (savedTab && $(savedTab)) showTab(savedTab);
+  updateAll();
+  window.__calc = {update: updateAll, E: E};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3A36">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="Offline Roth conversion ladder 5-year rule timeline builder and the 40-step retirement and tax optimization checklist with age-band filters (20s, 30s, 40s, 50s, 60s), saved in your browser.">
+<title>Roth Ladder Planner &amp; 40-Step Retirement Checklist — 2027 US Retirement Tax Kit</title>
+<style>
+:root{
+ --paper:#FCFAF4;--panel:#FFFDF7;--ink:#15201E;--ink2:#33403D;--muted:#6B6659;--rule:#DED6C4;
+ --forest:#0E3A36;--forest2:#185B52;--amber:#B4712A;--amber2:#F6E7D0;--teal:#2A6C63;--teal2:#E5F0EC;
+ --danger:#9F3421;--danger2:#F8E2DB;--blue:#2F5D8A;--blue2:#DEE8F1;--fs:16px;--good:#1E6B45;--good2:#E2F1E8;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101715;--panel:#18211E;--ink:#EDE8DA;--ink2:#CFC9B9;--muted:#9A9484;--rule:#33403A;
+ --forest:#9FD3BE;--forest2:#BFE3D2;--amber:#E7A659;--amber2:#3A2A1A;--teal:#8FC9B6;--teal2:#1D332C;
+ --danger:#F09A84;--danger2:#3A211C;--blue:#93B8E0;--blue2:#1D2C3A;--good:#87D3A8;--good2:#1D332C;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:var(--fs);line-height:1.55;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+ overflow-wrap:break-word;padding-bottom:3rem}
+header{background:linear-gradient(157deg,#08211F,#0E3A36 55%,#16574F);color:#F6F0E2;padding:1rem 1rem .9rem;
+ box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header .k{font-size:.6em;letter-spacing:.2em;opacity:.85}
+header h1{font-size:1.05em;margin:.25em 0 .15em;line-height:1.28}
+header p{margin:0;font-size:.7em;color:#CDE0D8;line-height:1.45}
+main{max-width:900px;margin:0 auto;padding:.9rem .85rem 5rem}
+h2{font-size:.98em;color:var(--forest);margin:.4em 0 .5em}
+h3{font-size:.84em;color:var(--forest2);margin:1.3em 0 .4em;border-left:4px solid var(--amber);
+ padding-left:.5em;line-height:1.35}
+.hint{font-size:.72em;color:var(--muted);line-height:1.55;margin:.3em 0 .8em}
+.field{display:flex;flex-direction:column;gap:.22em;margin:.6em 0;min-width:0}
+.field label{font-size:.76em;font-weight:700;color:var(--ink2)}
+.field .sub{font-size:.66em;color:var(--muted);font-weight:400}
+input[type=text],input[type=number],input[type=date],select,textarea{
+ font:inherit;font-size:.86em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--panel);color:var(--ink);min-width:0;width:100%}
+textarea{min-height:5em;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:.8em;font-weight:800;padding:.7em 1em;border-radius:10px;border:1px solid var(--forest);
+ background:var(--forest);color:#FBF6EA;cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--forest);border-color:var(--rule)}
+.btn.warn{background:var(--danger);border-color:var(--danger);color:#fff}
+.btns{display:flex;gap:.5em;flex-wrap:wrap;margin:.8em 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.8em .9em;margin:.7em 0}
+.note{font-size:.72em;color:var(--muted);line-height:1.55;margin:.4em 0}
+.tip{background:var(--teal2);border-left:4px solid var(--teal);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.flag{background:var(--danger2);border-left:4px solid var(--danger);padding:.7em .85em;font-size:.78em;
+ line-height:1.55;border-radius:0 10px 10px 0;margin:.8em 0}
+.tabs{display:flex;gap:.35em;flex-wrap:wrap;margin:.2em 0 .8em}
+.tab{font:inherit;font-size:.78em;font-weight:800;padding:.55em .8em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.tab.on{background:var(--forest);color:#FBF6EA;border-color:var(--forest)}
+.panel{display:none}
+.panel.on{display:block}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6em 0}
+@media(min-width:700px){.res{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:11px;padding:.55em .65em;min-width:0}
+.kpi .lab{font-size:.64em;color:var(--muted);line-height:1.3}
+.kpi .val{font-size:1.02em;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi.amber .val{color:var(--amber)}
+.kpi.teal .val{color:var(--teal)}
+.kpi.danger .val{color:var(--danger)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 .8em;max-width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:.76em;line-height:1.45}
+table.t th{background:var(--forest);color:#FBF6EA;text-align:left;padding:.45em .5em;font-size:.94em}
+table.t td{border:1px solid var(--rule);padding:.4em .5em;vertical-align:top}
+table.t tr:nth-child(even) td{background:rgba(180,113,42,.07)}
+table.t td.b{font-weight:800;color:var(--amber)}
+table.t.small{font-size:.72em}
+.chart{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.5em;margin:.6em 0}
+.chart svg{display:block;width:100%;height:auto}
+footer{max-width:900px;margin:0 auto;padding:1.2em .9em 2em;font-size:.68em;color:var(--muted);line-height:1.6;
+ border-top:1px solid var(--rule)}
+.chips{display:flex;gap:.35em;flex-wrap:wrap;margin:.5em 0}
+.chip{font:inherit;font-size:.74em;font-weight:800;padding:.45em .75em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--panel);color:var(--ink2);cursor:pointer}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#1A1206}
+.item{display:flex;gap:.65em;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);
+ border-radius:11px;padding:.65em .7em;margin:.45em 0}
+.item.done{opacity:.62}
+.item input[type=checkbox]{width:1.25em;height:1.25em;margin:.15em 0 0;flex:0 0 auto;accent-color:#185B52}
+.item .no{font-size:.68em;font-weight:900;color:var(--amber);flex:0 0 1.9em}
+.item .body{flex:1;min-width:0}
+.item .title{font-size:.82em;font-weight:800;color:var(--ink);line-height:1.35}
+.item .detail{font-size:.72em;color:var(--ink2);line-height:1.5;margin-top:.2em}
+.item .band{display:inline-block;font-size:.6em;font-weight:900;letter-spacing:.06em;color:#FBF6EA;
+ background:var(--forest2);border-radius:4px;padding:.1em .45em;margin-right:.4em;vertical-align:middle}
+.pbar{height:.7em;background:var(--rule);border-radius:999px;overflow:hidden;margin:.4em 0 .2em}
+.pbar > div{height:100%;background:linear-gradient(90deg,var(--teal),var(--forest2));width:0%}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">KORENART PRESS · 2027 EDITION · PC · TABLET · MOBILE RESPONSIVE · &#8734; LIFETIME ACCESS</div>
+  <h1>Roth Ladder Planner &amp; 40-Step Retirement Checklist</h1>
+  <p>Build the 5-year conversion timeline, see each conversion's unlock year and your age-59 1/2 date, and work the 40-step checklist filtered by decade. Works offline; nothing you type leaves your device.</p>
+</header>
+<main>
+  <h2>1 · The 5-year rule timeline builder</h2>
+  <p class="hint">Enter your birth year, the first conversion year (2027), the annual amount and how many years you plan to convert. Each row gets its own 5-tax-year clock: a conversion made in tax year 2027 unlocks on January 1, 2032. Add one-off conversions below if your plan changes.</p>
+  <div class="row3">
+    <div class="field"><label for="l_birth">Birth year</label><input id="l_birth" type="number" inputmode="numeric" value="1972" min="1935" max="2005"></div>
+    <div class="field"><label for="l_year">First conversion year</label><input id="l_year" type="number" inputmode="numeric" value="2027" min="2026" max="2040"></div>
+    <div class="field"><label for="l_amt">Annual conversion amount ($)</label><input id="l_amt" type="number" inputmode="numeric" value="60000" min="0" step="1000"></div>
+    <div class="field"><label for="l_years">Number of conversion years</label><input id="l_years" type="number" inputmode="numeric" value="5" min="1" max="20"></div>
+    <div class="field"><label for="l_growth">Annual increase of amount %</label><input id="l_growth" type="number" value="0" min="0" max="10" step="0.5"></div>
+    <div class="field"><label for="l_first">First Roth IRA tax year (qualified clock)</label><input id="l_first" type="number" inputmode="numeric" value="2027" min="1990" max="2040"></div>
+  </div>
+  <div class="res">
+    <div class="kpi"><div class="lab">Age in 2027</div><div class="val" id="l-age">-</div></div>
+    <div class="kpi teal"><div class="lab">Year you turn 59 1/2 (age 60 year)</div><div class="val" id="l-59">-</div></div>
+    <div class="kpi amber"><div class="lab">Roth IRA qualified clock ends Jan 1</div><div class="val" id="l-qual">-</div></div>
+    <div class="kpi"><div class="lab">Conversions / total amount</div><div class="val"><span id="l-count">0</span> · <span id="l-total">$0</span></div></div>
+  </div>
+  <div class="chart"><svg id="l-chart" viewBox="0 0 680 220" role="img" aria-label="Roth conversion ladder 5-year timeline"></svg></div>
+  <div class="tw"><table class="t"><thead><tr><th>Conversion year</th><th>Age</th><th>Amount</th><th>5 tax years</th><th>Unlocks (penalty-free)</th><th>Age at unlock</th><th>Status</th></tr></thead><tbody id="l-table"></tbody></table></div>
+  <div class="row3">
+    <div class="field"><label for="l_add_year">Add one conversion: year</label><input id="l_add_year" type="number" inputmode="numeric" placeholder="2033" min="2026" max="2060"></div>
+    <div class="field"><label for="l_add_amt">Amount ($)</label><input id="l_add_amt" type="number" inputmode="numeric" placeholder="50000" min="0" step="1000"></div>
+    <div class="field"><label>&nbsp;</label><button class="btn ghost" id="l-add" type="button">Add conversion</button></div>
+  </div>
+  <div class="btns"><button class="btn" id="l-csv" type="button">Export ladder CSV</button><button class="btn ghost" id="l-clear" type="button">Clear added conversions</button></div>
+  <div class="tip"><b>The two clocks:</b> each conversion has its own 5-tax-year clock for penalty-free access to the converted principal before 59 1/2; your first Roth IRA contribution (any year) starts one 5-tax-year qualified-distribution clock for all your Roth IRAs. Once you are 59 1/2, the 10% penalty is gone for every conversion, but the qualified clock still governs earnings. Pay the conversion tax from outside the conversion.</div>
+  <div class="flag"><b>Roth 401(k) rollover:</b> the time in a designated Roth 401(k) does not carry into a Roth IRA's 5-year clock. A direct Roth IRA contribution (even $1) starts the Roth IRA clock early. Confirm your plan and custodian records; this tool is an estimate, not tax advice.</div>
+
+  <h2 style="margin-top:2rem">2 · The 40-step retirement and tax optimization checklist</h2>
+  <p class="hint">Filter by the decade you are in (or entering), tick what is done, and come back once a month. The checklist saves in this browser on this device only; use the ladder CSV export for your records.</p>
+  <div class="chips">
+    <button class="chip on" data-band="all" type="button">All 40</button>
+    <button class="chip" data-band="20s" type="button">20s</button>
+    <button class="chip" data-band="30s" type="button">30s</button>
+    <button class="chip" data-band="40s" type="button">40s</button>
+    <button class="chip" data-band="50s" type="button">50s</button>
+    <button class="chip" data-band="60s" type="button">60s</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:1em;font-size:.76em;font-weight:800;color:var(--ink2)">
+      <span id="chk-progress">0 / 40 done</span><span id="chk-filter-count">Showing all 40</span>
+    </div>
+    <div class="pbar"><div id="chk-bar"></div></div>
+  </div>
+  <div id="chk-list"></div>
+  <div class="btns"><button class="btn warn" id="chk-reset" type="button">Reset checklist</button></div>
+</main>
+<footer>
+  <b>2027 US 401(k), Roth IRA, HSA &amp; Social Security Optimization Kit</b> · US_Roth_Ladder_Checklist.html · KORENART PRESS · checked December 18, 2026.<br>
+  General retirement and personal-finance education for U.S. readers — not investment, tax or legal advice. Confirm your individual retirement and tax decisions with a CFP professional, a CPA, and SSA.gov. 2027 figures: IRS Notice 2026-66, Rev. Proc. 2026-35, Rev. Proc. 2026-24, SSA 2027 fact sheet. PC · Tablet · Mobile Responsive · &#8734; Lifetime Access. Works offline; saves only in this browser.
+</footer>
+<script>
+var E = (function(){
+  'use strict';
+  var LIMITS = {
+    2026: {deferral_401k:24500, catchup_50:8000, catchup_60_63:11250, dc_total:72000,
+           ira:7500, ira_catchup:1100, hsa_catchup:1000},
+    2027: {deferral_401k:25500, catchup_50:8500, catchup_60_63:11750, dc_total:75000,
+           ira:7500, ira_catchup:1100, hsa_catchup:1000}
+  };
+  var BR = {
+    2026: {
+      single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+      mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+      hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]],
+      mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]]
+    },
+    2027: {
+      single:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
+      mfj:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]],
+      hoh:[[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[Infinity,.37]],
+      mfs:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[396825,.35],[Infinity,.37]]
+    }
+  };
+  var STD = {2026:{single:16100,mfj:32200,hoh:24150,mfs:16100},
+             2027:{single:16600,mfj:33200,hoh:24925,mfs:16600}};
+  var ADDL = {2026:{unmarried:2050,married:1650}, 2027:{unmarried:2100,married:1700}};
+  var SENIOR = {amount:6000, phase:{single:75000,hoh:75000,mfj:150000,mfs:75000}, rate:0.06};
+  var RMD = {72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,
+    82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,
+    93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4,101:6.0,102:5.6,103:5.2,104:4.9,
+    105:4.6,106:4.3,107:4.1,108:3.9,109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,115:2.9,
+    116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
+  function r2(x){ return Math.round(x * 100) / 100; }
+  function federalTax(taxable, status, year){
+    taxable = Math.max(0, taxable); var tax = 0, lower = 0, b = BR[year][status];
+    for (var i = 0; i < b.length; i++) {
+      var upper = b[i][0], rate = b[i][1];
+      if (taxable > lower) tax += (Math.min(taxable, upper) - lower) * rate;
+      lower = upper;
+      if (taxable <= upper) break;
+    }
+    return tax;
+  }
+  function marginalRate(taxable, status, year){
+    taxable = Math.max(0, taxable); var b = BR[year][status];
+    for (var i = 0; i < b.length; i++) { if (taxable <= b[i][0]) return b[i][1]; }
+    return b[b.length - 1][1];
+  }
+  function bracketTop(taxable, status, year){
+    taxable = Math.max(0, taxable); var b = BR[year][status];
+    for (var i = 0; i < b.length; i++) { if (taxable <= b[i][0]) return b[i][0]; }
+    return Infinity;
+  }
+  function deductions(status, year, age65, magi){
+    var base = STD[year][status], aged = 0, senior = 0;
+    age65 = age65 || 0; magi = magi || 0;
+    if (age65 > 0) {
+      var per = (status === 'mfj' || status === 'mfs') ? ADDL[year].married : ADDL[year].unmarried;
+      aged = Math.min(2, age65) * per;
+      if (year <= 2028) {
+        var thr = SENIOR.phase[status], excess = Math.max(0, magi - thr);
+        var each = Math.max(0, SENIOR.amount - excess * SENIOR.rate);
+        senior = Math.min(2, age65) * each;
+      }
+    }
+    return base + aged + senior;
+  }
+  function conversionTax(otherIncome, conversion, status, year, age65){
+    age65 = age65 || 0;
+    var bd = deductions(status, year, age65, otherIncome);
+    var ad = deductions(status, year, age65, otherIncome + conversion);
+    var tb = Math.max(0, otherIncome - bd), ta = Math.max(0, otherIncome + conversion - ad);
+    var before = federalTax(tb, status, year), after = federalTax(ta, status, year);
+    var inc = after - before;
+    return {tax_before:r2(before), tax_after:r2(after), tax_increase:r2(inc),
+      effective_rate: conversion > 0 ? inc / conversion : 0,
+      marginal_rate: marginalRate(ta, status, year),
+      taxable_before:r2(tb), taxable_after:r2(ta), bracket_top: bracketTop(ta, status, year)};
+  }
+  function project(o){
+    var year = o.year || 2027, L = LIMITS[year];
+    var age0 = o.age0, ageRet = o.ageRet, salary = o.salary, sg = o.salaryGrowth;
+    var pct = o.deferralPct, b401 = o.balance, rr = o.returnRate, infl = o.inflation;
+    var mr = o.matchRate, mc = o.matchCapPct, rothIra = o.rothIra, hsaAnnual = o.hsaAnnual;
+    var rows = [], broth = 0, bhsa = 0, empTotal = 0, matchTotal = 0;
+    var rothTotal = 0, hsaTotal = 0, empContribTotal = 0, growthTotal = 0;
+    var years = Math.max(0, ageRet - age0);
+    for (var i = 0; i < years; i++) {
+      var age = age0 + i;
+      var sal = salary * Math.pow(1 + sg, i);
+      var room = L.deferral_401k + (age >= 60 && age <= 63 ? L.catchup_60_63 : (age >= 50 ? L.catchup_50 : 0));
+      var defer = Math.min(sal * pct / 100, room);
+      var rawMatch = Math.min(defer, sal * mc / 100) * mr / 100;
+      var match = Math.min(rawMatch, Math.max(0, L.dc_total - defer));
+      if (match < 0) match = 0;
+      var roth = rothIra + (age >= 50 ? L.ira_catchup : 0);
+      var hsa = hsaAnnual + (age >= 55 ? L.hsa_catchup : 0);
+      var g401 = b401 * rr, brothG = broth * rr, bhsaG = bhsa * rr;
+      b401 = b401 + g401 + defer + match;
+      broth = broth + brothG + roth;
+      bhsa = bhsa + bhsaG + hsa;
+      empTotal += defer; matchTotal += match; rothTotal += roth; hsaTotal += hsa;
+      empContribTotal += defer + roth + hsa; growthTotal += g401 + brothG + bhsaG;
+      var yrs = i + 1, nominal = b401 + broth + bhsa;
+      rows.push({age:age+1, year:year+i, salary:r2(sal), deferral:r2(defer), match:r2(match),
+        roth_ira:r2(roth), hsa:r2(hsa), b401:r2(b401), broth:r2(broth), bhsa:r2(bhsa),
+        total:r2(nominal), real:r2(nominal / Math.pow(1 + infl, yrs))});
+    }
+    var nominal = b401 + broth + bhsa, yt = Math.max(1, years);
+    return {years:yt, final_401k:r2(b401), final_roth:r2(broth), final_hsa:r2(bhsa),
+      total:r2(nominal), total_today:r2(nominal / Math.pow(1 + infl, yt)),
+      employee_total:r2(empTotal), match_total:r2(matchTotal), roth_total:r2(rothTotal),
+      hsa_total:r2(hsaTotal), contributions_total:r2(empContribTotal + matchTotal),
+      growth_total:r2(growthTotal), rows:rows};
+  }
+  function ssFactor(claimAge, fra){
+    var months = Math.round((claimAge - fra) * 12);
+    if (months < 0) {
+      var early = -months;
+      var red = Math.min(36, early) * (5.0/9.0) / 100.0 + Math.max(0, early - 36) * (5.0/12.0) / 100.0;
+      return Math.max(0, 1 - red);
+    }
+    if (months > 0) {
+      var delayed = Math.min(months, Math.round((70 - fra) * 12));
+      return 1 + delayed * (0.08 / 12);
+    }
+    return 1;
+  }
+  function ssMonthly(pia, claimAge, fra){ return pia * ssFactor(claimAge, fra); }
+  function ssCurves(pia, fra, cola, discount, toAge){
+    fra = fra || 67; cola = cola || 0; discount = discount || 0; toAge = toAge || 95;
+    var ages = [62, fra, 70], curves = {}, totalsByAge = {};
+    var nMonths = Math.round((toAge - 62) * 12);
+    for (var k = 0; k < ages.length; k++) {
+      var ca = ages[k];
+      var monthly0 = ssMonthly(pia, ca, fra) * Math.pow(1 + cola, ca - 62);
+      var startM = Math.round((ca - 62) * 12) + 1;
+      var cum = 0, curve = [];
+      for (var m = 0; m <= nMonths; m++) {
+        if (m >= startM) {
+          var yrsIn = Math.floor((m - startM) / 12);
+          var pay = monthly0 * Math.pow(1 + cola, yrsIn);
+          cum += pay / Math.pow(1 + discount, m / 12);
+        }
+        curve.push(r2(cum));
+      }
+      curves[String(ca)] = curve;
+      totalsByAge[String(ca)] = {};
+      var marks = [75, 80, 85, 90, 95];
+      for (var j = 0; j < marks.length; j++) {
+        var mm = Math.round((marks[j] - 62) * 12);
+        totalsByAge[String(ca)][String(marks[j])] = mm < curve.length ? curve[mm] : curve[curve.length - 1];
+      }
+    }
+    function breakeven(a, b) {
+      var c1 = curves[String(a)], c2 = curves[String(b)];
+      for (var m = 0; m < c1.length; m++) {
+        if (c2[m] >= c1[m] && m >= Math.round((b - 62) * 12) + 1) return r2(62 + m / 12);
+      }
+      return null;
+    }
+    var monthly = {}, factors = {};
+    for (var q = 0; q < ages.length; q++) {
+      monthly[String(ages[q])] = r2(ssMonthly(pia, ages[q], fra));
+      factors[String(ages[q])] = Math.round(ssFactor(ages[q], fra) * 10000) / 10000;
+    }
+    return {monthly:monthly, factors:factors, curves:curves, totals:totalsByAge,
+      breakeven:{'62_67':breakeven(62, fra), '67_70':breakeven(fra, 70), '62_70':breakeven(62, 70)}};
+  }
+  function rothVsTrad(amount, years, ret, curRate, retRate){
+    var tradFv = amount * Math.pow(1 + ret, years);
+    var tradAfter = tradFv * (1 - retRate);
+    var rothFv = amount * (1 - curRate) * Math.pow(1 + ret, years);
+    return {trad_fv:r2(tradFv), trad_after_tax:r2(tradAfter), roth_after_tax:r2(rothFv),
+      roth_advantage:r2(rothFv - tradAfter), breakeven_ret_rate:Math.round(curRate*10000)/10000,
+      tax_paid_now:r2(amount * curRate), tax_paid_later:r2(tradFv * retRate)};
+  }
+  function rmdAgeForBirthYear(y){ return y >= 1960 ? 75 : 73; }
+  function rmdDivisor(age){
+    if (age <= 72) return RMD[72];
+    if (age >= 120) return 2.0;
+    return RMD[age];
+  }
+  function rmdProjection(balance, birthYear, currentAge, ret, year, endAge){
+    ret = ret || 0.05; year = year || 2027; endAge = endAge || 95;
+    var startAge = rmdAgeForBirthYear(birthYear), bal = balance;
+    if (currentAge < startAge) bal = bal * Math.pow(1 + ret, startAge - currentAge);
+    var rows = [], total = 0, firstRmd = 0, a0 = Math.max(currentAge, startAge);
+    for (var a = a0; a <= endAge; a++) {
+      var div = rmdDivisor(a), rmd = bal / div;
+      if (a === startAge) firstRmd = rmd;
+      rows.push({age:a, year:year + (a - currentAge), divisor:div, rmd:r2(rmd), balance:r2(bal)});
+      total += rmd;
+      bal = (bal - rmd) * (1 + ret);
+    }
+    return {start_age:startAge, first_year:year + Math.max(0, startAge - currentAge),
+      balance_at_start: rows.length ? rows[0].balance : 0, first_rmd:r2(firstRmd),
+      rows:rows, total_rmd:r2(total), balance_at_end:r2(bal)};
+  }
+  return {LIMITS:LIMITS, BR:BR, STD:STD, RMD:RMD, r2:r2, federalTax:federalTax, marginalRate:marginalRate,
+    bracketTop:bracketTop, deductions:deductions, conversionTax:conversionTax, project:project,
+    ssFactor:ssFactor, ssMonthly:ssMonthly, ssCurves:ssCurves, rothVsTrad:rothVsTrad,
+    rmdAgeForBirthYear:rmdAgeForBirthYear, rmdDivisor:rmdDivisor, rmdProjection:rmdProjection};
+})();
+window.__engine = E;
+</script>
+<script>
+(function(){
+  'use strict';
+  var LKEY = 'us_ret_ladder_v1', CKEY = 'us_ret_checklist_v1';
+  var ITEMS = [{"no": 1, "band": "20s", "title": "Join the 401(k) and capture the full employer match", "detail": "Contribute at least the percentage your employer matches. A 100%-of-first-3% match is an immediate 100% return on that slice of pay; anything less leaves free money on the table."}, {"no": 2, "band": "20s", "title": "Decide Traditional vs Roth on your marginal rate", "detail": "If you are in the 12% or 22% bracket and expect a higher rate later, Roth usually wins. In the 24%+ bracket, Traditional plus a future Roth conversion ladder may win. Read Chapter 5."}, {"no": 3, "band": "20s", "title": "Open a Roth IRA to start the 5-year clock", "detail": "The qualified-distribution clock begins January 1 of your first Roth IRA tax year. Even a small contribution starts it; the clock is about tax years, not dollars."}, {"no": 4, "band": "20s", "title": "Build a 3-6 month emergency fund before going beyond the match", "detail": "A cash buffer is what keeps you from cashing out a retirement account during a job loss — the 10% penalty plus lost growth is the most expensive loan you can take."}, {"no": 5, "band": "20s", "title": "Check whether an HDHP + HSA beats your PPO", "detail": "Compare premiums plus expected out-of-pocket cost, not premiums alone. If you choose an HDHP, open the HSA and contribute by payroll when your employer offers it."}, {"no": 6, "band": "20s", "title": "Automate a 1% deferral increase every year", "detail": "Raise your 401(k) deferral by 1% of pay each raise until you reach at least 15% (including match). The increase is small enough to ignore and large enough to matter."}, {"no": 7, "band": "20s", "title": "Roll over old 401(k)s from former employers", "detail": "Old plans mean old fees and old beneficiaries. Roll into your current 401(k) or an IRA, or consolidate into a low-cost Traditional IRA; check fees before you move."}, {"no": 8, "band": "20s", "title": "Name a beneficiary on every retirement and HSA account", "detail": "A beneficiary designation overrides your will. Put a primary and a contingent beneficiary on the 401(k), IRA, Roth IRA and HSA, and update it when life changes."}, {"no": 9, "band": "30s", "title": "Raise your deferral to 15% of pay including match", "detail": "Fifteen percent over a full career replaces roughly 70-80% of pre-retirement income when combined with Social Security. If you started late, aim higher."}, {"no": 10, "band": "30s", "title": "Read the employer match formula and vesting schedule", "detail": "Know whether you are matched per paycheck or per year, whether there is a true-up, and how many years until the match is yours. A cliff vesting schedule can cost you thousands if you change jobs."}, {"no": 11, "band": "30s", "title": "Treat the HSA as a retirement account, not a spending account", "detail": "Pay current medical bills out of pocket when you can, keep the receipts, invest the HSA over its cash minimum, and reimburse yourself tax-free later. Triple tax advantage."}, {"no": 12, "band": "30s", "title": "Open a taxable brokerage account for overflow savings", "detail": "Once the match, HSA and IRA are funded, extra savings go to a taxable account. It is also the bridge fund you will draw from first in the Roth ladder planning in Chapter 12."}, {"no": 13, "band": "30s", "title": "Audit the 401(k) fund lineup and expense ratios", "detail": "Look at every fund's net expense ratio and the plan's administrative fee. Moving from a 1.0% fund to a 0.05% index fund keeps roughly 10% of your final balance over 30 years."}, {"no": 14, "band": "30s", "title": "Ask whether your plan allows after-tax contributions (mega backdoor Roth)", "detail": "If your 401(k) permits after-tax contributions and in-plan Roth conversions or in-service distributions, you can add up to the $75,000 (2027) 415(c) total. Not every plan allows it."}, {"no": 15, "band": "30s", "title": "Review beneficiaries after marriage, divorce or a birth", "detail": "Beneficiary forms lag life by years and a stale form wins over a will. Re-check every account after any family change."}, {"no": 16, "band": "30s", "title": "Use a full pay-stub benefits review each open enrollment", "detail": "Compare PPO vs HDHP with the HSA, check FSA vs HSA rules (you cannot have a general FSA and an HSA), and confirm you are on track for the match."}, {"no": 17, "band": "40s", "title": "Run a real retirement projection with inflation", "detail": "Enter your balance, contributions, match, return and inflation into the calculator. Look at today's dollars, not just the big nominal number; a plan that works only in nominal dollars is not a plan."}, {"no": 18, "band": "40s", "title": "Rebalance once a year and check risk tolerance", "detail": "Pick an asset allocation you can hold through a bear market and rebalance on a set date. Most of the return is the allocation, not the fund pick."}, {"no": 19, "band": "40s", "title": "Check whether you need a backdoor Roth", "detail": "When your income exceeds the Roth IRA phase-out ($158,000-$173,000 single, $250,000-$260,000 joint for 2027), a nondeductible Traditional IRA contribution converted to Roth is the standard route. Mind the pro-rata rule."}, {"no": 20, "band": "40s", "title": "Max the 401(k) and the IRA if cash flow allows", "detail": "The 2027 401(k) limit is $25,500 and the IRA limit is $7,500. Every dollar you do not spend now is a dollar that grows tax-deferred or tax-free."}, {"no": 21, "band": "40s", "title": "Plan for the age 50 catch-up and the age 55 HSA catch-up", "detail": "At 50 the 401(k) and IRA catch-ups turn on; at 55 the HSA catch-up adds $1,000. Put those dates in your calendar and raise contributions in January of the qualifying year."}, {"no": 22, "band": "40s", "title": "Grow the taxable bridge fund for early retirement", "detail": "If you want to retire before 59 1/2, you will live on taxable savings, a 401(k) Rule of 55 or 72(t), and Roth ladder conversions that have finished their 5-year wait. Build that bridge now."}, {"no": 23, "band": "40s", "title": "Pull your Social Security statement and check your 40 credits", "detail": "Open ssa.gov, verify your earnings record and note your full retirement age and estimated benefit. Correct any missing years while the records are still easy to fix."}, {"no": 24, "band": "40s", "title": "Create one retirement document folder", "detail": "Keep statements, beneficiary forms, fee disclosures, HSA receipts and a one-page account list in one place. Your family will need it; so will you at tax time."}, {"no": 25, "band": "50s", "title": "Turn on the 50+ catch-up: $8,500 in the 401(k) and $1,100 in the IRA", "detail": "The 2027 catch-up raises your 401(k) deferral to $34,000 and your IRA to $8,600. The age that counts is your age on December 31."}, {"no": 26, "band": "50s", "title": "Plan the 60-63 super catch-up: $11,750 instead of $8,500", "detail": "In the years you turn 60, 61, 62 and 63, the 401(k) catch-up is $11,750 — it replaces the $8,500, not adds to it. In the year you turn 64 it drops back to $8,500."}, {"no": 27, "band": "50s", "title": "Model your retirement date and the Rule of 55", "detail": "If you leave your employer in or after the year you turn 55, distributions from that 401(k) escape the 10% penalty. It does not apply to IRAs or old 401(k)s, so leave the money in the plan if you need it."}, {"no": 28, "band": "50s", "title": "Build a 5-year cash and taxable bridge", "detail": "Count the years between your retirement and age 59 1/2, and keep that much spending in cash, CDs and taxable investments so you are not forced to sell in a down market or pay a penalty."}, {"no": 29, "band": "50s", "title": "Map your Roth conversion window and 5-year clock", "detail": "Use the ladder planner: each conversion gets a tax year and unlocks five years later. Conversions while in a low bracket between retirement and RMD age 73/75 are the sweet spot."}, {"no": 30, "band": "50s", "title": "Check the IRMAA lookback and your Medicare enrollment window", "detail": "IRMAA is based on your modified AGI from two years earlier. Sign up in the 7-month window around age 65; a late enrollment penalty is permanent."}, {"no": 31, "band": "50s", "title": "Run the Social Security 62 vs 67 vs 70 breakeven", "detail": "Use your SSA PIA from ssa.gov. Compare lifetime totals at your expected longevity, spousal benefits and the survivor benefit — the higher earner's claiming age sets the survivor's income for life."}, {"no": 32, "band": "50s", "title": "Quantify the HSA medical receipts you already have", "detail": "You can reimburse yourself years later for qualified medical expenses you paid after opening the HSA. A scanned folder of receipts can be worth thousands of tax-free withdrawals in retirement."}, {"no": 33, "band": "60s", "title": "Confirm your RMD starting age: 73 or 75", "detail": "Born 1951-1959: age 73. Born 1960 or later: age 75. Put the first distribution year in your calendar and verify your birth year with your custodian."}, {"no": 34, "band": "60s", "title": "Remember the first-RMD April 1 deadline (and the doubled year)", "detail": "You can delay your first RMD to April 1 of the following year — but then you take two RMDs that year, which can push you into a higher bracket or IRMAA tier."}, {"no": 35, "band": "60s", "title": "Use QCDs ($114,000 in 2027) to cover your RMD", "detail": "From age 70 1/2, a direct transfer from your IRA to a qualified charity is excluded from income, counts toward your RMD, and never touches your AGI. The 2027 cap is $114,000 per person."}, {"no": 36, "band": "60s", "title": "Decide when to claim Social Security — and coordinate with your spouse", "detail": "Claiming at 62 cuts your benefit to 70% (FRA 67); waiting to 70 raises it to 124%. The higher earner usually waits to protect the survivor benefit; the lower earner may claim earlier."}, {"no": 37, "band": "60s", "title": "Enroll in Medicare in your 7-month initial window", "detail": "Enroll in the 3 months before your 65th birthday month, the month itself, or the 3 months after. If you keep employer coverage, confirm it is creditable and delay Part B properly."}, {"no": 38, "band": "60s", "title": "Consolidate accounts and re-check every beneficiary", "detail": "Fewer accounts mean fewer RMDs to calculate and fewer custodian errors. Re-check beneficiaries on every IRA, Roth IRA, 401(k) and HSA; spouse vs non-spouse changes the rules."}, {"no": 39, "band": "60s", "title": "Model the IRMAA cost before any large Roth conversion", "detail": "A conversion that pushes your MAGI over an IRMAA threshold can raise both spouses' Part B and Part D premiums two years later. The 2027 threshold starts at $112,000 single / $224,000 joint."}, {"no": 40, "band": "60s", "title": "Make an annual date with your retirement plan", "detail": "Once a year: rebalance, re-check beneficiaries, re-run the withdrawal order, update the Roth ladder, and confirm your RMD and QCD plan. Fifteen minutes, once a year, keeps the plan current."}];
+  function $(id){ return document.getElementById(id); }
+  function n(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function money(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+  var custom = [];
+  function addYears(y, k){ return y + k; }
+
+  function buildLadder(){
+    var birth = parseInt($('l_birth').value, 10) || 1972;
+    var startYear = parseInt($('l_year').value, 10) || 2027;
+    var amount = n('l_amt'), numYears = Math.max(1, Math.min(20, parseInt($('l_years').value, 10) || 5));
+    var growth = n('l_growth') / 100;
+    var age2027 = 2027 - birth;
+    var rows = [];
+    for (var i = 0; i < numYears; i++) {
+      var yr = startYear + i;
+      var amt = amount * Math.pow(1 + growth, i);
+      rows.push({year:yr, age:yr - birth, amount:amt, unlock:yr + 5});
+    }
+    custom.forEach(function(c){ rows.push(c); });
+    rows.sort(function(a, b){ return a.year - b.year; });
+    var html = '';
+    rows.forEach(function(r){
+      html += '<tr><td class="b">' + r.year + '</td><td>' + r.age + '</td><td>' + money(r.amount) +
+        '</td><td>' + r.year + '-' + (r.year + 4) + '</td><td>Jan 1, ' + r.unlock + '</td><td>' + (r.age + 5) +
+        '</td><td>' + (r.unlock <= 2027 ? 'Available now' : (r.year <= 2032 ? 'Waiting' : 'Scheduled')) + '</td></tr>';
+    });
+    $('l-table').innerHTML = html;
+    var total = rows.reduce(function(s, r){ return s + r.amount; }, 0);
+    $('l-total').textContent = money(total);
+    $('l-count').textContent = rows.length;
+    $('l-age').textContent = age2027 >= 0 ? ('In 2027 you turn ' + age2027) : ('In 2027 you turn ' + age2027);
+    var y60 = birth + 60;
+    $('l-59').textContent = y60;
+    var firstRoth = parseInt($('l_first').value, 10) || 2027;
+    $('l-qual').textContent = firstRoth + 5;
+    drawLadder(rows);
+    saveLadder(rows);
+    return rows;
+  }
+  function drawLadder(rows){
+    if (!rows.length) { $('l-chart').innerHTML = ''; return; }
+    var minY = rows[0].year, maxY = rows[rows.length - 1].unlock + 2;
+    var span = Math.max(6, maxY - minY);
+    var w = 680, h = Math.max(160, 46 + rows.length * 34), padL = 92, padR = 14, padT = 26, padB = 24;
+    var colw = (w - padL - padR) / span;
+    var out = [];
+    for (var y = minY; y <= maxY; y++) {
+      var x = padL + (y - minY) * colw;
+      out.push('<line x1="'+x.toFixed(1)+'" y1="'+padT+'" x2="'+x.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#EFE9DA" stroke-width="1"/>');
+      if ((y - minY) % 2 === 0) out.push('<text x="'+(x+colw/2).toFixed(1)+'" y="'+(h-padB+15)+'" text-anchor="middle" font-size="9" fill="#6B6659">'+y+'</text>');
+    }
+    rows.forEach(function(r, i){
+      var y = padT + 4 + i * 34;
+      var x = padL + (r.year - minY) * colw;
+      out.push('<text x="'+(padL-8)+'" y="'+(y+15)+'" text-anchor="end" font-size="10" fill="#33403D" font-weight="700">'+r.year+' · age '+r.age+'</text>');
+      out.push('<rect x="'+(x+1).toFixed(1)+'" y="'+y+'" width="'+(colw*5-2).toFixed(1)+'" height="22" rx="4" fill="#F6E7D0"/>');
+      out.push('<text x="'+(x+colw*2.5).toFixed(1)+'" y="'+(y+15)+'" text-anchor="middle" font-size="9" fill="#B4712A" font-weight="800">'+money(r.amount)+' · 5 tax years</text>');
+      out.push('<rect x="'+(x+colw*5+1).toFixed(1)+'" y="'+y+'" width="'+(colw*5-2).toFixed(1)+'" height="22" rx="4" fill="#E5F0EC"/>');
+      out.push('<text x="'+(x+colw*5+6).toFixed(1)+'" y="'+(y+15)+'" font-size="9" fill="#2A6C63" font-weight="800">penalty-free principal from Jan 1, '+r.unlock+'</text>');
+    });
+    out.push('<text x="'+padL+'" y="14" font-size="11" fill="#15201E" font-weight="700">Each conversion: amber = the 5-tax-year clock; teal = penalty-free access to the converted principal</text>');
+    $('l-chart').innerHTML = out.join('');
+    $('l-chart').setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  }
+  function saveLadder(rows){
+    try { localStorage.setItem(LKEY, JSON.stringify({birth:$('l_birth').value, year:$('l_year').value,
+      amt:$('l_amt').value, years:$('l_years').value, growth:$('l_growth').value, first:$('l_first').value, custom:custom})); } catch(e) {}
+  }
+  function loadLadder(){
+    try {
+      var raw = localStorage.getItem(LKEY); if (!raw) return;
+      var st = JSON.parse(raw);
+      if (st.birth) $('l_birth').value = st.birth;
+      if (st.year) $('l_year').value = st.year;
+      if (st.amt) $('l_amt').value = st.amt;
+      if (st.years) $('l_years').value = st.years;
+      if (st.growth) $('l_growth').value = st.growth;
+      if (st.first) $('l_first').value = st.first;
+      if (Array.isArray(st.custom)) custom = st.custom;
+    } catch(e) {}
+  }
+  var lIds = ['l_birth','l_year','l_amt','l_years','l_growth','l_first'];
+  lIds.forEach(function(id){ $(id).addEventListener('input', buildLadder); $(id).addEventListener('change', buildLadder); });
+  $('l-add').addEventListener('click', function(){
+    var yr = parseInt($('l_add_year').value, 10), amt = n('l_add_amt'), birth = parseInt($('l_birth').value, 10) || 1972;
+    if (!yr || !amt) return;
+    custom.push({year:yr, age:yr - birth, amount:amt, unlock:yr + 5});
+    $('l_add_year').value = ''; $('l_add_amt').value = '';
+    buildLadder();
+  });
+  $('l-clear').addEventListener('click', function(){
+    if (confirm('Clear the added conversions? The planned ladder stays.')) { custom = []; buildLadder(); }
+  });
+  function ladderCsv(){
+    var rows = buildLadder();
+    var csv = 'conversion_year,age,amount,unlock_year,unlock_date,age_at_unlock\n';
+    rows.forEach(function(r){ csv += r.year + ',' + r.age + ',' + Math.round(r.amount) + ',' + r.unlock + ',Jan 1 ' + r.unlock + ',' + (r.age + 5) + '\n'; });
+    return csv;
+  }
+  $('l-csv').addEventListener('click', function(){
+    var csv = ladderCsv();
+    var blob = new Blob([csv], {type:'text/csv'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'roth_ladder.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    window.__ladderCsv = csv;
+  });
+  window.__ladderCsvText = function(){ return window.__ladderCsv || ladderCsv(); };
+
+  // checklist
+  var checked = {};
+  function loadChecked(){
+    try { var raw = localStorage.getItem(CKEY); if (raw) checked = JSON.parse(raw) || {}; } catch(e) {}
+  }
+  function saveChecked(){ try { localStorage.setItem(CKEY, JSON.stringify(checked)); } catch(e) {} }
+  var bandFilter = 'all';
+  function renderChecklist(){
+    var html = '';
+    ITEMS.forEach(function(it){
+      var isSel = bandFilter === 'all' || it.band === bandFilter;
+      html += '<label class="item' + (checked[it.no] ? ' done' : '') + '" data-band="' + it.band + '" data-no="' + it.no + '"' +
+        (isSel ? '' : ' style="display:none"') + '>' +
+        '<input type="checkbox" class="chk" data-no="' + it.no + '"' + (checked[it.no] ? ' checked' : '') + '>' +
+        '<span class="no">' + String(it.no).padStart(2, '0') + '</span>' +
+        '<span class="body"><span class="title"><span class="band">' + it.band + '</span>' + it.title + '</span>' +
+        '<span class="detail">' + it.detail + '</span></span></label>';
+    });
+    $('chk-list').innerHTML = html;
+    [].slice.call(document.querySelectorAll('.chk')).forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var no = cb.getAttribute('data-no');
+        if (cb.checked) checked[no] = true; else delete checked[no];
+        saveChecked(); updateProgress();
+        cb.closest('.item').classList.toggle('done', cb.checked);
+      });
+    });
+    updateProgress();
+  }
+  function updateProgress(){
+    var done = Object.keys(checked).length;
+    var pctv = Math.round(done / ITEMS.length * 100);
+    $('chk-bar').style.width = pctv + '%';
+    $('chk-progress').textContent = done + ' / ' + ITEMS.length + ' done';
+    var vis = 0, visDone = 0;
+    [].slice.call(document.querySelectorAll('.item')).forEach(function(el){
+      var b = el.getAttribute('data-band');
+      if (bandFilter === 'all' || b === bandFilter) {
+        vis++;
+        if (el.classList.contains('done')) visDone++;
+      }
+    });
+    $('chk-filter-count').textContent = bandFilter === 'all' ? 'Showing all 40' : ('Showing ' + vis + ' of the ' + bandFilter + ' band');
+  }
+  [].slice.call(document.querySelectorAll('.chip')).forEach(function(ch){
+    ch.addEventListener('click', function(){
+      bandFilter = ch.getAttribute('data-band');
+      [].slice.call(document.querySelectorAll('.chip')).forEach(function(x){ x.classList.toggle('on', x === ch); });
+      [].slice.call(document.querySelectorAll('.item')).forEach(function(el){
+        el.style.display = (bandFilter === 'all' || el.getAttribute('data-band') === bandFilter) ? '' : 'none';
+      });
+      updateProgress();
+    });
+  });
+  $('chk-reset').addEventListener('click', function(){
+    if (confirm('Reset all 40 checklist ticks? This cannot be undone.')) { checked = {}; saveChecked(); renderChecklist(); }
+  });
+  function loadAll(){ loadLadder(); loadChecked(); buildLadder(); renderChecklist(); }
+  loadAll();
+  window.__ladder = {build: buildLadder, csv: ladderCsv, getCustom: function(){ return custom; }, clearCustom: function(){ custom = []; buildLadder(); }};
+  window.__checklist = {items: ITEMS, checked: function(){ return checked; }, reset: function(){ checked = {}; saveChecked(); renderChecklist(); }, setBand: function(b){ bandFilter = b; [].slice.call(document.querySelectorAll('.chip')).forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-band') === b); }); [].slice.call(document.querySelectorAll('.item')).forEach(function(el){ el.style.display = (b === 'all' || el.getAttribute('data-band') === b) ? '' : 'none'; }); updateProgress(); }};
+})();
+</script>
+</body>
+</html>
