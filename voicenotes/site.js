@@ -66,7 +66,7 @@
 
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   const reader = window.speechSynthesis;
-  const lang = {ko:'ko-KR', en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN'}[root.lang];
+  const lang = {ko:'ko-KR', en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN', 'zh-Hant':'zh-TW'}[root.lang];
   let session = 0;
   let speaking = false;
   let timer;
