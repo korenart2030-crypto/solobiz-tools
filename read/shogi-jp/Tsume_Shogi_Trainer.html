@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="詰将棋30問（1手詰10・3手詰12・5手詰8）を9×9の盤で解けるオフライントレーナー。正解で相手の応手が自動で進み、正答率を保存します。">
+<title>詰将棋トレーナー ｜ 2027 将棋・初段突破 実戦戦略キット</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FCFAF3;color:#181A16;
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+ font-size:16px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 60px}
+header{background:linear-gradient(155deg,#0A1512,#1E2B26 60%,#33463D);color:#F7F1E3;
+ border-radius:16px;padding:18px 18px 14px;margin-bottom:14px}
+header .k{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-size:21px;margin:6px 0 4px;line-height:1.3;font-weight:900}
+header p{margin:0;font-size:13px;color:#DDD3BE}
+header .dev{font-size:11px;color:#E7C89A;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+header .pr{margin-top:6px;font-size:12px}
+header .pr s{opacity:.65}
+.panel{background:#FFFDF7;border:1px solid #DDD5C0;border-radius:14px;padding:12px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:1px solid #DDD5C0;background:#fff;
+ color:#333A33;border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button.on{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.tabs button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.boardbox{flex:1 1 300px;min-width:0}
+svg.board{max-width:430px;margin:0 auto}
+.side{flex:1 1 240px;min-width:0}
+svg.board{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.hand{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;min-height:34px}
+.hand .lab{font-size:12px;font-weight:700;color:#6C6759;margin-right:2px}
+.hand button{font:inherit;font-size:14px;font-weight:700;border:1px solid #C9A24A;background:#F6E7CF;
+ color:#3A2C1A;border-radius:8px;padding:3px 9px;cursor:pointer;line-height:1.3}
+.hand button.sel{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.hand .none{font-size:12px;color:#8A8474}
+h2{font-size:17px;margin:0 0 6px;color:#1E2B26}
+h3{font-size:14px;margin:14px 0 6px;color:#2E4A40;border-left:4px solid #A9772A;padding-left:8px}
+.msg{border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.65;margin:8px 0}
+.msg.ok{background:#E6F0EB;border-left:4px solid #2A6A5A}
+.msg.ng{background:#F8E4DE;border-left:4px solid #9C2E1D}
+.msg.info{background:#F6E7CF;border-left:4px solid #A9772A}
+.meta{font-size:12px;color:#6C6759}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#1E2B26;color:#FBF6EA;border-radius:5px;
+ padding:1px 7px;margin-right:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns button{font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;
+ border:1px solid #DDD5C0;background:#fff;color:#1E2B26}
+.btns button.primary{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.btns button:disabled{opacity:.4;cursor:default}
+.stat{font-size:12px;color:#6C6759;margin-top:8px}
+ul.pts{margin:6px 0;padding-left:18px;font-size:13px}
+ul.pts li{margin:3px 0}
+table.kv{width:100%;border-collapse:collapse;font-size:13px}
+table.kv td{border-bottom:1px dotted #DDD5C0;padding:5px 4px;vertical-align:top}
+table.kv td.h{font-weight:700;color:#2E4A40;width:74px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;border:1px solid #DDD5C0;background:#fff;border-radius:8px;
+ padding:5px 9px;cursor:pointer}
+.chips button.on{background:#A9772A;color:#fff;border-color:#A9772A}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.steps button{font:inherit;font-size:11.5px;border:1px solid #DDD5C0;background:#fff;border-radius:6px;
+ padding:3px 6px;cursor:pointer;min-width:28px}
+.steps button.on{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+footer{font-size:11.5px;color:#6C6759;text-align:center;line-height:1.8;padding:14px 0;border-top:1px solid #DDD5C0}
+@media(min-width:768px){header h1{font-size:24px}.wrap{padding:18px 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="k">SHOGI · TSUME TRAINER</div>
+  <h1>詰将棋トレーナー</h1>
+  <p>1手詰10問・3手詰12問・5手詰8問 — 盤をタップして、玉を詰ませてください。</p>
+  <div class="pr"><s>定価 ¥2,980</s> → <b>¥780</b>（74% OFF）</div>
+  <div class="dev">PC・タブレット・スマートフォン対応 · インターネットなしで開く · ∞ 永久保存（ライフタイム閲覧） · 追加課金なし</div>
+</header>
+<div class="panel">
+  <div class="tabs" id="tabs"></div>
+  <div class="steps" id="nums"></div>
+  <div class="row">
+    <div class="boardbox">
+      <svg class="board" id="board" viewBox="0 0 394 470" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="hand" id="hand"></div>
+    </div>
+    <div class="side">
+      <h2 id="qtitle">第1問</h2>
+      <div class="meta" id="qmeta"></div>
+      <div class="meta">問題 <span id="qnum"></span></div>
+      <div id="msg"></div>
+      <div class="btns">
+        <button id="hint">ヒント</button>
+        <button id="show">解答を見る</button>
+        <button id="next" class="primary" disabled>次の問題</button>
+        <button id="reset">記録をリセット</button>
+      </div>
+      <div class="stat" id="stat"></div>
+      <h3>使い方</h3>
+      <ul class="pts">
+        <li>盤の駒をタップ → 動かすマスをタップ。</li>
+        <li>持ち駒をタップすると、打てるマスが緑の点で表示されます。</li>
+        <li>正解すると相手玉の応手が自動で進みます。</li>
+        <li>正答率はブラウザに保存されます（同じ端末で続きから）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>2027 将棋・初段突破 実戦戦略キット — 詰将棋30問トレーナー＋戦法・囲い図鑑ツール<br>© 2026 KORENART PRESS. 購入者個人の利用に限ります。 · PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）</footer>
+</div>
+<script>
+const KIND={P:'歩',L:'香',N:'桂',S:'銀',G:'金',B:'角',R:'飛',K:'玉',TP:'と',TL:'杏',TN:'圭',TS:'全',TB:'馬',TR:'龍'};
+const FILES=[9,8,7,6,5,4,3,2,1], RANKS=['一','二','三','四','五','六','七','八','九'];
+const LET='abcdefghi';
+function parseSfen(sfen){
+  const [b,s,hand]=sfen.split(' ');
+  const board={};
+  b.split('/').forEach((row,ri)=>{
+    let f=9,i=0;
+    while(i<row.length){
+      const c=row[i];
+      if(/\d/.test(c)){f-=parseInt(c,10);i++;}
+      else if(c==='+'){const k=row[i+1];board[f+','+(ri+1)]={s:k===k.toUpperCase()?'b':'g',k:'T'+k.toUpperCase()};f--;i+=2;}
+      else {board[f+','+(ri+1)]={s:c===c.toUpperCase()?'b':'g',k:c.toUpperCase()};f--;i++;}
+    }
+  });
+  const hands={b:{},g:{}};
+  if(hand&&hand!=='-'){let n='';for(const c of hand){if(/\d/.test(c)){n+=c;}else{const side=c===c.toUpperCase()?'b':'g';hands[side][c.toUpperCase()]=(hands[side][c.toUpperCase()]||0)+parseInt(n||'1',10);n='';}}}
+  return {board,hands,side:s};
+}
+function cloneState(st){const b={};for(const k in st.board)b[k]={s:st.board[k].s,k:st.board[k].k};
+  const h={b:{...st.hands.b},g:{...st.hands.g}};return {board:b,hands:h,side:st.side};}
+const MOVES={P:[[0,-1]],L:[[0,-1]],N:[[-1,-2],[1,-2]],S:[[-1,-1],[0,-1],[1,-1],[-1,1],[1,1]],
+ G:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],B:[[-1,-1],[1,-1],[-1,1],[1,1]],
+ R:[[0,-1],[0,1],[-1,0],[1,0]],K:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]],
+ TP:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],TL:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],
+ TN:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],TS:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],
+ TB:[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]],
+ TR:[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]]};
+const SLIDE={L:[[0,-1]],B:[[-1,-1],[1,-1],[-1,1],[1,1]],R:[[0,-1],[0,1],[-1,0],[1,0]],
+ TB:[[-1,-1],[1,-1],[-1,1],[1,1]],TR:[[0,-1],[0,1],[-1,0],[1,0]]};
+function targets(st,f,r){
+  const p=st.board[f+','+r]; if(!p) return [];
+  const out=[];
+  for(const [df,dr0] of MOVES[p.k]){
+    const dr=p.s==='b'?dr0:-dr0;
+    const slide=SLIDE[p.k]&&SLIDE[p.k].some(([a,b])=>a===df&&b===dr0);
+    const n=slide?8:1;
+    for(let i=1;i<=n;i++){
+      const f2=f+df*i,r2=r+dr*i;
+      if(f2<1||f2>9||r2<1||r2>9)break;
+      const t=st.board[f2+','+r2];
+      if(!t){out.push([f2,r2]);}
+      else{if(t.s!==p.s)out.push([f2,r2]);break;}
+    }
+  }
+  return out;
+}
+function applyUsi(st,usi){
+  const s=cloneState(st);
+  if(usi.includes('*')){
+    const [a,b]=usi.split('*'); const kind=a.length===1?a:b; const dest=a.length===1?b:a;
+    const f=parseInt(dest[0],10),r=LET.indexOf(dest[1])+1;
+    s.hands[s.side][kind]-=1; if(!s.hands[s.side][kind])delete s.hands[s.side][kind];
+    s.board[f+','+r]={s:s.side,k:kind};
+  } else {
+    const f0=parseInt(usi[0],10),r0=LET.indexOf(usi[1])+1;
+    const f1=parseInt(usi[2],10),r1=LET.indexOf(usi[3])+1;
+    const p=s.board[f0+','+r0]; if(!p) return st;
+    const cap=s.board[f1+','+r1];
+    if(cap){const base=cap.k.startsWith('T')?cap.k.slice(1):cap.k;s.hands[s.side][base]=(s.hands[s.side][base]||0)+1;}
+    delete s.board[f0+','+r0];
+    const promo=usi.endsWith('+');
+    s.board[f1+','+r1]={s:p.s,k:(promo&&p.k in {P:1,L:1,N:1,S:1,B:1,R:1})?('T'+p.k):p.k};
+  }
+  s.side=s.side==='b'?'g':'b';
+  return s;
+}
+function pieceSvg(f,r,side,kind,cell=40,pl=22,pt=40){
+  const x=pl+(9-f)*cell+cell/2, y=pt+(r-1)*cell+cell/2;
+  const w=cell*0.9*0.82,h=cell*0.9*0.92;
+  const rot=side==='b'?'':` transform="rotate(180 ${x} ${y})"`;
+  const face=side==='b'?'#F3DCAE':'#E8C892';
+  const tip=h*0.2;
+  const d=`M${x-w/2},${y+h/2} L${x-w/2},${y-h/2+tip} L${x},${y-h/2} L${x+w/2},${y-h/2+tip} L${x+w/2},${y+h/2} Z`;
+  const lab=KIND[kind]||'';
+  const fs=lab.length===1?19:14;
+  return `<g${rot}><path d="${d}" fill="${face}" stroke="#8A6A3A" stroke-width="1.1"/>`+
+    `<text x="${x}" y="${y+fs*0.36}" font-size="${fs}" text-anchor="middle" fill="#221A10" font-family="'Noto Serif JP',serif" font-weight="700">${lab}</text></g>`;
+}
+function renderBoard(el,st,opt={}){
+  const cell=40,pl=22,pt=40,W=394,showHands=opt.hands!==false,H=showHands?470:410;
+  let s='';
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#FCFAF3"/>`;
+  // hands gote
+  if(showHands) s+=handRow(st.hands.g,'g',10);
+  s+=`<rect x="${pl}" y="${pt}" width="360" height="360" fill="#E9C98D"/>`;
+  for(let i=0;i<10;i++){
+    const lw=(i===0||i===9)?1.6:1;
+    s+=`<line x1="${pl+i*cell}" y1="${pt}" x2="${pl+i*cell}" y2="${pt+360}" stroke="#4A3520" stroke-width="${lw}"/>`;
+    s+=`<line x1="${pl}" y1="${pt+i*cell}" x2="${pl+360}" y2="${pt+i*cell}" stroke="#4A3520" stroke-width="${lw}"/>`;
+  }
+  for(const f of [3,7]) for(const r of [3,7]){
+    s+=`<circle cx="${pl+(9-f)*cell}" cy="${pt+(r-1)*cell}" r="3" fill="#4A3520"/>`;
+  }
+  for(let i=0;i<9;i++){
+    s+=`<text x="${pl-4}" y="${pt+i*cell+9}" font-size="9" text-anchor="end" fill="#5A4A33">${RANKS[i]}</text>`;
+    s+=`<text x="${pl+i*cell+cell/2}" y="${pt+360+13}" font-size="10" text-anchor="middle" fill="#5A4A33">${9-i}</text>`;
+  }
+  if(opt.last) for(const sq of opt.last){
+    const [f,r]=sq.split(',').map(Number);
+    s+=`<rect x="${pl+(9-f)*cell}" y="${pt+(r-1)*cell}" width="${cell}" height="${cell}" fill="none" stroke="#2A6A5A" stroke-width="2" opacity=".9"/>`;
+  }
+  if(opt.sel){
+    const [f,r]=opt.sel;
+    s+=`<rect x="${pl+(9-f)*cell}" y="${pt+(r-1)*cell}" width="${cell}" height="${cell}" fill="#A9772A" opacity=".22"/>`;
+  }
+  for(const key in st.board){const [f,r]=key.split(',').map(Number);const p=st.board[key];s+=pieceSvg(f,r,p.s,p.k,cell,pl,pt);}
+  if(opt.targets) for(const [f,r] of opt.targets){
+    s+=`<circle cx="${pl+(9-f)*cell+cell/2}" cy="${pt+(r-1)*cell+cell/2}" r="6.5" fill="#2A6A5A" opacity=".55"/>`;
+  }
+  if(showHands) s+=handRow(st.hands.b,'b',pt+360+26);
+  el.innerHTML=s;
+}
+function handRow(hands,side,y){
+  let x=24,out=`<text x="4" y="${y+5}" font-size="10" fill="#6C6759">${side==='b'?'先手':'後手'}</text>`;
+  const order=['R','B','G','S','N','L','P'];
+  let any=false;
+  for(const k of order){
+    const n=hands[k]||0; if(!n)continue; any=true;
+    for(let i=0;i<n;i++){
+      const w=24,h=27,cx=x+w/2,cy=y+h/2,tip=h*0.2;
+      const d=`M${cx-w/2},${cy+h/2} L${cx-w/2},${cy-h/2+tip} L${cx},${cy-h/2} L${cx+w/2},${cy-h/2+tip} L${cx+w/2},${cy+h/2} Z`;
+      out+=`<path d="${d}" fill="${side==='b'?'#F3DCAE':'#E8C892'}" stroke="#8A6A3A" stroke-width=".9"/>`+
+        `<text x="${cx}" y="${cy+4}" font-size="12" text-anchor="middle" fill="#221A10" font-family="'Noto Serif JP',serif" font-weight="700">${KIND[k]}</text>`;
+      x+=24;
+    }
+    out+=`<text x="${x+1}" y="${y+17}" font-size="10" fill="#3A2C1A">${n}</text>`;
+    x+=17;
+  }
+  if(!any) out+=`<text x="${x}" y="${y+17}" font-size="10" fill="#8A8474">なし</text>`;
+  return out;
+}
+
+const PUZZLES=[{"id": 1, "group": 1, "sfen": "7kg/6PBp/9/9/9/9/9/9/9 b - 1", "title": "角の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の角が鍵です。", "explain": "▲３一角成の一手で詰みです。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2b3a+", "jp": "▲３一角成"}], "final": "6TBkg/6P1p/9/9/9/9/9/9/9 g - 1"}, {"id": 2, "group": 1, "sfen": "9/8R/7kS/8s/6S2/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の飛が鍵です。", "explain": "▲２二飛成の一手で詰みです。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "1b2b+", "jp": "▲２二飛成"}], "final": "9/7TR1/7kS/8s/6S2/9/9/9/9 g - 1"}, {"id": 3, "group": 1, "sfen": "6Bk1/9/9/9/9/9/9/9/9 b G 1", "title": "頭金", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の金が鍵です。", "explain": "▲２二金打の一手で詰みです。玉の頭に金を置き、逃げ道をすべて塞ぎました。", "steps": [{"side": "b", "usi": "G*2b", "jp": "▲２二金打"}], "final": "6Bk1/7G1/9/9/9/9/9/9/9 g - 1"}, {"id": 4, "group": 1, "sfen": "9/7R1/8k/7L1/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の飛が鍵です。", "explain": "▲２三飛成の一手で詰みです。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "2b2c+", "jp": "▲２三飛成"}], "final": "9/9/7TRk/7L1/9/9/9/9/9 g - 1"}, {"id": 5, "group": 1, "sfen": "5Bk2/5nBL1/9/9/9/9/9/9/9 b - 1", "title": "香の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の香が鍵です。", "explain": "▲２一香成の一手で詰みです。香の縦の利きで、玉の逃げ道を塞ぎました。", "steps": [{"side": "b", "usi": "2b2a+", "jp": "▲２一香成"}], "final": "5BkTL1/5nB2/9/9/9/9/9/9/9 g - 1"}, {"id": 6, "group": 1, "sfen": "6k2/5pB2/7R1/9/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の飛が鍵です。", "explain": "▲２一飛成の一手で詰みです。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "2c2a+", "jp": "▲２一飛成"}], "final": "6kTR1/5pB2/9/9/9/9/9/9/9 g - 1"}, {"id": 7, "group": 1, "sfen": "9/6Sk1/7BP/6G2/9/9/9/9/9 b - 1", "title": "歩の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の歩が鍵です。", "explain": "▲１二歩成の一手で詰みです。歩で退路を断ち、玉を詰ませました。", "steps": [{"side": "b", "usi": "1c1b+", "jp": "▲１二歩成"}], "final": "9/6SkTP/7B1/6G2/9/9/9/9/9 g - 1"}, {"id": 8, "group": 1, "sfen": "9/6SkS/9/9/9/9/9/9/9 b G 1", "title": "頭金", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の金が鍵です。", "explain": "▲２三金打の一手で詰みです。玉の頭に金を置き、逃げ道をすべて塞ぎました。", "steps": [{"side": "b", "usi": "G*2c", "jp": "▲２三金打"}], "final": "9/6SkS/7G1/9/9/9/9/9/9 g - 1"}, {"id": 9, "group": 1, "sfen": "6k2/5p3/7G1/9/9/9/9/9/9 b S 1", "title": "銀の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の銀が鍵です。", "explain": "▲３二銀打の一手で詰みです。銀の斜めの利きで、玉の退路を断ちました。", "steps": [{"side": "b", "usi": "S*3b", "jp": "▲３二銀打"}], "final": "6k2/5pS2/7G1/9/9/9/9/9/9 g - 1"}, {"id": 10, "group": 1, "sfen": "8k/7P1/7R1/9/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "玉が逃げられるマスをすべて数え、その全部に利きを足す一手を探します。持ち駒の飛が鍵です。", "explain": "▲１三飛成の一手で詰みです。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "2c1c+", "jp": "▲１三飛成"}], "final": "8k/7P1/8TR/9/9/9/9/9/9 g - 1"}, {"id": 11, "group": 3, "sfen": "9/7kS/6L2/9/9/9/9/9/9 b 2R 1", "title": "飛車の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは飛です。", "explain": "初手は▲２三飛打。△１二玉と逃げれば、▲１三飛打で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "R*2c", "jp": "▲２三飛打"}, {"side": "g", "usi": "2b1b", "jp": "△１二玉"}, {"side": "b", "usi": "R*1c", "jp": "▲１三飛打"}], "final": "9/8k/6LRR/9/9/9/9/9/9 g s 1"}, {"id": 12, "group": 3, "sfen": "7s1/7Sk/8l/7R1/9/9/9/9/9 b - 1", "title": "銀の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは銀です。", "explain": "初手は▲２一銀。△１一玉と逃げれば、▲１二銀打で詰みます。銀の斜めの利きで、玉の退路を断ちました。", "steps": [{"side": "b", "usi": "2b2a", "jp": "▲２一銀"}, {"side": "g", "usi": "1b1a", "jp": "△１一玉"}, {"side": "b", "usi": "S*1b", "jp": "▲１二銀打"}], "final": "7Sk/8S/8l/7R1/9/9/9/9/9 g - 1"}, {"id": 13, "group": 3, "sfen": "6lkS/9/8P/9/9/9/9/9/9 b R 1", "title": "歩の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは飛です。", "explain": "初手は▲２二飛打。△１一玉と逃げれば、▲１二歩成で詰みます。歩で退路を断ち、玉を詰ませました。", "steps": [{"side": "b", "usi": "R*2b", "jp": "▲２二飛打"}, {"side": "g", "usi": "2a1a", "jp": "△１一玉"}, {"side": "b", "usi": "1c1b+", "jp": "▲１二歩成"}], "final": "6l1k/7RTP/9/9/9/9/9/9/9 g s 1"}, {"id": 14, "group": 3, "sfen": "8k/7nn/6L2/9/9/9/9/9/9 b N 1", "title": "香の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは桂です。", "explain": "初手は▲２三桂打。△２一玉と逃げれば、▲３一香成で詰みます。香の縦の利きで、玉の逃げ道を塞ぎました。", "steps": [{"side": "b", "usi": "N*2c", "jp": "▲２三桂打"}, {"side": "g", "usi": "1a2a", "jp": "△２一玉"}, {"side": "b", "usi": "3c3a+", "jp": "▲３一香成"}], "final": "6TLk1/7nn/7N1/9/9/9/9/9/9 g - 1"}, {"id": 15, "group": 3, "sfen": "6R2/9/6nk1/6R1N/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは飛です。", "explain": "初手は▲３三飛成。△１二玉と逃げれば、▲２二龍で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "3a3c+", "jp": "▲３三飛成"}, {"side": "g", "usi": "2c1b", "jp": "△１二玉"}, {"side": "b", "usi": "3c2b", "jp": "▲２二龍"}], "final": "9/7TRk/9/6R1N/9/9/9/9/9 g N 1"}, {"id": 16, "group": 3, "sfen": "6RBk/8s/9/9/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは角です。", "explain": "初手は▲３二角成。△２一銀と受けられても、▲同飛成で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "2a3b+", "jp": "▲３二角成"}, {"side": "g", "usi": "1b2a", "jp": "△２一銀"}, {"side": "b", "usi": "3a2a+", "jp": "▲同飛成"}], "final": "7TRk/6TB2/9/9/9/9/9/9/9 g S 1"}, {"id": 17, "group": 3, "sfen": "7k1/6PBs/9/9/9/9/9/9/9 b B 1", "title": "角の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは角です。", "explain": "初手は▲３一角成。△１一玉と逃げれば、▲２二角打で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2b3a+", "jp": "▲３一角成"}, {"side": "g", "usi": "2a1a", "jp": "△１一玉"}, {"side": "b", "usi": "B*2b", "jp": "▲２二角打"}], "final": "6TB1k/6PBs/9/9/9/9/9/9/9 g - 1"}, {"id": 18, "group": 3, "sfen": "6n2/5BkB1/9/9/9/9/9/9/9 b B 1", "title": "角の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは角です。", "explain": "初手は▲３三角成。△２一玉と逃げれば、▲１一角成で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "4b3c+", "jp": "▲３三角成"}, {"side": "g", "usi": "3b2a", "jp": "△２一玉"}, {"side": "b", "usi": "2b1a+", "jp": "▲１一角成"}], "final": "6nkTB/9/6TB2/9/9/9/9/9/9 g B 1"}, {"id": 19, "group": 3, "sfen": "6Bgk/7P1/9/9/9/9/9/9/9 b - 1", "title": "角の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは歩です。", "explain": "初手は▲２一歩成。△１二玉と逃げれば、▲２二角成で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2b2a+", "jp": "▲２一歩成"}, {"side": "g", "usi": "1a1b", "jp": "△１二玉"}, {"side": "b", "usi": "3a2b+", "jp": "▲２二角成"}], "final": "7TP1/7TBk/9/9/9/9/9/9/9 g G 1"}, {"id": 20, "group": 3, "sfen": "9/7k1/7Bn/7N1/9/9/9/9/9 b N 1", "title": "桂の跳躍", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは角です。", "explain": "初手は▲３二角成。△１一玉と逃げれば、▲２三桂打で詰みます。桂が駒を飛び越えて王手をかけ、逃げ場を奪いました。", "steps": [{"side": "b", "usi": "2c3b+", "jp": "▲３二角成"}, {"side": "g", "usi": "2b1a", "jp": "△１一玉"}, {"side": "b", "usi": "N*2c", "jp": "▲２三桂打"}], "final": "8k/6TB2/7Nn/7N1/9/9/9/9/9 g - 1"}, {"id": 21, "group": 3, "sfen": "5Bk2/5R1g1/9/9/9/9/9/9/9 b R 1", "title": "飛車の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは飛です。", "explain": "初手は▲３二飛打。△２一玉と逃げれば、▲２二飛成で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "R*3b", "jp": "▲３二飛打"}, {"side": "g", "usi": "3a2a", "jp": "△２一玉"}, {"side": "b", "usi": "3b2b+", "jp": "▲２二飛成"}], "final": "5B1k1/5R1TR1/9/9/9/9/9/9/9 g G 1"}, {"id": 22, "group": 3, "sfen": "7k1/5BL1n/9/9/9/9/9/9/9 b S 1", "title": "銀の手筋", "hint": "初手は王手です。玉がどこへ逃げるかを先に決め、その逃げ先にもう一度王手をかける形を探します。鍵になるのは角です。", "explain": "初手は▲３一角成。△１一玉と逃げれば、▲２二銀打で詰みます。銀の斜めの利きで、玉の退路を断ちました。", "steps": [{"side": "b", "usi": "4b3a+", "jp": "▲３一角成"}, {"side": "g", "usi": "2a1a", "jp": "△１一玉"}, {"side": "b", "usi": "S*2b", "jp": "▲２二銀打"}], "final": "6TB1k/6LSn/9/9/9/9/9/9/9 g - 1"}, {"id": 23, "group": 5, "sfen": "9/7B1/7k1/6l1R/9/9/9/9/9 b R 1", "title": "飛車の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に飛で詰ます。捨て駒を恐れずに。", "explain": "初手は▲１三飛成。以下、△３二玉、▲３三角成、△２一玉、▲１一龍で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "1d1c+", "jp": "▲１三飛成"}, {"side": "g", "usi": "2c3b", "jp": "△３二玉"}, {"side": "b", "usi": "2b3c+", "jp": "▲３三角成"}, {"side": "g", "usi": "3b2a", "jp": "△２一玉"}, {"side": "b", "usi": "1c1a", "jp": "▲１一龍"}], "final": "7kTR/9/6TB2/6l2/9/9/9/9/9 g R 1"}, {"id": 24, "group": 5, "sfen": "9/6G2/7k1/7Bl/9/9/9/9/9 b B 1", "title": "角の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に角で詰ます。捨て駒を恐れずに。", "explain": "初手は▲３三角成。以下、△１三玉、▲２二角打、△１二玉、▲３四馬で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2d3c+", "jp": "▲３三角成"}, {"side": "g", "usi": "2c1c", "jp": "△１三玉"}, {"side": "b", "usi": "B*2b", "jp": "▲２二角打"}, {"side": "g", "usi": "1c1b", "jp": "△１二玉"}, {"side": "b", "usi": "3c3d", "jp": "▲３四馬"}], "final": "9/6GBk/9/6TB1l/9/9/9/9/9 g - 1"}, {"id": 25, "group": 5, "sfen": "7g1/7Pk/8p/8S/9/9/9/9/9 b S 1", "title": "頭金", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に銀で詰ます。捨て駒を恐れずに。", "explain": "初手は▲２三銀打。以下、△１一玉、▲２一歩成、△同玉、▲２二金打で詰みます。玉の頭に金を置き、逃げ道をすべて塞ぎました。", "steps": [{"side": "b", "usi": "S*2c", "jp": "▲２三銀打"}, {"side": "g", "usi": "1b1a", "jp": "△１一玉"}, {"side": "b", "usi": "2b2a+", "jp": "▲２一歩成"}, {"side": "g", "usi": "1a2a", "jp": "△同玉"}, {"side": "b", "usi": "G*2b", "jp": "▲２二金打"}], "final": "7k1/7G1/7Sp/8S/9/9/9/9/9 g p 1"}, {"id": 26, "group": 5, "sfen": "6k2/5nBg1/8G/9/9/9/9/9/9 b B 1", "title": "角の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に金で詰ます。捨て駒を恐れずに。", "explain": "初手は▲２二金。以下、△同玉、▲２三金打、△１一玉、▲２二角打で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "1c2b", "jp": "▲２二金"}, {"side": "g", "usi": "3a2b", "jp": "△同玉"}, {"side": "b", "usi": "G*2c", "jp": "▲２三金打"}, {"side": "g", "usi": "2b1a", "jp": "△１一玉"}, {"side": "b", "usi": "B*2b", "jp": "▲２二角打"}], "final": "8k/5nBB1/7G1/9/9/9/9/9/9 g g 1"}, {"id": 27, "group": 5, "sfen": "9/6k2/5s1R1/4B4/9/9/9/9/9 b - 1", "title": "飛車の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に飛で詰ます。捨て駒を恐れずに。", "explain": "初手は▲４三飛成。以下、△２二玉、▲１三銀打、△１一玉、▲４一龍で詰みます。飛車の横利きで、玉の逃げ道を封鎖しました。", "steps": [{"side": "b", "usi": "2c4c+", "jp": "▲４三飛成"}, {"side": "g", "usi": "3b2b", "jp": "△２二玉"}, {"side": "b", "usi": "S*1c", "jp": "▲１三銀打"}, {"side": "g", "usi": "2b1a", "jp": "△１一玉"}, {"side": "b", "usi": "4c4a", "jp": "▲４一龍"}], "final": "5TR2k/9/8S/4B4/9/9/9/9/9 g - 1"}, {"id": 28, "group": 5, "sfen": "6g2/5nkB1/5NB2/9/9/9/9/9/9 b - 1", "title": "角の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に桂で詰ます。捨て駒を恐れずに。", "explain": "初手は▲３一桂成。以下、△２三玉、▲２四金打、△１二玉、▲１一角成で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "4c3a+", "jp": "▲３一桂成"}, {"side": "g", "usi": "3b2c", "jp": "△２三玉"}, {"side": "b", "usi": "G*2d", "jp": "▲２四金打"}, {"side": "g", "usi": "2c1b", "jp": "△１二玉"}, {"side": "b", "usi": "2b1a+", "jp": "▲１一角成"}], "final": "6TN1TB/5n2k/6B2/7G1/9/9/9/9/9 g - 1"}, {"id": 29, "group": 5, "sfen": "6RB1/7k1/7N1/9/9/9/9/9/9 b R 1", "title": "角の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に角で詰ます。捨て駒を恐れずに。", "explain": "初手は▲３二角成。以下、△１三玉、▲１五飛打、△２四玉、▲３三馬で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2a3b+", "jp": "▲３二角成"}, {"side": "g", "usi": "2b1c", "jp": "△１三玉"}, {"side": "b", "usi": "R*1e", "jp": "▲１五飛打"}, {"side": "g", "usi": "1c2d", "jp": "△２四玉"}, {"side": "b", "usi": "3b3c", "jp": "▲３三馬"}], "final": "6R2/9/6TBN1/7k1/8R/9/9/9/9 g - 1"}, {"id": 30, "group": 5, "sfen": "6GB1/7k1/8s/9/9/9/9/9/9 b R 1", "title": "角の手筋", "hint": "3手では詰みません。初手で玉を動かし、2手目で逃げ道を狭め、最後に角で詰ます。捨て駒を恐れずに。", "explain": "初手は▲３二角成。以下、△１二玉、▲１一飛打、△同玉、▲２一馬で詰みます。角の斜めの利きが決め手になりました。", "steps": [{"side": "b", "usi": "2a3b+", "jp": "▲３二角成"}, {"side": "g", "usi": "2b1b", "jp": "△１二玉"}, {"side": "b", "usi": "R*1a", "jp": "▲１一飛打"}, {"side": "g", "usi": "1b1a", "jp": "△同玉"}, {"side": "b", "usi": "3b2a", "jp": "▲２一馬"}], "final": "6GTBk/9/8s/9/9/9/9/9/9 g r 1"}];
+const KEY='shogi_jp_tsume_v1';
+let store={solved:{},tries:0,hits:0};
+try{const raw=localStorage.getItem(KEY); if(raw) store=Object.assign(store,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+let gi=0, qi=0;
+const GROUPS=[1,3,5];
+let st=null, stepIdx=0, sel=null, selDrop=null, busy=false, done=false;
+function pool(){return PUZZLES.filter(p=>p.group===GROUPS[gi]);}
+function cur(){return pool()[qi];}
+function reset(){
+  st=parseSfen(cur().sfen); stepIdx=0; sel=null; selDrop=null; busy=false; done=false;
+  document.getElementById('msg').innerHTML='<div class="msg info">盤の駒をタップして選び、動かすマスをタップしてください。持ち駒をタップすると打てます。</div>';
+  document.getElementById('next').disabled=true;
+  draw(); renderSide();
+}
+function draw(){
+  renderBoard(document.getElementById('board'),st,{hands:false,last:lastSq(),sel:sel,targets:sel?targets(st,...sel):null});
+  drawHands();
+}
+function lastSq(){return null;}
+function drawHands(){
+  const h=document.getElementById('hand'); const hands=st.hands.b;
+  const order=['R','B','G','S','N','L','P'];
+  let s='<span class="lab">持ち駒</span>', any=false;
+  for(const k of order){
+    const n=hands[k]||0; if(!n)continue; any=true;
+    s+=`<button data-drop="${k}" class="${selDrop===k?'sel':''}">${KIND[k]}<span style="font-size:11px">×${n}</span></button>`;
+  }
+  if(!any) s+='<span class="none">なし</span>';
+  h.innerHTML=s;
+  h.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=null;selDrop=(selDrop===b.dataset.drop)?null:b.dataset.drop;draw();});
+}
+function renderSide(){
+  const p=cur();
+  document.getElementById('qtitle').textContent=`第${p.id}問（${p.group}手詰）`;
+  document.getElementById('qmeta').textContent=`${p.title} ／ ${p.group}手詰 ・ ${p.steps.filter(s=>s.side==='b').length}手で詰ます`;
+  document.getElementById('qnum').textContent=`${qi+1} / ${pool().length}`;
+  const sol=store.solved[p.id]?' ✅ 正解済み':'';
+  document.getElementById('stat').textContent=`解いた問題 ${Object.keys(store.solved).length}/30 ・ 正答率 ${store.tries?Math.round(store.hits/store.tries*100):0}%${sol}`;
+}
+function targetsFor(f,r){return targets(st,f,r);}
+function onBoard(ev){
+  if(busy||done) return;
+  const svg=document.getElementById('board');
+  const rect=svg.getBoundingClientRect();
+  const vb=394, scale=rect.width/vb;
+  const x=(ev.clientX-rect.left)/scale, y=(ev.clientY-rect.top)/scale;
+  const f=9-Math.floor((x-22)/40), r=Math.floor((y-40)/40)+1;
+  if(f<1||f>9||r<1||r>9) return;
+  handleTap(f,r);
+}
+function handleTap(f,r){
+  const p=st.board[f+','+r];
+  const exp=cur().steps[stepIdx];
+  if(selDrop){
+    const mv=`${selDrop}*${f}${LET[r-1]}`;
+    tryMove(mv,f,r,true); return;
+  }
+  if(sel && sel[0]===f && sel[1]===r){ sel=null; draw(); return; }
+  if(sel){
+    const mv=`${sel[0]}${LET[sel[1]-1]}${f}${LET[r-1]}`;
+    const tgt=targetsFor(...sel).some(([a,b])=>a===f&&b===r);
+    if(tgt){ tryMove(mv,f,r,false); return; }
+  }
+  if(p&&p.s==='b'){ sel=[f,r]; draw(); return; }
+  sel=null; draw();
+}
+function tryMove(mv,f,r,isDrop){
+  const exp=cur().steps[stepIdx];
+  if(!exp){return;}
+  const okTo=exp.usi.slice(2,4)===`${f}${LET[r-1]}` || exp.usi.includes('*')&&exp.usi.split('*')[1]===`${f}${LET[r-1]}`;
+  const okKind=exp.usi.includes('*')?(isDrop&&exp.usi.split('*')[0]===selDrop):(!isDrop);
+  if(!okTo||!okKind){
+    store.tries++; save();
+    document.getElementById('msg').innerHTML=`<div class="msg ng"><b>もう一度。</b> ${cur().hint}</div>`;
+    sel=null; selDrop=null; draw(); renderSide(); return;
+  }
+  store.tries++; store.hits++; save();
+  playExpected();
+}
+function playExpected(){
+  const exp=cur().steps[stepIdx];
+  st=applyUsi(st,exp.usi); stepIdx++; sel=null; selDrop=null;
+  draw();
+  const p=cur();
+  if(stepIdx>=p.steps.length){
+    done=true; store.solved[p.id]=true; save();
+    document.getElementById('msg').innerHTML=`<div class="msg ok"><b>正解！</b> ${p.explain}</div>`;
+    document.getElementById('next').disabled=false;
+    renderSide(); return;
+  }
+  const nx=p.steps[stepIdx];
+  if(nx.side==='g'){
+    busy=true;
+    document.getElementById('msg').innerHTML=`<div class="msg info">${exp.jp} — 相手は<b>${nx.jp}</b>と応じました。</div>`;
+    setTimeout(()=>{
+      st=applyUsi(st,nx.usi); stepIdx++; busy=false; draw();
+      const p2=cur();
+      if(stepIdx>=p2.steps.length){
+        done=true; store.solved[p2.id]=true; save();
+        document.getElementById('msg').innerHTML=`<div class="msg ok"><b>正解！</b> ${p2.explain}</div>`;
+        document.getElementById('next').disabled=false; renderSide(); return;
+      }
+      document.getElementById('msg').innerHTML=`<div class="msg info">${exp.jp} ${nx.jp}。続けて王手をかけてください。</div>`;
+    },520);
+    renderSide();
+    return;
+  }
+  document.getElementById('msg').innerHTML=`<div class="msg info">${exp.jp}。正解です。続けてください。</div>`;
+  renderSide();
+}
+function buildTabs(){
+  const t=document.getElementById('tabs');
+  t.innerHTML=GROUPS.map((g,i)=>`<button data-g="${i}" class="${i===gi?'on':''}">${g}手詰</button>`).join('');
+  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{gi=+b.dataset.g;qi=0;buildTabs();buildNums();reset();});
+}
+function buildNums(){
+  const n=document.getElementById('nums'); const ps=pool();
+  n.innerHTML=ps.map((p,i)=>`<button data-i="${i}" class="${i===qi?'on':''}">${p.id}</button>`).join('');
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{qi=+b.dataset.i;reset();buildNums();});
+}
+document.getElementById('board').addEventListener('click',onBoard);
+document.getElementById('hint').onclick=()=>{
+  document.getElementById('msg').innerHTML=`<div class="msg info"><b>ヒント</b> ${cur().hint}</div>`;
+};
+document.getElementById('next').onclick=()=>{
+  qi=(qi+1)%pool().length; reset(); buildNums();
+};
+document.getElementById('reset').onclick=()=>{ if(confirm('記録をリセットします。よろしいですか？')){store={solved:{},tries:0,hits:0};save();renderSide();} };
+document.getElementById('show').onclick=()=>{
+  const p=cur(); done=true;
+  document.getElementById('msg').innerHTML=`<div class="msg info"><b>解答</b> ${p.steps.map(s=>s.jp).join(' → ')}<br>${p.explain}</div>`;
+  document.getElementById('next').disabled=false;
+};
+buildTabs(); buildNums(); reset();
+</script>
+</body></html>

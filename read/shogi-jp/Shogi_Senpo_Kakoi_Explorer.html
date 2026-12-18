@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="矢倉・美濃囲い・穴熊・舟囲い・カニ囲い・四間飛車・中飛車・角換わり・相掛かり・棒銀の組み方を、9×9の盤で一手ずつ確認できるオフライン図鑑。">
+<title>戦法・囲い図鑑 ｜ 2027 将棋・初段突破 実戦戦略キット</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FCFAF3;color:#181A16;
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+ font-size:16px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 60px}
+header{background:linear-gradient(155deg,#0A1512,#1E2B26 60%,#33463D);color:#F7F1E3;
+ border-radius:16px;padding:18px 18px 14px;margin-bottom:14px}
+header .k{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-size:21px;margin:6px 0 4px;line-height:1.3;font-weight:900}
+header p{margin:0;font-size:13px;color:#DDD3BE}
+header .dev{font-size:11px;color:#E7C89A;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+header .pr{margin-top:6px;font-size:12px}
+header .pr s{opacity:.65}
+.panel{background:#FFFDF7;border:1px solid #DDD5C0;border-radius:14px;padding:12px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:1px solid #DDD5C0;background:#fff;
+ color:#333A33;border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button.on{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.tabs button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.boardbox{flex:1 1 300px;min-width:0}
+svg.board{max-width:430px;margin:0 auto}
+.side{flex:1 1 240px;min-width:0}
+svg.board{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.hand{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;min-height:34px}
+.hand .lab{font-size:12px;font-weight:700;color:#6C6759;margin-right:2px}
+.hand button{font:inherit;font-size:14px;font-weight:700;border:1px solid #C9A24A;background:#F6E7CF;
+ color:#3A2C1A;border-radius:8px;padding:3px 9px;cursor:pointer;line-height:1.3}
+.hand button.sel{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.hand .none{font-size:12px;color:#8A8474}
+h2{font-size:17px;margin:0 0 6px;color:#1E2B26}
+h3{font-size:14px;margin:14px 0 6px;color:#2E4A40;border-left:4px solid #A9772A;padding-left:8px}
+.msg{border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.65;margin:8px 0}
+.msg.ok{background:#E6F0EB;border-left:4px solid #2A6A5A}
+.msg.ng{background:#F8E4DE;border-left:4px solid #9C2E1D}
+.msg.info{background:#F6E7CF;border-left:4px solid #A9772A}
+.meta{font-size:12px;color:#6C6759}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#1E2B26;color:#FBF6EA;border-radius:5px;
+ padding:1px 7px;margin-right:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns button{font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;
+ border:1px solid #DDD5C0;background:#fff;color:#1E2B26}
+.btns button.primary{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+.btns button:disabled{opacity:.4;cursor:default}
+.stat{font-size:12px;color:#6C6759;margin-top:8px}
+ul.pts{margin:6px 0;padding-left:18px;font-size:13px}
+ul.pts li{margin:3px 0}
+table.kv{width:100%;border-collapse:collapse;font-size:13px}
+table.kv td{border-bottom:1px dotted #DDD5C0;padding:5px 4px;vertical-align:top}
+table.kv td.h{font-weight:700;color:#2E4A40;width:74px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;border:1px solid #DDD5C0;background:#fff;border-radius:8px;
+ padding:5px 9px;cursor:pointer}
+.chips button.on{background:#A9772A;color:#fff;border-color:#A9772A}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.steps button{font:inherit;font-size:11.5px;border:1px solid #DDD5C0;background:#fff;border-radius:6px;
+ padding:3px 6px;cursor:pointer;min-width:28px}
+.steps button.on{background:#1E2B26;color:#FBF6EA;border-color:#1E2B26}
+footer{font-size:11.5px;color:#6C6759;text-align:center;line-height:1.8;padding:14px 0;border-top:1px solid #DDD5C0}
+@media(min-width:768px){header h1{font-size:24px}.wrap{padding:18px 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="k">SHOGI · SENPO &amp; KAKOI</div>
+  <h1>戦法・囲い図鑑</h1>
+  <p>囲い10種・戦法10種を、一手ずつ盤で確認できます。</p>
+  <div class="pr"><s>定価 ¥2,980</s> → <b>¥780</b>（74% OFF）</div>
+  <div class="dev">PC・タブレット・スマートフォン対応 · インターネットなしで開く · ∞ 永久保存（ライフタイム閲覧） · 追加課金なし</div>
+</header>
+<div class="panel">
+  <div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:10px">
+    <div class="boardbox">
+      <svg class="board" id="board" viewBox="0 0 394 470" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="steps" id="steps"></div>
+      <div class="btns">
+        <button id="prev">‹ 前の一手</button>
+        <button id="next" class="primary">次の一手 ›</button>
+        <button id="flip">盤を反転</button>
+      </div>
+    </div>
+    <div class="side">
+      <h2 id="ename">矢倉</h2>
+      <div class="meta" id="ekana"></div>
+      <p id="elead" style="font-size:13.5px"></p>
+      <div id="ecap" class="msg info"></div>
+      <h3>長所</h3><ul class="pts" id="epoints"></ul>
+      <h3>弱点</h3><ul class="pts" id="eweak"></ul>
+      <h3>対策</h3><ul class="pts" id="efix"></ul>
+      <div class="meta">← → キーでも一手ずつ進めます。</div>
+    </div>
+  </div>
+</div>
+
+<footer>2027 将棋・初段突破 実戦戦略キット — 詰将棋30問トレーナー＋戦法・囲い図鑑ツール<br>© 2026 KORENART PRESS. 購入者個人の利用に限ります。 · PC・タブレット・スマートフォン対応 · ∞ 永久保存（ライフタイム閲覧）</footer>
+</div>
+<script>
+const KIND={P:'歩',L:'香',N:'桂',S:'銀',G:'金',B:'角',R:'飛',K:'玉',TP:'と',TL:'杏',TN:'圭',TS:'全',TB:'馬',TR:'龍'};
+const FILES=[9,8,7,6,5,4,3,2,1], RANKS=['一','二','三','四','五','六','七','八','九'];
+const LET='abcdefghi';
+function parseSfen(sfen){
+  const [b,s,hand]=sfen.split(' ');
+  const board={};
+  b.split('/').forEach((row,ri)=>{
+    let f=9,i=0;
+    while(i<row.length){
+      const c=row[i];
+      if(/\d/.test(c)){f-=parseInt(c,10);i++;}
+      else if(c==='+'){const k=row[i+1];board[f+','+(ri+1)]={s:k===k.toUpperCase()?'b':'g',k:'T'+k.toUpperCase()};f--;i+=2;}
+      else {board[f+','+(ri+1)]={s:c===c.toUpperCase()?'b':'g',k:c.toUpperCase()};f--;i++;}
+    }
+  });
+  const hands={b:{},g:{}};
+  if(hand&&hand!=='-'){let n='';for(const c of hand){if(/\d/.test(c)){n+=c;}else{const side=c===c.toUpperCase()?'b':'g';hands[side][c.toUpperCase()]=(hands[side][c.toUpperCase()]||0)+parseInt(n||'1',10);n='';}}}
+  return {board,hands,side:s};
+}
+function cloneState(st){const b={};for(const k in st.board)b[k]={s:st.board[k].s,k:st.board[k].k};
+  const h={b:{...st.hands.b},g:{...st.hands.g}};return {board:b,hands:h,side:st.side};}
+const MOVES={P:[[0,-1]],L:[[0,-1]],N:[[-1,-2],[1,-2]],S:[[-1,-1],[0,-1],[1,-1],[-1,1],[1,1]],
+ G:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],B:[[-1,-1],[1,-1],[-1,1],[1,1]],
+ R:[[0,-1],[0,1],[-1,0],[1,0]],K:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]],
+ TP:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],TL:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],
+ TN:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],TS:[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[0,1]],
+ TB:[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]],
+ TR:[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]]};
+const SLIDE={L:[[0,-1]],B:[[-1,-1],[1,-1],[-1,1],[1,1]],R:[[0,-1],[0,1],[-1,0],[1,0]],
+ TB:[[-1,-1],[1,-1],[-1,1],[1,1]],TR:[[0,-1],[0,1],[-1,0],[1,0]]};
+function targets(st,f,r){
+  const p=st.board[f+','+r]; if(!p) return [];
+  const out=[];
+  for(const [df,dr0] of MOVES[p.k]){
+    const dr=p.s==='b'?dr0:-dr0;
+    const slide=SLIDE[p.k]&&SLIDE[p.k].some(([a,b])=>a===df&&b===dr0);
+    const n=slide?8:1;
+    for(let i=1;i<=n;i++){
+      const f2=f+df*i,r2=r+dr*i;
+      if(f2<1||f2>9||r2<1||r2>9)break;
+      const t=st.board[f2+','+r2];
+      if(!t){out.push([f2,r2]);}
+      else{if(t.s!==p.s)out.push([f2,r2]);break;}
+    }
+  }
+  return out;
+}
+function applyUsi(st,usi){
+  const s=cloneState(st);
+  if(usi.includes('*')){
+    const [a,b]=usi.split('*'); const kind=a.length===1?a:b; const dest=a.length===1?b:a;
+    const f=parseInt(dest[0],10),r=LET.indexOf(dest[1])+1;
+    s.hands[s.side][kind]-=1; if(!s.hands[s.side][kind])delete s.hands[s.side][kind];
+    s.board[f+','+r]={s:s.side,k:kind};
+  } else {
+    const f0=parseInt(usi[0],10),r0=LET.indexOf(usi[1])+1;
+    const f1=parseInt(usi[2],10),r1=LET.indexOf(usi[3])+1;
+    const p=s.board[f0+','+r0]; if(!p) return st;
+    const cap=s.board[f1+','+r1];
+    if(cap){const base=cap.k.startsWith('T')?cap.k.slice(1):cap.k;s.hands[s.side][base]=(s.hands[s.side][base]||0)+1;}
+    delete s.board[f0+','+r0];
+    const promo=usi.endsWith('+');
+    s.board[f1+','+r1]={s:p.s,k:(promo&&p.k in {P:1,L:1,N:1,S:1,B:1,R:1})?('T'+p.k):p.k};
+  }
+  s.side=s.side==='b'?'g':'b';
+  return s;
+}
+function pieceSvg(f,r,side,kind,cell=40,pl=22,pt=40){
+  const x=pl+(9-f)*cell+cell/2, y=pt+(r-1)*cell+cell/2;
+  const w=cell*0.9*0.82,h=cell*0.9*0.92;
+  const rot=side==='b'?'':` transform="rotate(180 ${x} ${y})"`;
+  const face=side==='b'?'#F3DCAE':'#E8C892';
+  const tip=h*0.2;
+  const d=`M${x-w/2},${y+h/2} L${x-w/2},${y-h/2+tip} L${x},${y-h/2} L${x+w/2},${y-h/2+tip} L${x+w/2},${y+h/2} Z`;
+  const lab=KIND[kind]||'';
+  const fs=lab.length===1?19:14;
+  return `<g${rot}><path d="${d}" fill="${face}" stroke="#8A6A3A" stroke-width="1.1"/>`+
+    `<text x="${x}" y="${y+fs*0.36}" font-size="${fs}" text-anchor="middle" fill="#221A10" font-family="'Noto Serif JP',serif" font-weight="700">${lab}</text></g>`;
+}
+function renderBoard(el,st,opt={}){
+  const cell=40,pl=22,pt=40,W=394,showHands=opt.hands!==false,H=showHands?470:410;
+  let s='';
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#FCFAF3"/>`;
+  // hands gote
+  if(showHands) s+=handRow(st.hands.g,'g',10);
+  s+=`<rect x="${pl}" y="${pt}" width="360" height="360" fill="#E9C98D"/>`;
+  for(let i=0;i<10;i++){
+    const lw=(i===0||i===9)?1.6:1;
+    s+=`<line x1="${pl+i*cell}" y1="${pt}" x2="${pl+i*cell}" y2="${pt+360}" stroke="#4A3520" stroke-width="${lw}"/>`;
+    s+=`<line x1="${pl}" y1="${pt+i*cell}" x2="${pl+360}" y2="${pt+i*cell}" stroke="#4A3520" stroke-width="${lw}"/>`;
+  }
+  for(const f of [3,7]) for(const r of [3,7]){
+    s+=`<circle cx="${pl+(9-f)*cell}" cy="${pt+(r-1)*cell}" r="3" fill="#4A3520"/>`;
+  }
+  for(let i=0;i<9;i++){
+    s+=`<text x="${pl-4}" y="${pt+i*cell+9}" font-size="9" text-anchor="end" fill="#5A4A33">${RANKS[i]}</text>`;
+    s+=`<text x="${pl+i*cell+cell/2}" y="${pt+360+13}" font-size="10" text-anchor="middle" fill="#5A4A33">${9-i}</text>`;
+  }
+  if(opt.last) for(const sq of opt.last){
+    const [f,r]=sq.split(',').map(Number);
+    s+=`<rect x="${pl+(9-f)*cell}" y="${pt+(r-1)*cell}" width="${cell}" height="${cell}" fill="none" stroke="#2A6A5A" stroke-width="2" opacity=".9"/>`;
+  }
+  if(opt.sel){
+    const [f,r]=opt.sel;
+    s+=`<rect x="${pl+(9-f)*cell}" y="${pt+(r-1)*cell}" width="${cell}" height="${cell}" fill="#A9772A" opacity=".22"/>`;
+  }
+  for(const key in st.board){const [f,r]=key.split(',').map(Number);const p=st.board[key];s+=pieceSvg(f,r,p.s,p.k,cell,pl,pt);}
+  if(opt.targets) for(const [f,r] of opt.targets){
+    s+=`<circle cx="${pl+(9-f)*cell+cell/2}" cy="${pt+(r-1)*cell+cell/2}" r="6.5" fill="#2A6A5A" opacity=".55"/>`;
+  }
+  if(showHands) s+=handRow(st.hands.b,'b',pt+360+26);
+  el.innerHTML=s;
+}
+function handRow(hands,side,y){
+  let x=24,out=`<text x="4" y="${y+5}" font-size="10" fill="#6C6759">${side==='b'?'先手':'後手'}</text>`;
+  const order=['R','B','G','S','N','L','P'];
+  let any=false;
+  for(const k of order){
+    const n=hands[k]||0; if(!n)continue; any=true;
+    for(let i=0;i<n;i++){
+      const w=24,h=27,cx=x+w/2,cy=y+h/2,tip=h*0.2;
+      const d=`M${cx-w/2},${cy+h/2} L${cx-w/2},${cy-h/2+tip} L${cx},${cy-h/2} L${cx+w/2},${cy-h/2+tip} L${cx+w/2},${cy+h/2} Z`;
+      out+=`<path d="${d}" fill="${side==='b'?'#F3DCAE':'#E8C892'}" stroke="#8A6A3A" stroke-width=".9"/>`+
+        `<text x="${cx}" y="${cy+4}" font-size="12" text-anchor="middle" fill="#221A10" font-family="'Noto Serif JP',serif" font-weight="700">${KIND[k]}</text>`;
+      x+=24;
+    }
+    out+=`<text x="${x+1}" y="${y+17}" font-size="10" fill="#3A2C1A">${n}</text>`;
+    x+=17;
+  }
+  if(!any) out+=`<text x="${x}" y="${y+17}" font-size="10" fill="#8A8474">なし</text>`;
+  return out;
+}
+
+const ENTRIES=[{"key": "yagura", "name": "矢倉", "kana": "やぐら", "cat": "居飛車の囲い", "lead": "玉を8八に入れ、7七銀・7八金・6七金で上から覆う。相居飛車の王道。", "points": ["上からの攻めに強い（金銀3枚が玉の前に並ぶ）", "8六の飛車先を受けながら組める", "7八金・6七金・7七銀の3枚が互いに支え合う"], "weak": ["横からの攻めに弱い（7八の金を守るのが玉だけ）", "端が薄い。飛角桂香を集めた雀刺しに注意"], "fix": ["玉の頭に歩を置かない。6六歩は突いたままにしない", "横からの飛車打ちに備え、4八か5八に金を残す"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△８四歩", "note": "後手は飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲６六歩", "note": "角交換を拒否し、矢倉の駒組みを宣言する。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手も角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B1S3R1/LN1GKGSNL g - 1", "jp": "▲６八銀", "note": "左銀を6八へ。7九が空き、角の退路ができる。"}, {"sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/1p4p2/9/2PP5/PP2PPPPP/1B1S3R1/LN1GKGSNL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln1gkgsnl/1r1s3b1/p1pppp1pp/1p4p2/9/2PP5/PPS1PPPPP/1B5R1/LN1GKGSNL g - 1", "jp": "▲７七銀", "note": "銀を7七へ。8六の飛車先を受ける。"}, {"sfen": "ln1gkg1nl/1r1s1s1b1/p1pppp1pp/1p4p2/9/2PP5/PPS1PPPPP/1B5R1/LN1GKGSNL b - 1", "jp": "△４二銀", "note": "後手は銀を4二へ。"}, {"sfen": "ln1gkg1nl/1r1s1s1b1/p1pppp1pp/1p4p2/9/2PP5/PPS1PPPPP/1BG4R1/LN2KGSNL g - 1", "jp": "▲７八金", "note": "左金を7八へ。銀と玉の支えになる。"}, {"sfen": "ln1gkg1nl/1r1s1s1b1/p1pp1p1pp/1p2p1p2/9/2PP5/PPS1PPPPP/1BG4R1/LN2KGSNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩を伸ばす。"}, {"sfen": "ln1gkg1nl/1r1s1s1b1/p1pp1p1pp/1p2p1p2/9/2PP5/PPS1PPPPP/1BG1G2R1/LN2K1SNL g - 1", "jp": "▲５八金", "note": "右金を5八へ上げる。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p1pp1p1pp/1p2p1p2/9/2PP5/PPS1PPPPP/1BG1G2R1/LN2K1SNL b - 1", "jp": "△３二金", "note": "後手は金を3二へ。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p1pp1p1pp/1p2p1p2/9/2PP5/PPSGPPPPP/1BG4R1/LN2K1SNL g - 1", "jp": "▲６七金", "note": "金を6七へ。6六の歩を支え、玉の正面を固める。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p1p2p1pp/1p1pp1p2/9/2PP5/PPSGPPPPP/1BG4R1/LN2K1SNL b - 1", "jp": "△６四歩", "note": "後手は6筋の歩。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p1p2p1pp/1p1pp1p2/9/2PP5/PPSGPPPPP/2G4R1/LNB1K1SNL g - 1", "jp": "▲７九角", "note": "角を7九へ引く。8八を空ける準備。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p4p1pp/1pppp1p2/9/2PP5/PPSGPPPPP/2G4R1/LNB1K1SNL b - 1", "jp": "△７四歩", "note": "後手は7筋の歩。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p4p1pp/1pppp1p2/9/2PP5/PPSGPPPPP/2GB3R1/LN2K1SNL g - 1", "jp": "▲６八角", "note": "角を6八へ。玉の通り道を空ける。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p4p1p1/1pppp1p1p/9/2PP5/PPSGPPPPP/2GB3R1/LN2K1SNL b - 1", "jp": "△１四歩", "note": "後手は端歩。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/p4p1p1/1pppp1p1p/9/2PP5/PPSGPPPPP/2GB3R1/LN1K2SNL g - 1", "jp": "▲６九玉", "note": "玉を6九へ寄せる。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/5p1p1/ppppp1p1p/9/2PP5/PPSGPPPPP/2GB3R1/LN1K2SNL b - 1", "jp": "△９四歩", "note": "後手は9筋の歩。"}, {"sfen": "ln1gk2nl/1r1s1sgb1/5p1p1/ppppp1p1p/9/2PP5/PPSGPPPPP/2GB3R1/LNK3SNL g - 1", "jp": "▲７九玉", "note": "玉を7九へ。"}, {"sfen": "ln1gk2nl/1r1s1sg2/5pbp1/ppppp1p1p/9/2PP5/PPSGPPPPP/2GB3R1/LNK3SNL b - 1", "jp": "△３三角", "note": "後手は角を3三へ。"}, {"sfen": "ln1gk2nl/1r1s1sg2/5pbp1/ppppp1p1p/9/2PP5/PPSGPPPPP/1KGB3R1/LN4SNL g - 1", "jp": "▲８八玉", "note": "玉が8八へ入城。矢倉の完成。"}]}, {"key": "mino", "name": "美濃囲い", "kana": "みのがこい", "cat": "振り飛車の囲い", "lead": "飛車を左へ振り、玉は2八へ。少ない手数で横に強い。", "points": ["9手前後で完成する速さ", "横からの攻めに非常に強い", "4九の金が5八の金を支え、玉はその後ろ"], "weak": ["上（3筋・2筋）からの攻めに弱い", "2八に利きがなく、桂の王手に弱い", "端歩を突かないと端攻めで詰む"], "fix": ["1六歩を必ず入れる", "桂の王手には3九玉とかわす", "高美濃・銀冠へ発展させて上部を厚くする"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手も角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲６六歩", "note": "角道を止め、振り飛車の形にする。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL g - 1", "jp": "▲６八飛", "note": "飛車を6八へ振る。これが四間飛車。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1", "jp": "△４二飛", "note": "後手も飛車を4二へ振る。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL g - 1", "jp": "▲４八玉", "note": "玉を4八へ。飛車の反対側へ歩き始める。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL g - 1", "jp": "▲３八玉", "note": "玉を3八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩を伸ばす。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL g - 1", "jp": "▲２八玉", "note": "玉が2八へ入城。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL b - 1", "jp": "△１四歩", "note": "後手は端歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R2SK1/LNSG1G1NL g - 1", "jp": "▲３八銀", "note": "右銀を3八へ。玉の隣を固める。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R2SK1/LNSG1G1NL b - 1", "jp": "△９四歩", "note": "後手は9筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1RG1SK1/LNS2G1NL g - 1", "jp": "▲５八金", "note": "左金を5八へ。金銀3枚が並ぶ。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1RG1SK1/LNS2G1NL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3p1/p3ppp1p/9/2PP4P/PP2PPPP1/1B1RG1SK1/LNS2G1NL g - 1", "jp": "▲１六歩", "note": "端歩を突いて玉の逃げ道を作る。完成。"}]}, {"key": "anaguma", "name": "穴熊", "kana": "あなぐま", "cat": "振り飛車・居飛車の囲い", "lead": "香を上げ、空いた隅へ玉を潜らせる。王手がかからない堅さ。", "points": ["玉に王手がかからない", "崩すのに時間がかかり、攻めに専念できる", "振り飛車でも居飛車でも使える"], "weak": ["完成まで13手かかる", "玉の逃げ道がない（壁が崩れると即死）", "2七の歩が動くと桂打ちの王手がある"], "fix": ["相手の急戦が見えたら美濃に切り替える", "端と2筋の歩は簡単に動かさない"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手も角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲６六歩", "note": "角道を止める。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL g - 1", "jp": "▲６八飛", "note": "飛車を6八へ振る。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1", "jp": "△４二飛", "note": "後手も飛車を4二へ。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL g - 1", "jp": "▲４八玉", "note": "玉を4八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL g - 1", "jp": "▲３八玉", "note": "玉を3八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL g - 1", "jp": "▲２八玉", "note": "玉を2八へ。美濃と同じ道。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL b - 1", "jp": "△１四歩", "note": "後手は端歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R3KL/LNSG1GSN1 g - 1", "jp": "▲１八香", "note": "香を1八へ上げ、隅に穴を空ける。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R3KL/LNSG1GSN1 b - 1", "jp": "△９四歩", "note": "後手は9筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R4L/LNSG1GSNK g - 1", "jp": "▲１九玉", "note": "玉が1九へ潜る。穴熊の入口。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R4L/LNSG1GSNK b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R3SL/LNSG1G1NK g - 1", "jp": "▲２八銀", "note": "銀を2八へ。穴に蓋をする。"}, {"sfen": "ln2k1snl/3sgrgb1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R3SL/LNSG1G1NK b - 1", "jp": "△３二金", "note": "後手は金を3二へ。"}, {"sfen": "ln2k1snl/3sgrgb1/1ppp3p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R3SL/LNSG2GNK g - 1", "jp": "▲３九金", "note": "金を3九へ。"}, {"sfen": "ln2k1snl/4grgb1/1ppps2p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1R3SL/LNSG2GNK b - 1", "jp": "△５三銀", "note": "後手は銀を5三へ。"}, {"sfen": "ln2k1snl/4grgb1/1ppps2p1/p3ppp1p/9/2PP5/PP2PPPPP/1B1RG2SL/LNS3GNK g - 1", "jp": "▲５八金", "note": "金を5八へ。"}, {"sfen": "ln2k1snl/4grgb1/2pps2p1/pp2ppp1p/9/2PP5/PP2PPPPP/1B1RG2SL/LNS3GNK b - 1", "jp": "△８四歩", "note": "後手は8筋の歩。"}, {"sfen": "ln2k1snl/4grgb1/2pps2p1/pp2ppp1p/9/2PP5/PP2PPPPP/1B1R1G1SL/LNS3GNK g - 1", "jp": "▲４八金", "note": "金を4八へ寄る。"}, {"sfen": "ln1k2snl/4grgb1/2pps2p1/pp2ppp1p/9/2PP5/PP2PPPPP/1B1R1G1SL/LNS3GNK b - 1", "jp": "△６一玉", "note": "後手玉は6一へ。"}, {"sfen": "ln1k2snl/4grgb1/2pps2p1/pp2ppp1p/9/2PP5/PP2PPPPP/1B1R2GSL/LNS3GNK g - 1", "jp": "▲３八金", "note": "金を3八へ寄せて完成。玉1九・香1八・銀2八・金3八・金3九。"}]}, {"key": "funa", "name": "舟囲い", "kana": "ふながこい", "cat": "居飛車の囲い", "lead": "8八に角を残したまま、玉を7八へ。居飛車対振り飛車の基本。", "points": ["少ない手数で組める", "8八の角が自陣の守りにも攻めにも働く", "ここから穴熊・左美濃・銀立ち矢倉へ発展できる"], "weak": ["上部が薄い", "横からの飛車打ちに弱い"], "fix": ["6八銀型にして飛車打ちに備える", "急戦なら舟囲いのまま攻める"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手は角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２六歩", "note": "飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/5r1b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△４二飛", "note": "後手は飛車を4二へ振る。"}, {"sfen": "lnsgkgsnl/5r1b1/pppppp1pp/6p2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２五歩", "note": "歩を2五まで伸ばす。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B2G2R1/LNSGK1SNL g - 1", "jp": "▲５八金", "note": "右金を5八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B2G2R1/LNSGK1SNL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B1KG2R1/LNSG2SNL g - 1", "jp": "▲６八玉", "note": "玉を6八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/7P1/2P6/PP1PPPP1P/1B1KG2R1/LNSG2SNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/7P1/2P6/PP1PPPP1P/1BK1G2R1/LNSG2SNL g - 1", "jp": "▲７八玉", "note": "玉が7八へ。8八の角がそのまま残る。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3pp/p3ppp2/7P1/2P6/PP1PPPP1P/1BK1G2R1/LNSG2SNL b - 1", "jp": "△９四歩", "note": "後手は9筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3pp/p3ppp2/7P1/2P6/PP1PPPP1P/1BK1GS1R1/LNSG3NL g - 1", "jp": "▲４八銀", "note": "銀を4八へ。金銀3枚で玉を囲う。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3pp/p3ppp2/7P1/2P6/PP1PPPP1P/1BK1GS1R1/LNSG3NL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/1ppp3pp/p3ppp2/7P1/2PP5/PP2PPP1P/1BK1GS1R1/LNSG3NL g - 1", "jp": "▲６六歩", "note": "6筋の歩を突いて、銀の進路を作る。完成。"}]}, {"key": "kani", "name": "カニ囲い", "kana": "かにがこい", "cat": "居飛車の囲い", "lead": "金2枚と銀で玉を挟む。矢倉の途中形でもあり、急戦の土台。", "points": ["4手で組める手軽さ", "矢倉へ発展できる", "急戦と相性が良い"], "weak": ["横からの攻め、特に飛車打ちに弱い", "玉が6九で薄い"], "fix": ["7九玉にして飛車打ちに対応する", "矢倉へ組み替えて厚くする"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手は角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1BG4R1/LNS1KGSNL g - 1", "jp": "▲７八金", "note": "左金を7八へ。"}, {"sfen": "lnsgkgsnl/5r1b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1BG4R1/LNS1KGSNL b - 1", "jp": "△４二飛", "note": "後手は飛車を4二へ。"}, {"sfen": "lnsgkgsnl/5r1b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1BGS3R1/LN2KGSNL g - 1", "jp": "▲６八銀", "note": "左銀を6八へ。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P6/PP1PPPPPP/1BGS3R1/LN2KGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2P6/PP1PPPPPP/1BGSG2R1/LN2K1SNL g - 1", "jp": "▲５八金", "note": "右金を5八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2P6/PP1PPPPPP/1BGSG2R1/LN2K1SNL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2P6/PP1PPPPPP/1BGSG2R1/LN1K2SNL g - 1", "jp": "▲６九玉", "note": "玉を6九へ。カニの完成。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2P6/PP1PPPPPP/1BGSG2R1/LN1K2SNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1BGSG2R1/LN1K2SNL g - 1", "jp": "▲６六歩", "note": "6筋の歩を突く。"}, {"sfen": "lns1kgsnl/4gr1b1/1ppp3pp/p3ppp2/9/2PP5/PP2PPPPP/1BGSG2R1/LN1K2SNL b - 1", "jp": "△９四歩", "note": "後手は9筋の歩。"}]}, {"key": "shiken", "name": "四間飛車", "kana": "しけんびしゃ", "cat": "振り飛車の戦法", "lead": "飛車を6八へ。守りは美濃、攻めは左翼。振り飛車の代表。", "points": ["攻守のバランスが良い", "美濃囲いで堅い", "向かい飛車・中飛車へ組み替えられる"], "weak": ["左翼の攻めが遅い", "居飛車の急戦（4五歩早仕掛け）に弱い"], "fix": ["6七銀から5六銀と活用する", "左美濃・居飛車穴熊には藤井システムで対抗"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手も角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲６六歩", "note": "角道を止める。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL g - 1", "jp": "▲６八飛", "note": "飛車を6八へ振る。左から4マス目が名前の由来。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R5/LNSGKGSNL b - 1", "jp": "△４二飛", "note": "後手は飛車を4二へ。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL g - 1", "jp": "▲４八玉", "note": "玉を4八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R1K3/LNSG1GSNL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL g - 1", "jp": "▲３八玉", "note": "玉を3八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R2K2/LNSG1GSNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL g - 1", "jp": "▲２八玉", "note": "玉を2八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R3K1/LNSG1GSNL b - 1", "jp": "△１四歩", "note": "後手は端歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R2SK1/LNSG1G1NL g - 1", "jp": "▲３八銀", "note": "銀を3八へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1R2SK1/LNSG1G1NL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1RG1SK1/LNS2G1NL g - 1", "jp": "▲５八金", "note": "金を5八へ。美濃囲いの完成。"}, {"sfen": "ln2k1snl/3sgrgb1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1B1RG1SK1/LNS2G1NL b - 1", "jp": "△３二金", "note": "後手は金を3二へ。"}, {"sfen": "ln2k1snl/3sgrgb1/pppp3p1/4ppp1p/9/2PP5/PP2PPPPP/1BSRG1SK1/LN3G1NL g - 1", "jp": "▲７八銀", "note": "左銀を7八へ。6七銀から5六銀と使う構想。"}]}, {"key": "nakabisha", "name": "中飛車", "kana": "なかびしゃ", "cat": "振り飛車の戦法", "lead": "飛車を5八へ。中央から攻める、最も古い振り飛車。", "points": ["中央への圧力が強い", "角・桂を活用しやすい", "相振り飛車でも使いやすい"], "weak": ["左金が使いにくく、囲いが薄くなりがち", "飛車が玉に近い"], "fix": ["ツノ銀型にして中央を固める", "5筋の位を取ってから攻める"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手も角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲５六歩", "note": "5筋の歩を伸ばす。"}, {"sfen": "lnsgkgsnl/4r2b1/pppppp1pp/6p2/9/2P1P4/PP1P1PPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△５二飛", "note": "後手は飛車を5二へ。"}, {"sfen": "lnsgkgsnl/4r2b1/pppppp1pp/6p2/9/2P1P4/PP1P1PPPP/1B2R4/LNSGKGSNL g - 1", "jp": "▲５八飛", "note": "飛車を5八へ振る。中央に構える。"}, {"sfen": "lnsgkgsnl/4r2b1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1B2R4/LNSGKGSNL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lnsgkgsnl/4r2b1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1B1KR4/LNSG1GSNL g - 1", "jp": "▲６八玉", "note": "玉を6八へ。"}, {"sfen": "lnsgk1snl/4r1gb1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1B1KR4/LNSG1GSNL b - 1", "jp": "△３二金", "note": "後手は金を3二へ。"}, {"sfen": "lnsgk1snl/4r1gb1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1BK1R4/LNSG1GSNL g - 1", "jp": "▲７八玉", "note": "玉を7八へ。"}, {"sfen": "ln1gk1snl/3sr1gb1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1BK1R4/LNSG1GSNL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln1gk1snl/3sr1gb1/pppp1p1pp/4p1p2/9/2P1P4/PP1P1PPPP/1BKSR4/LN1G1GSNL g - 1", "jp": "▲６八銀", "note": "左銀を6八へ。"}, {"sfen": "ln1gk1snl/3sr1gb1/pppp3pp/4ppp2/9/2P1P4/PP1P1PPPP/1BKSR4/LN1G1GSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "ln1gk1snl/3sr1gb1/pppp3pp/4ppp2/4P4/2P6/PP1P1PPPP/1BKSR4/LN1G1GSNL g - 1", "jp": "▲５五歩", "note": "歩を5五まで進めて位を取る。"}, {"sfen": "ln1gk2nl/3srsgb1/pppp3pp/4ppp2/4P4/2P6/PP1P1PPPP/1BKSR4/LN1G1GSNL b - 1", "jp": "△４二銀", "note": "後手は銀を4二へ。"}, {"sfen": "ln1gk2nl/3srsgb1/pppp3pp/4ppp2/4P4/2PP5/PP3PPPP/1BKSR4/LN1G1GSNL g - 1", "jp": "▲６六歩", "note": "6筋の歩を突く。"}]}, {"key": "kakuwari", "name": "角換わり", "kana": "かくがわり", "cat": "相居飛車の戦法", "lead": "序盤に角を交換し、持ち角を攻めに使う。駒組みの自由度が高い。", "points": ["持ち角が強い", "銀の位置を選べる", "矢倉より急戦になりやすい"], "weak": ["角を渡すと一気に危ない", "駒組みが長い"], "fix": ["玉を早めに囲う", "飛車先の歩交換に注意"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△８四歩", "note": "後手は飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２六歩", "note": "飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△８五歩", "note": "後手の歩が8五へ。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P4P1/PPBPPPP1P/7R1/LNSGKGSNL g - 1", "jp": "▲７七角", "note": "角を7七へ。角換わりの準備。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2P4P1/PPBPPPP1P/7R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手は3筋の歩を突き、角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp1pp/6p2/1p7/2P4P1/PPBPPPP1P/3S3R1/LN1GKGSNL g - 1", "jp": "▲６八銀", "note": "銀を6八へ。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/1p7/2P4P1/PPtbPPPP1P/3S3R1/LN1GKGSNL b b 1", "jp": "△７七角成", "note": "後手から角交換。7七の角を取る。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/1p7/2P4P1/PPSPPPP1P/7R1/LN1GKGSNL g Bb 1", "jp": "▲７七銀", "note": "同銀。角を手にした。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/9/1pP4P1/PPSPPPP1P/7R1/LN1GKGSNL b Bb 1", "jp": "△８六歩", "note": "後手は飛車先の歩を交換。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/9/1PP4P1/P1SPPPP1P/7R1/LN1GKGSNL g BPb 1", "jp": "▲８六歩", "note": "同歩。"}, {"sfen": "lnsgkgsnl/9/p1pppp1pp/6p2/9/1rP4P1/P1SPPPP1P/7R1/LN1GKGSNL b BPbp 1", "jp": "△８六飛", "note": "後手の飛車が8六へ。"}, {"sfen": "lnsgkgsnl/9/p1pppp1pp/6p2/9/1rP4P1/P2PPPP1P/3S3R1/LN1GKGSNL g BPbp 1", "jp": "▲６八銀", "note": "銀を6八へ戻し、飛車の横利きを消す。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/9/2P4P1/P2PPPP1P/3S3R1/LN1GKGSNL b BPbp 1", "jp": "△８二飛", "note": "後手の飛車は8二へ引く。"}, {"sfen": "lnsgkgsnl/1r7/p1pppp1pp/6p2/9/2P4P1/P2PPPP1P/3SG2R1/LN1GK1SNL g BPbp 1", "jp": "▲５八金", "note": "金を5八へ。"}, {"sfen": "lns1kgsnl/1r2g4/p1pppp1pp/6p2/9/2P4P1/P2PPPP1P/3SG2R1/LN1GK1SNL b BPbp 1", "jp": "△５二金", "note": "後手は金を5二へ。"}]}, {"key": "aigakari", "name": "相掛かり", "kana": "あいがかり", "cat": "相居飛車の戦法", "lead": "互いに飛車先の歩を伸ばし、飛車を浮いて使う。", "points": ["飛車を縦横に使える", "ヒネリ飛車・浮き飛車へ発展", "序盤から手が広い"], "weak": ["互角のまま中盤になりやすい", "飛車先を交換されると玉が薄い"], "fix": ["8八の角を動かすタイミングに注意", "玉を早めに囲う"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△８四歩", "note": "後手は飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/1p7/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２六歩", "note": "飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p7/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△８五歩", "note": "後手の歩が8五へ。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/1p5P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２五歩", "note": "先手の歩が2五へ。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/7P1/1pP6/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△８六歩", "note": "後手が歩を交換する。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppppp/9/7P1/1PP6/P2PPPP1P/1B5R1/LNSGKGSNL g P 1", "jp": "▲８六歩", "note": "同歩。"}, {"sfen": "lnsgkgsnl/7b1/p1ppppppp/9/7P1/1rP6/P2PPPP1P/1B5R1/LNSGKGSNL b Pp 1", "jp": "△８六飛", "note": "後手の飛車が8六へ。"}, {"sfen": "lnsgkgsnl/7b1/p1ppppppp/7P1/9/1rP6/P2PPPP1P/1B5R1/LNSGKGSNL g Pp 1", "jp": "▲２四歩", "note": "先手も歩を交換。"}, {"sfen": "lnsgkgsnl/7b1/p1ppppp1p/7p1/9/1rP6/P2PPPP1P/1B5R1/LNSGKGSNL b P2p 1", "jp": "△２四歩", "note": "同歩。"}, {"sfen": "lnsgkgsnl/7b1/p1ppppp1p/7R1/9/1rP6/P2PPPP1P/1B7/LNSGKGSNL g 2P2p 1", "jp": "▲２四飛", "note": "飛車で2四の歩を取る。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppp1p/7R1/9/2P6/P2PPPP1P/1B7/LNSGKGSNL b 2P2p 1", "jp": "△８二飛", "note": "後手の飛車は8二へ引く。"}, {"sfen": "lnsgkgsnl/1r5b1/p1ppppp1p/9/9/2P4R1/P2PPPP1P/1B7/LNSGKGSNL g 2P2p 1", "jp": "▲２六飛", "note": "飛車を2六へ浮く。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp2p/6p2/9/2P4R1/P2PPPP1P/1B7/LNSGKGSNL b 2P2p 1", "jp": "△３四歩", "note": "後手は角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/p1pppp2p/6p2/9/2P4R1/P1BPPPP1P/9/LNSGKGSNL g 2P2p 1", "jp": "▲７七角", "note": "角を7七へ。"}]}, {"key": "bogin", "name": "棒銀", "kana": "ぼうぎん", "cat": "居飛車の戦法", "lead": "銀を2筋に棒のように進め、飛車と並べて攻める。", "points": ["狙いが分かりやすく、初心者に向く", "2筋の突破力が高い", "飛車と銀の連携"], "weak": ["狙いが単純で受けられやすい", "銀が遊びやすい"], "fix": ["3五歩や1五歩を絡めて攻め筋を増やす", "受けられたら銀を引き上げて立て直す"], "steps": [{"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "初形", "note": "平手の初形から始めます。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL g - 1", "jp": "▲７六歩", "note": "角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 1", "jp": "△３四歩", "note": "後手は角道を開ける。"}, {"sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２六歩", "note": "飛車先を伸ばす。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△４四歩", "note": "後手は4筋の歩。"}, {"sfen": "lnsgkgsnl/1r5b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL g - 1", "jp": "▲２五歩", "note": "歩を2五まで伸ばす。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B5R1/LNSGKGSNL b - 1", "jp": "△４二飛", "note": "後手は飛車を4二へ。"}, {"sfen": "lnsgkgsnl/5r1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B4SR1/LNSGKG1NL g - 1", "jp": "▲３八銀", "note": "銀を3八へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPP1P/1B4SR1/LNSGKG1NL b - 1", "jp": "△５二金", "note": "後手は金を5二へ。"}, {"sfen": "lns1kgsnl/4gr1b1/ppppp2pp/5pp2/7P1/2P6/PP1PPPPSP/1B5R1/LNSGKG1NL g - 1", "jp": "▲２七銀", "note": "銀を2七へ。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/7P1/2P6/PP1PPPPSP/1B5R1/LNSGKG1NL b - 1", "jp": "△５四歩", "note": "後手は5筋の歩。"}, {"sfen": "lns1kgsnl/4gr1b1/pppp3pp/4ppp2/7P1/2P4S1/PP1PPPP1P/1B5R1/LNSGKG1NL g - 1", "jp": "▲２六銀", "note": "銀を2六へ。飛車と銀が縦に並ぶ。"}, {"sfen": "ln2kgsnl/3sgr1b1/pppp3pp/4ppp2/7P1/2P4S1/PP1PPPP1P/1B5R1/LNSGKG1NL b - 1", "jp": "△６二銀", "note": "後手は銀を6二へ。"}, {"sfen": "ln2kgsnl/3sgr1b1/pppp3pp/4ppp2/7P1/2P4SP/PP1PPPP2/1B5R1/LNSGKG1NL g - 1", "jp": "▲１六歩", "note": "端歩を突く。"}, {"sfen": "ln2kgsnl/4gr1b1/pppps2pp/4ppp2/7P1/2P4SP/PP1PPPP2/1B5R1/LNSGKG1NL b - 1", "jp": "△５三銀", "note": "後手は銀を5三へ。"}, {"sfen": "ln2kgsnl/4gr1b1/pppps2pp/4pppP1/9/2P4SP/PP1PPPP2/1B5R1/LNSGKG1NL g - 1", "jp": "▲２四歩", "note": "歩を交換して攻めの口を開く。"}]}];
+let ei=0, si=0, flip=false;
+function draw(){
+  const e=ENTRIES[ei];
+  const st=parseSfen(e.steps[si].sfen);
+  if(flip){
+    // 盤を180度回転（先後を入れ替えて表示）
+    const b={}; const h={b:{...st.hands.g},g:{...st.hands.b}};
+    for(const k in st.board){const [f,r]=k.split(',').map(Number);b[(10-f)+','+(10-r)]={s:st.board[k].s==='b'?'g':'b',k:st.board[k].k};}
+    st.board=b; st.hands=h;
+  }
+  renderBoard(document.getElementById('board'),st,{});
+  document.getElementById('ename').textContent=e.name;
+  document.getElementById('ekana').textContent=e.kana+' ・ '+e.cat;
+  document.getElementById('elead').textContent=e.lead;
+  document.getElementById('ecap').innerHTML=`<span class="pill">${si}手目</span>${e.steps[si].jp} — ${e.steps[si].note||''}`;
+  document.getElementById('epoints').innerHTML=e.points.map(p=>`<li>${p}</li>`).join('');
+  document.getElementById('eweak').innerHTML=e.weak.map(p=>`<li>${p}</li>`).join('');
+  document.getElementById('efix').innerHTML=e.fix.map(p=>`<li>${p}</li>`).join('');
+  document.getElementById('prev').disabled=si===0;
+  document.getElementById('next').disabled=si>=e.steps.length-1;
+  const nb=document.getElementById('steps');
+  nb.innerHTML=e.steps.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${i}</button>`).join('');
+  nb.querySelectorAll('button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;draw();});
+  document.getElementById('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===ei));
+}
+document.getElementById('chips').innerHTML=ENTRIES.map((e,i)=>`<button data-i="${i}">${e.name}</button>`).join('');
+document.getElementById('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{ei=+b.dataset.i;si=0;draw();});
+document.getElementById('prev').onclick=()=>{if(si>0){si--;draw();}};
+document.getElementById('next').onclick=()=>{if(si<ENTRIES[ei].steps.length-1){si++;draw();}};
+document.getElementById('flip').onclick=()=>{flip=!flip;draw();};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){if(si<ENTRIES[ei].steps.length-1){si++;draw();}}
+  if(e.key==='ArrowLeft'){if(si>0){si--;draw();}}
+});
+draw();
+</script>
+</body></html>
