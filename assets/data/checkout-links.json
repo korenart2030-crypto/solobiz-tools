@@ -1718,6 +1718,24 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "medical-bill-audit": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
+  },
+  "jp-unfair-dismissal-reverse": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3135,6 +3153,22 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/hk-mpf-tax-rent.html",
    "price": "US$4.99",
+   "in_store": true
+  },
+  "medical-bill-audit": {
+   "slug": "medical-bill-audit",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/medical-bill-audit.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-unfair-dismissal-reverse": {
+   "slug": "jp-unfair-dismissal-reverse",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-unfair-dismissal-reverse.html",
+   "price": "¥200",
    "in_store": true
   }
  }
