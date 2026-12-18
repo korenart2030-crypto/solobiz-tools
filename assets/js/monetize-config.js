@@ -245,13 +245,14 @@ window.MONETIZE = {
 
   /* ---------- 7. 피클(Pickle) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
      KO · EN · JA 페이지만 표시한다. ZH(중문) 페이지에는 절대 표시하지 않는다(zh 키 없음 + lang==='zh' 차단).
+     문구는 실적 기반 — 이 전자출판·계산기·웹스토어도 100만+ 사용 AI 비서 피클로 만들었다는 사실을 앞세운다.
      사용자 수 문구는 이 파일 한 곳만 고치면 전 페이지에 반영된다(주 1회 갱신 예약). */
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
-      ko: { text: "🤖 100만+ 명이 쓰는 AI 비서 피클 — 일정·자료·생활 업무를 한 번에 맡겨 보세요", cta: "무료로 시작하기 →" },
-      en: { text: "🤖 Meet Pickle, used by 1M+ people — your personal AI assistant", cta: "Try Free →" },
-      ja: { text: "🤖 100万人以上が使うAI秘書「Pickle」— 予定や資料管理をお任せ", cta: "無料で始める →" }
+      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다 — 나도 피클로 시작하기", cta: "피클로 시작하기 →" },
+      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "Start with Pickle →" },
+      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました — 私もPickleで始める", cta: "Pickleで始める →" }
     }
   },
 
