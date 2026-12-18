@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실기·필기 계산기 5종 + 빈출 공식 60선 · KORENART PRESS</title>
+<style>
+:root{
+  --ink:#141A24; --ink2:#2B3442; --paper:#FCFAF4; --card:#fff; --rule:#DED6C6;
+  --accent:#1F5A8E; --accent2:#E4EDF5; --teal:#0E5C51; --teal2:#E3EFEC;
+  --red:#8E2F2F; --red2:#F7E6E3; --gold:#B0741E; --gold2:#FBF1DE; --muted:#6B6558; --navy:#101725;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:14px 14px 36px}
+h1,h2,h3{margin:0;line-height:1.35}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:700;min-height:46px}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.dark{background:var(--navy)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.topbar{position:sticky;top:0;z-index:20;background:var(--navy);color:#F6F2E8;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topbar .t{font-weight:800;font-size:.95rem}
+.topbar .p{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.13);padding:5px 11px;border-radius:8px;font-size:.85rem}
+.hero{background:linear-gradient(160deg,#0D1725,#173550);color:#F7F3E9;border-radius:16px;padding:20px 18px;margin:6px 0 14px}
+.hero h1{font-size:1.3rem;font-weight:900}
+.hero p{margin:8px 0 0;color:#CBD6E2;font-size:.9rem}
+.tabs{display:flex;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:800;font-size:.9rem}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--rule);font-weight:700;font-size:.88rem}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note{font-size:.85rem;color:var(--muted);line-height:1.7}
+section.pane{display:none}
+section.pane.on{display:block}
+/* calculators */
+.calc{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin:0 0 16px}
+.calc h3{font-size:1.02rem;margin-bottom:4px}
+.calc .formula{font-size:.8rem;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:700}
+.field input,.field select{padding:10px 12px;border:1.5px solid var(--rule);border-radius:8px;font:inherit;font-size:.95rem;
+  background:#FCFAF4;width:100%;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.fields{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.out{background:var(--accent2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.out .line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #c7d6e4}
+.out .line:last-child{border-bottom:none;font-weight:800;color:var(--accent)}
+.out .line span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.out .rule{font-size:.8rem;color:var(--muted);margin-top:4px}
+.out .warn{font-size:.82rem;color:var(--red);font-weight:700;margin-top:4px}
+/* flashcards */
+.fc{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px 18px;min-height:280px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative}
+.fc .top{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+.fc .cat{background:var(--teal2);color:var(--teal);font-weight:800;padding:2px 9px;border-radius:999px;font-size:.75rem}
+.fc .no{font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.fc .title{font-size:1.28rem;font-weight:900;text-align:center;line-height:1.45;margin-top:18px}
+.fc .hint{font-size:.85rem;color:var(--muted);text-align:center}
+.fc .formula{font-size:1.05rem;font-weight:800;color:#14395C;background:var(--accent2);border-radius:10px;padding:12px 14px;text-align:center;line-height:1.55}
+.fc .mean{font-size:.95rem;color:var(--ink2);line-height:1.65}
+.fc .tip{font-size:.88rem;color:#7A3B2E;background:var(--gold2);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 6px 6px 0;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1}
+.statline{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;font-size:.82rem;color:var(--muted)}
+.statline b{color:var(--accent)}
+/* quiz */
+.qcard{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:12px}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:.82rem;color:var(--muted)}
+.badge{background:var(--accent2);color:var(--accent);font-weight:800;border-radius:6px;padding:3px 9px;font-size:.78rem}
+.qtext{font-size:1.02rem;font-weight:700;line-height:1.65;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#FCFAF4;border:1.5px solid var(--rule);border-radius:10px;
+  padding:11px 12px;margin-bottom:8px;font-size:.92rem;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+.opt .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#EFEADF;color:var(--ink2);font-weight:800;
+  font-size:.74rem;align-items:center;justify-content:center;margin-right:8px}
+.opt.ok{border-color:var(--teal);background:var(--teal2)}
+.opt.no{border-color:var(--red);background:var(--red2)}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;margin-top:8px;font-size:.92rem;line-height:1.65}
+.fb.ok{background:var(--teal2);border:1px solid var(--teal)}
+.fb.no{background:var(--red2);border:1px solid var(--red)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--navy);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:.85rem;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(min-width:720px){ .fields{grid-template-columns:repeat(4,1fr)} .fields.two{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="t" id="topTitle">계산기 5종 · 공식 60선 트레이너</div>
+  <div class="p" id="topProg">준비</div>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <h1>실기·필기 계산기 5종 + 빈출 공식 60선</h1>
+    <p>3상 전력·역률개선 · 전압강하·전선 굵기 · %임피던스·단락전류 · 변압기 효율·최대효율 · 조명 광속·소요 등수 +
+    플래시카드 60장 · 4지선다 공식 퀴즈 60문항. 모두 오프라인·기록은 이 브라우저에 저장됩니다.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="calc">계산기 5종</button>
+    <button class="tab" data-tab="cards">공식 플래시카드 60</button>
+    <button class="tab" data-tab="quiz">공식 퀴즈 60</button>
+  </div>
+
+  <!-- 계산기 -->
+  <section class="pane on" id="pane-calc">
+
+    <div class="calc" id="calc1">
+      <h3>① 3상 전력 · 피상/유효/무효 · 역률개선 콘덴서</h3>
+      <div class="formula">S = √3·V·I [VA] · P = S·cosθ · Q = S·sinθ · Qc = P(tanθ1 − tanθ2) [kvar] · I2 = P/(√3·V·cosθ2)</div>
+      <div class="fields">
+        <div class="field"><label for="c1_v">선간전압 V [V]</label><input id="c1_v" type="number" value="380" step="any"></div>
+        <div class="field"><label for="c1_i">선전류 I [A]</label><input id="c1_i" type="number" value="100" step="any"></div>
+        <div class="field"><label for="c1_pf">현재 역률 (0~1)</label><input id="c1_pf" type="number" value="0.7" step="0.01"></div>
+        <div class="field"><label for="c1_pf2">목표 역률 (0~1)</label><input id="c1_pf2" type="number" value="0.95" step="0.01"></div>
+      </div>
+      <button class="btn" id="c1_btn">계산</button>
+      <div class="out" id="c1_out"></div>
+    </div>
+
+    <div class="calc" id="calc2">
+      <h3>② 전압강하 · 전선 굵기</h3>
+      <div class="formula">e = k·L·I/(1000·A) [V] · k: 단상2선 35.6 / 단상3선·3상4선 17.8 / 3상3선 30.8 · A = k·L·I/(1000·e)</div>
+      <div class="fields">
+        <div class="field"><label for="c2_type">배전방식</label>
+          <select id="c2_type"><option value="35.6">단상 2선식 (35.6)</option><option value="17.8">단상 3선·3상 4선식 (17.8)</option><option value="30.8">3상 3선식 (30.8)</option></select></div>
+        <div class="field"><label for="c2_v">전압 [V]</label><input id="c2_v" type="number" value="220" step="any"></div>
+        <div class="field"><label for="c2_l">전선 길이 L [m]</label><input id="c2_l" type="number" value="30" step="any"></div>
+        <div class="field"><label for="c2_i">부하전류 I [A]</label><input id="c2_i" type="number" value="20" step="any"></div>
+        <div class="field"><label for="c2_a">전선 단면적 A [㎟]</label><input id="c2_a" type="number" value="6" step="any"></div>
+        <div class="field"><label for="c2_allow">허용 전압강하 [%]</label><input id="c2_allow" type="number" value="3" step="any"></div>
+      </div>
+      <button class="btn" id="c2_btn">계산</button>
+      <div class="out" id="c2_out"></div>
+    </div>
+
+    <div class="calc" id="calc3">
+      <h3>③ %임피던스 · 단락전류 · 차단용량</h3>
+      <div class="formula">Is = Pn/(√3·Vn·(%Z/100)) [A] · Ps = Pn/(%Z/100) [VA] · 차단기 정격차단전류 ≥ Is, 차단용량 ≥ Ps</div>
+      <div class="fields three">
+        <div class="field"><label for="c3_p">기준(변압기) 용량 Pn [kVA]</label><input id="c3_p" type="number" value="1500" step="any"></div>
+        <div class="field"><label for="c3_v">정격전압 Vn [kV]</label><input id="c3_v" type="number" value="6.6" step="any"></div>
+        <div class="field"><label for="c3_z">%임피던스 %Z [%]</label><input id="c3_z" type="number" value="6" step="any"></div>
+      </div>
+      <button class="btn" id="c3_btn">계산</button>
+      <div class="out" id="c3_out"></div>
+    </div>
+
+    <div class="calc" id="calc4">
+      <h3>④ 변압기 효율 · 최대효율 조건</h3>
+      <div class="formula">η = (m·S·cosθ)/(m·S·cosθ + Pi + m²·Pc) × 100 [%] · 최대효율 m = √(Pi/Pc)</div>
+      <div class="fields three">
+        <div class="field"><label for="c4_s">정격 용량 S [kVA]</label><input id="c4_s" type="number" value="100" step="any"></div>
+        <div class="field"><label for="c4_m">부하율 m [%]</label><input id="c4_m" type="number" value="60" step="any"></div>
+        <div class="field"><label for="c4_pf">역률 cosθ</label><input id="c4_pf" type="number" value="0.8" step="0.01"></div>
+        <div class="field"><label for="c4_pi">철손 Pi [kW]</label><input id="c4_pi" type="number" value="2" step="any"></div>
+        <div class="field"><label for="c4_pc">전부하 동손 Pc [kW]</label><input id="c4_pc" type="number" value="4" step="any"></div>
+      </div>
+      <button class="btn" id="c4_btn">계산</button>
+      <div class="out" id="c4_out"></div>
+    </div>
+
+    <div class="calc" id="calc5">
+      <h3>⑤ 조명 광속 · 소요 등수</h3>
+      <div class="formula">N = A·E/(F·U·M) · A [㎡] · E [lx] · F [lm] · U 조명률 · M 보수율 · 소수는 올림</div>
+      <div class="fields three">
+        <div class="field"><label for="c5_a">방 면적 A [㎡]</label><input id="c5_a" type="number" value="96" step="any"></div>
+        <div class="field"><label for="c5_e">평균 조도 E [lx]</label><input id="c5_e" type="number" value="300" step="any"></div>
+        <div class="field"><label for="c5_f">램프 1개 광속 F [lm]</label><input id="c5_f" type="number" value="3000" step="any"></div>
+        <div class="field"><label for="c5_u">조명률 U</label><input id="c5_u" type="number" value="0.65" step="0.01"></div>
+        <div class="field"><label for="c5_m">보수율 M</label><input id="c5_m" type="number" value="0.7" step="0.01"></div>
+        <div class="field"><label for="c5_n">등기구당 램프 수</label><input id="c5_n" type="number" value="1" step="1"></div>
+        <div class="field"><label for="c5_w">램프 소비전력 [W] (선택)</label><input id="c5_w" type="number" value="40" step="any"></div>
+      </div>
+      <button class="btn" id="c5_btn">계산</button>
+      <div class="out" id="c5_out"></div>
+    </div>
+    <p class="note">계산 결과는 표시 반올림(원 단위·소수 둘째 자리)으로 보여 줍니다. 시험 답안은 문제에서 요구한 자릿수와 단위로 적으세요.
+    이 계산기는 학습·검산용이며, 실제 설계·시공에서는 최신 KEC 원문과 제조자 자료를 확인하세요.</p>
+  </section>
+
+  <!-- 플래시카드 -->
+  <section class="pane" id="pane-cards">
+    <div class="chips" id="cardChips"></div>
+    <div class="statline"><span>알고 있음 <b id="knownN">0</b></span><span>모르겠음 <b id="unknownN">0</b></span><span>현재 <b id="cardPos">1 / 60</b></span></div>
+    <div class="fc" id="fc">
+      <div class="top"><span class="no" id="fcNo">01</span><span class="cat" id="fcCat">전기자기학</span></div>
+      <div class="title" id="fcTitle"></div>
+      <div class="hint" id="fcHint">카드를 눌러 공식을 확인하세요</div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" id="cardPrev">← 이전</button>
+      <button class="btn" id="cardFlip">뒤집기</button>
+      <button class="btn ghost" id="cardNext">다음 →</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="markKnown" style="border-color:var(--teal);color:var(--teal)">알고 있음</button>
+      <button class="btn ghost" id="markUnknown" style="border-color:var(--red);color:var(--red)">모르겠음</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn dark" id="cardShuffle">섞어서 보기</button>
+      <button class="btn dark" id="cardReset">알고/모름 초기화</button>
+    </div>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section class="pane" id="pane-quiz">
+    <div class="statline"><span>푼 문항 <b id="quizDone">0</b> / 60</span><span>맞힘 <b id="quizOk">0</b></span><span>틀린 공식 <b id="quizWrongN">0</b></span></div>
+    <div class="chips">
+      <button class="chip on" id="quizAll">전체 60문항</button>
+      <button class="chip" id="quizWrongOnly">틀린 공식만</button>
+      <button class="chip" id="quizReset">기록 초기화</button>
+    </div>
+    <div class="qcard" id="qcard"></div>
+    <div class="row" id="qnav">
+      <button class="btn ghost" id="qPrev">← 이전</button>
+      <button class="btn ghost" id="qNext">다음 →</button>
+    </div>
+  </section>
+
+  <p class="note" style="margin-top:14px">KORENART PRESS · 2027 전기기사·전기산업기사 한권끝장 실전 키트 · 문의 korenart2030@gmail.com</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const CARDS = [{"no": 1, "cat": "전기자기학", "title": "쿨롱의 법칙", "formula": "F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]", "meaning": "두 점전하 사이에 작용하는 정전력 — 전하량의 곱에 비례, 거리의 제곱에 반비례", "tip": "진공 1/(4πε0) = 9×10⁹. 전하 2배 → 힘 4배"}, {"no": 2, "cat": "전기자기학", "title": "전계의 세기와 전위", "formula": "E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]", "meaning": "단위전하가 받는 힘(전계)과 단위전하의 위치에너지(전위)", "tip": "E = −dV/dr, 평등전계 V = E·d"}, {"no": 3, "cat": "전기자기학", "title": "가우스의 정리", "formula": "∮D·dS = Q · ∮E·dS = Q/ε0", "meaning": "폐곡면을 지나는 전속은 안에 든 전하와 같다", "tip": "구도체 내부 E = 0, 구 바깥은 점전하와 같다"}, {"no": 4, "cat": "전기자기학", "title": "평행판 콘덴서", "formula": "C = εA/d = ε0·εr·A/d [F]", "meaning": "면적 A, 간격 d인 평행판 사이의 정전용량", "tip": "간격 2배 → C 1/2, 면적 2배 → C 2배"}, {"no": 5, "cat": "전기자기학", "title": "콘덴서의 직렬·병렬", "formula": "직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …", "meaning": "직렬은 저항의 병렬과 같은 꼴, 병렬은 저항의 직렬과 같은 꼴", "tip": "직렬은 전하 공통·전압 분배, 병렬은 전압 공통·전하 분배"}, {"no": 6, "cat": "전기자기학", "title": "정전에너지", "formula": "W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]", "meaning": "콘덴서에 저장된 에너지와 전계 에너지 밀도", "tip": "전원이 준 일 C·V²의 절반이 에너지, 나머지는 손실"}, {"no": 7, "cat": "전기자기학", "title": "원통·동심구 정전용량", "formula": "원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)", "meaning": "동축 원통과 두 겹 구 사이의 정전용량", "tip": "고립구 C = 4πεa, 구도체는 반지름에 비례"}, {"no": 8, "cat": "전기자기학", "title": "전기영상법", "formula": "F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)", "meaning": "무한 평면 도체에서 거리 d에 있는 점전하가 받는 힘(영상전하 −Q)", "tip": "영상전하는 도체 반대편 2d 위치"}, {"no": 9, "cat": "전기자기학", "title": "직선·원형 코일의 자기장", "formula": "직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]", "meaning": "전류가 만드는 자기장의 세기", "tip": "B = μ0·μr·H, μ0 = 4π×10⁻⁷ H/m"}, {"no": 10, "cat": "전기자기학", "title": "솔레노이드 자기장", "formula": "H = nI = NI/l [A/m] · B = μH", "meaning": "단위길이당 권수 n인 무한 솔레노이드 내부 자기장", "tip": "내부는 균일, 외부는 0에 가깝다"}, {"no": 11, "cat": "전기자기학", "title": "자기회로의 옴 법칙", "formula": "Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]", "meaning": "기자력 NI가 자기저항 Rm을 이겨 자속 Φ를 만든다", "tip": "공극이 생기면 자기저항↑ → 자속↓"}, {"no": 12, "cat": "전기자기학", "title": "전자력", "formula": "F = B·I·l·sinθ [N]", "meaning": "자기장 속 전류 도체가 받는 힘", "tip": "플레밍의 왼손 법칙, θ = 90°일 때 최대"}, {"no": 13, "cat": "전기자기학", "title": "평행 도체 사이의 힘", "formula": "F = 2×10⁻⁷ · I1·I2·l / d [N]", "meaning": "진공에서 평행한 두 도체 사이에 작용하는 힘", "tip": "같은 방향 전류 → 흡인, 반대 → 반발"}, {"no": 14, "cat": "전기자기학", "title": "전자유도 법칙", "formula": "e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]", "meaning": "자속의 변화가 만드는 유도 기전력", "tip": "(−)는 렌츠의 법칙 — 변화를 방해하는 방향"}, {"no": 15, "cat": "전기자기학", "title": "자기 인덕턴스·상호 인덕턴스", "formula": "L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²", "meaning": "코일의 자기 인덕턴스와 두 코일의 상호 인덕턴스", "tip": "결합계수 k = M/√(L1L2), 0 ≤ k ≤ 1"}, {"no": 16, "cat": "전기자기학", "title": "3상 선로의 인덕턴스·정전용량", "formula": "L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]", "meaning": "3상 1회선 1상당 선로정수", "tip": "대표적 오류! L은 r′ = 0.7788r, C는 실제 r. Dm = (D12D23D31)^(1/3)"}, {"no": 17, "cat": "전력공학", "title": "수력발전 출력", "formula": "P = 9.8·Q·H·η [kW]", "meaning": "유량 Q, 유효낙차 H, 종합효율 η의 수력발전 출력", "tip": "펠턴(충동·고낙차)·프란시스(중)·카플란(저·대유량)"}, {"no": 18, "cat": "전력공학", "title": "화력발전 열률·열효율", "formula": "η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal", "meaning": "연료의 열을 전기로 바꾸는 효율과 열률", "tip": "열률 = 발열량/발전량 [kcal/kWh] — 작을수록 효율적"}, {"no": 19, "cat": "전력공학", "title": "풍력·태양광 출력", "formula": "풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I", "meaning": "풍력은 풍속의 세제곱, 태양광은 일사량과 면적에 비례", "tip": "풍속 2배 → 출력 8배"}, {"no": 20, "cat": "전력공학", "title": "코로나 임계전압", "formula": "E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)", "meaning": "공기 절연이 국부적으로 파괴되어 코로나가 시작되는 전압", "tip": "복도체·굵은 전선·선간거리 확대로 방지"}, {"no": 21, "cat": "전력공학", "title": "단상 2선식 전압강하", "formula": "e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R", "meaning": "왕복 2가닥의 전압강하와 전력손실", "tip": "r·cosθ + x·sinθ는 1가닥의 저항·리액턴스 성분"}, {"no": 22, "cat": "전력공학", "title": "3상 3선식 전압강하", "formula": "e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R", "meaning": "3상 3선식 선로의 전압강하와 전력손실", "tip": "단상 2선의 √3/2배 꼴"}, {"no": 23, "cat": "전력공학", "title": "전력손실과 전압강하율", "formula": "P_l = I²R [W] · ε = e / V × 100 [%]", "meaning": "전류의 제곱에 저항을 곱한 손실, 수전단 전압 대비 강하 비율", "tip": "전압을 2배로 하면 같은 전력에 전류 1/2 → 손실 1/4"}, {"no": 24, "cat": "전력공학", "title": "특성임피던스와 자연 송전용량", "formula": "Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]", "meaning": "무손실 선로의 진행파 임피던스와 자연 송전용량", "tip": "가공 송전선로 Z0 ≒ 300~500Ω"}, {"no": 25, "cat": "전력공학", "title": "소호리액터 공진 조건", "formula": "L = 1 / (3·ω²·C) [H]", "meaning": "충전전류와 소호리액터 전류가 같아져 지락전류가 0이 되는 인덕턴스", "tip": "1/(3ωC) = ωL — 소호리액터 접지"}, {"no": 26, "cat": "전력공학", "title": "변압기 중성점 접지저항", "formula": "R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I", "meaning": "고압·저압 혼촉 시 저압측 전위상승을 억제하는 접지저항 상한", "tip": "I: 고압측 1선 지락전류 · 35kV 이하 1초 이내는 10Ω 상한"}, {"no": 27, "cat": "전기기기", "title": "직류기 유도 기전력", "formula": "E = p·Z·Φ·N / (60·a) [V]", "meaning": "극수 p, 총도체수 Z, 자속 Φ, 회전수 N, 병렬회로수 a", "tip": "중권 a = p, 파권 a = 2"}, {"no": 28, "cat": "전기기기", "title": "직류기 토크", "formula": "τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ", "meaning": "전기자 전류 Ia가 만드는 토크", "tip": "ω = 2πN/60 [rad/s]"}, {"no": 29, "cat": "전기기기", "title": "직류전동기 속도", "formula": "N = (V − Ia·Ra) / (k·Φ) [rpm]", "meaning": "전압에서 전기자 저항 강하를 뺀 값이 속도를 정한다", "tip": "계자 저항↑ → Φ↓ → 속도↑ (계자제어)"}, {"no": 30, "cat": "전기기기", "title": "동기속도", "formula": "Ns = 120·f / p [rpm] · f = p·N/120", "meaning": "극수 p와 주파수 f로 정해지는 회전자계 속도", "tip": "유도전동기는 항상 Ns보다 느리게 회전"}, {"no": 31, "cat": "전기기기", "title": "동기기 유기기전력", "formula": "E = 4.44·f·N·Φ·kw [V]", "meaning": "1상 권선 N, 최대자속 Φ, 분포권·단절권 계수 kw", "tip": "변압기도 같은 식"}, {"no": 32, "cat": "전기기기", "title": "동기발전기 출력", "formula": "P = E·V/Xs · sinδ [W] (전기자 저항 무시)", "meaning": "부하각 δ에 따라 결정되는 동기발전기 출력", "tip": "δ = 90°에서 최대, δ < 90°가 안정 영역"}, {"no": 33, "cat": "전기기기", "title": "단락비", "formula": "Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]", "meaning": "동기임피던스의 역수 — 기계의 특성을 나타내는 값", "tip": "큰 기: 안정도↑·전압변동률↓·크고 비쌈"}, {"no": 34, "cat": "전기기기", "title": "유도전동기 슬립", "formula": "s = (Ns − N)/Ns × 100 [%] · f2 = s·f1", "meaning": "동기속도와 실제 회전수의 차이 비율", "tip": "기동 시 s = 1(100%), 정격에서 2~5%"}, {"no": 35, "cat": "전기기기", "title": "유도전동기 공극전력·출력", "formula": "2차동손 = s·Pg · P2 = (1 − s)·Pg", "meaning": "공극을 건너 전달된 전력 Pg가 2차동손과 기계출력으로 나뉜다", "tip": "토크 ∝ V1², P2 = ω·τ"}, {"no": 36, "cat": "전기기기", "title": "전동기 토크", "formula": "τ [N·m] = 9,550 × P[kW] / N[rpm]", "meaning": "출력과 회전수로 토크 구하기", "tip": "N이 작을수록 같은 출력에서 토크가 크다"}, {"no": 37, "cat": "전기기기", "title": "변압기 권수비", "formula": "a = N1/N2 = V1/V2 = I2/I1", "meaning": "1·2차 권수비는 전압비와 같고 전류비와는 반대", "tip": "이상변압기 기준"}, {"no": 38, "cat": "전기기기", "title": "변압기 효율", "formula": "η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]", "meaning": "부하율 m, 철손 Pi, 동손 Pc를 반영한 효율", "tip": "무부하 시험 → Pi, 단락 시험 → Pc·%Z"}, {"no": 39, "cat": "전기기기", "title": "변압기 최대효율 조건", "formula": "Pi = m²·Pc → m = √(Pi/Pc)", "meaning": "고정손(철손)과 가변손(동손)이 같아질 때 효율 최대", "tip": "최대효율 시 부하 [kVA] = S·√(Pi/Pc)"}, {"no": 40, "cat": "회로이론·제어", "title": "테브난·노턴 정리", "formula": "Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth", "meaning": "복잡한 회로를 전원 하나와 저항 하나로 줄인다", "tip": "최대전력 R_L = Rth, Pmax = Vth²/(4Rth)"}, {"no": 41, "cat": "회로이론·제어", "title": "RLC 직렬 공진", "formula": "f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)", "meaning": "XL = XC가 되어 임피던스가 최소(순저항)가 되는 주파수", "tip": "공진 시 전류 최대, 전압확대 Q배"}, {"no": 42, "cat": "회로이론·제어", "title": "병렬 공진과 대역폭", "formula": "f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q", "meaning": "병렬 공진 주파수와 양호도 Q·대역폭", "tip": "공진 시 임피던스 최대·전류 최소"}, {"no": 43, "cat": "회로이론·제어", "title": "3상 전력", "formula": "P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]", "meaning": "선간전압·선전류로 구하는 3상 전력", "tip": "Y: VL = √3Vp·IL = Ip / Δ: VL = Vp·IL = √3Ip"}, {"no": 44, "cat": "회로이론·제어", "title": "2전력계법", "formula": "P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)", "meaning": "전력계 2대로 3상 전력·무효전력·역률을 구한다", "tip": "역률 1이면 P1 = P2 → Q = 0"}, {"no": 45, "cat": "회로이론·제어", "title": "대칭좌표법 1선 지락", "formula": "Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2", "meaning": "영상·정상·역상 임피던스의 직렬 회로로 1선 지락전류 계산", "tip": "1 + a + a² = 0"}, {"no": 46, "cat": "회로이론·제어", "title": "4단자망 ABCD 파라미터", "formula": "V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1", "meaning": "입출력 전압·전류의 관계 — 대칭망이면 A = D", "tip": "영상임피던스 Z0 = √(B/C) (대칭)"}, {"no": 47, "cat": "회로이론·제어", "title": "과도현상 시정수", "formula": "RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))", "meaning": "RL·RC 회로가 최종값의 63.2%에 도달하는 시간", "tip": "5τ면 99% 이상 도달"}, {"no": 48, "cat": "회로이론·제어", "title": "라플라스 변환 기본쌍", "formula": "1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)", "meaning": "시간함수를 s 영역으로 바꾸어 미분·적분을 쉽게 푼다", "tip": "초기값 lim sF(s)(s→∞), 최종값 lim sF(s)(s→0)"}, {"no": 49, "cat": "회로이론·제어", "title": "2차계 오버슈트·정착시간", "formula": "Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)", "meaning": "감쇠비 ζ와 고유주파수 ωn으로 나타낸 2차계 응답", "tip": "ζ = 1 임계감쇠, ζ > 1 과감쇠, ζ < 1 진동"}, {"no": 50, "cat": "회로이론·제어", "title": "정상편차", "formula": "계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)", "meaning": "입력 형태와 제어계 형(type)에 따른 정상편차", "tip": "1형 이상이면 계단 편차 0, 2형이면 램프 편차 0"}, {"no": 51, "cat": "회로이론·제어", "title": "루스 안정도 판별", "formula": "a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)", "meaning": "특성방정식 계수로 우반면 근이 있는지 판별", "tip": "루스표 첫 열이 모두 양수면 안정, 부호 변화 수 = 불안정 근 수"}, {"no": 52, "cat": "회로이론·제어", "title": "근궤적 점근선", "formula": "각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)", "meaning": "K → ∞에서 근궤적이 향하는 점근선의 각도와 중심", "tip": "K = 0에서 극점 출발, 실축 구간은 오른쪽부터 홀수 번째"}, {"no": 53, "cat": "KEC·실기", "title": "KEC 전압 구분", "formula": "저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과", "meaning": "전기설비기술기준 제3조·KEC 111.1의 전압 구분", "tip": "종별 접지(1·2·3종·특3종)는 2021.1.1 폐지"}, {"no": 54, "cat": "KEC·실기", "title": "보호도체 최소 단면적", "formula": "S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k", "meaning": "상도체 단면적 S에 따른 보호도체(PE) 최소 굵기", "tip": "접지극 매설 0.75m 이상, 변압기 중성점 150/I"}, {"no": 55, "cat": "KEC·실기", "title": "KEC 허용 전압강하", "formula": "저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%", "meaning": "수전점에서 기기까지 허용되는 전압강하 비율", "tip": "100m 초과 시 m당 0.005% 가산(최대 0.5%)"}, {"no": 56, "cat": "KEC·실기", "title": "전압강하·전선 굵기 계수", "formula": "단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)", "meaning": "표준연동 20℃ 기준 전압강하 e = k·L·I/(1000·A)", "tip": "허용전류와 전압강하 중 큰 단면적 선정"}, {"no": 57, "cat": "KEC·실기", "title": "누전차단기·절연저항 기준", "formula": "누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상", "meaning": "감전·누전 보호 기준과 저압전로 절연저항(500V 메거)", "tip": "누설전류는 최대 공급전류의 1/2,000 이하"}, {"no": 58, "cat": "KEC·실기", "title": "%임피던스·단락전류", "formula": "Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]", "meaning": "기준용량 Pn과 %Z로 구하는 단락전류·단락용량", "tip": "차단기 차단용량 ≥ 단락용량. 직렬 %Z는 합, 용량 환산 잊지 말 것"}, {"no": 59, "cat": "KEC·실기", "title": "역률개선 콘덴서 용량", "formula": "Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)", "meaning": "유효전력 P를 유지하며 역률을 θ1에서 θ2로 높이는 콘덴서 용량", "tip": "역률 0.6→0.9면 tanθ 1.333→0.484, 100kW면 84.9kvar"}, {"no": 60, "cat": "KEC·실기", "title": "조명 소요 등기구 수", "formula": "N = A·E / (F·U·M)", "meaning": "면적 A, 조도 E, 램프 광속 F, 조명률 U, 보수율 M으로 구하는 등기구 수", "tip": "등기구 1개에 램프 2개면 F×2, 반올림해 정수로"}];
+const QUIZ = [{"no": 1, "cat": "전기자기학", "title": "쿨롱의 법칙", "q": "두 점전하 사이에 작용하는 정전력 — 전하량의 곱에 비례, 거리의 제곱에 반비례", "correct": "F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]", "wrong": ["E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]", "η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal", "P = E·V/Xs · sinδ [W] (전기자 저항 무시)"], "tip": "진공 1/(4πε0) = 9×10⁹. 전하 2배 → 힘 4배", "explain": "쿨롱의 법칙: F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]"}, {"no": 2, "cat": "전기자기학", "title": "전계의 세기와 전위", "q": "단위전하가 받는 힘(전계)과 단위전하의 위치에너지(전위)", "correct": "E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]", "wrong": ["∮D·dS = Q · ∮E·dS = Q/ε0", "풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I", "Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]"], "tip": "E = −dV/dr, 평등전계 V = E·d", "explain": "전계의 세기와 전위: E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]"}, {"no": 3, "cat": "전기자기학", "title": "가우스의 정리", "q": "폐곡면을 지나는 전속은 안에 든 전하와 같다", "correct": "∮D·dS = Q · ∮E·dS = Q/ε0", "wrong": ["C = εA/d = ε0·εr·A/d [F]", "E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)", "s = (Ns − N)/Ns × 100 [%] · f2 = s·f1"], "tip": "구도체 내부 E = 0, 구 바깥은 점전하와 같다", "explain": "가우스의 정리: ∮D·dS = Q · ∮E·dS = Q/ε0"}, {"no": 4, "cat": "전기자기학", "title": "평행판 콘덴서", "q": "면적 A, 간격 d인 평행판 사이의 정전용량", "correct": "C = εA/d = ε0·εr·A/d [F]", "wrong": ["직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …", "e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R", "2차동손 = s·Pg · P2 = (1 − s)·Pg"], "tip": "간격 2배 → C 1/2, 면적 2배 → C 2배", "explain": "평행판 콘덴서: C = εA/d = ε0·εr·A/d [F]"}, {"no": 5, "cat": "전기자기학", "title": "콘덴서의 직렬·병렬", "q": "직렬은 저항의 병렬과 같은 꼴, 병렬은 저항의 직렬과 같은 꼴", "correct": "직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …", "wrong": ["W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]", "e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R", "τ [N·m] = 9,550 × P[kW] / N[rpm]"], "tip": "직렬은 전하 공통·전압 분배, 병렬은 전압 공통·전하 분배", "explain": "콘덴서의 직렬·병렬: 직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …"}, {"no": 6, "cat": "전기자기학", "title": "정전에너지", "q": "콘덴서에 저장된 에너지와 전계 에너지 밀도", "correct": "W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]", "wrong": ["원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)", "P_l = I²R [W] · ε = e / V × 100 [%]", "a = N1/N2 = V1/V2 = I2/I1"], "tip": "전원이 준 일 C·V²의 절반이 에너지, 나머지는 손실", "explain": "정전에너지: W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]"}, {"no": 7, "cat": "전기자기학", "title": "원통·동심구 정전용량", "q": "동축 원통과 두 겹 구 사이의 정전용량", "correct": "원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)", "wrong": ["F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)", "Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]", "η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]"], "tip": "고립구 C = 4πεa, 구도체는 반지름에 비례", "explain": "원통·동심구 정전용량: 원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)"}, {"no": 8, "cat": "전기자기학", "title": "전기영상법", "q": "무한 평면 도체에서 거리 d에 있는 점전하가 받는 힘(영상전하 −Q)", "correct": "F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)", "wrong": ["직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]", "L = 1 / (3·ω²·C) [H]", "Pi = m²·Pc → m = √(Pi/Pc)"], "tip": "영상전하는 도체 반대편 2d 위치", "explain": "전기영상법: F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)"}, {"no": 9, "cat": "전기자기학", "title": "직선·원형 코일의 자기장", "q": "전류가 만드는 자기장의 세기", "correct": "직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]", "wrong": ["H = nI = NI/l [A/m] · B = μH", "R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I", "Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth"], "tip": "B = μ0·μr·H, μ0 = 4π×10⁻⁷ H/m", "explain": "직선·원형 코일의 자기장: 직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]"}, {"no": 10, "cat": "전기자기학", "title": "솔레노이드 자기장", "q": "단위길이당 권수 n인 무한 솔레노이드 내부 자기장", "correct": "H = nI = NI/l [A/m] · B = μH", "wrong": ["Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]", "E = p·Z·Φ·N / (60·a) [V]", "f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)"], "tip": "내부는 균일, 외부는 0에 가깝다", "explain": "솔레노이드 자기장: H = nI = NI/l [A/m] · B = μH"}, {"no": 11, "cat": "전기자기학", "title": "자기회로의 옴 법칙", "q": "기자력 NI가 자기저항 Rm을 이겨 자속 Φ를 만든다", "correct": "Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]", "wrong": ["F = B·I·l·sinθ [N]", "τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ", "f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q"], "tip": "공극이 생기면 자기저항↑ → 자속↓", "explain": "자기회로의 옴 법칙: Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]"}, {"no": 12, "cat": "전기자기학", "title": "전자력", "q": "자기장 속 전류 도체가 받는 힘", "correct": "F = B·I·l·sinθ [N]", "wrong": ["F = 2×10⁻⁷ · I1·I2·l / d [N]", "N = (V − Ia·Ra) / (k·Φ) [rpm]", "P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]"], "tip": "플레밍의 왼손 법칙, θ = 90°일 때 최대", "explain": "전자력: F = B·I·l·sinθ [N]"}, {"no": 13, "cat": "전기자기학", "title": "평행 도체 사이의 힘", "q": "진공에서 평행한 두 도체 사이에 작용하는 힘", "correct": "F = 2×10⁻⁷ · I1·I2·l / d [N]", "wrong": ["e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]", "Ns = 120·f / p [rpm] · f = p·N/120", "P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)"], "tip": "같은 방향 전류 → 흡인, 반대 → 반발", "explain": "평행 도체 사이의 힘: F = 2×10⁻⁷ · I1·I2·l / d [N]"}, {"no": 14, "cat": "전기자기학", "title": "전자유도 법칙", "q": "자속의 변화가 만드는 유도 기전력", "correct": "e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]", "wrong": ["L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²", "E = 4.44·f·N·Φ·kw [V]", "Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2"], "tip": "(−)는 렌츠의 법칙 — 변화를 방해하는 방향", "explain": "전자유도 법칙: e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]"}, {"no": 15, "cat": "전기자기학", "title": "자기 인덕턴스·상호 인덕턴스", "q": "코일의 자기 인덕턴스와 두 코일의 상호 인덕턴스", "correct": "L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²", "wrong": ["L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]", "P = E·V/Xs · sinδ [W] (전기자 저항 무시)", "V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1"], "tip": "결합계수 k = M/√(L1L2), 0 ≤ k ≤ 1", "explain": "자기 인덕턴스·상호 인덕턴스: L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²"}, {"no": 16, "cat": "전기자기학", "title": "3상 선로의 인덕턴스·정전용량", "q": "3상 1회선 1상당 선로정수", "correct": "L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]", "wrong": ["P = 9.8·Q·H·η [kW]", "Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]", "RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))"], "tip": "대표적 오류! L은 r′ = 0.7788r, C는 실제 r. Dm = (D12D23D31)^(1/3)", "explain": "3상 선로의 인덕턴스·정전용량: L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]"}, {"no": 17, "cat": "전력공학", "title": "수력발전 출력", "q": "유량 Q, 유효낙차 H, 종합효율 η의 수력발전 출력", "correct": "P = 9.8·Q·H·η [kW]", "wrong": ["η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal", "s = (Ns − N)/Ns × 100 [%] · f2 = s·f1", "1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)"], "tip": "펠턴(충동·고낙차)·프란시스(중)·카플란(저·대유량)", "explain": "수력발전 출력: P = 9.8·Q·H·η [kW]"}, {"no": 18, "cat": "전력공학", "title": "화력발전 열률·열효율", "q": "연료의 열을 전기로 바꾸는 효율과 열률", "correct": "η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal", "wrong": ["풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I", "2차동손 = s·Pg · P2 = (1 − s)·Pg", "Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)"], "tip": "열률 = 발열량/발전량 [kcal/kWh] — 작을수록 효율적", "explain": "화력발전 열률·열효율: η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal"}, {"no": 19, "cat": "전력공학", "title": "풍력·태양광 출력", "q": "풍력은 풍속의 세제곱, 태양광은 일사량과 면적에 비례", "correct": "풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I", "wrong": ["E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)", "τ [N·m] = 9,550 × P[kW] / N[rpm]", "계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)"], "tip": "풍속 2배 → 출력 8배", "explain": "풍력·태양광 출력: 풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I"}, {"no": 20, "cat": "전력공학", "title": "코로나 임계전압", "q": "공기 절연이 국부적으로 파괴되어 코로나가 시작되는 전압", "correct": "E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)", "wrong": ["e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R", "a = N1/N2 = V1/V2 = I2/I1", "a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)"], "tip": "복도체·굵은 전선·선간거리 확대로 방지", "explain": "코로나 임계전압: E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)"}, {"no": 21, "cat": "전력공학", "title": "단상 2선식 전압강하", "q": "왕복 2가닥의 전압강하와 전력손실", "correct": "e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R", "wrong": ["e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R", "η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]", "각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)"], "tip": "r·cosθ + x·sinθ는 1가닥의 저항·리액턴스 성분", "explain": "단상 2선식 전압강하: e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R"}, {"no": 22, "cat": "전력공학", "title": "3상 3선식 전압강하", "q": "3상 3선식 선로의 전압강하와 전력손실", "correct": "e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R", "wrong": ["P_l = I²R [W] · ε = e / V × 100 [%]", "Pi = m²·Pc → m = √(Pi/Pc)", "저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과"], "tip": "단상 2선의 √3/2배 꼴", "explain": "3상 3선식 전압강하: e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R"}, {"no": 23, "cat": "전력공학", "title": "전력손실과 전압강하율", "q": "전류의 제곱에 저항을 곱한 손실, 수전단 전압 대비 강하 비율", "correct": "P_l = I²R [W] · ε = e / V × 100 [%]", "wrong": ["Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]", "Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth", "S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k"], "tip": "전압을 2배로 하면 같은 전력에 전류 1/2 → 손실 1/4", "explain": "전력손실과 전압강하율: P_l = I²R [W] · ε = e / V × 100 [%]"}, {"no": 24, "cat": "전력공학", "title": "특성임피던스와 자연 송전용량", "q": "무손실 선로의 진행파 임피던스와 자연 송전용량", "correct": "Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]", "wrong": ["L = 1 / (3·ω²·C) [H]", "f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)", "저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%"], "tip": "가공 송전선로 Z0 ≒ 300~500Ω", "explain": "특성임피던스와 자연 송전용량: Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]"}, {"no": 25, "cat": "전력공학", "title": "소호리액터 공진 조건", "q": "충전전류와 소호리액터 전류가 같아져 지락전류가 0이 되는 인덕턴스", "correct": "L = 1 / (3·ω²·C) [H]", "wrong": ["R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I", "f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q", "단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)"], "tip": "1/(3ωC) = ωL — 소호리액터 접지", "explain": "소호리액터 공진 조건: L = 1 / (3·ω²·C) [H]"}, {"no": 26, "cat": "전력공학", "title": "변압기 중성점 접지저항", "q": "고압·저압 혼촉 시 저압측 전위상승을 억제하는 접지저항 상한", "correct": "R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I", "wrong": ["E = p·Z·Φ·N / (60·a) [V]", "P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]", "누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상"], "tip": "I: 고압측 1선 지락전류 · 35kV 이하 1초 이내는 10Ω 상한", "explain": "변압기 중성점 접지저항: R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I"}, {"no": 27, "cat": "전기기기", "title": "직류기 유도 기전력", "q": "극수 p, 총도체수 Z, 자속 Φ, 회전수 N, 병렬회로수 a", "correct": "E = p·Z·Φ·N / (60·a) [V]", "wrong": ["τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ", "P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)", "Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]"], "tip": "중권 a = p, 파권 a = 2", "explain": "직류기 유도 기전력: E = p·Z·Φ·N / (60·a) [V]"}, {"no": 28, "cat": "전기기기", "title": "직류기 토크", "q": "전기자 전류 Ia가 만드는 토크", "correct": "τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ", "wrong": ["N = (V − Ia·Ra) / (k·Φ) [rpm]", "Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2", "Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)"], "tip": "ω = 2πN/60 [rad/s]", "explain": "직류기 토크: τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ"}, {"no": 29, "cat": "전기기기", "title": "직류전동기 속도", "q": "전압에서 전기자 저항 강하를 뺀 값이 속도를 정한다", "correct": "N = (V − Ia·Ra) / (k·Φ) [rpm]", "wrong": ["Ns = 120·f / p [rpm] · f = p·N/120", "V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1", "N = A·E / (F·U·M)"], "tip": "계자 저항↑ → Φ↓ → 속도↑ (계자제어)", "explain": "직류전동기 속도: N = (V − Ia·Ra) / (k·Φ) [rpm]"}, {"no": 30, "cat": "전기기기", "title": "동기속도", "q": "극수 p와 주파수 f로 정해지는 회전자계 속도", "correct": "Ns = 120·f / p [rpm] · f = p·N/120", "wrong": ["E = 4.44·f·N·Φ·kw [V]", "RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))", "F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]"], "tip": "유도전동기는 항상 Ns보다 느리게 회전", "explain": "동기속도: Ns = 120·f / p [rpm] · f = p·N/120"}, {"no": 31, "cat": "전기기기", "title": "동기기 유기기전력", "q": "1상 권선 N, 최대자속 Φ, 분포권·단절권 계수 kw", "correct": "E = 4.44·f·N·Φ·kw [V]", "wrong": ["P = E·V/Xs · sinδ [W] (전기자 저항 무시)", "1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)", "E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]"], "tip": "변압기도 같은 식", "explain": "동기기 유기기전력: E = 4.44·f·N·Φ·kw [V]"}, {"no": 32, "cat": "전기기기", "title": "동기발전기 출력", "q": "부하각 δ에 따라 결정되는 동기발전기 출력", "correct": "P = E·V/Xs · sinδ [W] (전기자 저항 무시)", "wrong": ["Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]", "Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)", "∮D·dS = Q · ∮E·dS = Q/ε0"], "tip": "δ = 90°에서 최대, δ < 90°가 안정 영역", "explain": "동기발전기 출력: P = E·V/Xs · sinδ [W] (전기자 저항 무시)"}, {"no": 33, "cat": "전기기기", "title": "단락비", "q": "동기임피던스의 역수 — 기계의 특성을 나타내는 값", "correct": "Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]", "wrong": ["s = (Ns − N)/Ns × 100 [%] · f2 = s·f1", "계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)", "C = εA/d = ε0·εr·A/d [F]"], "tip": "큰 기: 안정도↑·전압변동률↓·크고 비쌈", "explain": "단락비: Ks = 정격전압 단락전류 / 정격전류 = 1/Zs(pu) = 100/%Zs [%]"}, {"no": 34, "cat": "전기기기", "title": "유도전동기 슬립", "q": "동기속도와 실제 회전수의 차이 비율", "correct": "s = (Ns − N)/Ns × 100 [%] · f2 = s·f1", "wrong": ["2차동손 = s·Pg · P2 = (1 − s)·Pg", "a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)", "직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …"], "tip": "기동 시 s = 1(100%), 정격에서 2~5%", "explain": "유도전동기 슬립: s = (Ns − N)/Ns × 100 [%] · f2 = s·f1"}, {"no": 35, "cat": "전기기기", "title": "유도전동기 공극전력·출력", "q": "공극을 건너 전달된 전력 Pg가 2차동손과 기계출력으로 나뉜다", "correct": "2차동손 = s·Pg · P2 = (1 − s)·Pg", "wrong": ["τ [N·m] = 9,550 × P[kW] / N[rpm]", "각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)", "W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]"], "tip": "토크 ∝ V1², P2 = ω·τ", "explain": "유도전동기 공극전력·출력: 2차동손 = s·Pg · P2 = (1 − s)·Pg"}, {"no": 36, "cat": "전기기기", "title": "전동기 토크", "q": "출력과 회전수로 토크 구하기", "correct": "τ [N·m] = 9,550 × P[kW] / N[rpm]", "wrong": ["a = N1/N2 = V1/V2 = I2/I1", "저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과", "원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)"], "tip": "N이 작을수록 같은 출력에서 토크가 크다", "explain": "전동기 토크: τ [N·m] = 9,550 × P[kW] / N[rpm]"}, {"no": 37, "cat": "전기기기", "title": "변압기 권수비", "q": "1·2차 권수비는 전압비와 같고 전류비와는 반대", "correct": "a = N1/N2 = V1/V2 = I2/I1", "wrong": ["η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]", "S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k", "F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)"], "tip": "이상변압기 기준", "explain": "변압기 권수비: a = N1/N2 = V1/V2 = I2/I1"}, {"no": 38, "cat": "전기기기", "title": "변압기 효율", "q": "부하율 m, 철손 Pi, 동손 Pc를 반영한 효율", "correct": "η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]", "wrong": ["Pi = m²·Pc → m = √(Pi/Pc)", "저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%", "직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]"], "tip": "무부하 시험 → Pi, 단락 시험 → Pc·%Z", "explain": "변압기 효율: η = (m·S·cosθ) / (m·S·cosθ + Pi + m²Pc) × 100 [%]"}, {"no": 39, "cat": "전기기기", "title": "변압기 최대효율 조건", "q": "고정손(철손)과 가변손(동손)이 같아질 때 효율 최대", "correct": "Pi = m²·Pc → m = √(Pi/Pc)", "wrong": ["Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth", "단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)", "H = nI = NI/l [A/m] · B = μH"], "tip": "최대효율 시 부하 [kVA] = S·√(Pi/Pc)", "explain": "변압기 최대효율 조건: Pi = m²·Pc → m = √(Pi/Pc)"}, {"no": 40, "cat": "회로이론·제어", "title": "테브난·노턴 정리", "q": "복잡한 회로를 전원 하나와 저항 하나로 줄인다", "correct": "Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth", "wrong": ["f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)", "누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상", "Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]"], "tip": "최대전력 R_L = Rth, Pmax = Vth²/(4Rth)", "explain": "테브난·노턴 정리: Vth = 개방전압 · Rth = 전원 제거 합성저항 · IN = Vth/Rth"}, {"no": 41, "cat": "회로이론·제어", "title": "RLC 직렬 공진", "q": "XL = XC가 되어 임피던스가 최소(순저항)가 되는 주파수", "correct": "f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)", "wrong": ["f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q", "Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]", "F = B·I·l·sinθ [N]"], "tip": "공진 시 전류 최대, 전압확대 Q배", "explain": "RLC 직렬 공진: f0 = 1 / (2π·√(L·C)) · Q = ω0·L/R = (1/R)·√(L/C)"}, {"no": 42, "cat": "회로이론·제어", "title": "병렬 공진과 대역폭", "q": "병렬 공진 주파수와 양호도 Q·대역폭", "correct": "f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q", "wrong": ["P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]", "Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)", "F = 2×10⁻⁷ · I1·I2·l / d [N]"], "tip": "공진 시 임피던스 최대·전류 최소", "explain": "병렬 공진과 대역폭: f0 = 1/(2π)·√(1/(LC) − (R/L)²) · BW = f0/Q"}, {"no": 43, "cat": "회로이론·제어", "title": "3상 전력", "q": "선간전압·선전류로 구하는 3상 전력", "correct": "P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]", "wrong": ["P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)", "N = A·E / (F·U·M)", "e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]"], "tip": "Y: VL = √3Vp·IL = Ip / Δ: VL = Vp·IL = √3Ip", "explain": "3상 전력: P = √3·VL·IL·cosθ · Q = √3·VL·IL·sinθ · S = √3·VL·IL [VA]"}, {"no": 44, "cat": "회로이론·제어", "title": "2전력계법", "q": "전력계 2대로 3상 전력·무효전력·역률을 구한다", "correct": "P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)", "wrong": ["Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2", "F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]", "L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²"], "tip": "역률 1이면 P1 = P2 → Q = 0", "explain": "2전력계법: P = P1 + P2 · Q = √3(P1 − P2) · tanθ = √3(P1 − P2)/(P1 + P2)"}, {"no": 45, "cat": "회로이론·제어", "title": "대칭좌표법 1선 지락", "q": "영상·정상·역상 임피던스의 직렬 회로로 1선 지락전류 계산", "correct": "Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2", "wrong": ["V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1", "E = Q / (4πε0·εr·r²) [V/m] · V = Q / (4πε0·r) [V]", "L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]"], "tip": "1 + a + a² = 0", "explain": "대칭좌표법 1선 지락: Ig = 3I0 = 3E / (Z0 + Z1 + Z2) · a = −½ + j√3/2"}, {"no": 46, "cat": "회로이론·제어", "title": "4단자망 ABCD 파라미터", "q": "입출력 전압·전류의 관계 — 대칭망이면 A = D", "correct": "V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1", "wrong": ["RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))", "∮D·dS = Q · ∮E·dS = Q/ε0", "P = 9.8·Q·H·η [kW]"], "tip": "영상임피던스 Z0 = √(B/C) (대칭)", "explain": "4단자망 ABCD 파라미터: V1 = A·V2 + B·I2 · I1 = C·V2 + D·I2 · AD − BC = 1"}, {"no": 47, "cat": "회로이론·제어", "title": "과도현상 시정수", "q": "RL·RC 회로가 최종값의 63.2%에 도달하는 시간", "correct": "RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))", "wrong": ["1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)", "C = εA/d = ε0·εr·A/d [F]", "η = 860·발전량[kWh] / 발열량[kcal] × 100 [%] · 1 kWh = 860 kcal"], "tip": "5τ면 99% 이상 도달", "explain": "과도현상 시정수: RL: τ = L/R [s] · RC: τ = R·C [s] · i(t) = V/R·(1 − e^(−t/τ))"}, {"no": 48, "cat": "회로이론·제어", "title": "라플라스 변환 기본쌍", "q": "시간함수를 s 영역으로 바꾸어 미분·적분을 쉽게 푼다", "correct": "1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)", "wrong": ["Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)", "직렬: 1/C = 1/C1 + 1/C2 + … · 병렬: C = C1 + C2 + …", "풍력: P = ½·ρ·A·v³·η · 태양광: P = η·A·I"], "tip": "초기값 lim sF(s)(s→∞), 최종값 lim sF(s)(s→0)", "explain": "라플라스 변환 기본쌍: 1(t)→1/s · t→1/s² · e^(−at)→1/(s+a) · sinωt→ω/(s²+ω²)"}, {"no": 49, "cat": "회로이론·제어", "title": "2차계 오버슈트·정착시간", "q": "감쇠비 ζ와 고유주파수 ωn으로 나타낸 2차계 응답", "correct": "Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)", "wrong": ["계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)", "W = ½·C·V² = ½·Q·V = Q² / (2C) [J] · w = ½·ε·E² [J/m³]", "E0 = 24.3·m0·δ·r·log10(D/r) [kV/cm] (피크값)"], "tip": "ζ = 1 임계감쇠, ζ > 1 과감쇠, ζ < 1 진동", "explain": "2차계 오버슈트·정착시간: Mp = e^(−ζπ/√(1−ζ²)) × 100 [%] · ts ≒ 4/(ζ·ωn)"}, {"no": 50, "cat": "회로이론·제어", "title": "정상편차", "q": "입력 형태와 제어계 형(type)에 따른 정상편차", "correct": "계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)", "wrong": ["a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)", "원통: C = 2πεl / ln(b/a) · 동심구: C = 4πε·ab/(b − a)", "e = 2·I·(r·cosθ + x·sinθ)·L [V] · P_l = 2I²R"], "tip": "1형 이상이면 계단 편차 0, 2형이면 램프 편차 0", "explain": "정상편차: 계단: 1/(1+Kp) · 램프: 1/Kv · 포물선: 1/Ka (Kp = lim G(s) 등)"}, {"no": 51, "cat": "회로이론·제어", "title": "루스 안정도 판별", "q": "특성방정식 계수로 우반면 근이 있는지 판별", "correct": "a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)", "wrong": ["각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)", "F = Q² / (16πε0·d²) = 9×10⁹·Q² / (4d²)", "e = √3·I·(r·cosθ + x·sinθ)·L [V] · P_l = 3I²R"], "tip": "루스표 첫 열이 모두 양수면 안정, 부호 변화 수 = 불안정 근 수", "explain": "루스 안정도 판별: a3s³+a2s²+a1s+a0: a2·a1 > a3·a0 (계수 모두 양수)"}, {"no": 52, "cat": "회로이론·제어", "title": "근궤적 점근선", "q": "K → ∞에서 근궤적이 향하는 점근선의 각도와 중심", "correct": "각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)", "wrong": ["저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과", "직선: H = I/(2πr) · 원형 코일 중심: H = NI/(2a) [A/m]", "P_l = I²R [W] · ε = e / V × 100 [%]"], "tip": "K = 0에서 극점 출발, 실축 구간은 오른쪽부터 홀수 번째", "explain": "근궤적 점근선: 각도 = (2k+1)·180°/(n − m) · 중심 σa = (Σ극점 − Σ영점)/(n − m)"}, {"no": 53, "cat": "KEC·실기", "title": "KEC 전압 구분", "q": "전기설비기술기준 제3조·KEC 111.1의 전압 구분", "correct": "저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과", "wrong": ["S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k", "H = nI = NI/l [A/m] · B = μH", "Z0 = √(L/C) [Ω] · Ps = V² / Z0 [W]"], "tip": "종별 접지(1·2·3종·특3종)는 2021.1.1 폐지", "explain": "KEC 전압 구분: 저압: 직류 1.5kV·교류 1kV 이하 · 고압: 7kV 이하 · 특고압: 7kV 초과"}, {"no": 54, "cat": "KEC·실기", "title": "보호도체 최소 단면적", "q": "상도체 단면적 S에 따른 보호도체(PE) 최소 굵기", "correct": "S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k", "wrong": ["저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%", "Φ = NI / Rm [Wb] · Rm = l/(μS) [AT/Wb]", "L = 1 / (3·ω²·C) [H]"], "tip": "접지극 매설 0.75m 이상, 변압기 중성점 150/I", "explain": "보호도체 최소 단면적: S ≤ 16 → S · 16 < S ≤ 35 → 16㎟ · S > 35 → S/2 · 차단 5초 이하 √(I²t)/k"}, {"no": 55, "cat": "KEC·실기", "title": "KEC 허용 전압강하", "q": "수전점에서 기기까지 허용되는 전압강하 비율", "correct": "저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%", "wrong": ["단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)", "F = B·I·l·sinθ [N]", "R ≤ 150/I [Ω] · 1~2초 차단 300/I · 1초 이내 600/I"], "tip": "100m 초과 시 m당 0.005% 가산(최대 0.5%)", "explain": "KEC 허용 전압강하: 저압 수전: 조명 3%·기타 5% · 고압 이상: 조명 6%·기타 8%"}, {"no": 56, "cat": "KEC·실기", "title": "전압강하·전선 굵기 계수", "q": "표준연동 20℃ 기준 전압강하 e = k·L·I/(1000·A)", "correct": "단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)", "wrong": ["누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상", "F = 2×10⁻⁷ · I1·I2·l / d [N]", "E = p·Z·Φ·N / (60·a) [V]"], "tip": "허용전류와 전압강하 중 큰 단면적 선정", "explain": "전압강하·전선 굵기 계수: 단상2선 35.6 · 단상3선·3상4선 17.8 · 3상3선 30.8 · A = k·L·I/(1000·e)"}, {"no": 57, "cat": "KEC·실기", "title": "누전차단기·절연저항 기준", "q": "감전·누전 보호 기준과 저압전로 절연저항(500V 메거)", "correct": "누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상", "wrong": ["Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]", "e = −N·dΦ/dt [V] · e = B·l·v·sinθ [V]", "τ = p·Z·Φ·Ia / (2π·a) [N·m] · P = ω·τ"], "tip": "누설전류는 최대 공급전류의 1/2,000 이하", "explain": "누전차단기·절연저항 기준: 누전차단기 30mA·0.03초 이내 (욕실 15mA) · 저압 절연저항 1.0MΩ 이상"}, {"no": 58, "cat": "KEC·실기", "title": "%임피던스·단락전류", "q": "기준용량 Pn과 %Z로 구하는 단락전류·단락용량", "correct": "Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]", "wrong": ["Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)", "L = μN²S/l [H] · M = k·√(L1·L2) · W = ½LI²", "N = (V − Ia·Ra) / (k·Φ) [rpm]"], "tip": "차단기 차단용량 ≥ 단락용량. 직렬 %Z는 합, 용량 환산 잊지 말 것", "explain": "%임피던스·단락전류: Is = Pn / (√3·Vn·(%Z/100)) [A] · Ps = Pn / (%Z/100) [VA]"}, {"no": 59, "cat": "KEC·실기", "title": "역률개선 콘덴서 용량", "q": "유효전력 P를 유지하며 역률을 θ1에서 θ2로 높이는 콘덴서 용량", "correct": "Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)", "wrong": ["N = A·E / (F·U·M)", "L = 0.4605 log10(Dm/r′) [mH/km] · C = 0.02413 / log10(Dm/r) [μF/km]", "Ns = 120·f / p [rpm] · f = p·N/120"], "tip": "역률 0.6→0.9면 tanθ 1.333→0.484, 100kW면 84.9kvar", "explain": "역률개선 콘덴서 용량: Qc = P·(tanθ1 − tanθ2) [kvar] · tanθ = √(1/cos²θ − 1)"}, {"no": 60, "cat": "KEC·실기", "title": "조명 소요 등기구 수", "q": "면적 A, 조도 E, 램프 광속 F, 조명률 U, 보수율 M으로 구하는 등기구 수", "correct": "N = A·E / (F·U·M)", "wrong": ["F = Q1·Q2 / (4πε0·εr·r²) = 9×10⁹·Q1·Q2 / (εr·r²) [N]", "P = 9.8·Q·H·η [kW]", "E = 4.44·f·N·Φ·kw [V]"], "tip": "등기구 1개에 램프 2개면 F×2, 반올림해 정수로", "explain": "조명 소요 등기구 수: N = A·E / (F·U·M)"}];
+const K = "elec_trainer_v1";
+const $ = s => document.querySelector(s);
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1500); }
+function load(){ try{ return JSON.parse(localStorage.getItem(K)||"{}"); }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(K, JSON.stringify(store)); }catch(e){} }
+let store = load();
+if(!store.known) store.known = [];
+if(!store.unknown) store.unknown = [];
+if(!store.quiz) store.quiz = {};
+let dirty = false;
+
+/* ---------- 숫자 도우미 ---------- */
+const nf = (x, d=2) => Number.isFinite(x) ? Number(x).toFixed(d) : "—";
+const r1 = x => Math.round(x*10)/10, r2 = x => Math.round(x*100)/100;
+
+/* ---------- 계산기 ① ---------- */
+function calc1(){
+  const V=+$("#c1_v").value, I=+$("#c1_i").value, pf=+$("#c1_pf").value, pf2=+$("#c1_pf2").value;
+  const out=$("#c1_out");
+  if(!(V>0) || !(I>0) || !(pf>0&&pf<=1) || !(pf2>0&&pf2<=1)){ out.innerHTML='<div class="warn">전압·전류·역률(0~1)을 올바르게 입력하세요.</div>'; return; }
+  const S = Math.sqrt(3)*V*I/1000;
+  const P = S*pf;
+  const Q = S*Math.sqrt(Math.max(0,1-pf*pf));
+  const t1 = Math.sqrt(1/(pf*pf)-1), t2 = Math.sqrt(1/(pf2*pf2)-1);
+  const Qc = P*(t1-t2);
+  const I2 = P*1000/(Math.sqrt(3)*V*pf2);
+  out.innerHTML =
+    '<div class="line"><span>피상전력 S</span><span>'+nf(S,2)+' kVA</span></div>'+
+    '<div class="line"><span>유효전력 P</span><span>'+nf(P,2)+' kW</span></div>'+
+    '<div class="line"><span>무효전력 Q</span><span>'+nf(Q,2)+' kvar</span></div>'+
+    '<div class="line"><span>tanθ1 → tanθ2</span><span>'+nf(t1,3)+' → '+nf(t2,3)+'</span></div>'+
+    '<div class="line"><span>역률개선 콘덴서 Qc = P(tanθ1 − tanθ2)</span><span>'+nf(Qc,2)+' kvar</span></div>'+
+    '<div class="line"><span>개선 후 선전류 I2 (P 일정)</span><span>'+nf(I2,2)+' A (현재 '+nf(I,2)+' A)</span></div>'+
+    (pf2<pf ? '<div class="warn">목표 역률이 현재보다 낮습니다 — 콘덴서 용량이 음수로 계산됩니다.</div>' : '');
+  return {S:S,P:P,Q:Q,Qc:Qc,I2:I2,t1:t1,t2:t2};
+}
+
+/* ---------- 계산기 ② ---------- */
+function calc2(){
+  const k=+$("#c2_type").value, V=+$("#c2_v").value, L=+$("#c2_l").value, I=+$("#c2_i").value, A=+$("#c2_a").value, allow=+$("#c2_allow").value;
+  const out=$("#c2_out");
+  if(!(V>0)||!(L>0)||!(I>0)||!(A>0)||!(allow>0)){ out.innerHTML='<div class="warn">전압·길이·전류·단면적·허용 전압강하(%)를 입력하세요.</div>'; return; }
+  const e = k*L*I/(1000*A);
+  const eAllow = V*allow/100;
+  const rate = e/V*100;
+  const Aneed = k*L*I/(1000*eAllow);
+  const ok = rate <= allow + 1e-9;
+  // 표준 단면적 후보
+  const std=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+  const Apick = std.find(x=>x>=Aneed-1e-9) || Math.ceil(Aneed);
+  out.innerHTML =
+    '<div class="line"><span>계수 k</span><span>'+k+'</span></div>'+
+    '<div class="line"><span>전압강하 e = k·L·I/(1000·A)</span><span>'+nf(e,2)+' V</span></div>'+
+    '<div class="line"><span>전압강하율 e/V×100</span><span>'+nf(rate,2)+' %</span></div>'+
+    '<div class="line"><span>허용 전압강하 e_allow = V×'+allow+'%</span><span>'+nf(eAllow,2)+' V</span></div>'+
+    '<div class="line"><span>허용 기준 판정</span><span>'+(ok?'적합 (전압강하율 ≤ '+allow+'%)':'부적합 (전압강하율 > '+allow+'%)')+'</span></div>'+
+    '<div class="line"><span>필요 단면적 A = k·L·I/(1000·e_allow)</span><span>'+nf(Aneed,2)+' ㎟ → 표준 '+Apick+' ㎟</span></div>';
+  return {e:e,rate:rate,eAllow:eAllow,Aneed:Aneed,Apick:Apick,ok:ok};
+}
+
+/* ---------- 계산기 ③ ---------- */
+function calc3(){
+  const P=+$("#c3_p").value, V=+$("#c3_v").value, Z=+$("#c3_z").value;
+  const out=$("#c3_out");
+  if(!(P>0)||!(V>0)||!(Z>0)){ out.innerHTML='<div class="warn">용량(kVA)·정격전압(kV)·%Z(양수)를 입력하세요.</div>'; return; }
+  const Is = P/(Math.sqrt(3)*V*(Z/100));      // A (P kVA, V kV)
+  const Ps = P/(Z/100);                       // kVA
+  const PsM = Ps/1000;                        // MVA
+  out.innerHTML =
+    '<div class="line"><span>기준용량 Pn</span><span>'+nf(P,1)+' kVA</span></div>'+
+    '<div class="line"><span>정격전압 Vn</span><span>'+nf(V,2)+' kV</span></div>'+
+    '<div class="line"><span>%임피던스</span><span>'+nf(Z,2)+' %</span></div>'+
+    '<div class="line"><span>단락전류 Is = Pn/(√3·Vn·%Z/100)</span><span>'+nf(Is,1)+' A</span></div>'+
+    '<div class="line"><span>단락용량 Ps = Pn/(%Z/100)</span><span>'+nf(Ps,1)+' kVA = '+nf(PsM,2)+' MVA</span></div>'+
+    '<div class="line"><span>차단기 최소 정격</span><span>정격차단전류 ≥ '+nf(Is,1)+' A · 차단용량 ≥ '+nf(PsM,2)+' MVA</span></div>';
+  return {Is:Is,Ps:Ps,PsM:PsM};
+}
+
+/* ---------- 계산기 ④ ---------- */
+function calc4(){
+  const S=+$("#c4_s").value, mPct=+$("#c4_m").value, pf=+$("#c4_pf").value, Pi=+$("#c4_pi").value, Pc=+$("#c4_pc").value;
+  const out=$("#c4_out");
+  if(!(S>0)||!(mPct>0)||!(pf>0&&pf<=1)||!(Pi>=0)||!(Pc>0)){ out.innerHTML='<div class="warn">정격·부하율(%)·역률(0~1)·철손·동손(kW)을 입력하세요.</div>'; return; }
+  const m=mPct/100;
+  const outkW = m*S*pf;
+  const losskW = Pi + m*m*Pc;
+  const eta = outkW/(outkW+losskW)*100;
+  const mmax = Math.sqrt(Pi/Pc);
+  const outMax = mmax*S*pf;
+  const lossMax = Pi + mmax*mmax*Pc;
+  const etaMax = outMax/(outMax+lossMax)*100;
+  const Smax = S*mmax;
+  out.innerHTML =
+    '<div class="line"><span>출력 = m·S·cosθ</span><span>'+nf(outkW,2)+' kW</span></div>'+
+    '<div class="line"><span>손실 = Pi + m²·Pc</span><span>'+nf(losskW,3)+' kW (동손 '+nf(m*m*Pc,3)+' kW)</span></div>'+
+    '<div class="line"><span>효율 η</span><span>'+nf(eta,2)+' %</span></div>'+
+    '<div class="line"><span>최대효율 조건 m = √(Pi/Pc)</span><span>'+nf(mmax,4)+' ('+nf(mmax*100,1)+' %)</span></div>'+
+    '<div class="line"><span>최대효율 시 부하</span><span>'+nf(Smax,1)+' kVA</span></div>'+
+    '<div class="line"><span>최대효율 η_max (Pi = m²Pc)</span><span>'+nf(etaMax,2)+' %</span></div>';
+  return {outkW:outkW,losskW:losskW,eta:eta,mmax:mmax,Smax:Smax,etaMax:etaMax};
+}
+
+/* ---------- 계산기 ⑤ ---------- */
+function calc5(){
+  const A=+$("#c5_a").value, E=+$("#c5_e").value, F=+$("#c5_f").value, U=+$("#c5_u").value, M=+$("#c5_m").value, lamps=Math.max(1, Math.round(+$("#c5_n").value||1)), W=+$("#c5_w").value;
+  const out=$("#c5_out");
+  if(!(A>0)||!(E>0)||!(F>0)||!(U>0)||!(M>0)){ out.innerHTML='<div class="warn">면적·조도·광속·조명률·보수율을 입력하세요.</div>'; return; }
+  const totalFlux = A*E/(U*M);
+  const Nlamp = A*E/(F*U*M);
+  const Nfix = Nlamp/lamps;
+  const NlampCeil = Math.ceil(Nlamp-1e-9);
+  const NfixCeil = Math.ceil(Nfix-1e-9);
+  out.innerHTML =
+    '<div class="line"><span>방 면적 A</span><span>'+nf(A,1)+' ㎡</span></div>'+
+    '<div class="line"><span>필요 광속 A·E/(U·M)</span><span>'+nf(totalFlux,0)+' lm</span></div>'+
+    '<div class="line"><span>램프 수 N = A·E/(F·U·M)</span><span>'+nf(Nlamp,2)+' 개 → '+NlampCeil+' 개(올림)</span></div>'+
+    '<div class="line"><span>등기구 수 (등기구당 램프 '+lamps+'개)</span><span>'+nf(Nfix,2)+' → '+NfixCeil+' 등(올림)</span></div>'+
+    (W>0 ? '<div class="line"><span>발광효율 F/W</span><span>'+nf(F/W,1)+' lm/W</span></div>' : '');
+  return {totalFlux:totalFlux,Nlamp:Nlamp,Nfix:Nfix,NlampCeil:NlampCeil,NfixCeil:NfixCeil,lmPerW: W>0 ? F/W : 0};
+}
+$("#c1_btn").onclick = calc1; $("#c2_btn").onclick = calc2; $("#c3_btn").onclick = calc3;
+$("#c4_btn").onclick = calc4; $("#c5_btn").onclick = calc5;
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick = ()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    document.querySelectorAll("section.pane").forEach(p=>p.classList.toggle("on", p.id==="pane-"+t.dataset.tab));
+    if(t.dataset.tab==="cards"){ drawCard(); updateCardStats(); }
+    if(t.dataset.tab==="quiz"){ drawQuiz(); }
+    window.scrollTo(0,0);
+  };
+});
+
+/* ---------- 플래시카드 ---------- */
+let cardList = CARDS.slice(), cardIdx = 0, flipped = false;
+function buildCardChips(){
+  const box = $("#cardChips"); box.innerHTML = "";
+  const cats = ["전체"].concat([...new Set(CARDS.map(c=>c.cat))]);
+  cats.forEach(c=>{ const b=document.createElement("button"); b.className="chip"+(c==="전체"?" on":""); b.textContent=c;
+    b.onclick=()=>{ document.querySelectorAll("#cardChips .chip").forEach(x=>x.classList.toggle("on", x===b));
+      cardList = c==="전체" ? CARDS.slice() : CARDS.filter(x=>x.cat===c); cardIdx=0; flipped=false; drawCard(); updateCardStats(); };
+    box.appendChild(b); });
+}
+function drawCard(){
+  const c = cardList[cardIdx]; if(!c) return;
+  $("#fcNo").textContent = String(c.no).padStart(2,"0");
+  $("#fcCat").textContent = c.cat;
+  const fc = $("#fc");
+  if(!flipped){
+    fc.innerHTML = '<div class="top"><span class="no" id="fcNo">'+String(c.no).padStart(2,'0')+'</span><span class="cat" id="fcCat">'+c.cat+'</span></div>'+
+      '<div class="title" id="fcTitle">'+esc(c.title)+'</div><div class="hint" id="fcHint">카드를 눌러 공식을 확인하세요</div>';
+  } else {
+    fc.innerHTML = '<div class="top"><span class="no" id="fcNo">'+String(c.no).padStart(2,'0')+'</span><span class="cat" id="fcCat">'+c.cat+'</span></div>'+
+      '<div class="title" id="fcTitle" style="font-size:1.05rem;margin-top:8px">'+esc(c.title)+'</div>'+
+      '<div class="formula">'+esc(c.formula)+'</div>'+
+      '<div class="mean">'+esc(c.meaning)+'</div>'+
+      '<div class="tip">주의: '+esc(c.tip)+'</div>';
+  }
+  $("#cardPos").textContent = (cardIdx+1)+" / "+cardList.length;
+  $("#cardPrev").disabled = cardIdx===0; $("#cardNext").disabled = cardIdx===cardList.length-1;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function updateCardStats(){ $("#knownN").textContent = store.known.length; $("#unknownN").textContent = store.unknown.length; }
+function flip(){ flipped = !flipped; drawCard(); }
+$("#fc").onclick = flip;
+$("#cardFlip").onclick = flip;
+$("#cardPrev").onclick = ()=>{ if(cardIdx>0){ cardIdx--; flipped=false; drawCard(); } };
+$("#cardNext").onclick = ()=>{ if(cardIdx<cardList.length-1){ cardIdx++; flipped=false; drawCard(); } };
+function markCard(kind, no){
+  const a = store.known, b = store.unknown;
+  if(kind==="ok"){ if(!a.includes(no)) a.push(no); const i=b.indexOf(no); if(i!==-1) b.splice(i,1); }
+  else { if(!b.includes(no)) b.push(no); const i=a.indexOf(no); if(i!==-1) a.splice(i,1); }
+  save(); updateCardStats(); toast(kind==="ok"?"알고 있음으로 표시":"모르겠음으로 표시");
+  if(cardIdx<cardList.length-1){ cardIdx++; flipped=false; drawCard(); }
+}
+$("#markKnown").onclick = ()=>{ const c=cardList[cardIdx]; if(c) markCard("ok", c.no); };
+$("#markUnknown").onclick = ()=>{ const c=cardList[cardIdx]; if(c) markCard("no", c.no); };
+$("#cardShuffle").onclick = ()=>{ cardList = cardList.slice().sort(()=>Math.random()-0.5); cardIdx=0; flipped=false; drawCard(); };
+$("#cardReset").onclick = ()=>{ store.known=[]; store.unknown=[]; save(); updateCardStats(); toast("초기화했습니다"); };
+buildCardChips();
+
+/* ---------- 공식 퀴즈 ---------- */
+let quizList = QUIZ.slice(), qIdx = 0, qPicked = null;
+function buildQuizList(){
+  const wrongNos = Object.keys(store.quiz).filter(k=>store.quiz[k]==="wrong").map(Number);
+  if($("#quizWrongOnly").classList.contains("on")) quizList = QUIZ.filter(q=>wrongNos.includes(q.no));
+  else quizList = QUIZ.slice();
+  qIdx = 0; qPicked = null;
+}
+function shuffleOpts(q){
+  // 옵션 순서를 문항 번호로 고정해 매번 같은 자리에 오게 한다
+  const arr = [q.correct, ...q.wrong];
+  const seed = (q.no*37)%4;
+  return arr.map((_,i)=>arr[(i+seed)%4]);
+}
+function drawQuiz(){
+  const box = $("#qcard");
+  const done = Object.keys(store.quiz).length;
+  const okN = Object.values(store.quiz).filter(v=>v==="ok").length;
+  const wrongN = Object.values(store.quiz).filter(v=>v==="wrong").length;
+  $("#quizDone").textContent = done; $("#quizOk").textContent = okN; $("#quizWrongN").textContent = wrongN;
+  if(!quizList.length){ box.innerHTML = '<p class="note">틀린 공식이 없습니다. 전체 60문항으로 계속하세요.</p>'; return; }
+  const q = quizList[qIdx];
+  const opts = shuffleOpts(q);
+  const prev = store.quiz[String(q.no)];
+  const picked = (qPicked && qPicked.no===q.no) ? qPicked.pick : (prev ? q.correct : null);
+  let html = '<div class="qmeta"><span class="badge">공식 퀴즈</span><span class="badge">'+q.cat+'</span><span>'+(qIdx+1)+' / '+quizList.length+'</span></div>'+
+    '<div class="qtext">다음 설명에 해당하는 공식은?<br><span style="font-weight:700">'+esc(q.q)+'</span></div>';
+  opts.forEach((o,i)=>{
+    let cls = "opt";
+    if(picked){ if(o===q.correct) cls+=" ok"; else if(o===picked && picked!==q.correct) cls+=" no"; }
+    html += '<button class="'+cls+'" data-i="'+i+'"'+(picked?' disabled':'')+'><span class="n">'+"①②③④"[i]+'</span>'+esc(o)+'</button>';
+  });
+  if(picked){
+    const ok = picked===q.correct;
+    html += '<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"정답입니다.":"오답 — 정답은 "+esc(q.correct))+'</b><br>'+esc(q.explain)+'<br><span class="note">주의: '+esc(q.tip)+'</span></div>';
+  }
+  box.innerHTML = html;
+  if(!picked){ box.querySelectorAll(".opt").forEach(b=>{ b.onclick = ()=> pickQuiz(q, opts[+b.dataset.i]); }); }
+  $("#qPrev").disabled = qIdx===0; $("#qNext").disabled = qIdx===quizList.length-1;
+  $("#topProg").textContent = "퀴즈 "+(qIdx+1)+"/"+quizList.length;
+}
+function pickQuiz(q, choice){
+  const ok = choice===q.correct;
+  store.quiz[String(q.no)] = ok ? "ok" : "wrong";
+  save(); qPicked = {no:q.no, pick:choice};
+  drawQuiz();
+}
+$("#qPrev").onclick = ()=>{ if(qIdx>0){ qIdx--; qPicked=null; drawQuiz(); } };
+$("#qNext").onclick = ()=>{ if(qIdx<quizList.length-1){ qIdx++; qPicked=null; drawQuiz(); } };
+$("#quizWrongOnly").onclick = ()=>{ $("#quizWrongOnly").classList.add("on"); $("#quizAll").classList.remove("on"); buildQuizList(); qPicked=null; drawQuiz(); };
+$("#quizAll").onclick = ()=>{ $("#quizAll").classList.add("on"); $("#quizWrongOnly").classList.remove("on"); buildQuizList(); qPicked=null; drawQuiz(); };
+$("#quizReset").onclick = ()=>{ store.quiz={}; save(); qPicked=null; buildQuizList(); drawQuiz(); toast("퀴즈 기록을 초기화했습니다"); };
+
+/* 초기 표시 */
+calc1(); calc2(); calc3(); calc4(); calc5();
+updateCardStats(); drawCard();
+drawQuiz();
+window.__elecTrainer = { calc1, calc2, calc3, calc4, calc5, CARDS, QUIZ };
+</script>
+</body>
+</html>
