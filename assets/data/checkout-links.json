@@ -1736,6 +1736,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://solobiztools.booth.pm/",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "tw-inheritance-3m": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3169,6 +3178,14 @@
    "url": "https://solobiztools.booth.pm/",
    "store": "https://korenart.kr/store/p/ja/jp-unfair-dismissal-reverse.html",
    "price": "¥200",
+   "in_store": true
+  },
+  "tw-inheritance-3m": {
+   "slug": "tw-inheritance-3m",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-inheritance-3m.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }

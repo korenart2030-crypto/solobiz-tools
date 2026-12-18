@@ -223,6 +223,7 @@ window.MONETIZE = {
     { topic: "freelance",  re: "^unpaid-invoice-72h$" },
     { topic: "realestate", re: "^taikyo-38$" },
     { topic: "legal",      re: "^tw-deposit-defense$" },
+    { topic: "legal",      re: "^tw-inheritance-3m$" },
     { topic: "medical",    re: "^medical-bill-audit$" },
     { topic: "legal",      re: "^jp-unfair-dismissal-reverse$" },
     { topic: "njob-tax",   re: "^njob-tax-reverse$" },
