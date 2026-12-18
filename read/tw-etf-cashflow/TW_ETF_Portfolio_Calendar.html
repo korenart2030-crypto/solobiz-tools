@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10322B">
+<title>資產配置追蹤器｜2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件</title>
+<style>
+:root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--green:#2C6B5E;--panel:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:15px}
+header{background:linear-gradient(135deg,#0B241E,#10322B 55%,#1D5B4C);color:#F7F2E4;padding:20px 18px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px;font-weight:900}
+.sub{font-size:13px;color:#D9D2C2;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;border:1px solid rgba(228,198,138,.5);border-radius:999px;padding:3px 10px;color:#F7F2E4;background:rgba(255,255,255,.08)}
+.price{font-weight:900;color:#FFD79A}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,50,43,.04);min-width:0}
+.card h2{font-size:16px;color:var(--forest);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--forest);font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#FFFDF7;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:19px;font-weight:900;color:var(--forest);line-height:1.3;overflow-wrap:anywhere}
+.kpi .v.red{color:var(--red)} .kpi .v.gold{color:var(--gold)}
+.kpi .s{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+select,input[type=number],input[type=text]{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--rule);border-radius:8px;font-size:14px;background:#FFFDF7;color:var(--ink);font-family:inherit}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;padding:9px 13px;font-size:13.5px;font-weight:800}
+.btn-p{background:var(--forest);color:#F7F2E4}.btn-g{background:var(--gold);color:#fff}.btn-o{background:#EEE7D8;color:var(--ink)}.btn-r{background:#F3D2C8;color:#A6321F;padding:6px 10px;font-size:12.5px}
+.holding{border:1px solid var(--rule);border-radius:12px;padding:10px;margin-bottom:10px;background:#FFFDF7;min-width:0}
+.hrow{display:grid;grid-template-columns:1.2fr .8fr 1.1fr .7fr .8fr;gap:8px;align-items:end}
+@media(max-width:760px){.hrow{grid-template-columns:1fr 1fr}}
+.hrow .field{min-width:0}
+.hrow label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.hmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hmeta .hn{font-weight:900;color:var(--forest);font-size:14px;overflow-wrap:anywhere}
+.mchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.mchip{font-size:11.5px;font-weight:800;border:1px solid var(--rule);border-radius:999px;padding:3px 9px;background:#fff;color:var(--muted);cursor:pointer;user-select:none}
+.mchip.on{background:var(--forest);border-color:var(--forest);color:#F7F2E4}
+.hsum{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+.hsum b{color:var(--forest)}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.pill.ok{background:#DDEBE3;color:#1D5B4C}.pill.bad{background:#F3D2C8;color:#A6321F}
+.calgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.calgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.calgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.calgrid{grid-template-columns:1fr}}
+.mcard{border:1px solid var(--rule);border-radius:12px;padding:9px;background:#FFFDF7;min-width:0}
+.mcard.hit{border-color:#D9A394;background:#FCF1ED}
+.mcard .mh{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-weight:900;color:var(--forest);font-size:13.5px}
+.mcard .mt{font-size:14.5px;font-weight:900;color:var(--gold);overflow-wrap:anywhere}
+.mbar{height:6px;background:#EEE7D8;border-radius:99px;overflow:hidden;margin:5px 0 6px}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,#B4813A,#E4C68A)}
+.mcard ul{list-style:none;margin:0;padding:0;font-size:11.5px;line-height:1.55}
+.mcard li{padding:2px 0;border-top:1px dotted var(--rule);overflow-wrap:anywhere}
+.mcard li:first-child{border-top:none}
+.mcard li.bad{color:var(--red);font-weight:800}
+.alertbox{border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.7;margin-bottom:10px}
+.alertbox.ok{background:#EAF1ED;border-left:5px solid var(--forest2);color:#123A2E}
+.alertbox.warn{background:#F8E4DE;border-left:5px solid var(--red);color:#6E2115}
+.alertbox ul{margin:4px 0 0;padding-left:18px}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 6px;border-bottom:1px dotted var(--rule);font-size:13.2px;line-height:1.55}
+.chk:last-child{border-bottom:none}
+.chk input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:#10322B}
+.chk label{cursor:pointer}
+.chk.done label{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;background:#EEE7D8;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.progress i{display:block;height:100%;background:#1D5B4C}
+.note{font-size:11.5px;color:var(--muted);line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#10322B;color:#F7F2E4;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(max-width:380px){h1{font-size:20px}.kpi .v{font-size:17px}}
+@media print{header{background:#10322B!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.btnrow{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="kick">KORENART PRESS · 2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件</div>
+  <h1>資產配置追蹤器</h1>
+  <p class="sub">TW_ETF_Portfolio_Calendar.html — 12 個月現金流日曆・單次 2 萬元二代健保門檻警示・再平衡檢查清單（localStorage）</p>
+  <div class="badges"><span class="badge">PC・平板・手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用・資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
+ </div>
+</header>
+<main>
+ <div class="kpis">
+  <div class="kpi"><div class="l">全年配息（稅前）</div><div class="v" id="kAnnual">—</div><div class="s" id="kValue">持有市值 —</div></div>
+  <div class="kpi"><div class="l">預估二代健保補充保費</div><div class="v gold" id="kPremium">—</div><div class="s" id="kPremiumS">2.11%・單次達 2 萬</div></div>
+  <div class="kpi"><div class="l">月月配覆蓋</div><div class="v" id="kCovered">—</div><div class="s" id="kAvg">平均每月 —</div></div>
+  <div class="kpi"><div class="l">達 2 萬元門檻筆數</div><div class="v red" id="kAlerts">—</div><div class="s" id="kAlertS">每筆各自判斷</div></div>
+ </div>
+
+ <section class="card">
+  <h2>① 我的 ETF 持倉（可修改／新增／刪除）</h2>
+  <div class="toolbar">
+   <div style="flex:1 1 220px;min-width:0"><label style="display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:2px">從預設新增 ETF</label>
+    <select id="presetSel"></select></div>
+   <button class="btn-p" id="addPreset">新增預設 ETF</button>
+   <button class="btn-o" id="addCustom">新增自訂列</button>
+   <button class="btn-g" id="save">儲存</button>
+   <button class="btn-o" id="reset">重設範例</button>
+   <button class="btn-o" id="print">列印／存 PDF</button>
+  </div>
+  <div id="rows"></div>
+  <p class="note">配息月份請勾選「除息月份」（依 2026 年公告）；實際入帳通常晚 3～4 週。若想用入帳月排生活費，可自行改勾入帳月份。計費基礎＝該檔配息中屬於 54C 股利所得或 5A 利息所得的比例（依收益分配通知書估算）。</p>
+ </section>
+
+ <section class="card">
+  <h2>② 12 個月現金流日曆</h2>
+  <div id="alertBox" class="alertbox ok">—</div>
+  <div id="calGrid" class="calgrid"></div>
+  <p class="note" style="margin-top:8px">每張月卡上方的數字＝該月配息總額；紅字項目＝該檔單次計費基礎達 20,000 元（會扣 2.11%）。不同 ETF 是不同扣費義務人，各自判斷門檻，不合併計算。</p>
+ </section>
+
+ <section class="card">
+  <h2>③ 再平衡檢查清單（自動儲存於 localStorage）</h2>
+  <div class="progress"><i id="chkBar" style="width:0"></i></div>
+  <p class="note" id="chkProg">已完成 0 / 12 項</p>
+  <div id="chkList"></div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn-o" id="chkReset">清空勾選</button>
+  </div>
+ </section>
+
+ <footer>
+  一般性投資與稅務參考指南，非投資建議、證券分析、法律或稅務諮詢。二代健保補充保費以 2026 年 12 月 18 日時點規定為準（全民健康保險法第 31 條、扣取及繳納補充保險費辦法第 4 條：費率 2.11%、單次給付達 2 萬元、單次上限 1,000 萬元；2025-11 提出之年度累計草案已暫緩）。個別申報與投資判斷請諮詢會計師或往來金融機構。<br>
+  © 2026 KORENART PRESS · korenart.kr · PC・平板・手機自適應 · ∞ 永久保存（終身存取）
+ </footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+
+const CAL_NHI_RATE=0.0211, CAL_THRESHOLD=20000, CAL_CAP=10000000;
+const CAL_PRESETS=[
+ {code:'0050',name:'元大台灣50',value:100000,yld:2.0,freq:2,months:[1,7],basis:40},
+ {code:'006208',name:'富邦台50',value:100000,yld:3.8,freq:2,months:[7,11],basis:60},
+ {code:'0056',name:'元大高股息',value:100000,yld:8.0,freq:4,months:[1,4,7,10],basis:35},
+ {code:'00878',name:'國泰永續高股息',value:100000,yld:8.0,freq:4,months:[2,5,8,11],basis:10},
+ {code:'00919',name:'群益台灣精選高息',value:100000,yld:8.0,freq:4,months:[3,6,9,12],basis:0},
+ {code:'00713',name:'元大台灣高息低波',value:100000,yld:6.0,freq:4,months:[3,6,9,12],basis:25},
+ {code:'00929',name:'復華台灣科技優息',value:100000,yld:7.0,freq:12,months:[1,2,3,4,5,6,7,8,9,10,11,12],basis:30},
+ {code:'00940',name:'元大台灣價值高息',value:100000,yld:7.0,freq:12,months:[1,2,3,4,5,6,7,8,9,10,11,12],basis:30},
+ {code:'00679B',name:'元大美債20年',value:100000,yld:4.2,freq:4,months:[2,5,8,11],basis:100},
+ {code:'00687B',name:'國泰20年美債',value:100000,yld:4.4,freq:4,months:[3,6,9,12],basis:100},
+ {code:'00931B',name:'統一美債20年',value:100000,yld:4.2,freq:4,months:[1,4,7,10],basis:100},
+ {code:'00795B',name:'中信美國公債20年',value:100000,yld:4.0,freq:4,months:[2,5,8,11],basis:100}
+];
+const CAL_DEFAULT_HOLDINGS=[
+ {code:'0050',name:'元大台灣50',value:200000,yld:2.0,freq:2,months:[1,7],basis:40},
+ {code:'0056',name:'元大高股息',value:100000,yld:8.0,freq:4,months:[1,4,7,10],basis:35},
+ {code:'00878',name:'國泰永續高股息',value:100000,yld:8.0,freq:4,months:[2,5,8,11],basis:10},
+ {code:'00919',name:'群益台灣精選高息',value:100000,yld:8.0,freq:4,months:[3,6,9,12],basis:0},
+ {code:'00679B',name:'元大美債20年',value:100000,yld:4.0,freq:4,months:[2,5,8,11],basis:100}
+];
+const CAL_CHECKS=[
+ '每半年檢視一次市值型／高股息／債券型比例是否偏離目標',
+ '偏離目標超過 5 個百分點時再平衡（優先以新資金調整）',
+ '檢查每檔 ETF 最新一期的配息組成（54C／5A／76W／收益平準金）',
+ '確認每一檔單次計費基礎是否達 2 萬元二代健保門檻',
+ '檢查配息月份是否過度集中在同一季，必要時調整月份或頻率',
+ '確認總費用率加權後是否低於 0.4%，同類型是否有更便宜的替代',
+ '檢查 ETF 規模、成交量與折溢價，避開太小或溢價過高的標的',
+ '檢視殖利率是否合理（過高可能來自本金返還或一次性資本利得）',
+ '確認債券 ETF 存續期間與利率風險，長債不等於現金',
+ '確認緊急預備金（6 個月生活費）與現金緩衝桶（1～2 年）充足',
+ '年度報稅前用試算器比較合併計稅 vs 分開計稅',
+ '更新定期定額金額與目標配置，並截圖保存本次檢查結果'
+];
+function calCalcAll(holdings){
+ const months=[]; for(let i=1;i<=12;i++) months.push({m:i,total:0,chargeable:0,premium:0,items:[]});
+ const rows=[]; let annualTotal=0, premiumTotal=0; const alerts=[];
+ (holdings||[]).forEach(h=>{
+  const value=Number(h.value)||0, yld=(Number(h.yld)||0)/100, basis=(Number(h.basis)||0)/100;
+  const ms=(h.months||[]).map(Number).filter(m=>m>=1&&m<=12).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+  const annual=value*yld, n=ms.length, per=n?annual/n:0, chg=per*basis;
+  const hit=(n>0)&&(chg>=CAL_THRESHOLD-1e-9);
+  const prem=hit?Math.min(chg,CAL_CAP)*CAL_NHI_RATE:0;
+  annualTotal+=annual; premiumTotal+=prem*n;
+  if(hit) alerts.push({code:h.code||'',name:h.name||'',per:per,chg:chg,premium:prem,times:n,annual:prem*n});
+  ms.forEach(m=>{const b=months[m-1]; b.total+=per; b.chargeable+=chg; b.premium+=prem;
+    b.items.push({code:h.code||'',name:h.name||'',amount:per,chargeable:chg,hit:hit,premium:prem});});
+  rows.push({code:h.code||'',name:h.name||'',value:value,yld:yld*100,n:n,annual:annual,per:per,chargeable:chg,
+    hit:hit,premium_each:prem,premium_year:prem*n,months:ms,basis:basis*100});
+ });
+ const covered=months.filter(b=>b.total>0).length;
+ const ts=months.filter(b=>b.total>0).map(b=>b.total);
+ return {months:months,rows:rows,annualTotal:annualTotal,premiumTotal:premiumTotal,avgMonthly:annualTotal/12,
+  coveredMonths:covered,maxMonthTotal:ts.length?Math.max.apply(null,ts):0,minMonthTotal:ts.length?Math.min.apply(null,ts):0,
+  alertCount:alerts.reduce((a,x)=>a+x.times,0),alerts:alerts,holdingCount:(holdings||[]).length,
+  totalValue:(holdings||[]).reduce((a,h)=>a+(Number(h.value)||0),0)};
+}
+
+(function(){
+ const KEY='tw_etf_calendar_v1';
+ const FMT=n=>{n=Number(n)||0;return Math.round(n).toLocaleString('en-US');};
+ function el(id){return document.getElementById(id);}
+ function clone(o){return JSON.parse(JSON.stringify(o));}
+ function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1400);}
+ let state={holdings:clone(CAL_DEFAULT_HOLDINGS),checks:new Array(CAL_CHECKS.length).fill(false)};
+ function load(){try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(Array.isArray(o.holdings))state.holdings=o.holdings;if(Array.isArray(o.checks))state.checks=o.checks;}}catch(e){}}
+ function save(silent){try{localStorage.setItem(KEY,JSON.stringify(state));if(!silent)toast('已儲存持倉與清單');}catch(e){if(!silent)toast('無法儲存（瀏覽器限制）');}}
+ function monthName(m){return m+' 月';}
+ function renderHoldings(){
+  const box=el('rows'); let h='';
+  state.holdings.forEach((h0,i)=>{
+   const ms=(h0.months||[]).map(Number);
+   let chips=''; for(let m=1;m<=12;m++) chips+='<span class="mchip'+(ms.indexOf(m)>=0?' on':'')+'" data-idx="'+i+'" data-m="'+m+'">'+m+'</span>';
+   h+='<div class="holding" data-idx="'+i+'">';
+   h+='<div class="hmeta"><span class="hn">'+(h0.code||'自訂')+' '+(h0.name||'')+'</span><button class="btn-r" data-del="'+i+'">刪除</button></div>';
+   h+='<div class="hrow">';
+   h+='<div class="field"><label>代號</label><input type="text" data-i="'+i+'" data-f="code" value="'+String(h0.code||'').replace(/"/g,'&quot;')+'"></div>';
+   h+='<div class="field"><label>名稱</label><input type="text" data-i="'+i+'" data-f="name" value="'+String(h0.name||'').replace(/"/g,'&quot;')+'"></div>';
+   h+='<div class="field"><label>市值（NT$）</label><input type="number" min="0" step="1000" data-i="'+i+'" data-f="value" value="'+(Number(h0.value)||0)+'"></div>';
+   h+='<div class="field"><label>預估殖利率 %</label><input type="number" min="0" max="50" step="0.1" data-i="'+i+'" data-f="yld" value="'+(Number(h0.yld)||0)+'"></div>';
+   h+='<div class="field"><label>計費基礎 %</label><input type="number" min="0" max="100" step="1" data-i="'+i+'" data-f="basis" value="'+(Number(h0.basis)||0)+'"></div>';
+   h+='</div>';
+   h+='<div class="mchips">'+chips+'</div>';
+   h+='<div class="hsum" id="hsum'+i+'"></div>';
+   h+='</div>';
+  });
+  box.innerHTML=h;
+ }
+ function renderChecks(){
+  let h=''; CAL_CHECKS.forEach((t,i)=>{
+   const on=!!(state.checks&&state.checks[i]);
+   h+='<div class="chk'+(on?' done':'')+'"><input type="checkbox" id="ck'+i+'" data-c="'+i+'"'+(on?' checked':'')+'><label for="ck'+i+'">'+t+'</label></div>';
+  });
+  el('chkList').innerHTML=h;
+  const done=CAL_CHECKS.filter((_,i)=>state.checks&&state.checks[i]).length;
+  el('chkProg').textContent='已完成 '+done+' / '+CAL_CHECKS.length+' 項';
+  el('chkBar').style.width=(done/CAL_CHECKS.length*100)+'%';
+ }
+ function render(){
+  const r=calCalcAll(state.holdings);
+  el('kAnnual').textContent='NT$ '+FMT(r.annualTotal);
+  el('kValue').textContent='持有市值 NT$ '+FMT(r.totalValue)+'・'+r.holdingCount+' 檔';
+  el('kPremium').textContent='NT$ '+FMT(r.premiumTotal);
+  el('kCovered').textContent=r.coveredMonths+' / 12 個月';
+  el('kAvg').textContent='平均每月 NT$ '+FMT(r.avgMonthly);
+  el('kAlerts').textContent=r.alertCount+' 筆';
+  // holdings summary
+  r.rows.forEach((row,i)=>{
+   const e=el('hsum'+i); if(!e)return;
+   e.innerHTML='年配息 <b>NT$ '+FMT(row.annual)+'</b>（'+row.months.length+' 次・每次約 NT$ '+FMT(row.per)+'）｜單次計費基礎 <b>NT$ '+FMT(row.chargeable)+'</b> '+(row.hit?'<span class="pill bad">達 2 萬門檻・每次扣 NT$ '+FMT(row.premium_each)+'</span>':'<span class="pill ok">未達門檻</span>')+'｜全年保費 NT$ '+FMT(row.premium_year);
+  });
+  // alerts
+  const ab=el('alertBox');
+  if(r.alertCount===0){ab.className='alertbox ok';ab.innerHTML='<b>目前沒有單次計費基礎達 2 萬元的配息</b>——二代健保補充保費預估 NT$0。但仍請每季依最新的配息組成公告重算。';}
+  else{ab.className='alertbox warn';let li='';r.alerts.forEach(a=>{li+='<li><b>'+a.code+' '+(a.name||'')+'</b>：單次配息約 NT$'+FMT(a.per)+'、計費基礎約 NT$'+FMT(a.chg)+' ≥ 20,000 → 每次扣 NT$'+FMT(a.premium)+'（2.11%），一年 '+a.times+' 次合計 NT$'+FMT(a.annual)+'</li>';});
+   ab.innerHTML='<b>有 '+r.alertCount+' 筆單次計費基礎達 2 萬元門檻，預估全年補充保費 NT$'+FMT(r.premiumTotal)+'</b><ul>'+li+'</ul><div style="margin-top:4px">可考慮：把該檔配息頻率改成月配、選 54C 占比較低的 ETF，或調整持股市值。</div>';}
+  // calendar
+  const maxT=Math.max.apply(null,[r.maxMonthTotal,1]);
+  let cg='';
+  r.months.forEach(m=>{
+   const hit=m.items.some(it=>it.hit);
+   cg+='<div class="mcard'+(hit?' hit':'')+'"><div class="mh"><span>'+monthName(m.m)+'</span><span style="font-size:11px;color:var(--muted)">'+m.items.length+' 檔</span></div>';
+   cg+='<div class="mt">NT$ '+FMT(m.total)+'</div>';
+   cg+='<div class="mbar"><i style="width:'+(m.total/maxT*100).toFixed(1)+'%"></i></div>';
+   if(m.items.length===0) cg+='<ul><li style="color:var(--muted)">本月無配息</li></ul>';
+   else{let li='';m.items.forEach(it=>{li+='<li'+(it.hit?' class="bad"':'')+'>'+it.code+'：NT$ '+FMT(it.amount)+(it.hit?' <span class="pill bad">扣 '+FMT(it.premium)+'</span>':'')+'</li>';});cg+='<ul>'+li+'</ul>';}
+   cg+='</div>';
+  });
+  el('calGrid').innerHTML=cg;
+ }
+ function fillPresets(){
+  let h='<option value="">— 選擇預設 ETF —</option>';
+  CAL_PRESETS.forEach((p,i)=>{h+='<option value="'+i+'">'+p.code+' '+p.name+'（'+p.months.length+' 次／年）</option>';});
+  el('presetSel').innerHTML=h;
+ }
+ el('presetSel').addEventListener('change',()=>{});
+ el('addPreset').onclick=()=>{const i=el('presetSel').value;if(i===''){toast('請先選一檔預設 ETF');return;}const p=clone(CAL_PRESETS[Number(i)]);state.holdings.push(p);renderHoldings();render();save(true);toast('已新增 '+p.code+' '+p.name);};
+ el('addCustom').onclick=()=>{state.holdings.push({code:'自訂',name:'新 ETF',value:100000,yld:5.0,freq:4,months:[1,4,7,10],basis:50});renderHoldings();render();save(true);};
+ el('rows').addEventListener('input',(e)=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined)return;const i=Number(t.dataset.i),f=t.dataset.f;if(typeof state.holdings[i]!=='object')return;
+  if(f==='code'||f==='name')state.holdings[i][f]=t.value; else state.holdings[i][f]=Number(t.value)||0; render();save(true);});
+ el('rows').addEventListener('click',(e)=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.del!==undefined){const i=Number(t.dataset.del);state.holdings.splice(i,1);renderHoldings();render();save(true);return;}
+  if(t.classList&&t.classList.contains('mchip')){const i=Number(t.dataset.idx),m=Number(t.dataset.m);const h=state.holdings[i];if(!h)return;
+   let ms=(h.months||[]).map(Number); if(ms.indexOf(m)>=0) ms=ms.filter(x=>x!==m); else ms.push(m); ms.sort((a,b)=>a-b); h.months=ms; t.classList.toggle('on'); render(); save(true);}
+ });
+ el('chkList').addEventListener('change',(e)=>{const t=e.target;if(t.dataset&&t.dataset.c!==undefined){state.checks[Number(t.dataset.c)]=!!t.checked;renderChecks();save(true);}});
+ el('chkReset').onclick=()=>{state.checks=new Array(CAL_CHECKS.length).fill(false);renderChecks();save(true);toast('已清空勾選');};
+ el('save').onclick=()=>save(false);
+ el('reset').onclick=()=>{state.holdings=clone(CAL_DEFAULT_HOLDINGS);state.checks=new Array(CAL_CHECKS.length).fill(false);try{localStorage.removeItem(KEY);}catch(e){} renderHoldings();renderChecks();render();toast('已重設為範例資料');};
+ el('print').onclick=()=>window.print();
+ fillPresets(); load(); renderHoldings(); renderChecks(); render();
+ window.__cal={calcAll:calCalcAll, state:state, getHoldings:()=>state.holdings, setHoldings:(h)=>{state.holdings=h;renderHoldings();render();}, render:render};
+})();
+</script>
+</body>
+</html>
