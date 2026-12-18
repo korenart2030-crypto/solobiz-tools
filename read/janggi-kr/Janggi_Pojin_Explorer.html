@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="귀마·원앙마·양귀마·면상 등 여덟 가지 장기 진형과 전법을 9×10 반상에서 한 수씩 확인하는 오프라인 탐색기. Next/Prev/Flip.">
+<title>4대 포진 탐색기 ｜ 2027 한국 장기 실전 마스터 키트</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FCFAF3;color:#141A17;
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ font-size:16px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 60px}
+header{background:linear-gradient(155deg,#0A1512,#16241F 60%,#2F4A3E);color:#F8F1E2;
+ border-radius:16px;padding:18px 18px 14px;margin-bottom:14px}
+header .k{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-size:21px;margin:6px 0 4px;line-height:1.3;font-weight:900}
+header p{margin:0;font-size:13px;color:#DDD3BE}
+header .dev{font-size:11px;color:#E7C89A;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+header .pr{margin-top:6px;font-size:12px}
+header .pr s{opacity:.65}
+.panel{background:#FFFDF7;border:1px solid #DCD3BE;border-radius:14px;padding:12px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:1px solid #DCD3BE;background:#fff;
+ color:#2E3A34;border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button.on{background:#16241F;color:#FBF6EA;border-color:#16241F}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.boardbox{flex:1 1 300px;min-width:0}
+svg.board{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;max-width:430px;margin:0 auto}
+.side{flex:1 1 240px;min-width:0}
+h2{font-size:17px;margin:0 0 6px;color:#16241F}
+h3{font-size:14px;margin:14px 0 6px;color:#24473C;border-left:4px solid #9A6E22;padding-left:8px}
+.msg{border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.65;margin:8px 0}
+.msg.ok{background:#E4F0EC;border-left:4px solid #1D6B63}
+.msg.ng{background:#F8E4DE;border-left:4px solid #A32A1C}
+.msg.info{background:#F5E6CB;border-left:4px solid #9A6E22}
+.meta{font-size:12px;color:#6B6558}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#16241F;color:#FBF6EA;border-radius:5px;
+ padding:1px 7px;margin-right:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns button{font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;
+ border:1px solid #DCD3BE;background:#fff;color:#16241F}
+.btns button.primary{background:#16241F;color:#FBF6EA;border-color:#16241F}
+.btns button:disabled{opacity:.4;cursor:default}
+.stat{font-size:12px;color:#6B6558;margin-top:8px}
+ul.pts{margin:6px 0;padding-left:18px;font-size:13px}
+ul.pts li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;border:1px solid #DCD3BE;background:#fff;border-radius:8px;
+ padding:5px 9px;cursor:pointer}
+.chips button.on{background:#9A6E22;color:#fff;border-color:#9A6E22}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.steps button{font:inherit;font-size:11.5px;border:1px solid #DCD3BE;background:#fff;border-radius:6px;
+ padding:3px 6px;cursor:pointer;min-width:28px}
+.steps button.on{background:#16241F;color:#FBF6EA;border-color:#16241F}
+footer{font-size:11.5px;color:#6B6558;text-align:center;line-height:1.8;padding:14px 0;border-top:1px solid #DCD3BE}
+@media(min-width:768px){header h1{font-size:24px}.wrap{padding:18px 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="k">JANGGI · POJIN EXPLORER</div>
+  <h1>4대 포진 탐색기</h1>
+  <p>귀마 · 원앙마 · 양귀마 · 면상 — 여덟 가지 진형을 한 수씩 반상으로 확인합니다.</p>
+  <div class="pr"><s>정가 19,000원</s> → <b>4,900원</b> (74% OFF)</div>
+  <div class="dev">PC · 태블릿 · 스마트폰 반응형 · 인터넷 없이 열기 · ∞ 평생 소장 (라이프타임 열람) · 추가 결제 없음</div>
+</header>
+<div class="panel">
+  <div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:10px">
+    <div class="boardbox">
+      <svg class="board" id="board" viewBox="0 0 318 360" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="steps" id="steps"></div>
+      <div class="btns">
+        <button id="prev">‹ 이전 수</button>
+        <button id="next" class="primary">다음 수 ›</button>
+        <button id="flip">반상 뒤집기</button>
+      </div>
+    </div>
+    <div class="side">
+      <h2 id="ename">귀마</h2>
+      <div class="meta" id="ekana"></div>
+      <p id="elead" style="font-size:13.5px"></p>
+      <div id="ecap" class="msg info"></div>
+      <h3>장점</h3><ul class="pts" id="epoints"></ul>
+      <h3>약점</h3><ul class="pts" id="eweak"></ul>
+      <h3>대책</h3><ul class="pts" id="efix"></ul>
+      <div class="meta">← → 키로도 한 수씩 넘길 수 있습니다.</div>
+    </div>
+  </div>
+</div>
+
+<footer>2027 한국 장기 실전 마스터 키트 — 묘수풀이 30문항 트레이너 + 4대 포진 탐색기<br>© 2026 KORENART PRESS. 구매자 개인 열람용입니다. · PC · 태블릿 · 스마트폰 반응형 · ∞ 평생 소장 (라이프타임 열람)</footer>
+</div>
+<script>
+const GLYPH={c:{K:'楚',A:'士',R:'車',C:'包',H:'馬',E:'象',S:'卒'},
+             h:{K:'漢',A:'士',R:'車',C:'包',H:'馬',E:'象',S:'兵'}};
+const COLOR={c:'#1D6B63',h:'#A32A1C'};
+function parseFen(fen){
+  const [body,side]=fen.split(' ');
+  const board={};
+  body.split('|').forEach((row,ri)=>{
+    const r=10-ri;
+    row.split('/').forEach((cell,ci)=>{
+      if(cell==='.') return;
+      board[(ci+1)+','+r]={s:cell[0].toLowerCase(),k:cell[1]};
+    });
+  });
+  return {board:board,side:side};
+}
+function cloneState(st){const b={};for(const k in st.board)b[k]={s:st.board[k].s,k:st.board[k].k};return {board:b,side:st.side};}
+function inB(f,r){return f>=1&&f<=9&&r>=1&&r<=10;}
+function palaceRanks(s){return s==='c'?[1,2,3]:[8,9,10];}
+function inPalace(f,r,s){return f>=4&&f<=6&&palaceRanks(s).indexOf(r)>=0;}
+function diagLine(s){
+  const r0=s==='c'?1:8;
+  return [[[4,r0],[5,r0+1],[6,r0+2]],[[6,r0],[5,r0+1],[4,r0+2]]];
+}
+function diagNb(f,r,s){
+  const out=[];
+  diagLine(s).forEach(line=>{
+    for(let i=0;i<3;i++){const p=line[i];
+      if(p[0]===f&&p[1]===r){[[i-1],[i+1]].forEach(([j])=>{if(j>=0&&j<3)out.push(line[j]);});}
+    }
+  });
+  return out;
+}
+/* 선택한 기물이 갈 수 있는 칸 (표시용 — 실제 정답 판정은 데이터의 수와 대조) */
+function targets(st,f,r){
+  const p=st.board[f+','+r]; if(!p) return [];
+  const s=p.s,k=p.k,out=[];
+  const put=(a,b)=>{if(!inB(a,b))return false;const q=st.board[a+','+b];
+    if(q&&q.s===s)return false;out.push([a,b]);return true;};
+  if(k==='K'||k==='A'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{if(inPalace(f+df,r+dr,s))put(f+df,r+dr);});
+    diagNb(f,r,s).forEach(([a,b])=>{if(inPalace(a,b,s))put(a,b);});
+    return out;
+  }
+  if(k==='R'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{
+      let a=f+df,b=r+dr;
+      while(inB(a,b)){const q=st.board[a+','+b];
+        if(!q){out.push([a,b]);}else{if(q.s!==s)out.push([a,b]);break;}
+        a+=df;b+=dr;}
+    });
+    diagLine(s).forEach(line=>{
+      const idx=line.findIndex(p2=>p2[0]===f&&p2[1]===r);
+      if(idx<0)return;
+      [1,-1].forEach(stp=>{let j=idx+stp;
+        while(j>=0&&j<3){const c=line[j],q=st.board[c[0]+','+c[1]];
+          if(!q){out.push([c[0],c[1]]);}else{if(q.s!==s)out.push([c[0],c[1]]);break;}
+          j+=stp;}});
+    });
+    return out;
+  }
+  if(k==='C'){
+    const scan=(cells)=>{let screen=false;
+      for(const c of cells){const q=st.board[c[0]+','+c[1]];
+        if(!q){ if(screen) out.push([c[0],c[1]]); continue; }
+        if(!screen){ if(q.k==='C') return; screen=true; continue; }
+        if(q.s!==s&&q.k!=='C') out.push([c[0],c[1]]);
+        return;
+      }};
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{
+      const cells=[];let a=f+df,b=r+dr;
+      while(inB(a,b)){cells.push([a,b]);a+=df;b+=dr;}
+      scan(cells);
+    });
+    diagLine(s).forEach(line=>{
+      const idx=line.findIndex(p2=>p2[0]===f&&p2[1]===r);
+      if(idx<0)return;
+      [1,-1].forEach(stp=>{const cells=[];let j=idx+stp;
+        while(j>=0&&j<3){cells.push(line[j]);j+=stp;}
+        if(cells.length)scan(cells);});
+    });
+    return out;
+  }
+  if(k==='H'){
+    [[1,2],[-1,2],[1,-2],[-1,-2],[2,1],[2,-1],[-2,1],[-2,-1]].forEach(([df,dr])=>{
+      const lf=(Math.abs(df)===2)?f+(df>0?1:-1):f;
+      const lr=(Math.abs(dr)===2)?r+(dr>0?1:-1):r;
+      if(st.board[lf+','+lr])return;
+      put(f+df,r+dr);
+    });
+    return out;
+  }
+  if(k==='E'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([d0,e0])=>{
+      const p1f=f+d0,p1r=r+e0;
+      if(!inB(p1f,p1r)||st.board[p1f+','+p1r])return;
+      [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dd,ee])=>{
+        if(d0&&dd!==d0)return; if(e0&&ee!==e0)return;
+        const p2f=p1f+dd,p2r=p1r+ee, tf=p2f+dd,tr=p2r+ee;
+        if(!inB(tf,tr)||st.board[p2f+','+p2r])return;
+        put(tf,tr);
+      });
+    });
+    return out;
+  }
+  if(k==='S'){
+    const fwd=(s==='c')?1:-1;
+    put(f,r+fwd); put(f+1,r); put(f-1,r);
+    const enemy=(s==='c')?'h':'c';
+    if(inPalace(f,r,enemy)){
+      diagNb(f,r,enemy).forEach(([a,b])=>{ if((b-r)*fwd>0) put(a,b); });
+    }
+    return out;
+  }
+  return out;
+}
+function applyStep(st,step){
+  const s=cloneState(st);
+  const a=step.from, b=step.to;
+  delete s.board[a[0]+','+a[1]];
+  s.board[b[0]+','+b[1]]={s:step.side,k:(st.board[a[0]+','+a[1]]||{}).k};
+  s.side=(step.side==='c')?'h':'c';
+  return s;
+}
+const CELL=32,PADL=22,PADT=24,W=PADL+9*CELL+8,H=PADT+10*CELL+16;
+function renderBoard(el,st,opt){
+  opt=opt||{};
+  const s=[];
+  s.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#FBF6E8"/>');
+  s.push('<rect x="'+PADL+'" y="'+PADT+'" width="'+(9*CELL)+'" height="'+(10*CELL)+'" fill="#EBCB93"/>');
+  for(let i=0;i<10;i++){const x=PADL+i*CELL;
+    s.push('<line x1="'+x+'" y1="'+PADT+'" x2="'+x+'" y2="'+(PADT+10*CELL)+'" stroke="#4A3520" stroke-width="'+(i===0||i===9?2:1)+'"/>');}
+  for(let j=0;j<11;j++){const y=PADT+j*CELL;
+    s.push('<line x1="'+PADL+'" y1="'+y+'" x2="'+(PADL+9*CELL)+'" y2="'+y+'" stroke="#4A3520" stroke-width="'+(j===0||j===10?2:1)+'"/>');}
+  [1,8].forEach(r0=>{
+    const x1=PADL+3*CELL,x2=PADL+6*CELL,y1=PADT+(10-r0)*CELL,y2=PADT+(10-(r0+2))*CELL;
+    s.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#4A3520" stroke-width="1"/>');
+    s.push('<line x1="'+x2+'" y1="'+y1+'" x2="'+x1+'" y2="'+y2+'" stroke="#4A3520" stroke-width="1"/>');
+  });
+  for(let f=1;f<=9;f++) s.push('<text x="'+(PADL+(f-0.5)*CELL)+'" y="'+(PADT+10*CELL+13)+'" font-size="9" text-anchor="middle" fill="#6B573C" font-family="sans-serif">'+f+'</text>');
+  for(let r=1;r<=10;r++) s.push('<text x="'+(PADL-4)+'" y="'+(PADT+(10-r+0.5)*CELL+3)+'" font-size="8" text-anchor="end" fill="#6B573C" font-family="sans-serif">'+r+'</text>');
+  (opt.last||[]).forEach(sq=>{
+    s.push('<rect x="'+(PADL+(sq[0]-1)*CELL+1.5)+'" y="'+(PADT+(10-sq[1])*CELL+1.5)+'" width="'+(CELL-3)+'" height="'+(CELL-3)+'" fill="none" stroke="#1F6B5A" stroke-width="2.2"/>');
+  });
+  if(opt.sel){s.push('<rect x="'+(PADL+(opt.sel[0]-1)*CELL)+'" y="'+(PADT+(10-opt.sel[1])*CELL)+'" width="'+CELL+'" height="'+CELL+'" fill="#9A6E22" opacity=".25"/>');}
+  for(const key in st.board){
+    const f=+key.split(',')[0],r=+key.split(',')[1],p=st.board[key];
+    const cx=PADL+(f-0.5)*CELL, cy=PADT+(10-r+0.5)*CELL, w=CELL*0.84;
+    s.push('<rect x="'+(cx-w/2).toFixed(1)+'" y="'+(cy-w/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+w.toFixed(1)+'" rx="3" fill="'+(p.s==='c'?'#F7EBCE':'#FAE7DA')+'" stroke="'+COLOR[p.s]+'" stroke-width="1.2"/>');
+    s.push('<text x="'+cx.toFixed(1)+'" y="'+(cy+4.2).toFixed(1)+'" font-size="15" text-anchor="middle" fill="'+COLOR[p.s]+'" font-weight="700" font-family="\'Noto Serif KR\',serif">'+GLYPH[p.s][p.k]+'</text>');
+  }
+  (opt.targets||[]).forEach(t=>{
+    s.push('<circle cx="'+(PADL+t[0]*CELL-CELL/2)+'" cy="'+(PADT+(10-t[1])*CELL+CELL/2)+'" r="5.5" fill="#1D6B63" opacity=".55"/>');
+  });
+  el.innerHTML=s.join('');
+}
+
+const ENTRIES=[{"key": "gwima-vs-wonang", "name": "귀마 대 원앙마", "cat": "4대 포진 · 공방", "lead": "가장 많이 두는 귀마 포진과, 두 마가 서로를 지키는 원앙마의 맞대결입니다. 초는 마 하나로 궁성을 지키며 차의 길을 열고, 한은 두 마를 붙여 중앙을 단단히 잡습니다.", "points": ["귀마는 마 하나로 궁성의 귀를 지켜 수비 효율이 높다.", "원앙마는 두 마가 서로를 지켜 함부로 잡히지 않는다.", "귀마 쪽은 반대편 마를 공격에 쓰고, 원앙마 쪽은 중앙을 두텁게 쓴다."], "weak": ["귀마는 마가 없는 쪽 날개가 상대적으로 허전하다.", "원앙마는 두 마가 붙어 있어 서로의 길을 막기 쉽다."], "fix": ["귀마를 상대하려면 마가 없는 쪽 날개로 차와 졸을 붙인다.", "원앙마를 상대하려면 그 두 마의 멱을 졸로 막아 움직임을 묶는다."], "steps": [{"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/CH/CA/./CA/CE/CH/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "馬 3·1→4·3", "note": "초의 귀마. 마가 궁성의 귀(4·3)에 서면 궁의 옆과 중앙을 함께 지킨다."}, {"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "兵 5·7→4·7", "note": "한은 중앙 졸을 옆으로 비켜 두 번째 마의 자리를 만든다."}, {"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "馬 4·3→3·5", "note": "귀마가 한 칸 더 나가 상대 진영을 견제한다. 4·7 진입을 노린다."}, {"fen": "HR/./HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/HH/././././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "馬 2·10→3·8", "note": "한의 첫 번째 마가 궁성 앞으로 나온다."}, {"fen": "HR/./HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/HH/././././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "卒 5·4→5·5", "note": "중앙 졸을 올려 포의 다리를 만들고 차의 길을 튼다."}, {"fen": "HR/./HE/HA/./HA/HE/./HR|././././HK/./././.|./HC/HH/./././HH/HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "馬 8·10→7·8", "note": "한의 두 번째 마도 진출."}, {"fen": "HR/./HE/HA/./HA/HE/./HR|././././HK/./././.|./HC/HH/./././HH/HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/CR|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/. h", "ko": "車 9·1→9·3", "note": "초의 차가 9열을 타고 올라와 견제한다."}, {"fen": "HR/./HE/HA/./HA/HE/./HR|././././HK/./././.|./HC/HH/././././HC/.|HS/./HS/HS/HH/./HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/CR|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/. c", "ko": "馬 7·8→5·7", "note": "원앙마 완성. 두 마(3·8, 5·7)가 서로를 지킨다."}]}, {"key": "gwima-vs-yangwima", "name": "귀마 대 양귀마", "cat": "4대 포진 · 공격형", "lead": "양귀마는 두 마를 모두 궁성의 귀에 세우는 공격적인 진형입니다. 궁성 수비가 두꺼워지는 대신 중앙 졸이 상대 포에 노출되고, 수순이 까다롭습니다.", "points": ["양귀마는 궁성 양쪽 귀를 마가 지켜 수비가 두껍다.", "두 상이 가운데로 나가 차·포와 함께 공격에 가담할 수 있다.", "공격력이 좋아 선수(초)일 때 특히 강하다."], "weak": ["중앙에 선 졸이 상대 포에 잡히기 쉽다.", "수순이 길어 그 사이 상대가 먼저 공격해 올 수 있다."], "fix": ["양귀마를 상대하려면 중앙 졸을 포로 먼저 노린다.", "상대가 양귀마를 만드는 동안 차로 옆줄을 먼저 차지한다."], "steps": [{"fen": "HR/HE/HH/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/CH/CA/./CA/CH/CE/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HE/HH/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CH/CE/CR h", "ko": "馬 3·1→4·3", "note": "초의 첫 번째 마가 궁성 귀(4·3)로."}, {"fen": "HR/HE/./HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CH/CE/CR c", "ko": "馬 3·10→4·8", "note": "한의 첫 번째 마가 궁성 귀(4·8)로."}, {"fen": "HR/HE/./HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./CH/./CC/.|././././CK/./././.|CR/CE/./CA/./CA/./CE/CR h", "ko": "馬 7·1→6·3", "note": "초도 반대쪽 마를 귀에 붙여 균형을 맞춘다."}, {"fen": "HR/HE/./HA/./HA/./HE/HR|././././HK/./././.|./HC/./HH/./HH/./HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./CH/./CC/.|././././CK/./././.|CR/CE/./CA/./CA/./CE/CR c", "ko": "馬 7·10→6·8", "note": "한의 두 번째 마. 양귀마 완성 — 양쪽 귀를 두 마가 지킨다."}, {"fen": "HR/HE/./HA/./HA/./HE/HR|././././HK/./././.|./HC/./HH/./HH/./HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././CS/./././.|CS/./CS/./././CS/./CS|./CC/./CH/./CH/./CC/.|././././CK/./././.|CR/CE/./CA/./CA/./CE/CR h", "ko": "卒 5·4→5·5", "note": "중앙 졸을 올려 포의 다리를 만든다."}, {"fen": "HR/HE/./HA/./HA/./HE/HR|././././HK/./././.|./HC/./HH/./HH/./HC/.|HS/./HS/./././HS/./HS|././././HS/./././.|././././CS/./././.|CS/./CS/./././CS/./CS|./CC/./CH/./CH/./CC/.|././././CK/./././.|CR/CE/./CA/./CA/./CE/CR c", "ko": "兵 5·7→5·6", "note": "한의 중앙 졸이 내려와 포의 다리를 만든다."}]}, {"key": "gwima-vs-myeonsang", "name": "귀마 대 면상", "cat": "4대 포진 · 농포", "lead": "면상은 상을 궁성의 면(궁 바로 앞)에 세우는 진형입니다. 궁 앞을 상이 막아 주므로 두 포를 자유롭게 써서 상대 진영을 흔들 수 있습니다. 대신 상의 길이 막히면 가운데가 답답해집니다.", "points": ["면상은 궁 앞을 상이 막아 궁성이 단단하다.", "두 포를 자유롭게 써서 농포(교란) 공격을 하기 좋다.", "상이 궁성 앞줄을 지켜 상대 마의 진입을 늦춘다."], "weak": ["상의 길이 막히면 그 상이 제 구실을 못 한다.", "가운데가 답답해 차의 진입로가 좁다."], "fix": ["면상에는 포로 궁성 앞을 흔들어 상의 길을 막는다.", "상대 상의 멱(직선 한 칸·대각 첫 칸)에 졸을 두어 묶는다."], "steps": [{"fen": "HR/HE/HH/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/CH/CA/./CA/CE/CH/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HE/HH/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "馬 3·1→4·3", "note": "초의 귀마."}, {"fen": "HR/HE/./HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "馬 3·10→4·8", "note": "한은 마를 먼저 비켜 상의 길을 연다."}, {"fen": "HR/HE/./HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././CH/./././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "馬 4·3→3·5", "note": "초의 마가 나가 상대 진영을 견제한다."}, {"fen": "HR/HE/./HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "兵 5·7→4·7", "note": "한의 중앙 졸이 옆으로 비켜 자리를 만든다."}, {"fen": "HR/HE/./HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./HH/./././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "卒 5·4→5·5", "note": "초의 중앙 졸."}, {"fen": "HR/././HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./HH/HE/././HC/.|HS/./HS/HS/././HS/./HS|././././././././.|././CH/./CS/./././.|CS/./CS/./././CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "象 2·10→5·8", "note": "한의 상이 면(5·8)에 선다 — 면상 완성."}]}, {"key": "gwima-vs-gwima", "name": "귀마 대 귀마", "cat": "4대 포진 · 맞상", "lead": "양쪽이 같은 귀마 포진을 쓰는 가장 흔한 구도입니다. 서로 아는 진형이므로, 차이는 누가 먼저 차의 길을 열고 누가 먼저 상대 마의 진입을 막느냐에서 갈립니다.", "points": ["같은 진형이므로 초반 수순 싸움이 곧 우열이 된다.", "차를 먼저 진출시키는 쪽이 주도권을 잡는다.", "상대 마가 귀에 서면 그 멱을 졸로 막는 것이 기본 대응."], "weak": ["귀마끼리는 서로의 의도를 읽기 쉬워 결정타가 늦다.", "차의 길을 늦게 열면 그만큼 주도권을 준다."], "fix": ["상대보다 한 수 먼저 졸을 비켜 차의 길을 연다.", "상대 귀마의 멱(3·5, 5·3 근처)에 졸을 붙여 묶는다."], "steps": [{"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CE/CH/CA/./CA/CE/CH/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "馬 3·1→4·3", "note": "초의 귀마."}, {"fen": "HR/./HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/HH/././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "馬 2·10→3·8", "note": "한도 마를 올려 귀마 쪽으로 자리를 잡는다."}, {"fen": "HR/./HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/HH/././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/CS/.|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR h", "ko": "卒 9·4→8·4", "note": "초의 오른쪽 졸을 비켜 9열 차의 길을 연다."}, {"fen": "HR/./HE/././HA/HH/HE/HR|./././HA/HK/./././.|./HC/HH/././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/CS/.|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/CR c", "ko": "士 4·10→4·9", "note": "한의 사가 궁성 대각선을 지킨다."}, {"fen": "HR/./HE/././HA/HH/HE/HR|./././HA/HK/./././.|./HC/HH/././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././CR|CS/./CS/./CS/./CS/CS/.|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/. h", "ko": "車 9·1→9·5", "note": "초의 차가 9열을 타고 5행까지 올라온다."}, {"fen": "HR/./HE/././HA/HH/HE/HR|./././HA/HK/./././.|./HC/HH/././././HC/.|HS/./HS/./././HS/./HS|././././HS/./././.|././././././././CR|CS/./CS/./CS/./CS/CS/.|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/. c", "ko": "兵 5·7→5·6", "note": "한의 중앙 졸이 내려와 포의 다리를 만든다."}, {"fen": "HR/./HE/././HA/HH/HE/HR|./././HA/HK/./././.|./HC/HH/././././HC/.|HS/./HS/./././HS/./HS|././././HS/./././.|././CR/./././././.|CS/./CS/./CS/./CS/CS/.|./CC/./CH/./././CC/.|././././CK/./././.|CR/CE/./CA/./CA/CE/CH/. h", "ko": "車 9·5→3·5", "note": "초의 차가 5행을 가로질러 상대 진영을 견제한다."}]}, {"key": "cha-jinchul", "name": "좌진·우진 차 진출", "cat": "전법 · 차의 활용", "lead": "차는 13점입니다. 그 차를 뒷줄에 두고 두는 것은 13점을 쓰지 않는 것과 같습니다. 졸을 비켜 차의 길을 열고, 차를 3행이나 9행으로 진출시켜 상대 진영을 압박하는 전법입니다.", "points": ["차의 길을 여는 졸 한 수가 판 전체의 속도를 바꾼다.", "차는 5행(중앙 가로줄)에 서면 양쪽 진영을 동시에 압박한다.", "좌진(1열)과 우진(9열) 중 상대 궁이 있는 쪽을 고른다."], "weak": ["차가 너무 깊이 들어가면 되잡힐 수 있다.", "졸을 비키면 그 줄의 방어가 약해진다."], "fix": ["상대 차가 5행에 오면 내 차로 같은 줄을 막거나 포로 견제한다.", "차의 진입로에 마를 두어 사각을 만든다."], "steps": [{"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR h", "ko": "卒 1·4→2·4", "note": "왼쪽 졸을 옆으로 비켜 1열 차의 길을 연다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/HS/.|././././././././.|././././././././.|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "兵 9·7→8·7", "note": "한도 오른쪽 졸을 비켜 차의 길을 연다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/HS/.|././././././././.|CR/./././././././.|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|./CH/CE/CA/./CA/CH/CE/CR h", "ko": "車 1·1→1·5", "note": "초의 차가 1열을 타고 5행까지 올라온다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/.|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/HS/HR|././././././././.|CR/./././././././.|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|./CH/CE/CA/./CA/CH/CE/CR c", "ko": "車 9·10→9·7", "note": "한의 차가 9열을 타고 내려온다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/.|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/HS/HR|././././././././.|././././CR/./././.|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|./CH/CE/CA/./CA/CH/CE/CR h", "ko": "車 1·5→5·5", "note": "초의 차가 5행을 가로질러 중앙을 장악한다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/.|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/HS/.|././././././././.|././././CR/./././HR|./CS/CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|./CH/CE/CA/./CA/CH/CE/CR c", "ko": "車 9·7→9·5", "note": "한의 차도 5행으로 나와 맞선다."}]}, {"key": "po-neomgi", "name": "포 넘기 공격", "cat": "전법 · 포의 활용", "lead": "포는 기물 하나를 넘어야만 움직입니다. 그 성질을 이용해, 내 졸을 다리로 삼아 상대 진영 깊숙이 포를 보내는 전법입니다. 다리가 사라지면 포가 무력해지므로, 다리를 지키는 수가 함께 필요합니다.", "points": ["포는 다리 하나로 먼 곳까지 힘이 미친다.", "상대 졸을 다리로 쓰면 상대가 그 졸을 움직이기 어렵다.", "궁성 대각선으로는 모서리에서 가운데 기물을 넘어 반대 모서리로 건너간다."], "weak": ["다리가 사라지면 포는 한 수도 못 한다.", "포끼리 마주 보는 줄은 서로 통제할 수 없다."], "fix": ["상대 포의 다리를 졸로 끊거나, 다리째 잡는다.", "내 포를 상대 포와 같은 줄에 두지 않는다."], "steps": [{"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/././CS/CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR h", "ko": "卒 7·4→8·4", "note": "오른쪽 졸을 포의 앞 줄로 옮겨 다리를 만든다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./././HS/./HS/./HS|././HS/./././././.|././././././././.|CS/./CS/./CS/././CS/CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "兵 3·7→3·6", "note": "한도 졸을 내려 포의 다리를 만든다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./././HS/./HS/./HS|././HS/./././././.|./././././././CC/.|CS/./CS/./CS/././CS/CS|./CC/././././././.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR h", "ko": "包 8·3→8·5", "note": "초의 포가 졸(8·4)을 넘어 8·5까지 진출한다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./././HS/././HS/HS|././HS/./././././.|./././././././CC/.|CS/./CS/./CS/././CS/CS|./CC/././././././.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "兵 7·7→8·7", "note": "한의 졸이 옆으로 비켜 포의 다리가 된다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/./././././HC/.|HS/./././HS/././HS/HS|././HS/./././././.|././././CS/././CC/.|CS/./CS/././././CS/CS|./CC/././././././.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR h", "ko": "卒 5·4→5·5", "note": "초의 중앙 졸. 포의 다리를 두텁게 한다."}, {"fen": "HR/HH/HE/HA/./HA/HH/HE/HR|././././HK/./././.|./HC/././././././.|HS/./././HS/././HS/HS|././HS/././././HC/.|././././CS/././CC/.|CS/./CS/././././CS/CS|./CC/././././././.|././././CK/./././.|CR/CH/CE/CA/./CA/CH/CE/CR c", "ko": "包 8·8→8·6", "note": "한의 포가 졸(8·7)을 넘어 내려와 맞선다."}]}, {"key": "gungseong", "name": "궁성 수비", "cat": "전법 · 수비", "lead": "궁성 9개의 점을 어떻게 지키느냐가 종반의 생사를 가릅니다. 사로 대각선을 막고, 졸로 상대 마의 진입을 늦추고, 궁은 모서리로 몰리지 않게 두는 것이 기본입니다.", "points": ["사는 궁성 대각선을 막는 방패다.", "졸을 궁성 앞에 두면 상대 마의 진입로가 좁아진다.", "궁은 모서리보다 중앙 쪽이 안전하다(퇴로가 많다)."], "weak": ["사가 움직이면 그 순간 궁성 대각선이 열린다.", "졸을 너무 앞세우면 상대 포의 다리가 된다."], "fix": ["상대 궁성을 공격할 때는 사를 먼저 떼어 내는 수를 노린다.", "졸과 마로 대각선 퇴로를 막으면 외통이 빨라진다."], "steps": [{"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|././././CK/./././.|CR/CH/CE/CA/./CA/CE/CH/CR c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "HR/HH/HE/HA/./HA/HE/HH/HR|././././HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|./././CA/CK/./././.|CR/CH/CE/././CA/CE/CH/CR h", "ko": "士 4·1→4·2", "note": "사의 자리를 조정해 궁성 대각선을 지킨다."}, {"fen": "HR/HH/HE/././HA/HE/HH/HR|./././HA/HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/./CS/./CS/./CS|./CC/./././././CC/.|./././CA/CK/./././.|CR/CH/CE/././CA/CE/CH/CR c", "ko": "士 4·10→4·9", "note": "한의 사가 궁성 대각선을 지킨다."}, {"fen": "HR/HH/HE/././HA/HE/HH/HR|./././HA/HK/./././.|./HC/./././././HC/.|HS/./HS/./HS/./HS/./HS|././././././././.|././././././././.|CS/./CS/CS/././CS/./CS|./CC/./././././CC/.|./././CA/CK/./././.|CR/CH/CE/././CA/CE/CH/CR h", "ko": "卒 5·4→4·4", "note": "중앙 졸을 옆으로 옮겨 마의 진입로(4·4)를 막는다."}, {"fen": "HR/HH/HE/././HA/HE/HH/HR|./././HA/HK/./././.|./HC/./././././HC/.|HS/./HS/././HS/HS/./HS|././././././././.|././././././././.|CS/./CS/CS/././CS/./CS|./CC/./././././CC/.|./././CA/CK/./././.|CR/CH/CE/././CA/CE/CH/CR c", "ko": "兵 5·7→6·7", "note": "한의 졸이 내려와 6열을 지킨다."}, {"fen": "HR/HH/HE/././HA/HE/HH/HR|./././HA/HK/./././.|./HC/./././././HC/.|HS/./HS/././HS/HS/./HS|././././././././.|././././././././.|CS/./CS/CS/././CS/./CS|./CC/./././././CC/.|./././CA/././././.|CR/CH/CE/./CK/CA/CE/CH/CR h", "ko": "楚 5·2→5·1", "note": "궁을 뒷줄로 내려 공격선을 비킨다."}, {"fen": "HR/HH/HE/./HA/./HE/HH/HR|./././HA/HK/./././.|./HC/./././././HC/.|HS/./HS/././HS/HS/./HS|././././././././.|././././././././.|CS/./CS/CS/././CS/./CS|./CC/./././././CC/.|./././CA/././././.|CR/CH/CE/./CK/CA/CE/CH/CR c", "ko": "士 6·10→5·10", "note": "한의 사가 궁의 옆을 채운다."}]}, {"key": "bikjang", "name": "빅장·점수제 엔드게임", "cat": "종반 · 계산", "lead": "종반에 외통이 나지 않으면 남은 기물의 점수로 승부를 냅니다(점수제). 이때 빅장은 '지지 않겠다'는 선언이지만, 점수가 뒤진 쪽이 부르면 오히려 손해입니다. 아래 국면에서 초는 차 13점, 한은 마 5점과 졸 6점으로 17점입니다.", "points": ["점수는 차 13 · 포 7 · 마 5 · 상 3 · 사 3 · 졸 2, 한은 덤 1.5점.", "빅장은 무승부 또는 점수 판정으로 이어진다.", "점수가 앞선 쪽은 빅장을 피하고, 뒤진 쪽은 빅장을 노린다."], "weak": ["빅장을 남발하면 점수제에서 손해다.", "궁을 5열에 두면 상대 차의 장군선이 열린다."], "fix": ["차로 5열을 먼저 잡아 상대 궁의 빅장을 막는다.", "점수가 뒤졌다면 빅장보다 외통을 노리는 편이 낫다."], "steps": [{"fen": "././././././././.|././././HK/./././.|././././././././.|././././././././.|././././././././.|././././CR/./././.|././././././././.|././././././././.|././././././././.|././././CK/./././. c", "ko": "출발", "note": "여기서부터 수순을 봅니다."}, {"fen": "././././././././.|././././HK/./././.|././././././././.|././././././././.|././././././././.|./././CR/././././.|././././././././.|././././././././.|././././././././.|././././CK/./././. h", "ko": "車 5·5→4·5", "note": "차가 5열을 비켜 4열을 잡는다. 이 순간 두 궁이 5열에서 마주 본다 — 빅장."}, {"fen": "././././././././.|././././././././.|././././HK/./././.|././././././././.|././././././././.|./././CR/././././.|././././././././.|././././././././.|././././././././.|././././CK/./././. c", "ko": "漢 5·9→5·8", "note": "한이 빅장을 그대로 둔 채 궁을 한 칸 내린다. 빅장을 부르는 수."}, {"fen": "././././././././.|././././././././.|././././HK/./././.|././././././././.|././././././././.|././././CR/./././.|././././././././.|././././././././.|././././././././.|././././CK/./././. h", "ko": "車 4·5→5·5", "note": "초가 차를 5열에 다시 넣어 빅장을 푼다."}, {"fen": "././././././././.|././././././././.|./././HK/././././.|././././././././.|././././././././.|././././CR/./././.|././././././././.|././././././././.|././././././././.|././././CK/./././. c", "ko": "漢 5·8→4·8", "note": "한의 궁이 물러선다. 외통이 나지 않으면 남은 기물 점수로 승부가 난다."}]}];
+let ei=0, si=0, flip=false;
+function flipState(st){
+  const b={};
+  for(const k in st.board){
+    const f=+k.split(',')[0], r=+k.split(',')[1], p=st.board[k];
+    b[(10-f)+','+(11-r)]={s:p.s==='c'?'h':'c',k:p.k};
+  }
+  return {board:b,side:st.side==='c'?'h':'c'};
+}
+function draw(){
+  const e=ENTRIES[ei];
+  let st=parseFen(e.steps[si].fen);
+  if(flip) st=flipState(st);
+  renderBoard(document.getElementById('board'),st,{});
+  document.getElementById('ename').textContent=e.name;
+  document.getElementById('ekana').textContent=e.cat;
+  document.getElementById('elead').textContent=e.lead;
+  document.getElementById('ecap').innerHTML='<span class="pill">'+si+'수</span>'+e.steps[si].ko+' — '+(e.steps[si].note||'');
+  document.getElementById('epoints').innerHTML=e.points.map(p=>'<li>'+p+'</li>').join('');
+  document.getElementById('eweak').innerHTML=e.weak.map(p=>'<li>'+p+'</li>').join('');
+  document.getElementById('efix').innerHTML=e.fix.map(p=>'<li>'+p+'</li>').join('');
+  document.getElementById('prev').disabled=si===0;
+  document.getElementById('next').disabled=si>=e.steps.length-1;
+  const nb=document.getElementById('steps');
+  nb.innerHTML=e.steps.map((s,i)=>`<button data-i="${i}" class="${i===si?'on':''}">${i}</button>`).join('');
+  nb.querySelectorAll('button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;draw();});
+  document.getElementById('chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===ei));
+}
+document.getElementById('chips').innerHTML=ENTRIES.map((e,i)=>`<button data-i="${i}">${e.name}</button>`).join('');
+document.getElementById('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{ei=+b.dataset.i;si=0;draw();});
+document.getElementById('prev').onclick=()=>{if(si>0){si--;draw();}};
+document.getElementById('next').onclick=()=>{if(si<ENTRIES[ei].steps.length-1){si++;draw();}};
+document.getElementById('flip').onclick=()=>{flip=!flip;draw();};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){if(si<ENTRIES[ei].steps.length-1){si++;draw();}}
+  if(e.key==='ArrowLeft'){if(si>0){si--;draw();}}
+});
+draw();
+</script>
+</body></html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="KORENART PRESS">
+<meta name="description" content="장기 묘수풀이 30문(1수 외통 10 · 3수 외통 12 · 5수 외통 8)을 9×10 반상에서 직접 풀 수 있는 오프라인 트레이너. 정답이면 상대 응수가 자동 진행되고 정답률이 저장됩니다.">
+<title>장기 묘수 트레이너 ｜ 2027 한국 장기 실전 마스터 키트</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FCFAF3;color:#141A17;
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ font-size:16px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px 60px}
+header{background:linear-gradient(155deg,#0A1512,#16241F 60%,#2F4A3E);color:#F8F1E2;
+ border-radius:16px;padding:18px 18px 14px;margin-bottom:14px}
+header .k{font-size:11px;letter-spacing:.2em;color:#E4C68A;font-weight:700}
+header h1{font-size:21px;margin:6px 0 4px;line-height:1.3;font-weight:900}
+header p{margin:0;font-size:13px;color:#DDD3BE}
+header .dev{font-size:11px;color:#E7C89A;margin-top:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+header .pr{margin-top:6px;font-size:12px}
+header .pr s{opacity:.65}
+.panel{background:#FFFDF7;border:1px solid #DCD3BE;border-radius:14px;padding:12px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:1px solid #DCD3BE;background:#fff;
+ color:#2E3A34;border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button.on{background:#16241F;color:#FBF6EA;border-color:#16241F}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.boardbox{flex:1 1 300px;min-width:0}
+svg.board{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;max-width:430px;margin:0 auto}
+.side{flex:1 1 240px;min-width:0}
+h2{font-size:17px;margin:0 0 6px;color:#16241F}
+h3{font-size:14px;margin:14px 0 6px;color:#24473C;border-left:4px solid #9A6E22;padding-left:8px}
+.msg{border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.65;margin:8px 0}
+.msg.ok{background:#E4F0EC;border-left:4px solid #1D6B63}
+.msg.ng{background:#F8E4DE;border-left:4px solid #A32A1C}
+.msg.info{background:#F5E6CB;border-left:4px solid #9A6E22}
+.meta{font-size:12px;color:#6B6558}
+.pill{display:inline-block;font-size:11px;font-weight:700;background:#16241F;color:#FBF6EA;border-radius:5px;
+ padding:1px 7px;margin-right:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns button{font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;
+ border:1px solid #DCD3BE;background:#fff;color:#16241F}
+.btns button.primary{background:#16241F;color:#FBF6EA;border-color:#16241F}
+.btns button:disabled{opacity:.4;cursor:default}
+.stat{font-size:12px;color:#6B6558;margin-top:8px}
+ul.pts{margin:6px 0;padding-left:18px;font-size:13px}
+ul.pts li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:12.5px;border:1px solid #DCD3BE;background:#fff;border-radius:8px;
+ padding:5px 9px;cursor:pointer}
+.chips button.on{background:#9A6E22;color:#fff;border-color:#9A6E22}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.steps button{font:inherit;font-size:11.5px;border:1px solid #DCD3BE;background:#fff;border-radius:6px;
+ padding:3px 6px;cursor:pointer;min-width:28px}
+.steps button.on{background:#16241F;color:#FBF6EA;border-color:#16241F}
+footer{font-size:11.5px;color:#6B6558;text-align:center;line-height:1.8;padding:14px 0;border-top:1px solid #DCD3BE}
+@media(min-width:768px){header h1{font-size:24px}.wrap{padding:18px 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="k">JANGGI · MYOSU TRAINER</div>
+  <h1>장기 묘수 트레이너</h1>
+  <p>1수 외통 10문 · 3수 외통 12문 · 5수 외통 8문 — 반상을 눌러 직접 두세요.</p>
+  <div class="pr"><s>정가 19,000원</s> → <b>4,900원</b> (74% OFF)</div>
+  <div class="dev">PC · 태블릿 · 스마트폰 반응형 · 인터넷 없이 열기 · ∞ 평생 소장 (라이프타임 열람) · 추가 결제 없음</div>
+</header>
+<div class="panel">
+  <div class="tabs" id="tabs"></div>
+  <div class="steps" id="nums"></div>
+  <div class="row">
+    <div class="boardbox">
+      <svg class="board" id="board" viewBox="0 0 318 360" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="side">
+      <h2 id="qtitle">문제</h2>
+      <div class="meta" id="qmeta"></div>
+      <div class="meta">문제 <span id="qnum"></span></div>
+      <div id="msg"></div>
+      <div class="btns">
+        <button id="hint">힌트</button>
+        <button id="show">해답 보기</button>
+        <button id="next" class="primary" disabled>다음 문제</button>
+        <button id="reset">기록 지우기</button>
+      </div>
+      <div class="stat" id="stat"></div>
+      <h3>사용법</h3>
+      <ul class="pts">
+        <li>내 기물(초, 청색)을 누르고 갈 곳을 누릅니다. 갈 수 있는 칸은 초록 점으로 표시됩니다.</li>
+        <li>정답이면 한(漢, 홍색)의 응수가 자동으로 진행됩니다.</li>
+        <li>틀리면 힌트가 나옵니다. 힌트를 읽고 다시 시도하세요.</li>
+        <li>푼 문제와 정답률은 이 브라우저에 저장되어 다음에 이어집니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>2027 한국 장기 실전 마스터 키트 — 묘수풀이 30문항 트레이너 + 4대 포진 탐색기<br>© 2026 KORENART PRESS. 구매자 개인 열람용입니다. · PC · 태블릿 · 스마트폰 반응형 · ∞ 평생 소장 (라이프타임 열람)</footer>
+</div>
+<script>
+const GLYPH={c:{K:'楚',A:'士',R:'車',C:'包',H:'馬',E:'象',S:'卒'},
+             h:{K:'漢',A:'士',R:'車',C:'包',H:'馬',E:'象',S:'兵'}};
+const COLOR={c:'#1D6B63',h:'#A32A1C'};
+function parseFen(fen){
+  const [body,side]=fen.split(' ');
+  const board={};
+  body.split('|').forEach((row,ri)=>{
+    const r=10-ri;
+    row.split('/').forEach((cell,ci)=>{
+      if(cell==='.') return;
+      board[(ci+1)+','+r]={s:cell[0].toLowerCase(),k:cell[1]};
+    });
+  });
+  return {board:board,side:side};
+}
+function cloneState(st){const b={};for(const k in st.board)b[k]={s:st.board[k].s,k:st.board[k].k};return {board:b,side:st.side};}
+function inB(f,r){return f>=1&&f<=9&&r>=1&&r<=10;}
+function palaceRanks(s){return s==='c'?[1,2,3]:[8,9,10];}
+function inPalace(f,r,s){return f>=4&&f<=6&&palaceRanks(s).indexOf(r)>=0;}
+function diagLine(s){
+  const r0=s==='c'?1:8;
+  return [[[4,r0],[5,r0+1],[6,r0+2]],[[6,r0],[5,r0+1],[4,r0+2]]];
+}
+function diagNb(f,r,s){
+  const out=[];
+  diagLine(s).forEach(line=>{
+    for(let i=0;i<3;i++){const p=line[i];
+      if(p[0]===f&&p[1]===r){[[i-1],[i+1]].forEach(([j])=>{if(j>=0&&j<3)out.push(line[j]);});}
+    }
+  });
+  return out;
+}
+/* 선택한 기물이 갈 수 있는 칸 (표시용 — 실제 정답 판정은 데이터의 수와 대조) */
+function targets(st,f,r){
+  const p=st.board[f+','+r]; if(!p) return [];
+  const s=p.s,k=p.k,out=[];
+  const put=(a,b)=>{if(!inB(a,b))return false;const q=st.board[a+','+b];
+    if(q&&q.s===s)return false;out.push([a,b]);return true;};
+  if(k==='K'||k==='A'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{if(inPalace(f+df,r+dr,s))put(f+df,r+dr);});
+    diagNb(f,r,s).forEach(([a,b])=>{if(inPalace(a,b,s))put(a,b);});
+    return out;
+  }
+  if(k==='R'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{
+      let a=f+df,b=r+dr;
+      while(inB(a,b)){const q=st.board[a+','+b];
+        if(!q){out.push([a,b]);}else{if(q.s!==s)out.push([a,b]);break;}
+        a+=df;b+=dr;}
+    });
+    diagLine(s).forEach(line=>{
+      const idx=line.findIndex(p2=>p2[0]===f&&p2[1]===r);
+      if(idx<0)return;
+      [1,-1].forEach(stp=>{let j=idx+stp;
+        while(j>=0&&j<3){const c=line[j],q=st.board[c[0]+','+c[1]];
+          if(!q){out.push([c[0],c[1]]);}else{if(q.s!==s)out.push([c[0],c[1]]);break;}
+          j+=stp;}});
+    });
+    return out;
+  }
+  if(k==='C'){
+    const scan=(cells)=>{let screen=false;
+      for(const c of cells){const q=st.board[c[0]+','+c[1]];
+        if(!q){ if(screen) out.push([c[0],c[1]]); continue; }
+        if(!screen){ if(q.k==='C') return; screen=true; continue; }
+        if(q.s!==s&&q.k!=='C') out.push([c[0],c[1]]);
+        return;
+      }};
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([df,dr])=>{
+      const cells=[];let a=f+df,b=r+dr;
+      while(inB(a,b)){cells.push([a,b]);a+=df;b+=dr;}
+      scan(cells);
+    });
+    diagLine(s).forEach(line=>{
+      const idx=line.findIndex(p2=>p2[0]===f&&p2[1]===r);
+      if(idx<0)return;
+      [1,-1].forEach(stp=>{const cells=[];let j=idx+stp;
+        while(j>=0&&j<3){cells.push(line[j]);j+=stp;}
+        if(cells.length)scan(cells);});
+    });
+    return out;
+  }
+  if(k==='H'){
+    [[1,2],[-1,2],[1,-2],[-1,-2],[2,1],[2,-1],[-2,1],[-2,-1]].forEach(([df,dr])=>{
+      const lf=(Math.abs(df)===2)?f+(df>0?1:-1):f;
+      const lr=(Math.abs(dr)===2)?r+(dr>0?1:-1):r;
+      if(st.board[lf+','+lr])return;
+      put(f+df,r+dr);
+    });
+    return out;
+  }
+  if(k==='E'){
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([d0,e0])=>{
+      const p1f=f+d0,p1r=r+e0;
+      if(!inB(p1f,p1r)||st.board[p1f+','+p1r])return;
+      [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dd,ee])=>{
+        if(d0&&dd!==d0)return; if(e0&&ee!==e0)return;
+        const p2f=p1f+dd,p2r=p1r+ee, tf=p2f+dd,tr=p2r+ee;
+        if(!inB(tf,tr)||st.board[p2f+','+p2r])return;
+        put(tf,tr);
+      });
+    });
+    return out;
+  }
+  if(k==='S'){
+    const fwd=(s==='c')?1:-1;
+    put(f,r+fwd); put(f+1,r); put(f-1,r);
+    const enemy=(s==='c')?'h':'c';
+    if(inPalace(f,r,enemy)){
+      diagNb(f,r,enemy).forEach(([a,b])=>{ if((b-r)*fwd>0) put(a,b); });
+    }
+    return out;
+  }
+  return out;
+}
+function applyStep(st,step){
+  const s=cloneState(st);
+  const a=step.from, b=step.to;
+  delete s.board[a[0]+','+a[1]];
+  s.board[b[0]+','+b[1]]={s:step.side,k:(st.board[a[0]+','+a[1]]||{}).k};
+  s.side=(step.side==='c')?'h':'c';
+  return s;
+}
+const CELL=32,PADL=22,PADT=24,W=PADL+9*CELL+8,H=PADT+10*CELL+16;
+function renderBoard(el,st,opt){
+  opt=opt||{};
+  const s=[];
+  s.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#FBF6E8"/>');
+  s.push('<rect x="'+PADL+'" y="'+PADT+'" width="'+(9*CELL)+'" height="'+(10*CELL)+'" fill="#EBCB93"/>');
+  for(let i=0;i<10;i++){const x=PADL+i*CELL;
+    s.push('<line x1="'+x+'" y1="'+PADT+'" x2="'+x+'" y2="'+(PADT+10*CELL)+'" stroke="#4A3520" stroke-width="'+(i===0||i===9?2:1)+'"/>');}
+  for(let j=0;j<11;j++){const y=PADT+j*CELL;
+    s.push('<line x1="'+PADL+'" y1="'+y+'" x2="'+(PADL+9*CELL)+'" y2="'+y+'" stroke="#4A3520" stroke-width="'+(j===0||j===10?2:1)+'"/>');}
+  [1,8].forEach(r0=>{
+    const x1=PADL+3*CELL,x2=PADL+6*CELL,y1=PADT+(10-r0)*CELL,y2=PADT+(10-(r0+2))*CELL;
+    s.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#4A3520" stroke-width="1"/>');
+    s.push('<line x1="'+x2+'" y1="'+y1+'" x2="'+x1+'" y2="'+y2+'" stroke="#4A3520" stroke-width="1"/>');
+  });
+  for(let f=1;f<=9;f++) s.push('<text x="'+(PADL+(f-0.5)*CELL)+'" y="'+(PADT+10*CELL+13)+'" font-size="9" text-anchor="middle" fill="#6B573C" font-family="sans-serif">'+f+'</text>');
+  for(let r=1;r<=10;r++) s.push('<text x="'+(PADL-4)+'" y="'+(PADT+(10-r+0.5)*CELL+3)+'" font-size="8" text-anchor="end" fill="#6B573C" font-family="sans-serif">'+r+'</text>');
+  (opt.last||[]).forEach(sq=>{
+    s.push('<rect x="'+(PADL+(sq[0]-1)*CELL+1.5)+'" y="'+(PADT+(10-sq[1])*CELL+1.5)+'" width="'+(CELL-3)+'" height="'+(CELL-3)+'" fill="none" stroke="#1F6B5A" stroke-width="2.2"/>');
+  });
+  if(opt.sel){s.push('<rect x="'+(PADL+(opt.sel[0]-1)*CELL)+'" y="'+(PADT+(10-opt.sel[1])*CELL)+'" width="'+CELL+'" height="'+CELL+'" fill="#9A6E22" opacity=".25"/>');}
+  for(const key in st.board){
+    const f=+key.split(',')[0],r=+key.split(',')[1],p=st.board[key];
+    const cx=PADL+(f-0.5)*CELL, cy=PADT+(10-r+0.5)*CELL, w=CELL*0.84;
+    s.push('<rect x="'+(cx-w/2).toFixed(1)+'" y="'+(cy-w/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+w.toFixed(1)+'" rx="3" fill="'+(p.s==='c'?'#F7EBCE':'#FAE7DA')+'" stroke="'+COLOR[p.s]+'" stroke-width="1.2"/>');
+    s.push('<text x="'+cx.toFixed(1)+'" y="'+(cy+4.2).toFixed(1)+'" font-size="15" text-anchor="middle" fill="'+COLOR[p.s]+'" font-weight="700" font-family="\'Noto Serif KR\',serif">'+GLYPH[p.s][p.k]+'</text>');
+  }
+  (opt.targets||[]).forEach(t=>{
+    s.push('<circle cx="'+(PADL+t[0]*CELL-CELL/2)+'" cy="'+(PADT+(10-t[1])*CELL+CELL/2)+'" r="5.5" fill="#1D6B63" opacity=".55"/>');
+  });
+  el.innerHTML=s.join('');
+}
+
+const PUZZLES=[{"id": 1, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "././././HK/./././.|././CR/HS/././././.|./././././CS/././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././././CK/././. c", "title": "차 한 수 외통", "hint": "첫 수는 차. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "車 3·9→3·10 한 수로 외통입니다. 차(車)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [3, 9], "to": [3, 10], "ko": "車 3·9→3·10"}]}, {"id": 2, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "././././CR/HS/././.|././CS/./././././.|./././HK/././HS/./.|././././././././.|./././././././CH/.|././././././././.|././././././././.|././././././././.|././././CK/./././.|././././././././. c", "title": "마 한 수 외통", "hint": "첫 수는 마. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "馬 8·6→6·7 한 수로 외통입니다. 마(馬)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [8, 6], "to": [6, 7], "ko": "馬 8·6→6·7"}]}, {"id": 3, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "././././././././.|././././././././.|././HE/./HA/HK/././.|././././CS/./././.|././././././././.|././././././././.|././././CR/./././.|././././././././.|./././CK/././././.|././././././././. c", "title": "졸 한 수 외통", "hint": "첫 수는 졸. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "卒 5·7→5·8× 한 수로 외통입니다. 졸(卒)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [5, 7], "to": [5, 8], "ko": "卒 5·7→5·8×"}]}, {"id": 4, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "././././././CH/./.|./././././HK/././.|./././HS/./HE/././CR|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././. c", "title": "차 한 수 외통", "hint": "첫 수는 차. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "車 9·8→6·8× 한 수로 외통입니다. 차(車)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [9, 8], "to": [6, 8], "ko": "車 9·8→6·8×"}]}, {"id": 5, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "./././././././CR/.|./././HS/./HK/././.|././HS/CS/././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././. c", "title": "졸 한 수 외통", "hint": "첫 수는 졸. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "卒 4·8→5·8 한 수로 외통입니다. 졸(卒)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [4, 8], "to": [5, 8], "ko": "卒 4·8→5·8"}]}, {"id": 6, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "./././HK/././././.|./././././CR/././.|././HA/./././././.|././././././././.|CR/./././././././.|././././././././.|././././././././.|././././././././.|./././././CK/././.|././././././././. c", "title": "차 한 수 외통", "hint": "첫 수는 차. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "車 1·6→1·10 한 수로 외통입니다. 차(車)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [1, 6], "to": [1, 10], "ko": "車 1·6→1·10"}]}, {"id": 7, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "./././././HS/././.|./././HA/././././.|./././HK/././././.|././././CH/./././.|././././././././.|././././././././.|././././CR/./././.|././././././././.|./././././CK/././.|././././././././. c", "title": "마 한 수 외통", "hint": "첫 수는 마. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "馬 5·7→3·6 한 수로 외통입니다. 마(馬)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [5, 7], "to": [3, 6], "ko": "馬 5·7→3·6"}]}, {"id": 8, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "./././CR/././././.|./././././HK/././.|././././././HS/./.|././././CS/./././.|././././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././.|././././././././. c", "title": "졸 한 수 외통", "hint": "첫 수는 졸. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "卒 5·7→5·8 한 수로 외통입니다. 졸(卒)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [5, 7], "to": [5, 8], "ko": "卒 5·7→5·8"}]}, {"id": 9, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "./././././HA/././.|./././CH/HA/./CR/./.|./././././HK/././.|././././././././.|././CR/./././././.|././././././././.|././././././././.|././././././././.|././././CK/./././.|././././././././. c", "title": "차 한 수 외통", "hint": "첫 수는 차. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "車 3·6→3·8 한 수로 외통입니다. 차(車)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [3, 6], "to": [3, 8], "ko": "車 3·6→3·8"}]}, {"id": 10, "group": 1, "depth": 1, "level": "초급", "label": "1수 외통", "fen": "././HA/./././././.|././././././././.|./././././HK/././.|././././CS/./././.|././././././././.|././././CC/./././.|././././././CR/./.|././././././././.|././././././././.|././././CK/./././. c", "title": "차 한 수 외통", "hint": "첫 수는 차. 궁이 빠져나갈 수 있는 칸을 모두 세고, 그 칸을 덮는 자리로 보내세요.", "explain": "車 7·4→6·4 한 수로 외통입니다. 차(車)의 움직임이 궁의 남은 퇴로를 모두 덮습니다. 장군을 피할 칸을 세어 보면 한 궁이 설 자리가 없습니다.", "steps": [{"side": "c", "from": [7, 4], "to": [6, 4], "ko": "車 7·4→6·4"}]}, {"id": 11, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././././././.|././././HS/./././.|././HS/././HK/././.|././CR/./././././.|./CR/././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././.|././././././././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 6열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 2·6→6·6 → 漢 6·8→5·8 → 車 3·7→3·8×. 첫 수 車 2·6→6·6로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 3·7→3·8×가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [2, 6], "to": [6, 6], "ko": "車 2·6→6·6"}, {"side": "h", "from": [6, 8], "to": [5, 8], "ko": "漢 6·8→5·8"}, {"side": "c", "from": [3, 7], "to": [3, 8], "ko": "車 3·7→3·8×"}]}, {"id": 12, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././././HS/./CR|./././HK/././././.|././././././././.|././././././././.|././././././././.|./CR/././././././.|././././././././.|././././././././.|./././././CK/././.|././././././././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 2열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 2·5→2·9 → 漢 4·9→4·10 → 車 9·10→7·10×. 첫 수 車 2·5→2·9로 궁의 옆길을 막으면 응수는 2가지이지만 모두 이 길로 이어집니다. 마지막 車 9·10→7·10×가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [2, 5], "to": [2, 9], "ko": "車 2·5→2·9"}, {"side": "h", "from": [4, 9], "to": [4, 10], "ko": "漢 4·9→4·10"}, {"side": "c", "from": [9, 10], "to": [7, 10], "ko": "車 9·10→7·10×"}]}, {"id": 13, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "./././././HK/././.|././HS/./././././.|././HS/./././././.|././././././././CR|./././././././CH/.|././././././././.|././././././././.|././././././././.|./././././CA/././.|./././././CK/././. c", "title": "마로 여는 3수 외통", "hint": "첫 수는 마(馬). 7열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 8·6→7·8 → 漢 6·10→5·10 → 車 9·7→9·10. 첫 수 馬 8·6→7·8로 궁의 옆길을 막으면 응수는 2가지이지만 모두 이 길로 이어집니다. 마지막 車 9·7→9·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [8, 6], "to": [7, 8], "ko": "馬 8·6→7·8"}, {"side": "h", "from": [6, 10], "to": [5, 10], "ko": "漢 6·10→5·10"}, {"side": "c", "from": [9, 7], "to": [9, 10], "ko": "車 9·7→9·10"}]}, {"id": 14, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././././././.|./././././HK/././.|././././HS/./././.|././././././././.|./././././CH/././.|././././././././.|./././././CR/././.|././././CK/./././.|././././././././.|././././././././. c", "title": "마로 여는 3수 외통", "hint": "첫 수는 마(馬). 4열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 6·6→4·7 → 兵 5·8→6·8 → 車 6·4→6·8×. 첫 수 馬 6·6→4·7로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 6·4→6·8×가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [6, 6], "to": [4, 7], "ko": "馬 6·6→4·7"}, {"side": "h", "from": [5, 8], "to": [6, 8], "ko": "兵 5·8→6·8"}, {"side": "c", "from": [6, 4], "to": [6, 8], "ko": "車 6·4→6·8×"}]}, {"id": 15, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././././././.|./././HA/HK/./././.|././././././././.|././././././././.|./CR/././././././.|././././././././.|./././CR/././././.|././././././././.|././././././././.|./././././CK/././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 5열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 4·4→5·4 → 漢 5·9→6·9 → 車 2·6→6·6. 첫 수 車 4·4→5·4로 궁의 옆길을 막으면 응수는 5가지이지만 모두 이 길로 이어집니다. 마지막 車 2·6→6·6가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [4, 4], "to": [5, 4], "ko": "車 4·4→5·4"}, {"side": "h", "from": [5, 9], "to": [6, 9], "ko": "漢 5·9→6·9"}, {"side": "c", "from": [2, 6], "to": [6, 6], "ko": "車 2·6→6·6"}]}, {"id": 16, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "./././HK/././HS/./.|././././HA/./././.|CR/./././././././.|././././././././.|././././././././.|././././././././CR|././././CR/./././.|././././././././.|./././././CK/././.|././././././././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 4열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 9·5→4·5 → 漢 4·10→5·10 → 車 1·8→1·10. 첫 수 車 9·5→4·5로 궁의 옆길을 막으면 응수는 3가지이지만 모두 이 길로 이어집니다. 마지막 車 1·8→1·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [9, 5], "to": [4, 5], "ko": "車 9·5→4·5"}, {"side": "h", "from": [4, 10], "to": [5, 10], "ko": "漢 4·10→5·10"}, {"side": "c", "from": [1, 8], "to": [1, 10], "ko": "車 1·8→1·10"}]}, {"id": 17, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././HK/./HA/./.|././HS/./././././.|././././././././.|./././CR/././././.|././././././././.|././././././././.|././././././CR/./.|././././././././.|././././././././.|./././././CK/././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 5열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 7·4→5·4 → 漢 5·10→6·10 → 車 4·7→6·7. 첫 수 車 7·4→5·4로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 4·7→6·7가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [7, 4], "to": [5, 4], "ko": "車 7·4→5·4"}, {"side": "h", "from": [5, 10], "to": [6, 10], "ko": "漢 5·10→6·10"}, {"side": "c", "from": [4, 7], "to": [6, 7], "ko": "車 4·7→6·7"}]}, {"id": 18, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././././././.|./CH/././HK/HS/HE/./.|./././././././CH/.|././././././././.|././././././././.|././././././././.|CR/./././././././.|././././././././.|././././././././.|./././CK/././././. c", "title": "마로 여는 3수 외통", "hint": "첫 수는 마(馬). 7열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 8·8→7·10 → 漢 5·9→4·9 → 車 1·4→4·4. 첫 수 馬 8·8→7·10로 궁의 옆길을 막으면 응수는 5가지이지만 모두 이 길로 이어집니다. 마지막 車 1·4→4·4가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [8, 8], "to": [7, 10], "ko": "馬 8·8→7·10"}, {"side": "h", "from": [5, 9], "to": [4, 9], "ko": "漢 5·9→4·9"}, {"side": "c", "from": [1, 4], "to": [4, 4], "ko": "車 1·4→4·4"}]}, {"id": 19, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "CR/./././././././.|./././HK/././CS/./CR|./././HA/././HA/./.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././././CK/././. c", "title": "차로 여는 3수 외통", "hint": "첫 수는 차(車). 1열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 1·10→1·9 → 漢 4·9→4·10 → 車 9·9→9·10. 첫 수 車 1·10→1·9로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 9·9→9·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [1, 10], "to": [1, 9], "ko": "車 1·10→1·9"}, {"side": "h", "from": [4, 9], "to": [4, 10], "ko": "漢 4·9→4·10"}, {"side": "c", "from": [9, 9], "to": [9, 10], "ko": "車 9·9→9·10"}]}, {"id": 20, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././././HA/./././.|./CR/././././././.|./CH/./././HK/././.|././././././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././.|././././././././. c", "title": "마로 여는 3수 외통", "hint": "첫 수는 마(馬). 4열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 2·8→4·7 → 漢 6·8→5·8 → 車 2·9→2·8. 첫 수 馬 2·8→4·7로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 2·9→2·8가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [2, 8], "to": [4, 7], "ko": "馬 2·8→4·7"}, {"side": "h", "from": [6, 8], "to": [5, 8], "ko": "漢 6·8→5·8"}, {"side": "c", "from": [2, 9], "to": [2, 8], "ko": "車 2·9→2·8"}]}, {"id": 21, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "././CH/HS/./HK/././.|././././././././.|././././././././.|././CH/././CH/././.|./././././CR/././.|././././././././.|././././././././.|././././././././.|././././CK/./././.|././././././././. c", "title": "희생의 마 외통", "hint": "첫 수는 마(馬). 4열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 3·7→4·9 → 兵 4·10→4·9× → 馬 6·7→7·9. 첫 수 馬 3·7→4·9로 궁의 옆길을 막으면 응수는 3가지이지만 모두 이 길로 이어집니다. 마지막 馬 6·7→7·9가 마의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [3, 7], "to": [4, 9], "ko": "馬 3·7→4·9"}, {"side": "h", "from": [4, 10], "to": [4, 9], "ko": "兵 4·10→4·9×"}, {"side": "c", "from": [6, 7], "to": [7, 9], "ko": "馬 6·7→7·9"}]}, {"id": 22, "group": 3, "depth": 2, "level": "중급", "label": "3수 외통", "fen": "CC/././././HS/././.|././././HK/./././.|./CH/./././HS/././.|././././././././.|././././././././.|././././././CR/./.|././././././././.|././././././././.|././././././././.|./././CK/././././. c", "title": "마로 여는 3수 외통", "hint": "첫 수는 마(馬). 3열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 2·8→3·10 → 漢 5·9→6·9 → 車 7·5→7·9. 첫 수 馬 2·8→3·10로 궁의 옆길을 막으면 응수는 3가지이지만 모두 이 길로 이어집니다. 마지막 車 7·5→7·9가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [2, 8], "to": [3, 10], "ko": "馬 2·8→3·10"}, {"side": "h", "from": [5, 9], "to": [6, 9], "ko": "漢 5·9→6·9"}, {"side": "c", "from": [7, 5], "to": [7, 9], "ko": "車 7·5→7·9"}]}, {"id": 23, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "./././HK/././././.|././././././././.|./././HS/././HA/./.|././CH/./CH/./././CR|././././././././.|././././././././.|././././././././.|././././././././.|./././CK/././././.|././././././././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 9열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 9·7→9·10 → 漢 4·10→5·9 → 馬 5·7→7·8× → 漢 5·9→6·9 → 車 9·10→6·10. 첫 수 車 9·7→9·10로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 9·10→6·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [9, 7], "to": [9, 10], "ko": "車 9·7→9·10"}, {"side": "h", "from": [4, 10], "to": [5, 9], "ko": "漢 4·10→5·9"}, {"side": "c", "from": [5, 7], "to": [7, 8], "ko": "馬 5·7→7·8×"}, {"side": "h", "from": [5, 9], "to": [6, 9], "ko": "漢 5·9→6·9"}, {"side": "c", "from": [9, 10], "to": [6, 10], "ko": "車 9·10→6·10"}]}, {"id": 24, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "././HS/./././././CC|./././././HK/././.|././././././././.|././././././././.|././././././CH/./.|././././CR/./././.|././././././././.|././././././././.|././././././././.|././././CK/./././. c", "title": "마의 3연격 5수 외통", "hint": "첫 수는 마(馬). 8열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 7·6→8·8 → 漢 6·9→6·10 → 馬 8·8→7·10 → 漢 6·10→6·9 → 車 5·5→6·5. 첫 수 馬 7·6→8·8로 궁의 옆길을 막으면 응수는 2가지이지만 모두 이 길로 이어집니다. 마지막 車 5·5→6·5가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [7, 6], "to": [8, 8], "ko": "馬 7·6→8·8"}, {"side": "h", "from": [6, 9], "to": [6, 10], "ko": "漢 6·9→6·10"}, {"side": "c", "from": [8, 8], "to": [7, 10], "ko": "馬 8·8→7·10"}, {"side": "h", "from": [6, 10], "to": [6, 9], "ko": "漢 6·10→6·9"}, {"side": "c", "from": [5, 5], "to": [6, 5], "ko": "車 5·5→6·5"}]}, {"id": 25, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "././././HS/./././.|./././././HK/././.|././././././HA/./.|././././././././.|././././CH/./CR/./.|././././././././.|././././././././CR|././././././././.|././././CK/./././.|././././././././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 9열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 9·4→9·9 → 漢 6·9→6·10 → 車 7·6→6·6 → 士 7·8→6·8 → 車 6·6→6·8×. 첫 수 車 9·4→9·9로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 6·6→6·8×가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [9, 4], "to": [9, 9], "ko": "車 9·4→9·9"}, {"side": "h", "from": [6, 9], "to": [6, 10], "ko": "漢 6·9→6·10"}, {"side": "c", "from": [7, 6], "to": [6, 6], "ko": "車 7·6→6·6"}, {"side": "h", "from": [7, 8], "to": [6, 8], "ko": "士 7·8→6·8"}, {"side": "c", "from": [6, 6], "to": [6, 8], "ko": "車 6·6→6·8×"}]}, {"id": 26, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "././././././././CR|././HS/./HK/./././.|./././././HA/././.|././././././././.|CR/CR/././././././.|././././././././.|././././././././.|././././././././.|././././././././.|././././CK/./././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 5열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 2·6→5·6 → 漢 5·9→6·9 → 車 9·10→9·9 → 漢 6·9→6·10 → 車 1·6→1·10. 첫 수 車 2·6→5·6로 궁의 옆길을 막으면 응수는 4가지이지만 모두 이 길로 이어집니다. 마지막 車 1·6→1·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [2, 6], "to": [5, 6], "ko": "車 2·6→5·6"}, {"side": "h", "from": [5, 9], "to": [6, 9], "ko": "漢 5·9→6·9"}, {"side": "c", "from": [9, 10], "to": [9, 9], "ko": "車 9·10→9·9"}, {"side": "h", "from": [6, 9], "to": [6, 10], "ko": "漢 6·9→6·10"}, {"side": "c", "from": [1, 6], "to": [1, 10], "ko": "車 1·6→1·10"}]}, {"id": 27, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "./././HK/./HS/./CR/.|././././././././.|./././HA/././CR/./.|././././././././.|././././././././.|./././././CR/././.|././././././././.|././././././././.|././././././././.|./././CK/././././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 6열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 8·10→6·10× → 漢 4·10→4·9 → 車 6·10→6·9 → 士 4·8→5·9 → 車 6·5→4·5. 첫 수 車 8·10→6·10×로 궁의 옆길을 막으면 응수는 2가지이지만 모두 이 길로 이어집니다. 마지막 車 6·5→4·5가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [8, 10], "to": [6, 10], "ko": "車 8·10→6·10×"}, {"side": "h", "from": [4, 10], "to": [4, 9], "ko": "漢 4·10→4·9"}, {"side": "c", "from": [6, 10], "to": [6, 9], "ko": "車 6·10→6·9"}, {"side": "h", "from": [4, 8], "to": [5, 9], "ko": "士 4·8→5·9"}, {"side": "c", "from": [6, 5], "to": [4, 5], "ko": "車 6·5→4·5"}]}, {"id": 28, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "CR/./././././HA/./.|././././././././.|././HS/././HK/././.|././CR/./././././.|././././././././.|././././././././.|././././././././.|././././././././.|./././CA/././././.|./././CK/././././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 3열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 3·7→3·8× → 漢 6·8→6·9 → 車 1·10→1·9 → 漢 6·9→6·10 → 車 3·8→3·10. 첫 수 車 3·7→3·8×로 궁의 옆길을 막으면 응수는 2가지이지만 모두 이 길로 이어집니다. 마지막 車 3·8→3·10가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [3, 7], "to": [3, 8], "ko": "車 3·7→3·8×"}, {"side": "h", "from": [6, 8], "to": [6, 9], "ko": "漢 6·8→6·9"}, {"side": "c", "from": [1, 10], "to": [1, 9], "ko": "車 1·10→1·9"}, {"side": "h", "from": [6, 9], "to": [6, 10], "ko": "漢 6·9→6·10"}, {"side": "c", "from": [3, 8], "to": [3, 10], "ko": "車 3·8→3·10"}]}, {"id": 29, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "./././././HK/././.|././HS/./HA/./././.|././././././././.|././CR/./././././.|././CR/./././././.|././././././././CR|././././././././.|././././././././.|./././CK/././././.|././././././././. c", "title": "차의 3연격 5수 외통", "hint": "첫 수는 차(車). 9열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 車 9·5→9·10 → 漢 6·10→6·9 → 車 3·7→6·7 → 士 5·9→6·8 → 車 3·6→3·9×. 첫 수 車 9·5→9·10로 궁의 옆길을 막으면 응수가 하나로 강제됩니다. 마지막 車 3·6→3·9×가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [9, 5], "to": [9, 10], "ko": "車 9·5→9·10"}, {"side": "h", "from": [6, 10], "to": [6, 9], "ko": "漢 6·10→6·9"}, {"side": "c", "from": [3, 7], "to": [6, 7], "ko": "車 3·7→6·7"}, {"side": "h", "from": [5, 9], "to": [6, 8], "ko": "士 5·9→6·8"}, {"side": "c", "from": [3, 6], "to": [3, 9], "ko": "車 3·6→3·9×"}]}, {"id": 30, "group": 5, "depth": 3, "level": "고급", "label": "5수 외통", "fen": "./././HK/././././.|CC/./././././././.|././HA/./././././.|././CH/./././././.|././././././././.|././././././././.|././././././CR/./.|././././././././.|./././././CK/././.|././././././././. c", "title": "마의 3연격 5수 외통", "hint": "첫 수는 마(馬). 5열 쪽에서 궁의 퇴로를 좁히는 수를 찾아보세요.", "explain": "수순은 馬 3·7→5·8 → 漢 4·10→5·10 → 馬 5·8→3·9 → 漢 5·10→6·10 → 車 7·4→6·4. 첫 수 馬 3·7→5·8로 궁의 옆길을 막으면 응수는 3가지이지만 모두 이 길로 이어집니다. 마지막 車 7·4→6·4가 차의 힘으로 궁을 완전히 가둡니다.", "steps": [{"side": "c", "from": [3, 7], "to": [5, 8], "ko": "馬 3·7→5·8"}, {"side": "h", "from": [4, 10], "to": [5, 10], "ko": "漢 4·10→5·10"}, {"side": "c", "from": [5, 8], "to": [3, 9], "ko": "馬 5·8→3·9"}, {"side": "h", "from": [5, 10], "to": [6, 10], "ko": "漢 5·10→6·10"}, {"side": "c", "from": [7, 4], "to": [6, 4], "ko": "車 7·4→6·4"}]}];
+const KEY='janggi_kr_myosu_v1';
+let store={solved:{},tries:0,hits:0};
+try{const raw=localStorage.getItem(KEY); if(raw) store=Object.assign(store,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+let gi=0, qi=0;
+const GROUPS=[1,3,5];
+let st=null, stepIdx=0, sel=null, busy=false, done=false;
+function pool(){return PUZZLES.filter(p=>p.group===GROUPS[gi]);}
+function cur(){return pool()[qi];}
+function reset(){
+  st=parseFen(cur().fen); stepIdx=0; sel=null; busy=false; done=false;
+  document.getElementById('msg').innerHTML='<div class="msg info">반상에서 내 기물(초, 청색)을 누르고, 갈 곳을 누르세요. 초록 점이 갈 수 있는 칸입니다.</div>';
+  document.getElementById('next').disabled=true;
+  draw(); renderSide();
+}
+function draw(){
+  renderBoard(document.getElementById('board'),st,{last:null,sel:sel,targets:sel?targets(st,sel[0],sel[1]):null});
+}
+function renderSide(){
+  const p=cur();
+  document.getElementById('qtitle').textContent=`${p.level} ${p.id}번 — ${p.title}`;
+  document.getElementById('qmeta').textContent=`${p.label} · ${p.steps.filter(s=>s.side==='c').length}수로 외통`;
+  document.getElementById('qnum').textContent=`${qi+1} / ${pool().length}`;
+  const sol=store.solved[p.id]?' ✅ 정답 기록됨':'';
+  document.getElementById('stat').textContent=`푼 문제 ${Object.keys(store.solved).length}/30 · 정답률 ${store.tries?Math.round(store.hits/store.tries*100):0}%${sol}`;
+}
+function onBoard(ev){
+  if(busy||done) return;
+  const svg=document.getElementById('board');
+  const rect=svg.getBoundingClientRect();
+  const scale=rect.width/W;
+  const x=(ev.clientX-rect.left)/scale, y=(ev.clientY-rect.top)/scale;
+  const f=Math.ceil((x-PADL)/CELL), r=10-Math.floor((y-PADT)/CELL);
+  if(f<1||f>9||r<1||r>10) return;
+  handleTap(f,r);
+}
+function handleTap(f,r){
+  const p=st.board[f+','+r];
+  const exp=cur().steps[stepIdx];
+  if(!exp) return;
+  if(sel){
+    if(sel[0]===f&&sel[1]===r){ sel=null; draw(); return; }
+    const isTarget=targets(st,sel[0],sel[1]).some(t=>t[0]===f&&t[1]===r);
+    if(isTarget){ tryMove(sel,[f,r]); return; }
+  }
+  if(p&&p.s==='c'){ sel=[f,r]; draw(); return; }
+  sel=null; draw();
+}
+function tryMove(from,to){
+  const exp=cur().steps[stepIdx];
+  const okFrom=(exp.from[0]===from[0]&&exp.from[1]===from[1]);
+  const okTo=(exp.to[0]===to[0]&&exp.to[1]===to[1]);
+  if(!okFrom||!okTo){
+    store.tries++; save();
+    document.getElementById('msg').innerHTML='<div class="msg ng"><b>다시.</b> '+cur().hint+'</div>';
+    sel=null; draw(); renderSide(); return;
+  }
+  store.tries++; store.hits++; save();
+  playExpected();
+}
+function playExpected(){
+  const exp=cur().steps[stepIdx];
+  st=applyStep(st,exp); stepIdx++; sel=null;
+  draw();
+  const p=cur();
+  if(stepIdx>=p.steps.length){
+    done=true; store.solved[p.id]=true; save();
+    document.getElementById('msg').innerHTML='<div class="msg ok"><b>정답입니다.</b> '+p.explain+'</div>';
+    document.getElementById('next').disabled=false; renderSide(); return;
+  }
+  const nx=p.steps[stepIdx];
+  if(nx.side==='h'){
+    busy=true;
+    document.getElementById('msg').innerHTML='<div class="msg info">'+exp.ko+' — 한이 <b>'+nx.ko+'</b>로 응수합니다.</div>';
+    setTimeout(function(){
+      st=applyStep(st,nx); stepIdx++; busy=false; draw();
+      const p2=cur();
+      if(stepIdx>=p2.steps.length){
+        done=true; store.solved[p2.id]=true; save();
+        document.getElementById('msg').innerHTML='<div class="msg ok"><b>정답입니다.</b> '+p2.explain+'</div>';
+        document.getElementById('next').disabled=false; renderSide(); return;
+      }
+      document.getElementById('msg').innerHTML='<div class="msg info">'+exp.ko+' '+nx.ko+'. 이어서 장군을 걸어 보세요.</div>';
+      renderSide();
+    },540);
+    renderSide(); return;
+  }
+  document.getElementById('msg').innerHTML='<div class="msg info">'+exp.ko+' — 좋습니다. 계속하세요.</div>';
+  renderSide();
+}
+function buildTabs(){
+  const t=document.getElementById('tabs');
+  t.innerHTML=GROUPS.map((g,i)=>`<button data-g="${i}" class="${i===gi?'on':''}">${g===1?'초급 1수':(g===3?'중급 3수':'고급 5수')}</button>`).join('');
+  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{gi=+b.dataset.g;qi=0;buildTabs();buildNums();reset();});
+}
+function buildNums(){
+  const n=document.getElementById('nums'); const ps=pool();
+  n.innerHTML=ps.map((p,i)=>`<button data-i="${i}" class="${i===qi?'on':''}">${p.id}</button>`).join('');
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{qi=+b.dataset.i;buildNums();reset();});
+}
+document.getElementById('board').addEventListener('click',onBoard);
+document.getElementById('hint').onclick=()=>{
+  document.getElementById('msg').innerHTML='<div class="msg info"><b>힌트</b> '+cur().hint+'</div>';
+};
+document.getElementById('next').onclick=()=>{qi=(qi+1)%pool().length;buildNums();reset();};
+document.getElementById('reset').onclick=()=>{
+  if(confirm('기록을 지울까요? 푼 문제와 정답률이 초기화됩니다.')){store={solved:{},tries:0,hits:0};save();renderSide();}
+};
+document.getElementById('show').onclick=()=>{
+  const p=cur(); done=true;
+  document.getElementById('msg').innerHTML='<div class="msg info"><b>해답</b> '+p.steps.map(s=>s.ko).join(' → ')+'<br>'+p.explain+'</div>';
+  document.getElementById('next').disabled=false;
+};
+buildTabs(); buildNums(); reset();
+</script>
+</body></html>
