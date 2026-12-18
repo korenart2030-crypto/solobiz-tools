@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17372B">
+<title>시니어 사기 방어 카드 — 보이스피싱·스미싱 즉시 판정</title>
+<meta name="description" content="의심 전화·문자의 유형을 고르면 즉시 사기 여부와 할 일을 알려 줍니다. 문자를 붙여넣어 위험도를 검사하고, 112·1332·118 신고 번호와 60분 대응 순서를 큰 글씨로 확인하세요. 인터넷 없이 동작합니다.">
+<style>
+:root{
+ --paper:#FBF8F2; --panel:#FFFDF8; --ink:#1F2421; --ink2:#3C423E; --muted:#606659;
+ --rule:#D8D2C4; --deep:#1E4A38; --deep2:#2F6B4F; --amber:#B4761B; --amber2:#F3E3C6;
+ --sage:#4E7A61; --sage2:#E5EEE6; --danger:#A33A2A; --danger2:#F8E4DE; --warn:#B07616; --warn2:#FBF0D8;
+ --blue:#2C5476; --blue2:#E3EAF2; --shadow:0 2px 16px rgba(30,74,56,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.72;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#17372B,#1E4A38 58%,#2F6B4F);color:#FFF9EF;padding:1.1rem 1rem .9rem}
+header .k{font-size:.64em;letter-spacing:.2em;opacity:.85;font-weight:800}
+header h1{font-size:1.22em;margin:.32em 0 .2em;font-weight:900;line-height:1.32}
+header p{margin:0;font-size:.8em;color:#E6DBC8;line-height:1.6}
+.tabs{display:flex;gap:.3rem;padding:.5rem .7rem 0;background:var(--deep);position:sticky;top:0;z-index:30;
+ overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-size:.8em;font-weight:900;border:none;border-radius:12px 12px 0 0;padding:.6em .72em;
+ background:rgba(255,255,255,.15);color:#F4EADF;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--paper);color:var(--deep)}
+main{max-width:780px;margin:0 auto;padding:.9rem .85rem 5rem}
+.tab{display:none} .tab.on{display:block}
+h2{font-size:1.06em;color:var(--deep);margin:1.2em 0 .5em;border-bottom:3px solid var(--deep);padding-bottom:.32em}
+h3{font-size:.98em;color:#254A3A;margin:1.1em 0 .45em;padding-left:.55em;border-left:4px solid var(--amber)}
+p{margin:0 0 .7em}
+.small{font-size:.82em;color:var(--muted);line-height:1.66}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9em 1em;margin:.7em 0}
+.card.hl{border:2px solid var(--amber);box-shadow:var(--shadow)}
+.card.warn{border:2px solid var(--danger);background:var(--danger2)}
+.card.safe{border:2px solid var(--sage);background:var(--sage2)}
+.badge{display:inline-block;font-size:.76em;font-weight:900;padding:.18em .6em;border-radius:99px;
+ background:var(--amber2);color:#6B4410}
+.badge.t{background:var(--sage2);color:var(--deep)}
+.badge.d{background:#8C2F22;color:#FFF3EE}
+.badge.w{background:var(--warn2);color:var(--warn)}
+.row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:.3em;font-size:.84em;color:var(--muted);font-weight:800;flex:1 1 8em}
+input,select,textarea{font:inherit;font-size:1em;padding:.55em .6em;border:2px solid var(--rule);border-radius:12px;
+ background:var(--panel);color:var(--ink);min-width:0;font-weight:700}
+input[type=number]{width:100%}
+textarea{width:100%;min-height:8em;line-height:1.7;font-weight:400}
+button.primary{font:inherit;font-size:1em;font-weight:900;background:var(--deep);color:#FFFCF4;border:none;
+ border-radius:14px;padding:.85em 1.2em;cursor:pointer;min-height:58px}
+button.primary.warn{background:var(--danger)}
+button.ghost{font:inherit;font-size:.92em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:2px solid var(--rule);border-radius:14px;padding:.7em 1em;cursor:pointer;min-height:52px}
+button.ghost.on{background:var(--amber);color:#2A1B06;border-color:var(--amber)}
+.seg{display:flex;gap:.4em;flex-wrap:wrap;margin:.4em 0 .9em}
+.seg button{font:inherit;font-size:.9em;font-weight:800;background:var(--panel);color:var(--ink2);
+ border:2px solid var(--rule);border-radius:99px;padding:.55em .95em;cursor:pointer;min-height:50px}
+.seg button.on{background:var(--deep);color:#FFFCF4;border-color:var(--deep)}
+.typegrid{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:.6em 0 1em}
+@media(max-width:430px){ .typegrid{grid-template-columns:1fr} }
+.typebtn{font:inherit;text-align:left;background:var(--panel);border:2px solid var(--rule);border-radius:14px;
+ padding:.85em .9em;cursor:pointer;min-height:64px;display:flex;gap:.6em;align-items:center}
+.typebtn .n{font-size:1.02em;font-weight:900;color:var(--deep);line-height:1.35}
+.typebtn .s{display:block;font-size:.74em;color:var(--muted);font-weight:700;margin-top:.15em}
+.typebtn .em{font-size:1.3em;flex:0 0 auto}
+.typebtn.on{border-color:var(--danger);background:var(--danger2)}
+#judgeOut{scroll-margin-top:76px}
+.verdictbig{font-size:1.85em;font-weight:900;line-height:1.2;margin:.15em 0 .3em}
+.verdictbig.d{color:var(--danger)}
+.verdictbig.w{color:var(--warn)}
+.verdictbig.s{color:var(--deep)}
+.hotlines{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.7em 0}
+.hotlines a{display:flex;flex-direction:column;gap:.1em;text-decoration:none;background:var(--danger);color:#FFF6F1;
+ border-radius:14px;padding:.75em .85em;font-weight:900;min-height:64px;justify-content:center}
+.hotlines a.two{background:var(--deep)}
+.hotlines a.three{background:var(--blue)}
+.hotlines a.four{background:#5A5348}
+.hotlines a b{font-size:1.16em}
+.hotlines a span{font-size:.72em;opacity:.92;font-weight:700}
+.meter{height:16px;border-radius:99px;background:var(--rule);overflow:hidden;margin:.45em 0 .3em}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#4E7A61,#B4761B,#A33A2A)}
+.issue{border-left:6px solid var(--danger);background:var(--danger2);padding:.6em .8em;border-radius:0 10px 10px 0;
+ margin:.4em 0;font-size:.94em}
+.issue b{color:var(--danger)}
+.issue .w{font-size:.84em;color:#6B3B2E;font-weight:700}
+.sugg{white-space:pre-wrap;font-size:1em;line-height:1.8;background:var(--panel);border:2px solid var(--rule);
+ border-radius:14px;padding:.85em .95em;margin:.6em 0}
+table{width:100%;border-collapse:collapse;font-size:.84em;line-height:1.55}
+th{background:var(--deep);color:#FBF6EC;text-align:left;padding:.55em .5em;font-size:.94em;font-weight:800}
+td{border:1px solid var(--rule);padding:.45em .5em;vertical-align:top}
+td.b{font-weight:900;color:var(--deep);background:var(--amber2);white-space:nowrap}
+tr:nth-child(even) td{background:rgba(180,118,27,.06)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5em 0 1em}
+.steps{margin:.4em 0 .6em;padding-left:1.3em;font-size:.96em}
+.steps li{margin:.35em 0}
+.chip{display:inline-block;font-size:.74em;font-weight:900;padding:.16em .55em;border-radius:99px;margin:.1em .2em .1em 0}
+.chip.t{background:var(--sage2);color:var(--deep)}
+.chip.g{background:var(--rule);color:#4A4A42}
+.chip.w{background:var(--warn2);color:var(--warn)}
+.chip.d{background:#F0CFC7;color:#7A2A1E}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:.6em 0}
+.kpi div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:.6em .7em}
+.kpi b{display:block;font-size:1.06em;color:var(--deep)}
+.kpi span{font-size:.76em;color:var(--muted);font-weight:700}
+.bar{display:flex;align-items:flex-end;gap:.3em;height:120px;margin:.6em 0 .3em}
+.bar div{flex:1;background:var(--deep2);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.bar div span{position:absolute;top:-1.35em;left:0;right:0;text-align:center;font-size:.66em;font-weight:900;color:var(--deep)}
+.bar div em{position:absolute;bottom:-1.5em;left:0;right:0;text-align:center;font-size:.62em;font-weight:800;color:var(--muted);font-style:normal}
+.barlabel{font-size:.72em;color:var(--muted);font-weight:700;text-align:center;margin-top:1.5em}
+footer{text-align:center;font-size:.76em;color:var(--muted);padding:1.6em .8em 2.4em;line-height:1.9}
+@media print{
+ header,.tabs,footer,.noprint,.typegrid{display:none!important}
+ main{max-width:none;padding:0}
+ .tab{display:block!important}
+ body{font-size:12pt}
+ .card{break-inside:avoid}
+ .hotlines{display:none!important}
+}
+
+.scene{font-size:.98em;font-weight:800;color:#6B4410;line-height:1.55;margin:.2em 0 .5em}
+.why{font-size:.92em;background:rgba(128,128,128,.08);border-radius:10px;padding:.6em .75em;margin:.5em 0 .7em}
+.why b{color:var(--deep)}
+.signs{list-style:none;padding:0;margin:.3em 0 .6em}
+.signs li{font-size:.94em;padding:.4em .6em;background:var(--danger2);border-radius:10px;margin:.3em 0}
+.acts{list-style:none;counter-reset:a;padding:0;margin:.3em 0 .8em}
+.acts li{counter-increment:a;font-size:.96em;padding:.5em .6em .5em 2.2em;position:relative;border-bottom:1px dashed var(--rule);line-height:1.6}
+.acts li::before{content:counter(a);position:absolute;left:.55em;top:.5em;width:1.4em;height:1.4em;border-radius:50%;
+ background:var(--deep);color:#FFFCF4;font-size:.8em;font-weight:900;display:flex;align-items:center;justify-content:center}
+.rules{display:grid;grid-template-columns:1fr;gap:.55em}
+@media(min-width:620px){ .rules{grid-template-columns:1fr 1fr} }
+.rule{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:.75em .85em}
+.rule b{display:block;font-size:1em;color:var(--deep);margin-bottom:.2em}
+.rule span{font-size:.86em;color:var(--ink2);line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">SENIOR SCAM GUARD · 30초 판정</div>
+  <h1>이 전화, 이 문자 — 사기인가요?</h1>
+  <p>유형을 고르면 바로 판정합니다. 문자는 붙여넣어 검사할 수 있습니다. 인터넷 없이 동작합니다.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-tab="type">유형 판정</button>
+  <button data-tab="text">문자 검사</button>
+  <button data-tab="now">지금 할 일</button>
+  <button data-tab="rules">6규칙</button>
+  <button data-tab="about">안내</button>
+</div>
+<main>
+  <section class="tab on" id="tab-type">
+    <p class="small">지금 받은 전화·문자와 가장 비슷한 것을 누르세요. 정확히 같지 않아도 됩니다.</p>
+    <div class="typegrid" id="typeGrid"></div>
+    <h2 id="judgeHead" style="margin-top:.8em">판정 결과</h2>
+    <div id="judgeOut"></div>
+  </section>
+
+  <section class="tab" id="tab-text">
+    <p class="small">받은 문자 내용을 그대로 붙여넣으세요. 링크가 있어도 누르지 말고, 글자만 복사해 붙여넣으면 됩니다.</p>
+    <textarea id="chkText" placeholder="예) [택배] 주소 불일치로 배송이 보류되었습니다. 4,000원 결제 후 재배송됩니다. ▶ bit.ly/abcd"></textarea>
+    <div class="row" style="margin:.6em 0">
+      <button class="primary" id="btnCheck">검사하기</button>
+      <button class="ghost" id="btnClear">지우기</button>
+    </div>
+    <div id="checkOut"></div>
+  </section>
+
+  <section class="tab" id="tab-now">
+    <h2>이미 송금했다면 — 60분</h2>
+    <div class="card warn">
+      <p style="margin:0"><b>순서를 바꾸지 마세요.</b> 112에 전화해 지급정지를 신청하고, 은행 고객센터에 같은 요청을 합니다.
+      3영업일 안에 피해구제 신청서를 내지 않으면 지급정지가 풀릴 수 있습니다.</p>
+    </div>
+    <ol class="steps">
+      <li><b>즉시 112</b> — "보이스피싱으로 송금했습니다. 지급정지 신청합니다." 계좌·금액·시간을 말합니다.</li>
+      <li><b>은행 고객센터</b> — 보낸 은행과 받은 은행 양쪽에 지급정지를 요청합니다.</li>
+      <li><b>1332 금감원</b> — 피해 상담·환급 절차 (평일 낮).</li>
+      <li><b>경찰서 방문</b> — 사건사고사실확인원 발급.</li>
+      <li><b>3영업일 안에</b> — 피해구제 신청서를 은행에 제출.</li>
+    </ol>
+    <h2>앱을 설치했다면</h2>
+    <ol class="steps">
+      <li>휴대폰을 <b>비행기 모드</b>로 바꿉니다.</li>
+      <li><b>다른 사람 전화</b>로 112에 신고합니다.</li>
+      <li>통신사 대리점·서비스센터에서 악성앱 점검·초기화.</li>
+      <li>금융앱 비밀번호 변경, 공동인증서는 PC에서 재발급.</li>
+      <li>엠세이퍼(msafer.or.kr)에서 명의도용 조회·가입제한.</li>
+    </ol>
+    <div class="hotlines">
+      <a href="tel:112"><b>112</b><span>경찰 · 지급정지</span></a>
+      <a class="two" href="tel:1332"><b>1332</b><span>금융감독원</span></a>
+      <a class="three" href="tel:118"><b>118</b><span>문자·해킹 신고</span></a>
+      <a class="four" href="tel:15661188"><b>1566-1188</b><span>통합신고</span></a>
+    </div>
+    <p class="small">전화가 안 되면 가족에게 먼저 알리세요. 혼자 처리하려다 시간이 지나면 돈이 빠져나갑니다.</p>
+  </section>
+
+  <section class="tab" id="tab-rules">
+    <h2>사기 3종 세트 — 하나라도 나오면 사기</h2>
+    <div class="rules">
+      <div class="rule"><b>긴급</b><span>"지금 당장", "오늘까지", "끊으면 구속"</span></div>
+      <div class="rule"><b>고립</b><span>"혼자 계세요", "가족에게 말하지 마"</span></div>
+      <div class="rule"><b>비밀</b><span>"수사 기밀", "녹음 금지"</span></div>
+    </div>
+    <h2>여섯 가지 규칙</h2>
+    <div class="rules" id="rulesOut"></div>
+    <div class="card safe" style="margin-top:.9em">
+      <p style="margin:0"><b>대응은 하나입니다</b> — 끊고, 원래 알던 번호로 다시 겁니다.
+      설명을 오래 들을수록 판단력이 흐려집니다.</p>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-about">
+    <h2>쓰는 법</h2>
+    <ol class="steps">
+      <li><b>유형으로 판정</b> — 받은 전화·문자와 비슷한 유형을 누르면 판정과 할 일이 나옵니다.</li>
+      <li><b>문자 검사</b> — 문자 내용을 붙여넣으면 위험도와 걸린 항목을 보여 줍니다.</li>
+      <li><b>지금 할 일</b> — 이미 송금했거나 앱을 설치했을 때의 순서입니다.</li>
+    </ol>
+    <div class="card"><p class="small"><b>기록은 기기에만</b> — 입력한 문자 내용은 이 기기 브라우저에만 저장되고 서버로 보내지 않습니다.</p></div>
+    <div class="card"><p class="small"><b>이 도구는 판정을 돕는 참고용</b>입니다. 조금이라도 이상하면 112에 전화해 확인하십시오.
+    경찰·검찰·금감원·공단은 전화로 돈을 요구하지 않습니다.</p></div>
+  </section>
+</main>
+<footer>© 2026 KORENART PRESS · 2027 5060 시니어·효도 실전 키트 수록 도구<br>112 경찰 · 1332 금감원 · 118 한국인터넷진흥원</footer>
+<script>
+const D = {"scamTypes": [{"id": "agency", "name": "검찰·경찰·금감원", "full": "수사기관·감독기관을 사칭합니다", "level": 3, "verdict": "100% 사기", "line": "\"명의가 범죄에 쓰였습니다. 안전계좌로 옮기십시오.\"", "signs": ["010 휴대폰이나 인터넷 번호로 전화가 옵니다", "사건번호를 불러주고 가짜 공문·영장 사진을 보냅니다", "비밀 유지·혼자 있을 것을 요구하고 전화를 끊지 못하게 합니다", "모텔·은행·현금인출기로 이동하라고 합니다"], "why": "수사기관은 전화로 돈을 요구하지 않고 '안전계좌'라는 제도도 없습니다. 공문은 등기로 보내며, 전화로 영장을 보여주지 않습니다.", "actions": ["통화를 바로 끊습니다 (\"나중에 다시\"라고 말해도 됩니다)", "상대가 준 번호가 아니라 검찰청 대표번호로 본인이 확인합니다", "112에 전화해 사칭 신고를 합니다 (통합신고 1566-1188)", "가족에게 즉시 알립니다"]}, {"id": "loan", "name": "저금리 대출·대환", "full": "대출 빙자형", "level": 3, "verdict": "100% 사기", "line": "\"기존 대출을 먼저 갚으면 2%로 바꿔 드립니다.\"", "signs": ["\"기존 대출 상환\"을 타인 계좌로 요구합니다", "보증금·예치금·이자 선납·인지세를 먼저 보내라고 합니다", "신용등급 조정비용을 요구합니다", "앱을 설치하라며 링크를 보냅니다"], "why": "금융회사는 대출 조건으로 타인 계좌 송금을 요구하지 않습니다. 저금리 대환은 정식 금융회사 창구에서만 가능합니다.", "actions": ["송금하지 말고 통화를 끊습니다", "해당 금융회사 공식 고객센터로 본인이 전화해 사실을 확인합니다", "이미 보냈다면 112·1332에 지급정지를 신청합니다", "문자는 118에 신고합니다"]}, {"id": "family", "name": "자녀·가족 사칭", "full": "메신저·문자로 가족을 사칭합니다", "level": 3, "verdict": "거의 100% 사기", "line": "\"엄마 나야. 폰 액정 깨져서 이 번호로 연락해.\"", "signs": ["모르는 번호로 '폰이 고장 났다'며 접근합니다", "급하게 돈을 보내 달라고 합니다", "통화는 안 되고 문자·카톡만 된다고 합니다", "AI로 목소리를 복제한 전화가 옵니다"], "why": "가족 사칭은 '통화 회피'가 핵심 신호입니다. 진짜 자녀라면 걸려온 번호로 전화를 받거나 본인이 걸 수 있습니다.", "actions": ["원래 알고 있던 자녀 번호로 본인이 전화합니다", "가족 단체 대화방에서 사실을 확인합니다", "송금 요구는 100% 사기로 보고 112에 신고합니다", "사칭 번호를 차단·신고합니다"]}, {"id": "delivery", "name": "택배·배송비 링크", "full": "택배 사칭 스미싱", "level": 3, "verdict": "거의 100% 사기", "line": "\"주소 불일치로 배송이 보류되었습니다. 4,000원 결제 후 재배송.\"", "signs": ["택배를 시키지 않았는데 문자가 옵니다", "소액(2,000~5,000원) 배송비를 카드로 결제하라고 합니다", "링크가 택배사 공식 주소와 다릅니다", "결제창에서 카드번호·앱카드 비밀번호를 입력하게 합니다"], "why": "2026년 12월 금융감독원 주의보: 4,000원 결제창에서 카드정보를 입력하면 해외에서 200만 원대 결제가 일어납니다. 가짜 결제창은 금액과 통화를 다르게 연결합니다.", "actions": ["링크를 누르지 않고 삭제합니다", "택배사 공식 앱·홈페이지에서 운송장 번호로 본인이 조회합니다", "이미 카드정보를 넣었다면 카드사에 즉시 정지·부정결제 신고", "문자는 118, 피해는 112에 신고합니다"]}, {"id": "refund", "name": "지원금·환급금", "full": "정부지원금·환급 사칭", "level": 3, "verdict": "100% 사기", "line": "\"미수령 환급금 87만 원이 있습니다. 본인인증 후 수령하세요.\"", "signs": ["환급금·지원금을 문자 링크로 안내합니다", "공인인증서·카드번호·계좌 비밀번호를 요구합니다", "출처가 '정부24'와 비슷하지만 다른 주소입니다", "수수료·세금을 먼저 내라고 합니다"], "why": "정부 환급금은 정부24·홈택스·국세청에서 본인이 본인이 조회합니다. 기관이 문자 링크로 계좌 비밀번호를 묻지 않습니다.", "actions": ["링크를 누르지 않습니다", "정부24(손택스·홈택스)에 본인이 로그인해 조회합니다", "국세청 126·정부민원 110에 확인합니다", "문자는 118에 신고합니다"]}, {"id": "card", "name": "카드사·은행 사칭", "full": "미끼 전화형", "level": 3, "verdict": "거의 100% 사기", "line": "\"신청하지 않은 카드가 배송되었습니다. 사고예방센터로 연결해 드립니다.\"", "signs": ["8자리 번호(1551-○○○○)로 전화가 옵니다", "카드 배송·명의도용을 이유로 다른 번호로 연결합니다", "'사고예방센터'·'보안팀'을 말합니다", "결국 앱 설치나 송금을 요구합니다"], "why": "카드사는 배송 안내 후 다른 기관으로 전화를 돌려주지 않습니다. 연결된 번호가 진짜인지 확인할 방법이 없습니다.", "actions": ["전화를 끊고 카드 뒷면 고객센터 번호로 본인이 전화합니다", "앱 설치 요구는 거절합니다", "명의도용 조회는 엠세이퍼(msafer.or.kr)에서 합니다", "112에 사칭 신고를 합니다"]}, {"id": "remote", "name": "원격제어 앱 설치", "full": "앱 설치를 요구하는 수법", "level": 3, "verdict": "100% 사기", "line": "\"보안 점검을 위해 팀뷰어를 설치해 주세요.\"", "signs": ["팀뷰어·애니데스크·AnyDesk 설치를 요구합니다", "'보안앱'·'백신'이라며 apk 파일 링크를 보냅니다", "설치 후 화면을 보여 달라고 합니다", "통화가 갑자기 끊기거나 다른 곳으로 연결됩니다"], "why": "원격제어 앱은 상대가 내 휴대폰 화면을 보고 조작할 수 있게 합니다. 정부·금융기관·통신사는 어떤 경우에도 원격제어 앱을 요구하지 않습니다.", "actions": ["절대 설치하지 않습니다 (이미 설치했다면 비행기 모드로 전환)", "다른 사람 전화로 112에 신고합니다", "가까운 통신사 대리점·서비스센터에서 악성앱 점검·초기화", "금융앱 비밀번호·공동인증서를 재발급합니다"]}, {"id": "invest", "name": "주식·코인 리딩방", "full": "투자 권유형", "level": 3, "verdict": "거의 100% 사기", "line": "\"원금 보장, 매일 3% 수익. 오늘만 자리 있습니다.\"", "signs": ["카톡·텔레그램으로 무료 리딩방에 초대합니다", "가짜 수익 인증서와 다른 회원 대화를 보여줍니다", "앱·사이트에 입금하면 숫자만 올라갑니다", "출금하려면 세금·수수료를 더 내라고 합니다"], "why": "원금 보장 고수익은 존재하지 않습니다. 출금 거절이 시작되면 이미 늦습니다.", "actions": ["입금하지 말고 대화방을 나갑니다", "이미 입금했다면 112·1332에 지급정지 신고", "금융위원회 '불법금융신고센터'에 제보", "가족에게 알리고 추가 입금을 막습니다"]}, {"id": "giftcard", "name": "상품권·기프트카드", "full": "상품권 핀번호 요구", "level": 3, "verdict": "100% 사기", "line": "\"문화상품권 핀번호를 사진으로 보내 주세요.\"", "signs": ["상품권·기프트카드로 결제를 요구합니다", "핀번호·바코드 사진을 요구합니다", "대출 상환·벌금·보증금 명목입니다", "'편의점에서 사서 번호만 알려주세요'라고 합니다"], "why": "상품권 핀번호는 현금과 같아서 한 번 알려주면 되돌릴 수 없습니다. 정당한 기관·회사는 상품권 결제를 요구하지 않습니다.", "actions": ["핀번호를 알려주지 않습니다", "이미 알려줬다면 즉시 발행사에 사용정지 요청", "112에 신고하고 영수증·대화를 보관", "편의점 직원에게 '사기인 것 같다'고 알리기"]}, {"id": "kidnap", "name": "납치·사고 빙자", "full": "가족 납치·사고 빙자", "level": 3, "verdict": "100% 사기", "line": "\"딸을 데리고 있습니다. 조용히 하면 다치지 않습니다.\"", "signs": ["울음소리·비명 소리를 들려줍니다", "전화를 끊지 못하게 합니다", "현금을 준비해 지정 장소로 오라고 합니다", "자녀 번호로 전화하면 받지 않습니다"], "why": "실제 납치라면 경찰이 개입합니다. 전화로 돈을 요구하며 고립시키는 것은 전형적인 협박형 사기입니다.", "actions": ["다른 기기로 자녀에게 즉시 전화·문자", "112에 신고합니다 (끊고 걸어도 됩니다)", "돈을 준비하지 않습니다", "가족·지인에게 함께 있어 달라고 요청"]}, {"id": "healthins", "name": "건강보험·국민연금", "full": "공단·연금 사칭", "level": 3, "verdict": "거의 100% 사기", "line": "\"건강보험료 체납으로 압류 예정입니다. 지금 납부하세요.\"", "signs": ["체납·환수·압류를 이유로 송금을 요구합니다", "가상계좌를 문자로 알려줍니다", "국민연금 수급액을 확인해 준다며 개인정보를 요구합니다", "발신번호가 1577-1000·1355와 비슷합니다"], "why": "공단은 문자 링크로 가상계좌를 보내지 않고, 전화로 카드·계좌 비밀번호를 묻지 않습니다. 고지서는 우편·공식 앱으로 옵니다.", "actions": ["문자의 링크를 누르지 않습니다", "1577-1000(건강보험)·1355(국민연금)로 본인이 전화", "The건강보험 앱·국민연금 앱에서 본인이 확인", "112·118에 신고합니다"]}, {"id": "fine", "name": "범칙금·과태료", "full": "교통 범칙금 가짜 결제창", "level": 3, "verdict": "거의 100% 사기", "line": "\"교통민원24 — 범칙금 15,000원 미납, 오늘까지 납부.\"", "signs": ["범칙금·과태료를 문자 링크로 결제하게 합니다", "금액이 1만~3만 원대로 작습니다", "결제창에서 앱카드 비밀번호를 요구합니다", "이륜차·렌터카 번호를 언급합니다"], "why": "2026년 12월 금감원 사례: 1만 5천 원 결제창에서 두바이 가맹점 650만 원이 결제됐습니다. 경찰청 교통 범칙금 고지서는 카카오톡·PASS 앱으로만 옵니다.", "actions": ["링크를 누르지 않습니다", "경찰청 교통민원24(이파인)에 주소창에 입력해 접속해 조회", "카드정보를 입력했다면 카드사에 즉시 정지 요청", "112·1332에 신고합니다"]}, {"id": "wedding", "name": "부고·청첩장 링크", "full": "청첩장·부고 스미싱", "level": 3, "verdict": "거의 100% 사기", "line": "\"[모바일청첩장] 결혼합니다 — 아래 링크를 눌러 주세요.\"", "signs": ["모르는 사람이 청첩장·부고 링크를 보냅니다", "링크 주소가 청첩장 서비스와 다릅니다", "누르면 앱 설치를 요구합니다", "주소록 전체에 같은 문자가 재발송됩니다"], "why": "스미싱 문자는 지인 주소록을 훔쳐 다시 뿌립니다. 아는 사람에게서 와도 링크가 이상하면 열지 않습니다.", "actions": ["링크를 누르지 않고 보낸 사람에게 전화로 확인", "이미 설치했다면 비행기 모드 후 112 신고", "118에 문자 신고 (사진·번호 첨부)", "주변 지인에게 내 번호로 온 문자를 주의하라고 알림"]}, {"id": "ai", "name": "AI 목소리 복제", "full": "지인 목소리 복제형", "level": 3, "verdict": "거의 100% 사기", "line": "(자녀 목소리) \"엄마, 나 급해. 지금 300만 원만 보내줘.\"", "signs": ["목소리는 같은데 말투·상황이 어색합니다", "주변 소음이 없거나 부자연스럽습니다", "통화를 오래 못 하고 끊으려 합니다", "송금·상품권을 요구합니다"], "why": "AI는 짧은 음성만으로 목소리를 복제합니다. 목소리만으로 사람을 확인하면 안 되고, '우리만 아는 질문'으로 확인해야 합니다.", "actions": ["끊고 원래 번호로 본인이 전화합니다", "가족만 아는 질문(애완견 이름·최근 여행지)을 물어봅니다", "송금은 절대 먼저 하지 않습니다", "112에 신고하고 가족 단체방에 알립니다"]}], "keywords": [["안전계좌", 45, "검찰·금융기관은 '안전계좌'를 쓰지 않습니다", "stop"], ["보호계좌", 40, "'보호계좌'도 존재하지 않는 제도입니다", "stop"], ["현금 전달", 35, "현금을 전달하라는 요구는 사기입니다", "stop"], ["상품권", 30, "상품권 결제 요구는 대표적 사기 수법입니다", "stop"], ["기프트카드", 35, "기프트카드 핀번호 요구는 사기입니다", "stop"], ["팀뷰어", 40, "원격제어 앱 설치 요구는 사기입니다", "app"], ["애니데스크", 40, "원격제어 앱 설치 요구는 사기입니다", "app"], ["원격", 30, "원격 접속을 요구하는 기관은 없습니다", "app"], ["앱 설치", 30, "문자 링크로 앱을 설치하게 하면 사기입니다", "app"], ["apk", 35, "apk 파일 설치는 사기입니다", "app"], ["인증번호", 30, "인증번호를 알려주면 돈이 빠져나갑니다", "code"], ["otp", 30, "OTP 번호는 누구에게도 알려주지 않습니다", "code"], ["비밀번호", 25, "비밀번호를 묻는 기관·회사는 없습니다", "code"], ["카드번호", 30, "문자 링크에서 카드번호를 입력하면 안 됩니다", "code"], ["cvc", 30, "카드 뒷면 번호를 요구하는 곳은 사기입니다", "code"], ["핀번호", 30, "상품권 핀번호는 현금과 같습니다", "code"], ["검찰", 20, "검찰 사칭은 가장 흔한 수법입니다", "agency"], ["경찰", 15, "경찰 사칭 전화는 112로 확인합니다", "agency"], ["금융감독원", 22, "금감원은 전화로 자금 이체를 요구하지 않습니다", "agency"], ["수사", 18, "'수사 협조'를 이유로 돈을 요구하면 사기입니다", "agency"], ["구속", 22, "구속·체포를 언급하며 협박하면 사기입니다", "agency"], ["영장", 20, "영장은 등기·본인 출석으로만 통지됩니다", "agency"], ["고소", 10, "고소한다는 협박은 사기 신호입니다", "agency"], ["송금", 20, "전화로 송금을 요구하면 일단 사기입니다", "money"], ["입금", 12, "전화로 입금을 재촉하면 사기입니다", "money"], ["이체", 18, "전화로 이체를 요구하면 사기입니다", "money"], ["상환", 18, "'기존 대출 상환'을 요구하면 대출 사기입니다", "loan"], ["선입금", 30, "선입금 요구는 사기입니다", "loan"], ["보증금", 15, "대출 보증금 요구는 사기입니다", "loan"], ["예치금", 18, "예치금 요구는 사기입니다", "loan"], ["저금리", 22, "저금리 대환은 정식 창구에서만 가능합니다", "loan"], ["대환", 22, "대환대출 빙자형은 대표적 수법입니다", "loan"], ["신용등급", 15, "'신용등급 조정' 명목 요구는 사기입니다", "loan"], ["대출", 12, "문자로 대출을 권하면 사기일 가능성이 높습니다", "loan"], ["환급", 18, "환급금 링크는 정부24에서 본인이 확인합니다", "gov"], ["지원금", 12, "지원금 신청 링크는 공식 사이트에서만", "gov"], ["보조금", 12, "보조금 사칭 문자를 주의하십시오", "gov"], ["당첨", 18, "당첨 문자는 대부분 사기입니다", "gov"], ["건강보험", 15, "공단은 문자로 계좌를 요구하지 않습니다", "gov"], ["국민연금", 15, "연금 사칭은 1355로 확인합니다", "gov"], ["공단", 10, "공단 사칭 문자를 주의하십시오", "gov"], ["배송", 10, "택배 사칭 링크는 열지 않습니다", "link"], ["택배", 12, "택배사 공식 앱에서 본인이 조회합니다", "link"], ["재배송", 22, "재배송비 결제 링크는 사기입니다", "link"], ["반송", 15, "등기 반송 안내 링크는 사기입니다", "link"], ["범칙금", 25, "범칙금 문자 결제는 사기입니다", "link"], ["과태료", 25, "과태료 문자 결제는 사기입니다", "link"], ["교통민원", 25, "교통민원24 사칭 링크는 사기입니다", "link"], ["부고", 20, "부고·청첩장 링크는 스미싱입니다", "link"], ["청첩장", 18, "모르는 청첩장 링크는 열지 않습니다", "link"], ["리딩방", 30, "리딩방·투자방은 사기입니다", "invest"], ["원금보장", 30, "원금 보장 고수익은 없습니다", "invest"], ["코인", 12, "투자 권유 링크는 사기 위험이 큽니다", "invest"], ["수익", 8, "수익 인증을 보여주는 투자 권유는 사기입니다", "invest"], ["납치", 35, "납치 빙자는 112에서 바로 확인됩니다", "family"], ["나야", 15, "가족 사칭은 원래 번호로 확인하십시오", "family"], ["폰 액정", 20, "폰 고장을 핑계로 한 접근은 가족 사칭입니다", "family"], ["비밀", 12, "'비밀 유지' 요구는 사기 신호입니다", "urgent"], ["아무에게도", 15, "'아무에게도 말하지 마'는 사기 신호입니다", "urgent"], ["지금 바로", 12, "'지금 바로' 재촉은 사기 신호입니다", "urgent"], ["오늘까지", 12, "'오늘까지' 재촉은 사기 신호입니다", "urgent"], ["구속됩니다", 25, "구속 협박은 사기입니다", "urgent"]], "tags": {"stop": ["지금 하던 이체·현금 전달을 멈춥니다", "112에 전화해 지급정지를 신청합니다 (1566-1188 통합신고)"], "app": ["앱을 설치하지 않습니다. 이미 설치했다면 비행기 모드로 전환", "다른 사람 전화로 112에 신고하고, 통신사 대리점에서 점검"], "code": ["인증번호·비밀번호를 알려주지 않습니다", "이미 알려줬다면 112·1332에 신고하고 비밀번호를 바꿉니다"], "agency": ["통화를 끊고 기관 대표번호로 본인이 확인합니다", "112 또는 1566-1188에 사칭 신고"], "money": ["송금을 멈추고 가족에게 알립니다", "이미 보냈다면 112·1332에 지급정지 신청"], "loan": ["타인 계좌로 상환금을 보내지 않습니다", "해당 금융회사 공식 고객센터로 본인이 확인"], "gov": ["문자 링크 대신 정부24·공단 앱에서 본인이 조회합니다", "1577-1000(건강보험)·1355(국민연금)로 확인"], "link": ["링크를 누르지 않고 삭제합니다", "택배사·경찰청 공식 앱에서 본인이 조회하고 118에 신고"], "invest": ["입금하지 말고 대화방을 나갑니다", "112·1332에 신고하고 제보합니다"], "family": ["원래 알고 있던 번호로 본인이 전화합니다", "가족 단체 대화방에서 확인하고 112에 신고"], "urgent": ["잠깐 멈추고 가족·지인에게 전화합니다", "112에 신고합니다"]}, "rules": [{"n": 1, "head": "기관은 돈을 요구하지 않는다", "body": "검찰·경찰·금감원·국세청·공단은 전화로 송금·현금 전달을 요구하지 않습니다. '안전계좌'·'보호계좌'라는 제도는 없습니다."}, {"n": 2, "head": "링크는 누르지 않는다", "body": "택배·범칙금·청첩장·환급금 문자의 링크는 100% 의심합니다. 공식 앱이나 주소창에 내가 입력해 확인합니다."}, {"n": 3, "head": "앱 설치 요구는 사기다", "body": "원격제어·보안앱·검사앱을 설치하라는 요구는 전부 사기입니다. 정부·금융기관·통신사는 원격제어 앱을 요구하지 않습니다."}, {"n": 4, "head": "인증번호는 나만 본다", "body": "인증번호·OTP·카드 비밀번호·공동인증서 비밀번호는 가족에게도 말하지 않습니다. 그 번호를 알려주는 순간 내 돈이 나갑니다."}, {"n": 5, "head": "급함·비밀·혼자가 신호다", "body": "'지금 당장', '아무에게도 말하지 마', '혼자 계세요'가 나오면 사기입니다. 세 단어가 한 통화에 나오면 100%입니다."}, {"n": 6, "head": "끊고 공식 번호로 다시 건다", "body": "상대가 알려준 번호로 다시 걸지 않습니다. 기관 대표번호를 본인이 검색해 내가 먼저 전화합니다."}], "report": ["112 경찰 (지급정지·신고)", "1332 금융감독원", "118 한국인터넷진흥원", "1566-1188 전기통신금융사기 통합신고"]};
+const KEY = 'senior_scam_guard_v1';
+let state = {type:'agency', last:''};
+try{ const raw=localStorage.getItem(KEY); if(raw) state=Object.assign(state, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+    window.scrollTo(0,0);
+  };
+});
+const ICON = {agency:'🚨', loan:'💸', family:'👨‍👩‍👧', delivery:'📦', refund:'💰', card:'💳',
+  remote:'📱', invest:'📈', giftcard:'🎟️', kidnap:'😱', healthins:'🏥', fine:'🚗', wedding:'💌', ai:'🎙️'};
+
+/* ---------- 유형 판정 ---------- */
+function scamJudge(id){
+  const t = D.scamTypes.find(x=>x.id===id) || D.scamTypes[0];
+  const bands = {3:'지금 하는 일을 멈추십시오', 2:'매우 위험합니다', 1:'주의가 필요합니다'};
+  return {id:t.id, name:t.name, full:t.full, level:t.level, verdict:t.verdict, line:t.line,
+          signs:t.signs.slice(), why:t.why, actions:t.actions.slice(), headline:bands[t.level],
+          report:D.report};
+}
+const curl = s => String(s).replace(/^"/,'“').replace(/"$/,'”').replace(/"/g,'”');
+const grid = document.getElementById('typeGrid');
+grid.innerHTML = D.scamTypes.map(t=>
+  `<button class="typebtn" data-id="${t.id}"><span class="em">${ICON[t.id]||'⚠️'}</span>
+   <span><span class="n">${t.name}</span><span class="s">${t.full}</span></span></button>`).join('');
+function fillJudge(){
+  grid.querySelectorAll('.typebtn').forEach(b=>b.classList.toggle('on', b.dataset.id===state.type));
+  const r = scamJudge(state.type);
+  const cls = r.level>=3 ? 'd' : (r.level===2 ? 'w' : 's');
+  document.getElementById('judgeOut').innerHTML =
+    `<div class="card warn">
+       <span class="badge d">${r.verdict}</span>
+       <div class="verdictbig ${cls}">${r.headline}</div>
+       <div class="scene">${curl(r.line)}</div>
+       <p style="margin:.2em 0 .5em"><b>${r.name}</b> — ${r.full}</p>
+     </div>
+     <h3>이런 점이 이상합니다</h3>
+     <ul class="signs">${r.signs.map(s=>`<li>· ${s}</li>`).join('')}</ul>
+     <div class="why"><b>왜 사기인가</b> — ${r.why}</div>
+     <h3>지금 할 일</h3>
+     <ol class="acts">${r.actions.map(a=>`<li>${a}</li>`).join('')}</ol>
+     <div class="hotlines">
+       <a href="tel:112"><b>112</b><span>경찰 · 지급정지</span></a>
+       <a class="two" href="tel:1332"><b>1332</b><span>금융감독원</span></a>
+       <a class="three" href="tel:118"><b>118</b><span>문자·해킹</span></a>
+       <a class="four" href="tel:15661188"><b>1566-1188</b><span>통합신고</span></a>
+     </div>
+     <p class="small">전화를 끊은 뒤, 상대가 알려준 번호가 아니라 <b>공식 대표번호로 본인이</b> 확인하십시오.</p>`;
+}
+grid.querySelectorAll('.typebtn').forEach(b=>b.onclick=()=>{ state.type=b.dataset.id; save(); fillJudge();
+  const out=document.getElementById('judgeOut');
+  try{ out.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){ out.scrollIntoView(); } });
+fillJudge();
+
+/* ---------- 문자 검사 ---------- */
+function scamCheckText(text){
+  const t=(text||'').trim(); const low=t.toLowerCase();
+  const matched=[]; const tags=[]; let score=0;
+  D.keywords.forEach(k=>{
+    const word=k[0], weight=k[1], why=k[2], tag=k[3];
+    if(low.indexOf(word)>=0){
+      matched.push({word:word, weight:weight, why:why, tag:tag});
+      score+=weight;
+      if(tags.indexOf(tag)<0) tags.push(tag);
+    }
+  });
+  const hasUrl = (low.indexOf('http://')>=0 || low.indexOf('https://')>=0 || low.indexOf('www.')>=0
+                  || low.indexOf('.kr/')>=0 || low.indexOf('.com')>=0 || low.indexOf('bit.ly')>=0);
+  if(hasUrl){
+    score+=18;
+    matched.push({word:'인터넷 주소(링크)', weight:18, why:'출처가 불분명한 링크는 열지 않습니다', tag:'link'});
+    if(tags.indexOf('link')<0) tags.push('link');
+  }
+  if(matched.length>=3) score+=10;
+  let verdict, level;
+  if(score>=70){ verdict='사기 확실'; level=3; }
+  else if(score>=45){ verdict='매우 위험'; level=3; }
+  else if(score>=20){ verdict='주의'; level=2; }
+  else if(score>=1){ verdict='낮지만 확인 필요'; level=1; }
+  else { verdict='위험 신호 적음'; level=0; }
+  const actions=[];
+  tags.forEach(tag=>{ (D.tags[tag]||[]).forEach(a=>{ if(actions.indexOf(a)<0) actions.push(a); }); });
+  if(!actions.length){ actions.push('그래도 아래 6가지 규칙을 확인하십시오','조금이라도 이상하면 112에 전화해 확인합니다'); }
+  return {score:Math.min(score,100), verdict:verdict, level:level, matched:matched.slice(0,10),
+          tags:tags, actions:actions, count:matched.length, has_url:hasUrl};
+}
+document.getElementById('btnCheck').onclick=()=>{
+  const text=document.getElementById('chkText').value; state.last=text; save();
+  const r=scamCheckText(text);
+  const out=document.getElementById('checkOut');
+  if(!text.trim()){ out.innerHTML='<div class="card">문자 내용을 먼저 붙여넣어 주세요.</div>'; return; }
+  const cls = r.level>=3 ? 'd' : (r.level===2 ? 'w' : 's');
+  out.innerHTML =
+    `<div class="card ${r.level>=3?'warn':''}">
+       <span class="badge ${r.level>=3?'d':'w'}">위험도 ${r.score} / 100</span>
+       <div class="verdictbig ${cls}">${r.verdict}</div>
+       <div class="meter"><i style="width:${r.score}%"></i></div>
+       <p class="small" style="margin:.3em 0 0">걸린 항목 ${r.count}개 · 링크 ${r.has_url?'있음':'없음'}</p>
+     </div>
+     ` + r.matched.map(m=>`<div class="issue"><b>${m.word}</b> <span class="w">(+${m.weight})</span><br>${m.why}</div>`).join('') +
+     `<h3>지금 할 일</h3><ol class="acts">${r.actions.map(a=>`<li>${a}</li>`).join('')}</ol>
+      <div class="hotlines">
+        <a href="tel:112"><b>112</b><span>경찰</span></a>
+        <a class="three" href="tel:118"><b>118</b><span>문자 신고</span></a>
+        <a class="two" href="tel:1332"><b>1332</b><span>금감원</span></a>
+        <a class="four" href="tel:15661188"><b>1566-1188</b><span>통합신고</span></a>
+      </div>
+      <p class="small">링크를 누르지 않았어도 안전이 확인된 것은 아닙니다. 문자는 저장해 두고 118에 신고하십시오.</p>`;
+};
+document.getElementById('btnClear').onclick=()=>{ document.getElementById('chkText').value=''; document.getElementById('checkOut').innerHTML=''; };
+if(state.last) document.getElementById('chkText').value=state.last;
+
+/* ---------- 규칙 ---------- */
+document.getElementById('rulesOut').innerHTML = D.rules.map(r=>
+  `<div class="rule"><b>${r.n}. ${r.head}</b><span>${r.body}</span></div>`).join('');
+</script>
+</body>
+</html>
