@@ -1673,6 +1673,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": "https://payhip.com/KorenartTools",
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "unpaid-invoice-72h": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3050,6 +3059,14 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/jeonse-d30.html",
    "price": "₩1,900",
+   "in_store": true
+  },
+  "unpaid-invoice-72h": {
+   "slug": "unpaid-invoice-72h",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/unpaid-invoice-72h.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
