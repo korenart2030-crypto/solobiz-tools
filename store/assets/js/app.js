@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hant" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 184종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 3종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "4개 언어 전체 184종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 3종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
+      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 185종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 4종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "4개 언어 전체 185종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 4종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "All 184 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
-      desc: "184 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 3 free samples at $0; paid titles from $2.99."
+      title: "All 185 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
+      desc: "185 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 4 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "4か国語・全184点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
-      desc: "4か国語の全184点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料3点（0円）もすぐ、有料は¥300台から。"
+      title: "4か国語・全185点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
+      desc: "4か国語の全185点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料4点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "四種語言共 184 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
-      desc: "四種語言共 184 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
+      title: "四種語言共 185 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
+      desc: "四種語言共 185 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
     }
   };
 
@@ -167,6 +167,7 @@
     if (ph) ph.setAttribute("placeholder", t("search_ph"));
     renderStats();
     renderTop();
+    renderTop3();
     renderFree();
     renderBundles();
     renderChips();
@@ -269,7 +270,7 @@
   /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
      수량: 구독 도서관 180종(유료 전권, members/library-data.js 기준) — 카탈로그 + 정적 카드 전부 포함. */
   var passesOrig = null;
-  var PASSES = {"en": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>Start with a pass — $6.99/month · $39/year</h2><p>The 180 paid titles in the subscription library — 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 31 certification exam books (21 Korean, 3 Japanese, 7 global), 11 new releases and 11 hobby titles. The annual pass adds 1 year of new releases; the monthly pass opens 10 titles every month.</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">Recommended · all 180 paid titles today</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · yearly · Whop</small></div>\n<h3>Annual All-Access Pass — all 180 paid titles + 1 year of new releases</h3><p>Instantly opens the whole 180-title library in English, Korean, Japanese and Chinese. PC and mobile; every new title opens with the same code for a year.</p>\n<p class=\"refundnote\"><b>All sales final</b>Because every paid title unlocks instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">Start the annual pass ($39/yr)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">Light start</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · monthly · Whop</small></div>\n<h3>Monthly Drip Pass — 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">Start the monthly pass ($6.99/mo)</a></article>\n</div><p class=\"subnote\">Every one of the 180 paid titles is in the pass — certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>\n<p class=\"refundnote refundnote--full\"><b>No-refund notice</b>The annual pass opens all 180 paid titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 3 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p></div></section>", "jp": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>パスで始める — 月$6.99・年$39</h2><p>サブスクライブラリの有料180タイトル全点 — 実務キット34種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策31点(韓国21・日本3・海外7)・新作11点・趣味のマインドスポーツ11点。年間パスは1年分の新作無料、月額パスは毎月10点ずつ開きます。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">おすすめ・有料180タイトルを今すぐ</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年額 · Whop</small></div>\n<h3>年間オールアクセスパス — 有料180タイトル全点 + 1年間の新作込み</h3><p>決済と同時に180タイトルのライブラリ全点が開きます。韓国語・英語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>\n<p class=\"refundnote\"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">年間パスを始める($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">気軽に開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月額 · Whop</small></div>\n<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">月額パスを始める($6.99/月)</a></article>\n</div><p class=\"subnote\">有料180タイトルはすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>\n<p class=\"refundnote refundnote--full\"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル180タイトルが開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p></div></section>", "cn": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>用通行證開始 — 每月 $6.99 · 每年 $39</h2><p>訂閱資料庫的 180 項付費內容 — 實務工具包 34 套、電子書 38 本、四語有聲童話 11 篇、四語會話 1 種、資格證教材 30 項(韓國 21·日本 3·海外 7)、新領域 11 項、興趣·智力運動 11 項。年度通行證含 1 年新作免費；月度通行證每月開放 10 項。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">推薦・全部 180 項付費內容立即獲取</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年付 · Whop</small></div>\n<h3>年度全能通行證 — 全部 180 項付費內容 + 一年新作</h3><p>付款即得 180 項資料庫全部內容，含英文·韓文·日文·中文版，手機與電腦皆可，新作以同一程式碼免費獲取。</p>\n<p class=\"refundnote\"><b>恕不退款</b>數字全套全部項即時解鎖，一旦付款並於訪問或下載之後，恕不退款。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">開始年度通行證($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">輕量開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月付 · Whop</small></div>\n<h3>月度滴灌通行證 — 首月 10 項，每月再 10 項</h3><p>首月立即獲得 10 項核心工具與電子書，之後每月新增 10 項進入你的資料庫。隨時取消。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">開始月度通行證($6.99/月)</a></article>\n</div><p class=\"subnote\">全部 180 項付費內容全部包含在通行證內，資格證與語言就業考試也不例外，今後新作同樣包含。5 種套裝與單品購買保持不變。</p>\n<p class=\"refundnote refundnote--full\"><b>退款說明</b>年度通行證在付款後即解鎖全部 180 項數字內容。付款後一經訪問或下載，恕不退款，請在購買前先透過 3 項免費試讀和詳情頁確認內容。月度通行證($6.99/月)可隨時取消。</p></div></section>"};
+  var PASSES = {"en": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>Start with a pass — $6.99/month · $39/year</h2><p>The 180 paid titles in the subscription library — 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 31 certification exam books (21 Korean, 3 Japanese, 7 global), 11 new releases and 11 hobby titles. The annual pass adds 1 year of new releases; the monthly pass opens 10 titles every month.</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">Recommended · all 180 paid titles today</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · yearly · Whop</small></div>\n<h3>Annual All-Access Pass — all 180 paid titles + 1 year of new releases</h3><p>Instantly opens the whole 180-title library in English, Korean, Japanese and Chinese. PC and mobile; every new title opens with the same code for a year.</p>\n<p class=\"refundnote\"><b>All sales final</b>Because every paid title unlocks instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">Start the annual pass ($39/yr)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">Light start</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · monthly · Whop</small></div>\n<h3>Monthly Drip Pass — 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">Start the monthly pass ($6.99/mo)</a></article>\n</div><p class=\"subnote\">Every one of the 180 paid titles is in the pass — certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>\n<p class=\"refundnote refundnote--full\"><b>No-refund notice</b>The annual pass opens all 180 paid titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 4 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p></div></section>", "jp": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>パスで始める — 月$6.99・年$39</h2><p>サブスクライブラリの有料180タイトル全点 — 実務キット34種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策31点(韓国21・日本3・海外7)・新作11点・趣味のマインドスポーツ11点。年間パスは1年分の新作無料、月額パスは毎月10点ずつ開きます。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">おすすめ・有料180タイトルを今すぐ</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年額 · Whop</small></div>\n<h3>年間オールアクセスパス — 有料180タイトル全点 + 1年間の新作込み</h3><p>決済と同時に180タイトルのライブラリ全点が開きます。韓国語・英語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>\n<p class=\"refundnote\"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">年間パスを始める($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">気軽に開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月額 · Whop</small></div>\n<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">月額パスを始める($6.99/月)</a></article>\n</div><p class=\"subnote\">有料180タイトルはすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>\n<p class=\"refundnote refundnote--full\"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル180タイトルが開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p></div></section>", "cn": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>用通行證開始 — 每月 $6.99 · 每年 $39</h2><p>訂閱資料庫的 180 項付費內容 — 實務工具包 34 套、電子書 38 本、四語有聲童話 11 篇、四語會話 1 種、資格證教材 30 項(韓國 21·日本 3·海外 7)、新領域 11 項、興趣·智力運動 11 項。年度通行證含 1 年新作免費；月度通行證每月開放 10 項。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">推薦・全部 180 項付費內容立即獲取</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年付 · Whop</small></div>\n<h3>年度全能通行證 — 全部 180 項付費內容 + 一年新作</h3><p>付款即得 180 項資料庫全部內容，含英文·韓文·日文·中文版，手機與電腦皆可，新作以同一程式碼免費獲取。</p>\n<p class=\"refundnote\"><b>恕不退款</b>數字全套全部項即時解鎖，一旦付款並於訪問或下載之後，恕不退款。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">開始年度通行證($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">輕量開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月付 · Whop</small></div>\n<h3>月度滴灌通行證 — 首月 10 項，每月再 10 項</h3><p>首月立即獲得 10 項核心工具與電子書，之後每月新增 10 項進入你的資料庫。隨時取消。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">開始月度通行證($6.99/月)</a></article>\n</div><p class=\"subnote\">全部 180 項付費內容全部包含在通行證內，資格證與語言就業考試也不例外，今後新作同樣包含。5 種套裝與單品購買保持不變。</p>\n<p class=\"refundnote refundnote--full\"><b>退款說明</b>年度通行證在付款後即解鎖全部 180 項數字內容。付款後一經訪問或下載，恕不退款，請在購買前先透過 3 項免費試讀和詳情頁確認內容。月度通行證($6.99/月)可隨時取消。</p></div></section>"};
   function renderPasses() {
     var sec = $("#passes");
     if (!sec) return;
@@ -350,6 +351,7 @@
       '" href="' + detailHref(p) + '" data-id="' + p.id + '">' +
       '<span class="card__media"><img loading="lazy" src="' + esc(cover) + '" data-big="' + esc(big) +
       '" alt="' + esc(pick(p.title)) + '">' +
+      '<span class="card__adflag' + (isFree ? ' card__adflag--free' : '') + '">' + esc(t(isFree ? "adfree_free" : "adfree_paid")) + "</span>" +
       '<span class="card__cat">' + esc(STORE.cats[p.cat][state.lang].label) + "</span>" +
       (isFree ? '<span class="badge-free">' + esc(t("free_badge")) + '</span>' : '') +
       (launch ? '<span class="badge-launch">' + esc(t("launch_badge")) + '</span>' : '') + '</span>' +
@@ -363,6 +365,63 @@
       "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : (isFree ? t("free_badge") : "")) + "</small></span>" +
       '<span class="card__go">' + esc(isFree ? t("free_section_cta") : t("card_buy")) + "</span></span>" +
       "</span></a>";
+  }
+
+
+  /* ---------- 대표 3종 (메인 최상단, 2026-12-19) ---------- */
+  var TOP3 = {
+    kr: { h: "🔥 지금 가장 많이 찾는 대표 3종",
+      small: "전체 상품 중에서도 먼저 팔리는 셋만 골랐습니다. 표지를 누르면 실물 미리보기까지 바로 보입니다.",
+      note: "유료 책은 배너 광고 없음 · 무료 책은 무료 · 광고 포함",
+      items: [
+        { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "깡통전세 계산기 + 임차권등기명령·내용증명 생성기 — 계약 전 20분으로 보증금을 지킵니다", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
+        { slug: "ko/kr-yearend-tax", cover: "kr-yearend-tax-card.webp", t: "2027 연말정산·종합소득세·13월의 월급 절세 마스터 키트", s: "환급액 시뮬레이터 + 공제 50선 체크리스트 — 같은 연봉 148만원 vs 0원의 차이", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
+        { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "패러프레이징 100선 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
+      ] },
+    en: { h: "🔥 The Top 3 Most-Wanted Right Now",
+      small: "The three that sell first out of the whole catalogue — tap a cover to see real inside previews.",
+      note: "Paid books: Ad-free · Free books: Free · Ad-supported",
+      items: [
+        { slug: "en/us-credit-mortgage", cover: "us-credit-mortgage-card.webp", t: "US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", s: "Debt Avalanche/Snowball + Mortgage Refinance Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
+        { slug: "en/us-freelancer-tax", cover: "us-freelancer-tax-card.webp", t: "US Freelancer, 1099 & LLC Tax Deductions + Bookkeeping Kit", s: "Quarterly Tax Estimator + LLC vs S-Corp Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
+        { slug: "en/ai-workflow", cover: "ai-workflow-en-card.webp", t: "AI Workflow Automation — 12 ChatGPT & Excel Workflows", s: "Not prompts — procedures that finish: 4 rules and 12 workflows you can run tomorrow", p: "<s class=\"price-was\">List US$9.99</s>US$3.99", free: false }
+      ] },
+    jp: { h: "🔥 いま最も売れている代表3点",
+      small: "全商品の中でも先に売れる3点だけ。表紙を押すと中身のプレビューが開きます。",
+      note: "有料の本は広告なし・無料の本は無料・広告あり",
+      items: [
+        { slug: "ja/jp-tax-nisa-ja", cover: "jp-tax-nisa-ja-card.webp", t: "新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", s: "控除限度額シミュレーター ＆ 節税診断ツール — 2027 日本語版", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
+        { slug: "ja/jp-akiya-auction", cover: "jp-akiya-auction-ja-card.webp", t: "2027 空き家・競売・低価格戸建て 実戦攻略キット", s: "全国の空き家900万戸 — 0円〜100万円物件の見分け方・競売の3つの数字", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
+        { slug: "ja/cert-boki-jp", cover: "cert-boki-jp-card.webp", t: "2027 日商簿記 3級・2級 一発合格・実践キット", s: "100問模擬試験＋頻出仕訳60問＋計算機5種＋暗記MP3 15トラック", p: "<s class=\"price-was\">定価 ¥3,200</s>¥780", free: false }
+      ] },
+    cn: { h: "🔥 現在最熱賣的代表三款",
+      small: "全部商品裡先賣得動的三款。點封面即可看實物預覽。",
+      note: "付費書：無廣告 · 免費書：免費・含廣告",
+      items: [
+        { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "股息稅負試算器 + 資產配置追蹤器 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-card.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "退休金與稅務試算器 + 報稅節稅檢查表 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-foreclosure", cover: "tw-foreclosure-zh-card.webp", t: "2027 台灣法拍屋・低總價老屋 實戰攻略套件", s: "法拍屋・低總價老屋 — 投標價・得標機率・權利分析", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false }
+      ] }
+  };
+
+  function renderTop3() {
+    var box = $("#top3grid");
+    if (!box) return;
+    var T = TOP3[state.lang] || TOP3.kr;
+    var h = $("#top3h");
+    if (h) h.innerHTML = esc(T.h) + "<small>" + esc(T.small) + "</small>";
+    var n = $("#top3note");
+    if (n) n.textContent = T.note;
+    box.innerHTML = T.items.map(function (it, i) {
+      var ad = it.free ? '<span class="pcard__ad pcard__ad--free">' + esc(t("adfree_free")) + "</span>"
+                       : '<span class="pcard__ad">' + esc(t("adfree_paid")) + "</span>";
+      return '<a class="pcard" href="p/' + it.slug + '.html">' +
+        '<span class="pcard__img"><img loading="lazy" src="assets/covers/' + it.cover + '" alt="' + esc(it.t) + '"></span>' +
+        '<span class="pcard__b"><span class="pcard__rank">TOP ' + (i + 1) + "</span>" +
+        '<span class="pcard__t">' + esc(it.t) + "</span>" +
+        '<span class="pcard__s">' + esc(it.s) + "</span>" +
+        '<span class="pcard__p">' + it.p + ad + "</span></span></a>";
+    }).join("");
   }
 
   function renderTop() {

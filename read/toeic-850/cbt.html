@@ -206,6 +206,7 @@ function show(){
   let head = `<div class="qhead"><span class="subj">${q.section} · Part ${q.part}</span>
      <span class="set">${q.set?esc(q.set):''}</span></div>`;
   let body = '';
+  const p2note = q.part===2 ? '<div class="note" style="margin:0 0 10px"><b>Part 2 안내</b> — Part 2는 실제 토익과 동일하게 사진 없이 음성만 듣고 푸는 파트입니다.</div>' : '';
   if(q.img) body += `<img class="photo" src="${DATA.imgDir}${q.img}" alt="Photo ${q.no}">`;
   if(q.audio) body += `<div class="audio">
       <button id="play" ${S.played[q.audio]&&S.mode==='exam'?'disabled':''}>▶ 재생</button>
@@ -221,7 +222,7 @@ function show(){
   let extra = (q.kind==='sound'||q.kind==='photo') ? '<p class="muted" style="margin-top:4px">선택지 내용은 음성으로만 들려줍니다. 연습 모드에서는 선택 즉시 정답과 해설이 나옵니다.</p>' : '';
   let practice = '';
   if(S.mode==='practice') practice = `<div class="expl" id="ex"></div>`;
-  document.getElementById('main').innerHTML = `<div class="card">${head}${body}${opts}${extra}${practice}</div>`;
+  document.getElementById('main').innerHTML = `<div class="card">${head}${p2note}${body}${opts}${extra}${practice}</div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   const play = document.getElementById('play');
   if(play){
@@ -357,6 +358,6 @@ if(S.started && !S.submitted){ startTimer(); show(); }
 else if(S.submitted){ result(false); }
 else home();
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219d" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219c" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219e" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219d" defer></script>
 </body>
 </html>

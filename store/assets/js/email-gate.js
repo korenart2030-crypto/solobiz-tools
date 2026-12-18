@@ -58,6 +58,7 @@
     'Free-KidsVocabHanja-2027': '초등 영단어·한자 체험판',
     'Free-ComHal1-2027-CBT15': '컴활 1급 무료 모의고사 맛보기',
     'Free-TOEIC-2027-CBT15': 'TOEIC 무료 모의고사 맛보기',
+    'Free-TOEIC-850-Full': 'TOEIC 850+ 실전 핵심 총정리 상시 무료판',
     'Free-NCS-2027-CBT15': 'NCS 무료 모의고사 맛보기',
     'Free-FireElec-2027-CBT15': '소방설비기사 전기 무료 모의고사 맛보기',
     'Free-Baking-2027-CBT15': '제빵기능사 필기 무료 모의고사 맛보기',
@@ -388,7 +389,7 @@
     var label = koName + (code ? ' (' + code + ')' : '');
     var interest = 'kit';
     if (/Three-Little-Pigs/i.test(stem)) interest = 'tale';
-    else if (/Blood-Sugar|AI-Prompts|CBT|CheatSheet/i.test(stem)) interest = 'book';
+    else if (/Blood-Sugar|AI-Prompts|CBT|CheatSheet|TOEIC/i.test(stem)) interest = 'book';
     else if (/Money-Leak|Fee-Calculator/i.test(stem)) interest = 'kit';
     var heading = '';
     try {
