@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15262F">
+<meta name="description" content="캠핑·차박 파워뱅크 용량 계산기 — 전기장판·인덕션·냉장고·선풍기·랜턴 등 가전 24종의 소비전력(W)과 사용 시간을 넣으면 필요한 파워뱅크 용량(Wh), 사용 가능 시간(일수), 과부하를 자동 계산합니다. 오프라인 작동, PC·태블릿·모바일 반응형.">
+<meta name="author" content="KORENART PRESS">
+<title>파워뱅크 용량·소비전력 계산기 — 2027 캠핑·차박 실전 가이드</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FCFAF5;--panel:#FFFDF7;--ink:#161C21;--ink2:#33404A;--muted:#6C6759;--rule:#DDD6C7;
+ --steel:#15262F;--steel2:#22414E;--amber:#B87333;--amber-soft:#F7E9D7;--teal:#2F6B6A;--teal-soft:#E6F0EF;
+ --red:#A6321F;--red-soft:#F8E4DE;--green:#2F6B3A;--green-soft:#E4EFE3;
+ --shadow:0 2px 14px rgba(21,38,47,.10);
+}
+@media (prefers-color-scheme: dark){
+ :root{--paper:#101518;--panel:#171E22;--ink:#EDE8DD;--ink2:#CFC9BC;--muted:#9A9487;--rule:#33403F;
+  --steel:#9FC9D3;--steel2:#BFE0E6;--amber:#E7A85C;--amber-soft:#3A2A19;--teal:#8FC9B6;--teal-soft:#1C332E;
+  --red:#F09A84;--red-soft:#3A211C;--green:#8FC9B6;--green-soft:#1C332E;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.68;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word}
+header{background:linear-gradient(158deg,#0B161B,#15262F 58%,#22414E);color:#F6F0E2;padding:1.15rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.82}
+header h1{font-size:1.28em;line-height:1.28;margin:.35em 0 .25em;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .badge{display:inline-block;margin-top:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;padding:.18em .75em;font-size:.66em;color:#FFE6BF;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:.9rem .85rem 3rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.9rem 1rem;margin:.8rem 0;box-shadow:var(--shadow)}
+h2{font-size:1.02em;margin:.1em 0 .55em;color:var(--steel)}
+h3{font-size:.9em;margin:1.1em 0 .45em;color:var(--steel2)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+.chips button{font:inherit;font-size:.78em;font-weight:800;padding:.45em .8em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer}
+.chips button.on{background:var(--steel);color:#FBF6EA;border-color:var(--steel)}
+.apps{display:grid;grid-template-columns:1fr;gap:.5rem}
+@media(min-width:640px){.apps{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.apps{grid-template-columns:1fr 1fr 1fr}}
+.app{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:.55rem .65rem;
+ display:flex;flex-direction:column;gap:.35rem}
+.app.sel{border-color:var(--amber);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 22%,transparent)}
+.app .top{display:flex;align-items:flex-start;gap:.5rem}
+.app .top input{width:1.15em;height:1.15em;margin-top:.2em;accent-color:var(--amber);flex:0 0 auto}
+.app .nm{flex:1;min-width:0;font-size:.84em;font-weight:800;line-height:1.35}
+.app .w{display:block;font-size:.72em;color:var(--muted);font-weight:700}
+.app .hrs{display:flex;align-items:center;gap:.4rem;font-size:.76em;color:var(--ink2)}
+.app .hrs input{width:5.4em;font:inherit;font-size:.95em;padding:.32em .5em;border:1px solid var(--rule);border-radius:8px;
+ background:var(--panel);color:var(--ink)}
+.app .hrs .u{color:var(--muted)}
+.app .note{font-size:.68em;color:var(--muted);line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,1fr)}}
+.f label{display:block;font-size:.74em;font-weight:800;color:var(--ink2);margin-bottom:.22em}
+.f input,.f select{width:100%;font:inherit;font-size:.95em;padding:.5em .6em;border:1px solid var(--rule);border-radius:10px;
+ background:var(--paper);color:var(--ink)}
+.f small{display:block;font-size:.66em;color:var(--muted);margin-top:.15em}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 .7rem}
+.presets button{font:inherit;font-size:.74em;font-weight:800;padding:.42em .75em;border-radius:999px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer}
+.presets button:hover{border-color:var(--steel);color:var(--steel)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.4rem 0 .7rem}
+@media(min-width:680px){.result{grid-template-columns:repeat(4,1fr)}}
+.big{border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:.6rem .7rem}
+.big b{display:block;font-size:1.3em;font-weight:900;letter-spacing:-.02em;color:var(--steel);line-height:1.2}
+.big span{display:block;font-size:.68em;color:var(--muted);font-weight:700}
+.status{border-radius:12px;padding:.7rem .9rem;font-size:.82em;line-height:1.6;margin:.5rem 0}
+.status.ok{background:var(--green-soft);border-left:5px solid var(--green)}
+.status.warn{background:var(--amber-soft);border-left:5px solid var(--amber)}
+.status.over{background:var(--red-soft);border-left:5px solid var(--red)}
+.status b{font-weight:900}
+.rows{margin:.5rem 0 0}
+.row{display:flex;justify-content:space-between;gap:.6rem;font-size:.8em;padding:.32em 0;border-top:1px dotted var(--rule)}
+.row:first-child{border-top:none}
+.row .n{min-width:0}
+.row .v{white-space:nowrap;font-weight:800;color:var(--steel)}
+.prtable{width:100%;border-collapse:collapse;font-size:.76em;margin-top:.4rem}
+.prtable th,.prtable td{border-bottom:1px solid var(--rule);padding:.32em .3em;text-align:left;vertical-align:top}
+.prtable th{color:var(--muted);font-weight:800}
+.prtable td:last-child,.prtable th:last-child{text-align:right;white-space:nowrap}
+.note{font-size:.74em;color:var(--muted);line-height:1.65;margin-top:.9rem}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:2rem 1rem 2.5rem;line-height:1.8}
+a{color:var(--teal)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media print{.presets,.chips,.apps{display:none}header{background:#fff;color:#000}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">POWER LOAD CALCULATOR · CAMPING &amp; CAR CAMPING · OFFLINE</div>
+  <h1>파워뱅크 용량·소비전력<br>계산기</h1>
+  <p>전기장판·인덕션·냉장고·선풍기·랜턴 — 쓸 기기와 시간을 넣으면 필요한 Wh와 사용 가능 일수, 과부하를 바로 계산합니다.</p>
+  <div class="badge">PC · 태블릿 · 모바일 반응형 · 인터넷 없이 작동 · ♾️ 평생 소장</div>
+</header>
+<main>
+  <div class="card">
+    <h2>1. 쓸 기기 고르기</h2>
+    <div class="chips" id="cats"></div>
+    <div class="apps" id="apps"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 배터리 조건</h2>
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="f"><label for="batteryWh">파워뱅크 정격 용량 (Wh)</label><input id="batteryWh" type="number" min="0" step="50" value="1024"><small>정격 1,000Wh급 = 1,024Wh인 제품이 흔함</small></div>
+      <div class="f"><label for="maxW">연속 출력 (W)</label><input id="maxW" type="number" min="10" step="50" value="1000"><small>동시 소비전력 합이 이 값을 넘으면 과부하</small></div>
+      <div class="f"><label for="eff">인버터 효율 (%)</label><input id="eff" type="number" min="50" max="100" step="1" value="85"><small>220V 변환 손실. 보통 85%</small></div>
+      <div class="f"><label for="dod">방전심도 DoD (%)</label><input id="dod" type="number" min="30" max="100" step="5" value="90"><small>인산철 90% · 납산 50%</small></div>
+      <div class="f"><label for="days">사용 일수 (일)</label><input id="days" type="number" min="1" max="30" step="1" value="1"><small>며칠 치를 계산할지</small></div>
+      <div class="f"><label for="margin">여유율</label><input id="margin" type="number" min="1" max="2" step="0.05" value="1.2"><small>추위·노화·오차 대비 1.2 권장</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. 계산 결과</h2>
+    <div class="result">
+      <div class="big"><b id="rDaily">0</b><span>하루 소비량 (Wh)</span></div>
+      <div class="big"><b id="rReq">0</b><span>필요 배터리 용량 (Wh)</span></div>
+      <div class="big"><b id="rDays">0</b><span>현재 배터리 사용 일수</span></div>
+      <div class="big"><b id="rPeak">0</b><span>동시 소비전력 (W)</span></div>
+    </div>
+    <div class="status ok" id="status"></div>
+    <h3>기기별 하루 소비량</h3>
+    <div class="rows" id="rows"></div>
+    <h3>파워뱅크 프리셋과 비교 (같은 조건)</h3>
+    <div id="preCmp"></div>
+    <p class="note">필요 용량 = 하루 소비량 ÷ 인버터 효율 × 사용 일수 × 여유율 ÷ 방전심도.
+    사용 가능 일수 = 정격 × 방전심도 ÷ (하루 소비량 ÷ 인버터 효율). 동시 소비전력은 사용 시간이 0보다 큰 기기의 W 합이며,
+    정격 출력의 85%를 넘으면 ‘주의’, 100%를 넘으면 ‘과부하’입니다. 모터가 있는 냉장고·에어컨·펌프는 기동 순간 정격의 1.5~3배가 쓰입니다.</p>
+  </div>
+
+  <p class="note">이 도구는 참고용 계산기입니다. 실제 제품의 인버터 효율·BMS·저온 특성에 따라 ±10% 차이가 납니다.
+  입력값은 이 기기에만 저장됩니다. 차 안·텐트 안에서 숯·부탄 난로를 켜지 마세요(일산화탄소).
+  © 2026 KORENART PRESS · 2027 캠핑·차박 실전 가이드 부속 도구 — 문의 korenart2030@gmail.com</p>
+</main>
+<footer>PC · 태블릿 · 모바일 반응형 · 오프라인 · ♾️ 평생 소장<br>2027 캠핑·차박 실전 가이드 · KORENART PRESS</footer>
+<script>
+var CATALOG = [{"id": "electric_blanket_s", "name": "전기장판·전기요(싱글)", "watts": 100, "duty": 1.0, "surge": 1.0, "typical_h": 8, "cat": "난방", "note": "8시간이면 800Wh. 겨울 차박 전력의 절반을 먹는다."}, {"id": "electric_blanket_d", "name": "전기장판(더블·2인)", "watts": 150, "duty": 1.0, "surge": 1.0, "typical_h": 8, "cat": "난방", "note": "싱글보다 1.5배. 대신 침낭을 쓰면 0Wh다."}, {"id": "heater_fan", "name": "캠핑 온풍기(전기)", "watts": 500, "duty": 1.0, "surge": 1.2, "typical_h": 4, "cat": "난방", "note": "4시간에 2,000Wh. 1,000Wh 파워뱅크로 반나절이다."}, {"id": "aircon_camp", "name": "캠핑카 에어컨(소형)", "watts": 500, "duty": 0.7, "surge": 2.5, "typical_h": 6, "cat": "냉방", "note": "기동 순간 1,250W가 넘는다. 인버터 출력의 2배를 봐야 한다."}, {"id": "fan_camp", "name": "캠핑 선풍기", "watts": 25, "duty": 1.0, "surge": 1.0, "typical_h": 8, "cat": "냉방", "note": "8시간 200Wh. 여름밤에는 이만한 게 없다."}, {"id": "induction", "name": "인덕션 1구", "watts": 1400, "duty": 1.0, "surge": 1.1, "typical_h": 0.5, "cat": "주방", "note": "밥 한 끼 30분이면 700Wh. 500W 제품에 꽂으면 과부하다."}, {"id": "electric_kettle", "name": "전기포트", "watts": 1500, "duty": 1.0, "surge": 1.0, "typical_h": 0.2, "cat": "주방", "note": "0.2시간 300Wh. 순간 출력 1,500W를 버텨야 한다."}, {"id": "rice_cooker", "name": "소형 전기밥솥", "watts": 400, "duty": 1.0, "surge": 1.0, "typical_h": 0.5, "cat": "주방", "note": "취사 30분에 200Wh. 보온을 켜 두면 하루 종일 빠진다."}, {"id": "coffee_machine", "name": "커피머신(캡슐)", "watts": 800, "duty": 1.0, "surge": 1.0, "typical_h": 0.15, "cat": "주방", "note": "한 잔 120Wh 안팎, 출력 800W."}, {"id": "electric_grill", "name": "전기 그릴", "watts": 1300, "duty": 0.8, "surge": 1.0, "typical_h": 1, "cat": "주방", "note": "1시간 1,040Wh. 숯·가스 버너보다 5배 이상 비싸다."}, {"id": "multi_cooker", "name": "전기 멀티쿠커", "watts": 700, "duty": 1.0, "surge": 1.0, "typical_h": 0.5, "cat": "주방", "note": "30분 350Wh. 밥·찌개·면을 한 냄비에."}, {"id": "fridge_45", "name": "캠핑 냉장고 45L", "watts": 45, "duty": 0.35, "surge": 1.8, "typical_h": 24, "cat": "냉장", "note": "컴프레서가 하루 35%만 돈다. 24시간 378Wh."}, {"id": "fridge_60", "name": "차량용 냉장고 60L", "watts": 55, "duty": 0.35, "surge": 1.8, "typical_h": 24, "cat": "냉장", "note": "24시간 462Wh. 2박이면 1,000Wh급이 안전하다."}, {"id": "lantern_led", "name": "LED 랜턴", "watts": 10, "duty": 1.0, "surge": 1.0, "typical_h": 6, "cat": "조명", "note": "6시간 60Wh. 스마트폰 배터리 하나보다 작다."}, {"id": "string_light", "name": "캠핑 스트링라이트", "watts": 12, "duty": 1.0, "surge": 1.0, "typical_h": 5, "cat": "조명", "note": "5시간 60Wh. 분위기와 안전을 함께 챙긴다."}, {"id": "laptop", "name": "노트북 충전", "watts": 65, "duty": 1.0, "surge": 1.0, "typical_h": 3, "cat": "전자", "note": "3시간 195Wh. 화면 밝기를 낮추면 20% 아낀다."}, {"id": "phone_charge", "name": "휴대폰 충전", "watts": 20, "duty": 1.0, "surge": 1.0, "typical_h": 2, "cat": "전자", "note": "2시간 40Wh. 보조배터리로 대신하면 파워뱅크를 아낀다."}, {"id": "drone", "name": "드론 배터리 충전", "watts": 60, "duty": 1.0, "surge": 1.0, "typical_h": 1, "cat": "전자", "note": "한 번 충전에 60Wh. 3개면 180Wh."}, {"id": "speaker", "name": "블루투스 스피커", "watts": 20, "duty": 1.0, "surge": 1.0, "typical_h": 4, "cat": "전자", "note": "4시간 80Wh. 볼륨이 크면 더 먹는다."}, {"id": "projector", "name": "미니 프로젝터", "watts": 50, "duty": 1.0, "surge": 1.0, "typical_h": 2, "cat": "전자", "note": "영화 한 편 100Wh."}, {"id": "tv_monitor", "name": "캠핑 TV·모니터", "watts": 60, "duty": 1.0, "surge": 1.0, "typical_h": 3, "cat": "전자", "note": "3시간 180Wh."}, {"id": "hair_dryer", "name": "헤어드라이어", "watts": 1600, "duty": 1.0, "surge": 1.0, "typical_h": 0.15, "cat": "생활", "note": "10분 267Wh지만 출력 1,600W — 대형 기기가 필요하다."}, {"id": "water_pump", "name": "워터펌프", "watts": 40, "duty": 1.0, "surge": 1.5, "typical_h": 0.5, "cat": "생활", "note": "30분 20Wh. 샤워·설거지에 쓴다."}, {"id": "action_cam", "name": "액션캠·카메라 충전", "watts": 15, "duty": 1.0, "surge": 1.0, "typical_h": 2, "cat": "전자", "note": "2시간 30Wh."}];
+var PRESETS = [{"key": "p300", "name": "미니 파워뱅크 300Wh급", "wh": 300, "max_w": 300}, {"key": "p500", "name": "캠핑 파워뱅크 500Wh급", "wh": 512, "max_w": 500}, {"key": "p1000", "name": "캠핑 파워뱅크 1,000Wh급", "wh": 1024, "max_w": 1000}, {"key": "p1500", "name": "캠핑 파워뱅크 1,500Wh급", "wh": 1536, "max_w": 1800}, {"key": "p2000", "name": "대용량 파워뱅크 2,000Wh급", "wh": 2048, "max_w": 2000}, {"key": "diy100", "name": "DIY 인산철 12.8V 100Ah", "wh": 1280, "max_w": 1000}, {"key": "diy200", "name": "DIY 인산철 12.8V 200Ah", "wh": 2560, "max_w": 2000}];
+var KEY = 'camppower2027';
+var CATS = ['전체','난방','냉방','주방','냉장','조명','전자','생활'];
+var state = {cat:'전체', hours:{}, batteryWh:1024, maxW:1000, eff:85, dod:90, days:1, margin:1.2};
+
+function byId(id){ for(var i=0;i<CATALOG.length;i++){ if(CATALOG[i].id===id) return CATALOG[i]; } return null; }
+function activeItems(){ var out=[]; for(var i=0;i<CATALOG.length;i++){ var a=CATALOG[i]; var h=state.hours[a.id];
+  if(h===undefined) h=0; h=Number(h)||0; if(h>0) out.push({id:a.id, hours:h}); } return out; }
+function dailyWh(items){ var t=0; for(var i=0;i<items.length;i++){ var a=byId(items[i].id); if(!a) continue;
+  t += a.watts * Number(items[i].hours||0) * a.duty; } return t; }
+function peakW(items){ var t=0; for(var i=0;i<items.length;i++){ var a=byId(items[i].id); if(a && Number(items[i].hours||0)>0) t += a.watts; } return t; }
+function surgeW(items){ var base=0, extra=0; for(var i=0;i<items.length;i++){ var a=byId(items[i].id); if(!a || Number(items[i].hours||0)<=0) continue;
+  base += a.watts; var e=a.watts*a.surge - a.watts; if(e>extra) extra=e; } return base+extra; }
+function requiredWh(daily, days, dod, eff, margin){ if(daily<=0) return 0;
+  var raw = daily/(eff/100) * Number(days) * Number(margin) / (dod/100); return Math.ceil(raw/10)*10; }
+function runtimeDays(batt, daily, dod, eff){ if(daily<=0) return Infinity;
+  return (batt*(dod/100)) / (daily/(eff/100)); }
+function loadLevel(peak, maxW){ if(peak > maxW) return 'over'; if(peak > maxW*0.85) return 'warn'; return 'ok'; }
+function assess(inp){
+  var items = []; var src = inp.items || [];
+  for(var i=0;i<src.length;i++){ if(Number(src[i].hours||0)>0) items.push({id:src[i].id, hours:Number(src[i].hours)}); }
+  var battery=Number(inp.batteryWh||0), maxW=Number(inp.maxW||0), dod=Number(inp.dod||90), eff=Number(inp.eff||85);
+  var days=Number(inp.days||1), margin=Number(inp.margin||1.2);
+  var daily = dailyWh(items), peak = peakW(items), surge = surgeW(items);
+  var req = requiredWh(daily, days, dod, eff, margin);
+  var usable = battery*dod/100;
+  var dAvail = runtimeDays(battery, daily, dod, eff);
+  var lvl = loadLevel(peak, maxW);
+  var by = [];
+  for(var j=0;j<items.length;j++){ var a=byId(items[j].id); if(!a) continue;
+    by.push({id:a.id, name:a.name, watts:a.watts, hours:items[j].hours, duty:a.duty,
+             wh: Math.round(a.watts*items[j].hours*a.duty*10)/10}); }
+  return {daily_wh:daily, peak_w:peak, surge_w:surge, required_wh:req, usable_wh:usable,
+          runtime_days: (daily>0 ? dAvail : null), level:lvl,
+          level_label: lvl==='over' ? '과부하 — 출력 초과' : (lvl==='warn' ? '주의 — 출력 85% 초과' : '정상'),
+          surge_over: surge>maxW, shortfall: battery<req, by:by};
+}
+function fmt(n){ if(n===null || !isFinite(n)) return '∞'; return Math.round(n).toLocaleString('ko-KR'); }
+function fmt1(n){ return (Math.round(n*10)/10).toLocaleString('ko-KR'); }
+
+var ready=false;
+function save(){ var js=JSON.stringify(state);
+  try{ localStorage.setItem(KEY, js); }catch(e){}
+  try{ window.name='CAMPPOWER2027:'+js; }catch(e){}
+}
+function load(){ var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){}
+  if(!raw){ try{ if(window.name && window.name.indexOf('CAMPPOWER2027:')===0) raw=window.name.slice(14); }catch(e){} }
+  if(!raw) return; try{ var s=JSON.parse(raw);
+  if(s && typeof s==='object'){ state=Object.assign(state, s); if(!state.hours) state.hours={}; } }catch(e){} }
+
+function renderCats(){
+  var host=document.getElementById('cats'); host.innerHTML='';
+  CATS.forEach(function(c){ var b=document.createElement('button'); b.textContent=c; if(c===state.cat) b.className='on';
+    b.onclick=function(){ state.cat=c; renderCats(); renderApps(); }; host.appendChild(b); });
+  if(!state.cat) state.cat='전체';
+}
+function renderApps(){
+  var host=document.getElementById('apps'); host.innerHTML='';
+  CATALOG.forEach(function(a){
+    if(state.cat && state.cat!=='전체' && a.cat!==state.cat) return;
+    var h = state.hours[a.id]; var on = Number(h||0)>0;
+    var el=document.createElement('div'); el.className='app'+(on?' sel':'');
+    el.innerHTML='<div class="top"><input type="checkbox" id="ck-'+a.id+'" '+(on?'checked':'')+'>'+
+      '<label class="nm" for="ck-'+a.id+'">'+a.name+'<span class="w">'+a.watts.toLocaleString('ko-KR')+'W'+(a.duty<1?' · 가동률 '+Math.round(a.duty*100)+'%':'')+'</span></label></div>'+
+      '<div class="hrs"><span>하루</span><input type="number" id="hr-'+a.id+'" min="0" max="24" step="0.25" value="'+(h!==undefined?h:a.typical_h)+'"><span class="u">시간</span></div>'+
+      '<div class="note">'+a.note+'</div>';
+    host.appendChild(el);
+    var ck=el.querySelector('#ck-'+a.id); var hi=el.querySelector('#hr-'+a.id);
+    ck.onchange=function(){ if(ck.checked){ if(!(Number(hi.value)>0)) hi.value=a.typical_h; state.hours[a.id]=Number(hi.value)||a.typical_h; }
+      else { state.hours[a.id]=0; } el.className='app'+(Number(state.hours[a.id])>0?' sel':''); update(); };
+    hi.oninput=function(){ var v=Number(hi.value)||0; state.hours[a.id]= v>0 ? v : 0;
+      ck.checked = v>0; el.className='app'+(v>0?' sel':''); update(); };
+  });
+}
+function renderPresets(){
+  var host=document.getElementById('presets'); host.innerHTML='';
+  PRESETS.forEach(function(p){ var b=document.createElement('button'); b.textContent=p.name+' ('+p.wh+'Wh/'+p.max_w+'W)';
+    b.onclick=function(){ state.batteryWh=p.wh; state.maxW=p.max_w; syncInputs(); update(); }; host.appendChild(b); });
+}
+function syncInputs(){
+  ['batteryWh','maxW','eff','dod','days','margin'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=state[id]; });
+}
+function readInputs(){
+  ['batteryWh','maxW','eff','dod','days','margin'].forEach(function(id){ var el=document.getElementById(id); if(el) state[id]=Number(el.value)||0; });
+}
+function update(){
+  readInputs();
+  var items=activeItems();
+  var r=assess({items:items, batteryWh:state.batteryWh, maxW:state.maxW, eff:state.eff, dod:state.dod, days:state.days, margin:state.margin});
+  document.getElementById('rDaily').textContent=fmt(r.daily_wh);
+  document.getElementById('rReq').textContent=fmt(r.required_wh);
+  document.getElementById('rDays').textContent=(r.runtime_days===null?'—':fmt1(r.runtime_days));
+  document.getElementById('rPeak').textContent=fmt(r.peak_w);
+  var st=document.getElementById('status'); st.className='status '+(r.level==='ok' && r.shortfall ? 'warn' : r.level);
+  if(r.level==='over'){
+    st.innerHTML='<b>과부하 — 이 조건에서는 전원이 차단됩니다.</b> 동시 소비전력 '+fmt(r.peak_w)+'W가 연속 출력 '+fmt(state.maxW)+
+      'W를 넘습니다. 고출력 기기(인덕션·전기포트·전기그릴 등)를 하나씩 쓰거나, 출력이 '+fmt(Math.ceil(r.peak_w/100)*100)+'W 이상인 파워뱅크로 바꾸세요.';
+  } else if(r.level==='warn'){
+    st.innerHTML='<b>주의 — 출력 여유가 '+(100-Math.round(r.peak_w/state.maxW*100))+'%뿐입니다.</b> 동시 소비전력 '+fmt(r.peak_w)+'W / 연속 출력 '+fmt(state.maxW)+
+      'W.'+(r.surge_over?' 기동 순간 '+fmt(r.surge_w)+'W까지 오르므로 모터 기기는 따로 켜세요.':' 고출력 기기를 하나씩 켜세요.');
+  } else if(r.shortfall){
+    st.innerHTML='<b>용량 부족 — 필요 '+fmt(r.required_wh)+'Wh / 현재 '+fmt(state.batteryWh)+'Wh.</b> 사용 '+(state.days)+'일 기준으로 '+
+      fmt(r.required_wh-state.batteryWh)+'Wh가 부족합니다. 배터리를 키우거나 사용 시간을 줄이세요. 지금 배터리로 약 '+fmt1(r.runtime_days)+'일 사용 가능합니다.';
+  } else if(r.daily_wh<=0){
+    st.innerHTML='<b>기기를 고르세요.</b> 위에서 쓸 기기에 체크하고 하루 사용 시간을 입력하면 결과가 나옵니다.';
+  } else {
+    st.innerHTML='<b>정상 — 사용 가능.</b> 하루 '+fmt(r.daily_wh)+'Wh 소비, '+state.days+'일 기준 필요 용량 '+fmt(r.required_wh)+
+      'Wh 이하입니다. 현재 배터리('+fmt(state.batteryWh)+'Wh)로 약 '+fmt1(r.runtime_days)+'일 쓸 수 있고, 동시 부하는 출력의 '+Math.round(r.peak_w/state.maxW*100)+'%입니다.'+
+      (r.surge_over?' 단, 기동 순간 '+fmt(r.surge_w)+'W가 필요할 수 있습니다.':'');
+  }
+  var rows=document.getElementById('rows');
+  if(!items.length){ rows.innerHTML='<p class="note">선택된 기기가 없습니다.</p>'; }
+  else { rows.innerHTML = r.by.map(function(x){ return '<div class="row"><span class="n">'+x.name+' · '+x.watts.toLocaleString('ko-KR')+'W × '+
+      x.hours+'h'+(x.duty<1?' × '+Math.round(x.duty*100)+'%':'')+'</span><span class="v">'+fmt1(x.wh)+' Wh</span></div>'; }).join(''); }
+  var pc=document.getElementById('preCmp');
+  if(r.daily_wh<=0){ pc.innerHTML='<p class="note">기기를 고르면 프리셋별 사용 가능 일수가 나옵니다.</p>'; }
+  else { pc.innerHTML='<table class="prtable"><tr><th>파워뱅크</th><th>정격</th><th>출력</th><th>사용 가능</th></tr>'+
+      PRESETS.map(function(p){ var d=runtimeDays(p.wh, r.daily_wh, state.dod, state.eff);
+        var fit=(p.max_w>=r.peak_w)?'':' <span style="color:var(--red)">출력부족</span>';
+        return '<tr><td>'+p.name+'</td><td>'+p.wh.toLocaleString('ko-KR')+'Wh</td><td>'+p.max_w.toLocaleString('ko-KR')+'W'+fit+'</td><td>'+fmt1(d)+'일</td></tr>'; }).join('')+'</table>'; }
+  if(ready) save();
+}
+renderCats(); renderPresets(); load(); syncInputs(); renderApps();
+['batteryWh','maxW','eff','dod','days','margin'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', update); });
+update(); ready=true;
+window.__power = {catalog:CATALOG, presets:PRESETS, dailyWh:dailyWh, peakW:peakW, surgeW:surgeW,
+  requiredWh:requiredWh, runtimeDays:runtimeDays, loadLevel:loadLevel, assess:assess, byId:byId};
+</script>
+</body>
+</html>

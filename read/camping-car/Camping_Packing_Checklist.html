@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15262F">
+<meta name="description" content="캠핑·차박 짐 체크리스트 — 계절(봄·여름·가을·겨울) × 형태(오토캠핑·차박·당일피크닉) × 인원(솔로·커플·가족)을 고르면 82개 기본 항목에서 맞춤형 짐 목록을 만들어 줍니다. 로컬 저장·인쇄·초기화. 오프라인 작동, PC·태블릿·모바일 반응형.">
+<meta name="author" content="KORENART PRESS">
+<title>캠핑·차박 짐 체크리스트 — 2027 캠핑·차박 실전 가이드</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#FCFAF5;--panel:#FFFDF7;--ink:#161C21;--ink2:#33404A;--muted:#6C6759;--rule:#DDD6C7;
+ --steel:#15262F;--steel2:#22414E;--amber:#B87333;--amber-soft:#F7E9D7;--teal:#2F6B6A;--teal-soft:#E6F0EF;
+ --green:#2F6B3A;--green-soft:#E4EFE3;--shadow:0 2px 14px rgba(21,38,47,.10);
+}
+@media (prefers-color-scheme: dark){
+ :root{--paper:#101518;--panel:#171E22;--ink:#EDE8DD;--ink2:#CFC9BC;--muted:#9A9487;--rule:#33403F;
+  --steel:#9FC9D3;--steel2:#BFE0E6;--amber:#E7A85C;--amber-soft:#3A2A19;--teal:#8FC9B6;--teal-soft:#1C332E;
+  --green:#8FC9B6;--green-soft:#1C332E;--shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.68;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+ word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{background:linear-gradient(158deg,#0B161B,#15262F 58%,#22414E);color:#F6F0E2;padding:1.15rem 1rem 1rem}
+header .k{font-size:.62em;letter-spacing:.2em;opacity:.82}
+header h1{font-size:1.28em;line-height:1.28;margin:.35em 0 .25em;font-weight:900;letter-spacing:-.01em}
+header p{margin:0;font-size:.8em;color:#DFD5C0}
+header .badge{display:inline-block;margin-top:.6em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:999px;padding:.18em .75em;font-size:.66em;color:#FFE6BF;font-weight:700}
+main{max-width:880px;margin:0 auto;padding:.9rem .85rem 3rem}
+.ctrl{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:.85rem 1rem;margin:.8rem 0;box-shadow:var(--shadow);position:sticky;top:0;z-index:20}
+.grp{margin:.35rem 0}
+.grp .lab{display:block;font-size:.7em;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:.28rem}
+.seg{display:flex;gap:.35rem;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:4.2em;font:inherit;font-size:.8em;font-weight:800;padding:.5em .4em;border-radius:10px;
+ border:1px solid var(--rule);background:var(--paper);color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--steel);color:#FBF6EA;border-color:var(--steel)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.55rem;font-size:.8em;font-weight:800;color:var(--ink2)}
+.bar .cnt b{color:var(--amber)}
+.progress{height:8px;background:var(--rule);border-radius:999px;overflow:hidden;margin-top:.35rem}
+.progress > i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .2s}
+.actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+.actions button{font:inherit;font-size:.78em;font-weight:800;padding:.48em .9em;border-radius:10px;border:1px solid var(--rule);
+ background:var(--paper);color:var(--ink2);cursor:pointer}
+.actions button.pri{background:var(--amber);border-color:var(--amber);color:#12100A}
+.actions button.dan{color:var(--red,#A6321F)}
+.summary{font-size:.8em;color:var(--muted);margin:.5rem 0 0;line-height:1.6}
+.summary b{color:var(--steel)}
+.cat{margin:1.15rem 0 .3rem}
+.cat h2{font-size:.98em;color:var(--steel);display:flex;align-items:center;gap:.5rem;margin:0 0 .4rem;border-bottom:2px solid var(--steel);padding-bottom:.25em}
+.cat h2 .n{font-size:.68em;background:var(--amber-soft);color:var(--amber);font-weight:900;padding:.12em .6em;border-radius:999px}
+.item{display:flex;align-items:flex-start;gap:.65rem;background:var(--panel);border:1px solid var(--rule);border-radius:11px;
+ padding:.55rem .7rem;margin:.35rem 0;cursor:pointer}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.item .box{flex:0 0 auto;width:1.35em;height:1.35em;border:2px solid var(--rule);border-radius:6px;margin-top:.15em;
+ display:flex;align-items:center;justify-content:center;font-size:.85em;font-weight:900;color:#fff;background:var(--paper)}
+.item input:checked + .box{background:var(--teal);border-color:var(--teal)}
+.item input:checked + .box::after{content:'✓'}
+.item input:checked ~ .txt .nm{text-decoration:line-through;color:var(--muted)}
+.item input:focus-visible + .box{outline:2px solid var(--steel);outline-offset:2px}
+.item .txt{flex:1;min-width:0}
+.item .nm{display:block;font-size:.86em;font-weight:800;line-height:1.45}
+.item .qty{display:inline-block;font-size:.68em;font-weight:900;color:var(--amber);background:var(--amber-soft);
+ border-radius:999px;padding:.05em .55em;margin-left:.3em;vertical-align:middle}
+.item .note{display:block;font-size:.72em;color:var(--muted);line-height:1.5;margin-top:.12em}
+.empty{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85em}
+.note2{font-size:.74em;color:var(--muted);line-height:1.65;margin-top:1rem}
+footer{text-align:center;font-size:.72em;color:var(--muted);padding:2rem 1rem 2.5rem;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(10px);background:var(--steel);color:#FBF6EA;
+ padding:.5em .9em;border-radius:999px;font-size:.78em;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:90}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+ header{background:#fff;color:#000;padding:0 0 .4cm;border-bottom:2px solid #15262F}
+ header .k,header .badge{display:none}
+ .ctrl .seg,.ctrl .actions,.ctrl .progress{display:none}
+ .ctrl{position:static;box-shadow:none;border:none;padding:0;margin:.2cm 0}
+ .ctrl .summary{font-size:9.5pt;color:#000}
+ body{background:#fff;font-size:10.5pt}
+ main{max-width:none;padding:0}
+ .item{break-inside:avoid;page-break-inside:avoid;padding:.25cm .3cm;margin:.12cm 0;border-color:#bbb}
+ .cat{break-after:avoid}
+ footer{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">CAMPING PACKING CHECKLIST · OFFLINE</div>
+  <h1>캠핑·차박 짐<br>체크리스트</h1>
+  <p>계절 × 형태 × 인원을 고르면 82개 기본 항목에서 내 조건에 맞는 짐 목록을 만들어 줍니다.</p>
+  <div class="badge">PC · 태블릿 · 모바일 반응형 · 로컬 저장 · 인쇄 · ♾️ 평생 소장</div>
+</header>
+<main>
+  <div class="ctrl">
+    <div class="grp"><span class="lab">계절</span><div class="seg" id="seg-season"></div></div>
+    <div class="grp"><span class="lab">형태</span><div class="seg" id="seg-mode"></div></div>
+    <div class="grp"><span class="lab">인원</span><div class="seg" id="seg-people"></div></div>
+    <div class="bar"><span class="cnt" id="cnt">총 0개 · 체크 0개</span><span id="pct">0%</span></div>
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="actions">
+      <button class="pri" id="printBtn">인쇄</button>
+      <button id="resetBtn" class="dan">체크 초기화</button>
+      <button id="allBtn">전체 체크</button>
+    </div>
+    <p class="summary" id="summary"></p>
+  </div>
+
+  <div id="list"></div>
+
+  <p class="note2">체크 상태와 선택은 이 기기의 브라우저에만 저장됩니다(localStorage). 인쇄를 누르면 현재 목록이 종이로 나옵니다.
+  안전 카테고리(일산화탄소 경보기·화재 경보기·소화기·구급함)는 모든 오토캠핑·차박 조합에 포함됩니다.
+  © 2026 KORENART PRESS · 2027 캠핑·차박 실전 가이드 부속 도구 — 문의 korenart2030@gmail.com</p>
+</main>
+<footer>PC · 태블릿 · 모바일 반응형 · 오프라인 · ♾️ 평생 소장<br>2027 캠핑·차박 실전 가이드 · KORENART PRESS</footer>
+<div id="toast" role="status"></div>
+<script>
+var ITEMS = [{"id": "tent_main", "name": "텐트(돔·리빙쉘)", "cat": "base", "types": ["auto"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "리빙쉘·돔 모두 가능. 4~5인용이면 2~3인 가족"}, {"id": "tarp", "name": "타프(3×4m 이상)+폴대·팩·가이로프", "cat": "base", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "여름 햇빛·비, 가을 바람을 막는다"}, {"id": "ground_sheet", "name": "그라운드시트(방수)", "cat": "base", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "텐트 바닥 보호와 습기 차단"}, {"id": "hammer", "name": "팩 해머·스테이크 예비 4개", "cat": "base", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "스테이크는 항상 하나씩 부러진다"}, {"id": "level_mat", "name": "차박 평탄화 매트(접이식 5~8cm)", "cat": "base", "types": ["car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "SUV·MPV 뒷좌석 접은 높이 차를 메운다"}, {"id": "leveling_block", "name": "평탄화 블록·고임목", "cat": "base", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 2, "note": "경사진 지면에서 차를 수평으로"}, {"id": "screen_room", "name": "모기장·방충망", "cat": "base", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn"], "people": ["solo", "couple", "family"], "qty": 1, "note": "여름밤 모기와 벌레"}, {"id": "windscreen", "name": "윈드스크린·방풍막", "cat": "base", "types": ["auto"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "바람을 막고 실내 온도를 올린다"}, {"id": "picnic_mat", "name": "피크닉 매트(방수)", "cat": "base", "types": ["picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "잔디·모래차밭용"}, {"id": "folding_table", "name": "접이식 테이블", "cat": "base", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "밥·조리·정리의 중심"}, {"id": "chair", "name": "접이식 의자", "cat": "base", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "1인 1의자"}, {"id": "wagon", "name": "캠핑 왜건", "cat": "base", "types": ["auto"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["couple", "family"], "qty": 1, "note": "짐을 한 번에 옮긴다"}, {"id": "rug", "name": "캠핑 매트(현관·텐트 앞)", "cat": "base", "types": ["auto"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "흙·모래를 텐트 안에 안 들인다"}, {"id": "storage_box", "name": "수납 박스(접이식)", "cat": "base", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 3}, "note": "주방·식품·의류를 분리"}, {"id": "sleeping_bag", "name": "침낭(계절용·방수)", "cat": "bed", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "최저기온보다 한 등급 낮게"}, {"id": "blanket", "name": "여분 담요·극세사 이불", "cat": "bed", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 1, "family": 2}, "note": "추울 때 덮는 것 하나가 안전판"}, {"id": "pillow", "name": "캠핑 베개", "cat": "bed", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "작고 압축되는 것"}, {"id": "air_mat", "name": "에어매트·자충매트", "cat": "bed", "types": ["auto"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "땅에서 올라오는 냉기는 매트 두께가 막는다"}, {"id": "electric_blanket", "name": "전기장판·전기요(12V/220V)", "cat": "bed", "types": ["car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "파워뱅크 용량을 먼저 계산"}, {"id": "winter_insulation", "name": "텐트 단열 시트·단열 매트", "cat": "bed", "types": ["auto", "car"], "seasons": ["winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "겨울 바닥 냉기를 막는다"}, {"id": "wool_blanket", "name": "울 담요·발열 담요", "cat": "bed", "types": ["auto", "car"], "seasons": ["winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 3}, "note": "전기를 안 쓰는 난방"}, {"id": "hot_pack", "name": "핫팩·발열 패치", "cat": "bed", "types": ["auto", "car", "picnic"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 2, "couple": 4, "family": 8}, "note": "침낭 안에 넣기 전에 양말 위로"}, {"id": "dehumidifier", "name": "결로 흡습제·제습포", "cat": "bed", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 2, "note": "창가에 두면 아침 결로가 줄어든다"}, {"id": "stove", "name": "캠핑 스토브·버너", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "가스·알코올 모두 가능"}, {"id": "gas_canister", "name": "부탄 가스(예비 포함)", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 2, "couple": 2, "family": 4}, "note": "영하 5도 이하에서는 부탄 압력이 떨어진다"}, {"id": "pot", "name": "코펠·냄비 세트", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "2~3인용이면 넉넉"}, {"id": "pan", "name": "프라이팬", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "손잡이 분리형이 좋다"}, {"id": "kettle", "name": "주전자", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "물 1L를 3분에"}, {"id": "dishes", "name": "그릇·컵·수저 세트", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "1인 1세트"}, {"id": "knife_board", "name": "칼·도마", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "도마는 접이식"}, {"id": "dishwash", "name": "설거지 통·수세미·세제", "cat": "kitchen", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "세제는 소량만"}, {"id": "cooler", "name": "아이스박스·보냉백", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "식품 보관. 얼음은 위에서 아래로"}, {"id": "bbq_grill", "name": "바비큐 그릴·숯·점화제", "cat": "kitchen", "types": ["auto", "car"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "숯은 캠핑장 지정 화로만"}, {"id": "kitchen_towel", "name": "키친타월·행주", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "기름 닦고 불 닦고"}, {"id": "trash_bags", "name": "쓰레기봉투·비닐봉지", "cat": "kitchen", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "되가져올 것을 처음부터 분리"}, {"id": "power_station", "name": "파워뱅크(인산철)·인버터", "cat": "power", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "여유 있게 한 단계 위 용량"}, {"id": "solar_panel", "name": "접이식 태양광 패널", "cat": "power", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "2박 이상이면 충전 보충"}, {"id": "led_lantern", "name": "LED 랜턴", "cat": "power", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 2}, "note": "밝기 3단계 이상"}, {"id": "string_light", "name": "캠핑 스트링라이트", "cat": "power", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "분위기와 야간 이동 안전"}, {"id": "headlamp", "name": "헤드랜턴", "cat": "power", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "두 손이 자유로운 조명"}, {"id": "power_cable", "name": "멀티탭·연장선·USB 케이블", "cat": "power", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "찾기 쉽게 한 주머니에"}, {"id": "car_charger", "name": "시거잭 충전기·보조배터리", "cat": "power", "types": ["car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "차량 12V로 휴대폰·랜턴 충전"}, {"id": "fan_camp", "name": "캠핑 선풍기", "cat": "power", "types": ["auto", "car"], "seasons": ["summer"], "people": ["solo", "couple", "family"], "qty": 1, "note": "25W면 하룻밤 200Wh"}, {"id": "extra_battery", "name": "건전지·충전지 예비", "cat": "power", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "AA·AAA 각 4개"}, {"id": "inverter", "name": "차량용 인버터(12V→220V)", "cat": "power", "types": ["car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "정격 출력이 동시 소비전력 이상"}, {"id": "water_jug", "name": "식수(2L 페트·물통)", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 2, "couple": 4, "family": 8}, "note": "1인 하루 2L + 조리용 1L"}, {"id": "water_container", "name": "물통(10L 이상)", "cat": "food", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "설거지·세면용"}, {"id": "ice", "name": "얼음·아이스팩", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "출발 전 냉동실에 얼려 둔다"}, {"id": "coffee_tea", "name": "커피·차·설탕", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "캠핑의 아침"}, {"id": "condiment", "name": "소금·간장·기름·양념", "cat": "food", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "소용량으로"}, {"id": "food_main", "name": "메인 식재료(끼니별)", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "먹을 만큼만. 남으면 귀가 후 폐기"}, {"id": "snack", "name": "간식·과일", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "밤에 출출할 때"}, {"id": "instant_food", "name": "비상식량(라면·통조림)", "cat": "food", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "비에 갇혔을 때 한 끼"}, {"id": "thermos", "name": "보온병·보냉병", "cat": "food", "types": ["auto", "car", "picnic"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "뜨거운 물은 체온이 된다"}, {"id": "water_filter", "name": "정수 필터·정수정", "cat": "food", "types": ["auto", "car"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "노지 소스라치오용"}, {"id": "clothes_base", "name": "갈아입을 옷(1일 1벌)", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "땀·비에 젖은 옷은 입지 않는다"}, {"id": "warm_layer", "name": "보온 레이어(플리스·경량 패딩)", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "여름에도 새벽은 춥다"}, {"id": "rain_gear", "name": "우비·방수 자켓", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "캠핑은 비를 만나기 쉽다"}, {"id": "shoes", "name": "여분 신발·샌들", "cat": "wear", "types": ["auto", "car"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "젖은 신발 대신 크록스"}, {"id": "boots", "name": "방수 부츠", "cat": "wear", "types": ["auto", "car"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "이슬·눈·질척한 땅"}, {"id": "towel", "name": "수건·세면도구", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": {"solo": 1, "couple": 2, "family": 4}, "note": "수건은 2장이면 충분"}, {"id": "toilet_paper", "name": "휴지·물티슈", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "야영지 화장실 대비"}, {"id": "sunscreen", "name": "선크림·모자·선글라스", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer"], "people": ["solo", "couple", "family"], "qty": 1, "note": "산 위 자외선은 2배"}, {"id": "mosquito", "name": "모기 기피제·벌레 퇴치", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["spring", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "해 질 녘에 뿌린다"}, {"id": "winter_gear", "name": "방한모·장갑·목도리·양말", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "머리·손·발 세 곳을 막는다"}, {"id": "heat_gear", "name": "쿨링 타월·냉감 의류", "cat": "wear", "types": ["auto", "car", "picnic"], "seasons": ["summer"], "people": ["solo", "couple", "family"], "qty": 1, "note": "폭염 특보에는 캠핑 자체를 피한다"}, {"id": "first_aid", "name": "구급함(소독약·반창고·진통제)", "cat": "safety", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "매번 내용물 점검"}, {"id": "co_alarm", "name": "일산화탄소 경보기", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "캠핑 안전 1순위. 취침 전 시험 동작"}, {"id": "smoke_alarm", "name": "화재·연기 경보기", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "차 안·텐트 입구 가까이"}, {"id": "fire_extinguisher", "name": "소형 소화기(ABC)", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "차 트렁크 손 닿는 곳"}, {"id": "flashlight_work", "name": "작업등·비상 조명", "cat": "safety", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "정전·철수 때"}, {"id": "whistle", "name": "호각·비상 신호", "cat": "safety", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "목이 쉬어도 들린다"}, {"id": "rope", "name": "로프(5mm 10m×2)·타이다운", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 2, "note": "매듭 7가지 중 2개는 익혀 둔다"}, {"id": "repair_kit", "name": "텐트 수선 키트·매직테이프", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "찢어짐·지퍼 고장"}, {"id": "medicine", "name": "상비약(지사제·소화제·알레르기)", "cat": "safety", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "복용 중인 약은 더 챙긴다"}, {"id": "emergency_blanket", "name": "비상 담요(은박)", "cat": "safety", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "저체온증·사고 대비"}, {"id": "tarp_clip", "name": "타프 클립·집게", "cat": "etc", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "타프·플라이 고정 보조"}, {"id": "umbrella", "name": "우산·파라솔", "cat": "etc", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "갑자기 내리는 비"}, {"id": "camera", "name": "카메라·삼각대", "cat": "etc", "types": ["auto", "car", "picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "별과 일출"}, {"id": "book_game", "name": "보드게임·책·블루투스 스피커", "cat": "etc", "types": ["auto", "car"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "비 오는 날의 시간"}, {"id": "picnic_basket", "name": "피크닉 바구니·식기 세트", "cat": "etc", "types": ["picnic"], "seasons": ["spring", "summer", "autumn", "winter"], "people": ["solo", "couple", "family"], "qty": 1, "note": "당일 피크닉용"}, {"id": "sunshade", "name": "그늘막·차량 선쉴드", "cat": "etc", "types": ["picnic", "car"], "seasons": ["summer"], "people": ["solo", "couple", "family"], "qty": 1, "note": "여름 주차 차량 온도"}];
+var CATS = [["base", "기본·텐트"], ["bed", "침구·난방"], ["kitchen", "주방·요리"], ["power", "전력·조명"], ["food", "식품·물"], ["wear", "의류·세면"], ["safety", "안전·응급"], ["etc", "편의·장비"]];
+var SEASONS = [["spring", "봄"], ["summer", "여름"], ["autumn", "가을"], ["winter", "겨울"]];
+var MODES = [["auto", "오토캠핑"], ["car", "차박"], ["picnic", "당일피크닉"]];
+var PEOPLE = [["solo", "솔로"], ["couple", "커플"], ["family", "가족"]];
+var KEY = 'campack2027';
+var state = {season:'spring', mode:'car', people:'solo', checked:[]};
+
+function qtyFor(it, people){ if(typeof it.qty === 'number') return it.qty; return Number(it.qty[people])||1; }
+function buildChecklist(season, mode, people){
+  var out = [];
+  for(var i=0;i<ITEMS.length;i++){ var it=ITEMS[i];
+    if(it.seasons.indexOf(season)<0) continue;
+    if(it.types.indexOf(mode)<0) continue;
+    if(it.people.indexOf(people)<0) continue;
+    out.push({id:it.id, name:it.name, cat:it.cat, qty:qtyFor(it, people), note:it.note});
+  }
+  return out;
+}
+function summary(season, mode, people){
+  var rows=buildChecklist(season, mode, people); var by={};
+  rows.forEach(function(r){ by[r.cat]=(by[r.cat]||0)+1; });
+  return {count:rows.length, by_cat:by};
+}
+function hasChecked(id){ return state.checked.indexOf(id)>=0; }
+function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.classList.remove('show'); },2200); }
+function save(){ var js=JSON.stringify(state);
+  try{ localStorage.setItem(KEY, js); }catch(e){}
+  try{ window.name='CAMPACK2027:'+js; }catch(e){}
+}
+function load(){ var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){}
+  if(!raw){ try{ if(window.name && window.name.indexOf('CAMPACK2027:')===0) raw=window.name.slice(12); }catch(e){} }
+  if(!raw) return; try{ var s=JSON.parse(raw);
+  if(s && typeof s==='object'){ state=Object.assign(state, s); if(!Array.isArray(state.checked)) state.checked=[]; } }catch(e){} }
+
+function renderSegs(){
+  function fill(hostId, defs, key){
+    var host=document.getElementById(hostId); host.innerHTML='';
+    defs.forEach(function(d){ var b=document.createElement('button'); b.textContent=d[1]; b.dataset.v=d[0];
+      if(state[key]===d[0]) b.className='on';
+      b.onclick=function(){ state[key]=d[0]; save(); renderSegs(); render(); }; host.appendChild(b); });
+  }
+  fill('seg-season', SEASONS, 'season');
+  fill('seg-mode', MODES, 'mode');
+  fill('seg-people', PEOPLE, 'people');
+}
+function render(){
+  var rows=buildChecklist(state.season, state.mode, state.people);
+  var host=document.getElementById('list'); host.innerHTML='';
+  if(!rows.length){ host.innerHTML='<div class="empty">이 조합에 맞는 항목이 없습니다.</div>'; return; }
+  var groups={}; var order=[];
+  rows.forEach(function(r){ if(!groups[r.cat]){ groups[r.cat]=[]; order.push(r.cat); } groups[r.cat].push(r); });
+  CATS.forEach(function(c){ var cid=c[0], label=c[1]; if(!groups[cid]) return;
+    var sec=document.createElement('section'); sec.className='cat'; sec.dataset.cat=cid;
+    var h=document.createElement('h2'); h.innerHTML=label+' <span class="n">'+groups[cid].length+'</span>'; sec.appendChild(h);
+    groups[cid].forEach(function(r){
+      var lab=document.createElement('label'); lab.className='item'; lab.dataset.id=r.id;
+      var ck=document.createElement('input'); ck.type='checkbox'; ck.id='it-'+r.id; ck.checked=hasChecked(r.id);
+      var box=document.createElement('span'); box.className='box';
+      var txt=document.createElement('span'); txt.className='txt';
+      var nm=document.createElement('span'); nm.className='nm'; nm.textContent=r.name;
+      if(r.qty>1){ var q=document.createElement('span'); q.className='qty'; q.textContent='×'+r.qty; nm.appendChild(q); }
+      txt.appendChild(nm);
+      if(r.note){ var nt=document.createElement('span'); nt.className='note'; nt.textContent=r.note; txt.appendChild(nt); }
+      lab.appendChild(ck); lab.appendChild(box); lab.appendChild(txt);
+      ck.onchange=function(){ if(ck.checked){ if(!hasChecked(r.id)) state.checked.push(r.id); }
+        else { state.checked=state.checked.filter(function(x){ return x!==r.id; }); } save(); updateCounts(rows); };
+      sec.appendChild(lab);
+    });
+    host.appendChild(sec);
+  });
+  updateCounts(rows);
+}
+function updateCounts(rows){
+  rows = rows || buildChecklist(state.season, state.mode, state.people);
+  var vis = rows.map(function(r){ return r.id; });
+  var chk = state.checked.filter(function(id){ return vis.indexOf(id)>=0; });
+  var pct = rows.length ? Math.round(chk.length/rows.length*100) : 0;
+  document.getElementById('cnt').innerHTML='총 <b>'+rows.length+'개</b> · 체크 <b>'+chk.length+'개</b>';
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('summary').innerHTML=SEASON_LABEL(state.season)+' · '+MODE_LABEL(state.mode)+' · '+PEOPLE_LABEL(state.people)+
+    ' — 이 조합에 맞는 <b>'+rows.length+'개</b> 항목. 체크한 항목은 이 기기에 저장됩니다.';
+}
+function SEASON_LABEL(k){ for(var i=0;i<SEASONS.length;i++) if(SEASONS[i][0]===k) return SEASONS[i][1]; return k; }
+function MODE_LABEL(k){ for(var i=0;i<MODES.length;i++) if(MODES[i][0]===k) return MODES[i][1]; return k; }
+function PEOPLE_LABEL(k){ for(var i=0;i<PEOPLE.length;i++) if(PEOPLE[i][0]===k) return PEOPLE[i][1]; return k; }
+
+document.getElementById('printBtn').onclick=function(){ window.print(); };
+document.getElementById('resetBtn').onclick=function(){ state.checked=[]; save(); render(); toast('체크를 초기화했습니다'); };
+document.getElementById('allBtn').onclick=function(){ var rows=buildChecklist(state.season, state.mode, state.people);
+  state.checked=rows.map(function(r){ return r.id; }); save(); render(); toast('전체 체크했습니다'); };
+
+load(); renderSegs(); render();
+window.__pack = {items:ITEMS, cats:CATS, seasons:SEASONS, modes:MODES, people:PEOPLE,
+  buildChecklist:buildChecklist, qtyFor:qtyFor, summary:summary};
+</script>
+</body>
+</html>
