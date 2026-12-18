@@ -2770,5 +2770,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/us-security-deposit-2027.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/en/us-security-deposit-2027.html"/>
   </url>
+  <url><loc>https://korenart.kr/store/guides/ja/shogi-improvement-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/shogi-improvement-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ja/shogi-improvement-2027-guide.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/ja/jp-akiya-auction-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/jp-akiya-auction-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ja/jp-akiya-auction-2027-guide.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/zh/tw-auction-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/tw-auction-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/tw-auction-2027-guide.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/zh/tw-quick-save-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/tw-quick-save-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/tw-quick-save-2027-guide.html"/>
+  </url>
   <!-- guides:end -->
 </urlset>
