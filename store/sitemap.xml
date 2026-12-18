@@ -2826,5 +2826,13 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/jp-boki-new-lease-2027.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ja/jp-boki-new-lease-2027.html"/>
   </url>
+  <url><loc>https://korenart.kr/store/guides/cert-accounting-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cert-accounting-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cert-accounting-2027-guide.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/cert-safety-2027-guide.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/cert-safety-2027-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/cert-safety-2027-guide.html"/>
+  </url>
   <!-- guides:end -->
 </urlset>
