@@ -8,7 +8,17 @@
 .km-banner__t{word-break:keep-all}
 .km-banner__go{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#F1D9A2;color:#2B2208;font-size:13px;font-weight:900}
 .km-banner__in:hover .km-banner__go{background:#FFE9AE}
-@media (max-width:640px){.km-banner__in{font-size:12.4px;padding:9px 12px;gap:6px}.km-banner__go{width:20px;height:20px;font-size:11px}}
+.km-banner__row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;max-width:var(--page,1120px);margin:0 auto;padding:7px 18px}
+.km-banner__row .km-banner__in{width:auto;flex:0 1 auto;padding:4px 6px;text-align:left;justify-content:flex-start}
+.km-banner__coupon{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid #FFE9AE;background:linear-gradient(180deg,#FFE9AE,#F1D9A2);color:#2B2208;border-radius:999px;padding:9px 16px;font:inherit;font-size:13.8px;font-weight:900;line-height:1.2;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #9a7a2c,0 6px 16px -8px rgba(0,0,0,.55)}
+.km-banner__coupon:hover{filter:brightness(1.04)}
+.km-banner__coupon:active{transform:translateY(1px);box-shadow:0 1px 0 #9a7a2c}
+@media (max-width:640px){
+  .km-banner__row{padding:7px 10px;gap:6px}
+  .km-banner__row .km-banner__in{font-size:12.4px;padding:2px 4px;gap:6px}
+  .km-banner__go{width:20px;height:20px;font-size:11px}
+  .km-banner__coupon{font-size:12.4px;padding:8px 13px;width:100%;order:-1}
+}
 
 .km-nav{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:8px;max-width:100%}
 .km-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #12574A;background:#12574A;color:#F4F9F5;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.8px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
@@ -16,8 +26,12 @@
 .km-navbtn--ghost{background:transparent;color:#12574A}
 .km-navbtn--ghost:hover{background:#E6EFEA}
 .km-navbtn--me{background:#F1D9A2;border-color:#D8B768;color:#2B2208}
+.km-navbtn--coupon{background:linear-gradient(180deg,#FFE9AE,#F1D9A2);border-color:#D8B768;color:#2B2208;font-weight:900;box-shadow:0 2px 0 #b9974b}
+.km-navbtn--coupon:hover{filter:brightness(1.05)}
+.km-navbtn--coupon:active{transform:translateY(1px);box-shadow:none}
 .km-credit{display:inline-grid;place-items:center;border:1px solid #D8B768;background:#FFF7E0;color:#5A4409;border-radius:999px;padding:6px 9px;font-size:12px;font-weight:900;white-space:nowrap}
-@media (max-width:640px){.km-navbtn{padding:6px 9px;font-size:11.6px}.km-nav{margin-left:4px}}
+.topin.km-nav-host{flex-wrap:wrap;row-gap:6px}
+@media (max-width:640px){.km-navbtn{padding:6px 9px;font-size:11.6px}.km-nav{margin-left:4px}.km-navbtn--coupon{font-size:11.4px;padding:6px 10px}}
 @media (max-width:720px){
   .topbar__inner.km-nav-host,.site-header .wrap.km-nav-host{flex-wrap:wrap;row-gap:6px}
   .topbar__inner.km-nav-host .km-nav{margin-left:auto}
@@ -63,6 +77,7 @@
 .km-input--code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
 .km-input[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 .km-select{width:100%;box-sizing:border-box;min-height:46px;padding:9px 10px;border:1.5px solid #D5CCB6;border-radius:11px;background:#fff;font:inherit;font-size:14px;color:#15170F}
+.km-coupon-search{margin:0 0 6px;min-height:42px;font-size:13.6px}
 .km-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
 .km-chip{border:1.5px solid #D5CCB6;background:#fff;color:#3A3A32;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer;line-height:1.2}
 .km-chip[aria-pressed="true"]{background:#12574A;border-color:#12574A;color:#F4F9F5}

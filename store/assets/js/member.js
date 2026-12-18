@@ -130,6 +130,30 @@
     },
     coupon_book: { ko: "이 쿠폰으로 열 책", en: "Book to unlock with this coupon", ja: "このクーポンで開く本", zh: "用此優惠券開啟的書" },
     coupon_pick: { ko: "책 선택", en: "Choose a book", ja: "本を選択", zh: "選擇書籍" },
+    coupon_open: {
+      ko: "🎟️ 무료 쿠폰으로 책 열기",
+      en: "🎟️ Use Free Coupon",
+      ja: "🎟️ 無料クーポンを使う",
+      zh: "🎟️ 使用免費優惠券"
+    },
+    coupon_modal_sub: {
+      ko: "이메일로 받은 무료 쿠폰 코드를 넣고 책을 고르면 바로 무료로 열려요.",
+      en: "Enter the free coupon code from your email, choose a book, and it opens free right away.",
+      ja: "メールで受け取った無料クーポンコードを入れて本を選ぶと、すぐに無料で開きます。",
+      zh: "輸入電子郵件中的免費優惠券代碼並選擇書籍，即可立即免費開啟。"
+    },
+    coupon_search_ph: {
+      ko: "책 제목으로 찾기 (선택)",
+      en: "Search by book title (optional)",
+      ja: "本のタイトルで検索（任意）",
+      zh: "以書名搜尋（選填）"
+    },
+    coupon_current_book: {
+      ko: "지금 보고 있는 책",
+      en: "current book",
+      ja: "今見ている本",
+      zh: "目前查看的書"
+    },
     coupon_need_book: {
       ko: "이 쿠폰으로 열 책을 골라 주세요.",
       en: "Please choose the book to unlock.",
@@ -548,6 +572,7 @@
     viewEl.innerHTML = renderView(state.modalView, state.modalCtx, lang);
     var xb = overlay.querySelector(".km-x");
     if (xb) xb.setAttribute("aria-label", x("close", lang));
+    if (state.modalView === "coupon") bindCouponModal();
   }
   function prepareModalFocus() {
     setTimeout(function () {
@@ -644,19 +669,70 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="close">' + esc(x("close", lang)) + "</button>";
   }
 
+  function couponBooks(lang, curSlug) {
+    var lists = [(D.books.redeem && D.books.redeem[lang]) || [], (D.books.redeem && D.books.redeem.ko) || []];
+    var seen = {}, out = [];
+    if (curSlug) {
+      var t0 = bookTitleOf(curSlug, lang) || bookTitleOf(curSlug, "ko") || curSlug;
+      seen[curSlug] = 1; out.push({ s: curSlug, t: t0 });
+    }
+    lists.forEach(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (!b || !b.s || seen[b.s]) continue;
+        seen[b.s] = 1; out.push({ s: b.s, t: b.t || b.s });
+      }
+    });
+    return out;
+  }
+  function couponOptionsHtml(list) {
+    return list.map(function (b) {
+      return '<option value="' + esc(b.s) + '">' + esc(b.t) + "</option>";
+    }).join("");
+  }
+  function bindCouponModal() {
+    var search = document.getElementById("km-coupon-search");
+    var sel = document.getElementById("km-coupon-book");
+    if (!search || !sel) return;
+    search.addEventListener("input", function () {
+      var q = String(search.value || "").trim().toLowerCase();
+      var list = state.couponBooks || [];
+      var curVal = sel.value;
+      var filtered = !q ? list : list.filter(function (b) {
+        return String(b.t || "").toLowerCase().indexOf(q) !== -1 || String(b.s || "").toLowerCase().indexOf(q) !== -1;
+      });
+      sel.innerHTML = couponOptionsHtml(filtered);
+      var still = filtered.some(function (b) { return b.s === curVal; });
+      if (still) sel.value = curVal;
+      var errBox = document.getElementById("km-coupon-err");
+      if (errBox && filtered.length) errBox.textContent = "";
+    });
+  }
   function viewCoupon(ctx, lang) {
     var ui = UI(lang);
     var prefill = ctx.prefill != null ? ctx.prefill : (lsGet(K.coupon) || "");
-    var book = ctx.bookTitle || "";
+    var cur = ctx.slug || "";
+    var allBooks = couponBooks(lang, "");
+    if (cur) {
+      var inList = allBooks.some(function (b) { return b.s === cur; });
+      if (!inList && typeof ctx.onUnlocked !== "function") cur = "";
+    }
+    var list = couponBooks(lang, cur);
+    state.couponBooks = list;
+    var opts = couponOptionsHtml(list);
+    var searchHtml = cur ? "" :
+      '<input id="km-coupon-search" class="km-input km-coupon-search" type="search" autocomplete="off" placeholder="' + esc(x("coupon_search_ph", lang)) + '" aria-label="' + esc(x("coupon_search_ph", lang)) + '">';
     return '<h2 class="km-title" id="km-title">' + esc(x("coupon_title", lang)) + "</h2>" +
-      '<p class="km-sub">' + esc(ui.referral_tagline || "") + " " + esc(ui.coupon_email_notice || "") + "</p>" +
-      (book ? '<div class="km-book">' + esc(x("coupon_book", lang)) + ": <b>" + esc(book) + "</b></div>" : "") +
+      '<p class="km-sub">' + esc(x("coupon_modal_sub", lang)) + " " + esc(ui.coupon_email_notice || "") + "</p>" +
       '<label class="km-label" for="km-coupon-code">' + esc(x("coupon_label", lang)) + "</label>" +
       '<input id="km-coupon-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(prefill) + '">' +
+      '<label class="km-label" for="km-coupon-book">' + esc(x("coupon_book", lang)) + (cur ? " · " + esc(x("coupon_current_book", lang)) : "") + "</label>" +
+      searchHtml +
+      '<select id="km-coupon-book" class="km-select km-coupon-select">' + opts + "</select>" +
       '<p class="km-err" id="km-coupon-err" role="alert"></p>' +
       '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-coupon-apply" data-km-act="coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
       '<div class="km-divider"></div>' +
-      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="signup">' + esc(ui.signup_cta || "") + " — " + esc(ui.referral_tagline || "") + "</button>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="signup">' + esc(T(lang).signup_cta || ui.signup_cta || "") + " — " + esc(ui.referral_tagline || "") + "</button>" +
       '<p class="km-note">' + esc(x("email_signup_instead", lang)) + " · " + esc(ui.coupon_email_notice || "") + "</p>";
   }
 
@@ -836,7 +912,8 @@
     var codeInput = inline ? $("#km-mp-code") : $("#km-coupon-code");
     var errBox = inline ? $("#km-mp-err") : $("#km-coupon-err");
     var code = ((codeInput && codeInput.value) || "").trim().toUpperCase().replace(/\s+/g, "");
-    var slug = inline ? (($("#km-mp-book") || {}).value || "") : ctx.slug;
+    var slug = inline ? (($("#km-mp-book") || {}).value || "")
+      : (($("#km-coupon-book") || {}).value || ctx.slug);
     function err(msg) { if (errBox) errBox.textContent = msg; }
     err("");
     if (!code || code.replace(/[^A-Z0-9]/g, "").length < 8) {
@@ -925,13 +1002,15 @@
   /* ------------------------------------------------ nav */
   function navHtml(lang) {
     var ui = UI(lang);
+    var couponBtn = '<button type="button" class="km-navbtn km-navbtn--coupon" data-km-act="coupon" data-km-quick="1" data-km-nav-coupon="1">' + esc(x("coupon_open", lang)) + "</button>";
     if (isLoggedIn()) {
       var credits = Number(state.member.free_credits) || 0;
-      return '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
+      return couponBtn +
+        '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
         '<span class="km-credit" data-km-credit="1">🎟 ' + credits + "</span>" +
         '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="logout">' + esc(ui.nav_logout || "로그아웃") + "</button>";
     }
-    return '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
+    return couponBtn + '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
   }
   function mountNav() {
     var pi = pathInfo();
@@ -961,7 +1040,10 @@
     var sec = document.createElement("section");
     sec.id = "km-banner"; sec.className = "km-banner";
     sec.setAttribute("aria-label", UI(currentLang()).signup_title || "");
-    sec.innerHTML = '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>';
+    sec.innerHTML = '<div class="km-banner__row">' +
+      '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>' +
+      '<button type="button" class="km-banner__coupon" data-km-act="coupon" data-km-quick="1" data-km-banner-coupon="1"><span class="km-banner__coupon-t"></span></button>' +
+      '</div>';
     if (host && host.parentNode) host.parentNode.insertBefore(sec, host.nextSibling);
     else {
       var main = document.querySelector("main") || document.body;
@@ -976,6 +1058,10 @@
     b.querySelector(".km-banner__t").textContent = bannerFor(lang);
     b.setAttribute("aria-label", UI(lang).signup_title || "");
     b.querySelector(".km-banner__in").setAttribute("data-lang", lang);
+    var cb = b.querySelector(".km-banner__coupon-t");
+    if (cb) cb.textContent = x("coupon_open", lang);
+    var cbtn = b.querySelector(".km-banner__coupon");
+    if (cbtn) { cbtn.setAttribute("data-lang", lang); cbtn.setAttribute("aria-label", x("coupon_open", lang)); }
   }
 
   /* ------------------------------------------------ product page box */

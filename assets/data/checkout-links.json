@@ -1664,6 +1664,15 @@
    "en": "https://payhip.com/b/uLkCU",
    "ja": "https://payhip.com/b/uLkCU",
    "zh": "https://payhip.com/b/uLkCU"
+  },
+  "jeonse-d30": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": "https://payhip.com/KorenartTools",
+   "ja": "https://payhip.com/KorenartTools",
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3033,6 +3042,14 @@
    "url": "https://payhip.com/b/uLkCU",
    "store": "https://korenart.kr/store/p/zh/quick-save-099-zh.html",
    "price": "US$0.99",
+   "in_store": true
+  },
+  "jeonse-d30": {
+   "slug": "jeonse-d30",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/jeonse-d30.html",
+   "price": "₩1,900",
    "in_store": true
   }
  }
