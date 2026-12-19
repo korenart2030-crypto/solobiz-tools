@@ -1790,6 +1790,15 @@
    "en": null,
    "ja": null,
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "us-midnight-heiress": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3270,6 +3279,14 @@
    "lang": "zh",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-empire-counter-zh.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "us-midnight-heiress": {
+   "slug": "us-midnight-heiress",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/us-midnight-heiress.html",
    "price": "US$1.99",
    "in_store": true
   }
