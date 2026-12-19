@@ -1799,6 +1799,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-villainess-awake": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3288,6 +3297,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-midnight-heiress.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-villainess-awake": {
+   "slug": "jp-villainess-awake",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-villainess-awake.html",
+   "price": "¥300",
    "in_store": true
   }
  }
