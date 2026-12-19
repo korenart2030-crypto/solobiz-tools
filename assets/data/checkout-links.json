@@ -2141,6 +2141,15 @@
    "en": null,
    "ja": "https://solobiztools.booth.pm/",
    "zh": null
+  },
+  "tw-mountain-god-porter-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3934,6 +3943,14 @@
    "url": "https://solobiztools.booth.pm/",
    "store": "https://korenart.kr/store/p/ja/jp-expelled-hanabi-master-fireworks.html",
    "price": "¥300",
+   "in_store": true
+  },
+  "tw-mountain-god-porter-zh": {
+   "slug": "tw-mountain-god-porter-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-mountain-god-porter-zh.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
