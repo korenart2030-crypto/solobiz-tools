@@ -1177,4 +1177,11 @@ buyer's own work and study; resale and redistribution are not permitted.</p></di
 <script src="../assets/js/email-gate.js?v=20" defer></script>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219aj" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219j" defer></script>
 <script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219h" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261219ag" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261219j" defer></script>
+<script>
+/* #partner 앵커 — 카드·이미지 지연 로딩으로 브라우저 기본 해시 스크롤이 빗나가는 것을 로드 후 여러 번 확인해 바로잡습니다. */
+(function(){var tries=[60,400,1000,2000,3500];
+function fix(){try{var h=location.hash;if(!h||h.length<2)return true;var id=decodeURIComponent(h.slice(1));if(id.indexOf("/")===0)return true;var el=document.getElementById(id);if(!el)return true;var r=el.getBoundingClientRect();if(r.top>=-8&&r.top<=120)return true;var y=Math.max(0,Math.round(r.top+window.pageYOffset)-14);try{window.scrollTo({top:y,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,y);}return false;}catch(e){return true;}}
+for(var i=0;i<tries.length;i++){(function(t){setTimeout(function(){if(fix())return;},t);})(tries[i]);}
+window.addEventListener("load",function(){setTimeout(fix,60);});})();
+</script>
 </body></html>
