@@ -1979,6 +1979,33 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "kr-driver-tycoon-wife-fall": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "kr-midnight-penthouse-owner": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "us-billionaire-mechanic-ex-bride": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3628,6 +3655,30 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/kr-coachman-god-queen-fall.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "kr-driver-tycoon-wife-fall": {
+   "slug": "kr-driver-tycoon-wife-fall",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-driver-tycoon-wife-fall.html",
+   "price": "₩3,900",
+   "in_store": true
+  },
+  "kr-midnight-penthouse-owner": {
+   "slug": "kr-midnight-penthouse-owner",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-midnight-penthouse-owner.html",
+   "price": "₩3,900",
+   "in_store": true
+  },
+  "us-billionaire-mechanic-ex-bride": {
+   "slug": "us-billionaire-mechanic-ex-bride",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/us-billionaire-mechanic-ex-bride.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
