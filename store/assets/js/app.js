@@ -396,7 +396,7 @@
   /* ---------- 대표 3종 (메인 최상단, 2026-12-19) ---------- */
   var TOP3 = {
     kr: { h: "🔥 지금 가장 많이 찾는 대표 3종",
-      small: "전체 상품 중에서도 먼저 팔리는 셋만 골랐습니다. 표지를 누르면 실물 미리보기까지 바로 보입니다.",
+      small: "먼저 팔리는 셋 — 표지를 누르면 미리보기까지 바로",
       note: "유료 책은 배너 광고 없음 · 무료 책은 무료 · 광고 포함",
       items: [
         { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "깡통전세 계산기 + 임차권등기명령·내용증명 생성기 — 계약 전 20분으로 보증금을 지킵니다", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
@@ -404,7 +404,7 @@
         { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "패러프레이징 100선 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
       ] },
     en: { h: "🔥 The Top 3 Most-Wanted Right Now",
-      small: "The three that sell first out of the whole catalogue — tap a cover to see real inside previews.",
+      small: "The first three to sell — tap a cover to see inside previews.",
       note: "Paid books: Ad-free · Free books: Free · Ad-supported",
       items: [
         { slug: "en/us-credit-mortgage", cover: "us-credit-mortgage-card.webp", t: "US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", s: "Debt Avalanche/Snowball + Mortgage Refinance Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
@@ -412,7 +412,7 @@
         { slug: "en/ai-workflow", cover: "ai-workflow-en-card.webp", t: "AI Workflow Automation — 12 ChatGPT & Excel Workflows", s: "Not prompts — procedures that finish: 4 rules and 12 workflows you can run tomorrow", p: "<s class=\"price-was\">List US$9.99</s>US$3.99", free: false }
       ] },
     jp: { h: "🔥 いま最も売れている代表3点",
-      small: "全商品の中でも先に売れる3点だけ。表紙を押すと中身のプレビューが開きます。",
+      small: "先に売れる3点 — 表紙を押すと中身のプレビューが開きます。",
       note: "有料の本は広告なし・無料の本は無料・広告あり",
       items: [
         { slug: "ja/jp-tax-nisa-ja", cover: "jp-tax-nisa-ja-card.webp", t: "新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", s: "控除限度額シミュレーター ＆ 節税診断ツール — 2027 日本語版", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
@@ -420,7 +420,7 @@
         { slug: "ja/cert-boki-jp", cover: "cert-boki-jp-card.webp", t: "2027 日商簿記 3級・2級 一発合格・実践キット", s: "100問模擬試験＋頻出仕訳60問＋計算機5種＋暗記MP3 15トラック", p: "<s class=\"price-was\">定価 ¥3,200</s>¥780", free: false }
       ] },
     cn: { h: "🔥 現在最熱賣的代表三款",
-      small: "全部商品裡先賣得動的三款。點封面即可看實物預覽。",
+      small: "最熱賣三款 — 點封面即可看實物預覽。",
       note: "付費書：無廣告 · 免費書：免費・含廣告",
       items: [
         { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "股息稅負試算器 + 資產配置追蹤器 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
