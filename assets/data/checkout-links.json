@@ -1772,6 +1772,24 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "kr-regression-ledger": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "tw-empire-counter-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3236,6 +3254,22 @@
    "lang": "en",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-deposit-2x-reverse.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "kr-regression-ledger": {
+   "slug": "kr-regression-ledger",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-regression-ledger.html",
+   "price": "₩1,900",
+   "in_store": true
+  },
+  "tw-empire-counter-zh": {
+   "slug": "tw-empire-counter-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-empire-counter-zh.html",
    "price": "US$1.99",
    "in_store": true
   }
