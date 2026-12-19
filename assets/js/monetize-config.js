@@ -407,7 +407,7 @@ window.MONETIZE = {
      KO toeic-850-free · EN us-credit-mortgage-free · JA jp-tax-nisa-ja-free · ZH tw-etf-cashflow-free */
   freeBooks: ["toeic-850-free", "us-credit-mortgage-free", "jp-tax-nisa-ja-free", "tw-etf-cashflow-free"],
   freeBookAds: {
-    everyPages: 3,      /* 몇 장 넘길 때마다 새 광고를 한 번 더 불러올지 */
+    everyPages: 2,      /* 2026-12-20 05:39 — 전자책 2섹션마다 새 슬림 광고 */
     everyChapter: true  /* 챕터(목차)가 바뀔 때도 새 광고 */
   },
 

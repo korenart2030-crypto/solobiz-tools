@@ -847,6 +847,24 @@
     if (isLoggedIn() || pickleBonusLeft() < 1) return "";
     return '<p class="km-keep-hint" data-km-keep-hint="1">' + esc(x("keep_credits_hint", lang)) + ' <button type="button" class="km-link" data-km-act="signup" data-km-lang="' + esc(lang) + '">' + esc(x("keep_credits_btn", lang)) + '</button></p>';
   }
+  /* 2026-12-20 05:31 — 내 추천 링크 복사 블록: 로그인 시 내 추천 링크 복사+공유, 비로그인 시 같은 버튼(누르면 이메일 등록·로그인 모달) */
+  function referralBlockHtml(lang) {
+    lang = normalizeGateLang(lang || htmlLang());
+    var mm = state.member || {};
+    if (isLoggedIn() && mm.referral_link) {
+      var stx = mm.referral_share_text || String(UI(lang).share_text || "").replace("{link}", mm.referral_link);
+      var icode = mm.referral_code || (String(mm.referral_link).match(/[?&]ref=([^&#]+)/) || [])[1] || "";
+      return gateInviteShareHtml(lang, icode, mm.referral_link, stx);
+    }
+    return guestInviteShareHtml(lang);
+  }
+  /* 광고 블록(.mz-freead 등) 안의 [data-km-refslot] 를 현재 로그인 상태로 채운다 */
+  function fillReferralBlocks() {
+    var lang = normalizeGateLang(htmlLang());
+    $$("[data-km-refslot]").forEach(function (el) {
+      el.innerHTML = referralBlockHtml(lang);
+    });
+  }
 
   /* ------------------------------------------------ modal */
   var overlay = null, viewEl = null;
@@ -1550,6 +1568,18 @@
       if (cand && cand.closest && cand.closest(".km-overlay")) continue;
       if (cand) host = cand;
     }
+    /* 2026-12-20 05:30 — 상단 바 호스트가 없는 리더(자체 헤더)·체험판·랜딩·목록에도 🎟️ 열람권 배지·로그인 버튼을 표시 */
+    if (!host) {
+      host = document.getElementById("km-nav-host");
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "km-nav-host";
+        host.className = "km-nav-host km-nav-bar";
+        var hdr0 = document.querySelector("header");
+        if (hdr0 && hdr0.parentNode) hdr0.parentNode.insertBefore(host, hdr0.nextSibling);
+        else document.body.insertBefore(host, document.body.firstChild);
+      }
+    }
     if (!host) return;
     if (!old) {
       old = document.createElement("span");
@@ -1831,31 +1861,30 @@
     $$("#mz-gate-invite-coupon").forEach(function (b) { b.style.display = "none"; });
   }
 
-  /* v5: 무료 책/열람권으로 연 책 리더 하단에 친구 초대 공유 블록 */
+  /* 2026-12-20 05:31 — 하단 추천(초대) 링크 공유 영역을 모든 페이지(리더·무료책·도구·상세·목록)에 예외 없이 둔다.
+     로그인: 내 추천 링크 복사+공유 / 비로그인: 같은 버튼(누르면 이메일 등록·로그인 모달).
+     유료 ?unlock= 코드·결제 구매자(광고 없는 리더)에게만 붙이지 않는다. */
+  function isPaidUnlockedReader() {
+    try {
+      if (window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false) return true;
+      var gc = window.KorenartGate && typeof window.KorenartGate.context === "function" ? window.KorenartGate.context() : null;
+      if (!gc || gc.page !== "read" || !gc.slug) return false;
+      var unlocked = !!(window.KorenartGate && window.KorenartGate.isUnlocked && window.KorenartGate.isUnlocked());
+      return unlocked && !gc.free;
+    } catch (e) { return false; }
+  }
   function mountReaderShare(pi) {
     var old = document.getElementById("km-share-end");
-    if (!isLoggedIn() || !state.member || !state.member.referral_link) {
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-      /* 2026-12-20 04:53 — 비로그인 방문자에게도 같은 버튼(누르면 이메일 등록/로그인 모달)을 보여 준다 */
-      if (!isLoggedIn() && pickleBonusLeft() >= 1) {
-        var host0 = document.querySelector("main") || document.body;
-        var lang0 = normalizeGateLang(htmlLang());
-        var sec0 = document.createElement("section");
-        sec0.id = "km-share-end"; sec0.className = "km-share-end";
-        sec0.setAttribute("aria-label", cx("free_reader_share_title", lang0));
-        sec0.innerHTML = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang0)) + "</h3>" + keepCreditsHintHtml(lang0) + guestInviteShareHtml(lang0);
-        host0.appendChild(sec0);
-      }
-      return;
-    }
-    if (old) return;
-    var host = document.querySelector("main") || document.body;
+    if (pi && pi.type === "member") { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (isPaidUnlockedReader()) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
     var lang = normalizeGateLang(htmlLang());
+    var html = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang)) + "</h3>" + keepCreditsHintHtml(lang) + referralBlockHtml(lang);
+    if (old) { old.innerHTML = html; old.setAttribute("aria-label", cx("free_reader_share_title", lang)); return; }
+    var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
     var sec = document.createElement("section");
     sec.id = "km-share-end"; sec.className = "km-share-end";
     sec.setAttribute("aria-label", cx("free_reader_share_title", lang));
-    sec.innerHTML = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang)) + "</h3>" +
-      viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link));
+    sec.innerHTML = html;
     host.appendChild(sec);
   }
   function patchGateDom() {
@@ -1915,6 +1944,7 @@
           }
         } catch (e) {}
         refreshGates();
+        try { mountReaderShare(pi); fillReferralBlocks(); } catch (e) {}
       } else if (data && (data.reason === "invalid_token" || data.reason === "token_expired")) {
         clearSession();
         refreshGates();
@@ -2302,6 +2332,7 @@
     refreshGates();
     refreshInlineGates();
     mountReaderShare(pathInfo());
+    try { fillReferralBlocks(); } catch (e) {}
     var rw = document.getElementById("km-refwelcome");
     if (rw && isLoggedIn()) removeRefWelcome();
   }
@@ -2338,6 +2369,7 @@
     refreshGates();
     refreshInlineGates();
     mountReaderShare(pathInfo());
+    try { fillReferralBlocks(); } catch (e) {}
   }
 
   function boot() {
@@ -2360,9 +2392,11 @@
       return;
     }
     mountNav();
+    mountReaderShare(pi);          /* 2026-12-20 05:31 — 모든 페이지 하단 추천 링크 복사 영역 */
     if (pi.type === "main") { mountBanner(); mountRefWelcome(); }
     if (pi.type === "product") { mountProduct(); mountProductCta(); }
     if (pi.type === "reader") bootReader(pi);
+    try { fillReferralBlocks(); } catch (e) {}
 
     document.addEventListener("km:member", function () {
       mountNav();
@@ -2372,6 +2406,7 @@
       refreshGates();
       refreshInlineGates();
       mountReaderShare(pi);
+      try { fillReferralBlocks(); } catch (e) {}
       var rw = document.getElementById("km-refwelcome");
       if (rw && isLoggedIn()) removeRefWelcome();
     });
@@ -2397,6 +2432,10 @@
 
   /* 공개 API */
   window.KorenartMember = {
+    openModal: function (view, ctx) { openModal(view, Object.assign({ lang: currentLang() }, ctx || {})); },
+    refreshNav: mountNav,
+    fillReferralBlocks: fillReferralBlocks,
+    referralBlockHtml: referralBlockHtml,
     openSignup: function (ctx) { openModal("signup", Object.assign({ ref: getRef() }, ctx || {})); },
     openCoupon: function (slug, ctx) { openModal("coupon", Object.assign({ slug: slug || "", lang: currentLang() }, ctx || {})); },
     claimBook: claimBook,

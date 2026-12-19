@@ -276,7 +276,8 @@
     "body.dark .mz-partner,[data-theme=\"dark\"] .mz-partner{background:rgba(210,205,190,.06);border-color:rgba(210,205,190,.32);color:#C9C3B5}",
     "body.dark .mz-partner a,[data-theme=\"dark\"] .mz-partner a{color:#9EC0F5}",
     /* 유료 웹 리더 맨 마지막 부록/끝 한 곳 전용 블록 */
-    ".mz-endnote{max-width:820px;margin:22px auto 8px;padding:14px 12px;box-sizing:border-box;border:1px solid #E3DDCF;border-radius:14px;background:#FBFAF6}",
+    ".mz-endnote{max-width:820px;width:100%;min-width:0;grid-column:1/-1;margin:22px auto 8px;padding:14px 12px;box-sizing:border-box;border:1px solid #E3DDCF;border-radius:14px;background:#FBFAF6}",
+    ".mz-endnote .mz-aff,.mz-endnote .mz-pickle{min-width:0;max-width:100%}",
     ".mz-endnote .mz-aff{margin:0 0 12px}",
     ".mz-endnote .mz-pickle{max-width:100%;margin:0 0 10px}",
     ".mz-endnote .mz-partner{max-width:100%;margin:0}",
@@ -814,32 +815,27 @@
       }, 4000);
     })(host, ins);
   }
+  /* 2026-12-20 05:31 — 무료 구간 모든 광고 블록·하단 공유 영역에 '내 추천 링크 복사하기'
+     (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) */
+  function appendReferralSlot(host) {
+    if (!host) return;
+    var s = document.createElement("div");
+    s.className = "km-refslot";
+    s.setAttribute("data-km-refslot", "1");
+    host.appendChild(s);
+    try {
+      if (window.KorenartMember && typeof window.KorenartMember.fillReferralBlocks === "function") window.KorenartMember.fillReferralBlocks();
+    } catch (e) {}
+  }
+  /* 2026-12-20 05:39 황금 비율 — 중간 본문에는 슬림 AdSense + 제휴 + 추천링크 복사만.
+     피클 파란 배너는 페이지 상단 1개(+ 잠금 창 안내)로 일원화. */
   function makeMidBlock(kind) {
     var box = text("div", "mz-midblock" + (kind ? " mz-midblock--" + kind : ""));
     box.setAttribute("data-mz-midblock", kind || "1");
     var ad = document.createElement("div");
     box.appendChild(ad);
     mountMidAd(ad);
-    var pSlot = document.createElement("div");
-    pSlot.className = "mz-pickle-slot";
-    pSlot.setAttribute("data-mz-pickle-slot", "1");
-    box.appendChild(pSlot);
-    fillPickleSlot(pSlot, pageLang());
-    try {
-      var lg = pageLang();
-      var emT2 = {
-        ko: "📩 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 →",
-        en: "📩 1 free book for your email + 1+1 free when you invite a friend →",
-        ja: "📩 メール登録で1冊無料＋友だち招待で双方1+1無料 →",
-        zh: "📩 填寫信箱免費 1 本＋邀請朋友雙方 1+1 免費 →"
-      };
-      var emA2 = document.createElement("a");
-      emA2.href = "/store/member/?lang=" + lg;
-      emA2.setAttribute("data-mz-emailpromo", "1");
-      emA2.style.cssText = "display:block;margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410 !important;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none";
-      emA2.textContent = emT2[lg] || emT2.ko;
-      box.appendChild(emA2);
-    } catch (e) {}
+    try { appendReferralSlot(box); } catch (e) {}
     return box;
   }
   function isStoreCatalogPage() {
@@ -1166,8 +1162,10 @@
         var end = text("div", "mz-endnote");
         end.setAttribute("data-mz-endnote", "1");
         end.appendChild(wrap);
-        var pb = pickleBoxFor(C.lang);
-        if (pb) end.appendChild(pb);
+        if (!isUnlocked()) {
+          var pb = pickleBoxFor(C.lang);
+          if (pb) end.appendChild(pb);
+        }
         var plEnd = partnerLink();
         if (plEnd) end.appendChild(plEnd);
         node.parentNode.replaceChild(end, node);
@@ -1220,10 +1218,10 @@
     zh: { copy: "已複製書籍連結", share: "已複製書籍連結 — 貼到 LINE・WhatsApp 即可" }
   };
   var TOOL_TOAST = {
-    ko: { copy: "링크를 복사했어요", share: "추천 문구와 링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
-    en: { copy: "Link copied", share: "Copied the text and link — paste it into a chat" },
-    ja: { copy: "URLをコピーしました", share: "おすすめ文とURLをコピーしました — LINEに貼り付けてください" },
-    zh: { copy: "已複製連結", share: "已複製推薦文字與連結 — 貼到 LINE・WhatsApp 即可" }
+    ko: { copy: "링크를 복사했어요", share: "링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
+    en: { copy: "Link copied", share: "Link copied — paste it into a chat" },
+    ja: { copy: "URLをコピーしました", share: "URLをコピーしました — LINEに貼り付けてください" },
+    zh: { copy: "已複製連結", share: "已複製連結 — 貼到 LINE・WhatsApp 即可" }
   };
   function shareLang() {
     var l = C.lang;
@@ -1262,6 +1260,19 @@
     copyText(textLine + "\n" + url, function () {
       toast((tt[lang] || tt.ko).share);
     });
+  }
+  /* 2026-12-20 05:30 — 비로그인 상태의 '링크 복사'는 엉뚱한 주소를 복사하지 않고 이메일 등록/로그인 모달로 유도 */
+  function memberLoggedIn() {
+    try { return !!(window.KorenartMember && typeof window.KorenartMember.getState === "function" && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
+  }
+  function memberOpenSignupForCopy() {
+    try {
+      var km = window.KorenartMember;
+      if (!km) return false;
+      if (typeof km.openModal === "function") { km.openModal("signup", { from: "copy-link" }); return true; }
+      if (typeof km.openSignup === "function") { km.openSignup({ from: "copy-link" }); return true; }
+    } catch (e) {}
+    return false;
   }
   function shareMode() {
     if (C.page === "product" || C.page === "read") return "page";
@@ -1310,7 +1321,11 @@
         el.type = "button";
         el.addEventListener("click", function () {
           var tt = isPage ? SHARE_TOAST : TOOL_TOAST;
-          if (kind === "copy") copyText(url, function () { toast((tt[lang] || tt.ko).copy); });
+          if (kind === "copy") {
+            /* 2026-12-20 05:30 — 비로그인: 주소 복사 대신 이메일 등록/로그인 모달 */
+            if (!memberLoggedIn()) { memberOpenSignupForCopy(); return; }
+            copyText(url, function () { toast((tt[lang] || tt.ko).copy); });
+          }
           else doNativeShare(title, textLine, url, lang, tt);
         });
       } else {
@@ -1598,7 +1613,7 @@
   var PICKLE_UNLOCK_KEY = "korenart_pickle_unlocked_v1";
   var PICKLE_BONUS_KEY = "korenart_pickle_bonus_v1";
   var PICKLE_CLAIMED_KEY = "korenart_pickle_claimed_v1";
-  var PICKLE_GATE = { pending: false, hiddenAt: 0, unlockTimer: 0 };
+  var PICKLE_GATE = { pending: false, hiddenAt: 0, unlockTimer: 0, mode: "" };
   function pickleUnlockedList() {
     try { var a = JSON.parse(lsGet(PICKLE_UNLOCK_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
@@ -1662,12 +1677,34 @@
     el.textContent = txt || "";
     el.className = "mz-gate__pickleaux-msg" + (cls ? " " + cls : "");
   }
-  function pickleAuxStart() {
+  /* 2026-12-20 05:30 — 아직 피클 3권을 받지 않았는지(미수령) */
+  function pickleCanGrant3() {
+    if (pickleClaimed()) return false;
+    var cur = pickleBonusGet();
+    return !(cur && cur.remaining > 0);
+  }
+  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 15초 체류 후 복귀 시 3장 전액 지급 */
+  function pickleBonusGrantFull() {
+    var cur = pickleBonusGet();
+    if (cur && cur.remaining > 0) return cur;
+    var b = { total: 3, remaining: 3, granted: true, at: Date.now() };
+    lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
+    return b;
+  }
+  /* 상단 바 🎟️ 원하는 책 무료 열람권 N장 배지 즉시 갱신 */
+  function refreshMemberUI() {
+    try {
+      if (window.KorenartMember && typeof window.KorenartMember.refreshNav === "function") window.KorenartMember.refreshNav();
+    } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("km:member")); } catch (e) {}
+  }
+  function pickleAuxStart(isGate) {
     var pt = GATE_PICKLE_TXT[shareLang()];
     if (!pt) return;
     PICKLE_GATE.pending = true;
     PICKLE_GATE.hiddenAt = 0;
-    setPickleAuxMsg(pt.wait, "is-wait");
+    PICKLE_GATE.mode = isGate ? "gate" : "page";
+    if (isGate) setPickleAuxMsg(pt.wait, "is-wait");
   }
   function pickleAuxReturn() {
     if (!PICKLE_GATE.pending) return;
@@ -1675,21 +1712,39 @@
     if (!PICKLE_GATE.hiddenAt) return;
     var away = Date.now() - PICKLE_GATE.hiddenAt;
     PICKLE_GATE.hiddenAt = 0;
-    var pt = GATE_PICKLE_TXT[shareLang()];
-    if (!pt) return;
+    var gl = shareLang();
+    var pt = GATE_PICKLE_TXT[gl];
+    var mode = PICKLE_GATE.mode;
+    if (!pt) { PICKLE_GATE.pending = false; return; }
     if (away >= GATE_PICKLE_MIN_AWAY) {
       PICKLE_GATE.pending = false;
-      setPickleAuxMsg(pt.ok, "is-ok");
-      try { toast(pt.ok); } catch (e) {}
-      pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
-      pickleBonusGrant();           /* 남은 보너스 2권 저장 — 총 3권, 계정/기기당 1회 */
-      if (PICKLE_GATE.unlockTimer) clearTimeout(PICKLE_GATE.unlockTimer);
-      PICKLE_GATE.unlockTimer = setTimeout(function () {
-        PICKLE_GATE.unlockTimer = 0;
-        try { unlockAndRefresh(); } catch (e) {}
-      }, 1400);
+      if (!pickleCanGrant3()) {
+        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
+        return;
+      }
+      /* 잠금 창·인라인 잠금 안내의 피클 버튼(mode=gate)이면: 지금 보던 이 책 즉시 해제(1권 사용) + 남은 2장 저장 */
+      var lockedReader = (mode === "gate" && C.page === "read" && C.slug && GATE.active && !GATE.unlocked && !C.free && !pickleSlugUnlocked(C.slug) && !isUnlocked());
+      if (lockedReader) {
+        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
+        try { toast(pt.ok); } catch (e) {}
+        pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
+        pickleBonusGrant();           /* 남은 보너스 2권 저장 — 총 3권, 계정/기기당 1회 */
+        try { refreshMemberUI(); } catch (e) {}
+        if (PICKLE_GATE.unlockTimer) clearTimeout(PICKLE_GATE.unlockTimer);
+        PICKLE_GATE.unlockTimer = setTimeout(function () {
+          PICKLE_GATE.unlockTimer = 0;
+          try { unlockAndRefresh(); } catch (e) {}
+          try { refreshMemberUI(); } catch (e) {}
+        }, 1400);
+      } else {
+        /* 잠금 없는 페이지(계산기·목록·상세·해제된 무료 리더 등): 원하는 책 무료 열람권 3장 즉시 지급 */
+        pickleBonusGrantFull();
+        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
+        try { toast(pt.ok); } catch (e) {}
+        try { refreshMemberUI(); } catch (e) {}
+      }
     } else {
-      setPickleAuxMsg(pt.early, "is-early");
+      if (mode === "gate") setPickleAuxMsg(pt.early, "is-early");
     }
   }
   document.addEventListener("visibilitychange", function () {
@@ -1700,6 +1755,17 @@
     }
   });
   window.addEventListener("focus", function () { try { pickleAuxReturn(); } catch (e) {} });
+  /* 2026-12-20 05:30 — 상단·중간·잠금창·하단 등 모든 피클 배너([data-mz-pickle-link]) 클릭 시
+     15초 체류 후 복귀 감지를 연결 (잠금창 버튼은 data-mz-pickle-start 로 자체 처리) */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-mz-pickle-link]") : null;
+    if (!a) return;
+    if (a.getAttribute("data-mz-pickle-start") === "1") return;
+    if (!pickleCanGrant3()) return;
+    /* 잠금 창·인라인 잠금 안내의 피클 버튼 → 현재 책 해제(1권)+2장 저장, 페이지 상단·중간 배너 → 3장 전액 지급 */
+    var inGate = !!(a.closest && a.closest("#mz-gate, .mz-gate-inline"));
+    pickleAuxStart(inGate);
+  }, true);
   function buildGateDom() {
     if (document.getElementById("mz-gate")) return;
     var g = document.createElement("div");
@@ -1813,7 +1879,7 @@
           gpa.setAttribute("data-mz-pickle-link", "1");
           gpa.setAttribute("data-mz-pickle-start", "1");
           gpa.textContent = gpt.btn;
-          gpa.addEventListener("click", function () { try { pickleAuxStart(); } catch (e) {} });
+          gpa.addEventListener("click", function () { try { pickleAuxStart(true); } catch (e) {} });
           gpk.appendChild(gpa);
         }
         var gpm = document.createElement("p");
@@ -1928,29 +1994,33 @@
      2026-12-20 05:00 — paid=true(유료 구매 코드)일 때만 광고를 전부 거둔다.
      무료 열람권·친구 초대·피클 보너스(paid=false)로 연 경우에는 앞 30~40% 광고를 그대로 유지하고,
      뒷부분(40%~끝)에도 같은 상·중·하 광고를 계속 붙인다. */
+  /* 2026-12-20 05:39 황금 비율 — 웹툰은 10컷마다(60컷이면 상단+중간 5곳+하단) 슬림 AdSense+제휴+추천링크.
+     미리보기(setupWebtoon)와 무료 해제 후 뒷구간(mountWebtoonRestAds)이 같은 간격을 쓴다. */
+  var WEBTOON_AD_EVERY = 10;
   function mountWebtoonRestAds() {
     var DATA = window.__CME__;
     if (!DATA || !DATA.panels) return;
     var panels = DATA.panels, sc = document.getElementById("scroll");
     if (!sc) return;
-    var lastInEp = {};
-    panels.forEach(function (p, i) { lastInEp[p.ep] = i; });
-    Object.keys(lastInEp).forEach(function (ep) {
-      var idx = lastInEp[ep];
-      if (idx >= panels.length - 1) return;           /* 마지막 컷 뒤에는 넣지 않는다 */
-      if (GATE.limit && idx < GATE.limit) return;     /* 미리보기 구간은 setupWebtoon 이 이미 넣었다 */
-      if (sc.querySelector('[data-mz-rest-ad="' + ep + '"]')) return;
-      var img = sc.querySelector('img[data-i="' + idx + '"]');
-      if (!img) return;
+    var total = panels.length;
+    var limit = GATE.limit || 0;
+    for (var i = 0; i < total; i++) {
+      if ((i + 1) % WEBTOON_AD_EVERY !== 0) continue;   /* 10컷마다 */
+      if (i >= total - 1) continue;                     /* 마지막 컷 뒤에는 넣지 않는다 */
+      if (limit && i < limit) continue;                 /* 미리보기 구간은 setupWebtoon 이 이미 넣었다 */
+      if (sc.querySelector('[data-mz-rest-ad="' + i + '"]') || sc.querySelector('[data-mz-ad-after="' + i + '"]')) continue;
+      var img = sc.querySelector('img[data-i="' + i + '"]');
+      if (!img) continue;
       var fig = img.closest("figure") || img;
-      if (!fig.parentNode) return;
+      if (!fig.parentNode) continue;
       var h = text("div", "mz-freead");
       h.setAttribute("data-mz-free-ad", "1");
-      h.setAttribute("data-mz-rest-ad", String(ep));
+      h.setAttribute("data-mz-rest-ad", String(i));
+      h.setAttribute("data-mz-ad-after", String(i));
       fig.parentNode.insertBefore(h, fig.nextSibling);
       tripleAdUnit(h);
-      h.setAttribute("data-mz-ad-reason", "episode-rest");
-    });
+      h.setAttribute("data-mz-ad-reason", "interval-rest");
+    }
   }
   function unlockAndRefresh(paid) {
     GATE.unlocked = true;
@@ -2428,26 +2498,26 @@
     }
     lockStatics();
 
-    /* 무료 미리보기 3단 광고 — 화가 끝날 때마다(3~4컷 간격) AdSense → 피클(ZH 제외) → 나라별 제휴 */
+    /* 무료 미리보기 슬림 광고 — 10컷마다(60컷이면 상단+중간 5곳+하단) AdSense + 제휴 + 추천링크 */
     (function () {
       var sc = document.getElementById("scroll");
       if (!sc) return;
-      var lastInEp = {};
-      for (var wi = 0; wi < limit; wi++) lastInEp[panels[wi].ep] = wi;
-      Object.keys(lastInEp).forEach(function (ep) {
-        var idx = lastInEp[ep];
-        if (idx >= limit - 1) return;            /* 마지막 허용 컷 바로 뒤는 인라인 게이트 자리 */
-        var img = sc.querySelector('img[data-i="' + idx + '"]');
-        if (!img) return;
+      for (var wi = 0; wi < limit; wi++) {
+        if ((wi + 1) % WEBTOON_AD_EVERY !== 0) continue;   /* 10컷마다 */
+        if (wi >= limit - 1) continue;                    /* 마지막 허용 컷 바로 뒤는 인라인 게이트 자리 */
+        if (sc.querySelector('[data-mz-preview-ad][data-mz-ad-after="' + wi + '"]')) continue;
+        var img = sc.querySelector('img[data-i="' + wi + '"]');
+        if (!img) continue;
         var fig = img.closest("figure") || img;
-        if (!fig.parentNode) return;
+        if (!fig.parentNode) continue;
         var h = text("div", "mz-freead");
         h.setAttribute("data-mz-free-ad", "1");
         h.setAttribute("data-mz-preview-ad", "1");
+        h.setAttribute("data-mz-ad-after", String(wi));
         fig.parentNode.insertBefore(h, fig.nextSibling);
         tripleAdUnit(h);
-        h.setAttribute("data-mz-ad-reason", "episode");
-      });
+        h.setAttribute("data-mz-ad-reason", "interval");
+      }
     })();
 
     /* 인라인 게이트 카드 (스크롤 모드 마지막 허용 컷 뒤) */
@@ -2694,114 +2764,132 @@
     while (host.firstChild) host.removeChild(host.firstChild);
     host.className = (host.className || "").replace(/\s*mz-freead--triple/g, "") + " mz-freead--triple";
     host.setAttribute("data-mz-state", "loading");
-    /* ① 노출형 AdSense 슬롯 */
+    /* ① 슬림 AdSense 노출 광고 */
     var adSlot = text("div", "mz-freead__ad");
     host.appendChild(adSlot);
     freeAdUnit(adSlot);
-    /* ② 피클 무료 시작 — ZH 절대 제외 */
-    if (C.lang !== "zh") {
-      var pk = null;
-      try { pk = pickleBoxFor(C.lang); } catch (e) { pk = null; }
-      if (pk) host.appendChild(pk);
-    }
-    /* ③-0 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 유도 한 줄 (2026-12-20 05:03) */
-    try {
-      var lg0 = shareLang();
-      var emT = {
-        ko: "📩 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 →",
-        en: "📩 1 free book for your email + 1+1 free when you invite a friend →",
-        ja: "📩 メール登録で1冊無料＋友だち招待で双方1+1無料 →",
-        zh: "📩 填寫信箱免費 1 本＋邀請朋友雙方 1+1 免費 →"
-      };
-      var emA = document.createElement("a");
-      emA.href = "/store/member/?lang=" + lg0;
-      emA.setAttribute("data-mz-emailpromo", "1");
-      emA.style.cssText = "display:block;margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410 !important;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none";
-      emA.textContent = emT[lg0] || emT.ko;
-      host.appendChild(emA);
-    } catch (e) {}
-    /* ③ 나라별 제휴 추천 — ZH(번체중문)는 40% 파트너 없이 AdSense → Amazon Associates 도구 3종 + 고지 (2단) */
+    /* ② 나라별 제휴 추천 — ZH(번체중문)는 40% 파트너 없이 AdSense → Amazon Associates 도구 3종 + 고지 */
     if (C.affAllowed !== false) {
       var am = null;
       try { am = affMiniFor(); } catch (e) { am = null; }
       if (am) host.appendChild(am);
     }
+    /* ③ 내 추천 링크 복사하기 (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) */
+    try { appendReferralSlot(host); } catch (e) {}
+  }
+
+  /* 2026-12-20 05:39 황금 비율 — 장 넘김(toggle) 리더 전용 광고 관리자.
+     section.page(.active) · section.sec(.on) 공용. 현재 화면 바로 아래에 슬림 AdSense+추천링크 블록 1개를 두고,
+     매 every(2)섹션마다 새 광고를 다시 불러 카운팅한다. 무료 해제 시 같은 host 를 재사용해 중복을 막고,
+     유료 구매(?unlock= 코드·결제 구매)면 host 를 제거해 광고 0개를 유지한다. */
+  var TOGGLE_AD = { host: null, units: [], kind: "", mo: null, lastIdx: -1, lastChap: null, turns: 0, every: 2, previewMode: null, onChange: null };
+  var TOGGLE_ACTIVE_CLASSES = ["active", "on", "cur"];
+  function ensureToggleAd(kind, units) {
+    TOGGLE_AD.kind = kind; TOGGLE_AD.units = units;
+    if (!TOGGLE_AD.host) {
+      var host = text("div", "mz-freead");
+      host.setAttribute("data-mz-free-ad", "1");
+      host.setAttribute("data-mz-toggle-ad", "1");
+      TOGGLE_AD.host = host;
+      TOGGLE_AD.onChange = function () {
+        var h = TOGGLE_AD.host;
+        if (!h) return;
+        var us = TOGGLE_AD.units;
+        if (!us || !us.length) return;
+        var paidOff = (typeof isUnlocked === "function" && isUnlocked()) || (window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false);
+        if (paidOff) { if (h.parentNode) h.parentNode.removeChild(h); return; }
+        var a = null, idx = -1;
+        for (var i = 0; i < us.length; i++) {
+          for (var c = 0; c < TOGGLE_ACTIVE_CLASSES.length; c++) {
+            if (us[i].classList.contains(TOGGLE_ACTIVE_CLASSES[c])) { a = us[i]; idx = i; break; }
+          }
+          if (a) break;
+        }
+        if (!a || idx < 0) return;
+        var lockedPreview = (!C.free && !GATE.unlocked);
+        if (TOGGLE_AD.previewMode !== lockedPreview) {
+          TOGGLE_AD.previewMode = lockedPreview;
+          TOGGLE_AD.lastIdx = -1; TOGGLE_AD.lastChap = null; TOGGLE_AD.turns = 0;
+          if (lockedPreview) h.setAttribute("data-mz-preview-ad", "1"); else h.removeAttribute("data-mz-preview-ad");
+        }
+        if (lockedPreview && GATE.limit > 0 && idx >= GATE.limit) { h.style.display = "none"; return; }
+        h.style.display = "";
+        var place = function () { if (a.parentNode) a.parentNode.insertBefore(h, a.nextSibling); };
+        if (TOGGLE_AD.lastIdx < 0) {
+          TOGGLE_AD.lastIdx = idx; TOGGLE_AD.lastChap = a.getAttribute("data-toc");
+          place();
+          tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "start");
+          return;
+        }
+        if (idx === TOGGLE_AD.lastIdx) { place(); return; }
+        TOGGLE_AD.turns++;
+        var ch = a.getAttribute("data-toc");
+        var chapterChanged = ch !== TOGGLE_AD.lastChap;
+        TOGGLE_AD.lastIdx = idx; TOGGLE_AD.lastChap = ch;
+        place();
+        if (chapterChanged || TOGGLE_AD.turns >= TOGGLE_AD.every) {
+          TOGGLE_AD.turns = 0;
+          tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", chapterChanged ? "chapter" : "interval");
+        }
+      };
+    }
+    if (TOGGLE_AD.mo) { try { TOGGLE_AD.mo.disconnect(); } catch (e) {} }
+    var mo = new MutationObserver(TOGGLE_AD.onChange);
+    units.forEach(function (u) { mo.observe(u, { attributes: true, attributeFilter: ["class"] }); });
+    TOGGLE_AD.mo = mo;
+    TOGGLE_AD.every = 2;
+    try { TOGGLE_AD.onChange(); } catch (e) {}
   }
 
   function initFreeBookAds() {
     if (C.page !== "read") return;
-    /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 같은 3단 광고 */
+    /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 슬림 AdSense 광고 */
     var previewOnly = !C.free;
     if (previewOnly && !(GATE.active && !GATE.unlocked && GATE.limit > 0)) return;
-    if (previewOnly && window.__CME__ && window.__CME__.panels) return;   /* 웹툰은 setupWebtoon에서 화별로 넣는다 */
+    if (window.__CME__ && window.__CME__.panels) return;   /* 웹툰은 setupWebtoon/mountWebtoonRestAds 가 전담 */
     var limitPreview = previewOnly ? GATE.limit : 1e9;
     var cfg = M.freeBookAds || {};
-    var every = previewOnly ? 2 : Math.max(1, parseInt(cfg.everyPages || 3, 10));
-    var everyChapter = cfg.everyChapter !== false;
+    var every = Math.max(1, parseInt(cfg.everyPages || 2, 10));   /* 2026-12-20 05:39 — 전자책 2섹션마다 */
+    if (every > 2) every = 2;
     var main = document.querySelector("main") || document.body;
 
-    /* 1) 장 넘김(toggle) 리더: section.page.active — 현재 장 바로 아래에 광고 자리를 두고,
-          everyPages 장마다 또는 챕터(data-toc)가 바뀔 때마다 새 광고를 다시 불러 카운팅한다. */
+    /* 1) 장 넘김(toggle) 리더 — section.page(.active/.cur) / section.sec(.on/.cur) */
     var pages = [].slice.call(document.querySelectorAll("section.page"));
     if (pages.length >= 2) {
-      var host = text("div", "mz-freead");
-      host.setAttribute("data-mz-free-ad", "1");
-      if (previewOnly) host.setAttribute("data-mz-preview-ad", "1");
-      var lastIdx = -1, lastChap = null, turns = 0;
-      function activePage() { return document.querySelector("section.page.active"); }
-      function placeAfter(sec) { if (sec && sec.parentNode) sec.parentNode.insertBefore(host, sec.nextSibling); }
-      function refresh(reason) {
-        host.style.display = "";
-        tripleAdUnit(host);
-        host.setAttribute("data-mz-ad-reason", reason || "interval");
-      }
-      function onActive() {
-        var a = activePage(); if (!a) return;
-        var idx = pages.indexOf(a); if (idx < 0) return;
-        if (previewOnly && idx >= limitPreview) return;
-        if (lastIdx < 0) { lastIdx = idx; lastChap = a.getAttribute("data-toc"); placeAfter(a); refresh("start"); return; }
-        if (idx === lastIdx) return;
-        turns++;
-        var ch = a.getAttribute("data-toc");
-        var chapterChanged = everyChapter && ch !== lastChap;
-        lastIdx = idx; lastChap = ch;
-        placeAfter(a);
-        if (chapterChanged || turns >= every) {
-          turns = 0;
-          refresh(chapterChanged ? "chapter" : "interval");
-        }
-      }
-      var mo = new MutationObserver(onActive);
-      pages.forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ["class"] }); });
-      onActive();
+      ensureToggleAd("page", pages);
+      return;
+    }
+    var secs = [].slice.call(document.querySelectorAll("section.sec"));
+    if (secs.length >= 2) {
+      ensureToggleAd("sec", secs);
       return;
     }
 
     /* 2) 스크롤형 리더: every 단위마다 광고 자리를 꽂고, 스크롤로 새 단위에 들어올 때마다
           (every 단위마다) 가장 가까운 자리의 광고를 새로 다시 불러 카운팅한다. */
-    var units = [].slice.call(document.querySelectorAll("main section.ch, main section.sec"));
+    var units = [].slice.call(document.querySelectorAll("main section.ch"));
     if (units.length < 3) units = [].slice.call(document.querySelectorAll("main > section, main .wrap > section"));
     if (units.length < 3) units = [].slice.call(document.querySelectorAll("main section"));
     units = units.filter(function (u, i, arr) { return arr.indexOf(u) === i && !(u.parentElement && u.parentElement.closest("section.sec, section.ch")); });
     if (units.length >= 3) {
+      /* 무료 해제 후 재호출 시 이전에 꽂은 스크롤 광고 자리는 제거하고 새 간격으로 다시 꽂는다 */
+      [].slice.call(document.querySelectorAll('[data-mz-free-ad][data-mz-scroll-ad="1"]')).forEach(function (old) { if (old.parentNode) old.parentNode.removeChild(old); });
       var hosts = [];
       var fhIdx = 0;
-      var scrollHosts = [];
       units.forEach(function (u, i) {
         if (i > 0 && i % every === 0 && i < limitPreview) {
           var h = text("div", "mz-freead");
           h.setAttribute("data-mz-free-ad", "1");
+          h.setAttribute("data-mz-scroll-ad", "1");
           if (previewOnly) h.setAttribute("data-mz-preview-ad", "1");
           if (u.parentNode) u.parentNode.insertBefore(h, u.nextSibling);
           hosts.push(h);
-          scrollHosts.push({ i: i, h: h });
           var n = fhIdx++;
           if (n === 0) {
-            /* 첫 자리는 아래 onScroll()가 즉시 채운다 */
             h.setAttribute("data-mz-ad-reason", "interval");
           } else {
             /* 여러 자리를 한꺼번에 push하면 AdSense가 중복 요청 오류를 내므로 자리마다 살짝 시차를 둔다 */
-            setTimeout(function () { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "interval"); }, 260 * n);
+            (function (hh, delay) { setTimeout(function () { if (hh.parentNode) { tripleAdUnit(hh); hh.setAttribute("data-mz-ad-reason", "interval"); } }, delay); })(h, 260 * n);
           }
         }
       });
@@ -2816,7 +2904,7 @@
         if (previewOnly && cur >= limitPreview) return;
         seen = cur;
         var h = hosts[(Math.floor(cur / every) - 1) >= 0 ? Math.min(hosts.length - 1, Math.floor(cur / every) - 1) : 0];
-        if (h && (cur % every === 0)) { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "chapter"); }
+        if (h && (cur % every === 0) && h.parentNode) { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "chapter"); }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -2824,8 +2912,10 @@
     }
 
     /* 3) 그 밖의 단일 화면 리더(도구형): 아래쪽에 광고 자리 1개 */
+    [].slice.call(document.querySelectorAll('[data-mz-free-ad][data-mz-single-ad="1"]')).forEach(function (old) { if (old.parentNode) old.parentNode.removeChild(old); });
     var single = text("div", "mz-freead");
     single.setAttribute("data-mz-free-ad", "1");
+    single.setAttribute("data-mz-single-ad", "1");
     if (previewOnly) single.setAttribute("data-mz-preview-ad", "1");
     var anchor2 = main.querySelector("h2");
     if (anchor2 && anchor2.parentNode) {

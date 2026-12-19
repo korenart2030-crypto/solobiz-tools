@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1521">
+<title>ITパスポート試験 CBT体験版 12問</title>
+<style>
+:root{
+  --navy:#0E1521; --paper:#FCFAF5; --ink:#12161F; --ink2:#2B3442;
+  --rule:#DDD5C6; --accent:#B23A26; --accent-soft:#F6E7E1; --teal:#0D5349; --teal-soft:#E3EFEC;
+  --muted:#6A6457; --ok:#1C7A4A; --ok-soft:#E5F1E9; --warn:#B7791F;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+     font-size:15px;line-height:1.65}
+button{font:inherit;cursor:pointer}
+.app{max-width:780px;margin:0 auto;padding:0 0 92px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#F7F3E9;padding:11px 16px;
+       display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+header .ttl small{display:block;font-weight:500;font-size:10.5px;color:#B9C3D0;letter-spacing:0;margin-top:1px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16.5px;background:rgba(255,255,255,.1);
+       padding:6px 10px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#7A2A18;animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.65}to{opacity:1}}
+main{padding:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:13px}
+h2{font-size:17px;margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:13.5px;margin:14px 0 5px;color:var(--teal);letter-spacing:.01em}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:12.8px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+     padding:12px 15px;font-weight:700;font-size:14.5px;width:100%;background:var(--navy);color:#fff;text-align:center}
+.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.btn.accent{background:var(--accent)}
+.btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--rule);font-weight:600}
+.btn:disabled{opacity:.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:400px){.row{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:11px}
+.stat div{background:#F7F3E8;border-radius:10px;padding:9px 5px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;color:var(--muted)}
+.banner{border-radius:12px;padding:15px;margin-bottom:13px;color:#fff;background:var(--navy)}
+.banner.win{background:linear-gradient(135deg,#0D5349,#16795F)}
+.banner.lose{background:linear-gradient(135deg,#7A2A18,#B23A26)}
+.banner .big{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.banner small{color:rgba(255,255,255,.85);font-size:12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.qhead .subj{background:var(--accent-soft);color:#7A2A18;font-weight:700;padding:3px 8px;border-radius:6px;font-size:10.5px}
+.qtext{font-size:15.5px;font-weight:700;line-height:1.6;margin:4px 0 12px;letter-spacing:-.005em}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);
+     border-radius:10px;padding:11px;margin-bottom:7px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.opt .no{flex:0 0 22px;height:22px;border-radius:50%;background:#F1ECE0;color:var(--ink2);font-size:12px;font-weight:800;
+         display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#F4F6FA}
+.opt.sel .no{background:var(--navy);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .no{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .no{background:var(--accent);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);
+     padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:30}
+.nav .in{max-width:780px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.nav .btn{flex:1;padding:11px}
+.pill{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.grid button{aspect-ratio:1;border:1px solid var(--rule);background:#fff;border-radius:6px;font-size:10.5px;
+             font-weight:700;color:var(--ink2);padding:0}
+.grid button.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid button.cur{outline:2.5px solid var(--accent);outline-offset:1px}
+@media(max-width:400px){.grid{grid-template-columns:repeat(7,1fr)}}
+.expl{border-top:1px dashed var(--rule);margin-top:12px;padding-top:11px;font-size:13.6px;line-height:1.7}
+.expl .ansline{font-weight:800;color:var(--teal);margin-bottom:6px}
+.expl .ref{font-size:11.5px;color:var(--muted);margin-top:7px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:5px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.no{background:var(--accent-soft);color:#7A2A18}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--rule);padding:7px 5px;text-align:center}
+table.res th{white-space:nowrap}
+table.res td:first-child,table.res th:first-child{width:30%}
+@media(max-width:430px){table.res{font-size:10.5px}table.res th,table.res td{padding:6px 2px}table.res th{font-size:10px}table.res td.s{font-size:10.5px}}
+th{background:var(--navy);color:#FCF8EE;font-size:11.5px;font-weight:700}
+td.s{text-align:left;font-weight:600}
+td .bar{height:6px;border-radius:3px;background:var(--accent)}
+td .barwrap{background:#EFEADD;border-radius:3px;overflow:hidden;height:6px;margin-top:4px}
+.banner .dom{font-size:12px;margin-top:4px;color:rgba(255,255,255,.9)}
+.tabs{display:flex;gap:6px;overflow:auto;padding:9px 14px;background:#fff;border-bottom:1px solid var(--rule);
+      position:sticky;top:54px;z-index:15}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;
+             color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hide{display:none!important}
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px}
+.warnbox{background:#FDF6E7;border-left:3px solid var(--warn);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12.6px;margin-bottom:12px}
+.qitem{border:1px solid var(--rule);border-radius:10px;padding:11px;margin-bottom:9px;background:#fff}
+.qitem .qt{font-size:13.5px;font-weight:700;line-height:1.5}
+.qitem .qm{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+.domcard{border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:9px;background:#fff}
+.domcard b{font-size:13.5px}
+.examcard{border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:11px;background:#fff}
+.examcard b{font-size:14.5px}
+.examcard .sub{font-size:12px;color:var(--muted);margin:3px 0 9px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(14,21,33,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;width:100%;max-width:780px;max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:16px;max-height:80vh}}
+.modal .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.modal .mtop b{font-size:13px;color:var(--accent)}
+.modal .close{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12.5px}
+.modal .mq{font-size:14.5px;font-weight:700;line-height:1.6;margin:4px 0 8px}
+.modal .mans{font-weight:800;color:var(--teal);margin:8px 0 4px}
+.modal .mex{font-size:13.6px;line-height:1.75}
+.modal .mref{font-size:11.5px;color:var(--muted);margin-top:8px}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:22px 16px;line-height:1.7}
+</style>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261220g">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="ttl">ITパスポート CBT · 無料体験版<small id="modeLabel">12問 · 15分 · 総合60%＋分野別30%判定</small></div>
+    <div class="timer" id="timer">--:--</div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="home" class="on">ホーム</button>
+    <button data-tab="exam">模試</button>
+    <button data-tab="practice">分野別練習</button>
+    <button data-tab="wrong">苦手ノート <span id="wrongCount">0</span></button>
+  </div>
+
+  <main>
+    <section id="tab-home">
+      <div class="banner">
+        <div style="font-size:11px;letter-spacing:.12em;opacity:.8">OFFLINE CBT MOCK · ITパスポート</div>
+        <div class="big">無料体験版 12問</div>
+        <small>ストラテジ4問・マネジメント3問・テクノロジ5問。総合8問以上＋各分野30%以上で合格判定。製品版は60問・72分です。</small>
+        <div class="dom" id="homeDomainLine"></div>
+      </div>
+
+      <div class="card" id="examCards">
+        <h2>模試を解く（本番の比率で60問・72分）</h2>
+        <p class="muted">採点は総合と3分野の二重判定。<b>総合36問（60%）以上</b>かつ<b>各分野30%以上</b>で「合格判定」です。</p>
+        <div id="examList" style="margin-top:10px"></div>
+        <div class="stat">
+          <div><b id="statDone">0</b><span>回答した問題</span></div>
+          <div><b id="statBest">–</b><span>前回の判定</span></div>
+          <div><b id="statWrong">0</b><span>苦手ノート</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="howCard">
+        <h3>使い方</h3>
+        <p class="muted">· 模試は60問・72分。本番（100問・120分）と同じ1問1.2分のペースです。時間が0になると自動で採点します。<br>
+        · 問題は四肢択一。誤答への減点はないので、空欄を作らず必ず1つ選んでください。<br>
+        · 採点後は分野別の表（合格ライン 6／4／9問）と、間違えた問題だけの「苦手ノート」が出ます。<br>
+        · 各問の「解説・根拠を見る」で、シラバスの項目と法令の根拠をポップアップで確認できます。<br>
+        · 本番はIRT（項目応答理論）で採点するため、素点の正答率とは一致しません。この模試は足切りの体験用です。<br>
+        · 記録はこのブラウザに保存されます。ブラウザのデータを消すと消えます。</p>
+        <div style="height:8px"></div>
+        <button class="btn ghost" id="resetAll">記録をすべて消す</button>
+      </div>
+    </section>
+
+    <section id="tab-exam" class="hide"><div id="examBody"></div></section>
+    <section id="tab-practice" class="hide"><div id="practiceBody"></div></section>
+    <section id="tab-wrong" class="hide"><div id="wrongBody"></div></section>
+  </main>
+
+  <div class="nav hide" id="bottomNav">
+    <div class="in">
+      <button class="btn secondary" id="btnPrev">◀ 前へ</button>
+      <span class="pill" id="progressPill">1 / 12</span>
+      <button class="btn" id="btnNext">次へ ▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hide" id="modal" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-label="解説と根拠">
+    <div class="mtop"><b id="modalTitle">解説・根拠</b><button class="close" id="modalClose">閉じる ✕</button></div>
+    <div class="mq" id="modalQ"></div>
+    <div class="mans" id="modalAns"></div>
+    <div class="mex" id="modalEx"></div>
+    <div class="mref" id="modalRef"></div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"no": 1, "d": 1, "nf": 1, "q": "ある製品の販売において、固定費が600万円、変動費率が40%である。損益分岐点売上高はいくらか。", "c": ["800万円", "900万円", "1,200万円", "1,000万円"], "a": 3, "e": "損益分岐点売上高＝固定費÷(1−変動費率)＝600万円÷0.6＝1,000万円。限界利益率は60%。売上1,000万円のとき変動費400万円、限界利益600万円で固定費と一致し、利益は0になる。800万円は固定費÷0.75、1,200万円は固定費÷0.5とした誤り。", "r": "シラバスVer.6.5 ストラテジ系 大分類1 中分類1「企業活動」3.会計・財務／第4章 型1"}, {"no": 2, "d": 1, "nf": 1, "q": "総資産3,000万円、自己資本1,200万円のとき、自己資本比率は何%か。", "c": ["40%", "30%", "50%", "60%"], "a": 0, "e": "自己資本比率＝自己資本÷総資産＝1,200÷3,000＝0.4＝40%。高いほど借金への依存が小さく、財務が安定している。流動比率（流動資産÷流動負債）や当座比率とは分母が違う。", "r": "シラバスVer.6.5 ストラテジ系 大分類1 中分類1「企業活動」3.会計・財務"}, {"no": 3, "d": 1, "nf": 1, "q": "PPM（プロダクトポートフォリオマネジメント）において、市場成長率が低く市場シェアが高い事業の分類と、その扱いの組合せとして適切なものはどれか。", "c": ["花形 — 積極的に投資する", "金のなる木 — 利益を生み、他の事業に資金を回す", "問題児 — 撤退する", "負け犬 — 重点的に育成する"], "a": 1, "e": "金のなる木は低成長・高シェア。安定した現金を生み、他の事業への資金源になる。花形は高成長・高シェアで投資、問題児は高成長・低シェアで選択的投資、負け犬は低成長・低シェアで撤退・縮小が基本。", "r": "シラバスVer.6.5 ストラテジ系 大分類2 中分類3「経営戦略マネジメント」9.経営戦略手法"}, {"no": 4, "d": 1, "nf": 3, "q": "2026年1月1日施行の中小受託取引適正化法（取適法）に関する記述として、最も適切なものはどれか。", "c": ["委託事業者は、製造委託等の代金を納品等から60日以内に支払わなければならない", "中小受託事業者は、委託事業者に代金の支払を請求できない", "手形による支払が義務づけられている", "資本金1億円以下の事業者だけに適用される"], "a": 0, "e": "取適法は旧下請法を改称した法律。支払期日は納品等から60日以内、遅延利息は年14.6%。手形払は原則禁止され、一方的な価格決定も禁止。適用は資本金基準に加え、従業員基準（製造委託等300人、役務提供委託等100人）も追加された。", "r": "シラバスVer.6.5 ストラテジ系 大分類1 中分類2「法務」6.労働関連・取引関連法規／公正取引委員会・中小企業庁"}, {"no": 5, "d": 2, "nf": 2, "q": "結合テストの目的として最も適切なものはどれか。", "c": ["1つのモジュールが正しく動くか確認する", "モジュール間のインタフェースの整合性を確認する", "利用者が要件どおりかを確認する", "本番環境で負荷をかけて性能を確認する"], "a": 1, "e": "テストは単体→結合→システム→受入の順。結合テストは、モジュールを組み合わせたときのインタフェースやデータの受け渡しを確認する。アは単体、ウは受入、エはシステムテスト（負荷テスト）に近い。", "r": "シラバスVer.6.5 マネジメント系 大分類4 中分類8「システム開発技術」25.システム開発技術"}, {"no": 6, "d": 2, "nf": 1, "q": "ある作業の楽観値が6日、最可能値が9日、悲観値が18日であるとき、PERTによる期待値は何日か。", "c": ["9日", "11日", "12日", "10日"], "a": 3, "e": "期待値＝（楽観値＋4×最可能値＋悲観値）÷6＝（6＋36＋18）÷6＝60÷6＝10日。分散は((18−6)÷6)²＝4、標準偏差は2。単純平均の11日ではない。", "r": "シラバスVer.6.5 マネジメント系 大分類5 中分類10「プロジェクトマネジメント」27.プロジェクトマネジメント／第4章 型4"}, {"no": 7, "d": 2, "nf": 1, "q": "同じ障害が繰り返し発生している。根本原因を特定し、再発を防ぐ活動はどれか。", "c": ["インシデント管理", "変更管理", "構成管理", "問題管理"], "a": 3, "e": "インシデント管理はサービスの早期復旧が目的で、原因追及はしない。問題管理は根本原因を特定し、再発防止を図る。変更管理は変更のリスク管理、構成管理は構成要素の把握。", "r": "シラバスVer.6.5 マネジメント系 大分類6 中分類11「サービスマネジメント」28.サービスマネジメント"}, {"no": 8, "d": 3, "nf": 2, "q": "10進数173を2進数で表したものはどれか。", "c": ["10101011", "10101101", "11010101", "10110101"], "a": 1, "e": "173＝128＋32＋8＋4＋1なので、2進数は10101101。桁の重みは128・64・32・16・8・4・2・1。10101011は171、11010101は213、10110101は181になる。", "r": "シラバスVer.6.5 テクノロジ系 大分類7 中分類13「基礎理論」33.離散数学／第4章 型5"}, {"no": 9, "d": 3, "nf": 2, "q": "1920×1080画素、1画素24ビットのカラー画像のデータ量は何バイトか。", "c": ["2,073,600バイト", "5,760,000バイト", "6,220,800バイト", "8,294,400バイト"], "a": 2, "e": "1920×1080＝2,073,600画素。24ビット＝3バイトなので、2,073,600×3＝6,220,800バイト（約5.93MiB）。2,073,600は画素数そのもの、5,760,000は1600×1200画素を24ビットで計算した値、8,294,400は32ビットで計算した値。", "r": "シラバスVer.6.5 テクノロジ系 大分類9 中分類20「情報メディア」52.マルチメディア技術／第4章 型6"}, {"no": 10, "d": 3, "nf": 2, "q": "60Mバイトのファイルを、20Mbpsの回線で伝送するのに必要な時間はおよそ何秒か。ただし、伝送効率は100%とする。", "c": ["3秒", "12秒", "24秒", "48秒"], "a": 2, "e": "60Mバイト＝60×8＝480Mビット。480÷20＝24秒。バイトをビットに直すのを忘れると3秒になり、12秒は回線速度を2倍とした誤り、48秒は回線速度を半分にした誤り。実際は伝送効率によりこれより長くなる。", "r": "シラバスVer.6.5 テクノロジ系 大分類9 中分類22「ネットワーク」58.ネットワーク方式／第4章 型7"}, {"no": 11, "d": 3, "nf": 2, "q": "RAID 5の耐障害性として正しいものはどれか。", "c": ["1台のディスク故障まで耐えられる", "2台のディスク故障まで耐えられる", "3台のディスク故障まで耐えられる", "冗長性がなく、1台壊れると全データを失う"], "a": 0, "e": "RAID 5はストライピング＋パリティで、1台の故障まで復旧できる。2台はRAID 6、3台はRAID 6でも不可。冗長性がないのはRAID 0。RAID 1はミラーリングで1台故障まで。", "r": "シラバスVer.6.5 テクノロジ系 大分類8 中分類18「ハードウェア」49.ハードウェア"}, {"no": 12, "d": 3, "nf": 3, "q": "SQLインジェクション対策として最も適切なものはどれか。", "c": ["入力値をそのままSQL文に連結する", "エラーメッセージを詳細に表示する", "プレースホルダ（バインド機構）を使ってSQLを組み立てる", "パスワードを平文で保存する"], "a": 2, "e": "SQLインジェクションは、入力欄にSQL文を埋め込まれる攻撃。入力値をSQLの構文として解釈させないよう、プレースホルダ（バインド機構）を使う。入力のエスケープも有効。エラー表示の詳細化は情報漏えいを招く。", "r": "シラバスVer.6.5 テクノロジ系 大分類9 中分類23「セキュリティ」63.情報セキュリティ対策"}];
+const SUBJECTS = [{"id": 1, "name": "ストラテジ系（経営全般）", "short": "ストラテジ", "count": 4, "pass": 2}, {"id": 2, "name": "マネジメント系（IT管理）", "short": "マネジメント", "count": 3, "pass": 1}, {"id": 3, "name": "テクノロジ系（IT技術）", "short": "テクノロジ", "count": 5, "pass": 2}];
+const NEWFIELDS = [{"id": 1, "name": "ビジネス"}, {"id": 2, "name": "テクノロジ"}, {"id": 3, "name": "セキュリティ・倫理"}];
+const EXAMS = [{"id": 0, "label": "体験版 12問（15分）", "shortLabel": "体験版", "minutes": 15, "qno": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "counts": "ストラテジ4問・マネジメント3問・テクノロジ5問 ／ 合格ライン 8問＋2・1・2問"}];
+const FREE = true;
+const STORE_KEY = "itpassport_jp_cbt_v1";
+const NUM = ["ア","イ","ウ","エ"];
+
+let state = { answers:{}, wrong:[], best:{}, inProgress:null, remaining:0 };
+let view = { mode:null, examId:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+
+function load(){ try{ const raw=localStorage.getItem(STORE_KEY); if(raw) state=Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function qByNo(no){ return QUESTIONS.find(q=>q.no===no); }
+function subjOf(id){ return SUBJECTS.find(s=>s.id===id); }
+function fmt(sec){ sec=Math.max(0,sec|0); return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+function isRight(no, ans){ const q=qByNo(no); return ans!==undefined && ans!==null && ans===q.a; }
+function answered(no){ return state.answers[no]!==undefined; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function examById(id){ return EXAMS.find(e=>e.id===id); }
+
+function setTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["home","exam","practice","wrong"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
+  if(name==="home") renderHome();
+  if(name==="wrong") renderWrong();
+  if(name==="practice") renderPracticeList();
+  if(name!=="exam") document.getElementById("bottomNav").classList.add("hide");
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  if(view.mode==="exam" && !view.submitted && b.dataset.tab!=="exam"){
+    if(!confirm("模試はまだ終わっていません。画面を離れますか？（タイマーは進みます）")) return;
+  }
+  setTab(b.dataset.tab);
+});
+
+function renderHome(){
+  const done=Object.keys(state.answers).filter(answered).length;
+  document.getElementById("statDone").textContent=done;
+  document.getElementById("statWrong").textContent=state.wrong.length;
+  document.getElementById("wrongCount").textContent=state.wrong.length;
+  const bestVals = EXAMS.map(e=>state.best[e.id]).filter(Boolean);
+  const passed = bestVals.filter(b=>b.pass).length;
+  document.getElementById("statBest").textContent = bestVals.length ? (passed+"/"+EXAMS.length+" 合格") : "–";
+  document.getElementById("homeDomainLine").textContent = SUBJECTS.map(s=>s.short+" "+s.count+"問（"+s.pass+"問以上）").join(" · ");
+
+  const host=document.getElementById("examList");
+  host.innerHTML = EXAMS.map(e=>{
+    const b=state.best[e.id];
+    const res = b ? `<span class="tag ${b.pass?"ok":"no"}">${b.pass?"合格判定":"不合格"} ${b.correct}/${b.total}</span>` : "";
+    const prog = (state.inProgress && state.inProgress.id===e.id) ? ` · 途中（残り ${fmt(state.inProgress.remaining)}）` : "";
+    return `<div class="examcard">
+      <b>${esc(e.label)}</b> ${res}
+      <div class="sub">${e.counts}</div>
+      <button class="btn accent" data-exam="${e.id}">${prog ? "続きから再開" : esc(e.label) + "を開始"}</button>
+    </div>`;
+  }).join("");
+  host.querySelectorAll("[data-exam]").forEach(btn=>btn.onclick=()=>{
+    const id=+btn.dataset.exam;
+    const ex=examById(id);
+    if(state.inProgress && state.inProgress.id===id){
+      startSession(ex.qno.slice(), "exam", id, state.inProgress.remaining);
+      return;
+    }
+    ex.qno.forEach(n=>{ delete state.answers[n]; });
+    state.inProgress={ id:id, remaining:ex.minutes*60 };
+    save();
+    startSession(ex.qno.slice(), "exam", id, ex.minutes*60);
+  });
+}
+
+function startSession(list, mode, examId, remaining){
+  clearInterval(view.timerId);
+  view={ mode, examId: (examId===undefined ? null : examId), list:list.map(n=> (n && n.no!==undefined) ? n.no : n), idx:0, submitted:false, timerId:null, reveal:{} };
+  if(mode==="exam"){
+    const ex=examById(examId);
+    state.inProgress={ id:examId, remaining:remaining };
+    state.remaining=remaining;
+    save(); setTab("exam");
+    document.getElementById("modeLabel").textContent="模試 · "+list.length+"問 · "+ex.minutes+"分";
+    view.timerId=setInterval(()=>{
+      state.remaining--;
+      if(state.inProgress) state.inProgress.remaining=state.remaining;
+      if(state.remaining%5===0) save();
+      updateTimer();
+      if(state.remaining<=0) submitExam(true);
+    },1000);
+    updateTimer();
+  }else{
+    setTab(mode==="wrong" ? "wrong" : "practice");
+    document.getElementById("modeLabel").textContent = mode==="wrong" ? "苦手ノート · 間違えた問題だけ" : "分野別練習 · 回答するとすぐ解説";
+    document.getElementById("timer").textContent="--:--";
+    document.getElementById("timer").classList.remove("low");
+  }
+  renderQuestion();
+  document.getElementById("bottomNav").classList.remove("hide");
+}
+function updateTimer(){
+  const el=document.getElementById("timer");
+  if(view.mode!=="exam"){ el.textContent="--:--"; return; }
+  el.textContent=fmt(state.remaining);
+  el.classList.toggle("low", state.remaining<=600);
+}
+
+function optionsHtml(q, chosen, showAns){
+  return q.c.map((c,i)=>{
+    let cls="opt";
+    if(showAns){
+      if(i===q.a) cls+=" right";
+      else if(chosen===i) cls+=" wrong";
+    } else if(chosen===i) cls+=" sel";
+    return `<button class="${cls}" data-opt="${i}" ${showAns?"disabled":""}>
+      <span class="no">${NUM[i]}</span><span>${esc(c)}</span></button>`;
+  }).join("");
+}
+
+function explBlock(q){
+  return `<div class="expl">
+      <div class="ansline">正解：${NUM[q.a]} — ${esc(q.c[q.a])}</div>
+      <div>${esc(q.e)}</div>
+      <div class="ref">根拠：${esc(q.r)}</div>
+    </div>`;
+}
+
+function renderQuestion(){
+  const no=view.list[view.idx], q=qByNo(no);
+  const host=document.getElementById(view.mode==="exam" ? "examBody" : (view.mode==="wrong" ? "wrongBody" : "practiceBody"));
+  const chosen=state.answers[no];
+  const showAns = view.submitted || (view.mode!=="exam" && view.reveal[no]);
+  const s=subjOf(q.d);
+
+  const grid = view.mode==="exam" ? `
+    <div class="card">
+      <div class="qhead"><span>問題パレット</span><span>${view.idx+1} / ${view.list.length}</span></div>
+      <div class="grid" id="qgrid">
+        ${view.list.map((n,i)=>{
+          const done=answered(n), cur=i===view.idx;
+          return `<button class="${done?"done":""} ${cur?"cur":""}" data-goto="${i}">${i+1}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const submitBlock = (view.mode==="exam" && !view.submitted) ? `
+    <div class="card">
+      <p class="muted">0秒になると自動で採点します。空欄は不正解あつかい。わからなくても必ず1つ選んでください（誤答への減点はありません）。</p>
+      <button class="btn accent" id="submitExam">提出して採点する</button>
+    </div>` : "";
+
+  const popBlock = showAns ? `<div style="margin-top:8px"><button class="btn secondary" data-pop="${q.no}">解説・根拠をポップアップで見る</button></div>` : "";
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qhead">
+        <span class="subj">${esc(s.short)}</span>
+        <span>Q${q.no} · ${view.idx+1}/${view.list.length}</span>
+      </div>
+      <div class="qtext">${esc(q.q)}</div>
+      ${optionsHtml(q, chosen, showAns)}
+      ${popBlock}
+      ${showAns ? explBlock(q) : ""}
+    </div>
+    ${grid}
+    ${submitBlock}`;
+
+  host.querySelectorAll("[data-opt]").forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.opt;
+      state.answers[no]=i;
+      if(view.mode!=="exam"){ view.reveal[no]=true; correctCheck(no); }
+      save(); renderQuestion(); renderHome();
+    };
+  });
+  const g=document.getElementById("qgrid");
+  if(g) g.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>{ view.idx=+b.dataset.goto; renderQuestion(); });
+  const sub=document.getElementById("submitExam"); if(sub) sub.onclick=()=>submitExam(false);
+  host.querySelectorAll("[data-pop]").forEach(b=>b.onclick=()=>openModal(+b.dataset.pop));
+
+  document.getElementById("progressPill").textContent=`${view.idx+1} / ${view.list.length}`;
+  document.getElementById("btnPrev").disabled = view.idx===0;
+  document.getElementById("btnNext").textContent = view.idx===view.list.length-1 ? "終了" : "次へ ▶";
+  window.scrollTo({top:0});
+}
+
+function correctCheck(no){
+  if(isRight(no, state.answers[no])) state.wrong=state.wrong.filter(x=>x!==no);
+  else if(!state.wrong.includes(no)) state.wrong.push(no);
+  save(); renderHome();
+}
+
+function openModal(no){
+  const q=qByNo(no);
+  document.getElementById("modalTitle").textContent="Q"+q.no+" · "+subjOf(q.d).short+" · 解説と根拠";
+  document.getElementById("modalQ").textContent=q.q;
+  document.getElementById("modalAns").textContent="正解："+NUM[q.a]+" — "+q.c[q.a];
+  document.getElementById("modalEx").textContent=q.e;
+  document.getElementById("modalRef").textContent="根拠："+q.r;
+  const m=document.getElementById("modal");
+  m.classList.remove("hide"); m.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){
+  const m=document.getElementById("modal");
+  m.classList.add("hide"); m.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.getElementById("modalClose").onclick=closeModal;
+document.getElementById("modal").onclick=(e)=>{ if(e.target.id==="modal") closeModal(); };
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });
+
+function submitExam(auto){
+  if(view.mode!=="exam") return;
+  if(!auto){
+    const blank=view.list.filter(n=>!answered(n)).length;
+    if(blank>0 && !confirm(`${blank}問が未回答です。このまま提出しますか？`)) return;
+  }
+  clearInterval(view.timerId);
+  view.submitted=true; state.inProgress=null; state.remaining=0; save();
+  document.getElementById("timer").classList.remove("low");
+  document.getElementById("timer").textContent = auto ? "00:00" : "00:00";
+  document.getElementById("bottomNav").classList.add("hide");
+
+  const res = SUBJECTS.map(s=>{
+    const qs = view.list.map(qByNo).filter(q=>q.d===s.id);
+    const correct = qs.filter(q=>isRight(q.no, state.answers[q.no])).length;
+    const total = qs.length;
+    return { id:s.id, short:s.short, name:s.name, total:total, correct:correct, need:s.pass,
+             pct: total? Math.round(correct/total*100) : null, pass: total>0 && correct>=s.pass };
+  }).filter(r=>r.total>0);
+  const totalCorrect = res.reduce((a,b)=>a+b.correct,0);
+  const total = view.list.length;
+  const overallNeed = Math.ceil(total*0.6);
+  const overallPass = totalCorrect >= overallNeed;
+  const fieldPass = res.length>0 && res.every(r=>r.pass);
+  const pass = overallPass && fieldPass;
+  const missing = res.filter(r=>!r.pass);
+  state.best[view.examId] = { correct: totalCorrect, total: total, pass: pass };
+  view.list.forEach(no=>{
+    if(!isRight(no, state.answers[no]) && !state.wrong.includes(no)) state.wrong.push(no);
+  });
+  save(); renderHome();
+  renderResult(res, pass, totalCorrect, total, overallNeed, overallPass, fieldPass, missing, auto);
+}
+
+function newFieldTable(){
+  const rows = NEWFIELDS.map(f=>{
+    const qs = view.list.map(qByNo).filter(q=>q.nf===f.id);
+    const correct = qs.filter(q=>isRight(q.no, state.answers[q.no])).length;
+    const pct = qs.length ? Math.round(correct/qs.length*100) : 0;
+    return `<tr><td class="s">${esc(f.name)}<div class="barwrap"><div class="bar" style="width:${pct}%;background:var(--teal)"></div></div></td>
+      <td>${qs.length}問</td><td>${correct}問</td><td><b>${pct}%</b></td></tr>`;
+  }).join("");
+  return `<div class="card">
+    <h2>2027年度新制度の3区分（参考）</h2>
+    <p class="muted">新制度の出題分野「ビジネス／テクノロジ／セキュリティ・倫理」ごとの正答率です。
+    新制度の合格基準・分野別出題数は2026年12月17日時点で未公表のため、<b>合否判定には使っていません</b>。</p>
+    <table><thead><tr><th>区分</th><th>出題</th><th>正解</th><th>正答率</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>`;
+}
+
+function renderResult(res, pass, correct, total, overallNeed, overallPass, fieldPass, missing, auto){
+  const host=document.getElementById("examBody");
+  const rows = res.map(r=>`
+    <tr>
+      <td class="s">${esc(r.short)}<div class="barwrap"><div class="bar" style="width:${r.pct||0}%;background:${r.pass?"var(--ok)":"var(--accent)"}"></div></div></td>
+      <td>${r.total}問</td>
+      <td>${r.need}問以上<br>（30%）</td>
+      <td>${r.correct}問</td>
+      <td><b>${r.pct}%</b></td>
+      <td>${r.pass?'<span class="tag ok">クリア</span>':'<span class="tag no">不足</span>'}</td>
+    </tr>`).join("");
+  const wrongList = view.list.filter(n=>!isRight(n, state.answers[n]));
+  const ex = examById(view.examId);
+  const score = Math.round(correct/total*1000);
+  const needScore = Math.round(overallNeed/total*1000);
+
+  host.innerHTML = `
+    ${auto? '<div class="warnbox">時間切れ — 自動で採点しました。</div>' : ''}
+    <div class="banner ${pass?"win":"lose"}">
+      <div style="font-size:11px;letter-spacing:.12em;opacity:.85">採点結果 · ${esc(ex.shortLabel||ex.label)}</div>
+      <div class="big">${pass? "合格判定" : "不合格"} · ${correct}/${total}問正解</div>
+      <small>総合 ${score}/1,000点（合格ライン ${needScore}点）${overallPass ? "・総合クリア" : "・総合不足"}
+      ${fieldPass ? "・3分野すべてクリア" : "・分野不足：" + missing.map(m=>esc(m.short)+"（"+m.correct+"/"+m.total+"）").join("、")}</small>
+      <div class="dom">総合60%以上かつ3分野それぞれ30%以上。1分野でも下回ると不合格です。</div>
+    </div>
+    <div class="card">
+      <h2>分野別の成績</h2>
+      <table class="res"><thead><tr><th>分野</th><th>出題</th><th>合格ライン</th><th>正解</th><th>正答率</th><th>判定</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="muted" style="margin-top:9px">ストラテジ20問→6問以上、マネジメント12問→4問以上、テクノロジ28問→9問以上。
+      本番の合格基準（総合600/1,000＋分野別各300/1,000）を、素点の30%で近似しています。</p>
+    </div>
+    ${newFieldTable()}
+    <div class="card">
+      <h2>間違えた ${wrongList.length} 問</h2>
+      <p class="muted">苦手ノートに自動で入りました。「苦手ノートだけを解く」で、間違えた問題だけに再挑戦できます。正解するとノートから消えます。</p>
+      <button class="btn accent" id="retryWrong" style="margin-top:8px">苦手ノートだけを解く</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary" id="reviewAll">全問の解説を見る</button>
+    </div>`;
+  window.scrollTo({top:0});
+  document.getElementById("retryWrong").onclick=()=>{
+    if(!wrongList.length){ alert("全問正解です。直す問題はありません。"); return; }
+    startSession(wrongList.map(qByNo), "wrong");
+  };
+  document.getElementById("reviewAll").onclick=()=>{
+    view.idx=0; view.submitted=true; renderQuestion();
+    document.getElementById("bottomNav").classList.remove("hide");
+  };
+}
+
+function renderWrong(){
+  const host=document.getElementById("wrongBody");
+  if(!state.wrong.length){
+    host.innerHTML=`<div class="card"><h2>苦手ノートは空です</h2>
+      <p class="muted">模試や分野別練習で間違えた問題が、ここに自動で集まります。</p></div>`;
+    return;
+  }
+  const items=state.wrong.map(no=>{
+    const q=qByNo(no);
+    const mine=state.answers[no];
+    const mineTxt = mine!==undefined ? NUM[mine] : "–";
+    return `<div class="qitem">
+      <div class="qt">Q${q.no}. ${esc(q.q)}</div>
+      <div class="qm">${esc(subjOf(q.d).short)} · 正解 ${NUM[q.a]} · あなたの解答 ${mineTxt}</div>
+    </div>`;
+  }).join("");
+  host.innerHTML=`<div class="card">
+      <h2>苦手ノート — ${state.wrong.length}問</h2>
+      <p class="muted">正解するとノートから消えます。</p>
+      <button class="btn accent" id="wrongRetry" style="margin-top:8px">苦手ノートだけを解く</button>
+      <div style="height:8px"></div>
+      <button class="btn ghost" id="wrongClear">苦手ノートを空にする</button>
+    </div>${items}`;
+  window.scrollTo({top:0});
+  document.getElementById("wrongRetry").onclick=()=>startSession(state.wrong.map(qByNo), "wrong");
+  document.getElementById("wrongClear").onclick=()=>{
+    if(confirm("苦手ノートを空にしますか？")){ state.wrong=[]; save(); renderWrong(); renderHome(); }
+  };
+}
+
+function renderPracticeList(){
+  const host=document.getElementById("practiceBody");
+  host.innerHTML = `<div class="card"><h2>分野を選んで練習</h2>
+    <p class="muted">回答するとすぐに解説と根拠が出ます。間違えた問題は苦手ノートに入ります。</p></div>` +
+    SUBJECTS.map(s=>{
+      const cnt=QUESTIONS.filter(q=>q.d===s.id).length;
+      return `<div class="domcard">
+        <b>${esc(s.short)} · ${esc(s.name)}</b>
+        <p class="muted">本番の目安 ${s.count}問 · 30%で足切り（${s.pass}問以上） · このアプリに ${cnt}問</p>
+        <button class="btn secondary" data-subj="${s.id}" style="margin-top:7px">${esc(s.short)}を練習する</button>
+      </div>`;
+    }).join("");
+  host.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{
+    startSession(QUESTIONS.filter(q=>q.d===+b.dataset.subj).map(q=>q.no), "practice");
+  });
+}
+
+document.getElementById("resetAll").onclick=()=>{
+  if(!confirm("回答・苦手ノート・判定の記録をすべて消しますか？")) return;
+  localStorage.removeItem(STORE_KEY);
+  state={ answers:{}, wrong:[], best:{}, inProgress:null, remaining:0 };
+  view={ mode:null, examId:null, list:[], idx:0, submitted:false, timerId:null, reveal:{} };
+  document.getElementById("timer").textContent="--:--";
+  document.getElementById("bottomNav").classList.add("hide");
+  renderHome(); setTab("home");
+};
+document.getElementById("btnPrev").onclick=()=>{ if(view.idx>0){ view.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick=()=>{
+  if(view.idx<view.list.length-1){ view.idx++; renderQuestion(); }
+  else if(view.mode==="exam"){ if(!view.submitted) submitExam(false); }
+  else { setTab(view.mode==="wrong" ? "wrong" : "practice"); }
+};
+
+load(); renderHome();
+if(FREE){
+  document.getElementById("tabs").querySelector('[data-tab="practice"]').classList.add("hide");
+  document.getElementById("tabs").querySelector('[data-tab="exam"]').classList.add("hide");
+  document.getElementById("examCards").querySelector("h2").textContent="体験版（12問・15分）";
+  document.getElementById("howCard").querySelector("h3").textContent="体験版の使い方";
+}
+</script>
+<footer>© 2026 KORENART · ITパスポート試験 オフラインCBT模試<br>
+IPA公表資料（2026年12月17日確認）・シラバスVer.6.5準拠 · 公的機関とは関係ありません</footer>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261220g" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261220g" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220g" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261220g" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261220g" defer></script>
+</body>
+</html>

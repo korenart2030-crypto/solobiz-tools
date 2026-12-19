@@ -250,6 +250,12 @@
 .km-share-end{max-width:720px;margin:22px auto 16px;padding:16px 14px;border:1.5px solid #E7C99A;border-radius:16px;background:#FFF8E6;text-align:center}
 .km-share-end__t{margin:0 0 10px;font-size:15px;font-weight:900;line-height:1.4;color:#6B4A0B;word-break:keep-all}
 .km-share-end .km-vshare{margin:0;border:0;background:transparent;padding:0}
+.km-refslot{margin:10px 0 0}
+.km-nav-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;max-width:820px;width:100%;margin:6px auto 0;padding:0 10px;box-sizing:border-box;flex-wrap:wrap}
+.km-nav-bar .km-nav{margin-left:0}
+.mz-midblock .km-refslot{max-width:720px;margin:10px auto 0}
+.mz-freead--triple .km-refslot .km-copybig--lg{font-size:13.8px;padding:10px 10px;border-width:1.5px;margin:0}
+.mz-freead--triple .km-refslot .km-vshare--gate{margin-top:6px}
 
 /* ============================================================
    2026-12-20 — 잠금 창·회원 페이지 '양쪽 다 1권씩' 혜택 강조 (4개국)
