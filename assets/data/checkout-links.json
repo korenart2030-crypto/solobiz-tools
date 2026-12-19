@@ -1980,6 +1980,15 @@
    "ja": null,
    "zh": null
   },
+  "kr-contract-empress-second-chance": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
   "kr-driver-tycoon-wife-fall": {
    "littly": null,
    "payhip": null,
@@ -3798,6 +3807,14 @@
    "lang": "ko",
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/kr-coachman-god-queen-fall.html",
+   "price": "₩3,900",
+   "in_store": true
+  },
+  "kr-contract-empress-second-chance": {
+   "slug": "kr-contract-empress-second-chance",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-contract-empress-second-chance.html",
    "price": "₩3,900",
    "in_store": true
   },
