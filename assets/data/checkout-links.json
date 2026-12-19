@@ -1934,6 +1934,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "tw-golden-eye-auction-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3542,6 +3551,14 @@
    "lang": "en",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-janitor-bought-bank.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "tw-golden-eye-auction-zh": {
+   "slug": "tw-golden-eye-auction-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-golden-eye-auction-zh.html",
    "price": "US$1.99",
    "in_store": true
   }

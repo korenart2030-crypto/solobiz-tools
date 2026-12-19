@@ -228,6 +228,18 @@
       en: "Tap the magic link in the email to see your referral code and free credits right away.",
       ja: "メール内のマジックリンクを押すと、紹介コードと無料閲覧券をすぐに確認できます。",
       zh: "點擊郵件中的魔術連結，即可立即查看推薦代碼與免費閱覽券。"
+    },
+    coupon_alert: {
+      ko: "📩 <b>{email}</b>(으)로 무료 쿠폰 1장을 지금 바로 보내드렸습니다! 메일함(스팸함 포함)에서 쿠폰 코드를 확인해 주세요.",
+      en: "📩 We just sent 1 free coupon to <b>{email}</b>! Check your inbox (and spam folder) for your code.",
+      ja: "📩 <b>{email}</b> 宛に無料クーポン1枚を今すぐ送信しました！受信トレイ（迷惑メール含む）をご確認ください。",
+      zh: "📩 已立即將 1 張免費優惠券寄至 <b>{email}</b>！請檢查收件匣（含垃圾郵件匣）確認代碼。"
+    },
+    coupon_enter_btn: {
+      ko: "🎟️ 받은 쿠폰 코드 입력하기",
+      en: "🎟️ Enter the coupon code I received",
+      ja: "🎟️ 受け取ったクーポンコードを入力する",
+      zh: "🎟️ 輸入收到的優惠券代碼"
     }
   };
   function x(key, lang) { return (X[key] && (X[key][lang] || X[key].ko)) || ""; }
@@ -637,7 +649,10 @@
     var ui = UI(lang);
     var data = ctx.signupData || {};
     var m = data.member || state.member || {};
+    var email = m.email || ctx.email || state.member.email || "";
     var html = '<h2 class="km-title" id="km-title">' + esc(ui.signup_done_title || "") + "</h2>" +
+      '<div class="km-coupon-alert" role="status">' + x("coupon_alert", lang).replace("{email}", esc(email)) + "</div>" +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block km-coupon-alert__btn" data-km-act="coupon" data-km-slug="' + esc(ctx.slug || "") + '">' + esc(x("coupon_enter_btn", lang)) + "</button>" +
       '<p class="km-sub">' + esc(ui.signup_done_subtitle || "") + "</p>" +
       referralCardHtml(m, lang) +
       '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>" +
