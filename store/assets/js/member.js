@@ -382,6 +382,18 @@
       en: "🎟️ Enter the coupon code I received",
       ja: "🎟️ 受け取ったクーポンコードを入力する",
       zh: "🎟️ 輸入收到的優惠券代碼"
+    },
+    magic_login_ok: {
+      ko: "✅ 로그인되었습니다. 내 추천 코드·무료 열람권·해제된 책을 바로 불러왔어요.",
+      en: "✅ You're signed in — your referral code, free credits and unlocked books are loaded.",
+      ja: "✅ ログインしました。紹介コード・無料閲覧券・解除済みの本をすぐに読み込みました。",
+      zh: "✅ 已登入，已立即載入您的推薦代碼、免費閱覽券與已解鎖書籍。"
+    },
+    magic_login_error: {
+      ko: "매직 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 링크를 받아 주세요.",
+      en: "This magic link has expired or is invalid. Please request a new one by email.",
+      ja: "マジックリンクの有効期限が切れているか、正しくありません。メールで再取得してください。",
+      zh: "魔術連結已過期或不正確，請重新以電子郵件取得。"
     }
   };
   function x(key, lang) { return (X[key] && (X[key][lang] || X[key].ko)) || ""; }
@@ -1558,8 +1570,6 @@
       '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
   }
   function mountNav() {
-    var pi = pathInfo();
-    if (pi.type === "member") return;
     var old = document.getElementById("km-nav");
     var host = null;
     var selectors = [".topbar__inner", ".topin", ".topbar", "header.nav .nav-right", ".site-header .wrap", ".site-header", "header.nav", "header.site-header"];
@@ -1981,6 +1991,8 @@
   function renderMemberPage() {
     var root = document.getElementById("km-member-app");
     if (!root) return;
+    /* 2026-12-20 07:18 — 로그인 직후 상단 내비게이션(🎟️ 배지·내 회원 정보·로그아웃)도 즉시 갱신 */
+    try { mountNav(); } catch (e) {}
     var lang = state.memberLang || htmlLang();
     var ui = UI(lang);
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
@@ -2341,6 +2353,23 @@
   function consumeClaimParam() {
     var sp;
     try { sp = new URLSearchParams(location.search); } catch (e) { return false; }
+    /* 2026-12-20 07:18 — 매직 링크(?magic=)를 어느 페이지에서 열어도 즉시 로그인 + 상단 배지·쿠폰·열람 책 갱신 */
+    var magicTok = sp.get("magic");
+    if (magicTok) {
+      removeUrlParam("magic");
+      var mlang = currentLang();
+      if (!hasApi()) { toast(x("service_pending", mlang)); return true; }
+      apiPost("magic", { m: magicTok, lang: mlang }).then(function (data) {
+        if (data && data.token) setSession(data.token, data.member);
+        var l2 = currentLang();
+        toast(x("magic_login_ok", l2), 6000);
+        refreshAll();
+      }).catch(function (err) {
+        var l2 = currentLang();
+        toast((err && err.code === "INVALID_MAGIC") ? x("magic_login_error", l2) : errText(err, l2), 6500);
+      });
+      return true;
+    }
     var tok = sp.get("claim");
     if (!tok) return false;
     removeUrlParam("claim");
@@ -2388,6 +2417,7 @@
     });
 
     if (pi.type === "member") {
+      document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} });
       bootMemberPage();
       return;
     }
@@ -2411,6 +2441,10 @@
       if (rw && isLoggedIn()) removeRefWelcome();
     });
     document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
+    /* 2026-12-20 07:18 — 매직 링크·다른 탭에서 로그인하고 뒤로 돌아오면(bfcache) 상단 배지·쿠폰·열람 책 즉시 반영 */
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) { try { refreshAll(); } catch (e) {} }
+    });
     /* monetize.js 인라인 게이트가 늦게 붙어도 1클릭 열람 버튼·공유를 자동 장식 */
     try {
       if (window.MutationObserver && document.body) {

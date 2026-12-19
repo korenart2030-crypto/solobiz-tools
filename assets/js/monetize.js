@@ -2191,7 +2191,8 @@
     bar.querySelector(".mz-progress__open").addEventListener("click", function () { openGate(); });
     bar.querySelector(".mz-progress__lock").style.left = Math.min(99, Math.max(1, pct)) + "%";
 
-    var topbar = document.querySelector(".topbar, header.top, header.topbar");
+    /* 2026-12-20 — 평범한 <header> / body > .top 상단 바 리더에서도 진행 바가 헤더(인쇄 버튼 포함)를 가리지 않게 바로 아래에 붙인다 */
+    var topbar = document.querySelector(".topbar, header.top, header.topbar, body > header, body > .top");
     if (topbar && topbar.parentNode) topbar.parentNode.insertBefore(bar, topbar.nextSibling);
     else document.body.insertBefore(bar, document.body.firstChild);
     function pin() {
@@ -3099,6 +3100,365 @@
     sync();
   }
 
+  /* ============================================================
+     6. 🖨️ 인쇄 버튼 · 친절한 안내 모달 · A4 Print (2026-12-20)
+        - 모든 책/리더 상단 바에 현지어 인쇄 버튼 딱 1개 (스토어 목록·상세·회원 페이지 제외)
+        - 클릭 → 광고·배너 제외 + 실제 DOM 기준 인쇄 범위(미리보기/전체) 안내 + 2가지 버튼
+        - [지금 보는 이 페이지만] .mz-print-current / [열람 가능한 전체] .mz-print-all
+        - 잠긴 .mz-off 는 어떤 모드에서도 인쇄되지 않는다 (member.css @media print)
+     ============================================================ */
+  var PRINT_TXT = {
+    ko: {
+      btn: "인쇄", title: "인쇄 안내",
+      lead: "광고·배너·메뉴·버튼은 자동으로 제외되고, 본문과 도표만 A4 종이에 맞게 깔끔하게 인쇄됩니다.",
+      scopeK: "인쇄 범위",
+      previewRange: "1 ~ {N}{U} (미리보기)",
+      paidRange: "전체 {N}{U} (구매 완료)",
+      fullRange: "전체 {N}{U} (열람 가능)",
+      lockedNote: "잠긴 나머지 {M}{U}은 인쇄되지 않습니다.",
+      curNow: "지금 보는 {U}: {C} / {N}",
+      btnCur: "📄 지금 보는 이 페이지만 인쇄",
+      btnAll: "📚 열람 가능한 전체 인쇄 · PDF 저장",
+      tip: "PDF로 저장하려면 인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르세요.",
+      close: "닫기"
+    },
+    en: {
+      btn: "Print", title: "Print Guide",
+      lead: "Ads, banners, menus and buttons are automatically left out — only the main text and diagrams are printed, neatly fitted to A4 paper.",
+      scopeK: "Print range",
+      previewRange: "{UC} 1–{N} (free preview)",
+      paidRange: "All {N} {U} (purchased)",
+      fullRange: "All {N} {U} (available)",
+      lockedNote: "The remaining {M} {U} stay locked and are not printed.",
+      curNow: "Current {U1}: {C} / {N}",
+      btnCur: "📄 Print just this page",
+      btnAll: "📚 Print all accessible pages · Save as PDF",
+      tip: "To save as PDF, choose <b>Save as PDF</b> as the destination in the print dialog.",
+      close: "Close"
+    },
+    ja: {
+      btn: "印刷", title: "印刷のご案内",
+      lead: "広告・バナー・メニュー・ボタンは自動で除外され、本文と図表だけがA4用紙に合わせてきれいに印刷されます。",
+      scopeK: "印刷範囲",
+      previewRange: "1〜{N}{U}（無料プレビュー）",
+      paidRange: "全{N}{U}（購入済み）",
+      fullRange: "全{N}{U}（閲覧可能）",
+      lockedNote: "残り{M}{U}はロック中のため印刷されません。",
+      curNow: "現在の{U}：{C} / {N}",
+      btnCur: "📄 今表示しているこのページだけ印刷",
+      btnAll: "📚 閲覧可能な全ページを印刷・PDF保存",
+      tip: "PDF保存は、印刷画面の送信先で<b>「PDFに保存」</b>を選んでください。",
+      close: "閉じる"
+    },
+    zh: {
+      btn: "列印", title: "列印說明",
+      lead: "廣告、橫幅、選單與按鈕會自動排除，只將正文與圖表依 A4 紙張美觀列印。",
+      scopeK: "列印範圍",
+      previewRange: "第 1～{N} {U}（免費試閱）",
+      paidRange: "全部 {N} {U}（已購買）",
+      fullRange: "全部 {N} {U}（可閱讀）",
+      lockedNote: "其餘 {M} {U} 為鎖定內容，不會列印。",
+      curNow: "目前位置：{C} / {N} {U}",
+      btnCur: "📄 只列印目前這一頁",
+      btnAll: "📚 列印全部可閱讀內容 · 儲存 PDF",
+      tip: "若要存成 PDF，請在列印視窗的「目的地」選擇<b>「另存為 PDF」</b>。",
+      close: "關閉"
+    }
+  };
+  var PRINT_UNIT = {
+    ko: { page: { U: "화면", UC: "화면", U1: "화면" }, comic: { U: "컷", UC: "컷", U1: "컷" } },
+    en: { page: { U: "pages", UC: "Pages", U1: "page" }, comic: { U: "cuts", UC: "Cuts", U1: "cut" } },
+    ja: { page: { U: "ページ", UC: "ページ", U1: "ページ" }, comic: { U: "コマ", UC: "コマ", U1: "コマ" } },
+    zh: { page: { U: "頁", UC: "頁", U1: "頁" }, comic: { U: "格", UC: "格", U1: "格" } }
+  };
+  var PRINT_MODAL_ID = "mz-print-modal";
+
+  function printIsOff(el) {
+    if (!el) return true;
+    return el.classList.contains("mz-off") || !!(el.closest && el.closest(".mz-off"));
+  }
+  function printKindOf(U) {
+    if (!U) return "";
+    if (U.kind === "webtoon") return "webtoon";
+    if (U.kind === "toggle") {
+      var u0 = U.units && U.units[0];
+      return (u0 && u0.tagName === "SECTION" && u0.classList.contains("sec")) ? "sec" : "page";
+    }
+    if (U.kind === "scroll") {
+      var s0 = U.units && U.units[0];
+      if (!s0) return "";
+      if (s0.classList.contains("chapter")) return "chapter";
+      if (s0.tagName === "SECTION" && s0.classList.contains("ch")) return "ch";
+      /* 레거시 책 리더(petcare·holdem·go)의 main > section 챕터만. 도구·키트(card section)는 제외 */
+      if (s0.tagName === "SECTION" && s0.parentElement && s0.parentElement.tagName === "MAIN") return "section";
+      return "";
+    }
+    return "";   /* flat(h2) 등은 인쇄 버튼 미탑재 */
+  }
+
+  /* 실제 DOM에서 인쇄 범위 계산 — 잠긴 .mz-off 제외 */
+  function printScope() {
+    var U = null;
+    try { U = detectUnits(); } catch (e) { U = null; }
+    var kind = printKindOf(U);
+    if (!kind) return null;
+    var lang = shareLang();
+    var sc = { kind: kind, lang: lang, unitType: kind === "webtoon" ? "comic" : "page",
+               total: 0, accessible: 0, locked: 0, current: 0, curEl: null, curFigs: [], curEpEl: null, curEp: 1 };
+
+    if (kind === "webtoon") {
+      var panels = (window.__CME__ && window.__CME__.panels) || [];
+      var figs = [].slice.call(document.querySelectorAll("#scroll > figure"));
+      var accFigs = figs.filter(function (f) {
+        var im = f.querySelector("img[data-i]");
+        return !!im && !printIsOff(f) && !printIsOff(im);
+      });
+      sc.total = panels.length || figs.length || GATE.total || 0;
+      sc.accessible = accFigs.length;
+      if (!sc.accessible && sc.total) sc.accessible = Math.min(sc.total, GATE.limit || sc.total);
+      sc.locked = Math.max(0, sc.total - sc.accessible);
+      if (!sc.total) return null;
+
+      var idx = 0, pageMode = document.body.classList.contains("page");
+      var slideStart = 0, slideEnd = 0;
+      if (pageMode) {
+        var pager = document.getElementById("pager");
+        var slides = pager ? [].slice.call(pager.querySelectorAll(".slide")).filter(function (s) {
+          return !(s.dataset && s.dataset.s === "cta");
+        }) : [];
+        if (pager && slides.length) {
+          var w = pager.clientWidth || 1;
+          var sl = Math.max(0, Math.min(slides.length - 1, Math.round(pager.scrollLeft / w)));
+          var g = Math.max(1, slides[0].querySelectorAll("img").length);
+          slideStart = sl * g;
+          slideEnd = Math.min(sc.accessible, slideStart + g);
+          idx = Math.min(Math.max(0, sc.accessible - 1), slideStart);
+          sc.pageMode = true;
+        }
+      }
+      if (!sc.pageMode) {
+        var mid = window.innerHeight * 0.42;
+        for (var i = 0; i < accFigs.length; i++) {
+          var im2 = accFigs[i].querySelector("img[data-i]");
+          if (accFigs[i].getBoundingClientRect().top <= mid) idx = parseInt(im2.getAttribute("data-i"), 10) || 0;
+        }
+        if ((window.scrollY || 0) < 40) idx = 0;
+      }
+      idx = Math.max(0, Math.min(Math.max(0, sc.accessible - 1), idx));
+      sc.current = idx;
+      var curEp = (panels[idx] && panels[idx].ep) || 1;
+      sc.curEp = curEp;
+      var sel = [];
+      if (sc.pageMode) {
+        accFigs.forEach(function (f) {
+          var di = parseInt(f.querySelector("img[data-i]").getAttribute("data-i"), 10);
+          if (di >= slideStart && di < slideEnd) sel.push(f);
+        });
+      } else {
+        accFigs.forEach(function (f) {
+          var di = parseInt(f.querySelector("img[data-i]").getAttribute("data-i"), 10);
+          if (panels[di] && panels[di].ep === curEp) sel.push(f);
+        });
+      }
+      sc.curFigs = sel;
+      var epEl = document.getElementById("ep" + curEp);
+      sc.curEpEl = (epEl && !printIsOff(epEl)) ? epEl : null;
+    } else {
+      var units = (U && U.units) || [];
+      if (!units.length) return null;
+      sc.total = units.length;
+      sc.accessible = units.filter(function (u) { return !printIsOff(u); }).length;
+      sc.locked = Math.max(0, sc.total - sc.accessible);
+      var cls = U.activeClass || "";
+      var cur = -1, k, u;
+      if (U.kind === "toggle") {
+        for (k = 0; k < units.length; k++) {
+          u = units[k];
+          if (u.classList.contains(cls) || u.classList.contains("active") || u.classList.contains("on") || u.classList.contains("cur")) {
+            if (!printIsOff(u)) { cur = k; break; }
+          }
+        }
+      }
+      if (cur < 0) {
+        var mid2 = window.innerHeight * 0.42;
+        for (k = 0; k < units.length; k++) {
+          if (printIsOff(units[k])) continue;
+          if (units[k].getBoundingClientRect().top <= mid2) cur = k;
+        }
+      }
+      if (cur < 0 || printIsOff(units[cur])) {
+        cur = 0;
+        for (k = 0; k < units.length; k++) { if (!printIsOff(units[k])) { cur = k; break; } }
+      }
+      sc.current = cur;
+      sc.curEl = units[cur] || null;
+    }
+
+    if (sc.accessible < sc.total) sc.state = "preview";
+    else if (GATE.active && GATE.unlocked && !C.free) sc.state = "paid";
+    else sc.state = "full";
+    return sc;
+  }
+
+  function printFill(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? map[k] : m; });
+  }
+  function printTexts(sc) {
+    var lang = sc.lang || "ko";
+    var T = PRINT_TXT[lang] || PRINT_TXT.ko;
+    var U = (PRINT_UNIT[lang] || PRINT_UNIT.ko)[sc.unitType] || PRINT_UNIT.ko.page;
+    var map = { N: sc.accessible, T: sc.total, M: sc.locked, C: sc.current + 1, U: U.U, UC: U.UC, U1: U.U1 };
+    var range;
+    if (sc.state === "preview") range = printFill(T.previewRange, map);
+    else if (sc.state === "paid") range = printFill(T.paidRange, map);
+    else range = printFill(T.fullRange, map);
+    var note = sc.locked > 0 ? printFill(T.lockedNote, map) : "";
+    var cur = printFill(T.curNow, map);
+    return { T: T, range: range, rangeCls: "mz-print-modal__range--" + sc.state, note: note, cur: cur };
+  }
+
+  function printModalEl() { return document.getElementById(PRINT_MODAL_ID); }
+  function buildPrintModal() {
+    var m = printModalEl();
+    if (m) return m;
+    m = text("div", "mz-print-modal");
+    m.id = PRINT_MODAL_ID;
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.setAttribute("aria-labelledby", "mz-print-title");
+    m.setAttribute("aria-hidden", "true");
+    m.innerHTML =
+      '<div class="mz-print-modal__card" role="document">' +
+        '<button type="button" class="mz-print-modal__x" aria-label="Close">✕</button>' +
+        '<div class="mz-print-modal__ico" aria-hidden="true">🖨️</div>' +
+        '<h2 class="mz-print-modal__h" id="mz-print-title"></h2>' +
+        '<p class="mz-print-modal__lead"></p>' +
+        '<div class="mz-print-modal__scope">' +
+          '<span class="mz-print-modal__scope-k"></span>' +
+          '<b class="mz-print-modal__scope-v"></b>' +
+          '<small class="mz-print-modal__scope-cur"></small>' +
+          '<small class="mz-print-modal__scope-note"></small>' +
+        '</div>' +
+        '<div class="mz-print-modal__btns">' +
+          '<button type="button" class="mz-print-modal__btn mz-print-modal__btn--cur"></button>' +
+          '<button type="button" class="mz-print-modal__btn mz-print-modal__btn--all"></button>' +
+        '</div>' +
+        '<p class="mz-print-modal__tip"></p>' +
+      '</div>';
+    document.body.appendChild(m);
+    m.querySelector(".mz-print-modal__x").addEventListener("click", closePrintModal);
+    m.addEventListener("click", function (e) { if (e.target === m) closePrintModal(); });
+    m.querySelector(".mz-print-modal__btn--cur").addEventListener("click", function () { printNow("current"); });
+    m.querySelector(".mz-print-modal__btn--all").addEventListener("click", function () { printNow("all"); });
+    return m;
+  }
+
+  function closePrintModal() {
+    var m = printModalEl();
+    if (!m) return;
+    m.classList.remove("on");
+    m.setAttribute("aria-hidden", "true");
+  }
+
+  function clearPrintState() {
+    var h = document.documentElement;
+    h.classList.remove("mz-print-current", "mz-print-all");
+    [].slice.call(document.querySelectorAll(".mz-print-unit")).forEach(function (el) { el.classList.remove("mz-print-unit"); });
+  }
+
+  function openPrintModal() {
+    var sc = printScope();
+    if (!sc) { try { window.print(); } catch (e) {} return; }
+    var m = buildPrintModal();
+    var tx = printTexts(sc);
+    var T = tx.T;
+    m.querySelector(".mz-print-modal__h").textContent = T.title;
+    m.querySelector(".mz-print-modal__lead").textContent = T.lead;
+    m.querySelector(".mz-print-modal__scope-k").textContent = T.scopeK;
+    var v = m.querySelector(".mz-print-modal__scope-v");
+    v.textContent = tx.range;
+    v.className = "mz-print-modal__scope-v " + tx.rangeCls;
+    var curEl = m.querySelector(".mz-print-modal__scope-cur");
+    curEl.textContent = tx.cur;
+    curEl.style.display = tx.cur ? "" : "none";
+    var noteEl = m.querySelector(".mz-print-modal__scope-note");
+    noteEl.textContent = tx.note || "";
+    noteEl.style.display = tx.note ? "" : "none";
+    m.querySelector(".mz-print-modal__btn--cur").textContent = T.btnCur;
+    m.querySelector(".mz-print-modal__btn--all").textContent = T.btnAll;
+    m.querySelector(".mz-print-modal__tip").innerHTML = T.tip;
+    m.querySelector(".mz-print-modal__x").setAttribute("aria-label", T.close);
+    clearPrintState();
+    m.classList.add("on");
+    m.setAttribute("aria-hidden", "false");
+    var fb = m.querySelector(".mz-print-modal__btn--cur");
+    if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function printNow(mode) {
+    var sc = printScope();
+    var h = document.documentElement;
+    if (!sc) { closePrintModal(); try { window.print(); } catch (e) {} return; }
+    clearPrintState();
+    h.classList.add("mz-reader", "mz-kind-" + sc.kind);
+    closePrintModal();
+    if (mode === "current") {
+      h.classList.add("mz-print-current");
+      if (sc.kind === "webtoon") {
+        (sc.curFigs || []).forEach(function (f) { f.classList.add("mz-print-unit"); });
+        if (sc.curEpEl) sc.curEpEl.classList.add("mz-print-unit");
+      } else if (sc.curEl) {
+        sc.curEl.classList.add("mz-print-unit");
+      }
+    } else {
+      h.classList.add("mz-print-all");
+    }
+    /* print() 직후(대화상자가 닫히면 afterprint) 원래 화면으로 복구 */
+    setTimeout(function () {
+      try { window.print(); } catch (e) { clearPrintState(); }
+    }, 60);
+  }
+
+  window.addEventListener("afterprint", clearPrintState);
+  document.addEventListener("keydown", function (e) {
+    var m = printModalEl();
+    if (e.key === "Escape" && m && m.classList.contains("on")) { e.preventDefault(); closePrintModal(); }
+  });
+
+  function printHeaderHost() {
+    var topbar = document.querySelector(".topbar");
+    if (topbar) return topbar;
+    var ht = document.querySelector("header.top");
+    if (ht) return ht.querySelector(".topin") || ht;
+    var dt = document.querySelector("body > .top, body > div.top");
+    if (dt) return dt;
+    var hd = document.querySelector("body > header") || document.querySelector("header");
+    if (hd) return hd;
+    return null;
+  }
+
+  function mountPrint() {
+    if (C.page !== "read") return;              /* 스토어 목록·상세·회원 페이지 제외 */
+    if (document.querySelector(".mz-printbtn")) return;
+    var U = null;
+    try { U = detectUnits(); } catch (e) { U = null; }
+    var kind = printKindOf(U);
+    if (!kind) return;                           /* .page / .sec / .ch / .chapter / 웹툰(.ep) 리더만 */
+    var host = printHeaderHost();
+    if (!host) return;
+    var lang = shareLang();
+    var T = PRINT_TXT[lang] || PRINT_TXT.ko;
+    var btn = text("button", "mz-printbtn");
+    btn.type = "button";
+    btn.setAttribute("data-mz-printbtn", "1");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = '<span class="mz-printbtn__i" aria-hidden="true">🖨️</span><span class="mz-printbtn__t"></span>';
+    btn.querySelector(".mz-printbtn__t").textContent = T.btn;
+    btn.addEventListener("click", function (e) { e.preventDefault(); openPrintModal(); });
+    host.appendChild(btn);
+    document.documentElement.classList.add("mz-reader", "mz-kind-" + kind);
+  }
+
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
@@ -3119,6 +3479,7 @@
       mountShare();
       initGate();
       initFreeBookAds();
+      mountPrint();
       MZ_READY = true;
       /* 회원 열람권 해제가 초기화보다 먼저 도착한 경우(광고 포함 모드 플래그만 세워 둔 상태) 후처리 */
       if (window.__kmReaderUnlocked === true && GATE.active) {

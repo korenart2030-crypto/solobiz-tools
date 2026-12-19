@@ -1,23 +1,21 @@
 /* SoloBiz Tools — free download email gate (korenart.kr/store/free/)
  * Any link to a free ZIP opens an email modal once; after the email is
- * submitted, the ZIP starts downloading immediately and the same details are
- * posted to the Google Form (formResponse) that triggers the auto-reply mail
- * and the D+3 / D+7 follow-up queue. The address is remembered in localStorage
- * so other free files download without asking again.
+ * submitted, the ZIP starts downloading immediately and the email is registered
+ * through the Cloudflare Worker member API (signup → welcome mail with the
+ * verification link + 1 free book credit + auto login). 2026-12-20 07:18 — the
+ * legacy Google Form post was removed so the old Apps Script auto-reply (with
+ * its 40% partner wording) is never triggered again.
+ * The address is remembered in localStorage so other free files download
+ * without asking again; a logged-in KorenartMember skips the modal entirely.
  */
 (function () {
   'use strict';
   if (window.__korenartEmailGate) return;
   window.__korenartEmailGate = true;
 
-  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/formResponse';
-  var ENTRY = {
-    email: 'entry.360960085',
-    lang: 'entry.1615991361',
-    interest: 'entry.140475756',
-    source: 'entry.529968802',
-    product: 'entry.326615386'
-  };
+  var WORKER_API_FALLBACK = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
+  var REF_KEY = 'korenart_ref_v1';
+  var CONSENT_VERSION = '2026-12-19';
   var STORE_KEY = 'korenart_free_lead_v1';
   var SOURCE_LABEL = '웹스토어(korenart.kr)';
   var LANG_LABEL = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
@@ -291,7 +289,7 @@
       invalid: '이메일 주소 형식을 확인해 주세요.',
       close: '닫기',
       successTitle: '다운로드가 시작되었습니다',
-      successBody: '같은 파일 링크와 <b>보너스 시트</b>를 이메일로도 보냈습니다. 보통 1~2초 안에 도착합니다 — 메일함을 확인해 주세요.',
+      successBody: '다운로드가 시작되었습니다! 메일함으로 <b>무료 책 1권 인증 링크</b>와 추천 코드도 보내드렸어요 — 메일함을 확인해 주세요.',
       /* 2026-12-20 06:18~06:19 — 이메일 미입력·비로그인 다운로드에는 '보냈습니다/메일함' 안내 금지(모순 0건) */
       successBodyGuest: '다운로드가 시작되었습니다! 지금 이메일을 등록하거나 로그인하시면 파일 링크를 이메일로도 보내드리고, 원하는 유료 책 1권 무료 열람권도 바로 받으실 수 있어요.',
       successBodyMember: '다운로드가 시작되었습니다. 회원 이메일로도 보내드렸습니다.',
@@ -317,7 +315,7 @@
       invalid: 'Please check your email address.',
       close: 'Close',
       successTitle: 'Your download has started',
-      successBody: 'We also sent the same link and the <b>bonus sheet</b> to your email. It usually arrives within 1–2 seconds — please check your inbox.',
+      successBody: 'Your download has started! We also emailed you a <b>1 free book verification link</b> and your referral code — please check your inbox.',
       successBodyGuest: "Your download has started! Register or sign in with your email — we'll also send you the file link by email and you'll get a free pass to any one paid book right away.",
       successBodyMember: 'Your download has started. We also sent it to your member email.',
       signupBtn: '📩 Sign up free · Log in',
@@ -342,7 +340,7 @@
       invalid: 'メールアドレスの形式をご確認ください。',
       close: '閉じる',
       successTitle: 'ダウンロードが始まりました',
-      successBody: '同じリンクと<b>ボーナスシート</b>をメールでも送りました。通常1〜2秒で届きます。受信箱をご確認ください。',
+      successBody: 'ダウンロードが始まりました！受信箱に<b>無料の本1冊の認証リンク</b>と紹介コードも送りました — ご確認ください。',
       successBodyGuest: 'ダウンロードが始まりました！いまメールを登録・ログインすると、ファイルのリンクもメールでお送りし、お好きな有料書籍1冊の無料閲覧券もすぐに差し上げます。',
       successBodyMember: 'ダウンロードが始まりました。会員メールでもお送りしました。',
       signupBtn: '📩 メール無料登録・ログイン',
@@ -367,7 +365,7 @@
       invalid: '請檢查郵箱地址格式。',
       close: '關閉',
       successTitle: '已開始下載',
-      successBody: '同一檔案的連結和<b>獎勵表</b>也已傳送到您的郵箱，通常 1~2 秒內到達，請查收。',
+      successBody: '下載已開始！我們也寄了<b>免費書籍 1 本的驗證連結</b>與推薦代碼到您的信箱，請查收。',
       successBodyGuest: '下載已開始！現在註冊或登入信箱，我們會把檔案連結也寄到您的信箱，並立即送您任選 1 本付費書的免費閱覽券。',
       successBodyMember: '下載已開始，我們也寄到您的會員信箱了。',
       signupBtn: '📩 免費註冊信箱 · 登入',
@@ -652,23 +650,10 @@
     saveLead(email);
     // 1) start the ZIP download right away (must be inside the click/submit gesture)
     startDownload(href);
-    // 2) post to the Google Form in the background (triggers the instant e-mail + queue)
+    // 2) register the email ONLY through the Worker member API (signup → welcome mail + 1 free book credit + auto login).
+    //    The legacy Google Form (old Apps Script auto-reply with 40% partner wording) is never called.
     try {
-      var body = [];
-      body.push(ENTRY.email + '=' + encodeURIComponent(email));
-      body.push(ENTRY.lang + '=' + encodeURIComponent(LANG_LABEL[lang] || LANG_LABEL.ko));
-      body.push(ENTRY.interest + '=' + encodeURIComponent(INTEREST_LABEL[info.interest] || INTEREST_LABEL.kit));
-      body.push(ENTRY.source + '=' + encodeURIComponent(SOURCE_LABEL));
-      body.push(ENTRY.product + '=' + encodeURIComponent(info.label + ' | ' + info.file));
-      body.push('fvv=1');
-      body.push('pageHistory=0');
-      fetch(FORM_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: body.join('&'),
-        keepalive: true
-      }).catch(function () {});
+      registerLeadViaWorker(email, lang, info);
     } catch (e) {}
     // 3) success state
     refs.main.hidden = true;
@@ -686,6 +671,72 @@
     try {
       return !!(window.KorenartMember && typeof window.KorenartMember.getState === 'function' && window.KorenartMember.getState().loggedIn);
     } catch (e) { return false; }
+  }
+
+  /* 2026-12-20 07:18 — 구 Google Form 전송을 Worker 회원 API 로만 교체 */
+  function workerApiUrl() {
+    var u = '';
+    try { u = String(window.KORENART_MEMBER_API_URL || '').trim(); } catch (e) {}
+    return u || WORKER_API_FALLBACK;
+  }
+  function workerPost(action, payload) {
+    var body = payload || {};
+    body.action = action;
+    return fetch(workerApiUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) {}
+        if (j && j.ok === true) return j.data || {};
+        throw (j && j.error) || { code: 'SERVER_ERROR' };
+      });
+    });
+  }
+  function leadInterest(info) {
+    var it = info && info.interest;
+    if (it === 'tale') return 'fairy';
+    if (it === 'book') return 'book';
+    return 'kit';
+  }
+  function storedRefCode() {
+    try {
+      var raw = window.localStorage.getItem(REF_KEY);
+      if (!raw) return '';
+      var o = JSON.parse(raw);
+      if (o && o.code) return String(o.code).toUpperCase();
+    } catch (e) {}
+    return '';
+  }
+  /* Worker signup → 환영 메일(무료 책 1권 인증 링크·추천 코드) + 즉시 로그인.
+     이미 가입된 이메일이면 매직 링크(request_magic_link)만 다시 보낸다. */
+  function registerLeadViaWorker(email, lang, info) {
+    var payload = {
+      email: email, lang: lang,
+      consent_privacy: true, consent_newsletter: true,
+      interests: [leadInterest(info)],
+      consent_version: CONSENT_VERSION
+    };
+    var ref = storedRefCode();
+    if (ref) payload.referred_by = ref;
+    return workerPost('signup', payload).then(function (data) {
+      if (data && data.token) {
+        try {
+          if (window.KorenartMember && typeof window.KorenartMember.setSession === 'function') window.KorenartMember.setSession(data.token, data.member);
+          if (window.KorenartMember && typeof window.KorenartMember.refreshAll === 'function') window.KorenartMember.refreshAll();
+        } catch (e) {}
+      }
+      return { ok: true, created: true };
+    }).catch(function (err) {
+      if (err && err.code === 'EMAIL_EXISTS') {
+        return workerPost('request_magic_link', { email: email, lang: lang })
+          .then(function () { return { ok: true, created: false, existing: true }; })
+          .catch(function () { return { ok: false, code: 'EMAIL_EXISTS' }; });
+      }
+      return { ok: false, code: (err && err.code) || 'ERROR' };
+    });
   }
 
   /* 이미 이메일을 낸 브라우저(저장된 lead) — 이메일을 다시 입력하지 않아도 다운로드가 시작되고 팝업이 뜬다.
@@ -724,8 +775,9 @@
     if (a.getAttribute && a.getAttribute('data-klg-auto') === '1') return;   /* 내부 자동 다운로드 링크 — 재진입 금지 */
     var known = storedLead();
     ev.preventDefault();
-    if (known) {
-      // 이미 이메일을 낸 브라우저: 폼 없이 바로 내려받고, 같은 자리에서 본품 안내를 보여 준다.
+    /* 2026-12-20 07:18 — 이미 로그인한 회원은 storedLead 가 없어도 이메일 입력 모달을 다시 띄우지 않는다 */
+    if (known || memberLoggedIn()) {
+      // 이미 이메일을 낸 브라우저이거나 로그인한 회원: 폼 없이 바로 내려받고, 같은 자리에서 안내를 보여 준다.
       var kHref = a.href || a.getAttribute('href');
       startDownload(kHref);
       var kInfo = zipInfo(a.getAttribute('href') || kHref, a);
