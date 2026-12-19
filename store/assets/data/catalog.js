@@ -7849,7 +7849,7 @@ window.STORE = {
     "cn": "零基礎也能一眼看懂：股票K線・成交量・主力痕跡實戰入門"
    },
    "sub": {
-    "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중",
+    "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 도표 259개 · 체크리스트 78박스(407항목) · 그림이 먼저, 설명이 나중",
     "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading",
     "jp": "口座を守るテクニカル分析 32",
     "cn": "守住帳戶的技術分析 32"

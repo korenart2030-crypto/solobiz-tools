@@ -1981,10 +1981,10 @@
    "zh": null
   },
   "kr-contract-empress-second-chance": {
-   "littly": null,
+   "littly": "https://litt.ly/solobiztools/sale/877oADO",
    "payhip": null,
    "booth": null,
-   "ko": null,
+   "ko": "https://litt.ly/solobiztools/sale/877oADO",
    "en": null,
    "ja": null,
    "zh": null
@@ -2188,10 +2188,10 @@
    "zh": null
   },
   "kr-f-rank-hunter-chronicle": {
-   "littly": null,
+   "littly": "https://litt.ly/solobiztools/sale/GVRZxOO",
    "payhip": null,
    "booth": null,
-   "ko": null,
+   "ko": "https://litt.ly/solobiztools/sale/GVRZxOO",
    "en": null,
    "ja": null,
    "zh": null
@@ -3902,7 +3902,7 @@
   "kr-contract-empress-second-chance": {
    "slug": "kr-contract-empress-second-chance",
    "lang": "ko",
-   "url": null,
+   "url": "https://litt.ly/solobiztools/sale/877oADO",
    "store": "https://korenart.kr/store/p/ko/kr-contract-empress-second-chance.html",
    "price": "₩3,900",
    "in_store": true
@@ -4086,7 +4086,7 @@
   "kr-f-rank-hunter-chronicle": {
    "slug": "kr-f-rank-hunter-chronicle",
    "lang": "ko",
-   "url": null,
+   "url": "https://litt.ly/solobiztools/sale/GVRZxOO",
    "store": "https://korenart.kr/store/p/ko/kr-f-rank-hunter-chronicle.html",
    "price": "₩3,900",
    "in_store": true

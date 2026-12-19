@@ -360,3 +360,65 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 #mz-gate-credit-cta:hover{filter:brightness(1.05)}
 #mz-gate-credit-cta[hidden]{display:none!important}
 @media (max-width:400px){.km-credit-cta{font-size:15.4px;padding:14px 12px}#mz-gate-credit-cta{font-size:14.8px;padding:13px 12px}}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-20 06:53 지시 — 전 리더 공용 모바일 독서 가독성 + 3기기 반응형 균형
+   · 767px 이하(모바일): 본문 글씨 최소 16.75px · line-height 1.75 · 좌우 여백 17px
+     — S/M/L 글씨 크기 토글(body.fs-s / body.fs-m / body.fs-l, --fs)은 그대로 존중하고
+       --rd-min 바닥선만 S=14.5 / M=16.75 / L=19px 로 따라 움직입니다.
+   · 768px 이상(태블릿·PC): 본문 폭 680~720px 균형, 도표·표·그림은 본문 폭 안에서 선명하게.
+   · selector 는 리더에만 존재하는 .page / .sec / .chapter / #content 로 한정해
+     스토어·상품 상세·회원 화면(member.css 공유)에는 영향을 주지 않습니다.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 도표·그림·표·이미지 — 모든 구간에서 본문 폭을 넘지 않고 비율 유지 */
+.page figure, .sec figure, .chapter figure, #content figure { max-width: 100%; margin-left: auto; margin-right: auto; }
+.page figure svg, .sec figure svg, .chapter figure svg, #content figure svg,
+.page figure img, .sec figure img, .chapter figure img, #content figure img {
+  display: block; width: 100%; max-width: 100%; height: auto; margin-left: auto; margin-right: auto;
+}
+.page img, .sec img, .chapter img, #content img { max-width: 100%; height: auto; }
+.page table, .sec table, .chapter table, #content table { max-width: 100%; }
+
+@media (max-width: 767px) {
+  body { --rd-min: 16.75px; }
+  body.fs-s { --rd-min: 14.5px; }
+  body.fs-l { --rd-min: 19px; }
+
+  /* 좌우 여백 16~18px — .page 리더는 main 좌우 패딩이 0이라 .page 에서 직접 잡고,
+     .sec / .chapter 리더는 main 에 이미 16px 패딩이 있어 건드리지 않는다(이중 패딩 방지). */
+  .page { padding-left: 17px; padding-right: 17px; }
+
+  /* 본문 글씨 — 기본 M 은 17px, 작게 잡힌 단락·목록·표·체크리스트·계산 줄을 바닥선까지 끌어올림 */
+  .page p, .page li, .page .note, .page .tip, .page .flag, .page .callout,
+  .page .card p, .page .chk label, .page .calcrow,
+  .sec p, .sec li, .sec .note, .sec .tip, .sec .flag, .sec .callout,
+  .sec .card p, .sec .chk label, .sec .calcrow,
+  .chapter p, .chapter li, .chapter .note, .chapter .tip, .chapter .callout,
+  #content p, #content li, #content .note, #content .tip, #content .flag,
+  #content .callout, #content .card p, #content .calcrow {
+    font-size: max(1em, var(--rd-min, 16.75px));
+    line-height: 1.75;
+  }
+  /* 웹툰 리더: 화 상단 줄거리 텍스트(.ephead p)도 모바일에서 읽기 좋게 */
+  .ephead p { font-size: max(1em, 16.75px); line-height: 1.75; }
+  .page .fig figcaption, .sec .fig figcaption, .chapter .fig figcaption, #content .fig figcaption {
+    font-size: max(.86em, 14px); line-height: 1.65;
+  }
+  .page table, .sec table, .chapter table, #content table { font-size: max(1em, 15.5px); line-height: 1.65; }
+
+  /* 모바일 도표·표·이미지는 화면 폭에 꽉 차게 */
+  .page figure, .sec figure, .chapter figure, #content figure { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+  .page figure svg, .sec figure svg, .chapter figure svg, #content figure svg {
+    width: 100% !important; max-width: 100% !important; height: auto !important;
+  }
+}
+
+/* 태블릿(768~1279px) · PC(1280px+) — 본문 폭 680~720px 균형 */
+@media (min-width: 768px) {
+  .page, .sec { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .page figure.fig svg, .sec figure.fig svg, #content figure.fig svg { max-width: 640px; }
+}
+@media (min-width: 1280px) {
+  .page, .sec { max-width: 700px; }
+}
