@@ -2006,6 +2006,24 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-porter-dragon-knight": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
+  },
+  "jp-driver-hidden-zaibatsu": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3679,6 +3697,22 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-billionaire-mechanic-ex-bride.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-porter-dragon-knight": {
+   "slug": "jp-porter-dragon-knight",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-porter-dragon-knight.html",
+   "price": "¥300",
+   "in_store": true
+  },
+  "jp-driver-hidden-zaibatsu": {
+   "slug": "jp-driver-hidden-zaibatsu",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-driver-hidden-zaibatsu.html",
+   "price": "¥300",
    "in_store": true
   }
  }
