@@ -184,7 +184,7 @@
       en: {"t": "CompTIA Security+ (SY0-801 / V8) 2027 Study Guide + 90-Question Practice Test", "s": "Built for the current SY0-801 (V8) exam — 64 pages, 25 comparison tables and a 90-question offline simulator that scores", "w": "list US$12.99", "n": "US$4.99", "d": "62", "u": "https://korenart.kr/store/p/en/cert-comptia-secplus.html", "b": "https://payhip.com/b/JuqFW"},
     },
     'Free-KHistory-2027-CBT15': {
-      ko: {"t": "2027 한국사능력검정시험(심화) 핵심총정리 + 실전 모의고사 50문항", "s": "심화 50문항·80분과 1~3점 차등 배점(1점 10·2점 30·3점 10), 1급 80 / 2급 70 / 3급 60 판정을 그대로 따른 핵심총정리 55쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 50문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-khistory.html"},
+      ko: {"t": "2027 한국사능력검정시험(심화) 핵심총정리 + 실전 모의고사 50문항", "s": "심화 50문항·80분과 1~3점 차등 배점(1점 10·2점 30·3점 10), 1급 80 / 2급 70 / 3급 60 판정을 그대로 따른 정식 수험서급 핵심총정리 37화면(도표·도해 204개·저장형 체크리스트 38박스·계산·공식 카드 38개·50문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 50문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-khistory.html"},
     },
     'Free-Realtor1st-2027-CBT15': {
       ko: {"t": "2027 공인중개사 1차 핵심총정리 + 실전 모의고사 80문항", "s": "2027년 제38회 공인중개사 1차 — 두 과목 80문항·100분·문항당 2.5점, 과목 40점(16문항)과 평균 60점(48문항)을 모두 넘어야 하는 과락 구조를 그대로 따른 핵심총정리 61쪽 + 설치 없이 폰에서", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-realtor-1st.html", "b": "https://litt.ly/solobiztools/sale/0RYdHfM"},
@@ -193,7 +193,7 @@
       ko: {"t": "2027 산업안전기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "2027년부터 5과목 100문항으로 바뀐 시험에 맞춘 핵심총정리 52쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩15,000", "n": "₩4,900", "d": "67", "u": "https://korenart.kr/store/p/ko/cert-industrial-safety.html", "b": "https://litt.ly/solobiztools/sale/eOiSkkq"},
     },
     'Free-ComHal1-2027-CBT15': {
-      ko: {"t": "2027 컴퓨터활용능력 1급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 반영한 핵심총정리 62쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "", "n": "₩4,900", "d": "", "u": "https://korenart.kr/store/p/ko/cert-comhal-1.html", "b": "https://litt.ly/solobiztools/sale/qnFxE2W"},
+      ko: {"t": "2027 컴퓨터활용능력 1급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 반영한 정식 수험서급 핵심총정리 51화면(도표·도해 211개·저장형 체크리스트 52박스·계산·공식 카드 46개·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "", "n": "₩4,900", "d": "", "u": "https://korenart.kr/store/p/ko/cert-comhal-1.html", "b": "https://litt.ly/solobiztools/sale/qnFxE2W"},
     },
     'Free-TOEIC-2027-CBT15': {
       ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 실전 모의고사 세트", "s": "도표·도해 200개 + 패러프레이징 100쌍 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 실전 모의고사 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
