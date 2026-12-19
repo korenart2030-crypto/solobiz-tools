@@ -642,4 +642,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .buybox__pending{margin:0 0 10px;padding:9px 12px;border-radius:10px;border:1.5px dashed #C9A26B;background:#FFF9EC;
   color:#6B4A1F;font-size:12.8px;font-weight:800;line-height:1.5}
 @media (max-width:640px){.pdp-hero__gift{padding:11px 12px}.pdp-hero__gift-t{font-size:17.5px}.pdp-hero__gift-s{font-size:12.4px}.pdp-hero__gift-btn{width:100%;font-size:14.5px;padding:10px 12px}.pdp-hero__paysep{font-size:12.6px}.buybox__gift-t{font-size:15.5px}}
+/* 2026-12-20: 상세 히어로 — 기기 한 줄 + 구매 준비 중 안내 */
+.pdp-hero__pending{margin:10px 0 0;padding:10px 12px;border-radius:11px;border:1.5px dashed #C9A26B;background:#FFF9EC;color:#6B4A1F;font-size:13px;font-weight:800;line-height:1.5}
+.pdp-hero__device{margin:10px 0 0;font-size:12.6px;line-height:1.45;font-weight:800;color:#2F4A40;letter-spacing:.01em}
 /* ── ux-gift:end ── */

@@ -1286,7 +1286,7 @@
     });
 
     if (C.page === "product") {
-      var bb = document.querySelector(".buybox");
+      var bb = document.querySelector(".buybox") || document.querySelector(".pdp-hero");
       if (bb && bb.parentNode) bb.parentNode.insertBefore(bar, bb.nextSibling);
       else (document.querySelector(".wrap") || document.body).insertBefore(bar, (document.querySelector(".wrap") || document.body).firstChild);
     } else if (C.page === "read") {
@@ -1441,7 +1441,7 @@
   /* ② 구분선 문구 — '① 무료(이메일 1권·친구 초대 1+1)' 아래, '초대할 친구 없으면 결제' 보조 섹션 */
   var GATE_PAY_TXT = {
     ko: { sep: "② 더 이상 초대할 친구가 없다면 — 바로 결제하기", pending: "국내 간편결제(크몽·유페이퍼) 심사 중 — 이메일 1초 등록으로 지금 무료 보기" },
-    en: { sep: "② No more friends to invite? — Checkout now (or subscribe)", pending: "" },
+    en: { sep: "② No more friends to invite? — Checkout now (or subscribe)", pending: "⏳ Opening soon (under review) — sign up with the email above to read it free" },
     ja: { sep: "② もう招待できる友だちがいない方は — 今すぐ購入", pending: "BOOTH（日本円・国内決済）での販売を準備中 — メール登録ですぐ1冊無料・友だち招待でお互い1冊ずつ" },
     zh: { sep: "② 沒有朋友可以邀請了？— 立即購買", pending: "全球信用卡結帳（Payhip）準備中 — 先免費試閱・填信箱免費 1 本・邀請朋友雙方各 1 本" }
   };
@@ -1461,7 +1461,7 @@
     if (CHECKOUT) { cb && cb(); return; }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/assets/data/checkout-links.json?v=20261220c", true);
+      xhr.open("GET", "/assets/data/checkout-links.json?v=20261220e", true);
       xhr.onload = function () {
         try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
         cb && cb();

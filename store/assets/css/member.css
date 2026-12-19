@@ -272,3 +272,15 @@
 
 /* 390px 좁은 화면에서 일본어·중국어 긴 문장이 keep-all 때문에 가로로 넘치지 않게 */
 .km-mp .km-sub,.km-mp .km-hint,.km-mp .km-note,.km-mp .km-lede,.km-mp .km-title,.km-mp .km-both-box b,.km-mp .km-both-box span{word-break:normal;overflow-wrap:anywhere}
+
+/* ── 잠금 창 초대 코드·3단계 사용법 · 언어별 메신저/SMS (2026-12-20) ── */
+.km-gate__steps{margin:8px 0 2px;padding:9px 10px;border-radius:10px;background:#FFF4E0;border:1.5px dashed #E8A04C;font-size:12.2px;line-height:1.55;font-weight:900;color:#7A3410;text-align:left;word-break:keep-all}
+.km-ginv{display:flex;flex-direction:column;gap:2px;width:100%}
+.km-ginv .km-code{margin:4px 0 6px;text-align:left}
+.km-ginv .km-gcode b{font-size:26px;letter-spacing:.1em;line-height:1.2}
+.km-ginv .km-glink span{font-size:11.6px}
+.km-vshare--gate{width:100%;margin:4px 0 0;padding:0;border:0;background:transparent}
+.km-vshare--gate .km-vshare__btns{gap:6px}
+.km-share__btn--sms{background:#EAF2FF;color:#123B7A;border-color:#9CB8E8}
+.km-share__btn--sms:hover{background:#123B7A;color:#fff;border-color:#123B7A}
+@media (max-width:400px){.km-ginv .km-gcode b{font-size:22px}}

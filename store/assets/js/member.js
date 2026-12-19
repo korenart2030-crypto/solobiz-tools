@@ -114,6 +114,25 @@
 
   /* ------------------------------------------------ extra copy (4개국어) */
   var X = {
+    gate_steps: {
+      ko: "① 이메일 1초 등록 시 내 초대 코드·링크 즉시 발급 → ② 메신저·문자 버튼으로 전달 → ③ 친구도 1권 + 나도 1권 무료!",
+      en: "① Sign up with your email in 1 second → your invite code & link are issued instantly → ② Send them with the messenger · SMS buttons → ③ Your friend gets 1 book + you get 1 book free!",
+      ja: "① メールを1秒登録すると招待コード・リンクがすぐ発行 → ② メッセンジャー・SMSボタンで送る → ③ 友だちも1冊＋あなたも1冊無料！",
+      zh: "① 填寫電子郵件 1 秒註冊，我的邀請碼・連結立即發放 → ② 用通訊軟體・簡訊按鈕傳送 → ③ 朋友免費 1 本＋我也免費 1 本！"
+    },
+    gate_code_label: {
+      ko: "🎟️ 내 초대 코드 — 친구에게 이 코드를 주세요",
+      en: "🎟️ My invite code — give this code to your friend",
+      ja: "🎟️ あなたの招待コード — 友だちにこのコードを渡してください",
+      zh: "🎟️ 我的邀請碼 — 把這個代碼給朋友"
+    },
+    gate_link_label: {
+      ko: "🔗 내 초대 링크 — 친구가 이 링크로 등록하면 친구도 1권 + 나도 1권!",
+      en: "🔗 My invite link — when your friend signs up with this link, they get 1 book + you get 1 book!",
+      ja: "🔗 あなたの招待リンク — 友だちがこのリンクから登録すると友だちも1冊＋あなたも1冊！",
+      zh: "🔗 我的邀請連結 — 朋友用這個連結註冊，朋友 1 本＋我也 1 本！"
+    },
+    gate_sms: { ko: "💬 문자(SMS)", en: "💬 Text (SMS)", ja: "💬 文字(SMS)", zh: "💬 簡訊(SMS)" },
     coupon_cta: {
       ko: "🎟️ 무료 쿠폰으로 열기",
       en: "🎟️ Open with a free coupon",
@@ -627,6 +646,47 @@
     h += a("x", cx("viral_x", lang), "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link));
     h += b("copy", cx("viral_copy", lang));
     h += "</div></div>";
+    return h;
+  }
+
+  /* 잠금 창 전용 초대 공유 — 내 초대 코드·링크를 크게 보여 주고, 해당 언어 전용 메신저·문자(SMS) 버튼만 둔다.
+     ko: 카카오톡·문자(SMS)·링크 복사 / ja: LINE·문자(SMS)·X·링크 복사 /
+     en: WhatsApp·문자(SMS)·X·링크 복사 / zh: LINE·WhatsApp·문자(SMS)·링크 복사 */
+  var GATE_SHARE = {
+    ko: ["kakao", "sms", "copy"],
+    ja: ["line", "sms", "x", "copy"],
+    en: ["wa", "sms", "x", "copy"],
+    zh: ["line", "wa", "sms", "copy"]
+  };
+  function gateInviteShareHtml(lang, code, link, text) {
+    if (!link) return "";
+    var enc = encodeURIComponent;
+    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
+    var ui = UI(lang);
+    var kinds = GATE_SHARE[lang] || GATE_SHARE.ko;
+    function a(kind, label, href) {
+      return '<a class="km-share__btn km-share__btn--' + kind + '" data-km-gkind="' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>";
+    }
+    function b(kind, label) {
+      return '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="shset" data-km-kind="' + kind + '" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
+    }
+    var btns = "";
+    kinds.forEach(function (kind) {
+      if (kind === "kakao") { btns += b("kakao", cx("viral_kakao", lang)); return; }
+      if (kind === "line") { btns += a("line", cx("viral_line", lang), "https://line.me/R/share?text=" + enc(full)); return; }
+      if (kind === "wa") { btns += a("wa", cx("viral_wa", lang), "https://wa.me/?text=" + enc(full)); return; }
+      if (kind === "x") { btns += a("x", cx("viral_x", lang), "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link)); return; }
+      if (kind === "sms") { btns += a("sms", x("gate_sms", lang), "sms:?body=" + enc(full)); return; }
+      if (kind === "copy") { btns += b("copy", cx("viral_copy", lang)); return; }
+    });
+    var h = '<div class="km-ginv" data-km-ginv="1">';
+    if (code) {
+      h += '<p class="km-gate__sharelabel">' + esc(x("gate_code_label", lang)) + "</p>" +
+        '<div class="km-code km-gcode"><b>' + esc(code) + '</b><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(code) + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>";
+    }
+    h += '<p class="km-gate__sharelabel">' + esc(x("gate_link_label", lang)) + "</p>" +
+      '<div class="km-code km-glink"><span>' + esc(link) + '</span><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(link) + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>";
+    h += '<div class="km-vshare km-vshare--gate"><div class="km-vshare__btns">' + btns + "</div></div></div>";
     return h;
   }
 
@@ -1384,11 +1444,13 @@
     var mm = state.member || {};
     if (isLoggedIn() && mm.referral_link) {
       var stx = mm.referral_share_text || String(ui.share_text || "").replace("{link}", mm.referral_link);
-      if (invShare) invShare.innerHTML = '<p class="km-gate__sharelabel">' + esc(x("gate_share_label", lang)) + "</p>" + viralShareHtml(lang, mm.referral_link, stx, { compact: true });
+      var icode = mm.referral_code || (String(mm.referral_link).match(/[?&]ref=([^&#]+)/) || [])[1] || "";
+      if (invShare) invShare.innerHTML = gateInviteShareHtml(lang, icode, mm.referral_link, stx);
       if (guestHint) guestHint.style.display = "none";
     } else {
-      if (invShare) invShare.innerHTML = "";
-      if (guestHint) guestHint.style.display = isLoggedIn() ? "none" : "";
+      /* 이메일 등록 전 — 3단계 사용법을 초대 영역에 바로 보여 준다 */
+      if (invShare) invShare.innerHTML = '<p class="km-gate__steps">' + esc(x("gate_steps", lang)) + "</p>";
+      if (guestHint) guestHint.style.display = "none";
     }
   }
   function normalizeGateLang(l) {

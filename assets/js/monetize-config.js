@@ -170,6 +170,7 @@ window.MONETIZE = {
       "default": [{ label: "12-digit calculator", q: "12 digit calculator" }, { label: "Wireless mouse", q: "wireless mouse" }, { label: "USB-C charger", q: "usb c charger" }, { label: "Portable charger", q: "portable charger power bank" }]
     },
     ja: {
+      "apothecary": [{ label: "ハーブ栽培キット", q: "ハーブ 栽培キット" }, { label: "薬草茶", q: "薬草茶" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
       exam:     [{ label: "関数電卓", q: "関数電卓" }, { label: "試験用アナログ腕時計", q: "試験用 アナログ腕時計" }],
       language: [{ label: "ワイヤレスイヤホン", q: "ワイヤレスイヤホン" }, { label: "英単語帳", q: "英単語帳" }],
       health:   [{ label: "血圧計", q: "血圧計 上腕式" }, { label: "フォームローラー", q: "フォームローラー" }],
@@ -212,6 +213,7 @@ window.MONETIZE = {
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
     zh: {
+      "xianxia": [{ label: "武俠小說", q: "武俠小說" }, { label: "奇幻小說", q: "奇幻小說" }, { label: "精裝筆記本", q: "精裝筆記本" }],
       exam:     [{ label: "科學計算器", q: "scientific calculator" }, { label: "考試用指標手錶", q: "analog watch for exams" }],
       language: [{ label: "無線耳機", q: "wireless earbuds" }, { label: "單詞本", q: "vocabulary notebook" }],
       health:   [{ label: "家用血壓計", q: "blood pressure monitor" }, { label: "泡沫軸", q: "foam roller" }],
@@ -289,6 +291,8 @@ window.MONETIZE = {
     { topic: "cleaner",    re: "^kr-janitor-creditor-chairman$" },
     { topic: "boxing",     re: "^kr-coward-coach-champion$" },
     { topic: "empress",    re: "^kr-contract-empress-second-chance$" },
+    { topic: "apothecary", re: "^jp-isekai-apothecary-frontier$" },
+    { topic: "xianxia",    re: "^tw-broken-meridian-sword-sect-zh$" },
     { topic: "empire",     re: "^tw-empire-counter-zh$" },
     { topic: "romance",    re: "^us-midnight-heiress$" },
     { topic: "prenup",     re: "^us-billionaire-clause$" },
