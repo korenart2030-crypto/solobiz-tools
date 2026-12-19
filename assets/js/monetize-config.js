@@ -174,6 +174,7 @@ window.MONETIZE = {
       mind:     [{ label: "ジャーナルノート", q: "ジャーナル ノート" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
       "realestate": [{ label: "賃貸の原状回復・退去費用ガイド", q: "賃貸 原状回復 退去費用" }, { label: "内容証明 用紙・封筒セット", q: "内容証明 用紙 封筒" }, { label: "契約書 ファイル", q: "契約書 ファイル" }, { label: "引越し 掃除セット", q: "引越し 掃除 セット" }],
       "legal": [{ label: "消費者契約法 解説本", q: "消費者契約法 解説" }, { label: "民事調停 申立書 用紙", q: "民事調停 申立書" }, { label: "ファイルボックス", q: "ファイルボックス" }],
+      "freelance": [{ label: "フリーランスの請求書・確定申告ガイド", q: "フリーランス 確定申告 本" }, { label: "請求書・領収書ファイル", q: "請求書 ファイル" }, { label: "内容証明 用紙・封筒セット", q: "内容証明 用紙 封筒" }, { label: "領収書スキャナー", q: "レシート スキャナー" }],
       "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }, { label: "モバイルバッテリー", q: "モバイルバッテリー" }]
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
@@ -228,6 +229,8 @@ window.MONETIZE = {
     { topic: "medical",    re: "^medical-bill-audit$" },
     { topic: "legal",      re: "^jp-unfair-dismissal-reverse$" },
     { topic: "njob-tax",   re: "^njob-tax-reverse$" },
+    { topic: "realestate", re: "^auction-dividend-d14$" },
+    { topic: "freelance",  re: "^jp-unpaid-72h$" },
     { topic: "hk-tax",     re: "^hk-mpf-tax-rent$" },
     { topic: "cert-safety", re: "^cert-safety-kr$" },
     { topic: "cert-accounting", re: "^cert-accounting$" },

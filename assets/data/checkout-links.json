@@ -1745,6 +1745,24 @@
    "en": "https://payhip.com/b/Y4Vu1",
    "ja": "https://solobiztools.booth.pm/items/9401372",
    "zh": "https://payhip.com/b/Y4Vu1"
+  },
+  "auction-dividend-d14": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "jp-unpaid-72h": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3186,6 +3204,22 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-inheritance-3m.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "auction-dividend-d14": {
+   "slug": "auction-dividend-d14",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/auction-dividend-d14.html",
+   "price": "₩1,900",
+   "in_store": true
+  },
+  "jp-unpaid-72h": {
+   "slug": "jp-unpaid-72h",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-unpaid-72h.html",
+   "price": "¥300",
    "in_store": true
   }
  }
