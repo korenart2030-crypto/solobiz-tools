@@ -1943,6 +1943,15 @@
    "en": null,
    "ja": null,
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "kr-contract-atelier-ceo": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3560,6 +3569,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-golden-eye-auction-zh.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "kr-contract-atelier-ceo": {
+   "slug": "kr-contract-atelier-ceo",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-contract-atelier-ceo.html",
+   "price": "₩3,900",
    "in_store": true
   }
  }
