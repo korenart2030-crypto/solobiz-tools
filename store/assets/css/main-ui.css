@@ -1,7 +1,7 @@
 /* SoloBiz Tools — 메인 UI 대개편(2026-12-18)
    상단 슬림 구독형 패스 배너 + 메인 분류 탭 + 전체 상품 통합 그리드 */
 .subbar{background:linear-gradient(90deg,#0F2A24 0%,#154A3C 55%,#1E6B57 100%);color:#F4F1E4;border-bottom:1px solid rgba(255,255,255,.10)}
-.subbar__in{display:flex;align-items:center;justify-content:center;padding:8px 20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subbar__in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 20px;overflow-x:visible;white-space:normal;scrollbar-width:none}
 .subbar__in::-webkit-scrollbar{display:none}
 .subbar__link{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:13px;line-height:1.25}
 .subbar__t{font-weight:800;letter-spacing:-.01em}
@@ -20,7 +20,7 @@
 
 /* 메인 카탈로그 */
 .catalog{padding:8px 0 26px}
-.mtabs{display:flex;gap:7px;overflow-x:auto;padding:9px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+.mtabs{display:flex;flex-wrap:wrap;gap:7px;overflow-x:visible;overflow-y:visible;white-space:normal;padding:9px 0 8px;scrollbar-width:none;
   position:sticky;top:var(--hdr,56px);z-index:35;background:var(--paper);border-bottom:1px solid var(--line);margin-bottom:2px}
 .mtabs::-webkit-scrollbar{display:none}
 .mtab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
@@ -53,18 +53,17 @@
 .catguide .launchtag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 8px;margin-right:6px}
 
 /* 루트 스토어(.toolbar)도 분류 탭·검색 한 줄로 */
-#chips{overflow-x:auto;flex:1 1 420px}
+#chips{overflow-x:visible;flex-wrap:wrap;white-space:normal;flex:1 1 420px;min-width:0}
 #chips.chips .chip{display:inline-flex;align-items:center;gap:6px}
 #chips .chip em{font-style:normal}
 .store .toolbar{top:var(--hdr,59px)}
 
 @media (max-width:600px){
-  .subbar__s{display:none}
+  .subbar__s{display:inline}
   .subbar__in{justify-content:center}
-  .mtabs{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),rgba(0,0,0,0) 100%)}
 }
 @media (max-width:720px){
-  .subbar__in{justify-content:flex-start;padding:7px 14px;gap:8px}
+  .subbar__in{justify-content:center;padding:7px 12px;gap:6px 8px}
   .subbar__link{font-size:12.2px;gap:8px}
   .hero--slim{padding:14px 0 8px}
   .hero--slim .hero__title{font-size:clamp(19px,5.6vw,25px)}
@@ -90,3 +89,34 @@
 #passes .btn--ghost,.subs .btn--ghost{background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);color:#FFFDF6;border-color:#0C4A3D;font-weight:800;box-shadow:0 6px 16px -8px rgba(12,74,61,.9)}
 #passes .btn--primary,.subs .btn--primary{background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);color:#FFFDF6;border-color:#0C4A3D;font-weight:800;box-shadow:0 6px 16px -8px rgba(12,74,61,.9)}
 #passes .btn--primary:hover,#passes .btn--ghost:hover,.subs .btn--primary:hover,.subs .btn--ghost:hover{filter:brightness(1.06)}
+/* ── ux-tabs:start — 분류 탭은 모든 화면 폭에서 줄바꿈으로 전부 노출 (2026-12-19) ──
+   가로 스크롤·마스크·숨은 스크롤바 없이 .mtabs / .subbar__in / #chips 를 처음부터 여러 줄로 접어
+   PC(1280·1024·768)와 모바일(390) 모두에서 모든 분류 탭이 한눈에 보이게 한다. */
+.mtabs{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;white-space:normal;row-gap:6px;
+  -webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+.mtabs .mtab{flex:0 0 auto}
+.subbar__in{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;white-space:normal;justify-content:center;row-gap:4px}
+.subbar__link{flex-wrap:wrap;justify-content:center;max-width:100%;text-align:center}
+#chips{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;white-space:normal;flex:1 1 420px;min-width:0}
+#chips .chip{flex:0 0 auto;white-space:normal}
+main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
+@media (max-width:600px){
+  .subbar__in{justify-content:center;padding:7px 12px}
+  .subbar__link{font-size:12.2px;gap:4px 8px}
+  .subbar__c{padding:3px 9px;font-size:11.4px}
+}
+@media (min-width:521px) and (max-width:900px){
+  .mtabs{gap:6px}
+  .mtab{padding:7px 11px;font-size:12.5px;gap:5px}
+  .mtab em{font-size:11px;padding:1px 5px}
+}
+@media (max-width:520px){
+  .mtabs{gap:5px;padding:7px 0 6px}
+  .mtab{padding:6px 9px;font-size:12px;gap:4px}
+  .mtab em{font-size:10.5px;padding:1px 4px;min-width:15px}
+  #chips{gap:6px;flex:1 1 100%;padding-bottom:0}
+  #chips .chip{padding:7px 11px;font-size:12.2px;line-height:1.25}
+  #chips .chip em{font-size:11px;margin-left:4px}
+  #store .toolbar,.store .toolbar{position:static}
+}
+/* ── ux-tabs:end ── */

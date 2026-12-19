@@ -525,12 +525,21 @@
     if (C.page === "product") {
       var body = document.querySelector(".pdone__body");
       var firstSec = body ? body.querySelector(".section") : null;
+      var heroBox = body ? body.querySelector(".pdp-hero") : null;   /* 2026-12-19: 첫 화면 핵심 액션 박스 */
       node = nodes.shift() || null;
       if (!node) { node = document.createElement("div"); node.setAttribute("data-mz-ad", "top-slim"); }
       nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
       node.setAttribute("data-mz-ad", "top-slim");
-      if (firstSec && firstSec.parentNode) firstSec.parentNode.insertBefore(node, firstSec);
-      else if (body) body.insertBefore(node, body.firstChild);
+      /* 절대 규칙(상단 = 노출형 광고 + 피클)은 그대로 두되, 제목·부제·핵심 읽기/다운로드 버튼(.pdp-hero)보다
+         위로는 올리지 않는다 → 히어로 CTA·구매/다운로드 박스 아래, 첫 .section 직전. */
+      var adAnchor = null;
+      if (firstSec && firstSec.parentNode && (!heroBox || (heroBox.compareDocumentPosition(firstSec) & 4))) adAnchor = firstSec;
+      if (!adAnchor && body) {
+        var afterCore = body.querySelector(".buybox") || heroBox || body.querySelector(".freedl");
+        adAnchor = afterCore ? afterCore.nextSibling : null;
+      }
+      if (adAnchor && adAnchor.parentNode) adAnchor.parentNode.insertBefore(node, adAnchor);
+      else if (body) body.appendChild(node);
       return node;
     }
 
@@ -864,6 +873,11 @@
        광고 자리가 없거나(승인 전 접힘·제거) 접혀도 피클 배너는 페이지 맨 위에 반드시 남는다. */
     if (strip && (!ad || strip.contains(ad))) strip.appendChild(pSlot);
     else if (ad && ad.parentNode) ad.parentNode.insertBefore(pSlot, ad.nextSibling);
+    else if (C.page === "product" && document.querySelector(".pdone__body .section")) {
+      /* 2026-12-19: 상품 상세에서 광고 자리가 없어도 피클 배너를 제목·히어로 위로 올리지 않는다 — 첫 .section 직전 */
+      var psec = document.querySelector(".pdone__body .section");
+      psec.parentNode.insertBefore(pSlot, psec);
+    }
     else insertTopFallback(pSlot);
     fillPickleSlot(pSlot, pageLang());
     syncPicklePair(pSlot);

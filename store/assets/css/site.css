@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line);
   margin-bottom:12px;
 }
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;flex:1 1 420px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;white-space:normal;padding-bottom:2px;scrollbar-width:none;flex:1 1 420px}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   border:1px solid var(--line);background:var(--card);border-radius:999px;
@@ -519,3 +519,99 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .buybox__sep{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;line-height:1.45;letter-spacing:.01em;margin:4px 0 -2px;padding:5px 10px;border-radius:8px}
 .buybox__sep--free{background:#ECFDF5;color:#047857;border:1px dashed #6EE7B7}
 .buybox__sep--paid{background:#EEF3F9;color:#1E3A5F;border:1px solid #BFD0E6}
+/* ── ux-hero:start — 상품 상세 첫 화면 핵심 액션 박스 (2026-12-19 UX 개선) ──────
+   "어디서 읽고 어디서 받는지 모르겠다" — 제목·부제 바로 아래에 대형 버튼으로 먼저 보여준다.
+   · 무료판: 📖 지금 바로 웹에서 무료 읽기  +  ⬇️ 전체 파일 ZIP 다운로드  +  보조 칩(모의고사·오디오…)
+   · 유료·웹툰: 📖 맛보기 무료 바로 읽기(또는 무료 체험판)  +  💳 구매(가격)  +  보조 칩(웹 바로 열기·도구…) */
+.pdp-hero{
+  margin:14px 0 14px;padding:14px;
+  border:2px solid #0E6B57;border-radius:16px;
+  background:linear-gradient(165deg,#F4FBF8 0%,#E1F1EA 100%);
+  box-shadow:0 12px 28px -16px rgba(12,74,61,.55);
+}
+.pdp-hero__top{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pdp-hero__btn{
+  display:flex;align-items:center;gap:12px;min-height:68px;
+  padding:13px 16px;border-radius:13px;border:2px solid transparent;
+  text-decoration:none!important;color:#FFFDF6;
+  transition:transform .12s,box-shadow .15s,filter .15s;
+}
+.pdp-hero__btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.pdp-hero__btn:focus-visible{outline:3px solid #B58420;outline-offset:3px}
+.pdp-hero__ic{flex:none;font-size:27px;line-height:1}
+.pdp-hero__tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pdp-hero__tx b{font-size:19px;font-weight:900;line-height:1.25;letter-spacing:-.015em}
+.pdp-hero__tx small{font-size:12.5px;font-weight:600;line-height:1.4;opacity:.88}
+.pdp-hero__go{margin-left:auto;flex:none;font-size:22px;font-weight:900;line-height:1}
+
+/* 읽기(무료 웹 읽기 · 유료 맛보기 · 리더 없는 무료판의 ZIP) = 가장 선명한 초록 */
+.pdp-hero__btn--read,.pdp-hero__btn--preview,.pdp-hero__btn--main{
+  background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);border-color:#0C4A3D;
+  box-shadow:0 8px 20px -10px rgba(12,74,61,.95);
+}
+.pdp-hero__btn--read small,.pdp-hero__btn--preview small,.pdp-hero__btn--main small{color:#CDEFE3}
+/* ZIP 다운로드 = 금색(고대비) */
+.pdp-hero__btn--zip{
+  background:linear-gradient(180deg,#F8E6B8 0%,#E8C36C 100%);color:#2B2208;border-color:#B58420;
+  box-shadow:0 8px 20px -12px rgba(181,132,32,.85);
+}
+.pdp-hero__btn--zip small{color:#5B4310}
+/* 유료 구매 = 먹색 + 금색 가격 */
+.pdp-hero__btn--buy{
+  background:linear-gradient(180deg,#1C1F15 0%,#0C0E08 100%);border-color:#0C0E08;color:#FFF8E7;
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.8);
+}
+.pdp-hero__btn--buy small{color:#D9CFAF}
+
+.pdp-hero__more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pdp-hero__chip{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;
+  border:1.5px solid #B9D4C8;background:#fff;color:#12574A;
+  font-size:13.5px;font-weight:800;line-height:1.25;text-decoration:none!important;
+}
+.pdp-hero__chip small{font-weight:600;color:#5A6B62;font-size:11.5px}
+.pdp-hero__chip:hover{border-color:#12574A}
+.pdp-hero__note{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:#2F4A40;font-weight:600}
+
+/* 좁은 화면: 표지·미리보기 그림이 첫 화면을 다 먹지 않게 높이를 제한해 제목·부제·버튼을 첫 화면으로 끌어올린다.
+   미리보기 썸네일은 3열 한 줄로 작게 모아 세로로 쌓이지 않게 한다. */
+@media (max-width:879px){
+  .crumbs{padding-top:10px}
+  .pdone{gap:14px;padding:10px 0 10px}
+  .pdone__media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start;justify-items:center;overflow:hidden}
+  .pdone__media>img{grid-column:1/-1;max-height:110px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;border-radius:10px}
+  .pdone__media .pdone__thumb{width:100%}
+  .pdone__media .pdone__thumb img{width:100%;height:52px;object-fit:cover;border-radius:8px}
+}
+@media (min-width:641px) and (max-width:879px){
+  .pdone__media>img{max-height:140px}
+  .pdone__media .pdone__thumb img{height:70px}
+}
+/* .howto 첫 줄의 긴 <b>(『지금 열기』 링크 포함)가 줄을 넘지 않게 — 1024px에서 37px 가로 넘침 방지 */
+.howto__row{flex-wrap:wrap}
+.howto__row b{min-width:0;flex:1 1 auto}
+@media (max-width:640px){
+  .pdp-hero{padding:11px;border-radius:14px;margin:12px 0 12px}
+  .pdp-hero__top{grid-template-columns:1fr;gap:8px}
+  .pdp-hero__btn{min-height:58px;padding:11px 13px;gap:10px}
+  .pdp-hero__tx b{font-size:17px}
+  .pdp-hero__tx small{font-size:12px}
+  .pdp-hero__ic{font-size:23px}
+  .pdp-hero__chip{font-size:12.8px;padding:8px 12px}
+  .pdp-hero__note{font-size:12px}
+}
+@media (max-width:520px){
+  .pd__sub{font-size:13px;line-height:1.46}
+  .pdone__media>img{max-height:84px}
+  .pdone__media .pdone__thumb img{height:40px}
+}
+/* ux-hero:end ── */
+/* ── ux-tabs:start — 분류 칩(.chips)은 모든 화면 폭에서 줄바꿈으로 전부 노출 (2026-12-19) ── */
+.chips{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;white-space:normal}
+.chips .chip{flex:0 0 auto}
+@media (max-width:520px){
+  .chips{gap:6px;padding-bottom:0}
+  .chips .chip{padding:7px 11px;font-size:12.2px;line-height:1.25}
+  .chips .chip em{font-size:11px;margin-left:4px}
+}
+/* ── ux-tabs:end ── */

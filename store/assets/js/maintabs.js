@@ -175,6 +175,9 @@
     function syncHdr() {
       var h = headerH();
       if (h > 0) document.documentElement.style.setProperty("--hdr", h + "px");
+      /* 2026-12-19: 분류 탭이 여러 줄로 접히면 그 높이만큼 앵커 여백을 늘린다 */
+      var mh = Math.round(nav.getBoundingClientRect().height);
+      if (mh > 0) document.documentElement.style.setProperty("--mtabs-h", mh + "px");
     }
 
     buildNav();
