@@ -202,6 +202,7 @@ window.MONETIZE = {
       focus:    [{ label: "番茄鍾", q: "pomodoro timer" }, { label: "隔音耳塞", q: "noise reducing earplugs" }],
       mind:     [{ label: "手帳本", q: "hardcover journal notebook" }, { label: "香薰機", q: "essential oil diffuser" }],
       "legal": [{ label: "租賃契約法律書", q: "rental lease law book" }, { label: "存證信函專用紙", q: "certified mail envelopes labels" }, { label: "檔案收納夾", q: "document organizer folder" }, { label: "碎紙機", q: "paper shredder" }],
+      "inheritance": [{ label: "繼承與遺產法律實務書", q: "estate planning law book" }, { label: "存證信函專用紙", q: "certified mail envelopes labels" }, { label: "檔案收納夾", q: "document organizer folder" }, { label: "碎紙機", q: "paper shredder" }],
       "realestate": [{ label: "租賃契約法律書", q: "rental lease law book" }, { label: "12位計算器", q: "12 digit calculator" }, { label: "檔案收納夾", q: "document organizer folder" }],
       "default": [{ label: "12位計算器", q: "12 digit calculator" }, { label: "無線滑鼠", q: "wireless mouse" }, { label: "USB-C 充電器", q: "usb c charger" }, { label: "移動電源", q: "portable charger power bank" }]
     }
@@ -223,7 +224,7 @@ window.MONETIZE = {
     { topic: "freelance",  re: "^unpaid-invoice-72h$" },
     { topic: "realestate", re: "^taikyo-38$" },
     { topic: "legal",      re: "^tw-deposit-defense$" },
-    { topic: "legal",      re: "^tw-inheritance-3m$" },
+    { topic: "inheritance", re: "^tw-inheritance-3m$" },
     { topic: "medical",    re: "^medical-bill-audit$" },
     { topic: "legal",      re: "^jp-unfair-dismissal-reverse$" },
     { topic: "njob-tax",   re: "^njob-tax-reverse$" },
