@@ -292,6 +292,10 @@
       close: '닫기',
       successTitle: '다운로드가 시작되었습니다',
       successBody: '같은 파일 링크와 <b>보너스 시트</b>를 이메일로도 보냈습니다. 보통 1~2초 안에 도착합니다 — 메일함을 확인해 주세요.',
+      /* 2026-12-20 06:18~06:19 — 이메일 미입력·비로그인 다운로드에는 '보냈습니다/메일함' 안내 금지(모순 0건) */
+      successBodyGuest: '다운로드가 시작되었습니다! 지금 이메일을 등록하거나 로그인하시면 파일 링크를 이메일로도 보내드리고, 원하는 유료 책 1권 무료 열람권도 바로 받으실 수 있어요.',
+      successBodyMember: '다운로드가 시작되었습니다. 회원 이메일로도 보내드렸습니다.',
+      signupBtn: '📩 이메일 무료 등록 · 로그인하기',
       remember: '다음부터는 이 브라우저에서 이메일 입력 없이 다른 무료 자료도 바로 받을 수 있습니다.',
       ok: '확인',
       upKicker: '이 무료판의 본품 — 지금이 가장 쌉니다',
@@ -314,6 +318,9 @@
       close: 'Close',
       successTitle: 'Your download has started',
       successBody: 'We also sent the same link and the <b>bonus sheet</b> to your email. It usually arrives within 1–2 seconds — please check your inbox.',
+      successBodyGuest: "Your download has started! Register or sign in with your email — we'll also send you the file link by email and you'll get a free pass to any one paid book right away.",
+      successBodyMember: 'Your download has started. We also sent it to your member email.',
+      signupBtn: '📩 Sign up free · Log in',
       remember: 'Next time this browser downloads other free files without asking again.',
       ok: 'OK',
       upKicker: 'The full set behind this free sample — lowest price now',
@@ -336,6 +343,9 @@
       close: '閉じる',
       successTitle: 'ダウンロードが始まりました',
       successBody: '同じリンクと<b>ボーナスシート</b>をメールでも送りました。通常1〜2秒で届きます。受信箱をご確認ください。',
+      successBodyGuest: 'ダウンロードが始まりました！いまメールを登録・ログインすると、ファイルのリンクもメールでお送りし、お好きな有料書籍1冊の無料閲覧券もすぐに差し上げます。',
+      successBodyMember: 'ダウンロードが始まりました。会員メールでもお送りしました。',
+      signupBtn: '📩 メール無料登録・ログイン',
       remember: '次回からはこのブラウザで、メール入力なしで他の無料資料もすぐ受け取れます。',
       ok: 'OK',
       upKicker: 'この無料版の本編 — いまが一番安い',
@@ -358,6 +368,9 @@
       close: '關閉',
       successTitle: '已開始下載',
       successBody: '同一檔案的連結和<b>獎勵表</b>也已傳送到您的郵箱，通常 1~2 秒內到達，請查收。',
+      successBodyGuest: '下載已開始！現在註冊或登入信箱，我們會把檔案連結也寄到您的信箱，並立即送您任選 1 本付費書的免費閱覽券。',
+      successBodyMember: '下載已開始，我們也寄到您的會員信箱了。',
+      signupBtn: '📩 免費註冊信箱 · 登入',
       remember: '下次用這個瀏覽器下載其他免費資料時，不用再輸入郵箱。',
       ok: '確定',
       upKicker: '這份免費版的完整版 — 現在最便宜',
@@ -471,6 +484,8 @@
     '.klg-up-a:active{background:#0E463C}' +
     '.klg-up-b{display:block;text-align:center;margin-top:7px;color:#12574A;font-weight:800;font-size:13px;text-decoration:underline}' +
     '.klg-remember{font-size:12.5px;color:#6C6F63;margin:0 0 14px}' +
+    '.klg-signup{margin:0 0 12px}' +
+    '.klg-signup[hidden]{display:none!important}' +
     '.klg-ok{display:inline-block;width:auto;padding:0 26px;min-width:120px;margin:0 auto}' +
     '@media (max-width:420px){.klg-m{padding:22px 16px 18px}.klg-t{font-size:20px}}';
 
@@ -504,6 +519,7 @@
           '<div class="klg-ico">✓</div>' +
           '<h3 id="klgSuccTitle"></h3>' +
           '<p id="klgSuccBody"></p>' +
+          '<button type="button" class="klg-btn klg-signup" id="klgSignupBtn" hidden></button>' +
           '<div class="klg-up" id="klgUp" hidden></div>' +
           '<p class="klg-remember" id="klgRemember"></p>' +
           '<button type="button" class="klg-btn klg-ok" id="klgOk"></button>' +
@@ -519,10 +535,15 @@
       consent: document.getElementById('klgConsent'), x: document.getElementById('klgX'),
       succTitle: document.getElementById('klgSuccTitle'), succBody: document.getElementById('klgSuccBody'),
       remember: document.getElementById('klgRemember'), ok: document.getElementById('klgOk'),
+      signupBtn: document.getElementById('klgSignupBtn'),
       up: document.getElementById('klgUp')
     };
     refs.x.addEventListener('click', hide);
     refs.ok.addEventListener('click', hide);
+    refs.signupBtn.addEventListener('click', function () {
+      hide();
+      try { if (window.KorenartMember && window.KorenartMember.openModal) window.KorenartMember.openModal('signup', { from: 'free-download' }); } catch (e) {}
+    });
     bd.addEventListener('mousedown', function (ev) { if (ev.target === bd) hide(); });
     refs.form.addEventListener('submit', onSubmit);
     refs.email.addEventListener('input', function () {
@@ -586,6 +607,7 @@
     refs.main.hidden = false;
     refs.succ.hidden = true;
     refs.up.hidden = true;
+    if (refs.signupBtn) refs.signupBtn.hidden = true;
     refs.bd.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(function () { try { refs.email.focus(); } catch (e) {} }, 30);
@@ -604,6 +626,9 @@
     a.download = '';
     a.rel = 'noopener';
     a.style.display = 'none';
+    /* 2026-12-20 — 아래 document 클릭 가로채기가 이 '자동 다운로드' 링크를 다시 가로채 startDownload 가
+       무한 재귀하던 버그 수정(Maximum call stack size exceeded). 이 표시가 붙은 링크는 가로채지 않는다. */
+    a.setAttribute('data-klg-auto', '1');
     document.body.appendChild(a);
     try { a.click(); } catch (e) {}
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
@@ -650,22 +675,38 @@
     refs.succ.hidden = false;
     refs.succTitle.textContent = t.successTitle;
     refs.succBody.innerHTML = t.successBody;
+    if (refs.signupBtn) refs.signupBtn.hidden = true;
     renderUpsell(info, lang);
     refs.remember.textContent = t.remember;
     refs.ok.textContent = t.ok;
     try { refs.ok.focus(); } catch (e) {}
   }
 
+  function memberLoggedIn() {
+    try {
+      return !!(window.KorenartMember && typeof window.KorenartMember.getState === 'function' && window.KorenartMember.getState().loggedIn);
+    } catch (e) { return false; }
+  }
+
+  /* 이미 이메일을 낸 브라우저(저장된 lead) — 이메일을 다시 입력하지 않아도 다운로드가 시작되고 팝업이 뜬다.
+     2026-12-20 06:18~06:19 — 이 순간에는 메일을 보내지 않았으므로 '보냈습니다/메일함' 문구를 금지한다.
+     · 회원 로그인 상태: '회원 이메일로도 보내드렸습니다' 안내
+     · 비로그인: '다운로드가 시작되었습니다! 이메일 등록·로그인하면 링크도 보내드리고 무료 열람권 1장' + [📩 이메일 무료 등록 · 로그인하기] 버튼 */
   function showKnown(info) {
     if (!refs) inject();
     var lang = pageLang();
     var t = S[lang] || S.ko;
+    var logged = memberLoggedIn();
     refs.main.hidden = true;
     refs.succ.hidden = false;
     refs.succTitle.textContent = t.successTitle;
-    refs.succBody.innerHTML = t.successBody;
+    refs.succBody.innerHTML = logged ? t.successBodyMember : t.successBodyGuest;
+    if (refs.signupBtn) {
+      refs.signupBtn.hidden = logged;
+      refs.signupBtn.textContent = t.signupBtn;
+    }
     renderUpsell(info, lang);
-    refs.remember.textContent = t.remember;
+    refs.remember.textContent = logged ? '' : t.remember;
     refs.ok.textContent = t.ok;
     refs.bd.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -680,6 +721,7 @@
       el = el.parentNode;
     }
     if (!a || !isZipLink(a)) return;
+    if (a.getAttribute && a.getAttribute('data-klg-auto') === '1') return;   /* 내부 자동 다운로드 링크 — 재진입 금지 */
     var known = storedLead();
     ev.preventDefault();
     if (known) {

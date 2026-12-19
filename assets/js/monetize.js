@@ -257,6 +257,8 @@
     "  background:linear-gradient(180deg,#F4F8FF 0%,#E7F0FE 100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:13.5px;line-height:1.5;color:#17305C;text-align:center}",
     ".mz-pickle__t{font-weight:800;letter-spacing:-.01em}",
+    ".mz-pickle__t .mz-pickle__l1,.mz-pickle__t .mz-pickle__l2{display:block}",
+    ".mz-pickle__t .mz-pickle__l2{font-weight:700;font-size:.92em;line-height:1.35;margin-top:2px;opacity:.92}",
     ".mz-pickle a.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;color:#fff !important;",
     ".mz-pickle a.mz-pickle__cta{max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;line-height:1.35}",
     "  font-weight:800;font-size:13px;text-decoration:none !important;white-space:nowrap;border:1px solid #245BC0;line-height:1.4}",
@@ -724,7 +726,11 @@
     if (!b || !b.text) return null;
     var box = text("div", "mz-pickle");
     box.setAttribute("data-mz-pickle", "1");
-    box.appendChild(text("span", "mz-pickle__t", b.text));
+    /* 2026-12-20 06:15~06:16 사용자 지정 — 2줄 문구(text = 1줄째 굵게, sub = 2줄째). sub 가 없으면 기존 1줄. */
+    var ttl = text("span", "mz-pickle__t");
+    ttl.appendChild(text("span", "mz-pickle__l1", b.text));
+    if (b.sub) ttl.appendChild(text("span", "mz-pickle__l2", b.sub));
+    box.appendChild(ttl);
     var a = document.createElement("a");
     a.className = "mz-pickle__cta";
     a.href = P.url || "https://pickle.com/i/QB4RWFP2K5KR";
@@ -1036,6 +1042,62 @@
     });
     return out;
   }
+  /* ---------- 3b. 유료 구매자(paid=true) 맨 끝 추천 제휴 1개 뼈대 (2026-12-20 06:00) ----------
+     · mid ads 0 유지, 맨 마지막 .mz-endnote 에만 주제 연관 제휴 1개.
+     · highTicket[주제] 의 실제 http(s) URL 우선 → 없으면 그 주제의 실제 도구 제휴 1개(쿠팡/아마존).
+     · url 이 비었거나 http(s)가 아니면 절대 출력하지 않는다(깨진 가짜 URL 금지). */
+  function isPaidReader() {
+    if (typeof isUnlocked === "function" && isUnlocked()) return true;
+    return window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false;
+  }
+  function paidEndPick(topic) {
+    var HT = M.highTicket || {};
+    var list = [].concat(HT[topic] || [], HT["default"] || []);
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r && typeof r.url === "string" && /^https?:\/\/[^\s"'<>]+$/.test(r.url)) return r;
+    }
+    var tools = buildLinks(topic);
+    if (tools && tools.length) return { label: tools[0].label, url: tools[0].url, note: "", paid: tools[0].paid, store: tools[0].store };
+    var d = buildLinks("default");
+    if (d && d.length) return { label: d[0].label, url: d[0].url, note: "", paid: d[0].paid, store: d[0].store };
+    return null;
+  }
+  var PAID_END_TXT = {
+    ko: { head: "이 책을 끝까지 읽으셨습니다 — 마지막으로 어울리는 도구 하나", badge: "추천", note: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    en: { head: "You finished the book — one last tool worth knowing", badge: "PICK", note: "As an Amazon Associate we earn from qualifying purchases." },
+    ja: { head: "最後まで読了 — 最後におすすめの道具をひとつ", badge: "おすすめ", note: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。" },
+    zh: { head: "全書讀完 — 最後推薦一個實用工具", badge: "推薦", note: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。" }
+  };
+  function paidEndCard() {
+    var lang = C.lang || pageLang() || "ko";
+    var topic = C.topic || (C.slug ? topicOf(C.slug) : "default");
+    var pick = paidEndPick(topic);
+    if (!pick) return null;
+    var tx = PAID_END_TXT[lang] || PAID_END_TXT.ko;
+    var wrap = text("div", "mz-aff mz-aff--end");
+    wrap.setAttribute("data-mz-aff-end", "1");
+    wrap.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + tx.badge + "</span> " + tx.head));
+    var row = text("span", "mz-aff__row");
+    var a = document.createElement("a");
+    a.href = pick.url; a.target = "_blank"; a.rel = pick.paid ? "noopener sponsored" : "noopener";
+    a.className = "mz-aff__cta";
+    a.textContent = (pick.label || "Tool") + " ↗";
+    if (pick.store) a.title = pick.store;
+    row.appendChild(a);
+    wrap.appendChild(row);
+    if (pick.note) wrap.appendChild(text("span", "mz-aff__note", pick.note));
+    else if (pick.paid) wrap.appendChild(text("span", "mz-aff__note", tx.note));
+    return wrap;
+  }
+  /* 유료 해제 직후 호출 — 리더 맨 끝 .mz-endnote 를 '주제 제휴 1개'만 남기고 다시 그린다 */
+  function refreshPaidEndnote() {
+    var end = document.querySelector(".mz-endnote");
+    if (!end) return;
+    while (end.firstChild) end.removeChild(end.firstChild);
+    var card = paidEndCard();
+    if (card) end.appendChild(card);
+  }
   function appendMainEnd(node) {
     var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
     var foot = null;
@@ -1112,6 +1174,17 @@
 
     nodes.forEach(function (node) {
       var isTop = node.getAttribute("data-mz-aff") === "top";   /* (예전) 목록 상단 1줄 바 */
+      /* 2026-12-20 06:00 — 유료 구매자(paid=true)는 본문 중간 광고 0개 그대로 두고,
+         맨 마지막 끝(.mz-endnote)에 그 책 주제와 연관된 추천 제휴 1개만 깔끔하게 보여준다. */
+      if (C.page === "read" && !C.free && isPaidReader()) {
+        var cardP = paidEndCard();
+        if (!cardP) { if (node.parentNode) node.parentNode.removeChild(node); return; }
+        var endP = text("div", "mz-endnote");
+        endP.setAttribute("data-mz-endnote", "1");
+        endP.appendChild(cardP);
+        if (node.parentNode) node.parentNode.replaceChild(endP, node);
+        return;
+      }
       /* 목록 페이지에 예전 상단 자리가 남아 있으면 맨 아래로 내린다 — 상단에는 노출형만 */
       if (isTop && C.page === "list") {
         var lhost = document.querySelector("main") || document.querySelector(".wrap") || document.body;
@@ -2031,6 +2104,7 @@
       /* 무료 미리보기 구간 광고는 유료 완독 시에만 제거 — 광고 없는 유료 리더 */
       [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
       retractReaderTopAds();   /* 미리보기 맨 위 노출광고·피클 초대 배너도 거둔다 */
+      try { refreshPaidEndnote(); } catch (e) {}   /* 맨 끝 .mz-endnote 는 주제 제휴 1개만 */
     }
     if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }

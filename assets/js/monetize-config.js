@@ -61,6 +61,21 @@ window.MONETIZE = {
     ]
   },
 
+  /* ---------- 3b. 주제별 고단가 제휴 뼈대 — 유료 책 맨 끝(.mz-endnote) 1개 전용 ----------
+     2026-12-20 06:00 — 유료 구매자(paid=true)에게도 본문 중간 광고는 0개지만,
+     책을 끝까지 읽은 맨 마지막 끝(.mz-endnote)에는 그 책 주제와 관련된 추천 제휴 1개만 깔끔하게 보여준다.
+     형식: "주제키": [{ label: "이름", url: "https://실제주소", note: "한 줄 설명" }]
+     · url 이 비어 있거나 http(s)가 아니면 표시하지 않는다(깨진 가짜 URL 금지).
+     · 여기(highTicket[주제])에 실제 제휴 URL 을 넣으면 그 1개가 우선 표시되고,
+       비어 있으면 그 책 주제의 실제 도구 제휴(쿠팡/아마존 검색 링크) 1개로 자동 대체된다.
+     · 주제키는 아래 tools 의 주제키와 같다 (cert-realtor, home, money, exam, language, legal, …). */
+  highTicket: {
+    business: [], money: [], finance: [], exam: [], language: [],
+    realestate: [], legal: [], health: [], sleep: [], cooking: [], pet: [], kids: [],
+    travel: [], auto: [], home: [], focus: [], mind: [], tech: [],
+    default: []
+  },
+
   /* ---------- 4. 일본 현지 실무 툴 슬롯 ----------
      Amazon.co.jp 도구와 함께 한 줄로 나옵니다. url 비어 있으면 숨김. */
   jpTools: [
@@ -218,6 +233,7 @@ window.MONETIZE = {
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
     zh: {
+      "campusband": [{ label: "吉他調音器", q: "clip on guitar tuner" }, { label: "吉他譜架", q: "music stand" }, { label: "硬殼筆記本", q: "hardcover journal notebook" }, { label: "精裝筆記本", q: "hardcover journal notebook" }],
       "nightmarket": [{ label: "台灣小吃食譜", q: "台灣小吃食譜" }, { label: "不鏽鋼炒鍋", q: "不鏽鋼炒鍋" }, { label: "廚房圍裙", q: "廚房圍裙" }, { label: "精裝筆記本", q: "精裝筆記本" }],
       "xianxia": [{ label: "武俠小說", q: "武俠小說" }, { label: "奇幻小說", q: "奇幻小說" }, { label: "精裝筆記本", q: "精裝筆記本" }],
       exam:     [{ label: "科學計算器", q: "scientific calculator" }, { label: "考試用指標手錶", q: "analog watch for exams" }],
@@ -299,6 +315,7 @@ window.MONETIZE = {
     { topic: "empress",    re: "^kr-contract-empress-second-chance$" },
     { topic: "campus",     re: "^kr-campus-secret-contract-love$" },
     { topic: "apothecary", re: "^jp-isekai-apothecary-frontier$" },
+    { topic: "campusband", re: "^tw-campus-band-first-love-zh$" },
     { topic: "xianxia",    re: "^tw-broken-meridian-sword-sect-zh$" },
     { topic: "nightmarket", re: "^tw-nightmarket-chef-secret-recipe-zh$" },
     { topic: "romcom",     re: "^us-rival-editors-fake-fiance$" },
@@ -381,9 +398,10 @@ window.MONETIZE = {
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
-      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다", cta: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →" },
-      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →" },
-      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました", cta: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →" }
+      /* 2026-12-20 06:15~06:16 사용자 지정 — 2줄 문구(text = 1줄째, sub = 2줄째). "이 사이트는 AI 비서 피클로 만들어졌습니다" */
+      ko: { text: "이 사이트는 AI 비서 피클로 만들어졌습니다", sub: "원하는 건 뭐든지 - 피클 AI 비서", cta: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →" },
+      en: { text: "Built with Pickle AI Assistant", sub: "Anything you want - Pickle AI Assistant", cta: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →" },
+      ja: { text: "このサイトはAI秘書Pickleで作られました", sub: "望むものは何でも - Pickle AI秘書", cta: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →" }
     }
   },
 

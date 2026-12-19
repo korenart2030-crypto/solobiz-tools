@@ -2231,6 +2231,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "tw-campus-band-first-love-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4112,6 +4121,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/kr-campus-secret-contract-love.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "tw-campus-band-first-love-zh": {
+   "slug": "tw-campus-band-first-love-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/tw-campus-band-first-love-zh.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
