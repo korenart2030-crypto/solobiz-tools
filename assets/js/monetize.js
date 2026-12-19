@@ -1372,11 +1372,11 @@
 
   var GATE_TXT = {
     ko: {
-      badge: "🔒 무료 미리보기 {p}%",
+      badge: "🔒 무료 미리보기 {p}% · 광고 포함",
       title: "무료 미리보기가 끝났어요!",
-      sub: "전체 본문·PDF·EPUB·도구 평생 소장 · 광고 없음",
+      sub: "전체 본문·PDF·EPUB·도구 평생 소장 · 💎 책 구매 시 광고 없음",
       buy: "바로 구매하기",
-      note: "결제 즉시 전체 열람 · 1회 결제 평생 소장 · 광고 없음",
+      note: "💎 책 구매 시 광고 없음 · 웹 바로 보기 + 파일 다운로드 평생 소장 (결제 이메일에서도 언제든 재다운로드 가능)",
       pass: "💎 구독 패스로 전권 열기 — 연 $39 · 월 $6.99",
       store: "상품 상세 보기",
       unlockLabel: "이미 구매하셨나요?",
@@ -1387,11 +1387,11 @@
       ok: "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
     },
     en: {
-      badge: "🔒 Free preview {p}%",
+      badge: "🔒 Free preview {p}% · Ads included",
       title: "You've reached the end of the free preview!",
-      sub: "Get the full book, PDF, EPUB and tools — yours forever · Ad-free",
+      sub: "Get the full book, PDF, EPUB and tools — yours forever · 💎 Ad-free when you buy",
       buy: "Buy Now",
-      note: "Instant full access · one-time payment · lifetime ownership · Ad-free",
+      note: "💎 Ad-free forever · Instant web reader + downloadable file to keep (saved in your receipt email)",
       pass: "💎 Open every title with the All-Access Pass — $39/yr · $6.99/mo",
       store: "View product page",
       unlockLabel: "Already purchased?",
@@ -1402,11 +1402,11 @@
       ok: "Unlocked — the full content is now available."
     },
     ja: {
-      badge: "🔒 無料プレビュー {p}%",
+      badge: "🔒 無料プレビュー {p}% · 広告あり",
       title: "無料プレビューはここまでです！",
-      sub: "本編・PDF・EPUB・ツールを永久保存 · 広告なし",
+      sub: "本編・PDF・EPUB・ツールを永久保存 · 💎 購入すると広告なし",
       buy: "今すぐ購入",
-      note: "決済後すぐに全文閲覧 · 買い切り・永久保存 · 広告なし",
+      note: "💎 購入時は広告なし · Webですぐ読む＋ファイル保存で永久所蔵（購入メールからも再ダウンロード可）",
       pass: "💎 全アクセスパスで全巻を開く — 年$39・月$6.99",
       store: "商品ページを見る",
       unlockLabel: "すでに購入済みですか？",
@@ -1417,11 +1417,11 @@
       ok: "ロックを解除しました — 全文を閲覧できます。"
     },
     zh: {
-      badge: "🔒 免費試閱 {p}%",
+      badge: "🔒 免費試閱 {p}% · 含廣告",
       title: "免費試閱到此結束！",
-      sub: "完整正文・PDF・EPUB・工具 永久保存 · 無廣告",
+      sub: "完整正文・PDF・EPUB・工具 永久保存 · 💎 購買後無廣告",
       buy: "立即購買",
-      note: "付款後立即完整閱讀 · 一次付費・永久保存 · 無廣告",
+      note: "💎 購買享全程無廣告 · 網頁立即閱讀＋下載檔案永久保存（可隨時從確認信重下載）",
       pass: "💎 用全站通行證打開全部作品 — 年 $39 · 月 $6.99",
       store: "查看商品頁面",
       unlockLabel: "已經購買過了？",

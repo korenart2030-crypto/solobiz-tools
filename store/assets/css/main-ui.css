@@ -166,3 +166,12 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
   .catshow__grid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .catshow__more{padding:12px 14px;font-size:14px}
 }
+
+/* 2026-12-20 05:21 — 카탈로그 그리드 카드 칼정렬 (표지 5/8 · 제목 2줄 · 설명 2줄 · 하단 줄 margin-top:auto) */
+#catalogGrid,.catshow__grid{align-items:stretch}
+#catalogGrid .card,.catshow__grid .card{display:flex;flex-direction:column;height:100%}
+#catalogGrid .card__media img,.catshow__grid .card__media img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block;padding:0}
+#catalogGrid .card__body,.catshow__grid .card__body{display:flex;flex-direction:column;flex:1;min-height:0}
+#catalogGrid .card__title,.catshow__grid .card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+#catalogGrid .card__sub,.catshow__grid .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+#catalogGrid .card__foot,.catshow__grid .card__foot{margin-top:auto}

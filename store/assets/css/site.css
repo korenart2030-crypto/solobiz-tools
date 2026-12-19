@@ -145,15 +145,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .searchbox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,132,32,.14)}
 .count{margin:6px 0 16px;color:var(--muted);font-size:13.5px}
 
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(224px,1fr))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));align-items:stretch}
 .card{
-  display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);
   border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
   transition:transform .16s,box-shadow .18s,border-color .18s;text-align:left;
 }
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(21,23,15,.13);border-color:#D9CDB0}
 .card__media{position:relative;background:linear-gradient(160deg,#F2EBD9,#E8E0CB);aspect-ratio:5/8;overflow:hidden}
-.card__media img{width:100%;height:100%;object-fit:contain;padding:10px 8px}
+.card__media img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block;padding:0}
 .card--wide .card__media{aspect-ratio:16/10}
 .card--wide .card__media img{object-fit:cover;padding:0}
 .card__cat{
@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
   backdrop-filter:blur(3px);
 }
-.card__body{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;flex:1}
+.card__body{display:flex;flex-direction:column;gap:7px;padding:13px 14px 15px;flex:1;min-height:0}
 .card__langs{display:flex;gap:4px;flex-wrap:wrap}
 .tag{
   font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
@@ -169,9 +169,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .tag--on{background:var(--green-soft);color:var(--green);border-color:#CFE3D6}
 .card__title{margin:0;font-size:15px;line-height:1.35;letter-spacing:-.01em;font-weight:750;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 .card__sub{margin:0;color:var(--muted);font-size:12.8px;line-height:1.5;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
 .card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
 .card__price{font-weight:800;font-size:15.5px;letter-spacing:-.01em}
 .card__price small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);letter-spacing:0}
@@ -647,3 +647,15 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .pdp-hero__pending{margin:10px 0 0;padding:10px 12px;border-radius:11px;border:1.5px dashed #C9A26B;background:#FFF9EC;color:#6B4A1F;font-size:13px;font-weight:800;line-height:1.5}
 .pdp-hero__device{margin:10px 0 0;font-size:12.6px;line-height:1.45;font-weight:800;color:#2F4A40;letter-spacing:.01em}
 /* ── ux-gift:end ── */
+
+/* 2026-12-20 05:16 — 구매 혜택 박스(무료 미리보기와 분리): 책 구매 시 광고 없음 */
+.pd__buynote{display:block;margin:8px 0 16px;padding:10px 13px;border-radius:12px;border:1.5px solid #EBCB9B;background:#FFF8ED;color:#7A4A12;font-weight:800;font-size:13.5px;line-height:1.5;word-break:keep-all}
+
+/* 2026-12-20 05:21 — 카탈로그 카드 4개국+루트 칼정렬: 표지 5/8 통일 · 제목/설명 2줄 고정 · 가격·버튼 줄 margin-top:auto */
+#catalogGrid{align-items:stretch}
+#catalogGrid .card,.catshow__grid .card,#grid .card,.grid .card{display:flex;flex-direction:column;height:100%}
+#catalogGrid .card__media img,.catshow__grid .card__media img,#grid .card__media img,.grid .card__media img{width:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block}
+#catalogGrid .card__body,.catshow__grid .card__body,#grid .card__body,.grid .card__body{display:flex;flex-direction:column;flex:1;min-height:0}
+#catalogGrid .card__title,.catshow__grid .card__title,#grid .card__title,.grid .card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+#catalogGrid .card__sub,.catshow__grid .card__sub,#grid .card__sub,.grid .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+#catalogGrid .card__foot,.catshow__grid .card__foot,#grid .card__foot,.grid .card__foot{margin-top:auto}
