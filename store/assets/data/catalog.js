@@ -7140,10 +7140,10 @@ window.STORE = {
     "cn": "被要求降價時，微笑著守住價格的方法"
    },
    "sub": {
-    "kr": "총 66쪽 · 일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25",
-    "en": "66 pages · 25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice",
-    "jp": "全66ページ · 日常とビジネスの流れをひっくり返す実践心理交渉術25",
-    "cn": "共66頁 · 顛覆日常與商業局勢的實戰心理談判術25"
+    "kr": "총 66쪽 · 일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 도표·도해 367개 · 저장형 체크리스트 68박스(399항목) · 계산·공식 카드 66개 · 핵심 카드 67개 · 전체 목차 66링크",
+    "en": "66 pages · 25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — 367 SVG figures · 68 saved checklists (399 items) · 66 calculator cards · 66-link contents",
+    "jp": "全66ページ · 日常とビジネスの流れをひっくり返す実践心理交渉術25 — SVG図解367点 · 保存チェックリスト68ボックス（399項目） · 計算・公式カード66点 · 全66リンク目次",
+    "cn": "共66頁 · 顛覆日常與商業局勢的實戰心理談判術25 — SVG圖解 367 點 · 儲存型檢查表 68 盒（399 項） · 計算卡 66 個 · 全 66 連結目錄"
    },
    "hook": {
     "kr": "이 책은 ‘센 사람’이 되는 법이 아니라, 같은 말을 다르게 하는 법을 다룬다.",
