@@ -142,7 +142,7 @@
       en: {"t": "CompTIA Network+ (N10-009 / V9) 2027 Study Guide + 90-Question Practice Test", "s": "Built for the exam you can actually book today — N10-009 (V9): 65 pages, subnetting and port tables, and a 90-question o", "u": "https://korenart.kr/store/p/en/cert-comptia-netplus.html", "w": "list US$12.99", "n": "US$4.99", "b": "https://payhip.com/b/0xsTV", "d": "62"},
     },
     'Free-SQLD-2027-CBT15': {
-      ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 실전 모의고사 60문항", "s": "한국데이터산업진흥원(dataq.or.kr) 출제기준을 2026년 12월 17일에 확인해 쓴 핵심총정리 56쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
+      ko: {"t": "2027 SQLD(SQL 개발자) 필기 핵심총정리 + 실전 모의고사 60문항", "s": "총 48쪽 · 2024년 제52회 개편 출제기준(dataq.or.kr 2026-12-17 확인)으로 쓴 정식 수험서급 핵심총정리(도표·도해 205개·저장형 체크리스트 49박스·계산·공식 카드 47개) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-sqld.html"},
     },
     'Free-ItPassport-2027-CheatSheet-CBT12': {
       ja: {"t": "2027 ITパスポート試験 最短合格テキスト＋オフライン模擬試験60問", "s": "落ちる場所から順に埋める — 67ページのテキストと、本番と同じ「総合600＋分野別300」の模試60問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-it-passport-jp.html", "b": "https://solobiztools.booth.pm/items/9416740"},
@@ -166,7 +166,7 @@
       ko: {"t": "2027 전기기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 직접 확인해 쓴 핵심총정리 39쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
     },
     'Free-ElectricalEngineer-2027-CBT15': {
-      ko: {"t": "2027 전기기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 핵심총정리 60쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
+      ko: {"t": "2027 전기기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "총 51쪽 · 2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 정식 교재급 핵심총정리(도표·도해 209개·저장형 체크리스트 45박스·계산 카드 44개) + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
     },
     'Free-Otsu4-2027-CheatSheet-CBT12': {
       ja: {"t": "2027 危険物取扱者 乙種4類（乙4）最短合格テキスト＋オフライン模擬試験70問", "s": "落ちる場所から順に埋める — 58ページのテキストと、本番と同じ3科目60%判定の模試70問。", "n": "¥500", "u": "https://korenart.kr/store/p/ja/cert-otsu4-hazmat-jp.html", "b": "https://solobiztools.booth.pm/items/9415827"},
