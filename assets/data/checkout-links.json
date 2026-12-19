@@ -2096,6 +2096,15 @@
    "en": null,
    "ja": null,
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "jp-expelled-master-dyer-kimono": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3849,6 +3858,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-golden-lion-return-zh.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-expelled-master-dyer-kimono": {
+   "slug": "jp-expelled-master-dyer-kimono",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-expelled-master-dyer-kimono.html",
+   "price": "¥300",
    "in_store": true
   }
  }
