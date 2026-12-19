@@ -1835,6 +1835,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-appraiser-awakening": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3356,6 +3365,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-billionaire-clause.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-appraiser-awakening": {
+   "slug": "jp-appraiser-awakening",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-appraiser-awakening.html",
+   "price": "¥300",
    "in_store": true
   }
  }
