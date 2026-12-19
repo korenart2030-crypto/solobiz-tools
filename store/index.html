@@ -33,7 +33,7 @@
       else if (l === "en" || l.indexOf("en-") === 0) target = "en";
     }
     if (!target) target = "en";
-    loc.replace("/store/" + target + "/");
+    loc.replace("/store/" + target + "/" + (loc.hash || ""));
   } catch (e) {}
 })();
 </script>
