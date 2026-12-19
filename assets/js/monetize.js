@@ -668,7 +668,7 @@
   }
   function partnerLink() {
     var P = M.partner || {};
-    var url = P.url || "https://korenart.kr/store/#partner";
+    var url = (P.urlByLang || {})[C.lang] || ("https://korenart.kr/store/" + (C.lang || "ko") + "/#partner");
     var tx = (P.text || {})[C.lang] || (P.text || {}).ko || "40% partner program";
     var box = text("div", "mz-partner");
     box.setAttribute("data-mz-partner", "1");

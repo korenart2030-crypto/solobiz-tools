@@ -333,7 +333,14 @@ window.MONETIZE = {
 
   /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */
   partner: {
-    url: "https://korenart.kr/store/#partner",
+    /* 언어별 40% 파트너 페이지 앵커 — 페이지 언어에 맞는 스토어로 보낸다 (monetize.js partnerLink 가 C.lang 으로 선택).
+       언어 공통 /store/#partner 는 리다이렉트 때 해시가 유실되고 언어별 앵커도 없어서 쓰지 않는다. */
+    urlByLang: {
+      ko: "https://korenart.kr/store/ko/#partner",
+      en: "https://korenart.kr/store/en/#partner",
+      ja: "https://korenart.kr/store/ja/#partner",
+      zh: "https://korenart.kr/store/zh/#partner"
+    },
     text: {
       ko: "판매액의 40%를 평생 자동 정산 — 블로거·유튜버 40% 파트너 모집",
       en: "Earn 40% of every sale for life — blogger & YouTuber partner program",
