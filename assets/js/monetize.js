@@ -312,6 +312,14 @@
     ".mz-freead{max-width:780px;margin:14px auto 16px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
     ".mz-freead ins{display:block}",
     ".mz-freead .mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
+    /* 무료 보기 3단 광고 — 노출형 AdSense → 피클 무료 시작(ZH 제외) → 나라별 제휴 추천 */
+    ".mz-freead--triple{text-align:left;line-height:1.45;padding:10px 12px}",
+    ".mz-freead--triple .mz-freead__ad{text-align:center;line-height:0}",
+    ".mz-freead--triple .mz-pickle{max-width:none;margin:10px 0 0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}",
+    ".mz-freead--triple .mz-aff{margin:10px 0 0;max-width:none}",
+    ".mz-freead--triple .mz-partner{margin:10px 0 0}",
+    ".mz-freead--triple .mz-pickle__t{font-size:13px}",
+    ".mz-freead--triple .mz-aff__h{font-size:12.5px}",
     /* 무료 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
     ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
     ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
@@ -1389,6 +1397,8 @@
     closeGate();
     [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
     [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+    /* 무료 미리보기 구간 광고는 잠금 해제(유료 완독) 시 즉시 제거 — 광고 없는 유료 리더 유지 */
+    [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
     if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
     if (GATE.onUnlock) { try { GATE.onUnlock(); } catch (e) {} }
@@ -1826,6 +1836,28 @@
     }
     lockStatics();
 
+    /* 무료 미리보기 3단 광고 — 화가 끝날 때마다(3~4컷 간격) AdSense → 피클(ZH 제외) → 나라별 제휴 */
+    (function () {
+      var sc = document.getElementById("scroll");
+      if (!sc) return;
+      var lastInEp = {};
+      for (var wi = 0; wi < limit; wi++) lastInEp[panels[wi].ep] = wi;
+      Object.keys(lastInEp).forEach(function (ep) {
+        var idx = lastInEp[ep];
+        if (idx >= limit - 1) return;            /* 마지막 허용 컷 바로 뒤는 인라인 게이트 자리 */
+        var img = sc.querySelector('img[data-i="' + idx + '"]');
+        if (!img) return;
+        var fig = img.closest("figure") || img;
+        if (!fig.parentNode) return;
+        var h = text("div", "mz-freead");
+        h.setAttribute("data-mz-free-ad", "1");
+        h.setAttribute("data-mz-preview-ad", "1");
+        fig.parentNode.insertBefore(h, fig.nextSibling);
+        tripleAdUnit(h);
+        h.setAttribute("data-mz-ad-reason", "episode");
+      });
+    })();
+
     /* 인라인 게이트 카드 (스크롤 모드 마지막 허용 컷 뒤) */
     var scroller = document.getElementById("scroll");
     var inline = null;
@@ -2011,10 +2043,93 @@
     })(host, ins);
   }
 
+  /* ---------- 5c. 무료 보기(30%/40% 미리보기 · 상시 무료) 3단 광고 ----------
+     절대 원칙: ① 노출형 AdSense 슬롯 → ② 피클 무료 시작(ZH 제외) → ③ 나라별 제휴 추천
+     (KO 쿠팡 · EN Amazon US/UK · JA Amazon.co.jp korenart-22 · ZH 40% 파트너) */
+  function escH(x) {
+    return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; });
+  }
+  var TRIPLE_TXT = {
+    ko: { aff: "이 자료와 함께 쓰면 좋은 도구", badge: "추천", note: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
+    en: { aff: "Tools that go with this", badge: "PICK", note: "As an Amazon Associate we earn from qualifying purchases. (Amazon.com · Amazon.co.uk)" },
+    ja: { aff: "この資料と一緒に使う道具", badge: "おすすめ", note: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。" },
+    zh: { aff: "配套實用工具", badge: "推薦", note: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。" }
+  };
+  function affMiniFor() {
+    var lang = C.lang || "ko";
+    var t = TRIPLE_TXT[lang] || TRIPLE_TXT.ko;
+    var topic = C.topic || (C.slug ? topicOf(C.slug) : "default");
+    var links = [];
+    try { links = buildLinks(topic) || []; } catch (e) { links = []; }
+    if (links.length < 3) {
+      var seen = {}; links.forEach(function (l) { seen[l.url] = 1; });
+      try { (buildLinks("default") || []).forEach(function (l) { if (links.length < 3 && !seen[l.url]) { seen[l.url] = 1; links.push(l); } }); } catch (e) {}
+    }
+    links = links.slice(0, 3);
+    if (!links.length) return null;
+    var box = text("div", "mz-aff mz-aff--mini");
+    box.setAttribute("data-mz-aff-mini", "1");
+    box.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + escH(t.badge) + '</span> ' + escH(t.aff)));
+    var row = text("span", "mz-aff__row");
+    links.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = l.url; a.target = "_blank"; a.rel = l.paid ? "noopener sponsored" : "noopener";
+      a.className = "mz-aff__cta"; a.textContent = l.label + " ↗";
+      if (l.store) a.title = l.store;
+      row.appendChild(a);
+    });
+    if (lang === "en") {
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].ukUrl) {
+          var ua = document.createElement("a");
+          ua.href = links[i].ukUrl; ua.target = "_blank"; ua.rel = "noopener sponsored";
+          ua.className = "mz-aff__cta mz-aff__cta--uk";
+          ua.textContent = "🇬🇧 UK readers: Amazon.co.uk ↗"; ua.title = "Amazon.co.uk (UK)";
+          row.appendChild(ua); break;
+        }
+      }
+    }
+    box.appendChild(row);
+    box.appendChild(text("span", "mz-aff__note", escH(t.note)));
+    return box;
+  }
+  function tripleAdUnit(host) {
+    if (!host) return;
+    host.style.display = "";
+    while (host.firstChild) host.removeChild(host.firstChild);
+    host.className = (host.className || "").replace(/\s*mz-freead--triple/g, "") + " mz-freead--triple";
+    host.setAttribute("data-mz-state", "loading");
+    /* ① 노출형 AdSense 슬롯 */
+    var adSlot = text("div", "mz-freead__ad");
+    host.appendChild(adSlot);
+    freeAdUnit(adSlot);
+    /* ② 피클 무료 시작 — ZH 절대 제외 */
+    if (C.lang !== "zh") {
+      var pk = null;
+      try { pk = pickleBoxFor(C.lang); } catch (e) { pk = null; }
+      if (pk) host.appendChild(pk);
+    }
+    /* ③ 나라별 제휴 추천 */
+    if (C.affAllowed !== false) {
+      if (C.lang === "zh") {
+        try { host.appendChild(partnerLink()); } catch (e) {}
+      } else {
+        var am = null;
+        try { am = affMiniFor(); } catch (e) { am = null; }
+        if (am) host.appendChild(am);
+      }
+    }
+  }
+
   function initFreeBookAds() {
-    if (C.page !== "read" || !C.free) return;
+    if (C.page !== "read") return;
+    /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 같은 3단 광고 */
+    var previewOnly = !C.free;
+    if (previewOnly && !(GATE.active && !GATE.unlocked && GATE.limit > 0)) return;
+    if (previewOnly && window.__CME__ && window.__CME__.panels) return;   /* 웹툰은 setupWebtoon에서 화별로 넣는다 */
+    var limitPreview = previewOnly ? GATE.limit : 1e9;
     var cfg = M.freeBookAds || {};
-    var every = Math.max(1, parseInt(cfg.everyPages || 3, 10));
+    var every = previewOnly ? 2 : Math.max(1, parseInt(cfg.everyPages || 3, 10));
     var everyChapter = cfg.everyChapter !== false;
     var main = document.querySelector("main") || document.body;
 
@@ -2024,17 +2139,19 @@
     if (pages.length >= 2) {
       var host = text("div", "mz-freead");
       host.setAttribute("data-mz-free-ad", "1");
+      if (previewOnly) host.setAttribute("data-mz-preview-ad", "1");
       var lastIdx = -1, lastChap = null, turns = 0;
       function activePage() { return document.querySelector("section.page.active"); }
       function placeAfter(sec) { if (sec && sec.parentNode) sec.parentNode.insertBefore(host, sec.nextSibling); }
       function refresh(reason) {
         host.style.display = "";
-        freeAdUnit(host);
+        tripleAdUnit(host);
         host.setAttribute("data-mz-ad-reason", reason || "interval");
       }
       function onActive() {
         var a = activePage(); if (!a) return;
         var idx = pages.indexOf(a); if (idx < 0) return;
+        if (previewOnly && idx >= limitPreview) return;
         if (lastIdx < 0) { lastIdx = idx; lastChap = a.getAttribute("data-toc"); placeAfter(a); refresh("start"); return; }
         if (idx === lastIdx) return;
         turns++;
@@ -2062,22 +2179,26 @@
     if (units.length >= 3) {
       var hosts = [];
       var fhIdx = 0;
+      var scrollHosts = [];
       units.forEach(function (u, i) {
-        if (i > 0 && i % every === 0) {
+        if (i > 0 && i % every === 0 && i < limitPreview) {
           var h = text("div", "mz-freead");
           h.setAttribute("data-mz-free-ad", "1");
+          if (previewOnly) h.setAttribute("data-mz-preview-ad", "1");
           if (u.parentNode) u.parentNode.insertBefore(h, u.nextSibling);
           hosts.push(h);
+          scrollHosts.push({ i: i, h: h });
           var n = fhIdx++;
           if (n === 0) {
             /* 첫 자리는 아래 onScroll()가 즉시 채운다 */
             h.setAttribute("data-mz-ad-reason", "interval");
           } else {
             /* 여러 자리를 한꺼번에 push하면 AdSense가 중복 요청 오류를 내므로 자리마다 살짝 시차를 둔다 */
-            setTimeout(function () { freeAdUnit(h); h.setAttribute("data-mz-ad-reason", "interval"); }, 260 * n);
+            setTimeout(function () { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "interval"); }, 260 * n);
           }
         }
       });
+      if (previewOnly && !hosts.length) return;
       /* 스크롤로 단위 경계를 지날 때마다 가장 가까운 광고 자리를 새로 카운팅 */
       var seen = -1;
       var onScroll = function () {
@@ -2085,9 +2206,10 @@
         var cur = -1;
         for (var i = 0; i < units.length; i++) { if (units[i].offsetTop <= mid) cur = i; }
         if (cur < 0 || cur === seen) return;
+        if (previewOnly && cur >= limitPreview) return;
         seen = cur;
         var h = hosts[(Math.floor(cur / every) - 1) >= 0 ? Math.min(hosts.length - 1, Math.floor(cur / every) - 1) : 0];
-        if (h && (cur % every === 0)) { freeAdUnit(h); h.setAttribute("data-mz-ad-reason", "chapter"); }
+        if (h && (cur % every === 0)) { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "chapter"); }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -2097,13 +2219,14 @@
     /* 3) 그 밖의 단일 화면 리더(도구형): 아래쪽에 광고 자리 1개 */
     var single = text("div", "mz-freead");
     single.setAttribute("data-mz-free-ad", "1");
+    if (previewOnly) single.setAttribute("data-mz-preview-ad", "1");
     var anchor2 = main.querySelector("h2");
     if (anchor2 && anchor2.parentNode) {
       var stop = anchor2;
       for (var k = 0; k < 3 && stop.nextElementSibling; k++) stop = stop.nextElementSibling;
       stop.parentNode.insertBefore(single, stop.nextSibling);
     } else main.appendChild(single);
-    freeAdUnit(single);
+    tripleAdUnit(single);
     single.setAttribute("data-mz-ad-reason", "start");
   }
 
