@@ -2132,6 +2132,15 @@
    "en": null,
    "ja": null,
    "zh": "https://payhip.com/KorenartTools"
+  },
+  "jp-expelled-hanabi-master-fireworks": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3917,6 +3926,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-stunt-king-return-zh.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-expelled-hanabi-master-fireworks": {
+   "slug": "jp-expelled-hanabi-master-fireworks",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-expelled-hanabi-master-fireworks.html",
+   "price": "¥300",
    "in_store": true
   }
  }

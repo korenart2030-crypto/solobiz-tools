@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hant" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 240종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "4개 언어 전체 240종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
+      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 241종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "4개 언어 전체 241종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "All 240 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
-      desc: "240 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
+      title: "All 241 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
+      desc: "241 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "4か国語・全240点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
-      desc: "4か国語の全240点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
+      title: "4か国語・全241点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
+      desc: "4か国語の全241点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "四種語言共 240 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
-      desc: "四種語言共 240 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
+      title: "四種語言共 241 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
+      desc: "四種語言共 241 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
     }
   };
 
