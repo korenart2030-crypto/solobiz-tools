@@ -695,11 +695,16 @@
       });
     });
   }
+  /* Worker 는 관심사를 5개 분류(money·estate·exam·ai·living)로 저장한다 — member-data.js interest_map 과 동일하게 매핑 */
   function leadInterest(info) {
-    var it = info && info.interest;
-    if (it === 'tale') return 'fairy';
-    if (it === 'book') return 'book';
-    return 'kit';
+    var it = (info && info.interest) || 'kit';
+    var map = {};
+    try { map = (window.KORENART_MEMBER_DATA && window.KORENART_MEMBER_DATA.interest_map) || {}; } catch (e) {}
+    var lk = map[it] || it;
+    if (lk === 'tale' || lk === 'book') lk = 'living';
+    if (lk === 'kit') lk = 'ai';
+    var ok = ['money', 'estate', 'exam', 'ai', 'living'];
+    return ok.indexOf(lk) >= 0 ? lk : 'living';
   }
   function storedRefCode() {
     try {
