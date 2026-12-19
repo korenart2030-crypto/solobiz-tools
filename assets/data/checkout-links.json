@@ -2123,6 +2123,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "tw-stunt-king-return-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3899,6 +3908,14 @@
    "lang": "en",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-rented-throat-master-tape.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "tw-stunt-king-return-zh": {
+   "slug": "tw-stunt-king-return-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-stunt-king-return-zh.html",
    "price": "US$1.99",
    "in_store": true
   }

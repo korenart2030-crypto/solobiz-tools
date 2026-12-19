@@ -1082,21 +1082,23 @@
       }
 
       if (C.page === "read" && !C.free) {
-        /* 유료 웹 리더: 맨 마지막 부록/끝 한 곳에만 — 추천 도구(구매형 제휴) + 피클 초대(KO·EN·JA) + 40% 파트너 안내 */
+        /* 유료 웹 리더: 맨 마지막 부록/끝 한 곳에만 — 추천 도구(구매형 제휴) + 피클 초대(KO·EN·JA) + 40% 파트너 안내(ZH 0건) */
         var end = text("div", "mz-endnote");
         end.setAttribute("data-mz-endnote", "1");
         end.appendChild(wrap);
         var pb = pickleBoxFor(C.lang);
         if (pb) end.appendChild(pb);
-        end.appendChild(partnerLink());
+        if (C.lang !== "zh") end.appendChild(partnerLink());
         node.parentNode.replaceChild(end, node);
       } else {
         node.parentNode.replaceChild(wrap, node);
-        /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래, 같은 폭·같은 양식으로 딱 붙임 */
-        var pl = partnerLink();
-        wrap.classList.add("mz-aff--pair");
-        pl.classList.add("mz-partner--pair");
-        if (wrap.parentNode) wrap.parentNode.insertBefore(pl, wrap.nextSibling);
+        /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래, 같은 폭·같은 양식으로 딱 붙임 (ZH 절대 규칙: 0건) */
+        if (C.lang !== "zh") {
+          var pl = partnerLink();
+          wrap.classList.add("mz-aff--pair");
+          pl.classList.add("mz-partner--pair");
+          if (wrap.parentNode) wrap.parentNode.insertBefore(pl, wrap.nextSibling);
+        }
       }
     });
   }
@@ -2294,15 +2296,11 @@
       try { pk = pickleBoxFor(C.lang); } catch (e) { pk = null; }
       if (pk) host.appendChild(pk);
     }
-    /* ③ 나라별 제휴 추천 */
+    /* ③ 나라별 제휴 추천 — ZH(번체중문)는 40% 파트너 없이 AdSense → Amazon Associates 도구 3종 + 고지 (2단) */
     if (C.affAllowed !== false) {
-      if (C.lang === "zh") {
-        try { host.appendChild(partnerLink()); } catch (e) {}
-      } else {
-        var am = null;
-        try { am = affMiniFor(); } catch (e) { am = null; }
-        if (am) host.appendChild(am);
-      }
+      var am = null;
+      try { am = affMiniFor(); } catch (e) { am = null; }
+      if (am) host.appendChild(am);
     }
   }
 
