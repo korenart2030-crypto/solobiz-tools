@@ -4,9 +4,12 @@
    · 상단 슬림 노출형 : 애드센스 1개 ([data-mz-ad] / top-slim) — 페이지 종류별 자동 배치
        · 상품 상세 /store/p/{lang}/*.html : 구매·체험판 버튼 바로 아래, 설명 본문(.section) 직전
        · 목록(스토어 메인·언어별·무료·샘플·리더 허브) : 상단 스트립(.mz-topstrip)
-       · 유료 웹 리더 /read/{slug}/index.html : 상단 노출형 없음 — 맨 마지막 부록/끝 한 곳에만(추천 도구 + 피클 + 파트너)
+       · 유료 웹 리더 /read/{slug}/index.html : 무료 미리보기(잠금 전) 맨 위에 상단 노출형 + 피클 초대 배너,
+         유료 코드로 잠금 해제(광고 없음)하면 거둔다 — 맨 마지막 부록/끝 한 곳에만(추천 도구 + 피클 + 파트너)
+       · 중간 노출광고 + 피클 : 스토어 카탈로그 그리드 중간(카테고리 사이) · 하단 40% 파트너/제휴·#partner 섹션 바로 위 ·
+         상품 상세 본문 중간(목차/상세 표 앞) — KO·EN·JA 피클, ZH 는 광고 슬롯만
        · 도구·체험판 /read/{slug}/*.html · /store/trial/* : 헤더/툴바 바로 아래, 도구 영역 시작 직전
-     · 피클 초대 강조 배너 : 상단 노출형 바로 밑 [data-mz-pickle] — KO·EN·JA 전용, ZH 절대 미표시
+     · 피클 초대 강조 배너 : 상단 노출형 바로 밑 [data-mz-pickle] — KO·EN·JA 전용, ZH 절대 미표시 (잠금 창 안에도 1줄)
      · 40% 파트너 링크 : 하단 제휴 광고 아래 / 리더 끝 블록 안 [data-mz-partner]
    · 하단 클릭형 : 추천 도구 카드 1개 ([data-mz-aff]) — 한국어=쿠팡(AF2713959), 일본어=Amazon.co.jp(korenart-22),
        영어=Amazon.com(solobiztools-20) + 영국 보조 링크 Amazon.co.uk(korenart-21), 중문=Amazon.com(solobiztools-20)
@@ -82,9 +85,9 @@
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
-      /* 유료 웹 리더: 본문 상단 노출형 배너 없음(독서 방해 금지).
-         맨 마지막 부록/끝 한 곳에만 추천 도구 + 피클 초대(KO·EN·JA) + 40% 파트너 안내. */
-      c.adsAllowed = c.free;   /* 무료 책은 상단 노출형 광고 포함 모드 */
+      /* 2026-12-19 최우선 지시 — 무료 미리보기 리더(잠금 전)도 맨 위에 노출 광고 + 피클 초대 배너를 띄운다.
+         유료 코드로 잠금 해제한 '광고 없음' 리더일 때만 placeAdSlot·mountPickleTop 이 상단 광고·피클을 거둔다. */
+      c.adsAllowed = true;
       c.affAllowed = true;
       return c;
     }
@@ -464,7 +467,33 @@
     "@media (max-width:520px){.mz-ad.mz-ad--top{padding:8px 12px}.mz-pickle{padding:11px 12px}.mz-aff.mz-aff{padding:11px 12px}.mz-partner{padding:11px 12px}}",
     /* 유료 리더 끝 블록(.mz-endnote) 안에서는 기존 간격 유지 */
     ".mz-endnote .mz-aff{margin:0 0 12px}",
-    ".mz-endnote .mz-partner{margin:0}"
+    ".mz-endnote .mz-partner{margin:0}",
+    /* ===== 2026-12-19 최우선 — 어디든 최상단 '노출광고 + 피클'을 크게 · 중간중간에도 같은 2종을 반복 ===== */
+    ".mz-pickle-top>.mz-pickle{padding:15px 18px;border:2px solid #5B8FE6;border-radius:14px;background:linear-gradient(180deg,#EDF4FF 0%,#D8E8FF 100%);box-shadow:0 6px 22px rgba(47,111,224,.20)}",
+    ".mz-pickle-top>.mz-pickle .mz-pickle__t{font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:#17305C}",
+    ".mz-pickle-top>.mz-pickle a.mz-pickle__cta{font-size:14px;padding:8px 20px;box-shadow:0 3px 12px rgba(47,111,224,.30)}",
+    "body.dark .mz-pickle-top>.mz-pickle,[data-theme='dark'] .mz-pickle-top>.mz-pickle{background:linear-gradient(180deg,rgba(47,111,224,.32),rgba(47,111,224,.15));border-color:#7FAEF5}",
+    "body.dark .mz-pickle-top>.mz-pickle .mz-pickle__t,[data-theme='dark'] .mz-pickle-top>.mz-pickle .mz-pickle__t{color:#DCE8FF}",
+    "@media (max-width:520px){.mz-pickle-top>.mz-pickle{padding:12px 13px;gap:7px 10px}.mz-pickle-top>.mz-pickle .mz-pickle__t{font-size:13.5px}.mz-pickle-top>.mz-pickle a.mz-pickle__cta{font-size:13px;padding:7px 14px}}",
+    ".mz-midblock{max-width:970px;width:100%;margin:26px auto 8px;box-sizing:border-box}",
+    ".mz-midblock--grid{grid-column:1/-1;max-width:none;width:100%;margin:4px 0 2px}",
+    ".mz-midblock--product{margin:28px auto 12px}",
+    ".mz-midblock__ad.mz-ad.mz-ad--top{max-width:none;width:100%;margin:0 0 10px}",
+    ".mz-midblock .mz-pickle,.mz-midblock__ad+.mz-pickle-slot .mz-pickle{max-width:none;width:100%;margin:0;padding:14px 16px;border:2px solid #5B8FE6;border-radius:14px;background:linear-gradient(180deg,#EDF4FF 0%,#D8E8FF 100%);box-shadow:0 6px 22px rgba(47,111,224,.18)}",
+    ".mz-midblock .mz-pickle .mz-pickle__t{font-size:15px;font-weight:900;color:#17305C}",
+    ".mz-midblock .mz-pickle a.mz-pickle__cta{font-size:13.5px;padding:8px 18px}",
+    ".mz-midblock__ad[data-mz-state='collapsed']+.mz-pickle-slot .mz-pickle{margin-top:0}",
+    "body.dark .mz-midblock .mz-pickle,[data-theme='dark'] .mz-midblock .mz-pickle{background:linear-gradient(180deg,rgba(47,111,224,.30),rgba(47,111,224,.14));border-color:#7FAEF5}",
+    "body.dark .mz-midblock .mz-pickle .mz-pickle__t,[data-theme='dark'] .mz-midblock .mz-pickle .mz-pickle__t{color:#DCE8FF}",
+    "@media (max-width:520px){.mz-midblock{margin:20px auto 6px}.mz-midblock .mz-pickle{padding:12px 13px}.mz-midblock .mz-pickle .mz-pickle__t{font-size:13.5px}.mz-midblock .mz-pickle a.mz-pickle__cta{font-size:13px;padding:7px 14px}}",
+    /* 잠금 창(모달 · 인라인 게이트) 안 피클 무료 시작 1줄 (KO·EN·JA, ZH 미표시) */
+    ".mz-gate__pickle{margin:0 0 10px}",
+    ".mz-gate__pickle .mz-pickle{max-width:none;width:100%;margin:0;padding:9px 12px;gap:6px 10px;font-size:12.5px;border-width:1.5px;box-shadow:none}",
+    ".mz-gate__pickle .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
+    ".mz-gate__pickle .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}",
+    ".mz-gate-inline .mz-pickle{max-width:none;width:100%;margin:12px 0 0;padding:9px 12px;gap:6px 10px;font-size:12.5px;border-width:1.5px;box-shadow:none}",
+    ".mz-gate-inline .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
+    ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -521,21 +550,21 @@
     }
 
     if (C.page === "read") {
-      if (C.free) {
-        /* 무료 책 리더: 상단 노출형 1개(전체 공개 · 무료 · 광고 포함) */
-        var fnode = null;
-        nodes.forEach(function (n) {
-          if (!fnode) { fnode = n; n.setAttribute("data-mz-ad", "top-slim"); }
-          else if (n.parentNode) n.parentNode.removeChild(n);
-        });
-        if (!fnode) { fnode = document.createElement("div"); fnode.setAttribute("data-mz-ad", "top-slim"); }
-        var fmain = document.querySelector("main") || document.body;
-        fmain.insertBefore(fnode, fmain.firstChild);
-        return fnode;
+      /* 상시 무료 · 무료 미리보기(잠금 전) · 열람권(광고 포함) 리더 = 맨 위에 상단 노출형 1개.
+         유료 코드로 잠금 해제한 리더(광고 없음)는 상단 광고를 두지 않는다. */
+      if (!C.free && isUnlocked()) {
+        nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
+        return null;
       }
-      /* 유료 웹 리더: 본문 상단 노출형 배너 없음 — 맨 마지막 부록/끝 한 곳에만 */
-      nodes.forEach(function (n) { n.parentNode && n.parentNode.removeChild(n); });
-      return null;
+      var fnode = null;
+      nodes.forEach(function (n) {
+        if (!fnode) { fnode = n; n.setAttribute("data-mz-ad", "top-slim"); }
+        else if (n.parentNode) n.parentNode.removeChild(n);
+      });
+      if (!fnode) { fnode = document.createElement("div"); fnode.setAttribute("data-mz-ad", "top-slim"); }
+      var fmain = document.querySelector("main") || document.body;
+      fmain.insertBefore(fnode, fmain.firstChild);
+      return fnode;
     }
 
     if (C.page === "tool") {
@@ -675,6 +704,135 @@
     box.innerHTML = '🤝 <a href="' + url + '" target="_blank" rel="noopener">' + tx + ' →</a>';
     return box;
   }
+
+  /* ---------- 2c. 중간 노출광고 + 피클 초대 배너 (2026-12-19 최우선 강화) ----------
+     · 스토어 카탈로그: 상품 그리드 중간(카테고리 사이) · 하단 40% 파트너/제휴 묶음 바로 위 · #partner 섹션 바로 위
+     · 상품 상세: 본문 중간(목차/상세 표 앞)
+     어디서든 40% 파트너보다 '노출 광고 + 피클 초대 배너(KO·EN·JA)'가 먼저·더 크게 보이게 한다. ZH 는 피클 0건(광고 슬롯만). */
+  function mountMidAd(host) {
+    if (!host) return;
+    while (host.firstChild) host.removeChild(host.firstChild);
+    host.className = "mz-ad mz-ad--slim mz-ad--top mz-midblock__ad";
+    host.setAttribute("data-mz-mid-ad", "1");
+    host.removeAttribute("style");
+    host.setAttribute("data-mz-state", "loading");
+    var cfg = M.adsense || {};
+    var client = (cfg.client || "").trim();
+    var slots = cfg.slots || {};
+    var slot = (slots["top-slim"] || slots["in-article"] || "").trim();
+    if (!C.adsAllowed || !/^ca-pub-\d+$/.test(client) || !slot) {
+      host.style.display = "none"; host.setAttribute("data-mz-state", "collapsed"); return;
+    }
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client), { crossorigin: "anonymous" });
+    }
+    var lbl = document.createElement("span");
+    lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+    lbl.textContent = lmap[C.lang] || "AD";
+    host.appendChild(lbl);
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", client);
+    ins.setAttribute("data-ad-slot", slot);
+    ins.setAttribute("data-ad-format", "horizontal");
+    host.appendChild(ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    (function (h, ad) {
+      var closed = false;
+      function collapse() { if (closed) return; closed = true; h.style.display = "none"; h.setAttribute("data-mz-state", "collapsed"); }
+      function check() { var st = ad.getAttribute("data-ad-status"); if (st === "unfilled") collapse(); else if (st === "filled") h.setAttribute("data-mz-state", "filled"); }
+      if (window.MutationObserver) {
+        new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
+      }
+      setTimeout(function () {
+        check();
+        if (closed) return;
+        if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
+        else h.setAttribute("data-mz-state", "filled");
+      }, 4000);
+    })(host, ins);
+  }
+  function makeMidBlock(kind) {
+    var box = text("div", "mz-midblock" + (kind ? " mz-midblock--" + kind : ""));
+    box.setAttribute("data-mz-midblock", kind || "1");
+    var ad = document.createElement("div");
+    box.appendChild(ad);
+    mountMidAd(ad);
+    var pSlot = document.createElement("div");
+    pSlot.className = "mz-pickle-slot";
+    pSlot.setAttribute("data-mz-pickle-slot", "1");
+    box.appendChild(pSlot);
+    fillPickleSlot(pSlot, pageLang());
+    return box;
+  }
+  function isStoreCatalogPage() {
+    return C.page === "list" && /^\/store(?:\/(?:ko|en|ja|zh))?\/?(?:index\.html)?$/.test(path);
+  }
+  /* 스토어 카탈로그 중간(카테고리 사이) — 상품 그리드 안에 노출광고 + 피클 블록을 꽂는다.
+     루트 /store/ 는 app.js 가 탭·언어 전환마다 #grid 를 다시 그리므로 MutationObserver 로 다시 꽂는다. */
+  function mountCatalogMid() {
+    var grid = document.getElementById("catalogGrid") || document.getElementById("grid");
+    if (!grid) return;
+    function insert() {
+      if (grid.querySelector('[data-mz-midblock="grid"]')) return;
+      var cards = [].slice.call(grid.children).filter(function (c) { return c.tagName === "A" && c.classList.contains("card"); });
+      if (cards.length < 3) return;
+      var block = makeMidBlock("grid");
+      var anchor = cards[Math.min(cards.length - 1, 11)];   /* 12번째 카드 바로 뒤 = 카테고리 사이 */
+      grid.insertBefore(block, anchor.nextSibling);
+    }
+    insert();
+    if (window.MutationObserver && grid.id === "grid") {
+      var mo = new MutationObserver(function () { if (!grid.querySelector('[data-mz-midblock="grid"]')) insert(); });
+      mo.observe(grid, { childList: true });
+    }
+  }
+  /* 하단 40% 파트너 묶음(.mz-affwrap = 하단 추천 도구 + 40% 파트너 링크) 바로 위 · #partner 섹션 바로 위 */
+  function mountPrePartner() {
+    var partner = document.getElementById("partner");
+    var affwrap = document.querySelector("main .mz-affwrap") || document.querySelector(".mz-affwrap");
+    function before(el, kind) {
+      if (!el || !el.parentNode) return;
+      if (document.querySelector('[data-mz-midblock="' + kind + '"]')) return;
+      el.parentNode.insertBefore(makeMidBlock(kind), el);
+    }
+    if (affwrap && partner) {
+      /* 문서에서 먼저 나오는 쪽(하단 파트너 묶음) 바로 위에 꽂는다 — 40% 파트너보다 노출광고·피클이 먼저 보이게 */
+      var affFirst = !!(affwrap.compareDocumentPosition(partner) & 4);   /* DOCUMENT_POSITION_FOLLOWING */
+      if (affFirst) before(affwrap, "preaff");
+      else before(partner, "prepartner");
+      return;
+    }
+    if (affwrap) { before(affwrap, "preaff"); return; }
+    if (partner) before(partner, "prepartner");
+  }
+  /* 상품 상세 — 본문 중간(목차/상세 표 앞)에 노출광고 + 피클 초대 배너 */
+  function mountProductMid() {
+    if (document.querySelector('[data-mz-midblock="product"]')) return;
+    var body = document.querySelector(".pdone__body");
+    if (!body) return;
+    var secs = [].slice.call(body.querySelectorAll(".section"));
+    if (!secs.length) return;
+    var anchor = null;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].querySelector("table.t, table.n")) { anchor = secs[i]; break; }   /* 목차/상세 표가 있는 섹션 앞 */
+    }
+    if (!anchor) anchor = secs[Math.min(1, secs.length - 1)];
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(makeMidBlock("product"), anchor);
+  }
+  function mountMidBlocks() {
+    if (isStoreCatalogPage()) { mountCatalogMid(); mountPrePartner(); return; }
+    if (C.page === "product") { mountProductMid(); return; }
+  }
+  /* 유료 코드 해독(광고 없음 리더) — 미리보기 때 맨 위에 얹은 노출광고·피클 초대 배너를 거둔다 */
+  function retractReaderTopAds() {
+    if (C.page !== "read" || C.free) return;
+    [].forEach.call(document.querySelectorAll('[data-mz-ad="top-slim"], [data-mz-pickle-top="1"]'), function (el) {
+      el.parentNode && el.parentNode.removeChild(el);
+    });
+  }
   function isTrialPath() {
     var p = path;
     try { p = decodeURIComponent(path); } catch (e) {}
@@ -686,19 +844,27 @@
   }
   function isFreeIndex() { return /^\/store\/free\/(?:index\.html)?$/.test(path); }
 
-  /* 상단: 노출형 광고 바로 밑에 피클 초대 배너, 그 아래에 무료 체험 안내(해당 페이지) */
+  /* 상단: 노출형 광고 바로 밑에 피클 초대 배너, 그 아래에 무료 체험 안내(해당 페이지)
+     2026-12-19 최우선 지시 — 'read && !free' 예외 제거: 무료 미리보기 만화·전자책 리더 맨 위에도
+     (1화/본문 시작 직전) 노출 광고 + 피클 초대 배너를 제일 먼저 크게 띄운다. 유료 해독(광고 없음)만 제외. */
   function mountPickleTop() {
-    if ((C.page === "read" && !C.free) || C.page === "other" || C.page === "members") return;
+    if (C.page === "other" || C.page === "members") return;
     if (!C.adsAllowed) return;
+    if (C.page === "read" && !C.free && isUnlocked()) return;   /* 유료 해독 = 광고 없음 */
+    /* 다시 불릴 때(회원 열람권 해제 등) 이전 상단 피클 슬롯은 정리해 중복을 막는다 */
+    [].forEach.call(document.querySelectorAll('[data-mz-pickle-top="1"]'), function (s) { s.parentNode && s.parentNode.removeChild(s); });
     var ad = document.querySelector('[data-mz-ad="top-slim"]');
-    if (!ad || !ad.parentNode) return;
+    var strip = document.querySelector(".mz-topstrip");
 
     var pSlot = document.createElement("div");
-    pSlot.className = "mz-pickle-slot"; pSlot.setAttribute("data-mz-pickle-slot", "1");
-    var strip = ad.closest ? ad.closest(".mz-topstrip") : null;
-    /* 목록 페이지: 광고와 같은 .wrap(같은 폭) 안에 바로 붙여 넣어 두 카드를 한 장처럼 맞춘다 */
-    if (strip && strip.contains(ad)) strip.appendChild(pSlot);
-    else ad.parentNode.insertBefore(pSlot, ad.nextSibling);
+    pSlot.className = "mz-pickle-slot mz-pickle-top";
+    pSlot.setAttribute("data-mz-pickle-slot", "1");
+    pSlot.setAttribute("data-mz-pickle-top", "1");
+    /* 목록 페이지: 광고와 같은 .wrap(같은 폭) 안에 바로 붙여 넣어 두 카드를 한 장처럼 맞춘다.
+       광고 자리가 없거나(승인 전 접힘·제거) 접혀도 피클 배너는 페이지 맨 위에 반드시 남는다. */
+    if (strip && (!ad || strip.contains(ad))) strip.appendChild(pSlot);
+    else if (ad && ad.parentNode) ad.parentNode.insertBefore(pSlot, ad.nextSibling);
+    else insertTopFallback(pSlot);
     fillPickleSlot(pSlot, pageLang());
     syncPicklePair(pSlot);
 
@@ -721,6 +887,9 @@
     var l = pageLang();
     [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); syncPicklePair(s); });
     [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
+    /* ZH 로 바뀌면 피클 배너는 DOM 에서 완전히 빠지고(위 fillPickleSlot), 중간 광고 라벨 언어도 바꾼다 */
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+    [].forEach.call(document.querySelectorAll("[data-mz-mid-ad] .mz-ad__label"), function (el) { el.textContent = lmap[l] || "AD"; });
     if (C.lang !== l) {
       C.lang = l;
       var oldBar = document.querySelector(".mz-share");
@@ -1273,6 +1442,7 @@
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<p class="mz-gate__note"></p>' +
       '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
+      '<div class="mz-gate__pickle" id="mz-gate-pickle" data-mz-gate-pickle="1"></div>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
@@ -1302,6 +1472,15 @@
     g.querySelector(".mz-gate__note").textContent = t.note;
     var passEl = g.querySelector(".mz-gate__pass");
     if (passEl) { passEl.href = PASS_URL; passEl.textContent = t.pass; }
+    /* 잠금 창 안 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 는 pickleBoxFor 가 null → 0건) */
+    var gpk = g.querySelector("#mz-gate-pickle");
+    if (gpk) {
+      while (gpk.firstChild) gpk.removeChild(gpk.firstChild);
+      if (shareLang() !== "zh") {
+        var gpb = pickleBoxFor(shareLang());
+        if (gpb) gpk.appendChild(gpb);
+      }
+    }
     var store = g.querySelector(".mz-gate__store");
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
@@ -1399,6 +1578,7 @@
     [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
     /* 무료 미리보기 구간 광고는 잠금 해제(유료 완독) 시 즉시 제거 — 광고 없는 유료 리더 유지 */
     [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+    retractReaderTopAds();   /* 미리보기 맨 위 노출광고·피클 초대 배너도 거둔다 */
     if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
     if (GATE.onUnlock) { try { GATE.onUnlock(); } catch (e) {} }
@@ -1542,6 +1722,11 @@
     invBtn.textContent = ivt.t + " " + ivt.s;
     invBtn.addEventListener("click", function () { openGate(); });
     box.appendChild(invBtn);
+    /* 인라인 잠금 창 안에도 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 0건) */
+    if (shareLang() !== "zh") {
+      var ipb = pickleBoxFor(shareLang());
+      if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
+    }
     return box;
   }
 
@@ -2248,7 +2433,11 @@
     }
     GATE.active = true;
     GATE.initY = window.scrollY || 0;
-    if (isUnlocked()) { GATE.unlocked = true; bindGateDom(); loadCheckout(); return; }
+    if (C.page === "read" && isUnlocked()) {
+      /* ?unlock=KORENART2027 · ?vip=1 로 이미 해독된 리더 — mountAds·mountPickleTop 이 그린 상단 광고·피클을 거둔다 */
+      if (!C.free) retractReaderTopAds();
+      GATE.unlocked = true; bindGateDom(); loadCheckout(); return;
+    }
 
     bindGateDom();
     loadCheckout(function () { fillGateDom(); if (GATE.modalOpen) fillGateDom(); });
@@ -2264,6 +2453,11 @@
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
+      /* ?unlock=KORENART2027 · ?vip=1 — mountAds 전에 먼저 해독을 저장해, 유료 해독 리더에 상단 광고를 잠깐이라도 만들지 않는다 */
+      if (C.page === "read" && !isUnlocked()) {
+        var q0 = qs.get("unlock"), vip0 = qs.get("vip");
+        if ((q0 && UNLOCK_CODES.indexOf(String(q0).trim().toUpperCase()) >= 0) || vip0 === "1") saveUnlock();
+      }
       if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
       mountAds();
@@ -2271,6 +2465,7 @@
       mountReaderFlag();
       watchLang();
       mountAff();
+      mountMidBlocks();
       mountShare();
       initGate();
       initFreeBookAds();

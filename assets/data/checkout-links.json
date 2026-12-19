@@ -2078,6 +2078,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "us-probono-majority-shareholder": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3815,6 +3824,14 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/kr-janitor-creditor-chairman.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "us-probono-majority-shareholder": {
+   "slug": "us-probono-majority-shareholder",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/us-probono-majority-shareholder.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }

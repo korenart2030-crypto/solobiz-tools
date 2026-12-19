@@ -894,6 +894,70 @@
     });
   }
 
+  /* ------------------------------------------------ 히어로 바로 아래 1줄 이메일 무료 등록 폼 (store/{ko,en,ja,zh}/ 홈)
+     이메일 입력칸 + 무료 쿠폰 받기 버튼 — 기존 member.js 가입 API(signup)를 그대로 호출한다.
+     다른 언어는 각 페이지의 정적 문구를 쓰고, 동의 안내 문구의 링크는 기존 개인정보처리방침 모달로 연결한다. */
+  function doHeroSignup(form) {
+    var lang = currentLang();
+    var ui = UI(lang);
+    var input = form.querySelector("input[type=email]");
+    var msg = form.querySelector("[data-km-msg]");
+    var btn = form.querySelector("button[type=submit]");
+    var email = ((input && input.value) || "").trim();
+    var busy = false;
+    function say(t, tone) {
+      if (!msg) return;
+      msg.innerHTML = "";
+      if (!t) { msg.removeAttribute("data-km-tone"); return; }
+      msg.setAttribute("data-km-tone", tone || "err");
+      msg.appendChild(document.createTextNode(t));
+    }
+    if (busy) return;
+    say("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      say(x("need_email", lang), "err");
+      if (input) { input.setAttribute("aria-invalid", "true"); try { input.focus(); } catch (e) {} }
+      return;
+    }
+    if (input) input.removeAttribute("aria-invalid");
+    if (!hasApi()) { openModal("signup", { email: email, lang: lang, ref: getRef() }); return; }
+    var interests = (D.interests && D.interests.length) ? D.interests.slice() : ["money"];
+    var payload = { email: email, lang: lang, interests: interests, consent_newsletter: true, consent_privacy: true };
+    var ref = getRef();
+    if (ref) payload.referred_by = ref;
+    busy = true;
+    if (btn) btn.disabled = true;
+    form.setAttribute("data-km-busy", "1");
+    apiPost("signup", payload).then(function (data) {
+      busy = false;
+      if (btn) btn.disabled = false;
+      form.removeAttribute("data-km-busy");
+      if (data && data.token) setSession(data.token, data.member);
+      lsDel(K.ref);
+      var m = (data && data.member) || {};
+      say(ui.signup_done_title || "OK", "ok");
+      if (m.referral_code && msg) {
+        var code = document.createElement("span");
+        code.textContent = " 🎟️ " + m.referral_code;
+        msg.appendChild(code);
+      }
+      if (input) input.value = "";
+      /* 가입 완료 창 — 쿠폰·추천 코드·추천 링크 안내 (기존 완료 모달) */
+      openModal("done", { lang: lang, slug: "", bookTitle: "", email: email, signupData: data || {} });
+    }).catch(function (e) {
+      busy = false;
+      if (btn) btn.disabled = false;
+      form.removeAttribute("data-km-busy");
+      say(errText(e, lang), "err");
+      if (e && e.code === "EMAIL_EXISTS" && msg) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "km-link"; b.setAttribute("data-km-act", "find"); b.setAttribute("data-km-email", email);
+        b.textContent = UI(lang).magic_cta || "";
+        msg.appendChild(b);
+      }
+    });
+  }
+
   function doFindSubmit(inline) {
     var lang = modalLang();
     var emailInput = inline ? $("#km-mp-find-email") : $("#km-find-email");
@@ -1318,7 +1382,7 @@
       h += '<p class="km-lede">' + esc(bannerFor(lang)) + "</p>";
       h += viewFindInline(lang);
       h += '<section class="km-mcard"><p class="km-sub">' + esc(ui.signup_subtitle || "") + "</p>" +
-        '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="signup">' + esc(ui.signup_cta || "") + "</button></section>";
+        '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="signup">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button></section>";
       root.innerHTML = h;
       return;
     }
@@ -1544,6 +1608,10 @@
     var pi = pathInfo();
     ensureOverlay();
     document.addEventListener("click", onClick);
+    document.addEventListener("submit", function (e) {
+      var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form") : null;
+      if (f) { e.preventDefault(); doHeroSignup(f); }
+    });
 
     if (pi.type === "member") {
       bootMemberPage();
