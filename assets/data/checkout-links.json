@@ -1952,6 +1952,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "jp-shadow-bank-heiress": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3577,6 +3586,14 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/kr-contract-atelier-ceo.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "jp-shadow-bank-heiress": {
+   "slug": "jp-shadow-bank-heiress",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-shadow-bank-heiress.html",
+   "price": "¥300",
    "in_store": true
   }
  }
