@@ -1808,6 +1808,15 @@
    "en": null,
    "ja": "https://solobiztools.booth.pm/",
    "zh": null
+  },
+  "tw-reborn-heiress-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3305,6 +3314,14 @@
    "url": "https://solobiztools.booth.pm/",
    "store": "https://korenart.kr/store/p/ja/jp-villainess-awake.html",
    "price": "¥300",
+   "in_store": true
+  },
+  "tw-reborn-heiress-zh": {
+   "slug": "tw-reborn-heiress-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-reborn-heiress-zh.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
