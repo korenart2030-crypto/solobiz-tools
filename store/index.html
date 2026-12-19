@@ -5,22 +5,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* 2026-12-19 — 기기에 설정된 언어에 맞는 '원어민 전용 스토어'(/store/ko/·/en/·/ja/·/zh/)로 바로 보냅니다.
+/* 2026-12-20 — 기기에 설정된 언어에 맞는 '원어민 전용 스토어'(/store/ko/·/en/·/ja/·/zh/)로 곧바로 보냅니다.
    · /store/ 또는 /store/index.html 첫 진입에만 동작합니다(언어별 페이지에서는 절대 다시 돌지 않음 → 무한 루프 0).
-   · ?lang= 로 언어를 직접 지정했거나, 수동 우회 플래그(?stay=1 · ?noredirect=1 · ?manual=1), 검색(?q=), 상품 딥링크(#/p/…),
-     봇·크롤러·링크 미리보기 수집기는 그대로 두고 이 페이지(app.js)에서 처리합니다. */
+   · ?lang=ko|en|ja|zh 로 언어를 직접 지정하면 곧바로 /store/{lang}/ 로 보냅니다(구버전 JS 번역 페이지에 머물지 않음).
+   · 수동 우회 플래그(?stay=1 · ?noredirect=1 · ?manual=1), 검색(?q=), 상품 딥링크(#/p/…), 봇·크롤러·링크 미리보기 수집기는 그대로 둡니다.
+   · 기기 언어(navigator.languages·navigator.language) → 없으면 시간대 보조 판정(서울=ko·도쿄=ja·타이베이/홍콩=zh) → 기본 en */
 (function () {
   try {
     var loc = window.location;
     if (!/^\/store\/(?:index\.html)?$/.test(loc.pathname)) return;
     var qs = new URLSearchParams(loc.search);
-    if (qs.has("lang")) return;
     if (qs.get("stay") === "1" || qs.get("noredirect") === "1" || qs.get("manual") === "1") return;
-    if (qs.get("q")) return;
-    if (/^#\/p\//.test(loc.hash)) return;
     var ua = navigator.userAgent || "";
     if (/(googlebot|adsbot|mediapartners|google-inspectiontool|bingbot|bingpreview|msnbot|yandex|duckduckbot|baiduspider|sogou|exabot|facebot|facebookexternalhit|twitterbot|slackbot|slack-imgproxy|discordbot|telegrambot|whatsapp|skypeuripreview|linkedinbot|pinterest|embedly|quora link preview|vkshare|w3c_validator|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dataforseo|screaming frog|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww-perl|httpclient|scrapy|(^|[^a-z])(bot|crawler|spider)([^a-z]|$))/i.test(ua)) return;
     var target = null;
+    var lp = String(qs.get("lang") || "").toLowerCase().replace(/_/g, "-");
+    if (lp) {
+      if (lp === "ko" || lp === "kr" || lp.indexOf("ko-") === 0) target = "ko";
+      else if (lp === "ja" || lp === "jp" || lp.indexOf("ja-") === 0) target = "ja";
+      else if (lp === "zh" || lp.indexOf("zh-") === 0) target = (lp === "zh" || lp.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(lp)) ? "zh" : "en";
+      else if (lp === "en" || lp.indexOf("en-") === 0) target = "en";
+    }
+    if (target) { loc.replace("/store/" + target + "/" + (loc.hash || "")); return; }
+    if (qs.get("q")) return;
+    if (/^#\/p\//.test(loc.hash)) return;
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < list.length && !target; i++) {
       var l = String(list[i] || "").toLowerCase().replace(/_/g, "-");
@@ -32,6 +40,13 @@
         if (l === "zh" || l.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(l)) target = "zh";
       }
       else if (l === "en" || l.indexOf("en-") === 0) target = "en";
+    }
+    if (!target) {
+      var tz = "";
+      try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ""); } catch (e) {}
+      if (tz === "Asia/Seoul") target = "ko";
+      else if (tz === "Asia/Tokyo") target = "ja";
+      else if (tz === "Asia/Taipei" || tz === "Asia/Hong_Kong") target = "zh";
     }
     if (!target) target = "en";
     loc.replace("/store/" + target + "/" + (loc.hash || ""));
