@@ -199,7 +199,7 @@
       ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 실전 모의고사 세트", "s": "도표·도해 200개 + 패러프레이징 100쌍 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 실전 모의고사 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
     },
     'Free-NCS-2027-CBT15': {
-      ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 실전 모의고사 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 실전 모의고사 + 5초 공식 30 + 문항별 해설", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},
+      ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 실전 모의고사 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 실전 모의고사 + 5초 공식 30 — 정식 교재급 핵심총정리 36화면(도표·도해 202개·저장형 체크리스트 37박스·계산·공식 카드 34개·60문항 해설)", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},
     },
     'Free-FireElec-2027-CBT15': {
       ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 실전 모의고사 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 실전 모의고사 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
@@ -211,7 +211,7 @@
       ko: {"t": "2027 위험물산업기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "3과목 60문항·90분 시험을 과목당 40퍼센트 과락(8문항)으로 자동 판정하는 핵심총정리 64쪽 + 큰글씨판 133쪽 + 반응형 HTML 책 뷰어 + EPUB 3.0 + 실전 모의고사 60문항 세트 (PC·태블릿·모바일 반응형 최적화)", "w": "정가 ₩14,000", "n": "₩4,900", "d": "65", "u": "https://korenart.kr/store/p/ko/cert-hazmat-ind-eng.html", "b": "https://litt.ly/solobiztools/sale/MjaSUWj"},
     },
     'Free-SocialWorker1-2027-CBT15': {
-      ko: {"t": "2027 사회복지사 1급 핵심총정리 + 실전 모의고사 100문항", "s": "3과목 8영역 200문항·1문항 1점 시험을 교시별 40퍼센트 과락(10·16·15문항)으로 자동 판정하는 핵심총정리 60쪽 + 학자·이론 43인 + 함정 30 + 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-social-worker-lv1.html", "b": "https://litt.ly/solobiztools/sale/vj9PKcE"},
+      ko: {"t": "2027 사회복지사 1급 핵심총정리 + 실전 모의고사 100문항", "s": "3과목 8영역 200문항·1문항 1점 시험을 교시별 40퍼센트 과락(10·16·15문항)으로 자동 판정하는 정식 교재급 핵심총정리 41화면(도표·도해 225개·저장형 체크리스트 42박스·계산·공식 카드 46개·100문항 해설) + 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-social-worker-lv1.html", "b": "https://litt.ly/solobiztools/sale/vj9PKcE"},
     },
     'Free-AWS-AIF-C01-2027-CBT15': {
       en: {"t": "AWS Certified AI Practitioner (AIF-C01) 2027 Study Guide + 90-Question Practice Test", "s": "Exam guide v1.2 (29 Oct 2026): 64-page PDF + EPUB, 30 comparison tables and a 90-question practice test simulator weighted 18/22/25/13/12 to the 20/24/28/14/14 domains, with a 700/1,000 estimate and an automatic wrong-answer notebook", "w": "list US$14.99", "n": "US$4.99", "d": "64", "u": "https://korenart.kr/store/p/en/cert-aws-aif-c01.html", "b": "https://payhip.com/b/V5zX0"},
