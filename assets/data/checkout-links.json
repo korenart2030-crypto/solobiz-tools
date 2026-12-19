@@ -1871,6 +1871,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-original-sage-exile": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3424,6 +3433,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-stolen-patent-direct.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-original-sage-exile": {
+   "slug": "jp-original-sage-exile",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-original-sage-exile.html",
+   "price": "¥300",
    "in_store": true
   }
  }
