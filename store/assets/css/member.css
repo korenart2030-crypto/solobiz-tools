@@ -284,3 +284,9 @@
 .km-share__btn--sms{background:#EAF2FF;color:#123B7A;border-color:#9CB8E8}
 .km-share__btn--sms:hover{background:#123B7A;color:#fff;border-color:#123B7A}
 @media (max-width:400px){.km-ginv .km-gcode b{font-size:22px}}
+
+/* ── 이메일 등록 완료 배너 · 2회 실패 재시도 버튼 (2026-12-20 03:26) ── */
+.km-done-big{margin:0 0 10px;padding:12px 12px;border-radius:12px;background:linear-gradient(180deg,#E7F8EF 0%,#CFF1E1 100%);border:2px solid #0E6B57;color:#0B4A3B;font-size:18px;line-height:1.35;font-weight:900;text-align:center;word-break:keep-all}
+.km-retry__msg{display:block;margin:0 0 8px;font-weight:800}
+.km-retry__btn{display:block;width:100%;margin:0 0 4px;font-size:15px;font-weight:900}
+@media (max-width:400px){.km-done-big{font-size:16px}}

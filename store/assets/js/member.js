@@ -40,7 +40,7 @@
   };
   var REF_TTL_MS = 2 * 60 * 60 * 1000;
 
-  function timeoutMs() { return Math.max(2000, Number(window.KORENART_MEMBER_API_TIMEOUT_MS) || 9000); }
+  function timeoutMs() { return Math.max(2000, Number(window.KORENART_MEMBER_API_TIMEOUT_MS) || 25000); }
   function apiBase() { return String(window.KORENART_MEMBER_API_URL || "").trim(); }
   function hasApi() { return /^https?:\/\//i.test(apiBase()); }
 
@@ -114,6 +114,24 @@
 
   /* ------------------------------------------------ extra copy (4개국어) */
   var X = {
+    done_big: {
+      ko: "✅ 등록 완료! 지금 바로 이메일함을 확인하세요",
+      en: "✅ Sign-up complete! Check your inbox right now",
+      ja: "✅ 登録完了！今すぐ受信箱をご確認ください",
+      zh: "✅ 註冊完成！現在就查看您的電子信箱"
+    },
+    signup_retry_fail: {
+      ko: "⚠️ 아직 등록이 완료되지 않았습니다 — 아래 버튼을 눌러 다시 시도해 주세요",
+      en: "⚠️ Your sign-up is not complete yet — tap the button below to try again",
+      ja: "⚠️ まだ登録が完了していません — 下のボタンを押してもう一度お試しください",
+      zh: "⚠️ 尚未完成註冊 — 請按下方按鈕再試一次"
+    },
+    signup_retry_btn: {
+      ko: "🔄 다시 시도하기",
+      en: "🔄 Try again",
+      ja: "🔄 もう一度試す",
+      zh: "🔄 再試一次"
+    },
     gate_steps: {
       ko: "① 이메일 1초 등록 시 내 초대 코드·링크 즉시 발급 → ② 메신저·문자 버튼으로 전달 → ③ 친구도 1권 + 나도 1권 무료!",
       en: "① Sign up with your email in 1 second → your invite code & link are issued instantly → ② Send them with the messenger · SMS buttons → ③ Your friend gets 1 book + you get 1 book free!",
@@ -401,7 +419,8 @@
     if (code === "NO_API") return x("service_pending", lang);
     if (code === "NETWORK") return x("net_error", lang);
     if (code === "TIMEOUT") return x("timeout_error", lang);
-    if (err && err.message) return String(err.message);
+    if (typeof code === "string" && err && err.message) return String(err.message);
+    if (/aborted/i.test(String((err && err.message) || ""))) return x("timeout_error", lang);
     var table = ERR[lang] || ERR.ko;
     return table[code] || table.SERVER_ERROR;
   }
@@ -482,10 +501,50 @@
         else reject(j.error || { code: "SERVER_ERROR" });
       }).catch(function (err) {
         if (timer) clearTimeout(timer);
-        if (err && err.code) reject(err);
-        else reject({ code: (err && err.name === "AbortError") ? "TIMEOUT" : "NETWORK" });
+        var ename = err && err.name;
+        var emsg = String((err && err.message) || "");
+        if (ename === "AbortError" || ename === "TimeoutError" || /aborted|abort/i.test(emsg)) { reject({ code: "TIMEOUT" }); return; }
+        if (err && typeof err.code === "string" && err.code) reject(err);
+        else reject({ code: "NETWORK" });
       });
     });
+  }
+
+  /* 이메일 무료 등록(signup) — TIMEOUT·NETWORK 이면 즉시 1회 자동 재시도.
+     재시도에서 EMAIL_EXISTS 가 돌아오면(앞 요청이 이미 서버에서 처리됨) resend_magic_link 를 자동 호출해
+     '등록 완료' 화면으로 이어 준다. 두 번 모두 실패하면 호출부가 경고 + [다시 시도하기] 버튼을 보여 준다. */
+  function apiSignupWithRetry(payload) {
+    function once() { return apiPost("signup", payload); }
+    function resend() {
+      var p2 = { email: payload.email, lang: payload.lang };
+      return apiPost("resend_magic_link", p2).catch(function () {
+        return apiPost("request_magic_link", p2).catch(function () { return { sent: true }; });
+      });
+    }
+    return once().catch(function (e) {
+      var code = e && e.code;
+      if (code !== "TIMEOUT" && code !== "NETWORK") throw e;
+      return once().catch(function (e2) {
+        if (e2 && e2.code === "EMAIL_EXISTS") {
+          return resend().then(function (r) { return { resent: true, email: payload.email, resendResult: r || {} }; });
+        }
+        throw e2;
+      });
+    });
+  }
+  /* 2회 모두 실패한 예외 상황 — 경고 문구 + 원클릭 [다시 시도하기] 버튼 */
+  function showSignupRetry(box, lang, retryFn) {
+    if (!box) return;
+    box.innerHTML = "";
+    var m = document.createElement("span");
+    m.className = "km-retry__msg";
+    m.textContent = x("signup_retry_fail", lang);
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "km-su-retry"; b.className = "km-btn km-btn--gold km-retry__btn";
+    b.textContent = x("signup_retry_btn", lang);
+    b.addEventListener("click", function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); retryFn && retryFn(); });
+    box.appendChild(m);
+    box.appendChild(b);
   }
 
   var cbSeq = 0;
@@ -800,7 +859,8 @@
     var data = ctx.signupData || {};
     var m = data.member || state.member || {};
     var email = m.email || ctx.email || (state.member && state.member.email) || "";
-    var html = '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
+    var html = '<div class="km-done-big" role="status" id="km-done-big">' + esc(x("done_big", lang)) + "</div>" +
+      '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
       '<div class="km-coupon-alert km-sent-alert" role="status">📩 <b>' + esc(email) + '</b> — ' + esc(ui.coupon_email_notice || "") + "</div>" +
       '<ol class="km-steps" id="km-signup-steps">' +
         '<li class="km-step"><span class="km-step__n" aria-hidden="true">1</span><span class="km-step__t">' + esc(cx("signup_step1", lang)) + "</span></li>" +
@@ -1010,17 +1070,18 @@
     if (btn) { btn.disabled = true; btn.textContent = UI(modalLang()).submitting || "…"; }
     var payload = { email: email, lang: selLang, interests: interests, consent_newsletter: true, consent_privacy: true };
     if (ref) payload.referred_by = ref;
-    apiPost("signup", payload).then(function (data) {
+    apiSignupWithRetry(payload).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = UI(modalLang()).submit_signup || ""; }
       if (data && data.token) setSession(data.token, data.member);
       lsDel(K.ref);
-      state.modalCtx = { lang: normLang(selLang), slug: state.modalCtx.slug || "", bookTitle: state.modalCtx.bookTitle || "", signupData: data };
+      state.modalCtx = { lang: normLang(selLang), slug: state.modalCtx.slug || "", bookTitle: state.modalCtx.bookTitle || "", email: email, signupData: data };
       state.modalView = "done";
       ensureLegal(normLang(selLang));
       renderModal();
       prepareModalFocus();
     }).catch(function (e) {
       if (btn) { btn.disabled = false; btn.textContent = UI(modalLang()).submit_signup || ""; }
+      if (e && (e.code === "TIMEOUT" || e.code === "NETWORK")) { showSignupRetry(errEl, lang, function () { doSignupSubmit(); }); return; }
       err(errText(e, lang));
       if (e && e.code === "EMAIL_EXISTS") {
         var box = $("#km-su-err");
@@ -1076,7 +1137,7 @@
     busy = true;
     if (btn) btn.disabled = true;
     form.setAttribute("data-km-busy", "1");
-    apiPost("signup", payload).then(function (data) {
+    apiSignupWithRetry(payload).then(function (data) {
       busy = false;
       if (btn) btn.disabled = false;
       form.removeAttribute("data-km-busy");
@@ -1090,6 +1151,7 @@
       busy = false;
       if (btn) btn.disabled = false;
       form.removeAttribute("data-km-busy");
+      if (e && (e.code === "TIMEOUT" || e.code === "NETWORK")) { showSignupRetry(msg, lang, function () { doHeroSignup(form); }); return; }
       say(errText(e, lang), "err");
       if (e && e.code === "EMAIL_EXISTS" && msg) {
         var b = document.createElement("button");

@@ -10,4 +10,4 @@
      "서버 준비 중" 안내가 나옵니다(페이지 깨짐 없음).
    ============================================================ */
 window.KORENART_MEMBER_API_URL = window.KORENART_MEMBER_API_URL || "https://script.google.com/macros/s/AKfycbzodiq5RN1ogbEqMIQO2e9zwS_ag8XuzEzGwnNXuYoGZZF6cYzMY-u7ISQU0FWR4XY0/exec";
-window.KORENART_MEMBER_API_TIMEOUT_MS = window.KORENART_MEMBER_API_TIMEOUT_MS || 9000;
+window.KORENART_MEMBER_API_TIMEOUT_MS = window.KORENART_MEMBER_API_TIMEOUT_MS || 25000;
