@@ -250,3 +250,25 @@
 .km-share-end{max-width:720px;margin:22px auto 16px;padding:16px 14px;border:1.5px solid #E7C99A;border-radius:16px;background:#FFF8E6;text-align:center}
 .km-share-end__t{margin:0 0 10px;font-size:15px;font-weight:900;line-height:1.4;color:#6B4A0B;word-break:keep-all}
 .km-share-end .km-vshare{margin:0;border:0;background:transparent;padding:0}
+
+/* ============================================================
+   2026-12-20 — 잠금 창·회원 페이지 '양쪽 다 1권씩' 혜택 강조 (4개국)
+   ============================================================ */
+.km-both-box{display:block;margin:0 0 12px;padding:11px 12px;border:2px solid #E8590C;border-radius:13px;background:linear-gradient(180deg,#FFF6E5 0%,#FFE7CC 100%);color:#7A3410;text-align:center}
+.km-both-box b{display:block;font-size:14.5px;line-height:1.38;font-weight:900;letter-spacing:-.02em;color:#7A3410;word-break:normal;overflow-wrap:anywhere}
+.km-both-box span{display:block;margin-top:4px;font-size:12.2px;line-height:1.5;font-weight:700;color:#8A4A12;word-break:normal;overflow-wrap:anywhere}
+.km-both-box--card{margin:0 0 12px}
+.km-signup-hero{padding:18px 16px 15px;border:2px solid #E8590C;background:linear-gradient(180deg,#FFF9EC 0%,#FFF4E0 100%)}
+.km-signup-hero h1{margin:0 0 6px;font-size:clamp(21px,3.4vw,28px);color:#141A24}
+.km-signup-hero .km-lede{margin:0 0 12px;color:#7A3410;font-weight:800;font-size:13.4px}
+.km-signup-hero__cta{margin-top:2px}
+.km-signup-hero .km-note{margin:8px 0 0}
+#mz-gate-invite-share .km-gate__sharelabel{width:100%;margin:0 0 2px;text-align:center;font-size:11.6px;line-height:1.4;font-weight:900;color:#8A4A12;word-break:keep-all}
+@media (max-width:400px){
+  .km-both-box{padding:9px 10px}
+  .km-both-box b{font-size:13.2px}
+  .km-both-box span{font-size:11.6px}
+}
+
+/* 390px 좁은 화면에서 일본어·중국어 긴 문장이 keep-all 때문에 가로로 넘치지 않게 */
+.km-mp .km-sub,.km-mp .km-hint,.km-mp .km-note,.km-mp .km-lede,.km-mp .km-title,.km-mp .km-both-box b,.km-mp .km-both-box span{word-break:normal;overflow-wrap:anywhere}

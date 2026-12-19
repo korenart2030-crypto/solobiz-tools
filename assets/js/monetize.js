@@ -17,7 +17,10 @@
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html · 무료 도구/체험판·/store/free/ 에 자동 렌더
    · 미리보기 잠금 : /read/{slug}/index.html 앞 30%(일반) · 웹툰 40% (최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
-       · 잠금 모달(#mz-gate) 최상단 🎁 초대 강조 카드(친구 1명 초대 → 이 책 무료로 끝까지 보기 · 쿠폰 이메일 즉시 발송 · 쿠폰 코드 입력/무료 등록)
+       · 잠금 모달(#mz-gate) 최상단 혜택 강조 카드(2026-12-20 4개국 UI 강화):
+         ① 이메일만 등록하면 지금 이 책 끝까지 무료! (원클릭 무료 링크 즉시 발송) → /store/member/?lang={ko,en,ja,zh} 원클릭 버튼
+         ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩! 이메일 즉시 발송)
+            → 이메일 등록 회원은 잠금 창 안에서 내 초대 링크 원클릭 복사·공유(카톡·LINE·WhatsApp·X), 미등록자는 위 등록 버튼 안내
        · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 맛보기 30% 무료 바로 읽기 버튼(웹툰 40%)
        → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
@@ -411,19 +414,33 @@
     ".mz-gate__row button{flex:0 0 auto;padding:9px 14px;border-radius:9px;border:1px solid #141A24;background:#141A24;",
     "  color:#FFF8E7;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}",
     ".mz-gate__err{min-height:16px;margin:6px 0 0;font-size:11.5px;font-weight:700;color:#B3261E}",
-    /* 🎁 잠금 창 최상단 초대 강조 카드 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
-    ".mz-gate__invite{display:block;margin:0 0 14px;padding:14px 12px 12px;border:2px solid #E8590C;border-radius:14px;background:linear-gradient(180deg,#FFF6E5 0%,#FFE7CC 100%);box-shadow:0 6px 20px rgba(232,89,12,.18);text-align:center}",
-    ".mz-gate__invite-t{margin:0 0 2px;font-size:16.5px;line-height:1.35;font-weight:900;letter-spacing:-.02em;color:#7A3410;word-break:keep-all}",
-    ".mz-gate__invite-s{display:block;font-size:12.5px;font-weight:800;color:#A1500F}",
-    ".mz-gate__invite-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}",
-    ".mz-gate__invite-btn{flex:1 1 140px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:12px 12px;border-radius:12px;border:1.5px solid #12574A;background:#12574A;color:#FFF9E8;font:inherit;font-size:14px;font-weight:900;line-height:1.25;cursor:pointer;text-align:center}",
-    ".mz-gate__invite-btn:hover{filter:brightness(1.08)}",
-    ".mz-gate__invite-btn--coupon{background:#B58420;border-color:#B58420;color:#FFF9E8}",
-    ".mz-gate__invite-btn--signup{background:#12574A;border-color:#12574A;color:#FFF9E8}",
-    ".mz-gate__invite-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0 0}",
+    /* 🎁 잠금 창 최상단 혜택 강조 카드 (2026-12-20 4개국 UI 강화)
+       ① 이메일만 등록하면 지금 이 책 끝까지 무료! (원클릭 무료 링크 즉시 발송) → /store/member/?lang=… 직행 버튼
+       ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩!) → 회원은 초대 링크 원클릭 복사·공유 */
+    ".mz-gate__invite{display:block;margin:0 0 14px;padding:12px 10px 11px;border:2px solid #E8590C;border-radius:16px;background:linear-gradient(180deg,#FFF3DE 0%,#FFE2C0 100%);box-shadow:0 8px 24px rgba(232,89,12,.22);text-align:center}",
+    ".mz-gate__invite-head{margin:0 0 8px;font-size:12.5px;line-height:1.3;font-weight:900;letter-spacing:.01em;color:#9A3D08}",
+    ".mz-gate__offer{display:block;padding:10px 10px 11px;border-radius:13px;background:#FFFDF7;text-align:center}",
+    ".mz-gate__offer+.mz-gate__offer{margin-top:8px}",
+    ".mz-gate__offer--mail{border:2px solid #12574A}",
+    ".mz-gate__offer--friend{border:2px solid #E8590C;background:#FFF7EA}",
+    ".mz-gate__offer-t{margin:0 0 2px;font-size:15.5px;line-height:1.32;font-weight:900;letter-spacing:-.02em;color:#12352C;word-break:keep-all}",
+    ".mz-gate__offer--friend .mz-gate__offer-t{color:#7A3410}",
+    ".mz-gate__offer-s{display:block;margin:0;font-size:12px;line-height:1.4;font-weight:800;color:#356B5B}",
+    ".mz-gate__offer--friend .mz-gate__offer-s{color:#A1500F}",
+    ".mz-gate__invite-btn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px 10px;border-radius:11px;border:1.5px solid #0E4B3F;background:linear-gradient(180deg,#157A66 0%,#0E5C4C 100%);color:#FFF9E8 !important;font:inherit;font-size:14px;font-weight:900;line-height:1.3;cursor:pointer;text-align:center;text-decoration:none !important;box-shadow:0 3px 12px rgba(18,87,74,.28)}",
+    ".mz-gate__invite-btn:hover{filter:brightness(1.07)}",
+    "@media (max-width:400px){.mz-gate__invite-btn{font-size:12.8px;padding:11px 7px;line-height:1.25}.mz-gate__offer{padding:9px 8px 10px}.mz-gate__offer-t{font-size:14.6px}}",
+    ".mz-gate__invite-share{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:8px 0 0}",
+    ".mz-gate__invite-guest{margin:8px 0 0;padding:7px 8px;border-radius:9px;background:#FFEFD6;font-size:11.5px;line-height:1.45;font-weight:800;color:#8A4A12;word-break:keep-all}",
     "body.dark .mz-gate__invite,[data-theme=\"dark\"] .mz-gate__invite{background:linear-gradient(180deg,rgba(232,89,12,.24),rgba(232,89,12,.12));border-color:#FB923C}",
-    "body.dark .mz-gate__invite-t,[data-theme=\"dark\"] .mz-gate__invite-t{color:#FFD9BF}",
-    "body.dark .mz-gate__invite-s,[data-theme=\"dark\"] .mz-gate__invite-s{color:#FFC08A}",
+    "body.dark .mz-gate__invite-head,[data-theme=\"dark\"] .mz-gate__invite-head{color:#FFC08A}",
+    "body.dark .mz-gate__offer,[data-theme=\"dark\"] .mz-gate__offer{background:#1E2633;border-color:#FB923C}",
+    "body.dark .mz-gate__offer--mail,[data-theme=\"dark\"] .mz-gate__offer--mail{border-color:#4FBF9F}",
+    "body.dark .mz-gate__offer-t,[data-theme=\"dark\"] .mz-gate__offer-t{color:#E7F5EF}",
+    "body.dark .mz-gate__offer--friend .mz-gate__offer-t,[data-theme=\"dark\"] .mz-gate__offer--friend .mz-gate__offer-t{color:#FFD9BF}",
+    "body.dark .mz-gate__offer-s,[data-theme=\"dark\"] .mz-gate__offer-s{color:#A8DCC9}",
+    "body.dark .mz-gate__offer--friend .mz-gate__offer-s,[data-theme=\"dark\"] .mz-gate__offer--friend .mz-gate__offer-s{color:#FFC08A}",
+    "body.dark .mz-gate__invite-guest,[data-theme=\"dark\"] .mz-gate__invite-guest{background:rgba(232,89,12,.2);color:#FFD9BF}",
     ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer}",
     "body.dark .mz-gate-inline button.mz-gate-inline__invite,[data-theme=\"dark\"] .mz-gate-inline button.mz-gate-inline__invite{background:rgba(232,89,12,.2);color:#FFD9BF;border-color:#FB923C}",
     /* 📖 상품 상세 상단 '맛보기 30% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
@@ -1357,12 +1374,50 @@
     }
   };
 
-  /* 🎁 잠금 창(#mz-gate) 최상단 초대 강조 카드 문구 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
+  /* 🎁 잠금 창(#mz-gate) 최상단 혜택 강조 카드 문구 (2026-12-20 4개국 UI 강화)
+     ① 이메일만 등록하면 지금 이 책 끝까지 무료! (원클릭 무료 링크 즉시 발송) → /store/member/?lang={ko,en,ja,zh}
+     ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩! 이메일 즉시 발송) */
   var GATE_INVITE_TXT = {
-    ko: { t: "🎁 친구 1명 초대할 때마다 1권씩 계속 추가!", s: "(이메일만 넣으면 바로 1권 무료)", coupon: "🎟️ 쿠폰 입력", signup: "📩 이메일만 넣기" },
-    en: { t: "🎁 Every friend you invite adds 1 more free book!", s: "(Enter your email — 1 free book instantly)", coupon: "🎟️ Enter coupon", signup: "📩 Enter email" },
-    ja: { t: "🎁 友だち1人招待するたびに1冊ずつ追加！", s: "（メールを入れるだけ、すぐ1冊無料）", coupon: "🎟️ クーポンを入力", signup: "📩 メールを入力" },
-    zh: { t: "🎁 每邀請 1 位朋友，就再多 1 本！", s: "（只要填信箱，馬上免費 1 本）", coupon: "🎟️ 輸入優惠券", signup: "📩 填信箱" }
+    ko: {
+      head: "💡 무료로 끝까지 보는 2가지 방법",
+      mailT: "📩 이메일만 등록하면 지금 이 책 끝까지 무료!",
+      mailS: "원클릭 무료 링크 즉시 발송",
+      mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
+      friendT: "🎁 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료!",
+      friendS: "양쪽 다 1권씩! 이메일로 즉시 발송",
+      guest: "↑ 위 등록 버튼으로 이메일을 등록하면 내 초대 링크가 여기에 바로 나타나요",
+      inline: "📩 이메일만 넣으면 끝까지 무료 + 🎁 친구 초대하면 양쪽 다 1권씩!"
+    },
+    en: {
+      head: "💡 Two ways to read it free to the end",
+      mailT: "📩 Just enter your email — read this whole book free!",
+      mailS: "One-click free link emailed instantly",
+      mailBtn: "📩 Enter email & read this book free →",
+      friendT: "🎁 Invite 1 friend: your friend gets 1 free book on sign-up + you get 1 free book!",
+      friendS: "1 book each! Emailed instantly to both",
+      guest: "↑ Sign up with your email using the button above — your invite link will appear right here",
+      inline: "📩 Email = free to the end + 🎁 Invite a friend: 1 book each!"
+    },
+    ja: {
+      head: "💡 無料で最後まで読む2つの方法",
+      mailT: "📩 メールアドレスを登録するだけで、この本が最後まで無料！",
+      mailS: "ワンクリック無料リンクをすぐにメールで送信",
+      mailBtn: "📩 メールを入れてこの本を無料で読む →",
+      friendT: "🎁 友だちを1人招待するたびに、友だちも登録ですぐ1冊無料＋あなたにも1冊無料！",
+      friendS: "お互いに1冊ずつ！すぐにメールで送信",
+      guest: "↑ 上のボタンからメール登録すると、あなたの招待リンクがここにすぐ表示されます",
+      inline: "📩 メールを入れるだけ最後まで無料 ＋ 🎁 友だち招待でお互いに1冊ずつ！"
+    },
+    zh: {
+      head: "💡 免費讀到最後的 2 種方法",
+      mailT: "📩 只要填寫電子郵件，這本書就能免費讀到最後！",
+      mailS: "立即寄送一鍵免費連結到您的信箱",
+      mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
+      friendT: "🎁 每邀請 1 位朋友，朋友註冊即免費 1 本 ＋ 您也免費 1 本！",
+      friendS: "雙方各得 1 本！立即寄到雙方信箱",
+      guest: "↑ 點上方按鈕完成電子郵件註冊後，您的邀請連結會立即顯示在這裡",
+      inline: "📩 只要填信箱就免費讀完 ＋ 🎁 邀請朋友，雙方各 1 本！"
+    }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -1445,12 +1500,18 @@
       '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
       '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
       '<div class="mz-gate__invite" id="mz-gate-invite" data-mz-gate-invite="1">' +
-      '<p class="mz-gate__invite-t"></p>' +
-      '<div class="mz-gate__invite-btns">' +
-      '<button type="button" class="mz-gate__invite-btn mz-gate__invite-btn--coupon" id="mz-gate-invite-coupon" data-km-act="coupon"></button>' +
-      '<button type="button" class="mz-gate__invite-btn mz-gate__invite-btn--signup" id="mz-gate-invite-signup" data-km-act="signup"></button>' +
+      '<p class="mz-gate__invite-head" id="mz-gate-invite-head"></p>' +
+      '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
+      '<p class="mz-gate__offer-t" id="mz-gate-mail-t"></p>' +
+      '<p class="mz-gate__offer-s" id="mz-gate-mail-s"></p>' +
+      '<a class="mz-gate__invite-btn mz-gate__invite-btn--signup mz-gate__email-go" id="mz-gate-email-go" data-mz-gate-email="1" href="#"></a>' +
       '</div>' +
+      '<div class="mz-gate__offer mz-gate__offer--friend" id="mz-gate-offer-friend" data-mz-gate-offer="friend">' +
+      '<p class="mz-gate__offer-t" id="mz-gate-friend-t"></p>' +
+      '<p class="mz-gate__offer-s" id="mz-gate-friend-s"></p>' +
       '<div class="mz-gate__invite-share" id="mz-gate-invite-share"></div>' +
+      '<p class="mz-gate__invite-guest" id="mz-gate-invite-guest"></p>' +
+      '</div>' +
       '</div>' +
       '<div class="mz-gate__badge"></div>' +
       '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
@@ -1506,24 +1567,29 @@
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
-    /* 🎁 최상단 초대 강조 카드 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
+    /* 🎁 최상단 혜택 강조 카드 — ① 이메일만 등록하면 이 책 끝까지 무료(→ /store/member/?lang=…)
+       ② 친구 1명 초대하면 친구도 1권 무료 + 나도 1권 무료 (양쪽 다 1권씩!) — 회원은 초대 링크 원클릭 복사·공유 */
     var inv = g.querySelector("#mz-gate-invite");
     if (inv) {
       var iv = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
-      var it = inv.querySelector(".mz-gate__invite-t");
-      if (it) {
-        while (it.firstChild) it.removeChild(it.firstChild);
-        it.appendChild(document.createTextNode(iv.t + " "));
-        var is = document.createElement("span");
-        is.className = "mz-gate__invite-s";
-        is.textContent = iv.s;
-        it.appendChild(is);
+      var gateLang = shareLang();
+      var put = function (sel, val) { var el = inv.querySelector(sel); if (el) el.textContent = val || ""; };
+      put(".mz-gate__invite-head", iv.head);
+      put("#mz-gate-mail-t", iv.mailT);
+      put("#mz-gate-mail-s", iv.mailS);
+      put("#mz-gate-friend-t", iv.friendT);
+      put("#mz-gate-friend-s", iv.friendS);
+      put("#mz-gate-invite-guest", iv.guest);
+      var mailGo = inv.querySelector("#mz-gate-email-go");
+      if (mailGo) {
+        mailGo.textContent = iv.mailBtn;
+        mailGo.href = "/store/member/?lang=" + gateLang;
       }
-      var slugNow = (info && info.slug) || C.slug || "";
-      var cb = inv.querySelector(".mz-gate__invite-btn--coupon");
-      var sb = inv.querySelector(".mz-gate__invite-btn--signup");
-      if (cb) { cb.textContent = iv.coupon; cb.setAttribute("data-km-act", "coupon"); cb.setAttribute("data-km-slug", slugNow); }
-      if (sb) { sb.textContent = iv.signup; sb.setAttribute("data-km-act", "signup"); sb.setAttribute("data-km-slug", slugNow); }
+      /* 회원 여부에 따라 초대 링크 공유 / 미등록 안내를 바꾼다 — member.js mountGate 가 바로 이어서 갱신 */
+      var invShareReset = inv.querySelector("#mz-gate-invite-share");
+      if (invShareReset) invShareReset.innerHTML = "";
+      var guestReset = inv.querySelector("#mz-gate-invite-guest");
+      if (guestReset) guestReset.style.display = "";
     }
     /* 📩 이메일 무료 등록 · 무료 열람권 쿠폰 (member.js) — 게이트 모달 안에 연결 */
     var mslot = g.querySelector("#mz-gate-member");
@@ -1731,11 +1797,11 @@
     var ub = box.querySelector("button.mz-gate__unlocklink");
     ub.textContent = t.unlockLabel;
     ub.addEventListener("click", function () { openGate(); });
-    /* 인라인 게이트에도 같은 초대 강조 CTA — 누르면 잠금 창(초대 카드)을 연다 */
+    /* 인라인 게이트에도 같은 두 가지 무료 혜택 CTA — 누르면 잠금 창(혜택 카드)을 연다 */
     var ivt = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
     var invBtn = document.createElement("button");
     invBtn.type = "button"; invBtn.className = "mz-gate-inline__invite";
-    invBtn.textContent = ivt.t + " " + ivt.s;
+    invBtn.textContent = ivt.inline || (ivt.mailT + " " + ivt.friendT);
     invBtn.addEventListener("click", function () { openGate(); });
     box.appendChild(invBtn);
     /* 인라인 잠금 창 안에도 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 0건) */
