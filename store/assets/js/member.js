@@ -110,10 +110,10 @@
   /* ------------------------------------------------ extra copy (4개국어) */
   var X = {
     coupon_cta: {
-      ko: "🎟️ 무료 쿠폰 코드 입력 / 이메일 등록으로 무료 받기",
-      en: "🎟️ Enter free coupon code / get it free by email sign-up",
-      ja: "🎟️ 無料クーポンコードを入力 / メール登録で無料で受け取る",
-      zh: "🎟️ 輸入免費優惠券代碼 / 電子郵件註冊免費領取"
+      ko: "🎟️ 무료 쿠폰으로 열기",
+      en: "🎟️ Open with a free coupon",
+      ja: "🎟️ 無料クーポンで開く",
+      zh: "🎟️ 用免費優惠券開啟"
     },
     coupon_title: {
       ko: "🎟️ 무료 쿠폰 코드로 책 열기",
@@ -169,10 +169,10 @@
     coupon_working: { ko: "확인 중…", en: "Checking…", ja: "確認中…", zh: "確認中…" },
     open_book: { ko: "📖 책 열기", en: "📖 Open the book", ja: "📖 本を開く", zh: "📖 開啟書籍" },
     email_signup_instead: {
-      ko: "📩 이메일 등록으로 무료 받기",
-      en: "📩 Get it free by email sign-up",
-      ja: "📩 メール登録で無料で受け取る",
-      zh: "📩 以電子郵件註冊免費領取"
+      ko: "📩 이메일만 넣으면 바로 1권 무료",
+      en: "📩 Enter your email — 1 free book instantly",
+      ja: "📩 メールを入れるだけ、すぐ1冊無料",
+      zh: "📩 只要填信箱，馬上免費 1 本"
     },
     service_pending: {
       ko: "이메일 무료 등록 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.",

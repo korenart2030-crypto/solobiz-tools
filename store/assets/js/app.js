@@ -136,7 +136,7 @@
     if (!raw) return null;
     var l = String(raw).toLowerCase().replace(/_/g, "-");
     if (l === "ko" || l === "kr") return "kr";
-    if (l === "ja" || l === "jp") return "ja";
+    if (l === "ja" || l === "jp") return "jp";
     if (l === "zh" || l === "cn" || l.indexOf("zh-") === 0) return "cn";
     if (l === "en" || l.indexOf("en-") === 0) return "en";
     return null;
@@ -485,22 +485,12 @@
     var price = priceFor(p, lang);
     var priceNote = p.price_note ? pick(p.price_note) : "";
 
-    var buyRows = LANGS.map(function (l) {
-      var b = p.buy[l];
-      if (!b) return null;
-      return { lang: l, store: b.store, url: b.url, price: priceFor(p, l) };
-    }).filter(Boolean);
-    // keep one row per storefront, current language first
-    var seen = {};
-    buyRows = buyRows.filter(function (r) {
-      if (seen[r.store]) return false;
-      seen[r.store] = true;
-      return true;
-    });
-    var currentStore = p.buy[lang] ? p.buy[lang].store : (buyRows[0] && buyRows[0].store);
-    buyRows.sort(function (a, b) {
-      return (b.store === currentStore ? 1 : 0) - (a.store === currentStore ? 1 : 0);
-    });
+    /* 2026-12-19 — 언어별 결제처 원칙: 현재 언어판의 현지 결제처만 표시(타국 결제처 혼입 0) */
+    var buyRows = [];
+    if (hasEdition && p.buy[lang]) {
+      buyRows = [{ lang: lang, store: p.buy[lang].store, url: p.buy[lang].url, price: priceFor(p, lang) }];
+    }
+    var currentStore = buyRows[0] ? buyRows[0].store : null;
 
     var buyHtml = buyRows.map(function (r, i) {
       return '<a class="buylink' + (i === 0 ? " buylink--main" : "") + '" target="_blank" rel="noopener" href="' +

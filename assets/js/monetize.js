@@ -13,9 +13,9 @@
        · 상품 상세 : 설명 본문 끝(관련 상품 위) / 목록 : main 끝 / 리더 : 본문 맨 끝
        · 도구·체험판 : 도구/문제 영역 끝 (항상 4링크 — 부족하면 범용 도구로 채움)
    · 공유 바    : /store/p/{lang}/{slug}.html · /read/{slug}/index.html · 무료 도구/체험판·/store/free/ 에 자동 렌더
-   · 미리보기 잠금 : /read/{slug}/index.html 앞 20%(최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
+   · 미리보기 잠금 : /read/{slug}/index.html 앞 30%(일반) · 웹툰 40% (최소 2장) 무료 + 상단 고정 진행 바(전체 N장 중 앞 K장 · 현재 % · 남은 %는 광고 없이 열기)
        · 잠금 모달(#mz-gate) 최상단 🎁 초대 강조 카드(친구 1명 초대 → 이 책 무료로 끝까지 보기 · 쿠폰 이메일 즉시 발송 · 쿠폰 코드 입력/무료 등록)
-       · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 맛보기 20% 무료 바로 읽기 버튼
+       · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 맛보기 30% 무료 바로 읽기 버튼(웹툰 40%)
        → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
        · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
@@ -312,13 +312,13 @@
     ".mz-freead{max-width:780px;margin:14px auto 16px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
     ".mz-freead ins{display:block}",
     ".mz-freead .mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
-    /* 앞 20% 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
+    /* 무료 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
     ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
     ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
     ".mz-progress button.mz-progress__open{display:inline;background:none;border:none;padding:0;margin:0;color:#C2410C !important;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer}",
     ".mz-progress__track{position:relative;max-width:820px;height:7px;margin:0 auto;border-radius:999px;background:#EADFC4;overflow:hidden}",
     ".mz-progress__fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#E0480B);transition:width .2s}",
-    ".mz-progress__lock{position:absolute;top:-2px;bottom:-2px;width:2px;background:#9A3412;left:20%}",
+    ".mz-progress__lock{position:absolute;top:-2px;bottom:-2px;width:2px;background:#9A3412;left:30%}",
     ".mz-progress__now{max-width:820px;margin:4px auto 0;font-size:11.5px;font-weight:700;color:#8A6A35}",
     "body.dark .mz-progress,[data-theme='dark'] .mz-progress{background:#2A2011;border-color:#6B5227;color:#F6DFAE}",
     "body.dark .mz-progress__now,[data-theme='dark'] .mz-progress__now{color:#D8BC86}",
@@ -415,7 +415,7 @@
     "body.dark .mz-gate__invite-s,[data-theme=\"dark\"] .mz-gate__invite-s{color:#FFC08A}",
     ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer}",
     "body.dark .mz-gate-inline button.mz-gate-inline__invite,[data-theme=\"dark\"] .mz-gate-inline button.mz-gate-inline__invite{background:rgba(232,89,12,.2);color:#FFD9BF;border-color:#FB923C}",
-    /* 📖 상품 상세 상단 '맛보기 20% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
+    /* 📖 상품 상세 상단 '맛보기 30% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
     ".mz-prev-cta{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:2px solid #0E6B57;background:linear-gradient(180deg,#12866C 0%,#0B6350 100%);color:#fff !important;text-decoration:none !important;box-shadow:0 8px 22px rgba(11,99,80,.30);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
     ".mz-prev-cta:hover{filter:brightness(1.06)}",
     ".mz-prev-cta__t{display:block;font-size:17px;font-weight:900;line-height:1.3;letter-spacing:-.01em;color:#fff}",
@@ -1091,7 +1091,7 @@
   }
 
   /* ============================================================
-     5. 웹 바로보기 앞 20% 미리보기 잠금 + 상단 진행 바 + 결제 CTA
+     5. 웹 바로보기 무료 미리보기 잠금(일반 30% · 웹툰 40%) + 상단 진행 바 + 결제 CTA
      ============================================================ */
   var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
   var UNLOCK_KEY = "korenart_unlock_v1";
@@ -1166,10 +1166,10 @@
 
   /* 🎁 잠금 창(#mz-gate) 최상단 초대 강조 카드 문구 — 친구 1명 초대하면 이 책 무료로 끝까지 보기 (쿠폰 이메일 즉시 발송) */
   var GATE_INVITE_TXT = {
-    ko: { t: "🎁 친구 1명 초대하면 이 책 무료로 끝까지 보기!", s: "(쿠폰 이메일 즉시 발송)", coupon: "🎟️ 쿠폰 코드 입력", signup: "📩 무료 등록" },
-    en: { t: "🎁 Invite 1 friend and read this book to the end — free!", s: "(Coupon emailed instantly)", coupon: "🎟️ Enter coupon code", signup: "📩 Free sign-up" },
-    ja: { t: "🎁 友だち1名を招待すると、この本を無料で最後まで読めます！", s: "（クーポンをメールで即時送信）", coupon: "🎟️ クーポンコードを入力", signup: "📩 無料登録" },
-    zh: { t: "🎁 邀請 1 位朋友，即可免費讀完這本書！", s: "（優惠券立即寄送至電子郵件）", coupon: "🎟️ 輸入優惠券代碼", signup: "📩 免費註冊" }
+    ko: { t: "🎁 친구 1명 초대할 때마다 1권씩 계속 추가!", s: "(이메일만 넣으면 바로 1권 무료)", coupon: "🎟️ 쿠폰 입력", signup: "📩 이메일만 넣기" },
+    en: { t: "🎁 Every friend you invite adds 1 more free book!", s: "(Enter your email — 1 free book instantly)", coupon: "🎟️ Enter coupon", signup: "📩 Enter email" },
+    ja: { t: "🎁 友だち1人招待するたびに1冊ずつ追加！", s: "（メールを入れるだけ、すぐ1冊無料）", coupon: "🎟️ クーポンを入力", signup: "📩 メールを入力" },
+    zh: { t: "🎁 每邀請 1 位朋友，就再多 1 本！", s: "（只要填信箱，馬上免費 1 本）", coupon: "🎟️ 輸入優惠券", signup: "📩 填信箱" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -1187,7 +1187,7 @@
     if (CHECKOUT) { cb && cb(); return; }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/assets/data/checkout-links.json", true);
+      xhr.open("GET", "/assets/data/checkout-links.json?v=20261219", true);
       xhr.onload = function () {
         try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
         cb && cb();
@@ -1284,8 +1284,8 @@
     if (!g) return;
     var t = gateTexts();
     var info = productInfo();
-    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 20;
-    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 20));
+    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
+    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;
     g.querySelector(".mz-gate__sub").textContent = t.sub;
     var buy = g.querySelector(".mz-gate__buy");
@@ -1425,13 +1425,14 @@
     context: function () { return { page: C.page, slug: C.slug, lang: C.lang, free: !!C.free }; }
   };
 
-  function previewLimit(total) {
+  function previewLimit(total, ratio) {
     if (total <= 2) return total;
-    /* 앞 20% 무료 미리보기 — 최소 2장, 마지막 1장은 항상 잠금으로 남긴다 */
-    return Math.max(2, Math.min(total - 1, Math.round(total * 0.2)));
+    /* 무료 미리보기 — 일반 전자책·키트·자격증서 30%, 웹툰 40% (2026-12-19). 최소 2장, 마지막 1장은 항상 잠금 */
+    var r = (typeof ratio === "number" && ratio > 0 && ratio < 1) ? ratio : 0.3;
+    return Math.max(2, Math.min(total - 1, Math.round(total * r)));
   }
 
-  /* ---------- 5a. 앞 20% 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
+  /* ---------- 5a. 무료 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
   var PROGRESS_TXT = {
     ko: { pre: "📖 전체 {N}장 중 앞 {K}장(약 {P}%) 무료 미리보기 중 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
     en: { pre: "📖 Free preview: pages 1–{K} of {N} (about {P}%) · Open the remaining {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
@@ -1783,7 +1784,7 @@
     var panels = DATA.panels || [];
     var total = panels.length;
     if (!total) return;
-    var limit = previewLimit(total);   /* 컷 20% (70컷 → 14컷) */
+    var limit = previewLimit(total, 0.4);   /* 웹툰 무료 미리보기 40% (예: 20컷 → 8컷) */
     GATE.total = total; GATE.limit = limit;
 
     /* 에피소드 첫 컷 인덱스 */

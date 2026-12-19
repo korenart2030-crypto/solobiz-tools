@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18",
- "note": "slug별 1클릭 바로 결제 링크 매핑 (littly sale key / payhip code / booth item id). ko는 리틀리, en·ja·zh는 Payhip 우선이며 없으면 언어권 스토어 메인으로 연결.",
+ "generated": "2026-12-19",
+ "note": "slug별 1클릭 바로 결제 링크 매핑 (littly sale key / payhip code / booth item id / pocketsflow id). 언어별 원칙(2026-12-19): ko=한국 결제처(리틀리 등)만, en·zh=Payhip·Pocketsflow만, ja=BOOTH 우선→Payhip. 각 언어 페이지가 없는 언어의 필드는 null.",
  "mains": {
   "ko": "https://litt.ly/solobiztools",
   "en": "https://payhip.com/KorenartTools",
@@ -15,7 +15,7 @@
    "booth": "https://solobiztools.booth.pm/items/9404664",
    "ko": "https://litt.ly/solobiztools/sale/WIZebkV",
    "en": "https://payhip.com/b/esGnb",
-   "ja": "https://payhip.com/b/esGnb",
+   "ja": "https://solobiztools.booth.pm/items/9404664",
    "zh": "https://payhip.com/b/esGnb"
   },
   "ai-writing-income": {
@@ -23,18 +23,18 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409419",
    "ko": "https://litt.ly/solobiztools/sale/tbLDO7n",
-   "en": "https://litt.ly/solobiztools/sale/tbLDO7n",
+   "en": "https://solobiztools.pocketsflow.com/6b2241ab8aba56a72d1fa5cf",
    "ja": "https://solobiztools.booth.pm/items/9409419",
-   "zh": "https://litt.ly/solobiztools/sale/tbLDO7n"
+   "zh": "https://solobiztools.pocketsflow.com/6b2241ab8aba56a72d1fa5cf"
   },
   "attraction-style": {
    "littly": "https://litt.ly/solobiztools/sale/SCKTLvW",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/SCKTLvW",
-   "en": "https://litt.ly/solobiztools/sale/SCKTLvW",
-   "ja": "https://litt.ly/solobiztools/sale/SCKTLvW",
-   "zh": "https://litt.ly/solobiztools/sale/SCKTLvW"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "bizcalc-kit": {
    "littly": "https://litt.ly/solobiztools/sale/fXUbadh",
@@ -42,7 +42,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/fXUbadh",
    "en": "https://payhip.com/b/lKc0N",
-   "ja": "https://payhip.com/b/lKc0N",
+   "ja": "https://solobiztools.booth.pm/items/9408785",
    "zh": "https://payhip.com/b/lKc0N"
   },
   "blood-test-decoder": {
@@ -50,27 +50,27 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409489",
    "ko": "https://litt.ly/solobiztools/sale/2AffZGm",
-   "en": "https://litt.ly/solobiztools/sale/2AffZGm",
+   "en": "https://solobiztools.pocketsflow.com/6b2244078aba56a72d2068a4",
    "ja": "https://solobiztools.booth.pm/items/9409489",
-   "zh": "https://litt.ly/solobiztools/sale/2AffZGm"
+   "zh": "https://solobiztools.pocketsflow.com/6b2244078aba56a72d2068a4"
   },
   "burnout-reset-21": {
    "littly": "https://litt.ly/solobiztools/sale/tyhbrPq",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409584",
    "ko": "https://litt.ly/solobiztools/sale/tyhbrPq",
-   "en": "https://litt.ly/solobiztools/sale/tyhbrPq",
+   "en": "https://solobiztools.pocketsflow.com/6b2244f88aba56a72d20a3a6",
    "ja": "https://solobiztools.booth.pm/items/9409584",
-   "zh": "https://litt.ly/solobiztools/sale/tyhbrPq"
+   "zh": "https://solobiztools.pocketsflow.com/6b2244f88aba56a72d20a3a6"
   },
   "cafe-cost-kit": {
    "littly": "https://litt.ly/solobiztools/sale/XtuHSjN",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409327",
    "ko": "https://litt.ly/solobiztools/sale/XtuHSjN",
-   "en": "https://litt.ly/solobiztools/sale/XtuHSjN",
+   "en": "https://solobiztools.pocketsflow.com/6b224a8da2d5c25ca80b9b87",
    "ja": "https://solobiztools.booth.pm/items/9409327",
-   "zh": "https://litt.ly/solobiztools/sale/XtuHSjN"
+   "zh": "https://solobiztools.pocketsflow.com/6b224a8da2d5c25ca80b9b87"
   },
   "calm-boundary": {
    "littly": "https://litt.ly/solobiztools/sale/PkZ7lSj",
@@ -78,7 +78,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401448",
    "ko": "https://litt.ly/solobiztools/sale/PkZ7lSj",
    "en": "https://payhip.com/b/RKtvf",
-   "ja": "https://payhip.com/b/RKtvf",
+   "ja": "https://solobiztools.booth.pm/items/9401448",
    "zh": "https://payhip.com/b/RKtvf"
   },
   "camping-car": {
@@ -86,18 +86,18 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/1XAiON3",
-   "en": "https://litt.ly/solobiztools/sale/1XAiON3",
-   "ja": "https://litt.ly/solobiztools/sale/1XAiON3",
-   "zh": "https://litt.ly/solobiztools/sale/1XAiON3"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "car-maintenance": {
    "littly": "https://litt.ly/solobiztools/sale/COeBjk1",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/COeBjk1",
-   "en": "https://litt.ly/solobiztools/sale/COeBjk1",
-   "ja": "https://litt.ly/solobiztools/sale/COeBjk1",
-   "zh": "https://litt.ly/solobiztools/sale/COeBjk1"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "career-40-reset": {
    "littly": "https://litt.ly/solobiztools/sale/HdQYzPr",
@@ -105,7 +105,7 @@
    "booth": "https://solobiztools.booth.pm/items/9404902",
    "ko": "https://litt.ly/solobiztools/sale/HdQYzPr",
    "en": "https://payhip.com/b/jLVQ7",
-   "ja": "https://payhip.com/b/jLVQ7",
+   "ja": "https://solobiztools.booth.pm/items/9404902",
    "zh": "https://payhip.com/b/jLVQ7"
   },
   "cert-accounting": {
@@ -113,351 +113,360 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/sMDxSTx",
-   "en": "https://litt.ly/solobiztools/sale/sMDxSTx",
-   "ja": "https://litt.ly/solobiztools/sale/sMDxSTx",
-   "zh": "https://litt.ly/solobiztools/sale/sMDxSTx"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-aws-aif-c01": {
    "littly": null,
    "payhip": "https://payhip.com/b/V5zX0",
    "booth": null,
-   "ko": "https://payhip.com/b/V5zX0",
+   "ko": null,
    "en": "https://payhip.com/b/V5zX0",
-   "ja": "https://payhip.com/b/V5zX0",
-   "zh": "https://payhip.com/b/V5zX0"
+   "ja": null,
+   "zh": null
   },
   "cert-aws-clf-c02": {
    "littly": null,
    "payhip": "https://payhip.com/b/1G9xu",
    "booth": null,
-   "ko": "https://payhip.com/b/1G9xu",
+   "ko": null,
    "en": "https://payhip.com/b/1G9xu",
-   "ja": "https://payhip.com/b/1G9xu",
-   "zh": "https://payhip.com/b/1G9xu"
+   "ja": null,
+   "zh": null
   },
   "cert-aws-saa-c03": {
    "littly": null,
    "payhip": "https://payhip.com/b/s3nJF",
    "booth": null,
-   "ko": "https://payhip.com/b/s3nJF",
+   "ko": null,
    "en": "https://payhip.com/b/s3nJF",
-   "ja": "https://payhip.com/b/s3nJF",
-   "zh": "https://payhip.com/b/s3nJF"
+   "ja": null,
+   "zh": null
   },
   "cert-baking-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/7lYoJiU",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/7lYoJiU",
-   "en": "https://litt.ly/solobiztools/sale/7lYoJiU",
-   "ja": "https://litt.ly/solobiztools/sale/7lYoJiU",
-   "zh": "https://litt.ly/solobiztools/sale/7lYoJiU"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-boki-jp": {
    "littly": null,
    "payhip": "https://payhip.com/b/rX0p8",
    "booth": "https://solobiztools.booth.pm/items/9431510",
-   "ko": "https://payhip.com/b/rX0p8",
-   "en": "https://payhip.com/b/rX0p8",
+   "ko": null,
+   "en": null,
    "ja": "https://solobiztools.booth.pm/items/9431510",
-   "zh": "https://payhip.com/b/rX0p8"
+   "zh": null
   },
   "cert-civil-adminlaw": {
    "littly": "https://litt.ly/solobiztools/sale/fVF8epB",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/fVF8epB",
-   "en": "https://litt.ly/solobiztools/sale/fVF8epB",
-   "ja": "https://litt.ly/solobiztools/sale/fVF8epB",
-   "zh": "https://litt.ly/solobiztools/sale/fVF8epB"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-civil-khistory": {
    "littly": "https://litt.ly/solobiztools/sale/zcXaBNZ",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/zcXaBNZ",
-   "en": "https://litt.ly/solobiztools/sale/zcXaBNZ",
-   "ja": "https://litt.ly/solobiztools/sale/zcXaBNZ",
-   "zh": "https://litt.ly/solobiztools/sale/zcXaBNZ"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-civil-korean": {
    "littly": "https://litt.ly/solobiztools/sale/PhqsejQ",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/PhqsejQ",
-   "en": "https://litt.ly/solobiztools/sale/PhqsejQ",
-   "ja": "https://litt.ly/solobiztools/sale/PhqsejQ",
-   "zh": "https://litt.ly/solobiztools/sale/PhqsejQ"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-civil9-english": {
    "littly": "https://litt.ly/solobiztools/sale/BgqPm3J",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/BgqPm3J",
-   "en": "https://litt.ly/solobiztools/sale/BgqPm3J",
-   "ja": "https://litt.ly/solobiztools/sale/BgqPm3J",
-   "zh": "https://litt.ly/solobiztools/sale/BgqPm3J"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-comhal-1": {
    "littly": "https://litt.ly/solobiztools/sale/qnFxE2W",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/qnFxE2W",
-   "en": "https://litt.ly/solobiztools/sale/qnFxE2W",
-   "ja": "https://litt.ly/solobiztools/sale/qnFxE2W",
-   "zh": "https://litt.ly/solobiztools/sale/qnFxE2W"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-comptia-a-core2": {
    "littly": null,
    "payhip": "https://payhip.com/b/LeDJk",
    "booth": null,
-   "ko": "https://payhip.com/b/LeDJk",
+   "ko": null,
    "en": "https://payhip.com/b/LeDJk",
-   "ja": "https://payhip.com/b/LeDJk",
-   "zh": "https://payhip.com/b/LeDJk"
+   "ja": null,
+   "zh": null
   },
   "cert-comptia-a-plus-220-1201": {
    "littly": null,
    "payhip": "https://payhip.com/b/tXvjI",
    "booth": null,
-   "ko": "https://payhip.com/b/tXvjI",
+   "ko": null,
    "en": "https://payhip.com/b/tXvjI",
-   "ja": "https://payhip.com/b/tXvjI",
-   "zh": "https://payhip.com/b/tXvjI"
+   "ja": null,
+   "zh": null
   },
   "cert-comptia-netplus": {
    "littly": null,
    "payhip": "https://payhip.com/b/0xsTV",
    "booth": null,
-   "ko": "https://payhip.com/b/0xsTV",
+   "ko": null,
    "en": "https://payhip.com/b/0xsTV",
-   "ja": "https://payhip.com/b/0xsTV",
-   "zh": "https://payhip.com/b/0xsTV"
+   "ja": null,
+   "zh": null
   },
   "cert-comptia-secplus": {
    "littly": null,
    "payhip": "https://payhip.com/b/JuqFW",
    "booth": null,
-   "ko": "https://payhip.com/b/JuqFW",
+   "ko": null,
    "en": "https://payhip.com/b/JuqFW",
-   "ja": "https://payhip.com/b/JuqFW",
-   "zh": "https://payhip.com/b/JuqFW"
+   "ja": null,
+   "zh": null
   },
   "cert-computer-skills-lv2": {
    "littly": "https://litt.ly/solobiztools/sale/2YFHPu8",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/2YFHPu8",
-   "en": "https://litt.ly/solobiztools/sale/2YFHPu8",
-   "ja": "https://litt.ly/solobiztools/sale/2YFHPu8",
-   "zh": "https://litt.ly/solobiztools/sale/2YFHPu8"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-confectionery-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/kss8YX2",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/kss8YX2",
-   "en": "https://litt.ly/solobiztools/sale/kss8YX2",
-   "ja": "https://litt.ly/solobiztools/sale/kss8YX2",
-   "zh": "https://litt.ly/solobiztools/sale/kss8YX2"
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "cert-driver": {
+   "littly": "https://litt.ly/solobiztools/sale/aQZ9NDB",
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools/sale/aQZ9NDB",
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-eip": {
    "littly": "https://litt.ly/solobiztools/sale/W5nk2Iy",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/W5nk2Iy",
-   "en": "https://litt.ly/solobiztools/sale/W5nk2Iy",
-   "ja": "https://litt.ly/solobiztools/sale/W5nk2Iy",
-   "zh": "https://litt.ly/solobiztools/sale/W5nk2Iy"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-electrical": {
    "littly": "https://litt.ly/solobiztools/sale/ERIjrqG",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/ERIjrqG",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-electrical-engineer": {
    "littly": "https://litt.ly/solobiztools/sale/cKfqR1l",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/cKfqR1l",
-   "en": "https://litt.ly/solobiztools/sale/cKfqR1l",
-   "ja": "https://litt.ly/solobiztools/sale/cKfqR1l",
-   "zh": "https://litt.ly/solobiztools/sale/cKfqR1l"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-electrician-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/zlvSF86",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/zlvSF86",
-   "en": "https://litt.ly/solobiztools/sale/zlvSF86",
-   "ja": "https://litt.ly/solobiztools/sale/zlvSF86",
-   "zh": "https://litt.ly/solobiztools/sale/zlvSF86"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-engineer-info-processing": {
    "littly": "https://litt.ly/solobiztools/sale/8GZ1RDg",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/8GZ1RDg",
-   "en": "https://litt.ly/solobiztools/sale/8GZ1RDg",
-   "ja": "https://litt.ly/solobiztools/sale/8GZ1RDg",
-   "zh": "https://litt.ly/solobiztools/sale/8GZ1RDg"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-fe-exam-jp": {
    "littly": null,
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9420983",
-   "ko": "https://solobiztools.booth.pm/items/9420983",
-   "en": "https://solobiztools.booth.pm/items/9420983",
+   "ko": null,
+   "en": null,
    "ja": "https://solobiztools.booth.pm/items/9420983",
-   "zh": "https://solobiztools.booth.pm/items/9420983"
+   "zh": null
   },
   "cert-fire-elec": {
    "littly": "https://litt.ly/solobiztools/sale/QaYkciK",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/QaYkciK",
-   "en": "https://litt.ly/solobiztools/sale/QaYkciK",
-   "ja": "https://litt.ly/solobiztools/sale/QaYkciK",
-   "zh": "https://litt.ly/solobiztools/sale/QaYkciK"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-forklift-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/aUajKFT",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/aUajKFT",
-   "en": "https://litt.ly/solobiztools/sale/aUajKFT",
-   "ja": "https://litt.ly/solobiztools/sale/aUajKFT",
-   "zh": "https://litt.ly/solobiztools/sale/aUajKFT"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-hazmat-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/U4I5AjW",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/U4I5AjW",
-   "en": "https://litt.ly/solobiztools/sale/U4I5AjW",
-   "ja": "https://litt.ly/solobiztools/sale/U4I5AjW",
-   "zh": "https://litt.ly/solobiztools/sale/U4I5AjW"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-hazmat-ind-eng": {
    "littly": "https://litt.ly/solobiztools/sale/MjaSUWj",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/MjaSUWj",
-   "en": "https://litt.ly/solobiztools/sale/MjaSUWj",
-   "ja": "https://litt.ly/solobiztools/sale/MjaSUWj",
-   "zh": "https://litt.ly/solobiztools/sale/MjaSUWj"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-industrial-safety": {
    "littly": "https://litt.ly/solobiztools/sale/eOiSkkq",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/eOiSkkq",
-   "en": "https://litt.ly/solobiztools/sale/eOiSkkq",
-   "ja": "https://litt.ly/solobiztools/sale/eOiSkkq",
-   "zh": "https://litt.ly/solobiztools/sale/eOiSkkq"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-it-passport-jp": {
    "littly": null,
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9416740",
-   "ko": "https://solobiztools.booth.pm/items/9416740",
-   "en": "https://solobiztools.booth.pm/items/9416740",
+   "ko": null,
+   "en": null,
    "ja": "https://solobiztools.booth.pm/items/9416740",
-   "zh": "https://solobiztools.booth.pm/items/9416740"
+   "zh": null
   },
   "cert-khistory": {
    "littly": "https://litt.ly/solobiztools/sale/ElqlU4M",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/ElqlU4M",
-   "en": "https://litt.ly/solobiztools/sale/ElqlU4M",
-   "ja": "https://litt.ly/solobiztools/sale/ElqlU4M",
-   "zh": "https://litt.ly/solobiztools/sale/ElqlU4M"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-khistory-1st": {
    "littly": "https://litt.ly/solobiztools/sale/1xhNOHH",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/1xhNOHH",
-   "en": "https://litt.ly/solobiztools/sale/1xhNOHH",
-   "ja": "https://litt.ly/solobiztools/sale/1xhNOHH",
-   "zh": "https://litt.ly/solobiztools/sale/1xhNOHH"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-korean-cooking-craftsman": {
    "littly": "https://litt.ly/solobiztools/sale/i0ZGzHt",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/i0ZGzHt",
-   "en": "https://litt.ly/solobiztools/sale/i0ZGzHt",
-   "ja": "https://litt.ly/solobiztools/sale/i0ZGzHt",
-   "zh": "https://litt.ly/solobiztools/sale/i0ZGzHt"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-otsu4-hazmat-jp": {
    "littly": null,
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9415827",
-   "ko": "https://solobiztools.booth.pm/items/9415827",
-   "en": "https://solobiztools.booth.pm/items/9415827",
+   "ko": null,
+   "en": null,
    "ja": "https://solobiztools.booth.pm/items/9415827",
-   "zh": "https://solobiztools.booth.pm/items/9415827"
+   "zh": null
   },
   "cert-realtor-1st": {
    "littly": "https://litt.ly/solobiztools/sale/0RYdHfM",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/0RYdHfM",
-   "en": "https://litt.ly/solobiztools/sale/0RYdHfM",
-   "ja": "https://litt.ly/solobiztools/sale/0RYdHfM",
-   "zh": "https://litt.ly/solobiztools/sale/0RYdHfM"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-realtor-all": {
    "littly": "https://litt.ly/solobiztools/sale/3iTI25W",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/3iTI25W",
-   "en": "https://litt.ly/solobiztools/sale/3iTI25W",
-   "ja": "https://litt.ly/solobiztools/sale/3iTI25W",
-   "zh": "https://litt.ly/solobiztools/sale/3iTI25W"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-safety-kr": {
    "littly": "https://litt.ly/solobiztools/sale/g1tHWZe",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/g1tHWZe",
-   "en": "https://litt.ly/solobiztools/sale/g1tHWZe",
-   "ja": "https://litt.ly/solobiztools/sale/g1tHWZe",
-   "zh": "https://litt.ly/solobiztools/sale/g1tHWZe"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-social-worker-lv1": {
    "littly": "https://litt.ly/solobiztools/sale/vj9PKcE",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/vj9PKcE",
-   "en": "https://litt.ly/solobiztools/sale/vj9PKcE",
-   "ja": "https://litt.ly/solobiztools/sale/vj9PKcE",
-   "zh": "https://litt.ly/solobiztools/sale/vj9PKcE"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "cert-sqld": {
    "littly": "https://litt.ly/solobiztools/sale/wHRMDWG",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/wHRMDWG",
-   "en": "https://litt.ly/solobiztools/sale/wHRMDWG",
-   "ja": "https://litt.ly/solobiztools/sale/wHRMDWG",
-   "zh": "https://litt.ly/solobiztools/sale/wHRMDWG"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "chess-en": {
    "littly": null,
    "payhip": "https://payhip.com/b/pAj1a",
    "booth": null,
-   "ko": "https://payhip.com/b/pAj1a",
+   "ko": null,
    "en": "https://payhip.com/b/pAj1a",
-   "ja": "https://payhip.com/b/pAj1a",
-   "zh": "https://payhip.com/b/pAj1a"
+   "ja": null,
+   "zh": null
   },
   "client-ops-kit": {
    "littly": "https://litt.ly/solobiztools/sale/asw4U15",
@@ -465,7 +474,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/asw4U15",
    "en": "https://payhip.com/b/aWyRJ",
-   "ja": "https://payhip.com/b/aWyRJ",
+   "ja": "https://solobiztools.booth.pm/items/9408871",
    "zh": "https://payhip.com/b/aWyRJ"
   },
   "coaching-class-kit": {
@@ -474,7 +483,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/0EhFiUV",
    "en": "https://payhip.com/b/JdYlk",
-   "ja": "https://payhip.com/b/JdYlk",
+   "ja": "https://solobiztools.booth.pm/items/9409258",
    "zh": "https://payhip.com/b/JdYlk"
   },
   "comic-money-escape": {
@@ -504,7 +513,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/Vp4rJSk",
    "en": "https://payhip.com/b/WTYQZ",
-   "ja": "https://payhip.com/b/WTYQZ",
+   "ja": "https://solobiztools.booth.pm/items/9409226",
    "zh": "https://payhip.com/b/WTYQZ"
   },
   "contract-check-kit": {
@@ -513,7 +522,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/EDYOMin",
    "en": "https://payhip.com/b/yFfsR",
-   "ja": "https://payhip.com/b/yFfsR",
+   "ja": "https://solobiztools.booth.pm/items/9409281",
    "zh": "https://payhip.com/b/yFfsR"
   },
   "contract-shield": {
@@ -522,7 +531,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401974",
    "ko": "https://litt.ly/solobiztools/sale/fVnCNGe",
    "en": "https://payhip.com/b/D5E8X",
-   "ja": "https://payhip.com/b/D5E8X",
+   "ja": "https://solobiztools.booth.pm/items/9401974",
    "zh": "https://payhip.com/b/D5E8X"
   },
   "creator-kit": {
@@ -531,7 +540,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/KHaoNOG",
    "en": "https://payhip.com/b/rdbhK",
-   "ja": "https://payhip.com/b/rdbhK",
+   "ja": "https://solobiztools.booth.pm/items/9408993",
    "zh": "https://payhip.com/b/rdbhK"
   },
   "daily-law": {
@@ -539,9 +548,9 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/evH5Fhi",
-   "en": "https://litt.ly/solobiztools/sale/evH5Fhi",
-   "ja": "https://litt.ly/solobiztools/sale/evH5Fhi",
-   "zh": "https://litt.ly/solobiztools/sale/evH5Fhi"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "deep-sleep-routine": {
    "littly": "https://litt.ly/solobiztools/sale/Cu4it1e",
@@ -549,7 +558,7 @@
    "booth": "https://solobiztools.booth.pm/items/9404917",
    "ko": "https://litt.ly/solobiztools/sale/Cu4it1e",
    "en": "https://payhip.com/b/abzW3",
-   "ja": "https://payhip.com/b/abzW3",
+   "ja": "https://solobiztools.booth.pm/items/9404917",
    "zh": "https://payhip.com/b/abzW3"
   },
   "diet-fasting-kit": {
@@ -557,9 +566,9 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410068",
    "ko": "https://litt.ly/solobiztools/sale/HMf8syL",
-   "en": "https://litt.ly/solobiztools/sale/HMf8syL",
+   "en": "https://solobiztools.pocketsflow.com/6b224c81a2d5c25ca80c2fe2",
    "ja": "https://solobiztools.booth.pm/items/9410068",
-   "zh": "https://litt.ly/solobiztools/sale/HMf8syL"
+   "zh": "https://solobiztools.pocketsflow.com/6b224c81a2d5c25ca80c2fe2"
   },
   "digital-asset-playbook": {
    "littly": "https://litt.ly/solobiztools/sale/NHXTIcd",
@@ -567,7 +576,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401428",
    "ko": "https://litt.ly/solobiztools/sale/NHXTIcd",
    "en": "https://payhip.com/b/rWoyk",
-   "ja": "https://payhip.com/b/rWoyk",
+   "ja": "https://solobiztools.booth.pm/items/9401428",
    "zh": "https://payhip.com/b/rWoyk"
   },
   "ecom-profit-kit": {
@@ -576,7 +585,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/6dygxIF",
    "en": "https://payhip.com/b/8lGYi",
-   "ja": "https://payhip.com/b/8lGYi",
+   "ja": "https://solobiztools.booth.pm/items/9408935",
    "zh": "https://payhip.com/b/8lGYi"
   },
   "eldercare-guide": {
@@ -584,18 +593,18 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409962",
    "ko": "https://litt.ly/solobiztools/sale/gSitciu",
-   "en": "https://litt.ly/solobiztools/sale/gSitciu",
+   "en": "https://solobiztools.pocketsflow.com/6b224a118aba56a72d222de8",
    "ja": "https://solobiztools.booth.pm/items/9409962",
-   "zh": "https://litt.ly/solobiztools/sale/gSitciu"
+   "zh": "https://solobiztools.pocketsflow.com/6b224a118aba56a72d222de8"
   },
   "etf-dividend-start": {
    "littly": "https://litt.ly/solobiztools/sale/k1CI2RN",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409858",
    "ko": "https://litt.ly/solobiztools/sale/k1CI2RN",
-   "en": "https://litt.ly/solobiztools/sale/k1CI2RN",
+   "en": "https://solobiztools.pocketsflow.com/6b2248a68aba56a72d21dc77",
    "ja": "https://solobiztools.booth.pm/items/9409858",
-   "zh": "https://litt.ly/solobiztools/sale/k1CI2RN"
+   "zh": "https://solobiztools.pocketsflow.com/6b2248a68aba56a72d21dc77"
   },
   "everyday-defense": {
    "littly": "https://litt.ly/solobiztools/sale/mOiZ4hn",
@@ -603,7 +612,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401405",
    "ko": "https://litt.ly/solobiztools/sale/mOiZ4hn",
    "en": "https://payhip.com/b/ID16d",
-   "ja": "https://payhip.com/b/ID16d",
+   "ja": "https://solobiztools.booth.pm/items/9401405",
    "zh": "https://payhip.com/b/ID16d"
   },
   "fairy-bremen-musicians": {
@@ -612,7 +621,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402220",
    "ko": "https://litt.ly/solobiztools/sale/E8XO6XW",
    "en": "https://payhip.com/b/w1iK3",
-   "ja": "https://payhip.com/b/w1iK3",
+   "ja": "https://solobiztools.booth.pm/items/9402220",
    "zh": "https://payhip.com/b/w1iK3"
   },
   "fairy-cinderella": {
@@ -621,7 +630,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402719",
    "ko": "https://litt.ly/solobiztools/sale/ltU9VxQ",
    "en": "https://payhip.com/b/xhi43",
-   "ja": "https://payhip.com/b/xhi43",
+   "ja": "https://solobiztools.booth.pm/items/9402719",
    "zh": "https://payhip.com/b/xhi43"
   },
   "fairy-emperors-new-clothes": {
@@ -630,7 +639,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402267",
    "ko": "https://litt.ly/solobiztools/sale/GaQgQLb",
    "en": "https://payhip.com/b/PEO9c",
-   "ja": "https://payhip.com/b/PEO9c",
+   "ja": "https://solobiztools.booth.pm/items/9402267",
    "zh": "https://payhip.com/b/PEO9c"
   },
   "fairy-hansel-gretel": {
@@ -639,7 +648,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401684",
    "ko": "https://litt.ly/solobiztools/sale/lSJgy0d",
    "en": "https://payhip.com/b/N2CD7",
-   "ja": "https://payhip.com/b/N2CD7",
+   "ja": "https://solobiztools.booth.pm/items/9401684",
    "zh": "https://payhip.com/b/N2CD7"
   },
   "fairy-jack-and-the-beanstalk": {
@@ -648,7 +657,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402793",
    "ko": "https://litt.ly/solobiztools/sale/aonVowG",
    "en": "https://payhip.com/b/U3Bln",
-   "ja": "https://payhip.com/b/U3Bln",
+   "ja": "https://solobiztools.booth.pm/items/9402793",
    "zh": "https://payhip.com/b/U3Bln"
   },
   "fairy-puss-in-boots": {
@@ -657,7 +666,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402187",
    "ko": "https://litt.ly/solobiztools/sale/M9WzvJa",
    "en": "https://payhip.com/b/2AE16",
-   "ja": "https://payhip.com/b/2AE16",
+   "ja": "https://solobiztools.booth.pm/items/9402187",
    "zh": "https://payhip.com/b/2AE16"
   },
   "fairy-red-riding-hood": {
@@ -666,7 +675,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401643",
    "ko": "https://litt.ly/solobiztools/sale/TmFqF4Z",
    "en": "https://payhip.com/b/J01TO",
-   "ja": "https://payhip.com/b/J01TO",
+   "ja": "https://solobiztools.booth.pm/items/9401643",
    "zh": "https://payhip.com/b/J01TO"
   },
   "fairy-snow-white": {
@@ -675,7 +684,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402474",
    "ko": "https://litt.ly/solobiztools/sale/HztZZCl",
    "en": "https://payhip.com/b/Co4fa",
-   "ja": "https://payhip.com/b/Co4fa",
+   "ja": "https://solobiztools.booth.pm/items/9402474",
    "zh": "https://payhip.com/b/Co4fa"
   },
   "fairy-three-little-pigs": {
@@ -684,7 +693,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401614",
    "ko": "https://litt.ly/solobiztools/sale/JqJLYYt",
    "en": "https://payhip.com/b/jOhob",
-   "ja": "https://payhip.com/b/jOhob",
+   "ja": "https://solobiztools.booth.pm/items/9401614",
    "zh": "https://payhip.com/b/jOhob"
   },
   "fairy-thumbelina": {
@@ -693,7 +702,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402879",
    "ko": "https://litt.ly/solobiztools/sale/i8C1R0A",
    "en": "https://payhip.com/b/2bj6L",
-   "ja": "https://payhip.com/b/2bj6L",
+   "ja": "https://solobiztools.booth.pm/items/9402879",
    "zh": "https://payhip.com/b/2bj6L"
   },
   "fairy-ugly-duckling": {
@@ -702,7 +711,7 @@
    "booth": "https://solobiztools.booth.pm/items/9402028",
    "ko": "https://litt.ly/solobiztools/sale/luwsQ4X",
    "en": "https://payhip.com/b/pvuCL",
-   "ja": "https://payhip.com/b/pvuCL",
+   "ja": "https://solobiztools.booth.pm/items/9402028",
    "zh": "https://payhip.com/b/pvuCL"
   },
   "family-talk-24": {
@@ -710,9 +719,9 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409739",
    "ko": "https://litt.ly/solobiztools/sale/6KAJXau",
-   "en": "https://litt.ly/solobiztools/sale/6KAJXau",
+   "en": "https://solobiztools.pocketsflow.com/6b22473e8aba56a72d216947",
    "ja": "https://solobiztools.booth.pm/items/9409739",
-   "zh": "https://litt.ly/solobiztools/sale/6KAJXau"
+   "zh": "https://solobiztools.pocketsflow.com/6b22473e8aba56a72d216947"
   },
   "finance-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HuhMRYk",
@@ -720,7 +729,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/HuhMRYk",
    "en": "https://payhip.com/b/XeFEa",
-   "ja": "https://payhip.com/b/XeFEa",
+   "ja": "https://solobiztools.booth.pm/items/9408897",
    "zh": "https://payhip.com/b/XeFEa"
   },
   "first-year-numbers": {
@@ -729,7 +738,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401353",
    "ko": "https://litt.ly/solobiztools/sale/vWQunBV",
    "en": "https://payhip.com/b/IXoGh",
-   "ja": "https://payhip.com/b/IXoGh",
+   "ja": "https://solobiztools.booth.pm/items/9401353",
    "zh": "https://payhip.com/b/IXoGh"
   },
   "fitness-kit": {
@@ -738,7 +747,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/nUjh7hX",
    "en": "https://payhip.com/b/OILQF",
-   "ja": "https://payhip.com/b/OILQF",
+   "ja": "https://solobiztools.booth.pm/items/9409058",
    "zh": "https://payhip.com/b/OILQF"
   },
   "focus-pomodoro-kit": {
@@ -746,9 +755,9 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410024",
    "ko": "https://litt.ly/solobiztools/sale/WBGDEOi",
-   "en": "https://litt.ly/solobiztools/sale/WBGDEOi",
+   "en": "https://solobiztools.pocketsflow.com/6b224c1fa2d5c25ca80c170a",
    "ja": "https://solobiztools.booth.pm/items/9410024",
-   "zh": "https://litt.ly/solobiztools/sale/WBGDEOi"
+   "zh": "https://solobiztools.pocketsflow.com/6b224c1fa2d5c25ca80c170a"
   },
   "food-chinese": {
    "littly": "https://litt.ly/solobiztools/sale/pIMDrmY",
@@ -756,7 +765,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403167",
    "ko": "https://litt.ly/solobiztools/sale/pIMDrmY",
    "en": "https://payhip.com/b/lkhd2",
-   "ja": "https://payhip.com/b/lkhd2",
+   "ja": "https://solobiztools.booth.pm/items/9403167",
    "zh": "https://payhip.com/b/lkhd2"
   },
   "food-korean": {
@@ -765,7 +774,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403131",
    "ko": "https://litt.ly/solobiztools/sale/wlnyc6I",
    "en": "https://payhip.com/b/VZXeB",
-   "ja": "https://payhip.com/b/VZXeB",
+   "ja": "https://solobiztools.booth.pm/items/9403131",
    "zh": "https://payhip.com/b/VZXeB"
   },
   "food-western": {
@@ -774,7 +783,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403190",
    "ko": "https://litt.ly/solobiztools/sale/UbocQgV",
    "en": "https://payhip.com/b/TNCSz",
-   "ja": "https://payhip.com/b/TNCSz",
+   "ja": "https://solobiztools.booth.pm/items/9403190",
    "zh": "https://payhip.com/b/TNCSz"
   },
   "food-world": {
@@ -783,7 +792,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403206",
    "ko": "https://litt.ly/solobiztools/sale/K7JduUe",
    "en": "https://payhip.com/b/cFsdT",
-   "ja": "https://payhip.com/b/cFsdT",
+   "ja": "https://solobiztools.booth.pm/items/9403206",
    "zh": "https://payhip.com/b/cFsdT"
   },
   "gift-inheritance-tax": {
@@ -791,45 +800,45 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/F7npNnM",
-   "en": "https://litt.ly/solobiztools/sale/F7npNnM",
-   "ja": "https://litt.ly/solobiztools/sale/F7npNnM",
-   "zh": "https://litt.ly/solobiztools/sale/F7npNnM"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "go-baduk-kr": {
    "littly": "https://litt.ly/solobiztools/sale/xTkgpUC",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/xTkgpUC",
-   "en": "https://litt.ly/solobiztools/sale/xTkgpUC",
-   "ja": "https://litt.ly/solobiztools/sale/xTkgpUC",
-   "zh": "https://litt.ly/solobiztools/sale/xTkgpUC"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "go-en": {
    "littly": null,
    "payhip": null,
    "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "ko": null,
+   "en": "https://solobiztools.pocketsflow.com/6b2547e20d03a5da58d1076a",
+   "ja": null,
+   "zh": null
   },
   "go-igo-jp": {
    "littly": null,
    "payhip": null,
    "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
+   "ko": null,
+   "en": null,
    "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "zh": null
   },
   "go-zh": {
    "littly": null,
    "payhip": null,
    "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://solobiztools.pocketsflow.com/6b2547ea0d03a5da58d10961"
   },
   "goal-sprint-kit": {
    "littly": "https://litt.ly/solobiztools/sale/5ATTLh0",
@@ -837,7 +846,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/5ATTLh0",
    "en": "https://payhip.com/b/DvCp5",
-   "ja": "https://payhip.com/b/DvCp5",
+   "ja": "https://solobiztools.booth.pm/items/9408915",
    "zh": "https://payhip.com/b/DvCp5"
   },
   "golf-90-kit": {
@@ -845,9 +854,9 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/sqrDI9y",
-   "en": "https://litt.ly/solobiztools/sale/sqrDI9y",
-   "ja": "https://litt.ly/solobiztools/sale/sqrDI9y",
-   "zh": "https://litt.ly/solobiztools/sale/sqrDI9y"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "gut-health-reset": {
    "littly": "https://litt.ly/solobiztools/sale/F335Q8W",
@@ -855,7 +864,7 @@
    "booth": "https://solobiztools.booth.pm/items/9404995",
    "ko": "https://litt.ly/solobiztools/sale/F335Q8W",
    "en": "https://payhip.com/b/YTDPU",
-   "ja": "https://payhip.com/b/YTDPU",
+   "ja": "https://solobiztools.booth.pm/items/9404995",
    "zh": "https://payhip.com/b/YTDPU"
   },
   "health-aging": {
@@ -864,7 +873,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403090",
    "ko": "https://litt.ly/solobiztools/sale/BkaBQMe",
    "en": "https://payhip.com/b/Mwy92",
-   "ja": "https://payhip.com/b/Mwy92",
+   "ja": "https://solobiztools.booth.pm/items/9403090",
    "zh": "https://payhip.com/b/Mwy92"
   },
   "health-diabetes": {
@@ -873,7 +882,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403029",
    "ko": "https://litt.ly/solobiztools/sale/PrNpd2f",
    "en": "https://payhip.com/b/wdOSv",
-   "ja": "https://payhip.com/b/wdOSv",
+   "ja": "https://solobiztools.booth.pm/items/9403029",
    "zh": "https://payhip.com/b/wdOSv"
   },
   "health-hyperlipidemia": {
@@ -882,7 +891,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403066",
    "ko": "https://litt.ly/solobiztools/sale/9KNWrQt",
    "en": "https://payhip.com/b/kD6Yd",
-   "ja": "https://payhip.com/b/kD6Yd",
+   "ja": "https://solobiztools.booth.pm/items/9403066",
    "zh": "https://payhip.com/b/kD6Yd"
   },
   "health-hypertension": {
@@ -891,7 +900,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403046",
    "ko": "https://litt.ly/solobiztools/sale/gtaSUzC",
    "en": "https://payhip.com/b/d81Zx",
-   "ja": "https://payhip.com/b/d81Zx",
+   "ja": "https://solobiztools.booth.pm/items/9403046",
    "zh": "https://payhip.com/b/d81Zx"
   },
   "healthy-meeting-guide": {
@@ -899,27 +908,36 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/uS6L0fR",
-   "en": "https://litt.ly/solobiztools/sale/uS6L0fR",
-   "ja": "https://litt.ly/solobiztools/sale/uS6L0fR",
-   "zh": "https://litt.ly/solobiztools/sale/uS6L0fR"
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "hk-mpf-tax-rent": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   },
   "holdem-jp": {
    "littly": null,
    "payhip": "https://payhip.com/b/yh0XG",
    "booth": "https://solobiztools.booth.pm/items/9430265",
-   "ko": "https://payhip.com/b/yh0XG",
-   "en": "https://payhip.com/b/yh0XG",
-   "ja": "https://payhip.com/b/yh0XG",
-   "zh": "https://payhip.com/b/yh0XG"
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9430265",
+   "zh": null
   },
   "home-baking-25": {
    "littly": "https://litt.ly/solobiztools/sale/YIaoRNl",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409696",
    "ko": "https://litt.ly/solobiztools/sale/YIaoRNl",
-   "en": "https://litt.ly/solobiztools/sale/YIaoRNl",
+   "en": "https://solobiztools.pocketsflow.com/6b22468a8aba56a72d21330e",
    "ja": "https://solobiztools.booth.pm/items/9409696",
-   "zh": "https://litt.ly/solobiztools/sale/YIaoRNl"
+   "zh": "https://solobiztools.pocketsflow.com/6b22468a8aba56a72d21330e"
   },
   "home-reno-kit": {
    "littly": "https://litt.ly/solobiztools/sale/XrSdL0s",
@@ -927,7 +945,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/XrSdL0s",
    "en": "https://payhip.com/b/nTUOR",
-   "ja": "https://payhip.com/b/nTUOR",
+   "ja": "https://solobiztools.booth.pm/items/9409195",
    "zh": "https://payhip.com/b/nTUOR"
   },
   "janggi-kr": {
@@ -935,135 +953,162 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/Oa0vKoH",
-   "en": "https://litt.ly/solobiztools/sale/Oa0vKoH",
-   "ja": "https://litt.ly/solobiztools/sale/Oa0vKoH",
-   "zh": "https://litt.ly/solobiztools/sale/Oa0vKoH"
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "jeonse-d30": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "jeonse-defense-kr": {
    "littly": "https://litt.ly/solobiztools/sale/NkeJf36",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/NkeJf36",
-   "en": "https://litt.ly/solobiztools/sale/NkeJf36",
-   "ja": "https://litt.ly/solobiztools/sale/NkeJf36",
-   "zh": "https://litt.ly/solobiztools/sale/NkeJf36"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "jeonse-shield-kit": {
    "littly": "https://litt.ly/solobiztools/sale/pqvswoL",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/pqvswoL",
-   "en": "https://litt.ly/solobiztools/sale/pqvswoL",
-   "ja": "https://litt.ly/solobiztools/sale/pqvswoL",
-   "zh": "https://litt.ly/solobiztools/sale/pqvswoL"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "jlpt-en": {
    "littly": null,
    "payhip": "https://payhip.com/b/S4DgL",
    "booth": null,
-   "ko": "https://payhip.com/b/S4DgL",
+   "ko": null,
    "en": "https://payhip.com/b/S4DgL",
-   "ja": "https://payhip.com/b/S4DgL",
-   "zh": "https://payhip.com/b/S4DgL"
+   "ja": null,
+   "zh": null
   },
   "job-interview-kit": {
    "littly": "https://litt.ly/solobiztools/sale/hriVdXP",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409352",
    "ko": "https://litt.ly/solobiztools/sale/hriVdXP",
-   "en": "https://litt.ly/solobiztools/sale/hriVdXP",
+   "en": "https://solobiztools.pocketsflow.com/6b224aefa2d5c25ca80bbdc6",
    "ja": "https://solobiztools.booth.pm/items/9409352",
-   "zh": "https://litt.ly/solobiztools/sale/hriVdXP"
+   "zh": "https://solobiztools.pocketsflow.com/6b224aefa2d5c25ca80bbdc6"
   },
   "jp-akiya-auction": {
    "littly": null,
    "payhip": "https://payhip.com/b/eY26D",
    "booth": "https://solobiztools.booth.pm/items/9429606",
-   "ko": "https://payhip.com/b/eY26D",
-   "en": "https://payhip.com/b/eY26D",
-   "ja": "https://payhip.com/b/eY26D",
-   "zh": "https://payhip.com/b/eY26D"
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9429606",
+   "zh": null
   },
   "jp-tax-nisa-ja": {
    "littly": null,
    "payhip": "https://payhip.com/b/B18z9",
    "booth": "https://solobiztools.booth.pm/items/9429759",
-   "ko": "https://payhip.com/b/B18z9",
-   "en": "https://payhip.com/b/B18z9",
-   "ja": "https://payhip.com/b/B18z9",
-   "zh": "https://payhip.com/b/B18z9"
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9429759",
+   "zh": null
+  },
+  "jp-unfair-dismissal-reverse": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   },
   "kids-vocab-hanja": {
    "littly": "https://litt.ly/solobiztools/sale/BK1OecK",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/BK1OecK",
-   "en": "https://litt.ly/solobiztools/sale/BK1OecK",
-   "ja": "https://litt.ly/solobiztools/sale/BK1OecK",
-   "zh": "https://litt.ly/solobiztools/sale/BK1OecK"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "korean-topik1": {
    "littly": null,
    "payhip": "https://payhip.com/b/ydUXA",
    "booth": null,
-   "ko": "https://payhip.com/b/ydUXA",
+   "ko": null,
    "en": "https://payhip.com/b/ydUXA",
-   "ja": "https://payhip.com/b/ydUXA",
-   "zh": "https://payhip.com/b/ydUXA"
+   "ja": null,
+   "zh": null
   },
   "kr-yearend-tax": {
    "littly": "https://litt.ly/solobiztools/sale/AV5r2Q9",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/AV5r2Q9",
-   "en": "https://litt.ly/solobiztools/sale/AV5r2Q9",
-   "ja": "https://litt.ly/solobiztools/sale/AV5r2Q9",
-   "zh": "https://litt.ly/solobiztools/sale/AV5r2Q9"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "lang-daily-conversations": {
    "littly": "https://litt.ly/solobiztools/sale/kHvaevs",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9401468",
    "ko": "https://litt.ly/solobiztools/sale/kHvaevs",
-   "en": "https://litt.ly/solobiztools/sale/kHvaevs",
+   "en": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb",
    "ja": "https://solobiztools.booth.pm/items/9401468",
-   "zh": "https://litt.ly/solobiztools/sale/kHvaevs"
+   "zh": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb"
   },
   "loan-credit-refinance": {
    "littly": "https://litt.ly/solobiztools/sale/n1tQbad",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/n1tQbad",
-   "en": "https://litt.ly/solobiztools/sale/n1tQbad",
-   "ja": "https://litt.ly/solobiztools/sale/n1tQbad",
-   "zh": "https://litt.ly/solobiztools/sale/n1tQbad"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "mahjong-jp": {
    "littly": null,
    "payhip": "https://payhip.com/b/S0Uan",
    "booth": "https://solobiztools.booth.pm/items/9430287",
-   "ko": "https://payhip.com/b/S0Uan",
-   "en": "https://payhip.com/b/S0Uan",
-   "ja": "https://payhip.com/b/S0Uan",
-   "zh": "https://payhip.com/b/S0Uan"
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9430287",
+   "zh": null
   },
   "meal-prep-15": {
    "littly": "https://litt.ly/solobiztools/sale/61MXNUY",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409633",
    "ko": "https://litt.ly/solobiztools/sale/61MXNUY",
-   "en": "https://litt.ly/solobiztools/sale/61MXNUY",
+   "en": "https://solobiztools.pocketsflow.com/6b2245d48aba56a72d20f379",
    "ja": "https://solobiztools.booth.pm/items/9409633",
-   "zh": "https://litt.ly/solobiztools/sale/61MXNUY"
+   "zh": "https://solobiztools.pocketsflow.com/6b2245d48aba56a72d20f379"
+  },
+  "medical-bill-audit": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   },
   "medical-claim-kit": {
    "littly": "https://litt.ly/solobiztools/sale/JBI4MRo",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410251",
    "ko": "https://litt.ly/solobiztools/sale/JBI4MRo",
-   "en": "https://litt.ly/solobiztools/sale/JBI4MRo",
+   "en": "https://solobiztools.pocketsflow.com/6b224ee9a2d5c25ca80cf57c",
    "ja": "https://solobiztools.booth.pm/items/9410251",
-   "zh": "https://litt.ly/solobiztools/sale/JBI4MRo"
+   "zh": "https://solobiztools.pocketsflow.com/6b224ee9a2d5c25ca80cf57c"
   },
   "meeting-notes-kit": {
    "littly": "https://litt.ly/solobiztools/sale/D1DiQxK",
@@ -1071,7 +1116,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/D1DiQxK",
    "en": "https://payhip.com/b/wD7U3",
-   "ja": "https://payhip.com/b/wD7U3",
+   "ja": "https://solobiztools.booth.pm/items/9409154",
    "zh": "https://payhip.com/b/wD7U3"
   },
   "money-leaks": {
@@ -1080,7 +1125,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401331",
    "ko": "https://litt.ly/solobiztools/sale/w3o0ZTj",
    "en": "https://payhip.com/b/FoiyT",
-   "ja": "https://payhip.com/b/FoiyT",
+   "ja": "https://solobiztools.booth.pm/items/9401331",
    "zh": "https://payhip.com/b/FoiyT"
   },
   "moving-house-kit": {
@@ -1088,36 +1133,36 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410215",
    "ko": "https://litt.ly/solobiztools/sale/TZhx2vj",
-   "en": "https://litt.ly/solobiztools/sale/TZhx2vj",
+   "en": "https://solobiztools.pocketsflow.com/6b224e20a2d5c25ca80cb32f",
    "ja": "https://solobiztools.booth.pm/items/9410215",
-   "zh": "https://litt.ly/solobiztools/sale/TZhx2vj"
+   "zh": "https://solobiztools.pocketsflow.com/6b224e20a2d5c25ca80cb32f"
   },
   "multi-lang-flashcard": {
    "littly": "https://litt.ly/solobiztools/sale/8DpeMMF",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410140",
    "ko": "https://litt.ly/solobiztools/sale/8DpeMMF",
-   "en": "https://litt.ly/solobiztools/sale/8DpeMMF",
+   "en": "https://solobiztools.pocketsflow.com/6b224d4ba2d5c25ca80c66ec",
    "ja": "https://solobiztools.booth.pm/items/9410140",
-   "zh": "https://litt.ly/solobiztools/sale/8DpeMMF"
+   "zh": "https://solobiztools.pocketsflow.com/6b224d4ba2d5c25ca80c66ec"
   },
   "music-hobby": {
    "littly": "https://litt.ly/solobiztools/sale/VLxL6Hk",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/VLxL6Hk",
-   "en": "https://litt.ly/solobiztools/sale/VLxL6Hk",
-   "ja": "https://litt.ly/solobiztools/sale/VLxL6Hk",
-   "zh": "https://litt.ly/solobiztools/sale/VLxL6Hk"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "ncs-core": {
    "littly": "https://litt.ly/solobiztools/sale/tbobJ4V",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/tbobJ4V",
-   "en": "https://litt.ly/solobiztools/sale/tbobJ4V",
-   "ja": "https://litt.ly/solobiztools/sale/tbobJ4V",
-   "zh": "https://litt.ly/solobiztools/sale/tbobJ4V"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "neck-back-reset": {
    "littly": "https://litt.ly/solobiztools/sale/A6qsGy3",
@@ -1125,8 +1170,17 @@
    "booth": "https://solobiztools.booth.pm/items/9404718",
    "ko": "https://litt.ly/solobiztools/sale/A6qsGy3",
    "en": "https://payhip.com/b/K8QpN",
-   "ja": "https://payhip.com/b/K8QpN",
+   "ja": "https://solobiztools.booth.pm/items/9404718",
    "zh": "https://payhip.com/b/K8QpN"
+  },
+  "njob-tax-reverse": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "one-line-biz": {
    "littly": "https://litt.ly/solobiztools/sale/4llbdtQ",
@@ -1134,7 +1188,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401999",
    "ko": "https://litt.ly/solobiztools/sale/4llbdtQ",
    "en": "https://payhip.com/b/0CWmy",
-   "ja": "https://payhip.com/b/0CWmy",
+   "ja": "https://solobiztools.booth.pm/items/9401999",
    "zh": "https://payhip.com/b/0CWmy"
   },
   "parenting-teen-guide": {
@@ -1142,81 +1196,81 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/baHXNIv",
-   "en": "https://litt.ly/solobiztools/sale/baHXNIv",
-   "ja": "https://litt.ly/solobiztools/sale/baHXNIv",
-   "zh": "https://litt.ly/solobiztools/sale/baHXNIv"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "pension-tax-saving": {
    "littly": "https://litt.ly/solobiztools/sale/yaZeliY",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/yaZeliY",
-   "en": "https://litt.ly/solobiztools/sale/yaZeliY",
-   "ja": "https://litt.ly/solobiztools/sale/yaZeliY",
-   "zh": "https://litt.ly/solobiztools/sale/yaZeliY"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "pet-care-guide": {
    "littly": "https://litt.ly/solobiztools/sale/0n6h6xE",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/0n6h6xE",
-   "en": "https://litt.ly/solobiztools/sale/0n6h6xE",
-   "ja": "https://litt.ly/solobiztools/sale/0n6h6xE",
-   "zh": "https://litt.ly/solobiztools/sale/0n6h6xE"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "pet-care-kit": {
    "littly": "https://litt.ly/solobiztools/sale/BpP1pDw",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409377",
    "ko": "https://litt.ly/solobiztools/sale/BpP1pDw",
-   "en": "https://litt.ly/solobiztools/sale/BpP1pDw",
+   "en": "https://solobiztools.pocketsflow.com/6b224b56a2d5c25ca80bd7de",
    "ja": "https://solobiztools.booth.pm/items/9409377",
-   "zh": "https://litt.ly/solobiztools/sale/BpP1pDw"
+   "zh": "https://solobiztools.pocketsflow.com/6b224b56a2d5c25ca80bd7de"
   },
   "phone-photo-reels": {
    "littly": "https://litt.ly/solobiztools/sale/XmV3Oyk",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409468",
    "ko": "https://litt.ly/solobiztools/sale/XmV3Oyk",
-   "en": "https://litt.ly/solobiztools/sale/XmV3Oyk",
+   "en": "https://solobiztools.pocketsflow.com/6b2243378aba56a72d2030e0",
    "ja": "https://solobiztools.booth.pm/items/9409468",
-   "zh": "https://litt.ly/solobiztools/sale/XmV3Oyk"
+   "zh": "https://solobiztools.pocketsflow.com/6b2243378aba56a72d2030e0"
   },
   "plant-care-kit": {
    "littly": "https://litt.ly/solobiztools/sale/7Luc62B",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/7Luc62B",
-   "en": "https://litt.ly/solobiztools/sale/7Luc62B",
-   "ja": "https://litt.ly/solobiztools/sale/7Luc62B",
-   "zh": "https://litt.ly/solobiztools/sale/7Luc62B"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "poker-holdem-en": {
    "littly": null,
    "payhip": null,
    "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
+   "ko": null,
+   "en": "https://solobiztools.pocketsflow.com/6b2547f00d03a5da58d10b1a",
+   "ja": null,
+   "zh": null
   },
   "poker-holdem-kr": {
    "littly": "https://litt.ly/solobiztools/sale/4yMxum8",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/4yMxum8",
-   "en": "https://litt.ly/solobiztools/sale/4yMxum8",
-   "ja": "https://litt.ly/solobiztools/sale/4yMxum8",
-   "zh": "https://litt.ly/solobiztools/sale/4yMxum8"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "product-photo-kit": {
    "littly": "https://litt.ly/solobiztools/sale/cYZaj1A",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/cYZaj1A",
-   "en": "https://litt.ly/solobiztools/sale/cYZaj1A",
-   "ja": "https://litt.ly/solobiztools/sale/cYZaj1A",
-   "zh": "https://litt.ly/solobiztools/sale/cYZaj1A"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "prompt-workbench-kit": {
    "littly": "https://litt.ly/solobiztools/sale/aYPzAlx",
@@ -1224,8 +1278,50 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/aYPzAlx",
    "en": "https://payhip.com/b/D3eBU",
-   "ja": "https://payhip.com/b/D3eBU",
+   "ja": "https://solobiztools.booth.pm/items/9409022",
    "zh": "https://payhip.com/b/D3eBU"
+  },
+  "quick-save-099": {
+   "littly": null,
+   "payhip": "https://payhip.com/b/MSDQ5",
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/b/MSDQ5",
+   "ja": null,
+   "zh": null
+  },
+  "quick-save-099-zh": {
+   "littly": null,
+   "payhip": "https://payhip.com/b/uLkCU",
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/b/uLkCU"
+  },
+  "quick-save-200-jp": {
+   "littly": null,
+   "payhip": "https://payhip.com/b/3EUBj",
+   "booth": "https://solobiztools.booth.pm/items/9432812",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9432812",
+   "zh": null,
+   "bylang": {
+    "ja": {
+     "payhip": "https://payhip.com/b/3EUBj",
+     "booth": "https://solobiztools.booth.pm/items/9432812"
+    }
+   }
+  },
+  "quick-save-990": {
+   "littly": "https://litt.ly/solobiztools/sale/96xe2k2",
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools/sale/96xe2k2",
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "quiet-closer": {
    "littly": "https://litt.ly/solobiztools/sale/X4WeBWl",
@@ -1233,7 +1329,7 @@
    "booth": "https://solobiztools.booth.pm/items/9401302",
    "ko": "https://litt.ly/solobiztools/sale/X4WeBWl",
    "en": "https://payhip.com/b/d9mXo",
-   "ja": "https://payhip.com/b/d9mXo",
+   "ja": "https://solobiztools.booth.pm/items/9401302",
    "zh": "https://payhip.com/b/d9mXo"
   },
   "realestate-auction": {
@@ -1241,9 +1337,9 @@
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/xWoU5gS",
-   "en": "https://litt.ly/solobiztools/sale/xWoU5gS",
-   "ja": "https://litt.ly/solobiztools/sale/xWoU5gS",
-   "zh": "https://litt.ly/solobiztools/sale/xWoU5gS"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "realestate-kit": {
    "littly": "https://litt.ly/solobiztools/sale/gWk9HUc",
@@ -1251,7 +1347,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/gWk9HUc",
    "en": "https://payhip.com/b/bnNcq",
-   "ja": "https://payhip.com/b/bnNcq",
+   "ja": "https://solobiztools.booth.pm/items/9408967",
    "zh": "https://payhip.com/b/bnNcq"
   },
   "resale-margin-kit": {
@@ -1259,72 +1355,72 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410186",
    "ko": "https://litt.ly/solobiztools/sale/HFWjQQ3",
-   "en": "https://litt.ly/solobiztools/sale/HFWjQQ3",
+   "en": "https://solobiztools.pocketsflow.com/6b224db5a2d5c25ca80c8b06",
    "ja": "https://solobiztools.booth.pm/items/9410186",
-   "zh": "https://litt.ly/solobiztools/sale/HFWjQQ3"
+   "zh": "https://solobiztools.pocketsflow.com/6b224db5a2d5c25ca80c8b06"
   },
   "running-posture": {
    "littly": "https://litt.ly/solobiztools/sale/Xzxt0yY",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/Xzxt0yY",
-   "en": "https://litt.ly/solobiztools/sale/Xzxt0yY",
-   "ja": "https://litt.ly/solobiztools/sale/Xzxt0yY",
-   "zh": "https://litt.ly/solobiztools/sale/Xzxt0yY"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "salary-split-plan": {
    "littly": "https://litt.ly/solobiztools/sale/6fOxBND",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409797",
    "ko": "https://litt.ly/solobiztools/sale/6fOxBND",
-   "en": "https://litt.ly/solobiztools/sale/6fOxBND",
+   "en": "https://solobiztools.pocketsflow.com/6b2247f18aba56a72d21a222",
    "ja": "https://solobiztools.booth.pm/items/9409797",
-   "zh": "https://litt.ly/solobiztools/sale/6fOxBND"
+   "zh": "https://solobiztools.pocketsflow.com/6b2247f18aba56a72d21a222"
   },
   "self-interior": {
    "littly": "https://litt.ly/solobiztools/sale/NbkW68J",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/NbkW68J",
-   "en": "https://litt.ly/solobiztools/sale/NbkW68J",
-   "ja": "https://litt.ly/solobiztools/sale/NbkW68J",
-   "zh": "https://litt.ly/solobiztools/sale/NbkW68J"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "seller-margin-dashboard": {
    "littly": "https://litt.ly/solobiztools/sale/yFGchWX",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/yFGchWX",
-   "en": "https://litt.ly/solobiztools/sale/yFGchWX",
-   "ja": "https://litt.ly/solobiztools/sale/yFGchWX",
-   "zh": "https://litt.ly/solobiztools/sale/yFGchWX"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "senior-care": {
    "littly": "https://litt.ly/solobiztools/sale/4ajnQJl",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/4ajnQJl",
-   "en": "https://litt.ly/solobiztools/sale/4ajnQJl",
-   "ja": "https://litt.ly/solobiztools/sale/4ajnQJl",
-   "zh": "https://litt.ly/solobiztools/sale/4ajnQJl"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "sheet-automation-30": {
    "littly": "https://litt.ly/solobiztools/sale/RURvqIF",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409446",
    "ko": "https://litt.ly/solobiztools/sale/RURvqIF",
-   "en": "https://litt.ly/solobiztools/sale/RURvqIF",
+   "en": "https://solobiztools.pocketsflow.com/6b22426d8aba56a72d1fe097",
    "ja": "https://solobiztools.booth.pm/items/9409446",
-   "zh": "https://litt.ly/solobiztools/sale/RURvqIF"
+   "zh": "https://solobiztools.pocketsflow.com/6b22426d8aba56a72d1fe097"
   },
   "shogi-jp": {
    "littly": null,
    "payhip": "https://payhip.com/b/VYFZ5",
    "booth": "https://solobiztools.booth.pm/items/9429579",
-   "ko": "https://payhip.com/b/VYFZ5",
-   "en": "https://payhip.com/b/VYFZ5",
-   "ja": "https://payhip.com/b/VYFZ5",
-   "zh": "https://payhip.com/b/VYFZ5"
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/items/9429579",
+   "zh": null
   },
   "shortform-ops": {
    "littly": "https://litt.ly/solobiztools/sale/olrpAHd",
@@ -1332,7 +1428,7 @@
    "booth": "https://solobiztools.booth.pm/items/9405010",
    "ko": "https://litt.ly/solobiztools/sale/olrpAHd",
    "en": "https://payhip.com/b/4B1xT",
-   "ja": "https://payhip.com/b/4B1xT",
+   "ja": "https://solobiztools.booth.pm/items/9405010",
    "zh": "https://payhip.com/b/4B1xT"
   },
   "side-income-tracker": {
@@ -1340,27 +1436,27 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410234",
    "ko": "https://litt.ly/solobiztools/sale/RjFwiyp",
-   "en": "https://litt.ly/solobiztools/sale/RjFwiyp",
+   "en": "https://solobiztools.pocketsflow.com/6b224e88a2d5c25ca80cdbcb",
    "ja": "https://solobiztools.booth.pm/items/9410234",
-   "zh": "https://litt.ly/solobiztools/sale/RjFwiyp"
+   "zh": "https://solobiztools.pocketsflow.com/6b224e88a2d5c25ca80cdbcb"
   },
   "sidejob-tax-healthins": {
    "littly": "https://litt.ly/solobiztools/sale/r9tPSEl",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/r9tPSEl",
-   "en": "https://litt.ly/solobiztools/sale/r9tPSEl",
-   "ja": "https://litt.ly/solobiztools/sale/r9tPSEl",
-   "zh": "https://litt.ly/solobiztools/sale/r9tPSEl"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "sleep-condition-kit": {
    "littly": "https://litt.ly/solobiztools/sale/pRQy4fd",
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9410107",
    "ko": "https://litt.ly/solobiztools/sale/pRQy4fd",
-   "en": "https://litt.ly/solobiztools/sale/pRQy4fd",
+   "en": "https://solobiztools.pocketsflow.com/6b224ce3a2d5c25ca80c4b26",
    "ja": "https://solobiztools.booth.pm/items/9410107",
-   "zh": "https://litt.ly/solobiztools/sale/pRQy4fd"
+   "zh": "https://solobiztools.pocketsflow.com/6b224ce3a2d5c25ca80c4b26"
   },
   "small-team-hr-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HbbbSE1",
@@ -1368,7 +1464,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/HbbbSE1",
    "en": "https://payhip.com/b/lgu0H",
-   "ja": "https://payhip.com/b/lgu0H",
+   "ja": "https://solobiztools.booth.pm/items/9409212",
    "zh": "https://payhip.com/b/lgu0H"
   },
   "sns-first-10k": {
@@ -1376,9 +1472,9 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409914",
    "ko": "https://litt.ly/solobiztools/sale/lXWIMUr",
-   "en": "https://litt.ly/solobiztools/sale/lXWIMUr",
+   "en": "https://solobiztools.pocketsflow.com/6b22495e8aba56a72d221006",
    "ja": "https://solobiztools.booth.pm/items/9409914",
-   "zh": "https://litt.ly/solobiztools/sale/lXWIMUr"
+   "zh": "https://solobiztools.pocketsflow.com/6b22495e8aba56a72d221006"
   },
   "startup-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HStWrlA",
@@ -1386,7 +1482,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/HStWrlA",
    "en": "https://payhip.com/b/RqfFz",
-   "ja": "https://payhip.com/b/RqfFz",
+   "ja": "https://solobiztools.booth.pm/items/9409108",
    "zh": "https://payhip.com/b/RqfFz"
   },
   "stock-chart-starter": {
@@ -1395,7 +1491,7 @@
    "booth": "https://solobiztools.booth.pm/items/9403222",
    "ko": "https://litt.ly/solobiztools/sale/9BRAFHb",
    "en": "https://payhip.com/b/7qTpK",
-   "ja": "https://payhip.com/b/7qTpK",
+   "ja": "https://solobiztools.booth.pm/items/9403222",
    "zh": "https://payhip.com/b/7qTpK"
   },
   "study-exam-kit": {
@@ -1404,7 +1500,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/6LxkUR6",
    "en": "https://payhip.com/b/pSRoD",
-   "ja": "https://payhip.com/b/pSRoD",
+   "ja": "https://solobiztools.booth.pm/items/9409132",
    "zh": "https://payhip.com/b/pSRoD"
   },
   "study-habit-kids": {
@@ -1413,7 +1509,7 @@
    "booth": "https://solobiztools.booth.pm/items/9404748",
    "ko": "https://litt.ly/solobiztools/sale/wfdmbUd",
    "en": "https://payhip.com/b/fdmDH",
-   "ja": "https://payhip.com/b/fdmDH",
+   "ja": "https://solobiztools.booth.pm/items/9404748",
    "zh": "https://payhip.com/b/fdmDH"
   },
   "subscription-cut-kit": {
@@ -1421,9 +1517,18 @@
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9409394",
    "ko": "https://litt.ly/solobiztools/sale/tsxEWBL",
-   "en": "https://litt.ly/solobiztools/sale/tsxEWBL",
+   "en": "https://solobiztools.pocketsflow.com/6b224bb9a2d5c25ca80befd0",
    "ja": "https://solobiztools.booth.pm/items/9409394",
-   "zh": "https://litt.ly/solobiztools/sale/tsxEWBL"
+   "zh": "https://solobiztools.pocketsflow.com/6b224bb9a2d5c25ca80befd0"
+  },
+  "taikyo-38": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   },
   "tax-prep-kit": {
    "littly": "https://litt.ly/solobiztools/sale/GW67cqP",
@@ -1431,62 +1536,62 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/GW67cqP",
    "en": "https://payhip.com/b/QqwXx",
-   "ja": "https://payhip.com/b/QqwXx",
+   "ja": "https://solobiztools.booth.pm/items/9409298",
    "zh": "https://payhip.com/b/QqwXx"
   },
   "toeic-800-jp": {
    "littly": null,
    "payhip": null,
    "booth": "https://solobiztools.booth.pm/items/9421886",
-   "ko": "https://solobiztools.booth.pm/items/9421886",
-   "en": "https://solobiztools.booth.pm/items/9421886",
+   "ko": null,
+   "en": null,
    "ja": "https://solobiztools.booth.pm/items/9421886",
-   "zh": "https://solobiztools.booth.pm/items/9421886"
+   "zh": null
   },
   "toeic-850": {
    "littly": "https://litt.ly/solobiztools/sale/8kpDVrF",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/8kpDVrF",
-   "en": "https://litt.ly/solobiztools/sale/8kpDVrF",
-   "ja": "https://litt.ly/solobiztools/sale/8kpDVrF",
-   "zh": "https://litt.ly/solobiztools/sale/8kpDVrF"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "toeic-850-zh": {
    "littly": null,
    "payhip": "https://payhip.com/b/Jx0uV",
    "booth": null,
-   "ko": "https://payhip.com/b/Jx0uV",
-   "en": "https://payhip.com/b/Jx0uV",
-   "ja": "https://payhip.com/b/Jx0uV",
+   "ko": null,
+   "en": null,
+   "ja": null,
    "zh": "https://payhip.com/b/Jx0uV"
   },
   "topik2-en": {
    "littly": null,
    "payhip": "https://payhip.com/b/RrQfe",
    "booth": null,
-   "ko": "https://payhip.com/b/RrQfe",
+   "ko": null,
    "en": "https://payhip.com/b/RrQfe",
-   "ja": "https://payhip.com/b/RrQfe",
-   "zh": "https://payhip.com/b/RrQfe"
+   "ja": null,
+   "zh": null
   },
   "travel-bangkok-chiangmai": {
    "littly": "https://litt.ly/solobiztools/sale/B5Y8SS0",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/B5Y8SS0",
-   "en": "https://litt.ly/solobiztools/sale/B5Y8SS0",
-   "ja": "https://litt.ly/solobiztools/sale/B5Y8SS0",
-   "zh": "https://litt.ly/solobiztools/sale/B5Y8SS0"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "travel-japan-cheat": {
    "littly": "https://litt.ly/solobiztools/sale/I4ny4v5",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/I4ny4v5",
-   "en": "https://litt.ly/solobiztools/sale/I4ny4v5",
-   "ja": "https://litt.ly/solobiztools/sale/I4ny4v5",
-   "zh": "https://litt.ly/solobiztools/sale/I4ny4v5"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "travel-kit": {
    "littly": "https://litt.ly/solobiztools/sale/VQKWP00",
@@ -1494,26 +1599,53 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/VQKWP00",
    "en": "https://payhip.com/b/V45Nw",
-   "ja": "https://payhip.com/b/V45Nw",
+   "ja": "https://solobiztools.booth.pm/items/9409081",
    "zh": "https://payhip.com/b/V45Nw"
+  },
+  "tw-deposit-defense": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   },
   "tw-etf-cashflow": {
    "littly": null,
    "payhip": "https://payhip.com/b/sta0u",
    "booth": null,
-   "ko": "https://payhip.com/b/sta0u",
-   "en": "https://payhip.com/b/sta0u",
-   "ja": "https://payhip.com/b/sta0u",
+   "ko": null,
+   "en": null,
+   "ja": null,
    "zh": "https://payhip.com/b/sta0u"
   },
   "tw-foreclosure": {
    "littly": null,
    "payhip": "https://payhip.com/b/2Lu4N",
    "booth": null,
-   "ko": "https://payhip.com/b/2Lu4N",
-   "en": "https://payhip.com/b/2Lu4N",
-   "ja": "https://payhip.com/b/2Lu4N",
+   "ko": null,
+   "en": null,
+   "ja": null,
    "zh": "https://payhip.com/b/2Lu4N"
+  },
+  "tw-inheritance-3m": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
+  },
+  "tw-labor-tax-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://solobiztools.pocketsflow.com/6b2547820d03a5da58d0f451"
   },
   "two-hour-focus": {
    "littly": "https://litt.ly/solobiztools/sale/PUv8Fmt",
@@ -1521,53 +1653,71 @@
    "booth": "https://solobiztools.booth.pm/items/9401386",
    "ko": "https://litt.ly/solobiztools/sale/PUv8Fmt",
    "en": "https://payhip.com/b/HWBV0",
-   "ja": "https://payhip.com/b/HWBV0",
+   "ja": "https://solobiztools.booth.pm/items/9401386",
    "zh": "https://payhip.com/b/HWBV0"
+  },
+  "unpaid-invoice-72h": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   },
   "us-credit-mortgage": {
    "littly": null,
    "payhip": "https://payhip.com/b/T2H0a",
    "booth": null,
-   "ko": "https://payhip.com/b/T2H0a",
+   "ko": null,
    "en": "https://payhip.com/b/T2H0a",
-   "ja": "https://payhip.com/b/T2H0a",
-   "zh": "https://payhip.com/b/T2H0a"
+   "ja": null,
+   "zh": null
   },
   "us-foreclosure-taxlien": {
    "littly": null,
    "payhip": "https://payhip.com/b/CJSTo",
    "booth": null,
-   "ko": "https://payhip.com/b/CJSTo",
+   "ko": null,
    "en": "https://payhip.com/b/CJSTo",
-   "ja": "https://payhip.com/b/CJSTo",
-   "zh": "https://payhip.com/b/CJSTo"
+   "ja": null,
+   "zh": null
   },
   "us-freelancer-tax": {
    "littly": null,
    "payhip": "https://payhip.com/b/Ni9eO",
    "booth": null,
-   "ko": "https://payhip.com/b/Ni9eO",
+   "ko": null,
    "en": "https://payhip.com/b/Ni9eO",
-   "ja": "https://payhip.com/b/Ni9eO",
-   "zh": "https://payhip.com/b/Ni9eO"
+   "ja": null,
+   "zh": null
   },
   "us-legal-shield": {
    "littly": null,
    "payhip": "https://payhip.com/b/5gsr1",
    "booth": null,
-   "ko": "https://payhip.com/b/5gsr1",
+   "ko": null,
    "en": "https://payhip.com/b/5gsr1",
-   "ja": "https://payhip.com/b/5gsr1",
-   "zh": "https://payhip.com/b/5gsr1"
+   "ja": null,
+   "zh": null
+  },
+  "us-retirement-401k": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://solobiztools.pocketsflow.com/6b2546470d03a5da58d0afd1",
+   "ja": null,
+   "zh": null
   },
   "used-car-check": {
    "littly": "https://litt.ly/solobiztools/sale/JusulTn",
    "payhip": null,
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/JusulTn",
-   "en": "https://litt.ly/solobiztools/sale/JusulTn",
-   "ja": "https://litt.ly/solobiztools/sale/JusulTn",
-   "zh": "https://litt.ly/solobiztools/sale/JusulTn"
+   "en": null,
+   "ja": null,
+   "zh": null
   },
   "video-prod-kit": {
    "littly": "https://litt.ly/solobiztools/sale/gmUOidS",
@@ -1575,7 +1725,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/gmUOidS",
    "en": "https://payhip.com/b/95RU4",
-   "ja": "https://payhip.com/b/95RU4",
+   "ja": "https://solobiztools.booth.pm/items/9409243",
    "zh": "https://payhip.com/b/95RU4"
   },
   "wedding-event-kit": {
@@ -1584,7 +1734,7 @@
    "booth": null,
    "ko": "https://litt.ly/solobiztools/sale/TADKFz9",
    "en": "https://payhip.com/b/Bo3Lr",
-   "ja": "https://payhip.com/b/Bo3Lr",
+   "ja": "https://solobiztools.booth.pm/items/9409169",
    "zh": "https://payhip.com/b/Bo3Lr"
   },
   "zero-ad-regulars": {
@@ -1593,158 +1743,8 @@
    "booth": "https://solobiztools.booth.pm/items/9401372",
    "ko": "https://litt.ly/solobiztools/sale/HVA0frl",
    "en": "https://payhip.com/b/Y4Vu1",
-   "ja": "https://payhip.com/b/Y4Vu1",
+   "ja": "https://solobiztools.booth.pm/items/9401372",
    "zh": "https://payhip.com/b/Y4Vu1"
-  },
-  "cert-driver": {
-   "littly": "https://litt.ly/solobiztools/sale/aQZ9NDB",
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools/sale/aQZ9NDB",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "tw-labor-tax-zh": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "us-retirement-401k": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "quick-save-990": {
-   "littly": "https://litt.ly/solobiztools/sale/96xe2k2",
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools/sale/96xe2k2",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "quick-save-099": {
-   "littly": null,
-   "payhip": "https://payhip.com/b/MSDQ5",
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/b/MSDQ5",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "quick-save-200-jp": {
-   "littly": null,
-   "payhip": "https://payhip.com/b/3EUBj",
-   "booth": "https://solobiztools.booth.pm/items/9432812",
-   "ko": "https://payhip.com/b/3EUBj",
-   "en": "https://payhip.com/b/3EUBj",
-   "ja": "https://payhip.com/b/3EUBj",
-   "zh": "https://payhip.com/b/3EUBj",
-   "bylang": {
-    "ja": {
-     "payhip": "https://payhip.com/b/3EUBj",
-     "booth": "https://solobiztools.booth.pm/items/9432812"
-    }
-   }
-  },
-  "quick-save-099-zh": {
-   "littly": null,
-   "payhip": "https://payhip.com/b/uLkCU",
-   "booth": null,
-   "ko": "https://payhip.com/b/uLkCU",
-   "en": "https://payhip.com/b/uLkCU",
-   "ja": "https://payhip.com/b/uLkCU",
-   "zh": "https://payhip.com/b/uLkCU"
-  },
-  "jeonse-d30": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "unpaid-invoice-72h": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "taikyo-38": {
-   "littly": null,
-   "payhip": null,
-   "booth": "https://solobiztools.booth.pm/",
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://solobiztools.booth.pm/",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "tw-deposit-defense": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "njob-tax-reverse": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "hk-mpf-tax-rent": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "medical-bill-audit": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "jp-unfair-dismissal-reverse": {
-   "littly": null,
-   "payhip": null,
-   "booth": "https://solobiztools.booth.pm/",
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://solobiztools.booth.pm/",
-   "zh": "https://payhip.com/KorenartTools"
-  },
-  "tw-inheritance-3m": {
-   "littly": null,
-   "payhip": null,
-   "booth": null,
-   "ko": "https://litt.ly/solobiztools",
-   "en": "https://payhip.com/KorenartTools",
-   "ja": "https://payhip.com/KorenartTools",
-   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -2431,7 +2431,7 @@
   "holdem-jp": {
    "slug": "holdem-jp",
    "lang": "ja",
-   "url": "https://payhip.com/b/yh0XG",
+   "url": "https://solobiztools.booth.pm/items/9430265",
    "store": "https://korenart.kr/store/p/ja/holdem-jp.html",
    "price": "¥780",
    "in_store": true
@@ -2503,7 +2503,7 @@
   "jp-akiya-auction": {
    "slug": "jp-akiya-auction",
    "lang": "ja",
-   "url": "https://payhip.com/b/eY26D",
+   "url": "https://solobiztools.booth.pm/items/9429606",
    "store": "https://korenart.kr/store/p/ja/jp-akiya-auction.html",
    "price": "¥780",
    "in_store": true
@@ -2511,7 +2511,7 @@
   "jp-tax-nisa-ja": {
    "slug": "jp-tax-nisa-ja",
    "lang": "ja",
-   "url": "https://payhip.com/b/B18z9",
+   "url": "https://solobiztools.booth.pm/items/9429759",
    "store": "https://korenart.kr/store/p/ja/jp-tax-nisa-ja.html",
    "price": "¥780",
    "in_store": true
@@ -2567,7 +2567,7 @@
   "mahjong-jp": {
    "slug": "mahjong-jp",
    "lang": "ja",
-   "url": "https://payhip.com/b/S0Uan",
+   "url": "https://solobiztools.booth.pm/items/9430287",
    "store": "https://korenart.kr/store/p/ja/mahjong-jp.html",
    "price": "¥780",
    "in_store": true
@@ -2815,7 +2815,7 @@
   "shogi-jp": {
    "slug": "shogi-jp",
    "lang": "ja",
-   "url": "https://payhip.com/b/VYFZ5",
+   "url": "https://solobiztools.booth.pm/items/9429579",
    "store": "https://korenart.kr/store/p/ja/shogi-jp.html",
    "price": "¥780",
    "in_store": true
@@ -3071,7 +3071,7 @@
   "tw-labor-tax-zh": {
    "slug": "tw-labor-tax-zh",
    "lang": "zh",
-   "url": "https://payhip.com/KorenartTools",
+   "url": "https://solobiztools.pocketsflow.com/6b2547820d03a5da58d0f451",
    "store": "https://korenart.kr/store/p/zh/tw-labor-tax-zh.html",
    "price": "US$4.99",
    "in_store": true
@@ -3079,7 +3079,7 @@
   "us-retirement-401k": {
    "slug": "us-retirement-401k",
    "lang": "en",
-   "url": "https://payhip.com/KorenartTools",
+   "url": "https://solobiztools.pocketsflow.com/6b2546470d03a5da58d0afd1",
    "store": "https://korenart.kr/store/p/en/us-retirement-401k.html",
    "price": "US$4.99",
    "in_store": true
@@ -3103,7 +3103,7 @@
   "quick-save-200-jp": {
    "slug": "quick-save-200-jp",
    "lang": "ja",
-   "url": "https://payhip.com/b/3EUBj",
+   "url": "https://solobiztools.booth.pm/items/9432812",
    "store": "https://korenart.kr/store/p/ja/quick-save-200-jp.html",
    "price": "¥200",
    "in_store": true
