@@ -2087,6 +2087,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "tw-golden-lion-return-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3831,6 +3840,14 @@
    "lang": "en",
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-probono-majority-shareholder.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "tw-golden-lion-return-zh": {
+   "slug": "tw-golden-lion-return-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-golden-lion-return-zh.html",
    "price": "US$1.99",
    "in_store": true
   }
