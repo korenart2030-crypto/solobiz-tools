@@ -2222,6 +2222,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "kr-campus-secret-contract-love": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4087,6 +4096,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/en/us-rival-editors-fake-fiance.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "kr-campus-secret-contract-love": {
+   "slug": "kr-campus-secret-contract-love",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/kr-campus-secret-contract-love.html",
+   "price": "₩3,900",
    "in_store": true
   }
  }

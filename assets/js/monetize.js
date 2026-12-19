@@ -258,6 +258,7 @@
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:13.5px;line-height:1.5;color:#17305C;text-align:center}",
     ".mz-pickle__t{font-weight:800;letter-spacing:-.01em}",
     ".mz-pickle a.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;color:#fff !important;",
+    ".mz-pickle a.mz-pickle__cta{max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;line-height:1.35}",
     "  font-weight:800;font-size:13px;text-decoration:none !important;white-space:nowrap;border:1px solid #245BC0;line-height:1.4}",
     ".mz-pickle a.mz-pickle__cta:hover{background:#1F59C4;color:#fff !important}",
     ".mz-topstrip + .mz-pickle-slot .mz-pickle{margin-top:2px}",
@@ -752,10 +753,12 @@
     box.textContent = "📖 " + tx;
     slot.appendChild(box);
   }
+  /* 2026-12-20 04:36 — 40% 제휴 모집은 영어권(en·USD)만 유지. KO·JA·ZH 는 0건 */
   function partnerLink() {
+    if (C.lang !== "en") return null;
     var P = M.partner || {};
-    var url = (P.urlByLang || {})[C.lang] || ("https://korenart.kr/store/" + (C.lang || "ko") + "/#partner");
-    var tx = (P.text || {})[C.lang] || (P.text || {}).ko || "40% partner program";
+    var url = (P.urlByLang || {}).en || "https://korenart.kr/store/en/#partner";
+    var tx = (P.text || {}).en || "Earn 40% on every Payhip sale — one Payhip partner link covers the whole store";
     var box = text("div", "mz-partner");
     box.setAttribute("data-mz-partner", "1");
     box.innerHTML = '🤝 <a href="' + url + '" target="_blank" rel="noopener">' + tx + ' →</a>';
@@ -822,6 +825,21 @@
     pSlot.setAttribute("data-mz-pickle-slot", "1");
     box.appendChild(pSlot);
     fillPickleSlot(pSlot, pageLang());
+    try {
+      var lg = pageLang();
+      var emT2 = {
+        ko: "📩 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 →",
+        en: "📩 1 free book for your email + 1+1 free when you invite a friend →",
+        ja: "📩 メール登録で1冊無料＋友だち招待で双方1+1無料 →",
+        zh: "📩 填寫信箱免費 1 本＋邀請朋友雙方 1+1 免費 →"
+      };
+      var emA2 = document.createElement("a");
+      emA2.href = "/store/member/?lang=" + lg;
+      emA2.setAttribute("data-mz-emailpromo", "1");
+      emA2.style.cssText = "display:block;margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410 !important;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none";
+      emA2.textContent = emT2[lg] || emT2.ko;
+      box.appendChild(emA2);
+    } catch (e) {}
     return box;
   }
   function isStoreCatalogPage() {
@@ -1150,13 +1168,14 @@
         end.appendChild(wrap);
         var pb = pickleBoxFor(C.lang);
         if (pb) end.appendChild(pb);
-        if (C.lang !== "zh") end.appendChild(partnerLink());
+        var plEnd = partnerLink();
+        if (plEnd) end.appendChild(plEnd);
         node.parentNode.replaceChild(end, node);
       } else {
         node.parentNode.replaceChild(wrap, node);
         /* 40% 파트너 모집 링크 — 하단 제휴 광고 바로 아래, 같은 폭·같은 양식으로 딱 붙임 (ZH 절대 규칙: 0건) */
-        if (C.lang !== "zh") {
-          var pl = partnerLink();
+        var pl = partnerLink();
+        if (pl) {
           wrap.classList.add("mz-aff--pair");
           pl.classList.add("mz-partner--pair");
           if (wrap.parentNode) wrap.parentNode.insertBefore(pl, wrap.nextSibling);
@@ -1169,10 +1188,10 @@
      4. 국민 앱 공유 바 (나라별)
      ============================================================ */
   var SHARE_DEFS = {
-    ko: [["share", "📱 카톡/공유"], ["x", "X"], ["band", "네이버 밴드"], ["copy", "🔗 링크 복사"]],
-    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["reddit", "Reddit"], ["share", "📱 Share"], ["copy", "🔗 Copy Link"]],
-    ja: [["line", "LINE"], ["x", "X"], ["share", "📱 共有"], ["copy", "🔗 URLコピー"]],
-    zh: [["line", "LINE"], ["wa", "WhatsApp"], ["fb", "Facebook"], ["share", "📱 分享"], ["copy", "🔗 複製連結"]]
+    ko: [["share", "📱 카톡/공유"], ["x", "X"], ["band", "네이버 밴드"], ["copy", "🔗 책 주소 복사"]],
+    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["reddit", "Reddit"], ["share", "📱 Share"], ["copy", "🔗 Copy book link"]],
+    ja: [["line", "LINE"], ["x", "X"], ["share", "📱 共有"], ["copy", "🔗 本のURLをコピー"]],
+    zh: [["line", "LINE"], ["wa", "WhatsApp"], ["fb", "Facebook"], ["share", "📱 分享"], ["copy", "🔗 複製書籍連結"]]
   };
   /* 무료 도구·체험판·무료 목록용 — '내 결과·이 도구 공유하기' (카카오톡·X·링크 복사) */
   var TOOL_SHARE_DEFS = {
@@ -1193,7 +1212,14 @@
     ja: "この無料ツール、試してみて: ",
     zh: "推薦這個免費工具: "
   };
+  /* 2026-12-20 04:50 — 일반 공유 바를 '추천(초대) 링크'로 오해하지 않게 '책 주소 복사' 문구로 명확히 */
   var SHARE_TOAST = {
+    ko: { copy: "책 주소를 복사했어요", share: "책 주소를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
+    en: { copy: "Book link copied", share: "Book link copied — paste it into a chat" },
+    ja: { copy: "本のURLをコピーしました", share: "本のURLをコピーしました — LINEに貼り付けてください" },
+    zh: { copy: "已複製書籍連結", share: "已複製書籍連結 — 貼到 LINE・WhatsApp 即可" }
+  };
+  var TOOL_TOAST = {
     ko: { copy: "링크를 복사했어요", share: "추천 문구와 링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
     en: { copy: "Link copied", share: "Copied the text and link — paste it into a chat" },
     ja: { copy: "URLをコピーしました", share: "おすすめ文とURLをコピーしました — LINEに貼り付けてください" },
@@ -1224,16 +1250,17 @@
     }
     return url;
   }
-  function doNativeShare(title, textLine, url, lang) {
+  function doNativeShare(title, textLine, url, lang, tst) {
+    var tt = tst || SHARE_TOAST;
     if (navigator.share) {
       try {
         navigator.share({ title: title, text: textLine, url: url }).catch(function () {});
         return;
       } catch (e) {}
     }
-    /* PC 등 미지원 → 추천문구 + URL 복사 토스트 */
+    /* PC 등 미지원 → 주소/문구 복사 토스트 */
     copyText(textLine + "\n" + url, function () {
-      toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).share);
+      toast((tt[lang] || tt.ko).share);
     });
   }
   function shareMode() {
@@ -1282,8 +1309,9 @@
         el = document.createElement("button");
         el.type = "button";
         el.addEventListener("click", function () {
-          if (kind === "copy") copyText(url, function () { toast((SHARE_TOAST[lang] || SHARE_TOAST.ko).copy); });
-          else doNativeShare(title, textLine, url, lang);
+          var tt = isPage ? SHARE_TOAST : TOOL_TOAST;
+          if (kind === "copy") copyText(url, function () { toast((tt[lang] || tt.ko).copy); });
+          else doNativeShare(title, textLine, url, lang, tt);
         });
       } else {
         el = document.createElement("a");
@@ -1536,34 +1564,34 @@
      · document.visibilityState / focus 복귀 시 나갔다 돌아온 경과 시간 ≥ 15초 → "피클 시작 확인! 책이 열렸습니다 🎉" + 이 책 전편 자동 해제
      · 15초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
   var GATE_PICKLE_TXT = {
-    ko: { btn: "🥒 피클 AI 무료로 시작하고 원하는 책 3권 무료 보기 →",
-          wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 책이 자동으로 열립니다 (잠시 대기 중…)",
-          ok: "피클 시작 확인! 책이 열렸습니다 🎉",
+    ko: { btn: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →",
+          wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 원하는 책 무료 열람권 3장이 지급됩니다 (잠시 대기 중…)",
+          ok: "피클 시작 확인! 원하는 책 무료 열람권 3장이 지급됐습니다 🎉",
           early: "피클 가입을 진행하신 뒤 다시 돌아와 주세요" },
-    en: { btn: "🥒 Start Pickle AI free and see any 3 books free →",
-          wait: "The Pickle invite window has opened! Join and then come back to this screen — the book will unlock automatically (waiting…)",
-          ok: "Pickle start confirmed! The book is unlocked 🎉",
+    en: { btn: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →",
+          wait: "The Pickle invite window has opened! Join and then come back to this screen — 3 free book passes for any title will be added automatically (waiting…)",
+          ok: "Pickle start confirmed! 3 free book passes (any title) added 🎉",
           early: "Please finish joining Pickle and come back again" },
-    ja: { btn: "🥒 Pickle AIを無料で始めて、好きな本3冊を無料で読む →",
-          wait: "Pickleの招待ウィンドウが開きました！登録を進めてこの画面に戻ると、本が自動で開きます（待機中…）",
-          ok: "Pickleスタートを確認！本が開きました 🎉",
+    ja: { btn: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →",
+          wait: "Pickleの招待ウィンドウが開きました！登録を進めてこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
+          ok: "Pickleスタートを確認！好きな本の無料閲覧券3枚が付与されました 🎉",
           early: "Pickleの登録を済ませてからもう一度戻ってきてください" }
   };
   /* 2026-12-20 04:10 — 피클 무료 시작 = 원하는 책 3권 무료! (지금 보던 이 책 1권 즉시 자동 해제 + 남은 보너스 2권 저장 → 다른 유료 책 잠금 창에서 1클릭 열기) */
   var GATE_PICKLE_BONUS_TXT = {
-    ko: "🎁 피클 3권 혜택으로 바로 열기 (남은 {n}권)",
-    en: "🎁 Open now with the Pickle 3-book perk ({n} left)",
-    ja: "🎁 Pickle 3冊特典ですぐ開く（残り{n}冊）"
+    ko: "🎟️ 무료 열람권으로 바로 열기 (남은 {n}장)",
+    en: "🎟️ Open now with a free book pass ({n} left)",
+    ja: "🎟️ 無料閲覧券ですぐ開く（残り{n}枚）"
   };
   var GATE_PICKLE_BONUS_OK = {
-    ko: "🎁 피클 3권 혜택 사용 완료 — 책이 열렸습니다 (남은 {n}권)",
-    en: "🎁 Pickle 3-book perk used — the book is unlocked ({n} left)",
-    ja: "🎁 Pickle 3冊特典を使用 — 本が開きました（残り{n}冊）"
+    ko: "🎁 무료 열람권 사용 완료 — 책이 열렸습니다 (남은 {n}장)",
+    en: "🎁 Free book pass used — the book is unlocked ({n} left)",
+    ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{n}枚）"
   };
   var GATE_PICKLE_BONUS_ZERO = {
-    ko: "🎁 피클 3권 혜택 사용 완료 — 책이 열렸습니다",
-    en: "🎁 Pickle 3-book perk used — the book is unlocked",
-    ja: "🎁 Pickle 3冊特典を使用 — 本が開きました"
+    ko: "🎁 무료 열람권 사용 완료 — 책이 열렸습니다",
+    en: "🎁 Free book pass used — the book is unlocked",
+    ja: "🎁 無料閲覧券を使用 — 本が開きました"
   };
   var GATE_PICKLE_URL = "https://pickle.com/i/QB4RWFP2K5KR";
   var GATE_PICKLE_MIN_AWAY = 15000;
@@ -1580,13 +1608,17 @@
     var a = pickleUnlockedList();
     if (a.indexOf(slug) === -1) { a.push(slug); lsSet(PICKLE_UNLOCK_KEY, JSON.stringify(a)); }
   }
+  var PICKLE_BONUS_TTL_MS = 30 * 24 * 60 * 60 * 1000;   /* 2026-12-20 05:07 — 비로그인 피클 열람권 localStorage 30일 보존 */
   function pickleBonusGet() {
     try {
       var raw = lsGet(PICKLE_BONUS_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (typeof o === "number") return { total: 3, remaining: o, granted: true };
-      if (o && typeof o.remaining === "number") return o;
+      if (typeof o === "number") return { total: 3, remaining: o, granted: true, at: Date.now() };
+      if (o && typeof o.remaining === "number") {
+        if (o.at && (Date.now() - Number(o.at)) > PICKLE_BONUS_TTL_MS) return null;   /* 30일 지나면 만료 */
+        return o;
+      }
     } catch (e) {}
     return null;
   }
@@ -1876,7 +1908,7 @@
       var v = String(inp.value || "").trim().toUpperCase();
       if (UNLOCK_CODES.indexOf(v) >= 0) {
         saveUnlock();
-        unlockAndRefresh();
+        unlockAndRefresh(true);
         toast(gateTexts().ok);
       } else {
         err.textContent = gateTexts().err;
@@ -1892,15 +1924,44 @@
     });
   }
 
-  /* 잠금 해제 — 숨긴 단위 복원 + 모달 닫기 */
-  function unlockAndRefresh() {
+  /* 잠금 해제 — 숨긴 단위 복원 + 모달 닫기
+     2026-12-20 05:00 — paid=true(유료 구매 코드)일 때만 광고를 전부 거둔다.
+     무료 열람권·친구 초대·피클 보너스(paid=false)로 연 경우에는 앞 30~40% 광고를 그대로 유지하고,
+     뒷부분(40%~끝)에도 같은 상·중·하 광고를 계속 붙인다. */
+  function mountWebtoonRestAds() {
+    var DATA = window.__CME__;
+    if (!DATA || !DATA.panels) return;
+    var panels = DATA.panels, sc = document.getElementById("scroll");
+    if (!sc) return;
+    var lastInEp = {};
+    panels.forEach(function (p, i) { lastInEp[p.ep] = i; });
+    Object.keys(lastInEp).forEach(function (ep) {
+      var idx = lastInEp[ep];
+      if (idx >= panels.length - 1) return;           /* 마지막 컷 뒤에는 넣지 않는다 */
+      if (GATE.limit && idx < GATE.limit) return;     /* 미리보기 구간은 setupWebtoon 이 이미 넣었다 */
+      if (sc.querySelector('[data-mz-rest-ad="' + ep + '"]')) return;
+      var img = sc.querySelector('img[data-i="' + idx + '"]');
+      if (!img) return;
+      var fig = img.closest("figure") || img;
+      if (!fig.parentNode) return;
+      var h = text("div", "mz-freead");
+      h.setAttribute("data-mz-free-ad", "1");
+      h.setAttribute("data-mz-rest-ad", String(ep));
+      fig.parentNode.insertBefore(h, fig.nextSibling);
+      tripleAdUnit(h);
+      h.setAttribute("data-mz-ad-reason", "episode-rest");
+    });
+  }
+  function unlockAndRefresh(paid) {
     GATE.unlocked = true;
     closeGate();
     [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
     [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
-    /* 무료 미리보기 구간 광고는 잠금 해제(유료 완독) 시 즉시 제거 — 광고 없는 유료 리더 유지 */
-    [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
-    retractReaderTopAds();   /* 미리보기 맨 위 노출광고·피클 초대 배너도 거둔다 */
+    if (paid === true) {
+      /* 무료 미리보기 구간 광고는 유료 완독 시에만 제거 — 광고 없는 유료 리더 */
+      [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+      retractReaderTopAds();   /* 미리보기 맨 위 노출광고·피클 초대 배너도 거둔다 */
+    }
     if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
     if (GATE.onUnlock) { try { GATE.onUnlock(); } catch (e) {} }
@@ -1919,10 +1980,13 @@
     mountAds();
     mountPickleTop();
     initFreeBookAds();
+    try { mountWebtoonRestAds(); } catch (e) {}
+    /* 무료 열람권으로 열어도 앞 미리보기 구간 광고가 지워지지 않았는지 확인 — 없으면 다시 붙인다 */
+    try { if (window.__CME__ && window.__CME__.panels && GATE.limit && !document.querySelector('[data-mz-preview-ad]')) { /* setupWebtoon 이 이미 넣은 경우 */ } } catch (e) {}
   }
   function applyMemberUnlock(adSupported) {
     GATE.unlocked = true;
-    if (GATE.active) unlockAndRefresh();
+    if (GATE.active) unlockAndRefresh(adSupported !== true);
     else if (document.getElementById("mz-gate")) closeGate();
     if (adSupported === true) {
       if (!MZ_READY) { C.free = true; C.adsAllowed = true; return; }
@@ -2506,19 +2570,22 @@
      - 무료 책 리더(free-* · MONETIZE.freeBooks): 잠금 없이 전체 공개,
        읽기/챕터 이동 간격(everyPages·everyChapter)마다 새 광고를 다시 불러 카운팅한다.
      ============================================================ */
+  /* 2026-12-20 05:00 — 미리보기·무료 화면에 광고를 띄우면서 '광고 없음' 문구를 보여주던 것을 삭제.
+     이제 무료(광고 포함) 화면에만 정직한 '무료 · 광고 포함' 표기(있으면)만 남기고, 유료 구매 화면에는 아무 문구도 두지 않는다. */
   var READFLAG_TXT = {
-    ko: { paid: "✓ 광고 없음 — 이 책은 배너 광고 없이 읽습니다.", free: "🎁 무료 · 광고 포함 — 상시 무료판입니다. 읽는 동안 광고가 포함됩니다." },
-    en: { paid: "✓ Ad-free — no banner ads while you read.", free: "🎁 Free · Ad-supported — free edition. Ads are included while you read." },
-    ja: { paid: "✓ 広告なし — 読書中にバナー広告が入りません。", free: "🎁 無料・広告あり — 常時無料版です。読んでいる間に広告が入ります。" },
-    zh: { paid: "✓ 無廣告 — 閱讀過程中沒有橫幅廣告。", free: "🎁 免費・含廣告 — 免費版，閱讀時會包含廣告。" }
+    ko: { free: "🎁 무료 · 광고 포함 — 읽는 동안 광고가 함께 표시됩니다." },
+    en: { free: "🎁 Free · Ad-supported — ads are shown while you read." },
+    ja: { free: "🎁 無料・広告あり — 読んでいる間に広告が表示されます。" },
+    zh: { free: "🎁 免費・含廣告 — 閱讀時會顯示廣告。" }
   };
   function mountReaderFlag() {
     if (C.page !== "read") return;
     if (document.querySelector(".mz-readflag")) return;
+    if (!C.free) return;   /* 유료/미리보기 화면의 '광고 없음' 문구는 표시하지 않는다 */
     var main = document.querySelector("main") || document.body;
-    var tx = (READFLAG_TXT[C.lang] || READFLAG_TXT.ko)[C.free ? "free" : "paid"];
-    var box = text("div", "mz-readflag" + (C.free ? " mz-readflag--free" : ""));
-    box.setAttribute("data-mz-readflag", C.free ? "free" : "paid");
+    var tx = (READFLAG_TXT[C.lang] || READFLAG_TXT.ko).free;
+    var box = text("div", "mz-readflag mz-readflag--free");
+    box.setAttribute("data-mz-readflag", "free");
     box.textContent = tx;
     /* 상단 광고·피클 아래, 첫 본문(섹션) 위에 넣는다 */
     var first = main.querySelector("section, article, .page, .wrap");
@@ -2637,6 +2704,22 @@
       try { pk = pickleBoxFor(C.lang); } catch (e) { pk = null; }
       if (pk) host.appendChild(pk);
     }
+    /* ③-0 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 유도 한 줄 (2026-12-20 05:03) */
+    try {
+      var lg0 = shareLang();
+      var emT = {
+        ko: "📩 이메일 등록 1권 + 친구 초대 양쪽 1+1 무료 →",
+        en: "📩 1 free book for your email + 1+1 free when you invite a friend →",
+        ja: "📩 メール登録で1冊無料＋友だち招待で双方1+1無料 →",
+        zh: "📩 填寫信箱免費 1 本＋邀請朋友雙方 1+1 免費 →"
+      };
+      var emA = document.createElement("a");
+      emA.href = "/store/member/?lang=" + lg0;
+      emA.setAttribute("data-mz-emailpromo", "1");
+      emA.style.cssText = "display:block;margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410 !important;font-weight:800;font-size:12.5px;text-align:center;text-decoration:none";
+      emA.textContent = emT[lg0] || emT.ko;
+      host.appendChild(emA);
+    } catch (e) {}
     /* ③ 나라별 제휴 추천 — ZH(번체중문)는 40% 파트너 없이 AdSense → Amazon Associates 도구 3종 + 고지 (2단) */
     if (C.affAllowed !== false) {
       var am = null;
@@ -2773,9 +2856,28 @@
     GATE.active = true;
     GATE.initY = window.scrollY || 0;
     if (C.page === "read" && (isUnlocked() || pickleSlugUnlocked(C.slug))) {
-      /* ?unlock=KORENART2027 · ?vip=1 · 피클 자동/보너스 해제로 이미 열린 리더 — 상단 광고·피클을 거둔다 */
-      if (!C.free) retractReaderTopAds();
-      GATE.unlocked = true; bindGateDom(); loadCheckout(); return;
+      if (isUnlocked()) {
+        /* ?unlock=KORENART2027 · ?vip=1 — 유료 구매 해제 리더만 전 구간 광고 0% (상단 광고·피클 거둠) */
+        if (!C.free) retractReaderTopAds();
+        GATE.unlocked = true; bindGateDom(); loadCheckout(); return;
+      }
+      /* 2026-12-20 05:00 — 피클 무료 열람권으로 연 책은 '광고 포함' 모드: 앞 미리보기·뒷부분 모두 상·중·하 광고 유지 */
+      C.free = true; C.adsAllowed = true;
+      bindGateDom(); loadCheckout();
+      try {
+        var U0 = detectUnits();
+        if (U0) {
+          if (U0.kind === "toggle") setupToggle(U0);
+          else if (U0.kind === "scroll") setupScroll(U0);
+          else if (U0.kind === "flat") setupFlat(U0);
+          else if (U0.kind === "webtoon") setupWebtoon();
+        }
+      } catch (e) {}
+      GATE.unlocked = true;
+      [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
+      [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+      try { mountWebtoonRestAds(); } catch (e) {}
+      return;
     }
 
     bindGateDom();

@@ -190,6 +190,30 @@
       ja: "🔗 自分の招待リンクをコピー",
       zh: "🔗 複製我的邀請連結"
     },
+    copy_login_notice: {
+      ko: "이메일을 등록하거나 로그인하시면 나만의 추천 링크를 바로 복사할 수 있어요! (초대한 나도 1권 · 친구도 1권 무료)",
+      en: "Sign up or log in with your email to copy your own referral link right away! (You get 1 free book · your friend gets 1 free book)",
+      ja: "メールで登録またはログインすると、ご自分専用の紹介リンクをすぐにコピーできます！（招待したあなたも1冊・友だちも1冊無料）",
+      zh: "完成電子郵件註冊或登入後，就能立即複製專屬您的推薦連結！（邀請的您也免費 1 本・朋友也免費 1 本）"
+    },
+    keep_credits_hint: {
+      ko: "💡 이 열람권을 잃어버리지 않고 평생 보관하려면?",
+      en: "💡 Want to keep these passes forever instead of losing them?",
+      ja: "💡 この閲覧券をなくさずにずっと保管するには？",
+      zh: "💡 想永久保存這些閱覽券、不用擔心遺失嗎？"
+    },
+    keep_credits_btn: {
+      ko: "📩 이메일 등록하고 +1장 더 받기",
+      en: "📩 Sign up with email and get +1 more",
+      ja: "📩 メール登録して＋1枚もらう",
+      zh: "📩 完成電子郵件註冊再拿 +1 張"
+    },
+    nav_credit: {
+      ko: "🎟️ 원하는 책 무료 열람권 {N}장",
+      en: "🎟️ Free book passes (any title): {N}",
+      ja: "🎟️ 好きな本の無料閲覧券 {N}枚",
+      zh: "🎟️ 任選書籍免費閱覽券 {N} 張"
+    },
     copied_done: {
       ko: "복사되었습니다!",
       en: "Copied!",
@@ -537,8 +561,11 @@
     emitMember();
   }
   function clearSession() {
-    state.token = ""; state.member = null;
-    lsDel(K.token); lsDel(K.member);
+    state.token = ""; state.member = null; state.access = null;
+    lsDel(K.token); lsDel(K.member); lsDel(K.ref); lsDel(K.coupon); lsDel(K.picks);
+    try {
+      if (window.KorenartGate && typeof window.KorenartGate.refresh === "function") window.KorenartGate.refresh();
+    } catch (e) {}
     emitMember();
   }
 
@@ -808,6 +835,19 @@
     return h;
   }
 
+  /* 2026-12-20 04:53 — 비로그인 방문자용: 같은 [🔗 내 추천 링크 복사하기] 버튼을 보여 주되,
+     누르면 엉뚱한 URL 을 복사하지 않고 이메일 등록/로그인 모달(상단 1줄 안내)을 띄운다. */
+  function guestInviteShareHtml(lang) {
+    lang = lang || currentLang();
+    return '<div class="km-ginv km-ginv--guest" data-km-ginv="guest">' +
+      '<button type="button" class="km-copybig km-copybig--lg" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(x("copy_my_link", lang)) + '</button>' +
+      '</div>';
+  }
+  function keepCreditsHintHtml(lang) {
+    if (isLoggedIn() || pickleBonusLeft() < 1) return "";
+    return '<p class="km-keep-hint" data-km-keep-hint="1">' + esc(x("keep_credits_hint", lang)) + ' <button type="button" class="km-link" data-km-act="signup" data-km-lang="' + esc(lang) + '">' + esc(x("keep_credits_btn", lang)) + '</button></p>';
+  }
+
   /* ------------------------------------------------ modal */
   var overlay = null, viewEl = null;
   function ensureOverlay() {
@@ -872,13 +912,16 @@
 
   function viewSignup(ctx, lang) {
     var ui = UI(lang);
+    var notice = (ctx && ctx.from === "copy-link")
+      ? '<p class="km-copylogin-notice" role="status" data-km-copy-notice="1" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410;font-size:13.5px;font-weight:800;line-height:1.5">' + esc(x("copy_login_notice", lang)) + '</p>'
+      : '';
     var langs = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"]];
     var opts = langs.map(function (p) {
       return '<option value="' + p[0] + '"' + (p[0] === lang ? " selected" : "") + ">" + p[1] + "</option>";
     }).join("");
     /* 2026-12-20 — 첫 화면 맨 위에 바로 '이메일 입력칸 + 관심 분야 + 바로 1권 무료 받기'.
        추천인 코드·언어는 선택 사항(접힌 details), '이미 무료 회원이신가요?' 는 맨 아래 작은 링크. */
-    return '<h2 class="km-title" id="km-title">' + esc(ui.signup_title || "") + "</h2>" +
+    return notice + '<h2 class="km-title" id="km-title">' + esc(ui.signup_title || "") + "</h2>" +
       '<label class="km-label" for="km-su-email">' + esc(ui.email_label || "") + "</label>" +
       '<input id="km-su-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
       '<div class="km-label">' + esc(ui.interests_label || "") + "</div>" +
@@ -1224,16 +1267,16 @@
      1권 이상이면 유료 책 상세 페이지·잠금 창 맨 위에 진한 주황 대형 버튼 [🎟️ 내 무료 열람권으로 바로 보기 (남은 N권)]
      클릭: 보너스 있으면 보너스부터 1권 차감·즉시 해제, 없으면 회원 크레딧 차감·즉시 해제 */
   var CREDIT_CTA = {
-    ko: "🎟️ 내 무료 열람권으로 바로 보기 (남은 {N}권)",
-    en: "🎟️ Open free with my credit ({N} left)",
-    ja: "🎟️ 無料閲覧券ですぐ読む（残り{N}冊）",
-    zh: "🎟️ 用免費閱覽券立即閱讀（剩餘 {N} 本）"
+    ko: "🎟️ 내 무료 열람권으로 바로 보기 (남은 {N}장)",
+    en: "🎟️ Open right now with my free book pass ({N} left)",
+    ja: "🎟️ 無料閲覧券ですぐ読む（残り{N}枚）",
+    zh: "🎟️ 用免費閱覽券立即閱讀（剩餘 {N} 張）"
   };
   var CREDIT_USED_PICKLE = {
-    ko: "🎁 피클 3권 혜택 사용 — 책이 열렸습니다 (남은 {N}권)",
-    en: "🎁 Pickle 3-book perk used — the book is unlocked ({N} left)",
-    ja: "🎁 Pickle 3冊特典を使用 — 本が開きました（残り{N}冊）",
-    zh: "🎁 已使用 Pickle 3 本福利 — 書已開啟（剩餘 {N} 本）"
+    ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
+    en: "🎁 Free book pass used — the book is unlocked ({N} left)",
+    ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{N}枚）",
+    zh: "🎁 已使用免費閱覽券 — 書已開啟（剩餘 {N} 張）"
   };
   function pickleBonusLeft() {
     try {
@@ -1241,7 +1284,10 @@
       if (!raw) return 0;
       var o = JSON.parse(raw);
       if (typeof o === "number") return Math.max(0, o);
-      if (o && typeof o.remaining === "number") return Math.max(0, o.remaining);
+      if (o && typeof o.remaining === "number") {
+        if (o.at && (Date.now() - Number(o.at)) > 30 * 24 * 60 * 60 * 1000) return 0;   /* 30일 보존 */
+        return Math.max(0, o.remaining);
+      }
     } catch (e) {}
     return 0;
   }
@@ -1481,14 +1527,16 @@
   /* ------------------------------------------------ nav */
   function navHtml(lang) {
     var ui = UI(lang);
-    /* v5: 상단 쿠폰 아이콘(무료 쿠폰으로 책 열기) 제거 — 로그인 회원은 무료 열람권 수와 내 정보만 */
+    /* 2026-12-20 05:03 — 상단 바에 총 무료 열람권(회원 크레딧 + 피클 보너스)을 🎟️ 배지로 실시간 표시 */
+    var badge = "";
+    var tot = totalFreeLeft();
+    if (tot >= 1) badge = '<span class="km-credit" data-km-credit="1">' + esc(nfmt(x("nav_credit", lang), tot)) + "</span>";
     if (isLoggedIn()) {
-      var credits = Number(state.member.free_credits) || 0;
-      return '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
-        '<span class="km-credit" data-km-credit="1">🎁 ' + credits + "</span>" +
+      return badge +
+        '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
         '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="logout">' + esc(ui.nav_logout || "로그아웃") + "</button>";
     }
-    return '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
+    return badge + '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
       '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
   }
   function mountNav() {
@@ -1534,13 +1582,13 @@
     var lang = currentLang();
     var row = b.querySelector(".km-banner__row");
     if (!row) { row = document.createElement("div"); row.className = "km-banner__row"; b.appendChild(row); }
-    var credits = (isLoggedIn() && state.member) ? (Number(state.member.free_credits) || 0) : 0;
-    if (isLoggedIn() && credits >= 1) {
-      var ctext = nfmt(cx("credits_banner", lang), credits);
+    var tot = totalFreeLeft();
+    if (tot >= 1) {
+      var ctext = nfmt(cx("credits_banner", lang), tot);
       b.className = "km-banner km-banner--credit";
       b.setAttribute("aria-label", ctext);
       b.setAttribute("data-km-banner-mode", "credit");
-      row.innerHTML = '<div class="km-banner__credit" id="km-credit-banner" data-km-credit-banner="1"><span class="km-banner__t"></span><a class="km-banner__pick" href="#catalog">↓</a></div>';
+      row.innerHTML = '<div class="km-banner__credit" id="km-credit-banner" data-km-credit-banner="1"><span class="km-banner__t"></span><a class="km-banner__pick" href="#catalog">↓</a></div>' + keepCreditsHintHtml(lang);
       row.querySelector(".km-banner__t").textContent = ctext;
       return;
     }
@@ -1667,6 +1715,8 @@
       h += '<div class="km-pd__btns">' +
         '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button>" +
         '<button type="button" class="km-btn km-btn--ghost" data-km-act="find">' + esc(ui.reader_find || "") + "</button></div>";
+      h += keepCreditsHintHtml(lang);
+      h += guestInviteShareHtml(lang);
     }
     h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
     box.innerHTML = h;
@@ -1711,8 +1761,8 @@
       if (invShare) invShare.innerHTML = gateInviteShareHtml(lang, icode, mm.referral_link, stx);
       if (guestHint) guestHint.style.display = "none";
     } else {
-      /* 이메일 등록 전 — 3단계 사용법을 초대 영역에 바로 보여 준다 */
-      if (invShare) invShare.innerHTML = '<p class="km-gate__steps">' + esc(x("gate_steps", lang)) + "</p>";
+      /* 이메일 등록 전 — 3단계 사용법 + 같은 [🔗 내 추천 링크 복사하기] 버튼(누르면 이메일 등록/로그인 모달) */
+      if (invShare) invShare.innerHTML = '<p class="km-gate__steps">' + esc(x("gate_steps", lang)) + "</p>" + keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
       if (guestHint) guestHint.style.display = "none";
     }
     renderGateCreditCta();
@@ -1771,6 +1821,11 @@
           wrap.innerHTML = viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link), { compact: true });
           box.appendChild(wrap);
         }
+      } else {
+        var gw = document.createElement("div");
+        gw.className = "km-inline-share";
+        gw.innerHTML = keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
+        box.appendChild(gw);
       }
     });
     $$("#mz-gate-invite-coupon").forEach(function (b) { b.style.display = "none"; });
@@ -1781,6 +1836,16 @@
     var old = document.getElementById("km-share-end");
     if (!isLoggedIn() || !state.member || !state.member.referral_link) {
       if (old && old.parentNode) old.parentNode.removeChild(old);
+      /* 2026-12-20 04:53 — 비로그인 방문자에게도 같은 버튼(누르면 이메일 등록/로그인 모달)을 보여 준다 */
+      if (!isLoggedIn() && pickleBonusLeft() >= 1) {
+        var host0 = document.querySelector("main") || document.body;
+        var lang0 = normalizeGateLang(htmlLang());
+        var sec0 = document.createElement("section");
+        sec0.id = "km-share-end"; sec0.className = "km-share-end";
+        sec0.setAttribute("aria-label", cx("free_reader_share_title", lang0));
+        sec0.innerHTML = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang0)) + "</h3>" + keepCreditsHintHtml(lang0) + guestInviteShareHtml(lang0);
+        host0.appendChild(sec0);
+      }
       return;
     }
     if (old) return;
@@ -2139,9 +2204,16 @@
     if (act === "redeem") { e.preventDefault(); doRedeem(el); return; }
     if (act === "gate-reader") { e.preventDefault(); readerApplied({ ad_supported: true }); return; }
     if (act === "logout") { e.preventDefault(); doLogout(); return; }
+    if (act === "copy-need-login") {
+      e.preventDefault();
+      openModal("signup", { lang: currentLang(), from: "copy-link" });
+      return;
+    }
     if (act === "copy") {
       e.preventDefault();
       var txt = el.getAttribute("data-km-copy") || "";
+      /* 2026-12-20 04:50 — 비로그인 상태에서는 어떤 URL 도 복사하지 않고 이메일 등록/로그인 모달로 유도 */
+      if (!isLoggedIn() || !txt) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; }
       copyText(txt, function () { toast(el.getAttribute("data-km-copied") || UI(currentLang()).copied || "copied"); });
       return;
     }
@@ -2152,7 +2224,7 @@
       var su = el.getAttribute("data-km-url") || "";
       var st = el.getAttribute("data-km-text") || su;
       var sl = el.getAttribute("data-km-lang") || modalLang();
-      if (sk === "copy") { copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
+      if (sk === "copy") { if (!isLoggedIn() || !su) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; } copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
       if (sk === "share" || sk === "kakao") { nativeShareOrCopy(st, su, sl); return; }
       return;
     }

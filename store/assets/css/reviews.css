@@ -1,0 +1,357 @@
+/* ============================================================================
+   korenart.kr — 책별 솔직한 리뷰 위젯 (reviews.css)
+   상품 상세 페이지의 store/assets/css/site.css 팔레트(--paper, --card, --green…)와
+   같은 톤으로 맞춘 독립 스타일. 모든 선택자는 .krv 아래로 스코프됩니다.
+   ============================================================================ */
+
+.krv {
+  --krv-ink: var(--ink, #15170F);
+  --krv-ink2: var(--ink-2, #2C2F26);
+  --krv-muted: var(--muted, #6C6F63);
+  --krv-paper: var(--paper, #FBF8F0);
+  --krv-paper2: var(--paper-2, #F4EFE2);
+  --krv-card: var(--card, #FFFDF6);
+  --krv-line: var(--line, #E2DAC7);
+  --krv-green: var(--green, #12574A);
+  --krv-green-soft: var(--green-soft, #E6EFEA);
+  --krv-gold: var(--gold, #B58420);
+  --krv-gold-soft: var(--gold-soft, #F0D49B);
+  --krv-red: #B3261E;
+  width: 100%;
+  max-width: var(--page, 1220px);
+  margin: 10px auto 44px;
+  padding: 0 20px;
+  scroll-margin-top: 84px; /* 상단 고정 topbar 에 제목이 가리지 않게 */
+  box-sizing: border-box;
+  color: var(--krv-ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+.krv *,
+.krv *::before,
+.krv *::after { box-sizing: border-box; }
+.krv--flush {
+  max-width: none;
+  margin: 8px 0 44px;
+  padding: 0;
+}
+
+.krv__inner {
+  background: var(--krv-card);
+  border: 1px solid var(--krv-line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 1px 2px rgba(21, 23, 15, .05), 0 10px 34px rgba(21, 23, 15, .06);
+}
+
+/* ── 헤더(제목 + 평균 점수) ── */
+.krv__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.krv__headtext { min-width: 0; flex: 1 1 320px; }
+.krv__kicker {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--krv-gold);
+}
+.krv__title {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  font-weight: 800;
+  color: var(--krv-ink);
+  word-break: keep-all;
+}
+.krv__sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--krv-muted);
+  max-width: 58ch;
+}
+
+.krv__score {
+  flex: 0 0 auto;
+  min-width: 150px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--krv-paper2);
+  border: 1px solid var(--krv-line);
+  text-align: center;
+}
+.krv__avg-stars {
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: .06em;
+  color: var(--krv-gold);
+}
+.krv__avg {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.krv__avg strong { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.krv__avg span { font-size: 13px; color: var(--krv-muted); }
+.krv__count { margin-top: 2px; font-size: 12.5px; color: var(--krv-muted); font-weight: 600; }
+
+/* ── 별점 분포 막대 ── */
+.krv__bars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 4px 0 18px;
+}
+.krv__barrow { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--krv-muted); }
+.krv__barlabel { flex: none; width: 24px; font-weight: 700; }
+.krv__bartrack {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--krv-paper2);
+  overflow: hidden;
+}
+.krv__barfill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--krv-gold);
+  min-width: 0;
+  transition: width .3s ease;
+}
+.krv__barnum { flex: none; width: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── 작성 폼 ── */
+.krv__form {
+  background: var(--krv-paper);
+  border: 1px solid var(--krv-line);
+  border-radius: 16px;
+  padding: clamp(16px, 2.2vw, 22px);
+  margin-bottom: 24px;
+}
+.krv__field { margin-bottom: 14px; }
+.krv__label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--krv-ink2);
+}
+.krv__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.krv__picker { display: inline-flex; gap: 2px; }
+.krv__star {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 5px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 32px;
+  line-height: 1;
+  color: #CFC7B4;
+  cursor: pointer;
+  transition: color .12s ease, transform .12s ease, background .12s ease;
+}
+.krv__star:hover,
+.krv__star:focus-visible { background: rgba(181, 132, 32, .12); outline: none; }
+.krv__star.is-on { color: var(--krv-gold); }
+.krv__star:active { transform: scale(.94); }
+.krv__rating-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--krv-gold);
+  min-height: 1.4em;
+}
+.krv__field--nick { max-width: 340px; }
+.krv__input,
+.krv__textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--krv-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--krv-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 11px 13px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.krv__textarea { min-height: 96px; resize: vertical; }
+.krv__input::placeholder,
+.krv__textarea::placeholder { color: #9A9687; }
+.krv__input:focus,
+.krv__textarea:focus {
+  outline: none;
+  border-color: var(--krv-green);
+  box-shadow: 0 0 0 3px rgba(18, 87, 74, .16);
+}
+.krv__formfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.krv__chars { font-size: 12px; color: var(--krv-muted); font-variant-numeric: tabular-nums; }
+.krv__submit {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  background: var(--krv-green);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 12px 22px;
+  min-height: 46px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(18, 87, 74, .22);
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+.krv__submit:hover { filter: brightness(1.06); }
+.krv__submit:active { transform: translateY(1px); }
+.krv__submit:disabled { opacity: .6; cursor: progress; }
+.krv__submit:focus-visible { outline: 3px solid var(--krv-gold-soft); outline-offset: 2px; }
+
+.krv__msg { margin: 12px 0 0; min-height: 1.4em; font-size: 13.5px; font-weight: 700; color: var(--krv-muted); }
+.krv__msg.is-error { color: var(--krv-red); }
+.krv__msg.is-ok { color: var(--krv-green); }
+
+/* ── 최신 리뷰 목록 ── */
+.krv__listhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+.krv__listtitle { margin: 0; font-size: 16px; font-weight: 800; color: var(--krv-ink); }
+.krv__listcount { font-size: 12.5px; color: var(--krv-muted); font-weight: 600; }
+.krv__notice {
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--krv-green-soft);
+  border: 1px solid #BFD9CF;
+  color: #2F5B51;
+  font-size: 13px;
+  font-weight: 600;
+}
+.krv__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.krv__item {
+  background: #FFFFFF;
+  border: 1px solid var(--krv-line);
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+.krv__item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.krv__item-nick { font-size: 14px; font-weight: 800; color: var(--krv-ink); }
+.krv__badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--krv-green);
+  background: var(--krv-green-soft);
+  border: 1px solid #BFD9CF;
+}
+.krv__item-stars { font-size: 14px; letter-spacing: .05em; color: var(--krv-gold); }
+.krv__item-date { margin-left: auto; font-size: 11.5px; color: var(--krv-muted); font-variant-numeric: tabular-nums; }
+.krv__item-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--krv-ink2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.krv__empty {
+  margin: 6px 0 0;
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--krv-muted);
+  background: var(--krv-paper);
+  border: 1px dashed var(--krv-line);
+  border-radius: 14px;
+}
+.krv__morewrap { text-align: center; margin-top: 14px; }
+.krv__more {
+  appearance: none;
+  border: 1.5px solid var(--krv-green);
+  background: transparent;
+  color: var(--krv-green);
+  border-radius: 11px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.krv__more:hover { background: var(--krv-green-soft); }
+
+/* ── 모바일 ── */
+@media (max-width: 720px) {
+  .krv { margin-bottom: 34px; }
+  .krv__inner { border-radius: 16px; padding: 18px 15px 20px; }
+  .krv__head { gap: 12px; }
+  .krv__score {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .krv__avg-stars { font-size: 21px; }
+  .krv__avg strong { font-size: 22px; }
+  .krv__bars { grid-template-columns: 1fr; gap: 5px; }
+  .krv__barrow { font-size: 11px; }
+  .krv__star { font-size: 30px; min-width: 42px; min-height: 42px; padding: 2px 4px; }
+  .krv__form { padding: 14px 13px; }
+  .krv__submit { width: 100%; }
+  .krv__chars { order: 2; }
+  .krv__item-date { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .krv * { transition: none !important; }
+}
+
+/* 2026-12-20 — 상단 제목 아래 [★ 평점 · 리뷰 보기 ↓] 앵커 */
+.krv-jump{display:inline-flex;align-items:center;gap:6px;margin:2px 0 12px;padding:6px 12px;border-radius:999px;border:1.5px solid #E8590C;background:#FFF4E8;color:#9A3D08!important;font-size:13px;font-weight:800;text-decoration:none!important;line-height:1.3}
+.krv-jump:hover{filter:brightness(.98)}

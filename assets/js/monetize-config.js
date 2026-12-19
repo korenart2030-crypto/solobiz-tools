@@ -115,6 +115,7 @@ window.MONETIZE = {
       "cleaner": [{ label: "독서대", q: "독서대" }, { label: "잠금형 서류 보관함", q: "잠금 서류 보관함" }, { label: "12자리 계산기", q: "12자리 계산기" }],
       "boxing": [{ label: "복싱 글러브", q: "복싱 글러브" }, { label: "복싱 미트", q: "복싱 미트" }, { label: "줄넘기", q: "줄넘기" }, { label: "복싱 핸드랩", q: "복싱 핸드랩" }],
       "empress": [{ label: "로맨스 판타지 소설", q: "로맨스 판타지 소설" }, { label: "판타지 소설", q: "판타지 소설" }, { label: "가죽 노트", q: "가죽 노트" }, { label: "무드등", q: "무드등" }],
+      "campus": [{ label: "캠퍼스 로맨스 소설", q: "캠퍼스 로맨스 소설" }, { label: "가죽 노트", q: "가죽 노트" }, { label: "무드등", q: "무드등" }, { label: "텀블러", q: "보온 텀블러" }],
       "office": [{ label: "잠금형 서류 보관함", q: "잠금 서류 보관함" }, { label: "문서 세단기", q: "문서 세단기" }, { label: "USB 메모리", q: "USB 메모리" }, { label: "12자리 계산기", q: "12자리 계산기" }],
       "njob-tax": [{ label: "가계부 노트", q: "가계부 노트" }, { label: "12자리 계산기", q: "12자리 계산기" }, { label: "영수증 스캐너", q: "영수증 스캐너" }, { label: "문서 정리 파일", q: "문서 정리 파일" }],
       "realestate": [{ label: "임대차·전세 법률 도서", q: "전세사기 예방 책" }, { label: "주택임대차보호법 해설서", q: "주택임대차보호법" }, { label: "내용증명 우편 봉투", q: "내용증명 우편 봉투" }, { label: "서류 보관함", q: "서류 보관함" }],
@@ -296,6 +297,7 @@ window.MONETIZE = {
     { topic: "cleaner",    re: "^kr-janitor-creditor-chairman$" },
     { topic: "boxing",     re: "^kr-coward-coach-champion$" },
     { topic: "empress",    re: "^kr-contract-empress-second-chance$" },
+    { topic: "campus",     re: "^kr-campus-secret-contract-love$" },
     { topic: "apothecary", re: "^jp-isekai-apothecary-frontier$" },
     { topic: "xianxia",    re: "^tw-broken-meridian-sword-sect-zh$" },
     { topic: "nightmarket", re: "^tw-nightmarket-chef-secret-recipe-zh$" },
@@ -379,27 +381,23 @@ window.MONETIZE = {
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
-      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다 — 나도 피클로 시작하기", cta: "피클 무료 시작 →" },
-      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "Start Pickle Free →" },
-      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました — 私もPickleで始める", cta: "Pickleを無料で始める →" }
+      ko: { text: "🤖 이 전자출판·계산기·웹스토어도 100만+ 명이 쓰는 AI 비서 피클로 만들었습니다", cta: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →" },
+      en: { text: "🤖 This e-book, calculator & web store were built with Pickle — the AI assistant used by 1M+ people", cta: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →" },
+      ja: { text: "🤖 この電子出版・計算ツール・ウェブストアも、100万人以上が使うAI秘書「Pickle」で作りました", cta: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →" }
     }
   },
 
   /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */
   partner: {
-    /* 언어별 40% 파트너 페이지 앵커 — 페이지 언어에 맞는 스토어로 보낸다 (monetize.js partnerLink 가 C.lang 으로 선택).
-       언어 공통 /store/#partner 는 리다이렉트 때 해시가 유실되고 언어별 앵커도 없어서 쓰지 않는다. */
+    /* 2026-12-20 04:36 결정 — 40% 제휴 모집은 영어권(en·USD)만 유지한다. KO·JA·ZH 는 0건.
+       EN 은 Payhip 단일 파트너 링크 하나로 전체 스토어 결제의 40% 자동 정산을 안내한다. */
+    payhipJoin: "https://payhip.com/auth/register/af6b2032df31beb",
+    payhipStore: "https://payhip.com/KorenartTools",
     urlByLang: {
-      ko: "https://korenart.kr/store/ko/#partner",
-      en: "https://korenart.kr/store/en/#partner",
-      ja: "https://korenart.kr/store/ja/#partner",
-      zh: "https://korenart.kr/store/zh/#partner"
+      en: "https://korenart.kr/store/en/#partner"
     },
     text: {
-      ko: "판매액의 40%를 평생 자동 정산 — 블로거·유튜버 40% 파트너 모집",
-      en: "Earn 40% of every sale for life — blogger & YouTuber partner program",
-      ja: "売上の40%を生涯自動で受け取る — ブロガー・YouTuberパートナー募集",
-      zh: "終身獲得每筆銷售額的 40% — 部落客與 YouTuber 夥伴招募"
+      en: "Earn 40% on every Payhip sale — one Payhip partner link covers the whole store"
     }
   },
 
