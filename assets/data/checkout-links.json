@@ -1916,6 +1916,15 @@
    "en": null,
    "ja": "https://solobiztools.booth.pm/",
    "zh": null
+  },
+  "kr-audit-whistleblower": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": "https://litt.ly/solobiztools",
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3509,6 +3518,14 @@
    "url": "https://solobiztools.booth.pm/",
    "store": "https://korenart.kr/store/p/ja/jp-divine-blacksmith-exile.html",
    "price": "¥300",
+   "in_store": true
+  },
+  "kr-audit-whistleblower": {
+   "slug": "kr-audit-whistleblower",
+   "lang": "ko",
+   "url": "https://litt.ly/solobiztools",
+   "store": "https://korenart.kr/store/p/ko/kr-audit-whistleblower.html",
+   "price": "₩3,900",
    "in_store": true
   }
  }
