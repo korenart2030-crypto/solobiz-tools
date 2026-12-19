@@ -396,7 +396,8 @@
     ".mz-gate-inline a.mz-gate__buy{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;",
     "  border-radius:12px;background:linear-gradient(180deg,#FF7A1A,#E0480B);color:#fff !important;font-weight:900;",
     "  font-size:15px;text-decoration:none !important;box-shadow:0 4px 14px rgba(224,72,11,.35)}",
-    ".mz-gate-inline button.mz-gate__unlocklink{display:inline-block;margin-top:10px;background:none;border:none;",
+    /* 2026-12-20 04:00 — 잠금 화면의 '이미 구매하셨나요? 구매 코드 입력'은 화면에서 제거 (URL ?unlock= 해제 경로는 그대로) */
+    ".mz-gate-inline button.mz-gate__unlocklink{display:none!important;margin-top:10px;background:none;border:none;",
     "  color:#8A5A2B;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit}",
     ".mz-gate{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;",
     "  padding:16px;background:rgba(10,14,20,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);",
@@ -424,7 +425,7 @@
     ".mz-gate__buy:hover{filter:brightness(1.05)}",
     ".mz-gate__note{font-size:11.5px;color:#6B6558;margin:0 0 10px}",
     ".mz-gate__store{display:inline-block;font-size:12.5px;font-weight:700;color:#5B5548;text-decoration:underline;margin-bottom:14px}",
-    ".mz-gate__unlock{border-top:1px dashed rgba(128,120,105,.45);padding-top:13px;margin-top:4px}",
+    ".mz-gate__unlock{display:none!important;border-top:1px dashed rgba(128,120,105,.45);padding-top:13px;margin-top:4px}",
     ".mz-gate__unlock>label{display:block;font-size:12.5px;font-weight:800;color:#4B4638;margin-bottom:6px}",
     ".mz-gate__row{display:flex;gap:6px;justify-content:center}",
     ".mz-gate__row input{flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;",
@@ -450,6 +451,18 @@
     "@media (max-width:400px){.mz-gate__invite-btn{font-size:12.8px;padding:11px 7px;line-height:1.25}.mz-gate__offer{padding:9px 8px 10px}.mz-gate__offer-t{font-size:14.6px}}",
     ".mz-gate__invite-share{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:8px 0 0}",
     ".mz-gate__invite-guest{margin:8px 0 0;padding:7px 8px;border-radius:9px;background:#FFEFD6;font-size:11.5px;line-height:1.45;font-weight:800;color:#8A4A12;word-break:keep-all}",
+    /* 2026-12-20 04:05 — 친구 초대 영역 바로 아래 AI 비서 피클 보조 카드 (KO·EN·JA 전용 · ZH 절대 제외) */
+    ".mz-gate__pickleaux{margin:10px 0 0}",
+    ".mz-gate__pickleaux[hidden]{display:none!important}",
+    ".mz-gate__pickleaux a.mz-gate__pickleaux-btn{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #5B8FE6;border-radius:12px;background:linear-gradient(180deg,#F2F7FF,#E1EEFF);color:#17305C !important;font:inherit;font-size:12.8px;font-weight:900;line-height:1.4;text-align:center;text-decoration:none !important}",
+    ".mz-gate__pickleaux a.mz-gate__pickleaux-btn:hover{filter:brightness(1.03)}",
+    "@media (max-width:400px){.mz-gate__pickleaux a.mz-gate__pickleaux-btn{font-size:12px;padding:10px}}",
+    ".mz-gate__pickleaux-msg{margin:8px 2px 0;font-size:12px;line-height:1.45;font-weight:800;text-align:center;color:#17305C;word-break:keep-all}",
+    ".mz-gate__pickleaux-msg:empty{display:none}",
+    ".mz-gate__pickleaux-msg.is-ok{color:#0E6B3A}",
+    ".mz-gate__pickleaux-msg.is-early{color:#9A3D08}",
+    ".mz-gate__picklebonus{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:11px 12px;border:1.5px solid #0E6B3A;border-radius:12px;background:linear-gradient(180deg,#EAFBF0,#D2F3DE);color:#0B4A28 !important;font:inherit;font-size:13px;font-weight:900;line-height:1.35;text-align:center;cursor:pointer}",
+    ".mz-gate__picklebonus:hover{filter:brightness(1.03)}",
     "body.dark .mz-gate__invite,[data-theme=\"dark\"] .mz-gate__invite{background:linear-gradient(180deg,rgba(232,89,12,.24),rgba(232,89,12,.12));border-color:#FB923C}",
     "body.dark .mz-gate__invite-head,[data-theme=\"dark\"] .mz-gate__invite-head{color:#FFC08A}",
     "body.dark .mz-gate__offer,[data-theme=\"dark\"] .mz-gate__offer{background:#1E2633;border-color:#FB923C}",
@@ -1518,6 +1531,143 @@
     return info;
   }
 
+  /* 2026-12-20 04:08 — 잠금 창 피클 보조 카드: 단순 링크가 아니라 '체류 시간 체크 기반 자동 잠금 해제' (KO·EN·JA 전용 · ZH 절대 제외)
+     · 버튼 클릭 → 새 탭으로 피클 초대 https://pickle.com/i/QB4RWFP2K5KR 열기 + "피클 초대 창이 열렸습니다! …" 대기 안내
+     · document.visibilityState / focus 복귀 시 나갔다 돌아온 경과 시간 ≥ 15초 → "피클 시작 확인! 책이 열렸습니다 🎉" + 이 책 전편 자동 해제
+     · 15초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
+  var GATE_PICKLE_TXT = {
+    ko: { btn: "🥒 피클 AI 무료로 시작하고 원하는 책 3권 무료 보기 →",
+          wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 책이 자동으로 열립니다 (잠시 대기 중…)",
+          ok: "피클 시작 확인! 책이 열렸습니다 🎉",
+          early: "피클 가입을 진행하신 뒤 다시 돌아와 주세요" },
+    en: { btn: "🥒 Start Pickle AI free and see any 3 books free →",
+          wait: "The Pickle invite window has opened! Join and then come back to this screen — the book will unlock automatically (waiting…)",
+          ok: "Pickle start confirmed! The book is unlocked 🎉",
+          early: "Please finish joining Pickle and come back again" },
+    ja: { btn: "🥒 Pickle AIを無料で始めて、好きな本3冊を無料で読む →",
+          wait: "Pickleの招待ウィンドウが開きました！登録を進めてこの画面に戻ると、本が自動で開きます（待機中…）",
+          ok: "Pickleスタートを確認！本が開きました 🎉",
+          early: "Pickleの登録を済ませてからもう一度戻ってきてください" }
+  };
+  /* 2026-12-20 04:10 — 피클 무료 시작 = 원하는 책 3권 무료! (지금 보던 이 책 1권 즉시 자동 해제 + 남은 보너스 2권 저장 → 다른 유료 책 잠금 창에서 1클릭 열기) */
+  var GATE_PICKLE_BONUS_TXT = {
+    ko: "🎁 피클 3권 혜택으로 바로 열기 (남은 {n}권)",
+    en: "🎁 Open now with the Pickle 3-book perk ({n} left)",
+    ja: "🎁 Pickle 3冊特典ですぐ開く（残り{n}冊）"
+  };
+  var GATE_PICKLE_BONUS_OK = {
+    ko: "🎁 피클 3권 혜택 사용 완료 — 책이 열렸습니다 (남은 {n}권)",
+    en: "🎁 Pickle 3-book perk used — the book is unlocked ({n} left)",
+    ja: "🎁 Pickle 3冊特典を使用 — 本が開きました（残り{n}冊）"
+  };
+  var GATE_PICKLE_BONUS_ZERO = {
+    ko: "🎁 피클 3권 혜택 사용 완료 — 책이 열렸습니다",
+    en: "🎁 Pickle 3-book perk used — the book is unlocked",
+    ja: "🎁 Pickle 3冊特典を使用 — 本が開きました"
+  };
+  var GATE_PICKLE_URL = "https://pickle.com/i/QB4RWFP2K5KR";
+  var GATE_PICKLE_MIN_AWAY = 15000;
+  var PICKLE_UNLOCK_KEY = "korenart_pickle_unlocked_v1";
+  var PICKLE_BONUS_KEY = "korenart_pickle_bonus_v1";
+  var PICKLE_CLAIMED_KEY = "korenart_pickle_claimed_v1";
+  var PICKLE_GATE = { pending: false, hiddenAt: 0, unlockTimer: 0 };
+  function pickleUnlockedList() {
+    try { var a = JSON.parse(lsGet(PICKLE_UNLOCK_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function pickleSlugUnlocked(slug) { return !!slug && pickleUnlockedList().indexOf(slug) >= 0; }
+  function pickleMarkUnlocked(slug) {
+    if (!slug) return;
+    var a = pickleUnlockedList();
+    if (a.indexOf(slug) === -1) { a.push(slug); lsSet(PICKLE_UNLOCK_KEY, JSON.stringify(a)); }
+  }
+  function pickleBonusGet() {
+    try {
+      var raw = lsGet(PICKLE_BONUS_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (typeof o === "number") return { total: 3, remaining: o, granted: true };
+      if (o && typeof o.remaining === "number") return o;
+    } catch (e) {}
+    return null;
+  }
+  function pickleBonusGrant() {
+    var cur = pickleBonusGet();
+    if (cur) return cur;   /* 총 3권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
+    var b = { total: 3, remaining: 2, granted: true, at: Date.now() };
+    lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
+    return b;
+  }
+  function pickleClaimed() { return lsGet(PICKLE_CLAIMED_KEY) === "1"; }
+  function pickleBonusUse(slug) {
+    var cur = pickleBonusGet();
+    if (!cur || cur.remaining < 1) return null;
+    cur.remaining = cur.remaining - 1;
+    cur.used_at = Date.now();
+    lsSet(PICKLE_BONUS_KEY, JSON.stringify(cur));
+    pickleMarkUnlocked(slug || C.slug);
+    /* 2026-12-20 04:12 — 3권을 전부 쓰면(0권) claimed=1 → 다음 책부터는 친구 초대(1+1)/결제하기 정상 사이클로 복귀 */
+    if (cur.remaining <= 0) lsSet(PICKLE_CLAIMED_KEY, "1");
+    return cur;
+  }
+  function pickleUseBonusNow() {
+    var cur = pickleBonusUse(C.slug);
+    if (!cur) return;
+    var gl = shareLang();
+    var mt = (cur.remaining > 0) ? (GATE_PICKLE_BONUS_OK[gl] || "") : (GATE_PICKLE_BONUS_ZERO[gl] || GATE_PICKLE_BONUS_OK[gl] || "");
+    var msg = mt.replace("{n}", String(cur.remaining));
+    setPickleAuxMsg(msg, "is-ok");
+    try { toast(msg); } catch (e) {}
+    if (PICKLE_GATE.unlockTimer) clearTimeout(PICKLE_GATE.unlockTimer);
+    PICKLE_GATE.unlockTimer = setTimeout(function () {
+      PICKLE_GATE.unlockTimer = 0;
+      try { unlockAndRefresh(); } catch (e) {}
+    }, 700);
+  }
+  function pickleAuxMsgEl() { return document.querySelector("#mz-gate-pickle-aux .mz-gate__pickleaux-msg"); }
+  function setPickleAuxMsg(txt, cls) {
+    var el = pickleAuxMsgEl();
+    if (!el) return;
+    el.textContent = txt || "";
+    el.className = "mz-gate__pickleaux-msg" + (cls ? " " + cls : "");
+  }
+  function pickleAuxStart() {
+    var pt = GATE_PICKLE_TXT[shareLang()];
+    if (!pt) return;
+    PICKLE_GATE.pending = true;
+    PICKLE_GATE.hiddenAt = 0;
+    setPickleAuxMsg(pt.wait, "is-wait");
+  }
+  function pickleAuxReturn() {
+    if (!PICKLE_GATE.pending) return;
+    if (document.visibilityState === "hidden") return;
+    if (!PICKLE_GATE.hiddenAt) return;
+    var away = Date.now() - PICKLE_GATE.hiddenAt;
+    PICKLE_GATE.hiddenAt = 0;
+    var pt = GATE_PICKLE_TXT[shareLang()];
+    if (!pt) return;
+    if (away >= GATE_PICKLE_MIN_AWAY) {
+      PICKLE_GATE.pending = false;
+      setPickleAuxMsg(pt.ok, "is-ok");
+      try { toast(pt.ok); } catch (e) {}
+      pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
+      pickleBonusGrant();           /* 남은 보너스 2권 저장 — 총 3권, 계정/기기당 1회 */
+      if (PICKLE_GATE.unlockTimer) clearTimeout(PICKLE_GATE.unlockTimer);
+      PICKLE_GATE.unlockTimer = setTimeout(function () {
+        PICKLE_GATE.unlockTimer = 0;
+        try { unlockAndRefresh(); } catch (e) {}
+      }, 1400);
+    } else {
+      setPickleAuxMsg(pt.early, "is-early");
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      if (PICKLE_GATE.pending) PICKLE_GATE.hiddenAt = Date.now();
+    } else {
+      pickleAuxReturn();
+    }
+  });
+  window.addEventListener("focus", function () { try { pickleAuxReturn(); } catch (e) {} });
   function buildGateDom() {
     if (document.getElementById("mz-gate")) return;
     var g = document.createElement("div");
@@ -1525,6 +1675,8 @@
     g.innerHTML =
       '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
       '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
+      /* 2026-12-20 04:12 — 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상일 때 잠금 창 맨 위 진한 주황 버튼 (member.js renderGateCreditCta 가 채운다) */
+      '<button type="button" class="mz-gate__creditcta" id="mz-gate-credit-cta" data-km-act="credit-cta" hidden></button>' +
       '<div class="mz-gate__invite" id="mz-gate-invite" data-mz-gate-invite="1">' +
       '<p class="mz-gate__invite-head" id="mz-gate-invite-head"></p>' +
       '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
@@ -1539,6 +1691,7 @@
       '<p class="mz-gate__invite-guest" id="mz-gate-invite-guest"></p>' +
       '</div>' +
       '</div>' +
+      '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
       '<div class="mz-gate__badge"></div>' +
       '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
       '<p class="mz-gate__sub"></p>' +
@@ -1546,7 +1699,6 @@
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<p class="mz-gate__note"></p>' +
       '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
-      '<div class="mz-gate__pickle" id="mz-gate-pickle" data-mz-gate-pickle="1"></div>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
@@ -1601,13 +1753,46 @@
       if (gateLang === "en") { passEl.style.display = ""; passEl.href = PASS_URL; passEl.textContent = t.pass; }
       else { passEl.style.display = "none"; passEl.removeAttribute("href"); }
     }
-    /* 잠금 창 안 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 는 pickleBoxFor 가 null → 0건) */
-    var gpk = g.querySelector("#mz-gate-pickle");
+    /* 잠금 창 안 피클 보조 카드 — 친구 초대 영역 바로 아래, KO·EN·JA 전용 (ZH 는 절대 제외: 슬롯 자체를 숨김) */
+    var gpk = g.querySelector("#mz-gate-pickle-aux");
     if (gpk) {
       while (gpk.firstChild) gpk.removeChild(gpk.firstChild);
-      if (shareLang() !== "zh") {
-        var gpb = pickleBoxFor(shareLang());
-        if (gpb) gpk.appendChild(gpb);
+      var gl = shareLang();
+      var gpt = (gl !== "zh") ? GATE_PICKLE_TXT[gl] : null;
+      var gbon = pickleBonusGet();
+      var gdone = pickleClaimed() || (gbon && gbon.remaining <= 0);   /* 3권 소진(claimed) → 다음 책부터 정상 사이클(친구 초대 1+1·결제) */
+      if (gpt && !gdone) {
+        gpk.hidden = false;
+        gpk.style.display = "";
+        if (gbon && gbon.remaining > 0) {
+          /* 보너스가 남아 있는 동안: [🎁 피클 3권 혜택으로 바로 열기 (남은 N권)] 버튼 딸깍 1번으로 즉시 열람 */
+          var gbtn = document.createElement("button");
+          gbtn.type = "button";
+          gbtn.className = "mz-gate__picklebonus";
+          gbtn.setAttribute("data-mz-pickle-bonus", "1");
+          gbtn.textContent = GATE_PICKLE_BONUS_TXT[gl].replace("{n}", String(gbon.remaining));
+          gbtn.addEventListener("click", function () { try { pickleUseBonusNow(); } catch (e) {} });
+          gpk.appendChild(gbtn);
+        } else {
+          var gpa = document.createElement("a");
+          gpa.className = "mz-gate__pickleaux-btn";
+          gpa.href = GATE_PICKLE_URL;
+          gpa.target = "_blank"; gpa.rel = "noopener";
+          gpa.setAttribute("data-mz-pickle-link", "1");
+          gpa.setAttribute("data-mz-pickle-start", "1");
+          gpa.textContent = gpt.btn;
+          gpa.addEventListener("click", function () { try { pickleAuxStart(); } catch (e) {} });
+          gpk.appendChild(gpa);
+        }
+        var gpm = document.createElement("p");
+        gpm.className = "mz-gate__pickleaux-msg";
+        gpm.setAttribute("role", "status");
+        gpm.setAttribute("aria-live", "polite");
+        gpm.setAttribute("data-mz-pickle-msg", "1");
+        gpk.appendChild(gpm);
+      } else {
+        gpk.hidden = true;
+        gpk.style.display = "none";
       }
     }
     var store = g.querySelector(".mz-gate__store");
@@ -1619,6 +1804,9 @@
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
+    /* 2026-12-20 04:00 — 잠금 팝업에서 구매 코드 입력칸 제거(일반 방문자 단순화). ?unlock= 코드 해제·이메일 자동 로그인 경로는 백그라운드 그대로. */
+    var gub = g.querySelector(".mz-gate__unlock");
+    if (gub) { gub.style.display = "none"; gub.setAttribute("aria-hidden", "true"); }
     /* 🎁 최상단 혜택 강조 카드 — ① 이메일만 등록하면 이 책 끝까지 무료(→ /store/member/?lang=…)
        ② 친구 1명 초대하면 친구도 1권 무료 + 나도 1권 무료 (양쪽 다 1권씩!) — 회원은 초대 링크 원클릭 복사·공유 */
     var inv = g.querySelector("#mz-gate-invite");
@@ -1746,7 +1934,16 @@
     isActive: function () { return !!GATE.active; },
     isUnlocked: function () { return !!GATE.unlocked; },
     open: function () { try { openGate(); } catch (e) {} },
-    context: function () { return { page: C.page, slug: C.slug, lang: C.lang, free: !!C.free }; }
+    context: function () { return { page: C.page, slug: C.slug, lang: C.lang, free: !!C.free }; },
+    /* 2026-12-20 04:10·04:12 — 피클 3권 보너스: 남은 권수 / 이미 연 책 / 1클릭 사용 */
+    pickleBonusLeft: function () { var b = pickleBonusGet(); return (b && b.remaining > 0) ? b.remaining : 0; },
+    pickleUnlocked: function (slug) { try { return pickleSlugUnlocked(slug || C.slug); } catch (e) { return false; } },
+    usePickleBonus: function (slug) {
+      var cur = pickleBonusUse(slug || C.slug);
+      if (!cur) return null;
+      if (C.page === "read") { try { applyMemberUnlock(true); } catch (e) {} }
+      return cur.remaining;
+    }
   };
 
   function previewLimit(total, ratio) {
@@ -1843,8 +2040,7 @@
       '<div class="mz-gate__paysep" data-mz-gate-paysep="1"><span></span></div>' +
       '<b></b><p></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
-      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
-      '<br><button type="button" class="mz-gate__unlocklink"></button>';
+      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>';
     /* ① 최상단: 이메일 1권 무료 + 친구 초대 양쪽 1+1 (누르면 잠금 창 혜택 카드가 열린다) */
     var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
     var invBtn = box.querySelector("button.mz-gate-inline__invite");
@@ -1868,8 +2064,7 @@
       else { pa.style.display = "none"; pa.removeAttribute("href"); }
     }
     var ub = box.querySelector("button.mz-gate__unlocklink");
-    ub.textContent = t.unlockLabel;
-    ub.addEventListener("click", function () { openGate(); });
+    if (ub) { ub.textContent = t.unlockLabel; ub.addEventListener("click", function () { openGate(); }); }
     /* 인라인 잠금 창 안에도 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 0건) */
     if (ilang !== "zh") {
       var ipb = pickleBoxFor(ilang);
@@ -2577,8 +2772,8 @@
     }
     GATE.active = true;
     GATE.initY = window.scrollY || 0;
-    if (C.page === "read" && isUnlocked()) {
-      /* ?unlock=KORENART2027 · ?vip=1 로 이미 해독된 리더 — mountAds·mountPickleTop 이 그린 상단 광고·피클을 거둔다 */
+    if (C.page === "read" && (isUnlocked() || pickleSlugUnlocked(C.slug))) {
+      /* ?unlock=KORENART2027 · ?vip=1 · 피클 자동/보너스 해제로 이미 열린 리더 — 상단 광고·피클을 거둔다 */
       if (!C.free) retractReaderTopAds();
       GATE.unlocked = true; bindGateDom(); loadCheckout(); return;
     }

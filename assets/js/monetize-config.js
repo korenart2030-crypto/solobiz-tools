@@ -79,6 +79,7 @@ window.MONETIZE = {
      q = 검색어(그 나라 말), label = 화면에 보이는 이름 */
   tools: {
     ko: {
+      "hunter": [{ label: "판타지 소설", q: "판타지 소설" }, { label: "가죽 노트", q: "가죽 노트" }, { label: "무드등", q: "무드등" }, { label: "보드게임", q: "보드게임" }],
       exam:     [{ label: "공학용 계산기", q: "카시오 공학용 계산기" }, { label: "시험용 아날로그 손목시계", q: "수험용 아날로그 손목시계" }],
       language: [{ label: "무선 이어폰(듣기 학습)", q: "블루투스 이어폰" }, { label: "단어 암기 노트", q: "영어 단어장" }],
       health:   [{ label: "가정용 혈압계", q: "가정용 혈압계" }, { label: "폼롤러", q: "폼롤러" }],
@@ -129,6 +130,7 @@ window.MONETIZE = {
       "default": [{ label: "12자리 계산기", q: "12자리 계산기" }, { label: "무선 마우스", q: "무선 마우스" }, { label: "USB-C 충전기", q: "USB C 충전기" }, { label: "보조배터리", q: "보조배터리 20000mAh" }]
     },
     en: {
+      "alibi": [{ label: "Courtroom thriller novel", q: "legal thriller novel" }, { label: "USB voice recorder", q: "voice recorder" }, { label: "Locking file box", q: "lockable file box" }, { label: "Desk lamp", q: "desk lamp" }],
       exam:     [{ label: "Scientific calculator", q: "scientific calculator" }, { label: "Analog exam watch", q: "analog watch for exams" }],
       language: [{ label: "Wireless earbuds", q: "wireless earbuds" }, { label: "Vocabulary notebook", q: "vocabulary notebook" }],
       topik2:   [{ label: "TOPIK II prep book", q: "TOPIK II preparation book" }, { label: "Korean grammar in use", q: "Korean grammar in use" }, { label: "Korean vocabulary notebook", q: "Korean vocabulary notebook" }, { label: "Wireless earbuds", q: "wireless earbuds" }],
@@ -170,6 +172,7 @@ window.MONETIZE = {
       "default": [{ label: "12-digit calculator", q: "12 digit calculator" }, { label: "Wireless mouse", q: "wireless mouse" }, { label: "USB-C charger", q: "usb c charger" }, { label: "Portable charger", q: "portable charger power bank" }]
     },
     ja: {
+      "rainystation": [{ label: "建築雑誌", q: "建築 雑誌" }, { label: "スケッチブック", q: "スケッチブック" }, { label: "折りたたみ傘", q: "折りたたみ傘" }, { label: "万年筆", q: "万年筆" }],
       "apothecary": [{ label: "ハーブ栽培キット", q: "ハーブ 栽培キット" }, { label: "薬草茶", q: "薬草茶" }, { label: "アロマディフューザー", q: "アロマディフューザー" }],
       exam:     [{ label: "関数電卓", q: "関数電卓" }, { label: "試験用アナログ腕時計", q: "試験用 アナログ腕時計" }],
       language: [{ label: "ワイヤレスイヤホン", q: "ワイヤレスイヤホン" }, { label: "英単語帳", q: "英単語帳" }],
@@ -293,6 +296,9 @@ window.MONETIZE = {
     { topic: "empress",    re: "^kr-contract-empress-second-chance$" },
     { topic: "apothecary", re: "^jp-isekai-apothecary-frontier$" },
     { topic: "xianxia",    re: "^tw-broken-meridian-sword-sect-zh$" },
+    { topic: "alibi",      re: "^us-silent-alibi-courtroom$" },
+    { topic: "hunter",     re: "^kr-f-rank-hunter-chronicle$" },
+    { topic: "rainystation", re: "^jp-rainy-station-architect-love$" },
     { topic: "empire",     re: "^tw-empire-counter-zh$" },
     { topic: "romance",    re: "^us-midnight-heiress$" },
     { topic: "prenup",     re: "^us-billionaire-clause$" },

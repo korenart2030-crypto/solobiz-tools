@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hant" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 245종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "4개 언어 전체 245종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
+      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 248종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      desc: "4개 언어 전체 248종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "All 245 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
-      desc: "245 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
+      title: "All 248 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
+      desc: "248 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "4か国語・全245点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
-      desc: "4か国語の全245点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
+      title: "4か国語・全248点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
+      desc: "4か国語の全248点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "四種語言共 245 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
-      desc: "四種語言共 245 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
+      title: "四種語言共 248 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
+      desc: "四種語言共 248 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
     }
   };
 
@@ -37,6 +37,22 @@
           kit: "實務·事業工具包", book: "電子書", comic: "漫畫（條漫）", fairy: "童話·外語", free: "免費試讀", unit: " 件" }
   };
   var GENRE_ORDER = ["all", "comeback", "romance", "fantasy", "thriller", "life"];
+  var SHOW_ORDER = ["cert", "money", "kit", "book", "comic", "fairy", "free"];
+  var SHOW_LIMIT = 12;
+  var SHOWCASE = {
+    kr: { more: "이 분류 전체 보기 →",
+          lead: "분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.",
+          note: "최신 {shown}종 먼저 · 전체 {total}종" },
+    en: { more: "See all in this category →",
+          lead: "Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.",
+          note: "First {shown} shown · {total} in all" },
+    jp: { more: "この分類をすべて見る →",
+          lead: "分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。",
+          note: "最新 {shown}点を表示 · 全{total}点" },
+    cn: { more: "查看此分類全部 →",
+          lead: "按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。",
+          note: "先顯示 {shown} 件 · 共 {total} 件" }
+  };
   var GENRES = {
     kr: { all: "전체", comeback: "인생역전", romance: "로맨스", fantasy: "판타지", thriller: "스릴러·미스터리", life: "생활·실전",
           aria: "만화 장르별 보기", empty: "곧 신작 업데이트 예정" },
@@ -379,7 +395,8 @@
     return h;
   }
   function scrollToFirstCard(smooth) {
-    var first = $("#grid a.card");
+    var sc0 = document.getElementById("catShowcase");
+    var first = (sc0 && !sc0.hidden) ? sc0.querySelector("a.card") : $("#grid a.card");
     if (!first) return;
     var ay = 0, n = first;
     while (n) { ay += n.offsetTop || 0; n = n.offsetParent; }
@@ -425,7 +442,43 @@
       ge.hidden = !gempty;
       if (gempty) ge.textContent = (GENRES[state.lang] || GENRES.en).empty;
     }
-    $("#grid").innerHTML = dyn.map(cardHtml).join("") + stat.map(function (c) { return c.html; }).join("");
+    var grid = $("#grid");
+    var sc = document.getElementById("catShowcase");
+    if (!sc) {
+      sc = document.createElement("div");
+      sc.id = "catShowcase";
+      sc.className = "catshow";
+      sc.hidden = true;
+      grid.parentNode.insertBefore(sc, grid.nextSibling);
+    }
+    var showAll = (state.tab === "all") && !q;
+    if (showAll) {
+      var S = SHOWCASE[state.lang] || SHOWCASE.en;
+      var allDyn = STORE.products;
+      var allStat = currentStatic();
+      var html = '<p class="catshow__lead">' + esc(S.lead) + '</p>';
+      SHOW_ORDER.forEach(function (k) {
+        var items = [];
+        allDyn.forEach(function (p) { if (tabsOfProduct(p).indexOf(k) !== -1) items.push(cardHtml(p)); });
+        allStat.forEach(function (c) { if (c.tabs.indexOf(k) !== -1) items.push(c.html); });
+        if (!items.length) return;
+        var n2 = items.length, take = items.slice(0, SHOW_LIMIT);
+        html += '<section class="catshow__sec" data-shw="' + k + '" aria-labelledby="shw-' + k + '">' +
+          '<div class="catshow__head"><h2 class="catshow__title" id="shw-' + k + '">' + esc(T[k]) + '<em>' + n2 + esc(T.unit) + '</em></h2>' +
+          '<p class="catshow__note">' + esc(S.note.replace("{shown}", take.length).replace("{total}", n2)) + '</p></div>' +
+          '<div class="catshow__grid">' + take.join("") + '</div>' +
+          '<button type="button" class="catshow__more" data-tab-open="' + k + '">' + esc(S.more) +
+          ' <span>' + esc(T[k]) + ' ' + n2 + esc(T.unit) + '</span></button>' +
+          '</section>';
+      });
+      sc.innerHTML = html;
+      sc.hidden = false;
+      grid.hidden = true;
+      return;
+    }
+    sc.hidden = true;
+    grid.hidden = false;
+    grid.innerHTML = dyn.map(cardHtml).join("") + stat.map(function (c) { return c.html; }).join("");
   }
 
   function detailHref(p) {
@@ -832,6 +885,19 @@
     });
     /* 카드는 <a href="p/{lang}/{id}.html"> — 표지·제목·카드 어디를 눌러도 상세 페이지로 바로 이동한다.
        (예전 모달은 #/p/{id} 딥링크로만 연다) */
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("#catShowcase button[data-tab-open]") : null;
+      if (!b) return;
+      e.preventDefault();
+      var k = b.getAttribute("data-tab-open");
+      if (TAB_ORDER.indexOf(k) === -1) return;
+      state.tab = k;
+      if (state.tab !== "comic") state.genre = "all";
+      renderChips();
+      renderGenreBar();
+      renderGrid();
+      scrollToFirstCard(true);
+    });
     $("#grid").addEventListener("click", function (e) {
       var card = e.target.closest(".card");
       if (card && card.dataset.id && card.tagName !== "A" && !card.getAttribute("href")) { e.preventDefault(); openProduct(card.dataset.id); }

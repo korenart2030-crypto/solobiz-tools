@@ -290,3 +290,67 @@
 .km-retry__msg{display:block;margin:0 0 8px;font-weight:800}
 .km-retry__btn{display:block;width:100%;margin:0 0 4px;font-size:15px;font-weight:900}
 @media (max-width:400px){.km-done-big{font-size:16px}}
+
+/* ── 2026-12-20 가입 폼 직관화 — 첫 화면 바로 이메일·관심 분야·[바로 1권 무료 받기] ── */
+.km-mpform{margin:0}
+.km-signup-hero .km-signup-hero__cta{font-size:16px;padding:14px 16px}
+.km-optbox{margin:10px 0 0;border:1px dashed #D5CCB6;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.6)}
+.km-optbox summary{cursor:pointer;font-size:12.8px;font-weight:800;color:#12574A}
+.km-optbox[open] summary{margin-bottom:6px}
+.km-sub--small{font-size:12.6px;line-height:1.6;margin:12px 0 0;color:#5C5A50}
+.km-link--sm{font-size:12px;font-weight:700;text-decoration:none;color:#6B6558;opacity:.9}
+.km-link--sm:hover{text-decoration:underline}
+.km-findbox{padding:0;overflow:hidden}
+.km-findbox__sum{cursor:pointer;padding:14px 18px;font-size:12.8px;font-weight:800;color:#12574A;list-style:none}
+.km-findbox__sum::-webkit-details-marker{display:none}
+.km-findbox__sum::before{content:"＋ ";font-weight:900}
+.km-findbox[open] .km-findbox__sum::before{content:"－ "}
+.km-findbox__body{padding:0 18px 18px;border-top:1px solid #E2DAC7}
+.km-findbox__body .km-title{font-size:17px;margin-top:12px}
+.km-chip{white-space:normal}
+
+/* ── 2026-12-20 03:52·03:54 초대 공유 통일 — 내 초대 링크 + 독립 [🔗 내 추천(초대) 링크 복사] + 메신저 줄 ── */
+.km-ginv .km-glink{margin:4px 0 8px}
+.km-ginv .km-glink span{font-size:12.4px}
+.km-copybig{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 12px;border:1.5px solid #B58420;border-radius:11px;background:#FFF3D1;color:#5C3D00;font:inherit;font-size:13.6px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;letter-spacing:.01em}
+.km-copybig:hover{background:#FFE7A8}
+.km-copybig:active{transform:translateY(1px)}
+body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32,.24);color:#FFE7A8;border-color:#D9A93E}
+/* 모바일 390 — /store/member/ 첫 화면 안에 [바로 1권 무료 받기] 버튼까지 보이도록 촘촘히 */
+@media (max-width:480px){
+  .km-signup-hero{padding:14px 13px 13px}
+  .km-signup-hero h1{margin:0 0 4px;font-size:19.5px;line-height:1.28}
+  .km-signup-hero .km-lede{margin:0 0 7px;font-size:11.9px;line-height:1.4}
+  .km-signup-hero .km-label{margin:8px 0 4px;font-size:12.2px}
+  .km-signup-hero .km-chips{gap:5px;margin:3px 0 2px}
+  .km-signup-hero .km-chip{padding:5px 9px;font-size:11.6px}
+  .km-signup-hero .km-hint{font-size:10.8px;margin:3px 0 5px;line-height:1.38}
+  .km-signup-hero .km-check{margin:5px 0 0;font-size:11.2px;line-height:1.38;gap:6px}
+  .km-signup-hero .km-check input{width:16px;height:16px;margin-top:0}
+  .km-signup-hero .km-links{margin:4px 0 0;font-size:11.4px}
+  .km-signup-hero .km-signup-hero__cta{font-size:15px;padding:11px 14px;margin-top:3px}
+  .km-signup-hero .km-note{margin:6px 0 0;font-size:11px;line-height:1.4}
+}
+
+/* ── 2026-12-20 03:55 [이메일로 로그인] — 상단 바 + 가입 폼 하단에 바로 보이는 버튼 ── */
+.km-signup-login{margin-top:8px}
+.km-loginrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:14px 16px}
+.km-loginrow__t{font-size:12.8px;font-weight:800;color:#5C5A50}
+.km-loginrow__note{flex:1 0 100%;margin:2px 0 0;font-size:11.6px;line-height:1.5;color:#6B6558}
+@media (max-width:480px){.km-loginrow{padding:12px 13px}.km-loginrow__t{font-size:12px}.km-loginrow .km-btn--sm{padding:8px 11px;font-size:12.2px}}
+
+/* ── 2026-12-20 04:00 초대 공유 — URL 텍스트 숨김 · 큰 [🔗 내 추천 링크 복사하기] 버튼 하나 + 메신저 줄 ── */
+.km-copybig--lg{margin:4px 0 10px;padding:14px 14px;font-size:15.6px;border-radius:13px;border-width:2px;line-height:1.25}
+#mz-gate-invite-share .km-copybig--lg{width:100%;box-sizing:border-box}
+.km-inline-share .km-copybig--lg,.km-pd .km-copybig--lg,.km-share-end .km-copybig--lg{font-size:15px;padding:12px 12px}
+@media (max-width:400px){.km-copybig--lg{font-size:14.4px;padding:12px 10px}}
+
+/* ── 2026-12-20 04:12 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상: 진한 주황 대형 원클릭 버튼 ── */
+.km-credit-cta-top{margin:12px 0 10px}
+.km-credit-cta{display:block;width:100%;box-sizing:border-box;padding:17px 16px;border:2px solid #B93D06;border-radius:16px;background:linear-gradient(180deg,#FF7A14 0%,#E8500A 100%);color:#FFFDF7 !important;font:inherit;font-size:17.5px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;box-shadow:0 10px 26px -10px rgba(232,80,10,.9);letter-spacing:-.01em}
+.km-credit-cta:hover{filter:brightness(1.05)}
+.km-credit-cta:active{transform:translateY(1px)}
+#mz-gate-credit-cta{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:16px 14px;border:2px solid #B93D06;border-radius:15px;background:linear-gradient(180deg,#FF7A14 0%,#E8500A 100%);color:#FFFDF7 !important;font:inherit;font-size:16.8px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;box-shadow:0 10px 26px -10px rgba(232,80,10,.9);letter-spacing:-.01em}
+#mz-gate-credit-cta:hover{filter:brightness(1.05)}
+#mz-gate-credit-cta[hidden]{display:none!important}
+@media (max-width:400px){.km-credit-cta{font-size:15.4px;padding:14px 12px}#mz-gate-credit-cta{font-size:14.8px;padding:13px 12px}}

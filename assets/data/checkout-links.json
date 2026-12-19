@@ -2177,6 +2177,33 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "us-silent-alibi-courtroom": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "kr-f-rank-hunter-chronicle": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "jp-rainy-station-architect-love": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4002,6 +4029,30 @@
    "url": null,
    "store": "https://korenart.kr/store/p/zh/tw-broken-meridian-sword-sect-zh.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "us-silent-alibi-courtroom": {
+   "slug": "us-silent-alibi-courtroom",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/us-silent-alibi-courtroom.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "kr-f-rank-hunter-chronicle": {
+   "slug": "kr-f-rank-hunter-chronicle",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/kr-f-rank-hunter-chronicle.html",
+   "price": "₩3,900",
+   "in_store": true
+  },
+  "jp-rainy-station-architect-love": {
+   "slug": "jp-rainy-station-architect-love",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/jp-rainy-station-architect-love.html",
+   "price": "¥300",
    "in_store": true
   }
  }

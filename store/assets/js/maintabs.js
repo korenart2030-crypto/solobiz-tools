@@ -14,6 +14,9 @@
   "use strict";
 
   var ORDER = ["all", "deal", "cert", "money", "kit", "book", "comic", "fairy", "free"];
+  /* 「전체」 탭 쇼케이스: 분류별 최대 12개 섹션 (특가 deal 은 가격 표시라 분류에서 제외 — 모든 특가 상품은 각 분류에 이미 포함) */
+  var SHOW_ORDER = ["cert", "money", "kit", "book", "comic", "fairy", "free"];
+  var SHOW_LIMIT = 12;
   var GENRE_ORDER = ["all", "comeback", "romance", "fantasy", "thriller", "life"];
 
   var L = {
@@ -26,7 +29,10 @@
       genreEmpty: "곧 신작 업데이트 예정",
       unit: "종",
       result: function (q, n) { return "‘" + q + "’ 검색 결과 " + n + "종"; },
-      nores: "조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요."
+      nores: "조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요.",
+      more: "이 분류 전체 보기 →",
+      lead: "분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.",
+      note: "최신 {shown}종 먼저 · 전체 {total}종"
     },
     en: {
       tabs: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep",
@@ -38,7 +44,10 @@
       genreEmpty: "New titles coming soon",
       unit: " titles",
       result: function (q, n) { return "“" + q + "” — " + n + " titles"; },
-      nores: "No matching titles. Try another word or category."
+      nores: "No matching titles. Try another word or category.",
+      more: "See all in this category →",
+      lead: "Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.",
+      note: "First {shown} shown · {total} in all"
     },
     ja: {
       tabs: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
@@ -49,7 +58,10 @@
       genreEmpty: "新作を近日公開予定",
       unit: "点",
       result: function (q, n) { return "「" + q + "」の検索結果 " + n + "点"; },
-      nores: "条件に合う商品がありません。別の言葉や分類でお試しください。"
+      nores: "条件に合う商品がありません。別の言葉や分類でお試しください。",
+      more: "この分類をすべて見る →",
+      lead: "分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。",
+      note: "最新 {shown}点を表示 · 全{total}点"
     },
     zh: {
       tabs: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
@@ -60,7 +72,10 @@
       genreEmpty: "新作即將上線",
       unit: "件",
       result: function (q, n) { return "“" + q + "” 搜尋結果 " + n + " 件"; },
-      nores: "沒有符合條件的商品，換個詞或分類試試。"
+      nores: "沒有符合條件的商品，換個詞或分類試試。",
+      more: "查看此分類全部 →",
+      lead: "按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。",
+      note: "先顯示 {shown} 件 · 共 {total} 件"
     }
   };
 
@@ -139,6 +154,13 @@
       genresOf(c).forEach(function (g) { if (gcounts[g] !== undefined) gcounts[g]++; });
     });
 
+    /* 분류별 쇼케이스 컨테이너 —「전체」 탭(검색어 없음)에서만 보인다 */
+    var showcase = document.createElement("div");
+    showcase.id = "catShowcase";
+    showcase.className = "catshow";
+    showcase.hidden = true;
+    grid.parentNode.insertBefore(showcase, grid.nextSibling);
+
     var cur = "all";
     var genre = "all";
     var q = "";
@@ -171,8 +193,39 @@
       });
     }
 
+    function buildShowcase() {
+      if (showcase.childNodes.length) return;
+      var S = T;
+      var html = '<p class="catshow__lead">' + S.lead + '</p>';
+      SHOW_ORDER.forEach(function (k) {
+        var list = cards.filter(function (c) {
+          return !isTrial(c) && tabsOf(c).indexOf(k) !== -1;
+        });
+        if (!list.length) return;
+        var n = list.length;
+        var take = list.slice(0, SHOW_LIMIT);
+        html += '<section class="catshow__sec" data-shw="' + k + '" aria-labelledby="shw-' + k + '">' +
+          '<div class="catshow__head"><h2 class="catshow__title" id="shw-' + k + '">' + T.tabs[k] + '<em>' + n + T.unit + '</em></h2>' +
+          '<p class="catshow__note">' + S.note.replace('{shown}', take.length).replace('{total}', n) + '</p></div>' +
+          '<div class="catshow__grid">' + take.map(function (c) {
+            var k2 = c.cloneNode(true);
+            k2.classList.remove("mhide");
+            k2.classList.remove("min");
+            return k2.outerHTML;
+          }).join("") + '</div>' +
+          '<button type="button" class="catshow__more" data-tab-open="' + k + '">' + S.more +
+          ' <span>' + T.tabs[k] + ' ' + n + T.unit + '</span></button>' +
+          '</section>';
+      });
+      showcase.innerHTML = html;
+    }
+
     function apply(animate) {
       var qq = q.trim().toLowerCase();
+      var showAll = (cur === "all") && !qq;
+      if (showAll) buildShowcase();
+      showcase.hidden = !showAll;
+      grid.hidden = showAll;
       var shown = 0;
       cards.forEach(function (c) {
         var ok = (cur === "all") ? !isTrial(c) : (tabsOf(c).indexOf(cur) !== -1);
@@ -222,6 +275,10 @@
       return h;
     }
     function firstVisibleCard() {
+      if (!showcase.hidden) {
+        var sc = showcase.querySelector("a.card");
+        if (sc) return sc;
+      }
       for (var i = 0; i < cards.length; i++) {
         if (!cards[i].classList.contains("mhide")) return cards[i];
       }
@@ -265,6 +322,15 @@
       genre = b.getAttribute("data-genre") || "all";
       syncGenreBar();
       apply(true);
+    });
+
+    showcase.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button[data-tab-open]") : null;
+      if (!b) return;
+      var k = b.getAttribute("data-tab-open");
+      if (ORDER.indexOf(k) === -1) return;
+      setTab(k, true);
+      scrollToFirst(true);
     });
 
     if (search) {
