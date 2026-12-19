@@ -1826,6 +1826,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "us-billionaire-clause": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": "https://payhip.com/KorenartTools",
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -3339,6 +3348,14 @@
    "url": "https://litt.ly/solobiztools",
    "store": "https://korenart.kr/store/p/ko/kr-secret-stake-51.html",
    "price": "₩3,900",
+   "in_store": true
+  },
+  "us-billionaire-clause": {
+   "slug": "us-billionaire-clause",
+   "lang": "en",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/en/us-billionaire-clause.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
