@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-19",
- "note": "slug별 1클릭 바로 결제 링크 매핑 (littly sale key / payhip code / booth item id / pocketsflow id). 언어별 원칙(2026-12-19): ko=한국 결제처(리틀리 등)만, en·zh=Payhip·Pocketsflow만, ja=BOOTH 우선→Payhip. 각 언어 페이지가 없는 언어의 필드는 null.",
+ "note": "slug별 1클릭 바로 결제 링크 매핑. 언어별 원칙(2026-12-20 국내 결제 전용): ko=리틀리·유페이퍼(원화)만, ja=BOOTH(¥)만, zh=Payhip 1개(글로벌 카드)만, en=Payhip·Pocketsflow 등 USD 유지.",
  "mains": {
   "ko": "https://litt.ly/solobiztools",
   "en": "https://payhip.com/KorenartTools",
-  "ja": "https://payhip.com/KorenartTools",
+  "ja": "https://solobiztools.booth.pm/",
   "zh": "https://payhip.com/KorenartTools",
   "booth": "https://solobiztools.booth.pm"
  },
@@ -25,7 +25,7 @@
    "ko": "https://litt.ly/solobiztools/sale/tbLDO7n",
    "en": "https://solobiztools.pocketsflow.com/6b2241ab8aba56a72d1fa5cf",
    "ja": "https://solobiztools.booth.pm/items/9409419",
-   "zh": "https://solobiztools.pocketsflow.com/6b2241ab8aba56a72d1fa5cf"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "attraction-style": {
    "littly": "https://litt.ly/solobiztools/sale/SCKTLvW",
@@ -52,7 +52,7 @@
    "ko": "https://litt.ly/solobiztools/sale/2AffZGm",
    "en": "https://solobiztools.pocketsflow.com/6b2244078aba56a72d2068a4",
    "ja": "https://solobiztools.booth.pm/items/9409489",
-   "zh": "https://solobiztools.pocketsflow.com/6b2244078aba56a72d2068a4"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "burnout-reset-21": {
    "littly": "https://litt.ly/solobiztools/sale/tyhbrPq",
@@ -61,7 +61,7 @@
    "ko": "https://litt.ly/solobiztools/sale/tyhbrPq",
    "en": "https://solobiztools.pocketsflow.com/6b2244f88aba56a72d20a3a6",
    "ja": "https://solobiztools.booth.pm/items/9409584",
-   "zh": "https://solobiztools.pocketsflow.com/6b2244f88aba56a72d20a3a6"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "cafe-cost-kit": {
    "littly": "https://litt.ly/solobiztools/sale/XtuHSjN",
@@ -70,7 +70,7 @@
    "ko": "https://litt.ly/solobiztools/sale/XtuHSjN",
    "en": "https://solobiztools.pocketsflow.com/6b224a8da2d5c25ca80b9b87",
    "ja": "https://solobiztools.booth.pm/items/9409327",
-   "zh": "https://solobiztools.pocketsflow.com/6b224a8da2d5c25ca80b9b87"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "calm-boundary": {
    "littly": "https://litt.ly/solobiztools/sale/PkZ7lSj",
@@ -492,7 +492,7 @@
    "booth": "https://solobiztools.booth.pm/items/9429638",
    "ko": "https://litt.ly/solobiztools/sale/TPn0bgv",
    "en": "https://payhip.com/b/0Xwce",
-   "ja": "https://payhip.com/b/MwzPY",
+   "ja": "https://solobiztools.booth.pm/items/9429638",
    "zh": "https://payhip.com/b/oTym2",
    "bylang": {
     "en": {
@@ -568,7 +568,7 @@
    "ko": "https://litt.ly/solobiztools/sale/HMf8syL",
    "en": "https://solobiztools.pocketsflow.com/6b224c81a2d5c25ca80c2fe2",
    "ja": "https://solobiztools.booth.pm/items/9410068",
-   "zh": "https://solobiztools.pocketsflow.com/6b224c81a2d5c25ca80c2fe2"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "digital-asset-playbook": {
    "littly": "https://litt.ly/solobiztools/sale/NHXTIcd",
@@ -595,7 +595,7 @@
    "ko": "https://litt.ly/solobiztools/sale/gSitciu",
    "en": "https://solobiztools.pocketsflow.com/6b224a118aba56a72d222de8",
    "ja": "https://solobiztools.booth.pm/items/9409962",
-   "zh": "https://solobiztools.pocketsflow.com/6b224a118aba56a72d222de8"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "etf-dividend-start": {
    "littly": "https://litt.ly/solobiztools/sale/k1CI2RN",
@@ -604,7 +604,7 @@
    "ko": "https://litt.ly/solobiztools/sale/k1CI2RN",
    "en": "https://solobiztools.pocketsflow.com/6b2248a68aba56a72d21dc77",
    "ja": "https://solobiztools.booth.pm/items/9409858",
-   "zh": "https://solobiztools.pocketsflow.com/6b2248a68aba56a72d21dc77"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "everyday-defense": {
    "littly": "https://litt.ly/solobiztools/sale/mOiZ4hn",
@@ -721,7 +721,7 @@
    "ko": "https://litt.ly/solobiztools/sale/6KAJXau",
    "en": "https://solobiztools.pocketsflow.com/6b22473e8aba56a72d216947",
    "ja": "https://solobiztools.booth.pm/items/9409739",
-   "zh": "https://solobiztools.pocketsflow.com/6b22473e8aba56a72d216947"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "finance-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HuhMRYk",
@@ -757,7 +757,7 @@
    "ko": "https://litt.ly/solobiztools/sale/WBGDEOi",
    "en": "https://solobiztools.pocketsflow.com/6b224c1fa2d5c25ca80c170a",
    "ja": "https://solobiztools.booth.pm/items/9410024",
-   "zh": "https://solobiztools.pocketsflow.com/6b224c1fa2d5c25ca80c170a"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "food-chinese": {
    "littly": "https://litt.ly/solobiztools/sale/pIMDrmY",
@@ -828,7 +828,7 @@
    "booth": null,
    "ko": null,
    "en": null,
-   "ja": "https://payhip.com/KorenartTools",
+   "ja": null,
    "zh": null
   },
   "go-zh": {
@@ -838,7 +838,7 @@
    "ko": null,
    "en": null,
    "ja": null,
-   "zh": "https://solobiztools.pocketsflow.com/6b2547ea0d03a5da58d10961"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "goal-sprint-kit": {
    "littly": "https://litt.ly/solobiztools/sale/5ATTLh0",
@@ -937,7 +937,7 @@
    "ko": "https://litt.ly/solobiztools/sale/YIaoRNl",
    "en": "https://solobiztools.pocketsflow.com/6b22468a8aba56a72d21330e",
    "ja": "https://solobiztools.booth.pm/items/9409696",
-   "zh": "https://solobiztools.pocketsflow.com/6b22468a8aba56a72d21330e"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "home-reno-kit": {
    "littly": "https://litt.ly/solobiztools/sale/XrSdL0s",
@@ -1000,7 +1000,7 @@
    "ko": "https://litt.ly/solobiztools/sale/hriVdXP",
    "en": "https://solobiztools.pocketsflow.com/6b224aefa2d5c25ca80bbdc6",
    "ja": "https://solobiztools.booth.pm/items/9409352",
-   "zh": "https://solobiztools.pocketsflow.com/6b224aefa2d5c25ca80bbdc6"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "jp-akiya-auction": {
    "littly": null,
@@ -1063,7 +1063,7 @@
    "ko": "https://litt.ly/solobiztools/sale/kHvaevs",
    "en": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb",
    "ja": "https://solobiztools.booth.pm/items/9401468",
-   "zh": "https://solobiztools.pocketsflow.com/6b21cb565b65026bf70734cb"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "loan-credit-refinance": {
    "littly": "https://litt.ly/solobiztools/sale/n1tQbad",
@@ -1090,7 +1090,7 @@
    "ko": "https://litt.ly/solobiztools/sale/61MXNUY",
    "en": "https://solobiztools.pocketsflow.com/6b2245d48aba56a72d20f379",
    "ja": "https://solobiztools.booth.pm/items/9409633",
-   "zh": "https://solobiztools.pocketsflow.com/6b2245d48aba56a72d20f379"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "medical-bill-audit": {
    "littly": null,
@@ -1108,7 +1108,7 @@
    "ko": "https://litt.ly/solobiztools/sale/JBI4MRo",
    "en": "https://solobiztools.pocketsflow.com/6b224ee9a2d5c25ca80cf57c",
    "ja": "https://solobiztools.booth.pm/items/9410251",
-   "zh": "https://solobiztools.pocketsflow.com/6b224ee9a2d5c25ca80cf57c"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "meeting-notes-kit": {
    "littly": "https://litt.ly/solobiztools/sale/D1DiQxK",
@@ -1135,7 +1135,7 @@
    "ko": "https://litt.ly/solobiztools/sale/TZhx2vj",
    "en": "https://solobiztools.pocketsflow.com/6b224e20a2d5c25ca80cb32f",
    "ja": "https://solobiztools.booth.pm/items/9410215",
-   "zh": "https://solobiztools.pocketsflow.com/6b224e20a2d5c25ca80cb32f"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "multi-lang-flashcard": {
    "littly": "https://litt.ly/solobiztools/sale/8DpeMMF",
@@ -1144,7 +1144,7 @@
    "ko": "https://litt.ly/solobiztools/sale/8DpeMMF",
    "en": "https://solobiztools.pocketsflow.com/6b224d4ba2d5c25ca80c66ec",
    "ja": "https://solobiztools.booth.pm/items/9410140",
-   "zh": "https://solobiztools.pocketsflow.com/6b224d4ba2d5c25ca80c66ec"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "music-hobby": {
    "littly": "https://litt.ly/solobiztools/sale/VLxL6Hk",
@@ -1225,7 +1225,7 @@
    "ko": "https://litt.ly/solobiztools/sale/BpP1pDw",
    "en": "https://solobiztools.pocketsflow.com/6b224b56a2d5c25ca80bd7de",
    "ja": "https://solobiztools.booth.pm/items/9409377",
-   "zh": "https://solobiztools.pocketsflow.com/6b224b56a2d5c25ca80bd7de"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "phone-photo-reels": {
    "littly": "https://litt.ly/solobiztools/sale/XmV3Oyk",
@@ -1234,7 +1234,7 @@
    "ko": "https://litt.ly/solobiztools/sale/XmV3Oyk",
    "en": "https://solobiztools.pocketsflow.com/6b2243378aba56a72d2030e0",
    "ja": "https://solobiztools.booth.pm/items/9409468",
-   "zh": "https://solobiztools.pocketsflow.com/6b2243378aba56a72d2030e0"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "plant-care-kit": {
    "littly": "https://litt.ly/solobiztools/sale/7Luc62B",
@@ -1357,7 +1357,7 @@
    "ko": "https://litt.ly/solobiztools/sale/HFWjQQ3",
    "en": "https://solobiztools.pocketsflow.com/6b224db5a2d5c25ca80c8b06",
    "ja": "https://solobiztools.booth.pm/items/9410186",
-   "zh": "https://solobiztools.pocketsflow.com/6b224db5a2d5c25ca80c8b06"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "running-posture": {
    "littly": "https://litt.ly/solobiztools/sale/Xzxt0yY",
@@ -1375,7 +1375,7 @@
    "ko": "https://litt.ly/solobiztools/sale/6fOxBND",
    "en": "https://solobiztools.pocketsflow.com/6b2247f18aba56a72d21a222",
    "ja": "https://solobiztools.booth.pm/items/9409797",
-   "zh": "https://solobiztools.pocketsflow.com/6b2247f18aba56a72d21a222"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "self-interior": {
    "littly": "https://litt.ly/solobiztools/sale/NbkW68J",
@@ -1411,7 +1411,7 @@
    "ko": "https://litt.ly/solobiztools/sale/RURvqIF",
    "en": "https://solobiztools.pocketsflow.com/6b22426d8aba56a72d1fe097",
    "ja": "https://solobiztools.booth.pm/items/9409446",
-   "zh": "https://solobiztools.pocketsflow.com/6b22426d8aba56a72d1fe097"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "shogi-jp": {
    "littly": null,
@@ -1438,7 +1438,7 @@
    "ko": "https://litt.ly/solobiztools/sale/RjFwiyp",
    "en": "https://solobiztools.pocketsflow.com/6b224e88a2d5c25ca80cdbcb",
    "ja": "https://solobiztools.booth.pm/items/9410234",
-   "zh": "https://solobiztools.pocketsflow.com/6b224e88a2d5c25ca80cdbcb"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "sidejob-tax-healthins": {
    "littly": "https://litt.ly/solobiztools/sale/r9tPSEl",
@@ -1456,7 +1456,7 @@
    "ko": "https://litt.ly/solobiztools/sale/pRQy4fd",
    "en": "https://solobiztools.pocketsflow.com/6b224ce3a2d5c25ca80c4b26",
    "ja": "https://solobiztools.booth.pm/items/9410107",
-   "zh": "https://solobiztools.pocketsflow.com/6b224ce3a2d5c25ca80c4b26"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "small-team-hr-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HbbbSE1",
@@ -1474,7 +1474,7 @@
    "ko": "https://litt.ly/solobiztools/sale/lXWIMUr",
    "en": "https://solobiztools.pocketsflow.com/6b22495e8aba56a72d221006",
    "ja": "https://solobiztools.booth.pm/items/9409914",
-   "zh": "https://solobiztools.pocketsflow.com/6b22495e8aba56a72d221006"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "startup-kit": {
    "littly": "https://litt.ly/solobiztools/sale/HStWrlA",
@@ -1519,7 +1519,7 @@
    "ko": "https://litt.ly/solobiztools/sale/tsxEWBL",
    "en": "https://solobiztools.pocketsflow.com/6b224bb9a2d5c25ca80befd0",
    "ja": "https://solobiztools.booth.pm/items/9409394",
-   "zh": "https://solobiztools.pocketsflow.com/6b224bb9a2d5c25ca80befd0"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "taikyo-38": {
    "littly": null,
@@ -1645,7 +1645,7 @@
    "ko": null,
    "en": null,
    "ja": null,
-   "zh": "https://solobiztools.pocketsflow.com/6b2547820d03a5da58d0f451"
+   "zh": "https://payhip.com/KorenartTools"
   },
   "two-hour-focus": {
    "littly": "https://litt.ly/solobiztools/sale/PUv8Fmt",
@@ -2372,7 +2372,7 @@
   "comic-money-escape-ja": {
    "slug": "comic-money-escape",
    "lang": "ja",
-   "url": "https://payhip.com/b/MwzPY",
+   "url": "https://solobiztools.booth.pm/items/9429638",
    "store": "https://korenart.kr/store/p/ja/comic-money-escape.html",
    "price": "¥200",
    "in_store": true
@@ -3476,7 +3476,7 @@
   "tw-labor-tax-zh": {
    "slug": "tw-labor-tax-zh",
    "lang": "zh",
-   "url": "https://solobiztools.pocketsflow.com/6b2547820d03a5da58d0f451",
+   "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/zh/tw-labor-tax-zh.html",
    "price": "US$4.99",
    "in_store": true

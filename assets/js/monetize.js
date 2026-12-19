@@ -343,7 +343,7 @@
     ".mz-gate a.mz-gate__pass:hover{background:#DFEAFF}",
     ".mz-gate-inline a.mz-gate__pass{display:block;max-width:360px;margin:10px auto 0;padding:9px 14px;border-radius:11px;border:1.5px solid #1D4ED8;background:#EEF4FF;color:#1E3A5F !important;font-weight:900;font-size:13px;text-decoration:none !important}",
     "body.dark .mz-gate a.mz-gate__pass,[data-theme='dark'] .mz-gate a.mz-gate__pass,body.dark .mz-gate-inline a.mz-gate__pass,[data-theme='dark'] .mz-gate-inline a.mz-gate__pass{background:#1B2A44;color:#CFE0FF !important;border-color:#7FA8F0}",
-    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead,.mz-progress{display:none !important}}",
+    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead,.mz-progress,.mz-top{display:none !important}}",
     "@media (max-width:520px){.mz-pickle{font-size:12.5px;padding:10px 12px;gap:6px 10px}.mz-pickle a.mz-pickle__cta{font-size:12.5px;padding:6px 12px}.mz-trialnote{font-size:12px;padding:9px 11px}.mz-partner{font-size:11.5px}}",
     "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
@@ -373,6 +373,19 @@
     "  text-align:center;z-index:99999;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;",
     "  box-shadow:0 8px 24px rgba(0,0,0,.32);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif}",
     ".mz-toast.show{opacity:1;transform:translate(-50%,0)}",
+    /* 우측 하단 플로팅 맨 위로(↑) 버튼 — 스크롤 300px 이상일 때만 표시 (2026-12-20) */
+    ".mz-top{position:fixed;right:16px;bottom:18px;z-index:99980;width:46px;height:46px;border-radius:999px;",
+    "  border:1.5px solid rgba(128,120,105,.45);background:rgba(252,250,244,.96);color:#141A24;font-size:20px;font-weight:900;line-height:1;",
+    "  display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.22);",
+    "  -webkit-tap-highlight-color:transparent;transition:transform .12s,background .12s,opacity .15s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);",
+    "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
+    ".mz-top.on{display:flex}",
+    ".mz-top:hover{background:#141A24;color:#FFF8E7;border-color:#141A24;transform:translateY(-2px)}",
+    ".mz-top:active{transform:scale(.94)}",
+    ".mz-top:focus-visible{outline:3px solid #B58420;outline-offset:2px}",
+    "body.dark .mz-top,[data-theme=\"dark\"] .mz-top{background:rgba(28,35,46,.96);color:#F2ECDF;border-color:rgba(210,205,190,.4)}",
+    "body.dark .mz-top:hover,[data-theme=\"dark\"] .mz-top:hover{background:#F2ECDF;color:#101725}",
+    "@media (max-width:520px){.mz-top{right:12px;bottom:14px;width:42px;height:42px;font-size:18px}}",
     /* 미리보기 잠금 — 숨김 단위 + 인라인 게이트 + 모달 */
     ".mz-off{display:none !important}",
     ".mz-gate-inline{margin:26px auto;max-width:560px;padding:20px 18px;border:1.5px solid #F59E0B;border-radius:16px;",
@@ -399,6 +412,11 @@
     "  color:#92400E;font-size:12px;font-weight:900;letter-spacing:.02em;margin-bottom:10px;border:1px solid #FCD34D}",
     ".mz-gate__title{font-size:21px;line-height:1.3;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;color:#141A24}",
     ".mz-gate__sub{font-size:14.5px;line-height:1.55;font-weight:700;color:#8A5A2B;margin:0 0 16px}",
+    ".mz-gate__paysep{display:flex;align-items:center;gap:8px;margin:14px 0 12px;font-size:12.6px;line-height:1.35;font-weight:900;color:#2F3A46;text-align:center;letter-spacing:-.01em}",
+    ".mz-gate__paysep::before,.mz-gate__paysep::after{content:'';flex:1 1 auto;height:1px;background:rgba(128,120,105,.5)}",
+    ".mz-gate__paysep span{flex:0 0 auto;max-width:90%;word-break:keep-all}",
+    ".mz-gate-inline .mz-gate__paysep{max-width:420px;margin:12px auto 10px}",
+    "body.dark .mz-gate__paysep,[data-theme=\"dark\"] .mz-gate__paysep{color:#E2DCCB}",
     ".mz-gate__buy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;",
     "  padding:14px 18px;border-radius:13px;background:linear-gradient(180deg,#FF7A1A 0%,#E0480B 100%);",
     "  color:#fff !important;font-weight:900;font-size:17px;letter-spacing:-.01em;text-decoration:none !important;",
@@ -1379,45 +1397,53 @@
      ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩! 이메일 즉시 발송) */
   var GATE_INVITE_TXT = {
     ko: {
-      head: "💡 무료로 끝까지 보는 2가지 방법",
-      mailT: "📩 이메일만 등록하면 지금 이 책 끝까지 무료!",
-      mailS: "원클릭 무료 링크 즉시 발송",
+      head: "💡 무료로 끝까지 보는 2가지 방법 — 둘 다 무료",
+      mailT: "① 📩 이메일만 등록하면 지금 바로 1권 무료!",
+      mailS: "이 책을 끝까지 볼 수 있는 무료 링크 즉시 발송 · 로그인 없음",
       mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
-      friendT: "🎁 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료!",
-      friendS: "양쪽 다 1권씩! 이메일로 즉시 발송",
+      friendT: "🎁 친구 1명 초대할 때마다 양쪽 다 1권씩 무료 (1+1)!",
+      friendS: "친구도 1권 + 나도 1권 · 이메일로 즉시 발송",
       guest: "↑ 위 등록 버튼으로 이메일을 등록하면 내 초대 링크가 여기에 바로 나타나요",
-      inline: "📩 이메일만 넣으면 끝까지 무료 + 🎁 친구 초대하면 양쪽 다 1권씩!"
+      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 친구 1명 초대할 때마다 양쪽 다 1권씩 무료(1+1)"
     },
     en: {
-      head: "💡 Two ways to read it free to the end",
-      mailT: "📩 Just enter your email — read this whole book free!",
-      mailS: "One-click free link emailed instantly",
+      head: "💡 Two ways to read it free to the end — both free",
+      mailT: "① 📩 Just enter your email — get 1 book free right now!",
+      mailS: "Free link to finish this book emailed instantly · no login",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Invite 1 friend: your friend gets 1 free book on sign-up + you get 1 free book!",
-      friendS: "1 book each! Emailed instantly to both",
+      friendT: "🎁 Invite 1 friend — both of you get 1 free book each time (1+1)!",
+      friendS: "1 book for your friend + 1 for you · emailed instantly",
       guest: "↑ Sign up with your email using the button above — your invite link will appear right here",
-      inline: "📩 Email = free to the end + 🎁 Invite a friend: 1 book each!"
+      inline: "① 📩 Enter email = 1 book free now + 🎁 Invite 1 friend: both get 1 free book each (1+1)"
     },
     ja: {
-      head: "💡 無料で最後まで読む2つの方法",
-      mailT: "📩 メールアドレスを登録するだけで、この本が最後まで無料！",
-      mailS: "ワンクリック無料リンクをすぐにメールで送信",
+      head: "💡 無料で最後まで読む2つの方法 — どちらも無料",
+      mailT: "① 📩 メールアドレスを登録するだけで、今すぐ1冊無料！",
+      mailS: "この本を最後まで読める無料リンクをすぐにメールで送信 · ログイン不要",
       mailBtn: "📩 メールを入れてこの本を無料で読む →",
-      friendT: "🎁 友だちを1人招待するたびに、友だちも登録ですぐ1冊無料＋あなたにも1冊無料！",
-      friendS: "お互いに1冊ずつ！すぐにメールで送信",
+      friendT: "🎁 友だちを1人招待するたびに、お互いに1冊ずつ無料（1+1）！",
+      friendS: "友だちも1冊＋あなたも1冊 · すぐにメールで送信",
       guest: "↑ 上のボタンからメール登録すると、あなたの招待リンクがここにすぐ表示されます",
-      inline: "📩 メールを入れるだけ最後まで無料 ＋ 🎁 友だち招待でお互いに1冊ずつ！"
+      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 友だちを1人招待するたびにお互いに1冊ずつ無料（1+1）"
     },
     zh: {
-      head: "💡 免費讀到最後的 2 種方法",
-      mailT: "📩 只要填寫電子郵件，這本書就能免費讀到最後！",
-      mailS: "立即寄送一鍵免費連結到您的信箱",
+      head: "💡 免費讀到最後的 2 種方法 — 都免費",
+      mailT: "① 📩 只要填寫電子郵件，現在就免費 1 本！",
+      mailS: "立即寄送這本書免費讀到最後的連結 · 免登入",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 每邀請 1 位朋友，朋友註冊即免費 1 本 ＋ 您也免費 1 本！",
-      friendS: "雙方各得 1 本！立即寄到雙方信箱",
+      friendT: "🎁 每邀請 1 位朋友，雙方各得 1 本免費（1+1）！",
+      friendS: "朋友免費 1 本＋您也免費 1 本 · 立即寄到雙方信箱",
       guest: "↑ 點上方按鈕完成電子郵件註冊後，您的邀請連結會立即顯示在這裡",
-      inline: "📩 只要填信箱就免費讀完 ＋ 🎁 邀請朋友，雙方各 1 本！"
+      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 每邀請 1 位朋友，雙方各 1 本（1+1）"
     }
+  };
+
+  /* ② 구분선 문구 — '① 무료(이메일 1권·친구 초대 1+1)' 아래, '초대할 친구 없으면 결제' 보조 섹션 */
+  var GATE_PAY_TXT = {
+    ko: { sep: "② 더 이상 초대할 친구가 없다면 — 바로 결제하기", pending: "국내 간편결제(크몽·유페이퍼) 심사 중 — 이메일 1초 등록으로 지금 무료 보기" },
+    en: { sep: "② No more friends to invite? — Checkout now (or subscribe)", pending: "" },
+    ja: { sep: "② もう招待できる友だちがいない方は — 今すぐ購入", pending: "BOOTH（日本円・国内決済）での販売を準備中 — メール登録ですぐ1冊無料・友だち招待でお互い1冊ずつ" },
+    zh: { sep: "② 沒有朋友可以邀請了？— 立即購買", pending: "全球信用卡結帳（Payhip）準備中 — 先免費試閱・填信箱免費 1 本・邀請朋友雙方各 1 本" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -1435,7 +1461,7 @@
     if (CHECKOUT) { cb && cb(); return; }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/assets/data/checkout-links.json?v=20261219", true);
+      xhr.open("GET", "/assets/data/checkout-links.json?v=20261220c", true);
       xhr.onload = function () {
         try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
         cb && cb();
@@ -1516,6 +1542,7 @@
       '<div class="mz-gate__badge"></div>' +
       '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
       '<p class="mz-gate__sub"></p>' +
+      '<div class="mz-gate__paysep" id="mz-gate-paysep" data-mz-gate-paysep="1"><span></span></div>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<p class="mz-gate__note"></p>' +
       '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
@@ -1532,6 +1559,15 @@
     document.body.appendChild(g);
   }
 
+  /* 국가별 국내 결제 전용 — 잠금 창 구매 버튼은 해당 언어의 국내 결제처만 허용 */
+  function domesticBuyOk(lang, url) {
+    url = String(url || "");
+    if (!url) return false;
+    if (lang === "ko") return /litt\.ly|upaper\.kr|marpple|kmong|yunu/i.test(url);
+    if (lang === "ja") return /solobiztools\.booth\.pm/i.test(url);
+    if (lang === "zh") return /payhip\.com/i.test(url);
+    return true;
+  }
   function gateTexts() { return GATE_TXT[shareLang()] || GATE_TXT.ko; }
 
   function fillGateDom() {
@@ -1543,12 +1579,28 @@
     g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;
     g.querySelector(".mz-gate__sub").textContent = t.sub;
+    var gateLang = shareLang();
     var buy = g.querySelector(".mz-gate__buy");
-    buy.textContent = t.buy + (info.price ? " — " + info.price : "");
-    if (info.url) buy.href = info.url;
-    g.querySelector(".mz-gate__note").textContent = t.note;
+    var noteEl = g.querySelector(".mz-gate__note");
+    var payTxt = GATE_PAY_TXT[gateLang] || GATE_PAY_TXT.ko;
+    var ps = g.querySelector("#mz-gate-paysep span");
+    if (ps) ps.textContent = payTxt.sep;
+    var buyOk = domesticBuyOk(gateLang, info.url);
+    if (buyOk) {
+      buy.style.display = "";
+      buy.textContent = t.buy + (info.price ? " — " + info.price : "");
+      buy.href = info.url;
+      noteEl.textContent = t.note;
+    } else {
+      buy.style.display = "none";
+      buy.removeAttribute("href");
+      noteEl.textContent = payTxt.pending || t.note;
+    }
     var passEl = g.querySelector(".mz-gate__pass");
-    if (passEl) { passEl.href = PASS_URL; passEl.textContent = t.pass; }
+    if (passEl) {
+      if (gateLang === "en") { passEl.style.display = ""; passEl.href = PASS_URL; passEl.textContent = t.pass; }
+      else { passEl.style.display = "none"; passEl.removeAttribute("href"); }
+    }
     /* 잠금 창 안 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 는 pickleBoxFor 가 null → 0건) */
     var gpk = g.querySelector("#mz-gate-pickle");
     if (gpk) {
@@ -1783,30 +1835,44 @@
     var t = gateTexts();
     var info = productInfo();
     var box = text("div", "mz-gate-inline");
-    box.innerHTML = '<b></b><p></p>' +
+    var ilang = shareLang();
+    var itxt = GATE_PAY_TXT[ilang] || GATE_PAY_TXT.ko;
+    var ibuyOk = domesticBuyOk(ilang, info.url);
+    box.innerHTML =
+      '<button type="button" class="mz-gate-inline__invite"></button>' +
+      '<div class="mz-gate__paysep" data-mz-gate-paysep="1"><span></span></div>' +
+      '<b></b><p></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
       '<br><button type="button" class="mz-gate__unlocklink"></button>';
+    /* ① 최상단: 이메일 1권 무료 + 친구 초대 양쪽 1+1 (누르면 잠금 창 혜택 카드가 열린다) */
+    var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
+    var invBtn = box.querySelector("button.mz-gate-inline__invite");
+    invBtn.textContent = ivt.inline || (ivt.mailT + " " + ivt.friendT);
+    invBtn.addEventListener("click", function () { openGate(); });
+    /* ② 구분선 + 결제(또는 준비 중 안내) */
+    box.querySelector(".mz-gate__paysep span").textContent = itxt.sep;
     box.querySelector("b").textContent = t.title;
     box.querySelector("p").textContent = t.sub;
     var a = box.querySelector("a.mz-gate__buy");
-    a.textContent = t.buy + (info.price ? " — " + info.price : "");
-    if (info.url) a.href = info.url;
+    if (ibuyOk) {
+      a.textContent = t.buy + (info.price ? " — " + info.price : "");
+      a.href = info.url;
+    } else {
+      a.style.display = "none"; a.removeAttribute("href");
+      box.querySelector("p").textContent = itxt.pending || t.sub;
+    }
     var pa = box.querySelector("a.mz-gate__pass");
-    if (pa) { pa.href = PASS_URL; pa.textContent = t.pass; }
+    if (pa) {
+      if (ilang === "en") { pa.href = PASS_URL; pa.textContent = t.pass; }
+      else { pa.style.display = "none"; pa.removeAttribute("href"); }
+    }
     var ub = box.querySelector("button.mz-gate__unlocklink");
     ub.textContent = t.unlockLabel;
     ub.addEventListener("click", function () { openGate(); });
-    /* 인라인 게이트에도 같은 두 가지 무료 혜택 CTA — 누르면 잠금 창(혜택 카드)을 연다 */
-    var ivt = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
-    var invBtn = document.createElement("button");
-    invBtn.type = "button"; invBtn.className = "mz-gate-inline__invite";
-    invBtn.textContent = ivt.inline || (ivt.mailT + " " + ivt.friendT);
-    invBtn.addEventListener("click", function () { openGate(); });
-    box.appendChild(invBtn);
     /* 인라인 잠금 창 안에도 피클 무료 시작 1줄 — KO·EN·JA 전용 (ZH 0건) */
-    if (shareLang() !== "zh") {
-      var ipb = pickleBoxFor(shareLang());
+    if (ilang !== "zh") {
+      var ipb = pickleBoxFor(ilang);
       if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
     }
     return box;
@@ -2528,6 +2594,50 @@
     else if (U.kind === "webtoon") setupWebtoon();
   }
 
+  /* 우측 하단 플로팅 '맨 위로(↑)' 버튼 — 스크롤 300px 이상 + 모달 열림 중 숨김 */
+  function mountTopBtn() {
+    if (document.querySelector('.mz-top[data-mz-topbtn]')) return;
+    var lbl = { ko: "맨 위로", en: "Back to top", ja: "ページの先頭へ", zh: "回到頂部" };
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mz-top"; btn.setAttribute("data-mz-topbtn", "1");
+    btn.innerHTML = '<span aria-hidden="true">↑</span>';
+    btn.setAttribute("aria-label", lbl[shareLang()] || lbl.ko);
+    btn.title = lbl[shareLang()] || lbl.ko;
+    document.body.appendChild(btn);
+    var raf = null;
+    function modalOpen() {
+      if (GATE.modalOpen) return true;
+      var g = document.getElementById("mz-gate");
+      if (g && g.classList.contains("on")) return true;
+      var ov = document.getElementById("km-overlay");
+      if (ov && !ov.hidden) return true;
+      return false;
+    }
+    function sync() {
+      raf = null;
+      var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      var on = y >= 300 && !modalOpen();
+      if (on) btn.classList.add("on"); else btn.classList.remove("on");
+    }
+    function queue() { if (!raf) raf = setTimeout(sync, 90); }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    btn.addEventListener("click", function () {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+    /* 잠금 창이 열리고 닫힐 때도 즉시 반영 */
+    var g = document.getElementById("mz-gate");
+    if (g && window.MutationObserver) {
+      try { new MutationObserver(sync).observe(g, { attributes: true, attributeFilter: ["class", "aria-hidden"] }); } catch (e) {}
+    }
+    var ov = document.getElementById("km-overlay");
+    if (ov && window.MutationObserver) {
+      try { new MutationObserver(sync).observe(ov, { attributes: true, attributeFilter: ["hidden", "class"] }); } catch (e) {}
+    }
+    sync();
+  }
+
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
@@ -2538,6 +2648,7 @@
       }
       if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
+      mountTopBtn();
       mountAds();
       mountPickleTop();
       mountReaderFlag();
