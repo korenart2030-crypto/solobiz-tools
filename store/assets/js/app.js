@@ -126,19 +126,43 @@
   }
 
   /* ------------------------------------------------ language */
+  /* 언어 버튼은 이 페이지의 문구를 번역으로 갈아끼우는 대신, 각 나라 원어민 전용 스토어 페이지로 이동한다.
+     (/store/ko/ · /store/en/ · /store/ja/ · /store/zh/) — 아래 setLang은 ?lang= · ?q= · #/p/ 딥링크 · 봇 등
+     리다이렉트 없이 이 동적 페이지를 그려야 할 때만 쓰인다. */
+  var LANG_SEG_PAGE = { kr: "ko", en: "en", jp: "ja", cn: "zh" };
+  function queryLang() {
+    var raw = null;
+    try { raw = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (!raw) return null;
+    var l = String(raw).toLowerCase().replace(/_/g, "-");
+    if (l === "ko" || l === "kr") return "kr";
+    if (l === "ja" || l === "jp") return "ja";
+    if (l === "zh" || l === "cn" || l.indexOf("zh-") === 0) return "cn";
+    if (l === "en" || l.indexOf("en-") === 0) return "en";
+    return null;
+  }
   function detectLang() {
+    var q = queryLang();
+    if (q) return q;
     var saved = null;
     try { saved = localStorage.getItem("solobiz.lang"); } catch (e) {}
     if (saved && LANGS.indexOf(saved) !== -1) return saved;
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
-      var l = String(list[i]).toLowerCase();
-      if (l.indexOf("ko") === 0) return "kr";
-      if (l.indexOf("ja") === 0) return "jp";
-      if (l.indexOf("zh") === 0) return "cn";
-      if (l.indexOf("en") === 0) return "en";
+      var l = String(list[i] || "").toLowerCase().replace(/_/g, "-");
+      if (l === "ko" || l.indexOf("ko-") === 0) return "kr";
+      if (l === "ja" || l.indexOf("ja-") === 0) return "jp";
+      if (l === "zh" || l.indexOf("zh-") === 0) {
+        if (l === "zh" || l.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(l)) return "cn";
+        continue;
+      }
+      if (l === "en" || l.indexOf("en-") === 0) return "en";
     }
     return "en";
+  }
+  function gotoLangPage(lang) {
+    var seg = LANG_SEG_PAGE[lang] || "en";
+    location.href = "/store/" + seg + "/";
   }
 
   function setLang(lang, opts) {
@@ -693,8 +717,11 @@
   /* ------------------------------------------------ events */
   function bind() {
     $("#langbar").addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-lang]");
-      if (b) setLang(b.dataset.lang);
+      var b = e.target.closest("[data-lang]");
+      if (!b) return;
+      /* <a href="ko/"> 같은 언어 전용 페이지 링크는 브라우저 기본 이동을 그대로 둔다. */
+      if (b.tagName === "A" && b.getAttribute("href")) return;
+      gotoLangPage(b.dataset.lang);
     });
     $("#chips").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-tab]");

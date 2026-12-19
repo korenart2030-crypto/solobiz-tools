@@ -3,6 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* 2026-12-19 — 기기에 설정된 언어에 맞는 '원어민 전용 스토어'(/store/ko/·/en/·/ja/·/zh/)로 바로 보냅니다.
+   · /store/ 또는 /store/index.html 첫 진입에만 동작합니다(언어별 페이지에서는 절대 다시 돌지 않음 → 무한 루프 0).
+   · ?lang= 로 언어를 직접 지정했거나, 수동 우회 플래그(?stay=1 · ?noredirect=1 · ?manual=1), 검색(?q=), 상품 딥링크(#/p/…),
+     봇·크롤러·링크 미리보기 수집기는 그대로 두고 이 페이지(app.js)에서 처리합니다. */
+(function () {
+  try {
+    var loc = window.location;
+    if (!/^\/store\/(?:index\.html)?$/.test(loc.pathname)) return;
+    var qs = new URLSearchParams(loc.search);
+    if (qs.has("lang")) return;
+    if (qs.get("stay") === "1" || qs.get("noredirect") === "1" || qs.get("manual") === "1") return;
+    if (qs.get("q")) return;
+    if (/^#\/p\//.test(loc.hash)) return;
+    var ua = navigator.userAgent || "";
+    if (/(googlebot|adsbot|mediapartners|google-inspectiontool|bingbot|bingpreview|msnbot|yandex|duckduckbot|baiduspider|sogou|exabot|facebot|facebookexternalhit|twitterbot|slackbot|slack-imgproxy|discordbot|telegrambot|whatsapp|skypeuripreview|linkedinbot|pinterest|embedly|quora link preview|vkshare|w3c_validator|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dataforseo|screaming frog|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww-perl|httpclient|scrapy|(^|[^a-z])(bot|crawler|spider)([^a-z]|$))/i.test(ua)) return;
+    var target = null;
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length && !target; i++) {
+      var l = String(list[i] || "").toLowerCase().replace(/_/g, "-");
+      if (!l) continue;
+      if (l === "ko" || l.indexOf("ko-") === 0) target = "ko";
+      else if (l === "ja" || l.indexOf("ja-") === 0) target = "ja";
+      else if (l === "zh" || l.indexOf("zh-") === 0) {
+        /* 번체중문(zh-TW·zh-HK·zh-MO·zh-Hant)만 번체 스토어로 — 간체(zh-CN·zh-Hans)는 영어권 흐름을 따라 en */
+        if (l === "zh" || l.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(l)) target = "zh";
+      }
+      else if (l === "en" || l.indexOf("en-") === 0) target = "en";
+    }
+    if (!target) target = "en";
+    loc.replace("/store/" + target + "/");
+  } catch (e) {}
+})();
+</script>
 <title>실무 키트·전자책·자격증 수험서 197종 — 2027 사회복지사 1급 핵심총정리+실전 모의고사 4,900원 — SoloBiz Tools | 전체 상품 메인에 한눈에 · 무료 7종 0원 · 1인 사업자 계산기·AI 글쓰기 부업·혈당 관리</title>
 <meta name="description" content="런칭 특가 — 유료 180종 2,900원부터, 정가에서 최대 60% 내렸습니다. 무료 체험(생활 절약·할인·세금·대출 이자 통합 계산기·4개국어 동화 1편·고정비 누수 진단·AI 프롬프트 15선·혈당 수면 7일 리셋)도 0원에 바로 받고, 1인 사업자 계산기·프리랜서 단가 계산부터 AI 글쓰기 부업·혈당·혈액검사·재테크 전자책, 카페 원가·구독 절약 오프라인 키트, 4개국어(한국어·영어·일본어·중국어) 오디오 동화, 자격증 수험서까지 총 197종. 언어를 고르면 제목·설명·가격·표지가 그 언어로 바뀝니다.">
 <meta name="keywords" content="1인 사업자 계산기, 프리랜서 단가 계산, 가계부 양식, 스마트스토어 마진, 혈당 관리, 혈액검사 수치 해독, LDL 낮추기, 한식 레시피, 4개국어 동화, 영어 동화 오디오북, AI 업무 자동화, AI 글쓰기 부업, 챗GPT 수익화, 엑셀 함수 자동화, 부업 세금 3.3%, 카페 원가율, 면접 연봉 협상, 반려동물 병원비, 구독 절약, 이사 체크리스트, 자녀 공부 습관, 수면 루틴, 오프라인 계산기, 전자책 PDF 전자책(EPUB)">
@@ -60,10 +94,10 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
       </span>
     </a>
     <nav class="langbar" id="langbar" aria-label="Language">
-      <button class="lang" data-lang="kr" type="button" aria-pressed="false"><span aria-hidden="true">🇰🇷</span> 한국어</button>
-      <button class="lang" data-lang="en" type="button" aria-pressed="false"><span aria-hidden="true">🇺🇸</span> English</button>
-      <button class="lang" data-lang="jp" type="button" aria-pressed="false"><span aria-hidden="true">🇯🇵</span> 日本語</button>
-      <button class="lang" data-lang="cn" type="button" aria-pressed="false"><span aria-hidden="true">🇨🇳</span> 中文</button>
+      <a class="lang" data-lang="kr" href="ko/" aria-pressed="false"><span aria-hidden="true">🇰🇷</span> 한국어</a>
+      <a class="lang" data-lang="en" href="en/" aria-pressed="false"><span aria-hidden="true">🇺🇸</span> English</a>
+      <a class="lang" data-lang="jp" href="ja/" aria-pressed="false"><span aria-hidden="true">🇯🇵</span> 日本語</a>
+      <a class="lang" data-lang="cn" href="zh/" aria-pressed="false"><span aria-hidden="true">🇨🇳</span> 中文</a>
     </nav>
   </div>
 </header>
@@ -1068,7 +1102,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 </div>
 
 <script src="assets/data/catalog.js?v=38"></script>
-<script src="assets/js/app.js?v=50"></script>
+<script src="assets/js/app.js?v=51"></script>
 <script src="assets/js/email-gate.js?v=19" defer></script>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219k" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261219g" defer></script>
 <script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219h" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261219h" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261219h" defer></script>
