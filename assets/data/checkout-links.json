@@ -1907,6 +1907,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-divine-blacksmith-exile": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3492,6 +3501,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-secret-chef-empire.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-divine-blacksmith-exile": {
+   "slug": "jp-divine-blacksmith-exile",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-divine-blacksmith-exile.html",
+   "price": "¥300",
    "in_store": true
   }
  }

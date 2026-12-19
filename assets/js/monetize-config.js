@@ -187,6 +187,7 @@ window.MONETIZE = {
       "romance": [{ label: "悪役令嬢 ライトノベル", q: "悪役令嬢 ライトノベル" }, { label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "ハードカバーノート", q: "ハードカバー ノート" }, { label: "アロマキャンドル", q: "アロマキャンドル" }],
       "awakening": [{ label: "追放・覚醒 ライトノベル", q: "追放 覚醒 ライトノベル" }, { label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "レザー ノートカバー", q: "レザー ノートカバー" }, { label: "LED ランタン", q: "LED ランタン" }],
       "saintess": [{ label: "聖女 追放 ライトノベル", q: "聖女 追放 ライトノベル" }, { label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "ハードカバーノート", q: "ハードカバー ノート" }, { label: "アロマキャンドル", q: "アロマキャンドル" }],
+      "blacksmith": [{ label: "鍛冶師 追放 ライトノベル", q: "鍛冶師 追放 ライトノベル" }, { label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "レザー ノートカバー", q: "レザー ノートカバー" }, { label: "LED ランタン", q: "LED ランタン" }],
       "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }, { label: "モバイルバッテリー", q: "モバイルバッテリー" }]
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
@@ -260,6 +261,7 @@ window.MONETIZE = {
     { topic: "romance",    re: "^jp-villainess-awake$" },
     { topic: "awakening",  re: "^jp-appraiser-awakening$" },
     { topic: "saintess",   re: "^jp-original-sage-exile$" },
+    { topic: "blacksmith", re: "^jp-divine-blacksmith-exile$" },
     { topic: "reborn",     re: "^tw-reborn-heiress-zh$" },
     { topic: "hiddenheir", re: "^tw-hidden-heir-board-zh$" },
     { topic: "healer",     re: "^tw-miracle-healer-zh$" },
