@@ -36,10 +36,21 @@
     cn: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
           kit: "實務·事業工具包", book: "電子書", comic: "漫畫（條漫）", fairy: "童話·外語", free: "免費試讀", unit: " 件" }
   };
+  var GENRE_ORDER = ["all", "comeback", "romance", "fantasy", "thriller", "life"];
+  var GENRES = {
+    kr: { all: "전체", comeback: "인생역전", romance: "로맨스", fantasy: "판타지", thriller: "스릴러·미스터리", life: "생활·실전",
+          aria: "만화 장르별 보기", empty: "곧 신작 업데이트 예정" },
+    en: { all: "All", comeback: "Comeback", romance: "Romance", fantasy: "Fantasy", thriller: "Thriller & Mystery", life: "Life & Practical",
+          aria: "Comic genres", empty: "New titles coming soon" },
+    jp: { all: "すべて", comeback: "人生逆転", romance: "ロマンス", fantasy: "ファンタジー", thriller: "サスペンス・推理", life: "生活・実用",
+          aria: "漫画ジャンル別に見る", empty: "新作を近日公開予定" },
+    cn: { all: "全部", comeback: "逆襲人生", romance: "言情羅曼史", fantasy: "奇幻仙俠", thriller: "懸疑推理", life: "生活實戰",
+          aria: "漫畫類型", empty: "新作即將上線" }
+  };
   var STATIC_POOL = { ko: [], en: [], ja: [], zh: [] };
   var staticReady = false;
 
-  var state = { lang: "en", tab: "all", q: "", open: null };
+  var state = { lang: "en", tab: "all", genre: "all", q: "", open: null };
 
   /* ------------------------------------------------ helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -101,6 +112,7 @@
         href: a.getAttribute("href"),
         html: a.outerHTML,
         tabs: (a.getAttribute("data-tabs") || "").split(/\s+/).filter(Boolean),
+        genres: (a.getAttribute("data-comic-genre") || "").split(/\s+/).filter(Boolean),
         text: (a.textContent || "").toLowerCase()
       });
     });
@@ -196,6 +208,7 @@
     renderFree();
     renderBundles();
     renderChips();
+    renderGenreBar();
     renderGrid();
     renderStoreLinks();
     if (state.open) openProduct(state.open, true);
@@ -280,7 +293,9 @@
   }
 
   function renderBundles() {
-    $("#bundlegrid").innerHTML = STORE.bundles.map(function (b, i) {
+    var bg = $("#bundlegrid");
+    if (!bg) return;   /* 묶음팩 섹션은 2026-12-20 판매 옵션 단순화(단독 결제·월간·연간)로 제거됨 */
+    bg.innerHTML = STORE.bundles.map(function (b, i) {
       return '<article class="bundle' + (i === 0 ? " bundle--accent" : "") + '">' +
         '<div class="bundle__price"><b>' + (b.krw ? esc(b.krw) : "$" + b.usd) + "</b><small>$" + b.usd + " USD \u00b7 Payhip</small></div>" +
         "<h3>" + esc(pick(b.title)) + "</h3>" +
@@ -295,7 +310,7 @@
   /* 구독(#passes) — 한국어판은 HTML에 그대로 있고(색인용), 다른 언어는 아래 문안으로 바꿔 끼운다.
      수량: 구독 도서관 180종(유료 전권, members/library-data.js 기준) — 카탈로그 + 정적 카드 전부 포함. */
   var passesOrig = null;
-  var PASSES = {"en": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>Start with a pass — $6.99/month · $39/year</h2><p>The 180 paid titles in the subscription library — 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 31 certification exam books (21 Korean, 3 Japanese, 7 global), 11 new releases and 11 hobby titles. The annual pass adds 1 year of new releases; the monthly pass opens 10 titles every month.</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">Recommended · all 180 paid titles today</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · yearly · Whop</small></div>\n<h3>Annual All-Access Pass — all 180 paid titles + 1 year of new releases</h3><p>Instantly opens the whole 180-title library in English, Korean, Japanese and Chinese. PC and mobile; every new title opens with the same code for a year.</p>\n<p class=\"refundnote\"><b>All sales final</b>Because every paid title unlocks instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">Start the annual pass ($39/yr)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">Light start</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · monthly · Whop</small></div>\n<h3>Monthly Drip Pass — 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">Start the monthly pass ($6.99/mo)</a></article>\n</div><p class=\"subnote\">Every one of the 180 paid titles is in the pass — certification, language and career exam books included, with no exception for future releases. The 5 bundles and single purchases stay as they are.</p>\n<p class=\"refundnote refundnote--full\"><b>No-refund notice</b>The annual pass opens all 180 paid titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 7 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p></div></section>", "jp": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>パスで始める — 月$6.99・年$39</h2><p>サブスクライブラリの有料180タイトル全点 — 実務キット34種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策31点(韓国21・日本3・海外7)・新作11点・趣味のマインドスポーツ11点。年間パスは1年分の新作無料、月額パスは毎月10点ずつ開きます。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">おすすめ・有料180タイトルを今すぐ</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年額 · Whop</small></div>\n<h3>年間オールアクセスパス — 有料180タイトル全点 + 1年間の新作込み</h3><p>決済と同時に180タイトルのライブラリ全点が開きます。韓国語・英語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>\n<p class=\"refundnote\"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">年間パスを始める($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">気軽に開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月額 · Whop</small></div>\n<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">月額パスを始める($6.99/月)</a></article>\n</div><p class=\"subnote\">有料180タイトルはすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。セット商品5種と単品購入はこれまでどおりです。</p>\n<p class=\"refundnote refundnote--full\"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル180タイトルが開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p></div></section>", "cn": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>用通行證開始 — 每月 $6.99 · 每年 $39</h2><p>訂閱資料庫的 180 項付費內容 — 實務工具包 34 套、電子書 38 本、四語有聲童話 11 篇、四語會話 1 種、資格證教材 30 項(韓國 21·日本 3·海外 7)、新領域 11 項、興趣·智力運動 11 項。年度通行證含 1 年新作免費；月度通行證每月開放 10 項。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">推薦・全部 180 項付費內容立即獲取</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年付 · Whop</small></div>\n<h3>年度全能通行證 — 全部 180 項付費內容 + 一年新作</h3><p>付款即得 180 項資料庫全部內容，含英文·韓文·日文·中文版，手機與電腦皆可，新作以同一程式碼免費獲取。</p>\n<p class=\"refundnote\"><b>恕不退款</b>數字全套全部項即時解鎖，一旦付款並於訪問或下載之後，恕不退款。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">開始年度通行證($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">輕量開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月付 · Whop</small></div>\n<h3>月度滴灌通行證 — 首月 10 項，每月再 10 項</h3><p>首月立即獲得 10 項核心工具與電子書，之後每月新增 10 項進入你的資料庫。隨時取消。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">開始月度通行證($6.99/月)</a></article>\n</div><p class=\"subnote\">全部 180 項付費內容全部包含在通行證內，資格證與語言就業考試也不例外，今後新作同樣包含。5 種套裝與單品購買保持不變。</p>\n<p class=\"refundnote refundnote--full\"><b>退款說明</b>年度通行證在付款後即解鎖全部 180 項數字內容。付款後一經訪問或下載，恕不退款，請在購買前先透過 3 項免費試讀和詳情頁確認內容。月度通行證($6.99/月)可隨時取消。</p></div></section>"};
+  var PASSES = {"en": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>Start with a pass — $6.99/month · $39/year</h2><p>The 180 paid titles in the subscription library — 34 business kits, 38 e-books, 11 four-language audio fairy tales, the four-language phrasebook, 31 certification exam books (21 Korean, 3 Japanese, 7 global), 11 new releases and 11 hobby titles. The annual pass adds 1 year of new releases; the monthly pass opens 10 titles every month.</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">Recommended · all 180 paid titles today</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · yearly · Whop</small></div>\n<h3>Annual All-Access Pass — all 180 paid titles + 1 year of new releases</h3><p>Instantly opens the whole 180-title library in English, Korean, Japanese and Chinese. PC and mobile; every new title opens with the same code for a year.</p>\n<p class=\"refundnote\"><b>All sales final</b>Because every paid title unlocks instantly, no refund is available once payment is made and the files are viewed or downloaded.</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">Start the annual pass ($39/yr)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">Light start</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · monthly · Whop</small></div>\n<h3>Monthly Drip Pass — 10 titles now, 10 more every month</h3><p>Get ten core kits and books today, then a new batch of ten opens in your library every month. Cancel any time.</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">Start the monthly pass ($6.99/mo)</a></article>\n</div><p class=\"subnote\">Every one of the 180 paid titles is in the pass — certification, language and career exam books included, with no exception for future releases. Single-product checkout · Monthly subscription ($6.99) · Annual subscription ($39.00) — just three ways to pay.</p>\n<p class=\"refundnote refundnote--full\"><b>No-refund notice</b>The annual pass opens all 180 paid titles the moment payment clears. No refund is available after payment once the files are viewed or downloaded, so please check the 7 free samples and the detail pages before you buy. The monthly pass ($6.99/mo) can be cancelled any time.</p></div></section>", "jp": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>パスで始める — 月$6.99・年$39</h2><p>サブスクライブラリの有料180タイトル全点 — 実務キット34種・電子書38冊・4言語オーディオ童話11編・4言語会話1種・資格対策31点(韓国21・日本3・海外7)・新作11点・趣味のマインドスポーツ11点。年間パスは1年分の新作無料、月額パスは毎月10点ずつ開きます。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">おすすめ・有料180タイトルを今すぐ</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年額 · Whop</small></div>\n<h3>年間オールアクセスパス — 有料180タイトル全点 + 1年間の新作込み</h3><p>決済と同時に180タイトルのライブラリ全点が開きます。韓国語・英語・日本語・中国語、PC・スマホ対応、新作は同じコードで無料。</p>\n<p class=\"refundnote\"><b>返金不可</b>デジタル全点が即時提供される商品の特性上、決済および閲覧・ダウンロード後の返金はできません。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">年間パスを始める($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">気軽に開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月額 · Whop</small></div>\n<h3>月額ドリップパス — 初月10点、毎月10点追加</h3><p>初月に代表キットと電子書10点をすぐに受け取り、毎月新しい10点がライブラリに追加されます。いつでも解約可能。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">月額パスを始める($6.99/月)</a></article>\n</div><p class=\"subnote\">有料180タイトルはすべてパスに含まれます。資格・語学・就職対策も、これからの新作も例外ありません。単品購入 · 月額サブスク（$6.99） · 年額サブスク（$39.00） — お支払いはこの3通りだけです。</p>\n<p class=\"refundnote refundnote--full\"><b>返金について</b>年間オールアクセスパスは決済と同時にデジタル180タイトルが開く商品です。決済および閲覧・ダウンロード後は返金できませんので、購入前に無料サンプル3点と各詳細ページで内容をご確認ください。月額パス($6.99/月)はいつでも解約できます。</p></div></section>", "cn": "<section class=\"bundles subs\" id=\"passes\"><div class=\"wrap\">\n<div class=\"sectionhead\"><h2>用通行證開始 — 每月 $6.99 · 每年 $39</h2><p>訂閱資料庫的 180 項付費內容 — 實務工具包 34 套、電子書 38 本、四語有聲童話 11 篇、四語會話 1 種、資格證教材 30 項(韓國 21·日本 3·海外 7)、新領域 11 項、興趣·智力運動 11 項。年度通行證含 1 年新作免費；月度通行證每月開放 10 項。</p></div>\n<div class=\"bundlegrid\">\n<article class=\"bundle bundle--accent\"><span class=\"save\">推薦・全部 180 項付費內容立即獲取</span>\n<div class=\"bundle__price\"><b>$39.00</b><small>USD · 年付 · Whop</small></div>\n<h3>年度全能通行證 — 全部 180 項付費內容 + 一年新作</h3><p>付款即得 180 項資料庫全部內容，含英文·韓文·日文·中文版，手機與電腦皆可，新作以同一程式碼免費獲取。</p>\n<p class=\"refundnote\"><b>恕不退款</b>數字全套全部項即時解鎖，一旦付款並於訪問或下載之後，恕不退款。</p>\n<a class=\"btn btn--primary btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/all-83-titles-annual-pass\">開始年度通行證($39/年)</a></article>\n<article class=\"bundle\"><span class=\"save save--soft\">輕量開始</span>\n<div class=\"bundle__price\"><b>$6.99</b><small>USD · 月付 · Whop</small></div>\n<h3>月度滴灌通行證 — 首月 10 項，每月再 10 項</h3><p>首月立即獲得 10 項核心工具與電子書，之後每月新增 10 項進入你的資料庫。隨時取消。</p>\n<a class=\"btn btn--ghost btn--sm\" rel=\"noopener\" href=\"https://whop.com/solobiz-tools/monthly-drip-pass\">開始月度通行證($6.99/月)</a></article>\n</div><p class=\"subnote\">全部 180 項付費內容全部包含在通行證內，資格證與語言就業考試也不例外，今後新作同樣包含。單品購買 · 月度訂閱（$6.99） · 年度訂閱（$39.00） — 付款方式只有這 3 種。</p>\n<p class=\"refundnote refundnote--full\"><b>退款說明</b>年度通行證在付款後即解鎖全部 180 項數字內容。付款後一經訪問或下載，恕不退款，請在購買前先透過 3 項免費試讀和詳情頁確認內容。月度通行證($6.99/月)可隨時取消。</p></div></section>"};
   function renderPasses() {
     var sec = $("#passes");
     if (!sec) return;
@@ -324,6 +339,56 @@
     }).join("");
   }
 
+  /* 만화(웹툰) 세부 장르 필터 바 — 만화 탭일 때만 보인다. 카드의 data-comic-genre 로 즉시 거른다. */
+  function renderGenreBar() {
+    var box = $("#comicGenres");
+    if (!box) return;
+    var G = GENRES[state.lang] || GENRES.en;
+    var show = (state.tab === "comic");
+    box.hidden = !show;
+    var em = $("#comicGenreEmpty");
+    if (!show) { if (em) em.hidden = true; return; }
+    var comic = currentStatic().filter(function (c) { return c.tabs.indexOf("comic") !== -1; });
+    var counts = { all: comic.length };
+    GENRE_ORDER.forEach(function (g) { if (g !== "all") counts[g] = 0; });
+    comic.forEach(function (c) {
+      (c.genres || []).forEach(function (g) { if (counts[g] !== undefined) counts[g]++; });
+    });
+    box.setAttribute("aria-label", G.aria || "");
+    box.innerHTML = GENRE_ORDER.map(function (g) {
+      return '<button type="button" class="cgenre" role="tab" data-genre="' + g + '" aria-selected="' +
+        (state.genre === g ? "true" : "false") + '">' + esc(G[g]) + "<em>" + (counts[g] || 0) + "</em></button>";
+    }).join("");
+  }
+
+  /* 분류/장르를 고르면 그 분류의 첫 번째 책 카드 맨 위로 — sticky 헤더(.topbar)+툴바+장르 바 아래 12px */
+  function rootStickyH() {
+    var h = 0;
+    var hd = $(".topbar");
+    if (hd) h += Math.round(hd.getBoundingClientRect().height);
+    var tb = $(".toolbar");
+    if (tb) {
+      var cs = window.getComputedStyle ? window.getComputedStyle(tb) : null;
+      if (cs && (cs.position === "sticky" || cs.position === "fixed")) h += Math.round(tb.getBoundingClientRect().height);
+    }
+    var gb = $("#comicGenres");
+    if (gb && !gb.hidden) {
+      var cs2 = window.getComputedStyle ? window.getComputedStyle(gb) : null;
+      if (cs2 && (cs2.position === "sticky" || cs2.position === "fixed")) h += Math.round(gb.getBoundingClientRect().height);
+    }
+    return h;
+  }
+  function scrollToFirstCard(smooth) {
+    var first = $("#grid a.card");
+    if (!first) return;
+    var ay = 0, n = first;
+    while (n) { ay += n.offsetTop || 0; n = n.offsetParent; }
+    var y = Math.round(ay - rootStickyH() - 12);
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: y, left: 0, behavior: smooth ? "smooth" : "auto" }); }
+    catch (e) { window.scrollTo(0, y); }
+  }
+
   /* 옛 catnav 호환(사용하지 않음) */
   window.solobizSetGroup = function () {};
 
@@ -339,6 +404,7 @@
     var q = state.q.trim().toLowerCase();
     return currentStatic().filter(function (c) {
       if (state.tab !== "all" && c.tabs.indexOf(state.tab) === -1) return false;
+      if (state.tab === "comic" && state.genre !== "all" && (c.genres || []).indexOf(state.genre) === -1) return false;
       if (!q) return true;
       return c.text.indexOf(q) !== -1;
     });
@@ -352,7 +418,13 @@
     var q = state.q.trim();
     var countTxt = q ? ("\u201c" + q + "\u201d \u2014 " + total + T.unit) : (T[state.tab] + " " + total + T.unit);
     $("#count").textContent = countTxt;
-    $("#empty").hidden = total > 0;
+    var gempty = !!(state.tab === "comic" && state.genre !== "all" && total === 0 && !q);
+    $("#empty").hidden = gempty || total > 0;
+    var ge = $("#comicGenreEmpty");
+    if (ge) {
+      ge.hidden = !gempty;
+      if (gempty) ge.textContent = (GENRES[state.lang] || GENRES.en).empty;
+    }
     $("#grid").innerHTML = dyn.map(cardHtml).join("") + stat.map(function (c) { return c.html; }).join("");
   }
 
@@ -717,18 +789,30 @@
       var b = e.target.closest("button[data-tab]");
       if (!b) return;
       state.tab = b.dataset.tab;
+      if (state.tab !== "comic") state.genre = "all";
       renderChips();
+      renderGenreBar();
       renderGrid();
-      var on = $("#chips button[data-tab='" + state.tab + "']");
-      if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (err) {} }
+      scrollToFirstCard(true);
+    });
+    var gbox = $("#comicGenres");
+    if (gbox) gbox.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-genre]");
+      if (!b) return;
+      state.genre = b.getAttribute("data-genre") || "all";
+      renderGenreBar();
+      renderGrid();
     });
     $$("[data-tabjump]").forEach(function (a) {
       a.addEventListener("click", function () {
         var k = a.getAttribute("data-tabjump") || "all";
         if (TAB_ORDER.indexOf(k) === -1) k = "all";
         state.tab = k;
+        if (state.tab !== "comic") state.genre = "all";
         renderChips();
+        renderGenreBar();
         renderGrid();
+        scrollToFirstCard(true);
       });
     });
     var search = $("#search");
@@ -779,6 +863,13 @@
     if (!hd) return;
     var h = Math.round(hd.getBoundingClientRect().height);
     if (h > 0) document.documentElement.style.setProperty("--hdr", h + "px");
+    var tb = $(".toolbar");
+    var th = 0;
+    if (tb) {
+      var cs = window.getComputedStyle ? window.getComputedStyle(tb) : null;
+      if (cs && (cs.position === "sticky" || cs.position === "fixed")) th = Math.round(tb.getBoundingClientRect().height);
+    }
+    document.documentElement.style.setProperty("--toolbar-h", th + "px");
   }
 
   function boot() {

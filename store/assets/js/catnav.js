@@ -9,27 +9,27 @@
     ko: { all: "전체", cert: "🎓 자격증·공무원", lang: "🎧 어학·취업", ebook: "📘 돈·재테크·전자책",
           kit: "🛠 실무 웹툴·키트", life: "🐾 생활·반려동물·건강", hobby: "🎴 취미·마인드스포츠",
           fairy: "🧒 4개국어 동화·오디오북",
-          free: "🎁 무료 체험판", passes: "💎 월·연간 구독", bundle: "📦 묶음팩",
+          free: "🎁 무료 체험판", passes: "💎 월·연간 구독",
           aria: "상품 대분류" },
     en: { all: "All", cert: "🎓 Exam prep + Practice Test", lang: "🎧 Language & jobs", ebook: "📘 Money · investing · e-books",
           kit: "🧰 Tool kits", life: "🐾 Life · pets · health", hobby: "🎴 Hobby & mind sports",
           fairy: "🎧 Tales & audio",
-          free: "🎁 Free samples", passes: "💎 Passes", bundle: "📦 Bundles",
+          free: "🎁 Free samples", passes: "💎 Passes",
           aria: "Product categories" },
     ja: { all: "すべて", cert: "🎓 2027 資格+模擬試験", lang: "🎧 語学・就職", ebook: "📘 お金・投資・電子書籍",
           kit: "🧰 実務ツールキット", life: "🐾 生活・ペット・健康", hobby: "🎴 趣味・マインドスポーツ",
           fairy: "🎧 童話・オーディオ",
-          free: "🎁 無料お試し", passes: "💎 サブスク", bundle: "📦 セット",
+          free: "🎁 無料お試し", passes: "💎 サブスク",
           aria: "商品カテゴリ" },
     zh: { all: "全部", cert: "🎓 2027 資格考試+模擬考", lang: "🎧 外語·就業", ebook: "📘 理財·投資·電子書",
           kit: "🧰 實務工具包", life: "🐾 生活·寵物·健康", hobby: "🎴 興趣·智力運動",
           fairy: "🎧 童話·有聲書",
-          free: "🎁 免費試讀", passes: "💎 會員訂閱", bundle: "📦 套裝",
+          free: "🎁 免費試讀", passes: "💎 會員訂閱",
           aria: "商品分類" }
   };
 
   /* 확정 순서 — 잘 팔리는 대분류부터: 자격증·공무원 → 어학·취업 → 전자책 → 실무 키트 → 생활·반려동물·건강 → 동화·오디오북 → 무료 → 구독 */
-  var ORDER = ["all", "cert", "lang", "ebook", "kit", "life", "hobby", "fairy", "free", "passes", "bundle"];
+  var ORDER = ["all", "cert", "lang", "ebook", "kit", "life", "hobby", "fairy", "free", "passes"];
 
   /* 대분류 → 스토어 내부 소분류(cathead id / catalog cat) */
   var GROUP_CATS = {
@@ -57,11 +57,12 @@
     life: "life", health: "life", food: "life", pet: "life", care: "life",
     hobby: "hobby", go: "hobby", igo: "hobby", baduk: "hobby", holdem: "hobby", poker: "hobby",
     fairy: "fairy", fairytale: "fairy", audio: "fairy",
-    bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
+    passes: "passes", pass: "passes", subscription: "passes"
   };
 
   function groupOfId(id) {
     id = String(id || "").toLowerCase();
+    if (!id) return null;   /* id 없는 부수 섹션은 어느 분류에도 묶지 않는다(첫 책으로 오인 방지) */
     if (ID_GROUP[id]) return ID_GROUP[id];
     if (/cert|exam|cbt|civil/.test(id)) return "cert";
     if (/career|toeic|ncs|lang|conv/.test(id)) return "lang";
@@ -70,7 +71,7 @@
     if (/hobby|poker|holdem|baduk|^go$/.test(id)) return "hobby";
     if (/fairy|audio|story|tale/.test(id)) return "fairy";
     if (/free|sample/.test(id)) return "free";
-    if (/bundle|pass|subscri/.test(id)) return "bundle";
+    if (/pass|subscri/.test(id)) return "passes";
     if (/book|biz|new|guide|read|ebook/.test(id)) return "ebook";
     if (window.console && console.warn) console.warn("[catnav] unknown section id:", id);
     return "ebook";
@@ -110,7 +111,7 @@
       var g = null;
       if (id === "free" || sec.classList.contains("freeshow")) g = "free";
       else if (id === "passes") g = "passes";
-      else if (sec.classList.contains("bundles")) g = "bundle";
+      else if (sec.classList.contains("bundles")) g = (id === "passes") ? "passes" : "secondary";
       else if (id === "top" || sec.classList.contains("top5") && !id) g = "featured";
       else if (id) g = groupOfId(id);
       state.units.push({ el: sec, group: g, kind: "section" });
@@ -169,7 +170,7 @@
     return n;
   }
   function computeCounts() {
-    var c = { all: 0, cert: 0, lang: 0, ebook: 0, kit: 0, life: 0, hobby: 0, fairy: 0, free: 0, passes: 0, bundle: 0 };
+    var c = { all: 0, cert: 0, lang: 0, ebook: 0, kit: 0, life: 0, hobby: 0, fairy: 0, free: 0, passes: 0 };
     var prods = (state.dyn && window.STORE && window.STORE.products) ? window.STORE.products : null;
     if (prods) {
       ["free", "lang", "ebook", "kit", "life", "hobby", "fairy"].forEach(function (g) {
@@ -187,8 +188,7 @@
       var newkit = visibleCount("#new-kit .grid a.card:not(.card--trial)");
       c.kit += newkit;
       c.passes = document.querySelectorAll("#passes .bundle").length;
-      c.bundle = document.querySelectorAll("#bundles .bundle").length;
-      /* '전체'는 실제 보이는 상품 카드만 — 구독·묶음팩은 상품 수에 넣지 않는다 */
+      /* '전체'는 실제 보이는 상품 카드만 — 구독은 상품 수에 넣지 않는다 */
       c.all = prods.length + c.cert + nLang + newkit;
       return c;
     }
@@ -201,7 +201,7 @@
     var allSet = {};
     ORDER.forEach(function (g) {
       if (g === "all" || !byGroup[g]) return;
-      if (g === "bundle" || g === "passes") {
+      if (g === "passes") {
         var n = 0;
         each(byGroup[g], function (el) { n += el.querySelectorAll(".bundle").length; });
         c[g] = n;
@@ -296,24 +296,61 @@
     if (scroll) doScroll();
   }
 
-  function firstVisibleUnitEl() {
-    for (var i = 0; i < state.units.length; i++) {
-      var u = state.units[i];
-      if (!u.group || u.group === "featured" || u.group === "store-static") continue;
-      var first = (u.kind === "block") ? u.els[0] : u.el;
-      if (!isHidden(first)) return first;
+  /* 광고·구독(#passes)·묶음팩 같은 부수 섹션인지 */
+  function isSecondaryEl(el) {
+    if (!el) return true;
+    if (el.id === "passes") return true;
+    if (el.classList && (el.classList.contains("bundles") || el.classList.contains("mz-slot") || el.classList.contains("mz-topstrip") || el.classList.contains("partner"))) return true;
+    if (el.querySelector && el.querySelector(".mz-slot")) return true;
+    return false;
+  }
+
+  /* 해당 분류에서 '실제 첫 번째 책'이 시작되는 요소 — h2.cathead(제목) 또는 첫 a.card */
+  function firstBookElOf(u) {
+    var els = (u.kind === "block") ? u.els : [u.el];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el || isHidden(el) || isSecondaryEl(el)) continue;
+      if (el.classList && el.classList.contains("cathead")) return el;
+      var head = el.querySelector ? el.querySelector("h2.cathead") : null;
+      if (head && !isHidden(head)) return head;
+      var card = el.querySelector ? el.querySelector("a.card") : null;
+      if (card && !isHidden(card)) return card;
+      return el;
     }
     return null;
   }
 
+  function firstVisibleUnitEl() {
+    for (var i = 0; i < state.units.length; i++) {
+      var u = state.units[i];
+      if (!u.group || u.group === "featured" || u.group === "store-static" || u.group === "secondary" || u.group === "passes") continue;
+      var el = firstBookElOf(u);
+      if (el) return el;
+    }
+    return null;
+  }
+
+  /* sticky 헤더(.topbar + 펼쳐진 .catnav)의 실제 높이 — 그 바로 아래 12px 여백에 첫 책이 걸리게 */
+  function stickyHeaderH() {
+    var h = headerHeight();
+    var nav = document.querySelector(".catnav");
+    if (nav) {
+      var cs = window.getComputedStyle ? window.getComputedStyle(nav) : null;
+      var insideHeader = state.header && state.header.contains(nav);
+      if (insideHeader || (cs && (cs.position === "sticky" || cs.position === "fixed"))) {
+        h += Math.round(nav.getBoundingClientRect().height);
+      }
+    }
+    return h;
+  }
+
   function scrollToEl(el) {
     if (!el) return;
-    /* scroll-margin-top(catnav.css)이 sticky 헤더 높이만큼 띄워 준다 */
-    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    catch (e) {
-      var y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 12;
-      window.scrollTo(0, Math.max(0, y));
-    }
+    var y = Math.round(window.scrollY + el.getBoundingClientRect().top - stickyHeaderH() - 12);
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: y, left: 0, behavior: "smooth" }); }
+    catch (e) { window.scrollTo(0, y); }
   }
 
   function doScroll() {
@@ -362,7 +399,7 @@
     life: "life", health: "life", food: "life", pet: "life",
     hobby: "hobby", go: "hobby", baduk: "hobby", holdem: "hobby", poker: "hobby",
     fairy: "fairy", fairytale: "fairy", audio: "fairy",
-    bundle: "bundle", bundles: "bundle", passes: "passes", pass: "passes", subscription: "passes"
+    passes: "passes", pass: "passes", subscription: "passes"
   };
   function catForHash(hash) {
     var h = String(hash || "").replace(/^#/, "").split("?")[0].toLowerCase();

@@ -82,8 +82,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=20261219c">
-<link rel="stylesheet" href="assets/css/catnav.css?v=20261219a">
-<link rel="stylesheet" href="assets/css/main-ui.css?v=20261219b">
+<link rel="stylesheet" href="assets/css/catnav.css?v=20261220b">
+<link rel="stylesheet" href="assets/css/main-ui.css?v=20261220b">
 <style>
 .partnerwrap{display:none;padding:0 0 34px}
 html[lang="ko"] .partnerwrap[data-plang="ko"],html[lang="en"] .partnerwrap[data-plang="en"],
@@ -142,6 +142,8 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
       </div>
       <p class="storewide"><span data-i18n="storewide_note"></span></p>
       <p class="count" id="count"></p>
+      <div class="comic-genres notranslate" id="comicGenres" role="tablist" aria-label="만화 장르별 보기" translate="no" hidden></div>
+      <p class="cgenre-empty notranslate" id="comicGenreEmpty" translate="no" hidden></p>
       <div class="grid" id="grid"></div>
       <p class="empty" id="empty" hidden data-i18n="no_result"></p>
     </div>
@@ -170,17 +172,8 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <div class="bundle__price"><b>$6.99</b><small>USD · 월간 · Whop</small></div>
 <h3>월 순차 오픈 구독 — 첫 달 10종, 매달 10종 추가</h3><p>첫 달 대표 키트·전자책 10종을 바로 받고, 매달 새 10종이 내 도서관에 열립니다. 언제든 해지.</p>
 <a class="btn btn--ghost btn--sm" rel="noopener" href="https://whop.com/solobiz-tools/monthly-drip-pass">월 구독 시작 ($6.99/월)</a></article>
-</div><p class="subnote">유료 180종은 하나도 빠짐없이 패스에 들어갑니다 — 자격증·어학·취업 수험서도, 앞으로 나올 신간도 예외가 없습니다. 묶음팩 5종과 단건 구매는 그대로 — 원하는 방식으로 고르세요.</p>
+</div><p class="subnote">결제 방법은 <b>단독 상품 결제 · 월간 구독($6.99) · 연간 구독($39.00)</b> — 이 3가지뿐입니다. 유료 180종은 하나도 빠짐없이 패스에 들어갑니다 — 자격증·어학·취업 수험서도, 앞으로 나올 신간도 예외가 없습니다.</p>
 <p class="refundnote refundnote--full"><b>환불 불가 안내</b>연간 올액세스 패스는 결제 즉시 디지털 전권 180종이 열리는 상품입니다. 결제 및 열람·다운로드 이후에는 환불이 불가하니, 구매 전에 무료 맛보기 3종과 각 상세 페이지에서 내용을 먼저 확인해 주세요. 월 구독($6.99/월)은 언제든 해지할 수 있습니다.</p></div></section>
-<section class="bundles" id="bundles">
-    <div class="wrap">
-      <div class="sectionhead">
-        <h2 data-i18n="bundle_title">묶음팩 5종 — 한 번 결제로 전부</h2>
-        <p data-i18n="bundle_lede"></p>
-      </div>
-      <div class="bundlegrid" id="bundlegrid"></div>
-    </div>
-  </section>
 <section class="catguide" id="catguide" data-kr-only="1"><div class="wrap">
 <details class="gdet"><summary data-i18n="catguide_summary">📚 카테고리 소개 · 시험 안내 자세히 보기</summary>
 <div class="gblock"><span class="ganchor" id="cert" aria-hidden="true"></span><div class="sectionhead">
@@ -463,7 +456,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">컴퓨터활용능력 1급</span><span class="kwchip">2027 출제기준</span><span class="kwchip">Windows 11</span><span class="kwchip">데이터베이스 일반</span><span class="kwchip">실전 모의고사</span></span>
 <span class="card__foot"><span class="card__price">₩4,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-coward-coach-champion.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-coward-coach-champion.html" data-lang="ko" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-coward-coach-champion-kr-400x640.webp" alt="“겁쟁이 관장”이라며 도장을 빼앗은 자들, 세계 챔피언이 “내 스승”이라 부르자 무릎 꿇었다 — 신창동 낡은 복싱장 관장 권호준 — 도장을 빼앗긴 다음 날, 세계 챔피언의 계약서에 사인하러 돌아왔다 (전 15화 60컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 현대 복싱 사이다 역전극 웹툰</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -472,7 +465,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">현대 웹툰</span><span class="kwchip">복싱 사이다 역전극 웹툰</span><span class="kwchip">스포츠 웹툰</span><span class="kwchip">신분 역전 웹툰</span><span class="kwchip">세계 챔피언</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-janitor-creditor-chairman.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-janitor-creditor-chairman.html" data-lang="ko" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-janitor-creditor-chairman-kr-400x640.webp" alt="&quot;청소 아저씨&quot;라며 무시한 학부모들, 채권단 회장이 되어 돌아온 날 무릎 꿇었다 — 해원고 파견 미화원 천우석 — 딸까지 내쫓긴 다음 날, 학원재단의 모든 빚을 쥔 채권단 회장으로 드러났다 (전 15화 60컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 현대 사이다 역전극 웹툰</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -481,7 +474,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">현대 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">신분 역전 웹툰</span><span class="kwchip">학교 웹툰</span><span class="kwchip">채권단 회장</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-adopted-son-hidden-heir.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-adopted-son-hidden-heir.html" data-lang="ko" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-adopted-son-hidden-heir-kr-400x640.webp" alt="&quot;고아 출신 양아들&quot;이라 쫓겨난 날, 국세청장과 재계 총수들이 내 집 앞에 줄을 섰다 — 성진그룹 궂은일을 도맡던 양아들 서진우 — 쫓겨난 다음 날, 비밀 신탁 '청운재단'의 유일 후계자가 국세청장과 재계 총수들 앞에 드러났다 (전 15화 60컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 현대 사이다 역전극 웹툰</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -490,16 +483,16 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">현대 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">양아들 역전 웹툰</span><span class="kwchip">숨은 후계자 웹툰</span><span class="kwchip">청운재단</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-driver-tycoon-wife-fall.html" data-lang="ko" data-tabs="deal comic">
-<span class="card__media"><img loading="lazy" src="assets/covers/kr-driver-tycoon-wife-fall-kr-400x640.webp" alt="운전기사 남편을 내친 대표 아내, 다음 날 투자 철회서에 무릎 꿇고 울었다 — 정체를 숨긴 아시아 최대 비밀 투자사 '에이펙스 캐피탈'의 회장 강도윤 — 그가 마지막 투자 보호막을 거두자 대표 아내의 제국이 하룻밤에 무너졌다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
+<a class="card card--launch" href="p/ko/kr-driver-tycoon-wife-fall.html" data-lang="ko" data-comic-genre="comeback romance" data-tabs="deal comic">
+<span class="card__media"><img loading="lazy" src="assets/covers/kr-driver-tycoon-wife-fall-kr-400x640.webp" alt="운전기사 남편을 내친 대표 아내 — “고작 운전기사 주제에”라던 그녀, 다음 날 투자 철회서에 무릎 꿇고 울었다 — 정체를 숨긴 아시아 최대 비밀 투자사 '에이펙스 캐피탈'의 회장 강도윤 — 그가 마지막 투자 보호막을 거두자 대표 아내의 제국이 하룻밤에 무너졌다 (전 15화 60컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 현대판 후회·배신 역전 사이다 웹툰</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
-<span class="card__title">운전기사 남편을 내친 대표 아내, 다음 날 투자 철회서에 무릎 꿇고 울었다 — 정체를 숨긴 아시아 최대 비밀 투자사 '에이펙스 캐피탈'의 회장 강도윤 — 그가 마지막 투자 보호막을 거두자 대표 아내의 제국이 하룻밤에 무너졌다 (전 10화 40컷)</span>
-<span class="card__sub">정체를 숨긴 '에이펙스 캐피탈' 회장 강도윤 — 운전기사로 숨어 아내 한세아를 대표 자리에 올려놓았지만, 그녀가 이혼 서류를 던지고 명문가 후계자 서준호와 밀회를 즐긴 날 밤 그는 한 통의 전화로 모든 투자 보호막을 회수했다. 다음 날 회사가 하룻밤에 무너지고 내연남은 도망쳤다. 빗속에 무릎 꿇고 애원하는 아내에게 '당신이 내친 건, 남편이었습니다' 한 마디로 우산을 접고 떠난다 · 전 10화 40컷 · 앞 40% 무료 미리보기 · 친구 1명 초대하면 10화 완결까지 무료</span>
+<span class="card__title">운전기사 남편을 내친 대표 아내 — “고작 운전기사 주제에”라던 그녀, 다음 날 투자 철회서에 무릎 꿇고 울었다 — 정체를 숨긴 아시아 최대 비밀 투자사 '에이펙스 캐피탈'의 회장 강도윤 — 그가 마지막 투자 보호막을 거두자 대표 아내의 제국이 하룻밤에 무너졌다 (전 15화 60컷)</span>
+<span class="card__sub">“고작 운전기사 주제에”라며 남편을 내친 대표 아내 한세아. 다음 날 아침 모든 투자가 멈췄다. 그녀가 밀어낸 전용 운전기사 남편은 아시아 최대 비밀 투자사 에이펙스 캐피탈의 회장 강도윤이었다. · 전 15화 60컷 · 앞 40% 무료 미리보기 · 친구 1명 초대하면 15화 완결까지 무료</span>
 <span class="kwrow"><span class="kwchip">현대판 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">운전기사 남편 웹툰</span><span class="kwchip">대표 아내 후회 웹툰</span><span class="kwchip">숨은 회장 웹툰</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-midnight-penthouse-owner.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-midnight-penthouse-owner.html" data-lang="ko" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-midnight-penthouse-owner-kr-400x640.webp" alt="와인 뿌리며 무릎 꿇으라던 약혼남, 그날 밤 내 이름의 블랙카드를 봤다 — 가난한 고아인 척 살아온 스물여덟 그녀 — 그녀의 이름은 초호화 펜트하우스와 백화점 전체를 가진 태산 홀딩스의 진짜 주인이었다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 재벌 배신·초호화 파티 참교육·숨겨진 진짜 주인 사이다 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -508,7 +501,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">재벌 배신 웹툰</span><span class="kwchip">파티 참교육 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">숨겨진 주인 웹툰</span><span class="kwchip">블랙카드 웹툰</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-coachman-god-queen-fall.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-coachman-god-queen-fall.html" data-lang="ko" data-comic-genre="comeback fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-coachman-god-queen-fall-kr-400x640.webp" alt="신급 정체 숨긴 마부를 버린 여왕, 마수 떼가 성문을 부순 날 무릎 꿇고 애원했다 — 몰락한 공녀를 여왕으로 올려놓은 마부, 그가 마지막 신성 결계를 거두자 붉은 눈의 마수 군단이 왕국을 삼켰다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 판타지 후회·배신·마수 각성 사이다 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -517,7 +510,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">판타지 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">신급 마부 웹툰</span><span class="kwchip">여왕 후회 웹툰</span><span class="kwchip">마수 각성 웹툰</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-contract-atelier-ceo.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-contract-atelier-ceo.html" data-lang="ko" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-contract-atelier-ceo-kr-400x640.webp" alt="이혼 서류 내민 그날, 세계 1위 명품 수석이 내 이름이었다 — 3년 계약 결혼 끝에 '디자인 도용' 누명으로 쫓겨난 무명 패턴사, 그녀의 본명은 메종 라비에 오너였다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 계약결혼·배신·글로벌 수석 디자이너 사이다 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -526,7 +519,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">계약결혼 웹툰</span><span class="kwchip">사이다 역전극 웹툰</span><span class="kwchip">명품 수석 디자이너 웹툰</span><span class="kwchip">메종 라비에</span><span class="kwchip">디자인 도용 누명</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-audit-whistleblower.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-audit-whistleblower.html" data-lang="ko" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-audit-whistleblower-kr-400x640.webp" alt="3년간 무시당한 계약직 회계사, 재벌가 500억 비자금 장부를 열었다 — 정규직 전환 당일 '전표 조작' 누명으로 쫓겨난 천재 회계사 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 오피스·금융 감찰 사이다 배신 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -535,7 +528,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">계약직 회계사 웹툰</span><span class="kwchip">오피스 사이다 웹툰</span><span class="kwchip">재벌 비자금 웹툰</span><span class="kwchip">감사위원회 웹툰</span><span class="kwchip">전표 조작 누명</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-returned-heiress-ceo.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-returned-heiress-ceo.html" data-lang="ko" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-returned-heiress-ceo-kr-400x640.webp" alt="파혼당하고 쫓겨난 막내딸, 3년 뒤 1조 투자사 대표로 돌아왔다 — 공개 파혼당하고 빈손으로 쫓겨난 막내딸, 3년 뒤 1조 투자사 대표로 돌아와 가문의 분식회계를 응징하다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 재벌가 막내딸·파혼 복수·압도적 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -544,7 +537,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">재벌가 막내딸 웹툰</span><span class="kwchip">파혼 복수 웹툰</span><span class="kwchip">사이다 역전극</span><span class="kwchip">막내딸 역전</span><span class="kwchip">가문 응징</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-vip-ward-director.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-vip-ward-director.html" data-lang="ko" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-vip-ward-director-kr-400x640.webp" alt="해고당한 그날 밤, VIP 병실의 회장이 나를 불렀다 — 의료과실 누명을 쓴 응급의학과 전임의, 7분의 골든타임이 재단의 전권을 뒤집다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 메디컬·재벌 사이다 배신 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -553,7 +546,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">메디컬 웹툰</span><span class="kwchip">재벌 사이다 웹툰</span><span class="kwchip">병원 복수극</span><span class="kwchip">배신 역전극</span><span class="kwchip">해고 역전극</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-secret-stake-51.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-secret-stake-51.html" data-lang="ko" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-secret-stake-51-kr-400x640.webp" alt="지분 0%라더니, 내가 진짜 주인이었다 — 쫓겨난 공동창업자, 7년 전 공증해 둔 51%로 이사회를 뒤집다 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 오피스·재벌 사이다 배신 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -562,7 +555,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">지분 0% 웹툰</span><span class="kwchip">진짜 주인 역전극</span><span class="kwchip">재벌 사이다 웹툰</span><span class="kwchip">오피스 복수극</span><span class="kwchip">배신 역전극</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/kr-regression-ledger.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/kr-regression-ledger.html" data-lang="ko" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/kr-regression-ledger-kr-400x640.webp" alt="해고 당일, 5년 전으로 회귀했다 — 누명 쓰고 쫓겨난 그날 밤, 5년 전 신입사원으로 돌아간 진태오의 역전 복수극 (전 10화 40컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 사이다 회귀·직장 복수극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -571,7 +564,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">사이다 회귀</span><span class="kwchip">직장 복수극</span><span class="kwchip">회사 비리 폭로</span><span class="kwchip">비자금 장부</span><span class="kwchip">5년 전 회귀</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩6,000</s> ₩1,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/auction-dividend-d14.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/auction-dividend-d14.html" data-lang="ko" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/auction-dividend-d14-kr-400x640.webp" alt="집주인 빚 때문에 집이 경매에?! (전 5화 20컷 실전 웹툰)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 경매 배당·주택임대차</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -580,7 +573,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">경매개시결정</span><span class="kwchip">배당요구 종기일</span><span class="kwchip">소액임차인 최우선변제</span><span class="kwchip">안분배당</span><span class="kwchip">흡수배당</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩6,000</s> ₩1,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/njob-tax-reverse.html" data-lang="ko" data-tabs="deal money book comic">
+<a class="card card--launch" href="p/ko/njob-tax-reverse.html" data-lang="ko" data-comic-genre="life" data-tabs="deal money book comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/njob-tax-reverse-kr-400x640.webp" alt="부수입 300만 원 벌었더니 건보료·세금 폭탄?! (전 5화 20컷 실전 웹툰)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · N잡러 세금</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -589,7 +582,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">N잡러 세금</span><span class="kwchip">3.3% 원천징수</span><span class="kwchip">종합소득세</span><span class="kwchip">기한 후 신고</span><span class="kwchip">소득월액보험료</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩6,000</s> ₩1,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/jeonse-d30.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/jeonse-d30.html" data-lang="ko" data-comic-genre="life comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jeonse-d30-kr-400x640.webp" alt="전세 만기 D-30 — “보증금? 배 째라”던 집주인, 내용증명 한 장에 며칠 만에 무릎 꿇었다 (전 15화 60컷)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 전세금 반격 사이다 역전극</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -598,7 +591,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">전세보증금 반환</span><span class="kwchip">보증금 배째라</span><span class="kwchip">내용증명</span><span class="kwchip">비밀 공증</span><span class="kwchip">경매 역전</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩3,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ko/comic-money-escape.html" data-lang="ko" data-tabs="deal comic">
+<a class="card card--launch" href="p/ko/comic-money-escape.html" data-lang="ko" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/comic-money-escape-kr-400x640.webp" alt="월급쟁이 탈출 실전 웹툰 (1~10화 완결)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">웹툰 · 재테크</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">KR</span></span>
@@ -614,7 +607,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="card__sub">첫인상 3단계 · 호감의 네 축 · 체형 9가지 핏 표 · 피부톤 4계절 · 대화 3층 · 연락 타이밍 · A4 79쪽 + 도구 2종</span>
 <span class="card__foot"><span class="card__price"><s class="price-was">정가 ₩9,900</s> ₩2,900</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-expelled-hanabi-master-fireworks.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-expelled-hanabi-master-fireworks.html" data-lang="ja" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-expelled-hanabi-master-fireworks-jp-400x640.webp" alt="「古い玉はもういらない」と老舗花火工房を追放された花火師、翌日、街の夜空をたった一人で染め上げた — 下町の老舗花火工房「花菱屋」を支えた玉締めの名人・鷹巣万造——「古い玉はもういらない」と追い出された翌朝、河原の土蔵に祭りの使者が頭を下げた（追放・逆転・花火ウェブトゥーン、全15話60コマ）"><span class="card__adflag">広告なし</span>
 <span class="card__cat">マンガ · 追放・逆転・花火逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -623,7 +616,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">花火師</span><span class="kwchip">老舗花火工房</span><span class="kwchip">花菱屋</span><span class="kwchip">下町</span><span class="kwchip">追放 ざまぁ</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-expelled-master-dyer-kimono.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-expelled-master-dyer-kimono.html" data-lang="ja" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-expelled-master-dyer-kimono-jp-400x640.webp" alt="「古いやり方は不要」と老舗百貨店の呉服部を追放された老職人、翌日、皇室御用達と海外VIPが全員私の新工房に並んだ — 日本橋の老舗百貨店「鶴乃屋」の呉服部を支えてきた染めの名人・立花玄斎——「古いやり方は不要」と追い出された翌朝、皇室御用達と海外VIPの車が路地を埋めた（追放・逆転・クラフトウェブトゥーン、全15話60コマ）"><span class="card__adflag">広告なし</span>
 <span class="card__cat">マンガ · 追放・正体隠し・染め逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -632,7 +625,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">老職人</span><span class="kwchip">老舗百貨店</span><span class="kwchip">呉服部</span><span class="kwchip">日本橋</span><span class="kwchip">追放 ざまぁ</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-banished-head-chef-ryotei.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-banished-head-chef-ryotei.html" data-lang="ja" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-banished-head-chef-ryotei-jp-400x640.webp" alt="「時代遅れの板前」と老舗料亭を追い出された俺、翌日ミシュラン三つ星と政財界のVIPが全員店を去った — 京都・先斗町の老舗料亭「藤美屋」を守ってきた伝説の板前・黒田誠——「時代遅れ」と追い出された翌朝、三つ星と大物客が揃って店を去った（追放・正体隠し・グルメウェブトゥーン、全15話60コマ）"><span class="card__adflag">広告なし</span>
 <span class="card__cat">マンガ · 追放・正体隠し・グルメ逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -641,7 +634,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">板前</span><span class="kwchip">老舗料亭</span><span class="kwchip">京都 先斗町</span><span class="kwchip">追放 ざまぁ</span><span class="kwchip">ミシュラン三つ星</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-porter-dragon-knight.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-porter-dragon-knight.html" data-lang="ja" data-comic-genre="comeback fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-porter-dragon-knight-jp-400x640.webp" alt="「魔力ゼロの荷物持ち」と夫を追放した女王、封印が解けた夜に涙で縋りついた — 戴冠式の翌朝、女王は荷物持ちの夫を国から追い出した——その夜、王国を守っていた封印が割れた（追放・正体隠し・異世界逆転ウェブトゥーン、全10話40コマ）"><span class="card__adflag">広告なし</span>
 <span class="card__cat">マンガ · 追放・正体隠し・異世界逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -650,7 +643,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">追放</span><span class="kwchip">竜騎士</span><span class="kwchip">荷物持ち</span><span class="kwchip">ざまぁ 追放</span><span class="kwchip">異世界 逆転</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-driver-hidden-zaibatsu.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-driver-hidden-zaibatsu.html" data-lang="ja" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-driver-hidden-zaibatsu-jp-400x640.webp" alt="「ただの専属運転手」と婚約者を捨てた女社長、翌日すべての支援を失い膝をついた — 婚約前夜、運転手の手袋を笑った女社長——その男の名前が、東京のすべての契約を止めた（婚約破棄・運転手の正体・現代逆転ウェブトゥーン、全10話40コマ）"><span class="card__adflag">広告なし</span>
 <span class="card__cat">マンガ · 婚約破棄・運転手の正体・現代逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -659,7 +652,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">婚約破棄</span><span class="kwchip">運転手 正体</span><span class="kwchip">財閥 総帥</span><span class="kwchip">ざまぁ 婚約破棄</span><span class="kwchip">逆転 ウェブトゥーン</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-shadow-bank-heiress.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-shadow-bank-heiress.html" data-lang="ja" data-comic-genre="comeback romance fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-shadow-bank-heiress-jp-400x640.webp" alt="「地味な事務官」と婚約破棄された私、実は帝国銀行の影の頭取でした — 婚約破棄の舞踏会の夜、帳簿を綴るだけの女と笑った貴族は知らなかった——帝国の金を握る銀星銀行の影の頭取だったことを（全10話 40コマ 婚約破棄・金融痛快逆転ウェブトゥーン）"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 婚約破棄・影の頭取・痛快逆転劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -668,7 +661,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">婚約破棄</span><span class="kwchip">影の頭取</span><span class="kwchip">ざまぁ 婚約破棄</span><span class="kwchip">帝国銀行</span><span class="kwchip">逆転 ウェブトゥーン</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-divine-blacksmith-exile.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-divine-blacksmith-exile.html" data-lang="ja" data-comic-genre="comeback fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-divine-blacksmith-exile-jp-400x640.webp" alt="「攻撃できない鍛冶師は不要」と追放された俺、実は国宝すら造る【神工の錬成師】だった — 四年間尽くした騎士団に捨てられた鍛冶師——その槌は、国宝すら一晩で甦らせる（全10話 40コマ ファンタジー逆転ウェブトゥーン）"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 鍛冶師追放・覚醒・大逆転ファンタジー</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -677,7 +670,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">鍛冶師 追放</span><span class="kwchip">神工の錬成師</span><span class="kwchip">追放 覚醒</span><span class="kwchip">ざまぁ</span><span class="kwchip">大逆転 ファンタジー</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-original-sage-exile.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-original-sage-exile.html" data-lang="ja" data-comic-genre="comeback fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-original-sage-exile-jp-400x640.webp" alt="「回復しかできない」と追放された聖女、実は全ての呪いを解く【原初の賢者】だった — 三年間尽くした勇者パーティに捨てられた聖女——その手は、七層の呪いを三分で解いた（全10話 40コマ ファンタジー逆転ウェブトゥーン）"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 聖女追放・覚醒・大逆転ファンタジー</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -686,7 +679,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">聖女 追放</span><span class="kwchip">原初の賢者</span><span class="kwchip">追放 覚醒</span><span class="kwchip">ざまぁ</span><span class="kwchip">大逆転 ファンタジー</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-appraiser-awakening.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-appraiser-awakening.html" data-lang="ja" data-comic-genre="comeback fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-appraiser-awakening-jp-400x640.webp" alt="「無能な鑑定士」と追放された夜、真眼がSSS級に覚醒した — 5年尽くしたS級パーティに捨てられた夜、砕けた黒い魔石で「真眼・SSS」が目を覚ます（全10話 40コマ ファンタジー逆転ウェブトゥーン）"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 追放・覚醒・大逆転ファンタジー</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -695,7 +688,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">鑑定士 追放</span><span class="kwchip">無能な鑑定士</span><span class="kwchip">真眼 SSS</span><span class="kwchip">覚醒</span><span class="kwchip">ざまぁ</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-villainess-awake.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-villainess-awake.html" data-lang="ja" data-comic-genre="comeback romance fantasy" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-villainess-awake-jp-400x640.webp" alt="婚約破棄の夜、真の黒幕が目を覚ます (全10話 40コマ ファンタジー逆転ウェブトゥーン)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 悪役令嬢・婚約破棄・逆転ファンタジー</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -704,7 +697,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">婚約破棄</span><span class="kwchip">悪役令嬢</span><span class="kwchip">真の黒幕</span><span class="kwchip">ざまぁ</span><span class="kwchip">逆転劇</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-unpaid-72h.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-unpaid-72h.html" data-lang="ja" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-unpaid-72h-jp-400x640.webp" alt="報酬未払い 72時間 — フリーランス新法逆転劇 (全10話 40コマ実践ウェブトゥーン)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · フリーランス新法・報酬回収</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -713,7 +706,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">フリーランス新法</span><span class="kwchip">報酬未払い</span><span class="kwchip">内容証明郵便</span><span class="kwchip">少額訴訟</span><span class="kwchip">公正取引委員会</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥980</s> ¥300</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/jp-unfair-dismissal-reverse.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/jp-unfair-dismissal-reverse.html" data-lang="ja" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/jp-unfair-dismissal-reverse-jp-400x640.webp" alt="「今日でクビ」と言われたのに自己都合退職！？ (全5話 20コマ実践ウェブトゥーン)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 解雇・失業給付</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -722,7 +715,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">解雇予告手当</span><span class="kwchip">労働基準法20条</span><span class="kwchip">離職票 異議あり</span><span class="kwchip">特定受給資格者</span><span class="kwchip">付加金</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥600</s> ¥200</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/ja/taikyo-38.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/taikyo-38.html" data-lang="ja" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/taikyo-38-jp-400x640.webp" alt="手取り22万円・退去費用38万円請求！？ (全5話 20コマ実践ウェブトゥーン)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 退去費用</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -731,7 +724,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">退去費用</span><span class="kwchip">原状回復</span><span class="kwchip">国交省ガイドライン</span><span class="kwchip">内容証明</span><span class="kwchip">少額訴訟</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥600</s> ¥200</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/ja/comic-money-escape.html" data-lang="ja" data-tabs="deal comic">
+<a class="card card--launch" href="p/ja/comic-money-escape.html" data-lang="ja" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/comic-money-escape-jp-400x640.webp" alt="給料日から3日で口座0円（全10話）"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">マンガ · 家計</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">JP</span></span>
@@ -739,7 +732,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="card__sub">固定費の3分割 · サブスク棚卸し · リボ払い · 年末調整 · 1年で72万円 · 全10話70コマ + PDF·電子書籍(EPUB)·ウェブリーダー</span>
 <span class="card__foot"><span class="card__price"><s class="price-was">定価 ¥600</s> ¥200</span>
 <span class="card__go">詳細</span></span></span></a>
-<a class="card card--launch" href="p/en/us-rented-throat-master-tape.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-rented-throat-master-tape.html" data-lang="en" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-rented-throat-master-tape-en-400x640.webp" alt="They Snapped Her Master Tape at the Stage Door — Until the Whole Arena Sang Her Song Back to Her (A US Music Revenge Webtoon, 15 Episodes, 60 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Comic · US music revenge · ghost singer · country music · Nashville arena</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -748,7 +741,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">ghost singer webtoon</span><span class="kwchip">lip sync revenge webtoon</span><span class="kwchip">country music revenge webtoon</span><span class="kwchip">nashville webtoon</span><span class="kwchip">stolen voice webtoon</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-probono-majority-shareholder.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-probono-majority-shareholder.html" data-lang="en" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-probono-majority-shareholder-en-400x640.webp" alt="They Tore Up His Pro Bono Contract in the Rain — Until He Walked Into the Boardroom as the Majority Shareholder (A US Legal Revenge Webtoon, 15 Episodes, 60 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · US legal revenge · majority shareholder · pro bono · boardroom</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -757,7 +750,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">pro bono contract webtoon</span><span class="kwchip">majority shareholder webtoon</span><span class="kwchip">legal revenge webtoon</span><span class="kwchip">boardroom revenge webtoon</span><span class="kwchip">hidden owner webtoon</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-forgotten-veteran-tech-founder.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-forgotten-veteran-tech-founder.html" data-lang="en" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-forgotten-veteran-tech-founder-en-400x640.webp" alt="She Mocked His Thrift-Store Suit at the Gala — Until Every Tech CEO in the Room Stood Up and Bowed (A US Revenge Tech Webtoon, 15 Episodes, 60 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · US revenge tech · hidden tech founder · patent · gala revenge</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -766,7 +759,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">thrift store suit webtoon</span><span class="kwchip">revenge tech webtoon</span><span class="kwchip">hidden tech founder webtoon</span><span class="kwchip">silicon valley webtoon</span><span class="kwchip">gala revenge</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-billionaire-mechanic-ex-bride.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-billionaire-mechanic-ex-bride.html" data-lang="en" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-billionaire-mechanic-ex-bride-en-400x640.webp" alt="He Was Just Her Personal Mechanic — Until She Threw the Ring Back and His Private Jet Landed (US Revenge Billionaire Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · Los Angeles private jet revenge billionaire thriller</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -775,7 +768,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">personal mechanic webtoon</span><span class="kwchip">revenge billionaire webtoon</span><span class="kwchip">private jet webtoon</span><span class="kwchip">undercover billionaire</span><span class="kwchip">engagement party revenge</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-janitor-bought-bank.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-janitor-bought-bank.html" data-lang="en" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-janitor-bought-bank-en-400x640.webp" alt="The Janitor Who Bought the Bank That Foreclosed on His Mom (US Revenge Billionaire Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · Chicago bank revenge billionaire thriller</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -784,7 +777,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">janitor webtoon</span><span class="kwchip">revenge billionaire webtoon</span><span class="kwchip">bank revenge webtoon</span><span class="kwchip">undercover billionaire webtoon</span><span class="kwchip">family revenge webtoon</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-secret-chef-empire.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-secret-chef-empire.html" data-lang="en" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-secret-chef-empire-en-400x640.webp" alt="Fired on Christmas Eve — Until the Michelin Inspectors Bowed to Him (US Manhattan Revenge Thriller Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · Manhattan fine-dining revenge thriller</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -793,7 +786,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">michelin webtoon</span><span class="kwchip">chef webtoon</span><span class="kwchip">restaurant revenge webtoon</span><span class="kwchip">undercover owner webtoon</span><span class="kwchip">fine dining webtoon</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-stolen-patent-direct.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-stolen-patent-direct.html" data-lang="en" data-comic-genre="comeback thriller" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-stolen-patent-direct-en-400x640.webp" alt="They Stole Her Patent and Fired Her — Until the Pentagon Called Her Direct Line (US Silicon Valley Revenge Thriller Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · Silicon Valley tech revenge thriller</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -802,7 +795,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">silicon valley webtoon</span><span class="kwchip">stolen patent webtoon</span><span class="kwchip">tech revenge webtoon</span><span class="kwchip">boardroom revenge</span><span class="kwchip">hardware security key</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-billionaire-clause.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-billionaire-clause.html" data-lang="en" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-billionaire-clause-en-400x640.webp" alt="The Prenup Had a 30-Day Trap — Until He Read Page 9 (US Billionaire Revenge Romance Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · billionaire revenge romance</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -811,7 +804,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">billionaire romance</span><span class="kwchip">prenup clause</span><span class="kwchip">revenge romance</span><span class="kwchip">boardroom revenge</span><span class="kwchip">65% of the fund</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-midnight-heiress.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-midnight-heiress.html" data-lang="en" data-comic-genre="comeback romance" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-midnight-heiress-en-400x640.webp" alt="Divorced at Midnight — The Hidden Heiress's Will (US Revenge Romance Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · revenge romance</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -820,7 +813,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">revenge romance</span><span class="kwchip">hidden heiress</span><span class="kwchip">divorce at midnight</span><span class="kwchip">boardroom revenge</span><span class="kwchip">62% voting control</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/us-deposit-2x-reverse.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/us-deposit-2x-reverse.html" data-lang="en" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/us-deposit-2x-reverse-en-400x640.webp" alt="The $3,200 Security Deposit Trap — Small Claims 2x Reverse (US Renters' Rights Webtoon, 10 Episodes, 40 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · security deposit</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -829,7 +822,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">security deposit</span><span class="kwchip">21 days</span><span class="kwchip">Civil Code 1950.5</span><span class="kwchip">ordinary wear and tear</span><span class="kwchip">small claims 2x reverse</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/medical-bill-audit.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/medical-bill-audit.html" data-lang="en" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/medical-bill-audit-en-400x640.webp" alt="$4,200 Surprise Medical Bill — The 5-Line Audit (US Patient-Rights Webtoon, 5 Episodes, 20 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · medical bill audit</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -838,7 +831,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">surprise medical bill</span><span class="kwchip">itemized bill</span><span class="kwchip">CPT codes</span><span class="kwchip">No Surprises Act</span><span class="kwchip">501(r) charity care</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/unpaid-invoice-72h.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/unpaid-invoice-72h.html" data-lang="en" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/unpaid-invoice-72h-en-400x640.webp" alt="The Unpaid Invoice — 72-Hour Comeback (US Freelancer Webtoon, 5 Episodes, 20 Panels)"><span class="card__adflag">Ad-free</span>
 <span class="card__cat">Webtoon · freelance invoice</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -847,7 +840,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">unpaid invoice</span><span class="kwchip">demand letter</span><span class="kwchip">small claims Texas</span><span class="kwchip">DMCA takedown</span><span class="kwchip">freelance contract</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">Reg. $5.99</s> $1.99</span>
 <span class="card__go">자세히 보기</span></span></span></a>
-<a class="card card--launch" href="p/en/comic-money-escape.html" data-lang="en" data-tabs="deal comic">
+<a class="card card--launch" href="p/en/comic-money-escape.html" data-lang="en" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/comic-money-escape-en-400x640.webp" alt="Paycheck Escape (Episodes 1-10)"><span class="card__adflag">광고 없음</span>
 <span class="card__cat">Comic · money</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">EN</span></span>
@@ -864,7 +857,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">強積金 MPF</span><span class="kwchip">薪俸稅 2026/27</span><span class="kwchip">基金開支比率 FER</span><span class="kwchip">打釐印</span><span class="kwchip">CR109</span><span class="kwchip">簡樸房</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$19.99</s> US$4.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-mountain-god-porter-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-mountain-god-porter-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-mountain-god-porter-zh-400x640.webp" alt="被搜救隊趕下山那天，颱風夜我揹著傷者攀過落鷹斷崖，全台山友起身喊我山神 — 被除名的高山揹工 × 颱風夜落鷹斷崖（全 15 話 60 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 高山揹工逆襲·山神</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -873,7 +866,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">高山揹工逆襲</span><span class="kwchip">颱風夜落鷹斷崖</span><span class="kwchip">雲脊山</span><span class="kwchip">山神歸位</span><span class="kwchip">山岳救援爽劇</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-stunt-king-return-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-stunt-king-return-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-stunt-king-return-zh-400x640.webp" alt="被師兄趕出片場那天，我從十一樓跳下沒吊鋼絲，全港動作導演起身喊我武師王 — 被逐出片場的龍虎武師 × 十一樓一跳翻身（全 15 話 60 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 龍虎武師逆襲·武師王</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -882,7 +875,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">龍虎武師逆襲</span><span class="kwchip">十一樓一跳</span><span class="kwchip">金鷹片場</span><span class="kwchip">武師王</span><span class="kwchip">動作片爽劇</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-golden-lion-return-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-golden-lion-return-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-golden-lion-return-zh-400x640.webp" alt="被師兄趕出武館那天，我扛起金獅跳上梅花樁，全港武館起身抱拳喊我獅王 — 被逐出武館的獅隊傳人 × 威震堂金獅回歸（全 15 話 60 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 醒獅逆襲·金獅回堂</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -891,7 +884,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">醒獅逆襲</span><span class="kwchip">金獅回堂</span><span class="kwchip">威震堂</span><span class="kwchip">梅花樁</span><span class="kwchip">獅王大賽</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-stolen-jade-heiress-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-stolen-jade-heiress-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-stolen-jade-heiress-zh-400x640.webp" alt="被婆婆和丈夫趕出門那天，我當眾切開了他們棄如敝履的廢石，全場拍賣師跪地喊大師 — 被掃地出門的豪門媳婦 × 玉衡齋掌眼傳人（全 15 話 60 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 玉石逆襲·掌眼傳人</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -900,7 +893,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">玉石逆襲</span><span class="kwchip">掌眼傳人</span><span class="kwchip">玉衡齋</span><span class="kwchip">老坑玻璃種</span><span class="kwchip">豪門媳婦</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-hidden-master-tea-empire-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-hidden-master-tea-empire-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-hidden-master-tea-empire-zh-400x640.webp" alt="被趕出百年茶行那天，我收回了所有秘密配方，台北商界一夕變天 — 百年茶行的入贅女婿 × 茶王回歸（全 15 話 60 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 商戰逆襲·茶王回歸</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -909,7 +902,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">商戰逆襲</span><span class="kwchip">茶王回歸</span><span class="kwchip">百年茶行</span><span class="kwchip">入贅女婿</span><span class="kwchip">雪芽茶譜</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-silent-surgeon-heir-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-silent-surgeon-heir-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-silent-surgeon-heir-zh-400x640.webp" alt="簽下切結書那天，千億醫療集團的繼承人是我 — 一張切結書 × 千億醫療集團（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 醫療逆襲·繼承爽劇</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -918,7 +911,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">醫療逆襲</span><span class="kwchip">天才女醫</span><span class="kwchip">胸腔外科</span><span class="kwchip">繼承人爽劇</span><span class="kwchip">切結書</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-golden-eye-auction-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-golden-eye-auction-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-golden-eye-auction-zh-400x640.webp" alt="被繼兄誣陷偷竊後，我用一雙神眼買下整個拍賣行 — 一雙神眼 × 十二億贗品（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 拍賣場逆襲·神眼鑑定</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -927,7 +920,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">拍賣場逆襲</span><span class="kwchip">神眼鑑定</span><span class="kwchip">明宣德青花</span><span class="kwchip">贗品反轉</span><span class="kwchip">拍賣行董事長</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-miracle-healer-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-miracle-healer-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-miracle-healer-zh-400x640.webp" alt="被趕出豪門後，億萬首富跪求我救命 — 入贅五年 × 一根銀針（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 豪門神醫·一根銀針逆襲</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -936,7 +929,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">豪門神醫</span><span class="kwchip">神醫逆襲</span><span class="kwchip">一根銀針</span><span class="kwchip">假處方反轉</span><span class="kwchip">首富鞠躬</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-hidden-heir-board-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-hidden-heir-board-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-hidden-heir-board-zh-400x640.webp" alt="簽下離婚協議那天，百億財團董事會喊我先生 — 入贅三年 × 隱形董事長（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 豪門贅婿·隱形董事長逆襲</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -945,7 +938,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">豪門贅婿</span><span class="kwchip">隱形董事長</span><span class="kwchip">贅婿逆襲</span><span class="kwchip">離婚協議反轉</span><span class="kwchip">董事會全體起立</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-reborn-heiress-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-reborn-heiress-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-reborn-heiress-zh-400x640.webp" alt="重生回訂婚夜，假千金的劇本我撕了 — 豪門真千金 × 重生逆襲（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 豪門真千金·重生逆襲</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -954,7 +947,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">豪門真千金</span><span class="kwchip">重生逆襲</span><span class="kwchip">假千金</span><span class="kwchip">訂婚宴反轉</span><span class="kwchip">撕掉劇本</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-empire-counter-zh.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-empire-counter-zh.html" data-lang="zh" data-comic-genre="comeback" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-empire-counter-zh-400x640.webp" alt="被逐出集團那晚，我拿回了真正的配方與股權 — 豪門千金 × 黑馬逆襲（全 10 話 40 格）"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 豪門商戰逆襲</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -963,7 +956,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">豪門商戰</span><span class="kwchip">都市逆襲</span><span class="kwchip">財閥千金</span><span class="kwchip">董事會反轉</span><span class="kwchip">隱藏實力者</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-inheritance-3m.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-inheritance-3m.html" data-lang="zh" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-inheritance-3m-zh-400x640.webp" alt="爸爸留下一張 680 萬本票？！ (全 5 話 20 格實戰條漫)"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 繼承本票</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -972,7 +965,7 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 <span class="kwrow"><span class="kwchip">拋棄繼承 三個月</span><span class="kwchip">限定繼承</span><span class="kwchip">遺產清冊</span><span class="kwchip">本票裁定</span><span class="kwchip">變造本票</span></span>
 <span class="card__foot"><span class="card__price"><s class="price-was">原價 US$5.99</s> US$1.99</span>
 <span class="card__go">檢視詳情</span></span></span></a>
-<a class="card card--launch" href="p/zh/tw-deposit-defense.html" data-lang="zh" data-tabs="deal comic">
+<a class="card card--launch" href="p/zh/tw-deposit-defense.html" data-lang="zh" data-comic-genre="life" data-tabs="deal comic">
 <span class="card__media"><img loading="lazy" src="assets/covers/tw-deposit-defense-zh-400x640.webp" alt="押金保衛戰：退租被房東扣光兩個月？ (全 5 話 20 格實戰條漫)"><span class="card__adflag">無廣告</span>
 <span class="card__cat">條漫 · 租屋押金</span><span class="badge-launch">NEW</span></span>
 <span class="card__body"><span class="card__langs"><span class="tag tag--on">CN</span></span>
@@ -1523,10 +1516,10 @@ html[lang="ja"] .partnerwrap[data-plang="ja"],html[lang="zh-Hant"] .partnerwrap[
 </div>
 
 <script src="assets/data/catalog.js?v=39"></script>
-<script src="assets/js/app.js?v=53"></script>
+<script src="assets/js/app.js?v=20261220b"></script>
 <script src="assets/js/email-gate.js?v=20" defer></script>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261219ay" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261220a" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219h" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261220a" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261220a" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261219h" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261220b" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261220a" defer></script>
 <script>
 /* #partner 앵커 — 카드·이미지 지연 로딩으로 브라우저 기본 해시 스크롤이 빗나가는 것을 로드 후 여러 번 확인해 바로잡습니다. */
 (function(){var tries=[60,400,1000,2000,3500];

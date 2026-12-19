@@ -120,3 +120,27 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
   #store .toolbar,.store .toolbar{position:static}
 }
 /* ── ux-tabs:end ── */
+
+/* ── 만화(웹툰) 세부 장르 필터 바 (2026-12-20) — 만화 탭 선택 시 sticky로 탭 아래 고정, 전체 줄바꿈 노출 ── */
+.comic-genres{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;padding:8px 0;margin:0 0 10px;
+  position:sticky;top:calc(var(--hdr,60px) + var(--mtabs-h,0px));z-index:34;background:var(--paper);
+  border-bottom:1px solid var(--line);scrollbar-width:none}
+.comic-genres[hidden]{display:none!important}
+.comic-genres::-webkit-scrollbar{display:none}
+.cgenre{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:6px 11px;font-size:12.6px;font-weight:700;line-height:1.2;color:var(--ink-2);
+  white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.cgenre:hover{background:#fff;border-color:#CFC6AE}
+.cgenre em{font-style:normal;font-size:10.8px;font-weight:700;color:var(--muted);background:var(--paper-2);
+  border-radius:999px;padding:1px 5px;min-width:15px;text-align:center}
+.cgenre[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#FFFDF6}
+.cgenre[aria-selected="true"] em{background:rgba(255,255,255,.20);color:#FFFDF6}
+.cgenre-empty{margin:10px 0 2px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--card);
+  color:var(--ink-2);font-size:13.5px;font-weight:700;text-align:center}
+.cgenre-empty[hidden]{display:none!important}
+#store .comic-genres{top:calc(var(--hdr,59px) + var(--toolbar-h,0px))}
+@media (max-width:720px){
+  .comic-genres{gap:5px;padding:6px 0;margin-bottom:10px}
+  .cgenre{padding:5px 9px;font-size:11.8px;gap:4px}
+  .cgenre em{font-size:10px;padding:1px 4px;min-width:14px}
+}

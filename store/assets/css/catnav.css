@@ -60,3 +60,8 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + 12px)}
 .catanchor{display:block;height:0;overflow:hidden;scroll-margin-top:calc(var(--hdr,96px) + 12px);}
 
 /* ux-tabs:catnav */
+
+/* 2026-12-20 — 분류 이동은 sticky 헤더(.topbar + 분류 바) 실제 높이를 재서 그 아래 12px에 첫 책을 맞춘다.
+   앵커·해시 이동도 같은 오프셋을 쓰도록 --hdr·--mtabs-h·--cgenre-h 를 합쳐 둔다. */
+main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + var(--cgenre-h,0px) + 12px)}
+.catnav{position:sticky;top:var(--hdr,60px);z-index:39}
