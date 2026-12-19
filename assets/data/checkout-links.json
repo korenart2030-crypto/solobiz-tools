@@ -2204,6 +2204,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "tw-nightmarket-chef-secret-recipe-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "us-rival-editors-fake-fiance": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4053,6 +4071,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/jp-rainy-station-architect-love.html",
    "price": "¥300",
+   "in_store": true
+  },
+  "tw-nightmarket-chef-secret-recipe-zh": {
+   "slug": "tw-nightmarket-chef-secret-recipe-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/tw-nightmarket-chef-secret-recipe-zh.html",
+   "price": "US$1.99",
+   "in_store": true
+  },
+  "us-rival-editors-fake-fiance": {
+   "slug": "us-rival-editors-fake-fiance",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/us-rival-editors-fake-fiance.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }

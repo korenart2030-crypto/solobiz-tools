@@ -130,6 +130,7 @@ window.MONETIZE = {
       "default": [{ label: "12자리 계산기", q: "12자리 계산기" }, { label: "무선 마우스", q: "무선 마우스" }, { label: "USB-C 충전기", q: "USB C 충전기" }, { label: "보조배터리", q: "보조배터리 20000mAh" }]
     },
     en: {
+      "romcom": [{ label: "Romantic comedy novel", q: "romantic comedy novel" }, { label: "Weekly planner", q: "weekly planner" }, { label: "Insulated coffee mug", q: "insulated coffee mug" }, { label: "Scented candle", q: "scented candle" }],
       "alibi": [{ label: "Courtroom thriller novel", q: "legal thriller novel" }, { label: "USB voice recorder", q: "voice recorder" }, { label: "Locking file box", q: "lockable file box" }, { label: "Desk lamp", q: "desk lamp" }],
       exam:     [{ label: "Scientific calculator", q: "scientific calculator" }, { label: "Analog exam watch", q: "analog watch for exams" }],
       language: [{ label: "Wireless earbuds", q: "wireless earbuds" }, { label: "Vocabulary notebook", q: "vocabulary notebook" }],
@@ -216,6 +217,7 @@ window.MONETIZE = {
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
     zh: {
+      "nightmarket": [{ label: "台灣小吃食譜", q: "台灣小吃食譜" }, { label: "不鏽鋼炒鍋", q: "不鏽鋼炒鍋" }, { label: "廚房圍裙", q: "廚房圍裙" }, { label: "精裝筆記本", q: "精裝筆記本" }],
       "xianxia": [{ label: "武俠小說", q: "武俠小說" }, { label: "奇幻小說", q: "奇幻小說" }, { label: "精裝筆記本", q: "精裝筆記本" }],
       exam:     [{ label: "科學計算器", q: "scientific calculator" }, { label: "考試用指標手錶", q: "analog watch for exams" }],
       language: [{ label: "無線耳機", q: "wireless earbuds" }, { label: "單詞本", q: "vocabulary notebook" }],
@@ -296,6 +298,8 @@ window.MONETIZE = {
     { topic: "empress",    re: "^kr-contract-empress-second-chance$" },
     { topic: "apothecary", re: "^jp-isekai-apothecary-frontier$" },
     { topic: "xianxia",    re: "^tw-broken-meridian-sword-sect-zh$" },
+    { topic: "nightmarket", re: "^tw-nightmarket-chef-secret-recipe-zh$" },
+    { topic: "romcom",     re: "^us-rival-editors-fake-fiance$" },
     { topic: "alibi",      re: "^us-silent-alibi-courtroom$" },
     { topic: "hunter",     re: "^kr-f-rank-hunter-chronicle$" },
     { topic: "rainystation", re: "^jp-rainy-station-architect-love$" },
