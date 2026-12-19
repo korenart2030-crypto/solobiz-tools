@@ -1,8 +1,12 @@
 /* ============================================================
-   korenart.kr 웹스토어 — 📩 이메일 무료 등록 · 무료 열람권 쿠폰 · 주간 뉴스레터 회원 UI (member.js)
+   korenart.kr 웹스토어 — 📩 이메일 무료 등록 · 원클릭 인증/열람권 링크(v5) · 주간 뉴스레터 회원 UI (member.js)
    ------------------------------------------------------------
    · 비밀번호·로그인 없음. 이메일 주소 + 관심 분야 + 동의 2개만으로 3초 📩 이메일 무료 등록.
-   · 1명 초대하면 원하는 책 1권, 100명 초대하면 100권 전부 무료! (쿠폰은 등록 이메일로 즉시 발송)
+   · v5 절대 규칙: 복사·붙여넣기 쿠폰 코드(KRN-XXXX-XXXX) 제로 —
+     이메일 안 [✅ 인증하고 무료 책 1권 열기] 원클릭 링크(?claim=TOKEN → /store/{lang}/?claim=…)를 누르면
+     ① 이메일 인증 + ② 무료 열람권 1장(+1) + ③ 자동 로그인이 한 번에 끝나고 해당 언어 스토어 카탈로그로 직행한다.
+   · 상단 쿠폰 아이콘/배너 버튼 제거. 1명 초대 보상 1권도 같은 원클릭 링크 이메일로 받는다.
+   · 스토어 카탈로그에서 표지·소개를 보고 고른 책을 1클릭으로 즉시 무료 열람(claimBook → claim_book).
    · API 주소: window.KORENART_MEMBER_API_URL (member-config.js). 비어 있으면 화면은 그대로
      동작하고 전송 시에만 "서버 준비 중" 안내가 나온다.
    · localStorage 키
@@ -19,6 +23,7 @@
 
   var D = window.KORENART_MEMBER_DATA || { version: "2026-12-19", interests: [], langs: {}, banner: {}, books: { redeem: {}, free: {} } };
   if (!D.langs) D.langs = {};
+  if (!D.claim) D.claim = {};
   if (!D.books) D.books = { redeem: {}, free: {} };
   if (!D.books.redeem) D.books.redeem = {};
   if (!D.books.free) D.books.free = {};
@@ -244,6 +249,47 @@
   };
   function x(key, lang) { return (X[key] && (X[key][lang] || X[key].ko)) || ""; }
 
+  /* v5 원클릭 인증/열람 문구 — member-data.js 의 D.claim[lang] 에서 읽는다(없으면 X 표로 폴백) */
+  var XFALL = {
+    credits_banner: {
+      ko: "🎁 무료 열람권 {N}장이 준비됐어요! 아래에서 표지를 보고 원하는 책을 고르면 바로 무료로 열립니다",
+      en: "🎁 Your free book credits ({N}) are ready! Look at the covers below and pick the book you want — it opens free right away",
+      ja: "🎁 無料閲覧券 {N}枚の準備ができました！下の表紙を見て、読みたい本を選んで押すとすぐに無料で開けます",
+      zh: "🎁 免費閱覽券 {N} 張已準備好！看下方封面，選擇想看的書就能立即免費開啟"
+    },
+    signup_guide_title: { ko: "📩 인증 메일을 보냈어요 — 아래 3단계만 따라 하세요", en: "📩 We sent your verification email — just follow these 3 steps", ja: "📩 認証メールをお送りしました — 下の3ステップだけ", zh: "📩 已寄出驗證郵件 — 只要照著下面 3 個步驟" },
+    signup_step1: { ko: "① 지금 이메일함(스팸함 포함)을 엽니다", en: "① Open your inbox now (check spam/promotions too)", ja: "① 今すぐ受信箱（迷惑メールフォルダも）を開きます", zh: "① 現在打開您的電子信箱（也請檢查垃圾郵件）" },
+    signup_step2: { ko: "② 메일 안의 [✅ 인증하고 무료 책 1권 열기] 링크를 누릅니다", en: "② Tap the [✅ Verify & open 1 free book] link in the email", ja: "② メール内の [✅ 認証して無料の本1冊を開く] リンクを押します", zh: "② 點擊郵件中的 [✅ 驗證並免費開啟 1 本書] 連結" },
+    signup_step3: { ko: "③ 스토어에서 원하는 책 표지를 골라 누르면 바로 1권 무료로 볼 수 있습니다", en: "③ Pick any book cover in the store to read 1 full book free right away", ja: "③ ストアで好きな本の表紙を選ぶと、すぐに1冊無料で読めます", zh: "③ 在書店選擇想看的書封，就能立即免費看 1 本" },
+    signup_guide_spam: { ko: "메일이 안 보이면 스팸함·프로모션함도 꼭 확인해 주세요. 링크를 한 번 누르면 이메일 인증 완료 + 무료 열람권 1장 지급 + 자동 로그인이 한 번에 끝납니다.", en: "If you don't see it, check your spam/promotions folder. One tap verifies your email, adds 1 free book credit, and signs you in automatically.", ja: "メールが見つからない場合は迷惑メール・プロモーションフォルダもご確認ください。リンクを1回押すだけで、メール認証・無料閲覧券1枚の付与・自動ログインが完了します。", zh: "找不到郵件時，請也檢查垃圾郵件與促銷郵件匣。點擊一次連結即完成信箱驗證、贈送免費閱覽券 1 張與自動登入。" },
+    claim_book_btn: { ko: "🎁 내 무료 열람권({N}장)으로 이 책 바로 무료 열기", en: "🎁 Open this book free with my credit ({N})", ja: "🎁 私の無料閲覧券（{N}枚）でこの本を今すぐ無料で開く", zh: "🎁 用我的免費閱覽券（{N} 張）立即免費開啟這本書" },
+    ref_welcome_title: { ko: "🎁 친구 초대라 오셨네요! 이메일만 넣으면 바로 원하는 책 1권 무료", en: "🎁 You're here by a friend's invite! Enter your email and get 1 book free right away", ja: "🎁 友だちの招待で来られましたね！メールアドレスを入れるだけで好きな本1冊が無料", zh: "🎁 您是由朋友邀請而來！只要填寫信箱，馬上免費獲得想要的書 1 本" },
+    ref_welcome_btn: { ko: "🎁 무료로 1권 받기 →", en: "🎁 Get 1 book free →", ja: "🎁 無料で1冊もらう →", zh: "🎁 免費拿 1 本 →" },
+    ref_welcome_note: { ko: "이메일을 넣고 인증 메일의 링크를 누르면 무료 열람권 1장이 바로 생깁니다.", en: "Enter your email and tap the link in the verification email — 1 free book credit is added instantly.", ja: "メールを入れて認証メールのリンクを押すと、無料閲覧券が1枚すぐに付与されます。", zh: "填寫信箱並點擊驗證郵件中的連結，免費閱覽券 1 張就會立即入帳。" },
+    viral_share_title: { ko: "💌 친구에게 내 초대 링크 1번에 뿌리기 — 친구 1명 가입할 때마다 무료 책 1권씩 더!", en: "💌 Share your invite link in one tap — get 1 more free book for every friend who joins!", ja: "💌 友だちに招待リンクをワンタップでシェア — 友だち1名参加ごとに無料の本が1冊ずつ追加！", zh: "💌 一鍵分享邀請連結給朋友 — 每 1 位朋友加入就再送免費書 1 本！" },
+    viral_kakao: { ko: "💬 카카오톡", en: "💬 KakaoTalk", ja: "💬 カカオトーク", zh: "💬 KakaoTalk" },
+    viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
+    viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
+    viral_x: { ko: "X", en: "X", ja: "X", zh: "X" },
+    viral_copy: { ko: "🔗 링크 복사", en: "🔗 Copy link", ja: "🔗 リンクをコピー", zh: "🔗 複製連結" },
+    claim_success_toast: { ko: "✅ 이메일 인증 완료! 무료 열람권 {N}장이 준비됐어요. 아래 표지에서 원하는 책을 골라 보세요.", en: "✅ Email verified! {N} free book credit(s) ready. Pick any cover below.", ja: "✅ メール認証完了！無料閲覧券 {N}枚の準備ができました。下の表紙から選んでください。", zh: "✅ 信箱驗證完成！免費閱覽券 {N} 張已準備好，請從下方封面挑一本。" },
+    claim_already_toast: { ko: "✅ 이미 인증된 링크예요. 무료 열람권 {N}장이 준비되어 있어요.", en: "✅ This link was already verified. {N} free book credit(s) ready.", ja: "✅ すでに認証済みのリンクです。無料閲覧券 {N}枚が準備されています。", zh: "✅ 此連結已驗證過。免費閱覽券 {N} 張已準備好。" },
+    claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 인증 링크를 받아 주세요.", en: "This verification link is invalid or expired. Please request a new one by email.", ja: "認証リンクの有効期限が切れているか、正しくありません。メールで再取得してください。", zh: "驗證連結已過期或不正確，請重新以電子郵件取得。" },
+    member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
+    legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
+    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 공유하기 — 친구 1명 가입할 때마다 무료 책 1권씩 더!", en: "💌 Share with a friend — 1 more free book for every friend who joins!", ja: "💌 友だちにシェア — 友だち1名参加ごとに無料の本が1冊ずつ追加！", zh: "💌 分享給朋友 — 每 1 位朋友加入就再送免費書 1 本！" },
+    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일로 받은 인증 링크를 누르거나, 친구를 초대하면 1권 더!", en: "No free credits yet. Tap the verification link in your email, or invite a friend for 1 more!", ja: "無料閲覧券はまだありません。メールの認証リンクを押すか、友だちを招待すると1冊追加！", zh: "還沒有免費閱覽券。請點擊郵件中的驗證連結，或邀請朋友再多 1 本！" }
+  };
+  function cx(key, lang) {
+    lang = normLang(lang || currentLang());
+    var c = D.claim && (D.claim[lang] || D.claim.ko);
+    if (c && c[key] != null && c[key] !== "") return String(c[key]);
+    if (D.claim && D.claim.ko && D.claim.ko[key] != null) return String(D.claim.ko[key]);
+    if (XFALL[key]) return XFALL[key][lang] || XFALL[key].ko || "";
+    return x(key, lang);
+  }
+  function nfmt(str, n) { return String(str || "").replace(/\{N\}/g, String(n == null ? 0 : n)); }
+
   var ERR = {
     ko: {
       BAD_ACTION: "알 수 없는 요청입니다.", BAD_REQUEST: "요청 형식이 올바르지 않습니다.",
@@ -259,6 +305,8 @@
       ALREADY_UNLOCKED: "이미 무료 열람권으로 열어 둔 책입니다.", NO_CREDITS: "무료 열람권이 없습니다. 친구 1명을 초대하면 1장이 생깁니다.",
       INVALID_CODE: "추천 코드를 찾을 수 없습니다.",
       INVALID_MAGIC: "매직 링크가 만료되었거나 이미 사용되었습니다. 이메일로 다시 받아 주세요.",
+      INVALID_CLAIM: "인증 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 인증 링크를 받아 주세요.",
+      CLAIM_EXPIRED: "인증 링크가 만료되었습니다. 이메일로 새 인증 링크를 받아 주세요.",
       INVALID_COUPON: "쿠폰 코드를 확인해 주세요. (예: KRN-AB12-CD34)", COUPON_USED: "이미 사용된 쿠폰입니다. 쿠폰은 1회만 사용할 수 있습니다.",
       MAIL_UNAVAILABLE: "메일 발송 한도를 초과해 잠시 보낼 수 없습니다. 잠시 후 다시 시도해 주세요.",
       SERVER_ERROR: "일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
@@ -276,6 +324,8 @@
       ALREADY_UNLOCKED: "This book is already unlocked with a credit.", NO_CREDITS: "You have no free credits. Invite one friend to get one.",
       INVALID_CODE: "Referral code not found.",
       INVALID_MAGIC: "This magic link has expired or was already used. Please request a new one by email.",
+      INVALID_CLAIM: "This verification link is invalid. Please request a new link by email.",
+      CLAIM_EXPIRED: "This verification link has expired. Please request a new link by email.",
       INVALID_COUPON: "Please check the coupon code. (e.g. KRN-AB12-CD34)", COUPON_USED: "This coupon has already been used. Each coupon works once.",
       MAIL_UNAVAILABLE: "Sending is temporarily paused by the daily limit. Please try again later.",
       SERVER_ERROR: "Something went wrong. Please try again shortly."
@@ -293,6 +343,8 @@
       ALREADY_UNLOCKED: "すでに閲覧券で開いた本です。", NO_CREDITS: "無料閲覧券がありません。友だち1名を紹介すると1枚もらえます。",
       INVALID_CODE: "紹介コードが見つかりません。",
       INVALID_MAGIC: "マジックリンクの有効期限が切れているか、すでに使用されています。メールで再度受け取ってください。",
+      INVALID_CLAIM: "認証リンクが正しくありません。メールで新しいリンクを受け取ってください。",
+      CLAIM_EXPIRED: "認証リンクの有効期限が切れました。メールで新しいリンクを受け取ってください。",
       INVALID_COUPON: "クーポンコードをご確認ください。（例：KRN-AB12-CD34）", COUPON_USED: "このクーポンはすでに使用されています。クーポンは1回のみ有効です。",
       MAIL_UNAVAILABLE: "1日の送信上限に達したため、しばらく送信できません。後ほどお試しください。",
       SERVER_ERROR: "一時的なエラーが発生しました。しばらくしてから再度お試しください。"
@@ -310,6 +362,8 @@
       ALREADY_UNLOCKED: "此書已以免費閱覽券開啟。", NO_CREDITS: "目前沒有免費閱覽券。推薦 1 位朋友即可獲得 1 張。",
       INVALID_CODE: "找不到推薦代碼。",
       INVALID_MAGIC: "魔術連結已過期或已使用過，請重新以電子郵件申請。",
+      INVALID_CLAIM: "驗證連結不正確，請重新以電子郵件取得新連結。",
+      CLAIM_EXPIRED: "驗證連結已過期，請重新以電子郵件取得新連結。",
       INVALID_COUPON: "請確認優惠券代碼。（例：KRN-AB12-CD34）", COUPON_USED: "此優惠券已使用過。每張優惠券限用 1 次。",
       MAIL_UNAVAILABLE: "已達每日寄送上限，暫時無法寄送，請稍後再試。",
       SERVER_ERROR: "發生暫時性錯誤，請稍後再試。"
@@ -347,6 +401,8 @@
     modalBack: "",
     memberLang: "",
     magicError: "",
+    claimNotice: "",
+    claimErrorText: "",
     legalLoaded: {}
   };
   function isLoggedIn() { return !!(state.token && state.member); }
@@ -543,6 +599,30 @@
     return h;
   }
 
+  /* v5 바이럴 공유 세트 — 카톡·LINE·WhatsApp·X·링크 복사 (나라 구분 없이 5개 모두) */
+  function viralShareHtml(lang, link, text, opts) {
+    opts = opts || {};
+    if (!link) return "";
+    var enc = encodeURIComponent;
+    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
+    function a(kind, label, href) {
+      return '<a class="km-share__btn km-share__btn--' + kind + '" data-km-vkind="' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>";
+    }
+    function b(kind, label) {
+      return '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="shset" data-km-kind="' + kind + '" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
+    }
+    var h = '<div class="km-vshare' + (opts.compact ? " km-vshare--compact" : "") + '" data-km-vshare="1">';
+    if (!opts.compact) h += '<div class="km-vshare__title">' + esc(cx("viral_share_title", lang)) + "</div>";
+    h += '<div class="km-vshare__btns">';
+    h += b("kakao", cx("viral_kakao", lang));
+    h += a("line", cx("viral_line", lang), "https://line.me/R/share?text=" + enc(full));
+    h += a("wa", cx("viral_wa", lang), "https://wa.me/?text=" + enc(full));
+    h += a("x", cx("viral_x", lang), "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link));
+    h += b("copy", cx("viral_copy", lang));
+    h += "</div></div>";
+    return h;
+  }
+
   /* ------------------------------------------------ modal */
   var overlay = null, viewEl = null;
   function ensureOverlay() {
@@ -628,6 +708,7 @@
       '<label class="km-check" id="km-su-priv-wrap"><input type="checkbox" id="km-su-priv"><span>' + esc((T(lang).consent_privacy || {}).label || "") + "</span></label>" +
       '<div class="km-links"><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + '</button><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></div>" +
       '<p class="km-err" id="km-su-err" role="alert"></p>' +
+      '<p class="km-hint km-signup-hint">' + esc(cx("signup_step2", lang).replace(/^②\s*/, "") + " → " + cx("signup_step3", lang).replace(/^③\s*/, "")) + "</p>" +
       '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-su-submit" data-km-act="signup-submit">' + esc(ui.submit_signup || "") + "</button>" +
       '<button type="button" class="km-link km-center" data-km-act="find">' + esc(ui.have_member || "") + "</button>" +
       '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
@@ -641,7 +722,7 @@
       '<div class="km-code"><b>' + esc(m.referral_code || "") + '</b><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_code || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
       '<div class="km-label">' + esc(ui.referral_link_label || "") + "</div>" +
       '<div class="km-code"><span>' + esc(m.referral_link || "") + '</span><button type="button" class="km-copy" data-km-act="copy" data-km-copy="' + esc(m.referral_link || "") + '" data-km-copied="' + esc(ui.copied || "") + '">' + esc(ui.copy || "") + "</button></div>" +
-      shareSetHtml(lang, link, stext) +
+      viralShareHtml(lang, link, stext) +
       '<p class="km-note">' + esc(ui.referral_explain || "") + "</p>";
   }
 
@@ -649,21 +730,19 @@
     var ui = UI(lang);
     var data = ctx.signupData || {};
     var m = data.member || state.member || {};
-    var email = m.email || ctx.email || state.member.email || "";
-    var html = '<h2 class="km-title" id="km-title">' + esc(ui.signup_done_title || "") + "</h2>" +
-      '<div class="km-coupon-alert" role="status">' + x("coupon_alert", lang).replace("{email}", esc(email)) + "</div>" +
-      '<button type="button" class="km-btn km-btn--gold km-btn--block km-coupon-alert__btn" data-km-act="coupon" data-km-slug="' + esc(ctx.slug || "") + '">' + esc(x("coupon_enter_btn", lang)) + "</button>" +
-      '<p class="km-sub">' + esc(ui.signup_done_subtitle || "") + "</p>" +
-      referralCardHtml(m, lang) +
+    var email = m.email || ctx.email || (state.member && state.member.email) || "";
+    var html = '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
+      '<div class="km-coupon-alert km-sent-alert" role="status">📩 <b>' + esc(email) + '</b> — ' + esc(ui.coupon_email_notice || "") + "</div>" +
+      '<ol class="km-steps" id="km-signup-steps">' +
+        '<li class="km-step"><span class="km-step__n" aria-hidden="true">1</span><span class="km-step__t">' + esc(cx("signup_step1", lang)) + "</span></li>" +
+        '<li class="km-step"><span class="km-step__n" aria-hidden="true">2</span><span class="km-step__t">' + esc(cx("signup_step2", lang)) + "</span></li>" +
+        '<li class="km-step"><span class="km-step__n" aria-hidden="true">3</span><span class="km-step__t">' + esc(cx("signup_step3", lang)) + "</span></li>" +
+      "</ol>" +
+      '<p class="km-note km-step-note">' + esc(cx("signup_guide_spam", lang)) + "</p>" +
+      '<div class="km-done-share">' + referralCardHtml(m, lang) + "</div>" +
       '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>" +
-      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + " · " + esc(ui.welcome_mail_note || "") + "</p>";
-    if (data.magic_link) {
-      html += '<a class="km-btn km-btn--ghost km-btn--block" style="margin-top:10px" href="' + esc(data.magic_link) + '">' + esc(ui.magic_open_button || "") + "</a>";
-    }
-    if (ctx.slug && (Number(m.free_credits) || 0) >= 1) {
-      html += '<button type="button" class="km-btn km-btn--green km-btn--block" style="margin-top:8px" data-km-act="redeem" data-km-slug="' + esc(ctx.slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>";
-    }
-    html += '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:8px" data-km-act="close">' + esc(x("close", lang)) + "</button>";
+      '<p class="km-note">' + esc(ui.welcome_mail_note || "") + "</p>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:8px" data-km-act="close">' + esc(x("close", lang)) + "</button>";
     return html;
   }
 
@@ -934,15 +1013,9 @@
       form.removeAttribute("data-km-busy");
       if (data && data.token) setSession(data.token, data.member);
       lsDel(K.ref);
-      var m = (data && data.member) || {};
-      say(ui.signup_done_title || "OK", "ok");
-      if (m.referral_code && msg) {
-        var code = document.createElement("span");
-        code.textContent = " 🎟️ " + m.referral_code;
-        msg.appendChild(code);
-      }
+      say(cx("signup_guide_title", lang), "ok");
       if (input) input.value = "";
-      /* 가입 완료 창 — 쿠폰·추천 코드·추천 링크 안내 (기존 완료 모달) */
+      /* 가입 완료 창 — 3단계 인증 안내 + 친구 초대 링크 공유 (v5 완료 모달) */
       openModal("done", { lang: lang, slug: "", bookTitle: "", email: email, signupData: data || {} });
     }).catch(function (e) {
       busy = false;
@@ -1075,21 +1148,21 @@
     var token = state.token;
     if (token && hasApi()) { apiPost("logout", { token: token }).catch(function () {}); }
     clearSession();
+    state.claimNotice = ""; state.claimErrorText = ""; state.magicError = "";
     if (pathInfo().type === "member") renderMemberPage();
   }
 
   /* ------------------------------------------------ nav */
   function navHtml(lang) {
     var ui = UI(lang);
-    var couponBtn = '<button type="button" class="km-navbtn km-navbtn--coupon" data-km-act="coupon" data-km-quick="1" data-km-nav-coupon="1">' + esc(x("coupon_open", lang)) + "</button>";
+    /* v5: 상단 쿠폰 아이콘(무료 쿠폰으로 책 열기) 제거 — 로그인 회원은 무료 열람권 수와 내 정보만 */
     if (isLoggedIn()) {
       var credits = Number(state.member.free_credits) || 0;
-      return couponBtn +
-        '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
-        '<span class="km-credit" data-km-credit="1">🎟 ' + credits + "</span>" +
+      return '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
+        '<span class="km-credit" data-km-credit="1">🎁 ' + credits + "</span>" +
         '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="logout">' + esc(ui.nav_logout || "로그아웃") + "</button>";
     }
-    return couponBtn + '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
+    return '<button type="button" class="km-navbtn km-navbtn--signup" data-km-act="signup">' + esc(ui.nav_signup || "📩 이메일 무료 등록") + "</button>";
   }
   function mountNav() {
     var pi = pathInfo();
@@ -1112,17 +1185,15 @@
     if (host !== old.parentNode) host.appendChild(old);
   }
 
-  /* ------------------------------------------------ banner (main pages) */
+  /* ------------------------------------------------ banner (main pages)
+     v5: 로그인 + 무료 열람권 N장 → "🎁 무료 열람권 N장이 준비됐어요! 아래에서 표지를 보고 원하는 책을 고르면 바로 무료로 열립니다"
+     비로그인/0장 → 이메일 무료 등록 배너(버튼 1개). 상단 쿠폰 아이콘 버튼은 없다. */
   function mountBanner() {
     if (document.getElementById("km-banner")) return;
     var host = document.querySelector("header.topbar") || document.querySelector("header.site-header") || document.querySelector("header");
     var sec = document.createElement("section");
     sec.id = "km-banner"; sec.className = "km-banner";
-    sec.setAttribute("aria-label", UI(currentLang()).signup_title || "");
-    sec.innerHTML = '<div class="km-banner__row">' +
-      '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>' +
-      '<button type="button" class="km-banner__coupon" data-km-act="coupon" data-km-quick="1" data-km-banner-coupon="1"><span class="km-banner__coupon-t"></span></button>' +
-      '</div>';
+    sec.innerHTML = '<div class="km-banner__row"></div>';
     if (host && host.parentNode) host.parentNode.insertBefore(sec, host.nextSibling);
     else {
       var main = document.querySelector("main") || document.body;
@@ -1134,13 +1205,55 @@
     var b = document.getElementById("km-banner");
     if (!b) return;
     var lang = currentLang();
-    b.querySelector(".km-banner__t").textContent = bannerFor(lang);
+    var row = b.querySelector(".km-banner__row");
+    if (!row) { row = document.createElement("div"); row.className = "km-banner__row"; b.appendChild(row); }
+    var credits = (isLoggedIn() && state.member) ? (Number(state.member.free_credits) || 0) : 0;
+    if (isLoggedIn() && credits >= 1) {
+      var ctext = nfmt(cx("credits_banner", lang), credits);
+      b.className = "km-banner km-banner--credit";
+      b.setAttribute("aria-label", ctext);
+      b.setAttribute("data-km-banner-mode", "credit");
+      row.innerHTML = '<div class="km-banner__credit" id="km-credit-banner" data-km-credit-banner="1"><span class="km-banner__t"></span><a class="km-banner__pick" href="#catalog">↓</a></div>';
+      row.querySelector(".km-banner__t").textContent = ctext;
+      return;
+    }
+    b.className = "km-banner";
     b.setAttribute("aria-label", UI(lang).signup_title || "");
-    b.querySelector(".km-banner__in").setAttribute("data-lang", lang);
-    var cb = b.querySelector(".km-banner__coupon-t");
-    if (cb) cb.textContent = x("coupon_open", lang);
-    var cbtn = b.querySelector(".km-banner__coupon");
-    if (cbtn) { cbtn.setAttribute("data-lang", lang); cbtn.setAttribute("aria-label", x("coupon_open", lang)); }
+    b.setAttribute("data-km-banner-mode", "signup");
+    row.innerHTML = '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>';
+    row.querySelector(".km-banner__t").textContent = bannerFor(lang);
+    row.querySelector(".km-banner__in").setAttribute("data-lang", lang);
+  }
+
+  /* 추천 링크(?ref=CODE)로 들어온 친구에게 가장 먼저 보여 주는 1줄 이메일 무료 등록 폼 */
+  function mountRefWelcome() {
+    var pi = pathInfo();
+    if (pi.type !== "main") return;
+    if (isLoggedIn()) { removeRefWelcome(); return; }
+    var ref = getRef();
+    if (!ref) return;
+    if (document.getElementById("km-refwelcome")) return;
+    var lang = currentLang();
+    var main = document.querySelector("main") || document.body;
+    var sec = document.createElement("section");
+    sec.id = "km-refwelcome"; sec.className = "km-refwelcome";
+    sec.setAttribute("data-km-ref-form", "1");
+    sec.setAttribute("aria-label", cx("ref_welcome_title", lang));
+    sec.innerHTML = '<div class="km-refwelcome__in">' +
+      '<p class="km-refwelcome__title" id="km-refwelcome-title">' + esc(cx("ref_welcome_title", lang)) + "</p>" +
+      '<form class="kmhf km-refwelcome__form" id="km-refwelcome-form" novalidate>' +
+        '<div class="kmhf__row">' +
+          '<input class="kmhf__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="' + esc(UI(lang).email_placeholder || "you@example.com") + '" aria-label="' + esc(UI(lang).email_label || "Email") + '">' +
+          '<button type="submit" class="kmhf__btn">' + esc(cx("ref_welcome_btn", lang)) + "</button>" +
+        "</div>" +
+        '<p class="kmhf__note">' + esc(cx("ref_welcome_note", lang)) + ' · <button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></p>" +
+        '<p class="kmhf__msg" data-km-msg="1" role="alert" aria-live="polite"></p>' +
+      "</form></div>";
+    main.insertBefore(sec, main.firstChild);
+  }
+  function removeRefWelcome() {
+    var el = document.getElementById("km-refwelcome");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
   }
 
   /* ------------------------------------------------ product page box */
@@ -1196,30 +1309,34 @@
     var pi = pathInfo();
     var lang = currentLang();
     var ui = UI(lang);
-    if (state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0 && isLoggedIn()) {
+    if (isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) {
+      var m0 = state.member;
       box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
         '<p class="km-pd__line">' + esc(ui.reader_unlocked || "") + "</p>" +
-        '<a class="km-btn km-btn--green" href="/read/' + esc(pi.slug) + '/">' + esc(x("open_book", lang)) + "</a>";
+        '<div class="km-pd__btns"><a class="km-btn km-btn--green km-btn--claim" href="/read/' + esc(pi.slug) + '/">' + esc(x("open_book", lang)) + "</a></div>" +
+        viralShareHtml(lang, m0.referral_link, m0.referral_share_text || String(ui.share_text || "").replace("{link}", m0.referral_link || ""), { compact: true });
       return;
     }
-    var h = '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>" +
-      '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>";
+    var h = "";
     if (isLoggedIn()) {
       var credits = Number(state.member.free_credits) || 0;
+      var mlink = state.member.referral_link || "";
+      var mtext = state.member.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
       if (credits >= 1) {
-        h += '<p class="km-pd__line">' + esc(ui.credits_label || "") + " " + credits + esc(ui.credits_unit || "") + "</p>";
-        h += '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--green" data-km-act="redeem" data-km-slug="' + esc(pi.slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>" +
-          '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button></div>";
+        /* v5: 표지·소개 보고 들어온 책을 무료 열람권으로 1클릭 즉시 열기 (드롭다운·코드 입력 없음) */
+        h += '<h2 class="km-pd__h">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</h2>";
+        h += '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--green km-btn--claim km-claim-big" id="km-claim-book" data-km-act="claim-book" data-km-slug="' + esc(pi.slug) + '">' + esc(nfmt(cx("claim_book_btn", lang), credits)) + "</button></div>";
+        h += '<p class="km-pd__line"><a class="km-btn km-btn--ghost km-btn--sm" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a></p>";
       } else {
-        h += '<p class="km-pd__state">' + esc(ui.no_credits_hint || "") + "</p>";
-        h += '<div class="km-pd__btns">' +
-          '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button>" +
-          '<button type="button" class="km-btn km-btn--ghost" data-km-act="share">' + esc(x("share", lang)) + "</button></div>";
+        h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>";
+        h += '<p class="km-pd__state">' + esc(cx("no_credits_hint2", lang)) + "</p>";
       }
+      h += viralShareHtml(lang, mlink, mtext);
     } else {
+      h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>" +
+        '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>";
       h += '<div class="km-pd__btns">' +
-        '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(pi.slug) + '">' + esc(x("coupon_cta", lang)) + "</button>" +
-        '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(ui.reader_member_cta || "") + "</button>" +
+        '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button>" +
         '<button type="button" class="km-btn km-btn--ghost" data-km-act="find">' + esc(ui.reader_find || "") + "</button></div>";
     }
     h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
@@ -1232,38 +1349,42 @@
     var slug = el.getAttribute("data-km-slug") || "";
     var lang = normalizeGateLang(htmlLang());
     var ui = UI(lang);
-    var h = '<div class="km-gate">' +
-      '<p class="km-gate__tg">' + esc(bannerFor(lang)) + "</p>";
+    var h = '<div class="km-gate">';
     if (isLoggedIn()) {
       var unlocked = (state.member.unlocked_slugs || []).indexOf(slug) >= 0 || (state.access && state.access.unlocked === true && state.readerSlug === slug);
       var credits = Number(state.member.free_credits) || 0;
+      var mlink = state.member.referral_link || "";
+      var mtext = state.member.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
       if (unlocked) {
         h += '<button type="button" class="km-btn km-btn--green" data-km-act="gate-reader" data-km-slug="' + esc(slug) + '">✅ ' + esc(ui.reader_unlocked || ui.unlocked_badge || "") + "</button>";
       } else if (credits >= 1) {
-        h += '<button type="button" class="km-btn km-btn--green" data-km-act="redeem" data-km-slug="' + esc(slug) + '">🎟️ ' + esc(ui.redeem_button || "") + "</button>";
+        /* v5: 잠금 화면에서 1클릭 즉시 무료 열람 (코드 입력·드롭다운 없음) */
+        h += '<p class="km-gate__hint km-gate__ready">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>";
+        h += '<button type="button" class="km-btn km-btn--green km-gate__claim km-claim-big" id="km-gate-claim" data-km-act="claim-book" data-km-slug="' + esc(slug) + '">' + esc(nfmt(cx("claim_book_btn", lang), credits)) + "</button>";
       } else {
-        h += '<p class="km-gate__hint">' + esc(ui.no_credits_hint || "") + "</p>";
-        h += '<button type="button" class="km-btn km-btn--ghost" data-km-act="share">' + esc(x("share", lang)) + "</button>";
+        h += '<p class="km-gate__hint">' + esc(cx("no_credits_hint2", lang)) + "</p>";
       }
-    }
-    h += '<button type="button" class="km-btn km-btn--gold" data-km-act="coupon" data-km-slug="' + esc(slug) + '">' + esc(x("coupon_cta", lang)) + "</button>";
-    if (!isLoggedIn()) {
+      h += viralShareHtml(lang, mlink, mtext, { compact: true });
+    } else {
       h += '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(slug) + '">' + esc(ui.reader_member_cta || "") + "</button>";
       h += '<button type="button" class="km-link" data-km-act="find">' + esc(ui.reader_find || "") + "</button>";
     }
     h += '<p class="km-gate__note">' + esc(ui.coupon_email_notice || "") + "</p></div>";
     el.innerHTML = h;
-    /* 🎁 잠금 창 초대 영역(#mz-gate-invite-share) — 로그인 회원의 추천 링크 공유 버튼 세트(복사·공유·SMS·나라별 메신저) */
+    /* 🎁 잠금 창 초대 영역(#mz-gate-invite-share) — 로그인 회원의 추천 링크 공유 버튼 세트(카톡·LINE·WhatsApp·X·링크 복사) */
     var invShare = document.getElementById("mz-gate-invite-share");
     if (invShare) {
       var mm = state.member || {};
       if (isLoggedIn() && mm.referral_link) {
         var stx = mm.referral_share_text || String(ui.share_text || "").replace("{link}", mm.referral_link);
-        invShare.innerHTML = '<p class="km-gate__sharelabel">' + esc(x("gate_share_label", lang)) + "</p>" + shareSetHtml(lang, mm.referral_link, stx);
+        invShare.innerHTML = viralShareHtml(lang, mm.referral_link, stx, { compact: true });
       } else {
         invShare.innerHTML = "";
       }
     }
+    /* monetize.js 잠금 창의 옛 쿠폰 버튼(#mz-gate-invite-coupon)은 숨긴다 */
+    var cbtn = document.getElementById("mz-gate-invite-coupon");
+    if (cbtn) cbtn.style.display = "none";
   }
   function normalizeGateLang(l) {
     l = String(l || "").toLowerCase();
@@ -1278,9 +1399,66 @@
     el.setAttribute("data-km-gate", "1");
     if (opts.slug) el.setAttribute("data-km-slug", opts.slug);
     renderGate(el);
+    decorateInlineGates();
   }
   function refreshGates() {
     $$("[data-km-gate]").forEach(function (el) { renderGate(el); });
+    decorateInlineGates();
+  }
+
+  /* v5: monetize.js 인라인 게이트(.mz-gate-inline)에도 1클릭 무료 열람 버튼 + 바이럴 공유를 붙인다 */
+  function refreshInlineGates() {
+    $$(".mz-gate-inline").forEach(function (box) {
+      box.removeAttribute("data-km-deco");
+      $$(".km-claim-inline, .km-inline-share", box).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    });
+    decorateInlineGates();
+  }
+  function decorateInlineGates() {
+    var pi = pathInfo();
+    var slug = pi.slug || state.readerSlug || "";
+    var lang = normalizeGateLang(htmlLang());
+    $$(".mz-gate-inline").forEach(function (box) {
+      if (box.getAttribute("data-km-deco") === "1") return;
+      box.setAttribute("data-km-deco", "1");
+      if (isLoggedIn() && state.member) {
+        var credits = Number(state.member.free_credits) || 0;
+        if (credits >= 1 && slug) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "km-btn km-btn--green km-btn--block km-claim-inline";
+          btn.setAttribute("data-km-act", "claim-book");
+          btn.setAttribute("data-km-slug", slug);
+          btn.textContent = nfmt(cx("claim_book_btn", lang), credits);
+          box.insertBefore(btn, box.firstChild);
+        }
+        if (state.member.referral_link) {
+          var wrap = document.createElement("div");
+          wrap.className = "km-inline-share";
+          wrap.innerHTML = viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link), { compact: true });
+          box.appendChild(wrap);
+        }
+      }
+    });
+    $$("#mz-gate-invite-coupon").forEach(function (b) { b.style.display = "none"; });
+  }
+
+  /* v5: 무료 책/열람권으로 연 책 리더 하단에 친구 초대 공유 블록 */
+  function mountReaderShare(pi) {
+    var old = document.getElementById("km-share-end");
+    if (!isLoggedIn() || !state.member || !state.member.referral_link) {
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      return;
+    }
+    if (old) return;
+    var host = document.querySelector("main") || document.body;
+    var lang = normalizeGateLang(htmlLang());
+    var sec = document.createElement("section");
+    sec.id = "km-share-end"; sec.className = "km-share-end";
+    sec.setAttribute("aria-label", cx("free_reader_share_title", lang));
+    sec.innerHTML = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang)) + "</h3>" +
+      viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link));
+    host.appendChild(sec);
   }
   function patchGateDom() {
     var gm = document.getElementById("mz-gate-member");
@@ -1305,18 +1483,26 @@
     if (window.KorenartGate && typeof window.KorenartGate.unlock === "function") {
       try { window.KorenartGate.unlock(ad); } catch (e) {}
     }
-    var msg = (data && data.unlocked_slug) ? x("coupon_success", lang) : (ui.reader_unlocked || "");
+    var msg = (data && (data.unlocked_slug || data.title || data.slug)) ? (data.title ? "🎉 " + data.title : x("coupon_success", lang)) : (ui.reader_unlocked || "");
     if (ad && ui.credit_reader_ad_note) msg += " " + ui.credit_reader_ad_note;
     toast(msg, 6000);
     refreshGates();
+    refreshInlineGates();
+    mountReaderShare(pathInfo());
   }
 
   function bootReader(pi) {
     state.readerSlug = pi.slug;
     var lang = normalizeGateLang(htmlLang());
-    if (isFreeReaderSlug(pi.slug)) return;
+    if (isFreeReaderSlug(pi.slug)) {
+      /* 무료 책: 로그인 회원이면 리더 하단에 친구 초대 공유 블록을 붙인다 */
+      decorateInlineGates();
+      mountReaderShare(pi);
+      return;
+    }
     patchGateDom();
-    if (!hasApi()) return;
+    mountReaderShare(pi);
+    if (!hasApi()) { decorateInlineGates(); return; }
     var params = { slug: pi.slug };
     if (state.token) params.token = state.token;
     apiJsonp("access", params).then(function (data) {
@@ -1374,35 +1560,37 @@
       b.setAttribute("aria-pressed", normLang(b.getAttribute("data-km-mplang")) === lang ? "true" : "false");
     });
     var h = "";
-    if (state.magicError === "expired") {
-      h += '<div class="km-mcard"><p class="km-err" role="alert">' + esc(ui.magic_expired || "") + "</p></div>";
+    if (state.claimNotice) {
+      h += '<div class="km-mcard km-claim-notice" role="status"><p class="km-ok">' + esc(state.claimNotice) + "</p></div>";
+    }
+    if (state.magicError) {
+      h += '<div class="km-mcard"><p class="km-err" role="alert">' + esc(state.claimErrorText || (state.magicError === "offline" ? x("service_pending", lang) : ui.magic_expired) || "") + "</p></div>";
     }
     if (!isLoggedIn()) {
       h += '<h1>' + esc(ui.member_title || "") + "</h1>";
       h += '<p class="km-lede">' + esc(bannerFor(lang)) + "</p>";
       h += viewFindInline(lang);
-      h += '<section class="km-mcard"><p class="km-sub">' + esc(ui.signup_subtitle || "") + "</p>" +
+      h += '<section class="km-mcard"><p class="km-sub">' + esc(cx("signup_guide_spam", lang)) + "</p>" +
         '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="signup">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button></section>";
       root.innerHTML = h;
       return;
     }
     var m = state.member;
+    var credits = Number(m.free_credits) || 0;
+    var mlink = m.referral_link || "";
+    var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
     h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
     h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
-    h += '<section class="km-mcard"><h2>' + esc(ui.credits_label || "") + "</h2>" +
-      '<div class="km-mstat"><b>' + (Number(m.free_credits) || 0) + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>" +
-      '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>" +
-      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
+    h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
+      '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
+    if (credits >= 1) {
+      h += '<p class="km-credit-banner">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>" +
+        '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
+    } else {
+      h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
+    }
+    h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
     h += '<section class="km-mcard">' + referralCardHtml(m, lang) + "</section>";
-    h += '<section class="km-mcard"><h2>' + esc(x("coupon_title", lang)) + "</h2>" +
-      '<label class="km-label" for="km-mp-code">' + esc(x("coupon_label", lang)) + "</label>" +
-      '<input id="km-mp-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(lsGet(K.coupon) || "") + '">' +
-      '<label class="km-label" for="km-mp-book">' + esc(x("coupon_pick", lang)) + "</label>" +
-      bookSelectHtml(m.lang || lang, lang, "km-mp-book") +
-      '<p class="km-err" id="km-mp-err" role="alert"></p>' +
-      '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="mp-coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
-      '<div id="km-mp-coupon-done"></div>' +
-      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
 
     var ud = m.unlocked_details || [];
     h += '<section class="km-mcard"><h2>' + esc(ui.unlocked_title || "") + "</h2>";
@@ -1423,6 +1611,16 @@
 
     h += '<section class="km-mcard"><h2>' + esc(x("newsletter_title", lang)) + "</h2>" +
       '<label class="km-check"><input type="checkbox" id="km-mp-news"' + (m.consent_newsletter ? " checked" : "") + "><span>" + esc((T(lang).consent_newsletter || {}).label || "") + "</span></label></section>";
+
+    /* v5: 기존 KRN 쿠폰 코드는 상단/본문에서 제거 — 구버전 쿠폰 사용자용 입력칸만 맨 아래에 조용히 접어 둔다 */
+    h += '<details class="km-legacy" id="km-legacy-coupon"><summary>' + esc(cx("legacy_coupon_summary", lang)) + "</summary>" +
+      '<label class="km-label" for="km-mp-code">' + esc(x("coupon_label", lang)) + "</label>" +
+      '<input id="km-mp-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(lsGet(K.coupon) || "") + '">' +
+      '<label class="km-label" for="km-mp-book">' + esc(x("coupon_pick", lang)) + "</label>" +
+      bookSelectHtml(m.lang || lang, lang, "km-mp-book") +
+      '<p class="km-err" id="km-mp-err" role="alert"></p>' +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block" data-km-act="mp-coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
+      '<div id="km-mp-coupon-done"></div></details>';
 
     h += '<section class="km-mcard"><div class="km-links"><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + '</button><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + "</button></div></section>";
     root.innerHTML = h;
@@ -1488,6 +1686,25 @@
     var sp = new URLSearchParams(location.search);
     var mplang = sp.get("lang");
     state.memberLang = mplang ? normLang(mplang) : htmlLang();
+    var claimTok = sp.get("claim");
+    if (claimTok) {
+      removeUrlParam("claim");
+      if (!hasApi()) { state.magicError = "offline"; renderMemberPage(); return; }
+      apiPost("claim", { claim: claimTok, lang: state.memberLang || currentLang() }).then(function (data) {
+        if (data && data.token) setSession(data.token, data.member);
+        if (data && data.member && data.member.lang) state.memberLang = normLang(data.member.lang);
+        var n = Number((state.member || {}).free_credits) || 0;
+        state.claimNotice = nfmt(data && data.already_claimed ? cx("claim_already_toast", state.memberLang) : cx("claim_success_toast", state.memberLang), n);
+        state.magicError = "";
+        state.claimErrorText = "";
+        renderMemberPage();
+      }).catch(function (err) {
+        state.magicError = "expired";
+        state.claimErrorText = errText(err, state.memberLang || currentLang());
+        renderMemberPage();
+      });
+      return;
+    }
     var cp = sp.get("coupon");
     if (cp) { lsSet(K.coupon, String(cp).trim().toUpperCase()); removeUrlParam("coupon"); }
     var magic = sp.get("magic");
@@ -1556,6 +1773,7 @@
     if (act === "find-submit-inline") { e.preventDefault(); doFindSubmit(true); return; }
     if (act === "coupon-apply") { e.preventDefault(); doCouponApply(false); return; }
     if (act === "mp-coupon-apply") { e.preventDefault(); doCouponApply(true); return; }
+    if (act === "claim-book") { e.preventDefault(); doClaimBook(el); return; }
     if (act === "redeem") { e.preventDefault(); doRedeem(el); return; }
     if (act === "gate-reader") { e.preventDefault(); readerApplied({ ad_supported: true }); return; }
     if (act === "logout") { e.preventDefault(); doLogout(); return; }
@@ -1590,12 +1808,101 @@
     if (act === "mp-save-interests") { e.preventDefault(); memberSaveInterests(); return; }
   }
 
+  /* ------------------------------------------------ v5 원클릭 열람(claim_book) · ?claim= 처리 */
+  function claimBook(slug, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve, reject) {
+      var lang = currentLang();
+      if (!slug) { reject({ code: "BAD_REQUEST" }); return; }
+      if (!isLoggedIn()) {
+        openModal("signup", { slug: slug, bookTitle: bookTitleOf(slug, lang), lang: lang, ref: getRef() });
+        reject({ code: "NOT_LOGGED_IN" });
+        return;
+      }
+      if (!hasApi()) { toast(x("service_pending", lang)); reject({ code: "NO_API" }); return; }
+      apiPost("claim_book", { token: state.token, slug: slug, lang: lang }).then(function (data) {
+        if (data && data.member) setSession(state.token, data.member);
+        var pi = pathInfo();
+        var ui = UI(lang);
+        var msg = "🎉 " + (data && data.title ? String(data.title).slice(0, 42) + " — " : "") + (ui.reader_unlocked || "");
+        toast(msg, 5200);
+        if (pi.type === "reader" || opts.reader) {
+          readerApplied(data);
+        } else if (opts.inline) {
+          /* 인라인(리더 안) — 화면 유지, refreshGates 로 갱신 */
+          refreshGates();
+        } else if (data && data.reader_url) {
+          location.href = data.reader_url;
+        }
+        resolve(data);
+      }).catch(function (err) {
+        if (err && err.code === "ALREADY_UNLOCKED") {
+          var url = "/read/" + slug + "/";
+          if (pathInfo().type === "reader") readerApplied({ unlocked_slug: slug, title: bookTitleOf(slug, lang), ad_supported: true });
+          else location.href = url;
+          resolve({ already: true });
+          return;
+        }
+        toast(errText(err, lang), 5200);
+        if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); openModal("find", { lang: lang }); }
+        reject(err);
+      });
+    });
+  }
+  function doClaimBook(el) {
+    var slug = el.getAttribute("data-km-slug") || pathInfo().slug || state.readerSlug || "";
+    if (!slug) return;
+    if (el.disabled && el.getAttribute("data-km-busy") === "1") return;
+    el.setAttribute("data-km-busy", "1");
+    el.disabled = true;
+    claimBook(slug, { reader: pathInfo().type === "reader" }).then(function () {
+      el.removeAttribute("data-km-busy"); el.disabled = false;
+    }, function () {
+      el.removeAttribute("data-km-busy"); el.disabled = false;
+    });
+  }
+  function refreshAll() {
+    mountNav();
+    if (pathInfo().type === "main") { updateBannerText(); mountRefWelcome(); }
+    renderProductBox();
+    refreshGates();
+    refreshInlineGates();
+    mountReaderShare(pathInfo());
+    var rw = document.getElementById("km-refwelcome");
+    if (rw && isLoggedIn()) removeRefWelcome();
+  }
+  /* 링크를 타고 스토어에 들어오면 ?claim=TOKEN 을 즉시 action=claim 으로 보내
+     ① 이메일 인증 + ② 무료 열람권 1장 + ③ 자동 로그인을 끝내고 URL 에서 토큰을 지운다 */
+  function consumeClaimParam() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return false; }
+    var tok = sp.get("claim");
+    if (!tok) return false;
+    removeUrlParam("claim");
+    var lang = currentLang();
+    if (!hasApi()) { toast(x("service_pending", lang)); return true; }
+    apiPost("claim", { claim: tok, lang: lang }).then(function (data) {
+      if (data && data.token) setSession(data.token, data.member);
+      var l2 = currentLang();
+      var n = Number((state.member || {}).free_credits) || 0;
+      var msg = nfmt((data && data.already_claimed) ? cx("claim_already_toast", l2) : cx("claim_success_toast", l2), n);
+      toast(msg, 6500);
+      refreshAll();
+    }).catch(function (err) {
+      toast(cx("claim_error", currentLang()), 6500);
+      try { console.warn("korenart claim failed", err && err.code); } catch (e) {}
+    });
+    return true;
+  }
+
   /* ------------------------------------------------ boot */
   function refreshLang() {
     updateBannerText();
     mountNav();
     renderProductBox();
     refreshGates();
+    refreshInlineGates();
+    mountReaderShare(pathInfo());
   }
 
   function boot() {
@@ -1609,7 +1916,7 @@
     ensureOverlay();
     document.addEventListener("click", onClick);
     document.addEventListener("submit", function (e) {
-      var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form") : null;
+      var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form, [data-km-ref-form] form, #km-refwelcome-form") : null;
       if (f) { e.preventDefault(); doHeroSignup(f); }
     });
 
@@ -1618,16 +1925,29 @@
       return;
     }
     mountNav();
-    if (pi.type === "main") mountBanner();
+    if (pi.type === "main") { mountBanner(); mountRefWelcome(); }
     if (pi.type === "product") mountProduct();
     if (pi.type === "reader") bootReader(pi);
 
     document.addEventListener("km:member", function () {
       mountNav();
+      if (pi.type === "main") { updateBannerText(); mountRefWelcome(); }
       renderProductBox();
       refreshGates();
+      refreshInlineGates();
+      mountReaderShare(pi);
+      var rw = document.getElementById("km-refwelcome");
+      if (rw && isLoggedIn()) removeRefWelcome();
     });
     document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
+    /* monetize.js 인라인 게이트가 늦게 붙어도 1클릭 열람 버튼·공유를 자동 장식 */
+    try {
+      if (window.MutationObserver && document.body) {
+        var mo = new MutationObserver(function () { decorateInlineGates(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+    consumeClaimParam();
 
     /* 토큰은 있는데 캐시가 없으면 me로 복구 */
     if (state.token && !state.member && hasApi()) {
@@ -1643,10 +1963,14 @@
   window.KorenartMember = {
     openSignup: function (ctx) { openModal("signup", Object.assign({ ref: getRef() }, ctx || {})); },
     openCoupon: function (slug, ctx) { openModal("coupon", Object.assign({ slug: slug || "", lang: currentLang() }, ctx || {})); },
+    claimBook: claimBook,
+    doClaimBook: doClaimBook,
+    consumeClaim: consumeClaimParam,
     openFind: function (ctx) { openModal("find", Object.assign({ lang: currentLang() }, ctx || {})); },
     close: closeModal,
     mountGate: mountGate,
     refreshGates: refreshGates,
+    refreshAll: refreshAll,
     getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
     setSession: setSession,
     clearSession: clearSession,

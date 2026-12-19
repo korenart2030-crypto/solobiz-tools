@@ -186,3 +186,67 @@
   .kmhf__btn{min-height:46px;padding:9px 12px;font-size:13px}
   .kmhf__note{font-size:10.5px}
 }
+
+/* ============================================================
+   v5 (2026-12-19) — 원클릭 이메일 인증/열람 링크 · 표지 보고 1클릭 열람
+   상단 쿠폰 아이콘 제거 · 무료 열람권 준비 배너 · 3단계 안내 · 친구 초대 공유
+   ============================================================ */
+.km-banner--credit{background:linear-gradient(90deg,#7A4E0C 0%,#B58420 48%,#D9A93B 100%);border-bottom:2px solid #FFE9AE}
+.km-banner__credit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:var(--page,1120px);margin:0 auto;padding:12px 18px;text-align:center}
+.km-banner__credit .km-banner__t{color:#FFFDF4;font-size:15.5px;font-weight:900;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.km-banner__pick{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#FFF6DC;color:#5A4409;font-weight:900;text-decoration:none;font-size:14px;line-height:1}
+@media (max-width:640px){.km-banner__credit{padding:10px 12px}.km-banner__credit .km-banner__t{font-size:12.8px}}
+
+/* 추천 링크(?ref=CODE)로 들어온 친구에게 가장 먼저 보여 주는 1줄 폼 */
+.km-refwelcome{background:linear-gradient(180deg,#FFF1D6 0%,#FFE7B8 100%);border-top:2px solid #E8590C;border-bottom:2px solid #E8590C}
+.km-refwelcome__in{max-width:var(--page,1120px);margin:0 auto;padding:16px 18px 14px}
+.km-refwelcome__title{margin:0 0 10px;text-align:center;font-size:clamp(17px,2.4vw,22px);font-weight:900;line-height:1.35;letter-spacing:-.02em;color:#6B2E06;word-break:keep-all}
+.km-refwelcome__form .kmhf__input{border-color:#E8590C}
+.km-refwelcome__form .kmhf__btn{background:linear-gradient(180deg,#FF9A3D,#F07A12);border-color:#C95F00;color:#fff;box-shadow:0 2px 0 #A54E00}
+.km-refwelcome__form .kmhf__note{color:#7A4E0C}
+@media (max-width:640px){.km-refwelcome__in{padding:12px 12px 10px}.km-refwelcome__title{font-size:15px}}
+
+/* 가입 직후 3단계 친절 안내 */
+.km-steps{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.km-step{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid #D9C99B;border-radius:13px;background:#FFF9E8}
+.km-step__n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#12574A;color:#FFF8E7;font-weight:900;font-size:13px;line-height:1}
+.km-step__t{font-size:14px;line-height:1.55;font-weight:800;color:#1F2A22;word-break:keep-all}
+.km-step-note{margin-top:4px;text-align:center}
+.km-sent-alert{margin-bottom:10px}
+.km-done-share{margin:8px 0 4px}
+.km-signup-hint{margin:2px 0 8px;color:#3F5A4C;font-weight:700}
+@media (max-width:640px){.km-step{padding:9px 10px;gap:8px}.km-step__t{font-size:13px}}
+
+/* 바이럴 공유 세트 (카톡·LINE·WhatsApp·X·링크 복사) */
+.km-vshare{margin:10px 0 8px;padding:10px 12px;border:1.5px solid #E7C99A;border-radius:13px;background:#FFF8E6}
+.km-vshare--compact{margin:8px 0 4px;padding:8px 8px;background:rgba(255,248,230,.72)}
+.km-vshare__title{margin:0 0 8px;font-size:12.6px;font-weight:900;line-height:1.45;color:#7A4E0C;text-align:center;word-break:keep-all}
+.km-vshare__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.km-vshare .km-share__btn{font-size:12.4px;padding:8px 12px;border-radius:999px;font-weight:900;text-decoration:none}
+.km-share__btn--wa{background:#25D366;color:#fff;border-color:#1DAA53}
+.km-share__btn--wa:hover{background:#1DA851;color:#fff;border-color:#188F45}
+.km-share__btn--x{background:#141A24;color:#fff;border-color:#141A24}
+.km-share__btn--x:hover{background:#000;color:#fff;border-color:#000}
+.km-share__btn--copy{background:#FFFDF6;color:#12574A;border-color:#12574A}
+.km-share__btn--copy:hover{background:#E6EFEA;color:#0B3F35;border-color:#0B3F35}
+#mz-gate-invite-share .km-vshare{border:0;background:transparent;padding:4px 0 0;margin:4px 0 0}
+#mz-gate-invite-share .km-vshare__btns{justify-content:center}
+
+/* 1클릭 무료 열람 버튼 */
+.km-claim-big{font-size:15.5px;padding:14px 16px;border-radius:14px;box-shadow:0 3px 0 #0B3F35,0 10px 22px -14px rgba(18,87,74,.7);line-height:1.35}
+.km-claim-big:active{transform:translateY(1px);box-shadow:0 1px 0 #0B3F35}
+.km-gate__ready{margin:0 0 10px;padding:9px 10px;border:1px solid #E7C99A;border-radius:10px;background:#FFF5DE;color:#7A4E0C;font-weight:800;font-size:12.4px;line-height:1.5}
+.km-claim-inline{margin:10px 0 2px !important;font-size:14px !important}
+.km-inline-share{margin-top:8px}
+.km-claim-notice{border-color:#BFD9CF;background:#E7F8F0}
+
+/* 회원 페이지 — 무료 열람권 준비 배너 카드 · 레거시 쿠폰 접기 */
+.km-credit-banner{margin:4px 0 10px;padding:10px 12px;border:1.5px solid #E7C99A;border-radius:12px;background:#FFF5DE;color:#7A4E0C;font-size:13px;font-weight:800;line-height:1.55}
+.km-legacy{margin:16px 0 6px;padding:10px 12px;border:1px solid #E2DAC7;border-radius:12px;background:#FBF8F0}
+.km-legacy>summary{cursor:pointer;font-size:12.4px;font-weight:800;color:#6B6558}
+.km-legacy[open]>summary{margin-bottom:6px;color:#3A3A32}
+
+/* 무료 책·열람권으로 연 책 리더 하단 친구 초대 공유 블록 */
+.km-share-end{max-width:720px;margin:22px auto 16px;padding:16px 14px;border:1.5px solid #E7C99A;border-radius:16px;background:#FFF8E6;text-align:center}
+.km-share-end__t{margin:0 0 10px;font-size:15px;font-weight:900;line-height:1.4;color:#6B4A0B;word-break:keep-all}
+.km-share-end .km-vshare{margin:0;border:0;background:transparent;padding:0}
