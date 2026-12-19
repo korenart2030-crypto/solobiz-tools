@@ -1880,6 +1880,15 @@
    "en": null,
    "ja": "https://solobiztools.booth.pm/",
    "zh": null
+  },
+  "tw-miracle-healer-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": "https://payhip.com/KorenartTools"
   }
  },
  "reads": {
@@ -3441,6 +3450,14 @@
    "url": "https://solobiztools.booth.pm/",
    "store": "https://korenart.kr/store/p/ja/jp-original-sage-exile.html",
    "price": "¥300",
+   "in_store": true
+  },
+  "tw-miracle-healer-zh": {
+   "slug": "tw-miracle-healer-zh",
+   "lang": "zh",
+   "url": "https://payhip.com/KorenartTools",
+   "store": "https://korenart.kr/store/p/zh/tw-miracle-healer-zh.html",
+   "price": "US$1.99",
    "in_store": true
   }
  }
