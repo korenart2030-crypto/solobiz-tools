@@ -200,6 +200,7 @@ window.MONETIZE = {
       "shadowbank": [{ label: "婚約破棄 ライトノベル", q: "婚約破棄 ライトノベル" }, { label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "レザー ノートカバー", q: "レザー ノートカバー" }, { label: "電卓 12桁", q: "電卓 12桁" }],
       "zaibatsu": [{ label: "運転手 文庫本", q: "運転手 文庫本" }, { label: "レザー ノートカバー", q: "レザー ノートカバー" }, { label: "電卓 12桁", q: "電卓 12桁" }, { label: "折りたたみ傘", q: "折りたたみ傘" }],
       "dragonknight": [{ label: "ファンタジー文庫本", q: "ファンタジー 文庫本" }, { label: "レザー ノートカバー", q: "レザー ノートカバー" }, { label: "LED ランタン", q: "LED ランタン" }, { label: "アウトドア ナイフ", q: "アウトドア ナイフ" }],
+      "ryotei": [{ label: "板前 小説", q: "板前 小説" }, { label: "和食 料理本", q: "和食 料理本" }, { label: "出汁パック", q: "出汁パック" }, { label: "和包丁", q: "和包丁" }],
       "default": [{ label: "電卓 12桁", q: "電卓 12桁" }, { label: "ワイヤレスマウス", q: "ワイヤレス マウス" }, { label: "USB-C充電器", q: "USB-C 充電器" }, { label: "モバイルバッテリー", q: "モバイルバッテリー" }]
     },
     /* 중국어권은 Amazon.com(영어 검색어가 결과가 정확) — 라벨은 중국어 */
@@ -289,6 +290,7 @@ window.MONETIZE = {
     { topic: "shadowbank", re: "^jp-shadow-bank-heiress$" },
     { topic: "zaibatsu", re: "^jp-driver-hidden-zaibatsu$" },
     { topic: "dragonknight", re: "^jp-porter-dragon-knight$" },
+    { topic: "ryotei", re: "^jp-banished-head-chef-ryotei$" },
     { topic: "reborn",     re: "^tw-reborn-heiress-zh$" },
     { topic: "hiddenheir", re: "^tw-hidden-heir-board-zh$" },
     { topic: "healer",     re: "^tw-miracle-healer-zh$" },

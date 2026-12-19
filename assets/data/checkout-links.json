@@ -2051,6 +2051,15 @@
    "en": "https://payhip.com/KorenartTools",
    "ja": null,
    "zh": null
+  },
+  "jp-banished-head-chef-ryotei": {
+   "littly": null,
+   "payhip": null,
+   "booth": "https://solobiztools.booth.pm/",
+   "ko": null,
+   "en": null,
+   "ja": "https://solobiztools.booth.pm/",
+   "zh": null
   }
  },
  "reads": {
@@ -3764,6 +3773,14 @@
    "url": "https://payhip.com/KorenartTools",
    "store": "https://korenart.kr/store/p/en/us-forgotten-veteran-tech-founder.html",
    "price": "US$1.99",
+   "in_store": true
+  },
+  "jp-banished-head-chef-ryotei": {
+   "slug": "jp-banished-head-chef-ryotei",
+   "lang": "ja",
+   "url": "https://solobiztools.booth.pm/",
+   "store": "https://korenart.kr/store/p/ja/jp-banished-head-chef-ryotei.html",
+   "price": "¥300",
    "in_store": true
   }
  }
