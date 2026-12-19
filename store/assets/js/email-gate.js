@@ -198,7 +198,7 @@
       ko: {"t": "2027 컴퓨터활용능력 1급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 반영한 핵심총정리 62쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "", "n": "₩4,900", "d": "", "u": "https://korenart.kr/store/p/ko/cert-comhal-1.html", "b": "https://litt.ly/solobiztools/sale/qnFxE2W"},
     },
     'Free-TOEIC-2027-CBT15': {
-      ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 실전 모의고사 세트", "s": "패러프레이징 100선 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 실전 모의고사 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
+      ko: {"t": "2027 TOEIC 850+ 실전 핵심총정리 + 듣기 MP3 & 실전 모의고사 세트", "s": "도표·도해 200개 + 패러프레이징 100쌍 + 하프테스트 100문항(LC 50·RC 50) + 원어민 MP3 31개 + 60분 실전 모의고사 100문항", "w": "정가 ₩19,000", "n": "₩4,900", "d": "74", "u": "https://korenart.kr/store/p/ko/toeic-850.html", "b": "https://litt.ly/solobiztools/sale/8kpDVrF"},
     },
     'Free-NCS-2027-CBT15': {
       ko: {"t": "2027 NCS 직업기초능력(의사소통·수리·문제해결) 실전 핵심총정리 + 실전 모의고사 60문항", "s": "의사소통·수리·문제해결 3영역 60문항·60분 실전 모의고사 + 5초 공식 30 + 문항별 해설", "w": "정가 ₩18,000", "n": "₩4,900", "d": "73", "u": "https://korenart.kr/store/p/ko/ncs-core.html", "b": "https://litt.ly/solobiztools/sale/tbobJ4V"},

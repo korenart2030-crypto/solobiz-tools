@@ -401,7 +401,7 @@
       items: [
         { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "깡통전세 계산기 + 임차권등기명령·내용증명 생성기 — 계약 전 20분으로 보증금을 지킵니다", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
         { slug: "ko/kr-yearend-tax", cover: "kr-yearend-tax-card.webp", t: "2027 연말정산·종합소득세·13월의 월급 절세 마스터 키트", s: "환급액 시뮬레이터 + 공제 50선 체크리스트 — 같은 연봉 148만원 vs 0원의 차이", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
-        { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "패러프레이징 100선 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
+        { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "도표·도해 200개 · 패러프레이징 100쌍 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
       ] },
     en: { h: "🔥 The Top 3 Most-Wanted Right Now",
       small: "The first three to sell — tap a cover to see inside previews.",
