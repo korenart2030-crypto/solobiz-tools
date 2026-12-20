@@ -205,7 +205,7 @@
       ko: {"t": "2027 소방설비기사(전기분야) 필기 핵심총정리 + 실전 모의고사 80문항", "s": "4과목 80문항·120분·4지선다를 과락(과목 8문항·평균 48문항) 기준 그대로 담은 핵심총정리 56쪽 + NFTC 수치 40 + 실전 모의고사 80문항 세트", "w": "정가 ₩14,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/cert-fire-elec.html", "b": "https://litt.ly/solobiztools/sale/QaYkciK"},
     },
     'Free-Baking-2027-CBT15': {
-      ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 핵심총정리 57쪽 + 3배법·4배법·비용적 계산 패턴 24 + 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
+      ko: {"t": "2027 제빵기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "「빵류 재료, 제조 및 위생관리」 단일 과목 60문항·60분, 합격선 36문항(60점)·과락 없음 구조 그대로 담은 정식 교재급 핵심총정리 41화면(도표·도해 214개·저장형 체크리스트 42박스 248항목·계산·공식 카드 57개·핵심 카드 41개·전체 목차 41링크·60문항 해설) + 3배법·4배법·비용적 계산 패턴 24 + 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-baking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/7lYoJiU"},
     },
     'Free-HazmatInd-2027-CBT15': {
       ko: {"t": "2027 위험물산업기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "3과목 60문항·90분 시험을 과목당 40퍼센트 과락(8문항)으로 자동 판정하는 핵심총정리 64쪽 + 큰글씨판 133쪽 + 반응형 HTML 책 뷰어 + EPUB 3.0 + 실전 모의고사 60문항 세트 (PC·태블릿·모바일 반응형 최적화)", "w": "정가 ₩14,000", "n": "₩4,900", "d": "65", "u": "https://korenart.kr/store/p/ko/cert-hazmat-ind-eng.html", "b": "https://litt.ly/solobiztools/sale/MjaSUWj"},
