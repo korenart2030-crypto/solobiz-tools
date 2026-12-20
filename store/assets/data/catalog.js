@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 264종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 266종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 264종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 266종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 264종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 266종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "264 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "266 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 264 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 266 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (264 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (266 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全264点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全266点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体264点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体266点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体264点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体266点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 264 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 266 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 264 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 266 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 264 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 266 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -24769,6 +24769,427 @@ window.STORE = {
     "big_jp": "assets/covers/tw-realtor-zh-zh.webp",
     "cn": "assets/covers/tw-realtor-zh-zh-card.webp",
     "big_cn": "assets/covers/tw-realtor-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-realestate2-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 공인중개사 2차 한권 완전 정복 정식 교재",
+    "en": "2027 Certified Real Estate Agent Exam Level 2 — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・公認仲介士 2次 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國公認仲介士 2次 一冊完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 454쪽 (100화면) · 2027 공인중개사 2차 100화면 정식 교재 · 공인중개사법령 및 중개실무 · 부동산공법(국토계획법·도시개발법·도시정비법·건축법·주택법·농지법) · 부동산공시법령 및 관련 세법(공간정보법·등기법·취득세·재산세·종합부동산세·양도소득세) · 고난도·개정 포인트·빈출 판례 60선 · 실전 100제·해설 100 · 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · 표 78개 · 전체 목차 100링크 · 부록 A~G",
+    "en": "Approx. 454 pages (100 screens) · 2027 Certified Real Estate Agent Level 2 textbook (Korean edition) · Brokerage Act & Practice · Public Real Estate Law · Cadastral & Registration Law · Acquisition, Property, Comprehensive Real Estate and Capital Gains Tax · 60 high-difficulty cases · 100 practice questions with solutions · 370 SVG figures · 99 saved checklists (604 items) · 8 formula cards · 20 comparison cards · 100 key cards · 78 tables · 100-link contents · Appendices A–G",
+    "jp": "約 454 ページ (100 画面) · 2027 韓国・公認仲介士 2次 正規教材（韓国語版） · 公認仲介士法令及び仲介実務 · 不動産公法 · 不動産公示法令及び関連税法 · 高難度・頻出判例 60 選 · 実戦 100 題・解説 100 · 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 8 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 78 点 · 全体目次 100 リンク · 付録 A〜G",
+    "cn": "約 454 頁 (100 畫面) · 2027 韓國公認仲介士 2次 正規教材（韓文版） · 公認仲介士法令及仲介實務 · 不動產公法 · 不動產公示法令及相關稅法 · 高難度·高頻判例 60 選 · 實戰 100 題·解析 100 · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 78 個 · 完整目錄 100 連結 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "공인중개사 2차는 법령의 숫자와 개정 포인트에서 절반이 갈립니다 — 3과목 68화면과 판례 60선·실전 100제를 100화면·도해 370개로 정리하는 정식 교재.",
+    "en": "Half of the Real Estate Agent Level 2 exam is decided by numbers in statutes and recent amendments — 68 teaching screens plus 60 cases and 100 practice questions, across 100 screens and 370 figures.",
+    "jp": "公認仲介士 2次は法令の数字と改正ポイントで半分が決まる — 3科目68画面と判例60選・実戦100題を100画面・図解370点で整理する正規教材。",
+    "cn": "公認仲介士 2次有一半勝負在法令數字與改正重點 — 3 科目 68 畫面與判例 60 選·實戰 100 題以 100 畫面·圖解 370 張整理的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 454쪽 (100화면) — 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · 표 78개 · 전체 목차 100링크 · 고난도·빈출 판례 60선 · 실전 100제·해설 100 · 부록 A~G",
+     "3과목 68화면 — 공인중개사법령 및 중개실무(01~20) · 부동산공법(21~48) · 부동산공시법령 및 부동산 관련 세법(49~68)",
+     "고난도·개정 포인트·다빈출 판례 60선(c01~c60) — 질문 → 정답/핵심 → 팁의 3칸 카드",
+     "실전 100제(Q01~Q100) — 5지선다, 중개사법 34·부동산공법 34·공시세법 32문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
+     "웹 리더 — korenart.kr/read/cert-realestate2-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 454 pages (100 screens) — 370 SVG figures · 99 saved checklists (604 items) · 8 formula cards · 20 comparison cards · 100 key cards · 78 tables · 100-link contents · 60 cases · 100 practice questions with solutions · Appendices A–G",
+     "Three subjects in 68 screens — Brokerage Act & Practice (01–20) · Public Real Estate Law (21–48) · Cadastral, Registration & Tax Law (49–68)",
+     "60 High-Difficulty Cases (c01–c60) — question, answer and tip cards",
+     "100 practice questions (Q01–Q100), 5-choice, with 100 solutions (A01–A100)",
+     "Web reader — korenart.kr/read/cert-realestate2-kr · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 454 ページ (100 画面) — 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 8 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 78 点 · 全体目次 100 リンク · 判例 60 選 · 実戦 100 題・解説 100 · 付録 A〜G",
+     "3科目68画面 — 公認仲介士法令及び仲介実務（01〜20） · 不動産公法（21〜48） · 不動産公示法令及び関連税法（49〜68）",
+     "高難度・頻出判例 60 選（c01〜c60） — 質問 → 正解/核心 → ヒントの3枠カード",
+     "実戦 100 題（Q01〜Q100） — 5肢択一、解説 100（A01〜A100）、正解 ①〜⑤ 各20問",
+     "ウェブリーダー — korenart.kr/read/cert-realestate2-kr · 先頭20%無料 · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 454 頁 (100 畫面) — 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 78 個 · 完整目錄 100 連結 · 判例 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "3 科目 68 畫面 — 公認仲介士法令及仲介實務（01〜20） · 不動產公法（21〜48） · 不動產公示法令及相關稅法（49〜68）",
+     "高難度·高頻判例 60 選（c01〜c60） — 題目 → 正解/核心 → 提示三欄卡",
+     "實戰 100 題（Q01〜Q100） — 5 選 1、解析 100（A01〜A100）、正解 ①〜⑤ 各 20 題",
+     "網頁閱讀器 — korenart.kr/read/cert-realestate2-kr · 前 20% 免費 · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 454,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 454쪽)",
+    "en": "Web reader, 100 screens (approx. 454 pages)",
+    "jp": "ウェブリーダー100画面（約454ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 454 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "공인중개사 2차",
+     "공인중개사 2차 시험",
+     "중개사법령",
+     "부동산공법",
+     "공시세법"
+    ],
+    "en": [
+     "Certified Real Estate Agent Level 2",
+     "Korean realtor exam"
+    ],
+    "jp": [
+     "公認仲介士 2次",
+     "공인중개사 2차"
+    ],
+    "cn": [
+     "公認仲介士 2次",
+     "공인중개사 2차"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 공인중개사 2차 3과목 120문항을 100화면에 담고, 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · 고난도·빈출 판례 60선 · 실전 100제·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Certified Real Estate Agent Level 2 exam (3 subjects, 120 questions) in 100 screens: 370 figures, 99 saved checklists (604 items), 8 formula cards, 20 comparison cards, 100 key cards, 60 cases, 100 practice questions with solutions and Appendices A–G.",
+    "jp": "2027 公認仲介士 2次の3科目120問を100画面に。図解370点、保存チェックリスト99ボックス（604項目）、計算・公式カード8点、比較カード20点、要点カード100枚、判例60選、実戦100題・解説100、付録A〜Gで整理。",
+    "cn": "將 2027 公認仲介士 2次 3 科目 120 題收錄於 100 畫面：圖表·圖解 370 張、儲存型檢核表 99 盒（604 項）、計算·公式卡 8 張、比較卡 20 張、重點卡 100 張、判例 60 選、實戰 100 題·解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 제38회 공인중개사 2차를 준비하며 3과목을 한 권으로 정리하고, 판례 60선과 실전 100제로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Real Estate Agent Level 2 exam who want all three subjects in one volume, finished with 60 cases and 100 practice questions.",
+    "jp": "2027年度の公認仲介士 2次に向けて3科目を一冊で整理し、判例60選と実戦100題で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年公認仲介士 2次、想把 3 科目整理於一冊並以判例 60 選與實戰 100 題總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "공인중개사 2차",
+     "약 454쪽 (100화면)",
+     "도표·도해 370개",
+     "판례 60선",
+     "실전 100제",
+     "부록 A~G"
+    ],
+    "en": [
+     "Real Estate Agent Level 2",
+     "Approx. 454 pages (100 screens)",
+     "370 SVG figures",
+     "60 cases",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "公認仲介士 2次",
+     "約 454 ページ (100 画面)",
+     "図解 370 点",
+     "判例 60 選",
+     "実戦 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "公認仲介士 2次",
+     "約 454 頁 (100 畫面)",
+     "圖表·圖解 370 張",
+     "判例 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 공인중개사 2차 한권 완전 정복 정식 교재 | 100화면 · 도표 370개 · 실전 100제",
+    "en": "2027 Certified Real Estate Agent Exam Level 2 — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・公認仲介士 2次 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國公認仲介士 2次 一冊完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 454쪽 (100화면) · 공인중개사법령 및 중개실무 · 부동산공법 · 부동산공시법령 및 관련 세법 · 고난도·빈출 판례 60선 · 실전 100제·해설 100 · 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 454 pages (100 screens) · 370 SVG figures · 99 saved checklists (604 items) · 60 cases · 100 practice questions with solutions · Appendices A–G · ₩4,900.",
+    "jp": "約 454 ページ (100 画面) · 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 判例 60 選 · 実戦 100 題 · 付録 A〜G · ₩4,900.",
+    "cn": "約 454 頁 (100 畫面) · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 判例 60 選 · 實戰 100 題 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-realestate2-kr-ko-card.webp",
+    "big_kr": "assets/covers/cert-realestate2-kr-ko.webp",
+    "en": "assets/covers/cert-realestate2-kr-ko-card.webp",
+    "big_en": "assets/covers/cert-realestate2-kr-ko.webp",
+    "jp": "assets/covers/cert-realestate2-kr-ko-card.webp",
+    "big_jp": "assets/covers/cert-realestate2-kr-ko.webp",
+    "cn": "assets/covers/cert-realestate2-kr-ko-card.webp",
+    "big_cn": "assets/covers/cert-realestate2-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "fp2-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027년판 FP기능사 2급·AFP 완전 합격 정통 텍스트＆실전 모의 100문 (일본어판)",
+    "en": "2027 FP Skills Test Level 2 / AFP Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027年版 FP技能士2級・AFP 完全合格 正統テキスト＆実戦模擬100問",
+    "cn": "2027年版 FP技能士2級・AFP 完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "sub": {
+    "kr": "約 178 ページ (100 画面) · 2027年版 FP技能士2級・AFP 完全合格 正統テキスト＆実戦模擬100問 · 라이프플래닝·리스크관리·금융자산운용·택스플래닝·부동산·상속·사업승계 6분야 · 図解325点 · 保存チェックリスト100ボックス(527項目) · 計算・公式カード58点 · 表71点 · 要点カード101点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G",
+    "en": "Approx. 178 pages (100 screens) · 2027 FP Skills Test Level 2 / AFP textbook (Japanese edition) · six fields: life planning, risk management, financial assets, tax planning, real estate, inheritance & business succession · 325 SVG figures · 100 saved checklists (527 items) · 58 formula cards · 71 tables · 101 key cards · 100 mock questions · 100 detailed solutions · 60 core formulas · Appendices A–G",
+    "jp": "約 178 ページ (100 画面) · 2027年版 FP技能士2級・AFP 完全合格 正統テキスト＆実戦模擬100問 · ライフプランニングと資金計画・リスク管理・金融資産運用・タックスプランニング・不動産・相続・事業承継の6分野 · 図解325点 · 保存チェックリスト100ボックス(527項目) · 計算・公式カード58点 · 表71点 · 要点カード101点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G",
+    "cn": "約 178 頁 (100 畫面) · 2027年版 FP技能士2級・AFP 完全合格 正統教材＆實戰模擬100問（日文版） · 六大分野 · 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 計算·公式卡 58 點 · 表 71 點 · 要點卡 101 枚 · 完整目錄 100 連結 · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "FP技能士2급은 '6분야의 토대'와 '계산의 유형'으로 합격합니다 — 100화면·도해 325점 정식 교재.",
+    "en": "FP Level 2 is passed on the foundation of six fields and the shape of its calculations — 100 screens and 325 figures.",
+    "jp": "FP技能士2級は「6分野の土台」と「計算の型」で受かる — 100画面・図解325点の正規教材。",
+    "cn": "FP技能士2級靠「6 大分野的基礎」與「計算的題型」合格 — 100 畫面·圖解 325 點正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 178 ページ (100 画面) — 図解325点 · 保存チェックリスト100ボックス(527項目) · 計算・公式カード58点 · 表71点 · 要点カード101点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G",
+     "6分野 — ライフプランニングと資金計画 · リスク管理 · 金融資産運用 · タックスプランニング · 不動産 · 相続・事業承継",
+     "実戦模擬100問（4択）— 6分野均等（各17問・不動産/相続は各16問）、正解 ①〜④ 各25問、詳細解説100（正解の理由・ひっかけポイント・根拠画面）",
+     "核心計算公式・税率・特例60選（C01〜C60）— 6つの係数から相続税・贈与税・事業承継まで",
+     "ウェブリーダー — korenart.kr/read/fp2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 178 pages (100 screens) — 325 SVG figures · 100 saved checklists (527 items) · 58 formula cards · 71 tables · 101 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core formulas · Appendices A–G",
+     "Six fields — Life planning & funding · Risk management · Financial asset management · Tax planning · Real estate · Inheritance & business succession",
+     "100 mock questions (4-choice) with 100 detailed solutions — answer, reason, trap point and source screen; answers ①–④, 25 each",
+     "60 Core Calculation Formulas, Rates & Special Rules (C01–C60)",
+     "Web reader — korenart.kr/read/fp2-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 178 ページ (100 画面) — 図解325点 · 保存チェックリスト100ボックス(527項目) · 計算・公式カード58点 · 表71点 · 要点カード101点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G",
+     "6分野 — ライフプランニングと資金計画 · リスク管理 · 金融資産運用 · タックスプランニング · 不動産 · 相続・事業承継",
+     "実戦模擬100問（4択）— 6分野均等（各17問・不動産/相続は各16問）、正解 ①〜④ 各25問、詳細解説100（正解の理由・ひっかけポイント・根拠画面）",
+     "核心計算公式・税率・特例60選（C01〜C60）— 6つの係数から相続税・贈与税・事業承継まで",
+     "ウェブリーダー — korenart.kr/read/fp2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 178 頁 (100 畫面) — 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 計算·公式卡 58 點 · 表 71 點 · 要點卡 101 枚 · 完整目錄 100 連結 · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G",
+     "六大分野 — 生涯規劃與資金計劃 · 風險管理 · 金融資產運用 · 稅務規劃 · 不動產 · 繼承·事業傳承",
+     "實戰模擬 100 問（4 選 1）— 六分野均等、正解 ①〜④ 各 25 問、詳細解析 100",
+     "核心計算公式·稅率·特例 60 選（C01〜C60）",
+     "網頁閱讀器 — korenart.kr/read/fp2-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 178,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "ウェブリーダー100画面（約178ページ）",
+    "en": "Web reader, 100 screens (approx. 178 pages)",
+    "jp": "ウェブリーダー100画面（約178ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 178 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "FP技能士 2급",
+     "AFP",
+     "FP2급"
+    ],
+    "en": [
+     "FP Skills Test Level 2",
+     "AFP",
+     "Japanese financial planner"
+    ],
+    "jp": [
+     "FP技能士2級",
+     "AFP",
+     "FP2級",
+     "FP技能士 過去問"
+    ],
+    "cn": [
+     "FP技能士2級",
+     "AFP"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027년판 FP技能士2급·AFP 시험의 6분야를 100화면에 담고, 도해 325점 · 저장 체크리스트 100박스(527항목) · 계산·공식 카드 58점 · 표 71점 · 핵심 카드 101점 · 실전 모의 100문 · 상세 해설 100 · 핵심 계산공식·세율·특례 60선 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 FP Skills Test Level 2 / AFP exam in 100 screens: six fields, 325 figures, 100 saved checklists (527 items), 58 formula cards, 71 tables, 101 key cards, 100 mock questions with 100 detailed solutions, 60 core formulas and Appendices A–G.",
+    "jp": "2027年版 FP技能士2級・AFP試験の6分野を100画面に。図解325点、保存チェックリスト100ボックス（527項目）、計算・公式カード58点、表71点、要点カード101点、実戦模擬100問、詳細解説100、核心計算公式・税率・特例60選、付録A〜Gで整理しました。",
+    "cn": "將 2027 年版 FP技能士2級·AFP 考試六大分野收錄於 100 畫面：圖解 325 點、儲存型檢核表 100 盒（527 項）、計算·公式卡 58 點、表 71 點、要點卡 101 枚、實戰模擬 100 問、詳細解析 100、核心計算公式·稅率·特例 60 選、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년 FP技能士 2급·AFP 시험을 준비하며 6분야를 체계적으로 정리하고, 실전 모의 100문과 핵심 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the FP Skills Test Level 2 / AFP exam who want six fields organised screen by screen, finished with 100 mock questions and 60 core formulas.",
+    "jp": "2027年度のFP技能士2級・AFP試験に向けて6分野を体系的に整理したい受験生、実戦模擬100問と核心60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年 FP技能士2級·AFP 考試、想系統整理六大分野並以實戰模擬 100 問與核心 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "FP技能士2급",
+     "AFP",
+     "約 178 ページ (100 画面)",
+     "図解 325 点",
+     "実戦模擬 100 問",
+     "核心公式・特例 60 選",
+     "付録 A〜G"
+    ],
+    "en": [
+     "FP Skills Test Level 2",
+     "AFP",
+     "Approx. 178 pages (100 screens)",
+     "325 SVG figures",
+     "100 mock questions",
+     "60 core formulas",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "FP技能士2級",
+     "AFP",
+     "約 178 ページ (100 画面)",
+     "図解 325 点",
+     "実戦模擬 100 問",
+     "核心計算公式・税率・特例 60 選",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "FP技能士2級",
+     "AFP",
+     "約 178 頁 (100 畫面)",
+     "圖解 325 點",
+     "實戰模擬 100 問",
+     "核心計算公式·稅率·特例 60 選",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027年版 FP技能士2級・AFP 完全合格 正統テキスト＆実戦模擬100問（日本語版）",
+    "en": "2027 FP Skills Test Level 2 / AFP Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027年版 FP技能士2級・AFP 完全合格 正統テキスト＆実戦模擬100問 | 100画面 · 図解325点 · 実戦模擬100問 · 核心60選",
+    "cn": "2027年版 FP技能士2級・AFP 完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "seoDesc": {
+    "kr": "約 178 ページ (100 画面) · 図解325点 · 保存チェックリスト100ボックス(527項目) · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G · ¥500.",
+    "en": "Approx. 178 pages (100 screens) · 325 SVG figures · 100 saved checklists (527 items) · 100 mock questions · 100 detailed solutions · 60 core formulas · Appendices A–G · ¥500.",
+    "jp": "約 178 ページ (100 画面) · ライフプランニングと資金計画・リスク管理・金融資産運用・タックスプランニング・不動産・相続・事業承継の6分野 · 図解325点 · 保存チェックリスト100ボックス(527項目) · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G · ¥500.",
+    "cn": "約 178 頁 (100 畫面) · 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/fp2-jp-ja-card.webp",
+    "big_kr": "assets/covers/fp2-jp-ja.webp",
+    "en": "assets/covers/fp2-jp-ja-card.webp",
+    "big_en": "assets/covers/fp2-jp-ja.webp",
+    "jp": "assets/covers/fp2-jp-ja-card.webp",
+    "big_jp": "assets/covers/fp2-jp-ja.webp",
+    "cn": "assets/covers/fp2-jp-ja-card.webp",
+    "big_cn": "assets/covers/fp2-jp-ja.webp"
    },
    "previews": {
     "kr": [],
