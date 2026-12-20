@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 281종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 282종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 281종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 282종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 281종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 282종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "281 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "282 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 281 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 282 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (281 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (282 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全281点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全282点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体281点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体282点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体281点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体282点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 281 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 282 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 281 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 282 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 281 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 282 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -28353,6 +28353,216 @@ window.STORE = {
     "big_jp": "assets/covers/nursing-rn-zh-zh.webp",
     "cn": "assets/covers/nursing-rn-zh-zh-card.webp",
     "big_cn": "assets/covers/nursing-rn-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "nursing-rn-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 일본 간호사 국가시험 완전공략 정식 교재（필수·일반·상황설정·실전 100문） (일본어판)",
+    "en": "2027 Japan Registered Nurse National Exam — Complete Mastery Textbook (Compulsory · General · Scenario-based · 100 Practice Questions) (Japanese edition)",
+    "jp": "2027 看護師国家試験 完全攻略 正統教材（必修・一般・状況設定・実戦100問）",
+    "cn": "2027 日本 看護師國家考試 完全攻略 正統教材（必修·一般·狀況設定·實戰 100 題）（日文版）"
+   },
+   "sub": {
+    "kr": "약 270페이지 (100화면) · 2027 看護師国家試験 정식 교재 · 출제기준 11과목(인체의 구조와 기능·질병의 성립과 회복의 촉진·건강지원과 사회보장제도·기초간호학·지역·재택간호론·성인간호학·노년간호학·소아간호학·모성간호학·정신간호학·간호의 통합과 실천) · 상황설정 문제 12유형 · 직전 필수·중요항목 60선(C01~C60) · 실전 모의 100문·해설 100 · 도표 303점 · 저장형 체크리스트 99박스(506항목) · 표 72개 · 계산 카드 21개 · 비교 카드 30개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 270 pages (100 screens) · 2027 Japan Registered Nurse National Exam textbook (Japanese edition) · 11 subjects of the official exam blueprint (Human Structure & Function · Disease & Recovery · Health Support & Social Security · Fundamentals of Nursing · Community & Home Nursing · Adult Nursing · Gerontological Nursing · Pediatric Nursing · Maternal Nursing · Psychiatric Nursing · Integrated Nursing Practice) · 12 scenario-based question types · 60 must-knows (C01–C60) · 100 practice questions with 100 explanations · 303 SVG figures · 99 saved checklists (506 items) · 72 tables · 21 calculation cards · 30 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 270 ページ (100 画面) · 2027 看護師国家試験 完全攻略 正統教材 · 出題基準11科目（人体の構造と機能・疾病の成り立ちと回復の促進・健康支援と社会保障制度・基礎看護学・地域・在宅看護論・成人看護学・老年看護学・小児看護学・母性看護学・精神看護学・看護の統合と実践）· 状況設定問題12類型 · 直前必修・重要項目60選（C01–C60）· 実戦模擬100問 · 詳細解説100 · 図解303点 · 保存チェックリスト99箱(506項目) · 表72枚 · 計算カード21枚 · 比較カード30枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 270 頁 (100 畫面) · 2027 日本 看護師國家考試 正統教材（日文版）· 出題基準11科目 · 狀況設定問題 12 題型 · 考前必修·重要項目 60 選（C01–C60）· 實戰模擬 100 題＋詳解 100 · 圖解 303 點 · 儲存型檢核表 99 盒(506 項) · 表 72 個 · 計算卡 21 張 · 比較卡 30 張 · 要點卡 100 張 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "일본 간호사 국가시험은 2027년 2월 14일(제116회), 240문·300점(필수 50문·일반 130문·상황설정 60문)으로 치르며 필수 40점 이상(80%)과 일반·상황설정 기준점 이상을 모두 넘어야 합격 — 도표 303점과 실전 100문·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Japan's Registered Nurse National Exam is held on 14 February 2027 (116th), with 240 questions worth 300 points (50 compulsory, 130 general, 60 scenario-based); you must score at least 40 (80%) on the compulsory section and reach the benchmark on the general plus scenario section — a 100-screen textbook with 303 figures and 100 practice questions with 100 explanations.",
+    "jp": "看護師国家試験は2027年2月14日（第116回）、240問・300点（必修50問・一般130問・状況設定60問）。必修40点以上（80%）と一般・状況設定の基準点以上の両方が合格 — 図解303点と実戦模擬100問・詳細解説100で100画面に整理した正規教材。",
+    "cn": "日本 看護師國家考試為 2027 年 2 月 14 日（第116回），共 240 題·300 分（必修 50 題·一般 130 題·狀況設定 60 題），須必修 40 分以上（80%）且一般與狀況設定達基準分 — 以圖解 303 點與實戰模擬 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 270페이지 (100화면) — 도표 303점 · 저장형 체크리스트 99박스(506항목) · 계산 카드 21개 · 비교 카드 30개 · 표 72개 · 핵심 카드 100개 · 전체 목차 100링크 · 실전 모의 100문 · 상세 해설 100 · 직전 필수·중요항목 60선 · 부록 A~G",
+     "PART 1 人体の構造と機能·疾病の成り立ちと回復の促進 (p5~p14) — 골격·근·순환·호흡·비뇨·신경·감각·내분비·혈액·세포손상과 염증·감염과 쇼크·약리 I–II",
+     "PART 2 健康支援と社会保障制度·基礎看護学 (p15~p24) — 보건통계·사회보장·의료보험·개호보험·법규 · 감염예방·바이탈·투약주사·무균창상·응급산소·간호과정과 기록·안전과 윤리 (무료 미리보기 끝 p18)",
+     "PART 3 成人看護学·老年看護学 (p25~p48) · PART 4 小児看護学·母性看護学 (p49~p56) · PART 5 精神看護学·地域·在宅看護論·看護の統合と実践 (p57~p62) · PART 6 状況設定問題 12類型 (p63~p68)",
+     "PART 7 直前必修·重要項目60選 (C01~C60, p69~p78) · PART 8 実戦模擬100問 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — korenart.kr/read/nursing-rn-jp · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 270 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 21 calculation cards · 30 comparison cards · 72 tables · 100 key cards · 100-link contents · 100 practice questions · 100 detailed explanations · 60 must-knows · Appendices A–G",
+     "Part 1 Human Structure & Function · Disease & Recovery (p5–p14) — Skeleton & muscles · Circulation · Respiration · Urinary · Nervous & sensory · Endocrine & blood · Cell injury & inflammation · Infection & shock · Pharmacology I–II",
+     "Part 2 Health Support & Social Security · Fundamentals of Nursing (p15–p24) — Health statistics · Social & medical insurance · Long-term care insurance & law · Infection control · Vital signs · Medication & injections · Asepsis & wounds · First aid & oxygen · Nursing process & records · Safety & ethics (free preview ends at p18)",
+     "Part 3 Adult & Gerontological Nursing (p25–p48) · Part 4 Pediatric & Maternal Nursing (p49–p56) · Part 5 Psychiatric · Community & Home Nursing · Integrated Practice (p57–p62) · Part 6 12 scenario-based question types (p63–p68)",
+     "Part 7 60 must-knows (C01–C60, p69–p78) · Part 8 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Web reader — korenart.kr/read/nursing-rn-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 270 ページ (100 画面) — 図解303点 · 保存チェックリスト99箱(506項目) · 計算カード21枚 · 比較カード30枚 · 表72枚 · 要点カード100枚 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 直前必修・重要項目60選 · 付録A〜G",
+     "PART 1 人体の構造と機能・疾病の成り立ちと回復の促進（p5〜p14）— 骨格・筋 · 循環 · 呼吸 · 泌尿 · 神経・感覚 · 内分泌・血液 · 細胞障害と炎症 · 感染とショック · 薬理学 I〜II",
+     "PART 2 健康支援と社会保障制度・基礎看護学（p15〜p24）— 保健統計 · 社会保障・医療保険 · 介護保険・法規 · 感染予防 · バイタルとアセスメント · 与薬・注射 · 無菌・褥瘡 · 救急・酸素 · 看護過程と記録 · 安全・倫理（無料プレビュー終了は p18）",
+     "PART 3 成人看護学・老年看護学（p25〜p48）· PART 4 小児看護学・母性看護学（p49〜p56）· PART 5 精神看護学・地域・在宅看護論・看護の統合と実践（p57〜p62）· PART 6 状況設定問題 12類型（p63〜p68）",
+     "PART 7 直前必修・重要項目60選（C01〜C60, p69〜p78）· PART 8 実戦模擬100問（Q01〜Q100, p79〜p88）· 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p99）· ウェブリーダー — korenart.kr/read/nursing-rn-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 270 頁 (100 畫面) — 圖解 303 點 · 儲存型檢核表 99 盒(506 項) · 計算卡 21 張 · 比較卡 30 張 · 表 72 個 · 要點卡 100 張 · 完整目錄 100 連結 · 實戰模擬 100 題 · 詳細解析 100 · 考前必修·重要項目 60 選 · 附錄 A〜G",
+     "PART 1 人體結構與功能·疾病的成立與恢復促進（p5~p14）— 骨骼·肌肉 · 循環 · 呼吸 · 泌尿 · 神經·感覺 · 內分泌·血液 · 細胞損傷與發炎 · 感染與休克 · 藥理學 I–II",
+     "PART 2 健康支援與社會保障制度·基礎護理學（p15~p24）— 保健統計 · 社會保障·醫療保險 · 介護保險·法規 · 感染預防 · 生命徵象 · 給藥·注射 · 無菌·壓瘡 · 急救·氧氣 · 護理過程與記錄 · 安全·倫理（免費試閱結束於 p18）",
+     "PART 3 成人護理學·老年護理學（p25~p48）· PART 4 小兒護理學·母性護理學（p49~p56）· PART 5 精神護理學·地域·在宅護理論·護理的統合與實踐（p57~p62）· PART 6 狀況設定問題 12 題型（p63~p68）",
+     "PART 7 考前必修·重要項目 60 選（C01~C60, p69~p78）· PART 8 實戰模擬 100 題（Q01~Q100, p79~p88）· 詳細解析 100（A01~A100, p89~p93）· 附錄 A〜G（p94~p99）· 網頁閱讀器 — korenart.kr/read/nursing-rn-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 270,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 270페이지)",
+    "en": "Web reader, 100 screens (approx. 270 pages)",
+    "jp": "ウェブリーダー100画面（約270ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 270 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "일본 간호사",
+     "간호사 국가시험",
+     "看護師国家試験",
+     "일본 간호사 국가시험"
+    ],
+    "en": [
+     "Japan nursing exam",
+     "Registered Nurse Japan",
+     "Japanese nursing national exam"
+    ],
+    "jp": [
+     "看護師国家試験",
+     "看護師国家試験 2027",
+     "第116回 看護師国家試験"
+    ],
+    "cn": [
+     "日本 看護師國家考試",
+     "看護師國家考試",
+     "看護師"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 看護師国家試験 출제기준 11과목을 100화면에 담고, 도표 303점 · 저장형 체크리스트 99박스(506항목) · 계산 카드 21개 · 비교 카드 30개 · 표 72개 · 핵심 카드 100개 · 상황설정 문제 12유형 · 직전 필수·중요항목 60선 · 실전 모의 100문·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All 11 subjects of the 2027 Japan Registered Nurse National Exam blueprint in 100 screens: 303 figures, 99 saved checklists (506 items), 21 calculation cards, 30 comparison cards, 72 tables, 100 key cards, 12 scenario-based question types, 60 must-knows, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027 看護師国家試験の出題基準11科目を100画面に。図解303点、保存チェックリスト99箱（506項目）、計算カード21枚、比較カード30枚、表72枚、要点カード100枚、状況設定問題12類型、直前必修・重要項目60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 日本 看護師國家考試出題基準 11 科目收錄於 100 畫面：圖解 303 點、儲存型檢核表 99 盒（506 項）、計算卡 21 張、比較卡 30 張、表 72 個、要點卡 100 張、狀況設定問題 12 題型、考前必修·重要項目 60 選、實戰模擬 100 題、詳細解析 100、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년(제116회) 看護師国家試験을 준비하며 출제기준 11과목 이론과 상황설정 문제 판독을 한 권으로 정리하고, 실전 100문과 해설 100으로 마무리 점검을 하려는 일본 간호사 수험생.",
+    "en": "Japanese nursing candidates preparing for the 2027 (116th) Registered Nurse National Exam who want all 11 blueprint subjects and scenario-based judgment in one volume, finished with 100 practice questions and 100 explanations.",
+    "jp": "2027年度（第116回）看護師国家試験に向けて出題基準11科目と状況設定問題の判読を一冊で整理し、実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年（第116回）日本 看護師國家考試、想以一冊整理出題基準 11 科目與狀況設定問題判讀，並以 100 題實戰與 100 題詳解總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "看護師国家試験 2027",
+     "약 270페이지 (100 画面)",
+     "도표 303점",
+     "직전 필수·중요항목 60선",
+     "실전 모의 100문",
+     "부록 A~G"
+    ],
+    "en": [
+     "Japan nursing exam 2027",
+     "Approx. 270 pages (100 screens)",
+     "303 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "看護師国家試験 2027",
+     "約 270 ページ (100 画面)",
+     "図解 303 点",
+     "直前必修・重要項目 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "看護師國家考試 2027",
+     "約 270 頁 (100 畫面)",
+     "圖解 303 點",
+     "考前必修·重要項目 60 選",
+     "實戰模擬 100 題",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 일본 간호사 국가시험 완전공략 정식 교재（필수·일반·상황설정·실전 100문）（일본어판）",
+    "en": "2027 Japan Registered Nurse National Exam — Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 看護師国家試験 完全攻略 正統教材（必修・一般・状況設定・実戦100問）| 100画面 · 図解303点 · 直前必修・重要項目60選 · 実戦模擬100問",
+    "cn": "2027 日本 看護師國家考試 完全攻略 正統教材（必修·一般·狀況設定·實戰 100 題）（日文版）"
+   },
+   "seoDesc": {
+    "kr": "약 270페이지 (100 画面) · 출제기준 11과목 · 상황설정 문제 12유형 · 직전 필수·중요항목 60선 · 실전 모의 100문＋해설 100 · 도표 303점 · 저장형 체크리스트 99박스(506항목) · 부록 A~G · ¥500.",
+    "en": "Approx. 270 pages (100 screens) · 11 blueprint subjects · 12 scenario-based question types · 60 must-knows · 100 practice questions with 100 explanations · 303 SVG figures · 99 saved checklists (506 items) · Appendices A–G · ¥500.",
+    "jp": "約 270 ページ (100 画面) · 出題基準11科目 · 状況設定問題12類型 · 直前必修・重要項目60選 · 実戦模擬100問·詳細解説100 · 図解303点 · 保存チェックリスト99箱(506項目) · 付録A〜G · ¥500.",
+    "cn": "約 270 頁 (100 畫面) · 出題基準 11 科目 · 狀況設定問題 12 題型 · 考前必修·重要項目 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 點 · 儲存型檢核表 99 盒（506 項） · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/nursing-rn-jp-ja-card.webp",
+    "big_kr": "assets/covers/nursing-rn-jp-ja.webp",
+    "en": "assets/covers/nursing-rn-jp-ja-card.webp",
+    "big_en": "assets/covers/nursing-rn-jp-ja.webp",
+    "jp": "assets/covers/nursing-rn-jp-ja-card.webp",
+    "big_jp": "assets/covers/nursing-rn-jp-ja.webp",
+    "cn": "assets/covers/nursing-rn-jp-ja-card.webp",
+    "big_cn": "assets/covers/nursing-rn-jp-ja.webp"
    },
    "previews": {
     "kr": [],
