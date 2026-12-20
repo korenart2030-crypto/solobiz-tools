@@ -1913,6 +1913,46 @@ body.mz-figzoom{overflow:hidden}
 })();
 </script>
 <!-- ============ 스니펫 끝 ============ -->
+<!-- 🎮 하던 게임 복귀 뱃지 (냥 큰판 올인 → 책 읽고 열람권 모아오기 후 돌아오기)
+     우측 가장자리 작은 정사각형/세로 뱃지(🎮 + 두 줄 텍스트) · ?return_game={id} 또는 localStorage knplay_return_game_v1 가 있을 때만 표시 · 은은한 반짝임 -->
+<style>
+.kn-return-badge{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:54px;min-height:54px;padding:8px 4px;border-radius:14px 0 0 14px;border:1.5px solid #FFC94F;border-right:0;
+  background:linear-gradient(135deg,#123329,#0E7C66);color:#FFF9E9;text-decoration:none;cursor:pointer;overflow:hidden;
+  box-shadow:-4px 6px 18px -6px rgba(16,50,43,.6);animation:knReturnPulse 2.6s ease-in-out infinite;box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang TC","Segoe UI",Roboto,sans-serif}
+.kn-return-badge.is-on{display:flex}
+.kn-return-badge__ico{font-size:17px;line-height:1;filter:drop-shadow(0 0 4px rgba(255,226,154,.8))}
+.kn-return-badge__txt{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:900;line-height:1.12;letter-spacing:.02em}
+.kn-return-badge__line{display:block;white-space:nowrap}
+.kn-return-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(255,226,154,.32) 45%,transparent 90%);transform:translateY(-120%);animation:knReturnSheen 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes knReturnPulse{0%,100%{box-shadow:-4px 6px 18px -6px rgba(16,50,43,.6)}50%{box-shadow:-4px 8px 24px -4px rgba(255,201,79,.75)}}
+@keyframes knReturnSheen{0%,55%{transform:translateY(-120%)}80%,100%{transform:translateY(120%)}}
+@media (prefers-reduced-motion: reduce){.kn-return-badge{animation:none}.kn-return-badge::after{animation:none;display:none}}
+@media (min-width:760px){.kn-return-badge{right:10px;border-radius:16px;border-right:1.5px solid #FFC94F;width:58px;padding:10px 6px}}
+</style>
+<a class="kn-return-badge" id="kn-return-badge" href="https://korenart.kr/play/" data-return-badge="1" aria-label="Return to your game">
+  <span class="kn-return-badge__ico" aria-hidden="true">🎮</span>
+  <span class="kn-return-badge__txt" aria-hidden="true"></span>
+</a>
+<script>
+(function(){
+  try{
+    var l=(document.documentElement.getAttribute('lang')||'ko').toLowerCase();
+    var lang=/^(ko|kr)/.test(l)?'ko':/^ja/.test(l)?'ja':/^zh/.test(l)?'zh':'en';
+    var TXT={ko:['하던','게임'],en:['Resume'],ja:['続き'],zh:['繼續']};
+    var q=new URLSearchParams(location.search);
+    var g=q.get('return_game')||q.get('returnGame')||'';
+    if(!g){try{var o=JSON.parse(localStorage.getItem('knplay_return_game_v1')||'null');if(o&&o.game)g=o.game;}catch(e){}}
+    if(!g||!/^[a-z0-9_]{2,24}$/.test(g))return;
+    var b=document.getElementById('kn-return-badge');
+    var t=b.querySelector('.kn-return-badge__txt'); var parts=TXT[lang]||TXT.ko;
+    for(var i=0;i<parts.length;i++){var sp=document.createElement('span');sp.className='kn-return-badge__line';sp.textContent=parts[i];t.appendChild(sp);}
+    b.href='https://korenart.kr/play/'+lang+'/?return_game='+encodeURIComponent(g);
+    b.classList.add('is-on');
+  }catch(e){}
+})();
+</script>
 </div>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221g" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261221g" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
