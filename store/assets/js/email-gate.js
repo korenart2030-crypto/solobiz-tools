@@ -163,7 +163,7 @@
       ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 직접 확인해 쓴 핵심총정리 43쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
     },
     'Free-Electrician-2027-CBT15': {
-      ko: {"t": "2027 전기기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 직접 확인해 쓴 핵심총정리 39쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
+      ko: {"t": "2027 전기기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 반영한 정식 교재급 핵심총정리 40화면(도표·도해 205개·저장형 체크리스트 41박스 252항목·계산·공식 카드 107개·핵심 카드 41개·전체 목차 40링크·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
     },
     'Free-ElectricalEngineer-2027-CBT15': {
       ko: {"t": "2027 전기기사 필기 핵심총정리 + 실전 모의고사 100문항", "s": "총 51쪽 · 2027 출제기준 5과목 20문항씩 100문항·150분과 KEC 2026. 1. 5. 시행본, 과목 40점 과락 판정을 그대로 따른 정식 교재급 핵심총정리(도표·도해 209개·저장형 체크리스트 45박스·계산 카드 44개) + 설치 없이 폰에서 풀리는 실전 모의고사 100문항 세트", "w": "정가 ₩16,000", "n": "₩4,900", "d": "69", "u": "https://korenart.kr/store/p/ko/cert-electrical-engineer.html", "b": "https://litt.ly/solobiztools/sale/cKfqR1l"},
