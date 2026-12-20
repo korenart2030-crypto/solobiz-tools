@@ -175,3 +175,22 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
 #catalogGrid .card__title,.catshow__grid .card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 #catalogGrid .card__sub,.catshow__grid .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
 #catalogGrid .card__foot,.catshow__grid .card__foot{margin-top:auto}
+
+/* ===== 2026-12-21 UX 대정리 — 상단 3항목 바로가기 + 이용 안내 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터) ===== */
+.subbar__nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;width:100%}
+.subbar__item{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#F7F3E6 !important;text-decoration:none;font-size:12.6px;font-weight:800;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+.subbar__item:hover{background:rgba(255,255,255,.20);color:#fff !important}
+@media (max-width:520px){.subbar__item{font-size:11.6px;padding:4px 9px}.subbar__nav{gap:4px 6px}}
+.uxhub{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.uxblk{gap:8px}
+.uxblk h3{font-size:16.5px}
+.uxblk p{min-height:0}
+.uxblk--free{background:linear-gradient(170deg,#F3FBF8,#E4F4EC);border-color:#B7DDCD}
+.uxblk--free .save{background:#D8F0E6;color:#0B5745}
+.uxblk--sub{background:linear-gradient(170deg,#F5F8FF,#E8EFFF);border-color:#B7C8EE}
+.uxblk--sub .save{background:#DCE7FF;color:#1B3E91}
+.uxblk--play{background:linear-gradient(170deg,#F1FBF6,#DFF5EC);border-color:#A9DCC8}
+.uxblk--play .save{background:#D8F0E6;color:#0B5745}
+.uxblk .btn+.btn{margin-top:0}
+.uxblk .btn{margin-top:2px;align-self:stretch;text-align:center}
+@media (max-width:640px){.uxhub{grid-template-columns:1fr}}

@@ -35,6 +35,39 @@
   var qs = new URLSearchParams(location.search);
   var DBG = qs.get("mz") === "debug";   /* ?mz=debug 로 상태를 눈으로 확인 */
 
+  /* ---------- 무광고 구독(ad_free) 모드 (2026-12-21) ----------
+     · 회원 API member.ad_free === true 이면 사이트 전체의 디스플레이 광고(ins.adsbygoogle)·제휴 광고·
+       AI 미션(피클/글로벌 AI)·잠금 게이트를 100% 숨긴다. 무료 회원·비로그인 동작은 그대로. */
+  function isAdFree() {
+    try {
+      if (window.KorenartMember && typeof window.KorenartMember.isAdFree === "function") return !!window.KorenartMember.isAdFree();
+      var m = null;
+      try { var st = (window.KorenartMember && window.KorenartMember.getState) ? window.KorenartMember.getState() : null; m = st && st.member; } catch (e) {}
+      if (!m) { try { m = JSON.parse(lsGet("korenart_member_v1") || "null"); } catch (e2) { m = null; } }
+      if (!m) return false;
+      if (m.ad_free === true) return true;
+      if (m.ad_free === false) return false;
+      var t = m.ad_free_until ? Date.parse(m.ad_free_until) : 0;
+      return isFinite(t) && t > Date.now();
+    } catch (e) { return false; }
+  }
+  function rmNode(n) { try { if (n && n.parentNode) n.parentNode.removeChild(n); } catch (e) {} }
+  var ADFREE_SEL = "[data-mz-ad],.mz-ad,ins.adsbygoogle,[data-mz-pickle],.mz-pickle,.mz-pickle-slot,[data-mz-pickle-aux],.mz-gate__pickleaux,[data-mz-global-ai],[data-mz-aff],.mz-aff,.mz-partner,.mz-midblock,.mz-freead,.mz-trialnote,.mz-gate-inline,[data-mz-preview-ad],[data-mz-free-ad]";
+  function applyAdFreeMode() {
+    if (!isAdFree()) return;
+    document.documentElement.classList.add("mz-adfree");
+    [].slice.call(document.querySelectorAll(ADFREE_SEL)).forEach(rmNode);
+    try { if (window.adsbygoogle && window.adsbygoogle.length) window.adsbygoogle = []; } catch (e) {}
+    /* 잠금 게이트 100% 숨김 — 구독자는 모든 책을 잠금 없이, 광고 없이 본다 */
+    if (C.page === "read" && GATE.active) {
+      if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
+      if (!GATE.unlocked) { try { applyMemberUnlock(false); } catch (e) {} }
+      else { try { retractReaderTopAds(); } catch (e) {} }
+    } else if (document.getElementById("mz-gate")) {
+      try { closeGate(); } catch (e) {}
+    }
+  }
+
   /* ---------- 페이지 성격 판정 ---------- */
   /* 목록 페이지는 URL에 언어가 없을 수 있으므로 <html lang> → 없으면 ko */
   function pageLang() {
@@ -573,7 +606,55 @@
     ".mz-gate__picklehint{margin:5px 0 0;font-size:11.3px;font-weight:700;line-height:1.45;color:#41556B;text-align:center}",
     ".mz-gate-inline .mz-pickle{max-width:none;width:100%;margin:12px 0 0;padding:9px 12px;gap:6px 10px;font-size:12.5px;border-width:1.5px;box-shadow:none}",
     ".mz-gate-inline .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
-    ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}"
+    ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}",
+    /* ===== 2026-12-21 UX 대정리 — 무광고 구독(ad_free) 숨김 + 잠금 창·인라인 게이트 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터) ===== */
+    "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad]{display:none !important}",
+    ".mz-gate__head{text-align:center;margin:0 0 12px}",
+    ".mz-gate__bhead{margin:0 0 8px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#12352C;text-align:left;line-height:1.3}",
+    ".mz-gate__block{margin:0 0 10px;padding:11px 11px 12px;border-radius:14px;border:1.5px solid #D9D2C2;background:#FFFDF7;text-align:left}",
+    ".mz-gate__block--free{border-color:#12574A;background:linear-gradient(180deg,#F3FBF8 0%,#E6F6EF 100%)}",
+    ".mz-gate__block--paid{border-color:#1D4ED8;background:linear-gradient(180deg,#F5F8FF 0%,#EAF1FF 100%)}",
+    ".mz-gate__block--paid .mz-gate__bhead{color:#1E3A8A}",
+    ".mz-gate__block--play{border-color:#0E7C66;background:linear-gradient(180deg,#F1FBF6 0%,#DFF5EC 100%)}",
+    ".mz-gate__block--play .mz-gate__bhead{color:#0B4F3F}",
+    ".mz-gate__block .mz-gate__offer{border-width:1.5px;padding:9px 9px 10px}",
+    ".mz-gate__block .mz-gate__offer-t{font-size:14.8px}",
+    ".mz-gate__block .mz-gate__offer-s{font-size:11.8px}",
+    ".mz-gate__block .mz-gate__invite-btn{font-size:13.5px;padding:11px 9px}",
+    ".mz-gate__member{margin:9px 0 0}",
+    ".mz-gate__pickleaux{margin:0 0 10px}",
+    ".mz-gate a.mz-gate__pass,.mz-gate-inline a.mz-gate__pass{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin:0 0 8px;padding:12px 12px;border-radius:11px;border:1.5px solid #1E40AF;background:linear-gradient(180deg,#2563EB 0%,#1D4ED8 100%);color:#fff !important;font-weight:900;font-size:14px;line-height:1.35;text-decoration:none !important;text-align:center;white-space:normal}",
+    ".mz-gate a.mz-gate__pass:hover,.mz-gate-inline a.mz-gate__pass:hover{filter:brightness(1.06)}",
+    ".mz-gate a.mz-gate__pass--soon,body.dark .mz-gate a.mz-gate__pass--soon,[data-theme='dark'] .mz-gate a.mz-gate__pass--soon{background:#EEF4FF;color:#1E3A5F !important;border:1.5px dashed #7FA8F0;cursor:default}",
+    ".mz-gate__soon{margin:0 0 8px;font-size:11.8px;font-weight:800;line-height:1.4;color:#1E3A5F;text-align:center;word-break:keep-all}",
+    ".mz-gate__block--paid .mz-gate__buy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;margin:0 0 6px;padding:12px 12px;border-radius:11px;border:1.5px solid #E8590C;background:linear-gradient(180deg,#F97316 0%,#EA580C 100%);color:#fff !important;font-weight:900;font-size:15px;line-height:1.35;text-decoration:none !important;text-align:center}",
+    ".mz-gate__block--paid .mz-gate__note{margin:0 0 6px;font-size:11.8px;line-height:1.5;color:#4A4335;text-align:center;word-break:keep-all}",
+    ".mz-gate__block--paid .mz-gate__store{display:inline-block;margin:0;font-size:12px;font-weight:700;color:#5B5548;text-decoration:underline}",
+    ".mz-gate__play,.mz-gate-inline a.mz-gate__play{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:10px 11px;border-radius:11px;border:1.5px solid #0E7C66;background:#FFFFFF;text-decoration:none !important;color:#0B3B30 !important}",
+    ".mz-gate__play:hover{filter:brightness(.99)}",
+    ".mz-gate__play-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
+    ".mz-gate__play-t,.mz-gate-inline .mz-gate__play-t{display:block;font-size:13px;font-weight:900;line-height:1.35;color:#0B3B30;letter-spacing:-.01em}",
+    ".mz-gate__play-s,.mz-gate-inline .mz-gate__play-s{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#356B5B;margin-top:1px}",
+    ".mz-gate__play-go,.mz-gate-inline .mz-gate__play-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#3A2700;background:linear-gradient(90deg,#FFE29A,#FFC94F);border-radius:999px;padding:6px 9px;white-space:nowrap}",
+    ".mz-gate-inline{padding:16px 14px;text-align:left}",
+    ".mz-gate-inline__blk{margin:0 0 10px;padding:10px 11px 11px;border-radius:12px;border:1.5px solid #D9D2C2;background:#FFFDF7}",
+    ".mz-gate-inline__blk:last-child{margin-bottom:0}",
+    ".mz-gate-inline__blk--free{border-color:#12574A;background:#F3FBF8}",
+    ".mz-gate-inline__blk--paid{border-color:#1D4ED8;background:#F5F8FF}",
+    ".mz-gate-inline__blk--play{border-color:#0E7C66;background:#F1FBF6}",
+    ".mz-gate-inline__blk--paid .mz-gate__bhead{color:#1E3A8A}",
+    ".mz-gate-inline__blk--play .mz-gate__bhead{color:#0B4F3F}",
+    ".mz-gate-inline .mz-gate__bhead{display:block;margin:0 0 7px;font-size:13px}",
+    ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:0;padding:11px 12px;border-radius:11px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer;text-align:left}",
+    ".mz-gate-inline__msg,.mz-gate-inline p.mz-gate-inline__msg{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#4A4335;text-align:center;word-break:keep-all}",
+    ".mz-gate-inline .mz-gate__soon{margin:0 0 8px}",
+    "body.dark .mz-gate__block,[data-theme='dark'] .mz-gate__block,body.dark .mz-gate-inline__blk,[data-theme='dark'] .mz-gate-inline__blk{background:#1A2230;border-color:#3A4454}",
+    "body.dark .mz-gate__bhead,[data-theme='dark'] .mz-gate__bhead{color:#E7F5EF}",
+    "body.dark .mz-gate__play,[data-theme='dark'] .mz-gate__play,body.dark .mz-gate-inline a.mz-gate__play,[data-theme='dark'] .mz-gate-inline a.mz-gate__play{background:#12201C;border-color:#4FB79C}",
+    "body.dark .mz-gate__play-t,[data-theme='dark'] .mz-gate__play-t{color:#D9F3EA}",
+    "body.dark .mz-gate__play-s,[data-theme='dark'] .mz-gate__play-s{color:#9CD8C6}",
+    "body.dark .mz-gate__soon,[data-theme='dark'] .mz-gate__soon,body.dark .mz-gate__block--paid .mz-gate__note,[data-theme='dark'] .mz-gate__block--paid .mz-gate__note,body.dark .mz-gate-inline__msg,[data-theme='dark'] .mz-gate-inline__msg{color:#CFE0FF}",
+    "body.dark .mz-gate__block--paid .mz-gate__store,[data-theme='dark'] .mz-gate__block--paid .mz-gate__store{color:#CFE0FF}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -687,6 +768,7 @@
   }
 
   function mountAds() {
+    if (isAdFree()) { [].slice.call(document.querySelectorAll("[data-mz-ad],.mz-ad,ins.adsbygoogle")).forEach(rmNode); return; }
     var node = placeAdSlot();
     if (!node) return;
     var cfg = M.adsense || {};
@@ -1068,6 +1150,7 @@
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(makeMidBlock("product"), anchor);
   }
   function mountMidBlocks() {
+    if (isAdFree()) return;
     if (isStoreCatalogPage()) { mountCatalogMid(); mountPrePartner(); return; }
     if (C.page === "product") { mountProductMid(); return; }
   }
@@ -1093,6 +1176,7 @@
      2026-12-19 최우선 지시 — 'read && !free' 예외 제거: 무료 미리보기 만화·전자책 리더 맨 위에도
      (1화/본문 시작 직전) 노출 광고 + 피클 초대 배너를 제일 먼저 크게 띄운다. 유료 해독(광고 없음)만 제외. */
   function mountPickleTop() {
+    if (isAdFree()) return;
     if (C.page === "other" || C.page === "members") return;
     if (!C.adsAllowed) return;
     if (C.page === "read" && !C.free && isUnlocked()) return;   /* 유료 해독 = 광고 없음 */
@@ -1302,6 +1386,7 @@
     if (foot) host.insertBefore(node, foot); else host.appendChild(node);
   }
   function mountAff() {
+    if (isAdFree()) { [].slice.call(document.querySelectorAll("[data-mz-aff],.mz-aff")).forEach(rmNode); return; }
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-aff]"));
     var canAff = C.affAllowed && (C.page === "read" || C.page === "list" || C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "product");
     /* 리더(/read/*)에 하단 추천 도구 자리가 아직 없으면 본문 맨 끝(마지막 장 끝)에 만든다 */
@@ -1650,6 +1735,7 @@
   var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
   var UNLOCK_KEY = "korenart_unlock_v1";
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
+  var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
   var CHECKOUT = null;
   var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
                observer: null, panelObserver: null, afterClose: null, onUnlock: null, initY: 0 };
@@ -1659,10 +1745,11 @@
     ko: {
       badge: "🔒 무료 미리보기 {p}% · 광고 포함",
       title: "무료 미리보기가 끝났어요!",
-      sub: "전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장 · 💎 책 구매 시 광고 없음",
-      buy: "바로 구매하기",
-      note: "💎 책 구매 시 광고 없음 · 전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장 (결제 이메일에서도 언제든 다시 열람 가능) · 구독(유료 패스) 시 모든 광고 100% 제거 + 전편 무제한 이용",
-      pass: "💎 구독 패스로 전권 열기 — 연 $39 · 월 $6.99",
+      sub: "전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장",
+      buy: "이 책만 구매하기",
+      note: "💎 책 구매 시 광고 없음 · 1회 결제 평생 소장 (결제 이메일에서도 언제든 다시 열기)",
+      pass: "💎 광고·미션 없이 깔끔하게 보기 — 월 ₩2,900 구독하기",
+      passSoon: "",
       store: "상품 상세 보기",
       unlockLabel: "이미 구매하셨나요?",
       placeholder: "구매 코드 입력 (예: KORENART2027)",
@@ -1674,10 +1761,11 @@
     en: {
       badge: "🔒 Free preview {p}% · Ads included",
       title: "You've reached the end of the free preview!",
-      sub: "Get the full book, charts, checklists and tools in the web reader — yours forever · 💎 Ad-free when you buy",
-      buy: "Buy Now",
-      note: "💎 Ad-free forever · Full book, charts, checklists and tools in the web reader — keep for life (reopen anytime from your receipt email) · Subscribe (paid pass) for 100% ad-free + unlimited access to every title",
-      pass: "💎 Open every title with the All-Access Pass — $39/yr · $6.99/mo",
+      sub: "The full book, charts, checklists and tools in the web reader — yours to keep",
+      buy: "Buy this book",
+      note: "💎 Ad-free forever when you buy · Full book, charts, checklists and tools in the web reader — keep for life (reopen anytime from your receipt email)",
+      pass: "💎 Ad-free All-Access Pass — $39/yr · $6.99/mo",
+      passSoon: "Ad-free monthly plan ($2.99 · Apple Pay · Google Pay) — opening soon",
       store: "View product page",
       unlockLabel: "Already purchased?",
       placeholder: "Enter your code (e.g. KORENART2027)",
@@ -1689,10 +1777,11 @@
     ja: {
       badge: "🔒 無料プレビュー {p}% · 広告あり",
       title: "無料プレビューはここまでです！",
-      sub: "本編・図解・チェックリスト・ツールをWeb上で永久保存 · 💎 購入すると広告なし",
-      buy: "今すぐ購入",
-      note: "💎 購入時は広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからもいつでも再閲覧可） · サブスク（有料パス）なら広告100%カット＋全作品読み放題",
-      pass: "💎 全アクセスパスで全巻を開く — 年$39・月$6.99",
+      sub: "本編・図解・チェックリスト・ツールをWeb上で読んで永久保存",
+      buy: "この本を購入",
+      note: "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
+      pass: "💎 広告なしの月額サブスク（¥390）— 準備中",
+      passSoon: "",
       store: "商品ページを見る",
       unlockLabel: "すでに購入済みですか？",
       placeholder: "購入コードを入力（例: KORENART2027）",
@@ -1704,10 +1793,11 @@
     zh: {
       badge: "🔒 免費試閱 {p}% · 含廣告",
       title: "免費試閱到此結束！",
-      sub: "完整正文・圖表・檢查表・工具 網頁直接讀永久保存 · 💎 購買後無廣告",
-      buy: "立即購買",
-      note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀永久保存（可隨時從確認信再開啟） · 訂閱（付費通行證）享 100% 無廣告＋全站無限閱讀",
-      pass: "💎 用全站通行證打開全部作品 — 年 $39 · 月 $6.99",
+      sub: "完整正文・圖表・檢查表・工具 網頁直接讀永久保存",
+      buy: "購買這本書",
+      note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀永久保存（可隨時從確認信再開啟）",
+      pass: "💎 無廣告月費訂閱（$2.99）— 準備中",
+      passSoon: "",
       store: "查看商品頁面",
       unlockLabel: "已經購買過了？",
       placeholder: "輸入購買代碼（例如 KORENART2027）",
@@ -1718,62 +1808,72 @@
     }
   };
 
-  /* 🎁 잠금 창(#mz-gate) 최상단 혜택 강조 카드 문구 (2026-12-20 4개국 UI 강화)
-     ① 이메일만 등록하면 지금 이 책 끝까지 무료! (원클릭 무료 링크 즉시 발송) → /store/member/?lang={ko,en,ja,zh}
-     ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩! 이메일 즉시 발송) */
+  /* ① 무료 열람·보관 — 잠금 창·잠금 경계의 무료 블록 문구 (4개국 현지어, 2026-12-21 정리) */
   var GATE_INVITE_TXT = {
     ko: {
-      head: "💡 무료로 끝까지 보는 2가지 방법 — 둘 다 무료",
-      mailT: "① 📩 이메일만 등록하면 지금 바로 1권 무료!",
-      mailS: "이 책 끝까지 무료 링크 즉시 발송 · 쿠키에만 두면 사라질 수 있는 열람권과 혜택, 이메일로 평생 안전하게 보관",
-      mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
-      friendT: "🎁 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
-      friendS: "카카오톡·문자·X 버튼으로 전하기만 해도 책 1권 무료 · 친구가 이메일 등록하면 10권 더 (횟수 제한 없음)",
-      guest: "↑ 위 등록 버튼으로 이메일을 등록하면 내 초대 링크가 여기에 바로 나타나요",
-      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 공유 버튼으로 전하면 바로 +1장(할 때마다 계속) · 친구가 이메일 등록하면 10권 더!"
+      head: "① 무료 열람·보관",
+      mailT: "📩 이메일만 등록하면 지금 이 책 1권 무료",
+      mailS: "끝까지 보는 무료 링크를 바로 보내 드리고, 받은 열람권은 이메일로 평생 보관합니다.",
+      mailBtn: "📩 이메일 등록하고 이 책 무료로 보기 →",
+      friendT: "🎁 친구에게 전하면 바로 +1장 (횟수 제한 없음)",
+      friendS: "친구가 이메일 등록하면 10권 더 · 카톡·문자·X 버튼으로 전하기만 하면 됩니다.",
+      guest: "↑ 이메일을 등록하면 내 초대 링크가 여기에 바로 나타납니다.",
+      inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장, 친구 등록 시 +10권"
     },
     en: {
-      head: "💡 Two ways to read it free to the end — both free",
-      mailT: "① 📩 Just enter your email — get 1 book free right now!",
-      mailS: "Free link to finish this book emailed instantly · keep your passes and perks safe for good — cookies alone can vanish",
+      head: "① Free reading & keeping",
+      mailT: "📩 Enter your email — this book is free right now",
+      mailS: "We send a free link to finish the book, and your passes stay safe in your account for good.",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Share with the buttons → +1 free book each time · your friend signs up by email → 10 more!",
-      friendS: "Just send it via WhatsApp · SMS · X → 1 more free book each time · 10 more when your friend signs up by email (no limit)",
-      guest: "↑ Sign up with your email using the button above — your invite link will appear right here",
-      inline: "① 📩 Enter email = 1 book free now + 🎁 Share with the buttons → +1 each time, 10 more when your friend signs up by email!"
+      friendT: "🎁 Share with a friend → +1 free book each time (no limit)",
+      friendS: "Your friend signs up by email → 10 more · just send via WhatsApp · SMS · X.",
+      guest: "↑ Sign up with your email and your invite link appears right here.",
+      inline: "📩 Enter email → this book free · 🎁 Share → +1 each time, +10 when a friend signs up"
     },
     ja: {
-      head: "💡 無料で最後まで読む2つの方法 — どちらも無料",
-      mailT: "① 📩 メールアドレスを登録するだけで、今すぐ1冊無料！",
-      mailS: "この本を最後まで読める無料リンクをすぐ送信 · クッキーだけでは消えがちな閲覧券と特典をメールでずっと保管",
-      mailBtn: "📩 メールを入れてこの本を無料で読む →",
-      friendT: "🎁 シェアボタンで友だちに送るたびに＋1枚 · 友だちがメール登録するとさらに＋10冊！",
-      friendS: "LINE・SMS・X のボタンで送るだけで1冊ふえます（何度でも）· 友だちがメール登録するとさらに10冊",
-      guest: "↑ 上のボタンからメール登録すると、あなたの招待リンクがここにすぐ表示されます",
-      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 シェアボタンで送るたびに＋1枚・友だちがメール登録するとさらに＋10冊！"
+      head: "① 無料閲覧・ずっと保管",
+      mailT: "📩 メールを登録するだけで、この本が今すぐ1冊無料",
+      mailS: "最後まで読める無料リンクをすぐ送信。受け取った閲覧券はメールでずっと保管できます。",
+      mailBtn: "📩 メール登録してこの本を無料で読む →",
+      friendT: "🎁 友だちに送るたびに＋1枚（回数無制限）",
+      friendS: "友だちがメール登録するとさらに＋10冊 · LINE・SMS・X で送るだけ。",
+      guest: "↑ メール登録すると、あなたの招待リンクがここにすぐ表示されます。",
+      inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚、友だち登録でさらに＋10冊"
     },
     zh: {
-      head: "💡 免費讀到最後的 2 種方法 — 都免費",
-      mailT: "① 📩 只要填寫電子郵件，現在就免費 1 本！",
-      mailS: "立即寄送這本書免費讀到最後的連結 · Cookie 存不住時會消失的閱覽券與優惠，用 Email 永久保存",
+      head: "① 免費閱讀・永久保存",
+      mailT: "📩 只要填寫電子郵件，這本書現在就免費 1 本",
+      mailS: "我們會立即寄送讀到最後的免費連結，領到的閱讀券也會永久保存在您的帳號。",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 用分享按鈕傳給朋友，每傳一次 +1 張 · 朋友完成信箱註冊再送 10 本！",
-      friendS: "用 LINE·簡訊·WhatsApp 按鈕傳給朋友，每傳一次多 1 本 · 朋友完成信箱註冊再送 10 本（次數不限）",
-      guest: "↑ 點上方按鈕完成電子郵件註冊後，您的邀請連結會立即顯示在這裡",
-      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 用分享按鈕每傳一次 +1 張·朋友完成信箱註冊再送 10 本！"
+      friendT: "🎁 傳給朋友，每傳一次 +1 張（次數不限）",
+      friendS: "朋友完成電子郵件註冊再送 10 本 · 用 LINE·簡訊·X 按鈕傳送即可。",
+      guest: "↑ 完成電子郵件註冊後，您的邀請連結會立即顯示在這裡。",
+      inline: "📩 填寫信箱 → 這本書免費 1 本 · 🎁 每傳一次 +1 張，朋友註冊再送 10 本"
     }
   };
 
-  /* ② 구분선 문구 — '① 무료(이메일 1권·친구 초대 1+1)' 아래, '초대할 친구 없으면 결제' 보조 섹션 */
+  /* ② 광고 없이 보기 — 단건 구매가 아직 없을 때의 준비 중 안내 */
   var GATE_PAY_TXT = {
-    ko: { sep: "② 공유가 번거로우시다면? 구독(유료 패스) → 모든 광고 100% 제거 + 전편 무제한 이용",
-          pending: "국내 간편결제(크몽·유페이퍼) 심사 중 — 이메일 1초 등록으로 지금 무료 보기 · 구독(유료 패스) 시 모든 광고 100% 제거 + 전편 무제한 이용" },
-    en: { sep: "② Sharing not your thing? Subscribe (paid pass) → 100% ad-free + unlimited access to every title",
-          pending: "⏳ Opening soon (under review) — sign up with the email above to read it free · Subscribe (paid pass) for 100% ad-free, unlimited reading of every title" },
-    ja: { sep: "② シェアは面倒という方は？ サブスク（有料パス）→ 広告を100%カット＋全作品が読み放題",
-          pending: "BOOTH（日本円・国内決済）での販売を準備中 — メール登録ですぐ1冊無料 · サブスク（有料パス）なら広告100%カット＋全作品読み放題" },
-    zh: { sep: "② 不想分享嗎？訂閱（付費通行證）→ 100% 移除所有廣告＋全站無限閱讀",
-          pending: "全球信用卡結帳（Payhip）準備中 — 填信箱免費 1 本 · 訂閱（付費通行證）享 100% 無廣告＋全站無限閱讀" }
+    ko: { sep: "② 광고·미션 없이 보기",
+          pending: "⏳ 단독 구매는 심사 준비 중 — 위 이메일 등록으로 지금 무료로 먼저 읽어 보세요" },
+    en: { sep: "② Ad-free reading",
+          pending: "⏳ Single-book checkout is opening soon — read it free with the email above" },
+    ja: { sep: "② 広告なしで読む",
+          pending: "⏳ BOOTH での販売を準備中 — 上のメール登録ですぐ1冊無料" },
+    zh: { sep: "② 無廣告閱讀",
+          pending: "⏳ 全球信用卡結帳（Payhip）準備中 — 填信箱立即免費 1 本" }
+  };
+
+  /* ③ GAMEOK 놀이터 — ③ 블록 머리말·버튼 문구 (4개국) */
+  var GATE_BLOCK_TXT = {
+    ko: { free: "① 무료 열람·보관", paid: "② 광고·미션 없이 보기", play: "③ GAMEOK 놀이터",
+          playT: "🎮 GAMEOK — 100% 무료 게임·퍼즐 놀이터", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
+    en: { free: "① Free reading & keeping", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
+          playT: "🎮 GAMEOK — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
+    ja: { free: "① 無料閲覧・ずっと保管", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
+          playT: "🎮 GAMEOK — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
+    zh: { free: "① 免費閱讀・永久保存", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
+          playT: "🎮 GAMEOK — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -2087,10 +2187,16 @@
     g.innerHTML =
       '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
       '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
-      /* 2026-12-20 04:12 — 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상일 때 잠금 창 맨 위 진한 주황 버튼 (member.js renderGateCreditCta 가 채운다) */
+      /* 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상일 때 맨 위 진한 주황 버튼 */
       '<button type="button" class="mz-gate__creditcta" id="mz-gate-credit-cta" data-km-act="credit-cta" hidden></button>' +
-      '<div class="mz-gate__invite" id="mz-gate-invite" data-mz-gate-invite="1">' +
-      '<p class="mz-gate__invite-head" id="mz-gate-invite-head"></p>' +
+      '<div class="mz-gate__head">' +
+      '<div class="mz-gate__badge"></div>' +
+      '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
+      '<p class="mz-gate__sub"></p>' +
+      '</div>' +
+      /* ① 무료 열람·보관 */
+      '<section class="mz-gate__block mz-gate__block--free" id="mz-gate-invite" data-mz-gate-invite="1">' +
+      '<p class="mz-gate__bhead" id="mz-gate-invite-head"></p>' +
       '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
       '<p class="mz-gate__offer-t" id="mz-gate-mail-t"></p>' +
       '<p class="mz-gate__offer-s" id="mz-gate-mail-s"></p>' +
@@ -2102,23 +2208,30 @@
       '<div class="mz-gate__invite-share" id="mz-gate-invite-share"></div>' +
       '<p class="mz-gate__invite-guest" id="mz-gate-invite-guest"></p>' +
       '</div>' +
-      '</div>' +
+      '<div class="mz-gate__member" id="mz-gate-member"></div>' +
+      '</section>' +
+      /* AI 미션(피클·글로벌 AI 무료 가입) — 무광고 구독자는 applyAdFreeMode 가 100% 숨김 */
       '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
-      '<div class="mz-gate__badge"></div>' +
-      '<h2 class="mz-gate__title" id="mz-gate-title"></h2>' +
-      '<p class="mz-gate__sub"></p>' +
-      '<div class="mz-gate__paysep" id="mz-gate-paysep" data-mz-gate-paysep="1"><span></span></div>' +
+      /* ② 광고 없이 보기 — 무광고 구독 + 단건 구매 */
+      '<section class="mz-gate__block mz-gate__block--paid" id="mz-gate-paid">' +
+      '<p class="mz-gate__bhead" id="mz-gate-paid-head"></p>' +
+      '<a class="mz-gate__pass" id="mz-gate-sub-link" target="_blank" rel="noopener"></a>' +
+      '<p class="mz-gate__soon" id="mz-gate-sub-note"></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
       '<p class="mz-gate__note"></p>' +
-      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
+      '</section>' +
+      /* ③ GAMEOK 놀이터 */
+      '<section class="mz-gate__block mz-gate__block--play" id="mz-gate-play">' +
+      '<p class="mz-gate__bhead" id="mz-gate-play-head"></p>' +
+      '<a class="mz-gate__play" id="mz-gate-play-link" target="_blank" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
+      '</section>' +
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
       '<div class="mz-gate__row"><input id="mz-gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
       '<button type="button" class="mz-gate__ok"></button></div>' +
       '<p class="mz-gate__err" role="alert"></p>' +
       '</div>' +
-      '<div class="mz-gate__member" id="mz-gate-member"></div>' +
       '</div>';
     document.body.appendChild(g);
   }
@@ -2139,51 +2252,47 @@
     if (!g) return;
     var t = gateTexts();
     var info = productInfo();
+    var lang = shareLang();
+    var bt = GATE_BLOCK_TXT[lang] || GATE_BLOCK_TXT.ko;
     var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
     g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;
     g.querySelector(".mz-gate__sub").textContent = t.sub;
-    var gateLang = shareLang();
-    var buy = g.querySelector(".mz-gate__buy");
-    var noteEl = g.querySelector(".mz-gate__note");
-    var payTxt = GATE_PAY_TXT[gateLang] || GATE_PAY_TXT.ko;
-    var ps = g.querySelector("#mz-gate-paysep span");
-    if (ps) ps.textContent = payTxt.sep;
-    var buyOk = domesticBuyOk(gateLang, info.url);
-    if (buyOk) {
-      buy.style.display = "";
-      buy.textContent = t.buy + (info.price ? " — " + info.price : "");
-      buy.href = info.url;
-      noteEl.textContent = t.note;
-    } else {
-      buy.style.display = "none";
-      buy.removeAttribute("href");
-      noteEl.textContent = payTxt.pending || t.note;
-    }
-    var passEl = g.querySelector(".mz-gate__pass");
-    if (passEl) {
-      if (gateLang === "en") { passEl.style.display = ""; passEl.href = PASS_URL; passEl.textContent = t.pass; }
-      else { passEl.style.display = "none"; passEl.removeAttribute("href"); }
-    }
-    /* 잠금 창 3장 보너스 보조 카드 — 2026-12-20: ko는 피클, en/ja/zh는 GLOBAL_AI_OFFER 활성 시에만 표시(그 전까지 0건) */
+    var put = function (sel, val) { var el = g.querySelector(sel); if (el) el.textContent = val || ""; };
+    var show = function (el, on) { if (el) el.style.display = on ? "" : "none"; };
+
+    /* ① 무료 열람·보관 */
+    var iv = GATE_INVITE_TXT[lang] || GATE_INVITE_TXT.ko;
+    put("#mz-gate-invite-head", iv.head || bt.free);
+    put("#mz-gate-mail-t", iv.mailT);
+    put("#mz-gate-mail-s", iv.mailS);
+    put("#mz-gate-friend-t", iv.friendT);
+    put("#mz-gate-friend-s", iv.friendS);
+    put("#mz-gate-invite-guest", iv.guest);
+    var mailGo = g.querySelector("#mz-gate-email-go");
+    if (mailGo) { mailGo.textContent = iv.mailBtn; mailGo.href = "/store/member/?lang=" + lang; }
+    var invShareReset = g.querySelector("#mz-gate-invite-share");
+    if (invShareReset) invShareReset.innerHTML = "";
+    var guestReset = g.querySelector("#mz-gate-invite-guest");
+    if (guestReset) guestReset.style.display = "";
+
+    /* AI 미션 — ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시에만 · 무광고 구독자는 표시하지 않는다 */
     var gpk = g.querySelector("#mz-gate-pickle-aux");
     if (gpk) {
       while (gpk.firstChild) gpk.removeChild(gpk.firstChild);
-      var gl = shareLang();
-      var gocfg = offerCfg(gl);
-      var gpt = gateOfferTxt(gl);
+      gpk.hidden = true; gpk.style.display = "none";
+      var gocfg = isAdFree() ? null : offerCfg(lang);
+      var gpt = gocfg ? gateOfferTxt(lang) : null;
       var gbon = pickleBonusGet();
-      var gdone = pickleClaimed() || (gbon && gbon.remaining <= 0);   /* 3권 소진(claimed) → 다음 책부터 정상 사이클(친구 초대 1+1·결제) */
+      var gdone = pickleClaimed() || (gbon && gbon.remaining <= 0);
       if (gpt && gocfg && !gdone) {
-        gpk.hidden = false;
-        gpk.style.display = "";
+        gpk.hidden = false; gpk.style.display = "";
         if (gbon && gbon.remaining > 0) {
-          /* 보너스가 남아 있는 동안: [🎁 무료 열람권으로 바로 열기 (남은 N장)] 버튼 딸깍 1번으로 즉시 열람 */
           var gbtn = document.createElement("button");
           gbtn.type = "button";
           gbtn.className = "mz-gate__picklebonus";
           gbtn.setAttribute("data-mz-pickle-bonus", "1");
-          gbtn.textContent = (GATE_PICKLE_BONUS_TXT[gl] || GATE_PICKLE_BONUS_TXT.en).replace("{n}", String(gbon.remaining));
+          gbtn.textContent = (GATE_PICKLE_BONUS_TXT[lang] || GATE_PICKLE_BONUS_TXT.en).replace("{n}", String(gbon.remaining));
           gbtn.addEventListener("click", function () { try { pickleUseBonusNow(); } catch (e) {} });
           gpk.appendChild(gbtn);
         } else {
@@ -2208,48 +2317,59 @@
         gpm.setAttribute("aria-live", "polite");
         gpm.setAttribute("data-mz-pickle-msg", "1");
         gpk.appendChild(gpm);
-      } else {
-        gpk.hidden = true;
-        gpk.style.display = "none";
       }
     }
+
+    /* ② 광고 없이 보기 — 무광고 구독(Groble 등) + 단건 구매 */
+    put("#mz-gate-paid-head", bt.paid);
+    var buy = g.querySelector(".mz-gate__buy");
+    var noteEl = g.querySelector(".mz-gate__note");
+    var payTxt = GATE_PAY_TXT[lang] || GATE_PAY_TXT.ko;
+    var buyOk = domesticBuyOk(lang, info.url);
+    if (buyOk) {
+      buy.style.display = "";
+      buy.textContent = t.buy + (info.price ? " — " + info.price : "");
+      buy.href = info.url;
+      noteEl.textContent = t.note;
+    } else {
+      buy.style.display = "none";
+      buy.removeAttribute("href");
+      noteEl.textContent = payTxt.pending || t.note;
+    }
+    var passEl = g.querySelector("#mz-gate-sub-link");
+    var soonEl = g.querySelector("#mz-gate-sub-note");
+    if (passEl) {
+      passEl.className = "mz-gate__pass";
+      passEl.style.display = "";
+      if (lang === "ko") { passEl.href = GROBLE_URL; passEl.target = "_blank"; passEl.textContent = t.pass; }
+      else if (lang === "en") { passEl.href = PASS_URL; passEl.target = "_blank"; passEl.textContent = t.pass; }
+      else { passEl.removeAttribute("href"); passEl.removeAttribute("target"); passEl.textContent = t.pass; passEl.className = "mz-gate__pass mz-gate__pass--soon"; }
+    }
+    if (soonEl) { soonEl.textContent = t.passSoon || ""; show(soonEl, !!soonEl.textContent); }
     var store = g.querySelector(".mz-gate__store");
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
+
+    /* ③ GAMEOK 놀이터 */
+    put("#mz-gate-play-head", bt.play);
+    var play = g.querySelector("#mz-gate-play-link");
+    if (play) {
+      play.href = "https://korenart.kr/play/" + lang + "/";
+      var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
+      var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
+      var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
+    }
+
     g.querySelector(".mz-gate__x").setAttribute("aria-label", t.close);
     g.querySelector(".mz-gate__unlock>label").textContent = t.unlockLabel;
     var inp = g.querySelector("#mz-gate-code");
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
-    /* 2026-12-20 04:00 — 잠금 팝업에서 구매 코드 입력칸 제거(일반 방문자 단순화). ?unlock= 코드 해제·이메일 자동 로그인 경로는 백그라운드 그대로. */
+    /* 잠금 팝업에서 구매 코드 입력칸은 숨김(일반 방문자 단순화). ?unlock= 코드 해제 경로는 그대로. */
     var gub = g.querySelector(".mz-gate__unlock");
     if (gub) { gub.style.display = "none"; gub.setAttribute("aria-hidden", "true"); }
-    /* 🎁 최상단 혜택 강조 카드 — ① 이메일만 등록하면 이 책 끝까지 무료(→ /store/member/?lang=…)
-       ② 친구 1명 초대하면 친구도 1권 무료 + 나도 1권 무료 (양쪽 다 1권씩!) — 회원은 초대 링크 원클릭 복사·공유 */
-    var inv = g.querySelector("#mz-gate-invite");
-    if (inv) {
-      var iv = GATE_INVITE_TXT[shareLang()] || GATE_INVITE_TXT.ko;
-      var gateLang = shareLang();
-      var put = function (sel, val) { var el = inv.querySelector(sel); if (el) el.textContent = val || ""; };
-      put(".mz-gate__invite-head", iv.head);
-      put("#mz-gate-mail-t", iv.mailT);
-      put("#mz-gate-mail-s", iv.mailS);
-      put("#mz-gate-friend-t", iv.friendT);
-      put("#mz-gate-friend-s", iv.friendS);
-      put("#mz-gate-invite-guest", iv.guest);
-      var mailGo = inv.querySelector("#mz-gate-email-go");
-      if (mailGo) {
-        mailGo.textContent = iv.mailBtn;
-        mailGo.href = "/store/member/?lang=" + gateLang;
-      }
-      /* 회원 여부에 따라 초대 링크 공유 / 미등록 안내를 바꾼다 — member.js mountGate 가 바로 이어서 갱신 */
-      var invShareReset = inv.querySelector("#mz-gate-invite-share");
-      if (invShareReset) invShareReset.innerHTML = "";
-      var guestReset = inv.querySelector("#mz-gate-invite-guest");
-      if (guestReset) guestReset.style.display = "";
-    }
-    /* 📩 이메일 무료 등록 · 무료 열람권 쿠폰 (member.js) — 게이트 모달 안에 연결 */
+    /* 회원 영역(열람권 1클릭 열기·기존 회원 찾기) */
     var mslot = g.querySelector("#mz-gate-member");
     if (mslot && window.KorenartMember && window.KorenartMember.mountGate) {
       try {
@@ -2491,39 +2611,54 @@
     var box = text("div", "mz-gate-inline");
     var ilang = shareLang();
     var itxt = GATE_PAY_TXT[ilang] || GATE_PAY_TXT.ko;
+    var bt = GATE_BLOCK_TXT[ilang] || GATE_BLOCK_TXT.ko;
+    var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
     var ibuyOk = domesticBuyOk(ilang, info.url);
     box.innerHTML =
+      '<div class="mz-gate-inline__blk mz-gate-inline__blk--free">' +
+      '<span class="mz-gate__bhead"></span>' +
       '<button type="button" class="mz-gate-inline__invite"></button>' +
-      '<div class="mz-gate__paysep" data-mz-gate-paysep="1"><span></span></div>' +
-      '<b></b><p></p>' +
+      '</div>' +
+      '<div class="mz-gate-inline__blk mz-gate-inline__blk--paid">' +
+      '<span class="mz-gate__bhead"></span>' +
+      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
+      '<p class="mz-gate__soon"></p>' +
       '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
-      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>';
-    /* ① 최상단: 이메일 1권 무료 + 친구 초대 양쪽 1+1 (누르면 잠금 창 혜택 카드가 열린다) */
-    var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
+      '<p class="mz-gate-inline__msg"></p>' +
+      '</div>' +
+      '<div class="mz-gate-inline__blk mz-gate-inline__blk--play">' +
+      '<span class="mz-gate__bhead"></span>' +
+      '<a class="mz-gate__play" href="https://korenart.kr/play/' + ilang + '/" target="_blank" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
+      '</div>';
+    var bh = box.querySelectorAll(".mz-gate__bhead");
+    if (bh[0]) bh[0].textContent = ivt.head || bt.free;
+    if (bh[1]) bh[1].textContent = bt.paid;
+    if (bh[2]) bh[2].textContent = bt.play;
     var invBtn = box.querySelector("button.mz-gate-inline__invite");
     invBtn.textContent = ivt.inline || (ivt.mailT + " " + ivt.friendT);
     invBtn.addEventListener("click", function () { openGate(); });
-    /* ② 구분선 + 결제(또는 준비 중 안내) */
-    box.querySelector(".mz-gate__paysep span").textContent = itxt.sep;
-    box.querySelector("b").textContent = t.title;
-    box.querySelector("p").textContent = t.sub;
+    var pa = box.querySelector("a.mz-gate__pass");
+    var sn = box.querySelector(".mz-gate__soon");
+    if (ilang === "ko") { pa.href = GROBLE_URL; pa.textContent = t.pass; }
+    else if (ilang === "en") { pa.href = PASS_URL; pa.textContent = t.pass; sn.textContent = t.passSoon || ""; }
+    else { pa.style.display = "none"; pa.removeAttribute("href"); pa.textContent = t.pass; sn.textContent = t.pass; }
+    if (!sn.textContent) sn.style.display = "none";
     var a = box.querySelector("a.mz-gate__buy");
+    var msg = box.querySelector(".mz-gate-inline__msg");
     if (ibuyOk) {
       a.textContent = t.buy + (info.price ? " — " + info.price : "");
       a.href = info.url;
+      msg.textContent = t.title + " — " + t.sub;
     } else {
       a.style.display = "none"; a.removeAttribute("href");
-      box.querySelector("p").textContent = itxt.pending || t.sub;
+      msg.textContent = itxt.pending || (t.title + " — " + t.sub);
     }
-    var pa = box.querySelector("a.mz-gate__pass");
-    if (pa) {
-      if (ilang === "en") { pa.href = PASS_URL; pa.textContent = t.pass; }
-      else { pa.style.display = "none"; pa.removeAttribute("href"); }
-    }
-    var ub = box.querySelector("button.mz-gate__unlocklink");
-    if (ub) { ub.textContent = t.unlockLabel; ub.addEventListener("click", function () { openGate(); }); }
-    /* 인라인 잠금 창 안에도 3장 보너스 1줄 — ko=피클, en/ja/zh는 GLOBAL_AI_OFFER 활성 시에만 */
-    if (offerCfg(ilang)) {
+    var play = box.querySelector(".mz-gate__play");
+    var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
+    var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
+    var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
+    /* AI 미션(피클·글로벌 AI) — 무광고 구독자에겐 표시하지 않는다 */
+    if (!isAdFree() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
       if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
     }
@@ -3165,6 +3300,7 @@
   }
 
   function initFreeBookAds() {
+    if (isAdFree()) return;
     if (C.page !== "read") return;
     /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 슬림 AdSense 광고 */
     var previewOnly = !C.free;
@@ -3252,6 +3388,14 @@
 
   function initGate() {
     if (C.page !== "read") return;
+    /* 무광고 구독자: 잠금 게이트를 세우지 않는다 — 모든 책을 광고 없이 잠금 없이 전체 열람 */
+    if (isAdFree()) {
+      GATE.active = true; GATE.unlocked = true;
+      C.adsAllowed = false;
+      if (!C.free) { try { retractReaderTopAds(); } catch (e) {} }
+      loadCheckout();
+      return;
+    }
     if (C.free || /^free-/.test(C.slug)) return;   /* 무료 책은 잠그지 않는다 — 전체 공개 */
     /* 회원 열람권(쿠폰)으로 이미 열린 책이면 게이트를 세우지 않는다 — 전체 공개 + 광고 포함 리더 모드 */
     if (window.__kmReaderUnlocked === true) {
@@ -3797,8 +3941,9 @@
       initFreeBookAds();
       mountPrint();
       initGameokReaderHook();
-      /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너도 즉시 갱신 */
-      document.addEventListener("km:member", function () { try { syncLangSlots(); } catch (e) {} });
+      try { applyAdFreeMode(); } catch (e) {}
+      /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너·무광고 구독 모드도 즉시 갱신 */
+      document.addEventListener("km:member", function () { try { applyAdFreeMode(); } catch (e) {} try { syncLangSlots(); } catch (e) {} });
       /* member.js(defer) 초기화가 끝난 load 시점에 로그인 상태로 상단 배너 버튼 문구를 한 번 더 맞춘다 */
       window.addEventListener("load", function () { try { syncLangSlots(); } catch (e) {} });
       MZ_READY = true;

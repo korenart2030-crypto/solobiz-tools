@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 266종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 268종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 266종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 268종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 266종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 268종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "266 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "268 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 266 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 268 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (266 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (268 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全266点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全268点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体266点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体268点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体266点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体268点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 266 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 268 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 266 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 268 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 266 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 268 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -25190,6 +25190,423 @@ window.STORE = {
     "big_jp": "assets/covers/fp2-jp-ja.webp",
     "cn": "assets/covers/fp2-jp-ja-card.webp",
     "big_cn": "assets/covers/fp2-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "care-worker-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 요양보호사 한권 완전 정복 정식 교재",
+    "en": "2027 Korean Care Worker Qualification Exam — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・療養保護士 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國療養保護士 一冊完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 546쪽 (100화면) · 2027 요양보호사 100화면 정식 교재 · PART 1 요양보호 개론 · PART 2 의학·간호학적 기초지식 · PART 3 요양보호 각론 · 실기 핵심 동작 60선 · 실전 CBT 100제·해설 100 · 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 계산·기준 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 표 60개 · 전체 목차 100링크 · 부록 A~G",
+    "en": "Approx. 546 pages (100 screens) · 2027 Korean Care Worker (Yoyangbohosa) exam textbook (Korean edition) · Part 1 Overview of Care Work · Part 2 Medical & Nursing Basics · Part 3 Care Work Practice · 60 core practical skills · 100 CBT practice questions with solutions · 436 SVG figures · 99 saved checklists (603 items) · 7 formula cards · 20 comparison cards · 100 key cards · 60 tables · 100-link contents · Appendices A–G",
+    "jp": "約 546 ページ (100 画面) · 2027 韓国・療養保護士 100画面正規教材 · 第1部 療養保護概論 · 第2部 医学・看護学的基礎知識 · 第3部 療養保護各論 · 実技核心動作60選 · 実戦CBT 100題・解説100 · 図解436点 · 保存チェックリスト99ボックス(603項目) · 計算・基準カード7点 · 比較カード20枚 · 要点カード100点 · 表60点 · 全体目次100リンク · 付録A〜G",
+    "cn": "約 546 頁 (100 畫面) · 2027 韓國療養保護士 100畫面正規教材 · 第1部 療養保護概論 · 第2部 醫學·護理學基礎知識 · 第3部 療養保護各論 · 實技核心動作60選 · 實戰CBT 100題·解析100 · 圖表·圖解436張 · 儲存型檢核表99盒(603項) · 計算·基準卡7張 · 比較卡20張 · 重點卡100張 · 表60個 · 完整目錄100連結 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "요양보호사는 요양보호 개론·기초지식·각론과 실기 동작 순서에서 승부가 갈립니다 — 100화면·도표 436개로 정리하는 정식 교재.",
+    "en": "The Care Worker exam is decided by care-work theory, clinical basics and the order of practical skills — a 100-screen textbook with 436 figures.",
+    "jp": "療養保護士は概論・基礎知識・各論と実技の動作順序で決まる — 100画面・図解436点の正規教材。",
+    "cn": "療養保護士勝負在於概論·基礎知識·各論與實技動作順序 — 100畫面·圖解436張的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 546쪽 (100화면) — 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 계산·기준 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 표 60개 · 전체 목차 100링크 · 실기 핵심 동작 60선 · 실전 CBT 100제·해설 100 · 부록 A~G",
+     "이론 3개 PART 64화면 — 요양보호 개론(01~18) · 의학·간호학적 기초지식(01~20) · 요양보호 각론(01~26)",
+     "실기 핵심 동작 60선(c01~c60) — 질문 → 핵심 동작/정답 → 팁의 3칸 카드",
+     "실전 CBT 100제(Q01~Q100) — 5지선다, 필기 50·실기 50문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
+     "웹 리더 — korenart.kr/read/care-worker-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 546 pages (100 screens) — 436 SVG figures · 99 saved checklists (603 items) · 7 formula cards · 20 comparison cards · 100 key cards · 60 tables · 100-link contents · 60 core practical skills · 100 CBT questions with solutions · Appendices A–G",
+     "Three theory parts, 64 screens — Overview of Care Work (01–18) · Medical & Nursing Basics (01–20) · Care Work Practice (01–26)",
+     "60 core practical skills (c01–c60) — three-slot cards: question → skill/answer → tip",
+     "100 CBT practice questions (Q01–Q100) — five-choice, 50 written + 50 practical, answers ①–⑤ 20 each, 100 explanations (A01–A100)",
+     "Web reader — korenart.kr/read/care-worker-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 546 ページ (100 画面) — 図解436点 · 保存チェックリスト99ボックス(603項目) · 計算・基準カード7点 · 比較カード20枚 · 要点カード100点 · 表60点 · 全体目次100リンク · 実技核心動作60選 · 実戦CBT 100題・解説100 · 付録A〜G",
+     "理論3パート64画面 — 療養保護概論(01〜18) · 医学・看護学的基礎知識(01〜20) · 療養保護各論(01〜26)",
+     "実技核心動作60選(c01〜c60) — 質問 → 核心動作/正解 → ヒントの3枠カード",
+     "実戦CBT 100題(Q01〜Q100) — 五肢択一、筆記50・実技50問、正解①〜⑤各20問、解説100(A01〜A100)",
+     "ウェブリーダー — korenart.kr/read/care-worker-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 546 頁 (100 畫面) — 圖表·圖解436張 · 儲存型檢核表99盒(603項) · 計算·基準卡7張 · 比較卡20張 · 重點卡100張 · 表60個 · 完整目錄100連結 · 實技核心動作60選 · 實戰CBT 100題·解析100 · 附錄A~G",
+     "理論3部64畫面 — 療養保護概論(01~18) · 醫學·護理學基礎知識(01~20) · 療養保護各論(01~26)",
+     "實技核心動作60選(c01~c60) — 問題 → 核心動作/答案 → 提示的三格卡",
+     "實戰CBT 100題(Q01~Q100) — 五選一、筆試50·實技50題、答案①~⑤各20題、解析100(A01~A100)",
+     "網頁閱讀器 — korenart.kr/read/care-worker-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 546,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 546쪽)",
+    "en": "Web reader, 100 screens (approx. 546 pages)",
+    "jp": "ウェブリーダー100画面（約546ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 546 頁）"
+   },
+   "list_price": {
+    "kr": "₩18,000",
+    "en": "₩18,000",
+    "jp": "₩18,000",
+    "cn": "₩18,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "요양보호사",
+     "요양보호사 시험",
+     "요양보호사 CBT",
+     "요양보호론",
+     "장기요양보험"
+    ],
+    "en": [
+     "Korean Care Worker",
+     "Yoyangbohosa",
+     "care worker exam"
+    ],
+    "jp": [
+     "療養保護士",
+     "요양보호사"
+    ],
+    "cn": [
+     "療養保護士",
+     "요양보호사"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 요양보호사 이론 3개 PART 64화면과 실기 핵심 동작 60선·실전 CBT 100제를 100화면에 담고, 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 계산·기준 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 표 60개 · 실전 CBT 100제·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Korean Care Worker exam in 100 screens: three theory parts (64 screens), 60 core practical skills, 100 CBT questions with solutions, 436 figures, 99 saved checklists (603 items), 7 formula cards, 20 comparison cards, 100 key cards, 60 tables and Appendices A–G.",
+    "jp": "2027 韓国・療養保護士の理論3パート64画面と実技核心動作60選・実戦CBT 100題を100画面に。図解436点、保存チェックリスト99ボックス（603項目）、計算・基準カード7点、比較カード20枚、要点カード100点、表60点、付録A〜Gで整理。",
+    "cn": "將 2027 韓國療養保護士理論3部64畫面與實技核心動作60選·實戰CBT 100題收錄於 100 畫面：圖表·圖解436張、儲存型檢核表99盒（603項）、計算·基準卡7張、比較卡20張、重點卡100張、表60個、附錄A~G。"
+   },
+   "who": {
+    "kr": "2027년 요양보호사 자격시험(CBT)을 준비하며 이론 3과목을 한 권으로 정리하고, 실기 핵심 동작 60선과 실전 CBT 100제로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Korean Care Worker CBT exam who want all three theory subjects in one volume, finished with 60 core practical skills and 100 CBT questions.",
+    "jp": "2027年度の韓国・療養保護士 CBT 試験に向けて3科目を一冊で整理し、実技核心動作60選と実戦CBT 100題で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年韓國療養保護士 CBT 考試、想把三科整理於一冊並以實技核心動作60選與實戰CBT 100題總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "요양보호사",
+     "약 546쪽 (100화면)",
+     "도표·도해 436개",
+     "실기 동작 60선",
+     "실전 CBT 100제",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean Care Worker",
+     "Approx. 546 pages (100 screens)",
+     "436 SVG figures",
+     "60 practical skills",
+     "100 CBT questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "療養保護士",
+     "約 546 ページ (100 画面)",
+     "図解 436 点",
+     "実技核心動作 60 選",
+     "実戦 CBT 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "療養保護士",
+     "約 546 頁 (100 畫面)",
+     "圖表·圖解 436 張",
+     "實技核心動作 60 選",
+     "實戰 CBT 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 요양보호사 한권 완전 정복 정식 교재 | 100화면 · 도표 436개 · 실전 CBT 100제",
+    "en": "2027 Korean Care Worker Qualification Exam — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・療養保護士 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國療養保護士 一冊完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 546쪽 (100화면) · 요양보호 개론 · 의학·간호학적 기초지식 · 요양보호 각론 · 실기 핵심 동작 60선 · 실전 CBT 100제·해설 100 · 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 546 pages (100 screens) · 436 SVG figures · 99 saved checklists (603 items) · 60 practical skills · 100 CBT questions with solutions · Appendices A–G · ₩4,900.",
+    "jp": "約 546 ページ (100 画面) · 図解 436 点 · 保存チェックリスト 99 ボックス（603 項目） · 実技核心動作 60 選 · 実戦 CBT 100 題 · 付録 A〜G · ₩4,900.",
+    "cn": "約 546 頁 (100 畫面) · 圖表·圖解 436 張 · 儲存型檢核表 99 盒（603 項） · 實技核心動作 60 選 · 實戰 CBT 100 題 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/care-worker-kr-ko-card.webp",
+    "big_kr": "assets/covers/care-worker-kr-ko.webp",
+    "en": "assets/covers/care-worker-kr-ko-card.webp",
+    "big_en": "assets/covers/care-worker-kr-ko.webp",
+    "jp": "assets/covers/care-worker-kr-ko-card.webp",
+    "big_jp": "assets/covers/care-worker-kr-ko.webp",
+    "cn": "assets/covers/care-worker-kr-ko-card.webp",
+    "big_cn": "assets/covers/care-worker-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "kaigo-fukushi-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027년판 개호복지사 국가시험 완전 합격 정통 텍스트＆실전 모의 100문 (일본어판)",
+    "en": "2027 Japanese Certified Care Worker (Kaigo Fukushishi) National Exam — Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027年版 介護福祉士 国家試験 完全合格 正統テキスト＆実戦模擬100問",
+    "cn": "2027年版 介護福祉士 國家考試 完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "sub": {
+    "kr": "約 192 ページ (100 画面) · 2027年版 介護福祉士 国家試験 完全合格 正統テキスト＆実戦模擬100問 · 4領域13科目（人間と社会·介護·こころとからだのしくみ·医療的ケア＋総合問題）· 図解308点 · 保存チェックリスト100ボックス(511項目) · 整理カード50点 · 表78点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+    "en": "Approx. 192 pages (100 screens) · 2027 Certified Care Worker National Exam textbook (Japanese edition) · 4 domains, 13 subjects: Human & Society, Care, Understanding the Mind & Body, Medical Care + comprehensive questions · 308 SVG figures · 100 saved checklists (511 items) · 50 review cards · 78 tables · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core memorization & practice items · Appendices A–G",
+    "jp": "約 192 ページ (100 画面) · 2027年版 介護福祉士 国家試験 完全合格 正統テキスト＆実戦模擬100問 · 4領域13科目（人間と社会・介護・こころとからだのしくみ・医療的ケア＋総合問題）· 図解308点 · 保存チェックリスト100ボックス(511項目) · 整理カード50点 · 表78点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+    "cn": "約 192 頁 (100 畫面) · 2027年版 介護福祉士 國家考試 完全合格 正統教材＆實戰模擬100問（日文版）· 4領域13科目 · 圖解308點 · 儲存型檢核表100盒(511項) · 整理卡50張 · 表78個 · 要點卡100張 · 完整目錄100連結 · 實戰模擬100問 · 詳細解析100 · 核心背誦·實務60選 · 附錄A〜G"
+   },
+   "hook": {
+    "kr": "개호복지사는 4영역 13과목의 넓은 범위를 '도표와 숫자'로 정리하는 싸움입니다 — 100화면·도해 308점 정식 교재.",
+    "en": "The Care Worker exam is won by organising four domains and thirteen subjects into figures and numbers — a 100-screen textbook with 308 diagrams.",
+    "jp": "介護福祉士は4領域13科目の広い範囲を「図解と数字」で整理する戦い — 100画面・図解308点の正規教材。",
+    "cn": "介護福祉士是將4領域13科目的廣大範圍以「圖解與數字」整理起來的戰鬥 — 100畫面·圖解308點正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 192 ページ (100 画面) — 図解308点 · 保存チェックリスト100ボックス(511項目) · 整理カード50点 · 表78点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+     "4領域13科目 — 人間と社会（3科目）· 介護（4科目）· こころとからだのしくみ（4科目）· 医療的ケア（喀痰吸引・経管栄養）＋総合問題",
+     "核心暗記・実務60選（C01〜C60）— 6つの係数ではなく、数字と制度を一問一答の3枠カードで確認",
+     "実戦模擬100問(Q01〜Q100) — 五肢択一、正解①〜⑤各20問、詳細解説100(A01〜A100)",
+     "ウェブリーダー — korenart.kr/read/kaigo-fukushi-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 192 pages (100 screens) — 308 SVG figures · 100 saved checklists (511 items) · 50 review cards · 78 tables · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core memorization & practice items · Appendices A–G",
+     "4 domains, 13 subjects — Human & Society (3) · Care (4) · Understanding the Mind & Body (4) · Medical Care (sputum suction, tube feeding) + comprehensive questions",
+     "60 core memorization & practice items (C01–C60) — numbers and systems in quick three-slot cards",
+     "100 mock questions (Q01–Q100) — five-choice, answers ①–⑤ 20 each, 100 detailed explanations (A01–A100)",
+     "Web reader — korenart.kr/read/kaigo-fukushi-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 192 ページ (100 画面) — 図解308点 · 保存チェックリスト100ボックス(511項目) · 整理カード50点 · 表78点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+     "4領域13科目 — 人間と社会（3科目）· 介護（4科目）· こころとからだのしくみ（4科目）· 医療的ケア（喀痰吸引・経管栄養）＋総合問題",
+     "核心暗記・実務60選（C01〜C60）— 数字と制度を一問一答の3枠カードで確認",
+     "実戦模擬100問（Q01〜Q100）— 五肢択一、正解①〜⑤各20問、詳細解説100（A01〜A100）",
+     "ウェブリーダー — korenart.kr/read/kaigo-fukushi-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 192 頁 (100 畫面) — 圖解308點 · 儲存型檢核表100盒(511項) · 整理卡50張 · 表78個 · 要點卡100張 · 完整目錄100連結 · 實戰模擬100問 · 詳細解析100 · 核心背誦·實務60選 · 附錄A~G",
+     "4領域13科目 — 人間與社會（3科目）· 介護（4科目）· 身心機制（4科目）· 醫療照護（吸痰·管灌）＋綜合問題",
+     "核心背誦·實務60選（C01~C60）— 以三格問答卡確認數字與制度",
+     "實戰模擬100問（Q01~Q100）— 五選一、答案①~⑤各20題、詳細解析100（A01~A100）",
+     "網頁閱讀器 — korenart.kr/read/kaigo-fukushi-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 192,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 192ページ)",
+    "en": "Web reader, 100 screens (approx. 192 pages)",
+    "jp": "ウェブリーダー100画面（約192ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 192 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "개호복지사",
+     "介護福祉士",
+     "개호복지사 국가시험"
+    ],
+    "en": [
+     "Kaigo Fukushishi",
+     "Certified Care Worker",
+     "Japanese care worker exam"
+    ],
+    "jp": [
+     "介護福祉士",
+     "介護福祉士国家試験",
+     "第39回 介護福祉士"
+    ],
+    "cn": [
+     "介護福祉士",
+     "介護福祉士國家考試"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027年版 介護福祉士 국가시험의 4영역 13과목을 100화면에 담고, 도해 308점 · 저장 체크리스트 100박스(511항목) · 정리 카드 50점 · 표 78점 · 핵심 카드 100점 · 핵심 암기·실무 60선 · 실전 모의 100문 · 상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Certified Care Worker National Exam in 100 screens: four domains and 13 subjects, 308 figures, 100 saved checklists (511 items), 50 review cards, 78 tables, 100 key cards, 60 core memorization items, 100 mock questions with 100 detailed solutions and Appendices A–G.",
+    "jp": "2027年版 介護福祉士国家試験の4領域13科目を100画面に。図解308点、保存チェックリスト100ボックス（511項目）、整理カード50点、表78点、要点カード100点、核心暗記・実務60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 年版 介護福祉士國家考試的4領域13科目收錄於 100 畫面：圖解308點、儲存型檢核表100盒（511項）、整理卡50張、表78個、要點卡100張、核心背誦·實務60選、實戰模擬100問、詳細解析100、附錄A~G。"
+   },
+   "who": {
+    "kr": "2027년(제39회) 介護福祉士 국가시험을 준비하며 4영역 13과목을 체계적으로 정리하고, 실전 모의 100문과 핵심 암기·실무 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 (39th) Japanese Certified Care Worker National Exam who want four domains and 13 subjects organised screen by screen, finished with 100 mock questions and 60 core items.",
+    "jp": "2027年度（第39回）介護福祉士国家試験に向けて4領域13科目を体系的に整理したい受験生、実戦模擬100問と核心暗記・実務60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年（第39回）介護福祉士國家考試、想系統整理4領域13科目並以實戰模擬100問與核心背誦·實務60選總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "介護福祉士",
+     "約 192 ページ (100 画面)",
+     "図解 308 点",
+     "核心暗記・実務 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "en": [
+     "Certified Care Worker",
+     "Approx. 192 pages (100 screens)",
+     "308 SVG figures",
+     "60 core items",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "介護福祉士",
+     "約 192 ページ (100 画面)",
+     "図解 308 点",
+     "核心暗記・実務 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "介護福祉士",
+     "約 192 頁 (100 畫面)",
+     "圖解 308 點",
+     "核心背誦·實務 60 選",
+     "實戰模擬 100 問",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027年版 介護福祉士 国家試験 完全合格 正統テキスト＆実戦模擬100問（日本語版）",
+    "en": "2027 Japanese Certified Care Worker National Exam — Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027年版 介護福祉士 国家試験 完全合格 正統テキスト＆実戦模擬100問 | 100画面 · 図解308点 · 実戦模擬100問 · 核心暗記・実務60選",
+    "cn": "2027年版 介護福祉士 國家考試 完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "seoDesc": {
+    "kr": "約 192 ページ (100 画面) · 図解308点 · 保存チェックリスト100ボックス(511項目) · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G · ¥500.",
+    "en": "Approx. 192 pages (100 screens) · 308 SVG figures · 100 saved checklists (511 items) · 100 mock questions · 100 detailed solutions · 60 core items · Appendices A–G · ¥500.",
+    "jp": "約 192 ページ (100 画面) · 4領域13科目 · 図解308点 · 保存チェックリスト100ボックス(511項目) · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G · ¥500.",
+    "cn": "約 192 頁 (100 畫面) · 圖解 308 點 · 儲存型檢核表 100 盒（511 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心背誦·實務 60 選 · 附錄 A~G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
+    "big_kr": "assets/covers/kaigo-fukushi-jp-ja.webp",
+    "en": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
+    "big_en": "assets/covers/kaigo-fukushi-jp-ja.webp",
+    "jp": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
+    "big_jp": "assets/covers/kaigo-fukushi-jp-ja.webp",
+    "cn": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
+    "big_cn": "assets/covers/kaigo-fukushi-jp-ja.webp"
    },
    "previews": {
     "kr": [],

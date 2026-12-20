@@ -603,3 +603,18 @@ button.mz-printbtn .mz-printbtn__i{font-size:13px;line-height:1}
   html.mz-kind-webtoon #scroll > .ephead h2{color:#111!important}
 }
 @media print{ .mz-print-modal{display:none!important} }
+
+/* 2026-12-21 UX 대정리 — 상품 상세 3블록 안내 한 줄 (① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터) */
+.km-uxhub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.km-uxhub__it{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 11px;border-radius:12px;border:1.5px solid #D9D2C2;background:#FFFDF7;text-decoration:none !important;color:inherit !important;line-height:1.3}
+.km-uxhub__it b{font-size:13px;font-weight:900;letter-spacing:-.01em;color:#12352C}
+.km-uxhub__it span{font-size:11.4px;font-weight:700;color:#4A4335;word-break:keep-all}
+.km-uxhub__it--free{border-color:#9FD6C2;background:#F1FBF6}
+.km-uxhub__it--sub{border-color:#A9BFEF;background:#F3F7FF}
+.km-uxhub__it--sub b{color:#1B3E91}
+.km-uxhub__it--play{border-color:#9FD6C2;background:#F1FBF6}
+.km-uxhub__it:hover{filter:brightness(.985)}
+@media (max-width:560px){.km-uxhub{gap:6px}.km-uxhub__it{padding:8px 8px}.km-uxhub__it b{font-size:11.6px}.km-uxhub__it span{font-size:10.4px}}
+body.dark .km-uxhub__it,[data-theme='dark'] .km-uxhub__it{background:#1A2230;border-color:#3A4454}
+body.dark .km-uxhub__it b,[data-theme='dark'] .km-uxhub__it b{color:#E7F5EF}
+body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0FF}

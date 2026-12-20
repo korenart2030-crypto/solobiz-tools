@@ -564,6 +564,15 @@
     legalLoaded: {}
   };
   function isLoggedIn() { return !!(state.token && state.member); }
+  /* 무광고 구독(ad_free) — 회원 API member.ad_free === true 면 사이트 전체 광고·AI 미션·잠금 게이트를 100% 숨긴다 (2026-12-21) */
+  function isAdFree() {
+    var m = state.member;
+    if (!m) return false;
+    if (m.ad_free === true) return true;
+    if (m.ad_free === false) return false;
+    var t = m.ad_free_until ? Date.parse(m.ad_free_until) : 0;
+    return isFinite(t) && t > Date.now();
+  }
 
   function emitMember() {
     try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
@@ -1940,6 +1949,38 @@
     }
     return { free: free, redeemable: red && !free };
   }
+  /* 2026-12-21 UX 정리 — 상품 상세의 흩어진 안내를 ① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터 3블록 한 줄로 정렬 */
+  var UXM_TXT = {
+    ko: { free: ["① 무료 열람·보관", "이메일 등록 1권 무료 · 친구 초대 +10권"], sub: ["② 광고 없이 보기", "월 ₩2,900 구독하기"], play: ["③ GAMEOK 놀이터", "100% 무료 게임·퍼즐"] },
+    en: { free: ["① Free reading & keeping", "Email sign-up: 1 book free · invite +10"], sub: ["② Ad-free reading", "Passes & plans"], play: ["③ GAMEOK Playground", "100% free games & puzzles"] },
+    ja: { free: ["① 無料閲覧・保管", "メール登録で1冊無料・招待＋10冊"], sub: ["② 広告なしで読む", "単品購入・月額サブスク"], play: ["③ GAMEOK ひろば", "100% 無料ゲーム・パズル"] },
+    zh: { free: ["① 免費閱讀·永久保存", "信箱註冊免費 1 本・邀請 +10 本"], sub: ["② 無廣告閱讀", "單品購買・月費訂閱"], play: ["③ GAMEOK 遊樂場", "100% 免費遊戲·益智"] }
+  };
+  function mountProductHub() {
+    var pi = pathInfo();
+    if (pi.type !== "product") return;
+    if (document.getElementById("km-uxhub")) return;
+    var body = document.querySelector(".pdone__body");
+    if (!body) return;
+    var lang = currentLang();
+    var t = UXM_TXT[lang] || UXM_TXT.ko;
+    var subHref = (lang === "ko") ? "https://www.groble.im/products/CF3bEY" : ("/store/" + lang + "/#adfree-sub");
+    var subExt = (lang === "ko") ? ' target="_blank" rel="noopener"' : "";
+    var sec = document.createElement("nav");
+    sec.id = "km-uxhub"; sec.className = "km-uxhub"; sec.setAttribute("aria-label", t.free[0] + " / " + t.sub[0] + " / " + t.play[0]);
+    sec.innerHTML =
+      '<a class="km-uxhub__it km-uxhub__it--free" href="/store/member/?lang=' + esc(lang) + '"><b>' + esc(t.free[0]) + '</b><span>' + esc(t.free[1]) + '</span></a>' +
+      '<a class="km-uxhub__it km-uxhub__it--sub" href="' + esc(subHref) + '"' + subExt + '><b>' + esc(t.sub[0]) + '</b><span>' + esc(t.sub[1]) + '</span></a>' +
+      '<a class="km-uxhub__it km-uxhub__it--play" href="https://korenart.kr/play/' + esc(lang) + '/" target="_blank" rel="noopener"><b>' + esc(t.play[0]) + '</b><span>' + esc(t.play[1]) + '</span></a>';
+    var anchorEl = body.querySelector(".pd__buynote");
+    if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
+    else {
+      var firstSec = body.querySelector(".section");
+      if (firstSec && firstSec.parentNode) firstSec.parentNode.insertBefore(sec, firstSec);
+      else body.appendChild(sec);
+    }
+  }
+
   function mountProduct() {
     if (document.getElementById("km-pd")) return;
     var pi = pathInfo();
@@ -1960,6 +2001,10 @@
     var pi = pathInfo();
     var lang = currentLang();
     var ui = UI(lang);
+    /* 2026-12-21 UX 정리 — 비로그인 방문자에게는 상품 상세 상단 pdp-hero 의 ① 무료 열람·보관 블록이
+       같은 안내를 이미 한 블록으로 보여 준다. 중복 박스를 숨겨 안내를 한곳으로 모은다. */
+    if (!isLoggedIn() && document.querySelector("[data-pdp-hero]")) { box.style.display = "none"; box.innerHTML = ""; return; }
+    box.style.display = "";
     if ((isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug)) {
       var m0 = state.member || {};
       box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
@@ -2038,7 +2083,7 @@
       if (guestHint) guestHint.style.display = "none";
     } else {
       /* 이메일 등록 전 — 3단계 사용법 + 같은 [🔗 내 추천 링크 복사하기] 버튼(누르면 이메일 등록/로그인 모달) */
-      if (invShare) invShare.innerHTML = '<p class="km-gate__steps">' + esc(x("gate_steps", lang)) + "</p>" + keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
+      if (invShare) invShare.innerHTML = keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
       if (guestHint) guestHint.style.display = "none";
     }
     renderGateCreditCta();
@@ -2633,6 +2678,8 @@
     updateBannerText();
     mountNav();
     renderProductBox();
+    var _uh = document.getElementById("km-uxhub"); if (_uh && _uh.parentNode) _uh.parentNode.removeChild(_uh);
+    try { mountProductHub(); } catch (e) {}
     mountProductCta();
     refreshGates();
     refreshInlineGates();
@@ -2671,7 +2718,7 @@
     mountNav();
     mountReaderShare(pi);          /* 2026-12-20 05:31 — 모든 페이지 하단 추천 링크 복사 영역 */
     if (pi.type === "main") { mountBanner(); mountRefWelcome(); }
-    if (pi.type === "product") { mountProduct(); mountProductCta(); }
+    if (pi.type === "product") { mountProduct(); mountProductCta(); } mountProductHub();
     if (pi.type === "reader") bootReader(pi);
     try { fillReferralBlocks(); } catch (e) {}
 
@@ -2701,8 +2748,8 @@
     } catch (e) {}
     consumeClaimParam();
 
-    /* 토큰은 있는데 캐시가 없으면 me로 복구 */
-    if (state.token && !state.member && hasApi()) {
+    /* 토큰이 있으면 캐시 유무와 관계없이 me로 최신 회원 정보(무광고 구독 ad_free·열람권)를 갱신한다 */
+    if (state.token && hasApi()) {
       apiPost("me", { token: state.token }).then(function (d) {
         if (d && d.member) setSession(state.token, d.member);
       }).catch(function (err) {
@@ -2729,6 +2776,7 @@
     refreshGates: refreshGates,
     refreshAll: refreshAll,
     getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
+    isAdFree: isAdFree,
     setSession: setSession,
     clearSession: clearSession,
     apiBase: apiBase,
