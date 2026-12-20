@@ -84,8 +84,8 @@
       ja: {"t": "2027 新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", "s": "全48画面 · 節税シミュレーター · 30項目チェックリスト · A4 95ページ + A5 大きな文字230ページ + EPUB · 広告なし", "w": "定価 ¥2,980", "n": "¥780", "d": "74", "u": "https://korenart.kr/store/p/ja/jp-tax-nisa-ja.html", "b": "https://payhip.com/b/B18z9"}
     },
     'Free-TW-ETF-Cashflow-Full': {
-      ko: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "47 篇閱讀器 · 股息稅負試算器 · 資產配置追蹤器 · A4 83 頁 + A5 大字版 183 頁 + EPUB · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"},
-      zh: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "47 篇閱讀器 · 股息稅負試算器 · 資產配置追蹤器 · A4 83 頁 + A5 大字版 183 頁 + EPUB · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"}
+      ko: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "60 畫面閱讀器(約 284 頁) · 股息稅負試算器 · 資產配置追蹤器 · 圖表 260 張 · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"},
+      zh: {"t": "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", "s": "60 畫面閱讀器(約 284 頁) · 股息稅負試算器 · 資產配置追蹤器 · 圖表 260 張 · 無廣告", "w": "原價 US$19.99", "n": "US$4.99", "d": "75", "u": "https://korenart.kr/store/p/zh/tw-etf-cashflow.html", "b": "https://payhip.com/b/sta0u"}
     },
     'Free-Golf-90Kit': {
       ko: {"t": "골프 100타·90타 자가 진단 & 코스 매니지먼트 키트", "s": "미스샷 12원인 진단 · 처방 카드 12장 · 홀별 클럽 전략 · 10타 배분표 · WHS·신페리오 — 본책 A4 58쪽 + 큰글씨 148쪽 + 오프라인 진단기 2종", "w": "정가 ₩19,000", "n": "₩4,900", "d": "58", "u": "https://korenart.kr/store/p/ko/golf-90-kit.html", "b": "https://litt.ly/solobiztools/sale/sqrDI9y"},

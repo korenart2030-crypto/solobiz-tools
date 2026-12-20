@@ -552,7 +552,7 @@
       small: "最熱賣三款 — 點封面即可看實物預覽。",
       note: "付費書：無廣告 · 免費書：免費・含廣告",
       items: [
-        { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "股息稅負試算器 + 資產配置追蹤器 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "約 284 頁 (60 畫面) · 8.5% 合併計稅·二代健保 2 萬元門檻·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
         { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-card.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "約 232 頁 (60 畫面) · 勞保年金 A/B 式·勞退 6% 自提·115 年度綜所稅·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
         { slug: "zh/tw-foreclosure", cover: "tw-foreclosure-zh-card.webp", t: "2027 台灣法拍屋・低總價老屋 實戰攻略套件", s: "約 244 頁 (60 畫面) · 554萬宅老屋·一拍減價 20%·總投入 7 層·空置 20% 壓力測試·24 項風險檢核·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false }
       ] }

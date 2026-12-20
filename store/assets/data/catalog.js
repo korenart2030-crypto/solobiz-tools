@@ -14175,10 +14175,10 @@ window.STORE = {
     "cn": "腸道健康·飲食重置21天"
    },
    "sub": {
-    "kr": "약 33쪽 (33화면) · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록",
-    "en": "Approx. 33 pages (33 screens) · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump",
-    "jp": "約33ページ (33画面) · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録",
-    "cn": "約33頁 (33畫面) · 改變便秘、腹脹和午後睏倦的一盤順序與21天記錄"
+    "kr": "약 226쪽 (60화면) · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만 · 도표·도해 211개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 226 pages (60 screens) · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump · 211 SVG figures · 61 saved checklists (306 items) · 45 calculator cards · 61 key cards · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約226ページ (60画面) · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 · 図解211点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード45点 · 要点カード61枚 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 226 頁 (60 畫面) · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "이 책은 ‘좋은 음식 목록’이 아니라 ‘바꾸는 순서’를 다룬다.",
@@ -14188,24 +14188,28 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "장이 보내는 신호 — 배변 횟수, 복부팽만, 식후 졸림, 그리고 기록. 1부는 고치기 전에 읽는 네 가지다.",
-     "한 접시 리셋 — 접시 비율, 섬유 두 종류, 발효식품, 물. 2부는 오늘 저녁부터 바꿀 수 있는 네 가지다.",
-     "습관과 지속 — 식사 시간, 식후 걷기, 잠과 스트레스, 진료 기준. 3부는 21일을 유지하고 멈출 때를 아는 네 가지다."
+     "정식 교재급 웹 리더 약 226쪽 (60화면) — 도표·도해 211개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 표 13개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+     "장이 보내는 신호 — 배변 주 3회~하루 3회·브리스톨 3~4형, 팽만 3원인, 식후 졸림과 혈당 곡선, 3줄 기록 14일, 로마 IV, 설사 48시간·만성 4주, FODMAP 5묶음, 위산과 소화 5단계.",
+     "한 접시 리셋과 처방 — 한 접시 1/2·1/4·1/4, 섬유 25g 두 종류, 물 1.8L, 발효식품 3종, 식사 간격 4~5시간·저녁 20시, 식후 10분 걷기, 수면 7시간, 증상별 처방 6가지.",
+     "병원과 경고 신호 — 경고 신호 5, 50세 이상 분변잠혈·양성 시 대장내시경, 2주 체중 2% 감소, 21일 중단·응급 기준, 진료 준비(3줄 기록·복약 목록·질문 5)."
     ],
     "en": [
-     "Signals your gut sends — Frequency, bloating, the afternoon dip, and the log. Four chapters to read before changing anything.",
-     "The one-plate reset — Plate ratio, two kinds of fibre, fermented foods, water. Four things you can change tonight.",
-     "Habits that hold — Meal timing, walking after eating, sleep and stress, and the clinic line. Four chapters for keeping 21 days and knowing when to stop."
+     "Textbook-grade web reader, approx. 226 pages (60 screens) — 211 SVG figures · 61 saved checklists (306 items) · 45 calculator cards · 61 key cards · 13 tables · 60-link contents · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+     "Signals your gut sends — Frequency three times a week to three times a day, Bristol 3–4, three causes of bloating, the afternoon dip and the glucose curve, a 14-day three-line log, Rome IV, diarrhoea 48 hours and chronic 4 weeks, five FODMAP groups, five steps of stomach acid and digestion.",
+     "The one-plate reset and remedies — half vegetables, 1/4 protein, 1/4 whole grains; 25 g of fibre in two kinds; 1.8 L of water; three fermented foods; meals 4–5 hours apart, dinner by 20:00; a 10-minute walk after meals; 7 hours of sleep; remedies for six symptoms.",
+     "The clinic and red flags — 5 red flags, annual faecal occult blood from age 50 and colonoscopy if positive, 2% weight loss in 2 weeks, when to stop the 21 days and go to emergency, preparing for a visit (three-line log, medication list, five questions)."
     ],
     "jp": [
-     "腸が送るサイン — 排便の回数、腹部膨満、食後の眠気、そして記録。第1部は変える前に読む四章です。",
-     "一皿リセット — 皿の比率、二種類の食物繊維、発酵食品、水。第2部は今夜から変えられる四つです。",
-     "習慣と継続 — 食事の時刻、食後の歩行、睡眠とストレス、受診の基準。第3部は21日を保ち、やめる時を知る四章です。"
+     "正規教材級ウェブリーダー 約226ページ (60画面) — 図解211点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード45点 · 要点カード61枚 · 表13点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+     "腸が送るサイン — 排便 週3回〜1日3回・ブリストル3〜4型、膨満の3原因、食後の眠気と血糖曲線、3行記録14日、ローマIV、下痢48時間・慢性4週、FODMAP 5群、胃酸と消化の5段階。",
+     "一皿リセットと処方 — 一皿 1/2・1/4・1/4、食物繊維25gを2種類、水1.8L、発酵食品3種、食事間隔4〜5時間・夕食20時、食後10分の歩行、睡眠7時間、症状別の処方6つ。",
+     "病院と警告サイン — 警告サイン5、50歳以上は年1回の便潜血・陽性なら大腸内視鏡、2週間で体重2%減、21日の中止・救急基準、受診の準備（3行記録・服薬リスト・質問5）。"
     ],
     "cn": [
-     "腸道發來的訊號 — 排便次數、腹脹、餐後睏倦，以及記錄。第一部是改變之前要讀的四章。",
-     "一盤重置 — 盤子比例、兩種纖維、發酵食品、水。第二部是今晚就能動手的四件事。",
-     "習慣與堅持 — 吃飯時間、飯後走路、睡眠與壓力、就診標準。第三部是守住21天、也知道何時該停的四章。"
+     "正規教材級網頁閱讀器 約 226 頁 (60 畫面) — 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 表格 13 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G",
+     "腸道發來的訊號 — 排便 每週 3 次～一天 3 次·布里斯托 3~4 型、脹氣 3 原因、餐後睏倦與血糖曲線、三行記錄 14 天、羅馬 IV、腹瀉 48 小時·慢性 4 週、FODMAP 5 類、胃酸與消化 5 階段。",
+     "一盤重置與處方 — 一盤 1/2·1/4·1/4、纖維 25g 兩種、水 1.8L、發酵食品 3 種、用餐間隔 4~5 小時·晚餐 20 時、餐後散步 10 分鐘、睡眠 7 小時、六種症狀處方。",
+     "醫院與警訊 — 警訊 5、50 歲以上每年一次糞便潛血·陽性做大腸鏡、2 週體重減 2%、21 天中止·急救標準、看診準備（三行記錄·用藥清單·問題 5）。"
     ]
    },
    "price": {
@@ -14239,14 +14243,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 40,
-    "chapters": 12
+    "pages": 226,
+    "chapters": 40
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB",
-    "en": "PDF 40 pages + EPUB",
-    "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 226쪽)",
+    "en": "Web reader, 60 screens (approx. 226 pages)",
+    "jp": "ウェブリーダー60画面（約226ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 226 頁）"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -14286,16 +14290,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
+    "kr": "배변 주 3회~하루 3회·브리스톨 3~4형, 팽만 3원인, 식후 졸림, 3줄 기록, 장내미생물 100조, 한 접시 1/2·1/4·1/4, 섬유 25g 두 종류, 물 1.8L, 발효식품 3종, 식사 간격 4~5시간, 식후 10분 걷기, 수면 7시간, 경고 신호 5 — 변비·복부팽만·식후 졸림을 바꾸는 순서를 60화면으로 정리했습니다.",
+    "en": "Bowel movements three times a week to three times a day and Bristol 3–4, three causes of bloating, the afternoon dip, a three-line log, 100 trillion gut microbes, half-plate vegetables with 1/4 protein and 1/4 whole grains, 25 g of fibre in two kinds, 1.8 L of water, three fermented foods, meals 4–5 hours apart, a 10-minute walk after meals, 7 hours of sleep and 5 red flags — the order that changes constipation, bloating and the afternoon slump, in 60 screens.",
+    "jp": "排便 週3回〜1日3回・ブリストル3〜4型、膨満の3原因、食後の眠気、3行記録、腸内細菌100兆個、一皿 1/2・1/4・1/4、食物繊維25gを2種類、水1.8L、発酵食品3種、食事間隔4〜5時間、食後10分の歩行、睡眠7時間、警告サイン5 — 便秘・腹部膨満・食後の眠気を変える順番を60画面にまとめました。",
+    "cn": "排便每週 3 次～一天 3 次·布里斯托 3~4 型、脹氣 3 原因、餐後睏倦、三行記錄、腸道菌 100 兆個、一盤 1/2·1/4·1/4、纖維 25g 兩種、水 1.8L、發酵食品 3 種、用餐間隔 4~5 小時、餐後散步 10 分鐘、睡眠 7 小時、警訊 5 —— 把改變便秘、腹脹、餐後睏倦的順序整理成 60 畫面。"
    },
    "who": {
-    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
-    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
-    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
+    "kr": "변비·복부팽만·식후 졸림이 반복되는 사람, 과민성 장으로 고생하는 사람, 약이나 검사 전에 생활부터 바꿔 보려는 사람.",
+    "en": "Anyone whose constipation, bloating or afternoon dip keeps coming back, anyone living with irritable bowel, and anyone who wants to start with daily habits before medicines or tests.",
+    "jp": "便秘・腹部膨満・食後の眠気が繰り返す人、過敏性腸で困っている人、薬や検査の前に生活から変えてみたい人。",
+    "cn": "便秘、腹脹、餐後睏倦反覆出現的人，為腸躁所苦的人，想在吃藥或檢查前先從生活改起的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -14314,28 +14318,45 @@ window.STORE = {
      "장 건강",
      "변비 탈출",
      "복부 팽만",
-     "식후 졸림"
+     "식후 졸림",
+     "약 226쪽 (60화면)",
+     "도표·도해 211개",
+     "체크리스트 61박스",
+     "실전 진단 100문항",
+     "핵심 공식·숫자 60선"
     ],
     "en": [
      "gut health",
      "bloating",
      "constipation relief",
-     "gut reset"
+     "gut reset",
+     "Approx. 226 pages (60 screens)",
+     "211 SVG figures",
+     "61 saved checklists",
+     "100-question practice check",
+     "60 key rules and numbers"
     ],
     "jp": [
-     "新刊",
-     "AI仕事術",
-     "習慣術",
-     "電子書籍",
-     "腸内環境・食リセット 21日"
+     "腸内環境",
+     "便秘解消",
+     "腹部膨満",
+     "食後の眠気",
+     "約226ページ (60画面)",
+     "図解211点",
+     "チェックリスト61",
+     "実戦診断100問",
+     "要点ルール・数値60選"
     ],
     "cn": [
-     "新書",
-     "AI 工作流",
-     "習慣養成",
-     "電子書",
      "腸道健康",
-     "飲食重置21天"
+     "便秘改善",
+     "腹脹",
+     "餐後睏倦",
+     "約 226 頁 (60 畫面)",
+     "圖表·圖解 211 張",
+     "檢核表 61 盒",
+     "實戰診斷 100 題",
+     "核心規則·數字 60 選"
     ]
    },
    "seoTitle": {
@@ -14345,10 +14366,10 @@ window.STORE = {
     "cn": "腸道健康·飲食重置21天 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. SoloBiz Tools.",
-    "en": "The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. SoloBiz Tools.",
-    "jp": "便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "改變便秘、腹脹和午後睏倦的一盤順序與21天記錄 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "약 226쪽 (60화면) · 도표·도해 211개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. SoloBiz Tools.",
+    "en": "Approx. 226 pages (60 screens) · 211 SVG figures · 61 saved checklists (306 items) · 45 calculator cards · 61 key cards · 60-link contents · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. SoloBiz Tools.",
+    "jp": "約226ページ (60画面) · 図解211点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 腸内環境 · 便秘解消 · 腹部膨満. SoloBiz Tools.",
+    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 完整目錄 60 連結 · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 — 腸道健康 · 便秘改善 · 腹脹. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/gut-health-reset-kr-card.webp",
@@ -17064,10 +17085,10 @@ window.STORE = {
     "cn": "Instagram與Threads粉絲從0到1萬的前30天"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개",
-    "en": "Approx. 35 pages (35 screens) · No bought followers — just what to post, in which order, and how to read the numbers",
-    "jp": "約35ページ (35画面) · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30",
-    "cn": "約35頁 (35畫面) · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭"
+    "kr": "약 266쪽 (60화면) · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 · 도표·도해 226개 · 저장형 체크리스트 61박스(361항목) · 계산·공식 카드 38개 · 핵심 카드 61개 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 266 pages (60 screens) · No bought followers — just what to post, in which order, and how to read the numbers · 226 SVG figures · 61 saved checklists (361 items) · 38 calculator cards · 61 key cards · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約266ページ (60画面) · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 · 図解226点 · 保存チェックリスト61ボックス（361項目） · 計算・公式カード38点 · 要点カード61枚 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 266 頁 (60 畫面) · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "팔로워를 사지 않고, 첫 30일에 무엇을 어떤 순서로 올릴지 정해 드립니다.",
@@ -17077,24 +17098,28 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "계정의 기초 — 한 문장 포지셔닝, 프로필 3요소, 첫 9개 그리드.",
-     "30일 콘텐츠 — 주 4회 캘린더, 훅 30개, 저장되는 형식.",
-     "숫자와 지속 — 인사이트 4개, 구매 동선, 60~90일 정리."
+     "정식 교재급 웹 리더 약 266쪽 (60화면) — 도표·도해 226개 · 저장형 체크리스트 61박스(361항목) · 계산·공식 카드 38개 · 핵심 카드 61개 · 표 20개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+     "계정의 기초 — 한 문장 포지셔닝, 니치 후보 3개와 경쟁 계정 5개, 프로필 3요소, 프로필 링크 하나(링크 허브), 첫 9개 그리드, 인스타그램 도달의 문법, 스레드의 문법, 검색 최적화, 프로필 방문 → 팔로우 전환, 초보자 함정 12.",
+     "30일 콘텐츠 — 30일 캘린더(주 4회), 주제 10×형식 3, 훅 30개와 훅 문장 공식(첫 1.5초·12자 안쪽), 캐러셀 7장, 릴스 3장면, 캡션 구조, 스토리 운영, 저장되는 형식, 제작 5단계, 게시 시간과 빈도.",
+     "숫자·수익·지속 — 인사이트 4개, 지표 진단표, 주 1회 10분 리뷰, 저장률·팔로우 전환율, 60~90일, 1만까지의 세 구간, 구매 동선, DM 3문장, 대가성 표기, 90일 로드맵, 계정 진단 20문항, 번아웃 없이 90일, 12개월 캘린더."
     ],
     "en": [
-     "The foundation — One-sentence positioning, three profile elements, the first nine posts.",
-     "Thirty days of content — Four posts a week, thirty hooks, formats that get saved.",
-     "Numbers and continuity — Four metrics, the path to purchase, the 60–90 day review."
+     "Textbook-grade web reader, approx. 266 pages (60 screens) — 226 SVG figures · 61 saved checklists (361 items) · 38 calculator cards · 61 key cards · 20 tables · 60-link contents · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+     "The foundation — one-sentence positioning, three niche candidates and five competitor accounts, three profile elements, one profile link, the first nine posts, reach on Instagram, the grammar of Threads, search optimisation, profile visit to follow, 12 beginner pitfalls.",
+     "30 days of content — a 30-day calendar (four posts a week), 10 topics × 3 formats, 30 hooks and the hook formula, 7-slide carousels, 3-scene reels, caption structure, story operation, formats that get saved, five steps to cut production time, posting time and frequency.",
+     "Numbers, income, continuity — four metrics, the metric diagnosis table, a 10-minute weekly review, save rate and follow conversion, the 60–90 day cut-and-grow, three stages to 10K, the path to purchase, a 3-sentence DM, disclosure, a 90-day roadmap, a 20-question account check, 90 days without burnout, a 12-month calendar."
     ],
     "jp": [
-     "アカウントの土台 — ひとことのポジショニング、プロフィール3要素、最初の9投稿。",
-     "30日のコンテンツ — 週4回のカレンダー、フック30、保存される形式。",
-     "数字と継続 — 指標4つ、購入までの動線、60〜90日の整理。"
+     "正規教材級ウェブリーダー 約266ページ (60画面) — 図解226点 · 保存チェックリスト61ボックス（361項目） · 計算・公式カード38点 · 要点カード61枚 · 表20点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+     "アカウントの土台 — ひとことポジショニング、ニッチ候補3つと競合アカウント5つ、プロフィール3要素、プロフィールリンク1つ、最初の9投稿、Instagramのリーチの文法、Threadsの文法、検索最適化、プロフィール訪問→フォロー、初心者の落とし穴12。",
+     "30日のコンテンツ — 30日カレンダー（週4回）、テーマ10×形式3、フック30とフック文の公式、キャラセル7枚、リール3場面、キャプション構造、ストーリー運用、保存される形式、制作時間5段階、投稿時間と頻度。",
+     "数字・収入・継続 — 指標4つ、指標診断表、週1回10分レビュー、保存率・フォロー転換率、60〜90日、1万までの3段階、購入動線、DM3文、タイアップ表記、90日ロードマップ、アカウント診断20問、燃え尽きずに90日、12か月カレンダー。"
     ],
     "cn": [
-     "帳號的基礎 — 一句話定位、三個資料要素、前9條。",
-     "30天內容 — 每週4條的日曆、30個開頭、會被收藏的形式。",
-     "數字與持續 — 四個指標、購買路徑、60~90天整理。"
+     "正規教材級網頁閱讀器 約 266 頁 (60 畫面) — 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 表格 20 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G",
+     "帳號的基礎 — 一句話定位、三個賽道候選與五個競爭帳號、三個資料要素、一個個人檔案連結、前 9 條、Instagram 觸及的文法、Threads 的文法、搜尋最佳化、訪問→追蹤、新手陷阱 12。",
+     "30 天內容 — 30 天日曆（每週 4 條）、主題 10×形式 3、30 個開頭與公式、7 張輪播、3 場面短片、文案結構、限時動態、會被收藏的形式、製作時間 5 步、發文時間與頻率。",
+     "數字·收入·持續 — 四個指標、指標診斷表、每週 10 分鐘檢視、收藏率·追蹤轉換率、60~90 天、到 1 萬的三個階段、購買路徑、DM 三句、業配標示、90 天路線圖、帳號診斷 20 題、不燒盡的 90 天、12 個月日曆。"
     ]
    },
    "price": {
@@ -17122,8 +17147,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 36,
-    "chapters": 9
+    "pages": 266,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -17156,10 +17181,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "PDF 36쪽 + EPUB",
-    "en": "PDF 36 pages + EPUB",
-    "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 266쪽)",
+    "en": "Web reader, 60 screens (approx. 266 pages)",
+    "jp": "ウェブリーダー60画面（約266ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 266 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -17181,16 +17206,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
-    "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "kr": "한 문장 포지셔닝·프로필 3요소·첫 9개 그리드·30일 캘린더(주 4회)·훅 30개·캐러셀 7장·릴스 3장면·인사이트 4개·구매 동선·90일 로드맵 — 팔로워를 사지 않고 0에서 1만까지 가는 순서를 60화면으로 정리했습니다.",
+    "en": "One-sentence positioning, three profile elements, the first nine posts, a 30-day calendar (four posts a week), 30 hooks, 7-slide carousels, 3-scene reels, four metrics, the path to purchase and a 90-day roadmap — the order from 0 to 10,000 without buying followers, in 60 screens.",
+    "jp": "ひとことポジショニング・プロフィール3要素・最初の9投稿・30日カレンダー（週4回）・フック30・キャラセル7枚・リール3場面・指標4つ・購入動線・90日ロードマップ — フォロワーを買わずに0から1万へ行く順番を60画面にまとめました。",
+    "cn": "一句話定位·三個資料要素·前 9 條·30 天日曆（每週 4 條）·30 個開頭·7 張輪播·3 場面短片·四個指標·購買路徑·90 天路線圖 —— 不買粉絲、從 0 走到 1 萬的順序，整理成 60 畫面。"
    },
    "who": {
-    "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
-    "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
-    "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
+    "kr": "인스타·스레드로 작은 사업의 첫 고객을 만들려는 사람, 팔로워가 0에서 멈춘 사람, 꾸준히 올려도 숫자가 안 움직이는 사람.",
+    "en": "Anyone building first customers for a small business on Instagram and Threads, anyone stuck at zero, and anyone posting steadily without movement in the numbers.",
+    "jp": "Instagram・Threadsで小さな事業の最初の顧客をつくりたい人、0で止まっている人、投稿しても数字が動かない人。",
+    "cn": "想用 Instagram·Threads 為小事業找到第一批客戶的人、停在 0 的人、持續發文數字卻不動的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -17209,29 +17234,45 @@ window.STORE = {
      "인스타 팔로워 늘리기",
      "스레드 마케팅",
      "인스타그램 운영",
-     "SNS 계정 키우기",
-     "소상공인 인스타"
+     "30일 캘린더",
+     "약 266쪽 (60화면)",
+     "도표·도해 226개",
+     "체크리스트 61박스",
+     "실전 진단 100문항",
+     "핵심 규칙·숫자 60선"
     ],
     "en": [
      "instagram growth",
      "threads marketing",
      "grow followers organically",
-     "small business instagram",
-     "content calendar"
+     "content calendar",
+     "Approx. 266 pages (60 screens)",
+     "226 SVG figures",
+     "61 saved checklists",
+     "100-question practice check",
+     "60 key rules and numbers"
     ],
     "jp": [
      "インスタ フォロワー 増やす",
      "Threads 運用",
      "SNS 集客",
-     "個人事業 インスタ",
-     "投稿 ネタ"
+     "30日カレンダー",
+     "約266ページ (60画面)",
+     "図解226点",
+     "チェックリスト61",
+     "実戦診断100問",
+     "要点ルール・数値60選"
     ],
     "cn": [
      "Instagram漲粉",
      "Threads運營",
      "自然漲粉",
-     "小店主社交",
-     "內容日曆"
+     "30天日曆",
+     "約 266 頁 (60 畫面)",
+     "圖表·圖解 226 張",
+     "檢核表 61 盒",
+     "實戰診斷 100 題",
+     "核心規則·數字 60 選"
     ]
    },
    "seoTitle": {
@@ -17241,10 +17282,10 @@ window.STORE = {
     "cn": "Instagram與Threads粉絲從0到1萬的前30天 | Instagram漲粉 · Threads運營"
    },
    "seoDesc": {
-    "kr": "팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 — 인스타 팔로워 늘리기 · 스레드 마케팅 · 인스타그램 운영. SoloBiz Tools.",
-    "en": "No bought followers — just what to post, in which order, and how to read the numbers — instagram growth · threads marketing · grow followers organically. SoloBiz Tools.",
-    "jp": "フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 — インスタ フォロワー 増やす · Threads 運用 · SNS 集客. SoloBiz Tools.",
-    "cn": "不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. SoloBiz Tools."
+    "kr": "약 266쪽 (60화면) · 도표·도해 226개 · 저장형 체크리스트 61박스(361항목) · 계산·공식 카드 38개 · 핵심 카드 61개 · 전체 목차 60링크 · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 — 인스타 팔로워 늘리기 · 스레드 마케팅 · 인스타그램 운영. SoloBiz Tools.",
+    "en": "Approx. 266 pages (60 screens) · 226 SVG figures · 61 saved checklists (361 items) · 38 calculator cards · 61 key cards · 60-link contents · No bought followers — just what to post, in which order, and how to read the numbers — instagram growth · threads marketing · grow followers organically. SoloBiz Tools.",
+    "jp": "約266ページ (60画面) · 図解226点 · 保存チェックリスト61ボックス（361項目） · 計算・公式カード38点 · 要点カード61枚 · 全体目次60リンク · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 — インスタ フォロワー 増やす · Threads 運用 · SNS 集客. SoloBiz Tools.",
+    "cn": "約 266 頁 (60 畫面) · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/sns-first-10k-kr-card.webp",
