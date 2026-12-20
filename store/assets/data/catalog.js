@@ -14386,16 +14386,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "1인 사업자 숏폼 제작·수익화 30일",
+    "kr": "혼자 하는 장사의 숏폼 제작·수익화 30일 정식 교재",
     "en": "Shortform for Solo Business: 30 Days",
     "jp": "ひとり屋のショート動画 制作・収益化30日",
     "cn": "一人企業的短影片製作與變現30天"
    },
    "sub": {
-    "kr": "약 30쪽 (30화면) · 혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화",
-    "en": "Approx. 30 pages (30 screens) · The 30-video calendar and three-stage monetisation for filming and posting alone",
-    "jp": "約30ページ (30画面) · ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化",
-    "cn": "約30頁 (30畫面) · 一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現"
+    "kr": "약 250쪽 (60화면) · 도표·도해 233개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 숏폼은 절차다 — 첫 1.5초 훅·세 문장 대본·30분 편집·주 5편 30편 캘린더와 3단 수익화 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 250 pages (60 screens) · 233 SVG figures · 61 saved checklists (306 items) · 50 calculator cards · 61 key cards · 60-link contents · Shortform is a procedure — the first 1.5-second hook, a three-sentence script, a 30-minute edit, a 30-video calendar at five a week and three-stage monetisation · 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約250ページ (60画面) · 図解233点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · ショート動画は手順だ — 最初の1.5秒のフック・三文台本・30分編集・週5本30本カレンダーと3段階収益化 · 実戦診断100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約 250頁 (60畫面) · 圖解 233 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 短影音是流程 —— 前 1.5 秒鉤子·三句腳本·30 分鐘剪輯·每週 5 條 30 條月曆與三階段變現 · 實戰診斷 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "이 책은 ‘잘 찍는 법’이 아니라 ‘30편을 끝내는 순서’를 다룬다.",
@@ -14456,14 +14456,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 40,
-    "chapters": 12
+    "pages": 250,
+    "chapters": 40
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB",
-    "en": "PDF 40 pages + EPUB",
-    "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 250쪽)",
+    "en": "Web reader, 60 screens (approx. 250 pages)",
+    "jp": "ウェブリーダー60画面（約250ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 250 頁）"
    },
    "list_price": {
     "kr": "₩7,900",
@@ -14476,7 +14476,7 @@ window.STORE = {
     "kr": [
      "숏폼 제작",
      "릴스 30일",
-     "1인 사업자 마케팅",
+     "혼자 하는 장사 마케팅",
      "숏폼 수익화"
     ],
     "en": [
@@ -14503,16 +14503,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
+    "kr": "숏폼은 재능이 아니라 절차입니다. 고객 질문 100개, 첫 1.5초 훅 6유형, 세 문장 대본, 30분 편집, 주 5편 30편 캘린더, 3단 수익화와 3문장 응대 — 혼자 하는 장사를 위한 30일의 순서를 60화면으로 정리했습니다.",
+    "en": "Shortform is not talent but a procedure. 100 customer questions, six hook types for the first 1.5 seconds, a three-sentence script, a 30-minute edit, a 30-video calendar at five a week, three-stage monetisation and three-sentence replies — the 30-day sequence for running a business alone, in 60 screens.",
+    "jp": "ショート動画は才能ではなく手順です。お客様の質問100個、最初の1.5秒フック6型、三文台本、30分編集、週5本30本カレンダー、3段階収益化と三文の返信 — ひとりで商売するための30日の順番を60画面にまとめました。",
+    "cn": "短影音靠的不是才華而是流程。100 個客戶問題、前 1.5 秒鉤子 6 型、三句腳本、30 分鐘剪輯、每週 5 條 30 條月曆、三階段變現與三句回覆 —— 用 60 畫面整理出一個人做生意的 30 天順序。"
    },
    "who": {
-    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
-    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
-    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
+    "kr": "혼자 장사하는 오프라인 매장·온라인 셀러·프리랜서·강사·B2B 실무자, 장비보다 순서가 필요했던 사람.",
+    "en": "Offline shops, online sellers, freelancers, teachers and B2B practitioners running a business alone who needed a sequence more than equipment.",
+    "jp": "ひとりで商売する実店舗・ネットショップ・フリーランス・講師・B2Bの実務者、機材より順番が必要だった人。",
+    "cn": "一個人做生意的實體店、網路賣家、自由工作者、講師與 B2B 實務工作者，需要的是順序而不是裝備的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -14530,7 +14530,7 @@ window.STORE = {
     "kr": [
      "숏폼 제작",
      "릴스 30일",
-     "1인 사업자 마케팅",
+     "혼자 하는 장사 마케팅",
      "숏폼 수익화"
     ],
     "en": [
@@ -14553,13 +14553,13 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자 숏폼 제작·수익화 30일 | 릴스 30일 · 1인 사업자 마케팅",
+    "kr": "혼자 하는 장사의 숏폼 제작·수익화 30일 정식 교재 | 숏폼 제작 · 릴스 30일 · 숏폼 수익화",
     "en": "Shortform for Solo Business: 30 Days | short-form video · reels content plan",
     "jp": "ひとり屋のショート動画 制作・収益化30日 | 新刊 · AI仕事術",
     "cn": "一人企業的短影片製作與變現30天 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화 — 숏폼 제작 · 릴스 30일 · 1인 사업자 마케팅. SoloBiz Tools.",
+    "kr": "숏폼은 절차다 — 첫 1.5초 훅·세 문장 대본·30분 편집·주 5편 30편 캘린더와 3단 수익화. — 숏폼 제작 · 릴스 30일 · 숏폼 수익화. SoloBiz Tools.",
     "en": "The 30-video calendar and three-stage monetisation for filming and posting alone — short-form video · reels content plan · shortform marketing. SoloBiz Tools.",
     "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
     "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
@@ -20191,10 +20191,10 @@ window.STORE = {
     "cn": "醫療險理賠與看病花費核對工具包"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · The documents, the deductible and the amount you should get back, worked out before you submit.",
-    "jp": "約3ページ (3画面) · ツール3種 · 請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。"
+    "kr": "약 232쪽 (60화면) · 도표·도해 207개 · 저장형 체크리스트 61박스(307항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 영수증 3칸·본인부담률·비급여·실손 1~5세대·청구 서류 5종·기한 3년 — 받을 돈을 숫자로 계산합니다 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 232 pages (60 screens) · 207 SVG figures · 61 saved checklists (307 items) · 50 calculator cards · 61 key cards · 60-link contents · Receipt in three columns, co-payment rates, non-covered items, indemnity generations 1–5, five claim documents, a three-year limit — work out what you are owed · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約232ページ (60画面) · 図解207点 · 保存チェックリスト61ボックス（307項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 領収書3欄・自己負担率・自由診療・医療保険1〜5世代・請求書類5種・期限3年 — もらえる金額を数字で確かめる · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 232頁 (60畫面) · 圖解 207 點 · 儲存型檢查表 61 盒（307 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 收據三欄·自付比例·自費項目·醫療險1~5代·理賠文件5種·期限3年 —— 算清能報回多少 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
@@ -20253,7 +20253,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "tools": 4
+    "pages": 232,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -20286,10 +20287,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 60화면 (약 232쪽)",
+    "en": "Web reader, 60 screens (approx. 232 pages)",
+    "jp": "ウェブリーダー60画面（約232ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 232 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -20311,16 +20312,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "병원비는 영수증을 받을 때도, 청구서를 쓸 때도 새어 나갑니다. 영수증 3칸, 자기부담금과 자기부담률, 1~5세대 실손, 청구 서류 5종과 기한 3년, 본인부담상한제, 의료비 세액공제 3%·15% — 받을 돈을 숫자로 확인하는 순서를 60화면으로 정리했습니다.",
+    "en": "Medical bills leak at the receipt and again at the claim. Three columns on the receipt, deductible and co-payment rate, indemnity generations 1–5, five claim documents and a three-year limit, the out-of-pocket cap and the 3% · 15% medical expense tax credit — 60 screens lay out the order for checking what you are owed, in numbers.",
+    "jp": "病院代は領収書を受け取るときも請求書を書くときもこぼれます。領収書3欄、自己負担金と自己負担率、1〜5世代の医療保険、請求書類5種と期限3年、高額療養費、医療費控除3%・15% — もらえる金額を数字で確かめる順番を60画面にまとめました。",
+    "cn": "醫療費用在你拿到收據時、寫理賠申請時都在流失。收據三欄、自付額與自付比例、醫療險 1~5 代、五種理賠文件與三年期限、自付上限制、醫療費稅額扣除 3%·15% —— 用 60 畫面整理出確認能拿回多少錢的順序。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "병원비를 돌려받으려는 직장인·가정, 실손보험을 갈아타거나 점검하려는 가입자, 부모님 병원비를 대신 청구하는 가족.",
+    "en": "Employees and households who want their medical bills back, policyholders reviewing or switching indemnity plans, and families filing claims on behalf of their parents.",
+    "jp": "病院代を取り戻したい会社員・家庭、医療保険を見直し・乗り換えたい加入者、親の病院代を代わりに請求する家族。",
+    "cn": "想把醫療費要回來的上班族與家庭、想檢視或轉換醫療險的保戶、替父母申請理賠的家人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
