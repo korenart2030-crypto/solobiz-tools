@@ -1489,10 +1489,74 @@
   }
   function useWelcomeCredit(slug) {
     if (welcomeCreditLeft() < 1) return null;
-    try { lsSet(WELCOME_KEY, JSON.stringify({ n: 0, used: 1, slug: slug || "", at: Date.now() })); } catch (e) {}
+    try {
+      var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
+      o.n = Math.max(0, (Number(o.n) || 0) - 1);
+      if (o.n <= 0) { o.used = 1; o.n = 0; }
+      o.slug = slug || ""; o.at = Date.now();
+      lsSet(WELCOME_KEY, JSON.stringify(o));
+    } catch (e) {}
     try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(slug); } catch (e) {}
     return 0;
   }
+  /*::MZ_READREWARD_MEMBER:: 2026-12-21 독서 완료 보상 — 유료 구간 60화면 정독 시 무료 열람권 +1장(하루 최대 1장) */
+  var READ_REWARD_KEY = "korenart_read_reward_v1";
+  var READ_REWARD_NEED = 60;
+  var READ_REWARD_TXT = {
+    ko: "📚 독서 완료 보상! 유료 구간 60화면을 정독했어요 — 무료 열람권 +1장이 지급됐습니다",
+    en: "📚 Reading reward! You finished 60 full screens — 1 free book pass has been added",
+    ja: "📚 読了ボーナス！有料区間60画面を読了 — 無料閲覧券 +1枚をプレゼント",
+    zh: "📚 閱讀完成獎勵！已讀完付費區間 60 畫面 — 已贈送免費閱覽券 +1 張"
+  };
+  function rrToday() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function rrLoad() {
+    try { var o = JSON.parse(lsGet(READ_REWARD_KEY) || "null"); if (o && typeof o === "object") { o.pages = o.pages || {}; o.last = o.last || ""; return o; } } catch (e) {}
+    return { pages: {}, last: "" };
+  }
+  function rrSave(o) { try { lsSet(READ_REWARD_KEY, JSON.stringify(o)); } catch (e) {} }
+  function rrGrantCredit() {
+    try {
+      var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
+      o.n = Math.max(0, Number(o.n) || 0) + 1; o.used = 0; o.at = Date.now();
+      lsSet(WELCOME_KEY, JSON.stringify(o));
+    } catch (e) {}
+    try { mountNav(); mountProductCta(); renderGateCreditCta(); } catch (e) {}
+  }
+  function rewardScreenRead(d) {
+    if (!d || !d.slug || !d.key) return;
+    if (!isLoggedIn() || !state.member) return;      /* 이메일 로그인·등록 회원 전용 */
+    if (Number(d.seconds) < 8) return;               /* 화면당 최소 8초 이상 체류 */
+    var slug = String(d.slug), key = String(d.key);
+    var o = rrLoad();
+    var pg = o.pages[slug] || (o.pages[slug] = {});
+    if (pg[key]) return;                              /* 고유 화면만 */
+    pg[key] = 1;
+    var cnt = 0; for (var k in pg) if (Object.prototype.hasOwnProperty.call(pg, k)) cnt++;
+    if (cnt >= READ_REWARD_NEED) {
+      var today = rrToday();
+      if (o.last !== today) {                        /* 하루 최대 1장 */
+        o.last = today;
+        /* 60화면을 채운 만큼 비우고 다음 사이클 적립을 이어 간다 */
+        var keys = Object.keys(pg), left = keys.length - READ_REWARD_NEED;
+        var np = {};
+        for (var i = READ_REWARD_NEED; i < keys.length; i++) np[keys[i]] = 1;
+        o.pages[slug] = np;
+        rrSave(o);
+        rrGrantCredit();
+        var l = currentLang();
+        toast(READ_REWARD_TXT[l] || READ_REWARD_TXT.ko, 5600);
+        return;
+      }
+    }
+    rrSave(o);
+  }
+  try {
+    document.addEventListener("korenart:readreward-screen", function (e) { try { rewardScreenRead(e.detail); } catch (er) {} });
+  } catch (e) {}
   function totalFreeLeft() { return pickleBonusLeft() + memberCreditCount() + welcomeCreditLeft(); }
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
@@ -1987,12 +2051,28 @@
     }
     return { free: free, redeemable: red && !free };
   }
-  /* 2026-12-21 심플화 — 상세 페이지 테두리 박스 1개: 한 줄 요약 + [공유하기] + 작은 GAMEOK 링크 */
+  /* 2026-12-21 심플화 — 상세 페이지 테두리 박스 1개: 「평생 무료로 보는 방법」 3줄 요약 + [공유하기] + 작은 GAMEOK 링크 */
   var UXM_TXT = {
-    ko: { line: "공유하면 열람권 +1장 · 친구가 이메일 등록하면 +10장", share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "공유하고 무료 열람권 받기" },
-    en: { line: "Share → +1 pass · friend signs up by email → +10 passes", share: "Share", play: "🎮 GAMEOK free game playground", aria: "Share and get free book passes" },
-    ja: { line: "シェアで閲覧券+1枚 · 友だちがメール登録で+10枚", share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "シェアして無料閲覧券をもらう" },
-    zh: { line: "分享 +1 張閱覽券 · 朋友信箱註冊再 +10 張", share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "分享並獲得免費閱覽券" }
+    ko: { title: "🎁 평생 무료로 보는 방법",
+          l1: "① 이메일 등록·공유·초대로 첫 열람권 받기",
+          l2: "② 책 1권 끝까지 정독(60화면+) → 매일 열람권 +1장 적립",
+          l3: "③ 답답하면 월 ₩2,900 무광고 구독",
+          share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 무료로 보는 방법" },
+    en: { title: "🎁 How to Read Free Forever",
+          l1: "① Get your first free pass by email · sharing · inviting",
+          l2: "② Finish a book (60+ paid screens) → +1 free pass every day",
+          l3: "③ Want it cleaner? ₩2,900 / $2.99 a month, no ads",
+          share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read free forever" },
+    ja: { title: "🎁 ずっと無料で読む方法",
+          l1: "① メール登録・シェア・招待で最初の閲覧券をもらう",
+          l2: "② 1冊を有料60画面以上読了 → 毎日閲覧券 +1枚がたまる",
+          l3: "③ すっきり読みたい方は月額 ¥390 の広告なしプラン",
+          share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "ずっと無料で読む方法" },
+    zh: { title: "🎁 永久免費閱讀秘訣",
+          l1: "① 信箱註冊·分享·邀請，拿第一張閱覽券",
+          l2: "② 讀完一本書的付費 60 畫面 → 每天 +1 張閱覽券",
+          l3: "③ 想要更清爽？每月 $2.99 無廣告訂閱",
+          share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "永久免費閱讀秘訣" }
   };
   function mountProductHub() {
     var pi = pathInfo();
@@ -2010,8 +2090,10 @@
       ? '<button type="button" class="km-uxhub__share" data-km-act="shset" data-km-kind="share" data-km-lang="' + esc(lang) + '" data-km-url="' + esc(state.member.referral_link) + '" data-km-text="' + esc(state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link)) + '">' + esc(t.share) + '</button>'
       : '<button type="button" class="km-uxhub__share" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(t.share) + '</button>';
     sec.innerHTML =
-      '<p class="km-uxhub__line">' + esc(t.line) + '</p>' + shareBtn +
-      '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" target="_blank" rel="noopener">' + esc(t.play) + ' →</a>';
+      '<p class="km-uxhub__title">' + esc(t.title) + '</p>' +
+      '<ul class="km-uxhub__list"><li>' + esc(t.l1) + '</li><li>' + esc(t.l2) + '</li><li>' + esc(t.l3) + '</li></ul>' +
+      '<div class="km-uxhub__row">' + shareBtn +
+      '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" target="_blank" rel="noopener">' + esc(t.play) + ' →</a></div>';
     var anchorEl = body.querySelector(".pd__buynote");
     if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
     else {

@@ -656,14 +656,17 @@ body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0F
 .pd__fold>summary::before{content:"▸ ";color:#8A7A55}
 .pd__fold[open]>summary::before{content:"▾ "}
 .pd__fold .section{border-top:1px dashed #DDD5C4;padding-top:8px}
-/* 심플 공유 박스 (#km-uxhub) — 한 줄 요약 + [공유하기] + 작은 GAMEOK 링크 */
-.km-uxhub.km-uxhub--simple{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 4px;padding:11px 13px;border:1.5px solid #BCD9CE;border-radius:14px;background:#F4FBF8}
-.km-uxhub__line{flex:1 1 auto;margin:0;font-size:13.8px;font-weight:800;line-height:1.45;color:#12352C;word-break:keep-all}
+/* 심플 안내 박스 (#km-uxhub) — 🎁 평생 무료로 보는 방법 3줄 + [공유하기] + 작은 GAMEOK 링크 */
+.km-uxhub.km-uxhub--simple{display:block;margin:12px 0 4px;padding:12px 14px;border:1.5px solid #BCD9CE;border-radius:14px;background:#F4FBF8}
+.km-uxhub__title{margin:0 0 6px;font-size:14.6px;font-weight:900;line-height:1.35;color:#0E3B31}
+.km-uxhub__list{margin:0 0 10px;padding:0;list-style:none}
+.km-uxhub__list li{font-size:13px;font-weight:700;line-height:1.6;color:#22332E;word-break:keep-all}
+.km-uxhub__row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .km-uxhub__share{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;border:1.5px solid #0B4A3E;background:#0B4A3E;color:#FFFFFF !important;font:inherit;font-size:13.6px;font-weight:800;line-height:1.2;cursor:pointer;text-decoration:none !important}
 .km-uxhub__share:hover{filter:brightness(1.08)}
-.km-uxhub__play{flex:1 1 100%;font-size:12px;font-weight:700;color:#3C6B5C !important;text-decoration:none}
+.km-uxhub__play{flex:1 1 auto;font-size:12px;font-weight:700;color:#3C6B5C !important;text-decoration:none}
 .km-uxhub__play:hover{text-decoration:underline}
-@media (max-width:480px){.km-uxhub.km-uxhub--simple{padding:9px 11px}.km-uxhub__line{font-size:12.8px}.km-uxhub__share{font-size:12.8px;padding:8px 13px}}
+@media (max-width:480px){.km-uxhub.km-uxhub--simple{padding:10px 12px}.km-uxhub__title{font-size:13.8px}.km-uxhub__list li{font-size:12.4px}.km-uxhub__share{font-size:12.8px;padding:8px 13px}}
 /* 2026-12-21 고대비 '이메일로 로그인' — 선명한 흰 글씨 + 진한 초록 배경 */
 .km-navbtn--ghost{background:#0B4A3E !important;border:1.5px solid #0B4A3E !important;color:#FFFFFF !important;font-weight:800 !important}
 .km-navbtn--ghost:hover{background:#0E5C4C !important;color:#FFFFFF !important}

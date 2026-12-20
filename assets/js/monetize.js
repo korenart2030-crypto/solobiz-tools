@@ -654,7 +654,18 @@
     "body.dark .mz-gate__play-t,[data-theme='dark'] .mz-gate__play-t{color:#D9F3EA}",
     "body.dark .mz-gate__play-s,[data-theme='dark'] .mz-gate__play-s{color:#9CD8C6}",
     "body.dark .mz-gate__soon,[data-theme='dark'] .mz-gate__soon,body.dark .mz-gate__block--paid .mz-gate__note,[data-theme='dark'] .mz-gate__block--paid .mz-gate__note,body.dark .mz-gate-inline__msg,[data-theme='dark'] .mz-gate-inline__msg{color:#CFE0FF}",
-    "body.dark .mz-gate__block--paid .mz-gate__store,[data-theme='dark'] .mz-gate__block--paid .mz-gate__store{color:#CFE0FF}"
+    "body.dark .mz-gate__block--paid .mz-gate__store,[data-theme='dark'] .mz-gate__block--paid .mz-gate__store{color:#CFE0FF}",
+    /* 2026-12-21 25·50·75화면 독립 안내 카드 — 평생 무료로 보는 법 */
+    "#mz-rewardbreak{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(8,14,20,.84);opacity:0;transition:opacity .18s;-webkit-tap-highlight-color:transparent}",
+    "#mz-rewardbreak.on{opacity:1}",
+    "#mz-rewardbreak .mz-rb__card{width:100%;max-width:420px;max-height:94vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:16px 15px 13px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center}",
+    ".mz-rb__svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 4px}",
+    ".mz-rb__title{margin:2px 0 10px;font-size:20px;font-weight:900;line-height:1.28;color:#0E3B31;letter-spacing:-.01em;word-break:keep-all}",
+    ".mz-rb__list{list-style:none;margin:0 0 12px;padding:0;text-align:left}",
+    ".mz-rb__list li{font-size:14.6px;font-weight:800;line-height:1.45;color:#1F332D;padding:7px 11px;border-radius:11px;background:#F4FBF8;border:1px solid #D6EDE3;margin:0 0 6px;word-break:keep-all}",
+    ".mz-rb__close{display:block;width:100%;padding:13px 12px;border-radius:12px;border:0;background:#0E7C66;color:#FFFFFF;font:inherit;font-size:15.5px;font-weight:900;line-height:1.2;cursor:pointer}",
+    ".mz-rb__close:active{filter:brightness(.95)}",
+    "@media (max-width:400px){#mz-rewardbreak .mz-rb__card{padding:13px 11px 11px}.mz-rb__title{font-size:18px}.mz-rb__list li{font-size:13.4px;padding:6px 9px}.mz-rb__close{font-size:14.5px;padding:12px 10px}}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -3953,6 +3964,8 @@
       mountMidBlocks();
       mountShare();
       initGate();
+      try { initReadingReward(); } catch (e) {}
+      try { initRewardBreak(); } catch (e) {}
       initFreeBookAds();
       mountPrint();
       initGameokReaderHook();
@@ -4152,6 +4165,122 @@
       var root = document.getElementById("content") || document.body;
       mo.observe(root, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
     } catch (e) {}
+  }
+
+  /*::MZ_READREWARD_20261221:: 2026-12-21 독서 완료 보상 — 유료 구간(체험 이후)에서 화면당 8초 이상 체류한 고유 화면을 집계해 member.js 에 알린다 */
+  function initReadingReward() {
+    if (C.page !== "read" || C.free) return;
+    if (document.documentElement.getAttribute("data-mz-readreward") === "1") return;
+    var pages = [].slice.call(document.querySelectorAll("section.page"));
+    if (pages.length < 5) return;
+    document.documentElement.setAttribute("data-mz-readreward", "1");
+    var curIdx = -1, curStart = 0;
+    function activeIdx() {
+      for (var i = 0; i < pages.length; i++) if (pages[i].classList.contains("active")) return i;
+      return -1;
+    }
+    function mark(idx, dur) {
+      if (!GATE.unlocked) return;
+      if (!GATE.limit || !GATE.total || idx < GATE.limit || idx >= GATE.total) return;  /* 무료 체험 구간·끝 섹션 제외 */
+      var sec = pages[idx];
+      if (!sec) return;
+      var detail = { slug: C.slug, index: idx, key: sec.id || ("i" + idx), seconds: Math.round(dur / 1000) };
+      try { document.dispatchEvent(new CustomEvent("korenart:readreward-screen", { detail: detail })); } catch (e) {}
+    }
+    function tick() {
+      var idx = activeIdx();
+      if (idx !== curIdx) {
+        var prev = curIdx, dur = curStart ? (Date.now() - curStart) : 0;
+        curIdx = idx; curStart = Date.now();
+        if (prev >= 0 && dur >= 8000) mark(prev, dur);
+      }
+    }
+    tick();
+    try {
+      var mo = new MutationObserver(tick);
+      for (var i = 0; i < pages.length; i++) mo.observe(pages[i], { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {}
+    setInterval(tick, 1500);
+    document.addEventListener("visibilitychange", tick);
+  }
+
+  /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
+  var REWARDBREAK_TXT = {
+    ko: { title: "🎁 평생 무료로 보는 법", s1: "① 이메일·공유·초대 → 열람권 +10장", s2: "② 60화면 정독 → 매일 +1장", s3: "③ 월 ₩2,900 무광고 구독", close: "계속 읽기 →" },
+    en: { title: "🎁 How to Read Free Forever", s1: "① Email · share · invite → +10 free passes", s2: "② Read 60 screens → +1 pass every day", s3: "③ ₩2,900 / $2.99 a month, no ads", close: "Keep reading →" },
+    ja: { title: "🎁 ずっと無料で読む方法", s1: "① メール・シェア・招待 → 閲覧券 +10枚", s2: "② 60画面読了 → 毎日 +1枚", s3: "③ 月額 ¥390 広告なしプラン", close: "続きを読む →" },
+    zh: { title: "🎁 永久免費閱讀秘訣", s1: "① 信箱·分享·邀請 → 閱覽券 +10 張", s2: "② 讀 60 畫面 → 每天 +1 張", s3: "③ 每月 $2.99 無廣告訂閱", close: "繼續閱讀 →" }
+  };
+  function rewardBreakSvg() {
+    return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
+      '<rect x="4" y="10" width="104" height="92" rx="16" fill="#F1FBF6" stroke="#9FD6C2" stroke-width="2"/>' +
+      '<circle cx="56" cy="42" r="20" fill="#0E7C66"/><text x="56" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">1</text>' +
+      '<text x="56" y="86" text-anchor="middle" font-size="17" font-weight="900" fill="#0E3B31">+10</text>' +
+      '<path d="M112 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="122,48 134,56 122,64" fill="#7A8B84"/>' +
+      '<rect x="128" y="10" width="104" height="92" rx="16" fill="#F5F8FF" stroke="#A9BFEF" stroke-width="2"/>' +
+      '<circle cx="180" cy="42" r="20" fill="#1D4ED8"/><text x="180" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">2</text>' +
+      '<text x="180" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#1E3A8A">+1 / 60</text>' +
+      '<path d="M236 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="246,48 258,56 246,64" fill="#7A8B84"/>' +
+      '<rect x="252" y="10" width="104" height="92" rx="16" fill="#FFF9EC" stroke="#E7C27A" stroke-width="2"/>' +
+      '<circle cx="304" cy="42" r="20" fill="#B58420"/><text x="304" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">3</text>' +
+      '<text x="304" y="86" text-anchor="middle" font-size="14" font-weight="900" fill="#7A5310">₩2,900</text>' +
+      '</svg>';
+  }
+  function closeRewardBreak() {
+    var o = document.getElementById("mz-rewardbreak");
+    if (o && o.parentNode) o.parentNode.removeChild(o);
+  }
+  function showRewardBreak() {
+    if (isAdFree()) return;
+    if (document.getElementById("mz-rewardbreak")) return;
+    var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
+    var lang = /^(ko|kr)/.test(l) ? "ko" : /^ja/.test(l) ? "ja" : /^zh/.test(l) ? "zh" : "en";
+    var t = REWARDBREAK_TXT[lang] || REWARDBREAK_TXT.ko;
+    var o = document.createElement("div");
+    o.id = "mz-rewardbreak";
+    o.setAttribute("role", "dialog");
+    o.setAttribute("aria-modal", "true");
+    o.setAttribute("aria-label", t.title);
+    o.innerHTML = '<div class="mz-rb__card">' + rewardBreakSvg() +
+      '<h2 class="mz-rb__title">' + t.title + '</h2>' +
+      '<ul class="mz-rb__list"><li>' + t.s1 + '</li><li>' + t.s2 + '</li><li>' + t.s3 + '</li></ul>' +
+      '<button type="button" class="mz-rb__close">' + t.close + '</button></div>';
+    o.addEventListener("click", function (e) { try { e.preventDefault(); } catch (er) {} closeRewardBreak(); });
+    document.body.appendChild(o);
+    setTimeout(function () { try { o.classList.add("on"); } catch (e2) {} }, 20);
+  }
+  function rewardBreakNum() {
+    var pg = document.querySelector("section.page.active");
+    if (!pg) return 0;
+    var dn = pg.getAttribute("data-n");
+    if (dn && !isNaN(parseInt(dn, 10))) return parseInt(dn, 10);
+    var p2 = pg.querySelector(".ptitle .p2");
+    if (p2) { var m = /\d+/.exec(p2.textContent || ""); if (m) return parseInt(m[0], 10); }
+    return 0;
+  }
+  function initRewardBreak() {
+    if (C.page !== "read") return;
+    if (document.documentElement.getAttribute("data-mz-rewardbreak") === "1") return;
+    var pages = [].slice.call(document.querySelectorAll("section.page"));
+    if (pages.length < 5) return;
+    document.documentElement.setAttribute("data-mz-rewardbreak", "1");
+    var timer = 0;
+    function check() {
+      if (isAdFree()) { closeRewardBreak(); return; }
+      var n = rewardBreakNum();
+      if (n !== 25 && n !== 50 && n !== 75) return;
+      var key = "mz_rb_" + (C.slug || "") + "_" + n;
+      try { if (sessionStorage.getItem(key) === "1") return; sessionStorage.setItem(key, "1"); } catch (e) {}
+      showRewardBreak();
+    }
+    try {
+      var mo = new MutationObserver(function () { if (timer) clearTimeout(timer); timer = setTimeout(check, 70); });
+      for (var i = 0; i < pages.length; i++) mo.observe(pages[i], { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {}
+    document.addEventListener("km:member", function () { try { if (isAdFree()) closeRewardBreak(); } catch (e) {} });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.getElementById("mz-rewardbreak")) { closeRewardBreak(); try { e.preventDefault(); } catch (er) {} }
+    }, true);
   }
 
 })();
