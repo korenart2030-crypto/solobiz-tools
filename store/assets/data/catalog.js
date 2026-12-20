@@ -5957,10 +5957,10 @@ window.STORE = {
     "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖"
    },
    "sub": {
-    "kr": "총 48쪽 · 한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 16단계",
-    "en": "48 pages · Make once, sell many times — 16 steps from problem selection to a pipeline that runs without you",
-    "jp": "全48ページ · 一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の16ステップ",
-    "cn": "共48頁 · 做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的16個步驟"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you",
+    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術"
    },
    "hook": {
     "kr": "이 책은 ‘더 많이 일하기’가 아니라 ‘같은 일을 여러 번 팔기’를 다룬다.",
@@ -6072,16 +6072,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "일이 안 풀리는 이유는 의지가 아니라 문장과 순서입니다. 각 장은 ①실제로 벌어지는 장면 ②무너지는 말과 버티는 말의 비교 ③왜 그 차이가 생기는지에 대한 원리 ④그대로 읽는 대본 ⑤잘못 썼을 때의 역효과 순서로 끝납니다. 읽고 나면 오늘 쓸 문장 하나가 남습니다.",
-    "en": "What fails at work is rarely willpower — it is wording and sequence. Every chapter runs the same five steps: a scene that really happens, the line that collapses next to the line that holds, the mechanism behind the difference, scripts you can read aloud, and what goes wrong when it is used badly. You close the book with one sentence you can use today.",
-    "jp": "うまくいかないのは意志ではなく、言葉と順番です。各章は①実際に起きる場面②崩れる言葉と持ちこたえる言葉の比較③なぜ差が出るのかの原理④そのまま読める台本⑤使い方を誤ったときの逆効果、の順で終わります。読み終えたとき、今日使える一文が残ります。",
-    "cn": "事情不順，多半不是意志問題，而是措辭和順序問題。每一章都按五步走：真實發生的場景、崩掉的那句話與站得住的那句話、差別背後的原理、可以直接念出口的話術、用錯時的反效果。讀完會給你留下一句今天就能用的話。"
+    "kr": "파이프라인은 감이 아니라 순서와 숫자로 만들어집니다. 각 장은 ①무엇을 팔지·어디서 팔지·어떻게 손을 뗄지에서 막히는 지점 ②그 자리에서 쓰는 기준과 계산식 ③실제 숫자 예시 ④오늘 그대로 적용하는 순서 ⑤자주 나오는 착각과 막혔을 때의 복구 순서로 이어집니다. 읽고 나면 이번 주에 바꿀 숫자 하나가 남습니다.",
+    "en": "A pipeline is built by sequence and numbers, not by talent. Every chapter runs the same five steps: the point where solo sellers get stuck — what to sell, where to sell, how to step away — the rule and calculation for that decision, a worked number, the order to apply it today, and the illusion that trips people up with a recovery path. You close the book with one number to change this week.",
+    "jp": "パイプラインは才能ではなく、順番と数字でつくります。各章は①どこで詰まるか（何を売るか・どこで売るか・どう手を離すか）②その判断に使う基準と計算式③実際の数字例④今日そのまま当てはめる順番⑤よくある錯覚と詰まったときの復旧手順、の順で進みます。読み終えたとき、今週変える数字がひとつ残ります。",
+    "cn": "管道靠的不是才華，而是順序與數字。每一章都按五步走：①卡在哪裡（賣什麼、在哪賣、怎麼放手）②那一步要用的標準與計算式③實際的數字例子④今天就能照做的順序⑤常見的錯覺與卡住時的補救順序。讀完會留下一個這週就能改的數字。"
    },
    "who": {
-    "kr": "말 한마디로 손해 보는 일이 반복되는 사람. 감정이 올라오는 순간에도 쓸 문장을 미리 갖고 싶은 사람.",
-    "en": "Anyone who keeps losing on a sentence. Anyone who wants the words ready before the moment arrives.",
-    "jp": "ひと言で損をすることを繰り返している人。感情が高ぶる瞬間に使える言葉を、あらかじめ持っておきたい人。",
-    "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
+    "kr": "책이나 전자책, 디지털 상품을 팔고 싶지만 무엇부터 해야 할지 모르는 사람. 한 번 만든 결과물로 여러 번 수익을 내는 구조 — 문제 발굴, 상세페이지, 가격 사다리, 자동화, 확장 — 를 숫자와 순서로 정리하고 싶은 사람.",
+    "en": "Anyone who wants to make a book or a digital product but does not know where to start. Anyone who wants the whole pipeline — problem discovery, sales page, price ladder, automation and growth — laid out in numbers and order.",
+    "jp": "本や電子書籍、デジタル商品を売りたいけれど、何から始めればいいか分からない人。一度つくった成果物で何度も収益を生む構造 — 問題発掘、販売ページ、価格の階段、自動化、拡張 — を数字と順序で整理したい人。",
+    "cn": "想出書、賣電子書或數位產品，卻不知道從哪裡開始的人。想用數字和順序，把一次製作反覆賺錢的結構——問題發掘、詳情頁、價格階梯、自動化、擴張——整理清楚的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -6128,10 +6128,10 @@ window.STORE = {
     "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 16단계 — 디지털 상품 판매 · 부업 아이디어 · 전자책 만들기. SoloBiz Tools.",
-    "en": "Make once, sell many times — 16 steps from problem selection to a pipeline that runs without you — digital product ideas · sell ebooks · passive income. SoloBiz Tools.",
-    "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の16ステップ — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的16個步驟 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 디지털 상품 판매 · 부업 아이디어 · 전자책 만들기. SoloBiz Tools.",
+    "en": "Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — digital product ideas · sell ebooks · passive income. SoloBiz Tools.",
+    "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/digital-asset-playbook-kr-card.webp",
@@ -9072,10 +9072,10 @@ window.STORE = {
     "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25"
    },
    "sub": {
-    "kr": "총 49쪽 · 물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
-    "en": "49 pages · Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
-    "jp": "全49ページ · 水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
-    "cn": "共49頁 · 水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
+    "jp": "正式教材級 全60画面（計62画面） · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道"
    },
    "hook": {
     "kr": "이 책은 ‘맛있게 하세요’라고 말하지 않는다. 몇 그램, 몇 도, 몇 분을 말한다.",
@@ -9192,16 +9192,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "몸은 결심이 아니라 설계로 바뀝니다. 책마다 같은 구조를 씁니다 — 지금 숫자, 왜 그렇게 되는지, 오늘 바꿀 한 가지, 12주 체크리스트. 수치와 식탁은 함께 움직여야 하고, 그래서 모든 장이 '무엇을 언제 어떻게'까지 내려갑니다.",
-    "en": "The body changes through design, not resolve. Every title uses one structure: the number you have now, why it behaves that way, the one thing to change today, and a twelve-week checklist. Numbers and meals move together, so every chapter comes down to what to do, when, and how much.",
-    "jp": "体は決意ではなく設計で変わります。どの本も同じ構造です — いまの数値、なぜそうなるのか、今日変えるひとつ、12週間のチェックリスト。数値と食卓は一緒に動くので、各章は「何を・いつ・どれだけ」まで落とし込みます。",
-    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
+    "kr": "맛은 감이 아니라 비율·온도·시간이 정합니다. 각 장은 ①집에서 흔히 어긋나는 지점 ②왜 그렇게 되는지(추출·삼투·발효의 원리) ③숫자로 바꾼 황금비율 ④그대로 따르는 계량·온도·시간 ⑤어긋났을 때의 복구 순서로 이어집니다. 읽고 나면 오늘 한 그릇에서 바꿀 숫자 하나가 남습니다.",
+    "en": "Flavour is decided by ratio, temperature and time, not by guesswork. Every chapter runs the same five steps: where home cooking usually drifts, why it happens (extraction, osmosis, fermentation), the golden ratio as a number, the weighing and timing you can follow as written, and how to recover when a pot goes wrong. You close the book with one number to change in tonight's dish.",
+    "jp": "味は勘ではなく、比率・温度・時間で決まります。各章は①家庭でずれやすい点②なぜそうなるのか（抽出・浸透・発酵の原理）③数字にした黄金比率④そのまま計る・温める・待つ手順⑤失敗したときの復旧手順、の順で進みます。読み終えたとき、今夜の一皿で変える数字がひとつ残ります。",
+    "cn": "味道靠的是比例、溫度與時間，不是靠猜。每一章都按五步走：①家裡常出差錯的地方②為什麼會這樣（萃取、滲透、發酵的原理）③化成數字的黃金比例④照著量、照著等、照著煮的步驟⑤失敗時的補救順序。讀完會留下一個今晚就能在鍋裡改的數字。"
    },
    "who": {
-    "kr": "검진표 숫자를 받아 들고도 무엇부터 바꿔야 할지 몰랐던 사람. 식단을 '참는 일'로 느끼는 사람.",
-    "en": "Anyone who left a check-up with numbers and no plan. Anyone who experiences a diet as endurance.",
-    "jp": "健診の数値を受け取っても、何から変えるか分からなかった人。食事を「我慢」と感じている人。",
-    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
+    "kr": "요리책의 ‘적당히’ ‘조금’에서 멈추지 않게, 비율과 온도·시간을 숫자로 잡고 싶은 사람. 늘 쓰던 간장·고추장 비율이 왜 그렇게 맞는지 알고 싶은 사람. 육수·양념·발효·반찬의 기본을 한 번 정리해 두고 싶은 사람.",
+    "en": "Anyone who stops at \"a little\" and \"to taste\" in a recipe. Anyone who wants to know why their soy ratio works, and to keep the basics of broth, seasoning, fermentation and banchan in numbers.",
+    "jp": "レシピの「適量」「少々」で止まってしまう人。醤油やコチュジャンの比率がなぜそうなるのかを知りたい人。出汁・薬味・発酵・副菜の基本を数字で整理しておきたい人。",
+    "cn": "看食譜只停在「適量」「少許」的人。想知道醬油、辣椒醬比例為什麼這樣配的人。想把高湯、調味、發酵、小菜的基本功用數字整理起來的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -9250,10 +9250,10 @@ window.STORE = {
     "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25 | 食譜 · 泡菜"
    },
    "seoDesc": {
-    "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다 — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
-    "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5% — Korean recipes · sauce ratio · broth. SoloBiz Tools.",
-    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める — 韓国料理 · レシピ · 黄金比率. SoloBiz Tools.",
-    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道 — 韓國料理 · 食譜 · 黃金比例. SoloBiz Tools."
+    "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다. 정식 교재급 60화면(총 62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 황금 공식·숫자 60선 · 부록 A~G — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
+    "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%. Full 60-screen textbook edition (62 screens in all) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — Korean recipes · sauce ratio · broth. SoloBiz Tools.",
+    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める。正式教材級 全60画面（計62画面） · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 黄金公式・数値60選 · 付録A〜G — 韓国料理 · レシピ · 黄金比率. SoloBiz Tools.",
+    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道。正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 黃金公式·數字 60 選 · 附錄 A~G — 韓國料理 · 食譜 · 黃金比例. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-korean-kr-card.webp",
