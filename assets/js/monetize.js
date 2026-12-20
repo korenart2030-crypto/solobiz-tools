@@ -665,6 +665,9 @@
     ".mz-rb__list li{font-size:14.6px;font-weight:800;line-height:1.45;color:#1F332D;padding:7px 11px;border-radius:11px;background:#F4FBF8;border:1px solid #D6EDE3;margin:0 0 6px;word-break:keep-all}",
     ".mz-rb__close{display:block;width:100%;padding:13px 12px;border-radius:12px;border:0;background:#0E7C66;color:#FFFFFF;font:inherit;font-size:15.5px;font-weight:900;line-height:1.2;cursor:pointer}",
     ".mz-rb__close:active{filter:brightness(.95)}",
+    ".mz-rb__status{margin:0 0 9px;padding:8px 10px;border-radius:11px;font-size:13.2px;font-weight:900;line-height:1.4;word-break:keep-all}",
+    ".mz-rb__status.is-ready{background:#E6F6EF;border:1.5px solid #0E7C66;color:#0B4A3E}",
+    ".mz-rb__status.is-wait{background:#FFF4DD;border:1.5px solid #D79A4E;color:#7A3E05}",
     "@media (max-width:400px){#mz-rewardbreak .mz-rb__card{padding:13px 11px 11px}.mz-rb__title{font-size:18px}.mz-rb__list li{font-size:13.4px;padding:6px 9px}.mz-rb__close{font-size:14.5px;padding:12px 10px}}"
   ].join("");
   function injectCss() {
@@ -4167,7 +4170,7 @@
     } catch (e) {}
   }
 
-  /*::MZ_READREWARD_20261221:: 2026-12-21 독서 완료 보상 — 유료 구간(체험 이후)에서 화면당 8초 이상 체류한 고유 화면을 집계해 member.js 에 알린다 */
+  /*::MZ_READREWARD_20261221:: 2026-12-21 독서 완료 보상 — 열람권으로 잠금 해제한 책에서 화면당 8초 이상 체류한 고유 화면(1..100 중 25화면)을 집계해 member.js 에 알린다 */
   function initReadingReward() {
     if (C.page !== "read" || C.free) return;
     if (document.documentElement.getAttribute("data-mz-readreward") === "1") return;
@@ -4180,10 +4183,9 @@
       return -1;
     }
     function mark(idx, dur) {
-      if (!GATE.unlocked) return;
-      if (!GATE.limit || !GATE.total || idx < GATE.limit || idx >= GATE.total) return;  /* 무료 체험 구간·끝 섹션 제외 */
+      if (!GATE.unlocked || isAdFree()) return;   /* 열람권으로 잠금 해제한 책만 — 미해제 책 미리보기·무광고 구독자 제외 */
       var sec = pages[idx];
-      if (!sec) return;
+      if (!sec || !sec.getAttribute("data-n")) return;   /* 본문 화면(1..100)만, 표지·끝 섹션 제외 */
       var detail = { slug: C.slug, index: idx, key: sec.id || ("i" + idx), seconds: Math.round(dur / 1000) };
       try { document.dispatchEvent(new CustomEvent("korenart:readreward-screen", { detail: detail })); } catch (e) {}
     }
@@ -4206,10 +4208,10 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 무료로 보는 법", s1: "① 이메일·공유·초대 → 열람권 +10장", s2: "② 60화면 정독 → 매일 +1장", s3: "③ 월 ₩2,900 무광고 구독", close: "계속 읽기 →" },
-    en: { title: "🎁 How to Read Free Forever", s1: "① Email · share · invite → +10 free passes", s2: "② Read 60 screens → +1 pass every day", s3: "③ ₩2,900 / $2.99 a month, no ads", close: "Keep reading →" },
-    ja: { title: "🎁 ずっと無料で読む方法", s1: "① メール・シェア・招待 → 閲覧券 +10枚", s2: "② 60画面読了 → 毎日 +1枚", s3: "③ 月額 ¥390 広告なしプラン", close: "続きを読む →" },
-    zh: { title: "🎁 永久免費閱讀秘訣", s1: "① 信箱·分享·邀請 → 閱覽券 +10 張", s2: "② 讀 60 畫面 → 每天 +1 張", s3: "③ 每月 $2.99 無廣告訂閱", close: "繼續閱讀 →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① 앞 미션: 이메일 등록 · AI 무료 가입 · 공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", s1: "① Quick missions: email · free AI sign-up · share", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずミッション：メール登録・AI無料登録・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先行任務：信箱註冊 · AI 免費註冊 · 分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
   };
   function rewardBreakSvg() {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
@@ -4219,7 +4221,7 @@
       '<path d="M112 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="122,48 134,56 122,64" fill="#7A8B84"/>' +
       '<rect x="128" y="10" width="104" height="92" rx="16" fill="#F5F8FF" stroke="#A9BFEF" stroke-width="2"/>' +
       '<circle cx="180" cy="42" r="20" fill="#1D4ED8"/><text x="180" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">2</text>' +
-      '<text x="180" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#1E3A8A">+1 / 60</text>' +
+      '<text x="180" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#1E3A8A">+1 / 25</text>' +
       '<path d="M236 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="246,48 258,56 246,64" fill="#7A8B84"/>' +
       '<rect x="252" y="10" width="104" height="92" rx="16" fill="#FFF9EC" stroke="#E7C27A" stroke-width="2"/>' +
       '<circle cx="304" cy="42" r="20" fill="#B58420"/><text x="304" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">3</text>' +
@@ -4236,6 +4238,8 @@
     var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
     var lang = /^(ko|kr)/.test(l) ? "ko" : /^ja/.test(l) ? "ja" : /^zh/.test(l) ? "zh" : "en";
     var t = REWARDBREAK_TXT[lang] || REWARDBREAK_TXT.ko;
+    var rdy = false;
+    try { rdy = !!(window.KorenartMember && typeof window.KorenartMember.readingRewardReady === "function" && window.KorenartMember.readingRewardReady()); } catch (e) {}
     var o = document.createElement("div");
     o.id = "mz-rewardbreak";
     o.setAttribute("role", "dialog");
@@ -4243,6 +4247,7 @@
     o.setAttribute("aria-label", t.title);
     o.innerHTML = '<div class="mz-rb__card">' + rewardBreakSvg() +
       '<h2 class="mz-rb__title">' + t.title + '</h2>' +
+      '<p class="mz-rb__status ' + (rdy ? "is-ready" : "is-wait") + '">' + (rdy ? t.ready : t.pending) + '</p>' +
       '<ul class="mz-rb__list"><li>' + t.s1 + '</li><li>' + t.s2 + '</li><li>' + t.s3 + '</li></ul>' +
       '<button type="button" class="mz-rb__close">' + t.close + '</button></div>';
     o.addEventListener("click", function (e) { try { e.preventDefault(); } catch (er) {} closeRewardBreak(); });

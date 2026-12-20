@@ -1501,13 +1501,34 @@
   }
   /*::MZ_READREWARD_MEMBER:: 2026-12-21 독서 완료 보상 — 유료 구간 60화면 정독 시 무료 열람권 +1장(하루 최대 1장) */
   var READ_REWARD_KEY = "korenart_read_reward_v1";
-  var READ_REWARD_NEED = 60;
+  var READ_REWARD_NEED = 25;   /* 2026-12-21 최종 확정 — 유료 본문 25화면 × 8초 이상 정독 → 하루 최대 1장 */
   var READ_REWARD_TXT = {
-    ko: "📚 독서 완료 보상! 유료 구간 60화면을 정독했어요 — 무료 열람권 +1장이 지급됐습니다",
-    en: "📚 Reading reward! You finished 60 full screens — 1 free book pass has been added",
-    ja: "📚 読了ボーナス！有料区間60画面を読了 — 無料閲覧券 +1枚をプレゼント",
-    zh: "📚 閱讀完成獎勵！已讀完付費區間 60 畫面 — 已贈送免費閱覽券 +1 張"
+    ko: "📚 독서 완료 보상! 유료 구간 25화면을 정독했어요 — 무료 열람권 +1장이 지급됐습니다",
+    en: "📚 Reading reward! You finished 25 paid screens — 1 free book pass has been added",
+    ja: "📚 読了ボーナス！有料区間25画面を読了 — 無料閲覧券 +1枚をプレゼント",
+    zh: "📚 閱讀完成獎勵！已讀完付費區間 25 畫面 — 已贈送免費閱覽券 +1 張"
   };
+  /* 2026-12-21 최종 확정 — 선행 미션(이메일 등록 + AI 무료 가입 + 공유/친구 초대)을 마치면 '평생 매일 1권 무료 독서 보상' 활성화 */
+  var MISSION_TXT = {
+    ko: { ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", pendingToast: "앞 미션(이메일·AI·공유)만 마치면 평생 매일 1권 공짜가 열려요!", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
+    en: { ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", pendingToast: "Finish the quick missions (email · AI · share) to unlock a free book every day!", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
+    ja: { ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", pendingToast: "前のミッション（メール・AI・シェア）をクリアすると、毎日1冊無料が開きます！", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
+    zh: { ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", pendingToast: "完成前置任務（信箱·AI·分享），立即開啟每天免費 1 本！", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
+  };
+  function missionEmailDone() { return !!(isLoggedIn() && state.member); }
+  function missionAiDone() { try { return !!lsGet("korenart_pickle_bonus_v1"); } catch (e) { return false; } }
+  function missionShareDone() {
+    try { if (shareRewardDoneLocal()) return true; } catch (e) {}
+    var m = state.member || {};
+    return Number(m.referral_count) >= 1;
+  }
+  function readingRewardReady() { return missionEmailDone() && missionAiDone() && missionShareDone(); }
+  var rrPendingShown = false;
+  function missionChecklistHtml(lang) {
+    var t = MISSION_TXT[lang] || MISSION_TXT.ko;
+    function chip(ok, label) { return '<span class="km-uxhub__m ' + (ok ? 'on' : '') + '">' + (ok ? '✓' : '·') + ' ' + label + '</span>'; }
+    return '<p class="km-uxhub__ms">' + chip(missionEmailDone(), t.m1) + chip(missionAiDone(), t.m2) + chip(missionShareDone(), t.m3) + '</p>';
+  }
   function rrToday() {
     var d = new Date();
     function p(n) { return (n < 10 ? "0" : "") + n; }
@@ -1530,6 +1551,14 @@
     if (!d || !d.slug || !d.key) return;
     if (!isLoggedIn() || !state.member) return;      /* 이메일 로그인·등록 회원 전용 */
     if (Number(d.seconds) < 8) return;               /* 화면당 최소 8초 이상 체류 */
+    if (!readingRewardReady()) {                      /* 선행 미션 미완료 → 앞 미션 안내 */
+      if (!rrPendingShown) {
+        rrPendingShown = true;
+        var pl = currentLang();
+        try { toast((MISSION_TXT[pl] || MISSION_TXT.ko).pendingToast, 5200); } catch (e) {}
+      }
+      return;
+    }
     var slug = String(d.slug), key = String(d.key);
     var o = rrLoad();
     var pg = o.pages[slug] || (o.pages[slug] = {});
@@ -2051,28 +2080,28 @@
     }
     return { free: free, redeemable: red && !free };
   }
-  /* 2026-12-21 심플화 — 상세 페이지 테두리 박스 1개: 「평생 무료로 보는 방법」 3줄 요약 + [공유하기] + 작은 GAMEOK 링크 */
+  /* 2026-12-21 최종 확정 — 상세 페이지 테두리 박스 1개: 「평생 매일 1권 무료로 보는 방법」 3줄 + 선행 미션 상태 + [공유하기] + 작은 GAMEOK 링크 */
   var UXM_TXT = {
-    ko: { title: "🎁 평생 무료로 보는 방법",
-          l1: "① 이메일 등록·공유·초대로 첫 열람권 받기",
-          l2: "② 책 1권 끝까지 정독(60화면+) → 매일 열람권 +1장 적립",
-          l3: "③ 답답하면 월 ₩2,900 무광고 구독",
-          share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 무료로 보는 방법" },
-    en: { title: "🎁 How to Read Free Forever",
-          l1: "① Get your first free pass by email · sharing · inviting",
-          l2: "② Finish a book (60+ paid screens) → +1 free pass every day",
-          l3: "③ Want it cleaner? ₩2,900 / $2.99 a month, no ads",
-          share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read free forever" },
-    ja: { title: "🎁 ずっと無料で読む方法",
-          l1: "① メール登録・シェア・招待で最初の閲覧券をもらう",
-          l2: "② 1冊を有料60画面以上読了 → 毎日閲覧券 +1枚がたまる",
-          l3: "③ すっきり読みたい方は月額 ¥390 の広告なしプラン",
-          share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "ずっと無料で読む方法" },
-    zh: { title: "🎁 永久免費閱讀秘訣",
-          l1: "① 信箱註冊·分享·邀請，拿第一張閱覽券",
-          l2: "② 讀完一本書的付費 60 畫面 → 每天 +1 張閱覽券",
-          l3: "③ 想要更清爽？每月 $2.99 無廣告訂閱",
-          share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "永久免費閱讀秘訣" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
+          l1: "① 앞 미션: 이메일 등록 · AI 무료 가입 · 공유(또는 친구 초대)",
+          l2: "② 유료 본문 25화면 정독 → 매일 열람권 +1장 자동 지급",
+          l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900($2.99/¥390) 구독",
+          share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
+    en: { title: "🎁 How to Read One Book Free Every Day",
+          l1: "① Quick missions: email · free AI sign-up · share (or invite a friend)",
+          l2: "② Read 25 paid screens → +1 free book pass every day",
+          l3: "③ Prefer it simple, no ads → ₩2,900 ($2.99 / ¥390) a month",
+          share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read one book free every day" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
+          l1: "① まずミッション：メール登録・AI無料登録・シェア（または友だち招待）",
+          l2: "② 有料本文25画面読了 → 毎日閲覧券 +1枚を自動プレゼント",
+          l3: "③ 広告なしですっきり読みたい方は月額 ¥390（₩2,900 / $2.99）プラン",
+          share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣",
+          l1: "① 先行任務：信箱註冊 · AI 免費註冊 · 分享（或邀請好友）",
+          l2: "② 讀完付費本文 25 畫面 → 每天自動 +1 張閱覽券",
+          l3: "③ 想更輕鬆無廣告 → 每月 $2.99（₩2,900 / ¥390）訂閱",
+          share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" }
   };
   function mountProductHub() {
     var pi = pathInfo();
@@ -2082,6 +2111,7 @@
     if (!body) return;
     var lang = currentLang();
     var t = UXM_TXT[lang] || UXM_TXT.ko;
+    var mt = MISSION_TXT[lang] || MISSION_TXT.ko;
     var sec = document.createElement("section");
     sec.id = "km-uxhub"; sec.className = "km-uxhub km-uxhub--simple";
     sec.setAttribute("aria-label", t.aria);
@@ -2089,8 +2119,11 @@
     var shareBtn = logged
       ? '<button type="button" class="km-uxhub__share" data-km-act="shset" data-km-kind="share" data-km-lang="' + esc(lang) + '" data-km-url="' + esc(state.member.referral_link) + '" data-km-text="' + esc(state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link)) + '">' + esc(t.share) + '</button>'
       : '<button type="button" class="km-uxhub__share" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(t.share) + '</button>';
+    var ready = readingRewardReady();
+    var status = '<p class="km-uxhub__status ' + (ready ? 'is-ready' : 'is-wait') + '">' + esc(ready ? mt.ready : mt.pending) + '</p>' +
+      (missionEmailDone() ? missionChecklistHtml(lang) : '');
     sec.innerHTML =
-      '<p class="km-uxhub__title">' + esc(t.title) + '</p>' +
+      '<p class="km-uxhub__title">' + esc(t.title) + '</p>' + status +
       '<ul class="km-uxhub__list"><li>' + esc(t.l1) + '</li><li>' + esc(t.l2) + '</li><li>' + esc(t.l3) + '</li></ul>' +
       '<div class="km-uxhub__row">' + shareBtn +
       '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" target="_blank" rel="noopener">' + esc(t.play) + ' →</a></div>';
@@ -2911,6 +2944,8 @@
     refreshAll: refreshAll,
     getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
     isAdFree: isAdFree,
+    readingRewardReady: function () { return readingRewardReady(); },
+    readingRewardStatus: function () { return { email: missionEmailDone(), ai: missionAiDone(), share: missionShareDone(), ready: readingRewardReady() }; },
     setSession: setSession,
     clearSession: clearSession,
     apiBase: apiBase,
@@ -2918,6 +2953,15 @@
     version: D.version
   };
 
+  try {
+    document.addEventListener("km:member", function () {
+      var el = document.getElementById("km-uxhub");
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+        try { mountProductHub(); } catch (e) {}
+      }
+    });
+  } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
