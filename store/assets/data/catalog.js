@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 278종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 280종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 278종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 280종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 278종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 280종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "278 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "280 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 278 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 280 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (278 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (280 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全278点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全280点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体278点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体280点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体278点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体280点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 278 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 280 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 278 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 280 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 278 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 280 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -27738,6 +27738,425 @@ window.STORE = {
    },
    "tabs": [
     "fairy"
+   ]
+  },
+  {
+   "id": "nclex-rn-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "NCLEX-RN 완전 정복 100화면 정식 교재 (NGN 케이스 스터디 · 약리 · 메드서지 · 100문항) (영어판)",
+    "en": "NCLEX-RN Complete Mastery 100-Screen Textbook (Next Gen NGN Case Studies · Pharmacology · Med-Surg · 100 Questions)",
+    "jp": "NCLEX-RN 完全攻略 100画面 正統テキスト（NGNケーススタディ・薬理・メドサージ・100問）（英語版）",
+    "cn": "NCLEX-RN 完整攻略 100 畫面 正統教材（NGN 案例研究·藥理·內外科護理·100 題）（英文版）"
+   },
+   "sub": {
+    "kr": "약 410쪽 (100화면) · NCLEX-RN 100화면 정식 교재(영어판) · Next Generation NCLEX · 임상판단 측정모형(NCJMM) 6단계 · NGN 케이스 스터디 · 내과·외과 간호 · 약리·고위험 약물 · 검사실 수치 · 혈액가스·산염기·수액 · 모성·신생아·소아 · 정신건강 · 핵심 60선(C01~C60) · 실전 100문항+해설 100 · 도표 304개 · 저장형 체크리스트 99박스(603항목) · 표 92개 · 계산 카드 29개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 410 pages (100 screens) · 2026 NCLEX-RN Test Plan · Next Generation NCLEX (NGN) & the Clinical Judgment Measurement Model · NGN case studies · Med-Surg · Pharmacology & high-alert medications · Lab values · ABG, acid-base & fluids · Maternal/Newborn & Pediatrics · Mental Health · 60 must-knows · 100 practice questions with 100 rationales · 304 SVG figures · 99 saved checklists (603 items) · 92 tables · 29 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 410 ページ (100 画面) · NCLEX-RN 正規教材（英語版）· Next Generation NCLEX · 臨床判断測定モデル(NCJMM) 6ステップ · NGN ケーススタディ · メドサージ · 薬理・ハイアラート薬 · 検査値 · 血液ガス·酸塩基·輸液 · 母性·新生児·小児 · メンタルヘルス · 必須60選(C01〜C60) · 実戦100問·解説100 · 図解304点 · 保存チェックリスト99ボックス(603項目) · 表92点 · 計算カード29点 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "cn": "約 410 頁 (100 畫面) · NCLEX-RN 正統教材（英文版）· Next Generation NCLEX · 臨床判斷測量模型(NCJMM) 6步驟 · NGN 案例研究 · 內外科護理 · 藥理·高風險藥物 · 檢驗值 · 血液氣體·酸鹼·輸液 · 母性·新生兒·小兒 · 心理健康 · 核心 60 選(C01~C60) · 實戰 100 題·解析 100 · 圖解 304 張 · 儲存型檢核表 99 盒(603 項) · 表 92 個 · 計算卡 29 張 · 比較卡 20 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "NCLEX-RN은 문항 수가 변하는 컴퓨터 적응 시험(CAT)입니다 — 85~150문항·5시간, NGN 케이스 스터디 3개(6문항씩)와 임상판단 6단계. 도표 304개와 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "The NCLEX-RN is a computerized adaptive test of 85–150 items in 5 hours, with three NGN case studies of six items and the six clinical judgment steps — a 100-screen textbook with 304 diagrams and 100 practice questions with 100 rationales.",
+    "jp": "NCLEX-RN は 85〜150 問・5 時間のコンピュータ適応型試験(CAT)。NGN ケーススタディ 3 組(6 問ずつ)と臨床判断 6 ステップ — 図解 304 点と 100 問·解説 100 で 100 画面に整理した正規教材。",
+    "cn": "NCLEX-RN 是 85~150 題·5 小時的電腦適性測驗(CAT)，含 3 組 NGN 案例研究(每組 6 題)與臨床判斷 6 步驟 — 以 304 張圖解、100 題與 100 則解析整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 410쪽 (100화면) — 도표 304개 · 저장형 체크리스트 99박스(603항목) · 표 92개 · 계산 카드 29개 · 비교 카드 20개 · 핵심 카드 100개 · 전체 목차 100링크 · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 Next Generation NCLEX & 임상판단 측정모형(p5~p9) · PART 2 Safe & Effective Care + Health Promotion(p10~p18, 무료 미리보기 끝 p18)",
+     "PART 3 Physiological Integrity — Med-Surg(p19~p41: 심장·호흡·신경·신장·소화기·내분비) · PART 4 약리·고위험 약물(p42~p46) · PART 5 검사실 수치(p47~p49) · PART 6 혈액가스·산염기·수액(p50~p52)",
+     "PART 7 모성·신생아·소아(p53~p58) · PART 8 정신건강(p59~p62) · PART 9 NGN 케이스 스터디 4개(p63~p68) · PART 10 핵심 60선(C01~C60, p69~p78) · PART 11 실전 100문항(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/nclex-rn-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 410 pages (100 screens) — 304 SVG figures · 99 saved checklists (603 items) · 92 tables · 29 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Next Generation NCLEX & the Clinical Judgment Measurement Model (p5–p9) · Part 2 Safe & Effective Care Environment + Health Promotion (p10–p18, free preview ends at p18)",
+     "Part 3 Physiological Integrity — Med-Surg (p19–p41: cardiac, respiratory, neurological, renal, GI, endocrine) · Part 4 Pharmacology & high-alert medications (p42–p46) · Part 5 Lab values and diagnostics (p47–p49) · Part 6 Acid-base, ABG and fluids/electrolytes (p50–p52)",
+     "Part 7 Maternal/Newborn & Pediatrics (p53–p58) · Part 8 Mental Health & Psychosocial Integrity (p59–p62) · Part 9 NGN clinical judgment case studies (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100-question practice exam (Q01–Q100, p79–p88) with 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/nclex-rn-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 410 ページ (100 画面) — 図解 304 点 · 保存チェックリスト 99 ボックス(603 項目) · 表 92 点 · 計算カード 29 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 必須 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 Next Generation NCLEX・臨床判断測定モデル(p5〜p9) · PART 2 Safe & Effective Care + Health Promotion(p10〜p18、無料プレビュー終了は p18)",
+     "PART 3 Physiological Integrity — Med-Surg(p19〜p41：心臓・呼吸・神経・腎臓・消化器・内分泌) · PART 4 薬理・ハイアラート薬(p42〜p46) · PART 5 検査値(p47〜p49) · PART 6 血液ガス・酸塩基・輸液(p50〜p52)",
+     "PART 7 母性・新生児・小児(p53〜p58) · PART 8 メンタルヘルス(p59〜p62) · PART 9 NGN ケーススタディ 4 例(p63〜p68) · PART 10 必須 60 選(C01〜C60、p69〜p78) · PART 11 実戦 100 問(Q01〜Q100、p79〜p88)·解説 100(A01〜A100、p89〜p93) · 付録 A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/nclex-rn-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 410 頁 (100 畫面) — 圖解 304 張 · 儲存型檢核表 99 盒(603 項) · 表 92 個 · 計算卡 29 張 · 比較卡 20 張 · 重點卡 100 張 · 完整目錄 100 連結 · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "PART 1 Next Generation NCLEX・臨床判斷測量模型(p5~p9) · PART 2 Safe & Effective Care + Health Promotion(p10~p18，免費試閱結束於 p18)",
+     "PART 3 Physiological Integrity — Med-Surg(p19~p41：心臟・呼吸・神經・腎臟・消化・內分泌) · PART 4 藥理・高風險藥物(p42~p46) · PART 5 檢驗值(p47~p49) · PART 6 血液氣體・酸鹼・輸液(p50~p52)",
+     "PART 7 母性・新生兒・小兒(p53~p58) · PART 8 心理健康(p59~p62) · PART 9 NGN 案例研究 4 例(p63~p68) · PART 10 核心 60 選(C01~C60，p69~p78) · PART 11 實戰 100 題(Q01~Q100，p79~p88)·解析 100(A01~A100，p89~p93) · 附錄 A~G(p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/nclex-rn-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 410,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 410쪽)",
+    "en": "Web reader, 100 screens (approx. 410 pages)",
+    "jp": "ウェブリーダー100画面（約410ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 410 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "NCLEX-RN",
+     "미국 간호사",
+     "NCLEX"
+    ],
+    "en": [
+     "NCLEX-RN",
+     "Next Generation NCLEX",
+     "NGN",
+     "NCLEX practice test"
+    ],
+    "jp": [
+     "NCLEX-RN",
+     "米国看護師",
+     "NGN"
+    ],
+    "cn": [
+     "NCLEX-RN",
+     "美國護理師",
+     "NGN"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2026 NCLEX-RN 검정계획과 NGN 임상판단을 100화면에 담고, 도표 304개 · 저장형 체크리스트 99박스(603항목) · 표 92개 · 계산 카드 29개 · 비교 카드 20개 · 핵심 카드 100개 · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2026 NCLEX-RN Test Plan and Next Generation NCLEX in 100 screens: 304 figures, 99 saved checklists (603 items), 92 tables, 29 calculation cards, 20 comparison cards, 100 key cards, 60 must-knows, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2026 NCLEX-RN テストプランと Next Generation NCLEX を 100 画面に。図解 304 点、保存チェックリスト 99 ボックス（603 項目）、表 92 点、計算カード 29 点、比較カード 20 枚、要点カード 100 点、必須 60 選、実戦 100 問·解説 100、付録 A〜G で整理。",
+    "cn": "將 2026 NCLEX-RN 測驗大綱與 Next Generation NCLEX 收錄於 100 畫面：圖解 304 張、儲存型檢核表 99 盒（603 項）、表 92 個、計算卡 29 張、比較卡 20 張、重點卡 100 張、核心 60 選、實戰 100 題·解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2026 NCLEX-RN을 준비하며 시험 대비 이론과 NGN 임상판단을 한 권으로 정리하고, 실전 100문항과 해설 100으로 마무리 점검을 하려는 간호사 수험생.",
+    "en": "Nursing candidates preparing for the 2026 NCLEX-RN who want the whole test plan and Next Generation clinical judgment organised screen by screen, finished with 100 practice questions and 100 rationales.",
+    "jp": "2026 NCLEX-RN に向けて出題範囲と NGN 臨床判断を一冊で整理し、実戦 100 問·解説 100 で総仕上げをしたい看護師受験生。",
+    "cn": "準備 2026 NCLEX-RN、想以一冊整理考試範圍與 NGN 臨床判斷，並以 100 題實戰與 100 則解析總複習的護理師考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "NCLEX-RN",
+     "약 410쪽 (100화면)",
+     "도표 304개",
+     "NGN 케이스 스터디",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "NCLEX-RN",
+     "Approx. 410 pages (100 screens)",
+     "304 SVG figures",
+     "NGN case studies",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "NCLEX-RN",
+     "約 410 ページ (100 画面)",
+     "図解 304 点",
+     "NGN ケーススタディ",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "NCLEX-RN",
+     "約 410 頁 (100 畫面)",
+     "圖解 304 張",
+     "NGN 案例研究",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "NCLEX-RN 완전 정복 100화면 정식 교재 — NGN 케이스 스터디 · 약리 · 메드서지 · 100문항（영어판）",
+    "en": "NCLEX-RN Complete Mastery 100-Screen Textbook (Next Gen NGN Case Studies · Pharmacology · Med-Surg · 100 Questions)",
+    "jp": "NCLEX-RN 完全攻略 100画面 正統テキスト（英語版）| 図解304点 · NGNケーススタディ · 実戦100問",
+    "cn": "NCLEX-RN 完整攻略 100 畫面 正統教材（英文版）| 圖解 304 張 · NGN 案例研究 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 410쪽 (100화면) · 2026 NCLEX-RN 검정계획 · Next Generation NCLEX · 임상판단 6단계 · 도표 304개 · 저장형 체크리스트 99박스(603항목) · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
+    "en": "Approx. 410 pages (100 screens) · 2026 NCLEX-RN Test Plan · Next Generation NCLEX · Clinical Judgment Measurement Model · 304 SVG figures · 99 saved checklists (603 items) · 60 must-knows · 100 practice questions with 100 rationales · Appendices A–G · US$4.99.",
+    "jp": "約 410 ページ (100 画面) · 2026 NCLEX-RN テストプラン · Next Generation NCLEX · 臨床判断 6 ステップ · 図解 304 点 · 保存チェックリスト 99 ボックス(603 項目) · 必須 60 選 · 実戦 100 問·解説 100 · 付録 A〜G · US$4.99.",
+    "cn": "約 410 頁 (100 畫面) · 2026 NCLEX-RN 測驗大綱 · Next Generation NCLEX · 臨床判斷 6 步驟 · 圖解 304 張 · 儲存型檢核表 99 盒（603 項） · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/nclex-rn-en-en-card.webp",
+    "big_kr": "assets/covers/nclex-rn-en-en.webp",
+    "en": "assets/covers/nclex-rn-en-en-card.webp",
+    "big_en": "assets/covers/nclex-rn-en-en.webp",
+    "jp": "assets/covers/nclex-rn-en-en-card.webp",
+    "big_jp": "assets/covers/nclex-rn-en-en.webp",
+    "cn": "assets/covers/nclex-rn-en-en-card.webp",
+    "big_cn": "assets/covers/nclex-rn-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "gyoseishoshi-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 行政書士(행정서사) 일발합격 완전공략 정식 교재 (일본어판)",
+    "en": "2027 Administrative Scrivener (Gyoseishoshi) Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 行政書士 一発合格 完全攻略 正統教材",
+    "cn": "2027 行政書士 一發合格 完全攻略 正統教材（日文版）"
+   },
+   "sub": {
+    "kr": "약 170 페이지 (100 화면) · 2027 行政書士 一発合格 完全攻略 正統教材 · 基礎法学4·憲法6·行政法20·民法14·商法会社法6·基礎知識5·記述式12類型6·直前総整理2画面 · 図解 314点 · 保存チェックリスト 99ボックス(506項目) · 表 84点 · 整理カード 17点 · 比較カード 20枚 · 要点カード 100点 · 全体目次 100リンク · 重要判例・条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+    "en": "Approx. 170 pages (100 screens) · 2027 Administrative Scrivener (Gyoseishoshi) textbook (Japanese edition) · Fundamentals of Law · Constitution · Administrative Law · Civil Law · Commercial Law · Basic Knowledge · 12 written-answer patterns · 314 SVG figures · 99 saved checklists (506 items) · 84 tables · 17 summary cards · 20 comparison cards · 100 key cards · 60 cases & statutes · 100 practice questions with 100 explanations · Appendices A–G",
+    "jp": "約 170 ページ (100 画面) · 2027 行政書士 一発合格 完全攻略 正統教材 · 基礎法学4·憲法6·行政法20·民法14·商法会社法6·基礎知識5·記述式12類型6·直前総整理2画面 · 図解 314点 · 保存チェックリスト 99ボックス(506項目) · 表 84点 · 整理カード 17点 · 比較カード 20枚 · 要点カード 100点 · 全体目次 100リンク · 重要判例・条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+    "cn": "約 170 頁 (100 畫面) · 2027 行政書士 一發合格 完全攻略 正統教材（日文版） · 基礎法學4·憲法6·行政法20·民法14·商法會社法6·基礎知識5·記述式12類型6·直前總整理2畫面 · 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 表 84 點 · 整理卡 17 點 · 比較卡 20 枚 · 要點卡 100 枚 · 完整目錄 100 連結 · 重要判例·條文核心 60 選 · 實戰模擬 100 問 · 詳細解析 100 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "행정서사 시험은 60문항·300점·3시간, 합격은 法令등 122점·基礎知識 24점·전체 180점 세 기준을 모두 넘어야 합니다 — 圖解 314점과 100화면으로 정리한 정식 교재.",
+    "en": "The Japanese Administrative Scrivener exam is 60 questions in 3 hours out of 300, with three pass thresholds — a 100-screen textbook with 314 diagrams, 60 key cases and 100 practice questions.",
+    "jp": "行政書士試験は全60問・300点・3時間、合格は法令等122点・基礎知識24点・全体180点の3つすべて — 図解314点と100画面で整理した正規教材。",
+    "cn": "行政書士考試為 60 題·300 分·3 小時，合格須同時達到 法令等 122 分·基礎知識 24 分·總分 180 分 — 以 314 張圖解與 100 畫面整理的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 170 페이지 (100 화면) — 図解314点 · 保存チェックリスト99ボックス(506項目) · 表84点 · 整理カード17点 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 重要判例・条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+     "PART 1 基礎法学(p6〜p9) · PART 2 憲法(p10〜p15) · PART 3 行政法(p16〜p35、20画面：総論・組織・行政行為・行政手続法・行政不服審査法・行政事件訴訟法・国家賠償法・地方自治法)",
+     "PART 4 民法(p36〜p49、14画面：総則・物権・担保物権・債権・親族・相続) · PART 5 商法・会社法(p50〜p55) · PART 6 基礎知識(p56〜p60：個人情報保護法・情報通信・行政書士法と諸法令・一般知識・文章理解)",
+     "PART 7 記述式12類型(p61〜p66) · PART 8 直前総整理(p67〜p68) · 重要判例・条文核心60選(C01〜C60、p69〜p78) · 実戦模擬100問(Q01〜Q100、p79〜p88) · 詳細解説(A01〜A100、p89〜p93) · 付録A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/gyoseishoshi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 170 pages (100 screens) — 314 SVG figures · 99 saved checklists (506 items) · 84 tables · 17 summary cards · 20 comparison cards · 100 key cards · 100-link contents · 60 key cases & statutes · 100 practice questions · 100 explanations · Appendices A–G",
+     "Part 1 Fundamentals of Law (p6–p9) · Part 2 Constitution (p10–p15) · Part 3 Administrative Law (p16–p35, 20 screens)",
+     "Part 4 Civil Law (p36–p49, 14 screens) · Part 5 Commercial Law and Companies Act (p50–p55) · Part 6 Basic Knowledge (p56–p60)",
+     "Part 7 12 written-answer patterns (p61–p66) · Part 8 final summary (p67–p68) · 60 key cases & statutes (C01–C60, p69–p78) · 100 practice questions (Q01–Q100, p79–p88) · 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/gyoseishoshi-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 170 ページ (100 画面) — 図解314点 · 保存チェックリスト99ボックス(506項目) · 表84点 · 整理カード17点 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 重要判例・条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+     "PART 1 基礎法学（p6〜p9）· PART 2 憲法（p10〜p15）· PART 3 行政法（p16〜p35・20画面：総論・組織・行政行為・行政手続法・行政不服審査法・行政事件訴訟法・国家賠償法・地方自治法）",
+     "PART 4 民法（p36〜p49・14画面：総則・物権・担保物権・債権・親族・相続）· PART 5 商法・会社法（p50〜p55）· PART 6 基礎知識（p56〜p60：個人情報保護法・情報通信・行政書士法と諸法令・一般知識・文章理解）",
+     "PART 7 記述式12類型（p61〜p66）· PART 8 直前総整理（p67〜p68）· 重要判例・条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/gyoseishoshi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 170 頁 (100 畫面) — 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 表 84 點 · 整理卡 17 點 · 比較卡 20 枚 · 重點卡 100 枚 · 完整目錄 100 連結 · 重要判例·條文核心 60 選 · 實戰模擬 100 問 · 詳細解析 100 · 附錄 A〜G",
+     "PART 1 基礎法學（p6~p9）· PART 2 憲法（p10~p15）· PART 3 行政法（p16~p35·20 畫面）",
+     "PART 4 民法（p36~p49·14 畫面）· PART 5 商法·會社法（p50~p55）· PART 6 基礎知識（p56~p60）",
+     "PART 7 記述式 12 類型（p61~p66）· PART 8 直前總整理（p67~p68）· 重要判例·條文核心 60 選(C01~C60, p69~p78) · 實戰模擬 100 問(Q01~Q100, p79~p88) · 詳細解析(A01~A100, p89~p93) · 附錄 A〜G(p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/gyoseishoshi-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 170,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "ウェブリーダー100画面（約170ページ）",
+    "en": "Web reader, 100 screens (approx. 170 pages)",
+    "jp": "ウェブリーダー100画面（約170ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 170 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "行政書士",
+     "행정서사",
+     "일본 행정서사"
+    ],
+    "en": [
+     "Gyoseishoshi",
+     "Administrative Scrivener",
+     "行政書士"
+    ],
+    "jp": [
+     "行政書士",
+     "行政書士試験",
+     "行政法"
+    ],
+    "cn": [
+     "行政書士",
+     "行政法",
+     "民法"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 行政書士 시험의 基礎法学·憲法·行政法·民法·商法会社法·基礎知識·記述式12類型을 100화면에 담고, 圖解 314점 · 保存 체크리스트 99박스(506항목) · 表 84점 · 整理 카드 17점 · 比較 카드 20매 · 要点 카드 100점 · 重要判例·條文核心 60선 · 実戦模擬 100문·詳細解説 100 · 付録 A〜G로 정리했습니다.",
+    "en": "The 2027 Administrative Scrivener exam in 100 screens: Fundamentals of Law, Constitution, Administrative Law, Civil Law, Commercial Law, Basic Knowledge and 12 written-answer patterns, with 314 figures, 99 saved checklists (506 items), 84 tables, 17 summary cards, 20 comparison cards, 100 key cards, 60 key cases and statutes, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027 行政書士試験の 基礎法学・憲法・行政法・民法・商法会社法・基礎知識・記述式12類型を100画面に。図解314点、保存チェックリスト99ボックス（506項目）、表84点、整理カード17点、比較カード20枚、要点カード100点、重要判例・条文核心60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 行政書士考試的 基礎法學·憲法·行政法·民法·商法會社法·基礎知識·記述式 12 類型收錄於 100 畫面：圖解 314 點、儲存型檢核表 99 盒（506 項）、表 84 點、整理卡 17 點、比較卡 20 枚、重點卡 100 枚、重要判例·條文核心 60 選、實戰模擬 100 問、詳細解析 100、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년 行政書士 시험을 준비하며 기초법학부터 행정법·민법·기술식까지 체계적으로 정리하고, 실전 모의 100문과 암기 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Administrative Scrivener exam who want every subject organised screen by screen, with 100 practice questions and 60 key cases and statutes.",
+    "jp": "2027年度の行政書士試験に向けて基礎法学から行政法・民法・記述式まで体系的に整理し、実戦模擬100問と重要判例・条文核心60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年行政書士考試、想系統整理基礎法學至行政法·民法·記述式，並以實戰模擬 100 問與重要判例·條文核心 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "行政書士 2027",
+     "약 170페이지 (100화면)",
+     "図解 314점",
+     "重要判例・条文核心 60선",
+     "実戦模擬 100문",
+     "付録 A〜G"
+    ],
+    "en": [
+     "Gyoseishoshi 2027",
+     "Approx. 170 pages (100 screens)",
+     "314 SVG figures",
+     "60 key cases",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "行政書士 2027",
+     "約170ページ (100画面)",
+     "図解314点",
+     "重要判例・条文核心60選",
+     "実戦模擬100問",
+     "付録A〜G"
+    ],
+    "cn": [
+     "行政書士 2027",
+     "約 170 頁 (100 畫面)",
+     "圖解 314 點",
+     "重要判例·條文核心 60 選",
+     "實戰模擬 100 問",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 行政書士 一発合格 完全攻略 正統教材（日本語版）| 100画面 · 図解314点 · 実戦模擬100問",
+    "en": "2027 Administrative Scrivener (Gyoseishoshi) Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 行政書士 一発合格 完全攻略 正統教材 | 100画面 · 図解314点 · 重要判例・条文核心60選 · 実戦模擬100問",
+    "cn": "2027 行政書士 一發合格 完全攻略 正統教材（日文版）| 100 畫面 · 圖解 314 點 · 實戰模擬 100 問"
+   },
+   "seoDesc": {
+    "kr": "약 170 페이지 (100 화면) · 基礎法学·憲法·行政法·民法·商法会社法·基礎知識·記述式12類型 · 図解 314점 · 保存 체크리스트 99박스(506항목) · 重要判例・条文核心 60선 · 実戦模擬 100문·詳細解説 100 · 付録 A〜G · ¥500.",
+    "en": "Approx. 170 pages (100 screens) · Fundamentals of Law · Constitution · Administrative Law · Civil Law · Commercial Law · Basic Knowledge · 314 SVG figures · 99 saved checklists (506 items) · 60 key cases & statutes · 100 practice questions with 100 explanations · Appendices A–G · ¥500.",
+    "jp": "約 170 ページ (100 画面) · 基礎法学4·憲法6·行政法20·民法14·商法会社法6·基礎知識5·記述式12類型6画面 · 図解314点 · 保存チェックリスト99ボックス(506項目) · 重要判例・条文核心60選 · 実戦模擬100問·詳細解説100 · 付録A〜G · ¥500.",
+    "cn": "約 170 頁 (100 畫面) · 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 重要判例·條文核心 60 選 · 實戰模擬 100 問·詳細解析 100 · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/gyoseishoshi-jp-ja-card.webp",
+    "big_kr": "assets/covers/gyoseishoshi-jp-ja.webp",
+    "en": "assets/covers/gyoseishoshi-jp-ja-card.webp",
+    "big_en": "assets/covers/gyoseishoshi-jp-ja.webp",
+    "jp": "assets/covers/gyoseishoshi-jp-ja-card.webp",
+    "big_jp": "assets/covers/gyoseishoshi-jp-ja.webp",
+    "cn": "assets/covers/gyoseishoshi-jp-ja-card.webp",
+    "big_cn": "assets/covers/gyoseishoshi-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
    ]
   }
  ]

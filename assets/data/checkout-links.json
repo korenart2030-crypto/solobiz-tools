@@ -2474,6 +2474,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "nclex-rn-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "gyoseishoshi-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4571,6 +4589,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/toeic-900-kr.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "nclex-rn-en": {
+   "slug": "nclex-rn-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/nclex-rn-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "gyoseishoshi-jp": {
+   "slug": "gyoseishoshi-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/gyoseishoshi-jp.html",
+   "price": "¥500",
    "in_store": true
   }
  }
