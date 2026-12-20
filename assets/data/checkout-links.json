@@ -2268,6 +2268,15 @@
    "ja": null,
    "zh": null
   },
+  "gsat-chinese-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
   "gsat-english-zh": {
    "littly": null,
    "payhip": null,
@@ -4252,6 +4261,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/takken-jp.html",
    "price": "¥500",
+   "in_store": true
+  },
+  "gsat-chinese-zh": {
+   "slug": "gsat-chinese-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/gsat-chinese-zh.html",
+   "price": "US$4.99",
    "in_store": true
   },
   "gsat-english-zh": {

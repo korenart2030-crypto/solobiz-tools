@@ -758,23 +758,23 @@
     zh: "在新視窗完成免費註冊並返回，即自動發放 3 本免費閱讀券"
   };
   var INVITE_SUB_NOTE = {
-    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 친구를 초대해야 열람권 +1장이 자동 지급됩니다",
-    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — each friend who joins adds +1 free book",
-    ja: "※ ＋1冊の対象はこのストア専用の紹介リンク（korenart.kr/?ref=…）からの招待のみです",
-    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請好友，才會自動加贈 1 本"
+    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장 · 친구가 이메일 등록하면 10장이 자동 지급됩니다",
+    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — +1 each time you share, and 10 more when a friend signs up with email",
+    ja: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの紹介が対象です · 送るたびに＋1枚、友だちがメール登録するとさらに＋10枚",
+    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張，朋友完成信箱註冊再 +10 張"
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "🎉 무료 열람권 3장을 받으셨습니다 — 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!",
+      l1: "🎉 무료 열람권 3장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
       guest: "📩 이메일 등록하고 내 초대 링크 받기",
-      login: "🔗 내 추천 링크 복사하고 친구 초대하기 (+1장 바로)"
+      login: "🔗 내 추천 링크 복사하고 친구에게 전하기 (+1장 바로, 할 때마다 계속)"
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사(+1장 바로 받기)" },
-    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 pass right away · your friend signs up → +1 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link (+1 pass right away)" },
-    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで紹介するとすぐ＋1枚・友だちが登録するとさらにもう＋1枚！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー（すぐ＋1枚）" },
-    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕邀請立刻 +1 張 · 朋友註冊再 +1 張！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結（立刻 +1 張）" }
+    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사(+1장 바로, 할 때마다 계속)" },
+    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time · your friend signs up by email → 10 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link (+1 free book each time)" },
+    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚・友だちがメール登録するとさらに＋10冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー（送るたびに＋1枚）" },
+    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本 · 朋友完成信箱註冊再送 10 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結（每分享一次 +1 張）" }
   };
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
@@ -1661,7 +1661,7 @@
       title: "무료 미리보기가 끝났어요!",
       sub: "전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장 · 💎 책 구매 시 광고 없음",
       buy: "바로 구매하기",
-      note: "💎 책 구매 시 광고 없음 · 전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장 (결제 이메일에서도 언제든 다시 열람 가능)",
+      note: "💎 책 구매 시 광고 없음 · 전체 본문·도표·체크리스트·도구 웹 바로보기 평생 소장 (결제 이메일에서도 언제든 다시 열람 가능) · 구독(유료 패스) 시 모든 광고 100% 제거 + 전편 무제한 이용",
       pass: "💎 구독 패스로 전권 열기 — 연 $39 · 월 $6.99",
       store: "상품 상세 보기",
       unlockLabel: "이미 구매하셨나요?",
@@ -1676,7 +1676,7 @@
       title: "You've reached the end of the free preview!",
       sub: "Get the full book, charts, checklists and tools in the web reader — yours forever · 💎 Ad-free when you buy",
       buy: "Buy Now",
-      note: "💎 Ad-free forever · Full book, charts, checklists and tools in the web reader — keep for life (reopen anytime from your receipt email)",
+      note: "💎 Ad-free forever · Full book, charts, checklists and tools in the web reader — keep for life (reopen anytime from your receipt email) · Subscribe (paid pass) for 100% ad-free + unlimited access to every title",
       pass: "💎 Open every title with the All-Access Pass — $39/yr · $6.99/mo",
       store: "View product page",
       unlockLabel: "Already purchased?",
@@ -1691,7 +1691,7 @@
       title: "無料プレビューはここまでです！",
       sub: "本編・図解・チェックリスト・ツールをWeb上で永久保存 · 💎 購入すると広告なし",
       buy: "今すぐ購入",
-      note: "💎 購入時は広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからもいつでも再閲覧可）",
+      note: "💎 購入時は広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからもいつでも再閲覧可） · サブスク（有料パス）なら広告100%カット＋全作品読み放題",
       pass: "💎 全アクセスパスで全巻を開く — 年$39・月$6.99",
       store: "商品ページを見る",
       unlockLabel: "すでに購入済みですか？",
@@ -1706,7 +1706,7 @@
       title: "免費試閱到此結束！",
       sub: "完整正文・圖表・檢查表・工具 網頁直接讀永久保存 · 💎 購買後無廣告",
       buy: "立即購買",
-      note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀永久保存（可隨時從確認信再開啟）",
+      note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀永久保存（可隨時從確認信再開啟） · 訂閱（付費通行證）享 100% 無廣告＋全站無限閱讀",
       pass: "💎 用全站通行證打開全部作品 — 年 $39 · 月 $6.99",
       store: "查看商品頁面",
       unlockLabel: "已經購買過了？",
@@ -1727,49 +1727,53 @@
       mailT: "① 📩 이메일만 등록하면 지금 바로 1권 무료!",
       mailS: "이 책 끝까지 무료 링크 즉시 발송 · 쿠키에만 두면 사라질 수 있는 열람권과 혜택, 이메일로 평생 안전하게 보관",
       mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
-      friendT: "🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 이메일 등록하면 +1장 더!",
-      friendS: "카카오톡·문자·X 버튼으로 초대 → 나도 +1장, 친구도 1권 무료 (양쪽 1+1) · 즉시 발송",
+      friendT: "🎁 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
+      friendS: "카카오톡·문자·X 버튼으로 전하기만 해도 책 1권 무료 · 친구가 이메일 등록하면 10권 더 (횟수 제한 없음)",
       guest: "↑ 위 등록 버튼으로 이메일을 등록하면 내 초대 링크가 여기에 바로 나타나요",
-      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!"
+      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 공유 버튼으로 전하면 바로 +1장(할 때마다 계속) · 친구가 이메일 등록하면 10권 더!"
     },
     en: {
       head: "💡 Two ways to read it free to the end — both free",
       mailT: "① 📩 Just enter your email — get 1 book free right now!",
       mailS: "Free link to finish this book emailed instantly · keep your passes and perks safe for good — cookies alone can vanish",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Share with the buttons → +1 pass right away · your friend signs up by email → +1 more!",
-      friendS: "Invite via WhatsApp · SMS · X → you get +1 and your friend gets 1 free book (1+1 each) · sent instantly",
+      friendT: "🎁 Share with the buttons → +1 free book each time · your friend signs up by email → 10 more!",
+      friendS: "Just send it via WhatsApp · SMS · X → 1 more free book each time · 10 more when your friend signs up by email (no limit)",
       guest: "↑ Sign up with your email using the button above — your invite link will appear right here",
-      inline: "① 📩 Enter email = 1 book free now + 🎁 Share with the buttons → +1 pass right away, +1 more when your friend signs up!"
+      inline: "① 📩 Enter email = 1 book free now + 🎁 Share with the buttons → +1 each time, 10 more when your friend signs up by email!"
     },
     ja: {
       head: "💡 無料で最後まで読む2つの方法 — どちらも無料",
       mailT: "① 📩 メールアドレスを登録するだけで、今すぐ1冊無料！",
       mailS: "この本を最後まで読める無料リンクをすぐ送信 · クッキーだけでは消えがちな閲覧券と特典をメールでずっと保管",
       mailBtn: "📩 メールを入れてこの本を無料で読む →",
-      friendT: "🎁 シェアボタンで紹介するとすぐ＋1枚 · 友だちがメール登録するとさらにもう＋1枚！",
-      friendS: "LINE・SMS・X のボタンで招待 → あなたも＋1枚、友だちも1冊無料（お互いに1+1）· すぐに送信",
+      friendT: "🎁 シェアボタンで友だちに送るたびに＋1枚 · 友だちがメール登録するとさらに＋10冊！",
+      friendS: "LINE・SMS・X のボタンで送るだけで1冊ふえます（何度でも）· 友だちがメール登録するとさらに10冊",
       guest: "↑ 上のボタンからメール登録すると、あなたの招待リンクがここにすぐ表示されます",
-      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 シェアボタンで招待するとすぐ＋1枚・友だちが登録するとさらにもう＋1枚！"
+      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 シェアボタンで送るたびに＋1枚・友だちがメール登録するとさらに＋10冊！"
     },
     zh: {
       head: "💡 免費讀到最後的 2 種方法 — 都免費",
       mailT: "① 📩 只要填寫電子郵件，現在就免費 1 本！",
       mailS: "立即寄送這本書免費讀到最後的連結 · Cookie 存不住時會消失的閱覽券與優惠，用 Email 永久保存",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 用分享按鈕送出邀請立刻 +1 張 · 朋友完成信箱註冊再 +1 張！",
-      friendS: "用 LINE·簡訊·WhatsApp 按鈕邀請 → 您 +1 張，朋友也免費 1 本（雙方 1+1）· 立即寄到信箱",
+      friendT: "🎁 用分享按鈕傳給朋友，每傳一次 +1 張 · 朋友完成信箱註冊再送 10 本！",
+      friendS: "用 LINE·簡訊·WhatsApp 按鈕傳給朋友，每傳一次多 1 本 · 朋友完成信箱註冊再送 10 本（次數不限）",
       guest: "↑ 點上方按鈕完成電子郵件註冊後，您的邀請連結會立即顯示在這裡",
-      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 用分享按鈕邀請立刻 +1 張·朋友完成信箱註冊再 +1 張！"
+      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 用分享按鈕每傳一次 +1 張·朋友完成信箱註冊再送 10 本！"
     }
   };
 
   /* ② 구분선 문구 — '① 무료(이메일 1권·친구 초대 1+1)' 아래, '초대할 친구 없으면 결제' 보조 섹션 */
   var GATE_PAY_TXT = {
-    ko: { sep: "② 더 이상 초대할 친구가 없다면 — 바로 결제하기", pending: "국내 간편결제(크몽·유페이퍼) 심사 중 — 이메일 1초 등록으로 지금 무료 보기" },
-    en: { sep: "② No more friends to invite? — Checkout now (or subscribe)", pending: "⏳ Opening soon (under review) — sign up with the email above to read it free" },
-    ja: { sep: "② もう招待できる友だちがいない方は — 今すぐ購入", pending: "BOOTH（日本円・国内決済）での販売を準備中 — メール登録ですぐ1冊無料・友だち招待でお互い1冊ずつ" },
-    zh: { sep: "② 沒有朋友可以邀請了？— 立即購買", pending: "全球信用卡結帳（Payhip）準備中 — 先免費試閱・填信箱免費 1 本・邀請朋友雙方各 1 本" }
+    ko: { sep: "② 공유가 번거로우시다면? 구독(유료 패스) → 모든 광고 100% 제거 + 전편 무제한 이용",
+          pending: "국내 간편결제(크몽·유페이퍼) 심사 중 — 이메일 1초 등록으로 지금 무료 보기 · 구독(유료 패스) 시 모든 광고 100% 제거 + 전편 무제한 이용" },
+    en: { sep: "② Sharing not your thing? Subscribe (paid pass) → 100% ad-free + unlimited access to every title",
+          pending: "⏳ Opening soon (under review) — sign up with the email above to read it free · Subscribe (paid pass) for 100% ad-free, unlimited reading of every title" },
+    ja: { sep: "② シェアは面倒という方は？ サブスク（有料パス）→ 広告を100%カット＋全作品が読み放題",
+          pending: "BOOTH（日本円・国内決済）での販売を準備中 — メール登録ですぐ1冊無料 · サブスク（有料パス）なら広告100%カット＋全作品読み放題" },
+    zh: { sep: "② 不想分享嗎？訂閱（付費通行證）→ 100% 移除所有廣告＋全站無限閱讀",
+          pending: "全球信用卡結帳（Payhip）準備中 — 填信箱免費 1 本 · 訂閱（付費通行證）享 100% 無廣告＋全站無限閱讀" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }

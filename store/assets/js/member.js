@@ -416,14 +416,14 @@
     ref_welcome_title: { ko: "🎉 친구 초대 링크로 오셨어요 · 100% 무료 — 무료 열람권 총 4장!", en: "🎉 You're here by a friend's invite · 100% free — get your free book pass!", ja: "🎉 友だちの招待リンクから来られました · 100% 無料 — 無料閲覧券をプレゼント！", zh: "🎉 您由朋友的邀請連結而來 · 100% 免費 — 免費閱覽券馬上送！" },
     ref_welcome_btn: { ko: "🎁 이메일 1초 등록하고 +1장 받기 →", en: "🎁 Sign up in 1 second and get +1 pass →", ja: "🎁 1秒でメール登録して +1枚もらう →", zh: "🎁 1 秒信箱註冊拿 +1 張 →" },
     ref_welcome_note: { ko: "이메일을 넣고 인증 메일의 링크를 누르면 무료 열람권 1장이 바로 생기고, 초대한 친구에게도 1권 무료 링크가 이메일로 즉시 발송됩니다.", en: "Enter your email and tap the link in the verification email — your 1 free book credit is added instantly, and your friend gets a 1 free book link by email too.", ja: "メールを入れて認証メールのリンクを押すと、無料閲覧券が1枚すぐに付与され、招待した友だちにも1冊無料リンクがメールで即時送信されます。", zh: "填寫信箱並點擊驗證郵件中的連結，免費閱覽券 1 張立即入帳，邀請您的朋友也會立即收到免費 1 本的電子郵件連結。" },
-    both_title: { ko: "🎁 공유 버튼으로 초대하면 바로 +1장! 친구가 이메일 등록하면 친구도 1권 무료 + 나도 +1장 더! (양쪽 1+1)", en: "🎁 Share with the buttons → +1 pass right away! When your friend signs up by email, they get 1 free book + you get +1 more! (1+1 both)", ja: "🎁 シェアボタンで紹介するとすぐ＋1枚！友だちがメール登録すると友だちも1冊無料＋あなたももう＋1枚！（お互いに1+1）", zh: "🎁 用分享按鈕邀請立刻 +1 張！朋友完成信箱註冊後，朋友免費 1 本＋您再 +1 張！（雙方 1+1）" },
+    both_title: { ko: "🎁 공유 버튼으로 친구에게 전하면 바로 책 1권 무료! 친구가 이메일 등록하면 친구도 1권 무료 + 나도 10권 더! (횟수 제한 없음)", en: "🎁 Share with a friend using the buttons → 1 free book right away! When your friend signs up by email, your friend gets 1 free book + you get 10 more! (No limit)", ja: "🎁 シェアボタンで友だちに送るとすぐ1冊無料！友だちがメール登録すると友だちも1冊無料＋あなたにはさらに10冊！（回数制限なし）", zh: "🎁 用分享按鈕傳給朋友立刻多 1 本書！朋友完成信箱註冊後，朋友免費 1 本＋您再獲得 10 本！（次數不限）" },
     both_body: {
-      ko: "이메일만 넣으면 바로 1권 무료 — 인증 메일의 원클릭 링크로 이메일 인증 + 무료 열람권 1장 + 자동 로그인이 한 번에 끝납니다. 초대받은 친구도 가입 즉시 1권 무료, 초대한 나도 1권 무료 (양쪽 다 1권씩!) — 양쪽 모두에게 무료 링크를 이메일로 즉시 보내드려요.",
-      en: "Just enter your email — 1 free book instantly. One tap on the link in your verification email verifies your email, adds 1 free book credit, and signs you in. Your invited friend also gets 1 free book on sign-up, and you get 1 free book (1 each!) — we email a free link to both of you instantly.",
-      ja: "メールアドレスを入れるだけで、すぐ1冊無料 — 認証メールのワンクリックリンクで、メール認証＋無料閲覧券1枚＋自動ログインが一度に完了します。招待された友だちも登録ですぐ1冊無料、招待したあなたも1冊無料（お互いに1冊ずつ！）— お互いのメールに無料リンクをすぐ送ります。",
-      zh: "只要填信箱，馬上免費 1 本 — 點擊驗證郵件中的一鍵連結，即完成信箱驗證＋免費閱覽券 1 張＋自動登入。受邀的朋友註冊即免費 1 本，邀請的您也免費 1 本（雙方各 1 本！）— 免費連結會立即寄到雙方信箱。"
+      ko: "이메일만 넣으면 바로 1권 무료 — 인증 메일의 원클릭 링크로 이메일 인증 + 무료 열람권 1장 + 자동 로그인이 한 번에 끝납니다. 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(누를 때마다 계속!), 친구가 들어와 이메일 등록까지 하면 10권을 더 드립니다!",
+      en: "Just enter your email — 1 free book instantly. One tap on the link in your verification email verifies your email, adds 1 free book credit, and signs you in. Just send your link to a friend on WhatsApp · LINE — 1 more free book each time! When your friend opens it and signs up with email, you get 10 more free books!",
+      ja: "メールアドレスを入れるだけで、すぐ1冊無料 — 認証メールのワンクリックリンクで、メール認証＋無料閲覧券1枚＋自動ログインが一度に完了します。友だちに LINE・カカオトークで送るだけでも1冊ふえます（何度でも）！友だちがリンクを開いてメール登録してくれたら、さらに10冊プレゼント！",
+      zh: "只要填信箱，馬上免費 1 本 — 點擊驗證郵件中的一鍵連結，即完成信箱驗證＋免費閱覽券 1 張＋自動登入。把連結傳給朋友（LINE、WhatsApp 都可以）就能多 1 本，每傳一次都算！朋友點開並完成信箱註冊，再送您 10 本書！"
     },
-    viral_share_title: { ko: "💌 공유 버튼으로 친구에게 초대하면 바로 무료 열람권 +1장! 친구가 이메일 등록하면 +1장 더!", en: "💌 Share with a friend using the buttons → +1 free pass right away! When your friend signs up by email, +1 more!", ja: "💌 シェアボタンで友だちに紹介すると無料閲覧券がすぐ＋1枚！友だちがメール登録するとさらにもう＋1枚！", zh: "💌 用分享按鈕邀請朋友立刻送免費閱覽券 +1 張！朋友完成信箱註冊再送 +1 張！" },
+    viral_share_title: { ko: "💌 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있어요 (누를 때마다 계속)! 친구가 들어와 이메일 등록까지 하면 10권을 더 드립니다!", en: "💌 Just send your link to a friend on WhatsApp · LINE — 1 more free book each time! When your friend opens it and signs up with email, 10 more free books!", ja: "💌 友だちに LINE・カカオトークで送るだけで無料で読める本が1冊ふえます（何度でも）！友だちがリンクを開いてメール登録してくれたら、さらに10冊！", zh: "💌 只要把連結傳給朋友（LINE、WhatsApp 都可以），就多免費看 1 本書，每傳一次就多 1 本！朋友點開並完成信箱註冊，再送您 10 本書！" },
     viral_kakao: { ko: "💬 카카오톡", en: "💬 KakaoTalk", ja: "💬 カカオトーク", zh: "💬 KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
@@ -434,8 +434,8 @@
     claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 인증 링크를 받아 주세요.", en: "This verification link is invalid or expired. Please request a new one by email.", ja: "認証リンクの有効期限が切れているか、正しくありません。メールで再取得してください。", zh: "驗證連結已過期或不正確，請重新以電子郵件取得。" },
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 공유 버튼으로 초대하면 바로 +1장! 친구가 이메일 등록하면 +1장 더!", en: "💌 Share with a friend using the buttons → +1 pass right away! When they sign up by email, +1 more!", ja: "💌 一緒に読みたい友だちにシェアボタンで紹介するとすぐ＋1枚！友だちがメール登録するとさらにもう＋1枚！", zh: "💌 用分享按鈕推薦給朋友立刻 +1 張！朋友完成信箱註冊再 +1 張！" },
-    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일로 받은 인증 링크를 누르거나, 공유 버튼으로 친구를 초대하면 바로 +1장 + 친구가 등록하면 +1장 더!", en: "No free passes yet. Tap the verification link in your email, or share your invite link with the buttons → +1 right away, +1 more when your friend signs up!", ja: "無料閲覧券はまだありません。メールの認証リンクを押すか、シェアボタンで友だちを招待するとすぐ＋1枚＋友だちの登録でさらに＋1枚！", zh: "還沒有免費閱覽券。請點擊郵件中的驗證連結，或用分享按鈕邀請朋友：立刻 +1 張，朋友註冊再 +1 張！" }
+    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 카톡·라인으로 전하기만 해도 책 1권 무료 (누를 때마다 계속)! 친구가 이메일 등록하면 10권 더!", en: "💌 Send it to a friend on WhatsApp · LINE → 1 free book each time! When they sign up by email, 10 more!", ja: "💌 一緒に読みたい友だちに LINE・カカオトークで送るだけで1冊ふえます（何度でも）！友だちがメール登録するとさらに10冊！", zh: "💌 把連結傳給朋友（LINE、WhatsApp 都可以）就多 1 本（每傳一次都算）！朋友完成信箱註冊再送 10 本！" },
+    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일로 받은 인증 링크를 누르거나, 공유 버튼으로 친구에게 전하면 바로 1장, 친구가 이메일 등록하면 10장 더!", en: "No free passes yet. Tap the verification link in your email, or share your invite link with the buttons → 1 free book right away, and 10 more when your friend signs up with email!", ja: "無料閲覧券はまだありません。メールの認証リンクを押すか、シェアボタンで友だちに送るとすぐ1枚、友だちがメール登録するとさらに10枚！", zh: "還沒有免費閱覽券。請點擊郵件中的驗證連結，或用分享按鈕傳給朋友：立刻 +1 張，朋友完成信箱註冊再 +10 張！" }
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
@@ -1305,32 +1305,32 @@
   };
   /* 2026-12-20 — 주황색 열람권 버튼 바로 아래 2단계 초대 안내 + 나라별 공유 버튼(4개국) */
   var CREDIT_SUB = {
-    ko: { gT: "📣 이메일 등록하면 무료 열람권 1장! 공유하면 바로 +1장 · 친구가 등록하면 +1장 더!",
+    ko: { gT: "📣 이메일 등록하면 무료 열람권 1장! 친구에게 전하면 책 1권 더(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
           gB: "이메일 등록(무료)",
-          lT: "📣 공유 버튼으로 초대하면 바로 +1장 · 친구가 이메일 등록하면 +1장 더!",
-          done: "✅ 공유 +1장 받았어요 — 친구가 등록하면 +1장 더!",
-          note: "※ 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 초대해야 지급됩니다" },
-    en: { gT: "📣 Sign up with email → 1 free pass! Share → +1 instantly · your friend signs up → +1 more!",
+          lT: "📣 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있어요 (누를 때마다 계속)! 친구가 이메일 등록하면 10권 더 드립니다!",
+          done: "✅ 공유할 때마다 계속 +1장씩 쌓여요 — 친구가 이메일 등록하면 10장 더!",
+          note: "※ 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 지급됩니다" },
+    en: { gT: "📣 Sign up with email → 1 free book! Send it to a friend → 1 more each time · your friend signs up by email → 10 more!",
           gB: "Sign up free",
-          lT: "📣 Share with the buttons → +1 pass right away · your friend signs up by email → +1 more!",
-          done: "✅ +1 share pass received — +1 more for each friend who signs up!",
+          lT: "📣 Just send your link to a friend on WhatsApp · LINE → 1 more free book each time. When your friend opens it and signs up with email, 10 more free books!",
+          done: "✅ +1 free book every time you share — 10 more when your friend signs up by email!",
           note: "※ Only this store's own referral link (korenart.kr/?ref=…) counts" },
-    ja: { gT: "📣 メール登録で無料閲覧券1枚！シェアですぐ＋1枚・友だちの登録でさらにもう＋1枚！",
+    ja: { gT: "📣 メール登録で無料閲覧券1枚！友だちに送ると1冊ふえ・友だちがメール登録するとさらに10冊！",
           gB: "メール登録（無料）",
-          lT: "📣 シェアボタンで紹介するとすぐ＋1枚・友だちがメール登録するとさらにもう＋1枚！",
-          done: "✅ シェア＋1枚を受け取りました — 友だちの登録でさらにもう＋1枚！",
+          lT: "📣 友だちに LINE・カカオトークで送るだけで無料で読める本が1冊ふえます（何度でも）！友だちがメール登録してくれたら、さらに10冊！",
+          done: "✅ シェアするたびに＋1枚がどんどんふえます — 友だちがメール登録すると＋10枚！",
           note: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの招待が対象です" },
-    zh: { gT: "📣 填信箱註冊送免費閱覽券 1 張！分享立刻 +1 張 · 朋友註冊再 +1 張！",
+    zh: { gT: "📣 填信箱註冊送免費閱覽券 1 張！傳給朋友多送 1 本（每傳一次都算）· 朋友完成信箱註冊再送 10 本！",
           gB: "免費信箱註冊",
-          lT: "📣 按分享按鈕邀請立刻 +1 張 · 朋友完成信箱註冊再 +1 張！",
-          done: "✅ 已領取分享 +1 張 — 朋友每註冊 1 位再 +1 張！",
+          lT: "📣 只要把連結傳給朋友（LINE、WhatsApp 都可以），就能多免費看 1 本書，每傳一次就多 1 本。朋友點開並完成信箱註冊，再送您 10 本書！",
+          done: "✅ 每分享一次就多 +1 張，沒有次數限制 — 朋友完成信箱註冊再 +10 張！",
           note: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請才計入" }
   };
   var SHARE_REWARD_TXT = {
-    ko: "🎉 공유 완료! 무료 열람권 +1장이 지급됐어요 (남은 {N}장)",
-    en: "🎉 Shared! +1 free pass has been added (now {N})",
-    ja: "🎉 シェア完了！無料閲覧券が＋1枚付与されました（残り{N}枚）",
-    zh: "🎉 分享完成！免費閱覽券 +1 張已發放（剩餘 {N} 張）"
+    ko: "🎉 공유 완료! 무료 열람권 +1장이 더 쌓였어요 (남은 {N}장)",
+    en: "🎉 Shared! +1 free book has been added (now {N})",
+    ja: "🎉 シェア完了！無料閲覧券が＋1枚ふえました（残り{N}枚）",
+    zh: "🎉 分享完成！免費閱覽券再 +1 張（目前 {N} 張）"
   };
   /* 나라별 공유 버튼 줄(작은 원형 버튼) — 로그인: 내 초대 링크 공유 / 비로그인: 누르면 이메일 등록 모달 */
   function creditShareRowHtml(lang, link, text) {
@@ -1391,10 +1391,8 @@
     lsSet(K.share, String(m.member_id || m.email || "1"));
   }
   function shareRewardAvailable() {
-    if (!isLoggedIn() || !state.member) return false;
-    if (state.member.share_rewarded) return false;
-    if (shareRewardDoneLocal()) return false;
-    return true;
+    /* 2026-12-21 — 친구 초대 공유 보상: 누를 때마다 횟수 제한 없이 +1장 (기존 1회 제한 해제) */
+    return !!(isLoggedIn() && state.member);
   }
   var shareRewardBusy = false;
   function grantShareReward(lang) {
