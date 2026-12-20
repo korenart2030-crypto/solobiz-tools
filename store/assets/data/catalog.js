@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 273종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 274종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 273종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 274종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 273종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 274종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "273 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "274 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 273 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 274 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (273 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (274 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全273点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全274点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体273点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体274点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体273点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体274点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 273 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 274 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 273 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 274 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 273 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 274 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -26667,6 +26667,215 @@ window.STORE = {
     "big_jp": "assets/covers/cert-info-proc-kr-ko.webp",
     "cn": "assets/covers/cert-info-proc-kr-ko-card.webp",
     "big_cn": "assets/covers/cert-info-proc-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-elec-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 전기기사 한권 완전 정복 정식 교재",
+    "en": "2027 Korean Electrical Engineer Exam — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・電気技師 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國電氣技師 一冊完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 488쪽 (100화면) · 2027 전기기사 100화면 정식 교재 · PART 1 전기자기학 · PART 2 전력공학 · PART 3 전기기기 · PART 4 회로이론 및 제어공학 · PART 5 전기설비기술기준(KEC) · 실기 핵심 12유형 · 핵심 공식·KEC 암기 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 계산·기준 카드 45개 · 비교 카드 20개 · 핵심 카드 100개 · 표 75개 · 전체 목차 100링크 · 부록 A~G",
+    "en": "Approx. 488 pages (100 screens) · 2027 Korean Electrical Engineer exam textbook (Korean edition) · Part 1 Electromagnetism · Part 2 Electric Power Engineering · Part 3 Electrical Machines · Part 4 Circuit Theory & Control · Part 5 Electrical Installation Technical Standards (KEC) · 12 practical types · 60 formula & KEC drills · 100-question mock exam with 100 explanations · 345 SVG figures · 99 saved checklists (604 items) · 45 formula cards · 20 comparison cards · 100 key cards · 75 tables · Appendices A–G",
+    "jp": "約 488 ページ (100 画面) · 2027 韓国・電気技師 100画面正規教材 · 第1部 電磁気学 · 第2部 電力工学 · 第3部 電気機器 · 第4部 回路理論・制御 · 第5部 電気設備技術基準(KEC) · 実技核心12類型 · 公式・KEC暗記60選 · 実戦模擬100問・解説100 · 図解345点 · 保存チェックリスト99ボックス(604項目) · 計算・基準カード45点 · 比較カード20枚 · 要点カード100点 · 表75点 · 付録A〜G",
+    "cn": "約 488 頁 (100 畫面) · 2027 韓國電氣技師 100畫面正規教材 · 第1部 電磁學 · 第2部 電力工學 · 第3部 電氣機器 · 第4部 電路理論·控制 · 第5部 電氣設備技術基準(KEC) · 實技核心12類型 · 公式·KEC記憶60選 · 實戰模擬100題·解析100 · 圖表·圖解345張 · 儲存型檢核表99盒(604項) · 計算·基準卡45張 · 比較卡20張 · 重點卡100張 · 表75個 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "전기기사는 필기 5과목 100문항·150분, 실기 필답형 2시간 30분 — 과목당 40점·평균 60점이 합격선입니다. 5과목·실기 12유형·60선·100제를 100화면에 정리한 정식 교재.",
+    "en": "The Korean Electrical Engineer exam is 5 subjects, 100 questions in 150 minutes, and a 2.5-hour written practical — pass with 40 per subject and a 60 average. A 100-screen textbook covering all five subjects, 12 practical types, 60 drills and 100 questions.",
+    "jp": "電気技師は筆記5科目100問・150分、実技は記述式2時間30分 — 科目別40点・平均60点が合格ライン。5科目・実技12類型・60選・100問を100画面に整理した正規教材。",
+    "cn": "電氣技師筆試 5 科 100 題·150 分鐘，實技筆答 2 小時 30 分鐘 — 每科 40 分·平均 60 分及格。以 100 畫面整理 5 科、實技 12 類型、60 選與 100 題的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 488쪽 (100화면) — 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 계산·기준 카드 45개 · 비교 카드 20개 · 핵심 카드 100개 · 표 75개 · 전체 목차 100링크 · 핵심 공식·KEC 암기 60선 · 실전 모의고사 100제·해설 100 · 부록 A~G",
+     "필기 5과목 52화면 — 전기자기학(01~11) · 전력공학(12~22) · 전기기기(23~33) · 회로이론 및 제어공학(34~43) · 전기설비기술기준 KEC(44~52)",
+     "실기 핵심 12유형(p57~p68) · 핵심 공식·KEC 암기 60선(c01~c60, p69~p78) — 질문 → 정답 → 팁의 3칸 카드",
+     "실전 모의고사 100제(Q01~Q100, p79~p88) — 4지선다, 정답 ①~④ 각 25문항, 과목별 20문항 배치, 해설 100(a01~a100, p89~p93)",
+     "웹 리더 — korenart.kr/read/cert-elec-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 488 pages (100 screens) — 345 SVG figures · 99 saved checklists (604 items) · 45 formula cards · 20 comparison cards · 100 key cards · 75 tables · 60 formula & KEC drills · 100-question mock exam with 100 explanations · Appendices A–G",
+     "Five written subjects, 52 screens — Electromagnetism (01–11) · Electric Power Engineering (12–22) · Electrical Machines (23–33) · Circuit Theory & Control (34–43) · Electrical Installation Standards KEC (44–52)",
+     "12 practical exam types (p57–p68) · 60 formula & KEC drills (c01–c60, p69–p78) — three-slot cards: question → answer → tip",
+     "100-question mock exam (Q01–Q100, p79–p88) — four-choice, answers ①–④ 25 each, 20 questions per subject, 100 explanations (a01–a100, p89–p93)",
+     "Web reader — korenart.kr/read/cert-elec-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 488 ページ (100 画面) — 図解345点 · 保存チェックリスト99ボックス(604項目) · 計算・基準カード45点 · 比較カード20枚 · 要点カード100点 · 表75点 · 公式・KEC暗記60選 · 実戦模擬100問·解説100 · 付録A〜G",
+     "筆記5科目52画面 — 電磁気学(01〜11) · 電力工学(12〜22) · 電気機器(23〜33) · 回路理論・制御(34〜43) · 電気設備技術基準KEC(44〜52)",
+     "実技核心12類型(p57〜p68) · 公式・KEC暗記60選(c01〜c60, p69〜p78) — 質問 → 正解 → ヒントの3枠カード",
+     "実戦模擬100問(Q01〜Q100, p79〜p88) — 四択、正解①〜④各25問、科目別20問、解説100(a01〜a100, p89〜p93)",
+     "ウェブリーダー — korenart.kr/read/cert-elec-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 488 頁 (100 畫面) — 圖表·圖解345張 · 儲存型檢核表99盒(604項) · 計算·基準卡45張 · 比較卡20張 · 重點卡100張 · 表75個 · 公式·KEC記憶60選 · 實戰模擬100題·解析100 · 附錄A~G",
+     "筆試5科52畫面 — 電磁學(01~11) · 電力工學(12~22) · 電氣機器(23~33) · 電路理論·控制(34~43) · 電氣設備技術基準KEC(44~52)",
+     "實技核心12類型(p57~p68) · 公式·KEC記憶60選(c01~c60, p69~p78) — 問題 → 答案 → 提示的三格卡",
+     "實戰模擬100題(Q01~Q100, p79~p88) — 四選一、答案①~④各25題、每科20題、解析100(a01~a100, p89~p93)",
+     "網頁閱讀器 — korenart.kr/read/cert-elec-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 488,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 488쪽)",
+    "en": "Web reader, 100 screens (approx. 488 pages)",
+    "jp": "ウェブリーダー100画面（約488ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 488 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "전기기사",
+     "전기기사 필기",
+     "전기기사 실기",
+     "전기자기학",
+     "전력공학",
+     "전기설비기술기준"
+    ],
+    "en": [
+     "Korean Electrical Engineer",
+     "Electrical Engineer exam"
+    ],
+    "jp": [
+     "電気技師",
+     "전기기사"
+    ],
+    "cn": [
+     "電氣技師",
+     "전기기사"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 전기기사 필기 5과목 52화면과 실기 핵심 12유형·핵심 공식·KEC 암기 60선·실전 모의고사 100제를 100화면에 담고, 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 계산·기준 카드 45개 · 비교 카드 20개 · 핵심 카드 100개 · 표 75개 · 실전 모의고사 100제·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Korean Electrical Engineer exam in 100 screens: five written subjects (52 screens), 12 practical types, 60 formula & KEC drills, 100 mock questions with explanations, 345 figures, 99 saved checklists (604 items), 45 formula cards, 20 comparison cards, 100 key cards, 75 tables and Appendices A–G.",
+    "jp": "2027 韓国・電気技師の筆記5科目52画面と実技核心12類型・公式・KEC暗記60選・実戦模擬100問を100画面に。図解345点、保存チェックリスト99ボックス（604項目）、計算・基準カード45点、比較カード20枚、要点カード100点、表75点、付録A〜Gで整理。",
+    "cn": "將 2027 韓國電氣技師筆試5科52畫面與實技核心12類型·公式·KEC記憶60選·實戰模擬100題收錄於 100 畫面：圖表·圖解345張、儲存型檢核表99盒（604項）、計算·基準卡45張、比較卡20張、重點卡100張、表75個、附錄A~G。"
+   },
+   "who": {
+    "kr": "2027년 전기기사 필기·실기 시험을 준비하며 필기 5과목 이론을 한 권으로 정리하고, 실기 12유형과 핵심 공식·KEC 60선, 실전 모의고사 100제로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Korean Electrical Engineer written and practical exams who want all five written subjects in one volume, finished with 12 practical types, 60 drills and 100 mock questions.",
+    "jp": "2027年度の韓国・電気技師の筆記・実技試験に向けて5科目を一冊で整理し、実技12類型・60選・実戦模擬100問で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年韓國電氣技師筆試·實技考試、想把筆試5科整理於一冊並以實技12類型·60選·實戰模擬100題總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "전기기사",
+     "약 488쪽 (100화면)",
+     "도표·도해 345개",
+     "핵심 공식·KEC 60선",
+     "실전 모의고사 100제",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean Electrical Engineer",
+     "Approx. 488 pages (100 screens)",
+     "345 SVG figures",
+     "60 formula & KEC drills",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "電気技師",
+     "約 488 ページ (100 画面)",
+     "図解 345 点",
+     "公式・KEC 暗記 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "電氣技師",
+     "約 488 頁 (100 畫面)",
+     "圖表·圖解 345 張",
+     "公式·KEC 記憶 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 전기기사 한권 완전 정복 정식 교재 | 100화면 · 도표 345개 · 실전 모의고사 100제",
+    "en": "2027 Korean Electrical Engineer Exam — Complete One-Volume Textbook (Korean edition)",
+    "jp": "2027 韓国・電気技師 一冊完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國電氣技師 一冊完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 488쪽 (100화면) · 필기 5과목(전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준) · 실기 핵심 12유형 · 핵심 공식·KEC 암기 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 488 pages (100 screens) · 345 SVG figures · 99 saved checklists (604 items) · 12 practical types · 60 formula & KEC drills · 100 mock questions with explanations · Appendices A–G · ₩4,900.",
+    "jp": "約 488 ページ (100 画面) · 図解 345 点 · 保存チェックリスト 99 ボックス（604 項目） · 実技核心 12 類型 · 公式・KEC 暗記 60 選 · 実戦模擬 100 問 · 付録 A〜G · ₩4,900.",
+    "cn": "約 488 頁 (100 畫面) · 圖表·圖解 345 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 公式·KEC 記憶 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-elec-kr-ko-card.webp",
+    "big_kr": "assets/covers/cert-elec-kr-ko.webp",
+    "en": "assets/covers/cert-elec-kr-ko-card.webp",
+    "big_en": "assets/covers/cert-elec-kr-ko.webp",
+    "jp": "assets/covers/cert-elec-kr-ko-card.webp",
+    "big_jp": "assets/covers/cert-elec-kr-ko.webp",
+    "cn": "assets/covers/cert-elec-kr-ko-card.webp",
+    "big_cn": "assets/covers/cert-elec-kr-ko.webp"
    },
    "previews": {
     "kr": [],

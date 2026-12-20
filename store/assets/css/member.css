@@ -618,3 +618,57 @@ button.mz-printbtn .mz-printbtn__i{font-size:13px;line-height:1}
 body.dark .km-uxhub__it,[data-theme='dark'] .km-uxhub__it{background:#1A2230;border-color:#3A4454}
 body.dark .km-uxhub__it b,[data-theme='dark'] .km-uxhub__it b{color:#E7F5EF}
 body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0FF}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-21 상세 페이지 심플화 + 고대비 '이메일로 로그인' 버튼
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 상세 히어로 — ① 무료 보기(가장 큼) ② 광고 없이 구독 ③ 종이책 */
+.pdp-hero--simple{display:block;padding:12px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);margin:12px 0}
+.pdp-hero--simple .pdp-hero__top{display:flex;flex-direction:column;gap:10px}
+.pdp-hero--simple .pdp-hero__btn{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:62px;padding:15px 16px;border-radius:14px;text-decoration:none !important;border:2px solid transparent}
+.pdp-hero--simple .pdp-hero__tx b{font-size:19px;line-height:1.25;font-weight:900}
+.pdp-hero--simple .pdp-hero__tx small{font-size:12.5px;line-height:1.35}
+.pdp-hero__cta--free{background:linear-gradient(180deg,#12805E 0%,#0B5640 100%);border-color:#0A4A37 !important;color:#FFFFFF !important;box-shadow:0 10px 20px -12px rgba(11,86,64,.9)}
+.pdp-hero__cta--free .pdp-hero__tx b{color:#FFFFFF;font-size:21px;font-weight:900}
+.pdp-hero__cta--free .pdp-hero__tx small{color:#D6F5E8;font-weight:700}
+.pdp-hero__cta--sub{background:#FFFFFF;border-color:#1D4ED8 !important;color:#17305C !important;justify-content:center;text-align:center}
+.pdp-hero__cta--sub .pdp-hero__tx{align-items:center}
+.pdp-hero__cta--sub .pdp-hero__tx b{color:#17305C;font-size:17.5px;font-weight:900}
+.pdp-hero__cta--sub .pdp-hero__tx small{color:#3F5C93;font-weight:700}
+.pdp-hero__cta--paper,.pdp-hero__cta--zip{background:#FFF6E0;border-color:#C9A26B !important;color:#5A3A10 !important;justify-content:center;text-align:center;min-height:52px !important}
+.pdp-hero__cta--paper .pdp-hero__tx,.pdp-hero__cta--zip .pdp-hero__tx{align-items:center}
+.pdp-hero__cta--paper .pdp-hero__tx b{color:#5A3A10;font-size:16px;font-weight:900}
+.pdp-hero__cta--zip .pdp-hero__tx b{color:#5A3A10;font-size:15.5px}
+.pdp-hero--simple .pdp-hero__btn:hover{filter:brightness(1.04)}
+.pdp-hero--simple .pdp-hero__go{font-size:22px;font-weight:900;margin-left:auto}
+.pdp-hero--simple .pdp-hero__btn:not(.pdp-hero__cta--free) .pdp-hero__go{margin-left:8px}
+@media (max-width:640px){
+ .pdp-hero--simple{padding:10px;border-radius:14px}
+ .pdp-hero--simple .pdp-hero__btn{min-height:58px;padding:12px 13px;gap:8px}
+ .pdp-hero__cta--free .pdp-hero__tx b{font-size:19px}
+ .pdp-hero__cta--sub .pdp-hero__tx b{font-size:16px}
+ .pdp-hero__cta--sub .pdp-hero__tx small{font-size:11.8px}
+}
+/* 상세 본문 접기 — 자세히 보기 */
+.pd__fold{margin:10px 0 4px;border:1px solid #E3DDCF;border-radius:12px;background:#FBF9F3;padding:0 12px}
+.pd__fold>summary{cursor:pointer;list-style:none;padding:11px 2px;font-size:13.5px;font-weight:800;color:#4A4638}
+.pd__fold>summary::-webkit-details-marker{display:none}
+.pd__fold>summary::before{content:"▸ ";color:#8A7A55}
+.pd__fold[open]>summary::before{content:"▾ "}
+.pd__fold .section{border-top:1px dashed #DDD5C4;padding-top:8px}
+/* 심플 공유 박스 (#km-uxhub) — 한 줄 요약 + [공유하기] + 작은 GAMEOK 링크 */
+.km-uxhub.km-uxhub--simple{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 4px;padding:11px 13px;border:1.5px solid #BCD9CE;border-radius:14px;background:#F4FBF8}
+.km-uxhub__line{flex:1 1 auto;margin:0;font-size:13.8px;font-weight:800;line-height:1.45;color:#12352C;word-break:keep-all}
+.km-uxhub__share{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;border:1.5px solid #0B4A3E;background:#0B4A3E;color:#FFFFFF !important;font:inherit;font-size:13.6px;font-weight:800;line-height:1.2;cursor:pointer;text-decoration:none !important}
+.km-uxhub__share:hover{filter:brightness(1.08)}
+.km-uxhub__play{flex:1 1 100%;font-size:12px;font-weight:700;color:#3C6B5C !important;text-decoration:none}
+.km-uxhub__play:hover{text-decoration:underline}
+@media (max-width:480px){.km-uxhub.km-uxhub--simple{padding:9px 11px}.km-uxhub__line{font-size:12.8px}.km-uxhub__share{font-size:12.8px;padding:8px 13px}}
+/* 2026-12-21 고대비 '이메일로 로그인' — 선명한 흰 글씨 + 진한 초록 배경 */
+.km-navbtn--ghost{background:#0B4A3E !important;border:1.5px solid #0B4A3E !important;color:#FFFFFF !important;font-weight:800 !important}
+.km-navbtn--ghost:hover{background:#0E5C4C !important;color:#FFFFFF !important}
+.km-btn--ghost.km-signup-login,#km-mp-login-btn.km-btn--ghost{background:#0B4A3E;border-color:#0B4A3E;color:#FFFFFF;font-weight:800}
+.km-btn--ghost.km-signup-login:hover,#km-mp-login-btn.km-btn--ghost:hover{background:#0E5C4C}
+.km-nav-bar{background:rgba(251,248,240,.94)}
+body.dark .km-nav-bar{background:#0E1B18}
+@media (max-width:640px){.km-navbtn{font-size:12.6px !important;padding:6px 11px !important}.km-navbtn--ghost{font-size:12.6px !important}}

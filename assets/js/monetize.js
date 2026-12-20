@@ -2526,6 +2526,14 @@
       if (!cur) return null;
       if (C.page === "read") { try { applyMemberUnlock(true); } catch (e) {} }
       return cur.remaining;
+    },
+    /* 2026-12-21 — 첫 이메일 등록 즉시 열람권(+1장)으로 연 책을 이 브라우저에 기억한다 */
+    unlockLocal: function (slug) {
+      try {
+        pickleMarkUnlocked(slug || C.slug);
+        if (C.page === "read") applyMemberUnlock(true);
+      } catch (e) {}
+      return true;
     }
   };
 
@@ -3948,6 +3956,7 @@
       initFreeBookAds();
       mountPrint();
       initGameokReaderHook();
+      try { initFigureZoom(); initSvgTextFix(); } catch (e) {}
       try { applyAdFreeMode(); } catch (e) {}
       /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너·무광고 구독 모드도 즉시 갱신 */
       document.addEventListener("km:member", function () { try { applyAdFreeMode(); } catch (e) {} try { syncLangSlots(); } catch (e) {} });
@@ -3961,4 +3970,188 @@
       }
     } catch (e) { if (window.console && console.warn) console.warn("monetize:", e); }
   });
+  /*::MZ_FIGZOOM_20261221:: 2026-12-21 공용 리더 — 도표 클릭 전체화면 확대 토글 + 작은 SVG 글씨 최소 크기 보정 */
+  var FIGZOOM_TXT = {
+    ko: "다시 누르면 원래대로 돌아갑니다",
+    en: "Tap anywhere to return",
+    ja: "もう一度タップで元に戻ります",
+    zh: "再次點擊即可返回"
+  };
+  function figzoomLang() {
+    var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
+    if (/^(ko|kr)/.test(l)) return "ko";
+    if (/^ja/.test(l)) return "ja";
+    if (/^zh/.test(l)) return "zh";
+    return "en";
+  }
+  var FIGZOOM = { el: null };
+  function figzoomFit() {
+    var o = document.getElementById("mz-figzoom");
+    if (!o) return;
+    var holder = o.querySelector(".mz-figzoom__svg");
+    var svg = holder && holder.querySelector("svg");
+    if (!svg) return;
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width || !vb.height) return;
+    var cw = Math.max(200, (o.clientWidth || window.innerWidth || 360) - (window.innerWidth <= 640 ? 16 : 44));
+    if (cw > 660) cw = 660;
+    var ch = Math.max(200, (window.innerHeight || 700) * (window.innerWidth <= 640 ? 0.80 : 0.74));
+    var s = Math.min(cw / vb.width, ch / vb.height);
+    svg.style.width = Math.round(vb.width * s) + "px";
+    svg.style.height = Math.round(vb.height * s) + "px";
+    svg.style.maxWidth = "100%";
+    svg.style.maxHeight = "none";
+  }
+  function figzoomClose() {
+    var o = document.getElementById("mz-figzoom");
+    if (o) o.classList.remove("on");
+    try { document.body.classList.remove("mz-figzoom"); } catch (e) {}
+    FIGZOOM.el = null;
+  }
+  function figzoomOpen(fig) {
+    var svg = fig && fig.querySelector("svg");
+    if (!svg) return;
+    var o = document.getElementById("mz-figzoom");
+    if (!o) {
+      o = document.createElement("div");
+      o.id = "mz-figzoom";
+      o.setAttribute("role", "dialog");
+      o.setAttribute("aria-modal", "true");
+      o.innerHTML = '<div class="mz-figzoom__card"><button type="button" class="mz-figzoom__x" aria-label="Close">\u2715</button><div class="mz-figzoom__svg"></div><div class="mz-figzoom__hint"></div></div>';
+      document.body.appendChild(o);
+      o.addEventListener("click", function (e) { try { e.preventDefault(); e.stopPropagation(); } catch (er) {} figzoomClose(); });
+    }
+    var holder = o.querySelector(".mz-figzoom__svg");
+    var hint = o.querySelector(".mz-figzoom__hint");
+    holder.innerHTML = "";
+    var clone = svg.cloneNode(true);
+    clone.removeAttribute("style");
+    clone.setAttribute("width", "100%");
+    holder.appendChild(clone);
+    if (hint) hint.textContent = FIGZOOM_TXT[figzoomLang()] || FIGZOOM_TXT.ko;
+    o.classList.add("on");
+    try { document.body.classList.add("mz-figzoom"); } catch (e) {}
+    FIGZOOM.el = fig;
+    figzoomFit();
+  }
+  function initFigureZoom() {
+    if (document.documentElement.getAttribute("data-mz-figzoom") === "1") return;
+    document.documentElement.setAttribute("data-mz-figzoom", "1");
+    document.addEventListener("click", function (e) {
+      var o = document.getElementById("mz-figzoom");
+      if (o && o.classList.contains("on")) return;   /* 확대 화면 안의 클릭은 확대 화면 자체 핸들러가 닫는다 */
+      if (e.defaultPrevented) return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("a,button,input,label,select,textarea")) return;
+      var fig = t.closest("figure.fig");
+      if (!fig) return;
+      try { e.preventDefault(); } catch (er) {}
+      figzoomOpen(fig);
+    }, false);
+    document.addEventListener("keydown", function (e) {
+      var o = document.getElementById("mz-figzoom");
+      if (!o || !o.classList.contains("on")) return;
+      if (e.key === "Escape") { figzoomClose(); try { e.preventDefault(); } catch (er) {} }
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "PageDown" || e.key === "PageUp" || e.key === "Home" || e.key === "End") {
+        try { e.stopPropagation(); e.preventDefault(); } catch (er) {}
+      }
+    }, true);
+    window.addEventListener("resize", function () { if (FIGZOOM.el) figzoomFit(); });
+  }
+  /* 작은 SVG 글씨(11.5px 미만)를 겹침·넘침 없이 안전한 선(11.6~12.4)까지만 보정 */
+  function mzResetSvgText(svg) {
+    if (!svg) return;
+    try {
+      var o = svg.querySelectorAll("text[data-mzfs0]");
+      for (var i = 0; i < o.length; i++) o[i].setAttribute("font-size", o[i].getAttribute("data-mzfs0"));
+    } catch (e) {}
+    svg.removeAttribute("data-mzfs");
+  }
+  function mzFixSvgText(svg) {
+    if (!svg || svg.getAttribute("data-mzfs") === "1") return;
+    var texts;
+    try { texts = svg.querySelectorAll("text"); } catch (e) { return; }
+    if (!texts || !texts.length) return;
+    svg.setAttribute("data-mzfs", "1");
+    for (var z = 0; z < texts.length; z++) {
+      if (!texts[z].hasAttribute("data-mzfs0")) {
+        var ofs = texts[z].getAttribute("font-size");
+        if (ofs) texts[z].setAttribute("data-mzfs0", ofs);
+      }
+    }
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    var vbW = (vb && vb.width) || 400;
+    var occ = [], targets = [];
+    for (var i = 0; i < texts.length; i++) {
+      var t = texts[i];
+      var bb = null;
+      try { bb = t.getBBox(); } catch (e) {}
+      if (!bb || !bb.width || !bb.height) continue;
+      var fs = parseFloat(t.getAttribute("font-size") || "");
+      if (!isFinite(fs) || !fs) { try { fs = parseFloat(window.getComputedStyle(t).fontSize) || 0; } catch (e) { fs = 0; } }
+      var rec = { el: t, x: bb.x, y: bb.y, w: bb.width, h: bb.height };
+      occ.push(rec);
+      if (fs && fs < 11.5) targets.push({ rec: rec, fs: fs, anchor: (t.getAttribute("text-anchor") || "start") });
+    }
+    if (!targets.length) return;
+    function hit(a, b) {
+      var ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      var iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      return ix > -2.0 && iy > 0.4;
+    }
+    var CAND = [11.8, 11.6];
+    for (var k = 0; k < targets.length; k++) {
+      var it = targets[k], r = it.rec, chosen = 0;
+      for (var c = 0; c < CAND.length; c++) {
+        var nf = CAND[c];
+        if (nf <= it.fs) continue;
+        var f = nf / it.fs;
+        var nw = r.w * f, nh = r.h * f;
+        var nx = (it.anchor === "middle") ? (r.x + r.w / 2 - nw / 2) : (it.anchor === "end" ? (r.x + r.w - nw) : r.x);
+        var ny = r.y + r.h - nh;
+        if (nx < 1 || nx + nw > vbW - 1) continue;
+        var box = { x: nx, y: ny, w: nw, h: nh }, col = false;
+        for (var q = 0; q < occ.length; q++) {
+          var o = occ[q];
+          if (o === r) continue;
+          if (hit(box, o)) { col = true; break; }
+        }
+        if (col) continue;
+        chosen = nf; r.nx = nx; r.ny = ny; r.nw = nw; r.nh = nh; break;
+      }
+      if (chosen) {
+        try { it.rec.el.setAttribute("font-size", String(chosen)); } catch (e) {}
+        r.x = r.nx; r.y = r.ny; r.w = r.nw; r.h = r.nh;
+      }
+    }
+  }
+  function initSvgTextFix() {
+    if (document.documentElement.getAttribute("data-mz-svgfix") === "1") return;
+    document.documentElement.setAttribute("data-mz-svgfix", "1");
+    var timer = 0;
+    function scan(reset) {
+      var scope = document.querySelector("section.page.active") || document.getElementById("scroll") || document.body;
+      if (!scope) return;
+      var svgs = scope.querySelectorAll("figure.fig svg");
+      for (var i = 0; i < svgs.length; i++) { try { if (reset) mzResetSvgText(svgs[i]); mzFixSvgText(svgs[i]); } catch (e) {} }
+    }
+    scan();
+    /* 웹폰트 로드 후 글자 폭이 넓어질 수 있어 원래 크기로 되돌렸다가 다시 보정한다 */
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { try { scan(true); } catch (e) {} });
+      }
+    } catch (e) {}
+    window.addEventListener("load", function () { setTimeout(function () { try { scan(true); } catch (e) {} }, 120); });
+    try {
+      var mo = new MutationObserver(function () {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(scan, 40);
+      });
+      var root = document.getElementById("content") || document.body;
+      mo.observe(root, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+    } catch (e) {}
+  }
+
 })();

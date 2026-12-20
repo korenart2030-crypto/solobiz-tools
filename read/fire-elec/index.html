@@ -298,9 +298,43 @@ body.dark .qblock{background:var(--panel)}
 
 .qsql{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:14.8px;line-height:1.62;background:#EEF2F8;border:1px solid var(--rule);border-radius:9px;padding:.5em .65em;margin:.25em 0 .45em;color:#16202C;overflow-wrap:anywhere;white-space:pre-wrap}
 body.dark .qsql{background:#162231;color:#E6EDF7;border-color:#2E3B4D}
+/*::MZUX20261221::*//* 2026-12-21 공용 리더 UX — 모바일 상단바 슬림 · 도표 확대 · 전체화면 토글 */
+@media (max-width:768px){
+ .pagetop{padding:4px 8px !important;font-size:11.5px !important;line-height:1.35 !important}
+ .topbar{padding:.28em .42em !important;gap:.26em !important}
+ .topbar .tbtn{padding:.3em .46em !important;font-size:.7em !important;line-height:1.05 !important}
+ .topbar .brand{font-size:.74em !important;line-height:1.15 !important}
+ .topbar .brand small{display:none !important}
+ .kn-play-wrap[data-kn-play-wrap="1"]{padding-top:6px !important;padding-left:8px !important;padding-right:8px !important}
+ .kn-play-entry{margin:6px 0 !important}
+ .kn-play-entry a{min-height:44px !important;padding:5px 10px !important;gap:8px !important}
+ .kn-play-entry__ico{font-size:19px !important}
+ .kn-play-entry__txt b{font-size:13.2px !important}
+ .kn-play-entry__txt small{font-size:10.8px !important}
+ .kn-play-entry__go{font-size:11.6px !important;padding:4px 8px !important}
+ .page{scroll-margin-top:48px}
+ .km-nav-bar{padding:2px 8px !important;margin:2px auto 0 !important}
+ .km-navbtn{padding:5px 9px !important;font-size:12.2px !important}
+}
+@media (max-width:640px){
+ .coverfigs{padding-left:2px !important;padding-right:2px !important}
+ .fig{margin:.9em -12px 1.1em !important;padding:.4em 2px .45em !important;border-radius:10px !important;max-width:none !important;width:auto !important}
+ .fig svg{max-width:100% !important;width:100% !important}
+ .fig figcaption{margin:.3em 6px 0 !important}
+ .fig .figno{margin-left:.4em !important}
+}
+figure.fig{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+body.mz-figzoom{overflow:hidden}
+#mz-figzoom{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,12,18,.92);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#mz-figzoom.on{display:flex}
+#mz-figzoom .mz-figzoom__card{position:relative;width:100%;max-width:680px;max-height:94vh;background:#FFFFFF;border-radius:16px;padding:34px 14px 40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:auto}
+#mz-figzoom svg{display:block;width:100%;height:auto;max-height:80vh}
+#mz-figzoom .mz-figzoom__hint{position:absolute;left:0;right:0;bottom:11px;text-align:center;font-size:12.6px;font-weight:800;color:#33404E;line-height:1.3;padding:0 10px;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}
+#mz-figzoom .mz-figzoom__x{position:absolute;top:8px;right:10px;font-size:15px;font-weight:900;color:#33404E;background:#EEF2F8;border-radius:999px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;line-height:1}
+@media (max-width:640px){#mz-figzoom{padding:6px}#mz-figzoom .mz-figzoom__card{padding:30px 4px 36px;border-radius:12px;max-height:97vh}#mz-figzoom svg{max-height:84vh}}
 </style>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261221b">
-</head><body class="fs-m">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261221g">
+</head><body class="fs-l">
 <div class="pagetop">♾️ 1회 결제 평생 소장 · PC·태블릿·모바일 반응형 · KORENART — <a href="https://korenart.kr/store/p/ko/cert-fire-elec.html">상품 안내 · 정가 14,000원 · ₩4,900 · 소방설비기사(전기분야) 2027 · 도표·도해 213개</a></div>
 <div class="progress" id="bar"></div>
 <div class="topbar">
@@ -308,8 +342,8 @@ body.dark .qsql{background:#162231;color:#E6EDF7;border-color:#2E3B4D}
   <div class="brand"><span>소방설비기사(전기) 2027 필기 핵심총정리</span><small>4과목 80문항 120분 · 도표·도해 213개 · 42장</small></div>
   <div class="grp">
     <button class="tbtn" id="fs-s" aria-label="작은 글씨">S</button>
-    <button class="tbtn on" id="fs-m" aria-label="보통 글씨">M</button>
-    <button class="tbtn" id="fs-l" aria-label="큰 글씨">L</button>
+    <button class="tbtn" id="fs-m" aria-label="보통 글씨">M</button>
+    <button class="tbtn on" id="fs-l" aria-label="큰 글씨">L</button>
     <button class="tbtn" id="dark" aria-label="다크 모드"><span id="darkicon">☾</span></button>
   </div>
 </div>
@@ -1780,9 +1814,9 @@ body.dark .qsql{background:#162231;color:#E6EDF7;border-color:#2E3B4D}
   var body=document.body, toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
   var pages=[].slice.call(document.querySelectorAll('section.page'));
   var links=[].slice.call(toc.querySelectorAll('a[data-idx]'));
-  var st={fs:'m',dark:false,idx:0};
-  try{ var raw=localStorage.getItem(KEY); if(raw) st=Object.assign(st,JSON.parse(raw)); }catch(e){}
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx})); }catch(e){} }
+  var st={fs:'l',dark:false,idx:0,fsu:0};
+  try{ var raw=localStorage.getItem(KEY); if(raw){ var __sv=JSON.parse(raw)||{}; Object.assign(st,__sv); if(!__sv.fsu){ st.fs='l'; } } }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx,fsu:st.fsu?1:0})); }catch(e){} }
   function applyFs(){ body.classList.remove('fs-s','fs-m','fs-l'); body.classList.add('fs-'+st.fs);
     ['s','m','l'].forEach(function(k){ var b=document.getElementById('fs-'+k);
       if(b){ b.classList.toggle('on',k===st.fs); b.setAttribute('aria-pressed', k===st.fs?'true':'false'); } }); }
@@ -1815,9 +1849,9 @@ body.dark .qsql{background:#162231;color:#E6EDF7;border-color:#2E3B4D}
   function openToc(v){ toc.classList.toggle('open',v); scrim.classList.toggle('show',v); }
 
   applyFs(); applyDark();
-  document.getElementById('fs-s').onclick=function(){ st.fs='s'; applyFs(); save(); };
-  document.getElementById('fs-m').onclick=function(){ st.fs='m'; applyFs(); save(); };
-  document.getElementById('fs-l').onclick=function(){ st.fs='l'; applyFs(); save(); };
+  document.getElementById('fs-s').onclick=function(){ st.fs='s'; st.fsu=1; applyFs(); save(); };
+  document.getElementById('fs-m').onclick=function(){ st.fs='m'; st.fsu=1; applyFs(); save(); };
+  document.getElementById('fs-l').onclick=function(){ st.fs='l'; st.fsu=1; applyFs(); save(); };
   document.getElementById('dark').onclick=function(){ st.dark=!st.dark; applyDark(); save();
     toast(st.dark?'다크 모드':'라이트 모드'); };
   document.getElementById('menu').onclick=function(){ openToc(true); };
@@ -1969,8 +2003,8 @@ body.dark .qsql{background:#162231;color:#E6EDF7;border-color:#2E3B4D}
 </script>
 <!-- ============ 스니펫 끝 ============ -->
 </div>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221f" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261221f" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221g" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261221g" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220o" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261221f" defer></script>
-<script src="https://korenart.kr/store/assets/js/member.js?v=20261221b" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220o" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261221g" defer></script>
+<script src="https://korenart.kr/store/assets/js/member.js?v=20261221g" defer></script>
 </body></html>
