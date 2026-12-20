@@ -13228,10 +13228,10 @@ window.STORE = {
     "cn": "頸·肩·腰 15分鐘重置"
    },
    "sub": {
-    "kr": "약 30쪽 (30화면) · 하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정",
-    "en": "Approx. 30 pages (30 screens) · Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure",
-    "jp": "約30ページ (30画面) · 1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定",
-    "cn": "約30頁 (30畫面) · 一天三次五分鐘——切斷久坐的12個裝置與四周複測"
+    "kr": "약 218쪽 (60화면) · 도표·도해 202개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 53개 · 핵심 카드 61개 · 전체 목차 60링크 · 하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 218 pages (60 screens) · 202 SVG figures · 61 saved checklists (306 items) · 53 calculator cards · 61 key cards · 60-link contents · Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約218ページ (60画面) · 図解202点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード53点 · 要点カード61枚 · 全体目次60リンク · 1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約218頁 (60畫面) · 圖解 202 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 53 個 · 重點卡 61 張 · 完整目錄 60 連結 · 一天三次五分鐘——切斷久坐的12個裝置與四周複測 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "이 책은 ‘더 세게’가 아니라 ‘더 자주’를 다룬다.",
@@ -13292,14 +13292,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 40,
-    "chapters": 12
+    "pages": 218,
+    "chapters": 40
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB",
-    "en": "PDF 40 pages + EPUB",
-    "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 218쪽)",
+    "en": "Web reader, 60 screens (approx. 218 pages)",
+    "jp": "ウェブリーダー60画面（約218ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 218 頁）"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13339,16 +13339,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
+    "kr": "목·어깨·허리 통증은 자세보다 시간이 만듭니다. 50분 규칙, 화면 5cm, 견갑골 3분, 하루 세 번 5분 루틴 — 더 세게가 아니라 더 자주 움직이는 12개 장치를 60화면으로 정리했습니다.",
+    "en": "Neck, shoulder and low-back pain is made by time more than by posture. The 50-minute rule, screen 5 cm, three minutes for the shoulder blade, three five-minute blocks a day — 60 screens lay out twelve devices for moving more often, not harder.",
+    "jp": "首・肩・腰の痛みは姿勢よりも時間がつくります。50分ルール、画面5cm、肩甲骨3分、1日3回5分のルーティン — もっと強くではなく、もっと頻繁に動く12の装置を60画面でまとめました。",
+    "cn": "頸、肩、腰的疼痛，是時間造成的，比姿勢更多。50 分鐘規則、螢幕 5 公分、肩胛骨 3 分鐘、一天三次五分鐘 —— 60 畫面整理出 12 個「更頻繁而非更用力」的裝置。"
    },
    "who": {
-    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
-    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
-    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
+    "kr": "하루 종일 앉아 일하는 직장인, 거북목·어깨 결림·허리 통증이 반복되는 사람, 병원에 가기 전에 생활 장치부터 바꿔 보려는 사람.",
+    "en": "Desk workers, anyone whose neck, shoulders or low back keep flaring up, and anyone who wants to change daily devices before heading to a clinic.",
+    "jp": "一日中座って働く会社員、首こり・肩こり・腰痛をくり返す人、病院に行く前に生活の装置から変えたい人。",
+    "cn": "整天坐著工作的上班族、頸肩腰痛反覆發作的人、想在就醫之前先改變生活裝置的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -13461,10 +13461,10 @@ window.STORE = {
     "cn": "孩子學習習慣的12個設計"
    },
    "sub": {
-    "kr": "약 29쪽 (29화면) · 감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계",
-    "en": "Approx. 29 pages (29 screens) · Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15",
-    "jp": "約29ページ (29画面) · 監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計",
-    "cn": "約29頁 (29畫面) · 不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計"
+    "kr": "약 242쪽 (60화면) · 도표·도해 238개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 56개 · 전체 목차 60링크 · 감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 242 pages (60 screens) · 238 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 56 key cards · 60-link contents · Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15 · 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約242ページ (60画面) · 図解238点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード56枚 · 全体目次60リンク · 監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計 · 実戦診断100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 56 張 · 完整目錄 60 連結 · 不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 · 實戰診斷 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "이 책은 ‘더 시키기’가 아니라 ‘덜 막히게’를 다룬다.",
@@ -13525,14 +13525,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 40,
-    "chapters": 12
+    "pages": 242,
+    "chapters": 40
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB",
-    "en": "PDF 40 pages + EPUB",
-    "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 242쪽)",
+    "en": "Web reader, 60 screens (approx. 242 pages)",
+    "jp": "ウェブリーダー60画面（約242ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 242 頁）"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -13572,16 +13572,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "새 책 일곱 권은 모두 같은 편집 원칙으로 만들었습니다. 장면 → 원리 → 오늘 쓸 문장 → 흔한 실수 → 한 줄 규칙. 이론을 설명하는 대신, 월요일 아침에 무엇을 먼저 하는지를 씁니다.",
-    "en": "The seven new titles share one editorial rule: scene, mechanism, the line to use today, the usual mistake, then a one-line rule. Instead of explaining theory, they say what you do first on Monday morning.",
-    "jp": "新刊7冊は同じ編集原則で作りました。場面 → 原理 → 今日使う一文 → よくある失敗 → 一行ルール。理論の説明ではなく、月曜の朝に何から手をつけるかを書いています。",
-    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
+    "kr": "아이 공부는 의지가 아니라 환경과 순서로 바뀝니다. 책상 위 세 가지, 첫 동작 8개, 시작 문장, 15분 타이머, 휴대폰 시간표 40·10 — 부모가 오늘 바꿀 수 있는 것부터 60화면으로 정리했습니다. 이론 설명 대신 월요일 저녁에 무엇을 먼저 바꿀지를 씁니다.",
+    "en": "A child's study changes through environment and sequence, not willpower. Three things on the desk, the first 8 moves, a start sentence, a 15-minute timer, a 40·10 phone timetable — the 60-screen reader starts with what a parent can change today, and writes what to change first on Monday evening instead of explaining theory.",
+    "jp": "子どもの勉強は意志ではなく環境と順番で変わります。机の上3つ、最初の動作8つ、始まりの一文、15分タイマー、スマホの時間割40・10 — 親が今日変えられることから60画面でまとめました。理論の説明ではなく、月曜の夜に何から変えるかを書いています。",
+    "cn": "孩子的學習靠環境與順序改變，不靠意志。桌上三樣、最初八個動作、開場一句話、15分鐘計時器、手機時間表 40·10 —— 60 畫面從家長今天就能改的事寫起；不解釋理論，只寫週一晚上先改變什麼。"
    },
    "who": {
-    "kr": "책을 읽고 나서 실제로 바뀌는 걸 원하는 사람. 요약이 아니라 절차를 원하는 사람.",
-    "en": "Anyone who wants something to actually change after the book. Procedures, not summaries.",
-    "jp": "読んだあとに実際に変わることを求める人。要約ではなく手順がほしい人。",
-    "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
+    "kr": "초5~중3 자녀를 둔 부모, 매일 저녁 잔소리 대신 하루 20분 장치로 공부 습관을 만들고 싶은 가정.",
+    "en": "Parents of children aged 10–15 who want a 20-minute-a-day system instead of nightly nagging.",
+    "jp": "小5〜中3の子を持つ親、毎晩の小言の代わりに1日20分の装置で勉強習慣を作りたい家庭。",
+    "cn": "家中有10~15歲孩子的家長、想用每天20分鐘的裝置取代每晚嘮叨的家庭。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -15591,10 +15591,10 @@ window.STORE = {
     "cn": "慢性疲勞與倦怠21天重置"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일",
-    "en": "Approx. 35 pages (35 screens) · Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days",
-    "jp": "約35ページ (35画面) · 睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間",
-    "cn": "約35頁 (35畫面) · 睡再多也緩不過來 —— 21天，每天改一個恢復順序"
+    "kr": "약 242쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 55개 · 전체 목차 60링크 · 잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 242 pages (60 screens) · 201 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 55 key cards · 60-link contents · Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days · 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約242ページ (60画面) · 図解201点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード55枚 · 全体目次60リンク · 睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間 · 実戦診断100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約242頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 55 張 · 完整目錄 60 連結 · 睡再多也緩不過來 —— 21天，每天改一個恢復順序 · 實戰診斷 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "잠을 늘려도 안 풀리는 피로는 '회복 순서'가 틀어져 있습니다. 21일 동안 하루 하나씩.",
@@ -15649,8 +15649,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 36,
-    "chapters": 9
+    "pages": 242,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -15683,10 +15683,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "PDF 36쪽 + EPUB",
-    "en": "PDF 36 pages + EPUB",
-    "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 242쪽)",
+    "en": "Web reader, 60 screens (approx. 242 pages)",
+    "jp": "ウェブリーダー60画面（約242ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 242 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -15708,16 +15708,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
-    "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "kr": "잠을 늘려도 안 풀리는 피로는 잠의 시간이 아니라 회복의 순서가 틀어져 있기 때문입니다. 에너지의 네 통, 아침 첫 90분, 카페인 반감기, 번아웃 세 축 — 21일 동안 하루 하나씩 바꾸는 순서를 60화면으로 정리했습니다.",
+    "en": "Fatigue that sleep does not fix is not about hours — the order of recovery is off. The four tanks of energy, the first 90 minutes of the morning, the caffeine half-life, the three axes of burnout — 60 screens lay out a 21-day sequence of one change a day.",
+    "jp": "睡眠を増やしても取れない疲れは、睡眠時間ではなく回復の順番が崩れているからです。エネルギーの4つのタンク、朝の最初の90分、カフェインの半減期、バーンアウトの3軸 — 21日間、1日1つずつ変える順番を60画面でまとめました。",
+    "cn": "睡再多也緩不過來的疲勞，不是睡眠時間的問題，而是恢復順序亂了。能量的四個桶、早晨最初 90 分鐘、咖啡因半衰期、倦怠三軸 —— 60 畫面整理出 21 天每天改一件事的順序。"
    },
    "who": {
-    "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
-    "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
-    "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
+    "kr": "만성 피로와 번아웃이 반복되는 직장인, 교대·육아·야근으로 리듬이 무너진 사람, 병원에 가야 하는 피로와 그렇지 않은 피로를 구분하고 싶은 사람.",
+    "en": "Workers with recurring chronic fatigue and burnout, shift workers, parents and anyone whose rhythm broke down from overtime, and anyone who wants to tell fatigue that needs a doctor from fatigue that does not.",
+    "jp": "慢性疲労とバーンアウトをくり返す会社員、シフト・育児・残業でリズムが崩れた人、病院に行くべき疲れとそうでない疲れを見分けたい人。",
+    "cn": "慢性疲勞與倦怠反覆發作的上班族、輪班·育兒·加班打亂節律的人，以及想分辨哪些疲勞該就醫、哪些不必的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",

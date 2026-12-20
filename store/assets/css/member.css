@@ -205,6 +205,22 @@
 .km-refwelcome__form .kmhf__btn{background:linear-gradient(180deg,#FF9A3D,#F07A12);border-color:#C95F00;color:#fff;box-shadow:0 2px 0 #A54E00}
 .km-refwelcome__form .kmhf__note{color:#7A4E0C}
 @media (max-width:640px){.km-refwelcome__in{padding:12px 12px 10px}.km-refwelcome__title{font-size:15px}}
+/* 2026-12-20 — 친구 초대 링크(?ref=) 원스톱 2단계 환영 배너 (4개국) */
+.km-refwelcome__badge{display:table;margin:0 auto 8px;padding:4px 12px;border-radius:999px;background:#B93D06;color:#FFFDF7;font-size:12.4px;font-weight:900;line-height:1.4;letter-spacing:.01em;text-align:center;word-break:keep-all}
+.km-refwelcome__steps{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:780px;margin:0 auto 8px;text-align:left}
+.km-refwelcome__step{min-width:0;padding:10px 12px;border:1.5px solid #E8A04C;border-radius:13px;background:#FFFDF7}
+.km-refwelcome__st{margin:0;font-size:clamp(13.6px,1.9vw,15.4px);font-weight:900;line-height:1.45;color:#6B2E06;word-break:keep-all}
+.km-refwelcome__st b{color:#C2410C}
+.km-refwelcome__sn{margin:4px 0 0;font-size:11.6px;font-weight:700;line-height:1.45;color:#7A4E0C}
+.km-refwelcome__ai{display:inline-flex;align-items:center;justify-content:center;margin:7px 0 0;padding:10px 14px;border:1.5px solid #C95F00;border-radius:11px;background:linear-gradient(180deg,#FF9A3D,#F07A12);color:#fff !important;font-size:13.6px;font-weight:900;line-height:1.3;text-decoration:none;box-shadow:0 2px 0 #A54E00;text-align:center}
+.km-refwelcome__ai:hover{filter:brightness(1.05)}
+.km-refwelcome__ai:active{transform:translateY(1px)}
+.km-refwelcome__step--mail .km-refwelcome__form{margin-top:7px}
+.km-refwelcome__step--share{border-style:dashed;background:#FFF7E3}
+.km-refwelcome .kmhf__note{margin:8px 0 0;font-size:11.8px;line-height:1.5;text-align:center;color:#7A4E0C}
+@media (max-width:640px){.km-refwelcome__badge{font-size:11.4px;padding:3px 10px}.km-refwelcome__step{padding:9px 10px}.km-refwelcome__sn{font-size:11px}}
+@media (max-width:480px){.km-refwelcome__step .kmhf__row{flex-wrap:wrap}.km-refwelcome__step .kmhf__btn{flex:1 1 100%;white-space:normal}}
+
 
 /* 가입 직후 3단계 친절 안내 */
 .km-steps{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -370,6 +386,12 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 .km-credit-sub__btn:focus-visible{outline:2px solid #0E6B57;outline-offset:2px}
 .km-credit-sub__note{flex:1 1 100%;font-size:10.8px;font-weight:700;line-height:1.4;color:#41665B;opacity:.95}
 @media (max-width:430px){.km-credit-sub{font-size:11.3px;gap:4px 6px}.km-credit-sub__btn{font-size:11px;padding:3px 9px}.km-credit-sub__note{font-size:10.1px}}
+/* 2026-12-20 — 주황 열람권 버튼 아래 2단계 초대 안내 + 나라별 공유 버튼 */
+.km-credit-sub .km-vshare--sub{flex:1 1 100%;margin:4px 0 2px;padding:0;border:0;background:transparent}
+.km-credit-sub .km-vshare--sub .km-vshare__btns{gap:6px}
+.km-credit-sub .km-vshare--sub .km-share__btn{font-size:12px;padding:7px 11px;border-radius:999px;font-weight:900}
+.km-credit-sub__done{flex:1 1 100%;font-size:11.6px;font-weight:900;color:#0E6B57}
+@media (max-width:430px){.km-credit-sub .km-vshare--sub .km-share__btn{font-size:11.4px;padding:6px 10px}}
 
 /* ══════════════════════════════════════════════════════════════════════════
    2026-12-20 06:53 지시 — 전 리더 공용 모바일 독서 가독성 + 3기기 반응형 균형

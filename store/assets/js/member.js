@@ -37,7 +37,8 @@
     member: "korenart_member_v1",
     ref: "korenart_ref_v1",
     coupon: "korenart_member_prefill_coupon_v1",
-    picks: "korenart_interests_picks_v1"
+    picks: "korenart_interests_picks_v1",
+    share: "korenart_share_reward_v1"
   };
   var REF_TTL_MS = 2 * 60 * 60 * 1000;
 
@@ -412,17 +413,17 @@
     signup_step3: { ko: "③ 스토어에서 원하는 책 표지를 골라 누르면 바로 1권 무료로 볼 수 있습니다", en: "③ Pick any book cover in the store to read 1 full book free right away", ja: "③ ストアで好きな本の表紙を選ぶと、すぐに1冊無料で読めます", zh: "③ 在書店選擇想看的書封，就能立即免費看 1 本" },
     signup_guide_spam: { ko: "메일이 안 보이면 스팸함·프로모션함도 꼭 확인해 주세요. 링크를 한 번 누르면 이메일 인증 완료 + 무료 열람권 1장 지급 + 자동 로그인이 한 번에 끝납니다.", en: "If you don't see it, check your spam/promotions folder. One tap verifies your email, adds 1 free book credit, and signs you in automatically.", ja: "メールが見つからない場合は迷惑メール・プロモーションフォルダもご確認ください。リンクを1回押すだけで、メール認証・無料閲覧券1枚の付与・自動ログインが完了します。", zh: "找不到郵件時，請也檢查垃圾郵件與促銷郵件匣。點擊一次連結即完成信箱驗證、贈送免費閱覽券 1 張與自動登入。" },
     claim_book_btn: { ko: "🎁 내 무료 열람권({N}장)으로 이 책 바로 무료 열기", en: "🎁 Open this book free with my credit ({N})", ja: "🎁 私の無料閲覧券（{N}枚）でこの本を今すぐ無料で開く", zh: "🎁 用我的免費閱覽券（{N} 張）立即免費開啟這本書" },
-    ref_welcome_title: { ko: "🎁 친구 초대라 오셨네요! 지금 가입하면 나도 1권 무료 + 초대한 친구도 1권 무료 (양쪽 다 1권씩!)", en: "🎁 You're here by a friend's invite! Sign up now — you get 1 free book + your friend also gets 1 free book (1 each!)", ja: "🎁 友だちの招待で来られましたね！今すぐ登録するとあなたも1冊無料＋招待した友だちも1冊無料（お互いに1冊ずつ！）", zh: "🎁 您是由朋友邀請而來！現在註冊，您免費 1 本＋邀請您的朋友也免費 1 本（雙方各 1 本！）" },
-    ref_welcome_btn: { ko: "🎁 무료로 1권 받기 →", en: "🎁 Get 1 book free →", ja: "🎁 無料で1冊もらう →", zh: "🎁 免費拿 1 本 →" },
+    ref_welcome_title: { ko: "🎉 친구 초대 링크로 오셨어요 · 100% 무료 — 무료 열람권 총 4장!", en: "🎉 You're here by a friend's invite · 100% free — get your free book pass!", ja: "🎉 友だちの招待リンクから来られました · 100% 無料 — 無料閲覧券をプレゼント！", zh: "🎉 您由朋友的邀請連結而來 · 100% 免費 — 免費閱覽券馬上送！" },
+    ref_welcome_btn: { ko: "🎁 이메일 1초 등록하고 +1장 받기 →", en: "🎁 Sign up in 1 second and get +1 pass →", ja: "🎁 1秒でメール登録して +1枚もらう →", zh: "🎁 1 秒信箱註冊拿 +1 張 →" },
     ref_welcome_note: { ko: "이메일을 넣고 인증 메일의 링크를 누르면 무료 열람권 1장이 바로 생기고, 초대한 친구에게도 1권 무료 링크가 이메일로 즉시 발송됩니다.", en: "Enter your email and tap the link in the verification email — your 1 free book credit is added instantly, and your friend gets a 1 free book link by email too.", ja: "メールを入れて認証メールのリンクを押すと、無料閲覧券が1枚すぐに付与され、招待した友だちにも1冊無料リンクがメールで即時送信されます。", zh: "填寫信箱並點擊驗證郵件中的連結，免費閱覽券 1 張立即入帳，邀請您的朋友也會立即收到免費 1 本的電子郵件連結。" },
-    both_title: { ko: "🎁 친구 1명 초대할 때마다 친구도 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩!)", en: "🎁 Invite 1 friend: your friend gets 1 free book + you get 1 free book! (1 each!)", ja: "🎁 友だちを1人招待するたびに、友だちも1冊無料＋あなたも1冊無料！（お互いに1冊ずつ！）", zh: "🎁 每邀請 1 位朋友，朋友免費 1 本＋您也免費 1 本！（雙方各 1 本！）" },
+    both_title: { ko: "🎁 공유 버튼으로 초대하면 바로 +1장! 친구가 이메일 등록하면 친구도 1권 무료 + 나도 +1장 더! (양쪽 1+1)", en: "🎁 Share with the buttons → +1 pass right away! When your friend signs up by email, they get 1 free book + you get +1 more! (1+1 both)", ja: "🎁 シェアボタンで紹介するとすぐ＋1枚！友だちがメール登録すると友だちも1冊無料＋あなたももう＋1枚！（お互いに1+1）", zh: "🎁 用分享按鈕邀請立刻 +1 張！朋友完成信箱註冊後，朋友免費 1 本＋您再 +1 張！（雙方 1+1）" },
     both_body: {
       ko: "이메일만 넣으면 바로 1권 무료 — 인증 메일의 원클릭 링크로 이메일 인증 + 무료 열람권 1장 + 자동 로그인이 한 번에 끝납니다. 초대받은 친구도 가입 즉시 1권 무료, 초대한 나도 1권 무료 (양쪽 다 1권씩!) — 양쪽 모두에게 무료 링크를 이메일로 즉시 보내드려요.",
       en: "Just enter your email — 1 free book instantly. One tap on the link in your verification email verifies your email, adds 1 free book credit, and signs you in. Your invited friend also gets 1 free book on sign-up, and you get 1 free book (1 each!) — we email a free link to both of you instantly.",
       ja: "メールアドレスを入れるだけで、すぐ1冊無料 — 認証メールのワンクリックリンクで、メール認証＋無料閲覧券1枚＋自動ログインが一度に完了します。招待された友だちも登録ですぐ1冊無料、招待したあなたも1冊無料（お互いに1冊ずつ！）— お互いのメールに無料リンクをすぐ送ります。",
       zh: "只要填信箱，馬上免費 1 本 — 點擊驗證郵件中的一鍵連結，即完成信箱驗證＋免費閱覽券 1 張＋自動登入。受邀的朋友註冊即免費 1 本，邀請的您也免費 1 本（雙方各 1 本！）— 免費連結會立即寄到雙方信箱。"
     },
-    viral_share_title: { ko: "💌 내 초대 링크를 친구에게 공유 — 친구도 가입 즉시 1권 무료 + 나도 1권 무료 (양쪽 다 1권씩!)", en: "💌 Share your invite link — your friend gets 1 free book on sign-up + you get 1 free book (1 each!)", ja: "💌 あなたの招待リンクを友だちにシェア — 友だちも登録ですぐ1冊無料＋あなたも1冊無料（お互いに1冊ずつ！）", zh: "💌 分享您的邀請連結給朋友 — 朋友註冊即免費 1 本＋您也免費 1 本（雙方各 1 本！）" },
+    viral_share_title: { ko: "💌 공유 버튼으로 친구에게 초대하면 바로 무료 열람권 +1장! 친구가 이메일 등록하면 +1장 더!", en: "💌 Share with a friend using the buttons → +1 free pass right away! When your friend signs up by email, +1 more!", ja: "💌 シェアボタンで友だちに紹介すると無料閲覧券がすぐ＋1枚！友だちがメール登録するとさらにもう＋1枚！", zh: "💌 用分享按鈕邀請朋友立刻送免費閱覽券 +1 張！朋友完成信箱註冊再送 +1 張！" },
     viral_kakao: { ko: "💬 카카오톡", en: "💬 KakaoTalk", ja: "💬 カカオトーク", zh: "💬 KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
@@ -433,8 +434,8 @@
     claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 인증 링크를 받아 주세요.", en: "This verification link is invalid or expired. Please request a new one by email.", ja: "認証リンクの有効期限が切れているか、正しくありません。メールで再取得してください。", zh: "驗證連結已過期或不正確，請重新以電子郵件取得。" },
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 공유 — 친구도 가입 즉시 1권 무료 + 나도 1권 무료 (양쪽 다 1권씩!)", en: "💌 Share with a friend — your friend gets 1 free book on sign-up + you get 1 free book (1 each!)", ja: "💌 友だちにシェア — 友だちも登録ですぐ1冊無料＋あなたも1冊無料（お互いに1冊ずつ！）", zh: "💌 分享給朋友 — 朋友註冊即免費 1 本＋您也免費 1 本（雙方各 1 本！）" },
-    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일로 받은 인증 링크를 누르거나, 친구 1명을 초대하면 친구도 1권 + 나도 1권 (양쪽 다 1권씩!)", en: "No free credits yet. Tap the verification link in your email, or invite 1 friend — your friend gets 1 free book + you get 1 free book (1 each!)", ja: "無料閲覧券はまだありません。メールの認証リンクを押すか、友だちを1人招待すると友だちも1冊＋あなたも1冊（お互いに1冊ずつ！）", zh: "還沒有免費閱覽券。請點擊郵件中的驗證連結，或邀請 1 位朋友：朋友免費 1 本＋您也免費 1 本（雙方各 1 本！）" }
+    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 공유 버튼으로 초대하면 바로 +1장! 친구가 이메일 등록하면 +1장 더!", en: "💌 Share with a friend using the buttons → +1 pass right away! When they sign up by email, +1 more!", ja: "💌 一緒に読みたい友だちにシェアボタンで紹介するとすぐ＋1枚！友だちがメール登録するとさらにもう＋1枚！", zh: "💌 用分享按鈕推薦給朋友立刻 +1 張！朋友完成信箱註冊再 +1 張！" },
+    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일로 받은 인증 링크를 누르거나, 공유 버튼으로 친구를 초대하면 바로 +1장 + 친구가 등록하면 +1장 더!", en: "No free passes yet. Tap the verification link in your email, or share your invite link with the buttons → +1 right away, +1 more when your friend signs up!", ja: "無料閲覧券はまだありません。メールの認証リンクを押すか、シェアボタンで友だちを招待するとすぐ＋1枚＋友だちの登録でさらに＋1枚！", zh: "還沒有免費閱覽券。請點擊郵件中的驗證連結，或用分享按鈕邀請朋友：立刻 +1 張，朋友註冊再 +1 張！" }
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
@@ -1302,35 +1303,117 @@
     ja: "🎫 残り閲覧券{N}枚でこの本を今すぐ開く",
     zh: "🎫 用剩餘 {N} 張閱讀券立即打開本書"
   };
-  /* 2026-12-20 — 주황색 열람권 버튼 바로 아래 작은 보관/추천 줄(1줄) */
+  /* 2026-12-20 — 주황색 열람권 버튼 바로 아래 2단계 초대 안내 + 나라별 공유 버튼(4개국) */
   var CREDIT_SUB = {
-    ko: { gT: "💾 열람권을 평생 보관하고 +1장 더 받으려면?", gB: "이메일 등록",
-          lT: "🔗 친구 초대하고 무료 열람권 +1장 더 받기", lB: "추천 링크 복사",
-          note: "※ 피클 앱 초대 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 초대해야 +1장이 지급됩니다" },
-    en: { gT: "💾 Save your passes forever & get +1 more:", gB: "Sign up free",
-          lT: "🔗 Invite a friend & get +1 free pass:", lB: "Copy invite link",
-          note: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — each friend who joins with it adds +1 free pass" },
-    ja: { gT: "💾 閲覧券を永久保存して＋1枚もらうには", gB: "メール登録",
-          lT: "🔗 友達招待で無料閲覧券＋1枚：", lB: "招待リンクをコピー",
-          note: "※ ＋1枚の対象はこのストア専用の紹介リンク（korenart.kr/?ref=…）からの招待のみです" },
-    zh: { gT: "💾 永久保存閱讀券並再領 +1 張：", gB: "信箱註冊",
-          lT: "🔗 邀請好友再領 +1 張免費閱讀券：", lB: "複製推薦連結",
-          note: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請好友，才會自動加贈 1 張" }
+    ko: { gT: "📣 이메일 등록하면 무료 열람권 1장! 공유하면 바로 +1장 · 친구가 등록하면 +1장 더!",
+          gB: "이메일 등록(무료)",
+          lT: "📣 공유 버튼으로 초대하면 바로 +1장 · 친구가 이메일 등록하면 +1장 더!",
+          done: "✅ 공유 +1장 받았어요 — 친구가 등록하면 +1장 더!",
+          note: "※ 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 초대해야 지급됩니다" },
+    en: { gT: "📣 Sign up with email → 1 free pass! Share → +1 instantly · your friend signs up → +1 more!",
+          gB: "Sign up free",
+          lT: "📣 Share with the buttons → +1 pass right away · your friend signs up by email → +1 more!",
+          done: "✅ +1 share pass received — +1 more for each friend who signs up!",
+          note: "※ Only this store's own referral link (korenart.kr/?ref=…) counts" },
+    ja: { gT: "📣 メール登録で無料閲覧券1枚！シェアですぐ＋1枚・友だちの登録でさらにもう＋1枚！",
+          gB: "メール登録（無料）",
+          lT: "📣 シェアボタンで紹介するとすぐ＋1枚・友だちがメール登録するとさらにもう＋1枚！",
+          done: "✅ シェア＋1枚を受け取りました — 友だちの登録でさらにもう＋1枚！",
+          note: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの招待が対象です" },
+    zh: { gT: "📣 填信箱註冊送免費閱覽券 1 張！分享立刻 +1 張 · 朋友註冊再 +1 張！",
+          gB: "免費信箱註冊",
+          lT: "📣 按分享按鈕邀請立刻 +1 張 · 朋友完成信箱註冊再 +1 張！",
+          done: "✅ 已領取分享 +1 張 — 朋友每註冊 1 位再 +1 張！",
+          note: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請才計入" }
   };
+  var SHARE_REWARD_TXT = {
+    ko: "🎉 공유 완료! 무료 열람권 +1장이 지급됐어요 (남은 {N}장)",
+    en: "🎉 Shared! +1 free pass has been added (now {N})",
+    ja: "🎉 シェア完了！無料閲覧券が＋1枚付与されました（残り{N}枚）",
+    zh: "🎉 分享完成！免費閱覽券 +1 張已發放（剩餘 {N} 張）"
+  };
+  /* 나라별 공유 버튼 줄(작은 원형 버튼) — 로그인: 내 초대 링크 공유 / 비로그인: 누르면 이메일 등록 모달 */
+  function creditShareRowHtml(lang, link, text) {
+    if (!link) return "";
+    var enc = encodeURIComponent;
+    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
+    var kinds = (GATE_SHARE[lang] || GATE_SHARE.ko).concat(["copy"]);
+    var btns = "";
+    kinds.forEach(function (kind) {
+      if (kind === "kakao") { btns += '<button type="button" class="km-share__btn km-share__btn--kakao" data-km-act="shset" data-km-kind="kakao" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(cx("viral_kakao", lang)) + "</button>"; return; }
+      if (kind === "line") { btns += '<a class="km-share__btn km-share__btn--line" data-km-gkind="line" href="https://line.me/R/share?text=' + enc(full) + '" target="_blank" rel="noopener nofollow">' + esc(cx("viral_line", lang)) + "</a>"; return; }
+      if (kind === "wa") { btns += '<a class="km-share__btn km-share__btn--wa" data-km-gkind="wa" href="https://wa.me/?text=' + enc(full) + '" target="_blank" rel="noopener nofollow">' + esc(cx("viral_wa", lang)) + "</a>"; return; }
+      if (kind === "x") { btns += '<a class="km-share__btn km-share__btn--x" data-km-gkind="x" href="https://twitter.com/intent/tweet?text=' + enc(full) + '&url=' + enc(link) + '" target="_blank" rel="noopener nofollow">' + esc(cx("viral_x", lang)) + "</a>"; return; }
+      if (kind === "sms") { btns += '<a class="km-share__btn km-share__btn--sms" data-km-gkind="sms" href="sms:?body=' + enc(full) + '">' + esc(x("gate_sms", lang)) + "</a>"; return; }
+      if (kind === "copy") { btns += '<button type="button" class="km-share__btn km-share__btn--copy" data-km-act="copy" data-km-copy="' + esc(link) + '" data-km-copied="' + esc(x("copied_done", lang)) + '">' + esc(cx("viral_copy", lang)) + "</button>"; return; }
+    });
+    return '<div class="km-vshare km-vshare--sub"><div class="km-vshare__btns">' + btns + "</div></div>";
+  }
+  function guestCreditShareRowHtml(lang) {
+    var kinds = GATE_SHARE[lang] || GATE_SHARE.ko;
+    var btns = "";
+    kinds.forEach(function (kind) {
+      var label = kind === "kakao" ? cx("viral_kakao", lang) : kind === "line" ? cx("viral_line", lang) : kind === "wa" ? cx("viral_wa", lang) : kind === "x" ? cx("viral_x", lang) : x("gate_sms", lang);
+      btns += '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
+    });
+    return '<div class="km-vshare km-vshare--sub km-vshare--guest"><div class="km-vshare__btns">' + btns + "</div></div>";
+  }
   function creditSubHtml(lang) {
     var S = CREDIT_SUB[lang] || CREDIT_SUB.ko;
     if (isLoggedIn()) {
       var mm = state.member || {};
       var link = mm.referral_link || "";
+      var stx = mm.referral_share_text || String(UI(lang).share_text || "").replace("{link}", link);
+      var got = !!(mm.share_rewarded || shareRewardDoneLocal());
       return '<div class="km-credit-sub" data-km-credit-sub="login">' +
-        '<span class="km-credit-sub__t">' + esc(S.lT) + '</span>' +
-        '<button type="button" class="km-credit-sub__btn" data-km-act="copy" data-km-copy="' + esc(link) + '" data-km-copied="' + esc(x("copied_done", lang)) + '">' + esc(S.lB) + '</button>' +
-        '<span class="km-credit-sub__note">' + esc(S.note) + '</span></div>';
+        '<span class="km-credit-sub__t">' + esc(S.lT) + "</span>" +
+        creditShareRowHtml(lang, link, stx) +
+        (got ? '<span class="km-credit-sub__done">' + esc(S.done) + "</span>" : "") +
+        '<span class="km-credit-sub__note">' + esc(S.note) + "</span></div>";
     }
     return '<div class="km-credit-sub" data-km-credit-sub="guest">' +
-      '<span class="km-credit-sub__t">' + esc(S.gT) + '</span>' +
-      '<button type="button" class="km-credit-sub__btn" data-km-act="signup" data-km-lang="' + esc(lang) + '" data-km-slug="' + esc(pathInfo().slug || "") + '">' + esc(S.gB) + '</button>' +
-      '<span class="km-credit-sub__note">' + esc(S.note) + '</span></div>';
+      '<span class="km-credit-sub__t">' + esc(S.gT) + "</span>" +
+      '<button type="button" class="km-credit-sub__btn" data-km-act="signup" data-km-lang="' + esc(lang) + '" data-km-slug="' + esc(pathInfo().slug || "") + '">' + esc(S.gB) + "</button>" +
+      guestCreditShareRowHtml(lang) +
+      '<span class="km-credit-sub__note">' + esc(S.note) + "</span></div>";
+  }
+  /* 2026-12-20 — 친구 초대 2단계 ①: 내 스토어 초대 링크를 공유 버튼으로 보내면 즉시 +1장 (계정·브라우저당 1회) */
+  function shareRewardDoneLocal() {
+    var m = state.member || {};
+    var id = String(m.member_id || m.email || "");
+    var v = lsGet(K.share) || "";
+    if (!v) return false;
+    if (v === "1") return true;
+    return !!id && v === id;
+  }
+  function markShareRewardLocal(m) {
+    m = m || state.member || {};
+    lsSet(K.share, String(m.member_id || m.email || "1"));
+  }
+  function shareRewardAvailable() {
+    if (!isLoggedIn() || !state.member) return false;
+    if (state.member.share_rewarded) return false;
+    if (shareRewardDoneLocal()) return false;
+    return true;
+  }
+  var shareRewardBusy = false;
+  function grantShareReward(lang) {
+    if (!shareRewardAvailable()) return;
+    if (!hasApi() || !state.token) return;
+    if (shareRewardBusy) return;
+    shareRewardBusy = true;
+    var l = normLang(lang || currentLang());
+    apiPost("share_reward", { token: state.token, lang: l }).then(function (data) {
+      shareRewardBusy = false;
+      if (data && data.member) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
+      if (data && (data.already || data.granted)) markShareRewardLocal(data.member || state.member);
+      if (data && data.granted) toast(nfmt(SHARE_REWARD_TXT[l] || SHARE_REWARD_TXT.ko, memberCreditCount()), 4500);
+      try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
+      try { refreshGates(); mountProductCta(); renderGateCreditCta(); mountReaderShare(pathInfo()); fillReferralBlocks(); } catch (e) {}
+    }).catch(function (err) {
+      shareRewardBusy = false;
+      if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); }
+    });
   }
   var CREDIT_USED_PICKLE = {
     ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
@@ -1368,6 +1451,8 @@
     var m = state.member || {};
     if (!isLoggedIn() || !m.referral_link) { openModal("signup", { lang: lang, from: "copy-link" }); return false; }
     copyText(m.referral_link, function () { toast(x("copied_done", lang), 3200); });
+    /* 2026-12-20 — 친구 초대 2단계 ①: 초대 링크 복사 즉시 +1장(계정·브라우저당 1회) */
+    try { grantShareReward(lang); } catch (e) {}
     return true;
   }
   function memberCreditCount() { return (isLoggedIn() && state.member) ? Math.max(0, Number(state.member.free_credits) || 0) : 0; }
@@ -1695,7 +1780,113 @@
     row.querySelector(".km-banner__in").setAttribute("data-lang", lang);
   }
 
-  /* 추천 링크(?ref=CODE)로 들어온 친구에게 가장 먼저 보여 주는 1줄 이메일 무료 등록 폼 */
+  /* 2026-12-20 — 추천 링크(?ref=CODE)로 들어온 친구에게 보여 주는 100% 무료 원스톱 2단계 환영 배너 (4개국)
+     KO: ① 피클 AI 100% 무료 가입 → 무료 열람권 3장 받기 → ② 이메일 1초 등록 → +1장 더 (총 4장!)
+     EN/JA/ZH: 글로벌 AI 무료 가입(연결 시) 또는 이메일 1초 등록 → +1장! (한국어 전용 피클 링크는 절대 노출하지 않는다) */
+  var REFW = {
+    ko: {
+      badge: "🎉 친구 초대 링크로 오셨어요 · 100% 무료",
+      title: "지금 가입하면 100% 무료 — 무료 열람권 총 4장!",
+      s1t: "① 피클 AI 100% 무료 가입 → 무료 열람권 <b>3장</b> 받기",
+      s1b: "🥒 피클 AI 100% 무료 가입하고 3장 받기 →",
+      s1n: "새 창에서 피클 AI 무료 가입을 마치고 이 화면으로 돌아오면 3장이 자동으로 들어와요.",
+      s2t: "② 이메일 1초 등록 → <b>+1장 더</b> (총 4장!)",
+      btn: "🎁 이메일 1초 등록하고 +1장 받기 →",
+      note: "이메일을 넣고 인증 메일의 링크를 누르면 무료 열람권 1장이 바로 생기고, 초대해 준 친구에게도 1권 무료 링크가 이메일로 즉시 발송됩니다."
+    },
+    en: {
+      badge: "🎉 You're here by a friend's invite · 100% free",
+      title: "Sign up 100% free — get your free book pass!",
+      s1t: "① Free email sign-up in 1 second → <b>1 free book pass</b>",
+      btn: "🎁 Sign up in 1 second and get +1 pass →",
+      s2t: "② Share with a friend → <b>+1 more</b> (your friend gets 1 free book too!)",
+      s1tG: "① Join {partner} 100% free → get <b>3 free passes</b>",
+      s1bG: "🎁 Start {partner} free and get 3 passes →",
+      s1nG: "Finish your free sign-up with {partner} in the new tab and come back — 3 passes are added automatically.",
+      s2tG: "② Free email sign-up in 1 second → <b>+1 more</b> (4 total!)",
+      btnG: "🎁 Sign up in 1 second and get +1 more →",
+      note: "Tap the link in the verification email and your free pass is added instantly — your friend also gets a free-book link by email."
+    },
+    ja: {
+      badge: "🎉 友だちの招待リンクから来られました · 100% 無料",
+      title: "今すぐ登録で 100% 無料 — 無料閲覧券をプレゼント！",
+      s1t: "① メールで1秒無料登録 → <b>無料閲覧券1枚</b>",
+      btn: "🎁 1秒でメール登録して +1枚もらう →",
+      s2t: "② 友だちにシェア → <b>もう＋1枚</b>（友だちも1冊無料！）",
+      s1tG: "① {partner} を100%無料で始める → <b>無料閲覧券3枚</b>",
+      s1bG: "🎁 {partner} を無料で始めて3枚もらう →",
+      s1nG: "新しいタブで {partner} の無料登録を済ませてこの画面に戻ると、3枚が自動で付与されます。",
+      s2tG: "② メールで1秒無料登録 → <b>もう＋1枚</b>（合計4枚！）",
+      btnG: "🎁 1秒でメール登録して +1枚もらう →",
+      note: "メールを入れて認証メールのリンクを押すと、無料閲覧券1枚がすぐに付与され、招待した友だちにも1冊無料リンクがメールで即時送信されます。"
+    },
+    zh: {
+      badge: "🎉 您由朋友的邀請連結而來 · 100% 免費",
+      title: "現在註冊 100% 免費 — 免費閱覽券馬上送！",
+      s1t: "① 信箱 1 秒免費註冊 → <b>免費閱覽券 1 張</b>",
+      btn: "🎁 1 秒信箱註冊拿 +1 張 →",
+      s2t: "② 分享給朋友 → <b>再 +1 張</b>（朋友也免費 1 本！）",
+      s1tG: "① 免費加入 {partner} → <b>免費閱覽券 3 張</b>",
+      s1bG: "🎁 免費開始 {partner} 拿 3 張 →",
+      s1nG: "在新分頁完成 {partner} 免費註冊後回到本頁，3 張會自動發放。",
+      s2tG: "② 信箱 1 秒免費註冊 → <b>再 +1 張</b>（共 4 張！）",
+      btnG: "🎁 1 秒信箱註冊拿 +1 張 →",
+      note: "填寫信箱並點擊驗證郵件中的連結，免費閱覽券 1 張立即入帳，邀請您的朋友也會立即收到免費 1 本的電子郵件連結。"
+    }
+  };
+  function globalAiOffer(lang) {
+    try {
+      var o = window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.offer && window.MONETIZE.globalAI.offer[lang];
+      if (o && o.url) return o;
+    } catch (e) {}
+    return null;
+  }
+  function refWelcomeFormHtml(lang, btnLabel) {
+    return '<form class="kmhf km-refwelcome__form" id="km-refwelcome-form" novalidate>' +
+        '<div class="kmhf__row">' +
+          '<input class="kmhf__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="' + esc(UI(lang).email_placeholder || "you@example.com") + '" aria-label="' + esc(UI(lang).email_label || "Email") + '">' +
+          '<button type="submit" class="kmhf__btn">' + esc(btnLabel) + "</button>" +
+        "</div>" +
+        '<p class="kmhf__msg" data-km-msg="1" role="alert" aria-live="polite"></p>' +
+      "</form>";
+  }
+  function refWelcomeInnerHtml(lang) {
+    lang = normLang(lang);
+    var R = REFW[lang] || REFW.en;
+    var steps = "";
+    if (lang === "ko") {
+      var purl = "https://pickle.com/i/QB4RWFP2K5KR";
+      try { purl = (window.MONETIZE && window.MONETIZE.pickle && window.MONETIZE.pickle.url) || purl; } catch (e) {}
+      steps += '<div class="km-refwelcome__step km-refwelcome__step--ai">' +
+        '<p class="km-refwelcome__st">' + R.s1t + "</p>" +
+        '<a class="km-refwelcome__ai" href="' + esc(purl) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1">' + esc(R.s1b) + "</a>" +
+        '<p class="km-refwelcome__sn">' + esc(R.s1n) + "</p></div>";
+      steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
+        '<p class="km-refwelcome__st">' + R.s2t + "</p>" + refWelcomeFormHtml(lang, R.btn) + "</div>";
+    } else {
+      var g = globalAiOffer(lang);
+      if (g) {
+        var pn = String(g.partner || g.name || "AI");
+        steps += '<div class="km-refwelcome__step km-refwelcome__step--ai">' +
+          '<p class="km-refwelcome__st">' + R.s1tG.replace("{partner}", esc(pn)) + "</p>" +
+          '<a class="km-refwelcome__ai" href="' + esc(g.url) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1">' + esc(R.s1bG.replace("{partner}", pn)) + "</a>" +
+          '<p class="km-refwelcome__sn">' + esc(R.s1nG.replace("{partner}", pn)) + "</p></div>";
+        steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
+          '<p class="km-refwelcome__st">' + R.s2tG + "</p>" + refWelcomeFormHtml(lang, R.btnG) + "</div>";
+      } else {
+        steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
+          '<p class="km-refwelcome__st">' + R.s1t + "</p>" + refWelcomeFormHtml(lang, R.btn) + "</div>";
+        steps += '<div class="km-refwelcome__step km-refwelcome__step--share"><p class="km-refwelcome__st">' + R.s2t + "</p></div>";
+      }
+    }
+    return '<div class="km-refwelcome__in">' +
+      '<p class="km-refwelcome__badge">' + esc(R.badge) + "</p>" +
+      '<p class="km-refwelcome__title" id="km-refwelcome-title">' + R.title + "</p>" +
+      '<div class="km-refwelcome__steps">' + steps + "</div>" +
+      '<p class="kmhf__note">' + esc(R.note) + ' · <button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></p>" +
+      "</div>";
+  }
+  /* 추천 링크(?ref=CODE)로 들어온 친구에게 가장 먼저 보여 주는 100% 무료 원스톱 2단계 환영 배너 */
   function mountRefWelcome() {
     var pi = pathInfo();
     if (pi.type !== "main") return;
@@ -1708,17 +1899,9 @@
     var sec = document.createElement("section");
     sec.id = "km-refwelcome"; sec.className = "km-refwelcome";
     sec.setAttribute("data-km-ref-form", "1");
-    sec.setAttribute("aria-label", cx("ref_welcome_title", lang));
-    sec.innerHTML = '<div class="km-refwelcome__in">' +
-      '<p class="km-refwelcome__title" id="km-refwelcome-title">' + esc(cx("ref_welcome_title", lang)) + "</p>" +
-      '<form class="kmhf km-refwelcome__form" id="km-refwelcome-form" novalidate>' +
-        '<div class="kmhf__row">' +
-          '<input class="kmhf__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="' + esc(UI(lang).email_placeholder || "you@example.com") + '" aria-label="' + esc(UI(lang).email_label || "Email") + '">' +
-          '<button type="submit" class="kmhf__btn">' + esc(cx("ref_welcome_btn", lang)) + "</button>" +
-        "</div>" +
-        '<p class="kmhf__note">' + esc(cx("ref_welcome_note", lang)) + ' · <button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></p>" +
-        '<p class="kmhf__msg" data-km-msg="1" role="alert" aria-live="polite"></p>' +
-      "</form></div>";
+    sec.setAttribute("data-km-ref-lang", lang);
+    sec.setAttribute("aria-label", (REFW[normLang(lang)] || REFW.en).title);
+    sec.innerHTML = refWelcomeInnerHtml(lang);
     main.insertBefore(sec, main.firstChild);
   }
   function removeRefWelcome() {
@@ -2312,6 +2495,8 @@
       /* 2026-12-20 04:50 — 비로그인 상태에서는 어떤 URL 도 복사하지 않고 이메일 등록/로그인 모달로 유도 */
       if (!isLoggedIn() || !txt) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; }
       copyText(txt, function () { toast(el.getAttribute("data-km-copied") || UI(currentLang()).copied || "copied"); });
+      /* 2026-12-20 — 친구 초대 2단계 ①: 초대 링크 복사 즉시 +1장(계정·브라우저당 1회) */
+      try { grantShareReward(currentLang()); } catch (e) {}
       return;
     }
     if (act === "share") { e.preventDefault(); shareMember(modalLang()); return; }
@@ -2321,6 +2506,7 @@
       var su = el.getAttribute("data-km-url") || "";
       var st = el.getAttribute("data-km-text") || su;
       var sl = el.getAttribute("data-km-lang") || modalLang();
+      if (isLoggedIn() && su) { try { grantShareReward(sl); } catch (e) {} }
       if (sk === "copy") { if (!isLoggedIn() || !su) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; } copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
       if (sk === "share" || sk === "kakao") { nativeShareOrCopy(st, su, sl); return; }
       return;
@@ -2466,6 +2652,14 @@
     var pi = pathInfo();
     ensureOverlay();
     document.addEventListener("click", onClick);
+    /* 2026-12-20 — 친구 초대 2단계 ①: 카카오톡·LINE·WhatsApp·문자·X 공유 링크 클릭도 즉시 +1장 */
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest("a[data-km-gkind]") : null;
+      if (!a) return;
+      if (!isLoggedIn() || !state.member || !state.member.referral_link) return;
+      try { grantShareReward(normalizeGateLang(htmlLang())); } catch (err) {}
+    });
     document.addEventListener("submit", function (e) {
       var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form, [data-km-ref-form] form, #km-refwelcome-form") : null;
       if (f) { e.preventDefault(); doHeroSignup(f); }

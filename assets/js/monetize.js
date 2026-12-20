@@ -765,16 +765,16 @@
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "🎉 무료 열람권 3장을 받으셨습니다 — 친구를 초대하면 나도 +1장 더 무료",
+      l1: "🎉 무료 열람권 3장을 받으셨습니다 — 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!",
       guest: "📩 이메일 등록하고 내 초대 링크 받기",
-      login: "🔗 내 추천 링크 복사하고 친구 초대하기"
+      login: "🔗 내 추천 링크 복사하고 친구 초대하기 (+1장 바로)"
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 친구 1명 초대할 때마다 양쪽 다 1권씩 무료 (1+1)", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사하고 친구 초대하기" },
-    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Invite 1 friend: both of you get 1 free book each time (1+1)", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link & invite a friend (+1 free book)" },
-    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 友だち1人を招待するたびにお互いに1冊ずつ無料（1+1）", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピーして友だちを招待（＋1冊無料）" },
-    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 每邀請 1 位好友，雙方各免費 1 本（1+1）", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結邀請好友（多送 1 本）" }
+    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사(+1장 바로 받기)" },
+    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 pass right away · your friend signs up → +1 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link (+1 pass right away)" },
+    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで紹介するとすぐ＋1枚・友だちが登録するとさらにもう＋1枚！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー（すぐ＋1枚）" },
+    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕邀請立刻 +1 張 · 朋友註冊再 +1 張！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結（立刻 +1 張）" }
   };
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
@@ -1698,40 +1698,40 @@
       mailT: "① 📩 이메일만 등록하면 지금 바로 1권 무료!",
       mailS: "이 책을 끝까지 볼 수 있는 무료 링크 즉시 발송 · 로그인 없음",
       mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
-      friendT: "🎁 친구 1명 초대할 때마다 양쪽 다 1권씩 무료 (1+1)!",
-      friendS: "친구도 1권 + 나도 1권 · 이메일로 즉시 발송",
+      friendT: "🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 이메일 등록하면 +1장 더!",
+      friendS: "카카오톡·문자·X 버튼으로 초대 → 나도 +1장, 친구도 1권 무료 (양쪽 1+1) · 즉시 발송",
       guest: "↑ 위 등록 버튼으로 이메일을 등록하면 내 초대 링크가 여기에 바로 나타나요",
-      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 친구 1명 초대할 때마다 양쪽 다 1권씩 무료(1+1)"
+      inline: "① 📩 이메일 등록하면 지금 바로 1권 무료 + 🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 등록하면 +1장 더!"
     },
     en: {
       head: "💡 Two ways to read it free to the end — both free",
       mailT: "① 📩 Just enter your email — get 1 book free right now!",
       mailS: "Free link to finish this book emailed instantly · no login",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Invite 1 friend — both of you get 1 free book each time (1+1)!",
-      friendS: "1 book for your friend + 1 for you · emailed instantly",
+      friendT: "🎁 Share with the buttons → +1 pass right away · your friend signs up by email → +1 more!",
+      friendS: "Invite via WhatsApp · SMS · X → you get +1 and your friend gets 1 free book (1+1 each) · sent instantly",
       guest: "↑ Sign up with your email using the button above — your invite link will appear right here",
-      inline: "① 📩 Enter email = 1 book free now + 🎁 Invite 1 friend: both get 1 free book each (1+1)"
+      inline: "① 📩 Enter email = 1 book free now + 🎁 Share with the buttons → +1 pass right away, +1 more when your friend signs up!"
     },
     ja: {
       head: "💡 無料で最後まで読む2つの方法 — どちらも無料",
       mailT: "① 📩 メールアドレスを登録するだけで、今すぐ1冊無料！",
       mailS: "この本を最後まで読める無料リンクをすぐにメールで送信 · ログイン不要",
       mailBtn: "📩 メールを入れてこの本を無料で読む →",
-      friendT: "🎁 友だちを1人招待するたびに、お互いに1冊ずつ無料（1+1）！",
-      friendS: "友だちも1冊＋あなたも1冊 · すぐにメールで送信",
+      friendT: "🎁 シェアボタンで紹介するとすぐ＋1枚 · 友だちがメール登録するとさらにもう＋1枚！",
+      friendS: "LINE・SMS・X のボタンで招待 → あなたも＋1枚、友だちも1冊無料（お互いに1+1）· すぐに送信",
       guest: "↑ 上のボタンからメール登録すると、あなたの招待リンクがここにすぐ表示されます",
-      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 友だちを1人招待するたびにお互いに1冊ずつ無料（1+1）"
+      inline: "① 📩 メール登録で今すぐ1冊無料 ＋ 🎁 シェアボタンで招待するとすぐ＋1枚・友だちが登録するとさらにもう＋1枚！"
     },
     zh: {
       head: "💡 免費讀到最後的 2 種方法 — 都免費",
       mailT: "① 📩 只要填寫電子郵件，現在就免費 1 本！",
       mailS: "立即寄送這本書免費讀到最後的連結 · 免登入",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 每邀請 1 位朋友，雙方各得 1 本免費（1+1）！",
-      friendS: "朋友免費 1 本＋您也免費 1 本 · 立即寄到雙方信箱",
+      friendT: "🎁 用分享按鈕送出邀請立刻 +1 張 · 朋友完成信箱註冊再 +1 張！",
+      friendS: "用 LINE·簡訊·WhatsApp 按鈕邀請 → 您 +1 張，朋友也免費 1 本（雙方 1+1）· 立即寄到信箱",
       guest: "↑ 點上方按鈕完成電子郵件註冊後，您的邀請連結會立即顯示在這裡",
-      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 每邀請 1 位朋友，雙方各 1 本（1+1）"
+      inline: "① 📩 只要填信箱就免費 1 本 ＋ 🎁 用分享按鈕邀請立刻 +1 張·朋友完成信箱註冊再 +1 張！"
     }
   };
 
