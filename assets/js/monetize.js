@@ -1736,6 +1736,15 @@
   var UNLOCK_KEY = "korenart_unlock_v1";
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
   var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
+  var POLAR_URL = "https://polar.sh/solobiz-tools/products/e8a516f6-6261-44e4-bd16-dca7cb8ece14";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.99 / JPY ¥390 · Apple Pay·Google Pay·카드) */
+  /* 무광고 구독 URL — monetize-config.js 의 adFree[lang].url 우선, 없으면 위 기본값 */
+  function adFreeUrl(lang) {
+    if (lang === "ko") return GROBLE_URL;
+    var A = (M && M.adFree) || {};
+    var c = A[lang];
+    if (c && typeof c.url === "string" && /^https:\/\//.test(c.url)) return c.url;
+    return POLAR_URL;
+  }
   var CHECKOUT = null;
   var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
                observer: null, panelObserver: null, afterClose: null, onUnlock: null, initY: 0 };
@@ -1764,8 +1773,8 @@
       sub: "The full book, charts, checklists and tools in the web reader — yours to keep",
       buy: "Buy this book",
       note: "💎 Ad-free forever when you buy · Full book, charts, checklists and tools in the web reader — keep for life (reopen anytime from your receipt email)",
-      pass: "💎 Ad-free All-Access Pass — $39/yr · $6.99/mo",
-      passSoon: "Ad-free monthly plan ($2.99 · Apple Pay · Google Pay) — opening soon",
+      pass: "💎 Ad-free monthly — $2.99/mo · Apple Pay · Google Pay",
+      passSoon: "",
       store: "View product page",
       unlockLabel: "Already purchased?",
       placeholder: "Enter your code (e.g. KORENART2027)",
@@ -1780,7 +1789,7 @@
       sub: "本編・図解・チェックリスト・ツールをWeb上で読んで永久保存",
       buy: "この本を購入",
       note: "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
-      pass: "💎 広告なしの月額サブスク（¥390）— 準備中",
+      pass: "💎 広告なしの月額サブスク（¥390/月）— Apple Pay・Google Pay",
       passSoon: "",
       store: "商品ページを見る",
       unlockLabel: "すでに購入済みですか？",
@@ -1796,7 +1805,7 @@
       sub: "完整正文・圖表・檢查表・工具 網頁直接讀永久保存",
       buy: "購買這本書",
       note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀永久保存（可隨時從確認信再開啟）",
-      pass: "💎 無廣告月費訂閱（$2.99）— 準備中",
+      pass: "💎 無廣告月費訂閱（US$2.99/月）— Apple Pay・Google Pay",
       passSoon: "",
       store: "查看商品頁面",
       unlockLabel: "已經購買過了？",
@@ -2341,8 +2350,7 @@
     if (passEl) {
       passEl.className = "mz-gate__pass";
       passEl.style.display = "";
-      if (lang === "ko") { passEl.href = GROBLE_URL; passEl.target = "_blank"; passEl.textContent = t.pass; }
-      else if (lang === "en") { passEl.href = PASS_URL; passEl.target = "_blank"; passEl.textContent = t.pass; }
+      if (lang === "ko" || lang === "en" || lang === "ja" || lang === "zh") { passEl.href = adFreeUrl(lang); passEl.target = "_blank"; passEl.textContent = t.pass; }
       else { passEl.removeAttribute("href"); passEl.removeAttribute("target"); passEl.textContent = t.pass; passEl.className = "mz-gate__pass mz-gate__pass--soon"; }
     }
     if (soonEl) { soonEl.textContent = t.passSoon || ""; show(soonEl, !!soonEl.textContent); }
@@ -2639,8 +2647,7 @@
     invBtn.addEventListener("click", function () { openGate(); });
     var pa = box.querySelector("a.mz-gate__pass");
     var sn = box.querySelector(".mz-gate__soon");
-    if (ilang === "ko") { pa.href = GROBLE_URL; pa.textContent = t.pass; }
-    else if (ilang === "en") { pa.href = PASS_URL; pa.textContent = t.pass; sn.textContent = t.passSoon || ""; }
+    if (ilang === "ko" || ilang === "en" || ilang === "ja" || ilang === "zh") { pa.href = adFreeUrl(ilang); pa.textContent = t.pass; }
     else { pa.style.display = "none"; pa.removeAttribute("href"); pa.textContent = t.pass; sn.textContent = t.pass; }
     if (!sn.textContent) sn.style.display = "none";
     var a = box.querySelector("a.mz-gate__buy");

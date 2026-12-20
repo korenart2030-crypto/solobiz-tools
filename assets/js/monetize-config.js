@@ -386,7 +386,7 @@ window.MONETIZE = {
     { topic: "cert-boki", re: "^cert-boki-jp$" },
     { topic: "cert-electrical", re: "^cert-electrical$" },
     { topic: "cert-driver", re: "^cert-driver$" },
-    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-chinese-zh$|gsat-english-zh$|gsat-math-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$|cert-realestate2-kr$|fp2-jp$|care-worker-kr$|kaigo-fukushi-jp$)" },
+    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-chinese-zh$|gsat-english-zh$|gsat-math-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$|cert-realestate2-kr$|fp2-jp$|care-worker-kr$|kaigo-fukushi-jp$|cna-care-en$)" },
     { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
@@ -446,6 +446,17 @@ window.MONETIZE = {
     partners: [
       /* 예: { label: "ElevenLabs", url: "", note: "AI voice · free plan" }, { label: "Kit", url: "", note: "newsletter" } */
     ]
+  },
+
+  /* ---------- 7c. 무광고 월간 구독 (2026-12-21) — 4개국 현지어·현지 통화 ----------
+     · 잠금 창·인라인 게이트의 ② 광고 없이 보기 구독 버튼과 "월 ₩2,900 / $2.99/mo / ¥390/月 / US$2.99/月" 표기가 이 값 하나를 씁니다.
+     · KO = 그로블(앱카드·간편결제·₩2,900/월) · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · $2.99 / ¥390 / $2.99 월 구독).
+     · url 을 비우면 monetize.js 기본값(Polar)으로 동작합니다. */
+  adFree: {
+    ko: { url: "https://www.groble.im/products/CF3bEY", price: "월 ₩2,900", note: "그로블 · 앱카드·간편결제" },
+    en: { url: "https://polar.sh/solobiz-tools/products/e8a516f6-6261-44e4-bd16-dca7cb8ece14", price: "$2.99/mo", note: "Polar · Apple Pay · Google Pay · card" },
+    ja: { url: "https://polar.sh/solobiz-tools/products/e8a516f6-6261-44e4-bd16-dca7cb8ece14", price: "¥390/月", note: "Polar · Apple Pay・Google Pay・カード" },
+    zh: { url: "https://polar.sh/solobiz-tools/products/e8a516f6-6261-44e4-bd16-dca7cb8ece14", price: "US$2.99/月", note: "Polar · Apple Pay・Google Pay・信用卡" }
   },
 
   /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */

@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 268종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 269종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 268종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 269종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 268종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 269종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "268 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "269 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 268 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 269 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (268 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (269 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全268点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全269点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体268点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体269点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体268点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体269点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 268 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 269 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 268 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 269 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 268 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 269 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -25607,6 +25607,219 @@ window.STORE = {
     "big_jp": "assets/covers/kaigo-fukushi-jp-ja.webp",
     "cn": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
     "big_cn": "assets/covers/kaigo-fukushi-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cna-care-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 US CNA(공인 간호보조원) 완전 정복 정식 교재 & 실전 100문항 (영어판)",
+    "en": "2027 US CNA (Certified Nursing Assistant) Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "2027 US CNA（公認看護助手）完全攻略テキスト＆100問実戦模擬試験（英語版）",
+    "cn": "2027 US CNA（認證護理助理）完整教材＆100 題實戰模擬考（英文版）"
+   },
+   "sub": {
+    "kr": "약 344쪽 (100화면) · 2027 US CNA 100화면 정식 교재 · PART 1 인간 중심 돌봄의 기초 · PART 2 임상 술기 실전 · PART 3 25개 임상 술기 단계별 · PART 4 임상 핵심 60선 · PART 5 100문항 실전 모의고사·해설 100 · 도표 304개 · 저장형 체크리스트 99박스(589항목) · 표 65개 · 계산 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 344 pages (100 screens) · 2027 US CNA textbook (English edition) · Part 1 Foundations of Person-Centered Care · Part 2 Clinical Skills in Practice · Part 3 25 clinical skills step by step · Part 4 60 clinical pearls · Part 5 100-question practice exam with 100 explanations · 304 SVG figures · 99 saved checklists (589 items) · 65 tables · 7 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 344 ページ (100 画面) · 2027 US CNA 正規教材（英語版）· 第1部 人間中心ケアの基礎 · 第2部 臨床スキル実践 · 第3部 25の臨床スキルを段階別 · 第4部 臨床パール60選 · 第5部 100問実戦模擬·解説100 · 図解304点 · 保存チェックリスト99ボックス(589項目) · 表65点 · 計算カード7点 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "cn": "約 344 頁 (100 畫面) · 2027 US CNA 正統教材（英文版）· 第1部 以人為本的照護基礎 · 第2部 臨床技能實務 · 第3部 25 項臨床技能逐步解析 · 第4部 臨床重點 60 則 · 第5部 100 題實戰模擬考·解析 100 · 圖解 304 張 · 儲存型檢核表 99 盒(589 項) · 表 65 個 · 計算卡 7 張 · 比較卡 20 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "US CNA 시험은 필기와 25개 임상 술기를 동시에 봅니다 — 도표 304개와 단계별 술기로 100화면에 정리한 정식 교재.",
+    "en": "The US CNA exam tests written knowledge and 25 hands-on clinical skills at once — a 100-screen textbook with 304 diagrams and every skill step by step.",
+    "jp": "US CNA 試験は筆記と25の臨床スキルを同時に問います — 図解304点と段階別スキルで100画面に整理した正規教材。",
+    "cn": "US CNA 考試同時考筆試與 25 項臨床技能 — 以 304 張圖解與逐步技能整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 344쪽 (100화면) — 도표 304개 · 저장 체크리스트 99박스(589항목) · 표 65개 · 계산 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 25개 임상 술기 · 임상 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 인간 중심 돌봄의 기초 (15장) — 역할·업무 범위, 입소자 권리, 학대·방임·신고 의무, 의사소통, 감염관리, 안전·낙상·응급, 신체계통, 노화, 활력징후, 영양, 배설, 이동·체위·ROM, 피부·욕창, 만성질환, 치매·정신·임종",
+     "PART 2 임상 술기 실전 (24장) — 손 위생·PPE, 침대 정리, 체위변경, 관절가동범위, 이동·보행, 활력징후, 식사·연하, 회음부·도뇨관, 배설, 목욕, 구강, 그루밍, 검체, 온열·냉요법, 억제대, 산소·기도, 응급, 입퇴원, 사후처치, 기록",
+     "PART 3 25개 임상 술기 단계별 + PART 4 임상 핵심 60선(C01~C60) + PART 5 100문항 실전 모의고사(Q01~Q100)·해설 100(A01~A100)",
+     "웹 리더 — korenart.kr/read/cna-care-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 344 pages (100 screens) — 304 SVG figures · 99 saved checklists (589 items) · 65 tables · 7 calculation cards · 20 comparison cards · 100 key cards · 25 clinical skills · 60 clinical pearls · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Foundations of person-centered care (15 chapters) — role & scope, residents' rights, abuse and mandatory reporting, communication, infection control, safety and emergencies, body systems, aging, vital signs, nutrition, elimination, mobility and ROM, skin integrity, chronic illness, dementia and end-of-life care",
+     "Part 2 Clinical skills in practice (24 chapters) — hand hygiene and PPE, bed making, positioning, range of motion, transfers and ambulation, vital signs, feeding and dysphagia, perineal and catheter care, elimination, bathing, oral care, grooming, specimen collection, heat and cold, restraints, oxygen and airway, emergencies, admission/transfer/discharge, documentation",
+     "Part 3 25 clinical skills step by step + Part 4 60 clinical pearls (C01–C60) + Part 5 100-question practice exam (Q01–Q100) and 100 explanations (A01–A100)",
+     "Web reader — korenart.kr/read/cna-care-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 344 ページ (100 画面) — 図解304点 · 保存チェックリスト99ボックス(589項目) · 表65点 · 計算カード7点 · 比較カード20枚 · 要点カード100点 · 25の臨床スキル · 臨床パール60選 · 実戦100問·解説100 · 付録A〜G",
+     "第1部 人間中心ケアの基礎（15章）— 役割と業務範囲、入所者の権利、虐待・ネグレクト・通報義務、コミュニケーション、感染管理、安全・転倒・救急、身体系統、加齢、バイタルサイン、栄養、排泄、移動・体位・ROM、皮膚・褥瘡、慢性疾患、認知症・精神・終末期ケア",
+     "第2部 臨床スキル実践（24章）— 手指衛生・PPE、ベッドメイキング、体位変換、関節可動域、移乗・歩行、バイタルサイン、食事・嚥下、会陰・導尿、排泄、入浴、口腔ケア、身だしなみ、検体採取、温罨法・冷罨法、身体拘束、酸素・気道、救急、入退院、記録",
+     "第3部 25の臨床スキルを段階別 + 第4部 臨床パール60選(C01〜C60) + 第5部 100問実戦模擬(Q01〜Q100)·解説100(A01〜A100)",
+     "ウェブリーダー — korenart.kr/read/cna-care-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 344 頁 (100 畫面) — 圖解 304 張 · 儲存型檢核表 99 盒(589 項) · 表 65 個 · 計算卡 7 張 · 比較卡 20 張 · 重點卡 100 張 · 25 項臨床技能 · 臨床重點 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "第1部 以人為本的照護基礎（15章）— 角色與工作範圍、住民權利、虐待·疏忽·通報義務、溝通、感染管制、安全·跌倒·急救、身體系統、老化、生命徵象、營養、排泄、移動·體位·ROM、皮膚·壓瘡、慢性病、失智·精神·臨終照護",
+     "第2部 臨床技能實務（24章）— 手部衛生·PPE、鋪床、翻身擺位、關節活動度、轉位·步行、生命徵象、餵食·吞嚥、會陰·導尿、排泄、沐浴、口腔、儀容、檢體採集、冷熱敷、約束、氧氣·呼吸道、急救、入出院、記錄",
+     "第3部 25 項臨床技能逐步解析 + 第4部 臨床重點 60 則(C01~C60) + 第5部 100 題實戰模擬考(Q01~Q100)·解析 100(A01~A100)",
+     "網頁閱讀器 — korenart.kr/read/cna-care-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 344,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 344 pages)",
+    "en": "Web reader, 100 screens (approx. 344 pages)",
+    "jp": "ウェブリーダー100画面（約344ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 344 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "US CNA",
+     "간호보조원",
+     "CNA 자격증"
+    ],
+    "en": [
+     "US CNA exam",
+     "Certified Nursing Assistant",
+     "CNA practice test"
+    ],
+    "jp": [
+     "US CNA",
+     "公認看護助手",
+     "CNA 試験"
+    ],
+    "cn": [
+     "US CNA",
+     "認證護理助理",
+     "CNA 考試"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 US CNA 시험의 필기와 25개 임상 술기를 100화면에 담고, 도표 304개 · 저장 체크리스트 99박스(589항목) · 표 65개 · 계산 카드 7개 · 비교 카드 20개 · 핵심 카드 100개 · 임상 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 US CNA exam in 100 screens: written knowledge and 25 clinical skills step by step, 304 figures, 99 saved checklists (589 items), 65 tables, 7 calculation cards, 20 comparison cards, 100 key cards, 60 clinical pearls, 100 practice questions with 100 full explanations and Appendices A–G.",
+    "jp": "2027 US CNA 試験の筆記と25の臨床スキルを100画面に。図解304点、保存チェックリスト99ボックス（589項目）、表65点、計算カード7点、比較カード20枚、要点カード100点、臨床パール60選、実戦100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 US CNA 考試的筆試與 25 項臨床技能收錄於 100 畫面：圖解 304 張、儲存型檢核表 99 盒（589 項）、表 65 個、計算卡 7 張、比較卡 20 張、重點卡 100 張、臨床重點 60 則、實戰 100 題、詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 US CNA(공인 간호보조원) 시험을 준비하며 필기 이론과 25개 임상 술기를 한 권으로 정리하고, 실전 100문항으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the US CNA (Certified Nursing Assistant) exam who want the written curriculum and all 25 clinical skills organised screen by screen, finished with 100 practice questions.",
+    "jp": "US CNA（公認看護助手）試験に向けて筆記の知識と25の臨床スキルを一冊で整理し、実戦100問で総仕上げをしたい受験生。",
+    "cn": "準備 US CNA（認證護理助理）考試、想以一冊整理筆試知識與 25 項臨床技能，並以 100 題實戰模擬考總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "US CNA",
+     "약 344쪽 (100화면)",
+     "도표 304개",
+     "25개 임상 술기",
+     "임상 핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "US CNA exam",
+     "Approx. 344 pages (100 screens)",
+     "304 SVG figures",
+     "25 clinical skills",
+     "60 clinical pearls",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "US CNA",
+     "約 344 ページ (100 画面)",
+     "図解 304 点",
+     "25の臨床スキル",
+     "臨床パール 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "US CNA",
+     "約 344 頁 (100 畫面)",
+     "圖解 304 張",
+     "25 項臨床技能",
+     "臨床重點 60 則",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 US CNA 완전 정복 정식 교재 & 실전 100문항（영어판）",
+    "en": "2027 US CNA (Certified Nursing Assistant) Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "2027 US CNA 完全攻略テキスト＆100問実戦模擬試験（英語版）| 100画面 · 図解304点 · 25の臨床スキル · 実戦100問",
+    "cn": "2027 US CNA（認證護理助理）完整教材＆100 題實戰模擬考（英文版）"
+   },
+   "seoDesc": {
+    "kr": "약 344쪽 (100화면) · 도표 304개 · 저장 체크리스트 99박스(589항목) · 25개 임상 술기 · 임상 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
+    "en": "Approx. 344 pages (100 screens) · 304 SVG figures · 99 saved checklists (589 items) · 25 clinical skills step by step · 60 clinical pearls · 100 practice questions with 100 full explanations · Appendices A–G · US$4.99.",
+    "jp": "約 344 ページ (100 画面) · 図解304点 · 保存チェックリスト99ボックス(589項目) · 25の臨床スキル · 臨床パール60選 · 実戦100問·解説100 · 付録A〜G · US$4.99.",
+    "cn": "約 344 頁 (100 畫面) · 圖解 304 張 · 儲存型檢核表 99 盒（589 項） · 25 項臨床技能 · 臨床重點 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/cna-care-en-en-card.webp",
+    "big_kr": "assets/covers/cna-care-en-en.webp",
+    "en": "assets/covers/cna-care-en-en-card.webp",
+    "big_en": "assets/covers/cna-care-en-en.webp",
+    "jp": "assets/covers/cna-care-en-en-card.webp",
+    "big_jp": "assets/covers/cna-care-en-en.webp",
+    "cn": "assets/covers/cna-care-en-en-card.webp",
+    "big_cn": "assets/covers/cna-care-en-en.webp"
    },
    "previews": {
     "kr": [],

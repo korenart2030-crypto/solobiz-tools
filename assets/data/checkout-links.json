@@ -2384,6 +2384,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "cna-care-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4401,6 +4410,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/kaigo-fukushi-jp.html",
    "price": "¥500",
+   "in_store": true
+  },
+  "cna-care-en": {
+   "slug": "cna-care-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/cna-care-en.html",
+   "price": "US$4.99",
    "in_store": true
   }
  }
