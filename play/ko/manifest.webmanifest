@@ -1,0 +1,50 @@
+{
+  "name": "GAMEOK+ 평생놀이터 — 무료 게임·퍼즐",
+  "short_name": "평생놀이터",
+  "description": "가입 없이 100% 무료로 즐기는 게임·퍼즐 놀이터. 오목·입문 바둑·가로세로 낱말 퍼즐·스도쿠, 전세 위험도 1분 진단과 9급 공무원 10문항 미니 테스트, 상위 2% 도전 두뇌 패턴·논리 퍼즐까지 1단계부터 차근차근 폰에서 바로 즐겨 보세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#10322B",
+  "categories": [
+    "games",
+    "entertainment",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "../shared/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../shared/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "게임 놀이터",
+      "url": "./"
+    }
+  ]
+}

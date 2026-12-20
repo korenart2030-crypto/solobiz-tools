@@ -1,0 +1,50 @@
+{
+  "name": "GAMEOK+ LifePlay — Free Games & Puzzles",
+  "short_name": "LifePlay",
+  "description": "Play 100% free with no sign-up: chess, checkers, a 5-letter word puzzle and sudoku, plus a Digital SAT 10-question sampler, an AWS Cloud 10-question sampler and a Top 2% brain pattern & logic puzzle challenge. Easy stages from Stage 1, right in your phone browser.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#10322B",
+  "categories": [
+    "games",
+    "entertainment",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "../shared/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../shared/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Game playground",
+      "url": "./"
+    }
+  ]
+}

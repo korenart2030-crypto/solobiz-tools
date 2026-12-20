@@ -1,0 +1,50 @@
+{
+  "name": "GAMEOK+ 毎日ひろば — 無料ゲーム・パズル広場",
+  "short_name": "毎日ひろば",
+  "description": "登録なしで100%無料のゲーム・パズル広場。五目並べ・入門囲碁・ミニ将棋・日本語クロスワード・数独、さらに日商簿記2級・宅建士の無料1分ミニテストと上位2%に挑戦の脳パターン・論理パズルまで。ステージ1から少しずつ、スマホですぐ遊べます。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#10322B",
+  "categories": [
+    "games",
+    "entertainment",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "../shared/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../shared/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ゲーム広場",
+      "url": "./"
+    }
+  ]
+}

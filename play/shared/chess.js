@@ -1,0 +1,358 @@
+/* KORENART PLAY — Chess (급수별 AI · 체크·체크메이트·캐슬링·프로모션) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP;
+  var STAGES = [{ lv: 0 }, { lv: 1 }, { lv: 1 }, { lv: 2 }, { lv: 2 }, { lv: 3 }];
+  var N_DIRS = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+  var B_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  var R_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  var K_DIRS = B_DIRS.concat(R_DIRS);
+  var PVAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+  var GLYPH = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙', k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+
+  function isW(p) { return p && p === p.toUpperCase(); }
+  function colorOf(p) { return p ? (isW(p) ? 'w' : 'b') : null; }
+  function idx(r, c) { return r * 8 + c; }
+
+  function initialPos() {
+    var rows = ['rnbqkbnr', 'pppppppp', '........', '........', '........', '........', 'PPPPPPPP', 'RNBQKBNR'];
+    var bd = [];
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) { var ch = rows[r][c]; bd.push(ch === '.' ? '' : ch); }
+    return { board: bd, turn: 'w', castle: 'KQkq', ep: -1 };
+  }
+
+  function isAttacked(bd, sq, by) {
+    var r = sq >> 3, c = sq & 7, i, rr, cc, p;
+    if (by === 'w') {
+      if (r + 1 < 8) for (var dc = -1; dc <= 1; dc += 2) { cc = c + dc; if (cc >= 0 && cc < 8 && bd[(r + 1) * 8 + cc] === 'P') return true; }
+    } else {
+      if (r - 1 >= 0) for (var dc2 = -1; dc2 <= 1; dc2 += 2) { cc = c + dc2; if (cc >= 0 && cc < 8 && bd[(r - 1) * 8 + cc] === 'p') return true; }
+    }
+    for (i = 0; i < 8; i++) {
+      rr = r + N_DIRS[i][0]; cc = c + N_DIRS[i][1];
+      if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+      p = bd[rr * 8 + cc];
+      if (p && ((by === 'w' && p === 'N') || (by === 'b' && p === 'n'))) return true;
+    }
+    for (i = 0; i < 8; i++) {
+      rr = r + K_DIRS[i][0]; cc = c + K_DIRS[i][1];
+      if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+      p = bd[rr * 8 + cc];
+      if (p && ((by === 'w' && p === 'K') || (by === 'b' && p === 'k'))) return true;
+    }
+    for (var d = 0; d < 8; d++) {
+      var dir = d < 4 ? B_DIRS[d] : R_DIRS[d - 4];
+      rr = r + dir[0]; cc = c + dir[1];
+      while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {
+        p = bd[rr * 8 + cc];
+        if (p) {
+          if (colorOf(p) === by) {
+            var t = p.toLowerCase();
+            if (d < 4 && (t === 'b' || t === 'q')) return true;
+            if (d >= 4 && (t === 'r' || t === 'q')) return true;
+          }
+          break;
+        }
+        rr += dir[0]; cc += dir[1];
+      }
+    }
+    return false;
+  }
+  function kingSq(bd, color) {
+    var k = color === 'w' ? 'K' : 'k';
+    for (var i = 0; i < 64; i++) if (bd[i] === k) return i;
+    return -1;
+  }
+  function inCheck(bd, color) {
+    var ks = kingSq(bd, color);
+    if (ks < 0) return false;
+    return isAttacked(bd, ks, color === 'w' ? 'b' : 'w');
+  }
+  function addPawn(out, from, to, piece, promo) {
+    if (promo) {
+      var ps = ['Q', 'R', 'B', 'N'];
+      for (var i = 0; i < ps.length; i++) out.push({ from: from, to: to, piece: piece, promo: ps[i] });
+    } else out.push({ from: from, to: to, piece: piece });
+  }
+  function genPseudo(pos, color) {
+    var bd = pos.board, moves = [];
+    for (var sq = 0; sq < 64; sq++) {
+      var p = bd[sq];
+      if (!p || colorOf(p) !== color) continue;
+      var r = sq >> 3, c = sq & 7, t = p.toUpperCase();
+      if (t === 'P') {
+        var dir = color === 'w' ? -1 : 1;
+        var startRow = color === 'w' ? 6 : 1, lastRow = color === 'w' ? 0 : 7;
+        var r1 = r + dir;
+        if (r1 >= 0 && r1 < 8 && !bd[r1 * 8 + c]) {
+          addPawn(moves, sq, r1 * 8 + c, p, r1 === lastRow);
+          if (r === startRow && !bd[(r + 2 * dir) * 8 + c]) moves.push({ from: sq, to: (r + 2 * dir) * 8 + c, piece: p, dbl: true });
+        }
+        if (r1 >= 0 && r1 < 8) for (var dc = -1; dc <= 1; dc += 2) {
+          var cc = c + dc; if (cc < 0 || cc > 7) continue;
+          var tsq = r1 * 8 + cc, tp = bd[tsq];
+          if (tp && colorOf(tp) !== color) addPawn(moves, sq, tsq, p, r1 === lastRow);
+          else if (!tp && pos.ep === tsq) moves.push({ from: sq, to: tsq, piece: p, ep: true });
+        }
+      } else if (t === 'N') {
+        for (var i = 0; i < 8; i++) {
+          var rr = r + N_DIRS[i][0], cc2 = c + N_DIRS[i][1];
+          if (rr < 0 || rr > 7 || cc2 < 0 || cc2 > 7) continue;
+          var ts = rr * 8 + cc2, tp2 = bd[ts];
+          if (!tp2 || colorOf(tp2) !== color) moves.push({ from: sq, to: ts, piece: p });
+        }
+      } else if (t === 'K') {
+        for (var k = 0; k < 8; k++) {
+          var rr2 = r + K_DIRS[k][0], cc3 = c + K_DIRS[k][1];
+          if (rr2 < 0 || rr2 > 7 || cc3 < 0 || cc3 > 7) continue;
+          var ts2 = rr2 * 8 + cc3, tp3 = bd[ts2];
+          if (!tp3 || colorOf(tp3) !== color) moves.push({ from: sq, to: ts2, piece: p });
+        }
+        var hr = color === 'w' ? 7 : 0, opp = color === 'w' ? 'b' : 'w';
+        if (r === hr && c === 4 && !isAttacked(bd, sq, opp)) {
+          var rights = pos.castle || '';
+          var rk = color === 'w' ? 'K' : 'k', rq = color === 'w' ? 'Q' : 'q';
+          var rookK = color === 'w' ? 'R' : 'r';
+          if (rights.indexOf(rk) >= 0 && bd[hr * 8 + 5] === '' && bd[hr * 8 + 6] === '' && bd[hr * 8 + 7] === rookK &&
+            !isAttacked(bd, hr * 8 + 5, opp) && !isAttacked(bd, hr * 8 + 6, opp)) {
+            moves.push({ from: sq, to: hr * 8 + 6, piece: p, castle: 'K' });
+          }
+          if (rights.indexOf(rq) >= 0 && bd[hr * 8 + 1] === '' && bd[hr * 8 + 2] === '' && bd[hr * 8 + 3] === '' && bd[hr * 8 + 0] === rookK &&
+            !isAttacked(bd, hr * 8 + 3, opp) && !isAttacked(bd, hr * 8 + 2, opp)) {
+            moves.push({ from: sq, to: hr * 8 + 2, piece: p, castle: 'Q' });
+          }
+        }
+      } else {
+        var dirs = t === 'B' ? B_DIRS : (t === 'R' ? R_DIRS : K_DIRS);
+        for (var d = 0; d < dirs.length; d++) {
+          var dr = dirs[d][0], dc4 = dirs[d][1];
+          var rr3 = r + dr, cc5 = c + dc4;
+          while (rr3 >= 0 && rr3 < 8 && cc5 >= 0 && cc5 < 8) {
+            var ts3 = rr3 * 8 + cc5, tp4 = bd[ts3];
+            if (!tp4) moves.push({ from: sq, to: ts3, piece: p });
+            else { if (colorOf(tp4) !== color) moves.push({ from: sq, to: ts3, piece: p }); break; }
+            rr3 += dr; cc5 += dc4;
+          }
+        }
+      }
+    }
+    return moves;
+  }
+  function applyMove(pos, mv) {
+    var bd = pos.board.slice();
+    var color = colorOf(mv.piece);
+    bd[mv.from] = '';
+    if (mv.ep) { var capSq = color === 'w' ? mv.to + 8 : mv.to - 8; bd[capSq] = ''; }
+    bd[mv.to] = mv.promo ? (color === 'w' ? mv.promo : mv.promo.toLowerCase()) : mv.piece;
+    var castle = pos.castle || '';
+    if (mv.piece === 'K') { castle = castle.replace('K', '').replace('Q', ''); }
+    if (mv.piece === 'k') { castle = castle.replace('k', '').replace('q', ''); }
+    if (mv.from === 63 || mv.to === 63) castle = castle.replace('K', '');
+    if (mv.from === 56 || mv.to === 56) castle = castle.replace('Q', '');
+    if (mv.from === 7 || mv.to === 7) castle = castle.replace('k', '');
+    if (mv.from === 0 || mv.to === 0) castle = castle.replace('q', '');
+    if (mv.castle === 'K') { var rr = color === 'w' ? 7 : 0; bd[rr * 8 + 5] = bd[rr * 8 + 7]; bd[rr * 8 + 7] = ''; }
+    if (mv.castle === 'Q') { var rr2 = color === 'w' ? 7 : 0; bd[rr2 * 8 + 3] = bd[rr2 * 8 + 0]; bd[rr2 * 8 + 0] = ''; }
+    var ep = -1;
+    if (mv.dbl) ep = (mv.from + mv.to) / 2;
+    return { board: bd, turn: color === 'w' ? 'b' : 'w', castle: castle, ep: ep };
+  }
+  function legalMoves(pos) {
+    var color = pos.turn, out = [], ps = genPseudo(pos, color);
+    for (var i = 0; i < ps.length; i++) {
+      var np = applyMove(pos, ps[i]);
+      if (!inCheck(np.board, color)) out.push(ps[i]);
+    }
+    return out;
+  }
+  function evalPos(pos) {
+    var s = 0, bd = pos.board;
+    for (var i = 0; i < 64; i++) {
+      var p = bd[i]; if (!p) continue;
+      var t = p.toLowerCase(), v = PVAL[t], r = i >> 3, c = i & 7;
+      var center = 3.5 - (Math.abs(c - 3.5) + Math.abs(r - 3.5)) / 2;
+      if (t === 'n' || t === 'b') v += center * 8;
+      if (t === 'p') v += (isW(p) ? (6 - r) : (r - 1)) * 6 + center * 2;
+      s += isW(p) ? v : -v;
+    }
+    return s;
+  }
+  function capVal(mv, pos) {
+    var c = pos.board[mv.to];
+    return (c ? PVAL[c.toLowerCase()] : 0) + (mv.promo ? 800 : 0);
+  }
+  function search(pos, depth, alpha, beta) {
+    var moves = legalMoves(pos);
+    if (!moves.length) {
+      if (inCheck(pos.board, pos.turn)) return pos.turn === 'w' ? (-90000 - depth) : (90000 + depth);
+      return 0;
+    }
+    if (depth <= 0) return evalPos(pos);
+    moves.sort(function (a, b) { return capVal(b, pos) - capVal(a, pos); });
+    var i, np, sc;
+    if (pos.turn === 'w') {
+      var best = -Infinity;
+      for (i = 0; i < moves.length; i++) {
+        np = applyMove(pos, moves[i]);
+        sc = search(np, depth - 1, alpha, beta);
+        if (sc > best) best = sc;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    var best2 = Infinity;
+    for (i = 0; i < moves.length; i++) {
+      np = applyMove(pos, moves[i]);
+      sc = search(np, depth - 1, alpha, beta);
+      if (sc < best2) best2 = sc;
+      if (best2 < beta) beta = best2;
+      if (alpha >= beta) break;
+    }
+    return best2;
+  }
+  function aiMove(pos, lv, rnd) {
+    var moves = legalMoves(pos);
+    if (!moves.length) return null;
+    if (lv === 0 && rnd() < 0.5) return moves[Math.floor(rnd() * moves.length)];
+    var depth = lv <= 1 ? 1 : (lv === 2 ? 2 : 3);
+    var scored = moves.map(function (mv) {
+      var np = applyMove(pos, mv);
+      var sc = search(np, depth - 1, -Infinity, Infinity); /* white-perspective; AI is black → minimize */
+      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv <= 1 ? 60 : (lv === 2 ? 20 : 0)) };
+    });
+    scored.sort(function (a, b) { return a.sc - b.sc; });
+    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 3))].mv;
+    if (lv === 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    return scored[0].mv;
+  }
+  function sqName(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
+
+  KP.logic = KP.logic || {};
+  KP.logic.chess = { initialPos: initialPos, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, genPseudo: genPseudo, isAttacked: isAttacked, evalPos: evalPos, aiMove: aiMove, sqName: sqName };
+
+  KP.register('chess', {
+    titleKey: 'g_chess',
+    stages: STAGES,
+    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
+    levelStages: [0, 1, 3, 5],
+    render: function (root, ctx) {
+      var st = STAGES[ctx.stage], lv = st.lv;
+      var rnd = KP.rng(3301 + ctx.stage * 53);
+      var pos = initialPos();
+      var over = false, busy = false, sel = -1, legal = [], lastMv = null;
+      var snaps = [];
+      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var holder = KP.h('div');
+      var board = KP.board({ cols: 8, rows: 8, cls: 'board--chess', onCell: onCell });
+      for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) board.cells[r][c].classList.add((r + c) % 2 === 0 ? 'is-light' : 'is-dark');
+      var ctrls = KP.h('div', { class: 'ctrls' }, [
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
+      ]);
+      root.appendChild(status);
+      root.appendChild(board.wrap);
+      root.appendChild(ctrls);
+      root.appendChild(holder);
+      paint(); statusText();
+
+      function paint() {
+        for (var i = 0; i < 64; i++) {
+          var cell = board.cells[i >> 3][i & 7];
+          KP.clear(cell);
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
+          var p = pos.board[i];
+          if (p) cell.appendChild(KP.h('span', { class: 'piece ' + (isW(p) ? 'piece--w' : 'piece--b'), text: GLYPH[p] }));
+        }
+        if (lastMv) {
+          board.cells[lastMv.from >> 3][lastMv.from & 7].classList.add('is-sel');
+          board.cells[lastMv.to >> 3][lastMv.to & 7].classList.add('is-sel');
+        }
+        if (sel >= 0) {
+          board.cells[sel >> 3][sel & 7].classList.add('is-sel');
+          for (var j = 0; j < legal.length; j++) {
+            var t = legal[j].to, cc = board.cells[t >> 3][t & 7];
+            if (pos.board[t] || legal[j].ep) cc.classList.add('is-cap'); else cc.classList.add('is-move');
+          }
+        }
+        var ks = kingSq(pos.board, pos.turn);
+        if (ks >= 0 && inCheck(pos.board, pos.turn)) board.cells[ks >> 3][ks & 7].classList.add('is-check');
+      }
+      function statusText(extra) {
+        if (over) { status.textContent = extra || ''; return; }
+        var s = KP.t('chessTurn', { lv: KP.t('lv' + lv) });
+        if (inCheck(pos.board, pos.turn)) s += ' · ' + KP.t('chessCheck');
+        status.textContent = s;
+      }
+      function onCell(r, c) {
+        if (over || busy || pos.turn !== 'w') return;
+        var sq = r * 8 + c, p = pos.board[sq];
+        if (sel >= 0) {
+          var mv = null;
+          for (var i = 0; i < legal.length; i++) if (legal[i].to === sq) { mv = legal[i]; if (legal[i].promo === 'Q') break; }
+          if (mv) { play(mv); return; }
+        }
+        if (p && isW(p)) {
+          sel = sq;
+          legal = legalMoves(pos).filter(function (m) { return m.from === sq; });
+          paint();
+        } else { sel = -1; legal = []; paint(); }
+      }
+      function play(mv) {
+        snaps.push({ pos: pos, lastMv: lastMv });
+        pos = applyMove(pos, mv);
+        lastMv = mv; sel = -1; legal = [];
+        paint();
+        var moves = legalMoves(pos);
+        if (!moves.length) {
+          if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
+          else endDraw(KP.t('chessStalemate'));
+          return;
+        }
+        busy = true; statusText(); status.textContent = KP.t('aiThinking');
+        setTimeout(function () {
+          var ai = aiMove(pos, lv, rnd);
+          busy = false;
+          if (!ai) { endGame(false); return; }
+          pos = applyMove(pos, ai); lastMv = ai;
+          paint();
+          var mv2 = legalMoves(pos);
+          if (!mv2.length) {
+            if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
+            else endDraw(KP.t('chessStalemate'));
+            return;
+          }
+          statusText();
+        }, 200);
+      }
+      function undo() {
+        if (busy || over || !snaps.length) return;
+        var s = snaps.pop();
+        pos = s.pos; lastMv = s.lastMv; sel = -1; legal = [];
+        paint(); statusText();
+      }
+      function endGame(whiteWon) {
+        over = true; busy = false;
+        paint(); statusText(whiteWon ? KP.t('chessWin') : KP.t('loseTitle'));
+        if (whiteWon) {
+          holder.appendChild(ctx.clearStage({ title: KP.t('chessWin'), sub: KP.t('chessWinSub', { lv: KP.t('lv' + lv) }), stars: '★★★' }));
+        } else {
+          holder.appendChild(KP.h('div', { class: 'result' }, [
+            KP.h('h3', { text: KP.t('loseTitle') }),
+            KP.h('p', { text: KP.t('chessLoseSub') }),
+            KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
+          ]));
+        }
+      }
+      function endDraw(msg) {
+        over = true; busy = false;
+        statusText(KP.t('drawTitle'));
+        holder.appendChild(KP.h('div', { class: 'result' }, [
+          KP.h('h3', { text: KP.t('drawTitle') }),
+          KP.h('p', { text: msg }),
+          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
+        ]));
+      }
+    }
+  });
+})();

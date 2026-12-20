@@ -3724,6 +3724,57 @@
     document.documentElement.classList.add("mz-reader", "mz-kind-" + kind);
   }
 
+  /* ---------- GAMEOK+ PWA 연동 훅 (2026-12-21) ----------
+     책 리더 화면을 넘길 때마다 document 에 'korenart:reader-turn' 이벤트를 보내고,
+     window.GameokPWA.bookView() 가 있으면 안전하게 호출한다(없으면 아무 것도 안 함).
+     → GAMEOK 놀이터 pwa.js(pwa.js 의 KP.pwa.bookView)는 이 호출을 화면 열람 횟수로 세어
+       6번째 열람에서 '앱으로 보시면 책 무료 열람권 3장' 안내를 1회 띄운다.
+     이미 설치됨/앱(standalone)으로 실행 중이면 아예 호출하지 않는다(미노출 유지).
+     ※ 옵셔널 체이닝(?.)은 구형 브라우저에서 이 파일 전체 파싱을 깨므로 쓰지 않는다. */
+  function initGameokReaderHook() {
+    if (C.page !== "read") return;
+    var installed = false;
+    try {
+      installed = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    } catch (e) {}
+    try { if (lsGet("knplay_installed_v1") === "1") installed = true; } catch (e) {}
+    if (installed) return;
+
+    var views = 0, lastKey = "";
+    function posKey() {
+      try {
+        if (window.__reader && window.__reader.state && typeof window.__reader.state.idx === "number") {
+          return "i" + window.__reader.state.idx;
+        }
+        var act = document.querySelector(".page.active");
+        if (act) {
+          var all = document.querySelectorAll(".page");
+          for (var i = 0; i < all.length; i++) if (all[i] === act) return "p" + i;
+        }
+        if (document.querySelector("#scroll figure, .ephead")) {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+          return "s" + Math.floor(y / Math.max(240, (window.innerHeight || 800) * 0.85));
+        }
+        var pos = document.getElementById("pos");
+        if (pos && pos.textContent) return "t" + pos.textContent.trim();
+      } catch (e) {}
+      return "";
+    }
+    function turn(key) {
+      if (!key || key === lastKey) return;
+      lastKey = key;
+      views += 1;
+      try {
+        document.dispatchEvent(new CustomEvent("korenart:reader-turn", { detail: { views: views, key: key } }));
+      } catch (e) {}
+      try {
+        if (window.GameokPWA && typeof window.GameokPWA.bookView === "function") window.GameokPWA.bookView();
+      } catch (e) {}
+    }
+    setTimeout(function () { try { turn(posKey() || "start"); } catch (e) {} }, 300);
+    setInterval(function () { try { turn(posKey()); } catch (e) {} }, 600);
+  }
+
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
@@ -3745,6 +3796,7 @@
       initGate();
       initFreeBookAds();
       mountPrint();
+      initGameokReaderHook();
       /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너도 즉시 갱신 */
       document.addEventListener("km:member", function () { try { syncLangSlots(); } catch (e) {} });
       /* member.js(defer) 초기화가 끝난 load 시점에 로그인 상태로 상단 배너 버튼 문구를 한 번 더 맞춘다 */

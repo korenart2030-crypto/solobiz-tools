@@ -1,0 +1,211 @@
+/* KORENART PLAY — Checkers (8×8, 캡처 필수·연속 점프·킹 승격) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP;
+  var STAGES = [{ lv: 0 }, { lv: 1 }, { lv: 1 }, { lv: 2 }, { lv: 2 }, { lv: 3 }];
+  var ALL4 = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+
+  function initBoard() {
+    var bd = new Array(64); for (var i = 0; i < 64; i++) bd[i] = 0;
+    for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
+      if ((r + c) % 2 !== 1) continue;
+      if (r < 3) bd[r * 8 + c] = -1;
+      else if (r > 4) bd[r * 8 + c] = 1;
+    }
+    return bd;
+  }
+  function capturesFrom(bd, sq, piece) {
+    var out = [], start = sq;
+    (function rec(b, s, p, caps, steps) {
+      var found = false, r = s >> 3, c = s & 7;
+      for (var d = 0; d < 4; d++) {
+        var mr = r + ALL4[d][0], mc = c + ALL4[d][1], tr = r + 2 * ALL4[d][0], tc = c + 2 * ALL4[d][1];
+        if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;
+        var mid = b[mr * 8 + mc], land = b[tr * 8 + tc];
+        if (!mid || Math.sign(mid) === Math.sign(p) || land !== 0) continue;
+        found = true;
+        var nb = b.slice(); nb[s] = 0; nb[mr * 8 + mc] = 0;
+        var np = p;
+        if (Math.abs(p) === 1 && ((p === 1 && tr === 0) || (p === -1 && tr === 7))) np = p * 2;
+        nb[tr * 8 + tc] = np;
+        rec(nb, tr * 8 + tc, np, caps.concat([mr * 8 + mc]), steps.concat([tr * 8 + tc]));
+      }
+      if (!found && steps.length) out.push({ from: start, to: s, caps: caps, steps: steps, board: b });
+    })(bd, sq, piece, [], []);
+    return out;
+  }
+  function genMoves(bd, side) {
+    var caps = [], simple = [], i, d;
+    for (i = 0; i < 64; i++) {
+      var p = bd[i]; if (!p || Math.sign(p) !== side) continue;
+      var cs = capturesFrom(bd, i, p);
+      for (d = 0; d < cs.length; d++) caps.push(cs[d]);
+    }
+    if (caps.length) return caps;
+    for (i = 0; i < 64; i++) {
+      var p2 = bd[i]; if (!p2 || Math.sign(p2) !== side) continue;
+      var r = i >> 3, c = i & 7, isK = Math.abs(p2) === 2;
+      var dirs = isK ? ALL4 : (side === 1 ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]]);
+      for (d = 0; d < dirs.length; d++) {
+        var rr = r + dirs[d][0], cc = c + dirs[d][1];
+        if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+        if (bd[rr * 8 + cc] !== 0) continue;
+        var nb = bd.slice(); nb[i] = 0; var np = p2;
+        if (Math.abs(p2) === 1 && ((p2 === 1 && rr === 0) || (p2 === -1 && rr === 7))) np = p2 * 2;
+        nb[rr * 8 + cc] = np;
+        simple.push({ from: i, to: rr * 8 + cc, caps: [], steps: [rr * 8 + cc], board: nb });
+      }
+    }
+    return simple;
+  }
+  function evalBoard(bd) {
+    var s = 0;
+    for (var i = 0; i < 64; i++) {
+      var p = bd[i]; if (!p) continue;
+      var r = i >> 3, c = i & 7, mid = (c >= 2 && c <= 5) ? 4 : 0;
+      if (p === 1) s += 100 + (6 - r) * 4 + mid;
+      else if (p === 2) s += 180;
+      else if (p === -1) s -= 100 + (r - 1) * 4 + mid;
+      else if (p === -2) s -= 180;
+    }
+    return s;
+  }
+  function search(bd, side, depth, alpha, beta) {
+    var moves = genMoves(bd, side);
+    if (!moves.length) return side === 1 ? (-99999 - depth) : (99999 + depth);
+    if (depth <= 0) return evalBoard(bd);
+    moves.sort(function (a, b) { return b.caps.length - a.caps.length; });
+    var i, sc;
+    if (side === 1) {
+      var best = -Infinity;
+      for (i = 0; i < moves.length; i++) {
+        sc = search(moves[i].board, -1, depth - 1, alpha, beta);
+        if (sc > best) best = sc;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    var best2 = Infinity;
+    for (i = 0; i < moves.length; i++) {
+      sc = search(moves[i].board, 1, depth - 1, alpha, beta);
+      if (sc < best2) best2 = sc;
+      if (best2 < beta) beta = best2;
+      if (alpha >= beta) break;
+    }
+    return best2;
+  }
+  function aiMove(bd, lv, rnd) {
+    var moves = genMoves(bd, -1);
+    if (!moves.length) return null;
+    if (lv === 0 && rnd() < 0.3) return moves[Math.floor(rnd() * moves.length)];
+    var depth = lv === 0 ? 1 : (lv === 1 ? 2 : (lv === 2 ? 4 : 5));
+    var scored = moves.map(function (mv) {
+      var sc = search(mv.board, 1, depth - 1, -Infinity, Infinity); /* red-perspective; AI minimizes */
+      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv === 0 ? 120 : (lv === 1 ? 30 : 8)) };
+    });
+    scored.sort(function (a, b) { return a.sc - b.sc; });
+    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    return scored[0].mv;
+  }
+
+  KP.logic = KP.logic || {};
+  KP.logic.checkers = { initBoard: initBoard, genMoves: genMoves, evalBoard: evalBoard, aiMove: aiMove, capturesFrom: capturesFrom };
+
+  KP.register('checkers', {
+    titleKey: 'g_checkers',
+    stages: STAGES,
+    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
+    levelStages: [0, 1, 3, 5],
+    render: function (root, ctx) {
+      var st = STAGES[ctx.stage], lv = st.lv;
+      var rnd = KP.rng(5501 + ctx.stage * 41);
+      var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [];
+      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var holder = KP.h('div');
+      var board = KP.board({ cols: 8, rows: 8, cls: 'board--checkers', onCell: onCell });
+      for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) board.cells[r][c].classList.add((r + c) % 2 === 0 ? 'is-light' : 'is-dark');
+      var ctrls = KP.h('div', { class: 'ctrls' }, [
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
+      ]);
+      root.appendChild(status);
+      root.appendChild(board.wrap);
+      root.appendChild(ctrls);
+      root.appendChild(holder);
+      paint(); statusText();
+
+      function paint() {
+        for (var i = 0; i < 64; i++) {
+          var cell = board.cells[i >> 3][i & 7];
+          KP.clear(cell);
+          cell.classList.remove('is-sel', 'is-move', 'is-cap');
+          var p = bd[i];
+          if (p) {
+            var cls = 'checker ' + (p > 0 ? 'checker--r' : 'checker--b') + (Math.abs(p) === 2 ? ' checker--king' : '');
+            cell.appendChild(KP.h('span', { class: cls }));
+          }
+        }
+        if (sel >= 0) {
+          var s = board.cells[sel >> 3][sel & 7];
+          if (s) s.classList.add('is-sel');
+          for (var j = 0; j < myMoves.length; j++) {
+            if (myMoves[j].from !== sel) continue;
+            var t = myMoves[j].to, cc = board.cells[t >> 3][t & 7];
+            cc.classList.add(myMoves[j].caps.length ? 'is-cap' : 'is-move');
+          }
+        }
+      }
+      function statusText(extra) {
+        if (over) { status.textContent = extra || ''; return; }
+        if (side === 1) status.textContent = KP.t('chkTurn', { lv: KP.t('lv' + lv) });
+        else status.textContent = KP.t('aiThinking');
+      }
+      function onCell(r, c) {
+        if (over || busy || side !== 1) return;
+        var sq = r * 8 + c, p = bd[sq];
+        if (sel >= 0) {
+          for (var i = 0; i < myMoves.length; i++) {
+            if (myMoves[i].from === sel && myMoves[i].to === sq) { play(myMoves[i]); return; }
+          }
+        }
+        if (p > 0) {
+          var all = genMoves(bd, 1);
+          var fromThis = all.filter(function (m) { return m.from === sq; });
+          if (!fromThis.length) {
+            if (all.length && all[0].caps.length) ctx.toast(KP.t('chkMustCapture'));
+            sel = -1; myMoves = [];
+          } else { sel = sq; myMoves = all; }
+          paint();
+        } else { sel = -1; myMoves = []; paint(); }
+      }
+      function play(mv) {
+        bd = mv.board; sel = -1; myMoves = [];
+        paint();
+        var opp = genMoves(bd, -1);
+        if (!opp.length) { winGame(); return; }
+        side = -1; busy = true; statusText();
+        setTimeout(function () {
+          var ai = aiMove(bd, lv, rnd);
+          busy = false;
+          if (!ai) { winGame(); return; }
+          bd = ai.board; paint();
+          var mine = genMoves(bd, 1);
+          if (!mine.length) { loseGame(); return; }
+          side = 1; statusText();
+        }, 220);
+      }
+      function winGame() {
+        over = true; busy = false; statusText(KP.t('chkWin'));
+        holder.appendChild(ctx.clearStage({ title: KP.t('chkWin'), sub: KP.t('chkWinSub', { lv: KP.t('lv' + lv) }), stars: '★★★' }));
+      }
+      function loseGame() {
+        over = true; busy = false; statusText(KP.t('loseTitle'));
+        holder.appendChild(KP.h('div', { class: 'result' }, [
+          KP.h('h3', { text: KP.t('loseTitle') }),
+          KP.h('p', { text: KP.t('chkLoseSub') }),
+          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
+        ]));
+      }
+    }
+  });
+})();

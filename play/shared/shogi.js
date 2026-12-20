@@ -1,0 +1,350 @@
+/* KORENART PLAY — ミニ将棋(5×5) · 本将棋(9×9) (급수별 AI · 成り·持ち駒打ち) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP;
+  var STAGES = [
+    { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 1 }, { w: 5, h: 5, lv: 2 },
+    { w: 9, h: 9, lv: 1 }, { w: 9, h: 9, lv: 2 }, { w: 9, h: 9, lv: 3 }
+  ];
+  var GLYPH = { 1: '歩', 2: '香', 3: '桂', 4: '銀', 5: '金', 6: '角', 7: '飛', 8: '玉', 9: 'と', 10: '杏', 11: '圭', 12: '全', 14: '馬', 15: '龍' };
+  var VAL = { 1: 1, 2: 3, 3: 4, 4: 6, 5: 7, 6: 9, 7: 11, 8: 1000, 9: 6, 10: 6, 11: 6, 12: 6, 14: 13, 15: 15 };
+  var BASE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 1, 10: 2, 11: 3, 12: 4, 14: 6, 15: 7 };
+  var PROMO = { 1: 9, 2: 10, 3: 11, 4: 12, 6: 14, 7: 15 };
+
+  function initState(w, h) {
+    var b = new Array(w * h); for (var i = 0; i < w * h; i++) b[i] = 0;
+    if (w === 5) {
+      /* 5×5 미니 장치: 양쪽 다 玉·金·飛·角·銀 + 歩 1개. 飛는 歩 뒤에 막혀 첫 수에 바로 잡히지 않게 배치 */
+      var g0 = [4, 6, 7, 5, 8], s0 = [8, 5, 7, 6, 4];
+      for (var c = 0; c < 5; c++) { b[0 * w + c] = -g0[c]; b[4 * w + c] = s0[c]; }
+      b[1 * w + 2] = -1; b[3 * w + 2] = 1;
+    } else {
+      var back = [2, 3, 4, 5, 8, 5, 4, 3, 2];
+      for (var c2 = 0; c2 < 9; c2++) { b[0 * w + c2] = -back[c2]; b[8 * w + c2] = back[c2]; }
+      b[1 * w + 1] = -7; b[1 * w + 7] = -6;
+      b[7 * w + 1] = 6; b[7 * w + 7] = 7;
+      for (var c3 = 0; c3 < 9; c3++) { b[2 * w + c3] = -1; b[6 * w + c3] = 1; }
+    }
+    return { board: b, hands: { '1': {}, '-1': {} }, side: 1 };
+  }
+  function zoneRows(h) { return h === 5 ? 1 : 3; }
+  function inZone(r, h, s) { var z = zoneRows(h); return s === 1 ? r < z : r >= h - z; }
+  function movesFor(board, w, h, r, c, code) {
+    var t = Math.abs(code), s = code > 0 ? 1 : -1, fwd = -s, out = [];
+    function add(rr, cc) {
+      if (rr < 0 || rr >= h || cc < 0 || cc >= w) return;
+      var q = board[rr * w + cc];
+      if (!q || (q > 0 ? 1 : -1) !== s) out.push(rr * w + cc);
+    }
+    function slide(dr, dc) {
+      var rr = r + dr, cc = c + dc;
+      while (rr >= 0 && rr < h && cc >= 0 && cc < w) {
+        var q = board[rr * w + cc];
+        if (!q) out.push(rr * w + cc);
+        else { if ((q > 0 ? 1 : -1) !== s) out.push(rr * w + cc); break; }
+        rr += dr; cc += dc;
+      }
+    }
+    function gold() {
+      add(r + fwd, c - 1); add(r + fwd, c); add(r + fwd, c + 1);
+      add(r, c - 1); add(r, c + 1); add(r - fwd, c);
+    }
+    if (t === 1) add(r + fwd, c);
+    else if (t === 2) { for (var k = 1; ; k++) { var rr = r + fwd * k; if (rr < 0 || rr >= h) break; var q = board[rr * w + c]; if (!q) out.push(rr * w + c); else { if ((q > 0 ? 1 : -1) !== s) out.push(rr * w + c); break; } } }
+    else if (t === 3) { add(r + 2 * fwd, c - 1); add(r + 2 * fwd, c + 1); }
+    else if (t === 4) { add(r + fwd, c - 1); add(r + fwd, c); add(r + fwd, c + 1); add(r - fwd, c - 1); add(r - fwd, c + 1); }
+    else if (t === 5) gold();
+    else if (t === 6) { slide(-1, -1); slide(-1, 1); slide(1, -1); slide(1, 1); }
+    else if (t === 7) { slide(-1, 0); slide(1, 0); slide(0, -1); slide(0, 1); }
+    else if (t === 8) { add(r - 1, c - 1); add(r - 1, c); add(r - 1, c + 1); add(r, c - 1); add(r, c + 1); add(r + 1, c - 1); add(r + 1, c); add(r + 1, c + 1); }
+    else if (t === 9 || t === 10 || t === 11 || t === 12) gold();
+    else if (t === 14) { slide(-1, -1); slide(-1, 1); slide(1, -1); slide(1, 1); add(r - 1, c); add(r + 1, c); add(r, c - 1); add(r, c + 1); }
+    else if (t === 15) { slide(-1, 0); slide(1, 0); slide(0, -1); slide(0, 1); add(r - 1, c - 1); add(r - 1, c + 1); add(r + 1, c - 1); add(r + 1, c + 1); }
+    return out;
+  }
+  function genMoves(state, w, h, side, includeDrop) {
+    var b = state.board, out = [], r, c;
+    for (var i = 0; i < w * h; i++) {
+      var code = b[i]; if (!code || (code > 0 ? 1 : -1) !== side) continue;
+      var t = Math.abs(code); r = Math.floor(i / w); c = i % w;
+      var ts = movesFor(b, w, h, r, c, code);
+      for (var j = 0; j < ts.length; j++) {
+        var to = ts[j], tr = Math.floor(to / w);
+        var canPromo = PROMO[t] && (inZone(r, h, side) || inZone(tr, h, side));
+        var forced = false;
+        if (t === 1 || t === 2) forced = (side === 1 ? tr === 0 : tr === h - 1);
+        if (t === 3) forced = (side === 1 ? tr <= 1 : tr >= h - 2);
+        if (canPromo) {
+          out.push({ from: i, to: to, promo: true });
+          if (!forced) out.push({ from: i, to: to, promo: false });
+        } else out.push({ from: i, to: to, promo: false });
+      }
+    }
+    if (includeDrop) {
+      var hand = state.hands[String(side)] || {};
+      var need = Object.keys(hand).map(Number).filter(function (t) { return hand[t] > 0; });
+      if (need.length) {
+        var filePawn = {};
+        for (var i2 = 0; i2 < w * h; i2++) {
+          var cd = b[i2];
+          if (cd === side * 1) { var cc = i2 % w; filePawn[cc] = 1; }
+        }
+        for (var i3 = 0; i3 < w * h; i3++) {
+          if (b[i3]) continue;
+          var rr = Math.floor(i3 / w), cc2 = i3 % w;
+          for (var k = 0; k < need.length; k++) {
+            var pt = need[k];
+            if (pt === 1) { if (filePawn[cc2]) continue; if ((side === 1 && rr === 0) || (side === -1 && rr === h - 1)) continue; }
+            if (pt === 2) { if ((side === 1 && rr === 0) || (side === -1 && rr === h - 1)) continue; }
+            if (pt === 3) { if (side === 1 ? rr <= 1 : rr >= h - 2) continue; }
+            out.push({ drop: pt, to: i3 });
+          }
+        }
+      }
+    }
+    return out;
+  }
+  function applyMove(state, mv, w, h) {
+    var b = state.board.slice();
+    var hands = { '1': Object.assign({}, state.hands['1']), '-1': Object.assign({}, state.hands['-1']) };
+    var s = state.side;
+    if (mv.drop) {
+      b[mv.to] = s * mv.drop;
+      hands[String(s)][mv.drop]--;
+    } else {
+      var code = b[mv.from]; b[mv.from] = 0;
+      var cap = b[mv.to];
+      if (cap) { var bt = BASE[Math.abs(cap)]; hands[String(s)][bt] = (hands[String(s)][bt] || 0) + 1; }
+      var t = Math.abs(code);
+      if (mv.promo && PROMO[t]) t = PROMO[t];
+      b[mv.to] = s * t;
+    }
+    return { board: b, hands: hands, side: -s };
+  }
+  function kingSq(board, side) {
+    var k = side * 8;
+    for (var i = 0; i < board.length; i++) if (board[i] === k) return i;
+    return -1;
+  }
+  function isAttacked(state, w, h, sq, bySide) {
+    var b = state.board, r = Math.floor(sq / w), c = sq % w;
+    for (var i = 0; i < b.length; i++) {
+      var code = b[i]; if (!code || (code > 0 ? 1 : -1) !== bySide) continue;
+      var ts = movesFor(b, w, h, Math.floor(i / w), i % w, code);
+      if (ts.indexOf(sq) >= 0) return true;
+    }
+    return false;
+  }
+  function inCheck(state, w, h, side) {
+    var ks = kingSq(state.board, side);
+    if (ks < 0) return false;
+    return isAttacked(state, w, h, ks, -side);
+  }
+  function legalMoves(state, w, h, side) {
+    var ms = genMoves(state, w, h, side, true), out = [];
+    for (var i = 0; i < ms.length; i++) {
+      var ns = applyMove(state, ms[i], w, h);
+      if (!inCheck(ns, w, h, side)) out.push(ms[i]);
+    }
+    return out;
+  }
+  function evalState(state) {
+    var s = 0, b = state.board;
+    for (var i = 0; i < b.length; i++) {
+      var code = b[i]; if (!code) continue;
+      var v = VAL[Math.abs(code)];
+      s += code > 0 ? v : -v;
+    }
+    var hs = state.hands['1'], hg = state.hands['-1'], k;
+    for (k in hs) s += (VAL[k] || 0) * 0.9 * hs[k];
+    for (k in hg) s -= (VAL[k] || 0) * 0.9 * hg[k];
+    return s;
+  }
+  function hasKing(board, side) { return kingSq(board, side) >= 0; }
+  function search(state, w, h, depth, alpha, beta) {
+    var side = state.side;
+    if (!hasKing(state.board, side)) return side === 1 ? -90000 - depth : 90000 + depth;
+    if (depth <= 0) return evalState(state);
+    var ms = genMoves(state, w, h, side, true);
+    if (!ms.length) return side === 1 ? -90000 - depth : 90000 + depth;
+    ms.sort(function (a, b) {
+      var ca = a.drop ? 0 : (state.board[a.to] ? VAL[Math.abs(state.board[a.to])] : 0);
+      var cb = b.drop ? 0 : (state.board[b.to] ? VAL[Math.abs(state.board[b.to])] : 0);
+      return cb - ca;
+    });
+    var i, ns, sc;
+    if (side === 1) {
+      var best = -Infinity;
+      for (i = 0; i < ms.length; i++) {
+        ns = applyMove(state, ms[i], w, h);
+        if (ns.board[ns.board.length - 1] === undefined) { /* noop */ }
+        sc = search(ns, w, h, depth - 1, alpha, beta);
+        if (sc > best) best = sc;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+    var best2 = Infinity;
+    for (i = 0; i < ms.length; i++) {
+      ns = applyMove(state, ms[i], w, h);
+      sc = search(ns, w, h, depth - 1, alpha, beta);
+      if (sc < best2) best2 = sc;
+      if (best2 < beta) beta = best2;
+      if (alpha >= beta) break;
+    }
+    return best2;
+  }
+  function aiMove(state, w, h, lv, rnd) {
+    var ms = legalMoves(state, w, h, -1);
+    if (!ms.length) return null;
+    if (lv === 0 && rnd() < 0.45) return ms[Math.floor(rnd() * ms.length)];
+    var depth = lv <= 1 ? 1 : 2;
+    var scored = ms.map(function (mv) {
+      var ns = applyMove(state, mv, w, h);
+      var sc = search(ns, w, h, depth, -Infinity, Infinity); /* sente perspective → AI minimizes */
+      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv === 0 ? 18 : (lv === 1 ? 6 : 1.5)) };
+    });
+    scored.sort(function (a, b) { return a.sc - b.sc; });
+    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 3))].mv;
+    if (lv === 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    return scored[0].mv;
+  }
+
+  KP.logic = KP.logic || {};
+  KP.logic.shogi = { initState: initState, genMoves: genMoves, applyMove: applyMove, legalMoves: legalMoves, inCheck: inCheck, aiMove: aiMove, evalState: evalState };
+
+  KP.register('shogi', {
+    titleKey: 'g_shogi',
+    stages: STAGES,
+    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
+    levelStages: [0, 1, 2, 5],
+    render: function (root, ctx) {
+      var st = STAGES[ctx.stage], w = st.w, h = st.h, lv = st.lv;
+      var rnd = KP.rng(8201 + ctx.stage * 59);
+      var state = initState(w, h);
+      var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastTo = -1;
+      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var holder = KP.h('div');
+      var handRow = KP.h('div', { class: 'selrow', id: 'shogi-hand' });
+      var promoBox = KP.h('div', { class: 'controlrow' });
+      var board = KP.board({ cols: w, rows: h, cls: 'board--shogi', onCell: onCell });
+      if (w === 5) board.el.classList.add('board--mini');
+      var ctrls = KP.h('div', { class: 'ctrls' }, [
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
+      ]);
+      root.appendChild(status);
+      root.appendChild(handRow);
+      root.appendChild(board.wrap);
+      root.appendChild(promoBox);
+      root.appendChild(ctrls);
+      root.appendChild(holder);
+      paint(); statusText();
+
+      function paintHands() {
+        KP.clear(handRow);
+        var my = state.hands['1'], op = state.hands['-1'];
+        var opTxt = Object.keys(op).filter(function (k) { return op[k] > 0; }).map(function (k) { return GLYPH[k] + '×' + op[k]; }).join(' ');
+        handRow.appendChild(KP.h('span', { class: 'selrow__label', text: KP.t('shogiEnemyHand') + ' ' + (opTxt || '—') }));
+        var mine = Object.keys(my).filter(function (k) { return my[k] > 0; });
+        if (mine.length) {
+          handRow.appendChild(KP.h('span', { class: 'selrow__label', text: KP.t('shogiMyHand') }));
+          mine.forEach(function (k) {
+            var b = KP.h('button', { class: 'chip' + (selDrop === Number(k) ? ' is-on' : ''), type: 'button', 'data-drop': k }, GLYPH[k] + '×' + my[k]);
+            b.addEventListener('click', function () {
+              if (over || busy || state.side !== 1) return;
+              selDrop = (selDrop === Number(k)) ? 0 : Number(k); sel = -1;
+              legal = selDrop ? legalMoves(state, w, h, 1).filter(function (m) { return m.drop === selDrop; }) : [];
+              paint();
+            });
+            handRow.appendChild(b);
+          });
+        }
+      }
+      function paint() {
+        for (var i = 0; i < w * h; i++) {
+          var cell = board.cells[Math.floor(i / w)][i % w];
+          KP.clear(cell);
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last');
+          var code = state.board[i];
+          if (code) {
+            cell.appendChild(KP.h('span', { class: 'spiece ' + (code > 0 ? 'spiece--s' : 'spiece--g'), text: GLYPH[Math.abs(code)] }));
+          }
+        }
+        if (lastTo >= 0) board.cells[Math.floor(lastTo / w)][lastTo % w].classList.add('is-last');
+        if (sel >= 0) board.cells[Math.floor(sel / w)][sel % w].classList.add('is-sel');
+        for (var j = 0; j < legal.length; j++) {
+          var to = legal[j].to, cc = board.cells[Math.floor(to / w)][to % w];
+          if (state.board[to]) cc.classList.add('is-cap'); else cc.classList.add('is-move');
+        }
+        paintHands();
+      }
+      function statusText(extra) {
+        if (over) { status.textContent = extra || ''; return; }
+        if (state.side === 1) {
+          var s = KP.t('shogiTurn', { w: w + '×' + h, lv: KP.t('lv' + lv) });
+          if (inCheck(state, w, h, 1)) s += ' · ' + KP.t('shogiCheck');
+          status.textContent = s;
+        } else status.textContent = KP.t('aiThinking');
+      }
+      function onCell(r, c) {
+        if (over || busy || state.side !== 1) return;
+        var sq = r * w + c;
+        if (selDrop) {
+          for (var i = 0; i < legal.length; i++) if (legal[i].to === sq && legal[i].drop === selDrop) { play(legal[i]); return; }
+          selDrop = 0; legal = []; paint(); return;
+        }
+        if (sel >= 0) {
+          var cands = legal.filter(function (m) { return m.to === sq; });
+          if (cands.length === 1) { play(cands[0]); return; }
+          if (cands.length === 2) { askPromo(cands); return; }
+        }
+        var code = state.board[sq];
+        if (code > 0) {
+          sel = sq;
+          legal = legalMoves(state, w, h, 1).filter(function (m) { return m.from === sq; });
+          paint();
+        } else { sel = -1; legal = []; paint(); }
+      }
+      function askPromo(cands) {
+        KP.clear(promoBox);
+        var pr = cands.filter(function (m) { return m.promo; })[0];
+        var pl = cands.filter(function (m) { return !m.promo; })[0];
+        promoBox.appendChild(KP.h('button', { class: 'btn btn--primary btn--sm', type: 'button', 'data-kn-promo': '1', onclick: function () { KP.clear(promoBox); play(pr); } }, KP.t('shogiPromote')));
+        promoBox.appendChild(KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-kn-nopromo': '1', onclick: function () { KP.clear(promoBox); play(pl); } }, KP.t('shogiNoPromote')));
+      }
+      function play(mv) {
+        KP.clear(promoBox);
+        state = applyMove(state, mv, w, h);
+        lastTo = mv.to; sel = -1; selDrop = 0; legal = [];
+        paint();
+        if (!hasKing(state.board, -1)) { winGame(); return; }
+        var opLegal = legalMoves(state, w, h, -1);
+        if (!opLegal.length) { winGame(); return; }
+        busy = true; statusText();
+        setTimeout(function () {
+          var ai = aiMove(state, w, h, lv, rnd);
+          busy = false;
+          if (!ai) { winGame(); return; }
+          state = applyMove(state, ai, w, h);
+          lastTo = ai.to; paint();
+          if (!hasKing(state.board, 1)) { loseGame(); return; }
+          if (!legalMoves(state, w, h, 1).length) { loseGame(); return; }
+          statusText();
+        }, 220);
+      }
+      function winGame() {
+        over = true; busy = false; statusText(KP.t('shogiWin'));
+        holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: KP.t('lv' + lv) }), stars: '★★★' }));
+      }
+      function loseGame() {
+        over = true; busy = false; statusText(KP.t('loseTitle'));
+        holder.appendChild(KP.h('div', { class: 'result' }, [
+          KP.h('h3', { text: KP.t('loseTitle') }),
+          KP.h('p', { text: KP.t('shogiLoseSub') }),
+          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
+        ]));
+      }
+    }
+  });
+})();
