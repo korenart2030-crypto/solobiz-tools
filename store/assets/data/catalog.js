@@ -9556,10 +9556,10 @@ window.STORE = {
     "cn": "餐廳意麵、牛排、醬汁三大原理"
    },
    "sub": {
-    "kr": "약 48쪽 (42화면) · 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
-    "en": "Approx. 48 pages (42 screens) · Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
-    "jp": "約48ページ (42画面) · 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
-    "cn": "約48頁 (42畫面) · 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理"
+    "kr": "약 114쪽 (60화면) · 도표·도해 239개 · 저장형 체크리스트 61박스(302항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
+    "en": "Approx. 114 pages (60 screens) · 239 SVG figures · 61 saved checklists (302 items) · 32 calculator cards · 61 key cards · 60-link contents · Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
+    "jp": "約114ページ (60画面) · 図解239点 · 保存チェックリスト61ボックス（302項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
+    "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理"
    },
    "hook": {
     "kr": "열, 유화, 농도. 이 셋을 알면 레시피를 외우지 않아도 된다.",
@@ -9729,10 +9729,10 @@ window.STORE = {
     "cn": "餐廳意麵、牛排、醬汁三大原理 | 義大利麵 · 西餐"
    },
    "seoDesc": {
-    "kr": "열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
-    "en": "Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. SoloBiz Tools.",
-    "jp": "熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. SoloBiz Tools.",
-    "cn": "熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. SoloBiz Tools."
+    "kr": "약 114쪽 (60화면) · 도표·도해 239개 · 저장형 체크리스트 61박스(302항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
+    "en": "Approx. 114 pages (60 screens) · 239 SVG figures · 61 saved checklists (302 items) · 32 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. SoloBiz Tools.",
+    "jp": "約114ページ (60画面) · 図解239点 · 保存チェックリスト61ボックス（302項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. SoloBiz Tools.",
+    "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-western-kr-card.webp",
@@ -12995,10 +12995,10 @@ window.STORE = {
     "cn": "AI 辦公自動化·Excel 自動化 12 個工作流"
    },
    "sub": {
-    "kr": "약 32쪽 (32화면) · 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
-    "en": "Approx. 32 pages (32 screens) · Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow",
-    "jp": "約32ページ (32画面) · プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践",
-    "cn": "約32頁 (32畫面) · 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰"
+    "kr": "약 130쪽 (60화면) · 도표·도해 208개 · 저장형 체크리스트 63박스(396항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
+    "en": "Approx. 130 pages (60 screens) · 208 SVG figures · 63 saved checklists (396 items) · 51 calculator cards · 61 key cards · 60-link contents · Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow",
+    "jp": "約130ページ (60画面) · 図解208点 · 保存チェックリスト63ボックス（396項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践",
+    "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰"
    },
    "hook": {
     "kr": "이 책은 ‘무엇을 시킬까’가 아니라 ‘무엇이 나오면 끝인가’를 다룬다.",
@@ -13164,10 +13164,10 @@ window.STORE = {
     "cn": "AI 辦公自動化·Excel 自動化 12 個工作流 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. SoloBiz Tools.",
-    "en": "Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow — AI workflow · ChatGPT for work · automation. SoloBiz Tools.",
-    "jp": "プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "약 130쪽 (60화면) · 도표·도해 208개 · 저장형 체크리스트 63박스(396항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. SoloBiz Tools.",
+    "en": "Approx. 130 pages (60 screens) · 208 SVG figures · 63 saved checklists (396 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow — AI workflow · ChatGPT for work · automation. SoloBiz Tools.",
+    "jp": "約130ページ (60画面) · 図解208点 · 保存チェックリスト63ボックス（396項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
+    "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/ai-workflow-kr-card.webp",
@@ -16077,10 +16077,10 @@ window.STORE = {
     "cn": "零失敗家庭烘焙黃金配方25款"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피",
-    "en": "Approx. 35 pages (35 screens) · Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order",
-    "jp": "約35ページ (35画面) · なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ",
-    "cn": "約35頁 (35畫面) · 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方"
+    "kr": "약 310쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 59박스(343항목) · 계산·공식 카드 33개 · 핵심 카드 59개 · 전체 목차 60링크 · 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피",
+    "en": "Approx. 310 pages (60 screens) · 201 SVG figures · 59 saved checklists (343 items) · 33 calculator cards · 59 key cards · 60-link contents · Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order",
+    "jp": "約310ページ (60画面) · 図解201点 · 保存チェックリスト59ボックス（343項目） · 計算・公式カード33点 · 要点カード59枚 · 全体目次60リンク · なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ",
+    "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方"
    },
    "hook": {
     "kr": "왜 매번 퍼석하고 갈라질까. 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피.",
@@ -16255,10 +16255,10 @@ window.STORE = {
     "cn": "零失敗家庭烘焙黃金配方25款 | 餅乾配方 · 烘焙失敗原因"
    },
    "seoDesc": {
-    "kr": "왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. SoloBiz Tools.",
-    "en": "Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order — home baking recipes · cookie recipe · why did my cake fail. SoloBiz Tools.",
-    "jp": "なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ — お菓子 レシピ · クッキー 作り方 · ベイキング 失敗. SoloBiz Tools.",
-    "cn": "為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. SoloBiz Tools."
+    "kr": "약 310쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 59박스(343항목) · 계산·공식 카드 33개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. SoloBiz Tools.",
+    "en": "Approx. 310 pages (60 screens) · 201 SVG figures · 59 saved checklists (343 items) · 33 calculator cards · 59 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order — home baking recipes · cookie recipe · why did my cake fail. SoloBiz Tools.",
+    "jp": "約310ページ (60画面) · 図解201点 · 保存チェックリスト59ボックス（343項目） · 計算・公式カード33点 · 要点カード59枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ — お菓子 レシピ · クッキー 作り方 · ベイキング 失敗. SoloBiz Tools.",
+    "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/home-baking-25-kr-card.webp",
@@ -16320,10 +16320,10 @@ window.STORE = {
     "cn": "夫妻與家人不吵架的24個說話方式"
    },
    "sub": {
-    "kr": "약 34쪽 (34화면) · 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례",
-    "en": "Approx. 34 pages (34 screens) · The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them",
-    "jp": "約34ページ (34画面) · 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例",
-    "cn": "約34頁 (34畫面) · 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例"
+    "kr": "약 132쪽 (60화면) · 도표·도해 283개 · 저장형 체크리스트 61박스(348항목) · 계산·공식 카드 31개 · 핵심 카드 61개 · 전체 목차 60링크 · 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례",
+    "en": "Approx. 132 pages (60 screens) · 283 SVG figures · 61 saved checklists (348 items) · 31 calculator cards · 61 key cards · 60-link contents · The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them",
+    "jp": "約132ページ (60画面) · 図解283点 · 保存チェックリスト61ボックス（348項目） · 計算・公式カード31点 · 要点カード61枚 · 全体目次60リンク · 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例",
+    "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例"
    },
    "hook": {
     "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다. 그대로 쓰는 문장 24개와 실패 사례.",
@@ -16497,10 +16497,10 @@ window.STORE = {
     "cn": "夫妻與家人不吵架的24個說話方式 | 夫妻溝通 · 家庭矛盾"
    },
    "seoDesc": {
-    "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례 — 부부 대화법 · 가족 갈등 해결 · 말다툼 줄이는 법. SoloBiz Tools.",
-    "en": "The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them — couples communication · family conflict · how to stop arguing. SoloBiz Tools.",
-    "jp": "同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例 — 夫婦 会話 · 家族 喧嘩 · 言い方 変える. SoloBiz Tools.",
-    "cn": "同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. SoloBiz Tools."
+    "kr": "약 132쪽 (60화면) · 도표·도해 283개 · 저장형 체크리스트 61박스(348항목) · 계산·공식 카드 31개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례 — 부부 대화법 · 가족 갈등 해결 · 말다툼 줄이는 법. SoloBiz Tools.",
+    "en": "Approx. 132 pages (60 screens) · 283 SVG figures · 61 saved checklists (348 items) · 31 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them — couples communication · family conflict · how to stop arguing. SoloBiz Tools.",
+    "jp": "約132ページ (60画面) · 図解283点 · 保存チェックリスト61ボックス（348項目） · 計算・公式カード31点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例 — 夫婦 会話 · 家族 喧嘩 · 言い方 変える. SoloBiz Tools.",
+    "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/family-talk-24-kr-card.webp",
@@ -16561,10 +16561,10 @@ window.STORE = {
     "cn": "工資分配設計：應急金、固定支出、養老自動扣款"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영",
-    "en": "Approx. 35 pages (35 screens) · Stop saving what is left and split what arrives — a five-account structure and twelve months of running it",
-    "jp": "約35ページ (35画面) · 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用",
-    "cn": "約35頁 (35畫面) · 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營"
+    "kr": "약 89쪽 (60화면) · 도표·도해 221개 · 저장형 체크리스트 56박스(340항목) · 계산·공식 카드 46개 · 핵심 카드 62개 · 전체 목차 60링크 · 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영",
+    "en": "Approx. 89 pages (60 screens) · 221 SVG figures · 56 saved checklists (340 items) · 46 calculator cards · 62 key cards · 60-link contents · Stop saving what is left and split what arrives — a five-account structure and twelve months of running it",
+    "jp": "約89ページ (60画面) · 図解221点 · 保存チェックリスト56ボックス（340項目） · 計算・公式カード46点 · 要点カード62枚 · 全体目次60リンク · 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用",
+    "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營"
    },
    "hook": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 쪼개 두는 구조를 만듭니다. 계좌 5개 설계.",
@@ -16740,10 +16740,10 @@ window.STORE = {
     "cn": "工資分配設計：應急金、固定支出、養老自動扣款 | 工資管理 · 自動儲蓄"
    },
    "seoDesc": {
-    "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. SoloBiz Tools.",
-    "en": "Stop saving what is left and split what arrives — a five-account structure and twelve months of running it — budget by paycheck · emergency fund · cut fixed costs. SoloBiz Tools.",
-    "jp": "残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用 — 給料 管理 · 生活防衛費 · 固定費 見直し. SoloBiz Tools.",
-    "cn": "不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. SoloBiz Tools."
+    "kr": "약 89쪽 (60화면) · 도표·도해 221개 · 저장형 체크리스트 56박스(340항목) · 계산·공식 카드 46개 · 핵심 카드 62개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. SoloBiz Tools.",
+    "en": "Approx. 89 pages (60 screens) · 221 SVG figures · 56 saved checklists (340 items) · 46 calculator cards · 62 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Stop saving what is left and split what arrives — a five-account structure and twelve months of running it — budget by paycheck · emergency fund · cut fixed costs. SoloBiz Tools.",
+    "jp": "約89ページ (60画面) · 図解221点 · 保存チェックリスト56ボックス（340項目） · 計算・公式カード46点 · 要点カード62枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用 — 給料 管理 · 生活防衛費 · 固定費 見直し. SoloBiz Tools.",
+    "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/salary-split-plan-kr-card.webp",
@@ -17288,10 +17288,10 @@ window.STORE = {
     "cn": "陪父母看病與照護實務指南"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지",
-    "en": "Approx. 35 pages (35 screens) · The first admission, the surgery, the long-term care application — documents, order, and the exact words to use",
-    "jp": "約35ページ (35画面) · はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで",
-    "cn": "約35頁 (35畫面) · 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好"
+    "kr": "약 130쪽 (60화면) · 도표·도해 214개 · 저장형 체크리스트 61박스(367항목) · 계산·공식 카드 36개 · 핵심 카드 60개 · 전체 목차 60링크 · 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지",
+    "en": "Approx. 130 pages (60 screens) · 214 SVG figures · 61 saved checklists (367 items) · 36 calculator cards · 60 key cards · 60-link contents · The first admission, the surgery, the long-term care application — documents, order, and the exact words to use",
+    "jp": "約130ページ (60画面) · 図解214点 · 保存チェックリスト61ボックス（367項目） · 計算・公式カード36点 · 要点カード60枚 · 全体目次60リンク · はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで",
+    "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好"
    },
    "hook": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로. 병원에서 바로 쓰는 대화 문장까지.",
@@ -17466,10 +17466,10 @@ window.STORE = {
     "cn": "陪父母看病與照護實務指南 | 長期護理保險 · 照護清單"
    },
    "seoDesc": {
-    "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. SoloBiz Tools.",
-    "en": "The first admission, the surgery, the long-term care application — documents, order, and the exact words to use — aging parent care · hospital companion · long term care insurance. SoloBiz Tools.",
-    "jp": "はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで — 親 入院 付き添い · 介護保険 申請 · 要介護認定. SoloBiz Tools.",
-    "cn": "第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. SoloBiz Tools."
+    "kr": "약 130쪽 (60화면) · 도표·도해 214개 · 저장형 체크리스트 61박스(367항목) · 계산·공식 카드 36개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. SoloBiz Tools.",
+    "en": "Approx. 130 pages (60 screens) · 214 SVG figures · 61 saved checklists (367 items) · 36 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The first admission, the surgery, the long-term care application — documents, order, and the exact words to use — aging parent care · hospital companion · long term care insurance. SoloBiz Tools.",
+    "jp": "約130ページ (60画面) · 図解214点 · 保存チェックリスト61ボックス（367項目） · 計算・公式カード36点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで — 親 入院 付き添い · 介護保険 申請 · 要介護認定. SoloBiz Tools.",
+    "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/eldercare-guide-kr-card.webp",
