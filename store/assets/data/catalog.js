@@ -6905,10 +6905,10 @@ window.STORE = {
     "cn": "一行字讓人行動 商務寫作 & 模板50"
    },
    "sub": {
-    "kr": "총 38쪽 · 요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
-    "en": "38 pages · 50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
-    "jp": "全38ページ · 依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
-    "cn": "共38頁 · 請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
+    "jp": "正式教材級 全60画面（計62画面） · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50"
    },
    "hook": {
     "kr": "이 책은 글을 잘 쓰는 법이 아니라, 일이 되게 쓰는 법이다.",
@@ -7076,10 +7076,10 @@ window.STORE = {
     "cn": "一行字讓人行動 商務寫作 & 模板50 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50 — 비즈니스 글쓰기 · 이메일 템플릿 · 보고 문장. SoloBiz Tools.",
-    "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes — business writing · email templates · chat scripts. SoloBiz Tools.",
-    "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50. 정식 교재급 60화면(총 62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 비즈니스 글쓰기 · 이메일 템플릿 · 보고 문장. SoloBiz Tools.",
+    "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes. Full 60-screen textbook edition (62 screens in all) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — business writing · email templates · chat scripts. SoloBiz Tools.",
+    "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50。正式教材級 全60画面（計62画面） · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50。正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/one-line-biz-kr-card.webp",
@@ -7379,10 +7379,10 @@ window.STORE = {
     "cn": "每天多出兩小時的實戰時間設計與專注力破解"
    },
    "sub": {
-    "kr": "총 64쪽 · 미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도",
-    "en": "64 pages · Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time",
-    "jp": "全64ページ · 先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図",
-    "cn": "共64頁 · 終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time",
+    "jp": "正式教材級 全60画面（計62画面） · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘덜 막히게’를 다룬다.",
@@ -7550,10 +7550,10 @@ window.STORE = {
     "cn": "每天多出兩小時的實戰時間設計與專注力破解 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도 — 시간 관리 · 집중력 높이는 법 · 미루는 습관. SoloBiz Tools.",
-    "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time — time management · beat procrastination · deep focus. SoloBiz Tools.",
-    "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도. 정식 교재급 60화면(총 62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 시간 관리 · 집중력 높이는 법 · 미루는 습관. SoloBiz Tools.",
+    "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time. Full 60-screen textbook edition (62 screens in all) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — time management · beat procrastination · deep focus. SoloBiz Tools.",
+    "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図。正式教材級 全60画面（計62画面） · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖。正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/two-hour-focus-kr-card.webp",
@@ -7614,10 +7614,10 @@ window.STORE = {
     "cn": "零廣告費做常客的生意心理學 25"
    },
    "sub": {
-    "kr": "총 42쪽 · 첫 방문을 단골로, 단골을 소개로 — 작은 가게와 1인 브랜드를 위한 25개의 장면",
-    "en": "42 pages · 25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans",
-    "jp": "全42ページ · 初回来店を常連に、常連を紹介に — 小さな店と一人ブランドのための25の場面",
-    "cn": "共42頁 · 把第一次變成常客，把常客變成介紹 — 小店與一人品牌的25個場景"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans",
+    "jp": "正式教材級 全60画面（計62画面） · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景"
    },
    "hook": {
     "kr": "이 책은 돈을 쓰는 법이 아니라, 이미 온 사람을 붙잡는 법에 대한 책이다.",
@@ -7785,10 +7785,10 @@ window.STORE = {
     "cn": "零廣告費做常客的生意心理學 25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 1인 브랜드를 위한 25개의 장면 — 단골 만들기 · 광고 없이 장사 · 리뷰 요청. SoloBiz Tools.",
-    "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans — repeat customers · no ads marketing · review request. SoloBiz Tools.",
-    "jp": "初回来店を常連に、常連を紹介に — 小さな店と一人ブランドのための25の場面 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "把第一次變成常客，把常客變成介紹 — 小店與一人品牌的25個場景 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면. 정식 교재급 60화면(총 62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 단골 만들기 · 광고 없이 장사 · 리뷰 요청. SoloBiz Tools.",
+    "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans. Full 60-screen textbook edition (62 screens in all) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — repeat customers · no ads marketing · review request. SoloBiz Tools.",
+    "jp": "初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面。正式教材級 全60画面（計62画面） · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景。正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/zero-ad-regulars-kr-card.webp",
