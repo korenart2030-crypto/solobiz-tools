@@ -132,7 +132,10 @@
 
     function tabsOf(card) {
       var s = card.getAttribute("data-tabs") || "";
-      return s ? s.split(/\s+/) : [];
+      var t = s ? s.split(/\s+/) : [];
+      /* 2026-12-20 — comic 과 book 이 절대 겹치지 않게(전자책 탭에 웹툰 혼입 방지) */
+      if (t.indexOf("comic") !== -1) t = t.filter(function (x) { return x !== "book"; });
+      return t;
     }
     function genresOf(card) {
       var s = card.getAttribute("data-comic-genre") || "";

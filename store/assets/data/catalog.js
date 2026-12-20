@@ -838,10 +838,10 @@ window.STORE = {
     "cn": "一人公司計算器·自由職業報價 5 件套"
    },
    "sub": {
-    "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
-    "en": "5 tools · Offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees.",
-    "jp": "スマホ・PCですぐ使えるツール5種。インストールも会員登録も不要、買い切りです。",
-    "cn": "5 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 17쪽 (5화면) · 판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.",
+    "en": "Approx. 17 pages (5 screens) · 5 tools · Offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees.",
+    "jp": "約17ページ (5画面) · スマホ・PCですぐ使えるツール5種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約17頁 (5畫面) · 5 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1060,10 +1060,10 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件）"
    },
    "sub": {
-    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
-    "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four tools that open on your phone and PC for freelancers and solo businesses.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지.",
+    "en": "Approx. 11 pages (4 screens) · Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four tools that open on your phone and PC for freelancers and solo businesses.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1281,10 +1281,10 @@ window.STORE = {
     "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄"
    },
    "sub": {
-    "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종.",
-    "en": "4 tools · Offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 17쪽 (4화면) · 월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종.",
+    "en": "Approx. 17 pages (4 screens) · 4 tools · Offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker.",
+    "jp": "約17ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約17頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1503,10 +1503,10 @@ window.STORE = {
     "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊"
    },
    "sub": {
-    "kr": "90일 스프린트를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄.",
-    "en": "Four tools that open on your phone and PC for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 90일 스프린트를 위한 스마트폰·PC로 바로 쓰는 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄.",
+    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1728,10 +1728,10 @@ window.STORE = {
     "cn": "電商·平臺利潤與 ROAS 計算器套裝"
    },
    "sub": {
-    "kr": "총 도구 4종 · 판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음.",
-    "en": "4 tools · Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 15쪽 (4화면) · 총 도구 4종 · 판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음.",
+    "en": "Approx. 15 pages (4 screens) · 4 tools · Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet.",
+    "jp": "約15ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約15頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -1951,10 +1951,10 @@ window.STORE = {
     "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件"
    },
    "sub": {
-    "kr": "총 도구 4종 · 매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서.",
-    "en": "4 tools · Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Opens in your browser, no account, no spreadsheet.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 15쪽 (4화면) · 총 도구 4종 · 매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서.",
+    "en": "Approx. 15 pages (4 screens) · 4 tools · Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Opens in your browser, no account, no spreadsheet.",
+    "jp": "約15ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約15頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2172,10 +2172,10 @@ window.STORE = {
     "cn": "創作者變現與內容日曆工具包"
    },
    "sub": {
-    "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 스마트폰·PC로 바로 쓰는 도구 네 개.",
-    "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four tools that open on your phone and PC for creators, YouTubers and newsletter writers.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 12쪽 (4화면) · 단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 스마트폰·PC로 바로 쓰는 도구 네 개.",
+    "en": "Approx. 12 pages (4 screens) · Rate calculator, content calendar, hook and script builder and revenue simulator: four tools that open on your phone and PC for creators, YouTubers and newsletter writers.",
+    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2394,10 +2394,10 @@ window.STORE = {
     "cn": "AI 提示詞工作臺（離線 4 件工具）"
    },
    "sub": {
-    "kr": "총 도구 4종 · 변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 스마트폰·PC로 바로 열기.",
-    "en": "4 tools · Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Opens in your browser.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 10쪽 (4화면) · 총 도구 4종 · 변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 스마트폰·PC로 바로 열기.",
+    "en": "Approx. 10 pages (4 screens) · 4 tools · Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Opens in your browser.",
+    "jp": "約10ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約10頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2615,10 +2615,10 @@ window.STORE = {
     "cn": "飲食·熱量·TDEE 與訓練記錄工具包"
    },
    "sub": {
-    "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 스마트폰·PC로 바로 쓰는 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
-    "en": "Four tools that open on your phone and PC for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 12쪽 (4화면) · 칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 스마트폰·PC로 바로 쓰는 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
+    "en": "Approx. 12 pages (4 screens) · Four tools that open on your phone and PC for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
+    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -2834,10 +2834,10 @@ window.STORE = {
     "cn": "智慧旅行行程·預算·AA 分帳與打包清單"
    },
    "sub": {
-    "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Four tools that open on your phone and PC: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 10쪽 (4화면) · 여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Approx. 10 pages (4 screens) · Four tools that open on your phone and PC: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault.",
+    "jp": "約10ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約10頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3053,10 +3053,10 @@ window.STORE = {
     "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績"
    },
    "sub": {
-    "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
-    "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 15쪽 (4화면) · 오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Approx. 15 pages (4 screens) · Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account.",
+    "jp": "約15ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約15頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3274,10 +3274,10 @@ window.STORE = {
     "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本"
    },
    "sub": {
-    "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
-    "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. Opens in your browser, no account.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 13쪽 (4화면) · 오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Approx. 13 pages (4 screens) · Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. Opens in your browser, no account.",
+    "jp": "約13ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約13頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3494,10 +3494,10 @@ window.STORE = {
     "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價"
    },
    "sub": {
-    "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
-    "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. Opens in your browser, no account.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 14쪽 (4화면) · 오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
+    "en": "Approx. 14 pages (4 screens) · Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. Opens in your browser, no account.",
+    "jp": "約14ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約14頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3714,10 +3714,10 @@ window.STORE = {
     "cn": "裝修·搬家管理工具包（離線 4 件）"
    },
    "sub": {
-    "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Four tools that open on your phone and PC: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -3936,10 +3936,10 @@ window.STORE = {
     "cn": "小團隊人事·薪資·考勤工具包"
    },
    "sub": {
-    "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Four tools that open on your phone and PC: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4159,10 +4159,10 @@ window.STORE = {
     "cn": "部落格·郵件通訊·SEO 內容規劃工具包"
    },
    "sub": {
-    "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Four tools that open on your phone and PC: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 10쪽 (4화면) · 키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Approx. 10 pages (4 screens) · Four tools that open on your phone and PC: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector.",
+    "jp": "約10ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約10頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4382,10 +4382,10 @@ window.STORE = {
     "cn": "影片·YouTube·播客製作工具包"
    },
    "sub": {
-    "kr": "영상 작업용 스마트폰·PC로 바로 쓰는 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기.",
-    "en": "Four tools that open on your phone and PC for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 12쪽 (4화면) · 영상 작업용 스마트폰·PC로 바로 쓰는 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기.",
+    "en": "Approx. 12 pages (4 screens) · Four tools that open on your phone and PC for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator.",
+    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4601,10 +4601,10 @@ window.STORE = {
     "cn": "課程·教練·工作坊運營工具包"
    },
    "sub": {
-    "kr": "수업 운영용 스마트폰·PC로 바로 쓰는 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출.",
-    "en": "Four tools that open on your phone and PC for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 12쪽 (4화면) · 수업 운영용 스마트폰·PC로 바로 쓰는 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출.",
+    "en": "Approx. 12 pages (4 screens) · Four tools that open on your phone and PC for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class.",
+    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -4820,10 +4820,10 @@ window.STORE = {
     "cn": "合同·租賃·憑證核查工具包"
    },
    "sub": {
-    "kr": "계약 점검용 스마트폰·PC로 바로 쓰는 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산.",
-    "en": "Four tools that open on your phone and PC for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 10쪽 (4화면) · 계약 점검용 스마트폰·PC로 바로 쓰는 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산.",
+    "en": "Approx. 10 pages (4 screens) · Four tools that open on your phone and PC for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator.",
+    "jp": "約10ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約10頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -5040,10 +5040,10 @@ window.STORE = {
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包"
    },
    "sub": {
-    "kr": "1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
-    "en": "Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
+    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -5260,10 +5260,10 @@ window.STORE = {
     "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包"
    },
    "sub": {
-    "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Four tools that open on your phone and PC: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
-    "jp": "スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 11쪽 (4화면) · 창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 스마트폰·PC로 바로 쓰는 도구 4종.",
+    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
+    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -5480,10 +5480,10 @@ window.STORE = {
     "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill",
-    "jp": "正式教材級 全60画面（計62画面） · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練"
+    "kr": "약 304쪽 (62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련",
+    "en": "Approx. 304 pages (62 screens) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill",
+    "jp": "約304ページ (62画面) · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング",
+    "cn": "約304頁 (62畫面) · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하기’가 아니라 ‘같은 말을 다르게 하기’를 다룬다.",
@@ -5720,10 +5720,10 @@ window.STORE = {
     "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 216개 · 저장형 체크리스트 65박스(341항목) · 계산·공식 카드 64개 · 핵심 카드 61개 · 전체 목차 60링크 · 프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 216 SVG figures · 65 saved checklists (341 items) · 64 calculator cards · 61 key cards · 60-link contents · Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses",
-    "jp": "正式教材級 全60画面（計62画面） · 図解216点 · 保存チェックリスト65ボックス（341項目） · 計算・公式カード64点 · 要点カード61枚 · 全体目次60リンク · フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 216 點 · 儲存型檢查表 65 盒（341 項） · 計算·公式卡 64 個 · 重點卡 61 張 · 完整目錄 60 連結 · 自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景"
+    "kr": "약 273쪽 (62화면) · 도표·도해 216개 · 저장형 체크리스트 65박스(341항목) · 계산·공식 카드 64개 · 핵심 카드 61개 · 전체 목차 60링크 · 프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면",
+    "en": "Approx. 273 pages (62 screens) · 216 SVG figures · 65 saved checklists (341 items) · 64 calculator cards · 61 key cards · 60-link contents · Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses",
+    "jp": "約273ページ (62画面) · 図解216点 · 保存チェックリスト65ボックス（341項目） · 計算・公式カード64点 · 要点カード61枚 · 全体目次60リンク · フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面",
+    "cn": "約273頁 (62畫面) · 圖解 216 點 · 儲存型檢查表 65 盒（341 項） · 計算·公式卡 64 個 · 重點卡 61 張 · 完整目錄 60 連結 · 自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景"
    },
    "hook": {
     "kr": "이 책은 싸우는 법이 아니라, 싸우지 않아도 되는 구조를 만드는 법이다.",
@@ -5957,10 +5957,10 @@ window.STORE = {
     "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you",
-    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術"
+    "kr": "약 287쪽 (62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술",
+    "en": "Approx. 287 pages (62 screens) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you",
+    "jp": "約287ページ (62画面) · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術",
+    "cn": "約287頁 (62畫面) · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術"
    },
    "hook": {
     "kr": "이 책은 ‘더 많이 일하기’가 아니라 ‘같은 일을 여러 번 팔기’를 다룬다.",
@@ -6192,10 +6192,10 @@ window.STORE = {
     "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
-    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60"
+    "kr": "약 273쪽 (62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
+    "en": "Approx. 273 pages (62 screens) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
+    "jp": "約273ページ (62画面) · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
+    "cn": "約273頁 (62畫面) · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하는 법’이 아니라 ‘확인하고 한 줄을 넣는 법’을 다룬다.",
@@ -6429,10 +6429,10 @@ window.STORE = {
     "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business",
-    "jp": "正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條"
+    "kr": "약 303쪽 (62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21",
+    "en": "Approx. 303 pages (62 screens) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business",
+    "jp": "約303ページ (62画面) · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21",
+    "cn": "約303頁 (62畫面) · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條"
    },
    "hook": {
     "kr": "이 책은 ‘열심히 하면 된다’는 말을 숫자로 바꾸는 책이다.",
@@ -6667,10 +6667,10 @@ window.STORE = {
     "cn": "錢漏掉的33個洞"
    },
    "sub": {
-    "kr": "총 56쪽 · 직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서",
-    "en": "56 pages · How Solopreneurs and Professionals Stop Losing Cash Every Month",
-    "jp": "全56ページ · 会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書",
-    "cn": "共56頁 · 上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書"
+    "kr": "약 239쪽 (58화면) · 직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서",
+    "en": "Approx. 239 pages (58 screens) · How Solopreneurs and Professionals Stop Losing Cash Every Month",
+    "jp": "約239ページ (58画面) · 会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書",
+    "cn": "約239頁 (58畫面) · 上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書"
    },
    "hook": {
     "kr": "이 책은 절약 예찬이 아니다. 새는 곳을 찾아 막는 구조에 대한 책이다.",
@@ -6905,10 +6905,10 @@ window.STORE = {
     "cn": "一行字讓人行動 商務寫作 & 模板50"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
-    "jp": "正式教材級 全60画面（計62画面） · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50"
+    "kr": "약 319쪽 (62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50",
+    "en": "Approx. 319 pages (62 screens) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes",
+    "jp": "約319ページ (62画面) · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50",
+    "cn": "約319頁 (62畫面) · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50"
    },
    "hook": {
     "kr": "이 책은 글을 잘 쓰는 법이 아니라, 일이 되게 쓰는 법이다.",
@@ -7140,10 +7140,10 @@ window.STORE = {
     "cn": "被要求降價時，微笑著守住價格的方法"
    },
    "sub": {
-    "kr": "총 66쪽 · 일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 도표·도해 367개 · 저장형 체크리스트 68박스(399항목) · 계산·공식 카드 66개 · 핵심 카드 67개 · 전체 목차 66링크",
-    "en": "66 pages · 25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — 367 SVG figures · 68 saved checklists (399 items) · 66 calculator cards · 66-link contents",
-    "jp": "全66ページ · 日常とビジネスの流れをひっくり返す実践心理交渉術25 — SVG図解367点 · 保存チェックリスト68ボックス（399項目） · 計算・公式カード66点 · 全66リンク目次",
-    "cn": "共66頁 · 顛覆日常與商業局勢的實戰心理談判術25 — SVG圖解 367 點 · 儲存型檢查表 68 盒（399 項） · 計算卡 66 個 · 全 66 連結目錄"
+    "kr": "약 417쪽 (68화면) · 일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 도표·도해 367개 · 저장형 체크리스트 68박스(399항목) · 계산·공식 카드 66개 · 핵심 카드 67개 · 전체 목차 66링크",
+    "en": "Approx. 417 pages (68 screens) · 25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — 367 SVG figures · 68 saved checklists (399 items) · 66 calculator cards · 66-link contents",
+    "jp": "約417ページ (68画面) · 日常とビジネスの流れをひっくり返す実践心理交渉術25 — SVG図解367点 · 保存チェックリスト68ボックス（399項目） · 計算・公式カード66点 · 全66リンク目次",
+    "cn": "約417頁 (68畫面) · 顛覆日常與商業局勢的實戰心理談判術25 — SVG圖解 367 點 · 儲存型檢查表 68 盒（399 項） · 計算卡 66 個 · 全 66 連結目錄"
    },
    "hook": {
     "kr": "이 책은 ‘센 사람’이 되는 법이 아니라, 같은 말을 다르게 하는 법을 다룬다.",
@@ -7379,10 +7379,10 @@ window.STORE = {
     "cn": "每天多出兩小時的實戰時間設計與專注力破解"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time",
-    "jp": "正式教材級 全60画面（計62画面） · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖"
+    "kr": "약 348쪽 (62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도",
+    "en": "Approx. 348 pages (62 screens) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time",
+    "jp": "約348ページ (62画面) · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図",
+    "cn": "約348頁 (62畫面) · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘덜 막히게’를 다룬다.",
@@ -7614,10 +7614,10 @@ window.STORE = {
     "cn": "零廣告費做常客的生意心理學 25"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans",
-    "jp": "正式教材級 全60画面（計62画面） · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景"
+    "kr": "약 312쪽 (62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면",
+    "en": "Approx. 312 pages (62 screens) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans",
+    "jp": "約312ページ (62画面) · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面",
+    "cn": "約312頁 (62畫面) · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景"
    },
    "hook": {
     "kr": "이 책은 돈을 쓰는 법이 아니라, 이미 온 사람을 붙잡는 법에 대한 책이다.",
@@ -7849,10 +7849,10 @@ window.STORE = {
     "cn": "零基礎也能一眼看懂：股票K線・成交量・主力痕跡實戰入門"
    },
    "sub": {
-    "kr": "총 83쪽 · 왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 도표 259개 · 체크리스트 78박스(407항목) · 그림이 먼저, 설명이 나중",
-    "en": "83 pages · 32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading",
-    "jp": "全83ページ · 口座を守るテクニカル分析 32",
-    "cn": "共83頁 · 守住帳戶的技術分析 32"
+    "kr": "약 274쪽 (85화면) · 왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 도표 259개 · 체크리스트 78박스(407항목) · 그림이 먼저, 설명이 나중",
+    "en": "Approx. 274 pages (85 screens) · 32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading",
+    "jp": "約274ページ (85画面) · 口座を守るテクニカル分析 32",
+    "cn": "約274頁 (85畫面) · 守住帳戶的技術分析 32"
    },
    "hook": {
     "kr": "예측을 위해서가 아니라, 지금 무슨 일이 일어났는지 알기 위해서다.",
@@ -8089,10 +8089,10 @@ window.STORE = {
     "cn": "穩住血糖峰值的餐桌、運動與數值流程"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management",
-    "jp": "正式教材級 全60画面（計62画面） · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計"
+    "kr": "약 302쪽 (62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계",
+    "en": "Approx. 302 pages (62 screens) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management",
+    "jp": "約302ページ (62画面) · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計",
+    "cn": "約302頁 (62畫面) · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計"
    },
    "hook": {
     "kr": "혈당 관리는 참는 일이 아니라 설계하는 일이다. 그 설계는 식탁·움직임·잠·약 네 기둥 위에 서고, 이 책은 그 네 기둥을 60화면에 담았다.",
@@ -8335,10 +8335,10 @@ window.STORE = {
     "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement",
-    "jp": "正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計"
+    "kr": "약 270쪽 (62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계",
+    "en": "Approx. 270 pages (62 screens) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement",
+    "jp": "約270ページ (62画面) · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計",
+    "cn": "約270頁 (62畫面) · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計"
    },
    "hook": {
     "kr": "한 번의 측정이 아니라 24시간의 반복이 혈압을 만든다. 이 책은 그 24시간을 60화면으로 풀어냈다.",
@@ -8581,10 +8581,10 @@ window.STORE = {
     "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
-    "jp": "正式教材級 全60画面（計62画面） · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計"
+    "kr": "약 277쪽 (62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계",
+    "en": "Approx. 277 pages (62 screens) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
+    "jp": "約277ページ (62画面) · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計",
+    "cn": "約277頁 (62畫面) · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計"
    },
    "hook": {
     "kr": "지질은 약속이 아니라 장보기와 조리에서 바뀐다. 이 책은 그 경로를 60화면으로 따라간다.",
@@ -8826,10 +8826,10 @@ window.STORE = {
     "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time",
-    "jp": "正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書"
+    "kr": "약 295쪽 (62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
+    "en": "Approx. 295 pages (62 screens) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time",
+    "jp": "約295ページ (62画面) · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
+    "cn": "約295頁 (62畫面) · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書"
    },
    "hook": {
     "kr": "노화는 멈출 수 없지만 속도는 바뀐다. 이 책은 그 속도를 만드는 네 가지를 다룬다.",
@@ -9072,10 +9072,10 @@ window.STORE = {
     "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
-    "jp": "正式教材級 全60画面（計62画面） · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道"
+    "kr": "약 326쪽 (62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다",
+    "en": "Approx. 326 pages (62 screens) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%",
+    "jp": "約326ページ (62画面) · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める",
+    "cn": "約326頁 (62畫面) · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道"
    },
    "hook": {
     "kr": "이 책은 ‘맛있게 하세요’라고 말하지 않는다. 몇 그램, 몇 도, 몇 분을 말한다.",
@@ -9314,10 +9314,10 @@ window.STORE = {
     "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則"
    },
    "sub": {
-    "kr": "총 43쪽 · 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
-    "en": "43 pages · 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
-    "jp": "全43ページ · 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
-    "cn": "共43頁 · 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則"
+    "kr": "약 49쪽 (45화면) · 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
+    "en": "Approx. 49 pages (45 screens) · 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
+    "jp": "約49ページ (45画面) · 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
+    "cn": "約49頁 (45畫面) · 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則"
    },
    "hook": {
     "kr": "업소의 15kW를 가정의 2kW로 흉내 내는 방법은 하나뿐이다. 온도와 양과 순서를 바꾸는 것.",
@@ -9556,10 +9556,10 @@ window.STORE = {
     "cn": "餐廳意麵、牛排、醬汁三大原理"
    },
    "sub": {
-    "kr": "총 40쪽 · 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
-    "en": "40 pages · Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
-    "jp": "全40ページ · 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
-    "cn": "共40頁 · 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理"
+    "kr": "약 48쪽 (42화면) · 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로",
+    "en": "Approx. 48 pages (42 screens) · Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux",
+    "jp": "約48ページ (42画面) · 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で",
+    "cn": "約48頁 (42畫面) · 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理"
    },
    "hook": {
     "kr": "열, 유화, 농도. 이 셋을 알면 레시피를 외우지 않아도 된다.",
@@ -9793,10 +9793,10 @@ window.STORE = {
     "cn": "在家環遊世界美食 — 日本、泰國、印度、墨西哥、義大利25選"
    },
    "sub": {
-    "kr": "총 43쪽 · 다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자",
-    "en": "43 pages · Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C",
-    "jp": "全43ページ · だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字",
-    "cn": "共43頁 · 高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字"
+    "kr": "약 50쪽 (45화면) · 다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자",
+    "en": "Approx. 50 pages (45 screens) · Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C",
+    "jp": "約50ページ (45画面) · だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字",
+    "cn": "約50頁 (45畫面) · 高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字"
    },
    "hook": {
     "kr": "다섯 나라의 식탁을, 집에서 살 수 있는 재료와 우리 집 화력으로 다시 계산했다.",
@@ -10040,10 +10040,10 @@ window.STORE = {
     "cn": "英語童話 三隻小豬 — 四語有聲繪本"
    },
    "sub": {
-    "kr": "총 10쪽 · 5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
-    "en": "10 pages · 5 voices · 9 scenes · 14-page printable picture book — in four languages",
-    "jp": "全10ページ · 5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共10頁 · 5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言"
+    "kr": "약 12쪽 (12화면) · 5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 12 pages (12 screens) · 5 voices · 9 scenes · 14-page printable picture book — in four languages",
+    "jp": "約12ページ (12画面) · 5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約12頁 (12畫面) · 5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "늑대가 문을 두드리는 소리, 아이가 웃음을 참지 못하는 가장 짧은 이야기.",
@@ -10290,10 +10290,10 @@ window.STORE = {
     "cn": "英語童話 小紅帽 — 四語有聲繪本"
    },
    "sub": {
-    "kr": "총 13쪽 · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "13 pages · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "全13ページ · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共13頁 · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "숲길, 빨간 망토, 그리고 할머니 집의 커다란 귀.",
@@ -10540,10 +10540,10 @@ window.STORE = {
     "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本"
    },
    "sub": {
-    "kr": "총 13쪽 · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "13 pages · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "全13ページ · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共13頁 · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "어두운 숲에 떨어뜨린 조약돌과 두 아이가 손을 잡는 소리.",
@@ -10790,10 +10790,10 @@ window.STORE = {
     "cn": "醜小鴨 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 13쪽 · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "13 pages · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "全13ページ · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共13頁 · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "‘나는 왜 다를까’ 묻는 아이에게 다름이 날개가 되는 순간.",
@@ -11033,10 +11033,10 @@ window.STORE = {
     "cn": "穿靴子的貓 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 13쪽 · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "13 pages · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "全13ページ · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共13頁 · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "장화 한 켤레로 왕까지 닿는 고양이의 꾀.",
@@ -11276,10 +11276,10 @@ window.STORE = {
     "cn": "不來梅的音樂家 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 13쪽 · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "13 pages · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "全13ページ · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共13頁 · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "쫓겨난 동물 넷이 노래를 시작한 밤.",
@@ -11519,10 +11519,10 @@ window.STORE = {
     "cn": "皇帝的新裝 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 14쪽 · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "14 pages · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "全14ページ · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共14頁 · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "보이지 않는 옷을 ‘보인다’고 말하는 순간 아이는 용기를 배웁니다.",
@@ -11762,10 +11762,10 @@ window.STORE = {
     "cn": "白雪公主 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 14쪽 · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "14 pages · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "全14ページ · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共14頁 · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "거울아 거울아, 목소리로 듣는 백설 공주.",
@@ -12005,10 +12005,10 @@ window.STORE = {
     "cn": "灰姑娘 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 15쪽 · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "15 pages · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
-    "jp": "全15ページ · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共15頁 · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
+    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
+    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "자정 종이 울리기 전, 아이가 쥐는 건 유리구두가 아니라 ‘나는 소중하다’는 감각.",
@@ -12248,10 +12248,10 @@ window.STORE = {
     "cn": "傑克與豆莖 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 15쪽 · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "15 pages · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
-    "jp": "全15ページ · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共15頁 · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
+    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
+    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "콩나무를 타고 올라간 아이의 두근거림을 그대로.",
@@ -12491,10 +12491,10 @@ window.STORE = {
     "cn": "拇指姑娘 · 四語分角色有聲童話"
    },
    "sub": {
-    "kr": "총 14쪽 · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "14 pages · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "全14ページ · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "共14頁 · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
    },
    "hook": {
     "kr": "손바닥만 한 아이가 세상만 한 용기를 냅니다.",
@@ -12734,10 +12734,10 @@ window.STORE = {
     "cn": "日常會話·旅行外語 四語有聲書 40"
    },
    "sub": {
-    "kr": "총 12쪽 · 마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어",
-    "en": "12 pages · Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages.",
-    "jp": "全12ページ · 文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。",
-    "cn": "共12頁 · 把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。"
+    "kr": "약 16쪽 (14화면) · 마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어",
+    "en": "Approx. 16 pages (14 screens) · Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages.",
+    "jp": "約16ページ (14画面) · 文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。",
+    "cn": "約16頁 (14畫面) · 把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。"
    },
    "hook": {
     "kr": "여행지에서, 병원에서, 전화로 예약할 때 — 문장 하나가 막혀서 일이 안 풀린 적이 있습니까. 이 책은 그 문장 40개를 네 언어로, 눈으로만이 아니라 귀로도 익히게 합니다.",
@@ -12995,10 +12995,10 @@ window.STORE = {
     "cn": "AI 辦公自動化·Excel 自動化 12 個工作流"
    },
    "sub": {
-    "kr": "총 30쪽 · 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
-    "en": "30 pages · Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow",
-    "jp": "全30ページ · プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践",
-    "cn": "共30頁 · 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰"
+    "kr": "약 32쪽 (32화면) · 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로",
+    "en": "Approx. 32 pages (32 screens) · Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow",
+    "jp": "約32ページ (32画面) · プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践",
+    "cn": "約32頁 (32畫面) · 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰"
    },
    "hook": {
     "kr": "이 책은 ‘무엇을 시킬까’가 아니라 ‘무엇이 나오면 끝인가’를 다룬다.",
@@ -13228,10 +13228,10 @@ window.STORE = {
     "cn": "頸·肩·腰 15分鐘重置"
    },
    "sub": {
-    "kr": "총 28쪽 · 하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정",
-    "en": "28 pages · Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure",
-    "jp": "全28ページ · 1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定",
-    "cn": "共28頁 · 一天三次五分鐘——切斷久坐的12個裝置與四周複測"
+    "kr": "약 30쪽 (30화면) · 하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정",
+    "en": "Approx. 30 pages (30 screens) · Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure",
+    "jp": "約30ページ (30画面) · 1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定",
+    "cn": "約30頁 (30畫面) · 一天三次五分鐘——切斷久坐的12個裝置與四周複測"
    },
    "hook": {
     "kr": "이 책은 ‘더 세게’가 아니라 ‘더 자주’를 다룬다.",
@@ -13461,10 +13461,10 @@ window.STORE = {
     "cn": "孩子學習習慣的12個設計"
    },
    "sub": {
-    "kr": "총 27쪽 · 감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계",
-    "en": "27 pages · Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15",
-    "jp": "全27ページ · 監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計",
-    "cn": "共27頁 · 不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計"
+    "kr": "약 29쪽 (29화면) · 감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계",
+    "en": "Approx. 29 pages (29 screens) · Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15",
+    "jp": "約29ページ (29画面) · 監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計",
+    "cn": "約29頁 (29畫面) · 不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計"
    },
    "hook": {
     "kr": "이 책은 ‘더 시키기’가 아니라 ‘덜 막히게’를 다룬다.",
@@ -13694,10 +13694,10 @@ window.STORE = {
     "cn": "40歲後的職業與資產重構"
    },
    "sub": {
-    "kr": "총 32쪽 · 마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장",
-    "en": "32 pages · The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters",
-    "jp": "全32ページ · 再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章",
-    "cn": "共32頁 · 既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章"
+    "kr": "약 34쪽 (34화면) · 마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장",
+    "en": "Approx. 34 pages (34 screens) · The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters",
+    "jp": "約34ページ (34画面) · 再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章",
+    "cn": "約34頁 (34畫面) · 既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘다시 계산하기’를 다룬다.",
@@ -13926,10 +13926,10 @@ window.STORE = {
     "cn": "召喚深睡的20分鐘夜間流程"
    },
    "sub": {
-    "kr": "총 29쪽 · 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋",
-    "en": "29 pages · Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset",
-    "jp": "全29ページ · 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット",
-    "cn": "共29頁 · 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置"
+    "kr": "약 31쪽 (31화면) · 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋",
+    "en": "Approx. 31 pages (31 screens) · Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset",
+    "jp": "約31ページ (31画面) · 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット",
+    "cn": "約31頁 (31畫面) · 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置"
    },
    "hook": {
     "kr": "이 책은 ‘더 노력해서 자기’가 아니라 ‘잠이 오는 순서 만들기’를 다룬다.",
@@ -14158,10 +14158,10 @@ window.STORE = {
     "cn": "腸道健康·飲食重置21天"
    },
    "sub": {
-    "kr": "총 31쪽 · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록",
-    "en": "31 pages · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump",
-    "jp": "全31ページ · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録",
-    "cn": "共31頁 · 改變便秘、腹脹和午後睏倦的一盤順序與21天記錄"
+    "kr": "약 33쪽 (33화면) · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록",
+    "en": "Approx. 33 pages (33 screens) · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump",
+    "jp": "約33ページ (33画面) · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録",
+    "cn": "約33頁 (33畫面) · 改變便秘、腹脹和午後睏倦的一盤順序與21天記錄"
    },
    "hook": {
     "kr": "이 책은 ‘좋은 음식 목록’이 아니라 ‘바꾸는 순서’를 다룬다.",
@@ -14392,10 +14392,10 @@ window.STORE = {
     "cn": "一人企業的短影片製作與變現30天"
    },
    "sub": {
-    "kr": "총 28쪽 · 혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화",
-    "en": "28 pages · The 30-video calendar and three-stage monetisation for filming and posting alone",
-    "jp": "全28ページ · ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化",
-    "cn": "共28頁 · 一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現"
+    "kr": "약 30쪽 (30화면) · 혼자 찍고 혼자 올려 문의를 만드는 30편 캘린더와 3단 수익화",
+    "en": "Approx. 30 pages (30 screens) · The 30-video calendar and three-stage monetisation for filming and posting alone",
+    "jp": "約30ページ (30画面) · ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化",
+    "cn": "約30頁 (30畫面) · 一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現"
    },
    "hook": {
     "kr": "이 책은 ‘잘 찍는 법’이 아니라 ‘30편을 끝내는 순서’를 다룬다.",
@@ -14623,10 +14623,10 @@ window.STORE = {
     "cn": "AI寫作月入過萬的30天流水線"
    },
    "sub": {
-    "kr": "총 32쪽 · 글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분",
-    "en": "32 pages · Sequence beats talent — from picking a topic to your first sale, 90 minutes a day",
-    "jp": "全32ページ · 才能より順番 — テーマ選びから初販売まで、1日90分",
-    "cn": "共32頁 · 靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘"
+    "kr": "약 34쪽 (34화면) · 글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분",
+    "en": "Approx. 34 pages (34 screens) · Sequence beats talent — from picking a topic to your first sale, 90 minutes a day",
+    "jp": "約34ページ (34画面) · 才能より順番 — テーマ選びから初販売まで、1日90分",
+    "cn": "約34頁 (34畫面) · 靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘"
    },
    "hook": {
     "kr": "글재주 없이도 'AI에게 시키는 순서'만 갖추면 원고가 상품이 됩니다.",
@@ -14864,10 +14864,10 @@ window.STORE = {
     "cn": "Excel與線上表格：30個真正省時間的函式與自動化"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · The half-day monthly report becomes three minutes — thirty formulas and the automations around them",
-    "jp": "正式教材級 全60画面（計62画面） · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 半日かかった集計が3分に — コピペで使える関数30と自動化の手順",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程"
+    "kr": "약 311쪽 (62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차",
+    "en": "Approx. 311 pages (62 screens) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · The half-day monthly report becomes three minutes — thirty formulas and the automations around them",
+    "jp": "約311ページ (62画面) · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 半日かかった集計が3分に — コピペで使える関数30と自動化の手順",
+    "cn": "約311頁 (62畫面) · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程"
    },
    "hook": {
     "kr": "매달 반나절 걸리던 집계를 3분으로. 복사해서 바로 쓰는 함수 30개와 자동화 절차.",
@@ -15106,10 +15106,10 @@ window.STORE = {
     "cn": "手機攝影與短影片修圖25例：從拍到發"
    },
    "sub": {
-    "kr": "총 24쪽 · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방",
-    "en": "24 pages · No camera, no studio — light, framing, colour, editing and upload in 25 fixes",
-    "jp": "全24ページ · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方",
-    "cn": "共24頁 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法"
+    "kr": "약 26쪽 (26화면) · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방",
+    "en": "Approx. 26 pages (26 screens) · No camera, no studio — light, framing, colour, editing and upload in 25 fixes",
+    "jp": "約26ページ (26画面) · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方",
+    "cn": "約26頁 (26畫面) · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法"
    },
    "hook": {
     "kr": "장비 없이, 폰 하나로. 카페·음식·사람·제품을 '팔리는 사진'으로 만드는 25가지 처방.",
@@ -15349,10 +15349,10 @@ window.STORE = {
     "cn": "看懂體檢報告：30分鐘讀懂血液指標"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · What each number means, what the reference range is, and when a value needs a doctor this week",
-    "jp": "正式教材級 全60画面（計62画面） · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 数字の意味、基準範囲、病院に行くべきサインを30分で",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院"
+    "kr": "약 300쪽 (62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호",
+    "en": "Approx. 300 pages (62 screens) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · What each number means, what the reference range is, and when a value needs a doctor this week",
+    "jp": "約300ページ (62画面) · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 数字の意味、基準範囲、病院に行くべきサインを30分で",
+    "cn": "約300頁 (62畫面) · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院"
    },
    "hook": {
     "kr": "결과표의 숫자가 무슨 말인지, 어디까지가 정상이고 언제 병원에 가야 하는지 30분에 정리합니다.",
@@ -15591,10 +15591,10 @@ window.STORE = {
     "cn": "慢性疲勞與倦怠21天重置"
    },
    "sub": {
-    "kr": "총 33쪽 · 잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일",
-    "en": "33 pages · Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days",
-    "jp": "全33ページ · 睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間",
-    "cn": "共33頁 · 睡再多也緩不過來 —— 21天，每天改一個恢復順序"
+    "kr": "약 35쪽 (35화면) · 잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일",
+    "en": "Approx. 35 pages (35 screens) · Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days",
+    "jp": "約35ページ (35画面) · 睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間",
+    "cn": "約35頁 (35畫面) · 睡再多也緩不過來 —— 21天，每天改一個恢復順序"
    },
    "hook": {
     "kr": "잠을 늘려도 안 풀리는 피로는 '회복 순서'가 틀어져 있습니다. 21일 동안 하루 하나씩.",
@@ -15834,10 +15834,10 @@ window.STORE = {
     "cn": "15分鐘備餐30套：從採購到裝盒"
    },
    "sub": {
-    "kr": "총 33쪽 · 일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트",
-    "en": "33 pages · Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you",
-    "jp": "全33ページ · 日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット",
-    "cn": "共33頁 · 週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做"
+    "kr": "약 35쪽 (35화면) · 일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트",
+    "en": "Approx. 35 pages (35 screens) · Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you",
+    "jp": "約35ページ (35画面) · 日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット",
+    "cn": "約35頁 (35畫面) · 週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做"
    },
    "hook": {
     "kr": "일요일 90분으로 평일 저녁 15분. 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트.",
@@ -16077,10 +16077,10 @@ window.STORE = {
     "cn": "零失敗家庭烘焙黃金配方25款"
    },
    "sub": {
-    "kr": "총 33쪽 · 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피",
-    "en": "33 pages · Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order",
-    "jp": "全33ページ · なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ",
-    "cn": "共33頁 · 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方"
+    "kr": "약 35쪽 (35화면) · 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피",
+    "en": "Approx. 35 pages (35 screens) · Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order",
+    "jp": "約35ページ (35画面) · なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ",
+    "cn": "約35頁 (35畫面) · 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方"
    },
    "hook": {
     "kr": "왜 매번 퍼석하고 갈라질까. 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피.",
@@ -16320,10 +16320,10 @@ window.STORE = {
     "cn": "夫妻與家人不吵架的24個說話方式"
    },
    "sub": {
-    "kr": "총 32쪽 · 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례",
-    "en": "32 pages · The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them",
-    "jp": "全32ページ · 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例",
-    "cn": "共32頁 · 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例"
+    "kr": "약 34쪽 (34화면) · 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례",
+    "en": "Approx. 34 pages (34 screens) · The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them",
+    "jp": "約34ページ (34画面) · 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例",
+    "cn": "約34頁 (34畫面) · 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例"
    },
    "hook": {
     "kr": "같은 말도 순서를 바꾸면 싸움이 되지 않습니다. 그대로 쓰는 문장 24개와 실패 사례.",
@@ -16561,10 +16561,10 @@ window.STORE = {
     "cn": "工資分配設計：應急金、固定支出、養老自動扣款"
    },
    "sub": {
-    "kr": "총 33쪽 · 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영",
-    "en": "33 pages · Stop saving what is left and split what arrives — a five-account structure and twelve months of running it",
-    "jp": "全33ページ · 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用",
-    "cn": "共33頁 · 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營"
+    "kr": "약 35쪽 (35화면) · 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영",
+    "en": "Approx. 35 pages (35 screens) · Stop saving what is left and split what arrives — a five-account structure and twelve months of running it",
+    "jp": "約35ページ (35画面) · 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用",
+    "cn": "約35頁 (35畫面) · 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營"
    },
    "hook": {
     "kr": "남는 돈을 모으는 게 아니라, 들어오는 순간 쪼개 두는 구조를 만듭니다. 계좌 5개 설계.",
@@ -16805,10 +16805,10 @@ window.STORE = {
     "cn": "新手ETF與分紅股定投入門25條"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words",
-    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清"
+    "kr": "약 291쪽 (62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의",
+    "en": "Approx. 291 pages (62 screens) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words",
+    "jp": "約291ページ (62画面) · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で",
+    "cn": "約291頁 (62畫面) · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清"
    },
    "hook": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 팔지 모르겠는 사람을 위한 25개 판단 기준. 투자 유의 문구 포함.",
@@ -17047,10 +17047,10 @@ window.STORE = {
     "cn": "Instagram與Threads粉絲從0到1萬的前30天"
    },
    "sub": {
-    "kr": "총 33쪽 · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개",
-    "en": "33 pages · No bought followers — just what to post, in which order, and how to read the numbers",
-    "jp": "全33ページ · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30",
-    "cn": "共33頁 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭"
+    "kr": "약 35쪽 (35화면) · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개",
+    "en": "Approx. 35 pages (35 screens) · No bought followers — just what to post, in which order, and how to read the numbers",
+    "jp": "約35ページ (35画面) · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30",
+    "cn": "約35頁 (35畫面) · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭"
    },
    "hook": {
     "kr": "팔로워를 사지 않고, 첫 30일에 무엇을 어떤 순서로 올릴지 정해 드립니다.",
@@ -17288,10 +17288,10 @@ window.STORE = {
     "cn": "陪父母看病與照護實務指南"
    },
    "sub": {
-    "kr": "총 33쪽 · 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지",
-    "en": "33 pages · The first admission, the surgery, the long-term care application — documents, order, and the exact words to use",
-    "jp": "全33ページ · はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで",
-    "cn": "共33頁 · 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好"
+    "kr": "약 35쪽 (35화면) · 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지",
+    "en": "Approx. 35 pages (35 screens) · The first admission, the surgery, the long-term care application — documents, order, and the exact words to use",
+    "jp": "約35ページ (35画面) · はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで",
+    "cn": "約35頁 (35畫面) · 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好"
    },
    "hook": {
     "kr": "처음 겪는 입원·수술·요양 신청을 서류부터 순서대로. 병원에서 바로 쓰는 대화 문장까지.",
@@ -17530,10 +17530,10 @@ window.STORE = {
     "cn": "咖啡店成本率·盈虧平衡計算工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
-    "en": "3 tools · From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes.",
-    "jp": "ツール3種 · 1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。",
-    "cn": "共3款工具 · 從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes.",
+    "jp": "約3ページ (3画面) · ツール3種 · 1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。"
    },
    "hook": {
     "kr": "메뉴 하나의 원가부터 하루 손익분기 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
@@ -17772,10 +17772,10 @@ window.STORE = {
     "cn": "面試與薪資談判模擬工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다.",
-    "en": "3 tools · Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate.",
-    "jp": "ツール3種 · 総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。",
-    "cn": "共3款工具 · 總包對比、回答自評、通勤時間價值——談判前先把數字理清。"
+    "kr": "약 7쪽 (3화면) · 총 도구 3종 · 총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate.",
+    "jp": "約7ページ (3画面) · ツール3種 · 総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。",
+    "cn": "約7頁 (3畫面) · 共3款工具 · 總包對比、回答自評、通勤時間價值——談判前先把數字理清。"
    },
    "hook": {
     "kr": "예상 질문 120개와 답변 골격, 연봉 숫자 계산까지 한 화면에서 연습합니다.",
@@ -18013,10 +18013,10 @@ window.STORE = {
     "cn": "寵物醫療費、疫苗與餵食管理工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다.",
-    "en": "3 tools · Enter the weight for a daily portion; enter the last vaccine date for the next one.",
-    "jp": "ツール3種 · 体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。",
-    "cn": "共3款工具 · 輸入體重就有每日餵食量，輸入上次接種日就有下次時間。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Enter the weight for a daily portion; enter the last vaccine date for the next one.",
+    "jp": "約3ページ (3画面) · ツール3種 · 体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 輸入體重就有每日餵食量，輸入上次接種日就有下次時間。"
    },
    "hook": {
     "kr": "접종일·심장사상충·급여량·병원비를 한 곳에. 몸무게만 넣으면 급여량이 나옵니다.",
@@ -18254,10 +18254,10 @@ window.STORE = {
     "cn": "訂閱費·固定支出 10 分鐘體檢工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.",
-    "en": "3 tools · Find the subscriptions you forgot, and see what a year of cancelling them returns.",
-    "jp": "ツール3種 · 忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。",
-    "cn": "共3款工具 · 找出被遺忘的訂閱，算出取消後一年能留下多少。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Find the subscriptions you forgot, and see what a year of cancelling them returns.",
+    "jp": "約3ページ (3画面) · ツール3種 · 忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 找出被遺忘的訂閱，算出取消後一年能留下多少。"
    },
    "hook": {
     "kr": "새는 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산해 보여 줍니다.",
@@ -18498,10 +18498,10 @@ window.STORE = {
     "cn": "番茄鍾專注計時與周覆盤工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.",
-    "en": "3 tools · A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
-    "jp": "ツール3種 · 25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
-    "cn": "共3款工具 · 25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
+    "jp": "約3ページ (3画面) · ツール3種 · 25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
    },
    "hook": {
     "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 보입니다.",
@@ -18740,10 +18740,10 @@ window.STORE = {
     "cn": "卡路里、輕斷食與飲水記錄工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
-    "en": "3 tools · Eating window, calories and water in three columns, and the fasting clock runs itself.",
-    "jp": "ツール3種 · 食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
-    "cn": "共3款工具 · 進食時間、卡路里、喝水量三欄，斷食時長自動算。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Eating window, calories and water in three columns, and the fasting clock runs itself.",
+    "jp": "約3ページ (3画面) · ツール3種 · 食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 進食時間、卡路里、喝水量三欄，斷食時長自動算。"
    },
    "hook": {
     "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
@@ -18982,10 +18982,10 @@ window.STORE = {
     "cn": "睡眠、咖啡因與每日狀態記錄工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.",
-    "en": "3 tools · Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number.",
-    "jp": "ツール3種 · 杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。",
-    "cn": "共3款工具 · 輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number.",
+    "jp": "約3ページ (3画面) · ツール3種 · 杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。"
    },
    "hook": {
     "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 그래프로 남습니다.",
@@ -19224,10 +19224,10 @@ window.STORE = {
     "cn": "每天10個單詞：英日漢閃卡工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
-    "en": "3 tools · Ten words a day across three languages, spaced repetition built in, five minutes flat.",
-    "jp": "ツール3種 · 1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。",
-    "cn": "共3款工具 · 每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Ten words a day across three languages, spaced repetition built in, five minutes flat.",
+    "jp": "約3ページ (3画面) · ツール3種 · 1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。"
    },
    "hook": {
     "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
@@ -19464,10 +19464,10 @@ window.STORE = {
     "cn": "二手交易定價、手續費與運費利潤工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서.",
-    "en": "3 tools · Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
-    "jp": "ツール3種 · 売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。",
-    "cn": "共3款工具 · 上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
+    "jp": "約3ページ (3画面) · ツール3種 · 売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。"
    },
    "hook": {
     "kr": "팔고 나서 남는 돈이 얼마인지 미리 계산합니다. 수수료·배송비·포장비까지.",
@@ -19707,10 +19707,10 @@ window.STORE = {
     "cn": "搬家準備清單、費用與時間表工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로.",
-    "en": "3 tools · From D-30 to moving day, in order, with the items that quietly cost money if you forget them.",
-    "jp": "ツール3種 · 30日前から当日まで。忘れるとお金がかかる項目だけを順番に。",
-    "cn": "共3款工具 · 從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · From D-30 to moving day, in order, with the items that quietly cost money if you forget them.",
+    "jp": "約3ページ (3画面) · ツール3種 · 30日前から当日まで。忘れるとお金がかかる項目だけを順番に。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。"
    },
    "hook": {
     "kr": "D-30부터 이사 당일까지, 빠뜨리면 돈 드는 항목만 모아 순서대로 정리했습니다.",
@@ -19948,10 +19948,10 @@ window.STORE = {
     "cn": "副業 3.3% 預扣稅·綜合所得稅退稅計算工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
-    "en": "3 tools · Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts.",
-    "jp": "ツール3種 · 副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。",
-    "cn": "共3款工具 · 副業收入、被代扣的稅、能退回來多少，提前算清楚。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts.",
+    "jp": "約3ページ (3画面) · ツール3種 · 副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 副業收入、被代扣的稅、能退回來多少，提前算清楚。"
    },
    "hook": {
     "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다.",
@@ -20191,10 +20191,10 @@ window.STORE = {
     "cn": "醫療險理賠與看病花費核對工具包"
    },
    "sub": {
-    "kr": "총 도구 3종 · 청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
-    "en": "3 tools · The documents, the deductible and the amount you should get back, worked out before you submit.",
-    "jp": "ツール3種 · 請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。",
-    "cn": "共3款工具 · 把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。"
+    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
+    "en": "Approx. 3 pages (3 screens) · 3 tools · The documents, the deductible and the amount you should get back, worked out before you submit.",
+    "jp": "約3ページ (3画面) · ツール3種 · 請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。",
+    "cn": "約3頁 (3畫面) · 共3款工具 · 把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。"
    },
    "hook": {
     "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다.",
@@ -20432,10 +20432,10 @@ window.STORE = {
     "cn": "【免費】固定支出·訂閱·隱性花費3分鐘診斷與省錢計算（兩個工具）"
    },
    "sub": {
-    "kr": "총 도구 2종 · 여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 스마트폰·PC에서 바로 열기, A4 실행표 포함.",
-    "en": "2 tools · Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Opens in your browser for phone and PC, with an A4 action sheet.",
-    "jp": "ツール2種 · 8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。スマホ・PCですぐ開ける、スマホ/PC両対応、A4実行表つき。",
-    "cn": "共2款工具 · 填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。"
+    "kr": "약 5쪽 (3화면) · 총 도구 2종 · 여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 스마트폰·PC에서 바로 열기, A4 실행표 포함.",
+    "en": "Approx. 5 pages (3 screens) · 2 tools · Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Opens in your browser for phone and PC, with an A4 action sheet.",
+    "jp": "約5ページ (3画面) · ツール2種 · 8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。スマホ・PCですぐ開ける、スマホ/PC両対応、A4実行表つき。",
+    "cn": "約5頁 (3畫面) · 共2款工具 · 填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。"
    },
    "hook": {
     "kr": "구독이 열 개를 넘는데 어디에 얼마를 내는지 답하지 못하겠습니까. 이 무료판은 여덟 줄을 받아 월·연 낭비액과 5년 기회비용을 계산하고, 무엇부터 해지할지 순서까지 정해 줍니다. 설치도 회원가입도 없습니다.",
@@ -20675,10 +20675,10 @@ window.STORE = {
     "cn": "【免費】複製即用的AI提示詞15選 — 讓工作時間減半"
    },
    "sub": {
-    "kr": "총 35쪽 · 이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + 전자책(EPUB).",
-    "en": "35 pages · Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + ebook (EPUB).",
-    "jp": "全35ページ · メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋電子書籍(EPUB)。",
-    "cn": "共35頁 · 郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋電子書(EPUB)。"
+    "kr": "약 37쪽 (37화면) · 이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + 전자책(EPUB).",
+    "en": "Approx. 37 pages (37 screens) · Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + ebook (EPUB).",
+    "jp": "約37ページ (37画面) · メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋電子書籍(EPUB)。",
+    "cn": "約37頁 (37畫面) · 郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋電子書(EPUB)。"
    },
    "hook": {
     "kr": "AI에게 무엇을 물어야 할지 몰라서 검색창만 열었다 닫은 적이 있습니까. 이 무료판은 실제 업무 장면에서 쓴 프롬프트 15개를 전문 그대로 싣고, 같은 요청을 어떻게 쓰면 결과가 달라지는지를 Before/After 표로 붙였습니다.",
@@ -20918,10 +20918,10 @@ window.STORE = {
     "cn": "【免費】血糖波動·飯後睏倦·睡眠疲勞 7天實戰重置"
    },
    "sub": {
-    "kr": "총 35쪽 · 먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + 전자책(EPUB).",
-    "en": "35 pages · Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + ebook (EPUB).",
-    "jp": "全35ページ · 食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋電子書籍(EPUB)。",
-    "cn": "共35頁 · 用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋電子書(EPUB)。"
+    "kr": "약 37쪽 (37화면) · 먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + 전자책(EPUB).",
+    "en": "Approx. 37 pages (37 screens) · Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + ebook (EPUB).",
+    "jp": "約37ページ (37画面) · 食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋電子書籍(EPUB)。",
+    "cn": "約37頁 (37畫面) · 用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋電子書(EPUB)。"
    },
    "hook": {
     "kr": "점심을 먹고 두 시간 뒤가 늘 무겁고, 새벽 세 시에 눈이 떠집니까. 이 무료판은 그 두 가지를 같은 뿌리에서 다룹니다 — 첫 세 젓가락의 순서, 한 접시의 비율, 식후 10분, 그리고 잠들기 전 90분의 빛과 온도.",
@@ -21158,10 +21158,10 @@ window.STORE = {
     "cn": "圍棋入門 — 韓國規則，從氣到計地 14 天"
    },
    "sub": {
-    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 62박스(307항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 사활 퍼즐 33문제 + 계가 연습기 + 해설 MP3 17트랙 · A4 56쪽 · 큰글씨 109쪽 · 전자책(EPUB) · 폰에서는 압축 없이 웹 바로보기.",
-    "en": "Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 62 saved checklists (307 items) · 32 calculator cards · 61 key cards · 60-link contents · 40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
-    "jp": "正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト62ボックス（307項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 62 盒（307 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 40 餘幅圖解學會氣、提子、兩眼與劫，加上 33 道可點選的死活題與計分練習、17 段語音。手機免解壓。"
+    "kr": "약 256쪽 (62화면) · 도표·도해 241개 · 저장형 체크리스트 62박스(307항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 사활 퍼즐 33문제 + 계가 연습기 + 해설 MP3 17트랙 · A4 56쪽 · 큰글씨 109쪽 · 전자책(EPUB) · 폰에서는 압축 없이 웹 바로보기.",
+    "en": "Approx. 256 pages (62 screens) · 241 SVG figures · 62 saved checklists (307 items) · 32 calculator cards · 61 key cards · 60-link contents · 40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
+    "jp": "約256ページ (62画面) · 図解241点 · 保存チェックリスト62ボックス（307項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "約256頁 (62畫面) · 圖解 241 點 · 儲存型檢查表 62 盒（307 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 40 餘幅圖解學會氣、提子、兩眼與劫，加上 33 道可點選的死活題與計分練習、17 段語音。手機免解壓。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 초보가 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다. 이 책은 활로에서 시작해 14장 뒤 계가로 끝납니다.",
@@ -21326,10 +21326,10 @@ window.STORE = {
     "cn": "圍碁入門 — 日本規則，從氣到計地 14 天"
    },
    "sub": {
-    "kr": "図版 40여 점으로 호흡점·따냄·두 눈·코우를 익히고, 클릭해서 푸는 詰碁 33문제와 지합 연습기, 해설 음성 17트랙. 폰에서는 압축 없이 웹 바로보기.",
-    "en": "40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-solve life-and-death problems, a counting board and 17 narrated tracks.",
-    "jp": "図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "40 餘幅圖解學習氣、提子、兩眼與劫，33 道可點選的死活題、計分練習與 17 段語音。"
+    "kr": "약 54쪽 (39화면) · 図版 40여 점으로 호흡점·따냄·두 눈·코우를 익히고, 클릭해서 푸는 詰碁 33문제와 지합 연습기, 해설 음성 17트랙. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "Approx. 54 pages (39 screens) · 40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-solve life-and-death problems, a counting board and 17 narrated tracks.",
+    "jp": "約54ページ (39画面) · 図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "約54頁 (39畫面) · 40 餘幅圖解學習氣、提子、兩眼與劫，33 道可點選的死活題、計分練習與 17 段語音。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 한 판을 끝까지 두는 사람은 드뭅니다. 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다.",
@@ -21494,10 +21494,10 @@ window.STORE = {
     "cn": "Go for Beginners — 英語版（貼 6.5 目，並比較數子法）"
    },
    "sub": {
-    "kr": "40여 장의 도해로 활로·따냄·두 눈·패를 익히고, 클릭해서 바로 판정하는 30문제, 계가 연습, 오디오북 18트랙. 폰에서는 압축 없이 웹 바로보기.",
-    "en": "40+ diagrams, 30 interactive puzzles with instant judging, a counting board and an 18-track narration — read on the web, no unzip.",
-    "jp": "図版40点余り、クリック即判定の30問、計分練習、音声18本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "40 餘幅圖、30 道即時判定的死活題、計分練習與 18 段語音。手機免解壓。"
+    "kr": "약 39쪽 (36화면) · 40여 장의 도해로 활로·따냄·두 눈·패를 익히고, 클릭해서 바로 판정하는 30문제, 계가 연습, 오디오북 18트랙. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "Approx. 39 pages (36 screens) · 40+ diagrams, 30 interactive puzzles with instant judging, a counting board and an 18-track narration — read on the web, no unzip.",
+    "jp": "約39ページ (36画面) · 図版40点余り、クリック即判定の30問、計分練習、音声18本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "約39頁 (36畫面) · 40 餘幅圖、30 道即時判定的死活題、計分練習與 18 段語音。手機免解壓。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 이 코스는 활로에서 시작해 계가로 끝납니다.",
@@ -21662,10 +21662,10 @@ window.STORE = {
     "cn": "圍棋入門完全指南 — 從氣到計地 14 天（數子法）"
    },
    "sub": {
-    "kr": "40여 폭의 도해로 기·제자·양안·겁을 익히고, 클릭해서 바로 판정하는 30문제, 계분 연습, 18단 음성. 폰에서는 압축 없이 웹 바로보기.",
-    "en": "40+ diagrams, 30 interactive puzzles, scoring practice and 18 narrated tracks in Traditional Chinese.",
-    "jp": "図版40点余り、即判定の30問、計分練習、音声18本。",
-    "cn": "40 餘幅圖解、30 道即時判定死活題、計分練習與 18 段語音。手機免解壓。"
+    "kr": "약 36쪽 (36화면) · 40여 폭의 도해로 기·제자·양안·겁을 익히고, 클릭해서 바로 판정하는 30문제, 계분 연습, 18단 음성. 폰에서는 압축 없이 웹 바로보기.",
+    "en": "Approx. 36 pages (36 screens) · 40+ diagrams, 30 interactive puzzles, scoring practice and 18 narrated tracks in Traditional Chinese.",
+    "jp": "約36ページ (36画面) · 図版40点余り、即判定の30問、計分練習、音声18本。",
+    "cn": "約36頁 (36畫面) · 40 餘幅圖解、30 道即時判定死活題、計分練習與 18 段語音。手機免解壓。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 한 판을 끝까지 두는 사람은 드뭅니다. 이 책은 기에서 시작해 14장 뒤 계지로 끝납니다.",
@@ -21830,10 +21830,10 @@ window.STORE = {
     "cn": "德州撲克策略 — 勝率·出牌數·位置範圍（韓文版）"
    },
    "sub": {
-    "kr": "정식 교재급 54화면(총 56화면) · 도표·도해 264개 · 저장형 체크리스트 54박스(289항목) · 계산·공식 카드 54개 · 핵심 카드 54개 · 전체 목차 54링크 · 필요 승률 5단계, 8개 사이즈 가격표, MDF·SPR, 6개 포지션 레인지, 포스트플럽·리버 판단을 A4 60쪽에. 팟 오즈 계산기·큰글씨 PDF·오디오 18트랙. 폰에서는 압축 없이.",
-    "en": "Total 56 screens (54 content screens) · 264 diagrams & boards · 54 interactive checklists (289 items) · 54 worked cards · 54 key cards · 54-link Table of Contents · A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges and river decisions in 60 pages — with a calculator and 18 audio tracks.",
-    "jp": "全56画面（本文54画面）・図解264点・保存チェックリスト54ボックス（289項目）・計算・公式カード54点・要点カード54枚・全体目次54リンク · 必要勝率5段階、8サイズの価格表、MDF・SPR、6ポジションのレンジ、リバー判断をA4 60ページに。",
-    "cn": "共 56 畫面（正文 54 畫面）· 圖解 264 點 · 儲存型檢查表 54 盒（289 項）· 計算·公式卡 54 個 · 重點卡 54 張 · 全 54 連結目錄 · 五步勝率流程、8 種下注尺度、MDF 與 SPR、六個位置範圍、河牌判斷，共 60 頁。"
+    "kr": "약 366쪽 (56화면) · 도표·도해 264개 · 저장형 체크리스트 54박스(289항목) · 계산·공식 카드 54개 · 핵심 카드 54개 · 전체 목차 54링크 · 필요 승률 5단계, 8개 사이즈 가격표, MDF·SPR, 6개 포지션 레인지, 포스트플럽·리버 판단을 A4 60쪽에. 팟 오즈 계산기·큰글씨 PDF·오디오 18트랙. 폰에서는 압축 없이.",
+    "en": "Approx. 366 pages (56 screens) · 264 diagrams & boards · 54 interactive checklists (289 items) · 54 worked cards · 54 key cards · 54-link Table of Contents · A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges and river decisions in 60 pages — with a calculator and 18 audio tracks.",
+    "jp": "約366ページ (56画面) · ・図解264点・保存チェックリスト54ボックス（289項目）・計算・公式カード54点・要点カード54枚・全体目次54リンク · 必要勝率5段階、8サイズの価格表、MDF・SPR、6ポジションのレンジ、リバー判断をA4 60ページに。",
+    "cn": "約366頁 (56畫面) · 圖解 264 點 · 儲存型檢查表 54 盒（289 項）· 計算·公式卡 54 個 · 重點卡 54 張 · 全 54 連結目錄 · 五步勝率流程、8 種下注尺度、MDF 與 SPR、六個位置範圍、河牌判斷，共 60 頁。"
    },
    "hook": {
     "kr": "홀덤에서 돈을 잃는 방식은 대개 같습니다 — 콜 금액과 팟의 비율을 보지 않고, 아웃츠를 세지 않고 베팅합니다. 이 책은 그 둘을 숫자로 바꿔 35개 장 전체에 깔았습니다.",
@@ -21998,10 +21998,10 @@ window.STORE = {
     "cn": "Texas Hold'em Strategy — 英語版（勝率·出牌數·位置範圍）"
    },
    "sub": {
-    "kr": "필요 승률 5단계, MDF·SPR, 6개 포지션 레인지, 12개 계산 예제와 연습 20문항. 팟 오즈 계산기·큰글씨 153쪽·오디오 18트랙. 폰에서는 압축 없이.",
-    "en": "A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges, 12 worked examples and 20 practice questions — with a calculator and 18 tracks.",
-    "jp": "必要勝率5段階、MDF・SPR、6レンジ、計算例12・練習20問。",
-    "cn": "五步勝率流程、MDF 與 SPR、六個位置範圍、12 個計算範例與 20 道練習。"
+    "kr": "약 65쪽 (55화면) · 필요 승률 5단계, MDF·SPR, 6개 포지션 레인지, 12개 계산 예제와 연습 20문항. 팟 오즈 계산기·큰글씨 153쪽·오디오 18트랙. 폰에서는 압축 없이.",
+    "en": "Approx. 65 pages (55 screens) · A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges, 12 worked examples and 20 practice questions — with a calculator and 18 tracks.",
+    "jp": "約65ページ (55画面) · 必要勝率5段階、MDF・SPR、6レンジ、計算例12・練習20問。",
+    "cn": "約65頁 (55畫面) · 五步勝率流程、MDF 與 SPR、六個位置範圍、12 個計算範例與 20 道練習。"
    },
    "hook": {
     "kr": "홀덤에서 돈을 잃는 방식은 대개 같습니다 — 콜 금액과 팟의 비율을 보지 않고 베팅합니다. 이 책은 그것을 숫자로 바꿉니다.",
@@ -22153,4 +22153,4 @@ window.STORE = {
    ]
   }
  ]
-}
+};

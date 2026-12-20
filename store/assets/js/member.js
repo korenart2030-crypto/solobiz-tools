@@ -1297,18 +1297,59 @@
      1권 이상이면 유료 책 상세 페이지·잠금 창 맨 위에 진한 주황 대형 버튼 [🎟️ 내 무료 열람권으로 바로 보기 (남은 N권)]
      클릭: 보너스 있으면 보너스부터 1권 차감·즉시 해제, 없으면 회원 크레딧 차감·즉시 해제 */
   var CREDIT_CTA = {
-    ko: "🎟️ 내 무료 열람권으로 바로 보기 (남은 {N}장)",
-    en: "🎟️ Open right now with my free book pass ({N} left)",
-    ja: "🎟️ 無料閲覧券ですぐ読む（残り{N}枚）",
-    zh: "🎟️ 用免費閱覽券立即閱讀（剩餘 {N} 張）"
+    ko: "🎫 남은 열람권 {N}장으로 이 책 지금 열기",
+    en: "🎫 Open this book now with {N} free pass(es) left",
+    ja: "🎫 残り閲覧券{N}枚でこの本を今すぐ開く",
+    zh: "🎫 用剩餘 {N} 張閱讀券立即打開本書"
   };
+  /* 2026-12-20 — 주황색 열람권 버튼 바로 아래 작은 보관/추천 줄(1줄) */
+  var CREDIT_SUB = {
+    ko: { gT: "💾 열람권을 평생 보관하고 +1장 더 받으려면?", gB: "이메일 등록",
+          lT: "🔗 친구 초대하고 무료 열람권 +1장 더 받기", lB: "추천 링크 복사",
+          note: "※ 피클 앱 초대 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 초대해야 +1장이 지급됩니다" },
+    en: { gT: "💾 Save your passes forever & get +1 more:", gB: "Sign up free",
+          lT: "🔗 Invite a friend & get +1 free pass:", lB: "Copy invite link",
+          note: "※ Use this store's referral link (korenart.kr/?ref=…), not your Pickle app invite link, to earn the +1 pass" },
+    ja: { gT: "💾 閲覧券を永久保存して＋1枚もらうには", gB: "メール登録",
+          lT: "🔗 友達招待で無料閲覧券＋1枚：", lB: "招待リンクをコピー",
+          note: "※ Pickleアプリの招待リンクではなく、このストア専用の紹介リンクからの招待で＋1枚が付与されます" },
+    zh: { gT: "💾 永久保存閱讀券並再領 +1 張：", gB: "信箱註冊",
+          lT: "🔗 邀請好友再領 +1 張免費閱讀券：", lB: "複製推薦連結",
+          note: "※ 需使用本商店專屬推薦連結（korenart.kr/?ref=…），而非 Pickle 邀請連結，才會自動加贈 1 張" }
+  };
+  function creditSubHtml(lang) {
+    var S = CREDIT_SUB[lang] || CREDIT_SUB.ko;
+    if (isLoggedIn()) {
+      var mm = state.member || {};
+      var link = mm.referral_link || "";
+      return '<div class="km-credit-sub" data-km-credit-sub="login">' +
+        '<span class="km-credit-sub__t">' + esc(S.lT) + '</span>' +
+        '<button type="button" class="km-credit-sub__btn" data-km-act="copy" data-km-copy="' + esc(link) + '" data-km-copied="' + esc(x("copied_done", lang)) + '">' + esc(S.lB) + '</button>' +
+        '<span class="km-credit-sub__note">' + esc(S.note) + '</span></div>';
+    }
+    return '<div class="km-credit-sub" data-km-credit-sub="guest">' +
+      '<span class="km-credit-sub__t">' + esc(S.gT) + '</span>' +
+      '<button type="button" class="km-credit-sub__btn" data-km-act="signup" data-km-lang="' + esc(lang) + '" data-km-slug="' + esc(pathInfo().slug || "") + '">' + esc(S.gB) + '</button>' +
+      '<span class="km-credit-sub__note">' + esc(S.note) + '</span></div>';
+  }
   var CREDIT_USED_PICKLE = {
     ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
     en: "🎁 Free book pass used — the book is unlocked ({N} left)",
     ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{N}枚）",
     zh: "🎁 已使用免費閱覽券 — 書已開啟（剩餘 {N} 張）"
   };
+  /* 2026-12-20 — 3장 열람권 보너스 엔진 활성 언어: ko(피클) 만. en/ja/zh는 GLOBAL_AI_OFFER[lang]이 설정되면 그때 열린다. */
+  function pickleEngineLang() {
+    var l = currentLang();
+    if (l === "ko") return "ko";
+    try {
+      var o = window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.offer && window.MONETIZE.globalAI.offer[l];
+      if (o && o.url) return l;
+    } catch (e) {}
+    return "";
+  }
   function pickleBonusLeft() {
+    if (!pickleEngineLang()) return 0;            /* 2026-12-20 — 피클 3장 보너스는 ko 전용(또는 GLOBAL_AI_OFFER 설정 언어만) */
     try {
       var raw = lsGet("korenart_pickle_bonus_v1");
       if (!raw) return 0;
@@ -1320,6 +1361,14 @@
       }
     } catch (e) {}
     return 0;
+  }
+  /* 2026-12-20 — 스토어 전용 추천 링크 복사(공개 API). 비로그인·링크 없음 → 가입 모달 */
+  function copyReferralLink() {
+    var lang = currentLang();
+    var m = state.member || {};
+    if (!isLoggedIn() || !m.referral_link) { openModal("signup", { lang: lang, from: "copy-link" }); return false; }
+    copyText(m.referral_link, function () { toast(x("copied_done", lang), 3200); });
+    return true;
   }
   function memberCreditCount() { return (isLoggedIn() && state.member) ? Math.max(0, Number(state.member.free_credits) || 0) : 0; }
   function totalFreeLeft() { return pickleBonusLeft() + memberCreditCount(); }
@@ -1357,11 +1406,17 @@
       old = document.createElement("div");
       old.id = "km-credit-cta-top";
       old.className = "km-credit-cta-top";
-      var wrap = document.querySelector("main .wrap") || document.querySelector("main") || document.body;
-      wrap.insertBefore(old, wrap.firstChild);
+      /* 2026-12-20 — 사용자가 '앞 30% 무료 보기'·'바로 구매하기' CTA를 보는 시선 자리(.pdp-hero__top) 바로 위에 꽂는다 */
+      var acts = document.querySelector(".pdp-hero__top") || document.querySelector(".pd__acts, .pdone__acts, .pd__actions");
+      if (acts && acts.parentNode) {
+        acts.parentNode.insertBefore(old, acts);
+      } else {
+        var wrap = document.querySelector("main .wrap") || document.querySelector("main") || document.body;
+        wrap.insertBefore(old, wrap.firstChild);
+      }
     }
     var lang = currentLang();
-    old.innerHTML = '<button type="button" class="km-credit-cta" data-km-act="credit-cta" data-km-slug="' + esc(pi.slug) + '">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, n)) + "</button>";
+    old.innerHTML = '<button type="button" class="km-credit-cta" data-km-act="credit-cta" data-km-slug="' + esc(pi.slug) + '">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, n)) + "</button>" + creditSubHtml(lang);
   }
   function doCreditCta(el) {
     var lang = currentLang();
@@ -2470,6 +2525,7 @@
     refreshNav: mountNav,
     fillReferralBlocks: fillReferralBlocks,
     referralBlockHtml: referralBlockHtml,
+    copyReferralLink: copyReferralLink,
     openSignup: function (ctx) { openModal("signup", Object.assign({ ref: getRef() }, ctx || {})); },
     openCoupon: function (slug, ctx) { openModal("coupon", Object.assign({ slug: slug || "", lang: currentLang() }, ctx || {})); },
     claimBook: claimBook,

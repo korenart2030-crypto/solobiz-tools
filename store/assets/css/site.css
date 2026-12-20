@@ -152,10 +152,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:transform .16s,box-shadow .18s,border-color .18s;text-align:left;
 }
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(21,23,15,.13);border-color:#D9CDB0}
+/* 2026-12-20 — 모든 썸네일·표지 5:8 통일 (card--wide 16/10 예외 제거) */
 .card__media{position:relative;background:linear-gradient(160deg,#F2EBD9,#E8E0CB);aspect-ratio:5/8;overflow:hidden}
 .card__media img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block;padding:0}
-.card--wide .card__media{aspect-ratio:16/10}
-.card--wide .card__media img{object-fit:cover;padding:0}
+.card--wide .card__media{aspect-ratio:5/8}
+.card--wide .card__media img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;padding:0}
 .card__cat{
   position:absolute;left:10px;top:10px;background:rgba(21,23,15,.82);color:#FFF3D8;
   font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;
@@ -199,8 +200,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .modal__body{padding:6px 22px 34px}
 .pd{display:grid;gap:26px}
 .pd__gallery{display:flex;flex-direction:column;gap:10px}
-.pd__main{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper-2)}
-.pd__main img{width:100%;max-height:min(62vh,620px);object-fit:contain;background:var(--paper-2)}
+.pd__main{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper-2);aspect-ratio:5/8}
+.pd__main img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;background:var(--paper-2)}
 .pd__thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .pd__thumbs button{
   flex:none;width:62px;height:62px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--paper-2);padding:0;
@@ -308,7 +309,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .catblurb{margin:0 0 16px;color:var(--muted);font-size:14px}
 .pdone{display:grid;gap:26px;padding:18px 0 10px}
 .pdone__media{display:flex;flex-direction:column;gap:10px}
-.pdone__media>img{border-radius:14px;border:1px solid var(--line);background:var(--paper-2);width:100%;height:auto}
+/* 2026-12-20 — 상세 히어로 표지도 5:8 (cover · center top)로 통일 */
+.pdone__media>img{border-radius:14px;border:1px solid var(--line);background:var(--paper-2);width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block}
 .pdone__thumb img{border-radius:8px;border:1px solid var(--line)}
 .pdone__body h1{margin:6px 0 8px;font-size:clamp(22px,3vw,31px);line-height:1.2;letter-spacing:-.02em}
 .related{padding:40px 0 60px}
@@ -318,7 +320,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (min-width:880px){
   .pdone{grid-template-columns:minmax(280px,360px) 1fr;align-items:start}
   .pdone__media{position:sticky;top:80px}
-  .pdone__media>img{max-height:70vh;object-fit:contain;margin:0 auto}
+  .pdone__media>img{width:100%;height:auto;max-height:none;aspect-ratio:5/8;object-fit:cover;object-position:center top}
 }
 
 /* ---------------- free samples (2026-12-16) */
@@ -455,8 +457,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top3__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .pcard{display:flex;gap:12px;align-items:stretch;background:#21221a;border:1px solid #33352a;border-radius:14px;overflow:hidden;color:#f6f3e9;text-decoration:none;transition:transform .15s,border-color .15s}
 .pcard:hover{transform:translateY(-2px);border-color:#8a7a48}
-.pcard__img{width:104px;flex:0 0 104px;background:#0e0f0a}
-.pcard__img img{width:100%;height:100%;object-fit:contain;display:block;background:#0b0c08}
+.pcard__img{width:104px;flex:0 0 104px;background:#0e0f0a;aspect-ratio:5/8;overflow:hidden}
+.pcard__img img{width:100%;height:100%;aspect-ratio:5/8;object-fit:cover;object-position:center top;display:block;background:#0b0c08}
 .pcard__b{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .pcard__rank{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#d9a94a}
 .pcard__t{font-size:15px;font-weight:800;line-height:1.32;letter-spacing:-.01em}
@@ -579,13 +581,13 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
   .crumbs{padding-top:10px}
   .pdone{gap:14px;padding:10px 0 10px}
   .pdone__media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start;justify-items:center;overflow:hidden}
-  /* 2026-12-20 — 모바일에서 표지가 84px 로 너무 작게 보이던 것을 키워 표지가 예쁘게 보이도록 보정 */
-  .pdone__media>img{grid-column:1/-1;max-height:300px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;border-radius:10px}
+  /* 2026-12-20 — 모바일에서도 표지는 5:8 비율 그대로, 너무 작거나 크지 않게 폭만 제한 */
+  .pdone__media>img{grid-column:1/-1;width:min(54%,220px);max-width:100%;height:auto;max-height:none;margin:0 auto;aspect-ratio:5/8;object-fit:cover;object-position:center top;border-radius:10px}
   .pdone__media .pdone__thumb{width:100%}
   .pdone__media .pdone__thumb img{width:100%;height:52px;object-fit:cover;border-radius:8px}
 }
 @media (min-width:641px) and (max-width:879px){
-  .pdone__media>img{max-height:340px}
+  .pdone__media>img{width:min(42%,240px)}
   .pdone__media .pdone__thumb img{height:70px}
 }
 /* .howto 첫 줄의 긴 <b>(『지금 열기』 링크 포함)가 줄을 넘지 않게 — 1024px에서 37px 가로 넘침 방지 */
@@ -603,7 +605,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 }
 @media (max-width:520px){
   .pd__sub{font-size:13px;line-height:1.46}
-  .pdone__media>img{max-height:320px}
+  .pdone__media>img{width:min(56%,200px);max-height:none}
   .pdone__media .pdone__thumb img{height:40px}
 }
 /* ux-hero:end ── */

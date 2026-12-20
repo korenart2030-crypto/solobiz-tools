@@ -135,12 +135,16 @@
   }
   function currentStatic() { return STATIC_POOL[LANG_SEG2[state.lang]] || []; }
   function tabsOfProduct(p) {
-    if (p.tabs && p.tabs.length) return p.tabs;
-    if (p.cat === "comic") return ["comic"];
-    if (p.cat === "free") return ["free"];
-    if (p.cat === "kit" || p.cat === "hitkit") return ["kit"];
-    if (p.cat === "fairy" || p.cat === "conv") return ["fairy"];
-    return ["book"];
+    var t;
+    if (p.tabs && p.tabs.length) t = p.tabs.slice();
+    else if (p.cat === "comic") t = ["comic"];
+    else if (p.cat === "free") t = ["free"];
+    else if (p.cat === "kit" || p.cat === "hitkit") t = ["kit"];
+    else if (p.cat === "fairy" || p.cat === "conv") t = ["fairy"];
+    else t = ["book"];
+    /* 2026-12-20 — 웹툰(comic) 카드에 book 이 겹쳐 '전자책' 탭에 만화가 섞이던 버그 방지 */
+    if (t.indexOf("comic") !== -1) t = t.filter(function (x) { return x !== "book"; });
+    return t;
   }
   function productHay(p) {
     var hay = [p.id];

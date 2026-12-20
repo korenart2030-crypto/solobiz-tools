@@ -353,6 +353,7 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 
 /* ── 2026-12-20 04:12 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상: 진한 주황 대형 원클릭 버튼 ── */
 .km-credit-cta-top{margin:12px 0 10px}
+.pdp-hero .km-credit-cta-top{margin:0 0 10px}
 .km-credit-cta{display:block;width:100%;box-sizing:border-box;padding:17px 16px;border:2px solid #B93D06;border-radius:16px;background:linear-gradient(180deg,#FF7A14 0%,#E8500A 100%);color:#FFFDF7 !important;font:inherit;font-size:17.5px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;box-shadow:0 10px 26px -10px rgba(232,80,10,.9);letter-spacing:-.01em}
 .km-credit-cta:hover{filter:brightness(1.05)}
 .km-credit-cta:active{transform:translateY(1px)}
@@ -360,6 +361,15 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 #mz-gate-credit-cta:hover{filter:brightness(1.05)}
 #mz-gate-credit-cta[hidden]{display:none!important}
 @media (max-width:400px){.km-credit-cta{font-size:15.4px;padding:14px 12px}#mz-gate-credit-cta{font-size:14.8px;padding:13px 12px}}
+/* 2026-12-20 — 주황색 열람권 버튼 바로 아래 작은 보관/추천 1줄 */
+.km-credit-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:#1B3B33;text-align:center}
+.km-credit-sub__t{font-weight:800}
+.km-credit-sub__btn{display:inline-flex;align-items:center;padding:3px 11px;border:1.5px solid #0E6B57;border-radius:999px;background:#FFFFFF;color:#0E6B57 !important;font:inherit;font-size:11.8px;font-weight:900;line-height:1.35;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.km-credit-sub__btn:hover{background:#E3F4ED}
+.km-credit-sub__btn:active{transform:translateY(1px)}
+.km-credit-sub__btn:focus-visible{outline:2px solid #0E6B57;outline-offset:2px}
+.km-credit-sub__note{flex:1 1 100%;font-size:10.8px;font-weight:700;line-height:1.4;color:#41665B;opacity:.95}
+@media (max-width:430px){.km-credit-sub{font-size:11.3px;gap:4px 6px}.km-credit-sub__btn{font-size:11px;padding:3px 9px}.km-credit-sub__note{font-size:10.1px}}
 
 /* ══════════════════════════════════════════════════════════════════════════
    2026-12-20 06:53 지시 — 전 리더 공용 모바일 독서 가독성 + 3기기 반응형 균형
@@ -437,6 +447,21 @@ button.mz-printbtn{
   font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;
   cursor:pointer;-webkit-tap-highlight-color:transparent
 }
+/* 2026-12-20 — 리더 상단 🏠 메인 버튼(인쇄 버튼과 어울리는 pill) */
+a.mz-homebtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  margin:0 6px 0 0;padding:6px 11px;border:1px solid rgba(127,127,127,.45);border-radius:999px;
+  background:rgba(127,127,127,.16);color:inherit;text-decoration:none !important;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;
+  font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent
+}
+a.mz-homebtn:hover{background:rgba(127,127,127,.3);color:inherit}
+a.mz-homebtn:active{transform:translateY(1px)}
+a.mz-homebtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:430px){
+  a.mz-homebtn{padding:5px 9px;font-size:11.5px;margin-right:4px}
+}
 button.mz-printbtn:hover{background:rgba(127,127,127,.3)}
 button.mz-printbtn:active{transform:translateY(1px)}
 button.mz-printbtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -502,7 +527,7 @@ button.mz-printbtn .mz-printbtn__i{font-size:13px;line-height:1}
   html.mz-reader .botbar,html.mz-reader body > .bottom,html.mz-reader footer,
   html.mz-reader #toc,html.mz-reader nav#toc,html.mz-reader aside#toc,html.mz-reader nav.toc,
   html.mz-reader #drawer,html.mz-reader .drawer,html.mz-reader #overlay,html.mz-reader .overlay,html.mz-reader #scrim,html.mz-reader .scrim,
-  html.mz-reader .progress,html.mz-reader .mz-progress,html.mz-reader .mz-top,html.mz-reader button.mz-printbtn,
+  html.mz-reader .progress,html.mz-reader .mz-progress,html.mz-reader .mz-top,html.mz-reader button.mz-printbtn,html.mz-reader a.mz-homebtn,
   html.mz-reader .mz-ad,html.mz-reader .mz-freead,html.mz-reader .mz-pickle,html.mz-reader .mz-pickle-top,
   html.mz-reader .mz-pickle-slot,html.mz-reader .mz-notice-slot,html.mz-reader .mz-partner,html.mz-reader .mz-aff,
   html.mz-reader .mz-affwrap,html.mz-reader .mz-midblock,html.mz-reader .mz-endnote,html.mz-reader .mz-share,

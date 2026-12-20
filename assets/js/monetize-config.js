@@ -392,17 +392,32 @@ window.MONETIZE = {
   ],
 
   /* ---------- 7. 피클(Pickle) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
-     KO · EN · JA 페이지만 표시한다. ZH(중문) 페이지에는 절대 표시하지 않는다(zh 키 없음 + lang==='zh' 차단).
-     문구는 실적 기반 — 이 전자출판·계산기·웹스토어도 100만+ 사용 AI 비서 피클로 만들었다는 사실을 앞세운다.
-     사용자 수 문구는 이 파일 한 곳만 고치면 전 페이지에 반영된다(주 1회 갱신 예약). */
+     2026-12-20 정책 변경: 피클 AI 초대장 페이지가 한국어로만 열려 외국인이 바로 이탈할 수 있으므로
+     피클 AI 배너·3장 보너스 UI 는 한국어(ko) 페이지에만 표시한다. (en/ja/zh = 0건)
+     en/ja/zh 에서는 피클 배너 자리에 '이메일 무료 등록 + 친구 초대(양쪽 1권씩 무료)' 배너만 나오고,
+     아래 globalAI.offer[lang] 이 채워지면 한국어 피클과 똑같은 3장 보너스 배너 엔진이 바로 돌아간다. */
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
       /* 2026-12-20 06:15~06:16 사용자 지정 — 2줄 문구(text = 1줄째, sub = 2줄째). "이 사이트는 AI 비서 피클로 만들어졌습니다" */
-      ko: { text: "이 사이트는 AI 비서 피클로 만들어졌습니다", sub: "원하는 건 뭐든지 - 피클 AI 비서", cta: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →" },
-      en: { text: "Built with Pickle AI Assistant", sub: "Anything you want - Pickle AI Assistant", cta: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →" },
-      ja: { text: "このサイトはAI秘書Pickleで作られました", sub: "望むものは何でも - Pickle AI秘書", cta: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →" }
+      ko: { text: "이 사이트는 AI 비서 피클로 만들어졌습니다", sub: "원하는 건 뭐든지 - 피클 AI 비서", cta: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →" }
     }
+  },
+
+  /* ---------- 7b. 글로벌 고단가 AI 구독 제휴 (PartnerStack 승인 후 활성 · en/ja/zh 전용) ----------
+     · offer[lang] 이 { url, text, sub, cta, partner } 로 채워지면 그 언어 페이지 상단 배너가
+       한국어 피클 AI 배너와 완전히 같은 방식(새 창 → 무료 가입 완료 후 15초 이상 복귀 → 원하는 책 3장 보너스)으로 동작한다.
+       승인 전(비어 있음)에는 피클 배너 없이 '이메일 무료 등록 + 친구 초대(1+1)' 배너만 깔끔하게 표시된다.
+     · partners[] 에 url 이 채워지면 같은 배너 하단에 고단가 AI 제휴 링크(data-mz-global-ai)가 자동으로 붙는다. */
+  globalAI: {
+    offer: {
+      en: null,   /* 예: { partner: "ElevenLabs", url: "https://...", text: "...", sub: "...", cta: "..." } */
+      ja: null,
+      zh: null
+    },
+    partners: [
+      /* 예: { label: "ElevenLabs", url: "", note: "AI voice · free plan" }, { label: "Kit", url: "", note: "newsletter" } */
+    ]
   },
 
   /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */
