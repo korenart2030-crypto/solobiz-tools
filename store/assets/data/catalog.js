@@ -6192,10 +6192,10 @@ window.STORE = {
     "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典"
    },
    "sub": {
-    "kr": "총 56쪽 · 한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
-    "en": "56 pages · The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
-    "jp": "全56ページ · 一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
-    "cn": "共56頁 · 一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances",
+    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하는 법’이 아니라 ‘확인하고 한 줄을 넣는 법’을 다룬다.",
@@ -6365,10 +6365,10 @@ window.STORE = {
     "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60 — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. SoloBiz Tools.",
-    "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances — avoid overpaying · negotiate price · consumer protection. SoloBiz Tools.",
-    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. SoloBiz Tools.",
+    "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — avoid overpaying · negotiate price · consumer protection. SoloBiz Tools.",
+    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/everyday-defense-kr-card.webp",
@@ -15349,10 +15349,10 @@ window.STORE = {
     "cn": "看懂體檢報告：30分鐘讀懂血液指標"
    },
    "sub": {
-    "kr": "총 24쪽 · 건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호",
-    "en": "24 pages · What each number means, what the reference range is, and when a value needs a doctor this week",
-    "jp": "全24ページ · 数字の意味、基準範囲、病院に行くべきサインを30分で",
-    "cn": "共24頁 · 每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · What each number means, what the reference range is, and when a value needs a doctor this week",
+    "jp": "正式教材級 全60画面（計62画面） · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 数字の意味、基準範囲、病院に行くべきサインを30分で",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院"
    },
    "hook": {
     "kr": "결과표의 숫자가 무슨 말인지, 어디까지가 정상이고 언제 병원에 가야 하는지 30분에 정리합니다.",
@@ -15527,10 +15527,10 @@ window.STORE = {
     "cn": "看懂體檢報告：30分鐘讀懂血液指標 | 血常規指標解讀 · 體檢報告怎麼看"
    },
    "seoDesc": {
-    "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호 — 혈액검사 수치 보는법 · 건강검진 결과 해석 · 콜레스테롤 수치. SoloBiz Tools.",
-    "en": "What each number means, what the reference range is, and when a value needs a doctor this week — blood test results explained · cholesterol numbers · liver enzymes high. SoloBiz Tools.",
-    "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で — 血液検査 数値 見方 · 健康診断 結果 見方 · コレステロール 基準値. SoloBiz Tools.",
-    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院 — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. SoloBiz Tools."
+    "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호. 정식 교재급 60화면(총 62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈액검사 수치 보는법 · 건강검진 결과 해석 · 콜레스테롤 수치. SoloBiz Tools.",
+    "en": "What each number means, what the reference range is, and when a value needs a doctor this week. Full 60-screen textbook edition (62 screens in all) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood test results explained · cholesterol numbers · liver enzymes high. SoloBiz Tools.",
+    "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で。正式教材級 全60画面（計62画面） · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血液検査 数値 見方 · 健康診断 結果 見方 · コレステロール 基準値. SoloBiz Tools.",
+    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院。正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/blood-test-decoder-kr-card.webp",
@@ -16805,10 +16805,10 @@ window.STORE = {
     "cn": "新手ETF與分紅股定投入門25條"
    },
    "sub": {
-    "kr": "총 33쪽 · 무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의",
-    "en": "33 pages · What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words",
-    "jp": "全33ページ · 何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で",
-    "cn": "共33頁 · 買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words",
+    "jp": "正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清"
    },
    "hook": {
     "kr": "무엇을, 얼마씩, 언제 사고 언제 팔지 모르겠는 사람을 위한 25개 판단 기준. 투자 유의 문구 포함.",
@@ -16982,10 +16982,10 @@ window.STORE = {
     "cn": "新手ETF與分紅股定投入門25條 | ETF入門 · 指數基金"
    },
    "seoDesc": {
-    "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의 — ETF 투자 초보 · 배당주 추천 · 적립식 투자. SoloBiz Tools.",
-    "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words — ETF for beginners · dividend investing · dollar cost averaging. SoloBiz Tools.",
-    "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で — ETF 初心者 · 配当株 · 積立投資. SoloBiz Tools.",
-    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清 — ETF入門 · 分紅股 · 定投. SoloBiz Tools."
+    "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — ETF 투자 초보 · 배당주 추천 · 적립식 투자. SoloBiz Tools.",
+    "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — ETF for beginners · dividend investing · dollar cost averaging. SoloBiz Tools.",
+    "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ETF 初心者 · 配当株 · 積立投資. SoloBiz Tools.",
+    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — ETF入門 · 分紅股 · 定投. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/etf-dividend-start-kr-card.webp",
