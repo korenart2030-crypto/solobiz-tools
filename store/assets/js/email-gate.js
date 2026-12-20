@@ -94,7 +94,7 @@
       ko: {"t": "중고차 현장 점검·수리비 계산 키트", "s": "3분 점검 40항목 자동 판정 · 침수 흔적 12곳 · 판금 12지점 · 성능기록부 대조 · 취득세·공채까지 총비용 — 본책 A4 59쪽 + 큰글씨 147쪽 + 오프라인 도구 2종", "w": "정가 ₩19,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/used-car-check.html", "b": "https://litt.ly/solobiztools/sale/JusulTn"},
     },
     'Free-JeonseShield-2027-Kit': {
-      ko: {"t": "2027 전세·월세 계약 특약 & 보증금 지킴이 실전 키트", "s": "특약 25선 원문 · 내용증명 5종 · 깡통전세 위험도·최우선변제금 계산기 · 계약 당일 체크리스트 — 본책 56쪽 + 오프라인 HTML 키트 4기능", "w": "정가 ₩18,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/jeonse-shield-kit.html", "b": "https://litt.ly/solobiztools/sale/pqvswoL"},
+      ko: {"t": "2027 전세·월세 계약 특약 & 보증금 지킴이 실전 키트", "s": "특약 25선 원문 · 내용증명 5종 · 깡통전세 위험도·최우선변제금 계산기 · 계약 당일 체크리스트 — 정식 교재급 42화면(도표·도해 215개·저장형 체크리스트 43박스 266항목·계산·공식 카드 30개·핵심 카드 42개·전체 목차 42링크) + 본책 56쪽 + 오프라인 HTML 키트 4기능", "w": "정가 ₩18,000", "n": "₩4,900", "d": "56", "u": "https://korenart.kr/store/p/ko/jeonse-shield-kit.html", "b": "https://litt.ly/solobiztools/sale/pqvswoL"},
     },
     'Free-SellerMargin-2027-Kit': {
       ko: {"t": "2027 스마트스토어·쿠팡 셀러 마진 정산 & 재고·광고비 대시보드", "s": "수수료 구조 · 판매가 역산 · 손익분기 ROAS · 부가세 정산 · 재고 발주점 — 본책 58쪽 + 오프라인 대시보드 4탭 (56개 항목·660건 검산)", "w": "정가 ₩18,000", "n": "₩4,900", "d": "58", "u": "https://korenart.kr/store/p/ko/seller-margin-dashboard.html", "b": "https://litt.ly/solobiztools/sale/yFGchWX"},
