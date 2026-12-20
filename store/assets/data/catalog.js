@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 262종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 263종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 262종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 263종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 262종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 263종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "262 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "263 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 262 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 263 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (262 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (263 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全262点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全263点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体262点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体263点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体262点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体263点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 262 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 263 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 262 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 263 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 262 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 263 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -24130,6 +24130,220 @@ window.STORE = {
     "big_jp": "assets/covers/gsat-english-zh-zh.webp",
     "cn": "assets/covers/gsat-english-zh-zh-card.webp",
     "big_cn": "assets/covers/gsat-english-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "gsat-math-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 학측(GSAT) 수학(數A·數B) 15급분 만점 완전공략 정식 교재 (번체중국어판)",
+    "en": "2027 Taiwan GSAT Math (Math A · Math B) 15-Level Top Score — Complete Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・学測（GSAT）数学（数A・数B）15級分満点 完全攻略正統教材（繁体字中国語版）",
+    "cn": "2027 學測數學（數A·數B）15級分滿分完全攻略正統教材＆實戰模擬100題"
+   },
+   "sub": {
+    "kr": "約 352 頁 (100 畫面) · 2027 學測數學（數A·數B） 正統教材 · 依 108 課綱五大主線完整攻略 · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式卡 126 張 · 比較卡 20 張 · 核心卡 100 張 · 表格 63 個 · 完整目錄 100 連結 · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G",
+    "en": "Approx. 352 pages (100 screens) · 2027 Taiwan GSAT Math (Math A · Math B) textbook (Traditional Chinese edition) · 108 Curriculum five strands · 314 charts & diagrams · 99 saved checklists (604 items) · 126 formula cards · 20 comparison cards · 100 key cards · 63 tables · 100-link contents · 60 core formulas & problem-solving tips · 100 mock questions · Appendices A–G",
+    "jp": "約 352 ページ (100 画面) · 2027 台湾・学測（GSAT）数学（数A・数B） 正統教材（繁体字中国語版） · 108課綱5大単元 · 図表314点 · 保存チェックリスト99ボックス（604項目） · 核心公式カード126点 · 比較カード20点 · 要点カード100枚 · 表63点 · 全体目次100リンク · 核心公式・解法のコツ60選 · 実戦模擬100題 · 付録A〜G",
+    "cn": "約 352 頁 (100 畫面) · 2027 學測數學（數A·數B） 正統教材 · 依 108 課綱五大主線完整攻略 · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式卡 126 張 · 比較卡 20 張 · 核心卡 100 張 · 表格 63 個 · 完整目錄 100 連結 · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "학측 수학은 108課綱 5대 주제 — 100화면·도표 314개로 정리하는 정식 교재.",
+    "en": "GSAT Math A and B follow the 108 Curriculum — five strands across 100 screens and 314 figures.",
+    "jp": "学測数学（数A・数B）は108課綱5大単元 — 100画面・図表314点で整理する正規教材。",
+    "cn": "學測數學（數A·數B）依 108 課綱五大主線 — 以 100 畫面·圖表 314 張整理的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級網頁閱讀器 約 352 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式卡 126 張 · 比較卡 20 張 · 核心卡 100 張 · 表格 63 個 · 完整目錄 100 連結 · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G",
+     "108 課綱五大主線 — 數與式·直線與圓 · 多項式·指數對數 · 三角函數·向量·空間 · 數列級數·排列組合·機率統計·數據分析 · 矩陣·空間幾何·跨單元素養題（數學A·數學B 一冊對應）",
+     "實戰模擬 100 題（四大領域 × 25 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
+     "核心公式·解題技巧 60 選（c01~c60）— 數與式·直線與圓、多項式·指數對數、三角·向量·空間、數列·排列組合·機率統計、矩陣·空間幾何·數B",
+     "網頁閱讀器 — korenart.kr/read/gsat-math-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 352 pages (100 screens) — 314 charts & diagrams · 99 saved checklists (604 items) · 126 formula cards · 20 comparison cards · 100 key cards · 63 tables · 100-link contents · 60 core formulas & problem-solving tips · 100 mock questions · Appendices A–G",
+     "Five strands of the 108 Curriculum — Numbers & Expressions · Lines & Circles · Polynomials · Exponential & Logarithmic Functions · Trigonometry, Vectors & Space · Sequences & Series · Permutations & Combinations · Probability & Statistics · Matrices & Spatial Geometry · Cross-strand literacy questions (Math A · Math B in one book)",
+     "100 mock questions (4 domains × 25) with full solutions, common traps and source screens — answers ①–④, 25 each",
+     "60 Core Formulas & Problem-Solving Tips (c01–c60) — Numbers & Expressions, Lines & Circles, Polynomials, Exponentials & Logarithms, Trigonometry, Vectors, Space, Sequences & Series, Permutations & Combinations, Probability & Statistics, Matrices & Spatial Geometry",
+     "Web reader — korenart.kr/read/gsat-math-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 352 ページ (100 画面) — 図表314点 · 保存チェックリスト99ボックス（604項目） · 核心公式カード126点 · 比較カード20点 · 要点カード100枚 · 表63点 · 全体目次100リンク · 核心公式・解法のコツ60選 · 実戦模擬100題 · 付録A〜G",
+     "108課綱5大単元 — 数と式・直線と円 · 多項式・指数対数 · 三角関数・ベクトル・空間 · 数列・順列組合せ・確率統計・データ分析 · 行列・空間幾何・単元横断の素養問題（数A・数B 一冊対応）",
+     "実戦模擬100題（4領域×25題）— 詳解・誤答トラップ・根拠画面つき、正解 ①〜④ 各25題",
+     "核心公式・解法のコツ60選（c01〜c60）— 数と式・直線と円、多項式・指数対数、三角・ベクトル・空間、数列・順列組合せ・確率統計、行列・空間幾何・数B",
+     "ウェブリーダー — korenart.kr/read/gsat-math-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 352 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式卡 126 張 · 比較卡 20 張 · 核心卡 100 張 · 表格 63 個 · 完整目錄 100 連結 · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G",
+     "108 課綱五大主線 — 數與式·直線與圓 · 多項式·指數對數 · 三角函數·向量·空間 · 數列級數·排列組合·機率統計·數據分析 · 矩陣·空間幾何·跨單元素養題（數學A·數學B 一冊對應）",
+     "實戰模擬 100 題（四大領域 × 25 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
+     "核心公式·解題技巧 60 選（c01~c60）— 數與式·直線與圓、多項式·指數對數、三角·向量·空間、數列·排列組合·機率統計、矩陣·空間幾何·數B",
+     "網頁閱讀器 — korenart.kr/read/gsat-math-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 352,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 352 頁）",
+    "en": "Web reader, 100 screens (approx. 352 pages)",
+    "jp": "ウェブリーダー100画面（約352ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 352 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "學測數學",
+     "台灣學測",
+     "GSAT 數學",
+     "數A",
+     "數B"
+    ],
+    "en": [
+     "Taiwan GSAT Math",
+     "學測數學",
+     "Math A Math B"
+    ],
+    "jp": [
+     "学測 数学",
+     "台湾 学測",
+     "数A 数B"
+    ],
+    "cn": [
+     "學測數學",
+     "學測數學 15級分",
+     "數A",
+     "數B",
+     "實戰模擬 100 題"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "108 課綱五大主線（數與式·直線與圓、多項式·指數對數、三角函數·向量·空間、數列級數·排列組合·機率統計·數據分析、矩陣·空間幾何·跨單元素養題）を 100 画面に。圖表·圖解 314 張、儲存型檢核表 99 盒（604 項）、核心公式·解題技巧 60 選、實戰模擬 100 題、附錄 A~G で整理しました。",
+    "en": "100 screens covering the five strands of the 108 Curriculum: 314 charts and diagrams, 99 saved checklists (604 items), 60 core formulas and problem-solving tips, 100 mock questions and Appendices A–G.",
+    "jp": "108課綱5大単元（数と式・直線と円、多項式・指数対数、三角関数・ベクトル・空間、数列・確率統計・データ分析、行列・空間幾何・単元横断）を100画面に。図表314点、保存チェックリスト99ボックス（604項目）、核心公式・解法のコツ60選、実戦模擬100題、付録A〜Gで整理。",
+    "cn": "依 108 課綱五大主線（數與式·直線與圓、多項式·指數對數、三角函數·向量·空間、數列級數·排列組合·機率統計·數據分析、矩陣·空間幾何·跨單元素養題）編排 100 畫面：圖表·圖解 314 張、儲存型檢核表 99 盒（604 項）、核心公式·解題技巧 60 選、實戰模擬 100 題、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 대만 학측(GSAT) 수학(數A·數B)을 준비하며 108課綱 5대 주제를 한 권으로 정리하려는 수험생.",
+    "en": "Students preparing for the 2027 Taiwan GSAT Math A and Math B exams who want every strand of the 108 Curriculum organised in one book.",
+    "jp": "2027 台湾・学測（GSAT）数学（数A・数B）の対策として、108課綱5大単元を一冊で整理したい受験生。",
+    "cn": "準備 2027 學測數學（數A·數B）、想把 108 課綱五大主線一次整理起來的高中生與重考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "學測數學",
+     "台灣學測",
+     "數A·數B",
+     "約 352 頁 (100 畫面)",
+     "圖表·圖解 314 張",
+     "實戰模擬 100 題"
+    ],
+    "en": [
+     "Taiwan GSAT Math",
+     "學測數學",
+     "Approx. 352 pages (100 screens)",
+     "314 charts & diagrams",
+     "100 mock questions",
+     "60 core formulas"
+    ],
+    "jp": [
+     "学測 数学",
+     "約 352 ページ (100 画面)",
+     "図表 314 点",
+     "実戦模擬 100 題",
+     "核心公式 60 選"
+    ],
+    "cn": [
+     "學測數學",
+     "學測數學 15級分",
+     "數A·數B",
+     "約 352 頁 (100 畫面)",
+     "圖表·圖解 314 張",
+     "實戰模擬 100 題",
+     "核心公式·解題技巧 60 選",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 學測數學（數A·數B）15級分滿分完全攻略正統教材＆實戰模擬100題（繁體中文版）",
+    "en": "2027 Taiwan GSAT Math (Math A · Math B) — Complete Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・学測（GSAT）数学（数A・数B）15級分満点 完全攻略正統教材（繁体字中国語版）",
+    "cn": "2027 學測數學（數A·數B）15級分滿分完全攻略正統教材＆實戰模擬100題 | 100 畫面 · 圖表 314 張 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 352 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (604 items) · 60 core formulas & tips · 100 mock questions · Appendices A–G · US$4.99.",
+    "jp": "約 352 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（604 項目） · 核心公式・解法のコツ 60 選 · 実戦模擬 100 題 · 付録 A〜G · US$4.99.",
+    "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/gsat-math-zh-zh-card.webp",
+    "big_kr": "assets/covers/gsat-math-zh-zh.webp",
+    "en": "assets/covers/gsat-math-zh-zh-card.webp",
+    "big_en": "assets/covers/gsat-math-zh-zh.webp",
+    "jp": "assets/covers/gsat-math-zh-zh-card.webp",
+    "big_jp": "assets/covers/gsat-math-zh-zh.webp",
+    "cn": "assets/covers/gsat-math-zh-zh-card.webp",
+    "big_cn": "assets/covers/gsat-math-zh-zh.webp"
    },
    "previews": {
     "kr": [],

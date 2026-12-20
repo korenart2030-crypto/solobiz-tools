@@ -858,7 +858,7 @@
     return box;
   }
   /* 2026-12-20 — 3장 보너스 오퍼 설정: ko는 피클, en/ja/zh는 GLOBAL_AI_OFFER[lang]이 채워지면
-     한국어 피클과 완전히 같은 3장 보너스 배너·15초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
+     한국어 피클과 완전히 같은 3장 보너스 배너·20초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
      (채워지기 전까지 en/ja/zh는 피클 배너 없이 이메일 무료 등록·친구 초대 배너만 표시) */
   var GLOBAL_AI_OFFER = (M.globalAI && M.globalAI.offer) || M.GLOBAL_AI_OFFER || {};
   function offerCfg(lang) {
@@ -1725,7 +1725,7 @@
     ko: {
       head: "💡 무료로 끝까지 보는 2가지 방법 — 둘 다 무료",
       mailT: "① 📩 이메일만 등록하면 지금 바로 1권 무료!",
-      mailS: "이 책을 끝까지 볼 수 있는 무료 링크 즉시 발송 · 로그인 없음",
+      mailS: "이 책 끝까지 무료 링크 즉시 발송 · 쿠키에만 두면 사라질 수 있는 열람권과 혜택, 이메일로 평생 안전하게 보관",
       mailBtn: "📩 이메일만 넣고 이 책 무료로 보기 →",
       friendT: "🎁 공유 버튼으로 초대하면 바로 +1장 · 친구가 이메일 등록하면 +1장 더!",
       friendS: "카카오톡·문자·X 버튼으로 초대 → 나도 +1장, 친구도 1권 무료 (양쪽 1+1) · 즉시 발송",
@@ -1735,7 +1735,7 @@
     en: {
       head: "💡 Two ways to read it free to the end — both free",
       mailT: "① 📩 Just enter your email — get 1 book free right now!",
-      mailS: "Free link to finish this book emailed instantly · no login",
+      mailS: "Free link to finish this book emailed instantly · keep your passes and perks safe for good — cookies alone can vanish",
       mailBtn: "📩 Enter email & read this book free →",
       friendT: "🎁 Share with the buttons → +1 pass right away · your friend signs up by email → +1 more!",
       friendS: "Invite via WhatsApp · SMS · X → you get +1 and your friend gets 1 free book (1+1 each) · sent instantly",
@@ -1745,7 +1745,7 @@
     ja: {
       head: "💡 無料で最後まで読む2つの方法 — どちらも無料",
       mailT: "① 📩 メールアドレスを登録するだけで、今すぐ1冊無料！",
-      mailS: "この本を最後まで読める無料リンクをすぐにメールで送信 · ログイン不要",
+      mailS: "この本を最後まで読める無料リンクをすぐ送信 · クッキーだけでは消えがちな閲覧券と特典をメールでずっと保管",
       mailBtn: "📩 メールを入れてこの本を無料で読む →",
       friendT: "🎁 シェアボタンで紹介するとすぐ＋1枚 · 友だちがメール登録するとさらにもう＋1枚！",
       friendS: "LINE・SMS・X のボタンで招待 → あなたも＋1枚、友だちも1冊無料（お互いに1+1）· すぐに送信",
@@ -1755,7 +1755,7 @@
     zh: {
       head: "💡 免費讀到最後的 2 種方法 — 都免費",
       mailT: "① 📩 只要填寫電子郵件，現在就免費 1 本！",
-      mailS: "立即寄送這本書免費讀到最後的連結 · 免登入",
+      mailS: "立即寄送這本書免費讀到最後的連結 · Cookie 存不住時會消失的閱覽券與優惠，用 Email 永久保存",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
       friendT: "🎁 用分享按鈕送出邀請立刻 +1 張 · 朋友完成信箱註冊再 +1 張！",
       friendS: "用 LINE·簡訊·WhatsApp 按鈕邀請 → 您 +1 張，朋友也免費 1 本（雙方 1+1）· 立即寄到信箱",
@@ -1846,8 +1846,8 @@
 
   /* 2026-12-20 04:08 — 잠금 창 피클 보조 카드: 단순 링크가 아니라 '체류 시간 체크 기반 자동 잠금 해제' (KO·EN·JA 전용 · ZH 절대 제외)
      · 버튼 클릭 → 새 탭으로 피클 초대 https://pickle.com/i/QB4RWFP2K5KR 열기 + "피클 초대 창이 열렸습니다! …" 대기 안내
-     · document.visibilityState / focus 복귀 시 나갔다 돌아온 경과 시간 ≥ 15초 → "피클 시작 확인! 책이 열렸습니다 🎉" + 이 책 전편 자동 해제
-     · 15초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
+     · 2026-12-21 — document.visibilityState / window blur 로 나간 시각을 기록하고 focus / visibilitychange 복귀 시 경과 시간 ≥ 20초 → 새로고침 없이 즉시 "피클 시작 확인! …" + 잠금 모달 닫힘 + 이 책 전편 자동 해제(+ 남은 2장 저장)
+     · 20초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
   var GATE_PICKLE_TXT = {
     ko: { btn: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →",
           wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 원하는 책 무료 열람권 3장이 지급됩니다 (잠시 대기 중…)",
@@ -1905,7 +1905,7 @@
     return { btn: t.btn.replace(/\{N\}/g, nm), wait: t.wait.replace(/\{N\}/g, nm), ok: t.ok.replace(/\{N\}/g, nm), early: t.early.replace(/\{N\}/g, nm) };
   }
   var GATE_PICKLE_URL = "https://pickle.com/i/QB4RWFP2K5KR";
-  var GATE_PICKLE_MIN_AWAY = 15000;
+  var GATE_PICKLE_MIN_AWAY = 20000;
   var PICKLE_UNLOCK_KEY = "korenart_pickle_unlocked_v1";
   var PICKLE_BONUS_KEY = "korenart_pickle_bonus_v1";
   var PICKLE_CLAIMED_KEY = "korenart_pickle_claimed_v1";
@@ -1979,7 +1979,7 @@
     var cur = pickleBonusGet();
     return !(cur && cur.remaining > 0);
   }
-  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 15초 체류 후 복귀 시 3장 전액 지급 */
+  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 20초 체류 후 복귀 시 3장 전액 지급 */
   function pickleBonusGrantFull() {
     var cur = pickleBonusGet();
     if (cur && cur.remaining > 0) return cur;
@@ -2002,6 +2002,12 @@
     PICKLE_GATE.mode = isGate ? "gate" : "page";
     if (isGate) setPickleAuxMsg(pt.wait, "is-wait");
   }
+  /* 2026-12-21 — 20초 복귀 즉시 자동 오픈: 나간 시각은 visibilitychange(hidden)와 window blur 둘 다에서 기록하고
+     (별도 창·새 탭으로 열려 원래 창이 hidden 이 되지 않는 데스크톱 경우 포함), focus / visibilitychange(visible) 복귀 시 판정한다. */
+  function pickleAuxLeave() {
+    if (!PICKLE_GATE.pending || PICKLE_GATE.hiddenAt) return;
+    PICKLE_GATE.hiddenAt = Date.now();
+  }
   function pickleAuxReturn() {
     if (!PICKLE_GATE.pending) return;
     if (document.visibilityState === "hidden") return;
@@ -2014,45 +2020,53 @@
     if (!pt) { PICKLE_GATE.pending = false; return; }
     if (away >= GATE_PICKLE_MIN_AWAY) {
       PICKLE_GATE.pending = false;
-      if (!pickleCanGrant3()) {
-        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
-        return;
-      }
       /* 잠금 창·인라인 잠금 안내의 피클 버튼(mode=gate)이면: 지금 보던 이 책 즉시 해제(1권 사용) + 남은 2장 저장 */
       var lockedReader = (mode === "gate" && C.page === "read" && C.slug && GATE.active && !GATE.unlocked && !C.free && !pickleSlugUnlocked(C.slug) && !isUnlocked());
       if (lockedReader) {
-        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
+        if (!pickleCanGrant3()) {
+          /* 이미 다른 창에서 받았거나 남은 보너스가 있으면 그중 1장으로 지금 책을 즉시 해제 */
+          var curB = pickleBonusGet();
+          if (curB && curB.remaining > 0) {
+            var usedB = pickleBonusUse(C.slug);
+            if (usedB) {
+              var btx = (usedB.remaining > 0 ? (GATE_PICKLE_BONUS_OK[gl] || GATE_PICKLE_BONUS_OK.en) : (GATE_PICKLE_BONUS_ZERO[gl] || GATE_PICKLE_BONUS_OK[gl] || GATE_PICKLE_BONUS_OK.en)).replace("{n}", String(usedB.remaining));
+              try { toast(btx); } catch (e) {}
+              try { applyMemberUnlock(true); } catch (e) {}
+              try { refreshMemberUI(); } catch (e) {}
+              return;
+            }
+          }
+          if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
+          return;
+        }
         try { toast(pt.ok); } catch (e) {}
         pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
         pickleBonusGrant();           /* 남은 보너스 2권 저장 — 총 3권, 계정/기기당 1회 */
+        /* 즉시 잠금 모달을 닫고 전편 해제(광고 포함 리더 모드) — 새로고침 없이 그 자리에서 열린다 */
+        try { applyMemberUnlock(true); } catch (e) { try { unlockAndRefresh(); } catch (e2) {} }
         try { refreshMemberUI(); } catch (e) {}
-        if (PICKLE_GATE.unlockTimer) clearTimeout(PICKLE_GATE.unlockTimer);
-        PICKLE_GATE.unlockTimer = setTimeout(function () {
-          PICKLE_GATE.unlockTimer = 0;
-          try { unlockAndRefresh(); } catch (e) {}
-          try { refreshMemberUI(); } catch (e) {}
-        }, 1400);
       } else {
         /* 잠금 없는 페이지(계산기·목록·상세·해제된 무료 리더 등): 원하는 책 무료 열람권 3장 즉시 지급 */
         pickleBonusGrantFull();
-        if (mode === "gate") setPickleAuxMsg(pt.ok, "is-ok");
         try { toast(pt.ok); } catch (e) {}
+        if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
         try { refreshMemberUI(); } catch (e) {}
       }
     } else {
+      /* 20초 미만 — 다시 시도할 수 있게 대기 상태를 풀고 부드럽게 안내 */
+      PICKLE_GATE.pending = false;
       if (mode === "gate") setPickleAuxMsg(pt.early, "is-early");
     }
   }
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") {
-      if (PICKLE_GATE.pending) PICKLE_GATE.hiddenAt = Date.now();
-    } else {
-      pickleAuxReturn();
-    }
+    if (document.visibilityState === "hidden") pickleAuxLeave();
+    else pickleAuxReturn();
   });
   window.addEventListener("focus", function () { try { pickleAuxReturn(); } catch (e) {} });
+  window.addEventListener("blur", function () { try { pickleAuxLeave(); } catch (e) {} });
+  window.addEventListener("pagehide", function () { try { pickleAuxLeave(); } catch (e) {} });
   /* 2026-12-20 05:30 — 상단·중간·잠금창·하단 등 모든 피클 배너([data-mz-pickle-link]) 클릭 시
-     15초 체류 후 복귀 감지를 연결 (잠금창 버튼은 data-mz-pickle-start 로 자체 처리) */
+     20초 체류 후 복귀 감지를 연결 (잠금창 버튼은 data-mz-pickle-start 로 자체 처리) */
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("[data-mz-pickle-link]") : null;
     if (!a) return;

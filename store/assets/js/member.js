@@ -198,16 +198,16 @@
       zh: "完成電子郵件註冊或登入後，就能立即複製專屬您的推薦連結！（邀請的您也免費 1 本・朋友也免費 1 本）"
     },
     keep_credits_hint: {
-      ko: "💡 이 열람권을 잃어버리지 않고 평생 보관하려면?",
-      en: "💡 Want to keep these passes forever instead of losing them?",
-      ja: "💡 この閲覧券をなくさずにずっと保管するには？",
-      zh: "💡 想永久保存這些閱覽券、不用擔心遺失嗎？"
+      ko: "💡 쿠키에만 담아 두면 기기를 바꾸거나 브라우저를 정리할 때 열람권이 사라질 수 있어요. 이메일 한 줄이면 내 열람권과 혜택을 평생 안전하게 보관하고, 어디서든 이어서 쓸 수 있습니다.",
+      en: "💡 Saved only in this browser's cookies, your passes can disappear when you switch devices or tidy up your browser. Add one line of email and your passes and perks stay safe for good — ready to pick up again anywhere.",
+      ja: "💡 クッキーだけでは、機種変更やブラウザの整理で閲覧券が消えてしまうことがあります。メールアドレスを1行入れておけば、閲覧券と特典を一生ものとして安全に保管でき、どの端末からでも続きを使えます。",
+      zh: "💡 只存在瀏覽器 Cookie 裡，換手機或清理瀏覽器時，閱覽券可能就會不見。只要留一行 Email，就能把閱覽券和優惠永久妥善保存，到哪裡都能接著用。"
     },
     keep_credits_btn: {
-      ko: "📩 이메일 등록하고 +1장 더 받기",
-      en: "📩 Sign up with email and get +1 more",
-      ja: "📩 メール登録して＋1枚もらう",
-      zh: "📩 完成電子郵件註冊再拿 +1 張"
+      ko: "📩 이메일 한 줄로 평생 보관하고 +1장 받기",
+      en: "📩 Keep my passes for good with one email (+1 pass)",
+      ja: "📩 メール1行でずっと保管して＋1枚もらう",
+      zh: "📩 留一行 Email 永久保存，再拿 +1 張"
     },
     nav_credit: {
       ko: "🎟️ 원하는 책 무료 열람권 {N}장",

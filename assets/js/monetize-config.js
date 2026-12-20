@@ -386,7 +386,7 @@ window.MONETIZE = {
     { topic: "cert-boki", re: "^cert-boki-jp$" },
     { topic: "cert-electrical", re: "^cert-electrical$" },
     { topic: "cert-driver", re: "^cert-driver$" },
-    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-english-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$)" },
+    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-english-zh$|gsat-math-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$)" },
     { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
@@ -434,7 +434,7 @@ window.MONETIZE = {
 
   /* ---------- 7b. 글로벌 고단가 AI 구독 제휴 (PartnerStack 승인 후 활성 · en/ja/zh 전용) ----------
      · offer[lang] 이 { url, text, sub, cta, partner } 로 채워지면 그 언어 페이지 상단 배너가
-       한국어 피클 AI 배너와 완전히 같은 방식(새 창 → 무료 가입 완료 후 15초 이상 복귀 → 원하는 책 3장 보너스)으로 동작한다.
+       한국어 피클 AI 배너와 완전히 같은 방식(새 창 → 무료 가입 완료 후 20초 이상 복귀 → 원하는 책 3장 보너스)으로 동작한다.
        승인 전(비어 있음)에는 피클 배너 없이 '이메일 무료 등록 + 친구 초대(1+1)' 배너만 깔끔하게 표시된다.
      · partners[] 에 url 이 채워지면 같은 배너 하단에 고단가 AI 제휴 링크(data-mz-global-ai)가 자동으로 붙는다. */
   globalAI: {

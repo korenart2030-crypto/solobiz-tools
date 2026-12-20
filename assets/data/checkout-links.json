@@ -2277,6 +2277,15 @@
    "ja": null,
    "zh": null
   },
+  "gsat-math-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
   "math-csat-kr": {
    "littly": null,
    "payhip": null,
@@ -4250,6 +4259,14 @@
    "lang": "zh",
    "url": null,
    "store": "https://korenart.kr/store/p/zh/gsat-english-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "gsat-math-zh": {
+   "slug": "gsat-math-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/gsat-math-zh.html",
    "price": "US$4.99",
    "in_store": true
   },
