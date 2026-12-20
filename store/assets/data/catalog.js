@@ -15834,10 +15834,10 @@ window.STORE = {
     "cn": "15分鐘備餐30套：從採購到裝盒"
    },
    "sub": {
-    "kr": "약 35쪽 (35화면) · 일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트",
-    "en": "Approx. 35 pages (35 screens) · Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you",
-    "jp": "約35ページ (35画面) · 日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット",
-    "cn": "約35頁 (35畫面) · 週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做"
+    "kr": "약 268쪽 (60화면) · 도표·도해 230개 · 저장형 체크리스트 61박스(326항목) · 계산·공식 카드 56개 · 핵심 카드 60개 · 전체 목차 60링크 · 일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트",
+    "en": "Approx. 268 pages (60 screens) · 230 SVG figures · 61 saved checklists (326 items) · 56 calculator cards · 60 key cards · 60-link contents · Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you",
+    "jp": "約268ページ (60画面) · 図解230点 · 保存チェックリスト61ボックス（326項目） · 計算・公式カード56点 · 要点カード60枚 · 全体目次60リンク · 日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット",
+    "cn": "約268頁 (60畫面) · 圖解 230 點 · 儲存型檢查表 61 盒（326 項） · 計算·公式卡 56 個 · 重點卡 60 張 · 完整目錄 60 連結 · 週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做"
    },
    "hook": {
     "kr": "일요일 90분으로 평일 저녁 15분. 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트.",
