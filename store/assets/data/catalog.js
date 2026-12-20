@@ -5480,10 +5480,10 @@ window.STORE = {
     "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25"
    },
    "sub": {
-    "kr": "총 67쪽 · 목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 75와 심리 원리",
-    "en": "67 pages · Draw the line without raising your voice — 25 situations, 75 scripts, and the psychology behind each one",
-    "jp": "全67ページ · 声を張らずに線を引く文 — 場面別台本75と心理原理",
-    "cn": "共67頁 · 不提高嗓門也能劃線的句子 — 場景話術75與心理原理"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill",
+    "jp": "正式教材級 全60画面（計62画面） · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練"
    },
    "hook": {
     "kr": "이 책은 ‘세게 말하기’가 아니라 ‘같은 말을 다르게 하기’를 다룬다.",
@@ -5656,10 +5656,10 @@ window.STORE = {
     "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 75와 심리 원리 — 협상 잘하는 법 · 거절하는 말 · 진상 고객 대응. SoloBiz Tools.",
-    "en": "Draw the line without raising your voice — 25 situations, 75 scripts, and the psychology behind each one — boundary scripts · how to say no · difficult people. SoloBiz Tools.",
-    "jp": "声を張らずに線を引く文 — 場面別台本75と心理原理 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "不提高嗓門也能劃線的句子 — 場景話術75與心理原理 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련. 정식 교재급 60화면(총 62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 협상 잘하는 법 · 거절하는 말 · 진상 고객 대응. SoloBiz Tools.",
+    "en": "Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill. Full 60-screen textbook edition (62 screens in all) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — boundary scripts · how to say no · difficult people. SoloBiz Tools.",
+    "jp": "声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング。正式教材級 全60画面（計62画面） · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練。正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/calm-boundary-kr-card.webp",
