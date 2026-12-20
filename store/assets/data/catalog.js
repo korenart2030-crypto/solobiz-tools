@@ -6429,10 +6429,10 @@ window.STORE = {
     "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感"
    },
    "sub": {
-    "kr": "총 58쪽 · 매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21",
-    "en": "58 pages · Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business",
-    "jp": "全58ページ · 売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21",
-    "cn": "共58頁 · 銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business",
+    "jp": "正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條"
    },
    "hook": {
     "kr": "이 책은 ‘열심히 하면 된다’는 말을 숫자로 바꾸는 책이다.",
@@ -6603,10 +6603,10 @@ window.STORE = {
     "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21 — 첫해 사업 · 사업 숫자 · 현금흐름 관리. SoloBiz Tools.",
-    "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business — first year business · cash flow · margin. SoloBiz Tools.",
-    "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21. 정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 첫해 사업 · 사업 숫자 · 현금흐름 관리. SoloBiz Tools.",
+    "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business. Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — first year business · cash flow · margin. SoloBiz Tools.",
+    "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21。正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
+    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條。正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/first-year-numbers-kr-card.webp",
@@ -14864,10 +14864,10 @@ window.STORE = {
     "cn": "Excel與線上表格：30個真正省時間的函式與自動化"
    },
    "sub": {
-    "kr": "총 25쪽 · 매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차",
-    "en": "25 pages · The half-day monthly report becomes three minutes — thirty formulas and the automations around them",
-    "jp": "全25ページ · 半日かかった集計が3分に — コピペで使える関数30と自動化の手順",
-    "cn": "共25頁 · 半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · The half-day monthly report becomes three minutes — thirty formulas and the automations around them",
+    "jp": "正式教材級 全60画面（計62画面） · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 半日かかった集計が3分に — コピペで使える関数30と自動化の手順",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程"
    },
    "hook": {
     "kr": "매달 반나절 걸리던 집계를 3분으로. 복사해서 바로 쓰는 함수 30개와 자동화 절차.",
@@ -15041,10 +15041,10 @@ window.STORE = {
     "cn": "Excel與線上表格：30個真正省時間的函式與自動化 | Excel函式大全 · 表格自動化"
    },
    "seoDesc": {
-    "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차 — 엑셀 함수 정리 · 구글시트 자동화 · 엑셀 배우기. SoloBiz Tools.",
-    "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them — excel formulas cheat sheet · google sheets automation · spreadsheet templates. SoloBiz Tools.",
-    "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順 — エクセル 関数 一覧 · スプレッドシート 自動化 · Excel 時短. SoloBiz Tools.",
-    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程 — Excel函式大全 · 表格自動化 · VLOOKUP用法. SoloBiz Tools."
+    "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차. 정식 교재급 60화면(총 62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 엑셀 함수 정리 · 구글시트 자동화 · 엑셀 배우기. SoloBiz Tools.",
+    "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them. Full 60-screen textbook edition (62 screens in all) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — excel formulas cheat sheet · google sheets automation · spreadsheet templates. SoloBiz Tools.",
+    "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順。正式教材級 全60画面（計62画面） · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — エクセル 関数 一覧 · スプレッドシート 自動化 · Excel 時短. SoloBiz Tools.",
+    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程。正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — Excel函式大全 · 表格自動化 · VLOOKUP用法. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/sheet-automation-30-kr-card.webp",
