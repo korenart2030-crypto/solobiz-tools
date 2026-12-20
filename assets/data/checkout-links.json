@@ -2303,6 +2303,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "tw-realtor-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "bigdata-analyst-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4248,6 +4266,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/boki2-jp.html",
    "price": "¥500",
+   "in_store": true
+  },
+  "tw-realtor-zh": {
+   "slug": "tw-realtor-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/tw-realtor-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "bigdata-analyst-kr": {
+   "slug": "bigdata-analyst-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/bigdata-analyst-kr.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }

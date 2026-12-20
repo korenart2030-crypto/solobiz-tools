@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 259종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 261종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 259종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 261종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 259종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 261종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "259 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "261 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 259 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 261 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (259 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (261 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全259点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全261点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体259点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体261点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体259点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体261点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 259 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 261 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 259 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 261 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 259 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 261 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -22685,6 +22685,212 @@ window.STORE = {
    ]
   },
   {
+   "id": "bigdata-analyst-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 빅데이터분석기사 필기·실기 완전 정복 정식 교재",
+    "en": "2027 Big Data Analysis Engineer — Written & Practical Complete Textbook (Korean edition)",
+    "jp": "2027 ビッグデータ分析技師 筆記・実技 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 大數據分析技師 筆試·實技 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 464쪽 (100화면) · 2027 빅데이터분석기사 100화면 정식 교재 · 제1과목 빅데이터 분석 기획 · 제2과목 빅데이터 탐색 · 제3과목 빅데이터 모델링 · 제4과목 빅데이터 결과 해석 · 실기 파이썬 제1·2·3유형 · 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 26개 · 비교 카드 20개 · 핵심 카드 100개 · 표 91개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G",
+    "en": "Approx. 464 pages (100 screens) · 2027 Big Data Analysis Engineer textbook (Korean edition) · 318 SVG figures · 99 saved checklists (604 items) · 26 formula cards · 20 comparison cards · 100 key cards · 91 tables · 100-link contents · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G",
+    "jp": "約 464 ページ (100 画面) · 2027 ビッグデータ分析技師 正規教材（韓国語版） · 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 26 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 91 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G",
+    "cn": "約 464 頁 (100 畫面) · 2027 大數據分析技師 正規教材（韓文版） · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 26 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 91 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "빅데이터분석기사는 과목의 지도에서 절반이 갈립니다 — 4과목과 실기 파이썬 3유형을 100화면·도해 318개로 정리하는 정식 교재.",
+    "en": "Half of the Big Data Analysis Engineer exam is decided by the map of subjects — four written subjects and three practical Python types in 100 screens and 318 figures.",
+    "jp": "ビッグデータ分析技師は科目の地図で半分が決まる — 4科目と実技パイソン3類型を100画面・図解318点で整理する正規教材。",
+    "cn": "大數據分析技師有一半勝負在科目地圖 — 4 科目與實技 Python 3 類型以 100 畫面·圖解 318 張整理的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 464쪽 (100화면) — 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 26개 · 비교 카드 20개 · 핵심 카드 100개 · 표 91개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G",
+     "필기 4과목 + 실기 파이썬 3유형 — 빅데이터 분석 기획 · 빅데이터 탐색 · 빅데이터 모델링 · 빅데이터 결과 해석 · 실기 파이썬 제1·2·3유형",
+     "실전 기출 변형 100문항 — 제1~4과목 각 25문항, 해설·오답 함정·풀이 팁·근거 화면, 정답 ①~④ 각 25개",
+     "핵심 공식·알고리즘·코드 60선(F01~F60) — 12개 × 5쪽으로 정리한 PART 6",
+     "웹 리더 — korenart.kr/read/bigdata-analyst-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 464 pages (100 screens) — 318 SVG figures · 99 saved checklists (604 items) · 26 formula cards · 20 comparison cards · 100 key cards · 91 tables · 100-link contents · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G",
+     "Four written subjects + three practical Python types — Planning · Exploration · Modeling · Interpretation · Python types 1–3",
+     "100 practice questions (25 per subject) with solutions, traps, tips and source screens — answers ①–④, 25 each",
+     "60 Key Formulas, Algorithms & Code (F01–F60) in Part 6",
+     "Web reader — korenart.kr/read/bigdata-analyst-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 464 ページ (100 画面) — 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 26 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 91 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G",
+     "筆記4科目＋実技パイソン3類型 — ビッグデータ分析企画・探索・モデリング・結果解釈・実技パイソン第1〜3類型",
+     "実戦100問（第1〜4科目 各25問）— 解説・罠・ヒント・根拠画面つき、正解 ①〜④ 各25問",
+     "核心公式・アルゴリズム・コード 60 選（F01〜F60）— PART 6",
+     "ウェブリーダー — korenart.kr/read/bigdata-analyst-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 464 頁 (100 畫面) — 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 26 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 91 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G",
+     "筆試 4 科目＋實技 Python 3 類型 — 大數據分析企劃·探索·建模·結果解讀·實技 Python 第1〜3類型",
+     "實戰 100 題（第1〜4科目 各25題）— 附解析·陷阱·提示·依據畫面，正解 ①〜④ 各 25 題",
+     "核心公式·演算法·程式碼 60 選（F01〜F60）— PART 6",
+     "網頁閱讀器 — korenart.kr/read/bigdata-analyst-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 464,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 464쪽)",
+    "en": "Web reader, 100 screens (approx. 464 pages)",
+    "jp": "ウェブリーダー100画面（約464ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 464 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "빅데이터분석기사",
+     "빅데이터분석기사 필기",
+     "빅데이터분석기사 실기"
+    ],
+    "en": [
+     "Big Data Analysis Engineer",
+     "빅데이터분석기사"
+    ],
+    "jp": [
+     "ビッグデータ分析技師",
+     "韓国 データ分析"
+    ],
+    "cn": [
+     "大數據分析技師",
+     "빅데이터분석기사"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "빅데이터분석기사 필기 4과목과 실기 파이썬 제1·2·3유형을 100화면에 담고, 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 계산·공식 카드 26개 · 비교 카드 20개 · 핵심 카드 100개 · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Big Data Analysis Engineer exam in 100 screens: four written subjects and three practical Python types, 318 figures, 99 saved checklists (604 items), 26 formula cards, 20 comparison cards, 100 key cards, 100 practice questions, 60 key formulas, algorithms and code, and Appendices A–G.",
+    "jp": "2027 ビッグデータ分析技師の筆記4科目と実技パイソン3類型を100画面に。図解318点、保存チェックリスト99ボックス（604項目）、計算・公式カード26点、比較カード20点、要点カード100枚、実戦100問、核心公式・アルゴリズム・コード60選、付録A〜Gで整理。",
+    "cn": "將 2027 大數據分析技師 筆試 4 科目與實技 Python 3 類型收錄於 100 畫面：圖表·圖解 318 張、儲存型檢核表 99 盒（604 項）、計算·公式卡 26 張、比較卡 20 張、重點卡 100 張、實戰 100 題、核心公式·演算法·程式碼 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 빅데이터분석기사 필기·실기를 준비하며 4과목과 실기 파이썬 3유형을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Big Data Analysis Engineer written and practical exams who want all four subjects and Python types 1–3 in one book.",
+    "jp": "2027 ビッグデータ分析技師の筆記・実技に向けて4科目とパイソン3類型を一冊で整理したい受験生。",
+    "cn": "準備 2027 大數據分析技師 筆試·實技、想把 4 科目與 Python 3 類型一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "빅데이터분석기사",
+     "약 464쪽 (100화면)",
+     "도표·도해 318개",
+     "실전 기출 변형 100문항",
+     "핵심 공식·코드 60선",
+     "부록 A~G"
+    ],
+    "en": [
+     "Big Data Analysis Engineer",
+     "Approx. 464 pages (100 screens)",
+     "318 SVG figures",
+     "100 practice questions",
+     "60 key formulas & code",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "ビッグデータ分析技師",
+     "約 464 ページ (100 画面)",
+     "図解 318 点",
+     "実戦 100 問",
+     "核心公式・コード 60 選",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "大數據分析技師",
+     "約 464 頁 (100 畫面)",
+     "圖表·圖解 318 張",
+     "實戰 100 題",
+     "核心公式·程式碼 60 選",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 빅데이터분석기사 필기·실기 완전 정복 정식 교재 | 100화면 · 도표 318개 · 실전 기출 100문항",
+    "en": "2027 Big Data Analysis Engineer — Written & Practical Complete Textbook (Korean edition)",
+    "jp": "2027 ビッグデータ分析技師 筆記・実技 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 大數據分析技師 筆試·實技 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 464쪽 (100화면) · 제1과목 빅데이터 분석 기획 · 빅데이터 탐색 · 빅데이터 모델링 · 빅데이터 결과 해석 · 실기 파이썬 3유형 · 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G · ₩4,900.",
+    "en": "Approx. 464 pages (100 screens) · 318 SVG figures · 99 saved checklists (604 items) · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G · ₩4,900.",
+    "jp": "約 464 ページ (100 画面) · 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G · ₩4,900.",
+    "cn": "約 464 頁 (100 畫面) · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/bigdata-analyst-kr-ko-card.webp",
+    "big_kr": "assets/covers/bigdata-analyst-kr-ko.webp",
+    "en": "assets/covers/bigdata-analyst-kr-ko-card.webp",
+    "big_en": "assets/covers/bigdata-analyst-kr-ko.webp",
+    "jp": "assets/covers/bigdata-analyst-kr-ko-card.webp",
+    "big_jp": "assets/covers/bigdata-analyst-kr-ko.webp",
+    "cn": "assets/covers/bigdata-analyst-kr-ko-card.webp",
+    "big_cn": "assets/covers/bigdata-analyst-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
    "id": "sat-math-en",
    "cat": "new",
    "kind": "book",
@@ -23712,6 +23918,213 @@ window.STORE = {
     "big_jp": "assets/covers/gsat-english-zh-zh.webp",
     "cn": "assets/covers/gsat-english-zh-zh-card.webp",
     "big_cn": "assets/covers/gsat-english-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tw-realtor-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 부동산경리인(不動產經紀人) 民法·토지법규·실무 만점 정통 교재＆역대 기출 100선 (번체중국어판)",
+    "en": "2027 Taiwan Real Estate Broker (不動產經紀人) — Civil Law, Land Law & Practice Complete Textbook & 100 Practice Questions (Traditional Chinese edition)",
+    "jp": "2027 台湾・不動産経紀人 民法・土地法規与実務 満点正統教材＆歴届試題100選（繁体字中国語版）",
+    "cn": "2027 台灣不動產經紀人·民法·土地法規與實務滿分正統教材＆歷屆試題100選"
+   },
+   "sub": {
+    "kr": "約 404 頁 (100 畫面) · 2027 台灣不動產經紀人 正統教材 · 五大科目完整攻略 · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 計算·公式卡 58 張 · 比較卡 32 張 · 核心卡 99 張 · 表格 92 個 · 完整目錄 100 連結 · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G",
+    "en": "Approx. 404 pages (100 screens) · 2027 Taiwan Real Estate Broker textbook (Traditional Chinese edition) · 5 subjects · 314 charts & diagrams · 99 saved checklists (677 items) · 58 formula cards · 32 comparison cards · 99 key cards · 92 tables · 100-link contents · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G",
+    "jp": "約 404 ページ (100 画面) · 2027 台湾・不動産経紀人 正統教材（繁体字中国語版） · 5科目 · 図表314点 · 保存チェックリスト99ボックス（677項目） · 計算・公式カード58点 · 比較カード32点 · 要点カード99枚 · 表92点 · 全体目次100リンク · 実戦模擬100題 · 核心法条・税率計算60選 · 付録A〜G",
+    "cn": "約 404 頁 (100 畫面) · 2027 台灣不動產經紀人 正統教材 · 五大科目完整攻略 · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 計算·公式卡 58 張 · 比較卡 32 張 · 核心卡 99 張 · 表格 92 個 · 完整目錄 100 連結 · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "부동산경리인은 법조문＋계산＋실무의 시험 — 5과목을 100화면·도표 314개로 정리하는 정통 교재.",
+    "en": "The Real Estate Broker exam tests statutes, tax maths and practice — five subjects in 100 screens and 314 figures.",
+    "jp": "不動産経紀人は「条文＋計算＋実務」の試験 — 5科目を100画面・図表314点で整理する正統教材。",
+    "cn": "不動產經紀人是「讀法規＋會算＋懂實務」的證照 — 五大科目以 100 畫面·圖表 314 張整理的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級網頁閱讀器 約 404 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 計算·公式卡 58 張 · 比較卡 32 張 · 核心卡 99 張 · 表格 92 個 · 完整目錄 100 連結 · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G",
+     "五大科目 — 國文（作文）·民法概要·不動產估價概要·土地法與土地相關稅法概要·不動產經紀相關法規概要",
+     "實戰模擬 100 題（4 大專業科目 × 25 題）— 民法 25·土地法稅法 25·經紀法規 25·估價 25，答案 ①~④ 各 25 題",
+     "核心法條·稅率計算 60 選（c01~c60）— 民法·物權·土地法與稅法·經紀法規·不動產估價",
+     "網頁閱讀器 — korenart.kr/read/tw-realtor-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 404 pages (100 screens) — 314 charts & diagrams · 99 saved checklists (677 items) · 58 formula cards · 32 comparison cards · 99 key cards · 92 tables · 100-link contents · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G",
+     "Five subjects — Chinese Composition · Civil Law · Real Estate Valuation · Land Law & Land-related Tax Law · Real Estate Brokerage Regulations",
+     "100 mock questions (4 subjects × 25) with solutions, traps and source screens — answers ①–④, 25 each",
+     "60 Key Statutes & Tax Calculations (c01–c60) — civil law, property, land law & tax, brokerage regulations, valuation",
+     "Web reader — korenart.kr/read/tw-realtor-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 404 ページ (100 画面) — 図表314点 · 保存チェックリスト99ボックス（677項目） · 計算・公式カード58点 · 比較カード32点 · 要点カード99枚 · 表92点 · 全体目次100リンク · 実戦模擬100題 · 核心法条・税率計算60選 · 付録A〜G",
+     "5科目 — 國文（作文）·民法概要·不動産估価概要·土地法と土地関連税法概要·不動産経紀関連法規概要",
+     "実戦模擬100題（4専門科目×25題）— 民法25・土地法税法25・経紀法規25・估価25、正解 ①〜④ 各25題",
+     "核心法条・税率計算60選（c01〜c60）— 民法・物権・土地法と税法・経紀法規・不動産估価",
+     "ウェブリーダー — korenart.kr/read/tw-realtor-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 404 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 計算·公式卡 58 張 · 比較卡 32 張 · 核心卡 99 張 · 表格 92 個 · 完整目錄 100 連結 · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G",
+     "五大科目 — 國文（作文）·民法概要·不動產估價概要·土地法與土地相關稅法概要·不動產經紀相關法規概要",
+     "實戰模擬 100 題（4 大專業科目 × 25 題）— 民法 25·土地法稅法 25·經紀法規 25·估價 25，答案 ①~④ 各 25 題",
+     "核心法條·稅率計算 60 選（c01~c60）— 民法·物權·土地法與稅法·經紀法規·不動產估價",
+     "網頁閱讀器 — korenart.kr/read/tw-realtor-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 404,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 404 頁）",
+    "en": "Web reader, 100 screens (approx. 404 pages)",
+    "jp": "ウェブリーダー100画面（約404ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 404 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "不動產經紀人",
+     "台灣不動產經紀人",
+     "부동산경리인"
+    ],
+    "en": [
+     "Taiwan real estate broker",
+     "不動產經紀人"
+    ],
+    "jp": [
+     "不動産経紀人",
+     "台湾 不動産"
+    ],
+    "cn": [
+     "不動產經紀人",
+     "不動產經紀人 歷屆試題",
+     "不動產估價"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 台灣不動產經紀人 시험 5과목을 100화면에 담고, 도표·도해 314개 · 저장형 체크리스트 99박스(677항목) · 계산·공식 카드 58개 · 비교 카드 32개 · 핵심 카드 99개 · 실전 100문항 · 핵심 법조·세율 계산 60선 · 부록 A~G로 정리했습니다.",
+    "en": "All five subjects of the 2027 Taiwan Real Estate Broker exam in 100 screens: 314 figures, 99 saved checklists (677 items), 58 formula cards, 32 comparison cards, 99 key cards, 100 mock questions, 60 key statutes and tax calculations, and Appendices A–G.",
+    "jp": "2027 台湾・不動産経紀人試験の5科目を100画面に。図表314点、保存チェックリスト99ボックス（677項目）、計算・公式カード58点、比較カード32点、要点カード99枚、実戦100題、核心法条・税率計算60選、付録A〜Gで整理。",
+    "cn": "將 2027 台灣不動產經紀人五大科目收錄於 100 畫面：圖表·圖解 314 張、儲存型檢核表 99 盒（677 項）、計算·公式卡 58 張、比較卡 32 張、核心卡 99 張、實戰模擬 100 題、核心法條·稅率計算 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 대만 부동산경리인 시험을 준비하며 민법·토지법·경리규정·감정평가를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Real Estate Broker exam who want civil law, land law, brokerage regulations and valuation organised in one book.",
+    "jp": "2027 台湾・不動産経紀人試験に向けて民法・土地法・経紀法規・不動産估価を一冊で整理したい受験生。",
+    "cn": "準備 2027 不動產經紀人考試、想把民法·土地法與稅法·經紀法規·不動產估價一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "不動產經紀人",
+     "約 404 頁 (100 畫面)",
+     "圖表·圖解 314 張",
+     "實戰模擬 100 題",
+     "核心法條 60 選",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Taiwan real estate broker",
+     "Approx. 404 pages (100 screens)",
+     "314 charts & diagrams",
+     "100 mock questions",
+     "60 key statutes",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "不動産経紀人",
+     "約 404 ページ (100 画面)",
+     "図表 314 点",
+     "実戦模擬 100 題",
+     "核心法条 60 選",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "不動產經紀人",
+     "約 404 頁 (100 畫面)",
+     "圖表·圖解 314 張",
+     "實戰模擬 100 題",
+     "核心法條·稅率計算 60 選",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 台灣不動產經紀人·民法·土地法規與實務滿分正統教材＆歷屆試題100選（繁體中文版）",
+    "en": "2027 Taiwan Real Estate Broker — Complete Textbook & 100 Practice Questions (Traditional Chinese edition)",
+    "jp": "2027 台湾・不動産経紀人 満分正統教材＆歴届試題100選（繁体字中国語版）",
+    "cn": "2027 台灣不動產經紀人·民法·土地法規與實務滿分正統教材＆歷屆試題100選 | 100 畫面 · 圖表 314 張 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 404 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (677 items) · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G · US$4.99.",
+    "jp": "約 404 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（677 項目） · 実戦模擬 100 題 · 核心法条・税率計算 60 選 · 付録 A〜G · US$4.99.",
+    "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/tw-realtor-zh-zh-card.webp",
+    "big_kr": "assets/covers/tw-realtor-zh-zh.webp",
+    "en": "assets/covers/tw-realtor-zh-zh-card.webp",
+    "big_en": "assets/covers/tw-realtor-zh-zh.webp",
+    "jp": "assets/covers/tw-realtor-zh-zh-card.webp",
+    "big_jp": "assets/covers/tw-realtor-zh-zh.webp",
+    "cn": "assets/covers/tw-realtor-zh-zh-card.webp",
+    "big_cn": "assets/covers/tw-realtor-zh-zh.webp"
    },
    "previews": {
     "kr": [],
