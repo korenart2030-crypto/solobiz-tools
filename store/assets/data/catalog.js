@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 269종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 270종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 269종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 270종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 269종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 270종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "269 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "270 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 269 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 270 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (269 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (270 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全269点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全270点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体269点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体270点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体269点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体270点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 269 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 270 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 269 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 270 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 269 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 270 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -25820,6 +25820,215 @@ window.STORE = {
     "big_jp": "assets/covers/cna-care-en-en.webp",
     "cn": "assets/covers/cna-care-en-en-card.webp",
     "big_cn": "assets/covers/cna-care-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "care-worker-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "zh"
+   ],
+   "title": {
+    "kr": "2027 대만 照顧服務員(돌봄종사자) 단일급 기술사 학술과 완전공략 정식 교재＆실전 모의 100문항 (번체중국어판)",
+    "en": "2027 Taiwan Care Worker (照顧服務員) Single-Level Technician — Academic & Practical Complete Textbook & 100 Practice Questions (Traditional Chinese edition)",
+    "jp": "2027 台湾・照顧服務員 単一級技術士 学術科完全攻略 正統教材＆実戦模擬100題（繁体字中国語版）",
+    "cn": "2027 照顧服務員單一級技術士 學術科完全攻略：正統教材＆實戰模擬100題"
+   },
+   "sub": {
+    "kr": "약 376쪽 (100화면) · 2027 照顧服務員(17800) 단일급 기술사 학술과 정식 교재 · 학과 6대 작업항목＋4대 공통과목 · 술과 7대 항목 단계별 · 장기요양 2.0/3.0 제도 실무 · 임상 간호 18편 · 도표 306개 · 저장 체크리스트 99박스(604항목) · 표 80개 · 계산 카드 9개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 376 pages (100 screens) · 2027 Taiwan Care Worker (17800) Single-Level Technician textbook (Traditional Chinese edition) · Academic: 6 work areas + 4 common subjects · Practical: 7 skill items step by step · Long-term care 2.0/3.0 · 18 clinical care topics · 306 SVG figures · 99 saved checklists (604 items) · 80 tables · 9 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 376 ページ (100 画面) · 2027 台湾・照顧服務員（17800）単一級技術士 正規教材（繁体字中国語版）· 学科 6 大項目＋4 大共通科目 · 実技 7 大項目を段階別 · 長照 2.0/3.0 制度実務 · 臨床照護 18 篇 · 図解 306 点 · 保存チェックリスト 99 ボックス(604 項目) · 表 80 点 · 計算カード 9 点 · 比較カード 20 枚 · 要点カード 100 点 · 付録 A〜G",
+    "cn": "約 376 頁 (100 畫面) · 2027 照顧服務員（17800）單一級技術士 學術科正統教材 · 學科 6 大工作項目＋4 大共同科目 · 術科 7 大項目逐步拆解 · 長照 2.0/3.0 制度實務 · 臨床照護專題 18 篇 · 圖解 306 張 · 儲存型檢核表 99 盒(604 項) · 表格 80 個 · 計算卡 9 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "대만 照顧服務員 단일급은 학과 80문항＋술과 7대 항목 실기로 나뉩니다 — 도표 306개와 단계별 술기로 100화면에 정리한 정식 교재.",
+    "en": "Taiwan's single-level Care Worker certification tests 80 academic questions and 7 hands-on practical skills — a 100-screen textbook with 306 figures and every skill step by step.",
+    "jp": "台湾・照顧服務員 単一級は学科80問＋実技7大項目の試験 — 図解306点と段階別スキルで100画面に整理した正規教材。",
+    "cn": "照顧服務員單一級是學科 80 題＋術科 7 大項目實作的證照 — 以圖解 306 張與逐步拆解整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 376쪽 (100화면) — 도표 306개 · 저장 체크리스트 99박스(604항목) · 표 80개 · 계산 카드 9개 · 비교 카드 20개 · 핵심 카드 100개 · 핵심 암기 카드 60개 · 술과 7대 항목 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 학과 (p5~p18) — 6대 작업항목(신체돌봄·생활돌봄·가사처리·긴급 및 사고·가족지원·직업윤리)＋4대 공통과목(직업안전위생·업무윤리·환경보호·에너지절약)",
+     "PART 2 술과 7대 항목 (p19~p38) — 401 생명징후 측정 · 402 성인 이물질 폐색 응급처치 · 403 성인 심폐소생술 · 404 배식 급식 및 투약 보조(비위관 투약 포함) · 405 머리감기·의복 교체 · 406 회음부 세척 및 유치도뇨관 청결 · 407 침대 오르내리기 및 휠체어 · 침상 목욕·환복 확장 · 갑·을·병 3세트 모의 출제",
+     "PART 3 장기요양 1.0→2.0→3.0 (p39~p50) · PART 4 임상 간호 18편 (p51~p68) · PART 5 핵심 기억·실무 60선 (C01~C60, p69~p78) · PART 6 실전 100문항(Q01~Q100)＋100문항 상세 해설(A01~A100) (p79~p93) · 부록 A~G (p94~p99)",
+     "웹 리더 — korenart.kr/read/care-worker-zh · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 376 pages (100 screens) — 306 SVG figures · 99 saved checklists (604 items) · 80 tables · 9 calculation cards · 20 comparison cards · 100 key cards · 60 core memory cards · 7 practical skill items · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Academic (p5–p18) — 6 work areas (personal care, daily living care, household chores, emergencies and accidents, family support, professional ethics) + 4 common subjects (occupational safety and health, work ethics, environmental protection, energy saving)",
+     "Part 2 Practical — 7 skill items step by step (p19–p38): 401 vital signs · 402 adult foreign-body airway obstruction first aid · 403 adult CPR · 404 meal preparation, feeding and helping with medication (including nasogastric medication) · 405 hair washing and changing clothes · 406 perineal rinse and urinary catheter care · 407 getting in and out of bed and wheelchair · bed bath extension · 3 simulated test sets (A/B/C)",
+     "Part 3 Long-term care 1.0→2.0→3.0 (p39–p50) · Part 4 18 clinical care topics (p51–p68) · Part 5 60 core memory & practice cards (C01–C60, p69–p78) · Part 6 100 practice questions (Q01–Q100) + 100 explanations (A01–A100) (p79–p93) · Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/care-worker-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 376 ページ (100 画面) — 図解306点 · 保存チェックリスト99ボックス(604項目) · 表80点 · 計算カード9点 · 比較カード20枚 · 要点カード100点 · 核心暗記カード60点 · 実技7大項目 · 実戦100問·解説100 · 付録A〜G",
+     "第1部 学科 (p5〜p18) — 6大作業項目（身体介護・生活介護・家事処理・緊急及び事故・家族支援・職業倫理）＋4大共通科目（職業安全衛生・業務倫理・環境保護・省エネ）",
+     "第2部 実技 7大項目 (p19〜p38) — 401 バイタルサイン測定 · 402 成人異物閉塞の応急処置 · 403 成人心肺蘇生術 · 404 配膳・食事介助・服薬介助（経鼻胃管投薬を含む）· 405 洗髪・衣類交換 · 406 会陰洗浄・尿道カテーテル清潔 · 407 ベッド昇降・車椅子 · 床上浴・更衣拡張 · 甲乙丙 3セット模擬出題",
+     "第3部 長照 1.0→2.0→3.0 (p39〜p50) · 第4部 臨床照護 18篇 (p51〜p68) · 第5部 核心記憶·実務 60選 (C01〜C60, p69〜p78) · 第6部 実戦模擬100問(Q01〜Q100)＋100問解説(A01〜A100) (p79〜p93) · 付録 A〜G (p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/care-worker-zh · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 376 頁 (100 畫面) — 圖解 306 張 · 儲存型檢核表 99 盒(604 項) · 表格 80 個 · 計算卡 9 張 · 比較卡 20 張 · 核心卡 100 張 · 核心記憶卡 60 張 · 術科 7 大項目 · 實戰 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 學科 (p5~p18) — 6 大工作項目（身體照顧·生活照顧·家務處理·緊急及意外事件·家庭支持·職業倫理）＋4 大共同科目（職業安全衛生·工作倫理與職業道德·環境保護·節能減碳）",
+     "PART 2 術科 7 大項目 (p19~p38) — 401 生命徵象測量 · 402 成人異物哽塞急救法 · 403 成人心肺甦醒術 · 404 備餐餵食及協助用藥（含鼻胃管灌藥）· 405 洗頭衣物更換 · 406 會陰沖洗及尿管清潔 · 407 協助上下床及坐輪椅 · 床上沐浴及更衣延伸 · 甲·乙·丙 3 套模擬抽題",
+     "PART 3 長照 1.0→2.0→3.0 (p39~p50) · PART 4 臨床照護專題 18 篇 (p51~p68) · PART 5 核心記憶·實務 60 選 (C01~C60, p69~p78) · PART 6 實戰模擬 100 題(Q01~Q100)＋100 題詳解(A01~A100) (p79~p93) · 附錄 A~G (p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/care-worker-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 376,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 376 pages)",
+    "en": "Web reader, 100 screens (approx. 376 pages)",
+    "jp": "ウェブリーダー100画面（約376ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 376 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "照顧服務員",
+     "요양보호사",
+     "대만 기술사"
+    ],
+    "en": [
+     "Care Worker Taiwan",
+     "照顧服務員",
+     "Taiwan technician exam"
+    ],
+    "jp": [
+     "照顧服務員",
+     "台湾 単一級技術士",
+     "テクノロジスト"
+    ],
+    "cn": [
+     "照顧服務員",
+     "單一級技術士",
+     "17800"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 대만 照顧服務員 시험의 학과·술과를 100화면에 담고, 도표 306개 · 저장 체크리스트 99박스(604항목) · 표 80개 · 계산 카드 9개 · 비교 카드 20개 · 핵심 카드 100개 · 핵심 기억 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Taiwan Care Worker exam in 100 screens: academic and practical, 306 figures, 99 saved checklists (604 items), 80 tables, 9 calculation cards, 20 comparison cards, 100 key cards, 60 core memory cards, 100 practice questions with 100 full explanations and Appendices A–G.",
+    "jp": "2027 台湾・照顧服務員 単一級試験の学科・実技を100画面に。図解306点、保存チェックリスト99ボックス（604項目）、表80点、計算カード9点、比較カード20枚、要点カード100点、核心暗記60選、実戦100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 照顧服務員（17800）單一級技術士的學科與術科收錄於 100 畫面：圖解 306 張、儲存型檢核表 99 盒（604 項）、表格 80 個、計算卡 9 張、比較卡 20 張、核心卡 100 張、核心記憶 60 選、實戰 100 題、詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 照顧服務員 단일급 기술사 시험을 준비하며 학과 이론과 술과 7대 항목을 한 권으로 정리하고, 실전 100문항으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the Taiwan single-level Care Worker technician exam who want the academic work areas and all 7 practical skills organised screen by screen, finished with 100 practice questions.",
+    "jp": "台湾・照顧服務員 単一級技術士試験に向けて学科の知識と実技7大項目を一冊で整理し、実戦100問で総仕上げをしたい受験生。",
+    "cn": "準備 2027 照顧服務員（17800）單一級技術士檢定，想以一冊整理學科知識與術科 7 大項目，並以 100 題實戰模擬考總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "照顧服務員",
+     "약 376쪽 (100화면)",
+     "도표 306개",
+     "술과 7대 항목",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Care Worker",
+     "Approx. 376 pages (100 screens)",
+     "306 SVG figures",
+     "7 practical skills",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "照顧服務員",
+     "約 376 ページ (100 画面)",
+     "図解 306 点",
+     "実技 7 大項目",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "照顧服務員",
+     "約 376 頁 (100 畫面)",
+     "圖解 306 張",
+     "術科 7 大項目",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 照顧服務員 單一級技術士 학술과 완전공략 정식 교재＆실전 100문항（번체중국어판）",
+    "en": "2027 Taiwan Care Worker (照顧服務員) Single-Level Technician — Academic & Practical Complete Textbook & 100 Practice Questions",
+    "jp": "2027 台湾・照顧服務員 単一級技術士 学術科完全攻略 正統教材＆実戦模擬100題（繁体字中国語版）| 100 画面 · 図解 306 点 · 実技 7 大項目 · 実戦 100 問",
+    "cn": "2027 照顧服務員單一級技術士 學術科完全攻略：正統教材＆實戰模擬100題"
+   },
+   "seoDesc": {
+    "kr": "약 376쪽 (100화면) · 도표 306개 · 저장 체크리스트 99박스(604항목) · 술과 7대 항목 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
+    "en": "Approx. 376 pages (100 screens) · 306 SVG figures · 99 saved checklists (604 items) · 7 practical skills step by step · 100 practice questions with 100 explanations · Appendices A–G · US$4.99.",
+    "jp": "約 376 ページ (100 画面) · 図解306点 · 保存チェックリスト99ボックス(604項目) · 実技7大項目 · 実戦100問·解説100 · 付録A〜G · US$4.99.",
+    "cn": "約 376 頁 (100 畫面) · 圖解 306 張 · 儲存型檢核表 99 盒（604 項） · 術科 7 大項目 · 實戰 100 題＋解析 100 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/care-worker-zh-zh-card.webp",
+    "big_kr": "assets/covers/care-worker-zh-zh.webp",
+    "en": "assets/covers/care-worker-zh-zh-card.webp",
+    "big_en": "assets/covers/care-worker-zh-zh.webp",
+    "jp": "assets/covers/care-worker-zh-zh-card.webp",
+    "big_jp": "assets/covers/care-worker-zh-zh.webp",
+    "cn": "assets/covers/care-worker-zh-zh-card.webp",
+    "big_cn": "assets/covers/care-worker-zh-zh.webp"
    },
    "previews": {
     "kr": [],

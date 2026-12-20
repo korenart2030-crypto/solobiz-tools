@@ -1,7 +1,7 @@
 {
   "name": "GAMEOK+ LifePlay — Free Games & Puzzles",
   "short_name": "LifePlay",
-  "description": "Play 100% free with no sign-up: chess, checkers, a 5-letter word puzzle and sudoku, plus a Digital SAT 10-question sampler, an AWS Cloud 10-question sampler and a Top 2% brain pattern & logic puzzle challenge. Easy stages from Stage 1, right in your phone browser.",
+  "description": "Play 100% free with no sign-up: Klondike Solitaire (draw 1 or 3, undo, hints), chess, checkers, a 5-letter word puzzle and sudoku, plus a new Daily Challenge question every midnight and 1-minute mini quizzes. Easy stages from Stage 1, right in your phone browser.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
