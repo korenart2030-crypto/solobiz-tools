@@ -1728,10 +1728,10 @@ window.STORE = {
     "cn": "電商·平臺利潤與 ROAS 計算器套裝"
    },
    "sub": {
-    "kr": "약 15쪽 (4화면) · 총 도구 4종 · 판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음.",
-    "en": "Approx. 15 pages (4 screens) · 4 tools · Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet.",
-    "jp": "約15ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約15頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 274쪽 (60화면) · 도표·도해 207개 · 저장형 체크리스트 60박스(304항목) · 계산·공식 카드 57개 · 핵심 카드 60개 · 전체 목차 60링크 · 총 도구 4종 · 판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음. 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 274 pages (60 screens) · 207 SVG figures · 60 saved checklists (304 items) · 57 calculator cards · 60 key cards · 60-link contents · 4 tools · Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Opens in your browser, no account, no spreadsheet. 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約274ページ (60画面) · 図解207点 · 保存チェックリスト60ボックス（304項目） · 計算・公式カード57点 · 要点カード60枚 · 全体目次60リンク · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。実戦チェック100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約274頁 (60畫面) · 圖解 207 點 · 儲存型檢查表 60 盒（304 項） · 計算·公式卡 57 個 · 重點卡 60 張 · 完整目錄 60 連結 · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
