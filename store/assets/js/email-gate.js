@@ -136,7 +136,7 @@
       ko: {"t": "2027 컴퓨터활용능력 2급 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027-2029 출제기준(Windows 11·AI 기초 활용·AI 윤리)을 직접 확인해 쓴 핵심총정리 49쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-computer-skills-lv2.html", "b": "https://litt.ly/solobiztools/sale/2YFHPu8"},
     },
     'Free-Confectionery-2027-CBT15': {
-      ko: {"t": "2027 제과기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
+      ko: {"t": "2027 제과기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026~2027 출제기준 4개 주요항목·12개 세부항목과 현행 식품위생법을 반영한 정식 교재급 핵심총정리 35화면(도표·도해 210개·저장형 체크리스트 36박스 246항목·계산·공식 카드 32개·핵심 카드 35개·전체 목차 35링크·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-confectionery-craftsman.html", "b": "https://litt.ly/solobiztools/sale/kss8YX2"},
     },
     'Free-CompTIA-NetworkPlus-N10-009-CBT15': {
       en: {"t": "CompTIA Network+ (N10-009 / V9) 2027 Study Guide + 90-Question Practice Test", "s": "Built for the exam you can actually book today — N10-009 (V9): 65 pages, subnetting and port tables, and a 90-question o", "u": "https://korenart.kr/store/p/en/cert-comptia-netplus.html", "w": "list US$12.99", "n": "US$4.99", "b": "https://payhip.com/b/0xsTV", "d": "62"},
@@ -160,7 +160,7 @@
       ko: {"t": "2027 지게차운전기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026년 시행 건설기계관리법·도로교통법을 직접 확인해 쓴 핵심총정리 42쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-forklift-craftsman.html", "b": "https://litt.ly/solobiztools/sale/aUajKFT"},
     },
     'Free-Hazmat-2027-CBT15': {
-      ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 직접 확인해 쓴 핵심총정리 43쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
+      ko: {"t": "2027 위험물기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2025 개정 출제기준·현행 위험물안전관리법을 반영한 정식 교재급 핵심총정리 33화면(도표·도해 235개·저장형 체크리스트 37박스 206항목·계산·공식 카드 42개·핵심 카드 37개·전체 목차 33링크·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-hazmat-craftsman.html", "b": "https://litt.ly/solobiztools/sale/U4I5AjW"},
     },
     'Free-Electrician-2027-CBT15': {
       ko: {"t": "2027 전기기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준·KEC 2026.1.5. 시행본을 반영한 정식 교재급 핵심총정리 40화면(도표·도해 205개·저장형 체크리스트 41박스 252항목·계산·공식 카드 107개·핵심 카드 41개·전체 목차 40링크·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-electrician-craftsman.html", "b": "https://litt.ly/solobiztools/sale/zlvSF86"},
