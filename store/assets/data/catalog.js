@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 252종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 254종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 252종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 254종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 252종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 254종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "252 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "254 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 252 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 254 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (252 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (254 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全252点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全254点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体252点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体254点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体252点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体254点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 252 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 254 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 252 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 254 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 252 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 254 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -22261,6 +22261,429 @@ window.STORE = {
     "en": "Hobby & mind sports",
     "jp": "趣味・マインドスポーツ",
     "cn": "興趣·智力運動"
+   },
+   "tabs": [
+    "book"
+   ]
+  },
+  {
+   "id": "cert-civil-admin",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 9급 공무원 행정학 완전 정복 정식 교재",
+    "en": "2027 Grade 9 Civil Service Administrative Science — Complete Textbook (Korean edition)",
+    "jp": "2027 9級公務員 行政学 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 9級公務員 行政學 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 336쪽 (100화면) · 9급 공무원 행정학 100화면 정식 교재 · 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 계산·공식 카드 9개 · 비교 카드 36개 · 핵심 카드 100개 · 표 68개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 빈출 OX 100제 · 핵심 학자·이론·법령 60선 · 부록 A~G",
+    "en": "Approx. 336 pages (100 screens) · 2027 Grade 9 Civil Service Administrative Science textbook (Korean edition) · 322 SVG figures · 73 saved checklists (446 items) · 9 calculator cards · 36 comparison cards · 100 key cards · 68 tables · 100-link contents · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G",
+    "jp": "約336ページ (100画面) · 2027 9級公務員 行政学 正規教材（韓国語版） · 図解322点 · 保存チェックリスト73ボックス（446項目） · 計算・公式カード9点 · 比較カード36点 · 要点カード100枚 · 表68点 · 全体目次100リンク · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G",
+    "cn": "約 336 頁 (100 畫面) · 2027 9級公務員 行政學 正規教材（韓文版） · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 計算·公式卡 9 張 · 比較卡 36 張 · 重點卡 100 張 · 表格 68 個 · 完整目錄 100 連結 · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "행정학은 요약이 아니라 구조입니다 — 7대 영역을 100화면으로 정리하는 정식 교재.",
+    "en": "Administrative science is structure, not a summary — seven areas laid out in 100 screens.",
+    "jp": "行政学は要約ではなく構造 — 7大領域を100画面で整理する正規教材。",
+    "cn": "行政學不是摘要而是結構 — 以 100 畫面整理七大領域的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 336쪽 (100화면) — 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 계산·공식 카드 9개 · 비교 카드 36개 · 핵심 카드 100개 · 표 68개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 빈출 OX 100제 · 핵심 학자·이론·법령 60선 · 부록 A~G",
+     "7대 영역 완전 정리 — 행정학의 기초 · 행정철학과 행정윤리 · 정책학 · 조직론 · 인사행정 · 재무행정 · 지방자치·전자정부·행정환류",
+     "실전 기출 변형 100문항(문제 5쪽 + 정답·해설·오답 함정·근거 5쪽) · 빈출 OX 100제(O 55 / X 45) · 핵심 학자·이론·법령 60선",
+     "부록 A~G — 숫자·법령 50 · 학자 40 · 비교 카드 20 · 함정 50 · 직전 10분·14주 플랜 체크(저장형) · 용어 60",
+     "웹 리더 바로보기 — korenart.kr/read/civil-service-admin · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 336 pages (100 screens) — 322 SVG figures · 73 saved checklists (446 items) · 9 calculator cards · 36 comparison cards · 100 key cards · 68 tables · 100-link contents · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G",
+     "Seven areas — Foundations · Administrative Philosophy and Ethics · Policy Studies · Organization · Personnel · Financial Administration · Local Autonomy, e-Government and Administrative Feedback",
+     "100 practice questions (5 areas × 20) with answers, solutions and traps · 100 OX items · 60 scholars, theories and statutes",
+     "Appendices A–G — numbers and statutes 50 · scholars 40 · comparison cards 20 · traps 50 · last-10-minutes and 14-week checklist · glossary 60",
+     "Web reader — korenart.kr/read/civil-service-admin · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約336ページ (100画面) — 図解322点 · 保存チェックリスト73ボックス（446項目） · 計算・公式カード9点 · 比較カード36点 · 要点カード100枚 · 表68点 · 全体目次100リンク · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G",
+     "7大領域 — 行政学の基礎 · 行政哲学と行政倫理 · 政策学 · 組織論 · 人事行政 · 財務行政 · 地方自治・電子政府・行政フィードバック",
+     "実戦100問（5領域×20問）の解答・解説・罠・根拠 · OX 100問 · 核心学者・理論・法令60選",
+     "付録A〜G — 数字・法令50 · 学者40 · 比較カード20 · 罠50 · 直前10分・14週プラン · 用語60",
+     "ウェブリーダー — korenart.kr/read/civil-service-admin · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 336 頁 (100 畫面) — 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 計算·公式卡 9 張 · 比較卡 36 張 · 重點卡 100 張 · 表格 68 個 · 完整目錄 100 連結 · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G",
+     "七大領域 — 行政學基礎 · 行政哲學與行政倫理 · 政策學 · 組織論 · 人事行政 · 財務行政 · 地方自治·電子政府·行政回饋",
+     "實戰 100 題（5 領域×20 題）含答案·解析·陷阱·依據 · OX 100 題 · 核心學者·理論·法令 60 選",
+     "附錄 A~G — 數字·法令 50 · 學者 40 · 比較卡 20 · 陷阱 50 · 考前 10 分鐘·14 週計畫 · 術語 60",
+     "網頁閱讀器 — korenart.kr/read/civil-service-admin · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 336,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 336쪽)",
+    "en": "Web reader, 100 screens (approx. 336 pages)",
+    "jp": "ウェブリーダー100画面（約336ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 336 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "9급 공무원 행정학",
+     "행정학 100화면",
+     "9급 행정학"
+    ],
+    "en": [
+     "civil service administration",
+     "administrative science"
+    ],
+    "jp": [
+     "行政学",
+     "公務員 行政学"
+    ],
+    "cn": [
+     "行政學",
+     "公務員 行政學"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027년 9급 행정학은 과목당 25문항·문항당 4점·110분으로 바뀝니다. 7대 영역을 100화면에 담고, 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 핵심 카드 100개 · 실전 기출 변형 100문항 · 빈출 OX 100제 · 핵심 학자·이론·법령 60선 · 부록 A~G로 정리했습니다.",
+    "en": "The 2027 Grade 9 exam moves to 25 questions per subject at 4 points each in 110 minutes. Seven areas in 100 screens: 322 SVG figures, 73 saved checklists (446 items), 100 key cards, 100 practice questions, 100 OX items, 60 scholars, theories and statutes, and Appendices A–G.",
+    "jp": "2027年の9級行政学は1科目25問・1問4点・110分に変わります。7大領域を100画面に収め、図解322点・保存チェックリスト73ボックス（446項目）・要点カード100枚・実戦100問・OX 100問・核心学者・理論・法令60選・付録A〜Gで整理しました。",
+    "cn": "2027 年 9 級行政學改為每科 25 題·每題 4 分·110 分鐘。七大領域收錄於 100 畫面：圖表·圖解 322 張、儲存型檢核表 73 盒（446 項）、重點卡 100 張、實戰 100 題、OX 100 題、核心學者·理論·法令 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 9급 공무원 시험을 준비하며 행정학 이론을 체계적으로 정리하려는 수험생, 기출 변형과 OX로 실전 감각을 점검하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Korean Grade 9 civil service exam who want administrative science organised area by area, with practice questions and OX drills.",
+    "jp": "2027年9級公務員試験の行政学を体系的に整理したい受験生、実戦問題とOXで腕試しをしたい受験生。",
+    "cn": "準備 2027 年 9 級公務員考試、想系統整理行政學理論並以實戰題與 OX 題檢驗的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "9급 공무원 행정학",
+     "행정학 100화면",
+     "2027 9급 행정학",
+     "약 336쪽 (100화면)",
+     "도표·도해 322개",
+     "기출 변형 100문항",
+     "빈출 OX 100제",
+     "핵심 학자·이론·법령 60선"
+    ],
+    "en": [
+     "civil service administration",
+     "administrative science",
+     "Approx. 336 pages (100 screens)",
+     "322 SVG figures",
+     "100 practice questions",
+     "100 OX items",
+     "60 scholars, theories and statutes"
+    ],
+    "jp": [
+     "行政学",
+     "9級公務員",
+     "約336ページ (100画面)",
+     "図解322点",
+     "実戦100問",
+     "OX 100問",
+     "核心学者・理論・法令60選"
+    ],
+    "cn": [
+     "行政學",
+     "9級公務員",
+     "約 336 頁 (100 畫面)",
+     "圖表·圖解 322 張",
+     "實戰 100 題",
+     "OX 100 題",
+     "核心學者·理論·法令 60 選"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 9급 공무원 행정학 완전 정복 정식 교재 | 100화면 · 도표 322 · 기출 변형 100문항 + OX 100제",
+    "en": "2027 Grade 9 Civil Service Administrative Science — Complete Textbook (Korean edition)",
+    "jp": "2027 9級公務員 行政学 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 9級公務員 行政學 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "9급 공무원 행정학 100화면 정식 교재 · 약 336쪽 (100화면) · 322도표 · 기출변형 100문항 + OX 100제 · ₩4,900 — 7대 영역을 100화면으로 정리한 정식 교재급 웹 리더. 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 핵심 카드 100개 · 핵심 학자·이론·법령 60선 · 부록 A~G. SoloBiz Tools.",
+    "en": "Approx. 336 pages (100 screens) · 322 SVG figures · 73 saved checklists (446 items) · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G. SoloBiz Tools.",
+    "jp": "約336ページ (100画面) · 図解322点 · 保存チェックリスト73ボックス（446項目） · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G. SoloBiz Tools.",
+    "cn": "約 336 頁 (100 畫面) · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-civil-admin-ko-card.webp",
+    "big_kr": "assets/covers/cert-civil-admin-ko.webp",
+    "en": "assets/covers/cert-civil-admin-ko-card.webp",
+    "big_en": "assets/covers/cert-civil-admin-ko.webp",
+    "jp": "assets/covers/cert-civil-admin-ko-card.webp",
+    "big_jp": "assets/covers/cert-civil-admin-ko.webp",
+    "cn": "assets/covers/cert-civil-admin-ko-card.webp",
+    "big_cn": "assets/covers/cert-civil-admin-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "book"
+   ]
+  },
+  {
+   "id": "sat-math-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 SAT Math 800 Complete Textbook & Practice Drills (English edition)",
+    "en": "2027 SAT Math 800 Complete Textbook & Practice Drills",
+    "jp": "2027 SAT Math 800 完全教材＆実戦ドリル（英語版）",
+    "cn": "2027 SAT Math 800 完整教材與練習（英文版）"
+   },
+   "sub": {
+    "kr": "Approx. 880 pages (100 screens) · Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trig · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G",
+    "en": "Approx. 880 pages (100 screens) · Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trig · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G",
+    "jp": "約880ページ (100画面) · Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trig · 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · 必須公式60（F01–F60） · Desmos ラボ3 · 付録A〜G",
+    "cn": "約 880 頁 (100 畫面) · Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trig · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · 必備公式 60（F01–F60） · Desmos 實驗 3 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "SAT Math 800은 요령이 아니라 규칙의 자동화입니다 — 100화면 교재와 100문항 실전 드릴.",
+    "en": "SAT Math 800 is automatic rules, not tricks — a 100-screen textbook with 100 practice questions.",
+    "jp": "SAT Math 800は裏技ではなくルールの自動化 — 100画面の教材と実戦100問。",
+    "cn": "SAT Math 800 不是技巧而是規則的自動化 — 100 畫面教材與 100 題實戰練習。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 880 pages (100 screens) — 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · F01–F60 · 3 Desmos labs · Appendices A–G",
+     "Four domains — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
+     "100 practice questions (4 domains × 25) with full solution, trap answer, Desmos tip and review page",
+     "Essential 60 Formulas & Rules (F01–F60) · 3 Desmos labs · Appendices A–G (108-term glossary, FAQ 20, answer map, test-day checklist)",
+     "Web reader — korenart.kr/read/sat-math-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 880 pages (100 screens) — 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · F01–F60 · 3 Desmos labs · Appendices A–G",
+     "Four domains — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
+     "100 practice questions (4 domains × 25) with full solution, trap answer, Desmos tip and review page",
+     "Essential 60 Formulas & Rules (F01–F60) · 3 Desmos labs · Appendices A–G (108-term glossary, FAQ 20, answer map, test-day checklist)",
+     "Web reader — korenart.kr/read/sat-math-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約880ページ (100画面) — 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · F01–F60 · Desmos ラボ3 · 付録A〜G",
+     "4領域 — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
+     "実戦100問（4領域×25問） — 解説・罠・Desmos ヒント・復習ページ付き",
+     "必須公式60（F01–F60） · Desmos ラボ3 · 付録A〜G（用語108・FAQ 20・解答マップ・試験当日チェック）",
+     "ウェブリーダー — korenart.kr/read/sat-math-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 880 頁 (100 畫面) — 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G",
+     "四大領域 — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
+     "實戰 100 題（4 領域×25 題）含完整解答·陷阱·Desmos 提示·複習頁",
+     "必備公式 60（F01–F60） · Desmos 實驗 3 · 附錄 A~G（術語 108·FAQ 20·答案地圖·考試當天檢核）",
+     "網頁閱讀器 — korenart.kr/read/sat-math-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 880,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 880 pages)",
+    "en": "Web reader, 100 screens (approx. 880 pages)",
+    "jp": "ウェブリーダー100画面（約880ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 880 頁）"
+   },
+   "list_price": {
+    "kr": "US$9.99",
+    "en": "US$9.99",
+    "jp": "US$9.99",
+    "cn": "US$9.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "SAT Math 800",
+     "digital SAT math",
+     "SAT math textbook"
+    ],
+    "en": [
+     "SAT Math 800",
+     "Digital SAT math",
+     "SAT math practice questions",
+     "Desmos SAT"
+    ],
+    "jp": [
+     "SAT Math 800",
+     "デジタルSAT"
+    ],
+    "cn": [
+     "SAT Math 800",
+     "數位 SAT"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "100화면 정식 교재에 도표·도해 261개 · 저장형 체크리스트 100박스(459항목) · 공식 카드 57개 · 표 80개 · 핵심 카드 100개 · 실전 100문항 · F01–F60 · Desmos 랩 3개 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook: 261 SVG diagrams, 100 saved checklists (459 items), 57 formula cards, 80 tables, 100 key cards, 100 practice questions, Essential 60 formulas and rules (F01–F60), 3 Desmos labs and Appendices A–G.",
+    "jp": "100画面の正規教材に図解261点・保存チェックリスト100ボックス（459項目）・公式カード57点・表80点・要点カード100枚・実戦100問・F01–F60・Desmos ラボ3・付録A〜Gを収録。",
+    "cn": "100 畫面正規教材：圖表·圖解 261 張、儲存型檢核表 100 盒（459 項）、公式卡 57 張、表格 80 個、重點卡 100 張、實戰 100 題、F01–F60、Desmos 實驗 3、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 Digital SAT Math 800을 목표로 Algebra·Advanced Math·PSDA·Geometry를 정리하려는 학생.",
+    "en": "Students aiming for 800 on the Digital SAT Math who want Algebra, Advanced Math, Problem-Solving & Data Analysis and Geometry & Trigonometry organised rule by rule.",
+    "jp": "Digital SAT Math 800を目指し、Algebra・Advanced Math・PSDA・Geometryを整理したい受験生。",
+    "cn": "以 2027 Digital SAT Math 800 為目標，想系統整理 Algebra·Advanced Math·PSDA·Geometry 的學生。"
+   },
+   "offer": {
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "SAT Math 800",
+     "Digital SAT math",
+     "Approx. 880 pages (100 screens)",
+     "261 SVG diagrams",
+     "100 practice questions",
+     "F01–F60",
+     "3 Desmos labs"
+    ],
+    "en": [
+     "SAT Math 800",
+     "Digital SAT math",
+     "Approx. 880 pages (100 screens)",
+     "261 SVG diagrams",
+     "100 practice questions",
+     "F01–F60",
+     "3 Desmos labs"
+    ],
+    "jp": [
+     "SAT Math 800",
+     "Digital SAT",
+     "約880ページ (100画面)",
+     "図解261点",
+     "実戦100問",
+     "F01–F60",
+     "Desmos ラボ3"
+    ],
+    "cn": [
+     "SAT Math 800",
+     "Digital SAT",
+     "約 880 頁 (100 畫面)",
+     "圖表·圖解 261 張",
+     "實戰 100 題",
+     "F01–F60",
+     "Desmos 實驗 3"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 SAT Math 800 Complete Textbook & Practice Drills",
+    "en": "2027 SAT Math 800 Complete Textbook & Practice Drills | 100 screens · 261 figures · 100 questions",
+    "jp": "2027 SAT Math 800 完全教材＆実戦ドリル（英語版）",
+    "cn": "2027 SAT Math 800 完整教材與練習（英文版）"
+   },
+   "seoDesc": {
+    "kr": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "en": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "jp": "約880ページ (100画面) · 英語ネイティブ版 · 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · F01–F60 · Desmos ラボ3 · 付録A〜G · US$4.99. SoloBiz Tools.",
+    "cn": "約 880 頁 (100 畫面) · 英文原版 · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/sat-math-en-en-card.webp",
+    "big_kr": "assets/covers/sat-math-en-en.webp",
+    "en": "assets/covers/sat-math-en-en-card.webp",
+    "big_en": "assets/covers/sat-math-en-en.webp",
+    "jp": "assets/covers/sat-math-en-en-card.webp",
+    "big_jp": "assets/covers/sat-math-en-en.webp",
+    "cn": "assets/covers/sat-math-en-en-card.webp",
+    "big_cn": "assets/covers/sat-math-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
    },
    "tabs": [
     "book"
