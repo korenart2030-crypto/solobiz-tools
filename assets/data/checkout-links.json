@@ -2420,6 +2420,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "cert-info-proc-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4469,6 +4478,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/cert-fe-jp.html",
    "price": "¥500",
+   "in_store": true
+  },
+  "cert-info-proc-kr": {
+   "slug": "cert-info-proc-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/cert-info-proc-kr.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }

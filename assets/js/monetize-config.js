@@ -386,7 +386,7 @@ window.MONETIZE = {
     { topic: "cert-boki", re: "^cert-boki-jp$" },
     { topic: "cert-electrical", re: "^cert-electrical$" },
     { topic: "cert-driver", re: "^cert-driver$" },
-    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-chinese-zh$|gsat-english-zh$|gsat-math-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$|cert-realestate2-kr$|fp2-jp$|care-worker-kr$|kaigo-fukushi-jp$|cna-care-en$|care-worker-zh$|comptia-sec-en$|cert-fe-jp$)" },
+    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-chinese-zh$|gsat-english-zh$|gsat-math-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$|cert-realestate2-kr$|fp2-jp$|care-worker-kr$|kaigo-fukushi-jp$|cna-care-en$|care-worker-zh$|comptia-sec-en$|cert-fe-jp$|cert-info-proc-kr$)" },
     { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },
