@@ -21830,10 +21830,10 @@ window.STORE = {
     "cn": "德州撲克策略 — 勝率·出牌數·位置範圍（韓文版）"
    },
    "sub": {
-    "kr": "총 55쪽 · 필요 승률 5단계, 8개 사이즈 가격표, MDF·SPR, 6개 포지션 레인지, 포스트플럽·리버 판단을 A4 60쪽에. 팟 오즈 계산기·큰글씨 PDF·오디오 18트랙. 폰에서는 압축 없이.",
-    "en": "55 pages · A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges and river decisions in 60 pages — with a calculator and 18 audio tracks.",
-    "jp": "全55ページ · 必要勝率5段階、8サイズの価格表、MDF・SPR、6ポジションのレンジ、リバー判断をA4 60ページに。",
-    "cn": "共55頁 · 五步勝率流程、8 種下注尺度、MDF 與 SPR、六個位置範圍、河牌判斷，共 60 頁。"
+    "kr": "정식 교재급 54화면(총 56화면) · 도표·도해 264개 · 저장형 체크리스트 54박스(289항목) · 계산·공식 카드 54개 · 핵심 카드 54개 · 전체 목차 54링크 · 필요 승률 5단계, 8개 사이즈 가격표, MDF·SPR, 6개 포지션 레인지, 포스트플럽·리버 판단을 A4 60쪽에. 팟 오즈 계산기·큰글씨 PDF·오디오 18트랙. 폰에서는 압축 없이.",
+    "en": "Total 56 screens (54 content screens) · 264 diagrams & boards · 54 interactive checklists (289 items) · 54 worked cards · 54 key cards · 54-link Table of Contents · A five-step equity routine, eight priced bet sizes, MDF and SPR, six seat ranges and river decisions in 60 pages — with a calculator and 18 audio tracks.",
+    "jp": "全56画面（本文54画面）・図解264点・保存チェックリスト54ボックス（289項目）・計算・公式カード54点・要点カード54枚・全体目次54リンク · 必要勝率5段階、8サイズの価格表、MDF・SPR、6ポジションのレンジ、リバー判断をA4 60ページに。",
+    "cn": "共 56 畫面（正文 54 畫面）· 圖解 264 點 · 儲存型檢查表 54 盒（289 項）· 計算·公式卡 54 個 · 重點卡 54 張 · 全 54 連結目錄 · 五步勝率流程、8 種下注尺度、MDF 與 SPR、六個位置範圍、河牌判斷，共 60 頁。"
    },
    "hook": {
     "kr": "홀덤에서 돈을 잃는 방식은 대개 같습니다 — 콜 금액과 팟의 비율을 보지 않고, 아웃츠를 세지 않고 베팅합니다. 이 책은 그 둘을 숫자로 바꿔 35개 장 전체에 깔았습니다.",
@@ -21845,7 +21845,7 @@ window.STORE = {
     "kr": [
      "A4 본책 60쪽 — 35개 장 + 부록 7, 표 40여 개, 레인지 매트릭스 6종",
      "큰글씨 A5 150쪽 — 본문 13.6pt, 행간 1.95",
-     "반응형 리더 — 스와이프·화살표·방향키, S/M/L, 다크 모드, 오디오 18개 내장",
+     "정식 교재급 웹 리더 — 54화면(총 56화면) · 도표·도해 264개 · 저장형 체크리스트 54박스(289항목) · 계산·공식 카드 54개 · 핵심 카드 54개 · 전체 목차 54링크, 스와이프·화살표·방향키, S/M/L, 다크 모드, 오디오 18트랙 내장",
      "팟 오즈·아웃츠 계산기 — 필요 승률 vs 실제 승률, 콜 EV, 콜/폴드 판정, 6개 레인지, 복기 메모",
      "오디오북 18트랙 18.8분 · EPUB 3.0/2.0.1 (epubcheck 0/0/0)",
      "보너스 2종 — 1장 치트시트, 14일 복기 트래커 · 구매자 ZIP 13.2MB"
@@ -21853,7 +21853,7 @@ window.STORE = {
     "en": [
      "A4 book, 60 pages — 35 chapters, seven appendices, 40+ tables, six range matrices",
      "A5 large print, 150 pages — 13.6pt body, 1.95 line height",
-     "Single-file reader — swipe and arrows, S/M/L, dark mode, 18 audio players",
+     "Full textbook-grade web reader — 56 screens (54 content) · 264 diagrams & boards · 54 interactive checklists (289 items) · 54 worked cards · 54 key cards · 54-link Table of Contents · swipe, arrows, S/M/L, dark mode, 18 audio tracks",
      "Pot-odds and outs calculator — required vs actual equity, EV of the call, verdict, six ranges, review log",
      "Audiobook, 18 tracks (18 min 48 s) · EPUB 3.0/2.0.1, epubcheck 0/0/0",
      "Two bonuses (one-page cheat sheet, 14-day tracker) · buyer ZIP 13.2 MB"
@@ -21861,7 +21861,7 @@ window.STORE = {
     "jp": [
      "A4 本編 60ページ — 35章＋付録7、表40余り、レンジ行列6種",
      "A5 大字 150ページ — 本文13.6pt",
-     "リーダー — スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
+     "正規教材級ウェブリーダー — 全56画面（本文54画面）・図解264点・保存チェックリスト54ボックス（289項目）・計算・公式カード54点・要点カード54枚・全体目次54リンク、スワイプ・矢印、S/M/L、ダークモード、音声18本内蔵",
      "ポットオッズ・アウツ計算機 — 必要勝率と実勝率、コールEV、判定、6レンジ",
      "オーディオブック18本18.8分 · EPUB 3.0/2.0.1（epubcheck 0/0/0）",
      "特典2点（1ページシート・14日トラッカー）· 購入者ZIP 13.2MB"
@@ -21869,7 +21869,7 @@ window.STORE = {
     "cn": [
      "A4 本冊 60 頁 — 35 章＋附錄 7、40 餘張表、6 組範圍矩陣",
      "A5 大字 150 頁 — 正文 13.6pt",
-     "閱讀器 — 滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
+     "正規教材級網頁閱讀器 — 共 56 畫面（正文 54 畫面）· 圖解 264 點 · 儲存型檢查表 54 盒（289 項）· 計算·公式卡 54 個 · 重點卡 54 張 · 全 54 連結目錄、滑動·方向鍵、S/M/L、深色模式、內嵌 18 段語音",
      "勝率·出牌計算機 — 需要勝率與實際勝率、跟注 EV、判定、6 組範圍",
      "有聲書 18 段（18.8 分）· EPUB 3.0/2.0.1（epubcheck 0/0/0）",
      "附贈 2 件（單頁速查表、14 天複盤表）· 購買者 ZIP 13.2MB"
@@ -21906,10 +21906,10 @@ window.STORE = {
     "cn": "https://korenart.kr/holdem/kr/"
    },
    "spec": {
-    "kr": "A4 60쪽 · 큰글씨 A5 150쪽 · EPUB 2종 · 리더 · 팟 오즈 계산기 · MP3 18트랙",
-    "en": "A4 60 pages · A5 large print 150 · 2 EPUBs · reader · pot-odds calculator · 18 MP3 tracks",
-    "jp": "A4 60ページ・A5大字150ページ・EPUB 2種・リーダー・計算機・音声18本",
-    "cn": "A4 60 頁·A5 大字 150 頁·EPUB 2 種·閱讀器·計算機·語音 18 段"
+    "kr": "A4 60쪽 · 큰글씨 A5 150쪽 · EPUB 2종 · 정식 교재급 리더 54화면(총 56화면) · 팟 오즈 계산기 · MP3 18트랙",
+    "en": "A4 60 pages · A5 large print 150 · 2 EPUBs · 56-screen reader · pot-odds calculator · 18 MP3 tracks",
+    "jp": "A4 60ページ・A5大字150ページ・EPUB 2種・正規教材級リーダー全56画面・計算機・音声18本",
+    "cn": "A4 60 頁·A5 大字 150 頁·EPUB 2 種·正規教材級閱讀器共 56 畫面·計算機·語音 18 段"
    },
    "launch": true,
    "kw": {
