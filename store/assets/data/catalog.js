@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 270종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 272종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 270종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 272종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 270종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 272종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "270 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "272 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 270 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 272 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (270 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (272 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全270点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全272点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体270点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体272点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体270点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体272点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 270 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 272 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 270 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 272 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 270 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 272 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -26029,6 +26029,436 @@ window.STORE = {
     "big_jp": "assets/covers/care-worker-zh-zh.webp",
     "cn": "assets/covers/care-worker-zh-zh-card.webp",
     "big_cn": "assets/covers/care-worker-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "comptia-sec-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "CompTIA Security+ (SY0-701) 완전 정복 정식 교재 & 100문항 실전 모의고사 (영어판)",
+    "en": "CompTIA Security+ (SY0-701) Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "CompTIA Security+（SY0-701）完全攻略 正統テキスト＆100問実戦模擬試験（英語版）",
+    "cn": "CompTIA Security+（SY0-701）完整攻略 正統教材＆100 題實戰模擬考（英文版）"
+   },
+   "sub": {
+    "kr": "약 378쪽 (100화면) · CompTIA Security+ SY0-701 100화면 정식 교재 · PART 1 Domain 1.0 General Security Concepts(12%) · PART 2 Threats, Vulnerabilities & Mitigations(22%) · PART 3 Security Architecture(18%) · PART 4 Security Operations(28%) · PART 5 Security Program Management & Oversight(20%) · PART 6 15개 PBQ 시나리오 · PART 7 핵심 드릴 60선 · PART 8 100문항 실전 모의고사·해설 100 · 도표 303개 · 저장형 체크리스트 99박스(600항목) · 표 97개 · 계산 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 378 pages (100 screens) · CompTIA Security+ (SY0-701) textbook (English edition) · Part 1 Domain 1.0 General Security Concepts (12%) · Part 2 Domain 2.0 Threats, Vulnerabilities & Mitigations (22%) · Part 3 Domain 3.0 Security Architecture (18%) · Part 4 Domain 4.0 Security Operations (28%) · Part 5 Domain 5.0 Security Program Management & Oversight (20%) · Part 6 15 PBQ scenarios · Part 7 60 core drills · Part 8 100-question practice exam with 100 explanations · 303 SVG figures · 99 saved checklists (600 items) · 97 tables · 8 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 378 ページ (100 画面) · CompTIA Security+（SY0-701）正規教材（英語版）· 第1部 Domain 1.0 General Security Concepts（12%）· 第2部 Threats, Vulnerabilities & Mitigations（22%）· 第3部 Security Architecture（18%）· 第4部 Security Operations（28%）· 第5部 Security Program Management & Oversight（20%）· 第6部 15のPBQシナリオ · 第7部 核心ドリル60選 · 第8部 100問実戦模擬·解説100 · 図解303点 · 保存チェックリスト99ボックス(600項目) · 表97点 · 計算カード8点 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "cn": "約 378 頁 (100 畫面) · CompTIA Security+（SY0-701）正統教材（英文版）· 第1部 Domain 1.0 General Security Concepts（12%）· 第2部 Threats, Vulnerabilities & Mitigations（22%）· 第3部 Security Architecture（18%）· 第4部 Security Operations（28%）· 第5部 Security Program Management & Oversight（20%）· 第6部 15 個 PBQ 情境 · 第7部 核心練習 60 則 · 第8部 100 題實戰模擬考·解析 100 · 圖解 303 張 · 儲存型檢核表 99 盒(600 項) · 表 97 個 · 計算卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "CompTIA Security+ SY0-701은 5개 도메인과 15개 PBQ(성능 기반 문제)가 한 시험에 나옵니다 — 도표 303개와 PBQ 해설로 100화면에 정리한 정식 교재.",
+    "en": "CompTIA Security+ (SY0-701) tests five domains and 15 performance-based questions in one exam — a 100-screen textbook with 303 diagrams and worked PBQ scenarios.",
+    "jp": "CompTIA Security+（SY0-701）は5ドメインと15のPBQを一度に問います — 図解303点とPBQ解説で100画面に整理した正規教材。",
+    "cn": "CompTIA Security+（SY0-701）一次考五個領域與 15 題 PBQ — 以 303 張圖解與 PBQ 詳解整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 378쪽 (100화면) — 도표 303개 · 저장 체크리스트 99박스(600항목) · 표 97개 · 계산 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · PBQ 15개 · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 Domain 1.0 General Security Concepts(12%, p5~p11) — 통제 분류·유형, CIA·AAA·부인방지, 제로 트러스트, 물리 보안·기만 기술, 변경 관리, 암호화(대칭·비대칭·해시·솔팅·키 스트레칭·PFS·TPM/HSM), PKI·인증서·전자서명·블록체인",
+     "PART 2 Threats, Vulnerabilities & Mitigations(22%, p12~p22) · PART 3 Security Architecture(18%, p23~p31) · PART 4 Security Operations(28%, p32~p46) · PART 5 Security Program Management & Oversight(20%, p47~p56)",
+     "PART 6 15개 PBQ 시나리오(p57~p68) + PART 7 핵심 드릴 60선(C01~C60, p69~p78) + PART 8 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/comptia-sec-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 378 pages (100 screens) — 303 SVG figures · 99 saved checklists (600 items) · 97 tables · 8 calculation cards · 20 comparison cards · 100 key cards · 15 PBQ scenarios · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Domain 1.0 General Security Concepts (12%, p5–p11) — control categories and types, CIA/AAA/non-repudiation, zero trust, physical security and deception technology, change management, cryptography (symmetric, asymmetric, hashing, salting, key stretching, PFS, TPM/HSM), PKI, certificates, signatures and blockchain",
+     "Part 2 Domain 2.0 Threats, Vulnerabilities, and Mitigations (22%, p12–p22) · Part 3 Domain 3.0 Security Architecture (18%, p23–p31) · Part 4 Domain 4.0 Security Operations (28%, p32–p46) · Part 5 Domain 5.0 Security Program Management and Oversight (20%, p47–p56)",
+     "Part 6 15 PBQ scenarios (p57–p68) + Part 7 60 core drills (C01–C60, p69–p78) + Part 8 100-question practice exam (Q01–Q100, p79–p88) and 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/comptia-sec-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 378 ページ (100 画面) — 図解303点 · 保存チェックリスト99ボックス(600項目) · 表97点 · 計算カード8点 · 比較カード20枚 · 要点カード100点 · PBQ 15シナリオ · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G",
+     "第1部 Domain 1.0 General Security Concepts（12%, p5〜p11）— 統制の分類・種類、CIA・AAA・否認防止、ゼロトラスト、物理セキュリティと欺瞞技術、変更管理、暗号（共通鍵・公開鍵・ハッシュ・ソルト・鍵ストレッチ・PFS・TPM/HSM）、PKI・証明書・電子署名・ブロックチェーン",
+     "第2部 Domain 2.0 Threats, Vulnerabilities, and Mitigations（22%, p12〜p22）· 第3部 Domain 3.0 Security Architecture（18%, p23〜p31）· 第4部 Domain 4.0 Security Operations（28%, p32〜p46）· 第5部 Domain 5.0 Security Program Management and Oversight（20%, p47〜p56）",
+     "第6部 15のPBQシナリオ（p57〜p68）＋ 第7部 核心ドリル60選(C01〜C60, p69〜p78) ＋ 第8部 100問実戦模擬(Q01〜Q100, p79〜p88)·解説100(A01〜A100, p89〜p93) ＋ 付録A〜G（p94〜p99）",
+     "ウェブリーダー — korenart.kr/read/comptia-sec-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 378 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 99 盒(600 項) · 表 97 個 · 計算卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · PBQ 15 個 · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "第1部 Domain 1.0 General Security Concepts（12%, p5~p11）— 控制分類與類型、CIA·AAA·不可否認性、零信任、實體安全與欺騙技術、變更管理、密碼學（對稱·非對稱·雜湊·加鹽·金鑰延伸·PFS·TPM/HSM）、PKI·憑證·數位簽章·區塊鏈",
+     "第2部 Domain 2.0 Threats, Vulnerabilities, and Mitigations（22%, p12~p22）· 第3部 Domain 3.0 Security Architecture（18%, p23~p31）· 第4部 Domain 4.0 Security Operations（28%, p32~p46）· 第5部 Domain 5.0 Security Program Management and Oversight（20%, p47~p56）",
+     "第6部 15 個 PBQ 情境（p57~p68）＋ 第7部 核心練習 60 則(C01~C60, p69~p78) ＋ 第8部 100 題實戰模擬(Q01~Q100, p79~p88)·解析 100(A01~A100, p89~p93) ＋ 附錄 A~G（p94~p99）",
+     "網頁閱讀器 — korenart.kr/read/comptia-sec-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 378,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 378 pages)",
+    "en": "Web reader, 100 screens (approx. 378 pages)",
+    "jp": "ウェブリーダー100画面（約378ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 378 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "CompTIA Security+",
+     "SY0-701",
+     "보안 자격증",
+     "Security+ 문제집"
+    ],
+    "en": [
+     "CompTIA Security+ SY0-701",
+     "Security+ textbook",
+     "SY0-701 practice exam",
+     "PBQ"
+    ],
+    "jp": [
+     "CompTIA Security+",
+     "SY0-701",
+     "セキュリティ資格"
+    ],
+    "cn": [
+     "CompTIA Security+",
+     "SY0-701",
+     "資訊安全認證"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "CompTIA Security+ SY0-701의 5개 도메인을 100화면에 담고, 도표 303개 · 저장 체크리스트 99박스(600항목) · 표 97개 · 계산 카드 8개 · 비교 카드 20개 · 핵심 카드 100개 · PBQ 15개 · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The CompTIA Security+ (SY0-701) blueprint in 100 screens: five domains, 15 PBQ scenarios, 60 core drills, 303 figures, 99 saved checklists (600 items), 97 tables, 8 calculation cards, 20 comparison cards, 100 key cards, 100 practice questions with 100 full explanations and Appendices A–G.",
+    "jp": "CompTIA Security+（SY0-701）の5ドメインを100画面に。図解303点、保存チェックリスト99ボックス（600項目）、表97点、計算カード8点、比較カード20枚、要点カード100点、PBQ 15シナリオ、核心ドリル60選、実戦100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 CompTIA Security+（SY0-701）的五個領域收錄於 100 畫面：圖解 303 張、儲存型檢核表 99 盒（600 項）、表 97 個、計算卡 8 張、比較卡 20 張、重點卡 100 張、PBQ 15 個、核心練習 60 則、實戰 100 題、詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "CompTIA Security+ (SY0-701) 시험을 준비하며 5개 도메인을 한 권으로 정리하고, PBQ 15개와 실전 100문항으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the CompTIA Security+ (SY0-701) exam who want all five domains organised screen by screen, with 15 PBQ scenarios and 100 practice questions for final review.",
+    "jp": "CompTIA Security+（SY0-701）試験に向けて5ドメインを一冊で整理し、15のPBQと実戦100問で総仕上げをしたい受験生。",
+    "cn": "準備 CompTIA Security+（SY0-701）考試、想以一冊整理五個領域，並以 15 題 PBQ 與 100 題實戰模擬考總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "CompTIA Security+",
+     "약 378쪽 (100화면)",
+     "도표 303개",
+     "PBQ 15개",
+     "핵심 드릴 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "CompTIA Security+ SY0-701",
+     "Approx. 378 pages (100 screens)",
+     "303 SVG figures",
+     "15 PBQs",
+     "60 core drills",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "CompTIA Security+",
+     "約 378 ページ (100 画面)",
+     "図解 303 点",
+     "PBQ 15シナリオ",
+     "核心ドリル 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "CompTIA Security+",
+     "約 378 頁 (100 畫面)",
+     "圖解 303 張",
+     "PBQ 15 個",
+     "核心練習 60 則",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "CompTIA Security+ (SY0-701) 완전 정복 정식 교재 & 100문항 실전 모의고사（영어판）",
+    "en": "CompTIA Security+ (SY0-701) Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "CompTIA Security+（SY0-701）完全攻略 正統テキスト＆100問実戦模擬試験（英語版）| 100画面 · 図解303点 · 15 PBQ · 実戦100問",
+    "cn": "CompTIA Security+（SY0-701）完整攻略 正統教材＆100 題實戰模擬考（英文版）"
+   },
+   "seoDesc": {
+    "kr": "약 378쪽 (100화면) · 도표 303개 · 저장 체크리스트 99박스(600항목) · PBQ 15개 · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
+    "en": "Approx. 378 pages (100 screens) · 303 SVG figures · 99 saved checklists (600 items) · 15 PBQ scenarios · 60 core drills · 100 practice questions with 100 full explanations · Appendices A–G · US$4.99.",
+    "jp": "約 378 ページ (100 画面) · 図解303点 · 保存チェックリスト99ボックス(600項目) · PBQ 15シナリオ · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G · US$4.99.",
+    "cn": "約 378 頁 (100 畫面) · 圖解 303 張 · 儲存型檢核表 99 盒（600 項） · PBQ 15 個 · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/comptia-sec-en-en-card.webp",
+    "big_kr": "assets/covers/comptia-sec-en-en.webp",
+    "en": "assets/covers/comptia-sec-en-en-card.webp",
+    "big_en": "assets/covers/comptia-sec-en-en.webp",
+    "jp": "assets/covers/comptia-sec-en-en-card.webp",
+    "big_jp": "assets/covers/comptia-sec-en-en.webp",
+    "cn": "assets/covers/comptia-sec-en-en-card.webp",
+    "big_cn": "assets/covers/comptia-sec-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-fe-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027년판 기본정보기술자 시험(FE) 완전 합격 정통 텍스트＆실전 모의 100문 (일본어판)",
+    "en": "2027 Japanese Fundamental Information Technology Engineer Exam (FE) — Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027年版 基本情報技術者試験（FE）完全合格 正統テキスト＆実戦模擬100問",
+    "cn": "2027年版 基本情報技術者考試（FE）完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "sub": {
+    "kr": "約 166 ページ (100 画面) · 2027年版 基本情報技術者試験（FE）完全合格 正統テキスト＆実戦模擬100問 · 科目A テクノロジ系40画面·マネジメント系/ストラテジ系20画面·科目B アルゴリズム・データ構造・情報セキュリティ14画面 · 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 全体目次100リンク · 核心暗記・実務60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+    "en": "Approx. 166 pages (100 screens) · 2027 Fundamental Information Technology Engineer (FE) exam textbook (Japanese edition) · Part 1 Technology (40 screens) · Part 2 Management & Strategy (20 screens) · Part 3 Algorithm, Data Structure & Information Security (14 screens) · 326 SVG figures · 99 saved checklists (635 items) · 37 review cards · 91 tables · 100 key cards · 100-link contents · 60 core memorization & practice items · 100 mock questions · 100 detailed solutions · Appendices A–G",
+    "jp": "約 166 ページ (100 画面) · 2027年版 基本情報技術者試験（FE）完全合格 正統テキスト＆実戦模擬100問 · 科目A テクノロジ系40画面・マネジメント系/ストラテジ系20画面・科目B アルゴリズム・データ構造・情報セキュリティ14画面 · 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 全体目次100リンク · 核心暗記・実務60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+    "cn": "約 166 頁 (100 畫面) · 2027年版 基本情報技術者考試（FE）完全合格 正統教材＆實戰模擬100問（日文版）· 科目A 科技系40畫面·管理系/策略系20畫面·科目B 14畫面 · 圖解326點 · 儲存型檢核表99盒(635項) · 整理卡37張 · 表91個 · 要點卡100張 · 完整目錄100連結 · 核心背誦·實務60選 · 實戰模擬100問 · 詳細解析100 · 附錄A〜G"
+   },
+   "hook": {
+    "kr": "기본정보기술자(FE)는 科目A 60문항·90분과 科目B 20문항·100분을 같은 날 보고 둘 다 600점 이상이어야 합격합니다 — 도해 326점·실전 100문으로 100화면에 정리한 정식 교재.",
+    "en": "The Japanese FE exam tests 60 Subject A questions in 90 minutes and 20 Subject B questions in 100 minutes on the same day, with 600/1,000 required in both — a 100-screen textbook with 326 figures and 100 practice questions.",
+    "jp": "基本情報技術者試験（FE）は科目A 60問・90分と科目B 20問・100分を同じ日に受け、両方600点/1,000点以上が合格 — 図解326点・実戦模擬100問の100画面正規教材。",
+    "cn": "基本情報技術者考試（FE）同一天考 科目A 60 題·90 分鐘與 科目B 20 題·100 分鐘，兩科都要 600 分以上才合格 — 以 326 點圖解與 100 題實戰模擬整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 166 ページ (100 画面) — 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+     "科目A テクノロジ系40画面 — 2進数・基数変換・数値表現・集合と論理演算・論理回路・確率統計・情報理論・アルゴリズム・コンピュータ構成・システム構成・OS・ハードウェア・UI/UX・マルチメディア・データベース・SQL・ネットワーク・セキュリティ・開発技術",
+     "科目A マネジメント系・ストラテジ系20画面 — プロジェクトマネジメント・ITIL・監査と内部統制・システム戦略・EA・経営戦略・マーケティング・企業活動・会計財務・知的財産権・関連法規",
+     "科目B アルゴリズム・データ構造・情報セキュリティ14画面 — 擬似言語・トレース・スタック/キュー/リスト・木構造とヒープ・探索と整列・文字列処理・再帰・動的計画法・計算量・暗号・PKI・攻撃手法・防御技術",
+     "核心暗記・実務60選(C01~C60, p79~p83) + 実戦模擬100問(Q01~Q100, p84~p88)・詳細解説100(A01~A100, p89~p93) + 付録A〜G(p94~p99)",
+     "ウェブリーダー — korenart.kr/read/cert-fe-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 166 pages (100 screens) — 326 SVG figures · 99 saved checklists (635 items) · 37 review cards · 91 tables · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core memorization & practice items · Appendices A–G",
+     "Subject A — Technology, 40 screens: binary and radix conversion, number representation, sets and logic, logic circuits, probability and statistics, information theory and AI, algorithms and data structures, computer architecture, system configuration, OS, hardware, UI/UX, multimedia, databases and SQL, networks, security, development technology",
+     "Subject A — Management and Strategy, 20 screens: project management, ITIL and service management, audit and internal control, system strategy and enterprise architecture, management strategy, marketing, corporate activities, accounting and finance, intellectual property and law",
+     "Subject B — Algorithms, Data Structures and Information Security, 14 screens: pseudocode and tracing, stacks/queues/lists, trees and heaps, searching and sorting, string processing, recursion, dynamic programming, complexity, cryptography, PKI, attacks and defenses",
+     "60 core memorization & practice items (C01–C60, p79–p83) + 100 mock questions (Q01–Q100, p84–p88) and 100 detailed explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/cert-fe-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 166 ページ (100 画面) — 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
+     "科目A テクノロジ系40画面 — 2進数と基数変換・数値表現・文字コード・集合と論理演算・論理回路・確率統計・情報理論・AI・アルゴリズムとデータ構造・コンピュータ構成・システム構成・OS・ハードウェア・UI/UX・マルチメディア・データベース・SQL・ネットワーク・セキュリティ・開発技術",
+     "科目A マネジメント系・ストラテジ系20画面 — プロジェクトマネジメント・EVM・ITIL・監査と内部統制・システム戦略・EA・経営戦略・マーケティング・企業活動・会計財務・損益分岐点・知的財産権・関連法規",
+     "科目B アルゴリズム・データ構造・情報セキュリティ14画面 — 擬似言語・トレース・スタック/キュー/リスト・木構造とヒープ・探索と整列・文字列処理・再帰・動的計画法・計算量・暗号・ハッシュ・電子署名・PKI・攻撃手法・防御技術",
+     "核心暗記・実務60選(C01〜C60, p79〜p83) ＋ 実戦模擬100問(Q01〜Q100, p84〜p88)·詳細解説100(A01〜A100, p89〜p93) ＋ 付録A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/cert-fe-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 166 頁 (100 畫面) — 圖解326點 · 儲存型檢核表99盒(635項) · 整理卡37張 · 表91個 · 要點卡100張 · 完整目錄100連結 · 實戰模擬100問 · 詳細解析100 · 核心背誦·實務60選 · 附錄A~G",
+     "科目A 科技系40畫面 — 二進位與基數轉換、數值表示、集合與邏輯運算、邏輯電路、機率統計、資訊理論與AI、演算法與資料結構、電腦架構、系統組態、OS、硬體、UI/UX、多媒體、資料庫與SQL、網路、資訊安全、開發技術",
+     "科目A 管理系·策略系20畫面 — 專案管理、EVM、ITIL、稽核與內部控制、系統策略、EA、經營策略、行銷、企業活動、會計財務、損益平衡、智慧財產權與法規",
+     "科目B 演算法·資料結構·資訊安全14畫面 — 虛擬語言與追蹤、堆疊/佇列/串列、樹與堆積、搜尋與排序、字串處理、遞迴、動態規劃、複雜度、密碼學、PKI、攻擊手法與防禦技術",
+     "核心背誦·實務60選(C01~C60, p79~p83) ＋ 實戰模擬100問(Q01~Q100, p84~p88)·解析100(A01~A100, p89~p93) ＋ 附錄A~G(p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/cert-fe-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 166,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 166ページ)",
+    "en": "Web reader, 100 screens (approx. 166 pages)",
+    "jp": "ウェブリーダー100画面（約166ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 166 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "기본정보기술자",
+     "基本情報技術者",
+     "FE 시험",
+     "정보처리기술자"
+    ],
+    "en": [
+     "Fundamental Information Technology Engineer",
+     "FE exam Japan",
+     "基本情報技術者"
+    ],
+    "jp": [
+     "基本情報技術者",
+     "基本情報技術者試験",
+     "FE試験",
+     "科目B"
+    ],
+    "cn": [
+     "基本情報技術者",
+     "基本情報技術者考試",
+     "FE"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027年版 基本情報技術者試験（FE）의 科目A(テクノロジ系·マネジメント系·ストラテジ系)와 科目B를 100화면에 담고, 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 核心暗記・実務60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G로 정리했습니다.",
+    "en": "The 2027 Japanese FE exam in 100 screens: Subject A (Technology, Management, Strategy) and Subject B (algorithms and information security), 326 figures, 99 saved checklists (635 items), 37 review cards, 91 tables, 100 key cards, 60 core memorization items, 100 mock questions with 100 detailed solutions and Appendices A–G.",
+    "jp": "2027年版 基本情報技術者試験（FE）の科目A（テクノロジ系・マネジメント系・ストラテジ系）と科目Bを100画面に。図解326点、保存チェックリスト99ボックス（635項目）、整理カード37点、表91点、要点カード100点、核心暗記・実務60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 年版 基本情報技術者考試（FE）的 科目A 與 科目B 收錄於 100 畫面：圖解326點、儲存型檢核表99盒（635項）、整理卡37張、表91個、要點卡100張、核心背誦·實務60選、實戰模擬100問、詳細解析100、附錄A~G。"
+   },
+   "who": {
+    "kr": "2027년 기본정보기술자 시험(FE)을 준비하며 科目A·科目B를 한 권으로 정리하고, 실전 모의 100문과 핵심 암기·실무 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the Japanese FE exam who want Subject A and Subject B organised screen by screen, finished with 100 practice questions and 60 core memorization items.",
+    "jp": "基本情報技術者試験（FE）に向けて科目A・科目Bを一冊で整理し、実戦模擬100問と核心暗記・実務60選で総仕上げをしたい受験生。",
+    "cn": "準備基本情報技術者考試（FE）、想以一冊整理 科目A·科目B，並以 100 題實戰模擬與核心背誦·實務60選總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "基本情報技術者",
+     "약 166쪽 (100화면)",
+     "도해 326개",
+     "실전 모의 100문",
+     "핵심 암기 60선",
+     "부록 A~G"
+    ],
+    "en": [
+     "Fundamental Information Technology Engineer",
+     "Approx. 166 pages (100 screens)",
+     "326 SVG figures",
+     "100 mock questions",
+     "60 core memorization items",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "基本情報技術者 2027",
+     "約 166 ページ (100 画面)",
+     "図解 326 点",
+     "実戦模擬 100 問",
+     "核心暗記 60 選",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "基本情報技術者",
+     "約 166 頁 (100 畫面)",
+     "圖解 326 點",
+     "實戰模擬 100 問",
+     "核心背誦 60 選",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027년판 기본정보기술자 시험(FE) 완전 합격 정통 텍스트＆실전 모의 100문（일본어판）",
+    "en": "2027 Japanese Fundamental Information Technology Engineer Exam (FE) — Complete Textbook & 100 Practice Questions",
+    "jp": "2027年版 基本情報技術者試験（FE）完全合格 正統テキスト＆実戦模擬100問 | 100画面 · 図解326点 · 実戦模擬100問 · 核心暗記・実務60選",
+    "cn": "2027年版 基本情報技術者考試（FE）完全合格 正統教材＆實戰模擬100問（日文版）"
+   },
+   "seoDesc": {
+    "kr": "약 166쪽 (100화면) · 도해 326개 · 저장 체크리스트 99박스(635항목) · 핵심 암기·실무 60선 · 실전 모의 100문·해설 100 · 부록 A~G · ¥500.",
+    "en": "Approx. 166 pages (100 screens) · 326 SVG figures · 99 saved checklists (635 items) · 60 core memorization items · 100 mock questions with 100 explanations · Appendices A–G · ¥500.",
+    "jp": "約 166 ページ (100 画面) · 図解326点 · 保存チェックリスト99ボックス(635項目) · 核心暗記・実務60選 · 実戦模擬100問·解説100 · 付録A〜G · ¥500.",
+    "cn": "約 166 頁 (100 畫面) · 圖解 326 點 · 儲存型檢核表 99 盒（635 項） · 核心背誦·實務 60 選 · 實戰模擬 100 問·解析 100 · 附錄 A~G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-fe-jp-ja-card.webp",
+    "big_kr": "assets/covers/cert-fe-jp-ja.webp",
+    "en": "assets/covers/cert-fe-jp-ja-card.webp",
+    "big_en": "assets/covers/cert-fe-jp-ja.webp",
+    "jp": "assets/covers/cert-fe-jp-ja-card.webp",
+    "big_jp": "assets/covers/cert-fe-jp-ja.webp",
+    "cn": "assets/covers/cert-fe-jp-ja-card.webp",
+    "big_cn": "assets/covers/cert-fe-jp-ja.webp"
    },
    "previews": {
     "kr": [],
