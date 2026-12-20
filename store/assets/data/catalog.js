@@ -8335,41 +8335,41 @@ window.STORE = {
     "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計"
    },
    "sub": {
-    "kr": "총 43쪽 · 하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지",
-    "en": "43 pages · Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement",
-    "jp": "全43ページ · 一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法",
-    "cn": "共43頁 · 改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的23個方法"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement",
+    "jp": "正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計"
    },
    "hook": {
-    "kr": "한 번의 측정이 아니라 24시간의 반복이 혈압을 만든다. 이 책은 그 24시간을 23개의 장으로 나눴다.",
-    "en": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book divides that day into twenty-three chapters.",
-    "jp": "一度の測定ではなく、24時間の繰り返しが血圧をつくる。この本はその24時間を23の章に分けた。",
-    "cn": "不是一次測量，而是24小時的重複在造出血壓。這本書把那24小時分成23章。"
+    "kr": "한 번의 측정이 아니라 24시간의 반복이 혈압을 만든다. 이 책은 그 24시간을 60화면으로 풀어냈다.",
+    "en": "Not one measurement but twenty-four hours, repeated, makes your pressure. This book breaks that day into 60 screens.",
+    "jp": "一度の測定ではなく、24時間の繰り返しが血圧をつくる。この本はその24時間を60画面で解き明かした。",
+    "cn": "不是一次測量，而是24小時的重複在造出血壓。這本書把這 24 小時拆成 60 個畫面。"
    },
    "inside": {
     "kr": [
-     "소금의 정체 — 국물, 라면, 김치, 영양표. 나트륨은 짠맛보다 넓게 퍼져 있다. 이 부의 다섯 장은 오늘의 식탁에서 바로 줄일 수 있는 지점을 찾는다.",
+     "소금의 정체 — 국물, 라면, 김치, 영양표. 나트륨은 짠맛보다 넓게 퍼져 있다. 이 부의 여덟 화면은 오늘의 식탁에서 바로 줄일 수 있는 지점을 찾는다.",
      "24시간 측정 — 아침 혈압, 집에서 재는 법, 백의·가면 고혈압, 야간 혈압과 무호흡, 기기와 기록. 숫자를 믿으려면 조건을 알아야 한다.",
      "수면·호흡·움직임 — 잠 7시간, 느린 호흡, 코르티솔, 카페인과 술, 유산소와 근력. 약의 효과를 더하는 다섯 가지 생활 장치.",
      "약과 관리 — 약을 임의로 줄이지 않는 이유, 복용 시간, 부작용과 상담, 합병증 검사, 12주 루틴. 이 부가 이 책의 안전장치다.",
      "흔들리는 24시간 — 회식, 계절, 여행, 그리고 3개월마다 다시 보는 표. 혈압 관리는 한 번의 성공이 아니라 순환이다."
     ],
     "en": [
-     "What salt really is — Broth, noodles, kimchi, labels. Sodium spreads wider than saltiness. These five chapters find the points you can cut at today's table.",
+     "What salt really is — Broth, noodles, kimchi, labels. Sodium spreads wider than saltiness. These eight screens find the points you can cut at today's table.",
      "Measuring the 24 hours — Morning surge, how to measure at home, white-coat and masked hypertension, night pressure and apnea, devices and records. To trust a number you need its conditions.",
      "Sleep, breath, movement — Seven hours of sleep, slow breathing, cortisol, caffeine and alcohol, aerobic and resistance training. Five devices that add to medication.",
      "Medication and management — Why medication is never reduced alone, dose timing, side effects, complication screening, and the twelve-week routine. This part is the safety rail.",
      "The 24 hours that wobble — Company dinners, seasons, travel, and the table you reopen every three months. Management is a loop, not a finish line."
     ],
     "jp": [
-     "塩の正体 — スープ、ラーメン、キムチ、栄養表示。ナトリウムは塩味より広く広がっている。この部の五章は、今日の食卓ですぐ減らせる地点を探す。",
+     "塩の正体 — スープ、ラーメン、キムチ、栄養表示。ナトリウムは塩味より広く広がっている。この部の八画面は、今日の食卓ですぐ減らせる地点を探す。",
      "24時間の測定 — 朝の血圧、家での測り方、白衣・仮面高血圧、夜間血圧と無呼吸、機器と記録。数字を信じるには条件を知る必要がある。",
      "睡眠・呼吸・動き — 七時間の睡眠、ゆっくり呼吸、コルチゾール、カフェインと酒、有酸素と筋トレ。薬の効果を足す五つの生活装置。",
      "薬と管理 — 薬を勝手に減らさない理由、服用の時間、副作用と相談、合併症の検査、12週ルーティン。この部がこの本の安全装置だ。",
      "揺れる24時間 — 会食、季節、旅行、そして三か月ごとに見直す表。血圧管理は一度の成功ではなく循環だ。"
     ],
     "cn": [
-     "鹽的真相 — 湯、拉麵、泡菜、營養標示。鈉比鹹味擴散得更廣。這一部的五章，找的是今天餐桌上就能減掉的地方。",
+     "鹽的真相 — 湯、拉麵、泡菜、營養標示。鈉比鹹味擴散得更廣。這一部的八個畫面，找的是今天餐桌上就能減掉的地方。",
      "24小時的測量 — 早上血壓、在家怎麼測、白大衣與隱匿性高血壓、夜間血壓與呼吸暫停、機器與記錄。要相信數字，先得知道條件。",
      "睡眠、呼吸、活動 — 七小時睡眠、慢呼吸、皮質醇、咖啡因與酒、有氧與力量。給藥物效果加分的五個生活裝置。",
      "用藥與管理 — 為什麼不能自己減藥、服藥時間、副作用與溝通、併發症檢查、12周流程。這一部是這本書的安全裝置。",
@@ -8517,10 +8517,10 @@ window.STORE = {
     "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計 | 高血壓 · 減鹽"
    },
    "seoDesc": {
-    "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 23가지 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
-    "en": "Twenty-three ways to lower the baseline of your blood pressure through sodium, sleep, breathing and measurement — lower blood pressure · hypertension · sodium. SoloBiz Tools.",
-    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる23の方法 — 血圧 · 高血圧 · 減塩. SoloBiz Tools.",
-    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的23個方法 — 血壓 · 高血壓 · 減鹽. SoloBiz Tools."
+    "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 계산 20제 · 최종 점검 OX 40문항 · 실전 문장 50선 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
+    "en": "A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · 20 practice calculations · 40 OX questions · 50 real-world phrase lines — lower blood pressure · hypertension · sodium. SoloBiz Tools.",
+    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 実戦計算20問 · 最終チェックOX40問 · 実戦表現50選 — 血圧 · 高血圧 · 減塩. SoloBiz Tools.",
+    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰計算 20 題 · 最終檢查 OX 40 題 · 實戰句型 50 選 — 血壓 · 高血壓 · 減鹽. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hypertension-kr-card.webp",
