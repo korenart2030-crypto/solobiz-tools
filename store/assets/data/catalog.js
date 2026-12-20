@@ -3053,10 +3053,10 @@ window.STORE = {
     "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績"
    },
    "sub": {
-    "kr": "약 15쪽 (4화면) · 오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다.",
-    "en": "Approx. 15 pages (4 screens) · Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account.",
-    "jp": "約15ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約15頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 182쪽 (60화면) · 도표·도해 217개 · 저장형 체크리스트 62박스(358항목) · 계산·공식 카드 49개 · 핵심 카드 59개 · 전체 목차 60링크 · 오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. 스마트폰·PC에서 바로 작동하며 계정이 필요 없습니다. 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 182 pages (60 screens) · 217 SVG figures · 62 saved checklists (358 items) · 49 calculator cards · 59 key cards · 60-link contents · Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. Opens in your browser, no account. 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約182ページ (60画面) · 図解217点 · 保存チェックリスト62ボックス（358項目） · 計算・公式カード49点 · 要点カード59枚 · 全体目次60リンク · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。実戦チェック100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約182頁 (60畫面) · 圖解 217 點 · 儲存型檢查表 62 盒（358 項） · 計算·公式卡 49 個 · 重點卡 59 張 · 完整目錄 60 連結 · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -17530,10 +17530,10 @@ window.STORE = {
     "cn": "咖啡店成本率·盈虧平衡計算工具包"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes.",
-    "jp": "約3ページ (3画面) · ツール3種 · 1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。"
+    "kr": "약 240쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 61박스(323항목) · 계산·공식 카드 51개 · 핵심 카드 60개 · 전체 목차 60링크 · 총 도구 3종 · 메뉴 원가율·권장 판매가, 하루 손익분기 잔 수, 메뉴 3종 비교. 오프라인 계산기 3종. 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 240 pages (60 screens) · 201 SVG figures · 61 saved checklists (323 items) · 51 calculator cards · 60 key cards · 60-link contents · 3 tools · From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes. 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約240ページ (60画面) · 図解201点 · 保存チェックリスト61ボックス（323項目） · 計算・公式カード51点 · 要点カード60枚 · 全体目次60リンク · ツール3種 · 1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。実戦診断100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約240頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 61 盒（323 項） · 計算·公式卡 51 個 · 重點卡 60 張 · 完整目錄 60 連結 · 共3款工具 · 從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。實戰診斷 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "메뉴 하나의 원가부터 하루 손익분기 잔 수까지, 숫자만 넣으면 3분에 나옵니다.",
