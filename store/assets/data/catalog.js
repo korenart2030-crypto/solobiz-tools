@@ -9793,10 +9793,10 @@ window.STORE = {
     "cn": "在家環遊世界美食 — 日本、泰國、印度、墨西哥、義大利25選"
    },
    "sub": {
-    "kr": "약 50쪽 (45화면) · 다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자",
-    "en": "Approx. 50 pages (45 screens) · Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C",
-    "jp": "約50ページ (45画面) · だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字",
-    "cn": "約50頁 (45畫面) · 高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字"
+    "kr": "약 202쪽 (60화면) · 도표·도해 207개 · 저장형 체크리스트 61박스(326항목) · 계산·공식 카드 40개 · 핵심 카드 59개 · 전체 목차 60링크 · 다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~H",
+    "en": "Approx. 202 pages (60 screens) · 207 SVG figures · 61 saved checklists (326 items) · 40 calculator cards · 59 key cards · 60-link contents · Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C · 100-question practice check · 60 key formulas and numbers · Appendices A–H",
+    "jp": "約202ページ (60画面) · 図解207点 · 保存チェックリスト61ボックス（326項目） · 計算・公式カード40点 · 要点カード59枚 · 全体目次60リンク · だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字 · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜H",
+    "cn": "約202頁 (60畫面) · 圖解 207 點 · 儲存型檢查表 61 盒（326 項） · 計算·公式卡 40 個 · 重點卡 59 張 · 完整目錄 60 連結 · 高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~H"
    },
    "hook": {
     "kr": "다섯 나라의 식탁을, 집에서 살 수 있는 재료와 우리 집 화력으로 다시 계산했다.",
@@ -9860,18 +9860,18 @@ window.STORE = {
    },
    "facts": {
     "pages": {
-     "kr": 49,
-     "en": 50,
-     "jp": 51,
-     "cn": 49
+     "kr": 202,
+     "en": 202,
+     "jp": 202,
+     "cn": 202
     },
-    "chapters": 25
+    "chapters": 31
    },
    "spec": {
-    "kr": "PDF 49쪽 + EPUB",
-    "en": "PDF 50 pages + EPUB",
-    "jp": "PDF 51ページ ＋ EPUB",
-    "cn": "PDF 49 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 202쪽)",
+    "en": "Web reader, 60 screens (approx. 202 pages)",
+    "jp": "ウェブリーダー60画面（約202ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 202 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -13694,10 +13694,10 @@ window.STORE = {
     "cn": "40歲後的職業與資產重構"
    },
    "sub": {
-    "kr": "약 34쪽 (34화면) · 마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장",
-    "en": "Approx. 34 pages (34 screens) · The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters",
-    "jp": "約34ページ (34画面) · 再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章",
-    "cn": "約34頁 (34畫面) · 既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章"
+    "kr": "약 234쪽 (60화면) · 도표·도해 218개 · 저장형 체크리스트 61박스(307항목) · 계산·공식 카드 53개 · 핵심 카드 61개 · 전체 목차 60링크 · 마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 4칸 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 234 pages (60 screens) · 218 SVG figures · 61 saved checklists (307 items) · 53 calculator cards · 61 key cards · 60-link contents · The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in four boxes · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約234ページ (60画面) · 図解218点 · 保存チェックリスト61ボックス（307項目） · 計算・公式カード53点 · 要点カード61枚 · 全体目次60リンク · 再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分4枠 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約234頁 (60畫面) · 圖解 218 點 · 儲存型檢查表 61 盒（307 項） · 計算·公式卡 53 個 · 重點卡 61 張 · 完整目錄 60 連結 · 既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置 4 格 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "이 책은 ‘더 열심히’가 아니라 ‘다시 계산하기’를 다룬다.",
@@ -13758,14 +13758,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 40,
-    "chapters": 12
+    "pages": 234,
+    "chapters": 40
    },
    "spec": {
-    "kr": "PDF 40쪽 + EPUB",
-    "en": "PDF 40 pages + EPUB",
-    "jp": "PDF 40ページ ＋ EPUB",
-    "cn": "PDF 40 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 234쪽)",
+    "en": "Web reader, 60 screens (approx. 234 pages)",
+    "jp": "ウェブリーダー60画面（約234ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 234 頁）"
    },
    "list_price": {
     "kr": "₩9,900",
@@ -14623,10 +14623,10 @@ window.STORE = {
     "cn": "AI寫作月入過萬的30天流水線"
    },
    "sub": {
-    "kr": "약 34쪽 (34화면) · 글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분",
-    "en": "Approx. 34 pages (34 screens) · Sequence beats talent — from picking a topic to your first sale, 90 minutes a day",
-    "jp": "約34ページ (34画面) · 才能より順番 — テーマ選びから初販売まで、1日90分",
-    "cn": "約34頁 (34畫面) · 靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘"
+    "kr": "약 238쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(314항목) · 계산·공식 카드 51개 · 핵심 카드 60개 · 전체 목차 60링크 · 글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분 · 실전 진단 100문항 · 핵심 공식·숫자 60선 · 부록 A~G",
+    "en": "Approx. 238 pages (60 screens) · 200 SVG figures · 61 saved checklists (314 items) · 51 calculator cards · 60 key cards · 60-link contents · Sequence beats talent — from picking a topic to your first sale, 90 minutes a day · 100-question practice check · 60 key formulas and numbers · Appendices A–G",
+    "jp": "約238ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（314項目） · 計算・公式カード51点 · 要点カード60枚 · 全体目次60リンク · 才能より順番 — テーマ選びから初販売まで、1日90分 · 実戦診断100問 · 要点公式・数値60選 · 付録A〜G",
+    "cn": "約238頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（314 項） · 計算·公式卡 51 個 · 重點卡 60 張 · 完整目錄 60 連結 · 靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 · 實戰診斷 100 題 · 核心公式·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "글재주 없이도 'AI에게 시키는 순서'만 갖추면 원고가 상품이 됩니다.",
@@ -14681,8 +14681,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 36,
-    "chapters": 9
+    "pages": 238,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -14715,10 +14715,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "PDF 36쪽 + EPUB",
-    "en": "PDF 36 pages + EPUB",
-    "jp": "PDF 36ページ ＋ EPUB",
-    "cn": "PDF 36 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 238쪽)",
+    "en": "Web reader, 60 screens (approx. 238 pages)",
+    "jp": "ウェブリーダー60画面（約238ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 238 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
