@@ -154,7 +154,7 @@
       ko: {"t": "2027 한식조리기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026~2028 출제기준 16개 주요항목과 현행 식품위생법을 직접 확인해 쓴 핵심총정리 46쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-korean-cooking-craftsman.html", "b": "https://litt.ly/solobiztools/sale/i0ZGzHt"},
     },
     'Free-EIP-2027-CBT15': {
-      ko: {"t": "2027 정보처리기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준(4과목 80문항·2시간, 소프트웨어 설계 통합)을 직접 확인해 쓴 핵심총정리 50쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-engineer-info-processing.html", "b": "https://litt.ly/solobiztools/sale/8GZ1RDg"},
+      ko: {"t": "2027 정보처리기사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2027 출제기준(4과목 80문항·2시간, 소프트웨어 설계 통합)을 반영한 정식 교재급 핵심총정리 37화면(도표·도해 207개·저장형 체크리스트 37박스 203항목·계산·공식 카드 40개·60문항 해설) + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-engineer-info-processing.html", "b": "https://litt.ly/solobiztools/sale/8GZ1RDg"},
     },
     'Free-Forklift-2027-CBT15': {
       ko: {"t": "2027 지게차운전기능사 필기 핵심총정리 + 실전 모의고사 60문항", "s": "2026년 시행 건설기계관리법·도로교통법을 직접 확인해 쓴 핵심총정리 42쪽 + 설치 없이 폰에서 풀리는 실전 모의고사 60문항 세트", "w": "정가 ₩12,000", "n": "₩4,900", "d": "59", "u": "https://korenart.kr/store/p/ko/cert-forklift-craftsman.html", "b": "https://litt.ly/solobiztools/sale/aUajKFT"},
