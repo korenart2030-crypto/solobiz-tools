@@ -138,7 +138,7 @@
   var readerChecked = false;
 
   function activeSec() {
-    var ms = activeMs + (document.hidden ? 0 : (Date.now() - visibleSince));
+    var ms = activeMs + ((document.hidden || !visibleSince) ? 0 : (Date.now() - visibleSince));
     return Math.max(0, Math.round(ms / 1000));
   }
   function scrollPct() {
@@ -162,11 +162,29 @@
     }
     if (readerSecs && readerSecs.length) {
       var n = readerSecs.length, reached = 1, vh = window.innerHeight || 800;
+      /* 페이지형 리더(.page{display:none} → .page.active 만 표시)는 현재 active 화면 번호를 그대로 사용.
+         세로 스크롤형 리더(모든 화면이 보임)는 보이는 마지막 화면까지 번호를 올린다. */
+      var hiddenCount = 0, firstVisible = 0, activeIdx = -1;
       for (var i = 0; i < n; i++) {
-        var r = readerSecs[i].getBoundingClientRect();
-        if (r.top <= vh * 0.65) reached = i + 1; else break;
+        var hidden = false;
+        try { hidden = getComputedStyle(readerSecs[i]).display === 'none'; } catch (e) {}
+        if (hidden) hiddenCount++;
+        else {
+          if (activeIdx < 0) firstVisible = i;
+          if (readerSecs[i].classList && readerSecs[i].classList.contains('active')) activeIdx = i;
+        }
       }
-      return { screen: reached, total: n };
+      if (hiddenCount > 0) {
+        var idx = activeIdx >= 0 ? activeIdx : firstVisible;
+        var di = parseInt(readerSecs[idx].getAttribute('data-idx'), 10);
+        var num = isFinite(di) ? di + 1 : idx + 1;
+        return { screen: Math.max(1, Math.min(n, num)), total: n, paged: true };
+      }
+      for (var k = 0; k < n; k++) {
+        var r = readerSecs[k].getBoundingClientRect();
+        if (r.top <= vh * 0.65) reached = k + 1; else break;
+      }
+      return { screen: reached, total: n, paged: false };
     }
     // 웹툰 등 섹션 표지가 없는 리더 — 뷰포트 높이를 1화면으로 환산
     var doc = document.documentElement;
@@ -175,7 +193,7 @@
     var total = Math.min(500, Math.max(1, Math.round(dh / vh2)));
     var top = window.pageYOffset || doc.scrollTop || 0;
     var cur = Math.min(total, Math.max(1, Math.round((top + vh2) / vh2)));
-    return { screen: cur, total: total };
+    return { screen: cur, total: total, paged: false };
   }
   function snapshot() {
     var sp = scrollPct();
@@ -183,7 +201,7 @@
     var pct = sp;
     if (rs && rs.total > 0) {
       var rp = Math.round((rs.screen / rs.total) * 100);
-      if (rp > pct) pct = rp;
+      if (rs.paged) pct = rp; else if (rp > pct) pct = rp;
     }
     if (pct > maxPct) maxPct = pct;
     return {
