@@ -103,7 +103,7 @@
       ko: {"t": "2027 초등 영단어 800 + 한자 5급 학습지·퀴즈 세트", "s": "영단어 800 · 한자 150 · 미니테스트 160문항 · 인쇄 워크북 47쪽 · 설치 없이 푸는 오프라인 퀴즈 게임", "w": "정가 ₩16,000", "n": "₩4,900", "d": "64", "u": "https://korenart.kr/store/p/ko/kids-vocab-hanja.html", "b": "https://litt.ly/solobiztools/sale/BK1OecK"},
     },
     'Free-Platform-Fee-Calculator': {
-      ko: {"t": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트", "s": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.", "w": "정가 ₩9,900", "n": "₩3,900", "d": "61", "u": "https://korenart.kr/store/p/ko/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
+      ko: {"t": "소규모 사업자 계산기·프리랜서 단가 계산 5종 키트", "s": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다.", "w": "정가 ₩9,900", "n": "₩3,900", "d": "61", "u": "https://korenart.kr/store/p/ko/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       en: {"t": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools", "s": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote,", "w": "List $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/en/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       ja: {"t": "1人事業者・フリーランスの単価計算ツール 5種キット", "s": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。", "w": "定価 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/ja/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
       zh: {"t": "一人公司計算器·自由職業報價 5 件套", "s": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。", "w": "原價 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/zh/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},

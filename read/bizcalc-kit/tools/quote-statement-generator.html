@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>견적서·거래명세서·영수증 생성기 (A4 인쇄·PDF) — 1인 사업자 실무 계산기</title>
+<title>견적서·거래명세서·영수증 생성기 (A4 인쇄·PDF) — 소규모 사업자 실무 계산기</title>
 <meta name="description" content="사업자 정보와 품목만 넣으면 견적서·거래명세서·영수증이 완성됩니다. 부가세 10% 자동·포함·면세, 할인, 한글 금액 병기, 자동 저장, A4 인쇄 최적화. 오프라인 작동.">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -252,9 +252,9 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;pa
 <div class="krbar" role="navigation" aria-label="키트 안내"><a class="krbar__store" href="https://korenart.kr/store/p/ko/bizcalc-kit.html" rel="noopener">⬅️ 스토어 상세</a><a class="krbar__hub" href="../../">🛠 키트 21종 전체</a><p>♾️ 1회 결제 평생 소장 · 📱 폰·태블릿 웹 바로열기 · 💻 PC는 ZIP 소장</p></div>
 <script id="krbar-script">(function(){try{function run(){var ts=document.querySelectorAll("table.tbl");for(var i=0;i<ts.length;i++){var t=ts[i];if(t.scrollWidth>t.clientWidth+4&&!t.getAttribute("data-krh")){t.setAttribute("data-krh","1");var h=document.createElement("div");h.className="tblhint";h.textContent="→ 표는 옆으로 밀어 서 전체 보기";t.parentNode.insertBefore(h,t);}}}function boot(){run();setTimeout(run,400);setTimeout(run,1200);}if(document.readyState!=="loading")boot();else document.addEventListener("DOMContentLoaded",boot);}catch(e){}})();</script>
 
-<script>(function(){try{var t=localStorage.getItem('soloBizKr.theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('smallbizKr.theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <div class="wrap">
-<header class="nav"><a class="brand" href="../index.html"><span class="logo">5</span><span>1인 사업자 실무 계산기</span></a><div class="nav-right"><a class="btn btn-sm" href="../index.html">&larr; 전체 도구</a><button class="btn btn-sm" id="themeBtn" type="button" aria-pressed="false">&nbsp;</button></div></header>
+<header class="nav"><a class="brand" href="../index.html"><span class="logo">5</span><span>소규모 사업자 실무 계산기</span></a><div class="nav-right"><a class="btn btn-sm" href="../index.html">&larr; 전체 도구</a><button class="btn btn-sm" id="themeBtn" type="button" aria-pressed="false">&nbsp;</button></div></header>
 
 <section class="hero">
   <span class="eyebrow">도구 3 / 5 &middot; 돈 받기</span>
@@ -442,7 +442,7 @@ code{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;pa
   </div>
 </div>
 
-<div data-mz-aff="auto"></div><footer class="foot"><span><b>1인 사업자·프리랜서 실무 계산기 5종 키트</b> v1.0 &middot; 인터넷 없이 작동 &middot; 입력한 내용은 이 컴퓨터를 벗어나지 않습니다</span><span>&copy; 2026</span></footer>
+<div data-mz-aff="auto"></div><footer class="foot"><span><b>소규모 사업자·프리랜서 실무 계산기 5종 키트</b> v1.0 &middot; 인터넷 없이 작동 &middot; 입력한 내용은 이 컴퓨터를 벗어나지 않습니다</span><span>&copy; 2026</span></footer>
 </div>
 <script>
 var SB=(function(){
@@ -498,7 +498,7 @@ var SB=(function(){
     if(btn){btn.addEventListener('click',function(){
       var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
       root.setAttribute('data-theme',next);
-      try{localStorage.setItem('soloBizKr.theme',next);}catch(e){}
+      try{localStorage.setItem('smallbizKr.theme',next);}catch(e){}
       paint();
     });}
     paint();
@@ -506,7 +506,7 @@ var SB=(function(){
   return {CUR:CUR,money:money,money0:money0,sym:sym,unit:unit,num:num,pct:pct,val:val,txt:txt,html:html,on:on,toast:toast,copy:copy,theme:theme,zero:zero,group:group};
 })();
 
-var KEY='soloBizKr.doc.v1';
+var KEY='smallbizKr.doc.v1';
 
 var TYPE_TITLE={quote:'견 적 서',statement:'거래명세서',receipt:'영 수 증'};
 var TYPE_END={quote:'위와 같이 견적합니다.',statement:'위와 같이 거래하였음을 확인합니다.',receipt:'위 금액을 정히 영수합니다.'};
@@ -744,7 +744,7 @@ function docHTML(){
     sub+parties+itemsTable+totalBox+words+sumDetail+
     '<div class="d-foot">'+notesHtml+seal+'</div>'+
     '<div class="d-end">'+TYPE_END[s.type]+'</div>'+
-    '<div class="d-brand">1인 사업자·프리랜서 실무 계산기 5종 키트로 작성</div>';
+    '<div class="d-brand">소규모 사업자·프리랜서 실무 계산기 5종 키트로 작성</div>';
 }
 
 function updateDoc(){

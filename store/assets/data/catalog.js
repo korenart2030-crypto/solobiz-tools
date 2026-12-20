@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 257종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 259종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 257종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 259종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 257종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 259종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "257 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "259 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 257 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 259 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (257 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (259 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全257点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全259点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体257点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体259点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体257点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体259点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 257 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 259 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 257 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 259 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 257 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 259 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -606,7 +606,7 @@ window.STORE = {
    "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
   },
   "kit": {
-   "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+   "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -698,7 +698,7 @@ window.STORE = {
    "usd": "11.99",
    "krw": "14,900원",
    "title": {
-    "kr": "1인 사업자·프리랜서 올인원 키트 팩 · 5종",
+    "kr": "소규모 사업자·프리랜서 올인원 키트 팩 · 5종",
     "en": "Solo Business All-in-One Kit Pack · 5 kits",
     "jp": "1人事業者・フリーランス オールインワンキット・5種",
     "cn": "一人公司全能工具包 · 5 套"
@@ -832,7 +832,7 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트",
+    "kr": "소규모 사업자 계산기·프리랜서 단가 계산 5종 키트",
     "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools",
     "jp": "1人事業者・フリーランスの単価計算ツール 5種キット",
     "cn": "一人公司計算器·自由職業報價 5 件套"
@@ -859,7 +859,7 @@ window.STORE = {
     ],
     "kr": [
      "손익분기(BEP)·ROI 계산기 — 고정비·변동비·판매가로 손익분기 수량과 손익분기 매출을 계산하고, 예상 판매량에서의 이익과 투자수익률(ROI)을 그래프로 보여 줍니다. 오프라인 작동.",
-     "프리랜서·1인 사업자 단가 계산기 (3.3% 원천징수 반영) — 희망 연소득에서 시급·일당·주급·월 단가·프로젝트 단가를 계산합니다. 3.3% 원천징수, 경비, 가동률 민감도 표 포함. 오프라인 작동.",
+     "프리랜서·소규모 사업자 단가 계산기 (3.3% 원천징수 반영) — 희망 연소득에서 시급·일당·주급·월 단가·프로젝트 단가를 계산합니다. 3.3% 원천징수, 경비, 가동률 민감도 표 포함. 오프라인 작동.",
      "원가·판매가·마진·부가세 계산기 — 원가와 판매가로 마진율·마크업을 계산하고, 부가세 포함·별도·면세를 반영해 공급가액과 세액을 나눠 보여 줍니다. 목표 마진 기준 판매가 역산 지원. 오프라인 작동.",
      "플랫폼 수수료·실수령 계산기 (리틀리·크몽·스마트스토어·쿠팡·Gumroad) — 국내외 판매 플랫폼의 수수료를 같은 판매가에 대입해 실제 실수령액을 비교하고, 목표 실수령액 기준 판매가를 역산합니다. 크몽 구간 누진 반영, 오프라인 작동.",
      "견적서·거래명세서·영수증 생성기 (A4 인쇄·PDF) — 사업자 정보와 품목만 넣으면 견적서·거래명세서·영수증이 완성됩니다. 부가세 10% 자동·포함·면세, 할인, 한글 금액 병기, 자동 저장, A4 인쇄 최적화. 오프라인 작동."
@@ -913,7 +913,7 @@ window.STORE = {
    },
    "rawKw": {
     "kr": [
-     "1인 사업자 계산기",
+     "소규모 사업자 계산기",
      "프리랜서 단가 계산",
      "마진 계산기",
      "부가세 계산"
@@ -948,7 +948,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -967,7 +967,7 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "1인 사업자 계산기",
+     "소규모 사업자 계산기",
      "프리랜서 단가 계산",
      "마진 계산기",
      "부가세 계산"
@@ -994,13 +994,13 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자 계산기·프리랜서 단가 계산 5종 키트 | 마진 계산기 · 부가세 계산",
+    "kr": "소규모 사업자 계산기·프리랜서 단가 계산 5종 키트 | 마진 계산기 · 부가세 계산",
     "en": "Freelance Rate & Solo Business Calculators — 5 Offline Pricing Tools | freelance rate calculator · profit mar…",
     "jp": "1人事業者・フリーランスの単価計算ツール 5種キット | オフライン計算ツール · テンプレート",
     "cn": "一人公司計算器·自由職業報價 5 件套 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 1인 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. SoloBiz Tools.",
+    "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 소규모 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. SoloBiz Tools.",
     "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees. — freelance rate calculator · profit margin calculator · VAT calculator. SoloBiz Tools.",
     "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
@@ -1167,7 +1167,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -1388,7 +1388,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -1610,7 +1610,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -1835,7 +1835,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -2058,7 +2058,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -2279,7 +2279,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -2501,7 +2501,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -2722,7 +2722,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -2941,7 +2941,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -3160,7 +3160,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -3381,7 +3381,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -3601,7 +3601,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -3821,7 +3821,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -4283,7 +4283,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -4506,7 +4506,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -4725,7 +4725,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -4944,7 +4944,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -5051,13 +5051,13 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종",
+    "kr": "소규모 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종",
     "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット",
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包"
    },
    "sub": {
-    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
+    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 소규모 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
     "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
     "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
     "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
@@ -5129,7 +5129,7 @@ window.STORE = {
    "launch_all": true,
    "rawKw": {
     "kr": [
-     "1인 사업자 세금",
+     "소규모 사업자 세금",
      "부가세 신고",
      "3.3% 원천징수",
      "경비 처리"
@@ -5164,7 +5164,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -5183,7 +5183,7 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "1인 사업자 세금",
+     "소규모 사업자 세금",
      "부가세 신고",
      "3.3% 원천징수",
      "경비 처리"
@@ -5210,13 +5210,13 @@ window.STORE = {
     ]
    },
    "seoTitle": {
-    "kr": "1인 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종 | 부가세 신고 · 3.3% 원천징수",
+    "kr": "소규모 사업자 세금·부가세·원천징수·경비 정산 키트 - 오프라인 도구 4종 | 부가세 신고 · 3.3% 원천징수",
     "en": "Solo Business Tax, VAT & Withholding Kit - 4 offline tools | VAT return · withholding tax",
     "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット | オフライン計算ツール · テンプレート",
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 1인 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
+    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 소규모 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 소규모 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
     "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
     "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
     "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
@@ -5384,7 +5384,7 @@ window.STORE = {
     "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
+    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
     "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
     "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
@@ -6684,7 +6684,7 @@ window.STORE = {
     "cn": "錢漏掉的33個洞"
    },
    "sub": {
-    "kr": "약 239쪽 (58화면) · 직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서",
+    "kr": "약 239쪽 (58화면) · 직장인·소규모 사업자가 놓치는 세금·고정비·구독 실전 절약 백서",
     "en": "Approx. 239 pages (58 screens) · How Solopreneurs and Professionals Stop Losing Cash Every Month",
     "jp": "約239ページ (58画面) · 会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書",
     "cn": "約239頁 (58畫面) · 上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書"
@@ -6857,7 +6857,7 @@ window.STORE = {
     "cn": "錢漏掉的33個洞 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "직장인·1인 사업자가 놓치는 세금·고정비·구독 실전 절약 백서 — 돈 새는 곳 · 구독 정리 · 고정비 줄이기. SoloBiz Tools.",
+    "kr": "직장인·소규모 사업자가 놓치는 세금·고정비·구독 실전 절약 백서 — 돈 새는 곳 · 구독 정리 · 고정비 줄이기. SoloBiz Tools.",
     "en": "How Solopreneurs and Professionals Stop Losing Cash Every Month — money leaks · subscription audit · cut expenses. SoloBiz Tools.",
     "jp": "会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
     "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
@@ -22474,7 +22474,214 @@ window.STORE = {
     "cn": "新品·暢銷"
    },
    "tabs": [
-    "book"
+    "cert"
+   ]
+  },
+  {
+   "id": "math-csat-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재",
+    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
+    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 434쪽 (100화면) · 수능·내신 수학 I·수학 II 100화면 정식 교재 · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
+    "en": "Approx. 434 pages (100 screens) · 2027 CSAT & School Math I·II textbook (Korean edition) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
+    "jp": "約 434 ページ (100 画面) · 2027 修能・内申 数学 I・II 正規教材（韓国語版） · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
+    "cn": "約 434 頁 (100 畫面) · 2027 修能·內申 數學 I·II 正規教材（韓文版） · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "수능 수학은 단원의 지도에서 절반이 갈립니다 — 6대 단원을 100화면·도해 327개로 정리하는 정식 교재.",
+    "en": "Half of CSAT math is decided by the map of units — six units in 100 screens and 327 figures.",
+    "jp": "修能数学は単元の地図で半分が決まる — 6大単元を100画面・図解327点で整理する正規教材。",
+    "cn": "修能數學有一半勝負在單元地圖 — 6 大單元以 100 畫面·圖解 327 張整理的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 434쪽 (100화면) — 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
+     "6대 단원 — 지수함수와 로그함수 · 삼각함수 · 수열 · 함수의 극한과 연속 · 다항함수의 미분법 · 다항함수의 적분법",
+     "실전 기출 변형 100문항 — 수학 I 50문항 + 수학 II 50문항, 정답·해설·오답 함정·그래프 팁·근거 화면, 정답 ①~④ 각 25개",
+     "핵심 공식·정리 60선(F01~F60) — 지수·로그 12 · 삼각함수 12 · 수열 12 · 극한·연속·미분 12 · 미분 활용·적분 12",
+     "웹 리더 — korenart.kr/read/math-csat-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 434 pages (100 screens) — 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
+     "Six units — Exponential & Logarithmic Functions · Trigonometric Functions · Sequences · Limits & Continuity · Differentiation of Polynomials · Integration of Polynomials",
+     "100 practice questions (Math I 50 + Math II 50) with solutions, traps, graph tips and source screens — answers ①–④, 25 each",
+     "60 Key Formulas & Theorems (F01–F60) — exponential/log 12 · trig 12 · sequences 12 · limits/continuity/derivatives 12 · applications/integrals 12",
+     "Web reader — korenart.kr/read/math-csat-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 434 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
+     "6大単元 — 指数関数と対数関数 · 三角関数 · 数列 · 関数の極限と連続 · 多項関数の微分法 · 多項関数の積分法",
+     "実戦 100 問（数学 I 50＋数学 II 50）— 解答・解説・罠・グラフのヒント・根拠画面つき、正解 ①〜④ 各 25 問",
+     "核心公式・整理 60 選（F01〜F60）— 指数・対数 12 · 三角関数 12 · 数列 12 · 極限・連続・微分 12 · 微分活用・積分 12",
+     "ウェブリーダー — korenart.kr/read/math-csat-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 434 頁 (100 畫面) — 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G",
+     "6 大單元 — 指數函數與對數函數 · 三角函數 · 數列 · 函數的極限與連續 · 多項函數的微分法 · 多項函數的積分法",
+     "實戰 100 題（數學 I 50＋數學 II 50）— 附解答·解析·陷阱·圖形提示·依據畫面，正解 ①〜④ 各 25 題",
+     "核心公式·整理 60 選（F01〜F60）— 指數·對數 12 · 三角函數 12 · 數列 12 · 極限·連續·微分 12 · 微分應用·積分 12",
+     "網頁閱讀器 — korenart.kr/read/math-csat-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 434,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 434쪽)",
+    "en": "Web reader, 100 screens (approx. 434 pages)",
+    "jp": "ウェブリーダー100画面（約434ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 434 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "수능 수학",
+     "수학 I 수학 II",
+     "수능·내신 수학"
+    ],
+    "en": [
+     "Korean CSAT math",
+     "math I II"
+    ],
+    "jp": [
+     "修能 数学",
+     "数学 I II"
+    ],
+    "cn": [
+     "修能 數學",
+     "數學 I II"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027학년도 수능 수학(30문항·100분·100점, 공통 22문항 74점 + 선택 8문항 26점, 단답형 9문항) 체제에 맞춰 6대 단원을 100화면에 담고, 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 핵심 카드 100개 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G로 정리했습니다.",
+    "en": "Six units in 100 screens for the 2027 CSAT math format (30 questions, 100 minutes): 327 SVG figures, 78 saved checklists (510 items), 76 formula cards, 100 key cards, 100 practice questions, 60 key formulas and Appendices A–G.",
+    "jp": "2027 修能数学（30問・100分・100点、共通22問74点＋選択8問26点）に対応し、6大単元を100画面に。図解327点、保存チェックリスト78ボックス（510項目）、公式・計算カード76点、要点カード100枚、実戦100問、核心公式60選、付録A〜Gで整理。",
+    "cn": "配合 2027 學年度修能數學（30 題·100 分鐘·100 分）將 6 大單元收錄於 100 畫面：圖表·圖解 327 張、儲存型檢核表 78 盒（510 項）、公式·計算卡 76 張、重點卡 100 張、實戰 100 題、核心公式 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 수능·내신 수학 I·수학 II를 준비하며 6대 단원을 체계적으로 정리하려는 고등학생, 실전 기출 변형 100문항과 공식 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "High-school students preparing for the 2027 CSAT and school exams who want Math I and II organised unit by unit, with 100 practice questions and 60 key formulas.",
+    "jp": "2027 修能・内申 数学 I・II に向けて6大単元を体系的に整理したい高校生、実戦100問と核心公式60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 修能·內申數學 I·II、想系統整理 6 大單元的高中生，以及想以實戰 100 題與核心公式 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "수능·내신 수학 I·수학 II",
+     "수능 수학",
+     "약 434쪽 (100화면)",
+     "도표·도해 327개",
+     "실전 기출 변형 100문항",
+     "핵심 공식·정리 60선",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean CSAT math",
+     "Math I & II",
+     "Approx. 434 pages (100 screens)",
+     "327 SVG figures",
+     "100 practice questions",
+     "60 key formulas"
+    ],
+    "jp": [
+     "修能 数学",
+     "数学 I・II",
+     "約 434 ページ (100 画面)",
+     "図解 327 点",
+     "実戦 100 問",
+     "核心公式 60 選"
+    ],
+    "cn": [
+     "修能 數學",
+     "數學 I·II",
+     "約 434 頁 (100 畫面)",
+     "圖表·圖解 327 張",
+     "實戰 100 題",
+     "核心公式 60 選"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재 | 100화면 · 도표 327 · 실전 기출 변형 100문항",
+    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
+    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. SoloBiz Tools.",
+    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. SoloBiz Tools.",
+    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. SoloBiz Tools.",
+    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_kr": "assets/covers/math-csat-kr-ko.webp",
+    "en": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_en": "assets/covers/math-csat-kr-ko.webp",
+    "jp": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_jp": "assets/covers/math-csat-kr-ko.webp",
+    "cn": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_cn": "assets/covers/math-csat-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
    ]
   },
   {
@@ -22686,7 +22893,215 @@ window.STORE = {
     "cn": "新品·暢銷"
    },
    "tabs": [
-    "book"
+    "cert"
+   ]
+  },
+  {
+   "id": "aws-saa-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 완전 정복 교재＆실전 100문항 (영어판)",
+    "en": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions",
+    "jp": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完全合格テキスト＆実戦100問（英語版）",
+    "cn": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完整教材＆100 題實戰（英文版）"
+   },
+   "sub": {
+    "kr": "Approx. 1214 pages (100 screens) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G",
+    "en": "Approx. 1214 pages (100 screens) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G",
+    "jp": "約1214ページ (100画面) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 図解257点 · 保存チェックリスト102ボックス（441項目） · 計算・公式カード88点 · 表99点 · 要点カード100枚 · 実戦100問 · 重要決定ルール60（F01–F60） · 付録A〜G",
+    "cn": "約 1214 頁 (100 畫面) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 計算·公式卡 88 張 · 表格 99 個 · 重點卡 100 張 · 實戰 100 題 · 必備決策規則 60（F01–F60） · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "SAA-C03는 암기 시험이 아니라 결정 시험입니다 — 100화면 교재와 실전 100문항, 60가지 아키텍처 결정 규칙.",
+    "en": "SAA-C03 is not a memory test — it is a decision test. 100 screens, 100 practice questions and 60 decision rules.",
+    "jp": "SAA-C03は暗記ではなく「判断」の試験 — 100画面の教材と実戦100問、60の設計ルール。",
+    "cn": "SAA-C03 不是記憶考試，而是決策考試 — 100 畫面教材、100 題實戰與 60 條架構決策規則。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 1214 pages (100 screens) — 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · F01–F60 · Appendices A–G",
+     "Six domain parts — IAM, Organizations & Zero-Trust Security (30%) · VPC, Transit Gateway & Hybrid Networking · EC2, Auto Scaling, ECS/EKS & Lambda · S3, EFS, FSx & Storage Gateway · RDS, Aurora, DynamoDB & ElastiCache · EventBridge, SQS, SNS, Step Functions & CloudFront",
+     "100 practice questions (Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20) with full solution, common trap and review screen",
+     "60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G (comparison tables · pricing & capacity formulas · review map & 100-answer key · 60-day study plan · exam-day checklist · glossary of 80 terms · FAQ 20)",
+     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 1214 pages (100 screens) — 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · F01–F60 · Appendices A–G",
+     "Six domain parts — IAM, Organizations & Zero-Trust Security (30%) · VPC, Transit Gateway & Hybrid Networking · EC2, Auto Scaling, ECS/EKS & Lambda · S3, EFS, FSx & Storage Gateway · RDS, Aurora, DynamoDB & ElastiCache · EventBridge, SQS, SNS, Step Functions & CloudFront",
+     "100 practice questions (Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20) with full solution, common trap and review screen",
+     "60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G (comparison tables · pricing & capacity formulas · review map & 100-answer key · 60-day study plan · exam-day checklist · glossary of 80 terms · FAQ 20)",
+     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約1214ページ (100画面) — 図解257点 · 保存チェックリスト102ボックス（441項目） · 計算・公式カード88点 · 表99点 · 要点カード100枚 · 実戦100問 · F01–F60 · 付録A〜G",
+     "6分野 — IAM・Organizations・ゼロトラスト（30%）· VPC・Transit Gateway・ハイブリッド通信 · EC2・Auto Scaling・ECS/EKS・Lambda · S3・EFS・FSx・Storage Gateway · RDS・Aurora・DynamoDB・ElastiCache · EventBridge・SQS・SNS・Step Functions・CloudFront",
+     "実戦100問（Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20）— 解説・よくある罠・復習画面付き",
+     "重要アーキテクチャ決定ルール60（F01–F60） · 付録A〜G（比較表・料金計算式・解答マップ・60日学習プラン・当日チェック・用語80・FAQ 20）",
+     "ウェブリーダー — korenart.kr/read/aws-saa-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 1214 頁 (100 畫面) — 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 計算·公式卡 88 張 · 表格 99 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · 附錄 A~G",
+     "六大領域 — IAM·Organizations·零信任（30%）· VPC·Transit Gateway·混合網路 · EC2·Auto Scaling·ECS/EKS·Lambda · S3·EFS·FSx·Storage Gateway · RDS·Aurora·DynamoDB·ElastiCache · EventBridge·SQS·SNS·Step Functions·CloudFront",
+     "實戰 100 題（Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20）含完整解答·陷阱·複習頁",
+     "必備架構決策規則 60（F01–F60） · 附錄 A~G（比較表·計價公式·答案地圖·60 天計畫·考試當天檢核·術語 80·FAQ 20）",
+     "網頁閱讀器 — korenart.kr/read/aws-saa-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 1214,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 1214 pages)",
+    "en": "Web reader, 100 screens (approx. 1214 pages)",
+    "jp": "ウェブリーダー100画面（約1214ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 1214 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "AWS SAA-C03",
+     "AWS Solutions Architect",
+     "SAA-C03 2027"
+    ],
+    "en": [
+     "AWS SAA-C03",
+     "AWS Solutions Architect Associate",
+     "SAA-C03 2027",
+     "AWS certification"
+    ],
+    "jp": [
+     "AWS SAA-C03",
+     "AWS Solutions Architect"
+    ],
+    "cn": [
+     "AWS SAA-C03",
+     "AWS Solutions Architect"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "100화면 정식 교재에 도표·도해 257개 · 저장형 체크리스트 102박스(441항목) · 계산·공식 카드 88개 · 표 99개 · 핵심 카드 100개 · 실전 100문항 · F01–F60 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook: 257 SVG diagrams, 102 saved checklists (441 items), 88 formula & calc cards, 99 tables, 100 key cards, 100 practice questions, 60 Essential Architecture Decision Rules (F01–F60) and Appendices A–G.",
+    "jp": "100画面の正規教材に図解257点・保存チェックリスト102ボックス（441項目）・計算・公式カード88点・表99点・要点カード100枚・実戦100問・F01–F60・付録A〜Gを収録。",
+    "cn": "100 畫面正規教材：圖表·圖解 257 張、儲存型檢核表 102 盒（441 項）、計算·公式卡 88 張、表格 99 個、重點卡 100 張、實戰 100 題、F01–F60、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 AWS SAA-C03 시험을 준비하며 4대 도메인을 체계적으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 AWS Certified Solutions Architect – Associate (SAA-C03) exam who want the four domains organised screen by screen with 100 practice questions.",
+    "jp": "2027年 AWS SAA-C03 試験に向けて4分野を体系的に整理したい受験生。",
+    "cn": "準備 2027 年 AWS SAA-C03 考試、想系統整理四大領域的考生。"
+   },
+   "offer": {
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "AWS SAA-C03",
+     "Approx. 1214 pages (100 screens)",
+     "257 SVG diagrams",
+     "100 practice questions",
+     "F01–F60",
+     "Appendices A–G"
+    ],
+    "en": [
+     "AWS SAA-C03",
+     "Approx. 1214 pages (100 screens)",
+     "257 SVG diagrams",
+     "100 practice questions",
+     "F01–F60",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "AWS SAA-C03",
+     "約1214ページ (100画面)",
+     "図解257点",
+     "実戦100問",
+     "F01–F60",
+     "付録A〜G"
+    ],
+    "cn": [
+     "AWS SAA-C03",
+     "約 1214 頁 (100 畫面)",
+     "圖表·圖解 257 張",
+     "實戰 100 題",
+     "F01–F60",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions",
+    "en": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions | 100 screens · 257 figures · 100 questions",
+    "jp": "2027 AWS Solutions Architect – Associate (SAA-C03) 完全合格テキスト＆実戦100問（英語版）",
+    "cn": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完整教材＆100 題實戰（英文版）"
+   },
+   "seoDesc": {
+    "kr": "Approx. 1214 pages (100 screens) · 100% English edition · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "en": "Approx. 1214 pages (100 screens) · 100% English edition · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "jp": "約 1214 ページ (100 画面) · 図解 257 点 · 保存チェックリスト 102 ボックス（441 項目） · 実戦 100 問 · 役立つルール 60 選 · 付録 A〜G · US$4.99.",
+    "cn": "約 1214 頁 (100 畫面) · 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 實戰 100 題 · 必備規則 60 選 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/aws-saa-en-en-card.webp",
+    "big_kr": "assets/covers/aws-saa-en-en.webp",
+    "en": "assets/covers/aws-saa-en-en-card.webp",
+    "big_en": "assets/covers/aws-saa-en-en.webp",
+    "jp": "assets/covers/aws-saa-en-en-card.webp",
+    "big_jp": "assets/covers/aws-saa-en-en.webp",
+    "cn": "assets/covers/aws-saa-en-en-card.webp",
+    "big_cn": "assets/covers/aws-saa-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
    ]
   },
   {
@@ -22895,7 +23310,216 @@ window.STORE = {
     "cn": "新品·暢銷"
    },
    "tabs": [
-    "book"
+    "cert"
+   ]
+  },
+  {
+   "id": "boki2-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 日商簿記2級（상업부기·공업부기）완전 합격 텍스트＆모의시험 100선 (일본어판)",
+    "en": "2027 Nissho Bookkeeping Level 2 (Commercial & Industrial Bookkeeping) Complete Textbook & 100 Mock Questions (Japanese edition)",
+    "jp": "2027 日商簿記2級（商業簿記・工業簿記）完全合格テキスト＆模擬試験100選",
+    "cn": "2027 日商簿記2級（商業簿記・工業簿記）完全合格教材＆模擬試験100選（日文版）"
+   },
+   "sub": {
+    "kr": "約 162 ページ (100 画面) · 2027 日商簿記2級（商業簿記・工業簿記）完全合格テキスト＆模擬試験100選 · 商業簿記60点・工業簿記40点・90分・70点合格 · 図解268点 · 保存チェックリスト101ボックス(515項目) · 計算・公式カード71点 · 表76点 · 要点カード100枚 · 全体目次100リンク · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G",
+    "en": "Approx. 162 pages (100 screens) · 2027 Nissho Bookkeeping Level 2 (Commercial & Industrial Bookkeeping) textbook (Japanese edition) · Commercial 60 + Industrial 40 points · 268 SVG figures · 101 saved checklists (515 items) · 71 formula cards · 76 tables · 100 key cards · 100 mock questions · 60 journal entries & formulas · Appendices A–G",
+    "jp": "約 162 ページ (100 画面) · 2027 日商簿記2級（商業簿記・工業簿記）完全合格テキスト＆模擬試験100選 · 商業簿記60点・工業簿記40点・90分・70点合格 · 図解268点 · 保存チェックリスト101ボックス(515項目) · 計算・公式カード71点 · 表76点 · 要点カード100枚 · 全体目次100リンク · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G",
+    "cn": "約 162 頁 (100 畫面) · 2027 日商簿記2級 完全合格教材＆模擬試験100選（日文版） · 商業簿記60分·工業簿記40分·90分·70分合格 · 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 計算·公式卡 71 點 · 表 76 點 · 要點卡 100 枚 · 完整目錄 100 連結 · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "日商簿記2級은 仕訳의 型과 計算의 型으로 합격합니다 — 100화면·도해 268개 정식 교재.",
+    "en": "Nissho Bookkeeping Level 2 is passed on the pattern of the journal entry and the calculation — 100 screens and 268 figures.",
+    "jp": "日商簿記2級は「仕訳の型」と「計算の型」で受かる — 100画面・図解268点の正規教材。",
+    "cn": "日商簿記2級靠「分錄的型」與「計算的型」合格 — 100 畫面·圖解 268 點正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 162 ページ (100 画面) — 図解268点 · 保存チェックリスト101ボックス(515項目) · 計算・公式カード71点 · 表76点 · 要点カード100枚 · 全体目次100リンク · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G",
+     "2科目 — 商業簿記60点（第1問〜第3問）· 工業簿記40点（第4問・第5問）。90分・100点満点・70点合格の本試験の配分どおり",
+     "模擬試験100選（4択）— 答え・解説・よくある罠・根拠画面つき、正解 ①〜④ 各25問",
+     "重要仕訳・公式暗記60選（F01〜F60）— 現金過不足から連結・標準原価差異・CVPまで",
+     "ウェブリーダー — korenart.kr/read/boki2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 162 pages (100 screens) — 268 SVG figures · 101 saved checklists (515 items) · 71 formula cards · 76 tables · 100 key cards · 100-link contents · 100 mock questions · 60 journal entries & formulas · Appendices A–G",
+     "Two subjects — Commercial Bookkeeping 60 points (Q1–Q3) · Industrial Bookkeeping 40 points (Q4–Q5), 90 minutes, 100 points, pass 70",
+     "100 mock questions (4-choice) with answers, explanations, common traps and source screens — answers ①–④, 25 each",
+     "60 Essential Journal Entries & Formulas (F01–F60) · 268 diagrams · Appendices A–G",
+     "Web reader — korenart.kr/read/boki2-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 162 ページ (100 画面) — 図解268点 · 保存チェックリスト101ボックス(515項目) · 計算・公式カード71点 · 表76点 · 要点カード100枚 · 全体目次100リンク · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G",
+     "2科目 — 商業簿記60点（第1問〜第3問）· 工業簿記40点（第4問・第5問）。90分・100点満点・70点合格の本試験の配分どおり",
+     "模擬試験100選（4択）— 答え・解説・よくある罠・根拠画面つき、正解 ①〜④ 各25問",
+     "重要仕訳・公式暗記60選（F01〜F60）— 現金過不足から連結・標準原価差異・CVPまで",
+     "ウェブリーダー — korenart.kr/read/boki2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 162 頁 (100 畫面) — 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 計算·公式卡 71 點 · 表 76 點 · 要點卡 100 枚 · 完整目錄 100 連結 · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G",
+     "2 科目 — 商業簿記 60 分（第1〜3問）· 工業簿記 40 分（第4・5問）。90 分鐘・100 分滿分・70 分合格",
+     "模擬試験 100 選（4 選 1）— 附答案·解析·常見陷阱·依據畫面，正解 ①〜④ 各 25 問",
+     "重要分錄·公式背誦 60 選（F01〜F60）— 從現金過不足到合併·標準成本差異·CVP",
+     "網頁閱讀器 — korenart.kr/read/boki2-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 162,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "ウェブリーダー100画面（約162ページ）",
+    "en": "Web reader, 100 screens (approx. 162 pages)",
+    "jp": "ウェブリーダー100画面（約162ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 162 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,400",
+    "en": "¥2,400",
+    "jp": "¥2,400",
+    "cn": "¥2,400"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "日商簿記2級",
+     "簿記2級",
+     "商業簿記"
+    ],
+    "en": [
+     "Nissho Bookkeeping Level 2",
+     "Boki 2",
+     "Japanese bookkeeping"
+    ],
+    "jp": [
+     "日商簿記2級",
+     "簿記2級",
+     "商業簿記",
+     "工業簿記",
+     "簿記2級 過去問"
+    ],
+    "cn": [
+     "日商簿記2級",
+     "簿記2級"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027年度の日商簿記2級を、商業簿記・工業簿記の2科目100画面に。図解268点・保存チェックリスト101ボックス(515項目)・計算・公式カード71点・要点カード100枚・模擬試験100選・重要仕訳・公式暗記60選・付録A〜Gで整理しました。",
+    "en": "The complete 2027 Nissho Bookkeeping Level 2 course: Commercial and Industrial Bookkeeping in 100 screens with 268 figures, 101 saved checklists (515 items), 71 formula cards, 100 key cards, 100 mock questions, 60 journal entries and formulas, and Appendices A–G.",
+    "jp": "2027年度の日商簿記2級を、商業簿記・工業簿記の2科目100画面に。図解268点・保存チェックリスト101ボックス(515項目)・計算・公式カード71点・要点カード100枚・模擬試験100選・重要仕訳・公式暗記60選・付録A〜Gで整理しました。",
+    "cn": "將 2027 年度日商簿記2級 商業簿記·工業簿記 2 科目收錄於 100 畫面：圖解 268 點、儲存型檢核表 101 盒（515 項）、計算·公式卡 71 點、要點卡 100 枚、模擬試験 100 選、重要分錄·公式背誦 60 選、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년 日商簿記2급 시험을 준비하며 商業簿記·工業簿記를 체계적으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Nissho Bookkeeping Level 2 exam who want Commercial and Industrial Bookkeeping organised screen by screen.",
+    "jp": "2027年度の日商簿記2級試験に向けて商業簿記・工業簿記を体系的に整理したい受験生、模擬試験100選と暗記60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年日商簿記2級考試、想系統整理商業簿記·工業簿記的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "日商簿記2級",
+     "約162ページ (100画面)",
+     "図解268点",
+     "模擬試験100選",
+     "重要仕訳・公式暗記60選",
+     "付録A〜G"
+    ],
+    "en": [
+     "Nissho Bookkeeping Level 2",
+     "Approx. 162 pages (100 screens)",
+     "268 SVG figures",
+     "100 mock questions",
+     "60 journal entries & formulas"
+    ],
+    "jp": [
+     "日商簿記2級",
+     "簿記2級",
+     "約162ページ (100画面)",
+     "図解268点",
+     "模擬試験100選",
+     "重要仕訳・公式暗記60選",
+     "付録A〜G"
+    ],
+    "cn": [
+     "日商簿記2級",
+     "約 162 頁 (100 畫面)",
+     "圖解 268 點",
+     "模擬試験 100 選",
+     "重要分錄·公式背誦 60 選"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 日商簿記2級（商業簿記・工業簿記）完全合格テキスト＆模擬試験100選（日本語版）",
+    "en": "2027 Nissho Bookkeeping Level 2 Complete Textbook & 100 Mock Questions (Japanese edition)",
+    "jp": "2027 日商簿記2級（商業簿記・工業簿記）完全合格テキスト＆模擬試験100選 | 100画面 · 図解268点 · 模擬試験100選 · 暗記60選",
+    "cn": "2027 日商簿記2級 完全合格教材＆模擬試験100選（日文版）"
+   },
+   "seoDesc": {
+    "kr": "約 162 ページ (100 画面) · 図解268点 · 保存チェックリスト101ボックス(515項目) · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G · ¥500.",
+    "en": "Approx. 162 pages (100 screens) · 268 SVG figures · 101 saved checklists (515 items) · 100 mock questions · 60 journal entries & formulas · Appendices A–G · ¥500.",
+    "jp": "約 162 ページ (100 画面) · 商業簿記60点・工業簿記40点・90分・70点合格 · 図解268点 · 保存チェックリスト101ボックス(515項目) · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G · ¥500.",
+    "cn": "約 162 頁 (100 畫面) · 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/boki2-jp-ja-card.webp",
+    "big_kr": "assets/covers/boki2-jp-ja.webp",
+    "en": "assets/covers/boki2-jp-ja-card.webp",
+    "big_en": "assets/covers/boki2-jp-ja.webp",
+    "jp": "assets/covers/boki2-jp-ja-card.webp",
+    "big_jp": "assets/covers/boki2-jp-ja.webp",
+    "cn": "assets/covers/boki2-jp-ja-card.webp",
+    "big_cn": "assets/covers/boki2-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
    ]
   },
   {
@@ -23102,214 +23726,7 @@ window.STORE = {
     "cn": "新品·暢銷"
    },
    "tabs": [
-    "book"
-   ]
-  },
-  {
-   "id": "math-csat-kr",
-   "cat": "new",
-   "kind": "book",
-   "langs": [
-    "kr"
-   ],
-   "title": {
-    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재",
-    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
-    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
-    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
-   },
-   "sub": {
-    "kr": "약 434쪽 (100화면) · 수능·내신 수학 I·수학 II 100화면 정식 교재 · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
-    "en": "Approx. 434 pages (100 screens) · 2027 CSAT & School Math I·II textbook (Korean edition) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
-    "jp": "約 434 ページ (100 画面) · 2027 修能・内申 数学 I・II 正規教材（韓国語版） · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
-    "cn": "約 434 頁 (100 畫面) · 2027 修能·內申 數學 I·II 正規教材（韓文版） · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G"
-   },
-   "hook": {
-    "kr": "수능 수학은 단원의 지도에서 절반이 갈립니다 — 6대 단원을 100화면·도해 327개로 정리하는 정식 교재.",
-    "en": "Half of CSAT math is decided by the map of units — six units in 100 screens and 327 figures.",
-    "jp": "修能数学は単元の地図で半分が決まる — 6大単元を100画面・図解327点で整理する正規教材。",
-    "cn": "修能數學有一半勝負在單元地圖 — 6 大單元以 100 畫面·圖解 327 張整理的正規教材。"
-   },
-   "inside": {
-    "kr": [
-     "정식 교재급 웹 리더 약 434쪽 (100화면) — 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
-     "6대 단원 — 지수함수와 로그함수 · 삼각함수 · 수열 · 함수의 극한과 연속 · 다항함수의 미분법 · 다항함수의 적분법",
-     "실전 기출 변형 100문항 — 수학 I 50문항 + 수학 II 50문항, 정답·해설·오답 함정·그래프 팁·근거 화면, 정답 ①~④ 각 25개",
-     "핵심 공식·정리 60선(F01~F60) — 지수·로그 12 · 삼각함수 12 · 수열 12 · 극한·연속·미분 12 · 미분 활용·적분 12",
-     "웹 리더 — korenart.kr/read/math-csat-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
-    ],
-    "en": [
-     "Textbook-grade web reader, approx. 434 pages (100 screens) — 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
-     "Six units — Exponential & Logarithmic Functions · Trigonometric Functions · Sequences · Limits & Continuity · Differentiation of Polynomials · Integration of Polynomials",
-     "100 practice questions (Math I 50 + Math II 50) with solutions, traps, graph tips and source screens — answers ①–④, 25 each",
-     "60 Key Formulas & Theorems (F01–F60) — exponential/log 12 · trig 12 · sequences 12 · limits/continuity/derivatives 12 · applications/integrals 12",
-     "Web reader — korenart.kr/read/math-csat-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
-    ],
-    "jp": [
-     "正規教材級ウェブリーダー 約 434 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
-     "6大単元 — 指数関数と対数関数 · 三角関数 · 数列 · 関数の極限と連続 · 多項関数の微分法 · 多項関数の積分法",
-     "実戦 100 問（数学 I 50＋数学 II 50）— 解答・解説・罠・グラフのヒント・根拠画面つき、正解 ①〜④ 各 25 問",
-     "核心公式・整理 60 選（F01〜F60）— 指数・対数 12 · 三角関数 12 · 数列 12 · 極限・連続・微分 12 · 微分活用・積分 12",
-     "ウェブリーダー — korenart.kr/read/math-csat-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
-    ],
-    "cn": [
-     "正規教材級網頁閱讀器 約 434 頁 (100 畫面) — 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G",
-     "6 大單元 — 指數函數與對數函數 · 三角函數 · 數列 · 函數的極限與連續 · 多項函數的微分法 · 多項函數的積分法",
-     "實戰 100 題（數學 I 50＋數學 II 50）— 附解答·解析·陷阱·圖形提示·依據畫面，正解 ①〜④ 各 25 題",
-     "核心公式·整理 60 選（F01〜F60）— 指數·對數 12 · 三角函數 12 · 數列 12 · 極限·連續·微分 12 · 微分應用·積分 12",
-     "網頁閱讀器 — korenart.kr/read/math-csat-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
-    ]
-   },
-   "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
-   },
-   "price_note": {
-    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
-    "en": "Launch price, limited period — final amount shown at checkout",
-    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
-    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "buy": {},
-   "facts": {
-    "pages": 434,
-    "chapters": 100
-   },
-   "spec": {
-    "kr": "웹 리더 100화면 (약 434쪽)",
-    "en": "Web reader, 100 screens (approx. 434 pages)",
-    "jp": "ウェブリーダー100画面（約434ページ）",
-    "cn": "網頁閱讀器 100 畫面（約 434 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
-   "launch_all": true,
-   "rawKw": {
-    "kr": [
-     "수능 수학",
-     "수학 I 수학 II",
-     "수능·내신 수학"
-    ],
-    "en": [
-     "Korean CSAT math",
-     "math I II"
-    ],
-    "jp": [
-     "修能 数学",
-     "数学 I II"
-    ],
-    "cn": [
-     "修能 數學",
-     "數學 I II"
-    ]
-   },
-   "catKw": {
-    "kr": [],
-    "en": [],
-    "jp": [],
-    "cn": []
-   },
-   "why": {
-    "kr": "2027학년도 수능 수학(30문항·100분·100점, 공통 22문항 74점 + 선택 8문항 26점, 단답형 9문항) 체제에 맞춰 6대 단원을 100화면에 담고, 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 핵심 카드 100개 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G로 정리했습니다.",
-    "en": "Six units in 100 screens for the 2027 CSAT math format (30 questions, 100 minutes): 327 SVG figures, 78 saved checklists (510 items), 76 formula cards, 100 key cards, 100 practice questions, 60 key formulas and Appendices A–G.",
-    "jp": "2027 修能数学（30問・100分・100点、共通22問74点＋選択8問26点）に対応し、6大単元を100画面に。図解327点、保存チェックリスト78ボックス（510項目）、公式・計算カード76点、要点カード100枚、実戦100問、核心公式60選、付録A〜Gで整理。",
-    "cn": "配合 2027 學年度修能數學（30 題·100 分鐘·100 分）將 6 大單元收錄於 100 畫面：圖表·圖解 327 張、儲存型檢核表 78 盒（510 項）、公式·計算卡 76 張、重點卡 100 張、實戰 100 題、核心公式 60 選、附錄 A~G。"
-   },
-   "who": {
-    "kr": "2027 수능·내신 수학 I·수학 II를 준비하며 6대 단원을 체계적으로 정리하려는 고등학생, 실전 기출 변형 100문항과 공식 60선으로 마무리 점검을 하려는 수험생.",
-    "en": "High-school students preparing for the 2027 CSAT and school exams who want Math I and II organised unit by unit, with 100 practice questions and 60 key formulas.",
-    "jp": "2027 修能・内申 数学 I・II に向けて6大単元を体系的に整理したい高校生、実戦100問と核心公式60選で総仕上げをしたい受験生。",
-    "cn": "準備 2027 修能·內申數學 I·II、想系統整理 6 大單元的高中生，以及想以實戰 100 題與核心公式 60 選總複習的考生。"
-   },
-   "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
-   },
-   "editionNote": {
-    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
-    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
-    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
-    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
-   },
-   "kw": {
-    "kr": [
-     "수능·내신 수학 I·수학 II",
-     "수능 수학",
-     "약 434쪽 (100화면)",
-     "도표·도해 327개",
-     "실전 기출 변형 100문항",
-     "핵심 공식·정리 60선",
-     "부록 A~G"
-    ],
-    "en": [
-     "Korean CSAT math",
-     "Math I & II",
-     "Approx. 434 pages (100 screens)",
-     "327 SVG figures",
-     "100 practice questions",
-     "60 key formulas"
-    ],
-    "jp": [
-     "修能 数学",
-     "数学 I・II",
-     "約 434 ページ (100 画面)",
-     "図解 327 点",
-     "実戦 100 問",
-     "核心公式 60 選"
-    ],
-    "cn": [
-     "修能 數學",
-     "數學 I·II",
-     "約 434 頁 (100 畫面)",
-     "圖表·圖解 327 張",
-     "實戰 100 題",
-     "核心公式 60 選"
-    ]
-   },
-   "seoTitle": {
-    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재 | 100화면 · 도표 327 · 실전 기출 변형 100문항",
-    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
-    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
-    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
-   },
-   "seoDesc": {
-    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. SoloBiz Tools.",
-    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. SoloBiz Tools.",
-    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. SoloBiz Tools.",
-    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. SoloBiz Tools."
-   },
-   "cover": {
-    "kr": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_kr": "assets/covers/math-csat-kr-ko.webp",
-    "en": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_en": "assets/covers/math-csat-kr-ko.webp",
-    "jp": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_jp": "assets/covers/math-csat-kr-ko.webp",
-    "cn": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_cn": "assets/covers/math-csat-kr-ko.webp"
-   },
-   "previews": {
-    "kr": [],
-    "en": [],
-    "jp": [],
-    "cn": []
-   },
-   "catLabel": {
-    "kr": "신작 베스트",
-    "en": "New & Bestselling",
-    "jp": "新作ベスト",
-    "cn": "新品·暢銷"
-   },
-   "tabs": [
-    "book"
+    "cert"
    ]
   }
  ]

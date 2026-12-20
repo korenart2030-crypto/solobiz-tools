@@ -2285,6 +2285,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "aws-saa-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "boki2-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4214,6 +4232,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/math-csat-kr.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "aws-saa-en": {
+   "slug": "aws-saa-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/aws-saa-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "boki2-jp": {
+   "slug": "boki2-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/boki2-jp.html",
+   "price": "¥500",
    "in_store": true
   }
  }
