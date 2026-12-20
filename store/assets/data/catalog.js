@@ -8581,16 +8581,16 @@ window.STORE = {
     "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養"
    },
    "sub": {
-    "kr": "총 41쪽 · 장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지",
-    "en": "41 pages · Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
-    "jp": "全41ページ · 買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法",
-    "cn": "共41頁 · 用購物車與烹調油、檢查數值與12周流程改變血脂的23個方法"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine",
+    "jp": "正式教材級 全60画面（計62画面） · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計"
    },
    "hook": {
-    "kr": "지질은 약속이 아니라 장보기와 조리에서 바뀐다. 이 책은 그 경로를 23개의 장으로 따라간다.",
-    "en": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in twenty-three chapters.",
-    "jp": "脂質は約束ではなく、買い物と調理で変わる。この本はその道を23の章でたどる。",
-    "cn": "血脂不是靠承諾，而是靠買菜和做飯改變的。這本書用23章走完那條路。"
+    "kr": "지질은 약속이 아니라 장보기와 조리에서 바뀐다. 이 책은 그 경로를 60화면으로 따라간다.",
+    "en": "Lipids change in the cart and at the hob, not in good intentions. This book follows that path in 60 screens.",
+    "jp": "脂質は約束ではなく、買い物と調理で変わる。この本はその道を60画面でたどる。",
+    "cn": "血脂不是靠承諾，而是靠買菜和做飯改變的。這本書用 60 畫面走完那條路。"
    },
    "inside": {
     "kr": [
@@ -8762,10 +8762,10 @@ window.STORE = {
     "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養 | 低密度脂蛋白 · 膽固醇"
    },
    "seoDesc": {
-    "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 23가지 — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
-    "en": "Twenty-three ways to change your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine — lower LDL · triglycerides · cholesterol diet. SoloBiz Tools.",
-    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える23の方法 — LDL · 中性脂肪 · コレステロール. SoloBiz Tools.",
-    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的23個方法 — 低密度脂蛋白 · 甘油三酯 · 膽固醇. SoloBiz Tools."
+    "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
+    "en": "A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine. Full 60-screen textbook edition (62 screens in all) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — lower LDL · triglycerides · cholesterol diet. SoloBiz Tools.",
+    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — LDL · 中性脂肪 · コレステロール. SoloBiz Tools.",
+    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 低密度脂蛋白 · 甘油三酯 · 膽固醇. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-hyperlipidemia-kr-card.webp",
