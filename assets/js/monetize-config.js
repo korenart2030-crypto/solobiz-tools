@@ -386,7 +386,7 @@ window.MONETIZE = {
     { topic: "cert-boki", re: "^cert-boki-jp$" },
     { topic: "cert-electrical", re: "^cert-electrical$" },
     { topic: "cert-driver", re: "^cert-driver$" },
-    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|takken-jp$|gsat-english-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$)" },
+    { topic: "exam",     re: "^(cert-|sqld$|khistory$|ncs-core$|realtor-1st$|study-exam-kit$|civil-service-admin$|sat-math-en$|sat-rw-en$|takken-jp$|gsat-english-zh$|math-csat-kr$|aws-saa-en$|boki2-jp$|tw-realtor-zh$|bigdata-analyst-kr$)" },
     { topic: "kids",     re: "^(fairy-|kids-vocab-hanja$|study-habit-kids$|parenting-teen-guide$)" },
     { topic: "pet",      re: "^(pet-care-|plant-care-kit$)" },
     { topic: "sleep",    re: "^(deep-sleep-routine$|sleep-condition-kit$)" },

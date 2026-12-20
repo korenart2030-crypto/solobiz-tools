@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 261종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 262종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 261종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 262종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 261종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 262종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "261 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "262 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 261 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 262 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (261 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (262 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全261点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全262点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体261点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体262点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体261点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体262点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 261 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 262 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 261 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 262 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 261 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 262 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -23085,6 +23085,218 @@ window.STORE = {
     "big_jp": "assets/covers/sat-math-en-en.webp",
     "cn": "assets/covers/sat-math-en-en-card.webp",
     "big_cn": "assets/covers/sat-math-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "sat-rw-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 Digital SAT Reading & Writing 800 Complete Mastery Textbook & 100 Practice Questions (영어판)",
+    "en": "2027 Digital SAT Reading & Writing 800 Complete Mastery Textbook & 100 Practice Questions",
+    "jp": "2027 Digital SAT Reading & Writing 800 完全攻略テキスト＆実戦100問（英語版）",
+    "cn": "2027 Digital SAT Reading & Writing 800 完整教材與 100 題實戰（英文版）"
+   },
+   "sub": {
+    "kr": "Approx. 908 pages (100 screens) · Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G",
+    "en": "Approx. 908 pages (100 screens) · Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G",
+    "jp": "約908ページ (100画面) · Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas · 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 比較カード20点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G",
+    "cn": "約 908 頁 (100 畫面) · Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 比較卡 20 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "Digital SAT Reading & Writing은 규칙을 71초 안에 꺼내는 시험입니다 — 100화면 교재와 100문항 실전 문제.",
+    "en": "Digital SAT Reading & Writing is a rule test on a 71-second clock — a 100-screen textbook with 100 practice questions.",
+    "jp": "Digital SAT Reading & Writingは71秒で規則を取り出す試験 — 100画面の教材と実戦100問。",
+    "cn": "Digital SAT Reading & Writing 是 71 秒內取出規則的考試 — 100 畫面教材與 100 題實戰。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 908 pages (100 screens) — 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G",
+     "Four domains — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
+     "100 practice questions (4 domains × 25) with full explanation, common trap, strategy tip and review page",
+     "60 rule & pattern cards (V01–V20 · R01–R20 · P01–P20) · 24 classic traps · 71-second budget · 700-to-800 blueprint · Appendices A–G",
+     "Web reader — korenart.kr/read/sat-rw-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 908 pages (100 screens) — 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G",
+     "Four domains — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
+     "100 practice questions (4 domains × 25) with full explanation, common trap, strategy tip and review page",
+     "60 rule & pattern cards (V01–V20 · R01–R20 · P01–P20) · 24 classic traps · 71-second budget · 700-to-800 blueprint · Appendices A–G",
+     "Web reader — korenart.kr/read/sat-rw-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約908ページ (100画面) — 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 比較カード20点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G",
+     "4領域 — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
+     "実戦100問（4領域×25問） — 解説・罠・戦略ヒント・復習ページ付き、解答 A/B/C/D 各25問",
+     "ルール・パターンカード60点（V01–V20 · R01–R20 · P01–P20） · 定番の罠24 · 71秒予算 · 700→800 設計図 · 付録A〜G",
+     "ウェブリーダー — korenart.kr/read/sat-rw-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 908 頁 (100 畫面) — 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 比較卡 20 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G",
+     "四大領域 — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
+     "實戰 100 題（4 領域×25 題）含完整解析·陷阱·策略提示·複習頁，答案 A/B/C/D 各 25 題",
+     "規則·模式卡 60 張（V01–V20 · R01–R20 · P01–P20） · 經典陷阱 24 · 71 秒預算 · 700→800 藍圖 · 附錄 A~G",
+     "網頁閱讀器 — korenart.kr/read/sat-rw-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 908,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 908 pages)",
+    "en": "Web reader, 100 screens (approx. 908 pages)",
+    "jp": "ウェブリーダー100画面（約908ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 908 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.00",
+    "en": "US$19.00",
+    "jp": "US$19.00",
+    "cn": "US$19.00"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "Digital SAT Reading",
+     "SAT R&W 800",
+     "SAT reading textbook"
+    ],
+    "en": [
+     "Digital SAT Reading and Writing",
+     "SAT R&W 800",
+     "SAT reading practice questions",
+     "SAT grammar"
+    ],
+    "jp": [
+     "Digital SAT Reading",
+     "SAT R&W 800"
+    ],
+    "cn": [
+     "Digital SAT Reading",
+     "SAT R&W 800"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "100화면 정식 교재에 도표·도해 254개 · 저장형 체크리스트 100박스(415항목) · 규칙·패턴 카드 60개 · 비교 카드 20개 · 표 87개 · 핵심 카드 100개 · 실전 100문항 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook: 254 SVG diagrams, 100 saved checklists (415 items), 60 rule & pattern cards, 20 comparison cards, 87 tables, 100 key cards, 100 practice questions and Appendices A–G.",
+    "jp": "100画面の正規教材に図解254点・保存チェックリスト100ボックス（415項目）・ルール・パターンカード60点・比較カード20点・表87点・要点カード100枚・実戦100問・付録A〜Gを収録。",
+    "cn": "100 畫面正規教材：圖表·圖解 254 張、儲存型檢核表 100 盒（415 項）、規則·模式卡 60 張、比較卡 20 張、表格 87 個、重點卡 100 張、實戰 100 題、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 Digital SAT Reading & Writing 800을 목표로 Craft & Structure·Information & Ideas·Conventions·Expression of Ideas를 정리하려는 학생.",
+    "en": "Students aiming for 800 on the Digital SAT Reading & Writing who want Craft & Structure, Information & Ideas, Standard English Conventions and Expression of Ideas organised rule by rule.",
+    "jp": "Digital SAT Reading & Writing 800を目指し、Craft & Structure・Information & Ideas・Conventions・Expression of Ideasを整理したい受験生。",
+    "cn": "以 2027 Digital SAT Reading & Writing 800 為目標，想系統整理 Craft & Structure·Information & Ideas·Conventions·Expression of Ideas 的學生。"
+   },
+   "offer": {
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "cn": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help."
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "Digital SAT Reading & Writing",
+     "SAT R&W 800",
+     "Approx. 908 pages (100 screens)",
+     "254 SVG diagrams",
+     "100 practice questions",
+     "60 pattern cards",
+     "Appendices A–G"
+    ],
+    "en": [
+     "Digital SAT Reading & Writing",
+     "SAT R&W 800",
+     "Approx. 908 pages (100 screens)",
+     "254 SVG diagrams",
+     "100 practice questions",
+     "60 pattern cards",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "Digital SAT Reading & Writing",
+     "SAT R&W 800",
+     "約908ページ (100画面)",
+     "図解254点",
+     "実戦100問",
+     "パターンカード60点",
+     "付録A〜G"
+    ],
+    "cn": [
+     "Digital SAT Reading & Writing",
+     "SAT R&W 800",
+     "約 908 頁 (100 畫面)",
+     "圖表·圖解 254 張",
+     "實戰 100 題",
+     "模式卡 60 張",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 Digital SAT Reading & Writing 800 Complete Mastery Textbook & 100 Practice Questions",
+    "en": "2027 Digital SAT Reading & Writing 800 Complete Mastery Textbook & 100 Practice Questions | 100 screens · 254 figures · 100 questions",
+    "jp": "2027 Digital SAT Reading & Writing 800 完全攻略テキスト＆実戦100問（英語版）",
+    "cn": "2027 Digital SAT Reading & Writing 800 完整教材與 100 題實戰（英文版）"
+   },
+   "seoDesc": {
+    "kr": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "en": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "jp": "約908ページ (100画面) · 英語ネイティブ版 · 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G · US$4.99. SoloBiz Tools.",
+    "cn": "約 908 頁 (100 畫面) · 英文原版 · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/sat-rw-en-en-card.webp",
+    "big_kr": "assets/covers/sat-rw-en-en.webp",
+    "en": "assets/covers/sat-rw-en-en-card.webp",
+    "big_en": "assets/covers/sat-rw-en-en.webp",
+    "jp": "assets/covers/sat-rw-en-en-card.webp",
+    "big_jp": "assets/covers/sat-rw-en-en.webp",
+    "cn": "assets/covers/sat-rw-en-en-card.webp",
+    "big_cn": "assets/covers/sat-rw-en-en.webp"
    },
    "previews": {
     "kr": [],
