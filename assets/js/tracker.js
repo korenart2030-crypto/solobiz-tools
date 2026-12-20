@@ -200,7 +200,9 @@
     var rs = readerState();
     var pct = sp;
     if (rs && rs.total > 0) {
-      var rp = Math.round((rs.screen / rs.total) * 100);
+      /* 페이지형 리더는 마지막 무료 화면(예: 34장 중 10장 = 29.4%)에 닿는 순간이 곧 30% 클리프 → 올림 */
+      var rp = rs.paged ? Math.ceil((rs.screen / rs.total) * 100) : Math.round((rs.screen / rs.total) * 100);
+      if (rp > 100) rp = 100;
       if (rs.paged) pct = rp; else if (rp > pct) pct = rp;
     }
     if (pct > maxPct) maxPct = pct;
