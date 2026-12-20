@@ -1218,13 +1218,22 @@
     if (typeof isUnlocked === "function" && isUnlocked()) return true;
     return window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false;
   }
-  function paidEndPick(topic) {
+  function paidEndPicks(topic) {
     var HT = M.highTicket || {};
+    var lang = C.lang || "ko";
     var list = [].concat(HT[topic] || [], HT["default"] || []);
+    var out = [];
     for (var i = 0; i < list.length; i++) {
       var r = list[i];
-      if (r && typeof r.url === "string" && /^https?:\/\/[^\s"'<>]+$/.test(r.url)) return r;
+      if (!r) continue;
+      if (r.lang && r.lang !== lang) continue;   /* 100% 현지 언어 절대 규칙 — 타국어 제휴 링크는 절대 노출하지 않는다 */
+      if (typeof r.url === "string" && /^https?:\/\/[^\s"'<>]+$/.test(r.url)) out.push(r);
     }
+    return out;
+  }
+  function paidEndPick(topic) {
+    var picks = paidEndPicks(topic);
+    if (picks.length) return picks[0];
     var tools = buildLinks(topic);
     if (tools && tools.length) return { label: tools[0].label, url: tools[0].url, note: "", paid: tools[0].paid, store: tools[0].store };
     var d = buildLinks("default");
@@ -1240,9 +1249,29 @@
   function paidEndCard() {
     var lang = C.lang || pageLang() || "ko";
     var topic = C.topic || (C.slug ? topicOf(C.slug) : "default");
+    var tx = PAID_END_TXT[lang] || PAID_END_TXT.ko;
+    var picks = paidEndPicks(topic);
+    if (picks.length) {
+      /* 2026-12-20 — 링크프라이스 제휴(클룩·마이리얼트립·숨고·교보문고·예스24): 현재 페이지 언어의 숏링크만 + 대가성 문구 */
+      var wrapP = text("div", "mz-aff mz-aff--end");
+      wrapP.setAttribute("data-mz-aff-end", "1");
+      wrapP.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + tx.badge + "</span> " + tx.head));
+      var rowP = text("span", "mz-aff__row");
+      picks.forEach(function (p) {
+        var ap = document.createElement("a");
+        ap.href = p.url; ap.target = "_blank"; ap.rel = "noopener sponsored";
+        ap.className = "mz-aff__cta";
+        ap.textContent = (p.label || "Tool") + " ↗";
+        if (p.store) ap.title = p.store;
+        rowP.appendChild(ap);
+      });
+      wrapP.appendChild(rowP);
+      var disc = (M.affiliateDisclosure && M.affiliateDisclosure[lang]) || tx.note;
+      wrapP.appendChild(text("span", "mz-aff__note", disc));
+      return wrapP;
+    }
     var pick = paidEndPick(topic);
     if (!pick) return null;
-    var tx = PAID_END_TXT[lang] || PAID_END_TXT.ko;
     var wrap = text("div", "mz-aff mz-aff--end");
     wrap.setAttribute("data-mz-aff-end", "1");
     wrap.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + tx.badge + "</span> " + tx.head));
@@ -2356,8 +2385,9 @@
 
   function previewLimit(total, ratio) {
     if (total <= 2) return total;
-    /* 무료 미리보기 — 일반 전자책·키트·자격증서 30%, 웹툰 40% (2026-12-19). 최소 2장, 마지막 1장은 항상 잠금 */
-    var r = (typeof ratio === "number" && ratio > 0 && ratio < 1) ? ratio : 0.3;
+    /* 무료 미리보기 — 일반 전자책·키트·자격증서 30%, 웹툰 40% (2026-12-19).
+       100섹션(화면) 이상 두꺼운 전문서적(total >= 100)은 20% (2026-12-20). 최소 2장, 마지막 1장은 항상 잠금 */
+    var r = (typeof ratio === "number" && ratio > 0 && ratio < 1) ? ratio : (total >= 100 ? 0.2 : 0.3);
     return Math.max(2, Math.min(total - 1, Math.round(total * r)));
   }
 

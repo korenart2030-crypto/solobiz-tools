@@ -12751,10 +12751,10 @@ window.STORE = {
     "cn": "日常會話·旅行外語 四語有聲書 40"
    },
    "sub": {
-    "kr": "약 16쪽 (14화면) · 마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어",
-    "en": "Approx. 16 pages (14 screens) · Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages.",
-    "jp": "約16ページ (14画面) · 文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。",
-    "cn": "約16頁 (14畫面) · 把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。"
+    "kr": "약 340쪽 (60화면) · 마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 40단어 · 4개 언어 · 도표·도해 215개 · 저장형 체크리스트 69박스(399항목) · 계산·공식 카드 39개 · 핵심 카드 61개 · 실전 진단 100문항 · 핵심 규칙·표현 60선 · 부록 A~G",
+    "en": "Approx. 340 pages (60 screens) · Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, 40 words, in four languages · 215 SVG figures · 69 saved checklists (399 items) · 39 calculator cards · 61 key cards · 100-question practice check · 60 key rules and expressions · Appendices A–G",
+    "jp": "約340ページ (60画面) · 文にマウスをのせると、その場で声が読み上げる40文・8場面・40単語・4言語 · 図解215点 · 保存チェックリスト69ボックス（399項目） · 計算・公式カード39点 · 要点カード61枚 · 実戦診断100問 · 要点ルール・表現60選 · 付録A〜G",
+    "cn": "約 340 頁 (60 畫面) · 把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、40 個詞、四種語言 · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 實戰診斷 100 題 · 核心規則·表達 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "여행지에서, 병원에서, 전화로 예약할 때 — 문장 하나가 막혀서 일이 안 풀린 적이 있습니까. 이 책은 그 문장 40개를 네 언어로, 눈으로만이 아니라 귀로도 익히게 합니다.",
@@ -12764,48 +12764,32 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "문장 40개 · 단어 40개 · 성우 음성 4개 언어",
-     "1. 카페 주문",
-     "2. 마트·쇼핑",
-     "3. 식당 예약·주문",
-     "4. 병원·약국",
-     "5. 대중교통·길 묻기",
-     "6. 전화·일정 잡기",
-     "7. 직장·거래처 스몰토크",
-     "8. 긴급 상황"
+     "정식 교재급 웹 리더 약 340쪽 (60화면) — 도표·도해 215개 · 저장형 체크리스트 69박스(399항목) · 계산·공식 카드 39개 · 핵심 카드 61개 · 표 10개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 규칙·표현 60선 · 부록 A~G",
+     "8가지 상황 40문장 — 카페 주문·마트·쇼핑·식당 예약·주문·병원·약국·대중교통·길 묻기·전화·일정 잡기·직장·거래처 스몰토크·긴급 상황. 문장마다 한국어 문장·로마자·다른 표현·English·핵심 표현, 상황마다 단어 5개.",
+     "성우 음성 80개 — 문장 40개와 단어 40개를 네 언어 성우가 읽는 MP3 80트랙(audio/ 폴더). 문장·단어 카드를 누르면 그 줄만, 이 상황 듣기를 누르면 다섯 문장이 차례로 재생됩니다.",
+     "문법 6장·발음 12규칙·학습 6장 — 부탁·의지와 제안·높임법·연결어미·가능·불가능·피동·겸양, 로마자 12규칙·영어 리듬과 연음, 듣기 3단계·따라 말하기·역할 교대·3초 즉답·간격 반복·바꿔 끼우기.",
+     "여행 확장 72문장 — 공항·호텔·식당 심화·쇼핑 환불·교통·병원·긴급 6개 상황 × 12문장. 부록 A~G(40문장 한 줄 카드·자주 틀리는 표현 30·단어 40·30일 캘린더·체크리스트·응용 40·질문 카드 30·FAQ 20·용어 30·로마자 총정리·오디오 80트랙)."
     ],
     "en": [
-     "40 sentences · 40 words · studio voices in four languages",
-     "1. Ordering at a Cafe",
-     "2. At the Mart",
-     "3. Restaurant Booking",
-     "4. Doctor & Pharmacy",
-     "5. Transit & Directions",
-     "6. Phone & Appointments",
-     "7. Workplace Small Talk",
-     "8. Emergency"
+     "Textbook-grade web reader, approx. 340 pages (60 screens) — 215 SVG figures · 69 saved checklists (399 items) · 39 calculator cards · 61 key cards · 10 tables · 60-link contents · 100-question practice check · 60 key rules and expressions · Appendices A–G",
+     "8 situations, 40 sentences — café orders, mart & shopping, restaurant booking, doctor & pharmacy, transit & directions, phone & appointments, workplace small talk, emergencies; five words per situation.",
+     "80 studio audio tracks — MP3 for 40 sentences and 40 words in four languages in the audio/ folder; tap a card to hear that line or \"Listen to this situation\" to play five sentences in order.",
+     "6 grammar chapters · 12 romanisation rules · 6 study chapters — requests, intention and suggestion, honorifics, connecting endings, can/cannot, passive and humble forms; romanisation rules and English rhythm; 3-step listening, shadowing, role swap, 3-second reply, spaced repetition and substitution.",
+     "72 travel-expansion sentences — airport, hotel, restaurant in depth, shopping refunds, transport, doctor and emergency, 6 situations × 12 sentences. Appendices A–G (40 one-line cards, 30 commonly mistaken expressions, 40 words, 30-day calendar, checklist, 40 extra sentences, 30 question cards, FAQ 20, glossary 30, romanisation summary, 80-track list)."
     ],
     "jp": [
-     "40文・単語40・4言語のスタジオ音声",
-     "1. カフェ注文",
-     "2. スーパー・買い物",
-     "3. レストラン予約・注文",
-     "4. 病院・薬局",
-     "5. 公共交通・道を尋ねる",
-     "6. 電話・予約",
-     "7. 職場・取引先の雑談",
-     "8. 緊急時"
+     "正規教材級ウェブリーダー 約340ページ (60画面) — 図解215点 · 保存チェックリスト69ボックス（399項目） · 計算・公式カード39点 · 要点カード61枚 · 表10点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・表現60選 · 付録A〜G",
+     "8場面40文 — カフェ注文・スーパーと買い物・レストラン予約と注文・病院と薬局・公共交通と道案内・電話と予定・職場と取引先の雑談・緊急時。1文ごとに韓国語文・ローマ字・別の言い方・English・キーフレーズ、場面ごとに単語5つ。",
+     "スタジオ音声80本 — 文40と単語40を4か国語の声で読むMP3 80トラック（audio/フォルダ）。カードをタップするとその行だけ、「この場面を聞く」で5文が順に再生されます。",
+     "文法6章・ローマ字12規則・学習6章 — 依頼・意志と提案・敬語・連結語尾・可能・不可能・受身と謙譲、ローマ字12規則・英語のリズムと音のつながり、聞き取り3段階・シャドーイング・役割交代・3秒即答・間隔反復・言い換え。",
+     "旅行拡張72文 — 空港・ホテル・レストラン深化・買い物と返金・交通・病院と緊急の6場面×12文。付録A〜G（40文一行カード・よく間違える表現30・単語40・30日カレンダー・チェックリスト・応用文40・質問カード30・FAQ 20・用語30・ローマ字総まとめ・音声80トラック一覧）。"
     ],
     "cn": [
-     "40 句 · 40 個詞 · 四種語言錄音",
-     "1. 咖啡店點單",
-     "2. 超市購物",
-     "3. 餐廳預約·點餐",
-     "4. 醫院·藥房",
-     "5. 公交與問路",
-     "6. 電話預約",
-     "7. 職場寒暄",
-     "8. 緊急情況"
+     "正規教材級網頁閱讀器 約 340 頁 (60 畫面) — 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 表格 10 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·表達 60 選 · 附錄 A~G",
+     "8 個場景 40 句 — 咖啡店點單·超市與購物·餐廳預約與點餐·醫院與藥房·公共交通與問路·電話與預約·職場與客戶寒暄·緊急情況。每句附韓語原文·羅馬字·另一種說法·English·關鍵表達，每場景 5 個詞。",
+     "錄音 80 條 — 40 句與 40 個詞由四語配音員朗讀的 MP3 80 軌（audio/ 資料夾）。點卡片只播那一行，按「聽這個場景」五句依序播放。",
+     "文法 6 章·羅馬字 12 規則·學習 6 章 — 請求·意志與提案·敬語·連接語尾·可以與不可以·被動與謙讓，羅馬字 12 規則·英語節奏與連音，聽力 3 階段·跟讀·角色交換·3 秒即答·間隔複習·替換練習。",
+     "旅行擴充 72 句 — 機場·飯店·餐廳進階·購物退款·交通·醫院與緊急 6 個場景 × 12 句。附錄 A~G（40 句一行卡·常錯表達 30·單詞 40·30 天日曆·檢核表·應用句 40·問題卡 30·FAQ 20·術語 30·羅馬字總表·音檔 80 軌清單）。"
     ]
    },
    "price": {
@@ -12839,14 +12823,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "sentences": 40,
-    "words": 40
+    "pages": 340,
+    "chapters": 40
    },
    "spec": {
-    "kr": "4개 언어 오디오 + HTML 재생기",
-    "en": "4 language audio + HTML player",
-    "jp": "4言語音声 ＋ HTMLプレーヤー",
-    "cn": "四種語言音訊 ＋ HTML 播放器"
+    "kr": "웹 리더 60화면 (약 340쪽)",
+    "en": "Web reader, 60 screens (approx. 340 pages)",
+    "jp": "ウェブリーダー60画面（約340ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 340 頁）"
    },
    "launch": true,
    "rank": 1,
@@ -12893,16 +12877,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "회화는 단어를 아는 것으로 되지 않습니다. 문장이 입에 붙어야 하는데, 책으로 익힌 문장은 말할 때 나오지 않습니다. 여기서는 40문장을 네 언어 성우가 두 사람의 대화로 읽어 주고, 문장을 누르면 그 줄만 다시 들려줍니다. 8가지 상황마다 다섯 문장씩, 여행·병원·전화에서 그대로 꺼내 쓰는 문장입니다.",
-    "en": "Conversation does not come from knowing words. The sentence has to be in your mouth, and sentences learned from paper do not arrive when you speak. Here forty sentences are read as two-person exchanges by studio voices in four languages, and tapping a line replays just that line. Five sentences for each of eight situations — the ones you actually need when travelling, at a clinic, or on the phone.",
-    "jp": "会話は単語を知っているだけでは身につきません。文が口に残っていないと、いざ話すときに出てきません。ここでは40文を4言語の音声が二人の会話として読み、文を押せばその行だけを聞き直せます。8つの場面に5文ずつ、旅行・病院・電話でそのまま使う文です。",
-    "cn": "會話不是知道單詞就行。句子得進了嘴，而只在紙上學會的句子，開口時說不出來。這裡 40 句由四種語言的配音以兩人對話的方式讀出，點一句就只重讀那一句。八個場景各五句，都是旅行、醫院、電話裡直接能用的句子。"
+    "kr": "8가지 상황 40문장·40단어와 성우 음성 80개, 문법 6장·발음 12규칙·여행 확장 72문장 — 장면마다 문장 5개와 단어 5개를 4개 언어로 눈과 귀로 함께 익히는 순서를 60화면으로 정리했습니다.",
+    "en": "Forty sentences and forty words across eight everyday situations with 80 studio audio tracks, six grammar chapters, 12 romanisation rules and 72 travel-expansion sentences — five sentences and five words per situation, by eye and by ear in four languages, in 60 screens.",
+    "jp": "8場面の40文・40単語とスタジオ音声80本、文法6章・ローマ字12規則・旅行拡張72文 — 場面ごとに文5つと単語5つを4言語で目と耳の両方で覚える順番を60画面にまとめました。",
+    "cn": "8 個場景 40 句·40 個詞與錄音 80 條，文法 6 章·羅馬字 12 規則·旅行擴充 72 句 —— 每個場景 5 句與 5 個詞，用四種語言同時用眼睛和耳朵記住的順序，整理成 60 畫面。"
    },
    "who": {
-    "kr": "여행이나 출장을 앞두고 문장이 막히는 사람. 회화 학원에 시간을 내기 어려워 이동 시간에 귀로 익히려는 사람.",
-    "en": "Anyone who freezes on a sentence before a trip or a work visit, and would rather learn by ear on the commute than book a class.",
-    "jp": "旅行や出張を前に文が出てこない人。教室に通う時間がなく、移動中に耳で覚えたい人。",
-    "cn": "出差或旅行前卡在一句話上的人。沒時間上會話班，想在路上用耳朵記住的人。"
+    "kr": "여행·출장을 앞두고 문장이 막히는 사람, 이동 시간에 귀로 회화를 익히려는 사람, 4개국어로 기초 회화를 함께 정리하려는 사람.",
+    "en": "Anyone whose sentences stall before a trip or business travel, anyone who wants to learn conversation by ear on the move, and anyone who wants a basic phrasebook in four languages at once.",
+    "jp": "旅行・出張前に文が出てこず止まる人、移動時間に耳で会話を覚えたい人、4か国語で基礎会話をまとめたい人。",
+    "cn": "旅行·出差前句子說不出口的人，想在通勤時間用耳朵學會話的人，想一次整理四語基礎會話的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -12921,19 +12905,34 @@ window.STORE = {
      "생활 영어 회화",
      "여행 영어",
      "4개국어 회화",
-     "영어 오디오북"
+     "영어 오디오북",
+     "약 340쪽 (60화면)",
+     "도표·도해 215개",
+     "체크리스트 69박스",
+     "실전 진단 100문항",
+     "핵심 규칙·표현 60선"
     ],
     "en": [
      "everyday conversation",
      "travel phrases",
      "4-language phrasebook",
-     "audio phrasebook"
+     "audio phrasebook",
+     "Approx. 340 pages (60 screens)",
+     "215 SVG figures",
+     "69 saved checklists",
+     "100-question practice check",
+     "60 key rules and expressions"
     ],
     "jp": [
      "4か国語 会話",
      "旅行フレーズ",
      "音声",
-     "英会話"
+     "英会話",
+     "約340ページ (60画面)",
+     "図解215点",
+     "チェックリスト69",
+     "実戦診断100問",
+     "要点ルール・表現60選"
     ],
     "cn": [
      "四語會話",
@@ -12941,7 +12940,11 @@ window.STORE = {
      "有聲",
      "英語口語",
      "日常會話",
-     "旅行外語 四語有聲書 40"
+     "約 340 頁 (60 畫面)",
+     "圖表·圖解 215 張",
+     "檢核表 69 盒",
+     "實戰診斷 100 題",
+     "核心規則·表達 60 選"
     ]
    },
    "seoTitle": {
@@ -12951,10 +12954,10 @@ window.STORE = {
     "cn": "日常會話·旅行外語 四語有聲書 40 | 四語會話 · 旅行常用句"
    },
    "seoDesc": {
-    "kr": "마우스를 올리면 그 자리에서 성우가 읽어 주는 40문장 · 8가지 상황 · 4개 언어 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
-    "en": "Hover a sentence and a native-style voice reads it aloud — 40 sentences across 8 everyday situations, in four languages. — everyday conversation · travel phrases · 4-language phrasebook. SoloBiz Tools.",
-    "jp": "文にマウスをのせると、その場で声が読み上げる40文・8場面・4言語。 — 4か国語 会話 · 旅行フレーズ · 音声. SoloBiz Tools.",
-    "cn": "把滑鼠移到句子上，就地朗讀的 40 句、8 個場景、四種語言。 — 四語會話 · 旅行常用句 · 有聲. SoloBiz Tools."
+    "kr": "약 340쪽 (60화면) · 도표·도해 215개 · 저장형 체크리스트 69박스(399항목) · 계산·공식 카드 39개 · 핵심 카드 61개 · 전체 목차 60링크 · 8가지 상황 40문장·40단어·성우 음성 80개 · 문법 6장·발음 12규칙·여행 확장 72문장 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
+    "en": "Approx. 340 pages (60 screens) · 215 SVG figures · 69 saved checklists (399 items) · 39 calculator cards · 61 key cards · 60-link contents · 40 sentences and 40 words across 8 everyday situations with 80 studio audio tracks in four languages — everyday conversation · travel phrases · 4-language phrasebook. SoloBiz Tools.",
+    "jp": "約340ページ (60画面) · 図解215点 · 保存チェックリスト69ボックス（399項目） · 計算・公式カード39点 · 要点カード61枚 · 全体目次60リンク · 8場面40文・40単語・スタジオ音声80本（4か国語） · 文法6章・ローマ字12規則・旅行拡張72文 — 4か国語 会話 · 旅行フレーズ · 音声. SoloBiz Tools.",
+    "cn": "約 340 頁 (60 畫面) · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 完整目錄 60 連結 · 8 場景 40 句·40 個詞·錄音 80 條（四語） · 文法 6 章·羅馬字 12 規則·旅行擴充 72 句 — 四語會話 · 旅行常用句 · 有聲. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/lang-daily-conversations-kr-card.webp",
@@ -15144,10 +15147,10 @@ window.STORE = {
     "cn": "手機攝影與短影片修圖25例：從拍到發"
    },
    "sub": {
-    "kr": "약 26쪽 (26화면) · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방",
-    "en": "Approx. 26 pages (26 screens) · No camera, no studio — light, framing, colour, editing and upload in 25 fixes",
-    "jp": "約26ページ (26画面) · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方",
-    "cn": "約26頁 (26畫面) · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法"
+    "kr": "약 226쪽 (60화면) · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 · 도표·도해 209개 · 저장형 체크리스트 62박스(366항목) · 계산·공식 카드 44개 · 핵심 카드 61개 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 226 pages (60 screens) · No camera, no studio — light, framing, colour, editing and upload in 25 fixes · 209 SVG figures · 62 saved checklists (366 items) · 44 calculator cards · 61 key cards · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約226ページ (60画面) · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 · 図解209点 · 保存チェックリスト62ボックス（366項目） · 計算・公式カード44点 · 要点カード61枚 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 226 頁 (60 畫面) · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "장비 없이, 폰 하나로. 카페·음식·사람·제품을 '팔리는 사진'으로 만드는 25가지 처방.",
@@ -15157,24 +15160,32 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "찍기 전에 정한다 — 빛의 방향, 배경과 거리, 폰 설정. 촬영 전 10초가 결과의 70%를 정합니다.",
-     "색과 피부, 음식과 제품 — 화이트밸런스·채도·피부톤·윤기. 무료 앱으로 끝내는 보정 12가지.",
-     "릴스와 업로드 — 4컷 구성, 자막과 사운드, 썸네일과 첫 3초. 넘기지 않게 만드는 마지막 단계."
+     "정식 교재급 웹 리더 약 226쪽 (60화면) — 도표·도해 209개 · 저장형 체크리스트 62박스(366항목) · 계산·공식 카드 44개 · 핵심 카드 61개 · 표 38개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+     "빛과 구도 — 창가 옆 45도, 실내등 끄고 흰 종이 반사, 정면광·측광·역광·그늘, 3분할과 여백 30%, 배경 3개 치우기, AE/AF 잠금·연사·HDR.",
+     "색·인물·음식·제품 보정 — 흰 종이 기준 화이트밸런스, 채도 +15 상한, 창가 45도 인물·눈에 초점, 음식 담고 30초·물방울 2~3개, 제품 반사·재질·경계, 무료 앱 보정 12가지, 보정 5단계.",
+     "릴스와 업로드 — 4컷 구성(결과·재료·과정·마무리), 첫 3초 훅, 9:16 촬영·30초, 편집 6단계, 자막 15자 이내, 1080×1920·30fps, 썸네일 클로즈업+8자 문구, 제목·첫 문장·해시태그 5개.",
+     "30일 캘린더·지표·90일 — 주제 10×형식 3, 일괄 촬영, 템플릿과 내 프리셋, 보정 전후 비교, 지표 5개·진단표·주간 리뷰, 90일 로드맵, 촬영 진단 20문항, 권리(초상권·저작권·대가성 표기), 부록 A~G."
     ],
     "en": [
-     "찍기 전에 정한다 — 빛의 방향, 배경과 거리, 폰 설정. 촬영 전 10초가 결과의 70%를 정합니다.",
-     "색과 피부, 음식과 제품 — 화이트밸런스·채도·피부톤·윤기. 무료 앱으로 끝내는 보정 12가지.",
-     "릴스와 업로드 — 4컷 구성, 자막과 사운드, 썸네일과 첫 3초. 넘기지 않게 만드는 마지막 단계."
+     "Textbook-grade web reader, approx. 226 pages (60 screens) — 209 SVG figures · 62 saved checklists (366 items) · 44 calculator cards · 61 key cards · 38 tables · 60-link contents · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+     "Light and framing — window at 45°, lamps off with a white-paper bounce, front · side · back · shade light, rule of thirds with 30% breathing room, clear three background objects, AE/AF lock, burst and HDR.",
+     "Colour, people, food and products — white-paper white balance, saturation cap +15, people at a 45° window with focus on the eye, food shot within 30 seconds with 2–3 water drops, product reflections and edges, 12 free-app retouch tools, the 5-step retouch.",
+     "Reels and upload — 4-cut structure (result · ingredients · process · finish), a 3-second hook, 9:16 shooting at 30 seconds, 6-step edit, captions within 15 characters, 1080×1920 at 30 fps, close-up thumbnail with an 8-character line, title, first line and 5 hashtags.",
+     "30-day calendar, metrics and 90 days — 10 topics × 3 formats, batch shooting, templates and presets, before/after comparison, five metrics, diagnosis table, weekly review, 90-day roadmap, 20 photography questions, rights (portrait, copyright, paid-partnership disclosure), Appendices A–G."
     ],
     "jp": [
-     "찍기 전에 정한다 — 빛의 방향, 배경과 거리, 폰 설정. 촬영 전 10초가 결과의 70%를 정합니다.",
-     "색과 피부, 음식과 제품 — 화이트밸런스·채도·피부톤·윤기. 무료 앱으로 끝내는 보정 12가지.",
-     "릴스와 업로드 — 4컷 구성, 자막과 사운드, 썸네일과 첫 3초. 넘기지 않게 만드는 마지막 단계."
+     "正規教材級ウェブリーダー 約226ページ (60画面) — 図解209点 · 保存チェックリスト62ボックス（366項目） · 計算・公式カード44点 · 要点カード61枚 · 表38点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+     "光と構図 — 窓際45度、室内灯を消して白い紙で反射、順光・斜光・逆光・日陰、3分割と余白30%、背景の物を3つ片づける、AE/AFロック・連写・HDR。",
+     "色・人物・食べ物・商品の補正 — 白い紙基準のホワイトバランス、彩度+15の上限、窓際45度の人物・目にピント、食べ物は盛って30秒・水滴2〜3個、商品の反射・質感・境界、無料アプリ補正12種、補正5段階。",
+     "リールと投稿 — 4コマ構成（結果・材料・工程・締め）、最初の3秒フック、9:16撮影・30秒、編集6段階、字幕15字以内、1080×1920・30fps、サムネイルは寄り+8字の文言、タイトル・最初の一文・ハッシュタグ5個。",
+     "30日カレンダー・指標・90日 — テーマ10×形式3、一括撮影、テンプレートとプリセット、補正前後比較、指標5つ・診断表・週間レビュー、90日ロードマップ、撮影診断20問、権利（肖像権・著作権・ステマ表記）、付録A〜G。"
     ],
     "cn": [
-     "찍기 전에 정한다 — 빛의 방향, 배경과 거리, 폰 설정. 촬영 전 10초가 결과의 70%를 정합니다.",
-     "색과 피부, 음식과 제품 — 화이트밸런스·채도·피부톤·윤기. 무료 앱으로 끝내는 보정 12가지.",
-     "릴스와 업로드 — 4컷 구성, 자막과 사운드, 썸네일과 첫 3초. 넘기지 않게 만드는 마지막 단계."
+     "正規教材級網頁閱讀器 約 226 頁 (60 畫面) — 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 表格 38 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G",
+     "光與構圖 — 窗邊 45 度、關掉室內燈用白紙反光、順光·側光·逆光·陰影、三分法與留白 30%、清掉背景 3 樣東西、AE/AF 鎖定·連拍·HDR。",
+     "色彩·人像·食物·商品修圖 — 白紙基準白平衡、飽和度 +15 上限、窗邊 45 度人像·對焦眼睛、食物盛好 30 秒內拍·水滴 2~3 個、商品反光·材質·邊界、免費 App 修圖 12 種、修圖 5 步。",
+     "短片與上傳 — 4 格構成（結果·材料·過程·收尾）、開頭 3 秒鉤子、9:16 拍攝·30 秒、剪輯 6 步、字幕 15 字以內、1080×1920·30fps、縮圖特寫＋8 字標語、標題·第一句·5 個標籤。",
+     "30 天日曆·指標·90 天 — 主題 10×形式 3、一次拍完、範本與預設、前後對比、5 個指標·診斷表·每週檢視、90 天路線圖、拍攝診斷 20 題、權利（肖像權·著作權·業配標示）、附錄 A~G。"
     ]
    },
    "price": {
@@ -15202,8 +15213,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "pages": 34,
-    "chapters": 9
+    "pages": 226,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -15236,10 +15247,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "PDF 34쪽 + EPUB",
-    "en": "PDF 34 pages + EPUB",
-    "jp": "PDF 34ページ ＋ EPUB",
-    "cn": "PDF 34 頁 ＋ EPUB"
+    "kr": "웹 리더 60화면 (약 226쪽)",
+    "en": "Web reader, 60 screens (approx. 226 pages)",
+    "jp": "ウェブリーダー60画面（約226ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 226 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -15261,16 +15272,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
-    "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "kr": "빛의 방향(창가 옆 45도)·3분할 구도·AE/AF 잠금·화이트밸런스·인물·음식·제품 보정·릴스 4컷·편집 6단계·썸네일·30일 캘린더·90일 로드맵 — 장비 없이 폰 하나로 빛·구도·색·편집·업로드를 순서대로 끝내는 25가지 처방을 60화면으로 정리했습니다.",
+    "en": "Light direction (a window at 45°), rule-of-thirds framing, AE/AF lock, white balance, people, food and product retouching, 4-cut reels, a 6-step edit, thumbnails, a 30-day calendar and a 90-day roadmap — 25 fixes that take light, framing, colour, editing and upload from start to finish with nothing but a phone, in 60 screens.",
+    "jp": "光の向き（窓際45度）・3分割構図・AE/AFロック・ホワイトバランス・人物・食べ物・商品の補正・リール4コマ・編集6段階・サムネイル・30日カレンダー・90日ロードマップ — 機材なし、スマホ1台で光・構図・色・編集・投稿を順番に終える25の処方を60画面にまとめました。",
+    "cn": "光線方向（窗邊 45 度）·三分法構圖·AE/AF 鎖定·白平衡·人像·食物·商品修圖·4 格短片·剪輯 6 步·縮圖·30 天日曆·90 天路線圖 —— 不用器材、只用一支手機，把光、構圖、色彩、剪輯、上傳按順序完成的 25 個方法，整理成 60 畫面。"
    },
    "who": {
-    "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
-    "en": "Employees starting an AI side hustle, anyone reading a lab report, young workers splitting their first salary, and adult children managing a parent's hospital visits.",
-    "jp": "AIで副業を始めたい会社員、健診票の数字が気になる中高年、給料を分けて運用したい若手社員、親の通院を一人で支える子ども世代。",
-    "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
+    "kr": "폰 카메라 하나로 카페·음식·사람·제품 사진과 릴스를 찍어 올리는 사람, 촬영 전 10초와 보정 순서가 궁금한 사람, 무료 앱만으로 사진을 끝내려는 사람.",
+    "en": "Anyone shooting café, food, people and product photos and reels on a phone, anyone who wants the 10 seconds before the shot and a retouch order, and anyone finishing photos with free apps only.",
+    "jp": "スマホ1台でカフェ・食べ物・人物・商品の写真とリールを撮って投稿する人、撮影前の10秒と補正の順番を知りたい人、無料アプリだけで仕上げたい人。",
+    "cn": "只用一支手機拍咖啡、食物、人物、商品照片與短片並上傳的人，想知道拍前 10 秒與修圖順序的人，只想用免費 App 完成照片的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -15290,14 +15301,24 @@ window.STORE = {
      "릴스 편집",
      "사진 보정 앱",
      "아이폰 사진 보정",
-     "매장 사진"
+     "매장 사진",
+     "약 226쪽 (60화면)",
+     "도표·도해 209개",
+     "체크리스트 62박스",
+     "실전 진단 100문항",
+     "핵심 규칙·숫자 60선"
     ],
     "en": [
      "iphone photography tips",
      "reels editing",
      "lightroom mobile presets",
      "product photos with phone",
-     "content creator"
+     "content creator",
+     "Approx. 226 pages (60 screens)",
+     "209 SVG figures",
+     "62 saved checklists",
+     "100-question practice check",
+     "60 key rules and numbers"
     ],
     "jp": [
      "スマホ 写真 撮り方",
@@ -15305,14 +15326,23 @@ window.STORE = {
      "写真 加工 アプリ",
      "商品撮影 スマホ",
      "Instagram 写真",
-     "スマホ写真・リール補正25"
+     "約226ページ (60画面)",
+     "図解209点",
+     "チェックリスト62",
+     "実戦診断100問",
+     "要点ルール・数値60選"
     ],
     "cn": [
      "手機拍照技巧",
      "短影片剪輯",
      "修圖app",
      "商品拍攝",
-     "小紅書圖片"
+     "小紅書圖片",
+     "約 226 頁 (60 畫面)",
+     "圖表·圖解 209 張",
+     "檢核表 62 盒",
+     "實戰診斷 100 題",
+     "核心規則·數字 60 選"
     ]
    },
    "seoTitle": {
@@ -15322,10 +15352,10 @@ window.STORE = {
     "cn": "手機攝影與短影片修圖25例：從拍到發 | 手機拍照技巧 · 短影片剪輯"
    },
    "seoDesc": {
-    "kr": "장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 — 스마트폰 사진 잘 찍는 법 · 릴스 편집 · 사진 보정 앱. SoloBiz Tools.",
-    "en": "No camera, no studio — light, framing, colour, editing and upload in 25 fixes — iphone photography tips · reels editing · lightroom mobile presets. SoloBiz Tools.",
-    "jp": "機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 — スマホ 写真 撮り方 · リール 編集 · 写真 加工 アプリ. SoloBiz Tools.",
-    "cn": "不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. SoloBiz Tools."
+    "kr": "약 226쪽 (60화면) · 도표·도해 209개 · 저장형 체크리스트 62박스(366항목) · 계산·공식 카드 44개 · 핵심 카드 61개 · 전체 목차 60링크 · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 — 스마트폰 사진 잘 찍는 법 · 릴스 편집 · 사진 보정 앱. SoloBiz Tools.",
+    "en": "Approx. 226 pages (60 screens) · 209 SVG figures · 62 saved checklists (366 items) · 44 calculator cards · 61 key cards · 60-link contents · No camera, no studio — light, framing, colour, editing and upload in 25 fixes — iphone photography tips · reels editing · lightroom mobile presets. SoloBiz Tools.",
+    "jp": "約226ページ (60画面) · 図解209点 · 保存チェックリスト62ボックス（366項目） · 計算・公式カード44点 · 要点カード61枚 · 全体目次60リンク · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 — スマホ 写真 撮り方 · リール 編集 · 写真 加工 アプリ. SoloBiz Tools.",
+    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/phone-photo-reels-kr-card.webp",
@@ -19282,10 +19312,10 @@ window.STORE = {
     "cn": "每天10個單詞：英日漢閃卡工具包"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Ten words a day across three languages, spaced repetition built in, five minutes flat.",
-    "jp": "約3ページ (3画面) · ツール3種 · 1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。"
+    "kr": "약 274쪽 (60화면) · 하루 10단어·3개 언어·5분·30일 300단어 · 간격 반복 1·3·7·14·30일 · 도표·도해 220개 · 저장형 체크리스트 60박스(345항목) · 계산·공식 카드 42개 · 핵심 카드 61개 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 274 pages (60 screens) · Ten words a day, three languages, five minutes, 300 words in 30 days · spaced repetition 1·3·7·14·30 days · 220 SVG figures · 60 saved checklists (345 items) · 42 calculator cards · 61 key cards · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約274ページ (60画面) · 1日10単語・3言語・5分・30日で300単語 · 間隔反復1・3・7・14・30日 · 図解220点 · 保存チェックリスト60ボックス（345項目） · 計算・公式カード42点 · 要点カード61枚 · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 274 頁 (60 畫面) · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 · 間隔複習 1·3·7·14·30 天 · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
     "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다.",
@@ -19295,28 +19325,32 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "① 하루 학습량 설계",
-     "② 오늘 정답률·다음 복습",
-     "③ 30일 완주 예상",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "정식 교재급 웹 리더 약 274쪽 (60화면) — 도표·도해 220개 · 저장형 체크리스트 60박스(345항목) · 계산·공식 카드 42개 · 핵심 카드 61개 · 표 42개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+     "1부 원리 — 망각곡선, 라이트너 상자 1·3·7·14·30일, 능동 회상 3초, 세 언어를 한 화면에 두는 네 가지 장치, 한·일·중 공통 한자어와 거짓 친구, 세 언어의 소리(44음소·46가나·4성), 카드 4요소, 빈도 1,000~2,000어, 초보자 함정 12.",
+     "2부 300단어 30일 — 30일 캘린더(하루 5분·주 7일·복습일 내장), 8개 주제 300단어 지도, Day 1~30 300단어 3개 언어 표(900어형), 복습일 5종.",
+     "3부 루틴·계산·기록 — 5분 루틴 7단계, 알았어/몰랐어 판정 기준, 학습량 계산기 3공식(완주·복습·시간), 정답률과 다음 복습 간격(90·75·50), 완주 예상일, 연속 학습일, 주간 리뷰, 체크포인트.",
+     "4·5부 습관·활용·90일 — 내 카드 100장, 소리 내어 읽기, 예문 만들기, 일상 30초×6상황, 시험 어휘(TOEIC·JLPT·HSK), 여행·업무 표현 20, 300→1,000, 90일 로드맵, 오답 노트, 실수 10, 12개월 캘린더, 부록 A~G."
     ],
     "en": [
-     "① Daily study plan",
-     "② Today's accuracy and next review",
-     "③ Finishing in 30 days",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "Textbook-grade web reader, approx. 274 pages (60 screens) — 220 SVG figures · 60 saved checklists (345 items) · 42 calculator cards · 61 key cards · 42 tables · 60-link contents · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+     "Part 1 principles — forgetting curve, Leitner boxes 1·3·7·14·30 days, three-second active recall, four devices for three languages on one screen, shared characters and false friends, sounds of three languages (44 phonemes · 46 kana · 4 tones), four card elements, frequency 1,000–2,000 words, 12 beginner pitfalls.",
+     "Part 2 300 words in 30 days — a 30-day calendar (five minutes a day, seven days a week, review days built in), an eight-topic 300-word map, Day 1–30 300-word tables in three languages (900 forms), five kinds of review days.",
+     "Part 3 routine, calculation, records — 7-step five-minute routine, knew it/missed it rule, three study-load formulas (finish · review · time), accuracy and next interval (90·75·50), projected finish day, streak, weekly review, checkpoints.",
+     "Parts 4–5 habits, use, 90 days — 100 of your own cards, reading aloud, example sentences, 30 seconds × 6 daily situations, exam vocabulary (TOEIC · JLPT · HSK), 20 travel and work expressions, 300 → 1,000, a 90-day roadmap, error notebook, 10 mistakes, a 12-month calendar, Appendices A–G."
     ],
     "jp": [
-     "① 1日の学習量設計",
-     "② 今日の正答率・次の復習",
-     "③ 30日完走の見込み",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "正規教材級ウェブリーダー 約274ページ (60画面) — 図解220点 · 保存チェックリスト60ボックス（345項目） · 計算・公式カード42点 · 要点カード61枚 · 表42点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+     "第1部 原理 — 忘却曲線、ライトナー箱1・3・7・14・30日、能動想起3秒、3言語を1画面に置く4つの装置、日英中の共通漢字語と偽の友、3言語の音（44音素・46仮名・4声）、カード4要素、頻度1,000〜2,000語、初心者の落とし穴12。",
+     "第2部 300単語30日 — 30日カレンダー（1日5分・週7日・復習日を内蔵）、8テーマ300単語地図、Day 1〜30 300単語3言語表（900語形）、復習日5種。",
+     "第3部 ルーティン・計算・記録 — 5分ルーティン7段階、わかった/わからなかった判定基準、学習量計算機3公式（完走・復習・時間）、正答率と次の復習間隔（90・75・50）、完走予定日、連続学習日、週間レビュー、チェックポイント。",
+     "第4・5部 習慣・活用・90日 — 自分のカード100枚、音読、例文作り、日常30秒×6場面、試験語彙（TOEIC・JLPT・HSK）、旅行・仕事の表現20、300→1,000、90日ロードマップ、誤答ノート、失敗10、12か月カレンダー、付録A〜G。"
     ],
     "cn": [
-     "① 每日學習量規劃",
-     "② 今天正確率與下次複習",
-     "③ 30天完成預測",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "正規教材級網頁閱讀器 約 274 頁 (60 畫面) — 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 表格 42 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G",
+     "第 1 部 原理 — 遺忘曲線、萊特納盒 1·3·7·14·30 天、主動回想 3 秒、三種語言同畫面的四個裝置、韓日中共同漢字詞與假朋友、三語的聲音（44 音素·46 假名·4 聲）、卡片 4 要素、頻率 1,000~2,000 詞、新手陷阱 12。",
+     "第 2 部 300 詞 30 天 — 30 天日曆（每天 5 分鐘·每週 7 天·內建複習日）、8 主題 300 詞地圖、Day 1~30 300 詞三語表（900 詞形）、5 種複習日。",
+     "第 3 部 流程·計算·記錄 — 5 分鐘流程 7 步、會了/不會判定標準、學習量計算機 3 公式（完成·複習·時間）、正確率與下次複習間隔（90·75·50）、完成預估日、連續學習日、每週檢視、檢查點。",
+     "第 4·5 部 習慣·應用·90 天 — 自己的卡 100 張、朗讀、造句、日常 30 秒×6 情境、考試詞彙（TOEIC·JLPT·HSK）、旅行·工作表達 20、300→1,000、90 天路線圖、錯題本、失誤 10、12 個月日曆、附錄 A~G。"
     ]
    },
    "price": {
@@ -19344,7 +19378,8 @@ window.STORE = {
     }
    },
    "facts": {
-    "tools": 4
+    "pages": 274,
+    "chapters": 40
    },
    "rawKw": {
     "kr": [
@@ -19377,10 +19412,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 60화면 (약 274쪽)",
+    "en": "Web reader, 60 screens (approx. 274 pages)",
+    "jp": "ウェブリーダー60画面（約274ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 274 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -19402,16 +19437,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "하루 10단어, 3개 언어를 한 화면에서, 간격 반복으로 5분 — 망각곡선·라이트너 상자 1·3·7·14·30일·능동 회상·한·일·중 공통 한자어·세 언어의 소리·카드 4요소·30일 캘린더·학습량 계산기 3공식·90일 로드맵을 60화면에 정리했습니다.",
+    "en": "Ten words a day, three languages on one card, five minutes with spaced repetition — the forgetting curve, Leitner boxes 1·3·7·14·30 days, active recall, shared characters, the sounds of three languages, the four card elements, a 30-day calendar, three study-load formulas and a 90-day roadmap, in 60 screens.",
+    "jp": "1日10単語、3言語を1画面に、間隔反復で5分 — 忘却曲線・ライトナー箱1・3・7・14・30日・能動想起・日英中の共通漢字語・3言語の音・カード4要素・30日カレンダー・学習量計算機3公式・90日ロードマップを60画面にまとめました。",
+    "cn": "每天 10 個詞、三種語言一張卡、間隔複習 5 分鐘 —— 遺忘曲線·萊特納盒 1·3·7·14·30 天·主動回想·韓日中共同漢字詞·三語的聲音·卡片 4 要素·30 天日曆·學習量計算機 3 公式·90 天路線圖，整理成 60 畫面。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "영어·일본어·중국어 단어를 한 번에 정리하려는 사람, 하루 10단어로 꾸준히 쌓고 싶은 사람, 시험 어휘(TOEIC·JLPT·HSK)의 출발선이 필요한 사람.",
+    "en": "Anyone who wants English, Japanese and Chinese words in one place, anyone building a steady ten-word habit, and anyone who needs a starting point for exam vocabulary (TOEIC · JLPT · HSK).",
+    "jp": "英語・日本語・中国語の単語をまとめて整理したい人、1日10単語で続けたい人、試験語彙（TOEIC・JLPT・HSK）の出発点が欲しい人。",
+    "cn": "想把英語·日語·中文單詞一次整理的人，想用每天 10 個詞穩定累積的人，需要考試詞彙（TOEIC·JLPT·HSK）起點的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -19431,28 +19466,48 @@ window.STORE = {
      "플래시카드 앱",
      "일본어 단어",
      "중국어 단어",
-     "매일 단어 10개"
+     "매일 단어 10개",
+     "약 274쪽 (60화면)",
+     "도표·도해 220개",
+     "체크리스트 60박스",
+     "실전 진단 100문항",
+     "핵심 규칙·숫자 60선"
     ],
     "en": [
      "flashcard app",
      "vocabulary spaced repetition",
      "learn japanese words",
      "chinese vocabulary",
-     "daily 10 words"
+     "daily 10 words",
+     "Approx. 274 pages (60 screens)",
+     "220 SVG figures",
+     "60 saved checklists",
+     "100-question practice check",
+     "60 key rules and numbers"
     ],
     "jp": [
      "英単語 暗記",
      "単語カード アプリ",
      "中国語 単語",
      "毎日 10単語",
-     "間隔反復"
+     "間隔反復",
+     "約274ページ (60画面)",
+     "図解220点",
+     "チェックリスト60",
+     "実戦診断100問",
+     "要点ルール・数値60選"
     ],
     "cn": [
      "背單詞",
      "閃卡記憶",
      "日語單詞",
      "英語單詞",
-     "每天10個單詞"
+     "每天10個單詞",
+     "約 274 頁 (60 畫面)",
+     "圖表·圖解 220 張",
+     "檢核表 60 盒",
+     "實戰診斷 100 題",
+     "核心規則·數字 60 選"
     ]
    },
    "seoTitle": {
@@ -19462,10 +19517,10 @@ window.STORE = {
     "cn": "每天10個單詞：英日漢閃卡工具包 | 背單詞 · 閃卡記憶"
    },
    "seoDesc": {
-    "kr": "하루 10단어, 3개 언어를 한 화면에서. 간격 반복으로 5분이면 끝납니다. — 영어 단어 암기 · 플래시카드 앱 · 일본어 단어. SoloBiz Tools.",
-    "en": "Ten words a day across three languages, spaced repetition built in, five minutes flat. — flashcard app · vocabulary spaced repetition · learn japanese words. SoloBiz Tools.",
-    "jp": "1日10単語、3言語を1画面で。間隔反復つきで5分で終わります。 — 英単語 暗記 · 単語カード アプリ · 中国語 単語. SoloBiz Tools.",
-    "cn": "每天10個詞、三種語言一頁搞定，內建間隔複習，5分鐘結束。 — 背單詞 · 閃卡記憶 · 日語單詞. SoloBiz Tools."
+    "kr": "약 274쪽 (60화면) · 도표·도해 220개 · 저장형 체크리스트 60박스(345항목) · 계산·공식 카드 42개 · 핵심 카드 61개 · 전체 목차 60링크 · 하루 10단어·3개 언어·5분·30일 300단어 — 간격 반복 1·3·7·14·30일·30일 캘린더·학습량 계산기 — 영어 단어 암기 · 플래시카드 앱 · 일본어 단어. SoloBiz Tools.",
+    "en": "Approx. 274 pages (60 screens) · 220 SVG figures · 60 saved checklists (345 items) · 42 calculator cards · 61 key cards · 60-link contents · Ten words a day, three languages, five minutes, 300 words in 30 days — spaced repetition 1·3·7·14·30 days, 30-day calendar, study-load calculator — flashcard app · vocabulary spaced repetition · learn japanese words. SoloBiz Tools.",
+    "jp": "約274ページ (60画面) · 図解220点 · 保存チェックリスト60ボックス（345項目） · 計算・公式カード42点 · 要点カード61枚 · 全体目次60リンク · 1日10単語・3言語・5分・30日で300単語 — 間隔反復1・3・7・14・30日・30日カレンダー・学習量計算機 — 英単語 暗記 · 単語カード アプリ · 中国語 単語. SoloBiz Tools.",
+    "cn": "約 274 頁 (60 畫面) · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 完整目錄 60 連結 · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 — 間隔複習 1·3·7·14·30 天·30 天日曆·學習量計算機 — 背單詞 · 閃卡記憶 · 日語單詞. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/multi-lang-flashcard-kr-card.webp",

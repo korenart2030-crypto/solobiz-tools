@@ -70,10 +70,38 @@ window.MONETIZE = {
        비어 있으면 그 책 주제의 실제 도구 제휴(쿠팡/아마존 검색 링크) 1개로 자동 대체된다.
      · 주제키는 아래 tools 의 주제키와 같다 (cert-realtor, home, money, exam, language, legal, …). */
   highTicket: {
-    business: [], money: [], finance: [], exam: [], language: [],
+    business: [], money: [], finance: [],
+    /* 2026-12-20 링크프라이스 승인 5종(클룩·마이리얼트립·숨고·인터넷교보문고·예스이십사) — 실제 숏링크(app.ac).
+       · lang = 노출 언어(ko/en/ja/zh). 실적 인정 국가·언어가 정해진 머천트(숨고·교보문고·예스24 = 한국/한국어 전용)는
+         반드시 lang:"ko" 만 둔다(100% 현지 언어 절대 규칙). 클룩은 글로벌 판본 숏링크를 언어별로 연결한다.
+       · paidEndCard 가 현재 페이지 언어(C.lang)의 항목만 골라 모두 보여 주고, 아래 affiliateDisclosure 대가성 문구를 붙인다. */
+    exam: [
+      { lang: "ko", label: "예스이십사", url: "http://app.ac/xjpvPUa03", store: "예스24", note: "도서·문화 쇼핑몰" },
+      { lang: "ko", label: "인터넷교보문고", url: "http://app.ac/IqDHCF273", store: "교보문고", note: "도서·문화 쇼핑몰" }
+    ],
+    language: [],
     realestate: [], legal: [], health: [], sleep: [], cooking: [], pet: [], kids: [],
-    travel: [], auto: [], home: [], focus: [], mind: [], tech: [],
+    travel: [
+      { lang: "ko", label: "클룩", url: "http://app.ac/YEwNIJS33", store: "Klook", note: "항공·액티비티·호텔 예약" },
+      { lang: "ko", label: "마이리얼트립", url: "http://app.ac/MqDHCm233", store: "MyRealTrip", note: "국내·해외 여행·투어 예약" },
+      { lang: "en", label: "Klook", url: "http://app.ac/jAVzMb553", store: "Klook", note: "Tours, activities and hotels" },
+      { lang: "ja", label: "Klook", url: "http://app.ac/hEwNPjS23", store: "Klook", note: "アクティビティ・ホテル・ツアー予約" },
+      { lang: "zh", label: "Klook", url: "http://app.ac/LEwNPbS73", store: "Klook", note: "當地行程·體驗·飯店預訂" }
+    ],
+    auto: [],
+    home: [
+      { lang: "ko", label: "숨고", url: "http://app.ac/xAVz63583", store: "숨고", note: "집수리·인테리어·생활 서비스 견적" }
+    ],
+    focus: [], mind: [], tech: [],
     default: []
+  },
+
+  /* ---------- 3c. 링크프라이스 제휴 대가성 문구 (언어별 · paidEndCard) ---------- */
+  affiliateDisclosure: {
+    ko: "이 포스팅은 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.",
+    en: "This page contains affiliate marketing; we earn a commission from qualifying purchases.",
+    ja: "このページはアフィリエイト広告を含み、適格な購入によりコミッションを受け取ります。",
+    zh: "本頁面包含聯盟行銷廣告，符合條件的購買將使我們獲得佣金。"
   },
 
   /* ---------- 4. 일본 현지 실무 툴 슬롯 ----------
