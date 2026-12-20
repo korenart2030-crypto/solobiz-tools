@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 274종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 276종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 274종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 276종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 274종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 276종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "274 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "276 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 274 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 276 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (274 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (276 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全274点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全276点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体274点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体276点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体274点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体276点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 274 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 276 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 274 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 276 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 274 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 276 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -26876,6 +26876,434 @@ window.STORE = {
     "big_jp": "assets/covers/cert-elec-kr-ko.webp",
     "cn": "assets/covers/cert-elec-kr-ko-card.webp",
     "big_cn": "assets/covers/cert-elec-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-pmp-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "PMP(프로젝트 관리 전문가) 2026 ECO 완전 정복 정식 교재 & 100문항 실전 모의고사 (영어판)",
+    "en": "PMP (Project Management Professional) 2026 ECO Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "PMP（プロジェクトマネジメント・プロフェッショナル）2026 ECO 完全攻略 正統テキスト＆100問実戦模擬試験（英語版）",
+    "cn": "PMP（專案管理師）2026 ECO 完整攻略 正統教材＆100 題實戰模擬考（英文版）"
+   },
+   "sub": {
+    "kr": "약 396쪽 (100화면) · PMP 2026 ECO 100화면 정식 교재 · PART 1 People(33%) · PART 2 Process(41%) · PART 3 Business Environment(26%) · PART 4 예측·애자일·하이브리드 시나리오 8개 · PART 5 EVM(획득가치관리) · PART 6 핵심 드릴 60선 · PART 7 100문항 실전 모의고사·해설 100 · 도표 327개 · 저장형 체크리스트 99박스(604항목) · 표 86개 · 계산 카드 31개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 396 pages (100 screens) · PMP 2026 ECO textbook (English edition) · Part 1 People (33%) · Part 2 Process (41%) · Part 3 Business Environment (26%) · Part 4 eight predictive vs agile vs hybrid scenarios · Part 5 Earned Value Management · Part 6 60 core drills · Part 7 100-question practice exam with 100 explanations · 327 SVG figures · 99 saved checklists (604 items) · 86 tables · 31 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 396 ページ (100 画面) · PMP 2026 ECO 正規教材（英語版）· 第1部 People（33%）· 第2部 Process（41%）· 第3部 Business Environment（26%）· 第4部 予測・アジャイル・ハイブリッド8シナリオ · 第5部 EVM · 第6部 核心ドリル60選 · 第7部 100問実戦模擬·解説100 · 図解327点 · 保存チェックリスト99ボックス(604項目) · 表86点 · 計算カード31点 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "cn": "約 396 頁 (100 畫面) · PMP 2026 ECO 正統教材（英文版）· 第1部 People（33%）· 第2部 Process（41%）· 第3部 Business Environment（26%）· 第4部 預測·敏捷·混合 8 情境 · 第5部 掙值管理 EVM · 第6部 核心練習 60 則 · 第7部 100 題實戰模擬·解析 100 · 圖解 327 張 · 儲存型檢核表 99 盒(604 項) · 表 86 個 · 計算卡 31 張 · 比較卡 20 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "PMP 2026 ECO는 People 33%·Process 41%·Business Environment 26%·26개 태스크와 180문항·240분, 예측·애자일·하이브리드 8개 시나리오와 EVM으로 시험을 봅니다 — 도표 327개와 60선·100제로 100화면에 정리한 정식 교재.",
+    "en": "The 2026 PMP exam is 180 questions in 240 minutes across People 33%, Process 41% and Business Environment 26% (26 tasks), mixing predictive, agile and hybrid ways of working — a 100-screen textbook with 327 diagrams, 60 core drills and 100 practice questions.",
+    "jp": "PMP 2026 ECO は People 33%・Process 41%・Business Environment 26%・26 タスク、180 問・240 分、予測・アジャイル・ハイブリッドの 8 シナリオと EVM で問います — 図解 327 点と 60 選・100 問で 100 画面に整理した正規教材。",
+    "cn": "PMP 2026 ECO 考 People 33%·Process 41%·Business Environment 26%·26 項任務，180 題·240 分鐘，混合預測·敏捷·混合 8 個情境與 EVM — 以 327 張圖解、60 則練習與 100 題實戰整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 396쪽 (100화면) — 도표 327개 · 저장 체크리스트 99박스(604항목) · 표 86개 · 계산 카드 31개 · 비교 카드 20개 · 핵심 카드 100개 · 시나리오 8개 · EVM · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 People(33%, 8태스크, p5~p24) — 공동 비전·갈등 해결·팀 리딩·역할과 RACI·이해관계자 참여·기대 정렬·지식 이전·커뮤니케이션·팀 빌딩·동기부여·협상·감성지능·코칭·애자일/하이브리드 팀 + 30개 규칙",
+     "PART 2 Process(41%, 10태스크, p25~p48) — 통합 계획·라이프사이클·범위와 WBS·가치 기반 전달·자원·조달·재무·품질과 품질 도구·일정(임계경로·압축·벨로시티)·상태 보고·종료·애자일/하이브리드 실행·변경 통제·리스크·트레이드오프 + 30개 규칙",
+     "PART 3 Business Environment(26%, 8태스크, p49~p54) + PART 4 예측·애자일·하이브리드 시나리오 8개(p55~p62) + PART 5 EVM(p63~p68) + PART 6 핵심 드릴 60선(C01~C60, p69~p78) + PART 7 100문항 실전 모의고사(Q01~Q100, p79~p88)·PART 8 해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/cert-pmp-en · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 396 pages (100 screens) — 327 SVG figures · 99 saved checklists (604 items) · 86 tables · 31 calculation cards · 20 comparison cards · 100 key cards · 8 predictive vs agile vs hybrid scenarios · Earned Value Management · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 People (33%, 8 tasks, p5–p24) — shared vision, conflict sources and modes, ground rules, leading the team, roles and RACI, stakeholder engagement and alignment, expectations and knowledge transfer, communication models and channels, team building, delegation, motivation, negotiation, emotional intelligence, mentoring and coaching, agile and hybrid teams, review with 30 rules",
+     "Part 2 Process (41%, 10 tasks, p25–p48) — integrated plan, life cycles, scope and WBS, requirements and backlog, value-based delivery, resources, procurement, finance, quality and quality tools, schedule (critical path, compression, velocity), status and reporting, closure, agile and hybrid delivery, change control, risk, integrated trade-offs, review with 30 rules",
+     "Part 3 Business Environment (26%, 8 tasks, p49–p54) + Part 4 eight scenarios (p55–p62) + Part 5 Earned Value Management (p63–p68) + Part 6 60 core drills C01–C60 (p69–p78) + Part 7 100-question practice exam Q01–Q100 (p79–p88) and Part 8 100 explanations A01–A100 (p89–p93) + Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/cert-pmp-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 396 ページ (100 画面) — 図解327点 · 保存チェックリスト99ボックス(604項目) · 表86点 · 計算カード31点 · 比較カード20枚 · 要点カード100点 · 8シナリオ · EVM · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G",
+     "第1部 People（33%, 8タスク, p5〜p24）— 共通ビジョン・利害対立・グランドルール・チームリーディング・役割とRACI・ステークホルダー・期待調整・知識移転・コミュニケーション・チームビルディング・動機付け・交渉・EQ・コーチング・アジャイル/ハイブリッドチーム ＋30ルール",
+     "第2部 Process（41%, 10タスク, p25〜p48）— 統合計画・ライフサイクル・スコープとWBS・価値ベースのデリバリー・資源・調達・財務・品質と品質ツール・スケジュール（クリティカルパス・短縮・ベロシティ）· 状況報告・クロージング・アジャイル/ハイブリッド実行・変更管理・リスク・トレードオフ ＋30ルール",
+     "第3部 Business Environment（26%, 8タスク, p49〜p54）＋ 第4部 予測・アジャイル・ハイブリッド8シナリオ(p55〜p62) ＋ 第5部 EVM(p63〜p68) ＋ 第6部 核心ドリル60選(C01〜C60, p69〜p78) ＋ 第7部 100問実戦模擬(Q01〜Q100, p79〜p88)·第8部 解説100(A01〜A100, p89〜p93) ＋ 付録A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/cert-pmp-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 396 頁 (100 畫面) — 圖解 327 張 · 儲存型檢核表 99 盒(604 項) · 表 86 個 · 計算卡 31 張 · 比較卡 20 張 · 重點卡 100 張 · 8 個情境 · EVM · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "第1部 People（33%, 8 項任務, p5~p24）— 共同願景・衝突來源與模式・基本規則・團隊領導・角色與 RACI・利害關係人參與・期望對齊・知識轉移・溝通模型・團隊建立・授權・激勵・談判・情緒智商・輔導・敏捷/混合團隊 ＋30 條規則",
+     "第2部 Process（41%, 10 項任務, p25~p48）— 整合計畫・生命週期・範圍與 WBS・需求與待辦清單・價值導向交付・資源・採購・財務・品質與品管工具・時程（要徑・壓縮・速度）・狀態報告・結案・敏捷/混合執行・變更控制・風險・整合取捨 ＋30 條規則",
+     "第3部 Business Environment（26%, 8 項任務, p49~p54）＋ 第4部 預測·敏捷·混合 8 情境(p55~p62) ＋ 第5部 EVM(p63~p68) ＋ 第6部 核心練習 60 則(C01~C60, p69~p78) ＋ 第7部 100 題實戰模擬(Q01~Q100, p79~p88)·第8部 解析 100(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/cert-pmp-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 396,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 396쪽)",
+    "en": "Web reader, 100 screens (approx. 396 pages)",
+    "jp": "ウェブリーダー100画面（約396ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 396 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "PMP",
+     "PMP 자격증",
+     "프로젝트 관리 전문가",
+     "PMBOK",
+     "PMI"
+    ],
+    "en": [
+     "PMP exam",
+     "Project Management Professional",
+     "PMP practice test",
+     "PMBOK"
+    ],
+    "jp": [
+     "PMP",
+     "プロジェクトマネジメント",
+     "PMBOK"
+    ],
+    "cn": [
+     "PMP",
+     "專案管理師",
+     "PMBOK"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "PMP 2026 ECO의 People 33%·Process 41%·Business Environment 26% 26개 태스크를 100화면에 담고, 도표 327개 · 저장형 체크리스트 99박스(604항목) · 표 86개 · 계산 카드 31개 · 비교 카드 20개 · 핵심 카드 100개 · 시나리오 8개 · EVM · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The PMP 2026 ECO in 100 screens: People 33%, Process 41%, Business Environment 26%, 26 tasks, 8 predictive vs agile vs hybrid scenarios, Earned Value Management, 60 core drills, 327 figures, 99 saved checklists (604 items), 86 tables, 31 calculation cards, 20 comparison cards, 100 key cards, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "PMP 2026 ECO の People 33%・Process 41%・Business Environment 26%・26 タスクを 100 画面に。図解 327 点、保存チェックリスト 99 ボックス（604 項目）、表 86 点、計算カード 31 点、比較カード 20 枚、要点カード 100 点、8 シナリオ、EVM、核心ドリル 60 選、実戦 100 問·解説 100、付録 A〜G で整理。",
+    "cn": "將 PMP 2026 ECO 的 People 33%·Process 41%·Business Environment 26%·26 項任務收錄於 100 畫面：圖解 327 張、儲存型檢核表 99 盒（604 項）、表 86 個、計算卡 31 張、比較卡 20 張、重點卡 100 張、8 個情境、EVM、核心練習 60 則、實戰 100 題·解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2026년 개정 PMP 시험을 준비하며 People·Process·Business Environment 세 영역을 한 권으로 정리하고, EVM 계산과 100문항 실전 모의고사로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2026 PMP exam who want all three domains, 26 tasks and the EVM arithmetic organised screen by screen, finished with 60 drills and 100 practice questions.",
+    "jp": "2026 年改訂 PMP 試験に向けて 3 領域・26 タスク・EVM を一冊で整理し、60 選と実戦 100 問で総仕上げをしたい受験生。",
+    "cn": "準備 2026 年改版 PMP 考試、想以一冊整理三大領域·26 項任務與 EVM，並以 60 則練習與 100 題實戰模擬考總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "PMP 2026 ECO",
+     "약 396쪽 (100화면)",
+     "도표 327개",
+     "EVM 완전 정복",
+     "핵심 드릴 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "PMP 2026 ECO",
+     "Approx. 396 pages (100 screens)",
+     "327 SVG figures",
+     "Earned Value Management",
+     "60 core drills",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "PMP 2026 ECO",
+     "約 396 ページ (100 画面)",
+     "図解 327 点",
+     "EVM 完全攻略",
+     "核心ドリル 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "PMP 2026 ECO",
+     "約 396 頁 (100 畫面)",
+     "圖解 327 張",
+     "掙值管理 EVM",
+     "核心練習 60 則",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "PMP 2026 ECO 완전 정복 정식 교재 & 100문항 실전 모의고사（영어판）",
+    "en": "PMP (Project Management Professional) 2026 ECO Complete Mastery Textbook & 100-Question Practice Exam",
+    "jp": "PMP（プロジェクトマネジメント・プロフェッショナル）2026 ECO 完全攻略 正統テキスト＆100問実戦模擬試験（英語版）| 100画面 · 図解327点 · 60選 · 実戦100問",
+    "cn": "PMP（專案管理師）2026 ECO 完整攻略 正統教材＆100 題實戰模擬考（英文版）"
+   },
+   "seoDesc": {
+    "kr": "약 396쪽 (100화면) · 도표 327개 · 저장 체크리스트 99박스(604항목) · 시나리오 8개 · EVM · 핵심 드릴 60선 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
+    "en": "Approx. 396 pages (100 screens) · 327 SVG figures · 99 saved checklists (604 items) · 8 predictive vs agile vs hybrid scenarios · Earned Value Management · 60 core drills · 100 practice questions with 100 full explanations · Appendices A–G · US$4.99.",
+    "jp": "約 396 ページ (100 画面) · 図解327点 · 保存チェックリスト99ボックス(604項目) · 8シナリオ · EVM · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G · US$4.99.",
+    "cn": "約 396 頁 (100 畫面) · 圖解 327 張 · 儲存型檢核表 99 盒（604 項） · 8 個情境 · EVM · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-pmp-en-en-card.webp",
+    "big_kr": "assets/covers/cert-pmp-en-en.webp",
+    "en": "assets/covers/cert-pmp-en-en-card.webp",
+    "big_en": "assets/covers/cert-pmp-en-en.webp",
+    "jp": "assets/covers/cert-pmp-en-en-card.webp",
+    "big_jp": "assets/covers/cert-pmp-en-en.webp",
+    "cn": "assets/covers/cert-pmp-en-en-card.webp",
+    "big_cn": "assets/covers/cert-pmp-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "toeic-900-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 新制多益 TOEIC 900 金色證書 듣기·읽기 완전공략 정식 교재＆실전 모의 100문항 (번체중국어판)",
+    "en": "2027 Taiwan New TOEIC 900 Golden Certificate — Listening & Reading Complete Textbook & 100 Practice Questions (Traditional Chinese edition)",
+    "jp": "2027 台湾・新制 TOEIC 900 金色証書 リスニング・リーディング完全攻略 正統教材＆実戦模擬100題（繁体字中国語版）",
+    "cn": "新制多益 TOEIC 900 金色證書 聽力·閱讀完全攻略正統教材＆實戰模擬100題"
+   },
+   "sub": {
+    "kr": "약 384쪽 (100화면) · 2027 新制多益 TOEIC 900 金色證書 정식 교재 · PART 1 照片描述·PART 2 應答問題·PART 3 簡短對話·PART 4 簡短獨白·PART 5 句子填空·PART 6 段落填空·PART 7 閱讀理解 · 商務核心句型과搭配詞 60選 · 實戰模擬 100題·해설 100 · 도표 302개 · 저장형 체크리스트 99박스(516항목) · 표 81개 · 계산 카드 10개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 384 pages (100 screens) · 2027 New TOEIC 900 Golden Certificate textbook (Traditional Chinese edition) · Part 1 Photographs · Part 2 Question-Response · Part 3 Short Conversations · Part 4 Short Talks · Part 5 Sentence Completion · Part 6 Text Completion · Part 7 Reading Comprehension · 60 high-frequency business sentence patterns · 100 practice questions with 100 explanations · 302 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 384 ページ (100 画面) · 2027 新制 TOEIC 900 金色証書 正規教材（繁体字中国語版）· Part 1 写真描写 · Part 2 応答問題 · Part 3 会話問題 · Part 4 説明文問題 · Part 5 文法力 · Part 6 長文穴埋め · Part 7 読解 · 頻出ビジネス表現 60 選 · 実戦模擬 100 題·解説 100 · 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 表 81 点 · 計算カード 10 点 · 比較カード 20 枚 · 要点カード 100 点 · 付録 A〜G",
+    "cn": "約 384 頁 (100 畫面) · 2027 新制多益 TOEIC 900 金色證書 聽力·閱讀正統教材 · Part 1 照片描述 · Part 2 應答問題 · Part 3 簡短對話 · Part 4 簡短獨白 · Part 5 句子填空 · Part 6 段落填空 · Part 7 閱讀理解 · 高頻商務核心句型與搭配詞 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒(516 項) · 表格 81 個 · 計算卡 10 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "新制 TOEIC 900은 聽力 45분·閱讀 75분, 990점 만점에 860점 이상이 金色證書 — Part 1~7 題型 해설과 商務 60選·實戰 100題로 100화면에 정리한 정식 교재.",
+    "en": "New TOEIC 900 is 45 minutes of listening and 75 minutes of reading out of 990, with 860+ for the gold certificate — a 100-screen textbook covering Parts 1–7, 60 business patterns and 100 practice questions.",
+    "jp": "新制 TOEIC 900 は リスニング 45 分・リーディング 75 分、990 点満点で 860 点以上が金色証書 — Part 1〜7 の解説と頻出ビジネス表現 60 選・実戦 100 題で 100 画面に整理した正規教材。",
+    "cn": "新制多益 TOEIC 900 是聽力 45 分鐘、閱讀 75 分鐘，滿分 990 分、860 分以上為金色證書 — 以 Part 1~7 題型解析、商務 60 選與實戰 100 題整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 384쪽 (100화면) — 도표 302개 · 저장 체크리스트 99박스(516항목) · 표 81개 · 계산 카드 10개 · 비교 카드 20개 · 핵심 카드 100개 · 고빈도 비즈니스 핵심 패턴 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "聽力 Part 1~4 (p6~p42) — 照片描述(6題)·應答問題(25題)·簡短對話(39題)·簡短獨白(30題)",
+     "閱讀 Part 5~7 (p43~p68) — 句子填空(30題)·段落填空(16題·4篇)·閱讀理解(54題: 單篇10·雙篇2조·三篇3조)",
+     "商務核心句型與搭配詞 60選(C01~C60, p69~p78) + 實戰模擬 100題(Q01~Q100, p79~p88)·100題詳解(A01~A100, p89~p93) + 附錄A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/toeic-900-zh · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 384 pages (100 screens) — 302 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · 60 high-frequency business patterns · 100 practice questions with 100 explanations · Appendices A–G",
+     "Listening Part 1–4 (p6–p42) — Photographs (6 questions), Question-Response (25), Short Conversations (39), Short Talks (30)",
+     "Reading Part 5–7 (p43–p68) — Sentence Completion (30 questions), Text Completion (16 questions, 4 passages), Reading Comprehension (54 questions: single, double and triple passages)",
+     "60 high-frequency business sentence patterns and collocations (C01–C60, p69–p78) + 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/toeic-900-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 384 ページ (100 画面) — 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 表 81 点 · 計算カード 10 点 · 比較カード 20 枚 · 要点カード 100 点 · 頻出ビジネス表現 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
+     "リスニング Part 1〜4（p6〜p42）— 写真描写（6 問）· 応答問題（25 問）· 会話問題（39 問）· 説明文問題（30 問）",
+     "リーディング Part 5〜7（p43〜p68）— 短文穴埋め（30 問）· 長文穴埋め（16 問・4 篇）· 読解（54 問：単篇・複篇・三篇）",
+     "頻出ビジネス表現 60 選(C01〜C60, p69〜p78) ＋ 実戦模擬 100 題(Q01〜Q100, p79〜p88)·100 題解説(A01〜A100, p89〜p93) ＋ 付録 A〜G(p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/toeic-900-zh · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 384 頁 (100 畫面) — 圖解 302 張 · 儲存型檢核表 99 盒(516 項) · 表格 81 個 · 計算卡 10 張 · 比較卡 20 張 · 核心卡 100 張 · 高頻商務核心句型與搭配詞 60 選 · 實戰模擬 100 題＋100 題詳解 · 附錄 A~G",
+     "聽力 Part 1~4（p6~p42）— Part 1 照片描述（6 題）· Part 2 應答問題（25 題）· Part 3 簡短對話（39 題）· Part 4 簡短獨白（30 題）",
+     "閱讀 Part 5~7（p43~p68）— Part 5 句子填空（30 題）· Part 6 段落填空（16 題·4 篇）· Part 7 閱讀理解（54 題：單篇·雙篇·三篇）",
+     "高頻商務核心句型與搭配詞 60 選(C01~C60, p69~p78) ＋ 實戰模擬 100 題(Q01~Q100, p79~p88)·100 題詳解(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/toeic-900-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 384,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 384쪽)",
+    "en": "Web reader, 100 screens (approx. 384 pages)",
+    "jp": "ウェブリーダー100画面（約384ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 384 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "多益 900",
+     "TOEIC 900",
+     "金色證書",
+     "新制多益",
+     "TOEIC"
+    ],
+    "en": [
+     "TOEIC 900",
+     "New TOEIC",
+     "TOEIC practice test"
+    ],
+    "jp": [
+     "TOEIC 900",
+     "新制 TOEIC",
+     "多益"
+    ],
+    "cn": [
+     "多益 900",
+     "TOEIC 900",
+     "金色證書",
+     "新制多益"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "新制 TOEIC 900 聽力·閱讀 Part 1~7을 100화면에 담고, 도표 302개 · 저장형 체크리스트 99박스(516항목) · 표 81개 · 계산 카드 10개 · 비교 카드 20개 · 핵심 카드 100개 · 商務核心句型 60選 · 實戰模擬 100題·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "New TOEIC 900 Listening & Reading Parts 1–7 in 100 screens: 302 figures, 99 saved checklists (516 items), 81 tables, 10 calculation cards, 20 comparison cards, 100 key cards, 60 high-frequency business patterns, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "新制 TOEIC 900 の Part 1〜7 を 100 画面に。図解 302 点、保存チェックリスト 99 ボックス（516 項目）、表 81 点、計算カード 10 点、比較カード 20 枚、要点カード 100 点、頻出ビジネス表現 60 選、実戦 100 問·解説 100、付録 A〜G で整理。",
+    "cn": "將新制多益 TOEIC 900 聽力·閱讀 Part 1~7 收錄於 100 畫面：圖解 302 張、儲存型檢核表 99 盒（516 項）、表 81 個、計算卡 10 張、比較卡 20 張、核心卡 100 張、商務核心句型 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "新制 TOEIC 900·金色證書를 목표로 Part 1~7 題型을 한 권으로 정리하고, 商務 60選과 100題 실전 모의고사로 마무리 점검을 하려는 臺灣 수험생.",
+    "en": "Taiwan candidates aiming for the New TOEIC 900 gold certificate who want Parts 1–7 in one volume, finished with 60 business patterns and 100 practice questions.",
+    "jp": "新制 TOEIC 900・金色証書を目指し、Part 1〜7 の全題型を一冊で整理して 60 選・実戦 100 題で総仕上げをしたい台湾の受験生。",
+    "cn": "以新制多益 TOEIC 900 金色證書為目標，想以一冊整理 Part 1~7 題型，並以商務 60 選與 100 題實戰模擬考總複習的臺灣考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "TOEIC 900 金色證書",
+     "약 384쪽 (100 畫面)",
+     "圖解 302 張",
+     "商務核心句型 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "TOEIC 900",
+     "Approx. 384 pages (100 screens)",
+     "302 SVG figures",
+     "60 business patterns",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "TOEIC 900 金色証書",
+     "約 384 ページ (100 画面)",
+     "図解 302 点",
+     "頻出ビジネス表現 60 選",
+     "実戦 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "TOEIC 900 金色證書",
+     "約 384 頁 (100 畫面)",
+     "圖解 302 張",
+     "商務核心句型 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 新制多益 TOEIC 900 金色證書 聽力·閱讀完全攻略（번체중국어판）",
+    "en": "New TOEIC 900 Golden Certificate — Listening & Reading Complete Textbook & 100 Practice Questions (Traditional Chinese edition)",
+    "jp": "新制 TOEIC 900 金色証書 リスニング・リーディング完全攻略 正統教材＆実戦模擬100題（繁体字中国語版）",
+    "cn": "新制多益 TOEIC 900 金色證書 聽力·閱讀完全攻略正統教材＆實戰模擬100題 | 100 畫面 · 圖解 302 張 · 商務 60 選 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 384쪽 (100 畫面) · Part 1~7 題型全解 · 商務核心句型 60選 · 實戰模擬 100題＋100題詳解 · 圖解 302張 · 儲存型檢核表 99盒(516項) · 附錄 A~G · US$4.99.",
+    "en": "Approx. 384 pages (100 screens) · Parts 1–7 · 60 business patterns · 100 practice questions with 100 explanations · 302 SVG figures · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
+    "jp": "約 384 ページ (100 画面) · Part 1〜7 · 頻出ビジネス表現 60 選 · 実戦 100 題·解説 100 · 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 付録 A〜G · US$4.99.",
+    "cn": "約 384 頁 (100 畫面) · Part 1~7 題型全解 · 高頻商務核心句型 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/toeic-900-zh-zh-card.webp",
+    "big_kr": "assets/covers/toeic-900-zh-zh.webp",
+    "en": "assets/covers/toeic-900-zh-zh-card.webp",
+    "big_en": "assets/covers/toeic-900-zh-zh.webp",
+    "jp": "assets/covers/toeic-900-zh-zh-card.webp",
+    "big_jp": "assets/covers/toeic-900-zh-zh.webp",
+    "cn": "assets/covers/toeic-900-zh-zh-card.webp",
+    "big_cn": "assets/covers/toeic-900-zh-zh.webp"
    },
    "previews": {
     "kr": [],

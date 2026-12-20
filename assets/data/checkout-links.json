@@ -2438,6 +2438,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "cert-pmp-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "toeic-900-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4503,6 +4521,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/cert-elec-kr.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "cert-pmp-en": {
+   "slug": "cert-pmp-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/cert-pmp-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "toeic-900-zh": {
+   "slug": "toeic-900-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/toeic-900-zh.html",
+   "price": "US$4.99",
    "in_store": true
   }
  }
