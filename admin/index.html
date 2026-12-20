@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2636">
+<title>KORENART 관리자 통계 대시보드</title>
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0C2636; --navy2:#10324A; --teal:#1B6B67; --gold:#B8822C; --orange:#C2410C;
+  --paper:#F4F1EA; --card:#FFFFFF; --ink:#14232B; --ink2:#33454F; --muted:#6B6659;
+  --line:#E2DCCE; --soft:#F7F4EC; --ok:#15803D; --bad:#B91C1C; --blue:#1D4ED8;
+  --shadow:0 2px 10px rgba(12,38,54,.07), 0 10px 28px rgba(12,38,54,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+a{color:var(--teal)}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+[hidden]{display:none !important}
+
+/* ── 헤더 ── */
+.topbar{background:var(--navy);color:#F5F1E6;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:58px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.02em;font-size:17px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--gold);display:inline-block}
+.brand small{font-weight:700;font-size:11.5px;color:#B9D3D2;background:rgba(255,255,255,.1);padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+.topbar .spacer{flex:1 1 auto}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.who{font-size:12.5px;color:#BFD2D6;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{background:rgba(255,255,255,.12);color:#F5F1E6;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+
+/* ── 로그인 ── */
+.login-wrap{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.login-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:30px 26px 26px}
+.login-card .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--navy);letter-spacing:.02em}
+.login-card .logo i{width:14px;height:14px;border-radius:4px;background:var(--gold);display:inline-block}
+.login-card h1{font-size:17px;margin:14px 0 4px}
+.login-card p.sub{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+.field{margin:0 0 12px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.field input{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;background:#FDFCF8;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,103,.14)}
+.login-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--navy);color:#FFF8E7;font-weight:900;font-size:15.5px;cursor:pointer;margin-top:4px}
+.login-btn:hover{background:var(--navy2)}
+.login-btn:disabled{opacity:.6;cursor:wait}
+.login-err{min-height:20px;margin:10px 0 0;color:var(--bad);font-size:13px;font-weight:700}
+.login-note{margin:14px 0 0;font-size:12px;color:var(--muted)}
+
+/* ── 대시보드 ── */
+main.dash{padding:18px 0 46px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
+.ranges{display:flex;gap:6px;flex-wrap:wrap;background:#E9E4D8;padding:4px;border-radius:12px}
+.range-btn{border:none;background:transparent;color:var(--ink2);padding:8px 13px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.range-btn:hover{background:rgba(255,255,255,.55)}
+.range-btn.on{background:var(--navy);color:#FFF8E7;box-shadow:0 2px 8px rgba(12,38,54,.25)}
+.updated{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right}
+.updated b{color:var(--ink2)}
+.err-banner{background:#FEF2F2;border:1.5px solid #FCA5A5;color:#991B1B;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;margin:0 0 14px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px 13px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.kpi.tone-money::before{background:var(--gold)}
+.kpi.tone-ad::before{background:var(--orange)}
+.kpi.tone-click::before{background:var(--blue)}
+.kpi.tone-time::before{background:#7C3AED}
+.kpi-l{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-v{font-size:clamp(21px,2.4vw,29px);font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.18;margin:4px 0 3px;word-break:keep-all;overflow-wrap:anywhere}
+.kpi-v small{font-size:.55em;font-weight:800;color:var(--muted)}
+.kpi-s{font-size:12px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.kpi-s b{color:var(--ink2)}
+
+/* 패널 */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 16px;margin:0 0 14px;min-width:0}
+.panel h2{font-size:16px;margin:0 0 4px;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 small{font-size:12px;font-weight:600;color:var(--muted)}
+.panel .hint{font-size:12px;color:var(--muted);margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0}
+.grid2 > .panel{margin:0}
+
+/* 차트 */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink2);margin:2px 0 6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:#E7E1D4;stroke-width:1}
+.chart .axis{fill:#7A7466;font-size:11.5px;font-weight:600}
+.chart .empty{fill:#9A9484;font-size:14px;font-weight:700}
+.chart-scroll{overflow-x:auto;max-width:100%}
+
+/* 퍼널 */
+.fn-row{margin:0 0 10px}
+.fn-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;margin-bottom:4px;flex-wrap:wrap}
+.fn-label{font-weight:800;color:var(--ink)}
+.fn-val{font-weight:900;color:var(--navy);white-space:nowrap}
+.fn-val small{font-weight:700;color:var(--muted);font-size:11.5px}
+.fn-track{height:14px;border-radius:8px;background:#EFEADD;overflow:hidden}
+.fn-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#1B6B67,#2E8F86);transition:width .4s}
+.fn-row:nth-child(2) .fn-track i{background:linear-gradient(90deg,#1E6B7A,#3E9CB0)}
+.fn-row:nth-child(3) .fn-track i{background:linear-gradient(90deg,#B8822C,#D9A451)}
+.fn-row:nth-child(4) .fn-track i{background:linear-gradient(90deg,#C2601C,#E08A3C)}
+.fn-row:nth-child(5) .fn-track i{background:linear-gradient(90deg,#9A3412,#C2410C)}
+.fn-extra{margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--soft);border:1px dashed var(--line);font-size:12.5px;color:var(--ink2);line-height:1.7}
+.fn-extra b{color:var(--navy)}
+
+/* 비중 */
+.bd-block{margin:0 0 14px}
+.bd-block:last-child{margin-bottom:0}
+.bd-title{font-size:12.5px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+.bd-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 6px;font-size:13px}
+.bd-name{font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-track{height:11px;background:#EFEADD;border-radius:7px;overflow:hidden}
+.bd-track i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#10324A,#2B7A8C)}
+.bd-val{font-weight:800;color:var(--navy);white-space:nowrap;font-size:12.5px}
+.bd-val small{color:var(--muted);font-weight:600}
+
+/* 표 */
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+table.tbl th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:800;padding:8px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap;letter-spacing:.01em}
+table.tbl td{padding:9px 8px;border-bottom:1px solid #EEE9DD;vertical-align:middle}
+table.tbl td.num, table.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.ref-row{cursor:pointer}
+tr.ref-row:hover td{background:#FAF7F0}
+tr.ref-row:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.chev{display:inline-block;width:14px;color:var(--teal);font-weight:900}
+.arrow{color:var(--teal);font-weight:900;text-align:center;width:26px}
+.cnt-badge{display:inline-block;font-size:11px;font-weight:800;color:#5B5548;background:#EFEADD;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+tr.ref-detail td{background:#FBF9F3;padding:0 8px 10px 30px;border-bottom:1px solid #E6E0D2}
+.ref-links{display:flex;flex-direction:column;gap:6px;padding:9px 0 4px}
+.ref-link{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border:1px solid #E8E2D4;border-radius:9px;background:#fff;min-width:0}
+.ref-link a{font-size:12.5px;font-weight:700;color:var(--blue);word-break:break-all;text-decoration:none;line-height:1.4}
+.ref-link a:hover{text-decoration:underline}
+.ref-link .no-url{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ref-meta{font-size:11.5px;color:var(--muted);font-weight:600}
+.pg-title{font-weight:800;color:var(--ink);word-break:keep-all}
+.pg-path{display:block;font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:1px}
+.pg-path a{color:var(--blue);text-decoration:none}
+.pg-path a:hover{text-decoration:underline}
+.empty-box{padding:22px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+
+/* 채널 허브 */
+.ch-sub{font-size:13px;font-weight:900;color:var(--navy);margin:14px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-sub:first-child{margin-top:0}
+.ch-sub small{font-weight:600;color:var(--muted);font-size:12px}
+.yt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.ch-card{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#FDFCF8;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ch-card.yt{background:linear-gradient(180deg,#FFFDF7,#F8F4E9);border-color:#E4D9BF}
+.ch-flag{font-size:12px;font-weight:800;color:var(--muted)}
+.ch-name{font-size:13.5px;font-weight:900;color:var(--navy);line-height:1.3;word-break:keep-all}
+.ch-link{font-size:12px;font-weight:700;word-break:break-all;text-decoration:none;color:var(--blue);line-height:1.35}
+.ch-link:hover{text-decoration:underline}
+.ch-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:3px}
+.ch-stat{background:#fff;border:1px solid #ECE6D9;border-radius:8px;padding:5px 5px 4px;text-align:center;min-width:0}
+.ch-stat b{display:block;font-size:13.5px;color:var(--navy);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-stat span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.ch-note{font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+.ch-date{font-size:11px;color:#8A8476;font-weight:700}
+.ch-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.ch-head-row .meta{font-size:12px;color:var(--muted);font-weight:700}
+.foot{margin-top:20px;text-align:center;font-size:11.5px;color:#8A8476;line-height:1.7}
+
+/* 반응형 */
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .yt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:14.5px}
+  .wrap{padding:0 12px}
+  .topbar .wrap{min-height:50px;gap:8px}
+  .brand{font-size:15.5px}
+  .who{display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:11px 11px 10px;border-radius:13px}
+  .kpi-v{font-size:20px}
+  .panel{padding:14px 12px 12px;border-radius:14px}
+  .ranges{width:100%;justify-content:space-between}
+  .range-btn{padding:8px 9px;font-size:12.5px;flex:1 1 auto;text-align:center}
+  .updated{margin-left:0;width:100%;text-align:left}
+  .yt-grid{grid-template-columns:minmax(0,1fr)}
+  .ch-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .bd-row{grid-template-columns:68px minmax(0,1fr) auto;font-size:12.5px}
+  .login-card{padding:24px 18px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>KORENART <small>ADMIN</small></div>
+    <div class="spacer"></div>
+    <div class="top-actions" id="topActions" hidden>
+      <span class="who" id="who"></span>
+      <button type="button" class="tbtn" id="refreshBtn">↻ 새로고침</button>
+      <button type="button" class="tbtn" id="logoutBtn">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<!-- 로그인 -->
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="logo"><i></i>KORENART ADMIN</div>
+    <h1>관리자 통계 대시보드</h1>
+    <p class="sub">korenart.kr 자체 정밀 트래커 · 유입·광고 유효타·전환 통계</p>
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="loginEmail">아이디 (이메일)</label>
+        <input id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" value="korenart2030@gmail.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">비밀번호</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-btn" id="loginBtn">로그인</button>
+      <p class="login-err" id="loginErr" role="alert"></p>
+    </form>
+    <p class="login-note">이 페이지는 검색엔진에 노출되지 않습니다(noindex). 로그인 세션은 이 브라우저에 12시간 동안 저장됩니다.</p>
+  </div>
+</section>
+
+<!-- 대시보드 -->
+<main id="dashView" class="dash" hidden>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="ranges" id="rangeBar" role="tablist" aria-label="기간 필터"></div>
+      <div class="updated" id="updatedAt"></div>
+    </div>
+    <div class="err-banner" id="errBanner" hidden></div>
+
+    <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+
+    <section class="panel">
+      <h2>일별 추이 <small>조회수 · 광고 유효 노출 · 클릭</small></h2>
+      <div class="legend" id="legendDaily"></div>
+      <div class="chart-scroll" id="chartDaily"></div>
+    </section>
+
+    <section class="panel">
+      <h2>시간대별 추이 <small>0~23시 (KST) · 조회수 · 광고 유효 노출 · 클릭</small></h2>
+      <div class="legend" id="legendHourly"></div>
+      <div class="chart-scroll" id="chartHourly"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>단계별 전환 퍼널</h2>
+        <p class="hint">방문 → 무료 열람 → 30% 클리프 도달 → 이메일 등록/열람권 → 구매/제휴 클릭 (세션 기준)</p>
+        <div id="funnel"></div>
+      </section>
+      <section class="panel">
+        <h2>기기 · 국가(언어) 비중</h2>
+        <p class="hint">페이지뷰 기준</p>
+        <div id="breakdown"></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:14px">
+      <h2>유입 사이트별 통계 <small>행을 누르면 실제 유입 링크가 펼쳐집니다 · 링크 클릭 시 새 창으로 열림</small></h2>
+      <div id="referrers"></div>
+    </section>
+
+    <section class="panel">
+      <h2>책 · 페이지별 성과 <small>조회수 · 평균 체류 · 이탈 지점 · 클릭 · 판매 클릭</small></h2>
+      <div id="pages"></div>
+    </section>
+
+    <section class="panel">
+      <h2>채널 허브 <small>유튜브 4개국 &amp; 외부 계정 메인 링크 · 매일 1회 집계 스냅샷</small></h2>
+      <div id="channels"></div>
+    </section>
+
+    <div class="foot" id="foot"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://korenart-reviews-api.korenart2030.workers.dev";
+  var TOKEN_KEY = "korenart_admin_token_v1", EMAIL_KEY = "korenart_admin_email_v1", RANGE_KEY = "korenart_admin_range_v1";
+  var RANGES = [
+    { k: "today", l: "오늘" }, { k: "yesterday", l: "어제" }, { k: "7d", l: "최근 7일" }, { k: "30d", l: "최근 30일" }, { k: "all", l: "전체" }
+  ];
+  var SERIES_COLORS = ["#1B6B67", "#B8822C", "#C2410C"];
+  var state = {
+    range: (function () { try { return localStorage.getItem(RANGE_KEY) || "today"; } catch (e) { return "today"; } })(),
+    token: (function () { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } })(),
+    email: (function () { try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } })(),
+    data: null, loading: false
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtNum(n) {
+    n = Number(n) || 0;
+    return n.toLocaleString("ko-KR");
+  }
+  function fmtShort(n) {
+    n = Number(n) || 0;
+    if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+    if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "만";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "천";
+    return String(Math.round(n));
+  }
+  function fmtKrw(n) { return "₩" + fmtNum(Math.round(Number(n) || 0)); }
+  function fmtDur(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    if (sec < 60) return sec + "초";
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m < 60) return m + "분 " + (s < 10 ? "0" : "") + s + "초";
+    var h = Math.floor(m / 60); m = m % 60;
+    return h + "시간 " + (m < 10 ? "0" : "") + m + "분";
+  }
+  function pctStr(n) { n = Number(n) || 0; return (Math.round(n * 10) / 10) + "%"; }
+
+  /* ── API ── */
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "Content-Type": "application/json" };
+    if (state.token && !opts.noAuth) headers["Authorization"] = "Bearer " + state.token;
+    return fetch(API + path, {
+      method: opts.method || "GET", headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined, cache: "no-store", credentials: "omit"
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (j) {
+        if (!res.ok || !j || j.ok === false) {
+          var msg = (j && j.error && j.error.message) || ("요청 실패 (HTTP " + res.status + ")");
+          var err = new Error(msg); err.status = res.status; throw err;
+        }
+        return j;
+      });
+    });
+  }
+
+  /* ── 로그인 화면 ── */
+  function showLogin(msg) {
+    $("loginView").hidden = false;
+    $("dashView").hidden = true;
+    $("topActions").hidden = true;
+    $("loginErr").textContent = msg || "";
+    setTimeout(function () { try { $("loginPassword").focus(); } catch (e) {} }, 60);
+  }
+  function showDash() {
+    $("loginView").hidden = true;
+    $("dashView").hidden = false;
+    $("topActions").hidden = false;
+    $("who").textContent = state.email || "korenart2030@gmail.com";
+  }
+  function logoutLocal(msg) {
+    state.token = ""; state.email = "";
+    try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(EMAIL_KEY); } catch (e) {}
+    showLogin(msg || "");
+  }
+
+  $("loginForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var btn = $("loginBtn"); var errEl = $("loginErr");
+    var email = $("loginEmail").value.trim(); var pw = $("loginPassword").value;
+    if (!email || !pw) { errEl.textContent = "아이디와 비밀번호를 입력해 주세요."; return; }
+    btn.disabled = true; errEl.textContent = "";
+    api("/api/admin/login", { method: "POST", noAuth: true, body: { email: email, password: pw } })
+      .then(function (j) {
+        state.token = j.token; state.email = j.email || email;
+        try { localStorage.setItem(TOKEN_KEY, state.token); localStorage.setItem(EMAIL_KEY, state.email); } catch (e) {}
+        $("loginPassword").value = "";
+        showDash();
+        return loadStats();
+      })
+      .catch(function (e) {
+        errEl.textContent = (e && e.status === 401) ? "아이디 또는 비밀번호가 올바르지 않습니다." : ("로그인 실패: " + (e && e.message ? e.message : e));
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
+  $("logoutBtn").addEventListener("click", function () { logoutLocal(""); });
+  $("refreshBtn").addEventListener("click", function () { loadStats(true); });
+
+  /* ── 기간 필터 ── */
+  function renderRangeBar() {
+    $("rangeBar").innerHTML = RANGES.map(function (r) {
+      return '<button type="button" class="range-btn' + (r.k === state.range ? " on" : "") + '" data-range="' + r.k + '" role="tab" aria-selected="' + (r.k === state.range) + '">' + esc(r.l) + "</button>";
+    }).join("");
+  }
+  $("rangeBar").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".range-btn") : null;
+    if (!b) return;
+    var r = b.getAttribute("data-range");
+    if (!r || r === state.range) return;
+    state.range = r;
+    try { localStorage.setItem(RANGE_KEY, r); } catch (e) {}
+    renderRangeBar();
+    loadStats();
+  });
+
+  function setError(msg) {
+    var el = $("errBanner");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+
+  function loadStats(force) {
+    if (state.loading && !force) return Promise.resolve();
+    state.loading = true;
+    setError("");
+    $("updatedAt").innerHTML = "통계 불러오는 중…";
+    return api("/api/admin/stats?range=" + encodeURIComponent(state.range))
+      .then(function (d) {
+        state.data = d;
+        renderAll(d);
+      })
+      .catch(function (e) {
+        if (e && e.status === 401) { logoutLocal("세션이 만료되었습니다. 다시 로그인해 주세요."); return; }
+        $("updatedAt").textContent = "";
+        setError("통계를 불러오지 못했습니다: " + (e && e.message ? e.message : e));
+      })
+      .then(function () { state.loading = false; });
+  }
+
+  /* ── 공통 조각 ── */
+  function kpiCard(label, valueHtml, subHtml, tone) {
+    return '<div class="kpi' + (tone ? " " + tone : "") + '"><div class="kpi-l">' + esc(label) + '</div><div class="kpi-v">' + valueHtml + '</div><div class="kpi-s">' + subHtml + "</div></div>";
+  }
+  function niceMax(v) {
+    if (v <= 4) return 4;
+    var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var n = v / p, mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return Math.ceil(mult * p);
+  }
+  function svgLineChart(points, opts) {
+    var W = 840, H = 250, ml = 50, mr = 16, mt = 16, mb = 34;
+    var iw = W - ml - mr, ih = H - mt - mb;
+    var max = 0;
+    points.forEach(function (p) { p.values.forEach(function (v) { if (v > max) max = v; }); });
+    var ymax = niceMax(max || 1);
+    var n = points.length;
+    if (!n) return '<div class="empty-box">' + esc(opts.empty || "아직 데이터가 없습니다") + "</div>";
+    function X(i) { return n <= 1 ? ml + iw / 2 : ml + (i * iw) / (n - 1); }
+    function Y(v) { return mt + ih - (v / ymax) * ih; }
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opts.title) + '">';
+    for (var g = 0; g <= 4; g++) {
+      var gv = (ymax * g) / 4, gy = Y(gv);
+      s += '<line class="grid" x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '"/>';
+      s += '<text class="axis" x="' + (ml - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + esc(fmtShort(gv)) + "</text>";
+    }
+    for (var i = 0; i < n; i++) {
+      var lab = points[i].short !== undefined ? points[i].short : points[i].label;
+      if (!lab) continue;
+      if (points[i].short !== undefined && n > 8 && i !== 0 && i !== n - 1 && i % (opts.every || 1) !== 0) continue;
+      if (points[i].short === undefined && n > 12 && i !== 0 && i !== n - 1 && i % Math.ceil(n / 8) !== 0) continue;
+      if (n > 12 && points[i].short === undefined && i === n - 1) continue;
+      s += '<text class="axis" x="' + X(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(lab) + "</text>";
+    }
+    opts.series.forEach(function (se, si) {
+      var pts = points.map(function (p, idx) { return X(idx).toFixed(1) + "," + Y(p.values[si]).toFixed(1); }).join(" ");
+      s += '<polyline fill="none" stroke="' + se.color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="' + pts + '"/>';
+      points.forEach(function (p, idx) {
+        var r = n > 18 ? 2.2 : (n > 8 ? 3 : 3.8);
+        s += '<circle cx="' + X(idx).toFixed(1) + '" cy="' + Y(p.values[si]).toFixed(1) + '" r="' + r + '" fill="' + se.color + '"><title>' + esc(p.label + " · " + se.name + " " + fmtNum(p.values[si])) + "</title></circle>";
+      });
+    });
+    if (max === 0) s += '<text class="empty" x="' + (ml + iw / 2) + '" y="' + (mt + ih / 2) + '" text-anchor="middle">' + esc(opts.empty || "아직 데이터가 없습니다") + "</text>";
+    s += "</svg>";
+    return s;
+  }
+  function legendHtml(series) {
+    return series.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + "</span>"; }).join("");
+  }
+  function fillDaily(daily, from, to) {
+    if (!from || !to) return daily || [];
+    var map = {}; (daily || []).forEach(function (d) { map[d.day] = d; });
+    var out = [], cur = new Date(from + "T00:00:00Z"), end = new Date(to + "T00:00:00Z"), guard = 0;
+    while (cur <= end && guard < 400) {
+      var ds = cur.toISOString().slice(0, 10);
+      out.push(map[ds] || { day: ds, pv: 0, visitors: 0, ad_render: 0, ad_viewable: 0, clicks: 0 });
+      cur.setUTCDate(cur.getUTCDate() + 1); guard++;
+    }
+    return out;
+  }
+
+  /* ── 렌더 ── */
+  function renderAll(d) {
+    renderRangeBar();
+    var rangeLabel = (RANGES.filter(function (r) { return r.k === d.range; })[0] || { l: d.range }).l;
+    $("updatedAt").innerHTML = "기간 <b>" + esc(rangeLabel) + "</b> (" + esc(d.date_from || "전체") + (d.date_to && d.date_to !== d.date_from ? " ~ " + esc(d.date_to) : "") + ") · 갱신 " + esc((d.generated_at || "").replace("T", " ").slice(0, 16)) + " UTC · KST 기준";
+    renderKpis(d);
+    renderCharts(d);
+    renderFunnel(d);
+    renderBreakdown(d);
+    renderReferrers(d);
+    renderPages(d);
+    renderChannels(d);
+    $("foot").innerHTML = "korenart.kr 자체 정밀 트래커 · API " + esc(API) + " · 기간 집계 기준 Asia/Seoul(KST)";
+  }
+
+  function renderKpis(d) {
+    var k = d.kpi || {}, ex = d.extras || {};
+    var html = "";
+    html += kpiCard("총 매출 (구매 클릭 환산)", fmtKrw(k.revenue_krw || 0), "구매 전환 클릭 <b>" + fmtNum(k.buy_clicks || 0) + "</b>건 기준 추정", "tone-money");
+    html += kpiCard("판매 전환 클릭", fmtNum(k.buy_clicks || 0), "제휴 클릭 <b>" + fmtNum(k.affiliate_clicks || 0) + "</b>건", "tone-money");
+    html += kpiCard("총 조회수 · 방문자", fmtNum(k.page_views || 0), "방문자(세션) <b>" + fmtNum(k.visitors || 0) + "</b>명", "tone-time");
+    html += kpiCard("광고 노출 · 유효 노출", fmtNum(k.ad_viewable || 0), "노출 <b>" + fmtNum(k.ad_render || 0) + "</b> · 유효율 <b>" + pctStr(k.viewable_rate || 0) + "</b> (유효타 " + fmtNum(k.ad_viewable || 0) + ")", "tone-ad");
+    html += kpiCard("총 클릭 수", fmtNum(k.total_clicks || 0), "CTA <b>" + fmtNum(k.cta_clicks || 0) + "</b> · 광고 <b>" + fmtNum(k.ad_clicks || 0) + "</b>", "tone-click");
+    html += kpiCard("평균 체류시간", esc(fmtDur(k.avg_stay_sec || 0)), "최대 스크롤 도달률 평균 <b>" + pctStr(k.avg_max_pct || 0) + "</b>", "tone-time");
+    html += kpiCard("평균 이탈 지점", pctStr(k.avg_exit_pct || k.avg_max_pct || 0), "리더 평균 이탈 화면 <b>" + (Math.round((k.avg_exit_screen || 0) * 10) / 10) + "화면</b>", "tone-ad");
+    html += kpiCard("회원가입 · 열람권", fmtNum(ex.members_joined || 0), "열람권 사용 <b>" + fmtNum(ex.redeems || 0) + "</b> · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b> · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>", "tone-click");
+    $("kpis").innerHTML = html;
+  }
+
+  function renderCharts(d) {
+    var series = [
+      { name: "조회수", color: SERIES_COLORS[0] },
+      { name: "광고 유효 노출", color: SERIES_COLORS[1] },
+      { name: "클릭", color: SERIES_COLORS[2] }
+    ];
+    $("legendDaily").innerHTML = legendHtml(series);
+    $("legendHourly").innerHTML = legendHtml(series);
+    var daily = fillDaily((d.series && d.series.daily) || [], d.date_from, d.date_to);
+    var ptsDaily = daily.map(function (x) {
+      return { label: x.day, short: String(x.day || "").slice(5), values: [x.pv || 0, x.ad_viewable || 0, x.clicks || 0] };
+    });
+    $("chartDaily").innerHTML = svgLineChart(ptsDaily, { title: "일별 추이", series: series, empty: "이 기간에는 아직 기록이 없습니다" });
+    var hourly = (d.series && d.series.hourly) || [];
+    var ptsHour = hourly.map(function (x) {
+      return { label: x.hour + "시", short: (x.hour % 3 === 0) ? (x.hour + "시") : "", values: [x.pv || 0, x.ad_viewable || 0, x.clicks || 0] };
+    });
+    $("chartHourly").innerHTML = svgLineChart(ptsHour, { title: "시간대별 추이 (KST)", series: series, every: 3, empty: "이 기간에는 아직 기록이 없습니다" });
+  }
+
+  function renderFunnel(d) {
+    var f = d.funnel || [], top = f.length ? (f[0].count || 0) : 0;
+    var html = "";
+    f.forEach(function (step, i) {
+      var c = Number(step.count) || 0;
+      var pct = top > 0 ? Math.round((c / top) * 1000) / 10 : 0;
+      var rel = i > 0 && f[i - 1].count > 0 ? " · 이전 단계 대비 " + (Math.round((c / f[i - 1].count) * 1000) / 10) + "%" : "";
+      var w = top > 0 ? Math.max(c > 0 ? 2 : 0, (c / top) * 100) : 0;
+      html += '<div class="fn-row"><div class="fn-head"><span class="fn-label">' + esc(step.label) + '</span><span class="fn-val">' + fmtNum(c) + '명 <small>' + pct + "%" + rel + '</small></span></div><div class="fn-track"><i style="width:' + w.toFixed(1) + '%"></i></div></div>';
+    });
+    var ex = d.extras || {};
+    html += '<div class="fn-extra">실제 집계 — 회원가입 <b>' + fmtNum(ex.members_joined || 0) + "</b>명 · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b>건 · 열람권 사용 <b>" + fmtNum(ex.redeems || 0) + "</b>건 · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>건</div>";
+    $("funnel").innerHTML = html;
+  }
+
+  function renderBreakdown(d) {
+    var devLabels = { mobile: "모바일", pc: "PC" };
+    var langLabels = { ko: "한국어 (KO)", en: "English (EN)", ja: "日本語 (JA)", zh: "繁體中文 (ZH)" };
+    var html = '<div class="bd-block"><div class="bd-title">기기별</div>';
+    var devs = d.devices || [];
+    if (!devs.length) html += '<div class="empty-box">기록 없음</div>';
+    devs.forEach(function (x) {
+      var name = devLabels[x.device] || (x.device === "unknown" || !x.device ? "기타" : x.device);
+      html += '<div class="bd-row"><span class="bd-name">' + esc(name) + '</span><span class="bd-track"><i style="width:' + Math.max(0, Math.min(100, Number(x.pct) || 0)) + '%"></i></span><span class="bd-val">' + pctStr(x.pct) + ' <small>· ' + fmtNum(x.views) + "뷰</small></span></div>";
+    });
+    html += '</div><div class="bd-block"><div class="bd-title">국가·언어별</div>';
+    var langs = d.langs || [];
+    if (!langs.length) html += '<div class="empty-box">기록 없음</div>';
+    langs.forEach(function (x) {
+      var name = langLabels[x.lang] || (x.lang || "기타");
+      html += '<div class="bd-row"><span class="bd-name">' + esc(name) + '</span><span class="bd-track"><i style="width:' + Math.max(0, Math.min(100, Number(x.pct) || 0)) + '%"></i></span><span class="bd-val">' + pctStr(x.pct) + ' <small>· ' + fmtNum(x.views) + "뷰</small></span></div>";
+    });
+    html += "</div>";
+    $("breakdown").innerHTML = html;
+  }
+
+  function renderReferrers(d) {
+    var rows = d.referrers || [];
+    if (!rows.length) { $("referrers").innerHTML = '<div class="empty-box">이 기간에는 유입 기록이 없습니다.</div>'; return; }
+    var html = '<div class="table-wrap"><table class="tbl"><thead><tr><th>유입 사이트</th><th class="num">유입(세션)</th><th class="num">조회수</th><th class="num">클릭</th><th class="num">판매 클릭</th><th class="num">평균 체류</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      html += '<tr class="ref-row" data-ref="' + i + '" tabindex="0" role="button" aria-expanded="false">' +
+        '<td><span class="chev">▸</span> <b>' + esc(r.site) + "</b>" + ((r.urls && r.urls.length) ? ' <span class="cnt-badge">' + r.urls.length + "개 링크</span>" : "") + "</td>" +
+        '<td class="num">' + fmtNum(r.sessions) + '</td><td class="num">' + fmtNum(r.pv) + '</td><td class="num">' + fmtNum(r.clicks) + '</td><td class="num">' + fmtNum(r.buy_clicks) + '</td><td class="num">' + fmtDur(r.avg_stay_sec) + '</td><td class="arrow">＋</td></tr>';
+      html += '<tr class="ref-detail" id="ref-detail-' + i + '" hidden><td colspan="7"><div class="ref-links">';
+      var urls = r.urls || [];
+      if (!urls.length) urls = [{ url: "", host: "", pv: 0, sessions: 0, clicks: 0 }];
+      urls.forEach(function (u) {
+        var ok = /^https?:\/\//i.test(u.url || "");
+        var title = ok ? u.url : "직접 유입 · 레퍼러 없음 (주소창 입력 · 북마크 · 앱 내 이동)";
+        html += '<div class="ref-link">' +
+          (ok ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + "</a>" : '<span class="no-url">' + esc(title) + "</span>") +
+          '<span class="ref-meta">조회 ' + fmtNum(u.pv) + " · 세션 " + fmtNum(u.sessions) + " · 클릭 " + fmtNum(u.clicks) + " · 평균 체류 " + fmtDur(u.avg_stay_sec) + "</span></div>";
+      });
+      html += "</div></td></tr>";
+    });
+    html += "</tbody></table></div>";
+    var box = $("referrers");
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".ref-row"), function (tr) {
+      function toggle() {
+        var i = tr.getAttribute("data-ref");
+        var det = document.getElementById("ref-detail-" + i);
+        if (!det) return;
+        var open = det.hidden;
+        det.hidden = !open;
+        tr.setAttribute("aria-expanded", open ? "true" : "false");
+        var chev = tr.querySelector(".chev"); if (chev) chev.textContent = open ? "▾" : "▸";
+        var arr = tr.querySelector(".arrow"); if (arr) arr.textContent = open ? "－" : "＋";
+      }
+      tr.addEventListener("click", toggle);
+      tr.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); toggle(); }
+      });
+    });
+  }
+
+  function renderPages(d) {
+    var rows = d.pages || [];
+    if (!rows.length) { $("pages").innerHTML = '<div class="empty-box">이 기간에는 페이지 기록이 없습니다.</div>'; return; }
+    var html = '<div class="table-wrap"><table class="tbl"><thead><tr><th>책 · 페이지</th><th class="num">조회수</th><th class="num">평균 체류</th><th class="num">이탈 지점</th><th class="num">클릭</th><th class="num">판매 클릭</th></tr></thead><tbody>';
+    rows.forEach(function (p) {
+      var title = p.title || p.path || "(제목 없음)";
+      var exitTxt;
+      if (p.screen_total > 0 && p.avg_exit_screen > 0) {
+        exitTxt = (Math.round(p.avg_exit_screen * 10) / 10) + " / " + p.screen_total + "화면 (" + Math.round((p.avg_exit_screen / p.screen_total) * 100) + "%)";
+      } else {
+        exitTxt = pctStr(p.avg_max_pct || 0) + " 스크롤";
+      }
+      html += "<tr>" +
+        '<td><span class="pg-title">' + esc(title) + '</span><span class="pg-path"><a href="https://korenart.kr' + esc(p.path || "/") + '" target="_blank" rel="noopener noreferrer">' + esc(p.path || "") + "</a>" + (p.book_slug ? " · " + esc(p.book_slug) : "") + "</span></td>" +
+        '<td class="num">' + fmtNum(p.pv) + "</td>" +
+        '<td class="num">' + fmtDur(p.avg_stay_sec) + "</td>" +
+        '<td class="num">' + esc(exitTxt) + "</td>" +
+        '<td class="num">' + fmtNum(p.clicks) + "</td>" +
+        '<td class="num">' + fmtNum(p.buy_clicks) + (p.affiliate_clicks ? ' <small style="color:var(--muted)">+' + fmtNum(p.affiliate_clicks) + "제휴</small>" : "") + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    $("pages").innerHTML = html;
+  }
+
+  var REGION_INFO = {
+    ko: { flag: "🇰🇷", name: "한국어 (KO)" },
+    en: { flag: "🇺🇸", name: "English (EN)" },
+    ja: { flag: "🇯🇵", name: "日本語 (JA)" },
+    zh: { flag: "🇹🇼", name: "繁體中文 (ZH)" }
+  };
+  var PLATFORM_ORDER = ["littly", "note", "pinterest", "x", "facebook", "bluesky", "ameba", "medium", "hashnode", "substack", "zenn", "devto", "gumroad", "payhip", "creem", "whop", "pocketsflow", "kofi", "bmac", "patreon", "booth", "upaper", "kmong", "marpple", "googleplay", "amazon", "itchio", "dlsite", "polar"];
+  function latestChannels(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (c) {
+      var key = c.platform + "|" + (c.region || "") + "|" + c.url;
+      if (seen[key]) return;
+      seen[key] = 1; out.push(c);
+    });
+    return out;
+  }
+  function chStat(val, label) {
+    return '<div class="ch-stat"><b>' + esc(val) + "</b><span>" + esc(label) + "</span></div>";
+  }
+  function renderChannels(d) {
+    var list = latestChannels(d.channels || []);
+    if (!list.length) { $("channels").innerHTML = '<div class="empty-box">채널 스냅샷이 아직 없습니다. POST /api/admin/channel-snapshot 으로 기록할 수 있습니다.</div>'; return; }
+    var maxDate = "";
+    list.forEach(function (c) { if (c.snapshot_date > maxDate) maxDate = c.snapshot_date; });
+    var yt = list.filter(function (c) { return c.platform === "youtube"; });
+    yt.sort(function (a, b) { var o = { ko: 0, en: 1, ja: 2, zh: 3 }; return (o[a.region] === undefined ? 9 : o[a.region]) - (o[b.region] === undefined ? 9 : o[b.region]); });
+    var others = list.filter(function (c) { return c.platform !== "youtube"; });
+    others.sort(function (a, b) {
+      var ia = PLATFORM_ORDER.indexOf(a.platform), ib = PLATFORM_ORDER.indexOf(b.platform);
+      if (ia < 0) ia = 999; if (ib < 0) ib = 999;
+      return ia - ib;
+    });
+    var html = '<div class="ch-head-row"><span class="ch-sub" style="margin:0">📺 유튜브 4개국 채널</span><span class="meta">최신 스냅샷 ' + esc(maxDate) + " · 매일 1회 집계</span></div>";
+    html += '<div class="yt-grid">';
+    yt.forEach(function (c) {
+      var ri = REGION_INFO[c.region] || { flag: "🌐", name: c.region || "YouTube" };
+      html += '<div class="ch-card yt">' +
+        '<div class="ch-flag">' + ri.flag + " " + esc(ri.name) + "</div>" +
+        '<div class="ch-name">' + esc(c.label || ("YouTube " + (c.region || ""))) + "</div>" +
+        '<a class="ch-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
+        '<div class="ch-stats">' + chStat(fmtNum(c.total_views), "총 조회수") + chStat(fmtNum(c.subscribers), "구독자") + chStat(fmtNum(c.content_count), "영상") + "</div>" +
+        '<div class="ch-note">' + esc(c.metric_note || "") + "</div>" +
+        '<div class="ch-date">집계일 ' + esc(c.snapshot_date || "") + "</div></div>";
+    });
+    html += "</div>";
+    html += '<div class="ch-head-row" style="margin-top:16px"><span class="ch-sub" style="margin:0">🌐 외부 플랫폼 계정 메인 링크</span><span class="meta">' + others.length + "곳 · 클릭 시 새 창으로 열림</span></div>";
+    html += '<div class="ch-grid">';
+    others.forEach(function (c) {
+      var hasViews = c.platform === "youtube" || ["littly", "note", "gumroad", "payhip"].indexOf(c.platform) >= 0;
+      html += '<div class="ch-card">' +
+        '<div class="ch-name">' + esc(c.label || c.platform) + "</div>" +
+        '<a class="ch-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
+        '<div class="ch-stats">' + chStat(c.total_views ? fmtNum(c.total_views) : "—", "조회·방문") + chStat(c.subscribers ? fmtNum(c.subscribers) : "—", "구독·팔로워") + chStat(c.content_count ? fmtNum(c.content_count) : "—", "콘텐츠") + "</div>" +
+        '<div class="ch-note">' + esc(c.metric_note || "") + "</div>" +
+        '<div class="ch-date">집계일 ' + esc(c.snapshot_date || "") + "</div></div>";
+    });
+    html += "</div>";
+    $("channels").innerHTML = html;
+  }
+
+  /* ── 시작 ── */
+  renderRangeBar();
+  if (state.token) {
+    api("/api/admin/me").then(function (j) {
+      state.email = j.email || state.email; showDash(); return loadStats();
+    }).catch(function (e) {
+      if (e && e.status === 401) logoutLocal(""); else { showDash(); loadStats(); }
+    });
+  } else {
+    showLogin("");
+  }
+})();
+</script>
+</body>
+</html>
