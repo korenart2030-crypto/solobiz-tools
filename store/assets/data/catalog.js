@@ -8089,45 +8089,45 @@ window.STORE = {
     "cn": "穩住血糖峰值的餐桌、運動與數值流程"
    },
    "sub": {
-    "kr": "총 59쪽 · 당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계",
-    "en": "59 pages · Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management",
-    "jp": "全59ページ · 糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計",
-    "cn": "共59頁 · 從糖尿病前期到治療中的人，12周改變數字的23個設計"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management",
+    "jp": "正式教材級 全60画面（計62画面） · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計"
    },
    "hook": {
-    "kr": "혈당 관리는 참는 일이 아니라 설계하는 일이다. 이 책은 그 설계를 23개의 장에 나눠 담았다.",
-    "en": "Glucose management is not endurance. It is design. This book splits that design into twenty-three chapters.",
-    "jp": "血糖管理は我慢する仕事ではなく設計する仕事だ。この本はその設計を23の章に分けて収めた。",
-    "cn": "血糖管理不是忍耐的工作，而是設計的工作。這本書把這個設計分成23章。"
+    "kr": "혈당 관리는 참는 일이 아니라 설계하는 일이다. 그 설계는 식탁·움직임·잠·약 네 기둥 위에 서고, 이 책은 그 네 기둥을 60화면에 담았다.",
+    "en": "Glucose management is not endurance. It is design — four pillars of the table, movement, sleep and medicine. This book lays those pillars out in 60 screens.",
+    "jp": "血糖管理は我慢する仕事ではなく設計する仕事だ。その設計は食卓・運動・睡眠・薬の四本柱に立つ。この本はその四本柱を60画面に収めた。",
+    "cn": "血糖管理不是忍耐的工作，而是設計的工作。這個設計立在餐桌、運動、睡眠、藥物四根柱子上。這本書把這四根柱子放進 60 個畫面。"
    },
    "inside": {
     "kr": [
-     "같은 밥, 다른 혈당 — 음식이 아니라 순서와 양과 속도. 이 부의 다섯 장은 오늘 점심에 바로 적용할 수 있는 식탁의 설계다. 새로운 재료를 사지 않고도 봉우리는 낮아진다.",
+     "같은 밥, 다른 혈당 — 음식이 아니라 순서와 양과 속도. 이 부의 열 화면은 오늘 점심에 바로 적용할 수 있는 식탁의 설계다. 새로운 재료를 사지 않고도 봉우리는 낮아진다.",
      "숫자를 읽는 법 — 당화혈색소, 공복혈당, 식후혈당, 연속혈당측정기, 그리고 검진표에서 놓치기 쉬운 지표. 숫자를 두려워하지 않으려면 어떤 숫자가 무엇을 말하는지 알아야 한다.",
-     "움직임이 혈당을 먹는다 — 식후 10분 걷기, 근육이라는 저수지, 앉아 있는 시간, 고강도 운동의 역설, 그리고 운동을 하루에 끼워 넣는 방법. 이 부의 다섯 장이 가장 값싸다.",
+     "움직임이 혈당을 먹는다 — 식후 10분 걷기, 근육이라는 저수지, 앉아 있는 시간, 고강도 운동의 역설, 그리고 운동을 하루에 끼워 넣는 방법. 이 부의 화면이 가장 값싸다.",
      "잠·스트레스·병원 — 수면과 코르티솔, 약과 보충제, 진료실에서 물어야 할 세 가지, 그리고 12주 루틴. 이 부는 나머지 세 부를 오래 유지하게 만드는 바닥이다.",
-     "흔들리는 날, 그리고 3개월 뒤 — 여행·출장·명절, 가족의 식탁, 3개월마다 다시 보는 표. 혈당 관리는 한 번의 성공이 아니라 순환이다. 이 부의 세 장이 그 순환을 만든다."
+     "흔들리는 날, 그리고 3개월 뒤 — 여행·출장·명절, 가족의 식탁, 3개월마다 다시 보는 표. 혈당 관리는 한 번의 성공이 아니라 순환이다. 이 부의 화면이 그 순환을 만든다."
     ],
     "en": [
-     "Same rice, different curve — Not the food but the order, the amount and the speed. These five chapters are table design you can apply at today's lunch, with no new groceries bought.",
+     "Same rice, different curve — Not the food but the order, the amount and the speed. These ten screens are table design you can apply at today's lunch, with no new groceries bought.",
      "Reading the numbers — HbA1c, fasting and post-meal glucose, continuous monitoring, and the markers a report hides. You cannot stop fearing numbers until you know what each one is answering.",
      "Movement eats glucose — Ten minutes after eating, the muscle reservoir, the hours you sit, the paradox of hard training, and how to attach movement to a day that has no room. The cheapest part of the book.",
      "Sleep, stress and the clinic — Sleep and cortisol, medication and supplements, three questions for the consulting room, and the twelve-week routine. This part is the floor that holds the other three.",
-     "Unsteady days, and three months later — Travel, holidays, the family table, and the table you reopen every three months. Management is a loop, not a finish line. These three chapters build the loop."
+     "Unsteady days, and three months later — Travel, holidays, the family table, and the table you reopen every three months. Management is a loop, not a finish line. These screens build the loop."
     ],
     "jp": [
-     "同じご飯、違う血糖 — 食べ物ではなく、順番と量と速さ。この部の五章は今日の昼にすぐ当てはめられる食卓の設計だ。新しい食材を買わなくても山は低くなる。",
+     "同じご飯、違う血糖 — 食べ物ではなく、順番と量と速さ。この部の十画面は今日の昼にすぐ当てはめられる食卓の設計だ。新しい食材を買わなくても山は低くなる。",
      "数値を読む法 — HbA1c、空腹時血糖、食後血糖、CGM、そして健診票で見落としやすい指標。数値を恐れないためには、どの数字が何を語るのかを知る必要がある。",
-     "動きが血糖を食べる — 食後10分の散歩、筋肉という貯水池、座っている時間、高強度運動の逆説、そして運動を一日に差し込む方法。この部の五章が最も安い。",
+     "動きが血糖を食べる — 食後10分の散歩、筋肉という貯水池、座っている時間、高強度運動の逆説、そして運動を一日に差し込む方法。この部の画面が最も安い。",
      "睡眠・ストレス・病院 — 睡眠とコルチゾール、薬とサプリ、診察室で聞くべき三つ、そして12週ルーティン。この部は残り三部を長く保たせる床になる。",
-     "揺れる日、そして三か月後 — 旅行・出張・祝日、家族の食卓、三か月ごとに見直す表。血糖管理は一度の成功ではなく循環だ。この部の三章がその循環をつくる。"
+     "揺れる日、そして三か月後 — 旅行・出張・祝日、家族の食卓、三か月ごとに見直す表。血糖管理は一度の成功ではなく循環だ。この部の画面がその循環をつくる。"
     ],
     "cn": [
-     "同樣的飯，不同的血糖 — 不是食物，而是順序、分量和速度。這一部的五章，是今天中午就能套用的餐桌設計。不必買新食材，峰值也會降下來。",
+     "同樣的飯，不同的血糖 — 不是食物，而是順序、分量和速度。這一部的十個畫面，是今天中午就能套用的餐桌設計。不必買新食材，峰值也會降下來。",
      "讀懂數字的方法 — 糖化血紅蛋白、空腹血糖、餐後血糖、動態血糖監測，以及體檢單上容易漏掉的指標。要做到不怕數字，就得知道哪個數字在說什麼。",
-     "活動在吃掉血糖 — 餐後走10分鐘、肌肉這個蓄水池、坐著的時間、高強度運動的悖論，以及把運動插進一天的方法。這一部的五章最便宜。",
+     "活動在吃掉血糖 — 餐後走10分鐘、肌肉這個蓄水池、坐著的時間、高強度運動的悖論，以及把運動插進一天的方法。這一部的畫面最便宜。",
      "睡眠、壓力、醫院 — 睡眠與皮質醇、藥與保健品、在診室該問的三件事，還有12周流程。這一部是讓前三部長期撐住的地板。",
-     "會搖晃的日子，以及三個月後 — 旅行、出差、節日，家人的餐桌，每三個月重看一次的表格。血糖管理不是一次成功，而是迴圈。這一部的三章造出那個迴圈。"
+     "會搖晃的日子，以及三個月後 — 旅行、出差、節日，家人的餐桌，每三個月重看一次的表格。血糖管理不是一次成功，而是迴圈。這一部的畫面造出那個迴圈。"
     ]
    },
    "price": {
@@ -8271,10 +8271,10 @@ window.STORE = {
     "cn": "穩住血糖峰值的餐桌、運動與數值流程 | 糖尿病前期 · 餐後血糖"
    },
    "seoDesc": {
-    "kr": "당뇨 전단계부터 관리 중인 사람까지, 12주 동안 숫자를 바꾸는 23가지 설계 — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
-    "en": "Twenty-three designs that change your numbers in twelve weeks — from prediabetes to daily management — blood sugar · prediabetes · glucose spike. SoloBiz Tools.",
-    "jp": "糖尿病前段階から治療中の人まで、12週間で数字を変える23の設計 — 血糖値 · 糖尿病前段階 · 食後血糖. SoloBiz Tools.",
-    "cn": "從糖尿病前期到治療中的人，12周改變數字的23個設計 — 血糖 · 糖尿病前期 · 餐後血糖. SoloBiz Tools."
+    "kr": "당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
+    "en": "A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management. Full 60-screen textbook edition (62 screens in all) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood sugar · prediabetes · glucose spike. SoloBiz Tools.",
+    "jp": "糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血糖値 · 糖尿病前段階 · 食後血糖. SoloBiz Tools.",
+    "cn": "從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血糖 · 糖尿病前期 · 餐後血糖. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-diabetes-kr-card.webp",
@@ -8826,10 +8826,10 @@ window.STORE = {
     "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計"
    },
    "sub": {
-    "kr": "총 39쪽 · 근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
-    "en": "39 pages · Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time",
-    "jp": "全39ページ · 筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
-    "cn": "共39頁 · 肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time",
+    "jp": "正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書"
    },
    "hook": {
     "kr": "노화는 멈출 수 없지만 속도는 바뀐다. 이 책은 그 속도를 만드는 네 가지를 다룬다.",
@@ -8839,29 +8839,29 @@ window.STORE = {
    },
    "inside": {
     "kr": [
-     "근육이 나이를 늦춘다 — 서른 이후 근육, 단백질 분배, 스쿼트와 악력, 균형과 낙상, 앉았다 일어서기. 이 부의 다섯 장이 가장 먼저다.",
-     "혈당이 나이를 만든다 — 근육은 혈당의 그릇이다. 식후 걷기, 운동 순서, 밤 혈당, 대사 지표. 당뇨가 없어도 봐야 할 다섯 장.",
+     "근육이 나이를 늦춘다 — 서른 이후 근육, 단백질 분배, 스쿼트와 악력, 균형과 낙상, 앉았다 일어서기. 이 부의 다섯 화면이 가장 먼저다.",
+     "혈당이 나이를 만든다 — 근육은 혈당의 그릇이다. 식후 걷기, 운동 순서, 밤 혈당, 대사 지표. 당뇨가 없어도 봐야 할 다섯 화면.",
      "잠이 회복을 만든다 — 7시간, 빛과 온도, 코골이와 무호흡, 20분 낮잠, 카페인 컷오프. 잠은 노화 관리의 첫 항목이다.",
      "염증이 나이를 태운다 — 만성 염증, 지중해식 식탁, 잇몸과 치아, 사회적 연결, 12주 루틴. 눈에 보이지 않는 불꽃을 다룬다.",
      "10년을 만드는 습관 — 낙상 예방 환경, 검진 주기와 근육 측정, 10년 그래프. 한 번의 성공이 아니라 마흔 번의 12주."
     ],
     "en": [
      "Muscle slows the clock — Muscle after thirty, protein distribution, squats and grip, balance and falls, the sitting-rising test. This part comes first.",
-     "Glucose sets the pace — Muscle is the glucose tank. Post-meal walking, exercise order, night glucose, metabolic markers. Five chapters that matter without a diabetes diagnosis.",
+     "Glucose sets the pace — Muscle is the glucose tank. Post-meal walking, exercise order, night glucose, metabolic markers. Five screens that matter without a diabetes diagnosis.",
      "Sleep builds recovery — Seven hours, light and temperature, snoring and apnea, a twenty-minute nap, the caffeine cutoff. Sleep is the first item in ageing management.",
      "Inflammation burns the years — Chronic inflammation, the Mediterranean table, gums and teeth, social connection, the twelve-week routine. The flame you cannot see.",
      "The habits that make ten years — A house that prevents falls, test intervals and muscle measurement, the ten-year graph. Not one success but forty twelve-week blocks."
     ],
     "jp": [
-     "筋肉が年齢を遅らせる — 三十歳からの筋肉、たんぱく質の分配、スクワットと握力、バランスと転倒、座って立ち上がるテスト。この部の五章が最初だ。",
-     "血糖が年齢をつくる — 筋肉は血糖の器だ。食後の散歩、運動の順番、夜の血糖、代謝指標。糖尿病がなくても見るべき五章。",
+     "筋肉が年齢を遅らせる — 三十歳からの筋肉、たんぱく質の分配、スクワットと握力、バランスと転倒、座って立ち上がるテスト。この部の五画面が最初だ。",
+     "血糖が年齢をつくる — 筋肉は血糖の器だ。食後の散歩、運動の順番、夜の血糖、代謝指標。糖尿病がなくても見るべき五画面。",
      "睡眠が回復をつくる — 七時間、光と温度、いびきと無呼吸、20分の昼寝、カフェインの締め切り。睡眠は老化管理の第一項目だ。",
      "炎症が年齢を燃やす — 慢性炎症、地中海式の食卓、歯ぐきと歯、社会的なつながり、12週ルーティン。目に見えない火を扱う。",
      "十年をつくる習慣 — 転倒を防ぐ環境、検診の周期と筋肉の測定、十年のグラフ。一度の成功ではなく四十回の12週間。"
     ],
     "cn": [
-     "肌肉讓年齡變慢 — 三十歲以後的肌肉、蛋白質分配、深蹲與握力、平衡與跌倒、坐立測試。這一部五章排在最先。",
-     "血糖在造年齡 — 肌肉是血糖的容器。餐後走路、運動順序、夜間血糖、代謝指標。沒有糖尿病也該看的五章。",
+     "肌肉讓年齡變慢 — 三十歲以後的肌肉、蛋白質分配、深蹲與握力、平衡與跌倒、坐立測試。這一部五個畫面排在最先。",
+     "血糖在造年齡 — 肌肉是血糖的容器。餐後走路、運動順序、夜間血糖、代謝指標。沒有糖尿病也該看的五個畫面。",
      "睡眠造出恢復 — 七小時、光與溫度、打呼與呼吸暫停、20分鐘午睡、咖啡因截止。睡眠是抗老管理的第一項。",
      "炎症在燒掉年齡 — 慢性炎症、地中海式餐桌、牙齦與牙齒、社會連線、12周流程。處理看不見的那簇火。",
      "造出十年的習慣 — 防跌倒的環境、檢查週期與肌肉測量、十年的曲線。不是一次成功，而是四十個12周。"
@@ -9008,10 +9008,10 @@ window.STORE = {
     "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計 | 抗衰老 · 肌力"
    },
    "seoDesc": {
-    "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서 — 노화 늦추기 · 근력 운동 · 건강수명. SoloBiz Tools.",
-    "en": "Twenty-three designs that stack muscle, glucose, sleep and inflammation three weeks at a time — healthy aging · longevity · muscle strength. SoloBiz Tools.",
-    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書 — アンチエイジング · 筋力 · 睡眠の質. SoloBiz Tools.",
-    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書 — 抗衰老 · 肌力 · 睡眠質量. SoloBiz Tools."
+    "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 노화 늦추기 · 근력 운동 · 건강수명. SoloBiz Tools.",
+    "en": "A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — healthy aging · longevity · muscle strength. SoloBiz Tools.",
+    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — アンチエイジング · 筋力 · 睡眠の質. SoloBiz Tools.",
+    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 抗衰老 · 肌力 · 睡眠質量. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/health-aging-kr-card.webp",
@@ -21158,10 +21158,10 @@ window.STORE = {
     "cn": "圍棋入門 — 韓國規則，從氣到計地 14 天"
    },
    "sub": {
-    "kr": "총 38쪽 · 판 그림 40여 장으로 활로·따냄·두 눈·패를 익히고, 클릭해서 푸는 사활 퍼즐 33문제와 계가 연습기, 원어민 해설 MP3 17트랙. 폰에서는 압축 없이 웹 바로보기.",
-    "en": "38 pages · 40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
-    "jp": "全38ページ · 図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
-    "cn": "共38頁 · 40 餘幅圖解學會氣、提子、兩眼與劫，加上 30 餘道可點選的死活題與計分練習、18 段語音。手機免解壓。"
+    "kr": "정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 62박스(307항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 사활 퍼즐 33문제 + 계가 연습기 + 해설 MP3 17트랙 · A4 56쪽 · 큰글씨 109쪽 · 전자책(EPUB) · 폰에서는 압축 없이 웹 바로보기.",
+    "en": "Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 62 saved checklists (307 items) · 32 calculator cards · 61 key cards · 60-link contents · 40+ diagrams for liberties, capture, two eyes and ko, 33 click-to-play life-and-death puzzles, a counting board and 17 narrated tracks — read on the web, no unzip.",
+    "jp": "正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト62ボックス（307項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 図版40点余りで呼吸点・取り・二眼・コウを学び、クリックで解く詰碁33問と地合い練習機、解説音声17本。スマホでは解凍なしのウェブ閲覧。",
+    "cn": "正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 62 盒（307 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 40 餘幅圖解學會氣、提子、兩眼與劫，加上 33 道可點選的死活題與計分練習、17 段語音。手機免解壓。"
    },
    "hook": {
     "kr": "규칙은 네 줄인데 첫 판을 끝까지 두는 사람은 드뭅니다. 초보가 막히는 곳은 규칙이 아니라 한 판을 끝까지 두고 계가하는 일입니다. 이 책은 활로에서 시작해 14장 뒤 계가로 끝납니다.",
