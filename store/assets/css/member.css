@@ -682,3 +682,9 @@ body.dark .km-nav-bar{background:#0E1B18}
 .km-uxhub__ms{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 7px}
 .km-uxhub__m{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid #C9C1AF;background:#FFFFFF;font-size:11.8px;font-weight:800;color:#6B6558}
 .km-uxhub__m.on{border-color:#0E7C66;background:#E6F6EF;color:#0B4A3E}
+/* 2026-12-21 상단 🎫 무료 열람권 N장 배지 — 1장 이상 보유 중일 때 반짝임(shimmer)+빛나는(glow) 강조 */
+.km-credit{position:relative;overflow:hidden;animation:kmCreditGlow 2.4s ease-in-out infinite}
+.km-credit::after{content:"";position:absolute;top:0;left:-70%;width:48%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);animation:kmCreditShimmer 2.6s linear infinite;pointer-events:none}
+@keyframes kmCreditGlow{0%,100%{box-shadow:0 0 0 0 rgba(214,154,42,.55);transform:scale(1)}50%{box-shadow:0 0 11px 3px rgba(214,154,42,.8);transform:scale(1.05)}}
+@keyframes kmCreditShimmer{0%{left:-70%}55%{left:135%}100%{left:135%}}
+@media (prefers-reduced-motion:reduce){.km-credit{animation:none}.km-credit::after{animation:none;display:none}}
