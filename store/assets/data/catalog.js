@@ -5040,10 +5040,10 @@ window.STORE = {
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包"
    },
    "sub": {
-    "kr": "약 11쪽 (4화면) · 1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
-    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
-    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 1인 사업자용 스마트폰·PC로 바로 쓰는 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정.",
+    "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · Four tools that open on your phone and PC for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates.",
+    "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
+    "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
    },
    "hook": {
     "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
@@ -5199,10 +5199,10 @@ window.STORE = {
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 1인 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
-    "en": "Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
-    "jp": "1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 1인 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 1인 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
+    "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
+    "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
+    "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/tax-prep-kit-kr-card.webp",
@@ -9314,10 +9314,10 @@ window.STORE = {
     "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則"
    },
    "sub": {
-    "kr": "약 49쪽 (45화면) · 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
-    "en": "Approx. 49 pages (45 screens) · 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
-    "jp": "約49ページ (45画面) · 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
-    "cn": "約49頁 (45畫面) · 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則"
+    "kr": "약 300쪽 (60화면) · 도표·도해 237개 · 저장형 체크리스트 60박스(333항목) · 계산·공식 카드 45개 · 핵심 카드 60개 · 전체 목차 60링크 · 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙",
+    "en": "Approx. 300 pages (60 screens) · 237 SVG figures · 60 saved checklists (333 items) · 45 calculator cards · 60 key cards · 60-link contents · 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours",
+    "jp": "約300ページ (60画面) · 図解237点 · 保存チェックリスト60ボックス（333項目） · 計算・公式カード45点 · 要点カード60枚 · 全体目次60リンク · 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則",
+    "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則"
    },
    "hook": {
     "kr": "업소의 15kW를 가정의 2kW로 흉내 내는 방법은 하나뿐이다. 온도와 양과 순서를 바꾸는 것.",
@@ -9492,10 +9492,10 @@ window.STORE = {
     "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則 | 食譜 · 爆炒"
    },
    "seoDesc": {
-    "kr": "팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
-    "en": "22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. SoloBiz Tools.",
-    "jp": "鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. SoloBiz Tools.",
-    "cn": "鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. SoloBiz Tools."
+    "kr": "약 300쪽 (60화면) · 도표·도해 237개 · 저장형 체크리스트 60박스(333항목) · 계산·공식 카드 45개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
+    "en": "Approx. 300 pages (60 screens) · 237 SVG figures · 60 saved checklists (333 items) · 45 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. SoloBiz Tools.",
+    "jp": "約300ページ (60画面) · 図解237点 · 保存チェックリスト60ボックス（333項目） · 計算・公式カード45点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. SoloBiz Tools.",
+    "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/food-chinese-kr-card.webp",
@@ -13926,10 +13926,10 @@ window.STORE = {
     "cn": "召喚深睡的20分鐘夜間流程"
    },
    "sub": {
-    "kr": "약 31쪽 (31화면) · 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋",
-    "en": "Approx. 31 pages (31 screens) · Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset",
-    "jp": "約31ページ (31画面) · 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット",
-    "cn": "約31頁 (31畫面) · 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置"
+    "kr": "약 242쪽 (60화면) · 도표·도해 238개 · 저장형 체크리스트 61박스(344항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋",
+    "en": "Approx. 242 pages (60 screens) · 238 SVG figures · 61 saved checklists (344 items) · 48 calculator cards · 61 key cards · 60-link contents · Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset",
+    "jp": "約242ページ (60画面) · 図解238点 · 保存チェックリスト61ボックス（344項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット",
+    "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置"
    },
    "hook": {
     "kr": "이 책은 ‘더 노력해서 자기’가 아니라 ‘잠이 오는 순서 만들기’를 다룬다.",
@@ -14094,10 +14094,10 @@ window.STORE = {
     "cn": "召喚深睡的20分鐘夜間流程 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋 — 불면증 극복 · 수면 루틴 · 잠 잘 오는 방법. SoloBiz Tools.",
-    "en": "Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset — sleep routine · insomnia · fall asleep faster. SoloBiz Tools.",
-    "jp": "眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "약 242쪽 (60화면) · 도표·도해 238개 · 저장형 체크리스트 61박스(344항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋 — 불면증 극복 · 수면 루틴 · 잠 잘 오는 방법. SoloBiz Tools.",
+    "en": "Approx. 242 pages (60 screens) · 238 SVG figures · 61 saved checklists (344 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset — sleep routine · insomnia · fall asleep faster. SoloBiz Tools.",
+    "jp": "約242ページ (60画面) · 図解238点 · 保存チェックリスト61ボックス（344項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
+    "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/deep-sleep-routine-kr-card.webp",
