@@ -2258,6 +2258,33 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "takken-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "gsat-english-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "math-csat-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4163,6 +4190,30 @@
    "url": null,
    "store": "https://korenart.kr/store/p/en/sat-math-en.html",
    "price": "US$4.99",
+   "in_store": true
+  },
+  "takken-jp": {
+   "slug": "takken-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/takken-jp.html",
+   "price": "¥500",
+   "in_store": true
+  },
+  "gsat-english-zh": {
+   "slug": "gsat-english-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/gsat-english-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "math-csat-kr": {
+   "slug": "math-csat-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/math-csat-kr.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }

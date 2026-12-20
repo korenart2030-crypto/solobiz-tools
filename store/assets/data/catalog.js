@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 254종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 257종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 254종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 257종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 254종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 257종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "254 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "257 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 254 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 257 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (254 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (257 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全254点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全257点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体254点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体257点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体254点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体257点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 254 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 257 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 254 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 257 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 254 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 257 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -22672,6 +22672,629 @@ window.STORE = {
     "big_jp": "assets/covers/sat-math-en-en.webp",
     "cn": "assets/covers/sat-math-en-en-card.webp",
     "big_cn": "assets/covers/sat-math-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "book"
+   ]
+  },
+  {
+   "id": "takken-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 宅地建物取引士(宅建士) 완전 합격 텍스트＆과거문 100선 (일본어판)",
+    "en": "2027 Real Estate Transaction Specialist (Takken) Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027 宅地建物取引士（宅建士）完全合格テキスト＆過去問100選",
+    "cn": "2027 宅地建物取引士（宅建士）完全合格教材＆過去問100選（日文版）"
+   },
+   "sub": {
+    "kr": "約 170 ページ (100 画面) · 2027 宅地建物取引士（宅建士）完全合格テキスト＆過去問100選 · 宅建業法20問・権利関係14問・法令上の制限8問・税・その他8問 · 図解252点 · 保存チェックリスト90ボックス(450項目) · 計算・公式カード40点 · 表95点 · 要点カード90枚 · 全体目次100リンク · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G",
+    "en": "Approx. 170 pages (100 screens) · 2027 Residential Property Transaction Specialist (Takken) textbook (Japanese edition) · 20+14+8+8 exam style · 252 SVG figures · 90 saved checklists (450 items) · 40 calculator cards · 95 tables · 90 key cards · 100 practice questions · 60 rules & numbers · Appendices A–G",
+    "jp": "約 170 ページ (100 画面) · 2027 宅地建物取引士（宅建士）完全合格テキスト＆過去問100選 · 宅建業法20問・権利関係14問・法令上の制限8問・税・その他8問 · 図解252点 · 保存チェックリスト90ボックス(450項目) · 計算・公式カード40点 · 表95点 · 要点カード90枚 · 全体目次100リンク · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G",
+    "cn": "約 170 頁 (100 畫面) · 2027 宅建士 完全合格教材＆過去問100選（日文版） · 宅建業法20問·権利関係14問·法令上の制限8問·税·その他8問 · 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 計算·公式卡 40 點 · 表 95 點 · 要點卡 90 枚 · 完整目錄 100 連結 · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "宅建士 합격은 숫자를 잡는 싸움 — 4대 과목을 100화면·도해 252개로 정리하는 정식 교재.",
+    "en": "The Takken exam is won on numbers and deadlines — four subjects in 100 screens and 252 figures.",
+    "jp": "宅建士合格は数字と期限を掴む戦い — 4分野を100画面・図解252点で整理する正規教材。",
+    "cn": "宅建士合格是掌握數字與期限的戰鬥 — 4大科目以 100 畫面·圖解 252 點整理的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 170 ページ (100 画面) — 図解252点 · 保存チェックリスト90ボックス(450項目) · 計算・公式カード40点 · 表95点 · 要点カード90枚 · 全体目次100リンク · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G",
+     "4分野 — 宅建業法（20問）· 権利関係（14問）· 法令上の制限（8問）· 税・その他（8問）",
+     "実戦問題100問（4択）— 答え・解説・ひっかけの罠・根拠画面つき、正解 ①〜④ 各25問",
+     "2027年度の最新法改正に対応 — 区分所有法改正・住所等変更登記義務化・固定資産税の免税点改正・特定業務施設等誘導地区",
+     "ウェブリーダー — korenart.kr/read/takken-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 170 pages (100 screens) — 252 SVG figures · 90 saved checklists (450 items) · 40 calculator cards · 95 tables · 90 key cards · 100-link contents · 100 practice questions · 60 rules & numbers · Appendices A–G",
+     "Four subjects — Real Estate Brokerage Act (20) · Rights & Obligations (14) · Statutory Restrictions (8) · Tax & Other (8)",
+     "100 practice questions (4-choice) with answers, explanations, traps and source screens — answers ①–④, 25 each",
+     "Updated for 2027 revisions — Condominium Ownership Act, address-change registration, fixed-asset tax threshold, designated guided districts",
+     "Web reader — korenart.kr/read/takken-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 170 ページ (100 画面) — 図解252点 · 保存チェックリスト90ボックス(450項目) · 計算・公式カード40点 · 表95点 · 要点カード90枚 · 全体目次100リンク · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G",
+     "4分野 — 宅建業法（20問）· 権利関係（14問）· 法令上の制限（8問）· 税・その他（8問）",
+     "実戦問題100問（4択）— 答え・解説・ひっかけの罠・根拠画面つき、正解 ①〜④ 各25問",
+     "2027年度の最新法改正に対応 — 区分所有法改正・住所等変更登記義務化・固定資産税の免税点改正・特定業務施設等誘導地区",
+     "ウェブリーダー — korenart.kr/read/takken-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 170 頁 (100 畫面) — 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 計算·公式卡 40 點 · 表 95 點 · 要點卡 90 枚 · 完整目錄 100 連結 · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G",
+     "4大科目 — 宅建業法（20 問）· 權利關係（14 問）· 法令上的限制（8 問）· 稅·其他（8 問）",
+     "實戰問題 100 問（4 選 1）— 附答案·解析·陷阱·依據畫面，正解 ①〜④ 各 25 問",
+     "對應 2027 年度最新法改正 — 區分所有法·地址等變更登記義務化·固定資產稅免稅點改正·特定業務設施等誘導地區",
+     "網頁閱讀器 — korenart.kr/read/takken-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 170,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "ウェブリーダー100画面（約170ページ）",
+    "en": "Web reader, 100 screens (approx. 170 pages)",
+    "jp": "ウェブリーダー100画面（約170ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 170 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,400",
+    "en": "¥2,400",
+    "jp": "¥2,400",
+    "cn": "¥2,400"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "宅建士",
+     "宅建",
+     "宅地建物取引士"
+    ],
+    "en": [
+     "Takken",
+     "宅建士",
+     "Japanese real estate license"
+    ],
+    "jp": [
+     "宅建士",
+     "宅地建物取引士",
+     "宅建 過去問"
+    ],
+    "cn": [
+     "宅建士",
+     "宅地建物取引士"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027年度（令和9年4月1日出題基準日）の法改正に対応し、宅建業法・権利関係・法令上の制限・税・その他の4分野を100画面に。図解252点・保存チェックリスト90ボックス(450項目)・要点カード90枚・実戦問題100問・重要暗記ルール＆数字60選・付録A〜Gで整理しました。",
+    "en": "Updated for the 2027 (Reiwa 9, 1 April) exam basis: four subjects in 100 screens with 252 figures, 90 saved checklists (450 items), 90 key cards, 100 practice questions, 60 rules and numbers, and Appendices A–G.",
+    "jp": "2027年度（令和9年4月1日出題基準日）の法改正に対応し、宅建業法・権利関係・法令上の制限・税・その他の4分野を100画面に。図解252点・保存チェックリスト90ボックス(450項目)・要点カード90枚・実戦問題100問・重要暗記ルール＆数字60選・付録A〜Gで整理しました。",
+    "cn": "對應 2027 年度（令和9年4月1日出題基準日）法改正，將宅建業法·權利關係·法令上的限制·稅·其他 4 大科目收錄於 100 畫面：圖解 252 點、儲存型檢核表 90 盒（450 項）、要點卡 90 枚、實戰問題 100 問、重要暗記規則＆數字 60 選、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년 宅建士 시험을 준비하며 4대 과목을 체계적으로 정리하려는 수험생, 실전 100문항과 암기 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Takken exam who want the four subjects organised screen by screen, with practice questions and memorisation rules.",
+    "jp": "2027年度の宅建士試験に向けて4分野を体系的に整理したい受験生、実戦問題100問と暗記60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年宅建士考試、想系統整理 4 大科目並以實戰 100 問與暗記 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "宅建士",
+     "宅建",
+     "約170ページ (100画面)",
+     "図解252点",
+     "実戦問題100問",
+     "重要暗記ルール＆数字60選",
+     "付録A〜G"
+    ],
+    "en": [
+     "Takken",
+     "宅建士",
+     "Approx. 170 pages (100 screens)",
+     "252 SVG figures",
+     "100 practice questions",
+     "60 rules & numbers"
+    ],
+    "jp": [
+     "宅建士",
+     "宅地建物取引士",
+     "約170ページ (100画面)",
+     "図解252点",
+     "実戦問題100問",
+     "重要暗記ルール＆数字60選",
+     "付録A〜G"
+    ],
+    "cn": [
+     "宅建士",
+     "約 170 頁 (100 畫面)",
+     "圖解 252 點",
+     "實戰問題 100 問",
+     "重要暗記規則＆數字 60 選"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 宅地建物取引士（宅建士）完全合格テキスト＆過去問100選（日本語版）",
+    "en": "2027 Real Estate Transaction Specialist (Takken) Complete Textbook & 100 Practice Questions (Japanese edition)",
+    "jp": "2027 宅地建物取引士（宅建士）完全合格テキスト＆過去問100選 | 100画面 · 図解252点 · 実戦100問 · 暗記60選",
+    "cn": "2027 宅地建物取引士（宅建士）完全合格教材＆過去問100選（日文版）"
+   },
+   "seoDesc": {
+    "kr": "約 170 ページ (100 画面) · 図解252点 · 保存チェックリスト90ボックス(450項目) · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G · ¥500.",
+    "en": "Approx. 170 pages (100 screens) · 252 SVG figures · 90 saved checklists (450 items) · 100 practice questions · 60 rules & numbers · Appendices A–G · ¥500.",
+    "jp": "約 170 ページ (100 画面) · 宅建業法20問·権利関係14問·法令上の制限8問·税·その他8問 · 図解252点 · 保存チェックリスト90ボックス(450項目) · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G · ¥500.",
+    "cn": "約 170 頁 (100 畫面) · 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/takken-jp-ja-card.webp",
+    "big_kr": "assets/covers/takken-jp-ja.webp",
+    "en": "assets/covers/takken-jp-ja-card.webp",
+    "big_en": "assets/covers/takken-jp-ja.webp",
+    "jp": "assets/covers/takken-jp-ja-card.webp",
+    "big_jp": "assets/covers/takken-jp-ja.webp",
+    "cn": "assets/covers/takken-jp-ja-card.webp",
+    "big_cn": "assets/covers/takken-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "book"
+   ]
+  },
+  {
+   "id": "gsat-english-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 학측(GSAT) 영어 완전 정복 정식 교재 (번체중국어판)",
+    "en": "2027 Taiwan GSAT English — Complete Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・学測（GSAT）英語 満級分 正統教材（繁体字中国語版）",
+    "cn": "2027 台灣學測英文·單字文法·閱讀與寫作滿級分正統教材"
+   },
+   "sub": {
+    "kr": "約 390 頁 (100 畫面) · 2027 台灣學測英文 正統教材 · 八大題型完整攻略 · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 計算·公式卡 18 張 · 比較卡 53 張 · 核心卡 99 張 · 表格 81 個 · 完整目錄 100 連結 · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G",
+    "en": "Approx. 390 pages (100 screens) · 2027 Taiwan GSAT English textbook (Traditional Chinese edition) · 8 question types · 308 charts & diagrams · 89 saved checklists (742 items) · 18 formula cards · 53 comparison cards · 99 key cards · 81 tables · 100-link contents · 100 mock questions · 60 core sentence patterns · Appendices A–G",
+    "jp": "約 390 ページ (100 画面) · 2027 台湾・学測（GSAT）英語 正統教材（繁体字中国語版） · 8大題型 · 図表308点 · 保存チェックリスト89ボックス（742項目） · 計算・公式カード18点 · 比較カード53点 · 要点カード99枚 · 表81点 · 全体目次100リンク · 全真模擬実戦100題 · 核心句型・高頻規則60選 · 付録A〜G",
+    "cn": "約 390 頁 (100 畫面) · 2027 台灣學測英文 正統教材 · 八大題型完整攻略 · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 計算·公式卡 18 張 · 比較卡 53 張 · 核心卡 99 張 · 表格 81 個 · 完整目錄 100 連結 · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "학측 영어는 읽고 쓰는 시험 — 8대 유형을 100화면·도표 308개로 정리하는 정식 교재.",
+    "en": "The GSAT English tests reading and writing — eight question types across 100 screens and 308 figures.",
+    "jp": "学測英語は「読めて書ける」入試 — 8大題型を100画面・図表308点で整理する正規教材。",
+    "cn": "學測英文是「讀懂＋寫得出」的考試 — 八大題型以 100 畫面·圖表 308 張整理的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級網頁閱讀器 約 390 頁 (100 畫面) — 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 計算·公式卡 18 張 · 比較卡 53 張 · 核心卡 99 張 · 表格 81 個 · 完整目錄 100 連結 · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G",
+     "八大題型 — 詞彙題 · 綜合測驗 · 文意選填 · 篇章結構 · 閱讀測驗 · 混合題 · 中譯英 · 英文作文",
+     "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
+     "核心句型與高頻規則 60 選（c01~c60）— 句子結構與時態·被動·假設·關係詞·子句·分詞·不定詞·比較·倒裝·平行·一致·寫作·翻譯·篇章",
+     "網頁閱讀器 — korenart.kr/read/gsat-english-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 390 pages (100 screens) — 308 charts & diagrams · 89 saved checklists (742 items) · 18 formula cards · 53 comparison cards · 99 key cards · 81 tables · 100-link contents · 100 mock questions · 60 core sentence patterns · Appendices A–G",
+     "Eight question types — Vocabulary · Integrated Test · Cloze · Sentence/Paragraph Structure · Reading Comprehension · Mixed Questions · Chinese-to-English Translation · English Composition",
+     "100 mock questions (5 types × 20) with full solutions, traps and source screens — answers ①–④, 25 each",
+     "60 Core Sentence Patterns & High-Frequency Rules (c01–c60) — structure, tense, passive, conditionals, relatives, clauses, participles, infinitives, comparison, inversion, parallelism, agreement, writing",
+     "Web reader — korenart.kr/read/gsat-english-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 390 ページ (100 画面) — 図表308点 · 保存チェックリスト89ボックス（742項目） · 計算・公式カード18点 · 比較カード53点 · 要点カード99枚 · 表81点 · 全体目次100リンク · 全真模擬実戦100題 · 核心句型・高頻規則60選 · 付録A〜G",
+     "8大題型 — 語彙問題 · 総合測験 · 文意選填 · 篇章結構 · 読解測験 · 混合問題 · 中訳英 · 英文作文",
+     "全真模擬実戦100題（5大題型×20題）— 詳解・誤答トラップ・根拠画面つき、正解 ①〜④ 各25題",
+     "核心句型・高頻規則60選（c01〜c60）— 文構造と時制・受動態・仮定法・関係詞・節・分詞・不定詞・比較・倒置・並列・一致・作文・翻訳・篇章",
+     "ウェブリーダー — korenart.kr/read/gsat-english-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 390 頁 (100 畫面) — 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 計算·公式卡 18 張 · 比較卡 53 張 · 核心卡 99 張 · 表格 81 個 · 完整目錄 100 連結 · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G",
+     "八大題型 — 詞彙題 · 綜合測驗 · 文意選填 · 篇章結構 · 閱讀測驗 · 混合題 · 中譯英 · 英文作文",
+     "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
+     "核心句型與高頻規則 60 選（c01~c60）— 句子結構與時態·被動·假設·關係詞·子句·分詞·不定詞·比較·倒裝·平行·一致·寫作·翻譯·篇章",
+     "網頁閱讀器 — korenart.kr/read/gsat-english-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 390,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 390 頁）",
+    "en": "Web reader, 100 screens (approx. 390 pages)",
+    "jp": "ウェブリーダー100画面（約390ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 390 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "學測英文",
+     "台灣學測",
+     "GSAT 英文"
+    ],
+    "en": [
+     "Taiwan GSAT English",
+     "學測英文"
+    ],
+    "jp": [
+     "学測 英語",
+     "台湾 学測"
+    ],
+    "cn": [
+     "學測英文",
+     "學測英文 滿級分",
+     "英文作文"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "大考中心 111 學年度起的八大題型（詞彙題·綜合測驗·文意選填·篇章結構·閱讀測驗·混合題·中譯英·英文作文）を 100 画面に。圖表·圖解 308 張、儲存型檢核表 89 盒（742 項）、全真模擬實戰 100 題、核心句型 60 選、附錄 A~G で整理しました。",
+    "en": "100 screens covering the eight GSAT English question types: 308 charts and diagrams, 89 saved checklists (742 items), 100 mock questions, 60 core patterns and Appendices A–G.",
+    "jp": "大考中心 111 学年度以降の8大題型（語彙・総合測験・文意選填・篇章結構・読解・混合・中訳英・英作文）を100画面に。図表308点、保存チェックリスト89ボックス（742項目）、全真模擬実戦100題、核心句型60選、付録A〜Gで整理。",
+    "cn": "依大考中心 111 學年度起八大題型（詞彙題·綜合測驗·文意選填·篇章結構·閱讀測驗·混合題·中譯英·英文作文）編排 100 畫面：圖表·圖解 308 張、儲存型檢核表 89 盒（742 項）、全真模擬實戰 100 題、核心句型 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 대만 학측(GSAT) 영어를 준비하며 단어·문법·독해·번역·작문을 한 권으로 정리하려는 수험생.",
+    "en": "Students preparing for the 2027 Taiwan GSAT English exam who want vocabulary, grammar, reading, translation and writing organised in one book.",
+    "jp": "2027 台湾・学測（GSAT）英語の対策として、語彙・文法・読解・翻訳・作文を一冊で整理したい受験生。",
+    "cn": "準備 2027 學測英文、想把單字·文法·閱讀·翻譯·寫作一次整理起來的高中生與重考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "學測英文",
+     "台灣學測",
+     "約 390 頁 (100 畫面)",
+     "圖表·圖解 308 張",
+     "全真模擬實戰 100 題",
+     "核心句型 60 選"
+    ],
+    "en": [
+     "Taiwan GSAT English",
+     "學測英文",
+     "Approx. 390 pages (100 screens)",
+     "308 charts & diagrams",
+     "100 mock questions",
+     "60 core patterns"
+    ],
+    "jp": [
+     "学測 英語",
+     "約 390 ページ (100 画面)",
+     "図表 308 点",
+     "全真模擬実戦 100 題",
+     "核心句型 60 選"
+    ],
+    "cn": [
+     "學測英文",
+     "學測英文 滿級分",
+     "約 390 頁 (100 畫面)",
+     "圖表·圖解 308 張",
+     "全真模擬實戰 100 題",
+     "核心句型與高頻規則 60 選",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 台灣學測英文·單字文法·閱讀與寫作滿級分正統教材（繁體中文版）",
+    "en": "2027 Taiwan GSAT English — Complete Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・学測（GSAT）英語 満級分 正統教材（繁体字中国語版）",
+    "cn": "2027 台灣學測英文·單字文法·閱讀與寫作滿級分正統教材 | 100 畫面 · 圖表 308 張 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 390 pages (100 screens) · 308 charts & diagrams · 89 saved checklists (742 items) · 100 mock questions · 60 core patterns · Appendices A–G · US$4.99.",
+    "jp": "約 390 ページ (100 画面) · 図表 308 点 · 保存チェックリスト 89 ボックス（742 項目） · 全真模擬実戦 100 題 · 核心句型 60 選 · 付録 A〜G · US$4.99.",
+    "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/gsat-english-zh-zh-card.webp",
+    "big_kr": "assets/covers/gsat-english-zh-zh.webp",
+    "en": "assets/covers/gsat-english-zh-zh-card.webp",
+    "big_en": "assets/covers/gsat-english-zh-zh.webp",
+    "jp": "assets/covers/gsat-english-zh-zh-card.webp",
+    "big_jp": "assets/covers/gsat-english-zh-zh.webp",
+    "cn": "assets/covers/gsat-english-zh-zh-card.webp",
+    "big_cn": "assets/covers/gsat-english-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "book"
+   ]
+  },
+  {
+   "id": "math-csat-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재",
+    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
+    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 434쪽 (100화면) · 수능·내신 수학 I·수학 II 100화면 정식 교재 · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
+    "en": "Approx. 434 pages (100 screens) · 2027 CSAT & School Math I·II textbook (Korean edition) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
+    "jp": "約 434 ページ (100 画面) · 2027 修能・内申 数学 I・II 正規教材（韓国語版） · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
+    "cn": "約 434 頁 (100 畫面) · 2027 修能·內申 數學 I·II 正規教材（韓文版） · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "수능 수학은 단원의 지도에서 절반이 갈립니다 — 6대 단원을 100화면·도해 327개로 정리하는 정식 교재.",
+    "en": "Half of CSAT math is decided by the map of units — six units in 100 screens and 327 figures.",
+    "jp": "修能数学は単元の地図で半分が決まる — 6大単元を100画面・図解327点で整理する正規教材。",
+    "cn": "修能數學有一半勝負在單元地圖 — 6 大單元以 100 畫面·圖解 327 張整理的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 434쪽 (100화면) — 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 비교 카드 20개 · 핵심 카드 100개 · 표 79개 · 전체 목차 100링크 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G",
+     "6대 단원 — 지수함수와 로그함수 · 삼각함수 · 수열 · 함수의 극한과 연속 · 다항함수의 미분법 · 다항함수의 적분법",
+     "실전 기출 변형 100문항 — 수학 I 50문항 + 수학 II 50문항, 정답·해설·오답 함정·그래프 팁·근거 화면, 정답 ①~④ 각 25개",
+     "핵심 공식·정리 60선(F01~F60) — 지수·로그 12 · 삼각함수 12 · 수열 12 · 극한·연속·미분 12 · 미분 활용·적분 12",
+     "웹 리더 — korenart.kr/read/math-csat-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 434 pages (100 screens) — 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
+     "Six units — Exponential & Logarithmic Functions · Trigonometric Functions · Sequences · Limits & Continuity · Differentiation of Polynomials · Integration of Polynomials",
+     "100 practice questions (Math I 50 + Math II 50) with solutions, traps, graph tips and source screens — answers ①–④, 25 each",
+     "60 Key Formulas & Theorems (F01–F60) — exponential/log 12 · trig 12 · sequences 12 · limits/continuity/derivatives 12 · applications/integrals 12",
+     "Web reader — korenart.kr/read/math-csat-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 434 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
+     "6大単元 — 指数関数と対数関数 · 三角関数 · 数列 · 関数の極限と連続 · 多項関数の微分法 · 多項関数の積分法",
+     "実戦 100 問（数学 I 50＋数学 II 50）— 解答・解説・罠・グラフのヒント・根拠画面つき、正解 ①〜④ 各 25 問",
+     "核心公式・整理 60 選（F01〜F60）— 指数・対数 12 · 三角関数 12 · 数列 12 · 極限・連続・微分 12 · 微分活用・積分 12",
+     "ウェブリーダー — korenart.kr/read/math-csat-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 434 頁 (100 畫面) — 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G",
+     "6 大單元 — 指數函數與對數函數 · 三角函數 · 數列 · 函數的極限與連續 · 多項函數的微分法 · 多項函數的積分法",
+     "實戰 100 題（數學 I 50＋數學 II 50）— 附解答·解析·陷阱·圖形提示·依據畫面，正解 ①〜④ 各 25 題",
+     "核心公式·整理 60 選（F01〜F60）— 指數·對數 12 · 三角函數 12 · 數列 12 · 極限·連續·微分 12 · 微分應用·積分 12",
+     "網頁閱讀器 — korenart.kr/read/math-csat-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 434,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 434쪽)",
+    "en": "Web reader, 100 screens (approx. 434 pages)",
+    "jp": "ウェブリーダー100画面（約434ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 434 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "수능 수학",
+     "수학 I 수학 II",
+     "수능·내신 수학"
+    ],
+    "en": [
+     "Korean CSAT math",
+     "math I II"
+    ],
+    "jp": [
+     "修能 数学",
+     "数学 I II"
+    ],
+    "cn": [
+     "修能 數學",
+     "數學 I II"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027학년도 수능 수학(30문항·100분·100점, 공통 22문항 74점 + 선택 8문항 26점, 단답형 9문항) 체제에 맞춰 6대 단원을 100화면에 담고, 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 공식·계산 카드 76개 · 핵심 카드 100개 · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G로 정리했습니다.",
+    "en": "Six units in 100 screens for the 2027 CSAT math format (30 questions, 100 minutes): 327 SVG figures, 78 saved checklists (510 items), 76 formula cards, 100 key cards, 100 practice questions, 60 key formulas and Appendices A–G.",
+    "jp": "2027 修能数学（30問・100分・100点、共通22問74点＋選択8問26点）に対応し、6大単元を100画面に。図解327点、保存チェックリスト78ボックス（510項目）、公式・計算カード76点、要点カード100枚、実戦100問、核心公式60選、付録A〜Gで整理。",
+    "cn": "配合 2027 學年度修能數學（30 題·100 分鐘·100 分）將 6 大單元收錄於 100 畫面：圖表·圖解 327 張、儲存型檢核表 78 盒（510 項）、公式·計算卡 76 張、重點卡 100 張、實戰 100 題、核心公式 60 選、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 수능·내신 수학 I·수학 II를 준비하며 6대 단원을 체계적으로 정리하려는 고등학생, 실전 기출 변형 100문항과 공식 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "High-school students preparing for the 2027 CSAT and school exams who want Math I and II organised unit by unit, with 100 practice questions and 60 key formulas.",
+    "jp": "2027 修能・内申 数学 I・II に向けて6大単元を体系的に整理したい高校生、実戦100問と核心公式60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 修能·內申數學 I·II、想系統整理 6 大單元的高中生，以及想以實戰 100 題與核心公式 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "수능·내신 수학 I·수학 II",
+     "수능 수학",
+     "약 434쪽 (100화면)",
+     "도표·도해 327개",
+     "실전 기출 변형 100문항",
+     "핵심 공식·정리 60선",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean CSAT math",
+     "Math I & II",
+     "Approx. 434 pages (100 screens)",
+     "327 SVG figures",
+     "100 practice questions",
+     "60 key formulas"
+    ],
+    "jp": [
+     "修能 数学",
+     "数学 I・II",
+     "約 434 ページ (100 画面)",
+     "図解 327 点",
+     "実戦 100 問",
+     "核心公式 60 選"
+    ],
+    "cn": [
+     "修能 數學",
+     "數學 I·II",
+     "約 434 頁 (100 畫面)",
+     "圖表·圖解 327 張",
+     "實戰 100 題",
+     "核心公式 60 選"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 수능·내신 수학 I·수학 II 완전 정복 정식 교재 | 100화면 · 도표 327 · 실전 기출 변형 100문항",
+    "en": "2027 CSAT & School Math I·II — Complete Textbook (Korean edition)",
+    "jp": "2027 修能・内申 数学 I・II 完全攻略 正規教材（韓国語版）",
+    "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. SoloBiz Tools.",
+    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. SoloBiz Tools.",
+    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. SoloBiz Tools.",
+    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_kr": "assets/covers/math-csat-kr-ko.webp",
+    "en": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_en": "assets/covers/math-csat-kr-ko.webp",
+    "jp": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_jp": "assets/covers/math-csat-kr-ko.webp",
+    "cn": "assets/covers/math-csat-kr-ko-card.webp",
+    "big_cn": "assets/covers/math-csat-kr-ko.webp"
    },
    "previews": {
     "kr": [],
