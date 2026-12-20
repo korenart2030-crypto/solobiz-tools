@@ -60,7 +60,7 @@
     webBtn.addEventListener('click', function () {
       KP.track('share_click', { kind: 'web', lang: KP.lang });
       if (navigator.share) {
-        try { navigator.share({ title: 'GAMEOK', text: text || link, url: link }).catch(function () {}); return; } catch (e) {}
+        try { navigator.share({ title: 'gameok.net', text: text || link, url: link }).catch(function () {}); return; } catch (e) {}
       }
       KP.copyText(full, function () { KP.toast(ui.copied || 'Copied'); });
     });

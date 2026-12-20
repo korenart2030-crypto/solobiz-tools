@@ -3,10 +3,11 @@
   'use strict';
   var KP = window.KP;
   var STAGES = [
-    { s: 4, br: 2, bc: 2, rm: 7 }, { s: 4, br: 2, bc: 2, rm: 9 }, { s: 4, br: 2, bc: 2, rm: 10 },
-    { s: 6, br: 2, bc: 3, rm: 13 }, { s: 6, br: 2, bc: 3, rm: 16 }, { s: 6, br: 2, bc: 3, rm: 18 },
-    { s: 9, br: 3, bc: 3, rm: 40 }, { s: 9, br: 3, bc: 3, rm: 45 }, { s: 9, br: 3, bc: 3, rm: 49 },
-    { s: 9, br: 3, bc: 3, rm: 52 }, { s: 9, br: 3, bc: 3, rm: 55 }, { s: 9, br: 3, bc: 3, rm: 57 }
+    { s: 4, br: 2, bc: 2, rm: 6 }, { s: 4, br: 2, bc: 2, rm: 7 }, { s: 4, br: 2, bc: 2, rm: 8 }, { s: 4, br: 2, bc: 2, rm: 9 },
+    { s: 6, br: 2, bc: 3, rm: 12 }, { s: 6, br: 2, bc: 3, rm: 14 }, { s: 6, br: 2, bc: 3, rm: 16 }, { s: 6, br: 2, bc: 3, rm: 17 }, { s: 6, br: 2, bc: 3, rm: 18 }, { s: 6, br: 2, bc: 3, rm: 19 },
+    { s: 9, br: 3, bc: 3, rm: 40 }, { s: 9, br: 3, bc: 3, rm: 44 }, { s: 9, br: 3, bc: 3, rm: 48 }, { s: 9, br: 3, bc: 3, rm: 51 },
+    { s: 9, br: 3, bc: 3, rm: 53 }, { s: 9, br: 3, bc: 3, rm: 55 }, { s: 9, br: 3, bc: 3, rm: 57 },
+    { s: 9, br: 3, bc: 3, rm: 64, seed: 7923 }, { s: 9, br: 3, bc: 3, rm: 64, seed: 7220 }, { s: 9, br: 3, bc: 3, rm: 64, seed: 7627 }
   ];
 
   function candMask(g, s, br, bc, idx) {
@@ -87,7 +88,7 @@
     stages: STAGES,
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], s = cfg.s, br = cfg.br, bc = cfg.bc;
-      var gen = makePuzzle(ctx.stage);
+      var gen = makePuzzle(ctx.stage, cfg.seed);
       var puzzle = gen.puzzle, sol = gen.sol;
       var val = puzzle.slice();
       var given = puzzle.map(function (v) { return !!v; });

@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
-  var ROWS = 6, LEN = 5;
+  var ROWS_DEFAULT = 6, LEN = 5;
+  var TRIES_BY_STAGE = [6,6,6,6,6,6,6,6,6,6,5,5,5,5,4,4];
 
   function evaluate(guess, answer) {
     var res = [], used = [false, false, false, false, false], i;
@@ -22,9 +23,10 @@
 
   KP.register('wordle', {
     titleKey: 'g_wordle',
-    stages: (KP.data.wordle && KP.data.wordle.words ? KP.data.wordle.words.slice(0, 12) : []).map(function (w) { return { word: w }; }),
+    stages: (KP.data.wordle && KP.data.wordle.words ? KP.data.wordle.words.slice(0, 16) : []).map(function (w) { return { word: w }; }),
     render: function (root, ctx) {
       var wd = KP.data.wordle || { words: ['APPLE'], allowed: ['APPLE'] };
+      var ROWS = TRIES_BY_STAGE[Math.min(ctx.stage, TRIES_BY_STAGE.length - 1)] || ROWS_DEFAULT;
       var answer = (wd.words[ctx.stage] || wd.words[0]).toUpperCase();
       var allowed = {}; (wd.allowed || wd.words || []).forEach(function (w) { allowed[w.toUpperCase()] = 1; });
       (wd.words || []).forEach(function (w) { allowed[w.toUpperCase()] = 1; });
@@ -111,14 +113,7 @@
         } else if (guesses.length >= ROWS) {
           over = true;
           status.textContent = KP.t('wdLose');
-          holder.appendChild(KP.h('div', { class: 'result' }, [
-            KP.h('h3', { text: KP.t('wdLose') }),
-            KP.h('p', { text: KP.t('wdLoseSub', { w: answer }) }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          holder.appendChild(ctx.loseStage({ title: KP.t('wdLose'), sub: KP.t('wdLoseSub', { w: answer }) }));
         } else {
           status.textContent = KP.t('wdTryAgain');
         }

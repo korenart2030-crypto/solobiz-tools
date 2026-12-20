@@ -1,0 +1,178 @@
+/* GAMEOK 4탄 — 커넥트 4 (7×6 · 미니맥스 AI 15급~고단 · 16단계) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP;
+  var STAGES = [
+    { d: 1, err: 0.60 }, { d: 1, err: 0.45 }, { d: 1, err: 0.30 }, { d: 1, err: 0.15 },
+    { d: 2, err: 0.30 }, { d: 2, err: 0.20 }, { d: 2, err: 0.10 }, { d: 2, err: 0.05 },
+    { d: 3, err: 0.12 }, { d: 3, err: 0.06 }, { d: 3, err: 0.02 }, { d: 3, err: 0 },
+    { d: 4, err: 0 }, { d: 4, err: 0 }, { d: 5, err: 0 }, { d: 5, err: 0 }
+  ];
+  var C = 7, R = 6;
+  function init() { var g = new Array(C * R); for (var i = 0; i < C * R; i++) g[i] = 0; return { g: g }; }
+  function dropRow(g, col) { for (var r = R - 1; r >= 0; r--) if (!g[r * C + col]) return r; return -1; }
+  function drop(st, col, p) { var r = dropRow(st.g, col); if (r < 0) return false; st.g[r * C + col] = p; return { r: r, c: col }; }
+  function winAt(g, p) {
+    var dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      if (g[r * C + c] !== p) continue;
+      for (var d = 0; d < 4; d++) {
+        var cells = [];
+        for (var k = 0; k < 4; k++) {
+          var rr = r + dirs[d][0] * k, cc = c + dirs[d][1] * k;
+          if (rr < 0 || rr >= R || cc < 0 || cc >= C || g[rr * C + cc] !== p) { cells = null; break; }
+          cells.push(rr * C + cc);
+        }
+        if (cells) return cells;
+      }
+    }
+    return null;
+  }
+  function boardFull(g) { for (var c = 0; c < C; c++) if (!g[c]) return false; return true; }
+  function evalWin(g, p) {
+    var score = 0, o = 3 - p;
+    var win = [0, 0, 0, 0]; /* [3,2,1,0] of p, opp */
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      if (c + 3 < C) score += windowScore(g, [r * C + c, r * C + c + 1, r * C + c + 2, r * C + c + 3], p, o);
+      if (r + 3 < R) score += windowScore(g, [r * C + c, (r + 1) * C + c, (r + 2) * C + c, (r + 3) * C + c], p, o);
+      if (r + 3 < R && c + 3 < C) score += windowScore(g, [r * C + c, (r + 1) * C + c + 1, (r + 2) * C + c + 2, (r + 3) * C + c + 3], p, o);
+      if (r + 3 < R && c - 3 >= 0) score += windowScore(g, [r * C + c, (r + 1) * C + c - 1, (r + 2) * C + c - 2, (r + 3) * C + c - 3], p, o);
+    }
+    for (var cc = 0; cc < C; cc++) { if (g[(R - 1) * C + cc] === p) score += 4; else if (g[(R - 1) * C + cc] === o) score -= 4; }
+    score += (g[3 * C + 3] === p ? 6 : 0) - (g[3 * C + 3] === o ? 6 : 0);
+    return score;
+  }
+  function windowScore(g, idxs, p, o) {
+    var mp = 0, mo = 0;
+    for (var i = 0; i < 4; i++) { if (g[idxs[i]] === p) mp++; else if (g[idxs[i]] === o) mo++; }
+    if (mp && mo) return 0;
+    if (mp === 4) return 1000000;
+    if (mp === 3) return 120;
+    if (mp === 2) return 14;
+    if (mp === 1) return 1;
+    if (mo === 4) return -1000000;
+    if (mo === 3) return -160;
+    if (mo === 2) return -16;
+    if (mo === 1) return -1;
+    return 0;
+  }
+  var NODES = 0, LIMIT = 150000;
+  function minimax(g, depth, alpha, beta, turn, p) {
+    NODES++;
+    var w = winAt(g, p); if (w) return 900000 + depth * 10;
+    var w2 = winAt(g, 3 - p); if (w2) return -900000 - depth * 10;
+    if (boardFull(g)) return 0;
+    if (depth <= 0 || NODES > LIMIT) return evalWin(g, p);
+    var cols = [3, 2, 4, 1, 5, 0, 6];
+    if (turn === p) {
+      var best = -Infinity;
+      for (var i = 0; i < 7; i++) {
+        var c = cols[i], r = dropRow(g, c); if (r < 0) continue;
+        g[r * C + c] = p;
+        var v = minimax(g, depth - 1, alpha, beta, 3 - p, p);
+        g[r * C + c] = 0;
+        if (v > best) best = v;
+        if (best > alpha) alpha = best;
+        if (alpha >= beta) break;
+      }
+      return best === -Infinity ? evalWin(g, p) : best;
+    }
+    var worst = Infinity;
+    for (var j = 0; j < 7; j++) {
+      var c2 = cols[j], r2 = dropRow(g, c2); if (r2 < 0) continue;
+      g[r2 * C + c2] = 3 - p;
+      var v2 = minimax(g, depth - 1, alpha, beta, p, p);
+      g[r2 * C + c2] = 0;
+      if (v2 < worst) worst = v2;
+      if (worst < beta) beta = worst;
+      if (alpha >= beta) break;
+    }
+    return worst === Infinity ? evalWin(g, p) : worst;
+  }
+  function aiMove(st, stage, rnd) {
+    var cfg = STAGES[stage], g = st.g.slice();
+    var legal = []; for (var c = 0; c < C; c++) if (dropRow(g, c) >= 0) legal.push(c);
+    if (!legal.length) return -1;
+    var rr = rnd || Math.random;
+    if (cfg.err > 0 && rr() < cfg.err) return legal[Math.floor(rr() * legal.length)];
+    NODES = 0; LIMIT = cfg.d >= 5 ? 90000 : 150000;
+    var best = legal[0], bestV = -Infinity;
+    for (var i = 0; i < legal.length; i++) {
+      var col = legal[i], r = dropRow(g, col);
+      g[r * C + col] = 2;
+      var v = minimax(g, cfg.d - 1, -Infinity, Infinity, 1, 2);
+      g[r * C + col] = 0;
+      v += (3 - Math.abs(col - 3)) * 0.5;
+      if (v > bestV) { bestV = v; best = col; }
+    }
+    return best;
+  }
+
+  KP.logic = KP.logic || {};
+  KP.logic.connect4 = { STAGES: STAGES, COLS: C, ROWS: R, init: init, drop: drop, winAt: winAt, boardFull: boardFull, aiMove: aiMove, dropRow: dropRow };
+
+  KP.register('connect4', {
+    titleKey: 'g_connect4',
+    stages: STAGES,
+    render: function (root, ctx) {
+      var st = init();
+      var rnd = KP.rng(17200 + ctx.stage * 41);
+      var over = false, busy = false, turn = 1;
+      var lvName = KP.stageLabel('connect4', ctx.stage) || '';
+      KP.logic.connect4.live = st;
+      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var gridEl = KP.h('div', { class: 'c4board' });
+      gridEl.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
+      var cells = [];
+      for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+        var b = KP.h('button', { class: 'c4cell', type: 'button', 'data-r': String(r), 'data-c': String(c), 'aria-label': 'col ' + (c + 1) });
+        b.addEventListener('click', (function (cc) { return function () { onCol(cc); }; })(c));
+        gridEl.appendChild(b); cells.push(b);
+      }
+      var ctrls = KP.h('div', { class: 'ctrls' }, [KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })]);
+      var holder = KP.h('div');
+      root.appendChild(status); root.appendChild(gridEl); root.appendChild(ctrls); root.appendChild(holder);
+
+      function paint() {
+        for (var i = 0; i < C * R; i++) {
+          var v = st.g[i], el = cells[i];
+          el.innerHTML = v === 1 ? '<span class="c4disc c4disc--p"></span>' : (v === 2 ? '<span class="c4disc c4disc--a"></span>' : '');
+        }
+        if (!over) status.textContent = busy ? KP.t('aiThinking') : KP.t('c4_status', { lv: lvName });
+      }
+      function onCol(c) {
+        if (over || busy || turn !== 1) return;
+        var mv = drop(st, c, 1); if (!mv) return;
+        if (KP.sfx) KP.sfx.play('stone');
+        turn = 2; busy = true; paint();
+        setTimeout(aiTurn, 260);
+      }
+      function aiTurn() {
+        if (over) return;
+        var col = aiMove(st, ctx.stage, rnd);
+        if (col >= 0) { drop(st, col, 2); if (KP.sfx) KP.sfx.play('stone'); }
+        turn = 1; busy = false; paint();
+        check();
+      }
+      function markWin(w) { w.forEach(function (i) { cells[i].classList.add('is-win'); }); }
+      function check() {
+        var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
+        var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); return; }
+        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); }
+      }
+      /* 플레이어 수 후 즉시 승리 확인 */
+      var origOnCol = onCol;
+      onCol = function (c) {
+        if (over || busy || turn !== 1) return;
+        var mv = drop(st, c, 1); if (!mv) return;
+        if (KP.sfx) KP.sfx.play('stone');
+        paint();
+        var w1 = winAt(st.g, 1);
+        if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
+        turn = 2; busy = true; status.textContent = KP.t('aiThinking');
+        setTimeout(aiTurn, 260);
+      };
+      paint();
+    }
+  });
+})();

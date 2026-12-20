@@ -68,6 +68,258 @@
     set: function (id, v) { try { localStorage.setItem(this.key(id), String(v)); } catch (e) {} }
   };
 
+  /* ---------- 타임어택 카운트다운 타이머 바 (마지막 5초 째깍 SFX · 시간 초과 콜백) ---------- */
+  KP.raceTimer = function (opts) {
+    var total = Math.max(1, Number(opts && opts.seconds) || 30);
+    var ended = false, lastTickSec = -1, iv = 0, t0 = Date.now();
+    var bar = KP.h('div', { class: 'tbar', 'data-kp-tbar': '1', role: 'timer', 'aria-label': 'timer' }, [
+      KP.h('div', { class: 'tbar__fill' }),
+      KP.h('span', { class: 'tbar__txt' })
+    ]);
+    var fill = bar.querySelector('.tbar__fill'), txt = bar.querySelector('.tbar__txt');
+    function paint(remain) {
+      var r = Math.max(0, remain), pct = Math.max(0, Math.min(100, (r / total) * 100));
+      fill.style.width = pct.toFixed(1) + '%';
+      var s = Math.ceil(r);
+      txt.textContent = '⏱ ' + Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+      bar.classList.toggle('is-low', r <= 5.001);
+      bar.classList.toggle('is-mid', r > 5.001 && r <= total * 0.4);
+      bar.setAttribute('data-remain', String(Math.ceil(r)));
+    }
+    function stop() { if (ended) return; ended = true; clearInterval(iv); }
+    function step() {
+      if (ended) return;
+      var remain = total - (Date.now() - t0) / 1000;
+      if (remain <= 0) {
+        paint(0); stop();
+        if (KP.sfx) KP.sfx.play('timeup');
+        if (opts && opts.onTimeout) { try { opts.onTimeout(); } catch (e) {} }
+        return;
+      }
+      paint(remain);
+      var sec = Math.ceil(remain);
+      if (remain <= 5.001 && sec !== lastTickSec) { lastTickSec = sec; if (KP.sfx) KP.sfx.play('tick'); }
+    }
+    paint(total);
+    iv = setInterval(step, 100);
+    return { el: bar, stop: stop, remaining: function () { return Math.max(0, total - (Date.now() - t0) / 1000); }, total: total };
+  };
+
+  /* ---------- 책 열람권: 게임 난이도 그룹(초급·중급·고급·최고난도) 완주 → korenart.kr 서재로 유도 ---------- */
+  KP.tickets = (function () {
+    var KEY = 'knplay_tickets_v1';
+    var REWARD = [1, 1, 3, 3]; /* 초급 +1 · 중급 +1 · 고급 +3 · 최고난도(보너스) +3 */
+    function load() {
+      var o = null;
+      try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
+      if (!o || typeof o !== 'object') o = { count: 0, granted: {}, cleared: {} };
+      if (!o.granted) o.granted = {};
+      if (!o.cleared) o.cleared = {};
+      if (!o.count) o.count = 0;
+      return o;
+    }
+    function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    function storeUrl() { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/'; }
+    /* korenart.kr 스토어와 공용인 책 무료 열람권함(korenart_pickle_bonus_v1)과 동기화 */
+    var K_SHARED = 'korenart_pickle_bonus_v1';
+    function sharedRemaining() {
+      try {
+        var o = JSON.parse(localStorage.getItem(K_SHARED) || 'null');
+        if (!o) return 0;
+        if (typeof o === 'number') return o;
+        var cur = Number(o.remaining) || 0;
+        if (o.at && (Date.now() - Number(o.at)) > 30 * 24 * 60 * 60 * 1000) cur = 0;
+        return Math.max(0, cur);
+      } catch (e) { return 0; }
+    }
+    function addShared(n) {
+      try { localStorage.setItem(K_SHARED, JSON.stringify({ remaining: sharedRemaining() + n, at: Date.now() })); } catch (e) {}
+    }
+    function total() { return Math.max(load().count || 0, sharedRemaining()); }
+    function refreshHeader(bump) {
+      try {
+        if (typeof document === 'undefined') return;
+        var n = total();
+        var els = document.querySelectorAll('[data-ticket-count]');
+        for (var i = 0; i < els.length; i++) {
+          els[i].textContent = KP.t('tkHeader', { n: n });
+          els[i].classList.toggle('has-tickets', n >= 1); /* 1장 이상이면 반짝이는 하이라이트로 시선 끌기 */
+          if (els[i].tagName === 'A') els[i].setAttribute('href', storeUrl());
+          if (bump) { els[i].classList.remove('is-bump'); void els[i].offsetWidth; els[i].classList.add('is-bump'); }
+        }
+      } catch (e) {}
+    }
+    function isGranted(gameId, g) { return !!load().granted[gameId + ':' + g]; }
+    function clearedArr(o, gameId) {
+      if (!o.cleared[gameId]) {
+        var meta = KP.stageMeta(gameId) || { stages: [] };
+        var ttl = meta.stages.length;
+        var prog = KP.progress ? KP.progress.get(gameId) : 0; /* 기존 진행 기록 이어받기 */
+        var n = Math.min(prog, Math.max(0, ttl - 1));
+        var arr = [];
+        for (var i = 0; i < n; i++) arr.push(i);
+        o.cleared[gameId] = arr;
+      }
+      return o.cleared[gameId];
+    }
+    function checkGroup(gameId, stageIdx) {
+      var meta = KP.stageMeta(gameId); if (!meta || !meta.stages) return null;
+      var st = meta.stages[stageIdx]; if (!st) return null;
+      var g = st.g, idxs = [];
+      for (var i = 0; i < meta.stages.length; i++) if (meta.stages[i].g === g) idxs.push(i);
+      var o = load(), arr = clearedArr(o, gameId);
+      if (arr.indexOf(stageIdx) < 0) arr.push(stageIdx);
+      var all = idxs.every(function (x) { return arr.indexOf(x) >= 0; });
+      save(o);
+      if (!all) return null;
+      var key = gameId + ':' + g;
+      if (o.granted[key]) return null; /* 같은 게임·같은 난이도 그룹은 1회만 */
+      var reward = REWARD[g] != null ? REWARD[g] : 0;
+      o.granted[key] = { t: Date.now(), r: reward };
+      o.count = (o.count || 0) + reward;
+      save(o);
+      var glabel = (meta.groups[g] && meta.groups[g].label) || '';
+      addShared(reward);
+      refreshChips(gameId, g);
+      refreshHeader(true);
+      try { if (KP.track) KP.track('ticket_grant', { game_id: gameId, group: g, reward: reward, total: o.count }); } catch (e) {}
+      return { gameId: gameId, g: g, reward: reward, total: o.count, groupLabel: glabel, bonus: g >= 3 };
+    }
+    function refreshChips(gameId, g) {
+      try {
+        if (typeof document === 'undefined') return;
+        var els = document.querySelectorAll('.ticketchip[data-ticket-game="' + gameId + '"][data-ticket-chip="' + g + '"]');
+        for (var i = 0; i < els.length; i++) { els[i].setAttribute('data-ticket-got', '1'); els[i].classList.add('is-got'); els[i].textContent = KP.t('tkChipGot'); }
+      } catch (e) {}
+    }
+    function pwaInstalled() {
+      try {
+        if (KP.pwa && KP.pwa.isStandalone && KP.pwa.isStandalone()) return true;
+        if (KP.pwa && KP.pwa.alreadyInstalled) return !!KP.pwa.alreadyInstalled();
+        return localStorage.getItem('knplay_installed_v1') === '1';
+      } catch (e) { return false; }
+    }
+    function pwaBlock(gameId) {
+      if (pwaInstalled()) return null;
+      return KP.h('div', { class: 'ticketpwa', 'data-ticket-pwa': '1' }, [
+        KP.h('p', { class: 'ticketpwa__txt', text: KP.t('tkPwaText') }),
+        KP.h('button', { class: 'btn btn--gold ticketpwa__btn', type: 'button', 'data-ticket-install': '1',
+          onclick: function () { try { if (KP.track) KP.track('ticket_pwa_install_click', { game_id: gameId || '' }); } catch (e) {} if (KP.pwa && KP.pwa.openModal) KP.pwa.openModal(); } }, KP.t('tkPwaBtn'))
+      ]);
+    }
+    function banner(grant) {
+      var title = KP.t(grant.bonus ? 'tkGrantBonus' : 'tkGrantTitle', { group: grant.groupLabel, n: grant.reward });
+      return KP.h('div', { class: 'ticketbox' + (grant.bonus ? ' ticketbox--bonus' : ''), 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-group': String(grant.g) }, [
+        KP.h('b', { class: 'ticketbox__title', text: title }),
+        KP.h('span', { class: 'ticketbox__total', 'data-ticket-total': '1', text: '📚 ' + KP.t('tkGrantTotal', { n: total() }) }),
+        KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-ticket-cta': '1',
+          onclick: function () { try { if (KP.track) KP.track('ticket_cta_click', { game_id: grant.gameId, group: grant.g }); } catch (e) {} } }, KP.t('tkGrantCta')),
+        KP.h('small', { class: 'ticketbox__note', text: KP.t('tkGrantNote') }),
+        pwaBlock(grant.gameId)
+      ].filter(Boolean));
+    }
+    /* 이메일 등록(+1장) — 통합 회원 DB(korenart.kr Worker)와 같은 토큰·같은 열람권함 사용 */
+    function grantEmailSignup(email) {
+      var em = String(email || '').trim().toLowerCase();
+      var o = load(), key = 'email:' + (em || 'anon');
+      if (o.granted[key]) return null;
+      o.granted[key] = { t: Date.now(), r: 1, type: 'email' };
+      o.count = (o.count || 0) + 1;
+      save(o);
+      addShared(1);
+      refreshHeader(true);
+      try {
+        var tk = (KP.gate && KP.gate.token) ? KP.gate.token() : '';
+        if (tk) fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'play_unlock', token: tk, method: 'email_ticket', game_id: '', lang: KP.lang }) }).catch(function () {});
+      } catch (e) {}
+      try { if (KP.track) KP.track('ticket_grant', { source: 'email_signup', reward: 1, total: total() }); } catch (e) {}
+      return { reward: 1, total: total(), email: em, type: 'email' };
+    }
+    /* 이메일 등록 보상 플로팅 배너(자동 사라짐) */
+    function flash(grant) {
+      try {
+        var old = document.getElementById('kp-ticket-flash');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var box = KP.h('div', { id: 'kp-ticket-flash', class: 'ticketbox ticketbox--flash', 'data-ticket-flash': '1', role: 'status' }, [
+          KP.h('button', { class: 'ticketbox__x', type: 'button', 'aria-label': KP.t('tkClose'), onclick: function () { if (box.parentNode) box.parentNode.removeChild(box); } }, '✕'),
+          KP.h('b', { class: 'ticketbox__title', text: KP.t('tkEmailGrant') }),
+          KP.h('span', { class: 'ticketbox__total', text: '📚 ' + KP.t('tkGrantTotal', { n: grant.total }) }),
+          KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-ticket-cta': '1' }, KP.t('tkGrantCta'))
+        ]);
+        document.body.appendChild(box);
+        setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 9000);
+        return box;
+      } catch (e) { return null; }
+    }
+    function groupChip(gameId, g) {
+      var n = REWARD[g]; if (!n) return null;
+      var got = isGranted(gameId, g);
+      return KP.h('span', { class: 'ticketchip' + (got ? ' is-got' : ''), 'data-ticket-chip': String(g), 'data-ticket-game': gameId, 'data-ticket-got': got ? '1' : '0',
+        text: got ? KP.t('tkChipGot') : KP.t('tkChip', { n: n }) });
+    }
+    return { KEY: KEY, REWARD: REWARD, load: load, total: total, sharedRemaining: sharedRemaining, isGranted: isGranted, checkGroup: checkGroup, banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled };
+  })();
+
+  /* ---------- 전 게임·전 단계 실시간 도전/성공/실패 카운터 (Worker + D1: /api/play/stat · /api/play/stats) ---------- */
+  KP.stats = (function () {
+    var API = window.KORENART_PLAY_STATS_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/play';
+    var cache = {}, loaded = false, loading = null;
+    function fmtPct(p) { var n = Math.round((Number(p) || 0) * 10) / 10; return (n % 1 === 0) ? String(n) : String(n); }
+    function empty() { return { attempts: 0, wins: 0, losses: 0, win_rate: 0 }; }
+    function get(g, s0) { var r = cache[g] && cache[g][String(s0 + 1)]; return r || empty(); }
+    function put(g, s1, v) {
+      cache[g] = cache[g] || {};
+      cache[g][String(s1)] = { attempts: +v.attempts || 0, wins: +v.wins || 0, losses: +v.losses || 0,
+        win_rate: +v.win_rate || (v.attempts ? Math.round(v.wins / v.attempts * 1000) / 10 : 0) };
+    }
+    function load(force) {
+      if (loaded && !force) return Promise.resolve(cache);
+      if (loading && !force) return loading;
+      loading = fetch(API + '/stats', { method: 'GET', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok || !j.data || !j.data.stats) return cache;
+        cache = {};
+        var st = j.data.stats;
+        for (var g in st) { if (!Object.prototype.hasOwnProperty.call(st, g)) continue; for (var k in st[g]) put(g, k, st[g][k]); }
+        loaded = true; loading = null; refreshUI(); return cache;
+      }).catch(function () { loading = null; return cache; });
+      return loading;
+    }
+    function record(g, s0, result) {
+      if (result !== 'win' && result !== 'loss') return get(g, s0);
+      var s1 = s0 + 1, r = get(g, s0);
+      var cur = { attempts: r.attempts + 1, wins: r.wins + (result === 'win' ? 1 : 0), losses: r.losses + (result === 'loss' ? 1 : 0) };
+      cur.win_rate = cur.attempts ? Math.round(cur.wins / cur.attempts * 1000) / 10 : 0;
+      put(g, s1, cur); refreshUI();
+      try {
+        fetch(API + '/stat', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ game_id: g, stage: s1, result: result }), keepalive: true })
+          .then(function (x) { return x.json(); }).then(function (j) {
+            if (j && j.ok && j.data) { put(j.data.game_id || g, j.data.stage || s1, j.data); refreshUI(); }
+          }).catch(function () {});
+      } catch (e) {}
+      if (KP.track) KP.track('stage_result', { game_id: g, stage: s1, result: result });
+      return cur;
+    }
+    function vars(r) { return { a: r.attempts, w: r.wins, l: r.losses, p: fmtPct(r.win_rate) }; }
+    function text(g, s0) { var r = get(g, s0); if (!r.attempts) return KP.t('statNone'); return KP.t('statLine', vars(r)); }
+    function shortText(g, s0) { var r = get(g, s0); return KP.t('statShort', { a: r.attempts, w: r.wins }); }
+    function resultText(g, s0) { return KP.t('statResultLine', vars(get(g, s0))); }
+    function setEl(el) {
+      var g = el.getAttribute('data-kp-stat'), s0 = parseInt(el.getAttribute('data-kp-stat-stage') || '1', 10) - 1;
+      var mode = el.getAttribute('data-kp-stat-mode') || 'line';
+      el.textContent = (mode === 'short') ? shortText(g, s0) : ((mode === 'result') ? resultText(g, s0) : text(g, s0));
+    }
+    function refreshUI() { var els = document.querySelectorAll('[data-kp-stat]'); for (var i = 0; i < els.length; i++) setEl(els[i]); }
+    function box(g, s0) {
+      var b = KP.h('b', { class: 'resultstats__v', 'data-kp-stat': g, 'data-kp-stat-stage': String(s0 + 1), 'data-kp-stat-mode': 'result', text: resultText(g, s0) });
+      return KP.h('div', { class: 'resultstats', 'data-kp-statbox': '1' }, [
+        KP.h('small', { class: 'resultstats__t', text: KP.t('statResultTitle') }), b
+      ]);
+    }
+    return { load: load, record: record, get: get, text: text, shortText: shortText, resultText: resultText, refresh: refreshUI, box: box };
+  })();
+
   /* ---------- 무료 잠금해제 게이트 (초반 2스테이지 자유 플레이 → 이메일 / AI 제휴 2단계 선택) ----------
      ① 이메일 미등록: '이메일 1초 등록 → 이 게임 끝까지 무료' + '피클(KO)/글로벌 AI(EN·JA·ZH) 무료 가입 → 전 게임 평생 무료'
      ② 이메일 등록됨(다른 게임에 재진입): 이메일 칸 없이 AI 무료 가입 선택지만
@@ -183,6 +435,7 @@
               s(K_EMAIL, em);
               unlockGame(gameId);
               persist('email', gameId);
+              try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); } } } catch (e1) {}
               KP.track('email_signup', { from: 'play-gate', game_id: gameId });
               KP.track('gate_unlock', { method: 'email', game_id: gameId });
               KP.toast(KP.t('gateEmailOk'));
@@ -282,6 +535,7 @@
             if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
             s(K_EMAIL, em);
             persist('email_keep', '');
+            try { if (KP.tickets) { var tg2 = KP.tickets.grantEmailSignup(em); if (tg2) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg2); } } } catch (e2) {}
             KP.track('email_signup', { from: 'keep-bar' });
             KP.toast(KP.t('gateKeepDone'));
             finish(false);
@@ -313,9 +567,21 @@
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */
   var AD_CLIENT = 'ca-pub-5399070090279363';
   var AD_SLOT = '2322607975';
-  KP.ads = { count: 0 };
+  function adFreeOn() {
+    try {
+      if (window.KP_AD_FREE === true) return true;
+      if (localStorage.getItem('knplay_adfree_v1') === '1') return true;
+      if (localStorage.getItem('korenart_adfree_v1') === '1') return true;
+      var u = JSON.parse(localStorage.getItem('korenart_user_v1') || 'null');
+      if (u && (u.ad_free === true || u.adFree === true)) return true;
+    } catch (e) {}
+    return false;
+  }
+  KP.ads = { count: 0, isAdFree: adFreeOn, setAdFree: function (v) { try { localStorage.setItem('knplay_adfree_v1', v ? '1' : '0'); } catch (e) {} } };
   KP.renderAd = function (host) {
     if (!host) return;
+    if (adFreeOn()) { host.style.display = 'none'; KP.clear(host); return; }   /* 유료 구독자(ad_free === true): 광고 100% 숨김 */
+    try { if (host.offsetParent === null && window.getComputedStyle(host).display === 'none') return; } catch (e) {}
     host.style.display = '';
     KP.clear(host);
     KP.ads.count++;
@@ -370,11 +636,16 @@
   }
   KP.renderAff = function () {
     var list = KP.data.aff || [];
-    if (!list.length) return;
     var slots = document.querySelectorAll('[data-mz-aff="auto"]');
+    /* ZH(대만)은 제휴 0건 절대 규칙 · ad_free 구독자는 100% 숨김 */
+    if (KP.lang === 'zh' || !list.length || adFreeOn()) {
+      for (var z = 0; z < slots.length; z++) { KP.clear(slots[z]); slots[z].style.display = 'none'; }
+      return;
+    }
     for (var i = 0; i < slots.length; i++) {
       var item = list[(affIdx + i) % list.length];
       KP.clear(slots[i]);
+      slots[i].style.display = '';
       slots[i].appendChild(affCard(item));
       slots[i].setAttribute('data-aff-idx', String((affIdx + i) % list.length));
     }
@@ -385,6 +656,43 @@
     affIdx = (affIdx + 1) % list.length;
     KP.renderAff();
   };
+
+  /* ---------- 한 판이 오래 걸리는 게임: 플레이 화면 하단 자체 제휴 배너 27초 간격 부드러운 로테이션 ---------- */
+  var playAffIdx = 0, playAffIv = 0;
+  function playAffHost() { return document.getElementById('gv-playaff'); }
+  function stopPlayAff() {
+    if (playAffIv) { clearInterval(playAffIv); playAffIv = 0; }
+    var h = playAffHost();
+    if (h) { h.hidden = true; KP.clear(h); h.classList.remove('is-swap'); }
+  }
+  function paintPlayAff(swap) {
+    var list = KP.data.aff || [], h = playAffHost();
+    if (!h) return;
+    if (KP.lang === 'zh' || !list.length || adFreeOn()) { stopPlayAff(); return; }
+    var item = list[playAffIdx % list.length];
+    var card = affCard(item);
+    card.classList.add('playaff__card');
+    var put = function () { KP.clear(h); h.appendChild(card); h.setAttribute('data-aff-idx', String(playAffIdx % list.length)); h.removeAttribute('data-swap'); h.setAttribute('data-aff-id', item.id || ''); h.hidden = false; };
+    if (swap) {
+      h.classList.add('is-swap');
+      setTimeout(function () { put(); h.classList.remove('is-swap'); }, 260);
+    } else put();
+  }
+  KP.startPlayAff = function () {
+    stopPlayAff();
+    var list = KP.data.aff || [];
+    if (KP.lang === 'zh' || !list.length || adFreeOn() || !playAffHost()) return;
+    paintPlayAff(false);
+    playAffIv = setInterval(function () {
+      if (document.hidden) return;
+      if (!KP.cur || !KP.cur.def) { stopPlayAff(); return; }
+      var l2 = KP.data.aff || []; if (!l2.length) return;
+      playAffIdx = (playAffIdx + 1) % l2.length;
+      paintPlayAff(true);
+      try { if (KP.track) KP.track('play_aff_rotate', { idx: playAffIdx, id: (l2[playAffIdx] || {}).id || '' }); } catch (e) {}
+    }, 27000);
+  };
+  KP.stopPlayAff = stopPlayAff;
 
   /* ---------- 토스트 ---------- */
   var toastTimer = 0;
@@ -402,6 +710,7 @@
   function gvEl() { return document.getElementById('gameview'); }
   KP.showHub = function () {
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
+    stopPlayAff();
     KP.cur = null;
     document.body.classList.remove('playing');
     gvEl().hidden = true;
@@ -433,6 +742,12 @@
     }
     if (KP.gate) KP.gate.consumePass(c.id, n);
     c.stage = n;
+    try {
+      if (window.innerWidth < 700) {
+        var tb = document.querySelector('.stagetable__body'), tg = document.querySelector('[data-kn-table-toggle]');
+        if (tb && !tb.hidden) { tb.hidden = true; if (tg) { tg.textContent = KP.t('stageTableShow'); tg.setAttribute('aria-expanded', 'false'); } }
+      }
+    } catch (e) {}
     var done = KP.progress.get(c.id);
     if (n + 1 > done) KP.progress.set(c.id, Math.min(total - 1, n + 1));
     KP.renderAd(document.getElementById('gv-ad'));
@@ -456,36 +771,74 @@
     if (KP.reviews && KP.reviews.set) KP.reviews.set('gameok-' + (GAME_SLUG[id] || id));
   };
 
+  /* 단계 이름: stageMeta(4개국 현지어)에서 — 급수·단·레이팅·칭호 */
+  KP.stageMeta = function (id) { return ((KP.data.stageMeta || {})[id]) || null; };
+  KP.stageLabel = function (id, idx) {
+    var m = KP.stageMeta(id); if (!m || !m.stages[idx]) return '';
+    return m.stages[idx].label;
+  };
+  KP.stageName = function (id, idx) {
+    var m = KP.stageMeta(id); if (!m || !m.stages[idx]) return '';
+    var st = m.stages[idx]; return st.label + (st.sub ? ' · ' + st.sub : '');
+  };
+
+  /* 난이도 그룹 테이블(초급·중급·고급·최고난도) + 단계별 실시간 도전/성공/실패 카운터 */
+  KP.stageTable = function (gameId, curStage, onPick, clearedMax) {
+    var meta = KP.stageMeta(gameId);
+    var host = KP.h('div', { class: 'stagetable', 'data-stage-table': gameId });
+    if (!meta) return host;
+    var body = KP.h('div', { class: 'stagetable__body' });
+    var cur = meta.stages[curStage] || meta.stages[0] || { label: '' };
+    var toggle = KP.h('button', { class: 'stagetable__toggle', type: 'button', 'aria-expanded': 'true', 'data-kn-table-toggle': '1' }, KP.t('stageTableHide'));
+    toggle.addEventListener('click', function () {
+      var hidden = body.hidden = !body.hidden;
+      toggle.textContent = hidden ? KP.t('stageTableShow') : KP.t('stageTableHide');
+      toggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    });
+    host.appendChild(KP.h('div', { class: 'stagetable__head' }, [
+      KP.h('span', { class: 'stagetable__title', text: KP.t('stageTableTitle') }),
+      KP.h('span', { class: 'stagetable__cur', 'data-stage-current': '1', text: cur.label + (cur.sub ? ' · ' + cur.sub : '') }),
+      toggle
+    ]));
+    meta.groups.forEach(function (g, gi) {
+      var grp = KP.h('div', { class: 'stgroup', 'data-group': String(gi) });
+      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.h('small', { text: g.sub }), (KP.tickets ? KP.tickets.groupChip(gameId, gi) : null)].filter(Boolean)));
+      var cells = KP.h('div', { class: 'stgroup__cells' });
+      meta.stages.forEach(function (st, idx) {
+        if (st.g !== gi) return;
+        var locked = !!(KP.gate && KP.gate.isStageLocked(gameId, idx));
+        var cls = 'stcell' + (idx === curStage ? ' is-on' : '') + (clearedMax != null && idx <= clearedMax ? ' is-done' : '') + (locked ? ' is-locked' : '');
+        var btn = KP.h('button', {
+          class: cls, type: 'button', 'data-stage': String(idx + 1), 'data-locked': locked ? '1' : null,
+          'aria-label': KP.t('stageAria', { n: idx + 1 }) + ' · ' + st.label + (locked ? ' · ' + KP.t('lockedTag') : ''),
+          onclick: function () { if (onPick) onPick(idx); }
+        }, [
+          KP.h('b', { class: 'stcell__label', text: st.label }),
+          st.sub ? KP.h('small', { class: 'stcell__sub', text: st.sub }) : null,
+          KP.h('small', { class: 'stcell__stat', 'data-kp-stat': gameId, 'data-kp-stat-stage': String(idx + 1), 'data-kp-stat-mode': 'short', text: KP.stats ? KP.stats.shortText(gameId, idx) : '' }),
+          locked ? KP.h('span', { class: 'stcell__lock', 'aria-hidden': 'true', text: '🔒' }) : null
+        ]);
+        cells.appendChild(btn);
+      });
+      grp.appendChild(cells);
+      body.appendChild(grp);
+    });
+    host.appendChild(body);
+    /* 모바일에서는 단계 표를 접어 두어 게임판이 첫 화면에 바로 보이게 한다 */
+    try { if (typeof window !== 'undefined' && window.innerWidth < 700) { body.hidden = true; toggle.textContent = KP.t('stageTableShow'); toggle.setAttribute('aria-expanded', 'false'); } } catch (e) {}
+    return host;
+  };
+
   function stageBar() {
     var c = KP.cur, def = c.def, bar = KP.clear(document.getElementById('gv-stagebar'));
     if (!bar) return;
-    if (def.stages.length > 1 && def.showStages !== false) {
-      bar.appendChild(KP.h('span', { class: 'stagebar__label', text: KP.t('stageLabel') }));
-      var cleared = KP.progress.get(c.id);
-      for (var i = 0; i < def.stages.length; i++) {
-        (function (idx) {
-          var locked = KP.gate && KP.gate.isStageLocked(c.id, idx);
-          var cls = 'chip' + (idx === c.stage ? ' is-on' : '') + (idx < cleared ? ' is-done' : '') + (locked ? ' is-locked' : '');
-          bar.appendChild(KP.h('button', {
-            class: cls, type: 'button', 'data-stage': String(idx + 1), 'data-locked': locked ? '1' : null,
-            'aria-label': KP.t('stageAria', { n: idx + 1 }) + (locked ? ' · ' + KP.t('lockedTag') : ''),
-            onclick: function () { KP.setStage(idx); }
-          }, '' + (idx + 1) + (locked ? ' 🔒' : '')));
-        })(i);
+    if (def.showStages !== false) {
+      var meta = KP.stageMeta(c.id);
+      var total = (meta && meta.stages.length) || def.stages.length;
+      if (total > 1) {
+        var cleared = KP.progress.get(c.id);
+        bar.appendChild(KP.stageTable(c.id, c.stage, function (idx) { KP.setStage(idx); }, cleared - 1));
       }
-    }
-    if (def.levelKeys && def.levelStages) {
-      var lvRow = KP.h('div', { class: 'selrow', style: 'width:100%;justify-content:flex-start;margin:0' }, [
-        KP.h('span', { class: 'selrow__label', text: KP.t('levelLabel') })
-      ]);
-      var curLv = def.stages[c.stage].lv;
-      def.levelKeys.forEach(function (k, li) {
-        lvRow.appendChild(KP.h('button', {
-          class: 'chip' + (li === curLv ? ' is-on' : ''), type: 'button', 'data-level': String(li),
-          onclick: function () { KP.setStage(def.levelStages[li]); }
-        }, KP.t(k)));
-      });
-      bar.appendChild(lvRow);
     }
   }
 
@@ -503,7 +856,24 @@
       clearStage: function (info) { return KP.clearStage(ctx, info); },
       track: KP.track,
       toast: KP.toast,
-      onCleanup: function (fn) { c.cleanup = fn; }
+      onCleanup: function (fn) { c.cleanup = fn; },
+      statsBox: function () { return (KP.stats && c.def) ? KP.stats.box(c.id, c.stage) : null; },
+      recordResult: function (kind) { if (KP.stats) KP.stats.record(c.id, c.stage, kind === 'win' ? 'win' : 'loss'); },
+      loseStage: function (info) {
+        info = info || {};
+        if (KP.stats) KP.stats.record(c.id, c.stage, 'loss');
+        try { KP.renderAd(document.getElementById('gv-ad')); } catch (e0) {}
+        if (KP.sfx) KP.sfx.play('lose');
+        var kids = [KP.h('h3', { text: info.title || KP.t('loseTitle') })];
+        if (info.sub) kids.push(KP.h('p', { text: info.sub }));
+        if (info.extra) kids.push(info.extra);
+        if (KP.stats) kids.push(KP.stats.box(c.id, c.stage));
+        kids.push(KP.h('div', { class: 'ctrls' }, [
+          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
+          (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
+        ].filter(Boolean)));
+        return KP.h('div', { class: 'result' }, kids);
+      }
     };
     ctx.refreshAd = function () {
       KP.renderAd(document.getElementById('gv-ad'));
@@ -512,6 +882,8 @@
     try { c.def.render(body, ctx); } catch (e) {
       body.appendChild(KP.h('p', { class: 'statusbar', text: String(e && e.message || e) }));
     }
+    try { KP.renderAd(document.getElementById('gv-ad-top')); } catch (e) {}
+    try { KP.startPlayAff(); } catch (e) {}
     KP.track('game_start', { game_id: c.id, stage: c.stage + 1 });
   };
 
@@ -520,6 +892,10 @@
     var c = KP.cur, total = ctx.stageCount;
     var cleared = Math.max(KP.progress.get(ctx.id), Math.min(total, ctx.stage + 1));
     KP.progress.set(ctx.id, Math.min(total - 1, cleared));
+    if (KP.stats) KP.stats.record(ctx.id, ctx.stage, 'win');
+    var ticketGrant = null;
+    try { if (KP.tickets) ticketGrant = KP.tickets.checkGroup(ctx.id, ctx.stage); } catch (e) {}
+    if (KP.sfx) KP.sfx.play('win');
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
     var last = ctx.stage >= total - 1;
@@ -535,6 +911,9 @@
     if (last && info.lastSub) {
       box.insertBefore(KP.h('p', { html: info.lastSub }), box.querySelector('.ctrls'));
     }
+    if (ticketGrant && KP.tickets) box.insertBefore(KP.tickets.banner(ticketGrant), box.querySelector('.resultstats') || box.querySelector('.ctrls'));
+    if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
+    try { KP.renderAd(document.getElementById('gv-ad')); } catch (e) {}
     return box;
   };
 
@@ -582,9 +961,57 @@
     return { el: el, wrap: wrap, cells: cells, cols: cols, rows: rows };
   };
 
+  /* ---------- 교차점 보드(오목·바둑) — 선과 선이 만나는 교차점에 돌을 놓는 정통 판 ---------- */
+  KP.starPoints = function (n) {
+    if (n === 19) return [[3, 3], [3, 9], [3, 15], [9, 3], [9, 9], [9, 15], [15, 3], [15, 9], [15, 15]];
+    if (n === 15) return [[3, 3], [3, 11], [11, 3], [11, 11], [7, 7]];
+    if (n === 13) return [[3, 3], [3, 9], [9, 3], [9, 9], [6, 6]];
+    if (n === 9) return [[2, 2], [2, 6], [6, 2], [6, 6], [4, 4]];
+    if (n === 7) return [[3, 3]];
+    if (n === 5) return [[2, 2]];
+    return [[Math.floor(n / 2), Math.floor(n / 2)]];
+  };
+  KP.intersectBoard = function (opts) {
+    var n = opts.cols, cls = opts.cls || '';
+    var wrap = KP.h('div', { class: 'boardwrap' });
+    var el = KP.h('div', { class: 'board iboard ' + cls, role: 'grid' });
+    var pad = 6.5, span = 100 - pad * 2, step = span / (n - 1);
+    var svg = '<svg class="iboard__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+    for (var i = 0; i < n; i++) {
+      var p = (pad + i * step).toFixed(3);
+      var sw = (i === 0 || i === n - 1) ? 0.42 : 0.26;
+      svg += '<line x1="' + pad + '" y1="' + p + '" x2="' + (100 - pad) + '" y2="' + p + '" stroke="#7A5A2A" stroke-width="' + sw + '"/>';
+      svg += '<line x1="' + p + '" y1="' + pad + '" x2="' + p + '" y2="' + (100 - pad) + '" stroke="#7A5A2A" stroke-width="' + sw + '"/>';
+    }
+    KP.starPoints(n).forEach(function (sp) {
+      var x = (pad + sp[1] * step).toFixed(3), y = (pad + sp[0] * step).toFixed(3);
+      svg += '<circle cx="' + x + '" cy="' + y + '" r="1.15" fill="#6B4A1E"/>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+    var size = (100 / n) * 0.95;
+    var cells = [];
+    for (var r = 0; r < n; r++) {
+      var row = [];
+      for (var c = 0; c < n; c++) {
+        var b = KP.h('button', { type: 'button', class: 'cell', 'data-r': String(r), 'data-c': String(c), 'aria-label': (r + 1) + ',' + (c + 1) });
+        b.style.left = (pad + c * step) + '%';
+        b.style.top = (pad + r * step) + '%';
+        b.style.width = size + '%';
+        b.style.height = size + '%';
+        if (opts.onCell) b.addEventListener('click', (function (rr, cc) { return function () { opts.onCell(rr, cc); }; })(r, c));
+        el.appendChild(b); row.push(b);
+      }
+      cells.push(row);
+    }
+    wrap.appendChild(el);
+    return { el: el, wrap: wrap, cells: cells, cols: n, rows: n };
+  };
+
   /* ---------- 퀴즈·퍼즐처럼 스테이지 프레임 밖의 커스텀 뷰 ---------- */
   KP.enterView = function (title, options) {
     options = options || {};
+    stopPlayAff();
     enterGameView();
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} }
     KP.cur = { id: options.id || 'view', def: null, stage: 0, cleanup: null };
@@ -624,6 +1051,7 @@
       tb.textContent = isDark() ? '☀️' : '🌙';
       tb.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark'); });
     }
+    try { if (KP.tickets) KP.tickets.refreshHeader(); } catch (e) {}
     document.querySelectorAll('[data-game]').forEach(function (b) {
       b.addEventListener('click', function () { KP.openGame(b.getAttribute('data-game')); });
     });
@@ -637,7 +1065,9 @@
     var back = document.getElementById('gv-back');
     if (back) back.addEventListener('click', function () { KP.showHub(); });
     KP.renderAff();
+    if (KP.stats) KP.stats.load();
     KP.renderAd(document.getElementById('hub-ad'));
+    KP.renderAd(document.getElementById('hub-ad-top'));
     try {
       setInterval(function () { if (!document.hidden && !document.body.classList.contains('playing')) KP.nextAff(); }, 15000);
     } catch (e) {}

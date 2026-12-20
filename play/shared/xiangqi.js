@@ -2,7 +2,19 @@
 (function () {
   'use strict';
   var KP = window.KP;
-  var STAGES = [{ lv: 0 }, { lv: 1 }, { lv: 1 }, { lv: 2 }, { lv: 2 }, { lv: 3 }];
+  /* 16단계: 초급(입문~초급) · 중급 · 고급 · 최고난도(명인·국수) */
+  var STAGES = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8].map(function (lv, i) { return { lv: lv, n: i }; });
+  var LV_CFG = [
+    { rand: 0.40, depth: 1, noise: 40, pick: 3 },
+    { rand: 0.15, depth: 1, noise: 25, pick: 2 },
+    { rand: 0.05, depth: 1, noise: 18, pick: 2 },
+    { rand: 0, depth: 2, noise: 14, pick: 1 },
+    { rand: 0, depth: 2, noise: 8, pick: 1 },
+    { rand: 0, depth: 2, noise: 4, pick: 1 },
+    { rand: 0, depth: 2, noise: 2, pick: 1 },
+    { rand: 0, depth: 3, noise: 0, pick: 1 },
+    { rand: 0, depth: 3, noise: 0, pick: 1 }
+  ];
   var W = 9, H = 10;
   var GLYPH = { K: '帥', A: '仕', E: '相', H: '馬', R: '車', C: '炮', P: '兵', k: '將', a: '士', e: '象', h: '馬', r: '車', c: '砲', p: '卒' };
   var XVAL = { k: 1000, r: 90, c: 45, h: 40, e: 20, a: 20, p: 10 };
@@ -189,33 +201,34 @@
   function aiMove(bd, lv, rnd) {
     var ms = legalMoves(bd, 'b');
     if (!ms.length) return null;
-    if (lv === 0 && rnd() < 0.4) return ms[Math.floor(rnd() * ms.length)];
-    var depth = lv <= 1 ? 1 : (lv === 2 ? 2 : 3);
+    var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
+    if (cfg.rand && rnd() < cfg.rand) return ms[Math.floor(rnd() * ms.length)];
+    var depth = cfg.depth;
     var scored = ms.map(function (mv) {
       var sc = search(applyMove(bd, mv), 'r', depth - 1, -Infinity, Infinity);
-      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv <= 1 ? 40 : 12) };
+      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
     });
     scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 3))].mv;
+    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
     return scored[0].mv;
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.xiangqi = { initBoard: initBoard, genPseudo: genPseudo, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, evalBoard: evalBoard, aiMove: aiMove };
+  KP.logic.xiangqi = { initBoard: initBoard, genPseudo: genPseudo, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, evalBoard: evalBoard, aiMove: aiMove, STAGES: STAGES };
 
   KP.register('xiangqi', {
     titleKey: 'g_xiangqi',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 3, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], lv = st.lv;
+      var stName = KP.stageName('xiangqi', ctx.stage) || KP.t('lv' + lv);
       var rnd = KP.rng(6601 + ctx.stage * 37);
       var bd = initBoard(), side = 'r', over = false, busy = false, sel = -1, legal = [], lastMv = null;
       var snaps = [];
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.board({ cols: W, rows: H, cls: 'board--xiangqi', onCell: onCell });
+      if (KP.art && KP.art.applyBoardBg) KP.art.applyBoardBg(board.el, 'xiangqi');
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
@@ -232,7 +245,7 @@
           KP.clear(cell);
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
           var p = bd[i];
-          if (p) cell.appendChild(KP.h('span', { class: 'xpiece ' + (sideOf(p) === 'r' ? 'xpiece--r' : 'xpiece--b'), text: GLYPH[p] }));
+          if (p) cell.innerHTML = (KP.art && KP.art.xiangqiPiece) ? KP.art.xiangqiPiece(GLYPH[p], sideOf(p) === 'r') : GLYPH[p];
         }
         if (lastMv) {
           board.cells[Math.floor(lastMv.from / W)][lastMv.from % W].classList.add('is-sel');
@@ -251,7 +264,7 @@
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
         if (side === 'r') {
-          var s = KP.t('xqTurn', { lv: KP.t('lv' + lv) });
+          var s = KP.t('xqTurn', { lv: stName });
           if (inCheck(bd, 'r')) s += ' · ' + KP.t('xqCheck');
           status.textContent = s;
         } else status.textContent = KP.t('aiThinking');
@@ -272,7 +285,9 @@
       function play(mv) {
         snaps.push({ bd: bd, lastMv: lastMv });
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
+        if (KP.sfx) KP.sfx.play('piece');
         paint();
+        if (inCheck(bd, 'b') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
         var rMoves = legalMoves(bd, 'r');
         if (!rMoves.length) { loseGame(); return; }
         side = 'b'; busy = true; statusText();
@@ -281,6 +296,8 @@
           busy = false;
           if (!ai) { winGame(); return; }
           bd = applyMove(bd, ai); lastMv = ai; paint();
+          if (KP.sfx) KP.sfx.play('piece');
+          if (inCheck(bd, 'r') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
           var mine = legalMoves(bd, 'r');
           if (!mine.length) {
             if (inCheck(bd, 'r')) winGame(); else winGame();
@@ -296,15 +313,11 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('xqWin'));
-        holder.appendChild(ctx.clearStage({ title: KP.t('xqWin'), sub: KP.t('xqWinSub', { lv: KP.t('lv' + lv) }), stars: '★★★' }));
+        holder.appendChild(ctx.clearStage({ title: KP.t('xqWin'), sub: KP.t('xqWinSub', { lv: stName }), stars: '★★★' }));
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
-        holder.appendChild(KP.h('div', { class: 'result' }, [
-          KP.h('h3', { text: KP.t('loseTitle') }),
-          KP.h('p', { text: KP.t('xqLoseSub') }),
-          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-        ]));
+        holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('xqLoseSub') }));
       }
     }
   });

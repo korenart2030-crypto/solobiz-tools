@@ -272,21 +272,26 @@
     el.className = 'solcard ' + (c.up ? 'solcard--up ' + (isRed(c) ? 'solcard--red' : 'solcard--black') : 'solcard--back');
     if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
     if (c.up) {
-      el.innerHTML = '<span class="solcard__r">' + RANKS[c.r] + '</span><span class="solcard__s" aria-hidden="true">' + SUITS[c.s] + '</span>';
+      if (KP.art && KP.art.playingCard) el.innerHTML = KP.art.playingCard(c.r, c.s);
+      else el.innerHTML = '<span class="solcard__r">' + RANKS[c.r] + '</span><span class="solcard__s" aria-hidden="true">' + SUITS[c.s] + '</span>';
       el.setAttribute('aria-label', cardName(c));
-    } else el.setAttribute('aria-label', 'Face-down card');
+    } else {
+      if (KP.art && KP.art.cardBack) el.innerHTML = KP.art.cardBack();
+      el.setAttribute('aria-label', 'Face-down card');
+    }
     return el;
   }
 
-  var STAGE_COUNT = 5;
+  var STAGE_COUNT = 16;
   var STAGES = []; for (var i = 0; i < STAGE_COUNT; i++) STAGES.push({ n: i });
+  var STAGE_SEEDS = [5001, 5077, 5027, 5009, 5023, 5123, 5129, 5063, 5197, 5433, 5125, 5505, 5475, 5021, 5333, 5059];
 
   KP.register('solitaire', {
     titleKey: 'g_solitaire',
     stages: STAGES,
     render: function (root, ctx) {
-      var seed = [5001, 5009, 5021, 5059, 5106][Math.min(ctx.stage, 4)];      /* 검증된 탐욕 승리 시드 (1·2판 draw1 / 3판~ draw3) */
-      var st = makeDeal(seed, ctx.stage < 2 ? 1 : 3);
+      var seed = STAGE_SEEDS[Math.min(ctx.stage, STAGE_SEEDS.length - 1)];      /* 검증된 탐욕 승리 시드 (1~8판 draw1 / 9~16판 draw3) */
+      var st = makeDeal(seed, ctx.stage < 8 ? 1 : 3);
       var sel = null, hint = null, over = false, alive = true;
       ctx.onCleanup(function () { alive = false; });
 
@@ -319,14 +324,9 @@
           slot.appendChild(cleared);
           KP.track('solitaire_win', { stage: ctx.stage + 1, moves: st.moves });
         } else {
-          slot.appendChild(KP.h('div', { class: 'result', 'data-sol-result': 'lose' }, [
-            KP.h('h3', { text: L('loseTitle') }),
-            KP.h('p', { text: L('loseSub') }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-sol-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          var lbox = ctx.loseStage({ title: L('loseTitle'), sub: L('loseSub') });
+          lbox.setAttribute('data-sol-result', 'lose');
+          slot.appendChild(lbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }
       }

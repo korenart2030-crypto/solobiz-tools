@@ -180,17 +180,12 @@
     el.className = 'tmjtile tmjtile--' + tileClass(t);
     if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
     el.setAttribute('aria-label', nm);
-    if (t < 27) {
-      el.innerHTML = '<span class="tmjt__n">' + nm.slice(0, -1) + '</span><span class="tmjt__s">' + nm.slice(-1) + '</span>';
-    } else if (t < 34) {
-      el.innerHTML = '<span class="tmjt__h">' + nm + '</span>';
-    } else {
-      el.innerHTML = '<span class="tmjt__f">' + nm + '</span>';
-    }
+    if (KP.art && KP.art.mahjongFace) el.innerHTML = KP.art.mahjongFace(t < 34 ? t : 34 + ((t - 34) % 8));
+    else el.textContent = nm;
     return el;
   }
 
-  var STAGE_COUNT = 5;
+  var STAGE_COUNT = 16;
   var STAGES = []; for (var i = 0; i < STAGE_COUNT; i++) STAGES.push({ n: i });
 
   KP.register('twmahjong', {
@@ -255,6 +250,7 @@
         st.players[p].hand.splice(idx, 1);
         st.players[p].discards.push(d);
         log('aiDiscard', { name: pName(p), tile: tileName(d) });
+        if (KP.sfx) KP.sfx.play('tile');
         afterDiscard(p, d);
       }
       function flushFlowerLogs() {
@@ -280,6 +276,7 @@
           if (q === 0) continue;
           if (canWinWithTile(st.players[q].hand, st.players[q].melds, d)) {
             log('aiHu', { name: pName(q) });
+            if (KP.act) KP.act.show('🀄', '胡了!', { sfx: 'gogo', speak: '胡了!' });
             finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
             return;
           }
@@ -331,6 +328,7 @@
         st.players[0].discards.push(d);
         st.humanCanHu = false; st.drawn = null; st.ankan = null;
         log('youDiscard', { tile: tileName(d) });
+        if (KP.sfx) KP.sfx.play('tile');
         afterDiscard(0, d);
       }
       function claimChoice(kind) {
@@ -353,6 +351,7 @@
           st.players[0].melds.push({ type: 'pon', tiles: [d, d, d], from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youPon', { tile: tileName(d) });
+          if (KP.act) KP.act.show('🀄', '碰!', { sfx: 'gogo', speak: '碰!' });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
@@ -361,6 +360,7 @@
           st.players[0].melds.push({ type: 'kan', tiles: [d, d, d, d], from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youKan', { tile: tileName(d) });
+          if (KP.act) KP.act.show('🀄', '槓!', { sfx: 'gogo', speak: '槓!' });
           st.claims = null; st.turn = 0;
           var rep = drawFor(st, 0); flushFlowerLogs();
           if (rep === null) { finishDraw(); return; }
@@ -376,12 +376,14 @@
           st.players[0].melds.push({ type: 'chi', tiles: tiles, from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youChi', { tile: tileName(d), set: tiles.map(tileName).join(' ') });
+          if (KP.act) KP.act.show('🀄', '吃!', { sfx: 'gogo', speak: '吃!' });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
       }
       function doHuSelf() {
         if (!aliveOk() || !st.humanCanHu) return;
+        if (KP.act) KP.act.show('🀄', '自摸!', { sfx: 'gogo', speak: '自摸!' });
         finishRound({ kind: 'win', settle: settle(st, 0, true, null) });
       }
       function doAnkan() {
@@ -407,13 +409,9 @@
         KP.clear(slot);
         var win = res.kind === 'win' && res.settle.winner === 0;
         if (res.kind === 'draw') {
-          slot.appendChild(KP.h('div', { class: 'result', 'data-tmj-result': 'draw' }, [
-            KP.h('h3', { text: L('drawTitle') }), KP.h('p', { text: L('drawSub') }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-tmj-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          dbox.setAttribute('data-tmj-result', 'draw');
+          slot.appendChild(dbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
         }
@@ -431,15 +429,10 @@
           cleared.insertBefore(taiBox, cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
         } else {
-          slot.appendChild(KP.h('div', { class: 'result', 'data-tmj-result': 'lose', 'data-tmj-tai': String(s.tai) }, [
-            KP.h('h3', { text: L('loseTitle') }),
-            KP.h('p', { text: Lf('loseSub', { name: pName(s.winner), tai: s.tai, pts: s.pts }) }),
-            taiBox,
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-tmj-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          var lbox = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { name: pName(s.winner), tai: s.tai, pts: s.pts }) });
+          lbox.setAttribute('data-tmj-result', 'lose'); lbox.setAttribute('data-tmj-tai', String(s.tai));
+          lbox.insertBefore(taiBox, lbox.querySelector('.resultstats'));
+          slot.appendChild(lbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }
       }

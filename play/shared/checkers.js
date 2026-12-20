@@ -2,7 +2,19 @@
 (function () {
   'use strict';
   var KP = window.KP;
-  var STAGES = [{ lv: 0 }, { lv: 1 }, { lv: 1 }, { lv: 2 }, { lv: 2 }, { lv: 3 }];
+  /* 16단계: 초급(새싹~초수) · 중급 · 고급 · 최고난도(명인·국수) */
+  var STAGES = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8].map(function (lv, i) { return { lv: lv, n: i }; });
+  var LV_CFG = [
+    { rand: 0.35, depth: 1, noise: 120, pick: 2 },
+    { rand: 0.15, depth: 1, noise: 70, pick: 2 },
+    { rand: 0.05, depth: 2, noise: 40, pick: 2 },
+    { rand: 0, depth: 2, noise: 20, pick: 1 },
+    { rand: 0, depth: 3, noise: 12, pick: 1 },
+    { rand: 0, depth: 3, noise: 6, pick: 1 },
+    { rand: 0, depth: 4, noise: 2, pick: 1 },
+    { rand: 0, depth: 4, noise: 0, pick: 1 },
+    { rand: 0, depth: 5, noise: 0, pick: 1 }
+  ];
   var ALL4 = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
   function initBoard() {
@@ -98,27 +110,27 @@
   function aiMove(bd, lv, rnd) {
     var moves = genMoves(bd, -1);
     if (!moves.length) return null;
-    if (lv === 0 && rnd() < 0.3) return moves[Math.floor(rnd() * moves.length)];
-    var depth = lv === 0 ? 1 : (lv === 1 ? 2 : (lv === 2 ? 4 : 5));
+    var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
+    if (cfg.rand && rnd() < cfg.rand) return moves[Math.floor(rnd() * moves.length)];
+    var depth = cfg.depth;
     var scored = moves.map(function (mv) {
       var sc = search(mv.board, 1, depth - 1, -Infinity, Infinity); /* red-perspective; AI minimizes */
-      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv === 0 ? 120 : (lv === 1 ? 30 : 8)) };
+      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
     });
     scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
     return scored[0].mv;
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.checkers = { initBoard: initBoard, genMoves: genMoves, evalBoard: evalBoard, aiMove: aiMove, capturesFrom: capturesFrom };
+  KP.logic.checkers = { initBoard: initBoard, genMoves: genMoves, evalBoard: evalBoard, aiMove: aiMove, capturesFrom: capturesFrom, STAGES: STAGES };
 
   KP.register('checkers', {
     titleKey: 'g_checkers',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 3, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], lv = st.lv;
+      var stName = KP.stageName('checkers', ctx.stage) || KP.t('lv' + lv);
       var rnd = KP.rng(5501 + ctx.stage * 41);
       var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [];
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
@@ -157,7 +169,7 @@
       }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
-        if (side === 1) status.textContent = KP.t('chkTurn', { lv: KP.t('lv' + lv) });
+        if (side === 1) status.textContent = KP.t('chkTurn', { lv: stName });
         else status.textContent = KP.t('aiThinking');
       }
       function onCell(r, c) {
@@ -179,6 +191,7 @@
         } else { sel = -1; myMoves = []; paint(); }
       }
       function play(mv) {
+        if (KP.sfx) KP.sfx.play('piece');
         bd = mv.board; sel = -1; myMoves = [];
         paint();
         var opp = genMoves(bd, -1);
@@ -196,15 +209,11 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('chkWin'));
-        holder.appendChild(ctx.clearStage({ title: KP.t('chkWin'), sub: KP.t('chkWinSub', { lv: KP.t('lv' + lv) }), stars: '★★★' }));
+        holder.appendChild(ctx.clearStage({ title: KP.t('chkWin'), sub: KP.t('chkWinSub', { lv: stName }), stars: '★★★' }));
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
-        holder.appendChild(KP.h('div', { class: 'result' }, [
-          KP.h('h3', { text: KP.t('loseTitle') }),
-          KP.h('p', { text: KP.t('chkLoseSub') }),
-          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-        ]));
+        holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('chkLoseSub') }));
       }
     }
   });

@@ -2,9 +2,23 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 16단계: 초급 15급~12급(5×5) → 중급 10급~5급 · 고급 4급~1급 · 최고난도 초단·고단(9×9) */
   var STAGES = [
-    { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 1 }, { w: 5, h: 5, lv: 2 },
-    { w: 9, h: 9, lv: 1 }, { w: 9, h: 9, lv: 2 }, { w: 9, h: 9, lv: 3 }
+    { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 1 }, { w: 5, h: 5, lv: 1 },
+    { w: 9, h: 9, lv: 2 }, { w: 9, h: 9, lv: 2 }, { w: 9, h: 9, lv: 3 }, { w: 9, h: 9, lv: 3 }, { w: 9, h: 9, lv: 4 }, { w: 9, h: 9, lv: 4 },
+    { w: 9, h: 9, lv: 5 }, { w: 9, h: 9, lv: 5 }, { w: 9, h: 9, lv: 6 }, { w: 9, h: 9, lv: 6 },
+    { w: 9, h: 9, lv: 7 }, { w: 9, h: 9, lv: 8 }
+  ];
+  var LV_CFG = [
+    { rand: 0.45, depth: 1, noise: 18, pick: 3 },
+    { rand: 0.15, depth: 1, noise: 10, pick: 2 },
+    { rand: 0.05, depth: 1, noise: 8, pick: 2 },
+    { rand: 0, depth: 1, noise: 5, pick: 2 },
+    { rand: 0, depth: 1, noise: 2, pick: 1 },
+    { rand: 0, depth: 2, noise: 8, pick: 1 },
+    { rand: 0, depth: 2, noise: 4, pick: 1 },
+    { rand: 0, depth: 2, noise: 1.5, pick: 1 },
+    { rand: 0, depth: 2, noise: 0, pick: 1 }
   ];
   var GLYPH = { 1: '歩', 2: '香', 3: '桂', 4: '銀', 5: '金', 6: '角', 7: '飛', 8: '玉', 9: 'と', 10: '杏', 11: '圭', 12: '全', 14: '馬', 15: '龍' };
   var VAL = { 1: 1, 2: 3, 3: 4, 4: 6, 5: 7, 6: 9, 7: 11, 8: 1000, 9: 6, 10: 6, 11: 6, 12: 6, 14: 13, 15: 15 };
@@ -198,29 +212,28 @@
   function aiMove(state, w, h, lv, rnd) {
     var ms = legalMoves(state, w, h, -1);
     if (!ms.length) return null;
-    if (lv === 0 && rnd() < 0.45) return ms[Math.floor(rnd() * ms.length)];
-    var depth = lv <= 1 ? 1 : 2;
+    var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
+    if (cfg.rand && rnd() < cfg.rand) return ms[Math.floor(rnd() * ms.length)];
+    var depth = Math.min(cfg.depth, w === 5 ? 2 : 2);
     var scored = ms.map(function (mv) {
       var ns = applyMove(state, mv, w, h);
       var sc = search(ns, w, h, depth, -Infinity, Infinity); /* sente perspective → AI minimizes */
-      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv === 0 ? 18 : (lv === 1 ? 6 : 1.5)) };
+      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
     });
     scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 3))].mv;
-    if (lv === 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
     return scored[0].mv;
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.shogi = { initState: initState, genMoves: genMoves, applyMove: applyMove, legalMoves: legalMoves, inCheck: inCheck, aiMove: aiMove, evalState: evalState };
+  KP.logic.shogi = { initState: initState, genMoves: genMoves, applyMove: applyMove, legalMoves: legalMoves, inCheck: inCheck, aiMove: aiMove, evalState: evalState, STAGES: STAGES };
 
   KP.register('shogi', {
     titleKey: 'g_shogi',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 2, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], w = st.w, h = st.h, lv = st.lv;
+      var stName = KP.stageLabel('shogi', ctx.stage) || KP.t('lv' + lv);
       var rnd = KP.rng(8201 + ctx.stage * 59);
       var state = initState(w, h);
       var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastTo = -1;
@@ -229,6 +242,7 @@
       var handRow = KP.h('div', { class: 'selrow', id: 'shogi-hand' });
       var promoBox = KP.h('div', { class: 'controlrow' });
       var board = KP.board({ cols: w, rows: h, cls: 'board--shogi', onCell: onCell });
+      if (KP.art && KP.art.applyBoardBg) KP.art.applyBoardBg(board.el, 'shogi');
       if (w === 5) board.el.classList.add('board--mini');
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
@@ -268,7 +282,7 @@
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last');
           var code = state.board[i];
           if (code) {
-            cell.appendChild(KP.h('span', { class: 'spiece ' + (code > 0 ? 'spiece--s' : 'spiece--g'), text: GLYPH[Math.abs(code)] }));
+            cell.innerHTML = (KP.art && KP.art.shogiPiece) ? KP.art.shogiPiece(GLYPH[Math.abs(code)], code < 0, Math.abs(code) >= 9) : GLYPH[Math.abs(code)];
           }
         }
         if (lastTo >= 0) board.cells[Math.floor(lastTo / w)][lastTo % w].classList.add('is-last');
@@ -282,7 +296,7 @@
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
         if (state.side === 1) {
-          var s = KP.t('shogiTurn', { w: w + '×' + h, lv: KP.t('lv' + lv) });
+          var s = KP.t('shogiTurn', { w: w + '×' + h, lv: stName });
           if (inCheck(state, w, h, 1)) s += ' · ' + KP.t('shogiCheck');
           status.textContent = s;
         } else status.textContent = KP.t('aiThinking');
@@ -317,6 +331,9 @@
         KP.clear(promoBox);
         state = applyMove(state, mv, w, h);
         lastTo = mv.to; sel = -1; selDrop = 0; legal = [];
+        if (KP.sfx) KP.sfx.play('piece');
+        if (mv.promo && KP.act) KP.act.show('⬆️', '成り!', { sfx: 'gogo', speak: '成り!' });
+        if (inCheck(state, w, h, -1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
         paint();
         if (!hasKing(state.board, -1)) { winGame(); return; }
         var opLegal = legalMoves(state, w, h, -1);
@@ -327,7 +344,10 @@
           busy = false;
           if (!ai) { winGame(); return; }
           state = applyMove(state, ai, w, h);
-          lastTo = ai.to; paint();
+          lastTo = ai.to;
+          if (KP.sfx) KP.sfx.play('piece');
+          if (inCheck(state, w, h, 1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
+          paint();
           if (!hasKing(state.board, 1)) { loseGame(); return; }
           if (!legalMoves(state, w, h, 1).length) { loseGame(); return; }
           statusText();
@@ -335,15 +355,11 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('shogiWin'));
-        holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: KP.t('lv' + lv) }), stars: '★★★' }));
+        holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }), stars: '★★★' }));
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
-        holder.appendChild(KP.h('div', { class: 'result' }, [
-          KP.h('h3', { text: KP.t('loseTitle') }),
-          KP.h('p', { text: KP.t('shogiLoseSub') }),
-          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-        ]));
+        holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('shogiLoseSub') }));
       }
     }
   });

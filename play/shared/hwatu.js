@@ -113,9 +113,9 @@
     });
   }
 
-  function newRound(seed) {
+  function newRound(seed, stage) {
     var deck = KP.shuffle(makeDeck(), KP.rng((seed || 1) >>> 0));
-    var st = {
+    var st = { stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 7919) >>> 0),
       pHand: deck.slice(0, 10), aHand: deck.slice(10, 20), field: deck.slice(20, 28), stock: deck.slice(28),
       pGot: [], aGot: [], turn: 'p', over: false, goCount: 0, goBy: [],
       decl: { p: [], a: [] }, hundeul: { p: false, a: false }, bomb: { p: false, a: false },
@@ -162,6 +162,13 @@
       if (fi >= 0 && st.field.filter(function (f) { return f.m === c.m; }).length > 1) gain = value(c) + 1;
       if (gain > bestGain) { bestGain = gain; bestI = i; }
     }
+    /* 단계별 AI 실력: 낮은 단계는 가끔 엉뚱한 패를 내고, 높은 단계는 항상 최선수 */
+    var stg = (st.stage != null) ? st.stage : 0;
+    var blunder = Math.max(0, 0.52 - stg * 0.038);
+    if (blunder > 0 && st.rnd && st.rnd() < blunder) {
+      var ri = Math.floor(st.rnd() * hand.length);
+      return Math.min(hand.length - 1, Math.max(0, ri));
+    }
     if (bestGain > 0) return bestI;
     /* 매칭 없음 → 가장 값어치 낮은 패 (같은 달 2장·흔들기 있는 달은 피한다) */
     var cnt = countByMonth(hand), lowI = 0, lowV = 999;
@@ -191,6 +198,24 @@
       var r2 = resolveCard(st, who, sc);
       var ppeok = (!r2.took && tookMonth != null && sc.m === tookMonth && !st.field.some(function (f) { return f.m === sc.m; }));
       evs.push({ t: 'draw', who: who, card: sc, took: r2.took, fieldCard: r2.fieldCard || null, ppeok: ppeok });
+      /* 따닥(쪽): 낸 패로 가져온 뒤 뒤집은 패로도 같은 달을 또 가져옴 */
+      if (evs[0] && evs[0].took && r2.took && evs[0].card.m === sc.m) evs.push({ t: 'ttadak', who: who, month: sc.m });
+      /* 쓰리뻑: 바닥에 같은 달 패가 3장 쌓임 */
+      if (ppeok) {
+        var fcnt = st.field.filter(function (f) { return f.m === sc.m; }).length;
+        if (fcnt >= 3) evs.push({ t: 'threePpeok', who: who, month: sc.m });
+      }
+      /* 멍따: 상대가 흔들어 둔 달의 4번째 패를 내가 가져감 */
+      var opp = who === 'p' ? 'a' : 'p';
+      var takenMonths = [];
+      if (evs[0] && evs[0].took) takenMonths.push(evs[0].card.m);
+      if (r2.took) takenMonths.push(sc.m);
+      takenMonths.forEach(function (mm) {
+        if (st.decl[opp].indexOf(mm) >= 0) {
+          st.decl[opp] = st.decl[opp].filter(function (x) { return x !== mm; });
+          evs.push({ t: 'meongdda', who: who, victim: opp, month: mm });
+        }
+      });
     }
     return evs;
   }
@@ -216,96 +241,9 @@
     ['#5C7FE0', '#3F5DB8'], ['#E0567F', '#B33561'], ['#D96A93', '#AE446E'], ['#B39A4E', '#8A7434'],
     ['#E0B02E', '#B98A1B'], ['#D9603B', '#A83F21'], ['#9B5FC0', '#703E95'], ['#4D8F96', '#316A71']
   ];
-  function motifSvg(m, kind) {
-    var s = '';
-    if (m === 1) { /* 송학: 소나무 */
-      s += '<rect x="44" y="78" width="12" height="44" rx="3" fill="#6B4226"/>' +
-        '<polygon points="50,34 22,66 78,66" fill="#165C3E"/><polygon points="50,52 18,86 82,86" fill="#1B6E4A"/>' +
-        '<polygon points="50,68 14,104 86,104" fill="#23805A"/>';
-      if (kind === 'gwang') s += '<circle cx="64" cy="54" r="10" fill="#FFF7E0"/><path d="M56 52 q8 -14 16 0 q-8 5 -16 0z" fill="#E4483C"/>';
-    } else if (m === 2) { /* 매조: 매화 */
-      s += '<path d="M22 92 Q46 66 76 54" fill="none" stroke="#5A3A28" stroke-width="6" stroke-linecap="round"/>' +
-        '<circle cx="34" cy="76" r="9" fill="#FFD1E0"/><circle cx="52" cy="66" r="10" fill="#FFB6CE"/>' +
-        '<circle cx="70" cy="54" r="9" fill="#FFD1E0"/><circle cx="58" cy="84" r="8" fill="#FF8FB4"/>' +
-        '<circle cx="42" cy="60" r="7" fill="#FFE4EC"/>';
-      if (kind === 'yeol') s += '<ellipse cx="26" cy="52" rx="8" ry="5" fill="#FFF3C4"/><circle cx="22" cy="49" r="2.6" fill="#3A2A1A"/>';
-    } else if (m === 3) { /* 벚꽃 */
-      s += '<g fill="#FFD9E6"><circle cx="50" cy="46" r="13"/><circle cx="32" cy="66" r="11"/><circle cx="68" cy="66" r="11"/>' +
-        '<circle cx="42" cy="86" r="10"/><circle cx="62" cy="88" r="10"/></g>' +
-        '<g fill="#FF8FB6"><circle cx="50" cy="46" r="6"/><circle cx="32" cy="66" r="5"/><circle cx="68" cy="66" r="5"/>' +
-        '<circle cx="42" cy="86" r="4.5"/><circle cx="62" cy="88" r="4.5"/></g>';
-      if (kind === 'gwang') s += '<rect x="16" y="26" width="68" height="16" rx="4" fill="#2D2D3A"/><rect x="20" y="30" width="60" height="4" fill="#F6C343"/>';
-    } else if (m === 4) { /* 등나무 */
-      s += '<path d="M20 34 Q50 42 80 34" fill="none" stroke="#2E6B3E" stroke-width="5"/>' +
-        '<g fill="#C9A6F2"><ellipse cx="34" cy="52" rx="8" ry="12"/><ellipse cx="34" cy="70" rx="7" ry="11"/><ellipse cx="34" cy="86" rx="6" ry="9"/>' +
-        '<ellipse cx="66" cy="48" rx="8" ry="12"/><ellipse cx="66" cy="66" rx="7" ry="11"/><ellipse cx="66" cy="82" rx="6" ry="9"/></g>';
-      if (kind === 'yeol') s += '<path d="M44 90 q10 -10 22 -4 q-10 10 -22 4z" fill="#3B3B4D"/><circle cx="62" cy="87" r="2.5" fill="#F6C343"/>';
-    } else if (m === 5) { /* 난초 */
-      s += '<path d="M40 110 Q36 76 44 46 M52 110 Q56 78 50 50 M62 108 Q68 82 74 62" fill="none" stroke="#2E6B3E" stroke-width="5" stroke-linecap="round"/>' +
-        '<g fill="#8E7CF0"><ellipse cx="44" cy="42" rx="7" ry="11"/><ellipse cx="50" cy="46" rx="15" ry="6" transform="rotate(-18 50 46)"/></g>' +
-        '<circle cx="48" cy="44" r="3.5" fill="#F6D743"/>';
-    } else if (m === 6) { /* 모란 */
-      s += '<g fill="#FF8BA8"><circle cx="50" cy="52" r="14"/><circle cx="34" cy="66" r="14"/><circle cx="66" cy="66" r="14"/>' +
-        '<circle cx="42" cy="82" r="13"/><circle cx="62" cy="82" r="13"/></g><circle cx="50" cy="68" r="11" fill="#F6D743"/>' +
-        '<circle cx="50" cy="68" r="5" fill="#C53457"/>';
-      if (kind === 'yeol') s += '<path d="M24 52 q-8 -10 4 -14 q10 6 6 16z" fill="#3FA7D6"/><path d="M30 52 q8 -10 -4 -14 q-10 6 -6 16z" fill="#2E86B8"/>';
-    } else if (m === 7) { /* 홍싸리 */
-      s += '<path d="M50 112 Q44 80 50 44 M36 108 Q30 84 26 62 M64 108 Q70 84 74 62" fill="none" stroke="#346B3A" stroke-width="4" stroke-linecap="round"/>' +
-        '<g fill="#FF7DA8"><circle cx="48" cy="46" r="8"/><circle cx="28" cy="58" r="7"/><circle cx="72" cy="58" r="7"/><circle cx="42" cy="68" r="6"/><circle cx="58" cy="70" r="6"/></g>';
-    } else if (m === 8) { /* 공산: 억새와 달 */
-      s += '<path d="M20 110 Q32 74 24 46 M40 110 Q44 78 40 52 M60 110 Q64 78 68 48 M78 110 Q74 80 80 56" fill="none" stroke="#E8D9A0" stroke-width="5" stroke-linecap="round"/>';
-      if (kind === 'gwang') s += '<circle cx="58" cy="44" r="20" fill="#FFE27A"/><circle cx="58" cy="44" r="26" fill="rgba(255,255,255,.16)"/>';
-      if (kind === 'yeol') s += '<path d="M34 40 q6 -6 12 0 q6 -6 12 0 M52 32 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#3B3B4D" stroke-width="3" stroke-linecap="round"/>';
-    } else if (m === 9) { /* 국화 */
-      s += '<g fill="#FFF0A8"><circle cx="50" cy="46" r="12"/><circle cx="36" cy="60" r="12"/><circle cx="64" cy="60" r="12"/><circle cx="40" cy="82" r="12"/><circle cx="60" cy="82" r="12"/></g>' +
-        '<circle cx="50" cy="66" r="10" fill="#F0B429"/>';
-      if (kind === 'yeol') s += '<ellipse cx="50" cy="66" rx="10" ry="5" fill="#E4483C"/><rect x="46" y="72" width="8" height="4" fill="#E4483C"/>';
-    } else if (m === 10) { /* 단풍 */
-      s += '<g fill="#F28C28"><polygon points="50,34 58,50 74,44 64,58 80,66 60,68 58,88 50,70 40,88 40,68 20,66 36,58 26,44 42,50"/>' +
-        '<polygon points="26,42 32,52 24,58 20,50" fill="#E25822"/><polygon points="76,88 70,78 78,72 82,82" fill="#E25822"/></g>' +
-        '<rect x="49" y="84" width="4" height="22" fill="#7A4A2A"/>';
-    } else if (m === 11) { /* 오동 */
-      s += '<path d="M50 110 Q46 74 50 36" fill="none" stroke="#5A3A28" stroke-width="6" stroke-linecap="round"/>' +
-        '<g fill="#D6A8F0"><ellipse cx="36" cy="46" rx="9" ry="12"/><ellipse cx="64" cy="46" rx="9" ry="12"/><ellipse cx="50" cy="62" rx="9" ry="12"/></g>' +
-        '<g fill="#2E7D4F"><ellipse cx="28" cy="72" rx="14" ry="7" transform="rotate(-24 28 72)"/><ellipse cx="72" cy="72" rx="14" ry="7" transform="rotate(24 72 72)"/></g>';
-      if (kind === 'gwang') s += '<path d="M58 28 q16 0 20 14 q-12 -6 -20 -2z" fill="#F6C343"/><circle cx="64" cy="34" r="3" fill="#E4483C"/>';
-    } else { /* 12월 비: 버드나무와 비 */
-      s += '<path d="M26 24 Q40 50 30 112 M44 22 Q52 56 46 108 M62 26 Q66 58 68 104 M78 30 Q76 62 82 96" fill="none" stroke="#5C7F6B" stroke-width="4" stroke-linecap="round"/>' +
-        '<g stroke="#BDE4F2" stroke-width="3" stroke-linecap="round"><line x1="20" y1="40" x2="16" y2="54"/><line x1="36" y1="58" x2="32" y2="72"/><line x1="54" y1="44" x2="50" y2="58"/><line x1="72" y1="62" x2="68" y2="76"/><line x1="88" y1="46" x2="84" y2="60"/></g>';
-      if (kind === 'gwang') s += '<path d="M26 78 Q50 48 74 78 Z" fill="#E8DCC0" stroke="#5A4A33" stroke-width="3"/><rect x="48" y="78" width="4" height="26" fill="#5A4A33"/><circle cx="50" cy="70" r="7" fill="#F2C4A6"/>';
-      if (kind === 'yeol') s += '<path d="M40 56 q12 -10 24 -2 q-4 8 -14 8 q4 7 -2 12 q-4 -8 -8 -18z" fill="#2D2D3A"/>';
-      if (kind === 'doublepi') s += '<rect x="10" y="46" width="80" height="62" rx="8" fill="rgba(20,20,28,.55)"/>';
-    }
-    return s;
-  }
   function svgFor(c) {
-    var bg = MONTH_BG[c.m - 1];
-    var gid = 'hwb' + c.id;
-    var s = '<svg viewBox="0 0 100 150" class="hwsvg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + bg[0] + '"/><stop offset="1" stop-color="' + bg[1] + '"/></linearGradient></defs>' +
-      '<rect x="1.5" y="1.5" width="97" height="147" rx="10" fill="url(#' + gid + ')" stroke="rgba(255,255,255,.55)" stroke-width="2"/>' +
-      '<rect x="4" y="4" width="92" height="142" rx="8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>' +
-      motifSvg(c.m, c.kind);
-    /* 월 표시 (왼쪽 위) */
-    s += '<rect x="5" y="5" width="34" height="22" rx="8" fill="rgba(15,20,20,.72)"/>' +
-      '<text x="22" y="21" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF7E0">' + c.m + (UI.monthUnit || '') + '</text>';
-    if (c.kind === 'gwang') {
-      s += '<circle cx="72" cy="36" r="20" fill="#F6C343" stroke="#FFF7E0" stroke-width="3"/>' +
-        '<circle cx="72" cy="36" r="15" fill="none" stroke="#B8860B" stroke-width="1.5"/>' +
-        '<text x="72" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#5A3600">' + (UI.kindNames.gwang || '광') + '</text>';
-    } else if (c.kind === 'yeol') {
-      s += '<rect x="58" y="8" width="36" height="20" rx="10" fill="#D64545" stroke="#FFF7E0" stroke-width="2"/>' +
-        '<text x="76" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF7E0">' + (UI.kindNames.yeol || '열끗') + '</text>';
-    } else if (c.kind === 'ttang') {
-      var tc = { hong: '#C83737', cho: '#237A4B', cheong: '#2E5FA3', bi: '#4A6B7A' }[c.tc] || '#555';
-      s += '<rect x="0" y="104" width="100" height="30" fill="' + tc + '"/>' +
-        '<text x="50" y="125" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF7E0">' + (UI.ttangNames[c.tc] || '') + '</text>';
-    } else {
-      var label = c.kind === 'doublepi' ? (UI.kindNames.doublepi || '쌍피') : (UI.kindNames.pi || '피');
-      s += '<circle cx="82" cy="130" r="11" fill="rgba(255,247,224,.92)"/><text x="82" y="135" text-anchor="middle" font-size="12" font-weight="900" fill="#B42318">' + label + '</text>';
-    }
-    s += '</svg>';
-    return s;
+    if (KP.art && KP.art.wafuCard) return KP.art.wafuCard(c, { mode: 'ko', ui: UI });
+    return '';
   }
 
   function cardEl(c, extraCls, tag) {
@@ -328,7 +266,7 @@
   }
 
   /* ============================ 화면 ============================ */
-  var STAGE_COUNT = 5;
+  var STAGE_COUNT = 16;
   var STAGES = []; for (var i = 0; i < STAGE_COUNT; i++) STAGES.push({ n: i });
 
   KP.register('hwatu', {
@@ -336,7 +274,7 @@
     stages: STAGES,
     render: function (root, ctx) {
       var seed = 7100 + ctx.stage * 97;
-      var st = newRound(seed);
+      var st = newRound(seed, ctx.stage);
       var alive = true, timer = 0, awaiting = false, aiBusy = false;
       ctx.onCleanup(function () { alive = false; clearTimeout(timer); });
 
@@ -354,21 +292,39 @@
 
       function logLine(txt) { st.log.push(txt); }
 
+      function actShow(emoji, text, sfxName) {
+        if (KP.act && KP.act.show) KP.act.show(emoji, text, { sfx: sfxName || 'gogo', speak: text });
+      }
       function dumpEvents(evs) {
         evs.forEach(function (e) {
-          if (e.t === 'bomb') logLine(Lf('bomb', { month: e.month + (UI.monthUnit || '') }));
-          else if (e.t === 'shake') logLine(Lf('shake', { month: e.month + (UI.monthUnit || '') }));
-          else if (e.t === 'shakeHit') logLine(Lf('shakeHit', { month: e.month + (UI.monthUnit || '') }));
+          if (e.t === 'bomb') { logLine(Lf('bomb', { month: e.month + (UI.monthUnit || '') })); actShow('💥', '폭탄!'); if (KP.sfx) KP.sfx.play('gogo'); }
+          else if (e.t === 'shake') { logLine(Lf('shake', { month: e.month + (UI.monthUnit || '') })); actShow('🫨', '흔들기!'); }
+          else if (e.t === 'shakeHit') { logLine(Lf('shakeHit', { month: e.month + (UI.monthUnit || '') })); actShow('🫨', '흔들기 성공!'); }
+          else if (e.t === 'ttadak') { logLine('따닥!'); actShow('✌️', '따닥!'); }
+          else if (e.t === 'threePpeok') { logLine('쓰리뻑!'); actShow('💥💥💥', '쓰리뻑!'); }
+          else if (e.t === 'meongdda') { logLine('멍따!'); actShow('😵', '멍따!'); }
           else if (e.t === 'play') {
             logLine(e.who === 'p' ? Lf('youPlayed', { card: cardLabel(e.card) }) : Lf('aiPlayed', { card: cardLabel(e.card) }));
+            if (KP.sfx) KP.sfx.play('card');
             if (e.took) logLine(Lf('took', { card: cardLabel(e.fieldCard || e.card) }));
             else logLine(Lf('toField', { card: cardLabel(e.card) }));
           } else if (e.t === 'draw') {
             logLine(Lf('drawCard', { card: cardLabel(e.card) }));
             if (e.took) logLine(Lf('drawTook', { card: cardLabel(e.card) }));
-            else if (e.ppeok) logLine(L('ppeok'));
+            else if (e.ppeok) { logLine(L('ppeok')); actShow('💥', '뻑!', 'bad'); }
           }
         });
+      }
+      function goName(n) {
+        return n === 1 ? '원고!' : n === 2 ? '투고!' : n === 3 ? '쓰리고!' : n === 4 ? '포고!' : n === 5 ? '파이브고!' : '식스고!';
+      }
+      function goEmoji(n) {
+        return n === 1 ? '☝️' : n === 2 ? '✌️' : n === 3 ? '🤟' : n === 4 ? '🖖' : n === 5 ? '🖐️' : '🤙';
+      }
+      function goAct(n) {
+        var nm = goName(n);
+        if (KP.act && KP.act.show) KP.act.show(goEmoji(n), nm, { sfx: 'gogo', speak: nm, num: n, sub: n + '고' });
+        if (KP.sfx) KP.sfx.play('gogo');
       }
 
       function paint() {
@@ -468,14 +424,19 @@
         var as = scoreOf(st.aGot).total;
         if (as >= 7) {
           var remaining = st.pHand.length + st.stock.length;
-          var shouldStop = (as >= 10) || (st.goCount >= 2) || (remaining <= 4);
+          var sg = ctx.stage || 0;
+          var shouldStop = sg < 4 ? (as >= 7 || remaining <= 8)
+            : (sg < 10 ? ((as >= 9) || st.goCount >= 1 || remaining <= 6)
+              : (sg < 14 ? ((as >= 10) || st.goCount >= 2 || remaining <= 4)
+                : ((as >= 12 && remaining <= 10) || st.goCount >= 2 || (remaining <= 5 && as >= 8))));
           if (shouldStop) {
             aiBusy = false;
             logLine(L('aiStop'));
+            if (KP.act && KP.act.show) KP.act.show('🛑', '스톱!', { sfx: 'stop', speak: '스톱!' });
             finishRound({ draw: false, settle: settle(st, 'a', 'stop') });
             return;
           }
-          st.goCount++; st.goBy.push('a'); logLine(L('aiGo'));
+          st.goCount++; st.goBy.push('a'); logLine(L('aiGo')); goAct(st.goCount);
         }
         if (!st.aHand.length && !st.stock.length) { aiBusy = false; finishRound(finishExhausted(st)); return; }
         aiBusy = false; st.turn = 'p'; paint();
@@ -483,11 +444,13 @@
       function doGo() {
         if (!alive || !awaiting) return;
         awaiting = false; st.goCount++; st.goBy.push('p'); logLine(L('btnGo'));
+        goAct(st.goCount);
         paint(); advanceAfterHuman();
       }
       function doStop() {
         if (!alive || !awaiting) return;
         awaiting = false;
+        if (KP.act && KP.act.show) KP.act.show('🛑', '스톱!', { sfx: 'stop', speak: '스톱!' });
         finishRound({ draw: false, settle: settle(st, 'p', 'stop') });
       }
 
@@ -524,14 +487,9 @@
         paint();
         KP.clear(slot);
         if (res0.draw) {
-          slot.appendChild(KP.h('div', { class: 'result', 'data-hw-result': 'draw' }, [
-            KP.h('h3', { text: L('drawTitle') }),
-            KP.h('p', { text: L('drawSub') }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-hw-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          dbox.setAttribute('data-hw-result', 'draw');
+          slot.appendChild(dbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
         }
@@ -545,15 +503,9 @@
           cleared.insertBefore(breakdownHtml(res), cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
         } else {
-          var box = KP.h('div', { class: 'result', 'data-hw-result': 'lose', 'data-hw-score-final': String(res.score) }, [
-            KP.h('h3', { text: L('loseTitle') }),
-            KP.h('p', { text: Lf('loseSub', { score: res.score }) }),
-            breakdownHtml(res)
-          ]);
-          box.appendChild(KP.h('div', { class: 'ctrls' }, [
-            KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-hw-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-            (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-          ]));
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }) });
+          box.setAttribute('data-hw-result', 'lose'); box.setAttribute('data-hw-score-final', String(res.score));
+          box.insertBefore(breakdownHtml(res), box.querySelector('.resultstats'));
           slot.appendChild(box);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }

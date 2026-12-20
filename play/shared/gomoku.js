@@ -2,9 +2,22 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 16단계: 초급(입문~초수) · 중급(중수~달인) · 고급(고수~귀곡) · 최고난도(명인·국수) */
   var STAGES = [
-    { b: 9, lv: 0 }, { b: 9, lv: 1 }, { b: 13, lv: 1 },
-    { b: 13, lv: 2 }, { b: 15, lv: 2 }, { b: 15, lv: 3 }
+    { b: 9, lv: 0 }, { b: 9, lv: 1 }, { b: 9, lv: 1 }, { b: 9, lv: 2 },
+    { b: 9, lv: 2 }, { b: 9, lv: 3 }, { b: 13, lv: 3 }, { b: 13, lv: 4 }, { b: 13, lv: 4 }, { b: 13, lv: 5 },
+    { b: 13, lv: 5 }, { b: 13, lv: 6 }, { b: 15, lv: 6 }, { b: 15, lv: 7 }, { b: 15, lv: 7 }, { b: 15, lv: 8 }
+  ];
+  var LEVEL = [
+    { wd: 0.35, noise: 5, rp: 0.25, block: 0.6, ply: 0, top: 1 },
+    { wd: 0.70, noise: 3, rp: 0.10, block: 1, ply: 0, top: 1 },
+    { wd: 0.88, noise: 2, rp: 0.04, block: 1, ply: 0, top: 1 },
+    { wd: 0.95, noise: 1, rp: 0, block: 1, ply: 0, top: 1 },
+    { wd: 1.00, noise: 0.5, rp: 0, block: 1, ply: 2, top: 8 },
+    { wd: 1.05, noise: 0, rp: 0, block: 1, ply: 2, top: 10 },
+    { wd: 1.10, noise: 0, rp: 0, block: 1, ply: 3, top: 12 },
+    { wd: 1.15, noise: 0, rp: 0, block: 1, ply: 3, top: 14 },
+    { wd: 1.20, noise: 0, rp: 0, block: 1, ply: 3, top: 18 }
   ];
   var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
@@ -72,10 +85,20 @@
     return best;
   }
 
+  function bestThreat(bd, b, p) {
+    var cs = candidates(bd, b), best = null, bestS = -1;
+    for (var i = 0; i < cs.length; i++) {
+      var s = pointScore(bd, b, cs[i][0], cs[i][1], p) + 0.6 * pointScore(bd, b, cs[i][0], cs[i][1], 3 - p);
+      if (s > bestS) { bestS = s; best = cs[i]; }
+    }
+    return { r: best ? best[0] : -1, c: best ? best[1] : -1, score: Math.max(0, bestS) };
+  }
+
   function aiMove(bd, b, lv, rnd) {
     var cs = candidates(bd, b);
     if (!cs.length) return null;
     if (cs.length === 1) return cs[0];
+    var cfg = LEVEL[Math.min(LEVEL.length - 1, Math.max(0, lv))];
     var scored = cs.map(function (p) {
       return { r: p[0], c: p[1], atk: pointScore(bd, b, p[0], p[1], 2), def: pointScore(bd, b, p[0], p[1], 1) };
     });
@@ -85,52 +108,53 @@
       if (!block && scored[i].def >= 1000000) block = scored[i];
     }
     if (win) return [win.r, win.c];
-    if (block) {
-      if (lv > 0 || rnd() < 0.45) return [block.r, block.c];
-    }
-    var wDef = lv === 0 ? 0.35 : (lv === 1 ? 0.75 : (lv === 2 ? 0.95 : 1.0));
-    var noiseMax = lv === 0 ? 5 : (lv === 1 ? 3 : (lv === 2 ? 1 : 0));
-    var randProb = lv === 0 ? 0.28 : (lv === 1 ? 0.12 : 0);
-    for (i = 0; i < scored.length; i++) scored[i].s = scored[i].atk + wDef * scored[i].def;
+    if (block && rnd() < cfg.block) return [block.r, block.c];
+    for (i = 0; i < scored.length; i++) scored[i].s = scored[i].atk + cfg.wd * scored[i].def + (rnd() - 0.5) * cfg.noise;
     scored.sort(function (a, c) { return c.s - a.s; });
-    if (lv === 3) {
-      var top = scored.slice(0, 8), bestNet = -Infinity, bestMv = top[0];
+    if (cfg.rp && rnd() < cfg.rp) {
+      var q = cs[Math.floor(rnd() * cs.length)];
+      return [q[0], q[1]];
+    }
+    if (cfg.ply >= 2) {
+      var top = scored.slice(0, cfg.top), bestNet = -Infinity, bestMv = top[0];
       for (i = 0; i < top.length; i++) {
-        var x = top[i];
-        bd[x.r * b + x.c] = 2;
-        var reply = bestReply(bd, b, 1);
-        bd[x.r * b + x.c] = 0;
-        var net = x.atk + 0.9 * x.def - 0.8 * reply;
+        var x = top[i], idx = x.r * b + x.c;
+        bd[idx] = 2;
+        var oppBest = bestThreat(bd, b, 1);
+        var net = x.atk + 0.95 * x.def - 0.85 * oppBest.score;
+        if (cfg.ply >= 3 && oppBest.r >= 0) {
+          var oi = oppBest.r * b + oppBest.c;
+          bd[oi] = 1;
+          var follow = bestThreat(bd, b, 2).score;
+          bd[oi] = 0;
+          net += 0.58 * follow;
+        }
+        bd[idx] = 0;
         if (net > bestNet) { bestNet = net; bestMv = x; }
       }
       return [bestMv.r, bestMv.c];
     }
-    if (randProb && rnd() < randProb) {
-      var q = cs[Math.floor(rnd() * cs.length)];
-      return [q[0], q[1]];
-    }
-    var k = Math.min(noiseMax, scored.length - 1);
+    var k = Math.min(cfg.noise > 0 ? Math.max(1, Math.round(cfg.noise)) : 0, scored.length - 1);
     var pick = scored[Math.floor(rnd() * (k + 1))];
     return [pick.r, pick.c];
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.gomoku = { winLine: winLine, pointScore: pointScore, aiMove: aiMove, candidates: candidates, STAGES: STAGES };
+  KP.logic.gomoku = { winLine: winLine, pointScore: pointScore, aiMove: aiMove, candidates: candidates, bestThreat: bestThreat, STAGES: STAGES, LEVEL: LEVEL };
 
   KP.register('gomoku', {
     titleKey: 'g_gomoku',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 3, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
+      var stName = KP.stageLabel('gomoku', ctx.stage) || KP.t('lv' + lv);
       var rnd = KP.rng(9001 + ctx.stage * 131);
       var bd = new Array(b * b); for (var z = 0; z < b * b; z++) bd[z] = 0;
       var turn = 1, over = false, busy = false, history = [], lastCell = null;
 
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
-      var board = KP.board({ cols: b, onCell: onCell });
+      var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell });
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
@@ -143,7 +167,7 @@
       function updateStatus(extra) {
         var s;
         if (over) s = extra || '';
-        else if (turn === 1) s = KP.t('gomokuTurn', { n: b, lv: KP.t('lv' + lv) });
+        else if (turn === 1) s = KP.t('gomokuTurn', { n: b, lv: stName });
         else s = KP.t('aiThinking');
         status.textContent = s;
       }
@@ -161,6 +185,7 @@
         cell.appendChild(KP.h('span', { class: 'stone ' + (p === 1 ? 'stone--b' : 'stone--w') }));
         history.push([r, c]);
         markLast(r, c);
+        if (KP.sfx) KP.sfx.play('stone');
       }
       function onCell(r, c) {
         if (over || busy || turn !== 1 || bd[r * b + c]) return;
@@ -203,19 +228,13 @@
           updateStatus(KP.t('gomokuWin'));
           var panel = ctx.clearStage({
             title: KP.t('gomokuWin'),
-            sub: KP.t('gomokuWinSub', { n: b, lv: KP.t('lv' + lv) }),
+            sub: KP.t('gomokuWinSub', { n: b, lv: stName }),
             stars: '★★★'
           });
           holder.appendChild(panel);
         } else {
           updateStatus(winner === 2 ? KP.t('loseTitle') : '');
-          holder.appendChild(KP.h('div', { class: 'result' }, [
-            KP.h('h3', { text: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle') }),
-            KP.h('p', { text: KP.t('gomokuLoseSub') }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
-            ])
-          ]));
+          holder.appendChild(ctx.loseStage({ title: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle'), sub: KP.t('gomokuLoseSub') }));
         }
       }
     }

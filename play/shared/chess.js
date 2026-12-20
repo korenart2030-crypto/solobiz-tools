@@ -2,7 +2,20 @@
 (function () {
   'use strict';
   var KP = window.KP;
-  var STAGES = [{ lv: 0 }, { lv: 1 }, { lv: 1 }, { lv: 2 }, { lv: 2 }, { lv: 3 }];
+  /* 16단계: 600 Beginner ~ 2200 Grandmaster (초급 600~900 · 중급 1000~1500 · 고급 1600~1900 · 최고난도 2000~2200) */
+  var STAGES = [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2200].map(function (r, i) {
+    return { rating: r, lv: [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7][i] };
+  });
+  var LV_CFG = [
+    { rand: 0.55, depth: 1, noise: 70, pick: 3 },
+    { rand: 0.15, depth: 1, noise: 45, pick: 2 },
+    { rand: 0, depth: 1, noise: 30, pick: 2 },
+    { rand: 0, depth: 1, noise: 18, pick: 1 },
+    { rand: 0, depth: 2, noise: 10, pick: 1 },
+    { rand: 0, depth: 2, noise: 3, pick: 1 },
+    { rand: 0, depth: 3, noise: 0, pick: 1 },
+    { rand: 0, depth: 3, noise: 0, pick: 1 }
+  ];
   var N_DIRS = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
   var B_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
   var R_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
@@ -214,30 +227,29 @@
   function aiMove(pos, lv, rnd) {
     var moves = legalMoves(pos);
     if (!moves.length) return null;
-    if (lv === 0 && rnd() < 0.5) return moves[Math.floor(rnd() * moves.length)];
-    var depth = lv <= 1 ? 1 : (lv === 2 ? 2 : 3);
+    var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
+    if (cfg.rand && rnd() < cfg.rand) return moves[Math.floor(rnd() * moves.length)];
+    var depth = cfg.depth;
     var scored = moves.map(function (mv) {
       var np = applyMove(pos, mv);
       var sc = search(np, depth - 1, -Infinity, Infinity); /* white-perspective; AI is black → minimize */
-      return { mv: mv, sc: sc + (rnd() - 0.5) * (lv <= 1 ? 60 : (lv === 2 ? 20 : 0)) };
+      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
     });
     scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (lv === 0) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 3))].mv;
-    if (lv === 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * 2))].mv;
+    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
     return scored[0].mv;
   }
   function sqName(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
 
   KP.logic = KP.logic || {};
-  KP.logic.chess = { initialPos: initialPos, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, genPseudo: genPseudo, isAttacked: isAttacked, evalPos: evalPos, aiMove: aiMove, sqName: sqName };
+  KP.logic.chess = { initialPos: initialPos, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, genPseudo: genPseudo, isAttacked: isAttacked, evalPos: evalPos, aiMove: aiMove, sqName: sqName, STAGES: STAGES, LV_CFG: LV_CFG };
 
   KP.register('chess', {
     titleKey: 'g_chess',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 3, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], lv = st.lv;
+      var stName = KP.stageName('chess', ctx.stage) || KP.t('lv' + lv);
       var rnd = KP.rng(3301 + ctx.stage * 53);
       var pos = initialPos();
       var over = false, busy = false, sel = -1, legal = [], lastMv = null;
@@ -262,7 +274,7 @@
           KP.clear(cell);
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
           var p = pos.board[i];
-          if (p) cell.appendChild(KP.h('span', { class: 'piece ' + (isW(p) ? 'piece--w' : 'piece--b'), text: GLYPH[p] }));
+          if (p) cell.innerHTML = (KP.art && KP.art.chessPiece) ? KP.art.chessPiece(p) : GLYPH[p];
         }
         if (lastMv) {
           board.cells[lastMv.from >> 3][lastMv.from & 7].classList.add('is-sel');
@@ -280,7 +292,7 @@
       }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
-        var s = KP.t('chessTurn', { lv: KP.t('lv' + lv) });
+        var s = KP.t('chessTurn', { lv: stName });
         if (inCheck(pos.board, pos.turn)) s += ' · ' + KP.t('chessCheck');
         status.textContent = s;
       }
@@ -302,7 +314,9 @@
         snaps.push({ pos: pos, lastMv: lastMv });
         pos = applyMove(pos, mv);
         lastMv = mv; sel = -1; legal = [];
+        if (KP.sfx) KP.sfx.play('piece');
         paint();
+        if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
         var moves = legalMoves(pos);
         if (!moves.length) {
           if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
@@ -315,7 +329,9 @@
           busy = false;
           if (!ai) { endGame(false); return; }
           pos = applyMove(pos, ai); lastMv = ai;
+          if (KP.sfx) KP.sfx.play('piece');
           paint();
+          if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
           var mv2 = legalMoves(pos);
           if (!mv2.length) {
             if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
@@ -333,25 +349,18 @@
       }
       function endGame(whiteWon) {
         over = true; busy = false;
+        if (whiteWon && KP.act) KP.act.show('♛', 'Checkmate!', { sfx: 'gogo', speak: 'Checkmate!' });
         paint(); statusText(whiteWon ? KP.t('chessWin') : KP.t('loseTitle'));
         if (whiteWon) {
-          holder.appendChild(ctx.clearStage({ title: KP.t('chessWin'), sub: KP.t('chessWinSub', { lv: KP.t('lv' + lv) }), stars: '★★★' }));
+          holder.appendChild(ctx.clearStage({ title: KP.t('chessWin'), sub: KP.t('chessWinSub', { lv: stName }), stars: '★★★' }));
         } else {
-          holder.appendChild(KP.h('div', { class: 'result' }, [
-            KP.h('h3', { text: KP.t('loseTitle') }),
-            KP.h('p', { text: KP.t('chessLoseSub') }),
-            KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-          ]));
+          holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('chessLoseSub') }));
         }
       }
       function endDraw(msg) {
         over = true; busy = false;
         statusText(KP.t('drawTitle'));
-        holder.appendChild(KP.h('div', { class: 'result' }, [
-          KP.h('h3', { text: KP.t('drawTitle') }),
-          KP.h('p', { text: msg }),
-          KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-        ]));
+        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg }));
       }
     }
   });

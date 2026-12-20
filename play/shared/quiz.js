@@ -133,17 +133,8 @@
   function brainBar(stage) {
     var bar = KP.clear(document.getElementById('gv-stagebar'));
     var br = KP.data.brain; if (!bar || !br) return;
-    bar.appendChild(KP.h('span', { class: 'stagebar__label', text: KP.t('stageLabel') }));
-    for (var i = 0; i < br.stages.length; i++) {
-      (function (idx) {
-        var locked = KP.gate && KP.gate.isStageLocked('brain', idx);
-        var cls = 'chip' + (idx === stage ? ' is-on' : '') + (idx < KP.progress.get('brain') ? ' is-done' : '') + (locked ? ' is-locked' : '');
-        bar.appendChild(KP.h('button', {
-          class: cls, type: 'button', 'data-stage': String(idx + 1), 'data-locked': locked ? '1' : null,
-          onclick: function () { goBrainStage(idx); }
-        }, '' + (idx + 1) + (locked ? ' 🔒' : '')));
-      })(i);
-    }
+    var cleared = KP.progress.get('brain');
+    bar.appendChild(KP.stageTable('brain', stage, function (idx) { goBrainStage(idx); }, cleared - 1));
   }
   function goBrainStage(idx, cb) {
     if (KP.gate && KP.gate.isStageLocked('brain', idx)) {
@@ -175,7 +166,8 @@
     var n = st.items.length;
     wrap.appendChild(progressBar(brain.item + 1, n));
     var card = KP.h('div', { class: 'qcard' });
-    card.appendChild(KP.h('span', { class: 'qtag', text: KP.t('brainTag', { s: brain.stage + 1 }) }));
+    var _bm = KP.stageMeta('brain'); var _bl = (_bm && _bm.stages[brain.stage]) ? _bm.stages[brain.stage].label : (brain.stage + 1);
+    card.appendChild(KP.h('span', { class: 'qtag', text: KP.t('brainTag', { s: _bl }) }));
     card.appendChild(KP.h('h2', { class: 'qtext', style: 'text-align:center;letter-spacing:.04em;font-size:clamp(20px,5.8vw,27px)', text: it.q }));
     var opts = KP.h('div', { class: 'opts' });
     var done = false;
@@ -225,6 +217,7 @@
     brain.stageCorrect = 0; brain.item = 0;
     var cleared = Math.max(KP.progress.get('brain'), Math.min(br.stages.length - 1, brain.stage + 1));
     KP.progress.set('brain', cleared);
+    if (KP.stats) KP.stats.record('brain', brain.stage, got >= Math.ceil(n / 2) ? 'win' : 'loss');
     KP.track('stage_clear', { game_id: 'brain', stage: brain.stage + 1, correct: got, total: n });
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
 
@@ -232,8 +225,10 @@
     var wrap = KP.h('div', { class: 'quizwrap' });
     var card = KP.h('div', { class: 'qcard', style: 'text-align:center' });
     card.appendChild(KP.h('div', { class: 'stars', text: stars(got, n) }));
-    card.appendChild(KP.h('h3', { style: 'margin:6px 0 2px;font-size:clamp(20px,5.4vw,26px)', text: KP.t('brainStageDone', { s: brain.stage + 1 }) }));
+    var _bm2 = KP.stageMeta('brain'); var _bl2 = (_bm2 && _bm2.stages[brain.stage]) ? _bm2.stages[brain.stage].label : (brain.stage + 1);
+    card.appendChild(KP.h('h3', { style: 'margin:6px 0 2px;font-size:clamp(20px,5.4vw,26px)', text: KP.t('brainStageDone', { s: _bl2 }) }));
     card.appendChild(KP.h('p', { style: 'margin:0;color:var(--muted);font-size:15.5px', text: KP.t('brainStageScore', { got: got, total: n }) }));
+    if (KP.stats) card.appendChild(KP.stats.box('brain', brain.stage));
     wrap.appendChild(card);
 
     if (lastStage) {

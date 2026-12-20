@@ -90,11 +90,11 @@
     st.field.push(card);
     return { took: false };
   }
-  function newRound(seed) {
+  function newRound(seed, stage) {
     var deck = KP.shuffle(makeDeck(), KP.rng((seed || 1) >>> 0));
     return {
       pHand: deck.slice(0, 8), aHand: deck.slice(8, 16), field: deck.slice(16, 24), stock: deck.slice(24),
-      pGot: [], aGot: [], turn: 'p', over: false, koikoi: 0, log: []
+      stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 6151) >>> 0), pGot: [], aGot: [], turn: 'p', over: false, koikoi: 0, log: []
     };
   }
   function aiChoosePlay(st) {
@@ -104,6 +104,10 @@
       var gain = fi >= 0 ? (rank(st.field[fi]) * 10 + rank(hand[i])) : -1;
       if (gain > bestGain) { bestGain = gain; bestI = i; }
     }
+    /* 단계별 AI 실력: 낮은 단계는 가끔 엉뚱한 패를 내고, 높은 단계는 항상 최선수 */
+    var stg = (st.stage != null) ? st.stage : 0;
+    var blunder = Math.max(0, 0.5 - stg * 0.036);
+    if (blunder > 0 && st.rnd && st.rnd() < blunder) return Math.min(hand.length - 1, Math.floor(st.rnd() * hand.length));
     if (bestGain > 0) return bestI;
     var lowI = 0, lowR = 99;
     for (var j = 0; j < hand.length; j++) { if (rank(hand[j]) < lowR) { lowR = rank(hand[j]); lowI = j; } }
@@ -139,76 +143,10 @@
     takeTurnCore: takeTurnCore, aiChoosePlay: aiChoosePlay, cardName: cardName
   };
 
-  /* ---------- 札の自前SVG ---------- */
-  var MONTH_BG = [
-    ['#2E7D5B', '#1D5A40'], ['#C44A6B', '#952E4D'], ['#F288A8', '#D9587E'], ['#8367C7', '#5D45A0'],
-    ['#5C7FE0', '#3F5DB8'], ['#E0567F', '#B33561'], ['#D96A93', '#AE446E'], ['#B39A4E', '#8A7434'],
-    ['#E0B02E', '#B98A1B'], ['#D9603B', '#A83F21'], ['#4D8F96', '#316A71'], ['#9B5FC0', '#703E95']
-  ];
-  function motif(m, kind) {
-    var s = '';
-    if (m === 1) {
-      s += '<rect x="44" y="80" width="12" height="42" rx="3" fill="#6B4226"/><polygon points="50,34 22,66 78,66" fill="#165C3E"/><polygon points="50,52 18,86 82,86" fill="#1B6E4A"/><polygon points="50,68 14,104 86,104" fill="#23805A"/>';
-      if (kind === 'gwang') s += '<circle cx="62" cy="52" r="10" fill="#FFF7E0"/><path d="M54 50 q8 -14 16 0 q-8 5 -16 0z" fill="#E4483C"/>';
-    } else if (m === 2) {
-      s += '<path d="M22 92 Q46 66 76 54" fill="none" stroke="#5A3A28" stroke-width="6" stroke-linecap="round"/><circle cx="34" cy="76" r="9" fill="#FFD1E0"/><circle cx="52" cy="66" r="10" fill="#FFB6CE"/><circle cx="70" cy="54" r="9" fill="#FFD1E0"/><circle cx="58" cy="84" r="8" fill="#FF8FB4"/>';
-      if (kind === 'tane') s += '<ellipse cx="28" cy="56" rx="9" ry="6" fill="#FFF3C4"/><circle cx="24" cy="52" r="2.8" fill="#3A2A1A"/>';
-    } else if (m === 3) {
-      s += '<g fill="#FFD9E6"><circle cx="50" cy="46" r="13"/><circle cx="32" cy="66" r="11"/><circle cx="68" cy="66" r="11"/><circle cx="42" cy="86" r="10"/><circle cx="62" cy="88" r="10"/></g><g fill="#FF8FB6"><circle cx="50" cy="46" r="6"/><circle cx="32" cy="66" r="5"/><circle cx="68" cy="66" r="5"/></g>';
-      if (kind === 'gwang') s += '<rect x="14" y="26" width="72" height="18" rx="4" fill="#2D2D3A"/><rect x="18" y="30" width="64" height="4" fill="#F6C343"/>';
-    } else if (m === 4) {
-      s += '<path d="M20 34 Q50 42 80 34" fill="none" stroke="#2E6B3E" stroke-width="5"/><g fill="#C9A6F2"><ellipse cx="34" cy="56" rx="8" ry="13"/><ellipse cx="34" cy="76" rx="6" ry="10"/><ellipse cx="66" cy="52" rx="8" ry="13"/><ellipse cx="66" cy="72" rx="6" ry="10"/></g>';
-      if (kind === 'tane') s += '<path d="M44 92 q10 -10 22 -4 q-10 10 -22 4z" fill="#3B3B4D"/><circle cx="62" cy="89" r="2.5" fill="#F6C343"/>';
-    } else if (m === 5) {
-      s += '<path d="M40 110 Q36 76 44 46 M52 110 Q56 78 50 50 M62 108 Q68 82 74 62" fill="none" stroke="#2E6B3E" stroke-width="5" stroke-linecap="round"/><g fill="#8E7CF0"><ellipse cx="44" cy="42" rx="7" ry="11"/><ellipse cx="50" cy="46" rx="15" ry="6" transform="rotate(-18 50 46)"/></g>';
-      if (kind === 'tane') s += '<path d="M28 96 h14 v6 h10 v6 h14" fill="none" stroke="#C97B2C" stroke-width="5" stroke-linejoin="round"/>';
-    } else if (m === 6) {
-      s += '<g fill="#FF8BA8"><circle cx="50" cy="52" r="14"/><circle cx="34" cy="66" r="14"/><circle cx="66" cy="66" r="14"/><circle cx="42" cy="82" r="13"/><circle cx="62" cy="82" r="13"/></g><circle cx="50" cy="68" r="11" fill="#F6D743"/>';
-      if (kind === 'tane') s += '<path d="M24 52 q-8 -10 4 -14 q10 6 6 16z" fill="#3FA7D6"/><path d="M30 52 q8 -10 -4 -14 q-10 6 -6 16z" fill="#2E86B8"/>';
-    } else if (m === 7) {
-      s += '<path d="M50 112 Q44 80 50 44 M36 108 Q30 84 26 62 M64 108 Q70 84 74 62" fill="none" stroke="#346B3A" stroke-width="4" stroke-linecap="round"/><g fill="#FF7DA8"><circle cx="48" cy="46" r="8"/><circle cx="28" cy="58" r="7"/><circle cx="72" cy="58" r="7"/></g>';
-      if (kind === 'tane') s += '<ellipse cx="50" cy="86" rx="16" ry="10" fill="#7A5233"/><circle cx="36" cy="84" r="3" fill="#3A2A1A"/><path d="M34 88 l-5 5 M42 93 v6 M58 93 v6 M66 88 l5 5" stroke="#7A5233" stroke-width="4" stroke-linecap="round"/>';
-    } else if (m === 8) {
-      s += '<path d="M20 110 Q32 74 24 46 M40 110 Q44 78 40 52 M60 110 Q64 78 68 48 M78 110 Q74 80 80 56" fill="none" stroke="#E8D9A0" stroke-width="5" stroke-linecap="round"/>';
-      if (kind === 'gwang') s += '<circle cx="58" cy="44" r="20" fill="#FFE27A"/><circle cx="58" cy="44" r="26" fill="rgba(255,255,255,.16)"/>';
-      if (kind === 'tane') s += '<path d="M34 40 q6 -6 12 0 q6 -6 12 0 M52 32 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#3B3B4D" stroke-width="3" stroke-linecap="round"/>';
-    } else if (m === 9) {
-      s += '<g fill="#FFF0A8"><circle cx="50" cy="46" r="12"/><circle cx="36" cy="60" r="12"/><circle cx="64" cy="60" r="12"/><circle cx="40" cy="82" r="12"/><circle cx="60" cy="82" r="12"/></g><circle cx="50" cy="66" r="10" fill="#F0B429"/>';
-      if (kind === 'tane') s += '<ellipse cx="50" cy="66" rx="10" ry="5" fill="#E4483C"/><rect x="46" y="72" width="8" height="4" fill="#E4483C"/>';
-    } else if (m === 10) {
-      s += '<g fill="#F28C28"><polygon points="50,34 58,50 74,44 64,58 80,66 60,68 58,88 50,70 40,88 40,68 20,66 36,58 26,44 42,50"/></g><rect x="49" y="84" width="4" height="22" fill="#7A4A2A"/>';
-      if (kind === 'tane') s += '<ellipse cx="50" cy="82" rx="13" ry="9" fill="#8A5A35"/><circle cx="38" cy="80" r="2.8" fill="#2A1A0A"/><path d="M36 86 l-4 8 M46 91 v8 M56 91 v8 M64 86 l4 8" stroke="#8A5A35" stroke-width="4" stroke-linecap="round"/>';
-    } else if (m === 11) {
-      s += '<path d="M26 24 Q40 50 30 112 M44 22 Q52 56 46 108 M62 26 Q66 58 68 104 M78 30 Q76 62 82 96" fill="none" stroke="#5C7F6B" stroke-width="4" stroke-linecap="round"/>';
-      if (kind === 'gwang') s += '<path d="M26 78 Q50 48 74 78 Z" fill="#E8DCC0" stroke="#5A4A33" stroke-width="3"/><rect x="48" y="78" width="4" height="26" fill="#5A4A33"/><circle cx="50" cy="70" r="7" fill="#F2C4A6"/>';
-      if (kind === 'tane') s += '<path d="M40 56 q12 -10 24 -2 q-4 8 -14 8 q4 7 -2 12 q-4 -8 -8 -18z" fill="#2D2D3A"/>';
-      if (kind === 'kasu') s += '<path d="M68 96 l-6 12 h12 z" fill="#8A7F6A"/>';
-    } else {
-      s += '<path d="M50 112 Q46 74 50 36" fill="none" stroke="#5A3A28" stroke-width="6" stroke-linecap="round"/><g fill="#D6A8F0"><ellipse cx="36" cy="46" rx="9" ry="12"/><ellipse cx="64" cy="46" rx="9" ry="12"/><ellipse cx="50" cy="62" rx="9" ry="12"/></g><g fill="#2E7D4F"><ellipse cx="28" cy="72" rx="14" ry="7" transform="rotate(-24 28 72)"/><ellipse cx="72" cy="72" rx="14" ry="7" transform="rotate(24 72 72)"/></g>';
-      if (kind === 'gwang') s += '<path d="M58 28 q16 0 20 14 q-12 -6 -20 -2z" fill="#F6C343"/><circle cx="64" cy="34" r="3" fill="#E4483C"/>';
-    }
-    return s;
-  }
+  /* ---------- 札の自前SVG（KP.art.wafuCard 정통 48장 도안） ---------- */
   function svgFor(c) {
-    var bg = MONTH_BG[c.m - 1], gid = 'hnb' + c.id;
-    var mo = (UI.months && UI.months[c.m - 1]) || '';
-    var s = '<svg viewBox="0 0 100 150" class="hnsvg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + bg[0] + '"/><stop offset="1" stop-color="' + bg[1] + '"/></linearGradient></defs>' +
-      '<rect x="1.5" y="1.5" width="97" height="147" rx="10" fill="url(#' + gid + ')" stroke="rgba(255,255,255,.55)" stroke-width="2"/>' + motif(c.m, c.kind) +
-      '<rect x="5" y="5" width="30" height="24" rx="8" fill="rgba(15,20,20,.72)"/>' +
-      '<text x="20" y="24" text-anchor="middle" font-size="17" font-weight="900" fill="#FFF7E0">' + mo + '</text>';
-    if (c.kind === 'gwang') {
-      s += '<circle cx="74" cy="36" r="19" fill="#F6C343" stroke="#FFF7E0" stroke-width="3"/><text x="74" y="43" text-anchor="middle" font-size="17" font-weight="900" fill="#5A3600">' + (UI.kindNames.gwang || '光') + '</text>';
-    } else if (c.kind === 'tane') {
-      s += '<rect x="58" y="8" width="36" height="20" rx="10" fill="#D64545" stroke="#FFF7E0" stroke-width="2"/><text x="76" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="#FFF7E0">' + (UI.kindNames.tane || '種') + '</text>';
-    } else if (c.kind === 'tanzaku') {
-      var col = c.tk === 'aka' ? '#C83737' : (c.tk === 'ao' ? '#2E5FA3' : '#3B7A57');
-      var tn = (UI.tanzakuNames && UI.tanzakuNames[c.tk]) || '';
-      s += '<rect x="0" y="104" width="100" height="30" fill="' + col + '"/><text x="50" y="125" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF7E0">' + tn + '</text>';
-    } else {
-      s += '<circle cx="82" cy="130" r="11" fill="rgba(255,247,224,.92)"/><text x="82" y="135" text-anchor="middle" font-size="12" font-weight="900" fill="#4A4A4A">' + (UI.kindNames.kasu || 'カス') + '</text>';
-    }
-    return s + '</svg>';
+    if (KP.art && KP.art.wafuCard) return KP.art.wafuCard(c, { mode: 'ja', ui: UI });
+    return '';
   }
   function cardEl(c, extra, tag) {
     var el = document.createElement(tag || 'div');
@@ -226,7 +164,7 @@
     return g + '/' + t + '/' + s + '/' + k;
   }
 
-  var STAGE_COUNT = 5;
+  var STAGE_COUNT = 16;
   var STAGES = []; for (var i = 0; i < STAGE_COUNT; i++) STAGES.push({ n: i });
 
   KP.register('hanafuda', {
@@ -234,7 +172,7 @@
     stages: STAGES,
     render: function (root, ctx) {
       var seed = 8300 + ctx.stage * 137;
-      var st = newRound(seed);
+      var st = newRound(seed, ctx.stage);
       var alive = true, timer = 0, awaiting = false, aiBusy = false;
       ctx.onCleanup(function () { alive = false; clearTimeout(timer); });
 
@@ -257,6 +195,7 @@
         evs.forEach(function (e) {
           if (e.t === 'play') {
             st.log.push(e.who === 'p' ? Lf('youPlayed', { card: cardName(e.card) }) : Lf('aiPlayed', { card: cardName(e.card) }));
+            if (KP.sfx) KP.sfx.play('card');
             st.log.push(e.took ? Lf('took', { card: cardName(e.fieldCard || e.card) }) : Lf('toField', { card: cardName(e.card) }));
           } else if (e.t === 'draw') {
             st.log.push(Lf('drawCard', { card: cardName(e.card) }));
@@ -307,7 +246,13 @@
         if (idx < 0 || idx >= st.pHand.length) return;
         var evs = takeTurnCore(st, 'p', idx);
         dump(evs);
-        if (yakuOf(st.pGot).total > 0) { awaiting = true; paint(); return; }
+        var py0 = yakuOf(st.pGot);
+        if (py0.total > 0) {
+          awaiting = true;
+          var topY = py0.list[py0.list.length - 1];
+          if (topY && KP.act && KP.act.show) KP.act.show('🎴', topY.name, { sfx: 'gogo', speak: topY.name, num: py0.total, sub: py0.list.map(function (x) { return x.name; }).join('・') });
+          paint(); return;
+        }
         advanceToAi();
       }
       function advanceToAi() {
@@ -322,13 +267,17 @@
         var ay = yakuOf(st.aGot);
         if (ay.total > 0) {
           var left = st.aHand.length;
-          var stop = (ay.total >= 7) || (st.koikoi >= 2) || (left <= 1);
+          var sg = ctx.stage || 0;
+          var thr = sg < 4 ? 5 : (sg < 10 ? 6 : (sg < 14 ? 7 : 8));
+          var stop = (ay.total >= thr) || (st.koikoi >= 2) || (left <= 1);
           if (stop) {
             aiBusy = false; st.log.push(L('aiShobu'));
+            if (KP.act && KP.act.show) KP.act.show('🛑', '勝負!', { sfx: 'stop', speak: '勝負!' });
             finishRound({ draw: false, settle: settle(st, 'a') });
             return;
           }
           st.koikoi++; st.log.push(L('aiKoikoi'));
+          if (KP.act && KP.act.show) KP.act.show('🌊', 'こいこい!', { sfx: 'gogo', speak: 'こいこい!' });
         }
         if (!st.pHand.length && !st.aHand.length) { aiBusy = false; finishRound({ draw: true }); return; }
         aiBusy = false; st.turn = 'p'; paint();
@@ -336,11 +285,13 @@
       function doKoikoi() {
         if (!alive || !awaiting) return;
         awaiting = false; st.koikoi++; st.log.push(L('btnKoikoi'));
+        if (KP.act && KP.act.show) KP.act.show('🌊', 'こいこい!', { sfx: 'gogo', speak: 'こいこい!', num: st.koikoi, sub: '×' + Math.pow(2, Math.min(3, st.koikoi)) });
         paint(); advanceToAi();
       }
       function doShobu() {
         if (!alive || !awaiting) return;
         awaiting = false;
+        if (KP.act && KP.act.show) KP.act.show('🛑', '勝負!', { sfx: 'stop', speak: '勝負!' });
         finishRound({ draw: false, settle: settle(st, 'p') });
       }
       function yakuListEl(settleRes) {
@@ -354,14 +305,9 @@
         st.over = true; aiBusy = false; awaiting = false; clearTimeout(timer); st.result = res0 || {};
         paint(); KP.clear(slot);
         if (res0.draw) {
-          slot.appendChild(KP.h('div', { class: 'result', 'data-hn-result': 'draw' }, [
-            KP.h('h3', { text: L('drawTitle') }),
-            KP.h('p', { text: L('drawSub') }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-hn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          dbox.setAttribute('data-hn-result', 'draw');
+          slot.appendChild(dbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
         }
@@ -371,15 +317,9 @@
           cleared.insertBefore(yakuListEl(res), cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
         } else {
-          var box = KP.h('div', { class: 'result', 'data-hn-result': 'lose', 'data-hn-score-final': String(res.score) }, [
-            KP.h('h3', { text: L('loseTitle') }),
-            KP.h('p', { text: Lf('loseSub', { score: res.score }) }),
-            yakuListEl(res),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-hn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]);
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }) });
+          box.setAttribute('data-hn-result', 'lose'); box.setAttribute('data-hn-score-final', String(res.score));
+          box.insertBefore(yakuListEl(res), box.querySelector('.resultstats'));
           slot.appendChild(box);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }

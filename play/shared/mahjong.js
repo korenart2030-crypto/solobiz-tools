@@ -1,8 +1,8 @@
-/* KORENART PLAY — 1人台灣麻將聽牌練習 (16張手牌 · 5面子+1對子 · 10關) 2026-12-21 */
+/* KORENART PLAY — 1人台灣麻將聽牌練習 (16張手牌 · 5面子+1對子 · 16關) 2026-12-21 */
 (function () {
   'use strict';
   var KP = window.KP;
-  var STAGE_COUNT = 10;
+  var STAGE_COUNT = 16;
   var STAGES = []; for (var i = 0; i < STAGE_COUNT; i++) STAGES.push({ n: i });
   var HONORS = ['東', '南', '西', '北', '中', '發', '白'];
   var SUITS = ['萬', '筒', '條'];
@@ -78,6 +78,10 @@
   function makePuzzle(stage) {
     var rnd = KP.rng(4400 + stage * 173);
     var counts, attempts = 0;
+    var best = null;
+    for (var round = 0; round < (stage >= 6 ? 18 : 1); round++) {
+    rnd = KP.rng(4400 + stage * 173 + round * 911);
+    counts = null; attempts = 0;
     do {
       attempts++;
       counts = new Array(34); for (var i = 0; i < 34; i++) counts[i] = 0;
@@ -121,14 +125,22 @@
     KP.shuffle(opts, rnd);
     var full = hand.slice(); full[answer]++;
     var decomp = findDecomp(full.slice());
-    return { hand: hand, answer: answer, opts: opts, wins: wins, decomp: decomp };
+    var pz = { hand: hand, answer: answer, opts: opts, wins: wins, decomp: decomp };
+    /* 높은 단계일수록 대기 패가 적은(어려운) 문제를 고른다 */
+    if (!best || wins.length < best.wins.length) best = pz;
+    }
+    return best;
   }
 
   KP.logic = KP.logic || {};
   KP.logic.mahjong = { isWin: isWin, findDecomp: findDecomp, winningTiles: winningTiles, makePuzzle: makePuzzle, tileName: tileName };
 
   function tileEl(t, tag) {
-    return KP.h(tag || 'span', { class: 'mjtile ' + tileSuitClass(t) }, tileName(t));
+    var el = KP.h(tag || 'span', { class: 'mjtile ' + tileSuitClass(t) });
+    el.setAttribute('aria-label', tileName(t));
+    if (KP.art && KP.art.mahjongFace) el.innerHTML = KP.art.mahjongFace(t);
+    else el.textContent = tileName(t);
+    return el;
   }
 
   KP.register('mahjong', {
@@ -196,14 +208,7 @@
           holder.appendChild(ctx.clearStage({ title: KP.t('mjCorrect'), sub: KP.t('mjCorrectSub', { t: tileName(pz.answer) }), stars: '★★★' }));
         } else {
           status.textContent = KP.t('qWrong');
-          holder.appendChild(KP.h('div', { class: 'result' }, [
-            KP.h('h3', { text: KP.t('qWrong') }),
-            KP.h('p', { text: KP.t('mjCorrectSub', { t: tileName(pz.answer) }) }),
-            KP.h('div', { class: 'ctrls' }, [
-              KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-              (ctx.stage < STAGE_COUNT - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
-            ])
-          ]));
+          holder.appendChild(ctx.loseStage({ title: KP.t('qWrong'), sub: KP.t('mjCorrectSub', { t: tileName(pz.answer) }) }));
         }
       }
     }

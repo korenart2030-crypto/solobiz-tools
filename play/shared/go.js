@@ -1,10 +1,18 @@
-/* KORENART PLAY — 입문 바둑/入門囲碁 (9×9 · 13×13, 급수별 AI, 중국식 계가) 2026-12-21 */
+/* KORENART PLAY — 바둑 (18급~1급 → 아마 1단~5단 · 22단계 · 정석/사활/끝내기 패턴 + 몬테카를로 수읽기) 2026-12-21 */
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 22단계: 초급 18급~12급(5×5·9×9) → 중급 10급~5급(9×9·13×13) → 고급 4급~1급(13×13·19×19) → 최고난도 아마 1단~5단(19×19) */
   var STAGES = [
-    { b: 9, lv: 0 }, { b: 9, lv: 1 }, { b: 13, lv: 1 },
-    { b: 9, lv: 2 }, { b: 13, lv: 2 }, { b: 13, lv: 3 }
+    { b: 5, lv: 0, ro: 0, ms: 0 }, { b: 5, lv: 0, ro: 0, ms: 0 }, { b: 5, lv: 1, ro: 0, ms: 0 },
+    { b: 9, lv: 1, ro: 0, ms: 0 }, { b: 9, lv: 1, ro: 0, ms: 0 }, { b: 9, lv: 2, ro: 0, ms: 0 }, { b: 9, lv: 2, ro: 0, ms: 0 },
+    { b: 9, lv: 3, ro: 2, ms: 0 }, { b: 9, lv: 3, ro: 4, ms: 0 }, { b: 9, lv: 4, ro: 6, ms: 0 },
+    { b: 13, lv: 4, ro: 8, ms: 0 }, { b: 13, lv: 5, ro: 10, ms: 0 }, { b: 13, lv: 5, ro: 12, ms: 0 },
+    { b: 13, lv: 6, ro: 14, ms: 0 }, { b: 13, lv: 6, ro: 16, ms: 0 },
+    { b: 19, lv: 7, ro: 20, ms: 100 }, { b: 19, lv: 7, ro: 24, ms: 120 },
+    { b: 19, lv: 8, ro: 28, ms: 140 }, { b: 19, lv: 8, ro: 32, ms: 160 },
+    { b: 19, lv: 9, ro: 38, ms: 180 }, { b: 19, lv: 9, ro: 44, ms: 200 },
+    { b: 19, lv: 10, ro: 56, ms: 240 }
   ];
 
   function neighbors(b, r, c) {
@@ -59,10 +67,10 @@
   function candidatePoints(bd, b) {
     var out = [], any = false, i;
     for (i = 0; i < b * b; i++) if (bd[i]) { any = true; break; }
-    var mid = (b - 1) / 2;
     if (!any) {
-      if (b === 9) return [[4, 4], [2, 2], [2, 6], [6, 2], [6, 6]];
-      return [[6, 6], [3, 3], [3, 9], [9, 3], [9, 9]];
+      if (b === 5) return [[2, 2], [1, 1], [1, 3], [3, 1], [3, 3]];
+      if (b === 9) return [[4, 4], [2, 2], [2, 6], [6, 2], [6, 6], [2, 4], [4, 2], [6, 4], [4, 6]];
+      return [[3, 3], [3, 15], [15, 3], [15, 15], [3, 9], [9, 3], [9, 15], [15, 9], [9, 9], [6, 6], [6, 12], [12, 6], [12, 12]];
     }
     for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
       if (bd[r * b + c]) continue;
@@ -87,33 +95,40 @@
     }
     return diagMiss <= 1;
   }
+  /* 정석(귀 3-3·3-4·4-4)·사활(단수 구제/포위)·끝내기(경계 다메) 패턴 점수 */
+  function cornerPatternScore(b, r, c, moveNum) {
+    if (moveNum >= 12) return 0;
+    var e1 = Math.min(r, b - 1 - r), e2 = Math.min(c, b - 1 - c);
+    if (e1 < 2 || e2 < 2) return -4;
+    if (e1 <= 4 && e2 <= 4) return 9;           /* 3-3 · 3-4 · 4-4 정석 자리 */
+    if ((e1 <= 4 && e2 > 4 && e2 <= 6) || (e2 <= 4 && e1 > 4 && e1 <= 6)) return 3; /* 변 화점 */
+    return 0;
+  }
   function scoreFor(bd, b, r, c, moveNum, p) {
     var res = simulate(bd, b, r, c, p);
     if (!res) return null;
     var s = res.captured * 18 + (res.captured ? 6 : 0);
     var adjOwn = 0, adjOpp = 0, nb = neighbors(b, r, c), k;
-    var saveBonus = 0, atariBonus = 0, oppAtari = 0;
+    var saveBonus = 0, atariBonus = 0, oppAtari = 0, connectBonus = 0;
     var opp = 3 - p;
     for (k = 0; k < nb.length; k++) {
       var v = bd[nb[k][0] * b + nb[k][1]];
-      if (v === p) adjOwn++;
-      else if (v === opp) {
+      if (v === p) {
+        adjOwn++;
+        var g2 = group(bd, b, nb[k][0], nb[k][1]);
+        if (g2.libCount === 1) {
+          if (res.ownLibs >= 2) saveBonus += 12 + g2.stones.length * 3;   /* 단수 구제(사활) */
+          else if (res.captured) saveBonus += 4;
+        }
+        if (g2.libCount === 2 && res.ownLibs >= 3) connectBonus += 2;      /* 연결 */
+      } else if (v === opp) {
         adjOpp++;
         var g1 = group(bd, b, nb[k][0], nb[k][1]);
-        if (g1.libCount === 1) atariBonus += 10 + g1.stones.length * 2;
+        if (g1.libCount === 1) atariBonus += 10 + g1.stones.length * 2;    /* 상대 단수 포착 */
         else if (g1.libCount === 2) oppAtari += 4;
       }
     }
-    s += adjOwn * 2.2 + adjOpp * 1.6;
-    for (k = 0; k < nb.length; k++) {
-      if (bd[nb[k][0] * b + nb[k][1]] === p) {
-        var g2 = group(bd, b, nb[k][0], nb[k][1]);
-        if (g2.libCount === 1) {
-          if (res.ownLibs >= 2) saveBonus += 12 + g2.stones.length * 3;
-          else if (res.captured) saveBonus += 4;
-        }
-      }
-    }
+    s += adjOwn * 2.2 + adjOpp * 1.6 + connectBonus;
     s += saveBonus + atariBonus + oppAtari;
     if (res.ownLibs === 1 && res.captured === 0) s -= 25;
     if (isOwnEye(bd, b, r, c, p) && res.captured === 0) s -= 60;
@@ -124,6 +139,10 @@
       var dc2 = Math.abs(r - (b - 1) / 2) + Math.abs(c - (b - 1) / 2);
       s += Math.max(0, b - dc2) * 0.6;
     }
+    s += cornerPatternScore(b, r, c, moveNum);
+    /* 끝내기: 중·후반에는 상대 돌과 맞닿은 경계(다메·삭감)를 우선 */
+    if (moveNum > b * b * 0.45 && adjOwn > 0 && adjOpp > 0) s += 5;
+    if (moveNum > b * b * 0.7 && adjOwn > 0 && adjOpp === 0 && res.captured === 0) s -= 3;
     res.score = s;
     res.r = r; res.c = c;
     return res;
@@ -138,7 +157,32 @@
     }
     return worst;
   }
-  function aiMove(bd, b, lv, rnd, hashTwoAgo, moveNum, prevPass) {
+  /* 몬테카를로 플레이아웃: 고속 휴리스틱 정책으로 끝까지 두어 승패를 셈 (AI = 백(2), 덤 포함) */
+  function playout(bd, b, komi, rnd, maxMoves) {
+    var nb = bd.slice(), turn = 1, passes = 0, r;
+    for (var m = 0; m < maxMoves; m++) {
+      var cs = candidatePoints(nb, b);
+      if (!cs.length) break;
+      var played = false;
+      for (var t = 0; t < 7 && cs.length; t++) {
+        var pick = cs[Math.floor(rnd() * cs.length)];
+        var rr = pick[0], cc = pick[1];
+        if (isOwnEye(nb, b, rr, cc, turn)) continue;
+        var sim = simulate(nb, b, rr, cc, turn);
+        if (!sim) continue;
+        /* 상대의 즉시 잡힘(단수)은 가급적 피함 */
+        if (sim.ownLibs === 1 && sim.captured === 0 && rnd() < 0.8) continue;
+        nb = sim.nb; turn = 3 - turn; passes = 0; played = true;
+        break;
+      }
+      if (!played) { passes++; if (passes >= 2) break; turn = 3 - turn; }
+    }
+    var sc = areaScore(nb, b);
+    return (sc.white + komi) > sc.black;   /* white = AI(2) 승리 여부 */
+  }
+  function aiMove(bd, b, lv, rnd, hashTwoAgo, moveNum, prevPass, stageCfg) {
+    var ro = (stageCfg && stageCfg.ro) || 0;
+    var ms = (stageCfg && stageCfg.ms) || 0;
     var cs = candidatePoints(bd, b);
     var list = [];
     for (var i = 0; i < cs.length; i++) {
@@ -153,29 +197,51 @@
     var best = list[0];
     if (best.score < -15 && lv >= 1) return { pass: true };
     if (best.score < -40) return { pass: true };
-    if (lv === 0) {
+    /* 깊은 수읽기(2수 앞 상대 위협) — 고급 이상 */
+    if (lv >= 5) {
+      var topK = Math.min(list.length, lv >= 8 ? 6 : 4), bestNet = -Infinity, pick5 = best;
+      for (var t = 0; t < topK; t++) {
+        var cand = list[t];
+        var threat = lv >= 8 ? oppThreat(cand.nb, b) : oppThreat(cand.nb, b);
+        var net = cand.score - threat * (lv >= 8 ? 0.9 : 0.75);
+        if (net > bestNet) { bestNet = net; pick5 = cand; }
+      }
+      best = pick5;
+      list = [best].concat(list.filter(function (x) { return x !== best; }));
+    }
+    /* 몬테카를로 수읽기: 상위 후보에 롤아웃을 나눠 승률을 반영 (단계별 ro·시간 상한) */
+    if (ro > 0) {
+      var k = Math.min(list.length, lv >= 8 ? 3 : 2);
+      var per = Math.max(1, Math.round(ro / k));
+      var komi = b === 9 ? 5.5 : (b === 13 ? 6.5 : 7.5);
+      var t0 = Date.now();
+      var mBest = list[0], mBestV = -Infinity;
+      for (var ci = 0; ci < k; ci++) {
+        var cd = list[ci], wins = 0, played = 0;
+        for (var q = 0; q < per; q++) {
+          if (ms > 0 && q > 0 && (Date.now() - t0) > ms) break;
+          if (playout(cd.nb, b, komi, rnd, 22 + b)) wins++;
+          played++;
+        }
+        var rate = played ? wins / played : 0.5;
+        var val = cd.score + 55 * (rate - 0.5);
+        if (val > mBestV) { mBestV = val; mBest = cd; }
+      }
+      best = mBest;
+    } else if (lv === 0) {
       var n0 = Math.min(list.length, 5 + Math.floor(rnd() * 5));
-      var p0 = list[Math.floor(rnd() * n0)];
-      return { r: p0.r, c: p0.c };
-    }
-    if (lv === 1) {
+      return { r: list[Math.floor(rnd() * n0)].r, c: list[Math.floor(rnd() * n0)].c };
+    } else if (lv === 1) {
       var n1 = Math.min(list.length, 2 + Math.floor(rnd() * 3));
-      var p1 = list[Math.floor(rnd() * n1)];
-      return { r: p1.r, c: p1.c };
-    }
-    if (lv === 2) {
+      return { r: list[Math.floor(rnd() * n1)].r, c: list[Math.floor(rnd() * n1)].c };
+    } else if (lv === 2) {
       var n2 = Math.min(list.length, 1 + Math.floor(rnd() * 2));
-      var p2 = list[Math.floor(rnd() * n2)];
-      return { r: p2.r, c: p2.c };
+      return { r: list[Math.floor(rnd() * n2)].r, c: list[Math.floor(rnd() * n2)].c };
+    } else if (lv <= 4) {
+      var n3 = Math.min(list.length, 1 + Math.floor(rnd() * 2));
+      return { r: list[Math.floor(rnd() * n3)].r, c: list[Math.floor(rnd() * n3)].c };
     }
-    var top = list.slice(0, 4), bestNet = -Infinity, pick = top[0];
-    for (var t = 0; t < top.length; t++) {
-      var cand = top[t];
-      var threat = oppThreat(cand.nb, b);
-      var net = cand.score - threat * 0.75;
-      if (net > bestNet) { bestNet = net; pick = cand; }
-    }
-    return { r: pick.r, c: pick.c };
+    return { r: best.r, c: best.c };
   }
 
   function areaScore(bd, b) {
@@ -204,25 +270,24 @@
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.go = { group: group, simulate: simulate, areaScore: areaScore, aiMove: aiMove, isOwnEye: isOwnEye };
+  KP.logic.go = { group: group, simulate: simulate, areaScore: areaScore, aiMove: aiMove, isOwnEye: isOwnEye, scoreFor: scoreFor, playout: playout, STAGES: STAGES };
 
   KP.register('go', {
     titleKey: 'g_go',
     stages: STAGES,
-    levelKeys: ['lv0', 'lv1', 'lv2', 'lv3'],
-    levelStages: [0, 1, 3, 5],
     render: function (root, ctx) {
       var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
-      var komi = b === 9 ? 5.5 : 6.5;
+      var komi = b === 9 ? 5.5 : (b === 13 ? 6.5 : 7.5);
       var rnd = KP.rng(7103 + ctx.stage * 97);
       var bd = []; for (var z = 0; z < b * b; z++) bd.push(0);
       var turn = 1, over = false, busy = false, moveNum = 0, passes = 0;
       var hashes = [hashOf(bd)];
       var snaps = [];
+      var stName = KP.stageLabel('go', ctx.stage) || KP.t('lv' + lv);
 
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
-      var board = KP.board({ cols: b, onCell: onCell });
+      var board = KP.intersectBoard({ cols: b, cls: 'board--go', onCell: onCell });
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-pass': '1', onclick: humanPass, text: KP.t('goPass') }),
         KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-kn-score': '1', onclick: endGame, text: KP.t('goScoreBtn') }),
@@ -246,7 +311,7 @@
       }
       function updateStatus(extra) {
         if (over) { status.textContent = extra || ''; return; }
-        if (turn === 1) status.textContent = KP.t('goTurn', { n: b, lv: KP.t('lv' + lv) });
+        if (turn === 1) status.textContent = KP.t('goTurn', { n: b, lv: stName });
         else status.textContent = KP.t('aiThinking');
       }
       function snap() {
@@ -257,6 +322,7 @@
         var sim = simulate(bd, b, r, c, p);
         if (!sim) return false;
         bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0;
+        if (KP.sfx) KP.sfx.play('stone');
         paint();
         return true;
       }
@@ -278,7 +344,7 @@
       }
       function aiTurn() {
         if (over) return;
-        var mv = aiMove(bd, b, lv, rnd, hashes[hashes.length - 2] || null, moveNum, passes > 0);
+        var mv = aiMove(bd, b, lv, rnd, hashes[hashes.length - 2] || null, moveNum, passes > 0, st);
         busy = false;
         if (mv.pass) {
           passes++;
@@ -305,11 +371,7 @@
           holder.appendChild(ctx.clearStage({ title: KP.t('goWin'), sub: scoreTxt, stars: '★★★' }));
         } else {
           updateStatus(KP.t('loseTitle'));
-          holder.appendChild(KP.h('div', { class: 'result' }, [
-            KP.h('h3', { text: KP.t('loseTitle') }),
-            KP.h('p', { text: scoreTxt }),
-            KP.h('div', { class: 'ctrls' }, KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') }))
-          ]));
+          holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt }));
         }
       }
     }
