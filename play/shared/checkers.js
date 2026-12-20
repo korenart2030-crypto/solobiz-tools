@@ -129,8 +129,11 @@
     titleKey: 'g_checkers',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
-      var stName = KP.stageName('checkers', ctx.stage) || KP.t('lv' + lv);
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('checkers')) lv = 8;
+      var mySide = D ? (D.seat === 1 ? 1 : -1) : 1, applied = D ? (D.moves || []).length : 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageName('checkers', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(5501 + ctx.stage * 41);
       var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [];
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
@@ -169,19 +172,22 @@
       }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
-        if (side === 1) status.textContent = KP.t('chkTurn', { lv: stName });
+        if (D) status.textContent = side === mySide ? KP.t('duelMyTurn') : KP.t('duelOppTurn');
+        else if (side === 1) status.textContent = KP.t('chkTurn', { lv: stName });
         else status.textContent = KP.t('aiThinking');
       }
       function onCell(r, c) {
-        if (over || busy || side !== 1) return;
+        if (over || busy) return;
+        var sd = D ? mySide : 1;
+        if (side !== sd) return;
         var sq = r * 8 + c, p = bd[sq];
         if (sel >= 0) {
           for (var i = 0; i < myMoves.length; i++) {
             if (myMoves[i].from === sel && myMoves[i].to === sq) { play(myMoves[i]); return; }
           }
         }
-        if (p > 0) {
-          var all = genMoves(bd, 1);
+        if (p && (p > 0 ? 1 : -1) === sd) {
+          var all = genMoves(bd, sd);
           var fromThis = all.filter(function (m) { return m.from === sq; });
           if (!fromThis.length) {
             if (all.length && all[0].caps.length) ctx.toast(KP.t('chkMustCapture'));
@@ -190,10 +196,22 @@
           paint();
         } else { sel = -1; myMoves = []; paint(); }
       }
+      function duelFinish(winnerSide) {
+        over = true; busy = false;
+        statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        D.finish(winnerSide === mySide ? 'win' : 'loss', {});
+      }
       function play(mv) {
         if (KP.sfx) KP.sfx.play('piece');
         bd = mv.board; sel = -1; myMoves = [];
         paint();
+        if (D) {
+          var oth = -mySide;
+          if (!genMoves(bd, oth).length) { duelFinish(mySide); return; }
+          side = oth; statusText();
+          D.send({ from: mv.from, to: mv.to }); applied++;
+          return;
+        }
         var opp = genMoves(bd, -1);
         if (!opp.length) { winGame(); return; }
         side = -1; busy = true; statusText();
@@ -214,6 +232,37 @@
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('chkLoseSub') }));
+      }
+      if (D) {
+        var findMove = function (b, sd, m) {
+          var ms = genMoves(b, sd);
+          for (var i = 0; i < ms.length; i++) if (ms[i].from === m.from && ms[i].to === m.to) return ms[i];
+          return null;
+        };
+        (D.moves || []).forEach(function (it, i) {
+          var m = it.m; if (!m) return;
+          var sd = i % 2 === 0 ? 1 : -1, mv = findMove(bd, sd, m);
+          if (mv) bd = mv.board;
+        });
+        applied = (D.moves || []).length;
+        side = (applied % 2 === 0) ? 1 : -1;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var m = moves[applied].m; applied++;
+            if (!m) continue;
+            var sd = applied % 2 === 1 ? 1 : -1, mv = findMove(bd, sd, m);
+            if (mv) { bd = mv.board; if (KP.sfx) KP.sfx.play('piece'); }
+            paint();
+            var oth = -sd;
+            if (!genMoves(bd, oth).length) { sel = -1; myMoves = []; duelFinish(sd); return; }
+          }
+          sel = -1; myMoves = [];
+          side = (applied % 2 === 0) ? 1 : -1;
+          paint(); statusText();
+        });
+        sel = -1; myMoves = [];
+        paint(); statusText();
       }
     }
   });

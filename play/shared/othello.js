@@ -112,11 +112,14 @@
     titleKey: 'g_othello',
     stages: STAGES,
     render: function (root, ctx) {
-      var cfg = STAGES[ctx.stage], b = cfg.b;
-      var st = init(ctx.stage);
+      var D = ctx.duel || null;
+      var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('othello'));
+      var sIdx = big ? 15 : ctx.stage, cfg = STAGES[sIdx], b = cfg.b;
+      var st = init(sIdx);
       var rnd = KP.rng(5100 + ctx.stage * 173);
       var over = false, busy = false, moved = 0;
-      var lvName = KP.stageLabel('othello', ctx.stage) || '';
+      var mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0, turn = D ? 1 : 1;
+      var lvName = D ? KP.t('duelNote') : (KP.stageLabel('othello', ctx.stage) || '');
       KP.logic.othello.live = st;
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var scoreEl = KP.h('div', { class: 'othscore', 'data-oth-score': '1' });
@@ -138,15 +141,39 @@
           cell.classList.remove('is-move', 'is-sel');
           if (v === 1 || v === 2) cell.appendChild(KP.h('span', { class: 'stone ' + (v === 1 ? 'stone--b' : 'stone--w') }));
         }
-        if (!over && !busy) {
+        if (!over && !busy && (!D || turn === mySeat)) {
           for (var k = 0; k < lg.length; k++) board.cells[lg[k].r][lg[k].c].classList.add('is-move');
         }
         var cn = count(st);
         scoreEl.textContent = KP.t('oth_score', { b: cn.b, w: cn.w });
-        if (!over) status.textContent = busy ? KP.t('aiThinking') : KP.t('oth_status', { b: b, lv: lvName });
+        if (!over) status.textContent = D ? (turn === mySeat ? KP.t('duelMyTurn') : KP.t('duelOppTurn')) : (busy ? KP.t('aiThinking') : KP.t('oth_status', { b: b, lv: lvName }));
+      }
+      function duelNextTurn() {
+        if (over) return;
+        var m1 = legal(st, 1).length, m2 = legal(st, 2).length;
+        if (!m1 && !m2) { duelEnd(); return; }
+        var cand = 3 - mySeat;
+        if (!legal(st, cand).length) { cand = mySeat; ctx.toast(KP.t('oth_pass')); }
+        if (!legal(st, cand).length) { duelEnd(); return; }
+        turn = cand; paint();
+      }
+      function duelEnd() {
+        var cn = count(st);
+        var winner = cn.b > cn.w ? 1 : (cn.w > cn.b ? 2 : 0);
+        over = true; busy = false;
+        status.textContent = winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose'));
+        paint();
+        D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
       function onCell(r, c) {
         if (over || busy) return;
+        if (D) {
+          if (turn !== mySeat || !flips(st, r, c, mySeat).length) return;
+          apply(st, r, c, mySeat); moved++; if (KP.sfx) KP.sfx.play('stone');
+          turn = 3 - mySeat; busy = true; paint();
+          D.send({ r: r, c: c }); applied++;
+          return;
+        }
         if (!flips(st, r, c, 1).length) return;
         apply(st, r, c, 1); moved++; if (KP.sfx) KP.sfx.play('stone');
         paint();
@@ -166,7 +193,7 @@
       }
       function aiTurn() {
         if (over) return;
-        var mv = aiMove(st, 2, ctx.stage, rnd);
+        var mv = aiMove(st, 2, sIdx, rnd);
         busy = false;
         if (!mv) { afterMove(1); return; }
         apply(st, mv.r, mv.c, 2);
@@ -187,6 +214,24 @@
           status.textContent = KP.t('loseTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('oth_loseSub', { b: cn.b, w: cn.w }) }));
         }
+      }
+      if (D) {
+        (D.moves || []).forEach(function (it, i) {
+          var mv = it.m; if (!mv) return;
+          apply(st, mv.r, mv.c, i % 2 === 0 ? 1 : 2);
+        });
+        applied = (D.moves || []).length;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var mv = moves[applied].m; applied++;
+            if (!mv) continue;
+            if (apply(st, mv.r, mv.c, applied % 2 === 0 ? 1 : 2)) { moved++; if (KP.sfx) KP.sfx.play('stone'); }
+          }
+          duelNextTurn();
+        });
+        var m1 = legal(st, 1).length, m2 = legal(st, 2).length;
+        if (!m1 && !m2) { duelEnd(); } else { turn = (applied % 2 === 0) ? 1 : 2; if (!legal(st, turn).length) { turn = 3 - turn; } }
       }
       paint();
     }

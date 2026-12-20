@@ -219,8 +219,11 @@
     titleKey: 'g_janggi',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
-      var stName = KP.stageName('janggi', ctx.stage) || KP.t('lv' + lv);
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('janggi')) lv = 8;
+      var mySide = D ? (D.seat === 1 ? 'p' : 'a') : 'p', applied = D ? (D.moves || []).length : 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageName('janggi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(6701 + ctx.stage * 53);
       var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [];
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
@@ -257,32 +260,54 @@
           }
         }
       }
+      function other(s) { return s === 'p' ? 'a' : 'p'; }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
+        if (D) {
+          if (turn === mySide) status.textContent = KP.t('duelMyTurn') + (inCheck(bd, mySide) ? ' · ' + KP.t('jgCheck') : '');
+          else status.textContent = KP.t('duelOppTurn');
+          return;
+        }
         if (turn === 'p') {
           status.textContent = KP.t('jgTurn', { lv: stName }) + (inCheck(bd, 'p') ? ' · ' + KP.t('jgCheck') : '');
         } else status.textContent = KP.t('aiThinking');
       }
       function onCell(r, c) {
-        if (over || busy || turn !== 'p') return;
+        if (over || busy) return;
+        var side = D ? mySide : 'p';
+        if (turn !== side) return;
         var sq = r * W + c, p = bd[sq];
         if (sel >= 0) {
           for (var i = 0; i < myMoves.length; i++) {
             if (myMoves[i].from === sel && myMoves[i].to === sq) { play(myMoves[i]); return; }
           }
         }
-        if (isOwn(p, 'p')) {
-          var all = legalMoves(bd, 'p');
+        if (isOwn(p, side)) {
+          var all = legalMoves(bd, side);
           var fromThis = all.filter(function (m) { return m.from === sq; });
           if (!fromThis.length) { sel = -1; myMoves = []; ctx.toast(KP.t('jgIllegal')); }
           else { sel = sq; myMoves = all; }
           paint();
         } else { sel = -1; myMoves = []; paint(); }
       }
+      function duelFinish(winner) {
+        over = true; busy = false;
+        statusText(winner === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        D.finish(winner === mySide ? 'win' : 'loss', {});
+      }
       function play(mv) {
         bd = applyMove(bd, mv); sel = -1; myMoves = [];
         if (KP.sfx) KP.sfx.play('piece');
         paint();
+        if (D) {
+          var o = other(mySide);
+          if (inCheck(bd, o) && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+          var oppM = legalMoves(bd, o);
+          if (!oppM.length || kingSq(bd, o) < 0) { duelFinish(mySide); return; }
+          turn = o; statusText();
+          D.send({ from: mv.from, to: mv.to }); applied++;
+          return;
+        }
         if (inCheck(bd, 'a') && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
         var opp = legalMoves(bd, 'a');
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
@@ -306,6 +331,32 @@
       function loseGame() {
         over = true; busy = false; statusText(KP.t('jgLoseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('jgLoseTitle'), sub: KP.t('jgLoseSub') }));
+      }
+      if (D) {
+        (D.moves || []).forEach(function (it, i) {
+          var mv = it.m; if (!mv) return;
+          bd = applyMove(bd, { from: mv.from, to: mv.to });
+        });
+        applied = (D.moves || []).length;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var mv = moves[applied].m; applied++;
+            if (!mv) continue;
+            bd = applyMove(bd, { from: mv.from, to: mv.to });
+            if (KP.sfx) KP.sfx.play('piece');
+            var pSide = applied % 2 === 0 ? 'p' : 'a';
+            if (inCheck(bd, other(pSide)) && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+            var nm = legalMoves(bd, other(pSide));
+            paint();
+            if (!nm.length || kingSq(bd, other(pSide)) < 0) { sel = -1; myMoves = []; duelFinish(pSide); return; }
+          }
+          sel = -1; myMoves = [];
+          turn = (applied % 2 === 0) ? 'p' : 'a';
+          paint(); statusText();
+        });
+        turn = (applied % 2 === 0) ? 'p' : 'a';
+        paint(); statusText();
       }
     }
   });

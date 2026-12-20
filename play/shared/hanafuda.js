@@ -171,8 +171,9 @@
     titleKey: 'g_hanafuda',
     stages: STAGES,
     render: function (root, ctx) {
-      var seed = 8300 + ctx.stage * 137;
-      var st = newRound(seed, ctx.stage);
+      var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('hanafuda'));
+      var seed = big ? (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) : (8300 + ctx.stage * 137);
+      var st = newRound(seed, big ? 15 : ctx.stage);
       var alive = true, timer = 0, awaiting = false, aiBusy = false;
       ctx.onCleanup(function () { alive = false; clearTimeout(timer); });
 
@@ -267,7 +268,7 @@
         var ay = yakuOf(st.aGot);
         if (ay.total > 0) {
           var left = st.aHand.length;
-          var sg = ctx.stage || 0;
+          var sg = big ? 15 : (ctx.stage || 0);
           var thr = sg < 4 ? 5 : (sg < 10 ? 6 : (sg < 14 ? 7 : 8));
           var stop = (ay.total >= thr) || (st.koikoi >= 2) || (left <= 1);
           if (stop) {
@@ -313,11 +314,11 @@
         }
         var res = res0.settle, win = res.winner === 'p';
         if (win) {
-          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }) });
+          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           cleared.insertBefore(yakuListEl(res), cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
         } else {
-          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }) });
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-hn-result', 'lose'); box.setAttribute('data-hn-score-final', String(res.score));
           box.insertBefore(yakuListEl(res), box.querySelector('.resultstats'));
           slot.appendChild(box);

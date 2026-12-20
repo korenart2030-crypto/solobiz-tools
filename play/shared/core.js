@@ -258,7 +258,24 @@
       return KP.h('span', { class: 'ticketchip' + (got ? ' is-got' : ''), 'data-ticket-chip': String(g), 'data-ticket-game': gameId, 'data-ticket-got': got ? '1' : '0',
         text: got ? KP.t('tkChipGot') : KP.t('tkChip', { n: n }) });
     }
-    return { KEY: KEY, REWARD: REWARD, load: load, total: total, sharedRemaining: sharedRemaining, isGranted: isGranted, checkGroup: checkGroup, banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled };
+    /* 5탄 — 1:1 친선 대결 승리(+1)·친구 초대(+10) 보상 가산 · 열람권 1장 소모(냥 충전) */
+    function add(n, tag) {
+      n = Math.round(Number(n) || 0); if (n <= 0) return total();
+      var o = load(); o.count = (o.count || 0) + n; save(o); addShared(n); refreshHeader(true);
+      try { if (KP.track) KP.track('ticket_grant', { source: tag || 'game', reward: n, total: total() }); } catch (e) {}
+      return total();
+    }
+    function spend(n) {
+      n = Math.round(Number(n) || 0); if (n <= 0) return true;
+      var o = load(), cur = Math.max(0, o.count || 0), sh = sharedRemaining();
+      if (Math.max(cur, sh) < n) return false;
+      o.count = Math.max(0, cur - n); save(o);
+      try { localStorage.setItem(K_SHARED, JSON.stringify({ remaining: Math.max(0, sh - n), at: Date.now() })); } catch (e) {}
+      refreshHeader(true);
+      try { if (KP.track) KP.track('ticket_spend', { reward: n, total: total() }); } catch (e) {}
+      return true;
+    }
+    return { KEY: KEY, REWARD: REWARD, load: load, total: total, sharedRemaining: sharedRemaining, isGranted: isGranted, checkGroup: checkGroup, banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled, add: add, spend: spend };
   })();
 
   /* ---------- 전 게임·전 단계 실시간 도전/성공/실패 카운터 (Worker + D1: /api/play/stat · /api/play/stats) ---------- */
@@ -709,12 +726,15 @@
   function hubEl() { return document.getElementById('hub'); }
   function gvEl() { return document.getElementById('gameview'); }
   KP.showHub = function () {
+    if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
+    if (KP.room && KP.room.clearBig) { try { KP.room.clearBig(); } catch (e) {} }
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
     stopPlayAff();
     KP.cur = null;
     document.body.classList.remove('playing');
     gvEl().hidden = true;
     hubEl().hidden = false;
+    try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
     try { window.scrollTo(0, 0); } catch (e) {}
     KP.renderAff();
     renderKeepBar(); renderUnlockBar();
@@ -832,6 +852,7 @@
   function stageBar() {
     var c = KP.cur, def = c.def, bar = KP.clear(document.getElementById('gv-stagebar'));
     if (!bar) return;
+    if (window.KP.duel && KP.duel.active && KP.duel.active()) { bar.appendChild(KP.duel.statusEl()); return; }
     if (def.showStages !== false) {
       var meta = KP.stageMeta(c.id);
       var total = (meta && meta.stages.length) || def.stages.length;
@@ -857,6 +878,7 @@
       track: KP.track,
       toast: KP.toast,
       onCleanup: function (fn) { c.cleanup = fn; },
+      duel: (window.KP.duel && KP.duel.ctx) ? KP.duel.ctx(c) : null,
       statsBox: function () { return (KP.stats && c.def) ? KP.stats.box(c.id, c.stage) : null; },
       recordResult: function (kind) { if (KP.stats) KP.stats.record(c.id, c.stage, kind === 'win' ? 'win' : 'loss'); },
       loseStage: function (info) {
@@ -872,7 +894,11 @@
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
           (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
         ].filter(Boolean)));
-        return KP.h('div', { class: 'result' }, kids);
+        var loseBox = KP.h('div', { class: 'result' }, kids);
+        try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'loss', info, loseBox); } catch (e1) {}
+        try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, loseBox, 'loss'); } catch (e2) {}
+        try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
+        return loseBox;
       }
     };
     ctx.refreshAd = function () {
@@ -884,6 +910,7 @@
     }
     try { KP.renderAd(document.getElementById('gv-ad-top')); } catch (e) {}
     try { KP.startPlayAff(); } catch (e) {}
+    try { if (window.KP.room && KP.room.renderBar) KP.room.renderBar(c.id); } catch (e) {}
     KP.track('game_start', { game_id: c.id, stage: c.stage + 1 });
   };
 
@@ -913,6 +940,9 @@
     }
     if (ticketGrant && KP.tickets) box.insertBefore(KP.tickets.banner(ticketGrant), box.querySelector('.resultstats') || box.querySelector('.ctrls'));
     if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
+    try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
+    try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
+    try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
     try { KP.renderAd(document.getElementById('gv-ad')); } catch (e) {}
     return box;
   };
@@ -1083,6 +1113,9 @@
         if (KP.cur && KP.cur.def) { KP.renderAd(document.getElementById('gv-ad')); KP.nextAff(); KP.renderGame(); }
       };
     }
+    try { if (window.KP.duel && KP.duel.boot) KP.duel.boot(); } catch (e) {}
+    try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
+    try { if (KP.nyang) KP.nyang.refresh(); } catch (e) {}
   };
   KP.refreshKeepBar = function () { try { renderKeepBar(); renderUnlockBar(); } catch (e) {} };
   var GAME_SLUG = { gomoku: 'omok', go: 'baduk', chess: 'chess', checkers: 'checkers', wordle: 'wordle', shogi: 'shogi', xiangqi: 'xiangqi', mahjong: 'mahjong', crossword: 'crossword', sudoku: 'sudoku' };

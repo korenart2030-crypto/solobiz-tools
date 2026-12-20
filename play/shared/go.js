@@ -276,14 +276,18 @@
     titleKey: 'g_go',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
+      var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('go'));
+      if (big) { lv = 9; st = Object.assign({}, st, { lv: 9, ro: Math.max(st.ro || 0, 18), ms: Math.max(st.ms || 0, 120) }); }
+      var mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0;
       var komi = b === 9 ? 5.5 : (b === 13 ? 6.5 : 7.5);
       var rnd = KP.rng(7103 + ctx.stage * 97);
       var bd = []; for (var z = 0; z < b * b; z++) bd.push(0);
       var turn = 1, over = false, busy = false, moveNum = 0, passes = 0;
       var hashes = [hashOf(bd)];
       var snaps = [];
-      var stName = KP.stageLabel('go', ctx.stage) || KP.t('lv' + lv);
+      var stName = D ? KP.t('duelNote') : (KP.stageLabel('go', ctx.stage) || KP.t('lv' + lv));
 
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
@@ -291,9 +295,9 @@
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-pass': '1', onclick: humanPass, text: KP.t('goPass') }),
         KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-kn-score': '1', onclick: endGame, text: KP.t('goScoreBtn') }),
-        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
-      ]);
+      ].filter(Boolean));
       root.appendChild(status);
       root.appendChild(board.wrap);
       root.appendChild(ctrls);
@@ -311,8 +315,19 @@
       }
       function updateStatus(extra) {
         if (over) { status.textContent = extra || ''; return; }
+        if (D) { status.textContent = (turn === mySeat) ? KP.t('duelMyTurn') : KP.t('duelOppTurn'); return; }
         if (turn === 1) status.textContent = KP.t('goTurn', { n: b, lv: stName });
         else status.textContent = KP.t('aiThinking');
+      }
+      function duelCount() {
+        if (over) return;
+        over = true; busy = false;
+        var sc = areaScore(bd, b), w = sc.white + komi, winnerSeat = sc.black > w ? 1 : 2;
+        var scoreTxt = KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi });
+        status.textContent = winnerSeat === mySeat ? KP.t('goWin') : KP.t('loseTitle');
+        D.finish(winnerSeat === mySeat ? 'win' : 'loss', {});
+        var holder2 = holder;
+        holder2.appendChild(KP.h('p', { class: 'v5hint', text: scoreTxt }));
       }
       function snap() {
         snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes });
@@ -327,16 +342,32 @@
         return true;
       }
       function onCell(r, c) {
-        if (over || busy || turn !== 1 || bd[r * b + c]) return;
-        var sim = simulate(bd, b, r, c, 1);
+        if (over || busy) return;
+        if (D ? (turn !== mySeat || bd[r * b + c]) : (turn !== 1 || bd[r * b + c])) return;
+        var p = D ? mySeat : 1;
+        var sim = simulate(bd, b, r, c, p);
         if (!sim || (hashes.length >= 2 && sim.hash === hashes[hashes.length - 2])) { ctx.toast(KP.t('goIllegal')); return; }
+        if (D) {
+          doMove(r, c, p);
+          turn = 3 - p; updateStatus();
+          D.send({ r: r, c: c }); applied++;
+          return;
+        }
         snap();
         doMove(r, c, 1);
         turn = 2; busy = true; updateStatus();
         setTimeout(aiTurn, 220);
       }
       function humanPass() {
-        if (over || busy || turn !== 1) return;
+        if (over || busy) return;
+        if (D) {
+          if (turn !== mySeat) return;
+          passes++; turn = 3 - mySeat; updateStatus();
+          D.send({ pass: 1 }); applied++;
+          if (passes >= 2) duelCount();
+          return;
+        }
+        if (turn !== 1) return;
         snap();
         passes++; turn = 2; busy = true; updateStatus();
         if (passes >= 2) { endGame(); return; }
@@ -362,6 +393,10 @@
       }
       function endGame() {
         if (over) return;
+        if (D) { var sc0 = areaScore(bd, b), w0 = sc0.white + komi, win0 = sc0.black > w0 ? 1 : 2;
+          over = true; busy = false; status.textContent = win0 === mySeat ? KP.t('goWin') : KP.t('loseTitle');
+          holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc0.black, w: w0.toFixed(1), k: komi }) }));
+          D.finish(win0 === mySeat ? 'win' : 'loss', {}); D.send({ score: 1 }); applied++; return; }
         over = true; busy = false;
         var sc = areaScore(bd, b), w = sc.white + komi;
         var iWin = sc.black > w;
@@ -373,6 +408,40 @@
           updateStatus(KP.t('loseTitle'));
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt }));
         }
+      }
+      if (D) {
+        var applyDuelMove = function (m, seat) {
+          if (over || !m) return;
+          if (m.pass) { passes++; return; }
+          if (m.score) { duelCountFrom(seat); return; }
+          var sim = simulate(bd, b, m.r, m.c, seat);
+          if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; paint(); if (KP.sfx) KP.sfx.play('stone'); }
+        };
+        var duelCountFrom = function () {
+          if (over) return;
+          over = true; busy = false;
+          var sc = areaScore(bd, b), w = sc.white + komi, winnerSeat = sc.black > w ? 1 : 2;
+          status.textContent = winnerSeat === mySeat ? KP.t('goWin') : KP.t('loseTitle');
+          holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi }) }));
+          D.finish(winnerSeat === mySeat ? 'win' : 'loss', {});
+        };
+        (D.moves || []).forEach(function (it, i) {
+          applyDuelMove(it.m, i % 2 === 0 ? 1 : 2);
+        });
+        applied = (D.moves || []).length;
+        turn = (applied % 2 === 0) ? 1 : 2;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var m = moves[applied].m; applied++;
+            applyDuelMove(m, applied % 2 === 1 ? 1 : 2);
+            if (over) return;
+          }
+          if (passes >= 2) { duelCountFrom(); return; }
+          turn = (applied % 2 === 0) ? 1 : 2;
+          paint(); updateStatus();
+        });
+        paint(); updateStatus();
       }
     }
   });

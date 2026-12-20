@@ -115,12 +115,15 @@
     titleKey: 'g_connect4',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
+      var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('connect4'));
+      var sIdx = big ? 15 : ctx.stage;
       var st = init();
       var rnd = KP.rng(17200 + ctx.stage * 41);
-      var over = false, busy = false, turn = 1;
-      var lvName = KP.stageLabel('connect4', ctx.stage) || '';
+      var over = false, busy = false, turn = 1, mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0;
+      var lvName = D ? KP.t('duelNote') : (KP.stageLabel('connect4', ctx.stage) || '');
       KP.logic.connect4.live = st;
-      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var status = KP.h('div', { class: 'statusbar', 'data-c4-status': '1', 'aria-live': 'polite' });
       var gridEl = KP.h('div', { class: 'c4board' });
       gridEl.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
       var cells = [];
@@ -138,40 +141,70 @@
           var v = st.g[i], el = cells[i];
           el.innerHTML = v === 1 ? '<span class="c4disc c4disc--p"></span>' : (v === 2 ? '<span class="c4disc c4disc--a"></span>' : '');
         }
-        if (!over) status.textContent = busy ? KP.t('aiThinking') : KP.t('c4_status', { lv: lvName });
-      }
-      function onCol(c) {
-        if (over || busy || turn !== 1) return;
-        var mv = drop(st, c, 1); if (!mv) return;
-        if (KP.sfx) KP.sfx.play('stone');
-        turn = 2; busy = true; paint();
-        setTimeout(aiTurn, 260);
-      }
-      function aiTurn() {
-        if (over) return;
-        var col = aiMove(st, ctx.stage, rnd);
-        if (col >= 0) { drop(st, col, 2); if (KP.sfx) KP.sfx.play('stone'); }
-        turn = 1; busy = false; paint();
-        check();
+        if (!over) status.textContent = D ? (turn === mySeat ? KP.t('duelMyTurn') : KP.t('duelOppTurn')) : (busy ? KP.t('aiThinking') : KP.t('c4_status', { lv: lvName }));
       }
       function markWin(w) { w.forEach(function (i) { cells[i].classList.add('is-win'); }); }
-      function check() {
-        var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
-        var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); return; }
-        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); }
+      function duelFinish(winner) {
+        over = true; busy = false;
+        status.textContent = winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose'));
+        paint();
+        D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
-      /* 플레이어 수 후 즉시 승리 확인 */
-      var origOnCol = onCol;
-      onCol = function (c) {
-        if (over || busy || turn !== 1) return;
-        var mv = drop(st, c, 1); if (!mv) return;
+      function onCol(c) {
+        if (over || busy) return;
+        if (D) {
+          if (turn !== mySeat) return;
+          var mv = drop(st, c, mySeat); if (!mv) return;
+          if (KP.sfx) KP.sfx.play('stone');
+          D.send({ c: c }); applied++;
+          var w = winAt(st.g, mySeat);
+          if (w) { markWin(w); duelFinish(mySeat); return; }
+          if (boardFull(st.g)) { duelFinish(0); return; }
+          turn = 3 - mySeat; paint();
+          return;
+        }
+        if (turn !== 1) return;
+        var mv2 = drop(st, c, 1); if (!mv2) return;
         if (KP.sfx) KP.sfx.play('stone');
         paint();
         var w1 = winAt(st.g, 1);
         if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
         turn = 2; busy = true; status.textContent = KP.t('aiThinking');
         setTimeout(aiTurn, 260);
-      };
+      }
+      function aiTurn() {
+        if (over) return;
+        var col = aiMove(st, sIdx, rnd);
+        if (col >= 0) { drop(st, col, 2); if (KP.sfx) KP.sfx.play('stone'); }
+        turn = 1; busy = false; paint(); check();
+      }
+      function check() {
+        var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
+        var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); return; }
+        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); }
+      }
+      if (D) {
+        (D.moves || []).forEach(function (it, i) {
+          var mv = it.m; if (mv) drop(st, mv.c, i % 2 === 0 ? 1 : 2);
+        });
+        applied = (D.moves || []).length;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var mv = moves[applied].m; applied++;
+            if (!mv) continue;
+            var p = applied % 2 === 0 ? 1 : 2;
+            drop(st, mv.c, p);
+            if (KP.sfx) KP.sfx.play('stone');
+            var w = winAt(st.g, p);
+            if (w) { markWin(w); turn = 3 - mySeat; duelFinish(p); return; }
+            if (boardFull(st.g)) { duelFinish(0); return; }
+          }
+          turn = (applied % 2 === 0) ? 1 : 2;
+          paint();
+        });
+        turn = (applied % 2 === 0) ? 1 : 2;
+      }
       paint();
     }
   });

@@ -1,0 +1,718 @@
+/* GAMEOK 5탄 — 냥 게임머니 · 1:1 친선 대결(대기 중 AI 연속 진행·즉시 1:1 전환) · 🔥 고수 큰판(천만냥방) · 이번 판 나가기 예약 · 하던 게임 복귀 2026-12-21
+   · 정책: 1:1 친선 대결 = 승자 독서 열람권 +1장 · 하루 최대 2장 · 진 사람 손실 0 · 보상 상한 후에도 무제한
+   · 냥은 게임 안에서만 쓰는 게임머니 (1,000만 냥 = 10M Coins = 1,000万両 = 1,000萬兩)
+   · 1:1 인간 대전은 AI 밸런스 보정 없음 — 방 시드(crypto 난수) 기반 공정 셔플 */
+(function () {
+  'use strict';
+  var KP = window.KP; if (!KP) return;
+  var API = window.KORENART_DUEL_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/duel';
+  var MEMBER_API = window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
+  var DUEL_GAMES = ['gomoku', 'go', 'janggi', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers', 'hwatu'];
+  /* 🔥 실전 큰판 — 각 나라 대표 정통 승부 종목 전체에 적용 (언어별 대표 종목 우선) */
+  var BIG_BY_LANG = {
+    ko: ['hwatu', 'janggi', 'go', 'gomoku', 'shogi', 'xiangqi', 'chess', 'othello', 'connect4', 'checkers', 'hanafuda'],
+    ja: ['hanafuda', 'shogi', 'go', 'gomoku', 'janggi', 'xiangqi', 'chess', 'othello', 'connect4', 'checkers', 'hwatu'],
+    en: ['chess', 'yacht', 'othello', 'connect4', 'checkers', 'gomoku', 'go', 'janggi', 'shogi', 'xiangqi', 'hwatu'],
+    zh: ['twmahjong', 'xiangqi', 'gomoku', 'checkers', 'othello', 'connect4', 'chess', 'go', 'janggi', 'shogi', 'hwatu']
+  };
+  var BIG_GAMES = ['hwatu', 'hanafuda', 'twmahjong', 'janggi', 'shogi', 'xiangqi', 'chess', 'checkers', 'go', 'gomoku', 'othello', 'connect4', 'yacht'];
+  var STAKE = {
+    hwatu: { perPoint: 5 }, hanafuda: { perPoint: 5 }, twmahjong: { fixed: 30 },
+    janggi: { fixed: 30 }, shogi: { fixed: 30 }, xiangqi: { fixed: 30 }, chess: { fixed: 30 }, go: { fixed: 30 },
+    gomoku: { fixed: 20 }, othello: { fixed: 20 }, connect4: { fixed: 20 }, checkers: { fixed: 20 }, yacht: { fixed: 25 }
+  };
+  function bigList() { return BIG_BY_LANG[KP.lang] || BIG_GAMES; }
+  var BIG_PAYOUT_NUM = 9, BIG_PAYOUT_DEN = 10; /* 큰판 승리 지급률 90% → 기대값 음수(수수료 10%) */
+  var K_NYANG = 'knplay_nyang_v1', K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
+
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+  function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  function rndHex(n) { var s = ''; try { var a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < n; i++) s += (a[i] < 16 ? '0' : '') + a[i].toString(16); } catch (e) { for (var j = 0; j < n * 2; j++) s += Math.floor(Math.random() * 16).toString(16); } return s; }
+  function uid() { var u = ls(K_UID); if (!/^[a-f0-9]{16,32}$/.test(u)) { u = rndHex(10); setLs(K_UID, u); } return u; }
+  function myRef() { var r = ls(K_REF); if (!/^G[A-Z0-9]{6}$/.test(r)) { var al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = 'G'; for (var i = 0; i < 6; i++) s += al.charAt(parseInt(rndHex(1), 16) % al.length); r = s; setLs(K_REF, r); } return r; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+  /* ============================================================
+     KP.nyang — 냥 게임머니 지갑 (내부 단위: 만 냥)
+     1,000만 냥 = 10M Coins = 1,000万両 = 1,000萬兩
+     ============================================================ */
+  KP.nyang = (function () {
+    var listeners = [];
+    function load() {
+      var o = jget(K_NYANG);
+      if (!o || typeof o !== 'object') { o = { bal: 0, init: false, at: Date.now() }; }
+      if (typeof o.bal !== 'number' || !isFinite(o.bal)) o.bal = 0;
+      return o;
+    }
+    function save(o) { o.at = Date.now(); jset(K_NYANG, o); }
+    function ensure() {
+      var o = load();
+      if (!o.init) { o.init = true; o.bal = 500; save(o); return { granted: true, bal: o.bal }; }
+      return { granted: false, bal: o.bal };
+    }
+    function bal() { ensure(); return load().bal; }
+    function setBal(n) { var o = load(); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire(); return o.bal; }
+    function add(n) { return setBal(bal() + Math.round(num(n))); }
+    function sub(n) { return setBal(bal() - Math.round(num(n))); }
+    function fmt(n) {
+      var v = Math.round(num(n));
+      if (KP.lang === 'en') { var m = v / 100; var s = (Math.round(m * 100) / 100).toString(); return s + 'M Coins'; }
+      if (KP.lang === 'ja') return v.toLocaleString('en-US') + '万両';
+      if (KP.lang === 'zh') return v.toLocaleString('en-US') + '萬兩';
+      return v.toLocaleString('en-US') + '만 냥';
+    }
+    function fmtShort(n) {
+      var v = Math.round(num(n));
+      if (KP.lang === 'en') return (Math.round(v / 100 * 100) / 100) + 'M';
+      if (KP.lang === 'ja') return v.toLocaleString('en-US') + '万両';
+      if (KP.lang === 'zh') return v.toLocaleString('en-US') + '萬兩';
+      return v.toLocaleString('en-US') + '만 냥';
+    }
+    function tickets() { return (KP.tickets && KP.tickets.total) ? KP.tickets.total() : 0; }
+    function isVip() { try { return !!(window.KP.ads && KP.ads.isAdFree && KP.ads.isAdFree()); } catch (e) { return false; } }
+    function subUrl() { try { return window.KORENART_SUBSCRIBE_URL || ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1'); } catch (e) { return 'https://korenart.kr/store/'; } }
+    function exchangeTicket() {
+      if (!KP.tickets || !KP.tickets.spend) return false;
+      if (tickets() < 1) return false;
+      if (!KP.tickets.spend(1)) return false;
+      add(1000);
+      return true;
+    }
+    function refresh() {
+      try {
+        var els = document.querySelectorAll('[data-nyang-bal]');
+        for (var i = 0; i < els.length; i++) els[i].textContent = KP.t('nyangBalance', { n: fmt(bal()) });
+      } catch (e) {}
+    }
+    function fire() { refresh(); for (var i = 0; i < listeners.length; i++) { try { listeners[i](); } catch (e) {} } }
+    function onChange(fn) { listeners.push(fn); }
+    return { KEY: K_NYANG, load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, tickets: tickets, isVip: isVip, subUrl: subUrl, exchangeTicket: exchangeTicket, refresh: refresh, onChange: onChange };
+  })();
+
+  /* ============================================================
+     KP.room — 고수 큰판(천만냥방) · 이번 판 치고 나가기 예약 · 하던 게임 복귀
+     ============================================================ */
+  KP.room = (function () {
+    var big = null, leaveAfter = false, modal = null, allInEl = null;
+    try { leaveAfter = ls(K_LEAVE) === '1'; } catch (e) {}
+    function bigActive() { return !!big; }
+    function bigFor(id) { return !!big && big.gameId === id; }
+    function bigAllowed(id) { return !!(KP.games && KP.games[id]); /* 🔥 실전 큰판 — 모든 게임 공용 */ }
+    function stakeCfg(id) { return STAKE[id] || { fixed: 20 }; }
+    function fixedStake(id) { var c = stakeCfg(id); return c.fixed || (c.perPoint * 7); }
+    function minStake(id) { var c = stakeCfg(id); return c.fixed ? Math.max(5, Math.round(c.fixed / 2)) : Math.max(5, c.perPoint * 2); }
+    function stakeOf(id, info) {
+      var c = stakeCfg(id);
+      if (c.perPoint) {
+        var pts = info && info.nyang && info.nyang.score ? Math.abs(num(info.nyang.score)) : 7;
+        return Math.max(c.perPoint * 2, Math.round(pts * c.perPoint));
+      }
+      return c.fixed;
+    }
+    function saveReturn(gameId, stage, mode) {
+      var o = { game: gameId || '', stage: stage || 0, mode: mode || 'big', at: Date.now() };
+      jset(K_RETURN, o);
+      return o;
+    }
+    function readReturn() {
+      try {
+        var q = new URLSearchParams(location.search);
+        var rg = q.get('return_game') || q.get('returnGame') || '';
+        if (rg && /^[a-z0-9_]{2,24}$/.test(rg)) return { game: rg, fromUrl: true };
+      } catch (e) {}
+      var o = jget(K_RETURN);
+      if (o && o.game) return o;
+      return null;
+    }
+    function clearReturn() { try { localStorage.removeItem(K_RETURN); } catch (e) {} }
+    function booksUrl(gameId) { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/?return_game=' + encodeURIComponent(gameId || ''); }
+
+    /* 👑 ad_free === true 유료 구독자: 열람권 소모 없이 최소 판돈 미만이 되면 즉시 1,000만 냥 자동 충전(무한 리필) */
+    function vipAutoRefill(gameId) {
+      if (!KP.nyang.isVip || !KP.nyang.isVip()) return false;
+      var min = gameId ? minStake(gameId) : 1;
+      if (KP.nyang.bal() >= min) return false;
+      KP.nyang.add(1000);
+      KP.nyang.refresh();
+      try { KP.toast(KP.t('vipRefill')); } catch (e) {}
+      return true;
+    }
+    function closeModal() { if (modal && modal.parentNode) modal.parentNode.removeChild(modal); modal = null; }
+    function closeAllIn() { if (allInEl && allInEl.parentNode) allInEl.parentNode.removeChild(allInEl); allInEl = null; }
+
+    function openBigModal(gameId) {
+      var en = KP.nyang.ensure();
+      if (en.granted) KP.toast(KP.t('bigTrialGrant'));
+      KP.nyang.refresh();
+      closeModal();
+      var box = KP.h('div', { class: 'roommodal', role: 'dialog', 'aria-modal': 'true', 'data-big-modal': '1' });
+      box.appendChild(KP.h('button', { class: 'roommodal__x', type: 'button', 'aria-label': KP.t('bigClose'), onclick: closeModal }, '✕'));
+      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('bigTitle') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('bigSub') }));
+      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      if (KP.nyang.isVip()) box.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: KP.t('vipBadge') + ' · ' + KP.t('subPerks') }));
+      var cfg = stakeCfg(gameId);
+      box.appendChild(KP.h('div', { class: 'roommodal__stake', text: cfg.perPoint ? KP.t('bigStake', { n: KP.nyang.fmt(cfg.perPoint) }) : KP.t('bigStakeFixed', { n: KP.nyang.fmt(cfg.fixed) }) }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule1') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule2') }));
+      box.appendChild(vipStripEl());
+      var row = KP.h('div', { class: 'roommodal__btns' });
+      var startBtn = KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-big-start': '1', onclick: function () { closeModal(); startBig(gameId); } }, KP.t('bigStart'));
+      var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: function () {
+        if (KP.nyang.exchangeTicket()) { KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
+        else KP.toast(KP.t('nyangNoTicket'));
+      } }, KP.t('nyangExchange'));
+      row.appendChild(startBtn); row.appendChild(exBtn);
+      box.appendChild(row);
+      box.appendChild(KP.h('p', { class: 'roommodal__note', text: KP.t('nyangTrialNote') }));
+      box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeModal }, KP.t('bigClose')));
+      modal = KP.h('div', { id: 'kp-room-modal', class: 'roommodal-back' }, box);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.body.appendChild(modal);
+    }
+    function openBigPicker() {
+      KP.nyang.ensure();
+      closeModal();
+      var box = KP.h('div', { class: 'roommodal roommodal--picker', role: 'dialog', 'aria-modal': 'true', 'data-big-picker': '1' });
+      box.appendChild(KP.h('button', { class: 'roommodal__x', type: 'button', 'aria-label': KP.t('bigClose'), onclick: closeModal }, '✕'));
+      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('bigTitle') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('bigSub') }));
+      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      if (KP.nyang.isVip()) box.appendChild(KP.h('div', { class: 'roommodal__vip', text: KP.t('vipBadge') + ' · ' + KP.t('subPerks') }));
+      box.appendChild(vipStripEl());
+      var grid = KP.h('div', { class: 'bigpick' });
+      var ids = Object.keys(KP.games || {});
+      var order = bigList().concat(ids.filter(function (x) { return bigList().indexOf(x) < 0; }));
+      order.forEach(function (gid) {
+        if (!KP.games[gid]) return;
+        grid.appendChild(KP.h('button', { class: 'bigpick__item', type: 'button', 'data-big-pick': gid, onclick: function () { closeModal(); openBigModal(gid); } }, [
+          KP.h('span', { class: 'bigpick__ico', text: (KP.games[gid].icon || '🎮') }),
+          KP.h('span', { class: 'bigpick__t', text: KP.t(KP.games[gid].titleKey) })
+        ]));
+      });
+      box.appendChild(grid);
+      box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeModal }, KP.t('bigClose')));
+      modal = KP.h('div', { id: 'kp-room-modal', class: 'roommodal-back' }, box);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.body.appendChild(modal);
+    }
+    function startBig(gameId) {
+      KP.nyang.ensure();
+      if (KP.nyang.bal() < minStake(gameId)) { if (!vipAutoRefill(gameId)) { openAllIn(gameId, 0, 'big'); return; } }
+      vipAutoRefill(gameId);
+      big = { gameId: gameId, rounds: 0 };
+      if (KP.cur && KP.cur.id === gameId && KP.cur.def) { KP.renderGame(); }
+      else KP.openGame(gameId);
+      KP.toast(KP.t('bigTitle'));
+    }
+    function exitBig() { big = null; KP.showHub(); }
+    function clearBig() { big = null; }
+    function openAllIn(gameId, stage, mode) {
+      closeAllIn();
+      if (vipAutoRefill(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
+      var tks = KP.nyang.tickets();
+      var box = KP.h('div', { class: 'roommodal roommodal--allin', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1' });
+      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('allInTitle') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('allInSub') }));
+      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      var row = KP.h('div', { class: 'roommodal__btns' });
+      /* ① 열람권 1장 → 1,000만 냥 충전 */
+      row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
+        if (KP.nyang.exchangeTicket()) {
+          KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
+          if (big && big.gameId === gameId) { KP.renderGame(); }
+          KP.nyang.refresh();
+        } else KP.toast(KP.t('nyangNoTicket'));
+      } }, KP.t('allInTicket')));
+      /* ② 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
+      var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
+        saveReturn(gameId, stage || 0, mode || 'big');
+        KP.toast(KP.t('allInBooksSaved'));
+        try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e) {}
+        setTimeout(function () { location.href = booksUrl(gameId); }, 350);
+      } }, KP.t('allInBooks'));
+      row.appendChild(goBooks);
+      /* ③ ✨ 월 구독 — 전 사이트 무광고 + 책 무제한 + 실전 게임머니 무한 리필 */
+      var goSub = KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-allin-sub': '1', onclick: function () {
+        try { KP.track && KP.track('allin_sub_click', { game_id: gameId || '' }); } catch (e) {}
+        saveReturn(gameId, stage || 0, mode || 'big');
+        location.href = KP.nyang.subUrl();
+      } }, KP.t('allInSubBtn'));
+      row.appendChild(goSub);
+      box.appendChild(row);
+      box.appendChild(KP.h('p', { class: 'roommodal__perks', text: '👑 ' + KP.t('subPerks') }));
+      box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
+      allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
+      document.body.appendChild(allInEl);
+    }
+    function settleBig(ctx, outcome, info, box) {
+      if (!big || big.gameId !== ctx.id) return false;
+      var stake = stakeOf(ctx.id, info);
+      var delta, payout = 0;
+      if (outcome === 'win') {
+        payout = Math.max(1, Math.floor(stake * BIG_PAYOUT_NUM / BIG_PAYOUT_DEN));
+        KP.nyang.add(payout); delta = payout;
+      } else if (outcome === 'loss') {
+        var loss = Math.min(KP.nyang.bal(), stake);
+        KP.nyang.sub(loss); delta = -loss;
+      } else delta = 0;
+      big.rounds++;
+      var line = KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
+        KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(Math.abs(delta)) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(Math.abs(delta)) }) : '') }),
+        KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
+      ]);
+      if (info && info.nyang && info.nyang.mult > 1) line.appendChild(KP.h('span', { class: 'nyang-mult', text: ' ' + KP.t('nyangMult', { m: info.nyang.mult }) }));
+      if (box) { var ctr = box.querySelector('.ctrls'); if (ctr) { box.insertBefore(line, ctr); box.insertBefore(vipStripEl(), ctr); } else box.appendChild(line); }
+      KP.nyang.refresh();
+      if (KP.nyang.bal() < minStake(ctx.id)) {
+        setTimeout(function () { openAllIn(ctx.id, ctx.stage, 'big'); }, 500);
+      }
+      return true;
+    }
+    function setLeaveAfter(v) {
+      leaveAfter = !!v; setLs(K_LEAVE, leaveAfter ? '1' : '0');
+      if (leaveAfter) KP.toast(KP.t('duelLeaveAfterOn')); else KP.toast(KP.t('bigExit'));
+      renderBar(KP.cur && KP.cur.id);
+    }
+    function toggleLeaveAfter() { setLeaveAfter(!leaveAfter); }
+    function afterRoundCheck(ctx) {
+      /* [이번 판 치고 나가기 예약] — 현재 판이 끝나면 자동 퇴장 */
+      if (!leaveAfter || !ctx) return;
+      if (big && big.gameId === ctx.id) {
+        KP.toast(KP.t('duelLeftAfter'));
+        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.showHub(); } }, 1700);
+      } else if (KP.duel && KP.duel.waitingNow && KP.duel.waitingNow() && KP.duel.waitingGame() === ctx.id) {
+        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.showHub(); } }, 1500);
+      }
+    }
+    function vipStripEl() {
+      if (KP.nyang.isVip()) return KP.h('div', { class: 'vipstrip is-vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') + ' · ' + KP.t('subPerks') });
+      return KP.h('div', { class: 'vipstrip', 'data-vip-sub': '1' }, [
+        KP.h('span', { class: 'vipstrip__txt', text: KP.t('vipBanner') }),
+        KP.h('a', { class: 'btn btn--vip btn--sm', href: KP.nyang.subUrl(), target: '_blank', rel: 'noopener', 'data-vip-link': '1', onclick: function () { try { KP.track && KP.track('vip_banner_click', { where: 'strip' }); } catch (e) {} } }, KP.t('vipGo'))
+      ]);
+    }
+    function renderHubVip() {
+      try {
+        var hub = document.getElementById('hub'); if (!hub) return;
+        var old = document.getElementById('kp-vip-banner'); if (old && old.parentNode) old.parentNode.removeChild(old);
+        var el = KP.h('div', { id: 'kp-vip-banner', class: 'vipbanner', 'data-vip-banner': '1' }, [
+          KP.h('div', { class: 'vipbanner__row' }, [
+            KP.h('button', { class: 'btn btn--gold vipbanner__big', type: 'button', 'data-hub-big': '1', onclick: function () { openBigPicker(); } }, '🔥 ' + KP.t('bigTitle').replace('🔥 ', '') + ' · ' + KP.t('bigAllGames'))
+          ]),
+          vipStripEl()
+        ]);
+        hub.insertBefore(el, hub.firstChild);
+      } catch (e) {}
+    }
+    function leaveAfterToggleBtn() {
+      return KP.h('button', { class: 'btn btn--sm roombar__toggle' + (leaveAfter ? ' is-armed' : ''), type: 'button', 'data-leave-after': leaveAfter ? '1' : '0',
+        onclick: function () { toggleLeaveAfter(); } }, leaveAfter ? KP.t('duelLeaveAfterOn') : KP.t('duelLeaveAfter'));
+    }
+    function renderBar(gameId) {
+      try {
+        var host = document.getElementById('gv-roombar');
+        if (!host) return;
+        KP.clear(host);
+        if (KP.duel && KP.duel.active && KP.duel.active()) { host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
+        if (!gameId) { host.hidden = true; return; }
+        var canDuel = DUEL_GAMES.indexOf(gameId) >= 0, canBig = bigAllowed(gameId);
+        if (!canDuel && !canBig) { host.hidden = true; return; }
+        host.hidden = false;
+        if (big && big.gameId === gameId) {
+          host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, [
+            KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' }),
+            leaveAfterToggleBtn(),
+            KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-big-exit': '1', onclick: exitBig }, KP.t('bigExit'))
+          ]));
+          return;
+        }
+        var kids = [];
+        if (canDuel) kids.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
+        if (canBig) kids.push(KP.h('button', { class: 'btn btn--gold btn--sm roombar__big', type: 'button', 'data-big-open': '1', onclick: function () { openBigModal(gameId); } }, KP.t('bigBtn')));
+        kids.push(KP.h('span', { class: 'roombar__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+        kids.push(leaveAfterToggleBtn());
+        host.appendChild(KP.h('div', { class: 'roombar' }, kids));
+        host.appendChild(KP.h('p', { class: 'roombar__note', text: KP.t('bigMini') }));
+      } catch (e) {}
+    }
+    KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
+    return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
+      settleBig: settleBig, openAllIn: openAllIn, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
+      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake,
+      saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE };
+  })();
+
+  /* ============================================================
+     KP.duel — 1:1 친선 대결 (AI 대기 → 상대 입장 즉시 전환 · AI 연속 자동 진행)
+     ============================================================ */
+  KP.arena = KP.room;  /* 공용 🔥 실전 큰판 엔진 (모든 게임 적용) */
+  KP.duel = (function () {
+    var room = null;       /* {code, token, seat(1|2), gameId, seed, moves[], status} */
+    var waitInfo = null;   /* {code, token, gameId, link} */
+    var pollIv = 0, waitPanel = null, handler = null, autoNextT = 0, enteredShown = false, moveChain = Promise.resolve();
+
+    function apiPost(path, body) {
+      return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body || {}) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok === true) return j.data || {};
+          var e = (j && j.error) || { code: 'SERVER_ERROR' }; e.data = j && j.error ? j.error : null; throw e;
+        });
+    }
+    function apiGet(path) {
+      return fetch(API + path, { method: 'GET', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok === true) return j.data || {};
+        throw (j && j.error) || { code: 'SERVER_ERROR' };
+      });
+    }
+    function isActive(gameId) { return !!(room && room.status === 'playing' && (!gameId || room.gameId === gameId)); }
+    function active() { return !!(room && room.status === 'playing'); }
+    function waitingNow() { return !!(waitInfo && room && room.status === 'waiting'); }
+    function waitingGame() { return waitInfo ? waitInfo.gameId : ''; }
+    function inviteLink(code) {
+      var base = location.origin + location.pathname;
+      return base + '?ref=' + encodeURIComponent(myRef()) + '&duel=' + encodeURIComponent(code);
+    }
+    function stopPoll() { if (pollIv) { clearInterval(pollIv); pollIv = 0; } }
+    function closeWaitPanel() { if (waitPanel && waitPanel.parentNode) waitPanel.parentNode.removeChild(waitPanel); waitPanel = null; }
+
+    function showWaitPanel() {
+      closeWaitPanel();
+      var link = waitInfo.link;
+      var box = KP.h('div', { class: 'duelwait', 'data-duel-wait': '1', role: 'status' });
+      box.appendChild(KP.h('div', { class: 'duelwait__head' }, [
+        KP.h('b', { text: KP.t('duelNote') }),
+        KP.h('button', { class: 'duelwait__x', type: 'button', 'aria-label': KP.t('duelCancel'), onclick: function () { cancelWaiting(); } }, '✕')
+      ]));
+      box.appendChild(KP.h('div', { class: 'duelwait__code', 'data-duel-code': '1', text: KP.t('duelRoomCode', { code: waitInfo.code }) }));
+      box.appendChild(KP.h('div', { class: 'duelwait__status', text: KP.t('duelWaitingStatus') }));
+      box.appendChild(KP.h('div', { class: 'duelwait__status duelwait__status--sub', text: KP.t('duelWaiting') }));
+      var linkRow = KP.h('div', { class: 'duelwait__btns' });
+      linkRow.appendChild(KP.h('button', { class: 'btn btn--primary btn--sm', type: 'button', 'data-duel-copy': '1', onclick: function () {
+        KP.copyText(link, function () { KP.toast(KP.t('duelLinkCopied')); });
+      } }, KP.t('duelCopy')));
+      var shareBtn = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-share': '1', onclick: function () {
+        var txt = KP.t('duelShareText') + ' ' + link;
+        if (navigator.share) { try { navigator.share({ title: 'gameok.net', text: txt, url: link }).catch(function () {}); return; } catch (e) {} }
+        KP.copyText(txt, function () { KP.toast(KP.t('duelLinkCopied')); });
+      } }, KP.t('duelShare'));
+      linkRow.appendChild(shareBtn);
+      linkRow.appendChild(KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-cancel': '1', onclick: function () { cancelWaiting(); } }, KP.t('duelCancel')));
+      box.appendChild(linkRow);
+      box.appendChild(KP.h('a', { class: 'duelwait__link', href: link, text: link, 'data-duel-link': '1' }));
+      document.body.appendChild(box);
+      waitPanel = box;
+    }
+    function cancelWaiting() {
+      if (!waitInfo) return;
+      var w = waitInfo;
+      stopPoll(); closeWaitPanel(); waitInfo = null;
+      try { apiPost('/leave', { code: w.code, token: w.token }).catch(function () {}); } catch (e) {}
+      if (room && room.status === 'waiting') room = null;
+      KP.toast(KP.t('duelCancelled'));
+      if (KP.cur) KP.renderGame();
+    }
+
+    function start(gameId) {
+      if (!gameId) return;
+      if (room) leave(true);
+      if (KP.nyang && KP.nyang.ensure) KP.nyang.ensure();
+      apiPost('/create', { game_id: gameId, lang: KP.lang, uid: uid(), ref: myRef(), email: (KP.gate && KP.gate.email) ? KP.gate.email() : '' })
+        .then(function (d) {
+          var link = inviteLink(d.code);
+          room = { code: d.code, token: d.host_token, seat: 1, gameId: d.game_id || gameId, seed: d.seed || 0, moves: [], status: 'waiting' };
+          waitInfo = { code: d.code, token: d.host_token, gameId: room.gameId, link: link };
+          enteredShown = false;
+          KP.copyText(link, function () { KP.toast(KP.t('duelLinkCopied')); });
+          showWaitPanel();
+          if (KP.cur && KP.cur.id === gameId && KP.cur.def) { KP.renderGame(); } else { KP.openGame(gameId); }
+          startPoll();
+          try { KP.track && KP.track('duel_create', { game_id: gameId }); } catch (e) {}
+        }).catch(function (e) { KP.toast(KP.t('duelJoinErr')); });
+    }
+    function startPoll() {
+      stopPoll();
+      pollIv = setInterval(pollOnce, 1500);
+    }
+    function pollOnce() {
+      if (!room || document.hidden) return;
+      var r = room.code, t = room.token;
+      apiGet('/state?code=' + encodeURIComponent(r) + '&token=' + encodeURIComponent(t)).then(function (d) {
+        if (!room || room.code !== r) return;
+        if (d.host_invite_reward && d.host_invite_reward > 0 && room.seat === 1) {
+          var n = Number(d.host_invite_reward) || 0;
+          if (n > 0) {
+            if (KP.tickets && KP.tickets.add) KP.tickets.add(n, 'duel_invite');
+            KP.toast(KP.t('duelInviteReward'));
+            if (KP.act && KP.act.show) KP.act.show('🎁', KP.t('duelInviteReward'), { sfx: 'gogo', speak: KP.t('duelInviteReward'), ms: 1500 });
+            apiPost('/ack', { code: r, token: t, kind: 'invite' }).catch(function () {});
+          }
+        }
+        if (room.status === 'waiting' && d.status === 'playing') {
+          room.status = 'playing'; room.moves = d.moves || []; closeWaitPanel(); waitInfo = null;
+          if (KP.cur && KP.cur.id === room.gameId && KP.cur.def) { KP.renderGame(); } else { KP.openGame(room.gameId); }
+          showEntered();
+          try { KP.track && KP.track('duel_entered', { game_id: room.gameId }); } catch (e) {}
+          return;
+        }
+        if (d.status === 'cancelled' || d.status === 'expired') {
+          var wasWaiting = room.status === 'waiting';
+          stopPoll(); closeWaitPanel(); waitInfo = null; room = null;
+          KP.toast(KP.t(d.status === 'expired' ? 'duelExpired' : 'duelCancelled'));
+          if (wasWaiting && KP.cur) KP.renderGame();
+          return;
+        }
+        if (room.status === 'playing' && (d.status === 'playing' || d.status === 'finished')) {
+          var mv = Array.isArray(d.moves) ? d.moves : [];
+          if (mv.length !== room.moves.length) {
+            room.moves = mv;
+            if (handler) { try { handler(mv); } catch (e) {} }
+          }
+        }
+      }).catch(function () {});
+    }
+    function showEntered() {
+      if (enteredShown) return; enteredShown = true;
+      try { KP.sfx.play('gogo'); KP.sfx.speak(KP.t('duelEntered')); } catch (e) {}
+      if (KP.act && KP.act.show) KP.act.show('🔔', KP.t('duelEntered'), { sub: KP.t('duelEnteredSub'), sfx: 'stop', speak: KP.t('duelEntered'), ms: 2200 });
+      var old = document.getElementById('kp-duel-entered');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var b = KP.h('div', { id: 'kp-duel-entered', class: 'duelentered', 'data-duel-entered': '1', role: 'status' }, [
+        KP.h('b', { text: KP.t('duelEntered') }),
+        KP.h('span', { text: KP.t('duelEnteredSub') })
+      ]);
+      document.body.appendChild(b);
+      setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 3200);
+    }
+    /* 모듈 공통 계약: ctx.duel = KP.duel.ctx(ctx) */
+    function ctx(c) {
+      if (!isActive(c.id)) return null;
+      return {
+        active: true, seat: room.seat, seed: room.seed, moves: room.moves.slice(),
+        code: room.code, gameId: room.gameId,
+        send: function (move) { return sendMove(move); },
+        watch: function (fn) { handler = fn; },
+        finish: function (result, info) { return finishDuel(result, info); },
+        myTurn: function (movesCount) { return (movesCount % 2 === 0) === (room.seat === 1); },
+        t: KP.t
+      };
+    }
+    function sendMove(move) {
+      if (!room || room.status !== 'playing') return;
+      var seq = room.moves.length;
+      room.moves.push({ seq: seq, by: room.seat === 1 ? 'host' : 'guest', m: move });
+      moveChain = apiPost('/move', { code: room.code, token: room.token, seq: seq, move: move }).then(function () {
+        try { KP.track && KP.track('duel_move', { game_id: room.gameId }); } catch (e) {}
+      }).catch(function (e) {
+        if (e && e.code === 'OUT_OF_SYNC' && e.data && Array.isArray(e.data.moves)) {
+          room.moves = e.data.moves;
+          if (handler) { try { handler(room.moves); } catch (e2) {} }
+        }
+      });
+      return seq;
+    }
+    function barEl() {
+      var cb = KP.h('div', { class: 'roombar roombar--duel', 'data-duel-bar': '1' }, [
+        KP.h('span', { class: 'roombar__label', text: '🤝 ' + KP.t('duelSeat', { me: KP.t('duelYou'), rival: KP.t('duelRival') }) }),
+        KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
+        KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
+        KP.h('button', { class: 'btn btn--sm roombar__toggle' + (KP.room.leaveAfter() ? ' is-armed' : ''), type: 'button', 'data-leave-after': KP.room.leaveAfter() ? '1' : '0', onclick: function () { KP.room.toggleLeaveAfter(); } }, KP.room.leaveAfter() ? KP.t('duelLeaveAfterOn') : KP.t('duelLeaveAfter')),
+        KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.showHub(); } }, KP.t('duelHome'))
+      ]);
+      return cb;
+    }
+    function statusEl() {
+      return KP.h('div', { class: 'duelstatus', 'data-duel-statusbar': '1' }, [
+        KP.h('b', { text: '🤝 ' + KP.t('duelGameNote', { game: KP.t(KP.cur && KP.cur.def ? KP.cur.def.titleKey : 'duelBtn') }) })
+      ]);
+    }
+    function finishDuel(result, info) {
+      if (!room) return Promise.resolve(null);
+      var r = room.code, t = room.token, seat = room.seat, gameId = room.gameId, stage = KP.cur ? KP.cur.stage : 0;
+      stopPoll();
+      /* 마지막 수 POST가 끝난 뒤에 결과 POST (최종 수가 상대에게 전달되도록 순서 보장) */
+      return Promise.resolve().then(function () { return moveChain; }).then(function () {
+        return apiPost('/result', { code: r, token: t, result: result, uid: uid() });
+      }).then(function (d) {
+        var stake = KP.room.stakeOf(gameId, info);
+        var delta = 0;
+        if (result === 'win') { delta = stake; KP.nyang.add(stake); }
+        else if (result === 'loss') { delta = -Math.min(KP.nyang.bal(), stake); KP.nyang.sub(Math.abs(delta)); }
+        var reward = Number(d.reward) || 0;
+        if (reward > 0 && KP.tickets && KP.tickets.add) KP.tickets.add(reward, 'duel_win');
+        var daily = d.daily || { used: 0, cap: 2 };
+        var box = KP.h('div', { class: 'result duelresult', 'data-duel-result': result, role: 'status' });
+        box.appendChild(KP.h('h3', { text: result === 'win' ? KP.t('duelYouWin') : (result === 'draw' ? KP.t('duelDraw') : KP.t('duelYouLose')) }));
+        if (result === 'win') box.appendChild(KP.h('p', { text: reward > 0 ? KP.t('duelWinReward') : KP.t('duelWinCapped') }));
+        else box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
+        box.appendChild(KP.h('p', { class: 'duelresult__daily', text: KP.t('duelDaily', { u: daily.used }) }));
+        box.appendChild(KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
+          KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(delta) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(-delta) }) : '') }),
+          KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
+        ]));
+        box.appendChild(KP.room.vipStripEl());
+        box.appendChild(KP.h('div', { class: 'ctrls' }, [
+          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-again': '1', onclick: function () { var g = gameId; leave(true); start(g); } }, KP.t('duelAgain')),
+          KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-duel-home': '1', onclick: function () { leave(); KP.showHub(); } }, KP.t('duelHome'))
+        ]));
+        if (KP.cur && KP.cur.def) {
+          var holder = document.getElementById('gv-body');
+          if (holder) holder.appendChild(box);
+        }
+        if (KP.nyang.bal() < KP.room.minStake(gameId)) setTimeout(function () { KP.room.openAllIn(gameId, stage, 'duel'); }, 500);
+        KP.nyang.refresh();
+        room = null; handler = null; enteredShown = false;
+        KP.room.afterRoundCheck({ id: gameId, stage: stage });
+        try { KP.track && KP.track('duel_result', { game_id: gameId, result: result, reward: reward }); } catch (e) {}
+        return d;
+      }).catch(function () { room = null; return null; });
+    }
+    function waitingResult(c, box, outcome) {
+      /* 대기 중 AI 한 판 종료 → 2초 카운트 후 같은 스테이지 다음 AI 판 자동 시작 (친구 입장 시 즉시 1:1 전환) */
+      if (!waitingNow() || waitInfo.gameId !== c.id) return false;
+      var ctr = box.querySelector('.ctrls');
+      if (!ctr) return false;
+      KP.clear(ctr);
+      var note = KP.h('div', { class: 'duelauto', 'data-duel-auto': '1' }, [
+        KP.h('b', { text: KP.t('duelAutoNext') }),
+        KP.h('button', { class: 'btn btn--primary btn--sm', type: 'button', 'data-duel-next-now': '1', onclick: function () { clearTimeout(autoNextT); if (waitingNow() && KP.cur && KP.cur.id === c.id) KP.setStage(KP.cur.stage); } }, KP.t('duelAutoNextBtn'))
+      ]);
+      ctr.appendChild(note);
+      clearTimeout(autoNextT);
+      autoNextT = setTimeout(function () {
+        if (waitingNow() && KP.cur && KP.cur.id === c.id) { KP.setStage(KP.cur.stage); }
+      }, 2000);
+      return true;
+    }
+    function leave(silent) {
+      stopPoll(); clearTimeout(autoNextT); closeWaitPanel();
+      var r = room; room = null; waitInfo = null; handler = null; enteredShown = false;
+      if (r && r.status === 'waiting') { try { apiPost('/leave', { code: r.code, token: r.token }).catch(function () {}); } catch (e) {} }
+      if (KP.cur && KP.cur.def && KP.cur.id && DUEL_GAMES.indexOf(KP.cur.id) >= 0) { try { KP.room.renderBar(KP.cur.id); } catch (e) {} }
+      if (!silent) { try { KP.track && KP.track('duel_leave', {}); } catch (e) {} }
+    }
+
+    /* ---------- 초대 링크로 들어온 친구: 이메일 1초 등록 → 즉시 1:1 입장 ---------- */
+    var joinEl = null;
+    function absorbLink() {
+      var q;
+      try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+      var code = (q.get('duel') || '').toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) return false;
+      var ref = (q.get('ref') || '').toUpperCase();
+      var g = q.get('g') || '';
+      openJoinModal(code, ref, g);
+      return true;
+    }
+    function closeJoin() { if (joinEl && joinEl.parentNode) joinEl.parentNode.removeChild(joinEl); joinEl = null; }
+    function openJoinModal(code, ref, g) {
+      closeJoin();
+      var registered = !!(KP.gate && KP.gate.isRegistered && KP.gate.isRegistered());
+      var box = KP.h('div', { class: 'roommodal roommodal--join', role: 'dialog', 'aria-modal': 'true', 'data-duel-join': '1' });
+      box.appendChild(KP.h('button', { class: 'roommodal__x', type: 'button', 'aria-label': KP.t('duelJoinCancel'), onclick: function () { closeJoin(); stripDuelParams(); } }, '✕'));
+      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('duelJoinTitle') }));
+      if (g && KP.games[g]) box.appendChild(KP.h('div', { class: 'roommodal__game', text: '🎮 ' + KP.t(KP.games[g].titleKey) }));
+      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('duelJoinSub') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('duelNote') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('duelPolicy') }));
+      var msg = KP.h('div', { class: 'roommodal__msg', 'aria-live': 'polite' });
+      var emailInput = null;
+      if (!registered) {
+        box.appendChild(KP.h('b', { class: 'roommodal__lead', text: KP.t('duelJoinEmailTitle') }));
+        emailInput = KP.h('input', { class: 'gate__input roommodal__input', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: KP.t('duelJoinEmailPh'), 'aria-label': KP.t('duelJoinEmailPh'), 'data-duel-email': '1' });
+        box.appendChild(emailInput);
+      }
+      var joinBtn = KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-join-btn': '1' }, registered ? KP.t('duelJoinBtn') : KP.t('duelJoinEmailTitle').slice(0, 0) + KP.t('duelJoinBtn'));
+      box.appendChild(joinBtn);
+      box.appendChild(msg);
+      box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeJoin(); stripDuelParams(); } }, KP.t('duelJoinCancel')));
+      joinEl = KP.h('div', { id: 'kp-duel-join', class: 'roommodal-back' }, box);
+      document.body.appendChild(joinEl);
+      if (emailInput) { try { emailInput.focus(); } catch (e) {} }
+      joinBtn.addEventListener('click', function () {
+        msg.textContent = KP.t('duelJoining');
+        var em = emailInput ? String(emailInput.value || '').trim() : (KP.gate && KP.gate.email ? KP.gate.email() : '');
+        var p = Promise.resolve();
+        if (emailInput) {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('duelJoinBadEmail'); return; }
+          p = fetch(MEMBER_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'signup', email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true }) })
+            .then(function (r) { return r.json(); }).then(function (j) {
+              if (j && j.ok && j.data && j.data.token) { try { localStorage.setItem('korenart_member_token_v1', j.data.token); localStorage.setItem('knplay_token_v1', j.data.token); localStorage.setItem('knplay_member_email_v1', em); } catch (e) {} }
+              try { if (KP.gate && KP.gate.unlockGame) KP.gate.unlockGame(g || 'gomoku'); } catch (e) {}
+              try { if (KP.tickets && KP.tickets.grantEmailSignup) { var tg = KP.tickets.grantEmailSignup(em); if (tg) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg); } } } catch (e) {}
+            }).catch(function () { /* 이미 등록 등은 입장을 막지 않는다 */ });
+        }
+        p.then(function () {
+          return apiPost('/join', { code: code, uid: uid(), ref: ref, email: em, lang: KP.lang });
+        }).then(function (d) {
+          room = { code: d.code, token: d.guest_token, seat: 2, gameId: d.game_id, seed: d.seed || 0, moves: d.moves || [], status: 'playing' };
+          enteredShown = true; closeJoin(); stripDuelParams();
+          if (WaitForGameOpen(d)) { /* open game in duel mode */ }
+          startPoll();
+          try { KP.track && KP.track('duel_join', { game_id: room.gameId }); } catch (e) {}
+        }).catch(function (e) {
+          var map = { ROOM_NOT_FOUND: 'duelJoinErr', ROOM_CLOSED: 'duelExpired', ROOM_EXPIRED: 'duelExpired', ROOM_FULL: 'duelJoinErr', SELF_JOIN: 'duelJoinErr' };
+          msg.textContent = KP.t(map[e && e.code] || 'duelJoinErr');
+        });
+      });
+    }
+    function WaitForGameOpen(d) {
+      var gid = d.game_id;
+      if (KP.games[gid]) { KP.openGame(gid); }
+      KP.toast(KP.t('duelGameNote', { game: KP.games[gid] ? KP.t(KP.games[gid].titleKey) : gid }));
+      return true;
+    }
+    function stripDuelParams() {
+      try {
+        var q = new URLSearchParams(location.search);
+        q.delete('duel'); q.delete('ref'); q.delete('g');
+        var qs = q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) {}
+    }
+    function boot() {
+      if (absorbLink()) return;
+      /* 하던 게임 복귀 표시 */
+      var rg = null;
+      try { var q = new URLSearchParams(location.search); rg = q.get('return_game') || q.get('returnGame') || ''; } catch (e) {}
+      if (rg && KP.games[rg]) { showReturnBar(rg); stripReturnParam(); KP.room.clearReturn(); }
+      else {
+        var saved = KP.room.readReturn();
+        if (saved && saved.game && KP.games[saved.game]) showReturnBar(saved.game);
+      }
+    }
+    function stripReturnParam() {
+      try { var q = new URLSearchParams(location.search); q.delete('return_game'); q.delete('returnGame'); var qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
+    }
+    function showReturnBar(gameId) {
+      /* 모바일 우측 가장자리 작은 세로형 뱃지 + 은은한 반짝임 (본문 가림 최소 · 접기/펼치기 없음) */
+      var old = document.getElementById('kp-return-bar');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var gname = KP.games[gameId] ? KP.t(KP.games[gameId].titleKey) : gameId;
+      var bar = KP.h('button', { id: 'kp-return-bar', class: 'returnbadge', type: 'button', 'data-return-bar': '1', 'data-game': gameId, 'aria-label': KP.t('returnBarTitle') + ' — ' + KP.t('returnBarSub', { game: gname }), title: KP.t('returnBarSub', { game: gname }) });
+      bar.appendChild(KP.h('span', { class: 'returnbadge__ico', 'aria-hidden': 'true', text: '🎮' }));
+      var parts = String(KP.t('returnBadge')).split(' ');
+      var txt = KP.h('span', { class: 'returnbadge__txt', 'aria-hidden': 'true' });
+      for (var pi = 0; pi < parts.length; pi++) txt.appendChild(KP.h('span', { class: 'returnbadge__line', text: parts[pi] }));
+      bar.appendChild(txt);
+      bar.addEventListener('click', function () {
+        var el = document.getElementById('kp-return-bar'); if (el && el.parentNode) el.parentNode.removeChild(el);
+        KP.room.clearReturn();
+        KP.toast(KP.t('returnResumed'));
+        KP.openGame(gameId);
+      });
+      document.body.appendChild(bar);
+    }
+    return { start: start, leave: leave, active: active, isActive: isActive, ctx: ctx, waitingNow: waitingNow, waitingGame: waitingGame,
+      waitingResult: waitingResult, barEl: barEl, statusEl: statusEl, sendMove: sendMove, finish: finishDuel, boot: boot,
+      absorbLink: absorbLink, uid: uid, myRef: myRef, DUEL_GAMES: DUEL_GAMES, cancelWaiting: cancelWaiting };
+  })();
+
+  /* ---------- 부트 시 자동 실행 ---------- */
+  try { KP.nyang.ensure(); } catch (e) {}
+  try { document.addEventListener('DOMContentLoaded', function () { try { KP.duel.boot(); } catch (e) {} }); } catch (e) {}
+  if (document.readyState === 'complete' || document.readyState === 'interactive') { setTimeout(function () { try { KP.duel.boot(); } catch (e) {} }, 0); }
+})();

@@ -146,19 +146,22 @@
     titleKey: 'g_gomoku',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
-      var stName = KP.stageLabel('gomoku', ctx.stage) || KP.t('lv' + lv);
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('gomoku')) lv = 8;   /* 🔥 고수 큰판 = 최고수 AI */
+      var mySeat = D ? D.seat : 1, applied = 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageLabel('gomoku', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(9001 + ctx.stage * 131);
       var bd = new Array(b * b); for (var z = 0; z < b * b; z++) bd[z] = 0;
       var turn = 1, over = false, busy = false, history = [], lastCell = null;
 
-      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var status = KP.h('div', { class: 'statusbar', 'data-gomoku-status': '1', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell });
       var ctrls = KP.h('div', { class: 'ctrls' }, [
-        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
-      ]);
+      ].filter(Boolean));
       root.appendChild(status);
       root.appendChild(board.wrap);
       root.appendChild(ctrls);
@@ -167,31 +170,46 @@
       function updateStatus(extra) {
         var s;
         if (over) s = extra || '';
+        else if (D) s = (turn === mySeat) ? KP.t('duelMyTurn') : KP.t('duelOppTurn');
         else if (turn === 1) s = KP.t('gomokuTurn', { n: b, lv: stName });
         else s = KP.t('aiThinking');
         status.textContent = s;
       }
-      updateStatus();
-
       function markLast(r, c) {
         if (lastCell) lastCell.classList.remove('is-last');
         lastCell = board.cells[r][c];
         lastCell.classList.add('is-last');
       }
-      function place(r, c, p) {
+      function place(r, c, p, quiet) {
         bd[r * b + c] = p;
         var cell = board.cells[r][c];
         KP.clear(cell);
         cell.appendChild(KP.h('span', { class: 'stone ' + (p === 1 ? 'stone--b' : 'stone--w') }));
         history.push([r, c]);
         markLast(r, c);
-        if (KP.sfx) KP.sfx.play('stone');
+        if (!quiet && KP.sfx) KP.sfx.play('stone');
+      }
+      function duelFinish(winner) {
+        over = true; busy = false;
+        updateStatus(winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose')));
+        if (D) D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
       function onCell(r, c) {
-        if (over || busy || turn !== 1 || bd[r * b + c]) return;
+        if (over || busy) return;
+        if (D) {
+          if (turn !== mySeat || bd[r * b + c]) return;
+          place(r, c, mySeat);
+          D.send([r, c]); applied++;
+          var line = winLine(bd, b, r, c, mySeat);
+          if (line) { line.forEach(function (p) { board.cells[p[0]][p[1]].classList.add('is-win'); }); duelFinish(mySeat); return; }
+          if (history.length >= b * b) { duelFinish(0); return; }
+          turn = 3 - mySeat; updateStatus();
+          return;
+        }
+        if (turn !== 1 || bd[r * b + c]) return;
         place(r, c, 1);
-        var line = winLine(bd, b, r, c, 1);
-        if (line) { finish(1, line); return; }
+        var line2 = winLine(bd, b, r, c, 1);
+        if (line2) { finish(1, line2); return; }
         if (history.length >= b * b) { finish(0, null); return; }
         turn = 2; busy = true; updateStatus();
         setTimeout(function () { aiTurn(); }, 240);
@@ -208,7 +226,7 @@
         turn = 1; updateStatus();
       }
       function undo() {
-        if (over || busy || !history.length) return;
+        if (D || over || busy || !history.length) return;
         var n = Math.min(2, history.length);
         for (var i = 0; i < n; i++) {
           var m = history.pop();
@@ -237,6 +255,29 @@
           holder.appendChild(ctx.loseStage({ title: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle'), sub: KP.t('gomokuLoseSub') }));
         }
       }
+      /* 1:1 친선 대결: 기존 수 재생 + 상대 수 수신 */
+      if (D) {
+        (D.moves || []).forEach(function (it, i) {
+          var mv = it.m || [0, 0], p = i % 2 === 0 ? 1 : 2;
+          if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p, i < D.moves.length - 1);
+        });
+        applied = D.moves.length;
+        turn = (applied % 2 === 0) ? 1 : 2;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var mv = moves[applied].m || [0, 0], p = applied % 2 === 0 ? 1 : 2;
+            if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p);
+            applied++;
+            var line = winLine(bd, b, mv[0], mv[1], p);
+            if (line) { line.forEach(function (q) { board.cells[q[0]][q[1]].classList.add('is-win'); }); duelFinish(p); return; }
+            if (history.length >= b * b) { duelFinish(0); return; }
+          }
+          turn = (applied % 2 === 0) ? 1 : 2;
+          updateStatus();
+        });
+      }
+      updateStatus();
     }
   });
 })();

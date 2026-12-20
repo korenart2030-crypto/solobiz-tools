@@ -248,8 +248,11 @@
     titleKey: 'g_chess',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
-      var stName = KP.stageName('chess', ctx.stage) || KP.t('lv' + lv);
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('chess')) lv = 7;
+      var mySide = D ? (D.seat === 1 ? 'w' : 'b') : 'w', applied = D ? (D.moves || []).length : 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageName('chess', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(3301 + ctx.stage * 53);
       var pos = initialPos();
       var over = false, busy = false, sel = -1, legal = [], lastMv = null;
@@ -259,9 +262,9 @@
       var board = KP.board({ cols: 8, rows: 8, cls: 'board--chess', onCell: onCell });
       for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) board.cells[r][c].classList.add((r + c) % 2 === 0 ? 'is-light' : 'is-dark');
       var ctrls = KP.h('div', { class: 'ctrls' }, [
-        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
-      ]);
+      ].filter(Boolean));
       root.appendChild(status);
       root.appendChild(board.wrap);
       root.appendChild(ctrls);
@@ -292,19 +295,20 @@
       }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
-        var s = KP.t('chessTurn', { lv: stName });
+        var s = D ? (pos.turn === mySide ? KP.t('duelMyTurn') : KP.t('duelOppTurn')) : KP.t('chessTurn', { lv: stName });
         if (inCheck(pos.board, pos.turn)) s += ' · ' + KP.t('chessCheck');
         status.textContent = s;
       }
       function onCell(r, c) {
-        if (over || busy || pos.turn !== 'w') return;
+        if (over || busy) return;
+        if (D ? pos.turn !== mySide : pos.turn !== 'w') return;
         var sq = r * 8 + c, p = pos.board[sq];
         if (sel >= 0) {
           var mv = null;
           for (var i = 0; i < legal.length; i++) if (legal[i].to === sq) { mv = legal[i]; if (legal[i].promo === 'Q') break; }
           if (mv) { play(mv); return; }
         }
-        if (p && isW(p)) {
+        if (p && (D ? colorOf(p) === mySide : isW(p))) {
           sel = sq;
           legal = legalMoves(pos).filter(function (m) { return m.from === sq; });
           paint();
@@ -317,12 +321,14 @@
         if (KP.sfx) KP.sfx.play('piece');
         paint();
         if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
+        if (D) { D.send({ from: mv.from, to: mv.to, promo: mv.promo || '' }); applied++; }
         var moves = legalMoves(pos);
         if (!moves.length) {
           if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
           else endDraw(KP.t('chessStalemate'));
           return;
         }
+        if (D) { statusText(); return; }
         busy = true; statusText(); status.textContent = KP.t('aiThinking');
         setTimeout(function () {
           var ai = aiMove(pos, lv, rnd);
@@ -342,13 +348,18 @@
         }, 200);
       }
       function undo() {
-        if (busy || over || !snaps.length) return;
+        if (D || busy || over || !snaps.length) return;
         var s = snaps.pop();
         pos = s.pos; lastMv = s.lastMv; sel = -1; legal = [];
         paint(); statusText();
       }
       function endGame(whiteWon) {
         over = true; busy = false;
+        if (D) {
+          var iWon = (mySide === 'w') === !!whiteWon;
+          statusText(iWon ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+          paint(); D.finish(iWon ? 'win' : 'loss', {}); return;
+        }
         if (whiteWon && KP.act) KP.act.show('♛', 'Checkmate!', { sfx: 'gogo', speak: 'Checkmate!' });
         paint(); statusText(whiteWon ? KP.t('chessWin') : KP.t('loseTitle'));
         if (whiteWon) {
@@ -359,8 +370,33 @@
       }
       function endDraw(msg) {
         over = true; busy = false;
+        if (D) { statusText(KP.t('duelDraw')); paint(); D.finish('draw', {}); return; }
         statusText(KP.t('drawTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg }));
+      }
+      if (D) {
+        (D.moves || []).forEach(function (it) {
+          var m = it.m; if (!m) return;
+          var mv = legalMoves(pos).filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
+          if (mv) { pos = applyMove(pos, mv); lastMv = mv; }
+        });
+        applied = (D.moves || []).length;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var m = moves[applied].m; applied++;
+            if (!m) continue;
+            var mv = legalMoves(pos).filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
+            if (!mv) continue;
+            pos = applyMove(pos, mv); lastMv = mv;
+            if (KP.sfx) KP.sfx.play('piece');
+            var nm = legalMoves(pos);
+            paint();
+            if (!nm.length) { if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b'); else endDraw(KP.t('chessStalemate')); return; }
+          }
+          sel = -1; legal = []; paint(); statusText();
+        });
+        sel = -1; legal = []; paint(); statusText();
       }
     }
   });

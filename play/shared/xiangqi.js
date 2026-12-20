@@ -220,8 +220,11 @@
     titleKey: 'g_xiangqi',
     stages: STAGES,
     render: function (root, ctx) {
+      var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
-      var stName = KP.stageName('xiangqi', ctx.stage) || KP.t('lv' + lv);
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('xiangqi')) lv = 8;
+      var mySide = D ? (D.seat === 1 ? 'r' : 'b') : 'r', applied = D ? (D.moves || []).length : 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageName('xiangqi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(6601 + ctx.stage * 37);
       var bd = initBoard(), side = 'r', over = false, busy = false, sel = -1, legal = [], lastMv = null;
       var snaps = [];
@@ -230,9 +233,9 @@
       var board = KP.board({ cols: W, rows: H, cls: 'board--xiangqi', onCell: onCell });
       if (KP.art && KP.art.applyBoardBg) KP.art.applyBoardBg(board.el, 'xiangqi');
       var ctrls = KP.h('div', { class: 'ctrls' }, [
-        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
-      ]);
+      ].filter(Boolean));
       root.appendChild(status);
       root.appendChild(board.wrap);
       root.appendChild(ctrls);
@@ -263,6 +266,11 @@
       }
       function statusText(extra) {
         if (over) { status.textContent = extra || ''; return; }
+        if (D) {
+          if (side === mySide) status.textContent = KP.t('duelMyTurn') + (inCheck(bd, mySide) ? ' · ' + KP.t('xqCheck') : '');
+          else status.textContent = KP.t('duelOppTurn');
+          return;
+        }
         if (side === 'r') {
           var s = KP.t('xqTurn', { lv: stName });
           if (inCheck(bd, 'r')) s += ' · ' + KP.t('xqCheck');
@@ -270,23 +278,38 @@
         } else status.textContent = KP.t('aiThinking');
       }
       function onCell(r, c) {
-        if (over || busy || side !== 'r') return;
+        if (over || busy) return;
+        var sd = D ? mySide : 'r';
+        if (side !== sd) return;
         var sq = r * W + c;
         if (sel >= 0) {
           for (var i = 0; i < legal.length; i++) if (legal[i].to === sq) { play(legal[i]); return; }
         }
         var p = bd[sq];
-        if (p && sideOf(p) === 'r') {
+        if (p && sideOf(p) === sd) {
           sel = sq;
-          legal = legalMoves(bd, 'r').filter(function (m) { return m.from === sq; });
+          legal = legalMoves(bd, sd).filter(function (m) { return m.from === sq; });
           paint();
         } else { sel = -1; legal = []; paint(); }
+      }
+      function duelFinish(winnerSide) {
+        over = true; busy = false;
+        statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
       function play(mv) {
         snaps.push({ bd: bd, lastMv: lastMv });
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
         if (KP.sfx) KP.sfx.play('piece');
         paint();
+        if (D) {
+          var oth = mySide === 'r' ? 'b' : 'r';
+          if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+          if (!legalMoves(bd, oth).length) { duelFinish(mySide); return; }
+          side = oth; statusText();
+          D.send({ from: mv.from, to: mv.to }); applied++;
+          return;
+        }
         if (inCheck(bd, 'b') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
         var rMoves = legalMoves(bd, 'r');
         if (!rMoves.length) { loseGame(); return; }
@@ -307,7 +330,7 @@
         }, 220);
       }
       function undo() {
-        if (busy || over || !snaps.length) return;
+        if (D || busy || over || !snaps.length) return;
         var s = snaps.pop(); bd = s.bd; lastMv = s.lastMv; sel = -1; legal = [];
         side = 'r'; paint(); statusText();
       }
@@ -318,6 +341,31 @@
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('xqLoseSub') }));
+      }
+      if (D) {
+        (D.moves || []).forEach(function (it) {
+          var m = it.m; if (m) { bd = applyMove(bd, { from: m.from, to: m.to }); lastMv = { from: m.from, to: m.to }; }
+        });
+        applied = (D.moves || []).length;
+        side = (applied % 2 === 0) ? 'r' : 'b';
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var m = moves[applied].m; applied++;
+            if (!m) continue;
+            bd = applyMove(bd, { from: m.from, to: m.to }); lastMv = { from: m.from, to: m.to };
+            if (KP.sfx) KP.sfx.play('piece');
+            var pSide = applied % 2 === 0 ? 'r' : 'b', oth = pSide === 'r' ? 'b' : 'r';
+            if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+            paint();
+            if (!legalMoves(bd, oth).length) { sel = -1; legal = []; duelFinish(pSide); return; }
+          }
+          sel = -1; legal = [];
+          side = (applied % 2 === 0) ? 'r' : 'b';
+          paint(); statusText();
+        });
+        side = (applied % 2 === 0) ? 'r' : 'b';
+        paint(); statusText();
       }
     }
   });

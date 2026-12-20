@@ -164,7 +164,7 @@
     }
     /* 단계별 AI 실력: 낮은 단계는 가끔 엉뚱한 패를 내고, 높은 단계는 항상 최선수 */
     var stg = (st.stage != null) ? st.stage : 0;
-    var blunder = Math.max(0, 0.52 - stg * 0.038);
+    var blunder = Math.max(0, 0.16 - stg * 0.009);
     if (blunder > 0 && st.rnd && st.rnd() < blunder) {
       var ri = Math.floor(st.rnd() * hand.length);
       return Math.min(hand.length - 1, Math.max(0, ri));
@@ -185,7 +185,7 @@
     var evs = [];
     var hand = who === 'p' ? st.pHand : st.aHand;
     if (hand.length) {
-      var idx = who === 'a' ? aiChoosePlay(st) : st.pendingHandIdx;
+      var idx = (st.forcedIdx != null) ? st.forcedIdx : (who === 'a' ? aiChoosePlay(st) : st.pendingHandIdx);
       if (idx == null || idx < 0 || idx >= hand.length) idx = 0;
       var card = hand.splice(idx, 1)[0];
       var r = resolveCard(st, who, card);
@@ -228,7 +228,155 @@
     return { draw: false, settle: settle(st, w, 'exhausted') };
   }
 
+
+  /* ============================ 1:1 친선 대결 — 공정 시드(Worker crypto) 셔플 · 좌석별 손패(시드 결정론) · 고/스톱 릴레이 ============================ */
+  function hwatuDuel(root, ctx, Dm) {
+    var seed = (Dm.seed >>> 0) || 1;
+    var st = newRound(seed, 15);
+    var myT = Dm.seat === 1 ? 'p' : 'a', opT = myT === 'p' ? 'a' : 'p';
+    var alive = true, actor = 'p', pending = null, applied = 0, localSeqs = {};
+    ctx.onCleanup(function () { alive = false; });
+
+    var status = KP.h('div', { class: 'statusbar hw__status', 'aria-live': 'polite', 'data-hw-status': '1' });
+    var scoreLine = KP.h('div', { class: 'hw__score', 'data-hw-score': '1' });
+    var aiRow = KP.h('div', { class: 'hw__row hw__row--ai' });
+    var fieldRow = KP.h('div', { class: 'hw__field', 'data-hw-field': '1' });
+    var meHead = KP.h('div', { class: 'hw__rowhead' });
+    var handRow = KP.h('div', { class: 'hw__hand', 'data-hw-handrow': '1' });
+    var gotRow = KP.h('div', { class: 'hw__gotrow' });
+    var ctrl = KP.h('div', { class: 'hw__ctrl' });
+    var slot = KP.h('div', { class: 'hw__slot' });
+    root.appendChild(KP.h('div', { class: 'hw' }, [scoreLine, status, aiRow, fieldRow, meHead, handRow, gotRow, ctrl, slot]));
+
+    function got(who) { return who === 'p' ? st.pGot : st.aGot; }
+    function hand(who) { return who === 'p' ? st.pHand : st.aHand; }
+    function other(w) { return w === 'p' ? 'a' : 'p'; }
+    function myScore() { return scoreOf(got(myT)).total; }
+    function opScore() { return scoreOf(got(opT)).total; }
+
+    function paint() {
+      if (!alive) return;
+      scoreLine.textContent = KP.t('duelScore', { me: KP.t('duelYou'), m: myScore(), rival: KP.t('duelRival'), r: opScore() }) + (st.goCount ? ' · ' + L('go') + ' ' + st.goCount : '');
+      /* 상대 */
+      KP.clear(aiRow);
+      aiRow.appendChild(KP.h('div', { class: 'hw__who' }, [KP.h('b', { text: KP.t('duelRival') }), KP.h('span', { text: ' ' + Lf('aiHandLabel', { n: hand(opT).length }) })]));
+      var backs = KP.h('div', { class: 'hw__backs' });
+      for (var i = 0; i < hand(opT).length; i++) backs.appendChild(KP.h('span', { class: 'hwback' }));
+      aiRow.appendChild(backs);
+      var agot = KP.h('div', { class: 'hw__got' });
+      got(opT).forEach(function (c) { agot.appendChild(miniChip(c)); });
+      aiRow.appendChild(agot);
+      /* 바닥 */
+      KP.clear(fieldRow);
+      st.field.forEach(function (c) { fieldRow.appendChild(cardEl(c, 'hwcard--field')); });
+      if (!st.field.length) fieldRow.appendChild(KP.h('span', { class: 'hw__empty', text: L('nothing') }));
+      /* 내 손패 */
+      KP.clear(meHead);
+      meHead.appendChild(KP.h('b', { text: KP.t('duelYou') }));
+      meHead.appendChild(KP.h('span', { text: ' · ' + Lf('myHandLabel', { n: hand(myT).length }) }));
+      KP.clear(handRow);
+      var canPlay = !st.over && actor === myT && !pending;
+      hand(myT).forEach(function (c, idx) {
+        var b = cardEl(c, 'hwcard--hand', 'button');
+        b.type = 'button'; b.setAttribute('data-hw-hand', String(idx));
+        b.disabled = !canPlay;
+        b.addEventListener('click', function () { if (canPlay) send({ h: idx }); });
+        handRow.appendChild(b);
+      });
+      /* 내가 모은 패 */
+      KP.clear(gotRow);
+      gotRow.appendChild(KP.h('span', { class: 'hw__gotlabel', text: L('myGotLabel') + ' (' + myScore() + '):' }));
+      got(myT).forEach(function (c) { gotRow.appendChild(miniChip(c)); });
+      /* 상태 */
+      if (st.over) status.textContent = L('winTitle');
+      else if (pending === myT) status.textContent = Lf('myChallenge', { n: myScore() });
+      else if (actor === myT) status.textContent = KP.t('duelMyTurn');
+      else status.textContent = KP.t('duelOppTurn');
+      /* 고/스톱 · 더미 뽑기 */
+      KP.clear(ctrl);
+      if (!st.over && pending === myT) {
+        var bGo = KP.h('button', { class: 'btn btn--ghost hw__btn', type: 'button', 'data-hw-go': '1' }, L('btnGo'));
+        var bStop = KP.h('button', { class: 'btn btn--primary hw__btn', type: 'button', 'data-hw-stop': '1' }, L('btnStop'));
+        bGo.addEventListener('click', function () { send({ go: 1 }); });
+        bStop.addEventListener('click', function () { send({ stop: 1 }); });
+        ctrl.appendChild(bGo); ctrl.appendChild(bStop);
+      } else if (!st.over && actor === myT && !hand(myT).length && st.stock.length && !pending) {
+        var bDraw = KP.h('button', { class: 'btn btn--primary hw__btn', type: 'button', 'data-hw-draw': '1' }, L('btnDraw'));
+        bDraw.addEventListener('click', function () { send({ d: 1 }); });
+        ctrl.appendChild(bDraw);
+      }
+      root.setAttribute('data-hw-turn', st.over ? 'over' : (pending === myT ? 'choice' : actor));
+    }
+    function duelEnd(res0) {
+      if (st.over) return;
+      st.over = true; pending = null;
+      paint();
+      if (res0.draw) { Dm.finish('draw', {}); status.textContent = L('drawTitle'); return; }
+      var res = res0.settle, win = res.winner === myT;
+      status.textContent = win ? L('winTitle') : L('loseTitle');
+      Dm.finish(win ? 'win' : 'loss', { nyang: { score: res.score, mult: res.mult || 1 } });
+    }
+    function advance(who) {
+      pending = null;
+      if (!st.pHand.length && !st.stock.length) { duelEnd(finishExhausted(st)); return; }
+      actor = other(who);
+    }
+    function applyAct(act, who) {
+      if (!act || st.over) return;
+      if (act.stop) { duelEnd({ draw: false, settle: settle(st, who, 'stop') }); return; }
+      if (act.go) {
+        st.goCount++; st.goBy.push(who); st.log.push(L('btnGo'));
+        if (KP.act && KP.act.show) KP.act.show('☝️', '고!', { sfx: 'gogo', speak: '고!' });
+        advance(who); return;
+      }
+      if (act.d) {
+        st.pendingHandIdx = null; st.forcedIdx = null;
+        var evs0 = takeTurnCore(st, who);
+        if (KP.sfx) KP.sfx.play('card');
+        if (scoreOf(got(who)).total >= 7) { pending = who; return; }
+        advance(who); return;
+      }
+      if (act.h != null) {
+        st.forcedIdx = act.h;
+        var evs = takeTurnCore(st, who);
+        st.forcedIdx = null;
+        if (KP.sfx) KP.sfx.play('card');
+        if (scoreOf(got(who)).total >= 7) { pending = who; return; }
+        advance(who); return;
+      }
+    }
+    function send(act) {
+      if (st.over) return;
+      applyAct(act, myT);
+      /* 끝내는 수(스톱)라도 상대에게 전달되도록 항상 전송 — duel.js moveChain이 결과 POST보다 먼저 보냄 */
+      var seq = Dm.send(act);
+      if (seq != null) localSeqs[seq] = 1;
+      applied++;
+      paint();
+    }
+    function onRemote(moves) {
+      if (st.over) return;
+      while (applied < moves.length) {
+        var e = moves[applied]; applied++;
+        if (e && e.seq != null && localSeqs[e.seq]) { delete localSeqs[e.seq]; continue; }
+        var who = (e && e.by === 'host') ? 'p' : 'a';
+        applyAct(e.m, who);
+        if (st.over) { paint(); return; }
+      }
+      paint();
+    }
+    /* 기존 수 재생 (새로고침·재렌더 대비) */
+    (Dm.moves || []).forEach(function (e, i) {
+      if (st.over) return;
+      var who = e.by === 'host' ? 'p' : 'a';
+      applyAct(e.m, who);
+    });
+    applied = (Dm.moves || []).length;
+    Dm.watch(onRemote);
+    paint();
+  }
   KP.logic = KP.logic || {};
+  KP.logic.hwatuDuel = hwatuDuel;
   KP.logic.hwatu = {
     makeDeck: makeDeck, newRound: newRound, scoreOf: scoreOf, settle: settle, resolveCard: resolveCard,
     takeTurnCore: takeTurnCore, aiChoosePlay: aiChoosePlay, finishExhausted: finishExhausted,
@@ -273,8 +421,11 @@
     titleKey: 'g_hwatu',
     stages: STAGES,
     render: function (root, ctx) {
-      var seed = 7100 + ctx.stage * 97;
-      var st = newRound(seed, ctx.stage);
+      var D = ctx.duel || null;
+      if (D && KP.logic && KP.logic.hwatuDuel) return KP.logic.hwatuDuel(root, ctx, D);
+      var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('hwatu'));
+      var seed = big ? (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) : (7100 + ctx.stage * 97);
+      var st = newRound(seed, big ? 15 : ctx.stage);
       var alive = true, timer = 0, awaiting = false, aiBusy = false;
       ctx.onCleanup(function () { alive = false; clearTimeout(timer); });
 
@@ -424,11 +575,11 @@
         var as = scoreOf(st.aGot).total;
         if (as >= 7) {
           var remaining = st.pHand.length + st.stock.length;
-          var sg = ctx.stage || 0;
-          var shouldStop = sg < 4 ? (as >= 7 || remaining <= 8)
-            : (sg < 10 ? ((as >= 9) || st.goCount >= 1 || remaining <= 6)
-              : (sg < 14 ? ((as >= 10) || st.goCount >= 2 || remaining <= 4)
-                : ((as >= 12 && remaining <= 10) || st.goCount >= 2 || (remaining <= 5 && as >= 8))));
+          var sg = big ? 15 : (ctx.stage || 0);
+          var shouldStop = sg < 4 ? ((as >= 7 && remaining <= 12) || (as >= 8))
+            : (sg < 10 ? ((as >= 8) || st.goCount >= 1 || remaining <= 8)
+              : (sg < 14 ? ((as >= 9) || st.goCount >= 2 || remaining <= 6)
+                : ((as >= 11 && remaining <= 12) || st.goCount >= 2 || (remaining <= 6 && as >= 8))));
           if (shouldStop) {
             aiBusy = false;
             logLine(L('aiStop'));
@@ -496,14 +647,14 @@
         var res = res0.settle;
         var win = res.winner === 'p';
         if (win) {
-          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }) });
+          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           cleared.setAttribute('data-hw-result', 'win');
           cleared.setAttribute('data-hw-score-final', String(res.score));
           /* clearStage 결과 상자에 점수 내역을 합쳐 보여준다 */
           cleared.insertBefore(breakdownHtml(res), cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
         } else {
-          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }) });
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-hw-result', 'lose'); box.setAttribute('data-hw-score-final', String(res.score));
           box.insertBefore(breakdownHtml(res), box.querySelector('.resultstats'));
           slot.appendChild(box);
