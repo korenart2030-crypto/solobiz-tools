@@ -759,9 +759,9 @@
   };
   var INVITE_SUB_NOTE = {
     ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 친구를 초대해야 열람권 +1장이 자동 지급됩니다",
-    en: "※ Use this store's referral link (korenart.kr/?ref=…), not your Pickle app invite link, to earn the +1 pass",
-    ja: "※ Pickleアプリの招待リンクではなく、このストア専用の紹介リンクからの招待で＋1枚が自動付与されます",
-    zh: "※ 需使用本商店專屬推薦連結（korenart.kr/?ref=…），而非 Pickle 邀請連結，才會自動加贈 1 張"
+    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — each friend who joins adds +1 free book",
+    ja: "※ ＋1冊の対象はこのストア専用の紹介リンク（korenart.kr/?ref=…）からの招待のみです",
+    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請好友，才會自動加贈 1 本"
   };
   var PICKLE_INVITE_TXT = {
     ko: {

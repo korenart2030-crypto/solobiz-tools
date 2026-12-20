@@ -1309,13 +1309,13 @@
           note: "※ 피클 앱 초대 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 초대해야 +1장이 지급됩니다" },
     en: { gT: "💾 Save your passes forever & get +1 more:", gB: "Sign up free",
           lT: "🔗 Invite a friend & get +1 free pass:", lB: "Copy invite link",
-          note: "※ Use this store's referral link (korenart.kr/?ref=…), not your Pickle app invite link, to earn the +1 pass" },
+          note: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — each friend who joins with it adds +1 free pass" },
     ja: { gT: "💾 閲覧券を永久保存して＋1枚もらうには", gB: "メール登録",
           lT: "🔗 友達招待で無料閲覧券＋1枚：", lB: "招待リンクをコピー",
-          note: "※ Pickleアプリの招待リンクではなく、このストア専用の紹介リンクからの招待で＋1枚が付与されます" },
+          note: "※ ＋1枚の対象はこのストア専用の紹介リンク（korenart.kr/?ref=…）からの招待のみです" },
     zh: { gT: "💾 永久保存閱讀券並再領 +1 張：", gB: "信箱註冊",
           lT: "🔗 邀請好友再領 +1 張免費閱讀券：", lB: "複製推薦連結",
-          note: "※ 需使用本商店專屬推薦連結（korenart.kr/?ref=…），而非 Pickle 邀請連結，才會自動加贈 1 張" }
+          note: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請好友，才會自動加贈 1 張" }
   };
   function creditSubHtml(lang) {
     var S = CREDIT_SUB[lang] || CREDIT_SUB.ko;
