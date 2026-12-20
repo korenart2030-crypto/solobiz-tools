@@ -3936,29 +3936,45 @@ window.STORE = {
     "cn": "小團隊人事·薪資·考勤工具包"
    },
    "sub": {
-    "kr": "약 11쪽 (4화면) · 급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards.",
-    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 240쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 근로계약서 7요소·2027 최저임금 10,700원·주휴수당·연차 11·15일·가산 50%·4대보험 2027 요율·퇴직금 30일분·해고예고 30일·5인 미만 기준 — 작은 팀 인사·급여를 숫자로 확인합니다 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+    "en": "Approx. 240 pages (60 screens) · 200 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 61 key cards · 60-link contents · Seven contract essentials, the 2027 minimum wage of 10,700 KRW, weekly holiday pay, 11·15 days of annual leave, a 50% premium, 2027 insurance rates, retirement pay of 30 days' wages, 30 days' notice and the under-five-employee rules — run a small team's HR and payroll in numbers · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+    "jp": "約240ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 労働契約書7要素·2027最低賃金10,700ウォン·週休手当·年次有給11·15日·50%加算·4大保険2027料率·退職金30日分·解雇予告30日·5人未満の適用基準 — 小さなチームの人事・給与を数字で確かめる · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+    "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資 10,700 韓元·週休津貼·年假 11·15 日·50% 加成·四大保險 2027 費率·退職金 30 日分·解僱預告 30 日·未滿 5 人適用基準 —— 用小數字核對小團隊人事與薪資 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G"
    },
    "hook": {
-    "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
-    "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
-    "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
+    "kr": "직원 한 명을 쓰는 순간부터 근로계약서·최저임금·주휴수당·연차·4대보험·퇴직금·해고 통지가 매달 쏟아집니다. 2027년 최저임금 10,700원, 5인 미만에도 적용되는 기준부터 급여 계산·4대보험 2027 요율·퇴직금·노무 분쟁까지 — 작은 팀이 매달 확인해야 할 숫자와 서류의 순서를 60화면으로 정리했습니다.",
+    "en": "From the moment you hire your first employee, contracts, the minimum wage, weekly holiday pay, annual leave, four insurances, retirement pay and dismissal notice arrive every month. From the 2027 minimum wage of 10,700 KRW and the rules that apply even under five employees through payroll, 2027 contribution rates, retirement pay and labour disputes — the numbers and documents a small team checks every month, in 60 screens.",
+    "jp": "社員を一人雇った瞬間から、労働契約書・最低賃金・週休手当・年次有給・4大保険・退職金・解雇予告が毎月押し寄せます。2027最低賃金10,700ウォン、5人未満にも適用される基準から、給与計算・4大保険2027料率・退職金・労務紛争まで — 小さなチームが毎月確かめる数字と書類の順番を60画面にまとめました。",
+    "cn": "從雇用第一位員工的那一刻起，勞動契約、最低工資、週休津貼、年假、四大保險、退職金與解僱預告每個月接踵而來。從 2027 最低工資 10,700 韓元、未滿 5 人也適用的基準，到薪資計算、四大保險 2027 費率、退職金與勞務糾紛 —— 用 60 畫面整理出小團隊每個月要核對的數字與文件順序。"
    },
    "inside": {
-    "en": [
-     "Hourly Pay, Weekly Holiday Allowance & Overtime Calculator — Hourly rate to weekly, monthly and annual pay, with the weekly holiday allowance, overtime, night and holiday premiums shown line by line. Offline.",
-     "Interview Scorecard with Weighted Criteria — Score each candidate against weighted criteria, keep the notes, rank the shortlist and print one A4 scorecard. Offline.",
-     "Annual Leave Accrual & Remaining Days Tracker — Work out each person's holiday grant from their hire date, track days used, see what is left for the team and print an A4 leave status sheet. Offline.",
-     "Payroll, Deductions and Employer Cost Calculator — Turn gross pay into net pay and total employer cost for a small team, with every rate editable. Prints as an A4 payroll summary. Offline."
-    ],
     "kr": [
-     "시급·주휴수당·초과근무 계산기 — 시급에서 주급·월급·연봉까지, 주휴수당과 연장·야간·휴일 가산을 줄마다 보여 주는 계산기. 오프라인.",
-     "면접 스코어카드 (가중치 기준) — 직무 기준에 가중치를 두고 후보자를 1~5점으로 평가해, 근거를 남기고 순위를 내고 A4 스코어카드로 인쇄합니다. 오프라인.",
-     "연차 발생·사용·잔여 트래커 — 입사일과 발생 기준으로 연차 발생일을 계산하고, 사용일과 잔여일을 한 화면에서 관리합니다. 팀 전체 현황을 A4로 인쇄합니다. 오프라인.",
-     "급여·공제·인건비 총액 계산기 — 세전 급여를 실수령액과 회사 부담 총액으로 바꿔 주는 계산기. 요율은 모두 수정 가능하고 A4 급여 요약으로 인쇄됩니다. 오프라인."
+     "정식 교재급 웹 리더 약 240쪽 (60화면) — 도표·도해 200개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 표 50개 · 전체 목차 60링크 · 실전 진단 100문항 · 핵심 규칙·숫자 60선 · 부록 A~G",
+     "계약과 기준 — 근로계약서 7요소(제17조), 2027 최저임금 시간급 10,700원·월 2,236,300원(209시간), 수습 감액 10%, 5인 미만 적용 기준과 상시근로자 수 계산.",
+     "급여와 공제 — 209시간 환산, 주휴수당, 연차 11·15일과 연차수당, 연장·야간·휴일 가산 50%, 4대보험 2027 요율(국민연금 10%·건강보험 7.19%·고용보험 1.8%), 원천징수·간이세액표, 급여명세서 8항목.",
+     "퇴직과 분쟁 — 퇴직금 30일분·지급기한 14일·연 20% 지연이자, 해고예고 30일, 부당해고 구제신청 3개월, 직장 내 괴롭힘과 문서 3년 보관, 두루누리·육아휴직·산재보험·사업주 절세.",
+     "함께 쓰는 오프라인 도구 4종 — 시급·주휴수당·초과근무 계산기, 면접 스코어카드(가중치 기준), 연차 발생·사용·잔여 트래커, 급여·공제·인건비 총액 계산기."
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 240 pages (60 screens) — 200 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 61 key cards · 50 tables · 60-link contents · 100-question practice check · 60 key rules and numbers · Appendices A–G",
+     "Contracts and thresholds — the seven essentials of a labour contract (Article 17), the 2027 minimum wage of 10,700 KRW an hour and 2,236,300 KRW a month (209 hours), the 10% probation reduction, and what applies under five employees.",
+     "Pay and deductions — the 209-hour conversion, weekly holiday pay, 11 and 15 days of annual leave and leave pay, a 50% premium for overtime · night · holidays, the 2027 four-insurance rates (national pension 10% · health 7.19% · employment 1.8%), withholding and the simplified tax table, the eight wage-statement items.",
+     "Departure and disputes — retirement pay of 30 days' wages with a 14-day deadline and 20% late interest a year, 30 days' dismissal notice, a three-month deadline for unfair-dismissal relief, workplace harassment and three-year record keeping, Durunuri · parental leave · industrial accident insurance · owner tax savings.",
+     "Four offline tools in the same folder — hourly pay, weekly holiday and overtime calculator; weighted interview scorecard; annual leave tracker; payroll and total employment cost calculator."
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約240ページ (60画面) — 図解200点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード61枚 · 表50点 · 全体目次60リンク · 実戦診断100問 · 要点ルール・数値60選 · 付録A〜G",
+     "契約と基準 — 労働契約書7要素（第17条）、2027最低賃金 時給10,700ウォン・月2,236,300ウォン（209時間）、試用10%減額、5人未満の適用基準。",
+     "給与と控除 — 209時間換算、週休手当、年次有給11・15日と手当、延長・夜間・休日割増50%、4大保険2027料率（国民年金10%・健康保険7.19%・雇用保険1.8%）、源泉徴収・簡易税額表、賃金明細書8項目。",
+     "退職と紛争 — 退職金30日分・支給期限14日・年20%の遅延利息、解雇予告30日、不当解雇の救済申請3か月、職場内ハラスメントと文書3年保管、トゥルヌリ・育児休職・労災保険・事業主の節税。",
+     "同じフォルダのオフライン道具4種 — 時給・週休手当・超過勤務計算機、面接スコアカード（重み付き）、年次有給トラッカー、給与・人件費総額計算機。"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 240 頁 (60 畫面) — 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 表格 50 個 · 完整目錄 60 連結 · 實戰診斷 100 題 · 核心規則·數字 60 選 · 附錄 A~G",
+     "契約與基準 — 勞動契約書 7 要素（第 17 條）、2027 最低工資時薪 10,700 韓元·月 2,236,300 韓元（209 小時）、試用減額 10%、未滿 5 人適用基準與常時勞動者數計算。",
+     "薪資與扣除 — 209 小時換算、週休津貼、年假 11·15 日與年假津貼、延長·夜間·假日加成 50%、四大保險 2027 費率（國民年金 10%·健康保險 7.19%·僱用保險 1.8%）、源泉扣繳·簡易稅額表、工資明細書 8 項目。",
+     "退職與糾紛 — 退職金 30 日分·給付期限 14 日·年 20% 遲延利息、解僱預告 30 日、不當解僱救濟申請 3 個月、職場騷擾與文件 3 年保存、Duru Nuri·育嬰留職·職災保險·事業主節稅。",
+     "同資料夾的 4 件離線工具 — 時薪·週休津貼·超時加班計算機、面試評分卡（加權）、年假追蹤表、薪資·人事費用總額計算機。"
     ]
    },
    "price": {
@@ -3986,13 +4002,14 @@ window.STORE = {
     }
    },
    "facts": {
-    "tools": 4
+    "pages": 240,
+    "chapters": 40
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 60화면 (약 240쪽)",
+    "en": "Web reader, 60 screens (approx. 240 pages)",
+    "jp": "ウェブリーダー60画面（約240ページ）",
+    "cn": "網頁閱讀器 60 畫面（約 240 頁）"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -4037,16 +4054,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
+    "kr": "직원 한 명을 쓰는 순간부터 계약서·최저임금·주휴수당·연차·4대보험·퇴직금·해고 통지가 매달 쏟아집니다. 근로계약서 7요소, 2027 최저임금 10,700원, 209시간 환산과 가산 50%, 4대보험 2027 요율, 퇴직금 30일분과 5인 미만 기준 — 작은 팀이 매달 확인해야 할 숫자와 서류의 순서를 60화면으로 정리했습니다.",
+    "en": "From the first employee, contracts, the minimum wage, weekly holiday pay, annual leave, four insurances, retirement pay and dismissal notice arrive every month. Seven contract essentials, the 2027 minimum wage of 10,700 KRW, the 209-hour conversion and a 50% premium, 2027 insurance rates, retirement pay of 30 days and the under-five-employee rules — 60 screens lay out the numbers and documents a small team checks every month.",
+    "jp": "社員を一人雇った瞬間から、契約書・最低賃金・週休手当・年次有給・4大保険・退職金・解雇予告が毎月押し寄せます。労働契約書7要素、2027最低賃金10,700ウォン、209時間換算と50%加算、4大保険2027料率、退職金30日分と5人未満基準 — 小さなチームが毎月確かめる数字と書類の順番を60画面にまとめました。",
+    "cn": "從雇用第一位員工的那一刻起，契約、最低工資、週休津貼、年假、四大保險、退職金與解僱預告每個月接踵而來。勞動契約書 7 要素、2027 最低工資 10,700 韓元、209 小時換算與 50% 加成、四大保險 2027 費率、退職金 30 日分與未滿 5 人基準 —— 用 60 畫面整理出小團隊每個月要核對的數字與文件順序。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 1인 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
-    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
-    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
+    "kr": "혼자 또는 소규모로 팀을 꾸린 사장님, 첫 직원을 채용하려는 가게·사업체, 인사 담당을 겸하는 실무자.",
+    "en": "Owners running a team of one to a handful, shops and businesses hiring their first employee, and the person who handles HR on top of everything else.",
+    "jp": "ひとりまたは少人数でチームを組んだ社長、初めて社員を雇う店・事業場、人事を兼ねる実務者。",
+    "cn": "獨自或少人數經營團隊的老闆、第一次雇用員工的店家與事業場、兼任人事的實務工作者。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -4095,10 +4112,10 @@ window.STORE = {
     "cn": "小團隊人事·薪資·考勤工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "급여·공제·인건비 총액 계산, 연차 발생·잔여 트래커, 시급·주휴수당·초과근무 계산, 면접 스코어카드. 오프라인 HTML 도구 4종. — 급여 계산 · 연차 관리 · 근태 기록. SoloBiz Tools.",
-    "en": "Four offline HTML tools: payroll from gross to net and employer cost, an annual leave tracker, an hourly pay and overtime calculator, and weighted interview scorecards. — payroll · leave tracker · timesheet. SoloBiz Tools.",
-    "jp": "小規模チームの人事・給与・勤怠キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "小團隊人事·薪資·考勤工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "약 240쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 근로계약서 7요소·2027 최저임금 10,700원·주휴수당·연차·가산 50%·4대보험 2027 요율·퇴직금 — 소규모 팀 인사 · 급여 계산 · 근태 관리. SoloBiz Tools.",
+    "en": "Approx. 240 pages (60 screens) · 200 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 61 key cards · 60-link contents · Seven contract essentials, the 2027 minimum wage, weekly holiday pay, annual leave, premiums, 2027 insurance rates and retirement pay — small team HR · payroll · attendance. SoloBiz Tools.",
+    "jp": "約240ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 労働契約書7要素·2027最低賃金·週休手当·年次有給·割増·4大保険2027料率·退職金 — 小規模チームの人事 · 給与計算 · 勤怠管理. SoloBiz Tools.",
+    "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資·週休津貼·年假·加成·四大保險 2027 費率·退職金 — 小團隊人事 · 薪資計算 · 考勤管理. SoloBiz Tools."
    },
    "cover": {
     "kr": "assets/covers/small-team-hr-kit-kr-card.webp",

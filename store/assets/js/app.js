@@ -528,7 +528,7 @@
       small: "먼저 팔리는 셋 — 표지를 누르면 미리보기까지 바로",
       note: "유료 책은 배너 광고 없음 · 무료 책은 무료 · 광고 포함",
       items: [
-        { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "깡통전세 계산기 + 임차권등기명령·내용증명 생성기 — 계약 전 20분으로 보증금을 지킵니다", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
+        { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "약 276쪽 (60화면) · 등기부 3분 해독·공시가격 126% 깡통전세·특약 15선·보증금 반환 72시간", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
         { slug: "ko/kr-yearend-tax", cover: "kr-yearend-tax-card.webp", t: "2027 연말정산·종합소득세·13월의 월급 절세 마스터 키트", s: "환급액 시뮬레이터 + 공제 50선 체크리스트 — 같은 연봉 148만원 vs 0원의 차이", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
         { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "도표·도해 200개 · 패러프레이징 100쌍 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
       ] },
@@ -553,7 +553,7 @@
       note: "付費書：無廣告 · 免費書：免費・含廣告",
       items: [
         { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "股息稅負試算器 + 資產配置追蹤器 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
-        { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-card.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "退休金與稅務試算器 + 報稅節稅檢查表 — 2027 繁體中文版", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-card.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "約 232 頁 (60 畫面) · 勞保年金 A/B 式·勞退 6% 自提·115 年度綜所稅·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
         { slug: "zh/tw-foreclosure", cover: "tw-foreclosure-zh-card.webp", t: "2027 台灣法拍屋・低總價老屋 實戰攻略套件", s: "法拍屋・低總價老屋 — 投標價・得標機率・權利分析", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false }
       ] }
   };
