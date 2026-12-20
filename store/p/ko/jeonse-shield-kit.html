@@ -44,9 +44,10 @@
 .podbox .pod-lead{font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.55;margin:0}
 .podbox .pod-why{font-size:13.5px;color:var(--ink-2);margin:2px 0 12px}
 .podbox .pod-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.podbox table.pod-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.podbox table.pod-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
 .podbox table.pod-t th,.podbox table.pod-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .podbox table.pod-t th{background:var(--paper-2);font-weight:800;white-space:nowrap}
+.podbox table.pod-t th,.podbox table.pod-t td{word-break:normal;overflow-wrap:anywhere}
 .podbox table.pod-t tr:last-child td{border-bottom:0}
 .podbox table.pod-t tr.pod-hl td{font-weight:800;background:var(--green-soft)}
 .podbox .pod-fine{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
@@ -63,10 +64,11 @@
   <p class="pod-why">법령·기준 변경 시 즉시 개정! 리뷰로 제보 시 최신 전자책 무료 증정</p>
   <div class="pod-tw">
     <table class="pod-t">
+      <colgroup><col style="width:20%"><col style="width:25%"><col style="width:25%"><col style="width:30%"></colgroup>
       <thead><tr><th>구분</th><th>가격</th><th>배송비</th><th>총액</th></tr></thead>
       <tbody>
         <tr><td>시중 동종 실용서</td><td>17,000~20,000원<br><span class="pod-src">실측: 17,000 / 19,500 / 20,000</span></td><td>약 2,300~3,000원</td><td>약 19,300~23,000원</td></tr>
-        <tr class="pod-hl"><td>이 책 (부크크)</td><td>16,000원</td><td>약 2,500원</td><td>약 18,500원</td></tr>
+        <tr class="pod-hl"><td>이 책<br><span style="font-weight:400;font-size:11px">부크크 직출판</span></td><td>16,000원</td><td>약 2,500원</td><td>약 18,500원</td></tr>
       </tbody>
     </table>
   </div>

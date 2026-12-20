@@ -59,9 +59,10 @@
 .podbox .pod-lead{font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.55;margin:0}
 .podbox .pod-why{font-size:13.5px;color:var(--ink-2);margin:2px 0 12px}
 .podbox .pod-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.podbox table.pod-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.podbox table.pod-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
 .podbox table.pod-t th,.podbox table.pod-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .podbox table.pod-t th{background:var(--paper-2);font-weight:800;white-space:nowrap}
+.podbox table.pod-t th,.podbox table.pod-t td{word-break:normal;overflow-wrap:anywhere}
 .podbox table.pod-t tr:last-child td{border-bottom:0}
 .podbox table.pod-t tr.pod-hl td{font-weight:800;background:var(--green-soft)}
 .podbox .pod-fine{font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.6}
@@ -78,6 +79,7 @@
   <p class="pod-why">Instant update when exam standards change — report in a review and get the latest e-book free.</p>
   <div class="pod-tw">
     <table class="pod-t">
+      <colgroup><col style="width:26%"><col style="width:22%"><col style="width:28%"><col style="width:24%"></colgroup>
       <thead><tr><th>Option</th><th>Price</th><th>Shipping</th><th>Total</th></tr></thead>
       <tbody>
         <tr><td>Comparable TOPIK II guides (paperback)</td><td>$19.99–33.99<br><span class="pod-src">measured</span></td><td>Amazon: free over $35, otherwise charged</td><td>$20–40+</td></tr>
