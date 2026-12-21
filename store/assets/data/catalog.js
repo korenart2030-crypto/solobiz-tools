@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 282종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 283종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 282종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 283종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 282종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 283종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "282 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "283 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 282 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 283 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (282 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (283 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全282点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全283点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体282点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体283点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体282点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体283点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 282 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 283 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 282 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 283 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 282 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 283 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -28563,6 +28563,217 @@ window.STORE = {
     "big_jp": "assets/covers/nursing-rn-jp-ja.webp",
     "cn": "assets/covers/nursing-rn-jp-ja-card.webp",
     "big_cn": "assets/covers/nursing-rn-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "nursing-rn-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "ko"
+   ],
+   "title": {
+    "kr": "2027 간호사 국가고시 완전정복 정식 교재 — 성인·모성·아동·지역사회·정신·기본·관리·보건의약관계법규",
+    "en": "2027 Korean Registered Nurse National Exam — Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国・看護師国家試験 完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國護理師國家考試 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 420쪽 (100화면) · 2027 간호사 국가고시 100화면 정식 교재 · 8과목 295문항(성인간호학·모성간호학·아동간호학·지역사회간호학·정신간호학·기본간호학·간호관리학·보건의약관계법규) · 임상 통합 사례 12유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 계산 카드 39개 · 비교 카드 28개 · 핵심 카드 100장 · 전체 목차 100링크 · 부록 A~G",
+    "en": "Approx. 420 pages (100 screens) · 2027 Korean Registered Nurse National Exam textbook (Korean edition) · 8 subjects, 295 questions (Adult Nursing · Maternal Nursing · Pediatric Nursing · Community Health Nursing · Psychiatric Nursing · Fundamentals of Nursing · Nursing Management · Medical & Health Law) · 12 integrated clinical cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · 317 SVG figures · 115 tables · 99 saved checklists (506 items) · 39 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · Appendices A–G",
+    "jp": "約 420 ページ (100 画面) · 2027 韓国・看護師国家試験 100画面正規教材 · 8科目295問（成人看護学・母性看護学・小児看護学・地域社会看護学・精神看護学・基礎看護学・看護管理学・保健医療関係法規）· 臨床統合事例12類型 · 直前核心60選（C01–C60）· 実戦模擬100問＋詳細解説100 · 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 計算カード39枚 · 比較カード28枚 · 要点カード100枚 · 全体目次100リンク · 付録A〜G",
+    "cn": "約 420 頁 (100 畫面) · 2027 韓國護理師國家考試 100畫面正規教材 · 8科目295題（成人護理學·母性護理學·兒科護理學·社區護理學·精神護理學·基本護理學·護理管理學·保健醫療關係法規）· 臨床統合案例12類型 · 考前核心60選（C01–C60）· 實戰模擬100題＋詳細解析100 · 圖解317張 · 表115個 · 儲存型檢核表99盒(506項) · 計算卡39張 · 比較卡28張 · 要點卡100張 · 完整目錄100連結 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "2027 제67회 간호사 국가시험은 1월 22일, 8과목 295문항(객관식 5지선다), 3교시로 치르며 총점 60%(177점) 이상과 매 과목 40% 이상을 모두 넘어야 합격 — 도표 317개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Korea's 67th Registered Nurse National Exam (22 January 2027) has 295 questions across 8 subjects (five-choice), in three periods; you must score at least 60% overall (177) and 40% in every subject — a 100-screen textbook with 317 figures, 60 must-knows and 100 practice questions with 100 explanations.",
+    "jp": "2027年 第67回 看護師国家試験は1月22日、8科目295問（五肢択一）、3時限で実施。総点60%（177点）以上と各科目40%以上の両方を満たす必要があり、図解317点・直前核心60選・実戦模擬100問＋詳細解説100を100画面に整理した正規教材。",
+    "cn": "2027 年第 67 屆護理師國家考試於 1 月 22 日舉行，8 科目 295 題（五選一）、3 節次，須總分 60%（177 分）以上且每科 40% 以上 — 以圖解 317 張、考前核心 60 選、實戰模擬 100 題＋詳解 100 整理成 100 畫面的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 420쪽 (100화면) — 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 계산 카드 39개 · 비교 카드 28개 · 핵심 카드 100장 · 전체 목차 100링크 · 임상 통합 사례 12유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 성인간호학(p5~p24, 20화면) — 심혈관·호흡·신경·신장·소화·내분비·혈액·근골격·감염·응급/수술·산염기·중환자·노인·종양",
+     "PART 2 모성간호학(p25~p30) · PART 3 아동간호학(p31~p36) · PART 4 지역사회간호학(p37~p42) · PART 5 정신간호학(p43~p47) · PART 6 기본간호학(p48~p52) · PART 7 간호관리학(p53~p57) · PART 8 보건의약관계법규(p58~p62)",
+     "PART 9 임상 통합 사례 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, 5지선다 50＋4지선다 50) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p98) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/nursing-rn-kr · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 420 pages (100 screens) — 317 figures · 115 tables · 99 saved checklists (506 items) · 39 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 12 integrated clinical cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
+     "Part 1 Adult Nursing (p5–p24, 20 screens) — cardiovascular · respiratory · neurological · renal · digestive · endocrine · hematology · musculoskeletal · infection · emergency/surgery · acid-base · critical care · geriatric · oncology",
+     "Part 2 Maternal Nursing (p25–p30) · Part 3 Pediatric Nursing (p31–p36) · Part 4 Community Health Nursing (p37–p42) · Part 5 Psychiatric Nursing (p43–p47) · Part 6 Fundamentals of Nursing (p48–p52) · Part 7 Nursing Management (p53–p57) · Part 8 Medical & Health Law (p58–p62)",
+     "Part 9 12 integrated clinical cases (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100 practice questions (p79–p88, 50 five-choice + 50 four-choice) · Part 12 100 explanations (p89–p93, A01–A100) · Appendices A–G (p94–p98) · final review (p99)",
+     "Web reader — korenart.kr/read/nursing-rn-kr · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 420 ページ (100 画面) — 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 計算カード39枚 · 比較カード28枚 · 要点カード100枚 · 全体目次100リンク · 臨床統合事例12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)・詳細解説100(A01〜A100) · 付録A〜G",
+     "PART 1 成人看護学(p5〜p24, 20画面) — 心血管·呼吸·神経·腎臓·消化·内分泌·血液·筋骨格·感染·救急/手術·酸塩基·集中治療·老年·腫瘍",
+     "PART 2 母性看護学(p25〜p30) · PART 3 小児看護学(p31〜p36) · PART 4 地域社会看護学(p37〜p42) · PART 5 精神看護学(p43〜p47) · PART 6 基礎看護学(p48〜p52) · PART 7 看護管理学(p53〜p57) · PART 8 保健医療関係法規(p58〜p62)",
+     "PART 9 臨床統合事例12類型(p63〜p68) · PART 10 直前核心60選(C01〜C60, p69〜p78) · PART 11 実戦模擬100問(p79〜p88, 五肢択一50＋四択50) · PART 12 詳細解説(p89〜p93, A01〜A100) · 付録A〜G(p94〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/nursing-rn-kr · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 420 頁 (100 畫面) — 圖解317張 · 表115個 · 儲存型檢核表99盒(506項) · 計算卡39張 · 比較卡28張 · 要點卡100張 · 完整目錄100連結 · 臨床統合案例12類型 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)·詳細解析100(A01~A100) · 附錄A~G",
+     "PART 1 成人護理學(p5~p24, 20畫面) — 心血管·呼吸·神經·腎臟·消化·內分泌·血液·骨骼肌肉·感染·急救/手術·酸鹼·重症·老年·腫瘤",
+     "PART 2 母性護理學(p25~p30) · PART 3 兒科護理學(p31~p36) · PART 4 社區護理學(p37~p42) · PART 5 精神護理學(p43~p47) · PART 6 基本護理學(p48~p52) · PART 7 護理管理學(p53~p57) · PART 8 保健醫療關係法規(p58~p62)",
+     "PART 9 臨床統合案例12類型(p63~p68) · PART 10 考前核心60選(C01~C60, p69~p78) · PART 11 實戰模擬100題(p79~p88, 五選一50＋四選一50) · PART 12 詳細解析(p89~p93, A01~A100) · 附錄A~G(p94~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/nursing-rn-kr · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 420,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 420쪽)",
+    "en": "Web reader, 100 screens (approx. 420 pages)",
+    "jp": "ウェブリーダー100画面（約420ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 420 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "간호사 국가고시",
+     "간호사 국가시험",
+     "간호사 국시",
+     "제67회 간호사 국가고시",
+     "간호사 국가고시 2027"
+    ],
+    "en": [
+     "Korean nursing exam",
+     "Registered Nurse Korea",
+     "Korean RN national exam"
+    ],
+    "jp": [
+     "韓国 看護師国家試験",
+     "看護師国家試験",
+     "看護師"
+    ],
+    "cn": [
+     "韓國 護理師國家考試",
+     "護理師國家考試",
+     "護理師"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 제67회 간호사 국가시험 8과목 295문항을 100화면에 담고, 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 계산 카드 39개 · 비교 카드 28개 · 핵심 카드 100장 · 임상 통합 사례 12유형 · 직전 핵심 60선 · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All 8 subjects and 295 questions of the 2027 Korean Registered Nurse National Exam in 100 screens: 317 figures, 115 tables, 99 saved checklists (506 items), 39 calculation cards, 28 comparison cards, 100 key cards, 12 integrated clinical cases, 60 must-knows, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027年 第67回 看護師国家試験の8科目295問を100画面に。図解317点、表115個、保存チェックリスト99個（506項目）、計算カード39枚、比較カード28枚、要点カード100枚、臨床統合事例12類型、直前核心60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 年第 67 屆護理師國家考試 8 科目 295 題收錄於 100 畫面：圖解 317 張、表 115 個、儲存型檢核表 99 盒（506 項）、計算卡 39 張、比較卡 28 張、要點卡 100 張、臨床統合案例 12 類型、考前核心 60 選、實戰模擬 100 題、詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 제67회 간호사 국가시험을 준비하며 8과목 이론과 임상 통합 사례 판독을 한 권으로 정리하고, 전 과목 40% 과락 방어와 실전 모의 100문항·해설 100으로 마무리 점검을 하려는 간호사 수험생.",
+    "en": "Nursing candidates preparing for the 2027 (67th) Korean Registered Nurse National Exam who want all 8 subjects and integrated clinical cases in one volume, finished with 100 practice questions and 100 explanations.",
+    "jp": "2027年度（第67回）韓国・看護師国家試験に向けて8科目の理論と臨床統合事例の判読を一冊で整理し、実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年（第 67 屆）韓國護理師國家考試、想以一冊整理 8 科目理論與臨床統合案例，並以 100 題實戰與 100 題詳解總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "간호사 국가고시 2027",
+     "약 420쪽 (100화면)",
+     "도표 317개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean nursing exam 2027",
+     "Approx. 420 pages (100 screens)",
+     "317 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "看護師国家試験 2027",
+     "約 420 ページ (100 画面)",
+     "図解 317 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "護理師國家考試 2027",
+     "約 420 頁 (100 畫面)",
+     "圖解 317 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 간호사 국가고시 완전정복 정식 교재 | 100화면 · 도표 317개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Korean Registered Nurse National Exam — Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国・看護師国家試験 完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國護理師國家考試 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 420쪽 (100화면) · 8과목 295문항 · 임상 통합 사례 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 420 pages (100 screens) · 8 subjects, 295 questions · 12 integrated clinical cases · 60 must-knows · 100 practice questions with 100 explanations · 317 figures · 115 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
+    "jp": "約 420 ページ (100 画面) · 8科目295問 · 臨床統合事例12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
+    "cn": "約 420 頁 (100 畫面) · 8 科目 295 題 · 臨床統合案例 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 317 張 · 表 115 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/nursing-rn-kr-ko-card.webp",
+    "big_kr": "assets/covers/nursing-rn-kr-ko.webp",
+    "en": "assets/covers/nursing-rn-kr-ko-card.webp",
+    "big_en": "assets/covers/nursing-rn-kr-ko.webp",
+    "jp": "assets/covers/nursing-rn-kr-ko-card.webp",
+    "big_jp": "assets/covers/nursing-rn-kr-ko.webp",
+    "cn": "assets/covers/nursing-rn-kr-ko-card.webp",
+    "big_cn": "assets/covers/nursing-rn-kr-ko.webp"
    },
    "previews": {
     "kr": [],
