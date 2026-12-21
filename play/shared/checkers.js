@@ -137,7 +137,7 @@
       var mySide = D ? (D.seat === 1 ? 1 : -1) : 1, applied = D ? (D.moves || []).length : 0;
       var stName = D ? KP.t('duelNote') : (KP.stageName('checkers', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(5501 + ctx.stage * 41);
-      var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [];
+      var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [], lastMv = null;
       /* 무승부: 40수(80플라이) 연속 캡처·승격 없음 또는 3회 동일 국면 반복 */
       var posCount = {}, quiet = 0;
       function posKey() { return bd.join(',') + '|' + side; }
@@ -165,8 +165,12 @@
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ]);
+      /* 2026-12-22 — 사석(획득 기물) 트레이: 위 = 상대(검정)가 잡은 빨강 기물 · 아래 = 내가 잡은 검정 기물 */
+      var trays = KP.capTrays ? KP.capTrays() : null;
       root.appendChild(status);
+      if (trays) root.appendChild(trays.opp);
       root.appendChild(board.wrap);
+      if (trays) root.appendChild(trays.mine);
       root.appendChild(ctrls);
       root.appendChild(holder);
       paint(); statusText();
@@ -175,12 +179,17 @@
         for (var i = 0; i < 64; i++) {
           var cell = board.cells[i >> 3][i & 7];
           KP.clear(cell);
-          cell.classList.remove('is-sel', 'is-move', 'is-cap');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-lastfrom', 'is-lastto');
           var p = bd[i];
           if (p) {
             var cls = 'checker ' + (p > 0 ? 'checker--r' : 'checker--b') + (Math.abs(p) === 2 ? ' checker--king' : '');
             cell.appendChild(KP.h('span', { class: cls }));
           }
+        }
+        if (lastMv) {
+          /* 2026-12-22 — 마지막 수: 출발 칸(주황 점선) · 도착 칸(금색 링) */
+          var lf = board.cells[lastMv.from >> 3][lastMv.from & 7], lt = board.cells[lastMv.to >> 3][lastMv.to & 7];
+          if (lf) lf.classList.add('is-lastfrom'); if (lt) lt.classList.add('is-lastto');
         }
         if (sel >= 0) {
           var s = board.cells[sel >> 3][sel & 7];
@@ -226,8 +235,15 @@
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7); } catch (e) {} }
       function play(mv) {
         if (KP.sfx) KP.sfx.play('piece');
-        bd = mv.board; sel = -1; myMoves = [];
+        var caps0 = (mv.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
+        bd = mv.board; lastMv = mv; sel = -1; myMoves = [];
         paint(); fly(mv);
+        if (caps0.length && trays) caps0.forEach(function (cc) {
+          try {
+            var cel = board.cells[cc.sq >> 3][cc.sq & 7];
+            trays.fly(cel, '<span class="checker ' + (cc.sign > 0 ? 'checker--r' : 'checker--b') + '"></span>', cc.sign < 0 ? 'mine' : 'opp', 'chk');
+          } catch (ec) {}
+        });
         if (notePos(mv)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
           var oth = -mySide;
@@ -243,7 +259,14 @@
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
-          bd = ai.board; paint(); fly(ai);
+          var capsA = (ai.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
+          bd = ai.board; lastMv = ai; paint(); fly(ai);
+          if (capsA.length && trays) capsA.forEach(function (cc) {
+            try {
+              var cel = board.cells[cc.sq >> 3][cc.sq & 7];
+              trays.fly(cel, '<span class="checker ' + (cc.sign > 0 ? 'checker--r' : 'checker--b') + '"></span>', cc.sign < 0 ? 'mine' : 'opp', 'chk');
+            } catch (ec) {}
+          });
           if (notePos(ai)) return;
           var mine = genMoves(bd, 1);
           if (!mine.length) { loseGame(); return; }
@@ -277,7 +300,7 @@
             var m = moves[applied].m; applied++;
             if (!m) continue;
             var sd = applied % 2 === 1 ? 1 : -1, mv = findMove(bd, sd, m);
-            if (mv) { bd = mv.board; if (KP.sfx) KP.sfx.play('piece'); }
+            if (mv) { bd = mv.board; lastMv = mv; if (KP.sfx) KP.sfx.play('piece'); }
             paint(); fly(mv);
             var oth = -sd;
             if (!genMoves(bd, oth).length) { sel = -1; myMoves = []; duelFinish(sd); return; }

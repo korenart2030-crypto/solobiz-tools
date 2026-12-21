@@ -254,7 +254,7 @@
       var stName = D ? KP.t('duelNote') : (KP.stageLabel('shogi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(8201 + ctx.stage * 59);
       var state = initState(w, h);
-      var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastTo = -1;
+      var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastFrom = -1, lastTo = -1;
       var posCount = {}; posCount[stateKey(state)] = 1;
       function bumpRep() { var k = stateKey(state); posCount[k] = (posCount[k] || 0) + 1; return posCount[k] >= 4; } /* 千日手(4회 동일 국면) → 무승부 */
       function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.loseStage({ title: KP.t('v6_draw'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }) })); }
@@ -299,11 +299,13 @@
       function paint() {
         for (var i = 0; i < w * h; i++) {
           var cell = board.cells[Math.floor(i / w)][i % w];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last', 'is-lastfrom', 'is-lastto');
           var code = state.board[i];
           KP.fx.setCell(cell, code ? ((KP.art && KP.art.shogiPiece) ? KP.art.shogiPiece(GLYPH[Math.abs(code)], code < 0, Math.abs(code) >= 9) : GLYPH[Math.abs(code)]) : '');
         }
         if (lastTo >= 0) board.cells[Math.floor(lastTo / w)][lastTo % w].classList.add('is-last');
+        if (lastFrom >= 0) board.cells[Math.floor(lastFrom / w)][lastFrom % w].classList.add('is-lastfrom');
+        if (lastTo >= 0) board.cells[Math.floor(lastTo / w)][lastTo % w].classList.add('is-lastto');
         if (sel >= 0) board.cells[Math.floor(sel / w)][sel % w].classList.add('is-sel');
         for (var j = 0; j < legal.length; j++) {
           var to = legal[j].to, cc = board.cells[Math.floor(to / w)][to % w];
@@ -368,7 +370,7 @@
         var capHtml = '';
         if (!mv.drop && state.board[mv.to]) { var cc0 = board.cells[Math.floor(mv.to / w)][mv.to % w]; capHtml = cc0 ? cc0.innerHTML : ''; }
         state = applyMove(state, mv, w, h);
-        lastTo = mv.to; sel = -1; selDrop = 0; legal = [];
+        lastTo = mv.to; lastFrom = (mv.drop ? -1 : mv.from); sel = -1; selDrop = 0; legal = [];
         if (bumpRep()) { paint(); drawGame(); return; }
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
         if (mv.promo && KP.act) KP.act.show('⬆️', '成り!', { sfx: 'gogo', speak: '成り!' });
@@ -394,7 +396,7 @@
           var capAi = '';
           if (!ai.drop && state.board[ai.to]) { var ca = board.cells[Math.floor(ai.to / w)][ai.to % w]; capAi = ca ? ca.innerHTML : ''; }
           state = applyMove(state, ai, w, h);
-          lastTo = ai.to;
+          lastTo = ai.to; lastFrom = (ai.drop ? -1 : ai.from);
           if (bumpRep()) { paint(); drawGame(); return; }
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
           if (inCheck(state, w, h, 1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
@@ -426,7 +428,7 @@
             var m = moves[applied].m; applied++;
             if (!m) continue;
             var mv = m.drop ? { drop: m.drop, to: m.to } : { from: m.from, to: m.to, promo: !!m.promo };
-            state = applyMove(state, mv, w, h); lastTo = mv.to;
+            state = applyMove(state, mv, w, h); lastTo = mv.to; lastFrom = (mv.drop ? -1 : mv.from);
             if (KP.sfx) KP.sfx.play('piece');
             if (inCheck(state, w, h, mySide) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
             paint();

@@ -253,8 +253,12 @@
         D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ].filter(Boolean));
+      /* 2026-12-22 — 사석(획득 기물) 트레이: 위 = 상대(흑)가 잡은 홍 기물 · 아래 = 내가 잡은 흑 기물 */
+      var trays = KP.capTrays ? KP.capTrays() : null;
       root.appendChild(status);
+      if (trays) root.appendChild(trays.opp);
       root.appendChild(board.wrap);
+      if (trays) root.appendChild(trays.mine);
       root.appendChild(ctrls);
       root.appendChild(holder);
       paint(); statusText();
@@ -262,13 +266,14 @@
       function paint() {
         for (var i = 0; i < W * H; i++) {
           var cell = board.cells[Math.floor(i / W)][i % W];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto');
           var p = bd[i];
           KP.fx.setCell(cell, p ? ((KP.art && KP.art.xiangqiPiece) ? KP.art.xiangqiPiece(GLYPH[p], sideOf(p) === 'r') : GLYPH[p]) : '');
         }
         if (lastMv) {
-          board.cells[Math.floor(lastMv.from / W)][lastMv.from % W].classList.add('is-sel');
-          board.cells[Math.floor(lastMv.to / W)][lastMv.to % W].classList.add('is-sel');
+          /* 2026-12-22 — 마지막 수: 출발 칸(주황 점선) · 도착 칸(금색 링) 뚜렷하게 */
+          board.cells[Math.floor(lastMv.from / W)][lastMv.from % W].classList.add('is-lastfrom');
+          board.cells[Math.floor(lastMv.to / W)][lastMv.to % W].classList.add('is-lastto');
         }
         if (sel >= 0) {
           board.cells[Math.floor(sel / W)][sel % W].classList.add('is-sel');
@@ -314,8 +319,9 @@
         D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / W)][mv.to % W], Math.floor(mv.from / W), mv.from % W, Math.floor(mv.to / W), mv.to % W); } catch (e) {} }
-      function capFx(to, capHtml) {
+      function capFx(to, capHtml, mover) {
         try { if (capHtml && KP.fx && KP.fx.captureGhost) { var cc = board.cells[Math.floor(to / W)][to % W]; if (cc) KP.fx.captureGhost(cc, capHtml, 'xiangqi'); } } catch (e) {}
+        try { if (capHtml && trays) { var cc2 = board.cells[Math.floor(to / W)][to % W]; trays.fly(cc2, capHtml, mover === mySide ? 'mine' : 'opp', 'xiangqi'); } } catch (e2) {}
       }
       function play(mv) {
         snaps.push({ bd: bd, lastMv: lastMv });
@@ -324,7 +330,7 @@
         var hadCap = !!bd[mv.to];
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
-        paint(); capFx(mv.to, capHtml); fly(mv);
+        paint(); capFx(mv.to, capHtml, side); fly(mv);
         if (notePos(hadCap)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
           var oth = mySide === 'r' ? 'b' : 'r';
@@ -347,7 +353,7 @@
           var aiCap = !!bd[ai.to];
           bd = applyMove(bd, ai); lastMv = ai;
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
-          paint(); capFx(ai.to, capAi); fly(ai);
+          paint(); capFx(ai.to, capAi, 'b'); fly(ai);
           if (notePos(aiCap)) return;
           if (inCheck(bd, 'r') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
           var mine = legalMoves(bd, 'r');

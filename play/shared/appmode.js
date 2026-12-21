@@ -189,7 +189,7 @@
     '.ticketpwa', '.ticketchip', '.ticketbox', '.roommodal__vip', '.vipstrip', '.bookcta',
     '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]',
     /* 🔮 사주·운세 진입점 — 운세 페이지의 외부 상담·스토어 링크가 Play 앱 모드에 노출되지 않게 숨김 */
-    '#hub-cat-fortune', '.fortune-slim', '[data-fortune-entry]', '.xstrip', '[data-xentry]', '.ksm-bar', '.ksm-overlay'
+    '#hub-cat-fortune', '.fortune-slim', '[data-fortune-entry]', '.xstrip', '[data-xentry]', '.ksm-bar', '.ksm-overlay', '.kptabs'
   ];
   BLOCK_IDS.forEach(function (id) {
     HIDE_SEL.push('.gcard[data-game="' + id + '"]');
@@ -263,7 +263,7 @@
         '[data-big-bar]', '.roombar__note', '.nyangline',
         '[data-pwa-reward]', '[data-ticket-grant]', '[data-ticket-flash]', '[data-ticket-count]', '[data-library-link]',
         '.ticketpwa', '.ticketchip', '.ticketbox', '.roommodal__vip', '.vipstrip', '.bookcta',
-        '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]', '#kp-return-bar', '.ksm-bar', '.ksm-overlay'
+        '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]', '#kp-return-bar', '.ksm-bar', '.ksm-overlay', '.kptabs'
       ];
       var nodes = document.querySelectorAll(sel.join(','));
       for (var j = 0; j < nodes.length; j++) { if (nodes[j].parentNode) nodes[j].parentNode.removeChild(nodes[j]); }

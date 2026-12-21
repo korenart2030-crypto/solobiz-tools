@@ -280,8 +280,12 @@
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ].filter(Boolean));
       var promoBox = KP.h('div', { class: 'controlrow', 'data-chess-promo-box': '1' });
+      /* 2026-12-22 — 사석(획득 기물) 트레이: 위 = 상대(AI)가 잡은 내 기물 · 아래 = 내가 잡은 상대 기물 */
+      var trays = KP.capTrays ? KP.capTrays() : null;
       root.appendChild(status);
+      if (trays) root.appendChild(trays.opp);
       root.appendChild(board.wrap);
+      if (trays) root.appendChild(trays.mine);
       root.appendChild(promoBox);
       root.appendChild(ctrls);
       root.appendChild(holder);
@@ -309,13 +313,14 @@
       function paint() {
         for (var i = 0; i < 64; i++) {
           var cell = board.cells[i >> 3][i & 7];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto');
           var p = pos.board[i];
           KP.fx.setCell(cell, p ? ((KP.art && KP.art.chessPiece) ? KP.art.chessPiece(p) : GLYPH[p]) : '');
         }
         if (lastMv) {
-          board.cells[lastMv.from >> 3][lastMv.from & 7].classList.add('is-sel');
-          board.cells[lastMv.to >> 3][lastMv.to & 7].classList.add('is-sel');
+          /* 2026-12-22 — AI·내 마지막 수: 출발 칸(주황 점선) · 도착 칸(금색 링)으로 뚜렷하게 */
+          board.cells[lastMv.from >> 3][lastMv.from & 7].classList.add('is-lastfrom');
+          board.cells[lastMv.to >> 3][lastMv.to & 7].classList.add('is-lastto');
         }
         if (sel >= 0) {
           board.cells[sel >> 3][sel & 7].classList.add('is-sel');
@@ -361,6 +366,11 @@
         if (cap && KP.fx && KP.fx.captureGhost) {
           var cc = board.cells[cap.sq >> 3][cap.sq & 7];
           if (cc) KP.fx.captureGhost(cc, cap.html, 'chess');
+        }
+        if (cap && trays) {
+          /* 잡힌 기물이 공중으로 떠서 잡은 쪽 트레이로 날아가 쌓인다 */
+          var cc2 = board.cells[cap.sq >> 3][cap.sq & 7];
+          try { trays.fly(cc2, cap.html, colorOf(mv.piece) === mySide ? 'mine' : 'opp', 'chess'); } catch (eC) {}
         }
         paint();
         KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7);
@@ -447,6 +457,7 @@
             var capD = capInfo(mv, pos.board);
             pos = applyMove(pos, mv); lastMv = mv;
             if (capD && KP.fx && KP.fx.captureGhost) { var dc = board.cells[capD.sq >> 3][capD.sq & 7]; if (dc) KP.fx.captureGhost(dc, capD.html, 'chess'); }
+            if (capD && trays) { var dc2 = board.cells[capD.sq >> 3][capD.sq & 7]; try { trays.fly(dc2, capD.html, colorOf(mv.piece) === mySide ? 'mine' : 'opp', 'chess'); } catch (eC2) {} }
             if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'chessMove');
             var nm = legalMoves(pos);
             paint();

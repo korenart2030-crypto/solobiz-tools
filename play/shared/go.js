@@ -356,6 +356,9 @@
         strip.appendChild(KP.h('span', { class: 'go-chip go-chip--b', text: '● ' + sb }));
         strip.appendChild(KP.h('span', { class: 'go-chip go-chip--w', text: '○ ' + sw }));
         strip.appendChild(KP.h('span', { class: 'go-chip go-chip--n', text: (moveNum + 1) + ' ' + ((KP.u && KP.u('goMoveUnit')) || '') }));
+        /* 2026-12-22 — 따낸 돌(사석) 표시: 내가 따낸 흰 돌 · 상대가 따낸 검은 돌 */
+        var CAPL = { ko: '따낸 돌', en: 'Captured', ja: '取った石', zh: '提子', de: 'Gefangen', fr: 'Capturés', es: 'Capturadas' }[KP.lang] || 'Captured';
+        strip.appendChild(KP.h('span', { class: 'go-chip go-chip--cap', 'data-go-cap': '1', text: CAPL + ' ●' + capB + ' ○' + capW }));
         strip.appendChild(KP.h('span', { class: 'go-chip go-chip--k', text: '19×19 · ' + stName }));
       }
       function toggleZoom() {

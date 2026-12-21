@@ -212,6 +212,60 @@
     } catch (e) {}
   };
 
+  /* ---------- 2026-12-22 보드게임 공용 사석(획득 기물) 트레이 + 공중 플라이 ----------
+     · 위 트레이(opp) = 상대(AI)가 잡은 내 기물 · 아래 트레이(mine) = 내가 잡은 상대 기물
+     · 잡히는 순간: 그 칸에서 공중으로 살짝 뜨며(scale+그림자) 잡은 쪽 트레이로 날아가 쌓인다. */
+  KP.capTrays = function () {
+    var LB = {
+      ko: ['🤖 상대가 잡음', '🙋 내가 잡음'], en: ['🤖 Taken by AI', '🙋 Taken by you'],
+      ja: ['🤖 相手が取った駒', '🙋 自分が取った駒'], zh: ['🤖 對方吃掉', '🙋 我吃掉'],
+      de: ['🤖 Vom Gegner geschlagen', '🙋 Von dir geschlagen'], fr: ['🤖 Pris par l’adversaire', '🙋 Pris par vous'],
+      es: ['🤖 Comidas por la IA', '🙋 Comidas por ti']
+    }[KP.lang] || ['🤖 Taken by AI', '🙋 Taken by you'];
+    var oppArr = [], mineArr = [];
+    var trayOpp = KP.h('div', { class: 'captray captray--opp', 'data-cap-tray': 'opp', 'aria-label': LB[0] });
+    var trayMine = KP.h('div', { class: 'captray captray--mine', 'data-cap-tray': 'mine', 'aria-label': LB[1] });
+    function chip(html, cls) {
+      var c = KP.h('span', { class: 'captray__p' + (cls ? ' ' + cls : '') });
+      if (html) c.innerHTML = html;
+      return c;
+    }
+    function fill(tray, arr, lb) {
+      KP.clear(tray);
+      tray.appendChild(KP.h('span', { class: 'captray__lb', text: lb }));
+      arr.slice(-11).forEach(function (it) { tray.appendChild(chip(it.html, it.cls)); });
+      if (arr.length > 11) tray.appendChild(KP.h('span', { class: 'captray__more', text: '+' + (arr.length - 11) }));
+      if (!arr.length) tray.appendChild(KP.h('span', { class: 'captray__empty', text: '—' }));
+    }
+    function paint() { fill(trayOpp, oppArr, LB[0]); fill(trayMine, mineArr, LB[1]); }
+    function add(who, html, cls) {
+      (who === 'mine' ? mineArr : oppArr).push({ html: html || '', cls: cls || '' });
+      paint();
+      var tray = who === 'mine' ? trayMine : trayOpp;
+      var nodes = tray.querySelectorAll('.captray__p');
+      var last = nodes[nodes.length - 1];
+      if (last) { last.classList.add('is-new'); setTimeout(function () { try { last.classList.remove('is-new'); } catch (e) {} }, 420); }
+    }
+    function fly(cell, html, who, cls) {
+      try {
+        if (!cell || !cell.getBoundingClientRect) { add(who, html, cls); return; }
+        var tray = who === 'mine' ? trayMine : trayOpp;
+        var r = cell.getBoundingClientRect(), tr = tray.getBoundingClientRect();
+        if (!r.width || !tr.width) { add(who, html, cls); return; }
+        var g = document.createElement('div');
+        g.className = 'capfly'; g.setAttribute('aria-hidden', 'true');
+        g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+        g.innerHTML = html || '';
+        g.style.setProperty('--tx', Math.round((tr.left + tr.width / 2) - (r.left + r.width / 2)) + 'px');
+        g.style.setProperty('--ty', Math.round((tr.top + tr.height / 2) - (r.top + r.height / 2)) + 'px');
+        document.body.appendChild(g);
+        setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); add(who, html, cls); }, 520);
+      } catch (e) { add(who, html, cls); }
+    }
+    paint();
+    return { opp: trayOpp, mine: trayMine, add: add, fly: fly, paint: paint };
+  };
+
   /* ---------- 2026-12-22 모든 게임 공통: 결과(승리·패배) 현지어 축하/위로 멘트 + 승리 박수 ---------- */
   var RESULT_VOICE = {
     ko: { win: '축하합니다! 이겼어요!', lose: '아쉬워요. 다음에 다시 도전해요!' },
@@ -271,18 +325,33 @@
     } catch (e) {}
   };
 
-  /* ---------- 말이 이전 칸에서 새 칸으로 날아가 착수하는 모션(장기·체스·쇼기·상치·체커) ---------- */
+  /* ---------- 말이 이전 칸에서 새 칸으로 스르륵 이동해 착수하는 모션(장기·체스·쇼기·상치·체커) ----------
+     2026-12-22: 칸 크기(%) 추정 대신 실제 출발 칸·도착 칸의 화면 좌표 차이(px)로 정확히 미끄러지게 계산 */
   KP.flyMove = function (cell, fromR, fromC, toR, toC) {
     try {
       if (!cell) return;
       var inner = cell.querySelector('.jp, .piece, .spiece, .xpiece, .checker') || cell.firstElementChild;
       if (!inner) return;
-      inner.style.setProperty('--fx', ((fromC - toC) * 100) + '%');
-      inner.style.setProperty('--fy', ((fromR - toR) * 100) + '%');
+      var fx = (fromC - toC) * 100, fy = (fromR - toR) * 100;
+      try {
+        var par = cell.parentNode;
+        if (par && par.querySelector) {
+          var origin = par.querySelector('[data-r="' + fromR + '"][data-c="' + fromC + '"]');
+          if (origin && origin !== cell) {
+            var rb = cell.getBoundingClientRect(), ob = origin.getBoundingClientRect();
+            if (rb.width > 0 && ob.width > 0) {
+              fx = ((ob.left + ob.width / 2) - (rb.left + rb.width / 2));
+              fy = ((ob.top + ob.height / 2) - (rb.top + rb.height / 2));
+            }
+          }
+        }
+      } catch (e0) {}
+      inner.style.setProperty('--fx', (typeof fx === 'number' ? fx.toFixed(1) + 'px' : fx));
+      inner.style.setProperty('--fy', (typeof fy === 'number' ? fy.toFixed(1) + 'px' : fy));
       inner.classList.remove('is-fly');
       void inner.offsetWidth;
       inner.classList.add('is-fly');
-      setTimeout(function () { try { inner.classList.remove('is-fly'); } catch (e) {} }, 520);
+      setTimeout(function () { try { inner.classList.remove('is-fly'); } catch (e) {} }, 560);
     } catch (e) {}
   };
 
@@ -1514,7 +1583,7 @@
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
           (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
         ].filter(Boolean)));
-        var loseBox = KP.h('div', { class: 'result' }, kids);
+        var loseBox = KP.h('div', { class: 'result result--modal' }, kids);
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'loss', info, loseBox); } catch (e1) {}
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, loseBox, 'loss'); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
@@ -1547,7 +1616,7 @@
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
     var last = ctx.stage >= total - 1;
-    var box = KP.h('div', { class: 'result result--celebrate', role: 'status' }, [
+    var box = KP.h('div', { class: 'result result--celebrate result--modal', role: 'status' }, [
       info.stars ? KP.h('div', { class: 'stars', text: info.stars }) : null,
       KP.h('h3', { text: info.title || KP.t('winTitle') }),
       info.sub ? KP.h('p', { html: info.sub }) : null,
@@ -1736,24 +1805,25 @@
       var old = document.getElementById('hub-cats-toggle');
       if (old && old.parentNode) old.parentNode.removeChild(old);
       catsEl.classList.remove('is-open');
+      /* 2026-12-22 — korenart.kr 과 똑같은 빨간 캡슐(더보기 ▼ / 접기 ▲) 7개국 라벨 */
       var TGL = {
-        ko: ['분류 더 보기', '분류 접기'],
-        en: ['More categories', 'Collapse categories'],
-        ja: ['カテゴリを広げる', 'カテゴリを閉じる'],
-        zh: ['展開分類', '收合分類'],
-        de: ['Kategorien aufklappen', 'Kategorien einklappen'],
-        fr: ['Plus de catégories', 'Réduire les catégories'],
-        es: ['Más categorías', 'Menos categorías']
-      }[KP.lang] || ['More categories', 'Collapse categories'];
+        ko: ['게임 종류 더보기 ▼', '접기 ▲', '게임 종류 더 보기', '게임 종류 접기'],
+        en: ['More game types ▼', 'Less ▲', 'More game types', 'Collapse game types'],
+        ja: ['ゲーム種類一覧 ▼', '閉じる ▲', 'ゲーム種類一覧を開く', 'ゲーム種類を閉じる'],
+        zh: ['更多遊戲類型 ▼', '收合 ▲', '更多遊戲類型', '收合遊戲類型'],
+        de: ['Mehr Spielarten ▼', 'Weniger ▲', 'Mehr Spielarten', 'Spielarten einklappen'],
+        fr: ['Plus de types de jeux ▼', 'Moins ▲', 'Plus de types de jeux', 'Réduire les types de jeux'],
+        es: ['Más tipos de juegos ▼', 'Menos ▲', 'Más tipos de juegos', 'Menos tipos de juegos']
+      }[KP.lang] || ['More game types ▼', 'Less ▲', 'More game types', 'Collapse game types'];
       var tg = document.createElement('button');
       tg.type = 'button'; tg.id = 'hub-cats-toggle'; tg.className = 'hubcats__toggle';
       tg.setAttribute('data-hub-cats-toggle', '1');
       tg.setAttribute('aria-controls', 'hub-cats');
       function setOpen(open) {
         catsEl.classList.toggle('is-open', !!open);
-        tg.textContent = open ? '▴' : '▾';
-        tg.setAttribute('aria-label', open ? TGL[1] : TGL[0]);
-        tg.setAttribute('title', open ? TGL[1] : TGL[0]);
+        tg.textContent = open ? TGL[1] : TGL[0];
+        tg.setAttribute('aria-label', open ? TGL[3] : TGL[2]);
+        tg.setAttribute('title', open ? TGL[3] : TGL[2]);
         tg.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) tg.hidden = false;
       }
@@ -2231,6 +2301,7 @@
   function hideCountdown() {
     if (idle.shown !== -1) { idle.shown = -1; }
     if (idle.overlay) idle.overlay.hidden = true;
+    try { document.body.classList.remove('kp-cd-on'); } catch (eCB) {}
   }
   function idleTouch() { idle.last = Date.now(); hideCountdown(); }
   function idleStep() {
@@ -2260,7 +2331,9 @@
         var num = Math.max(1, Math.ceil(remain / 1000));
         var el = countdownEl();
         var lbl = COUNT_L10N[KP.lang] || COUNT_L10N.ko;
-        el.querySelector('.kpc__label').textContent = '⏰ ' + lbl;
+        /* 2026-12-22 (2차 지시): 헤더 우측 상단의 작은 배지 '⏱ 5' — 라벨은 아이콘만, 현지어 이름은 aria-label 로 */
+        if (el.querySelector('.kpc__label').textContent !== '⏱') el.querySelector('.kpc__label').textContent = '⏱';
+        el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num);
         var numEl = el.querySelector('.kpc__num');
         if (idle.shown !== num) {
           numEl.textContent = String(num);
@@ -2268,6 +2341,7 @@
           try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {}
         }
         el.hidden = false;
+        try { document.body.classList.add('kp-cd-on'); } catch (eCB2) {}
         el.setAttribute('data-kp-cd', String(num));
         idle.shown = num;
       } else {

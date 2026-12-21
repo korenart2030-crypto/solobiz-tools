@@ -321,7 +321,8 @@
       var mySide = D ? (D.seat === 1 ? 'p' : 'a') : 'p', applied = D ? (D.moves || []).length : 0;
       var stName = D ? KP.t('duelNote') : (KP.stageName('janggi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(6701 + ctx.stage * 53);
-      var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [], lastTo = -1;
+      var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [], lastFrom = -1, lastTo = -1;
+      var capMine = [], capOpp = [];   /* 내가 잡은 상대 기물(아래 트레이) · 상대가 잡은 내 기물(위 트레이) */
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', 'data-jg-status': '1' });
       var holder = KP.h('div');
       var boardEl = KP.h('div', { class: 'jgboard', 'data-jg-board': '1', role: 'grid', 'aria-label': '장기판 9줄 × 10줄 교차점' });
@@ -343,14 +344,65 @@
         pts.push(row);
       }
       var boardWrap = KP.h('div', { class: 'boardwrap jgwrap' }, [boardEl]);
+      /* 2026-12-22 — 사석(획득 기물) 트레이: 위 = 상대가 잡은 내 기물 · 아래 = 내가 잡은 상대 기물 */
+      var TRAY_LB = {
+        ko: ['🤖 상대가 잡음', '🙋 내가 잡음'], en: ['🤖 Captured by AI', '🙋 Captured by you'],
+        ja: ['🤖 相手が取った駒', '🙋 自分が取った駒'], zh: ['🤖 對手吃掉', '🙋 我吃掉'],
+        de: ['🤖 Vom Gegner geschlagen', '🙋 Von dir geschlagen'], fr: ['🤖 Pris par l’adversaire', '🙋 Pris par vous'],
+        es: ['🤖 Comidas por la IA', '🙋 Comidas por ti']
+      }[KP.lang] || ['🤖 Captured by AI', '🙋 Captured by you'];
+      var trayOpp = KP.h('div', { class: 'jgtray jgtray--opp', 'data-jg-tray': 'opp', 'aria-label': TRAY_LB[0] });
+      var trayMine = KP.h('div', { class: 'jgtray jgtray--mine', 'data-jg-tray': 'mine', 'aria-label': TRAY_LB[1] });
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ]);
       root.appendChild(status);
+      root.appendChild(trayOpp);
       root.appendChild(boardWrap);
+      root.appendChild(trayMine);
       root.appendChild(ctrls);
       root.appendChild(holder);
-      paint(); statusText();
+      function paintTrays() {
+        function fill(tray, arr, lb) {
+          KP.clear(tray);
+          tray.appendChild(KP.h('span', { class: 'jgtray__lb', text: lb }));
+          var show = arr.slice(-11);
+          show.forEach(function (pp) {
+            tray.appendChild(KP.h('span', { class: 'jgcap jgcap--' + (sideOf(pp) === 'p' ? 'p' : 'a'), text: GLYPH[pp] || pp }));
+          });
+          if (arr.length > 11) tray.appendChild(KP.h('span', { class: 'jgcap jgcap--more', text: '+' + (arr.length - 11) }));
+          if (!arr.length) tray.appendChild(KP.h('span', { class: 'jgtray__empty', text: '—' }));
+        }
+        fill(trayOpp, capOpp, TRAY_LB[0]); fill(trayMine, capMine, TRAY_LB[1]);
+      }
+      /* 잡힌 기물: 공중으로 살짝 뜨며(scale+그림자) 잡은 쪽 트레이로 날아가 쌓인다 */
+      function capFx(to, html, piece) {
+        try {
+          var cell = pts[Math.floor(to / W)][to % W]; if (!cell) return;
+          var who = sideOf(piece) === 'a' ? 'mine' : 'opp';
+          var tray = who === 'mine' ? trayMine : trayOpp;
+          cell.classList.remove('is-capflash'); void cell.offsetWidth; cell.classList.add('is-capflash');
+          setTimeout(function () { try { cell.classList.remove('is-capflash'); } catch (e0) {} }, 520);
+          var r = cell.getBoundingClientRect(), tr = tray.getBoundingClientRect();
+          var g = document.createElement('div');
+          g.className = 'jgcapfly'; g.setAttribute('aria-hidden', 'true');
+          g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+          g.innerHTML = html || '';
+          var tx = (tr.left + tr.width / 2) - (r.left + r.width / 2);
+          var ty = (tr.top + tr.height / 2) - (r.top + r.height / 2);
+          g.style.setProperty('--tx', Math.round(tx) + 'px');
+          g.style.setProperty('--ty', Math.round(ty) + 'px');
+          document.body.appendChild(g);
+          setTimeout(function () {
+            if (g.parentNode) g.parentNode.removeChild(g);
+            if (who === 'mine') capMine.push(piece); else capOpp.push(piece);
+            paintTrays();
+            var lastCap = (who === 'mine' ? trayMine : trayOpp).querySelectorAll('.jgcap');
+            var el = lastCap[lastCap.length - 1]; if (el) { el.classList.add('is-new'); setTimeout(function () { try { el.classList.remove('is-new'); } catch (e1) {} }, 420); }
+          }, 520);
+        } catch (e) {}
+      }
+      paint(); paintTrays(); statusText();
 
       function paint() {
         for (var i = 0; i < W * H; i++) {
@@ -358,7 +410,8 @@
           KP.clear(cell);
           cell.className = 'jgpt';
           if (p) cell.innerHTML = (KP.art && KP.art.janggiPiece) ? KP.art.janggiPiece(p, sideOf(p) === 'p' ? 'p' : 'a') : (GLYPH[p] || p);
-          if (i === lastTo) cell.classList.add('is-last');
+          if (i === lastTo) cell.classList.add('is-lastto');
+          if (i === lastFrom) cell.classList.add('is-lastfrom');
         }
         if (sel >= 0) {
           var s = pts[Math.floor(sel / W)][sel % W]; if (s) s.classList.add('is-sel');
@@ -420,9 +473,12 @@
       function fly(ms) { try { if (ms && ms.from != null) KP.flyMove(pts[Math.floor(ms.to / W)][ms.to % W], Math.floor(ms.from / W), ms.from % W, Math.floor(ms.to / W), ms.to % W); } catch (e) {} }
       function play(mv) {
         var wasCheckMe = inCheck(bd, 'p');   /* 이번 수 전에 내가 장군을 받고 있었는지 */
-        bd = applyMove(bd, mv); lastTo = mv.to; sel = -1; myMoves = [];
-        if (KP.sfx) KP.sfx.play('piece');
+        var capP = bd[mv.to] || '', capPhtml = '';
+        if (capP) { var cc0 = pts[Math.floor(mv.to / W)][mv.to % W]; capPhtml = cc0 ? cc0.innerHTML : ''; }
+        bd = applyMove(bd, mv); lastFrom = mv.from; lastTo = mv.to; sel = -1; myMoves = [];
+        if (KP.sfx) KP.sfx.play(capP ? 'capture' : 'piece');
         paint(); fly(mv);
+        if (capP) capFx(mv.to, capPhtml, capP);
         if (D) {
           var o = other(mySide);
           if (inCheck(bd, o)) jvoice('jcheck', '☝️', '장군!');
@@ -443,8 +499,12 @@
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
-          bd = applyMove(bd, ai); lastTo = ai.to; paint(); fly(ai);
-          if (KP.sfx) KP.sfx.play('piece');
+          var capA = bd[ai.to] || '', capAhtml = '';
+          if (capA) { var cca = pts[Math.floor(ai.to / W)][ai.to % W]; capAhtml = cca ? cca.innerHTML : ''; }
+          bd = applyMove(bd, ai); lastFrom = ai.from; lastTo = ai.to;
+          if (KP.sfx) KP.sfx.play(capA ? 'capture' : 'piece');
+          paint(); fly(ai);
+          if (capA) capFx(ai.to, capAhtml, capA);
           if (inCheck(bd, 'p')) jvoice('jcheck', '☝️', '장군!');
           else if (wasCheckA) jvoice('jmungun', '🛡️', '멍군!');
           var mine = legalMoves(bd, 'p');
@@ -465,7 +525,8 @@
       if (D) {
         (D.moves || []).forEach(function (it) {
           var mv = it.m; if (!mv) return;
-          bd = applyMove(bd, { from: mv.from, to: mv.to });
+          var cp0 = bd[mv.to]; if (cp0) { if (sideOf(cp0) === 'a') capMine.push(cp0); else capOpp.push(cp0); }
+          bd = applyMove(bd, { from: mv.from, to: mv.to }); lastFrom = mv.from; lastTo = mv.to;
         });
         applied = (D.moves || []).length;
         D.watch(function (moves) {
@@ -473,9 +534,12 @@
           while (applied < moves.length) {
             var mv = moves[applied].m; applied++;
             if (!mv) continue;
-            bd = applyMove(bd, { from: mv.from, to: mv.to }); lastTo = mv.to;
+            var capD = bd[mv.to] || '', capDhtml = '';
+            if (capD) { var ccd = pts[Math.floor(mv.to / W)][mv.to % W]; capDhtml = ccd ? ccd.innerHTML : ''; }
+            bd = applyMove(bd, { from: mv.from, to: mv.to }); lastFrom = mv.from; lastTo = mv.to;
+            if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'piece');
             fly(mv);
-            if (KP.sfx) KP.sfx.play('piece');
+            if (capD) capFx(mv.to, capDhtml, capD);
             var pSide = applied % 2 === 0 ? 'p' : 'a';
             if (inCheck(bd, other(pSide))) jvoice('jcheck', '☝️', '장군!');
             var nm = legalMoves(bd, other(pSide));
