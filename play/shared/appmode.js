@@ -33,7 +33,7 @@
 
   /* ---------- 1) 앱 모드에서 완전히 숨기는 게임 (모의 도박·카지노·화투·마작류) ---------- */
   var BLOCK = {
-    hwatu: 1, seotda: 1, blackjack: 1, poker5: 1, baccarat: 1, mahjong: 1, hanafuda: 1, twmahjong: 1
+    hwatu: 1, seotda: 1, blackjack: 1, poker5: 1, baccarat: 1, mahjong: 1, hanafuda: 1, twmahjong: 1, bingo: 1
   };
   var BLOCK_IDS = Object.keys(BLOCK);
   function isBlocked(id) { return !!BLOCK[String(id || '')]; }
@@ -127,7 +127,7 @@
   /* 깜빡임 방지 — 앱 모드에서 숨길 것은 즉시 CSS 로 차단 */
   var HIDE_SEL = [
     '#hub-library', '#tktbtn', '#gv-library', '#gv-tickets', '#pwa-install-btn', '.topnav__install',
-    '.gd-link--lib', '.gd-tickets', '.gd-gcard--duel', '.gd-gcard--big',
+    '.gd-link--lib', '.gd-tickets', '.gd-gcard--duel', '.gd-gcard--big', '.rvhost', '#hub-reviews', '#gv-reviews',
     '.freemap__card--book', '.adfree', '.affslot', '.sf-credit',
     '.sf-adfree', '.sf-links a[href*="korenart.kr/store"]',
     '[data-vip-sub]', '[data-vip-badge]', '[data-vip-link]', '#kp-vip-banner', '[data-hub-big]',
@@ -192,7 +192,7 @@
       for (var b = 0; b < bl.length; b++) { if (bl[b].parentNode) bl[b].parentNode.removeChild(bl[b]); }
 
       /* ② 외부 결제·구독·설치·열람권 요소 제거 */
-      var rem = ['hub-library', 'tktbtn', 'gv-library', 'gv-tickets', 'pwa-install-btn', 'kp-vip-banner'];
+      var rem = ['hub-library', 'tktbtn', 'gv-library', 'gv-tickets', 'pwa-install-btn', 'kp-vip-banner', 'hub-reviews', 'gv-reviews'];
       for (var i = 0; i < rem.length; i++) {
         var el = document.getElementById(rem[i]);
         if (el && el.parentNode) el.parentNode.removeChild(el);

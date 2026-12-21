@@ -39,6 +39,14 @@
 
   function set(slug) {
     if (!slug) return;
+    /* 앱 모드(?app=store): 리뷰(사용자 텍스트 공유) 위젯을 표시하지 않는다 — 전체이용가·현지어 혼용 0% */
+    if (appMode()) {
+      try {
+        var h1 = document.getElementById('hub-reviews'), h2 = document.getElementById('gv-reviews');
+        if (h1) KP.clear(h1); if (h2) KP.clear(h2);
+      } catch (e) {}
+      return;
+    }
     if (cur.slug === slug && cur.box && cur.box.isConnected && cur.box.getAttribute('data-rv-slug') === slug) return;
     var host = hostFor(slug);
     if (!host) return;
