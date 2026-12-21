@@ -2528,6 +2528,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "us-realtor-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4673,6 +4682,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/social-worker-kr.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "us-realtor-en": {
+   "slug": "us-realtor-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/us-realtor-en.html",
+   "price": "US$4.99",
    "in_store": true
   }
  }

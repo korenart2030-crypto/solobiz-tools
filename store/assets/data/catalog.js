@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 284종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 285종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 284종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 285종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 284종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 285종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "284 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "285 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 284 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 285 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (284 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (285 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全284点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全285点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体284点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体285点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体284点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体285点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 284 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 285 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 284 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 285 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 284 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 285 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -28985,6 +28985,215 @@ window.STORE = {
     "big_jp": "assets/covers/social-worker-kr-ko.webp",
     "cn": "assets/covers/social-worker-kr-ko-card.webp",
     "big_cn": "assets/covers/social-worker-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "us-realtor-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 부동산 중개인 시험 완전 정복 100화면 정식 교재 (부동산 소유·계약·융자·평가·중개·실전 100문항) (영어판)",
+    "en": "2027 Real Estate License Exam Complete Mastery 100-Screen Textbook (Property Ownership, Contracts, Financing, Valuation, Agency & 100 Practice Questions)",
+    "jp": "2027 米国不動産ライセンス試験 完全攻略 100画面 正統テキスト（物件所有・契約・融資・評価・仲介・実戦100問）（英語版）",
+    "cn": "2027 美國房地產執照考試 完整攻略 100 畫面 正統教材（產權所有·契約·融資·估價·仲介·實戰 100 題）（英文版）"
+   },
+   "sub": {
+    "kr": "약 360쪽 (100화면) · 2027 미국 부동산 중개인 시험 100화면 정식 교재(영어판) · 국가시험(PSI·Pearson VUE)+주별 시험 · 부동산 소유와 지분 · 토지이용 규제·환경법 · 평가·시장분석 · 융자·모기지(TILA-RESPA TRID·FHA/VA/USDA) · 대리·공정주택법(Fair Housing Act 1968) · 공시 · 계약·임대차 · 소유권 이전·클로징 · 부동산 수학 · 실전 12사례 · 핵심 60선(C01~C60) · 실전 100문항+해설 100 · 도표 303개 · 저장형 체크리스트 99박스(605항목) · 표 96개 · 계산 카드 37개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 360 pages (100 screens) · 2027 US Real Estate License Exam textbook · national portion (PSI / Pearson VUE) + state portion · Property Ownership & Estates · Land Use Controls & Environmental Laws · Valuation & Market Analysis · Financing & Mortgages (TILA-RESPA TRID · FHA / VA / USDA) · Agency & Fair Housing (Fair Housing Act of 1968) · Property Disclosures · Contracts & Leases · Transfer of Title & Closing · Real Estate Math · 12 scenario cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 rationales (A01–A100) · 303 SVG figures · 99 saved checklists (605 items) · 96 tables · 37 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 360 ページ (100 画面) · 2027 米国不動産ライセンス試験 正規教材（英語版）· 国家試験(PSI·Pearson VUE)＋州試験 · 不動産所有と権利 · 土地利用規制·環境法 · 鑑定評価·市場分析 · 融資·モーゲージ(TILA-RESPA TRID·FHA/VA/USDA) · 代理·公正住宅法(Fair Housing Act 1968) · 開示 · 契約·賃貸借 · 権利移転·クロージング · 不動産数学 · 実戦12事例 · 必須60選(C01〜C60) · 実戦100問·解説100 · 図解303点 · 保存チェックリスト99ボックス(605項目) · 表96点 · 計算カード37点 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "cn": "約 360 頁 (100 畫面) · 2027 美國房地產執照考試 正統教材（英文版）· 國家考試(PSI·Pearson VUE)＋州考試 · 產權所有與權利 · 土地利用規制·環境法 · 估價·市場分析 · 融資·房貸(TILA-RESPA TRID·FHA/VA/USDA) · 代理·公平住宅法(Fair Housing Act 1968) · 揭露 · 契約·租賃 · 所有權移轉·交屋 · 房地產數學 · 實戰 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題·解析 100 · 圖解 303 張 · 儲存型檢核表 99 盒(605 項) · 表 96 個 · 計算卡 37 張 · 比較卡 20 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "미국 부동산 라이선스 시험은 주별 시험이지만 대부분의 주가 국가시험(PSI·Pearson VUE, 80~100문항)과 주별 시험(30~50문항)으로 나누어 치르며 각 과목 70~75% 이상을 요구합니다 — 도표 303개와 핵심 60선, 실전 100문항·해설 100으로 10개 영역을 100화면에 정리한 정식 교재.",
+    "en": "Most US states split the real estate license exam into a national portion by PSI or Pearson VUE (80–100 questions) and a state portion (30–50 questions), passing at about 70–75% on each — a 100-screen textbook covering all 10 content areas with 303 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "米国の不動産ライセンス試験は州ごとに実施されますが、多くの州は国家試験(PSI·Pearson VUE、80〜100問)と州試験(30〜50問)に分かれ、各70〜75%以上が合格ライン — 図解303点・必須60選・実戦100問＋解説100で10領域を100画面に整理した正規教材。",
+    "cn": "美國房地產執照考試由各州核發，多數州分為國家考試(PSI·Pearson VUE，80~100 題)與州考試(30~50 題)，各需約 70~75% 以上 — 以圖解 303 張、核心 60 選、實戰 100 題＋解析 100 將 10 大領域整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 360쪽 (100화면) — 도표 303개 · 저장형 체크리스트 99박스(605항목) · 표 96개 · 계산 카드 37개 · 비교 카드 20개 · 핵심 카드 100개 · 전체 목차 100링크 · 실전 12사례 · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 부동산 소유와 지분(p5~p10) · PART 2 토지이용 규제·환경법(p11~p16) · PART 3 평가·시장분석(p17~p22, 무료 미리보기 끝 p18) · PART 4 융자·모기지(p23~p28)",
+     "PART 5 대리·공정주택법(p29~p35) · PART 6 공시(p36~p39) · PART 7 계약·임대차(p40~p46) · PART 8 소유권 이전·클로징(p47~p53) · PART 9 부동산 수학(p54~p60) · PART 10 부동산 실무·12사례(p61~p68)",
+     "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99: 핵심 법령·숫자 50 · 공식 40 · 비교 카드 20 · 함정 50 · 16주 체크리스트 · 용어 60)",
+     "웹 리더 — korenart.kr/read/us-realtor-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 360 pages (100 screens) — 303 SVG figures · 99 saved checklists (605 items) · 96 tables · 37 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 scenario cases · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Property Ownership & Estates (p5–p10) · Part 2 Land Use Controls & Environmental Laws (p11–p16) · Part 3 Valuation & Market Analysis (p17–p22, free preview ends at p18) · Part 4 Financing & Mortgages (p23–p28)",
+     "Part 5 General Principles of Agency & Fair Housing (p29–p35) · Part 6 Property Disclosures (p36–p39) · Part 7 Contracts & Leases (p40–p46) · Part 8 Transfer of Title & Closing (p47–p53) · Part 9 Real Estate Math Mastery (p54–p60) · Part 10 Practice of Real Estate + 12 scenario cases (p61–p68)",
+     "Part 11 60 must-knows (C01–C60, p69–p78) · Part 12 100-question practice exam (Q01–Q100, p79–p88) · Part 13 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99: 50 core laws & numbers · 40 formulas · 20 comparison cards · 50 traps · 16-week checklist · 60 terms)",
+     "Web reader — korenart.kr/read/us-realtor-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 360 ページ (100 画面) — 図解 303 点 · 保存チェックリスト 99 ボックス(605 項目) · 表 96 点 · 計算カード 37 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 実戦 12 事例 · 必須 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 不動産所有と権利(p5〜p10) · PART 2 土地利用規制·環境法(p11〜p16) · PART 3 鑑定評価·市場分析(p17〜p22、無料プレビュー終了は p18) · PART 4 融資·モーゲージ(p23〜p28)",
+     "PART 5 代理·公正住宅法(p29〜p35) · PART 6 開示(p36〜p39) · PART 7 契約·賃貸借(p40〜p46) · PART 8 権利移転·クロージング(p47〜p53) · PART 9 不動産数学(p54〜p60) · PART 10 不動産実務·12 事例(p61〜p68)",
+     "PART 11 必須 60 選(C01〜C60、p69〜p78) · PART 12 実戦 100 問(Q01〜Q100、p79〜p88) · PART 13 解説 100(A01〜A100、p89〜p93) · 付録 A〜G(p94〜p99：核心法令·数字 50 · 公式 40 · 比較カード 20 · 罠 50 · 16週チェックリスト · 用語 60)",
+     "ウェブリーダー — korenart.kr/read/us-realtor-en · 先頭20%無料 · スワイプ·矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 360 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 99 盒(605 項) · 表 96 個 · 計算卡 37 張 · 比較卡 20 張 · 重點卡 100 張 · 完整目錄 100 連結 · 實戰 12 案例 · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
+     "PART 1 產權所有與權利(p5~p10) · PART 2 土地利用規制·環境法(p11~p16) · PART 3 估價·市場分析(p17~p22，免費試閱結束於 p18) · PART 4 融資·房貸(p23~p28)",
+     "PART 5 代理·公平住宅法(p29~p35) · PART 6 揭露(p36~p39) · PART 7 契約·租賃(p40~p46) · PART 8 所有權移轉·交屋(p47~p53) · PART 9 房地產數學(p54~p60) · PART 10 房地產實務·12 案例(p61~p68)",
+     "PART 11 核心 60 選(C01~C60，p69~p78) · PART 12 實戰 100 題(Q01~Q100，p79~p88) · PART 13 解析 100(A01~A100，p89~p93) · 附錄 A~G(p94~p99：核心法令·數字 50 · 公式 40 · 比較卡 20 · 陷阱 50 · 16 週檢核表 · 術語 60)",
+     "網頁閱讀器 — korenart.kr/read/us-realtor-en · 前20%免費試閱 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 360,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 360쪽)",
+    "en": "Web reader, 100 screens (approx. 360 pages)",
+    "jp": "ウェブリーダー100画面（約360ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 360 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "미국 부동산 중개인",
+     "미국 부동산 시험",
+     "Real Estate License"
+    ],
+    "en": [
+     "real estate license exam",
+     "real estate agent exam",
+     "PSI real estate",
+     "Pearson VUE real estate",
+     "realtor exam 2027"
+    ],
+    "jp": [
+     "米国 不動産 資格",
+     "Real Estate License"
+    ],
+    "cn": [
+     "美國 房地產 執照",
+     "不動產 考試"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 미국 부동산 중개인 시험 10개 영역을 100화면에 담고, 도표 303개 · 저장형 체크리스트 99박스(605항목) · 표 96개 · 계산 카드 37개 · 비교 카드 20개 · 핵심 카드 100개 · 실전 12사례 · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All 10 content areas of the 2027 US real estate licensing exam in 100 screens: 303 figures, 99 saved checklists (605 items), 96 tables, 37 calculation cards, 20 comparison cards, 100 key cards, 12 scenario cases, 60 must-knows, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 米国不動産ライセンス試験の 10 領域を 100 画面に。図解 303 点、保存チェックリスト 99 ボックス（605 項目）、表 96 点、計算カード 37 点、比較カード 20 枚、要点カード 100 点、実戦 12 事例、必須 60 選、実戦 100 問、解説 100、付録 A〜G で整理しました。",
+    "cn": "將 2027 美國房地產執照考試 10 大領域收錄於 100 畫面：圖解 303 張、儲存型檢核表 99 盒（605 項）、表 96 個、計算卡 37 張、比較卡 20 張、重點卡 100 張、實戰 12 案例、核心 60 選、實戰 100 題、解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 미국 부동산 중개인 라이선스 시험을 준비하며 10개 영역 이론과 계산 문제를 한 권으로 정리하고, 실전 100문항과 해설 100으로 마무리 점검을 하려는 미국 부동산 수험생.",
+    "en": "Real estate candidates preparing for the 2027 US real estate license exam who want all 10 content areas and the math in one volume, finished with 100 practice questions and 100 rationales.",
+    "jp": "2027 米国不動産ライセンス試験に向けて 10 領域の理論と計算問題を一冊で整理し、実戦 100 問・解説 100 で総仕上げをしたい受験生。",
+    "cn": "準備 2027 美國房地產執照考試、想以一冊整理 10 大領域理論與計算題，並以 100 題實戰與 100 則解析總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "미국 부동산 중개인 2027",
+     "약 360쪽 (100화면)",
+     "도표 303개",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "real estate license exam 2027",
+     "Approx. 360 pages (100 screens)",
+     "303 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "米国 不動産 資格 2027",
+     "約 360 ページ (100 画面)",
+     "図解 303 点",
+     "必須 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "美國 房地產 執照 2027",
+     "約 360 頁 (100 畫面)",
+     "圖解 303 張",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 부동산 중개인 시험 완전 정복 100화면 정식 교재 | 도표 303개 · 핵심 60선 · 실전 100문항（영어판）",
+    "en": "2027 Real Estate License Exam Complete Mastery 100-Screen Textbook (Property Ownership, Contracts, Financing, Valuation, Agency & 100 Practice Questions)",
+    "jp": "2027 米国不動産ライセンス試験 完全攻略 100画面 正統テキスト（英語版）| 図解303点 · 必須60選 · 実戦100問",
+    "cn": "2027 美國房地產執照考試 完整攻略 100 畫面 正統教材（英文版）| 圖解 303 張 · 核心 60 選 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 360쪽 (100화면) · 2027 미국 부동산 중개인 시험 · 10개 영역 · 실전 12사례 · 핵심 60선 · 실전 100문항·해설 100 · 도표 303개 · 표 96개 · 저장형 체크리스트 99박스(605항목) · 부록 A~G · US$4.99.",
+    "en": "Approx. 360 pages (100 screens) · 2027 US Real Estate License Exam · 10 content areas · 12 scenario cases · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 96 tables · 99 saved checklists (605 items) · Appendices A–G · US$4.99.",
+    "jp": "約 360 ページ (100 画面) · 2027 米国不動産ライセンス試験 · 10 領域 · 実戦 12 事例 · 必須 60 選 · 実戦 100 問·解説 100 · 図解 303 点 · 表 96 個 · 保存チェックリスト 99 ボックス(605 項目) · 付録 A〜G · US$4.99.",
+    "cn": "約 360 頁 (100 畫面) · 2027 美國房地產執照考試 · 10 大領域 · 實戰 12 案例 · 核心 60 選 · 實戰 100 題·解析 100 · 圖解 303 張 · 表 96 個 · 儲存型檢核表 99 盒（605 項） · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/us-realtor-en-en-card.webp",
+    "big_kr": "assets/covers/us-realtor-en-en.webp",
+    "en": "assets/covers/us-realtor-en-en-card.webp",
+    "big_en": "assets/covers/us-realtor-en-en.webp",
+    "jp": "assets/covers/us-realtor-en-en-card.webp",
+    "big_jp": "assets/covers/us-realtor-en-en.webp",
+    "cn": "assets/covers/us-realtor-en-en-card.webp",
+    "big_cn": "assets/covers/us-realtor-en-en.webp"
    },
    "previews": {
     "kr": [],
