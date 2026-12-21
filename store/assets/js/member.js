@@ -1421,12 +1421,17 @@
       try { refreshGates(); mountProductCta(); renderGateCreditCta(); mountReaderShare(pathInfo()); fillReferralBlocks(); } catch (e) {}
     }).catch(function (err) {
       shareRewardBusy = false;
-      if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); }
+      if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); return; }
+      /* 서버 시각 기준으로 아직 5초가 안 차 SHARE_TOO_SOON 이면 0.9초 뒤 한 번만 다시 시도 */
+      if (err && err.code === "SHARE_TOO_SOON") {
+        setTimeout(function () { try { grantShareReward(l); } catch (e) {} }, 900);
+      }
     });
   }
   /* 2026-12-21 — 공유 보상 5초 규칙: 공유 창을 연 시각을 기록하고, 외부 공유 창/앱에서 최소 5초(5,000ms) 이상
      머물렀다가 페이지로 복귀(visibilitychange visible 또는 focus)했을 때만 grantShareReward()를 1회 호출한다.
-     5초 미만으로 바로 돌아오면 지급하지 않고 짧은 안내 토스트만 남긴다. 링크 복사(추천 링크 복사 포함)는 지급 없음. */
+     서버(Worker)에도 share_start 로 시작 시각을 보내고, Worker 는 5초 미만이면 SHARE_TOO_SOON 으로 거절한다.
+     5초 미만으로 바로 돌아오면 지급하지 않고 share_cancel 로 서버 대기 기록을 지운다. 링크 복사(추천 링크 복사 포함)는 지급 없음. */
   var SHARE_MIN_MS = 5000;
   var sharePending = null;
   var SHARE_SHORT_TXT = {
@@ -1437,9 +1442,14 @@
   };
   function armShareReward(lang, kind) {
     if (!isLoggedIn() || !state.member) return;
-    sharePending = { at: Date.now(), lang: normLang(lang || currentLang()), kind: kind || "" };
+    var l = normLang(lang || currentLang());
+    sharePending = { at: Date.now(), lang: l, kind: kind || "" };
+    /* 서버에도 공유 시작 시각을 기록한다 — Worker 는 share_start 뒤 5초 이상 지난 share_reward 만 지급 */
+    try { if (hasApi() && state.token) apiPost("share_start", { token: state.token, lang: l }).catch(function () {}); } catch (e) {}
   }
-  function cancelShareReward() { sharePending = null; }
+  function cancelShareRewardServer(lang) {
+    try { if (isLoggedIn() && state.token && hasApi()) apiPost("share_cancel", { token: state.token, lang: normLang(lang || currentLang()) }).catch(function () {}); } catch (e) {}
+  }
   function settleShareReward() {
     if (!sharePending) return;
     try { if (document.visibilityState === "hidden") return; } catch (e) {}
@@ -1448,6 +1458,8 @@
     if ((Date.now() - p.at) >= SHARE_MIN_MS) {
       try { grantShareReward(p.lang); } catch (e) {}
     } else {
+      /* 5초 미만 복귀 → 지급 없음 + 서버 대기 기록도 취소 */
+      cancelShareRewardServer(p.lang);
       try { toast(SHARE_SHORT_TXT[p.lang] || SHARE_SHORT_TXT.ko, 3200); } catch (e) {}
     }
   }
