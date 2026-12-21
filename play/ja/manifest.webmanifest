@@ -1,6 +1,6 @@
 {
-  "name": "gameok.net 毎日ひろば — 無料ゲーム・パズル広場",
-  "short_name": "毎日ひろば",
+  "name": "生涯あそび場 — GAMEOK 無料ゲーム・パズル",
+  "short_name": "生涯あそび場",
   "description": "登録なしで100%無料、お年寄りもひと目でわかる大きな画面の広場2。花札こいこい（五光・猪鹿蝶・赤短・青短・花見酒・月見酒）、五目並べ・入門碁・ミニ将棋・クロスワード・数独、そして毎日0時に変わる「今日の1問」デイリーチャレンジと1分ミニ診断。",
   "lang": "ja",
   "dir": "ltr",
@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "../shared/icons/icon-192.png",
+      "src": "../shared/icons/icon-192.png?v=20261222i1",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../shared/icons/icon-512.png",
+      "src": "../shared/icons/icon-512.png?v=20261222i1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../shared/icons/icon-maskable-512.png",
+      "src": "../shared/icons/icon-maskable-512.png?v=20261222i1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "../shared/icons/icon.svg",
+      "src": "../shared/icons/icon.svg?v=20261222i1",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

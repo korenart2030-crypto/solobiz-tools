@@ -30,8 +30,55 @@
     return 'intent://' + location.host + location.pathname + '?install=1#Intent;scheme=https;package=com.android.chrome;end';
   }
   function androidBranch() { return isAndroid && !isAndroidChrome; }   /* 네이버 앱·카톡·삼성인터넷 등 인앱 */
-  var isStandalone = false;
-  try { isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) {}
+  /* ---------- 앱(standalone) 안인지 · 앱에서 넘어왔는지 — 이때는 설치 배너/모달을 절대 띄우지 않는다 ---------- */
+  var K_FROMAPP = 'knplay_from_app_v1';   /* 한쪽 앱(standalone)에서 넘어온 표시(URL ?app=1 또는 링크에 자동 부착) */
+  function mqStandalone() {
+    try {
+      var mq = window.matchMedia;
+      if (!mq) return false;
+      if (mq('(display-mode: standalone)').matches) return true;
+      if (mq('(display-mode: fullscreen)').matches) return true;
+      if (mq('(display-mode: minimal-ui)').matches) return true;
+      if (mq('(display-mode: window-controls-overlay)').matches) return true;
+    } catch (e) {}
+    try { if (navigator.standalone === true) return true; } catch (e) {}
+    return false;
+  }
+  function fromAppUrl() {
+    try {
+      if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
+      if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isAppContext() {
+    if (mqStandalone()) return true;
+    /* 앱에서 넘어온 표시는 이번 세션(탭)에만 유지 — 앱을 삭제한 뒤 일반 브라우저로 다시 오면 설치 안내가 다시 뜨도록 영구 저장하지 않는다 */
+    if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} return true; }
+    try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
+    try { if (sessionStorage.getItem(K_FROMAPP) === '1') return true; } catch (e) {}
+    return false;
+  }
+  var isStandalone = isAppContext();
+  /* standalone(앱) 창에서 다른 쪽 사이트(korenart.kr/play ↔ gameok.net) 링크로 넘어갈 때 ?app=1 을 붙여 준다 */
+  function markOutboundAppLinks() {
+    try {
+      if (!mqStandalone()) return;
+      var links = document.querySelectorAll('a[href]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i], href = a.getAttribute('href') || '';
+        if (!/^https?:\/\//i.test(href)) continue;
+        var h = '';
+        try { h = new URL(href, location.href).hostname; } catch (e) { continue; }
+        if (h === location.hostname) continue;
+        if (!/(^|\.)(korenart\.kr|gameok\.net)$/i.test(h)) continue;
+        if (/(?:[?&])(app=1|fromapp=1)(?:&|$)/.test(href)) continue;
+        a.setAttribute('href', href + (href.indexOf('?') < 0 ? '?' : '&') + 'app=1');
+      }
+    } catch (e) {}
+  }
+  try { document.addEventListener('DOMContentLoaded', markOutboundAppLinks); } catch (e) {}
+  try { setTimeout(markOutboundAppLinks, 1200); } catch (e) {}
 
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -49,6 +96,7 @@
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
+    if (isAppContext()) { deferred = null; showTopInstallBtn(); return; }   /* 앱 안·앱에서 넘어온 경우 설치 유도 금지 */
     deferred = e;
     showTopInstallBtn();
     if (wantInstall) doInstallPromo();
@@ -62,7 +110,14 @@
     grantInstallReward();
   });
 
-  function alreadyInstalled() { try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {} return isStandalone || ls(K_INSTALLED) === '1'; }
+  /* 지금 이 창이 '설치된 앱(standalone)' 안인지 · 앱에서 넘어온 세션인지만 본다.
+     localStorage 의 installed=1 플래그는 더 이상 설치 안내를 막지 않는다 —
+     홈 화면에서 앱을 삭제하고 일반 브라우저로 다시 들어오면 설치 배너/모달이 다시 뜬다. */
+  function alreadyInstalled() {
+    if (isAppContext()) return true;
+    try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
+    return false;
+  }
   function rounds() { return parseInt(ls(K_CNT) || '0', 10) || 0; }
   function eligible() {
     if (alreadyInstalled()) return false;
@@ -283,10 +338,12 @@
     if (!modal && !rewardModal) openModal(deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
   }
   try { wantInstall = /(?:[?&])install=1(?:&|$)/.test(location.search || ''); } catch (e) {}
-  if (wantInstall) {
+  if (wantInstall && !alreadyInstalled()) {
     var _ib = document.getElementById('pwa-install-btn');
     if (_ib) { _ib.hidden = false; _ib.classList.add('pwa-install-glow'); }
     setTimeout(function () { if (wantInstall) doInstallPromo(); }, 1600);   /* beforeinstallprompt 가 늦게 와도 1.6s 안에 잡힘 */
+  } else if (wantInstall) {
+    try { var _hb = document.getElementById('pwa-install-btn'); if (_hb) _hb.hidden = true; } catch (e) {}
   }
 
   /* ---------- 트리거 ---------- */
@@ -311,7 +368,7 @@
 
   KP.pwa = {
     onRoundComplete: onRoundComplete, bookView: bookView, openModal: openModal, closeModal: closeModal,
-    eligible: eligible, isIos: isIos, isStandalone: function () { return isStandalone; }, hasPrompt: function () { return !!deferred; },
+    eligible: eligible, isIos: isIos, isStandalone: function () { return mqStandalone(); }, isAppContext: isAppContext, hasPrompt: function () { return !!deferred; },
     branch: function () { return deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')); }, intentUrl: chromeIntentUrl, isNaverApp: function () { return isNaverApp; }, isAndroid: function () { return isAndroid; },
     grantInstallReward: grantInstallReward, rounds: rounds
   };

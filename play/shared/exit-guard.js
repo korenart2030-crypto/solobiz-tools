@@ -53,6 +53,8 @@
     standalone: standalone,
     appStore: appStore,
     guard: false,
+    activated: false,   /* 첫 사용자 제스처(포인터·터치·키) 이후 true */
+    depth: 0,           /* 현재 문서에서 쌓인 가드 히스토리 엔트리 수 */
     exiting: false,
     modal: null,
     modalOpen: false,
@@ -145,16 +147,50 @@
   }
 
   /* history.pushState 가드 — 중복 푸시 방지 */
-  function pushGuard() {
-    if (S.exiting || S.guard) return;
+  function pushGuard(force) {
+    if (S.exiting) return false;
+    if (S.guard && !force) return false;
     try {
-      history.pushState({ gkExitGuard: 1, t: Date.now() }, '', location.href);
+      history.pushState({ gkExitGuard: 1, pwaGuard: 1, t: Date.now() }, '', location.href);
       S.guard = true;
-    } catch (e) {}
+      S.depth = (S.depth || 0) + 1;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* 현재 히스토리 엔트리에 가드 state가 살아 있는지 */
+  function stateHasGuard() {
+    try { var st = history.state; return !!(st && (st.gkExitGuard || st.pwaGuard)); } catch (e) { return false; }
+  }
+
+  /* 사용자 제스처(활성화) 시 가드 재무장
+     — Android Chrome PWA(standalone)는 사용자 활성화(User Activation) 전에 쌓은 pushState 엔트리를
+       뒤로가기에서 건너뛰고 앱을 바로 종료한다.
+     — 첫 제스처(pointerdown/touchstart/keydown) 때 활성화된 가드 엔트리를 하나 더 밀어 넣고,
+       이후에도 state가 사라졌거나 한 번 소비됐으면 즉시 다시 민다.
+     — 다른 HTML 페이지(/tarot/·/fortune/ 등)에서 back으로 돌아온 뒤에도 pageshow에서 재무장한다. */
+  function ensureGuardFromGesture() {
+    if (S.exiting) return;
+    var has = stateHasGuard();
+    if (!S.activated) {
+      S.activated = true;
+      S.guard = has;                     /* 지금 state가 가드든 아니든, 활성화 가드를 새로 하나 쌓는다 */
+      pushGuard(true);
+      return;
+    }
+    if (!has || !S.guard) { S.guard = false; pushGuard(true); }
+  }
+
+  /* pageshow(bfcache 복귀 e.persisted 포함) — 다른 페이지에서 back으로 돌아온 직후 가드 살아 있게 */
+  function onPageShow() {
+    if (S.exiting || S.modalOpen) return;
+    if (!stateHasGuard()) { S.guard = false; pushGuard(true); }
+    else S.guard = true;
   }
 
   function onCancel() {
     hideModal();
+    if (!stateHasGuard()) S.guard = false;   /* 소비됐으면 반드시 다시 민다 */
     pushGuard();
   }
 
@@ -166,18 +202,22 @@
   /* [종료] 실제로 빠져나가기:
      ① 설치 앱(TWA/standalone) → window.close() 로 앱 창 닫기
      ② 일반 탭(또는 이전 문서가 있는 경우) → 가드 1개 + 현재 페이지 1개를 지나 history.go(-2) 로 앱 밖으로 이탈 */
+  var exitSteps = 0;
+  function scheduleExitStep() {
+    if (exitSteps++ > 16) return;
+    setTimeout(function () { try { history.back(); } catch (e) {} }, 30);
+  }
   function doExit() {
     S.exiting = true;
+    var steps = (S.depth || 0) + 1;   /* 쌓인 가드 엔트리 전부 + 원래 문서 엔트리까지 되감아 앱 밖으로 */
     S.guard = false;
+    S.depth = 0;
     var closed = false;
     try { window.close(); closed = !!window.closed; } catch (e) {}
     if (closed) return;
+    exitSteps = 1;
     setTimeout(function () {
-      try {
-        history.go(-2);
-      } catch (e) {
-        try { history.back(); } catch (e2) {}
-      }
+      try { history.go(-Math.max(1, steps)); } catch (e) { try { history.back(); } catch (e2) {} }
     }, 30);
   }
 
@@ -330,8 +370,9 @@
   }
 
   function onPopState() {
-    if (S.exiting) return;
+    if (S.exiting) { scheduleExitStep(); return; }   /* 종료 진행 중: 가드 엔트리가 남아 있으면 계속 되감는다(reload 후 depth 불일치 대비) */
     S.guard = false;
+    S.depth = Math.max(0, (S.depth || 0) - 1);
     /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름) */
     if (S.modalOpen) { hideModal(); pushGuard(); return; }
     var handled = false;
@@ -347,6 +388,14 @@
   } catch (e) {}
 
   window.addEventListener('popstate', onPopState);
+  window.addEventListener('pageshow', onPageShow);
+  /* 첫 제스처·이후 제스처 모두 가드 재무장(포인터·터치·키·마우스) */
+  try {
+    ['pointerdown', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+      try { document.addEventListener(ev, ensureGuardFromGesture, { passive: true, capture: true }); }
+      catch (e) { try { document.addEventListener(ev, ensureGuardFromGesture, true); } catch (e2) {} }
+    });
+  } catch (e) {}
 
   /* 노출(검증용) */
   window.__gameokExitGuard = {
@@ -356,6 +405,11 @@
     lang: lang,
     text: T,
     isGuardPushed: function () { return !!S.guard; },
+    isActivated: function () { return !!S.activated; },
+    depth: function () { return S.depth || 0; },
+    hasGuardState: stateHasGuard,
+    rearm: ensureGuardFromGesture,
+    onPageShow: onPageShow,
     isModalOpen: function () { return !!S.modalOpen; },
     isExiting: function () { return !!S.exiting; },
     showModal: showModal,
