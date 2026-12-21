@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 307종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 309종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 307종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 309종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 307종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 309종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "307 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "309 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 307 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 309 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (307 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (309 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全307点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全309点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体307点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体309点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体307点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体309点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 307 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 309 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 307 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 309 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 307 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 309 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -34132,6 +34132,471 @@ window.STORE = {
     "big_jp": "assets/covers/fp3-jp-ja.webp",
     "cn": "assets/covers/fp3-jp-ja-card.webp",
     "big_cn": "assets/covers/fp3-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tw-re-agent-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 不動產營業員(부동산 영업원) 100화면 완전공략 정식 교재 (번체중국어판) — 부동산법규·거래실무·세금계산 · 실전 사례 12대 함정 · 고빈도 60선 · 실전 모의 100문항·해설 100 · 부록 A~G",
+    "en": "2027 Taiwan Real Estate Brokerage Salesperson (不動產經紀營業員) 100-Screen Complete Textbook (Traditional Chinese edition) — Real Estate Regulations · Trading Practice · Tax Calculation · 12 Practical Traps · 60 Must-Knows · 100 Mock Questions + 100 Rationales · Appendices A–G",
+    "jp": "2027 台湾・不動産経紀営業員（不動産ブローカー営業員）100画面 完全攻略 正統教材（繁体字中国語版）— 不動産法規・取引実務・税費計算・実戦事例12大罠・考前高頻60選・実戦模擬100題・付録A〜G",
+    "cn": "2027 不動產經紀營業員 100 畫面完全攻略 正統教材（不動產法規·交易實務·稅費計算·實戰案例 12 大陷阱·考前高頻 60 選·實戰模擬 100 題與詳解·附錄 A~G）"
+   },
+   "sub": {
+    "kr": "約 394 頁 (100 畫面) · 2027 대만 不動產營業員 100화면 정식 교재 (번체중국어판) · 내정부(內政部) 不動產經紀營業員 전문훈련·시험 · 훈련 30시간＋시험 100문항 4지선다(120분·문항당 1점·60점 합격·10과목 각 10문항) · 증명 유효기간 4년·갱신 20시간 · 부동산경기업관리조례와 거래안전(허가·영업보증금·부동산설명서·보수 6%／1.5개월·알선금과 요약서·이행보증) · 민법·토지법·공동주택관리조례·소비자보호법·공정거래법 · 평균지권조례 2.0·실가등록 2.0·방지합일세 2.0·토지증치세·계세·주택세 2.0·지가세·증여세와 유산세 · 실전 사례 12대 함정 · 고빈도 60선(C01–C60) · 실전 모의 100문항(Q01–Q100, 4지선다 ①~④ 각 25문항)＋상세 해설 100(A01–A100) · 도표 305개 · 표 70개 · 저장형 체크리스트 99개(541항목) · 계산 카드 69개 · 비교 카드 35개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 394 pages (100 screens) · 2027 Taiwan Real Estate Brokerage Salesperson textbook (Traditional Chinese edition) · Ministry of the Interior professional training and examination · 30-hour training + 100 four-choice questions in 120 minutes, 1 point each, 60 to pass, 10 questions from each of ten subjects · certificate valid 4 years, 20-hour renewal · Real Estate Brokerage Act and transaction safety (permit, security deposit, property disclosure, 6% / 1.5 months commission, negotiation deposit vs. offer, escrow) · Civil Code, Land Act, Condominium Act, Consumer Protection Act, Fair Trade Act · Equalization of Land Rights Act 2.0, real-price registration 2.0, house-and-land tax 2.0, land value increment tax, deed tax, house tax 2.0, land tax, gift and inheritance tax · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100, ①–④ 25 each) + 100 rationales (A01–A100) · 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 394 ページ (100 画面) · 2027 台湾・不動産経紀営業員 100画面 正統教材（繁体字中国語版）· 内政部 専門訓練・試験 · 訓練 30 時間＋試験 100 題四択（120 分・1 問 1 点・60 点合格・10 科目各 10 題）· 証明 4 年・更新 20 時間 · 不動産経紀業管理条例と取引安全（許可・営業保証金・不動産説明書・報酬 6%／1.5 か月・あっせん金と要約書・履行保証）· 民法・土地法・集合住宅管理条例・消費者保護法・公正取引法 · 平均地権条例 2.0・実価登録 2.0・房地合一税 2.0・土地増値税・契税・房屋税 2.0・地価税・贈与税と遺産税 · 実戦事例 12 大罠 · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100, ①〜④ 各 25 題)＋詳細解説 100(A01〜A100) · 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 394 頁 (100 畫面) · 2027 不動產經紀營業員 100 畫面完全攻略 正統教材（繁體中文版）· 內政部 不動產經紀營業員專業訓練暨測驗 · 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·每題 1 分·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例與交易安全（經紀業許可·營業保證金·不動產說明書·服務報酬 6%／1.5 個月·斡旋金與要約書·履約保證）· 民法·土地法·公寓大廈管理條例·消費者保護法·公平交易法 · 平均地權條例 2.0·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅·房屋稅 2.0·地價稅·贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100，四選一 ①~④ 各 25 題)＋詳細解析 100(A01–A100) · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "不動產經紀營業員은 전문훈련 30시간 뒤 100문항 4지선다 120분·60점 — 열 과목의 법조문 숫자와 기한, 거래안전, 세금을 도표 305개와 실전 사례 12대 함정, 고빈도 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "The Taiwan Real Estate Brokerage Salesperson exam is 30 hours of training plus 100 four-choice questions in 120 minutes, 60 to pass — a 100-screen textbook that lays out ten subjects of statutes, numbers, transaction safety and taxes with 305 figures, 12 traps, 60 must-knows and 100 mock questions with rationales.",
+    "jp": "不動産経紀営業員は 30 時間の専門訓練と 100 題四択・120 分・60 点合格 — 10 科目の条文数字と期限、取引安全、税を図表 305 点・実戦事例 12 大罠・考前高頻 60 選・実戦模擬 100 題と詳細解説 100 で 100 画面に整理した正統教材。",
+    "cn": "不動產經紀營業員考的是 30 小時專業訓練＋100 題四選一·120 分鐘·60 分合格 — 把十科的法條數字與期限、交易安全、稅費以圖表 305 張、實戰案例 12 大陷阱、考前高頻 60 選、實戰模擬 100 題與詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級網頁閱讀器 約 394 頁 (100 畫面) — 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 不動產經紀業管理條例與交易安全（p5~p18, 14 畫面）— 用語定義·設立許可與營業保證金·經紀人員資格與登錄·義務與懲戒·委託契約·廣告·代銷·不動產說明書·服務報酬 6%／1.5 個月·斡旋金與要約書·定型化契約與履約保證·防制洗錢與個人資料保護",
+     "第二篇 民法·土地法·公寓大廈與消費者保護（p19~p40, 22 畫面）— 民法總則·債編·買賣·租賃·定金與違約金·物權·土地法總則與地籍·土地登記·土地法 34-1 條·優先購買權·97/100 條·公寓大廈管理條例·消費者保護法·公平交易法·土地使用分區與坪數換算",
+     "第三篇 平均地權條例 2.0·實價登錄·不動產稅制（p41~p60, 20 畫面）— 公告地價·平均地權條例 2.0 五大重點·紅單與換約·禁止炒作·私法人購屋許可·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅與印花稅·房屋稅 2.0·地價稅·贈與稅與遺產稅·稅費全圖與計算",
+     "實戰案例 12 大陷阱（p61~p63）· 考前高頻 60 選（p64~p73）· 實戰模擬 100 題（p74~p83）· 詳細解析 100（p84~p88）· 附錄 A~G（p89~p99）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tw-re-agent-zh · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 394 pages (100 screens) — 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Real Estate Brokerage Act and Transaction Safety (p5–p18, 14 screens) — definitions, permit and security deposit, licence and registration, duties and discipline, engagement contract, advertising, pre-sale agency, property disclosure, 6% / 1.5 months commission, negotiation deposit vs. offer, standard contracts and escrow, anti-money laundering and privacy",
+     "Part 2 Civil Code, Land Act, Condominiums and Consumer Protection (p19–p40, 22 screens) — general provisions, obligations, sale, lease, deposits and penalties, property rights, land law and cadastre, land registration, Article 34-1 and 104 pre-emption rights, Articles 97/100, Condominium Act, Consumer Protection Act, Fair Trade Act, zoning and area conversion",
+     "Part 3 Equalization of Land Rights Act 2.0, Real-Price Registration and Real Estate Taxation (p41–p60, 20 screens) — announced land value, five points of the 2.0 amendment, red slips and contract transfers, speculation ban, corporate purchase permit, real-price registration 2.0, house-and-land tax 2.0, land value increment tax, deed and stamp tax, house tax 2.0, land tax, gift and inheritance tax, tax maps and calculations",
+     "12 practical traps (p61–p63) · 60 must-knows (p64–p73) · 100 mock questions (p74–p83) · 100 rationales (p84–p88) · Appendices A–G (p89–p99) · final review (p99)",
+     "Web reader — korenart.kr/read/tw-re-agent-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 394 ページ (100 画面) — 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 実戦事例 12 大罠 · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
+     "第一篇 不動産経紀業管理条例と取引安全（p5〜p18, 14 画面）— 用語定義·設立許可と営業保証金·経紀人員の資格と登録·義務と懲戒·委託契約·広告·代理販売·不動産説明書·報酬 6%／1.5 か月·あっせん金と要約書·定型約款と履行保証·マネーロンダリング防止と個人情報保護",
+     "第二篇 民法·土地法·集合住宅と消費者保護（p19〜p40, 22 画面）— 民法総則·債権·売買·賃貸·手付と違約金·物権·土地法総則と地籍·土地登記·土地法 34-1 条·先買権·97/100 条·集合住宅管理条例·消費者保護法·公正取引法·土地利用区分と坪換算",
+     "第三篇 平均地権条例 2.0·実価登録·不動産税制（p41〜p60, 20 画面）— 公告地価·平均地権条例 2.0 の五大重点·赤単と契約譲渡·投機禁止·法人の住宅購入許可·実価登録 2.0·房地合一税 2.0·土地増値税·契税と印紙税·房屋税 2.0·地価税·贈与税と遺産税·税費全図と計算",
+     "実戦事例 12 大罠（p61〜p63）· 考前高頻 60 選（p64〜p73）· 実戦模擬 100 題（p74〜p83）· 詳細解説 100（p84〜p88）· 付録 A〜G（p89〜p99）· 最終整理（p99）",
+     "ウェブリーダー — korenart.kr/read/tw-re-agent-zh · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 394 頁 (100 畫面) — 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 不動產經紀業管理條例與交易安全（p5~p18, 14 畫面）— 用語定義·設立許可與營業保證金·經紀人員資格與登錄·義務與懲戒·委託契約·廣告·代銷·不動產說明書·服務報酬 6%／1.5 個月·斡旋金與要約書·定型化契約與履約保證·防制洗錢與個人資料保護",
+     "第二篇 民法·土地法·公寓大廈與消費者保護（p19~p40, 22 畫面）— 民法總則·債編·買賣·租賃·定金與違約金·物權·土地法總則與地籍·土地登記·土地法 34-1 條·優先購買權·97/100 條·公寓大廈管理條例·消費者保護法·公平交易法·土地使用分區與坪數換算",
+     "第三篇 平均地權條例 2.0·實價登錄·不動產稅制（p41~p60, 20 畫面）— 公告地價·平均地權條例 2.0 五大重點·紅單與換約·禁止炒作·私法人購屋許可·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅與印花稅·房屋稅 2.0·地價稅·贈與稅與遺產稅·稅費全圖與計算",
+     "實戰案例 12 大陷阱（p61~p63）· 考前高頻 60 選（p64~p73）· 實戰模擬 100 題（p74~p83）· 詳細解析 100（p84~p88）· 附錄 A~G（p89~p99）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tw-re-agent-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 394,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 394 頁）",
+    "en": "Web reader, 100 screens (approx. 394 pages)",
+    "jp": "ウェブリーダー100画面（約394ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 394 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "不動產經紀營業員",
+     "不動產營業員",
+     "대만 부동산 영업원",
+     "부동산경기업관리조례",
+     "평균지권조례 2.0",
+     "실가등록 2.0",
+     "방지합일세 2.0"
+    ],
+    "en": [
+     "Taiwan real estate salesperson",
+     "Real Estate Brokerage Salesperson",
+     "不動產經紀營業員",
+     "real estate regulations",
+     "real-price registration",
+     "house-and-land tax",
+     "land value increment tax"
+    ],
+    "jp": [
+     "不動産経紀営業員",
+     "台湾 不動産 営業員",
+     "不動産経紀業管理条例",
+     "平均地権条例 2.0",
+     "実価登録 2.0",
+     "房地合一税 2.0",
+     "土地増値税"
+    ],
+    "cn": [
+     "不動產經紀營業員",
+     "不動產營業員",
+     "不動產經紀營業員證照",
+     "不動產經紀業管理條例",
+     "平均地權條例 2.0",
+     "實價登錄 2.0",
+     "房地合一稅 2.0",
+     "土地增值稅"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "不動產經紀營業員의 세 편 56화면 법규와 실전 44화면을 100화면에 담고, 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 核心卡 100 張 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題＋詳細解析 100 · 附錄 A~G로 정리했습니다.",
+    "en": "The 56 screens of regulation and 44 screens of practice for the Taiwan Real Estate Brokerage Salesperson exam in 100 screens: 305 figures, 70 tables, 99 saved checklists (541 items), 69 calculation cards, 35 comparison cards, 100 key cards, 12 practical traps, 60 must-knows (C01–C60), 100 mock questions with 100 rationales and Appendices A–G.",
+    "jp": "不動産経紀営業員の法規56画面と実戦44画面を100画面に。図表305点、表70点、保存チェックリスト99個(541項目)、計算カード69枚、比較カード35枚、要点カード100枚、実戦事例12大罠、考前高頻60選(C01〜C60)、実戦模擬100題・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將不動產經紀營業員的三篇 56 畫面法規與 44 畫面實戰收錄於 100 畫面：圖表 305 張、表 70 個、儲存型檢核表 99 盒（541 項）、計算卡 69 張、比較卡 35 張、核心卡 100 張、實戰案例 12 大陷阱、考前高頻 60 選(C01–C60)、實戰模擬 100 題＋詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 不動產經紀營業員(不動產營業員) 전문훈련·시험을 준비하며 不動產經紀業管理條例·민법·토지법·평균지권조례 2.0·실가등록 2.0·부동산 세제를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Real Estate Brokerage Salesperson training and exam who want the brokerage act, Civil Code, Land Act, Equalization of Land Rights Act 2.0, real-price registration and real estate taxation in one 100-screen volume.",
+    "jp": "2027 年の台湾・不動産経紀営業員の専門訓練・試験に向けて、不動産経紀業管理条例・民法・土地法・平均地権条例 2.0・実価登録 2.0・不動産税制を一冊で整理したい受験生。",
+    "cn": "準備 2027 不動產經紀營業員專業訓練暨測驗，想把不動產經紀業管理條例·民法·土地法·平均地權條例 2.0·實價登錄 2.0·不動產稅制一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "不動產經紀營業員 2027",
+     "約 394 頁 (100 畫面)",
+     "圖表 305 張",
+     "實戰案例 12 大陷阱",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Taiwan real estate salesperson 2027",
+     "Approx. 394 pages (100 screens)",
+     "305 figures",
+     "12 practical traps",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "不動産経紀営業員 2027",
+     "約 394 ページ (100 画面)",
+     "図表 305 点",
+     "実戦事例 12 大罠",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "不動產經紀營業員 2027",
+     "約 394 頁 (100 畫面)",
+     "圖表 305 張",
+     "實戰案例 12 大陷阱",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 不動產營業員(不動產經紀營業員) 100화면 완전공략 정식 교재（번체중국어판）| 圖表 305 張 · 實戰案例 12 大陷阱 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Real Estate Brokerage Salesperson 100-Screen Complete Textbook (Traditional Chinese edition) | 305 figures · 12 traps · 100 mock questions",
+    "jp": "2027 台湾・不動産経紀営業員 100画面 完全攻略 正統教材（繁体字中国語版）| 図表 305 点 · 実戦事例 12 大罠 · 実戦模擬 100 題",
+    "cn": "2027 不動產經紀營業員 100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 305 張 · 實戰案例 12 大陷阱 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 394 頁 (100 畫面) · 2027 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例·民法·土地法·公寓大廈管理條例·消費者保護法·公平交易法 · 平均地權條例 2.0·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅·房屋稅 2.0·地價稅·贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 394 pages (100 screens) · Taiwan Real Estate Brokerage Salesperson · Ministry of the Interior 30-hour training + 100 four-choice questions in 120 minutes, 60 to pass, 10 from each of ten subjects · certificate valid 4 years, 20-hour renewal · Real Estate Brokerage Act · Civil Code · Land Act · Condominium Act · Consumer Protection Act · Fair Trade Act · Equalization of Land Rights Act 2.0 · real-price registration 2.0 · house-and-land tax 2.0 · land value increment tax · deed tax · house tax 2.0 · land tax · gift and inheritance tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · Appendices A–G · US$4.99.",
+    "jp": "約 394 ページ (100 画面) · 台湾・不動産経紀営業員 · 内政部 専門訓練 30 時間＋試験 100 題四択（120 分・60 点合格・10 科目各 10 題）· 証明 4 年・更新 20 時間 · 不動産経紀業管理条例・民法・土地法・集合住宅管理条例・消費者保護法・公正取引法 · 平均地権条例 2.0・実価登録 2.0・房地合一税 2.0・土地増値税・契税・房屋税 2.0・地価税・贈与税と遺産税 · 実戦事例 12 大罠 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解説 100 · 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 付録 A〜G · US$4.99.",
+    "cn": "約 394 頁 (100 畫面) · 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例 · 民法 · 土地法 · 公寓大廈管理條例 · 消費者保護法 · 公平交易法 · 平均地權條例 2.0 · 實價登錄 2.0 · 房地合一稅 2.0 · 土地增值稅 · 契稅 · 房屋稅 2.0 · 地價稅 · 贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/tw-re-agent-zh-zh-card.webp",
+    "big_kr": "assets/covers/tw-re-agent-zh-zh.webp",
+    "en": "assets/covers/tw-re-agent-zh-zh-card.webp",
+    "big_en": "assets/covers/tw-re-agent-zh-zh.webp",
+    "jp": "assets/covers/tw-re-agent-zh-zh-card.webp",
+    "big_jp": "assets/covers/tw-re-agent-zh-zh.webp",
+    "cn": "assets/covers/tw-re-agent-zh-zh-card.webp",
+    "big_cn": "assets/covers/tw-re-agent-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "driver-license-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 운전면허 필기시험(1종·2종 보통) 100화면 완전정복 정식 교재 — 도로교통법 용어·면허 제도·교통신호·안전표지 · 통행 방법·교차로·앞지르기·정차·주차 · 속도·고속도로·악천후·친환경·첨단안전 · 음주운전·사고처리·벌점·행정처분 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항과 상세 해설 · 부록 A~G",
+    "en": "2027 Korean Driver’s License Written Exam (Class 1 & Class 2 Regular) 100-Screen Complete Textbook — Road Traffic Act Terms · License System · Traffic Signals & Signs · Traffic Rules, Intersections, Overtaking, Stopping & Parking · Speed, Expressways, Bad Weather, Eco & Advanced Safety · Drunk Driving, Accident Handling, Penalty Points & Administrative Actions · 12 High-Score Confusion & Trap Patterns · 60 Must-Knows · 100 Mock Questions + Detailed Rationales · Appendices A–G",
+    "jp": "2027 韓国・運転免許筆記試験（1種・2種普通）100画面 完全制覇 正規教材 — 道路交通法用語・免許制度・交通信号・安全標識・通行方法・交差点・追い越し・停車・駐車・速度・高速道路・悪天候・環境・先端安全・飲酒運転・事故処理・累積点数・行政処分・高得点12大混同パターン・直前核心60選・実戦模擬100問と詳細解説・付録A〜G（韓国語版）",
+    "cn": "2027 韓國 駕照筆試（1種·2種普通）100 畫面 完全征服 正規教材 — 道路交通法用語·駕照制度·交通信號·安全標誌·通行方法·交叉路口·超車·停車·停靠·速度·高速公路·惡劣天氣·環保·先進安全·酒駕·事故處理·記點·行政處分·高分 12 大混淆陷阱模式·考前核心 60 選·實戰模擬 100 題與詳解·附錄 A~G（韓文版）"
+   },
+   "sub": {
+    "kr": "약 384쪽 (100화면) · 2027 운전면허 필기시험(1종·2종 보통) 100화면 정식 교재 · 도로교통공단 안전운전 통합민원 학과시험 · 40문항 40분·4지선다·문항당 2.5점 · 1종 대형·특수·보통 70점(28문항)／2종 보통·소형·원동기 60점(24문항) 이상 · 응시료 10,000원(원동기 8,000원) · 2026년 3월 9일 개편 문제은행 · 제1편 도로교통법 용어·면허 제도·교통신호·안전표지 · 제2편 통행 방법·교차로·앞지르기·정차·주차·긴급자동차·보행자·차선 · 제3편 속도·고속도로·악천후·친환경·첨단안전·자율주행 · 제4편 음주운전(0.03%·0.08%·0.2%)·사고처리·12대 중과실·벌점·행정처분·범칙금 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100, 4지선다 ①~④ 각 25문항)＋상세 해설 100(A01~A100) · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 384 pages (100 screens) · 2027 Korean Driver’s License Written Exam textbook · Korea Transportation Safety Authority Safe Driving Integrated Service · 40 four-choice questions in 40 minutes, 2.5 points each · Class 1 Large·Special·Regular 70 points (28 questions) / Class 2 Regular·Small·Moped 60 points (24 questions) to pass · fee 10,000 KRW (moped 8,000 KRW) · question bank revised 9 March 2026 · Part 1 Road Traffic Act terms, licence system, signals and signs · Part 2 traffic rules, intersections, overtaking, stopping and parking, emergency vehicles, pedestrians, lanes · Part 3 speed, expressways, bad weather, eco and advanced safety, autonomous driving · Part 4 drunk driving (0.03%·0.08%·0.2%), accident handling, 12 gross negligence acts, penalty points, administrative actions, fines · 12 high-score confusion & trap patterns · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100, ①–④ 25 each) + 100 rationales (A01–A100) · 304 figures · 74 tables · 99 saved checklists (506 items) · 84 calculation cards · 44 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 384 ページ (100 画面) · 2027 韓国・運転免許筆記試験（1種・2種普通）正規教材（韓国語版）· 韓国道路交通公団 安全運転統合民願 学科試験 · 40 問 40 分・四択・1 問 2.5 点 · 1 種普通 70 点(28 問)／2 種普通 60 点(24 問) 以上 · 受験料 10,000 ウォン · 2026 年 3 月 9 日改編問題バンク · 第1編 道路交通法用語・免許制度・交通信号・安全標識 · 第2編 通行方法・交差点・追い越し・停車・駐車 · 第3編 速度・高速道路・悪天候・環境・先端安全 · 第4編 飲酒運転(0.03%·0.08%·0.2%)・事故処理・12 大重過失・累積点数・行政処分・反則金 · 高得点 12 大混同·罠パターン · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100, ①〜④ 各 25 問)＋詳細解説 100(A01〜A100) · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 84 枚 · 比較カード 44 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 384 頁 (100 畫面) · 2027 韓國 駕照筆試（1種·2種普通）正規教材（韓文版）· 韓國道路交通公團 安全駕駛統合民願 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕(0.03%·0.08%·0.2%)·事故處理·12 大重大過失·記點·行政處分·罰款 · 高分 12 大混淆陷阱模式 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100, ①~④ 各 25 題)＋詳細解析 100(A01~A100) · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 要點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "운전면허 학과시험은 40문항 40분·4지선다·문항당 2.5점, 1종 보통 70점·2종 보통 60점 이상 — 거리 5m·10m, 속도 30~120, 감속 20%·50%, 음주 0.03%·0.08%·0.2%, 벌점 40점·누산 121·201·271점을 도표 304개와 12대 혼동·함정 패턴, 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "The Korean driver’s licence written exam is 40 four-choice questions in 40 minutes, 2.5 points each — Class 1 Regular needs 70, Class 2 Regular 60 — a 100-screen textbook that lays out distances 5 m·10 m, speeds 30–120, 20%·50% slowdowns, alcohol 0.03%·0.08%·0.2% and penalty points 40·121·201·271 with 304 figures, 12 trap patterns, 60 must-knows and 100 mock questions with rationales.",
+    "jp": "運転免許の学科試験は 40 問 40 分・四択・1 問 2.5 点、1 種普通 70 点・2 種普通 60 点以上 — 距離 5m·10m、速度 30〜120、減速 20%·50%、飲酒 0.03%·0.08%·0.2%、累積点数 40 点·121·201·271 点を図表 304 点と 12 大混同・罠パターン、直前核心 60 選、実戦模擬 100 問・詳細解説 100 で 100 画面に整理した正規教材。",
+    "cn": "駕照筆試考 40 題 40 分鐘·四選一·每題 2.5 分，1種普通 70 分·2種普通 60 分以上 — 把距離 5m·10m、速度 30~120、減速 20%·50%、酒駕 0.03%·0.08%·0.2%、記點 40 分·累計 121·201·271 分以圖表 304 張、12 大混淆陷阱模式、考前核心 60 選、實戰模擬 100 題與詳解 100 整理成 100 畫面的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 384쪽 (100화면) — 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 핵심 카드 100장 · 전체 목차 100링크 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 제1편 도로교통법 용어·면허·신호·표지(p5~p18, 14화면) — 도로·차도·보도·차·긴급자동차·서행·일시정지·정차·주차, 면허 7종과 응시자격·결격·갱신·적성검사, 교통신호와 신호기, 주의·규제·지시·보조표지와 노면표시",
+     "PART 2 제2편 통행 방법·교차로·앞지르기·정차·주차(p19~p32, 14화면) — 우측통행, 일시정지와 서행, 우회전·좌회전, 신호 없는 교차로 우선순위, 회전교차로·비보호 좌회전·유턴, 앞지르기, 정차·주차 금지 8곳(5m·10m), 긴급자동차 양보, 어린이보호구역·보행자 보호, 차선·진로 변경",
+     "PART 3 제3편 속도·고속도로·악천후·친환경·첨단안전(p33~p44, 12화면) — 제한속도와 안전거리, 고속도로 진입·지정차로·갓길·2차사고 예방, 빗길·눈길·빙판·안개·야간·터널, 차량 점검·응급조치, 경제운전·전기차·수소차, ABS·ESC·ADAS, 자율주행 0~5단계·이륜차·자전거·전동킥보드",
+     "PART 4 제4편 음주운전·사고처리·벌점·행정처분(p45~p56, 12화면) — 0.03%·0.08%·0.2%와 구간별 처분, 재범·측정거부·음주운전 방지장치, 사고 후 조치, 교통사고처리특례법과 12대 중과실, 어린이보호구역 가중처벌, 벌점 제도(40·121·201·271점), 위반별 벌점표, 정지·취소 사유와 결격기간, 범칙금과 과태료",
+     "PART 5 고득점 12대 혼동·함정 패턴(p57~p62) · PART 6 직전 핵심 60선(p63~p72) · PART 7 실전 모의 100문항(p73~p82, ①~④ 각 25문항) · PART 8 상세 해설(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 384 pages (100 screens) — 304 figures · 74 tables · 99 saved checklists (506 items) · 84 calculation cards · 44 comparison cards · 100 key cards · 100-link contents · 12 high-score confusion & trap patterns · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Road Traffic Act terms, licence, signals and signs (p5–p18, 14 screens) — road, roadway, sidewalk, vehicle, emergency vehicle, slow driving, stop, standing, parking; seven licence classes, eligibility, disqualification, renewal and aptitude test; traffic signals and signal heads; warning, regulatory, instruction and supplementary signs and road markings",
+     "Part 2 Traffic rules, intersections, overtaking, stopping and parking (p19–p32, 14 screens) — keep right, stop and slow, right and left turns, priority at unsignalised intersections, roundabouts, unprotected left turns, U-turns, overtaking, eight no-stopping/no-parking places (5 m·10 m), yielding to emergency vehicles, school zones and pedestrians, lane and course changes",
+     "Part 3 Speed, expressways, bad weather, eco and advanced safety (p33–p44, 12 screens) — speed limits and safe distance, expressway entry, designated lanes, shoulder, secondary accident prevention; rain, snow, ice, fog, night, tunnels; vehicle checks and emergency response; eco-driving, EVs and hydrogen cars; ABS, ESC, ADAS; autonomous driving levels 0–5, motorcycles, bicycles and e-scooters",
+     "Part 4 Drunk driving, accident handling, penalty points and administrative actions (p45–p56, 12 screens) — 0.03%·0.08%·0.2% and penalties by range, repeat offences, refusing a test, alcohol ignition interlock; actions after an accident; Traffic Accident Handling Special Act and 12 gross negligence acts; school-zone aggravated punishment; penalty point system (40·121·201·271), violation tables, suspension and revocation, disqualification periods, fines",
+     "Part 5 12 high-score confusion & trap patterns (p57–p62) · Part 6 60 must-knows (p63–p72) · Part 7 100 mock questions (p73–p82, ①–④ 25 each) · Part 8 detailed rationales (p83–p87) · Appendices A–G (p88–p97) · final review (p98–p99)"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 384 ページ (100 画面) — 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 84 枚 · 比較カード 44 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 高得点 12 大混同・罠パターン · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
+     "PART 1 第1編 道路交通法用語・免許・信号・標識（p5〜p18, 14 画面）— 道路・車道・歩道・車両・緊急自動車・徐行・一時停止・停車・駐車、免許 7 種と受験資格・欠格・更新・適性検査、交通信号と信号機、警戒・規制・指示・補助標識と路面標示",
+     "PART 2 第2編 通行方法・交差点・追い越し・停車・駐車（p19〜p32, 14 画面）— 右側通行、一時停止と徐行、右左折、信号のない交差点の優先順位、ラウンドアバウト・保護なし左折・U ターン、追い越し、駐停車禁止 8 か所（5m·10m）、緊急自動車の譲り合い、スクールゾーン・歩行者保護、車線変更",
+     "PART 3 第3編 速度・高速道路・悪天候・環境・先端安全（p33〜p44, 12 画面）— 制限速度と車間距離、高速道路の進入・指定車線・路肩・二次事故防止、雨天・雪道・凍結・霧・夜間・トンネル、車両点検・応急処置、エコドライブ・電気自動車・水素車、ABS・ESC・ADAS、自動運転 0〜5 段階・二輪車・自転車・電動キックボード",
+     "PART 4 第4編 飲酒運転・事故処理・累積点数・行政処分（p45〜p56, 12 画面）— 0.03%·0.08%·0.2% と区分別処分、再犯・測定拒否・飲酒運転防止装置、事故後の措置、交通事故処理特例法と 12 大重過失、スクールゾーン加重処罰、累積点数制度（40·121·201·271 点）、違反別点数表、停止・取消事由と欠格期間、反則金と過料",
+     "PART 5 高得点 12 大混同・罠パターン(p57〜p62) · PART 6 直前核心 60 選(p63〜p72) · PART 7 実戦模擬 100 問(p73〜p82, ①〜④ 各 25 問) · PART 8 詳細解説(p83〜p87) · 付録 A〜G(p88〜p97) · 最終点検・整理(p98〜p99)"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 384 頁 (100 畫面) — 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 要點卡 100 張 · 完整目錄 100 連結 · 高分 12 大混淆陷阱模式 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳細解析 100(A01~A100) · 附錄 A~G",
+     "PART 1 第1篇 道路交通法用語·駕照·信號·標誌（p5~p18, 14 畫面）— 道路·車道·人行道·車輛·緊急車輛·徐行·暫停·停車·停靠，駕照 7 種與報考資格·欠格·換照·適性檢查，交通信號與信號機，警告·管制·指示·輔助標誌與路面標線",
+     "PART 2 第2篇 通行方法·交叉路口·超車·停車·停靠（p19~p32, 14 畫面）— 右側通行、暫停與徐行、右轉左轉、無信號交叉路口優先順序、圓環·無保護左轉·迴轉、超車、禁止停車 8 處（5m·10m）、禮讓緊急車輛、兒童保護區·行人保護、變換車道",
+     "PART 3 第3篇 速度·高速公路·惡劣天氣·環保·先進安全（p33~p44, 12 畫面）— 限速與安全距離、高速公路進入·指定車道·路肩·二次事故預防、雨天·雪地·結冰·霧·夜間·隧道、車輛檢查·應急處置、環保駕駛·電動車·氫能車、ABS·ESC·ADAS、自動駕駛 0~5 階段·機車·自行車·電動滑板車",
+     "PART 4 第4篇 酒駕·事故處理·記點·行政處分（p45~p56, 12 畫面）— 0.03%·0.08%·0.2% 與區間處分、再犯·拒絕測量·酒駕防制裝置、事故後處置、交通事故處理特例法與 12 大重大過失、兒童保護區加重處罰、記點制度（40·121·201·271 分）、違規記點表、停止·註銷事由與欠格期間、罰款與過怠金",
+     "PART 5 高分 12 大混淆陷阱模式(p57~p62) · PART 6 考前核心 60 選(p63~p72) · PART 7 實戰模擬 100 題(p73~p82, ①~④ 各 25 題) · PART 8 詳細解析(p83~p87) · 附錄 A~G(p88~p97) · 最終點檢·整理(p98~p99)"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 384,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 384쪽)",
+    "en": "Web reader, 100 screens (approx. 384 pages)",
+    "jp": "ウェブリーダー100画面（約384ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 384 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "운전면허",
+     "운전면허 필기시험",
+     "학과시험",
+     "1종 보통",
+     "2종 보통",
+     "도로교통공단",
+     "도로교통법",
+     "교통신호",
+     "안전표지",
+     "음주운전",
+     "벌점"
+    ],
+    "en": [
+     "Korean driver license",
+     "driver licence written exam",
+     "Road Traffic Act Korea",
+     "traffic signals",
+     "safety signs",
+     "drunk driving",
+     "penalty points"
+    ],
+    "jp": [
+     "韓国 運転免許",
+     "運転免許 筆記試験",
+     "学科試験",
+     "道路交通法",
+     "交通信号",
+     "安全標識",
+     "飲酒運転",
+     "累積点数"
+    ],
+    "cn": [
+     "韓國駕照",
+     "駕照筆試",
+     "學科考試",
+     "道路交通法",
+     "交通信號",
+     "安全標誌",
+     "酒駕",
+     "記點"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "운전면허 학과시험의 전 범위(제1편 14＋제2편 14＋제3편 12＋제4편 12화면)를 100화면에 담고, 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 핵심 카드 100장 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The full Korean driver’s licence written syllabus in 100 screens: 304 figures, 74 tables, 99 saved checklists (506 items), 84 calculation cards, 44 comparison cards, 100 key cards, 12 confusion & trap patterns, 60 must-knows (C01–C60), 100 mock questions with 100 rationales, and Appendices A–G.",
+    "jp": "韓国・運転免許学科試験の全範囲（第1編 14＋第2編 14＋第3編 12＋第4編 12 画面）を 100 画面に。図表 304 点、表 74 点、保存チェックリスト 99 個(506 項目)、計算カード 84 枚、比較カード 44 枚、要点カード 100 枚、高得点 12 大混同・罠パターン、直前核心 60 選(C01〜C60)、実戦模擬 100 問・詳細解説 100、付録 A〜G で整理しました。",
+    "cn": "將駕照學科考試的全部範圍（第1篇 14＋第2篇 14＋第3篇 12＋第4篇 12 畫面）收錄於 100 畫面：圖表 304 張、表 74 個、儲存型檢核表 99 個(506 項)、計算卡 84 張、比較卡 44 張、要點卡 100 張、高分 12 大混淆陷阱模式、考前核心 60 選(C01~C60)、實戰模擬 100 題·詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 운전면허 필기시험(1종·2종 보통)을 준비하며 도로교통법 용어·면허 제도·신호·표지·통행 방법·정차·주차·속도·음주운전·벌점을 도표와 직전 핵심 60선·실전 모의 100문항으로 한 권에 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Korean driver’s licence written exam who want traffic law terms, licence rules, signals, traffic rules, speed limits, drunk driving and penalty points in one 100-screen volume with 100 mock questions and 60 must-knows.",
+    "jp": "2027 年の韓国・運転免許筆記試験（1種・2種普通）に向けて、道路交通法用語・免許制度・信号・標識・通行方法・停車・駐車・速度・飲酒運転・累積点数を図表と直前核心 60 選・実戦模擬 100 問で一冊に整理したい受験生。",
+    "cn": "準備 2027 韓國駕照筆試（1種·2種普通），想把道路交通法用語·駕照制度·信號·標誌·通行方法·停車·停靠·速度·酒駕·記點以示意圖表與考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "운전면허 필기 2027",
+     "약 384쪽 (100화면)",
+     "도표 304개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean driver license 2027",
+     "Approx. 384 pages (100 screens)",
+     "304 figures",
+     "60 must-knows",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "運転免許 筆記 2027",
+     "約 384 ページ (100 画面)",
+     "図表 304 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "駕照筆試 2027",
+     "約 384 頁 (100 畫面)",
+     "圖表 304 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 운전면허 필기시험(1종·2종 보통) 100화면 완전정복 정식 교재 | 100화면 · 도표 304개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Korean Driver’s License Written Exam 100-Screen Complete Textbook | 304 figures · 60 must-knows · 100 mock questions",
+    "jp": "2027 韓国・運転免許筆記試験（1種・2種普通）100画面 完全制覇 正規教材 | 図表 304 点 · 直前核心 60 選 · 実戦模擬 100 問",
+    "cn": "2027 韓國駕照筆試（1種·2種普通）100 畫面 完全征服 正規教材 | 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 384쪽 (100화면) · 2027 운전면허 필기시험(1종·2종 보통) · 도로교통공단 안전운전 통합민원 학과시험 · 40문항 40분·4지선다·문항당 2.5점 · 1종 보통 70점(28문항)／2종 보통 60점(24문항) 이상 · 응시료 10,000원 · 2026년 3월 9일 개편 문제은행 · 제1편 도로교통법 용어·면허 제도·교통신호·안전표지 · 제2편 통행 방법·교차로·앞지르기·정차·주차 · 제3편 속도·고속도로·악천후·친환경·첨단안전 · 제4편 음주운전·사고처리·벌점·행정처분 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 부록 A~G · ₩4,900.",
+    "en": "Approx. 384 pages (100 screens) · 2027 Korean driver’s licence written exam · Korea Transportation Safety Authority · 40 four-choice questions in 40 minutes, 2.5 points each · Class 1 Regular 70 (28 questions) / Class 2 Regular 60 (24 questions) to pass · fee 10,000 KRW · question bank revised 9 March 2026 · Part 1 Road Traffic Act terms, licence system, signals and signs · Part 2 traffic rules, intersections, overtaking, stopping and parking · Part 3 speed, expressways, bad weather, eco and advanced safety · Part 4 drunk driving, accident handling, penalty points and administrative actions · 12 confusion & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 84 calculation cards · 44 comparison cards · Appendices A–G · ₩4,900.",
+    "jp": "約 384 ページ (100 画面) · 2027 韓国・運転免許筆記試験（1種・2種普通）· 韓国道路交通公団 学科試験 · 40 問 40 分・四択・1 問 2.5 点 · 1 種普通 70 点(28 問)／2 種普通 60 点(24 問) 以上 · 受験料 10,000 ウォン · 2026 年 3 月 9 日改編問題バンク · 第1編 道路交通法用語・免許制度・交通信号・安全標識 · 第2編 通行方法・交差点・追い越し・停車・駐車 · 第3編 速度・高速道路・悪天候・環境・先端安全 · 第4編 飲酒運転・事故処理・累積点数・行政処分 · 高得点 12 大混同・罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 84 枚 · 比較カード 44 枚 · 付録 A〜G · ₩4,900.",
+    "cn": "約 384 頁 (100 畫面) · 2027 韓國駕照筆試（1種·2種普通）· 韓國道路交通公團 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕·事故處理·記點·行政處分 · 高分 12 大混淆陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/driver-license-kr-ko-card.webp",
+    "big_kr": "assets/covers/driver-license-kr-ko.webp",
+    "en": "assets/covers/driver-license-kr-ko-card.webp",
+    "big_en": "assets/covers/driver-license-kr-ko.webp",
+    "jp": "assets/covers/driver-license-kr-ko-card.webp",
+    "big_jp": "assets/covers/driver-license-kr-ko.webp",
+    "cn": "assets/covers/driver-license-kr-ko-card.webp",
+    "big_cn": "assets/covers/driver-license-kr-ko.webp"
    },
    "previews": {
     "kr": [],

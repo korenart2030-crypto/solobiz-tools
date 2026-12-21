@@ -2735,6 +2735,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "tw-re-agent-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "driver-license-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -5064,6 +5082,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/fp3-jp.html",
    "price": "¥490",
+   "in_store": true
+  },
+  "tw-re-agent-zh": {
+   "slug": "tw-re-agent-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/tw-re-agent-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "driver-license-kr": {
+   "slug": "driver-license-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/driver-license-kr.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }
