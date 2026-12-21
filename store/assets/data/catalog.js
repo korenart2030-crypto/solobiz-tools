@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 292종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 294종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 292종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 294종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 292종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 294종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "292 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "294 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 292 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 294 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (292 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (294 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全292点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全294点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体292点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体294点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体292点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体294点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 292 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 294 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 292 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 294 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 292 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 294 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -30722,6 +30722,446 @@ window.STORE = {
     "big_jp": "assets/covers/comptia-aplus-en-en.webp",
     "cn": "assets/covers/comptia-aplus-en-en-card.webp",
     "big_cn": "assets/covers/comptia-aplus-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-job-counselor-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 직업상담사 2급 필기·실기 완전정복 정식 교재 — 직업상담학·직업심리학·직업정보론·노동시장론·노동관계법규·실기 주관식 서술형 12대 핵심 유형·직전 핵심 60선·실전 모의 100문항·부록 A~G",
+    "en": "2027 Job Counselor Level 2 Written & Practical Complete Mastery 100-Screen Textbook (Korean edition) — Vocational Counseling·Vocational Psychology·Job Information·Labor Market·Labor Relations Law·12 Practical Essay Types·60 Must-Knows·100 Practice Questions",
+    "jp": "2027 職業相談士2級 筆記・実技 完全攻略 100画面 正統教材（韓国語版）— 職業相談学・職業心理学・職業情報論・労働市場論・労働関係法規・実技主観式12類型・直前核心60選・実戦模擬100問・付録A〜G",
+    "cn": "2027 職業諮詢士2級 筆試·實技 完全攻略 100 畫面 正統教材（韓文版）— 職業諮詢學·職業心理學·職業資訊論·勞動市場論·勞動關係法規·實技主觀式12大類型·考前核心60選·實戰模擬100題·附錄A~G"
+   },
+   "sub": {
+    "kr": "약 346쪽 (100화면) · 2027 직업상담사 2급 필기·실기 100화면 정식 교재 · 필기 5과목 100문항·150분(과목당 20문항·4지 택일형·과락 40점＋평균 60점) · 실기 직업상담 실무 필답형 150분·60점 이상 · 직업상담학·직업심리학·직업정보론·노동시장론·노동관계법규 · 실기 주관식 서술형 12대 핵심 유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 47개 · 비교 카드 30개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 346 pages (100 screens) · 2027 Job Counselor Level 2 textbook (Korean edition) · Written: 5 subjects, 100 questions in 150 minutes (20 per subject, 4-choice, 40+ per subject and 60+ average) · Practical: 150-minute written essay exam, pass 60/100 · Vocational Counseling·Vocational Psychology·Job Information·Labor Market·Labor Relations Law · 12 practical essay types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 304 figures · 72 tables · 99 saved checklists (506 items) · 47 calculation cards · 30 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 346 ページ (100 画面) · 2027 職業相談士2級 正統教材（韓国語版）· 筆記5科目100問・150分（科目別20問·4択·科目別40点＋平均60点）· 実技 筆記式150分·60点以上 · 職業相談学·職業心理学·職業情報論·労働市場論·労働関係法規 · 実技主観式12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード47枚 · 比較カード30枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 正統教材（韓文版）· 筆試5科目100題·150分（每科20題·4選1·每科40分＋平均60分）· 實技 筆答式150分·60分以上 · 職業諮詢學·職業心理學·職業資訊論·勞動市場論·勞動關係法規 · 實技主觀式12大類型 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)＋詳解100(A01~A100) · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡47張 · 比較卡30張 · 核心卡100張 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "직업상담사 2급은 필기 5과목 100문항·150분(과락 40점＋평균 60점)과 실기 필답형 150분·60점이며 2025년 합격률은 필기 56.9%·실기 31.2% — 도표 304개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Job Counselor Level 2 is 5 written subjects (100 questions in 150 minutes, 40 per subject plus a 60 average) and a 150-minute written essay exam passing at 60; in 2025 the pass rates were 56.9% written and 31.2% practical — a 100-screen textbook with 304 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "職業相談士2級は筆記5科目100問・150分（科目別40点＋平均60点）と実技筆記式150分·60点、2025年の合格率は筆記56.9%·実技31.2% — 図解304点、直前核心60選、実戦模擬100問・詳細解説100で100画面に整理した正統教材。",
+    "cn": "職業諮詢士2級為筆試5科100題·150分（每科40分＋平均60分）與實技筆答式150分·60分，2025年合格率為筆試56.9%·實技31.2% — 以圖解304張、考前核心60選、實戰模擬100題＋詳解100整理成100畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 346쪽 (100화면) — 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 47개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 직업상담학(p5~p17) · PART 2 직업심리학(p18~p30) · PART 3 직업정보론(p31~p41) · PART 4 노동시장론(p42~p51) · PART 5 노동관계법규(p52~p63)",
+     "PART 6 실기 주관식 서술형 12대 핵심 유형(p64~p68, 출제기준 12개 주요항목·54개 세부항목·모의 12문제) · PART 7 직전 핵심 60선(C01~C60, p69~p78)",
+     "PART 8 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④ 각 25문항, 10도메인×10문항) · PART 9 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98: 법률 기한·벌칙 50·학자별 이론 40·비교 카드 20·빈출 함정 50·16주 플랜·실기 키워드 60) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/cert-job-counselor-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 346 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 47 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Vocational Counseling (p5–p17) · PART 2 Vocational Psychology (p18–p30) · PART 3 Job Information (p31–p41) · PART 4 Labor Market (p42–p51) · PART 5 Labor Relations Law (p52–p63)",
+     "PART 6 Practical Essay — 12 core types (p64–p68, 12 major items and 54 sub-items, 12 mock questions) · PART 7 60 Must-Knows (C01–C60, p69–p78)",
+     "PART 8 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · PART 9 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/cert-job-counselor-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 346 ページ (100 画面) — 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード47枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 直前核心60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録A〜G",
+     "PART 1 職業相談学（p5〜p17）· PART 2 職業心理学（p18〜p30）· PART 3 職業情報論（p31〜p41）· PART 4 労働市場論（p42〜p51）· PART 5 労働関係法規（p52〜p63）",
+     "PART 6 実技主観式12大核心類型（p64〜p68）· PART 7 直前核心60選（C01〜C60, p69〜p78）",
+     "PART 8 実戦模擬100問（Q01〜Q100, p79〜p88, 4択①〜④ 各25問）· PART 9 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p98）· 最終整理（p99）",
+     "ウェブリーダー — korenart.kr/read/cert-job-counselor-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 346 頁 (100 畫面) — 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡47張 · 比較卡30張 · 核心卡100張 · 完整目錄100連結 · 考前核心60選(C01~C60) · 實戰模擬100題·詳解100 · 附錄A~G",
+     "PART 1 職業諮詢學（p5~p17）· PART 2 職業心理學（p18~p30）· PART 3 職業資訊論（p31~p41）· PART 4 勞動市場論（p42~p51）· PART 5 勞動關係法規（p52~p63）",
+     "PART 6 實技主觀式12大核心類型（p64~p68）· PART 7 考前核心60選（C01~C60, p69~p78）",
+     "PART 8 實戰模擬100題（Q01~Q100, p79~p88, 4選1 ①~④ 各25題）· PART 9 詳解100（A01~A100, p89~p93）· 附錄A~G（p94~p98）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/cert-job-counselor-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 346,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 346쪽)",
+    "en": "Web reader, 100 screens (approx. 346 pages)",
+    "jp": "ウェブリーダー100画面（約346ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 346 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "직업상담사 2급",
+     "직업상담사",
+     "직업상담사 2급 필기",
+     "직업상담사 2급 실기",
+     "직업상담학",
+     "직업심리학",
+     "직업정보론",
+     "노동시장론",
+     "노동관계법규",
+     "실기 필답형",
+     "직업상담 실무"
+    ],
+    "en": [
+     "Job Counselor Level 2",
+     "Korean vocational counselor",
+     "직업상담사 2급",
+     "Vocational Counseling"
+    ],
+    "jp": [
+     "職業相談士2級",
+     "韓国 職業相談士",
+     "직업상담사 2급"
+    ],
+    "cn": [
+     "職業諮詢士2級",
+     "韓國 職業諮詢士",
+     "직업상담사 2급"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 직업상담사 2급 필기 5과목과 실기 12유형을 100화면에 담고, 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 47개 · 비교 카드 30개 · 핵심 카드 100장 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All five written subjects and 12 practical essay types of the 2027 Job Counselor Level 2 exam in 100 screens: 304 figures, 72 tables, 99 saved checklists (506 items), 47 calculation cards, 30 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 職業相談士2級の筆記5科目と実技12類型を100画面に。図解304点、表72点、保存チェックリスト99個（506項目）、計算カード47枚、比較カード30枚、要点カード100枚、直前核心60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 職業諮詢士2級 筆試5科與實技12大類型收錄於 100 畫面：圖解 304 張、表 72 個、儲存型檢核表 99 個（506 項）、計算卡 47 張、比較卡 30 張、核心卡 100 張、考前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 직업상담사 2급 필기·실기를 준비하며 5과목을 한 권으로 정리하고, 실기 주관식 12유형과 직전 핵심 60선·실전 모의 100문항·상세 해설 100으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Job Counselor Level 2 written and practical exams who want all five subjects in one volume, finished with 12 practical essay types, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "2027 職業相談士2級の筆記・実技に向けて5科目を一冊で整理し、実技主観式12類型と直前核心60選・実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年職業諮詢士2級筆試與實技，想以一冊整理5科，並以實技主觀式12大類型與考前核心60選、實戰模擬100題·詳解100總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "직업상담사 2급 2027",
+     "약 346쪽 (100화면)",
+     "도표 304개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Job Counselor Level 2 2027",
+     "Approx. 346 pages (100 screens)",
+     "304 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "職業相談士2級 2027",
+     "約 346 ページ (100 画面)",
+     "図解 304 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "職業諮詢士2級 2027",
+     "約 346 頁 (100 畫面)",
+     "圖解 304 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 직업상담사 2급 필기·실기 완전정복 정식 교재 | 100화면 · 도표 304개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Job Counselor Level 2 Written & Practical Complete Mastery 100-Screen Textbook (Korean edition)",
+    "jp": "2027 職業相談士2級 筆記・実技 完全攻略 100画面 正統教材（韓国語版）| 100画面 · 図解 304点 · 実戦模擬 100問",
+    "cn": "2027 職業諮詢士2級 筆試·實技 完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 346쪽 (100화면) · 2027 직업상담사 2급 · 필기 5과목 100문항·150분(과락 40점＋평균 60점) · 실기 필답형 150분·60점 이상 · 직업상담학·직업심리학·직업정보론·노동시장론·노동관계법규 · 실기 주관식 서술형 12대 핵심 유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 346 pages (100 screens) · 2027 Job Counselor Level 2 · 5 written subjects, 100 questions in 150 minutes · 150-minute practical essay exam · 12 practical essay types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
+    "jp": "約 346 ページ (100 画面) · 2027 職業相談士2級 · 筆記5科目100問·150分 · 実技筆記式150分·60点以上 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
+    "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 · 筆試5科100題·150分 · 實技筆答式150分·60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-job-counselor-kr-ko-card.webp",
+    "big_kr": "assets/covers/cert-job-counselor-kr-ko.webp",
+    "en": "assets/covers/cert-job-counselor-kr-ko-card.webp",
+    "big_en": "assets/covers/cert-job-counselor-kr-ko.webp",
+    "jp": "assets/covers/cert-job-counselor-kr-ko-card.webp",
+    "big_jp": "assets/covers/cert-job-counselor-kr-ko.webp",
+    "cn": "assets/covers/cert-job-counselor-kr-ko-card.webp",
+    "big_cn": "assets/covers/cert-job-counselor-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "shoken-gaimuin-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 일본 증권외무원 1종·2종 완전공략 정식 교재 (일본어판)",
+    "en": "2027 Japan Securities Sales Representative Class 1 & 2 Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 証券外務員一種・二種 完全攻略 正統教材 — 法令・諸規則・商品業務・経済金融財政・財務諸表と企業分析・証券税制・新NISA・一種固有科目・計算12類型・直前重要数字・条文60選・実戦模擬100問・付録A〜G",
+    "cn": "2027 日本 證券外務員 一種·二種 完全攻略 正統教材（日文版）"
+   },
+   "sub": {
+    "kr": "약 142쪽 (100화면) · 2027 証券外務員一種・二種 完全攻略 正統教材 · 一種 100문항·160분·440점 만점(7할 308점) · 二種 70문항·120분·300점 만점(7할 210점) · 法令・諸規則·商品業務·経済・金融・財政の常識·財務諸表と企業分析·証券税制・新NISA·一種固有科目(信用取引·先物·オプション·特定店頭デリバティブ) · 計算・複合問題12類型 · 直前重要数字・条文60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解304点 · 表97点 · 保存チェックリスト100箱(522항목) · 計算カード37枚 · 比較カード20枚 · 要点カード100点 · 付録A〜G",
+    "en": "Approx. 142 pages (100 screens) · 2027 Japan Securities Sales Representative Class 1 & 2 textbook (Japanese edition) · Class 1: 100 questions in 160 minutes, 440 points (70% = 308) · Class 2: 70 questions in 120 minutes, 300 points (70% = 210) · Laws and regulations · Products · Economy, finance and public finance · Financial statements and analysis · Securities taxation and new NISA · Class 1 topics (margin trading, futures, options, OTC derivatives) · 12 calculation types · 60 must-know numbers and provisions (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 304 figures · 97 tables · 100 saved checklists (522 items) · 37 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 142 ページ (100 画面) · 2027 証券外務員一種・二種 完全攻略 正統教材 · 一種 100問・160分・440点満点（7割308点）· 二種 70問・120分・300点満点（7割210点）· 法令・諸規則・商品業務・経済・金融・財政の常識・財務諸表と企業分析・証券税制・新NISA・一種固有科目（信用取引・先物・オプション・特定店頭デリバティブ）· 計算・複合問題12類型 · 直前重要数字・条文60選（C01〜C60）· 実戦模擬100問＋詳細解説100（Q01〜Q100・A01〜A100）· 図解 304点 · 表 97点 · 保存チェックリスト 100箱（522項目）· 計算カード 37枚 · 比較カード 20枚 · 要点カード 100点 · 付録 A〜G",
+    "cn": "約 142 頁 (100 畫面) · 2027 日本 證券外務員 一種·二種 正統教材（日文版）· 一種 100 題·160 分·440 分滿分（7成 308 分）· 二種 70 題·120 分·300 分滿分（7成 210 分）· 法令·諸規則·商品業務·經濟金融財政·財務報表與企業分析·證券稅制·新NISA·一種固有科目 · 計算·複合問題 12 類型 · 考前重要數字·條文 60 選(C01~C60) · 實戰模擬 100 題＋詳解 100 · 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 計算卡 37 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "증권외무원 1종은 100문항·160분·440점 만점의 7할(308점), 2종은 70문항·120분·300점 만점의 7할(210점) — 도해 304점과 직전 중요 숫자·조문 60선, 실전 모의 100문·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Securities Sales Representative Class 1 is 100 questions in 160 minutes, 440 points with a 70% pass (308), and Class 2 is 70 questions in 120 minutes, 300 points with a 70% pass (210) — a 100-screen textbook with 304 figures, 60 must-know numbers and provisions, and 100 practice questions with 100 rationales.",
+    "jp": "証券外務員一種は100問・160分・440点満点の7割（308点）、二種は70問・120分・300点満点の7割（210点）— 図解304点と直前重要数字・条文60選、実戦模擬100問・詳細解説100で100画面に整理した正統教材。",
+    "cn": "證券外務員一種為 100 題·160 分·440 分滿分的 7 成（308 分），二種為 70 題·120 分·300 分滿分的 7 成（210 分）— 以圖解 304 張、考前重要數字·條文 60 選、實戰模擬 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정규 교재급 웹 리더 약 142쪽 (100화면) — 図解 304点 · 表 97点 · 保存チェックリスト 100箱（522項目）· 計算カード 37枚 · 比較カード 20枚 · 要点カード 100点 · 전체 목차 100링크 · 直前重要数字・条文60選（C01〜C60）· 実戦模擬100問（Q01〜Q100、4択①〜④ 정답 각 25문）· 詳細解説（A01〜A100）· 付録 A〜G",
+     "PART 1 法令・諸規則(p5〜p22) · PART 2 商品業務(p23〜p36) · PART 3 経済・金融・財政の常識(p37〜p43) · PART 4 財務諸表と企業分析(p44〜p50) · PART 5 証券税制・新NISA(p51〜p55)",
+     "PART 6 一種固有科目(p56〜p64: 信用取引·先物取引·オプション取引·特定店頭デリバティブ取引) · PART 7 計算・複合問題 12類型(p65〜p68)",
+     "PART 8 直前重要数字・条文60選(C01〜C60, p69〜p78) · PART 9 実戦模擬100問(Q01〜Q100, p79〜p88: 法令・諸規則20·商品業務20·関連科目30·一種固有20·総合10) · PART 10 詳細解説100(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 総復習と次の一歩(p99)",
+     "ウェブリーダー — korenart.kr/read/shoken-gaimuin-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 142 pages (100 screens) — 304 SVG figures · 97 tables · 100 saved checklists (522 items) · 37 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 must-know numbers and provisions (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Laws and Regulations (p5–p22) · PART 2 Products (p23–p36) · PART 3 Economy, Finance and Public Finance (p37–p43) · PART 4 Financial Statements and Analysis (p44–p50) · PART 5 Securities Taxation and New NISA (p51–p55)",
+     "PART 6 Class 1 Topics (p56–p64: margin trading, futures, options, OTC derivatives) · PART 7 Calculation and Combined Questions — 12 types (p65–p68)",
+     "PART 8 60 Must-Know Numbers and Provisions (C01–C60, p69–p78) · PART 9 100 Practice Questions (Q01–Q100, p79–p88) · PART 10 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/shoken-gaimuin-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 142 ページ (100 画面) — 図解 304点 · 表 97点 · 保存チェックリスト 100箱（522項目）· 計算カード 37枚 · 比較カード 20枚 · 要点カード 100点 · 全体目次 100リンク · 直前重要数字・条文60選（C01〜C60）· 実戦模擬100問（Q01〜Q100、4択①〜④ 正解各25問）· 詳細解説（A01〜A100）· 付録 A〜G",
+     "PART 1 法令・諸規則（p5〜p22）· PART 2 商品業務（p23〜p36）· PART 3 経済・金融・財政の常識（p37〜p43）· PART 4 財務諸表と企業分析（p44〜p50）· PART 5 証券税制・新NISA（p51〜p55）",
+     "PART 6 一種固有科目（p56〜p64：信用取引・先物取引・オプション取引・特定店頭デリバティブ取引）· PART 7 計算・複合問題 12類型（p65〜p68）",
+     "PART 8 直前重要数字・条文60選（C01〜C60, p69〜p78）· PART 9 実戦模擬100問（Q01〜Q100, p79〜p88：法令・諸規則20·商品業務20·関連科目30·一種固有20·総合10）· PART 10 詳細解説100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p98）· 総復習と次の一歩（p99）",
+     "ウェブリーダー — korenart.kr/read/shoken-gaimuin-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 142 頁 (100 畫面) — 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 計算卡 37 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前重要數字·條文 60 選（C01~C60）· 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 法令·諸規則（p5~p22）· PART 2 商品業務（p23~p36）· PART 3 經濟·金融·財政常識（p37~p43）· PART 4 財務報表與企業分析（p44~p50）· PART 5 證券稅制·新NISA（p51~p55）",
+     "PART 6 一種固有科目（p56~p64：信用交易·期貨·選擇權·店頭衍生性商品）· PART 7 計算·複合問題 12 類型（p65~p68）",
+     "PART 8 考前重要數字·條文 60 選（C01~C60, p69~p78）· PART 9 實戰模擬 100 題（Q01~Q100, p79~p88）· PART 10 詳解 100（A01~A100, p89~p93）· 附錄 A~G（p94~p98）· 總複習與下一步（p99）",
+     "網頁閱讀器 — korenart.kr/read/shoken-gaimuin-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 142,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 142쪽)",
+    "en": "Web reader, 100 screens (approx. 142 pages)",
+    "jp": "ウェブリーダー100画面（約142ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 142 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "증권외무원",
+     "증권외무원 1종",
+     "증권외무원 2종",
+     "일본 증권외무원",
+     "証券外務員",
+     "금융상품거래법",
+     "신NISA"
+    ],
+    "en": [
+     "Securities Sales Representative",
+     "Japan securities exam",
+     "証券外務員",
+     "JSDA",
+     "Class 1",
+     "Class 2"
+    ],
+    "jp": [
+     "証券外務員",
+     "証券外務員一種",
+     "証券外務員二種",
+     "証券外務員試験",
+     "一種・二種",
+     "新NISA",
+     "信用取引",
+     "オプション取引"
+    ],
+    "cn": [
+     "證券外務員",
+     "日本 證券外務員",
+     "証券外務員",
+     "一種·二種"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 証券外務員一種・二種 시험의 전 과목을 100화면에 담고, 図解 304点 · 表 97点 · 保存チェックリスト 100箱(522항목) · 計算カード 37枚 · 比較カード 20枚 · 要点カード 100点 · 直前重要数字・条文60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録 A〜G로 정리했습니다.",
+    "en": "The whole 2027 Japan Securities Sales Representative Class 1 and Class 2 syllabus in 100 screens: 304 figures, 97 tables, 100 saved checklists (522 items), 37 calculation cards, 20 comparison cards, 100 key cards, 60 must-know numbers and provisions (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 証券外務員一種・二種試験の全科目を100画面に。図解304点、表97点、保存チェックリスト100箱（522項目）、計算カード37枚、比較カード20枚、要点カード100点、直前重要数字・条文60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 證券外務員一種·二種考試全科目收錄於 100 畫面：圖解 304 張、表 97 個、儲存型檢核表 100 盒（522 項）、計算卡 37 張、比較卡 20 張、核心卡 100 張、考前重要數字·條文 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 일본 증권외무원 1종·2종 시험을 준비하며 법령·상품·경제·재무·세제·1종 고유과목을 한 권으로 정리하고, 직전 중요 숫자·조문 60선과 실전 모의 100문·상세 해설 100으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Japan Securities Sales Representative Class 1 and Class 2 exams who want laws, products, economics, financial statements, tax and Class 1 topics in one volume, finished with 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "2027年の証券外務員一種・二種試験に向けて、法令・諸規則・商品業務・経済・財務・税制・一種固有科目を一冊で整理し、直前重要数字・条文60選と実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年日本證券外務員一種·二種考試，想以一冊整理法令·商品·經濟·財務·稅制·一種固有科目，並以考前重要數字·條文 60 選與實戰模擬 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "証券外務員 2027",
+     "약 142쪽 (100화면)",
+     "図解 304点",
+     "直前重要数字・条文 60選",
+     "実戦模擬 100問",
+     "付録 A〜G"
+    ],
+    "en": [
+     "Securities Sales Representative 2027",
+     "Approx. 142 pages (100 screens)",
+     "304 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "証券外務員 2027",
+     "約 142 ページ (100 画面)",
+     "図解 304 点",
+     "直前重要数字・条文 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "證券外務員 2027",
+     "約 142 頁 (100 畫面)",
+     "圖解 304 張",
+     "考前重要數字·條文 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 証券外務員一種・二種 完全攻略 正統教材（일본어판）| 100화면 · 図解 304点 · 実戦模擬 100問",
+    "en": "2027 Japan Securities Sales Representative Class 1 & 2 Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 証券外務員一種・二種 完全攻略 正統教材 | 100画面 · 図解 304点 · 直前重要数字・条文60選 · 実戦模擬100問",
+    "cn": "2027 日本 證券外務員 一種·二種 完全攻略 正統教材（日文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 142쪽 (100화면) · 2027 証券外務員一種・二種 · 一種 100문항·160분·440점 만점(7할 308점) · 二種 70문항·120분·300점 만점(7할 210점) · 法令・諸規則·商品業務·経済・金融・財政の常識·財務諸表と企業分析·証券税制・新NISA·一種固有科目 · 計算・複合問題12類型 · 直前重要数字・条文60選 · 実戦模擬100問＋詳細解説100 · 図解 304点 · 表 97点 · 保存チェックリスト 100箱(522항목) · 付録 A〜G · ¥500.",
+    "en": "Approx. 142 pages (100 screens) · 2027 Securities Sales Representative Class 1 & 2 · Class 1: 100 questions in 160 minutes, 440 points (70% = 308) · Class 2: 70 questions in 120 minutes, 300 points (70% = 210) · 12 calculation types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 97 tables · 100 saved checklists (522 items) · Appendices A–G · ¥500.",
+    "jp": "約 142 ページ (100 画面) · 2027 証券外務員一種・二種 · 一種 100問・160分・440点満点（7割308点）· 二種 70問・120分・300点満点（7割210点）· 法令・諸規則・商品業務・経済・金融・財政の常識・財務諸表と企業分析・証券税制・新NISA・一種固有科目 · 計算・複合問題12類型 · 直前重要数字・条文60選 · 実戦模擬100問＋詳細解説100 · 図解 304点 · 表 97点 · 保存チェックリスト 100箱（522項目）· 付録 A〜G · ¥500.",
+    "cn": "約 142 頁 (100 畫面) · 2027 證券外務員 一種·二種 · 一種 100 題·160 分·440 分滿分（7成 308 分）· 二種 70 題·120 分·300 分滿分（7成 210 分）· 12 類型 · 考前重要數字·條文 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 附錄 A~G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
+    "big_kr": "assets/covers/shoken-gaimuin-jp-ja.webp",
+    "en": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
+    "big_en": "assets/covers/shoken-gaimuin-jp-ja.webp",
+    "jp": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
+    "big_jp": "assets/covers/shoken-gaimuin-jp-ja.webp",
+    "cn": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
+    "big_cn": "assets/covers/shoken-gaimuin-jp-ja.webp"
    },
    "previews": {
     "kr": [],

@@ -2600,6 +2600,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "cert-job-counselor-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "shoken-gaimuin-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4809,6 +4827,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/en/comptia-aplus-en.html",
    "price": "US$4.99",
+   "in_store": true
+  },
+  "cert-job-counselor-kr": {
+   "slug": "cert-job-counselor-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/cert-job-counselor-kr.html",
+   "price": "₩4,900",
+   "in_store": true
+  },
+  "shoken-gaimuin-jp": {
+   "slug": "shoken-gaimuin-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/shoken-gaimuin-jp.html",
+   "price": "¥500",
    "in_store": true
   }
  }
