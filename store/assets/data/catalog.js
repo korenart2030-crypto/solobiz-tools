@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 287종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 289종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 287종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 289종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 287종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 289종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "287 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "289 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 287 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 289 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (287 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (289 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全287点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全289点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体287点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体289点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体287点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体289点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 287 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 289 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 287 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 289 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 287 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 289 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -29612,6 +29612,444 @@ window.STORE = {
     "big_jp": "assets/covers/bookkeeper-zh-zh.webp",
     "cn": "assets/covers/bookkeeper-zh-zh-card.webp",
     "big_cn": "assets/covers/bookkeeper-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-comskill-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 컴퓨터활용능력 1급 필기·실기 완전정복 정식 교재 — 컴퓨터 일반·스프레드시트 엑셀·데이터베이스 액세스·함수/매크로/VBA·실전 100제",
+    "en": "2027 Korea Computer Skills Level 1 (컴퓨터활용능력 1급) Written & Practical Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国 コンピュータ活用能力1級 筆記・実技 完全制覇 正統教材（韓国語版）",
+    "cn": "2027 韓國 電腦活用能力1級 筆試・實技 完全攻略 正統教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 430쪽 (100화면) · 2027 컴퓨터활용능력 1급 100화면 정식 교재 · 필기 3과목 60문항·60분(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) · 과목당 20문항·40점 이상·평균 60점 이상 · 실기 엑셀·액세스 작업형 12유형(90분·과목별 45분·두 과목 모두 70점) · Windows 11·Microsoft Office 2021·AI 기초 활용·AI 윤리 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 42개 · 비교 카드 30개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 430 pages (100 screens) · 2027 Korea Computer Skills Level 1 textbook (Korean edition) · Written: 3 subjects, 60 questions in 60 minutes (Computer General · Spreadsheet General · Database General), 40+ per subject and 60+ average · Practical: 12 Excel & Access task types (90 minutes, 45 per subject, 70+ on both) · Windows 11 · Microsoft Office 2021 · AI basics & AI ethics · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 72 tables · 99 saved checklists (506 items) · 42 calculation cards · 30 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 430 ページ (100 画面) · 2027 韓国 コンピュータ活用能力1級 正統教材（韓国語版）· 筆記 3科目 60問・60分（コンピュータ一般·スプレッドシート一般·データベース一般）· 実技 エクセル·アクセス 12類型（90分·科目別45分）· Windows 11·Microsoft Office 2021·AI 基礎活用·AI 倫理 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解303点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード42枚 · 比較カード30枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 430 頁 (100 畫面) · 2027 韓國 電腦活用能力1級 正統教材（韓文版）· 筆試 3 科目 60 題・60 分（電腦一般·試算表一般·資料庫一般）· 實技 Excel·Access 12 題型（90 分·每科 45 分）· Windows 11·Microsoft Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 42 張 · 比較卡 30 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "컴퓨터활용능력 1급은 필기 3과목 60문항·60분(과목당 40점·평균 60점)과 실기 90분(과목별 45분)·10문항 이내 컴퓨터 작업형(두 과목 모두 70점)으로 나뉩니다. 2027~2029 출제기준은 Windows 11·Microsoft Office 2021에 AI 기초 활용·AI 윤리를 더했습니다 — 도표 303개와 실전 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Korea's Computer Skills Level 1 exam splits into a written test of 3 subjects — 60 questions in 60 minutes (40+ per subject, 60+ average) — and a 90-minute practical Excel & Access test (70+ on both). The 2027–2029 standard uses Windows 11 and Microsoft Office 2021 and adds AI basics and AI ethics — a 100-screen textbook with 303 figures and 100 practice questions with 100 rationales.",
+    "jp": "コンピュータ活用能力1級は筆記3科目60問・60分（科目別40点・平均60点）と実技90分（科目別45分）・10問以内のコンピュータ作業型（2科目とも70点）に分かれます。2027〜2029出題基準は Windows 11・Microsoft Office 2021 に AI 基礎活用・AI 倫理を加えました — 図解303点と実戦100問・解説100で100画面に整理した正統教材。",
+    "cn": "電腦活用能力 1 級分為筆試 3 科目 60 題・60 分（每科 40 分以上・平均 60 分以上）與實技 90 分（每科 45 分）・10 題以內的電腦作業型（兩科皆需 70 分以上）。2027~2029 出題基準採用 Windows 11・Microsoft Office 2021 並新增 AI 基礎活用·AI 倫理 — 以圖解 303 張與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 430쪽 (100화면) — 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 42개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 16링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 컴퓨터 일반(p5~p18, 14화면) — 컴퓨터 시스템·CPU와 기억장치·운영체제·Windows 11과 파일 관리·네트워크와 인터넷·정보보안·최신 정보통신기술·AI 기초 활용과 AI 윤리·멀티미디어·계산 정리·총정리 (무료 미리보기 끝 p18)",
+     "PART 2 스프레드시트 일반(p19~p35, 17화면) — 셀 서식·참조·함수·찾기 참조·배열수식·날짜와 재무 함수·고급 필터·정렬과 부분합·조건부 서식·차트·피벗 테이블·매크로/VBA · PART 3 데이터베이스 일반(p36~p50, 15화면) — DB 기초·ER 모델·키·정규화·Access 개체·쿼리·SQL·JOIN·트랜잭션",
+     "PART 4 실기 엑셀·액세스 작업형 12유형(p51~p68, 18화면) · PART 5 직전 핵심 60선(C01~C60, p69~p78) · PART 6 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④) · PART 7 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/cert-comskill-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 430 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 42 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Part 1 Computer General (p5–p18, 14 screens) — computer systems · CPU & memory · operating systems · Windows 11 & file management · networks & the Internet · information security · latest ICT · AI basics & AI ethics · multimedia · calculation review (free preview ends at p18)",
+     "Part 2 Spreadsheet General (p19–p35, 17 screens) — cell formats · references · functions · lookup · array formulas · date & financial functions · advanced filter · sort & subtotal · conditional formatting · charts · pivot tables · macros/VBA · Part 3 Database General (p36–p50, 15 screens) — DB basics · ER model · keys · normalization · Access objects · queries · SQL · JOIN · transactions",
+     "Part 4 12 practical Excel & Access task types (p51–p68, 18 screens) · Part 5 60 must-knows (C01–C60, p69–p78) · Part 6 100 practice questions (Q01–Q100, p79–p88) · Part 7 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final review (p99)",
+     "Web reader — korenart.kr/read/cert-comskill-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 430 ページ (100 画面) — 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 42 枚 · 比較カード 30 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G",
+     "PART 1 コンピュータ一般（p5〜p18・14画面）— コンピュータシステム・CPUと記憶装置・OS・Windows 11とファイル管理・ネットワークとインターネット・情報セキュリティ・最新ICT・AI 基礎活用とAI 倫理・マルチメディア・計算整理（無料プレビュー終了は p18）",
+     "PART 2 スプレッドシート一般（p19〜p35・17画面）— セル書式・参照・関数・検索参照・配列数式・日付と財務関数・高級フィルター・並べ替えと集計・条件付き書式・グラフ・ピボットテーブル・マクロ/VBA · PART 3 データベース一般（p36〜p50・15画面）— DB 基礎・ER モデル・キー・正規化・Access オブジェクト・クエリ・SQL・JOIN・トランザクション",
+     "PART 4 実技 エクセル・アクセス作業型 12 類型（p51〜p68・18画面）· PART 5 直前核心 60 選(C01〜C60, p69〜p78) · PART 6 実戦模擬 100 問(Q01〜Q100, p79〜p88) · PART 7 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/cert-comskill-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 430 頁 (100 畫面) — 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 42 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 電腦一般（p5~p18·14 畫面）— 電腦系統・CPU 與記憶體・作業系統・Windows 11 與檔案管理・網路與網際網路・資訊安全・最新 ICT・AI 基礎活用與 AI 倫理・多媒體・計算整理（免費試閱結束於 p18）",
+     "PART 2 試算表一般（p19~p35·17 畫面）— 儲存格格式・參照・函數・查找參照・陣列公式・日期與財務函數・進階篩選・排序與小計・條件式格式・圖表・樞紐分析表・巨集/VBA · PART 3 資料庫一般（p36~p50·15 畫面）— DB 基礎・ER 模型・鍵・正規化・Access 物件・查詢・SQL・JOIN・交易",
+     "PART 4 實技 Excel・Access 作業型 12 題型（p51~p68·18 畫面）· PART 5 考前核心 60 選(C01~C60, p69~p78) · PART 6 實戰模擬 100 題(Q01~Q100, p79~p88) · PART 7 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/cert-comskill-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 430,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 430쪽)",
+    "en": "Web reader, 100 screens (approx. 430 pages)",
+    "jp": "ウェブリーダー100画面（約430ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 430 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "컴퓨터활용능력 1급",
+     "컴활 1급",
+     "컴활1급 실기",
+     "컴퓨터활용능력 실기",
+     "컴퓨터 일반",
+     "스프레드시트 일반",
+     "데이터베이스 일반",
+     "엑셀",
+     "액세스",
+     "매크로",
+     "VBA"
+    ],
+    "en": [
+     "Computer Skills Level 1",
+     "Korea Computer Specialist Level 1",
+     "컴퓨터활용능력 1급"
+    ],
+    "jp": [
+     "컴퓨터활용능력 1급",
+     "コンピュータ活用能力",
+     "韓国 コンピュータ 資格"
+    ],
+    "cn": [
+     "컴퓨터활용능력 1급",
+     "電腦活用能力 1級",
+     "韓國 電腦 資格"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 컴퓨터활용능력 1급 필기 3과목과 실기 12유형을 100화면에 담고, 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 42개 · 비교 카드 30개 · 핵심 카드 100장 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All of the 2027 Korea Computer Skills Level 1 exam in 100 screens: 3 written subjects and 12 practical task types, 303 figures, 72 tables, 99 saved checklists (506 items), 42 calculation cards, 30 comparison cards, 100 key cards, 60 must-knows, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 韓国 コンピュータ活用能力1級の筆記3科目と実技12類型を100画面に。図解303点、表72点、保存チェックリスト99個（506項目）、計算カード42枚、比較カード30枚、要点カード100枚、直前核心60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 韓國 電腦活用能力 1 級筆試 3 科目與實技 12 題型收錄於 100 畫面：圖解 303 張、表 72 個、儲存型檢核表 99 個（506 項）、計算卡 42 張、比較卡 30 張、核心卡 100 張、考前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 컴퓨터활용능력 1급 필기·실기를 준비하며 3과목 이론과 엑셀·액세스 실기 작업형을 한 권으로 정리하고, 직전 핵심 60선과 실전 모의 100문항으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Korea Computer Skills Level 1 written and practical exams who want all three subjects and the Excel & Access task types in one volume, finished with 60 must-knows and 100 practice questions.",
+    "jp": "2027 韓国 コンピュータ活用能力1級の筆記・実技に向けて、3科目の理論と Excel・Access 実技を一冊で整理し、直前核心60選と実戦模擬100問で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年韓國 電腦活用能力 1 級筆試·實技，想以一冊整理 3 科目理論與 Excel·Access 實技，並以考前核心 60 選與實戰模擬 100 題總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "컴퓨터활용능력 1급 2027",
+     "약 430쪽 (100화면)",
+     "도표 303개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Computer Skills Level 1 2027",
+     "Approx. 430 pages (100 screens)",
+     "303 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "컴퓨터활용능력 1급 2027",
+     "約 430 ページ (100 画面)",
+     "図解 303 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "컴퓨터활용능력 1급 2027",
+     "約 430 頁 (100 畫面)",
+     "圖解 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 컴퓨터활용능력 1급 필기·실기 완전정복 정식 교재 | 100화면 · 도표 303개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Korea Computer Skills Level 1 Written & Practical Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国 コンピュータ活用能力1級 筆記・実技 完全制覇 正統教材（韓国語版）| 100画面 · 図解 303点 · 実戦模擬 100問",
+    "cn": "2027 韓國 電腦活用能力1級 筆試・實技 完全攻略 正統教材（韓文版）| 100 畫面 · 圖解 303 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 430쪽 (100화면) · 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) · 실기 엑셀·액세스 작업형 12유형 · Windows 11·Microsoft Office 2021·AI 기초 활용·AI 윤리 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 430 pages (100 screens) · 3 written subjects · 12 practical Excel & Access task types · Windows 11 & Office 2021 · AI basics & ethics · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
+    "jp": "約 430 ページ (100 画面) · 筆記 3 科目 · 実技 エクセル・アクセス 12 類型 · Windows 11・Office 2021・AI 基礎活用・AI 倫理 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩4,900.",
+    "cn": "約 430 頁 (100 畫面) · 筆試 3 科目 · 實技 Excel·Access 12 題型 · Windows 11·Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-comskill-kr-ko-card.webp",
+    "big_kr": "assets/covers/cert-comskill-kr-ko.webp",
+    "en": "assets/covers/cert-comskill-kr-ko-card.webp",
+    "big_en": "assets/covers/cert-comskill-kr-ko.webp",
+    "jp": "assets/covers/cert-comskill-kr-ko-card.webp",
+    "big_jp": "assets/covers/cert-comskill-kr-ko.webp",
+    "cn": "assets/covers/cert-comskill-kr-ko-card.webp",
+    "big_cn": "assets/covers/cert-comskill-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cpa-far-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 CPA FAR(재무회계 및 보고) 완전 정복 100화면 정식 교재 (영어판)",
+    "en": "2027 US CPA Exam (FAR — Financial Accounting and Reporting) Complete Mastery 100-Screen Textbook (US GAAP, ASC, Leases, Bonds, Consolidations, Governmental & NFP · 100 Practice Questions)",
+    "jp": "2027 米国 CPA 試験 FAR（財務会計・報告）完全攻略 100画面 正統教材（英語版）",
+    "cn": "2027 美國 CPA FAR（財務會計與報告）完全攻略 100 畫面 正統教材（英文版）"
+   },
+   "sub": {
+    "kr": "약 442쪽 (100화면) · 2027 미국 CPA Exam FAR(Financial Accounting and Reporting) 100화면 정식 교재 · AICPA CPA Evolution Core(4시간·50 MCQs＋7 TBS·75점 합격) · Area I Financial Reporting·Area II Select Balance Sheet Accounts·Area III Select Transactions · 개념체계·재무제표·현금/매출채권/재고(CECL·FIFO/LIFO/Dollar-Value LIFO)·PP&E·무형자산·손상·투자·지분법·연결(CAR IN BIG)·부채/사채/우발부채·리스(ASC 842)·법인세(ASC 740)와 EPS(ASC 260)·수익인식(ASC 606)·정부회계(GASB)·비영리(ASC 958) · TBS 12사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋해설 100(A01~A100) · 도표 303개 · 표 88개 · 저장형 체크리스트 99개(604항목) · 계산 카드 92개 · 비교 카드 20개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 442 pages (100 screens) · 2027 US CPA Exam (FAR — Financial Accounting and Reporting) 100-screen textbook · AICPA CPA Evolution Core section (4 hours · 50 MCQs + 7 TBS · 75 to pass) · Area I Financial Reporting · Area II Select Balance Sheet Accounts · Area III Select Transactions · Conceptual Framework & Financial Statements · Cash, Receivables & Inventory (CECL · FIFO/LIFO/Dollar-Value LIFO) · PP&E, Intangibles & Impairment · Investments, Equity Method & Consolidations (CAR IN BIG) · Liabilities, Bonds & Contingencies · Leases (ASC 842) · Income Taxes (ASC 740) & EPS (ASC 260) · Revenue Recognition (ASC 606) · Governmental Accounting (GASB) & Not-for-Profit (ASC 958) · 12 TBS cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 SVG figures · 99 saved checklists (604 items) · 88 tables · 92 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 442 ページ (100 画面) · 2027 米国 CPA 試験 FAR（財務会計・報告）正統教材（英語版）· AICPA CPA Evolution Core（4時間·50 MCQ＋7 TBS·75点合格）· Area I〜III · 概念フレームワーク·財務諸表·現金/売上債権/棚卸資産(CECL·FIFO/LIFO/Dollar-Value LIFO)·有形固定資産·無形資産·減損·投資·持分法·連結(CAR IN BIG)·負債/社債/偶発債務·リース(ASC 842)·法人税(ASC 740)とEPS(ASC 260)·収益認識(ASC 606)·政府会計(GASB)·非営利(ASC 958) · TBS 12事例 · 核心60選(C01〜C60) · 実戦100問(Q01〜Q100)＋解説100(A01〜A100) · 図解303点 · 表88点 · 保存チェックリスト99個(604項目) · 計算カード92枚 · 比較カード20枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 442 頁 (100 畫面) · 2027 美國 CPA FAR（財務會計與報告）正統教材（英文版）· AICPA CPA Evolution Core（4 小時·50 MCQ＋7 TBS·75 分及格）· Area I〜III · 概念架構·財務報表·現金/應收帳款/存貨(CECL·FIFO/LIFO/Dollar-Value LIFO)·不動產廠房設備·無形資產·減損·投資·權益法·合併(CAR IN BIG)·負債/公司債/或有負債·租賃(ASC 842)·所得稅(ASC 740)與 EPS(ASC 260)·收入認列(ASC 606)·政府會計(GASB)·非營利(ASC 958) · TBS 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "미국 CPA Exam FAR는 AICPA CPA Evolution의 4시간 Core 과목으로 50문항 MCQ(25문항×2)와 7문항 TBS(2+3+2)이며 두 영역이 각각 50%, 0~99점 척도에서 75점이 합격입니다 — 도표 303개와 TBS 12사례, 실전 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "The US CPA Exam FAR section is a four-hour Core test under AICPA CPA Evolution: 50 multiple-choice questions (two 25-question testlets) plus 7 task-based simulations (2 + 3 + 2), each 50% of the score, passing at 75 on the 0–99 scale — a 100-screen textbook with 303 figures, 12 TBS cases and 100 practice questions with 100 rationales.",
+    "jp": "米国 CPA Exam FAR は AICPA CPA Evolution の4時間 Core 科目で、50問 MCQ（25問×2）と7問 TBS（2+3+2）、両方各50%、0〜99点尺度で75点が合格です — 図解303点と TBS 12事例、実戦100問・解説100で100画面に整理した正統教材。",
+    "cn": "美國 CPA Exam FAR 是 AICPA CPA Evolution 的 4 小時 Core 科目：50 題 MCQ（25 題×2）與 7 題 TBS（2+3+2），各佔 50%，0~99 分制 75 分及格 — 以圖解 303 張、TBS 12 案例與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 442쪽 (100화면) — 도표 303개 · 표 88개 · 저장형 체크리스트 99개(604항목) · 계산 카드 92개 · 비교 카드 20개 · 핵심 카드 100장 · 전체 목차 100링크 · TBS 12사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋해설 100(A01~A100) · 부록 A~G",
+     "PART 1 개념체계·재무제표(p4~p9) · PART 2 현금·매출채권·재고(p10~p18, 무료 미리보기 끝 p18) · PART 3 PP&E·무형자산·손상(p19~p24) · PART 4 투자·지분법·연결(p25~p32, CAR IN BIG) · PART 5 부채·사채·우발부채(p33~p38)",
+     "PART 6 리스 ASC 842(p39~p43) · PART 7 법인세 ASC 740과 자본/EPS ASC 260(p44~p50) · PART 8 수익인식 ASC 606(p51~p55) · PART 9 정부회계 GASB와 비영리 ASC 958(p56~p62) · PART 10 TBS 마스터리 12사례(p63~p68)",
+     "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88, A~D 4지선다 각 25문항 균형) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/cpa-far-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 88 tables · 99 saved checklists (604 items) · 92 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 TBS cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Part 1 Conceptual Framework & Financial Statements (p4–p9) · Part 2 Cash, Receivables & Inventory (p10–p18, free preview ends at p18) · Part 3 PP&E, Intangibles & Impairment (p19–p24) · Part 4 Investments, Equity Method & Consolidations (p25–p32, CAR IN BIG) · Part 5 Liabilities, Bonds & Contingencies (p33–p38)",
+     "Part 6 Leases — ASC 842 (p39–p43) · Part 7 Income Taxes (ASC 740) & Stockholders’ Equity / EPS (ASC 260) (p44–p50) · Part 8 Revenue Recognition — ASC 606 (p51–p55) · Part 9 Governmental Accounting (GASB) & Not-for-Profit (ASC 958) (p56–p62) · Part 10 TBS Mastery — 12 Cases (p63–p68)",
+     "Part 11 60 Must-Knows (C01–C60, p69–p78) · Part 12 Practice Exam 100 Questions (Q01–Q100, p79–p88, four options A–D, 25 each) · Part 13 Answer Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Final Review (p99)",
+     "Web reader — korenart.kr/read/cpa-far-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 442 ページ (100 画面) — 図解 303 点 · 表 88 点 · 保存チェックリスト 99 個(604 項目) · 計算カード 92 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 100 リンク · TBS 12 事例 · 核心 60 選(C01〜C60) · 実戦 100 問＋解説 100 · 付録 A〜G",
+     "PART 1 概念フレームワーク・財務諸表（p4〜p9）· PART 2 現金・売上債権・棚卸資産（p10〜p18、無料プレビュー終了は p18）· PART 3 有形固定資産・無形資産・減損（p19〜p24）· PART 4 投資・持分法・連結（p25〜p32、CAR IN BIG）· PART 5 負債・社債・偶発債務（p33〜p38）",
+     "PART 6 リース ASC 842（p39〜p43）· PART 7 法人税 ASC 740 と資本・EPS ASC 260（p44〜p50）· PART 8 収益認識 ASC 606（p51〜p55）· PART 9 政府会計 GASB・非営利 ASC 958（p56〜p62）· PART 10 TBS マスタリー 12 事例（p63〜p68）",
+     "PART 11 核心 60 選(C01〜C60, p69〜p78) · PART 12 実戦 100 問(Q01〜Q100, p79〜p88) · PART 13 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p99) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/cpa-far-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 442 頁 (100 畫面) — 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · TBS 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 概念架構・財務報表（p4~p9）· PART 2 現金・應收帳款・存貨（p10~p18，免費試閱結束於 p18）· PART 3 不動產廠房設備・無形資產・減損（p19~p24）· PART 4 投資・權益法・合併（p25~p32，CAR IN BIG）· PART 5 負債・公司債・或有負債（p33~p38）",
+     "PART 6 租賃 ASC 842（p39~p43）· PART 7 所得稅 ASC 740 與權益・EPS ASC 260（p44~p50）· PART 8 收入認列 ASC 606（p51~p55）· PART 9 政府會計 GASB・非營利 ASC 958（p56~p62）· PART 10 TBS 精通 12 案例（p63~p68）",
+     "PART 11 核心 60 選(C01~C60, p69~p78) · PART 12 實戰 100 題(Q01~Q100, p79~p88) · PART 13 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p99) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/cpa-far-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 442,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 442쪽)",
+    "en": "Web reader, 100 screens (approx. 442 pages)",
+    "jp": "ウェブリーダー100画面（約442ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 442 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "미국 CPA",
+     "CPA FAR",
+     "US CPA",
+     "재무회계",
+     "CPA 시험"
+    ],
+    "en": [
+     "US CPA exam",
+     "CPA FAR",
+     "FAR Financial Accounting and Reporting",
+     "CPA Evolution",
+     "AICPA blueprint",
+     "US GAAP",
+     "ASC 842 leases",
+     "ASC 740 income taxes",
+     "ASC 606 revenue recognition"
+    ],
+    "jp": [
+     "米国 CPA",
+     "CPA FAR",
+     "財務会計"
+    ],
+    "cn": [
+     "美國 CPA",
+     "CPA FAR",
+     "財務會計"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 미국 CPA Exam FAR의 전 영역을 100화면에 담고, PART 1~13 · 도표 303개 · 표 88개 · 저장형 체크리스트 99개(604항목) · 계산 카드 92개 · 비교 카드 20개 · 핵심 카드 100장 · TBS 12사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The whole 2027 US CPA Exam FAR blueprint in 100 screens: Parts 1–13, 303 SVG figures, 88 tables, 99 saved checklists (604 items), 92 calculation cards, 20 comparison cards, 100 key cards, 12 TBS cases, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 米国 CPA 試験 FAR の全領域を100画面に。PART 1〜13、図解303点、表88点、保存チェックリスト99個（604項目）、計算カード92枚、比較カード20枚、要点カード100枚、TBS 12事例、核心60選、実戦100問・解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 美國 CPA Exam FAR 全部領域收錄於 100 畫面：PART 1〜13、圖解 303 張、表 88 個、儲存型檢核表 99 個（604 項）、計算卡 92 張、比較卡 20 張、核心卡 100 張、TBS 12 案例、核心 60 選、實戰 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 미국 CPA Exam FAR(재무회계 및 보고)를 준비하며 US GAAP·ASC 전 영역과 TBS 12사례를 한 권으로 정리하고, 핵심 60선과 실전 100문항·해설 100으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 US CPA Exam FAR section who want the full AICPA blueprint, 12 TBS cases, 60 must-knows and 100 practice questions with 100 rationales in one 100-screen volume.",
+    "jp": "2027 米国 CPA 試験 FAR に向けて、US GAAP・ASC の全領域と TBS 12事例を一冊で整理し、核心60選・実戦100問・解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年美國 CPA Exam FAR、想以一冊整理 US GAAP·ASC 全領域與 TBS 12 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "미국 CPA FAR 2027",
+     "약 442쪽 (100화면)",
+     "도표 303개",
+     "TBS 12사례",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "US CPA FAR 2027",
+     "Approx. 442 pages (100 screens)",
+     "303 SVG figures",
+     "12 TBS cases",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "米国 CPA FAR 2027",
+     "約 442 ページ (100 画面)",
+     "図解 303 点",
+     "TBS 12 事例",
+     "核心 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "美國 CPA FAR 2027",
+     "約 442 頁 (100 畫面)",
+     "圖解 303 張",
+     "TBS 12 案例",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 CPA FAR 완전 정복 100화면 정식 교재（영어판）| 도표 303개 · TBS 12사례 · 핵심 60선 · 실전 100문항",
+    "en": "2027 US CPA Exam (FAR — Financial Accounting and Reporting) Complete Mastery 100-Screen Textbook",
+    "jp": "2027 米国 CPA 試験 FAR 完全攻略 100画面 正統教材（英語版）| 図解 303点 · TBS 12事例 · 実戦 100問",
+    "cn": "2027 美國 CPA FAR 完全攻略 100 畫面 正統教材（英文版）| 圖解 303 張 · TBS 12 案例 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 442쪽 (100 화면) · AICPA CPA Evolution FAR Core(4시간·50 MCQs＋7 TBS·75점) · PART 1~13 · TBS 12사례 · 핵심 60선(C01~C60) · 실전 100문항＋해설 100 · 도표 303개 · 표 88개 · 저장형 체크리스트 99개(604항목) · 계산 카드 92개 · 비교 카드 20개 · 부록 A~G · US$4.99.",
+    "en": "Approx. 442 pages (100 screens) · AICPA CPA Evolution FAR Core (4 hours · 50 MCQs + 7 TBS · 75 to pass) · Parts 1–13 · 12 TBS cases · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 88 tables · 99 saved checklists (604 items) · 92 calculation cards · Appendices A–G · US$4.99.",
+    "jp": "約 442 ページ (100 画面) · AICPA CPA Evolution FAR Core（4時間·50 MCQ＋7 TBS·75点）· PART 1〜13 · TBS 12 事例 · 核心 60 選 · 実戦 100 問·解説 100 · 図解 303 点 · 表 88 点 · 保存チェックリスト 99 個(604 項目) · 計算カード 92 枚 · 付録 A〜G · US$4.99.",
+    "cn": "約 442 頁 (100 畫面) · AICPA CPA Evolution FAR Core（4 小時·50 MCQ＋7 TBS·75 分）· PART 1〜13 · TBS 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/cpa-far-en-en-card.webp",
+    "big_kr": "assets/covers/cpa-far-en-en.webp",
+    "en": "assets/covers/cpa-far-en-en-card.webp",
+    "big_en": "assets/covers/cpa-far-en-en.webp",
+    "jp": "assets/covers/cpa-far-en-en-card.webp",
+    "big_jp": "assets/covers/cpa-far-en-en.webp",
+    "cn": "assets/covers/cpa-far-en-en-card.webp",
+    "big_cn": "assets/covers/cpa-far-en-en.webp"
    },
    "previews": {
     "kr": [],
