@@ -67,6 +67,12 @@
   var staticReady = false;
 
   var state = { lang: "en", tab: "all", genre: "all", q: "", open: null };
+  var CARD_LBL = {
+    kr: { free: "무료 보기 (광고 있음)", buy: "구매하기 (광고 없음)" },
+    en: { free: "Read Free (with ads)", buy: "Buy (Ad-Free)" },
+    jp: { free: "無料で見る（広告あり）", buy: "購入する（広告なし）" },
+    cn: { free: "免費閱讀（含廣告）", buy: "購買（無廣告）" }
+  };
 
   /* ------------------------------------------------ helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -518,7 +524,9 @@
       '<span class="card__foot"><span class="card__price">' +
       (was ? '<s class="price-was">' + esc(was) + '</s> ' : '') + esc(price) +
       "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : (isFree ? t("free_badge") : "")) + "</small></span>" +
-      '<span class="card__go">' + esc(isFree ? t("free_section_cta") : t("card_buy")) + "</span></span>" +
+      "</span>" +
+      '<span class="card__actions"><span class="card__btn card__btn--free" role="link" tabindex="0" data-card-free-href="https://korenart.kr/read/' + esc(p.id) + '/">' + esc((CARD_LBL[state.lang] || CARD_LBL.en).free) + '</span>' +
+      '<span class="card__btn card__btn--buy">' + esc((CARD_LBL[state.lang] || CARD_LBL.en).buy) + "</span></span>" +
       "</span></a>";
   }
 
@@ -969,4 +977,24 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+
+  /* 2026-12-21 — 카드의 '무료 보기 (광고 있음)' 버튼: 카드 링크(PDP) 대신 무료 열람/체험으로 이동 */
+  (function () {
+    if (window.__cardFreeBound) return; window.__cardFreeBound = 1;
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      var href = el.getAttribute("data-card-free-href");
+      if (href) window.location.href = href;
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      var href = el.getAttribute("data-card-free-href");
+      if (href) window.location.href = href;
+    }, true);
+  })();
 })();

@@ -21,7 +21,7 @@
          ① 이메일만 등록하면 지금 이 책 끝까지 무료! (원클릭 무료 링크 즉시 발송) → /store/member/?lang={ko,en,ja,zh} 원클릭 버튼
          ② 친구 1명 초대할 때마다 친구도 가입 즉시 1권 무료 + 나도 1권 무료! (양쪽 다 1권씩! 이메일 즉시 발송)
             → 이메일 등록 회원은 잠금 창 안에서 내 초대 링크 원클릭 복사·공유(카톡·LINE·WhatsApp·X), 미등록자는 위 등록 버튼 안내
-       · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 맛보기 30% 무료 바로 읽기 버튼(웹툰 40%)
+       · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 미리보기 30% 무료 바로 읽기 버튼(웹툰 40%)
        → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
        · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
        · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
@@ -340,14 +340,14 @@
     ".mz-aff--bottom{margin:0;box-sizing:border-box;width:100%}",
     ".mz-gate-inline{box-sizing:border-box}",
     /* 추천 도구(하단 클릭형 제휴) — 차분하고 약한 서브 톤: 연한 배경·가는 테두리, 구매 CTA를 가리지 않게 */
-    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:1px solid #E3DDCF;border-radius:12px;",
-    "  background:#F8F6F1;",
+    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:2px solid #d97706;border-radius:12px;",
+    "  background:#fff7ed;",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
     "  font-size:12.5px;line-height:1.6;color:#5B574C}",
     ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;font-size:13px;color:#57524A}",
-    ".mz-aff__badge{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;",
-    "  background:#EAE5D8;color:#6B6557;font-size:10.5px;font-weight:800;",
-    "  letter-spacing:.03em;line-height:1.65;white-space:nowrap;border:1px solid #DDD6C4}",
+    ".mz-aff__badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;",
+    "  background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;",
+    "  letter-spacing:.04em;line-height:1.6;white-space:nowrap;border:1px solid #c2410c}",
     ".mz-aff__row{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}",
     ".mz-aff a.mz-aff__cta{display:inline-flex;align-items:center;gap:3px;padding:4px 12px;border-radius:999px;",
     "  background:#FFFFFF;color:#44506A !important;text-decoration:none !important;font-weight:700;font-size:12px;",
@@ -355,8 +355,8 @@
     ".mz-aff a.mz-aff__cta:visited{color:#44506A !important}",
     ".mz-aff a.mz-aff__cta:hover{background:#EFEBE1;border-color:#BFB7A3;color:#2E3A52 !important}",
     ".mz-aff__note{display:block;margin-top:5px;font-size:10.5px;color:#8D8674;font-weight:500}",
-    "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:rgba(210,205,190,.06);",
-    "  border-color:rgba(210,205,190,.28);color:#CFC9BB}",
+    "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:#271c12;",
+    "  border-color:#b45309;color:#F5E6D3}",
     "body.dark .mz-aff__h,[data-theme=\"dark\"] .mz-aff__h{color:#DDD7C8}",
     "body.dark .mz-aff__badge,[data-theme=\"dark\"] .mz-aff__badge{background:rgba(210,205,190,.12);color:#CFC9BB;border-color:rgba(210,205,190,.3)}",
     "body.dark .mz-aff__note,[data-theme=\"dark\"] .mz-aff__note{color:#A9A394}",
@@ -372,14 +372,21 @@
     /* 무료 책 리더 — 상단 광고 포함 표기 + 간격 광고 */
     ".mz-readflag{max-width:780px;width:calc(100% - 24px);margin:10px auto 8px;padding:8px 12px;box-sizing:border-box;border:1px solid #BFD0E6;border-radius:10px;background:#EEF4FB;color:#1E3A5F;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:12.5px;font-weight:800;line-height:1.5;text-align:center}",
     ".mz-readflag--free{border-color:#A9CDBE;background:#EEF8F4;color:#12574A}",
-    ".mz-freead{max-width:780px;margin:14px auto 16px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
+    ".mz-freead{max-width:780px;margin:14px auto 16px;padding:11px 12px 10px;box-sizing:border-box;text-align:center;line-height:1.45;background:#fff7ed;border:2px solid #ea580c;border-radius:14px;box-shadow:0 10px 26px -20px rgba(194,65,12,.55)}",
+    ".mz-freead::before{content:\"광고 · AD\";display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
+    "html[lang^='en'] .mz-freead::before{content:\"ADVERTISEMENT · SPONSORED\"}",
+    "html[lang^='ja'] .mz-freead::before{content:\"広告・おすすめ\"}",
+    "html[lang^='zh'] .mz-freead::before{content:\"廣告・推薦\"}",
+    "body.dark .mz-freead,[data-theme='dark'] .mz-freead{background:#271c12;border-color:#d97706}",
+    "body.dark .mz-freead::before,[data-theme='dark'] .mz-freead::before{background:#f59e0b;color:#1a1207}",
     ".mz-freead ins{display:block}",
-    ".mz-freead .mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
+    ".mz-freead .mz-ad__label{display:inline-block;width:auto;margin:0 auto 6px;padding:2px 9px;border-radius:999px;background:#f59e0b;color:#1a1207;line-height:1.5;font-size:10px;font-weight:900;letter-spacing:.08em}",
     /* 무료 보기 3단 광고 — 노출형 AdSense → 피클 무료 시작(ZH 제외) → 나라별 제휴 추천 */
-    ".mz-freead--triple{text-align:left;line-height:1.45;padding:10px 12px}",
+    ".mz-freead--triple{text-align:left;line-height:1.45;padding:11px 12px 10px}",
+    ".mz-freead--triple::before{margin:0 0 8px}",
     ".mz-freead--triple .mz-freead__ad{text-align:center;line-height:0}",
     ".mz-freead--triple .mz-pickle{max-width:none;margin:10px 0 0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}",
-    ".mz-freead--triple .mz-aff{margin:10px 0 0;max-width:none}",
+    ".mz-freead--triple .mz-aff{margin:10px 0 0;max-width:none;border-width:1.5px}",
     ".mz-freead--triple .mz-partner{margin:10px 0 0}",
     ".mz-freead--triple .mz-pickle__t{font-size:13px}",
     ".mz-freead--triple .mz-aff__h{font-size:12.5px}",
@@ -511,9 +518,12 @@
     /* 2026-12-20 04:05 — 친구 초대 영역 바로 아래 AI 비서 피클 보조 카드 (KO·EN·JA 전용 · ZH 절대 제외) */
     ".mz-gate__pickleaux{margin:10px 0 0}",
     ".mz-gate__pickleaux[hidden]{display:none!important}",
-    ".mz-gate__pickleaux a.mz-gate__pickleaux-btn{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #5B8FE6;border-radius:12px;background:linear-gradient(180deg,#F2F7FF,#E1EEFF);color:#17305C !important;font:inherit;font-size:12.8px;font-weight:900;line-height:1.4;text-align:center;text-decoration:none !important}",
+    ".mz-gate__pickleaux a.mz-gate__pickleaux-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;box-sizing:border-box;padding:14px 12px;border:2px solid #d97706;border-radius:13px;background:linear-gradient(180deg,#FEF3C7 0%,#FDE68A 100%);color:#5A2A06 !important;font:inherit;font-size:15px;font-weight:900;line-height:1.35;text-align:center;text-decoration:none !important;box-shadow:0 8px 20px -14px rgba(180,83,9,.85)}",
+    ".mz-gate__auxlabel{margin:12px 0 6px;padding:0 2px;font-size:11.8px;font-weight:900;line-height:1.4;color:#9A3D08;text-align:center;display:flex;align-items:center;gap:8px}",
+    ".mz-gate__auxlabel::before,.mz-gate__auxlabel::after{content:'';flex:1 1 auto;height:1px;background:#F6C79A}",
+    ".mz-gate__auxlabel:empty{display:none}",
     ".mz-gate__pickleaux a.mz-gate__pickleaux-btn:hover{filter:brightness(1.03)}",
-    "@media (max-width:400px){.mz-gate__pickleaux a.mz-gate__pickleaux-btn{font-size:12px;padding:10px}}",
+    "@media (max-width:400px){.mz-gate__pickleaux a.mz-gate__pickleaux-btn{font-size:13.6px;padding:12px 10px}}",
     ".mz-gate__pickleaux-msg{margin:8px 2px 0;font-size:12px;line-height:1.45;font-weight:800;text-align:center;color:#17305C;word-break:keep-all}",
     ".mz-gate__pickleaux-msg:empty{display:none}",
     ".mz-gate__pickleaux-msg.is-ok{color:#0E6B3A}",
@@ -531,7 +541,7 @@
     "body.dark .mz-gate__invite-guest,[data-theme=\"dark\"] .mz-gate__invite-guest{background:rgba(232,89,12,.2);color:#FFD9BF}",
     ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:10px 0 0;padding:11px 12px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer}",
     "body.dark .mz-gate-inline button.mz-gate-inline__invite,[data-theme=\"dark\"] .mz-gate-inline button.mz-gate-inline__invite{background:rgba(232,89,12,.2);color:#FFD9BF;border-color:#FB923C}",
-    /* 📖 상품 상세 상단 '맛보기 30% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
+    /* 📖 상품 상세 상단 '미리보기 30% 무료 바로 읽기' 강조 버튼 (정적 HTML .mz-prev-cta) */
     ".mz-prev-cta{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:2px solid #0E6B57;background:linear-gradient(180deg,#12866C 0%,#0B6350 100%);color:#fff !important;text-decoration:none !important;box-shadow:0 8px 22px rgba(11,99,80,.30);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
     ".mz-prev-cta:hover{filter:brightness(1.06)}",
     ".mz-prev-cta__t{display:block;font-size:17px;font-weight:900;line-height:1.3;letter-spacing:-.01em;color:#fff}",
@@ -1181,7 +1191,7 @@
     if (/\/trial\.html$/i.test(p)) return true;
     if (/\/trial\/(?:index\.html)?$/i.test(p)) return true;
     if (p.indexOf("/store/trial/") === 0) return true;
-    if (/(?:trial|무료체험|無料体験|体験版|체험판|おためし|맛보기)[^\/]*\.html$/i.test(p)) return true;
+    if (/(?:trial|무료체험|無料体験|体験版|체험판|おためし|미리보기)[^\/]*\.html$/i.test(p)) return true;
     return false;
   }
   function isFreeIndex() { return /^\/store\/free\/(?:index\.html)?$/.test(path); }
@@ -1834,7 +1844,8 @@
   /* ① 무료 열람·보관 — 잠금 창·잠금 경계의 무료 블록 문구 (4개국 현지어, 2026-12-21 정리) */
   var GATE_INVITE_TXT = {
     ko: {
-      head: "① 무료 열람·보관",
+      head: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!",
+      aux: "더 필요하면 — 친구에게 추천해 보세요 (+1장)",
       mailT: "📩 이메일만 등록하면 지금 이 책 1권 무료",
       mailS: "끝까지 보는 무료 링크를 바로 보내 드리고, 받은 열람권은 이메일로 평생 보관합니다.",
       mailBtn: "📩 이메일 등록하고 이 책 무료로 보기 →",
@@ -1844,7 +1855,8 @@
       inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장, 친구 등록 시 +10권"
     },
     en: {
-      head: "① Free reading & keeping",
+      head: "🎁 How to get free book passes — start with ① the AI mission",
+      aux: "Need more? — Recommend to a friend (+1 pass)",
       mailT: "📩 Enter your email — this book is free right now",
       mailS: "We send a free link to finish the book, and your passes stay safe in your account for good.",
       mailBtn: "📩 Enter email & read this book free →",
@@ -1854,7 +1866,8 @@
       inline: "📩 Enter email → this book free · 🎁 Share → +1 each time, +10 when a friend signs up"
     },
     ja: {
-      head: "① 無料閲覧・ずっと保管",
+      head: "🎁 無料閲覧券の受け取り方 — まず① AIミッション",
+      aux: "もっと必要なら — 友だちに紹介してみましょう（+1枚）",
       mailT: "📩 メールを登録するだけで、この本が今すぐ1冊無料",
       mailS: "最後まで読める無料リンクをすぐ送信。受け取った閲覧券はメールでずっと保管できます。",
       mailBtn: "📩 メール登録してこの本を無料で読む →",
@@ -1864,7 +1877,8 @@
       inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚、友だち登録でさらに＋10冊"
     },
     zh: {
-      head: "① 免費閱讀・永久保存",
+      head: "🎁 獲得免費閱覽券的方法 — 先完成 ① AI 任務",
+      aux: "還不夠嗎？— 推薦給朋友（+1 張）",
       mailT: "📩 只要填寫電子郵件，這本書現在就免費 1 本",
       mailS: "我們會立即寄送讀到最後的免費連結，領到的閱讀券也會永久保存在您的帳號。",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
@@ -1889,13 +1903,13 @@
 
   /* ③ GAMEOK 놀이터 — ③ 블록 머리말·버튼 문구 (4개국) */
   var GATE_BLOCK_TXT = {
-    ko: { free: "① 무료 열람·보관", paid: "② 광고·미션 없이 보기", play: "③ GAMEOK 놀이터",
+    ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ GAMEOK 놀이터",
           playT: "🎮 GAMEOK — 100% 무료 게임·퍼즐 놀이터", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
-    en: { free: "① Free reading & keeping", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
+    en: { free: "🎁 How to get free book passes — start with ① the AI mission", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
           playT: "🎮 GAMEOK — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
-    ja: { free: "① 無料閲覧・ずっと保管", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
+    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① AIミッション", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
           playT: "🎮 GAMEOK — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
-    zh: { free: "① 免費閱讀・永久保存", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
+    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① AI 任務", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
           playT: "🎮 GAMEOK — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" }
   };
 
@@ -2010,15 +2024,15 @@
   };
   /* 2026-12-20 — 잠금 창 3장 보너스 버튼 문구: ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시 해당 서비스 이름으로 자동 생성 */
   var GATE_OFFER_TPL = {
-    en: { btn: "🎁 Start {N} Free & Get 3 Free Book Passes (Any Title) →",
+    en: { btn: "✨ Free 20-second {N} sign-up → 3 free book passes (any title) →",
           wait: "The {N} window has opened! Complete your free sign-up and return to this screen — 3 free book passes for any title will be added automatically (waiting…)",
           ok: "{N} start confirmed! 3 free book passes (any title) added 🎉",
           early: "Please finish signing up with {N} and come back" },
-    ja: { btn: "🎁 {N}を無料で始めて好きな本の無料閲覧券3枚をもらう →",
+    ja: { btn: "✨ {N}を20秒無料体験 → 好きな本の無料閲覧券3枚 →",
           wait: "{N}のウィンドウが開きました！無料登録を完了してこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
           ok: "{N}スタートを確認！好きな本の無料閲覧券3枚が付与されました 🎉",
           early: "{N}の登録を済ませてからもう一度戻ってきてください" },
-    zh: { btn: "🎁 免費開始 {N}，立即領取任選 3 本書的免費閱讀券 →",
+    zh: { btn: "✨ 免費體驗 {N} 20 秒 → 任選 3 本書的免費閱讀券 →",
           wait: "{N} 視窗已開啟！完成免費註冊後回到此畫面，任選 3 本書的免費閱讀券將自動發放（等待中…）",
           ok: "已確認 {N} 開始！已自動發放任選 3 本書的免費閱讀券 🎉",
           early: "請先完成 {N} 免費註冊再回到此頁" }
@@ -2220,11 +2234,15 @@
       /* ① 무료 열람·보관 */
       '<section class="mz-gate__block mz-gate__block--free" id="mz-gate-invite" data-mz-gate-invite="1">' +
       '<p class="mz-gate__bhead" id="mz-gate-invite-head"></p>' +
+      /* 2026-12-21 순서 역전 — ① 고단가 미션(AI 무료 가입 20초 → +3장)을 맨 위 1순위로 크게 */
+      '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
       '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
       '<p class="mz-gate__offer-t" id="mz-gate-mail-t"></p>' +
       '<p class="mz-gate__offer-s" id="mz-gate-mail-s"></p>' +
       '<a class="mz-gate__invite-btn mz-gate__invite-btn--signup mz-gate__email-go" id="mz-gate-email-go" data-mz-gate-email="1" href="#"></a>' +
       '</div>' +
+      /* ② 친구 초대(+1장)는 아래쪽 보조 수단 */
+      '<p class="mz-gate__auxlabel" id="mz-gate-friend-aux"></p>' +
       '<div class="mz-gate__offer mz-gate__offer--friend" id="mz-gate-offer-friend" data-mz-gate-offer="friend">' +
       '<p class="mz-gate__offer-t" id="mz-gate-friend-t"></p>' +
       '<p class="mz-gate__offer-s" id="mz-gate-friend-s"></p>' +
@@ -2233,8 +2251,6 @@
       '</div>' +
       '<div class="mz-gate__member" id="mz-gate-member"></div>' +
       '</section>' +
-      /* AI 미션(피클·글로벌 AI 무료 가입) — 무광고 구독자는 applyAdFreeMode 가 100% 숨김 */
-      '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
       /* ② 광고 없이 보기 — 무광고 구독 + 단건 구매 */
       '<section class="mz-gate__block mz-gate__block--paid" id="mz-gate-paid">' +
       '<p class="mz-gate__bhead" id="mz-gate-paid-head"></p>' +
@@ -2287,6 +2303,7 @@
     /* ① 무료 열람·보관 */
     var iv = GATE_INVITE_TXT[lang] || GATE_INVITE_TXT.ko;
     put("#mz-gate-invite-head", iv.head || bt.free);
+    put("#mz-gate-friend-aux", iv.aux || "");
     put("#mz-gate-mail-t", iv.mailT);
     put("#mz-gate-mail-s", iv.mailS);
     put("#mz-gate-friend-t", iv.friendT);
@@ -2647,6 +2664,7 @@
     box.innerHTML =
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--free">' +
       '<span class="mz-gate__bhead"></span>' +
+      '<div class="mz-gate-inline__ai" data-mz-gate-inline-ai="1"></div>' +
       '<button type="button" class="mz-gate-inline__invite"></button>' +
       '</div>' +
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--paid">' +
@@ -2686,10 +2704,12 @@
     var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
     var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
     var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
-    /* AI 미션(피클·글로벌 AI) — 무광고 구독자에겐 표시하지 않는다 */
+    /* 2026-12-21 순서 역전 — AI 미션(피클·글로벌 AI 20초 → +3장)을 무료 블록 맨 위 1순위로 */
     if (!isAdFree() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
-      if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
+      var aihost = box.querySelector('.mz-gate-inline__ai');
+      if (ipb && aihost) { ipb.className += " mz-pickle--inline"; aihost.appendChild(ipb); }
+      else if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
     }
     return box;
   }
@@ -3271,6 +3291,45 @@
      유료 구매(?unlock= 코드·결제 구매)면 host 를 제거해 광고 0개를 유지한다. */
   var TOGGLE_AD = { host: null, units: [], kind: "", mo: null, lastIdx: -1, lastChap: null, turns: 0, every: 2, previewMode: null, onChange: null };
   var TOGGLE_ACTIVE_CLASSES = ["active", "on", "cur"];
+  /* 2026-12-21 — 긴 화면(섹션)도 처음·중간·끝 일정 간격으로 광고 슬롯 (광고 면적 30% 이내)
+     · 아래쪽(섹션 바로 뒤) 기존 host 1곳 + 섹션이 2.4화면보다 길면 안쪽에 최대 2곳(처음~12% · 중간~55%) */
+  function clearInPageAds() {
+    [].slice.call(document.querySelectorAll('[data-mz-inpage-ad="1"]')).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+  }
+  function ensureInPageAds(a, lockedPreview) {
+    if (!a) return;
+    var have = a.querySelectorAll('[data-mz-inpage-ad="1"]');
+    if (have.length) {
+      if (!lockedPreview) [].slice.call(have).forEach(function (x) { x.removeAttribute("data-mz-preview-ad"); });
+      return;
+    }
+    var hgt = a.offsetHeight || 0;
+    if (hgt < window.innerHeight * 2.4) return;   /* 짧은 화면은 아래 1곳만 */
+    var adUnit = Math.min(280, Math.round(window.innerHeight * 0.30));
+    var allowed = Math.floor((hgt * 0.30) / adUnit);
+    var want = Math.min(2, Math.max(0, allowed - 1));   /* 아래 host 1곳 + 안쪽 0~2곳 */
+    if (want < 1) return;
+    var kids = [].slice.call(a.children).filter(function (c) {
+      return c.offsetHeight > 0 && !/^(SCRIPT|STYLE)$/.test(c.tagName) && !c.hasAttribute("data-mz-inpage-ad");
+    });
+    if (kids.length < 4) return;
+    var total = 0, i;
+    for (i = 0; i < kids.length; i++) total += kids[i].offsetHeight;
+    var fr = want >= 2 ? [0.12, 0.55] : [0.5];
+    fr.forEach(function (f, n) {
+      var target = total * f, acc = 0, pick = null;
+      for (var k = 0; k < kids.length; k++) { acc += kids[k].offsetHeight; if (acc >= target) { pick = kids[k]; break; } }
+      if (!pick || !pick.parentNode) return;
+      var hh = text("div", "mz-freead");
+      hh.setAttribute("data-mz-free-ad", "1");
+      hh.setAttribute("data-mz-inpage-ad", "1");
+      if (lockedPreview) hh.setAttribute("data-mz-preview-ad", "1");
+      hh.setAttribute("data-mz-ad-reason", "inpage");
+      pick.parentNode.insertBefore(hh, pick.nextSibling);
+      (function (node, delay) { setTimeout(function () { if (node.parentNode) tripleAdUnit(node); }, delay); })(hh, 320 + n * 420);
+    });
+  }
+
   function ensureToggleAd(kind, units) {
     TOGGLE_AD.kind = kind; TOGGLE_AD.units = units;
     if (!TOGGLE_AD.host) {
@@ -3284,7 +3343,7 @@
         var us = TOGGLE_AD.units;
         if (!us || !us.length) return;
         var paidOff = (typeof isUnlocked === "function" && isUnlocked()) || (window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false);
-        if (paidOff) { if (h.parentNode) h.parentNode.removeChild(h); return; }
+        if (paidOff) { if (h.parentNode) h.parentNode.removeChild(h); clearInPageAds(); return; }
         var a = null, idx = -1;
         for (var i = 0; i < us.length; i++) {
           for (var c = 0; c < TOGGLE_ACTIVE_CLASSES.length; c++) {
@@ -3302,6 +3361,7 @@
         if (lockedPreview && GATE.limit > 0 && idx >= GATE.limit) { h.style.display = "none"; return; }
         h.style.display = "";
         var place = function () { if (a.parentNode) a.parentNode.insertBefore(h, a.nextSibling); };
+        try { ensureInPageAds(a, lockedPreview); } catch (e) {}
         if (TOGGLE_AD.lastIdx < 0) {
           TOGGLE_AD.lastIdx = idx; TOGGLE_AD.lastChap = a.getAttribute("data-toc");
           place();
@@ -4208,10 +4268,10 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① 앞 미션: 이메일 등록 · AI 무료 가입 · 공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", s1: "① Quick missions: email · free AI sign-up · share", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずミッション：メール登録・AI無料登録・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先行任務：信箱註冊 · AI 免費註冊 · 分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +3장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +3 passes first · then email · share if needed", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +3枚 · 必要ならメール・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +3 張 · 需要更多再填信箱・分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
   };
   function rewardBreakSvg() {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +

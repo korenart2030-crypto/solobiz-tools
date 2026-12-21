@@ -439,9 +439,19 @@ window.MONETIZE = {
      · partners[] 에 url 이 채워지면 같은 배너 하단에 고단가 AI 제휴 링크(data-mz-global-ai)가 자동으로 붙는다. */
   globalAI: {
     offer: {
-      en: null,   /* 예: { partner: "ElevenLabs", url: "https://...", text: "...", sub: "...", cta: "..." } */
-      ja: null,
-      zh: null
+      /* 2026-12-21 — 고단가 미션(글로벌 AI 20초 무료 체험 → 무료 열람권 3장): /play/ 의 aiGate 와 같은 Perplexity 무료 체험 */
+      en: { partner: "Perplexity", url: "https://www.perplexity.ai/",
+            text: "Free AI assistant — Perplexity", sub: "Try it free for 20 seconds → 3 free book passes",
+            cta: "✨ Try Perplexity free (20 s) → 3 free book passes",
+            hint: "Complete your free sign-up in the new window and return — 3 free book passes are added automatically" },
+      ja: { partner: "Perplexity", url: "https://www.perplexity.ai/",
+            text: "無料AIアシスタント — Perplexity", sub: "20秒の無料体験で無料閲覧券3枚",
+            cta: "✨ Perplexityを20秒無料体験 → 閲覧券3枚",
+            hint: "新しい窓で無料登録を完了して戻ると、3冊の無料閲覧券が自動付与されます" },
+      zh: { partner: "Perplexity", url: "https://www.perplexity.ai/",
+            text: "免費 AI 助手 — Perplexity", sub: "免費體驗 20 秒，送 3 張免費閱覽券",
+            cta: "✨ 免費體驗 Perplexity 20 秒 → 送 3 張閱覽券",
+            hint: "在新視窗完成免費註冊並返回，即自動發放 3 本免費閱讀券" }
     },
     partners: [
       /* 예: { label: "ElevenLabs", url: "", note: "AI voice · free plan" }, { label: "Kit", url: "", note: "newsletter" } */

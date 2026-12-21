@@ -509,7 +509,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .top3--top{margin-top:6px}
 
 /* ---------------- 2026-12-19 유료/무료 버튼 분리 ----------------
-   무료(체험·맛보기·무료판) = 선명한 에메랄드 초록, 맨 위·먼저 / 유료 구매 = 딥 네이비, "1회 결제 · 평생 소장 · 광고 없음" */
+   무료(체험·미리보기·무료판) = 선명한 에메랄드 초록, 맨 위·먼저 / 유료 구매 = 딥 네이비, "1회 결제 · 평생 소장 · 광고 없음" */
 .buylink--main{background:linear-gradient(180deg,#1D4E89 0%,#10335E 100%);color:#FFFDF6;border-color:#0C2A4E;box-shadow:0 6px 18px -8px rgba(12,42,78,.85)}
 .buylink--main:hover{border-color:#081F3A;filter:brightness(1.06)}
 .buylink--free{background:linear-gradient(180deg,#10B981 0%,#059669 100%);color:#FFFFFF;border:2px solid #047857;box-shadow:0 8px 22px -10px rgba(5,150,105,.9);padding:15px 16px}
@@ -525,7 +525,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 /* ── ux-hero:start — 상품 상세 첫 화면 핵심 액션 박스 (2026-12-19 UX 개선) ──────
    "어디서 읽고 어디서 받는지 모르겠다" — 제목·부제 바로 아래에 대형 버튼으로 먼저 보여준다.
    · 무료판: 📖 지금 바로 웹에서 무료 읽기  +  ⬇️ 전체 파일 ZIP 다운로드  +  보조 칩(모의고사·오디오…)
-   · 유료·웹툰: 📖 맛보기 무료 바로 읽기(또는 무료 체험판)  +  💳 구매(가격)  +  보조 칩(웹 바로 열기·도구…) */
+   · 유료·웹툰: 📖 미리보기 무료 바로 읽기(또는 무료 체험판)  +  💳 구매(가격)  +  보조 칩(웹 바로 열기·도구…) */
 .pdp-hero{
   margin:14px 0 14px;padding:14px;
   border:2px solid #0E6B57;border-radius:16px;
@@ -547,7 +547,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .pdp-hero__tx small{font-size:12.5px;font-weight:600;line-height:1.4;opacity:.88}
 .pdp-hero__go{margin-left:auto;flex:none;font-size:22px;font-weight:900;line-height:1}
 
-/* 읽기(무료 웹 읽기 · 유료 맛보기 · 리더 없는 무료판의 ZIP) = 가장 선명한 초록 */
+/* 읽기(무료 웹 읽기 · 유료 미리보기 · 리더 없는 무료판의 ZIP) = 가장 선명한 초록 */
 .pdp-hero__btn--read,.pdp-hero__btn--preview,.pdp-hero__btn--main{
   background:linear-gradient(180deg,#157561 0%,#0C4A3D 100%);border-color:#0C4A3D;
   box-shadow:0 8px 20px -10px rgba(12,74,61,.95);
@@ -662,3 +662,37 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 #catalogGrid .card__title,.catshow__grid .card__title,#grid .card__title,.grid .card__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 #catalogGrid .card__sub,.catshow__grid .card__sub,#grid .card__sub,.grid .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
 #catalogGrid .card__foot,.catshow__grid .card__foot,#grid .card__foot,.grid .card__foot{margin-top:auto}
+
+/* ===== 2026-12-21 무료 보기(광고 있음) / 구매하기(광고 없음) 버튼 + 거미줄 띠 (송중화 님 확정 UX) ===== */
+.card__actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.card__btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 4px;border-radius:9px;font-size:11px;font-weight:900;line-height:1.22;letter-spacing:-.02em;text-decoration:none!important;word-break:keep-all;cursor:pointer;min-height:34px}
+.card__btn--free{background:linear-gradient(180deg,#10B981 0%,#059669 100%);color:#fff;border:1.5px solid #047857;box-shadow:0 5px 12px -8px rgba(5,150,105,.85)}
+.card__btn--free:hover{filter:brightness(1.05)}
+.card__btn--buy{background:#fff;color:#10335E;border:1.5px solid #1D4E89}
+.card:hover .card__btn--buy{background:#10335E;color:#fff}
+.card__actions .card__btn--free:focus-visible,.card__actions .card__btn--buy:focus-visible{outline:3px solid #B58420;outline-offset:2px}
+.pcard__actions{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pcard__actions .card__btn{font-size:11px;padding:6px 4px;min-height:30px}
+@media (max-width:520px){.card__btn{font-size:10.5px;padding:6px 3px;min-height:32px}}
+/* 상단 무료 바로가기 배너 + 분류 사이 1줄 거미줄 바 — 광고·추천 박스(진한 주황 테두리 · 크림 바탕 · AD 뱃지) */
+.freehub{padding:10px 0 2px}
+.freehub__box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:2px solid #ea580c;border-radius:16px;background:#fff7ed;box-shadow:0 8px 22px -18px rgba(194,65,12,.55)}
+.freehub__badge{flex:none;display:inline-block;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap}
+.freehub__links{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;justify-content:flex-end}
+.freehub__a{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 16px;border-radius:999px;border:1.5px solid #c2410c;background:#fff;color:#7c2d12!important;font-size:14px;font-weight:900;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;line-height:1.25}
+.freehub__a:hover{background:#ea580c;color:#fff!important}
+.webstrip{display:flex;align-items:stretch;margin:14px 0 0;border:2px solid #ea580c;border-radius:12px;background:#fff7ed;overflow:hidden;line-height:1.25}
+.webstrip__badge{flex:none;display:flex;align-items:center;padding:0 9px;background:#ea580c;color:#fff;font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.webstrip__a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 5px;color:#7c2d12!important;font-size:12.5px;font-weight:900;text-decoration:none!important;white-space:nowrap;border-left:1px solid #fdba74}
+.webstrip__a:hover{background:#ffedd5}
+body.dark .freehub__box,body.dark .webstrip,[data-theme="dark"] .freehub__box,[data-theme="dark"] .webstrip{background:#271c12;border-color:#d97706}
+body.dark .freehub__a,body.dark .webstrip__a,[data-theme="dark"] .freehub__a,[data-theme="dark"] .webstrip__a{color:#fed7aa!important}
+body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a3412}
+@media (max-width:520px){
+  .freehub__box{padding:9px 10px;gap:8px}
+  .freehub__links{gap:6px;justify-content:stretch}
+  .freehub__a{padding:8px 11px;font-size:12.5px;flex:1 1 auto}
+  .webstrip__a{font-size:11px;padding:7px 3px}
+  .webstrip__badge{font-size:9px;padding:0 6px}
+}
+@media (max-width:360px){.webstrip__a{font-size:10px}}

@@ -987,6 +987,75 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block km-signup-login" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>";
   }
 
+  /* 2026-12-21 — 열람권 획득 방법 순서 역전: ① 고단가 미션(피클 / 글로벌 AI 20초 체험 → 무료 열람권 +3장) 1순위 · ② 친구 초대(+1장) 보조 */
+  var AIM_TXT = {
+    ko: { badge: "① 1순위 미션 · AD", title: "AI 무료 체험 20초 → 무료 열람권 3장 받기",
+          desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 3권이 열람권으로 바로 지급됩니다.",
+          btn: "🥒 피클 AI 무료 시작하고 무료 열람권 3장 받기 →",
+          done: "✅ AI 미션 완료 — 무료 열람권 3장이 지급됐어요!",
+          aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
+    en: { badge: "① Top mission · AD", title: "Free 20-second AI trial → 3 free book passes",
+          desc: "Start {partner} free and come back to this page — 3 free book passes are added automatically.",
+          btn: "✨ Try {partner} free (20 s) → 3 free book passes",
+          done: "✅ AI mission complete — 3 free book passes added!",
+          aux: "② Need more? — Recommend to a friend (+1 pass)" },
+    ja: { badge: "① 最優先ミッション・AD", title: "AI 20秒無料体験 → 無料閲覧券3枚",
+          desc: "{partner} を無料で始めてこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
+          btn: "✨ {partner} を20秒無料体験 → 閲覧券3枚",
+          done: "✅ AIミッション完了 — 無料閲覧券3枚が付与されました！",
+          aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
+    zh: { badge: "① 首要任務 · AD", title: "免費體驗 AI 20 秒 → 送 3 張免費閱覽券",
+          desc: "免費開始 {partner} 後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          btn: "✨ 免費體驗 {partner} 20 秒 → 3 張閱覽券",
+          done: "✅ AI 任務完成 — 已贈送 3 張免費閱覽券！",
+          aux: "② 還不夠？— 推薦給朋友（+1 張）" }
+  };
+  function aiMissionCfg(lang) {
+    lang = normLang(lang);
+    if (lang === "ko") {
+      var purl = "https://pickle.com/i/QB4RWFP2K5KR";
+      try { purl = (window.MONETIZE && window.MONETIZE.pickle && window.MONETIZE.pickle.url) || purl; } catch (e) {}
+      return { url: purl, partner: "피클" };
+    }
+    var g = globalAiOffer(lang);
+    if (g && g.url) return { url: g.url, partner: g.partner || g.name || "AI" };
+    return null;
+  }
+  function aiMissionCardHtml(lang) {
+    lang = normLang(lang);
+    var cfg = aiMissionCfg(lang);
+    if (!cfg) return "";
+    var t = AIM_TXT[lang] || AIM_TXT.ko;
+    var done = missionAiDone();
+    return '<section class="km-mcard km-aimis' + (done ? " is-done" : "") + '" id="km-ai-mission" data-km-ai-mission="1">' +
+      '<span class="km-aimis__badge">' + esc(t.badge) + '</span>' +
+      '<h2 class="km-aimis__title">' + esc(t.title) + '</h2>' +
+      '<p class="km-aimis__desc">' + esc(String(t.desc).replace("{partner}", cfg.partner)) + '</p>' +
+      (done ? '<p class="km-aimis__done">' + esc(t.done) + '</p>'
+            : '<a class="km-aimis__btn" href="' + esc(cfg.url) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1" data-km-ai-link="1">' + esc(String(t.btn).replace("{partner}", cfg.partner)) + '</a>') +
+      '</section>';
+  }
+  function aimAuxLabelHtml(lang) {
+    var t = AIM_TXT[normLang(lang)] || AIM_TXT.ko;
+    return '<p class="km-aimis__aux" data-km-aim-aux="1">' + esc(t.aux) + '</p>';
+  }
+  /* 회원 페이지에서 AI 미션 링크를 누르고 20초 이상 머물렀다 돌아오면(monetize.js 가 없는 페이지) 3장 지급 */
+  function aiMissionGrantOnReturn(lang) {
+    if (window.KorenartGate) return false;          /* 스토어 페이지는 monetize.js 엔진이 지급 */
+    if (!pickleEngineLang()) return false;
+    var raw = lsGet("korenart_pickle_bonus_v1");
+    var cur = null;
+    try { cur = raw ? JSON.parse(raw) : null; } catch (e) {}
+    if (cur && typeof cur.remaining === "number" && cur.remaining > 0) return false;
+    try { if (lsGet("korenart_pickle_claimed_v1") === "1") return false; } catch (e) {}
+    try { lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 3, remaining: 3, granted: true, at: Date.now() })); } catch (e) { return false; }
+    var l = normLang(lang || currentLang());
+    try { toast((AIM_TXT[l] || AIM_TXT.ko).done, 5200); } catch (e) {}
+    try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
+    return true;
+  }
+
   function referralCardHtml(m, lang) {
     var ui = UI(lang);
     var link = m.referral_link || "";
@@ -1508,6 +1577,7 @@
       var away = Date.now() - Number(o.at || 0);
       if (away >= AI_MOVE_MIN_MS) {
         try { lsSet(AI_MOVE_OK_KEY, JSON.stringify({ at: Date.now(), lang: o.lang || "", dwell_ms: away })); } catch (e) {}
+        try { aiMissionGrantOnReturn(o.lang || currentLang()); } catch (e) {}
       }
     } catch (e) {}
   }
@@ -1609,7 +1679,7 @@
   function missionChecklistHtml(lang) {
     var t = MISSION_TXT[lang] || MISSION_TXT.ko;
     function chip(ok, label) { return '<span class="km-uxhub__m ' + (ok ? 'on' : '') + '">' + (ok ? '✓' : '·') + ' ' + label + '</span>'; }
-    return '<p class="km-uxhub__ms">' + chip(missionEmailDone(), t.m1) + chip(missionAiDone(), t.m2) + chip(missionShareDone(), t.m3) + '</p>';
+    return '<p class="km-uxhub__ms">' + chip(missionAiDone(), t.m2) + chip(missionEmailDone(), t.m1) + chip(missionShareDone(), t.m3) + '</p>';
   }
   function rrToday() {
     var d = new Date();
@@ -2214,22 +2284,22 @@
   /* 2026-12-21 최종 확정 — 상세 페이지 테두리 박스 1개: 「평생 매일 1권 무료로 보는 방법」 3줄 + 선행 미션 상태 + [공유하기] + 작은 GAMEOK 링크 */
   var UXM_TXT = {
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
-          l1: "① 앞 미션: 이메일 등록 · AI 무료 가입 · 공유(또는 친구 초대)",
+          l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 3장 · 더 필요하면 이메일·친구 초대",
           l2: "② 유료 본문 25화면 정독 → 매일 열람권 +1장 자동 지급",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900($2.99/¥390) 구독",
           share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
-          l1: "① Quick missions: email · free AI sign-up · share (or invite a friend)",
+          l1: "① First: free AI sign-up (20 s) → 3 free book passes · then email · share with a friend if you need more",
           l2: "② Read 25 paid screens → +1 free book pass every day",
           l3: "③ Prefer it simple, no ads → ₩2,900 ($2.99 / ¥390) a month",
           share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
-          l1: "① まずミッション：メール登録・AI無料登録・シェア（または友だち招待）",
+          l1: "① まずAI無料登録（20秒）→ 無料閲覧券3枚 · もっと必要ならメール・友だち招待",
           l2: "② 有料本文25画面読了 → 毎日閲覧券 +1枚を自動プレゼント",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390（₩2,900 / $2.99）プラン",
           share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
-          l1: "① 先行任務：信箱註冊 · AI 免費註冊 · 分享（或邀請好友）",
+          l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 3 張 · 還需要再填信箱・邀請好友",
           l2: "② 讀完付費本文 25 畫面 → 每天自動 +1 張閱覽券",
           l3: "③ 想更輕鬆無廣告 → 每月 $2.99（₩2,900 / ¥390）訂閱",
           share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" }
@@ -2600,7 +2670,8 @@
         "</details>" +
         '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>" +
         "</form></section>";
-      h += '<section class="km-mcard"><div class="km-both-box"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
+      h += aiMissionCardHtml(lang);
+      h += '<section class="km-mcard">' + aimAuxLabelHtml(lang) + '<div class="km-both-box"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
         '<p class="km-hint km-signup-hint">' + esc(cx("signup_step2", lang).replace(/^②\s*/, "") + " → " + cx("signup_step3", lang).replace(/^③\s*/, "")) + "</p></section>";
       h += '<section class="km-mcard km-loginrow" id="km-mp-loginrow"><span class="km-loginrow__t">' + esc(x("have_member_short", lang)) + '</span>' +
         '<button type="button" class="km-btn km-btn--ghost km-btn--sm" id="km-mp-login-btn" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
@@ -2617,6 +2688,7 @@
     var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
     h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
     h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
+    h += aiMissionCardHtml(lang);
     h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
       '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
     if (bonusCredits >= 1) {
@@ -2629,7 +2701,7 @@
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
     }
     h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
-    h += '<section class="km-mcard">' + referralCardHtml(m, lang) + "</section>";
+    h += '<section class="km-mcard">' + aimAuxLabelHtml(lang) + referralCardHtml(m, lang) + "</section>";
 
     var ud = m.unlocked_details || [];
     h += '<section class="km-mcard"><h2>' + esc(ui.unlocked_title || "") + "</h2>";

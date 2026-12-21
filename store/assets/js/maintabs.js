@@ -79,6 +79,46 @@
     }
   };
 
+  /* 2026-12-21 — 거미줄 1줄 바: 분류와 분류 사이(더보기 버튼 아래)에 무료 게임·무료 사주·무료 전자책 3종 링크 */
+  var FREE_HUB = {
+    ko: { badge: "AD · 추천", game: "🎮 무료 게임", luck: "🔮 무료 사주", book: "📖 무료 전자책", aria: "무료 바로가기",
+          play: "https://korenart.kr/play/ko/", fortune: "https://gameok.net/fortune/ko/" },
+    en: { badge: "SPONSORED · PICK", game: "🎮 Free Games", luck: "🔮 Free Fortune", book: "📖 Free E-books", aria: "Free shortcuts",
+          play: "https://korenart.kr/play/en/", fortune: "https://gameok.net/fortune/en/" },
+    ja: { badge: "AD・おすすめ", game: "🎮 無料ゲーム", luck: "🔮 無料占い", book: "📖 無料の電子書籍", aria: "無料ショートカット",
+          play: "https://korenart.kr/play/ja/", fortune: "https://gameok.net/fortune/ja/" },
+    zh: { badge: "AD・推薦", game: "🎮 免費遊戲", luck: "🔮 免費命理", book: "📖 免費電子書", aria: "免費快捷入口",
+          play: "https://korenart.kr/play/zh/", fortune: "https://gameok.net/fortune/zh/" }
+  };
+  function webstripHtml(l) {
+    var F = FREE_HUB[l] || FREE_HUB.ko;
+    return '<nav class="webstrip" aria-label="' + F.aria + '">' +
+      '<span class="webstrip__badge">' + F.badge + '</span>' +
+      '<a class="webstrip__a" href="' + F.play + '">' + F.game + '</a>' +
+      '<a class="webstrip__a" href="' + F.fortune + '" target="_blank" rel="noopener">' + F.luck + '</a>' +
+      '<a class="webstrip__a" href="#catalog">' + F.book + '</a>' +
+      '</nav>';
+  }
+  /* 카드의 '무료 보기 (광고 있음)' 버튼(span) → 카드 링크(PDP) 대신 무료 열람으로 이동 */
+  function bindCardFree() {
+    if (window.__cardFreeBound) return; window.__cardFreeBound = 1;
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      var href = el.getAttribute("data-card-free-href");
+      if (href) window.location.href = href;
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      var href = el.getAttribute("data-card-free-href");
+      if (href) window.location.href = href;
+    }, true);
+  }
+
   var HASH_TAB = {
     cert: "cert", certs: "cert", civil: "cert",
     career: "fairy", lang: "fairy", toeic: "fairy", ncs: "fairy", langjob: "fairy", conv: "fairy",
@@ -99,6 +139,7 @@
   }
 
   function boot() {
+    bindCardFree();
     var nav = document.getElementById("maintabs");
     var grid = document.getElementById("catalogGrid");
     if (!nav || !grid) return;
@@ -218,6 +259,7 @@
           }).join("") + '</div>' +
           '<button type="button" class="catshow__more" data-tab-open="' + k + '">' + S.more +
           ' <span>' + T.tabs[k] + ' ' + n + T.unit + '</span></button>' +
+          webstripHtml(lang) +
           '</section>';
       });
       showcase.innerHTML = html;
