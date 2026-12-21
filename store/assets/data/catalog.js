@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 285종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 287종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 285종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 287종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 285종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 287종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "285 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "287 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 285 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 287 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (285 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (287 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全285点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全287点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体285点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体287点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体285点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体287点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 285 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 287 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 285 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 287 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 285 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 287 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -29194,6 +29194,424 @@ window.STORE = {
     "big_jp": "assets/covers/us-realtor-en-en.webp",
     "cn": "assets/covers/us-realtor-en-en-card.webp",
     "big_cn": "assets/covers/us-realtor-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "sharoushi-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 社会保険労務士(사노사) 완전공략 정식 교재 (일본어판)",
+    "en": "2027 Social Insurance Labor Consultant (Sharōshi) Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 社会保険労務士 完全攻略 正統教材",
+    "cn": "2027 社會保險勞務士 完全攻略 正統教材（日文版）"
+   },
+   "sub": {
+    "kr": "약 150 페이지 (100 화면) · 2027 社会保険労務士 完全攻略 正統教材 · 10과목(労働基準法·労働安全衛生法·労災保険法·雇用保険法·労働保険徴収法·労働一般常識·健康保険法·国民年金法·厚生年金保険法·社会保険一般常識) · 選択式·事例問題 12유형 · 条文核心60選 · 実戦模擬100問·詳細解説100 · 図解 331점 · 保存 체크리스트 99박스(516항목) · 表 88점 · 計算 카드 33매 · 比較 카드 20매 · 要点 카드 100점 · 付録A〜G",
+    "en": "Approx. 150 pages (100 screens) · 2027 Social Insurance Labor Consultant (Sharōshi) textbook (Japanese edition) · 10 subjects (Labor Standards Act · Industrial Safety and Health Act · Workers' Compensation Insurance Act · Employment Insurance Act · Labor Insurance Collection Act · Labor General Knowledge · Health Insurance Act · National Pension Act · Employees' Pension Insurance Act · Social Insurance General Knowledge) · 12 selection & case question types · 60 core statutory provisions · 100 practice questions with 100 explanations · 331 SVG figures · 99 saved checklists (516 items) · 88 tables · 33 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 150 ページ (100 画面) · 2027 社会保険労務士 完全攻略 正統教材 · 10科目（労働基準法·労働安全衛生法·労災保険法·雇用保険法·労働保険徴収法·労働一般常識·健康保険法·国民年金法·厚生年金保険法·社会保険一般常識）· 選択式·事例問題12類型 · 条文核心60選 · 実戦模擬100問·詳細解説100 · 図解 331点 · 保存チェックリスト 99ボックス(516項目) · 表 88点 · 計算カード 33枚 · 比較カード 20枚 · 要点カード 100点 · 付録A〜G",
+    "cn": "約 150 頁 (100 畫面) · 2027 社會保險勞務士 完全攻略 正統教材（日文版）· 10 科目（労働基準法·労働安全衛生法·労災保険法·雇用保険法·労働保険徴収法·労働一般常識·健康保険法·国民年金法·厚生年金保険法·社会保険一般常識）· 選擇式·案例題 12 類型 · 條文核心 60 選 · 實戰模擬 100 問·詳細解說 100 · 圖解 331 點 · 儲存型檢核表 99 盒（516 項）· 表 88 點 · 計算卡 33 張 · 比較卡 20 張 · 要點卡 100 張 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "사회보험노무사 시험은 1년에 1회, 択一式 10과목 70문항(280점)과 選択式 8과목 40점, 합계 320점 만점에 총점 192점 이상·과목별 최저점(択一 4점·選択 3점)을 모두 넘어야 합니다 — 図解 331점과 100화면으로 정리한 정식 교재.",
+    "en": "Japan's Social Insurance Labor Consultant exam is held once a year: 70 multiple-choice questions across 10 subjects (280 points) plus 8 fill-in-the-blank selection subjects (40 points) out of 320, requiring 192 overall and minimum per-subject scores — a 100-screen textbook with 331 figures, 60 core provisions and 100 practice questions.",
+    "jp": "社会保険労務士試験は年1回、択一式10科目70問（280点）＋選択式8科目40点の320点満点。総点数192点以上と科目別最低点数（択一4点・選択3点）の両方が必要 — 図解331点と100画面で整理した正規教材。",
+    "cn": "社會保險勞務士考試每年一次，択一式 10 科目 70 題（280 分）＋選択式 8 科目 40 分、滿分 320 分，須達總分 192 分以上且各科目達最低分（択一 4 分·選択 3 分）— 以 331 張圖解與 100 畫面整理的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 150 페이지 (100 화면) — 図解331点 · 保存チェックリスト99ボックス(516項目) · 表88点 · 計算カード33枚 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+     "PART 1 労働基準法(p6〜p14, 9화면) · PART 2 労働安全衛生法(p15〜p18, 4화면, 무료 미리보기 끝 p18) · PART 3 労災保険法(p19〜p24, 6화면) · PART 4 雇用保険法(p25〜p30, 6화면) · PART 5 労働保険徴収法(p31〜p34, 4화면)",
+     "PART 6 労働一般常識(p35〜p37, 3화면) · PART 7 健康保険法(p38〜p44, 7화면) · PART 8 国民年金法(p45〜p50, 6화면) · PART 9 厚生年金保険法(p51〜p57, 7화면) · PART 10 社会保険一般常識(p58〜p60, 3화면) · 選択式·事例問題12類型(p61〜p66) · 直前総整理(p67〜p68)",
+     "条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88, 4択①〜④ 정답 각25문) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99: 届出期限·時効·数字50 · 給付率·支給要件40 · 比較カード20 · ひっかけ罠50 · 試験直前10分 · 16週間チェックリスト · 社会保険労務用語60)",
+     "웹 리더 — korenart.kr/read/sharoushi-jp · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 150 pages (100 screens) — 331 SVG figures · 99 saved checklists (516 items) · 88 tables · 33 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 core statutory provisions · 100 practice questions · 100 explanations · Appendices A–G",
+     "Part 1 Labor Standards Act (p6–p14, 9 screens) · Part 2 Industrial Safety and Health Act (p15–p18, 4 screens, free preview ends at p18) · Part 3 Workers' Compensation Insurance Act (p19–p24, 6 screens) · Part 4 Employment Insurance Act (p25–p30, 6 screens) · Part 5 Labor Insurance Collection Act (p31–p34, 4 screens)",
+     "Part 6 Labor General Knowledge (p35–p37, 3 screens) · Part 7 Health Insurance Act (p38–p44, 7 screens) · Part 8 National Pension Act (p45–p50, 6 screens) · Part 9 Employees' Pension Insurance Act (p51–p57, 7 screens) · Part 10 Social Insurance General Knowledge (p58–p60, 3 screens) · 12 selection & case question types (p61–p66) · Final summary (p67–p68)",
+     "60 core statutory provisions (C01–C60, p69–p78) · 100 practice questions (Q01–Q100, p79–p88, 4 choices ①–④, 25 each) · 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99: filing deadlines, prescription & figures 50 · benefit rates & requirements 40 · 20 comparison cards · 50 traps · final 10 minutes · 16-week checklist · 60 labor & social insurance terms)",
+     "Web reader — korenart.kr/read/sharoushi-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 150 ページ (100 画面) — 図解331点 · 保存チェックリスト99ボックス(516項目) · 表88点 · 計算カード33枚 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
+     "PART 1 労働基準法（p6〜p14・9画面）· PART 2 労働安全衛生法（p15〜p18・4画面、無料プレビュー終了はp18）· PART 3 労災保険法（p19〜p24・6画面）· PART 4 雇用保険法（p25〜p30・6画面）· PART 5 労働保険徴収法（p31〜p34・4画面）",
+     "PART 6 労働一般常識（p35〜p37・3画面）· PART 7 健康保険法（p38〜p44・7画面）· PART 8 国民年金法（p45〜p50・6画面）· PART 9 厚生年金保険法（p51〜p57・7画面）· PART 10 社会保険一般常識（p58〜p60・3画面）· 選択式・事例問題12類型（p61〜p66）· 直前総整理（p67〜p68）",
+     "条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88, 4択①〜④ 正解各25問) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99: 届出期限・時効・数字50 · 給付率・支給要件40 · 比較カード20 · ひっかけ罠50 · 試験直前10分 · 16週間チェックリスト · 社会保険労務用語60)",
+     "ウェブリーダー — korenart.kr/read/sharoushi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 150 頁 (100 畫面) — 圖解 331 點 · 儲存型檢核表 99 盒（516 項）· 表 88 點 · 計算卡 33 張 · 比較卡 20 張 · 要點卡 100 張 · 完整目錄 100 連結 · 條文核心 60 選 · 實戰模擬 100 問 · 詳細解說 100 · 附錄 A〜G",
+     "PART 1 労働基準法（p6~p14·9 畫面）· PART 2 労働安全衛生法（p15~p18·4 畫面，免費試閱結束於 p18）· PART 3 労災保険法（p19~p24·6 畫面）· PART 4 雇用保険法（p25~p30·6 畫面）· PART 5 労働保険徴収法（p31~p34·4 畫面）",
+     "PART 6 労働一般常識（p35~p37·3 畫面）· PART 7 健康保険法（p38~p44·7 畫面）· PART 8 国民年金法（p45~p50·6 畫面）· PART 9 厚生年金保険法（p51~p57·7 畫面）· PART 10 社会保険一般常識（p58~p60·3 畫面）· 選擇式·案例題 12 類型（p61~p66）· 直前總整理（p67~p68）",
+     "條文核心 60 選(C01~C60, p69~p78) · 實戰模擬 100 問(Q01~Q100, p79~p88, 4 選 ①〜④ 各 25 題) · 詳細解說(A01~A100, p89~p93) · 附錄 A〜G(p94~p99: 屆出期限·時效·數字 50 · 給付率·支給要件 40 · 比較卡 20 · 陷阱 50 · 考前 10 分鐘 · 16 週檢核表 · 社會保險勞務用語 60)",
+     "網頁閱讀器 — korenart.kr/read/sharoushi-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥500",
+    "en": "¥500",
+    "jp": "¥500",
+    "cn": "¥500"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 150,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 150쪽)",
+    "en": "Web reader, 100 screens (approx. 150 pages)",
+    "jp": "ウェブリーダー100画面（約150ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 150 頁）"
+   },
+   "list_price": {
+    "kr": "¥2,980",
+    "en": "¥2,980",
+    "jp": "¥2,980",
+    "cn": "¥2,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "社会保険労務士",
+     "사노사",
+     "사회보험노무사"
+    ],
+    "en": [
+     "Sharoushi",
+     "Social Insurance Labor Consultant",
+     "社労士"
+    ],
+    "jp": [
+     "社会保険労務士",
+     "社労士",
+     "社労士試験"
+    ],
+    "cn": [
+     "社會保險勞務士",
+     "社労士",
+     "社会保険労務士"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 社会保険労務士 시험의 10과목을 100화면에 담고, 図解 331점 · 保存 체크리스트 99박스(516항목) · 表 88점 · 計算 카드 33매 · 比較 카드 20매 · 要点 카드 100점 · 選択式·事例問題 12유형 · 条文核心 60선 · 実戦模擬 100문·詳細解説 100 · 付録 A〜G로 정리했습니다.",
+    "en": "All 10 subjects of the 2027 Social Insurance Labor Consultant exam in 100 screens: 331 figures, 99 saved checklists (516 items), 88 tables, 33 calculation cards, 20 comparison cards, 100 key cards, 12 selection and case question types, 60 core provisions, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027 社会保険労務士試験の10科目を100画面に。図解331点、保存チェックリスト99ボックス（516項目）、表88点、計算カード33枚、比較カード20枚、要点カード100点、選択式・事例問題12類型、条文核心60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 社會保險勞務士考試的 10 科目收錄於 100 畫面：圖解 331 點、儲存型檢核表 99 盒（516 項）、表 88 點、計算卡 33 張、比較卡 20 張、要點卡 100 張、選擇式·案例題 12 類型、條文核心 60 選、實戰模擬 100 問、詳細解說 100、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2027년 社会保険労務士 시험을 준비하며 10과목 이론과 계산 문제를 한 권으로 정리하고, 실전 모의 100문과 条文核心 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Social Insurance Labor Consultant exam who want all 10 subjects and the calculation questions in one volume, finished with 100 practice questions and 60 core provisions.",
+    "jp": "2027年度の社会保険労務士試験に向けて10科目の理論と計算問題を一冊で整理し、実戦模擬100問と条文核心60選で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年社會保險勞務士考試、想以一冊整理 10 科目理論與計算題，並以實戰模擬 100 問與條文核心 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "社労士 2027",
+     "약 150페이지 (100화면)",
+     "図解 331점",
+     "条文核心 60선",
+     "実戦模擬 100문",
+     "付録 A〜G"
+    ],
+    "en": [
+     "Sharoushi 2027",
+     "Approx. 150 pages (100 screens)",
+     "331 SVG figures",
+     "60 core provisions",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "社労士 2027",
+     "約150ページ (100画面)",
+     "図解331点",
+     "条文核心60選",
+     "実戦模擬100問",
+     "付録A〜G"
+    ],
+    "cn": [
+     "社労士 2027",
+     "約 150 頁 (100 畫面)",
+     "圖解 331 點",
+     "條文核心 60 選",
+     "實戰模擬 100 問",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 社会保険労務士 完全攻略 正統教材（日本語版）| 100画面 · 図解331点 · 実戦模擬100問",
+    "en": "2027 Social Insurance Labor Consultant (Sharōshi) Complete Mastery Textbook (Japanese edition)",
+    "jp": "2027 社会保険労務士 完全攻略 正統教材 | 100画面 · 図解331点 · 条文核心60選 · 実戦模擬100問",
+    "cn": "2027 社會保險勞務士 完全攻略 正統教材（日文版）| 100 畫面 · 圖解 331 點 · 實戰模擬 100 問"
+   },
+   "seoDesc": {
+    "kr": "약 150 페이지 (100 화면) · 労働基準法·労働安全衛生法·労災保険法·雇用保険法·労働保険徴収法·労働一般常識·健康保険法·国民年金法·厚生年金保険法·社会保険一般常識 · 図解 331점 · 保存 체크리스트 99박스(516항목) · 条文核心 60선 · 実戦模擬 100문·詳細解説 100 · 付録 A〜G · ¥500.",
+    "en": "Approx. 150 pages (100 screens) · 10 subjects · 331 SVG figures · 99 saved checklists (516 items) · 60 core provisions · 100 practice questions with 100 explanations · Appendices A–G · ¥500.",
+    "jp": "約 150 ページ (100 画面) · 労働基準法9·労働安全衛生法4·労災保険法6·雇用保険法6·労働保険徴収法4·労働一般常識3·健康保険法7·国民年金法6·厚生年金保険法7·社会保険一般常識3画面 · 図解331点 · 保存チェックリスト99ボックス(516項目) · 条文核心60選 · 実戦模擬100問·詳細解説100 · 付録A〜G · ¥500.",
+    "cn": "約 150 頁 (100 畫面) · 圖解 331 點 · 儲存型檢核表 99 盒（516 項） · 條文核心 60 選 · 實戰模擬 100 問·詳細解說 100 · 附錄 A〜G · ¥500."
+   },
+   "cover": {
+    "kr": "assets/covers/sharoushi-jp-ja-card.webp",
+    "big_kr": "assets/covers/sharoushi-jp-ja.webp",
+    "en": "assets/covers/sharoushi-jp-ja-card.webp",
+    "big_en": "assets/covers/sharoushi-jp-ja.webp",
+    "jp": "assets/covers/sharoushi-jp-ja-card.webp",
+    "big_jp": "assets/covers/sharoushi-jp-ja.webp",
+    "cn": "assets/covers/sharoushi-jp-ja-card.webp",
+    "big_cn": "assets/covers/sharoushi-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "bookkeeper-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 記帳士(기장사) 국가시험 완전공략 정식 교재 (번체중국어판)",
+    "en": "2027 Taiwan Bookkeeper National Exam — Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・記帳士 国家試験 完全攻略 正統教材（繁体字中国語版）",
+    "cn": "2027 記帳士 國家考試 完全攻略 正統教材（會計學概要·稅務相關法規·租稅申報實務·記帳相關法規·實戰100題）"
+   },
+   "sub": {
+    "kr": "약 352쪽 (100화면) · 2027 記帳士 국가시험 정식 교재 · 4대 전문과목(會計學概要·稅務相關法規概要·租稅申報實務·記帳相關法規概要) · 申報計算 綜合實戰 12유형 · 시험 전 핵심 조문·숫자 60선(C01~C60) · 실전 모의 100문항＋해설 100 · 圖表 303개 · 저장형 체크리스트 99박스(506항목) · 표 72개 · 계산예 39개 · 비교 카드 20개 · 핵심 카드 100개 · 부록 A~G",
+    "en": "Approx. 352 pages (100 screens) · 2027 Taiwan Bookkeeper National Exam textbook (Traditional Chinese edition) · 4 professional subjects (Accounting Principles · Tax Laws · Tax Return Practice · Bookkeeping Regulations) · 12 comprehensive filing & calculation question types · 60 core provisions & figures (C01–C60) · 100 practice questions with 100 explanations · 303 figures · 99 saved checklists (506 items) · 72 tables · 39 calculation examples · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 352 ページ (100 画面) · 2027 台湾・記帳士 国家試験 正規教材（繁体字中国語版）· 4 大専門科目（會計學概要·稅務相關法規概要·租稅申報實務·記帳相關法規概要）· 申報計算 綜合実戦 12 題型 · 試験前核心条文数字 60 選（C01〜C60）· 実戦模擬 100 題·解説 100 · 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 表 72 点 · 計算例 39 点 · 比較カード 20 枚 · 要点カード 100 点 · 付録 A〜G",
+    "cn": "約 352 頁 (100 畫面) · 2027 記帳士 國家考試 正統教材 · 四大專業科目（會計學概要·稅務相關法規概要·租稅申報實務·記帳相關法規概要）· 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選（C01–C60）· 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項）· 表格 72 個 · 計算例 39 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "대만 記帳士 국가시험은 4개 전문과목(會計學概要·稅務相關法規概要·租稅申報實務·記帳相關法規概要), 총점 60점 이상 합격에 한 과목 0점·전문과목 평균 50점 미만이면 불합격 — 圖表 303개와 실전 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Taiwan's Bookkeeper National Exam has four professional subjects, passes at 60 overall, and fails a zero score or a professional-subject average under 50 — a 100-screen textbook with 303 figures, 60 core provisions and 100 practice questions with 100 explanations.",
+    "jp": "台湾・記帳士 国家試験は 4 つの専門科目、総成績 60 点で合格（1 科目 0 点・専門科目平均 50 点未満は不合格）— 図表 303 点と実戦 100 問·解説 100 で 100 画面に整理した正規教材。",
+    "cn": "記帳士國考考四大專業科目，總成績滿 60 分及格，任一科 0 分或專業科目平均未滿 50 分不予及格 — 以圖表 303 張與實戰 100 題＋100 題詳解整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 352쪽 (100화면) — 圖表 303개 · 저장 체크리스트 99박스(506항목) · 표 72개 · 계산예 39개 · 비교 카드 20개 · 핵심 카드 100개 · 전체 목차 100링크 · 시험 전 핵심 조문·숫자 60선(C01~C60) · 실전 100문항＋해설 100 · 부록 A~G",
+     "PART 1 會計學概要(p5~p18) — 회계순환·현금과 채권·재고·유형자산·부채·자본·수익인식·재무비율·현금흐름표·원가관리회계 (무료 미리보기 끝 p18)",
+     "PART 2 稅務相關法規概要(p19~p32) — 稅捐稽徵法·所得稅法·營業稅法·遺產及贈與稅法·기타 세목 · PART 3 租稅申報實務(p33~p46) — 401 신고·원천징수·종합소득세·법인세 결산신고·미배분이익·부동산합일 2.0·유산증여세 신고",
+     "PART 4 記帳相關法規概要(p47~p58) — 記帳士法·商業會計法·商業會計處理準則·公司法·상업등기법·행정절차법·직업윤리 · PART 5 申報計算綜合實戰 12題型(p59~p68) · PART 6 考前核心條文數字 60選(C01~C60, p69~p78) · PART 7 實戰模擬 100題(Q01~Q100, p79~p88) · PART 8 詳解(A01~A100, p89~p93)",
+     "부록 A~G(p94~p99: 중요 세율·한도 50 · 법규 벌칙·기한 40 · 비교 카드 20 · 함정 50 · 시험 10분 전 · 16주 독서목록 · 회계세무 용어 60) · 웹 리더 — korenart.kr/read/bookkeeper-zh · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 352 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 72 tables · 39 calculation examples · 20 comparison cards · 100 key cards · 100-link contents · 60 core provisions & figures (C01–C60) · 100 practice questions with 100 explanations · Appendices A–G",
+     "Part 1 Accounting Principles (p5–p18) — accounting cycle · cash & receivables · inventories · PP&E · intangibles & liabilities · equity · revenue recognition · financial ratios · cash flow statement · cost & management accounting (free preview ends at p18)",
+     "Part 2 Tax Laws (p19–p32) — Tax Collection Act · Income Tax Act · Business Tax Act · Estate and Gift Tax Act · other taxes · Part 3 Tax Return Practice (p33–p46) — 401 filing · withholding · individual and corporate income tax returns · undistributed earnings · house & land transaction tax 2.0 · estate and gift tax returns",
+     "Part 4 Bookkeeping Regulations (p47–p58) — Bookkeeper Act · Business Accounting Act · Regulations on Business Accounting · Company Act · Business Registration Act · Administrative Procedure Act · professional ethics · Part 5 12 comprehensive filing & calculation question types (p59–p68) · Part 6 60 core provisions & figures (C01–C60, p69–p78) · Part 7 100-question practice exam (Q01–Q100, p79–p88) · Part 8 100 explanations (A01–A100, p89–p93)",
+     "Appendices A–G (p94–p99: 50 tax rates & limits · 40 penalties & deadlines · 20 comparison cards · 50 exam traps · final 10 minutes · 16-week study list · 60 accounting & tax terms) · Web reader — korenart.kr/read/bookkeeper-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 352 ページ (100 画面) — 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 表 72 点 · 計算例 39 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 試験前核心条文数字 60 選（C01〜C60）· 実戦模擬 100 題＋解説 100 · 付録 A〜G",
+     "PART 1 會計學概要（p5〜p18）— 会計循環・現金と債権・棚卸資産・有形固定資産・負債・資本・収益認識・財務比率・キャッシュフロー計算書・原価管理会計（無料プレビュー終了は p18）",
+     "PART 2 稅務相關法規概要（p19〜p32）— 稅捐稽徵法・所得稅法・營業稅法・遺產及贈與稅法・その他税目 · PART 3 租稅申報實務（p33〜p46）— 401 申告・源泉徴収・総合所得税・法人所得税確定申告・未分配利益・不動産合一 2.0・遺産贈与税申告",
+     "PART 4 記帳相關法規概要（p47〜p58）— 記帳士法・商業會計法・商業會計處理準則・公司法・商業登記法・行政手続法・職業倫理 · PART 5 申報計算 綜合実戦 12 題型（p59〜p68）· PART 6 試験前核心条文数字 60 選（C01〜C60, p69〜p78）· PART 7 実戦模擬 100 題（Q01〜Q100, p79〜p88）· PART 8 解説（A01〜A100, p89〜p93）",
+     "付録 A〜G（p94〜p99：重要税率と限度額 50 · 法規罰則と期限 40 · 比較カード 20 · 国家試験の罠 50 · 試験直前 10 分 · 16 週読書リスト · 会計税務用語 60）· ウェブリーダー — korenart.kr/read/bookkeeper-zh · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 352 頁 (100 畫面) — 圖表 303 張 · 儲存型檢核表 99 盒(506 項) · 表格 72 個 · 計算例 39 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前核心條文數字 60 選（C01–C60）· 實戰模擬 100 題＋100 題詳解 · 附錄 A~G",
+     "PART 1 會計學概要（p5~p18）— 財務報導架構與借貸法則 · 會計循環 · 現金與應收款項 · 存貨 · 不動產廠房及設備 · 無形資產與負債 · 權益 · 收入認列 · 財務比率 · 現金流量表 · 管理會計與成本會計（免費試閱結束於 p18）",
+     "PART 2 稅務相關法規概要（p19~p32）— 稅捐稽徵法 · 所得稅法 · 營業稅法 · 遺產及贈與稅法 · 其他稅目與租稅優惠 · PART 3 租稅申報實務（p33~p46）— 401 申報 · 403/404 · 扣繳 · 綜所稅結算 · 營所稅結算 · 未分配盈餘 · 房地合一 2.0 · 遺贈稅申報",
+     "PART 4 記帳相關法規概要（p47~p58）— 記帳士法 · 商業會計法 · 商業會計處理準則 · 公司法 · 商業登記法 · 行政程序法 · 職業倫理 · PART 5 申報計算綜合實戰 12 題型（p59~p68）· PART 6 考前核心條文數字 60 選（C01~C60，p69~p78）· PART 7 實戰模擬 100 題（Q01~Q100，p79~p88）· PART 8 詳解（A01~A100，p89~p93）",
+     "附錄 A–G（p94~p99：重要稅率與限額 50 · 法規罰則與期限 40 · 比較卡 20 · 國考陷阱 50 · 考前 10 分鐘 · 16 週讀書清單 · 會計稅務專業術語 60）· 網頁閱讀器 — korenart.kr/read/bookkeeper-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 352,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 352쪽)",
+    "en": "Web reader, 100 screens (approx. 352 pages)",
+    "jp": "ウェブリーダー100画面（約352ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 352 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "記帳士",
+     "기장사",
+     "대만 기장사"
+    ],
+    "en": [
+     "Taiwan bookkeeper exam",
+     "Bookkeeper",
+     "記帳士"
+    ],
+    "jp": [
+     "記帳士",
+     "台湾 記帳士",
+     "台湾 国家試験"
+    ],
+    "cn": [
+     "記帳士",
+     "記帳士考試",
+     "國家考試"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 記帳士 국가시험의 4대 전문과목을 100화면에 담고, 圖表 303개 · 저장형 체크리스트 99박스(506항목) · 표 72개 · 계산예 39개 · 비교 카드 20개 · 핵심 카드 100개 · 申報計算綜合實戰 12題型 · 考前核心條文數字 60選 · 實戰模擬 100題·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All four professional subjects of the 2027 Taiwan Bookkeeper National Exam in 100 screens: 303 figures, 99 saved checklists (506 items), 72 tables, 39 calculation examples, 20 comparison cards, 100 key cards, 12 filing and calculation question types, 60 core provisions, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027 台湾・記帳士 国家試験の 4 大専門科目を 100 画面に。図表 303 点、保存チェックリスト 99 ボックス（506 項目）、表 72 点、計算例 39 点、比較カード 20 枚、要点カード 100 点、申報計算 綜合実戦 12 題型、試験前核心条文数字 60 選、実戦 100 題·解説 100、付録 A〜G で整理。",
+    "cn": "將 2027 記帳士國家考試四大專業科目收錄於 100 畫面：圖表 303 張、儲存型檢核表 99 盒（506 項）、表格 72 個、計算例 39 張、比較卡 20 張、核心卡 100 張、申報計算綜合實戰 12 題型、考前核心條文數字 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027 記帳士 국가시험을 준비하며 4대 전문과목 이론과 계산·신고 실무를 한 권으로 정리하고, 실전 100문항과 해설 100으로 마무리 점검을 하려는 대만 記帳士 수험생.",
+    "en": "Taiwan bookkeeping candidates preparing for the 2027 Bookkeeper National Exam who want all four professional subjects and the filing calculations in one volume, finished with 100 practice questions and 100 explanations.",
+    "jp": "2027 記帳士 国家試験に向けて 4 大専門科目の理論と申報計算を一冊で整理し、実戦 100 問·解説 100 で総仕上げをしたい台湾の受験生。",
+    "cn": "準備 2027 記帳士國考、想以一冊整理四大專業科目理論與申報計算，並以 100 題實戰與 100 題詳解總複習的臺灣考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "記帳士 2027",
+     "약 352쪽 (100 화면)",
+     "圖表 303 張",
+     "核心條文數字 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Bookkeeper exam 2027",
+     "Approx. 352 pages (100 screens)",
+     "303 figures",
+     "60 core provisions",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "記帳士 2027",
+     "約 352 ページ (100 画面)",
+     "図表 303 点",
+     "試験前核心条文数字 60 選",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "記帳士 2027",
+     "約 352 頁 (100 畫面)",
+     "圖表 303 張",
+     "考前核心條文數字 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 記帳士 國家考試 완전공략 정식 교재（번체중국어판）| 100 畫面 · 圖表 303 張 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Bookkeeper National Exam — Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾・記帳士 国家試験 完全攻略 正統教材（繁体字中国語版）| 100 画面 · 図表 303 点 · 実戦模擬 100 題",
+    "cn": "2027 記帳士 國家考試 完全攻略 正統教材（會計學概要·稅務相關法規·租稅申報實務·記帳相關法規·實戰100題）| 100 畫面 · 圖表 303 張 · 核心條文數字 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 352쪽 (100 畫面) · 4대 전문과목 · 申報계산 綜合實戰 12 유형 · 考前核心條文數字 60選 · 實戰模擬 100題＋100題해설 · 圖表 303張 · 儲存형 체크리스트 99盒(506항목) · 附錄 A~G · US$4.99.",
+    "en": "Approx. 352 pages (100 screens) · 4 professional subjects · 12 filing & calculation question types · 60 core provisions · 100 practice questions with 100 explanations · 303 figures · 99 saved checklists (506 items) · Appendices A–G · US$4.99.",
+    "jp": "約 352 ページ (100 画面) · 4 大専門科目 · 申報計算 綜合実戦 12 題型 · 試験前核心条文数字 60 選 · 実戦模擬 100 題·解説 100 · 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 付録 A〜G · US$4.99.",
+    "cn": "約 352 頁 (100 畫面) · 四大專業科目 · 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/bookkeeper-zh-zh-card.webp",
+    "big_kr": "assets/covers/bookkeeper-zh-zh.webp",
+    "en": "assets/covers/bookkeeper-zh-zh-card.webp",
+    "big_en": "assets/covers/bookkeeper-zh-zh.webp",
+    "jp": "assets/covers/bookkeeper-zh-zh-card.webp",
+    "big_jp": "assets/covers/bookkeeper-zh-zh.webp",
+    "cn": "assets/covers/bookkeeper-zh-zh-card.webp",
+    "big_cn": "assets/covers/bookkeeper-zh-zh.webp"
    },
    "previews": {
     "kr": [],

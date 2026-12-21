@@ -2537,6 +2537,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "sharoushi-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "bookkeeper-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4689,6 +4707,22 @@
    "lang": "en",
    "url": null,
    "store": "https://korenart.kr/store/p/en/us-realtor-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "sharoushi-jp": {
+   "slug": "sharoushi-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/sharoushi-jp.html",
+   "price": "¥500",
+   "in_store": true
+  },
+  "bookkeeper-zh": {
+   "slug": "bookkeeper-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/bookkeeper-zh.html",
    "price": "US$4.99",
    "in_store": true
   }
