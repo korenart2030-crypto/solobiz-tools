@@ -1,4 +1,4 @@
-/* SoloBiz Tools — four-language storefront runtime */
+/* KORENART PRESS — four-language storefront runtime */
 (function () {
   "use strict";
 
@@ -8,19 +8,19 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hant" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 309종 — SoloBiz Tools | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 소규모 사업자 계산기·AI 글쓰기 부업·혈당 관리",
+      title: "실무 키트·전자책·4개국어 동화·자격증 수험서 309종 — KORENART PRESS | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 소규모 사업자 계산기·AI 글쓰기 부업·혈당 관리",
       desc: "4개 언어 전체 309종 — 실무 키트·전자책·4개국어 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "All 309 titles in four languages — kits, e-books, tales & exam prep | SoloBiz Tools — browse the whole store by category",
+      title: "All 309 titles in four languages — kits, e-books, tales & exam prep | KORENART PRESS — browse the whole store by category",
       desc: "309 products in four languages: business kits, practical e-books, four-language audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "4か国語・全309点 — 実務キット・電子書籍・童話・資格対策 | SoloBiz Tools — 分類タブで全商品をひと目で",
+      title: "4か国語・全309点 — 実務キット・電子書籍・童話・資格対策 | KORENART PRESS — 分類タブで全商品をひと目で",
       desc: "4か国語の全309点 — 実務キット・電子書籍・4か国語の童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "四種語言共 309 件 — 實務工具包·電子書·童話·資格考試 | SoloBiz Tools — 分類標籤一眼看全",
+      title: "四種語言共 309 件 — 實務工具包·電子書·童話·資格考試 | KORENART PRESS — 分類標籤一眼看全",
       desc: "四種語言共 309 件：實務工具包、實用電子書、四語有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
     }
   };
@@ -769,7 +769,7 @@
       if (!num) return;
       offers.push({ "@type": "Offer", price: num, priceCurrency: cur, url: b.url,
         availability: "https://schema.org/InStock",
-        seller: { "@type": "Organization", name: "SoloBiz Tools" } });
+        seller: { "@type": "Organization", name: "KORENART PRESS" } });
     });
     var data = {
       "@context": "https://schema.org", "@type": "Product",
@@ -777,7 +777,7 @@
       image: [new URL(p.cover["big_" + lang] || p.cover.big_en || p.cover.en, location.href).href],
       url: location.href.split("#")[0] + "#/p/" + p.id,
       inLanguage: HTML_LANG[lang], keywords: ((p.kw || {})[lang] || []).join(", "),
-      brand: { "@type": "Brand", name: "SoloBiz Tools" }, offers: offers
+      brand: { "@type": "Brand", name: "KORENART PRESS" }, offers: offers
     };
     var el = document.getElementById("pdJsonLd");
     if (!el) {

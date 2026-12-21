@@ -1,6 +1,6 @@
-# SoloBiz Tools — four-language storefront
+# KORENART PRESS — four-language storefront
 
-A single static page that shows the whole KorenArt / SoloBiz Tools catalogue in
+A single static page that shows the whole KorenArt / KORENART PRESS catalogue in
 **Korean · English · Japanese · Chinese**. Switching the language switches the
 titles, descriptions, category names, price and currency line, cover artwork and
 preview images. Every "buy" button goes to the storefront that actually sells the

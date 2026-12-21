@@ -2,7 +2,7 @@ window.STORE = {
  "generated": "2026-12-17",
  "ui": {
   "kr": {
-   "brand_sub": "코렌아트 · 솔로비즈툴즈",
+   "brand_sub": "코렌아트 프레스",
    "nav_store": "스토어",
    "nav_bundles": "묶음팩",
    "nav_policy": "구매 안내",
@@ -46,7 +46,7 @@ window.STORE = {
    "footer_stores": "판매처",
    "footer_policy": "구매 안내",
    "footer_contact": "문의",
-   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 파일은 구매자 본인의 업무와 학습에 사용할 수 있으며, 재판매·재배포는 허용되지 않습니다.",
+   "footer_rights": "© 2026 KORENART PRESS. 파일은 구매자 본인의 업무와 학습에 사용할 수 있으며, 재판매·재배포는 허용되지 않습니다.",
    "footer_currency": "가격은 판매처 기준이며 환율·플랫폼 정책에 따라 달라질 수 있습니다.",
    "lang_bar": "언어",
    "books_fmt": "PDF {p}쪽 + 전자책(EPUB)",
@@ -87,7 +87,7 @@ window.STORE = {
    "adfree_free": "무료 · 광고 포함"
   },
   "en": {
-   "brand_sub": "KorenArt · SoloBiz Tools",
+   "brand_sub": "KORENART PRESS",
    "nav_store": "Store",
    "nav_bundles": "Bundles",
    "nav_policy": "How buying works",
@@ -131,7 +131,7 @@ window.STORE = {
    "footer_stores": "Where to buy",
    "footer_policy": "How buying works",
    "footer_contact": "Contact",
-   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. Files are licensed for the buyer's own work and study; resale and redistribution are not permitted.",
+   "footer_rights": "© 2026 KORENART PRESS. Files are licensed for the buyer's own work and study; resale and redistribution are not permitted.",
    "footer_currency": "Prices are set by each storefront and can change with exchange rates and platform policy.",
    "lang_bar": "Language",
    "books_fmt": "PDF {p} pages + ebook (EPUB)",
@@ -172,7 +172,7 @@ window.STORE = {
    "adfree_free": "Free · Ad-supported"
   },
   "jp": {
-   "brand_sub": "コレンアート · ソロビズツールズ",
+   "brand_sub": "コレンアート・プレス",
    "nav_store": "ストア",
    "nav_bundles": "セット",
    "nav_policy": "購入について",
@@ -216,7 +216,7 @@ window.STORE = {
    "footer_stores": "販売先",
    "footer_policy": "購入について",
    "footer_contact": "お問い合わせ",
-   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. ファイルは購入者本人の業務・学習に使えます。再販・再配布は認められません。",
+   "footer_rights": "© 2026 KORENART PRESS. ファイルは購入者本人の業務・学習に使えます。再販・再配布は認められません。",
    "footer_currency": "価格は各ストアの設定で、為替やプラットフォームの方針により変わることがあります。",
    "lang_bar": "言語",
    "books_fmt": "PDF {p}ページ ＋ 電子書籍(EPUB)",
@@ -257,7 +257,7 @@ window.STORE = {
    "adfree_free": "無料・広告あり"
   },
   "cn": {
-   "brand_sub": "KorenArt · SoloBiz Tools",
+   "brand_sub": "KORENART PRESS",
    "nav_store": "商店",
    "nav_bundles": "套裝",
    "nav_policy": "購買說明",
@@ -301,7 +301,7 @@ window.STORE = {
    "footer_stores": "購買平臺",
    "footer_policy": "購買說明",
    "footer_contact": "聯絡",
-   "footer_rights": "© 2026 KorenArt · SoloBiz Tools. 檔案僅限購買者本人工作與學習使用，不得轉售或二次分發。",
+   "footer_rights": "© 2026 KORENART PRESS. 檔案僅限購買者本人工作與學習使用，不得轉售或二次分發。",
    "footer_currency": "價格由各平臺設定，可能隨匯率與平臺政策變動。",
    "lang_bar": "語言",
    "books_fmt": "PDF {p} 頁 ＋ 電子書(EPUB)",
@@ -1000,10 +1000,10 @@ window.STORE = {
     "cn": "一人公司計算器·自由職業報價 5 件套 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 소규모 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. SoloBiz Tools.",
-    "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees. — freelance rate calculator · profit margin calculator · VAT calculator. SoloBiz Tools.",
-    "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "판매가 마진, 프리랜서 단가, 견적서·거래명세서, 손익분기, 플랫폼 수수료를 계산하는 오프라인 웹 도구 5종. 설치 없이 브라우저에서 바로 사용합니다. — 소규모 사업자 계산기 · 프리랜서 단가 계산 · 마진 계산기. KORENART PRESS.",
+    "en": "Five offline business calculators for solo businesses and freelancers: profit margin, freelance rate, invoice and quote, break-even ROI, and platform fees. — freelance rate calculator · profit margin calculator · VAT calculator. KORENART PRESS.",
+    "jp": "オフラインHTMLツール5種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/bizcalc-kit-ko-58.webp",
@@ -1217,10 +1217,10 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. SoloBiz Tools.",
-    "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses. — client CRM · kanban board · billable hours tracker. SoloBiz Tools.",
-    "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "고객 관리, 프로젝트 칸반, 청구 시간 기록, 작업 범위 확인서까지. 프리랜서·소상공인·실무자를 위한 오프라인 HTML 도구 네 가지. — 프리랜서 고객 관리 · 칸반 보드 · 작업 시간 기록. KORENART PRESS.",
+    "en": "Client CRM, project Kanban, billable hours tracker and scope-of-work checklist: four offline HTML tools for freelancers and solo businesses. — client CRM · kanban board · billable hours tracker. KORENART PRESS.",
+    "jp": "クライアント・プロジェクト管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/client-ops-kit-ko-58.webp",
@@ -1442,10 +1442,10 @@ window.STORE = {
     "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종. — 가계부 양식 · 구독 정리 · 빚 상환 계산. SoloBiz Tools.",
-    "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker. — budget planner · subscription audit · debt payoff. SoloBiz Tools.",
-    "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종. — 가계부 양식 · 구독 정리 · 빚 상환 계산. KORENART PRESS.",
+    "en": "Four offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker. — budget planner · subscription audit · debt payoff. KORENART PRESS.",
+    "jp": "家計の財務キット — 家計簿・サブスク・借金・貯蓄 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/finance-kit-ko-58.webp",
@@ -1664,10 +1664,10 @@ window.STORE = {
     "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "90일 스프린트를 위한 오프라인 HTML 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄. — 90일 목표 관리 · 습관 트래커 · 타임블록. SoloBiz Tools.",
-    "en": "Four offline HTML tools for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer. — 90 day plan · habit tracker · time blocking. SoloBiz Tools.",
-    "jp": "90日スプリントキット — 目標・習慣・集中・時間術 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "90일 스프린트를 위한 오프라인 HTML 도구 네 가지: 목표·마일스톤 플래너, 습관·연속 달성 트래커, 하루 리뷰가 붙은 집중 타이머, 주간 타임블록 스케줄. — 90일 목표 관리 · 습관 트래커 · 타임블록. KORENART PRESS.",
+    "en": "Four offline HTML tools for a 90-day sprint: goal and milestone planner, habit and streak tracker, focus timer with daily review, and a weekly timeblock schedule. Nothing leaves your computer. — 90 day plan · habit tracker · time blocking. KORENART PRESS.",
+    "jp": "90日スプリントキット — 目標・習慣・集中・時間術 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/goal-sprint-kit-ko-58.webp",
@@ -1886,10 +1886,10 @@ window.STORE = {
     "cn": "電商·平臺利潤與 ROAS 計算器套裝 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음. — 스마트스토어 마진 · 쿠팡 수수료 계산 · ROAS 계산. SoloBiz Tools.",
-    "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Offline HTML, no account, no spreadsheet. — ecommerce profit calculator · marketplace fees · ROAS. SoloBiz Tools.",
-    "jp": "EC・マーケットプレイス 利益率＆ROASキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "電商·平臺利潤與 ROAS 計算器套裝 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "판매가·마진 역산, 손익분기 ROAS와 광고비, 묶음·할인 마진, 발주점과 현금순환. 인터넷 없이 브라우저에서 도는 HTML 도구 모음. — 스마트스토어 마진 · 쿠팡 수수료 계산 · ROAS 계산. KORENART PRESS.",
+    "en": "Reverse price and margin, break-even ROAS and ad spend, bundle and discount margin, reorder point and cash cycle. Offline HTML, no account, no spreadsheet. — ecommerce profit calculator · marketplace fees · ROAS. KORENART PRESS.",
+    "jp": "EC・マーケットプレイス 利益率＆ROASキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "電商·平臺利潤與 ROAS 計算器套裝 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/ecom-profit-kit-ko-58.webp",
@@ -2110,10 +2110,10 @@ window.STORE = {
     "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서. — 부동산 계산기 · 전세 월세 비교 · 주담대 이자 계산. SoloBiz Tools.",
-    "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Offline HTML, no account, no spreadsheet. — real estate calculator · rent vs buy · mortgage calculator. SoloBiz Tools.",
-    "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "매매 vs 전세 vs 월세 비교, 원리금균등·원금균등 상환과 중도상환, 임대수익률과 캡레이트, 취득세·중개보수·인테리어 예산. 인터넷 없이 브라우저에서. — 부동산 계산기 · 전세 월세 비교 · 주담대 이자 계산. KORENART PRESS.",
+    "en": "Buy vs rent, mortgage amortisation with extra payments, rental yield and cap rate, closing costs and renovation budget. Offline HTML, no account, no spreadsheet. — real estate calculator · rent vs buy · mortgage calculator. KORENART PRESS.",
+    "jp": "不動産 売買・賃貸・住宅ローン・利回り計算機4種 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/realestate-kit-ko-58.webp",
@@ -2330,10 +2330,10 @@ window.STORE = {
     "cn": "創作者變現與內容日曆工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 오프라인 HTML 도구 네 개. — 크리에이터 수익 · 협찬 단가 · 콘텐츠 캘린더. SoloBiz Tools.",
-    "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four offline HTML tools for creators, YouTubers and newsletter writers. — creator income · sponsorship rate · content calendar. SoloBiz Tools.",
-    "jp": "クリエイター収益化・コンテンツカレンダーキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "創作者變現與內容日曆工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 오프라인 HTML 도구 네 개. — 크리에이터 수익 · 협찬 단가 · 콘텐츠 캘린더. KORENART PRESS.",
+    "en": "Rate calculator, content calendar, hook and script builder and revenue simulator: four offline HTML tools for creators, YouTubers and newsletter writers. — creator income · sponsorship rate · content calendar. KORENART PRESS.",
+    "jp": "クリエイター収益化・コンテンツカレンダーキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "創作者變現與內容日曆工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/creator-kit-ko-58.webp",
@@ -2551,10 +2551,10 @@ window.STORE = {
     "cn": "AI 提示詞工作臺（離線 4 件工具） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML. — AI 프롬프트 · 프롬프트 템플릿 · 비즈니스 이메일. SoloBiz Tools.",
-    "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML. — AI prompt template · prompt builder · business email. SoloBiz Tools.",
-    "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "AI 提示詞工作臺（離線 4 件工具） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "변수 입력형 프롬프트 작성기, 비즈니스 메일 템플릿 32종, 검색되는 프롬프트 보관함, 프롬프트 품질 채점기. 오프라인 HTML. — AI 프롬프트 · 프롬프트 템플릿 · 비즈니스 이메일. KORENART PRESS.",
+    "en": "Prompt builder with fill-in variables, 32 business email templates, a searchable prompt library and a prompt quality scorer. Offline HTML. — AI prompt template · prompt builder · business email. KORENART PRESS.",
+    "jp": "AIプロンプト・ワークベンチ（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "AI 提示詞工作臺（離線 4 件工具） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/prompt-workbench-kit-ko-58.webp",
@@ -2774,10 +2774,10 @@ window.STORE = {
     "cn": "飲食·熱量·TDEE 與訓練記錄工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 오프라인 HTML 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다. — 식단 기록 · 칼로리 계산 · TDEE 계산. SoloBiz Tools.",
-    "en": "Four offline HTML tools for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer. — macro calculator · TDEE · calorie tracker. SoloBiz Tools.",
-    "jp": "食事・カロリー・TDEE＆運動ログキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "飲食·熱量·TDEE 與訓練記錄工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 오프라인 HTML 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다. — 식단 기록 · 칼로리 계산 · TDEE 계산. KORENART PRESS.",
+    "en": "Four offline HTML tools for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer. — macro calculator · TDEE · calorie tracker. KORENART PRESS.",
+    "jp": "食事・カロリー・TDEE＆運動ログキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "飲食·熱量·TDEE 與訓練記錄工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fitness-kit-ko-58.webp",
@@ -2993,10 +2993,10 @@ window.STORE = {
     "cn": "智慧旅行行程·預算·AA 分帳與打包清單 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 오프라인 HTML 도구 4종. — 여행 일정표 · 여행 예산 · 더치페이 계산. SoloBiz Tools.",
-    "en": "Four offline HTML tools: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault. — travel itinerary · trip budget · expense split. SoloBiz Tools.",
-    "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "智慧旅行行程·預算·AA 分帳與打包清單 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "여행책으로 인쇄되는 일자별 일정, 다통화 예산과 그룹 정산, 짐 싸기 체크리스트, 예약 확인번호 보관함. 오프라인 HTML 도구 4종. — 여행 일정표 · 여행 예산 · 더치페이 계산. KORENART PRESS.",
+    "en": "Four offline HTML tools: day-by-day itinerary you can print as a travel book, multi-currency budget with group split, packing checklist and a booking vault. — travel itinerary · trip budget · expense split. KORENART PRESS.",
+    "jp": "スマート旅行 旅程・予算・割り勘＆持ち物キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "智慧旅行行程·預算·AA 分帳與打包清單 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/travel-kit-ko-58.webp",
@@ -3214,10 +3214,10 @@ window.STORE = {
     "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 스터디 플래너 · 복습 계획 · 시험 공부법. SoloBiz Tools.",
-    "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. SoloBiz Tools.",
-    "jp": "学習・試験オフラインキット — 計画・復習・成績管理 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "오프라인 학습 도구 네 개: 망각곡선 복습 큐, 시험 카운트다운과 출제범위, 공부 시간 기록, 가중 성적 목표 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 스터디 플래너 · 복습 계획 · 시험 공부법. KORENART PRESS.",
+    "en": "Four study tools: spaced repetition review queue, exam countdown and syllabus tracker, study hours log, and a weighted grade target calculator. HTML files, no account. — study planner · spaced repetition · exam prep. KORENART PRESS.",
+    "jp": "学習・試験オフラインキット — 計画・復習・成績管理 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/study-exam-kit-ko-58.webp",
@@ -3434,10 +3434,10 @@ window.STORE = {
     "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 회의록 양식 · 아젠다 · 액션 아이템. SoloBiz Tools.",
-    "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. SoloBiz Tools.",
-    "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "오프라인 회의 도구 네 개: 아젠다·타임박스, 회의록·결정 기록, 담당과 기한이 있는 실행 과제, 회의 비용 계산기. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 회의록 양식 · 아젠다 · 액션 아이템. KORENART PRESS.",
+    "en": "Four meeting tools: agenda and timebox, minutes and decision log, action items with owners and dates, and a meeting cost calculator. HTML files, no account. — meeting minutes · agenda template · action items. KORENART PRESS.",
+    "jp": "会議運営オフラインキット — アジェンダ・議事録・TODO・会議コスト — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/meeting-notes-kit-ko-58.webp",
@@ -3654,10 +3654,10 @@ window.STORE = {
     "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 결혼 준비 체크리스트 · 하객 명단 · 행사 예산. SoloBiz Tools.",
-    "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. SoloBiz Tools.",
-    "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "오프라인 행사 도구 네 개: 예산·계약금, 하객 명단·회신(CSV), 당일 타임테이블, 업체 견적 비교. HTML 파일만으로 작동하며 계정이 필요 없습니다. — 결혼 준비 체크리스트 · 하객 명단 · 행사 예산. KORENART PRESS.",
+    "en": "Four event tools: budget and deposits, guestlist and RSVP with CSV, day-of run of show, and a vendor quote scorecard. HTML files, no account. — wedding budget · guest list · event timeline. KORENART PRESS.",
+    "jp": "イベントプラン キット — 予算・招待客・タイムテーブル・業者比較 — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/wedding-event-kit-ko-58.webp",
@@ -3872,10 +3872,10 @@ window.STORE = {
     "cn": "裝修·搬家管理工具包（離線 4 件） | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 오프라인 HTML 도구 4종. — 인테리어 견적 · 리모델링 예산 · 이사 체크리스트. SoloBiz Tools.",
-    "en": "Four offline HTML tools: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker. — renovation budget · contractor quote · moving checklist. SoloBiz Tools.",
-    "jp": "リフォーム・引越し管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "裝修·搬家管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "방별 견적·예비비 계산, 이사 D-day 체크리스트, 시공업체 3사 비교표, 가구 치수 점검. 오프라인 HTML 도구 4종. — 인테리어 견적 · 리모델링 예산 · 이사 체크리스트. KORENART PRESS.",
+    "en": "Four offline HTML tools: a room-by-room renovation budget with contingency, a moving D-day checklist, a three-quote contractor comparison and a furniture fit checker. — renovation budget · contractor quote · moving checklist. KORENART PRESS.",
+    "jp": "リフォーム・引越し管理キット（オフライン4ツール） — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "裝修·搬家管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/home-reno-kit-ko-58.webp",
@@ -4112,10 +4112,10 @@ window.STORE = {
     "cn": "小團隊人事·薪資·考勤工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "약 240쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 근로계약서 7요소·2027 최저임금 10,700원·주휴수당·연차·가산 50%·4대보험 2027 요율·퇴직금 — 소규모 팀 인사 · 급여 계산 · 근태 관리. SoloBiz Tools.",
-    "en": "Approx. 240 pages (60 screens) · 200 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 61 key cards · 60-link contents · Seven contract essentials, the 2027 minimum wage, weekly holiday pay, annual leave, premiums, 2027 insurance rates and retirement pay — small team HR · payroll · attendance. SoloBiz Tools.",
-    "jp": "約240ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 労働契約書7要素·2027最低賃金·週休手当·年次有給·割増·4大保険2027料率·退職金 — 小規模チームの人事 · 給与計算 · 勤怠管理. SoloBiz Tools.",
-    "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資·週休津貼·年假·加成·四大保險 2027 費率·退職金 — 小團隊人事 · 薪資計算 · 考勤管理. SoloBiz Tools."
+    "kr": "약 240쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 근로계약서 7요소·2027 최저임금 10,700원·주휴수당·연차·가산 50%·4대보험 2027 요율·퇴직금 — 소규모 팀 인사 · 급여 계산 · 근태 관리. KORENART PRESS.",
+    "en": "Approx. 240 pages (60 screens) · 200 SVG figures · 61 saved checklists (306 items) · 51 calculator cards · 61 key cards · 60-link contents · Seven contract essentials, the 2027 minimum wage, weekly holiday pay, annual leave, premiums, 2027 insurance rates and retirement pay — small team HR · payroll · attendance. KORENART PRESS.",
+    "jp": "約240ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 労働契約書7要素·2027最低賃金·週休手当·年次有給·割増·4大保険2027料率·退職金 — 小規模チームの人事 · 給与計算 · 勤怠管理. KORENART PRESS.",
+    "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資·週休津貼·年假·加成·四大保險 2027 費率·退職金 — 小團隊人事 · 薪資計算 · 考勤管理. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/small-team-hr-kit-ko-58.webp",
@@ -4335,10 +4335,10 @@ window.STORE = {
     "cn": "部落格·郵件通訊·SEO 內容規劃工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 오프라인 HTML 도구 4종. — SEO 블로그 · 키워드 클러스터 · 뉴스레터 기획. SoloBiz Tools.",
-    "en": "Four offline HTML tools: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector. — SEO content plan · keyword cluster · newsletter planning. SoloBiz Tools.",
-    "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "部落格·郵件通訊·SEO 內容規劃工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "키워드 클러스터·콘텐츠 맵, 발행 캘린더, 제목·가독성 점검, 구독자·스폰서십 시뮬레이터. 오프라인 HTML 도구 4종. — SEO 블로그 · 키워드 클러스터 · 뉴스레터 기획. KORENART PRESS.",
+    "en": "Four offline HTML tools: a keyword cluster and content map, a publishing calendar, a title and readability check, and a subscriber and sponsorship projector. — SEO content plan · keyword cluster · newsletter planning. KORENART PRESS.",
+    "jp": "ブログ・ニュースレター・SEO コンテンツ設計キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "部落格·郵件通訊·SEO 內容規劃工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/content-seo-kit-ko-58.webp",
@@ -4558,10 +4558,10 @@ window.STORE = {
     "cn": "影片·YouTube·播客製作工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "영상 작업용 오프라인 HTML 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기. — 유튜브 제작 · 영상 단가 · 촬영 견적. SoloBiz Tools.",
-    "en": "Four offline HTML tools for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator. — YouTube production · video quote · shoot budget. SoloBiz Tools.",
-    "jp": "動画・YouTube・ポッドキャスト制作キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "影片·YouTube·播客製作工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "영상 작업용 오프라인 HTML 도구 4종. 촬영·편집 견적과 필요한 일당, 샷 리스트·스토리보드 시트, 회차별 업로드 체크리스트, 스폰서·조회수 수익 계산기. — 유튜브 제작 · 영상 단가 · 촬영 견적. KORENART PRESS.",
+    "en": "Four offline HTML tools for video work: a shoot and edit quote with the day rate behind it, a shot list and storyboard sheet, an episode upload checklist, and a sponsor and view revenue calculator. — YouTube production · video quote · shoot budget. KORENART PRESS.",
+    "jp": "動画・YouTube・ポッドキャスト制作キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "影片·YouTube·播客製作工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/video-prod-kit-ko-58.webp",
@@ -4777,10 +4777,10 @@ window.STORE = {
     "cn": "課程·教練·工作坊運營工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "수업 운영용 오프라인 HTML 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출. — 원데이클래스 · 강의 수익 · 수강료 계산. SoloBiz Tools.",
-    "en": "Four offline HTML tools for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class. — class fee · workshop planning · attendance. SoloBiz Tools.",
-    "jp": "講座・コーチング・ワークショップ運営キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "課程·教練·工作坊運營工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "수업 운영용 오프라인 HTML 도구 4종. 손익분기 인원과 수강료, A4 타임테이블, 출석·과제 수료 판정, 후기·재수강률·기수별 매출. — 원데이클래스 · 강의 수익 · 수강료 계산. KORENART PRESS.",
+    "en": "Four offline HTML tools for teaching: break-even headcount and fee, a curriculum timetable for A4, student attendance and completion, and reviews with the repeat rate and revenue per class. — class fee · workshop planning · attendance. KORENART PRESS.",
+    "jp": "講座・コーチング・ワークショップ運営キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "課程·教練·工作坊運營工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/coaching-class-kit-ko-58.webp",
@@ -4996,10 +4996,10 @@ window.STORE = {
     "cn": "合同·租賃·憑證核查工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "계약 점검용 오프라인 HTML 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산. — 계약서 체크리스트 · 임대차 계약 · 증빙 서류. SoloBiz Tools.",
-    "en": "Four offline HTML tools for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator. — contract checklist · lease agreement · evidence. SoloBiz Tools.",
-    "jp": "契約・賃貸・証憑チェックキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "合同·租賃·憑證核查工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "계약 점검용 오프라인 HTML 도구 4종. 용역 계약 조항 점검표, 임대차·보증금 안전 점검, 미수금 증빙 타임라인·내용증명 준비, 통지 기한 D-day 계산. — 계약서 체크리스트 · 임대차 계약 · 증빙 서류. KORENART PRESS.",
+    "en": "Four offline HTML tools for contracts: a service contract clause check, a lease and deposit safety check, an unpaid invoice evidence timeline, and a notice deadline calculator. — contract checklist · lease agreement · evidence. KORENART PRESS.",
+    "jp": "契約・賃貸・証憑チェックキット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "合同·租賃·憑證核查工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/contract-check-kit-ko-58.webp",
@@ -5216,10 +5216,10 @@ window.STORE = {
     "cn": "一人公司稅務·增值稅·預扣·經費結算工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 소규모 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 소규모 사업자 세금 · 부가세 신고 · 3.3% 원천징수. SoloBiz Tools.",
-    "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. SoloBiz Tools.",
-    "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "약 274쪽 (60화면) · 도표·도해 200개 · 저장형 체크리스트 61박스(342항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 소규모 사업자용 오프라인 HTML 도구 4종. 부가세 납부액, 원천징수 실수령·역산, 경비 분류·적격증빙 장부, 세금 적립금과 신고 일정. — 소규모 사업자 세금 · 부가세 신고 · 3.3% 원천징수. KORENART PRESS.",
+    "en": "Approx. 274 pages (60 screens) · 200 SVG figures · 61 saved checklists (342 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Four offline HTML tools for one-person businesses: sales tax or VAT for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. — solo business tax · VAT return · withholding tax. KORENART PRESS.",
+    "jp": "約274ページ (60画面) · 図解200点 · 保存チェックリスト61ボックス（342項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 1人事業者の税金・VAT・源泉徴収・経費精算キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/tax-prep-kit-ko-58.webp",
@@ -5436,10 +5436,10 @@ window.STORE = {
     "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 | 離線計算工具 · 表格模板"
    },
    "seoDesc": {
-    "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 오프라인 HTML 도구 4종. — 창업 초기비용 · 손익분기 · 런웨이 계산. SoloBiz Tools.",
-    "en": "Four offline HTML tools: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger. — startup costs · burn rate · runway. SoloBiz Tools.",
-    "jp": "起業初期費用・損益分岐・簡易帳簿キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. SoloBiz Tools.",
-    "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. SoloBiz Tools."
+    "kr": "창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 오프라인 HTML 도구 4종. — 창업 초기비용 · 손익분기 · 런웨이 계산. KORENART PRESS.",
+    "en": "Four offline HTML tools: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger. — startup costs · burn rate · runway. KORENART PRESS.",
+    "jp": "起業初期費用・損益分岐・簡易帳簿キット — オフラインHTMLツール4種。インストールも会員登録も不要、買い切りです。 — オフライン計算ツール · テンプレート · 仕事効率化. KORENART PRESS.",
+    "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/startup-kit-ko-58.webp",
@@ -5673,10 +5673,10 @@ window.STORE = {
     "cn": "笑著化解難纏的人、極品客戶與難開口的請求：心理防禦術25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련. 정식 교재급 60화면(총 62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 협상 잘하는 법 · 거절하는 말 · 진상 고객 대응. SoloBiz Tools.",
-    "en": "Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill. Full 60-screen textbook edition (62 screens in all) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — boundary scripts · how to say no · difficult people. SoloBiz Tools.",
-    "jp": "声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング。正式教材級 全60画面（計62画面） · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練。正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "목소리를 높이지 않고 선을 긋는 문장 — 상황별 대본 25와 3단 문장·12주 훈련. 정식 교재급 60화면(총 62화면) · 도표·도해 236개 · 저장형 체크리스트 61박스(355항목) · 계산·공식 카드 46개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 협상 잘하는 법 · 거절하는 말 · 진상 고객 대응. KORENART PRESS.",
+    "en": "Draw the line without raising your voice — 25 situation scripts, the three-sentence formula, and a 12-week drill. Full 60-screen textbook edition (62 screens in all) · 236 SVG figures · 61 saved checklists (355 items) · 46 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — boundary scripts · how to say no · difficult people. KORENART PRESS.",
+    "jp": "声を張らずに線を引く文 — 場面別台本25と三文の型・12週トレーニング。正式教材級 全60画面（計62画面） · 図解236点 · 保存チェックリスト61ボックス（355項目） · 計算・公式カード46点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練。正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/calm-boundary-kr-card.webp",
@@ -5910,10 +5910,10 @@ window.STORE = {
     "cn": "不再被牽著走 報價單·合同·欠款防禦實戰手冊 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면 — 견적서 쓰는 법 · 계약서 조항 · 미수금 대응. SoloBiz Tools.",
-    "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses — freelance contract · quote template · late payment. SoloBiz Tools.",
-    "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "프리랜서·소상공인·실무자 생존법 — 견적 3칸, 계약 8개 조항, 미수금 4단계, 사고 대응 5장면 — 견적서 쓰는 법 · 계약서 조항 · 미수금 대응. KORENART PRESS.",
+    "en": "Clauses, Quotes, and Unpaid-Invoice Scripts for Solo Businesses — freelance contract · quote template · late payment. KORENART PRESS.",
+    "jp": "フリーランス・ひとり企業の生存術 — 見積の三欄、契約の八条項、未収金の四段階、事故対応の五場面 — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/contract-shield-kr-card.webp",
@@ -6145,10 +6145,10 @@ window.STORE = {
     "cn": "每月多賺100萬韓元的個人數字產品與自動收入管道設計圖 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 디지털 상품 판매 · 부업 아이디어 · 전자책 만들기. SoloBiz Tools.",
-    "en": "Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — digital product ideas · sell ebooks · passive income. SoloBiz Tools.",
-    "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "한 번 만들어 여러 번 파는 구조 — 상품 설계, 판매 구조, 자동화, 확장의 35개 설계술. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 디지털 상품 판매 · 부업 아이디어 · 전자책 만들기. KORENART PRESS.",
+    "en": "Make once, sell many times — 35 design plays from problem selection to a pipeline that runs without you. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (365 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — digital product ideas · sell ebooks · passive income. KORENART PRESS.",
+    "jp": "一度つくって何度も売る構造 — 商品設計・販売構造・自動化・拡張の35の設計術。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/digital-asset-playbook-kr-card.webp",
@@ -6382,10 +6382,10 @@ window.STORE = {
     "cn": "房東·裝修·二手車·醫院裡不吃虧的生活談判與防坑詞典 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. SoloBiz Tools.",
-    "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — avoid overpaying · negotiate price · consumer protection. SoloBiz Tools.",
-    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "한 번의 말로 몇백만 원이 갈리는 순간들 — 확인할 서류, 물어야 할 질문, 그대로 읽는 문장 60. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 61박스(356항목) · 계산·공식 카드 49개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 바가지 안 쓰는 법 · 전세 계약 주의 · 병원비 절약. KORENART PRESS.",
+    "en": "The documents to check, the questions to ask, and the exact lines to read — for the four purchases that decide your finances. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 61 saved checklists (356 items) · 49 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — avoid overpaying · negotiate price · consumer protection. KORENART PRESS.",
+    "jp": "一言で数十万円が変わる瞬間 — 確認する書類、聞くべき質問、そのまま読める文60。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト61ボックス（356項目） · 計算・公式カード49点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/everyday-defense-kr-card.webp",
@@ -6620,10 +6620,10 @@ window.STORE = {
     "cn": "新老闆第一年必踩的21個坑，與能活下來的數字感 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21. 정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 첫해 사업 · 사업 숫자 · 현금흐름 관리. SoloBiz Tools.",
-    "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business. Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — first year business · cash flow · margin. SoloBiz Tools.",
-    "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21。正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條。正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "매출은 착각이고, 남는 돈은 계산이다 — 개업 첫해 대표를 위한 숫자 방어 매뉴얼 21. 정식 교재급 60화면(총 62화면) · 도표·도해 241개 · 저장형 체크리스트 60박스(382항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 첫해 사업 · 사업 숫자 · 현금흐름 관리. KORENART PRESS.",
+    "en": "Revenue is an opinion. What stays is arithmetic — 21 numbers-first defenses for your first year in business. Full 60-screen textbook edition (62 screens in all) · 241 SVG figures · 60 saved checklists (382 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — first year business · cash flow · margin. KORENART PRESS.",
+    "jp": "売上は錯覚、残るお金は計算 — 開業一年目の代表のための数字防衛マニュアル21。正式教材級 全60画面（計62画面） · 図解241点 · 保存チェックリスト60ボックス（382項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條。正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/first-year-numbers-kr-card.webp",
@@ -6857,10 +6857,10 @@ window.STORE = {
     "cn": "錢漏掉的33個洞 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "직장인·소규모 사업자가 놓치는 세금·고정비·구독 실전 절약 백서 — 돈 새는 곳 · 구독 정리 · 고정비 줄이기. SoloBiz Tools.",
-    "en": "How Solopreneurs and Professionals Stop Losing Cash Every Month — money leaks · subscription audit · cut expenses. SoloBiz Tools.",
-    "jp": "会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "직장인·소규모 사업자가 놓치는 세금·고정비·구독 실전 절약 백서 — 돈 새는 곳 · 구독 정리 · 고정비 줄이기. KORENART PRESS.",
+    "en": "How Solopreneurs and Professionals Stop Losing Cash Every Month — money leaks · subscription audit · cut expenses. KORENART PRESS.",
+    "jp": "会社員・一人事業者が見落とす税金・固定費・サブスクの実践節約白書 — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/money-leaks-kr-card.webp",
@@ -7093,10 +7093,10 @@ window.STORE = {
     "cn": "一行字讓人行動 商務寫作 & 模板50 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50. 정식 교재급 60화면(총 62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 비즈니스 글쓰기 · 이메일 템플릿 · 보고 문장. SoloBiz Tools.",
-    "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes. Full 60-screen textbook edition (62 screens in all) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — business writing · email templates · chat scripts. SoloBiz Tools.",
-    "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50。正式教材級 全60画面（計62画面） · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50。正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "요청·보고·거절·제안·사과·독촉 — 오늘 바로 복사해 쓰는 카톡·이메일 템플릿 50. 정식 교재급 60화면(총 62화면) · 도표·도해 208개 · 저장형 체크리스트 62박스(380항목) · 계산·공식 카드 52개 · 핵심 카드 86개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·문장 60선 · 부록 A~G — 비즈니스 글쓰기 · 이메일 템플릿 · 보고 문장. KORENART PRESS.",
+    "en": "50 High-Stakes Email, Chat, and Proposal Templates That Get a Yes. Full 60-screen textbook edition (62 screens in all) · 208 SVG figures · 62 saved checklists (380 items) · 52 calculator cards · 86 key cards · 60-link contents · 100-question practice check · 60 key formulas & sentences · Appendices A–G — business writing · email templates · chat scripts. KORENART PRESS.",
+    "jp": "依頼・報告・断り・提案・謝罪・催促 — 今日そのままコピーして使うチャット・メールのテンプレート50。正式教材級 全60画面（計62画面） · 図解208点 · 保存チェックリスト62ボックス（380項目） · 計算・公式カード52点 · 要点カード86枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・文60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50。正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/one-line-biz-kr-card.webp",
@@ -7332,10 +7332,10 @@ window.STORE = {
     "cn": "被要求降價時，微笑著守住價格的方法 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 가격 협상 · 할인 요구 대응 · 영업 심리. SoloBiz Tools.",
-    "en": "25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — price negotiation · discount pushback · sales psychology. SoloBiz Tools.",
-    "jp": "日常とビジネスの流れをひっくり返す実践心理交渉術25 — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "顛覆日常與商業局勢的實戰心理談判術25 — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "일상과 비즈니스의 판을 뒤집는 실전 심리 협상술 25 — 가격 협상 · 할인 요구 대응 · 영업 심리. KORENART PRESS.",
+    "en": "25 Psychological Tactics to Win Every Negotiation Without Raising Your Voice — price negotiation · discount pushback · sales psychology. KORENART PRESS.",
+    "jp": "日常とビジネスの流れをひっくり返す実践心理交渉術25 — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "顛覆日常與商業局勢的實戰心理談判術25 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/quiet-closer-kr-card.webp",
@@ -7567,10 +7567,10 @@ window.STORE = {
     "cn": "每天多出兩小時的實戰時間設計與專注力破解 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도. 정식 교재급 60화면(총 62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 시간 관리 · 집중력 높이는 법 · 미루는 습관. SoloBiz Tools.",
-    "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time. Full 60-screen textbook edition (62 screens in all) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — time management · beat procrastination · deep focus. SoloBiz Tools.",
-    "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図。正式教材級 全60画面（計62画面） · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖。正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "미루기 끝내는 행동 심리 24 — 의지력 대신 환경을 바꾸는 실전 설계도. 정식 교재급 60화면(총 62화면) · 도표·도해 265개 · 저장형 체크리스트 61박스(365항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 시간 관리 · 집중력 높이는 법 · 미루는 습관. KORENART PRESS.",
+    "en": "Stop negotiating with willpower and start designing the environment — 24 rules, one two-hour block at a time. Full 60-screen textbook edition (62 screens in all) · 265 SVG figures · 61 saved checklists (365 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — time management · beat procrastination · deep focus. KORENART PRESS.",
+    "jp": "先延ばしを終わらせる行動心理24 — 意志力ではなく環境を変える実践設計図。正式教材級 全60画面（計62画面） · 図解265点 · 保存チェックリスト61ボックス（365項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖。正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/two-hour-focus-kr-card.webp",
@@ -7802,10 +7802,10 @@ window.STORE = {
     "cn": "零廣告費做常客的生意心理學 25 | 商業書 · 談判技巧"
    },
    "seoDesc": {
-    "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면. 정식 교재급 60화면(총 62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 단골 만들기 · 광고 없이 장사 · 리뷰 요청. SoloBiz Tools.",
-    "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans. Full 60-screen textbook edition (62 screens in all) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — repeat customers · no ads marketing · review request. SoloBiz Tools.",
-    "jp": "初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面。正式教材級 全60画面（計62画面） · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. SoloBiz Tools.",
-    "cn": "把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景。正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. SoloBiz Tools."
+    "kr": "첫 방문을 단골로, 단골을 소개로 — 작은 가게와 동네 브랜드를 위한 25개의 장면. 정식 교재급 60화면(총 62화면) · 도표·도해 204개 · 저장형 체크리스트 61박스(370항목) · 계산·공식 카드 42개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 단골 만들기 · 광고 없이 장사 · 리뷰 요청. KORENART PRESS.",
+    "en": "25 Storefront and Brand Psychology Habits That Turn First-Time Buyers into Fans. Full 60-screen textbook edition (62 screens in all) · 204 SVG figures · 61 saved checklists (370 items) · 42 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — repeat customers · no ads marketing · review request. KORENART PRESS.",
+    "jp": "初回来店を常連に、常連を紹介に — 小さな店と地域ブランドのための25の場面。正式教材級 全60画面（計62画面） · 図解204点 · 保存チェックリスト61ボックス（370項目） · 計算・公式カード42点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 核心公式・数字60選 · 付録A〜G — ビジネス書 · 交渉術 · 電子書籍. KORENART PRESS.",
+    "cn": "把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景。正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/zero-ad-regulars-kr-card.webp",
@@ -8041,10 +8041,10 @@ window.STORE = {
     "cn": "零基礎也能一眼看懂：股票K線・成交量・主力痕跡實戰入門 | 股票 入門 · K線 怎麼看"
    },
    "seoDesc": {
-    "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중 — 주식 차트 보는 법 · 캔들 차트 · 거래량 분석. SoloBiz Tools.",
-    "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading — stock chart patterns · candlestick · volume. SoloBiz Tools.",
-    "jp": "口座を守るテクニカル分析 32 — 株 初心者 · チャート 見方 · ローソク足. SoloBiz Tools.",
-    "cn": "守住帳戶的技術分析 32 — 股票 入門 · K線 怎麼看 · 成交量. SoloBiz Tools."
+    "kr": "왕초보도 한눈에 읽는 캔들·거래량·세력 패턴 — 그림 32장이 먼저, 설명이 나중 — 주식 차트 보는 법 · 캔들 차트 · 거래량 분석. KORENART PRESS.",
+    "en": "32 visual patterns for reading volume, trends, institutional footprints and the first hour of trading — stock chart patterns · candlestick · volume. KORENART PRESS.",
+    "jp": "口座を守るテクニカル分析 32 — 株 初心者 · チャート 見方 · ローソク足. KORENART PRESS.",
+    "cn": "守住帳戶的技術分析 32 — 股票 入門 · K線 怎麼看 · 成交量. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/stock-chart-starter-kr-card.webp",
@@ -8288,10 +8288,10 @@ window.STORE = {
     "cn": "穩住血糖峰值的餐桌、運動與數值流程 | 糖尿病前期 · 餐後血糖"
    },
    "seoDesc": {
-    "kr": "당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈당 관리 · 당뇨 전단계 · 식후 혈당. SoloBiz Tools.",
-    "en": "A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management. Full 60-screen textbook edition (62 screens in all) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood sugar · prediabetes · glucose spike. SoloBiz Tools.",
-    "jp": "糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血糖値 · 糖尿病前段階 · 食後血糖. SoloBiz Tools.",
-    "cn": "從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血糖 · 糖尿病前期 · 餐後血糖. SoloBiz Tools."
+    "kr": "당뇨 전단계부터 관리 중인 사람까지, 식탁·움직임·잠·약 4대 기둥으로 혈당 숫자를 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 222개 · 저장형 체크리스트 56박스(333항목) · 계산·공식 카드 39개 · 핵심 카드 54개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈당 관리 · 당뇨 전단계 · 식후 혈당. KORENART PRESS.",
+    "en": "A 60-screen textbook that changes your blood-sugar numbers through four pillars — the table, movement, sleep and medicine — from prediabetes to daily management. Full 60-screen textbook edition (62 screens in all) · 222 SVG figures · 56 saved checklists (333 items) · 39 calculator cards · 54 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood sugar · prediabetes · glucose spike. KORENART PRESS.",
+    "jp": "糖尿病前段階から治療中の人まで、食卓・運動・睡眠・薬の4本柱で血糖の数字を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解222点 · 保存チェックリスト56ボックス（333項目） · 計算・公式カード39点 · 要点カード54枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血糖値 · 糖尿病前段階 · 食後血糖. KORENART PRESS.",
+    "cn": "從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血糖 · 糖尿病前期 · 餐後血糖. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/health-diabetes-kr-card.webp",
@@ -8534,10 +8534,10 @@ window.STORE = {
     "cn": "不加藥也能降血壓的24小時 鈉、睡眠、呼吸的設計 | 高血壓 · 減鹽"
    },
    "seoDesc": {
-    "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 계산 20제 · 최종 점검 OX 40문항 · 실전 문장 50선 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. SoloBiz Tools.",
-    "en": "A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · 20 practice calculations · 40 OX questions · 50 real-world phrase lines — lower blood pressure · hypertension · sodium. SoloBiz Tools.",
-    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 実戦計算20問 · 最終チェックOX40問 · 実戦表現50選 — 血圧 · 高血圧 · 減塩. SoloBiz Tools.",
-    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰計算 20 題 · 最終檢查 OX 40 題 · 實戰句型 50 選 — 血壓 · 高血壓 · 減鹽. SoloBiz Tools."
+    "kr": "하루의 나트륨·수면·호흡·측정을 바꿔 혈압의 기준선을 낮추는 24시간 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 61박스(364항목) · 계산·공식 카드 55개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 계산 20제 · 최종 점검 OX 40문항 · 실전 문장 50선 — 혈압 낮추는 방법 · 고혈압 관리 · 나트륨 줄이기. KORENART PRESS.",
+    "en": "A 24-hour plan that lowers your blood-pressure baseline through sodium, sleep, breathing and measurement. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 61 saved checklists (364 items) · 55 calculator cards · 59 key cards · 60-link contents · 20 practice calculations · 40 OX questions · 50 real-world phrase lines — lower blood pressure · hypertension · sodium. KORENART PRESS.",
+    "jp": "一日のナトリウム・睡眠・呼吸・測定を変えて、血圧の基準線を下げる24時間設計。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト61ボックス（364項目） · 計算・公式カード55点 · 要点カード59枚 · 全体目次60リンク · 実戦計算20問 · 最終チェックOX40問 · 実戦表現50選 — 血圧 · 高血圧 · 減塩. KORENART PRESS.",
+    "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰計算 20 題 · 最終檢查 OX 40 題 · 實戰句型 50 選 — 血壓 · 高血壓 · 減鹽. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/health-hypertension-kr-card.webp",
@@ -8779,10 +8779,10 @@ window.STORE = {
     "cn": "改變LDL與甘油三酯數字的買菜、用油與血管保養 | 低密度脂蛋白 · 膽固醇"
    },
    "seoDesc": {
-    "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. SoloBiz Tools.",
-    "en": "A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine. Full 60-screen textbook edition (62 screens in all) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — lower LDL · triglycerides · cholesterol diet. SoloBiz Tools.",
-    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — LDL · 中性脂肪 · コレステロール. SoloBiz Tools.",
-    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 低密度脂蛋白 · 甘油三酯 · 膽固醇. SoloBiz Tools."
+    "kr": "장바구니와 조리 기름, 검사 수치와 12주 루틴으로 지질을 바꾸는 60화면 설계. 정식 교재급 60화면(총 62화면) · 도표·도해 226개 · 저장형 체크리스트 60박스(361항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — LDL 낮추기 · 중성지방 · 콜레스테롤 관리. KORENART PRESS.",
+    "en": "A 60-screen textbook that changes your lipids through the grocery cart, cooking fats, lab numbers and a twelve-week routine. Full 60-screen textbook edition (62 screens in all) · 226 SVG figures · 60 saved checklists (361 items) · 45 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — lower LDL · triglycerides · cholesterol diet. KORENART PRESS.",
+    "jp": "買い物かごと調理油、検査数値と12週ルーティンで脂質を変える60画面の設計。正式教材級 全60画面（計62画面） · 図解226点 · 保存チェックリスト60ボックス（361項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — LDL · 中性脂肪 · コレステロール. KORENART PRESS.",
+    "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 低密度脂蛋白 · 甘油三酯 · 膽固醇. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/health-hyperlipidemia-kr-card.webp",
@@ -9025,10 +9025,10 @@ window.STORE = {
     "cn": "十年慢慢變老 肌肉、血糖、睡眠、炎症四大設計 | 抗衰老 · 肌力"
    },
    "seoDesc": {
-    "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 노화 늦추기 · 근력 운동 · 건강수명. SoloBiz Tools.",
-    "en": "A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — healthy aging · longevity · muscle strength. SoloBiz Tools.",
-    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — アンチエイジング · 筋力 · 睡眠の質. SoloBiz Tools.",
-    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 抗衰老 · 肌力 · 睡眠質量. SoloBiz Tools."
+    "kr": "근육·혈당·수면·염증을 3주씩 쌓아 12주에 네 가지를 만드는 저속노화 실전서. 정식 교재급 60화면(총 62화면) · 도표·도해 235개 · 저장형 체크리스트 55박스(332항목) · 계산·공식 카드 46개 · 핵심 카드 56개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 노화 늦추기 · 근력 운동 · 건강수명. KORENART PRESS.",
+    "en": "A twelve-week plan that stacks muscle, glucose, sleep and inflammation three weeks at a time. Full 60-screen textbook edition (62 screens in all) · 235 SVG figures · 55 saved checklists (332 items) · 46 calculator cards · 56 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — healthy aging · longevity · muscle strength. KORENART PRESS.",
+    "jp": "筋肉・血糖・睡眠・炎症を三週間ずつ積み、12週間で四つをつくる低速度老化の実践書。正式教材級 全60画面（計62画面） · 図解235点 · 保存チェックリスト55ボックス（332項目） · 計算・公式カード46点 · 要点カード56枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — アンチエイジング · 筋力 · 睡眠の質. KORENART PRESS.",
+    "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 抗衰老 · 肌力 · 睡眠質量. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/health-aging-kr-card.webp",
@@ -9267,10 +9267,10 @@ window.STORE = {
     "cn": "決定韓國料理味道的高湯、調味、發酵黃金比例25 | 食譜 · 泡菜"
    },
    "seoDesc": {
-    "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다. 정식 교재급 60화면(총 62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 황금 공식·숫자 60선 · 부록 A~G — 한식 레시피 · 양념 비율 · 육수 내기. SoloBiz Tools.",
-    "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%. Full 60-screen textbook edition (62 screens in all) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — Korean recipes · sauce ratio · broth. SoloBiz Tools.",
-    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める。正式教材級 全60画面（計62画面） · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 黄金公式・数値60選 · 付録A〜G — 韓国料理 · レシピ · 黄金比率. SoloBiz Tools.",
-    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道。正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 黃金公式·數字 60 選 · 附錄 A~G — 韓國料理 · 食譜 · 黃金比例. SoloBiz Tools."
+    "kr": "물 10 : 뼈 1, 간장 1 : 물 3 : 설탕 0.5, 김치 염도 2.5% — 숫자 25개로 한식의 맛을 잡는다. 정식 교재급 60화면(총 62화면) · 도표·도해 221개 · 저장형 체크리스트 61박스(358항목) · 계산·공식 카드 47개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 황금 공식·숫자 60선 · 부록 A~G — 한식 레시피 · 양념 비율 · 육수 내기. KORENART PRESS.",
+    "en": "Broths, Ferments and Everyday Banchan — water 10 : bones 1, soy 1 : water 3 : sugar 0.5, kimchi at 2.5%. Full 60-screen textbook edition (62 screens in all) · 221 SVG figures · 61 saved checklists (358 items) · 47 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — Korean recipes · sauce ratio · broth. KORENART PRESS.",
+    "jp": "水10：骨1、醤油1：水3：砂糖0.5、キムチ塩分2.5% — 数字25で韓国料理の味を決める。正式教材級 全60画面（計62画面） · 図解221点 · 保存チェックリスト61ボックス（358項目） · 計算・公式カード47点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 黄金公式・数値60選 · 付録A〜G — 韓国料理 · レシピ · 黄金比率. KORENART PRESS.",
+    "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道。正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 黃金公式·數字 60 選 · 附錄 A~G — 韓國料理 · 食譜 · 黃金比例. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/food-korean-kr-card.webp",
@@ -9509,10 +9509,10 @@ window.STORE = {
     "cn": "在家做出“火香” 中餐火力、油、醬汁22條法則 | 食譜 · 爆炒"
    },
    "seoDesc": {
-    "kr": "약 300쪽 (60화면) · 도표·도해 237개 · 저장형 체크리스트 60박스(333항목) · 계산·공식 카드 45개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. SoloBiz Tools.",
-    "en": "Approx. 300 pages (60 screens) · 237 SVG figures · 60 saved checklists (333 items) · 45 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. SoloBiz Tools.",
-    "jp": "約300ページ (60画面) · 図解237点 · 保存チェックリスト60ボックス（333項目） · 計算・公式カード45点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. SoloBiz Tools.",
-    "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. SoloBiz Tools."
+    "kr": "약 300쪽 (60화면) · 도표·도해 237개 · 저장형 체크리스트 60박스(333항목) · 계산·공식 카드 45개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 팬 200°C, 튀김 175°C, 전분수는 두 번 — 가정 화력 7분의 1로 중식당 맛을 내는 22개의 규칙 — 중식 레시피 · 볶음 요령 · 불 조절. KORENART PRESS.",
+    "en": "Approx. 300 pages (60 screens) · 237 SVG figures · 60 saved checklists (333 items) · 45 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — 22 Rules of Chinese Sauces, Oil and Timing — pan at 200°C, fry at 175°C, slurry in two pours — Chinese cooking · stir fry · wok heat. KORENART PRESS.",
+    "jp": "約300ページ (60画面) · 図解237点 · 保存チェックリスト60ボックス（333項目） · 計算・公式カード45点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 鍋200℃、揚げ175℃、水溶き片栗粉は二回 — 家庭の火力1/7で中華屋の味に近づく22の規則 — 中華料理 · レシピ · 炒め物. KORENART PRESS.",
+    "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/food-chinese-kr-card.webp",
@@ -9746,10 +9746,10 @@ window.STORE = {
     "cn": "餐廳意麵、牛排、醬汁三大原理 | 義大利麵 · 西餐"
    },
    "seoDesc": {
-    "kr": "약 114쪽 (60화면) · 도표·도해 239개 · 저장형 체크리스트 61박스(302항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. SoloBiz Tools.",
-    "en": "Approx. 114 pages (60 screens) · 239 SVG figures · 61 saved checklists (302 items) · 32 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. SoloBiz Tools.",
-    "jp": "約114ページ (60画面) · 図解239点 · 保存チェックリスト61ボックス（302項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. SoloBiz Tools.",
-    "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. SoloBiz Tools."
+    "kr": "약 114쪽 (60화면) · 도표·도해 239개 · 저장형 체크리스트 61박스(302항목) · 계산·공식 카드 32개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 열·유화·농도 — 코어 54°C, 소금 1%, 루 1:1. 서양 요리의 세 가지 원리를 24개 장으로 — 스테이크 굽기 · 파스타 소스 · 소스 농도. KORENART PRESS.",
+    "en": "Approx. 114 pages (60 screens) · 239 SVG figures · 61 saved checklists (302 items) · 32 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Steak Crust, Emulsified Pasta and Mother Sauces — a 54°C core, 1% salt and a 1:1 roux — steak doneness · pasta sauce · emulsion. KORENART PRESS.",
+    "jp": "約114ページ (60画面) · 図解239点 · 保存チェックリスト61ボックス（302項目） · 計算・公式カード32点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 熱・乳化・濃度 — 中心54℃、塩1%、ルー1：1。西洋料理の三つの原理を24章で — パスタ · ステーキ · ソース. KORENART PRESS.",
+    "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/food-western-kr-card.webp",
@@ -9993,10 +9993,10 @@ window.STORE = {
     "cn": "在家環遊世界美食 — 日本、泰國、印度、墨西哥、義大利25選 | 食譜 · 泰國菜"
    },
    "seoDesc": {
-    "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 — 세계 음식 · 태국 요리 · 인도 커리. SoloBiz Tools.",
-    "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C — world recipes · Thai food · Indian curry. SoloBiz Tools.",
-    "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字 — 世界の料理 · レシピ · タイ料理. SoloBiz Tools.",
-    "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 — 世界美食 · 食譜 · 泰國菜. SoloBiz Tools."
+    "kr": "다시 1L에 간장 15ml, 남플라 1 : 라임 1, 양파 20분, 살사 250°C — 다섯 나라 식탁의 25가지 숫자 — 세계 음식 · 태국 요리 · 인도 커리. KORENART PRESS.",
+    "en": "Authentic Home Pantry Guide — Japan, Thailand, India, Mexico, Italy: dashi 15 ml, fish sauce 1 : 1, onions 20 minutes, salsa 250°C — world recipes · Thai food · Indian curry. KORENART PRESS.",
+    "jp": "だし1Lに醤油15ml、ナンプラー1：ライム1、玉ねぎ20分、サルサ250℃ — 五つの国の食卓の25の数字 — 世界の料理 · レシピ · タイ料理. KORENART PRESS.",
+    "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 — 世界美食 · 食譜 · 泰國菜. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/food-world-kr-card.webp",
@@ -10242,10 +10242,10 @@ window.STORE = {
     "cn": "英語童話 三隻小豬 — 四語有聲繪本 | 三隻小豬 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The Three Little Pigs audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語 — 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言 — 三隻小豬 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The Three Little Pigs audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語 — 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言 — 三隻小豬 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-three-little-pigs-kr-card.webp",
@@ -10492,10 +10492,10 @@ window.STORE = {
     "cn": "英語童話 小紅帽 — 四語有聲繪本 | 小紅帽 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little Red Riding Hood audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 小紅帽 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little Red Riding Hood audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 小紅帽 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-red-riding-hood-kr-card.webp",
@@ -10742,10 +10742,10 @@ window.STORE = {
     "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本 | 漢賽爾與格萊特 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel and Gretel audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 漢賽爾與格萊特 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel and Gretel audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 漢賽爾與格萊特 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-hansel-gretel-kr-card.webp",
@@ -10985,10 +10985,10 @@ window.STORE = {
     "cn": "醜小鴨 · 四語分角色有聲童話 | 醜小鴨 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Ugly Duckling audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 醜小鴨 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Ugly Duckling audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 醜小鴨 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-ugly-duckling-kr-card.webp",
@@ -11228,10 +11228,10 @@ window.STORE = {
     "cn": "穿靴子的貓 · 四語分角色有聲童話 | 穿靴子的貓 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss in Boots audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 穿靴子的貓 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss in Boots audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 穿靴子的貓 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-puss-in-boots-kr-card.webp",
@@ -11471,10 +11471,10 @@ window.STORE = {
     "cn": "不來梅的音樂家 · 四語分角色有聲童話 | 不來梅的音樂家 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Bremen Town Musicians audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 不來梅的音樂家 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Bremen Town Musicians audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 不來梅的音樂家 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-bremen-musicians-kr-card.webp",
@@ -11714,10 +11714,10 @@ window.STORE = {
     "cn": "皇帝的新裝 · 四語分角色有聲童話 | 皇帝的新裝 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The Emperor's New Clothes audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 皇帝的新裝 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The Emperor's New Clothes audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 皇帝的新裝 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-emperors-new-clothes-kr-card.webp",
@@ -11957,10 +11957,10 @@ window.STORE = {
     "cn": "白雪公主 · 四語分角色有聲童話 | 白雪公主 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow White audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 白雪公主 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow White audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 白雪公主 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-snow-white-kr-card.webp",
@@ -12200,10 +12200,10 @@ window.STORE = {
     "cn": "灰姑娘 · 四語分角色有聲童話 | 灰姑娘 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 신데렐라 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Cinderella audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — シンデレラ 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 灰姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 신데렐라 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Cinderella audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — シンデレラ 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 灰姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-cinderella-kr-card.webp",
@@ -12443,10 +12443,10 @@ window.STORE = {
     "cn": "傑克與豆莖 · 四語分角色有聲童話 | 傑克與豆莖 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack and the Beanstalk audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 傑克與豆莖 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack and the Beanstalk audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 傑克與豆莖 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card.webp",
@@ -12685,10 +12685,10 @@ window.STORE = {
     "cn": "拇指姑娘 · 四語分角色有聲童話 | 拇指姑娘 童話 四語有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 엄지공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. SoloBiz Tools.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Thumbelina audiobook 4 languages · 4-language audiobook · bedtime story for kids. SoloBiz Tools.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — おやゆび姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. SoloBiz Tools.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 拇指姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. SoloBiz Tools."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 엄지공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Thumbelina audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — おやゆび姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 拇指姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-thumbelina-kr-card.webp",
@@ -12953,10 +12953,10 @@ window.STORE = {
     "cn": "日常會話·旅行外語 四語有聲書 40 | 四語會話 · 旅行常用句"
    },
    "seoDesc": {
-    "kr": "약 340쪽 (60화면) · 도표·도해 215개 · 저장형 체크리스트 69박스(399항목) · 계산·공식 카드 39개 · 핵심 카드 61개 · 전체 목차 60링크 · 8가지 상황 40문장·40단어·성우 음성 80개 · 문법 6장·발음 12규칙·여행 확장 72문장 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. SoloBiz Tools.",
-    "en": "Approx. 340 pages (60 screens) · 215 SVG figures · 69 saved checklists (399 items) · 39 calculator cards · 61 key cards · 60-link contents · 40 sentences and 40 words across 8 everyday situations with 80 studio audio tracks in four languages — everyday conversation · travel phrases · 4-language phrasebook. SoloBiz Tools.",
-    "jp": "約340ページ (60画面) · 図解215点 · 保存チェックリスト69ボックス（399項目） · 計算・公式カード39点 · 要点カード61枚 · 全体目次60リンク · 8場面40文・40単語・スタジオ音声80本（4か国語） · 文法6章・ローマ字12規則・旅行拡張72文 — 4か国語 会話 · 旅行フレーズ · 音声. SoloBiz Tools.",
-    "cn": "約 340 頁 (60 畫面) · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 完整目錄 60 連結 · 8 場景 40 句·40 個詞·錄音 80 條（四語） · 文法 6 章·羅馬字 12 規則·旅行擴充 72 句 — 四語會話 · 旅行常用句 · 有聲. SoloBiz Tools."
+    "kr": "약 340쪽 (60화면) · 도표·도해 215개 · 저장형 체크리스트 69박스(399항목) · 계산·공식 카드 39개 · 핵심 카드 61개 · 전체 목차 60링크 · 8가지 상황 40문장·40단어·성우 음성 80개 · 문법 6장·발음 12규칙·여행 확장 72문장 — 생활 영어 회화 · 여행 영어 · 4개국어 회화. KORENART PRESS.",
+    "en": "Approx. 340 pages (60 screens) · 215 SVG figures · 69 saved checklists (399 items) · 39 calculator cards · 61 key cards · 60-link contents · 40 sentences and 40 words across 8 everyday situations with 80 studio audio tracks in four languages — everyday conversation · travel phrases · 4-language phrasebook. KORENART PRESS.",
+    "jp": "約340ページ (60画面) · 図解215点 · 保存チェックリスト69ボックス（399項目） · 計算・公式カード39点 · 要点カード61枚 · 全体目次60リンク · 8場面40文・40単語・スタジオ音声80本（4か国語） · 文法6章・ローマ字12規則・旅行拡張72文 — 4か国語 会話 · 旅行フレーズ · 音声. KORENART PRESS.",
+    "cn": "約 340 頁 (60 畫面) · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 完整目錄 60 連結 · 8 場景 40 句·40 個詞·錄音 80 條（四語） · 文法 6 章·羅馬字 12 規則·旅行擴充 72 句 — 四語會話 · 旅行常用句 · 有聲. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/lang-daily-conversations-kr-card.webp",
@@ -13183,10 +13183,10 @@ window.STORE = {
     "cn": "AI 辦公自動化·Excel 自動化 12 個工作流 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "약 130쪽 (60화면) · 도표·도해 208개 · 저장형 체크리스트 63박스(396항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. SoloBiz Tools.",
-    "en": "Approx. 130 pages (60 screens) · 208 SVG figures · 63 saved checklists (396 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow — AI workflow · ChatGPT for work · automation. SoloBiz Tools.",
-    "jp": "約130ページ (60画面) · 図解208点 · 保存チェックリスト63ボックス（396項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "약 130쪽 (60화면) · 도표·도해 208개 · 저장형 체크리스트 63박스(396항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로 — AI 업무 자동화 · ChatGPT 업무 활용 · 업무 자동화. KORENART PRESS.",
+    "en": "Approx. 130 pages (60 screens) · 208 SVG figures · 63 saved checklists (396 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Not prompts — procedures that finish. Four rules (done, inputs, roles, QA) and twelve workflows you can run tomorrow — AI workflow · ChatGPT for work · automation. KORENART PRESS.",
+    "jp": "約130ページ (60画面) · 図解208点 · 保存チェックリスト63ボックス（396項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — プロンプトではなく、最後まで終わる手順 — 完了・材料・役割・検品の4原則と12の実践 — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/ai-workflow-kr-card.webp",
@@ -13416,10 +13416,10 @@ window.STORE = {
     "cn": "頸·肩·腰 15分鐘重置 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정 — 거북목 스트레칭 · 어깨 결림 운동 · 허리 통증. SoloBiz Tools.",
-    "en": "Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure — neck pain stretches · posture fix · back pain. SoloBiz Tools.",
-    "jp": "1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "하루 세 번 5분 — 앉는 시간을 깨는 12개 장치와 4주 재측정 — 거북목 스트레칭 · 어깨 결림 운동 · 허리 통증. KORENART PRESS.",
+    "en": "Three five-minute blocks a day — twelve devices that break up sitting time, with a four-week re-measure — neck pain stretches · posture fix · back pain. KORENART PRESS.",
+    "jp": "1日3回5分 — 座る時間を断ち切る12の装置と4週間の再測定 — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/neck-back-reset-kr-card.webp",
@@ -13649,10 +13649,10 @@ window.STORE = {
     "cn": "孩子學習習慣的12個設計 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계 — 자녀 공부 습관 · 초등 공부 습관 · 스스로 공부. SoloBiz Tools.",
-    "en": "Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15 — study habits for kids · homework routine · parenting. SoloBiz Tools.",
-    "jp": "監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "감독 대신 환경 — 초5~중3, 하루 20분 장치와 12주 학기 설계 — 자녀 공부 습관 · 초등 공부 습관 · 스스로 공부. KORENART PRESS.",
+    "en": "Stop supervising, start designing — a 20-minute-a-day system and a 12-week semester map for ages 10–15 — study habits for kids · homework routine · parenting. KORENART PRESS.",
+    "jp": "監督ではなく環境 — 小5〜中3、1日20分の装置と12週間の学期設計 — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/study-habit-kids-kr-card.webp",
@@ -13881,10 +13881,10 @@ window.STORE = {
     "cn": "40歲後的職業與資產重構 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장 — 40대 이직 · 중년 재취업 · N잡. SoloBiz Tools.",
-    "en": "The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters — career change 40s · midlife career · second career. SoloBiz Tools.",
-    "jp": "再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "마흔 이후의 세 번째 길 — 경력 자산·현금흐름·90일 실험·자산 배분 12장 — 40대 이직 · 중년 재취업 · N잡. KORENART PRESS.",
+    "en": "The third path after forty — career assets, cash flow, a 90-day experiment and asset allocation in 12 chapters — career change 40s · midlife career · second career. KORENART PRESS.",
+    "jp": "再就職でも起業でもない第三の道 — キャリア資産・キャッシュフロー・90日の実験・資産配分の12章 — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/career-40-reset-kr-card.webp",
@@ -14113,10 +14113,10 @@ window.STORE = {
     "cn": "召喚深睡的20分鐘夜間流程 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "약 242쪽 (60화면) · 도표·도해 238개 · 저장형 체크리스트 61박스(344항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋 — 불면증 극복 · 수면 루틴 · 잠 잘 오는 방법. SoloBiz Tools.",
-    "en": "Approx. 242 pages (60 screens) · 238 SVG figures · 61 saved checklists (344 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset — sleep routine · insomnia · fall asleep faster. SoloBiz Tools.",
-    "jp": "約242ページ (60画面) · 図解238点 · 保存チェックリスト61ボックス（344項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "약 242쪽 (60화면) · 도표·도해 238개 · 저장형 체크리스트 61박스(344항목) · 계산·공식 카드 48개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 잠은 의지가 아니라 순서다 — 저녁 20분 6단계와 14일 수면 리셋 — 불면증 극복 · 수면 루틴 · 잠 잘 오는 방법. KORENART PRESS.",
+    "en": "Approx. 242 pages (60 screens) · 238 SVG figures · 61 saved checklists (344 items) · 48 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Sleep is a sequence, not willpower — a 20-minute six-step evening and a 14-day reset — sleep routine · insomnia · fall asleep faster. KORENART PRESS.",
+    "jp": "約242ページ (60画面) · 図解238点 · 保存チェックリスト61ボックス（344項目） · 計算・公式カード48点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 眠りは意志ではなく順序 — 夜の20分6ステップと14日の睡眠リセット — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/deep-sleep-routine-kr-card.webp",
@@ -14368,10 +14368,10 @@ window.STORE = {
     "cn": "腸道健康·飲食重置21天 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "약 226쪽 (60화면) · 도표·도해 211개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. SoloBiz Tools.",
-    "en": "Approx. 226 pages (60 screens) · 211 SVG figures · 61 saved checklists (306 items) · 45 calculator cards · 61 key cards · 60-link contents · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. SoloBiz Tools.",
-    "jp": "約226ページ (60画面) · 図解211点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 腸内環境 · 便秘解消 · 腹部膨満. SoloBiz Tools.",
-    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 完整目錄 60 連結 · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 — 腸道健康 · 便秘改善 · 腹脹. SoloBiz Tools."
+    "kr": "약 226쪽 (60화면) · 도표·도해 211개 · 저장형 체크리스트 61박스(306항목) · 계산·공식 카드 45개 · 핵심 카드 61개 · 전체 목차 60링크 · 변비·복부팽만·식후 졸림을 바꾸는 한 접시 순서와 21일 기록 — 장 건강 · 변비 탈출 · 복부 팽만. KORENART PRESS.",
+    "en": "Approx. 226 pages (60 screens) · 211 SVG figures · 61 saved checklists (306 items) · 45 calculator cards · 61 key cards · 60-link contents · The one-plate order and 21-day log that change constipation, bloating and the afternoon slump — gut health · bloating · constipation relief. KORENART PRESS.",
+    "jp": "約226ページ (60画面) · 図解211点 · 保存チェックリスト61ボックス（306項目） · 計算・公式カード45点 · 要点カード61枚 · 全体目次60リンク · 便秘・腹部膨満・食後の眠気を変える一皿の順番と21日の記録 — 腸内環境 · 便秘解消 · 腹部膨満. KORENART PRESS.",
+    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 完整目錄 60 連結 · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 — 腸道健康 · 便秘改善 · 腹脹. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gut-health-reset-kr-card.webp",
@@ -14599,10 +14599,10 @@ window.STORE = {
     "cn": "一人企業的短影片製作與變現30天 | 新書 · AI 工作流"
    },
    "seoDesc": {
-    "kr": "숏폼은 절차다 — 첫 1.5초 훅·세 문장 대본·30분 편집·주 5편 30편 캘린더와 3단 수익화. — 숏폼 제작 · 릴스 30일 · 숏폼 수익화. SoloBiz Tools.",
-    "en": "The 30-video calendar and three-stage monetisation for filming and posting alone — short-form video · reels content plan · shortform marketing. SoloBiz Tools.",
-    "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化 — 新刊 · AI仕事術 · 習慣術. SoloBiz Tools.",
-    "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. SoloBiz Tools."
+    "kr": "숏폼은 절차다 — 첫 1.5초 훅·세 문장 대본·30분 편집·주 5편 30편 캘린더와 3단 수익화. — 숏폼 제작 · 릴스 30일 · 숏폼 수익화. KORENART PRESS.",
+    "en": "The 30-video calendar and three-stage monetisation for filming and posting alone — short-form video · reels content plan · shortform marketing. KORENART PRESS.",
+    "jp": "ひとりで撮ってひとりで上げ、問い合わせをつくる30本カレンダーと3段階の収益化 — 新刊 · AI仕事術 · 習慣術. KORENART PRESS.",
+    "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/shortform-ops-kr-card.webp",
@@ -14840,10 +14840,10 @@ window.STORE = {
     "cn": "AI寫作月入過萬的30天流水線 | AI寫作兼職 · ChatGPT賺錢"
    },
    "seoDesc": {
-    "kr": "글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분 — AI 글쓰기 부업 · 챗GPT 수익화 · 블로그 자동화. SoloBiz Tools.",
-    "en": "Sequence beats talent — from picking a topic to your first sale, 90 minutes a day — AI writing side hustle · ChatGPT passive income · newsletter monetization. SoloBiz Tools.",
-    "jp": "才能より順番 — テーマ選びから初販売まで、1日90分 — AI ライティング 副業 · ChatGPT 稼ぐ · ブログ 自動化. SoloBiz Tools.",
-    "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 — AI寫作兼職 · ChatGPT賺錢 · 公眾號變現. SoloBiz Tools."
+    "kr": "글재주 대신 순서 — 주제 선정부터 첫 판매까지, 하루 90분 — AI 글쓰기 부업 · 챗GPT 수익화 · 블로그 자동화. KORENART PRESS.",
+    "en": "Sequence beats talent — from picking a topic to your first sale, 90 minutes a day — AI writing side hustle · ChatGPT passive income · newsletter monetization. KORENART PRESS.",
+    "jp": "才能より順番 — テーマ選びから初販売まで、1日90分 — AI ライティング 副業 · ChatGPT 稼ぐ · ブログ 自動化. KORENART PRESS.",
+    "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 — AI寫作兼職 · ChatGPT賺錢 · 公眾號變現. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/ai-writing-income-kr-card.webp",
@@ -15081,10 +15081,10 @@ window.STORE = {
     "cn": "Excel與線上表格：30個真正省時間的函式與自動化 | Excel函式大全 · 表格自動化"
    },
    "seoDesc": {
-    "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차. 정식 교재급 60화면(총 62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 엑셀 함수 정리 · 구글시트 자동화 · 엑셀 배우기. SoloBiz Tools.",
-    "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them. Full 60-screen textbook edition (62 screens in all) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — excel formulas cheat sheet · google sheets automation · spreadsheet templates. SoloBiz Tools.",
-    "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順。正式教材級 全60画面（計62画面） · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — エクセル 関数 一覧 · スプレッドシート 自動化 · Excel 時短. SoloBiz Tools.",
-    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程。正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — Excel函式大全 · 表格自動化 · VLOOKUP用法. SoloBiz Tools."
+    "kr": "매달 반나절 걸리던 집계를 3분으로 — 복사해서 쓰는 함수 30개와 자동화 절차. 정식 교재급 60화면(총 62화면) · 도표·도해 213개 · 저장형 체크리스트 61박스(357항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 엑셀 함수 정리 · 구글시트 자동화 · 엑셀 배우기. KORENART PRESS.",
+    "en": "The half-day monthly report becomes three minutes — thirty formulas and the automations around them. Full 60-screen textbook edition (62 screens in all) · 213 SVG figures · 61 saved checklists (357 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — excel formulas cheat sheet · google sheets automation · spreadsheet templates. KORENART PRESS.",
+    "jp": "半日かかった集計が3分に — コピペで使える関数30と自動化の手順。正式教材級 全60画面（計62画面） · 図解213点 · 保存チェックリスト61ボックス（357項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — エクセル 関数 一覧 · スプレッドシート 自動化 · Excel 時短. KORENART PRESS.",
+    "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程。正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — Excel函式大全 · 表格自動化 · VLOOKUP用法. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/sheet-automation-30-kr-card.webp",
@@ -15351,10 +15351,10 @@ window.STORE = {
     "cn": "手機攝影與短影片修圖25例：從拍到發 | 手機拍照技巧 · 短影片剪輯"
    },
    "seoDesc": {
-    "kr": "약 226쪽 (60화면) · 도표·도해 209개 · 저장형 체크리스트 62박스(366항목) · 계산·공식 카드 44개 · 핵심 카드 61개 · 전체 목차 60링크 · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 — 스마트폰 사진 잘 찍는 법 · 릴스 편집 · 사진 보정 앱. SoloBiz Tools.",
-    "en": "Approx. 226 pages (60 screens) · 209 SVG figures · 62 saved checklists (366 items) · 44 calculator cards · 61 key cards · 60-link contents · No camera, no studio — light, framing, colour, editing and upload in 25 fixes — iphone photography tips · reels editing · lightroom mobile presets. SoloBiz Tools.",
-    "jp": "約226ページ (60画面) · 図解209点 · 保存チェックリスト62ボックス（366項目） · 計算・公式カード44点 · 要点カード61枚 · 全体目次60リンク · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 — スマホ 写真 撮り方 · リール 編集 · 写真 加工 アプリ. SoloBiz Tools.",
-    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. SoloBiz Tools."
+    "kr": "약 226쪽 (60화면) · 도표·도해 209개 · 저장형 체크리스트 62박스(366항목) · 계산·공식 카드 44개 · 핵심 카드 61개 · 전체 목차 60링크 · 장비 없이 폰 하나로 — 빛·구도·색·편집·업로드 25가지 처방 — 스마트폰 사진 잘 찍는 법 · 릴스 편집 · 사진 보정 앱. KORENART PRESS.",
+    "en": "Approx. 226 pages (60 screens) · 209 SVG figures · 62 saved checklists (366 items) · 44 calculator cards · 61 key cards · 60-link contents · No camera, no studio — light, framing, colour, editing and upload in 25 fixes — iphone photography tips · reels editing · lightroom mobile presets. KORENART PRESS.",
+    "jp": "約226ページ (60画面) · 図解209点 · 保存チェックリスト62ボックス（366項目） · 計算・公式カード44点 · 要点カード61枚 · 全体目次60リンク · 機材なし、スマホ1台で — 光・構図・色・編集・投稿の25の処方 — スマホ 写真 撮り方 · リール 編集 · 写真 加工 アプリ. KORENART PRESS.",
+    "cn": "約 226 頁 (60 畫面) · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/phone-photo-reels-kr-card.webp",
@@ -15594,10 +15594,10 @@ window.STORE = {
     "cn": "看懂體檢報告：30分鐘讀懂血液指標 | 血常規指標解讀 · 體檢報告怎麼看"
    },
    "seoDesc": {
-    "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호. 정식 교재급 60화면(총 62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈액검사 수치 보는법 · 건강검진 결과 해석 · 콜레스테롤 수치. SoloBiz Tools.",
-    "en": "What each number means, what the reference range is, and when a value needs a doctor this week. Full 60-screen textbook edition (62 screens in all) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood test results explained · cholesterol numbers · liver enzymes high. SoloBiz Tools.",
-    "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で。正式教材級 全60画面（計62画面） · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血液検査 数値 見方 · 健康診断 結果 見方 · コレステロール 基準値. SoloBiz Tools.",
-    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院。正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. SoloBiz Tools."
+    "kr": "건강검진 결과표 30분 읽기 — 숫자의 뜻, 정상 범위, 병원에 가야 하는 신호. 정식 교재급 60화면(총 62화면) · 도표·도해 229개 · 저장형 체크리스트 60박스(350항목) · 계산·공식 카드 51개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 혈액검사 수치 보는법 · 건강검진 결과 해석 · 콜레스테롤 수치. KORENART PRESS.",
+    "en": "What each number means, what the reference range is, and when a value needs a doctor this week. Full 60-screen textbook edition (62 screens in all) · 229 SVG figures · 60 saved checklists (350 items) · 51 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — blood test results explained · cholesterol numbers · liver enzymes high. KORENART PRESS.",
+    "jp": "数字の意味、基準範囲、病院に行くべきサインを30分で。正式教材級 全60画面（計62画面） · 図解229点 · 保存チェックリスト60ボックス（350項目） · 計算・公式カード51点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 血液検査 数値 見方 · 健康診断 結果 見方 · コレステロール 基準値. KORENART PRESS.",
+    "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院。正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/blood-test-decoder-kr-card.webp",
@@ -15836,10 +15836,10 @@ window.STORE = {
     "cn": "慢性疲勞與倦怠21天重置 | 慢性疲勞恢復 · 職業倦怠"
    },
    "seoDesc": {
-    "kr": "잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일 — 만성 피로 회복 · 번아웃 증후군 · 아침에 일어나기. SoloBiz Tools.",
-    "en": "Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days — burnout recovery · chronic fatigue · energy management. SoloBiz Tools.",
-    "jp": "睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間 — 疲れが取れない · バーンアウト 回復 · 朝 起きられない. SoloBiz Tools.",
-    "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序 — 慢性疲勞恢復 · 職業倦怠 · 早上起不來. SoloBiz Tools."
+    "kr": "잠을 늘려도 안 풀리는 피로 — 회복 순서를 하루 하나씩, 21일 — 만성 피로 회복 · 번아웃 증후군 · 아침에 일어나기. KORENART PRESS.",
+    "en": "Sleep more and still tired? The problem is not the hours — it is the order. One change a day for 21 days — burnout recovery · chronic fatigue · energy management. KORENART PRESS.",
+    "jp": "睡眠を増やしても取れない疲れ——回復の順番を1日1つ、21日間 — 疲れが取れない · バーンアウト 回復 · 朝 起きられない. KORENART PRESS.",
+    "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序 — 慢性疲勞恢復 · 職業倦怠 · 早上起不來. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/burnout-reset-21-kr-card.webp",
@@ -16079,10 +16079,10 @@ window.STORE = {
     "cn": "15分鐘備餐30套：從採購到裝盒 | 備餐食譜 · 一人食"
    },
    "seoDesc": {
-    "kr": "일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트 — 밀프렙 · 1인가구 반찬 · 간단한 저녁. SoloBiz Tools.",
-    "en": "Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you — meal prep for one · weekly meal plan · quick dinner. SoloBiz Tools.",
-    "jp": "日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット — ミールプレップ · 作り置き レシピ · ひとり暮らし ごはん. SoloBiz Tools.",
-    "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做 — 備餐食譜 · 一人食 · 上班族晚餐. SoloBiz Tools."
+    "kr": "일요일 90분으로 평일 저녁 15분 — 장바구니·손질·담기 순서까지 그대로 따라 하는 30세트 — 밀프렙 · 1인가구 반찬 · 간단한 저녁. KORENART PRESS.",
+    "en": "Ninety minutes on Sunday buys fifteen-minute weeknights — thirty sets with the shopping, trimming and storing done for you — meal prep for one · weekly meal plan · quick dinner. KORENART PRESS.",
+    "jp": "日曜の90分で平日の夜が15分に——買い物・下ごしらえ・詰める順までそのまま真似できる30セット — ミールプレップ · 作り置き レシピ · ひとり暮らし ごはん. KORENART PRESS.",
+    "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做 — 備餐食譜 · 一人食 · 上班族晚餐. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/meal-prep-15-kr-card.webp",
@@ -16322,10 +16322,10 @@ window.STORE = {
     "cn": "零失敗家庭烘焙黃金配方25款 | 餅乾配方 · 烘焙失敗原因"
    },
    "seoDesc": {
-    "kr": "약 310쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 59박스(343항목) · 계산·공식 카드 33개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. SoloBiz Tools.",
-    "en": "Approx. 310 pages (60 screens) · 201 SVG figures · 59 saved checklists (343 items) · 33 calculator cards · 59 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order — home baking recipes · cookie recipe · why did my cake fail. SoloBiz Tools.",
-    "jp": "約310ページ (60画面) · 図解201点 · 保存チェックリスト59ボックス（343項目） · 計算・公式カード33点 · 要点カード59枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ — お菓子 レシピ · クッキー 作り方 · ベイキング 失敗. SoloBiz Tools.",
-    "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. SoloBiz Tools."
+    "kr": "약 310쪽 (60화면) · 도표·도해 201개 · 저장형 체크리스트 59박스(343항목) · 계산·공식 카드 33개 · 핵심 카드 59개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 왜 매번 퍼석하고 갈라질까 — 온도·수분·반죽 순서의 이유까지 담은 25가지 레시피 — 홈베이킹 · 쿠키 레시피 · 베이킹 실패 이유. KORENART PRESS.",
+    "en": "Approx. 310 pages (60 screens) · 201 SVG figures · 59 saved checklists (343 items) · 33 calculator cards · 59 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Why does it crumble every time? Twenty-five recipes that go back to temperature, moisture and mixing order — home baking recipes · cookie recipe · why did my cake fail. KORENART PRESS.",
+    "jp": "約310ページ (60画面) · 図解201点 · 保存チェックリスト59ボックス（343項目） · 計算・公式カード33点 · 要点カード59枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — なぜ毎回ぼそぼそ、ひび割れるのか——温度・水分・混ぜる順の理由まで書いた25レシピ — お菓子 レシピ · クッキー 作り方 · ベイキング 失敗. KORENART PRESS.",
+    "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/home-baking-25-kr-card.webp",
@@ -16564,10 +16564,10 @@ window.STORE = {
     "cn": "夫妻與家人不吵架的24個說話方式 | 夫妻溝通 · 家庭矛盾"
    },
    "seoDesc": {
-    "kr": "약 132쪽 (60화면) · 도표·도해 283개 · 저장형 체크리스트 61박스(348항목) · 계산·공식 카드 31개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례 — 부부 대화법 · 가족 갈등 해결 · 말다툼 줄이는 법. SoloBiz Tools.",
-    "en": "Approx. 132 pages (60 screens) · 283 SVG figures · 61 saved checklists (348 items) · 31 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them — couples communication · family conflict · how to stop arguing. SoloBiz Tools.",
-    "jp": "約132ページ (60画面) · 図解283点 · 保存チェックリスト61ボックス（348項目） · 計算・公式カード31点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例 — 夫婦 会話 · 家族 喧嘩 · 言い方 変える. SoloBiz Tools.",
-    "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. SoloBiz Tools."
+    "kr": "약 132쪽 (60화면) · 도표·도해 283개 · 저장형 체크리스트 61박스(348항목) · 계산·공식 카드 31개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 같은 말도 순서를 바꾸면 싸움이 되지 않습니다 — 그대로 쓰는 문장 24개와 실패 사례 — 부부 대화법 · 가족 갈등 해결 · 말다툼 줄이는 법. KORENART PRESS.",
+    "en": "Approx. 132 pages (60 screens) · 283 SVG figures · 61 saved checklists (348 items) · 31 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The same words in a different order stop being a fight — twenty-four scripts and the mistakes beside them — couples communication · family conflict · how to stop arguing. KORENART PRESS.",
+    "jp": "約132ページ (60画面) · 図解283点 · 保存チェックリスト61ボックス（348項目） · 計算・公式カード31点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 同じ言葉でも順番を変えれば喧嘩になりません——そのまま使える24の言い方と失敗例 — 夫婦 会話 · 家族 喧嘩 · 言い方 変える. KORENART PRESS.",
+    "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/family-talk-24-kr-card.webp",
@@ -16807,10 +16807,10 @@ window.STORE = {
     "cn": "工資分配設計：應急金、固定支出、養老自動扣款 | 工資管理 · 自動儲蓄"
    },
    "seoDesc": {
-    "kr": "약 89쪽 (60화면) · 도표·도해 221개 · 저장형 체크리스트 56박스(340항목) · 계산·공식 카드 46개 · 핵심 카드 62개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. SoloBiz Tools.",
-    "en": "Approx. 89 pages (60 screens) · 221 SVG figures · 56 saved checklists (340 items) · 46 calculator cards · 62 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Stop saving what is left and split what arrives — a five-account structure and twelve months of running it — budget by paycheck · emergency fund · cut fixed costs. SoloBiz Tools.",
-    "jp": "約89ページ (60画面) · 図解221点 · 保存チェックリスト56ボックス（340項目） · 計算・公式カード46点 · 要点カード62枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用 — 給料 管理 · 生活防衛費 · 固定費 見直し. SoloBiz Tools.",
-    "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. SoloBiz Tools."
+    "kr": "약 89쪽 (60화면) · 도표·도해 221개 · 저장형 체크리스트 56박스(340항목) · 계산·공식 카드 46개 · 핵심 카드 62개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 남는 돈을 모으는 게 아니라, 들어오는 순간 다섯 계좌로 나눕니다 — 5계좌 설계와 12개월 운영 — 월급 관리 · 비상금 만드는 법 · 고정비 줄이기. KORENART PRESS.",
+    "en": "Approx. 89 pages (60 screens) · 221 SVG figures · 56 saved checklists (340 items) · 46 calculator cards · 62 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — Stop saving what is left and split what arrives — a five-account structure and twelve months of running it — budget by paycheck · emergency fund · cut fixed costs. KORENART PRESS.",
+    "jp": "約89ページ (60画面) · 図解221点 · 保存チェックリスト56ボックス（340項目） · 計算・公式カード46点 · 要点カード62枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — 残ったお金を貯めるのではなく、入った瞬間に5口座へ分けます——5口座の設計と12か月の運用 — 給料 管理 · 生活防衛費 · 固定費 見直し. KORENART PRESS.",
+    "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/salary-split-plan-kr-card.webp",
@@ -17049,10 +17049,10 @@ window.STORE = {
     "cn": "新手ETF與分紅股定投入門25條 | ETF入門 · 指數基金"
    },
    "seoDesc": {
-    "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — ETF 투자 초보 · 배당주 추천 · 적립식 투자. SoloBiz Tools.",
-    "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — ETF for beginners · dividend investing · dollar cost averaging. SoloBiz Tools.",
-    "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ETF 初心者 · 配当株 · 積立投資. SoloBiz Tools.",
-    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — ETF入門 · 分紅股 · 定投. SoloBiz Tools."
+    "kr": "무엇을, 얼마씩, 언제 사고 언제 아무것도 하지 않을지 — 판단 기준 25개와 투자 유의. 정식 교재급 60화면(총 62화면) · 도표·도해 227개 · 저장형 체크리스트 60박스(357항목) · 계산·공식 카드 50개 · 핵심 카드 61개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — ETF 투자 초보 · 배당주 추천 · 적립식 투자. KORENART PRESS.",
+    "en": "What to buy, how much, when to buy and when to do nothing — twenty-five rules, with the risks in plain words. Full 60-screen textbook edition (62 screens in all) · 227 SVG figures · 60 saved checklists (357 items) · 50 calculator cards · 61 key cards · 60-link contents · 100-question practice check · 60 key formulas & numbers · Appendices A–G — ETF for beginners · dividend investing · dollar cost averaging. KORENART PRESS.",
+    "jp": "何を、いくら、いつ買っていつ何もしないか——判断の基準を25に絞り、リスクもやさしい言葉で。正式教材級 全60画面（計62画面） · 図解227点 · 保存チェックリスト60ボックス（357項目） · 計算・公式カード50点 · 要点カード61枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — ETF 初心者 · 配当株 · 積立投資. KORENART PRESS.",
+    "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — ETF入門 · 分紅股 · 定投. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/etf-dividend-start-kr-card.webp",
@@ -17311,10 +17311,10 @@ window.STORE = {
     "cn": "Instagram與Threads粉絲從0到1萬的前30天 | Instagram漲粉 · Threads運營"
    },
    "seoDesc": {
-    "kr": "약 266쪽 (60화면) · 도표·도해 226개 · 저장형 체크리스트 61박스(361항목) · 계산·공식 카드 38개 · 핵심 카드 61개 · 전체 목차 60링크 · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 — 인스타 팔로워 늘리기 · 스레드 마케팅 · 인스타그램 운영. SoloBiz Tools.",
-    "en": "Approx. 266 pages (60 screens) · 226 SVG figures · 61 saved checklists (361 items) · 38 calculator cards · 61 key cards · 60-link contents · No bought followers — just what to post, in which order, and how to read the numbers — instagram growth · threads marketing · grow followers organically. SoloBiz Tools.",
-    "jp": "約266ページ (60画面) · 図解226点 · 保存チェックリスト61ボックス（361項目） · 計算・公式カード38点 · 要点カード61枚 · 全体目次60リンク · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 — インスタ フォロワー 増やす · Threads 運用 · SNS 集客. SoloBiz Tools.",
-    "cn": "約 266 頁 (60 畫面) · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. SoloBiz Tools."
+    "kr": "약 266쪽 (60화면) · 도표·도해 226개 · 저장형 체크리스트 61박스(361항목) · 계산·공식 카드 38개 · 핵심 카드 61개 · 전체 목차 60링크 · 팔로워를 사지 않고, 무엇을 어떤 순서로 올릴지 정합니다 — 30일 캘린더와 훅 30개 — 인스타 팔로워 늘리기 · 스레드 마케팅 · 인스타그램 운영. KORENART PRESS.",
+    "en": "Approx. 266 pages (60 screens) · 226 SVG figures · 61 saved checklists (361 items) · 38 calculator cards · 61 key cards · 60-link contents · No bought followers — just what to post, in which order, and how to read the numbers — instagram growth · threads marketing · grow followers organically. KORENART PRESS.",
+    "jp": "約266ページ (60画面) · 図解226点 · 保存チェックリスト61ボックス（361項目） · 計算・公式カード38点 · 要点カード61枚 · 全体目次60リンク · フォロワーは買いません。何をどの順で投稿するかを決めます——30日カレンダーとフック30 — インスタ フォロワー 増やす · Threads 運用 · SNS 集客. KORENART PRESS.",
+    "cn": "約 266 頁 (60 畫面) · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/sns-first-10k-kr-card.webp",
@@ -17553,10 +17553,10 @@ window.STORE = {
     "cn": "陪父母看病與照護實務指南 | 長期護理保險 · 照護清單"
    },
    "seoDesc": {
-    "kr": "약 130쪽 (60화면) · 도표·도해 214개 · 저장형 체크리스트 61박스(367항목) · 계산·공식 카드 36개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. SoloBiz Tools.",
-    "en": "Approx. 130 pages (60 screens) · 214 SVG figures · 61 saved checklists (367 items) · 36 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The first admission, the surgery, the long-term care application — documents, order, and the exact words to use — aging parent care · hospital companion · long term care insurance. SoloBiz Tools.",
-    "jp": "約130ページ (60画面) · 図解214点 · 保存チェックリスト61ボックス（367項目） · 計算・公式カード36点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで — 親 入院 付き添い · 介護保険 申請 · 要介護認定. SoloBiz Tools.",
-    "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. SoloBiz Tools."
+    "kr": "약 130쪽 (60화면) · 도표·도해 214개 · 저장형 체크리스트 61박스(367항목) · 계산·공식 카드 36개 · 핵심 카드 60개 · 전체 목차 60링크 · 실전 점검 100문항 · 핵심 공식·숫자 60선 · 부록 A~G — 처음 겪는 입원·수술·요양 신청을 서류부터 순서대로 — 병원에서 바로 쓰는 문장까지 — 부모님 병원 동행 · 간병 보험 신청 · 요양등급 신청. KORENART PRESS.",
+    "en": "Approx. 130 pages (60 screens) · 214 SVG figures · 61 saved checklists (367 items) · 36 calculator cards · 60 key cards · 60-link contents · 100-question practice check · 60 key formulas &amp; numbers · Appendices A–G — The first admission, the surgery, the long-term care application — documents, order, and the exact words to use — aging parent care · hospital companion · long term care insurance. KORENART PRESS.",
+    "jp": "約130ページ (60画面) · 図解214点 · 保存チェックリスト61ボックス（367項目） · 計算・公式カード36点 · 要点カード60枚 · 全体目次60リンク · 実戦チェック100問 · 要点公式・数値60選 · 付録A〜G — はじめての入院・手術・要介護申請を、書類から順番に——病院でそのまま使える言い方まで — 親 入院 付き添い · 介護保険 申請 · 要介護認定. KORENART PRESS.",
+    "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/eldercare-guide-kr-card.webp",
@@ -17799,10 +17799,10 @@ window.STORE = {
     "cn": "咖啡店成本率·盈虧平衡計算工具包 | 餐飲成本率 · 咖啡店利潤"
    },
    "seoDesc": {
-    "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다. — 카페 원가율 · 음식점 손익분기 · 메뉴 원가 계산. SoloBiz Tools.",
-    "en": "From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes. — restaurant food cost calculator · cafe margin · break even covers. SoloBiz Tools.",
-    "jp": "1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。 — 飲食店 原価率 · カフェ 利益計算 · 損益分岐点. SoloBiz Tools.",
-    "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。 — 餐飲成本率 · 咖啡店利潤 · 盈虧平衡點. SoloBiz Tools."
+    "kr": "메뉴 하나의 원가부터 오늘 팔아야 하는 잔 수까지, 숫자만 넣으면 3분에 나옵니다. — 카페 원가율 · 음식점 손익분기 · 메뉴 원가 계산. KORENART PRESS.",
+    "en": "From one menu's food cost to the cups you must sell today — type the numbers, get the answer in three minutes. — restaurant food cost calculator · cafe margin · break even covers. KORENART PRESS.",
+    "jp": "1メニューの原価から今日売るべき杯数まで、数字を入れるだけで3分。 — 飲食店 原価率 · カフェ 利益計算 · 損益分岐点. KORENART PRESS.",
+    "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。 — 餐飲成本率 · 咖啡店利潤 · 盈虧平衡點. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/cafe-cost-kit-ko-58.webp",
@@ -18040,10 +18040,10 @@ window.STORE = {
     "cn": "面試與薪資談判模擬工具包 | 面試常見問題 · 自我介紹"
    },
    "seoDesc": {
-    "kr": "총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다. — 면접 예상질문 · 연봉 협상 방법 · 자기소개 스크립트. SoloBiz Tools.",
-    "en": "Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate. — interview questions answers · salary negotiation script · tell me about yourself. SoloBiz Tools.",
-    "jp": "総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。 — 面接 質問 答え方 · 年収交渉 · 自己PR. SoloBiz Tools.",
-    "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。 — 面試常見問題 · 薪資談判 · 自我介紹. SoloBiz Tools."
+    "kr": "총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다. — 면접 예상질문 · 연봉 협상 방법 · 자기소개 스크립트. KORENART PRESS.",
+    "en": "Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate. — interview questions answers · salary negotiation script · tell me about yourself. KORENART PRESS.",
+    "jp": "総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。 — 面接 質問 答え方 · 年収交渉 · 自己PR. KORENART PRESS.",
+    "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。 — 面試常見問題 · 薪資談判 · 自我介紹. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/job-interview-kit-ko-58.webp",
@@ -18281,10 +18281,10 @@ window.STORE = {
     "cn": "寵物醫療費、疫苗與餵食管理工具包 | 狗狗疫苗時間表 · 寵物醫療費用"
    },
    "seoDesc": {
-    "kr": "몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다. — 강아지 예방접종 일정 · 반려동물 병원비 · 사료 급여량. SoloBiz Tools.",
-    "en": "Enter the weight for a daily portion; enter the last vaccine date for the next one. — dog vaccination schedule · pet food portion calculator · pet medical cost tracker. SoloBiz Tools.",
-    "jp": "体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。 — 犬 ワクチン スケジュール · ペット 病院代 · フード 給与量. SoloBiz Tools.",
-    "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。 — 狗狗疫苗時間表 · 寵物醫療費用 · 貓糧餵食量. SoloBiz Tools."
+    "kr": "몸무게만 넣으면 하루 급여량이, 접종일만 넣으면 다음 일정이 나옵니다. — 강아지 예방접종 일정 · 반려동물 병원비 · 사료 급여량. KORENART PRESS.",
+    "en": "Enter the weight for a daily portion; enter the last vaccine date for the next one. — dog vaccination schedule · pet food portion calculator · pet medical cost tracker. KORENART PRESS.",
+    "jp": "体重を入れれば1日の給与量、接種日を入れれば次回日程が出ます。 — 犬 ワクチン スケジュール · ペット 病院代 · フード 給与量. KORENART PRESS.",
+    "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。 — 狗狗疫苗時間表 · 寵物醫療費用 · 貓糧餵食量. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/pet-care-kit-ko-58.webp",
@@ -18523,10 +18523,10 @@ window.STORE = {
     "cn": "訂閱費·固定支出 10 分鐘體檢工具包 | 訂閱管理 · 降低固定支出"
    },
    "seoDesc": {
-    "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다. — 구독 정리 · 고정비 줄이기 · 통신비 절약. SoloBiz Tools.",
-    "en": "Find the subscriptions you forgot, and see what a year of cancelling them returns. — cancel subscriptions · cut monthly bills · subscription audit. SoloBiz Tools.",
-    "jp": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。 — サブスク 見直し · 固定費 削減 · 通信費 節約. SoloBiz Tools.",
-    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。 — 訂閱管理 · 降低固定支出 · 通訊費省錢. SoloBiz Tools."
+    "kr": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다. — 구독 정리 · 고정비 줄이기 · 통신비 절약. KORENART PRESS.",
+    "en": "Find the subscriptions you forgot, and see what a year of cancelling them returns. — cancel subscriptions · cut monthly bills · subscription audit. KORENART PRESS.",
+    "jp": "忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。 — サブスク 見直し · 固定費 削減 · 通信費 節約. KORENART PRESS.",
+    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。 — 訂閱管理 · 降低固定支出 · 通訊費省錢. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/subscription-cut-kit-ko-58.webp",
@@ -18766,10 +18766,10 @@ window.STORE = {
     "cn": "番茄鍾專注計時與周覆盤工具包 | 提高專注力 · 時間管理"
    },
    "seoDesc": {
-    "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다. — 뽀모도로 타이머 · 집중력 높이는 법 · 주간 회고. SoloBiz Tools.",
-    "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see. — pomodoro timer · focus app · weekly review template. SoloBiz Tools.",
-    "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。 — ポモドーロ タイマー · 集中力 上げる · 週次レビュー. SoloBiz Tools.",
-    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。 — 番茄鍾 · 提高專注力 · 周覆盤. SoloBiz Tools."
+    "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다. — 뽀모도로 타이머 · 집중력 높이는 법 · 주간 회고. KORENART PRESS.",
+    "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see. — pomodoro timer · focus app · weekly review template. KORENART PRESS.",
+    "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。 — ポモドーロ タイマー · 集中力 上げる · 週次レビュー. KORENART PRESS.",
+    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。 — 番茄鍾 · 提高專注力 · 周覆盤. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/focus-pomodoro-kit-ko-58.webp",
@@ -19008,10 +19008,10 @@ window.STORE = {
     "cn": "卡路里、輕斷食與飲水記錄工具包 | 輕斷食方法 · 卡路里計算"
    },
    "seoDesc": {
-    "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다. — 간헐적 단식 방법 · 칼로리 계산 · 다이어트 기록. SoloBiz Tools.",
-    "en": "Three columns — eating window, calories, water — and the fasting clock runs itself. — intermittent fasting tracker · calorie calculator · weight loss log. SoloBiz Tools.",
-    "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。 — プチ断食 やり方 · カロリー 計算 · ダイエット 記録. SoloBiz Tools.",
-    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。 — 輕斷食方法 · 卡路里計算 · 減肥記錄. SoloBiz Tools."
+    "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다. — 간헐적 단식 방법 · 칼로리 계산 · 다이어트 기록. KORENART PRESS.",
+    "en": "Three columns — eating window, calories, water — and the fasting clock runs itself. — intermittent fasting tracker · calorie calculator · weight loss log. KORENART PRESS.",
+    "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。 — プチ断食 やり方 · カロリー 計算 · ダイエット 記録. KORENART PRESS.",
+    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。 — 輕斷食方法 · 卡路里計算 · 減肥記錄. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/diet-fasting-kit-ko-58.webp",
@@ -19250,10 +19250,10 @@ window.STORE = {
     "cn": "睡眠、咖啡因與每日狀態記錄工具包 | 睡眠記錄 · 咖啡因計算"
    },
    "seoDesc": {
-    "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다. — 수면 기록 · 카페인 계산 · 컨디션 관리. SoloBiz Tools.",
-    "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number. — sleep tracker · caffeine half life calculator · sleep quality. SoloBiz Tools.",
-    "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。 — 睡眠記録 · カフェイン 計算 · 体調管理. SoloBiz Tools.",
-    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。 — 睡眠記錄 · 咖啡因計算 · 狀態管理. SoloBiz Tools."
+    "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다. — 수면 기록 · 카페인 계산 · 컨디션 관리. KORENART PRESS.",
+    "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number. — sleep tracker · caffeine half life calculator · sleep quality. KORENART PRESS.",
+    "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。 — 睡眠記録 · カフェイン 計算 · 体調管理. KORENART PRESS.",
+    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。 — 睡眠記錄 · 咖啡因計算 · 狀態管理. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/sleep-condition-kit-ko-58.webp",
@@ -19516,10 +19516,10 @@ window.STORE = {
     "cn": "每天10個單詞：英日漢閃卡工具包 | 背單詞 · 閃卡記憶"
    },
    "seoDesc": {
-    "kr": "약 274쪽 (60화면) · 도표·도해 220개 · 저장형 체크리스트 60박스(345항목) · 계산·공식 카드 42개 · 핵심 카드 61개 · 전체 목차 60링크 · 하루 10단어·3개 언어·5분·30일 300단어 — 간격 반복 1·3·7·14·30일·30일 캘린더·학습량 계산기 — 영어 단어 암기 · 플래시카드 앱 · 일본어 단어. SoloBiz Tools.",
-    "en": "Approx. 274 pages (60 screens) · 220 SVG figures · 60 saved checklists (345 items) · 42 calculator cards · 61 key cards · 60-link contents · Ten words a day, three languages, five minutes, 300 words in 30 days — spaced repetition 1·3·7·14·30 days, 30-day calendar, study-load calculator — flashcard app · vocabulary spaced repetition · learn japanese words. SoloBiz Tools.",
-    "jp": "約274ページ (60画面) · 図解220点 · 保存チェックリスト60ボックス（345項目） · 計算・公式カード42点 · 要点カード61枚 · 全体目次60リンク · 1日10単語・3言語・5分・30日で300単語 — 間隔反復1・3・7・14・30日・30日カレンダー・学習量計算機 — 英単語 暗記 · 単語カード アプリ · 中国語 単語. SoloBiz Tools.",
-    "cn": "約 274 頁 (60 畫面) · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 完整目錄 60 連結 · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 — 間隔複習 1·3·7·14·30 天·30 天日曆·學習量計算機 — 背單詞 · 閃卡記憶 · 日語單詞. SoloBiz Tools."
+    "kr": "약 274쪽 (60화면) · 도표·도해 220개 · 저장형 체크리스트 60박스(345항목) · 계산·공식 카드 42개 · 핵심 카드 61개 · 전체 목차 60링크 · 하루 10단어·3개 언어·5분·30일 300단어 — 간격 반복 1·3·7·14·30일·30일 캘린더·학습량 계산기 — 영어 단어 암기 · 플래시카드 앱 · 일본어 단어. KORENART PRESS.",
+    "en": "Approx. 274 pages (60 screens) · 220 SVG figures · 60 saved checklists (345 items) · 42 calculator cards · 61 key cards · 60-link contents · Ten words a day, three languages, five minutes, 300 words in 30 days — spaced repetition 1·3·7·14·30 days, 30-day calendar, study-load calculator — flashcard app · vocabulary spaced repetition · learn japanese words. KORENART PRESS.",
+    "jp": "約274ページ (60画面) · 図解220点 · 保存チェックリスト60ボックス（345項目） · 計算・公式カード42点 · 要点カード61枚 · 全体目次60リンク · 1日10単語・3言語・5分・30日で300単語 — 間隔反復1・3・7・14・30日・30日カレンダー・学習量計算機 — 英単語 暗記 · 単語カード アプリ · 中国語 単語. KORENART PRESS.",
+    "cn": "約 274 頁 (60 畫面) · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 完整目錄 60 連結 · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 — 間隔複習 1·3·7·14·30 天·30 天日曆·學習量計算機 — 背單詞 · 閃卡記憶 · 日語單詞. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/multi-lang-flashcard-ko-58.webp",
@@ -19757,10 +19757,10 @@ window.STORE = {
     "cn": "二手交易定價、手續費與運費利潤工具包 | 二手平臺手續費 · 閒魚賣貨"
    },
    "seoDesc": {
-    "kr": "팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서. — 중고거래 수수료 · 당근마켓 판매 · 번개장터 수수료. SoloBiz Tools.",
-    "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells. — resale fee calculator · sell secondhand profit · shipping cost. SoloBiz Tools.",
-    "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。 — フリマ 手数料 · メルカリ 利益 · 送料 計算. SoloBiz Tools.",
-    "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。 — 二手平臺手續費 · 閒魚賣貨 · 運費計算. SoloBiz Tools."
+    "kr": "팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서. — 중고거래 수수료 · 당근마켓 판매 · 번개장터 수수료. KORENART PRESS.",
+    "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells. — resale fee calculator · sell secondhand profit · shipping cost. KORENART PRESS.",
+    "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。 — フリマ 手数料 · メルカリ 利益 · 送料 計算. KORENART PRESS.",
+    "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。 — 二手平臺手續費 · 閒魚賣貨 · 運費計算. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/resale-margin-kit-ko-58.webp",
@@ -20000,10 +20000,10 @@ window.STORE = {
     "cn": "搬家準備清單、費用與時間表工具包 | 搬家清單 · 搬家費用"
    },
    "seoDesc": {
-    "kr": "D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로. — 이사 준비물 · 이사 비용 · 포장이사 체크리스트. SoloBiz Tools.",
-    "en": "From D-30 to moving day, in order, with the items that quietly cost money if you forget them. — moving checklist · moving cost calculator · change of address. SoloBiz Tools.",
-    "jp": "30日前から当日まで。忘れるとお金がかかる項目だけを順番に。 — 引っ越し 準備 · 引っ越し 費用 · 転居届. SoloBiz Tools.",
-    "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。 — 搬家清單 · 搬家費用 · 遷戶口. SoloBiz Tools."
+    "kr": "D-30부터 이사 당일까지. 빠뜨리면 돈이 드는 항목만 모아 순서대로. — 이사 준비물 · 이사 비용 · 포장이사 체크리스트. KORENART PRESS.",
+    "en": "From D-30 to moving day, in order, with the items that quietly cost money if you forget them. — moving checklist · moving cost calculator · change of address. KORENART PRESS.",
+    "jp": "30日前から当日まで。忘れるとお金がかかる項目だけを順番に。 — 引っ越し 準備 · 引っ越し 費用 · 転居届. KORENART PRESS.",
+    "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。 — 搬家清單 · 搬家費用 · 遷戶口. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/moving-house-kit-ko-58.webp",
@@ -20242,10 +20242,10 @@ window.STORE = {
     "cn": "副業 3.3% 預扣稅·綜合所得稅退稅計算工具包 | 副業交稅 · 代扣稅"
    },
    "seoDesc": {
-    "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다. — 부업 세금 · 3.3% 원천징수 · 종합소득세. SoloBiz Tools.",
-    "en": "Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts. — side income tax · freelance withholding · self employment tax. SoloBiz Tools.",
-    "jp": "副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。 — 副業 税金 · 源泉徴収 · 確定申告. SoloBiz Tools.",
-    "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。 — 副業交稅 · 代扣稅 · 個稅申報. SoloBiz Tools."
+    "kr": "부업 수입과 원천징수 3.3%, 돌려받을 돈까지 미리 계산해 둡니다. — 부업 세금 · 3.3% 원천징수 · 종합소득세. KORENART PRESS.",
+    "en": "Track side income, the 3.3% withheld, and what comes back at filing time — before the season starts. — side income tax · freelance withholding · self employment tax. KORENART PRESS.",
+    "jp": "副業の収入と源泉徴収、戻ってくるお金まで先に計算しておきます。 — 副業 税金 · 源泉徴収 · 確定申告. KORENART PRESS.",
+    "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。 — 副業交稅 · 代扣稅 · 個稅申報. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/side-income-tracker-ko-58.webp",
@@ -20484,10 +20484,10 @@ window.STORE = {
     "cn": "醫療險理賠與看病花費核對工具包 | 住院報銷 · 理賠材料"
    },
    "seoDesc": {
-    "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다. — 실손보험 청구 · 병원비 돌려받기 · 보험금 청구 서류. SoloBiz Tools.",
-    "en": "The documents, the deductible and the amount you should get back, worked out before you submit. — health insurance claim · medical reimbursement · claim documents. SoloBiz Tools.",
-    "jp": "請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。 — 医療保険 請求 · 高額療養費 · 診療明細 見方. SoloBiz Tools.",
-    "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。 — 醫療險理賠 · 住院報銷 · 理賠材料. SoloBiz Tools."
+    "kr": "청구할 때마다 헷갈리는 서류와 공제액을 정리하고, 받을 돈을 계산합니다. — 실손보험 청구 · 병원비 돌려받기 · 보험금 청구 서류. KORENART PRESS.",
+    "en": "The documents, the deductible and the amount you should get back, worked out before you submit. — health insurance claim · medical reimbursement · claim documents. KORENART PRESS.",
+    "jp": "請求のたびに迷う書類と自己負担を整理し、戻ってくる金額を計算します。 — 医療保険 請求 · 高額療養費 · 診療明細 見方. KORENART PRESS.",
+    "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。 — 醫療險理賠 · 住院報銷 · 理賠材料. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/medical-claim-kit-ko-58.webp",
@@ -20724,10 +20724,10 @@ window.STORE = {
     "cn": "【免費】固定支出·訂閱·隱性花費3分鐘診斷與省錢計算（兩個工具） | 試讀 · 離線"
    },
    "seoDesc": {
-    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절감 · 숨은 지출. SoloBiz Tools.",
-    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet. — subscription audit · cut fixed costs · hidden charges. SoloBiz Tools.",
-    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
+    "kr": "여덟 줄만 적으면 월·연 낭비액, 5년 기회비용, 해지 순위까지 자동. 오프라인 HTML, 휴대폰·PC 공용, A4 실행표 포함. — 구독 정리 · 고정비 절감 · 숨은 지출. KORENART PRESS.",
+    "en": "Eight lines give you the monthly and yearly leak, the five-year opportunity cost and what to cancel first. Offline HTML for phone and PC, with an A4 action sheet. — subscription audit · cut fixed costs · hidden charges. KORENART PRESS.",
+    "jp": "8行書くだけで月・年のムダ額、5年の機会費用、解約の優先順位まで自動計算。オフラインHTML、スマホ/PC両対応、A4実行表つき。 — 無料 · お試し · 節約. KORENART PRESS.",
+    "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/free-money-leak-kit-kr-card.webp",
@@ -20967,10 +20967,10 @@ window.STORE = {
     "cn": "【免費】複製即用的AI提示詞15選 — 讓工作時間減半 | 試讀 · 省錢"
    },
    "seoDesc": {
-    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB. — AI 프롬프트 · 챗GPT 업무 활용 · 회의록 자동화. SoloBiz Tools.",
-    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB. — free AI prompts · ChatGPT prompts · meeting notes. SoloBiz Tools.",
-    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
+    "kr": "이메일·회의록·기획·고객응대·표 정리부터 일상 4선까지, 그대로 붙여 쓰는 프롬프트 15개와 Before/After 예시, 7일 적용표. A4 PDF + EPUB. — AI 프롬프트 · 챗GPT 업무 활용 · 회의록 자동화. KORENART PRESS.",
+    "en": "Email, meeting notes, planning, customer replies and tables, plus four everyday prompts. Fifteen prompts to paste as-is, Before/After examples, a 7-day plan. A4 PDF + EPUB. — free AI prompts · ChatGPT prompts · meeting notes. KORENART PRESS.",
+    "jp": "メール・議事録・企画・顧客対応・表計算から日常4選まで、そのまま貼れる15個とBefore/After例、7日間の適用表。A4 PDF＋EPUB。 — 無料 · お試し · 節約. KORENART PRESS.",
+    "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/free-ai-prompts-15-kr-card.webp",
@@ -21210,10 +21210,10 @@ window.STORE = {
     "cn": "【免費】血糖波動·飯後睏倦·睡眠疲勞 7天實戰重置 | 試讀 · 省錢"
    },
    "seoDesc": {
-    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB. — 혈당 스파이크 · 식곤증 · 새벽 각성. SoloBiz Tools.",
-    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB. — blood sugar spike · food coma · wake at 3am. SoloBiz Tools.",
-    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。 — 無料 · お試し · 節約. SoloBiz Tools.",
-    "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. SoloBiz Tools."
+    "kr": "먹는 순서와 저녁 90분으로 오후의 처짐과 새벽 각성을 바꾸는 7일 가이드. 4개국 식탁 적용표, 자가 체크, 진료 기준 5가지. A4 PDF + EPUB. — 혈당 스파이크 · 식곤증 · 새벽 각성. KORENART PRESS.",
+    "en": "Change the afternoon slump and the three a.m. waking through meal order and the last ninety minutes. Four-cuisine plate guide, self-check, five medical triggers. A4 PDF + EPUB. — blood sugar spike · food coma · wake at 3am. KORENART PRESS.",
+    "jp": "食べる順番と夜の90分で、午後の落ち込みと明け方の目覚めを変える7日間ガイド。4か国の食卓対応表、セルフチェック、受診基準5つ。A4 PDF＋EPUB。 — 無料 · お試し · 節約. KORENART PRESS.",
+    "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card.webp",
@@ -22445,10 +22445,10 @@ window.STORE = {
     "cn": "2027 9級公務員 行政學 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "9급 공무원 행정학 100화면 정식 교재 · 약 336쪽 (100화면) · 322도표 · 기출변형 100문항 + OX 100제 · ₩4,900 — 7대 영역을 100화면으로 정리한 정식 교재급 웹 리더. 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 핵심 카드 100개 · 핵심 학자·이론·법령 60선 · 부록 A~G. SoloBiz Tools.",
-    "en": "Approx. 336 pages (100 screens) · 322 SVG figures · 73 saved checklists (446 items) · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G. SoloBiz Tools.",
-    "jp": "約336ページ (100画面) · 図解322点 · 保存チェックリスト73ボックス（446項目） · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G. SoloBiz Tools.",
-    "cn": "約 336 頁 (100 畫面) · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G. SoloBiz Tools."
+    "kr": "9급 공무원 행정학 100화면 정식 교재 · 약 336쪽 (100화면) · 322도표 · 기출변형 100문항 + OX 100제 · ₩4,900 — 7대 영역을 100화면으로 정리한 정식 교재급 웹 리더. 도표·도해 322개 · 저장형 체크리스트 73박스(446항목) · 핵심 카드 100개 · 핵심 학자·이론·법령 60선 · 부록 A~G. KORENART PRESS.",
+    "en": "Approx. 336 pages (100 screens) · 322 SVG figures · 73 saved checklists (446 items) · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G. KORENART PRESS.",
+    "jp": "約336ページ (100画面) · 図解322点 · 保存チェックリスト73ボックス（446項目） · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G. KORENART PRESS.",
+    "cn": "約 336 頁 (100 畫面) · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/cert-civil-admin-ko-card.webp",
@@ -22652,10 +22652,10 @@ window.STORE = {
     "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. SoloBiz Tools.",
-    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. SoloBiz Tools.",
-    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. SoloBiz Tools.",
-    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. SoloBiz Tools."
+    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. KORENART PRESS.",
+    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. KORENART PRESS.",
+    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. KORENART PRESS.",
+    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/math-csat-kr-ko-card.webp",
@@ -23070,10 +23070,10 @@ window.STORE = {
     "cn": "2027 SAT Math 800 完整教材與練習（英文版）"
    },
    "seoDesc": {
-    "kr": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "en": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "jp": "約880ページ (100画面) · 英語ネイティブ版 · 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · F01–F60 · Desmos ラボ3 · 付録A〜G · US$4.99. SoloBiz Tools.",
-    "cn": "約 880 頁 (100 畫面) · 英文原版 · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "kr": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. KORENART PRESS.",
+    "en": "Approx. 880 pages (100 screens) · 100% English native edition · 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · Essential 60 formulas and rules (F01–F60) · 3 Desmos labs · Appendices A–G · US$4.99. KORENART PRESS.",
+    "jp": "約880ページ (100画面) · 英語ネイティブ版 · 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · F01–F60 · Desmos ラボ3 · 付録A〜G · US$4.99. KORENART PRESS.",
+    "cn": "約 880 頁 (100 畫面) · 英文原版 · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/sat-math-en-en-card.webp",
@@ -23282,10 +23282,10 @@ window.STORE = {
     "cn": "2027 Digital SAT Reading & Writing 800 完整教材與 100 題實戰（英文版）"
    },
    "seoDesc": {
-    "kr": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "en": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "jp": "約908ページ (100画面) · 英語ネイティブ版 · 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G · US$4.99. SoloBiz Tools.",
-    "cn": "約 908 頁 (100 畫面) · 英文原版 · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "kr": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. KORENART PRESS.",
+    "en": "Approx. 908 pages (100 screens) · 100% English native edition · 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G · US$4.99. KORENART PRESS.",
+    "jp": "約908ページ (100画面) · 英語ネイティブ版 · 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G · US$4.99. KORENART PRESS.",
+    "cn": "約 908 頁 (100 畫面) · 英文原版 · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/sat-rw-en-en-card.webp",
@@ -23490,8 +23490,8 @@ window.STORE = {
     "cn": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide（100 畫面教材・英文版）"
    },
    "seoDesc": {
-    "kr": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "en": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "kr": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. KORENART PRESS.",
+    "en": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. KORENART PRESS.",
     "jp": "約 538 ページ (100 画面) · 図解 355 点 · 保存チェックリスト 101 ボックス（601 項目） · 表 143 点 · 計算カード 53 点 · 比較カード 25 点 · 要点カード 100 枚 · 重要事項 60（C01–C60） · 実戦 100 問＋解説 100 · 付録 A〜G · US$4.99.",
     "cn": "約 538 頁 (100 畫面) · 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~G · US$4.99."
    },
@@ -24129,7 +24129,7 @@ window.STORE = {
     "kr": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99.",
     "en": "Approx. 400 pages (100 screens) · 357 charts & diagrams · 99 saved checklists (656 items) · 60 core classical texts, rhetoric & vocabulary · 100 mock questions · Appendices A–G · US$4.99.",
     "jp": "約 400 ページ (100 画面) · 図表 357 点 · 保存チェックリスト 99 ボックス（656 項目） · 核心古文・修辞・語彙 60 選 · 全真模擬 100 題 · 付録 A〜G · US$4.99.",
-    "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-chinese-zh-zh-card.webp",
@@ -24336,7 +24336,7 @@ window.STORE = {
     "kr": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99.",
     "en": "Approx. 390 pages (100 screens) · 308 charts & diagrams · 89 saved checklists (742 items) · 100 mock questions · 60 core patterns · Appendices A–G · US$4.99.",
     "jp": "約 390 ページ (100 画面) · 図表 308 点 · 保存チェックリスト 89 ボックス（742 項目） · 全真模擬実戦 100 題 · 核心句型 60 選 · 付録 A〜G · US$4.99.",
-    "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-english-zh-zh-card.webp",
@@ -24550,7 +24550,7 @@ window.STORE = {
     "kr": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99.",
     "en": "Approx. 352 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (604 items) · 60 core formulas & tips · 100 mock questions · Appendices A–G · US$4.99.",
     "jp": "約 352 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（604 項目） · 核心公式・解法のコツ 60 選 · 実戦模擬 100 題 · 付録 A〜G · US$4.99.",
-    "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-math-zh-zh-card.webp",
@@ -24757,7 +24757,7 @@ window.STORE = {
     "kr": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99.",
     "en": "Approx. 404 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (677 items) · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G · US$4.99.",
     "jp": "約 404 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（677 項目） · 実戦模擬 100 題 · 核心法条・税率計算 60 選 · 付録 A〜G · US$4.99.",
-    "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/tw-realtor-zh-zh-card.webp",
@@ -33203,7 +33203,7 @@ window.STORE = {
     "kr": "約 470 頁 (100 畫面) · 2027 台灣 信託業業務人員 · 台灣金融研訓院受託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分・任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99.",
     "en": "Approx. 470 pages (100 screens) · Taiwan Trust Business Personnel · Trust Regulations 50 questions / 60 minutes + Trust Practice 80 questions / 90 minutes · total 140 to pass, no subject below 60 · Trust Act · Trust Enterprise Act · trust taxation · specific money trusts · structured products · KYC · collective management · common trust funds · securities trusts · custodian banks · employee welfare trusts · real estate trusts and REITs/REATs · securitization · charitable and elder-care trusts · 60 must-knows · 100 mock questions + 100 rationales · 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · Appendices A–G · US$4.99.",
     "jp": "約 470 ページ (100 画面) · 台湾・信託業務人員 · 信託法規 50 題/60 分＋信託実務 80 題/90 分 · 二科合計 140 点・各科目 60 点以上 · 信託法・信託業法・信託税制 · 特定金銭信託・仕組商品・KYC・集合管理運用・共同信託基金・有価証券信託・保管銀行・従業員福利信託・不動産信託と REITs/REATs・金融資産証券化・公益安養信託 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解析 100 · 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 付録 A〜G · US$4.99.",
-    "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. SoloBiz Tools."
+    "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/tw-trust-zh-zh-card.webp",

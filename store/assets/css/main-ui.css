@@ -1,4 +1,4 @@
-/* SoloBiz Tools — 메인 UI 대개편(2026-12-18)
+/* KORENART PRESS — 메인 UI 대개편(2026-12-18)
    상단 슬림 구독형 패스 배너 + 메인 분류 탭 + 전체 상품 통합 그리드 */
 .subbar{background:linear-gradient(90deg,#0F2A24 0%,#154A3C 55%,#1E6B57 100%);color:#F4F1E4;border-bottom:1px solid rgba(255,255,255,.10)}
 .subbar__in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 20px;overflow-x:visible;white-space:normal;scrollbar-width:none}

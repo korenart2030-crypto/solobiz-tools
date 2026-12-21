@@ -1,10 +1,10 @@
-# SoloBiz Tools — offline calculators, ebooks and 4-language audio books for one-person businesses
+# KORENART PRESS — offline calculators, ebooks and 4-language audio books for one-person businesses
 
 **Store (KO · EN · JA · ZH):** https://korenart.kr/store/  
 **3 free sample kits, no account needed:** https://korenart.kr/store/free/  
 **15-second audio previews (4 languages):** https://korenart.kr/store/samples/
 
-SoloBiz Tools is the digital-goods label of KORENART (Song Junghwa), a global digital publishing studio in the Republic of Korea. Everything here is made for people who run a business of one — freelancers, solo shop owners, side-project sellers — and who need a number or a decision settled in five minutes rather than a 300-page theory book.
+KORENART PRESS is the digital-goods label of KORENART (Song Junghwa), a global digital publishing studio in the Republic of Korea. Everything here is made for people who run a business of one — freelancers, solo shop owners, side-project sellers — and who need a number or a decision settled in five minutes rather than a 300-page theory book.
 
 The files are plain HTML tools, PDF/EPUB books and MP3 audio, so they open on a phone or a PC, offline, with no login and no tracking.
 

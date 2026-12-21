@@ -1667,8 +1667,8 @@
     var defs = (isPage ? SHARE_DEFS[lang] : TOOL_SHARE_DEFS[lang]) || (isPage ? SHARE_DEFS.ko : TOOL_SHARE_DEFS.ko);
     var url = canonicalUrl();
     var title = shareTitle();
-    var textLine = isPage ? (title + " · SoloBiz Tools")
-                          : ((TOOL_SHARE_PREFIX[lang] || TOOL_SHARE_PREFIX.ko) + title + " · SoloBiz Tools");
+    var textLine = isPage ? (title + " · KORENART PRESS")
+                          : ((TOOL_SHARE_PREFIX[lang] || TOOL_SHARE_PREFIX.ko) + title + " · KORENART PRESS");
     var bar = document.createElement("div");
     bar.className = "mz-share" + (isPage ? "" : " mz-share--tool");
     bar.setAttribute("role", "group");

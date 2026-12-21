@@ -1,4 +1,4 @@
-/* SoloBiz Tools — free download email gate (korenart.kr/store/free/)
+/* KORENART PRESS — free download email gate (korenart.kr/store/free/)
  * Any link to a free ZIP opens an email modal once; after the email is
  * submitted, the ZIP starts downloading immediately and the email is registered
  * through the Cloudflare Worker member API (signup → welcome mail with the

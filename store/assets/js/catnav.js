@@ -1,4 +1,4 @@
-/* SoloBiz Tools — 상단 대분류(category) 바
+/* KORENART PRESS — 상단 대분류(category) 바
    어느 스토어 페이지에서든 헤더 바로 아래에 대분류 탭을 붙이고,
    대분류를 고르면 그 대분류 섹션만 남기고 나머지는 숨긴다. '전체'면 모두 다시 보인다.
    정적 페이지(ko/en/ja/zh)는 h2.cathead 블록을, 동적 스토어(index.html)는 #store 그리드를 걸러 낸다. */
