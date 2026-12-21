@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 297종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 299종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 297종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 299종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 297종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 299종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "297 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "299 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 297 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 299 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (297 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (299 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全297点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全299点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体297点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体299点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体297点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体299点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 297 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 299 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 297 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 299 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 297 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 299 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -31842,6 +31842,459 @@ window.STORE = {
     "big_jp": "assets/covers/tour-guide-zh-zh.webp",
     "cn": "assets/covers/tour-guide-zh-zh-card.webp",
     "big_cn": "assets/covers/tour-guide-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "otsu4-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 일본 위험물취급자 을종 제4류(乙4) 완전공략 정식 교재 (일본어판) — 위험물에 관한 법령·기초 물리학 및 화학·위험물의 성질 및 화재예방과 소화·직전 중요용어·계산 60선·실전 모의 100문항·부록 A~G",
+    "en": "2027 Japan Hazardous Materials Handler Class B, Category 4 (Otsu-4) Complete Mastery Textbook (Japanese edition) — Laws on Hazardous Materials · Basic Physics and Chemistry · Properties, Fire Prevention and Extinguishing · 60 Must-Knows · 100 Practice Questions · Appendices A–G",
+    "jp": "危険物取扱者 乙種第4類（乙4）完全攻略 正統教材（危険物に関する法令・基礎的な物理学及び基礎的な化学・危険物の性質並びにその火災予防及び消火の方法・直前重要用語・計算60選・実戦模擬100問）",
+    "cn": "2027 日本 危險物取扱者 乙種第4類（乙4）完全攻略 正統教材（日文版）— 危險物相關法令·基礎物理化學·危險物性質與火災預防及滅火·直前重要用語·計算 60 選·實戰模擬 100 題·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 138쪽 (100 화면) · 2027 일본 위험물취급자 을종 제4류(乙4) 100화면 정식 교재（일본어판）· 위험물에 관한 법령 15문항·기초 물리학 및 화학 10문항·위험물의 성질 및 화재예방과 소화 10문항＝5지선다 35문항·2시간 · 과목별 60% 이상 · 응시자격 없음 · 응시수수료 5,300엔 · 指定数量と倍数·保安距離·保有空地·第4類7品名 · 직전 중요용어·계산 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 319개 · 표 95개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 56개 · 비교 카드 30개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 138 pages (100 screens) · 2027 Japan Hazardous Materials Handler Class B, Category 4 (Otsu-4) textbook (Japanese edition) · Laws on Hazardous Materials 15 questions · Basic Physics and Chemistry 10 questions · Properties, Fire Prevention and Extinguishing 10 questions = 35 five-choice questions in 2 hours · 60% or more in every subject · no eligibility requirement · exam fee ¥5,300 · designated quantities and multiples · safety distances · open space · 7 item names of Category 4 · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 319 figures · 95 tables · 100 saved checklists (511 items) · 56 calculation cards · 30 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 138 ページ (100 画面) · 2027 危険物取扱者 乙種第4類（乙4）100画面 正統教材 · 危険物に関する法令15問・基礎的な物理学及び基礎的な化学10問・危険物の性質並びにその火災予防及び消火の方法10問＝五肢択一35問・2時間 · 科目ごとに60％以上 · 受験資格なし · 受験手数料5,300円 · 指定数量と倍数・保安距離・保有空地・第4類7品名 · 直前重要用語・計算60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解 319点 · 表 95点 · 保存チェックリスト 100箱(511項目) · 計算カード 56枚 · 比較カード 30枚 · 要点カード 100枚 · 付録 A〜G",
+    "cn": "約 138 頁 (100 畫面) · 2027 日本 危險物取扱者 乙種第4類（乙4）正統教材（日文版）· 危險物相關法令 15 題·基礎物理學及化學 10 題·危險物的性質及火災預防與滅火方法 10 題＝五選一 35 題·2 小時 · 各科目 60% 以上 · 無報考資格限制 · 報名費 5,300 日圓 · 指定數量與倍數·保安距離·保有空地·第4類 7 品名 · 直前重要用語·計算 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 56 張 · 比較卡 30 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "일본 위험물취급자 을종 제4류(乙4)는 응시자격 없이 5지선다 35문항·2시간(법령 15·물리화학 10·성질소화 10), 과목별 60% 이상이어야 합격입니다 — 도표 319개와 직전 중요용어·계산 60선, 실전 모의 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Japan’s Hazardous Materials Handler Class B, Category 4 (Otsu-4) needs no eligibility: 35 five-choice questions in 2 hours (laws 15, physics and chemistry 10, properties and extinguishing 10) and 60% or more in every subject — a 100-screen textbook with 319 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "乙種第4類（乙4）は受験資格なし、五肢択一35問・2時間（法令15問・物理化学10問・性質消火10問）、科目ごとに60％以上で合格 — 図解319点と直前重要用語・計算60選、実戦模擬100問・詳細解説100で100画面に整理した正統教材。",
+    "cn": "日本 危險物取扱者 乙種第4類（乙4）無報考資格限制，五選一 35 題·2 小時（法令 15 題·物理化學 10 題·性質消火 10 題），各科目 60% 以上合格 — 以圖解 319 張、直前重要用語·計算 60 選與實戰模擬 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 138쪽 (100 화면) — 도표 319개 · 표 95개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 56개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 중요용어·계산 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 부록 A~G",
+     "지난(序章) p0~p5 — 전체 목차 · 책의 구성과 학습 사이클 · 4가지 학습 플랜(16주·100일·30일·10일) · 2026년 기준 시험 제도(5지선다 35문항·2시간·응시수수료 5,300엔) · 출제 범위와 합격 기준 · 16주 학습 플랜",
+     "PART 1 위험물에 관한 법령(p6~p30, 25화면) · PART 2 기초 물리학 및 화학(p31~p48, 18화면)",
+     "PART 3 위험물의 성질 및 화재예방과 소화 방법(p49~p62, 14화면) · 직전 총정리(p63~p68, 6화면) · 직전 중요용어·계산 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
+     "웹 리더 — korenart.kr/read/otsu4-jp · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 138 pages (100 screens) — 319 figures · 95 tables · 100 saved checklists (511 items) · 56 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "Front matter p0–p5 — full contents · how the book works · four study plans (16 weeks, 100 days, 30 days, 10 days) · the 2026 exam system (35 five-choice questions, 2 hours, ¥5,300 fee) · scope and pass standard · 16-week plan",
+     "PART 1 Laws on Hazardous Materials (p6–p30, 25 screens) · PART 2 Basic Physics and Chemistry (p31–p48, 18 screens)",
+     "PART 3 Properties, Fire Prevention and Extinguishing (p49–p62, 14 screens) · Final review (p63–p68, 6 screens) · 60 Must-Knows (C01–C60, p69–p78) · 100 Practice Questions (Q01–Q100, p79–p88) · 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final review (p99)",
+     "Web reader — korenart.kr/read/otsu4-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 138 ページ (100 画面) — 図解 319点 · 表 95点 · 保存チェックリスト 100箱(511項目) · 計算カード 56枚 · 比較カード 30枚 · 要点カード 100枚 · 全体目次 100リンク · 直前重要用語・計算60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 付録 A〜G",
+     "序章 p0〜p5 — 全体目次 · 本書の構成と学習サイクル · 4つの学習プラン（16週間・100日・30日・10日）· 2026年時点の試験制度（五肢択一35問・2時間・受験手数料5,300円）· 出題範囲と合格基準 · 16週間学習プラン",
+     "PART 1 危険物に関する法令（p6〜p30・25画面）· PART 2 基礎的な物理学及び基礎的な化学（p31〜p48・18画面）",
+     "PART 3 危険物の性質並びにその火災予防及び消火の方法（p49〜p62・14画面）· 直前総整理（p63〜p68・6画面）· 直前重要用語・計算60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88) · 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 総復習(p99)",
+     "ウェブリーダー — korenart.kr/read/otsu4-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 138 頁 (100 畫面) — 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 56 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 100 連結 · 直前重要用語·計算 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 附錄 A~G",
+     "前言 p0~p5 — 全書目錄 · 本書構成與學習循環 · 四種學習計畫（16 週·100 日·30 日·10 日）· 2026 年考試制度（五選一 35 題·2 小時·報名費 5,300 日圓）· 出題範圍與合格標準 · 16 週學習計畫",
+     "PART 1 危險物相關法令（p6~p30·25 畫面）· PART 2 基礎物理學及化學（p31~p48·18 畫面）",
+     "PART 3 危險物的性質及火災預防與滅火方法（p49~p62·14 畫面）· 直前總整理（p63~p68·6 畫面）· 直前重要用語·計算 60 選(C01~C60, p69~p78) · 實戰模擬 100 題(Q01~Q100, p79~p88) · 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 總複習(p99)",
+     "網頁閱讀器 — korenart.kr/read/otsu4-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥490",
+    "en": "¥490",
+    "jp": "¥490",
+    "cn": "¥490"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 138,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 138쪽)",
+    "en": "Web reader, 100 screens (approx. 138 pages)",
+    "jp": "ウェブリーダー100画面（約138ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 138 頁）"
+   },
+   "list_price": {
+    "kr": "¥1,980",
+    "en": "¥1,980",
+    "jp": "¥1,980",
+    "cn": "¥1,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "위험물취급자",
+     "을4",
+     "乙4",
+     "일본 위험물 자격증",
+     "消防法",
+     "지정수량",
+     "제4류 위험물"
+    ],
+    "en": [
+     "Hazardous Materials Handler",
+     "Otsu-4",
+     "乙4",
+     "Japan hazardous materials exam",
+     "Fire Service Act"
+    ],
+    "jp": [
+     "危険物取扱者",
+     "乙種第4類",
+     "乙4",
+     "危険物取扱者試験",
+     "指定数量",
+     "第4類危険物",
+     "保安距離"
+    ],
+    "cn": [
+     "危險物取扱者",
+     "乙種第4類",
+     "乙4",
+     "日本 危險物 證照",
+     "指定數量",
+     "第4類危險物"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "일본 위험물취급자 을종 제4류(乙4) 3과목을 100화면에 담고, 도표 319개 · 표 95개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 56개 · 비교 카드 30개 · 핵심 카드 100장 · 직전 중요용어·계산 60선 · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All three subjects of Japan’s Hazardous Materials Handler Class B, Category 4 exam in 100 screens: 319 figures, 95 tables, 100 saved checklists (511 items), 56 calculation cards, 30 comparison cards, 100 key cards, 60 must-knows, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "乙種第4類の3科目を100画面に。図解319点、表95点、保存チェックリスト100箱（511項目）、計算カード56枚、比較カード30枚、要点カード100枚、直前重要用語・計算60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將日本 危險物取扱者 乙種第4類（乙4）三科完整收錄於 100 畫面：圖解 319 張、表 95 個、儲存型檢核表 100 盒（511 項）、計算卡 56 張、比較卡 30 張、核心卡 100 張、直前重要用語·計算 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 일본 위험물취급자 을종 제4류(乙4)를 준비하며 위험물에 관한 법령·기초 물리학 및 화학·성질 및 소화를 한 권으로 정리하고 실전 모의 100문항으로 마무리하려는 수험생.",
+    "en": "Candidates preparing for Japan’s Hazardous Materials Handler Class B, Category 4 (Otsu-4) exam who want all three subjects in one volume, finished with 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "2027年の危険物取扱者 乙種第4類（乙4）に向けて、危険物に関する法令・基礎的な物理学及び基礎的な化学・危険物の性質並びにその火災予防及び消火の方法を一冊で整理し、実戦模擬100問で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年日本 危險物取扱者 乙種第4類（乙4），想以一冊整理危險物相關法令、基礎物理化學與危險物性質及滅火，並以實戰模擬 100 題總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "위험물취급자 乙4 2027",
+     "약 138쪽 (100 화면)",
+     "도표 319개",
+     "직전 중요용어·계산 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Hazardous Materials Handler Otsu-4 2027",
+     "Approx. 138 pages (100 screens)",
+     "319 figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "危険物取扱者 乙4 2027",
+     "約 138 ページ (100 画面)",
+     "図解 319 点",
+     "直前重要用語・計算 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "危險物取扱者 乙4 2027",
+     "約 138 頁 (100 畫面)",
+     "圖解 319 張",
+     "直前重要用語·計算 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 일본 위험물취급자 을종 제4류(乙4) 완전공략 정식 교재（일본어판）| 도표 319개 · 직전 60선 · 실전 100문항",
+    "en": "2027 Japan Hazardous Materials Handler Class B, Category 4 (Otsu-4) Complete Mastery Textbook (Japanese edition)",
+    "jp": "危険物取扱者 乙種第4類（乙4）完全攻略 正統教材 | 100画面 · 図解 319点 · 実戦模擬100問",
+    "cn": "2027 日本 危險物取扱者 乙種第4類（乙4）完全攻略 正統教材（日文版）| 圖解 319 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 138쪽 (100 畫面) · 일본 위험물취급자 을종 제4류(乙4) · 5지선다 35문항·2시간 (법령 15·물리화학 10·성질소화 10) · 과목별 60% 이상 · 응시수수료 5,300엔 · 지정수량과 배수·보안거리·보유공지·제4류 7품명 · 직전 중요용어·계산 60선 · 실전 모의 100문항＋해설 100 · 도표 319개 · 표 95개 · 저장형 체크리스트 100박스(511항목) · 부록 A~G · ¥490.",
+    "en": "Approx. 138 pages (100 screens) · Hazardous Materials Handler Class B, Category 4 (Otsu-4) · 35 five-choice questions in 2 hours · 60% or more in every subject · ¥5,300 fee · designated quantities · safety distances · open space · Category 4 seven item names · 60 must-knows · 100 practice questions with 100 rationales · 319 figures · 95 tables · 100 saved checklists (511 items) · Appendices A–G · ¥490.",
+    "jp": "約 138 ページ (100 画面) · 危険物取扱者 乙種第4類（乙4）· 五肢択一35問・2時間 · 科目ごとに60％以上 · 受験手数料5,300円 · 指定数量と倍数・保安距離・保有空地・第4類7品名 · 直前重要用語・計算60選 · 実戦模擬100問＋詳細解説100 · 図解 319点 · 表 95点 · 保存チェックリスト 100箱(511項目) · 付録 A〜G · ¥490.",
+    "cn": "約 138 頁 (100 畫面) · 日本 危險物取扱者 乙種第4類（乙4）· 五選一 35 題·2 小時 · 各科目 60% 以上 · 報名費 5,300 日圓 · 指定數量與倍數·保安距離·保有空地·第4類 7 品名 · 直前重要用語·計算 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 附錄 A~G · ¥490."
+   },
+   "cover": {
+    "kr": "assets/covers/otsu4-jp-ja-card.webp",
+    "big_kr": "assets/covers/otsu4-jp-ja.webp",
+    "en": "assets/covers/otsu4-jp-ja-card.webp",
+    "big_en": "assets/covers/otsu4-jp-ja.webp",
+    "jp": "assets/covers/otsu4-jp-ja-card.webp",
+    "big_jp": "assets/covers/otsu4-jp-ja.webp",
+    "cn": "assets/covers/otsu4-jp-ja-card.webp",
+    "big_cn": "assets/covers/otsu4-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "jlpt-n1-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 新日檢 JLPT N1 100화면 완전공략 정식 교재 (번체중국어판) — 문자·어휘·문법·독해·청해 실전 · N1 핵심 문형 120선 · 직전 핵심 60선 · 실전 모의 100문항＋해설 100 · 부록 A~G",
+    "en": "2027 JLPT N1 Complete Mastery 100-Screen Textbook (Traditional Chinese edition) — Vocabulary · Grammar · Reading · Listening · 120 Core Grammar Patterns · 60 Must-Knows · 100 Practice Questions + 100 Rationales · Appendices A–G",
+    "jp": "2027 新日檢 JLPT N1 100画面完全攻略 正統教材（繁体字中国語版）— 文字語彙・文法・読解・聴解実戦・N1 核心文型120選・直前核心60選・実戦模擬100題＋詳解100・付録A〜G",
+    "cn": "2027 新日檢 JLPT N1 100 畫面完全攻略（文字語彙·文法·讀解·聽解實戰 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100）"
+   },
+   "sub": {
+    "kr": "약 324쪽 (100 畫面) · 2027 新日檢 JLPT N1 100화면 정식 교재（번체중국어판）· 日本語能力試驗 N1 · 言語知識(문자·어휘·문법)·독해 110분＋청해 55분 · 4지선다 약 96문항(문자·어휘 25·문법 19·독해 22·청해 30) · 3개 득점 구분 각 60점·총점 180점 중 합격 100점 및 각 구분 19점 이상 · 척도득점 · 문자·어휘(한자 읽기·문맥 규정·근의 치환·용법·의성의태어·복합동사·접두접미) · 문법(N1 핵심 문형 120선·혼동 문형 20조·정렬 문제★ 4단계 전략·문장 문법·접속사 50·경어) · 독해(단문·중문·장문·통합 이해·주장 이해·정보 검색) · 청해(과제 이해·요점 이해·개요 이해·즉시 응답·통합 이해·경어 청취) · 직전 핵심 60선(C01–C60) · 실전 모의 100문항(Q01–Q100)＋해설 100(A01–A100) · 도표 303개 · 표 72개 · 저장형 체크리스트 99박스(517항목) · 분석 카드 59개 · 비교 카드 40개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 324 pages (100 screens) · 2027 JLPT N1 Complete Mastery 100-Screen Textbook (Traditional Chinese edition) · Japanese-Language Proficiency Test N1 · Language Knowledge (vocabulary and grammar) and Reading 110 minutes + Listening 55 minutes · four choices, about 96 questions · three scored sections of 60 points each, pass 100 of 180 with every section at least 19 · scaled scores · vocabulary, grammar (120 core N1 patterns, 20 easily confused pairs, scrambled sentences, text grammar, 50 connectors, honorifics), reading (short, medium, long, integrated, main idea, information search) and listening (task, key point, summary, quick response, integrated, honorific listening) · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 72 tables · 99 saved checklists (517 items) · 59 analysis cards · 40 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 324 ページ (100 画面) · 2027 新日檢 JLPT N1 100画面 正統教材（繁体字中国語版）· 日本語能力試験 N1 · 言語知識（文字・語彙・文法）・読解 110分＋聴解 55分 · 四択 約96問（文字・語彙25・文法19・読解22・聴解30）· 3得点区分各60点・総点180点中合格100点かつ各区分19点以上 · 尺度得点 · 文字・語彙・文法（N1核心文型120選・易混文型20組・並べ替え★・文章文法・接続詞50・敬語）・読解・聴解 · 直前核心60選(C01〜C60) · 実戦模擬100題(Q01〜Q100)＋詳細解説100(A01〜A100) · 図表303枚 · 表72個 · 保存チェックリスト99箱(517項目) · 分析カード59枚 · 比較カード40枚 · 要点カード100枚 · 付録 A〜G",
+    "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 100 畫面正統教材 · 日本語能力試驗 N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題（文字·語彙 25·文法 19·讀解 22·聽解 30）· 三區分各 60 分·總分 180 分中合格 100 分且各區分 19 分以上 · 尺度得點 · 文字·語彙（漢字讀音·文脈規定·近義替換·用法·擬聲擬態語·複合動詞·接頭接尾）· 文法（N1 核心文型 120 選·易混文型 20 組·排序題★ 四步策略·文章文法·接續詞 50·敬語）· 讀解（短文·中文·長文·統合理解·主張理解·情報檢索）· 聽解（課題理解·要點理解·概要理解·即時應答·統合理解·敬語聽辨）· 直前核心 60 選（C01–C60）· 實戰模擬 100 題（Q01–Q100）＋詳解 100（A01–A100）· 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 分析卡 59 張 · 比較卡 40 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "JLPT N1은 두 과목 165분(언어지식·독해 110분＋청해 55분), 4지선다 약 96문항, 세 득점 구분 각 60점·총점 180점 중 총점 100점 이상이면서 세 구분 모두 19점 이상이어야 합격입니다 — 도표 303개와 핵심 문형 120선, 실전 모의 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "JLPT N1 is two papers totaling 165 minutes (Language Knowledge and Reading 110 + Listening 55), about 96 four-choice questions, three scored sections of 60 each in a 180-point total, and a pass needs 100 overall with at least 19 in every section — a 100-screen textbook with 303 figures, 120 core grammar patterns and 100 practice questions with 100 rationales.",
+    "jp": "JLPT N1 は2科目165分（言語知識・読解110分＋聴解55分）、四択約96問、3得点区分各60点・総点180点で、総点100点以上かつ全区分19点以上が合格 — 図表303枚、核心文型120選、実戦模擬100題・詳細解説100で100画面に整理した正統教材。",
+    "cn": "JLPT N1 考兩科共 165 分鐘（言語知識·讀解 110 分鐘＋聽解 55 分鐘），四選一約 96 題，三區分各 60 分、總分 180 分，總分 100 分以上且三區分皆 19 分以上才合格 — 以 100 畫面、圖表 303 張、N1 核心文型 120 選、直前核心 60 選與實戰模擬 100 題＋詳解 100 整理成正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 324쪽 (100 畫面) — 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒（517 項）· 분석 카드 59 張 · 비교 카드 40 張 · 核心卡 100 張 · 전체 목차 100링크 · 直前核心 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "前言與考試分析(p0~p4) · PART 1 文字·語彙(p5~p18, 14화면) · PART 2 文法(p19~p41, 23화면)",
+     "PART 3 讀解(p42~p56, 15화면) · PART 4 聽解(p57~p66, 10화면)",
+     "PART 5 直前核心 60 選(C01–C60, p67~p76) · PART 6 實戰模擬 100 題(Q01–Q100, p77~p86, 4지선다 ①~④ 각 25題) · PART 7 詳解(A01–A100, p87~p91) · 附錄 A~G(p92~p98) · 最終整理(p99)",
+     "웹 리더 — korenart.kr/read/jlpt-n1-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 324 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (517 items) · 59 analysis cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "Introduction and exam analysis (p0–p4) · Part 1 Vocabulary (p5–p18, 14 screens) · Part 2 Grammar (p19–p41, 23 screens)",
+     "Part 3 Reading (p42–p56, 15 screens) · Part 4 Listening (p57–p66, 10 screens)",
+     "Part 5 60 Must-Knows (C01–C60, p67–p76) · Part 6 100 Practice Questions (Q01–Q100, p77–p86, four options ①–④, 25 each) · Part 7 100 Rationales (A01–A100, p87–p91) · Appendices A–G (p92–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/jlpt-n1-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 324 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(517 項目) · 分析カード 59 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
+     "前言と試験分析(p0〜p4) · PART 1 文字・語彙(p5〜p18, 14画面) · PART 2 文法(p19〜p41, 23画面)",
+     "PART 3 読解(p42〜p56, 15画面) · PART 4 聴解(p57〜p66, 10画面)",
+     "PART 5 直前核心 60 選(C01〜C60, p67〜p76) · PART 6 実戦模擬 100 題(Q01〜Q100, p77〜p86) · PART 7 詳細解説(A01〜A100, p87〜p91) · 付録 A〜G(p92〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/jlpt-n1-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 324 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 分析卡 59 張 · 比較卡 40 張 · 核心卡 100 張 · 完整目錄 100 連結 · 直前核心 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "前言與考試分析（p0~p4）· PART 1 文字·語彙（p5~p18，14 畫面）· PART 2 文法（p19~p41，23 畫面）",
+     "PART 3 讀解（p42~p56，15 畫面）· PART 4 聽解（p57~p66，10 畫面）",
+     "PART 5 直前核心 60 選(C01–C60, p67~p76) · PART 6 實戰模擬 100 題(Q01–Q100, p77~p86, 四選一 ①~④ 各 25 題) · PART 7 詳解(A01–A100, p87~p91) · 附錄 A~G(p92~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/jlpt-n1-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 324,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 324쪽)",
+    "en": "Web reader, 100 screens (approx. 324 pages)",
+    "jp": "ウェブリーダー100画面（約324ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 324 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "JLPT N1",
+     "신일검 N1",
+     "일본어 능력시험",
+     "N1 문자어휘",
+     "N1 문법",
+     "N1 독해",
+     "N1 청해"
+    ],
+    "en": [
+     "JLPT N1",
+     "Japanese-Language Proficiency Test N1",
+     "JLPT 2027",
+     "N1 vocabulary",
+     "N1 grammar",
+     "N1 reading",
+     "N1 listening"
+    ],
+    "jp": [
+     "JLPT N1",
+     "日本語能力試験 N1",
+     "新日檢 N1",
+     "N1 文字語彙",
+     "N1 文法",
+     "N1 読解",
+     "N1 聴解"
+    ],
+    "cn": [
+     "JLPT N1",
+     "新日檢 N1",
+     "日本語能力試驗",
+     "N1 文字語彙",
+     "N1 文法",
+     "N1 讀解",
+     "N1 聽解",
+     "核心文型 120",
+     "直前核心 60 選"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 新日檢 JLPT N1의 文字·語彙·文法·讀解·聽解을 100화면에 담고, 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒(517 項) · 分析卡 59 張 · 比較卡 40 張 · 核心卡 100 張 · 直前核心 60 選 · 實戰模擬 100 題·詳解 100 · 附錄 A~G로 정리했습니다.",
+    "en": "All four sections of the 2027 JLPT N1 in 100 screens: 303 figures, 72 tables, 99 saved checklists (517 items), 59 analysis cards, 40 comparison cards, 100 key cards, 60 must-knows, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 新日檢 JLPT N1 の文字語彙・文法・読解・聴解を100画面に。図表303枚、表72個、保存チェックリスト99箱（517項目）、分析カード59枚、比較カード40枚、要点カード100枚、直前核心60選、実戦模擬100題・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 新日檢 JLPT N1 的文字語彙、文法、讀解、聽解收錄於 100 畫面：圖表 303 張、表 72 個、儲存型檢核表 99 盒（517 項）、分析卡 59 張、比較卡 40 張、核心卡 100 張、直前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 JLPT N1을 준비하며 문자·어휘·문법·독해·청해를 한 권으로 정리하고, N1 핵심 문형 120선과 실전 모의 100문항·해설 100으로 마무리 점검을 하려는 대만 수험생.",
+    "en": "Candidates preparing for the 2027 JLPT N1 who want vocabulary, grammar, reading and listening in one volume, finished with 120 core grammar patterns and 100 practice questions with 100 rationales.",
+    "jp": "2027 年 JLPT N1 に向けて、文字語彙・文法・読解・聴解を一冊で整理し、N1 核心文型120選と実戦模擬100題・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年新日檢 JLPT N1，想以一冊整理文字語彙、文法、讀解與聽解，並以 N1 核心文型 120 選、直前核心 60 選與實戰模擬 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "JLPT N1 2027",
+     "약 324쪽 (100 畫面)",
+     "圖表 303 張",
+     "N1 核心文型 120 選",
+     "直前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "JLPT N1 2027",
+     "Approx. 324 pages (100 screens)",
+     "303 figures",
+     "120 core grammar patterns",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "JLPT N1 2027",
+     "約 324 ページ (100 画面)",
+     "図表 303 枚",
+     "N1 核心文型 120 選",
+     "直前核心 60 選",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "JLPT N1 2027",
+     "約 324 頁 (100 畫面)",
+     "圖表 303 張",
+     "N1 核心文型 120 選",
+     "直前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 新日檢 JLPT N1 100화면 완전공략 정식 교재（번체중국어판）| 圖表 303 張 · 核心文型 120 選 · 實戰模擬 100 題",
+    "en": "2027 JLPT N1 Complete Mastery 100-Screen Textbook (Traditional Chinese edition) | 303 figures · 120 grammar patterns · 100 questions",
+    "jp": "2027 新日檢 JLPT N1 100画面完全攻略 正統教材（繁体字中国語版）| 図表 303 枚 · 核心文型 120 選 · 実戦模擬 100 題",
+    "cn": "2027 新日檢 JLPT N1 100 畫面完全攻略（文字語彙·文法·讀解·聽解實戰）| 圖表 303 張 · 核心文型 120 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 324쪽 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識·독해 110분＋청해 55분 · 4지선다 약 96문항 · 3개 득점 구분 각 60점·총점 180점 중 합격 100점·각 구분 19점 이상 · 문자·어휘·문법·독해·청해 · N1 핵심 문형 120선 · 직전 핵심 60선 · 실전 모의 100문항＋해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99박스(517항목) · 부록 A~G · US$4.99.",
+    "en": "Approx. 324 pages (100 screens) · 2027 JLPT N1 · Language Knowledge and Reading 110 minutes + Listening 55 minutes · four choices, about 96 questions · three sections of 60 each, pass 100 of 180 with every section at least 19 · 120 core grammar patterns · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (517 items) · Appendices A–G · US$4.99.",
+    "jp": "約 324 ページ (100 画面) · 2027 新日檢 JLPT N1 · 言語知識・読解 110分＋聴解 55分 · 四択 約96問 · 3得点区分各60点・総点180点中合格100点・各区分19点以上 · 文字語彙・文法・読解・聴解 · N1 核心文型120選 · 直前核心60選 · 実戦模擬100題＋詳細解説100 · 図表303枚 · 表72個 · 保存チェックリスト99箱(517項目) · 附録 A〜G · US$4.99.",
+    "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題 · 三區分各 60 分·總分 180 分中合格 100 分·各區分 19 分以上 · 文字·語彙·文法·讀解·聽解 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/jlpt-n1-zh-zh-card.webp",
+    "big_kr": "assets/covers/jlpt-n1-zh-zh.webp",
+    "en": "assets/covers/jlpt-n1-zh-zh-card.webp",
+    "big_en": "assets/covers/jlpt-n1-zh-zh.webp",
+    "jp": "assets/covers/jlpt-n1-zh-zh-card.webp",
+    "big_jp": "assets/covers/jlpt-n1-zh-zh.webp",
+    "cn": "assets/covers/jlpt-n1-zh-zh-card.webp",
+    "big_cn": "assets/covers/jlpt-n1-zh-zh.webp"
    },
    "previews": {
     "kr": [],

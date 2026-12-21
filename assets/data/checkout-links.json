@@ -2645,6 +2645,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "otsu4-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "jlpt-n1-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4893,6 +4911,22 @@
    "lang": "zh",
    "url": null,
    "store": "https://korenart.kr/store/p/zh/tour-guide-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "otsu4-jp": {
+   "slug": "otsu4-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/otsu4-jp.html",
+   "price": "¥490",
+   "in_store": true
+  },
+  "jlpt-n1-zh": {
+   "slug": "jlpt-n1-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/jlpt-n1-zh.html",
    "price": "US$4.99",
    "in_store": true
   }
