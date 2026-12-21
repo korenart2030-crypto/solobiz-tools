@@ -68,9 +68,10 @@
       for (var i = 0; i < links.length; i++) {
         var a = links[i], href = a.getAttribute('href') || '';
         if (!/^https?:\/\//i.test(href)) continue;
-        var h = '';
-        try { h = new URL(href, location.href).hostname; } catch (e) { continue; }
-        if (h === location.hostname) continue;
+        var h = '', pu = '';
+        try { var u = new URL(href, location.href); h = u.hostname; pu = u.pathname; } catch (e) { continue; }
+        /* 다른 도메인(korenart.kr ↔ gameok.net) 또는 같은 도메인의 스토어(/store/…)로 이어질 때 */
+        if (h === location.hostname && !/^\/store(\/|$)/.test(pu)) continue;
         if (!/(^|\.)(korenart\.kr|gameok\.net)$/i.test(h)) continue;
         if (/(?:[?&])(app=1|fromapp=1)(?:&|$)/.test(href)) continue;
         a.setAttribute('href', href + (href.indexOf('?') < 0 ? '?' : '&') + 'app=1');
