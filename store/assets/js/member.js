@@ -433,6 +433,7 @@
     claim_already_toast: { ko: "✅ 무료 열람권 {N}장이 준비되어 있어요.", en: "✅ {N} free book credit(s) ready.", ja: "✅ 無料閲覧券 {N}枚が準備されています。", zh: "✅ 免費閱覽券 {N} 張已準備好。" },
     claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.", en: "This link has expired or is invalid. Please try again.", ja: "リンクの有効期限が切れているか、正しくありません。もう一度お試しください。", zh: "連結已過期或不正確，請再試一次。" },
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
+    credit_breakdown: { ko: "보유 열람권 합계 {T}장 = 회원 열람권 {S}장 + 보너스 {B}장", en: "Total free credits: {T} = member credits {S} + bonus {B}", ja: "無料閲覧券 合計 {T}枚 = 会員閲覧券 {S}枚 + ボーナス {B}枚", zh: "免費閱覽券合計 {T} 張 = 會員閱覽券 {S} 張 + 獎勵 {B} 張" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
     free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 카톡·라인으로 전하기만 해도 책 1권 무료 (누를 때마다 계속)! 친구가 이메일 등록하면 10권 더!", en: "💌 Send it to a friend on WhatsApp · LINE → 1 free book each time! When they sign up by email, 10 more!", ja: "💌 一緒に読みたい友だちに LINE・カカオトークで送るだけで1冊ふえます（何度でも）！友だちがメール登録するとさらに10冊！", zh: "💌 把連結傳給朋友（LINE、WhatsApp 都可以）就多 1 本（每傳一次都算）！朋友完成信箱註冊再送 10 本！" },
     no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일을 등록하면 바로 1장이 지급되고, 공유 버튼으로 친구에게 전하면 바로 1장, 친구가 이메일 등록하면 10장 더!", en: "No free credits yet. Sign up with email to get 1 instantly, or share your invite link with the buttons → 1 free book right away, and 10 more when your friend signs up with email!", ja: "無料閲覧券はまだありません。メール登録ですぐ1枚、シェアボタンで友だちに送るとすぐ1枚、友だちがメール登録するとさらに10枚！", zh: "還沒有免費閱覽券。信箱註冊立刻 +1 張，或用分享按鈕傳給朋友立刻 +1 張，朋友完成信箱註冊再 +10 張！" }
@@ -2568,13 +2569,19 @@
       return;
     }
     var m = state.member;
-    var credits = Number(m.free_credits) || 0;
+    /* 2026-12-21 — 회원 정보 화면의 보유 열람권도 상단 배지와 동일하게 서버 free_credits + 사용 가능한 로컬 보너스 합계로 표시 */
+    var serverCredits = Number(m.free_credits) || 0;
+    var bonusCredits = pickleBonusLeft() + welcomeCreditLeft();
+    var credits = totalFreeLeft();
     var mlink = m.referral_link || "";
     var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
     h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
     h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
     h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
       '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
+    if (bonusCredits >= 1) {
+      h += '<p class="km-note km-credit-breakdown">' + esc(String(cx("credit_breakdown", lang)).replace("{T}", String(credits)).replace("{S}", String(serverCredits)).replace("{B}", String(bonusCredits))) + "</p>";
+    }
     if (credits >= 1) {
       h += '<p class="km-credit-banner">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>" +
         '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
