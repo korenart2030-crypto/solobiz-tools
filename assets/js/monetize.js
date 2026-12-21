@@ -867,10 +867,10 @@
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 +1장(5초 이상 공유 후 복귀 · 누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사" },
-    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time (stay 5+ seconds and return) · your friend signs up by email → 10 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link" },
-    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚（5秒以上シェアして戻る）・友だちがメール登録するとさらに＋10冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー" },
-    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本（停留 5 秒以上再回來）· 朋友完成信箱註冊再送 10 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" }
+    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사" },
+    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time · your friend signs up by email → 10 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link" },
+    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚・友だちがメール登録するとさらに＋10冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー" },
+    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本 · 朋友完成信箱註冊再送 10 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" }
   };
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }

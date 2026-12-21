@@ -529,33 +529,33 @@
       small: "먼저 팔리는 셋 — 표지를 누르면 미리보기까지 바로",
       note: "유료 책은 배너 광고 없음 · 무료 책은 무료 · 광고 포함",
       items: [
-        { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-card.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "약 276쪽 (60화면) · 등기부 3분 해독·공시가격 126% 깡통전세·특약 15선·보증금 반환 72시간", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
-        { slug: "ko/kr-yearend-tax", cover: "kr-yearend-tax-card.webp", t: "2027 연말정산·종합소득세·13월의 월급 절세 마스터 키트", s: "환급액 시뮬레이터 + 공제 50선 체크리스트 — 같은 연봉 148만원 vs 0원의 차이", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
+        { slug: "ko/jeonse-defense-kr", cover: "jeonse-defense-kr-400x640.webp", t: "2027 임대차·전세사기 방어·보증금 반환 실전 키트", s: "약 276쪽 (60화면) · 등기부 3분 해독·공시가격 126% 깡통전세·특약 15선·보증금 반환 72시간", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
+        { slug: "ko/kr-yearend-tax", cover: "kr-yearend-tax-400x640.webp", t: "2027 연말정산·종합소득세·13월의 월급 절세 마스터 키트", s: "환급액 시뮬레이터 + 공제 50선 체크리스트 — 같은 연봉 148만원 vs 0원의 차이", p: "<s class=\"price-was\">정가 ₩24,000</s>₩4,900", free: false },
         { slug: "ko/toeic-850-free", cover: "toeic-850-free-kr-card.webp", t: "TOEIC 850+ 실전 핵심 총정리 — 상시 무료판", s: "도표·도해 200개 · 패러프레이징 100쌍 · 하프테스트 100문항 · 듣기 MP3 35개 · 실전 모의고사 100문항 — 기간 제한 없는 상시 무료", p: "₩0", free: true }
       ] },
     en: { h: "🔥 The Top 3 Most-Wanted Right Now",
       small: "The first three to sell — tap a cover to see inside previews.",
       note: "Paid books: Ad-free · Free books: Free · Ad-supported",
       items: [
-        { slug: "en/us-credit-mortgage", cover: "us-credit-mortgage-card.webp", t: "US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", s: "Debt Avalanche/Snowball + Mortgage Refinance Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
-        { slug: "en/us-freelancer-tax", cover: "us-freelancer-tax-card.webp", t: "US Freelancer, 1099 & LLC Tax Deductions + Bookkeeping Kit", s: "Quarterly Tax Estimator + LLC vs S-Corp Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
+        { slug: "en/us-credit-mortgage", cover: "us-credit-mortgage-400x640.webp", t: "US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", s: "Debt Avalanche/Snowball + Mortgage Refinance Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
+        { slug: "en/us-freelancer-tax", cover: "us-freelancer-tax-400x640.webp", t: "US Freelancer, 1099 & LLC Tax Deductions + Bookkeeping Kit", s: "Quarterly Tax Estimator + LLC vs S-Corp Calculator — 2027 English edition", p: "<s class=\"price-was\">List $19.99</s>$4.99", free: false },
         { slug: "en/ai-workflow", cover: "ai-workflow-en-card.webp", t: "AI Workflow Automation — 12 ChatGPT & Excel Workflows", s: "Not prompts — procedures that finish: 4 rules and 12 workflows you can run tomorrow", p: "<s class=\"price-was\">List US$9.99</s>US$3.99", free: false }
       ] },
     jp: { h: "🔥 いま最も売れている代表3点",
       small: "先に売れる3点 — 表紙を押すと中身のプレビューが開きます。",
       note: "有料の本は広告なし・無料の本は無料・広告あり",
       items: [
-        { slug: "ja/jp-tax-nisa-ja", cover: "jp-tax-nisa-ja-card.webp", t: "新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", s: "控除限度額シミュレーター ＆ 節税診断ツール — 2027 日本語版", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
-        { slug: "ja/jp-akiya-auction", cover: "jp-akiya-auction-ja-card.webp", t: "2027 空き家・競売・低価格戸建て 実戦攻略キット", s: "全国の空き家900万戸 — 0円〜100万円物件の見分け方・競売の3つの数字", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
-        { slug: "ja/cert-boki-jp", cover: "cert-boki-jp-card.webp", t: "2027 日商簿記 3級・2級 一発合格・実践キット", s: "100問模擬試験＋頻出仕訳60問＋計算機5種＋暗記MP3 15トラック", p: "<s class=\"price-was\">定価 ¥3,200</s>¥780", free: false }
+        { slug: "ja/jp-tax-nisa-ja", cover: "jp-tax-nisa-ja-400x640.webp", t: "新NISA・iDeCo・ふるさと納税・副業確定申告 節税マスターキット", s: "控除限度額シミュレーター ＆ 節税診断ツール — 2027 日本語版", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
+        { slug: "ja/jp-akiya-auction", cover: "jp-akiya-auction-ja-400x640.webp", t: "2027 空き家・競売・低価格戸建て 実戦攻略キット", s: "全国の空き家900万戸 — 0円〜100万円物件の見分け方・競売の3つの数字", p: "<s class=\"price-was\">定価 ¥2,980</s>¥780", free: false },
+        { slug: "ja/cert-boki-jp", cover: "cert-boki-jp-400x640.webp", t: "2027 日商簿記 3級・2級 一発合格・実践キット", s: "100問模擬試験＋頻出仕訳60問＋計算機5種＋暗記MP3 15トラック", p: "<s class=\"price-was\">定価 ¥3,200</s>¥780", free: false }
       ] },
     cn: { h: "🔥 現在最熱賣的代表三款",
       small: "最熱賣三款 — 點封面即可看實物預覽。",
       note: "付費書：無廣告 · 免費書：免費・含廣告",
       items: [
-        { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-card.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "約 284 頁 (60 畫面) · 8.5% 合併計稅·二代健保 2 萬元門檻·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
-        { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-card.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "約 232 頁 (60 畫面) · 勞保年金 A/B 式·勞退 6% 自提·115 年度綜所稅·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
-        { slug: "zh/tw-foreclosure", cover: "tw-foreclosure-zh-card.webp", t: "2027 台灣法拍屋・低總價老屋 實戰攻略套件", s: "約 244 頁 (60 畫面) · 554萬宅老屋·一拍減價 20%·總投入 7 層·空置 20% 壓力測試·24 項風險檢核·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false }
+        { slug: "zh/tw-etf-cashflow", cover: "tw-etf-cashflow-400x640.webp", t: "2027 台灣 ETF 定期定額・股息節稅・退休現金流 實戰套件", s: "約 284 頁 (60 畫面) · 8.5% 合併計稅·二代健保 2 萬元門檻·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-labor-tax-zh", cover: "tw-labor-tax-zh-400x640.webp", t: "2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件", s: "約 232 頁 (60 畫面) · 勞保年金 A/B 式·勞退 6% 自提·115 年度綜所稅·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false },
+        { slug: "zh/tw-foreclosure", cover: "tw-foreclosure-zh-400x640.webp", t: "2027 台灣法拍屋・低總價老屋 實戰攻略套件", s: "約 244 頁 (60 畫面) · 554萬宅老屋·一拍減價 20%·總投入 7 層·空置 20% 壓力測試·24 項風險檢核·100 題實戰診斷", p: "<s class=\"price-was\">原價 US$19.99</s>US$4.99", free: false }
       ] }
   };
 

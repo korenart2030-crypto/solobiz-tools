@@ -1422,29 +1422,30 @@
     }).catch(function (err) {
       shareRewardBusy = false;
       if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); return; }
-      /* 서버 시각 기준으로 아직 5초가 안 차 SHARE_TOO_SOON 이면 0.9초 뒤 한 번만 다시 시도 */
+      /* 서버 시각 기준으로 아직 최소 체류 시간이 안 차 SHARE_TOO_SOON 이면 0.9초 뒤 한 번만 다시 시도 */
       if (err && err.code === "SHARE_TOO_SOON") {
         setTimeout(function () { try { grantShareReward(l); } catch (e) {} }, 900);
       }
     });
   }
-  /* 2026-12-21 — 공유 보상 5초 규칙: 공유 창을 연 시각을 기록하고, 외부 공유 창/앱에서 최소 5초(5,000ms) 이상
-     머물렀다가 페이지로 복귀(visibilitychange visible 또는 focus)했을 때만 grantShareReward()를 1회 호출한다.
-     서버(Worker)에도 share_start 로 시작 시각을 보내고, Worker 는 5초 미만이면 SHARE_TOO_SOON 으로 거절한다.
-     5초 미만으로 바로 돌아오면 지급하지 않고 share_cancel 로 서버 대기 기록을 지운다. 링크 복사(추천 링크 복사 포함)는 지급 없음. */
-  var SHARE_MIN_MS = 5000;
+  /* 2026-12-21 — 공유 보상 최소 체류 규칙: 공유 창을 연 시각을 기록하고, 외부 공유 창/앱에서 충분히 머물렀다가
+     페이지로 복귀(visibilitychange visible 또는 focus)했을 때만 grantShareReward()를 1회 호출한다.
+     서버(Worker)에도 share_start 로 시작 시각을 보내고, Worker 는 체류 시간이 기준 미만이면 SHARE_TOO_SOON 으로 거절한다.
+     기준 미만으로 바로 돌아오면 지급하지 않고 share_cancel 로 서버 대기 기록을 지운다. 링크 복사(추천 링크 복사 포함)는 지급 없음.
+     ※ 사용자에게 보여 주는 안내 문구에는 시간 숫자를 절대 쓰지 않는다. */
+  var SHARE_MIN_MS = 7000;
   var sharePending = null;
   var SHARE_SHORT_TXT = {
-    ko: "⏱️ 공유 창에 5초 이상 머문 뒤 돌아오면 무료 열람권 +1장이 지급됩니다",
-    en: "⏱️ Stay in the share window for at least 5 seconds, then come back to get +1 free book",
-    ja: "⏱️ シェア画面に5秒以上とどまってから戻ると、無料閲覧券が＋1枚もらえます",
-    zh: "⏱️ 在分享視窗停留至少 5 秒後再回來，即可獲得 +1 張免費閱覽券"
+    ko: "친구에게 추천 링크를 보낸 뒤 열람권 1장이 지급됩니다",
+    en: "Send your referral link to a friend, and 1 free book pass will be granted",
+    ja: "友だちに紹介リンクを送ると、閲覧券1枚が付与されます",
+    zh: "把推薦連結傳給朋友後，就會贈送 1 張閱覽券"
   };
   function armShareReward(lang, kind) {
     if (!isLoggedIn() || !state.member) return;
     var l = normLang(lang || currentLang());
     sharePending = { at: Date.now(), lang: l, kind: kind || "" };
-    /* 서버에도 공유 시작 시각을 기록한다 — Worker 는 share_start 뒤 5초 이상 지난 share_reward 만 지급 */
+    /* 서버에도 공유 시작 시각을 기록한다 — Worker 는 share_start 뒤 기준 시간 이상 지난 share_reward 만 지급 */
     try { if (hasApi() && state.token) apiPost("share_start", { token: state.token, lang: l }).catch(function () {}); } catch (e) {}
   }
   function cancelShareRewardServer(lang) {
@@ -1458,7 +1459,7 @@
     if ((Date.now() - p.at) >= SHARE_MIN_MS) {
       try { grantShareReward(p.lang); } catch (e) {}
     } else {
-      /* 5초 미만 복귀 → 지급 없음 + 서버 대기 기록도 취소 */
+      /* 기준 시간 미만 복귀 → 지급 없음 + 서버 대기 기록도 취소 (안내에는 시간 숫자를 쓰지 않는다) */
       cancelShareRewardServer(p.lang);
       try { toast(SHARE_SHORT_TXT[p.lang] || SHARE_SHORT_TXT.ko, 3200); } catch (e) {}
     }
@@ -1499,7 +1500,7 @@
     var m = state.member || {};
     if (!isLoggedIn() || !m.referral_link) { openModal("signup", { lang: lang, from: "copy-link" }); return false; }
     copyText(m.referral_link, function () { toast(x("copied_done", lang), 3200); });
-    /* 2026-12-21 — 추천 링크 복사는 순수 복사만 수행한다(공유 보상 지급 없음). 보상은 외부 공유 5초 이상만. */
+    /* 2026-12-21 — 추천 링크 복사는 순수 복사만 수행한다(공유 보상 지급 없음). 보상은 외부 공유 후 기준 시간 이상 체류 시만. */
     return true;
   }
   function memberCreditCount() { return (isLoggedIn() && state.member) ? Math.max(0, Number(state.member.free_credits) || 0) : 0; }
@@ -2782,7 +2783,7 @@
       /* 2026-12-20 04:50 — 비로그인 상태에서는 어떤 URL 도 복사하지 않고 이메일 등록/로그인 모달로 유도 */
       if (!isLoggedIn() || !txt) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; }
       copyText(txt, function () { toast(el.getAttribute("data-km-copied") || UI(currentLang()).copied || "copied"); });
-      /* 2026-12-21 — 링크 복사는 지급 없음(공유 보상은 외부 공유 5초 이상만) */
+      /* 2026-12-21 — 링크 복사는 지급 없음(공유 보상은 외부 공유 후 기준 시간 이상 체류 시만) */
       return;
     }
     if (act === "share") {
@@ -2799,7 +2800,7 @@
       var sl = el.getAttribute("data-km-lang") || modalLang();
       if (sk === "copy") { if (!isLoggedIn() || !su) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; } copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
       if (sk === "share" || sk === "kakao") {
-        /* 2026-12-21 — 즉시 지급하지 않고 공유 창을 연 시각만 기록 → 5초 이상 머물다 복귀하면 지급 */
+        /* 2026-12-21 — 즉시 지급하지 않고 공유 창을 연 시각만 기록 → 기준 시간 이상 머물다 복귀하면 지급 */
         if (isLoggedIn() && su && nativeShareOrCopy(st, su, sl)) armShareReward(sl, sk);
         return;
       }
@@ -2961,8 +2962,8 @@
     var pi = pathInfo();
     ensureOverlay();
     document.addEventListener("click", onClick);
-    /* 2026-12-21 — 공유 보상 5초 규칙: 외부 공유 링크(카카오톡·LINE·WhatsApp·문자·X)는 누른 시각만 기록하고,
-       외부 공유 창/앱에서 5초 이상 머물다 페이지로 돌아오면(visibilitychange visible · focus) 1회 지급한다. */
+    /* 2026-12-21 — 공유 보상 체류 규칙: 외부 공유 링크(카카오톡·LINE·WhatsApp·문자·X)는 누른 시각만 기록하고,
+       외부 공유 창/앱에서 충분히 머물다 페이지로 돌아오면(visibilitychange visible · focus) 1회 지급한다. */
     document.addEventListener("click", function (e) {
       var t = e.target;
       var a = t && t.closest ? t.closest("a[data-km-gkind]") : null;
