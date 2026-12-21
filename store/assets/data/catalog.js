@@ -18648,54 +18648,58 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "구독료 절약·고정비 점검 10분 계산기",
-    "en": "Subscription & Fixed-Cost Savings Check — 10-Minute Money Leak Kit",
-    "jp": "サブスク・固定費の見直し計算キット",
-    "cn": "訂閱費·固定支出 10 分鐘體檢工具包"
+    "kr": "구독·고정비 절약 키트 — 구독 정리·고정비 비율·공과금·해지 우선순위",
+    "en": "Subscription & Fixed-Cost Saving Kit — Subscription Audit, Fixed-Cost Ratio, Utility Cuts & Cancellation Priority",
+    "jp": "サブスク・固定費節約キット — 契約整理・固定費比率・光熱費削減・解約優先順位",
+    "cn": "訂閱與固定支出節省工具包 — 訂閱整理・固定支出比例・水電費節省・退訂優先順序"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Find the subscriptions you forgot, and see what a year of cancelling them returns.",
-    "jp": "約3ページ (3画面) · ツール3種 · 忘れていたサブスクを見つけ、解約で1年いくら残るかを計算します。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 找出被遺忘的訂閱，算出取消後一年能留下多少。"
+    "kr": "약 78쪽 (50화면) · 도표 123개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(구독 6종 점검, 고정비 비율, 공과금 절감, 해지 우선순위 점수) · 함정 20 · FAQ 24 · 템플릿 4",
+    "en": "Approx. 78 pages (50 screens) · 123 SVG figures · 50 saved checklists (254 items) · 4 tools (6-subscription audit, fixed-cost ratio, utility cuts, cancellation priority score) · 20 pitfalls · 24 FAQ · 4 templates",
+    "jp": "約78ページ (50画面) · 図解123点 · 保存チェックリスト50件（254項目） · 実践ツール4種（サブスク6種点検、固定費比率、光熱費削減、解約優先順位スコア） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約 78 頁 (50 畫面) · 圖解 123 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（訂閱 6 項盤點、固定支出比例、水電瓦斯節省、退訂優先順序分數） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "kr": "새는 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산해 보여 줍니다.",
-    "en": "Find the subscriptions you forgot and see what a year of cancelling them actually returns.",
-    "jp": "忘れていたサブスクを見つけ、解約したら1年でいくら残るかを数字で出します。",
-    "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少錢。"
+    "kr": "구독 6종 96,000원을 연 1,152,000원으로 바꿔 보고, 절반만 정리해도 576,000원, 고정비 비율 44.7%, 공과금 10% 절감 147,600원, 해지 우선순위 1위 헬스·기타 320점까지 — 한 파일에서 숫자로 정리합니다.",
+    "en": "Turn six subscriptions totaling KRW 96,000 a month into KRW 1,152,000 a year, see KRW 576,000 saved by cutting half, a 44.7% fixed-cost ratio, KRW 147,600 from a 10% utility cut and a 320-point top cancellation pick (health & other) — all in one file.",
+    "jp": "サブスク6種 月96,000ウォンを年1,152,000ウォンに換算し、半分整理でも576,000ウォン、固定費比率44.7%、光熱費10%削減147,600ウォン、解約優先順位1位ヘルス・その他320点まで — 1つのファイルで数字にします。",
+    "cn": "把 6 項訂閱 96,000 韓元換算成一年 1,152,000 韓元，砍半也能省 576,000 韓元；固定支出比例 44.7%、水電費省 10% 就是 147,600 韓元、退訂優先順序第一名健身・其他 320 分 — 全在一個檔案裡算清楚。"
    },
    "inside": {
     "kr": [
-     "① 구독 6개 점검",
+     "① 구독 6종 점검",
      "② 고정비 비율",
      "③ 공과금 절감",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 해지 우선순위 점수",
+     "웹 리더 약 78쪽 (50화면) · 도표 123개 · 저장형 체크리스트 50개(254항목) · 템플릿 4 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① Check six subscriptions",
-     "② Fixed-cost ratio",
-     "③ Utility savings",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① 6-Subscription Audit",
+     "② Fixed-Cost Ratio",
+     "③ Utility Cuts",
+     "④ Cancellation Priority Score",
+     "Web reader approx. 78 pages (50 screens) · 123 figures · 50 saved checklists (254 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
-     "① サブスク6つ点検",
-     "② 固定費の比率",
-     "③ 光熱費の削減",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "① サブスク6種点検",
+     "② 固定費比率",
+     "③ 光熱費削減",
+     "④ 解約優先順位スコア",
+     "ウェブリーダー約78ページ (50画面) · 図解123点 · 保存チェックリスト50件（254項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
     "cn": [
-     "① 檢查六個訂閱",
-     "② 固定支出佔比",
-     "③ 水電燃氣節省",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "① 訂閱 6 項盤點",
+     "② 固定支出比例",
+     "③ 水電瓦斯節省",
+     "④ 退訂優先順序分數",
+     "網頁閱讀器約 78 頁 (50 畫面) · 圖解 123 個 · 儲存型檢查表 50 個（254 項） · 範本 4 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩2,900",
-    "en": "$2.99",
-    "jp": "¥400",
-    "cn": "$2.99"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -18749,18 +18753,18 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "launch": true,
    "rank": 9,
    "list_price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -18775,16 +18779,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "구독 관리 앱은 매달 요금을 받고, 가계부는 구독을 따로 세어 주지 않습니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 78쪽)입니다. 구독 6종 96,000원을 월·연·하루로 바꾸고 절반 정리 576,000원을 확인하고, 소득 350만 원에 고정비 156.6만 원(44.7%)을 계산하고, 공과금 월 123,000원의 10% 절감 147,600원을 뽑고, 해지 우선순위에서 헬스·기타 320점 1위와 후보 2개 연 600,000원을 가려냅니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "Subscription apps charge every month and budgeting apps never tally subscriptions for you. This kit is 4 offline tools plus a 50-screen web reader (approx. 78 pages). Turn KRW 96,000 of six subscriptions into monthly, yearly and daily figures and see the KRW 576,000 half-cut; compute KRW 1.566M fixed costs on KRW 3.5M income (44.7%); pull KRW 147,600 from a 10% cut on KRW 123,000 of utilities; and use the priority score to find health & other at 320 points and two candidates worth KRW 600,000 a year. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is sent anywhere.",
+    "jp": "サブスク管理アプリは毎月料金をとり、家計簿はサブスクを別に数えてくれません。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約78ページ換算） です。サブスク6種96,000を月・年・1日に換算して半分整理576,000を確認し、収入350万に固定費156.6万（44.7%）を計算し、光熱費月123,000の10%削減147,600を出し、解約優先順位でヘルス他320点1位と候補2つ年600,000を選びます。事例A〜D、実行マニュアル7ステップ、上級戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力はブラウザ内のみに保存され、どこにも送信されません。",
+    "cn": "訂閱管理 App 每月收費，記帳 App 又不會替你單獨加總訂閱。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 78 頁換算）。把 6 項訂閱 96,000 換算成月・年・日並看到砍半省 576,000；用收入 350 萬算出固定支出 156.6 萬（44.7%）；從水電月 123,000 得出 10% 省的 147,600；再用優先順序分數挑出健身的其他 320 分第一與兩項候選，一年省 600,000。案例 A~D、執行手冊 7 步驟、進階策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會傳送到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "카드 명세서에 잊은 구독이 쌓인 분, 월 소득 대비 고정비 비율이 궁금한 분, 공과금을 10%만 줄여 보고 싶은 분, 해지할 구독부터 순서대로 정리하려는 분.",
+    "en": "Anyone with forgotten subscriptions on their card statement, anyone curious about their fixed-cost ratio, anyone who wants to cut utilities by 10%, and anyone who wants a clear order for what to cancel first.",
+    "jp": "カード明細に忘れたサブスクがたまっている方、所得に対する固定費比率が気になる方、光熱費を10%だけ減らしてみたい方、解約する順番を決めたい方。",
+    "cn": "信用卡明細上累積了忘記的訂閱的人、想知道固定支出占收入比例的人、想把水電費省下 10% 的人、想為退訂排出先後順序的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -18892,54 +18896,58 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "뽀모도로 집중 타이머·주간 회고 보드 키트",
-    "en": "Pomodoro Focus Timer & Weekly Review Board",
-    "jp": "ポモドーロ集中タイマー＆週次レビューキット",
-    "cn": "番茄鍾專注計時與周覆盤工具包"
+    "kr": "뽀모도로 집중 플래너 — 집중 블록 설계·방해 비용·주간 회고·집중 타이머",
+    "en": "Pomodoro Focus Planner — Focus Block Design, Distraction Cost, Weekly Review & Focus Timer",
+    "jp": "ポモドーロ集中プランナー — 集中ブロック設計・妨害コスト・週次振り返り・集中タイマー",
+    "cn": "番茄鐘專注規劃器 — 專注區塊設計・干擾成本・每週回顧・專注計時器"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 숫자로 보입니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
-    "jp": "約3ページ (3画面) · ツール3種 · 25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
+    "kr": "약 76쪽 (50화면) · 도표 126개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(하루 뽀모도로 설계, 방해 비용 계산, 주간 회고 점수, 뽀모도로 집중 타이머) · 함정 20 · FAQ 24 · 템플릿 4",
+    "en": "Approx. 76 pages (50 screens) · 126 SVG figures · 50 saved checklists (254 items) · 4 tools (daily pomodoro plan, distraction cost, weekly review score, pomodoro focus timer) · 20 pitfalls · 24 FAQ · 4 templates",
+    "jp": "約76ページ (50画面) · 図解126点 · 保存チェックリスト50件（254項目） · 実践ツール4種（1日のポモドーロ設計、妨害コスト計算、週次振り返りスコア、ポモドーロ集中タイマー） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約 76 頁 (50 畫面) · 圖解 126 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（每日番茄鐘規劃、干擾成本計算、每週回顧分數、番茄鐘專注計時器） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "kr": "25분 타이머와 주간 회고를 한 화면에. 기록이 쌓이면 '집중한 시간'이 보입니다.",
-    "en": "A 25-minute timer and a weekly review on one screen, so focus becomes a number you can see.",
-    "jp": "25分タイマーと週次レビューを1画面に。記録がたまれば「集中できた時間」が見えます。",
-    "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。"
+    "kr": "25/5 4라운드·긴 휴식 15분으로 오늘 180분을 설계해 5세션·순 집중 125분, 방해 6회의 연 552시간(시급 3만 원 1,656만 원), 주간 회고 68점과 다음 주 30세션, 25분 집중 타이머 한 세션까지 — 숫자로 확인합니다.",
+    "en": "Design 180 minutes with 25/5 blocks, 4 rounds and a 15-minute long break to get 5 sessions and 125 minutes of net focus; cost 6 daily distractions at 552 hours a year (KRW 16.56M at KRW 30k an hour); score a weekly review at 68 and set 30 sessions for next week; run one 25-minute timer session.",
+    "jp": "25/5・4ラウンド・長休憩15分で今日の180分を設計して5セッション・正味集中125分、妨害6回の年552時間（時給3万で1,656万ウォン）、週次振り返り68点と来週30セッション、25分の集中タイマー1セッションまで — 数字で確認します。",
+    "cn": "用 25/5、4 回合、長休息 15 分設計今天的 180 分鐘，得到 5 個時段、淨專注 125 分；6 次干擾一年 552 小時（時薪 3 萬韓元為 1,656 萬韓元）；每週回顧 68 分與下週 30 個時段；25 分鐘專注計時器的一個時段 — 全部用數字確認。"
    },
    "inside": {
     "kr": [
      "① 하루 뽀모도로 설계",
      "② 방해 비용 계산",
      "③ 주간 회고 점수",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 뽀모도로 집중 타이머",
+     "웹 리더 약 76쪽 (50화면) · 도표 126개 · 저장형 체크리스트 50개(254항목) · 템플릿 4 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① Daily Pomodoro plan",
-     "② Cost of distractions",
-     "③ Weekly review score",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① Daily Pomodoro Plan",
+     "② Distraction Cost",
+     "③ Weekly Review Score",
+     "④ Pomodoro Focus Timer",
+     "Web reader approx. 76 pages (50 screens) · 126 figures · 50 saved checklists (254 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
      "① 1日のポモドーロ設計",
-     "② 妨げのコスト計算",
-     "③ 週次レビューの点数",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "② 妨害コスト計算",
+     "③ 週次振り返りスコア",
+     "④ ポモドーロ集中タイマー",
+     "ウェブリーダー約76ページ (50画面) · 図解126点 · 保存チェックリスト50件（254項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
     "cn": [
-     "① 每日番茄鍾規劃",
+     "① 每日番茄鐘規劃",
      "② 干擾成本計算",
-     "③ 周覆盤得分",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "③ 每週回顧分數",
+     "④ 番茄鐘專注計時器",
+     "網頁閱讀器約 76 頁 (50 畫面) · 圖解 126 個 · 儲存型檢查表 50 個（254 項） · 範本 4 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,400",
-    "en": "$3.49",
-    "jp": "¥350",
-    "cn": "$3.49"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -18993,10 +19001,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -19005,10 +19013,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -19018,16 +19026,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "집중 앱은 매달 요금을 받고, 타이머만 있으면 방해와 회고를 따로 세지 못합니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 76쪽)입니다. 180분을 130분 사이클로 나눠 5세션·순 집중 125분을 설계하고, 방해 6회의 하루 138분·연 552시간·1,656만 원을 계산하고, 주간 회고에서 73.3%·77.8%·68점과 다음 주 30세션을 뽑고, 25분 타이머로 한 세션을 돌려 완료 세션을 기록합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "Focus apps charge monthly, and a plain timer does not count distractions or reviews. This kit is 4 offline tools plus a 50-screen web reader (approx. 76 pages). Split 180 minutes into 130-minute cycles for 5 sessions and 125 net minutes, cost 6 distractions at 138 minutes a day, 552 hours a year and KRW 16.56M, pull 73.3%, 77.8% and 68 points out of a weekly review for 30 sessions next week, and run one session on the 25-minute timer to log completed sessions. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is sent anywhere.",
+    "jp": "集中アプリは毎月料金をとり、タイマーだけでは妨害や振り返りを数えられません。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約76ページ換算） です。180分を130分サイクルに分けて5セッション・正味集中125分を設計し、妨害6回の1日138分・年552時間・1,656万ウォンを計算し、週次振り返りで73.3%・77.8%・68点と来週30セッションを出し、25分タイマーで1セッションを回して完了セッションを記録します。事例A〜D、実行マニュアル7ステップ、上級戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力はブラウザ内のみに保存され、どこにも送信されません。",
+    "cn": "專注 App 每月收費，只有計時器又不會替你數干擾與回顧。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 76 頁換算）。把 180 分鐘切成 130 分循環，得到 5 時段與淨專注 125 分；用 6 次干擾算出日 138 分、年 552 小時、1,656 萬韓元；從每週回顧得出 73.3%、77.8%、68 分與下週 30 時段；再用 25 分鐘計時器跑一個時段並記錄完成時段。案例 A~D、執行手冊 7 步驟、進階策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會傳送到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "집중이 자주 끊기는 직장인·학생·프리랜서, 뽀모도로를 3일 만에 멈춘 분, 하루 집중 시간과 방해 손실을 숫자로 확인하고 싶은 분, 주간 회고로 다음 주 계획을 조정하려는 분.",
+    "en": "Office workers, students and freelancers whose focus breaks often, anyone whose pomodoro habit stopped after three days, anyone who wants to see daily focus minutes and distraction cost in numbers, and anyone who wants a weekly review to adjust next week's plan.",
+    "jp": "集中がよく途切れる会社員・学生・フリーランス、ポモドーロを3日で止めた方、1日の集中時間と妨害損失を数字で見たい方、週次振り返りで来週の計画を調整したい方。",
+    "cn": "專注常被打斷的上班族、學生與自由工作者；用番茄鐘三天就放棄的人；想把每日專注時間與干擾損失用數字看清的人；想用每週回顧調整下週計畫的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -19121,7 +19129,8 @@ window.STORE = {
    "tabs": [
     "deal",
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "diet-fasting-kit",
@@ -19134,54 +19143,58 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "칼로리·간헐적 단식·수분 트래커 키트",
-    "en": "Calorie, Intermittent Fasting and Water Tracker Kit",
-    "jp": "カロリー・プチ断食・水分トラッカーキット",
-    "cn": "卡路里、輕斷食與飲水記錄工具包"
+    "kr": "단식·칼로리 계산 키트 — 기초대사량·간헐적 단식·수분·감량 플랜",
+    "en": "Fasting & Calorie Calculator Kit — BMR, Intermittent Fasting, Hydration & Weight-Loss Plan",
+    "jp": "断食・カロリー計算キット — 基礎代謝・間欠的断食・水分・減量プラン",
+    "cn": "斷食與熱量計算工具包 — 基礎代謝・間歇性斷食・水分・減重計畫"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Eating window, calories and water in three columns, and the fasting clock runs itself.",
-    "jp": "約3ページ (3画面) · ツール3種 · 食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 進食時間、卡路里、喝水量三欄，斷食時長自動算。"
+    "kr": "약 78쪽 (50화면) · 도표 124개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(기초대사량·목표 칼로리, 간헐적 단식 시간, 수분 섭취, 감량 플랜 설계) · 함정 20 · FAQ 24 · 템플릿 4",
+    "en": "Approx. 78 pages (50 screens) · 124 SVG figures · 50 saved checklists (254 items) · 4 tools (BMR & target calories, intermittent fasting clock, hydration, weight-loss plan) · 20 pitfalls · 24 FAQ · 4 templates",
+    "jp": "約78ページ (50画面) · 図解124点 · 保存チェックリスト50件（254項目） · 実践ツール4種（基礎代謝・目標カロリー、間欠的断食時間、水分摂取、減量プラン設計） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約 78 頁 (50 畫面) · 圖解 124 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（基礎代謝與目標熱量、間歇性斷食時間、水分攝取、減重計畫設計） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "kr": "먹은 시간과 칼로리, 물의 양을 세 칸으로. 단식 시간이 자동으로 계산됩니다.",
-    "en": "Three columns — eating window, calories, water — and the fasting clock runs itself.",
-    "jp": "食べた時間とカロリー、水分量を3欄で。断食時間は自動で計算されます。",
-    "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。"
+    "kr": "남 35세 170cm 70kg이면 BMR 1,593kcal·유지 2,230·목표 1,680kcal, 16:8 단식 20시 마지막 식사 후 8시 현재 공복 12시간·75%, 60kg·운동 30분이면 물 2,000ml·10잔, 70→65kg 12주면 주 0.42kg·적자 458kcal·안전 111% — 숫자로 확인합니다.",
+    "en": "A 35-year-old man at 170 cm and 70 kg gets BMR 1,593 kcal, maintenance 2,230 and target 1,680 kcal; 16:8 fasting after a 20:00 last meal shows 12 hours fasted and 75% at 08:00; 60 kg with 30 minutes of exercise needs 2,000 ml and 10 glasses; 70→65 kg in 12 weeks is 0.42 kg a week, a 458 kcal deficit and a safe 111%.",
+    "jp": "男性35歳170cm70kgならBMR 1,593kcal・維持2,230・目標1,680kcal、16:8断食で20時最後の食事・8時現在なら空腹12時間・75%、60kg・運動30分なら水2,000ml・10杯、70→65kg12週なら週0.42kg・赤字458kcal・安全111% — 数字で確認します。",
+    "cn": "男性 35 歲 170cm 70kg 得 BMR 1,593kcal、維持 2,230、目標 1,680kcal；16:8 斷食 20:00 最後一餐、08:00 現在空腹 12 小時・75%；60kg・運動 30 分需水 2,000ml・10 杯；70→65kg 12 週為每週 0.42kg・赤字 458kcal・安全 111% — 全用數字確認。"
    },
    "inside": {
     "kr": [
      "① 기초대사량·목표 칼로리",
      "② 간헐적 단식 시간",
      "③ 수분 섭취",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 감량 플랜 설계",
+     "웹 리더 약 78쪽 (50화면) · 도표 124개 · 저장형 체크리스트 50개(254항목) · 템플릿 4 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① BMR and goal calories",
-     "② Intermittent fasting clock",
-     "③ Water intake",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① BMR & Target Calories",
+     "② Intermittent Fasting Clock",
+     "③ Hydration",
+     "④ Weight-Loss Plan",
+     "Web reader approx. 78 pages (50 screens) · 124 figures · 50 saved checklists (254 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
      "① 基礎代謝・目標カロリー",
-     "② プチ断食の時間",
+     "② 間欠的断食時間",
      "③ 水分摂取",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "④ 減量プラン設計",
+     "ウェブリーダー約78ページ (50画面) · 図解124点 · 保存チェックリスト50件（254項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
     "cn": [
      "① 基礎代謝與目標熱量",
-     "② 輕斷食計時",
-     "③ 飲水",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "② 間歇性斷食時間",
+     "③ 水分攝取",
+     "④ 減重計畫設計",
+     "網頁閱讀器約 78 頁 (50 畫面) · 圖解 124 個 · 儲存型檢查表 50 個（254 項） · 範本 4 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,400",
-    "en": "$3.49",
-    "jp": "¥350",
-    "cn": "$3.49"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -19235,10 +19248,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -19247,10 +19260,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -19260,16 +19273,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "다이어트 앱은 식단 사진을 올려야 하고, 계산기는 기초대사량·단식·수분·감량을 따로따로 물어봅니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 78쪽)입니다. 170cm·70kg·35세로 BMR 1,593kcal·유지 2,230·목표 1,680kcal를 계산하고, 20시 마지막 식사 뒤 8시 현재 공복 12시간·남은 4시간·다음 식사 12:00을 확인하고, 60kg·운동 30분으로 물 2,000ml·10잔·남은 6잔을 뽑고, 70→65kg 12주 계획의 주 0.42kg·적자 458kcal·안전 111%를 점검합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "Diet apps ask for meal photos, and calculators ask about BMR, fasting, water and weight loss one at a time. This kit is 4 offline tools plus a 50-screen web reader (approx. 78 pages). From 170 cm, 70 kg and 35 years you get BMR 1,593, maintenance 2,230 and target 1,680 kcal; after a 20:00 last meal you see 12 hours fasted at 08:00, 4 hours left and a 12:00 next meal; at 60 kg with 30 minutes of exercise you get 2,000 ml, 10 glasses and 6 left; and a 70→65 kg 12-week plan shows 0.42 kg a week, a 458 kcal deficit and a safe 111%. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is sent anywhere.",
+    "jp": "ダイエットアプリは食事写真の投稿が要り、計算機は基礎代謝・断食・水分・減量を別々に聞いてきます。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約78ページ換算） です。170cm・70kg・35歳でBMR 1,593kcal・維持2,230・目標1,680kcalを計算し、20時最後の食事のあと8時現在で空腹12時間・残り4時間・次の食事12:00を確認し、60kg・運動30分で水2,000ml・10杯・残り6杯を出し、70→65kg12週計画の週0.42kg・赤字458kcal・安全111%を点検します。事例A〜D、実行マニュアル7ステップ、上級戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力はブラウザ内のみに保存され、どこにも送信されません。",
+    "cn": "減重 App 要求上傳餐點照片，計算器又把基礎代謝、斷食、水分、減重分開問。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 78 頁換算）。用 170cm・70kg・35 歲算出 BMR 1,593kcal、維持 2,230、目標 1,680kcal；20:00 最後一餐後 08:00 看見空腹 12 小時、剩 4 小時、下次 12:00；60kg・運動 30 分得出水 2,000ml・10 杯・剩 6 杯；70→65kg 12 週計畫顯示每週 0.42kg、赤字 458kcal、安全 111%。案例 A~D、執行手冊 7 步驟、進階策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會傳送到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "기초대사량과 목표 칼로리를 숫자로 잡고 싶은 분, 간헐적 단식을 16:8로 해 보고 싶은 분, 물과 단백질 목표를 정해 두고 싶은 분, 감량 속도가 안전한지 확인하려는 분.",
+    "en": "Anyone who wants BMR and target calories in numbers, anyone trying 16:8 intermittent fasting, anyone who wants fixed water and protein targets, and anyone checking whether their weight-loss pace is safe.",
+    "jp": "基礎代謝と目標カロリーを数字で押さえたい方、16:8の間欠的断食を試したい方、水とたんぱく質の目標を決めておきたい方、減量ペースが安全か確認したい方。",
+    "cn": "想把基礎代謝與目標熱量用數字掌握的人、想試 16:8 間歇性斷食的人、想先定好水與蛋白質目標的人、想確認減重速度是否安全的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -19363,7 +19376,8 @@ window.STORE = {
    "tabs": [
     "deal",
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "sleep-condition-kit",
@@ -19376,54 +19390,58 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "수면·카페인·컨디션 데일리 기록 키트",
-    "en": "Sleep, Caffeine and Daily Condition Log",
-    "jp": "睡眠・カフェイン・体調デイリーログキット",
-    "cn": "睡眠、咖啡因與每日狀態記錄工具包"
+    "kr": "수면·카페인·컨디션 키트 — 잔여 카페인·수면 효율·수면 사이클·컨디션 점수",
+    "en": "Sleep, Caffeine & Condition Kit — Residual Caffeine, Sleep Efficiency, Sleep Cycles & Daily Score",
+    "jp": "睡眠・カフェイン・コンディションキット — 残留カフェイン・睡眠効率・睡眠サイクル・体調スコア",
+    "cn": "睡眠·咖啡因·狀態工具包 — 殘留咖啡因・睡眠效率・睡眠週期・狀態分數"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 숫자로 남습니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a number.",
-    "jp": "約3ページ (3画面) · ツール3種 · 杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が数字で残ります。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。"
+    "kr": "약 76쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(잔여 카페인 계산, 수면 시간·효율, 오늘 컨디션 점수, 수면 사이클 계산기) · 함정 20 · FAQ 24 · 템플릿 4",
+    "en": "Approx. 76 pages (50 screens) · 122 SVG figures · 50 saved checklists (254 items) · 4 tools (residual caffeine, sleep time & efficiency, daily condition score, sleep-cycle calculator) · 20 pitfalls · 24 FAQ · 4 templates",
+    "jp": "約76ページ (50画面) · 図解122点 · 保存チェックリスト50件（254項目） · 実践ツール4種（残留カフェイン計算、睡眠時間・効率、今日のコンディションスコア、睡眠サイクル計算機） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約 76 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（殘留咖啡因計算、睡眠時間與效率、今日狀態分數、睡眠週期計算機） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "kr": "잔 수와 시간만 넣으면 잔여 카페인이 계산되고, 수면·컨디션이 그래프로 남습니다.",
-    "en": "Enter the cups and the hour; the caffeine still in your body is computed, and sleep becomes a trend.",
-    "jp": "杯数と時刻を入れるだけで残存カフェインが計算され、睡眠と体調が傾向で残ります。",
-    "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下趨勢。"
+    "kr": "아메리카노 2잔 14시·23시 취침이면 잔여 카페인 86mg·컷오프 13:00, 23:30 취침·7:00 기상이면 수면 7.2시간·효율 95.6%, 컨디션 점수 76점과 낮잠 10분, 7시 기상 5사이클이면 23:15 취침까지 — 카페인·수면·컨디션을 숫자로 기록합니다.",
+    "en": "Two Americanos at 14:00 with a 23:00 bedtime leave 86 mg of caffeine and set a 13:00 cutoff; a 23:30 bedtime and 7:00 wake-up give 7.2 hours asleep at 95.6% efficiency; a condition score of 76 and a 10-minute nap; a 7:00 wake-up on 5 cycles points to 23:15 — caffeine, sleep and condition in numbers.",
+    "jp": "14時のアメリカーノ2杯・23時就寝なら残留カフェイン86mg・カットオフ13:00、23:30就寝・7:00起床なら睡眠7.2時間・効率95.6%、コンディションスコア76点と昼寝10分、7時起床5サイクルなら23:15就寝まで — カフェイン・睡眠・体調を数字で記録します。",
+    "cn": "14:00 兩杯美式、23:00 就寢，殘留咖啡因 86mg、停止時間 13:00；23:30 就寢、07:00 起床得睡眠 7.2 小時、效率 95.6%；狀態分數 76 分與午睡 10 分鐘；07:00 起床 5 個週期就該 23:15 入睡 — 咖啡因、睡眠、狀態全用數字記錄。"
    },
    "inside": {
     "kr": [
      "① 잔여 카페인 계산",
      "② 수면 시간·효율",
      "③ 오늘 컨디션 점수",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 수면 사이클 계산기",
+     "웹 리더 약 76쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(254항목) · 템플릿 4 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① Residual caffeine",
-     "② Sleep time and efficiency",
-     "③ Today's condition score",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① Residual Caffeine",
+     "② Sleep Time & Efficiency",
+     "③ Today's Condition Score",
+     "④ Sleep-Cycle Calculator",
+     "Web reader approx. 76 pages (50 screens) · 122 figures · 50 saved checklists (254 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
-     "① 残存カフェイン計算",
+     "① 残留カフェイン計算",
      "② 睡眠時間・効率",
-     "③ 今日の体調スコア",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "③ 今日のコンディションスコア",
+     "④ 睡眠サイクル計算機",
+     "ウェブリーダー約76ページ (50画面) · 図解122点 · 保存チェックリスト50件（254項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
     "cn": [
      "① 殘留咖啡因計算",
-     "② 睡眠時長與效率",
-     "③ 今日狀態分",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "② 睡眠時間與效率",
+     "③ 今日狀態分數",
+     "④ 睡眠週期計算機",
+     "網頁閱讀器約 76 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（254 項） · 範本 4 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,400",
-    "en": "$3.49",
-    "jp": "¥350",
-    "cn": "$3.49"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -19477,10 +19495,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -19489,10 +19507,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -19502,16 +19520,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "수면 앱은 매달 요금을 받고, 스마트워치 데이터는 '무슨 행동을 바꿀지'까지 말해 주지 않습니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 76쪽)입니다. 14시 아메리카노 2잔(300mg)이 23시에 86mg 남고 컷오프가 13:00임을 계산하고, 23:30 취침·7:00 기상의 수면 7.2시간·효율 95.6%를 뽑고, 수면 6.5h·카페인 3잔·스트레스 3·활동 20분으로 컨디션 점수 76점과 낮잠 10분을 확인하고, 7:00 기상 5사이클의 취침 시각 23:15를 정합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "Sleep apps charge monthly, and smartwatch data never tells you which habit to change. This kit is 4 offline tools plus a 50-screen web reader (approx. 76 pages). Two 150 mg Americanos at 14:00 leave 86 mg at 23:00 with a 13:00 cutoff; a 23:30 bedtime and 7:00 wake-up give 7.2 hours asleep at 95.6% efficiency; 6.5 hours of sleep, 3 cups, stress 3 and 20 minutes of activity give a 76 condition score and a 10-minute nap; and a 7:00 wake-up on 5 cycles sets a 23:15 bedtime. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is sent anywhere.",
+    "jp": "睡眠アプリは毎月料金をとり、スマートウォッチのデータは「どの行動を変えるか」まで教えてくれません。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約76ページ換算） です。14時のアメリカーノ2杯（300mg）が23時に86mg残り、カットオフが13:00であることを計算し、23:30就寝・7:00起床の睡眠7.2時間・効率95.6%を出し、睡眠6.5h・カフェイン3杯・ストレス3・活動20分でコンディションスコア76点と昼寝10分を確認し、7:00起床5サイクルの就寝時刻23:15を決めます。事例A〜D、実行マニュアル7ステップ、上級戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力はブラウザ内のみに保存され、どこにも送信されません。",
+    "cn": "睡眠 App 每月收費，智慧手錶的數據又不會告訴你該改哪個習慣。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 76 頁換算）。用 14:00 兩杯美式（300mg）算出 23:00 剩 86mg、停止時間 13:00；用 23:30 就寢・07:00 起床得出睡眠 7.2 小時、效率 95.6%；以睡眠 6.5h・咖啡因 3 杯・壓力 3・活動 20 分算出狀態分數 76 分與午睡 10 分；再用 07:00 起床 5 個週期定出 23:15 就寢。案例 A~D、執行手冊 7 步驟、進階策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會傳送到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "잠든 시간보다 침대에 있던 시간이 긴 분, 오후 커피가 잠을 방해하는지 확인하고 싶은 분, 아침 컨디션을 점수로 남겨 패턴을 찾으려는 분, 기상 시간을 지키기 위해 취침 시각을 계산하려는 분.",
+    "en": "Anyone whose time in bed is much longer than time asleep, anyone checking whether an afternoon coffee is hurting their sleep, anyone who wants to track morning condition as a score, and anyone calculating a bedtime to hold a wake time.",
+    "jp": "ベッドにいた時間より眠った時間が短い方、午後のコーヒーが睡眠を妨げていないか確かめたい方、朝のコンディションを点数で残してパターンを探したい方、起床時刻を守るために就寝時刻を計算したい方。",
+    "cn": "在床時間遠比睡眠時間長的人、想確認下午咖啡是否影響睡眠的人、想把早晨狀態用分數留下來找模式的人、想為了守住起床時間而計算就寢時刻的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -19605,7 +19623,8 @@ window.STORE = {
    "tabs": [
     "deal",
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "multi-lang-flashcard",
@@ -19883,54 +19902,58 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "중고거래 판매가·수수료·배송비 마진 키트",
-    "en": "Resale Pricing, Fees and Shipping Margin Kit",
-    "jp": "フリマ出品の価格・手数料・送料マージンキット",
-    "cn": "二手交易定價、手續費與運費利潤工具包"
+    "kr": "리셀 마진 계산 키트 — 판매가·수수료·배송비·묶음·플랫폼 비교",
+    "en": "Resale Margin Calculator Kit — Price, Fees, Shipping, Bundles & Platform Payout Comparison",
+    "jp": "リセール利益計算キット — 販売価格・手数料・送料・セット販売・プラットフォーム比較",
+    "cn": "轉售利潤計算工具包 — 售價・手續費・運費・組合包・平台比較"
    },
    "sub": {
-    "kr": "약 3쪽 (3화면) · 총 도구 3종 · 팔고 나서 남는 돈을 먼저 계산합니다. 수수료·배송비·포장비까지 한 화면에서.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
-    "jp": "約3ページ (3画面) · ツール3種 · 売った後に残るお金を先に計算。手数料・送料・梱包費まで1画面で。",
-    "cn": "約3頁 (3畫面) · 共3款工具 · 上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。"
+    "kr": "약 78쪽 (50화면) · 도표 123개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(판매가 → 실수령·마진, 목표 마진 → 최소 판매가, 묶음·무료배송 비교, 플랫폼별 실수령 비교) · 함정 20 · FAQ 24 · 템플릿 4",
+    "en": "Approx. 78 pages (50 screens) · 123 SVG figures · 50 saved checklists (254 items) · 4 tools (price to payout & margin, target margin to minimum price, bundle & free-shipping comparison, platform payout comparison) · 20 pitfalls · 24 FAQ · 4 templates",
+    "jp": "約78ページ (50画面) · 図解123点 · 保存チェックリスト50件（254項目） · 実践ツール4種（販売価格→実受取・利益、目標利益→最低販売価格、セット・送料無料比較、プラットフォーム別実受取比較） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約 78 頁 (50 畫面) · 圖解 123 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（售價→實收與利潤、目標利潤→最低售價、組合包與免運比較、平台實收比較） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "kr": "팔고 나서 남는 돈이 얼마인지 미리 계산합니다. 수수료·배송비·포장비까지.",
-    "en": "Know the money left before you list: platform fee, shipping, packaging, and the price that still sells.",
-    "jp": "売った後に残るお金を先に計算。手数料・送料・梱包費まで。",
-    "cn": "上架前就知道到手多少錢：平臺費、運費、包裝費一起算。"
+    "kr": "판매가 10만 원·원가 4만 원·수수료 3.5%·배송 3,000·포장 1,000이면 수수료 3,500·실수령 92,500·순이익 52,500·마진 52.5%, 목표 마진 40%면 최소 판매가 78,000원, 묶음 3개 10% 할인은 개당 −10,983원, 플랫폼별 차이 13,000원까지 — 숫자로 비교합니다.",
+    "en": "At a KRW 100,000 price, KRW 40,000 cost, 3.5% fee, KRW 3,000 shipping and KRW 1,000 packing: fee KRW 3,500, payout KRW 92,500, profit KRW 52,500 and a 52.5% margin; a 40% target margin sets a KRW 78,000 minimum price; a 3-item 10% bundle loses KRW 10,983 per unit; platforms differ by KRW 13,000.",
+    "jp": "販売価格10万ウォン・原価4万・手数料3.5%・送料3,000・梱包1,000なら手数料3,500・実受取92,500・純利益52,500・利益率52.5%、目標利益40%なら最低販売価格78,000、3個セット10%引きは1個あたり−10,983、プラットフォーム差13,000まで — 数字で比較します。",
+    "cn": "售價 10 萬韓元・成本 4 萬・手續費 3.5%・運費 3,000・包裝 1,000，手續費 3,500・實收 92,500・淨利 52,500・利潤率 52.5%；目標利潤 40% 的最低售價 78,000 韓元；3 件組合 10% 折扣每件 −10,983；平台間差 13,000 韓元 — 全部用數字比較。"
    },
    "inside": {
     "kr": [
      "① 판매가 → 실수령·마진",
      "② 목표 마진 → 최소 판매가",
      "③ 묶음·무료배송 비교",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 플랫폼별 실수령 비교",
+     "웹 리더 약 78쪽 (50화면) · 도표 123개 · 저장형 체크리스트 50개(254항목) · 템플릿 4 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① Price to net payout and margin",
-     "② Target margin to lowest price",
-     "③ Bundle and free shipping",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① Price → Payout & Margin",
+     "② Target Margin → Minimum Price",
+     "③ Bundle & Free-Shipping Comparison",
+     "④ Platform Payout Comparison",
+     "Web reader approx. 78 pages (50 screens) · 123 figures · 50 saved checklists (254 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
-     "① 販売価格→受取額と利益",
-     "② 目標利益→最低価格",
-     "③ まとめ・送料込み比較",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "① 販売価格→実受取・利益",
+     "② 目標利益→最低販売価格",
+     "③ セット・送料無料比較",
+     "④ プラットフォーム別実受取比較",
+     "ウェブリーダー約78ページ (50画面) · 図解123点 · 保存チェックリスト50件（254項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
     "cn": [
-     "① 售價→到手與利潤",
+     "① 售價→實收與利潤",
      "② 目標利潤→最低售價",
-     "③ 打包與包郵比較",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "③ 組合包與免運比較",
+     "④ 平台實收比較",
+     "網頁閱讀器約 78 頁 (50 畫面) · 圖解 123 個 · 儲存型檢查表 50 個（254 項） · 範本 4 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,400",
-    "en": "$3.49",
-    "jp": "¥350",
-    "cn": "$3.49"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -19984,10 +20007,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -19996,10 +20019,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -20009,16 +20032,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "중고 거래 앱은 판매가만 보여 주고 수수료·배송·포장을 뺀 순이익은 계산해 주지 않습니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 78쪽)입니다. 10만 원 판매의 실수령 92,500원·순이익 52,500원·마진 52.5%를 계산하고, 목표 마진 40%의 최소 판매가 78,000원과 순이익 31,270원을 역산하고, 묶음 3개 10% 할인의 개당 −10,983원을 확인하고, 당근 56,000원과 eBay 43,000원의 13,000원 차이를 비교합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "Second-hand apps show only the price and never compute net profit after fees, shipping and packing. This kit is 4 offline tools plus a 50-screen web reader (approx. 78 pages). On a KRW 100,000 sale you get a payout of 92,500, profit of 52,500 and a 52.5% margin; a 40% target margin sets a KRW 78,000 minimum price with KRW 31,270 profit; a 3-item 10% bundle loses KRW 10,983 per unit; and Karrot at 56,000 vs eBay at 43,000 is a KRW 13,000 gap. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is sent anywhere.",
+    "jp": "中古アプリは販売価格だけを見せ、手数料・送料・梱包を引いた純利益は計算してくれません。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約78ページ換算） です。10万ウォン販売の実受取92,500・純利益52,500・利益率52.5%を計算し、目標利益40%の最低販売価格78,000と純利益31,270を逆算し、3個セット10%引きの1個あたり−10,983を確認し、カロット56,000とeBay 43,000の13,000差を比較します。事例A〜D、実行マニュアル7ステップ、上級戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力はブラウザ内のみに保存され、どこにも送信されません。",
+    "cn": "二手 App 只顯示售價，不會替你算扣掉手續費、運費、包裝後的淨利。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 78 頁換算）。10 萬韓元售價得實收 92,500、淨利 52,500、利潤率 52.5%；目標利潤 40% 反推最低售價 78,000 與淨利 31,270；3 件組合 10% 折扣每件少 10,983；Karrot 56,000 與 eBay 43,000 差 13,000。案例 A~D、執行手冊 7 步驟、進階策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會傳送到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "중고 거래·리셀을 꾸준히 하는 분, 팔고 나서 '생각보다 안 남는다'고 느낀 분, 흥정할 때 최소 판매가를 알고 싶은 분, 묶음·무료배송·플랫폼별 실수령을 비교하려는 분.",
+    "en": "Anyone who regularly buys and resells, anyone who has felt 'less came back than I thought', anyone who wants a minimum price before haggling, and anyone comparing bundles, free shipping and platform payouts.",
+    "jp": "中古取引・リセールを続けている方、売ったあと「思ったより残らない」と感じた方、値引き交渉の前に最低販売価格を知りたい方、セット・送料無料・プラットフォーム別実受取を比較したい方。",
+    "cn": "長期做二手與轉售的人、賣完總覺得「剩得比想像少」的人、想在議價前知道最低售價的人、想比較組合包・免運・各平台實收的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -20113,7 +20136,8 @@ window.STORE = {
     "deal",
     "kit",
     "money"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "moving-house-kit",
