@@ -2717,6 +2717,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "adsp-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "fp3-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -5030,6 +5048,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/en/azure-az104-en.html",
    "price": "US$4.99",
+   "in_store": true
+  },
+  "adsp-kr": {
+   "slug": "adsp-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/adsp-kr.html",
+   "price": "₩4,900",
+   "in_store": true
+  },
+  "fp3-jp": {
+   "slug": "fp3-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/fp3-jp.html",
+   "price": "¥490",
    "in_store": true
   }
  }

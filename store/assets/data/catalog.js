@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 305종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 307종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 305종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 307종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 305종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 307종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "305 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "307 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 305 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 307 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (305 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (307 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全305点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全307点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体305点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体307点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体305点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体307点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 305 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 307 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 305 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 307 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 305 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 307 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -33681,6 +33681,457 @@ window.STORE = {
     "big_jp": "assets/covers/azure-az104-en-en.webp",
     "cn": "assets/covers/azure-az104-en-en-card.webp",
     "big_cn": "assets/covers/azure-az104-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "adsp-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 ADSP(데이터분석 준전문가) 100화면 완전정복 정식 교재 — 데이터의 이해 · 데이터 분석 기획 · 데이터 분석 · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항과 상세 해설 · 부록 A~G",
+    "en": "2027 ADSP (Advanced Data Analytics Semi-Professional) 100-Screen Complete Textbook (Korean edition) — Data Understanding · Data Analytics Planning · Data Analytics · 12 High-Score Calculation & Trap Patterns · 60 Must-Knows · 100 Mock Questions with Rationales · Appendices A–G",
+    "jp": "2027 ADSP（データ分析準専門家）100画面 完全制覇 正規教材（韓国語版）— データの理解・データ分析企画・データ分析・高得点12大計算·罠パターン・直前核心60選・実戦模擬100問と詳細解説・付録A〜G",
+    "cn": "2027 ADSP（資料分析準專家）100 畫面 完全征服 正規教材（韓文版）— 資料的理解·資料分析規劃·資料分析·高分 12 大計算與陷阱模式·考前核心 60 選·實戰模擬 100 題與詳解·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 374쪽 (100화면) · 2027 ADSP(데이터분석 준전문가) 100화면 정식 교재 · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 국가공인 민간자격(공인자격 제2022-05호) · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터의 이해 10문항 20점＋제2과목 데이터 분석 기획 10문항 20점＋제3과목 데이터 분석 30문항 60점 · 총점 60점 이상·과목별 40% 이상 · 데이터의 이해(DIKW·데이터 유형·데이터베이스·DW·DM·OLAP·빅데이터 3V·데이터 3법·데이터 사이언스·거버넌스) · 데이터 분석 기획(KDD·CRISP-DM·SEMMA·DMAIC·과제 발굴·타당성·우선순위·성숙도 5단계·마스터 플랜) · 데이터 분석(R 기초·데이터 마트·결측값·이상값·EDA·확률분포·추정·가설검정·t검정·분산분석·카이제곱·상관·회귀·다중회귀·시계열·MDS·PCA·로지스틱 회귀·의사결정나무·앙상블·신경망·SVM·KNN·나이브베이즈·성과평가·ROC·AUC·군집·연관분석) · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100, 4지선다 ①~④ 각 25문항)＋상세 해설 100(A01~A100) · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 374 pages (100 screens) · 2027 ADSP (Advanced Data Analytics Semi-Professional) textbook (Korean edition) · Korea Data Agency (Kdata) Data Qualification · national certified private qualification (No. 2022-05) · written test 50 multiple-choice questions in 90 minutes, 2 points each · Subject 1 Data Understanding 10 questions (20 points) + Subject 2 Data Analytics Planning 10 questions (20 points) + Subject 3 Data Analytics 30 questions (60 points) · total 60+ and at least 40% in each subject · DIKW, data types, databases, DW·DM·OLAP, big data 3V, Data Three Acts, data science, data governance · KDD, CRISP-DM, SEMMA, DMAIC, task discovery, feasibility, prioritization, maturity level 5, master plan · R basics, data mart, missing values, outliers, EDA, probability distributions, estimation, hypothesis testing, t-test, ANOVA, chi-square, correlation, regression, multiple regression, time series, MDS, PCA, logistic regression, decision tree, ensemble, neural network, SVM, KNN, naive Bayes, evaluation, ROC, AUC, clustering, association analysis · 12 high-score calculation & trap patterns · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100, answers ①–④ 25 each) + 100 rationales (A01–A100) · 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 374 ページ (100 画面) · 2027 ADSP（データ分析準専門家）正規教材（韓国語版）· 韓国データ産業振興院(Kdata) データ資格 · 国家公認民間資格(公認資格 第2022-05号) · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 データの理解 10 問 20 点＋第2科目 データ分析企画 10 問 20 点＋第3科目 データ分析 30 問 60 点 · 合計 60 点以上・科目別 40% 以上 · データの理解(DIKW·データ型·データベース·DW·DM·OLAP·ビッグデータ 3V·データ三法·データサイエンス·ガバナンス) · データ分析企画(KDD·CRISP-DM·SEMMA·DMAIC·課題発掘·妥当性·優先順位·成熟度 5 段階·マスタープラン) · データ分析(R 基礎·データマート·欠測値·外れ値·EDA·確率分布·推定·仮説検定·t検定·分散分析·カイ二乗·相関·回帰·重回帰·時系列·MDS·PCA·ロジスティック回帰·決定木·アンサンブル·ニューラルネット·SVM·KNN·ナイーブベイズ·性能評価·ROC·AUC·クラスタリング·相関ルール) · 高得点 12 大計算·罠パターン · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100, ①〜④ 各 25 問)＋詳細解説 100(A01〜A100) · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 374 頁 (100 畫面) · 2027 ADSP（資料分析準專家）正規教材（韓文版）· 韓國數據產業振興院(Kdata) 數據資格 · 國家公認民間資格(公認資格 第2022-05號) · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 資料的理解 10 題 20 分＋第2科目 資料分析規劃 10 題 20 分＋第3科目 資料分析 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解(DIKW·資料型態·資料庫·DW·DM·OLAP·大數據 3V·資料三法·資料科學·治理) · 資料分析規劃(KDD·CRISP-DM·SEMMA·DMAIC·課題發掘·妥當性·優先順序·成熟度 5 階段·主計畫) · 資料分析(R 基礎·資料超市·缺值·異常值·EDA·機率分布·估計·假設檢定·t 檢定·變異數分析·卡方·相關·迴歸·複迴歸·時間序列·MDS·PCA·邏輯迴歸·決策樹·集成·神經網路·SVM·KNN·貝氏分類·效能評估·ROC·AUC·分群·關聯分析) · 高分 12 大計算與陷阱模式 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100, ①~④ 各 25 題)＋詳細解析 100(A01~A100) · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "ADSP는 필기 50문항 90분, 총점 60점 이상이면서 과목별 40% 이상 — 제3과목 30문항 60점의 통계·데이터 마이닝·계산 문제를 도표 304개와 고득점 12대 계산·함정 패턴, 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "ADSP is one 50-question, 90-minute written test: total 60+ with at least 40% in each subject — a 100-screen textbook that lays out statistics, data mining and calculations with 304 figures, 12 trap patterns, 60 must-knows and 100 mock questions with rationales.",
+    "jp": "ADSP は筆記 50 問・90 分、合計 60 点以上かつ科目別 40% 以上 — 第3科目 30 問 60 点の統計・データマイニング・計算問題を図表 304 点、高得点 12 大計算·罠パターン、直前核心 60 選、実戦模擬 100 問・詳細解説 100 で 100 画面に整理した正規教材。",
+    "cn": "ADSP 為筆試 50 題·90 分鐘，總分 60 分以上且各科 40% 以上 — 將第3科目 30 題 60 分的統計·資料探勘·計算題以圖表 304 張、高分 12 大計算與陷阱模式、考前核心 60 選、實戰模擬 100 題＋詳細解析 100 整理成 100 畫面的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 374쪽 (100화면) — 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 데이터의 이해(p5~p18, 14화면) — 데이터와 정보·DIKW·데이터 유형·데이터베이스와 활용·빅데이터 3V·데이터 3법·데이터 사이언스·데이터 거버넌스",
+     "PART 2 데이터 분석 기획(p19~p26, 8화면) — 분석 기획의 방향성·KDD·CRISP-DM·SEMMA·DMAIC·하향식·상향식 과제 발굴·타당성·우선순위·성숙도 5단계·거버넌스·마스터 플랜",
+     "PART 3 데이터 분석(p27~p56, 30화면) — R 기초와 데이터 마트(5) · 통계 분석(13) · 정형 데이터 마이닝(12)",
+     "PART 4 고득점 12대 계산·함정 패턴(p57~p62) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
+     "웹 리더 — korenart.kr/read/adsp-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 374 pages (100 screens) — 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Data Understanding (p5–p18, 14 screens) — data and information, DIKW, data types, databases, big data 3V, Data Three Acts, data science, data governance",
+     "Part 2 Data Analytics Planning (p19–p26, 8 screens) — planning direction, KDD, CRISP-DM, SEMMA, DMAIC, top-down and bottom-up task discovery, feasibility, prioritization, maturity level 5, governance, master plan",
+     "Part 3 Data Analytics (p27–p56, 30 screens) — R basics and data mart (5) · statistical analysis (13) · structured data mining (12)",
+     "Part 4 12 high-score calculation & trap patterns (p57–p62) · 60 must-knows (p63–p72) · 100 mock questions (p73–p82) · 100 rationales (p83–p87) · Appendices A–G (p88–p97) · final review (p98–p99)",
+     "Web reader — korenart.kr/read/adsp-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 374 ページ (100 画面) — 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
+     "PART 1 データの理解（p5〜p18, 14画面）— データと情報·DIKW·データ型·データベースと活用·ビッグデータ 3V·データ三法·データサイエンス·データガバナンス",
+     "PART 2 データ分析企画（p19〜p26, 8画面）— 分析企画の方向性·KDD·CRISP-DM·SEMMA·DMAIC·トップダウン·ボトムアップ課題発掘·妥当性·優先順位·成熟度 5 段階·ガバナンス·マスタープラン",
+     "PART 3 データ分析（p27〜p56, 30画面）— R 基礎とデータマート(5) · 統計分析(13) · 構造化データマイニング(12)",
+     "PART 4 高得点 12 大計算·罠パターン(p57〜p62) · 直前核心 60 選(p63〜p72) · 実戦模擬 100 問(p73〜p82) · 詳細解説 100(p83〜p87) · 付録 A〜G(p88〜p97) · 最終点検·整理(p98〜p99)",
+     "ウェブリーダー — korenart.kr/read/adsp-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 374 頁 (100 畫面) — 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 重點卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳細解析 100(A01~A100) · 附錄 A~G",
+     "PART 1 資料的理解（p5~p18, 14 畫面）— 資料與資訊·DIKW·資料型態·資料庫與活用·大數據 3V·資料三法·資料科學·資料治理",
+     "PART 2 資料分析規劃（p19~p26, 8 畫面）— 分析規劃的方向·KDD·CRISP-DM·SEMMA·DMAIC·由上而下·由下而上課題發掘·妥當性·優先順序·成熟度 5 階段·治理·主計畫",
+     "PART 3 資料分析（p27~p56, 30 畫面）— R 基礎與資料超市(5) · 統計分析(13) · 結構化資料探勘(12)",
+     "PART 4 高分 12 大計算與陷阱模式(p57~p62) · 考前核心 60 選(p63~p72) · 實戰模擬 100 題(p73~p82) · 詳細解析 100(p83~p87) · 附錄 A~G(p88~p97) · 最終點檢與整理(p98~p99)",
+     "網頁閱讀器 — korenart.kr/read/adsp-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 374,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 374쪽)",
+    "en": "Web reader, 100 screens (approx. 374 pages)",
+    "jp": "ウェブリーダー100画面（約374ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 374 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "ADSP",
+     "데이터분석 준전문가",
+     "ADsP",
+     "한국데이터산업진흥원",
+     "데이터자격검정",
+     "데이터의 이해",
+     "데이터 분석 기획",
+     "데이터 분석",
+     "통계 분석",
+     "정형 데이터 마이닝"
+    ],
+    "en": [
+     "ADSP",
+     "Data Analytics Semi-Professional Korea",
+     "Kdata ADSP",
+     "ADsP exam",
+     "data understanding",
+     "analytics planning",
+     "data analytics",
+     "statistics",
+     "data mining"
+    ],
+    "jp": [
+     "ADSP",
+     "データ分析準専門家",
+     "韓国 ADSP",
+     "ADsP",
+     "データの理解",
+     "データ分析企画",
+     "データ分析",
+     "統計分析",
+     "データマイニング"
+    ],
+    "cn": [
+     "ADSP",
+     "資料分析準專家",
+     "韓國 ADSP",
+     "ADsP",
+     "資料的理解",
+     "資料分析規劃",
+     "資料分析",
+     "統計分析",
+     "資料探勘"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "ADSP 필기 50문항(제1과목 10문항＋제2과목 10문항＋제3과목 30문항)의 전 범위를 100화면에 담고, 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 핵심 카드 100장 · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The full ADSP written syllabus in 100 screens: 304 figures, 74 tables, 99 saved checklists (506 items), 76 calculation cards, 40 comparison cards, 100 key cards, 12 calculation & trap patterns, 60 must-knows (C01–C60), 100 mock questions with 100 rationales, and Appendices A–G.",
+    "jp": "ADSP 筆記 50 問（第1科目 10 問＋第2科目 10 問＋第3科目 30 問）の全範囲を 100 画面に。図表 304 点、表 74 点、保存チェックリスト 99 個(506 項目)、計算カード 76 枚、比較カード 40 枚、要点カード 100 枚、高得点 12 大計算·罠パターン、直前核心 60 選(C01〜C60)、実戦模擬 100 問·詳細解説 100、付録 A〜G で整理しました。",
+    "cn": "將 ADSP 筆試 50 題（第1科目 10 題＋第2科目 10 題＋第3科目 30 題）的全部範圍收錄於 100 畫面：圖表 304 張、表 74 個、儲存型檢核表 99 個(506 項)、計算卡 76 張、比較卡 40 張、重點卡 100 張、高分 12 大計算與陷阱模式、考前核心 60 選(C01~C60)、實戰模擬 100 題·詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 ADSP(데이터분석 준전문가)를 준비하며 데이터의 이해·데이터 분석 기획·데이터 분석과 고득점 12대 계산·함정 패턴, 직전 핵심 60선·실전 모의 100문항을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 ADSP exam who want data understanding, analytics planning, data analytics, 12 calculation & trap patterns, 60 must-knows and 100 mock questions in one volume.",
+    "jp": "2027 年 ADSP（データ分析準専門家）に向けて、データの理解·データ分析企画·データ分析と高得点 12 大計算·罠パターン、直前核心 60 選·実戦模擬 100 問を一冊で整理したい受験生。",
+    "cn": "準備 2027 年 ADSP（資料分析準專家），想把資料的理解·資料分析規劃·資料分析與高分 12 大計算與陷阱模式、考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "ADSP 2027",
+     "약 374쪽 (100화면)",
+     "도표 304개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "ADSP 2027",
+     "Approx. 374 pages (100 screens)",
+     "304 figures",
+     "60 must-knows",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "ADSP 2027",
+     "約 374 ページ (100 画面)",
+     "図表 304 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "ADSP 2027",
+     "約 374 頁 (100 畫面)",
+     "圖表 304 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 ADSP(데이터분석 준전문가) 100화면 완전정복 정식 교재 | 100화면 · 도표 304개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 ADSP (Data Analytics Semi-Professional) 100-Screen Complete Textbook (Korean edition) | 304 figures · 60 must-knows · 100 mock questions",
+    "jp": "2027 ADSP（データ分析準専門家）100画面 完全制覇 正規教材（韓国語版）| 図表 304 点 · 直前核心 60 選 · 実戦模擬 100 問",
+    "cn": "2027 ADSP（資料分析準專家）100 畫面 完全征服 正規教材（韓文版）| 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 374쪽 (100화면) · 2027 ADSP(데이터분석 준전문가) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 국가공인 민간자격(공인자격 제2022-05호) · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터의 이해 10문항 20점＋제2과목 데이터 분석 기획 10문항 20점＋제3과목 데이터 분석 30문항 60점 · 총점 60점 이상·과목별 40% 이상 · 데이터의 이해·데이터 분석 기획·데이터 분석 · 통계 분석·정형 데이터 마이닝 · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 부록 A~G · ₩4,900.",
+    "en": "Approx. 374 pages (100 screens) · ADSP (Advanced Data Analytics Semi-Professional) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Understanding 10 questions (20 points) + Subject 2 Data Analytics Planning 10 questions (20 points) + Subject 3 Data Analytics 30 questions (60 points) · total 60+ and at least 40% in each subject · data understanding · analytics planning · data analytics · statistics · data mining · 12 calculation & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · Appendices A–G · ₩4,900.",
+    "jp": "約 374 ページ (100 画面) · ADSP（データ分析準専門家）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 10 問 20 点＋第3科目 30 問 60 点 · 合計 60 点以上·科目別 40% 以上 · データの理解·データ分析企画·データ分析·統計分析·データマイニング · 高得点 12 大計算·罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 付録 A〜G · ₩4,900.",
+    "cn": "約 374 頁 (100 畫面) · ADSP（資料分析準專家）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 10 題 20 分＋第3科目 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解·資料分析規劃·資料分析·統計分析·資料探勘 · 高分 12 大計算與陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/adsp-kr-ko-card.webp",
+    "big_kr": "assets/covers/adsp-kr-ko.webp",
+    "en": "assets/covers/adsp-kr-ko-card.webp",
+    "big_en": "assets/covers/adsp-kr-ko.webp",
+    "jp": "assets/covers/adsp-kr-ko-card.webp",
+    "big_jp": "assets/covers/adsp-kr-ko.webp",
+    "cn": "assets/covers/adsp-kr-ko-card.webp",
+    "big_cn": "assets/covers/adsp-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "fp3-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "FP기능사 3급 100화면 완전공략 정식 교재 (일본어판)",
+    "en": "FP3級 100-Screen Complete Textbook — 3rd Grade Financial Planning Skills Test (Japanese edition)",
+    "jp": "FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）",
+    "cn": "FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）"
+   },
+   "sub": {
+    "kr": "約 152 ページ (100 画面) · FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）· 2026年度 CBT方式 · 学科 60問90分・36点以上（60点満点）／実技20問60分・60点以上（100点満点）· 受検料 学科4,000円・実技4,000円 · 第1章〜第7章 6分野＋実戦 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100, 三答択一①〜③)＋詳細解説100(A01〜A100) · 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 要点カード 100枚 · 付録 A〜G",
+    "en": "Approx. 152 pages (100 screens) · FP3級 100-Screen Complete Textbook (Japanese edition) · 3rd Grade Financial Planning Skills Test · 2026 CBT · written exam 60 questions / 90 minutes, 36 of 60 to pass · practical exam (Japan FP Association) 20 questions / 60 minutes, 60 of 100 to pass · exam fee 4,000 yen each · six fields + practical chapter · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · 341 SVG figures · 41 tables · 100 saved checklists (511 items) · 133 calculation cards · 28 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 152 ページ (100 画面) · FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）· 2026年度 CBT方式 · 学科 60問90分・36点以上（60点満点）／実技20問60分・60点以上（100点満点）· 受検料 学科4,000円・実技4,000円 · 法令基準日 2026年4月1日 · 第1章 ライフプランニングと資金計画・第2章 リスク管理・第3章 金融資産運用・第4章 タックスプランニング・第5章 不動産・第6章 相続・事業承継・第7章 実戦 資産設計提案業務 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100, 三答択一①〜③)＋詳細解説100(A01〜A100) · 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 要点カード 100枚 · 付録 A〜G",
+    "cn": "約 152 頁 (100 畫面) · FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）· 2026 年度 CBT 方式 · 學科 60 題 90 分·36 分以上（60 分滿分）／實技 20 題 60 分·60 分以上（100 分滿分）· 受檢費 學科 4,000 円·實技 4,000 円 · 法令基準日 2026 年 4 月 1 日 · 第1章 生涯規劃與資金計劃·第2章 風險管理·第3章 金融資產運用·第4章 稅務規劃·第5章 不動產·第6章 繼承·事業傳承·第7章 實戰 資產設計提案業務 · 考前核心 60 選(C01〜C60) · 實戰模擬 100 問(Q01〜Q100，三答択一①〜③)＋詳細解析 100(A01〜A100) · 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 要點卡 100 枚 · 附錄 A〜G"
+   },
+   "hook": {
+    "kr": "FP3급은 6분야의 기본과 6대 계수·계산의 유형으로 합격합니다 — 100화면·도해 341점 정식 교재.",
+    "en": "FP Level 3 is passed on the basics of six fields and the six coefficient calculations — a 100-screen textbook with 341 figures.",
+    "jp": "FP3級は「6分野の基本」と「6大係数・計算の型」で受かる — 100画面・図解 341点の正規教材。",
+    "cn": "FP3級靠「6 大分野的基礎」與「6 大係數·計算題型」合格 — 100 畫面·圖解 341 點正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級ウェブリーダー 約 152 ページ (100 画面) — 図解 341点 · 表 41点 · 保存チェックリスト 100箱(511項目) · 計算カード 133枚 · 比較カード 28枚 · 要点カード 100枚 · 全体目次 100リンク · 実戦模擬 100問 · 詳細解説 100 · 直前核心 60選 · 付録 A〜G",
+     "第1章 ライフプランニングと資金計画（14画面）· 第2章 リスク管理（11画面）· 第3章 金融資産運用（13画面）",
+     "第4章 タックスプランニング（9画面）· 第5章 不動産（8画面）· 第6章 相続・事業承継（6画面）· 第7章 実戦 資産設計提案業務（3画面）",
+     "直前核心 60選（C01〜C60）· 実戦模擬 100問（Q01〜Q100、三答択一①〜③）· 詳細解説 100（A01〜A100）",
+     "ウェブリーダー — korenart.kr/read/fp3-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 152 pages (100 screens) — 341 SVG figures · 41 tables · 100 saved checklists (511 items) · 133 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 must-knows · Appendices A–G",
+     "Chapter 1 Life planning & funding (14 screens) · Chapter 2 Risk management (11) · Chapter 3 Financial asset management (13)",
+     "Chapter 4 Tax planning (9) · Chapter 5 Real estate (8) · Chapter 6 Inheritance & business succession (6) · Chapter 7 Practical asset plan proposal (3)",
+     "60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) · 100 detailed solutions (A01–A100)",
+     "Web reader — korenart.kr/read/fp3-jp · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 152 ページ (100 画面) — 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 要点カード 100枚 · 全体目次 100リンク · 実戦模擬100問 · 詳細解説100 · 直前核心60選 · 付録A〜G",
+     "第1章 ライフプランニングと資金計画（14画面）· 第2章 リスク管理（11画面）· 第3章 金融資産運用（13画面）",
+     "第4章 タックスプランニング（9画面）· 第5章 不動産（8画面）· 第6章 相続・事業承継（6画面）· 第7章 実戦 資産設計提案業務（3画面）",
+     "直前核心60選（C01〜C60）· 実戦模擬100問（Q01〜Q100、三答択一①〜③）· 詳細解説（A01〜A100）",
+     "ウェブリーダー — korenart.kr/read/fp3-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 152 頁 (100 畫面) — 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 要點卡 100 枚 · 完整目錄 100 連結 · 實戰模擬 100 問 · 詳細解析 100 · 考前核心 60 選 · 附錄 A〜G",
+     "第1章 生涯規劃與資金計劃（14 畫面）· 第2章 風險管理（11 畫面）· 第3章 金融資產運用（13 畫面）",
+     "第4章 稅務規劃（9 畫面）· 第5章 不動產（8 畫面）· 第6章 繼承·事業傳承（6 畫面）· 第7章 實戰 資產設計提案業務（3 畫面）",
+     "考前核心 60 選（C01〜C60）· 實戰模擬 100 問（Q01〜Q100、三答択一①〜③）· 詳細解析（A01〜A100）",
+     "網頁閱讀器 — korenart.kr/read/fp3-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "¥490",
+    "en": "¥490",
+    "jp": "¥490",
+    "cn": "¥490"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 152,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "ウェブリーダー100画面（約152ページ）",
+    "en": "Web reader, 100 screens (approx. 152 pages)",
+    "jp": "ウェブリーダー100画面（約152ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 152 頁）"
+   },
+   "list_price": {
+    "kr": "¥1,980",
+    "en": "¥1,980",
+    "jp": "¥1,980",
+    "cn": "¥1,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "FP기능사 3급",
+     "FP3급",
+     "3급 파이낸셜 플래닝",
+     "일본 FP",
+     "CBT"
+    ],
+    "en": [
+     "FP3",
+     "FP Skills Test Level 3",
+     "Japanese financial planner",
+     "CBT"
+    ],
+    "jp": [
+     "FP3級",
+     "FP技能士3級",
+     "3級ファイナンシャル・プランニング技能検定",
+     "FP3級 過去問",
+     "CBT"
+    ],
+    "cn": [
+     "FP3級",
+     "FP技能士3級"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "FP3급 시험의 6분야와 실전을 100화면에 담고, 도해 341점 · 표 41점 · 저장 체크리스트 100박스(511항목) · 계산 카드 133장 · 비교 카드 28장 · 핵심 카드 100장 · 실전 모의 100문 · 상세 해설 100 · 직전 핵심 60선 · 부록 A~G로 정리했습니다.",
+    "en": "The FP3 exam in 100 screens: six fields plus practical work, 341 figures, 41 tables, 100 saved checklists (511 items), 133 calculation cards, 28 comparison cards, 100 key cards, 100 mock questions with 100 detailed solutions, 60 must-knows and Appendices A–G.",
+    "jp": "FP3級試験の6分野と実戦を100画面に。図解 341点、表 41点、保存チェックリスト 100箱（511項目）、計算カード 133枚、比較カード 28枚、要点カード 100枚、実戦模擬100問、詳細解説100、直前核心60選、付録A〜Gで整理しました。",
+    "cn": "將 FP3級 考試六大分野與實戰收錄於 100 畫面：圖解 341 點、表 41 點、儲存型檢核表 100 盒（511 項）、計算卡 133 張、比較卡 28 張、要點卡 100 枚、實戰模擬 100 問、詳細解析 100、考前核心 60 選、附錄 A〜G。"
+   },
+   "who": {
+    "kr": "2026~2027년도 FP기능사 3급 시험을 준비하며 6분야를 체계적으로 정리하고, 실전 모의 100문과 직전 핵심 60선으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for the FP3 exam who want six fields organised screen by screen, finished with 100 mock questions and 60 must-knows.",
+    "jp": "2026〜2027年度のFP3級試験に向けて6分野を体系的に整理したい受験生、実戦模擬100問と直前核心60選で総仕上げをしたい受験生。",
+    "cn": "準備 2026~2027 年度 FP3級 考試、想系統整理六大分野並以實戰模擬 100 問與考前核心 60 選總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "FP3급",
+     "約 152 ページ (100 画面)",
+     "図解 341 点",
+     "実戦模擬 100 問",
+     "直前核心 60 選",
+     "付録 A〜G"
+    ],
+    "en": [
+     "FP3",
+     "Approx. 152 pages (100 screens)",
+     "341 SVG figures",
+     "100 mock questions",
+     "60 must-knows",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "FP3級",
+     "約 152 ページ (100 画面)",
+     "図解 341 点",
+     "実戦模擬 100 問",
+     "直前核心 60 選",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "FP3級",
+     "約 152 頁 (100 畫面)",
+     "圖解 341 點",
+     "實戰模擬 100 問",
+     "考前核心 60 選",
+     "附錄 A〜G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）（日本語版）",
+    "en": "FP3級 100-Screen Complete Textbook (Japanese edition) | 341 figures · 60 must-knows · 100 mock questions",
+    "jp": "FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）| 100画面 · 図解341点 · 直前核心60選 · 実戦模擬100問",
+    "cn": "FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）| 圖解 341 點 · 考前核心 60 選 · 實戰模擬 100 問"
+   },
+   "seoDesc": {
+    "kr": "約 152 ページ (100 画面) · FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）· 2026年度 CBT方式 · 学科 60問90分・36点以上（60点満点）／実技20問60分・60点以上（100点満点）· 受検料 学科4,000円・実技4,000円 · 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 実戦模擬 100問 · 詳細解説 100 · 直前核心 60選 · 付録 A〜G · ¥490.",
+    "en": "Approx. 152 pages (100 screens) · FP3級 100-Screen Complete Textbook (Japanese edition) · 2026 CBT · written exam 60 questions / 90 minutes, 36 of 60 to pass · practical exam 20 questions / 60 minutes, 60 of 100 to pass · exam fee 4,000 yen each · 341 figures · 41 tables · 100 saved checklists (511 items) · 133 calculation cards · 28 comparison cards · 100 mock questions · 100 detailed solutions · 60 must-knows · Appendices A–G · ¥490.",
+    "jp": "約 152 ページ (100 画面) · FP3級 100画面完全攻略（3級ファイナンシャル・プランニング技能検定）· 2026年度 CBT方式 · 学科 60問90分・36点以上（60点満点）／実技20問60分・60点以上（100点満点）· 受検料 学科4,000円・実技4,000円 · 法令基準日 2026年4月1日 · 6分野（ライフプランニングと資金計画・リスク管理・金融資産運用・タックスプランニング・不動産・相続・事業承継）· 第7章 実戦 資産設計提案業務 · 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 実戦模擬 100問 · 詳細解説 100 · 直前核心 60選 · 付録 A〜G · ¥490.",
+    "cn": "約 152 頁 (100 畫面) · FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）· 2026 年度 CBT 方式 · 学科 60 題 90 分·36 分以上（60 分滿分）／實技 20 題 60 分·60 分以上（100 分滿分）· 受檢費 學科 4,000 円·實技 4,000 円 · 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 實戰模擬 100 問 · 詳細解析 100 · 考前核心 60 選 · 附錄 A〜G · ¥490."
+   },
+   "cover": {
+    "kr": "assets/covers/fp3-jp-ja-card.webp",
+    "big_kr": "assets/covers/fp3-jp-ja.webp",
+    "en": "assets/covers/fp3-jp-ja-card.webp",
+    "big_en": "assets/covers/fp3-jp-ja.webp",
+    "jp": "assets/covers/fp3-jp-ja-card.webp",
+    "big_jp": "assets/covers/fp3-jp-ja.webp",
+    "cn": "assets/covers/fp3-jp-ja-card.webp",
+    "big_cn": "assets/covers/fp3-jp-ja.webp"
    },
    "previews": {
     "kr": [],
