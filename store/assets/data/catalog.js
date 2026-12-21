@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 304종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 305종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 304종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 305종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 304종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 305종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "304 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "305 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 304 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 305 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (304 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (305 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全304点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全305点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体304点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体305点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体304点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体305点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 304 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 305 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 304 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 305 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 304 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 305 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -33447,6 +33447,240 @@ window.STORE = {
     "big_jp": "assets/covers/sqld-kr-ko.webp",
     "cn": "assets/covers/sqld-kr-ko-card.webp",
     "big_cn": "assets/covers/sqld-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "azure-az104-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 Microsoft Azure Administrator (AZ-104) 완전 정복 100화면 정식 교재 (영어판) — 5개 도메인 · Entra ID·Azure RBAC·Storage·Compute·Networking·Monitor · 12 Scenario Patterns · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G",
+    "en": "2027 Microsoft Azure Administrator (AZ-104) Complete Mastery 100-Screen Textbook (Manage Azure Identities and Governance · Implement and Manage Storage · Deploy and Manage Azure Compute Resources · Implement and Manage Virtual Networking · Monitor and Maintain Azure Resources · 12 Scenario Patterns · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 Microsoft Azure Administrator (AZ-104) 完全攻略 100画面 正統教材（英語版）— 5ドメイン・Entra ID・Azure RBAC・ストレージ・コンピュート・ネットワーク・監視・12 Scenario Patterns・核心60選・実戦100問・解説100・付録A〜G",
+    "cn": "2027 Microsoft Azure Administrator (AZ-104) 完整攻略 100 畫面 正統教材（英文版）— 5 大領域·Entra ID·Azure RBAC·儲存·運算·網路·監控·12 Scenario Patterns·核心 60 選·實戰 100 題·詳解 100·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 466쪽 (100화면) · 2027 Microsoft Azure Administrator (AZ-104) 100화면 정식 교재 (영어판) · Microsoft AZ-104: Microsoft Azure Administrator (Microsoft Certified: Azure Administrator Associate) · 100분 · 약 40–60문항 · 1000점 만점에 700점 합격 · Manage Azure Identities and Governance 20–25% · Implement and Manage Storage 15–20% · Deploy and Manage Azure Compute Resources 20–25% · Implement and Manage Virtual Networking 15–20% · Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID · Azure RBAC · 구독·관리 그룹 · Azure Policy · 리소스 잠금 · 태그 · Cost Management · 스토리지 계정 · LRS·ZRS·GRS·GZRS·RA-GRS · SAS 토큰·저장된 액세스 정책 · Blob 계층·수명 주기·변경 불가능 · Azure Files·Azure File Sync · AzCopy·Data Box · VM·디스크·가용성 집합과 영역·VMSS · ARM 템플릿·Bicep · App Service·배포 슬롯·컨테이너 · VNet·서브넷·피어링·UDR·NSG·ASG · Azure DNS · Azure Firewall·Bastion · 부하 분산 · VPN Gateway·ExpressRoute · 프라이빗 엔드포인트·Private Link · Network Watcher · Azure Monitor·KQL·알림 · Azure Backup·Azure Site Recovery · 12 Scenario Patterns · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 348개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 60개 · 비교 카드 25개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 466 pages (100 screens) · 2027 Microsoft Azure Administrator (AZ-104) 100-screen textbook (English edition) · Microsoft AZ-104: Microsoft Azure Administrator (Microsoft Certified: Azure Administrator Associate) · 100 minutes · about 40–60 questions · pass 700 on the 1000-point scale · Manage Azure Identities and Governance 20–25% · Implement and Manage Storage 15–20% · Deploy and Manage Azure Compute Resources 20–25% · Implement and Manage Virtual Networking 15–20% · Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID · Azure RBAC · subscriptions and management groups · Azure Policy · resource locks · tags · Cost Management · storage accounts · LRS, ZRS, GRS, GZRS, RA-GRS · SAS tokens and stored access policies · blob tiers, lifecycle, immutability · Azure Files and Azure File Sync · AzCopy and Data Box · VMs, disks, availability sets and zones, VMSS · ARM templates and Bicep · App Service, deployment slots, containers · VNets, subnets, peering, UDR, NSGs and ASGs · Azure DNS · Azure Firewall and Bastion · load balancing · VPN Gateway and ExpressRoute · private endpoints and Private Link · Network Watcher · Azure Monitor, KQL, alerts · Azure Backup and Azure Site Recovery · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 348 SVG figures · 82 tables · 101 saved checklists (606 items) · 60 calculation cards · 25 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 466 ページ (100 画面) · 2027 Microsoft Azure Administrator (AZ-104) 正統教材（英語版）· Microsoft AZ-104: Microsoft Azure Administrator（Microsoft Certified: Azure Administrator Associate）· 100分・約40〜60問・1000点満点で700点合格 · Manage Azure Identities and Governance 20–25% · Implement and Manage Storage 15–20% · Deploy and Manage Azure Compute Resources 20–25% · Implement and Manage Virtual Networking 15–20% · Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID・Azure RBAC・サブスクリプション・管理グループ · Azure Policy・リソースロック・タグ · Cost Management · ストレージアカウント · LRS・ZRS・GRS・GZRS・RA-GRS · SAS トークン・保存済みアクセスポリシー · Blob 階層・ライフサイクル・不変性 · Azure Files・Azure File Sync · AzCopy・Data Box · VM・ディスク・可用性セットとゾーン・VMSS · ARM テンプレート・Bicep · App Service・デプロイスロット・コンテナー · VNet・サブネット・ピアリング・UDR・NSG・ASG · Azure DNS · Azure Firewall・Bastion · ロードバランシング · VPN Gateway・ExpressRoute · プライベートエンドポイント・Private Link · Network Watcher · Azure Monitor・KQL・アラート · Azure Backup・Azure Site Recovery · 12 Scenario Patterns · 核心60選(C01〜C60) · 実戦100問(Q01〜Q100)＋解説100(A01〜A100) · 図解348点 · 表82点 · 保存チェックリスト101個(606項目) · 計算カード60枚 · 比較カード25枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 466 頁 (100 畫面) · 2027 Microsoft Azure Administrator (AZ-104) 正統教材（英文版）· Microsoft AZ-104: Microsoft Azure Administrator（Microsoft Certified: Azure Administrator Associate）· 100 分鐘・約 40–60 題・1000 分制 700 分合格 · Manage Azure Identities and Governance 20–25% · Implement and Manage Storage 15–20% · Deploy and Manage Azure Compute Resources 20–25% · Implement and Manage Virtual Networking 15–20% · Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID·Azure RBAC·訂閱與管理群組 · Azure Policy·資源鎖定·標籤 · Cost Management · 儲存體帳戶 · LRS·ZRS·GRS·GZRS·RA-GRS · SAS 權杖·預存存取原則 · Blob 階層·生命週期·不可變性 · Azure Files·Azure File Sync · AzCopy·Data Box · VM·磁碟·可用性集合與區域·VMSS · ARM 範本·Bicep · App Service·部署位置·容器 · VNet·子網路·對等互連·UDR·NSG·ASG · Azure DNS · Azure Firewall·Bastion · 負載平衡 · VPN Gateway·ExpressRoute · 私人端點·Private Link · Network Watcher · Azure Monitor·KQL·警示 · Azure Backup·Azure Site Recovery · 12 Scenario Patterns · 核心 60 選(C01~C60) · 實戰 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "AZ-104 Microsoft Azure Administrator는 100분·약 40–60문항·1000점 만점에 700점 합격 — 도표 348개와 12 Scenario Patterns, 실전 100문항·해설 100으로 5개 도메인을 100화면에 정리한 정식 교재.",
+    "en": "AZ-104 Microsoft Azure Administrator is one exam of 100 minutes and about 40–60 questions, pass 700 on the 1000-point scale — a 100-screen textbook with 348 figures, 12 scenario patterns and 100 practice questions with 100 rationales across the five domains.",
+    "jp": "AZ-104 Microsoft Azure Administrator は 100分・約40〜60問・1000点満点で合格700点 — 図解348点、12 Scenario Patterns、実戦100問・解説100で5ドメインを100画面に整理した正統教材。",
+    "cn": "AZ-104 Microsoft Azure Administrator 為 100 分鐘・約 40–60 題、1000 分制 700 分合格的單一考試 — 以圖解 348 張、12 Scenario Patterns 與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 466쪽 (100화면) — 도표 348개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 60개 · 비교 카드 25개 · 핵심 카드 100장 · 전체 목차 100링크 · 12 Scenario Patterns · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)·해설 100(A01~A100) · 부록 A~G",
+     "PART 1 Manage Azure Identities and Governance(p5~p18, 20–25%) · PART 2 Implement and Manage Storage(p19~p29, 15–20%) · PART 3 Deploy and Manage Azure Compute Resources(p30~p42, 20–25%)",
+     "PART 4 Implement and Manage Virtual Networking(p43~p54, 15–20%) · PART 5 Monitor and Maintain Azure Resources(p55~p60, 10–15%) · PART 6 12 Scenario Patterns(p61~p63)",
+     "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
+     "웹 리더 — korenart.kr/read/azure-az104-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 466 pages (100 screens) — 348 SVG figures · 82 tables · 101 saved checklists (606 items) · 60 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Manage Azure Identities and Governance (p5–p18, 20–25%) · PART 2 Implement and Manage Storage (p19–p29, 15–20%) · PART 3 Deploy and Manage Azure Compute Resources (p30–p42, 20–25%)",
+     "PART 4 Implement and Manage Virtual Networking (p43–p54, 15–20%) · PART 5 Monitor and Maintain Azure Resources (p55–p60, 10–15%) · PART 6 12 Scenario Patterns (p61–p63)",
+     "PART 7 60 Must-Knows (C01–C60, p64–p73) · PART 8 Practice Exam 100 Questions (Q01–Q100, p74–p83) · PART 9 Detailed Rationales (A01–A100, p84–p88) · Appendices A–G + Numbers Wall + Final Review (p89–p99)",
+     "Web reader — korenart.kr/read/azure-az104-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 466 ページ (100 画面) — 図解 348 点 · 表 82 点 · 保存チェックリスト 101 個(606 項目) · 計算カード 60 枚 · 比較カード 25 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 12 Scenario Patterns · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 Manage Azure Identities and Governance（p5〜p18, 20–25%）· PART 2 Implement and Manage Storage（p19〜p29, 15–20%）· PART 3 Deploy and Manage Azure Compute Resources（p30〜p42, 20–25%）",
+     "PART 4 Implement and Manage Virtual Networking（p43〜p54, 15–20%）· PART 5 Monitor and Maintain Azure Resources（p55〜p60, 10–15%）· PART 6 12 Scenario Patterns（p61〜p63）",
+     "PART 7 核心 60 選（C01〜C60, p64〜p73）· PART 8 実戦 100 問（Q01〜Q100, p74〜p83）· PART 9 解説 100（A01〜A100, p84〜p88）· 付録 A〜G + Numbers Wall + Final Review（p89〜p99）",
+     "ウェブリーダー — korenart.kr/read/azure-az104-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 466 頁 (100 畫面) — 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 核心卡 100 張 · 完整目錄 100 連結 · 12 Scenario Patterns · 核心 60 選(C01~C60) · 實戰 100 題·詳解 100 · 附錄 A~G",
+     "PART 1 Manage Azure Identities and Governance（p5~p18, 20–25%）· PART 2 Implement and Manage Storage（p19~p29, 15–20%）· PART 3 Deploy and Manage Azure Compute Resources（p30~p42, 20–25%）",
+     "PART 4 Implement and Manage Virtual Networking（p43~p54, 15–20%）· PART 5 Monitor and Maintain Azure Resources（p55~p60, 10–15%）· PART 6 12 Scenario Patterns（p61~p63）",
+     "PART 7 核心 60 選（C01~C60, p64~p73）· PART 8 實戰 100 題（Q01~Q100, p74~p83）· PART 9 詳解 100（A01~A100, p84~p88）· 附錄 A~G + Numbers Wall + Final Review（p89~p99）",
+     "網頁閱讀器 — korenart.kr/read/azure-az104-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 466,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 466쪽)",
+    "en": "Web reader, 100 screens (approx. 466 pages)",
+    "jp": "ウェブリーダー100画面（約466ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 466 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "AZ-104",
+     "Microsoft Azure Administrator",
+     "Azure 자격증",
+     "Entra ID",
+     "Azure RBAC",
+     "Azure Storage",
+     "Azure VM",
+     "VNet",
+     "Azure Monitor"
+    ],
+    "en": [
+     "AZ-104",
+     "Microsoft Azure Administrator",
+     "Azure Administrator Associate",
+     "AZ-104 textbook",
+     "AZ-104 practice exam",
+     "Microsoft Entra ID",
+     "Azure RBAC",
+     "Azure storage redundancy",
+     "Azure virtual network",
+     "Azure Monitor"
+    ],
+    "jp": [
+     "AZ-104",
+     "Microsoft Azure Administrator",
+     "Azure 管理者",
+     "Azure 管理者アソシエイト",
+     "Entra ID",
+     "Azure RBAC",
+     "Azure ストレージ"
+    ],
+    "cn": [
+     "AZ-104",
+     "Microsoft Azure Administrator",
+     "Azure 系統管理員",
+     "Azure 系統管理員助理",
+     "Entra ID",
+     "Azure RBAC",
+     "Azure 儲存體"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 Microsoft Azure Administrator(AZ-104)의 5개 도메인 전부를 100화면에 담고, PART 1~9 · 도표 348개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 60개 · 비교 카드 25개 · 핵심 카드 100장 · 12 Scenario Patterns · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All five domains of the 2027 Microsoft Azure Administrator (AZ-104) exam in 100 screens: Parts 1–9, 348 SVG figures, 82 tables, 101 saved checklists (606 items), 60 calculation cards, 25 comparison cards, 100 key cards, 12 scenario patterns, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 Microsoft Azure Administrator（AZ-104）の5ドメインすべてを100画面に。PART 1〜9、図解348点、表82点、保存チェックリスト101個（606項目）、計算カード60枚、比較カード25枚、要点カード100枚、12 Scenario Patterns、核心60選、実戦100問・解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 Microsoft Azure Administrator (AZ-104) 的 5 大領域完整收錄於 100 畫面：PART 1〜9、圖解 348 張、表 82 個、儲存型檢核表 101 個（606 項）、計算卡 60 張、比較卡 25 張、核心卡 100 張、12 Scenario Patterns、核心 60 選、實戰 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 Microsoft Azure Administrator(AZ-104)를 준비하며 Entra ID·Azure RBAC·정책과 잠금, 스토리지 이중화·SAS·Blob 보호, VM·VMSS·ARM·Bicep·App Service·컨테이너, VNet·NSG·부하 분산·VPN·ExpressRoute, 모니터링·백업·Site Recovery를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Microsoft Azure Administrator (AZ-104) exam who want Microsoft Entra ID, Azure RBAC, policy and locks, storage redundancy and SAS, blob protection, VMs, VMSS, ARM templates, Bicep, App Service, containers, VNets, NSGs, load balancing, VPN Gateway, ExpressRoute, monitoring, backup and Site Recovery in one 100-screen volume.",
+    "jp": "2027 年 Microsoft Azure Administrator（AZ-104）に向けて、Entra ID・Azure RBAC・ポリシーとロック、ストレージ冗長化・SAS・Blob 保護、VM・VMSS・ARM・Bicep・App Service・コンテナー、VNet・NSG・ロードバランシング・VPN・ExpressRoute、監視・バックアップ・Site Recovery を一冊で整理したい受験生。",
+    "cn": "準備 2027 年 Microsoft Azure Administrator (AZ-104)，想以一冊整理 Entra ID·Azure RBAC·原則與鎖定、儲存體備援·SAS·Blob 保護、VM·VMSS·ARM·Bicep·App Service·容器、VNet·NSG·負載平衡·VPN·ExpressRoute、監控·備份·Site Recovery，並以核心 60 選、實戰 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "Azure AZ-104 2027",
+     "약 466쪽 (100화면)",
+     "도표 348개",
+     "12 Scenario Patterns",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Azure AZ-104 2027",
+     "Approx. 466 pages (100 screens)",
+     "348 SVG figures",
+     "12 scenario patterns",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "Azure AZ-104 2027",
+     "約 466 ページ (100 画面)",
+     "図解 348 点",
+     "12 Scenario Patterns",
+     "核心 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "Azure AZ-104 2027",
+     "約 466 頁 (100 畫面)",
+     "圖解 348 張",
+     "12 Scenario Patterns",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 Microsoft Azure Administrator (AZ-104) 완전 정복 100화면 정식 교재（영어판）| 도표 348개 · 12 Scenario Patterns · 핵심 60선 · 실전 100문항",
+    "en": "2027 Microsoft Azure Administrator (AZ-104) Complete Mastery 100-Screen Textbook (Manage Azure Identities and Governance · Implement and Manage Storage · Deploy and Manage Azure Compute Resources · Implement and Manage Virtual Networking · Monitor and Maintain Azure Resources · 12 Scenario Patterns · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 Microsoft Azure Administrator (AZ-104) 完全攻略 100画面 正統教材（英語版）| 図解 348点 · 12 Scenario Patterns · 実戦 100問",
+    "cn": "2027 Microsoft Azure Administrator (AZ-104) 完整攻略 100 畫面 正統教材（英文版）| 圖解 348 張 · 12 Scenario Patterns · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 466쪽 (100 화면) · Microsoft AZ-104 Microsoft Azure Administrator · 100분·약 40–60문항·1000점 만점에 700점 합격 · Manage Azure Identities and Governance 20–25%·Implement and Manage Storage 15–20%·Deploy and Manage Azure Compute Resources 20–25%·Implement and Manage Virtual Networking 15–20%·Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID·Azure RBAC·정책·잠금·스토리지 계정·LRS·ZRS·GRS·GZRS·RA-GRS·SAS·Blob·Azure Files·VM·VMSS·ARM·Bicep·App Service·컨테이너·VNet·NSG·부하 분산·VPN Gateway·ExpressRoute·프라이빗 엔드포인트·Azure Monitor·KQL·Backup·Site Recovery · 12 Scenario Patterns · 핵심 60선(C01~C60) · 실전 100문항＋해설 100 · 도표 348개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 60개 · 비교 카드 25개 · 부록 A~G · US$4.99.",
+    "en": "Approx. 466 pages (100 screens) · Microsoft AZ-104: Microsoft Azure Administrator · 100 minutes · about 40–60 questions · pass 700 on the 1000-point scale · Manage Azure Identities and Governance 20–25% · Implement and Manage Storage 15–20% · Deploy and Manage Azure Compute Resources 20–25% · Implement and Manage Virtual Networking 15–20% · Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID · Azure RBAC · Azure Policy · resource locks · storage accounts · LRS · ZRS · GRS · GZRS · RA-GRS · SAS tokens · blob tiers · lifecycle · immutability · Azure Files · Azure File Sync · AzCopy · Data Box · VMs · disks · availability sets and zones · VMSS · ARM templates · Bicep · App Service · containers · VNet · subnets · peering · UDR · NSG · ASG · Azure DNS · Azure Firewall · Bastion · load balancing · VPN Gateway · ExpressRoute · private endpoints · Network Watcher · Azure Monitor · KQL · alerts · Azure Backup · Azure Site Recovery · 12 scenario patterns · 60 must-knows · 100 practice questions with 100 rationales · 348 SVG figures · 82 tables · 101 saved checklists (606 items) · 60 calculation cards · 25 comparison cards · Appendices A–G · US$4.99.",
+    "jp": "約 466 ページ (100 画面) · Microsoft AZ-104: Microsoft Azure Administrator · 100分・約40〜60問・1000点満点で700点合格 · Manage Azure Identities and Governance 20–25%・Implement and Manage Storage 15–20%・Deploy and Manage Azure Compute Resources 20–25%・Implement and Manage Virtual Networking 15–20%・Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID・Azure RBAC・Azure Policy・リソースロック・ストレージアカウント・LRS・ZRS・GRS・GZRS・RA-GRS・SAS・Blob・Azure Files・VM・VMSS・ARM・Bicep・App Service・コンテナー・VNet・NSG・ロードバランシング・VPN Gateway・ExpressRoute・プライベートエンドポイント・Azure Monitor・KQL・Backup・Site Recovery · 12 Scenario Patterns · 核心60選 · 実戦100問＋解説100 · 図解348点 · 表82点 · 保存チェックリスト101個(606項目) · 計算カード60枚 · 比較カード25枚 · 付録A〜G · US$4.99.",
+    "cn": "約 466 頁 (100 畫面) · Microsoft AZ-104: Microsoft Azure Administrator · 100 分鐘·約 40–60 題·1000 分制 700 分合格 · Manage Azure Identities and Governance 20–25%·Implement and Manage Storage 15–20%·Deploy and Manage Azure Compute Resources 20–25%·Implement and Manage Virtual Networking 15–20%·Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID·Azure RBAC·Azure Policy·資源鎖定·儲存體帳戶·LRS·ZRS·GRS·GZRS·RA-GRS·SAS·Blob·Azure Files·VM·VMSS·ARM·Bicep·App Service·容器·VNet·NSG·負載平衡·VPN Gateway·ExpressRoute·私人端點·Azure Monitor·KQL·Backup·Site Recovery · 12 Scenario Patterns · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/azure-az104-en-en-card.webp",
+    "big_kr": "assets/covers/azure-az104-en-en.webp",
+    "en": "assets/covers/azure-az104-en-en-card.webp",
+    "big_en": "assets/covers/azure-az104-en-en.webp",
+    "jp": "assets/covers/azure-az104-en-en-card.webp",
+    "big_jp": "assets/covers/azure-az104-en-en.webp",
+    "cn": "assets/covers/azure-az104-en-en-card.webp",
+    "big_cn": "assets/covers/azure-az104-en-en.webp"
    },
    "previews": {
     "kr": [],
