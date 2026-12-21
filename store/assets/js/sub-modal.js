@@ -912,6 +912,11 @@
     if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} }
     try { if (sessionStorage.getItem(K_FROMAPP) === '1') inApp = true; } catch (e) {}
     try { if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) inApp = true; } catch (e) {}
+    /* 뒤로가기 종료 가드는 '진짜 설치 앱(standalone 등)' 또는 명시적 앱 모드에서만 동작한다.
+       일반 브라우저 탭(?app=1 링크 · 세션 플래그)에서는 절대 히스토리를 건드리지 않는다. */
+    var appModeAttr = false;
+    try { appModeAttr = (document.documentElement.getAttribute('data-app-mode') === 'store') || window.GAMEOK_APP_MODE === true; } catch (e) {}
+    var guardActive = standalone || appModeAttr;
 
     /* 앱 안에서 /play/·gameok.net 으로 넘어갈 때 ?app=1 자동 부착 → 그쪽 설치 배너 100% 숨김 */
     function addAppParam(a) {
@@ -964,10 +969,187 @@
       }
     } catch (e) {}
 
-    window.KorenartPWA = { standalone: standalone, inApp: inApp, markAppLinks: markAppLinks };
+    window.KorenartPWA = { standalone: standalone, inApp: inApp, appModeAttr: appModeAttr, guardActive: guardActive, markAppLinks: markAppLinks };
 
-    /* ---------- 뒤로가기 종료 확인 가드 (앱 문맥 전용) ---------- */
-    if (!inApp) return;
+    /* ---------- 뒤로가기 스크롤 위치 보존 (모든 브라우저) ----------
+       상단 광고 슬롯이 로드 뒤 접히거나 커지면서 높이가 수백 px 바뀌면,
+       브라우저 기본 스크롤 복원(offset 기준)이 엉뚱한 위치(예: 9급 공무원 카드)로 튄다.
+       → history.scrollRestoration='manual' 로 두고, 화면에 보이던 '요소(앵커)' 기준으로
+         레이아웃이 안정될 때까지 같은 위치를 다시 맞춘다. 사용자가 스크롤하면 즉시 중단. */
+    (function () {
+      'use strict';
+      var SS_KEY = 'korenart_scroll_v1';
+      var MAX_AGE = 30 * 60 * 1000;
+      function skey() {
+        try {
+          var path = location.pathname || '/';
+          var q = String(location.search || '').replace(/^\?/, '').split('&').filter(function (kv) {
+            if (!kv) return false;
+            var k = kv.split('=')[0];
+            return !/^(app|fromapp|appmode|cb|utm_source|utm_medium|utm_campaign|utm_term|utm_content)$/.test(k);
+          }).sort();
+          return path + (q.length ? '?' + q.join('&') : '');
+        } catch (e) { return (location.pathname || '/') + (location.search || ''); }
+      }
+      function readAll() { try { var o = JSON.parse(sessionStorage.getItem(SS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+      function writeAll(o) { try { sessionStorage.setItem(SS_KEY, JSON.stringify(o)); } catch (e) {} }
+      function escId(s) { try { return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/([^\w-])/g, '\\$1'); } catch (e) { return String(s); } }
+      function isStableEl(el) {
+        try {
+          if (!el || el.nodeType !== 1) return false;
+          var tag = el.tagName;
+          if (tag === 'HTML' || tag === 'BODY' || tag === 'MAIN' || tag === 'A' && !el.getAttribute('href')) return false;
+          if (el.closest && el.closest('.topbar, header, nav, footer, .kptabs, .ksm-bar, .subbar, .mz-top, .mz-progress, #kp-exit-guard, .ksm-overlay, [role="dialog"], script, style')) return false;
+          return true;
+        } catch (e) { return false; }
+      }
+      function cssPath(el) {
+        try {
+          if (!el || el.nodeType !== 1) return null;
+          if (el.id) return '#' + escId(el.id);
+          var parts = [], n = el;
+          while (n && n.nodeType === 1 && n !== document.body && parts.length < 6) {
+            if (n.id) { parts.unshift('#' + escId(n.id)); break; }
+            var tag = n.tagName.toLowerCase();
+            var idx = 1, sib = n.previousElementSibling;
+            while (sib) { if (sib.tagName === n.tagName) idx++; sib = sib.previousElementSibling; }
+            parts.unshift(tag + ':nth-of-type(' + idx + ')');
+            n = n.parentElement;
+          }
+          return parts.length ? parts.join(' > ') : null;
+        } catch (e) { return null; }
+      }
+      function pickAnchor() {
+        try {
+          var w = window.innerWidth || 390, h = window.innerHeight || 700;
+          var xs = [Math.round(w / 2), Math.round(w * 0.28), Math.round(w * 0.72)];
+          var ys = [Math.round(h * 0.3), Math.round(h * 0.45), Math.round(h * 0.62)];
+          var fallback = null;
+          for (var yi = 0; yi < ys.length; yi++) {
+            for (var xi = 0; xi < xs.length; xi++) {
+              var els = document.elementsFromPoint(xs[xi], ys[yi]) || [];
+              for (var i = 0; i < els.length; i++) {
+                var e = els[i];
+                if (!isStableEl(e)) continue;
+                var r = e.getBoundingClientRect();
+                if (r.height < 8) continue;
+                var sel = cssPath(e);
+                if (!sel) continue;
+                var cand = { sel: sel, dy: Math.round(r.top * 10) / 10, hh: r.height };
+                /* 큰 컨테이너보다 화면에 걸린 작은 요소(카드·문단 등)를 먼저 앵커로 */
+                if (r.height <= h * 1.6 && r.top > -h && r.top < h * 1.5) return { sel: cand.sel, dy: cand.dy };
+                if (!fallback) fallback = { sel: cand.sel, dy: cand.dy };
+              }
+            }
+          }
+          if (fallback) return { sel: fallback.sel, dy: fallback.dy };
+        } catch (e) {}
+        return null;
+      }
+      function save() {
+        try {
+          var all = readAll(), now = Date.now();
+          for (var k in all) { if (all[k] && (now - (all[k].t || 0) > MAX_AGE)) delete all[k]; }
+          all[skey()] = { y: Math.round(window.pageYOffset || window.scrollY || 0), a: pickAnchor(), t: now };
+          writeAll(all);
+        } catch (e) {}
+      }
+      var navType = 'navigate';
+      try { var ne = performance.getEntriesByType && performance.getEntriesByType('navigation'); navType = (ne && ne[0] && ne[0].type) || 'navigate'; } catch (e) {}
+      var restoring = false, stopped = false, timerIds = [], cur = null, ro = null;
+      function stop() {
+        restoring = false; stopped = true;
+        for (var i = 0; i < timerIds.length; i++) { try { clearTimeout(timerIds[i]); } catch (e) {} }
+        timerIds = [];
+        try { if (ro) { ro.disconnect(); ro = null; } } catch (e) {}
+      }
+      function targetY() {
+        if (!cur) return null;
+        var el = null;
+        if (cur.a && cur.a.sel) { try { el = document.querySelector(cur.a.sel); } catch (e) { el = null; } }
+        if (el) {
+          var r = el.getBoundingClientRect();
+          if (r.height > 0 || r.width > 0) return Math.round(r.top + (window.pageYOffset || window.scrollY || 0) - (cur.a.dy || 0));
+        }
+        return (typeof cur.y === 'number') ? cur.y : null;
+      }
+      function apply() {
+        if (stopped) return;
+        try {
+          var ty = targetY();
+          if (ty == null) return;
+          var maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+          if (ty > maxY) ty = maxY;
+          if (ty < 0) ty = 0;
+          var y = window.pageYOffset || window.scrollY || 0;
+          if (Math.abs(y - ty) > 2) {
+            try { window.scrollTo({ top: ty, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, ty); }
+          }
+        } catch (e) {}
+      }
+      function startRestore() {
+        try {
+          cur = readAll()[skey()];
+          if (!cur || typeof cur.y !== 'number') return;
+          if (Date.now() - (cur.t || 0) > MAX_AGE) return;
+          var h = location.hash || '';
+          if (h && h.length > 1 && h.charAt(1) !== '/') {
+            var hid = ''; try { hid = decodeURIComponent(h.slice(1)); } catch (e) {}
+            if (hid && document.getElementById(hid)) return; /* 해시 앵커는 기존 해시 처리를 따른다 */
+          }
+          restoring = true; stopped = false;
+          apply();
+          var delays = [0, 60, 150, 300, 500, 800, 1200, 1700, 2300, 3000, 3800, 4700, 5600];
+          for (var i = 0; i < delays.length; i++) {
+            (function (d) { timerIds.push(setTimeout(function () { apply(); if (d >= 5600) stop(); }, d)); })(delays[i]);
+          }
+          try {
+            if (window.ResizeObserver) {
+              ro = new ResizeObserver(function () { if (!stopped && restoring) apply(); });
+              ro.observe(document.documentElement);
+              if (document.body) ro.observe(document.body);
+            }
+          } catch (e) {}
+        } catch (e) {}
+      }
+      var st = null;
+      function onScroll() {
+        if (restoring && !stopped) return; /* 내 scrollTo 가 만든 스크롤은 저장하지 않는다 */
+        if (st) return;
+        st = setTimeout(function () { st = null; save(); }, 120);
+      }
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('pagehide', function () { try { save(); } catch (e) {} });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+      try {
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) {
+          window.addEventListener(ev, function () { if (restoring && !stopped) stop(); }, { passive: true, capture: true });
+        });
+      } catch (e) {}
+      window.addEventListener('pageshow', function (ev) {
+        var persisted = !!(ev && ev.persisted);
+        if (persisted) {
+          /* bfcache 복귀: DOM 이 그대로라 위치도 유지되지만, 광고 높이가 바뀐 경우를 대비해 앵커로 한 번 맞춘다 */
+          try { cur = readAll()[skey()]; } catch (e) { return; }
+          if (!cur) return;
+          restoring = true; stopped = false;
+          apply();
+          timerIds.push(setTimeout(function () { apply(); stop(); }, 80));
+          timerIds.push(setTimeout(function () { apply(); stop(); }, 300));
+          return;
+        }
+        if (navType === 'back_forward' || navType === 'reload') startRestore();
+      });
+      if (navType === 'back_forward' || navType === 'reload') {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startRestore);
+        else startRestore();
+      }
+      window.__korenartScrollKeeper = { save: save, restore: startRestore, key: skey };
+    })();
+
+    /* ---------- 뒤로가기 종료 확인 가드 (설치 앱 문맥 전용) ---------- */
+    if (!guardActive) return;
     var TXT = {
       ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
       en: { title: 'Exit the app?', cancel: 'Cancel', exit: 'Exit' },
@@ -992,46 +1174,55 @@
     function stateDepth() { try { var s = history.state; if (s && s.kpExitGuard && typeof s.kpDepth === 'number') return s.kpDepth; } catch (e) {} return 0; }
     function navType() { try { var e = performance.getEntriesByType && performance.getEntriesByType('navigation'); return (e && e[0] && e[0].type) || 'navigate'; } catch (e) { return 'navigate'; } }
 
-    function pushGuard(force) {
+    function pushGuard() {
       if (G.exiting) return false;
-      if (G.guard && !force) return false;
+      /* 같은 문서에 가드 엔트리를 두 겹 이상 쌓지 않는다 — 중복 엔트리가 뒤로가기에서
+         같은 URL 의 이전 엔트리(스크롤 0)로 튀는 원인이 된다 */
+      if (hasGuardState()) { G.guard = true; if (!G.depth) G.depth = 1; return false; }
       try {
-        G.depth = (G.depth || 0) + 1;
-        history.pushState({ kpExitGuard: 1, pwaGuard: 1, kpDoc: DOC, kpDepth: G.depth, t: Date.now() }, '', location.href);
+        history.pushState({ kpExitGuard: 1, pwaGuard: 1, kpDoc: DOC, kpDepth: 1, t: Date.now() }, '', location.href);
         G.guard = true;
+        G.depth = 1;
         return true;
       } catch (e) { return false; }
     }
 
     /* 화면(문서) 프레임 스택 — 이 앱 안에서 몇 번째 페이지인지 기억해 '진짜 이전 페이지'와 '앱 종료'를 구분 */
+    function syncStackForDoc() {
+      var sk = readStack(), idx = -1;
+      for (var i = 0; i < sk.length; i++) if (sk[i] && sk[i].doc === DOC) idx = i;
+      if (idx >= 0) sk = sk.slice(0, idx + 1);
+      else sk.push({ doc: DOC, url: location.pathname + location.search });
+      writeStack(sk);
+      return sk;
+    }
+    var K_LEFT = 'korenart_left_doc_v1';
+    try { sessionStorage.removeItem(K_LEFT); } catch (e) {}
     var stack = readStack();
     var nt = navType();
     var st0 = null; try { st0 = history.state; } catch (e) {}
+    if (st0 && st0.kpExitGuard && st0.kpDoc) {
+      DOC = st0.kpDoc;
+      G.guard = true;
+      G.depth = 1;
+    }
     if (nt === 'back_forward') {
-      if (st0 && st0.kpExitGuard && st0.kpDoc) {
-        DOC = st0.kpDoc;
-        var idx = -1;
-        for (var i = 0; i < stack.length; i++) if (stack[i] && stack[i].doc === DOC) idx = i;
-        if (idx >= 0) stack = stack.slice(0, idx + 1);
-        else stack.push({ doc: DOC, url: location.pathname });
-        G.depth = stateDepth() || 1;
-        G.guard = true;
-      } else {
+      if (st0 && st0.kpExitGuard && st0.kpDoc) syncStackForDoc();
+      else {
         if (stack.length) stack[stack.length - 1] = { doc: DOC, url: location.pathname + location.search };
         else stack.push({ doc: DOC, url: location.pathname + location.search });
-      }
-      writeStack(stack);
-    } else if (nt === 'reload') {
-      if (st0 && st0.kpExitGuard && st0.kpDoc) { DOC = st0.kpDoc; G.depth = stateDepth() || 1; G.guard = true; }
-      else if (!stack.length) { stack.push({ doc: DOC, url: location.pathname + location.search }); writeStack(stack); }
-    } else {
-      if (st0 && st0.kpExitGuard && st0.kpDoc) { DOC = st0.kpDoc; G.depth = stateDepth() || 1; G.guard = true; }
-      else {
-        stack.push({ doc: DOC, url: location.pathname + location.search });
         writeStack(stack);
       }
+    } else if (nt === 'reload') {
+      if (!(st0 && st0.kpExitGuard && st0.kpDoc)) {
+        var rsk = readStack();
+        if (!rsk.length) { rsk.push({ doc: DOC, url: location.pathname + location.search }); writeStack(rsk); }
+      }
+    } else {
+      stack.push({ doc: DOC, url: location.pathname + location.search });
+      writeStack(stack);
     }
-    if (!hasGuardState()) pushGuard(true);
+    /* 로드 직후에는 가드를 밀어 넣지 않는다 — 첫 사용자 제스처 때 딱 1개만 푸시한다 */
 
     function injectCss() {
       if (document.getElementById('kp-exit-css')) return;
@@ -1125,7 +1316,7 @@
     }
     function onCancel() {
       hideModal();
-      if (!hasGuardState()) { G.guard = false; pushGuard(true); }
+      pushGuard();
       G.guard = true;
     }
     var exitSteps = 0;
@@ -1145,39 +1336,55 @@
     function onPop() {
       if (G.exiting) { stepExit(); return; }
       var layered = hasGuardState();
-      G.guard = layered;
-      G.depth = layered ? stateDepth() : Math.max(0, (G.depth || 0) - 1);
-      if (G.modalOpen) { hideModal(); G.guard = false; pushGuard(true); return; }
+      /* 다른 페이지로 나갔다가 뒤로 돌아온 도착 순간(popstate)은 종료 의사가 아니다 */
+      var leftFlag = '';
+      try { leftFlag = sessionStorage.getItem(K_LEFT) || ''; } catch (e) {}
+      if (leftFlag === DOC) {
+        try { sessionStorage.removeItem(K_LEFT); } catch (e) {}
+        G.guard = layered;
+        G.depth = layered ? 1 : 0;
+        try { syncStackForDoc(); } catch (e) {}
+        try { markAppLinks(); } catch (e) {}
+        return;
+      }
+      if (layered) {
+        G.guard = true;
+        G.depth = 1;
+        try { syncStackForDoc(); } catch (e) {}
+        try { markAppLinks(); } catch (e) {}
+        return;
+      }
+      G.guard = false;
+      G.depth = 0;
+      if (G.modalOpen) { hideModal(); pushGuard(); return; }
       var handled = false;
       try { handled = closeOpenUi(); } catch (e) { handled = false; }
-      if (handled) { G.guard = false; pushGuard(true); return; }
-      var sk = readStack();
-      var top = sk.length ? sk[sk.length - 1] : null;
-      var atTop = !!(top && top.doc === DOC);
-      if (!atTop) { sk = [{ doc: DOC, url: location.pathname + location.search }]; writeStack(sk); }
+      if (handled) { pushGuard(); return; }
+      var sk = syncStackForDoc();
       if (sk.length > 1) {
-        if (layered) { setTimeout(function () { try { history.back(); } catch (e) {} }, 10); return; }
         sk.pop(); writeStack(sk);
         setTimeout(function () { try { history.back(); } catch (e) {} }, 10);
         return;
       }
       showModal();
-      G.guard = false;
-      pushGuard(true);
+      pushGuard();
     }
 
-    function onPageShow() {
+    function onPageShow(ev) {
       if (G.exiting || G.modalOpen) return;
-      if (!hasGuardState()) { G.guard = false; pushGuard(true); }
-      else { G.guard = true; var d0 = stateDepth(); if (d0) G.depth = d0; }
+      if (hasGuardState()) { G.guard = true; G.depth = 1; }
+      else { G.guard = false; G.depth = 0; }
+      try { if (ev && ev.persisted) syncStackForDoc(); } catch (e) {}
       try { markAppLinks(); } catch (e) {}
     }
     function ensureFromGesture() {
       if (G.exiting) return;
-      var has = hasGuardState();
-      if (!G.activated) { G.activated = true; G.guard = has; pushGuard(true); return; }
-      if (!has || !G.guard) { G.guard = false; pushGuard(true); }
+      G.activated = true;
+      if (!hasGuardState()) pushGuard();
+      else { G.guard = true; G.depth = 1; }
     }
+
+    try { window.addEventListener('pagehide', function () { try { if (!G.exiting) sessionStorage.setItem(K_LEFT, DOC); } catch (e) {} }); } catch (e) {}
 
     try { document.documentElement.setAttribute('data-kp-exit-guard', standalone ? 'standalone' : 'app'); } catch (e) {}
     window.addEventListener('popstate', onPop);
