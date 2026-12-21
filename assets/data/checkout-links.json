@@ -2672,6 +2672,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "comptia-net-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "boki3-jp": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4945,6 +4963,22 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ko/tax-acct-kr.html",
    "price": "₩4,900",
+   "in_store": true
+  },
+  "comptia-net-en": {
+   "slug": "comptia-net-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/comptia-net-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "boki3-jp": {
+   "slug": "boki3-jp",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/boki3-jp.html",
+   "price": "¥490",
    "in_store": true
   }
  }

@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 300종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 302종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 300종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 302종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 300종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 302종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "300 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "302 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 300 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 302 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (300 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (302 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全300点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全302点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体300点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体302点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体300点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体302点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 300 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 302 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 300 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 302 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 300 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 302 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -32522,6 +32522,469 @@ window.STORE = {
     "big_jp": "assets/covers/tax-acct-kr-ko.webp",
     "cn": "assets/covers/tax-acct-kr-ko-card.webp",
     "big_cn": "assets/covers/tax-acct-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "comptia-net-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 CompTIA Network+ (N10-009) 완전 정복 100화면 정식 교재 (영어판) — 5개 도메인 · 12 PBQ · 핵심 60선 · 실전 100문항·해설 100 · 부록 A~G",
+    "en": "2027 CompTIA Network+ (N10-009) Complete Mastery 100-Screen Textbook (V9 · Networking Concepts · Network Implementation · Network Operations · Network Security · Network Troubleshooting · 12 PBQ Cases · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 CompTIA Network+ (N10-009) 完全攻略 100画面 正統教材（英語版）— 5ドメイン・12 PBQ・核心60選・実戦100問・解説100・付録A〜G",
+    "cn": "2027 CompTIA Network+ (N10-009) 完整攻略 100 畫面 正統教材（英文版）— 5 大領域·12 PBQ·核心 60 選·實戰 100 題·詳解 100·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 422쪽 (100화면) · 2027 CompTIA Network+ (N10-009) 100화면 정식 교재 (영어판) · CompTIA Network+ N10-009 (V9, 2024년 6월 20일 출시) · 한 시험 · 최대 90문항·90분 · 객관식＋PBQ(실기형) · 100–900 점수 · 합격선 720 · Networking Concepts 23% · Network Implementation 20% · Network Operations 19% · Network Security 14% · Network Troubleshooting 24% · OSI·TCP/IP · 19개 포트·프로토콜 · 서브넷팅·VLSM·IPv6 · 라우팅·NAT/PAT·VLAN·STP·무선·WPA3 · SNMP·syslog·DHCP·DNS·NTP·VPN·방화벽·PKI·제로 트러스트 · 12 PBQ 사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋해설 100(A01~A100) · 도표 347개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 62개 · 비교 카드 25개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 422 pages (100 screens) · 2027 CompTIA Network+ (N10-009) 100-screen textbook (English edition) · CompTIA Network+ N10-009 (V9, launched June 20, 2024) · one exam · up to 90 questions in 90 minutes · multiple-choice + PBQs · 100–900 scale · pass 720 · Networking Concepts 23% · Network Implementation 20% · Network Operations 19% · Network Security 14% · Network Troubleshooting 24% · OSI & TCP/IP · the 19 objective ports & protocols · subnetting, VLSM & IPv6 · routing, NAT/PAT, VLANs, STP, wireless, WPA3 · SNMP, syslog, DHCP, DNS, NTP, VPN, firewalls, PKI, Zero Trust · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 347 SVG figures · 82 tables · 101 saved checklists (606 items) · 62 calculation cards · 25 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 422 ページ (100 画面) · 2027 CompTIA Network+ (N10-009) 正統教材（英語版）· CompTIA Network+ N10-009（V9・2024年6月20日開始）· 1試験・最大90問・90分 · 多肢選択＋PBQ · 100〜900点・合格720 · Networking Concepts 23% · Network Implementation 20% · Network Operations 19% · Network Security 14% · Network Troubleshooting 24% · OSI・TCP/IP · 19ポート・プロトコル · サブネット・VLSM・IPv6 · ルーティング・NAT/PAT・VLAN・STP・無線・WPA3 · SNMP・syslog・DHCP・DNS・NTP・VPN・ファイアウォール・PKI・ゼロトラスト · 12 PBQ 事例 · 核心60選(C01〜C60) · 実戦100問(Q01〜Q100)＋解説100(A01〜A100) · 図解347点 · 表82点 · 保存チェックリスト101個(606項目) · 計算カード62枚 · 比較カード25枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 422 頁 (100 畫面) · 2027 CompTIA Network+ (N10-009) 正統教材（英文版）· CompTIA Network+ N10-009（V9・2024 年 6 月 20 日推出）· 單一考試・最多 90 題・90 分鐘 · 選擇題＋PBQ · 100–900 分・合格 720 · Networking Concepts 23% · Network Implementation 20% · Network Operations 19% · Network Security 14% · Network Troubleshooting 24% · OSI·TCP/IP · 19 個埠與協定 · 子網路·VLSM·IPv6 · 路由·NAT/PAT·VLAN·STP·無線·WPA3 · SNMP·syslog·DHCP·DNS·NTP·VPN·防火牆·PKI·零信任 · 12 個 PBQ 案例 · 核心 60 選(C01~C60) · 實戰 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "CompTIA Network+는 N10-009(V9) 한 시험으로, 최대 90문항·90분(객관식＋PBQ), 100–900 점수에서 720이 합격선 — 도표 347개와 12 PBQ 사례, 실전 100문항·해설 100으로 5개 도메인을 100화면에 정리한 정식 교재.",
+    "en": "CompTIA Network+ is one exam, N10-009 (V9) — up to 90 questions in 90 minutes, multiple-choice plus PBQs, scored 100–900 with 720 to pass — a 100-screen textbook with 347 figures, 12 PBQ cases and 100 practice questions with 100 rationales across the five domains.",
+    "jp": "CompTIA Network+ は N10-009（V9）の1試験、最大90問・90分（多肢選択＋PBQ）、100〜900点で合格720 — 図解347点、12 PBQ 事例、実戦100問・解説100で5ドメインを100画面に整理した正統教材。",
+    "cn": "CompTIA Network+ 為 N10-009（V9）單一考試：最多 90 題・90 分鐘（選擇題＋PBQ），100–900 分、合格 720 — 以圖解 347 張、12 個 PBQ 案例與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 422쪽 (100화면) — 도표 347개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 62개 · 비교 카드 25개 · 핵심 카드 100장 · 전체 목차 100링크 · 12 PBQ 사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)·해설 100(A01~A100) · 부록 A~G",
+     "PART 1 Networking Concepts(p5~p18, 23%) · PART 2 Network Implementation(p19~p29, 20%) · PART 3 Network Operations(p30~p39, 19%)",
+     "PART 4 Network Security(p40~p47, 14%) · PART 5 Network Troubleshooting(p48~p60, 24%) · PART 6 PBQ Lab 12 Cases(p61~p63)",
+     "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
+     "웹 리더 — korenart.kr/read/comptia-net-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 422 pages (100 screens) — 347 SVG figures · 82 tables · 101 saved checklists (606 items) · 62 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Networking Concepts (p5–p18, 23%) · PART 2 Network Implementation (p19–p29, 20%) · PART 3 Network Operations (p30–p39, 19%)",
+     "PART 4 Network Security (p40–p47, 14%) · PART 5 Network Troubleshooting (p48–p60, 24%) · PART 6 PBQ Lab — 12 Cases (p61–p63)",
+     "PART 7 60 Must-Knows (C01–C60, p64–p73) · PART 8 Practice Exam 100 Questions (Q01–Q100, p74–p83) · PART 9 Detailed Rationales (A01–A100, p84–p88) · Appendices A–G + Numbers Wall + Final Review (p89–p99)",
+     "Web reader — korenart.kr/read/comptia-net-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 422 ページ (100 画面) — 図解 347 点 · 表 82 点 · 保存チェックリスト 101 個(606 項目) · 計算カード 62 枚 · 比較カード 25 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 12 PBQ 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 Networking Concepts（p5〜p18, 23%）· PART 2 Network Implementation（p19〜p29, 20%）· PART 3 Network Operations（p30〜p39, 19%）",
+     "PART 4 Network Security（p40〜p47, 14%）· PART 5 Network Troubleshooting（p48〜p60, 24%）· PART 6 PBQ Lab 12 事例（p61〜p63）",
+     "PART 7 核心 60 選（C01〜C60, p64〜p73）· PART 8 実戦 100 問（Q01〜Q100, p74〜p83）· PART 9 解説 100（A01〜A100, p84〜p88）· 付録 A〜G + Numbers Wall + Final Review（p89〜p99）",
+     "ウェブリーダー — korenart.kr/read/comptia-net-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 422 頁 (100 畫面) — 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 核心卡 100 張 · 完整目錄 100 連結 · 12 個 PBQ 案例 · 核心 60 選(C01~C60) · 實戰 100 題·詳解 100 · 附錄 A~G",
+     "PART 1 Networking Concepts（p5~p18, 23%）· PART 2 Network Implementation（p19~p29, 20%）· PART 3 Network Operations（p30~p39, 19%）",
+     "PART 4 Network Security（p40~p47, 14%）· PART 5 Network Troubleshooting（p48~p60, 24%）· PART 6 PBQ Lab 12 案例（p61~p63）",
+     "PART 7 核心 60 選（C01~C60, p64~p73）· PART 8 實戰 100 題（Q01~Q100, p74~p83）· PART 9 詳解 100（A01~A100, p84~p88）· 附錄 A~G + Numbers Wall + Final Review（p89~p99）",
+     "網頁閱讀器 — korenart.kr/read/comptia-net-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 422,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 422쪽)",
+    "en": "Web reader, 100 screens (approx. 422 pages)",
+    "jp": "ウェブリーダー100画面（約422ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 422 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "CompTIA Network+",
+     "N10-009",
+     "네트워크+",
+     "CompTIA",
+     "서브넷팅",
+     "VLSM",
+     "IPv6",
+     "OSI 7계층",
+     "TCP/IP"
+    ],
+    "en": [
+     "CompTIA Network+",
+     "N10-009",
+     "CompTIA Network+ N10-009",
+     "Network+ V9",
+     "CompTIA Network+ textbook",
+     "CompTIA Network+ practice exam",
+     "networking concepts",
+     "network troubleshooting",
+     "subnetting",
+     "PBQ"
+    ],
+    "jp": [
+     "CompTIA Network+",
+     "N10-009",
+     "ネットワーク+",
+     "CompTIA",
+     "サブネット",
+     "VLSM",
+     "IPv6"
+    ],
+    "cn": [
+     "CompTIA Network+",
+     "N10-009",
+     "網路+",
+     "CompTIA",
+     "子網路",
+     "VLSM",
+     "IPv6"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 CompTIA Network+ N10-009(V9)의 5개 도메인 전부를 100화면에 담고, PART 1~9 · 도표 347개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 62개 · 비교 카드 25개 · 핵심 카드 100장 · PBQ 12사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All five domains of the 2027 CompTIA Network+ N10-009 (V9) exam in 100 screens: Parts 1–9, 347 SVG figures, 82 tables, 101 saved checklists (606 items), 62 calculation cards, 25 comparison cards, 100 key cards, 12 PBQ cases, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 CompTIA Network+ N10-009（V9）の5ドメインすべてを100画面に。PART 1〜9、図解347点、表82点、保存チェックリスト101個（606項目）、計算カード62枚、比較カード25枚、要点カード100枚、12 PBQ 事例、核心60選、実戦100問・解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 CompTIA Network+ N10-009（V9）的 5 大領域完整收錄於 100 畫面：PART 1〜9、圖解 347 張、表 82 個、儲存型檢核表 101 個（606 項）、計算卡 62 張、比較卡 25 張、核心卡 100 張、12 個 PBQ 案例、核心 60 選、實戰 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 CompTIA Network+ N10-009(V9)를 준비하며 5개 도메인, 19개 포트·프로토콜, 서브넷팅·VLSM·IPv6, 라우팅·스위칭·무선·보안·트러블슈팅, 12 PBQ 사례를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 CompTIA Network+ N10-009 (V9) exam who want all five domains, the 19 objective ports and protocols, subnetting, routing, wireless, security and troubleshooting, 12 PBQ cases, 60 must-knows and 100 practice questions with 100 rationales in one 100-screen volume.",
+    "jp": "2027 年 CompTIA Network+ N10-009（V9）に向けて、5ドメイン、19ポート・プロトコル、サブネット・VLSM・IPv6、ルーティング・スイッチング・無線・セキュリティ・トラブルシューティング、12 PBQ 事例を一冊で整理したい受験生。",
+    "cn": "準備 2027 年 CompTIA Network+ N10-009（V9），想以一冊整理 5 大領域、19 個埠與協定、子網路·VLSM·IPv6、路由·交換·無線·安全·疑難排解與 12 個 PBQ 案例，並以核心 60 選、實戰 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "CompTIA Network+ 2027",
+     "약 422쪽 (100화면)",
+     "도표 347개",
+     "12 PBQ",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "CompTIA Network+ 2027",
+     "Approx. 422 pages (100 screens)",
+     "347 SVG figures",
+     "12 PBQ cases",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "CompTIA Network+ 2027",
+     "約 422 ページ (100 画面)",
+     "図解 347 点",
+     "12 PBQ",
+     "核心 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "CompTIA Network+ 2027",
+     "約 422 頁 (100 畫面)",
+     "圖解 347 張",
+     "12 個 PBQ",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 CompTIA Network+ (N10-009) 완전 정복 100화면 정식 교재（영어판）| 도표 347개 · 12 PBQ · 핵심 60선 · 실전 100문항",
+    "en": "2027 CompTIA Network+ (N10-009) Complete Mastery 100-Screen Textbook (V9 · Networking Concepts · Network Implementation · Network Operations · Network Security · Network Troubleshooting · 12 PBQ Cases · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 CompTIA Network+ (N10-009) 完全攻略 100画面 正統教材（英語版）| 図解 347点 · 12 PBQ · 実戦 100問",
+    "cn": "2027 CompTIA Network+ (N10-009) 完整攻略 100 畫面 正統教材（英文版）| 圖解 347 張 · 12 個 PBQ · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 422쪽 (100 화면) · CompTIA Network+ N10-009 (V9) · 한 시험·최대 90문항·90분·객관식＋PBQ · 100–900 점수·합격 720 · Networking Concepts 23%·Network Implementation 20%·Network Operations 19%·Network Security 14%·Network Troubleshooting 24% · OSI·TCP/IP·19포트·서브넷팅·VLSM·IPv6·라우팅·VLAN·STP·무선·WPA3·SNMP·DHCP·DNS·NTP·VPN·방화벽·PKI·제로 트러스트 · 12 PBQ 사례 · 핵심 60선(C01~C60) · 실전 100문항＋해설 100 · 도표 347개 · 표 82개 · 저장형 체크리스트 101개(606항목) · 계산 카드 62개 · 비교 카드 25개 · 부록 A~G · US$4.99.",
+    "en": "Approx. 422 pages (100 screens) · CompTIA Network+ N10-009 (V9) · one exam · up to 90 questions in 90 minutes · multiple-choice + PBQs · 100–900 scale · pass 720 · Networking Concepts 23% · Network Implementation 20% · Network Operations 19% · Network Security 14% · Network Troubleshooting 24% · OSI & TCP/IP · 19 ports & protocols · subnetting · VLSM · IPv6 · routing · VLAN · STP · wireless · WPA3 · SNMP · DHCP · DNS · NTP · VPN · firewalls · PKI · Zero Trust · 12 PBQ cases · 60 must-knows · 100 practice questions with 100 rationales · 347 figures · 82 tables · 101 saved checklists (606 items) · 62 calculation cards · 25 comparison cards · Appendices A–G · US$4.99.",
+    "jp": "約 422 ページ (100 画面) · CompTIA Network+ N10-009（V9）· 1試験・最大90問・90分・多肢選択＋PBQ · 100〜900点・合格720 · Networking Concepts 23%・Network Implementation 20%・Network Operations 19%・Network Security 14%・Network Troubleshooting 24% · OSI・TCP/IP・19ポート・サブネット・VLSM・IPv6・ルーティング・VLAN・STP・無線・WPA3・SNMP・DHCP・DNS・NTP・VPN・ファイアウォール・PKI・ゼロトラスト · 12 PBQ 事例 · 核心60選 · 実戦100問＋解説100 · 図解347点 · 表82点 · 保存チェックリスト101個(606項目) · 計算カード62枚 · 比較カード25枚 · 付録A〜G · US$4.99.",
+    "cn": "約 422 頁 (100 畫面) · CompTIA Network+ N10-009（V9）· 單一考試·最多 90 題·90 分鐘·選擇題＋PBQ · 100–900 分·合格 720 · Networking Concepts 23%·Network Implementation 20%·Network Operations 19%·Network Security 14%·Network Troubleshooting 24% · OSI·TCP/IP·19 埠·子網路·VLSM·IPv6·路由·VLAN·STP·無線·WPA3·SNMP·DHCP·DNS·NTP·VPN·防火牆·PKI·零信任 · 12 個 PBQ 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/comptia-net-en-en-card.webp",
+    "big_kr": "assets/covers/comptia-net-en-en.webp",
+    "en": "assets/covers/comptia-net-en-en-card.webp",
+    "big_en": "assets/covers/comptia-net-en-en.webp",
+    "jp": "assets/covers/comptia-net-en-en-card.webp",
+    "big_jp": "assets/covers/comptia-net-en-en.webp",
+    "cn": "assets/covers/comptia-net-en-en-card.webp",
+    "big_cn": "assets/covers/comptia-net-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "boki3-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 일본 日商簿記3級 100화면 완전공략 정식 교재 (일본어판) — 상업부기 · 제1문 분개45점·제2문 보조장부20점·제3문 결산35점 · 직전 핵심 60선 · 실전 모의 100문항·상세 해설 100 · 부록 A~G",
+    "en": "2027 Japan Nissho Boki (Bookkeeping) Grade 3 Complete Mastery 100-Screen Textbook (Japanese edition) — Bookkeeping Basics · Cash & Deposits · Merchandise Sales · Notes & Electronic Receivables · Fixed Assets · Trial Balance & Closing Entries · 60 Must-Knows · 100 Practice Questions + 100 Rationales · Appendices A–G",
+    "jp": "日商簿記3級 100画面完全攻略 正統教材（簿記の基礎・5要素・仕訳ルール・現金預金・商品売買・手形・電子記録債権・その他の債権債務・固定資産・租税公課・株式・剰余金・試算表・8大決算整理・精算表・損益計算書・貸借対照表・帳簿締切・第1問仕訳45点・第2問補助簿20点・第3問決算35点・直前核心60選・実戦模擬100問）",
+    "cn": "日商簿記3級（日本簿記三級）100 畫面完全攻略 正統教材（日文版）— 簿記基礎·現金存款·商品買賣·票據與電子記錄債權·固定資產·試算表與決算整理·損益表·資產負債表·考前核心 60 選·實戰模擬 100 題＋詳解 100·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 152쪽 (100 화면) · 日商簿記3級 100화면 완전공략 정식 교재 (일본어판) · 일본상공회의소 상업부기 1과목 · 60분·100점 만점·70점 이상 합격 · 제1문 분개45점·제2문 보조장부/계정기입20점·제3문 결산35점(2027년 4월~ 45·25·30) · CBT 수시·통일시험 연 3회 · 응시료 3,300엔(세금 포함) · 2027년도 개정(종이 어음·수표 삭제, 매출원가대위법·유형자산 제각·폐기·정률법 추가) · 부기 기초·5요소·분개 룰 · 현금·예금·상품매매 · 어음·전자기록채권·기타 채권채무 · 고정자산·조세공과·주식·잉여금 · 시산표·8대 결산정리·정산표·재무제표 · 실전 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 303개 · 표 100개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 48개 · 비교 카드 28개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 152 pages (100 screens) · 日商簿記3級 (Nissho Boki Grade 3) 100-screen textbook (Japanese edition) · Japan Chamber of Commerce and Industry, Commercial Bookkeeping (one subject) · 60 minutes · 100 points · pass 70 · Q1 Journal entries 45 · Q2 Subsidiary books 20 · Q3 Closing 35 (from April 2027: 45/25/30) · CBT on demand, unified exam 3 times a year · fee ¥3,300 · 2027 revisions (paper notes and cheques removed; sales-cost-at-sale method, retirement of fixed assets and declining-balance method added) · bookkeeping basics · five elements · cash and deposits · merchandise sales · notes and electronic receivables · fixed assets · taxes · shares and retained earnings · trial balance · eight closing adjustments · worksheet · financial statements · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 100 tables · 100 saved checklists (511 items) · 48 calculation cards · 28 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 152 ページ (100 画面) · 日商簿記3級 100画面完全攻略 正統教材（日本語版）· 日本商工会議所 商業簿記1科目 · 60分・100点満点・70点以上合格 · 第1問 仕訳45点・第2問 補助簿/勘定記入20点・第3問 決算35点（2027年4月〜 45・25・30）· CBT随時・統一試験年3回 · 受験料 3,300円（税込）· 2027年度改定（紙の手形・小切手の削除、売上原価対立法・固定資産の除却廃棄・定率法の追加）· 簿記の基礎・5要素・仕訳ルール · 現金・預金・商品売買 · 手形・電子記録債権・その他の債権債務 · 固定資産・租税公課・株式・剰余金 · 試算表・8大決算整理・8桁精算表・財務諸表 · 実戦パターン · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解 303点 · 表 100点 · 保存チェックリスト 100箱（511項目）· 計算カード 48枚 · 比較カード 28枚 · 要点カード 100枚 · 付録 A〜G",
+    "cn": "約 152 頁 (100 畫面) · 日商簿記3級（日本簿記三級）100 畫面完全攻略 正統教材（日文版）· 日本商工會議所 商業簿記 1 科 · 60 分鐘·100 分·70 分以上合格 · 第1問 分錄 45 分·第2問 補助簿/科目記入 20 分·第3問 決算 35 分（2027 年 4 月起 45·25·30）· CBT 隨時·統一年 3 次 · 報名費 3,300 日圓（含稅）· 2027 年度改定（刪除紙本票據與支票、新增銷售成本對立法·固定資產除卻廢棄·定率法）· 簿記基礎·5 要素·分錄規則 · 現金存款·商品買賣 · 票據·電子記錄債權·其他債權債務 · 固定資產·租稅公課·股票·保留盈餘 · 試算表·8 大決算整理·精算表·財務報表 · 實戰題型 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒（511 項）· 計算卡 48 張 · 比較卡 28 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "日商簿記3級는 일본상공회의소가 시행하는 상업부기 1과목 시험으로 60분·100점 만점·70점 이상 합격, 제1문 분개45점·제2문 보조장부20점·제3문 결산35점 — 도표 303개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Nissho Boki Grade 3 is a single Commercial Bookkeeping exam by the Japan Chamber of Commerce and Industry: 60 minutes, 100 points, pass 70 — Q1 journal entries 45, Q2 subsidiary books 20, Q3 closing 35. A 100-screen textbook with 303 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "日商簿記3級は日本商工会議所の商業簿記1科目・60分・100点満点・70点以上合格。第1問 仕訳45点・第2問 補助簿20点・第3問 決算35点 — 図解303点、直前核心60選、実戦模擬100問・詳細解説100を100画面に整理した正統教材。",
+    "cn": "日商簿記3級為日本商工會議所商業簿記單一科目考試：60 分鐘、100 分、70 分以上合格，第1問分錄 45 分·第2問補助簿 20 分·第3問決算 35 分 — 以圖解 303 張、考前核心 60 選、實戰模擬 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 152쪽 (100 화면) — 도표 303개 · 표 100개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 48개 · 비교 카드 28개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "제1장 부기의 기초·5요소·분개 룰(p5~p15) · 제2장 현금·예금·상품매매(p16~p27) · 제3장 어음·전자기록채권·기타 채권채무(p28~p40)",
+     "제4장 고정자산·조세공과·주식·잉여금(p41~p51) · 제5장 시산표·8대 결산정리·8자리 정산표·재무제표(p52~p63) · 제6장 실전 패턴(p64~p68)",
+     "직전 핵심 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
+     "웹 리더 — korenart.kr/read/boki3-jp · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 152 pages (100 screens) — 303 SVG figures · 100 tables · 100 saved checklists (511 items) · 48 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Ch.1 Bookkeeping basics, five elements & journal rules (p5–p15) · Ch.2 Cash, deposits & merchandise sales (p16–p27) · Ch.3 Notes, electronic receivables & other receivables and payables (p28–p40)",
+     "Ch.4 Fixed assets, taxes, shares & retained earnings (p41–p51) · Ch.5 Trial balance, eight closing adjustments, worksheet & financial statements (p52–p63) · Ch.6 Exam patterns (p64–p68)",
+     "60 Must-Knows (C01–C60, p69–p78) · 100 Practice Questions (Q01–Q100, p79–p88) · 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/boki3-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 152 ページ (100 画面) — 図解 303 点 · 表 100 点 · 保存チェックリスト 100 箱（511 項目）· 計算カード 48 枚 · 比較カード 28 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)·詳細解説100(A01〜A100) · 付録 A〜G",
+     "第1章 簿記の基礎・5要素・仕訳ルール（p5〜p15）· 第2章 現金・預金・商品売買（p16〜p27）· 第3章 手形・電子記録債権・その他の債権債務（p28〜p40）",
+     "第4章 固定資産・租税公課・株式・剰余金（p41〜p51）· 第5章 試算表・8大決算整理・8桁精算表・財務諸表（p52〜p63）· 第6章 実戦パターン（p64〜p68）",
+     "直前核心60選（C01〜C60, p69〜p78）· 実戦模擬100問（Q01〜Q100, p79〜p88）· 詳細解説100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p98）· 総復習（p99）",
+     "ウェブリーダー — korenart.kr/read/boki3-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 152 頁 (100 畫面) — 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒（511 項）· 計算卡 48 張 · 比較卡 28 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳解 100(A01~A100) · 附錄 A~G",
+     "第1章 簿記基礎·5 要素·分錄規則（p5~p15）· 第2章 現金存款·商品買賣（p16~p27）· 第3章 票據·電子記錄債權·其他債權債務（p28~p40）",
+     "第4章 固定資產·租稅公課·股票·保留盈餘（p41~p51）· 第5章 試算表·8 大決算整理·8 欄精算表·財務報表（p52~p63）· 第6章 實戰題型（p64~p68）",
+     "考前核心 60 選（C01~C60, p69~p78）· 實戰模擬 100 題（Q01~Q100, p79~p88）· 詳解 100（A01~A100, p89~p93）· 附錄 A~G（p94~p98）· 總複習（p99）",
+     "網頁閱讀器 — korenart.kr/read/boki3-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "¥490",
+    "en": "¥490",
+    "jp": "¥490",
+    "cn": "¥490"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 152,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 152쪽)",
+    "en": "Web reader, 100 screens (approx. 152 pages)",
+    "jp": "ウェブリーダー100画面（約152ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 152 頁）"
+   },
+   "list_price": {
+    "kr": "¥1,980",
+    "en": "¥1,980",
+    "jp": "¥1,980",
+    "cn": "¥1,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "日商簿記3級",
+     "일본 부기 3급",
+     "상업부기",
+     "분개",
+     "시산표",
+     "정산표",
+     "8대 결산정리",
+     "감가상각"
+    ],
+    "en": [
+     "Nissho Boki Grade 3",
+     "Japanese bookkeeping exam",
+     "Boki 3",
+     "Japan Chamber of Commerce bookkeeping",
+     "journal entries",
+     "trial balance",
+     "closing entries"
+    ],
+    "jp": [
+     "日商簿記3級",
+     "簿記3級",
+     "商業簿記",
+     "日本商工会議所",
+     "仕訳",
+     "試算表",
+     "精算表",
+     "決算整理",
+     "損益計算書",
+     "貸借対照表"
+    ],
+    "cn": [
+     "日商簿記3級",
+     "日本簿記三級",
+     "商業簿記",
+     "分錄",
+     "試算表",
+     "精算表",
+     "決算整理"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "日商簿記3級 상업부기 1과목 전 범위를 100화면에 담고, 제1~6장 · 도표 303개 · 표 100개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 48개 · 비교 카드 28개 · 핵심 카드 100장 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The whole 日商簿記3級 Commercial Bookkeeping syllabus in 100 screens: Chapters 1–6, 303 SVG figures, 100 tables, 100 saved checklists (511 items), 48 calculation cards, 28 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "日商簿記3級（商業簿記）の全範囲を100画面に。第1〜6章、図解303点、表100点、保存チェックリスト100箱（511項目）、計算カード48枚、比較カード28枚、要点カード100枚、直前核心60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 日商簿記3級（商業簿記）全部範圍收錄於 100 畫面：第 1〜6 章、圖解 303 張、表 100 個、儲存型檢核表 100 盒（511 項）、計算卡 48 張、比較卡 28 張、核心卡 100 張、考前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 日商簿記3級를 준비하며 부기 기초·현금예금·상품매매·어음·기타 채권채무·고정자산·시산표·8대 결산정리·재무제표와 제1~3문 실전 패턴을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 日商簿記3級 (Nissho Boki Grade 3) exam who want bookkeeping basics, cash and deposits, merchandise sales, notes and receivables, fixed assets, the trial balance, eight closing adjustments and financial statements, plus the three exam questions, in one volume.",
+    "jp": "2027年の日商簿記3級に向けて、簿記の基礎・現金預金・商品売買・手形・債権債務・固定資産・試算表・8大決算整理・財務諸表と第1〜3問の実戦パターンを一冊で整理し、直前核心60選・実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年 日商簿記3級，想以一冊整理簿記基礎·現金存款·商品買賣·票據·債權債務·固定資產·試算表·8 大決算整理·財務報表與第 1〜3 題實戰題型，並以考前核心 60 選、實戰模擬 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "日商簿記3級 2027",
+     "약 152쪽 (100 화면)",
+     "도표 303개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Nissho Boki Grade 3 2027",
+     "Approx. 152 pages (100 screens)",
+     "303 figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "日商簿記3級 2027",
+     "約 152 ページ (100 画面)",
+     "図解 303 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "日商簿記3級 2027",
+     "約 152 頁 (100 畫面)",
+     "圖解 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 일본 日商簿記3級 100화면 완전공략 정식 교재（일본어판）| 도표 303개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Japan Nissho Boki (Bookkeeping) Grade 3 Complete Mastery 100-Screen Textbook (Japanese edition) | 303 figures · 60 must-knows · 100 practice questions",
+    "jp": "日商簿記3級 100画面完全攻略 正統教材 | 100画面 · 図解 303点 · 直前核心60選 · 実戦模擬100問",
+    "cn": "日商簿記3級 100 畫面完全攻略 正統教材（日文版）| 圖解 303 張 · 考前核心 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 152쪽 (100 畫面) · 일본 日商簿記3級 · 상업부기 1과목 · 60분·100점 만점·70점 이상 합격 · 제1문 분개45점·제2문 보조장부20점·제3문 결산35점(2027년 4월~ 45·25·30) · CBT 수시·통일시험 연 3회 · 응시료 3,300엔 · 부기 기초·5요소·현금예금·상품매매·어음·전자기록채권·고정자산·조세공과·주식·시산표·8대 결산정리·정산표·재무제표 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 100개 · 저장형 체크리스트 100박스(511항목) · 계산 카드 48개 · 비교 카드 28개 · 부록 A~G · ¥490.",
+    "en": "Approx. 152 pages (100 screens) · Nissho Boki Grade 3 · Commercial Bookkeeping, one subject · 60 minutes · 100 points · pass 70 · Q1 journal entries 45 · Q2 subsidiary books 20 · Q3 closing 35 (45/25/30 from April 2027) · CBT on demand, unified exam 3 times a year · ¥3,300 fee · bookkeeping basics · five elements · cash and deposits · merchandise sales · notes and electronic receivables · fixed assets · taxes · shares · trial balance · eight closing adjustments · worksheet · financial statements · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 100 tables · 100 saved checklists (511 items) · 48 calculation cards · 28 comparison cards · Appendices A–G · ¥490.",
+    "jp": "約 152 ページ (100 画面) · 日商簿記3級 · 商業簿記1科目 · 60分・100点満点・70点以上合格 · 第1問 仕訳45点・第2問 補助簿/勘定記入20点・第3問 決算35点（2027年4月〜 45・25・30）· CBT随時・統一試験年3回 · 受験料3,300円 · 簿記の基礎・5要素・現金預金・商品売買・手形・電子記録債権・固定資産・租税公課・株式・試算表・8大決算整理・精算表・財務諸表 · 直前核心60選 · 実戦模擬100問＋詳細解説100 · 図解303点 · 表100点 · 保存チェックリスト100箱(511項目) · 計算カード48枚 · 比較カード28枚 · 付録A〜G · ¥490.",
+    "cn": "約 152 頁 (100 畫面) · 日商簿記3級 · 商業簿記 1 科 · 60 分鐘·100 分·70 分以上合格 · 第1問分錄 45 分·第2問補助簿 20 分·第3問決算 35 分（2027 年 4 月起 45·25·30）· CBT 隨時·統一年 3 次 · 報名費 3,300 日圓 · 簿記基礎·5 要素·現金存款·商品買賣·票據·電子記錄債權·固定資產·租稅公課·股票·試算表·8 大決算整理·精算表·財務報表 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 48 張 · 比較卡 28 張 · 附錄 A~G · ¥490."
+   },
+   "cover": {
+    "kr": "assets/covers/boki3-jp-ja-card.webp",
+    "big_kr": "assets/covers/boki3-jp-ja.webp",
+    "en": "assets/covers/boki3-jp-ja-card.webp",
+    "big_en": "assets/covers/boki3-jp-ja.webp",
+    "jp": "assets/covers/boki3-jp-ja-card.webp",
+    "big_jp": "assets/covers/boki3-jp-ja.webp",
+    "cn": "assets/covers/boki3-jp-ja-card.webp",
+    "big_cn": "assets/covers/boki3-jp-ja.webp"
    },
    "previews": {
     "kr": [],
