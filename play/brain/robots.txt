@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://korenart.kr/play/brain/sitemap.xml

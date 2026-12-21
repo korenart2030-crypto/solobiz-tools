@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KORENART</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf6ee;color:#12332c;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+  nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px}
+  a{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:52px;padding:0 18px;border-radius:14px;background:#0e4a3f;color:#fff;text-decoration:none;font-weight:900;font-size:17px;letter-spacing:.08em}
+  a:hover{background:#157a63}
+</style>
+</head>
+<body>
+<nav aria-label="language">
+  <a href="./ko/" hreflang="ko">KO</a>
+  <a href="./en/" hreflang="en">EN</a>
+  <a href="./ja/" hreflang="ja">JA</a>
+  <a href="./zh/" hreflang="zh-Hant">ZH</a>
+  <a href="./de/" hreflang="de">DE</a>
+  <a href="./fr/" hreflang="fr">FR</a>
+  <a href="./es/" hreflang="es">ES</a>
+</nav>
+<script>
+(function(){
+  var V={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1};
+  function n(v){if(!v)return'';v=String(v).toLowerCase().replace('_','-');
+    if(V[v])return v;
+    if(/^(kr|ko)/.test(v))return'ko';
+    if(/^(jp|ja)/.test(v))return'ja';
+    if(/^(tw|hk|mo|zh-tw|zh-hk|zh-hant|zh-mo)/.test(v)||v==='zh')return'zh';
+    if(/^en/.test(v))return'en'; if(/^de/.test(v))return'de';
+    if(/^fr/.test(v))return'fr'; if(/^es/.test(v))return'es';
+    return'';
+  }
+  var l=n(navigator.language)||n((navigator.languages||[])[0])||'en';
+  location.replace('./'+l+'/');
+})();
+</script>
+</body>
+</html>

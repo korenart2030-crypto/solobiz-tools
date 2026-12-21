@@ -1,0 +1,30 @@
+{
+  "name": "gameok.net Spielplatz — Kostenlose Spiele & Rätsel",
+  "short_name": "Spielplatz",
+  "lang": "de",
+  "start_url": "./?app=store",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#10322B",
+  "theme_color": "#10322B",
+  "description": "100 % kostenlos ohne Anmeldung spielen: Klondike-Solitär, Schach, Dame, Backgammon, Reversi, Vier gewinnt, Sudoku, Minesweeper, 2048, Blockrätsel, Worträtsel und Kreuzworträtsel – dazu jeden Tag eine neue Frage des Tages. Leichte Stufen ab Stufe 1, direkt im Browser.",
+  "icons": [
+    {
+      "src": "../shared/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../shared/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../shared/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

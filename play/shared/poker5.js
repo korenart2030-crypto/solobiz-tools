@@ -155,6 +155,7 @@
       }
       function doDraw() {
         if (phase !== 'pick' || over) return;
+        if (KP.sfx) KP.sfx.play('chip');
         phase = 'show'; paint();
         var idxs = Object.keys(sel).map(Number);
         idxs.forEach(function (i) { myHand[i] = drawCard(); });
@@ -166,6 +167,7 @@
       }
       function doStand() {
         if (phase !== 'pick' || over) return;
+        if (KP.sfx) KP.sfx.play('chip');
         phase = 'show'; paint();
         // 상대는 그대로 두거나 약한 경우 교환
         if (cfg.lv >= 4 && Math.random() < 0.5) {

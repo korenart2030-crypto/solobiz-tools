@@ -1,69 +1,46 @@
 <!DOCTYPE html>
-<html translate="no">
+<html lang="ko" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" content="notranslate">
-<meta name="kn-country" content="">
-<title>gameok.net — 무료 게임·퍼즐 놀이터 · Free Games · 無料ゲーム · 免費遊戲</title>
-<meta name="description" content="gameok.net — 한국·영어·일본·대만 4개국 무료 게임 놀이터. 맞고·고스톱·장기·바둑·윷놀이·체스·솔리테어·花札·麻雀·台灣麻將.">
-<link rel="alternate" hreflang="ko" href="./ko/"><link rel="alternate" hreflang="en" href="./en/"><link rel="alternate" hreflang="ja" href="./ja/"><link rel="alternate" hreflang="zh" href="./zh/"><link rel="alternate" hreflang="x-default" href="./en/">
-<style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang TC","Segoe UI",Roboto,sans-serif;
-  background:linear-gradient(165deg,#12303B 0%,#102E30 52%,#0F3B35 100%);color:#F5EFE0;text-align:center;padding:24px 16px;box-sizing:border-box}
-h1{font-size:clamp(26px,7vw,40px);margin:0;font-weight:900;letter-spacing:-.02em}
-p{margin:0;color:#C6D2CC;font-size:14px}
-.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}
-.langs a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border-radius:999px;
-  background:rgba(255,255,255,.06);color:#F3E7C6;font-weight:800;text-decoration:none;font-size:15px;border:1px solid rgba(215,181,110,.65)}
-.langs a:hover{filter:brightness(1.06)}
-</style>
-<script>
-(function(){
-  var V={ko:1,en:1,ja:1,zh:1};
-  function n(v){if(!v)return'';v=String(v).toLowerCase().replace('_','-');if(V[v])return v;if(/^(kr|ko)/.test(v))return'ko';if(/^(jp|ja)/.test(v))return'ja';if(/^(tw|hk|mo|zh-tw|zh-hk|zh-hant|zh-mo)/.test(v)||v==='zh')return'zh';if(/^en/.test(v))return'en';return'';}
-  var q;try{q=new URLSearchParams(location.search);}catch(e){q=null;}
-  function gp(k){try{return(q&&q.get(k))||'';}catch(e){return'';}}
-  var p=n(gp('lang')),t='',src='';
-  if(p){t=p;src='url';}
-  else{
-    var s='';try{s=localStorage.getItem('knplay_lang_v1')||'';}catch(e){}
-    var isApp=(gp('app')==='store');
-    if(V[s]&&!isApp){t=s;src='stored';}
-    else{
-      var ls=[];try{if(navigator.languages)ls=Array.prototype.slice.call(navigator.languages);}catch(e){}try{if(navigator.language)ls.push(navigator.language);}catch(e){}
-      for(var i=0;i<ls.length;i++){var x=String(ls[i]||'').toLowerCase().replace('_','-');
-        if(/^ko(\b|-)/.test(x)){t='ko';break;}if(/^ja(\b|-)/.test(x)){t='ja';break;}
-        if(/^zh-(tw|hk|mo|hant)(\b|-)/.test(x)||x==='zh'){t='zh';break;}if(/^en(\b|-)/.test(x)){t='en';break;}}
-      if(!t){
-        var cc=(gp('cc')||window.KN_COUNTRY||'').toUpperCase();
-        if(!cc){try{var m=document.querySelector('meta[name="kn-country"]');if(m&&m.content)cc=m.content.toUpperCase();}catch(e){}}
-        if(!cc){try{var mm=(document.cookie||'').match(/(?:^|;\s*)(?:cf-ipcountry|kn_country)=([A-Za-z]{2})/);if(mm)cc=mm[1].toUpperCase();}catch(e){}}
-        if(cc){t=(cc==='KR')?'ko':(cc==='JP')?'ja':((cc==='TW'||cc==='HK'||cc==='MO')?'zh':'en');}
-        else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-          t=/Seoul|Pyongyang/.test(tz)?'ko':/Tokyo/.test(tz)?'ja':/Taipei|Hong_Kong|Macau/.test(tz)?'zh':'en';}
-      }
+<script>(function(){var V={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1},cur="root";
+function n(v){if(!v)return'';v=String(v).toLowerCase().replace('_','-');if(V[v])return v;if(/^(kr|ko)/.test(v))return'ko';if(/^(jp|ja)/.test(v))return'ja';if(/^(tw|hk|mo|zh-tw|zh-hk|zh-hant|zh-mo)/.test(v)||v==='zh')return'zh';if(/^en/.test(v))return'en';if(/^de/.test(v))return'de';if(/^fr/.test(v))return'fr';if(/^es/.test(v))return'es';return'';}
+var q;try{q=new URLSearchParams(location.search);}catch(e){q=null;}
+function gp(k){try{return(q&&q.get(k))||'';}catch(e){return'';}}
+var p=n(gp('lang')),t='',src='';
+if(p){t=p;src='url';}else{
+  var s='';try{s=localStorage.getItem('knplay_lang_v1')||'';}catch(e){}
+  var isApp=/[?&]app=store(&|$)/.test(location.search);
+  if(V[s]&&!isApp){t=s;src='stored';}else{
+    var ls=[];try{if(navigator.languages)ls=Array.prototype.slice.call(navigator.languages);}catch(e){}try{if(navigator.language)ls.push(navigator.language);}catch(e){}
+    for(var i=0;i<ls.length;i++){var x=String(ls[i]||'').toLowerCase().replace('_','-');
+      if(/^ko(\b|-)/.test(x)){t='ko';break;}if(/^ja(\b|-)/.test(x)){t='ja';break;}
+      if(/^zh-(tw|hk|mo|hant)(\b|-)/.test(x)||x==='zh'){t='zh';break;}
+      if(/^de(\b|-)/.test(x)){t='de';break;}if(/^fr(\b|-)/.test(x)){t='fr';break;}if(/^es(\b|-)/.test(x)){t='es';break;}
+      if(/^en(\b|-)/.test(x)){t='en';break;}}
+    if(!t){
+      var cc=(gp('cc')||window.KN_COUNTRY||'').toUpperCase();
+      if(!cc){try{var m=document.querySelector('meta[name="kn-country"]');if(m&&m.content)cc=m.content.toUpperCase();}catch(e){}}
+      if(!cc){try{var mm=(document.cookie||'').match(/(?:^|;\s*)(?:cf-ipcountry|kn_country)=([A-Za-z]{2})/);if(mm)cc=mm[1].toUpperCase();}catch(e){}}
+      if(cc){t=(cc==='KR')?'ko':(cc==='JP')?'ja':((cc==='TW'||cc==='HK'||cc==='MO')?'zh':((cc==='DE'||cc==='AT'||cc==='CH'||cc==='LI')?'de':((cc==='FR'||cc==='BE'||cc==='LU'||cc==='MC')?'fr':((cc==='ES'||cc==='AD')?'es':'en'))));}
+      else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+        t=/Seoul|Pyongyang/.test(tz)?'ko':/Tokyo/.test(tz)?'ja':/Taipei|Hong_Kong|Macau/.test(tz)?'zh':/Berlin|Vienna|Zurich/.test(tz)?'de':/Paris/.test(tz)?'fr':/Madrid/.test(tz)?'es':'en';}
     }
   }
-  if(!t)t='en';
-  try{
-    var u=new URL(location.href);
-    u.pathname=u.pathname.replace(/[^\/]*$/,'')+t+'/';
-    if(src==='url')u.searchParams.set('lang',t);else u.searchParams.delete('lang');
-    location.replace(u.pathname+u.search+u.hash);
-  }catch(e){location.replace('./'+t+'/');}
-})();
-</script>
+}
+if(t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathname.replace(/[^\/]*$/,'')+t+'/';if(src==='url')u.searchParams.set('lang',t);else u.searchParams.delete('lang');location.replace(u.pathname+u.search+u.hash);}catch(e){location.replace('./'+t+'/');}}
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>GAMEOK — 100% 무료 게임·퍼즐 놀이터 / Free Games &amp; Puzzles</title>
+<meta name="description" content="GAMEOK — 100 % kostenlose Spiele &amp; Rätsel (Deutsch, Français, Español, 한국어, English, 日本語, 繁體中文): Schach, Solitär, Dame, Backgammon, Sudoku, 2048, Minesweeper, Worträtsel.">
+<link rel="canonical" href="https://korenart.kr/play/">
+<link rel="icon" href="https://korenart.kr/assets/favicon.svg">
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#10322B;color:#FFF6DD;margin:0;padding:32px 18px;text-align:center}a{color:#FFC94F;font-weight:800;margin:0 8px;line-height:2.2}</style>
+  <meta name="naver-site-verification" content="fafd95778f3e0e8d4af83a6ca1783ec9a9a29f22" />
 </head>
 <body>
-<h1>gameok.net</h1>
-<p>100% 무료 게임 놀이터 · Free games · 無料ゲーム · 免費遊戲</p>
-<div class="langs">
-  <a href="./ko/?lang=ko" lang="ko" hreflang="ko">한국어</a>
-  <a href="./en/?lang=en" lang="en" hreflang="en">English</a>
-  <a href="./ja/?lang=ja" lang="ja" hreflang="ja">日本語</a>
-  <a href="./zh/?lang=zh" lang="zh-Hant" hreflang="zh">繁體中文</a>
-</div>
+<h1>🎮 gameok.net</h1>
+<p><a href="./ko/">한국어</a> <a href="./en/">English</a> <a href="./ja/">日本語</a> <a href="./zh/">繁體中文</a></p>
+<p><a href="./de/">Deutsch</a> <a href="./fr/">Français</a> <a href="./es/">Español</a></p>
 </body>
 </html>

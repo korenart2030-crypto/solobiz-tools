@@ -424,12 +424,12 @@
           KP.act && KP.act.show('🏁', '도착!', { ms: 1200 });
         } else if (upN) {
           msg = Lf('moveMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI' });
-          if (KP.sfx && KP.sfx.play) KP.sfx.play('piece');
+          if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
           say('yup');
           KP.act && KP.act.show('🤝', '업어!', { ms: 1000 });
         } else {
           msg = Lf('moveMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI' });
-          if (KP.sfx && KP.sfx.play) KP.sfx.play('piece');
+          if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
         }
         setStatus(msg);
         gm.phase = 'moving';

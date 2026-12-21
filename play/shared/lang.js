@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var KP = window.KP = window.KP || {};
-  var VALID = { ko: 1, en: 1, ja: 1, zh: 1 };
+  var VALID = { ko: 1, en: 1, ja: 1, zh: 1, de: 1, fr: 1, es: 1 };
   var KEY = 'knplay_lang_v1';
   function normLang(v) {
     if (!v) return '';
@@ -14,6 +14,9 @@
     if (/^(jp|ja)/.test(v)) return 'ja';
     if (/^(tw|hk|mo|zh-tw|zh-hk|zh-hant|zh-mo)/.test(v)) return 'zh';
     if (/^zh$/.test(v)) return 'zh';
+    if (/^de/.test(v)) return 'de';
+    if (/^fr/.test(v)) return 'fr';
+    if (/^es/.test(v)) return 'es';
     if (/^en/.test(v)) return 'en';
     return '';
   }
@@ -46,8 +49,10 @@
       if (/^ko(\b|-)/.test(t)) return 'ko';
       if (/^ja(\b|-)/.test(t)) return 'ja';
       if (/^zh-(tw|hk|mo|hant)(\b|-)/.test(t) || t === 'zh') return 'zh';
+      if (/^de(\b|-)/.test(t)) return 'de';
+      if (/^fr(\b|-)/.test(t)) return 'fr';
+      if (/^es(\b|-)/.test(t)) return 'es';
       if (/^en(\b|-)/.test(t)) return 'en';
-      /* 그 외 언어(fr, de 등)는 다음 단계(국가·시간대)로 */
     }
     /* 2) 국가 힌트 (Cloudflare/Workers CF-IPCountry 연동용) */
     var cc = countryHint();
@@ -55,6 +60,9 @@
       if (cc === 'KR') return 'ko';
       if (cc === 'JP') return 'ja';
       if (cc === 'TW' || cc === 'HK' || cc === 'MO') return 'zh';
+      if (cc === 'DE' || cc === 'AT' || cc === 'CH' || cc === 'LI') return 'de';
+      if (cc === 'FR' || cc === 'BE' || cc === 'LU' || cc === 'MC') return 'fr';
+      if (cc === 'ES' || cc === 'AD') return 'es';
       return 'en';
     }
     /* 3) 시간대 */
@@ -63,6 +71,9 @@
     if (/Seoul|Pyongyang/.test(tz)) return 'ko';
     if (/Tokyo/.test(tz)) return 'ja';
     if (/Taipei|Hong_Kong|Macau/.test(tz)) return 'zh';
+    if (/Berlin|Vienna|Zurich/.test(tz)) return 'de';
+    if (/Paris/.test(tz)) return 'fr';
+    if (/Madrid/.test(tz)) return 'es';
     return 'en';
   }
   function resolve() {
@@ -74,15 +85,15 @@
   }
   function currentLang() {
     var p = location.pathname.replace(/\\/g, '/');
-    var m = p.match(/\/(ko|en|ja|zh)\/(?:index\.html)?$/);
+    var m = p.match(/\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/);
     if (m) return m[1];
     var h = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
     return normLang(h) || 'ko';
   }
   function urlFor(code, keepLangParam) {
     var u = new URL(location.href);
-    var isRoot = !/\/(ko|en|ja|zh)\/(?:index\.html)?$/.test(u.pathname);
-    var base = isRoot ? u.pathname.replace(/[^\/]*$/, '') : u.pathname.replace(/\/(ko|en|ja|zh)\/(?:index\.html)?$/, '/');
+    var isRoot = !/\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/.test(u.pathname);
+    var base = isRoot ? u.pathname.replace(/[^\/]*$/, '') : u.pathname.replace(/\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/, '/');
     u.pathname = base + code + '/';
     if (keepLangParam) u.searchParams.set('lang', code); else u.searchParams.delete('lang');
     try { if (window.GAMEOK_APP_MODE === true) u.searchParams.set('app', 'store'); } catch (e) {}
@@ -99,6 +110,8 @@
       btns[i].classList.toggle('is-on', on);
       if (on) btns[i].setAttribute('aria-current', 'true'); else btns[i].removeAttribute('aria-current');
     }
+    var eus = document.querySelectorAll('[data-lang-eu]');
+    for (var j = 0; j < eus.length; j++) eus[j].classList.toggle('is-on', code === 'de' || code === 'fr' || code === 'es');
   }
   function bindSwitchers() {
     var cur = currentLang();
@@ -124,6 +137,34 @@
         });
       })(btns[i]);
     }
+    /* EU 드롭다운(🌐 Deutsch · Français · Español) 열기/닫기 */
+    function closeEuMenus() {
+      var all = document.querySelectorAll('.langbar__menu');
+      for (var m = 0; m < all.length; m++) all[m].hidden = true;
+      var tgl = document.querySelectorAll('[data-lang-toggle]');
+      for (var t2 = 0; t2 < tgl.length; t2++) tgl[t2].setAttribute('aria-expanded', 'false');
+    }
+    var tg = document.querySelectorAll('[data-lang-toggle]');
+    for (var k = 0; k < tg.length; k++) {
+      (function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var eu = btn.parentNode, menu = eu ? eu.querySelector('.langbar__menu') : null;
+          if (!menu) return;
+          var open = menu.hidden;
+          closeEuMenus();
+          if (open) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+        });
+      })(tg[k]);
+    }
+    document.addEventListener('click', function (ev) {
+      var t3 = ev.target, inside = false;
+      while (t3 && t3 !== document) { if (t3.classList && t3.classList.contains('langbar__eu')) { inside = true; break; } t3 = t3.parentNode; }
+      if (!inside) closeEuMenus();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeEuMenus();
+    });
   }
   /* 오른쪽 아래 ↑ 맨 위로 버튼 (하던 게임 복귀 뱃지와 겹치지 않게 아래쪽 고정) */
   function initTopBtn() {

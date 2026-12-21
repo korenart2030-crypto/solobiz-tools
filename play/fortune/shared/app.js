@@ -239,6 +239,33 @@
       .catch(function () { showConsentNotice('error'); });
   }
 
+  /* ---------- 바이럴 공통 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (2026-12-22 P2-1) ---------- */
+  function fortuneSpiderHtml() {
+    var sp = T.spider;
+    if (!sp || !sp.items || !sp.items.length) return '';
+    var items = sp.items, n = items.length;
+    var rot = 0;
+    try { rot = parseInt(localStorage.getItem('fortune_spider_rot_v1') || '0', 10) || 0; } catch (e) { rot = 0; }
+    try { localStorage.setItem('fortune_spider_rot_v1', String((rot + 1) % n)); } catch (e) {}
+    rot = ((rot % n) + n) % n;
+    var show = Math.min(3, n);
+    var h = '<aside class="ad-box" id="fortune-spider" data-rot="' + rot + '" aria-label="' + esc(sp.label) + '">' +
+      '<span class="ad-label">' + esc(sp.label) + '</span>' +
+      '<h2 class="sp-title">' + esc(sp.title) + '</h2>' +
+      '<p class="sp-sub">' + esc(sp.sub) + '</p>' +
+      '<div class="spider-grid">';
+    for (var pos = 0; pos < show; pos++) {
+      var it = items[(rot + pos) % n];
+      h += '<a class="sp-card" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-rank="' + (pos + 1) + '" data-key="' + esc(it.key) + '">' +
+        '<span class="sp-rank">' + esc((sp.ranks && sp.ranks[pos]) || String(pos + 1)) + '</span>' +
+        '<span class="sp-name"><span aria-hidden="true">' + it.icon + '</span> ' + esc(it.title) + '</span>' +
+        '<span class="sp-desc">' + esc(it.desc) + '</span>' +
+        '<span class="sp-go">' + esc(sp.go) + ' →</span></a>';
+    }
+    h += '</div></aside>';
+    return h;
+  }
+
   /* ---------- 리포트 렌더링 ---------- */
   function renderReport(r) {
     var root = $('#report');
@@ -338,9 +365,11 @@
     });
     html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">korenart.kr/store →</span></a>';
     html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/guides/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📖 ' + esc(T.related.guidesName) + '</span><b>' + esc(T.related.guidesDesc) + '</b><span class="rel-card__go">guides →</span></a>';
-    html += '<a class="rel-card rel-card--play" href="https://gameok.net/" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
+    html += '<a class="rel-card rel-card--play" href="https://korenart.kr/play/" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
     html += '</div>';
     html += '</section>';
+    /* 5-2) 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (brain·benefit·tarot와 동일 장치) */
+    html += fortuneSpiderHtml();
     /* 6) 기준 · 고지 */
     html += '<section class="sec sec--method" id="sec-method"><h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.methodTitle) + '</h2><p class="method-body">' + esc(T.sections.methodBody) + '</p><p class="disclaimer">' + esc(T.sections.disclaimer) + '</p></section>';
 

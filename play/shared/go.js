@@ -379,6 +379,14 @@
             if (cc) { var gs = KP.h('span', { class: 'stone is-captured stone--' + (p === 1 ? 'w' : 'b'), 'aria-hidden': 'true' }); cc.appendChild(gs); }
           }
           try { if (KP.sfx) KP.sfx.play('capture'); } catch (e) {}
+          /* 2026-12-22 따냄! — 판 반짝임 + 현지어 배지 + 흔들림 */
+          try {
+            var CAPTXT = { ko: '따냄!', en: 'Captured!', ja: '取った!', zh: '提子!', de: 'Gefangen!', fr: 'Capturé !', es: '¡Capturado!' };
+            var capN = sim.capStones.length;
+            if (KP.act) KP.act.show('💥', (CAPTXT[(window.KP && KP.lang) || 'ko'] || CAPTXT.ko) + (capN > 1 ? ' ×' + capN : ''), { ms: 900 });
+            var gb = board.el || document.querySelector('.board--go');
+            if (gb) { gb.classList.remove('is-capflash'); void gb.offsetWidth; gb.classList.add('is-capflash'); setTimeout(function () { try { gb.classList.remove('is-capflash'); } catch (e) {} }, 620); }
+          } catch (e) {}
           setTimeout(function () { try { var g = document.querySelectorAll('.iboard .stone.is-captured'); for (var k = 0; k < g.length; k++) if (g[k].parentNode) g[k].parentNode.removeChild(g[k]); } catch (e) {} }, 380);
         }
         return true;

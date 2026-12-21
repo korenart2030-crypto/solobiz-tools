@@ -29,7 +29,10 @@
     ko: [['kakao', 'shareKakao']],
     en: [['wa', 'shareWa']],
     ja: [['line', 'shareLine']],
-    zh: [['line', 'shareLine'], ['wa', 'shareWa']]
+    zh: [['line', 'shareLine'], ['wa', 'shareWa']],
+    de: [['wa', 'shareWa']],
+    fr: [['wa', 'shareWa']],
+    es: [['wa', 'shareWa']]
   };
 
   /* opts: { link, text, ui }  ui 는 현지어 라벨(shareCopy/shareGo/shareSms/shareKakao/shareLine/shareWa/shareX/copied) */

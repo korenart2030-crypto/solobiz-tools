@@ -64,7 +64,7 @@
     }
   }
   try {
-    window.addEventListener('pointerdown', function once() { window.removeEventListener('pointerdown', once); warmVoices(); }, { passive: true, once: true });
+    window.addEventListener('pointerdown', function once() { window.removeEventListener('pointerdown', once); warmVoices(); warmSamples(); }, { passive: true, once: true });
   } catch (e) {}
 
   function getCtx() {
@@ -299,13 +299,35 @@
       }
       noise(c, 0.1, 500, 0.9, 0.22, 0.02, 'lowpass');
     },
-    clap: function (c) { /* 박수 갈채 */
-      for (var k = 0; k < 22; k++) {
-        var tt = k * 0.045 + (k % 3) * 0.006;
-        noise(c, 0.035, 1700 + (k % 5) * 240, 1.6, 0.18 - k * 0.003, tt);
+    clap: function (c) { /* 박수 갈채 — 여러 사람이 '짝짝짝짝' 약 1.8초 (2026-12-22 실제 박수 느낌으로 고도화) */
+      for (var k = 0; k < 72; k++) {
+        var r = Math.abs(Math.sin((k + 1) * 12.9898) * 43758.5453) % 1;
+        var r2 = Math.abs(Math.sin((k + 1) * 78.233) * 12345.6789) % 1;
+        var tt = 0.02 + (k / 72) * 1.5 + r * 0.022;
+        var f = 1000 + r2 * 2300;
+        var env = k < 10 ? 0.10 + k * 0.018 : (k > 56 ? Math.max(0.05, 0.27 - (k - 56) * 0.011) : 0.27);
+        noise(c, 0.024 + r * 0.013, f, 1.5 + r2 * 1.3, env, tt);
+        if (k % 2 === 0) noise(c, 0.03, f * 0.52, 1.15, env * 0.55, tt + 0.005, 'bandpass');
+        if (k % 5 === 0) tone(c, 180 + r2 * 150, 0.03, 'sine', 0.07, tt, 90);
       }
+      noise(c, 0.9, 1500, 0.55, 0.05, 0.06, 'bandpass');
+      noise(c, 1.1, 2400, 0.5, 0.035, 0.12, 'highpass');
+    },
+    entry: function (c) { /* 게임 입장 팡파레 — '딘-디-딘-딘~' 경쾌한 4음 + 마무리 화음 */
+      var n = [523, 659, 784, 1047];
+      tone(c, n[0], 0.085, 'triangle', 0.24, 0);
+      tone(c, n[0] * 2, 0.05, 'sine', 0.06, 0);
+      tone(c, n[1], 0.085, 'triangle', 0.24, 0.11);
+      tone(c, n[2], 0.085, 'triangle', 0.25, 0.22);
+      tone(c, n[3], 0.34, 'triangle', 0.28, 0.34);
+      tone(c, n[2], 0.34, 'triangle', 0.15, 0.34);
+      tone(c, n[0], 0.34, 'triangle', 0.12, 0.34);
+      tone(c, n[3] * 1.5, 0.24, 'sine', 0.11, 0.34);
+      tone(c, 130, 0.1, 'sine', 0.16, 0.34, 80);
+      noise(c, 0.22, 7000, 1.0, 0.07, 0.34, 'highpass');
     }
   };
+  SOUNDS.applause = SOUNDS.clap;
   /* 게임별 별칭 — 기존 호출과 호환 */
   SOUNDS.janggi = SOUNDS.piece; SOUNDS.baduk = SOUNDS.stone; SOUNDS.gomoku = SOUNDS.stone;
   SOUNDS.mahjong = SOUNDS.tile; SOUNDS.cardflip = SOUNDS.card; SOUNDS.carddeal = SOUNDS.card; SOUNDS.roll = SOUNDS.dice;
@@ -329,11 +351,70 @@
       return true;
     } catch (e) { return false; }
   }
+  /* ---------- 실제 사물 녹음 샘플 (2026-12-22 · shared/sfx/*.mp3 · CC0 1.0) ----------
+     · Freesound CC0 원음 트리밍·정규화본(work/real-sfx-pack-2026-12-22/sfx).
+     · 재생 실패(파일 없음·자동재생 차단) 시에만 기존 합성음으로 폴백한다. */
+  var SAMPLE_FILES = {
+    go_place: 1, janggi_move: 1, janggi_capture: 1, yut_throw: 1, yut_move: 1,
+    dice_roll: 1, dice_shake: 1, dice_land: 1, card_shuffle: 1, card_flip: 1, chip_bet: 1,
+    tile_snap: 1, tile_shuffle: 1, chess_move: 1, win_fanfare: 1,
+    wood_click: 1, paper_click: 1, wrong_buzz: 1, lose_sting: 1
+  };
+  /* 기존 게임 호출 이름 → 샘플 파일. 여기 없으면 기존 합성 SOUNDS[name] 그대로 재생. */
+  var SAMPLE_ALIAS = {
+    stone: 'go_place', baduk: 'go_place', gomoku: 'go_place',
+    piece: 'janggi_move', janggi: 'janggi_move', chessMove: 'chess_move', chess: 'chess_move',
+    capture: 'janggi_capture',
+    yut: 'yut_throw', yutThrow: 'yut_throw', yutLand: 'yut_move', yutMove: 'yut_move',
+    dice: 'dice_roll', roll: 'dice_roll', cup: 'dice_shake', diceLand: 'dice_land',
+    shuffle: 'card_shuffle', cardShuffle: 'card_shuffle',
+    card: 'card_flip', cardflip: 'card_flip', carddeal: 'card_flip', flip: 'card_flip', deal: 'card_flip',
+    chip: 'chip_bet', chipBet: 'chip_bet', bet: 'chip_bet',
+    tile: 'tile_snap', mahjong: 'tile_snap', slap: 'tile_snap', tileShuffle: 'tile_shuffle', sweep: 'tile_shuffle',
+    win: 'win_fanfare', winFanfare: 'win_fanfare', bad: 'wrong_buzz', wrong: 'wrong_buzz', lose: 'lose_sting',
+    click: 'wood_click', select: 'wood_click', key: 'wood_click', bounce: 'wood_click',
+    paper: 'paper_click', merge: 'tile_snap'
+  };
+  var SAMPLE_VOL = { win_fanfare: 0.85, lose_sting: 0.85, wrong_buzz: 0.80, yut_throw: 0.95, dice_roll: 0.95,
+                     tile_shuffle: 0.90, card_shuffle: 0.90, dice_shake: 0.90, tile_snap: 0.95, janggi_capture: 0.95 };
+  var samplePools = {}, sampleIdx = {};
+  function sampleFileOf(name) { return SAMPLE_FILES[name] ? name : (SAMPLE_ALIAS[name] || ''); }
+  function samplePool(file) {
+    if (samplePools[file]) return samplePools[file];
+    var pool = [];
+    for (var i = 0; i < 2; i++) {            /* 2보이스 풀: 빠른 연속 재생(카드 딜·칩 쌓기)도 겹쳐 재생 */
+      try {
+        var a = new Audio(clipUrl(file));
+        a.preload = 'auto';
+        a.setAttribute('data-kp-sample', file);
+        pool.push(a);
+      } catch (e) {}
+    }
+    samplePools[file] = pool;
+    return pool;
+  }
+  function warmSamples() {
+    for (var k in SAMPLE_FILES) { if (SAMPLE_FILES.hasOwnProperty(k)) { try { samplePool(k); } catch (e) {} } }
+  }
+  /* 실제 샘플 재생 시도. 재생 요청 성공 시 true, 실패(reject)하면 onFail(합성 폴백) 호출. */
+  function playSample(name, onFail) {
+    if (!enabled) return false;
+    var file = sampleFileOf(name);
+    if (!file) return false;
+    try {
+      var pool = samplePool(file);
+      if (!pool.length) return false;
+      var k = sampleIdx[file] = ((sampleIdx[file] || 0) + 1) % pool.length;
+      var el = pool[k];
+      el.volume = SAMPLE_VOL[file] != null ? SAMPLE_VOL[file] : 0.92;
+      try { el.currentTime = 0; } catch (e0) {}
+      var p = el.play();
+      if (p && p.catch) p.catch(function () { if (onFail) onFail(); });
+      return true;
+    } catch (e) { return false; }
+  }
   var lastPlay = { n: '', t: 0 };
-  function play(name) {
-    if (!enabled) return;
-    if (CLIPS[name]) { speakClip(name); return; }
-    try { var now = Date.now(); if (now - lastPlay.t < 180 && (name === 'win' || name === 'lose' || name === lastPlay.n)) return; lastPlay = { n: name, t: now }; } catch (e) {}
+  function playSynth(name) {
     try {
       var c = getCtx(); if (!c) return;
       resume();
@@ -341,9 +422,21 @@
       fn(c);
     } catch (e) {}
   }
+  function play(name) {
+    if (!enabled) return;
+    if (CLIPS[name]) { speakClip(name); return; }
+    try {
+      var now = Date.now();
+      /* win/lose 중복만 180ms 가드. 같은 이름 연타(카드 딜·칩·돌 연속)는 2보이스 풀로 겹쳐 재생. */
+      if (now - lastPlay.t < 180 && (name === 'win' || name === 'lose')) return;
+      lastPlay = { n: name, t: now };
+    } catch (e) {}
+    if (playSample(name, function () { playSynth(name); })) return;   /* 실제 사물 녹음 우선 */
+    playSynth(name);                                                   /* 파일 없음·미매핑 → 기존 합성음 */
+  }
 
   /* ---------- 현지어 음성 (speechSynthesis, 미지원·실패 시 조용히 무시) ---------- */
-  var VOICE_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW' };
+  var VOICE_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
   function speakMelody(text) {
     /* speechSynthesis 미지원·실패 시 폴백: 글자 수에 맞춘 짧은 멜로디 */
     try {
@@ -438,6 +531,6 @@
   }
   try { bind(); document.addEventListener('DOMContentLoaded', bind); } catch (e) {}
 
-  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speakSynth, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind };
+  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speakSynth, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind, sample: playSample, hasSample: function (n) { return !!sampleFileOf(n); } };
   KP.act = { show: actShow };
 })();

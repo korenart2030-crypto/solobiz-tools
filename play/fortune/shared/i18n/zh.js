@@ -400,6 +400,20 @@
         'money-leaks': '錢漏掉的33個洞', 'etf-dividend-start': '新手ETF與分紅股定投入門25條', 'bizcalc-kit': '一人公司計算器·自由職業報價', 'one-line-biz': '一行字讓人行動的商務寫作', 'career-40-reset': '40歲後的職業與資產重構', 'job-interview-kit': '面試與薪資談判模擬工具包', 'ai-workflow': 'AI 辦公自動化·Excel 自動化 12 個工作流', 'creator-kit': '創作者變現與內容日曆工具包', 'calm-boundary': '笑著化解難纏的人：心理防禦術25', 'burnout-reset-21': '慢性疲勞與倦怠21天重置', 'healthy-meeting-guide': '健康認識與對話指南', 'health-aging': '十年慢慢變老 肌肉、血糖、睡眠、炎症', 'deep-sleep-routine': '召喚深睡的20分鐘夜間流程', 'blood-test-decoder': '看懂體檢報告：30分鐘讀懂血液指標', 'comic-money-escape': '薪水逃生術：實戰漫畫（全10話）'
       }
     },
-    wheel: { center: '我的命盤', dayMaster: '日主', elements: '五行' }
+    wheel: { center: '我的命盤', dayMaster: '日主', elements: '五行' },
+    /* 2026-12-22 P2-1: 病毒式頁共用橘框廣告・推薦框 + 1-2-3名輪播 */
+    spider: {
+      label: 'AD · 推薦',
+      title: '接著看也很好的免費內容',
+      sub: '以下 3 個是營運者推薦的其他免費服務，與命理解讀分開的廣告・推薦區塊。',
+      ranks: ['第1名', '第2名', '第3名'],
+      go: '立即查看',
+      items: [
+        { key: 'brain', icon: '🧠', title: '腦年齡測試', desc: '3 分鐘測出腦年齡 — 記憶、反應、邏輯三關，免費免註冊。', url: 'https://korenart.kr/play/brain/zh/' },
+        { key: 'benefit', icon: '💸', title: '隱藏補助・退稅 30 秒診斷', desc: '選年齡、家庭與情況，找出你可能符合的補助與退稅。', url: 'https://korenart.kr/play/benefit/zh/' },
+        { key: 'tarot', icon: '🔮', title: '免費塔羅・解夢', desc: '選主題、抽三張牌 — 今日運勢與夢境解析全免費。', url: 'https://korenart.kr/play/tarot/zh/' },
+        { key: 'games', icon: '🎮', title: 'GAMEOK 免費遊戲・益智', desc: '花牌、象棋、圍棋、數獨、文字拼圖 100 款，免註冊免費玩。', url: 'https://korenart.kr/play/zh/' }
+      ]
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

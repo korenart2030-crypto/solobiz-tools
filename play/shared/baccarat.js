@@ -71,6 +71,7 @@
       }
       function choose(side) {
         if (phase !== 'pick' || over) return;
+        if (KP.sfx) KP.sfx.play('chip');
         pick = side; phase = 'deal'; dealAnim = true; paint();
         KP.v6.sfx('card');
         var pt = total(pCards), bt = total(bCards);

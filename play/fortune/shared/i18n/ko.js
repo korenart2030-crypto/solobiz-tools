@@ -417,6 +417,20 @@
         'comic-money-escape': '월급쟁이 탈출 실전 웹툰 (1~10화)'
       }
     },
-    wheel: { center: '내 사주', dayMaster: '일간', elements: '오행' }
+    wheel: { center: '내 사주', dayMaster: '일간', elements: '오행' },
+    /* 2026-12-22 P2-1: 바이럴 공통 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 */
+    spider: {
+      label: 'AD · 추천',
+      title: '이어서 보면 좋은 무료 콘텐츠',
+      sub: '아래 3곳은 운영사가 추천하는 다른 무료 서비스입니다. 운세 풀이와 분리된 광고·추천 영역입니다.',
+      ranks: ['1순위', '2순위', '3순위'],
+      go: '바로 보기',
+      items: [
+        { key: 'brain', icon: '🧠', title: '두뇌 나이 테스트', desc: '3분이면 내 두뇌 나이를 확인 — 기억·반응·논리 3단계, 무료·가입 없음.', url: 'https://korenart.kr/play/brain/ko/' },
+        { key: 'benefit', icon: '💸', title: '숨은 지원금·환급금 30초 진단', desc: '연령대·가구·상황만 고르면 받을 수 있는 지원금·환급금을 찾아 드려요.', url: 'https://korenart.kr/play/benefit/ko/' },
+        { key: 'tarot', icon: '🔮', title: '무료 타로·꿈해몽', desc: '주제를 고르고 카드 3장 — 오늘의 운세와 꿈 해몽까지 무료.', url: 'https://korenart.kr/play/tarot/ko/' },
+        { key: 'games', icon: '🎮', title: 'GAMEOK 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 가입 없이 무료로.', url: 'https://korenart.kr/play/ko/' }
+      ]
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

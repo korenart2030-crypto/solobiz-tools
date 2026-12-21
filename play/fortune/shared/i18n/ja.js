@@ -399,6 +399,20 @@
         'money-leaks': 'お金が漏れる穴 33', 'etf-dividend-start': 'はじめてのETF・配当株 積立投資25', 'bizcalc-kit': '1人事業者・フリーランスの単価計算ツール', 'one-line-biz': '一行で人を動かすビジネス文章術', 'career-40-reset': '40代からのキャリア・資産再設計', 'job-interview-kit': '面接・年収交渉シミュレーターキット', 'ai-workflow': 'AI業務自動化・Excel自動化 12ワークフロー', 'creator-kit': 'クリエイター収益化・コンテンツカレンダー', 'calm-boundary': '扱いにくい人を笑顔でかわす心理防衛術25', 'burnout-reset-21': '慢性疲労・バーンアウト 21日リセット', 'healthy-meeting-guide': '健全な出会い・会話ガイド', 'health-aging': '十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症', 'deep-sleep-routine': '深い眠りを呼ぶ20分の夜ルーティン', 'blood-test-decoder': '血液検査の数値を読み解く', 'comic-money-escape': '給料日から3日で口座0円 — 脱出実践マンガ'
       }
     },
-    wheel: { center: 'わたしの命式', dayMaster: '日主', elements: '五行' }
+    wheel: { center: 'わたしの命式', dayMaster: '日主', elements: '五行' },
+    /* 2026-12-22 P2-1: バイラル共通のオレンジ広告・推薦ボックス + 1-2-3位ローテーション */
+    spider: {
+      label: 'AD · おすすめ',
+      title: 'あわせて見たい無料コンテンツ',
+      sub: '下の3つは運営者がおすすめする別の無料サービスです。鑑定結果と分けた広告・おすすめ枠です。',
+      ranks: ['1位', '2位', '3位'],
+      go: '見てみる',
+      items: [
+        { key: 'brain', icon: '🧠', title: '脳年齢テスト', desc: '3分で脳年齢がわかる — 記憶・反応・論理の3ステージ、無料・登録不要。', url: 'https://korenart.kr/play/brain/ja/' },
+        { key: 'benefit', icon: '💸', title: '隠れた支援金・還付金 30秒診断', desc: '年代・世帯・状況を選ぶだけで、もらえるかもしれない支援金を探せます。', url: 'https://korenart.kr/play/benefit/ja/' },
+        { key: 'tarot', icon: '🔮', title: '無料タロット・夢占い', desc: 'テーマを選んでカードを3枚 — 今日の運勢と夢占いまで無料。', url: 'https://korenart.kr/play/tarot/ja/' },
+        { key: 'games', icon: '🎮', title: 'GAMEOK 無料ゲーム・パズル', desc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料。', url: 'https://korenart.kr/play/ja/' }
+      ]
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -13,8 +13,8 @@
   var VAL = { r: 90, c: 45, h: 45, e: 40, a: 20, k: 1000, p: 15 };
   /* 한국어 페이지 순도(한자 0) 규칙에 따라 기물 이름은 한글 표기 */
   var GLYPH = {
-    R: '차', H: '마', E: '상', A: '사', K: '초', C: '포', P: '병',
-    r: '차', h: '마', e: '상', a: '사', k: '한', c: '포', p: '졸'
+    R: '차', H: '마', E: '상', A: '사', K: '초', C: '포', P: '졸',
+    r: '차', h: '마', e: '상', a: '사', k: '한', c: '포', p: '병'
   };
   var DEPTH = [0, 1, 1, 2, 2, 2, 2, 3, 3];
 
@@ -32,6 +32,21 @@
   function inOwnHalf(r, side) { return side === 'p' ? r >= 5 : r <= 4; }
   function crossedRiver(r, side) { return side === 'p' ? r <= 4 : r >= 5; }
   function isOwn(p, side) { return p && sideOf(p) === side; }
+  function otherSide(side) { return side === 'p' ? 'a' : 'p'; }
+  /* 궁성 대각선(X) 위의 점인지 — 네 모서리와 중앙만 대각선으로 움직일 수 있다(변의 가운데는 대각선 없음) */
+  function onPalaceX(r, c) {
+    if (c < 3 || c > 5) return false;
+    if (r >= 0 && r <= 2) return (r === 1) === (c === 4);
+    if (r >= 7 && r <= 9) return (r === 8) === (c === 4);
+    return false;
+  }
+  /* 지금 점이 어느 궁성 안인지 — 위(0~2행, 한)·아래(7~9행, 초) */
+  function palaceOf(r, c) {
+    if (c < 3 || c > 5) return '';
+    if (r >= 0 && r <= 2) return 'a';
+    if (r >= 7 && r <= 9) return 'p';
+    return '';
+  }
 
   function genPseudo(bd, side) {
     var out = [];
@@ -43,6 +58,7 @@
         var q = bd[rr * W + cc];
         if (!q || sideOf(q) !== side) out.push({ from: i, to: rr * W + cc });
       };
+      var pal = palaceOf(r, c), dg = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
       if (t === 'R') {
         var rd = [[-1, 0], [1, 0], [0, -1], [0, 1]];
         for (var d = 0; d < 4; d++) {
@@ -54,33 +70,47 @@
             rr += rd[d][0]; cc += rd[d][1];
           }
         }
+        /* 한국 장기 車: 궁성 안에서는 대각선(X) 선을 따라서도 달린다(자기·상대 궁성 모두) */
+        if (pal && onPalaceX(r, c)) {
+          for (var d1 = 0; d1 < 4; d1++) {
+            var r1 = r + dg[d1][0], c1 = c + dg[d1][1];
+            while (palaceOf(r1, c1) === pal) {
+              var q1 = bd[r1 * W + c1];
+              if (!q1) out.push({ from: i, to: r1 * W + c1 });
+              else { if (sideOf(q1) !== side) out.push({ from: i, to: r1 * W + c1 }); break; }
+              r1 += dg[d1][0]; c1 += dg[d1][1];
+            }
+          }
+        }
       } else if (t === 'H') {
-        /* 한국 장기는 馬에 다리 막힘이 없다 */
+        /* 한국 장기 馬: 곧게 한 칸(멱) → 대각선 한 칸. 멱이 막히면 그 방향으로는 못 간다 */
         var hd = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
-        for (var h = 0; h < 8; h++) push(r + hd[h][0], c + hd[h][1]);
+        for (var h = 0; h < 8; h++) {
+          var hr = r + hd[h][0], hc = c + hd[h][1];
+          if (hr < 0 || hr >= H || hc < 0 || hc >= W) continue;
+          var legR = r + (Math.abs(hd[h][0]) === 2 ? (hd[h][0] > 0 ? 1 : -1) : 0);
+          var legC = c + (Math.abs(hd[h][1]) === 2 ? (hd[h][1] > 0 ? 1 : -1) : 0);
+          if (bd[legR * W + legC]) continue;      /* 멱 막힘 */
+          push(hr, hc);
+        }
       } else if (t === 'E') {
+        /* 한국 장기 象: 곧게 한 칸 → 같은 방향 대각선 두 칸. 지나는 두 점이 모두 비어야 한다. 강 없음(판 어디든) */
         var ed = [[-2, -3], [-2, 3], [2, -3], [2, 3], [-3, -2], [-3, 2], [3, -2], [3, 2]];
         for (var e = 0; e < 8; e++) {
           var dr = ed[e][0], dc = ed[e][1], rr2 = r + dr, cc2 = c + dc;
           if (rr2 < 0 || rr2 >= H || cc2 < 0 || cc2 >= W) continue;
-          if (!inOwnHalf(rr2, side)) continue;               /* 象은 강을 넘지 못한다 */
           var sr = dr > 0 ? 1 : -1, sc = dc > 0 ? 1 : -1;
-          var m1r = r + sr, m1c = c + sc;
-          if (bd[m1r * W + m1c]) continue;
-          var m2r = Math.abs(dr) === 2 ? r + sr : r + sr * 2;
-          var m2c = Math.abs(dc) === 2 ? c + sc : c + sc * 2;
-          if (bd[m2r * W + m2c]) continue;
+          var m1r, m1c, m2r, m2c;
+          if (Math.abs(dr) === 3) { m1r = r + sr; m1c = c; m2r = r + 2 * sr; m2c = c + sc; }
+          else { m1r = r; m1c = c + sc; m2r = r + sr; m2c = c + 2 * sc; }
+          if (bd[m1r * W + m1c] || bd[m2r * W + m2c]) continue;   /* 멱 막힘 */
           push(rr2, cc2);
         }
-      } else if (t === 'A') {
-        var ad = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-        for (var a = 0; a < 4; a++) {
-          var ar = r + ad[a][0], ac = c + ad[a][1];
-          if (inPalace(ar, ac, side)) push(ar, ac);
-        }
-      } else if (t === 'K') {
-        var kd = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]];
-        for (var k = 0; k < 8; k++) {
+      } else if (t === 'A' || t === 'K') {
+        /* 궁·사: 궁성 선을 따라 가로·세로 한 칸 + (궁성 대각선 위의 점에서는) 대각선 한 칸 */
+        var kd = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        if (onPalaceX(r, c)) kd = kd.concat(dg);
+        for (var k = 0; k < kd.length; k++) {
           var kr = r + kd[k][0], kc = c + kd[k][1];
           if (inPalace(kr, kc, side)) push(kr, kc);
         }
@@ -103,10 +133,37 @@
             cr += cd[c4][0]; cc4 += cd[c4][1];
           }
         }
+        /* 包의 궁성 대각선: 궁성 대각선 위에 다리(기물 하나)가 있으면 대각선으로도 넘어간다 */
+        if (pal && onPalaceX(r, c)) {
+          for (var d2 = 0; d2 < 4; d2++) {
+            var r2 = r + dg[d2][0], c2 = c + dg[d2][1], scr2 = null;
+            while (palaceOf(r2, c2) === pal) {
+              var q6 = bd[r2 * W + c2];
+              if (q6) { scr2 = q6; break; }
+              r2 += dg[d2][0]; c2 += dg[d2][1];
+            }
+            if (!scr2 || scr2.toUpperCase() === 'C') continue;
+            r2 += dg[d2][0]; c2 += dg[d2][1];
+            while (palaceOf(r2, c2) === pal) {
+              var q7 = bd[r2 * W + c2];
+              if (!q7) out.push({ from: i, to: r2 * W + c2 });
+              else { if (sideOf(q7) !== side && q7.toUpperCase() !== 'C') out.push({ from: i, to: r2 * W + c2 }); break; }
+              r2 += dg[d2][0]; c2 += dg[d2][1];
+            }
+          }
+        }
       } else if (t === 'P') {
+        /* 졸·병: 처음부터 항상 앞 1칸 + 왼쪽 1칸 + 오른쪽 1칸(뒤로는 못 감). 상대 궁성 안에서는 대각선 전진 1칸도 가능 */
         var fwd = side === 'p' ? -1 : 1;
         push(r + fwd, c);
-        if (crossedRiver(r, side)) { push(r, c - 1); push(r, c + 1); }
+        push(r, c - 1); push(r, c + 1);
+        if (inPalace(r, c, otherSide(side)) && onPalaceX(r, c)) {
+          for (var p2 = 0; p2 < 4; p2++) {
+            if (dg[p2][0] !== fwd) continue;      /* 대각선으로도 뒤로는 못 간다 */
+            var pr = r + dg[p2][0], pc = c + dg[p2][1];
+            if (inPalace(pr, pc, otherSide(side))) push(pr, pc);
+          }
+        }
       }
     }
     return out;
@@ -154,6 +211,7 @@
       var t = p.toLowerCase(), sd = sideOf(p), r = Math.floor(i / W), c = i % W;
       var v = VAL[t];
       if (t === 'p') { v += crossedRiver(r, sd) ? 9 : 0; v += sd === 'p' ? (6 - r) : (r - 3); }
+      if (t === 'p' && inPalace(r, c, otherSide(sd))) v += 12;
       if (t === 'h' || t === 'r' || t === 'c') v += (4 - Math.abs(c - 4));
       if (t === 'e' || t === 'a') v += inPalace(r, c, sd) || inOwnHalf(r, sd) ? 2 : 0;
       s += sd === 'p' ? v : -v;
@@ -247,8 +305,8 @@
       '<line x1="' + (JX0 + 3 * JSTEP_X) + '" y1="' + (JY0 + 7 * JSTEP_Y) + '" x2="' + (JX0 + 5 * JSTEP_X) + '" y2="' + (JY0 + 9 * JSTEP_Y) + '"/>' +
       '<line x1="' + (JX0 + 5 * JSTEP_X) + '" y1="' + (JY0 + 7 * JSTEP_Y) + '" x2="' + (JX0 + 3 * JSTEP_X) + '" y2="' + (JY0 + 9 * JSTEP_Y) + '"/></g>';
     /* 초(楚)·한(漢) 표시 */
-    s += '<text x="846" y="150" font-size="42" font-weight="900" fill="#7A4E1E" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">楚</text>';
-    s += '<text x="846" y="900" font-size="42" font-weight="900" fill="#9A2A18" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">漢</text>';
+    s += '<text x="846" y="150" font-size="42" font-weight="900" fill="#9A2A18" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">漢</text>';
+    s += '<text x="846" y="900" font-size="42" font-weight="900" fill="#7A4E1E" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">楚</text>';
     s += '</svg>';
     return s;
   }
@@ -350,6 +408,14 @@
       function jvoice(kind, emoji, text) {
         try { if (KP.sfx && KP.sfx.speakClip) KP.sfx.speakClip(kind); } catch (e) {}
         if (KP.act) KP.act.show(emoji, text, { sfx: kind === 'jcheck' ? 'check' : 'click' });
+        /* 2026-12-22 장군·멍군·외통수 — 판 전체가 붉게 번쩍이며 흔들리는 시각 강조 */
+        try {
+          var jb = root.querySelector('.jgboard') || document.querySelector('.jgboard');
+          if (jb) {
+            jb.classList.remove('is-jcheck'); void jb.offsetWidth; jb.classList.add('is-jcheck');
+            setTimeout(function () { try { jb.classList.remove('is-jcheck'); } catch (e) {} }, 1200);
+          }
+        } catch (e) {}
       }
       function fly(ms) { try { if (ms && ms.from != null) KP.flyMove(pts[Math.floor(ms.to / W)][ms.to % W], Math.floor(ms.from / W), ms.from % W, Math.floor(ms.to / W), ms.to % W); } catch (e) {} }
       function play(mv) {

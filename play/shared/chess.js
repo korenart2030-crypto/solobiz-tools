@@ -322,7 +322,7 @@
         return { sq: sq, html: cell ? cell.innerHTML : '' };
       }
       function afterMoveFx(mv, cap) {
-        if (KP.sfx) KP.sfx.play(cap ? 'capture' : 'piece');
+        if (KP.sfx) KP.sfx.play(cap ? 'capture' : 'chessMove');
         if (cap && KP.fx && KP.fx.captureGhost) {
           var cc = board.cells[cap.sq >> 3][cap.sq & 7];
           if (cc) KP.fx.captureGhost(cc, cap.html, 'chess');
@@ -407,7 +407,7 @@
             var capD = capInfo(mv, pos.board);
             pos = applyMove(pos, mv); lastMv = mv;
             if (capD && KP.fx && KP.fx.captureGhost) { var dc = board.cells[capD.sq >> 3][capD.sq & 7]; if (dc) KP.fx.captureGhost(dc, capD.html, 'chess'); }
-            if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'piece');
+            if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'chessMove');
             var nm = legalMoves(pos);
             paint();
             if (!nm.length) { if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b'); else endDraw(KP.t('chessStalemate')); return; }

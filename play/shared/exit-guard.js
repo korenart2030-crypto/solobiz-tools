@@ -1,0 +1,368 @@
+/* ============================================================
+   GAMEOK — 뒤로가기 종료 확인 가드 (PWA standalone · ?app=store 전용)
+   exit-guard.js · 2026-12-22 · 7개 언어 ko/en/ja/zh/de/fr/es
+   ------------------------------------------------------------
+   · 일반 브라우저(standalone 아님 · app=store 아님)에서는 아무 것도 하지 않는다.
+   · 설치 앱(PWA standalone) / 스토어 앱(?app=store)에서만 동작한다:
+       - 게임뷰·모달·결과 화면 등이 열려 있으면 기존처럼 그것부터 닫는다.
+       - 허브/운세/뇌나이/지원금/타로의 메인 첫 화면에서 뒤로가기를 누르면
+         history.pushState + popstate 가드로 "앱을 종료하시겠습니까?" 확인 모달을 띄운다.
+         [취소] → 가드 복원 후 앱에 머무름 · [종료] → 실제로 빠져나간다.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__gameokExitGuard) return;
+
+  var standalone = false;
+  try { standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); } catch (e) {}
+  if (!standalone && window.navigator && window.navigator.standalone === true) standalone = true;
+  var appStore = false;
+  try { appStore = new URLSearchParams(location.search).get('app') === 'store'; } catch (e) {}
+  var active = !!(standalone || appStore);
+  if (!active) return;
+
+  var TXT = {
+    ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
+    en: { title: 'Exit the app?', cancel: 'Cancel', exit: 'Exit' },
+    ja: { title: 'アプリを終了しますか？', cancel: 'キャンセル', exit: '終了' },
+    zh: { title: '確定要退出應用程式嗎？', cancel: '取消', exit: '退出' },
+    de: { title: 'App beenden?', cancel: 'Abbrechen', exit: 'Beenden' },
+    fr: { title: "Quitter l'application ?", cancel: 'Annuler', exit: 'Quitter' },
+    es: { title: '¿Salir de la aplicación?', cancel: 'Cancelar', exit: 'Salir' }
+  };
+
+  function detectLang() {
+    var h = '';
+    try { h = String(document.documentElement.getAttribute('lang') || '').toLowerCase(); } catch (e) {}
+    if (h.indexOf('ko') === 0 || h.indexOf('kr') === 0) return 'ko';
+    if (h.indexOf('ja') === 0 || h === 'jp') return 'ja';
+    if (h.indexOf('zh') === 0 || h === 'tw') return 'zh';
+    if (h.indexOf('de') === 0) return 'de';
+    if (h.indexOf('fr') === 0) return 'fr';
+    if (h.indexOf('es') === 0) return 'es';
+    if (h.indexOf('en') === 0) return 'en';
+    var m = '';
+    try { m = String(location.pathname || '').match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/i); } catch (e) {}
+    if (m) return m[1].toLowerCase();
+    return 'en';
+  }
+
+  var lang = detectLang();
+  var T = TXT[lang] || TXT.en;
+  var S = {
+    standalone: standalone,
+    appStore: appStore,
+    guard: false,
+    exiting: false,
+    modal: null,
+    modalOpen: false,
+    lastFocus: null
+  };
+
+  function injectCss() {
+    if (document.getElementById('gk-exit-guard-css')) return;
+    var st = document.createElement('style');
+    st.id = 'gk-exit-guard-css';
+    st.textContent = [
+      '#gk-exit-guard{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,15,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif}',
+      '#gk-exit-guard[hidden]{display:none!important}',
+      '#gk-exit-guard .gk-exit__box{box-sizing:border-box;width:100%;max-width:360px;background:#fffdf7;color:#13251f;border-radius:22px;padding:26px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:gkExitIn .16s ease-out}',
+      '#gk-exit-guard .gk-exit__ico{font-size:34px;line-height:1;margin-bottom:8px}',
+      '#gk-exit-guard .gk-exit__title{margin:0 0 20px;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.01em;word-break:keep-all}',
+      '#gk-exit-guard .gk-exit__btns{display:flex;gap:10px}',
+      '#gk-exit-guard .gk-exit__btn{flex:1 1 0;min-height:54px;border-radius:14px;border:2px solid transparent;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}',
+      '#gk-exit-guard .gk-exit__btn:active{transform:scale(.98)}',
+      '#gk-exit-guard .gk-exit__btn--cancel{background:#f1ece0;border-color:#d8d0bd;color:#2b3a34}',
+      '#gk-exit-guard .gk-exit__btn--confirm{background:#10322b;border-color:#10322b;color:#fff}',
+      '@keyframes gkExitIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function ensureModal() {
+    if (S.modal && S.modal.parentNode) return S.modal;
+    injectCss();
+    var ov = document.createElement('div');
+    ov.id = 'gk-exit-guard';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'gk-exit-title');
+    ov.setAttribute('data-gk-exit-modal', '1');
+    ov.hidden = true;
+    var box = document.createElement('div');
+    box.className = 'gk-exit__box';
+    var ico = document.createElement('div');
+    ico.className = 'gk-exit__ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = '⚠️';
+    var h = document.createElement('h2');
+    h.className = 'gk-exit__title';
+    h.id = 'gk-exit-title';
+    h.setAttribute('data-gk-exit-title', '1');
+    h.textContent = T.title;
+    var btns = document.createElement('div');
+    btns.className = 'gk-exit__btns';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'gk-exit__btn gk-exit__btn--cancel';
+    cancel.setAttribute('data-gk-exit', 'cancel');
+    cancel.textContent = T.cancel;
+    cancel.addEventListener('click', onCancel);
+    var ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'gk-exit__btn gk-exit__btn--confirm';
+    ok.setAttribute('data-gk-exit', 'confirm');
+    ok.textContent = T.exit;
+    ok.addEventListener('click', onConfirm);
+    btns.appendChild(cancel);
+    btns.appendChild(ok);
+    box.appendChild(ico);
+    box.appendChild(h);
+    box.appendChild(btns);
+    ov.appendChild(box);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) onCancel(); });
+    document.body.appendChild(ov);
+    S.modal = ov;
+    return ov;
+  }
+
+  function showModal() {
+    var ov = ensureModal();
+    if (ov.parentNode !== document.body) document.body.appendChild(ov);
+    S.lastFocus = document.activeElement;
+    ov.hidden = false;
+    S.modalOpen = true;
+    try { var c = ov.querySelector('[data-gk-exit="cancel"]'); if (c) c.focus({ preventScroll: true }); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('gkexit:open', { detail: { lang: lang } })); } catch (e) {}
+  }
+
+  function hideModal() {
+    if (!S.modal) { S.modalOpen = false; return; }
+    S.modal.hidden = true;
+    S.modalOpen = false;
+    try { if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('gkexit:close')); } catch (e) {}
+  }
+
+  /* history.pushState 가드 — 중복 푸시 방지 */
+  function pushGuard() {
+    if (S.exiting || S.guard) return;
+    try {
+      history.pushState({ gkExitGuard: 1, t: Date.now() }, '', location.href);
+      S.guard = true;
+    } catch (e) {}
+  }
+
+  function onCancel() {
+    hideModal();
+    pushGuard();
+  }
+
+  function onConfirm() {
+    hideModal();
+    doExit();
+  }
+
+  /* [종료] 실제로 빠져나가기:
+     ① 설치 앱(TWA/standalone) → window.close() 로 앱 창 닫기
+     ② 일반 탭(또는 이전 문서가 있는 경우) → 가드 1개 + 현재 페이지 1개를 지나 history.go(-2) 로 앱 밖으로 이탈 */
+  function doExit() {
+    S.exiting = true;
+    S.guard = false;
+    var closed = false;
+    try { window.close(); closed = !!window.closed; } catch (e) {}
+    if (closed) return;
+    setTimeout(function () {
+      try {
+        history.go(-2);
+      } catch (e) {
+        try { history.back(); } catch (e2) {}
+      }
+    }, 30);
+  }
+
+  function isVisible(el) {
+    if (!el) return false;
+    try { if (el.hidden) return false; } catch (e) {}
+    try { if (el.getClientRects().length === 0) return false; } catch (e) {}
+    return true;
+  }
+
+  function clickDialogClose(d) {
+    var sel = '.gate__x, .gate__later, [data-close], .roommodal__x, .roommodal__close, .ksm-close, [data-ksm="close"], button[aria-label="Close"], button[aria-label="닫기"]';
+    var btn = d.querySelector(sel);
+    if (btn && isVisible(btn)) { btn.click(); return true; }
+    return false;
+  }
+
+  /* 구독/결제 팝업(sub-modal) — 허브·서브앱 공용 */
+  function handleKsmOverlay() {
+    var ksm = document.querySelector('.ksm-overlay.ksm-open');
+    if (!ksm) return false;
+    try { if (window.KORENART_SUB_MODAL && window.KORENART_SUB_MODAL.close) window.KORENART_SUB_MODAL.close(); } catch (e) {}
+    if (document.querySelector('.ksm-overlay.ksm-open')) {
+      var kc = ksm.querySelector('[data-ksm="close"], .ksm-close');
+      if (kc) kc.click(); else ksm.hidden = true;
+    }
+    return true;
+  }
+
+  /* 허브(게임 놀이터) — 열려 있는 게임뷰·모달·상세 화면부터 닫는다 */
+  function handleHubUi() {
+    var doc = document;
+    /* ① 잠금/이메일 안내 모달 */
+    var gate = doc.getElementById('kp-gate');
+    if (gate) {
+      try { if (window.KP.gate && KP.gate.finish) KP.gate.finish(false); } catch (e) {}
+      if (doc.getElementById('kp-gate')) {
+        var gb = gate.querySelector('.gate__later, .gate__x');
+        if (gb) gb.click(); else if (gate.parentNode) gate.parentNode.removeChild(gate);
+      }
+      return true;
+    }
+    /* ② 앱 설치 / 설치 보상 모달 */
+    var inst = doc.getElementById('kp-install');
+    if (inst) {
+      try { if (window.KP.pwa && KP.pwa.closeModal) KP.pwa.closeModal(); } catch (e) {}
+      if (doc.getElementById('kp-install')) {
+        var ib = inst.querySelector('.gate__later, .gate__x');
+        if (ib) ib.click(); else if (inst.parentNode) inst.parentNode.removeChild(inst);
+      }
+      return true;
+    }
+    var rew = doc.getElementById('kp-install-reward');
+    if (rew) {
+      var rb = rew.querySelector('[data-kn-reward-close], .gate__x');
+      if (rb) rb.click(); else if (rew.parentNode) rew.parentNode.removeChild(rew);
+      return true;
+    }
+    /* ③ 큰판 / 올인 / 1:1 초대 참가 모달 */
+    var room = doc.querySelector('#kp-room-modal, #kp-allin-modal, #kp-duel-join');
+    if (room) {
+      var rc = room.querySelector('.roommodal__close, .roommodal__x');
+      if (rc) rc.click(); else if (room.parentNode) room.parentNode.removeChild(room);
+      return true;
+    }
+    /* ④ 그 밖의 화면 대화상자(게임뷰 내부 제외) */
+    var dlgs = doc.querySelectorAll('[role="dialog"][aria-modal="true"]');
+    for (var i = 0; i < dlgs.length; i++) {
+      var d = dlgs[i];
+      if (d.id === 'gk-exit-guard') continue;
+      if (d.closest && d.closest('#gameview')) continue;
+      if (!isVisible(d)) continue;
+      if (clickDialogClose(d)) return true;
+    }
+    /* ⑤ 게임뷰(게임·오늘의 1문제·퀴즈) → 닫기 (직전 급수 선택/허브로) */
+    var gv = doc.getElementById('gameview');
+    if (gv && !gv.hidden) {
+      if (window.KP.exitGame) { KP.exitGame(); return true; }
+      gv.hidden = true;
+      return true;
+    }
+    /* ⑥ 급수 선택(상세) 화면 → 허브로 (본문 detail-open 클래스로 판정 — #gamedetail 은 첫 로드 때 hidden 속성이 없음) */
+    var detailOpen = false;
+    try { detailOpen = document.body.classList.contains('detail-open'); } catch (e) {}
+    if (detailOpen) {
+      if (window.KP.showHub) { KP.showHub(); return true; }
+      var gdEl = doc.getElementById('gamedetail'); if (gdEl) gdEl.hidden = true;
+      return true;
+    }
+    return false;
+  }
+
+  /* 바이럴 4종(운세·뇌나이·지원금·타로) — 결과/진행 화면부터 이전 화면으로 되돌린다 */
+  function handleSubAppUi() {
+    var doc = document;
+    /* 운세(fortune): 결과 리포트 → 입력 첫 화면 */
+    var frep = doc.getElementById('report');
+    if (frep && !frep.hidden && doc.getElementById('fortune-form')) {
+      frep.hidden = true;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return true;
+    }
+    /* 뇌나이(brain): 검사/결과 화면 → 시작(랜딩) 화면 */
+    if (window.__brainAge && typeof window.__brainAge.toLanding === 'function') {
+      var bstage = doc.getElementById('screen-stage');
+      var brep = doc.getElementById('screen-report');
+      if ((bstage && !bstage.hidden) || (brep && !brep.hidden)) {
+        window.__brainAge.toLanding();
+        try { window.scrollTo(0, 0); } catch (e) {}
+        return true;
+      }
+    }
+    /* 지원금(benefit): 결과 → 진단 처음 / 단계 → 이전 단계 */
+    var wiz = doc.getElementById('wizard');
+    if (wiz) {
+      var breport = doc.getElementById('report');
+      if (breport && !breport.hidden) {
+        var rs = doc.getElementById('repRestart');
+        if (rs) { rs.click(); return true; }
+        breport.hidden = true;
+        wiz.hidden = false;
+        var wprev2 = doc.getElementById('wzPrev'); if (wprev2) wprev2.click();
+        return true;
+      }
+      if (wiz && !wiz.hidden) {
+        var prev = doc.getElementById('wzPrev');
+        if (prev && !prev.hidden && prev.style.display !== 'none') { prev.click(); return true; }
+      }
+    }
+    /* 타로(tarot): 리포트 → 주제 선택 / 카드 뽑기 → 주제 선택 / 꿈해몽 결과 → 꿈 목록 */
+    var trep = doc.getElementById('tarot-report');
+    if (trep && !trep.hidden) {
+      var rd = doc.getElementById('btn-redraw');
+      if (rd) { rd.click(); return true; }
+    }
+    var backTopic = doc.querySelector('#tarot-flow #btn-back-topic');
+    if (backTopic && isVisible(backTopic)) { backTopic.click(); return true; }
+    var drep = doc.getElementById('dream-report');
+    if (drep && !drep.hidden) {
+      var db = doc.getElementById('btn-dream-back');
+      if (db) { db.click(); return true; }
+    }
+    return false;
+  }
+
+  function handleOpenUi() {
+    if (handleKsmOverlay()) return true;
+    if (document.getElementById('hub') && window.KP) return handleHubUi();
+    return handleSubAppUi();
+  }
+
+  function onPopState() {
+    if (S.exiting) return;
+    S.guard = false;
+    /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름) */
+    if (S.modalOpen) { hideModal(); pushGuard(); return; }
+    var handled = false;
+    try { handled = handleOpenUi(); } catch (e) { handled = false; }
+    if (handled) { pushGuard(); return; }
+    /* 메인 첫 화면 → 종료 확인 모달 + 가드 복원 (뒤로가기를 또 누르면 취소로 처리) */
+    showModal();
+    pushGuard();
+  }
+
+  try {
+    document.documentElement.setAttribute('data-gk-exit-guard', standalone ? 'standalone' : 'app');
+  } catch (e) {}
+
+  window.addEventListener('popstate', onPopState);
+
+  /* 노출(검증용) */
+  window.__gameokExitGuard = {
+    active: true,
+    standalone: standalone,
+    appStore: appStore,
+    lang: lang,
+    text: T,
+    isGuardPushed: function () { return !!S.guard; },
+    isModalOpen: function () { return !!S.modalOpen; },
+    isExiting: function () { return !!S.exiting; },
+    showModal: showModal,
+    hideModal: hideModal,
+    cancel: onCancel,
+    exit: onConfirm
+  };
+
+  pushGuard();
+})();

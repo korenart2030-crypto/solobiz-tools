@@ -1,0 +1,305 @@
+/* ============================================================================
+   GAMEOK real textures — 실물 나무·펠트·한지 질감 보드/테이블 덮어쓰기
+   2026-12-22 · work/real-art-pack-2026-12-22/patch_preview/real_textures.css
+   ----------------------------------------------------------------------------
+   · play.css '뒤에' 로드하는 추가 스타일시트 (배포 위치: shared/real_textures.css)
+   · 텍스처 경로: 이 CSS 기준 상대경로 textures/*.webp  (배포: shared/textures/)
+     wood_go · wood_chess_light · wood_chess_dark · felt_green · wood_table · paper_grid
+     전부 CC0 1.0 (Poly Haven / ambientCG) — LICENSES.md 참조
+   · 게임 로직·캔버스 좌표는 건드리지 않고 배경/표면만 교체한다.
+   · 쇼기·상치는 art.js 가 element.style.backgroundImage 로 data-URI 판을 넣으므로
+     !important 로 덮고, real_boards.js 가 로드되면 판의 격자·별·楚河漢界 SVG 를
+     나무 질감 위에 다시 얹는다(인라인 !important 가 이 규칙보다 우선).
+   ========================================================================== */
+
+:root{
+  --rt-go: url("textures/wood_go.webp");
+  --rt-chess-l: url("textures/wood_chess_light.webp");
+  --rt-chess-d: url("textures/wood_chess_dark.webp");
+  --rt-felt: url("textures/felt_green.webp");
+  --rt-table: url("textures/wood_table.webp");
+  --rt-paper: url("textures/paper_grid.webp");
+  /* 펠트 위에서 쓰는 글자색(다크 테마에서도 동일) */
+  --rt-on-felt: #F4FBF7;
+  --rt-on-felt-dim: #C9E3D7;
+  --rt-on-felt-gold: #FFE7A8;
+  --rt-felt-edge: #4A2E14;
+  --rt-felt-edge2: #21130A;
+}
+
+/* ==========================================================================
+   1) 바둑·오목 — 교차점 판 (.board.iboard)
+   ========================================================================== */
+.board.iboard{
+  background-color: #D2AC6C;
+  background-image:
+    linear-gradient(150deg, rgba(255,247,224,.32) 0%, rgba(255,255,255,0) 46%, rgba(84,50,12,.20) 100%),
+    var(--rt-go);
+  background-size: auto, 300px 300px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px #3A2410,
+    0 14px 30px -12px rgba(60,38,5,.72),
+    inset 0 0 0 3px rgba(96,62,22,.40),
+    inset 0 0 0 6px rgba(255,246,220,.34),
+    inset 0 0 26px rgba(96,60,15,.22);
+}
+
+/* ==========================================================================
+   2) 장기 — 9×10 교차점 판 (.jgboard)
+      janggi.js 의 SVG 맨 앞 <rect fill="url(#jgwood)"> 를 투명하게 해
+      CSS 나무 질감이 보이게 한다(격자·궁성 X·楚漢 글자는 그대로 유지).
+   ========================================================================== */
+.jgboard{
+  background-color: #D2AC6C;
+  background-image:
+    linear-gradient(150deg, rgba(255,247,224,.30) 0%, rgba(255,255,255,0) 46%, rgba(84,50,12,.18) 100%),
+    var(--rt-go);
+  background-size: auto, 300px 300px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 2px #2E1A06,
+    0 14px 30px -12px rgba(40,25,5,.78),
+    inset 0 0 0 2px rgba(255,220,160,.30),
+    inset 0 0 18px rgba(40,22,4,.30);
+}
+.jgboard__svg rect[fill="url(#jgwood)"]{ fill: transparent; }
+
+/* ==========================================================================
+   3) 쇼기·상치 — .board--shogi / .board--xiangqi
+      (CSS 단독 사용 시: 나무 질감 + 칸 테두리로 격자 표시)
+      real_boards.js 가 있으면 격자·별·楚河漢界 SVG 를 질감 위에 다시 얹는다.
+   ========================================================================== */
+.board--shogi, .board--xiangqi{
+  background-color: #D2AC6C !important;
+  background-image:
+    linear-gradient(150deg, rgba(255,247,224,.26) 0%, rgba(255,255,255,0) 46%, rgba(84,50,12,.18) 100%),
+    var(--rt-go) !important;
+  background-size: auto, 300px 300px !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border-radius: 10px;
+}
+.board--shogi .cell, .board--xiangqi .cell{
+  border-right-color: rgba(74,46,16,.50);
+  border-bottom-color: rgba(74,46,16,.50);
+}
+
+/* ==========================================================================
+   4) 체스·체커 — 나무 칸(.is-light/.is-dark) + 월넛 테두리
+      ※ 상태 표시(is-sel/is-move/is-cap/is-check)는 play.css 와 같은 값을
+        아래에서 다시 선언해 밝은/어두운 칸 규칙이 덮지 않게 한다.
+   ========================================================================== */
+.board--chess, .board--checkers{
+  background-color: #3A2410;
+  background-image:
+    linear-gradient(160deg, rgba(255,230,190,.10) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,.30) 100%),
+    var(--rt-table);
+  background-size: auto, 300px 300px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px #2E1A06,
+    0 14px 30px -12px rgba(40,25,5,.78),
+    inset 0 0 0 2px rgba(255,220,160,.26),
+    inset 0 0 18px rgba(0,0,0,.38);
+}
+.board--checkers{ padding: 8px; }
+
+.board--chess .cell.is-light, .board--checkers .cell.is-light{
+  background-color: #E6D0A2;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 42%, rgba(110,70,20,.12) 100%),
+    var(--rt-chess-l);
+  background-size: auto, 200px 200px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.45), inset -1px -1px 0 rgba(120,80,30,.22);
+}
+.board--chess .cell.is-dark, .board--checkers .cell.is-dark{
+  background-color: #6E4526;
+  background-image:
+    linear-gradient(135deg, rgba(255,220,170,.16) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.16) 100%),
+    var(--rt-chess-d);
+  background-size: auto, 200px 200px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  box-shadow: inset 1px 1px 0 rgba(255,210,150,.24), inset -1px -1px 0 rgba(20,10,0,.36);
+}
+/* 상태 표시(play.css 값 유지) */
+.board--chess .cell.is-sel{
+  background-image: linear-gradient(180deg, rgba(255,232,130,.86), rgba(246,196,66,.86));
+}
+.board--chess .cell.is-move{
+  background-image: radial-gradient(circle, rgba(14,140,110,.72) 0 25%, transparent 28%);
+}
+.board--chess .cell.is-cap{
+  background-image: radial-gradient(circle, rgba(224,49,43,.8) 0 29%, transparent 32%);
+}
+.board--chess .cell.is-check{
+  background-image: radial-gradient(circle at 50% 50%, rgba(255,120,100,.95) 0 38%, rgba(224,49,43,.85) 70%, rgba(160,20,20,.75) 100%);
+}
+
+/* ==========================================================================
+   5) 오셀로 — 딥 그린 펠트 판 (.board--othello)
+   ========================================================================== */
+.board--othello{
+  background-color: #18643F;
+  background-image:
+    radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,.22) 100%),
+    var(--rt-felt);
+  background-size: auto, 200px 200px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 4px #4A2E14,
+    0 0 0 6px #21130A,
+    0 14px 28px -12px rgba(0,25,15,.78),
+    inset 0 0 22px rgba(0,0,0,.30);
+}
+.board--othello .cell{
+  border-right: 1px solid rgba(0,30,15,.42);
+  border-bottom: 1px solid rgba(0,30,15,.42);
+}
+
+/* ==========================================================================
+   6) 펠트 테이블 — 카드·화투·하나후다·섯다·마작·사천성·솔리테어
+   ========================================================================== */
+.mtg__table,
+.hnd__field,
+.c2grid,
+.sdt__table,
+#gv-body:has([data-bc-status]) .v6wrap,
+#gv-body:has([data-bj-status]) .v6wrap,
+#gv-body:has([data-ht-status]) .v6wrap,
+#gv-body:has([data-pk-status]) .v6wrap,
+#gv-body:has(.sol),
+#gv-body:has(.fc-top),
+#gv-body:has(.sp-top),
+#gv-body:has(.mjwrap),
+#gv-body:has(.tmj){ 
+  background-color: #18643F;
+  background-image:
+    radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,.24) 100%),
+    var(--rt-felt);
+  background-size: auto, 200px 200px;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 3px var(--rt-felt-edge),
+    0 0 0 5px var(--rt-felt-edge2),
+    0 14px 28px -12px rgba(0,0,0,.62),
+    inset 0 0 28px rgba(0,0,0,.34);
+}
+
+/* 개별 여백·테두리 보정 */
+.mtg__table{ border: 0; padding: 8px 8px 10px; }
+.hnd__field{ border: 0; padding: 6px 5px 8px; }
+.c2grid{ padding: 8px; }
+.sdt__table{ padding: 12px 10px; }
+#gv-body:has([data-bc-status]) .v6wrap,
+#gv-body:has([data-bj-status]) .v6wrap,
+#gv-body:has([data-ht-status]) .v6wrap,
+#gv-body:has([data-pk-status]) .v6wrap{ padding: 12px 10px; box-sizing: border-box; }
+#gv-body:has(.sol),
+#gv-body:has(.fc-top),
+#gv-body:has(.sp-top),
+#gv-body:has(.mjwrap),
+#gv-body:has(.tmj){ padding: 12px 10px; box-sizing: border-box; }
+
+/* 펠트 위 글자·빈 칸 대비 보정 (라이트/다크 테마 공통) */
+#gv-body:has([data-bc-status]) .v6wrap .v6status,
+#gv-body:has([data-bj-status]) .v6wrap .v6status,
+#gv-body:has([data-ht-status]) .v6wrap .v6status,
+#gv-body:has([data-pk-status]) .v6wrap .v6status,
+#gv-body:has(.sol) .statusbar,
+#gv-body:has(.sol) .sol__status,
+#gv-body:has(.fc-top) .statusbar,
+#gv-body:has(.sp-top) .statusbar,
+#gv-body:has(.mjwrap) > .statusbar,
+#gv-body:has(.tmj) .tmj__status,
+#gv-body:has(.tmj) .tmj__wall,
+#gv-body:has(.tmj) .tmj__lastlbl,
+#gv-body:has(.tmj) .tmj__practice{
+  color: var(--rt-on-felt);
+}
+#gv-body:has([data-bc-status]) .v6wrap .v6msg,
+#gv-body:has([data-bj-status]) .v6wrap .v6msg,
+#gv-body:has([data-ht-status]) .v6wrap .v6msg,
+#gv-body:has([data-pk-status]) .v6wrap .v6msg{
+  color: var(--rt-on-felt-gold);
+}
+#gv-body:has([data-bc-status]) .v6wrap .v6msg.is-bad,
+#gv-body:has([data-bj-status]) .v6wrap .v6msg.is-bad,
+#gv-body:has([data-ht-status]) .v6wrap .v6msg.is-bad,
+#gv-body:has([data-pk-status]) .v6wrap .v6msg.is-bad{
+  color: #FFB4A6;
+}
+#gv-body:has(.sol) .solpile__suit,
+#gv-body:has(.sol) .solpile__empty,
+#gv-body:has(.sol) .solpile__recycle{
+  color: var(--rt-on-felt-dim);
+  border-color: rgba(255,255,255,.42);
+  background-color: rgba(0,0,0,.10);
+}
+#gv-body:has(.fc-top) .fc-slot,
+#gv-body:has(.fc-top) .fc-col__empty,
+#gv-body:has(.sp-top) .sp-col__empty{
+  border-color: rgba(255,255,255,.42);
+  background-color: rgba(0,0,0,.12);
+  color: var(--rt-on-felt-dim);
+}
+.sdt__who{ color: var(--rt-on-felt-dim); }
+.sdt__handname{ color: var(--rt-on-felt-gold); }
+.sdt__msg{ color: var(--rt-on-felt); }
+.tmj__ai{ border-color: rgba(255,255,255,.30); }
+#gv-body:has(.mjwrap) .mjset{ color: var(--ink); }
+
+/* ==========================================================================
+   7) 당구대 펠트 ([data-bil-table] 인라인 배경 덮어쓰기)
+   ========================================================================== */
+[data-bil-table]{
+  background-color: #18643F !important;
+  background-image:
+    radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 46%, rgba(0,0,0,.24) 100%),
+    var(--rt-felt) !important;
+  background-size: auto, 200px 200px !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, repeat !important;
+  border-color: #4A2E14 !important;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,.65), inset 0 0 22px rgba(0,0,0,.32) !important;
+}
+
+/* ==========================================================================
+   8) 한지·크림 종이 표면 — 스도쿠·십자말·노노그램·전함·워드서치
+      (칸 자체가 아니라 판 바탕/칸 사이로 종이결이 보이게)
+   ========================================================================== */
+.sudgrid,
+.cwgrid,
+.nggrid,
+.v6grid[data-bs-target],
+.v6grid[data-bs-own],
+.v6grid[data-w6s-grid]{
+  background-color: #F4ECD6;
+  background-image: var(--rt-paper);
+  background-size: 260px 260px;
+  background-position: center;
+  background-repeat: repeat;
+}
+.cwgrid, .nggrid{ padding: 8px; border-radius: 12px; box-shadow: 0 0 0 2px #B79B63, 0 10px 22px -14px rgba(80,55,20,.55); }
+.sudgrid{ box-shadow: 0 0 0 2px #B79B63, 0 10px 22px -14px rgba(80,55,20,.55); }
+.v6grid[data-bs-target], .v6grid[data-bs-own]{ box-shadow: 0 0 0 2px #B79B63, 0 10px 22px -14px rgba(80,55,20,.55); }
+
+/* 스도쿠: 라이트 테마에서 빈 칸을 살짝 비쳐 한지 결이 보이게 (다크 테마는 기존 유지) */
+.sudgrid .sudcell:not(.is-given):not(.is-sel){ background-color: rgba(255,252,243,.58); }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .sudgrid .sudcell:not(.is-given):not(.is-sel){ background-color: var(--panel); }
+}
+:root[data-theme="dark"] .sudgrid .sudcell:not(.is-given):not(.is-sel){ background-color: var(--panel); }

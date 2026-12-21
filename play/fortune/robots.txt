@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gameok.net/fortune/sitemap.xml
+Sitemap: https://korenart.kr/play/fortune/sitemap.xml

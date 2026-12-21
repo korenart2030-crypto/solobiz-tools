@@ -2440,3 +2440,620 @@ main#hub{max-width:960px}
 .fortune-slim__ico { flex: 0 0 auto; font-size: 17px; line-height: 1; }
 .fortune-slim__txt { flex: 1 1 auto; min-width: 0; }
 .fortune-slim__go { flex: 0 0 auto; color: var(--r4-cta); font-weight: 900; white-space: nowrap; }
+
+/* ================= GAMEOK v9 EU (de/fr/es) — Sprach-Dropdown + 3-Stufen-Sperrmodal ================= */
+.langbar{flex-wrap:wrap}
+.langbar__eu{position:relative;display:inline-flex;max-width:100%}
+.langbar__toggle{cursor:pointer;font-family:inherit;white-space:nowrap}
+.langbar__toggle::after{content:'▾';margin-left:5px;font-size:11px}
+.langbar__eu.is-open .langbar__toggle{background:rgba(255,255,255,.24)}
+.langbar__eu.is-on .langbar__toggle{background:linear-gradient(180deg,#FFE29A,#FFC94F);color:#3A2700;border-color:#FFF3C4}
+.langbar__menu{position:absolute;top:calc(100% + 6px);right:0;left:auto;min-width:172px;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:#10322B;border:1.5px solid rgba(255,255,255,.28);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);z-index:60}
+.langbar__menu[hidden]{display:none !important}
+.langbar__item{display:flex;align-items:center;justify-content:flex-start;min-height:42px;padding:6px 12px;border-radius:10px;font-size:14px;font-weight:800;color:#FFF6DD;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.langbar__item:hover{background:rgba(255,255,255,.18)}
+.langbar__item.is-on{background:linear-gradient(180deg,#FFE29A,#FFC94F);color:#3A2700;border-color:#FFF3C4}
+.langbar--game .langbar__menu,.langbar--detail .langbar__menu{background:var(--panel);border-color:var(--line)}
+.langbar--game .langbar__item,.langbar--detail .langbar__item{color:var(--ink);background:var(--soft);border-color:var(--line)}
+.langbar--game .langbar__item.is-on,.langbar--detail .langbar__item.is-on{background:linear-gradient(180deg,#0F8A70,#0B6B57);color:#fff;border-color:transparent}
+.langbar--game .langbar__eu.is-on .langbar__toggle,.langbar--detail .langbar__eu.is-on .langbar__toggle{background:linear-gradient(180deg,#0F8A70,#0B6B57);color:#fff;border-color:transparent}
+@media (max-width:560px){
+  .hero__top{align-items:flex-start}
+  .langbar{flex:1 1 auto}
+  .langbar__eu{flex:1 0 100%;margin-top:2px}
+  .langbar__toggle{width:100%;justify-content:center}
+  .langbar__menu{left:0;right:auto;width:100%;min-width:0}
+}
+/* v9 3-Stufen-Sperrmodal */
+.gate__box--v9{max-width:520px}
+.gate__optv{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;background:var(--bg)}
+.gate__optv--mail{border-color:var(--accent);background:var(--soft)}
+.gate__optv--s2{border-color:var(--gold)}
+.gate__optv--sub{border-color:#9AA8FF;background:var(--bg)}
+.gate__optv.is-done{opacity:.96}
+.gate__optvtitle{display:block;font-size:clamp(15.5px,4.2vw,17.5px);line-height:1.35;margin-bottom:5px;letter-spacing:-.01em}
+.gate__optvdesc{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.gate__already{display:block;font-size:14px;font-weight:800;color:var(--ok);margin:2px 0 4px}
+.gate__already[hidden]{display:none !important}
+.gate__emailhost[hidden]{display:none !important}
+.gate__refbtn,.gate__aibtn,.gate__subbtn,.gate__playbtn{width:100%;min-height:50px;font-size:16px;margin:4px 0}
+.gate__playbtn{margin-top:2px}
+.gate__steps{margin:0 0 8px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.gate__step{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.gate__steptitle{font-size:14.5px;line-height:1.35}
+.gate__stepdesc{font-size:12.5px;color:var(--muted);line-height:1.45}
+.gate__state{align-self:flex-end;font-size:13px;font-weight:900;color:var(--ok)}
+/* v9 mission order reversal (2026-12-21): 고단가 글로벌 AI(+3장) 위·크게 / 친구 추천(+1장) 아래·보조 */
+.gate__aibtn--main{min-height:56px;font-size:17.5px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.gate__or--aux{margin:12px 0 6px}
+.gate__auxlabel{display:block;font-size:12.5px;font-weight:800;color:var(--muted);text-align:center;margin:0 0 4px;line-height:1.4}
+.gate__refbtn--aux{min-height:44px;font-size:14.5px;opacity:.92}
+/* ---------- 🧠💸 허브 진입 카드 (1분 두뇌 나이 · 30초 숨은 지원금) 2026-12-22 ---------- */
+.xstrip { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 8px 0 4px; }
+@media (min-width: 680px) { .xstrip { grid-template-columns: 1fr 1fr; } .xstrip > .xcard:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 1060px) { .xstrip { grid-template-columns: 1fr 1fr 1fr; } .xstrip > .xcard:last-child:nth-child(odd) { grid-column: auto; } }
+.xcard { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid var(--r4-line, #e2dac7); border-left: 4px solid var(--r4-gold2, #d9a400); border-radius: 12px; background: var(--r4-panel, #fffdf6); color: var(--r4-ink, #1c1a12); text-decoration: none; min-height: 56px; box-sizing: border-box; }
+.xcard--benefit { border-left-color: #0e7c66; }
+.xcard--tarot { border-left-color: #6d28d9; }
+.xcard:hover { border-color: var(--r4-gold2, #d9a400); }
+.xcard__ico { flex: 0 0 auto; font-size: 24px; line-height: 1; }
+.xcard__txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.xcard__title { display: block; font-size: 15px; font-weight: 900; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+.xcard__sub { display: block; font-size: 12.5px; font-weight: 600; color: var(--r4-muted, #6b6454); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.xcard__go { flex: 0 0 auto; font-size: 13px; font-weight: 900; color: var(--r4-cta, #b45309); white-space: nowrap; }
+.hubcat--x { text-decoration: none; color: #0e5e50; font-weight: 900; }
+.hubcat--x:hover { color: var(--r4-ink, #1c1a12); }
+:root[data-theme="dark"] .hubcat--x { color: var(--r4-gold2, #d9a400); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hubcat--x { color: var(--r4-gold2, #d9a400); } }
+
+/* ============================================================================
+   감사 P1~P3 교정 (2026-12-22)
+   P1: 모바일 게임뷰에서 상단 구독 바(.ksm-bar, z-index 9990)가 게임 상단
+       ✕ 나가기(#gv-back)를 덮어 누를 수 없던 문제 — 게임뷰(body.playing)에서는 구독 바를 숨긴다.
+   P3-2: 390px en/ja/zh 룸바 버튼(1:1 친선 대결·큰판·이번 판 치고 나가기) 잘림 방지 — 줄바꿈 허용 + 축약.
+   ============================================================================ */
+body.playing .ksm-bar{display:none!important}
+@media (max-width:759px){
+  #gameview #gv-roombar .roombar{flex-wrap:wrap;overflow:visible;row-gap:4px}
+  #gameview #gv-roombar .roombar__toggle,
+  #gameview #gv-roombar .roombar__duel,
+  #gameview #gv-roombar .roombar__big{font-size:11px;padding:3px 7px;max-width:100%;white-space:normal;line-height:1.2;text-align:center}
+}
+
+
+/* ============================================================================
+   2026-12-22 어르신 가독성 — 작은 글씨 확대 (허브·카드·설명·버튼 최소 13~14px)
+   · 11~12px대 글씨를 13~16px대로 올린다. 레이아웃(줄바꿈·오버플로)은 그대로 유지.
+   ============================================================================ */
+.gcard__free{font-size:13px}
+.gcard__meta{font-size:13px}
+.gcard__cta{font-size:14px}
+.gcard__desc{font-size:14px}
+.hubcat b{font-size:13px}
+.hcat__count{font-size:13.5px}
+.hcat__more{font-size:14px}
+.hubsort{font-size:14px}
+.hubcount{font-size:13.5px}
+.xcard__sub{font-size:14px}
+.xcard__go{font-size:14px}
+.hero__chip{font-size:clamp(13px,3.6vw,15px)}
+.brand__sub{font-size:clamp(13px,3.5vw,15px)}
+.hero__badge{font-size:clamp(13px,3.5vw,15px)}
+.dailycard__sub{font-size:13.5px}
+.dailycard__badge{font-size:13px}
+.dailycard__cta{font-size:13px}
+.dailycard__streak{font-size:13px}
+.langbar__btn{font-size:13.5px}
+.langbar__toggle::after{font-size:13px}
+.langbar--game .langbar__btn{font-size:13.5px}
+.langbar--detail .langbar__btn{font-size:13.5px}
+.langbar__item{font-size:14.5px}
+.vipstrip,.vipstrip.is-vip{font-size:13.5px}
+.gate__note{font-size:13.5px}
+.gate__fm{font-size:13.5px}
+.gate__stepdesc{font-size:13.5px}
+.gate__auxlabel{font-size:13.5px}
+.roombar__code{font-size:13px}
+.roombar__note{font-size:13px}
+.roommodal__rule{font-size:13.5px}
+.roommodal__note{font-size:13px}
+.roommodal__perks{font-size:13px}
+.roommodal__vip{font-size:13px}
+.gd-link{font-size:13.5px}
+.gd-hero__meta{font-size:13.5px}
+.gd-gcard span{font-size:14px}
+.gd-guide__lock{font-size:13.5px}
+.gd-picked small{font-size:13px}
+.gv-free{font-size:13px}
+.stagetable__toggle{font-size:13.5px}
+.stagetable__cur{font-size:13.5px}
+.stgroup__head small{font-size:13px}
+.stcell__sub{font-size:12.5px}
+.stcell__stat{font-size:12px}
+.stcell__lock{font-size:12px}
+.stcell.is-done:not(.is-on)::after{font-size:12px}
+.ticketchip{font-size:12.5px}
+.qtag{font-size:13px}
+.stagebar__label{font-size:13px}
+.bookcta__kicker{font-size:13.5px}
+.affbox small{font-size:13px}
+.sitefoot .sf-credit{font-size:12.5px}
+.sitefoot .sf-credit a{font-size:12.5px}
+.sf-adfree{font-size:13.5px}
+#gameview .gv-nowstage{font-size:13.5px}
+#gameview .gv-top .gvtickets{font-size:13px}
+#gameview .gv-top .gvlib{font-size:13px}
+#gameview #gv-roombar .roombar__label{font-size:13px}
+#gameview #gv-roombar .roombar__bal{font-size:13px}
+#gameview #gv-roombar .roombar__toggle,
+#gameview #gv-roombar .roombar__duel,
+#gameview #gv-roombar .roombar__big{font-size:13px}
+
+/* ============================================================================
+   2026-12-22 상단 분류 탭 — 모바일에서 여러 줄 차지하지 않게 1줄 + ▾/▴ 접힘·펼침
+   ============================================================================ */
+.hubcats{position:relative}
+.hubcats__toggle{display:none}
+.hubcats__toggle[hidden]{display:none!important}
+@media (max-width:759px){
+  .hubcats{align-items:center; flex-wrap:nowrap; overflow-x:auto}
+  .hubcats.is-open{flex-wrap:wrap; overflow-x:visible; row-gap:4px; padding-bottom:6px}
+  .hubcats__toggle{
+    display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+    position:sticky; right:0; margin-left:auto; min-width:46px; min-height:44px; padding:0 12px;
+    border:1.5px solid #CBDCD5; border-radius:999px; background:#FFFFFF; color:#17463A;
+    font-size:18px; font-weight:900; line-height:1; cursor:pointer; font-family:inherit;
+    box-shadow:-10px 0 10px -6px var(--r4-bar, #FBF7EE); z-index:2;
+  }
+  .hubcats.is-open .hubcats__toggle{position:static; margin-left:auto}
+  .hubcats__toggle:active{transform:scale(.96)}
+}
+
+/* ============================================================================
+   2026-12-22 GAMEVIEW SLIM — 100dvh 1화면(스크롤 0) · 한 줄 슬림 헤더(✕ 하나)
+   · 상단 헤더/여백을 최대로 줄여 생긴 공간을 패·카드·보드 이미지 확대에 쓴다.
+   ============================================================================ */
+
+/* 1) 팝업 틀: 바깥·안쪽 세로 스크롤 0, 100dvh 세로 플렉스 */
+#gameview{overflow:hidden!important;}
+#gameview .gv-sheet{height:100dvh; max-height:100dvh; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:2px;
+  padding:2px 2px calc(2px + env(safe-area-inset-bottom));}
+@media (min-width:760px){
+  #gameview .gv-sheet{height:94dvh; max-height:94dvh; padding:6px 10px 8px; gap:4px;}
+}
+/* 게임뷰 안의 광고·제휴·리뷰·보관바는 한 화면을 넘기므로 숨긴다(허브 페이지에는 그대로) */
+#gameview #gv-ad-top, #gameview #gv-ad, #gameview #gv-playaff, #gameview #gv-aff,
+#gameview #gv-reviews, #gameview [data-keepbar], #gameview .gv-ad-topwrap{display:none!important;}
+
+/* 2) 한 줄 슬림 헤더(42px): 게임명 + 현재 급수 + 오른쪽 ✕ 닫기 버튼 1개 */
+#gameview .gv-top{position:static; flex:0 0 auto; display:flex; align-items:center; flex-wrap:nowrap;
+  height:42px; min-height:42px; max-height:42px; margin:0; padding:0 0 1px; gap:5px;
+  border-bottom:1px solid var(--line); background:var(--bg);}
+#gameview .gv-top > *{flex:0 0 auto;}
+#gameview .gv-top #gv-library, #gameview .gv-top #gv-tickets, #gameview .gv-top .gv-free{display:none!important;}
+#gameview .gv-top .gv-title{order:1; flex:1 1 auto; min-width:0; font-size:clamp(15px,4.4vw,19px); font-weight:900;
+  line-height:1.15; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#gameview .gv-top #gv-nowstage{order:2; flex:0 1 auto; min-width:0; height:26px; min-height:26px; max-height:26px;
+  padding:0 8px; font-size:clamp(10.5px,3vw,12.5px); font-weight:900; line-height:24px; border-width:1px;
+  max-width:42vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#gameview .gv-top #gv-back.gv-exit{order:3; flex:0 0 38px; width:38px; height:38px; min-height:38px; max-height:38px;
+  margin-left:2px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:900; line-height:1; box-shadow:0 2px 0 #8E1F18;}
+#gameview .gv-top #gv-back.gv-exit:active{transform:translateY(2px); box-shadow:none;}
+@media (min-width:760px){
+  #gameview .gv-top{height:46px; min-height:46px; max-height:46px;}
+  #gameview .gv-top .gv-title{font-size:21px;}
+  #gameview .gv-top #gv-nowstage{height:30px; min-height:30px; max-height:30px; line-height:28px; font-size:13px; max-width:36vw;}
+  #gameview .gv-top #gv-back.gv-exit{flex-basis:42px; width:42px; height:42px; min-height:42px; max-height:42px; font-size:18px;}
+}
+
+/* 3) 룸바: 한 줄 슬림(기능 유지·높이만 축소) */
+#gameview #gv-roombar{flex:0 0 auto; margin:0; padding:0;}
+#gameview #gv-roombar .roombar{min-height:0; padding:2px 4px; gap:4px; border-radius:10px; flex-wrap:nowrap; overflow:hidden; align-items:center;}
+#gameview #gv-roombar .roombar__note, #gameview #gv-roombar .roombar__bal{display:none!important;}
+#gameview #gv-roombar .roombar .btn, #gameview #gv-roombar .roombar__toggle, #gameview #gv-roombar .roombar__duel,
+#gameview #gv-roombar .roombar__big{min-height:26px; height:26px; padding:0 7px; font-size:11.5px; line-height:1;
+  white-space:nowrap; display:inline-flex; align-items:center; justify-content:center;}
+#gameview #gv-roombar .roombar__label{font-size:11.5px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+@media (min-width:760px){
+  #gameview #gv-roombar .roombar .btn, #gameview #gv-roombar .roombar__toggle, #gameview #gv-roombar .roombar__duel,
+  #gameview #gv-roombar .roombar__big{min-height:32px; height:32px; font-size:13px;}
+  #gameview #gv-roombar .roombar__label{font-size:13px;}
+}
+
+/* 4) 게임 본문: 남은 높이를 꽉 채우고 넘침 없음 */
+#gameview .gv-body{flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:stretch;}
+
+/* 5) 판·그리드 크기: 슬림 헤더로 생긴 여유를 가로·세로에 모두 쓴다 */
+@media (max-width:759px){
+  #gameview .board:not(.iboard):not(.board--light){width:min(100%, calc(100dvh - 140px));}
+  #gameview .board.iboard{width:min(100%, calc(100dvh - 140px));}
+  #gameview .jgboard{width:min(100%, calc((100dvh - 140px) * 0.9));}
+  #gameview .yutboardwrap{width:min(100%, calc(100dvh - 330px));}
+  #gameview .g2grid, #gameview .msgrid, #gameview .bpgrid, #gameview .c4board, #gameview .slgrid, #gameview .pipwrap,
+  #gameview .flgrid, #gameview .peggrid, #gameview .wkboard, #gameview .odgrid, #gameview .fmgrid, #gameview .sngrid,
+  #gameview .mzgrid, #gameview .cwgrid, #gameview .sudgrid{width:min(100%, calc(100dvh - 250px));}
+  #gameview .hxboard{width:min(100%, calc(100dvh - 170px));}
+}
+@media (min-width:760px){
+  /* PC: 좁은 노트북 높이에서도 판·컨트롤이 다 들어오도록 94dvh 기준으로 계산(안 들어가면 스크롤 허용) */
+  #gameview .gv-sheet{overflow-y:auto;}
+  #gameview .gv-body{overflow:visible;}
+  #gameview .board:not(.iboard):not(.board--light){width:min(100%, calc(94dvh - 230px), 800px);}
+  #gameview .board.iboard{width:min(100%, calc(94dvh - 230px), 900px);}
+  #gameview .board--go{width:min(100%, calc(94dvh - 300px), 900px);}
+  #gameview .board--xiangqi{width:min(100%, calc((94dvh - 230px) * 0.9), 800px);}
+  #gameview .jgboard{width:min(100%, calc((94dvh - 230px) * 0.9), 820px);}
+  #gameview .yutboardwrap{width:min(100%, calc(94dvh - 330px), 520px);}
+  #gameview .g2grid, #gameview .msgrid, #gameview .bpgrid, #gameview .c4board, #gameview .slgrid, #gameview .pipwrap,
+  #gameview .flgrid, #gameview .peggrid, #gameview .wkboard, #gameview .odgrid, #gameview .fmgrid, #gameview .sngrid,
+  #gameview .mzgrid, #gameview .cwgrid, #gameview .sudgrid{width:min(100%, calc(94dvh - 300px), 620px);}
+  #gameview .hxboard{width:min(100%, calc(94dvh - 220px), 640px);}
+  #gameview .fc-top, #gameview .fc-tab{max-width:760px; margin-left:auto; margin-right:auto;}
+  #gameview .sp-tab{max-width:900px; margin-left:auto; margin-right:auto;}
+  /* PC에서도 화투·하나후다 상대 패·먹은 패를 크게 */
+  #gameview .mtgback{width:18px; height:28px; border-radius:3px;}
+  #gameview .hnd__backs .hnback{width:18px; height:28px; border-radius:3px;}
+  #gameview .mtg__got .mtgmini, #gameview .hnd__got .hnmini{width:27px; height:40.5px; border-radius:4px;}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{gap:2px; max-height:83px; min-height:40.5px;}
+}
+
+/* 6) 화투(고스톱·맞고) / 하나후다 — 상대 패·먹은 패·바닥 패·내 패 확대 */
+@media (max-width:759px){
+  #gameview .mtg, #gameview .hnd{gap:3px;}
+  #gameview .mtgback{width:18px; height:28px; border-radius:3px;}
+  #gameview .hnd__backs .hnback{width:18px; height:28px; border-radius:3px;}
+  #gameview .mtg__aihead, #gameview .hnd__aihead{min-height:28px; font-size:13.5px;}
+  #gameview .mtg__got, #gameview .hnd__got{gap:4px;}
+  #gameview .mtg__got .mtgzone, #gameview .hnd__got .hnzone{padding:2px 3px; gap:1px; min-height:0; border-radius:7px;}
+  #gameview .mtg__got .mtgzone__lbl, #gameview .hnd__got .hnzone__lbl{font-size:11.5px; line-height:1.15;}
+  #gameview .mtg__got .mtgmini{width:27px; height:40.5px; border-radius:4px;}
+  #gameview .hnd__got .hnmini{width:27px; height:40.5px; border-radius:4px;}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{gap:1px; max-height:82px; min-height:40.5px;}
+  #gameview .mtg__field .mtgcard{max-width:66px;}
+  #gameview .mtg__hand .mtgcard{max-width:66px;}
+  #gameview .mtg__field{gap:3px; padding:3px 2px; min-height:0;}
+  #gameview .mtg__table{padding:4px 5px 5px;}
+  #gameview .mtg__tabletop{margin-bottom:2px;}
+  #gameview .mtg__fieldhead{font-size:12px;}
+  #gameview .mtg__status, #gameview .hnd__status{font-size:13px; min-height:18px; line-height:1.2;}
+  #gameview .hnd__field .hncard{width:100%; max-width:68px;}
+  #gameview .hnd__hand .hncard{max-width:66px;}
+}
+
+/* 7) 섯다 — 카드 104×156 → 148×222 */
+@media (max-width:759px){
+  #gameview .sdtcard{width:min(38vw,148px);}
+  #gameview .sdt__side{gap:2px;}
+  #gameview .sdt__table{gap:4px;}
+}
+
+/* 8) 포커·블랙잭·바카라·하트 (트럼프 실물 카드) */
+@media (max-width:759px){
+  #gameview .v6card--art{width:74px; height:104px;}
+  #gameview .v6hand{gap:3px;}
+  #gameview [data-bc-player] .v6card--art, #gameview [data-bc-banker] .v6card--art{width:118px; height:177px;}
+  #gameview .v6card--art small{font-size:11px;}
+}
+
+/* 9) 마작(텐파이 연습) 패 확대 */
+@media (max-width:759px){
+  #gameview .mjwrap .mjtile{width:clamp(52px,15.4vw,62px);}
+  #gameview .mjopts .mjtile{width:clamp(60px,19vw,84px);}
+  #gameview .mjhand{gap:4px; margin:4px 0 6px;}
+  #gameview .mjopts{gap:6px; margin:6px 0;}
+  #gameview .mjopt{min-height:112px; padding:4px;}
+}
+
+/* 10) 카드놀이(솔리테어·프리셀·스파이더): 간격을 줄여 카드를 넓게 */
+@media (max-width:759px){
+  #gameview .sol__top, #gameview .sol__tab{gap:3px;}
+  #gameview .fc-top__free, #gameview .fc-top__found{gap:3px;}
+  #gameview .fc-tab{gap:2px;}
+  #gameview .sp-tab{gap:1.5px;}
+}
+
+/* 11) 윷놀이·야추·빙고 — 말·주사위·판 확대 + 한 화면 맞춤 */
+@media (max-width:759px){
+  #gameview .yutstick{width:56px; height:24px;}
+  #gameview .yutpiece{width:30px; height:30px; font-size:13px;}
+  #gameview .ycdie{width:58px; height:58px; font-size:34px;}
+  #gameview .ycrow{padding:3px 8px; font-size:13px;}
+  #gameview .bggrid{width:min(96vw, 368px);}
+  #gameview .bggrid--ai{width:min(50vw, 186px);}
+  #gameview .bglabel{margin:1px 0; font-size:12.5px; line-height:1.2;}
+  #gameview .ttcanvas{width:auto; height:min(calc(100dvh - 250px), 470px); max-width:100%;}
+}
+
+/* 12) v6 카드게임(포커·블랙잭·바카라·하트): 실물 질감 래퍼 여백을 줄여 5장이 한 줄에 */
+#gameview #gv-body .v6wrap{padding:6px 2px;}
+
+/* 13) 펠트 패널 내부 여백 축소 — 마작·솔리테어·프리셀·스파이더를 한 줄에 더 크게 */
+#gameview #gv-body:has(.mjwrap),
+#gameview #gv-body:has(.sol),
+#gameview #gv-body:has(.fc-top),
+#gameview #gv-body:has(.sp-top){padding:4px 2px;}
+
+/* 14) 모바일 보정: 긴 현지어 룸바 버튼은 필요할 때만 두 줄로 접기(가로 잘림 방지) */
+@media (max-width:759px){
+  #gameview #gv-roombar .roombar{flex-wrap:wrap; overflow:visible; row-gap:2px; justify-content:center;}
+}
+/* 15) 함대 격침전: 목표 격자 + 내 격자 두 판이 한 화면에 함께 들어오도록 */
+@media (max-width:759px){
+  #gameview .v6grid[data-bs-target], #gameview .v6grid[data-bs-own]{width:min(100%, calc((100dvh - 262px) / 2))!important; margin:0 auto;}
+}
+/* 16) 프리셀·스파이더 열 패딩 제거 → 카드 1px 더 크게 */
+@media (max-width:759px){
+  #gameview .fc-col, #gameview .sp-col{padding:0;}
+}
+
+/* 17) 2026-12-22 설치 안내 — 인앱→Chrome 설치 버튼 강조 + 보조 안내 */
+@keyframes pwaInstallGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,79,0)}50%{box-shadow:0 0 0 6px rgba(255,201,79,.6)}}
+.pwa-install-glow{animation:pwaInstallGlow 1.15s ease-in-out infinite}
+.pwa-fallback[data-pwa-branch="android-guide"]{font-weight:800; font-size:15.5px}
+@media (prefers-reduced-motion:reduce){ .pwa-install-glow{animation:none} }
+
+/* 18) 2026-12-22 급수 선택(상세) 화면 — 게임 소개·모드 안내 기본 접힘 토글 + 화투 실물 패 아이콘 */
+.gd-intro-toggle{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:46px; padding:8px 12px;
+  border-radius:14px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); font-size:15px; font-weight:900;
+  font-family:inherit; cursor:pointer; text-align:center; box-shadow:0 2px 0 rgba(0,0,0,.06);}
+.gd-intro-toggle:active{transform:translateY(1px)}
+.gd-intro-toggle[aria-expanded="true"]{background:var(--soft)}
+.gd-intro{display:flex; flex-direction:column; gap:10px}
+.gd-intro[hidden]{display:none!important}
+.gcard__ico--img{padding:2px; background:transparent; border-color:var(--r4-line)}
+.gcard__ico--img img{display:block; width:100%; height:100%; object-fit:contain; border-radius:6px}
+.gd-hero__ico img{display:block; width:100%; height:100%; object-fit:contain; border-radius:10px}
+
+/* 19) 2026-12-22 급수 선택(상세) 모바일: 급수 칸 4열 컴팩트 + [게임 입장] 바 항상 화면 아래 고정 */
+@media (max-width:759px){
+  body.detail-open #gamedetail{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  body.detail-open .gd-enterbar{position:fixed; left:6px; right:6px; bottom:calc(6px + env(safe-area-inset-bottom)); z-index:60;
+    max-width:1180px; margin:0 auto; box-shadow:0 10px 28px -10px rgba(90,60,10,.55);}
+  .gd-stages .stgroup__cells{grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px;}
+  .gd-stages .stcell{min-height:50px; padding:3px 2px;}
+  .gd-stages .stcell__label{font-size:13.5px;}
+  .gd-stages .stcell__sub{font-size:10.5px;}
+  .gd-stages .stcell__stat{font-size:10px;}
+  .gd-stages .stgroup{padding:4px 0 1px;}
+  .gd-stages .gd-h2{margin-bottom:3px; font-size:15px;}
+  .gd-stages{padding:8px 8px 6px;}
+}
+
+/* 20) 2026-12-22 고스톱·맞고 액션 배너(한 줄 뜻) + 폭탄 3장 투하·흔들림·피 이동 모션 */
+.mtgfx.mtgfx--big{display:inline-flex; flex-direction:column; align-items:center; gap:3px; padding:8px 16px 9px; border-radius:18px;
+  font-size:clamp(22px,6.6vw,32px); line-height:1.12; border-width:3px; box-shadow:0 10px 28px rgba(0,0,0,.5); animation:fxPopBig 1.15s ease forwards;}
+.mtgfx__title{display:block; font-size:clamp(24px,7.4vw,36px); font-weight:900; letter-spacing:-.02em;}
+.mtgfx__sub{display:block; font-size:clamp(13px,3.7vw,16.5px); font-weight:900; color:#FFF9E9; text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:rgba(0,0,0,.32); border-radius:999px; padding:2px 10px; white-space:nowrap; max-width:88vw; overflow:hidden; text-overflow:ellipsis;}
+@keyframes fxPopBig{0%{transform:scale(.45); opacity:0}14%{transform:scale(1.12); opacity:1}26%{transform:scale(1)}82%{opacity:1; transform:scale(1)}100%{opacity:0; transform:scale(1.06) translateY(-10px)}}
+.mtgfx.is-jjok{background:linear-gradient(180deg,#FFE29A,#FFC94F); color:#3A2700;}
+.mtgfx.is-jjok .mtgfx__sub{background:rgba(90,50,0,.8);}
+.mtgfx.is-pibak,.mtgfx.is-gwangbak{background:linear-gradient(180deg,#FF8A6B,#E04A2B); color:#FFF9E9;}
+.mtgfx.is-ppeok{background:linear-gradient(180deg,#9AA6B2,#5B6570); color:#FFF9E9;}
+.mtg__table.is-shake{animation:mtgTblShake .58s cubic-bezier(.36,.07,.19,.97) both;}
+@keyframes mtgTblShake{10%,90%{transform:translate(-2px,1px) rotate(-.3deg)}20%,80%{transform:translate(4px,-2px) rotate(.4deg)}30%,50%,70%{transform:translate(-6px,3px) rotate(-.5deg)}40%,60%{transform:translate(6px,-3px) rotate(.5deg)}}
+.mtgbombdrop{position:absolute; inset:0; pointer-events:none; z-index:9; display:flex; align-items:center; justify-content:center; gap:10px;}
+.mtgbombcard{display:block; width:44px; height:66px; border-radius:6px; background:linear-gradient(135deg,#D8231E,#8E1410); border:2px solid #FFD45C;
+  box-shadow:0 6px 14px rgba(0,0,0,.45); animation:mtgBombDrop .66s cubic-bezier(.25,.9,.3,1.25) both; animation-delay:var(--d,0s);}
+@keyframes mtgBombDrop{0%{transform:translateY(-96px) scale(1.3) rotate(-14deg); opacity:0}55%{transform:translateY(6px) scale(.98) rotate(4deg); opacity:1}75%{transform:translateY(-6px) scale(1.04) rotate(-2deg)}100%{transform:translateY(0) scale(.92) rotate(0); opacity:.15}}
+.mtgfly.is-pi-steal .mtgfly__inner{filter:drop-shadow(0 0 10px #FFD45C) drop-shadow(0 0 18px rgba(255,212,92,.85));}
+.mtgfly.is-pi-steal{animation:piStealPulse .3s ease-in-out infinite alternate;}
+@keyframes piStealPulse{from{filter:drop-shadow(0 0 4px #FFD45C)}to{filter:drop-shadow(0 0 14px #FFE29A)}}
+@media (prefers-reduced-motion:reduce){ .mtg__table.is-shake,.mtgbombcard,.mtgfly.is-pi-steal{animation:none!important} }
+
+/* 21) 2026-12-22 장기 장군·멍군·외통수 / 바둑 따냄 시각 강조 */
+.jgboard{position:relative;}
+.jgboard.is-jcheck{animation:jgCheckShake .5s ease; box-shadow:0 0 0 4px #E0492B, 0 0 28px 6px rgba(224,73,43,.8), 0 12px 28px -12px rgba(80,50,10,.7)!important;}
+.jgboard.is-jcheck::after{content:""; position:absolute; inset:0; border-radius:14px; box-shadow:inset 0 0 36px 6px rgba(224,40,30,.6); pointer-events:none; animation:jgCheckPulse .55s ease-in-out 2;}
+@keyframes jgCheckShake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-4px,2px)}40%,60%{transform:translate(4px,-2px)}}
+@keyframes jgCheckPulse{from{opacity:.25}to{opacity:1}}
+.board--go{position:relative;}
+.board--go.is-capflash{animation:goCapShake .42s ease; box-shadow:0 0 0 4px #FFC94F, 0 0 26px 6px rgba(255,201,79,.8)!important;}
+.board--go.is-capflash::after{content:""; position:absolute; inset:0; border-radius:14px; box-shadow:inset 0 0 34px 6px rgba(255,201,79,.65); pointer-events:none;}
+@keyframes goCapShake{15%{transform:translate(-3px,1px)}30%{transform:translate(3px,-2px)}45%{transform:translate(-2px,1px)}60%{transform:translate(2px,-1px)}}
+@media (prefers-reduced-motion:reduce){ .jgboard.is-jcheck,.board--go.is-capflash{animation:none!important} }
+
+/* 22) 2026-12-22 턴 무입력 초읽기 (5·4·3·2·1) 큰 숫자 + 똑딱 팝 */
+.kp-countdown{position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); z-index:265; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:0; padding:10px 26px 12px; border-radius:26px;
+  background:rgba(22,18,12,.78); border:3px solid #FFD45C; box-shadow:0 12px 36px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.12);}
+.kp-countdown[hidden]{display:none!important;}
+.kpc__label{font-size:clamp(14px,3.8vw,17px); font-weight:900; color:#FFE9B0; letter-spacing:.02em; white-space:nowrap;}
+.kpc__num{font-size:clamp(76px,23vw,128px); font-weight:900; line-height:.95; color:#FFF6DD; letter-spacing:-.03em;
+  text-shadow:0 4px 0 #8E1F18, 0 8px 18px rgba(0,0,0,.55);}
+.kp-countdown.is-tick .kpc__num{animation:kpcPop .92s ease-out;}
+@keyframes kpcPop{0%{transform:scale(1.6); color:#FF7A5C;}45%{transform:scale(1); color:#FFF6DD;}100%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){ .kp-countdown.is-tick .kpc__num{animation:none;} }
+
+/* 23) 2026-12-22 라운드 종료 결과(화투 등)가 100dvh 1화면 안에 버튼까지 들어오도록 결과 상자 압축 */
+#gameview .mtg[data-mtg-over="1"] .mtg__status,
+#gameview .mtg[data-mtg-over="1"] .mtg__hand{display:none;}
+#gameview .result{margin:6px auto 0; padding:8px 10px;}
+#gameview .result h3{font-size:clamp(17px,4.8vw,21px); margin:0 0 2px; line-height:1.25;}
+#gameview .result p{font-size:13.5px; margin:0 0 5px;}
+#gameview .result .mtg__bd{margin:3px 0; padding:4px 7px; font-size:11.5px; line-height:1.35;}
+#gameview .resultstats{padding:4px 8px; margin:4px 0 2px; font-size:12px;}
+#gameview .resultstats__t{font-size:10.5px;}
+#gameview .resultstats__v{font-size:12.5px;}
+#gameview .result .ctrls{margin:4px 0 2px; gap:6px;}
+#gameview .result .btn{min-height:42px; font-size:14px; padding:4px 10px;}
+
+/* ============================================================================
+   2026-12-22 RESPONSIVE v2 — 폰·태블릿·PC 전용 레이아웃 + 높이(dvh) 비례 자동 크기
+   · 폰(≤759px): 390×844의 slim1 최대 크기를 유지하면서, 화면이 낮아질수록(360×640·390×660)
+     상단 바·룸바·먹은 패·보조 칸을 먼저 압축하고 카드/패/보드는 100dvh 비례로 자동 축소.
+   · 태블릿(≥760px)/PC(≥1080px): 전용 넉넉한 크기(1화면).
+   · 아주 낮은 화면(높이<600px 가로모드 등)·글꼴 확대 시에는 gv-body 스크롤 폴백 → 잘림 0.
+   ============================================================================ */
+
+/* ---------- R1) 폰: 상단 크롬(헤더·룸바·버튼·상태바)이 화면 높이에 비례 ---------- */
+@media (max-width:759px){
+  #gameview .gv-sheet{
+    --gv-gap: clamp(1px, .24dvh, 2px);
+    --gv-pad: clamp(1px, .24dvh, 2px);
+    --gv-top-h: clamp(30px, 4.98dvh, 42px);
+    --gv-exit: clamp(27px, 4.5dvh, 38px);
+    --gv-room-h: clamp(20px, 3.08dvh, 26px);
+    --gv-btn-h: clamp(32px, 5.45dvh, 46px);
+    --gv-fs-title: clamp(13px, 2.25dvh, 19px);
+    --gv-fs-stage: clamp(9.5px, 1.48dvh, 12.5px);
+    gap: var(--gv-gap);
+    padding: var(--gv-pad) 2px calc(var(--gv-pad) + env(safe-area-inset-bottom));
+  }
+  #gameview .gv-top{height:var(--gv-top-h); min-height:var(--gv-top-h); max-height:var(--gv-top-h);}
+  #gameview .gv-top .gv-title{font-size:var(--gv-fs-title);}
+  #gameview .gv-top #gv-nowstage{height:clamp(20px,3.08dvh,26px); min-height:clamp(20px,3.08dvh,26px); max-height:clamp(20px,3.08dvh,26px);
+    line-height:clamp(18px,2.85dvh,24px); font-size:var(--gv-fs-stage);}
+  #gameview .gv-top #gv-back.gv-exit{flex-basis:var(--gv-exit); width:var(--gv-exit); height:var(--gv-exit); min-height:var(--gv-exit); max-height:var(--gv-exit);
+    font-size:clamp(12px,1.9dvh,16px);}
+  #gameview #gv-roombar .roombar{padding:clamp(1px,.24dvh,2px) 4px;}
+  #gameview #gv-roombar .roombar .btn, #gameview #gv-roombar .roombar__toggle, #gameview #gv-roombar .roombar__duel, #gameview #gv-roombar .roombar__big{
+    min-height:var(--gv-room-h); height:var(--gv-room-h); font-size:clamp(10px,1.36dvh,11.5px); padding:0 6px;}
+  #gameview #gv-roombar .roombar__label{font-size:clamp(10px,1.36dvh,11.5px);}
+  /* 스크롤 폴백: 어떤 화면에서도 잘려서 못 누르는 일이 없게 */
+  #gameview .gv-body{overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
+  #gameview .statusbar{min-height:0; font-size:clamp(12.5px,1.95dvh,15.5px); line-height:1.22; margin:1px 0 clamp(2px,.5dvh,5px);}
+  #gameview .statusbar.v6status{font-size:clamp(12.5px,1.9dvh,15px);}
+  #gameview .ctrls{margin:clamp(2px,.5dvh,6px) 0 2px; gap:clamp(4px,.8dvh,8px);}
+  #gameview .ctrls .btn, #gameview .v6row .btn, #gameview .v6row .v6btn, #gameview .v6btn{min-height:var(--gv-btn-h); font-size:clamp(12px,1.78dvh,14.5px); padding:4px 10px;}
+  #gameview .v5chip, #gameview .v6chip{padding:clamp(2px,.6dvh,4px) 10px; font-size:clamp(11.5px,1.75dvh,13.5px); margin:0 auto;}
+  #gameview .v6msg{min-height:clamp(15px,2.2dvh,22px); font-size:clamp(12px,1.75dvh,14.5px); line-height:1.2;}
+  #gameview .v6note{font-size:clamp(10.5px,1.4dvh,13px); line-height:1.25;}
+  #gameview .v6row{gap:clamp(4px,.7dvh,6px);}
+
+  /* 화투·하나후다(맞고·고스톱) — 높이 비례. 844에서는 slim1 최대 크기 그대로 */
+  #gameview .mtg, #gameview .hnd{gap:clamp(1px,.36dvh,3px);}
+  #gameview .mtg__scorebar, #gameview .hnd__scorebar{font-size:clamp(10px,1.48dvh,12.5px); line-height:1.15;}
+  #gameview .mtg__aihead, #gameview .hnd__aihead{min-height:clamp(18px,3.33dvh,28px); font-size:clamp(10.5px,1.6dvh,13.5px); gap:clamp(3px,.7dvh,6px);}
+  #gameview .mtgback, #gameview .hnback{width:clamp(12px,2.14dvh,18px); height:clamp(19px,3.33dvh,28px);}
+  #gameview .mtg__got .mtgzone, #gameview .hnd__got .hnzone{padding:clamp(1px,.24dvh,2px) 3px;}
+  #gameview .mtg__got .mtgzone__lbl, #gameview .hnd__got .hnzone__lbl{font-size:clamp(10px,1.36dvh,11.5px);}
+  #gameview .mtg__got .mtgmini, #gameview .hnd__got .hnmini{width:clamp(19px,3.2dvh,27px); height:clamp(28.5px,4.8dvh,40.5px);}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{gap:1px; max-height:clamp(58px,9.72dvh,82px); min-height:clamp(28.5px,4.8dvh,40.5px);}
+  #gameview .mtg__table{padding:clamp(2px,.5dvh,4px) 5px clamp(3px,.6dvh,5px);}
+  #gameview .mtg__tabletop{margin-bottom:clamp(0px,.24dvh,2px);}
+  #gameview .mtg__field{gap:clamp(2px,.36dvh,3px); padding:clamp(1px,.36dvh,3px) 2px;}
+  #gameview .mtg__fieldhead{font-size:clamp(10px,1.42dvh,12px);}
+  #gameview .mtg__stock{min-height:clamp(22px,4.03dvh,34px); padding:2px 6px 2px clamp(25px,4.27dvh,36px);}
+  #gameview .mtg__stock .mtgback--stack{width:clamp(14px,2.37dvh,20px); height:clamp(21px,3.55dvh,30px);}
+  #gameview .mtg__stockn{font-size:clamp(9.5px,1.3dvh,11px);}
+  #gameview .mtg__field .mtgcard{max-width:clamp(46px,9.0dvh,66px);}
+  #gameview .mtg__hand .mtgcard{max-width:clamp(48px,9.0dvh,66px);}
+  #gameview .hnd__field .hncard{max-width:clamp(46px,9.0dvh,68px);}
+  #gameview .hnd__hand .hncard{max-width:clamp(48px,9.0dvh,66px);}
+  #gameview .mtg__hand, #gameview .hnd__hand{gap:clamp(2px,.36dvh,3px);}
+  #gameview .mtg__status, #gameview .hnd__status{font-size:clamp(11px,1.55dvh,13px); min-height:clamp(14px,2.13dvh,18px);}
+  #gameview .mtg__slot, #gameview .hnd__slot{margin-top:clamp(1px,.24dvh,4px);}
+
+  /* 섯다 — 카드 높이 비례(844 148×222 유지) */
+  #gameview .sdt__table{gap:clamp(2px,.5dvh,4px);}
+  #gameview .sdt__side{gap:clamp(1px,.3dvh,2px);}
+  #gameview .sdt__who{font-size:clamp(10.5px,1.5dvh,12.5px);}
+  #gameview .sdt__cards{gap:clamp(4px,.9dvh,10px);}
+  #gameview .sdtcard{width:min(38vw, 17.55dvh, 148px);}
+  #gameview .sdt__pot{font-size:clamp(11px,1.6dvh,13px); padding:clamp(2px,.5dvh,4px) 10px;}
+  #gameview .sdt__handname{font-size:clamp(11px,1.55dvh,13px); min-height:clamp(14px,2dvh,20px);}
+  #gameview .sdt__msg{min-height:clamp(15px,2.2dvh,20px); font-size:clamp(11px,1.55dvh,13px);}
+  #gameview .sdt__ctrl .btn{min-height:var(--gv-btn-h);}
+
+  /* 빙고 */
+  #gameview .bggrid{gap:clamp(3px,.6dvh,5px); width:min(94vw, 44dvh, 368px); margin-bottom:clamp(1px,.5dvh,4px);}
+  #gameview .bggrid--ai{gap:2px; width:min(50vw, 22.5dvh, 186px);}
+  #gameview .bglabel{font-size:clamp(11px,1.55dvh,13.5px); margin:clamp(1px,.4dvh,4px) 0 1px;}
+
+  /* 야추 */
+  #gameview .ycdie{width:clamp(44px,6.9dvh,58px); height:clamp(44px,6.9dvh,58px); font-size:clamp(24px,5.4dvh,34px);}
+  #gameview .ycdice{gap:clamp(4px,.8dvh,8px); margin:clamp(2px,.6dvh,6px) 0;}
+  #gameview .ycrow{padding:clamp(2px,.45dvh,3px) 8px; font-size:clamp(11px,1.55dvh,13px);}
+  #gameview .yctable{gap:clamp(2px,.45dvh,4px); margin:clamp(2px,.4dvh,4px) 0;}
+  #gameview .ycrow__btn{min-height:clamp(26px,4.6dvh,36px);}
+
+  /* 프리셀(솔리테어 계열) — 카드 높이 비례 */
+  #gameview .fc-top{margin:clamp(2px,.4dvh,4px) auto clamp(2px,.6dvh,6px); width:min(100%,47dvh);}
+  #gameview .fc-tab{margin:clamp(2px,.4dvh,4px) auto; max-width:47dvh;}
+  #gameview .fc-col{min-height:clamp(40px,7.35dvh,62px);}
+
+  /* 마작 — 타일 dvh 비례(844 60×86 유지) */
+  #gameview .mjwrap .mjtile{width:clamp(44px, min(15.4vw, 8.0dvh), 62px);}
+  #gameview .mjopts .mjtile{width:clamp(48px, min(19vw, 10.5dvh), 84px);}
+  #gameview .mjhand{gap:clamp(3px,.5dvh,4px); margin:clamp(2px,.5dvh,4px) 0 clamp(3px,.7dvh,6px);}
+  #gameview .mjopts{gap:clamp(4px,.8dvh,6px); margin:clamp(2px,.6dvh,6px) 0;}
+  #gameview .mjopt{min-height:clamp(76px,11dvh,112px); padding:4px;}
+
+  /* 다트·볼링·컬링 — 보드 폭 dvh 비례(자체 주입 CSS보다 우선) */
+  #gameview .rt-dartboard{width:min(88vw, 330px, calc(100dvh - 420px)); min-width:190px;}
+  #gameview .rt-bowl-lane, #gameview .rt-curling-sheet{width:min(88vw, 40dvh, 340px);}
+
+  /* 카드게임(v6) — 실물 트럼프 카드 높이 비례 (844: 56×78 기본 / 8번 규칙 74×104 덮어쓰기 유지) */
+  #gameview .v6card--art{width:clamp(52px,8.8dvh,74px); height:clamp(73px,12.38dvh,104px);}
+  #gameview [data-bc-player] .v6card--art, #gameview [data-bc-banker] .v6card--art{width:clamp(70px,14dvh,118px); height:clamp(105px,21dvh,177px);}
+  #gameview .v6hand{gap:clamp(2px,.45dvh,3px);}
+  #gameview .v6wrap{gap:clamp(3px,.7dvh,9px);}
+}
+
+/* ---------- R2) 짧은 폰(높이 ≤760px): 먹은 패 4구역을 한 줄(라벨+미니카드)로 압축 ---------- */
+@media (max-width:759px) and (max-height:760px){
+  #gameview .mtg__got .mtgzone, #gameview .hnd__got .hnzone{flex-direction:row; align-items:center; gap:2px;}
+  #gameview .mtg__got .mtgzone__lbl, #gameview .hnd__got .hnzone__lbl{flex:0 0 auto; overflow:visible;}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{flex-wrap:nowrap; max-height:none; min-height:0; overflow:hidden;}
+}
+
+/* ---------- R3) 아주 낮은 화면(높이 <600px · 폰 가로모드 등): 스크롤 폴백 ---------- */
+@media (max-height:599px){
+  #gameview .gv-sheet{overflow-y:auto;}
+  #gameview .gv-body{overflow-y:auto!important; overflow-x:hidden;}
+  #gameview .mtg__got .mtgzone, #gameview .hnd__got .hnzone{flex-direction:row; align-items:center; gap:2px;}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{flex-wrap:nowrap; max-height:none; min-height:0; overflow:hidden;}
+}
+
+/* ---------- R4) 태블릿(≥760px): 전용 넉넉한 크기 ---------- */
+@media (min-width:760px){
+  /* 화투: 먹은 패 4구역 한 줄(라벨+미니카드) + 손패 10장 한 줄 + 카드 94dvh 비례 */
+  #gameview .mtg__got .mtgzone, #gameview .hnd__got .hnzone{flex-direction:row; align-items:center; gap:4px;}
+  #gameview .mtg__got .mtgzone__lbl, #gameview .hnd__got .hnzone__lbl{flex:0 0 auto; overflow:visible;}
+  #gameview .mtg__got .mtgzone__cards, #gameview .hnd__got .hnzone__cards{flex-wrap:nowrap; max-height:none; min-height:0; overflow:hidden;}
+  #gameview .mtg__field .mtgcard, #gameview .mtg__hand .mtgcard{max-width:min(86px, 9.4dvh);}
+  #gameview .mtg__hand{grid-template-columns:repeat(10, minmax(0,1fr));}
+  #gameview .hnd__field .hncard, #gameview .hnd__hand .hncard{max-width:min(86px, 7.8dvh);}
+  #gameview .mtg__got .mtgmini, #gameview .hnd__got .hnmini{width:min(27px,3.6dvh); height:min(40.5px,5.4dvh);}
+  /* 빙고 */
+  #gameview .bggrid{width:min(94vw, 36dvh, 360px);}
+  #gameview .bggrid--ai{width:min(62vw, 17dvh, 220px);}
+  #gameview .bglabel{font-size:14px; margin:1px 0;}
+  #gv-body:has(.bggrid) .statusbar{font-size:16px; min-height:0; margin:0 0 2px; line-height:1.2;}
+  #gv-body:has(.bggrid) .v5chip{padding:2px 10px; font-size:12.5px; margin:0 auto;}
+  #gv-body:has(.bggrid) .ctrls{margin:2px 0;}
+  #gv-body:has(.bggrid) .ctrls .btn{min-height:42px; font-size:14.5px;}
+  /* 백개먼: 두 보드 폭을 94dvh에 맞춰 */
+  #gameview #gv-body:has([data-bg-pt]) [data-bg-ai], #gameview #gv-body:has([data-bg-pt]) [data-bg-me]{width:min(100%, calc((94dvh - 300px) * 1.72))!important; margin-left:auto!important; margin-right:auto!important;}
+  /* 쇼기: 판을 조금 줄여 버튼까지 1화면 */
+  #gameview .board.board--shogi{width:min(100%, calc(94dvh - 246px), 800px)!important;}
+  /* 크로스워드(인라인 width 덮어쓰기) */
+  #gameview .cwgrid{width:min(100%, 460px, calc(94dvh - 400px))!important;}
+  /* 야추: 룸 넉넉히 2열 배치(태블릿·PC) */
+  #gameview .yctable{display:grid; grid-template-columns:1fr 1fr; gap:4px; max-width:900px; margin-left:auto; margin-right:auto;}
+  #gameview .ycrow{padding:3px 8px;}
+  #gameview .ycdie{width:clamp(48px, 7.2dvh, 64px); height:clamp(48px, 7.2dvh, 64px); font-size:clamp(28px,4.6dvh,42px);}
+  /* 프리셀: 상단 자유칸·카드 크기를 화면 높이에 맞춰 1화면 */
+  #gameview .fc-top{max-width:min(760px, 74dvh); margin-left:auto; margin-right:auto;}
+  #gameview .fc-top__free, #gameview .fc-top__found{max-width:calc(50% - 3px);}
+  #gameview .fc-tab{max-width:min(100%, calc((94dvh - 300px) * .74)); margin-left:auto; margin-right:auto;}
+  /* 함대 격침전: 두 격자가 94dvh 안에 함께 */
+  #gameview .v6grid[data-bs-target], #gameview .v6grid[data-bs-own]{width:min(100%, calc((94dvh - 300px) / 2))!important; margin:0 auto;}
+  /* 다트 */
+  #gameview .rt-dartboard{width:min(88vw, 330px, calc(94dvh - 430px)); min-width:190px;}
+}
+
+/* ---------- R5) PC(≥1080px): 더 넉넉한 전용 크기 ---------- */
+@media (min-width:1080px){
+  #gameview .gv-sheet{max-width:1280px; margin:0 auto;}
+  #gameview .mtg, #gameview .hnd{max-width:980px;}
+  #gameview .mtg__field .mtgcard, #gameview .mtg__hand .mtgcard{max-width:min(92px, 9.4dvh);}
+  #gameview .bggrid{width:min(94vw, 36dvh, 380px);}
+  #gameview .bggrid--ai{width:min(62vw, 17dvh, 230px);}
+  #gameview .yctable{max-width:1080px;}
+  #gameview .fc-tab{max-width:min(100%, calc((94dvh - 280px) * .78));}
+  #gameview .cwgrid{width:min(100%, 460px, calc(94dvh - 400px))!important;}
+  #gameview .rt-dartboard{width:min(88vw, 340px, calc(94dvh - 430px));}
+}

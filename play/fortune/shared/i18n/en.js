@@ -401,6 +401,20 @@
         'money-leaks': '33 Silent Money Leaks', 'etf-dividend-start': 'First ETF & Dividend Investing', 'bizcalc-kit': 'Freelance & Solo Business Calculators', 'one-line-biz': 'One-Line Leverage', 'career-40-reset': '40+ Career & Asset Reset', 'job-interview-kit': 'Interview & Salary Negotiation Kit', 'ai-workflow': 'AI Workflow Automation — 12 Workflows', 'creator-kit': 'Creator Monetization & Content Calendar', 'calm-boundary': 'Calm Boundaries: 25 Scripts', 'burnout-reset-21': 'The 21-Day Burnout Reset', 'healthy-meeting-guide': 'Healthy Meeting Guide', 'health-aging': 'Slow Aging: Muscle, Glucose, Sleep', 'deep-sleep-routine': '20-Minute Night Routine for Deep Sleep', 'blood-test-decoder': 'Reading Your Blood Test', 'comic-money-escape': 'Paycheck Escape — Webtoon'
       }
     },
-    wheel: { center: 'MY CHART', dayMaster: 'Day Master', elements: 'Elements' }
+    wheel: { center: 'MY CHART', dayMaster: 'Day Master', elements: 'Elements' },
+    /* 2026-12-22 P2-1: shared orange ad/recommendation box + 1-2-3 ranked rotating spider */
+    spider: {
+      label: 'AD · RECOMMENDED',
+      title: 'Free reads & tools to explore next',
+      sub: 'The three links below are other free services recommended by the operator — an ad/recommendation area kept separate from your reading.',
+      ranks: ['#1', '#2', '#3'],
+      go: 'Open now',
+      items: [
+        { key: 'brain', icon: '🧠', title: 'Brain Age Test', desc: 'Find your brain age in 3 minutes — memory, reaction and logic, free and without sign-up.', url: 'https://korenart.kr/play/brain/en/' },
+        { key: 'benefit', icon: '💸', title: 'Hidden benefits & refunds in 30 seconds', desc: 'Pick your age band, household and situation to find benefits you may qualify for.', url: 'https://korenart.kr/play/benefit/en/' },
+        { key: 'tarot', icon: '🔮', title: 'Free Tarot & Dream Dictionary', desc: 'Choose a topic, tap three cards — today’s reading plus 36 dream meanings, free.', url: 'https://korenart.kr/play/tarot/en/' },
+        { key: 'games', icon: '🎮', title: 'GAMEOK Free Games & Puzzles', desc: '100 free games — cards, chess, Go, sudoku, word puzzles — no sign-up.', url: 'https://korenart.kr/play/en/' }
+      ]
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

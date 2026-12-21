@@ -43,7 +43,10 @@
     ko: { card: '카드 게임' },
     en: { card: 'Card Games' },
     ja: { card: 'カードゲーム' },
-    zh: { card: '紙牌遊戲' }
+    zh: { card: '紙牌遊戲' },
+    de: { card: 'Kartenspiele' },
+    fr: { card: 'Jeux de cartes' },
+    es: { card: 'Juegos de cartas' }
   };
   function catLabel(cat, lang) {
     var L = CAT_LABEL[lang] || CAT_LABEL.ko;
@@ -87,6 +90,33 @@
       connect2Ico: '🧩',
       connect2Title: '連連看（配對消除）',
       connect2Desc: '把兩張相同牌用不超過兩次轉彎的路線連起來消除。6×4 到 10×8 共 16 關。'
+    },
+    de: {
+      title: "gameok.net — Kostenlose Spiele & Rätsel | Schach, Solitär, Reversi, Sudoku, Kreuzworträtsel | 100 % gratis",
+      desc: "100 % kostenlos ohne Anmeldung spielen: Schach, Dame, Klondike-Solitär, Reversi, Vier gewinnt, Yacht-Würfelspiel, Sudoku und ein 5-Buchstaben-Worträtsel – dazu jeden Tag eine neue Frage des Tages. Leichte Stufen ab Stufe 1, direkt im Browser.",
+      heroSub: "Klondike-Solitär, Schach, Dame, Yacht-Würfelspiel, Reversi, Vier gewinnt, 5-Buchstaben-Worträtsel, Kreuzworträtsel und Sudoku – dazu jeden Tag eine neue Frage des Tages. Keine Anmeldung, keine Bezahlung, 100 % gratis, sanfte Stufen ab Stufe 1.",
+      chip2: "Solitär · Schach · Sudoku",
+      connect2Ico: "🧩",
+      connect2Title: "Onet – Paare verbinden",
+      connect2Desc: "Verbinde zwei gleiche Felder mit höchstens zwei Kurven. 16 Stufen von 6×4 bis 10×8."
+    },
+    fr: {
+      title: "gameok.net — Jeux et casse-tête gratuits | Échecs, Solitaire, Reversi, Sudoku, Mots croisés | 100 % gratuit",
+      desc: "Jouez 100 % gratuitement sans inscription : échecs, dames, Solitaire Klondike, Reversi, Puissance 4, Yacht aux dés, sudoku et un mot mystère de 5 lettres – plus une nouvelle question du jour chaque matin. Des niveaux faciles dès le niveau 1, dans votre navigateur.",
+      heroSub: "Solitaire Klondike, échecs, dames, Yacht aux dés, Reversi, Puissance 4, mot mystère de 5 lettres, mots croisés et sudoku – plus une nouvelle question du jour chaque matin. Sans inscription, sans paiement, 100 % gratuit, des niveaux doux dès le niveau 1.",
+      chip2: "Solitaire · Échecs · Sudoku",
+      connect2Ico: "🧩",
+      connect2Title: "Onet – associer les paires",
+      connect2Desc: "Reliez deux tuiles identiques avec deux virages au plus. 16 niveaux de 6×4 à 10×8."
+    },
+    es: {
+      title: "gameok.net — Juegos y acertijos gratis | Ajedrez, Solitario, Reversi, Sudoku, Crucigrama | 100 % gratis",
+      desc: "Juega 100 % gratis sin registro: ajedrez, damas, Solitario Klondike, Reversi, Conecta 4, Yate con dados, sudoku y una palabra misteriosa de 5 letras – además de una nueva pregunta del día cada mañana. Niveles fáciles desde el nivel 1, en tu navegador.",
+      heroSub: "Solitario Klondike, ajedrez, damas, Yate con dados, Reversi, Conecta 4, palabra misteriosa de 5 letras, crucigrama y sudoku – además de una nueva pregunta del día cada mañana. Sin registro, sin pago, 100 % gratis, niveles suaves desde el nivel 1.",
+      chip2: "Solitario · Ajedrez · Sudoku",
+      connect2Ico: "🧩",
+      connect2Title: "Onet – unir parejas",
+      connect2Desc: "Une dos fichas iguales con como máximo dos giros. 16 niveles de 6×4 a 10×8."
     }
   };
 
@@ -115,13 +145,34 @@
       freeMapNote: '🎮 所有遊戲免註冊 100% 免費 · 看廣告免費玩',
       nyangTrialNote: '',
       bigRule1: ''
+    },
+    de: {
+      appFreeRefill: '',
+      freeMapNote: '🎮 Alle Spiele 100 % kostenlos ohne Anmeldung · gratis mit Werbung spielen',
+      nyangTrialNote: '',
+      bigRule1: ''
+    },
+    fr: {
+      appFreeRefill: '',
+      freeMapNote: '🎮 Tous les jeux 100 % gratuits sans inscription · jouez gratuitement avec publicités',
+      nyangTrialNote: '',
+      bigRule1: ''
+    },
+    es: {
+      appFreeRefill: '',
+      freeMapNote: '🎮 Todos los juegos 100 % gratis sin registro · juega gratis con anuncios',
+      nyangTrialNote: '',
+      bigRule1: ''
     }
   };
   window.GAMEOK_APPM_UXT = {
     ko: { guideBig: '' },
     en: { guideBig: '' },
     ja: { guideBig: '' },
-    zh: { guideBig: '' }
+    zh: { guideBig: '' },
+    de: { guideBig: '' },
+    fr: { guideBig: '' },
+    es: { guideBig: '' }
   };
 
   /* 깜빡임 방지 — 앱 모드에서 숨길 것은 즉시 CSS 로 차단 */
@@ -138,7 +189,7 @@
     '.ticketpwa', '.ticketchip', '.ticketbox', '.roommodal__vip', '.vipstrip', '.bookcta',
     '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]',
     /* 🔮 사주·운세 진입점 — 운세 페이지의 외부 상담·스토어 링크가 Play 앱 모드에 노출되지 않게 숨김 */
-    '#hub-cat-fortune', '.fortune-slim', '[data-fortune-entry]'
+    '#hub-cat-fortune', '.fortune-slim', '[data-fortune-entry]', '.xstrip', '[data-xentry]', '.ksm-bar', '.ksm-overlay'
   ];
   BLOCK_IDS.forEach(function (id) {
     HIDE_SEL.push('.gcard[data-game="' + id + '"]');
@@ -156,6 +207,9 @@
     if (/^en/.test(h)) return 'en';
     if (/^ja/.test(h)) return 'ja';
     if (/^zh/.test(h)) return 'zh';
+    if (/^de/.test(h)) return 'de';
+    if (/^fr/.test(h)) return 'fr';
+    if (/^es/.test(h)) return 'es';
     return /^ko/.test(h) ? 'ko' : 'ko';
   }
 
@@ -200,7 +254,7 @@
         if (el && el.parentNode) el.parentNode.removeChild(el);
       }
       var sel = [
-        '.fortune-slim', '[data-fortune-entry]',
+        '.fortune-slim', '[data-fortune-entry]', '.xstrip', '[data-xentry]',
         '.freemap__card--book', '.adfree', '.affslot', '.gd-link--lib', '.gd-tickets', '.gd-gcard--duel', '.gd-gcard--big',
         '.sf-adfree', '.sf-credit', '.sf-links a[href*="korenart.kr/store"]',
         '[data-vip-sub]', '[data-vip-badge]', '[data-vip-link]', '[data-hub-big]',
@@ -209,7 +263,7 @@
         '[data-big-bar]', '.roombar__note', '.nyangline',
         '[data-pwa-reward]', '[data-ticket-grant]', '[data-ticket-flash]', '[data-ticket-count]', '[data-library-link]',
         '.ticketpwa', '.ticketchip', '.ticketbox', '.roommodal__vip', '.vipstrip', '.bookcta',
-        '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]', '#kp-return-bar'
+        '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]', '#kp-return-bar', '.ksm-bar', '.ksm-overlay'
       ];
       var nodes = document.querySelectorAll(sel.join(','));
       for (var j = 0; j < nodes.length; j++) { if (nodes[j].parentNode) nodes[j].parentNode.removeChild(nodes[j]); }

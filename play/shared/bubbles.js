@@ -34,7 +34,7 @@
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bb-chip': '1' });
       var msg = KP.v6.msg();
       var gridEl = KP.h('div', { class: 'v6grid', 'data-bb-grid': '1' });
-      gridEl.style.cssText = 'grid-template-columns:repeat(' + W + ',1fr);width:min(94vw,320px);gap:2px';
+      gridEl.style.cssText = 'grid-template-columns:repeat(' + W + ',1fr);width:min(94vw,320px,46dvh);gap:2px';
       var cells = [];
       for (var i = 0; i < W * H; i++) {
         var d = KP.h('div', { class: 'v6cell', 'data-bb-cell': String(i) });

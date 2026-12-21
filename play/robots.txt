@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gameok.net/sitemap.xml
+Sitemap: https://korenart.kr/play/sitemap.xml
+
+#DaumWebMasterTool:32e7f7aa0b259b4cdf7979b1729d17b62b7b17c2ca54242122c4fd2d12941264:ANvGM16H7lreemQleAEgWQ==

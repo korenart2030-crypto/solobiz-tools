@@ -25,7 +25,7 @@
       guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
       guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
       guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 나가기]를 누르면 이 급수 선택 화면으로 돌아와 다른 급수로 다시 도전할 수 있어요.',
-      guideLock: '초급은 전 단계 무료로 열려 있고, 중급은 앞 3단계까지 무료예요. 고급·최고난도는 무료 가입(이메일 1회 등록 또는 AI 무료 가입) 후 열려요.',
+      guideLock: "초급·중급은 전 단계 100% 무료예요. 고급은 이메일을 한 번 등록하면 이 게임이 바로 열리고(전자책 열람권 +1장), 친구 추천(+1장) 또는 글로벌 AI 무료 가입 20초(+3장) 중 하나만 하면 모든 게임의 고급·초고난도까지 영구 해제돼요. 유료 구독자는 미션 없이 전 난이도 즉시 오픈!",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
     en: {
@@ -35,7 +35,7 @@
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Exit] during play to come back to this level-select screen and try another level.',
-      guideLock: 'Beginner levels are all free; intermediate levels 1–3 are free. Advanced and Master levels open after a free sign-up (one email registration or free AI sign-up).',
+      guideLock: "Beginner and Intermediate are 100% free. One email registration opens this game’s Advanced levels (+1 Book Pass), and ONE quick mission — share with a friend (+1 pass) or a free global AI sign-up, 20 s (+3 passes) — unlocks every game’s Advanced and Master levels forever. Subscribers get every level instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
@@ -45,7 +45,7 @@
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[✕ やめる]を押すと、この級選択画面に戻って別の級に挑戦できます。',
-      guideLock: '初級は全ステージ無料で開放、中級は前の3ステージまで無料です。上級・最高難度は無料登録(メール1回またはAI無料登録)後に開放されます。',
+      guideLock: "初級・中級は全ステージ100%無料です。上級はメールを1回登録するとこのゲームがすぐに開き（電子書籍チケット+1枚）、友だち紹介（+1枚）またはグローバルAI無料登録20秒（+3枚）のどちらか1つで、全ゲームの上級・最高難度までずっと解放されます。有料サブスクはミッションなしで全難易度すぐに解放！",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
@@ -55,8 +55,38 @@
       guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「兩」遊戲幣和高手對決的專用房。',
       guideBigTitle: '🔥 高手大局', guideBig: '用「兩」遊戲幣和高手對決的專用房。1,000 萬兩 = 圖書券 1 張。',
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[✕ 離開]即可回到這個選等級畫面，再選其他等級重新挑戰。',
-      guideLock: '初級全部關卡免費開放，中級前面 3 關免費。高級與最高難度需免費註冊（登記一次電郵或免費登記 AI）後開放。',
+      guideLock: "初級・中級全部關卡 100% 免費。只要登記一次電郵，本遊戲的高級立刻開啟（電子書閱覽券 +1 張）；推薦好友（+1 張）或全球 AI 免費註冊 20 秒（+3 張）任選其一，就能永久解鎖所有遊戲的高級與最高難度。付費訂閱不需任務，全難度立即開啟！",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
+    },
+    de: {
+      exit: '✕ Beenden', lobby: '← Spielplatz', selectTitle: 'Stufe wählen', entry: '🎮 Spiel starten', picked: 'Gewählte Stufe',
+      guideTitle: 'Spielmodi', guideAiTitle: '🤖 1 Spieler gegen KI',
+      guideAi: 'Zieh gleich bei deinem Zug. Wenn du gewinnst, geht es Stufe für Stufe höher. Alles 100 % gratis.',
+      guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Nyang-Spielgeld.',
+      guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Nyang-Spielgeld. 10 Mio. Nyang = 1 Buch-Pass.',
+      guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Beenden] während des Spiels kommst du zur Stufenwahl zurück und kannst eine andere Stufe versuchen.',
+      guideLock: "Anfänger und Mittelstufe sind 100 % kostenlos. Einmal E-Mail registrieren öffnet die Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass), und EINE kurze Mission – Freund empfehlen (+1 Pass) oder 20 s kostenlose globale KI-Anmeldung (+3 Pässe) – schaltet Fortgeschritten & Meister aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
+      curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
+    },
+    fr: {
+      exit: '✕ Quitter', lobby: '← Aire de jeux', selectTitle: 'Choisir le niveau', entry: '🎮 Lancer le jeu', picked: 'Niveau choisi',
+      guideTitle: 'Modes de jeu', guideAiTitle: '🤖 1 joueur contre l’IA',
+      guideAi: 'Jouez dès votre tour. Si vous gagnez, vous montez petit à petit au niveau suivant. Tout est 100 % gratuit.',
+      guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
+      guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
+      guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Quitter] vous ramène à cet écran de choix pour essayer un autre niveau.',
+      guideLock: "Débutant et Intermédiaire sont 100 % gratuits. Une inscription e-mail ouvre les niveaux Avancé de ce jeu (+1 Pass Livre), et UNE petite mission — recommander à un ami (+1 pass) ou inscription gratuite à l’IA mondiale, 20 s (+3 pass) — débloque pour toujours Avancé et Maître de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
+      curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
+    },
+    es: {
+      exit: '✕ Salir', lobby: '← Plaza de juegos', selectTitle: 'Elegir nivel', entry: '🎮 Entrar al juego', picked: 'Nivel elegido',
+      guideTitle: 'Modos de juego', guideAiTitle: '🤖 1 jugador contra la IA',
+      guideAi: 'Juega en cuanto sea tu turno. Si ganas, subes poco a poco al siguiente nivel. Todo es 100 % gratis.',
+      guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
+      guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
+      guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Salir] te devuelve a esta pantalla de niveles para probar otro.',
+      guideLock: "Principiante e Intermedio son 100 % gratis. Un registro por correo abre los niveles Avanzado de este juego (+1 Pase de Libro), y UNA misión rápida — recomendar a un amigo (+1 pase) o registro gratis en la IA global, 20 s (+3 pases) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
+      curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
   KP.u = function (k, vars) {
@@ -182,6 +212,40 @@
     } catch (e) {}
   };
 
+  /* ---------- 2026-12-22 모든 게임 공통: 결과(승리·패배) 현지어 축하/위로 멘트 + 승리 박수 ---------- */
+  var RESULT_VOICE = {
+    ko: { win: '축하합니다! 이겼어요!', lose: '아쉬워요. 다음에 다시 도전해요!' },
+    en: { win: 'Congratulations! You win!', lose: 'Too bad. Try again next time!' },
+    ja: { win: 'おめでとうございます！勝ちました！', lose: '残念でした。また挑戦しましょう！' },
+    zh: { win: '恭喜！你贏了！', lose: '真可惜，下次再挑戰吧！' },
+    de: { win: 'Gratulation! Du hast gewonnen!', lose: 'Schade. Versuch es beim nächsten Mal wieder!' },
+    fr: { win: 'Félicitations ! Vous avez gagné !', lose: 'Dommage. Réessayez la prochaine fois !' },
+    es: { win: '¡Felicidades! ¡Has ganado!', lose: 'Qué pena. ¡Inténtalo de nuevo la próxima vez!' }
+  };
+  function resultLine(kind) {
+    var r = RESULT_VOICE[KP.lang] || RESULT_VOICE.ko;
+    return r[kind] || r.win;
+  }
+  KP.praiseWin = function (opts) {
+    opts = opts || {};
+    try {
+      if (KP.sfx) {
+        KP.sfx.play('win');
+        /* 승리 축하음 뒤에 실제 박수 '짝짝짝짝' + 현지어 축하 안내 */
+        setTimeout(function () { try { KP.sfx.play('clap'); } catch (e) {} }, 480);
+        setTimeout(function () { try { KP.sfx.speak(resultLine('win')); } catch (e) {} }, 380);
+      }
+    } catch (e) {}
+  };
+  KP.praiseLose = function () {
+    try {
+      if (KP.sfx) {
+        KP.sfx.play('lose');
+        setTimeout(function () { try { KP.sfx.speak(resultLine('lose')); } catch (e) {} }, 420);
+      }
+    } catch (e) {}
+  };
+
   /* ---------- 클리어 축하 — 색종이 폭발 + 트로피 배지 (pointer-events:none · 2.4초 뒤 자동 제거) ---------- */
   KP.celebrate = function (opts) {
     opts = opts || {};
@@ -280,7 +344,7 @@
       return o;
     }
     function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-    function storeUrl() { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/'; }
+    function storeUrl() { return 'https://korenart.kr/store/' + ((KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es') ? 'en' : (KP.lang || 'ko')) + '/'; }
     /* korenart.kr 스토어와 공용인 책 무료 열람권함(korenart_pickle_bonus_v1)과 동기화 */
     var K_SHARED = 'korenart_pickle_bonus_v1';
     function sharedRemaining() {
@@ -370,8 +434,9 @@
           onclick: function () { try { if (KP.track) KP.track('ticket_pwa_install_click', { game_id: gameId || '' }); } catch (e) {} if (KP.pwa && KP.pwa.openModal) KP.pwa.openModal(); } }, KP.t('tkPwaBtn'))
       ]);
     }
+    function isEuLang() { return KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es'; }
     function banner(grant) {
-      if (APP_MODE || !grant) return null;
+      if (APP_MODE || !grant || isEuLang()) return null;
       var title = KP.t(grant.bonus ? 'tkGrantBonus' : 'tkGrantTitle', { group: grant.groupLabel, n: grant.reward });
       return KP.h('div', { class: 'ticketbox' + (grant.bonus ? ' ticketbox--bonus' : ''), 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-group': String(grant.g) }, [
         KP.h('b', { class: 'ticketbox__title', text: title }),
@@ -403,7 +468,7 @@
     }
     /* 이메일 등록 보상 플로팅 배너(자동 사라짐) */
     function flash(grant) {
-      if (APP_MODE) return null;
+      if (APP_MODE || isEuLang()) return null;
       try {
         var old = document.getElementById('kp-ticket-flash');
         if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -419,7 +484,7 @@
       } catch (e) { return null; }
     }
     function groupChip(gameId, g) {
-      if (APP_MODE) return null;
+      if (APP_MODE || isEuLang()) return null;
       var n = REWARD[g]; if (!n) return null;
       var got = isGranted(gameId, g);
       return KP.h('span', { class: 'ticketchip' + (got ? ' is-got' : ''), 'data-ticket-chip': String(g), 'data-ticket-game': gameId, 'data-ticket-got': got ? '1' : '0',
@@ -511,12 +576,31 @@
      · 애드센스와는 완전히 분리: 이 잠금 창 안에는 AdSense 슬롯을 두지 않는다(제휴 추천만). */
   KP.gate = (function () {
     var FREE = 2;
+    var SUB_DEFAULT = 'https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH';
     var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1';
     var K_GAMES = 'knplay_unlocked_games_v1', K_AI = 'knplay_ai_unlocked_v1', K_WAIT = 'knplay_ai_wait_v1';
     var K_PASS = 'knplay_allgames_pass_v1';   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
+    var K_REFS = 'knplay_ref_shared_v1', K_AIDONE = 'knplay_ai_done_v1';
+    var K_BREF = 'knplay_bonus_ref_v1', K_BAI = 'knplay_bonus_ai_v1';
     var API = (window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
     var WAIT_MS = 20000;
     var modal = null, pending = null, aiBtn = null, msg2 = null, listenersOn = false;
+    var FB = {
+      gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Beginner and Intermediate are all 100% free. ① Email registration opens this game’s Advanced levels. ② One quick mission unlocks Advanced & Master levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick mission first — free global AI sign-up, 20 s (+3 passes) — to unlock Advanced & Master levels of every game forever; ③ a subscription opens everything instantly.',
+      gatePlayBtn: '▶ Play this level',
+      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Free global AI sign-up, 20 s (+3 passes) unlocks Advanced & Master levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
+      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Beginner and Intermediate are 100% free. ① Email registration opens this game’s Advanced levels right away. ② One quick mission (free global AI sign-up, 20 s, +3 passes first) unlocks Advanced & Master levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateOpt1Title: '① Email registration (first time only) — current game’s Advanced + 1 free Book Pass', gateOpt1Desc: 'Register your email once and this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
+      gateOpt2Title: '② Quick mission — Advanced & Master levels of ALL games forever + Book Passes (global AI 20 s +3 first · friend share +1 backup)', gateOpt2Desc: 'Start with the free global AI sign-up, 20 s (+3 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
+      gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — 2.99 €/month or yearly.',
+      gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Free global AI sign-up, 20 s (+3 passes)', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
+      gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
+      gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Global AI sign-up confirmed',
+      gateMissionDone: '🎉 Advanced & Master levels of every game are unlocked forever! +{n} Book Passes added!',
+      gateAiFast: 'Wait a moment, then come back to this screen.', gateM2ShareText: '🎮 gameok.net — 100% free games & puzzles'
+    };
+    function t(k, v) { var x = KP.t(k, v); return (x !== k || !FB[k]) ? x : FB[k]; }
     function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
     function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function token() { return g(K_TOKEN) || g('knplay_token_v1'); }
@@ -524,14 +608,26 @@
     function isAi() { return g(K_AI) === '1'; }
     function unlockedGames() { try { var a = JSON.parse(g(K_GAMES) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
     function isRegistered() { return !!(token() || email()); }
-    function isGameUnlocked(id) { return isAi() || unlockedGames().indexOf(id) >= 0; }
+    function gameEmailUnlocked(id) { return unlockedGames().indexOf(id) >= 0; }
+    function isGameUnlocked(id) { return isAi() || gameEmailUnlocked(id); }
     function passLeft() { try { var o = JSON.parse(g(K_PASS) || '{}'); return Math.max(0, Number(o.left) || 0); } catch (e) { return 0; } }
     function usePass() { var n = passLeft(); if (n <= 0) return 0; n--; s(K_PASS, JSON.stringify({ left: n, at: Date.now() })); return n; }
-    /* 2026-12-21 v7 단계 잠금 규칙 (모든 게임 공통):
-       · 초급(g=0): 전 단계 무료 오픈
-       · 중급(g=1): 앞 3개 단계만 무료 오픈, 4번째부터 잠금
-       · 고급(g=2)·최고난도(g=3): 전 단계 잠금 (AI 연결/해제 또는 프리패스로 열림) */
-    var INTER_FREE = 3;
+    function refShared() { return g(K_REFS) === '1'; }
+    function aiDone() { return g(K_AIDONE) === '1'; }
+    function stage2Done() { return refShared() || aiDone(); }
+    function adFree() { try { return (typeof adFreeOn === 'function') && adFreeOn(); } catch (e) { return false; } }
+    function appMode() { try { return window.GAMEOK_APP_MODE === true; } catch (e) { return false; } }
+    function subUrl() {
+      try { if (window.GAMEOK_APP_MODE === true) return ''; if (typeof window.KORENART_SUBSCRIBE_URL === 'string' && window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e) {}
+      return SUB_DEFAULT;
+    }
+    /* 2026-12-21 v9 단계 잠금 최종 규칙 (모든 게임 공통 · 전 언어):
+       · 초급(g=0) + 중급(g=1): 전 단계 100% 무료 오픈 (가입 없이)
+       · 1단계 — 이메일 등록 (최초 1회): 현재 게임의 고급(g=2) 잠금 해제 + 전자책 무료 열람권 1장
+              (이미 등록한 회원에게는 이메일을 다시 묻지 않고 그 게임 고급을 바로 열어 준다)
+       · 2단계 — 친구 추천(+1장) 또는 글로벌 AI 20초 무료 가입(+1장) 중 하나: 전체 모든 게임의 고급 + 초고난도(g=3) 영구 해제
+       · 3단계 — 월/연 유료 구독: 미션 없이 전부 즉시 해제 (광고 0)
+       · 설치 보상 프리패스(10판)는 그대로 사용 가능 */
     function stageGroup(id, idx) {
       try {
         var sm = KP.data && KP.data.stageMeta && KP.data.stageMeta[id];
@@ -540,20 +636,21 @@
       return idx <= 2 ? 0 : (idx <= 4 ? 1 : 2);
     }
     function stagePosInGroup(id, idx) {
-      var g = stageGroup(id, idx), pos = 0;
-      for (var i = 0; i < idx; i++) if (stageGroup(id, i) === g) pos++;
+      var gg = stageGroup(id, idx), pos = 0;
+      for (var i = 0; i < idx; i++) if (stageGroup(id, i) === gg) pos++;
       return pos;
     }
-    function stageLockBase(id, idx) {
-      var g = stageGroup(id, idx);
-      if (g === 0) return false;
-      if (g === 1) return stagePosInGroup(id, idx) >= INTER_FREE;
-      return true;
+    function stageLockBase(id, idx) { return stageGroup(id, idx) >= 2; }
+    function isStageLocked(id, idx) {
+      if (isAi() || adFree()) return false;
+      var gg = stageGroup(id, idx);
+      if (gg < 2) return false;
+      if (gg === 2 && gameEmailUnlocked(id)) return false;
+      return passLeft() <= 0;
     }
-    function isStageLocked(id, idx) { return !isGameUnlocked(id) && stageLockBase(id, idx) && passLeft() <= 0; }
     function stageUnlocked(id, idx) { return !isStageLocked(id, idx); }
     function consumePass(id, idx) {
-      if (!isGameUnlocked(id) && stageLockBase(id, idx) && passLeft() > 0) {
+      if (isStageLocked(id, idx) && passLeft() > 0) {
         var n = usePass();
         KP.toast(KP.t('passUsed', { n: n }));
         KP.track('pass_used', { game_id: id, stage: idx + 1, left: n });
@@ -561,7 +658,6 @@
     }
     function unlockGame(id) { var a = unlockedGames(); if (a.indexOf(id) < 0) { a.push(id); s(K_GAMES, JSON.stringify(a)); } }
     function unlockAll() { s(K_AI, '1'); try { localStorage.removeItem(K_WAIT); } catch (e) {} }
-    /* 서버 DB(korenart.kr Worker members)에도 보상 상태를 남긴다 — 토큰이 있을 때만, 실패해도 로컬은 유지 */
     function persist(method, gameId) {
       var tk = token(); if (!tk) return;
       apiPost('play_unlock', { token: tk, method: method, game_id: gameId || '', lang: KP.lang }).catch(function () {});
@@ -571,24 +667,80 @@
       var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' })
         .then(function (r) { return r.text(); })
-        .then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!j || typeof j !== 'object') throw { code: 'SERVER_ERROR' }; if (j.ok === true) return j.data || {}; throw (j.error || { code: 'SERVER_ERROR' }); });
+        .then(function (t2) { var j = null; try { j = JSON.parse(t2); } catch (e) {} if (!j || typeof j !== 'object') throw { code: 'SERVER_ERROR' }; if (j.ok === true) return j.data || {}; throw (j.error || { code: 'SERVER_ERROR' }); });
     }
-
+    /* 2단계 보상: 친구 추천 +1장 · 글로벌 AI 20초 +3장 (이메일 등록 +1장은 grantEmailSignup 이 지급) */
+    function grantStage2() {
+      var n = 0;
+      if (refShared() && g(K_BREF) !== '1') { s(K_BREF, '1'); n += 1; }
+      if (aiDone() && g(K_BAI) !== '1') { s(K_BAI, '1'); n += 3; }
+      if (n > 0) { try { if (KP.tickets) KP.tickets.add(n, 'stage2_unlock'); } catch (e) {} }
+      return n;
+    }
+    function completeAll(gameId) {
+      if (isAi()) return;
+      var n = grantStage2();
+      unlockAll();
+      persist('ai_all', gameId || '');
+      KP.track('gate_unlock', { method: (refShared() && aiDone()) ? 'ref_and_ai' : (refShared() ? 'ref_share' : 'ai'), partner: (KP.data.aiGate || {}).partner || '', from: gameId || '' });
+      KP.toast(t('gateMissionDone', { n: n }));
+      if (typeof window.__kpOnUnlock === 'function') { try { window.__kpOnUnlock(); } catch (e) {} }
+      try { renderKeepBar(); renderUnlockBar(); } catch (e) {}
+    }
+    function refreshMission() {
+      if (!modal) return;
+      try {
+        var host = modal.querySelector('[data-gate-emailhost]');
+        if (host) host.hidden = isRegistered();
+        var done = modal.querySelector('[data-gate-already]');
+        if (done) done.hidden = !isRegistered();
+        var first = modal.querySelector('[data-gate-opt="email"]');
+        if (first) first.classList.toggle('is-done', isRegistered());
+        var rb = modal.querySelector('[data-gate-ref]');
+        if (rb) { rb.disabled = refShared(); rb.textContent = refShared() ? t('gateM2Done') : t('gateRefBtn'); }
+        var ab = modal.querySelector('[data-gate-ai]');
+        if (ab) { ab.textContent = aiDone() ? t('gateM3Done') : t('gateAi2Btn'); }
+        if (msg2 && aiDone() && isRegistered() && !isAi()) msg2.textContent = t('gateM3Done');
+        var play = modal.querySelector('[data-gate-play]'); if (play) play.hidden = !isRegistered();
+      } catch (e) {}
+      if (isRegistered() && stage2Done() && !isAi()) {
+        completeAll(pending ? pending.id : '');
+        finish(true);
+      }
+    }
+    function shareRef() {
+      var url = 'https://korenart.kr/play/' + (KP.lang || 'de') + '/?ref=friend';
+      var text = t('gateM2ShareText');
+      try {
+        if (navigator.share) { navigator.share({ title: 'gameok.net', text: text, url: url }).catch(function () {}); }
+        else if (KP.copyText) { KP.copyText(text + ' ' + url, function () { KP.toast(t('gateM2Done')); }); }
+        else { KP.toast(t('gateM2Done')); }
+      } catch (e) { KP.toast(t('gateM2Done')); }
+      s(K_REFS, '1');
+      KP.track('ref_share', { from: 'gate' });
+      if (!isRegistered() && msg2) msg2.textContent = t('gateStage2Missing');
+      refreshMission();
+    }
+    function onAiElapsed() {
+      s(K_AIDONE, '1');
+      try { localStorage.removeItem(K_WAIT); } catch (e) {}
+      if (isRegistered()) {
+        completeAll(pending ? pending.id : '');
+        finish(true);
+      } else {
+        if (msg2) msg2.textContent = t('gateStage2Missing');
+        refreshMission();
+      }
+    }
     function onChange() {
       if (document.visibilityState === 'hidden') return;
-      var t = parseInt(g(K_WAIT) || '0', 10);
-      if (!t || !modal || isAi()) return;
-      var elapsed = Date.now() - t;
+      var w = parseInt(g(K_WAIT) || '0', 10);
+      if (!w || isAi()) return;
+      var elapsed = Date.now() - w;
       if (elapsed >= WAIT_MS) {
-        unlockAll();
-        persist('ai_all', pending ? pending.id : '');
-        KP.track('gate_unlock', { method: 'ai', partner: (KP.data.aiGate || {}).partner || '', from: pending ? pending.id : '' });
-        KP.toast(KP.t('gateAiOk'));
-        if (typeof window.__kpOnUnlock === 'function') { try { window.__kpOnUnlock(); } catch (e) {} }
-        finish(true);
-        if (!isRegistered()) { try { renderKeepBar(); } catch (e) {} if (KP.track) KP.track('keep_bar_view', { cta: 'email-keep' }); }
+        onAiElapsed();
       } else if (elapsed >= 500 && msg2) {
-        msg2.textContent = KP.t('gateAiFast');
+        msg2.textContent = t('gateAiFast');
       }
     }
     function bindListeners() {
@@ -597,7 +749,6 @@
       window.addEventListener('focus', onChange);
       window.addEventListener('pageshow', onChange);
     }
-
     function finish(unlocked) {
       var p = pending; pending = null;
       if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
@@ -605,90 +756,127 @@
       try { document.body.classList.remove('gate-open'); } catch (e) {}
       if (unlocked && p && typeof p.cb === 'function') p.cb();
     }
-
+    function emailOption(onOk) {
+      var msg = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' });
+      var input = KP.h('input', { class: 'gate__input', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: KP.t('gateEmailPlaceholder'), 'aria-label': KP.t('gateEmailPlaceholder') });
+      var btn = KP.h('button', { class: 'btn btn--primary gate__mailbtn', type: 'submit' }, KP.t('gateEmailBtn'));
+      var form = KP.h('form', { class: 'gate__form', novalidate: 'novalidate' }, [input, btn]);
+      var opt = KP.h('div', { class: 'gate__opt gate__opt--mail' }, [
+        KP.h('small', { class: 'gate__keep', text: KP.t('gateKeepHint') }),
+        form, KP.h('small', { class: 'gate__note', text: KP.t('gateEmailNote') }), msg
+      ]);
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var em = String(input.value || '').trim();
+        msg.className = 'gate__msg';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('gateEmailBad'); input.setAttribute('aria-invalid', 'true'); try { input.focus(); } catch (e) {} return; }
+        input.removeAttribute('aria-invalid');
+        btn.disabled = true; btn.textContent = KP.t('gateSending');
+        apiPost('signup', { email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true })
+          .then(function (data) {
+            if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
+            s(K_EMAIL, em);
+            var gid = pending ? pending.id : '';
+            unlockGame(gid);
+            persist('email', gid);
+            try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); } } } catch (e1) {}
+            KP.track('email_signup', { from: 'play-gate', game_id: gid });
+            KP.track('gate_unlock', { method: 'email', game_id: gid });
+            KP.toast(KP.t('gateEmailOk'));
+            onOk();
+          })
+          .catch(function (e) {
+            btn.disabled = false; btn.textContent = KP.t('gateEmailBtn');
+            msg.className = 'gate__msg gate__msg--err';
+            if (e && e.code === 'EMAIL_EXISTS') {
+              msg.textContent = KP.t('gateEmailExists') + ' ';
+              var rs = KP.h('button', { class: 'gate__resend', type: 'button', onclick: function () {
+                apiPost('resend_magic_link', { email: em, lang: KP.lang }).then(function () { msg.textContent = KP.t('gateResent'); }).catch(function () { msg.textContent = KP.t('gateEmailErr'); });
+              } }, KP.t('gateResend'));
+              msg.appendChild(rs);
+            } else {
+              msg.textContent = KP.t('gateEmailErr');
+            }
+          });
+      });
+      return opt;
+    }
     function open(gameId, stageIdx, cb) {
       var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
       var partner = gate.partner || 'AI';
+      var gg = stageGroup(gameId, stageIdx);
+      if (gg < 2) gg = 2;
+      var isExpert = gg >= 3;
       var registered = isRegistered();
       if (modal) finish(false);
-      pending = { id: gameId, stage: stageIdx, cb: cb };
-      var n = stageIdx + 1;
-      var box = KP.h('div', { class: 'gate__box', role: 'dialog', 'aria-modal': 'true' });
+      pending = { id: gameId, stage: stageIdx, cb: cb, g: gg };
+      var box = KP.h('div', { class: 'gate__box gate__box--v9', role: 'dialog', 'aria-modal': 'true' });
+      box.setAttribute('data-gate-group', String(gg));
       box.appendChild(KP.h('button', { class: 'gate__x', type: 'button', 'aria-label': KP.t('gateClose'), onclick: function () { finish(false); } }, '✕'));
-      box.appendChild(KP.h('h2', { class: 'gate__h', text: KP.t(registered ? 'gate2Title' : 'gateH1', { n: n }) }));
-      box.appendChild(KP.h('p', { class: 'gate__sub', text: KP.t(registered ? 'gate2Sub' : 'gateSub', { n: n, email: maskEmail(email()), partner: partner }) }));
-      if (!registered) {
-        /* 1차 관문 — 기본 선택: 이메일 1초 등록 → 지금 하는 이 게임 끝까지 무료 */
-        var msg = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' });
-        var input = KP.h('input', { class: 'gate__input', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: KP.t('gateEmailPlaceholder'), 'aria-label': KP.t('gateEmailPlaceholder') });
-        var btn = KP.h('button', { class: 'btn btn--primary gate__mailbtn', type: 'submit' }, KP.t('gateEmailBtn'));
-        var form = KP.h('form', { class: 'gate__form', novalidate: 'novalidate' }, [input, btn]);
-        var optMail = KP.h('div', { class: 'gate__opt gate__opt--mail' }, [
-          KP.h('b', { text: KP.t('gateEmailTitle') }),
-          KP.h('small', { class: 'gate__keep', text: KP.t('gateKeepHint') }),
-          form, KP.h('small', { class: 'gate__note', text: KP.t('gateEmailNote') }), msg
-        ]);
-        box.appendChild(optMail);
-        box.appendChild(KP.h('div', { class: 'gate__or', text: KP.t('gateOr') }));
-        form.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var em = String(input.value || '').trim();
-          msg.className = 'gate__msg';
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('gateEmailBad'); input.setAttribute('aria-invalid', 'true'); try { input.focus(); } catch (e) {} return; }
-          input.removeAttribute('aria-invalid');
-          btn.disabled = true; btn.textContent = KP.t('gateSending');
-          apiPost('signup', { email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true })
-            .then(function (data) {
-              if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
-              s(K_EMAIL, em);
-              unlockGame(gameId);
-              persist('email', gameId);
-              try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); } } } catch (e1) {}
-              KP.track('email_signup', { from: 'play-gate', game_id: gameId });
-              KP.track('gate_unlock', { method: 'email', game_id: gameId });
-              KP.toast(KP.t('gateEmailOk'));
-              finish(true);
-            })
-            .catch(function (e) {
-              btn.disabled = false; btn.textContent = KP.t('gateEmailBtn');
-              msg.className = 'gate__msg gate__msg--err';
-              if (e && e.code === 'EMAIL_EXISTS') {
-                msg.textContent = KP.t('gateEmailExists') + ' ';
-                var rs = KP.h('button', { class: 'gate__resend', type: 'button', onclick: function () {
-                  apiPost('resend_magic_link', { email: em, lang: KP.lang }).then(function () { msg.textContent = KP.t('gateResent'); }).catch(function () { msg.textContent = KP.t('gateEmailErr'); });
-                } }, KP.t('gateResend'));
-                msg.appendChild(rs);
-              } else {
-                msg.textContent = KP.t('gateEmailErr');
-              }
-            });
-        });
-      } else {
-        box.appendChild(KP.h('div', { class: 'gate__known', text: KP.t('gate2EmailLine', { email: maskEmail(email()) }) }));
-      }
-      /* 두 관문 공통 — AI 제휴 100% 무료 가입 → 전 게임 평생 무료 (애드센스 아님) */
-      msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' });
-      aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn', href: gate.url, target: '_blank', rel: 'sponsored noopener', 'data-kn-gate-ai': '1' }, KP.t('gateAiBtn', { partner: partner }));
+      var mode = isExpert ? 'mission' : (registered ? 'advreg' : 'adv');
+      if (mode === 'advreg') unlockGame(gameId);   /* 이미 등록한 회원: 다시 묻지 않고 이 게임 고급을 바로 해제 */
+      box.appendChild(KP.h('h2', { class: 'gate__h', text: isExpert ? (registered ? t('gateMissionTitle') : t('gateMissionNewTitle')) : (registered ? t('gateAdvRegTitle') : t('gateAdvTitle')) }));
+      box.appendChild(KP.h('p', { class: 'gate__sub', text: isExpert ? (registered ? t('gateMissionSub') : t('gateMissionNewSub')) : t('gateAdvSub') }));
+
+      /* ① 이메일 등록 — 비로그인 상태에서만 입력 폼, 등록 완료면 ✓ 표시 */
+      var opt1 = KP.h('section', { class: 'gate__optv gate__optv--mail' + (registered ? ' is-done' : ''), 'data-gate-opt': 'email' }, [
+        KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt1Title') }),
+        KP.h('small', { class: 'gate__optvdesc', text: t('gateOpt1Desc') }),
+        KP.h('div', { class: 'gate__already', 'data-gate-already': '1', hidden: registered ? null : '' }, t('gateAlready'))
+      ]);
+      var ehost = KP.h('div', { class: 'gate__emailhost', 'data-gate-emailhost': '1' });
+      if (registered) ehost.hidden = true;
+      else ehost.appendChild(emailOption(function () {
+        if (pending && pending.g >= 3) { refreshMission(); }
+        else { finish(true); }
+      }));
+      opt1.appendChild(ehost);
+      box.appendChild(opt1);
+
+      /* ② 미션 — 2026-12-21 순서 역전: 1순위 고단가 미션(글로벌 AI 20초 +3장) 위·크게, 2순위 친구 추천(+1장) 아래·보조 */
+      msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' }, aiDone() ? t('gateM3Done') : '');
+      var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, refShared() ? t('gateM2Done') : t('gateRefBtn'));
+      aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: gate.url, target: '_blank', rel: 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, aiDone() ? t('gateM3Done') : t('gateAi2Btn'));
       aiBtn.addEventListener('click', function () {
         s(K_WAIT, String(Date.now()));
         msg2.textContent = KP.t('gateAiWaitNote');
       });
-      box.appendChild(KP.h('div', { class: 'gate__opt gate__opt--ai' }, [
-        KP.h('b', { text: KP.t('gateAiTitle', { partner: partner }) }),
+      var opt2 = KP.h('section', { class: 'gate__optv gate__optv--s2', 'data-gate-opt': 's2', 'data-gate-step': 's2' }, [
+        KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt2Title') }),
+        KP.h('small', { class: 'gate__optvdesc', text: t('gateOpt2Desc') }),
+        aiBtn,
         KP.h('p', { class: 'gate__aidesc', text: KP.t('gateAiDesc', { partner: partner }) }),
-        aiBtn, msg2
-      ]));
+        msg2,
+        KP.h('div', { class: 'gate__or gate__or--aux', text: t('gateM2Or') }),
+        KP.h('small', { class: 'gate__auxlabel', text: t('gateRefAuxLabel') }),
+        refBtn
+      ]);
+      box.appendChild(opt2);
+
+      /* ③ 월/연 유료 구독 — 미션 없이 즉시 전부 해제 (앱 모드에서는 숨김) */
+      var su = subUrl();
+      if (su) {
+        box.appendChild(KP.h('section', { class: 'gate__optv gate__optv--sub', 'data-gate-opt': 'sub' }, [
+          KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt3Title') }),
+          KP.h('small', { class: 'gate__optvdesc', text: t('gateOpt3Desc') }),
+          KP.h('a', { class: 'btn btn--gold gate__subbtn', href: su, target: '_blank', rel: 'sponsored noopener', 'data-kn-gate-sub': '1' }, t('gateSubBtn')),
+          KP.h('small', { class: 'gate__keep', text: t('gateSubFreeNote') })
+        ]));
+      }
+
+      var playBtn = KP.h('button', { class: 'btn btn--primary gate__playbtn', type: 'button', 'data-gate-play': '1', onclick: function () { finish(true); } }, t('gatePlayBtn'));
+      if (mode === 'advreg') { if (!registered) playBtn.hidden = true; box.appendChild(playBtn); }
       box.appendChild(KP.h('p', { class: 'gate__fm', text: KP.t('freeMapNote') }));
       box.appendChild(KP.h('button', { class: 'btn btn--ghost gate__later', type: 'button', onclick: function () { finish(false); } }, KP.t('gateLater')));
-      modal = KP.h('div', { id: 'kp-gate', class: 'gate', 'data-gate-mode': registered ? 'gate2' : 'gate1' }, box);
+      modal = KP.h('div', { id: 'kp-gate', class: 'gate gate--v9', 'data-gate-mode': mode, 'data-gate-group': String(gg) }, box);
       modal.addEventListener('click', function (e) { if (e.target === modal) finish(false); });
       document.body.appendChild(modal);
       try { document.body.classList.add('gate-open'); } catch (e) {}
       bindListeners();
-      KP.track('gate_view', { game_id: gameId, stage: n, mode: registered ? 'gate2' : 'gate1' });
-      if (!registered) { try { input.focus(); } catch (e) {} }
+      KP.track('gate_view', { game_id: gameId, stage: stageIdx + 1, mode: mode, group: gg });
+      if (!registered) { try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {} }
+      refreshMission();
     }
-
     function syncMe() {
       var tk = token();
       if (!tk || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
@@ -703,7 +891,6 @@
         }
       }).catch(function () {});
     }
-    /* 다른 도메인(gameok.net ↔ korenart.kr)에서 넘어올 때 ?km_token=... 로 세션을 이어받는다 */
     function absorbToken() {
       try {
         var q = new URLSearchParams(location.search);
@@ -717,49 +904,22 @@
       } catch (e) {}
     }
     function checkReturn() {
-      var t = parseInt(g(K_WAIT) || '0', 10);
-      if (t && !isAi() && Date.now() - t >= WAIT_MS) { unlockAll(); }
+      if (isAi() || adFree()) return;
+      if (isRegistered() && stage2Done()) { completeAll(''); return; }
+      var w = parseInt(g(K_WAIT) || '0', 10);
+      if (w && Date.now() - w >= WAIT_MS) {
+        s(K_AIDONE, '1');
+        try { localStorage.removeItem(K_WAIT); } catch (e) {}
+        if (isRegistered()) completeAll('');
+      }
     }
-    /* 평생 무료 혜택을 얻은 뒤(이메일 미등록) → 이메일로 안전하게 보관 유도 창 */
     function openEmailKeep() {
       if (modal) finish(false);
       var box = KP.h('div', { class: 'gate__box', role: 'dialog', 'aria-modal': 'true' });
       box.appendChild(KP.h('button', { class: 'gate__x', type: 'button', 'aria-label': KP.t('gateClose'), onclick: function () { finish(false); } }, '✕'));
       box.appendChild(KP.h('h2', { class: 'gate__h', text: KP.t('gateKeepTitle') }));
       box.appendChild(KP.h('p', { class: 'gate__sub', text: KP.t('gateKeepSub') }));
-      var msg = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' });
-      var input = KP.h('input', { class: 'gate__input', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: KP.t('gateEmailPlaceholder'), 'aria-label': KP.t('gateEmailPlaceholder') });
-      var btn = KP.h('button', { class: 'btn btn--primary gate__mailbtn', type: 'submit' }, KP.t('gateKeepBtn'));
-      var form = KP.h('form', { class: 'gate__form', novalidate: 'novalidate' }, [input, btn]);
-      box.appendChild(KP.h('div', { class: 'gate__opt gate__opt--mail' }, [form, KP.h('small', { class: 'gate__note', text: KP.t('gateEmailNote') }), msg]));
-      form.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var em = String(input.value || '').trim();
-        msg.className = 'gate__msg';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('gateEmailBad'); input.setAttribute('aria-invalid', 'true'); try { input.focus(); } catch (e) {} return; }
-        btn.disabled = true; btn.textContent = KP.t('gateSending');
-        apiPost('signup', { email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true })
-          .then(function (data) {
-            if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
-            s(K_EMAIL, em);
-            persist('email_keep', '');
-            try { if (KP.tickets) { var tg2 = KP.tickets.grantEmailSignup(em); if (tg2) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg2); } } } catch (e2) {}
-            KP.track('email_signup', { from: 'keep-bar' });
-            KP.toast(KP.t('gateKeepDone'));
-            finish(false);
-            try { renderKeepBar(); renderUnlockBar(); } catch (e) {}
-          })
-          .catch(function (e) {
-            btn.disabled = false; btn.textContent = KP.t('gateKeepBtn');
-            msg.className = 'gate__msg gate__msg--err';
-            if (e && e.code === 'EMAIL_EXISTS') {
-              msg.textContent = KP.t('gateEmailExists') + ' ';
-              msg.appendChild(KP.h('button', { class: 'gate__resend', type: 'button', onclick: function () {
-                apiPost('resend_magic_link', { email: em, lang: KP.lang }).then(function () { msg.textContent = KP.t('gateResent'); }).catch(function () { msg.textContent = KP.t('gateEmailErr'); });
-              } }, KP.t('gateResend')));
-            } else msg.textContent = KP.t('gateEmailErr');
-          });
-      });
+      box.appendChild(emailOption(function () { finish(false); try { renderKeepBar(); renderUnlockBar(); } catch (e) {} }));
       box.appendChild(KP.h('button', { class: 'btn btn--ghost gate__later', type: 'button', onclick: function () { finish(false); } }, KP.t('gateLater')));
       modal = KP.h('div', { id: 'kp-gate', class: 'gate', 'data-gate-mode': 'keep' }, box);
       modal.addEventListener('click', function (e) { if (e.target === modal) finish(false); });
@@ -767,9 +927,9 @@
       try { document.body.classList.add('gate-open'); } catch (e) {}
       bindListeners();
       KP.track('keep_modal_view', { method: 'email' });
-      try { input.focus(); } catch (e) {}
+      try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {}
     }
-    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass };
+    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done };
   })();
 
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */
@@ -850,12 +1010,25 @@
       for (var z = 0; z < slots.length; z++) { KP.clear(slots[z]); slots[z].style.display = 'none'; }
       return;
     }
+    /* 2026-12-22: 보이는 슬롯끼리 같은 제휴 카드가 중복되지 않도록 — 카드가 모자라면 남는 슬롯은 숨김 */
+    var used = {};
     for (var i = 0; i < slots.length; i++) {
-      var item = list[(affIdx + i) % list.length];
-      KP.clear(slots[i]);
-      slots[i].style.display = '';
-      slots[i].appendChild(affCard(item));
-      slots[i].setAttribute('data-aff-idx', String((affIdx + i) % list.length));
+      var slot = slots[i];
+      var vis = affInVisibleArea(slot);
+      var pick = -1;
+      for (var k = 0; k < list.length; k++) {
+        var cand = (affIdx + i + k) % list.length;
+        if (vis && used[affKey(list[cand], cand)]) continue;
+        pick = cand; break;
+      }
+      if (pick < 0) { KP.clear(slot); slot.style.display = 'none'; slot.removeAttribute('data-aff-idx'); slot.removeAttribute('data-aff-id'); continue; }
+      var item = list[pick];
+      if (vis) used[affKey(item, pick)] = 1;
+      KP.clear(slot);
+      slot.style.display = '';
+      slot.appendChild(affCard(item));
+      slot.setAttribute('data-aff-idx', String(pick));
+      slot.setAttribute('data-aff-id', item.id || '');
     }
   };
   KP.nextAff = function () {
@@ -874,14 +1047,47 @@
     var h = playAffHost();
     if (h) { h.hidden = true; KP.clear(h); h.classList.remove('is-swap'); }
   }
+  /* ---------- 제휴 카드 중복 방지 헬퍼 (2026-12-22) ---------- */
+  function affKey(item, idx) { return (item && item.id) ? String(item.id) : ('i' + idx); }
+  function affInVisibleArea(el) {
+    try {
+      var p = el && el.parentElement;
+      while (p && p !== document.body) {
+        if (p.hidden) return false;
+        var cs = window.getComputedStyle(p);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+        p = p.parentElement;
+      }
+      return !!el;
+    } catch (e) { return true; }
+  }
+  function visibleAutoAffIds() {
+    var ids = {}, slots = document.querySelectorAll('[data-mz-aff="auto"]');
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      if (s.style.display === 'none') continue;
+      if (!affInVisibleArea(s)) continue;
+      var id = s.getAttribute('data-aff-id'); if (id) ids[id] = 1;
+    }
+    return ids;
+  }
   function paintPlayAff(swap) {
     var list = KP.data.aff || [], h = playAffHost();
     if (!h) return;
     if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn()) { stopPlayAff(); return; }
-    var item = list[playAffIdx % list.length];
+    /* 게임뷰의 다른 제휴 슬롯(#gv-aff)과 같은 카드가 겹치면 다음 카드로 — 대안이 없으면 숨김 */
+    var taken = visibleAutoAffIds();
+    var idx = -1;
+    for (var k = 0; k < list.length; k++) {
+      var cand = (playAffIdx + k) % list.length;
+      if (!taken[affKey(list[cand], cand)]) { idx = cand; break; }
+    }
+    if (idx < 0) { h.hidden = true; KP.clear(h); return; }
+    playAffIdx = idx;
+    var item = list[idx];
     var card = affCard(item);
     card.classList.add('playaff__card');
-    var put = function () { KP.clear(h); h.appendChild(card); h.setAttribute('data-aff-idx', String(playAffIdx % list.length)); h.removeAttribute('data-swap'); h.setAttribute('data-aff-id', item.id || ''); h.hidden = false; };
+    var put = function () { KP.clear(h); h.appendChild(card); h.setAttribute('data-aff-idx', String(idx)); h.removeAttribute('data-swap'); h.setAttribute('data-aff-id', item.id || ''); h.hidden = false; };
     if (swap) {
       h.classList.add('is-swap');
       setTimeout(function () { put(); h.classList.remove('is-swap'); }, 260);
@@ -976,25 +1182,37 @@
   }
   function detailLangbarHTML() {
     var L = [['ko', '한국어', 'ko'], ['en', 'English', 'en'], ['ja', '日本語', 'ja'], ['zh', '繁體中文', 'zh-Hant']];
+    var E = [['de', 'Deutsch', 'de'], ['fr', 'Français', 'fr'], ['es', 'Español', 'es']];
+    var curEu = (KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es');
+    var q = APP_MODE ? '&app=store' : '';
     var h = '<nav class="langbar langbar--detail" data-langbar="1" aria-label="Language">';
     for (var i = 0; i < L.length; i++) {
       var on = KP.lang === L[i][0];
-      h += '<a class="langbar__btn' + (on ? ' is-on' : '') + '" href="../' + L[i][0] + '/?lang=' + L[i][0] + (APP_MODE ? '&app=store' : '') + '" data-set-lang="' + L[i][0] + '" lang="' + L[i][2] + '" hreflang="' + L[i][0] + '"' + (on ? ' aria-current="true"' : '') + '>' + L[i][1] + '</a>';
+      h += '<a class="langbar__btn' + (on ? ' is-on' : '') + '" href="../' + L[i][0] + '/?lang=' + L[i][0] + q + '" data-set-lang="' + L[i][0] + '" lang="' + L[i][2] + '" hreflang="' + L[i][0] + '"' + (on ? ' aria-current="true"' : '') + '>' + L[i][1] + '</a>';
     }
+    h += '<span class="langbar__eu' + (curEu ? ' is-on' : '') + '" data-lang-eu="1"><button class="langbar__btn langbar__toggle" type="button" data-lang-toggle="1" aria-expanded="false" aria-haspopup="true" aria-controls="eu-lang-menu-detail">🌐 Deutsch · Français · Español</button><span class="langbar__menu" id="eu-lang-menu-detail" role="menu" hidden>';
+    for (var k = 0; k < E.length; k++) {
+      var on2 = KP.lang === E[k][0];
+      h += '<a class="langbar__item' + (on2 ? ' is-on' : '') + '" href="../' + E[k][0] + '/?lang=' + E[k][0] + q + '" data-set-lang="' + E[k][0] + '" data-eu-lang="' + E[k][0] + '" lang="' + E[k][2] + '" hreflang="' + E[k][0] + '" role="menuitem"' + (on2 ? ' aria-current="true"' : '') + '>' + E[k][1] + '</a>';
+    }
+    h += '</span></span>';
     return h + '</nav>';
   }
   function buildDetailShell() {
     var host = detailEl();
     if (host.getAttribute('data-gd-shell')) return host;
     host.setAttribute('data-gd-shell', '1');
-    var storeUrl = 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
+    var isEu = (KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es');
+    var storeUrl = 'https://korenart.kr/store/' + (isEu ? 'en' : (KP.lang || 'ko')) + '/';
+    /* 서유럽(de/fr/es)은 현지어 스토어가 없어 영어 스토어로 연결 — 도착 언어를 라벨에 명시 */
+    var libHint = KP.lang === 'de' ? ' (Englisch)' : KP.lang === 'fr' ? ' (anglais)' : KP.lang === 'es' ? ' (inglés)' : '';
     var top = KP.h('div', { class: 'gd-top' });
     var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.showHub(); } }, KP.u('lobby'));
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
-    var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary'));
+    var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
     var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, target: '_blank', rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
     top.appendChild(back); top.appendChild(title);
-    if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 앱 모드: 책·웹툰 스토어·열람권 링크 숨김 */
+    if (!APP_MODE && !isEu) { top.appendChild(lib); top.appendChild(tkt); }   /* 앱 모드·서유럽(de/fr/es): 영어 스토어 링크 숨김(현지어 스토어 없음) */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
       top,
       KP.h('div', { class: 'gd-langrow', html: detailLangbarHTML() }),
@@ -1028,15 +1246,31 @@
     var icoEl = card ? card.querySelector('.gcard__ico') : null;
     var descEl = card ? card.querySelector('.gcard__desc') : null;
     var metaEl = card ? card.querySelector('.gcard__meta') : null;
-    var ico = (icoEl && icoEl.textContent) || def.icon || '🎮';
+    var icoHtml = (icoEl && icoEl.innerHTML && icoEl.innerHTML.trim()) || '';
+    var icoTxt = (icoEl && icoEl.textContent) || def.icon || '🎮';
     var desc = (descEl && descEl.textContent) || '';
     var meta = (metaEl && metaEl.textContent) || '';
     var title = KP.t(def.titleKey);
     var tEl = document.getElementById('gd-title'); if (tEl) tEl.textContent = title;
     var body = KP.clear(document.getElementById('gd-body'));
+    /* 2026-12-22: 게임 소개 + 모드 안내는 기본 접힘 — 들어가자마자 급수 버튼·[게임 입장]이 한눈에 보이게 */
+    var GD_INTRO_L10N = {
+      ko: '게임 소개 · 모드 안내', en: 'Game intro & modes', ja: 'ゲーム紹介・モード案内', zh: '遊戲介紹・模式說明',
+      de: 'Spielinfo & Modi', fr: 'Présentation et modes', es: 'Presentación y modos'
+    };
+    var introLbl = GD_INTRO_L10N[KP.lang] || GD_INTRO_L10N.ko;
+    var intro = KP.h('div', { class: 'gd-intro', id: 'gd-intro', 'data-gd-intro': '1' });
+    var introToggle = KP.h('button', { class: 'gd-intro-toggle', id: 'gd-intro-toggle', type: 'button', 'data-gd-intro-toggle': '1', 'aria-expanded': 'false', 'aria-controls': 'gd-intro' });
+    function paintIntroToggle(open) {
+      intro.hidden = !open;
+      introToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      introToggle.textContent = '☰ ' + introLbl + (open ? ' ▴' : ' ▾');
+    }
+    introToggle.addEventListener('click', function () { paintIntroToggle(intro.hidden); });
     /* 게임 소개 */
-    body.appendChild(KP.h('div', { class: 'gd-hero' }, [
-      KP.h('span', { class: 'gd-hero__ico', 'aria-hidden': 'true', text: ico }),
+    var icoSpan = KP.h('span', { class: 'gd-hero__ico', 'aria-hidden': 'true', html: icoHtml || icoTxt });
+    intro.appendChild(KP.h('div', { class: 'gd-hero' }, [
+      icoSpan,
       KP.h('div', { class: 'gd-hero__txt' }, [
         KP.h('h1', { class: 'gd-hero__title', text: title }),
         desc ? KP.h('p', { class: 'gd-hero__desc', text: desc }) : null,
@@ -1049,12 +1283,15 @@
     var canDuel = !APP_MODE && !!(window.KP.duel && KP.duel.DUEL_GAMES && KP.duel.DUEL_GAMES.indexOf(detail.id) >= 0);
     if (canDuel) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--duel' }, [KP.h('b', { text: KP.u('guideDuelTitle') }), KP.h('span', { text: KP.u('guideDuel') })]));
     if (KP.room && KP.room.bigAllowed && KP.room.bigAllowed(detail.id)) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--big' }, [KP.h('b', { text: KP.u('guideBigTitle') }), KP.h('span', { text: KP.u('guideBig') })]));
-    body.appendChild(KP.h('section', { class: 'gd-guide', 'aria-label': KP.u('guideTitle') }, [
+    intro.appendChild(KP.h('section', { class: 'gd-guide', 'aria-label': KP.u('guideTitle') }, [
       KP.h('h2', { class: 'gd-h2', text: '🎮 ' + KP.u('guideTitle') }),
       gc,
       KP.h('p', { class: 'gd-guide__flow', text: KP.u('guideFlow') }),
       KP.h('p', { class: 'gd-guide__lock', text: KP.u('guideLock') })
     ]));
+    body.appendChild(introToggle);
+    body.appendChild(intro);
+    paintIntroToggle(false);
     /* 급수·난이도 표 (모바일에서도 항상 펼쳐진 선택 표) */
     var cleared = KP.progress.get(detail.id);
     var table = KP.stageTable(detail.id, detail.stage, function (idx) { pickDetailStage(idx); }, cleared - 1, { open: true });
@@ -1099,7 +1336,14 @@
       if (top && !top.getAttribute('data-minbar')) {
         top.setAttribute('data-minbar', '1');
         var back = document.getElementById('gv-back');
-        if (back) { back.classList.add('gv-exit'); back.textContent = KP.u('exit'); }
+        if (back) {
+          /* 2026-12-22 슬림 헤더: ✕ 닫기 버튼 하나로만 */
+          back.classList.add('gv-exit');
+          var closeLbl = KP.t('gateClose') || 'Close';
+          back.textContent = '✕';
+          back.setAttribute('aria-label', closeLbl);
+          back.title = closeLbl;
+        }
         var title = document.getElementById('gv-title');
         if (title && !document.getElementById('gv-nowstage')) {
           var now = KP.h('span', { id: 'gv-nowstage', class: 'gv-nowstage', 'data-gv-stage': '1' });
@@ -1237,6 +1481,8 @@
     var c = KP.cur; if (!c || !c.def) return;
     if (c.cleanup) { try { c.cleanup(); } catch (e) {} c.cleanup = null; }
     closeWinPop();
+    try { if (KP.sfx) KP.sfx.play('entry'); } catch (eE) {}   /* 게임 입장 팡파레(딘-디-딘-딘~) */
+    try { if (KP.idleTurn) KP.idleTurn.touch(); } catch (eI) {}
     document.getElementById('gv-title').textContent = KP.t(c.def.titleKey);
     var nowEl = document.getElementById('gv-nowstage');
     if (nowEl) { var sn = KP.stageName(c.id, c.stage) || KP.stageLabel(c.id, c.stage) || ''; nowEl.textContent = KP.u('curLevel') + (sn ? ' · ' + sn : ''); }
@@ -1259,7 +1505,7 @@
         info = info || {};
         if (KP.stats) KP.stats.record(c.id, c.stage, 'loss');
         try { KP.renderAd(document.getElementById('gv-ad')); } catch (e0) {}
-        if (KP.sfx) KP.sfx.play('lose');
+        KP.praiseLose();
         var kids = [KP.h('h3', { text: info.title || KP.t('loseTitle') })];
         if (info.sub) kids.push(KP.h('p', { text: info.sub }));
         if (info.extra) kids.push(info.extra);
@@ -1296,8 +1542,8 @@
     if (KP.stats) KP.stats.record(ctx.id, ctx.stage, 'win');
     var ticketGrant = null;
     try { if (KP.tickets) ticketGrant = KP.tickets.checkGroup(ctx.id, ctx.stage); } catch (e) {}
-    if (KP.sfx) KP.sfx.play('win');
-    try { if (!info.noCelebrate) KP.celebrate({ title: info.title }); } catch (eC) {}
+    KP.praiseWin();
+    try { if (!info.noCelebrate) KP.celebrate({ title: info.title, sfx: false }); } catch (eC) {}
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
     var last = ctx.stage >= total - 1;
@@ -1417,6 +1663,7 @@
   /* ---------- 퀴즈·퍼즐처럼 스테이지 프레임 밖의 커스텀 뷰 ---------- */
   KP.enterView = function (title, options) {
     options = options || {};
+    try { if (KP.sfx) KP.sfx.play('entry'); } catch (eE) {}
     stopPlayAff();
     detail = null;
     document.body.classList.remove('detail-open');
@@ -1464,7 +1711,10 @@
     ko: { countAll: '전체 {n}종', countCat: '{c} · {n}종', countSearch: '검색 결과 {n}종', more: '이 분류 모두 보기 →', moreAria: '{c} 모두 보기', countN: '{n}종' },
     en: { countAll: 'All {n} games', countCat: '{c} · {n} games', countSearch: '{n} results', more: 'View all →', moreAria: 'View all {c}', countN: '{n} games' },
     ja: { countAll: '全 {n}種', countCat: '{c} · {n}種', countSearch: '検索結果 {n}件', more: 'この分類をすべて見る →', moreAria: '{c}をすべて見る', countN: '{n}種' },
-    zh: { countAll: '全部 {n} 款', countCat: '{c} · {n} 款', countSearch: '搜尋結果 {n} 款', more: '查看此分類全部 →', moreAria: '查看{c}全部', countN: '{n} 款' }
+    zh: { countAll: '全部 {n} 款', countCat: '{c} · {n} 款', countSearch: '搜尋結果 {n} 款', more: '查看此分類全部 →', moreAria: '查看{c}全部', countN: '{n} 款' },
+    de: { countAll: 'Alle {n} Spiele', countCat: '{c} · {n} Spiele', countSearch: '{n} Treffer', more: 'Alle anzeigen →', moreAria: 'Alle {c} anzeigen', countN: '{n} Spiele' },
+    fr: { countAll: '{n} jeux au total', countCat: '{c} · {n} jeux', countSearch: '{n} résultats', more: 'Tout voir →', moreAria: 'Voir tout {c}', countN: '{n} jeux' },
+    es: { countAll: 'Todos: {n} juegos', countCat: '{c} · {n} juegos', countSearch: '{n} resultados', more: 'Ver todos →', moreAria: 'Ver todo {c}', countN: '{n} juegos' }
   };
   function initHubTools() {
     if (hubInited) return;
@@ -1478,6 +1728,53 @@
     var hubEl = document.getElementById('hub');
     var L = HUB_L10N[KP.lang] || HUB_L10N.ko;
     var state = { cat: 'all', q: '', sort: 'pop' };
+
+    /* 2026-12-22 어르신 가독성: 모바일에서 분류 탭이 한 줄을 넘으면 1줄 + ▾/▴ 접힘·펼침 */
+    (function initCatsToggle() {
+      var catsEl = document.getElementById('hub-cats');
+      if (!catsEl) return;
+      var old = document.getElementById('hub-cats-toggle');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      catsEl.classList.remove('is-open');
+      var TGL = {
+        ko: ['분류 더 보기', '분류 접기'],
+        en: ['More categories', 'Collapse categories'],
+        ja: ['カテゴリを広げる', 'カテゴリを閉じる'],
+        zh: ['展開分類', '收合分類'],
+        de: ['Kategorien aufklappen', 'Kategorien einklappen'],
+        fr: ['Plus de catégories', 'Réduire les catégories'],
+        es: ['Más categorías', 'Menos categorías']
+      }[KP.lang] || ['More categories', 'Collapse categories'];
+      var tg = document.createElement('button');
+      tg.type = 'button'; tg.id = 'hub-cats-toggle'; tg.className = 'hubcats__toggle';
+      tg.setAttribute('data-hub-cats-toggle', '1');
+      tg.setAttribute('aria-controls', 'hub-cats');
+      function setOpen(open) {
+        catsEl.classList.toggle('is-open', !!open);
+        tg.textContent = open ? '▴' : '▾';
+        tg.setAttribute('aria-label', open ? TGL[1] : TGL[0]);
+        tg.setAttribute('title', open ? TGL[1] : TGL[0]);
+        tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) tg.hidden = false;
+      }
+      tg.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        setOpen(!catsEl.classList.contains('is-open'));
+        if (!catsEl.classList.contains('is-open')) refreshToggle();
+      });
+      catsEl.appendChild(tg);
+      setOpen(false);
+      function refreshToggle() {
+        if (catsEl.classList.contains('is-open')) { tg.hidden = false; return; }
+        tg.hidden = (catsEl.scrollWidth <= catsEl.clientWidth + 2);
+      }
+      try { window.addEventListener('resize', refreshToggle); } catch (e) {}
+      setTimeout(refreshToggle, 50); setTimeout(refreshToggle, 500);
+      catBtns.forEach(function (b) {
+        b.addEventListener('click', function () { if (catsEl.classList.contains('is-open')) { setOpen(false); setTimeout(refreshToggle, 20); } });
+      });
+      window.__hubCatsToggle = { setOpen: setOpen, refresh: refreshToggle, el: catsEl, btn: tg };
+    })();
     var SUMMARY_LIMIT = 6;
     var cards = Array.prototype.slice.call(document.querySelectorAll('#hub-games-grid .gcard')).filter(function (c) {
       if (appBlockedId(c.getAttribute('data-game')) || appBlockedId(c.getAttribute('data-card-id'))) {
@@ -1553,7 +1850,7 @@
       list.forEach(function (c) { grid.appendChild(c); });
       sec.appendChild(head);
       /* 🔮 사주·운세 슬림 체험 배너 — 각 게임 분류 상단 (일반 웹만 / 앱 모드 ?app=store 에서는 숨김) */
-      if (!APP_MODE) {
+      if (!APP_MODE && FORTUNE_PROMO[KP.lang]) {
         var promo = document.createElement('a');
         promo.className = 'fortune-slim';
         promo.setAttribute('data-fortune-entry', '1');
@@ -1712,6 +2009,283 @@
   }
 
   /* ---------- 부트 ---------- */
+  /* ============================================================================
+     2026-12-22 턴 무입력 초읽기 (5·4·3·2·1) + 자동 진행
+       · 카드·패 턴제(고스톱·맞고·섯다·포커·블랙잭·바카라·마작·하트·야추): 15초 무입력 → 마지막 5초 초읽기 → 자동 1장/1수
+       · 전략 보드 대전(장기·바둑·오목·체스·쇼기·샹치·리버시·커넥트4·체커·리버시X·윷놀이): 30초 무입력 → 마지막 5초 → 자동 착수/던지기
+       · 혼자 푸는 퍼즐(스도쿠·2048·낱말·지뢰찾기·솔리테어 등)은 제외
+     ============================================================================ */
+  var TURN_CARD = ['hwatu', 'hanafuda', 'seotda', 'poker5', 'blackjack', 'baccarat', 'mahjong', 'twmahjong', 'hearts', 'yacht'];
+  var TURN_BOARD = ['janggi', 'go', 'gomoku', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers', 'reversix', 'yutnori', 'backgammon', 'chinesecheckers', 'morris9', 'hex', 'mancala'];
+  var COUNT_L10N = { ko: '초읽기', en: 'Time', ja: 'カウントダウン', zh: '倒數', de: 'Countdown', fr: 'Décompte', es: 'Cuenta atrás' };
+
+  function turnKind(id) {
+    if (TURN_CARD.indexOf(id) >= 0) return 'card';
+    if (TURN_BOARD.indexOf(id) >= 0) return 'board';
+    return '';
+  }
+  function firstEnabled(root, sel) {
+    var els = root.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) { var e = els[i]; if (!e.disabled && e.getClientRects().length) return e; }
+    return null;
+  }
+  function gameOverEl(root) {
+    var r = root.querySelector('.result');
+    if (!r) return false;
+    try { return r.getClientRects().length > 0; } catch (e) { return false; }
+  }
+  /* 보드: 선택→이동 2단계 게임은 후보 기물을 차례로 눌러 이동점이 뜨면 그곳을 누른다 */
+  function boardSelectMove(root, pieceSel, targetSel) {
+    var t = root.querySelector(targetSel);
+    if (t) { t.click(); return true; }
+    var cells = root.querySelectorAll(pieceSel);
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      if (c.disabled || !c.getClientRects().length) continue;
+      c.click();
+      var tg = root.querySelector(targetSel);
+      if (tg) { tg.click(); return true; }
+    }
+    return false;
+  }
+  var TURN_ADAPTERS = {
+    hwatu: {
+      detect: function (root) { var w = root.querySelector('.mtg'); if (!w || w.getAttribute('data-mtg-over') === '1') return false; var t = w.getAttribute('data-mtg-turn'); return t === 'p' || t === 'pick' || t === 'choice'; },
+      act: function (root) {
+        var w = root.querySelector('.mtg'); if (!w) return false; var t = w.getAttribute('data-mtg-turn');
+        if (t === 'p') { var b = firstEnabled(w, '.mtg__hand .mtgcard'); if (b) { b.click(); return true; } }
+        if (t === 'pick') { var c = w.querySelector('[data-mtg-choice]'); if (c) { c.click(); return true; } }
+        if (t === 'choice') { var s = w.querySelector('[data-mtg-stop-btn]'); if (s) { s.click(); return true; } }
+        return false;
+      }
+    },
+    hanafuda: {
+      detect: function (root) { return !!firstEnabled(root, '.hnd__hand .hncard'); },
+      act: function (root) { var b = firstEnabled(root, '.hnd__hand .hncard'); if (b) { b.click(); return true; } return false; }
+    },
+    seotda: {
+      detect: function (root) { return !!firstEnabled(root, '.sdt__ctrl button'); },
+      act: function (root) { var b = firstEnabled(root, '.sdt__ctrl button'); if (b) { b.click(); return true; } return false; }
+    },
+    poker5: {
+      detect: function (root) { var a = root.querySelector('[data-pk-draw]'), b = root.querySelector('[data-pk-stand]'); return !!((a && !a.disabled) || (b && !b.disabled)); },
+      act: function (root) { var b = root.querySelector('[data-pk-stand]'); if (b && !b.disabled) { b.click(); return true; } var a = root.querySelector('[data-pk-draw]'); if (a && !a.disabled) { a.click(); return true; } return false; }
+    },
+    blackjack: {
+      detect: function (root) { var b = root.querySelector('[data-bj-stand]'); return !!(b && !b.disabled); },
+      act: function (root) { var b = root.querySelector('[data-bj-stand]'); if (b && !b.disabled) { b.click(); return true; } return false; }
+    },
+    baccarat: {
+      detect: function (root) { var a = root.querySelector('[data-bc-pick]'); return !!(a && !a.disabled); },
+      act: function (root) { var b = root.querySelector('[data-bc-pick]'); if (b && !b.disabled) { b.click(); return true; } return false; }
+    },
+    mahjong: {
+      detect: function (root) { return !!firstEnabled(root, '.mjopt'); },
+      act: function (root) { var b = firstEnabled(root, '.mjopt'); if (b) { b.click(); return true; } return false; }
+    },
+    hearts: {
+      detect: function (root) { return !!firstEnabled(root, '.v6hand .v6card--art'); },
+      act: function (root) {
+        var pass = root.querySelector('[data-ht-passbtn]');
+        if (pass && !pass.disabled) {
+          var cards = Array.prototype.slice.call(root.querySelectorAll('.v6hand .v6card--art')).filter(function (e) { return !e.disabled && !e.classList.contains('v6card--back') && e.getClientRects().length; });
+          if (cards.length >= 3) { cards[0].click(); cards[1].click(); cards[2].click(); pass.click(); return true; }
+        }
+        var c = firstEnabled(root, '.v6hand .v6card--art'); if (c) { c.click(); return true; }
+        return false;
+      }
+    },
+    yacht: {
+      detect: function (root) { var r = root.querySelector('[data-yc-roll]'); if (r && !r.disabled) return true; return !!firstEnabled(root, '[data-yc-cat]'); },
+      act: function (root) { var r = root.querySelector('[data-yc-roll]'); if (r && !r.disabled) { r.click(); return true; } var c = firstEnabled(root, '[data-yc-cat]'); if (c) { c.click(); return true; } return false; }
+    },
+    janggi: {
+      detect: function (root) { return !!root.querySelector('.jgpt'); },
+      act: function (root) { return boardSelectMove(root, '.jgpt', '.jgpt.is-move, .jgpt.is-cap'); }
+    },
+    chess: {
+      detect: function (root) { return !!root.querySelector('.board--chess .cell'); },
+      act: function (root) { return boardSelectMove(root, '.board--chess .cell', '.board--chess .cell.is-move, .board--chess .cell.is-cap'); }
+    },
+    checkers: {
+      detect: function (root) { return !!root.querySelector('.board--checkers .cell'); },
+      act: function (root) { return boardSelectMove(root, '.board--checkers .cell', '.board--checkers .cell.is-move, .board--checkers .cell.is-cap'); }
+    },
+    shogi: {
+      detect: function (root) { return !!root.querySelector('.board--shogi .cell'); },
+      act: function (root) { return boardSelectMove(root, '.board--shogi .cell', '.board--shogi .cell.is-move, .board--shogi .cell.is-cap'); }
+    },
+    xiangqi: {
+      detect: function (root) { return !!root.querySelector('.board--xiangqi .cell'); },
+      act: function (root) { return boardSelectMove(root, '.board--xiangqi .cell', '.board--xiangqi .cell.is-move, .board--xiangqi .cell.is-cap'); }
+    },
+    othello: {
+      detect: function (root) { return !!root.querySelector('.othcell.is-move, .othcell'); },
+      act: function (root) { var m = root.querySelector('.othcell.is-move'); if (m) { m.click(); return true; } var c = firstEnabled(root, '.othcell'); if (c) { c.click(); return true; } return false; }
+    },
+    connect4: {
+      detect: function (root) { return !!root.querySelector('.c4cell'); },
+      act: function (root) { var cells = root.querySelectorAll('.c4cell'); for (var i = 0; i < 7 && i < cells.length; i++) { cells[i].click(); return true; } return false; }
+    },
+    reversix: {
+      detect: function (root) { return !!root.querySelector('.board .cell'); },
+      act: function (root) { return boardSelectMove(root, '.board .cell', '.board .cell.is-move'); }
+    },
+    go: {
+      detect: function (root) { return !!root.querySelector('.board--go .cell'); },
+      act: function (root) {
+        var cells = root.querySelectorAll('.board--go .cell');
+        for (var i = 0; i < cells.length; i++) {
+          var c = cells[i];
+          if (!c.getClientRects().length) continue;
+          if (c.querySelector('.stone') || c.textContent.trim()) continue;
+          c.click();
+          return true;
+        }
+        return false;
+      }
+    },
+    gomoku: {
+      detect: function (root) { return !!root.querySelector('.board--gomoku .cell'); },
+      act: function (root) {
+        var cells = root.querySelectorAll('.board--gomoku .cell');
+        for (var i = 0; i < cells.length; i++) {
+          var c = cells[i];
+          if (c.querySelector('.stone') || c.textContent.trim()) continue;
+          c.click(); return true;
+        }
+        return false;
+      }
+    },
+    yutnori: {
+      detect: function (root) { return !!(root.querySelector('[data-yut-throw], .yutpiece.is-selectable')); },
+      act: function (root) {
+        var th = root.querySelector('[data-yut-throw]');
+        if (th && !th.disabled) { th.click(); return true; }
+        var p = root.querySelector('.yutpiece.is-selectable'); if (p) { p.click(); return true; }
+        return false;
+      }
+    },
+    backgammon: {
+      detect: function (root) { return !!(root.querySelector('[data-bg-roll], [data-bg-mv], [data-bg-pt], [data-bg-done]')); },
+      act: function (root) {
+        var r = root.querySelector('[data-bg-roll]'); if (r && !r.disabled) { r.click(); return true; }
+        var m = root.querySelector('[data-bg-mv]'); if (m && !m.disabled) { m.click(); return true; }
+        var pts = root.querySelectorAll('[data-bg-pt]');
+        for (var i = 0; i < pts.length; i++) { if (pts[i].disabled) continue; pts[i].click(); var m2 = root.querySelector('[data-bg-mv]'); if (m2 && !m2.disabled) { m2.click(); return true; } }
+        var d = root.querySelector('[data-bg-done]'); if (d && !d.disabled) { d.click(); return true; }
+        return false;
+      }
+    },
+    chinesecheckers: {
+      detect: function (root) { return !!root.querySelector('[data-cc-cell]'); },
+      act: function (root) {
+        var hi = root.querySelector('[data-cc-cell].is-hit, [data-cc-cell].is-move'); if (hi) { hi.click(); return true; }
+        var cells = root.querySelectorAll('[data-cc-cell]');
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i].disabled || !cells[i].getClientRects().length) continue;
+          cells[i].click();
+          var h = root.querySelector('[data-cc-cell].is-hit, [data-cc-cell].is-move');
+          if (h) { h.click(); return true; }
+        }
+        return false;
+      }
+    },
+    morris9: {
+      detect: function (root) { return !!root.querySelector('[data-mr-pt]'); },
+      act: function (root) {
+        var hi = root.querySelector('[data-mr-pt].is-hit, [data-mr-pt].is-move'); if (hi) { hi.click(); return true; }
+        var cells = root.querySelectorAll('[data-mr-pt]');
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i].disabled || !cells[i].getClientRects().length) continue;
+          cells[i].click();
+          var h = root.querySelector('[data-mr-pt].is-hit, [data-mr-pt].is-move');
+          if (h) { h.click(); return true; }
+        }
+        return false;
+      }
+    },
+    hex: {
+      detect: function (root) { return !!root.querySelector('[data-hx-cell]'); },
+      act: function (root) { var c = firstEnabled(root, '[data-hx-cell]'); if (c) { c.click(); return true; } return false; }
+    },
+    mancala: {
+      detect: function (root) { return !!root.querySelector('[data-mc-pit]'); },
+      act: function (root) { var c = firstEnabled(root, '[data-mc-pit]'); if (c) { c.click(); return true; } return false; }
+    }
+  };
+
+  var idle = { last: 0, shown: -1, busy: false, overlay: null, iv: 0 };
+  var IDLE_CFG = { card: 15000, board: 30000 };
+  function countdownEl() {
+    if (idle.overlay && idle.overlay.parentNode) return idle.overlay;
+    var el = KP.h('div', { id: 'kp-countdown', class: 'kp-countdown', 'data-kp-countdown': '1', 'aria-live': 'assertive' }, [
+      KP.h('span', { class: 'kpc__label' }),
+      KP.h('b', { class: 'kpc__num' })
+    ]);
+    el.hidden = true;
+    document.body.appendChild(el);
+    idle.overlay = el;
+    return el;
+  }
+  function hideCountdown() {
+    if (idle.shown !== -1) { idle.shown = -1; }
+    if (idle.overlay) idle.overlay.hidden = true;
+  }
+  function idleTouch() { idle.last = Date.now(); hideCountdown(); }
+  function idleStep() {
+    try {
+      var gv = document.getElementById('gameview');
+      var root = document.getElementById('gv-body');
+      var id = (KP.cur && KP.cur.id) || '';
+      var kind = turnKind(id);
+      if (!gv || gv.hidden || !root || !kind || appBlockedId(id)) { hideCountdown(); idle.last = Date.now(); return; }
+      if (idle.busy) return;
+      var ad = TURN_ADAPTERS[id]; if (!ad) { hideCountdown(); return; }
+      var active = false;
+      try { active = !gameOverEl(root) && !!ad.detect(root); } catch (e) { active = false; }
+      if (!active) { hideCountdown(); idle.last = Date.now(); return; }
+      var limit = IDLE_CFG[kind] || 15000;
+      var elapsed = Date.now() - idle.last;
+      var remain = limit - elapsed;
+      if (remain <= 0) {
+        hideCountdown();
+        idle.busy = true;
+        try { ad.act(root); } catch (e) {}
+        idle.last = Date.now(); idle.shown = -1;
+        setTimeout(function () { idle.busy = false; idle.last = Date.now(); }, 500);
+        return;
+      }
+      if (remain <= 5000) {
+        var num = Math.max(1, Math.ceil(remain / 1000));
+        var el = countdownEl();
+        var lbl = COUNT_L10N[KP.lang] || COUNT_L10N.ko;
+        el.querySelector('.kpc__label').textContent = '⏰ ' + lbl;
+        var numEl = el.querySelector('.kpc__num');
+        if (idle.shown !== num) {
+          numEl.textContent = String(num);
+          el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
+          try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {}
+        }
+        el.hidden = false;
+        el.setAttribute('data-kp-cd', String(num));
+        idle.shown = num;
+      } else {
+        hideCountdown();
+      }
+    } catch (e) {}
+  }
+  function idleStart() {
+    idle.last = Date.now(); idle.shown = -1;
+    if (idle.iv) return;
+    ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousedown'].forEach(function (ev) {
+      try { document.addEventListener(ev, idleTouch, { passive: true, capture: true }); } catch (e) { try { document.addEventListener(ev, idleTouch); } catch (e2) {} }
+    });
+    idle.iv = setInterval(idleStep, 200);
+  }
+  KP.idleTurn = { touch: idleTouch, cfg: IDLE_CFG, has: function (id) { return !!turnKind(id); } };
+  try { idleStart(); } catch (e) {}
+
   KP.boot = function () {
     /* 앱 모드: 리스너 연결·분류 집계 전에 금지 게임·모의 도박 요소를 먼저 제거 */
     if (APP_MODE) { try { if (window.GameokApp && window.GameokApp.cleanDom) window.GameokApp.cleanDom(); } catch (e) {} }

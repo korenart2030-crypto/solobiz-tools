@@ -1,5 +1,4 @@
-/* GAMEOK+ PWA — 서비스워커 등록 + 비방해 설치 유도(2판 완료 결과 화면 · 4판 쿨다운) + 설치 즉시 보상 + iOS 3단계 그림 가이드 2026-12-21
-   + 2026-12-22 홈화면 설치 앱(standalone) 메인 첫 화면 뒤로가기 종료 확인 모달(4개국 ko/en/ja/zh) */
+/* GAMEOK+ PWA — 서비스워커 등록 + 비방해 설치 유도(2판 완료 결과 화면 · 4판 쿨다운) + 설치 즉시 보상 + iOS 3단계 그림 가이드 2026-12-21 */
 (function () {
   'use strict';
   var KP = window.KP;
@@ -12,6 +11,25 @@
   var deferred = null, modal = null, rewardModal = null, shownThisSession = false;
   var ua = navigator.userAgent || '';
   var isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  /* 2026-12-22: 인앱 브라우저(네이버 앱·카톡·삼성 등)는 beforeinstallprompt 가 없어 Chrome Intent 로 연결 */
+  var isAndroid = /android/i.test(ua);
+  var isNaverApp = /NAVER/i.test(ua);
+  var isInApp = /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  var isAndroidChrome = isAndroid && /Chrome\//i.test(ua) && !isInApp && !/SamsungBrowser|Whale|EdgA|OPR\//i.test(ua);
+  var I18N = {
+    ko: { intentBtn: '📲 지금 바로 설치하기', naverGuide: '또는 오른쪽 아래 ≡ 메뉴 → ‘홈 화면에 추가’를 누르면 끝!' },
+    en: { intentBtn: '📲 Install now', naverGuide: 'Or tap ≡ at the bottom right → “Add to Home screen”' },
+    ja: { intentBtn: '📲 今すぐインストール', naverGuide: 'または右下の ≡ メニュー →「ホーム画面に追加」で完了！' },
+    zh: { intentBtn: '📲 立即安裝', naverGuide: '或點右下角 ≡ 選單 →「加到主畫面」即可！' },
+    de: { intentBtn: '📲 Jetzt installieren', naverGuide: 'Oder unten rechts ≡ Menü → „Zum Startbildschirm hinzufügen“' },
+    fr: { intentBtn: '📲 Installer maintenant', naverGuide: 'Ou menu ≡ en bas à droite → « Ajouter à l’écran d’accueil »' },
+    es: { intentBtn: '📲 Instalar ahora', naverGuide: 'O bien menú ≡ abajo a la derecha → «Añadir a pantalla de inicio»' }
+  };
+  function i18n() { return I18N[KP.lang || window.KP_LANG || 'ko'] || I18N.en; }
+  function chromeIntentUrl() {
+    return 'intent://' + location.host + location.pathname + '?install=1#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  function androidBranch() { return isAndroid && !isAndroidChrome; }   /* 네이버 앱·카톡·삼성인터넷 등 인앱 */
   var isStandalone = false;
   try { isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) {}
 
@@ -33,6 +51,7 @@
     e.preventDefault();
     deferred = e;
     showTopInstallBtn();
+    if (wantInstall) doInstallPromo();
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
@@ -55,7 +74,7 @@
   function showTopInstallBtn() {
     var b = document.getElementById('pwa-install-btn');
     if (!b) return;
-    b.hidden = alreadyInstalled() || !deferred;
+    b.hidden = alreadyInstalled() || (!deferred && !wantInstall && !promoShown);
   }
 
   function escXml(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -123,7 +142,7 @@
   function openModal(branchOverride) {
     if (modal || alreadyInstalled()) return;
     shownThisSession = true;
-    var branch = branchOverride || (deferred ? 'prompt' : (isIos ? 'ios' : 'fallback'));
+    var branch = branchOverride || (deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
     var box = KP.h('div', { class: 'gate__box pmodal__box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pwa-modal-title' });
     box.appendChild(KP.h('button', { class: 'gate__x', type: 'button', 'aria-label': KP.t('gateClose'), onclick: dismiss }, '✕'));
     if (branch === 'book') {
@@ -169,9 +188,20 @@
             });
           } catch (e) { closeModal(); }
         } else if (isIos) { openModal('ios'); }
+        else if (androidBranch()) { openModal('android'); }
         else { openModal('fallback'); }
       });
       box.appendChild(bbtn);
+    } else if (branch === 'android') {
+      /* 2026-12-22: 네이버 앱·카톡·삼성 등 인앱 → [크롬으로 열어 바로 설치] Intent 버튼 + 보조 안내 */
+      var L = i18n();
+      var ibtn = KP.h('button', { class: 'btn btn--primary pwa-install-cta', type: 'button', 'data-kn-install': '1', 'data-pwa-intent': '1' }, L.intentBtn);
+      ibtn.addEventListener('click', function () {
+        KP.track('pwa_install_intent_click', { guide: isNaverApp ? 'naver' : 'inapp' });
+        try { location.href = chromeIntentUrl(); } catch (e) {}
+      });
+      box.appendChild(ibtn);
+      box.appendChild(KP.h('p', { class: 'pwa-fallback', 'data-pwa-branch': 'android-guide', 'data-pwa-guide': isNaverApp ? 'naver' : 'android', text: isNaverApp ? L.naverGuide : KP.t('installFallback') }));
     } else {
       box.appendChild(KP.h('p', { class: 'pwa-fallback', 'data-pwa-branch': 'fallback', text: KP.t('installFallback') }));
     }
@@ -242,6 +272,23 @@
     if (!modal) { try { document.body.classList.remove('gate-open'); } catch (e) {} }
   }
 
+  /* ---------- ?install=1 (Chrome Intent 진입): 설치 배너/버튼 강조 + 자동으로 설치 안내 ---------- */
+  var wantInstall = false, promoShown = false;
+  function doInstallPromo() {
+    if (promoShown || alreadyInstalled()) return;
+    promoShown = true; wantInstall = false;
+    var b = document.getElementById('pwa-install-btn');
+    if (b) { b.hidden = false; b.classList.add('pwa-install-glow'); }
+    try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    if (!modal && !rewardModal) openModal(deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
+  }
+  try { wantInstall = /(?:[?&])install=1(?:&|$)/.test(location.search || ''); } catch (e) {}
+  if (wantInstall) {
+    var _ib = document.getElementById('pwa-install-btn');
+    if (_ib) { _ib.hidden = false; _ib.classList.add('pwa-install-glow'); }
+    setTimeout(function () { if (wantInstall) doInstallPromo(); }, 1600);   /* beforeinstallprompt 가 늦게 와도 1.6s 안에 잡힘 */
+  }
+
   /* ---------- 트리거 ---------- */
   /* 게임 1판/스테이지/퀴즈 완료 직후 (core.js·quiz.js): 결과 화면에서만, 2판째부터 */
   function onRoundComplete() {
@@ -262,116 +309,11 @@
     setTimeout(function () { if (!document.getElementById('kp-gate')) openModal('book'); }, 600);
   }
 
-  /* ============================================================
-     2026-12-22 — 홈화면 설치 앱(PWA standalone)·iOS 홈화면 앱 뒤로가기 종료 확인 모달 (4개국)
-     · 일반 브라우저에서는 전혀 동작하지 않는다 (display-mode: standalone || navigator.standalone === true 일 때만).
-     · 허브(메인 첫 화면)에서 뒤로가기 → "앱을 종료하시겠습니까?" + [취소] / [종료]
-     · 게임뷰·급수(상세) 화면·모달(관문·설치·보상)이 열려 있을 때 → 종료 확인 없이 그 화면만 닫는다.
-     ============================================================ */
-  var EXIT_TXT = {
-    ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
-    en: { title: 'Exit the app?', cancel: 'Cancel', exit: 'Exit' },
-    ja: { title: 'アプリを終了しますか？', cancel: 'キャンセル', exit: '終了' },
-    zh: { title: '確定要退出應用程式嗎？', cancel: '取消', exit: '退出' }
-  };
-  var exitModal = null, exitLeaving = false;
-
-  function exitTxt() { return EXIT_TXT[KP.lang] || EXIT_TXT.ko; }
-
-  function isMainFirstScreen() {
-    try {
-      if (document.body.classList.contains('playing')) return false;
-      if (document.body.classList.contains('detail-open')) return false;
-      if (document.body.classList.contains('gate-open')) return false;
-      var gv = document.getElementById('gameview'); if (gv && !gv.hidden) return false;
-      if (document.querySelector('.gate, .pmodal, #kp-gate, #kp-install, #kp-install-reward')) return false;
-      var hub = document.getElementById('hub'); if (hub && hub.hidden) return false;
-      return true;
-    } catch (e) { return true; }
-  }
-
-  function armExitGuard() {
-    if (!isStandalone) return;
-    try {
-      if (!(history.state && history.state.__kpExitGuard)) history.pushState({ __kpExitGuard: 1 }, '', location.href);
-    } catch (e) {}
-  }
-
-  function closeExitModal() {
-    if (exitModal && exitModal.parentNode) exitModal.parentNode.removeChild(exitModal);
-    exitModal = null;
-    try { if (!document.querySelector('.gate')) document.body.classList.remove('gate-open'); } catch (e) {}
-  }
-
-  function cancelExit() {
-    closeExitModal();
-    armExitGuard();
-  }
-
-  function confirmExit() {
-    exitLeaving = true;
-    closeExitModal();
-    try { window.close(); } catch (e) {}
-    try { history.back(); } catch (e) {}
-  }
-
-  function showExitModal() {
-    if (exitModal) return;
-    var T = exitTxt();
-    var cancelBtn = KP.h('button', { class: 'btn btn--ghost kp-exit__cancel', type: 'button', 'data-kp-exit-cancel': '1', onclick: cancelExit, style: 'flex:1 1 0;min-height:50px;font-size:16px' }, T.cancel);
-    var okBtn = KP.h('button', { class: 'btn btn--primary kp-exit__ok', type: 'button', 'data-kp-exit-ok': '1', onclick: confirmExit, style: 'flex:1 1 0;min-height:50px;font-size:16px' }, T.exit);
-    var row = KP.h('div', { class: 'kp-exit__row', 'data-kp-exit-row': '1', style: 'display:flex;gap:8px;margin-top:12px' }, [cancelBtn, okBtn]);
-    var box = KP.h('div', { class: 'gate__box pmodal__box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'kp-exit-title', 'data-kp-exit': '1' }, [
-      KP.h('h2', { class: 'gate__h', id: 'kp-exit-title', text: T.title }), row
-    ]);
-    exitModal = KP.h('div', { id: 'kp-exit-confirm', class: 'gate pmodal', 'data-kp-exit-modal': '1' }, box);
-    exitModal.addEventListener('click', function (e) { if (e.target === exitModal) cancelExit(); });
-    document.body.appendChild(exitModal);
-    try { document.body.classList.add('gate-open'); } catch (e) {}
-    try { cancelBtn.focus(); } catch (e) {}
-    KP.track('pwa_exit_confirm_view', {});
-  }
-
-  /* 뒤로가기 시 열려 있는 모달·게임뷰·급수 화면만 닫기 (허브로 복귀) */
-  function closeOpenScreenOnBack() {
-    try {
-      var gates = document.querySelectorAll('.gate, #kp-gate, #kp-install, #kp-install-reward, .pmodal');
-      for (var i = gates.length - 1; i >= 0; i--) {
-        var g = gates[i];
-        var x = g.querySelector('.gate__later, .gate__x, [data-kn-install-later], [data-kn-reward-close]');
-        if (x) { try { x.click(); return; } catch (e) {} }
-        if (g.parentNode) { g.parentNode.removeChild(g); try { document.body.classList.remove('gate-open'); } catch (e2) {} return; }
-      }
-      var gv = document.getElementById('gameview');
-      if ((gv && !gv.hidden) || document.body.classList.contains('playing')) {
-        if (typeof KP.exitGame === 'function') { try { KP.exitGame(); return; } catch (e3) {} }
-      }
-      var gd = document.getElementById('gamedetail');
-      if (document.body.classList.contains('detail-open') || (gd && !gd.hidden)) { if (typeof KP.showHub === 'function') { try { KP.showHub(); return; } catch (e4) {} } }
-    } catch (e) {}
-  }
-
-  if (isStandalone) {
-    /* 허브 첫 화면일 때만 가드 history 엔트리를 둔다 — 뒤로가기 1회는 종료 확인 모달로 소비 */
-    armExitGuard();
-    window.addEventListener('popstate', function () {
-      if (exitLeaving) {
-        /* [종료] 후 2번째 뒤로가기 — 가드 엔트리 밖(앱 종료)으로 실제 이탈 */
-        try { history.back(); } catch (e) {}
-        return;
-      }
-      if (!isMainFirstScreen()) { closeOpenScreenOnBack(); armExitGuard(); return; }
-      showExitModal();
-      armExitGuard();
-    });
-    window.addEventListener('pageshow', function (ev) { try { if (ev && ev.persisted) armExitGuard(); } catch (e) {} });
-  }
-
   KP.pwa = {
     onRoundComplete: onRoundComplete, bookView: bookView, openModal: openModal, closeModal: closeModal,
     eligible: eligible, isIos: isIos, isStandalone: function () { return isStandalone; }, hasPrompt: function () { return !!deferred; },
-    grantInstallReward: grantInstallReward, rounds: rounds,
-    showExitConfirm: showExitModal, closeExitConfirm: closeExitModal, isExitConfirmOpen: function () { return !!exitModal; }
+    branch: function () { return deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')); }, intentUrl: chromeIntentUrl, isNaverApp: function () { return isNaverApp; }, isAndroid: function () { return isAndroid; },
+    grantInstallReward: grantInstallReward, rounds: rounds
   };
   /* korenart.kr 스토어 페이지에서 호출할 공용 훅 (향후 연동) */
   window.GameokPWA = window.GameokPWA || {};

@@ -21,7 +21,7 @@
       var msg = KP.v6.msg();
       var grid = KP.h('div', { class: 'v6grid', 'data-rm-grid': '1' });
       var gs = n === 5 ? 352 : (n === 4 ? 330 : 306);
-      grid.style.cssText = 'grid-template-columns:repeat(' + n + ',1fr);width:min(92vw,' + gs + 'px)';
+      grid.style.cssText = 'grid-template-columns:repeat(' + n + ',1fr);width:min(92vw,' + gs + 'px,46dvh)';
       var cells = [];
       for (var i = 0; i < n * n; i++) {
         (function (idx) {
