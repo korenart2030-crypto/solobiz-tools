@@ -2,6 +2,15 @@
 (function () {
   'use strict';
   var KP = window.KP = {};
+  /* Google Play TWA 앱 모드(?app=store) — appmode.js 가 window.GAMEOK_APP_MODE 를 세운다 */
+  var APP_MODE = false;
+  try { APP_MODE = !!(window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store'); } catch (e) {}
+  KP.appMode = APP_MODE;
+  /* 앱 모드 금지 게임(화투·섯다·포커·블랙잭·바카라·마작·하나후다) — appmode.js 의 차단 목록 */
+  function appBlockedId(id) {
+    try { return !!(APP_MODE && window.GameokApp && window.GameokApp.isBlocked && window.GameokApp.isBlocked(String(id || ''))); } catch (e) { return false; }
+  }
+  KP.appBlockedId = appBlockedId;
   KP.lang = window.KP_LANG || 'ko';
   KP.T = window.KP_T || {};
   KP.data = window.KP_DATA || {};
@@ -51,6 +60,10 @@
     }
   };
   KP.u = function (k, vars) {
+    if (APP_MODE && window.GAMEOK_APPM_UXT) {
+      var ax = window.GAMEOK_APPM_UXT[KP.lang] || window.GAMEOK_APPM_UXT.ko;
+      if (ax && ax[k] != null) { var sx = ax[k]; if (vars) for (var xv in vars) sx = sx.split('{' + xv + '}').join(vars[xv]); return sx; }
+    }
     var d = UXT[KP.lang] || UXT.ko;
     var s = (d[k] != null) ? d[k] : (UXT.ko[k] != null ? UXT.ko[k] : k);
     if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]);
@@ -78,7 +91,12 @@
 
   /* ---------- 기본 유틸 ---------- */
   KP.t = function (k, vars) {
-    var s = (KP.T[k] != null) ? KP.T[k] : k;
+    var s;
+    if (APP_MODE && window.GAMEOK_APPM_T) {
+      var ax = window.GAMEOK_APPM_T[KP.lang] || window.GAMEOK_APPM_T.ko;
+      if (ax && ax[k] != null) s = ax[k];
+    }
+    if (s == null) s = (KP.T[k] != null) ? KP.T[k] : k;
     if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]);
     return s;
   };
@@ -280,6 +298,7 @@
     }
     function total() { return Math.max(load().count || 0, sharedRemaining()); }
     function refreshHeader(bump) {
+      if (APP_MODE) return;   /* 앱 모드: 책 열람권 배지 숨김 */
       try {
         if (typeof document === 'undefined') return;
         var n = total();
@@ -306,6 +325,7 @@
       return o.cleared[gameId];
     }
     function checkGroup(gameId, stageIdx) {
+      if (APP_MODE) return null;   /* 앱 모드: 책 열람권 보상·배너 없음 */
       var meta = KP.stageMeta(gameId); if (!meta || !meta.stages) return null;
       var st = meta.stages[stageIdx]; if (!st) return null;
       var g = st.g, idxs = [];
@@ -343,7 +363,7 @@
       } catch (e) { return false; }
     }
     function pwaBlock(gameId) {
-      if (pwaInstalled()) return null;
+      if (APP_MODE || pwaInstalled()) return null;
       return KP.h('div', { class: 'ticketpwa', 'data-ticket-pwa': '1' }, [
         KP.h('p', { class: 'ticketpwa__txt', text: KP.t('tkPwaText') }),
         KP.h('button', { class: 'btn btn--gold ticketpwa__btn', type: 'button', 'data-ticket-install': '1',
@@ -351,6 +371,7 @@
       ]);
     }
     function banner(grant) {
+      if (APP_MODE || !grant) return null;
       var title = KP.t(grant.bonus ? 'tkGrantBonus' : 'tkGrantTitle', { group: grant.groupLabel, n: grant.reward });
       return KP.h('div', { class: 'ticketbox' + (grant.bonus ? ' ticketbox--bonus' : ''), 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-group': String(grant.g) }, [
         KP.h('b', { class: 'ticketbox__title', text: title }),
@@ -363,6 +384,7 @@
     }
     /* 이메일 등록(+1장) — 통합 회원 DB(korenart.kr Worker)와 같은 토큰·같은 열람권함 사용 */
     function grantEmailSignup(email) {
+      if (APP_MODE) return null;
       var em = String(email || '').trim().toLowerCase();
       var o = load(), key = 'email:' + (em || 'anon');
       if (o.granted[key]) return null;
@@ -381,6 +403,7 @@
     }
     /* 이메일 등록 보상 플로팅 배너(자동 사라짐) */
     function flash(grant) {
+      if (APP_MODE) return null;
       try {
         var old = document.getElementById('kp-ticket-flash');
         if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -396,6 +419,7 @@
       } catch (e) { return null; }
     }
     function groupChip(gameId, g) {
+      if (APP_MODE) return null;
       var n = REWARD[g]; if (!n) return null;
       var got = isGranted(gameId, g);
       return KP.h('span', { class: 'ticketchip' + (got ? ' is-got' : ''), 'data-ticket-chip': String(g), 'data-ticket-game': gameId, 'data-ticket-got': got ? '1' : '0',
@@ -822,7 +846,7 @@
     var list = KP.data.aff || [];
     var slots = document.querySelectorAll('[data-mz-aff="auto"]');
     /* ZH(대만)은 제휴 0건 절대 규칙 · ad_free 구독자는 100% 숨김 */
-    if (KP.lang === 'zh' || !list.length || adFreeOn()) {
+    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn()) {
       for (var z = 0; z < slots.length; z++) { KP.clear(slots[z]); slots[z].style.display = 'none'; }
       return;
     }
@@ -835,6 +859,7 @@
     }
   };
   KP.nextAff = function () {
+    if (APP_MODE) return;
     var list = KP.data.aff || [];
     if (!list.length) return;
     affIdx = (affIdx + 1) % list.length;
@@ -852,7 +877,7 @@
   function paintPlayAff(swap) {
     var list = KP.data.aff || [], h = playAffHost();
     if (!h) return;
-    if (KP.lang === 'zh' || !list.length || adFreeOn()) { stopPlayAff(); return; }
+    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn()) { stopPlayAff(); return; }
     var item = list[playAffIdx % list.length];
     var card = affCard(item);
     card.classList.add('playaff__card');
@@ -865,7 +890,7 @@
   KP.startPlayAff = function () {
     stopPlayAff();
     var list = KP.data.aff || [];
-    if (KP.lang === 'zh' || !list.length || adFreeOn() || !playAffHost()) return;
+    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn() || !playAffHost()) return;
     paintPlayAff(false);
     playAffIv = setInterval(function () {
       if (document.hidden) return;
@@ -954,7 +979,7 @@
     var h = '<nav class="langbar langbar--detail" data-langbar="1" aria-label="Language">';
     for (var i = 0; i < L.length; i++) {
       var on = KP.lang === L[i][0];
-      h += '<a class="langbar__btn' + (on ? ' is-on' : '') + '" href="../' + L[i][0] + '/?lang=' + L[i][0] + '" data-set-lang="' + L[i][0] + '" lang="' + L[i][2] + '" hreflang="' + L[i][0] + '"' + (on ? ' aria-current="true"' : '') + '>' + L[i][1] + '</a>';
+      h += '<a class="langbar__btn' + (on ? ' is-on' : '') + '" href="../' + L[i][0] + '/?lang=' + L[i][0] + (APP_MODE ? '&app=store' : '') + '" data-set-lang="' + L[i][0] + '" lang="' + L[i][2] + '" hreflang="' + L[i][0] + '"' + (on ? ' aria-current="true"' : '') + '>' + L[i][1] + '</a>';
     }
     return h + '</nav>';
   }
@@ -968,7 +993,8 @@
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
     var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary'));
     var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, target: '_blank', rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
-    top.appendChild(back); top.appendChild(title); top.appendChild(lib); top.appendChild(tkt);
+    top.appendChild(back); top.appendChild(title);
+    if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 앱 모드: 책·웹툰 스토어·열람권 링크 숨김 */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
       top,
       KP.h('div', { class: 'gd-langrow', html: detailLangbarHTML() }),
@@ -1020,7 +1046,7 @@
     /* 모드 안내 */
     var gc = KP.h('div', { class: 'gd-guide__cards' });
     gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--ai' }, [KP.h('b', { text: KP.u('guideAiTitle') }), KP.h('span', { text: KP.u('guideAi') })]));
-    var canDuel = !!(window.KP.duel && KP.duel.DUEL_GAMES && KP.duel.DUEL_GAMES.indexOf(detail.id) >= 0);
+    var canDuel = !APP_MODE && !!(window.KP.duel && KP.duel.DUEL_GAMES && KP.duel.DUEL_GAMES.indexOf(detail.id) >= 0);
     if (canDuel) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--duel' }, [KP.h('b', { text: KP.u('guideDuelTitle') }), KP.h('span', { text: KP.u('guideDuel') })]));
     if (KP.room && KP.room.bigAllowed && KP.room.bigAllowed(detail.id)) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--big' }, [KP.h('b', { text: KP.u('guideBigTitle') }), KP.h('span', { text: KP.u('guideBig') })]));
     body.appendChild(KP.h('section', { class: 'gd-guide', 'aria-label': KP.u('guideTitle') }, [
@@ -1045,6 +1071,7 @@
     try { if (KP.stats && KP.stats.refresh) KP.stats.refresh(); } catch (e) {}
   }
   KP.openDetail = function (id, stageOpt) {
+    if (appBlockedId(id)) return;
     var def = KP.games[id]; if (!def) return;
     applyGoData();
     if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
@@ -1111,6 +1138,7 @@
     KP.renderGame();
   };
   KP.openGame = function (id, stageOpt) {
+    if (appBlockedId(id)) return;
     var def = KP.games[id];
     if (!def) return;
     applyGoData();
@@ -1296,7 +1324,7 @@
 
   /* ---------- 책 CTA (결과 화면 → 정식 교재·열람권 무료 보기) ---------- */
   KP.bookCta = function (book, opts) {
-    if (!book) return null;
+    if (APP_MODE || !book) return null;   /* 앱 모드: 교재·유료 스토어 CTA 숨김 */
     opts = opts || {};
     var memberUrl = book.memberUrl || ('https://korenart.kr/store/member/?lang=' + KP.lang);
     return KP.h('div', { class: 'bookcta' }, [
@@ -1422,7 +1450,14 @@
   }
 
   /* ---------- 100종 허브 탐색: 카테고리·검색·정렬 (모바일 한눈에) ---------- */
+  /* ---------- 100종 허브 탐색: 분류별 대표 요약 + [이 분류 모두 보기] + 검색·정렬 (r4) ---------- */
   var hubInited = false;
+  var HUB_L10N = {
+    ko: { countAll: '전체 {n}종', countCat: '{c} · {n}종', countSearch: '검색 결과 {n}종', more: '이 분류 모두 보기 →', moreAria: '{c} 모두 보기', countN: '{n}종' },
+    en: { countAll: 'All {n} games', countCat: '{c} · {n} games', countSearch: '{n} results', more: 'View all →', moreAria: 'View all {c}', countN: '{n} games' },
+    ja: { countAll: '全 {n}種', countCat: '{c} · {n}種', countSearch: '検索結果 {n}件', more: 'この分類をすべて見る →', moreAria: '{c}をすべて見る', countN: '{n}種' },
+    zh: { countAll: '全部 {n} 款', countCat: '{c} · {n} 款', countSearch: '搜尋結果 {n} 款', more: '查看此分類全部 →', moreAria: '查看{c}全部', countN: '{n} 款' }
+  };
   function initHubTools() {
     if (hubInited) return;
     var tools = document.getElementById('hub-tools'); if (!tools) return;
@@ -1432,18 +1467,103 @@
     var search = document.getElementById('hub-search'), clear = document.getElementById('hub-search-clear');
     var sortBtn = document.getElementById('hub-sort'), countEl = document.getElementById('hub-count'), empty = document.getElementById('hub-empty');
     var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-hub-cat]'));
+    var hubEl = document.getElementById('hub');
+    var L = HUB_L10N[KP.lang] || HUB_L10N.ko;
     var state = { cat: 'all', q: '', sort: 'pop' };
-    function allCards() { return Array.prototype.slice.call(document.querySelectorAll('#hub-games-grid .gcard, #hub-quiz-grid .gcard')); }
-    allCards().forEach(function (c, i) { c.setAttribute('data-pop', String(i)); });
+    var SUMMARY_LIMIT = 6;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#hub-games-grid .gcard')).filter(function (c) {
+      if (appBlockedId(c.getAttribute('data-game')) || appBlockedId(c.getAttribute('data-card-id'))) {
+        if (c.parentNode) c.parentNode.removeChild(c);
+        return false;
+      }
+      return true;
+    });
+    var quizCards = qGrid ? Array.prototype.slice.call(qGrid.querySelectorAll('.gcard')) : [];
+    cards.forEach(function (c, i) { c.setAttribute('data-pop', String(i)); });
+    quizCards.forEach(function (c, i) { c.setAttribute('data-pop', String(i)); });
+
+    /* 분류 목록 — 탭 순서 · KP.data.hubCats(4개국 현지어 라벨) */
+    var cats = [];
+    catBtns.forEach(function (b) {
+      var id = b.getAttribute('data-hub-cat');
+      if (!id || id === 'all') return;
+      var label = (b.textContent || '').replace(/\s*[\d,]+\s*$/, '').trim() || id;
+      cats.push({ id: id, label: label });
+    });
+    try {
+      if (KP.data && KP.data.hubCats) KP.data.hubCats.forEach(function (h) {
+        if (!h || !h.id || !h.label) return;
+        for (var k = 0; k < cats.length; k++) if (cats[k].id === h.id) cats[k].label = h.label;
+      });
+    } catch (e) {}
+    /* 앱 모드: 분류 라벨(화투·카드·마작 / Cards & Casino 등)을 카드 게임 라벨로 교체 */
+    if (APP_MODE) {
+      try {
+        if (window.GameokApp && window.GameokApp.catLabel) cats.forEach(function (c) {
+          var al = window.GameokApp.catLabel(c.id, KP.lang);
+          if (al) {
+            c.label = al;
+            var btn = document.querySelector('#hub-cats [data-hub-cat="' + c.id + '"]');
+            if (btn) {
+              for (var ci = 0; ci < btn.childNodes.length; ci++) {
+                if (btn.childNodes[ci].nodeType === 3 && String(btn.childNodes[ci].nodeValue || '').trim()) { btn.childNodes[ci].nodeValue = al + ' '; break; }
+              }
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
+    /* 카드 → 분류별 섹션(대표 요약 그리드)으로 재배치 */
+    var byCat = {}, known = {};
+    cats.forEach(function (c) { known[c.id] = 1; });
+    cards.forEach(function (c) {
+      var cat = c.getAttribute('data-cat') || '';
+      if (!known[cat]) cat = '';
+      if (!byCat[cat]) byCat[cat] = [];
+      byCat[cat].push(c);
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
+    KP.clear(gGrid);
+    gGrid.className = 'hubgroups';
+    var sections = {}, sectionList = [];
+    cats.forEach(function (cat) {
+      var list = byCat[cat.id] || [];
+      var sec = document.createElement('section');
+      sec.className = 'hcat'; sec.setAttribute('data-hcat', cat.id);
+      var head = document.createElement('div'); head.className = 'hcat__head';
+      var tw = document.createElement('div'); tw.className = 'hcat__titlewrap';
+      var h3 = document.createElement('h3'); h3.className = 'hcat__title'; h3.textContent = cat.label;
+      var cnt = document.createElement('span'); cnt.className = 'hcat__count'; cnt.setAttribute('data-hcat-count', cat.id);
+      tw.appendChild(h3); tw.appendChild(cnt);
+      var more = document.createElement('button'); more.type = 'button'; more.className = 'hcat__more';
+      more.setAttribute('data-hcat-more', cat.id);
+      more.textContent = L.more;
+      more.setAttribute('aria-label', L.moreAria.split('{c}').join(cat.label));
+      head.appendChild(tw); head.appendChild(more);
+      var grid = document.createElement('div'); grid.className = 'grid hcat__grid'; grid.setAttribute('data-hcat-grid', cat.id);
+      list.forEach(function (c) { grid.appendChild(c); });
+      sec.appendChild(head); sec.appendChild(grid);
+      gGrid.appendChild(sec);
+      var S = { id: cat.id, label: cat.label, sec: sec, grid: grid, more: more, count: cnt, total: list.length };
+      sections[cat.id] = S; sectionList.push(S);
+      more.addEventListener('click', function () { setCat(cat.id, true); });
+    });
+    /* 분류에 속하지 않은 카드가 있으면 그대로 두어 누락 방지 */
+    if (byCat[''] && byCat[''].length) { var misc = document.createElement('div'); misc.className = 'grid hcat__grid'; byCat[''].forEach(function (c) { misc.appendChild(c); }); gGrid.appendChild(misc); }
+
     function counts() {
-      var n = { all: 0, quiz: 0 };
-      allCards().forEach(function (c) { var cat = c.getAttribute('data-cat') || ''; if (cat === 'quiz') n.quiz++; else { n.all++; n[cat] = (n[cat] || 0) + 1; } });
+      var n = { all: cards.length };
+      cats.forEach(function (c) { n[c.id] = (sections[c.id] ? sections[c.id].total : 0); });
       return n;
     }
     function paintCounts() {
       var n = counts();
       var els = document.querySelectorAll('[data-cat-n]');
-      for (var i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-cat-n'); els[i].textContent = String(k === 'all' ? (n.all + (n.quiz ? 1 : 0)) : (n[k] || 0)); }
+      for (var i = 0; i < els.length; i++) {
+        var k = els[i].getAttribute('data-cat-n');
+        els[i].textContent = String(k === 'all' ? n.all : (n[k] || 0));
+      }
     }
     function sortGrid(grid) {
       if (!grid) return;
@@ -1457,38 +1577,82 @@
       });
       ch.forEach(function (c) { grid.appendChild(c); });
     }
+    function sortAll() {
+      sectionList.forEach(function (S) { sortGrid(S.grid); });
+      if (qGrid) sortGrid(qGrid);
+    }
     function apply() {
       var q = state.q.trim().toLowerCase();
-      sortGrid(gGrid); sortGrid(qGrid);
-      var list = allCards();
-      for (var i = 0; i < list.length; i++) {
-        var c = list[i], cat = c.getAttribute('data-cat') || '';
-        var okCat = state.cat === 'all' || (state.cat === 'quiz' ? cat === 'quiz' : cat === state.cat);
-        var hay = (c.textContent || '').toLowerCase();
-        var okQ = !q || hay.indexOf(q) >= 0;
-        var show = okCat && okQ;
-        c.hidden = !show;
+      var searching = !!q;
+      var isAll = state.cat === 'all';
+      sortAll();
+      var shownGames = 0;
+      sectionList.forEach(function (S) {
+        var ch = Array.prototype.slice.call(S.grid.children);
+        var visible = 0;
+        for (var i = 0; i < ch.length; i++) {
+          var c = ch[i];
+          var okQ = !q || (c.textContent || '').toLowerCase().indexOf(q) >= 0;
+          var okCat = isAll || state.cat === S.id;
+          c.hidden = !(okCat && okQ);
+          if (okCat && okQ) visible++;
+        }
+        var summary = isAll && !searching;
+        if (summary) {
+          /* 대표 SUMMARY_LIMIT개만 보여 주고 나머지는 hidden */
+          var shown = 0;
+          for (var j = 0; j < ch.length; j++) {
+            if (ch[j].hidden) continue;
+            shown++;
+            if (shown > SUMMARY_LIMIT) ch[j].hidden = true;
+          }
+        }
+        S.sec.hidden = visible === 0;
+        S.sec.classList.toggle('is-summary', summary);
+        S.sec.classList.toggle('is-active', !isAll && state.cat === S.id);
+        S.count.textContent = L.countN.split('{n}').join(String(searching ? visible : S.total));
+        S.more.hidden = !(summary && visible > SUMMARY_LIMIT);
+        shownGames += visible;
+      });
+      /* 퀴즈 섹션: 전체 보기에서만 상시, 검색 중이면 일치 카드만 */
+      var qVisible = 0;
+      if (qGrid) {
+        for (var k = 0; k < quizCards.length; k++) {
+          var qc = quizCards[k];
+          var okq = isAll && (!q || (qc.textContent || '').toLowerCase().indexOf(q) >= 0);
+          qc.hidden = !okq;
+          if (okq) qVisible++;
+        }
       }
-      var qVis = false, qs = qGrid ? qGrid.querySelectorAll('.gcard') : [];
-      for (var j = 0; j < qs.length; j++) if (!qs[j].hidden) { qVis = true; break; }
-      if (quizSec) quizSec.hidden = !qVis;
-      var shown;
-      if (state.cat === 'quiz') { shown = 0; for (var k = 0; k < qs.length; k++) if (!qs[k].hidden) shown++; }
-      else {
-        shown = gGrid ? gGrid.querySelectorAll('.gcard:not([hidden])').length : 0;
-        var b = document.querySelector('#hub-quiz-grid .gcard[data-quiz="brain"]');
-        if (b && !b.hidden && state.cat === 'all') shown++;
+      if (quizSec) quizSec.hidden = qVisible === 0;
+      var view = searching ? 'search' : (isAll ? 'summary' : 'category');
+      tools.setAttribute('data-hub-view', view);
+      tools.setAttribute('data-hub-cat-active', state.cat);
+      if (hubEl) { hubEl.setAttribute('data-hub-view', view); hubEl.setAttribute('data-hub-cat-active', state.cat); }
+      if (countEl) {
+        var txt;
+        if (searching) txt = L.countSearch.split('{n}').join(String(shownGames));
+        else if (isAll) txt = L.countAll.split('{n}').join(String(cards.length));
+        else { var cur = sections[state.cat]; txt = L.countCat.split('{c}').join(cur ? cur.label : state.cat).split('{n}').join(String(cur ? cur.total : 0)); }
+        countEl.textContent = txt;
       }
-      if (countEl) countEl.textContent = KP.t('hubCount', { n: shown });
-      if (empty) empty.hidden = shown > 0 || (state.cat === 'all' && qVis);
+      if (empty) empty.hidden = shownGames > 0 || qVisible > 0;
       if (clear) clear.hidden = !state.q;
     }
-    catBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.cat = b.getAttribute('data-hub-cat') || 'all';
-        catBtns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-        apply();
+    function setCat(id, scrollToTools) {
+      state.cat = id || 'all';
+      catBtns.forEach(function (x) {
+        var on = (x.getAttribute('data-hub-cat') || 'all') === state.cat;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      apply();
+      if (scrollToTools) {
+        try { var top = tools.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 6; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) {}
+      }
+    }
+    catBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setCat(b.getAttribute('data-hub-cat') || 'all', false); });
     });
     if (search) search.addEventListener('input', function () { state.q = search.value || ''; apply(); });
     if (clear) clear.addEventListener('click', function () { if (search) { search.value = ''; state.q = ''; apply(); try { search.focus(); } catch (e) {} } });
@@ -1531,6 +1695,8 @@
 
   /* ---------- 부트 ---------- */
   KP.boot = function () {
+    /* 앱 모드: 리스너 연결·분류 집계 전에 금지 게임·모의 도박 요소를 먼저 제거 */
+    if (APP_MODE) { try { if (window.GameokApp && window.GameokApp.cleanDom) window.GameokApp.cleanDom(); } catch (e) {} }
     try {
       var saved = localStorage.getItem('knplay_theme');
       if (saved === 'dark' || saved === 'light') setTheme(saved);
@@ -1582,6 +1748,7 @@
     try { if (window.KP.duel && KP.duel.boot) KP.duel.boot(); } catch (e) {}
     try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
     try { if (KP.nyang) KP.nyang.refresh(); } catch (e) {}
+    if (APP_MODE) { try { if (window.GameokApp && GameokApp.fixLangLinks) GameokApp.fixLangLinks(); } catch (e) {} }
     try { initSWUpdate(); } catch (e) {}
   };
   KP.refreshKeepBar = function () { try { renderKeepBar(); renderUnlockBar(); } catch (e) {} };

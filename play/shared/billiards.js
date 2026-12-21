@@ -39,7 +39,8 @@
         } while (!ok && guard++ < 300);
         balls.push({ x: x, y: y, dead: false, color: ['#F1C40F', '#2471A3', '#C0392B', '#7D3C98', '#CA6F1E', '#1E8449', '#566573'][b % 7] });
       }
-      var me = 0, ai = 0, ang = 0, power = 2, over = false, busy = false, lastPath = null;
+      var me = 0, ai = 0, ang = 0, power = 2, shots = 0, over = false, busy = false, lastPath = null;
+      function remaining() { return balls.filter(function (x) { return !x.dead; }).length; }
       var status = KP.h('div', { class: 'statusbar v6status', 'data-bil-status': '1', text: KP.t('bil_prompt') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bil-chip': '1' });
       var msg = KP.v6.msg();
@@ -60,8 +61,8 @@
       ctx.onCleanup(function () { over = true; });
 
       function paint() {
-        var alive = balls.filter(function (x) { return !x.dead; }).length;
-        chip.textContent = KP.t('bil_chip', { me: me, ai: ai, k: k });
+        var alive = remaining();
+        chip.textContent = KP.t('bil_chip', { n: alive, s: shots });
         var esc = '';
         // cue ball at 0.25,0.25 + aim arrow
         var cx = 25, cy = 25;
@@ -76,10 +77,19 @@
         var ab = angRow.children, pb = powRow.children;
         for (var i = 0; i < 3; i++) pb[i].className = 'btn ' + ((i + 1) === power ? 'btn--primary' : 'btn--ghost');
         shootBtn.disabled = busy || over;
-        KP.logic.billiards.live = { me: me, ai: ai, k: k, ang: ang, power: power, alive: alive, over: over };
+        KP.logic.billiards.live = { me: me, ai: ai, k: k, ang: ang, power: power, shots: shots, alive: alive, over: over };
+      }
+      /* 공이 하나도 남지 않았으면 득점(me vs ai) 비교로 즉시 종국 (동점은 나의 승리로 처리) */
+      function endIfEmpty() {
+        if (over) return true;
+        if (me >= k) { finish(true); return true; }
+        if (ai >= k) { finish(false); return true; }
+        if (remaining() === 0) { finish(me >= ai); return true; }
+        return false;
       }
       function shoot() {
         if (over || busy) return;
+        shots++;
         var res = shotPath(0.25, 0.25, ang * Math.PI / 180, balls);
         // 파워가 셀수록 정확도 보정 없음(단순)
         lastPath = { x0: 0.25, y0: 0.25, x1: res.x, y1: res.y };
@@ -87,28 +97,31 @@
           balls[res.hit].dead = true; me++; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bil_pot'));
         } else { KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('bil_miss'), true); }
         paint();
-        if (me >= k) { finish(true); return; }
+        if (endIfEmpty()) return;
         busy = true; paint();
         setTimeout(function () {
           if (over) return;
+          var alive = []; for (var i = 0; i < balls.length; i++) if (!balls[i].dead) alive.push(i);
+          if (!alive.length) { busy = false; paint(); endIfEmpty(); return; }
           if (rnd() < aiPotChance(lv)) {
-            var alive = []; for (var i = 0; i < balls.length; i++) if (!balls[i].dead) alive.push(i);
-            if (alive.length) { balls[alive[Math.floor(rnd() * alive.length)]].dead = true; ai++; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bil_aiPot'), true); }
+            balls[alive[Math.floor(rnd() * alive.length)]].dead = true; ai++; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bil_aiPot'), true);
           } else { KP.v6.setMsg(msg, KP.t('bil_aiMiss')); }
           busy = false; paint();
-          if (ai >= k) finish(false);
+          endIfEmpty();
         }, 620);
       }
       function hint() {
         if (over || busy) return;
+        shots++;
         for (var i = 0; i < balls.length; i++) if (!balls[i].dead) { balls[i].dead = true; break; }
         me++; KP.v6.sfx('gogo'); KP.v6.setMsg(msg, KP.t('bil_pot')); paint();
-        if (me >= k) finish(true);
+        endIfEmpty();
       }
       function finish(win) {
         over = true;
-        if (win) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { me: me, ai: ai }, speak: KP.t('bil_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bil_loseSub', vars: { me: me, ai: ai } }); }
+        if (win) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { s: shots }, speak: KP.t('bil_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bil_loseSub', vars: { n: remaining() } }); }
+        try { KP.logic.billiards.live = { me: me, ai: ai, k: k, shots: shots, alive: remaining(), over: over }; } catch (e) {}
       }
       paint();
     }

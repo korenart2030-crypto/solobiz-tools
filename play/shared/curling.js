@@ -14,7 +14,7 @@
     titleKey: 'g_curling', stages: STAGES,
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], lv = cfg.lv, rnd = KP.rng(((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) + ctx.stage * 233 + 79);
-      var end = 0, me = 0, ai = 0, over = false, locked = false;
+      var end = 0, me = 0, ai = 0, lastDMe = 0, lastDAi = 0, over = false, locked = false;
       var wind = 0, ice = 0, aim = 0, pow = 0;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-cl-status': '1', text: KP.t('cl_prompt') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-cl-chip': '1' });
@@ -41,7 +41,7 @@
         paint();
       }
       function paint() {
-        chip.textContent = KP.t('cl_chip', { e: end + 1, n: cfg.ends, m: me, a: ai });
+        chip.textContent = KP.t('cl_chip', { e: Math.min(end + 1, cfg.ends), n: cfg.ends, me: me, ai: ai });
         cond.textContent = '💨 ' + KP.t('cl_wind') + ' ' + wind + '   ·   ❄️ ' + KP.t('cl_ice') + ' ' + ice;
         var ab = aimRow.children, pb = powRow.children, i;
         for (i = 0; i < 5; i++) { ab[i].className = 'btn ' + ((i - 2) === aim ? 'btn--primary' : 'btn--ghost'); pb[i].className = 'btn ' + ((i - 2) === pow ? 'btn--primary' : 'btn--ghost'); }
@@ -51,6 +51,7 @@
         if (over || locked) return;
         locked = true;
         var dMe = dist(aim, pow, wind, ice), dAi = aiDist(lv, rnd);
+        lastDMe = dMe; lastDAi = dAi;
         var pts;
         if (dMe < dAi - 0.001) { me++; pts = KP.t('cl_near'); KP.v6.sfx('win'); }
         else if (dAi < dMe - 0.001) { ai++; pts = KP.t('cl_far'); KP.v6.sfx('lose'); }
@@ -68,8 +69,8 @@
       }
       function finish() {
         over = true;
-        if (me >= ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: me, ai: ai }, speak: KP.t('cl_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_loseSub', vars: { me: me, ai: ai } }); }
+        if (me >= ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) }, speak: KP.t('cl_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_loseSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) } }); }
         KP.logic.curling.live = { me: me, ai: ai, over: over };
       }
       newEnd();

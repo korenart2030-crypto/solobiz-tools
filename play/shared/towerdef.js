@@ -52,7 +52,7 @@
       ctx.onCleanup(function () { over = true; clearInterval(tickId); });
 
       function paint() {
-        chip.textContent = KP.t('td_chip', { g: gold, l: lives, w: waveIdx, n: cfg.waves });
+        chip.textContent = KP.t('td_chip', { c: gold, w: waveIdx, n: cfg.waves });
         var towerSet = {}; towers.forEach(function (t) { towerSet[t.r * COLS + t.c] = 1; });
         var enemySet = {}; enemies.forEach(function (e) { var idx = PATH[Math.min(PATH.length - 1, Math.floor(e.d))][0] * COLS + PATH[Math.min(PATH.length - 1, Math.floor(e.d))][1]; enemySet[idx] = (enemySet[idx] || 0) + 1; });
         for (var i = 0; i < cells.length; i++) {
@@ -76,7 +76,7 @@
       function startWave() {
         if (over || waveActive || waveIdx >= cfg.waves) return;
         waveActive = true; toSpawn = 4 + waveIdx; spawnGap = 5; sinceSpawn = 0; enemies = [];
-        KP.v6.sfx('card'); KP.v6.setMsg(msg, KP.t('td_wave', { w: waveIdx + 1, n: cfg.waves })); paint();
+        KP.v6.sfx('card'); KP.v6.setMsg(msg, KP.t('td_wave')); paint();
       }
       function tick() {
         if (over) return;
@@ -119,8 +119,8 @@
       }
       function finish(win) {
         over = true; clearInterval(tickId);
-        if (win) { status.textContent = KP.t('td_win'); KP.v6.win(holder, ctx, { title: KP.t('td_win'), subKey: 'td_winSub', vars: { w: cfg.waves, l: lives }, speak: KP.t('td_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'td_loseSub', vars: { w: waveIdx } }); }
+        if (win) { status.textContent = KP.t('td_win'); KP.v6.win(holder, ctx, { title: KP.t('td_win'), subKey: 'td_winSub', vars: { n: cfg.waves }, speak: KP.t('td_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'td_loseSub', vars: { w: waveIdx, n: cfg.waves } }); }
         paint();
       }
       paint();

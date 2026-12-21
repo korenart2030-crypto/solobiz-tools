@@ -42,7 +42,7 @@
     grantInstallReward();
   });
 
-  function alreadyInstalled() { return isStandalone || ls(K_INSTALLED) === '1'; }
+  function alreadyInstalled() { try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {} return isStandalone || ls(K_INSTALLED) === '1'; }
   function rounds() { return parseInt(ls(K_CNT) || '0', 10) || 0; }
   function eligible() {
     if (alreadyInstalled()) return false;

@@ -286,6 +286,8 @@
         boardWrap.setAttribute('data-yut-phase', gm.phase);
         boardWrap.setAttribute('data-yut-me-finished', String(mMe));
         boardWrap.setAttribute('data-yut-ai-finished', String(mAi));
+        /* 던지기 버튼 상태는 항상 paint() 한 곳에서 동기화 — AI 백도(blocked)·움직일 말 없음 후에도 내 차례면 다시 활성 */
+        throwBtn.disabled = !(gm.turn === 'me' && gm.phase === 'ready');
       }
       var countBar = KP.h('div', { class: 'yut__chip', id: 'yut-count' });
       root.insertBefore(countBar, boardWrap);
@@ -371,7 +373,7 @@
             var idx = aiPick(gm, gm.cur, lv, gm.rnd);
             if (idx == null) {
               setStatus(L('aiNoMove'));
-              gm.phase = 'ready'; gm.cur = null; gm.turn = 'me'; paint();
+              gm.phase = 'ready'; gm.cur = null; gm.turn = 'me'; throwBtn.disabled = false; paint();
               return;
             }
             setStatus(Lf('aiPickMsg', { r: THROW_LABEL[kind] }));
@@ -399,7 +401,7 @@
           setStatus(L('noMove'));
           gm.cur = null;
           if (who === 'me') { gm.turn = 'ai'; gm.phase = 'ready'; paint(); timer = setTimeout(function () { if (alive) aiThrow(); }, 500); }
-          else { gm.turn = 'me'; gm.phase = 'ready'; paint(); }
+          else { gm.turn = 'me'; gm.phase = 'ready'; throwBtn.disabled = false; paint(); setStatus(L('myTurnMsg')); }
           return;
         }
         /* 업기: 내 말이 이미 있는 칸에 도착해 함께 업힘 */

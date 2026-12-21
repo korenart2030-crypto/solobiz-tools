@@ -29,7 +29,7 @@
       ctx.onCleanup(function () { over = true; });
       function paint() {
         var m = 0; for (var k in matched) if (matched[k]) m++;
-        chip.textContent = KP.t('im_chip', { f: m, n: left.length });
+        chip.textContent = KP.t('im_chip', { m: m, n: left.length });
         lBox.innerHTML = ''; rBox.innerHTML = '';
         left.forEach(function (x, ix) {
           var b = KP.h('button', { class: 'v6opt' + (matched[x.k] ? ' is-ok' : (selL === ix ? ' is-on' : '')), type: 'button', 'data-im-l': String(ix), text: x.t });
@@ -51,7 +51,7 @@
           var m = 0; for (var k in matched) if (matched[k]) m++;
           if (m === left.length) {
             over = true; status.textContent = KP.t('im_win');
-            KP.v6.win(holder, ctx, { title: KP.t('im_win'), subKey: 'im_winSub', vars: { n: left.length, w: wrong }, speak: KP.t('im_win') });
+            KP.v6.win(holder, ctx, { title: KP.t('im_win'), subKey: 'im_winSub', vars: { n: left.length }, speak: KP.t('im_win') });
           }
         } else { wrong++; selL = -1; selR = -1; KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('v6_wrong'), true); }
       }

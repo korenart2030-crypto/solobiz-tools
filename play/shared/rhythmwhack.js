@@ -32,15 +32,16 @@
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; timers.forEach(clearTimeout); clearInterval(spawnTimer); clearInterval(clock); });
 
+      function accuracy() { return Math.round(hits * 100 / Math.max(1, hits + miss)); }
       function paint() {
-        chip.textContent = KP.t('rw_chip', { h: hits, t: cfg.target, s: timeLeft });
+        chip.textContent = KP.t('rw_chip', { p: accuracy(), h: hits, t: cfg.target });
         for (var i = 0; i < 9; i++) { cells[i].textContent = active === i ? '🐹' : ''; cells[i].className = 'v6cell' + (active === i ? ' is-hit' : ''); }
-        KP.logic.rhythmwhack.live = { hits: hits, miss: miss, active: active, timeLeft: timeLeft, over: over };
+        KP.logic.rhythmwhack.live = { hits: hits, miss: miss, accuracy: accuracy(), active: active, timeLeft: timeLeft, over: over };
       }
       function finish(win) {
         over = true; clearInterval(spawnTimer); clearInterval(clock);
-        if (win) { status.textContent = KP.t('rw_win'); KP.v6.win(holder, ctx, { title: KP.t('rw_win'), subKey: 'rw_winSub', vars: { h: hits }, speak: KP.t('rw_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'rw_loseSub', vars: { h: hits, t: cfg.target } }); }
+        if (win) { status.textContent = KP.t('rw_win'); KP.v6.win(holder, ctx, { title: KP.t('rw_win'), subKey: 'rw_winSub', vars: { p: accuracy(), h: hits }, speak: KP.t('rw_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'rw_loseSub', vars: { p: accuracy() } }); }
         paint();
       }
       function pop() {

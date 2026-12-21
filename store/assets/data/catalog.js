@@ -1281,36 +1281,52 @@ window.STORE = {
     "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄"
    },
    "sub": {
-    "kr": "약 17쪽 (4화면) · 월 가계부와 현금흐름, 구독 점검, 빚 청산(눈덩이·눈사태) 시뮬레이터, 저축·비상금 관리까지 인터넷 없이 쓰는 가계 재무 도구 4종.",
-    "en": "Approx. 17 pages (4 screens) · 4 tools · Offline personal finance tools: monthly budget and cashflow, subscription auditor, debt snowball vs avalanche simulator, and a savings and emergency fund tracker.",
-    "jp": "約17ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約17頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 74쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(250항목) · 실전 도구 4종(이번 달 가계부·현금흐름, 구독·정기결제 점검, 빚 청산 시뮬레이터, 저축 목표·비상금) · 함정 20 · FAQ 24 · 템플릿 8",
+    "en": "Approx. 74 pages (50 screens) · 122 SVG figures · 50 saved checklists (250 items) · 4 tools (monthly budget & cashflow, subscription audit, debt payoff simulator, savings goal & emergency fund) · 20 pitfalls · 24 FAQ · 8 templates",
+    "jp": "約74ページ (50画面) · 図解122点 · 保存チェックリスト50件（250項目） · 実践ツール4種（今月の家計簿・キャッシュフロー、サブスク点検、借金返済シミュレーター、貯蓄目標・緊急資金） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約 74 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（250 項） · 實戰工具 4 款（本月記帳與現金流、訂閱與定期扣款檢查、債務清償模擬、儲蓄目標與緊急預備金） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
-    "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
-    "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
+    "kr": "월급이 어디로 갔는지, 구독이 1년에 얼마인지, 빚이 몇 개월 뒤 끝나는지, 소득이 끊기면 몇 달을 버티는지 — 네 숫자를 한 파일에서 계산합니다.",
+    "en": "Where the salary went, what subscriptions cost in a year, how many months until the debt is gone, and how long you last without income — four numbers in one file.",
+    "jp": "給料がどこへ消えたか、サブスクが1年でいくらか、借金が何か月で終わるか、収入が止まったら何か月もつか——4つの数字を1つのファイルで計算します。",
+    "cn": "薪水花到哪裡去、訂閱一年要多少、債務幾個月還完、收入中斷能撐幾個月——四個數字在一個檔案裡算完。"
    },
    "inside": {
-    "en": [
-     "Monthly Budget & Cashflow Tracker — Track monthly income, fixed and variable expenses, savings rate and the 50/30/20 split. Runs offline, saves in your browser, exports a JSON backup and prints to PDF.",
-     "Debt Payoff Simulator — Compare snowball and avalanche debt payoff side by side: payoff months, total interest, payoff order and the effect of an extra monthly payment. Offline, saves in your browser.",
-     "Savings Goal & Emergency Fund Tracker — Work out months of emergency cover, how long the fund needs at your monthly amount, and the monthly saving each goal needs to land on its date. Offline, saves in your browser.",
-     "Subscription & Recurring Cost Auditor — List every subscription and recurring charge, see the true monthly and yearly cost, category breakdown and what cancelling would save. Offline, saves in your browser, JSON backup."
-    ],
     "kr": [
-     "이번 달 가계부 · 현금흐름 — 월 수입과 고정·변동 지출, 저축률, 50/30/20 비율을 한 화면에서 확인하는 오프라인 가계부. 인터넷 없이 작동하고 브라우저에 저장되며, JSON 백업과 PDF 인쇄를 지원합니다.",
-     "빚 청산 시뮬레이터 — 눈덩이(소액 우선)와 눈사태(고금리 우선) 상환을 나란히 비교하고, 추가 상환액이 기간과 이자에 어떤 영향을 주는지 계산하는 오프라인 도구. 브라우저에 저장되고 JSON 백업과 PDF 인쇄를 지원합니다.",
-     "저축 목표 · 비상금 관리 — 비상금이 몇 개월치인지, 목표 금액까지 얼마나 걸리는지, 각 저축 목표에 매달 얼마를 넣어야 날짜를 맞추는지 계산하는 오프라인 도구. 브라우저에 저장되고 JSON 백업과 PDF 인쇄를 지원합니다.",
-     "구독 · 정기결제 점검 — 구독과 정기결제를 한 줄씩 모아 월·연 지출, 분류별 비중, 해지했을 때 남는 돈을 계산하는 오프라인 도구. 인터넷 없이 작동하고 브라우저에 저장되며 JSON 백업과 PDF 인쇄를 지원합니다."
+     "① 이번 달 가계부·현금흐름",
+     "② 구독·정기결제 점검",
+     "③ 빚 청산 시뮬레이터",
+     "④ 저축 목표·비상금",
+     "웹 리더 약 74쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(250항목) · 템플릿 8 · FAQ 24 · 함정 20"
+    ],
+    "en": [
+     "① Monthly Budget & Cashflow",
+     "② Subscription & Recurring Payments Audit",
+     "③ Debt Payoff Simulator",
+     "④ Savings Goal & Emergency Fund",
+     "Web reader approx. 74 pages (50 screens) · 122 figures · 50 saved checklists (250 items) · 8 templates · 24 FAQ · 20 pitfalls"
+    ],
+    "jp": [
+     "① 今月の家計簿・キャッシュフロー",
+     "② サブスク・定期課金の点検",
+     "③ 借金返済シミュレーター",
+     "④ 貯蓄目標・緊急資金",
+     "ウェブリーダー約74ページ (50画面) · 図解122点 · 保存チェックリスト50件（250項目） · テンプレート8 · FAQ 24 · 罠20"
+    ],
+    "cn": [
+     "① 本月記帳與現金流",
+     "② 訂閱與定期扣款檢查",
+     "③ 債務清償模擬器",
+     "④ 儲蓄目標與緊急預備金",
+     "網頁閱讀器約 74 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（250 項） · 範本 8 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,900",
-    "en": "$3.99",
-    "cn": "$3.99",
-    "jp": "¥400"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -1334,10 +1350,10 @@ window.STORE = {
     "tools": 4
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -1346,9 +1362,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -1382,16 +1399,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
+    "kr": "구독형 가계부 앱은 매달 돈을 내고, 계좌 연동이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 74쪽)입니다. 지난달 소득·고정비·변동비·저축을 넣어 저축률과 50/30/20을 보고, 구독 목록에서 월·연 지출과 해지 절감액을 뽑고, 빚 잔액·금리·월 상환액으로 완납 개월과 추가 상환 효과를 계산하고, 비상금 버틸 개월과 목표 도달 개월을 확인합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "A subscription budgeting app charges you every month and stops when the bank link does. This kit is 4 offline tools plus a 50-screen web reader (approx. 74 pages). Enter last month's income, fixed costs, variable costs and savings to see the savings rate and the 50/30/20 split; pull the monthly and yearly cost and cancellation saving from the subscription list; compute months to payoff and the effect of an extra payment from balance, rate and monthly payment; and check months of emergency cover and months to the goal. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
+    "jp": "サブスク型の家計簿アプリは毎月料金がかかり、口座連携が切れれば止まります。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約74ページ換算） です。先月の収入・固定費・変動費・貯蓄を入れて貯蓄率と50/30/20を見て、サブスク一覧から月・年の支出と解約節約額を出し、借金の残高・金利・月の返済額で完済月数と追加返済の効果を計算し、緊急資金の持ち月数と目標到達月数を確認します。事例A〜D、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制記帳 App 每月扣費，帳戶連結一斷就停。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 74 頁換算）。輸入上月收入、固定支出、變動支出與儲蓄，看儲蓄率與 50/30/20；從訂閱清單算出月、年支出與取消可省金額；用餘額、利率、月還款額計算還清月數與額外還款效果；再確認預備金可撐月數與達標月數。案例 A~D、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
-    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
-    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
+    "kr": "월급이 어디로 가는지 모르겠는 직장인, 잊고 있던 구독을 정리하려는 분, 빚 청산 계획과 비상금 목표를 세우려는 분, 저축률 20%를 처음 만들어 보려는 분.",
+    "en": "Employees who cannot tell where the salary goes, anyone about to clean up forgotten subscriptions, people planning debt payoff and an emergency fund, and anyone building a 20% savings rate for the first time.",
+    "jp": "給料の行き先が分からない会社員、忘れていたサブスクを整理したい方、借金返済計画と緊急資金の目標を立てたい方、貯蓄率20%を初めて作ってみたい方。",
+    "cn": "不知道薪水花去哪裡的上班族、想整理忘記的訂閱的人、要規劃債務清償與緊急預備金的人、第一次想把儲蓄率做到 20% 的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -1484,7 +1501,8 @@ window.STORE = {
    "tabs": [
     "kit",
     "money"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "goal-sprint-kit",
@@ -2172,36 +2190,52 @@ window.STORE = {
     "cn": "創作者變現與內容日曆工具包"
    },
    "sub": {
-    "kr": "약 12쪽 (4화면) · 단가 계산기, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터. 유튜버·뉴스레터·SNS 크리에이터를 위한 스마트폰·PC로 바로 쓰는 도구 네 개.",
-    "en": "Approx. 12 pages (4 screens) · Rate calculator, content calendar, hook and script builder and revenue simulator: four tools that open on your phone and PC for creators, YouTubers and newsletter writers.",
-    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 80쪽 (50화면) · 도표 121개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(협찬 단가, 콘텐츠 캘린더, 훅·스크립트 작성기, 수익 시뮬레이터) · 함정 20 · FAQ 24 · 템플릿 8",
+    "en": "Approx. 80 pages (50 screens) · 121 SVG figures · 50 saved checklists (254 items) · 4 tools (sponsorship rate, content calendar, hook & script builder, revenue simulator) · 20 pitfalls · 24 FAQ · 8 templates",
+    "jp": "約80ページ (50画面) · 図解121点 · 保存チェックリスト50件（254項目） · 実践ツール4種（スポンサー単価・コンテンツカレンダー・フック＆スクリプト作成・収益シミュレーター） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約 80 頁 (50 畫面) · 圖解 121 個 · 儲存型檢查表 50 個（254 項） · 實戰工具 4 款（贊助報價、內容行事曆、開場鉤子與腳本、營收模擬） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
-    "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
-    "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
+    "kr": "평균 조회수·참여율·분야 CPM에서 협찬 단가를 뽑고, 다음 달 8편을 캘린더에 놓고, 첫 3초와 7비트 대본을 재고, 여섯 수익원의 월·연 순수익까지 한 파일에서 계산합니다.",
+    "en": "Turn average views, engagement rate and niche CPM into a sponsorship rate card, place next month's 8 posts on a calendar, write the first 3 seconds and a seven-beat script, and simulate monthly and yearly net income across six revenue streams in one file.",
+    "jp": "平均再生数・エンゲージ率・ジャンルCPMからスポンサー単価表を作り、来月の8本をカレンダーに置き、最初の3秒と7ビート台本を測り、6つの収益源の月・年純収益まで1つのファイルで計算します。",
+    "cn": "從平均觀看數、互動率與領域 CPM 算出贊助報價表，把下個月 8 篇放進行事曆，寫出前 3 秒與七拍腳本，並模擬六種收入來源的月、年淨收益，全在一個檔案裡完成。"
    },
    "inside": {
-    "en": [
-     "Brand Deal Rate Calculator — Work out what a sponsorship is worth from views, engagement and niche, then add usage rights and exclusivity. Offline, printable quote.",
-     "Hook & Script Builder — Ten hook formulas filled with your topic, a seven-beat script outline with runtime, and an 18-point pre-publish checklist. Offline.",
-     "Content Calendar & Status Board — Plan a month of posts on a calendar grid, move each one through idea, scripted, filmed, scheduled and published. Offline, saves locally.",
-     "Creator Revenue Simulator — Project ad, sponsor, affiliate, product, membership and tip income over 12 months, with costs, tax reserve and revenue per 1,000 views."
-    ],
     "kr": [
-     "협찬 단가 계산기 — 조회수·참여율·분야로 협찬 단가를 계산하고 2차 활용권과 독점료를 더합니다. 오프라인, 인쇄용 견적서 포함.",
-     "훅·스크립트 작성기 — 훅 공식 열 가지, 재생 시간이 계산되는 일곱 비트 대본 구성, 발행 전 점검 18항목. 오프라인.",
-     "콘텐츠 캘린더·상태 보드 — 달력 한 장에 한 달 콘텐츠를 놓고 아이디어·대본·촬영·예약·발행으로 옮겨 갑니다. 오프라인, 로컬 저장.",
-     "크리에이터 수익 시뮬레이터 — 광고·협찬·제휴·상품·멤버십·후원 수익을 12개월 전망으로. 비용, 세금 적립, 조회 1,000회당 수익까지."
+     "① 협찬 단가 계산기",
+     "② 콘텐츠 캘린더",
+     "③ 훅·스크립트 작성기",
+     "④ 수익 시뮬레이터",
+     "웹 리더 약 80쪽 (50화면) · 도표 121개 · 저장형 체크리스트 50개(254항목) · 템플릿 8 · FAQ 24 · 함정 20"
+    ],
+    "en": [
+     "① Sponsorship Rate Calculator",
+     "② Content Calendar",
+     "③ Hook & Script Builder",
+     "④ Revenue Simulator",
+     "Web reader approx. 80 pages (50 screens) · 121 figures · 50 saved checklists (254 items) · 8 templates · 24 FAQ · 20 pitfalls"
+    ],
+    "jp": [
+     "① スポンサー単価計算機",
+     "② コンテンツカレンダー",
+     "③ フック・スクリプト作成機",
+     "④ 収益シミュレーター",
+     "ウェブリーダー約80ページ (50画面) · 図解121点 · 保存チェックリスト50件（254項目） · テンプレート8 · FAQ 24 · 罠20"
+    ],
+    "cn": [
+     "① 贊助報價計算器",
+     "② 內容行事曆",
+     "③ 鉤子與腳本工具",
+     "④ 營收模擬器",
+     "網頁閱讀器約 80 頁 (50 畫面) · 圖解 121 個 · 儲存型檢查表 50 個（254 項） · 範本 8 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,900",
-    "en": "$3.99",
-    "cn": "$3.99",
-    "jp": "¥400"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -2225,10 +2259,10 @@ window.STORE = {
     "tools": 4
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -2237,9 +2271,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -2273,16 +2308,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 80쪽)입니다. 평균 조회수·참여율·분야 CPM에서 협찬 단가표를 뽑고, 다음 달 8편을 캘린더에 놓고, 훅 공식 10개로 첫 3초를 쓰고 7비트 대본의 길이를 재고, 여섯 수익원의 월·연 순수익과 세금 적립까지 시뮬레이션합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 50-screen web reader (approx. 80 pages). Turn views, engagement and niche CPM into a three-tier rate card, place next month's 8 posts on a calendar, write the first 3 seconds with 10 hook formulas, measure a seven-beat script, and simulate monthly and yearly net income with a tax reserve. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約80ページ換算） です。再生数・エンゲージ率・ジャンルCPMから3段階の単価表を作り、来月の8本をカレンダーに置き、フック公式10個で最初の3秒を書き、7ビート台本の長さを測り、6つの収益源の月・年純収益と税の積立までシミュレーションします。事例A〜D、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 80 頁換算）。用觀看數、互動率與領域 CPM 做出三層報價表，把下個月 8 篇放進行事曆，用 10 個鉤子公式寫出前 3 秒、量七拍腳本的長度，並模擬六種收入來源的月、年淨收益與稅金預留。案例 A~D、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
-    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
-    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
+    "kr": "유튜브·뉴스레터·블로그·SNS를 운영 중이거나 시작하려는 분, 협찬 단가표와 미디어키트가 필요한 1인 크리에이터, 콘텐츠 캘린더와 수익 구조를 숫자로 잡으려는 분.",
+    "en": "Creators on YouTube, newsletters, blogs or social media, solo creators who need a rate card and media kit, and anyone who wants a content calendar and revenue model in numbers.",
+    "jp": "YouTube・ニュースレター・ブログ・SNSを運営中または始めたい方、単価表とメディアキットが必要な個人クリエイター、コンテンツカレンダーと収益構造を数字で固めたい方。",
+    "cn": "經營或想開始 YouTube、電子報、部落格、社群的人，需要報價表與媒體資料包的個人創作者，想把內容行事曆與收入結構用數字固定下來的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -2375,7 +2410,8 @@ window.STORE = {
    },
    "tabs": [
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "prompt-workbench-kit",
@@ -2615,36 +2651,52 @@ window.STORE = {
     "cn": "飲食·熱量·TDEE 與訓練記錄工具包"
    },
    "sub": {
-    "kr": "약 12쪽 (4화면) · 칼로리·매크로·식단·운동 볼륨·1RM·체중 변화를 기록하는 스마트폰·PC로 바로 쓰는 도구 4종. 가입 없음, 서버 없음, 입력한 내용은 컴퓨터를 떠나지 않습니다.",
-    "en": "Approx. 12 pages (4 screens) · Four tools that open on your phone and PC for calories, macros, meals, workout volume, 1RM and body progress. No sign-up, no server, no data leaving your computer.",
-    "jp": "約12ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約12頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 72쪽 (50화면) · 도표 121개 · 저장형 체크리스트 50개(250항목) · 실전 도구 4종(BMR·TDEE·매크로, 하루 식단·물 기록, 주간 볼륨·1RM, 체중·신체 변화) · 함정 20 · FAQ 24 · 템플릿 8",
+    "en": "Approx. 72 pages (50 screens) · 121 SVG figures · 50 saved checklists (250 items) · 4 tools (BMR, TDEE & macros; daily meal & water log; weekly volume & 1RM; weight & body change) · 20 pitfalls · 24 FAQ · 8 templates",
+    "jp": "約72ページ (50画面) · 図解121点 · 保存チェックリスト50件（250項目） · 実践ツール4種（BMR・TDEE・マクロ配分、1日の食事・水分記録、週間ボリューム・1RM、体重・体組成の変化） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約 72 頁 (50 畫面) · 圖解 121 個 · 儲存型檢查表 50 個（250 項） · 實戰工具 4 款（BMR・TDEE・營養素分配、每日飲食與喝水記錄、週訓練量與 1RM、體重與身體變化） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
-    "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
-    "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
+    "kr": "나이·키·체중·활동계수에서 TDEE와 목표 칼로리를 뽑고, 하루 먹은 것과 마신 물을 기록하고, 1RM과 주간 볼륨을 계산하고, 7일 체중 추세와 주당 속도로 조정합니다.",
+    "en": "Turn age, height, weight and activity factor into TDEE and target calories, log a day of food and water, compute 1RM and weekly volume, and adjust with a 7-day weight trend and weekly rate.",
+    "jp": "性別・年齢・身長・体重・活動係数からTDEEと目標カロリーを出し、1日の食事と水分を記録し、1RMと週間ボリュームを計算し、7日間の体重トレンドと週間ペースで調整します。",
+    "cn": "從性別、年齡、身高、體重與活動係數算出 TDEE 與目標熱量，記錄一天吃了什麼與喝了多少水，計算 1RM 與週訓練量，再用 7 日體重趨勢與每週速度調整。"
    },
    "inside": {
-    "en": [
-     "Daily Meal & Water Intake Log — Log a day of eating and drinking against your calorie and macro targets, with a seven-day strip and CSV/JSON export. Saves in your browser only.",
-     "Weight & Body Progress Tracker — Every weigh-in on one chart with a seven-day trend, the weekly rate, body fat and waist, plus JSON backup. Offline, stored in your browser.",
-     "BMR, TDEE & Macro Split Calculator — Work out your resting burn, daily burn, goal calories and a protein / fat / carb split - offline, no sign-up.",
-     "Weekly Workout Volume & 1RM Calculator — Log sets, see tonnage and hard sets per muscle group for the week, and estimate your one-rep max with Epley, Brzycki and Lombardi. Offline."
-    ],
     "kr": [
-     "하루 식단·물 섭취 기록 — 목표 대비 하루 먹고 마신 양을 기록하고 7일 요약과 CSV·JSON 내보내기를 제공합니다. 브라우저에만 저장됩니다.",
-     "체중·신체 변화 기록 — 모든 체중 측정을 한 차트에, 7일 추세선과 주당 변화 속도, 체지방률·허리둘레, JSON 백업. 오프라인, 브라우저에 저장.",
-     "BMR·TDEE·매크로 배분 계산기 — 기초대사량, 하루 소비 칼로리, 목표 칼로리와 단백질·지방·탄수화물 배분을 오프라인에서 계산합니다.",
-     "주간 운동 볼륨·1RM 계산기 — 세트를 기록해 부위별 주간 총 볼륨과 세트 수를 보고, Epley·Brzycki·Lombardi 공식으로 1RM을 추정합니다. 오프라인."
+     "① BMR·TDEE·매크로 배분",
+     "② 하루 식단·물 기록",
+     "③ 주간 볼륨·1RM",
+     "④ 체중·신체 변화",
+     "웹 리더 약 72쪽 (50화면) · 도표 121개 · 저장형 체크리스트 50개(250항목) · 템플릿 8 · FAQ 24 · 함정 20"
+    ],
+    "en": [
+     "① BMR, TDEE & Macro Split",
+     "② Daily Meal & Water Log",
+     "③ Weekly Volume & 1RM",
+     "④ Weight & Body Change",
+     "Web reader approx. 72 pages (50 screens) · 121 figures · 50 saved checklists (250 items) · 8 templates · 24 FAQ · 20 pitfalls"
+    ],
+    "jp": [
+     "① BMR・TDEE・マクロ配分",
+     "② 1日の食事・水分記録",
+     "③ 週間ボリューム・1RM",
+     "④ 体重・体の変化",
+     "ウェブリーダー約72ページ (50画面) · 図解121点 · 保存チェックリスト50件（250項目） · テンプレート8 · FAQ 24 · 罠20"
+    ],
+    "cn": [
+     "① BMR・TDEE・營養素分配",
+     "② 每日飲食與喝水記錄",
+     "③ 週訓練量與 1RM",
+     "④ 體重與身體變化",
+     "網頁閱讀器約 72 頁 (50 畫面) · 圖解 121 個 · 儲存型檢查表 50 個（250 項） · 範本 8 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩3,900",
-    "en": "$3.99",
-    "cn": "$3.99",
-    "jp": "¥400"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -2668,10 +2720,10 @@ window.STORE = {
     "tools": 4
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -2680,9 +2732,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -2716,16 +2769,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
+    "kr": "구독형 식단·운동 앱은 매달 돈을 내고, 계정을 만들고, 데이터를 서버로 보냅니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 72쪽)입니다. 성별·나이·키·체중·활동계수에서 BMR·TDEE·목표 칼로리와 매크로를 계산하고, 하루 식단 5개와 물을 기록해 달성률을 보고, 벤치프레스 무게·횟수·세트로 1RM과 주간 볼륨을 뽑고, 7일 체중 추세와 주당 속도로 목표까지 남은 주를 확인합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "A subscription diet and workout app charges you every month, wants an account and sends your data to a server. This kit is 4 offline tools plus a 50-screen web reader (approx. 72 pages). Compute BMR, TDEE, target calories and macros from sex, age, height, weight and activity factor; log five foods and water to see achievement; get 1RM and weekly volume from bench weight, reps and sets; and check the 7-day weight trend and weekly rate against the weeks left. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
+    "jp": "サブスク型の食事・運動アプリは毎月料金がかかり、アカウントを作らせ、データをサーバーへ送ります。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約72ページ換算） です。性別・年齢・身長・体重・活動係数からBMR・TDEE・目標カロリーとマクロを計算し、1日の食事5品と水分を記録して達成率を見て、ベンチプレスの重量・回数・セットから1RMと週間ボリュームを出し、7日間の体重トレンドと週間ペースで目標までの残り週を確認します。事例A〜D、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制飲食與運動 App 每月扣費、要你註冊、把資料送到伺服器。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 72 頁換算）。用性別、年齡、身高、體重與活動係數算出 BMR、TDEE、目標熱量與營養素；記錄一天 5 樣食物與喝水看達成率；用臥推重量、次數、組數算出 1RM 與週訓練量；再用 7 日體重趨勢與每週速度確認距目標還剩幾週。案例 A~D、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
-    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
-    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
+    "kr": "감량·증량 목표 칼로리를 숫자로 잡으려는 분, 단백질과 매크로를 끼니로 나누고 싶은 분, 1RM과 주간 볼륨으로 운동을 기록하려는 분, 체중 추세를 주당 속도로 해석하려는 분.",
+    "en": "Anyone setting target calories for cutting or bulking in numbers, splitting protein and macros across meals, logging training with 1RM and weekly volume, and reading weight trends by weekly rate.",
+    "jp": "減量・増量の目標カロリーを数字で決めたい方、タンパク質とマクロを食事に分けたい方、1RMと週間ボリュームでトレーニングを記録したい方、体重トレンドを週間ペースで読みたい方。",
+    "cn": "想用數字決定減脂或增肌目標熱量的人、想把蛋白質與營養素分配到每一餐的人、想用 1RM 與週訓練量記錄訓練的人、想用每週速度解讀體重趨勢的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -2815,7 +2868,8 @@ window.STORE = {
    },
    "tabs": [
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "travel-kit",
@@ -4176,19 +4230,19 @@ window.STORE = {
     "cn": "部落格·郵件通訊·SEO 內容規劃工具包"
    },
    "sub": {
-    "ko": "약 66쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(246항목) · 실전 도구 4종(키워드 클러스터, 발행 캘린더, 제목·가독성 진단, 성장·스폰서십 수익) · 함정 20 · FAQ 24 · 템플릿 8",
+    "kr": "약 66쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(246항목) · 실전 도구 4종(키워드 클러스터, 발행 캘린더, 제목·가독성 진단, 성장·스폰서십 수익) · 함정 20 · FAQ 24 · 템플릿 8",
     "en": "Approx. 66 pages (45 screens) · 92 SVG figures · 45 saved checklists (246 items) · 4 tools (keyword clusters, publishing calendar, title & readability check, growth & sponsorship revenue) · 20 pitfalls · 24 FAQ · 8 templates",
-    "ja": "約66ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · 実践ツール4種（キーワードクラスター・発行カレンダー・タイトル可読性診断・成長とスポンサー収益） · 罠20 · FAQ 24 · テンプレート8",
-    "zh": "約66頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（246 項） · 實戰工具 4 款（關鍵字叢集、發佈行事曆、標題與可讀性診斷、成長與贊助營收） · 陷阱 20 · FAQ 24 · 範本 8"
+    "jp": "約66ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · 実践ツール4種（キーワードクラスター・発行カレンダー・タイトル可読性診断・成長とスポンサー収益） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約66頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（246 項） · 實戰工具 4 款（關鍵字叢集、發佈行事曆、標題與可讀性診斷、成長與贊助營收） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "ko": "키워드를 클러스터로 묶어 필러 페이지를 만들고, 빈 주가 보이는 캘린더에 넣고, 원고를 숫자로 재고, 오픈에서 수익을 계산합니다.",
+    "kr": "키워드를 클러스터로 묶어 필러 페이지를 만들고, 빈 주가 보이는 캘린더에 넣고, 원고를 숫자로 재고, 오픈에서 수익을 계산합니다.",
     "en": "Group keywords into clusters to build pillar pages, put them in a calendar that shows the empty weeks, measure the draft, and calculate opens to revenue.",
-    "ja": "キーワードをクラスターにまとめてピラーページを作り、空いた週が見えるカレンダーに入れ、原稿を数字で測り、開封から収益まで計算します。",
-    "zh": "把關鍵字整理成叢集、做出主題樞紐頁，放進看得出空週的行事曆，用數字測原稿，從開信一路算到營收。"
+    "jp": "キーワードをクラスターにまとめてピラーページを作り、空いた週が見えるカレンダーに入れ、原稿を数字で測り、開封から収益まで計算します。",
+    "cn": "把關鍵字整理成叢集、做出主題樞紐頁，放進看得出空週的行事曆，用數字測原稿，從開信一路算到營收。"
    },
    "inside": {
-    "ko": [
+    "kr": [
      "① 키워드 클러스터·콘텐츠 맵 계산기",
      "② 발행 캘린더·이번 달 계획 계산기",
      "③ 제목·가독성 진단기",
@@ -4202,14 +4256,14 @@ window.STORE = {
      "④ Subscriber Growth & Sponsorship Revenue Simulator",
      "Web reader approx. 66 pages (45 screens) · 92 figures · 45 saved checklists (246 items) · 8 templates · 24 FAQ · 20 pitfalls"
     ],
-    "ja": [
+    "jp": [
      "① キーワードクラスター・コンテンツマップ計算機",
      "② 発行カレンダー・今月の計画計算機",
      "③ タイトル・可読性診断機",
      "④ 購読者成長・スポンサー収益シミュレーター",
      "ウェブリーダー約66ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · テンプレート8 · FAQ 24 · 罠20"
     ],
-    "zh": [
+    "cn": [
      "① 關鍵字叢集・內容地圖計算器",
      "② 發佈行事曆・本月計畫計算器",
      "③ 標題・可讀性診斷器",
@@ -4294,16 +4348,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "ko": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 66쪽)입니다. 키워드 목록을 점수 있는 클러스터로 바꾸고, 필러 페이지와 하위 글을 빈 주가 보이는 캘린더에 넣고, 발행 전에 제목 길이와 문장 길이를 재고, 6개월 뒤 구독자와 스폰서십 수익까지 계산합니다. 클러스터·캘린더·제목·6개월 성장 사례, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 66쪽)입니다. 키워드 목록을 점수 있는 클러스터로 바꾸고, 필러 페이지와 하위 글을 빈 주가 보이는 캘린더에 넣고, 발행 전에 제목 길이와 문장 길이를 재고, 6개월 뒤 구독자와 스폰서십 수익까지 계산합니다. 클러스터·캘린더·제목·6개월 성장 사례, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 45-screen web reader (approx. 66 pages). Turn a keyword list into scored clusters, place pillar pages and sub-posts on a calendar that shows the empty weeks, measure title length and sentence length before publishing, and simulate subscribers and sponsorship revenue six months out. Cases, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
-    "ja": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約66ページ換算） です。キーワード一覧をスコア付きクラスターに変え、ピラーページと関連記事を空いた週が見えるカレンダーに置き、公開前にタイトルの長さと一文の長さを測り、6か月後の購読者とスポンサー収益まで計算します。事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
-    "zh": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 66 頁換算）。把關鍵字清單變成有分數的叢集，將主題樞紐頁與相關文章放進看得出空週的行事曆，發佈前量標題長度與句子長度，並模擬6個月後的訂閱數與贊助營收。案例、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約66ページ換算） です。キーワード一覧をスコア付きクラスターに変え、ピラーページと関連記事を空いた週が見えるカレンダーに置き、公開前にタイトルの長さと一文の長さを測り、6か月後の購読者とスポンサー収益まで計算します。事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 66 頁換算）。把關鍵字清單變成有分數的叢集，將主題樞紐頁與相關文章放進看得出空週的行事曆，發佈前量標題長度與句子長度，並模擬6個月後的訂閱數與贊助營收。案例、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "ko": "뉴스레터·블로그·유튜브를 운영 중이거나 시작하려는 분, SEO 콘텐츠 기획자, 마케터, 1인 크리에이터.",
+    "kr": "뉴스레터·블로그·유튜브를 운영 중이거나 시작하려는 분, SEO 콘텐츠 기획자, 마케터, 1인 크리에이터.",
     "en": "Newsletter and blog writers starting or growing, SEO content planners, marketers, solo creators.",
-    "ja": "ニュースレター・ブログ・YouTubeを運営中または始めたい方、SEOコンテンツ企画者、マーケター、個人クリエイター。",
-    "zh": "經營或想開始電子報、部落格、YouTube 的人，SEO 內容企劃者，行銷人員，個人創作者。"
+    "jp": "ニュースレター・ブログ・YouTubeを運営中または始めたい方、SEOコンテンツ企画者、マーケター、個人クリエイター。",
+    "cn": "經營或想開始電子報、部落格、YouTube 的人，SEO 內容企劃者，行銷人員，個人創作者。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -4855,19 +4909,19 @@ window.STORE = {
     "cn": "合同·租賃·憑證核查工具包"
    },
    "sub": {
-    "ko": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(272항목) · 실전 도구 4종(계약서 22조항 점검, 임대차 보증금 안전, 미수금 증빙 준비도, 기한 D-day) · 함정 20 · FAQ 24 · 템플릿 6",
+    "kr": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(272항목) · 실전 도구 4종(계약서 22조항 점검, 임대차 보증금 안전, 미수금 증빙 준비도, 기한 D-day) · 함정 20 · FAQ 24 · 템플릿 6",
     "en": "Approx. 68 pages (45 screens) · 92 SVG figures · 45 saved checklists (272 items) · 4 tools (22-clause contract check, lease deposit safety, overdue-invoice evidence readiness, deadline D-day) · 20 pitfalls · 24 FAQ · 6 templates",
-    "ja": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（272項目） · 実践ツール4種（契約書22条項チェック・賃貸保証金の安全・未回収の証拠準備度・期限D-day） · 罠20 · FAQ 24 · テンプレート6",
-    "zh": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（272 項） · 實戰工具 4 款（合約22條款核查、租賃押金安全、欠款憑證準備度、期限 D-day） · 陷阱 20 · FAQ 24 · 範本 6"
+    "jp": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（272項目） · 実践ツール4種（契約書22条項チェック・賃貸保証金の安全・未回収の証拠準備度・期限D-day） · 罠20 · FAQ 24 · テンプレート6",
+    "cn": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（272 項） · 實戰工具 4 款（合約22條款核查、租賃押金安全、欠款憑證準備度、期限 D-day） · 陷阱 20 · FAQ 24 · 範本 6"
    },
    "hook": {
-    "ko": "서명 전에는 22조항, 보증금을 보내기 전에는 등기부 숫자, 돈이 밀린 뒤에는 증빙 타임라인, 그리고 남은 기한 — 네 가지를 숫자로 확인합니다.",
+    "kr": "서명 전에는 22조항, 보증금을 보내기 전에는 등기부 숫자, 돈이 밀린 뒤에는 증빙 타임라인, 그리고 남은 기한 — 네 가지를 숫자로 확인합니다.",
     "en": "Twenty-two clauses before you sign, registry figures before the deposit, an evidence timeline once an invoice is late, and the deadline you have left — four things checked in numbers.",
-    "ja": "署名前は22条項、保証金を送る前は登記簿の数字、未回収が出たら証拠タイムライン、そして残りの期限——4つを数字で確認します。",
-    "zh": "簽約前看22條款、匯押金前看登記簿數字、欠款後建憑證時間軸、還有剩餘期限——四件事都用數字確認。"
+    "jp": "署名前は22条項、保証金を送る前は登記簿の数字、未回収が出たら証拠タイムライン、そして残りの期限——4つを数字で確認します。",
+    "cn": "簽約前看22條款、匯押金前看登記簿數字、欠款後建憑證時間軸、還有剩餘期限——四件事都用數字確認。"
    },
    "inside": {
-    "ko": [
+    "kr": [
      "① 용역·프리랜서 계약서 22조항 점검표",
      "② 임대차·보증금 안전 계산기",
      "③ 미수금 잔액·지연일·증빙 준비도",
@@ -4881,14 +4935,14 @@ window.STORE = {
      "④ Deadline D-day Calculator",
      "Web reader approx. 68 pages (45 screens) · 92 figures · 45 saved checklists (272 items) · 6 templates · 24 FAQ · 20 pitfalls"
     ],
-    "ja": [
+    "jp": [
      "① 業務委託・フリーランス契約書22条項チェック",
      "② 賃貸・保証金安全計算機",
      "③ 未回収残高・遅延日数・証拠準備度",
      "④ 期限・D-day計算機",
      "ウェブリーダー約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（272項目） · テンプレート6 · FAQ 24 · 罠20"
     ],
-    "zh": [
+    "cn": [
      "① 委託・自由工作者合約22條款核查表",
      "② 租賃・押金安全計算器",
      "③ 欠款餘額・延遲天數・憑證準備度",
@@ -4973,16 +5027,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "ko": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 서명 전에는 계약서 22조항을 가중 점검률로, 보증금을 보내기 전에는 보증금·선순위·근저당·시세로 위험 등급을, 돈이 밀린 뒤에는 증빙 5종과 지연일로 준비도를, 그리고 통지·해지·지급 기한을 D-day로 계산합니다. 사례, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 6, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 서명 전에는 계약서 22조항을 가중 점검률로, 보증금을 보내기 전에는 보증금·선순위·근저당·시세로 위험 등급을, 돈이 밀린 뒤에는 증빙 5종과 지연일로 준비도를, 그리고 통지·해지·지급 기한을 D-day로 계산합니다. 사례, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 6, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 45-screen web reader (approx. 68 pages). Before signing, score the 22 clauses; before sending a deposit, grade the risk from deposit, senior claims, mortgage and market value; once money is late, measure readiness from five evidence types and days late; and put notice, termination and payment deadlines on a D-day countdown. Cases, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 6 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
-    "ja": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。署名前は契約書22条項を加重チェック率で、保証金を送る前は保証金・先順位・根抵当・時価でリスク等級を、未回収が出たら証拠5種と遅延日数で準備度を、そして通知・解約・支払期限をD-dayで計算します。事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート6、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
-    "zh": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。簽約前用加權核查率檢視合約22條款；匯押金前用押金・優先債權・抵押・市價判定風險等級；欠款發生後用5種憑證與延遲天數算準備度；並把通知・解約・付款期限做成 D-day 倒數。案例、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 6、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。署名前は契約書22条項を加重チェック率で、保証金を送る前は保証金・先順位・根抵当・時価でリスク等級を、未回収が出たら証拠5種と遅延日数で準備度を、そして通知・解約・支払期限をD-dayで計算します。事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート6、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。簽約前用加權核查率檢視合約22條款；匯押金前用押金・優先債權・抵押・市價判定風險等級；欠款發生後用5種憑證與延遲天數算準備度；並把通知・解約・付款期限做成 D-day 倒數。案例、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 6、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "ko": "프리랜서·소규모 사업자, 상가·사무실 임차인, 용역 계약을 앞둔 분, 미수금을 정리 중인 분.",
+    "kr": "프리랜서·소규모 사업자, 상가·사무실 임차인, 용역 계약을 앞둔 분, 미수금을 정리 중인 분.",
     "en": "Freelancers and small business owners, shop and office tenants, anyone about to sign a service contract, and anyone chasing an unpaid invoice.",
-    "ja": "フリーランス・小規模事業者、店舗・事務所の賃借人、業務委託契約を控えた方、未回収の整理中の方。",
-    "zh": "自由工作者與小型事業主、店面與辦公室承租人、即將簽委託合約的人、正在整理欠款的人。"
+    "jp": "フリーランス・小規模事業者、店舗・事務所の賃借人、業務委託契約を控えた方、未回収の整理中の方。",
+    "cn": "自由工作者與小型事業主、店面與辦公室承租人、即將簽委託合約的人、正在整理欠款的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -5313,36 +5367,52 @@ window.STORE = {
     "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包"
    },
    "sub": {
-    "kr": "약 11쪽 (4화면) · 창업 초기자금과 런웨이, 하루 매출 목표와 객단가, 창업·인허가 체크리스트, 월별 간이 손익장부. 스마트폰·PC로 바로 쓰는 도구 4종.",
-    "en": "Approx. 11 pages (4 screens) · Four tools that open on your phone and PC: burn rate and runway, daily revenue targets and ticket size, a launch and compliance checklist, and a monthly P&L ledger.",
-    "jp": "約11ページ (4画面) · スマホ・PCですぐ使えるツール4種。インストールも会員登録も不要、買い切りです。",
-    "cn": "約11頁 (4畫面) · 4 件手機·電腦即開即用工具，無需安裝與註冊，一次買斷。"
+    "kr": "약 72쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(250항목) · 실전 도구 4종(소진액·런웨이, 하루 목표·객단가, 창업 체크리스트, 월별 간이장부) · 함정 20 · FAQ 24 · 템플릿 8",
+    "en": "Approx. 72 pages (50 screens) · 122 SVG figures · 50 saved checklists (250 items) · 4 tools (burn & runway, daily target & ticket size, launch checklist, monthly simple P&L ledger) · 20 pitfalls · 24 FAQ · 8 templates",
+    "jp": "約72ページ (50画面) · 図解122点 · 保存チェックリスト50件（250項目） · 実践ツール4種（月次バーン・ランウェイ、1日の目標・客単価、起業チェックリスト、月別簡易帳簿） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約 72 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（250 項） · 實戰工具 4 款（月燒錢與續航、每日目標與客單價、創業檢核表、月別簡易帳簿） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "kr": "가격을 감으로 정하고 있지는 않습니까. 감으로 정한 숫자는 일을 잃거나 마진을 잃습니다. 이 키트는 그 계산을 파일 네 개로 끝냅니다.",
-    "en": "You are guessing your price, and every guess costs you either the job or the margin. This kit ends the guessing with four files.",
-    "jp": "価格を勘で決めていませんか。勘の数字は仕事か粗利のどちらかを失います。このキットはその計算を4つのファイルで終わらせます。",
-    "cn": "你的價格是靠猜的嗎？猜出來的數字，要麼丟單，要麼丟毛利。這套工具用四個檔案把計算做完。"
+    "kr": "현금·고정비·변동비율·매출에서 런웨이와 손익분기 매출을 뽑고, 필요 매출을 하루 판매 건수와 방문자로 바꾸고, 창업 체크리스트 18항목과 12개월 간이장부로 달마다 결산합니다.",
+    "en": "Turn cash, fixed costs, variable cost ratio and monthly revenue into runway and break-even revenue, reverse-engineer the daily sales and visitors you need, and close every month with an 18-item launch checklist and a 12-month simple ledger.",
+    "jp": "現金・固定費・変動費率・売上からランウェイと損益分岐売上を出し、必要売上を1日の販売件数と来客数に変え、起業チェックリスト18項目と12か月の簡易帳簿で毎月決算します。",
+    "cn": "從現金、固定成本、變動成本率與月營收算出續航與損益平衡營收，把所需營收換算成每日成交件數與來客數，再用 18 項創業檢核表與 12 個月簡易帳簿每月結算。"
    },
    "inside": {
-    "en": [
-     "Startup Capital, Burn Rate & Runway Calculator — Work out monthly burn, how many months your cash buys, the break-even revenue and a 12-month cash projection. Offline, in your browser.",
-     "Daily Target Revenue & Ticket Size Simulator — Work backwards from the profit you need to units per day, revenue per day and visitors per day, and see what each price does. Offline.",
-     "Launch & Compliance Checklist — The registrations, licences, policies and setup that stop a launch, grouped by stage, with progress saved. Offline.",
-     "Simple Monthly P&L Ledger (CSV/JSON export) — A twelve-month profit and loss ledger: revenue, cost of goods, gross profit, operating costs and net profit, with a chart and CSV export. Offline."
-    ],
     "kr": [
-     "창업 초기자금·월 소진액·런웨이 계산기 — 월 소진액(burn), 현금으로 버티는 개월 수(런웨이), 손익분기 매출, 12개월 현금 전망을 계산합니다. 오프라인.",
-     "하루 매출 목표·객단가 시뮬레이터 — 필요한 이익에서 거꾸로 하루 판매 수량·하루 매출·하루 방문자 수를 계산하고 가격별 차이를 비교합니다. 오프라인.",
-     "창업·인허가 체크리스트 — 사업자등록부터 통신판매업 신고, 결제 연동, 전자상거래법 표시까지 단계별로 확인하고 진행률을 저장합니다. 오프라인.",
-     "월별 간이 손익 장부 (CSV·JSON 내보내기) — 12개월 매출·매출원가·매출총이익·판관비·순이익 장부와 차트, CSV 내보내기. 오프라인."
+     "① 소진액·런웨이",
+     "② 하루 목표·객단가",
+     "③ 창업 체크리스트",
+     "④ 월별 간이장부",
+     "웹 리더 약 72쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(250항목) · 템플릿 8 · FAQ 24 · 함정 20"
+    ],
+    "en": [
+     "① Burn & Runway",
+     "② Daily Target & Ticket Size",
+     "③ Launch Checklist",
+     "④ Monthly Simple Ledger",
+     "Web reader approx. 72 pages (50 screens) · 122 figures · 50 saved checklists (250 items) · 8 templates · 24 FAQ · 20 pitfalls"
+    ],
+    "jp": [
+     "① 月次バーン・ランウェイ",
+     "② 1日の目標・客単価",
+     "③ 起業チェックリスト",
+     "④ 月別簡易帳簿",
+     "ウェブリーダー約72ページ (50画面) · 図解122点 · 保存チェックリスト50件（250項目） · テンプレート8 · FAQ 24 · 罠20"
+    ],
+    "cn": [
+     "① 燒錢與續航",
+     "② 每日目標與客單價",
+     "③ 創業檢核表",
+     "④ 月別簡易帳簿",
+     "網頁閱讀器約 72 頁 (50 畫面) · 圖解 122 個 · 儲存型檢查表 50 個（250 項） · 範本 8 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "$4.99",
-    "cn": "$4.99",
-    "jp": "¥500"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -5366,10 +5436,10 @@ window.STORE = {
     "tools": 4
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -5380,7 +5450,8 @@ window.STORE = {
    "list_price": {
     "kr": "₩9,900",
     "en": "$9.99",
-    "cn": "$9.99"
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -5414,16 +5485,16 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "구독형 SaaS는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 HTML 파일 네 개입니다. 폴더째 저장해 두면 비행기 안에서도, 손님이 기다리는 3분 안에도 그대로 열립니다. 입력한 자료는 브라우저 안에만 남고 어디로도 전송되지 않습니다.",
-    "en": "A subscription charges you every month and stops when the connection does. These are four HTML files. Save the folder and they open on a plane, or in the three minutes a client is waiting. What you type stays inside your browser — nothing is uploaded anywhere.",
-    "jp": "サブスクは毎月課金され、通信が切れれば止まります。これはHTMLファイル4つです。フォルダごと保存すれば、飛行機の中でも、お客様を3分待たせている間にもそのまま開けます。入力した内容はブラウザの中だけに残り、どこにも送信されません。",
-    "cn": "訂閱制每月扣費，斷網就停。這是四個 HTML 檔案。整個資料夾存下來，飛機上、客戶等你的三分鐘裡照樣開啟。輸入的內容只留在瀏覽器裡，不會上傳到任何地方。"
+    "kr": "구독형 경리·창업 서비스는 매달 돈을 내고, 세무사·컨설팅은 몇십만 원을 먼저 냅니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 72쪽)입니다. 현금·고정비·변동비율·매출에서 월 소진액, 런웨이, 손익분기 매출과 12개월 뒤 현금을 계산하고, 목표 이익에서 하루 판매 건수와 방문자를 거꾸로 뽑고, 창업 체크리스트 18항목의 진행률과 다음 할 일을 확인하고, 12개월 매출·원가·판관비로 첫 흑자 월과 순이익률을 봅니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "A subscription bookkeeping or startup service charges monthly, and accountants or consultants cost hundreds of thousands up front. This kit is 4 offline tools plus a 50-screen web reader (approx. 72 pages). Compute monthly burn, runway, break-even revenue and cash in 12 months from cash, fixed costs, variable cost ratio and revenue; work backwards from target profit to daily sales and visitors; check progress and the next task on the 18-item launch checklist; and see the first profitable month and net margin from 12 months of revenue, cost of goods and operating costs. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
+    "jp": "サブスク型の経理・起業サービスは毎月料金がかかり、税理士やコンサルタントは数十万ウォンを先に払います。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約72ページ換算） です。現金・固定費・変動費率・売上から月次バーン、ランウェイ、損益分岐売上、12か月後の現金を計算し、目標利益から1日の販売件数と来客数を逆算し、起業チェックリスト18項目の進捗と次のタスクを確認し、12か月の売上・原価・販管費から初の黒字月と純利益率を見ます。事例A〜D、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制記帳或創業服務每月扣費，會計師與顧問要先付數十萬。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 72 頁換算）。從現金、固定成本、變動成本率與營收算出月燒錢、續航、損益平衡營收與 12 個月後現金；從目標利潤反推每日成交件數與來客數；確認 18 項創業檢核表的進度與下一步；再用 12 個月營收、成本與管銷費用看首次獲利月份與淨利率。案例 A~D、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "혼자 일하는 사람 — 프리랜서, 소규모 사업자, 작은 가게 사장님. 엑셀을 열기 전에 계산이 끝나야 하는 사람.",
-    "en": "People who work alone — freelancers, one-person businesses, small shop owners. Anyone who needs the number before Excel finishes loading.",
-    "jp": "ひとりで働く人 — フリーランス、1人事業者、小さな店の店主。Excelを開く前に数字を出したい人。",
-    "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
+    "kr": "첫 매장·온라인 판매를 준비하는 예비 창업자, 소상공인 사업체를 새로 여는 분, 초기비용과 운전자금·런웨이를 숫자로 잡으려는 분, 하루 목표 매출과 간이장부를 만들려는 분.",
+    "en": "Aspiring founders preparing a first store or online sales, new small-business owners, anyone setting startup cost, working capital and runway in numbers, and anyone building a daily revenue target and simple ledger.",
+    "jp": "最初の店舗やネット販売を準備する起業希望者、小規模事業を新たに始める方、初期費用と運転資金・ランウェイを数字で固めたい方、1日の目標売上と簡易帳簿を作りたい方。",
+    "cn": "準備第一間店或網路銷售的創業者、新開小型事業的人、想把初期成本與營運資金・續航用數字固定下來的人、想做每日目標營收與簡易帳簿的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -5514,7 +5585,8 @@ window.STORE = {
    "tabs": [
     "kit",
     "money"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "calm-boundary",
@@ -17895,48 +17967,52 @@ window.STORE = {
     "cn": "面試與薪資談判模擬工具包"
    },
    "sub": {
-    "kr": "약 7쪽 (3화면) · 총 도구 3종 · 총보상 비교, 답변 자기평가, 통근 시간 가치까지 — 협상 전에 숫자로 정리합니다.",
-    "en": "Approx. 3 pages (3 screens) · 3 tools · Total compensation, answer self-scoring, commute value — settle the numbers before you negotiate.",
-    "jp": "約7ページ (3画面) · ツール3種 · 総報酬の比較、回答の自己評価、通勤時間の価値まで、交渉前に数字で整理。",
-    "cn": "約7頁 (3畫面) · 共3款工具 · 總包對比、回答自評、通勤時間價值——談判前先把數字理清。"
+    "kr": "약 68쪽 (50화면) · 도표 120개 · 저장형 체크리스트 50개(250항목) · 실전 도구 4종(총보상 비교·회수 기간, 면접 답변 자기평가, 통근 시간의 값, 오퍼 비교·협상 시나리오) · 함정 20 · FAQ 24 · 템플릿 8",
+    "en": "Approx. 68 pages (50 screens) · 120 SVG figures · 50 saved checklists (250 items) · 4 tools (total compensation & payback, interview answer self-scoring, value of the commute, offer comparison & negotiation scenario) · 20 pitfalls · 24 FAQ · 8 templates",
+    "jp": "約68ページ (50画面) · 図解120点 · 保存チェックリスト50件（250項目） · 実践ツール4種（総報酬比較・回収期間、面接回答の自己評価、通勤時間の価値、オファー比較・交渉シナリオ） · 罠20 · FAQ 24 · テンプレート8",
+    "cn": "約 68 頁 (50 畫面) · 圖解 120 個 · 儲存型檢查表 50 個（250 項） · 實戰工具 4 款（總薪酬比較與回本期間、面試回答自評、通勤時間的價值、Offer 比較與談判情境） · 陷阱 20 · FAQ 24 · 範本 8"
    },
    "hook": {
-    "kr": "예상 질문 120개와 답변 골격, 연봉 숫자 계산까지 한 화면에서 연습합니다.",
-    "en": "120 questions, answer skeletons and the salary arithmetic, rehearsed on one screen.",
-    "jp": "想定質問120と回答の骨格、年収の計算まで1画面で練習できます。",
-    "cn": "120個問題、回答骨架和薪資計算，都在一個頁面裡練。"
+    "kr": "기본급이 아니라 총보상으로 오퍼를 읽고, 면접 답변 8항목을 40점으로 점검하고, 통근 시간을 돈으로 바꾸고, 목표·최소선·카운터를 정해 협상합니다.",
+    "en": "Read the offer as total compensation rather than base salary, score eight interview answer criteria out of 40, turn the commute into money, and settle the target, walk-away line and counter before negotiating.",
+    "jp": "基本給ではなく総報酬でオファーを読み、面接回答を8項目40点で自己採点し、通勤時間をお金に変え、目標・下限・カウンターを決めて交渉します。",
+    "cn": "用總薪酬而不是底薪看 Offer，用 8 項 40 分檢視面試回答，把通勤時間換成金錢，並先定好目標、底線與反提案再上談判桌。"
    },
    "inside": {
     "kr": [
      "① 총보상 비교·회수 기간",
      "② 면접 답변 자기평가",
      "③ 통근 시간의 값",
-     "A4 인쇄·PDF 저장용 리포트/가이드 포함 (오프라인 실행)"
+     "④ 오퍼 비교·협상 시나리오",
+     "웹 리더 약 68쪽 (50화면) · 도표 120개 · 저장형 체크리스트 50개(250항목) · 템플릿 8 · FAQ 24 · 함정 20"
     ],
     "en": [
-     "① Total compensation and payback",
-     "② Score your answers",
-     "③ What the commute costs",
-     "A4 print / save-as-PDF report and guide included (runs offline)"
+     "① Total Compensation & Payback",
+     "② Interview Answer Self-Scoring (8 criteria, 40 points)",
+     "③ Value of the Commute (annual hours, hourly rate, real hourly rate)",
+     "④ Offer Comparison & Negotiation Scenario",
+     "Web reader approx. 68 pages (50 screens) · 120 figures · 50 saved checklists (250 items) · 8 templates · 24 FAQ · 20 pitfalls"
     ],
     "jp": [
      "① 総報酬比較・回収期間",
-     "② 回答の自己評価",
-     "③ 通勤時間の価値",
-     "A4印刷・PDF保存用レポート／ガイド付き（オフライン実行）"
+     "② 面接回答の自己評価（8項目40点）",
+     "③ 通勤時間の価値（年間時間・時給・実質時給）",
+     "④ オファー比較・交渉シナリオ",
+     "ウェブリーダー約68ページ (50画面) · 図解120点 · 保存チェックリスト50件（250項目） · テンプレート8 · FAQ 24 · 罠20"
     ],
     "cn": [
-     "① 總包對比與回本月份",
-     "② 回答自評",
-     "③ 通勤時間的價值",
-     "含 A4 列印 / PDF 報表與指南（離線執行）"
+     "① 總薪酬比較與回本期間",
+     "② 面試回答自評（8 項 40 分）",
+     "③ 通勤時間的價值（年時數・時薪・實質時薪）",
+     "④ Offer 比較與談判情境",
+     "網頁閱讀器約 68 頁 (50 畫面) · 圖解 120 個 · 儲存型檢查表 50 個（250 項） · 範本 8 · FAQ 24 · 陷阱 20"
     ]
    },
    "price": {
-    "kr": "₩4,400",
-    "en": "$4.49",
-    "jp": "¥450",
-    "cn": "$4.49"
+    "kr": "₩1,900",
+    "en": "$1.99",
+    "jp": "¥290",
+    "cn": "NT$59"
    },
    "buy": {
     "kr": {
@@ -17990,10 +18066,10 @@ window.STORE = {
     ]
    },
    "spec": {
-    "kr": "ZIP · HTML 도구 4종 (오프라인)",
-    "en": "ZIP · 4 offline HTML tools",
-    "jp": "ZIP · オフラインHTMLツール4種",
-    "cn": "ZIP · 離線 HTML 工具 4 件"
+    "kr": "웹 리더 50화면 · 오프라인 도구 4종",
+    "en": "50-screen web reader · 4 offline tools",
+    "jp": "ウェブリーダー50画面・オフラインHTMLツール4種",
+    "cn": "50 畫面網頁閱讀器・離線 HTML 工具 4 款"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -18002,10 +18078,10 @@ window.STORE = {
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
    "list_price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
+    "kr": "₩9,900",
+    "en": "$9.99",
+    "jp": "¥1,000",
+    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -18015,16 +18091,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "이 키트들도 단일 HTML 파일입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
-    "en": "These kits are single HTML files too. Save the folder and they open on a phone with no connection; what you type stays inside your browser. Each kit holds three calculators, an A4 print / save-as-PDF report, a guide and a checklist — verified at a 375px phone screen.",
-    "jp": "これらのキットもHTMLファイルです。フォルダごと保存すれば通信なしでスマホでも開け、入力した数字はブラウザの中だけに残ります。各キットに計算ツール3種とA4印刷・PDF保存用レポート、ガイド、チェックリストが入り、375pxのスマホ画面で検証済みです。",
-    "cn": "這些工具包同樣是 HTML 檔案。整個資料夾存下來，沒網也能在手機上開啟，輸入的數字只留在瀏覽器裡。每套含 3 個計算工具、A4 列印/PDF 報表、指南與清單，已在 375px 手機螢幕上驗證。"
+    "kr": "구독형 면접 서비스는 매달 돈을 내고, 질문 목록은 누구나 같은 것입니다. 이 키트는 오프라인 도구 4종과 50화면 웹 리더(약 68쪽)입니다. 현재·제안의 기본급과 상여에서 총보상과 회수 개월을 뽑고, 면접 답변을 8항목 40점으로 점검해 3점 미만 약점을 찾고, 통근 시간을 연간 시간과 실질 시급으로 바꾸고, 목표·최소선·카운터 제안으로 협상 시나리오를 미리 계산합니다. 사례 A~D, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 8, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "en": "A subscription interview service charges monthly and gives everyone the same question list. This kit is 4 offline tools plus a 50-screen web reader (approx. 68 pages). Turn current and offered base salary and bonus into total compensation and payback months; score interview answers on eight criteria out of 40 to find the weak items below 3; convert commute time into annual hours and real hourly rate; and pre-compute the negotiation scenario with a target, a walk-away line and a counter. Cases A–D, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 8 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
+    "jp": "サブスク型の面接サービスは毎月料金がかかり、質問リストは誰でも同じです。このキットは オフラインHTMLツール4種 と 50画面のウェブリーダー（約68ページ換算） です。現職・提案の基本給と賞与から総報酬と回収月数を出し、面接回答を8項目40点で点検して3点未満の弱点を見つけ、通勤時間を年間時間と実質時給に変え、目標・下限・カウンター提案で交渉シナリオを事前に計算します。事例A〜D、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート8、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制面試服務每月扣費，題庫對每個人都一樣。這套工具包含 4 款離線 HTML 工具 與 50 畫面網頁閱讀器（約 68 頁換算）。用現職與新職的底薪、獎金算出總薪酬與回本月數；用 8 項 40 分檢視面試回答找出低於 3 分的弱點；把通勤時間換成年時數與實質時薪；再用目標、底線、反提案預先算好談判情境。案例 A~D、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 8、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "kr": "작은 가게 사장님, 이직·연봉 협상을 앞둔 직장인, 반려동물과 사는 가정, 구독비를 줄이려는 사람, 이사·중고거래·실손 청구처럼 한 번은 겪는 실무를 숫자로 정리하고 싶은 사람.",
-    "en": "Small shop owners, anyone preparing for an interview or salary talk, pet households, people cutting subscriptions, and anyone who wants moving, resale or an insurance claim settled with real numbers.",
-    "jp": "小さなお店の店主、転職・年収交渉を控えた会社員、ペットと暮らす家庭、サブスクを減らしたい人、引越し・フリマ・医療保険請求を数字で整理したい人。",
-    "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
+    "kr": "이직 오퍼를 받고 총보상으로 비교하려는 분, 면접 답변을 숫자로 점검하고 싶은 분, 통근·재택 조건을 협상에 넣으려는 분, 첫 연봉 협상에서 목표와 최소선을 정해 두려는 분.",
+    "en": "Anyone comparing a job offer by total compensation, checking interview answers on a score, bringing commute or remote work into the negotiation, or setting a target and walk-away line before a first salary talk.",
+    "jp": "転職オファーを総報酬で比較したい方、面接回答を数字で点検したい方、通勤・在宅条件を交渉に組み込みたい方、初めての年収交渉で目標と下限を決めておきたい方。",
+    "cn": "拿到轉職 Offer 想用總薪酬比較的人、想把面試回答用分數檢視的人、想把通勤或遠距條件放進談判的人、第一次談年薪想先定好目標與底線的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -18117,7 +18193,8 @@ window.STORE = {
    },
    "tabs": [
     "kit"
-   ]
+   ],
+   "launch": true
   },
   {
    "id": "pet-care-kit",
@@ -18136,19 +18213,19 @@ window.STORE = {
     "cn": "寵物醫療費、疫苗與餵食管理工具包"
    },
    "sub": {
-    "ko": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(246항목) · 실전 도구 4종(하루 급여량 RER·DER, 연간 케어비·비상금, 접종·재검 일정, 사료 단가·연간 사료비) · 함정 20 · FAQ 24 · 템플릿 5",
+    "kr": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(246항목) · 실전 도구 4종(하루 급여량 RER·DER, 연간 케어비·비상금, 접종·재검 일정, 사료 단가·연간 사료비) · 함정 20 · FAQ 24 · 템플릿 5",
     "en": "Approx. 68 pages (45 screens) · 92 SVG figures · 45 saved checklists (246 items) · 4 tools (daily portion RER·DER, yearly care cost & emergency fund, vaccine schedule, food cost per kg) · 20 pitfalls · 24 FAQ · 5 templates",
-    "ja": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · 実践ツール4種（1日の給与量RER・DER、年間ケア費と緊急資金、接種日程、フード単価） · 罠20 · FAQ 24 · テンプレート5",
-    "zh": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（246 項） · 實戰工具 4 款（每日餵食量 RER·DER、年度照護費與預備金、疫苗行程、飼料單價） · 陷阱 20 · FAQ 24 · 範本 5"
+    "jp": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · 実践ツール4種（1日の給与量RER・DER、年間ケア費と緊急資金、接種日程、フード単価） · 罠20 · FAQ 24 · テンプレート5",
+    "cn": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（246 項） · 實戰工具 4 款（每日餵食量 RER·DER、年度照護費與預備金、疫苗行程、飼料單價） · 陷阱 20 · FAQ 24 · 範本 5"
    },
    "hook": {
-    "ko": "몸무게·사료 열량·마지막 접종일, 세 숫자에서 시작해 1년 케어 달력과 병원비 비상금까지 계산합니다.",
+    "kr": "몸무게·사료 열량·마지막 접종일, 세 숫자에서 시작해 1년 케어 달력과 병원비 비상금까지 계산합니다.",
     "en": "Weight, food calories and the last vaccine date — three numbers to start from, to a year of care and a vet-bill emergency fund.",
-    "ja": "体重・フードのカロリー・最後の接種日、3つの数字から始めて、1年のケアカレンダーと通院費の緊急資金まで計算します。",
-    "zh": "體重、飼料熱量、上次接種日，從三個數字出發，算出一年照護行程與醫療費緊急預備金。"
+    "jp": "体重・フードのカロリー・最後の接種日、3つの数字から始めて、1年のケアカレンダーと通院費の緊急資金まで計算します。",
+    "cn": "體重、飼料熱量、上次接種日，從三個數字出發，算出一年照護行程與醫療費緊急預備金。"
    },
    "inside": {
-    "ko": [
+    "kr": [
      "① 하루 급여량 계산기(RER·DER)",
      "② 연간 케어 비용·비상금 계산기",
      "③ 접종·재검 일정 계산기",
@@ -18162,14 +18239,14 @@ window.STORE = {
      "④ Food Price per kg & Yearly Food Cost",
      "Web reader approx. 68 pages (45 screens) · 92 figures · 45 saved checklists (246 items) · 5 templates · 24 FAQ · 20 pitfalls"
     ],
-    "ja": [
+    "jp": [
      "① 1日の給与量計算機（RER・DER）",
      "② 年間ケア費用・緊急資金計算機",
      "③ 接種・再診日程計算機",
      "④ フード単価・年間フード代比較機",
      "ウェブリーダー約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（246項目） · テンプレート5 · FAQ 24 · 罠20"
     ],
-    "zh": [
+    "cn": [
      "① 每日餵食量計算器（RER·DER）",
      "② 年度照護費與預備金計算器",
      "③ 疫苗與複查行程計算器",
@@ -18260,16 +18337,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "ko": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 몸무게·사료 열량·마지막 접종일 세 숫자에서 시작해 RER·DER 급여량, 연간 케어비와 3개월 비상금, 다음 접종·재검 일정, 사료 kg당 단가와 연간 사료비를 한 파일에서 계산합니다. 5kg 성견·4.5kg 실내 고양이·12kg 노령견·병원비 250만 원 시나리오, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 5, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 몸무게·사료 열량·마지막 접종일 세 숫자에서 시작해 RER·DER 급여량, 연간 케어비와 3개월 비상금, 다음 접종·재검 일정, 사료 kg당 단가와 연간 사료비를 한 파일에서 계산합니다. 5kg 성견·4.5kg 실내 고양이·12kg 노령견·병원비 250만 원 시나리오, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 5, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 45-screen web reader (approx. 68 pages). Start from three numbers — weight, food calories and the last vaccine date — and get RER·DER portions, yearly care cost and a 3-month emergency fund, the next vaccine and recheck dates, and food cost per kg and per year in one file. Cases (5 kg adult dog, 4.5 kg indoor cat, 12 kg senior on a diet, a 2.5-million-won vet bill), a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 5 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
-    "ja": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。体重・フードのカロリー・最後の接種日の3つの数字から始め、RER・DERの給与量、年間ケア費と3か月分の緊急資金、次の接種・再診日程、フードのkg単価と年間フード代を1つのファイルで計算します。5kg成犬・4.5kg室内猫・12kg高齢犬・通院費250万ウォンのシナリオ、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート5、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
-    "zh": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。從體重、飼料熱量、上次接種日三個數字出發，在一個檔案內算出 RER·DER 餵食量、年度照護費與3個月緊急預備金、下次疫苗與複查行程、飼料每公斤單價與年度飼料費。5公斤成犬、4.5公斤室內貓、12公斤高齡犬、250萬韓元醫療費情境，執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 5、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。体重・フードのカロリー・最後の接種日の3つの数字から始め、RER・DERの給与量、年間ケア費と3か月分の緊急資金、次の接種・再診日程、フードのkg単価と年間フード代を1つのファイルで計算します。5kg成犬・4.5kg室内猫・12kg高齢犬・通院費250万ウォンのシナリオ、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート5、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。從體重、飼料熱量、上次接種日三個數字出發，在一個檔案內算出 RER·DER 餵食量、年度照護費與3個月緊急預備金、下次疫苗與複查行程、飼料每公斤單價與年度飼料費。5公斤成犬、4.5公斤室內貓、12公斤高齡犬、250萬韓元醫療費情境，執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 5、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "ko": "강아지·고양이와 사는 가정, 노령 반려동물을 돌보는 보호자, 반려동물을 처음 맞이하는 분, 병원비·사료비를 정리하려는 분.",
+    "kr": "강아지·고양이와 사는 가정, 노령 반려동물을 돌보는 보호자, 반려동물을 처음 맞이하는 분, 병원비·사료비를 정리하려는 분.",
     "en": "Dog and cat households, guardians of senior pets, first-time pet owners, and anyone organising vet and food costs.",
-    "ja": "犬・猫と暮らす家庭、高齢ペットを看病する保護者、初めてペットを迎える方、通院費・フード代を整理したい方。",
-    "zh": "養狗養貓的家庭、照顧高齡寵物的飼主、第一次養寵物的人、想整理醫療費與飼料費的人。"
+    "jp": "犬・猫と暮らす家庭、高齢ペットを看病する保護者、初めてペットを迎える方、通院費・フード代を整理したい方。",
+    "cn": "養狗養貓的家庭、照顧高齡寵物的飼主、第一次養寵物的人、想整理醫療費與飼料費的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -19860,19 +19937,19 @@ window.STORE = {
     "cn": "搬家準備清單、費用與時間表工具包"
    },
    "sub": {
-    "ko": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(251항목) · 실전 도구 4종(이사 총비용, D-day 단계, 예산·절감, 견적 3곳 비교) · 함정 20 · FAQ 24 · 템플릿 4",
+    "kr": "약 68쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(251항목) · 실전 도구 4종(이사 총비용, D-day 단계, 예산·절감, 견적 3곳 비교) · 함정 20 · FAQ 24 · 템플릿 4",
     "en": "Approx. 68 pages (45 screens) · 92 SVG figures · 45 saved checklists (251 items) · 4 tools (total moving cost, D-day stages, budget savings, compare 3 quotes) · 20 pitfalls · 24 FAQ · 4 templates",
-    "ja": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（251項目） · 実践ツール4種（引っ越し総費用・D-day段階・予算節約・3社見積もり比較） · 罠20 · FAQ 24 · テンプレート4",
-    "zh": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（251 項） · 實戰工具 4 款（搬家總費用、D-day 階段、預算節省、3家報價比較） · 陷阱 20 · FAQ 24 · 範本 4"
+    "jp": "約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（251項目） · 実践ツール4種（引っ越し総費用・D-day段階・予算節約・3社見積もり比較） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約68頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（251 項） · 實戰工具 4 款（搬家總費用、D-day 階段、預算節省、3家報價比較） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "ko": "평수·거리·남은 날, 세 숫자에서 시작해 이사 당일과 그 뒤 14일까지 빠뜨리면 돈이 드는 항목만 추립니다.",
+    "kr": "평수·거리·남은 날, 세 숫자에서 시작해 이사 당일과 그 뒤 14일까지 빠뜨리면 돈이 드는 항목만 추립니다.",
     "en": "Pyeong, distance and days left — three numbers to start from, through moving day and the 14 days after, with only the items that cost money when missed.",
-    "ja": "坪数・距離・残り日数、3つの数字から始めて、引っ越し当日とその後14日まで、忘れるとお金がかかる項目だけをまとめます。",
-    "zh": "坪數、距離、剩餘天數，從三個數字出發，到搬家當天與之後14天，只挑漏了就要花錢的項目。"
+    "jp": "坪数・距離・残り日数、3つの数字から始めて、引っ越し当日とその後14日まで、忘れるとお金がかかる項目だけをまとめます。",
+    "cn": "坪數、距離、剩餘天數，從三個數字出發，到搬家當天與之後14天，只挑漏了就要花錢的項目。"
    },
    "inside": {
-    "ko": [
+    "kr": [
      "① 이사 총비용 계산기",
      "② D-day 단계 계산기",
      "③ 예산·절감 계산기",
@@ -19886,14 +19963,14 @@ window.STORE = {
      "④ Compare Three Quotes Calculator",
      "Web reader approx. 68 pages (45 screens) · 92 figures · 45 saved checklists (251 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
-    "ja": [
+    "jp": [
      "① 引っ越し総費用計算機",
      "② D-day段階計算機",
      "③ 予算・節約計算機",
      "④ 3社見積もり比較計算機",
      "ウェブリーダー約68ページ (45画面) · 図解92点 · 保存チェックリスト45件（251項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
-    "zh": [
+    "cn": [
      "① 搬家總費用計算器",
      "② D-day 階段計算器",
      "③ 預算・節省計算器",
@@ -19984,16 +20061,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "ko": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 평수·거리·남은 날 세 숫자에서 시작해 총비용, 평당 실제 비용, D-day 단계, 견적 3곳의 같은 줄 비교까지 한 파일에서 계산합니다. 24평·원룸 8평·30평·D-21·당일 사례와 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 68쪽)입니다. 평수·거리·남은 날 세 숫자에서 시작해 총비용, 평당 실제 비용, D-day 단계, 견적 3곳의 같은 줄 비교까지 한 파일에서 계산합니다. 24평·원룸 8평·30평·D-21·당일 사례와 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 45-screen web reader (approx. 68 pages). Start from three numbers — pyeong, distance and days left — and get the total cost, the real cost per pyeong, the D-day stage and a line-by-line comparison of three quotes in one file. Cases (24 pyeong, 8-pyeong studio, 30 pyeong, D-21, moving day), a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
-    "ja": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。坪数・距離・残り日数の3つの数字から始め、総費用・坪当たり実費・D-day段階・3社見積もりの同じ行での比較までを1つのファイルで計算します。24坪・ワンルーム8坪・30坪・D-21・当日の事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
-    "zh": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。從坪數、距離、剩餘天數三個數字出發，一個檔案內算出總費用、每坪實際成本、D-day 階段與3家報價的同列比較。24坪、8坪套房、30坪、D-21 與當天案例，執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約68ページ換算） です。坪数・距離・残り日数の3つの数字から始め、総費用・坪当たり実費・D-day段階・3社見積もりの同じ行での比較までを1つのファイルで計算します。24坪・ワンルーム8坪・30坪・D-21・当日の事例、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 68 頁換算）。從坪數、距離、剩餘天數三個數字出發，一個檔案內算出總費用、每坪實際成本、D-day 階段與3家報價的同列比較。24坪、8坪套房、30坪、D-21 與當天案例，執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "ko": "이사를 앞둔 1~4인 가구, 원룸·오피스텔로 옮기는 분, 첫 자취·독립을 준비하는 분, 이사 견적을 받아 비교 중인 분.",
+    "kr": "이사를 앞둔 1~4인 가구, 원룸·오피스텔로 옮기는 분, 첫 자취·독립을 준비하는 분, 이사 견적을 받아 비교 중인 분.",
     "en": "Households of 1–4 people about to move, anyone moving into a studio or officetel, first-time renters, and anyone comparing mover quotes.",
-    "ja": "引っ越しを控えた1〜4人世帯、ワンルーム・オフィステルへ移る方、初めての一人暮らしを準備する方、引っ越し見積もりを比較中の方。",
-    "zh": "即將搬家的1~4人家庭、搬到套房或住商小宅的人、第一次獨居的人、正在比較搬家報價的人。"
+    "jp": "引っ越しを控えた1〜4人世帯、ワンルーム・オフィステルへ移る方、初めての一人暮らしを準備する方、引っ越し見積もりを比較中の方。",
+    "cn": "即將搬家的1~4人家庭、搬到套房或住商小宅的人、第一次獨居的人、正在比較搬家報價的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
@@ -20106,19 +20183,19 @@ window.STORE = {
     "cn": "副業 3.3% 預扣稅·綜合所得稅退稅計算工具包"
    },
    "sub": {
-    "ko": "약 78쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(250항목) · 실전 도구 4종(3.3% 원천징수, 연간 예상 세액·환급, 신고 준비도, 부업 순수익·시간당 시급) · 함정 20 · FAQ 24 · 템플릿 4",
+    "kr": "약 78쪽 (45화면) · 도표 92개 · 저장형 체크리스트 45개(250항목) · 실전 도구 4종(3.3% 원천징수, 연간 예상 세액·환급, 신고 준비도, 부업 순수익·시간당 시급) · 함정 20 · FAQ 24 · 템플릿 4",
     "en": "Approx. 78 pages (45 screens) · 92 SVG figures · 45 saved checklists (250 items) · 4 tools (3.3% withholding, estimated annual tax & refund, filing readiness, net income & hourly rate) · 20 pitfalls · 24 FAQ · 4 templates",
-    "ja": "約78ページ (45画面) · 図解92点 · 保存チェックリスト45件（250項目） · 実践ツール4種（3.3%源泉徴収・年間予想税額と還付・申告準備度・副業純収益と時間当たり時給） · 罠20 · FAQ 24 · テンプレート4",
-    "zh": "約78頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（250 項） · 實戰工具 4 款（3.3% 預扣稅、年度預估稅額與退稅、申報準備度、副業淨收益與時薪） · 陷阱 20 · FAQ 24 · 範本 4"
+    "jp": "約78ページ (45画面) · 図解92点 · 保存チェックリスト45件（250項目） · 実践ツール4種（3.3%源泉徴収・年間予想税額と還付・申告準備度・副業純収益と時間当たり時給） · 罠20 · FAQ 24 · テンプレート4",
+    "cn": "約78頁 (45畫面) · 圖解 92 個 · 儲存型檢查表 45 個（250 項） · 實戰工具 4 款（3.3% 預扣稅、年度預估稅額與退稅、申報準備度、副業淨收益與時薪） · 陷阱 20 · FAQ 24 · 範本 4"
    },
    "hook": {
-    "ko": "세금은 기억이 아니라 순서입니다. 3.3% 떼이고 들어온 돈이 다음 해 5월에 환급이 되는지, 더 나가는지까지 숫자로 따라갑니다.",
+    "kr": "세금은 기억이 아니라 순서입니다. 3.3% 떼이고 들어온 돈이 다음 해 5월에 환급이 되는지, 더 나가는지까지 숫자로 따라갑니다.",
     "en": "Tax is a sequence, not a memory. Follow, in numbers, whether the money that arrived after 3.3% withholding comes back as a refund next May or costs you more.",
-    "ja": "税は記憶ではなく順序です。3.3%引かれて入ったお金が翌年5月に還付になるのか、さらに納めるのかまで数字で追います。",
-    "zh": "稅是順序，不是記憶。3.3% 預扣後拿到的錢，明年5月是退稅還是要補繳，一路用數字追到底。"
+    "jp": "税は記憶ではなく順序です。3.3%引かれて入ったお金が翌年5月に還付になるのか、さらに納めるのかまで数字で追います。",
+    "cn": "稅是順序，不是記憶。3.3% 預扣後拿到的錢，明年5月是退稅還是要補繳，一路用數字追到底。"
    },
    "inside": {
-    "ko": [
+    "kr": [
      "① 3.3% 원천징수 계산기",
      "② 연간 예상 세액·환급 계산기(만 원 단위)",
      "③ 신고 준비도 점검",
@@ -20132,14 +20209,14 @@ window.STORE = {
      "④ Side Income Net & Hourly Rate Calculator",
      "Web reader approx. 78 pages (45 screens) · 92 figures · 45 saved checklists (250 items) · 4 templates · 24 FAQ · 20 pitfalls"
     ],
-    "ja": [
+    "jp": [
      "① 3.3%源泉徴収計算機",
      "② 年間予想税額・還付計算機（万ウォン単位）",
      "③ 申告準備度チェック",
      "④ 副業純収益・時間当たり時給計算機",
      "ウェブリーダー約78ページ (45画面) · 図解92点 · 保存チェックリスト45件（250項目） · テンプレート4 · FAQ 24 · 罠20"
     ],
-    "zh": [
+    "cn": [
      "① 3.3% 預扣稅計算器",
      "② 年度預估稅額與退稅計算器（萬韓元單位）",
      "③ 申報準備度檢查",
@@ -20231,16 +20308,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "ko": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 78쪽)입니다. 3.3% 원천징수 실수령액에서 시작해 종합소득세 5단계 계산, 환급·추납, 신고 준비도, 부업 순수익과 시간당 세후 시급을 한 파일에서 계산합니다. 사례 A~E, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
+    "kr": "구독형 서비스는 매달 돈을 내고, 인터넷이 끊기면 멈춥니다. 이 키트는 오프라인 도구 4종과 45화면 웹 리더(약 78쪽)입니다. 3.3% 원천징수 실수령액에서 시작해 종합소득세 5단계 계산, 환급·추납, 신고 준비도, 부업 순수익과 시간당 세후 시급을 한 파일에서 계산합니다. 사례 A~E, 실행 매뉴얼 7단계, 고급 전략 7, 함정 20, FAQ 24, 템플릿 4, 30일 플랜이 뒤를 받칩니다. 입력한 숫자는 브라우저 안에만 저장되고 어디로도 전송되지 않습니다.",
     "en": "A subscription charges you every month and stops when the connection does. This kit is 4 offline tools plus a 45-screen web reader (approx. 78 pages). Start from take-home pay after 3.3% withholding, then work through the five-step comprehensive income tax calculation, refund or extra payment, filing readiness, and net income and after-tax hourly rate in one file. Cases A–E, a 7-step playbook, 7 strategies, 20 pitfalls, 24 FAQ, 4 templates and a 30-day plan follow. What you type stays inside your browser — nothing is uploaded.",
-    "ja": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約78ページ換算） です。3.3%源泉徴収後の手取りから始め、総合所得税の5段階計算、還付・追加納付、申告準備度、副業の純収益と時間当たり税引後時給を1つのファイルで計算します。事例A〜E、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
-    "zh": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 78 頁換算）。從 3.3% 預扣後的實領金額出發，一個檔案內完成綜合所得稅5步驟計算、退稅或補繳、申報準備度、副業淨收益與稅後時薪。案例 A~E、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
+    "jp": "サブスクは毎月課金され、通信が切れれば止まります。このキットは オフラインHTMLツール4種 と 45画面のウェブリーダー（約78ページ換算） です。3.3%源泉徴収後の手取りから始め、総合所得税の5段階計算、還付・追加納付、申告準備度、副業の純収益と時間当たり税引後時給を1つのファイルで計算します。事例A〜E、実行マニュアル7ステップ、戦略7、罠20、FAQ 24、テンプレート4、30日プランが続きます。入力した数字はブラウザの中だけに保存され、どこにも送信されません。",
+    "cn": "訂閱制每月扣費，斷網就停。這套工具包含 4 款離線 HTML 工具 與 45 畫面網頁閱讀器（約 78 頁換算）。從 3.3% 預扣後的實領金額出發，一個檔案內完成綜合所得稅5步驟計算、退稅或補繳、申報準備度、副業淨收益與稅後時薪。案例 A~E、執行手冊 7 步驟、策略 7、陷阱 20、FAQ 24、範本 4、30 天計畫緊接在後。輸入的數字只留在瀏覽器裡，不會上傳到任何地方。"
    },
    "who": {
-    "ko": "부업·N잡을 시작했거나 준비 중인 직장인, 프리랜서, 외주 수입이 있는 분, 5월 종합소득세 신고를 준비하는 분.",
+    "kr": "부업·N잡을 시작했거나 준비 중인 직장인, 프리랜서, 외주 수입이 있는 분, 5월 종합소득세 신고를 준비하는 분.",
     "en": "Employees starting or running a side job, freelancers, anyone with outsourcing income, and anyone preparing the May comprehensive income tax filing.",
-    "ja": "副業・複業を始めた、または準備中の会社員、フリーランス、外注収入のある方、5月の総合所得税申告を準備する方。",
-    "zh": "已開始或準備副業的上班族、自由工作者、有外包收入的人、準備5月綜合所得稅申報的人。"
+    "jp": "副業・複業を始めた、または準備中の会社員、フリーランス、外注収入のある方、5月の総合所得税申告を準備する方。",
+    "cn": "已開始或準備副業的上班族、自由工作者、有外包收入的人、準備5月綜合所得稅申報的人。"
    },
    "offer": {
     "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",

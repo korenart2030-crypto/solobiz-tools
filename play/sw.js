@@ -1,9 +1,9 @@
 /* GAMEOK v7 Service Worker — 4개국 놀이터 오프라인 캐시 (2026-12-21)
    · v7: 캐시 이름 갱신 + 정적 자산은 네트워크 우선(실패 시 캐시) — 옛 v6 CSS/JS(네모 칸 바둑판 등)가 남지 않게 한다. */
-var CACHE = 'gameok-pwa-v7-20261221-r3';
+var CACHE = 'gameok-pwa-v7-20261221-r6';
 var CORE = [
   './', './index.html', './ko/index.html', './en/index.html', './ja/index.html', './zh/index.html',
-  './shared/play.css', './shared/lang.js', './shared/core.js', './shared/art.js', './shared/art_real.js', './shared/sfx.js', './shared/share.js', './shared/daily.js',
+  './shared/play.css', './shared/lang.js', './shared/appmode.js', './shared/core.js', './shared/art.js', './shared/art_real.js', './shared/sfx.js', './shared/share.js', './shared/daily.js',
   './shared/hwatuart.js', './shared/hwatuart_real.js', './shared/hwatu.js', './shared/hanafuda.js', './shared/solitaire.js', './shared/twmahjong.js',
   './shared/gomoku.js', './shared/go.js', './shared/janggi.js', './shared/chess.js',
   './shared/checkers.js', './shared/shogi.js', './shared/xiangqi.js', './shared/mahjong.js',

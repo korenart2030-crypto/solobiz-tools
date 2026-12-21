@@ -12,7 +12,7 @@
     titleKey: 'g_spacedef', stages: STAGES,
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], rnd = KP.rng(((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) + ctx.stage * 241 + 89);
-      var pc = 3, lives = 5, waveIdx = 0, enemies = [], waveActive = false, over = false, fireCd = 0;
+      var pc = 3, lives = 5, waveIdx = 0, enemies = [], killed = 0, waveActive = false, over = false, fireCd = 0;
       var tickId = null, fireId = null;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-sd2-status': '1', text: KP.t('sd2_prompt') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-sd2-chip': '1' });
@@ -34,7 +34,7 @@
       ctx.onCleanup(function () { over = true; clearInterval(tickId); clearInterval(fireId); });
 
       function paint() {
-        chip.textContent = KP.t('sd2_chip', { w: waveIdx, n: cfg.waves, l: lives });
+        chip.textContent = KP.t('sd2_chip', { n: enemies.length, l: lives });
         for (var i = 0; i < cells.length; i++) { cells[i].textContent = ''; cells[i].className = 'v6cell'; }
         var base = (ROWS - 1) * COLS + pc; cells[base].textContent = '🚀'; cells[base].className = 'v6cell is-done';
         enemies.forEach(function (e) { var rr = Math.floor(e.r); if (rr >= 0 && rr < ROWS) { var idx = rr * COLS + e.c; cells[idx].textContent = e.hp > 1 ? '👾' : '👾'; cells[idx].className = 'v6cell is-dark'; } });
@@ -68,7 +68,7 @@
         // 현재 열에서 가장 아래(베이스에 가까운) 적 격추
         var best = -1;
         for (var i = 0; i < enemies.length; i++) if (enemies[i].c === pc && enemies[i].r >= -0.2 && (best < 0 || enemies[i].r > enemies[best].r)) best = i;
-        if (best >= 0) { enemies.splice(best, 1); KP.v6.sfx('tile'); paint(); if (!enemies.length) waveDone(); }
+        if (best >= 0) { enemies.splice(best, 1); killed++; KP.v6.sfx('tile'); paint(); if (!enemies.length) waveDone(); }
       }
       function waveDone() {
         waveActive = false; waveIdx++;
@@ -83,12 +83,12 @@
           if (waveIdx < cfg.waves) { startWave(); }
           else return;
         }
-        enemies = []; KP.v6.sfx('gogo'); KP.v6.setMsg(msg, KP.t('sd2_bombMsg')); waveDone();
+        killed += enemies.length; enemies = []; KP.v6.sfx('gogo'); KP.v6.setMsg(msg, KP.t('sd2_bombMsg')); waveDone();
       }
       function finish(win) {
         over = true; clearInterval(tickId); clearInterval(fireId);
-        if (win) { status.textContent = KP.t('sd2_win'); KP.v6.win(holder, ctx, { title: KP.t('sd2_win'), subKey: 'sd2_winSub', vars: { w: cfg.waves, l: lives }, speak: KP.t('sd2_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'sd2_loseSub', vars: { w: waveIdx } }); }
+        if (win) { status.textContent = KP.t('sd2_win'); KP.v6.win(holder, ctx, { title: KP.t('sd2_win'), subKey: 'sd2_winSub', vars: { n: killed }, speak: KP.t('sd2_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'sd2_loseSub', vars: { n: enemies.length } }); }
         paint();
       }
       paint();

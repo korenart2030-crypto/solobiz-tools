@@ -50,7 +50,7 @@
           over = true; if (timerId) clearInterval(timerId);
           var secs = Math.round((Date.now() - started) / 100) / 10;
           status.textContent = KP.t('ty_win');
-          KP.v6.win(holder, ctx, { title: KP.t('ty_win'), subKey: 'ty_winSub', vars: { s: secs, n: chars.length }, speak: KP.t('ty_win') });
+          KP.v6.win(holder, ctx, { title: KP.t('ty_win'), subKey: 'ty_winSub', vars: { p: pct, s: secs }, speak: KP.t('ty_win') });
         }
       });
       paint();

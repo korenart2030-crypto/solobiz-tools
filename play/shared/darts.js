@@ -40,7 +40,7 @@
       ctx.onCleanup(function () { over = true; });
 
       function paint() {
-        chip.textContent = KP.t('dt_chip', { d: darts - thrown, r: rem });
+        chip.textContent = KP.t('dt_chip', { s: rem, d: darts - thrown });
         remBox.textContent = String(rem);
         var nb = numRow.children, i;
         for (i = 0; i < nb.length; i++) nb[i].className = 'btn ' + (nums[i] === selNum ? 'btn--primary' : 'btn--ghost');
@@ -57,7 +57,7 @@
         paint();
         if (rem === 0) {
           over = true; status.textContent = KP.t('dt_win');
-          KP.v6.win(holder, ctx, { title: KP.t('dt_win'), subKey: 'dt_winSub', vars: { d: darts - thrown }, speak: KP.t('dt_win') });
+          KP.v6.win(holder, ctx, { title: KP.t('dt_win'), subKey: 'dt_winSub', vars: { s: cfg.start }, speak: KP.t('dt_win') });
           return;
         }
         checkEnd();
@@ -66,7 +66,7 @@
         if (over) return;
         if (thrown >= darts) {
           over = true; status.textContent = KP.t('v6_loseTitle');
-          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'dt_loseSub', vars: { r: rem } });
+          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'dt_loseSub', vars: { s: rem } });
         }
       }
       function throwDart() { doThrow(selNum, selMult); }

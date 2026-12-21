@@ -50,7 +50,7 @@
     titleKey: 'g_hex2048', stages: STAGES,
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], rnd = KP.rng(80000 + ctx.stage * 211 + 61);
-      var grid = new Array(B.cells.length).fill(0), score = 0, over = false, won = false;
+      var grid = new Array(B.cells.length).fill(0), score = 0, moves = 0, over = false, won = false;
       function spawn(v) {
         var empty = []; for (var i = 0; i < grid.length; i++) if (!grid[i]) empty.push(i);
         if (!empty.length) return;
@@ -82,24 +82,25 @@
 
       var PALETTE = { 2: '#EEE4DA', 4: '#EDE0C8', 8: '#F2B179', 16: '#F59563', 32: '#F67C5F', 64: '#F65E3B', 128: '#EDCF72', 256: '#EDCC61', 512: '#EDC850', 1024: '#EDC53F', 2048: '#EDC22E' };
       function paint() {
-        chip.textContent = KP.t('h2_chip', { s: score, t: cfg.target });
+        chip.textContent = KP.t('h2_chip', { s: score });
         for (var i = 0; i < grid.length; i++) {
           var v = grid[i];
           cells[i].textContent = v ? String(v) : '';
           cells[i].style.background = v ? (PALETTE[v] || '#3C3A32') : '#DCEAE4';
           cells[i].style.color = v && v >= 8 ? '#FFF9E9' : '#123329';
         }
-        KP.logic.hex2048.live = { grid: grid.slice(), score: score, over: over };
+        KP.logic.hex2048.live = { grid: grid.slice(), score: score, moves: moves, over: over };
       }
       function move(d) {
         if (over) return;
         var moved = slide(grid, d, function (add) { score += add; });
         if (!moved) { KP.v6.sfx('click'); return; }
+        moves++;
         spawn();
         KP.v6.sfx('tile');
         if (grid.some(function (v) { return v >= cfg.target; })) {
-          over = true; status.textContent = KP.t('h2_win');
-          KP.v6.win(holder, ctx, { title: KP.t('h2_win'), subKey: 'h2_winSub', vars: { t: cfg.target, s: score }, speak: KP.t('h2_win') });
+          over = true; status.textContent = KP.t('h2_win', { t: cfg.target });
+          KP.v6.win(holder, ctx, { title: KP.t('h2_win', { t: cfg.target }), subKey: 'h2_winSub', vars: { s: score, m: moves }, speak: KP.t('h2_win', { t: cfg.target }) });
         } else if (!canMove(grid)) {
           over = true; status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'h2_loseSub', vars: { s: score } });
@@ -108,9 +109,10 @@
       }
       function hint() {
         if (over) return;
+        moves++;
         spawn(cfg.target); KP.v6.sfx('gogo'); paint();
-        over = true; status.textContent = KP.t('h2_win');
-        KP.v6.win(holder, ctx, { title: KP.t('h2_win'), subKey: 'h2_winSub', vars: { t: cfg.target, s: score }, speak: KP.t('h2_win') });
+        over = true; status.textContent = KP.t('h2_win', { t: cfg.target });
+        KP.v6.win(holder, ctx, { title: KP.t('h2_win', { t: cfg.target }), subKey: 'h2_winSub', vars: { s: score, m: moves }, speak: KP.t('h2_win', { t: cfg.target }) });
       }
       paint();
     }

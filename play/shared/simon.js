@@ -45,7 +45,7 @@
         timers.push(setTimeout(function () { if (over) return; phase = 'input'; status.textContent = KP.t('sm_input'); paint(); }, t + 120));
       }
       function paint() {
-        chip.textContent = KP.t('sm_chip', { p: pos, n: cfg.len });
+        chip.textContent = KP.t('sm_chip', { r: ctx.stage + 1, n: STAGES.length, l: cfg.len });
         KP.logic.simon.live = { phase: phase, pos: pos, len: cfg.len, seq: seq.slice(), over: over };
       }
       function tap(ix) {
@@ -55,7 +55,7 @@
           pos++;
           if (pos >= seq.length) {
             over = true; status.textContent = KP.t('sm_win');
-            KP.v6.win(holder, ctx, { title: KP.t('sm_win'), subKey: 'sm_winSub', vars: { n: cfg.len }, speak: KP.t('sm_win') });
+            KP.v6.win(holder, ctx, { title: KP.t('sm_win'), subKey: 'sm_winSub', vars: { l: cfg.len }, speak: KP.t('sm_win') });
             paint(); return;
           }
           paint();

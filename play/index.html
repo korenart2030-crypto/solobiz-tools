@@ -11,12 +11,12 @@
 <style>
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","PingFang TC","Segoe UI",Roboto,sans-serif;
-  background:radial-gradient(120% 130% at 0% 0%,#23A88A,#0E6B57 62%);color:#FFF9E9;text-align:center;padding:24px 16px;box-sizing:border-box}
+  background:linear-gradient(165deg,#12303B 0%,#102E30 52%,#0F3B35 100%);color:#F5EFE0;text-align:center;padding:24px 16px;box-sizing:border-box}
 h1{font-size:clamp(26px,7vw,40px);margin:0;font-weight:900;letter-spacing:-.02em}
-p{margin:0;color:#D6E4DD;font-size:14px}
+p{margin:0;color:#C6D2CC;font-size:14px}
 .langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}
 .langs a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border-radius:999px;
-  background:#FFF9E9;color:#0B4A3B;font-weight:900;text-decoration:none;font-size:15px;border:2px solid #FFE29A}
+  background:rgba(255,255,255,.06);color:#F3E7C6;font-weight:800;text-decoration:none;font-size:15px;border:1px solid rgba(215,181,110,.65)}
 .langs a:hover{filter:brightness(1.06)}
 </style>
 <script>
@@ -29,7 +29,8 @@ p{margin:0;color:#D6E4DD;font-size:14px}
   if(p){t=p;src='url';}
   else{
     var s='';try{s=localStorage.getItem('knplay_lang_v1')||'';}catch(e){}
-    if(V[s]){t=s;src='stored';}
+    var isApp=(gp('app')==='store');
+    if(V[s]&&!isApp){t=s;src='stored';}
     else{
       var ls=[];try{if(navigator.languages)ls=Array.prototype.slice.call(navigator.languages);}catch(e){}try{if(navigator.language)ls.push(navigator.language);}catch(e){}
       for(var i=0;i<ls.length;i++){var x=String(ls[i]||'').toLowerCase().replace('_','-');

@@ -9,6 +9,19 @@
   if (!KP) return;
   var API = (window.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api').replace(/\/+$/, '');
   var LIMIT = 3;
+  /* 앱 모드(?app=store) 현지화: 현재 언어(KP.lang)로 쓰인 리뷰만 보여 준다 (타국어 혼용 0%) */
+  function appMode() { try { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); } catch (e) { return false; } }
+  function langMatch(r) {
+    var l = String((r && r.lang) || '').toLowerCase();
+    var k = String(KP.lang || 'ko').toLowerCase();
+    if (!l) return false;
+    return l === k || l.indexOf(k) === 0 || (k === 'zh' && l.indexOf('zh') === 0);
+  }
+  function localSummary(list) {
+    if (!list.length) return { average_rating: 0, review_count: 0 };
+    var s = 0; for (var i = 0; i < list.length; i++) s += Number(list[i].rating) || 0;
+    return { average_rating: Math.round((s / list.length) * 10) / 10, review_count: list.length };
+  }
   var cur = { slug: '', box: null, list: [], summary: { average_rating: 0, review_count: 0 }, offset: 0, hasMore: false, rating: 0, loading: false, submitting: false };
 
   function safeHtml(s) { return String(s == null ? '' : s).replace(/</g, '&lt;'); }
@@ -78,8 +91,9 @@
             box.setAttribute('data-rv-state', 'ready');
             msg.className = 'rvbox__msg rvbox__msg--ok';
             msg.textContent = j.message || KP.t('rvThanks');
-            if (j.review) { cur.list.unshift(j.review); cur.offset = cur.list.length; paintList(); }
-            if (j.summary) { cur.summary = { average_rating: Number(j.summary.average_rating) || 0, review_count: Number(j.summary.review_count) || 0 }; }
+            if (j.review) { if (!appMode() || langMatch(j.review)) cur.list.unshift(j.review); cur.offset = cur.list.length; paintList(); }
+            if (appMode()) { cur.summary = localSummary(cur.list); }
+            else if (j.summary) { cur.summary = { average_rating: Number(j.summary.average_rating) || 0, review_count: Number(j.summary.review_count) || 0 }; }
             paintSummary();
             ta.value = ''; nick.value = ''; cur.rating = 0; paintStars();
             if (KP.track) KP.track('review_submit', { slug: slug, rating: ratingSent });
@@ -144,10 +158,16 @@
           if (!res.ok || !res.json || res.json.ok !== true) { offline(); return; }
           box.setAttribute('data-rv-state', 'ready');
           var items = res.json.reviews || [];
+          if (appMode()) items = items.filter(langMatch);
           cur.list = reset ? items.slice() : cur.list.concat(items);
           cur.offset = cur.list.length;
-          cur.summary = { average_rating: Number(res.json.average_rating) || 0, review_count: Number(res.json.review_count) || 0 };
-          cur.hasMore = !!res.json.has_more;
+          if (appMode()) {
+            cur.summary = localSummary(cur.list);
+            cur.hasMore = false;
+          } else {
+            cur.summary = { average_rating: Number(res.json.average_rating) || 0, review_count: Number(res.json.review_count) || 0 };
+            cur.hasMore = !!res.json.has_more;
+          }
           paintSummary(); paintList();
           more.hidden = !cur.hasMore;
         })

@@ -42,7 +42,7 @@
       ctx.onCleanup(function () { over = true; });
 
       function paint() {
-        chip.textContent = KP.t('bw_chip', { f: frame + 1, n: cfg.frames, m: me, a: ai });
+        chip.textContent = KP.t('bw_chip', { f: Math.min(frame + 1, cfg.frames), n: cfg.frames, s: me });
         pinsBox.textContent = '🎳 ' + '📍'.repeat(0) + ' ' + pinsStr();
         var ab = aimRow.children, sb = spinRow.children, pb = powRow.children, i;
         for (i = 0; i < 3; i++) { ab[i].className = 'btn ' + (i === aim ? 'btn--primary' : 'btn--ghost'); sb[i].className = 'btn ' + (i === spin ? 'btn--primary' : 'btn--ghost'); }
@@ -69,8 +69,8 @@
       }
       function finish() {
         over = true;
-        if (me >= ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { me: me, ai: ai }, speak: KP.t('bw_win') }); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bw_loseSub', vars: { me: me, ai: ai } }); }
+        if (me >= ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { s: me, ai: ai }, speak: KP.t('bw_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bw_loseSub', vars: { s: me, ai: ai } }); }
       }
       paint();
     }

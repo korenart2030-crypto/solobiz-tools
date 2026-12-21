@@ -56,7 +56,7 @@
       function paint() {
         var left = 0;
         for (var i = 0; i < W * H; i++) { var v = grid[i]; cells[i].style.background = v >= 0 ? HEX[v] : 'transparent'; if (v >= 0) left++; }
-        chip.textContent = KP.t('bb_chip', { s: score, n: shots, l: left });
+        chip.textContent = KP.t('bb_chip', { n: left });
         nextChip.textContent = KP.t('bb_next') + ' ' + KP.t(CH[curColor]) + ' ●';
         nextChip.style.color = HEX[curColor];
         KP.logic.bubbles.live = { shots: shots, score: score, left: left, color: curColor, over: over };
@@ -75,12 +75,12 @@
         var left = paint();
         if (left === 0) {
           over = true; status.textContent = KP.t('bb_win');
-          KP.v6.win(holder, ctx, { title: KP.t('bb_win'), subKey: 'bb_winSub', vars: { s: score }, speak: KP.t('bb_win') });
+          KP.v6.win(holder, ctx, { title: KP.t('bb_win'), subKey: 'bb_winSub', speak: KP.t('bb_win') });
           return;
         }
         if (shots <= 0) {
           over = true; status.textContent = KP.t('v6_loseTitle');
-          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bb_loseSub', vars: { l: left, s: score } });
+          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bb_loseSub', vars: { n: left } });
         }
       }
       function hint() {
@@ -93,7 +93,7 @@
         score += bn * 10; KP.v6.sfx('gogo'); var left = paint();
         if (left === 0) {
           over = true; status.textContent = KP.t('bb_win');
-          KP.v6.win(holder, ctx, { title: KP.t('bb_win'), subKey: 'bb_winSub', vars: { s: score }, speak: KP.t('bb_win') });
+          KP.v6.win(holder, ctx, { title: KP.t('bb_win'), subKey: 'bb_winSub', speak: KP.t('bb_win') });
         }
       }
       paint();

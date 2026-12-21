@@ -70,7 +70,7 @@
       function erase() { if (over) return; if (entry.length) { entry.pop(); if (KP.sfx) KP.sfx.play('paper'); } paint(); }
       function submit() {
         if (over) return;
-        if (entry.length < L) { ctx.toast(KP.t('bl_need')); if (KP.sfx) KP.sfx.play('bad'); return; }
+        if (entry.length < L) { ctx.toast(KP.t('bl_need', { n: L })); if (KP.sfx) KP.sfx.play('bad'); return; }
         var g = entry.slice(), j = judge(sec, g);
         tries--;
         var resTxt = j.s === L ? KP.t('bl_win') : (j.out ? KP.t('bl_out') : KP.t('bl_sb', { s: j.s, b: j.b }));
