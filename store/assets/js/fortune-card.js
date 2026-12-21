@@ -100,8 +100,14 @@
     if (first) {
       setTimeout(function () {
         try {
-          var hdr = document.querySelector('header.top, header.topbar, header');
-          var hh = hdr ? Math.round(hdr.getBoundingClientRect().height) : 80;
+          /* 헤더와 그 아래 고정(sticky) 진행 바까지 합친 아랫단을 구한다 */
+          var bars = document.querySelectorAll('header.top, header.topbar, header, .mz-progress');
+          var hh = 0;
+          for (var bi = 0; bi < bars.length; bi++) {
+            var br = bars[bi].getBoundingClientRect();
+            if (br.height > 0 && br.width > 0 && br.top < window.innerHeight && br.bottom > hh) hh = Math.round(br.bottom);
+          }
+          if (!hh) hh = 80;
           var r = first.getBoundingClientRect();
           /* 첫 컷 근처(맨 위)에서 시작해 카드가 헤더 위로 살짝 밀린 경우에만 보정 — 깊이 읽던 위치는 건드리지 않는다 */
           if (r.top < hh && r.bottom > -(r.height + hh + 40)) {
