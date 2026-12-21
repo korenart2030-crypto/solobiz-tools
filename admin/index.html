@@ -277,6 +277,52 @@ table.src-tbl a:hover{text-decoration:underline}
   details.drill>summary{padding:12px 13px;font-size:14px}
   .drill__body{padding:0 12px 4px}
 }
+
+/* ══ 2026-12-22 추가: 🔗 사이트별 링크 디렉토리 ══ */
+.lk-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.lk-search{flex:1 1 240px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;background:#FDFCF8;color:var(--ink);outline:none}
+.lk-search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,103,.14)}
+.lk-copyall{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:38px}
+.lk-copyall:hover{background:var(--soft);border-color:var(--teal)}
+.lk-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.lk-jump button{border:1px solid #DCD5C4;background:#F7F4EC;color:var(--ink2);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.lk-jump button:hover{background:#EFEADD;border-color:var(--teal)}
+.lk-jump button b{color:var(--teal);margin-left:4px}
+.lk-count{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 10px}
+.lk-sec{margin:0 0 22px;scroll-margin-top:12px}
+.lk-sec:last-child{margin-bottom:0}
+.lk-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15.5px;font-weight:900;color:var(--navy);margin:0 0 3px;padding:14px 0 0;border-top:2px solid #E9E3D5;line-height:1.35}
+.lk-sec:first-child .lk-sec-h{border-top:none;padding-top:0}
+.lk-sec-h small{font-size:12px;font-weight:600;color:var(--muted);word-break:keep-all}
+.lk-sec-h .cnt{font-size:11px;font-weight:800;color:#5B5548;background:#EFEADD;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.lk-grp-h{font-size:12.5px;font-weight:900;color:var(--teal);margin:12px 0 6px;letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+.lk-grp-h i{display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--gold)}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.lk-card{border:1px solid var(--line);border-radius:13px;padding:11px 12px 10px;background:#FDFCF8;min-width:0;display:flex;flex-direction:column;gap:5px}
+.lk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.lk-name{font-size:13.5px;font-weight:900;color:var(--navy);line-height:1.38;word-break:keep-all;min-width:0;overflow-wrap:anywhere}
+.lk-badge{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;border:1px solid transparent;line-height:1.5}
+.lk-badge.ok{background:#DCFCE7;color:#166534;border-color:#86EFAC}
+.lk-badge.wait{background:#FEF3C7;color:#92400E;border-color:#FCD34D}
+.lk-badge.draft{background:#EEF2F8;color:#475569;border-color:#CBD5E1}
+.lk-meta{font-size:11.5px;color:var(--muted);font-weight:800;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;line-height:1.45}
+.lk-urlrow{display:flex;align-items:stretch;gap:6px;min-width:0}
+.lk-url{flex:1 1 auto;min-width:0;display:block;text-decoration:none;color:var(--blue);font-size:12px;font-weight:700;line-height:1.4;background:#fff;border:1px solid #E5DFD0;border-radius:9px;padding:8px 9px;word-break:break-all;overflow-wrap:anywhere}
+.lk-url:hover{border-color:var(--teal);text-decoration:underline}
+.lk-copy{flex:0 0 auto;border:1px solid #DCD5C4;background:#fff;color:var(--ink2);border-radius:9px;padding:0 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;min-height:36px}
+.lk-copy:hover{background:var(--soft);border-color:var(--teal)}
+.lk-copy.done{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.lk-note{font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.lk-empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.lk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#FFF8E7;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(12,38,54,.3);z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+.lk-toast.show{opacity:1}
+@media (max-width:560px){
+  .lk-grid{grid-template-columns:minmax(0,1fr)}
+  .lk-top{gap:6px}
+  .lk-search{flex:1 1 100%}
+  .lk-copyall{flex:1 1 auto}
+  .lk-sec-h{font-size:14.5px}
+}
 </style>
 <meta name="keywords" content="코렌아트 프레스, KORENART PRESS, 게임오케이, GAMEOK, 무료 전자책, 무료 수험서, 무료 웹툰, 무료 웹게임, 무료 사주, 무료 운세, 사주팔자, 자격증, 공무원, 전기기사, 공인중개사, 요양보호사, 고스톱, 사주, 타로, 웹툰, korenart.kr">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "코렌아트 프레스", "alternateName": ["코렌아트 프레스", "KORENART PRESS", "게임오케이", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/favicon.svg", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "코렌아트 프레스(KORENART PRESS) · 게임오케이(GAMEOK) — 무료 전자책 · 수험서 · 웹툰 · 무료 웹게임 · 사주/운세 종합 아카이브. 부제: 평생놀이터."}</script>
@@ -334,6 +380,7 @@ table.src-tbl a:hover{text-decoration:underline}
       <button type="button" class="dash-tab on" data-view="traffic" role="tab" aria-selected="true">📊 트래픽·퍼널</button>
       <button type="button" class="dash-tab" data-view="revenue" role="tab" aria-selected="false">💰 수익 통합</button>
       <button type="button" class="dash-tab" data-view="sources" role="tab" aria-selected="false">🧾 내 수익원·정산 총괄표</button>
+      <button type="button" class="dash-tab" data-view="links" role="tab" aria-selected="false">🔗 사이트별 링크</button>
     </nav>
 
     <!-- ① 트래픽·퍼널 -->
@@ -428,6 +475,21 @@ table.src-tbl a:hover{text-decoration:underline}
       </section>
     </div>
 
+    <!-- ④ 사이트별 링크 -->
+    <div class="dash-view" id="view-links" data-view="links" hidden>
+      <section class="panel">
+        <h2>🔗 사이트별 링크 <small>지금까지 가입·등록·배포한 모든 외부 채널 · 자사 서비스 · 클릭하면 새 탭에서 열림</small></h2>
+        <p class="hint">스마트스토어·해외 서점·웹게임 포털·유튜브 4개국·SNS·광고·제휴·검색엔진까지 한곳에 모았습니다. 주소를 누르면 새 탭에서 책·글·게임이 실제로 열리는지 바로 확인할 수 있고, <b>📋 복사</b>로 주소를 복사할 수 있습니다. (2026-12-22 기준 · 비밀번호·계정 정보는 표기하지 않음)</p>
+        <div class="lk-top">
+          <input id="lkSearch" class="lk-search" type="search" autocomplete="off" placeholder="🔎 이름 · 국가 · 주소 검색 (예: 스마트스토어, youtube, payhip, 타로)" aria-label="사이트별 링크 검색">
+          <button type="button" class="lk-copyall" id="lkCopyAll">📋 보이는 주소 전체 복사</button>
+        </div>
+        <div class="lk-jump" id="lkJump" aria-label="카테고리 바로가기"></div>
+        <div class="lk-count" id="lkCount" role="status"></div>
+        <div id="linkDir"></div>
+      </section>
+    </div>
+
     <div class="foot" id="foot"></div>
   </div>
 </main>
@@ -509,6 +571,7 @@ table.src-tbl a:hover{text-decoration:underline}
     $("who").textContent = state.email || "korenart2030@gmail.com";
     applyView();
     renderSources();     /* 로그인 후에만 수익원·정산 총괄표를 렌더링 */
+    renderLinkDir();     /* 로그인 후 사이트별 링크 갱신 */
   }
   function logoutLocal(msg) {
     state.token = ""; state.email = "";
@@ -1032,9 +1095,140 @@ table.src-tbl a:hover{text-decoration:underline}
     box.innerHTML = html;
   }
 
+
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-22 — 🔗 사이트별 링크 (정적 디렉토리 · D1 조회 없음)
+     ══════════════════════════════════════════════════════════════ */
+  var LINK_DIR = [{"id": "own", "title": "🏠 자사 메인 · 무료 도구", "note": "korenart.kr · gameok.net · 7개국(한국·영어·일본·대만·독일·프랑스·스페인)", "groups": [{"title": "자사 메인 · 웹스토어", "items": [{"n": "korenart.kr 메인", "m": "🌐 전체 · 한국어", "s": "운영중", "t": "ok", "u": "https://korenart.kr/", "d": "브랜드 허브 · 웹스토어·무료 도구로 연결"}, {"n": "KORENART PRESS 웹스토어 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://korenart.kr/store/ko/", "d": "313종 · 정식 교재 100화면 · 무료 보기(광고 있음)"}, {"n": "KORENART PRESS 웹스토어 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://korenart.kr/store/en/", "d": "4개국 상점 · Payhip EN 링크"}, {"n": "KORENART PRESS 웹스토어 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://korenart.kr/store/ja/", "d": "4개국 상점"}, {"n": "KORENART PRESS 웹스토어 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://korenart.kr/store/zh/", "d": "4개국 상점"}]}, {"title": "GAMEOK 무료 게임 놀이터 (7개국)", "items": [{"n": "GAMEOK 놀이터 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://gameok.net/ko/", "d": "무료 웹게임 100종+ · 가입 0"}, {"n": "GAMEOK 놀이터 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://gameok.net/en/", "d": "100+ free browser games"}, {"n": "GAMEOK 놀이터 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://gameok.net/ja/", "d": "無料ブラウザゲーム 100種+"}, {"n": "GAMEOK 놀이터 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://gameok.net/zh/", "d": "免費網頁遊戲 100+"}, {"n": "GAMEOK 놀이터 (Deutsch)", "m": "🇩🇪 Deutsch", "s": "운영중", "t": "ok", "u": "https://gameok.net/de/", "d": "Kostenlose Spiele & Rätsel"}, {"n": "GAMEOK 놀이터 (Français)", "m": "🇫🇷 Français", "s": "운영중", "t": "ok", "u": "https://gameok.net/fr/", "d": "Jeux et casse-tête gratuits"}, {"n": "GAMEOK 놀이터 (Español)", "m": "🇪🇸 Español", "s": "운영중", "t": "ok", "u": "https://gameok.net/es/", "d": "Juegos y acertijos gratis"}, {"n": "korenart.kr/play/ 미러", "m": "🌐 7개국 미러 (KO·EN·JA·ZH·DE·FR·ES)", "s": "운영중", "t": "ok", "u": "https://korenart.kr/play/", "d": "gameok.net과 같은 놀이터 · /play/{ko,en,ja,zh,de,fr,es}/"}]}, {"title": "무료 사주 · 운세 (4개국)", "items": [{"n": "무료 사주 · 운세 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://gameok.net/fortune/ko/", "d": "사주팔자 · 오늘의 운세"}, {"n": "무료 사주 · 운세 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://gameok.net/fortune/en/", "d": "Saju fortune"}, {"n": "무료 사주 · 운세 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://gameok.net/fortune/ja/", "d": "無料占い"}, {"n": "무료 사주 · 운세 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://gameok.net/fortune/zh/", "d": "免費算命"}]}, {"title": "타로 · 꿈해몽 (7개국)", "items": [{"n": "타로 · 꿈해몽 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/ko/", "d": "달빛 타로 3장 · 꿈해몽 사전"}, {"n": "타로 · 꿈해몽 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/en/", "d": "Starlight Tarot · free 3-card"}, {"n": "타로 · 꿈해몽 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/ja/", "d": "星読みタロット"}, {"n": "타로 · 꿈해몽 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/zh/", "d": "星光塔羅"}, {"n": "타로 · 꿈해몽 (Deutsch)", "m": "🇩🇪 Deutsch", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/de/", "d": "Mondlicht-Tarot"}, {"n": "타로 · 꿈해몽 (Français)", "m": "🇫🇷 Français", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/fr/", "d": "Tarot Clair de Lune"}, {"n": "타로 · 꿈해몽 (Español)", "m": "🇪🇸 Español", "s": "운영중", "t": "ok", "u": "https://gameok.net/tarot/es/", "d": "Tarot Luz de Luna"}]}, {"title": "1분 두뇌 나이 테스트 (7개국)", "items": [{"n": "1분 두뇌 나이 테스트 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/ko/", "d": "기억력·반응속도·계산"}, {"n": "1분 두뇌 나이 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/en/", "d": "Memory · reaction · focus"}, {"n": "1분 두뇌 나이 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/ja/", "d": "記憶力・反応"}, {"n": "1분 두뇌 나이 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/zh/", "d": "記憶力·反應"}, {"n": "1분 두뇌 나이 (Deutsch)", "m": "🇩🇪 Deutsch", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/de/", "d": "Gedächtnis · Reaktion"}, {"n": "1분 두뇌 나이 (Français)", "m": "🇫🇷 Français", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/fr/", "d": "mémoire · réflexes"}, {"n": "1분 두뇌 나이 (Español)", "m": "🇪🇸 Español", "s": "운영중", "t": "ok", "u": "https://gameok.net/brain/es/", "d": "memoria · reacción"}]}, {"title": "30초 숨은 지원금 자가진단 (7개국)", "items": [{"n": "30초 숨은 지원금 진단 (한국어)", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/ko/", "d": "개인정보 입력 0"}, {"n": "30초 숨은 지원금 진단 (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/en/", "d": "no personal info"}, {"n": "30초 숨은 지원금 진단 (日本語)", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/ja/", "d": "個人情報入力0"}, {"n": "30초 숨은 지원금 진단 (繁體中文)", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/zh/", "d": "免填個資"}, {"n": "30초 숨은 지원금 진단 (Deutsch)", "m": "🇩🇪 Deutsch", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/de/", "d": "ohne persönliche Daten"}, {"n": "30초 숨은 지원금 진단 (Français)", "m": "🇫🇷 Français", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/fr/", "d": "sans données personnelles"}, {"n": "30초 숨은 지원금 진단 (Español)", "m": "🇪🇸 Español", "s": "운영중", "t": "ok", "u": "https://gameok.net/benefit/es/", "d": "sin datos personales"}]}]}, {"id": "kr", "title": "🇰🇷 국내 전자책 · 실물책 · 상품 판매처", "note": "스마트스토어 · 크몽 · 리틀리 · 그로블 · 유페이퍼 · 부크크 · 교보문고 등", "groups": [{"title": "국내 판매처", "items": [{"n": "네이버 스마트스토어 KORENART PRESS", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://smartstore.naver.com/korenart2030", "d": "16종 판매중(12-22) · 커머스 korenart2030"}, {"n": "크몽 KMONG @코렌아트", "m": "🇰🇷 한국", "s": "심사중", "t": "wait", "u": "https://kmong.com/@코렌아트", "d": "23/100 승인 전 · 사업자 인증 심사 중"}, {"n": "리틀리 Littly solobiztools", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://litt.ly/solobiztools", "d": "144건 · 사업자 전환은 본인인증 대기"}, {"n": "그로블 Groble 구독 상품 CF3bEY", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://www.groble.im/products/CF3bEY", "d": "KO 무광고 월 구독 · 판매자 인증 보완 대기"}, {"n": "유페이퍼 Upaper solobiztools", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://solobiztools.upaper.kr/", "d": "29권+ · 사업자 전환 완료"}, {"n": "부크크 BOOKK 739430", "m": "🇰🇷 한국", "s": "심사중", "t": "wait", "u": "https://bookk.co.kr/book/739430", "d": "POD 260쪽 심사 중(739430)"}, {"n": "교보문고 바로출판 파트너", "m": "🇰🇷 한국", "s": "준비중", "t": "wait", "u": "https://partner.kyobobook.co.kr/", "d": "95% 입력 · 제출 전 3건 필요"}, {"n": "마플샵 MarppleShop", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://marpple.shop/kr/solobiztools", "d": "111종+ · 사업자 전환 완료"}, {"n": "래피드 Latpeed", "m": "🇰🇷 한국", "s": "심사중", "t": "wait", "u": "https://latpeed.com/", "d": "KORENART PRESS Free 플랜 · 정산 계좌 심사 요청"}]}]}, {"id": "global", "title": "🌍 해외 전자책 · 실물책 · 디지털 판매처", "note": "Amazon KDP · Lulu · Gumroad · Payhip · BOOTH · Creem · Polar 등 글로벌 채널", "groups": [{"title": "해외 판매처", "items": [{"n": "Amazon KDP", "m": "🇺🇸 미국 · 글로벌 (EN·JA)", "s": "운영중", "t": "ok", "u": "https://kdp.amazon.com/en_US/bookshelf", "d": "전자책 2권 Live · 페이퍼백 영어 CJ9T3ANKQ80·일본어 Published"}, {"n": "Lulu", "m": "🇹🇼 대만 · 홍콩 (繁體中文)", "s": "운영중", "t": "ok", "u": "https://www.lulu.com/account/projects", "d": "실물 종이책 4종 $18.99 · 310dpi · General Access"}, {"n": "Gumroad", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://korenart.gumroad.com/", "d": "eBook 23종"}, {"n": "Payhip", "m": "🇺🇸 EN", "s": "운영중", "t": "ok", "u": "https://payhip.com/KorenartTools", "d": "Active 137종 · EN #partner 링크"}, {"n": "Ko-fi", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://ko-fi.com/solobiztools", "d": "85종"}, {"n": "Buy Me a Coffee", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://buymeacoffee.com/solobiztools", "d": "83종"}, {"n": "BOOTH", "m": "🇯🇵 일본 (日本語)", "s": "운영중", "t": "ok", "u": "https://solobiztools.booth.pm/", "d": "일본어 전용 100/100종"}, {"n": "DLsite", "m": "🇯🇵 일본 (日本語)", "s": "대기", "t": "wait", "u": "https://www.dlsite.com/circle/", "d": "계정 RP01091586 · 지급정보 등록 · viviON 약관 재동의 화면 없음"}, {"n": "itch.io", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://korenart-tools.itch.io/", "d": "20/20 한도 · 게임·툴킷"}, {"n": "Creem", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://www.creem.io/stores/solobiz-tools", "d": "무광고 구독 $2.99 · 94종 라이브"}, {"n": "Polar", "m": "🌐 글로벌 (EN·JA·ZH)", "s": "운영중", "t": "ok", "u": "https://polar.sh/dashboard/solobiz-tools/products", "d": "무광고 구독 $2.99 / ¥390 · Localized Checkout"}, {"n": "Lemon Squeezy", "m": "🌐 글로벌 (EN)", "s": "미가입", "t": "draft", "u": "https://www.lemonsqueezy.com/", "d": "미가입 · Creem·Polar로 대체"}, {"n": "Bubok", "m": "🇪🇸 스페인", "s": "심사중", "t": "wait", "u": "https://www.bubok.es/", "d": "세금 서류 제출(Pendiente de validar) · PayPal 정산"}, {"n": "Tolino media", "m": "🇩🇪 독일", "s": "가입완료", "t": "ok", "u": "https://portal.tolino-media.de/", "d": "가입·주소·계좌 저장 완료 · 책 업로드 전"}, {"n": "XinXii", "m": "🇩🇪 독일 · 유럽", "s": "가입완료", "t": "ok", "u": "https://www.xinxii.com/", "d": "가입·주소 저장 · PayPal 정산 설정 화면 확인 중"}, {"n": "Blurb", "m": "🇺🇸 미국", "s": "가입완료", "t": "ok", "u": "https://www.blurb.com/", "d": "가입·정산(PayPal) 완료 · 책 업로드 전"}, {"n": "Google Play 도서", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://play.google.com/books/publish/a/3254651523890447573", "d": "도서 106권 · 계정 정책 검토 중"}, {"n": "Kobo Writing Life", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://writinglife.kobo.com/v2/dashboard", "d": "71권 · Account under review"}, {"n": "Whop", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://whop.com/solobiz-tools/", "d": "97종"}, {"n": "Pocketsflow", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://solobiztools.pocketsflow.com/", "d": "116종"}, {"n": "Patreon", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://www.patreon.com/solobiztools", "d": "115종"}, {"n": "Draft2Digital", "m": "🌐 글로벌 (EN)", "s": "운영중", "t": "ok", "u": "https://draft2digital.com/account/status/", "d": "5권 추가 Published · PayPal 경유"}, {"n": "StreetLib", "m": "🌐 글로벌", "s": "대기", "t": "wait", "u": "https://www.streetlib.com/", "d": "계정·이메일 인증 완료 · 발행은 €299 결제 필요(보류)"}, {"n": "Readmoo", "m": "🇹🇼 대만", "s": "가입완료", "t": "ok", "u": "https://readmoo.com/", "d": "가입"}, {"n": "Pubu 電子書城", "m": "🇹🇼 대만", "s": "대기", "t": "wait", "u": "https://www.pubu.com.tw/", "d": "가입 · SMS 인증 회신 대기"}]}]}, {"id": "games", "title": "🎮 웹게임 포털 · 앱스토어", "note": "Google Play · 게임사스 · PLiCy · Newgrounds · GameJolt · Kongregate · Y8 · CrazyGames", "groups": [{"title": "웹게임 포털 · 앱스토어", "items": [{"n": "Google Play Console GAMEOK", "m": "🌐 글로벌 177개국", "s": "심사중", "t": "wait", "u": "https://play.google.com/console", "d": "GAMEOK 전체이용가 프로덕션 심사 제출(12-21 22:04)"}, {"n": "게임사스 game.saaskr.com", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://game.saaskr.com/", "d": "5종(장기·바둑·윷놀이·오목·스도쿠)"}, {"n": "PLiCy", "m": "🇯🇵 일본", "s": "운영중", "t": "ok", "u": "https://plicy.net/GamePlay/244862", "d": "6종: 244862·244866·244867·244870~244872"}, {"n": "Newgrounds", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://www.newgrounds.com/portal/view/1069345", "d": "2종 공개(1069345·1069347) · 1종 예약(12-22 14:12)"}, {"n": "GameJolt @korenartpress", "m": "🌐 English", "s": "운영중", "t": "ok", "u": "https://gamejolt.com/@korenartpress", "d": "3종 공개(체스·솔리테어·스도쿠)"}, {"n": "Kongregate KorenartPress", "m": "🌐 English", "s": "심사중", "t": "wait", "u": "https://www.kongregate.com/accounts/KorenartPress", "d": "개발자 신청 접수 · 리뷰 연초 재개"}, {"n": "gratis-spielen.ch (DACH)", "m": "🇩🇪 Deutsch", "s": "심사중", "t": "wait", "u": "https://gratis-spielen.ch/entwickler", "d": "독일어 스도쿠 제출 · 5영업일 회신"}, {"n": "Y8 스튜디오", "m": "🌐 English", "s": "초안", "t": "draft", "u": "https://developer.y8.com/games/chess_vs_ai/edit", "d": "3종 초안 · SDK 미통합"}, {"n": "CrazyGames", "m": "🌐 English", "s": "초안", "t": "draft", "u": "https://developer.crazygames.com/games/84d5f355-d9b1-4618-a4d1-6cf86b72c781", "d": "체스 초안 · 1/10 제출 재개"}, {"n": "GameDistribution", "m": "🌐 English", "s": "심사중", "t": "wait", "u": "https://www.gamedistribution.com/", "d": "제출(3~5영업일)"}]}]}, {"id": "sns", "title": "📱 SNS · 유입 허브 · 웹툰", "note": "유튜브 4개국 · Instagram · TikTok · X · Facebook · 티스토리 · Pinterest · WEBTOON · note", "groups": [{"title": "SNS · 유입 허브", "items": [{"n": "YouTube 한국어 @korenart2030", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://www.youtube.com/@korenart2030", "d": "구독 7 · 누적 2,905뷰(12-20)"}, {"n": "YouTube English @korenart_en", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://www.youtube.com/@korenart_en", "d": "누적 261뷰(12-20)"}, {"n": "YouTube 日本語 @korenart_jp", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://www.youtube.com/@korenart_jp", "d": "구독 1 · 누적 2,266뷰(12-20)"}, {"n": "YouTube 繁體中文 @korenart_zh", "m": "🇹🇼 繁體中文", "s": "운영중", "t": "ok", "u": "https://www.youtube.com/@korenart_zh", "d": "누적 113뷰(12-20)"}, {"n": "Instagram @korenartpres", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.instagram.com/korenartpres/"}, {"n": "TikTok @user9781445742367", "m": "🇰🇷 한국어", "s": "심사중", "t": "wait", "u": "https://www.tiktok.com/@user9781445742367", "d": "프로필 완료 · 비즈니스 인증 심사 중(승인 후 링크)"}, {"n": "X (Twitter) @saint5995", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://x.com/saint5995"}, {"n": "Facebook Korenart PRESS", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.facebook.com/profile.php?id=61597874936289"}, {"n": "티스토리 korenartpress", "m": "🇰🇷 한국어", "s": "운영중", "t": "ok", "u": "https://korenartpress.tistory.com/"}, {"n": "Pinterest korenart2030", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.pinterest.com/korenart2030/", "d": "10+ 핀"}, {"n": "note.com dear_elk7798", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://note.com/dear_elk7798", "d": "일본어 글 41편"}, {"n": "Product Hunt @korenartpress", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.producthunt.com/@korenartpress"}, {"n": "Reddit u/solobiz_tools", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.reddit.com/user/solobiz_tools/"}, {"n": "Bluesky @solobiztools", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://bsky.app/profile/solobiztools.bsky.social", "d": "34개"}, {"n": "LinkedIn junghwa-song-korenart", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.linkedin.com/in/junghwa-song-korenart/"}, {"n": "Medium @korenart2030", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://medium.com/@korenart2030"}, {"n": "Substack solobiztools", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://solobiztools.substack.com/"}, {"n": "Hashnode solobiztools", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://solobiztools.hashnode.dev/", "d": "KORENART PRESS"}, {"n": "Ameba blog solobiztools", "m": "🇯🇵 日本語", "s": "운영중", "t": "ok", "u": "https://ameblo.jp/solobiztools/"}, {"n": "웹툰 WEBTOON Canvas (English)", "m": "🇺🇸 English", "s": "운영중", "t": "ok", "u": "https://www.webtoons.com/en/canvas/divorced-at-midnight-the-hidden-heiresss-will/list?title_no=1197557", "d": "Divorced at Midnight Ep.1~2 공개 · title_no 1197557"}]}]}, {"id": "ads", "title": "📈 광고 · 제휴 · 정산 · 검색엔진", "note": "Search Console · AdSense · 쿠팡 · 링크프라이스 · Awin · CJ · Rakuten · ClickBank · Payoneer · PayPal", "groups": [{"title": "검색엔진 · 광고", "items": [{"n": "Google Search Console", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://search.google.com/search-console", "d": "korenart.kr·gameok.net 인증·사이트맵 완료"}, {"n": "Bing Webmaster Tools", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.bing.com/webmasters", "d": "양 사이트 인증·사이트맵 완료"}, {"n": "네이버 서치어드바이저", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://searchadvisor.naver.com/", "d": "korenart.kr 등록(폰) · gameok.net 메타태그"}, {"n": "다음 웹마스터 도구", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://webmaster.daum.net/", "d": "양 사이트 인증·사이트맵 완료"}, {"n": "Google AdSense", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://www.google.com/adsense/", "d": "pub-5399070090279363 · korenart.kr 승인 대기"}]}, {"title": "제휴 마케팅", "items": [{"n": "쿠팡 파트너스", "m": "🇰🇷 한국", "s": "가입완료", "t": "ok", "u": "https://partners.coupang.com/", "d": "AF2713959 · 정산정보 입력 대기"}, {"n": "링크프라이스 LinkPrice", "m": "🇰🇷 한국", "s": "운영중", "t": "ok", "u": "https://ac.linkprice.net/", "d": "korenart · 6개 머천트(육공사주 9.52% 포함)"}, {"n": "Awin Publisher 3195668", "m": "🇬🇧 유럽 · 글로벌", "s": "운영중", "t": "ok", "u": "https://www.awin.com/", "d": "승인 · 2FA 완료 · Payoneer 인증 대기"}, {"n": "CJ Affiliate CID 8162035", "m": "🇺🇸 미국 · 글로벌", "s": "운영중", "t": "ok", "u": "https://www.cj.com/", "d": "활성화 완료 · 프로퍼티 2개 Active"}, {"n": "Rakuten Advertising SID 4796109", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://publisher.rakutenadvertising.com/", "d": "가입 · 지급 수단 인증 완료"}, {"n": "Impact.com 8486394", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://app.impact.com/", "d": "심사 중"}, {"n": "ClickBank korenart", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.clickbank.com/", "d": "Payee Approved(12-22) · Combination(Seller+Affiliate)"}, {"n": "Digistore24 korenart203005da", "m": "🇩🇪 유럽", "s": "가입완료", "t": "ok", "u": "https://www.digistore24.com/", "d": "가입"}, {"n": "TradeDoubler 3516133", "m": "🇪🇺 유럽", "s": "가입완료", "t": "ok", "u": "https://www.tradedoubler.com/", "d": "가입"}, {"n": "Webgains", "m": "🇬🇧 유럽", "s": "가입완료", "t": "ok", "u": "https://www.webgains.com/", "d": "가입"}, {"n": "Mysticsense", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://www.mysticsense.com/", "d": "가입 심사 중"}, {"n": "Affiliates.One (대만)", "m": "🇹🇼 대만", "s": "가입완료", "t": "ok", "u": "https://pub.affiliates.one/zh-tw/affiliates", "d": "가입 완료"}, {"n": "FlexOffers", "m": "🇺🇸 미국", "s": "심사중", "t": "wait", "u": "https://www.flexoffers.com/", "d": "가입 완료 · 최대 5영업일 심사"}, {"n": "PartnerStack", "m": "🌐 글로벌", "s": "심사중", "t": "wait", "u": "https://dash.partnerstack.com/", "d": "신청"}, {"n": "Amazon Associates", "m": "🇺🇸🇯🇵🇬🇧🇩🇪🇫🇷🇪🇸", "s": "운영중", "t": "ok", "u": "https://affiliate-program.amazon.com/", "d": "US solobiztools-20 · JP korenart-22 · UK 21 · DE/FR/ES(12-22)"}]}, {"title": "정산 계좌", "items": [{"n": "Payoneer", "m": "🌐 USD", "s": "운영중", "t": "ok", "u": "https://www.payoneer.com/", "d": "korenart2030@gmail.com · USD 수취(Citibank ••33024)"}, {"n": "PayPal", "m": "🌐 글로벌", "s": "운영중", "t": "ok", "u": "https://www.paypal.com/", "d": "korenart2030@gmail.com · 소액 입금 2건 확인 대기(12-22~24)"}]}]}];
+  var linkState = { q: "" };
+
+  function linkTerms() {
+    var q = (linkState.q || "").trim().toLowerCase();
+    return q ? q.split(/\s+/) : [];
+  }
+  function linkMatch(it, terms) {
+    if (!terms.length) return true;
+    var hay = (it.n + " " + it.m + " " + it.s + " " + it.u + " " + (it.d || "")).toLowerCase();
+    for (var i = 0; i < terms.length; i++) { if (hay.indexOf(terms[i]) < 0) return false; }
+    return true;
+  }
+  function linkCardHtml(it) {
+    var shown = String(it.u || "").replace(/^https?:\/\//, "");
+    return '<div class="lk-card">' +
+      '<div class="lk-head"><div class="lk-name">' + esc(it.n) + '</div><span class="lk-badge ' + esc(it.t) + '">' + esc(it.s) + '</span></div>' +
+      '<div class="lk-meta"><span class="lk-flag">' + esc(it.m) + '</span></div>' +
+      '<div class="lk-urlrow">' +
+        '<a class="lk-url" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">' + esc(shown) + ' ↗</a>' +
+        '<button type="button" class="lk-copy" data-url="' + esc(it.u) + '" aria-label="주소 복사">📋 복사</button>' +
+      '</div>' +
+      (it.d ? '<div class="lk-note">' + esc(it.d) + '</div>' : '') +
+      '</div>';
+  }
+  function linkToast(msg) {
+    var t = document.getElementById("lkToast");
+    if (!t) { t = document.createElement("div"); t.id = "lkToast"; t.className = "lk-toast"; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(linkToast._t);
+    linkToast._t = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function copyText(txt, btn, labelOk) {
+    function done(ok) {
+      if (ok) linkToast(labelOk || "주소를 복사했습니다");
+      if (!btn) return;
+      var old = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", old);
+      btn.textContent = ok ? "✅ 복사됨" : "⚠️ 복사 실패";
+      btn.classList.toggle("done", ok);
+      clearTimeout(btn._ct);
+      btn._ct = setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1500);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta); done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+  }
+  function buildLinkJump() {
+    var j = $("lkJump"); if (!j) return;
+    j.innerHTML = LINK_DIR.map(function (cat) {
+      var cnt = 0;
+      (cat.groups || []).forEach(function (g) { cnt += (g.items || []).length; });
+      return '<button type="button" data-sec="' + esc(cat.id) + '">' + esc(cat.title) + '<b>' + cnt + '</b></button>';
+    }).join("");
+  }
+  function renderLinkDir() {
+    var box = $("linkDir"); if (!box) return;
+    var terms = linkTerms();
+    var totalAll = 0, totalShow = 0, html = "";
+    LINK_DIR.forEach(function (cat) {
+      var catHtml = "", catShown = 0;
+      (cat.groups || []).forEach(function (g) {
+        var itemsHtml = "", n = 0;
+        (g.items || []).forEach(function (it) {
+          totalAll++;
+          if (!linkMatch(it, terms)) return;
+          n++; catShown++; totalShow++;
+          itemsHtml += linkCardHtml(it);
+        });
+        if (n) catHtml += '<div class="lk-grp-h"><i></i>' + esc(g.title) + ' <span style="font-weight:700;color:var(--muted)">' + n + '</span></div><div class="lk-grid">' + itemsHtml + '</div>';
+      });
+      if (catShown) {
+        html += '<section class="lk-sec" id="lk-sec-' + esc(cat.id) + '">' +
+          '<h3 class="lk-sec-h">' + esc(cat.title) + ' <span class="cnt">' + catShown + '개</span>' + (cat.note ? '<small>' + esc(cat.note) + '</small>' : '') + '</h3>' +
+          catHtml + '</section>';
+      }
+    });
+    if (!totalShow) html = '<div class="lk-empty">🔍 “' + esc(linkState.q || "") + '” 에 맞는 사이트가 없습니다. 다른 검색어(예: youtube, 쿠팡, payhip, 타로)로 찾아보세요.</div>';
+    box.innerHTML = html;
+    var c = $("lkCount");
+    if (c) c.textContent = terms.length ? ("검색 결과 " + totalShow + "개 / 전체 " + totalAll + "개 링크") : ("전체 " + totalAll + "개 링크 · 카테고리 " + LINK_DIR.length + "개 · 2026-12-22 기준");
+    [].forEach.call(document.querySelectorAll("#lkJump button"), function (b) {
+      var sec = document.getElementById("lk-sec-" + b.getAttribute("data-sec"));
+      b.style.opacity = sec ? "1" : ".4";
+    });
+  }
+  (function () {
+    var s = $("lkSearch");
+    if (s) s.addEventListener("input", function (ev) { linkState.q = ev.target.value || ""; renderLinkDir(); });
+    var j = $("lkJump");
+    if (j) j.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-sec]") : null;
+      if (!b) return;
+      var sec = document.getElementById("lk-sec-" + b.getAttribute("data-sec"));
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var d = $("linkDir");
+    if (d) d.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".lk-copy") : null;
+      if (!b) return;
+      copyText(b.getAttribute("data-url") || "", b, "주소를 복사했습니다");
+    });
+    var ca = $("lkCopyAll");
+    if (ca) ca.addEventListener("click", function () {
+      var terms = linkTerms(), out = [], btn = this;
+      LINK_DIR.forEach(function (cat) {
+        (cat.groups || []).forEach(function (g) {
+          (g.items || []).forEach(function (it) { if (linkMatch(it, terms)) out.push(it.n + "\t" + it.u); });
+        });
+      });
+      if (!out.length) { linkToast("복사할 주소가 없습니다"); return; }
+      copyText(out.join("\n"), btn, out.length + "개 주소를 복사했습니다");
+    });
+  })();
+
   /* ── 시작 ── */
   renderRangeBar();
   applyView();
+  buildLinkJump();
+  renderLinkDir();
   if (state.token) {
     api("/api/admin/me").then(function (j) {
       state.email = j.email || state.email; showDash(); return loadStats();
