@@ -220,3 +220,145 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
   .hero--slim .hero__lede{font-size:14.4px}
   .hero--slim .stats li{font-size:13.4px;padding:5px 11px}
 }
+
+/* ── 2026-12-22 메인 상단 슬림화 — 390px 첫 화면에 분류 바 + 첫 책이 바로 올라오게 ──
+   · 긴 소개 문장(히어로 kicker·lede) 축약, 과도한 상하 여백 축소, 대표 3종은 모바일 3칸 썸네일로 압축
+   · 이메일 1+1 등록·구독 바·무료 열람권/GAMEOK 버튼·AD 추천 박스·분류 바는 그대로 유지 */
+.hero--slim{padding:10px 0 6px}
+.hero--slim .hero__title{font-size:clamp(20px,2.6vw,28px);line-height:1.2}
+.hero--slim .hero__lede{margin-top:4px;font-size:14px;line-height:1.45}
+.hero--slim .stats{margin-top:6px;gap:6px}
+.hero--slim .stats li{padding:2px 9px;font-size:12.5px;border-radius:9px}
+.hero--slim .stats b{font-size:15px;margin-right:4px}
+.hero--slim .hero__cta{margin-top:6px}
+.hero--slim .hero__cta .btn{padding:6px 12px;font-size:13px;min-height:32px}
+.freehub{padding:4px 0 0}
+.freehub__box{padding:5px 8px;gap:5px;border-width:1.5px;border-radius:12px}
+.freehub__badge{padding:2px 7px;letter-spacing:.02em}
+.freehub__links{gap:4px}
+.freehub__a{padding:5px 9px;flex:0 0 auto}
+.km-hero-form>.wrap{padding:6px 12px 5px}
+.kmhf{gap:4px}
+.kmhf__row{gap:5px}
+.kmhf__input{min-height:40px;padding:6px 10px;font-size:15px}
+.kmhf__btn{min-height:40px;padding:6px 12px;font-size:13px}
+.kmhf__note{font-size:12px;line-height:1.35;text-align:left}
+.top3--top{padding:8px 0 10px}
+.top3__h{margin:0;font-size:16px;gap:6px}
+.top3__h small{display:none}
+.top3__grid{gap:6px;margin-top:6px}
+.catalog{padding:4px 0 26px}
+.mbar{margin:6px 0 6px;gap:4px}
+.mbar .searchbox{padding:5px 12px}
+.mcount{font-size:12.5px}
+@media (max-width:720px){
+  .hero--slim{padding:8px 0 5px}
+  .hero--slim .hero__title{font-size:clamp(19px,5.4vw,24px)}
+  .hero--slim .hero__lede{font-size:14px}
+  .hero--slim .stats{margin-top:5px;gap:5px}
+  .hero--slim .stats li{padding:2px 8px}
+  .hero--slim .hero__cta{margin-top:5px}
+  .hero--slim .hero__cta .btn{padding:6px 11px;font-size:13px;min-height:32px}
+  .freehub{padding:4px 0 0}
+  .freehub__box{padding:5px 8px;gap:4px}
+  .freehub__links{gap:4px}
+  .freehub__a{padding:5px 8px;font-size:13.2px}
+  .km-hero-form>.wrap{padding:6px 12px 5px}
+  .kmhf__label{font-size:13.5px}
+  .kmhf__input{min-height:40px;padding:6px 10px;font-size:15px}
+  .kmhf__btn{min-height:40px;padding:6px 10px;font-size:13px}
+  .kmhf__note{font-size:12px;line-height:1.35;text-align:left}
+  .top3--top{padding:8px 0 10px}
+  .top3__h{font-size:15.5px}
+  .top3__h small{display:none}
+  .top3__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .top3__grid .pcard{flex-direction:column;gap:0}
+  .top3__grid .pcard__img{width:100%;flex:none}
+  .top3__grid .pcard__b{padding:5px 6px 6px;gap:2px}
+  .top3__grid .pcard__rank{font-size:10.5px}
+  .top3__grid .pcard__t{font-size:12.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .top3__grid .pcard__s{display:none}
+  .top3__grid .pcard__p{font-size:12.5px;margin-top:2px}
+  .top3__grid .pcard__p s{display:none}
+  .top3__grid .pcard__actions{display:none}
+  .catshow__lead{display:none}
+  .catshow__head{margin-bottom:6px;padding-bottom:6px}
+  .catshow__grid{gap:10px}
+}
+
+/* ── 2026-12-22 2차 슬림화 — member.css 뒤에 로드되므로 ID·상위 선택자로 확실히 덮는다 ── */
+#km-hero-form>.wrap{padding:5px 12px 4px}
+#km-hero-form .kmhf{gap:3px}
+#km-hero-form .kmhf__label{font-size:13px;line-height:1.25}
+#km-hero-form .kmhf__row{gap:5px}
+#km-hero-form .kmhf__input{min-height:38px;padding:4px 10px;font-size:15px}
+#km-hero-form .kmhf__btn{min-height:38px;padding:4px 10px;font-size:13px}
+#km-hero-form .kmhf__note{font-size:11.5px;line-height:1.3;text-align:left}
+.topbar .topbar__inner.km-nav-host{padding:5px 12px;row-gap:4px}
+.topbar .km-nav .km-navbtn{font-size:11.6px!important;padding:4px 9px!important}
+.km-banner .km-banner__row{padding:4px 10px}
+.km-banner .km-banner__row .km-banner__in{font-size:12px;padding:1px 4px;gap:4px}
+.km-banner .km-banner__go{width:18px;height:18px;font-size:10px}
+@media (max-width:720px){
+  .hero--slim .hero__cta{display:none}
+  .hero--slim .stats{gap:4px;margin-top:4px}
+  .hero--slim .stats li{padding:1px 7px;font-size:12.5px;border-radius:8px;box-shadow:none}
+  .hero--slim .stats b{font-size:13.5px}
+  .subbar__in{padding:3px 10px}
+  .subbar__item{padding:3px 9px;font-size:12.4px}
+  .freehub{padding:3px 0 0}
+  .freehub__box{padding:4px 6px;gap:4px;border-radius:10px}
+  .freehub__badge{font-size:11px;padding:2px 5px}
+  .freehub__links{gap:4px}
+  .freehub__a{padding:4px 5px;font-size:13px}
+  .top3--top{padding:6px 0 8px}
+  .top3__h{font-size:15px}
+  .top3__note{display:none}
+  .top3--top .top3__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+  .top3--top .pcard{flex-direction:column;gap:0;align-items:center;border-radius:10px}
+  .top3--top .pcard__img{width:64px;flex:0 0 64px;margin:0 auto}
+  .top3--top .pcard__b{padding:4px 4px 5px;gap:1px;align-items:center;text-align:center;width:100%}
+  .top3--top .pcard__rank{font-size:10.5px}
+  .top3--top .pcard__t{font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .top3--top .pcard__s{display:none}
+  .top3--top .pcard__p{font-size:12px;margin-top:2px}
+  .top3--top .pcard__p s{display:none}
+  .top3--top .pcard__actions{display:none}
+  .mbar{flex-wrap:nowrap;gap:6px}
+  .mbar .searchbox{min-width:0;flex:1 1 auto;max-width:none}
+  .mcount{flex:none;white-space:nowrap;font-size:12px}
+}
+
+/* ── 2026-12-22 3차 슬림화 — 상단 노출 영역(피클 배너·대표 3종)을 모바일에서 압축 ── */
+@media (max-width:720px){
+  .wrap.mz-topstrip{padding:2px 16px 0}
+  .wrap.mz-topstrip .mz-pickle{padding:5px 8px;gap:2px 8px;font-size:12px;line-height:1.3;margin:0 auto 4px;border-width:1px;border-radius:10px}
+  .wrap.mz-topstrip .mz-pickle .mz-pickle__t{line-height:1.25}
+  .wrap.mz-topstrip .mz-pickle .mz-pickle__l2{display:none}
+  .wrap.mz-topstrip .mz-pickle .mz-pickle__hint{display:none}
+  .wrap.mz-topstrip .mz-pickle a.mz-pickle__cta,.wrap.mz-topstrip .mz-pickle button.mz-pickle__cta{padding:4px 10px;font-size:12px;line-height:1.25}
+  .wrap.mz-topstrip .mz-ad--slim{margin:0 0 4px;padding:4px 8px}
+  .topbar .topbar__inner.km-nav-host{padding:4px 12px;row-gap:3px}
+  .top3--top .top3__grid .pcard__img{width:56px;flex:0 0 56px}
+  .top3--top .top3__grid .pcard__t{-webkit-line-clamp:1}
+  .mtabs{padding:5px 0}
+  .mtabs__toggle{min-width:32px;height:30px;padding:0 8px;font-size:14px}
+  .mbar{margin:4px 0}
+  .catalog{padding:2px 0 26px}
+}
+
+/* ── 2026-12-22 4차 미세 조정 — en 제목 2줄·여백 추가 압축 (첫 책 카드 여유 확보) ── */
+@media (max-width:720px){
+  .hero--slim{padding:6px 0 4px}
+  .hero--slim .hero__lede{margin-top:3px}
+  .hero--slim .stats{margin-top:3px}
+  html[lang="en"] .hero--slim .hero__title{font-size:19px}
+  #km-hero-form>.wrap{padding:4px 12px 3px}
+  .km-banner .km-banner__row{padding:2px 10px}
+  .freehub__box{padding:3px 6px}
+  .subbar__in{padding:2px 10px}
+  .top3--top .top3__grid .pcard__img{width:50px;flex:0 0 50px}
+  .catshow__head{margin-bottom:4px;padding-bottom:4px}
+  .mbar{margin:3px 0}
+  .mtabs__toggle{height:28px}
+}
