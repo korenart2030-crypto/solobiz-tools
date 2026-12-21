@@ -2618,6 +2618,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "housing-manager-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4843,6 +4852,14 @@
    "url": null,
    "store": "https://korenart.kr/store/p/ja/shoken-gaimuin-jp.html",
    "price": "¥500",
+   "in_store": true
+  },
+  "housing-manager-kr": {
+   "slug": "housing-manager-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/housing-manager-kr.html",
+   "price": "₩4,900",
    "in_store": true
   }
  }
