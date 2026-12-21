@@ -68,10 +68,10 @@
 
   var state = { lang: "en", tab: "all", genre: "all", q: "", open: null };
   var CARD_LBL = {
-    kr: { free: "무료 보기 (광고 있음)", buy: "구매하기 (광고 없음)" },
-    en: { free: "Read Free (with ads)", buy: "Buy (Ad-Free)" },
-    jp: { free: "無料で見る（広告あり）", buy: "購入する（広告なし）" },
-    cn: { free: "免費閱讀（含廣告）", buy: "購買（無廣告）" }
+    kr: { free: '<b class="cb__t">무료 보기</b><small class="cb__s">(광고 있음)</small>', buy: '<b class="cb__t">구매하기</b><small class="cb__s">(광고 없음)</small>' },
+    en: { free: '<b class="cb__t">Read Free</b><small class="cb__s">(with ads)</small>', buy: '<b class="cb__t">Buy Now</b><small class="cb__s">(ad-free)</small>' },
+    jp: { free: '<b class="cb__t">無料で見る</b><small class="cb__s">(広告あり)</small>', buy: '<b class="cb__t">購入する</b><small class="cb__s">(広告なし)</small>' },
+    cn: { free: '<b class="cb__t">免費閱讀</b><small class="cb__s">(含廣告)</small>', buy: '<b class="cb__t">購買</b><small class="cb__s">(無廣告)</small>' }
   };
 
   /* ------------------------------------------------ helpers */
@@ -525,8 +525,8 @@
       (was ? '<s class="price-was">' + esc(was) + '</s> ' : '') + esc(price) +
       "<small>" + esc(p.buy[state.lang] ? storeLabel(p.buy[state.lang].store) : (isFree ? t("free_badge") : "")) + "</small></span>" +
       "</span>" +
-      '<span class="card__actions"><span class="card__btn card__btn--free" role="link" tabindex="0" data-card-free-href="https://korenart.kr/read/' + esc(p.id) + '/">' + esc((CARD_LBL[state.lang] || CARD_LBL.en).free) + '</span>' +
-      '<span class="card__btn card__btn--buy">' + esc((CARD_LBL[state.lang] || CARD_LBL.en).buy) + "</span></span>" +
+      '<span class="card__actions"><span class="card__btn card__btn--free" role="link" tabindex="0" data-card-free-href="https://korenart.kr/read/' + esc(p.id) + '/">' + (CARD_LBL[state.lang] || CARD_LBL.en).free + '</span>' +
+      '<span class="card__btn card__btn--buy">' + (CARD_LBL[state.lang] || CARD_LBL.en).buy + "</span></span>" +
       "</span></a>";
   }
 

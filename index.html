@@ -6,6 +6,9 @@
 <meta name="impact-site-verification" value="e4c7da50-8e36-4898-8ceb-60167caabbe4">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C4238">
+<link rel="manifest" id="kpManifest" href="/manifest.en.json">
+<script>(function(){try{var q=String(new URLSearchParams(location.search).get("lang")||navigator.language||"en").toLowerCase();var m=/^ko|^kr/.test(q)?"ko":/^ja|^jp/.test(q)?"ja":/^zh|^tw/.test(q)?"zh":"en";var el=document.getElementById("kpManifest");if(el)el.href="/manifest."+m+".json";}catch(e){}})();</script>
 <script>
 /* 2026-12-20 — 기기 언어에 맞는 원어민 전용 스토어(/store/ko/·/en/·/ja/·/zh/)로 곧바로 보냅니다.
    · 봇·크롤러·링크 미리보기 수집기와 ?stay=1 · ?noredirect=1 · ?manual=1 은 그대로 둡니다.
@@ -47,7 +50,12 @@
       else if (tz === "Asia/Taipei" || tz === "Asia/Hong_Kong") target = "zh";
     }
     if (!target) target = "en";
-    loc.replace("/store/" + target + "/");
+    /* 2026-12-22 — 홈 화면 앱 '앱 시작 화면 설정' 준수: 📚 책·웹툰 먼저(store) 또는 🎮 게임·운세 먼저(play) */
+    var home = "store";
+    try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store") home = hs; } catch (e) {}
+    var keepApp = /(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(loc.search) ? "?app=1" : "";
+    if (home === "play") loc.replace("/play/" + target + "/" + keepApp);
+    else loc.replace("/store/" + target + "/" + keepApp);
   } catch (e) {}
 })();
 </script>
@@ -66,6 +74,7 @@
 <link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261222a">
 <meta name="keywords" content="KORENART PRESS, GAMEOK, free e-books, free exam prep, free webtoons, free web games, free fortune, saju, tarot, online exam prep, real estate, chess, sudoku, korenart.kr">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "KORENART PRESS", "alternateName": ["KORENART PRESS", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/favicon.svg", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "KORENART PRESS · GAMEOK — free e-books, exam prep, webtoons, free web games and fortune/saju archive. Subtitle: Lifetime Playground."}</script>
+<script async src="https://s.skimresources.com/js/315218X1804084.skimlinks.js"></script>
 </head>
 <body>
 

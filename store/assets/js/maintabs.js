@@ -32,7 +32,9 @@
       nores: "조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요.",
       more: "이 분류 전체 보기 →",
       lead: "분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.",
-      note: "최신 {shown}종 먼저 · 전체 {total}종"
+      note: "최신 {shown}종 먼저 · 전체 {total}종",
+      tabsMore: "더보기 ▼", tabsLess: "접기 ▲",
+      tabsMoreAria: "분류 더보기", tabsLessAria: "분류 접기"
     },
     en: {
       tabs: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep",
@@ -47,7 +49,9 @@
       nores: "No matching titles. Try another word or category.",
       more: "See all in this category →",
       lead: "Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.",
-      note: "First {shown} shown · {total} in all"
+      note: "First {shown} shown · {total} in all",
+      tabsMore: "More ▼", tabsLess: "Less ▲",
+      tabsMoreAria: "More categories", tabsLessAria: "Collapse categories"
     },
     ja: {
       tabs: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
@@ -61,7 +65,9 @@
       nores: "条件に合う商品がありません。別の言葉や分類でお試しください。",
       more: "この分類をすべて見る →",
       lead: "分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。",
-      note: "最新 {shown}点を表示 · 全{total}点"
+      note: "最新 {shown}点を表示 · 全{total}点",
+      tabsMore: "すべて ▼", tabsLess: "閉じる ▲",
+      tabsMoreAria: "カテゴリを広げる", tabsLessAria: "カテゴリを閉じる"
     },
     zh: {
       tabs: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
@@ -75,11 +81,13 @@
       nores: "沒有符合條件的商品，換個詞或分類試試。",
       more: "查看此分類全部 →",
       lead: "按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。",
-      note: "先顯示 {shown} 件 · 共 {total} 件"
+      note: "先顯示 {shown} 件 · 共 {total} 件",
+      tabsMore: "展開 ▼", tabsLess: "收合 ▲",
+      tabsMoreAria: "展開分類", tabsLessAria: "收合分類"
     }
   };
 
-  /* 2026-12-21 — 거미줄 1줄 바: 분류와 분류 사이(더보기 버튼 아래)에 무료 게임·무료 사주·무료 전자책 3종 링크 */
+  /* 2026-12-22 — 광고 배너처럼 보이던 '거미줄 1줄 바'는 상단 3탭 네비게이션(📚 책·웹툰 | 🎮 게임 | 🔮 사주·운세, sub-modal.js 가 상단에 그림)으로 대체되어 더 이상 렌더링하지 않는다. */
   var FREE_HUB = {
     ko: { badge: "AD · 추천", game: "🎮 무료 게임", luck: "🔮 무료 사주", book: "📖 무료 전자책", aria: "무료 바로가기",
           play: "https://korenart.kr/play/ko/", fortune: "https://gameok.net/fortune/ko/" },
@@ -221,11 +229,12 @@
         return '<button type="button" class="mtab" role="tab" data-tab="' + k + '" aria-selected="' +
           (cur === k ? "true" : "false") + '">' + T.tabs[k] + "<em>" + counts[k] + "</em></button>";
       }).join("");
-      html += '<button type="button" class="mtabs__toggle" data-mtabs-toggle="1" aria-expanded="false" aria-controls="maintabs">▾</button>';
+      var tgLabel = (T && T.tabsMore) || "더보기 ▼";
+      html += '<button type="button" class="mtabs__toggle" data-mtabs-toggle="1" aria-expanded="false" aria-controls="maintabs">' + tgLabel + '</button>';
       nav.innerHTML = html;
       var tg = nav.querySelector(".mtabs__toggle");
       if (tg) {
-        tg.setAttribute("aria-label", (lang === "ko" ? "분류 더보기" : lang === "ja" ? "カテゴリを広げる" : lang === "zh" ? "展開分類" : "More categories"));
+        tg.setAttribute("aria-label", (T && T.tabsMoreAria) || (lang === "ko" ? "분류 더보기" : lang === "ja" ? "カテゴリを広げる" : lang === "zh" ? "展開分類" : "More categories"));
       }
     }
 
@@ -235,7 +244,8 @@
       if (!toggle) return;
       if (isNarrow()) {
         toggle.style.display = "";
-        toggle.textContent = tabsExpanded ? "▴" : "▾";
+        toggle.textContent = tabsExpanded ? ((T && T.tabsLess) || "접기 ▲") : ((T && T.tabsMore) || "더보기 ▼");
+        toggle.setAttribute("aria-label", tabsExpanded ? ((T && T.tabsLessAria) || "분류 접기") : ((T && T.tabsMoreAria) || "분류 더보기"));
         toggle.setAttribute("aria-expanded", tabsExpanded ? "true" : "false");
       } else {
         toggle.style.display = "none";
@@ -316,7 +326,6 @@
           }).join("") + '</div>' +
           '<button type="button" class="catshow__more" data-tab-open="' + k + '">' + S.more +
           ' <span>' + T.tabs[k] + ' ' + n + T.unit + '</span></button>' +
-          webstripHtml(lang) +
           '</section>';
       });
       showcase.innerHTML = html;

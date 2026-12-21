@@ -82,7 +82,7 @@
 .ksm-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9995;
+  z-index: 100000;
   background: rgba(12, 22, 19, 0.58);
   display: flex;
   align-items: center;
@@ -224,3 +224,163 @@
    ksm-bar 가 sticky 로 남으면 스크롤할 때 사이트 상단바를 덮습니다.
    문서 맨 위 최상단 자리는 그대로 두고, 페이지와 함께 흐르는 normal flow 로 둡니다. */
 .ksm-bar { position: relative; }
+
+/* ---------- 3단 구매 선택 팝업 (① 단권 + ② 월 구독 + ③ 연 구독) · 앱 시작 화면 설정 (2026-12-22) ---------- */
+.ksm-bar__btn--start {
+  animation: none;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.ksm-bar__btn--start::after { display: none; }
+.ksm-bar__btn--start:hover { background: rgba(255, 255, 255, 0.18); }
+.ksm-dialog[data-view="buy"] { width: min(760px, 100%); }
+.ksm-plans--buy { grid-template-columns: repeat(3, 1fr); gap: 9px; align-items: stretch; }
+.ksm-plans--buy .ksm-plan { padding: 13px 10px 10px; gap: 5px; }
+.ksm-plans--buy .ksm-plan__kicker { font-size: 12px; letter-spacing: -0.01em; }
+.ksm-plans--buy .ksm-plan__num { font-size: 20px; white-space: nowrap; }
+.ksm-plans--buy .ksm-plan__per { font-size: 11.5px; }
+.ksm-plans--buy .ksm-plan__note { font-size: 11.5px; line-height: 1.45; min-height: 0; }
+.ksm-plans--buy .ksm-btn { font-size: 12.5px; padding: 9px 8px; min-height: 40px; line-height: 1.25; word-break: keep-all; }
+.ksm-plan--single { border-color: #C7401C; background: linear-gradient(180deg, #FFF6EF 0%, #FFFFFF 70%); }
+.ksm-plan--single .ksm-plan__kicker { color: #C7401C; }
+.ksm-plan--single .ksm-btn--ghost { border-color: #C7401C; color: #C7401C; }
+.ksm-plan__note--warn { color: #9A3216; font-weight: 700; }
+.ksm-btn--sm { min-height: 36px; padding: 7px 10px; font-size: 12.5px; }
+.ksm-msg--ok { color: #12574A; }
+.ksm-startopts { display: grid; gap: 10px; margin: 8px 0 10px; }
+.ksm-startopt {
+  position: relative;
+  border: 1.5px solid #E2DAC7;
+  border-radius: 14px;
+  padding: 13px 12px 11px;
+  background: #FFFFFF;
+}
+.ksm-startopt--on { border-color: #12574A; background: linear-gradient(180deg, #F2FBF7 0%, #FFFFFF 70%); box-shadow: 0 6px 18px rgba(18, 87, 74, 0.1); }
+.ksm-startopt__t { font-size: 15.5px; font-weight: 900; color: #15170F; line-height: 1.35; }
+.ksm-startopt__s { font-size: 12.5px; color: #5C6056; margin-top: 2px; line-height: 1.45; }
+.ksm-startopt__now {
+  position: absolute; top: 10px; right: 10px;
+  background: #12574A; color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px;
+  white-space: nowrap;
+}
+.ksm-startopt__row { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.ksm-startopt__row .ksm-btn { flex: 1 1 130px; width: auto; min-height: 40px; font-size: 12.5px; padding: 8px 10px; }
+@media (max-width: 640px) {
+  .ksm-plans--buy { grid-template-columns: 1fr; gap: 8px; }
+  .ksm-plans--buy .ksm-plan { padding: 11px 11px 10px; }
+  .ksm-plans--buy .ksm-plan__num { font-size: 21px; }
+  .ksm-startopt { padding: 12px 11px 10px; }
+  .ksm-startopt__t { padding-right: 86px; }
+  .ksm-bar__btn { padding: 4px 11px; font-size: 12px; }
+}
+
+
+/* ══ 2026-12-22 지시: korenart.kr 전체 글꼴 통일 + 전체 글씨 +2px (스토어·상세·리더·모든 팝업) ══ */
+:root{--kp-font:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Hiragino Sans','Noto Sans JP','Yu Gothic','Microsoft YaHei','PingFang TC','Microsoft JhengHei','Noto Sans TC',Arial,sans-serif;--kp-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+html,body,button,input,select,textarea{font-family:var(--kp-font)!important}
+body *{font-family:inherit!important}
+code,pre,kbd,samp,.mono{font-family:var(--kp-mono)!important}
+
+/* ① 구매 3단·구독·시작화면 모달 (ksm) +2px */
+.ksm-bar{font-size:14.5px}
+.ksm-bar__btn{font-size:14px;min-height:30px}
+.ksm-dialog{font-size:16.5px}
+.ksm-dialog__title{font-size:21.5px}
+.ksm-sub{font-size:15.5px}
+.ksm-plan__kicker{font-size:14px}
+.ksm-plan__num{font-size:25px}
+.ksm-plan__per{font-size:14px}
+.ksm-plan__note{font-size:13.8px}
+.ksm-plan__badge{font-size:12.5px}
+.ksm-btn{font-size:15px;min-height:46px}
+.ksm-btn--sm{font-size:14px;min-height:40px}
+.ksm-feats li{font-size:15px}
+.ksm-pay{font-size:14.5px}
+.ksm-small{font-size:13.8px}
+.ksm-msg{font-size:14.5px}
+.ksm-dl__row{font-size:15px}
+.ksm-retention__title{font-size:18.5px}
+.ksm-retention__body{font-size:15.5px}
+.ksm-plans--buy .ksm-plan__kicker{font-size:13.4px}
+.ksm-plans--buy .ksm-plan__num{font-size:22px}
+.ksm-plans--buy .ksm-plan__per{font-size:13px}
+.ksm-plans--buy .ksm-plan__note{font-size:13px}
+.ksm-plans--buy .ksm-btn{font-size:14px;min-height:44px}
+.ksm-startopt__t{font-size:17.5px}
+.ksm-startopt__s{font-size:14.5px}
+.ksm-startopt__now{font-size:12.5px}
+.ksm-startopt__row .ksm-btn{font-size:14px;min-height:44px}
+@media (max-width:640px){
+  .ksm-plans--buy .ksm-plan__num{font-size:23px}
+  .ksm-dialog__title{font-size:20px}
+  .ksm-dialog{font-size:16px}
+  .ksm-startopt__t{font-size:16.5px}
+}
+
+/* ② 뒤로가기 종료 확인 모달 */
+#kp-exit-guard .kp-exit__title{font-size:23px!important}
+#kp-exit-guard .kp-exit__btn{font-size:20px!important;min-height:58px}
+
+/* ③ 리더 잠금·열람권 모달 (.mz-gate) +2px */
+#mz-gate .mz-gate__title{font-size:23px}
+#mz-gate .mz-gate__sub{font-size:16px}
+#mz-gate .mz-gate__badge{font-size:14px}
+#mz-gate .mz-gate__bhead{font-size:16.5px}
+#mz-gate .mz-gate__offer-t{font-size:16.5px}
+#mz-gate .mz-gate__offer-s{font-size:14.5px}
+#mz-gate .mz-gate__buy{font-size:17px}
+#mz-gate .mz-gate__pass{font-size:15.5px}
+#mz-gate .mz-gate__note,#mz-gate .mz-gate__soon{font-size:14px}
+#mz-gate .mz-gate__store{font-size:14.5px}
+#mz-gate .mz-gate__invite-btn{font-size:16px}
+#mz-gate .mz-gate__pickleaux-btn{font-size:16px}
+#mz-gate .mz-gate__picklehint{font-size:13.8px}
+#mz-gate .mz-gate__auxlabel{font-size:13.8px}
+#mz-gate .mz-gate__play-tx{font-size:16px}
+#mz-gate .mz-gate__x{font-size:26px}
+
+/* ④ 리더 본문·UI 글씨 +2px (본문 배율 변수 --fs) */
+body.fs-s{--fs:17.5px}
+body.fs-m{--fs:19px}
+body.fs-l{--fs:21.5px}
+@media (min-width:768px){
+  body.fs-s{--fs:19px}
+  body.fs-m{--fs:20.5px}
+  body.fs-l{--fs:23px}
+}
+.pagetop{font-size:15.5px}
+.topbar .tbtn,.topbar .brand__text,.topbar .lang{font-size:14px}
+.botbar button,.botbar a,.botbar span{font-size:14px}
+
+/* ⑤ 로그인·이메일 등록 모달 (.km-dialog / .klg-m) +2px */
+.km-dialog{font-size:16px}
+.km-dialog h2,.km-dialog .km-title{font-size:20px}
+.km-dialog p,.km-dialog li,.km-dialog label{font-size:15px}
+.km-dialog button,.km-dialog .btn,.km-dialog a.km-btn{font-size:15px}
+.km-dialog input,.km-dialog select{font-size:16px}
+.klg-m{font-size:16px}
+.klg-m h2,.klg-m h3{font-size:20px}
+.klg-m p,.klg-m li,.klg-m label{font-size:15px}
+.klg-m button,.klg-m a.klg-btn{font-size:15px}
+.klg-m input{font-size:16px}
+
+/* ⑥ 스토어·상세 공통 UI +2px 보정 */
+.crumbs{font-size:14.5px}
+.lang{font-size:14px}
+.hero__lede{font-size:16.5px}
+.pdp-hero__tx b{font-size:19px}
+.pdp-hero__tx small,.pdp-hero--simple .pdp-hero__tx small,.pdp-hero__cta--sub .pdp-hero__tx small,.pdp-hero__cta--free .pdp-hero__tx small{font-size:14.5px!important}
+.catguide summary{font-size:16px}
+
+
+/* ══ 2026-12-22 상단 3탭 네비게이션 (📚 책·웹툰 | 🎮 게임 | 🔮 사주·운세) — korenart.kr·gameok.net·사주/운세 공통 ══ */
+.kptabs{display:flex;align-items:stretch;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:7px 10px;background:#FFFFFF;border-bottom:1px solid #E2DAC7;font-family:var(--kp-font)}
+.kptabs *{box-sizing:border-box}
+.kptab{flex:1 1 0;max-width:230px;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:8px 8px;border-radius:999px;border:1.5px solid #E2DAC7;background:#FFFFFF;color:#4B4E45!important;font-size:14.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;width:auto;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.kptab:hover{background:#F6F1E4;border-color:#C9BFA6}
+.kptab--on,.kptab--on:hover{background:#e11d48;border-color:#e11d48;color:#FFFFFF!important;box-shadow:0 5px 14px -6px rgba(225,29,72,.65);font-weight:900}
+.kptab:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}
+@media (max-width:420px){.kptabs{gap:4px;padding:6px 8px}.kptab{font-size:13.4px;padding:7px 5px;min-height:40px}}
+.webstrip,.freehub,[data-kp-disable-webstrip]{display:none!important}

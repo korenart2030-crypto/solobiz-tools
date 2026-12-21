@@ -736,3 +736,51 @@ body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a341
 /* 2026-12-22 member.css 의 상세 히어로 보조문구(12.5/11.8px)도 13px 이상으로 */
 .pdp-hero__tx small,.pdp-hero--simple .pdp-hero__tx small,.pdp-hero__cta--sub .pdp-hero__tx small,.pdp-hero__cta--free .pdp-hero__tx small{font-size:13px!important}
 .pdp-hero__note,.pdp-hero__gift-k,.pdp-hero__gift-s,.pdp-hero__device,.pdp-hero__paysep{font-size:13px!important}
+
+
+/* ══ 2026-12-22 송중화 님 폰 화면 지시: 카드 제목·설명 확대 + 2줄 말줄임 · 카드 버튼 2줄 세로 구조 · 상세 설명 +2px · 상세 썸네일 갤러리 ══ */
+/* ① 상품 카드 — 굵은 제목 확실히 크게(모바일 16.5px)·2줄 말줄임, 설명 2줄 말줄임, 가격·보조 글씨 +1~2px */
+.card__title{font-size:17px;line-height:1.34;font-weight:800;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.card__sub{font-size:14.2px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.card__price{font-size:16px}
+.card__price small{font-size:11.5px}
+#catalogGrid .card__title,.catshow__grid .card__title,#grid .card__title,.grid .card__title{min-height:2.68em}
+#catalogGrid .card__sub,.catshow__grid .card__sub,#grid .card__sub,.grid .card__sub{min-height:2.9em}
+/* ② 카드 하단 버튼 2줄 구조 — 윗줄 크고 굵게 / 아랫줄 (광고 있음·없음) */
+.card__actions{grid-template-columns:1fr 1fr;gap:6px}
+.card__btn,.pcard__actions .card__btn{flex-direction:column;gap:2px;min-height:50px;padding:7px 4px;font-size:14px;line-height:1.15;border-radius:10px}
+.card__btn .cb__t{display:block;font-size:14.5px;font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.card__btn .cb__s{display:block;font-size:11.4px;font-weight:700;line-height:1.15;opacity:.95;white-space:nowrap}
+.pcard__actions .card__btn .cb__t{font-size:13.5px}
+.pcard__actions .card__btn .cb__s{font-size:10.8px}
+/* ③ 상세 페이지(PDP) 본문 설명 +2px — 찡그리지 않고 편하게 */
+.pdone__body{font-size:16px}
+.pdone__body .pd__sub{font-size:17px;line-height:1.55}
+.pdone__body .section p{font-size:16.6px;line-height:1.7}
+.pdone__body .section h3{font-size:17.5px}
+.pdone__body .inside li{font-size:15.8px;line-height:1.62}
+.pdone__body .pd__price small{font-size:14px}
+.pdone__body .pd__cat{font-size:13.2px}
+.pdone__body .pd__buynote{font-size:15px}
+.pdone__body .pd__adnote{font-size:14.6px}
+.pdone__body .backlink{font-size:15px}
+/* ④ 상세 표지 아래 미리보기 썸네일 — 누르면 표지 자리에 크게 전환(갤러리) */
+.pdone__thumb{cursor:pointer;position:relative;transition:box-shadow .15s ease,transform .15s ease}
+.pdone__thumb img{transition:border-color .15s ease,filter .15s ease}
+.pdone__thumb:hover img{border-color:#B58420;filter:brightness(1.06)}
+.pdone__thumb.is-active{box-shadow:0 0 0 3px #e11d48;border-radius:10px}
+.pdone__thumb.is-active img{border-color:#e11d48}
+.pdone__media>img{cursor:pointer}
+@media (max-width:720px){
+  .card__title{font-size:16.5px;line-height:1.32}
+  .card__sub{font-size:14.2px}
+  .card__price{font-size:15.8px}
+  .card__btn,.pcard__actions .card__btn{min-height:52px;padding:7px 4px}
+  .card__btn .cb__t{font-size:15px}
+  .card__btn .cb__s{font-size:11.6px}
+  .pcard__actions .card__btn .cb__t{font-size:13.4px}
+  .pcard__actions .card__btn .cb__s{font-size:10.8px}
+  .pdone__body .pd__sub{font-size:15.6px}
+  .pdone__body .section p{font-size:16.2px}
+  .pdone__body .inside li{font-size:15.6px}
+}

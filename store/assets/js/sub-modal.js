@@ -16,7 +16,7 @@
   'use strict';
   if (window.KORENART_SUB_MODAL) return;
 
-  var I18N_DATA = {"version":"2026-12-22","locales":{"ko":{"bar_cta":"✨ 광고 없이 전체 구독","bar_manage":"⚙️ 구독 관리","close":"닫기","badge":"30% 할인","unsub_title":"✨ 광고 없이 전체 구독","unsub_sub":"모든 광고를 없애고, 모든 전자책·수험서·생활 정보·GAMEOK 놀이터를 제한 없이 이용하세요.","monthly_name":"월간 구독","monthly_price":"₩2,900","monthly_per":"/월","annual_name":"연간 구독","annual_price":"₩24,300","annual_per":"/년","annual_note":"월간 대비 30% 절약 · 월 환산 ₩2,025","monthly_cta":"월간으로 시작하기","annual_cta":"연간으로 시작하기 (30% 할인)","feat1":"무료 미션 없이 바로 결제 — 가입 이메일로 즉시 열림","feat2":"자동 결제 · 언제든 해지 가능","feat3":"전자책 · 웹툰 · 게임 등 모든 광고 100% 제거","pay":"국내 결제: 그로블 — 앱카드 · 카카오페이 · 네이버페이 · 카드","secure":"그로블 안전 결제 · 결제 즉시 구독 활성화","manage_title":"⚙️ 구독 관리","plan_label":"현재 플랜","expires_label":"이용 만료일","source_label":"결제 경로","status_label":"상태","source_polar":"Polar (해외 카드 결제)","source_groble":"그로블 (국내 결제)","source_creem":"Creem","change_payment":"결제수단 변경 · 구독 관리 →","groble_note":"그로블 마이페이지 → 구독 관리에서 결제수단을 바꾸거나 해지할 수 있습니다.","cancel_btn":"해지하기","retention_title":"잠깐만요! 해지하셔도 무료 열람권 10장을 선물로 드립니다!","retention_body":"지금 해지하시면 약속한 무료 열람권 10장을 계정에 바로 넣어 드려요. 남은 기간까지는 구독 혜택을 그대로 이용하시고, 원하는 책을 열람권으로 바로 여실 수 있습니다.","retention_accept":"무료 열람권 10장 받고 해지하기","retention_keep":"계속 구독하기","retention_already_title":"이번 구독 주기의 선물은 이미 받으셨어요","retention_already_body":"무료 열람권 선물은 구독 주기마다 1회만 드립니다. 아래에서 구독 해지를 마무리하실 수 있습니다.","gift_title":"무료 열람권 10장이 적립됐습니다!","gift_body":"지금 계정의 무료 열람권은 {n}장입니다. 남은 기간까지는 구독 혜택을 그대로 이용하시고, 아래에서 해지를 마무리해 주세요.","gift_finish_polar":"고객 포털에서 해지 완료하기 →","gift_finish_groble":"그로블에서 해지 완료하기 →","gift_mail":"해지 안내 메일을 보내 드렸습니다.","gift_use":"무료 열람권으로 책 보기 →","gift_close":"닫기","gift_login_required":"로그인 정보가 없어 선물을 적립할 수 없습니다. 회원 화면에서 다시 로그인해 주세요.","gift_error":"선물 적립 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.","reason_not_subscribed":"현재 구독 중인 플랜이 없습니다.","reason_already_canceled":"이미 해지가 예약된 구독입니다. 남은 기간까지 그대로 이용하실 수 있습니다.","reason_no_paid_history":"유료 구독 이력이 확인되지 않아 선물을 드릴 수 없습니다.","reason_already_granted":"이번 구독 주기의 무료 열람권 10장은 이미 적립하셨습니다.","reason_too_soon":"무료 열람권 선물은 일주일 간격으로 드립니다. 잠시 후 다시 시도해 주세요.","loading":"불러오는 중…","status_active":"이용 중","status_cancel_requested":"해지 예정","status_past_due":"결제 확인 필요","status_trialing":"체험 중","status_terminated":"종료됨"},"en":{"bar_cta":"✨ Go Ad-Free · All Access","bar_manage":"⚙️ Manage Subscription","close":"Close","badge":"30% OFF","unsub_title":"✨ Go ad-free · everything included","unsub_sub":"Remove every ad and read every ebook, exam guide, life guide and GAMEOK playground — unlimited.","monthly_name":"Monthly","monthly_price":"$2.99","monthly_per":"/mo","annual_name":"Annual","annual_price":"$24.99","annual_per":"/yr","annual_note":"Save 30% vs monthly · just $2.08/mo","monthly_cta":"Start monthly","annual_cta":"Start annual (save 30%)","feat1":"Check out right away — no free missions needed · unlocked instantly with your email","feat2":"Auto-renews · cancel anytime","feat3":"100% ad-free across ebooks, webtoons, games and more","pay":"Pay with Apple Pay · Google Pay · Stripe Link · card (one-click first)","secure":"Secure checkout by Polar · subscription activates instantly","manage_title":"⚙️ Manage subscription","plan_label":"Current plan","expires_label":"Access until","source_label":"Billing via","status_label":"Status","source_polar":"Polar (international card)","source_groble":"Groble (Korea)","source_creem":"Creem","change_payment":"Change payment method · manage plan →","groble_note":"You can change your payment method or cancel in Groble: My Page → Subscriptions.","cancel_btn":"Cancel subscription","retention_title":"Wait! Even if you cancel, we'll gift you 10 free book credits!","retention_body":"Cancel now and we'll add 10 free book credits to your account right away. Keep your benefits until the end of the period, and use the credits on any book you like.","retention_accept":"Get 10 free credits and cancel","retention_keep":"Keep my subscription","retention_already_title":"You've already received this cycle's gift","retention_already_body":"The free-credit gift is given once per billing cycle. You can finish cancelling below.","gift_title":"10 free book credits added!","gift_body":"You now have {n} free credits. Keep enjoying your benefits until the end of the period, then finish cancelling below.","gift_finish_polar":"Finish cancelling in the customer portal →","gift_finish_groble":"Finish cancelling on Groble →","gift_mail":"We've sent a cancellation notice email.","gift_use":"Use my free credits →","gift_close":"Close","gift_login_required":"You're not signed in, so we couldn't add the gift. Please sign in again from the member page.","gift_error":"Something went wrong while adding the gift. Please try again shortly.","reason_not_subscribed":"There is no active subscription on this account.","reason_already_canceled":"This subscription is already scheduled to cancel. You can keep using it until the period ends.","reason_no_paid_history":"No paid subscription history was found, so the gift isn't available.","reason_already_granted":"The 10 free credits for this billing cycle have already been added.","reason_too_soon":"The free-credit gift is available once a week. Please try again later.","loading":"Loading…","status_active":"Active","status_cancel_requested":"Cancels at period end","status_past_due":"Payment issue","status_trialing":"Trial","status_terminated":"Ended"},"ja":{"bar_cta":"✨ 広告なしで全部見る","bar_manage":"⚙️ サブスク管理","close":"閉じる","badge":"30% OFF","unsub_title":"✨ 広告なしで、すべて使い放題","unsub_sub":"広告をすべて消して、電子書籍・試験対策書・生活情報・GAMEOK ゲームパークを制限なしでご利用いただけます。","monthly_name":"月額プラン","monthly_price":"¥390","monthly_per":"/月","annual_name":"年額プラン","annual_price":"¥3,290","annual_per":"/年","annual_note":"月額より30%お得 · 月あたり約¥274","monthly_cta":"月額ではじめる","annual_cta":"年額ではじめる（30%オフ）","feat1":"無料ミッションなしですぐ決済 — ご登録メールですぐに利用可能","feat2":"自動更新 · いつでも解約可能","feat3":"電子書籍・ウェブトゥーン・ゲームなど、すべての広告を100%削除","pay":"お支払い方法：Apple Pay・Google Pay・Stripe Link・カード（ワンクリック優先）","secure":"Polar による安全な決済 · 決済後すぐにサブスク有効化","manage_title":"⚙️ サブスク管理","plan_label":"現在のプラン","expires_label":"利用期限","source_label":"決済方法","status_label":"ステータス","source_polar":"Polar（海外カード決済）","source_groble":"Groble（韓国国内決済）","source_creem":"Creem","change_payment":"お支払い方法の変更・プラン管理 →","groble_note":"Groble のマイページ → サブスク管理 からお支払い方法の変更や解約ができます。","cancel_btn":"解約する","retention_title":"ちょっと待ってください！解約しても無料閲覧券10枚をプレゼントします！","retention_body":"今解約されると、お約束の無料閲覧券10枚をすぐにアカウントへ追加します。残りの期間はサブスク特典をそのままご利用いただけ、閲覧券でお好きな本もすぐ読めます。","retention_accept":"無料閲覧券10枚を受け取って解約する","retention_keep":"サブスクを続ける","retention_already_title":"今回の期間のプレゼントはすでに受け取り済みです","retention_already_body":"無料閲覧券のプレゼントは1つの請求期間につき1回です。下から解約手続きを完了できます。","gift_title":"無料閲覧券10枚を追加しました！","gift_body":"現在の無料閲覧券は {n} 枚です。残りの期間は特典をそのままご利用いただき、下から解約を完了してください。","gift_finish_polar":"カスタマーポータルで解約を完了する →","gift_finish_groble":"Groble で解約を完了する →","gift_mail":"解約のご案内メールを送信しました。","gift_use":"無料閲覧券で本を読む →","gift_close":"閉じる","gift_login_required":"ログイン情報がないためプレゼントを追加できません。会員ページから再度ログインしてください。","gift_error":"プレゼントの追加中に問題が発生しました。しばらくしてからもう一度お試しください。","reason_not_subscribed":"現在有効なサブスクはありません。","reason_already_canceled":"すでに解約が予約されているサブスクです。残りの期間はそのままご利用いただけます。","reason_no_paid_history":"有料サブスクの履歴が確認できないため、プレゼントをお渡しできません。","reason_already_granted":"今回の請求期間の無料閲覧券10枚はすでに追加済みです。","reason_too_soon":"無料閲覧券のプレゼントは1週間間隔でお届けしています。しばらくしてからお試しください。","loading":"読み込み中…","status_active":"利用中","status_cancel_requested":"期間終了で解約","status_past_due":"お支払い確認中","status_trialing":"トライアル中","status_terminated":"終了"},"zh":{"bar_cta":"✨ 免廣告看全部","bar_manage":"⚙️ 管理訂閱","close":"關閉","badge":"30% 折扣","unsub_title":"✨ 無廣告，全部無限看","unsub_sub":"移除所有廣告，所有電子書、考試教材、生活資訊與 GAMEOK 遊戲樂園皆可無限制使用。","monthly_name":"月繳方案","monthly_price":"NT$89","monthly_per":"/月","annual_name":"年繳方案","annual_price":"NT$749","annual_per":"/年","annual_note":"比月繳省 30% · 換算每月 NT$62","monthly_cta":"以月繳開始","annual_cta":"以年繳開始（省 30%）","feat1":"免免費任務，直接付款 — 用註冊信箱立即開通","feat2":"自動扣款 · 隨時可取消","feat3":"電子書・條漫・遊戲等，所有廣告 100% 移除","pay":"付款方式：Apple Pay · Google Pay · Stripe Link · 信用卡（一鍵優先）","secure":"由 Polar 安全結帳 · 付款後訂閱立即生效","manage_title":"⚙️ 管理訂閱","plan_label":"目前方案","expires_label":"使用期限","source_label":"付款方式","status_label":"狀態","source_polar":"Polar（海外刷卡）","source_groble":"Groble（韓國當地付款）","source_creem":"Creem","change_payment":"變更付款方式 · 管理方案 →","groble_note":"可在 Groble 的「我的頁面 → 訂閱管理」變更付款方式或取消訂閱。","cancel_btn":"取消訂閱","retention_title":"等等！取消訂閱也送您 10 張免費閱讀券！","retention_body":"現在取消，我們會立刻把 10 張免費閱讀券存入您的帳號。到期前仍可照常使用訂閱權益，閱讀券也能馬上用來開喜歡的書。","retention_accept":"收下 10 張免費閱讀券並取消","retention_keep":"繼續訂閱","retention_already_title":"本期禮物您已經領取過了","retention_already_body":"免費閱讀券禮物每個訂閱週期只送 1 次。您可以在下方完成取消訂閱。","gift_title":"已加入 10 張免費閱讀券！","gift_body":"您目前的免費閱讀券為 {n} 張。到期前仍可照常使用權益，請在下方完成取消。","gift_finish_polar":"在客戶入口網站完成取消 →","gift_finish_groble":"在 Groble 完成取消 →","gift_mail":"已寄出取消訂閱通知信。","gift_use":"用免費閱讀券看書 →","gift_close":"關閉","gift_login_required":"沒有登入資訊，無法加入禮物。請從會員頁面重新登入。","gift_error":"加入禮物時發生問題，請稍後再試。","reason_not_subscribed":"目前沒有有效的訂閱方案。","reason_already_canceled":"此訂閱已預約取消，到期前仍可照常使用。","reason_no_paid_history":"查無付費訂閱紀錄，無法提供禮物。","reason_already_granted":"本期訂閱週期的 10 張免費閱讀券已經加入過了。","reason_too_soon":"免費閱讀券禮物每週贈送一次，請稍後再試。","loading":"載入中…","status_active":"使用中","status_cancel_requested":"到期後取消","status_past_due":"付款確認中","status_trialing":"體驗中","status_terminated":"已結束"},"de":{"bar_cta":"✨ Werbefrei · Alles lesen","bar_manage":"⚙️ Abo verwalten","close":"Schließen","badge":"30 % sparen","unsub_title":"✨ Werbefrei – alles inklusive","unsub_sub":"Entfernen Sie jede Werbung und nutzen Sie alle E-Books, Prüfungsvorbereitungen, Ratgeber und den GAMEOK-Spielplatz ohne Limit.","monthly_name":"Monatlich","monthly_price":"2,99 €","monthly_per":"/Monat","annual_name":"Jährlich","annual_price":"24,99 €","annual_per":"/Jahr","annual_note":"30 % sparen · nur 2,08 €/Monat","monthly_cta":"Monatlich starten","annual_cta":"Jährlich starten (30 % sparen)","feat1":"Sofort bezahlen – keine kostenlosen Missionen nötig · sofort mit Ihrer E-Mail freigeschaltet","feat2":"Automatische Verlängerung · jederzeit kündbar","feat3":"100 % werbefrei – E-Books, Webtoons, Spiele und mehr","pay":"Zahlung: Apple Pay · Google Pay · Stripe Link · Karte (Ein-Klick zuerst)","secure":"Sichere Zahlung über Polar · Abo sofort aktiv","manage_title":"⚙️ Abo verwalten","plan_label":"Aktueller Tarif","expires_label":"Gültig bis","source_label":"Abrechnung über","status_label":"Status","source_polar":"Polar (internationale Karte)","source_groble":"Groble (Südkorea)","source_creem":"Creem","change_payment":"Zahlungsmethode ändern · Tarif verwalten →","groble_note":"Bei Groble können Sie unter Meine Seite → Abonnements die Zahlungsmethode ändern oder kündigen.","cancel_btn":"Abo kündigen","retention_title":"Moment! Auch bei einer Kündigung schenken wir Ihnen 10 Lesegutscheine!","retention_body":"Wenn Sie jetzt kündigen, schreiben wir Ihnen sofort 10 kostenlose Lesegutscheine gut. Ihre Vorteile bleiben bis zum Ende des Zeitraums erhalten und die Gutscheine können Sie sofort für jedes Buch nutzen.","retention_accept":"10 Gutscheine nehmen und kündigen","retention_keep":"Abo behalten","retention_already_title":"Das Geschenk für diesen Zeitraum haben Sie bereits erhalten","retention_already_body":"Die Lesegutscheine gibt es einmal pro Abrechnungszeitraum. Sie können die Kündigung unten abschließen.","gift_title":"10 kostenlose Lesegutscheine gutgeschrieben!","gift_body":"Sie haben jetzt {n} kostenlose Gutscheine. Nutzen Sie Ihre Vorteile bis zum Ende des Zeitraums und schließen Sie die Kündigung unten ab.","gift_finish_polar":"Kündigung im Kundenportal abschließen →","gift_finish_groble":"Kündigung auf Groble abschließen →","gift_mail":"Wir haben Ihnen eine Kündigungsbestätigung per E-Mail geschickt.","gift_use":"Meine Gutscheine einlösen →","gift_close":"Schließen","gift_login_required":"Sie sind nicht angemeldet, daher konnten wir das Geschenk nicht gutschreiben. Bitte melden Sie sich auf der Mitgliederseite erneut an.","gift_error":"Beim Gutschreiben ist ein Fehler aufgetreten. Bitte versuchen Sie es kurz danach erneut.","reason_not_subscribed":"Für dieses Konto besteht kein aktives Abo.","reason_already_canceled":"Dieses Abo ist bereits zur Kündigung vorgemerkt. Sie können es bis zum Ende des Zeitraums nutzen.","reason_no_paid_history":"Keine kostenpflichtige Abo-Historie gefunden – das Geschenk ist nicht verfügbar.","reason_already_granted":"Die 10 kostenlosen Gutscheine für diesen Abrechnungszeitraum wurden bereits gutgeschrieben.","reason_too_soon":"Die Lesegutscheine gibt es einmal pro Woche. Bitte versuchen Sie es später erneut.","loading":"Wird geladen…","status_active":"Aktiv","status_cancel_requested":"Endet zum Periodenende","status_past_due":"Zahlungsproblem","status_trialing":"Testphase","status_terminated":"Beendet"},"fr":{"bar_cta":"✨ Sans pub · tout lire","bar_manage":"⚙️ Gérer l’abonnement","close":"Fermer","badge":"30 % de réduction","unsub_title":"✨ Sans publicité, tout est inclus","unsub_sub":"Supprimez toute la publicité et profitez de tous les ebooks, guides d’examen, guides pratiques et de l’aire de jeux GAMEOK sans limite.","monthly_name":"Mensuel","monthly_price":"2,99 €","monthly_per":"/mois","annual_name":"Annuel","annual_price":"24,99 €","annual_per":"/an","annual_note":"Économisez 30 % · soit 2,08 €/mois","monthly_cta":"Commencer au mensuel","annual_cta":"Commencer à l’annuel (30 % d’économie)","feat1":"Paiement immédiat – aucune mission gratuite · accès activé tout de suite avec votre e-mail","feat2":"Renouvellement automatique · résiliable à tout moment","feat3":"100 % sans publicité – ebooks, webtoons, jeux et plus","pay":"Paiement : Apple Pay · Google Pay · Stripe Link · carte (paiement en un clic en priorité)","secure":"Paiement sécurisé par Polar · abonnement activé immédiatement","manage_title":"⚙️ Gérer l’abonnement","plan_label":"Forfait actuel","expires_label":"Accès jusqu’au","source_label":"Facturé par","status_label":"Statut","source_polar":"Polar (carte internationale)","source_groble":"Groble (Corée du Sud)","source_creem":"Creem","change_payment":"Changer le moyen de paiement · gérer l’abonnement →","groble_note":"Sur Groble, vous pouvez modifier votre moyen de paiement ou résilier depuis Mon compte → Abonnements.","cancel_btn":"Résilier l’abonnement","retention_title":"Un instant ! Même en résiliant, nous vous offrons 10 crédits de lecture !","retention_body":"Si vous résiliez maintenant, nous ajoutons tout de suite 10 crédits de lecture gratuits à votre compte. Vous gardez vos avantages jusqu’à la fin de la période et pouvez utiliser les crédits sur le livre de votre choix.","retention_accept":"Recevoir 10 crédits et résilier","retention_keep":"Garder mon abonnement","retention_already_title":"Vous avez déjà reçu le cadeau de cette période","retention_already_body":"Les crédits de lecture sont offerts une fois par période de facturation. Vous pouvez finaliser la résiliation ci-dessous.","gift_title":"10 crédits de lecture gratuits ajoutés !","gift_body":"Vous avez maintenant {n} crédits gratuits. Profitez de vos avantages jusqu’à la fin de la période, puis finalisez la résiliation ci-dessous.","gift_finish_polar":"Finaliser la résiliation sur le portail client →","gift_finish_groble":"Finaliser la résiliation sur Groble →","gift_mail":"Nous vous avons envoyé un e-mail de confirmation de résiliation.","gift_use":"Utiliser mes crédits →","gift_close":"Fermer","gift_login_required":"Vous n’êtes pas connecté, le cadeau n’a donc pas pu être ajouté. Reconnectez-vous depuis la page membre.","gift_error":"Un problème est survenu lors de l’ajout du cadeau. Réessayez dans un instant.","reason_not_subscribed":"Aucun abonnement actif sur ce compte.","reason_already_canceled":"Cet abonnement est déjà programmé pour être résilié. Vous pouvez l’utiliser jusqu’à la fin de la période.","reason_no_paid_history":"Aucun historique d’abonnement payant trouvé : le cadeau n’est pas disponible.","reason_already_granted":"Les 10 crédits gratuits de cette période ont déjà été ajoutés.","reason_too_soon":"Les crédits de lecture sont offerts une fois par semaine. Réessayez plus tard.","loading":"Chargement…","status_active":"Actif","status_cancel_requested":"Prend fin à la fin de la période","status_past_due":"Problème de paiement","status_trialing":"Essai","status_terminated":"Terminé"},"es":{"bar_cta":"✨ Sin anuncios · todo incluido","bar_manage":"⚙️ Gestionar suscripción","close":"Cerrar","badge":"30 % de descuento","unsub_title":"✨ Sin anuncios, todo incluido","unsub_sub":"Elimine todos los anuncios y disfrute sin límites de todos los ebooks, guías de examen, guías prácticas y la zona de juegos GAMEOK.","monthly_name":"Mensual","monthly_price":"2,99 €","monthly_per":"/mes","annual_name":"Anual","annual_price":"24,99 €","annual_per":"/año","annual_note":"Ahorre un 30 % · solo 2,08 €/mes","monthly_cta":"Empezar mensual","annual_cta":"Empezar anual (ahorre 30 %)","feat1":"Pague al instante: sin misiones gratuitas · acceso inmediato con su correo","feat2":"Renovación automática · cancele cuando quiera","feat3":"100 % sin anuncios en ebooks, webtoons, juegos y más","pay":"Pago: Apple Pay · Google Pay · Stripe Link · tarjeta (pago en un clic primero)","secure":"Pago seguro con Polar · la suscripción se activa al instante","manage_title":"⚙️ Gestionar suscripción","plan_label":"Plan actual","expires_label":"Acceso hasta","source_label":"Cobro mediante","status_label":"Estado","source_polar":"Polar (tarjeta internacional)","source_groble":"Groble (Corea del Sur)","source_creem":"Creem","change_payment":"Cambiar método de pago · gestionar plan →","groble_note":"En Groble puede cambiar el método de pago o cancelar en Mi página → Suscripciones.","cancel_btn":"Cancelar suscripción","retention_title":"¡Un momento! Aunque cancele, le regalamos 10 créditos de lectura gratis","retention_body":"Si cancela ahora, añadiremos al instante 10 créditos de lectura gratis a su cuenta. Mantiene sus ventajas hasta el final del periodo y puede usar los créditos en el libro que quiera.","retention_accept":"Recibir 10 créditos y cancelar","retention_keep":"Mantener mi suscripción","retention_already_title":"Ya ha recibido el regalo de este periodo","retention_already_body":"Los créditos de lectura se regalan una vez por periodo de facturación. Puede finalizar la cancelación abajo.","gift_title":"¡Se han añadido 10 créditos de lectura gratis!","gift_body":"Ahora tiene {n} créditos gratis. Disfrute de sus ventajas hasta el final del periodo y finalice la cancelación abajo.","gift_finish_polar":"Finalizar la cancelación en el portal de clientes →","gift_finish_groble":"Finalizar la cancelación en Groble →","gift_mail":"Le hemos enviado un correo de confirmación de cancelación.","gift_use":"Usar mis créditos →","gift_close":"Cerrar","gift_login_required":"No ha iniciado sesión, así que no pudimos añadir el regalo. Vuelva a iniciar sesión desde la página de miembro.","gift_error":"Hubo un problema al añadir el regalo. Inténtelo de nuevo en un momento.","reason_not_subscribed":"No hay una suscripción activa en esta cuenta.","reason_already_canceled":"Esta suscripción ya está programada para cancelarse. Puede seguir usándola hasta el final del periodo.","reason_no_paid_history":"No se encontró historial de suscripción de pago, por lo que el regalo no está disponible.","reason_already_granted":"Los 10 créditos gratis de este periodo ya se añadieron.","reason_too_soon":"Los créditos de lectura se regalan una vez por semana. Inténtelo más tarde.","loading":"Cargando…","status_active":"Activa","status_cancel_requested":"Termina al final del periodo","status_past_due":"Problema de pago","status_trialing":"Prueba","status_terminated":"Finalizada"}}};
+  var I18N_DATA = {"version":"2026-12-22b","locales":{"ko":{"bar_cta":"✨ 광고 없이 전체 구독","bar_manage":"⚙️ 구독 관리","close":"닫기","badge":"30% 할인","unsub_title":"✨ 광고 없이 전체 구독","unsub_sub":"모든 광고를 없애고, 모든 전자책·수험서·생활 정보·GAMEOK 놀이터를 제한 없이 이용하세요.","monthly_name":"월간 구독","monthly_price":"₩2,900","monthly_per":"/월","annual_name":"연간 구독","annual_price":"₩24,300","annual_per":"/년","annual_note":"월간 대비 30% 절약 · 월 환산 ₩2,025","monthly_cta":"월간으로 시작하기","annual_cta":"연간으로 시작하기 (30% 할인)","feat1":"무료 미션 없이 바로 결제 — 가입 이메일로 즉시 열림","feat2":"자동 결제 · 언제든 해지 가능","feat3":"전자책 · 웹툰 · 게임 등 모든 광고 100% 제거","pay":"국내 결제: 그로블 — 앱카드 · 카카오페이 · 네이버페이 · 카드","secure":"그로블 안전 결제 · 결제 즉시 구독 활성화","manage_title":"⚙️ 구독 관리","plan_label":"현재 플랜","expires_label":"이용 만료일","source_label":"결제 경로","status_label":"상태","source_polar":"Polar (해외 카드 결제)","source_groble":"그로블 (국내 결제)","source_creem":"Creem","change_payment":"결제수단 변경 · 구독 관리 →","groble_note":"그로블 마이페이지 → 구독 관리에서 결제수단을 바꾸거나 해지할 수 있습니다.","cancel_btn":"해지하기","retention_title":"잠깐만요! 해지하셔도 무료 열람권 10장을 선물로 드립니다!","retention_body":"지금 해지하시면 약속한 무료 열람권 10장을 계정에 바로 넣어 드려요. 남은 기간까지는 구독 혜택을 그대로 이용하시고, 원하는 책을 열람권으로 바로 여실 수 있습니다.","retention_accept":"무료 열람권 10장 받고 해지하기","retention_keep":"계속 구독하기","retention_already_title":"이번 구독 주기의 선물은 이미 받으셨어요","retention_already_body":"무료 열람권 선물은 구독 주기마다 1회만 드립니다. 아래에서 구독 해지를 마무리하실 수 있습니다.","gift_title":"무료 열람권 10장이 적립됐습니다!","gift_body":"지금 계정의 무료 열람권은 {n}장입니다. 남은 기간까지는 구독 혜택을 그대로 이용하시고, 아래에서 해지를 마무리해 주세요.","gift_finish_polar":"고객 포털에서 해지 완료하기 →","gift_finish_groble":"그로블에서 해지 완료하기 →","gift_mail":"해지 안내 메일을 보내 드렸습니다.","gift_use":"무료 열람권으로 책 보기 →","gift_close":"닫기","gift_login_required":"로그인 정보가 없어 선물을 적립할 수 없습니다. 회원 화면에서 다시 로그인해 주세요.","gift_error":"선물 적립 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.","reason_not_subscribed":"현재 구독 중인 플랜이 없습니다.","reason_already_canceled":"이미 해지가 예약된 구독입니다. 남은 기간까지 그대로 이용하실 수 있습니다.","reason_no_paid_history":"유료 구독 이력이 확인되지 않아 선물을 드릴 수 없습니다.","reason_already_granted":"이번 구독 주기의 무료 열람권 10장은 이미 적립하셨습니다.","reason_too_soon":"무료 열람권 선물은 일주일 간격으로 드립니다. 잠시 후 다시 시도해 주세요.","loading":"불러오는 중…","status_active":"이용 중","status_cancel_requested":"해지 예정","status_past_due":"결제 확인 필요","status_trialing":"체험 중","status_terminated":"종료됨","buy_title":"이 책, 어떻게 볼까요?","buy_sub":"① 이 책만 단권으로 구매하거나, ②③ 무광고 구독으로 전자책·웹툰·게임 전체를 광고 없이 무제한으로 보세요.","buy_single_name":"① 이 책만 단권 구매","buy_single_per":"평생 소장","buy_single_note":"1회 결제 · 광고 없음 · 평생 소장","buy_single_cta":"이 책만 구매하기","buy_single_pending":"단권 결제 준비 중","buy_single_pending_note":"이 책의 단권 결제는 준비 중이에요. 아래 월·연 구독은 지금 바로 이용할 수 있어요.","buy_single_free_link":"📩 이메일 등록하고 이 책 무료로 보기 →","buy_monthly_name":"② 월 무광고 구독","buy_monthly_note":"전 책·웹툰·게임 무제한 + 광고 100% 제거","buy_annual_name":"③ 연 무광고 구독","buy_annual_note":"월간 대비 30% 절약 · 월 환산 ₩2,025","bar_start":"📱 시작 화면","start_title":"📱 앱 시작 화면 설정","start_sub":"홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.","start_store":"📚 책·웹툰 먼저 열기","start_store_sub":"/store/ — 전자책·수험서·웹툰·웹툴","start_play":"🎮 게임·운세 먼저 열기","start_play_sub":"/play/ — 무료 게임 100종·사주·타로·두뇌 나이·지원금","start_saved":"✓ 저장되었습니다 — 다음에 앱을 열 때 이 화면으로 시작합니다.","start_current":"지금 설정됨","start_open_now":"지금 바로 열기 →","start_set":"이걸로 설정","start_note":"앱(홈 화면 바로가기)을 새로 열 때 적용됩니다. 지금 열려 있는 화면은 그대로예요."},"en":{"bar_cta":"✨ Go Ad-Free · All Access","bar_manage":"⚙️ Manage Subscription","close":"Close","badge":"30% OFF","unsub_title":"✨ Go ad-free · everything included","unsub_sub":"Remove every ad and read every ebook, exam guide, life guide and GAMEOK playground — unlimited.","monthly_name":"Monthly","monthly_price":"$2.99","monthly_per":"/mo","annual_name":"Annual","annual_price":"$24.99","annual_per":"/yr","annual_note":"Save 30% vs monthly · just $2.08/mo","monthly_cta":"Start monthly","annual_cta":"Start annual (save 30%)","feat1":"Check out right away — no free missions needed · unlocked instantly with your email","feat2":"Auto-renews · cancel anytime","feat3":"100% ad-free across ebooks, webtoons, games and more","pay":"Pay with Apple Pay · Google Pay · Stripe Link · card (one-click first)","secure":"Secure checkout by Polar · subscription activates instantly","manage_title":"⚙️ Manage subscription","plan_label":"Current plan","expires_label":"Access until","source_label":"Billing via","status_label":"Status","source_polar":"Polar (international card)","source_groble":"Groble (Korea)","source_creem":"Creem","change_payment":"Change payment method · manage plan →","groble_note":"You can change your payment method or cancel in Groble: My Page → Subscriptions.","cancel_btn":"Cancel subscription","retention_title":"Wait! Even if you cancel, we'll gift you 10 free book credits!","retention_body":"Cancel now and we'll add 10 free book credits to your account right away. Keep your benefits until the end of the period, and use the credits on any book you like.","retention_accept":"Get 10 free credits and cancel","retention_keep":"Keep my subscription","retention_already_title":"You've already received this cycle's gift","retention_already_body":"The free-credit gift is given once per billing cycle. You can finish cancelling below.","gift_title":"10 free book credits added!","gift_body":"You now have {n} free credits. Keep enjoying your benefits until the end of the period, then finish cancelling below.","gift_finish_polar":"Finish cancelling in the customer portal →","gift_finish_groble":"Finish cancelling on Groble →","gift_mail":"We've sent a cancellation notice email.","gift_use":"Use my free credits →","gift_close":"Close","gift_login_required":"You're not signed in, so we couldn't add the gift. Please sign in again from the member page.","gift_error":"Something went wrong while adding the gift. Please try again shortly.","reason_not_subscribed":"There is no active subscription on this account.","reason_already_canceled":"This subscription is already scheduled to cancel. You can keep using it until the period ends.","reason_no_paid_history":"No paid subscription history was found, so the gift isn't available.","reason_already_granted":"The 10 free credits for this billing cycle have already been added.","reason_too_soon":"The free-credit gift is available once a week. Please try again later.","loading":"Loading…","status_active":"Active","status_cancel_requested":"Cancels at period end","status_past_due":"Payment issue","status_trialing":"Trial","status_terminated":"Ended","buy_title":"How would you like to read this book?","buy_sub":"① Buy just this book once, or ②③ subscribe to read every e-book, webtoon and game — 100% ad-free, unlimited.","buy_single_name":"① Just this book","buy_single_per":"yours forever","buy_single_note":"One-time payment · ad-free · yours to keep","buy_single_cta":"Buy just this book","buy_single_pending":"Single-book checkout coming soon","buy_single_pending_note":"Single-book checkout for this title is being prepared. The monthly and annual plans below work right now.","buy_single_free_link":"📩 Enter email & read this book free →","buy_monthly_name":"② Monthly ad-free plan","buy_monthly_note":"Every e-book, webtoon & game, unlimited + 100% ad-free","buy_annual_name":"③ Annual ad-free plan","buy_annual_note":"Save 30% vs monthly · just $2.08/mo","bar_start":"📱 Start screen","start_title":"📱 App start screen","start_sub":"Choose which screen opens first when you launch the home-screen app. You can change it anytime.","start_store":"📚 Books & webtoons first","start_store_sub":"/store/ — e-books, exam prep, webtoons, web tools","start_play":"🎮 Games & fortune first","start_play_sub":"/play/ — 100 free games, saju, tarot, brain age, benefits","start_saved":"✓ Saved — the app will open on this screen next time.","start_current":"Currently set","start_open_now":"Open now →","start_set":"Use this","start_note":"Applies next time you open the home-screen app. Your current screen stays as it is."},"ja":{"bar_cta":"✨ 広告なしで全部見る","bar_manage":"⚙️ サブスク管理","close":"閉じる","badge":"30% OFF","unsub_title":"✨ 広告なしで、すべて使い放題","unsub_sub":"広告をすべて消して、電子書籍・試験対策書・生活情報・GAMEOK ゲームパークを制限なしでご利用いただけます。","monthly_name":"月額プラン","monthly_price":"¥390","monthly_per":"/月","annual_name":"年額プラン","annual_price":"¥3,290","annual_per":"/年","annual_note":"月額より30%お得 · 月あたり約¥274","monthly_cta":"月額ではじめる","annual_cta":"年額ではじめる（30%オフ）","feat1":"無料ミッションなしですぐ決済 — ご登録メールですぐに利用可能","feat2":"自動更新 · いつでも解約可能","feat3":"電子書籍・ウェブトゥーン・ゲームなど、すべての広告を100%削除","pay":"お支払い方法：Apple Pay・Google Pay・Stripe Link・カード（ワンクリック優先）","secure":"Polar による安全な決済 · 決済後すぐにサブスク有効化","manage_title":"⚙️ サブスク管理","plan_label":"現在のプラン","expires_label":"利用期限","source_label":"決済方法","status_label":"ステータス","source_polar":"Polar（海外カード決済）","source_groble":"Groble（韓国国内決済）","source_creem":"Creem","change_payment":"お支払い方法の変更・プラン管理 →","groble_note":"Groble のマイページ → サブスク管理 からお支払い方法の変更や解約ができます。","cancel_btn":"解約する","retention_title":"ちょっと待ってください！解約しても無料閲覧券10枚をプレゼントします！","retention_body":"今解約されると、お約束の無料閲覧券10枚をすぐにアカウントへ追加します。残りの期間はサブスク特典をそのままご利用いただけ、閲覧券でお好きな本もすぐ読めます。","retention_accept":"無料閲覧券10枚を受け取って解約する","retention_keep":"サブスクを続ける","retention_already_title":"今回の期間のプレゼントはすでに受け取り済みです","retention_already_body":"無料閲覧券のプレゼントは1つの請求期間につき1回です。下から解約手続きを完了できます。","gift_title":"無料閲覧券10枚を追加しました！","gift_body":"現在の無料閲覧券は {n} 枚です。残りの期間は特典をそのままご利用いただき、下から解約を完了してください。","gift_finish_polar":"カスタマーポータルで解約を完了する →","gift_finish_groble":"Groble で解約を完了する →","gift_mail":"解約のご案内メールを送信しました。","gift_use":"無料閲覧券で本を読む →","gift_close":"閉じる","gift_login_required":"ログイン情報がないためプレゼントを追加できません。会員ページから再度ログインしてください。","gift_error":"プレゼントの追加中に問題が発生しました。しばらくしてからもう一度お試しください。","reason_not_subscribed":"現在有効なサブスクはありません。","reason_already_canceled":"すでに解約が予約されているサブスクです。残りの期間はそのままご利用いただけます。","reason_no_paid_history":"有料サブスクの履歴が確認できないため、プレゼントをお渡しできません。","reason_already_granted":"今回の請求期間の無料閲覧券10枚はすでに追加済みです。","reason_too_soon":"無料閲覧券のプレゼントは1週間間隔でお届けしています。しばらくしてからお試しください。","loading":"読み込み中…","status_active":"利用中","status_cancel_requested":"期間終了で解約","status_past_due":"お支払い確認中","status_trialing":"トライアル中","status_terminated":"終了","buy_title":"この本の読み方をお選びください","buy_sub":"① この本だけを単冊購入、または ②③ 広告なしサブスクで電子書籍・ウェブトゥーン・ゲーム全体を広告なしで無制限に。","buy_single_name":"① この本だけ単冊購入","buy_single_per":"永久保存","buy_single_note":"1回払い・広告なし・永久保存","buy_single_cta":"この本だけ購入する","buy_single_pending":"単冊決済は準備中","buy_single_pending_note":"この本の単冊決済は準備中です。下の月額・年額プランは今すぐご利用いただけます。","buy_single_free_link":"📩 メール登録してこの本を無料で読む →","buy_monthly_name":"② 月額 広告なしプラン","buy_monthly_note":"全書籍・ウェブトゥーン・ゲーム読み放題＋広告100%削除","buy_annual_name":"③ 年額 広告なしプラン","buy_annual_note":"月額より30%お得 · 月あたり約¥274","bar_start":"📱 起動画面","start_title":"📱 アプリの起動画面","start_sub":"ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。","start_store":"📚 本・ウェブトゥーンを先に開く","start_store_sub":"/store/ — 電子書籍・問題集・ウェブトゥーン・Webツール","start_play":"🎮 ゲーム・占いを先に開く","start_play_sub":"/play/ — 無料ゲーム100種・占い・タロット・脳年齢・支援金","start_saved":"✓ 保存しました — 次にアプリを開くとこの画面から始まります。","start_current":"現在の設定","start_open_now":"今すぐ開く →","start_set":"これに設定","start_note":"ホーム画面のアプリを次に開いたときから適用されます。今表示中の画面はそのままです。"},"zh":{"bar_cta":"✨ 免廣告看全部","bar_manage":"⚙️ 管理訂閱","close":"關閉","badge":"30% 折扣","unsub_title":"✨ 無廣告，全部無限看","unsub_sub":"移除所有廣告，所有電子書、考試教材、生活資訊與 GAMEOK 遊戲樂園皆可無限制使用。","monthly_name":"月繳方案","monthly_price":"NT$89","monthly_per":"/月","annual_name":"年繳方案","annual_price":"NT$749","annual_per":"/年","annual_note":"比月繳省 30% · 換算每月 NT$62","monthly_cta":"以月繳開始","annual_cta":"以年繳開始（省 30%）","feat1":"免免費任務，直接付款 — 用註冊信箱立即開通","feat2":"自動扣款 · 隨時可取消","feat3":"電子書・條漫・遊戲等，所有廣告 100% 移除","pay":"付款方式：Apple Pay · Google Pay · Stripe Link · 信用卡（一鍵優先）","secure":"由 Polar 安全結帳 · 付款後訂閱立即生效","manage_title":"⚙️ 管理訂閱","plan_label":"目前方案","expires_label":"使用期限","source_label":"付款方式","status_label":"狀態","source_polar":"Polar（海外刷卡）","source_groble":"Groble（韓國當地付款）","source_creem":"Creem","change_payment":"變更付款方式 · 管理方案 →","groble_note":"可在 Groble 的「我的頁面 → 訂閱管理」變更付款方式或取消訂閱。","cancel_btn":"取消訂閱","retention_title":"等等！取消訂閱也送您 10 張免費閱讀券！","retention_body":"現在取消，我們會立刻把 10 張免費閱讀券存入您的帳號。到期前仍可照常使用訂閱權益，閱讀券也能馬上用來開喜歡的書。","retention_accept":"收下 10 張免費閱讀券並取消","retention_keep":"繼續訂閱","retention_already_title":"本期禮物您已經領取過了","retention_already_body":"免費閱讀券禮物每個訂閱週期只送 1 次。您可以在下方完成取消訂閱。","gift_title":"已加入 10 張免費閱讀券！","gift_body":"您目前的免費閱讀券為 {n} 張。到期前仍可照常使用權益，請在下方完成取消。","gift_finish_polar":"在客戶入口網站完成取消 →","gift_finish_groble":"在 Groble 完成取消 →","gift_mail":"已寄出取消訂閱通知信。","gift_use":"用免費閱讀券看書 →","gift_close":"關閉","gift_login_required":"沒有登入資訊，無法加入禮物。請從會員頁面重新登入。","gift_error":"加入禮物時發生問題，請稍後再試。","reason_not_subscribed":"目前沒有有效的訂閱方案。","reason_already_canceled":"此訂閱已預約取消，到期前仍可照常使用。","reason_no_paid_history":"查無付費訂閱紀錄，無法提供禮物。","reason_already_granted":"本期訂閱週期的 10 張免費閱讀券已經加入過了。","reason_too_soon":"免費閱讀券禮物每週贈送一次，請稍後再試。","loading":"載入中…","status_active":"使用中","status_cancel_requested":"到期後取消","status_past_due":"付款確認中","status_trialing":"體驗中","status_terminated":"已結束","buy_title":"這本書要怎麼看？","buy_sub":"① 只買這一本單冊，或 ②③ 用無廣告訂閱，電子書・條漫・遊戲全部無廣告無限看。","buy_single_name":"① 只買這一本單冊","buy_single_per":"永久保存","buy_single_note":"一次付款・無廣告・永久保存","buy_single_cta":"只購買這一本","buy_single_pending":"單冊結帳準備中","buy_single_pending_note":"這本書的單冊結帳正在準備中。下方的月繳・年繳方案現在就能使用。","buy_single_free_link":"📩 填寫電子郵件，免費讀這本書 →","buy_monthly_name":"② 月繳 無廣告方案","buy_monthly_note":"全書・條漫・遊戲無限看＋廣告 100% 移除","buy_annual_name":"③ 年繳 無廣告方案","buy_annual_note":"比月繳省 30% · 換算每月 NT$62","bar_start":"📱 啟動畫面","start_title":"📱 應用程式啟動畫面","start_sub":"選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。","start_store":"📚 先開書籍・條漫","start_store_sub":"/store/ — 電子書・考試教材・條漫・網頁工具","start_play":"🎮 先開遊戲・命理","start_play_sub":"/play/ — 免費遊戲 100 款・四柱・塔羅・腦齡・補助金","start_saved":"✓ 已儲存 — 下次開啟應用程式時會從這個畫面開始。","start_current":"目前設定","start_open_now":"立即開啟 →","start_set":"設為這個","start_note":"從下次開啟主畫面應用程式起生效。目前畫面不會改變。"},"de":{"bar_cta":"✨ Werbefrei · Alles lesen","bar_manage":"⚙️ Abo verwalten","close":"Schließen","badge":"30 % sparen","unsub_title":"✨ Werbefrei – alles inklusive","unsub_sub":"Entfernen Sie jede Werbung und nutzen Sie alle E-Books, Prüfungsvorbereitungen, Ratgeber und den GAMEOK-Spielplatz ohne Limit.","monthly_name":"Monatlich","monthly_price":"2,99 €","monthly_per":"/Monat","annual_name":"Jährlich","annual_price":"24,99 €","annual_per":"/Jahr","annual_note":"30 % sparen · nur 2,08 €/Monat","monthly_cta":"Monatlich starten","annual_cta":"Jährlich starten (30 % sparen)","feat1":"Sofort bezahlen – keine kostenlosen Missionen nötig · sofort mit Ihrer E-Mail freigeschaltet","feat2":"Automatische Verlängerung · jederzeit kündbar","feat3":"100 % werbefrei – E-Books, Webtoons, Spiele und mehr","pay":"Zahlung: Apple Pay · Google Pay · Stripe Link · Karte (Ein-Klick zuerst)","secure":"Sichere Zahlung über Polar · Abo sofort aktiv","manage_title":"⚙️ Abo verwalten","plan_label":"Aktueller Tarif","expires_label":"Gültig bis","source_label":"Abrechnung über","status_label":"Status","source_polar":"Polar (internationale Karte)","source_groble":"Groble (Südkorea)","source_creem":"Creem","change_payment":"Zahlungsmethode ändern · Tarif verwalten →","groble_note":"Bei Groble können Sie unter Meine Seite → Abonnements die Zahlungsmethode ändern oder kündigen.","cancel_btn":"Abo kündigen","retention_title":"Moment! Auch bei einer Kündigung schenken wir Ihnen 10 Lesegutscheine!","retention_body":"Wenn Sie jetzt kündigen, schreiben wir Ihnen sofort 10 kostenlose Lesegutscheine gut. Ihre Vorteile bleiben bis zum Ende des Zeitraums erhalten und die Gutscheine können Sie sofort für jedes Buch nutzen.","retention_accept":"10 Gutscheine nehmen und kündigen","retention_keep":"Abo behalten","retention_already_title":"Das Geschenk für diesen Zeitraum haben Sie bereits erhalten","retention_already_body":"Die Lesegutscheine gibt es einmal pro Abrechnungszeitraum. Sie können die Kündigung unten abschließen.","gift_title":"10 kostenlose Lesegutscheine gutgeschrieben!","gift_body":"Sie haben jetzt {n} kostenlose Gutscheine. Nutzen Sie Ihre Vorteile bis zum Ende des Zeitraums und schließen Sie die Kündigung unten ab.","gift_finish_polar":"Kündigung im Kundenportal abschließen →","gift_finish_groble":"Kündigung auf Groble abschließen →","gift_mail":"Wir haben Ihnen eine Kündigungsbestätigung per E-Mail geschickt.","gift_use":"Meine Gutscheine einlösen →","gift_close":"Schließen","gift_login_required":"Sie sind nicht angemeldet, daher konnten wir das Geschenk nicht gutschreiben. Bitte melden Sie sich auf der Mitgliederseite erneut an.","gift_error":"Beim Gutschreiben ist ein Fehler aufgetreten. Bitte versuchen Sie es kurz danach erneut.","reason_not_subscribed":"Für dieses Konto besteht kein aktives Abo.","reason_already_canceled":"Dieses Abo ist bereits zur Kündigung vorgemerkt. Sie können es bis zum Ende des Zeitraums nutzen.","reason_no_paid_history":"Keine kostenpflichtige Abo-Historie gefunden – das Geschenk ist nicht verfügbar.","reason_already_granted":"Die 10 kostenlosen Gutscheine für diesen Abrechnungszeitraum wurden bereits gutgeschrieben.","reason_too_soon":"Die Lesegutscheine gibt es einmal pro Woche. Bitte versuchen Sie es später erneut.","loading":"Wird geladen…","status_active":"Aktiv","status_cancel_requested":"Endet zum Periodenende","status_past_due":"Zahlungsproblem","status_trialing":"Testphase","status_terminated":"Beendet","buy_title":"Wie möchten Sie dieses Buch lesen?","buy_sub":"① Nur dieses Buch einmal kaufen oder ②③ abonnieren und alle E-Books, Webtoons und Spiele werbefrei und unbegrenzt nutzen.","buy_single_name":"① Nur dieses Buch","buy_single_per":"für immer","buy_single_note":"Einmalzahlung · werbefrei · dauerhaft","buy_single_cta":"Nur dieses Buch kaufen","buy_single_pending":"Einzelkauf in Vorbereitung","buy_single_pending_note":"Der Einzelkauf für dieses Buch wird vorbereitet. Die Monats- und Jahrespläne unten funktionieren sofort.","buy_single_free_link":"📩 E-Mail eintragen und dieses Buch gratis lesen →","buy_monthly_name":"② Monatlich werbefrei","buy_monthly_note":"Alle E-Books, Webtoons & Spiele unbegrenzt + 100 % werbefrei","buy_annual_name":"③ Jährlich werbefrei","buy_annual_note":"30 % sparen · nur 2,08 €/Monat","bar_start":"📱 Startbildschirm","start_title":"📱 Startbildschirm der App","start_sub":"Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.","start_store":"📚 Zuerst Bücher & Webtoons","start_store_sub":"/store/ — E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools","start_play":"🎮 Zuerst Spiele & Horoskop","start_play_sub":"/play/ — 100 kostenlose Spiele, Saju, Tarot, Gehirnalter, Förderungen","start_saved":"✓ Gespeichert — die App startet nächstes Mal mit diesem Bildschirm.","start_current":"Aktuell eingestellt","start_open_now":"Jetzt öffnen →","start_set":"So einstellen","start_note":"Gilt beim nächsten Öffnen der Homescreen-App. Der aktuelle Bildschirm bleibt unverändert."},"fr":{"bar_cta":"✨ Sans pub · tout lire","bar_manage":"⚙️ Gérer l’abonnement","close":"Fermer","badge":"30 % de réduction","unsub_title":"✨ Sans publicité, tout est inclus","unsub_sub":"Supprimez toute la publicité et profitez de tous les ebooks, guides d’examen, guides pratiques et de l’aire de jeux GAMEOK sans limite.","monthly_name":"Mensuel","monthly_price":"2,99 €","monthly_per":"/mois","annual_name":"Annuel","annual_price":"24,99 €","annual_per":"/an","annual_note":"Économisez 30 % · soit 2,08 €/mois","monthly_cta":"Commencer au mensuel","annual_cta":"Commencer à l’annuel (30 % d’économie)","feat1":"Paiement immédiat – aucune mission gratuite · accès activé tout de suite avec votre e-mail","feat2":"Renouvellement automatique · résiliable à tout moment","feat3":"100 % sans publicité – ebooks, webtoons, jeux et plus","pay":"Paiement : Apple Pay · Google Pay · Stripe Link · carte (paiement en un clic en priorité)","secure":"Paiement sécurisé par Polar · abonnement activé immédiatement","manage_title":"⚙️ Gérer l’abonnement","plan_label":"Forfait actuel","expires_label":"Accès jusqu’au","source_label":"Facturé par","status_label":"Statut","source_polar":"Polar (carte internationale)","source_groble":"Groble (Corée du Sud)","source_creem":"Creem","change_payment":"Changer le moyen de paiement · gérer l’abonnement →","groble_note":"Sur Groble, vous pouvez modifier votre moyen de paiement ou résilier depuis Mon compte → Abonnements.","cancel_btn":"Résilier l’abonnement","retention_title":"Un instant ! Même en résiliant, nous vous offrons 10 crédits de lecture !","retention_body":"Si vous résiliez maintenant, nous ajoutons tout de suite 10 crédits de lecture gratuits à votre compte. Vous gardez vos avantages jusqu’à la fin de la période et pouvez utiliser les crédits sur le livre de votre choix.","retention_accept":"Recevoir 10 crédits et résilier","retention_keep":"Garder mon abonnement","retention_already_title":"Vous avez déjà reçu le cadeau de cette période","retention_already_body":"Les crédits de lecture sont offerts une fois par période de facturation. Vous pouvez finaliser la résiliation ci-dessous.","gift_title":"10 crédits de lecture gratuits ajoutés !","gift_body":"Vous avez maintenant {n} crédits gratuits. Profitez de vos avantages jusqu’à la fin de la période, puis finalisez la résiliation ci-dessous.","gift_finish_polar":"Finaliser la résiliation sur le portail client →","gift_finish_groble":"Finaliser la résiliation sur Groble →","gift_mail":"Nous vous avons envoyé un e-mail de confirmation de résiliation.","gift_use":"Utiliser mes crédits →","gift_close":"Fermer","gift_login_required":"Vous n’êtes pas connecté, le cadeau n’a donc pas pu être ajouté. Reconnectez-vous depuis la page membre.","gift_error":"Un problème est survenu lors de l’ajout du cadeau. Réessayez dans un instant.","reason_not_subscribed":"Aucun abonnement actif sur ce compte.","reason_already_canceled":"Cet abonnement est déjà programmé pour être résilié. Vous pouvez l’utiliser jusqu’à la fin de la période.","reason_no_paid_history":"Aucun historique d’abonnement payant trouvé : le cadeau n’est pas disponible.","reason_already_granted":"Les 10 crédits gratuits de cette période ont déjà été ajoutés.","reason_too_soon":"Les crédits de lecture sont offerts une fois par semaine. Réessayez plus tard.","loading":"Chargement…","status_active":"Actif","status_cancel_requested":"Prend fin à la fin de la période","status_past_due":"Problème de paiement","status_trialing":"Essai","status_terminated":"Terminé","buy_title":"Comment souhaitez-vous lire ce livre ?","buy_sub":"① Achetez uniquement ce livre une fois, ou ②③ abonnez-vous pour profiter sans limite et sans publicité de tous les ebooks, webtoons et jeux.","buy_single_name":"① Uniquement ce livre","buy_single_per":"à vie","buy_single_note":"Paiement unique · sans publicité · à conserver","buy_single_cta":"Acheter uniquement ce livre","buy_single_pending":"Achat à l'unité bientôt disponible","buy_single_pending_note":"L'achat à l'unité de ce livre est en préparation. Les formules mensuelle et annuelle ci-dessous fonctionnent tout de suite.","buy_single_free_link":"📩 Saisir l'e-mail et lire ce livre gratuitement →","buy_monthly_name":"② Formule mensuelle sans pub","buy_monthly_note":"Tous les ebooks, webtoons et jeux en illimité + 100 % sans publicité","buy_annual_name":"③ Formule annuelle sans pub","buy_annual_note":"Économisez 30 % · soit 2,08 €/mois","bar_start":"📱 Écran d'accueil","start_title":"📱 Écran de démarrage de l'app","start_sub":"Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.","start_store":"📚 Livres et webtoons d'abord","start_store_sub":"/store/ — ebooks, préparation d'examens, webtoons, outils web","start_play":"🎮 Jeux et divination d'abord","start_play_sub":"/play/ — 100 jeux gratuits, saju, tarot, âge cérébral, aides","start_saved":"✓ Enregistré — l'app s'ouvrira sur cet écran la prochaine fois.","start_current":"Défini actuellement","start_open_now":"Ouvrir maintenant →","start_set":"Choisir","start_note":"S'applique à la prochaine ouverture de l'app depuis l'écran d'accueil. L'écran actuel ne change pas."},"es":{"bar_cta":"✨ Sin anuncios · todo incluido","bar_manage":"⚙️ Gestionar suscripción","close":"Cerrar","badge":"30 % de descuento","unsub_title":"✨ Sin anuncios, todo incluido","unsub_sub":"Elimine todos los anuncios y disfrute sin límites de todos los ebooks, guías de examen, guías prácticas y la zona de juegos GAMEOK.","monthly_name":"Mensual","monthly_price":"2,99 €","monthly_per":"/mes","annual_name":"Anual","annual_price":"24,99 €","annual_per":"/año","annual_note":"Ahorre un 30 % · solo 2,08 €/mes","monthly_cta":"Empezar mensual","annual_cta":"Empezar anual (ahorre 30 %)","feat1":"Pague al instante: sin misiones gratuitas · acceso inmediato con su correo","feat2":"Renovación automática · cancele cuando quiera","feat3":"100 % sin anuncios en ebooks, webtoons, juegos y más","pay":"Pago: Apple Pay · Google Pay · Stripe Link · tarjeta (pago en un clic primero)","secure":"Pago seguro con Polar · la suscripción se activa al instante","manage_title":"⚙️ Gestionar suscripción","plan_label":"Plan actual","expires_label":"Acceso hasta","source_label":"Cobro mediante","status_label":"Estado","source_polar":"Polar (tarjeta internacional)","source_groble":"Groble (Corea del Sur)","source_creem":"Creem","change_payment":"Cambiar método de pago · gestionar plan →","groble_note":"En Groble puede cambiar el método de pago o cancelar en Mi página → Suscripciones.","cancel_btn":"Cancelar suscripción","retention_title":"¡Un momento! Aunque cancele, le regalamos 10 créditos de lectura gratis","retention_body":"Si cancela ahora, añadiremos al instante 10 créditos de lectura gratis a su cuenta. Mantiene sus ventajas hasta el final del periodo y puede usar los créditos en el libro que quiera.","retention_accept":"Recibir 10 créditos y cancelar","retention_keep":"Mantener mi suscripción","retention_already_title":"Ya ha recibido el regalo de este periodo","retention_already_body":"Los créditos de lectura se regalan una vez por periodo de facturación. Puede finalizar la cancelación abajo.","gift_title":"¡Se han añadido 10 créditos de lectura gratis!","gift_body":"Ahora tiene {n} créditos gratis. Disfrute de sus ventajas hasta el final del periodo y finalice la cancelación abajo.","gift_finish_polar":"Finalizar la cancelación en el portal de clientes →","gift_finish_groble":"Finalizar la cancelación en Groble →","gift_mail":"Le hemos enviado un correo de confirmación de cancelación.","gift_use":"Usar mis créditos →","gift_close":"Cerrar","gift_login_required":"No ha iniciado sesión, así que no pudimos añadir el regalo. Vuelva a iniciar sesión desde la página de miembro.","gift_error":"Hubo un problema al añadir el regalo. Inténtelo de nuevo en un momento.","reason_not_subscribed":"No hay una suscripción activa en esta cuenta.","reason_already_canceled":"Esta suscripción ya está programada para cancelarse. Puede seguir usándola hasta el final del periodo.","reason_no_paid_history":"No se encontró historial de suscripción de pago, por lo que el regalo no está disponible.","reason_already_granted":"Los 10 créditos gratis de este periodo ya se añadieron.","reason_too_soon":"Los créditos de lectura se regalan una vez por semana. Inténtelo más tarde.","loading":"Cargando…","status_active":"Activa","status_cancel_requested":"Termina al final del periodo","status_past_due":"Problema de pago","status_trialing":"Prueba","status_terminated":"Finalizada","buy_title":"¿Cómo quiere leer este libro?","buy_sub":"① Compre solo este libro una vez, o ②③ suscríbase para leer todos los ebooks, webtoons y juegos sin anuncios y sin límites.","buy_single_name":"① Solo este libro","buy_single_per":"para siempre","buy_single_note":"Pago único · sin anuncios · suyo para siempre","buy_single_cta":"Comprar solo este libro","buy_single_pending":"Compra individual en preparación","buy_single_pending_note":"La compra individual de este libro está en preparación. Los planes mensual y anual de abajo ya funcionan.","buy_single_free_link":"📩 Escriba su correo y lea este libro gratis →","buy_monthly_name":"② Plan mensual sin anuncios","buy_monthly_note":"Todos los ebooks, webtoons y juegos sin límite + 100 % sin anuncios","buy_annual_name":"③ Plan anual sin anuncios","buy_annual_note":"Ahorre un 30 % · solo 2,08 €/mes","bar_start":"📱 Pantalla inicio","start_title":"📱 Pantalla de inicio de la app","start_sub":"Elija qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puede cambiarla cuando quiera.","start_store":"📚 Primero libros y webtoons","start_store_sub":"/store/ — ebooks, guías de examen, webtoons, herramientas web","start_play":"🎮 Primero juegos y adivinación","start_play_sub":"/play/ — 100 juegos gratis, saju, tarot, edad cerebral, ayudas","start_saved":"✓ Guardado — la app se abrirá en esta pantalla la próxima vez.","start_current":"Configurado ahora","start_open_now":"Abrir ahora →","start_set":"Usar esta","start_note":"Se aplica la próxima vez que abra la app desde la pantalla principal. La pantalla actual no cambia."}}};
   var LOCALES = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var POLAR_LOCALE = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-TW', de: 'de', fr: 'fr', es: 'es' };
   var LS_TOKEN = 'korenart_member_token_v1';
@@ -117,7 +117,10 @@
     barEl: null,
     modalEl: null,
     lastFocus: null,
-    prevOverflow: ''
+    prevOverflow: '',
+    buy: null,
+    buyReq: 0,
+    startSaved: ''
   };
 
   function apiBase() {
@@ -182,6 +185,35 @@
   function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
   function $(sel, root) { return (root || document).querySelector(sel); }
 
+
+  /* ---------- 상단 3탭 네비게이션: 📚 책·웹툰 | 🎮 게임 | 🔮 사주·운세 (korenart.kr · gameok.net · 사주·운세 공통 디자인) ---------- */
+  var PLAT_TABS = {
+    ko: ["📚 책·웹툰", "🎮 게임", "🔮 사주·운세"],
+    en: ["📚 Books·Webtoons", "🎮 Games", "🔮 Fortune"],
+    ja: ["📚 本・ウェブトゥーン", "🎮 ゲーム", "🔮 占い・運勢"],
+    zh: ["📚 書籍・條漫", "🎮 遊戲", "🔮 命理・運勢"],
+    de: ["📚 Bücher·Webtoons", "🎮 Spiele", "🔮 Horoskop"],
+    fr: ["📚 Livres·Webtoons", "🎮 Jeux", "🔮 Divination"],
+    es: ["📚 Libros·Webtoons", "🎮 Juegos", "🔮 Adivinación"]
+  };
+  function mountPlatformTabs() {
+    try {
+      if (document.querySelector('.kptabs')) return;
+      var lg = normalizeLang(S.lang) || pageLang() || 'ko';
+      var lb = PLAT_TABS[lg] || PLAT_TABS.ko;
+      var s4 = startLang4(lg);
+      var nav = el('nav', { class: 'kptabs', 'data-kp-tabs': '1', 'aria-label': 'KORENART PRESS · GAMEOK' });
+      var a1 = el('a', { class: 'kptab kptab--on', 'data-kptab': 'books', 'aria-current': 'page', href: '/store/' + s4 + '/' }, lb[0]);
+      var a2 = el('a', { class: 'kptab', 'data-kptab': 'games', href: '/play/' + lg + '/' }, lb[1]);
+      var a3 = el('a', { class: 'kptab', 'data-kptab': 'fortune', href: 'https://gameok.net/fortune/' + lg + '/' }, lb[2]);
+      nav.appendChild(a1); nav.appendChild(a2); nav.appendChild(a3);
+      var host = document.body;
+      if (!host) return;
+      var ref = (S.barEl && S.barEl.parentNode === host) ? S.barEl : host.firstChild;
+      if (ref) host.insertBefore(nav, ref); else host.appendChild(nav);
+    } catch (e) {}
+  }
+
   /* ---------- top bar ---------- */
   function mountBar() {
     if (S.barEl && S.barEl.parentNode) return;
@@ -190,6 +222,9 @@
     var btn = el('button', { type: 'button', class: 'ksm-bar__btn', 'data-ksm': 'bar-btn' });
     btn.addEventListener('click', function () { openModal(); });
     inner.appendChild(btn);
+    var sbtn = el('button', { type: 'button', class: 'ksm-bar__btn ksm-bar__btn--start', 'data-ksm': 'start-btn' });
+    sbtn.addEventListener('click', function () { openStart(); });
+    inner.appendChild(sbtn);
     bar.appendChild(inner);
     document.body.insertBefore(bar, document.body.firstChild);
     S.barEl = bar;
@@ -206,6 +241,8 @@
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', S.modalEl && S.modalEl.parentNode ? 'true' : 'false');
     S.barEl.classList.toggle('ksm-bar--sub', sub);
+    var sb = $('[data-ksm="start-btn"]', S.barEl);
+    if (sb) { sb.textContent = S.t.bar_start; sb.setAttribute('aria-label', S.t.start_title); sb.setAttribute('aria-haspopup', 'dialog'); }
   }
 
   /* ---------- modal skeleton ---------- */
@@ -237,7 +274,7 @@
     else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
   }
 
-  function openModal() {
+  function openModal(forceView) {
     ensureModal();
     if (!S.modalEl.parentNode) {
       S.prevOverflow = document.documentElement.style.overflow;
@@ -247,8 +284,10 @@
     S.lastFocus = document.activeElement;
     S.modalEl.hidden = false;
     S.modalEl.classList.add('ksm-open');
-    S.view = isSubscribed(S.member) ? 'manage' : 'unsub';
+    var fv = (typeof forceView === 'string' && forceView) ? forceView : '';
+    S.view = fv || (isSubscribed(S.member) ? 'manage' : 'unsub');
     S.message = '';
+    if (S.view === 'start') S.startSaved = '';
     render();
     var closeBtn = $('[data-ksm="close"]', S.modalEl);
     if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
@@ -285,6 +324,8 @@
     if (dlgEl) { dlgEl.setAttribute('data-view', S.view); dlgEl.setAttribute('aria-labelledby', 'ksm-title'); }
 
     if (S.view === 'unsub') renderUnsub(title, body, foot);
+    else if (S.view === 'buy') renderBuy(title, body, foot);
+    else if (S.view === 'start') renderStart(title, body, foot);
     else if (S.view === 'manage') renderManage(title, body, foot);
     else if (S.view === 'retention') renderRetention(title, body, foot);
     else if (S.view === 'already') renderAlready(title, body, foot);
@@ -340,6 +381,223 @@
     foot.appendChild(actionBtn(S.t.close, false, closeModal, { 'data-ksm': 'foot-close' }));
   }
 
+  /* ---------- 3단 구매 선택 팝업 (① 단권 + ② 월 구독 + ③ 연 구독 30% 할인) ---------- */
+  var LS_START = 'korenart_start_screen_v1';
+  var CHECKOUT_CACHE = null, CHECKOUT_PROMISE = null;
+
+  function startLang4(l) {
+    var s = normalizeLang(l) || 'en';
+    if (s === 'de' || s === 'fr' || s === 'es') return 'en';
+    return s;
+  }
+  function getStartScreen() { var v = lsGet(LS_START); return (v === 'play' || v === 'store') ? v : ''; }
+  function setStartScreen(v) { if (v === 'play' || v === 'store') lsSet(LS_START, v); }
+  function storeHomeUrl() { return '/store/' + startLang4(S.lang) + '/'; }
+  function playHomeUrl() { return '/play/' + (normalizeLang(S.lang) || 'en') + '/'; }
+
+  function pageSlug() {
+    var p = String(location.pathname || '');
+    var m = p.match(/\/read\/([a-z0-9-]+)\//i); if (m) return m[1];
+    m = p.match(/\/store\/p\/(?:ko|en|ja|zh)\/([a-z0-9-]+)\.html/i); if (m) return m[1];
+    return '';
+  }
+  function pageLang() {
+    var h = '';
+    try { h = normalizeLang(document.documentElement && document.documentElement.getAttribute('lang')); } catch (e) {}
+    if (h) return h;
+    var m = String(location.pathname || '').match(/\/(?:store\/p|store)\/(ko|en|ja|zh)(?:\/|\.|$)/i);
+    if (m) return normalizeLang(m[1]);
+    return normalizeLang(navigator.language || '') || 'en';
+  }
+  function domPrice() {
+    try {
+      var el = document.querySelector('.pd__price b');
+      if (el && el.textContent && el.textContent.trim()) return el.textContent.trim();
+    } catch (e) {}
+    try {
+      var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+      for (var i = 0; i < blocks.length; i++) {
+        var d = null;
+        try { d = JSON.parse(blocks[i].textContent || '{}'); } catch (e) { continue; }
+        var o = d && d.offers;
+        if (!o) continue;
+        var arr = Object.prototype.toString.call(o) === '[object Array]' ? o : [o];
+        for (var j = 0; j < arr.length; j++) {
+          var pr = arr[j] && arr[j].price, cur = arr[j] && arr[j].priceCurrency;
+          if (pr == null) continue;
+          var n = Number(pr);
+          if (cur === 'KRW') return '₩' + (isFinite(n) ? n.toLocaleString('ko-KR') : pr);
+          if (cur === 'USD') return 'US$' + String(pr).replace(/\.00$/, '');
+          if (cur === 'JPY') return '¥' + (isFinite(n) ? n.toLocaleString('ja-JP') : pr);
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function loadCheckoutJson() {
+    if (CHECKOUT_CACHE) return Promise.resolve(CHECKOUT_CACHE);
+    if (CHECKOUT_PROMISE) return CHECKOUT_PROMISE;
+    try {
+      CHECKOUT_PROMISE = fetch('/assets/data/checkout-links.json', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) CHECKOUT_CACHE = j; return j; })
+        .catch(function () { return null; });
+    } catch (e) { CHECKOUT_PROMISE = Promise.resolve(null); }
+    return CHECKOUT_PROMISE;
+  }
+  function fillBuyData() {
+    if (!S.buy) return Promise.resolve();
+    var req = ++S.buyReq;
+    if (S.buy.urlChecked && S.buy.price) return Promise.resolve();
+    return loadCheckoutJson().then(function (j) {
+      if (req !== S.buyReq || !S.buy) return;
+      var lang = S.buy.lang || pageLang();
+      var u4 = startLang4(lang);
+      var slug = S.buy.slug || pageSlug();
+      if (j) {
+        var links = (j.links && j.links[slug]) || null;
+        var reads = (j.reads && j.reads[slug]) || null;
+        if (!S.buy.url) {
+          if (links && links[u4]) S.buy.url = links[u4];
+          else if (reads && reads.url && normalizeLang(reads.lang) === lang) S.buy.url = reads.url;
+          else if (reads && reads.url && !links) S.buy.url = reads.url;
+        }
+        if (!S.buy.price && reads && reads.price) S.buy.price = reads.price;
+      }
+      if (!S.buy.price) S.buy.price = domPrice() || '';
+      S.buy.urlChecked = true;
+      if (S.modalEl && S.modalEl.parentNode && S.view === 'buy') render();
+    });
+  }
+  function openBuy(opts) {
+    opts = opts || {};
+    var lang = normalizeLang(opts.lang) || pageLang() || S.lang;
+    if (lang !== S.lang) setLang(lang);
+    ensureModal();
+    if (!S.modalEl.parentNode) {
+      S.prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.appendChild(S.modalEl);
+    }
+    S.lastFocus = document.activeElement;
+    S.modalEl.hidden = false;
+    S.modalEl.classList.add('ksm-open');
+    S.buy = {
+      slug: opts.slug || pageSlug(),
+      lang: lang,
+      price: opts.price || domPrice() || '',
+      url: opts.url || '',
+      urlChecked: !!opts.url,
+      title: opts.title || ''
+    };
+    S.view = 'buy';
+    S.message = '';
+    render();
+    var closeBtn = $('[data-ksm="close"]', S.modalEl);
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+    updateBar();
+    try { document.dispatchEvent(new CustomEvent('ksm:open', { detail: { lang: S.lang, view: 'buy' } })); } catch (e) {}
+    fillBuyData();
+  }
+  function openStart() { openModal('start'); }
+
+  function renderBuy(title, body, foot) {
+    title.textContent = S.t.buy_title;
+    body.appendChild(el('p', { class: 'ksm-sub', 'data-ksm': 'buy-sub' }, S.t.buy_sub));
+    var grid = el('div', { class: 'ksm-plans ksm-plans--buy' });
+    var b = S.buy || {};
+
+    /* ① 이 책만 단권 구매 */
+    var cardS = el('div', { class: 'ksm-plan ksm-plan--single', 'data-ksm': 'plan-single' });
+    cardS.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.buy_single_name));
+    var priceS = el('div', { class: 'ksm-plan__price' });
+    priceS.appendChild(el('span', { class: 'ksm-plan__num', 'data-ksm': 'single-price' }, b.price || '…'));
+    priceS.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.buy_single_per));
+    cardS.appendChild(priceS);
+    cardS.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.buy_single_note));
+    if (b.url) {
+      cardS.setAttribute('data-has-url', '1');
+      cardS.appendChild(linkBtn(b.url, S.t.buy_single_cta, false));
+    } else if (b.urlChecked) {
+      cardS.setAttribute('data-pending', '1');
+      var pend = actionBtn(S.t.buy_single_pending, false, function () {}, { 'data-ksm': 'single-pending' });
+      pend.disabled = true;
+      cardS.appendChild(pend);
+      cardS.appendChild(el('div', { class: 'ksm-plan__note ksm-plan__note--warn', 'data-ksm': 'single-pending-note' }, S.t.buy_single_pending_note));
+      var fl = el('a', { class: 'ksm-btn ksm-btn--ghost ksm-btn--sm', href: '/store/member/?lang=' + startLang4(S.lang), 'data-ksm': 'single-free' });
+      fl.textContent = S.t.buy_single_free_link;
+      cardS.appendChild(fl);
+    } else {
+      var ld = actionBtn(S.t.loading, false, function () {}, { 'data-ksm': 'single-loading' });
+      ld.disabled = true;
+      cardS.appendChild(ld);
+    }
+
+    /* ② 월 무광고 구독 */
+    var cardM = el('div', { class: 'ksm-plan', 'data-ksm': 'plan-monthly' });
+    cardM.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.buy_monthly_name));
+    var priceM = el('div', { class: 'ksm-plan__price' });
+    priceM.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.monthly_price));
+    priceM.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.monthly_per));
+    cardM.appendChild(priceM);
+    cardM.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.buy_monthly_note));
+    cardM.appendChild(linkBtn(monthlyUrl(), S.t.monthly_cta, false));
+
+    /* ③ 연 무광고 구독 (30% 할인) */
+    var cardA = el('div', { class: 'ksm-plan ksm-plan--annual', 'data-ksm': 'plan-annual' });
+    cardA.appendChild(el('span', { class: 'ksm-plan__badge', 'data-ksm': 'badge' }, S.t.badge));
+    cardA.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.buy_annual_name));
+    var priceA = el('div', { class: 'ksm-plan__price' });
+    priceA.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.annual_price));
+    priceA.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.annual_per));
+    cardA.appendChild(priceA);
+    cardA.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.buy_annual_note));
+    cardA.appendChild(linkBtn(annualUrl(), S.t.annual_cta, true));
+
+    grid.appendChild(cardS); grid.appendChild(cardM); grid.appendChild(cardA);
+    body.appendChild(grid);
+
+    var ul = el('ul', { class: 'ksm-feats' });
+    [S.t.feat1, S.t.feat2, S.t.feat3].forEach(function (x) { ul.appendChild(el('li', null, x)); });
+    body.appendChild(ul);
+    body.appendChild(el('p', { class: 'ksm-pay', 'data-ksm': 'pay' }, S.t.pay));
+    body.appendChild(el('p', { class: 'ksm-small' }, S.t.secure));
+    foot.appendChild(actionBtn(S.t.close, false, closeModal, { 'data-ksm': 'foot-close' }));
+  }
+
+  /* ---------- 앱 시작 화면 설정 (📚 책·웹툰 먼저 vs 🎮 게임·운세 먼저) ---------- */
+  function renderStart(title, body, foot) {
+    title.textContent = S.t.start_title;
+    body.appendChild(el('p', { class: 'ksm-sub', 'data-ksm': 'start-sub' }, S.t.start_sub));
+    var cur = getStartScreen() || 'store';
+    var grid = el('div', { class: 'ksm-startopts' });
+    [['store', S.t.start_store, S.t.start_store_sub, storeHomeUrl()],
+     ['play', S.t.start_play, S.t.start_play_sub, playHomeUrl()]].forEach(function (o) {
+      var on = cur === o[0];
+      var card = el('div', { class: 'ksm-startopt' + (on ? ' ksm-startopt--on' : ''), 'data-ksm': 'start-' + o[0], 'data-choice': o[0], 'data-on': on ? '1' : '0' });
+      card.appendChild(el('div', { class: 'ksm-startopt__t' }, o[1]));
+      card.appendChild(el('div', { class: 'ksm-startopt__s' }, o[2]));
+      if (on) card.appendChild(el('span', { class: 'ksm-startopt__now' }, S.t.start_current));
+      var row = el('div', { class: 'ksm-startopt__row' });
+      var pick = actionBtn(on ? S.t.start_current : S.t.start_set, !on, function () {
+        setStartScreen(o[0]);
+        S.startSaved = o[0];
+        render();
+      }, { 'data-ksm': 'start-pick-' + o[0] });
+      if (on) pick.disabled = true;
+      row.appendChild(pick);
+      var now = el('a', { class: 'ksm-btn ksm-btn--ghost ksm-btn--sm', href: o[3], 'data-ksm': 'start-open-' + o[0] });
+      now.textContent = S.t.start_open_now;
+      row.appendChild(now);
+      card.appendChild(row);
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+    if (S.startSaved) body.appendChild(el('p', { class: 'ksm-msg ksm-msg--ok', 'data-ksm': 'start-saved', role: 'status' }, S.t.start_saved));
+    body.appendChild(el('p', { class: 'ksm-small', 'data-ksm': 'start-note' }, S.t.start_note));
+    foot.appendChild(actionBtn(S.t.close, false, closeModal, { 'data-ksm': 'foot-close' }));
+  }
+
   function renderManage(title, body, foot) {
     title.textContent = S.t.manage_title;
     var m = S.member || {};
@@ -379,6 +637,10 @@
     }, { 'data-ksm': 'cancel' }));
     cancelWrap.appendChild(el('p', { class: 'ksm-small' }, S.t.feat2));
     body.appendChild(cancelWrap);
+
+    var startWrap = el('div', { class: 'ksm-actions', 'data-ksm': 'manage-start-wrap' });
+    startWrap.appendChild(actionBtn(S.t.start_title, false, function () { S.view = 'start'; S.startSaved = ''; render(); }, { 'data-ksm': 'manage-start' }));
+    body.appendChild(startWrap);
 
     foot.appendChild(actionBtn(S.t.close, false, closeModal, { 'data-ksm': 'foot-close' }));
   }
@@ -497,8 +759,8 @@
     S.inited = true;
 
     if (cfg.autoMount !== false) {
-      if (document.body) mountBar();
-      else document.addEventListener('DOMContentLoaded', mountBar);
+      if (document.body) { mountBar(); mountPlatformTabs(); }
+      else document.addEventListener('DOMContentLoaded', function () { mountBar(); mountPlatformTabs(); });
     }
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && S.modalEl && S.modalEl.parentNode) closeModal();
@@ -527,11 +789,15 @@
   function setMember(m) { applyMember(m); updateBar(); if (S.modalEl && S.modalEl.parentNode) render(); }
 
   window.KORENART_SUB_MODAL = {
-    version: '2026-12-22',
+    version: '2026-12-22b',
     locales: LOCALES,
     init: init,
     open: openModal,
+    openBuy: openBuy,
+    openStart: openStart,
     close: closeModal,
+    getStartScreen: getStartScreen,
+    setStartScreen: setStartScreen,
     refresh: function () { return refresh(true); },
     setLang: setLang,
     setMember: setMember,
@@ -543,6 +809,397 @@
     t: function (key) { return S.t ? S.t[key] : ''; },
     i18n: I18N_DATA
   };
+
+  /* ---------- 구매하기(광고 없음) 버튼 → 3단 선택 팝업 (PDP 히어로 · 리더 잠금 창) ---------- */
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1) return;
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest('a.pdp-hero__cta--sub, #mz-gate-sub-link, .mz-gate__buy') : null;
+    if (!a) return;
+    ev.preventDefault();
+    try {
+      var gate = a.closest ? a.closest('#mz-gate') : null;
+      if (gate) { var gx = gate.querySelector('.mz-gate__x'); if (gx) gx.click(); }
+    } catch (e) {}
+    openBuy({ lang: pageLang() });
+  }, true);
+
+  /* ---------- 상세 페이지(PDP) 표지 아래 미리보기 썸네일 → 표지 자리에 크게 전환(갤러리) ----------
+     원인: .pdone__thumb 는 정적 <div>+<img> 뿐이고 클릭 핸들러/링크가 전혀 없어 눌러도 아무 반응이 없었다. */
+  function pdpThumbSetup() {
+    try {
+      var thumbs = document.querySelectorAll('.pdone__media .pdone__thumb');
+      for (var i = 0; i < thumbs.length; i++) {
+        var t = thumbs[i];
+        if (t.getAttribute('data-kp-thumb') === '1') continue;
+        t.setAttribute('data-kp-thumb', '1');
+        t.setAttribute('role', 'button');
+        t.setAttribute('tabindex', '0');
+        var im = t.querySelector('img');
+        t.setAttribute('aria-label', (im && im.alt) || (S.lang === 'ja' ? 'ページのプレビューを表示' : S.lang === 'zh' ? '檢視內頁預覽' : S.lang === 'en' ? 'Preview inside pages' : '속지 미리보기'));
+      }
+    } catch (e) {}
+  }
+  function pdpThumbActivate(th) {
+    var media = th && th.parentNode;
+    if (!media) return;
+    var main = null, kids = media.children;
+    for (var i = 0; i < kids.length; i++) { if (kids[i].tagName === 'IMG') { main = kids[i]; break; } }
+    if (!main) return;
+    if (!main.getAttribute('data-kp-cover')) main.setAttribute('data-kp-cover', main.getAttribute('src') || '');
+    var img = th.querySelector('img');
+    if (!img) return;
+    var active = th.classList.contains('is-active');
+    var prev = document.querySelectorAll('.pdone__media .pdone__thumb.is-active');
+    for (var j = 0; j < prev.length; j++) prev[j].classList.remove('is-active');
+    if (active) {
+      main.setAttribute('src', main.getAttribute('data-kp-cover'));
+    } else {
+      main.setAttribute('src', img.getAttribute('src'));
+      th.classList.add('is-active');
+    }
+  }
+  document.addEventListener('click', function (ev) {
+    var tgt = ev.target;
+    var th = (tgt && tgt.closest) ? tgt.closest('.pdone__media .pdone__thumb') : null;
+    if (th) { ev.preventDefault(); pdpThumbActivate(th); return; }
+    if (tgt && tgt.tagName === 'IMG' && tgt.getAttribute('data-kp-cover')) {
+      var media = tgt.parentNode;
+      if (media && media.classList && media.classList.contains('pdone__media')) {
+        var act = media.querySelector('.pdone__thumb.is-active');
+        if (act) act.classList.remove('is-active');
+        tgt.setAttribute('src', tgt.getAttribute('data-kp-cover'));
+      }
+    }
+  }, false);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var th = ev.target && ev.target.closest ? ev.target.closest('.pdone__media .pdone__thumb') : null;
+    if (th) { ev.preventDefault(); pdpThumbActivate(th); }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pdpThumbSetup);
+  else pdpThumbSetup();
+
+  /* ============================================================
+     korenart.kr PWA — 앱 문맥 판별(standalone · ?app=1) · /play/ 링크 ?app=1 부착 ·
+     앱 내부 설치 유도 숨김 · 서비스워커 등록 · 뒤로가기 종료 확인 가드 (7개국)
+     ============================================================ */
+  (function () {
+    'use strict';
+    var K_FROMAPP = 'korenart_from_app_v1';
+    function mqStandalone() {
+      try {
+        var mq = window.matchMedia;
+        if (!mq) return false;
+        if (mq('(display-mode: standalone)').matches) return true;
+        if (mq('(display-mode: fullscreen)').matches) return true;
+        if (mq('(display-mode: minimal-ui)').matches) return true;
+        if (mq('(display-mode: window-controls-overlay)').matches) return true;
+      } catch (e) {}
+      try { if (navigator.standalone === true) return true; } catch (e) {}
+      return false;
+    }
+    function fromAppUrl() {
+      try {
+        if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
+        if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
+      } catch (e) {}
+      return false;
+    }
+    var standalone = mqStandalone();
+    var inApp = standalone || fromAppUrl();
+    if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} }
+    try { if (sessionStorage.getItem(K_FROMAPP) === '1') inApp = true; } catch (e) {}
+    try { if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) inApp = true; } catch (e) {}
+
+    /* 앱 안에서 /play/·gameok.net 으로 넘어갈 때 ?app=1 자동 부착 → 그쪽 설치 배너 100% 숨김 */
+    function addAppParam(a) {
+      if (!inApp) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || /^(javascript:|mailto:|tel:|#)/i.test(href)) return;
+      var u;
+      try { u = new URL(href, location.href); } catch (e) { return; }
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
+      var same = (u.hostname === location.hostname);
+      if (same) { if (!/^\/play(\/|$)/.test(u.pathname)) return; }
+      else if (!/(^|\.)(korenart\.kr|gameok\.net)$/i.test(u.hostname)) return;
+      if (/(?:[?&])(?:app=1|fromapp=1)(?:&|$)/.test(u.search)) return;
+      u.search = (u.search ? u.search + '&' : '?') + 'app=1';
+      a.setAttribute('href', same ? (u.pathname + u.search + u.hash) : u.href);
+    }
+    function markAppLinks() {
+      if (!inApp) return;
+      try {
+        var links = document.querySelectorAll('a[href]');
+        for (var i = 0; i < links.length; i++) addAppParam(links[i]);
+      } catch (e) {}
+    }
+
+    if (inApp) {
+      try { document.documentElement.setAttribute('data-kp-app', standalone ? 'standalone' : 'app'); } catch (e) {}
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markAppLinks);
+      else markAppLinks();
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (a) addAppParam(a);
+      }, true);
+      try {
+        var hst = document.createElement('style');
+        hst.id = 'kp-app-hide-install';
+        hst.textContent = '[data-kp-install],[data-install-banner],.kp-install,.kp-install-banner,.kp-install-modal{display:none!important}';
+        (document.head || document.documentElement).appendChild(hst);
+      } catch (e) {}
+    }
+
+    /* 서비스워커 — korenart.kr scope '/' (/play/ 는 자체 sw.js 사용) */
+    try {
+      if ('serviceWorker' in navigator) {
+        var pth = String(location.pathname || '');
+        if (!/^\/play(\/|$)/.test(pth)) {
+          navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+            try { reg.update(); } catch (e) {}
+          }).catch(function () {});
+        }
+      }
+    } catch (e) {}
+
+    window.KorenartPWA = { standalone: standalone, inApp: inApp, markAppLinks: markAppLinks };
+
+    /* ---------- 뒤로가기 종료 확인 가드 (앱 문맥 전용) ---------- */
+    if (!inApp) return;
+    var TXT = {
+      ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
+      en: { title: 'Exit the app?', cancel: 'Cancel', exit: 'Exit' },
+      ja: { title: 'アプリを終了しますか？', cancel: 'キャンセル', exit: '終了' },
+      zh: { title: '確定要退出應用程式嗎？', cancel: '取消', exit: '退出' },
+      de: { title: 'App beenden?', cancel: 'Abbrechen', exit: 'Beenden' },
+      fr: { title: "Quitter l'application ?", cancel: 'Annuler', exit: 'Quitter' },
+      es: { title: '¿Salir de la aplicación?', cancel: 'Cancelar', exit: 'Salir' }
+    };
+    var gLang = pageLang();
+    var T = TXT[gLang] || TXT.en;
+    var DOC = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    var K_STACK = 'korenart_app_stack_v1';
+    var G = { modal: null, modalOpen: false, exiting: false, activated: false, guard: false, depth: 0, lastFocus: null };
+
+    function readStack() {
+      try { var a = JSON.parse(sessionStorage.getItem(K_STACK) || '[]'); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; }
+      catch (e) { return []; }
+    }
+    function writeStack(a) { try { sessionStorage.setItem(K_STACK, JSON.stringify(a)); } catch (e) {} }
+    function hasGuardState() { try { var s = history.state; return !!(s && s.kpExitGuard); } catch (e) { return false; } }
+    function stateDepth() { try { var s = history.state; if (s && s.kpExitGuard && typeof s.kpDepth === 'number') return s.kpDepth; } catch (e) {} return 0; }
+    function navType() { try { var e = performance.getEntriesByType && performance.getEntriesByType('navigation'); return (e && e[0] && e[0].type) || 'navigate'; } catch (e) { return 'navigate'; } }
+
+    function pushGuard(force) {
+      if (G.exiting) return false;
+      if (G.guard && !force) return false;
+      try {
+        G.depth = (G.depth || 0) + 1;
+        history.pushState({ kpExitGuard: 1, pwaGuard: 1, kpDoc: DOC, kpDepth: G.depth, t: Date.now() }, '', location.href);
+        G.guard = true;
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* 화면(문서) 프레임 스택 — 이 앱 안에서 몇 번째 페이지인지 기억해 '진짜 이전 페이지'와 '앱 종료'를 구분 */
+    var stack = readStack();
+    var nt = navType();
+    var st0 = null; try { st0 = history.state; } catch (e) {}
+    if (nt === 'back_forward') {
+      if (st0 && st0.kpExitGuard && st0.kpDoc) {
+        DOC = st0.kpDoc;
+        var idx = -1;
+        for (var i = 0; i < stack.length; i++) if (stack[i] && stack[i].doc === DOC) idx = i;
+        if (idx >= 0) stack = stack.slice(0, idx + 1);
+        else stack.push({ doc: DOC, url: location.pathname });
+        G.depth = stateDepth() || 1;
+        G.guard = true;
+      } else {
+        if (stack.length) stack[stack.length - 1] = { doc: DOC, url: location.pathname + location.search };
+        else stack.push({ doc: DOC, url: location.pathname + location.search });
+      }
+      writeStack(stack);
+    } else if (nt === 'reload') {
+      if (st0 && st0.kpExitGuard && st0.kpDoc) { DOC = st0.kpDoc; G.depth = stateDepth() || 1; G.guard = true; }
+      else if (!stack.length) { stack.push({ doc: DOC, url: location.pathname + location.search }); writeStack(stack); }
+    } else {
+      if (st0 && st0.kpExitGuard && st0.kpDoc) { DOC = st0.kpDoc; G.depth = stateDepth() || 1; G.guard = true; }
+      else {
+        stack.push({ doc: DOC, url: location.pathname + location.search });
+        writeStack(stack);
+      }
+    }
+    if (!hasGuardState()) pushGuard(true);
+
+    function injectCss() {
+      if (document.getElementById('kp-exit-css')) return;
+      var s = document.createElement('style');
+      s.id = 'kp-exit-css';
+      s.textContent = [
+        '#kp-exit-guard{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,18,15,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font-family:\'Pretendard Variable\',Pretendard,\'Noto Sans KR\',\'Apple SD Gothic Neo\',\'Malgun Gothic\',\'Segoe UI\',-apple-system,BlinkMacSystemFont,Roboto,\'Hiragino Sans\',\'Noto Sans JP\',\'Microsoft YaHei\',\'PingFang TC\',\'Noto Sans TC\',sans-serif}',
+        '#kp-exit-guard[hidden]{display:none!important}',
+        '#kp-exit-guard .kp-exit__box{box-sizing:border-box;width:100%;max-width:360px;background:#FFFDF6;color:#13251f;border-radius:22px;padding:26px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}',
+        '#kp-exit-guard .kp-exit__ico{font-size:34px;line-height:1;margin-bottom:8px}',
+        '#kp-exit-guard .kp-exit__title{margin:0 0 20px;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.01em;word-break:keep-all}',
+        '#kp-exit-guard .kp-exit__btns{display:flex;gap:10px}',
+        '#kp-exit-guard .kp-exit__btn{flex:1 1 0;min-height:58px;border-radius:14px;border:2px solid transparent;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}',
+        '#kp-exit-guard .kp-exit__btn--cancel{background:#f1ece0;border-color:#d8d0bd;color:#2b3a34}',
+        '#kp-exit-guard .kp-exit__btn--confirm{background:#0C4238;border-color:#0C4238;color:#fff}'
+      ].join('\n');
+      (document.head || document.documentElement).appendChild(s);
+    }
+    function ensureModal() {
+      if (G.modal && G.modal.parentNode) return G.modal;
+      injectCss();
+      var ov = document.createElement('div');
+      ov.id = 'kp-exit-guard';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-labelledby', 'kp-exit-title');
+      ov.setAttribute('data-kp-exit-modal', '1');
+      ov.hidden = true;
+      var box = document.createElement('div'); box.className = 'kp-exit__box';
+      var ico = document.createElement('div'); ico.className = 'kp-exit__ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '⚠️';
+      var h = document.createElement('h2'); h.className = 'kp-exit__title'; h.id = 'kp-exit-title'; h.setAttribute('data-kp-exit-title', '1'); h.textContent = T.title;
+      var btns = document.createElement('div'); btns.className = 'kp-exit__btns';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'kp-exit__btn kp-exit__btn--cancel'; cancel.setAttribute('data-kp-exit', 'cancel'); cancel.textContent = T.cancel; cancel.addEventListener('click', onCancel);
+      var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'kp-exit__btn kp-exit__btn--confirm'; ok.setAttribute('data-kp-exit', 'confirm'); ok.textContent = T.exit; ok.addEventListener('click', onConfirm);
+      btns.appendChild(cancel); btns.appendChild(ok);
+      box.appendChild(ico); box.appendChild(h); box.appendChild(btns);
+      ov.appendChild(box);
+      ov.addEventListener('click', function (ev) { if (ev.target === ov) onCancel(); });
+      document.body.appendChild(ov);
+      G.modal = ov;
+      return ov;
+    }
+    function showModal() {
+      var ov = ensureModal();
+      if (ov.parentNode !== document.body) document.body.appendChild(ov);
+      G.lastFocus = document.activeElement;
+      ov.hidden = false;
+      G.modalOpen = true;
+      try { var c = ov.querySelector('[data-kp-exit="cancel"]'); if (c) c.focus({ preventScroll: true }); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('kpexit:open', { detail: { lang: gLang } })); } catch (e) {}
+    }
+    function hideModal() {
+      if (!G.modal) { G.modalOpen = false; return; }
+      G.modal.hidden = true; G.modalOpen = false;
+      try { if (G.lastFocus && G.lastFocus.focus) G.lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function isVisible(el) {
+      if (!el) return false;
+      try { if (el.hidden) return false; } catch (e) {}
+      try { if (el.getClientRects().length === 0) return false; } catch (e) {}
+      return true;
+    }
+    function closeOpenUi() {
+      var ksm = document.querySelector('.ksm-overlay.ksm-open');
+      if (ksm) {
+        try { if (window.KORENART_SUB_MODAL && window.KORENART_SUB_MODAL.close) window.KORENART_SUB_MODAL.close(); } catch (e) {}
+        if (document.querySelector('.ksm-overlay.ksm-open')) ksm.hidden = true;
+        return true;
+      }
+      var gate = document.getElementById('mz-gate');
+      if (gate && gate.classList.contains('on')) {
+        var gx = gate.querySelector('.mz-gate__x');
+        if (gx) gx.click(); else gate.classList.remove('on');
+        return true;
+      }
+      var fz = document.getElementById('mz-figzoom');
+      if (fz && isVisible(fz)) {
+        var fb = fz.querySelector('button, .mz-figzoom__close');
+        if (fb) fb.click(); else if (fz.parentNode) fz.parentNode.removeChild(fz);
+        return true;
+      }
+      var dlgs = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+      for (var i = 0; i < dlgs.length; i++) {
+        var d = dlgs[i];
+        if (d.id === 'kp-exit-guard') continue;
+        if (!isVisible(d)) continue;
+        var btn = d.querySelector('.km-x, .klg-x, .mz-gate__x, .ksm-close, [data-ksm="close"], button[aria-label="Close"], button[aria-label="닫기"]');
+        if (btn && isVisible(btn)) { btn.click(); return true; }
+      }
+      return false;
+    }
+    function onCancel() {
+      hideModal();
+      if (!hasGuardState()) { G.guard = false; pushGuard(true); }
+      G.guard = true;
+    }
+    var exitSteps = 0;
+    function stepExit() { if (exitSteps++ > 16) return; setTimeout(function () { try { history.back(); } catch (e) {} }, 30); }
+    function doExit() {
+      G.exiting = true;
+      var steps = (G.depth || 0) + 1;
+      G.guard = false; G.depth = 0;
+      var closed = false;
+      try { window.close(); closed = !!window.closed; } catch (e) {}
+      if (closed) return;
+      exitSteps = 1;
+      setTimeout(function () { try { history.go(-Math.max(1, steps)); } catch (e) { try { history.back(); } catch (e2) {} } }, 30);
+    }
+    function onConfirm() { hideModal(); doExit(); }
+
+    function onPop() {
+      if (G.exiting) { stepExit(); return; }
+      var layered = hasGuardState();
+      G.guard = layered;
+      G.depth = layered ? stateDepth() : Math.max(0, (G.depth || 0) - 1);
+      if (G.modalOpen) { hideModal(); G.guard = false; pushGuard(true); return; }
+      var handled = false;
+      try { handled = closeOpenUi(); } catch (e) { handled = false; }
+      if (handled) { G.guard = false; pushGuard(true); return; }
+      var sk = readStack();
+      var top = sk.length ? sk[sk.length - 1] : null;
+      var atTop = !!(top && top.doc === DOC);
+      if (!atTop) { sk = [{ doc: DOC, url: location.pathname + location.search }]; writeStack(sk); }
+      if (sk.length > 1) {
+        if (layered) { setTimeout(function () { try { history.back(); } catch (e) {} }, 10); return; }
+        sk.pop(); writeStack(sk);
+        setTimeout(function () { try { history.back(); } catch (e) {} }, 10);
+        return;
+      }
+      showModal();
+      G.guard = false;
+      pushGuard(true);
+    }
+
+    function onPageShow() {
+      if (G.exiting || G.modalOpen) return;
+      if (!hasGuardState()) { G.guard = false; pushGuard(true); }
+      else { G.guard = true; var d0 = stateDepth(); if (d0) G.depth = d0; }
+      try { markAppLinks(); } catch (e) {}
+    }
+    function ensureFromGesture() {
+      if (G.exiting) return;
+      var has = hasGuardState();
+      if (!G.activated) { G.activated = true; G.guard = has; pushGuard(true); return; }
+      if (!has || !G.guard) { G.guard = false; pushGuard(true); }
+    }
+
+    try { document.documentElement.setAttribute('data-kp-exit-guard', standalone ? 'standalone' : 'app'); } catch (e) {}
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('pageshow', onPageShow);
+    try {
+      ['pointerdown', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        try { document.addEventListener(ev, ensureFromGesture, { passive: true, capture: true }); }
+        catch (e) { try { document.addEventListener(ev, ensureFromGesture, true); } catch (e2) {} }
+      });
+    } catch (e) {}
+
+    window.__korenartExitGuard = {
+      active: true, standalone: standalone, lang: gLang, text: T,
+      isModalOpen: function () { return !!G.modalOpen; },
+      isGuardPushed: function () { return !!G.guard; },
+      depth: function () { return G.depth || 0; },
+      stackLen: function () { return readStack().length; },
+      isActivated: function () { return !!G.activated; },
+      isExiting: function () { return !!G.exiting; },
+      showModal: showModal, hideModal: hideModal, cancel: onCancel, exit: onConfirm
+    };
+  })();
 
   /* 자동 초기화: <script src="sub-modal.js" defer data-autoload="false"> 가 아니면 바로 init */
   function autoInit() {
