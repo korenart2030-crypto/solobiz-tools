@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 291종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 292종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 291종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 292종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 291종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 292종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "291 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "292 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 291 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 292 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (291 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (292 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全291点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全292点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体291点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体292点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体291点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体292点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 291 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 292 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 291 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 292 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 291 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 292 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -30495,6 +30495,233 @@ window.STORE = {
     "big_jp": "assets/covers/tw-civil-admin-zh-zh.webp",
     "cn": "assets/covers/tw-civil-admin-zh-zh-card.webp",
     "big_cn": "assets/covers/tw-civil-admin-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "comptia-aplus-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 CompTIA A+ (Core 1·Core 2) 완전 정복 100화면 정식 교재 (영어판)",
+    "en": "2027 CompTIA A+ (Core 1 & Core 2) Complete Mastery 100-Screen Textbook (V15 220-1201 / 220-1202 · 12 PBQ Cases · 60 Must-Knows · 100 Questions + Rationales)",
+    "jp": "2027 CompTIA A+（Core 1・Core 2）完全攻略 100画面 正統教材（英語版）",
+    "cn": "2027 CompTIA A+（Core 1·Core 2）完整攻略 100 畫面 正統教材（英文版）"
+   },
+   "sub": {
+    "kr": "약 402쪽 (100화면) · 2027 CompTIA A+ (Core 1 & Core 2) 100화면 정식 교재 · V15 220-1201 / 220-1202 · Core 1: Mobile Devices 13% · Networking 23% · Hardware 25% · Virtualization & Cloud Computing 11% · Hardware & Network Troubleshooting 28% · Core 2: Operating Systems 28% · Security 28% · Software Troubleshooting 23% · Operational Procedures & Scripting 21% · 시험당 최대 90문항·90분 · 100–900 점수 · 합격 675/700 · 12개 PBQ 사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋해설 100(A01~A100) · 도표 327개 · 저장형 체크리스트 101개(612항목) · 표 88개 · 계산 카드 26개 · 비교 카드 20개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 402 pages (100 screens) · 2027 CompTIA A+ (Core 1 & Core 2) V15 textbook (English edition) · Core 1 (220-1201): Mobile Devices 13% · Networking 23% · Hardware 25% · Virtualization and Cloud Computing 11% · Hardware and Network Troubleshooting 28% · Core 2 (220-1202): Operating Systems 28% · Security 28% · Software Troubleshooting 23% · Operational Procedures (incl. scripting) 21% · up to 90 questions in 90 minutes each · scaled 100–900 · pass 675 / 700 · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 327 SVG figures · 101 saved checklists (612 items) · 88 tables · 26 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 402 ページ (100 画面) · 2027 CompTIA A+（Core 1 & Core 2）V15 正規教材（英語版）· Core 1 (220-1201): Mobile Devices 13% · Networking 23% · Hardware 25% · Virtualization & Cloud 11% · Troubleshooting 28% · Core 2 (220-1202): Operating Systems 28% · Security 28% · Software Troubleshooting 23% · Operational Procedures 21% · 各試験 最大90問·90分 · 100–900 スケール · 合格 675/700 · 12 PBQ 事例 · 核心60選(C01〜C60) · 実戦100問(Q01〜Q100)＋解説100(A01〜A100) · 図解327点 · 保存チェックリスト101個(612項目) · 表88点 · 計算カード26枚 · 比較カード20枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 402 頁 (100 畫面) · 2027 CompTIA A+（Core 1 & Core 2）V15 正統教材（英文版）· Core 1 (220-1201): Mobile Devices 13% · Networking 23% · Hardware 25% · Virtualization & Cloud 11% · Troubleshooting 28% · Core 2 (220-1202): Operating Systems 28% · Security 28% · Software Troubleshooting 23% · Operational Procedures 21% · 每科最多 90 題·90 分鐘 · 100–900 分制 · 及格 675/700 · 12 個 PBQ 案例 · 核心 60 選(C01~C60) · 實戰 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 327 張 · 儲存型檢核表 101 個(612 項) · 表 88 個 · 計算卡 26 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "CompTIA A+ V15는 Core 1(220-1201)과 Core 2(220-1202) 두 시험으로, 각각 최대 90문항·90분·100–900 점수·합격 675/700점입니다 — 도표 327개와 PBQ 12사례, 실전 100문항·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "CompTIA A+ V15 is two exams — Core 1 (220-1201) and Core 2 (220-1202) — each up to 90 questions in 90 minutes on a 100–900 scale with pass marks of 675 and 700: a 100-screen textbook with 327 figures, 12 PBQ cases and 100 practice questions with 100 rationales.",
+    "jp": "CompTIA A+ V15 は Core 1（220-1201）と Core 2（220-1202）の2科目、各最大90問·90分·100〜900点·合格675/700点 — 図解327点と PBQ 12事例、実戦100問·解説100で100画面に整理した正規教材。",
+    "cn": "CompTIA A+ V15 為 Core 1（220-1201）與 Core 2（220-1202）兩科，各最多 90 題·90 分鐘·100–900 分制·及格 675/700 — 以圖解 327 張、12 個 PBQ 案例與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 402쪽 (100화면) — 도표 327개 · 저장 체크리스트 101박스(612항목) · 표 88개 · 계산 카드 26개 · 비교 카드 20개 · 핵심 카드 100개 · PBQ 12사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 Mobile Devices(Core 1·13%, p5~p8) · PART 2 Networking(Core 1·23%, p9~p18) · PART 3 Hardware(Core 1·25%, p19~p26) · PART 4 Virtualization & Cloud(Core 1·11%, p27~p30) · PART 5 Hardware & Network Troubleshooting(Core 1·28%, p31~p39)",
+     "PART 6 Operating Systems(Core 2·28%, p40~p49) · PART 7 Security(Core 2·28%, p50~p57) · PART 8 Software Troubleshooting(Core 2·23%, p58~p61) · PART 9 Operational Procedures & Scripting(Core 2·21%, p62~p65)",
+     "PART 10 PBQ Lab 12사례(p66~p68) + PART 11 핵심 60선(C01~C60, p69~p78) + PART 12 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/comptia-aplus-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 402 pages (100 screens) — 327 SVG figures · 101 saved checklists (612 items) · 88 tables · 26 calculation cards · 20 comparison cards · 100 key cards · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Mobile Devices (Core 1 · 13%, p5–p8) · PART 2 Networking (Core 1 · 23%, p9–p18) · PART 3 Hardware (Core 1 · 25%, p19–p26) · PART 4 Virtualization & Cloud (Core 1 · 11%, p27–p30) · PART 5 Hardware & Network Troubleshooting (Core 1 · 28%, p31–p39)",
+     "PART 6 Operating Systems (Core 2 · 28%, p40–p49) · PART 7 Security (Core 2 · 28%, p50–p57) · PART 8 Software Troubleshooting (Core 2 · 23%, p58–p61) · PART 9 Operational Procedures & Scripting (Core 2 · 21%, p62–p65)",
+     "PART 10 PBQ Lab — 12 Cases (p66–p68) · PART 11 60 Must-Knows (C01–C60, p69–p78) · PART 12 Practice Exam 100 Questions (Q01–Q100, p79–p88) + 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/comptia-aplus-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 402 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 101 個(612 項目) · 表 88 点 · 計算カード 26 枚 · 比較カード 20 枚 · 要点カード 100 枚 · PBQ 12 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 Mobile Devices (Core 1·13%, p5〜p8) · PART 2 Networking (Core 1·23%, p9〜p18) · PART 3 Hardware (Core 1·25%, p19〜p26) · PART 4 Virtualization & Cloud (Core 1·11%, p27〜p30) · PART 5 Hardware & Network Troubleshooting (Core 1·28%, p31〜p39)",
+     "PART 6 Operating Systems (Core 2·28%, p40〜p49) · PART 7 Security (Core 2·28%, p50〜p57) · PART 8 Software Troubleshooting (Core 2·23%, p58〜p61) · PART 9 Operational Procedures & Scripting (Core 2·21%, p62〜p65)",
+     "PART 10 PBQ Lab 12 事例 (p66〜p68) · PART 11 核心 60 選 (C01〜C60, p69〜p78) · PART 12 実戦 100 問 (Q01〜Q100, p79〜p88)＋解説 100 (A01〜A100, p89〜p93) · 付録 A〜G (p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/comptia-aplus-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 402 頁 (100 畫面) — 圖解 327 張 · 儲存型檢核表 101 個(612 項) · 表 88 個 · 計算卡 26 張 · 比較卡 20 張 · 核心卡 100 張 · PBQ 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 Mobile Devices (Core 1·13%, p5~p8) · PART 2 Networking (Core 1·23%, p9~p18) · PART 3 Hardware (Core 1·25%, p19~p26) · PART 4 Virtualization & Cloud (Core 1·11%, p27~p30) · PART 5 Hardware & Network Troubleshooting (Core 1·28%, p31~p39)",
+     "PART 6 Operating Systems (Core 2·28%, p40~p49) · PART 7 Security (Core 2·28%, p50~p57) · PART 8 Software Troubleshooting (Core 2·23%, p58~p61) · PART 9 Operational Procedures & Scripting (Core 2·21%, p62~p65)",
+     "PART 10 PBQ Lab 12 案例 (p66~p68) · PART 11 核心 60 選 (C01~C60, p69~p78) · PART 12 實戰 100 題 (Q01~Q100, p79~p88)＋詳解 100 (A01~A100, p89~p93) · 附錄 A~G (p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/comptia-aplus-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 402,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 402쪽)",
+    "en": "Web reader, 100 screens (approx. 402 pages)",
+    "jp": "ウェブリーダー100画面（約402ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 402 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "CompTIA A+",
+     "220-1201",
+     "220-1202",
+     "CompTIA A+ V15",
+     "Core 1",
+     "Core 2"
+    ],
+    "en": [
+     "CompTIA A+",
+     "CompTIA A+ V15",
+     "220-1201",
+     "220-1202",
+     "Core 1",
+     "Core 2",
+     "CompTIA A+ textbook",
+     "CompTIA A+ practice exam",
+     "PBQ",
+     "performance-based questions"
+    ],
+    "jp": [
+     "CompTIA A+",
+     "220-1201",
+     "220-1202",
+     "Core 1",
+     "Core 2"
+    ],
+    "cn": [
+     "CompTIA A+",
+     "220-1201",
+     "220-1202",
+     "Core 1",
+     "Core 2"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 CompTIA A+ V15의 Core 1(220-1201)·Core 2(220-1202) 전 영역을 100화면에 담고, PART 1~13 · 도표 327개 · 표 88개 · 저장형 체크리스트 101개(612항목) · 계산 카드 26개 · 비교 카드 20개 · 핵심 카드 100장 · PBQ 12사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The whole 2027 CompTIA A+ V15 blueprint (Core 1 220-1201 and Core 2 220-1202) in 100 screens: Parts 1–13, 327 SVG figures, 88 tables, 101 saved checklists (612 items), 26 calculation cards, 20 comparison cards, 100 key cards, 12 PBQ cases, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 CompTIA A+ V15 の Core 1（220-1201）・Core 2（220-1202）全領域を100画面に。PART 1〜13、図解327点、表88点、保存チェックリスト101個（612項目）、計算カード26枚、比較カード20枚、要点カード100枚、PBQ 12事例、核心60選、実戦100問・解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 CompTIA A+ V15 的 Core 1（220-1201）· Core 2（220-1202）全領域收錄於 100 畫面：PART 1〜13、圖解 327 張、表 88 個、儲存型檢核表 101 個（612 項）、計算卡 26 張、比較卡 20 張、核心卡 100 張、PBQ 12 案例、核心 60 選、實戰 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 CompTIA A+ V15 Core 1(220-1201)·Core 2(220-1202)를 준비하며 Mobile Devices·Networking·Hardware·Virtualization & Cloud·Troubleshooting·Operating Systems·Security·Software Troubleshooting·Operational Procedures 전 영역과 PBQ 12사례를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 CompTIA A+ V15 exams (Core 1 220-1201 and Core 2 220-1202) who want every domain, 12 PBQ cases, 60 must-knows and 100 practice questions with 100 rationales in one 100-screen volume.",
+    "jp": "2027 年 CompTIA A+ V15 Core 1（220-1201）・Core 2（220-1202）に向けて、全領域と PBQ 12 事例を一冊で整理し、核心60選・実戦100問・解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年 CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）、想以一冊整理全領域與 12 個 PBQ 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "CompTIA A+ 2027",
+     "약 402쪽 (100화면)",
+     "도표 327개",
+     "PBQ 12사례",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "CompTIA A+ V15",
+     "Approx. 402 pages (100 screens)",
+     "327 SVG figures",
+     "12 PBQ cases",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "CompTIA A+ 2027",
+     "約 402 ページ (100 画面)",
+     "図解 327 点",
+     "PBQ 12 事例",
+     "核心 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "CompTIA A+ 2027",
+     "約 402 頁 (100 畫面)",
+     "圖解 327 張",
+     "PBQ 12 案例",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 CompTIA A+ (Core 1·Core 2) 완전 정복 100화면 정식 교재（영어판）| 도표 327개 · PBQ 12사례 · 핵심 60선 · 실전 100문항",
+    "en": "2027 CompTIA A+ (Core 1 & Core 2) Complete Mastery 100-Screen Textbook (V15 220-1201 / 220-1202 · 12 PBQ Cases · 60 Must-Knows · 100 Questions + Rationales)",
+    "jp": "2027 CompTIA A+（Core 1・Core 2）完全攻略 100画面 正統教材（英語版）| 図解 327点 · PBQ 12事例 · 実戦 100問",
+    "cn": "2027 CompTIA A+（Core 1·Core 2）完整攻略 100 畫面 正統教材（英文版）| 圖解 327 張 · PBQ 12 案例 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 402쪽 (100 화면) · CompTIA A+ V15 Core 1(220-1201)·Core 2(220-1202) · 시험당 최대 90문항·90분 · 100–900 점수 · 합격 675/700 · PBQ 12사례 · 핵심 60선(C01~C60) · 실전 100문항＋해설 100 · 도표 327개 · 표 88개 · 저장형 체크리스트 101개(612항목) · 계산 카드 26개 · 비교 카드 20개 · 부록 A~G · US$4.99.",
+    "en": "Approx. 402 pages (100 screens) · CompTIA A+ V15 Core 1 (220-1201) & Core 2 (220-1202) · up to 90 questions in 90 minutes each · scaled 100–900 · pass 675 / 700 · 12 PBQ cases · 60 must-knows · 100 practice questions with 100 rationales · 327 figures · 88 tables · 101 saved checklists (612 items) · 26 calculation cards · Appendices A–G · US$4.99.",
+    "jp": "約 402 ページ (100 画面) · CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）· 各試験 最大90問·90分 · 100–900 スケール · 合格 675/700 · PBQ 12 事例 · 核心 60 選 · 実戦 100 問·解説 100 · 図解 327 点 · 表 88 点 · 保存チェックリスト 101 個(612 項目) · 計算カード 26 枚 · 付録 A〜G · US$4.99.",
+    "cn": "約 402 頁 (100 畫面) · CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）· 每科最多 90 題·90 分鐘 · 100–900 分制 · 及格 675/700 · PBQ 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 327 張 · 表 88 個 · 儲存型檢核表 101 個(612 項) · 計算卡 26 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/comptia-aplus-en-en-card.webp",
+    "big_kr": "assets/covers/comptia-aplus-en-en.webp",
+    "en": "assets/covers/comptia-aplus-en-en-card.webp",
+    "big_en": "assets/covers/comptia-aplus-en-en.webp",
+    "jp": "assets/covers/comptia-aplus-en-en-card.webp",
+    "big_jp": "assets/covers/comptia-aplus-en-en.webp",
+    "cn": "assets/covers/comptia-aplus-en-en-card.webp",
+    "big_cn": "assets/covers/comptia-aplus-en-en.webp"
    },
    "previews": {
     "kr": [],

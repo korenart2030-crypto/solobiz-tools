@@ -2591,6 +2591,15 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "comptia-aplus-en": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4791,6 +4800,14 @@
    "lang": "zh",
    "url": null,
    "store": "https://korenart.kr/store/p/zh/tw-civil-admin-zh.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "comptia-aplus-en": {
+   "slug": "comptia-aplus-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/comptia-aplus-en.html",
    "price": "US$4.99",
    "in_store": true
   }
