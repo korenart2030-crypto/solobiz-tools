@@ -988,7 +988,9 @@
             var k = kv.split('=')[0];
             return !/^(app|fromapp|appmode|cb|utm_source|utm_medium|utm_campaign|utm_term|utm_content)$/.test(k);
           }).sort();
-          return path + (q.length ? '?' + q.join('&') : '');
+          var h = location.hash || '';
+          if (h && h.charAt(1) === '/') h = ''; /* 구 해시 라우팅(#/p/..)은 해시를 키에 넣지 않는다 */
+          return path + (q.length ? '?' + q.join('&') : '') + h;
         } catch (e) { return (location.pathname || '/') + (location.search || ''); }
       }
       function readAll() { try { var o = JSON.parse(sessionStorage.getItem(SS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
@@ -1120,6 +1122,17 @@
       }
       try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
       window.addEventListener('scroll', onScroll, { passive: true });
+      /* 같은 문서 안 히스토리 이동(해시 앵커 뒤로가기 등)도 저장된 위치로 되돌린다 */
+      window.addEventListener('popstate', function () {
+        var rec = null;
+        try { rec = readAll()[skey()]; } catch (e) { return; }
+        if (!rec || typeof rec.y !== 'number' || Date.now() - (rec.t || 0) > MAX_AGE) return;
+        cur = rec;
+        restoring = true; stopped = false;
+        apply();
+        timerIds.push(setTimeout(function () { apply(); stop(); }, 80));
+        timerIds.push(setTimeout(function () { apply(); stop(); }, 220));
+      });
       window.addEventListener('pagehide', function () { try { save(); } catch (e) {} });
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
       try {
