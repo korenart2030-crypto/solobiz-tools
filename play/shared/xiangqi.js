@@ -228,6 +228,23 @@
       var rnd = KP.rng(6601 + ctx.stage * 37);
       var bd = initBoard(), side = 'r', over = false, busy = false, sel = -1, legal = [], lastMv = null;
       var snaps = [];
+      /* 무승부: 3회 동일 국면(반복수·만년장) 또는 120수 연속 캡처 없음 */
+      var posCount = {}, quiet = 0;
+      function posKey() { return bd.join('') + '|' + side; }
+      posCount[posKey()] = 1;
+      function notePos(captured) {
+        quiet = captured ? 0 : quiet + 1;
+        var k = posKey(); posCount[k] = (posCount[k] || 0) + 1;
+        if (posCount[k] >= 3) { drawGame('반복 국면 3회 · 3-fold repetition'); return true; }
+        if (quiet >= 120) { drawGame('120수 무캡처 · no-progress draw'); return true; }
+        return false;
+      }
+      function drawGame(msg) {
+        over = true; busy = false;
+        if (D) { statusText(KP.t('duelDraw')); paint(); D.finish('draw', {}); return; }
+        status.textContent = KP.t('drawTitle');
+        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg || KP.t('drawTitle') }));
+      }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.board({ cols: W, rows: H, cls: 'board--xiangqi', onCell: onCell });
@@ -304,9 +321,11 @@
         snaps.push({ bd: bd, lastMv: lastMv });
         var capHtml = '';
         if (bd[mv.to]) { var cc0 = board.cells[Math.floor(mv.to / W)][mv.to % W]; capHtml = cc0 ? cc0.innerHTML : ''; }
+        var hadCap = !!bd[mv.to];
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
         paint(); capFx(mv.to, capHtml); fly(mv);
+        if (notePos(hadCap)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
           var oth = mySide === 'r' ? 'b' : 'r';
           if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
@@ -316,8 +335,8 @@
           return;
         }
         if (inCheck(bd, 'b') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
-        var rMoves = legalMoves(bd, 'r');
-        if (!rMoves.length) { loseGame(); return; }
+        /* 플레이어가 둔 뒤 흑 차례: 흑에게 합법수가 없으면 체크메이트·스테일메이트 모두 플레이어 승리 */
+        if (!legalMoves(bd, 'b').length) { winGame(); return; }
         side = 'b'; busy = true; statusText();
         setTimeout(function () {
           var ai = aiMove(bd, lv, rnd);
@@ -325,13 +344,16 @@
           if (!ai) { winGame(); return; }
           var capAi = '';
           if (bd[ai.to]) { var ca = board.cells[Math.floor(ai.to / W)][ai.to % W]; capAi = ca ? ca.innerHTML : ''; }
+          var aiCap = !!bd[ai.to];
           bd = applyMove(bd, ai); lastMv = ai;
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
           paint(); capFx(ai.to, capAi); fly(ai);
+          if (notePos(aiCap)) return;
           if (inCheck(bd, 'r') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
           var mine = legalMoves(bd, 'r');
           if (!mine.length) {
-            if (inCheck(bd, 'r')) winGame(); else winGame();
+            /* AI가 둔 뒤 홍에게 합법수가 없으면 홍 패배(중국식은 스테일메이트도 패배) */
+            loseGame();
             return;
           }
           side = 'r'; statusText();
@@ -340,7 +362,7 @@
       function undo() {
         if (D || busy || over || !snaps.length) return;
         var s = snaps.pop(); bd = s.bd; lastMv = s.lastMv; sel = -1; legal = [];
-        side = 'r'; paint(); statusText();
+        side = 'r'; posCount = {}; posCount[posKey()] = 1; quiet = 0; paint(); statusText();
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('xqWin'));

@@ -124,6 +124,17 @@
       var cfg = STAGES[ctx.stage], lv = cfg.lv;
       var S = newState();
       var over = false, busy = false;
+      /* 무승부: 같은 국면 3회 반복 */
+      var posCount = {};
+      function posKey() { return S.b.join(',') + '|' + S.phase + '|' + S.turn + '|' + S.on[0] + ',' + S.on[1]; }
+      posCount[posKey()] = 1;
+      function notePos() { var k = posKey(); posCount[k] = (posCount[k] || 0) + 1; return posCount[k] >= 3; }
+      function drawGame() {
+        over = true; busy = false;
+        status.textContent = KP.t('drawTitle');
+        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+        KP.logic.morris9.live = { win: false, draw: true };
+      }
       var status = KP.h('div', { class: 'statusbar v6status', 'data-mr-status': '1' });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-mr-chip': '1' });
       var msg = KP.v6.msg();
@@ -223,6 +234,7 @@
       function afterMeAction() {
         if (S.remove) return;
         if (checkEnd()) return;
+        if (S.phase === 'move' && notePos()) { drawGame(); return; }
         if (S.phase === 'move' && !hasMove(S, 2)) { finish(true); return; }
         S.turn = 2; busy = true; paint();
         setTimeout(aiTurn, 480);
@@ -239,6 +251,7 @@
         }
         paint();
         if (checkEnd()) return;
+        if (S.phase === 'move' && notePos()) { drawGame(); return; }
         if (S.phase === 'move' && !hasMove(S, 1)) { finish(false); return; }
         S.turn = 1; busy = false; paint();
       }

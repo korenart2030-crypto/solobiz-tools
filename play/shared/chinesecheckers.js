@@ -47,8 +47,7 @@
       var cur = q.shift();
       for (var d = 0; d < 6; d++) {
         var mid = NB[cur][d]; if (mid < 0) continue;
-        var oppIdx = [3, 4, 5, 0, 1, 2][d];
-        var land = NB[mid][oppIdx]; if (land < 0) continue;
+        var land = NB[mid][d]; if (land < 0) continue; /* 점프는 같은 직선 방향으로 착지 */
         if (b[mid] !== 0 && b[land] === 0 && !seen[land]) { seen[land] = 1; out.push(land); q.push(land); }
       }
     }

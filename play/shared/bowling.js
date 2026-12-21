@@ -8,9 +8,11 @@
   function pinsFor(aim, spin, power, lv, rnd) {
     // aim: 0 left,1 center,2 right ; spin: 0 left,1 straight,2 right ; power: 0 soft,1 full
     if (aim === 1 && spin === 1 && power === 1) return 10;
-    if (aim === spin && power === 1) return 8 + Math.floor(rnd() * 2);
-    if (power === 1) return 5 + Math.floor(rnd() * 3);
-    return 3 + Math.floor(rnd() * 4);
+    /* 급수(lv)가 높을수록 미세하게 더 정확한 투구 */
+    var sk = Math.min(0.09, Math.max(0, (lv || 0)) * 0.012);
+    if (aim === spin && power === 1) return 8 + Math.floor(Math.min(0.999, rnd() + sk) * 2);
+    if (power === 1) return 5 + Math.floor(Math.min(0.999, rnd() + sk) * 3);
+    return 3 + Math.floor(Math.min(0.999, rnd() + sk * 0.5) * 4);
   }
   KP.logic = KP.logic || {};
   KP.logic.bowling = { STAGES: STAGES, pinsFor: pinsFor };
@@ -33,7 +35,9 @@
       [0, 1].forEach(function (p) { powRow.appendChild(KP.v6.btn(KP.t(p === 0 ? 'bw_soft' : 'bw_full'), 'btn--ghost', { 'data-bw-power': String(p) }, function () { power = p; KP.v6.sfx('click'); paint(); })); });
       var rollBtn = KP.v6.btn(KP.t('bw_roll'), 'btn--primary', { 'data-bw-roll': '1' }, roll);
       var holder = KP.h('div');
-      root.appendChild(status); root.appendChild(chip); root.appendChild(pinsBox);
+      root.appendChild(status); root.appendChild(chip);
+      root.appendChild(KP.h('div', { class: 'v6note', 'data-bw-rule': '1', text: '간단 규칙 — 프레임별 쓰러뜨린 핀 합산 (스트라이크·스페어 보너스 투구 없음)' }));
+      root.appendChild(pinsBox);
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_aimLabel') })); root.appendChild(aimRow);
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_spinLabel') })); root.appendChild(spinRow);
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_powLabel') })); root.appendChild(powRow);

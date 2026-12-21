@@ -26,12 +26,16 @@
     if (!c) return false;
     var p = st.tab[col];
     if (!p.length) return allowEmpty !== false;
-    return p[p.length - 1].r === c.r + 1;
+    var top = p[p.length - 1];
+    /* 정통 프리셀: 한 단계 내림차순 + 빨강/검정 교대 */
+    return top.r === c.r + 1 && isRed(top) !== isRed(c);
   }
   function validRun(st, col, idx) {
     var p = st.tab[col];
     if (idx < 0 || idx >= p.length) return false;
-    for (var i = idx; i < p.length - 1; i++) if (p[i].r !== p[i + 1].r + 1) return false;
+    for (var i = idx; i < p.length - 1; i++) {
+      if (p[i].r !== p[i + 1].r + 1 || isRed(p[i]) === isRed(p[i + 1])) return false;
+    }
     return true;
   }
   function freeSlots(st) { var n = 0; for (var i = 0; i < 4; i++) if (!st.free[i]) n++; return n; }
@@ -78,6 +82,20 @@
         if (!canToTab(st, c, to.col)) return false;
         st.free[from.i] = null; st.tab[to.col].push(c); st.moves++; return true;
       }
+      if (to.k === 'free') {
+        /* 프리셀 간 이동 */
+        if (to.i === from.i || st.free[to.i]) return false;
+        st.free[to.i] = c; st.free[from.i] = null; st.moves++; return true;
+      }
+      return false;
+    }
+    if (from.k === 'found') {
+      /* 기초 더미 맨 위 카드를 테이블·프리셀로 되돌리기 */
+      var fs = from.s;
+      var src = st.found[fs]; if (!src || !src.length) return false;
+      c = src[src.length - 1];
+      if (to.k === 'free') { if (st.free[to.i]) return false; src.pop(); st.free[to.i] = c; st.moves++; return true; }
+      if (to.k === 'tab') { if (!canToTab(st, c, to.col)) return false; src.pop(); st.tab[to.col].push(c); st.moves++; return true; }
       return false;
     }
     return false;
@@ -146,7 +164,7 @@
     return { solved: false, nodes: nodes };
   }
   /* 검증으로 풀이가 확인된 시드 16개 (초급 → 최고난도) */
-  var STAGE_SEEDS = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116];
+  var STAGE_SEEDS = [101, 113, 114, 119, 120, 121, 130, 133, 134, 142, 143, 146, 149, 150, 152, 154]; /* 색 교대 규칙 수정 후 풀이 확인된 시드 */
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ n: i, seed: STAGE_SEEDS[i] });
   KP.logic = KP.logic || {};
   KP.logic.freecell = { STAGES: STAGES, STAGE_SEEDS: STAGE_SEEDS, makeDeal: makeDeal, clone: clone, canToFound: canToFound, canToTab: canToTab, validRun: validRun, freeSlots: freeSlots, maxMove: maxMove, isWin: isWin, move: move, solve: solve, stateKey: stateKey, genMoves: genMoves, cardName: cardName, isRed: isRed };
@@ -193,7 +211,8 @@
         for (var s = 0; s < 4; s++) {
           var f = st.found[s];
           var fs = KP.h('button', { type: 'button', class: 'fc-slot', 'data-fc-found': String(s), 'aria-label': KP.t('fc_foundAria', { s: SUITS[s] }) });
-          if (f.length) fs.appendChild(cardEl(f[f.length - 1], { 'data-fc-card': 'found-' + s }));
+          if (sel && sel.k === 'found' && sel.s === s) fs.classList.add('is-srcpile');
+          if (f.length) fs.appendChild(cardEl(f[f.length - 1], { 'data-fc-card': 'found-' + s }, sel && sel.k === 'found' && sel.s === s ? 'is-sel' : ''));
           else fs.textContent = SUITS[s];
           fs.addEventListener('click', (function (ss) { return function () { tapFound(ss); }; })(s));
           foundHost.appendChild(fs);
@@ -283,8 +302,9 @@
         sel = { k: 'free', i: i }; if (KP.sfx) KP.sfx.play('click'); paint();
       }
       function tapFound(s) {
-        if (over || !sel) return;
-        tryMove({ k: 'found', s: s });
+        if (over) return;
+        if (sel) { tryMove({ k: 'found', s: s }); return; }
+        if (st.found[s] && st.found[s].length) { sel = { k: 'found', s: s }; if (KP.sfx) KP.sfx.play('click'); paint(); }
       }
       function undo() {
         if (over || !hist.length) return;

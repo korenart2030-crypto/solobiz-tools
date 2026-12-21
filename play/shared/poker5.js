@@ -43,8 +43,9 @@
       // tie-break: group ranks then kickers
       score = cat * 1000000;
       vals.forEach(function (v, i) { score += v * Math.pow(15, 4 - i); });
-      var singles = c.filter(function (r) { return counts[r] === 1; });
-      for (var k = 0; k < singles.length && k < 5 - vals.length; k++) score += singles[k];
+      /* 키커는 내림차순 자리별 가중치(사전식) 비교 — 합산 금지 */
+      var singles = c.filter(function (r) { return counts[r] === 1; }).sort(function (a, b) { return b - a; });
+      for (var k = 0; k < singles.length && k < 5 - vals.length; k++) score += singles[k] * Math.pow(15, 3 - k);
     }
     return { cat: cat, score: score, name: KP.t('pk_h' + cat) };
   }

@@ -9,9 +9,10 @@
     if (rem <= 20 && rem >= 1) return { num: rem, mult: 1, score: rem };
     if (rem <= 40 && rem % 2 === 0) return { num: rem / 2, mult: 2, score: rem };
     if (rem <= 60 && rem % 3 === 0) return { num: rem / 3, mult: 3, score: rem };
-    if (rem <= 25) return { num: 25, mult: 1, score: 25 };
+    if (rem === 25) return { num: 25, mult: 1, score: 25 }; /* Bull 25는 남은 점수가 정확히 25일 때만 */
     for (var t = 20; t >= 1; t--) { var s = t * 3; if (s < rem && (rem - s) !== 1) return { num: t, mult: 3, score: s }; }
-    return { num: 20, mult: 1, score: 20 };
+    for (var t2 = 20; t2 >= 1; t2--) { if (t2 < rem && (rem - t2) !== 1) return { num: t2, mult: 1, score: t2 }; }
+    return { num: Math.max(1, rem - 2), mult: 1, score: Math.max(1, rem - 2) };
   }
   KP.logic = KP.logic || {};
   KP.logic.darts = { STAGES: STAGES, hintThrow: hintThrow };

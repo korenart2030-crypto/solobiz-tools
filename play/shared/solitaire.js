@@ -371,6 +371,15 @@
           var w = st.waste[st.waste.length - 1];
           if (w.s === s && canToFoundation(st, w)) { if (moveToFoundation(st, { k: 'waste' })) { setStatus(L('movedFoundation', { card: cardName(w) })); if (!checkEnd()) paint(); return; } }
         }
+        /* 기초 더미 맨 위 카드를 집어(arrive) 테이블로 되돌릴 수 있게 선택 */
+        if (st.found[s].length) { sel = { k: 'found', s: s }; paint(); }
+      }
+      function moveFoundToTab(s, pileIdx) {
+        var f = st.found[s]; if (!f.length) return false;
+        var c = f[f.length - 1];
+        if (!canToTab(st, c, pileIdx)) return false;
+        pushHist(st); f.pop(); c.up = true; st.tab[pileIdx].push(c); st.moves++;
+        return true;
       }
       function onTabCard(pileIdx, cardIdx) {
         if (over) return;
@@ -394,6 +403,10 @@
           return;
         }
         /* move to clicked pile */
+        if (sel.k === 'found') {
+          if (moveFoundToTab(sel.s, pileIdx)) { sel = null; setStatus(L('movedTableau', { card: cardName(st.tab[pileIdx][st.tab[pileIdx].length - 1]) })); if (!checkEnd()) paint(); return; }
+          sel = null; setStatus(L('hintInvalid')); paint(); return;
+        }
         if (sel.k === 'waste') {
           var w = st.waste[st.waste.length - 1];
           if (w && canToTab(st, w, pileIdx)) {
@@ -416,6 +429,10 @@
       function onTabPile(pileIdx) {
         if (over) return;
         if (!sel) return;
+        if (sel.k === 'found') {
+          if (moveFoundToTab(sel.s, pileIdx)) { sel = null; setStatus(L('statusTurned')); if (!checkEnd()) paint(); return; }
+          sel = null; setStatus(L('hintInvalid')); paint(); return;
+        }
         if (sel.k === 'waste') {
           var w = st.waste[st.waste.length - 1];
           if (w && canToTab(st, w, pileIdx)) {
@@ -504,7 +521,8 @@
           var f = KP.h('button', { class: 'solpile solpile--found' + (hint && hint.type === 'foundation' && hint.to.s === s ? ' is-hint' : ''), type: 'button', 'data-sol-found': String(s), 'aria-label': Lf('foundationLabel', { s: SUITS[s] }) }, KP.h('span', { class: 'solpile__suit', text: SUITS[s] }));
           if (hint && hint.type === 'foundation' && hint.to.s === s) f.setAttribute('data-hint', '1');
           if (!st.found[s].length) f.classList.add('is-empty');
-          if (st.found[s].length) { var fc = st.found[s][st.found[s].length - 1]; f.appendChild(cardEl(fc, { 'data-sol-found-card': '1' }, 'span')); }
+          if (sel && sel.k === 'found' && sel.s === s) f.classList.add('is-srcpile');
+          if (st.found[s].length) { var fc = st.found[s][st.found[s].length - 1]; f.appendChild(cardEl(fc, { 'data-sol-found-card': '1' }, 'span')); if (sel && sel.k === 'found' && sel.s === s) f.firstChild.classList && f.firstChild.classList.add('is-sel'); }
           else f.appendChild(KP.h('span', { class: 'solpile__suit solpile__suit--big', text: SUITS[s] }));
           f.addEventListener('click', (function (ss) { return function () { onFoundation(ss); }; })(s));
           topRow.appendChild(f);

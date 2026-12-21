@@ -11,7 +11,7 @@
   function makeShoe(rnd) { var d = []; for (var k = 0; k < 4; k++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
   function cardVal(c) { return c.r >= 10 ? 10 : c.r; }
   function total(cards) { var t = 0, aces = 0; cards.forEach(function (c) { if (c.r === 1) { aces++; t += 11; } else t += cardVal(c); }); while (t > 21 && aces > 0) { t -= 10; aces--; } return t; }
-  function soft(cards) { var t = 0, aces = 0; cards.forEach(function (c) { if (c.r === 1) { aces++; t += 11; } else t += cardVal(c); }); return aces > 0 && t <= 21; }
+  function soft(cards) { var hasAce = cards.some(function (c) { return c.r === 1; }); return hasAce && total(cards) <= 21 && (function () { var hard = 0; cards.forEach(function (c) { hard += cardVal(c); }); return hard !== total(cards); })(); }
   KP.logic = KP.logic || {};
   KP.logic.blackjack = { STAGES: STAGES, makeShoe: makeShoe, total: total, soft: soft, cardVal: cardVal };
 

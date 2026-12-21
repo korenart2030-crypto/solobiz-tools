@@ -20,21 +20,28 @@
   }
   var NODES = [];
   for (var i = 0; i < 20; i++) NODES.push(outerXY(i));
-  /* 20: 5→중앙 대각선 중간, 21: 중앙→15 중간 / 22: 10→중앙 중간, 23: 중앙→0 중간 / 24: 중앙 */
-  NODES[20] = [222.5, 277.5]; NODES[21] = [137.5, 222.5];
-  NODES[22] = [222.5, 137.5]; NODES[23] = [137.5, 82.5];
-  NODES[24] = [180, 180];
-  var START = 0, CENTER = 24, FINISH = 99;
+  /* 정통 29칸 판: 외곽 20 + 대각선 중간 8 + 중앙 1
+     대각선 ① 5→20→21→28(중앙)→22→23→15 / ② 10→24→25→28→26→27→0(도착) */
+  NODES[20] = [273.33, 273.33]; NODES[21] = [226.67, 226.67];
+  NODES[22] = [133.33, 133.33]; NODES[23] = [86.67, 86.67];
+  NODES[24] = [273.33, 86.67]; NODES[25] = [226.67, 133.33];
+  NODES[26] = [133.33, 226.67]; NODES[27] = [86.67, 273.33];
+  NODES[28] = [180, 180];
+  var START = 0, CENTER = 28, FINISH = 99;
   /* 진행 규칙: from → [next...] (지름길은 모서리 5·10에서 자동) */
   function nextNode(n, entry) {
-    /* entry: 'a' (5→center 경유) | 'b' (10→center 경유) | null */
+    /* entry: 'a' (5→중앙→15 대각선) | 'b' (10→중앙→0 대각선) | null */
     if (n === 5 && entry !== 'out') return { n: 20, entry: 'a' };
-    if (n === 10 && entry !== 'out') return { n: 22, entry: 'b' };
-    if (n === 20) return { n: 24, entry: 'a' };
-    if (n === 24) return entry === 'a' ? { n: 21, entry: 'a' } : (entry === 'b' ? { n: 23, entry: 'b' } : { n: 19, entry: null });
-    if (n === 21) return { n: 15, entry: null };
-    if (n === 22) return { n: 24, entry: 'b' };
-    if (n === 23) return { n: FINISH, entry: null };
+    if (n === 10 && entry !== 'out') return { n: 24, entry: 'b' };
+    if (n === 20) return { n: 21, entry: 'a' };
+    if (n === 21) return { n: 28, entry: 'a' };
+    if (n === 24) return { n: 25, entry: 'b' };
+    if (n === 25) return { n: 28, entry: 'b' };
+    if (n === 28) return entry === 'a' ? { n: 22, entry: 'a' } : (entry === 'b' ? { n: 26, entry: 'b' } : { n: 19, entry: null });
+    if (n === 22) return { n: 23, entry: 'a' };
+    if (n === 23) return { n: 15, entry: null };
+    if (n === 26) return { n: 27, entry: 'b' };
+    if (n === 27) return { n: FINISH, entry: null };
     if (n === 19) return { n: FINISH, entry: null };
     return { n: n + 1, entry: null };
   }
@@ -50,19 +57,26 @@
       }
       return { pos: cur, entry: e };
     }
-    /* 백도 −1: 한 칸 뒤로 */
-    if (cur === 0 || cur === 5 || cur === 10 || cur === 15) return { pos: cur, entry: e, blocked: cur === 0 };
+    /* 백도 −1: 온 길의 한 칸 뒤로 (모서리에서도 외곽 이전 칸으로) */
+    if (cur === 0) return { pos: cur, entry: e, blocked: true };
+    if (cur === 5) return { pos: 4, entry: null };
+    if (cur === 10) return { pos: 9, entry: null };
+    if (cur === 15) return { pos: 14, entry: null };
     if (cur === 20) return { pos: 5, entry: null };
-    if (cur === 22) return { pos: 10, entry: null };
-    if (cur === 21) return { pos: 24, entry: 'a' };
-    if (cur === 23) return { pos: 24, entry: 'b' };
-    if (cur === 24) return { pos: e === 'a' ? 20 : (e === 'b' ? 22 : 19), entry: e };
+    if (cur === 21) return { pos: 20, entry: 'a' };
+    if (cur === 22) return { pos: 28, entry: 'a' };
+    if (cur === 23) return { pos: 22, entry: 'a' };
+    if (cur === 24) return { pos: 10, entry: null };
+    if (cur === 25) return { pos: 24, entry: 'b' };
+    if (cur === 26) return { pos: 28, entry: 'b' };
+    if (cur === 27) return { pos: 26, entry: 'b' };
+    if (cur === 28) return { pos: e === 'a' ? 21 : (e === 'b' ? 25 : 19), entry: e };
     if (cur > 0 && cur < 20) return { pos: cur - 1, entry: null };
     return { pos: cur, entry: e };
   }
 
-  /* ---------- 윷 결과 ---------- */
-  var THROW_PROB = [['do', 4], ['gae', 6], ['geol', 3], ['yut', 1], ['mo', 1], ['back', 1]];
+  /* ---------- 윷 결과 (오프판 4가락 공정: 도4·개6·걸4·윷1·모1 = 16) ---------- */
+  var THROW_PROB = [['do', 4], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
   var THROW_LABEL = { do: '도', gae: '개', geol: '걸', yut: '윷', mo: '모', back: '백도' };
   var THROW_STEPS = { do: 1, gae: 2, geol: 3, yut: 4, mo: 5, back: -1 };
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
@@ -232,8 +246,8 @@
           '<rect x="42" y="42" width="276" height="276" rx="6"/>' +
           '<line x1="42" y1="318" x2="318" y2="42"/><line x1="42" y1="42" x2="318" y2="318"/></g>';
         /* 노드 — 나무 못(위치 표시) */
-        svg += '<g>' + NODES.slice(0, 25).map(function (p) {
-          var big = p === NODES[24];
+        svg += '<g>' + NODES.slice(0, 29).map(function (p) {
+          var big = p === NODES[28];
           var r = big ? 8.5 : 5;
           return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r + 1.6) + '" fill="#5A3A12" opacity=".55"/>' +
             '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (big ? '#9A2612' : '#7A521E') + '"/>' +
@@ -437,10 +451,11 @@
         /* 도착·잡기 확인 */
         if (sideFinished(gm, 'me')) { finish('me'); return; }
         if (sideFinished(gm, 'ai')) { finish('ai'); return; }
-        var bonus = steps === 4 || steps === 5;
+        /* 윷·모 1회 + 상대 말 잡기 1회 = 보너스 던지기 횟수 */
+        var bonusCount = (steps === 4 || steps === 5 ? 1 : 0) + (res.capture > 0 ? 1 : 0);
         timer = setTimeout(function () {
           if (!alive) return;
-          if (bonus) {
+          if (bonusCount > 0) {
             if (who === 'me') { gm.turn = 'me'; gm.phase = 'ready'; throwBtn.disabled = false; paint(); setStatus(L('bonusYou')); }
             else { gm.turn = 'ai'; gm.phase = 'ready'; paint(); setStatus(L('bonusAi')); timer = setTimeout(function () { if (alive) aiThrow(); }, 500); }
             return;

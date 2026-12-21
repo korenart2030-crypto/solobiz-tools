@@ -99,7 +99,8 @@
       var doneBtn = KP.v6.btn(KP.t('bkg_done'), 'btn--ghost', { 'data-bg-done': '1' }, function () { endPlayerTurn(); });
       var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-bkg-hint': '1' }, function () { hintMove(); });
       var holder = KP.h('div');
-      var wrap = KP.h('div', { class: 'v6wrap' }, [topRow, diceRow, botRow, moveRow, KP.h('div', { class: 'v6row' }, [rollBtn, doneBtn, hintBtn]), msg, holder]);
+      var raceNote = KP.h('p', { class: 'v5hint', 'data-bg-race-note': '1', text: '12칸 레이스 변형 — 히트·바·더블링 큐브 없이 먼저 5개 모두 홈인하면 승리' });
+      var wrap = KP.h('div', { class: 'v6wrap' }, [raceNote, topRow, diceRow, botRow, moveRow, KP.h('div', { class: 'v6row' }, [rollBtn, doneBtn, hintBtn]), msg, holder]);
       root.appendChild(status); root.appendChild(chip); root.appendChild(wrap);
       ctx.onCleanup(function () { over = true; });
 
@@ -143,7 +144,9 @@
           });
         }
         rollBtn.disabled = turn !== 'me' || busy || over || left.length > 0;
-        doneBtn.disabled = turn !== 'me' || busy || over || !left.length;
+        /* 턴 넘기기는 남은 주사위로 합법 이동이 전혀 없을 때만 허용(주사위 남기고 넘기기 차단) */
+        var anyLegal = left.some(function (d) { return legalMoves(S, 'me', d).length > 0; });
+        doneBtn.disabled = turn !== 'me' || busy || over || (left.length > 0 && anyLegal);
       }
       function roll() {
         if (over || turn !== 'me' || busy || left.length) return;

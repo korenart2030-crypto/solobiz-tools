@@ -60,7 +60,7 @@
     if (fromCol === toCol || !validRun(st, fromCol, idx)) return false;
     var p = st.cols[fromCol], run = p.slice(idx);
     if (!canDrop(st, run[0], toCol)) return false;
-    if (!st.cols[toCol].length && idx === 0) return false;
+    /* 빈 열로는 통째 이동도 허용(정통 스파이더 편의) */
     st.cols[fromCol] = p.slice(0, idx);
     if (st.cols[fromCol].length && !st.cols[fromCol][st.cols[fromCol].length - 1].up) st.cols[fromCol][st.cols[fromCol].length - 1].up = true;
     for (var i = 0; i < run.length; i++) st.cols[toCol].push(run[i]);

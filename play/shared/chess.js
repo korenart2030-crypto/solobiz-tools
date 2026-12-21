@@ -241,8 +241,21 @@
   }
   function sqName(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
 
+  /* 무승부 규칙 도우미: 반복 국면 키 · 기물 부족 */
+  function positionKey(pos) { return pos.board.join('') + '|' + pos.turn + '|' + pos.castle + '|' + pos.ep; }
+  function insufficientMaterial(bd) {
+    var pieces = [];
+    for (var i = 0; i < 64; i++) { var p = bd[i]; if (!p) continue; var t = p.toLowerCase(); if (t === 'k') continue; pieces.push({ t: t, sq: i }); }
+    if (!pieces.length) return true; /* K vs K */
+    if (pieces.length === 1 && (pieces[0].t === 'b' || pieces[0].t === 'n')) return true; /* K+minor vs K */
+    if (pieces.length === 2 && pieces[0].t === 'b' && pieces[1].t === 'b') {
+      var c0 = ((pieces[0].sq >> 3) + (pieces[0].sq & 7)) % 2, c1 = ((pieces[1].sq >> 3) + (pieces[1].sq & 7)) % 2;
+      return c0 === c1; /* 같은 색 비숍만 남음 */
+    }
+    return false;
+  }
   KP.logic = KP.logic || {};
-  KP.logic.chess = { initialPos: initialPos, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, genPseudo: genPseudo, isAttacked: isAttacked, evalPos: evalPos, aiMove: aiMove, sqName: sqName, STAGES: STAGES, LV_CFG: LV_CFG };
+  KP.logic.chess = { initialPos: initialPos, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, genPseudo: genPseudo, isAttacked: isAttacked, evalPos: evalPos, aiMove: aiMove, sqName: sqName, positionKey: positionKey, insufficientMaterial: insufficientMaterial, STAGES: STAGES, LV_CFG: LV_CFG };
 
   KP.register('chess', {
     titleKey: 'g_chess',
@@ -257,6 +270,7 @@
       var pos = initialPos();
       var over = false, busy = false, sel = -1, legal = [], lastMv = null;
       var snaps = [];
+      var posCount = {}, halfMove = 0; posCount[positionKey(pos)] = 1;
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.board({ cols: 8, rows: 8, cls: 'board--chess', onCell: onCell });
@@ -265,11 +279,32 @@
         D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ].filter(Boolean));
+      var promoBox = KP.h('div', { class: 'controlrow', 'data-chess-promo-box': '1' });
       root.appendChild(status);
       root.appendChild(board.wrap);
+      root.appendChild(promoBox);
       root.appendChild(ctrls);
       root.appendChild(holder);
       paint(); statusText();
+      /* 프로모션 기물 선택(Q/R/B/N) */
+      function showPromoPicker(cands) {
+        KP.clear(promoBox);
+        [['Q', '♕ 퀸'], ['R', '♖ 룩'], ['B', '♗ 비숍'], ['N', '♘ 나이트']].forEach(function (it) {
+          var m = cands.filter(function (x) { return x.promo === it[0]; })[0];
+          if (!m) return;
+          var b = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-chess-promo': it[0], 'aria-label': it[0], onclick: function () { KP.clear(promoBox); play(m); } }, it[1]);
+          promoBox.appendChild(b);
+        });
+      }
+      /* 매 수 뒤 무승부 판정: 50수 · 3회 반복 · 기물 부족 */
+      function notePosition(mv, cap) {
+        halfMove = (cap || /^[Pp]$/.test(mv.piece || '')) ? 0 : halfMove + 1;
+        var k = positionKey(pos); posCount[k] = (posCount[k] || 0) + 1;
+        if (insufficientMaterial(pos.board)) { endDraw('기물 부족 무승부 · insufficient material'); return true; }
+        if (halfMove >= 100) { endDraw('50수 규칙 무승부 · 50-move rule'); return true; }
+        if (posCount[k] >= 3) { endDraw('3회 반복 무승부 · threefold repetition'); return true; }
+        return false;
+      }
 
       function paint() {
         for (var i = 0; i < 64; i++) {
@@ -303,9 +338,9 @@
         if (D ? pos.turn !== mySide : pos.turn !== 'w') return;
         var sq = r * 8 + c, p = pos.board[sq];
         if (sel >= 0) {
-          var mv = null;
-          for (var i = 0; i < legal.length; i++) if (legal[i].to === sq) { mv = legal[i]; if (legal[i].promo === 'Q') break; }
-          if (mv) { play(mv); return; }
+          var cands = legal.filter(function (m) { return m.to === sq; });
+          if (cands.length > 1 && cands.some(function (m) { return m.promo; })) { showPromoPicker(cands); return; }
+          if (cands.length) { play(cands[0]); return; }
         }
         if (p && (D ? colorOf(p) === mySide : isW(p))) {
           sel = sq;
@@ -331,11 +366,13 @@
         KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7);
       }
       function play(mv) {
+        KP.clear(promoBox);
         snaps.push({ pos: pos, lastMv: lastMv });
         var cap = capInfo(mv, pos.board);
         pos = applyMove(pos, mv);
         lastMv = mv; sel = -1; legal = [];
         afterMoveFx(mv, cap);
+        if (notePosition(mv, cap)) return;
         if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
         if (D) { D.send({ from: mv.from, to: mv.to, promo: mv.promo || '' }); applied++; }
         var moves = legalMoves(pos);
@@ -353,6 +390,7 @@
           var capAi = capInfo(ai, pos.board);
           pos = applyMove(pos, ai); lastMv = ai;
           afterMoveFx(ai, capAi);
+          if (notePosition(ai, capAi)) return;
           if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
           var mv2 = legalMoves(pos);
           if (!mv2.length) {
@@ -365,8 +403,10 @@
       }
       function undo() {
         if (D || busy || over || !snaps.length) return;
+        KP.clear(promoBox);
         var s = snaps.pop();
         pos = s.pos; lastMv = s.lastMv; sel = -1; legal = [];
+        posCount = {}; posCount[positionKey(pos)] = 1; halfMove = 0;
         paint(); statusText();
       }
       function endGame(whiteWon) {

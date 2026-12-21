@@ -156,21 +156,31 @@
 
   function settle(st, winner, selfDraw, from) {
     var pl = st.players[winner];
-    var closed = pl.melds.every(function (m) { return m.type === 'kan' && m.from === winner; });
+    /* 門清: 暗槓만 있고 吃·碰·加槓(明멜드)이 없어야 성립 */
+    var closed = pl.melds.every(function (m) { return m.concealed === true; });
     var lines = ['taiBase'];
     var tai = 1;
     if (selfDraw) { lines.push('taiSelf'); tai += 1; }
-    if (closed) { lines.push('taiClosed'); tai += 1; }
+    if (closed) { lines.push('taiClosed'); tai += (selfDraw ? 3 : 1); } /* 門清 1台 · 門清自摸 3台 */
     if (winner === st.dealer) { lines.push('taiDealer'); tai += 1; }
     if (pl.flowers.length) { lines.push('taiFlower'); tai += pl.flowers.length; }
     return { winner: winner, selfDraw: selfDraw, from: from, tai: tai, pts: tai * 10, lines: lines, closed: closed, flowerN: pl.flowers.length };
   }
 
+  /* 加槓: 碰 한 멜드와 같은 패를 손에 들고 있으면 槓으로 승격 */
+  function findAddedKan(hand, melds) {
+    for (var i = 0; i < (melds || []).length; i++) {
+      var m = melds[i];
+      if (m.type === 'pon' && hand.indexOf(m.tiles[0]) >= 0) return m.tiles[0];
+    }
+    return null;
+  }
   KP.logic = KP.logic || {};
   KP.logic.twmahjong = {
     tileName: tileName, countsOf: countsOf, checkMelds: checkMelds, isWinCounts: isWinCounts,
     canWinHand: canWinHand, canWinWithTile: canWinWithTile, chiOptions: chiOptions,
-    newRound: newRound, drawFor: drawFor, aiChooseDiscard: aiChooseDiscard, settle: settle
+    newRound: newRound, drawFor: drawFor, aiChooseDiscard: aiChooseDiscard, settle: settle,
+    findAddedKan: findAddedKan
   };
 
   /* ---------- 牌元素 ---------- */
@@ -244,6 +254,18 @@
             finishRound({ kind: 'win', settle: settle(st, p, true, null) });
             return;
           }
+          /* AI 加槓: 碰한 패와 같은 패를 뽑으면 槓으로 올리고 보충 패 */
+          var addT = findAddedKan(st.players[p].hand, st.players[p].melds);
+          if (addT != null) {
+            var km = null; st.players[p].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === addT && !km) km = m; });
+            if (km) {
+              km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true;
+              var kx = st.players[p].hand.indexOf(addT); if (kx >= 0) st.players[p].hand.splice(kx, 1);
+              var rp = drawFor(st, p); flushFlowerLogs();
+              if (rp === null) { finishDraw(); return; }
+              if (canWinHand(st.players[p].hand, st.players[p].melds)) { finishRound({ kind: 'win', settle: settle(st, p, true, null) }); return; }
+            }
+          }
         }
         var d = aiChooseDiscard(st.players[p].hand);
         var idx = st.players[p].hand.indexOf(d);
@@ -265,33 +287,65 @@
         if (!aliveOk()) return;
         st.lastDiscard = { t: d, from: fromP };
         st.phase = 'wait';
-        /* 1) 你可以胡 (放槍) */
-        if (fromP !== 0 && canWinWithTile(st.players[0].hand, st.players[0].melds, d)) {
-          st.claims = { hu: true, pon: false, kan: false, chi: [], from: fromP, t: d };
-          st.phase = 'claim'; paint(); return;
-        }
-        /* 2) AI 胡 (放槍) */
+        /* 1) 胡(放槍) — 버린 사람 다음 순서(방위 순)부터 판정: 먼저 닿는 쪽이 우선 */
         for (var step = 1; step <= 3; step++) {
           var q = (fromP + step) % 4;
-          if (q === 0) continue;
-          if (canWinWithTile(st.players[q].hand, st.players[q].melds, d)) {
-            log('aiHu', { name: pName(q) });
-            if (KP.act) KP.act.show('🀄', '胡了!', { sfx: 'gogo', speak: '胡了!' });
-            finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
-            return;
-          }
-        }
-        /* 3) 你可以碰/槓/吃 */
-        if (fromP !== 0) {
-          var c = countsOf(st.players[0].hand);
-          var chi = (fromP === ((0 + 3) % 4)) ? chiOptions(st.players[0].hand, d) : [];  /* 只吃上家 */
-          var pon = c[d] >= 2, kan = c[d] >= 3;
-          if (pon || kan || chi.length) {
-            st.claims = { hu: false, pon: pon, kan: kan, chi: chi, from: fromP, t: d };
+          if (!canWinWithTile(st.players[q].hand, st.players[q].melds, d)) continue;
+          if (q === 0) {
+            st.claims = { hu: true, pon: false, kan: false, chi: [], from: fromP, t: d };
             st.phase = 'claim'; paint(); return;
+          }
+          log('aiHu', { name: pName(q) });
+          if (KP.act) KP.act.show('🀄', '胡了!', { sfx: 'gogo', speak: '胡了!' });
+          finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
+          return;
+        }
+        /* 2) 碰/槓(槓은 보충 패) — 吃보다 우선, 방위 순. 사람 차례면 선택 모달, AI면 자동 클레임 */
+        for (var step2 = 1; step2 <= 3; step2++) {
+          var pq = (fromP + step2) % 4;
+          if (pq === 0) {
+            var hc = countsOf(st.players[0].hand);
+            var hchi = (fromP === 3) ? chiOptions(st.players[0].hand, d) : [];  /* 只吃上家 */
+            if (hc[d] >= 2 || hchi.length) {
+              st.claims = { hu: false, pon: hc[d] >= 2, kan: hc[d] >= 3, chi: hchi, from: fromP, t: d };
+              st.phase = 'claim'; paint(); return;
+            }
+            continue;
+          }
+          var ac = countsOf(st.players[pq].hand);
+          if (ac[d] >= 2) { aiClaimMeld(pq, d, ac[d] >= 3 ? 'kan' : 'pon', fromP, null); return; }
+          if (step2 === 1) {
+            var copt = chiOptions(st.players[pq].hand, d);
+            if (copt.length) { aiClaimMeld(pq, d, 'chi', fromP, copt[0]); return; }
           }
         }
         nextTurn(fromP);
+      }
+      /* AI 碰/槓/吃 실행 후 한 장 버리고 다음으로 */
+      function aiClaimMeld(p, d, kind, fromP, opt) {
+        var hand = st.players[p].hand;
+        var disc = st.players[fromP].discards;
+        function removeN(t, n) { for (var i = 0; i < n; i++) { var k = hand.indexOf(t); if (k >= 0) hand.splice(k, 1); } }
+        if (kind === 'pon') { removeN(d, 2); st.players[p].melds.push({ type: 'pon', tiles: [d, d, d], from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
+        else if (kind === 'kan') { removeN(d, 3); st.players[p].melds.push({ type: 'kan', tiles: [d, d, d, d], from: fromP, concealed: false }); if (disc[disc.length - 1] === d) disc.pop(); }
+        else if (kind === 'chi' && opt) { removeN(opt[0], 1); removeN(opt[1], 1); var tiles = [d, opt[0], opt[1]].sort(function (a, b) { return a - b; }); st.players[p].melds.push({ type: 'chi', tiles: tiles, from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
+        if (KP.act) KP.act.show('🀄', kind === 'pon' ? '碰!' : (kind === 'kan' ? '槓!' : '吃!'), { sfx: 'gogo' });
+        if (kind === 'kan') { var rep = drawFor(st, p); flushFlowerLogs(); if (rep === null) { finishDraw(); return; } }
+        /* 加槓: 같은 패가 손에 남아 있으면 바로 승격 */
+        var addT = findAddedKan(hand, st.players[p].melds);
+        if (addT != null) {
+          var km = null; st.players[p].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === addT && !km) km = m; });
+          if (km) { km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true; removeN(addT, 1); var r2 = drawFor(st, p); flushFlowerLogs(); if (r2 === null) { finishDraw(); return; } }
+        }
+        st.turn = p; st.phase = 'ai';
+        var dd = aiChooseDiscard(hand);
+        var idx = hand.indexOf(dd);
+        if (idx >= 0) hand.splice(idx, 1);
+        st.players[p].discards.push(dd);
+        log('aiDiscard', { name: pName(p), tile: tileName(dd) });
+        if (KP.sfx) KP.sfx.play('tile');
+        paint();
+        afterDiscard(p, dd);
       }
       function nextTurn(fromP) {
         st.claims = null;
@@ -331,7 +385,7 @@
         if (KP.sfx) KP.sfx.play('tile');
         afterDiscard(0, d);
       }
-      function claimChoice(kind) {
+      function claimChoice(kind, arg) {
         if (!aliveOk() || st.phase !== 'claim' || !st.claims) return;
         var cl = st.claims, d = cl.t, hand = st.players[0].hand;
         if (kind === 'hu') {
@@ -357,7 +411,7 @@
         }
         if (kind === 'kan' && cl.kan) {
           removeN(d, 3);
-          st.players[0].melds.push({ type: 'kan', tiles: [d, d, d, d], from: cl.from });
+          st.players[0].melds.push({ type: 'kan', tiles: [d, d, d, d], from: cl.from, concealed: false });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youKan', { tile: tileName(d) });
           if (KP.act) KP.act.show('🀄', '槓!', { sfx: 'gogo', speak: '槓!' });
@@ -370,7 +424,7 @@
           st.phase = 'discard'; paint(); return;
         }
         if (kind === 'chi' && cl.chi.length) {
-          var opt = cl.chi[0];
+          var opt = cl.chi[arg || 0] || cl.chi[0];
           removeN(opt[0], 1); removeN(opt[1], 1);
           var tiles = [d, opt[0], opt[1]].sort(function (a, b) { return a - b; });
           st.players[0].melds.push({ type: 'chi', tiles: tiles, from: cl.from });
@@ -385,6 +439,23 @@
         if (!aliveOk() || !st.humanCanHu) return;
         if (KP.act) KP.act.show('🀄', '自摸!', { sfx: 'gogo', speak: '自摸!' });
         finishRound({ kind: 'win', settle: settle(st, 0, true, null) });
+      }
+      function doKaKan(t) {
+        if (!aliveOk() || st.phase !== 'discard' || st.turn !== 0) return;
+        var hand = st.players[0].hand, km = null;
+        st.players[0].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === t && !km) km = m; });
+        if (!km || hand.indexOf(t) < 0) return;
+        var kx = hand.indexOf(t); hand.splice(kx, 1);
+        km.type = 'kan'; km.tiles = [t, t, t, t]; km.added = true;
+        log('youKan', { tile: tileName(t) });
+        if (KP.act) KP.act.show('🀄', '加槓!', { sfx: 'gogo', speak: '槓!' });
+        st.claims = null;
+        var rep = drawFor(st, 0); flushFlowerLogs();
+        if (rep === null) { finishDraw(); return; }
+        st.drawn = rep;
+        st.humanCanHu = canWinHand(hand, st.players[0].melds);
+        st.ankan = findAnkan(hand);
+        st.phase = 'discard'; paint();
       }
       function doAnkan() {
         if (!aliveOk() || st.phase !== 'discard' || st.turn !== 0 || st.ankan == null) return;
@@ -514,13 +585,26 @@
             ba.addEventListener('click', doAnkan);
             ctrl.appendChild(ba);
           }
+          var kakanT = findAddedKan(st.players[0].hand, st.players[0].melds);
+          if (kakanT != null) {
+            var bk = KP.h('button', { class: 'btn btn--ghost tmj__btn', type: 'button', 'data-tmj-kakan': '1' }, L('btnKan') + ' ' + tileName(kakanT));
+            bk.addEventListener('click', function () { doKaKan(kakanT); });
+            ctrl.appendChild(bk);
+          }
         }
         if (!st.over && st.phase === 'claim' && st.claims) {
           var cl = st.claims;
           if (cl.hu) { var b1 = KP.h('button', { class: 'btn btn--gold tmj__btn', type: 'button', 'data-tmj-hu': '1' }, L('btnHu')); b1.addEventListener('click', function () { claimChoice('hu'); }); ctrl.appendChild(b1); }
           if (cl.kan) { var b2 = KP.h('button', { class: 'btn btn--primary tmj__btn', type: 'button', 'data-tmj-gang': '1' }, L('btnKan')); b2.addEventListener('click', function () { claimChoice('kan'); }); ctrl.appendChild(b2); }
           if (cl.pon) { var b3 = KP.h('button', { class: 'btn btn--primary tmj__btn', type: 'button', 'data-tmj-peng': '1' }, L('btnPon')); b3.addEventListener('click', function () { claimChoice('pon'); }); ctrl.appendChild(b3); }
-          if (cl.chi.length) { var b4 = KP.h('button', { class: 'btn btn--primary tmj__btn', type: 'button', 'data-tmj-chi': '1' }, L('btnChi') + ' ' + cl.chi[0].map(tileName).join('')); b4.addEventListener('click', function () { claimChoice('chi'); }); ctrl.appendChild(b4); }
+          /* 吃 옵션은 선택지별 버튼으로 모두 표시 */
+          if (cl.chi.length) {
+            cl.chi.forEach(function (opt, ci) {
+              var b4 = KP.h('button', { class: 'btn btn--primary tmj__btn', type: 'button', 'data-tmj-chi': String(ci) }, L('btnChi') + ' ' + opt.map(tileName).join(''));
+              b4.addEventListener('click', function () { claimChoice('chi', ci); });
+              ctrl.appendChild(b4);
+            });
+          }
           var b5 = KP.h('button', { class: 'btn btn--ghost tmj__btn', type: 'button', 'data-tmj-skip': '1' }, L('btnSkip')); b5.addEventListener('click', function () { claimChoice('skip'); }); ctrl.appendChild(b5);
         }
 

@@ -9,11 +9,16 @@
   var SUITS = ['♣', '♦', '♠', '♥'], RNAMES = ['', '', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   function makeDeck(rnd) { var d = []; for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
   function pts(c) { return c.s === 3 ? 1 : ((c.s === 2 && c.r === 12) ? 13 : 0); }
-  function newState() { return { hands: [[], [], [], []], scores: [0, 0, 0, 0], trick: [], led: -1, leader: 0, turn: 0, heartsBroken: false, phase: 'pass', passed: [], roundPts: [0, 0, 0, 0] }; }
+  function newState() { return { hands: [[], [], [], []], scores: [0, 0, 0, 0], trick: [], led: -1, leader: 0, turn: 0, heartsBroken: false, phase: 'pass', passed: [], roundPts: [0, 0, 0, 0], trickNo: 0, passDir: 1 }; }
   function sortHand(h) { var so = [0, 1, 2, 3]; return h.slice().sort(function (a, b) { var d = so.indexOf(a.s) - so.indexOf(b.s); return d ? d : a.r - b.r; }); }
   function legalCards(st, p) {
     var h = st.hands[p]; if (!h.length) return [];
+    var firstTrick = !st.trickNo; /* 라운드 첫 트릭: 2♣ 리드 강제 + 하트·Q♠ 버리기 금지 */
     if (st.trick.length === 0) {
+      if (firstTrick) {
+        var two = h.filter(function (c) { return c.s === 0 && c.r === 2; });
+        if (two.length) return two;
+      }
       if (!st.heartsBroken) {
         var nonH = h.filter(function (c) { return c.s !== 3; });
         if (nonH.length) return nonH;
@@ -21,7 +26,13 @@
       return h.slice();
     }
     var led = st.led, follow = h.filter(function (c) { return c.s === led; });
-    return follow.length ? follow : h.slice();
+    if (follow.length) return follow;
+    if (firstTrick) {
+      /* 첫 트릭에서는 같은 무늬가 없어도 하트나 Q♠를 버릴 수 없다 */
+      var safe = h.filter(function (c) { return c.s !== 3 && !(c.s === 2 && c.r === 12); });
+      if (safe.length) return safe;
+    }
+    return h.slice();
   }
   function aiPlay(st, p, lv) {
     var legal = legalCards(st, p); if (!legal.length) return null;
@@ -138,9 +149,13 @@
         var deck = makeDeck(KP.rng(69000 + ctx.stage * 173 + roundNo * 41 + 5));
         for (var p = 0; p < 4; p++) S.hands[p] = sortHand(deck.slice(p * 13, p * 13 + 13));
         S.trick = []; S.led = -1; S.heartsBroken = false; S.roundPts = [0, 0, 0, 0]; S.phase = 'pass'; S.passed = []; dealAnim = true;
+        S.trickNo = 0;
+        /* 패스 방향 회전: 좌(+1) → 우(-1) → 마주보기(+2) → 패스 없음(0) */
+        S.passDir = [1, -1, 2, 0][(roundNo - 1) % 4];
         S.leader = rnd() < 0.25 ? 0 : 1 + Math.floor(rnd() * 3);
         S.turn = S.leader; busy = false;
         KP.v6.setMsg(msg, '');
+        if (S.passDir === 0) { beginPlay(); return; }
         paint();
       }
       function clickCard(c) {
@@ -160,21 +175,25 @@
           playCard(0, c); return;
         }
       }
+      function beginPlay() {
+        S.passed = []; S.phase = 'play'; KP.v6.sfx('card');
+        /* 리드: 2♣ 소지자가 먼저 */
+        var starter = 0;
+        for (var z = 0; z < 4; z++) if (S.hands[z].some(function (c) { return c.s === 0 && c.r === 2; })) starter = z;
+        S.leader = starter; S.turn = starter; busy = false; paint();
+        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 160); }
+      }
       function doPass() {
         if (S.passed.length !== 3 || busy) return;
-        // pass to next player (0→1→2→3→0)
+        var dir = S.passDir == null ? 1 : S.passDir;
+        if (dir === 0) { beginPlay(); return; }
         var passing = S.hands.map(function (h) { return h.slice(); });
         for (var p = 0; p < 4; p++) {
           var give = p === 0 ? S.passed.slice() : pickAiPass(p);
-          give.forEach(function (c) { removeCard(passing[p], c); passing[(p + 1) % 4].push(c); });
+          give.forEach(function (c) { removeCard(passing[p], c); passing[(p + dir + 4) % 4].push(c); });
         }
         for (var q = 0; q < 4; q++) S.hands[q] = sortHand(passing[q]);
-        S.passed = []; S.phase = 'play'; KP.v6.sfx('card');
-        // leader: holder of 2♣ starts
-        var starter = 0;
-        for (var z = 0; z < 4; z++) if (S.hands[z].some(function (c) { return c.s === 0 && c.r === 2; })) starter = z;
-        S.leader = starter; S.turn = starter; paint();
-        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 160); }
+        beginPlay();
       }
       function pickAiPass(p) {
         var h = S.hands[p].slice().sort(function (a, b) { return (b.r + (b.s === 3 ? 30 : 0) + ((b.s === 2 && b.r === 12) ? 60 : 0)) - (a.r + (a.s === 3 ? 30 : 0) + ((a.s === 2 && a.r === 12) ? 60 : 0)); });
@@ -205,7 +224,7 @@
         var gained = 0; S.trick.forEach(function (t) { gained += pts(t.c); });
         S.roundPts[win] += gained;
         if (S.trick.some(function (t) { return pts(t.c) > 0; })) KP.v6.setMsg(msg, '+ ' + (win + 1) + 'P');
-        S.trick = []; S.led = -1; S.leader = win; S.turn = win;
+        S.trick = []; S.led = -1; S.leader = win; S.turn = win; S.trickNo = (S.trickNo || 0) + 1;
         paint();
         if (S.hands[0].length === 0 && S.hands[1].length === 0) { setTimeout(endRound, 250); return; }
         if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 120); }
@@ -230,8 +249,9 @@
         over = true;
         var mine = S.scores[0];
         var others = S.scores.slice(1);
-        /* 꼴찌(점수가 가장 많은 사람)만 탈락 — 4인 중 최하점이 아니면 성공 */
-        var win = mine <= Math.max.apply(null, others);
+        /* 최저점이 승리 — 최고점(꼴찌)만 탈락. 최저점 동점은 공동 승리, 전원 동점은 패 처리 */
+        var minS = Math.min.apply(null, S.scores), maxS = Math.max.apply(null, S.scores);
+        var win = (minS < maxS) && (mine === minS);
         if (win) {
           status.textContent = KP.t('ht_win');
           KP.v6.win(holder, ctx, { title: KP.t('ht_win'), subKey: 'ht_winSub', vars: { me: mine, ai: Math.max.apply(null, others) }, speak: KP.t('ht_win') });

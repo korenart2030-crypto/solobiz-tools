@@ -23,10 +23,11 @@
   /* ---------- 족보 판정 ---------- */
   function rank(a, b) {
     var x = a.m, y = b.m; if (x > y) { var t = x; x = y; y = t; }
-    /* 특수 족보 */
-    if (x === 3 && y === 8) return { r: 1000, cls: 'gwangdaeng', name: '38광땡', h: 0 };
-    if (x === 1 && y === 3) return { r: 990, cls: 'gwangdaeng', name: '13광땡', h: 0 };
-    if (x === 1 && y === 8) return { r: 980, cls: 'gwangdaeng', name: '18광땡', h: 0 };
+    /* 광땡은 1·3·8월 광(그림패 s=0) 두 장이 함께여야 성립 — 피가 섞이면 일반 끗수 */
+    var bothGwang = a.s === 0 && b.s === 0;
+    if (bothGwang && x === 3 && y === 8) return { r: 1000, cls: 'gwangdaeng', name: '38광땡', h: 0 };
+    if (bothGwang && x === 1 && y === 3) return { r: 990, cls: 'gwangdaeng', name: '13광땡', h: 0 };
+    if (bothGwang && x === 1 && y === 8) return { r: 980, cls: 'gwangdaeng', name: '18광땡', h: 0 };
     if (x === 3 && y === 7) return { r: 55, cls: 'ttaengjabi', name: '땡잡이', h: 11 };
     if (x === 4 && y === 9) return { r: 55, cls: 'amhaeng', name: '암행어사', h: 12 };
     if (x === y) return { r: 300 + x, cls: 'ttaeng', name: x + '땡', h: 1 };
@@ -41,35 +42,27 @@
     if (k === 0) return { r: 0, cls: 'kkeut', name: '망통', h: 10 };
     return { r: 30 + k, cls: 'kkeut', name: k + '끗', h: 9 };
   }
+  /* 일반패 환산 끗수: 땡잡이(3+7=10→0끗), 암행어사(4+9=13→3끗)도 끗수로 통일 비교 */
+  function kkeutOf(h) { return (h._x + h._y) % 10; }
+  function kkeutCmp(a, b) { var ka = kkeutOf(a), kb = kkeutOf(b); return ka === kb ? 0 : (ka > kb ? 1 : -1); }
   /* a가 b를 이기면 1, 지면 -1, 비기면 0 */
   function compare(a, b) {
     /* 암행어사: 13·18광땡을 잡고 38광땡에는 진다 */
     if (a.cls === 'amhaeng' && b.cls === 'gwangdaeng') return b.r === 1000 ? -1 : 1;
     if (b.cls === 'amhaeng' && a.cls === 'gwangdaeng') return a.r === 1000 ? 1 : -1;
-    /* 땡잡이: 땡을 잡고 광땡·일반 패에는 진다 */
+    /* 땡잡이: 땡을 잡고 광땡·암행어사·일반 족보에는 진다(일반 끗수에는 0끗으로 동점) */
     if (a.cls === 'ttaengjabi' && b.cls === 'ttaeng') return 1;
     if (b.cls === 'ttaengjabi' && a.cls === 'ttaeng') return -1;
     if (a.cls === 'ttaengjabi' && b.cls === 'gwangdaeng') return -1;
     if (b.cls === 'ttaengjabi' && a.cls === 'gwangdaeng') return 1;
     if (a.cls === 'ttaengjabi' && b.cls === 'amhaeng') return 0;
     if (a.cls === 'amhaeng' && b.cls === 'ttaengjabi') return 0;
-    if (a.cls === 'ttaengjabi' && b.cls !== 'ttaeng') {
-      /* 땡잡이는 땡이 아닌 일반 패(알리~끗)에는 일반 끗수로 계산 */
-      var ka = (a._x + a._y) % 10; var kb = b._x != null ? b.r - 30 : b.r;
-      if (b.cls === 'kkeut') return ka === kb ? 0 : (ka > kb ? 1 : -1);
+    if (a.cls === 'ttaengjabi' || a.cls === 'amhaeng') {
+      if (b.cls === 'kkeut') return kkeutCmp(a, b);
       return -1;
     }
-    if (b.cls === 'ttaengjabi' && a.cls !== 'ttaeng') {
-      var kb2 = (b._x + b._y) % 10;
-      if (a.cls === 'kkeut') { var ka2 = a.r - 30; return ka2 === kb2 ? 0 : (ka2 > kb2 ? 1 : -1); }
-      return 1;
-    }
-    if (a.cls === 'amhaeng' && b.cls !== 'gwangdaeng') {
-      if (b.cls === 'kkeut') { var aa = (a._x + a._y) % 10; var bb = b.r - 30; return aa === bb ? 0 : (aa > bb ? 1 : -1); }
-      return -1;
-    }
-    if (b.cls === 'amhaeng' && a.cls !== 'gwangdaeng') {
-      if (a.cls === 'kkeut') { var ab = (b._x + b._y) % 10; var ba = a.r - 30; return ba === ab ? 0 : (ba > ab ? 1 : -1); }
+    if (b.cls === 'ttaengjabi' || b.cls === 'amhaeng') {
+      if (a.cls === 'kkeut') return -kkeutCmp(b, a);
       return 1;
     }
     if (a.r === b.r) return 0;

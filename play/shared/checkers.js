@@ -37,10 +37,12 @@
         if (!mid || Math.sign(mid) === Math.sign(p) || land !== 0) continue;
         found = true;
         var nb = b.slice(); nb[s] = 0; nb[mr * 8 + mc] = 0;
-        var np = p;
-        if (Math.abs(p) === 1 && ((p === 1 && tr === 0) || (p === -1 && tr === 7))) np = p * 2;
+        var promoted = Math.abs(p) === 1 && ((p === 1 && tr === 0) || (p === -1 && tr === 7));
+        var np = promoted ? p * 2 : p;
         nb[tr * 8 + tc] = np;
-        rec(nb, tr * 8 + tc, np, caps.concat([mr * 8 + mc]), steps.concat([tr * 8 + tc]));
+        /* 정통(영국/미국 체커): 승격 즉시 그 턴 종료 — 승격 후 연속 점프 불가 */
+        if (promoted) out.push({ from: start, to: tr * 8 + tc, caps: caps.concat([mr * 8 + mc]), steps: steps.concat([tr * 8 + tc]), board: nb });
+        else rec(nb, tr * 8 + tc, np, caps.concat([mr * 8 + mc]), steps.concat([tr * 8 + tc]));
       }
       if (!found && steps.length) out.push({ from: start, to: s, caps: caps, steps: steps, board: b });
     })(bd, sq, piece, [], []);
@@ -136,6 +138,26 @@
       var stName = D ? KP.t('duelNote') : (KP.stageName('checkers', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(5501 + ctx.stage * 41);
       var bd = initBoard(), side = 1, over = false, busy = false, sel = -1, myMoves = [];
+      /* 무승부: 40수(80플라이) 연속 캡처·승격 없음 또는 3회 동일 국면 반복 */
+      var posCount = {}, quiet = 0;
+      function posKey() { return bd.join(',') + '|' + side; }
+      posCount[posKey()] = 1;
+      function kingCount(b) { var n = 0; for (var i = 0; i < 64; i++) if (Math.abs(b[i]) === 2) n++; return n; }
+      function notePos(mv) {
+        var promoted = false;
+        for (var i = 0; i < 64; i++) { if (Math.abs(mv.board[i]) === 2 && Math.abs(bd[i]) !== 2) promoted = true; }
+        quiet = (mv.caps.length || promoted) ? 0 : quiet + 1;
+        var k = posKey(); posCount[k] = (posCount[k] || 0) + 1;
+        if (quiet >= 80) { drawGame('40수 무진전 · 40-move rule'); return true; }
+        if (posCount[k] >= 3) { drawGame('3회 반복 · threefold repetition'); return true; }
+        return false;
+      }
+      function drawGame(msg) {
+        over = true; busy = false;
+        if (D) { statusText(KP.t('duelDraw')); D.finish('draw', {}); return; }
+        status.textContent = KP.t('drawTitle');
+        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg || KP.t('drawTitle') }));
+      }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.board({ cols: 8, rows: 8, cls: 'board--checkers', onCell: onCell });
@@ -206,6 +228,7 @@
         if (KP.sfx) KP.sfx.play('piece');
         bd = mv.board; sel = -1; myMoves = [];
         paint(); fly(mv);
+        if (notePos(mv)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
           var oth = -mySide;
           if (!genMoves(bd, oth).length) { duelFinish(mySide); return; }
@@ -221,6 +244,7 @@
           busy = false;
           if (!ai) { winGame(); return; }
           bd = ai.board; paint(); fly(ai);
+          if (notePos(ai)) return;
           var mine = genMoves(bd, 1);
           if (!mine.length) { loseGame(); return; }
           side = 1; statusText();

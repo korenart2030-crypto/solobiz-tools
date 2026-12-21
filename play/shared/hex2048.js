@@ -18,7 +18,7 @@
       var c = B.cells[i], prev = B.idx[(c.q - DIRS[d][0]) + ',' + (c.r - DIRS[d][1])];
       if (prev != null) continue;
       var line = [], cur = i;
-      while (cur != null) { used[cur] = 1; line.push(cur); cur = B.nb[cur][d]; }
+      while (cur >= 0) { used[cur] = 1; line.push(cur); cur = B.nb[cur][d]; }
       if (line.length > 1) lines.push(line);
     }
     return lines;
@@ -26,7 +26,7 @@
   function slide(grid, d, addScore) {
     var lines = linesAlong(d), moved = false;
     for (var li = 0; li < lines.length; li++) {
-      var line = lines[li], vals = [];
+      var line = lines[li].slice().reverse(), vals = []; /* 버튼 방향(d) 쪽 끝으로 모으도록 줄 순서를 뒤집는다 */
       for (var k = 0; k < line.length; k++) if (grid[line[k]]) vals.push(grid[line[k]]);
       var out = [];
       for (var i = 0; i < vals.length; i++) {

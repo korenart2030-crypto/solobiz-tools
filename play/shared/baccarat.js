@@ -8,8 +8,19 @@
   function makeShoe(rnd) { var d = []; for (var k = 0; k < 8; k++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
   function val(c) { return c.r >= 10 ? 0 : c.r; }
   function total(cards) { var t = 0; cards.forEach(function (c) { t += val(c); }); return t % 10; }
+  /* 정통 뱅커 3번째 카드 규칙: playerDrew=true면 p3(플레이어 3번째 카드 값)로 판정 */
+  function bankerDraws(bt, pt, p3, playerDrew) {
+    if (pt >= 8 || bt >= 8) return false;   /* 내추럴 8·9는 게임 종료 */
+    if (!playerDrew) return bt <= 5;          /* 플레이어 스탠드(6·7): 뱅커 0~5에서 뽑음 */
+    if (bt <= 2) return true;
+    if (bt === 3) return p3 !== 8;
+    if (bt === 4) return p3 >= 2 && p3 <= 7;
+    if (bt === 5) return p3 >= 4 && p3 <= 7;
+    if (bt === 6) return p3 === 6 || p3 === 7;
+    return false;
+  }
   KP.logic = KP.logic || {};
-  KP.logic.baccarat = { STAGES: STAGES, makeShoe: makeShoe, val: val, total: total };
+  KP.logic.baccarat = { STAGES: STAGES, makeShoe: makeShoe, val: val, total: total, bankerDraws: bankerDraws };
 
   KP.register('baccarat', {
     titleKey: 'g_baccarat', stages: STAGES,
@@ -75,14 +86,17 @@
         pick = side; phase = 'deal'; dealAnim = true; paint();
         KP.v6.sfx('card');
         var pt = total(pCards), bt = total(bCards);
-        // 간이 바카라 3번째 카드 규칙
+        // 정통 바카라 3번째 카드 규칙 (플레이어 → 플레이어 3번째 카드값 기준 뱅커 드로우)
         if (pt < 8 && bt < 8) {
-          if (pt <= 5) { pCards.push(draw()); pt = total(pCards); }
-          if (bt <= 4 || (bt === 5 && pt >= 4) || (bt === 6 && pt >= 6)) { if (bt <= 5) { bCards.push(draw()); bt = total(bCards); } }
+          var playerDrew = false;
+          if (pt <= 5) { pCards.push(draw()); pt = total(pCards); playerDrew = true; }
+          var p3 = playerDrew ? val(pCards[2]) : null;
+          if (bankerDraws(bt, pt, p3, playerDrew)) { bCards.push(draw()); bt = total(bCards); }
         }
         paint();
         var winner = pt > bt ? 'player' : (bt > pt ? 'banker' : 'tie');
-        var gain = winner === 'tie' ? (pick === 'tie' ? 3 : -1) : (pick === winner ? 1 : -1);
+        /* 정통 배당: 타이는 8:1, 타이 시 플레이어·뱅커 베팅은 푸시(0) */
+        var gain = winner === 'tie' ? (pick === 'tie' ? 8 : 0) : (pick === winner ? 1 : -1);
         if (gain > 0) { me += gain; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — +' + gain); }
         else if (gain < 0) { ai += 1; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_aiWin'), true); }
         else { KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_draw')); }

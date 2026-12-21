@@ -158,9 +158,24 @@
     var ms = genMoves(state, w, h, side, true), out = [];
     for (var i = 0; i < ms.length; i++) {
       var ns = applyMove(state, ms[i], w, h);
-      if (!inCheck(ns, w, h, side)) out.push(ms[i]);
+      if (inCheck(ns, w, h, side)) continue;
+      /* 打ち歩詰め: 보를 떨어뜨려 상대를 즉시 체크메이트하는 수는 금지 */
+      if (ms[i].drop === 1 && inCheck(ns, w, h, -side)) {
+        var opp = genMoves(ns, w, h, -side, true), any = false;
+        for (var j = 0; j < opp.length; j++) {
+          var ns2 = applyMove(ns, opp[j], w, h);
+          if (!inCheck(ns2, w, h, -side)) { any = true; break; }
+        }
+        if (!any) continue;
+      }
+      out.push(ms[i]);
     }
     return out;
+  }
+  /* 千日手: 같은 국면(판+持ち駒+차례) 반복 판정용 키 */
+  function stateKey(state) {
+    function hs(h) { h = h || {}; return Object.keys(h).filter(function (k) { return h[k] > 0; }).sort().map(function (k) { return k + 'x' + h[k]; }).join(','); }
+    return state.board.join('') + '|' + hs(state.hands['1']) + '|' + hs(state.hands['-1']) + '|' + state.side;
   }
   function evalState(state) {
     var s = 0, b = state.board;
@@ -226,7 +241,7 @@
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.shogi = { initState: initState, genMoves: genMoves, applyMove: applyMove, legalMoves: legalMoves, inCheck: inCheck, aiMove: aiMove, evalState: evalState, STAGES: STAGES };
+  KP.logic.shogi = { initState: initState, genMoves: genMoves, applyMove: applyMove, legalMoves: legalMoves, inCheck: inCheck, aiMove: aiMove, evalState: evalState, stateKey: stateKey, STAGES: STAGES };
 
   KP.register('shogi', {
     titleKey: 'g_shogi',
@@ -240,6 +255,9 @@
       var rnd = KP.rng(8201 + ctx.stage * 59);
       var state = initState(w, h);
       var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastTo = -1;
+      var posCount = {}; posCount[stateKey(state)] = 1;
+      function bumpRep() { var k = stateKey(state); posCount[k] = (posCount[k] || 0) + 1; return posCount[k] >= 4; } /* 千日手(4회 동일 국면) → 무승부 */
+      function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.loseStage({ title: KP.t('v6_draw'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }) })); }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var handRow = KP.h('div', { class: 'selrow', id: 'shogi-hand' });
@@ -351,6 +369,7 @@
         if (!mv.drop && state.board[mv.to]) { var cc0 = board.cells[Math.floor(mv.to / w)][mv.to % w]; capHtml = cc0 ? cc0.innerHTML : ''; }
         state = applyMove(state, mv, w, h);
         lastTo = mv.to; sel = -1; selDrop = 0; legal = [];
+        if (bumpRep()) { paint(); drawGame(); return; }
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
         if (mv.promo && KP.act) KP.act.show('⬆️', '成り!', { sfx: 'gogo', speak: '成り!' });
         if (D) {
@@ -376,6 +395,7 @@
           if (!ai.drop && state.board[ai.to]) { var ca = board.cells[Math.floor(ai.to / w)][ai.to % w]; capAi = ca ? ca.innerHTML : ''; }
           state = applyMove(state, ai, w, h);
           lastTo = ai.to;
+          if (bumpRep()) { paint(); drawGame(); return; }
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
           if (inCheck(state, w, h, 1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
           paint(); capFx(ai.to, capAi); fly(ai); dropFx(ai);

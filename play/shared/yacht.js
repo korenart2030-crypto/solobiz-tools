@@ -17,11 +17,11 @@
     if (cat === 'fourKind') { for (i = 1; i <= 6; i++) if (c[i] >= 4) return sum; return 0; }
     if (cat === 'fullHouse') { var has3 = false, has2 = false; for (i = 1; i <= 6; i++) { if (c[i] === 3) has3 = true; if (c[i] === 2) has2 = true; } return has3 && has2 ? 25 : 0; }
     if (cat === 'smallStraight') {
-      if ((c[1] && c[2] && c[3] && c[4]) || (c[2] && c[3] && c[4] && c[5]) || (c[3] && c[4] && c[5] && c[6])) return 15;
+      if ((c[1] && c[2] && c[3] && c[4]) || (c[2] && c[3] && c[4] && c[5]) || (c[3] && c[4] && c[5] && c[6])) return 30;
       return 0;
     }
     if (cat === 'largeStraight') {
-      if ((c[1] && c[2] && c[3] && c[4] && c[5]) || (c[2] && c[3] && c[4] && c[5] && c[6])) return 30;
+      if ((c[1] && c[2] && c[3] && c[4] && c[5]) || (c[2] && c[3] && c[4] && c[5] && c[6])) return 40;
       return 0;
     }
     var face = { ones: 1, twos: 2, threes: 3, fours: 4, fives: 5, sixes: 6 }[cat];
@@ -60,8 +60,12 @@
     var cat = aiChooseCat(d, used, lv, rnd);
     return { dice: d, cat: cat, score: cat ? scoreCat(d, cat) : 0 };
   }
+  var UPPER = ['ones', 'twos', 'threes', 'fours', 'fives', 'sixes'];
+  /* 상단 합계 63 이상이면 보너스 +35 */
+  function upperSum(sc) { var t = 0; UPPER.forEach(function (k) { if (sc[k] != null) t += sc[k]; }); return t; }
+  function upperBonus(sc) { return upperSum(sc) >= 63 ? 35 : 0; }
   KP.logic = KP.logic || {};
-  KP.logic.yacht = { STAGES: STAGES, CATS: CATS, PIPS: PIPS, counts: counts, scoreCat: scoreCat, roll: roll, aiChooseCat: aiChooseCat, aiKeeps: aiKeeps, aiPlayRound: aiPlayRound };
+  KP.logic.yacht = { STAGES: STAGES, CATS: CATS, UPPER: UPPER, PIPS: PIPS, counts: counts, scoreCat: scoreCat, roll: roll, aiChooseCat: aiChooseCat, aiKeeps: aiKeeps, aiPlayRound: aiPlayRound, upperSum: upperSum, upperBonus: upperBonus };
 
   /* 가죽 주사위 컵 */
   function cupSvg() {
@@ -158,7 +162,8 @@
           var mine = KP.h('span', { class: 'ycrow__me', 'data-yc-me': c, text: myScore[c] != null ? String(myScore[c]) : '—' });
           var ai = KP.h('span', { class: 'ycrow__ai', 'data-yc-ai': c, text: aiScore[c] != null ? String(aiScore[c]) : '—' });
           row.appendChild(label); row.appendChild(mine); row.appendChild(ai);
-          if (!used[c] && phase === 'pick' && !over) {
+          /* 조기 채점 허용: 굴리기가 남아 있어도(굴린 뒤라면) 아무 족보나 고를 수 있다 */
+          if (!used[c] && !over && !rolling && dice[0] && (phase === 'pick' || phase === 'roll')) {
             row.classList.add('is-pick');
             row.addEventListener('click', function () { pick(c); });
             var btn = KP.h('button', { class: 'btn btn--ghost ycrow__btn', type: 'button', 'data-yc-cat': c }, KP.t('yc_pickBtn', { s: scoreCat(dice, c) }));
@@ -166,6 +171,13 @@
             row.appendChild(btn);
           }
           table.appendChild(row);
+          if (c === 'sixes') {
+            var bRow = KP.h('div', { class: 'ycrow ycrow--bonus' });
+            bRow.appendChild(KP.h('span', { class: 'ycrow__l', text: '🎁 상단 63+ 보너스 (+35)' }));
+            bRow.appendChild(KP.h('span', { class: 'ycrow__me', 'data-yc-bonus': 'me', text: String(upperSum(myScore)) + (upperBonus(myScore) ? ' ✓+35' : '') }));
+            bRow.appendChild(KP.h('span', { class: 'ycrow__ai', 'data-yc-bonus': 'ai', text: String(upperSum(aiScore)) + (upperBonus(aiScore) ? ' ✓+35' : '') }));
+            table.appendChild(bRow);
+          }
         });
         KP.logic.yacht.live = { round: round, dice: dice, keep: keep, rollsLeft: rollsLeft, phase: phase, used: used, myScore: myScore, aiScore: aiScore, myTotal: myTotal, aiTotal: aiTotal, over: over, rolling: rolling };
       }
@@ -179,7 +191,7 @@
         for (var i = 0; i < 5; i++) if (firstRoll || !keep[i]) idxs.push(i);
         /* 최종 눈을 미리 정해 두고, 그 면이 앞을 향하는 3D 회전으로 착지시킨다 */
         var finals = {};
-        for (var f = 0; f < idxs.length; f++) finals[idxs[f]] = 1 + Math.floor(Math.random() * 6);
+        for (var f = 0; f < idxs.length; f++) finals[idxs[f]] = 1 + Math.floor(rnd() * 6);
         if (KP.sfx && KP.sfx.play) KP.sfx.play('cup');
         cupEl.classList.remove('is-shake'); void cupEl.offsetWidth; cupEl.classList.add('is-shake');
         paint();
@@ -189,8 +201,8 @@
             var base = (KP.art && KP.art.dieRot) ? KP.art.dieRot(finals[ii]) : [0, 0];
             var spinX = 2 + ((ii + kk) % 2), spinY = 2 + ((ii + 2) % 3);
             var ex = base[0] + 360 * spinX, ey = base[1] + 360 * spinY;
-            var dx1 = (Math.random() * 2 - 1) * 16, dx2 = (Math.random() * 2 - 1) * 28;
-            var lift = 24 + Math.random() * 20;
+            var dx1 = (rnd() * 2 - 1) * 16, dx2 = (rnd() * 2 - 1) * 28;
+            var lift = 24 + rnd() * 20;
             var ix = sx + (ex - sx) * 0.34 + 120, iy = sy + (ey - sy) * 0.34 + 150;
             stopAnim(ii);
             cubeEls[ii].style.transform = '';
@@ -227,9 +239,11 @@
         }, total);
       }
       function pick(cat) {
-        if (over || phase !== 'pick' || used[cat]) return;
+        if (over || (phase !== 'pick' && phase !== 'roll') || used[cat] || rolling || !dice[0]) return;
         var s = scoreCat(dice, cat);
-        used[cat] = 1; myScore[cat] = s; myTotal += s;
+        var b0 = upperBonus(myScore);
+        used[cat] = 1; myScore[cat] = s; myTotal += s + (upperBonus(myScore) - b0);
+        if (upperBonus(myScore) > b0) { try { if (KP.act && KP.act.show) KP.act.show('🎁', '상단 보너스 +35!', { ms: 1100 }); } catch (e) {} }
         if (KP.sfx && KP.sfx.play) KP.sfx.play(s >= 20 ? 'gogo' : 'ok');
         if (s > 0 && KP.act && KP.act.show) KP.act.show('🎲', '+' + s, { ms: 800 });
         phase = 'ai'; paint();
@@ -237,7 +251,7 @@
           if (over || !alive) return;
           var aiUsed = {}; CATS.forEach(function (c) { if (aiScore[c] != null) aiUsed[c] = 1; });
           var r = aiPlayRound(lv, aiUsed, rnd);
-          if (r.cat) { aiScore[r.cat] = r.score; aiTotal += r.score; }
+          if (r.cat) { var ab0 = upperBonus(aiScore); aiScore[r.cat] = r.score; aiTotal += r.score + (upperBonus(aiScore) - ab0); }
           round++;
           if (round >= 12) { finish(); return; }
           dice = [0, 0, 0, 0, 0]; keep = [false, false, false, false, false]; rollsLeft = 3; phase = 'roll';

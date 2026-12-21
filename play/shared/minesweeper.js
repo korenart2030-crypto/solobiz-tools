@@ -92,7 +92,7 @@
       }
       function onCell(idx) {
         if (over) return;
-        if (flagMode) { if (!open[idx]) { flag[idx] = !flag[idx]; flags += flag[idx] ? 1 : -1; if (KP.sfx) KP.sfx.play('click'); paint(); } return; }
+        if (flagMode) { if (!open[idx]) { flag[idx] = !flag[idx]; flags = Math.max(0, Math.min(m, flags + (flag[idx] ? 1 : -1))); if (KP.sfx) KP.sfx.play('click'); paint(); } return; }
         if (open[idx] || flag[idx]) return;
         if (!started) {
           started = true;

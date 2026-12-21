@@ -97,8 +97,9 @@
           oCells[i].className = 'v6cell' + (ms === 2 ? ' is-hit' : (ms === 1 ? ' is-miss' : (isShip ? ' is-done' : '')));
         }
       }
+      var aiBusy = false; /* AI 사격 대기 동안 연속 입력 차단 */
       function shoot(idx) {
-        if (over || aiState[idx] !== 0) return;
+        if (over || aiBusy || aiState[idx] !== 0) return;
         ammo--; shots++;
         var sid = aiFleet.grid[idx];
         if (sid >= 0) {
@@ -111,7 +112,8 @@
         if (aliveShips(aiFleet) === 0) { finish(true); return; }
         if (ammo <= 0) { finish(false); return; }
         // AI shot
-        setTimeout(function () { aiShoot(); }, 260);
+        aiBusy = true;
+        setTimeout(function () { aiBusy = false; aiShoot(); }, 260);
       }
       function aiShoot() {
         if (over) return;
@@ -124,8 +126,8 @@
           pick = cands[rndInt(cands.length)];
         }
         var sid = myFleet.grid[pick];
-        aiHits++;
         if (sid >= 0) {
+          aiHits++;
           myFleet.ships[sid].hits++; myState[pick] = 2;
           // push neighbors for hunting
           var r = Math.floor(pick / n), c = pick % n;

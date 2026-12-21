@@ -215,7 +215,7 @@
     if (ro > 0) {
       var k = Math.min(list.length, lv >= 8 ? 3 : 2);
       var per = Math.max(1, Math.round(ro / k));
-      var komi = b === 9 ? 5.5 : (b === 13 ? 6.5 : 7.5);
+      var komi = 6.5; /* 한국식 덤 6.5집 */
       var t0 = Date.now();
       var mBest = list[0], mBestV = -Infinity;
       for (var ci = 0; ci < k; ci++) {
@@ -278,8 +278,36 @@
     return { black: black, white: white };
   }
 
+  /* 한국식 계가: 집(양쪽 한 색만 접한 빈 영역) + 사석(따낸 돌 수). areaScore(중국식 돌+집)와 구분 */
+  function territoryScore(bd, b) {
+    var seen = new Array(b * b), blackT = 0, whiteT = 0, i;
+    for (i = 0; i < b * b; i++) seen[i] = 0;
+    for (i = 0; i < b * b; i++) {
+      if (bd[i] !== 0 || seen[i]) continue;
+      var stack = [[Math.floor(i / b), i % b]], region = 0, touch1 = false, touch2 = false;
+      seen[i] = 1;
+      while (stack.length) {
+        var cur = stack.pop(); region++;
+        var nb = neighbors(b, cur[0], cur[1]);
+        for (var k = 0; k < nb.length; k++) {
+          var rr = nb[k][0], cc = nb[k][1], v = bd[rr * b + cc];
+          if (v === 0 && !seen[rr * b + cc]) { seen[rr * b + cc] = 1; stack.push([rr, cc]); }
+          else if (v === 1) touch1 = true;
+          else if (v === 2) touch2 = true;
+        }
+      }
+      if (touch1 && !touch2) blackT += region;
+      else if (touch2 && !touch1) whiteT += region;
+    }
+    return { blackTerr: blackT, whiteTerr: whiteT };
+  }
+  /* 한국식 최종 점수 = 집 + 사석(따낸 돌) [+ 덤은 백에] */
+  function koreanScore(bd, b, capByBlack, capByWhite, komi) {
+    var t = territoryScore(bd, b);
+    return { black: t.blackTerr + (capByBlack || 0), white: t.whiteTerr + (capByWhite || 0) + (komi || 0), blackTerr: t.blackTerr, whiteTerr: t.whiteTerr, capBlack: capByBlack || 0, capWhite: capByWhite || 0 };
+  }
   KP.logic = KP.logic || {};
-  KP.logic.go = { group: group, simulate: simulate, areaScore: areaScore, aiMove: aiMove, isOwnEye: isOwnEye, scoreFor: scoreFor, playout: playout, STAGES: STAGES };
+  KP.logic.go = { group: group, simulate: simulate, areaScore: areaScore, territoryScore: territoryScore, koreanScore: koreanScore, aiMove: aiMove, isOwnEye: isOwnEye, scoreFor: scoreFor, playout: playout, STAGES: STAGES };
 
   KP.register('go', {
     titleKey: 'g_go',
@@ -290,10 +318,10 @@
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('go'));
       if (big) { lv = 9; st = Object.assign({}, st, { lv: 9, ro: Math.max(st.ro || 0, 18), ms: Math.max(st.ms || 0, 120) }); }
       var mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0;
-      var komi = 7.5;
+      var komi = 6.5; /* 한국식 덤 6.5집 */
       var rnd = KP.rng(7103 + ctx.stage * 97);
       var bd = []; for (var z = 0; z < b * b; z++) bd.push(0);
-      var turn = 1, over = false, busy = false, moveNum = 0, passes = 0, aiPassStreak = 0;
+      var turn = 1, over = false, busy = false, moveNum = 0, passes = 0, aiPassStreak = 0, capB = 0, capW = 0;
       var hashes = [hashOf(bd)];
       var snaps = [];
       var stName = D ? KP.t('duelNote') : (KP.stageLabel('go', ctx.stage) || KP.t('lv' + lv));
@@ -361,14 +389,15 @@
         holder.appendChild(KP.h('p', { class: 'v5hint', text: scoreTxt }));
       }
       function snap() {
-        snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes, aiPassStreak: aiPassStreak });
+        snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes, aiPassStreak: aiPassStreak, capB: capB, capW: capW });
         if (snaps.length > 60) snaps.shift();
       }
       function doMove(r, c, p) {
         var sim = simulate(bd, b, r, c, p);
         if (!sim) return false;
-        if (p === 1 && hashes.length >= 2 && sim.hash === hashes[hashes.length - 2]) return false; /* 패(ko) 금지 */
+        if (hashes.indexOf(sim.hash) >= 0) return false; /* 패(ko)·장생 반복 금지(위치 슈퍼코: 흑·백 모두) */
         bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0;
+        if (p === 1) capB += sim.captured; else capW += sim.captured;
         if (KP.sfx) KP.sfx.play('stone');
         paint();
         var pc = board.cells[r][c]; if (pc) { pc.classList.remove('is-placed'); void pc.offsetWidth; pc.classList.add('is-placed'); }
@@ -409,7 +438,7 @@
         if (D ? (turn !== mySeat || bd[r * b + c]) : (turn !== 1 || bd[r * b + c])) return;
         var p = D ? mySeat : 1;
         var sim = simulate(bd, b, r, c, p);
-        if (!sim || (hashes.length >= 2 && sim.hash === hashes[hashes.length - 2])) { ctx.toast(KP.t('goIllegal')); return; }
+        if (!sim || hashes.indexOf(sim.hash) >= 0) { ctx.toast(KP.t('goIllegal')); return; }
         if (D) {
           doMove(r, c, p);
           turn = 3 - p; updateStatus();
@@ -455,7 +484,7 @@
           var cands = candidatePoints(bd, b);
           for (var i = 0; i < cands.length && !ok; i++) {
             var sim2 = simulate(bd, b, cands[i][0], cands[i][1], 2);
-            if (sim2 && !(hashes.length >= 2 && sim2.hash === hashes[hashes.length - 2])) ok = doMove(cands[i][0], cands[i][1], 2);
+            if (sim2 && hashes.indexOf(sim2.hash) < 0) ok = doMove(cands[i][0], cands[i][1], 2);
           }
         }
         if (!ok) {
@@ -471,7 +500,7 @@
       function undo() {
         if (busy || over || !snaps.length) return;
         var s = snaps.pop();
-        bd = s.bd; hashes = s.hashes; moveNum = s.moveNum; passes = s.passes; aiPassStreak = s.aiPassStreak || 0;
+        bd = s.bd; hashes = s.hashes; moveNum = s.moveNum; passes = s.passes; aiPassStreak = s.aiPassStreak || 0; capB = s.capB || 0; capW = s.capW || 0;
         turn = 1; paint(); updateStatus();
       }
       function showWinPop(title, scoreTxt, reason) {
@@ -497,13 +526,13 @@
       function endGame(auto, reason) {
         if (over) return;
         if (D) {
-          var sc0 = areaScore(bd, b), w0 = sc0.white + komi, win0 = sc0.black > w0 ? 1 : 2;
+          var sc0 = koreanScore(bd, b, capB, capW, komi), w0 = sc0.white, win0 = sc0.black > w0 ? 1 : 2;
           over = true; busy = false; status.textContent = win0 === mySeat ? KP.t('goWin') : KP.t('loseTitle');
           holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc0.black, w: w0.toFixed(1), k: komi }) }));
           D.finish(win0 === mySeat ? 'win' : 'loss', {}); D.send({ score: 1 }); applied++; return;
         }
         over = true; busy = false; turn = 0;
-        var sc = areaScore(bd, b), w = sc.white + komi;
+        var sc = koreanScore(bd, b, capB, capW, komi), w = sc.white;
         var iWin = sc.black > w;
         var scoreTxt = KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi });
         if (iWin) {
@@ -524,12 +553,12 @@
           if (m.pass) { passes++; return; }
           if (m.score) { duelCountFrom(seat); return; }
           var sim = simulate(bd, b, m.r, m.c, seat);
-          if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; paint(); if (KP.sfx) KP.sfx.play('stone'); }
+          if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; if (seat === 1) capB += sim.captured; else capW += sim.captured; paint(); if (KP.sfx) KP.sfx.play('stone'); }
         };
         var duelCountFrom = function () {
           if (over) return;
           over = true; busy = false;
-          var sc = areaScore(bd, b), w = sc.white + komi, winnerSeat = sc.black > w ? 1 : 2;
+          var sc = koreanScore(bd, b, capB, capW, komi), w = sc.white, winnerSeat = sc.black > w ? 1 : 2;
           status.textContent = winnerSeat === mySeat ? KP.t('goWin') : KP.t('loseTitle');
           holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi }) }));
           D.finish(winnerSeat === mySeat ? 'win' : 'loss', {});
