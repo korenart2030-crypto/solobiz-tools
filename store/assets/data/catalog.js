@@ -1021,14 +1021,14 @@ window.STORE = {
     "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/bizcalc-kit-ko-58.webp",
-    "big_kr": "assets/covers/bizcalc-kit-ko-58.webp",
-    "en": "assets/covers/bizcalc-kit-en-58.webp",
-    "big_en": "assets/covers/bizcalc-kit-en-58.webp",
-    "xjp": "assets/covers/bizcalc-kit-ja-58.webp",
-    "big_xjp": "assets/covers/bizcalc-kit-ja-58.webp",
-    "xcn": "assets/covers/bizcalc-kit-zh-58.webp",
-    "big_xcn": "assets/covers/bizcalc-kit-zh-58.webp"
+    "kr": "assets/covers/bizcalc-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/bizcalc-kit-ko-58-v2.webp",
+    "en": "assets/covers/bizcalc-kit-en-58-v2.webp",
+    "big_en": "assets/covers/bizcalc-kit-en-58-v2.webp",
+    "xjp": "assets/covers/bizcalc-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/bizcalc-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/bizcalc-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/bizcalc-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -1255,14 +1255,14 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/client-ops-kit-ko-58.webp",
-    "big_kr": "assets/covers/client-ops-kit-ko-58.webp",
-    "en": "assets/covers/client-ops-kit-en-58.webp",
-    "big_en": "assets/covers/client-ops-kit-en-58.webp",
-    "xjp": "assets/covers/client-ops-kit-ja-58.webp",
-    "big_xjp": "assets/covers/client-ops-kit-ja-58.webp",
-    "xcn": "assets/covers/client-ops-kit-zh-58.webp",
-    "big_xcn": "assets/covers/client-ops-kit-zh-58.webp"
+    "kr": "assets/covers/client-ops-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/client-ops-kit-ko-58-v2.webp",
+    "en": "assets/covers/client-ops-kit-en-58-v2.webp",
+    "big_en": "assets/covers/client-ops-kit-en-58-v2.webp",
+    "xjp": "assets/covers/client-ops-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/client-ops-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/client-ops-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/client-ops-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -1498,14 +1498,14 @@ window.STORE = {
     "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/finance-kit-ko-58.webp",
-    "big_kr": "assets/covers/finance-kit-ko-58.webp",
-    "en": "assets/covers/finance-kit-en-58.webp",
-    "big_en": "assets/covers/finance-kit-en-58.webp",
-    "xjp": "assets/covers/finance-kit-ja-58.webp",
-    "big_xjp": "assets/covers/finance-kit-ja-58.webp",
-    "xcn": "assets/covers/finance-kit-zh-58.webp",
-    "big_xcn": "assets/covers/finance-kit-zh-58.webp"
+    "kr": "assets/covers/finance-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/finance-kit-ko-58-v2.webp",
+    "en": "assets/covers/finance-kit-en-58-v2.webp",
+    "big_en": "assets/covers/finance-kit-en-58-v2.webp",
+    "xjp": "assets/covers/finance-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/finance-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/finance-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/finance-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -1738,14 +1738,14 @@ window.STORE = {
     "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/goal-sprint-kit-ko-58.webp",
-    "big_kr": "assets/covers/goal-sprint-kit-ko-58.webp",
-    "en": "assets/covers/goal-sprint-kit-en-58.webp",
-    "big_en": "assets/covers/goal-sprint-kit-en-58.webp",
-    "xjp": "assets/covers/goal-sprint-kit-ja-58.webp",
-    "big_xjp": "assets/covers/goal-sprint-kit-ja-58.webp",
-    "xcn": "assets/covers/goal-sprint-kit-zh-58.webp",
-    "big_xcn": "assets/covers/goal-sprint-kit-zh-58.webp"
+    "kr": "assets/covers/goal-sprint-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/goal-sprint-kit-ko-58-v2.webp",
+    "en": "assets/covers/goal-sprint-kit-en-58-v2.webp",
+    "big_en": "assets/covers/goal-sprint-kit-en-58-v2.webp",
+    "xjp": "assets/covers/goal-sprint-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/goal-sprint-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/goal-sprint-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/goal-sprint-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -1961,14 +1961,14 @@ window.STORE = {
     "cn": "電商·平臺利潤與 ROAS 計算器套裝 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ecom-profit-kit-ko-58.webp",
-    "big_kr": "assets/covers/ecom-profit-kit-ko-58.webp",
-    "en": "assets/covers/ecom-profit-kit-en-58.webp",
-    "big_en": "assets/covers/ecom-profit-kit-en-58.webp",
-    "xjp": "assets/covers/ecom-profit-kit-ja-58.webp",
-    "big_xjp": "assets/covers/ecom-profit-kit-ja-58.webp",
-    "xcn": "assets/covers/ecom-profit-kit-zh-58.webp",
-    "big_xcn": "assets/covers/ecom-profit-kit-zh-58.webp"
+    "kr": "assets/covers/ecom-profit-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/ecom-profit-kit-ko-58-v2.webp",
+    "en": "assets/covers/ecom-profit-kit-en-58-v2.webp",
+    "big_en": "assets/covers/ecom-profit-kit-en-58-v2.webp",
+    "xjp": "assets/covers/ecom-profit-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/ecom-profit-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/ecom-profit-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/ecom-profit-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -2202,14 +2202,14 @@ window.STORE = {
     "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/realestate-kit-ko-58.webp",
-    "big_kr": "assets/covers/realestate-kit-ko-58.webp",
-    "en": "assets/covers/realestate-kit-en-58.webp",
-    "big_en": "assets/covers/realestate-kit-en-58.webp",
-    "xjp": "assets/covers/realestate-kit-ja-58.webp",
-    "big_xjp": "assets/covers/realestate-kit-ja-58.webp",
-    "xcn": "assets/covers/realestate-kit-zh-58.webp",
-    "big_xcn": "assets/covers/realestate-kit-zh-58.webp"
+    "kr": "assets/covers/realestate-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/realestate-kit-ko-58-v2.webp",
+    "en": "assets/covers/realestate-kit-en-58-v2.webp",
+    "big_en": "assets/covers/realestate-kit-en-58-v2.webp",
+    "xjp": "assets/covers/realestate-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/realestate-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/realestate-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/realestate-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -2440,14 +2440,14 @@ window.STORE = {
     "cn": "創作者變現與內容日曆工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/creator-kit-ko-58.webp",
-    "big_kr": "assets/covers/creator-kit-ko-58.webp",
-    "en": "assets/covers/creator-kit-en-58.webp",
-    "big_en": "assets/covers/creator-kit-en-58.webp",
-    "xjp": "assets/covers/creator-kit-ja-58.webp",
-    "big_xjp": "assets/covers/creator-kit-ja-58.webp",
-    "xcn": "assets/covers/creator-kit-zh-58.webp",
-    "big_xcn": "assets/covers/creator-kit-zh-58.webp"
+    "kr": "assets/covers/creator-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/creator-kit-ko-58-v2.webp",
+    "en": "assets/covers/creator-kit-en-58-v2.webp",
+    "big_en": "assets/covers/creator-kit-en-58-v2.webp",
+    "xjp": "assets/covers/creator-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/creator-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/creator-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/creator-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -2679,14 +2679,14 @@ window.STORE = {
     "cn": "AI 提示詞工作臺（離線 4 件工具） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/prompt-workbench-kit-ko-58.webp",
-    "big_kr": "assets/covers/prompt-workbench-kit-ko-58.webp",
-    "en": "assets/covers/prompt-workbench-kit-en-58.webp",
-    "big_en": "assets/covers/prompt-workbench-kit-en-58.webp",
-    "xjp": "assets/covers/prompt-workbench-kit-ja-58.webp",
-    "big_xjp": "assets/covers/prompt-workbench-kit-ja-58.webp",
-    "xcn": "assets/covers/prompt-workbench-kit-zh-58.webp",
-    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58.webp"
+    "kr": "assets/covers/prompt-workbench-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/prompt-workbench-kit-ko-58-v2.webp",
+    "en": "assets/covers/prompt-workbench-kit-en-58-v2.webp",
+    "big_en": "assets/covers/prompt-workbench-kit-en-58-v2.webp",
+    "xjp": "assets/covers/prompt-workbench-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/prompt-workbench-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/prompt-workbench-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -2920,14 +2920,14 @@ window.STORE = {
     "cn": "飲食·熱量·TDEE 與訓練記錄工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fitness-kit-ko-58.webp",
-    "big_kr": "assets/covers/fitness-kit-ko-58.webp",
-    "en": "assets/covers/fitness-kit-en-58.webp",
-    "big_en": "assets/covers/fitness-kit-en-58.webp",
-    "xjp": "assets/covers/fitness-kit-ja-58.webp",
-    "big_xjp": "assets/covers/fitness-kit-ja-58.webp",
-    "xcn": "assets/covers/fitness-kit-zh-58.webp",
-    "big_xcn": "assets/covers/fitness-kit-zh-58.webp"
+    "kr": "assets/covers/fitness-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/fitness-kit-ko-58-v2.webp",
+    "en": "assets/covers/fitness-kit-en-58-v2.webp",
+    "big_en": "assets/covers/fitness-kit-en-58-v2.webp",
+    "xjp": "assets/covers/fitness-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/fitness-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/fitness-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/fitness-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -3157,14 +3157,14 @@ window.STORE = {
     "cn": "智慧旅行行程·預算·AA 分帳與打包清單 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/travel-kit-ko-58.webp",
-    "big_kr": "assets/covers/travel-kit-ko-58.webp",
-    "en": "assets/covers/travel-kit-en-58.webp",
-    "big_en": "assets/covers/travel-kit-en-58.webp",
-    "xjp": "assets/covers/travel-kit-ja-58.webp",
-    "big_xjp": "assets/covers/travel-kit-ja-58.webp",
-    "xcn": "assets/covers/travel-kit-zh-58.webp",
-    "big_xcn": "assets/covers/travel-kit-zh-58.webp"
+    "kr": "assets/covers/travel-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/travel-kit-ko-58-v2.webp",
+    "en": "assets/covers/travel-kit-en-58-v2.webp",
+    "big_en": "assets/covers/travel-kit-en-58-v2.webp",
+    "xjp": "assets/covers/travel-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/travel-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/travel-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/travel-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -3379,14 +3379,14 @@ window.STORE = {
     "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/study-exam-kit-ko-58.webp",
-    "big_kr": "assets/covers/study-exam-kit-ko-58.webp",
-    "en": "assets/covers/study-exam-kit-en-58.webp",
-    "big_en": "assets/covers/study-exam-kit-en-58.webp",
-    "xjp": "assets/covers/study-exam-kit-ja-58.webp",
-    "big_xjp": "assets/covers/study-exam-kit-ja-58.webp",
-    "xcn": "assets/covers/study-exam-kit-zh-58.webp",
-    "big_xcn": "assets/covers/study-exam-kit-zh-58.webp"
+    "kr": "assets/covers/study-exam-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/study-exam-kit-ko-58-v2.webp",
+    "en": "assets/covers/study-exam-kit-en-58-v2.webp",
+    "big_en": "assets/covers/study-exam-kit-en-58-v2.webp",
+    "xjp": "assets/covers/study-exam-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/study-exam-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/study-exam-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/study-exam-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -3616,14 +3616,14 @@ window.STORE = {
     "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/meeting-notes-kit-ko-58.webp",
-    "big_kr": "assets/covers/meeting-notes-kit-ko-58.webp",
-    "en": "assets/covers/meeting-notes-kit-en-58.webp",
-    "big_en": "assets/covers/meeting-notes-kit-en-58.webp",
-    "xjp": "assets/covers/meeting-notes-kit-ja-58.webp",
-    "big_xjp": "assets/covers/meeting-notes-kit-ja-58.webp",
-    "xcn": "assets/covers/meeting-notes-kit-zh-58.webp",
-    "big_xcn": "assets/covers/meeting-notes-kit-zh-58.webp"
+    "kr": "assets/covers/meeting-notes-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/meeting-notes-kit-ko-58-v2.webp",
+    "en": "assets/covers/meeting-notes-kit-en-58-v2.webp",
+    "big_en": "assets/covers/meeting-notes-kit-en-58-v2.webp",
+    "xjp": "assets/covers/meeting-notes-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/meeting-notes-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/meeting-notes-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/meeting-notes-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -3854,14 +3854,14 @@ window.STORE = {
     "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/wedding-event-kit-ko-58.webp",
-    "big_kr": "assets/covers/wedding-event-kit-ko-58.webp",
-    "en": "assets/covers/wedding-event-kit-en-58.webp",
-    "big_en": "assets/covers/wedding-event-kit-en-58.webp",
-    "xjp": "assets/covers/wedding-event-kit-ja-58.webp",
-    "big_xjp": "assets/covers/wedding-event-kit-ja-58.webp",
-    "xcn": "assets/covers/wedding-event-kit-zh-58.webp",
-    "big_xcn": "assets/covers/wedding-event-kit-zh-58.webp"
+    "kr": "assets/covers/wedding-event-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/wedding-event-kit-ko-58-v2.webp",
+    "en": "assets/covers/wedding-event-kit-en-58-v2.webp",
+    "big_en": "assets/covers/wedding-event-kit-en-58-v2.webp",
+    "xjp": "assets/covers/wedding-event-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/wedding-event-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/wedding-event-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/wedding-event-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -4090,14 +4090,14 @@ window.STORE = {
     "cn": "裝修·搬家管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/home-reno-kit-ko-58.webp",
-    "big_kr": "assets/covers/home-reno-kit-ko-58.webp",
-    "en": "assets/covers/home-reno-kit-en-58.webp",
-    "big_en": "assets/covers/home-reno-kit-en-58.webp",
-    "xjp": "assets/covers/home-reno-kit-ja-58.webp",
-    "big_xjp": "assets/covers/home-reno-kit-ja-58.webp",
-    "xcn": "assets/covers/home-reno-kit-zh-58.webp",
-    "big_xcn": "assets/covers/home-reno-kit-zh-58.webp"
+    "kr": "assets/covers/home-reno-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/home-reno-kit-ko-58-v2.webp",
+    "en": "assets/covers/home-reno-kit-en-58-v2.webp",
+    "big_en": "assets/covers/home-reno-kit-en-58-v2.webp",
+    "xjp": "assets/covers/home-reno-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/home-reno-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/home-reno-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/home-reno-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -4331,14 +4331,14 @@ window.STORE = {
     "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資·週休津貼·年假·加成·四大保險 2027 費率·退職金 — 小團隊人事 · 薪資計算 · 考勤管理. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/small-team-hr-kit-ko-58.webp",
-    "big_kr": "assets/covers/small-team-hr-kit-ko-58.webp",
-    "en": "assets/covers/small-team-hr-kit-en-58.webp",
-    "big_en": "assets/covers/small-team-hr-kit-en-58.webp",
-    "xjp": "assets/covers/small-team-hr-kit-ja-58.webp",
-    "big_xjp": "assets/covers/small-team-hr-kit-ja-58.webp",
-    "xcn": "assets/covers/small-team-hr-kit-zh-58.webp",
-    "big_xcn": "assets/covers/small-team-hr-kit-zh-58.webp"
+    "kr": "assets/covers/small-team-hr-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/small-team-hr-kit-ko-58-v2.webp",
+    "en": "assets/covers/small-team-hr-kit-en-58-v2.webp",
+    "big_en": "assets/covers/small-team-hr-kit-en-58-v2.webp",
+    "xjp": "assets/covers/small-team-hr-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/small-team-hr-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/small-team-hr-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/small-team-hr-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -4571,14 +4571,14 @@ window.STORE = {
     "cn": "部落格·郵件通訊·SEO 內容規劃工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/content-seo-kit-ko-58.webp",
-    "big_kr": "assets/covers/content-seo-kit-ko-58.webp",
-    "en": "assets/covers/content-seo-kit-en-58.webp",
-    "big_en": "assets/covers/content-seo-kit-en-58.webp",
-    "xjp": "assets/covers/content-seo-kit-ja-58.webp",
-    "big_xjp": "assets/covers/content-seo-kit-ja-58.webp",
-    "xcn": "assets/covers/content-seo-kit-zh-58.webp",
-    "big_xcn": "assets/covers/content-seo-kit-zh-58.webp"
+    "kr": "assets/covers/content-seo-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/content-seo-kit-ko-58-v2.webp",
+    "en": "assets/covers/content-seo-kit-en-58-v2.webp",
+    "big_en": "assets/covers/content-seo-kit-en-58-v2.webp",
+    "xjp": "assets/covers/content-seo-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/content-seo-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/content-seo-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/content-seo-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -4812,14 +4812,14 @@ window.STORE = {
     "cn": "影片·YouTube·播客製作工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/video-prod-kit-ko-58.webp",
-    "big_kr": "assets/covers/video-prod-kit-ko-58.webp",
-    "en": "assets/covers/video-prod-kit-en-58.webp",
-    "big_en": "assets/covers/video-prod-kit-en-58.webp",
-    "xjp": "assets/covers/video-prod-kit-ja-58.webp",
-    "big_xjp": "assets/covers/video-prod-kit-ja-58.webp",
-    "xcn": "assets/covers/video-prod-kit-zh-58.webp",
-    "big_xcn": "assets/covers/video-prod-kit-zh-58.webp"
+    "kr": "assets/covers/video-prod-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/video-prod-kit-ko-58-v2.webp",
+    "en": "assets/covers/video-prod-kit-en-58-v2.webp",
+    "big_en": "assets/covers/video-prod-kit-en-58-v2.webp",
+    "xjp": "assets/covers/video-prod-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/video-prod-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/video-prod-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/video-prod-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -5049,14 +5049,14 @@ window.STORE = {
     "cn": "課程·教練·工作坊運營工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/coaching-class-kit-ko-58.webp",
-    "big_kr": "assets/covers/coaching-class-kit-ko-58.webp",
-    "en": "assets/covers/coaching-class-kit-en-58.webp",
-    "big_en": "assets/covers/coaching-class-kit-en-58.webp",
-    "xjp": "assets/covers/coaching-class-kit-ja-58.webp",
-    "big_xjp": "assets/covers/coaching-class-kit-ja-58.webp",
-    "xcn": "assets/covers/coaching-class-kit-zh-58.webp",
-    "big_xcn": "assets/covers/coaching-class-kit-zh-58.webp"
+    "kr": "assets/covers/coaching-class-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/coaching-class-kit-ko-58-v2.webp",
+    "en": "assets/covers/coaching-class-kit-en-58-v2.webp",
+    "big_en": "assets/covers/coaching-class-kit-en-58-v2.webp",
+    "xjp": "assets/covers/coaching-class-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/coaching-class-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/coaching-class-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/coaching-class-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -5286,14 +5286,14 @@ window.STORE = {
     "cn": "合同·租賃·憑證核查工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/contract-check-kit-ko-58.webp",
-    "big_kr": "assets/covers/contract-check-kit-ko-58.webp",
-    "en": "assets/covers/contract-check-kit-en-58.webp",
-    "big_en": "assets/covers/contract-check-kit-en-58.webp",
-    "xjp": "assets/covers/contract-check-kit-ja-58.webp",
-    "big_xjp": "assets/covers/contract-check-kit-ja-58.webp",
-    "xcn": "assets/covers/contract-check-kit-zh-58.webp",
-    "big_xcn": "assets/covers/contract-check-kit-zh-58.webp"
+    "kr": "assets/covers/contract-check-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/contract-check-kit-ko-58-v2.webp",
+    "en": "assets/covers/contract-check-kit-en-58-v2.webp",
+    "big_en": "assets/covers/contract-check-kit-en-58-v2.webp",
+    "xjp": "assets/covers/contract-check-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/contract-check-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/contract-check-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/contract-check-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -5507,14 +5507,14 @@ window.STORE = {
     "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tax-prep-kit-ko-58.webp",
-    "big_kr": "assets/covers/tax-prep-kit-ko-58.webp",
-    "en": "assets/covers/tax-prep-kit-en-58.webp",
-    "big_en": "assets/covers/tax-prep-kit-en-58.webp",
-    "xjp": "assets/covers/tax-prep-kit-ja-58.webp",
-    "big_xjp": "assets/covers/tax-prep-kit-ja-58.webp",
-    "xcn": "assets/covers/tax-prep-kit-zh-58.webp",
-    "big_xcn": "assets/covers/tax-prep-kit-zh-58.webp"
+    "kr": "assets/covers/tax-prep-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/tax-prep-kit-ko-58-v2.webp",
+    "en": "assets/covers/tax-prep-kit-en-58-v2.webp",
+    "big_en": "assets/covers/tax-prep-kit-en-58-v2.webp",
+    "xjp": "assets/covers/tax-prep-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/tax-prep-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/tax-prep-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/tax-prep-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -5744,14 +5744,14 @@ window.STORE = {
     "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/startup-kit-ko-58.webp",
-    "big_kr": "assets/covers/startup-kit-ko-58.webp",
-    "en": "assets/covers/startup-kit-en-58.webp",
-    "big_en": "assets/covers/startup-kit-en-58.webp",
-    "xjp": "assets/covers/startup-kit-ja-58.webp",
-    "big_xjp": "assets/covers/startup-kit-ja-58.webp",
-    "xcn": "assets/covers/startup-kit-zh-58.webp",
-    "big_xcn": "assets/covers/startup-kit-zh-58.webp"
+    "kr": "assets/covers/startup-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/startup-kit-ko-58-v2.webp",
+    "en": "assets/covers/startup-kit-en-58-v2.webp",
+    "big_en": "assets/covers/startup-kit-en-58-v2.webp",
+    "xjp": "assets/covers/startup-kit-ja-58-v2.webp",
+    "big_xjp": "assets/covers/startup-kit-ja-58-v2.webp",
+    "xcn": "assets/covers/startup-kit-zh-58-v2.webp",
+    "big_xcn": "assets/covers/startup-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -18108,14 +18108,14 @@ window.STORE = {
     "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。 — 餐飲成本率 · 咖啡店利潤 · 盈虧平衡點. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/cafe-cost-kit-ko-58.webp",
-    "big_kr": "assets/covers/cafe-cost-kit-ko-58.webp",
-    "en": "assets/covers/cafe-cost-kit-en-58.webp",
-    "big_en": "assets/covers/cafe-cost-kit-en-58.webp",
-    "jp": "assets/covers/cafe-cost-kit-ja-58.webp",
-    "big_jp": "assets/covers/cafe-cost-kit-ja-58.webp",
-    "cn": "assets/covers/cafe-cost-kit-zh-58.webp",
-    "big_cn": "assets/covers/cafe-cost-kit-zh-58.webp"
+    "kr": "assets/covers/cafe-cost-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/cafe-cost-kit-ko-58-v2.webp",
+    "en": "assets/covers/cafe-cost-kit-en-58-v2.webp",
+    "big_en": "assets/covers/cafe-cost-kit-en-58-v2.webp",
+    "jp": "assets/covers/cafe-cost-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/cafe-cost-kit-ja-58-v2.webp",
+    "cn": "assets/covers/cafe-cost-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/cafe-cost-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -18353,14 +18353,14 @@ window.STORE = {
     "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。 — 面試常見問題 · 薪資談判 · 自我介紹. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/job-interview-kit-ko-58.webp",
-    "big_kr": "assets/covers/job-interview-kit-ko-58.webp",
-    "en": "assets/covers/job-interview-kit-en-58.webp",
-    "big_en": "assets/covers/job-interview-kit-en-58.webp",
-    "jp": "assets/covers/job-interview-kit-ja-58.webp",
-    "big_jp": "assets/covers/job-interview-kit-ja-58.webp",
-    "cn": "assets/covers/job-interview-kit-zh-58.webp",
-    "big_cn": "assets/covers/job-interview-kit-zh-58.webp"
+    "kr": "assets/covers/job-interview-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/job-interview-kit-ko-58-v2.webp",
+    "en": "assets/covers/job-interview-kit-en-58-v2.webp",
+    "big_en": "assets/covers/job-interview-kit-en-58-v2.webp",
+    "jp": "assets/covers/job-interview-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/job-interview-kit-ja-58-v2.webp",
+    "cn": "assets/covers/job-interview-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/job-interview-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -18599,14 +18599,14 @@ window.STORE = {
     "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。 — 狗狗疫苗時間表 · 寵物醫療費用 · 貓糧餵食量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/pet-care-kit-ko-58.webp",
-    "big_kr": "assets/covers/pet-care-kit-ko-58.webp",
-    "en": "assets/covers/pet-care-kit-en-58.webp",
-    "big_en": "assets/covers/pet-care-kit-en-58.webp",
-    "jp": "assets/covers/pet-care-kit-ja-58.webp",
-    "big_jp": "assets/covers/pet-care-kit-ja-58.webp",
-    "cn": "assets/covers/pet-care-kit-zh-58.webp",
-    "big_cn": "assets/covers/pet-care-kit-zh-58.webp"
+    "kr": "assets/covers/pet-care-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/pet-care-kit-ko-58-v2.webp",
+    "en": "assets/covers/pet-care-kit-en-58-v2.webp",
+    "big_en": "assets/covers/pet-care-kit-en-58-v2.webp",
+    "jp": "assets/covers/pet-care-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/pet-care-kit-ja-58-v2.webp",
+    "cn": "assets/covers/pet-care-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/pet-care-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -18846,14 +18846,14 @@ window.STORE = {
     "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。 — 訂閱管理 · 降低固定支出 · 通訊費省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/subscription-cut-kit-ko-58.webp",
-    "big_kr": "assets/covers/subscription-cut-kit-ko-58.webp",
-    "en": "assets/covers/subscription-cut-kit-en-58.webp",
-    "big_en": "assets/covers/subscription-cut-kit-en-58.webp",
-    "jp": "assets/covers/subscription-cut-kit-ja-58.webp",
-    "big_jp": "assets/covers/subscription-cut-kit-ja-58.webp",
-    "cn": "assets/covers/subscription-cut-kit-zh-58.webp",
-    "big_cn": "assets/covers/subscription-cut-kit-zh-58.webp"
+    "kr": "assets/covers/subscription-cut-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/subscription-cut-kit-ko-58-v2.webp",
+    "en": "assets/covers/subscription-cut-kit-en-58-v2.webp",
+    "big_en": "assets/covers/subscription-cut-kit-en-58-v2.webp",
+    "jp": "assets/covers/subscription-cut-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/subscription-cut-kit-ja-58-v2.webp",
+    "cn": "assets/covers/subscription-cut-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/subscription-cut-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -19093,14 +19093,14 @@ window.STORE = {
     "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。 — 番茄鍾 · 提高專注力 · 周覆盤. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/focus-pomodoro-kit-ko-58.webp",
-    "big_kr": "assets/covers/focus-pomodoro-kit-ko-58.webp",
-    "en": "assets/covers/focus-pomodoro-kit-en-58.webp",
-    "big_en": "assets/covers/focus-pomodoro-kit-en-58.webp",
-    "jp": "assets/covers/focus-pomodoro-kit-ja-58.webp",
-    "big_jp": "assets/covers/focus-pomodoro-kit-ja-58.webp",
-    "cn": "assets/covers/focus-pomodoro-kit-zh-58.webp",
-    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58.webp"
+    "kr": "assets/covers/focus-pomodoro-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/focus-pomodoro-kit-ko-58-v2.webp",
+    "en": "assets/covers/focus-pomodoro-kit-en-58-v2.webp",
+    "big_en": "assets/covers/focus-pomodoro-kit-en-58-v2.webp",
+    "jp": "assets/covers/focus-pomodoro-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/focus-pomodoro-kit-ja-58-v2.webp",
+    "cn": "assets/covers/focus-pomodoro-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -19340,14 +19340,14 @@ window.STORE = {
     "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。 — 輕斷食方法 · 卡路里計算 · 減肥記錄. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/diet-fasting-kit-ko-58.webp",
-    "big_kr": "assets/covers/diet-fasting-kit-ko-58.webp",
-    "en": "assets/covers/diet-fasting-kit-en-58.webp",
-    "big_en": "assets/covers/diet-fasting-kit-en-58.webp",
-    "jp": "assets/covers/diet-fasting-kit-ja-58.webp",
-    "big_jp": "assets/covers/diet-fasting-kit-ja-58.webp",
-    "cn": "assets/covers/diet-fasting-kit-zh-58.webp",
-    "big_cn": "assets/covers/diet-fasting-kit-zh-58.webp"
+    "kr": "assets/covers/diet-fasting-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/diet-fasting-kit-ko-58-v2.webp",
+    "en": "assets/covers/diet-fasting-kit-en-58-v2.webp",
+    "big_en": "assets/covers/diet-fasting-kit-en-58-v2.webp",
+    "jp": "assets/covers/diet-fasting-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/diet-fasting-kit-ja-58-v2.webp",
+    "cn": "assets/covers/diet-fasting-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/diet-fasting-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -19587,14 +19587,14 @@ window.STORE = {
     "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。 — 睡眠記錄 · 咖啡因計算 · 狀態管理. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sleep-condition-kit-ko-58.webp",
-    "big_kr": "assets/covers/sleep-condition-kit-ko-58.webp",
-    "en": "assets/covers/sleep-condition-kit-en-58.webp",
-    "big_en": "assets/covers/sleep-condition-kit-en-58.webp",
-    "jp": "assets/covers/sleep-condition-kit-ja-58.webp",
-    "big_jp": "assets/covers/sleep-condition-kit-ja-58.webp",
-    "cn": "assets/covers/sleep-condition-kit-zh-58.webp",
-    "big_cn": "assets/covers/sleep-condition-kit-zh-58.webp"
+    "kr": "assets/covers/sleep-condition-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/sleep-condition-kit-ko-58-v2.webp",
+    "en": "assets/covers/sleep-condition-kit-en-58-v2.webp",
+    "big_en": "assets/covers/sleep-condition-kit-en-58-v2.webp",
+    "jp": "assets/covers/sleep-condition-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/sleep-condition-kit-ja-58-v2.webp",
+    "cn": "assets/covers/sleep-condition-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/sleep-condition-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -19854,14 +19854,14 @@ window.STORE = {
     "cn": "約 274 頁 (60 畫面) · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 完整目錄 60 連結 · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 — 間隔複習 1·3·7·14·30 天·30 天日曆·學習量計算機 — 背單詞 · 閃卡記憶 · 日語單詞. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/multi-lang-flashcard-ko-58.webp",
-    "big_kr": "assets/covers/multi-lang-flashcard-ko-58.webp",
-    "en": "assets/covers/multi-lang-flashcard-en-58.webp",
-    "big_en": "assets/covers/multi-lang-flashcard-en-58.webp",
-    "jp": "assets/covers/multi-lang-flashcard-ja-58.webp",
-    "big_jp": "assets/covers/multi-lang-flashcard-ja-58.webp",
-    "cn": "assets/covers/multi-lang-flashcard-zh-58.webp",
-    "big_cn": "assets/covers/multi-lang-flashcard-zh-58.webp"
+    "kr": "assets/covers/multi-lang-flashcard-ko-58-v2.webp",
+    "big_kr": "assets/covers/multi-lang-flashcard-ko-58-v2.webp",
+    "en": "assets/covers/multi-lang-flashcard-en-58-v2.webp",
+    "big_en": "assets/covers/multi-lang-flashcard-en-58-v2.webp",
+    "jp": "assets/covers/multi-lang-flashcard-ja-58-v2.webp",
+    "big_jp": "assets/covers/multi-lang-flashcard-ja-58-v2.webp",
+    "cn": "assets/covers/multi-lang-flashcard-zh-58-v2.webp",
+    "big_cn": "assets/covers/multi-lang-flashcard-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -20099,14 +20099,14 @@ window.STORE = {
     "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。 — 二手平臺手續費 · 閒魚賣貨 · 運費計算. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/resale-margin-kit-ko-58.webp",
-    "big_kr": "assets/covers/resale-margin-kit-ko-58.webp",
-    "en": "assets/covers/resale-margin-kit-en-58.webp",
-    "big_en": "assets/covers/resale-margin-kit-en-58.webp",
-    "jp": "assets/covers/resale-margin-kit-ja-58.webp",
-    "big_jp": "assets/covers/resale-margin-kit-ja-58.webp",
-    "cn": "assets/covers/resale-margin-kit-zh-58.webp",
-    "big_cn": "assets/covers/resale-margin-kit-zh-58.webp"
+    "kr": "assets/covers/resale-margin-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/resale-margin-kit-ko-58-v2.webp",
+    "en": "assets/covers/resale-margin-kit-en-58-v2.webp",
+    "big_en": "assets/covers/resale-margin-kit-en-58-v2.webp",
+    "jp": "assets/covers/resale-margin-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/resale-margin-kit-ja-58-v2.webp",
+    "cn": "assets/covers/resale-margin-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/resale-margin-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -20347,14 +20347,14 @@ window.STORE = {
     "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。 — 搬家清單 · 搬家費用 · 遷戶口. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/moving-house-kit-ko-58.webp",
-    "big_kr": "assets/covers/moving-house-kit-ko-58.webp",
-    "en": "assets/covers/moving-house-kit-en-58.webp",
-    "big_en": "assets/covers/moving-house-kit-en-58.webp",
-    "jp": "assets/covers/moving-house-kit-ja-58.webp",
-    "big_jp": "assets/covers/moving-house-kit-ja-58.webp",
-    "cn": "assets/covers/moving-house-kit-zh-58.webp",
-    "big_cn": "assets/covers/moving-house-kit-zh-58.webp"
+    "kr": "assets/covers/moving-house-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/moving-house-kit-ko-58-v2.webp",
+    "en": "assets/covers/moving-house-kit-en-58-v2.webp",
+    "big_en": "assets/covers/moving-house-kit-en-58-v2.webp",
+    "jp": "assets/covers/moving-house-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/moving-house-kit-ja-58-v2.webp",
+    "cn": "assets/covers/moving-house-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/moving-house-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -20594,14 +20594,14 @@ window.STORE = {
     "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。 — 副業交稅 · 代扣稅 · 個稅申報. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/side-income-tracker-ko-58.webp",
-    "big_kr": "assets/covers/side-income-tracker-ko-58.webp",
-    "en": "assets/covers/side-income-tracker-en-58.webp",
-    "big_en": "assets/covers/side-income-tracker-en-58.webp",
-    "jp": "assets/covers/side-income-tracker-ja-58.webp",
-    "big_jp": "assets/covers/side-income-tracker-ja-58.webp",
-    "cn": "assets/covers/side-income-tracker-zh-58.webp",
-    "big_cn": "assets/covers/side-income-tracker-zh-58.webp"
+    "kr": "assets/covers/side-income-tracker-ko-58-v2.webp",
+    "big_kr": "assets/covers/side-income-tracker-ko-58-v2.webp",
+    "en": "assets/covers/side-income-tracker-en-58-v2.webp",
+    "big_en": "assets/covers/side-income-tracker-en-58-v2.webp",
+    "jp": "assets/covers/side-income-tracker-ja-58-v2.webp",
+    "big_jp": "assets/covers/side-income-tracker-ja-58-v2.webp",
+    "cn": "assets/covers/side-income-tracker-zh-58-v2.webp",
+    "big_cn": "assets/covers/side-income-tracker-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -20836,14 +20836,14 @@ window.STORE = {
     "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。 — 醫療險理賠 · 住院報銷 · 理賠材料. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/medical-claim-kit-ko-58.webp",
-    "big_kr": "assets/covers/medical-claim-kit-ko-58.webp",
-    "en": "assets/covers/medical-claim-kit-en-58.webp",
-    "big_en": "assets/covers/medical-claim-kit-en-58.webp",
-    "jp": "assets/covers/medical-claim-kit-ja-58.webp",
-    "big_jp": "assets/covers/medical-claim-kit-ja-58.webp",
-    "cn": "assets/covers/medical-claim-kit-zh-58.webp",
-    "big_cn": "assets/covers/medical-claim-kit-zh-58.webp"
+    "kr": "assets/covers/medical-claim-kit-ko-58-v2.webp",
+    "big_kr": "assets/covers/medical-claim-kit-ko-58-v2.webp",
+    "en": "assets/covers/medical-claim-kit-en-58-v2.webp",
+    "big_en": "assets/covers/medical-claim-kit-en-58-v2.webp",
+    "jp": "assets/covers/medical-claim-kit-ja-58-v2.webp",
+    "big_jp": "assets/covers/medical-claim-kit-ja-58-v2.webp",
+    "cn": "assets/covers/medical-claim-kit-zh-58-v2.webp",
+    "big_cn": "assets/covers/medical-claim-kit-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
