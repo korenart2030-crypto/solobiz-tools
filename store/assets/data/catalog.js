@@ -23322,51 +23322,51 @@ window.STORE = {
     "en"
    ],
    "title": {
-    "kr": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 완전 정복 교재＆실전 100문항 (영어판)",
-    "en": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions",
-    "jp": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完全合格テキスト＆実戦100問（英語版）",
-    "cn": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完整教材＆100 題實戰（英文版）"
+    "kr": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide (100-Screen Textbook) (영어판)",
+    "en": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide (100-Screen Textbook)",
+    "jp": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide（100画面テキスト・英語版）",
+    "cn": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide（100 畫面教材・英文版）"
    },
    "sub": {
-    "kr": "Approx. 1214 pages (100 screens) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G",
-    "en": "Approx. 1214 pages (100 screens) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G",
-    "jp": "約1214ページ (100画面) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 図解257点 · 保存チェックリスト102ボックス（441項目） · 計算・公式カード88点 · 表99点 · 要点カード100枚 · 実戦100問 · 重要決定ルール60（F01–F60） · 付録A〜G",
-    "cn": "約 1214 頁 (100 畫面) · IAM · Organizations · VPC · EC2 · S3 · RDS · Aurora · DynamoDB · Lambda · CloudFront · 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 計算·公式卡 88 張 · 表格 99 個 · 重點卡 100 張 · 實戰 100 題 · 必備決策規則 60（F01–F60） · 附錄 A~G"
+    "kr": "Approx. 538 pages (100 screens) · Domain 1 Design Secure Architectures (30%) · Domain 2 Design Resilient Architectures (26%) · Domain 3 Design High-Performing Architectures (24%) · Domain 4 Design Cost-Optimized Architectures (20%) · 12 high-frequency scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · Appendices A–G",
+    "en": "Approx. 538 pages (100 screens) · Domain 1 Design Secure Architectures (30%) · Domain 2 Design Resilient Architectures (26%) · Domain 3 Design High-Performing Architectures (24%) · Domain 4 Design Cost-Optimized Architectures (20%) · 12 high-frequency scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約538ページ (100画面) · Domain 1 Design Secure Architectures (30%) · Domain 2 Design Resilient Architectures (26%) · Domain 3 Design High-Performing Architectures (24%) · Domain 4 Design Cost-Optimized Architectures (20%) · 頻出シナリオ12パターン · 演習ケース12 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 図解355点 · 保存チェックリスト101ボックス（601項目） · 表143点 · 計算カード53点 · 比較カード25点 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 538 頁 (100 畫面) · Domain 1 Design Secure Architectures (30%) · Domain 2 Design Resilient Architectures (26%) · Domain 3 Design High-Performing Architectures (24%) · Domain 4 Design Cost-Optimized Architectures (20%) · 12 大高頻考題型 · 12 個實作案例 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 附錄 A~G"
    },
    "hook": {
-    "kr": "SAA-C03는 암기 시험이 아니라 결정 시험입니다 — 100화면 교재와 실전 100문항, 60가지 아키텍처 결정 규칙.",
-    "en": "SAA-C03 is not a memory test — it is a decision test. 100 screens, 100 practice questions and 60 decision rules.",
-    "jp": "SAA-C03は暗記ではなく「判断」の試験 — 100画面の教材と実戦100問、60の設計ルール。",
-    "cn": "SAA-C03 不是記憶考試，而是決策考試 — 100 畫面教材、100 題實戰與 60 條架構決策規則。"
+    "kr": "SAA-C03는 암기가 아니라 설계 결정 시험입니다 — 4개 도메인 100화면 교재, 12개 시나리오 패턴, 60개 필수 포인트(C01–C60), 해설 포함 실전 100문항.",
+    "en": "SAA-C03 is not a memory test — it is a design decision test. 100 screens for the four domains, 12 scenario patterns, 60 must-knows (C01–C60) and 100 practice questions with full rationales.",
+    "jp": "SAA-C03は暗記ではなく「設計判断」の試験 — 4分野100画面の教材、12のシナリオパターン、重要事項60（C01–C60）、詳細解説付き実戦100問。",
+    "cn": "SAA-C03 不是記憶考試，而是架構決策考試 — 4 大領域 100 畫面教材、12 大高頻題型、必備重點 60（C01–C60）與含詳解的 100 題實戰。"
    },
    "inside": {
     "kr": [
-     "Textbook-grade web reader, approx. 1214 pages (100 screens) — 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · F01–F60 · Appendices A–G",
-     "Six domain parts — IAM, Organizations & Zero-Trust Security (30%) · VPC, Transit Gateway & Hybrid Networking · EC2, Auto Scaling, ECS/EKS & Lambda · S3, EFS, FSx & Storage Gateway · RDS, Aurora, DynamoDB & ElastiCache · EventBridge, SQS, SNS, Step Functions & CloudFront",
-     "100 practice questions (Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20) with full solution, common trap and review screen",
-     "60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G (comparison tables · pricing & capacity formulas · review map & 100-answer key · 60-day study plan · exam-day checklist · glossary of 80 terms · FAQ 20)",
-     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Textbook-grade web reader, approx. 538 pages (100 screens) — 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "PART 1 Domain 1 Design Secure Architectures (30%) · PART 2 Domain 2 Design Resilient Architectures (26%) · PART 3 Domain 3 Design High-Performing Architectures (24%) · PART 4 Domain 4 Design Cost-Optimized Architectures (20%) — IAM, Organizations, KMS, VPC endpoints, PrivateLink, Route 53, ELB, Auto Scaling, S3, RDS, Aurora, DynamoDB, Lambda, containers, CloudFront, Global Accelerator, Savings Plans, Spot and S3 storage classes",
+     "PART 5 12 High-Frequency Scenario Patterns & Exam Traps (40 decision rules, stem decoder, 7-step framework) · PART 6 Scenario Case Lab — 12 worked cases",
+     "PART 7 60 Must-Knows (C01–C60) · PART 8 Practice Exam 100 Questions (Q01–Q100, options A–D, 25 each) · PART 9 Detailed Rationales (A01–A100) · Appendices A–G (50 AWS numbers & limits · 40 decision rules · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 60 glossary terms)",
+     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "en": [
-     "Textbook-grade web reader, approx. 1214 pages (100 screens) — 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · F01–F60 · Appendices A–G",
-     "Six domain parts — IAM, Organizations & Zero-Trust Security (30%) · VPC, Transit Gateway & Hybrid Networking · EC2, Auto Scaling, ECS/EKS & Lambda · S3, EFS, FSx & Storage Gateway · RDS, Aurora, DynamoDB & ElastiCache · EventBridge, SQS, SNS, Step Functions & CloudFront",
-     "100 practice questions (Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20) with full solution, common trap and review screen",
-     "60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G (comparison tables · pricing & capacity formulas · review map & 100-answer key · 60-day study plan · exam-day checklist · glossary of 80 terms · FAQ 20)",
-     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Textbook-grade web reader, approx. 538 pages (100 screens) — 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "PART 1 Domain 1 Design Secure Architectures (30%) · PART 2 Domain 2 Design Resilient Architectures (26%) · PART 3 Domain 3 Design High-Performing Architectures (24%) · PART 4 Domain 4 Design Cost-Optimized Architectures (20%) — IAM, Organizations, KMS, VPC endpoints, PrivateLink, Route 53, ELB, Auto Scaling, S3, RDS, Aurora, DynamoDB, Lambda, containers, CloudFront, Global Accelerator, Savings Plans, Spot and S3 storage classes",
+     "PART 5 12 High-Frequency Scenario Patterns & Exam Traps (40 decision rules, stem decoder, 7-step framework) · PART 6 Scenario Case Lab — 12 worked cases",
+     "PART 7 60 Must-Knows (C01–C60) · PART 8 Practice Exam 100 Questions (Q01–Q100, options A–D, 25 each) · PART 9 Detailed Rationales (A01–A100) · Appendices A–G (50 AWS numbers & limits · 40 decision rules · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 60 glossary terms)",
+     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "jp": [
-     "正規教材級ウェブリーダー 約1214ページ (100画面) — 図解257点 · 保存チェックリスト102ボックス（441項目） · 計算・公式カード88点 · 表99点 · 要点カード100枚 · 実戦100問 · F01–F60 · 付録A〜G",
-     "6分野 — IAM・Organizations・ゼロトラスト（30%）· VPC・Transit Gateway・ハイブリッド通信 · EC2・Auto Scaling・ECS/EKS・Lambda · S3・EFS・FSx・Storage Gateway · RDS・Aurora・DynamoDB・ElastiCache · EventBridge・SQS・SNS・Step Functions・CloudFront",
-     "実戦100問（Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20）— 解説・よくある罠・復習画面付き",
-     "重要アーキテクチャ決定ルール60（F01–F60） · 付録A〜G（比較表・料金計算式・解答マップ・60日学習プラン・当日チェック・用語80・FAQ 20）",
-     "ウェブリーダー — korenart.kr/read/aws-saa-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+     "正規教材級ウェブリーダー 約538ページ (100画面) — 図解355点 · 保存チェックリスト101ボックス（601項目） · 表143点 · 計算カード53点 · 比較カード25点 · 要点カード100枚 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜G",
+     "PART 1 Domain 1 Design Secure Architectures（30%）· PART 2 Domain 2 Design Resilient Architectures（26%）· PART 3 Domain 3 Design High-Performing Architectures（24%）· PART 4 Domain 4 Design Cost-Optimized Architectures（20%）— IAM・Organizations・KMS・VPCエンドポイント・PrivateLink・Route 53・ELB・Auto Scaling・S3・RDS・Aurora・DynamoDB・Lambda・コンテナ・CloudFront・Global Accelerator・Savings Plans・Spot・S3ストレージクラス",
+     "PART 5 頻出シナリオ12パターン＆試験の罠（決定ルール40・設問デコーダー・7ステップ設計フレーム） · PART 6 シナリオ演習ケース12",
+     "PART 7 重要事項60（C01–C60） · PART 8 実戦模擬100問（Q01–Q100・4択A〜D・各25問） · PART 9 詳細解説（A01–A100） · 付録A〜G（AWSの数値・上限50 · 決定ルール40 · 比較カード25 · 試験の罠50 · 直前10分 · 16週間チェックリスト · 用語60）",
+     "ウェブリーダー — korenart.kr/read/aws-saa-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
-     "正規教材級網頁閱讀器 約 1214 頁 (100 畫面) — 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 計算·公式卡 88 張 · 表格 99 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · 附錄 A~G",
-     "六大領域 — IAM·Organizations·零信任（30%）· VPC·Transit Gateway·混合網路 · EC2·Auto Scaling·ECS/EKS·Lambda · S3·EFS·FSx·Storage Gateway · RDS·Aurora·DynamoDB·ElastiCache · EventBridge·SQS·SNS·Step Functions·CloudFront",
-     "實戰 100 題（Security 30 · Resilient 26 · High-Performing 24 · Cost-Optimized 20）含完整解答·陷阱·複習頁",
-     "必備架構決策規則 60（F01–F60） · 附錄 A~G（比較表·計價公式·答案地圖·60 天計畫·考試當天檢核·術語 80·FAQ 20）",
-     "網頁閱讀器 — korenart.kr/read/aws-saa-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+     "正規教材級網頁閱讀器 約 538 頁 (100 畫面) — 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~G",
+     "PART 1 Domain 1 Design Secure Architectures（30%）· PART 2 Domain 2 Design Resilient Architectures（26%）· PART 3 Domain 3 Design High-Performing Architectures（24%）· PART 4 Domain 4 Design Cost-Optimized Architectures（20%）— IAM·Organizations·KMS·VPC 端點·PrivateLink·Route 53·ELB·Auto Scaling·S3·RDS·Aurora·DynamoDB·Lambda·容器·CloudFront·Global Accelerator·Savings Plans·Spot·S3 儲存類別",
+     "PART 5 12 大高頻考題型與考試陷阱（40 條決策規則·題幹解碼·7 步設計框架） · PART 6 情境實作案例 12",
+     "PART 7 必備重點 60（C01–C60） · PART 8 實戰模擬 100 題（Q01–Q100，四選一 A~D，各 25 題） · PART 9 詳細解析（A01–A100） · 附錄 A~G（AWS 數字與上限 50 · 決策規則 40 · 比較卡 25 · 考試陷阱 50 · 考前 10 分鐘 · 16 週清單 · 術語 60）",
+     "網頁閱讀器 — korenart.kr/read/aws-saa-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -23383,14 +23383,14 @@ window.STORE = {
    },
    "buy": {},
    "facts": {
-    "pages": 1214,
+    "pages": 538,
     "chapters": 100
    },
    "spec": {
-    "kr": "Web reader, 100 screens (approx. 1214 pages)",
-    "en": "Web reader, 100 screens (approx. 1214 pages)",
-    "jp": "ウェブリーダー100画面（約1214ページ）",
-    "cn": "網頁閱讀器 100 畫面（約 1214 頁）"
+    "kr": "Web reader, 100 screens (approx. 538 pages)",
+    "en": "Web reader, 100 screens (approx. 538 pages)",
+    "jp": "ウェブリーダー100画面（約538ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 538 頁）"
    },
    "list_price": {
     "kr": "US$19.99",
@@ -23427,16 +23427,16 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "100화면 정식 교재에 도표·도해 257개 · 저장형 체크리스트 102박스(441항목) · 계산·공식 카드 88개 · 표 99개 · 핵심 카드 100개 · 실전 100문항 · F01–F60 · 부록 A~G를 담았습니다.",
-    "en": "A 100-screen textbook: 257 SVG diagrams, 102 saved checklists (441 items), 88 formula & calc cards, 99 tables, 100 key cards, 100 practice questions, 60 Essential Architecture Decision Rules (F01–F60) and Appendices A–G.",
-    "jp": "100画面の正規教材に図解257点・保存チェックリスト102ボックス（441項目）・計算・公式カード88点・表99点・要点カード100枚・実戦100問・F01–F60・付録A〜Gを収録。",
-    "cn": "100 畫面正規教材：圖表·圖解 257 張、儲存型檢核表 102 盒（441 項）、計算·公式卡 88 張、表格 99 個、重點卡 100 張、實戰 100 題、F01–F60、附錄 A~G。"
+    "kr": "100화면 정식 교재에 도표 355개 · 저장형 체크리스트 101박스(601항목) · 표 143개 · 계산 카드 53개 · 비교 카드 25개 · 핵심 카드 100개 · 12개 시나리오 패턴 · 12개 실전 케이스 · 직전 핵심 60선(C01–C60) · 실전 100문항＋해설 100 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook: 355 SVG figures, 101 saved checklists (601 items), 143 tables, 53 calculation cards, 25 comparison cards, 100 key cards, 12 scenario patterns, 12 worked cases, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "100画面の正規教材に図解355点・保存チェックリスト101ボックス（601項目）・表143点・計算カード53点・比較カード25点・要点カード100枚・シナリオパターン12・演習ケース12・重要事項60（C01–C60）・実戦100問＋解説100・付録A〜Gを収録。",
+    "cn": "100 畫面正規教材：圖表·圖解 355 張、儲存型檢核表 101 盒（601 項）、表格 143 個、計算卡 53 張、比較卡 25 張、重點卡 100 張、12 大高頻題型、12 個實作案例、必備重點 60（C01–C60）、實戰 100 題＋詳解 100、附錄 A~G。"
    },
    "who": {
-    "kr": "2027 AWS SAA-C03 시험을 준비하며 4대 도메인을 체계적으로 정리하려는 수험생.",
-    "en": "Candidates preparing for the 2027 AWS Certified Solutions Architect – Associate (SAA-C03) exam who want the four domains organised screen by screen with 100 practice questions.",
-    "jp": "2027年 AWS SAA-C03 試験に向けて4分野を体系的に整理したい受験生。",
-    "cn": "準備 2027 年 AWS SAA-C03 考試、想系統整理四大領域的考生。"
+    "kr": "AWS SAA-C03 시험을 준비하며 4대 도메인을 체계적으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the AWS Certified Solutions Architect – Associate (SAA-C03) exam who want the four domains organized screen by screen with 100 practice questions.",
+    "jp": "AWS SAA-C03 試験に向けて4分野を体系的に整理したい受験生。",
+    "cn": "準備 AWS SAA-C03 考試、想系統整理四大領域的考生。"
    },
    "offer": {
     "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
@@ -23453,48 +23453,48 @@ window.STORE = {
    "kw": {
     "kr": [
      "AWS SAA-C03",
-     "Approx. 1214 pages (100 screens)",
-     "257 SVG diagrams",
-     "100 practice questions",
-     "F01–F60",
+     "Approx. 538 pages (100 screens)",
+     "355 SVG figures",
+     "100 practice questions + 100 rationales",
+     "60 must-knows (C01–C60)",
      "Appendices A–G"
     ],
     "en": [
      "AWS SAA-C03",
-     "Approx. 1214 pages (100 screens)",
-     "257 SVG diagrams",
-     "100 practice questions",
-     "F01–F60",
+     "Approx. 538 pages (100 screens)",
+     "355 SVG figures",
+     "100 practice questions + 100 rationales",
+     "60 must-knows (C01–C60)",
      "Appendices A–G"
     ],
     "jp": [
      "AWS SAA-C03",
-     "約1214ページ (100画面)",
-     "図解257点",
-     "実戦100問",
-     "F01–F60",
+     "約538ページ (100画面)",
+     "図解355点",
+     "実戦100問＋解説100",
+     "重要事項60（C01–C60）",
      "付録A〜G"
     ],
     "cn": [
      "AWS SAA-C03",
-     "約 1214 頁 (100 畫面)",
-     "圖表·圖解 257 張",
-     "實戰 100 題",
-     "F01–F60",
+     "約 538 頁 (100 畫面)",
+     "圖表·圖解 355 張",
+     "實戰 100 題＋詳解 100",
+     "必備重點 60（C01–C60）",
      "附錄 A~G"
     ]
    },
    "seoTitle": {
-    "kr": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions",
-    "en": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) Complete Mastery & 100 Practice Questions | 100 screens · 257 figures · 100 questions",
-    "jp": "2027 AWS Solutions Architect – Associate (SAA-C03) 完全合格テキスト＆実戦100問（英語版）",
-    "cn": "2027 AWS Certified Solutions Architect – Associate (SAA-C03) 完整教材＆100 題實戰（英文版）"
+    "kr": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide (100-Screen Textbook)",
+    "en": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide (100-Screen Textbook) | 100 screens · 355 figures · 100 questions",
+    "jp": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide（100画面テキスト・英語版）",
+    "cn": "AWS Certified Solutions Architect – Associate (SAA-C03) Complete Guide（100 畫面教材・英文版）"
    },
    "seoDesc": {
-    "kr": "Approx. 1214 pages (100 screens) · 100% English edition · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "en": "Approx. 1214 pages (100 screens) · 100% English edition · 257 SVG diagrams · 102 saved checklists (441 items) · 88 formula & calc cards · 99 tables · 100 key cards · 100 practice questions · 60 Essential Architecture Decision Rules (F01–F60) · Appendices A–G · US$4.99. SoloBiz Tools.",
-    "jp": "約 1214 ページ (100 画面) · 図解 257 点 · 保存チェックリスト 102 ボックス（441 項目） · 実戦 100 問 · 役立つルール 60 選 · 付録 A〜G · US$4.99.",
-    "cn": "約 1214 頁 (100 畫面) · 圖表·圖解 257 張 · 儲存型檢核表 102 盒（441 項） · 實戰 100 題 · 必備規則 60 選 · 附錄 A~G · US$4.99."
+    "kr": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "en": "Approx. 538 pages (100 screens) · 100% English edition · 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 12 worked cases · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · US$4.99. SoloBiz Tools.",
+    "jp": "約 538 ページ (100 画面) · 図解 355 点 · 保存チェックリスト 101 ボックス（601 項目） · 表 143 点 · 計算カード 53 点 · 比較カード 25 点 · 要点カード 100 枚 · 重要事項 60（C01–C60） · 実戦 100 問＋解説 100 · 付録 A〜G · US$4.99.",
+    "cn": "約 538 頁 (100 畫面) · 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
     "kr": "assets/covers/aws-saa-en-en-card.webp",
