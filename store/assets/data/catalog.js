@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 289종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 291종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 289종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 291종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 289종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 291종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "289 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "291 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 289 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 291 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (289 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (291 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全289点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全291点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体289点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体291点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体289点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体291点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 289 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 291 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 289 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 291 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 289 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 291 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -30050,6 +30050,451 @@ window.STORE = {
     "big_jp": "assets/covers/cpa-far-en-en.webp",
     "cn": "assets/covers/cpa-far-en-en-card.webp",
     "big_cn": "assets/covers/cpa-far-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cert-khistory-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 한국사능력검정시험(심화) 완전정복 100화면 정식 교재 — 선사·고조선·여러 나라 · 삼국·남북국 · 고려 · 조선 · 개항기 · 일제강점기 · 현대사 · 유네스코 세계유산·지역사 · 사료·유물 판독 12유형 · 직전 핵심 60선 · 실전 모의 100문항 · 부록 A~G",
+    "en": "2027 Korea History Proficiency Test (Advanced) Complete Mastery 100-Screen Textbook (Korean edition) — Prehistoric·Gojoseon·Three Kingdoms·Goryeo·Joseon·Opening Era·Japanese Colonial Period·Modern History·UNESCO Heritage·Source Reading 12 Types·60 Must-Knows·100 Practice Questions",
+    "jp": "2027 韓国史能力検定試験（심화）完全攻略 100画面 正統教材（韓国語版）",
+    "cn": "2027 韓國史能力檢定考試（심화）完全攻略 100 畫面 正統教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 370쪽 (100화면) · 2027 한국사능력검정시험(심화) 100화면 정식 교재 · 50문항·80분·5지 택1형·100점 만점(문항별 1~3점 차등) · 1급 80점 이상·2급 70점 이상·3급 60점 이상 · 2027년 국가·지방직 9급 공무원 한국사 3급 이상 대체 · 선사·고조선·여러 나라·삼국·남북국·고려·조선·개항기·일제강점기·현대사 · 문화유산·유네스코 세계유산·지역사와 사료·유물 판독 12유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 24개 · 비교 카드 30개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 370 pages (100 screens) · 2027 Korea History Proficiency Test (Advanced) textbook (Korean edition) · 50 questions in 80 minutes, 5-choice, 100 points (1–3 points each) · Grade 1 80+, Grade 2 70+, Grade 3 60+ · from 2027 replaces Korean History in the national and local Grade 9 civil service exam (Grade 3 or higher) · Prehistoric·Gojoseon·Three Kingdoms·North-South States·Goryeo·Joseon·Opening Era·Japanese Colonial Period·Modern History · UNESCO World Heritage & regional history · Source & artifact reading 12 types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 72 tables · 99 saved checklists (506 items) · 24 calculation cards · 30 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 370 ページ (100 画面) · 2027 韓国史能力検定試験（심화）正統教材（韓国語版）· 50問・80分・5択・100点満点（1〜3点配点）· 1級 80点・2級 70点・3級 60点 · 2027年から9級公務員韓国史は3級以上で代替 · 先史・古朝鮮・三国・南北国・高麗・朝鮮・開港期・日帝強占期・現代史 · 文化遺産・ユネスコ世界遺産・地域史・史料と遺物の読解12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解303点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード24枚 · 比較カード30枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）正統教材（韓文版）· 50 題・80 分・5 選 1・100 分滿分（每題 1~3 分）· 1 級 80 分・2 級 70 分・3 級 60 分 · 2027 年起 9 級公務員韓國史由 3 級以上替代 · 史前・古朝鮮・三國・南北國・高麗・朝鮮・開港期・日帝強占期・現代史 · 文化遺產・聯合國教科文組織世界遺產・地域史與史料・遺物判讀 12 類型 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 24 張 · 比較卡 30 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "한국사능력검정시험(심화)은 50문항·80분·5지 택1형·100점 만점에 문항별 1~3점 차등 배점, 1급 80점·2급 70점·3급 60점이며 2027년부터 9급 공무원 한국사가 한능검 3급 이상으로 대체됩니다 — 도표 303개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "The Korea History Proficiency Test (Advanced) is 50 questions in 80 minutes, 5-choice, 100 points with 1–3 points per question; Grade 1 at 80, Grade 2 at 70 and Grade 3 at 60, and from 2027 it replaces Korean History in the Grade 9 civil service exam (Grade 3 or higher) — a 100-screen textbook with 303 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "韓国史能力検定試験（심화）は50問・80分・5択・100点満点で1問1〜3点の差等配点、1級80点・2級70点・3級60点、2027年から9級公務員の韓国史が3級以上で代替されます — 図解303点、直前核心60選、実戦模擬100問・詳細解説100で100画面に整理した正統教材。",
+    "cn": "韓國史能力檢定考試（심화）為 50 題・80 分・5 選 1・100 分滿分，每題 1~3 分差等配分，1 級 80 分、2 級 70 分、3 級 60 分，2027 年起 9 級公務員韓國史由 3 級以上替代 — 以圖解 303 張、考前核心 60 選與實戰模擬 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 370쪽 (100화면) — 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 24개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 16링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 선사·고조선·여러 나라(p5~p8) · PART 1 삼국·남북국(p9~p18, 무료 미리보기 끝 p18) · PART 2 고려(p19~p32) · PART 3 조선(p33~p48)",
+     "PART 4 개항기(p49~p54) · PART 5 일제강점기(p55~p60) · PART 6 현대사(p61~p65) · PART 7 문화유산·유네스코 세계유산·지역사와 사료·유물 판독 12유형(p66~p68)",
+     "PART 8 직전 핵심 60선(C01~C60, p69~p78) · PART 9 실전 모의 100문항(Q01~Q100, p79~p88, 5지선다 ①~⑤ 각 20문항) · PART 10 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/cert-khistory-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 370 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 24 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Part 1 Prehistoric·Gojoseon·Early States (p5–p8) · Part 1 Three Kingdoms·North-South States (p9–p18, free preview ends at p18) · Part 2 Goryeo (p19–p32) · Part 3 Joseon (p33–p48)",
+     "Part 4 Opening Era (p49–p54) · Part 5 Japanese Colonial Period (p55–p60) · Part 6 Modern History (p61–p65) · Part 7 Cultural Heritage·UNESCO World Heritage·Regional History and Source & Artifact Reading 12 Types (p66–p68)",
+     "Part 8 60 Must-Knows (C01–C60, p69–p78) · Part 9 100 Practice Questions (Q01–Q100, p79–p88, five options ①–⑤, 20 each) · Part 10 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/cert-khistory-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 370 ページ (100 画面) — 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 24 枚 · 比較カード 30 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G",
+     "PART 1 先史・古朝鮮・諸国（p5〜p8）· PART 1 三国・南北国（p9〜p18、無料プレビュー終了は p18）· PART 2 高麗（p19〜p32）· PART 3 朝鮮（p33〜p48）",
+     "PART 4 開港期（p49〜p54）· PART 5 日帝強占期（p55〜p60）· PART 6 現代史（p61〜p65）· PART 7 文化遺産・ユネスコ世界遺産・地域史と史料・遺物の読解 12 類型（p66〜p68）",
+     "PART 8 直前核心 60 選(C01〜C60, p69〜p78) · PART 9 実戦模擬 100 問(Q01〜Q100, p79〜p88) · PART 10 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/cert-khistory-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 370 頁 (100 畫面) — 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 24 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 史前・古朝鮮・諸國（p5~p8）· PART 1 三國・南北國（p9~p18，免費試閱結束於 p18）· PART 2 高麗（p19~p32）· PART 3 朝鮮（p33~p48）",
+     "PART 4 開港期（p49~p54）· PART 5 日帝強占期（p55~p60）· PART 6 現代史（p61~p65）· PART 7 文化遺產・聯合國教科文組織世界遺產・地域史與史料・遺物判讀 12 類型（p66~p68）",
+     "PART 8 考前核心 60 選(C01~C60, p69~p78) · PART 9 實戰模擬 100 題(Q01~Q100, p79~p88) · PART 10 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/cert-khistory-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 370,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 370쪽)",
+    "en": "Web reader, 100 screens (approx. 370 pages)",
+    "jp": "ウェブリーダー100画面（約370ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 370 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "한국사능력검정시험",
+     "한능검",
+     "한능검 심화",
+     "한국사능력검정시험 심화",
+     "한능검 1급",
+     "9급 공무원 한국사",
+     "한국사",
+     "고려",
+     "조선",
+     "일제강점기",
+     "현대사",
+     "사료 판독"
+    ],
+    "en": [
+     "Korea History Proficiency Test",
+     "Korean history exam",
+     "한국사능력검정시험",
+     "Korean History"
+    ],
+    "jp": [
+     "韓国史能力検定試験",
+     "韓国史",
+     "한国史 検定"
+    ],
+    "cn": [
+     "韓國史能力檢定",
+     "韓國史",
+     "한국사능력검정시험"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 한국사능력검정시험(심화)의 전 시대를 100화면에 담고, 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 24개 · 비교 카드 30개 · 핵심 카드 100장 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All periods of the 2027 Korea History Proficiency Test (Advanced) in 100 screens: 303 figures, 72 tables, 99 saved checklists (506 items), 24 calculation cards, 30 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 韓国史能力検定試験（심화）の全時代を100画面に。図解303点、表72点、保存チェックリスト99個（506項目）、計算カード24枚、比較カード30枚、要点カード100枚、直前核心60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 韓國史能力檢定考試（심화）全時代收錄於 100 畫面：圖解 303 張、表 72 個、儲存型檢核表 99 個（506 項）、計算卡 24 張、比較卡 30 張、核心卡 100 張、考前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 한국사능력검정시험(심화) 1~3급을 준비하며 선사부터 현대사까지 한 권으로 정리하고, 직전 핵심 60선과 실전 모의 100문항·상세 해설 100으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for Grades 1–3 of the 2027 Korea History Proficiency Test (Advanced) who want the full span from prehistory to modern history in one volume, finished with 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "2027 韓国史能力検定試験（심화）1〜3級に向けて、先史から現代史までを一冊で整理し、直前核心60選と実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年韓國史能力檢定考試（심화）1~3 級，想以一冊整理自史前到現代史，並以考前核心 60 選與實戰模擬 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "한능검 심화 2027",
+     "약 370쪽 (100화면)",
+     "도표 303개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korea History Proficiency Test 2027",
+     "Approx. 370 pages (100 screens)",
+     "303 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "韓国史能力検定試験 2027",
+     "約 370 ページ (100 画面)",
+     "図解 303 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "韓國史能力檢定 2027",
+     "約 370 頁 (100 畫面)",
+     "圖解 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 한국사능력검정시험(심화) 완전정복 100화면 정식 교재 | 100화면 · 도표 303개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Korea History Proficiency Test (Advanced) Complete Mastery 100-Screen Textbook (Korean edition)",
+    "jp": "2027 韓国史能力検定試験（심화）完全攻略 100画面 正統教材（韓国語版）| 100画面 · 図解 303点 · 実戦模擬 100問",
+    "cn": "2027 韓國史能力檢定考試（심화）完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 303 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 370쪽 (100화면) · 2027 한국사능력검정시험(심화) · 50문항·80분·5지 택1형·100점 만점(1~3점 차등) · 1급 80점·2급 70점·3급 60점 · 2027년 9급 공무원 한국사 3급 이상 대체 · 선사·고조선·삼국·남북국·고려·조선·개항기·일제강점기·현대사 · 문화유산·유네스코·지역사·사료 판독 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 370 pages (100 screens) · 2027 Korea History Proficiency Test (Advanced) · 50 questions in 80 minutes · Grade 1 80+, Grade 2 70+, Grade 3 60+ · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
+    "jp": "約 370 ページ (100 画面) · 2027 韓国史能力検定試験（심화）· 50問・80分 · 1級 80点・2級 70点・3級 60点 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩4,900.",
+    "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）· 50 題・80 分 · 1 級 80 分・2 級 70 分・3 級 60 分 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/cert-khistory-kr-ko-card.webp",
+    "big_kr": "assets/covers/cert-khistory-kr-ko.webp",
+    "en": "assets/covers/cert-khistory-kr-ko-card.webp",
+    "big_en": "assets/covers/cert-khistory-kr-ko.webp",
+    "jp": "assets/covers/cert-khistory-kr-ko-card.webp",
+    "big_jp": "assets/covers/cert-khistory-kr-ko.webp",
+    "cn": "assets/covers/cert-khistory-kr-ko-card.webp",
+    "big_cn": "assets/covers/cert-khistory-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tw-civil-admin-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 고보코·지방특고 일반행정 완전공략 정식 교재 (번체중국어판)",
+    "en": "2027 Taiwan Senior & Junior Civil Service Exam · Local Civil Service Exam — General Administration Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾 高普考・地方特考 一般行政 完全攻略 正統教材（繁体字中国語版）",
+    "cn": "2027 台灣高普考·地方特考 一般行政 完全攻略 正統教材（行政法·行政學·政治學·公共政策·實戰100題）"
+   },
+   "sub": {
+    "kr": "약 382쪽 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 정식 교재 · 4대 전문과목(行政法·行政學·政治學·公共政策與治理) · 申論題 해제·실례 12 유형 · 시험 전 핵심 조문·이론 60선(C01–C60) · 실전 모의 100題＋해설 100(A01–A100) · 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒(516 項) · 計算例 41 張 · 비교 카드 20 張 · 핵심 카드 100 張 · 부록 A~G",
+    "en": "Approx. 382 pages (100 screens) · 2027 Taiwan Senior & Junior Civil Service Exam and Local Civil Service Exam — General Administration textbook (Traditional Chinese edition) · Four subjects (Administrative Law · Public Administration · Political Science · Public Policy and Governance) · 12 essay question types · 60 must-know provisions and theories (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 72 tables · 99 saved checklists (516 items) · 41 calculation examples · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 382 ページ (100 画面) · 2027 台湾 高普考・地方特考 一般行政 正統教材（繁体字中国語版）· 4専門科目（行政法・行政学・政治学・公共政策と治理）· 申論題 12 類型 · 直前核心条文・理論 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100(A01〜A100) · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 41 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 正統教材 · 行政法概要·行政學·政治學·公共政策與治理 四大科目完整攻略 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選（C01–C60）· 實戰模擬 100 題（Q01–Q100）＋詳解 100（A01–A100）· 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 41 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "대만 일반행정은 行政法·行政學·政治學·公共政策 4개 전문과목을 100화면·도표 303개·실전 100문항·해설 100으로 정리한 정식 교재 — 考選部 113년 감과 신제(高考 4과목·普考 3과목) 반영.",
+    "en": "Taiwan's General Administration exam covers Administrative Law, Public Administration, Political Science and Public Policy in 100 screens with 303 figures, 100 practice questions and 100 rationales — built on the Examination Yuan's 2024 subject-reduction rules (4 subjects for the Senior exam, 3 for the Junior exam).",
+    "jp": "台湾の一般行政は行政法・行政学・政治学・公共政策の4専門科目を100画面・図表303点・実戦100問・解説100で整理した正統教材 — 考選部 113 年からの減科新制（高考4科目・普考3科目）に対応。",
+    "cn": "台灣一般行政涵蓋行政法、行政學、政治學與公共政策四大科目，以 100 畫面、圖表 303 張、實戰 100 題＋詳解 100 整理成正統教材 — 依考選部 113 年起減科新制（高考三級 4 科、普考 3 科）編排。"
+   },
+   "inside": {
+    "kr": [
+     "정규 교재급 웹 리더 약 382쪽 (100 畫面) — 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒（516 項）· 計算例 41 張 · 比較卡 20 張 · 核心卡 100 張 · 전체 목차 16링크 · 考前核心條文與理論 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "PART 1 行政法概要與救濟體系(p5~p22, 무료 미리보기 끝 p18) · PART 2 行政學(p23~p37) · PART 3 政治學與政府體制(p38~p49)",
+     "PART 4 公共政策與治理(p50~p58) · PART 5 申論題解題與實例 12 題型(p59~p68)",
+     "PART 6 考前核心條文與理論 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "웹 리더 — korenart.kr/read/tw-civil-admin-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 382 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 41 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and theories (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Part 1 Administrative Law and Remedies (p5–p22, free preview ends at p18) · Part 2 Public Administration (p23–p37) · Part 3 Political Science and Government Systems (p38–p49)",
+     "Part 4 Public Policy and Governance (p50–p58) · Part 5 Essay Questions and 12 Question Types (p59–p68)",
+     "Part 6 60 Must-Know Provisions and Theories (C01–C60, p69–p78) · Part 7 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · Part 8 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/tw-civil-admin-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 382 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 41 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心条文・理論 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
+     "PART 1 行政法概要と救済体系（p5〜p22、無料プレビュー終了は p18）· PART 2 行政学（p23〜p37）· PART 3 政治学と政府体制（p38〜p49）",
+     "PART 4 公共政策と治理（p50〜p58）· PART 5 申論題の解法と実例 12 類型（p59〜p68）",
+     "PART 6 直前核心条文・理論 60 選(C01〜C60, p69〜p78) · PART 7 実戦模擬 100 題(Q01〜Q100, p79〜p88) · PART 8 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/tw-civil-admin-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 382 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 41 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心條文與理論 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "PART 1 行政法概要與救濟體系（p5~p22，免費試閱結束於 p18）· PART 2 行政學（p23~p37）· PART 3 政治學與政府體制（p38~p49）",
+     "PART 4 公共政策與治理（p50~p58）· PART 5 申論題解題與實例 12 題型（p59~p68）",
+     "PART 6 考前核心條文與理論 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/tw-civil-admin-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 382,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 382쪽)",
+    "en": "Web reader, 100 screens (approx. 382 pages)",
+    "jp": "ウェブリーダー100画面（約382ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 382 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "一般行政",
+     "고보코",
+     "대만 공무원 시험",
+     "행정법",
+     "행정학",
+     "정치학",
+     "공공정책"
+    ],
+    "en": [
+     "Taiwan civil service exam",
+     "General Administration",
+     "高普考",
+     "地方特考",
+     "行政法",
+     "行政學"
+    ],
+    "jp": [
+     "一般行政",
+     "高普考",
+     "地方特考",
+     "台湾 公務員 試験",
+     "行政法",
+     "行政学"
+    ],
+    "cn": [
+     "一般行政",
+     "高普考",
+     "地方特考",
+     "高考三級",
+     "普考",
+     "行政法概要",
+     "行政學",
+     "政治學",
+     "公共政策",
+     "申論題"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 대만 고보코·지방특고 일반행정의 4대 전문과목을 100화면에 담고, 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒(516 項) · 計算例 41 張 · 比較卡 20 張 · 核心卡 100 張 · 考前核心條文與理論 60 選 · 實戰模擬 100 題·詳解 100 · 附錄 A~G로 정리했습니다.",
+    "en": "All four subjects of the 2027 Taiwan General Administration exam in 100 screens: 303 figures, 72 tables, 99 saved checklists (516 items), 41 calculation examples, 20 comparison cards, 100 key cards, 60 must-know provisions and theories, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 台湾 高普考・地方特考 一般行政の4専門科目を100画面に。図表303枚、表72個、保存チェックリスト99箱（516項目）、計算例41枚、比較カード20枚、要点カード100枚、直前核心条文・理論60選、実戦模擬100題・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 台灣高普考·地方特考 一般行政四大專業科目收錄於 100 畫面：圖表 303 張、表 72 個、儲存型檢核表 99 盒（516 項）、計算例 41 張、比較卡 20 張、核心卡 100 張、考前核心條文與理論 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 고보코(고시 3급·보시)와 지방특고 일반행정을 준비하며 행정법·행정학·정치학·공공정책을 한 권으로 정리하고, 실전 100문항과 해설 100으로 마무리 점검을 하려는 대만 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Senior & Junior Civil Service Exam and Local Civil Service Exam in General Administration who want the four subjects in one volume, finished with 100 practice questions and 100 rationales.",
+    "jp": "2027 台湾 高普考・地方特考 一般行政に向けて、行政法・行政学・政治学・公共政策を一冊で整理し、実戦100題と解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年台灣高普考與地方特考一般行政，想以一冊整理行政法、行政學、政治學與公共政策，並以實戰 100 題與詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "一般行政 2027",
+     "약 382쪽 (100 畫面)",
+     "圖表 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "General Administration 2027",
+     "Approx. 382 pages (100 screens)",
+     "303 figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "一般行政 2027",
+     "約 382 ページ (100 画面)",
+     "図表 303 枚",
+     "直前核心 60 選",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "一般行政 2027",
+     "約 382 頁 (100 畫面)",
+     "圖表 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 台灣高普考·地方特考 一般行政 完全攻略 正統教材（번체중국어판）| 100 畫面 · 圖表 303 張 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Senior & Junior Civil Service Exam — General Administration Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾 高普考・地方特考 一般行政 完全攻略 正統教材（繁体字中国語版）| 100 画面 · 図表 303 枚 · 実戦模擬 100 題",
+    "cn": "2027 台灣高普考·地方特考 一般行政 完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 382쪽 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 4대 전문과목(行政法·行政學·政治學·公共政策與治理) · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型 체크리스트 99 盒(516 項) · 附錄 A~G · US$4.99.",
+    "en": "Approx. 382 pages (100 screens) · 2027 Taiwan General Administration · four subjects · 12 essay question types · 60 must-know provisions and theories · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
+    "jp": "約 382 ページ (100 画面) · 2027 台湾 高普考・地方特考 一般行政 · 4専門科目 · 申論題 12 類型 · 直前核心条文・理論 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · US$4.99.",
+    "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 四大科目 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/tw-civil-admin-zh-zh-card.webp",
+    "big_kr": "assets/covers/tw-civil-admin-zh-zh.webp",
+    "en": "assets/covers/tw-civil-admin-zh-zh-card.webp",
+    "big_en": "assets/covers/tw-civil-admin-zh-zh.webp",
+    "jp": "assets/covers/tw-civil-admin-zh-zh-card.webp",
+    "big_jp": "assets/covers/tw-civil-admin-zh-zh.webp",
+    "cn": "assets/covers/tw-civil-admin-zh-zh-card.webp",
+    "big_cn": "assets/covers/tw-civil-admin-zh-zh.webp"
    },
    "previews": {
     "kr": [],

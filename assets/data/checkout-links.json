@@ -2573,6 +2573,24 @@
    "en": null,
    "ja": null,
    "zh": null
+  },
+  "cert-khistory-kr": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
+  },
+  "tw-civil-admin-zh": {
+   "littly": null,
+   "payhip": null,
+   "booth": null,
+   "ko": null,
+   "en": null,
+   "ja": null,
+   "zh": null
   }
  },
  "reads": {
@@ -4757,6 +4775,22 @@
    "lang": "en",
    "url": null,
    "store": "https://korenart.kr/store/p/en/cpa-far-en.html",
+   "price": "US$4.99",
+   "in_store": true
+  },
+  "cert-khistory-kr": {
+   "slug": "cert-khistory-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/cert-khistory-kr.html",
+   "price": "₩4,900",
+   "in_store": true
+  },
+  "tw-civil-admin-zh": {
+   "slug": "tw-civil-admin-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/tw-civil-admin-zh.html",
    "price": "US$4.99",
    "in_store": true
   }
