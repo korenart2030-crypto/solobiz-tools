@@ -1434,7 +1434,7 @@
      서버(Worker)에도 share_start 로 시작 시각을 보내고, Worker 는 체류 시간이 기준 미만이면 SHARE_TOO_SOON 으로 거절한다.
      기준 미만으로 바로 돌아오면 지급하지 않고 share_cancel 로 서버 대기 기록을 지운다. 링크 복사(추천 링크 복사 포함)는 지급 없음.
      ※ 사용자에게 보여 주는 안내 문구에는 시간 숫자를 절대 쓰지 않는다. */
-  var SHARE_MIN_MS = 7000;
+  var SHARE_MIN_MS = 5000;   /* 2026-12-21 사용자 지시 — 공유 보상 최소 체류 7초 → 5초 (안내 문구에 시간 숫자 비노출 유지) */
   var sharePending = null;
   var SHARE_SHORT_TXT = {
     ko: "친구에게 추천 링크를 보낸 뒤 열람권 1장이 지급됩니다",
@@ -1481,7 +1481,47 @@
     } catch (e) {}
     return "";
   }
+  /* 2026-12-21 — 피클(ko) · 글로벌 AI(en/ja/zh GLOBAL_AI_OFFER) 이동 보너스: 링크를 누른 시각을 기록하고
+     실제로 다른 화면/앱에 머물렀다 이 화면으로 복귀한 체류 시간이 20초(20000ms) 이상일 때만 지급된다.
+     (지급 엔진은 monetize.js 의 동일 20초 규칙과 함께 동작하며, 복귀 확인 전에는 보너스를 유효로 세지 않는다.) */
+  var AI_MOVE_MIN_MS = 20000;
+  var AI_MOVE_PENDING_KEY = "korenart_ai_move_pending_v1";
+  var AI_MOVE_OK_KEY = "korenart_ai_move_verified_v1";
+  var aiMovePendingMem = null;
+  function aiMoveClickArmed(ev) {
+    try {
+      var a = ev && ev.target && ev.target.closest ? ev.target.closest("a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]") : null;
+      if (!a) return;
+      if (!pickleEngineLang()) return;   /* ko 피클 + en/ja/zh GLOBAL_AI_OFFER 활성 언어만 */
+      var o = { at: Date.now(), lang: normalizeGateLang(htmlLang()), href: String(a.href || "") };
+      aiMovePendingMem = o;
+      try { lsSet(AI_MOVE_PENDING_KEY, JSON.stringify(o)); } catch (e) {}
+    } catch (e) {}
+  }
+  function aiMoveSettle() {
+    try {
+      var o = aiMovePendingMem;
+      if (!o) { try { var raw = lsGet(AI_MOVE_PENDING_KEY); if (raw) o = JSON.parse(raw); } catch (e) {} }
+      if (!o) return;
+      aiMovePendingMem = null;
+      try { lsDel(AI_MOVE_PENDING_KEY); } catch (e) {}
+      var away = Date.now() - Number(o.at || 0);
+      if (away >= AI_MOVE_MIN_MS) {
+        try { lsSet(AI_MOVE_OK_KEY, JSON.stringify({ at: Date.now(), lang: o.lang || "", dwell_ms: away })); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  /* 아직 20초 체류 복귀가 확인되지 않은 이동 보너스 대기 상태 → 보너스 표시·사용을 막는다 */
+  function aiMoveNotYetVerified() {
+    try {
+      var o = aiMovePendingMem;
+      if (!o) { var raw = lsGet(AI_MOVE_PENDING_KEY); if (raw) o = JSON.parse(raw); }
+      if (o && (Date.now() - Number(o.at || 0)) < AI_MOVE_MIN_MS) return true;
+    } catch (e) {}
+    return false;
+  }
   function pickleBonusLeft() {
+    if (aiMoveNotYetVerified()) return 0;
     if (!pickleEngineLang()) return 0;            /* 2026-12-20 — 피클 3장 보너스는 ko 전용(또는 GLOBAL_AI_OFFER 설정 언어만) */
     try {
       var raw = lsGet("korenart_pickle_bonus_v1");
@@ -2979,9 +3019,11 @@
       try { armShareReward(normalizeGateLang(htmlLang()), a.getAttribute("data-km-gkind") || ""); } catch (err) {}
     });
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") { try { settleShareReward(); } catch (err) {} }
+      if (document.visibilityState === "visible") { try { settleShareReward(); } catch (err) {} try { aiMoveSettle(); } catch (err) {} }
     });
-    window.addEventListener("focus", function () { try { settleShareReward(); } catch (err) {} });
+    window.addEventListener("focus", function () { try { settleShareReward(); } catch (err) {} try { aiMoveSettle(); } catch (err) {} });
+    /* 2026-12-21 — 피클(ko)·글로벌 AI(en/ja/zh) 이동 링크 클릭 시각 기록 → 20초 이상 실제 체류 후 복귀 확인 */
+    document.addEventListener("click", aiMoveClickArmed, true);
     document.addEventListener("submit", function (e) {
       var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form, [data-km-ref-form] form, #km-refwelcome-form") : null;
       if (f) { e.preventDefault(); doHeroSignup(f); }
@@ -3014,6 +3056,7 @@
     document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
     /* 2026-12-20 07:18 — 매직 링크·다른 탭에서 로그인하고 뒤로 돌아오면(bfcache) 상단 배지·쿠폰·열람 책 즉시 반영 */
     window.addEventListener("pageshow", function (ev) {
+      try { aiMoveSettle(); } catch (e) {}
       if (ev && ev.persisted) {
         try { refreshAll(); } catch (e) {}
         /* 열람권을 쓰고 돌아온 경우 등: 서버의 최신 회원 정보(남은 열람권·잠금 해제 목록)를 다시 받아 버튼을 즉시 전환 */
@@ -3061,6 +3104,9 @@
     refreshGates: refreshGates,
     refreshAll: refreshAll,
     getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
+    shareMinMs: SHARE_MIN_MS,
+    aiMoveMinMs: AI_MOVE_MIN_MS,
+    aiMoveStatus: function () { try { return { pending: JSON.parse(lsGet(AI_MOVE_PENDING_KEY) || "null"), verified: JSON.parse(lsGet(AI_MOVE_OK_KEY) || "null") }; } catch (e) { return { pending: null, verified: null }; } },
     isAdFree: isAdFree,
     readingRewardReady: function () { return readingRewardReady(); },
     readingRewardStatus: function () { return { email: missionEmailDone(), ai: missionAiDone(), share: missionShareDone(), ready: readingRewardReady() }; },
