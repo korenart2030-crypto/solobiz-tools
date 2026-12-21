@@ -1077,36 +1077,58 @@
     if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
       loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client), { crossorigin: "anonymous" });
     }
-    var lbl = document.createElement("span");
-    lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
-    lbl.textContent = lmap[C.lang] || "AD";
-    /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
-    var inFreead = false;
-    try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
-    if (!inFreead) host.appendChild(lbl);
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.setAttribute("data-ad-client", client);
-    ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-ad-format", "horizontal");
-    host.appendChild(ins);
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-    (function (h, ad) {
-      var closed = false;
-      function collapse() { if (closed) return; closed = true; h.style.display = "none"; h.setAttribute("data-mz-state", "collapsed"); }
-      function check() { var st = ad.getAttribute("data-ad-status"); if (st === "unfilled") collapse(); else if (st === "filled") h.setAttribute("data-mz-state", "filled"); }
-      if (window.MutationObserver) {
-        new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
-      }
-      setTimeout(function () {
-        check();
-        if (closed) return;
-        if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
-        else h.setAttribute("data-mz-state", "filled");
-      }, 4000);
-    })(host, ins);
+    var pushedMid = false;
+    function pushMidAd() {
+      if (pushedMid) return; pushedMid = true;
+      var lbl = document.createElement("span");
+      lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
+      var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+      lbl.textContent = lmap[C.lang] || "AD";
+      /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
+      var inFreead = false;
+      try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
+      if (!inFreead) host.appendChild(lbl);
+      var ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.setAttribute("data-ad-client", client);
+      ins.setAttribute("data-ad-slot", slot);
+      ins.setAttribute("data-ad-format", "horizontal");
+      host.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      (function (h, ad) {
+        var closed = false;
+        function collapse() { if (closed) return; closed = true; h.style.display = "none"; h.setAttribute("data-mz-state", "collapsed"); }
+        function check() { var st = ad.getAttribute("data-ad-status"); if (st === "unfilled") collapse(); else if (st === "filled") h.setAttribute("data-mz-state", "filled"); }
+        if (window.MutationObserver) {
+          new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
+        }
+        setTimeout(function () {
+          check();
+          if (closed) return;
+          if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
+          else h.setAttribute("data-mz-state", "filled");
+        }, 4000);
+      })(host, ins);
+    }
+    /* 2026-12-22 — 스토어 '전체' 탭은 #catalogGrid 가 hidden(쇼케이스로 대체)인데 여기에 push 하면
+       AdSense TagError(No slot size for availableWidth=0) — 화면에 실제로 보일 때까지 push 를 보류한다 */
+    function midAdVisible() { return host.offsetWidth > 0 && host.offsetParent !== null; }
+    function armMidAd() {
+      if (midAdVisible()) { pushMidAd(); return; }
+      host.setAttribute("data-mz-state", "waiting");
+      try {
+        if (window.IntersectionObserver) {
+          var io = new IntersectionObserver(function (es) {
+            for (var i = 0; i < es.length; i++) {
+              if (es[i].isIntersecting && host.offsetWidth > 0) { io.disconnect(); pushMidAd(); return; }
+            }
+          });
+          io.observe(host);
+        }
+      } catch (e) {}
+    }
+    setTimeout(armMidAd, 0);
   }
   /* 2026-12-20 05:31 — 무료 구간 모든 광고 블록·하단 공유 영역에 '내 추천 링크 복사하기'
      (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) */
@@ -1941,7 +1963,7 @@
     if (CHECKOUT) { cb && cb(); return; }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/assets/data/checkout-links.json?v=20261220e", true);
+      xhr.open("GET", "/assets/data/checkout-links.json?v=20261222a", true);
       xhr.onload = function () {
         try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
         cb && cb();
@@ -2629,6 +2651,13 @@
       bar.style.top = (h > 0 && h < 220) ? h + "px" : "0px";
     }
     pin();
+    /* 2026-12-22 — member.js 가 헤더에 #km-nav(로그인/무료등록)를 늦게 주입해 헤더 높이가 커지면
+       진행 바 sticky top 도 그 높이를 따라가야 상단 바·로그인 줄에 가리지 않는다 */
+    try { if (topbar && window.ResizeObserver) { new ResizeObserver(function () { pin(); }).observe(topbar); } } catch (e) {}
+    window.addEventListener("resize", pin);
+    window.addEventListener("load", pin);
+    setTimeout(pin, 400);
+    setTimeout(pin, 1500);
 
     var fillEl = bar.querySelector(".mz-progress__fill");
     var nowEl = bar.querySelector(".mz-progress__now");

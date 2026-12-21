@@ -703,3 +703,25 @@ body.dark .km-nav-bar{background:#0E1B18}
 .km-aimis__aux{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:12px;font-weight:900;color:#9A3D08;text-align:center;line-height:1.4}
 .km-aimis__aux::before,.km-aimis__aux::after{content:"";flex:1 1 auto;height:1px;background:#F6C79A}
 @media(max-width:520px){.km-aimis{padding:14px 13px 13px}.km-aimis__title{font-size:17px}.km-aimis__btn{font-size:14.4px;min-height:52px}}
+
+/* ============================================================
+   2026-12-22 리더 UI 실측 교정 (390 모바일 실화면)
+   1) 상단 .topbar(모바일 28px 고정) 안에 member.js가 주입한 #km-nav가 둘째 줄로 넘쳐
+      .mz-progress 미리보기 안내("지금 N/M장")를 덮음 → km-nav 호스트는 높이를 auto로 늘려 흐름에 포함
+   2) 하단 .botbar의 '차례'·'전체판 열기'가 좁은 폭에서 줄바꿈/잘림 → nowrap 1줄 고정 + 모바일 축소
+   ============================================================ */
+@media (max-width:720px){
+  .topbar.km-nav-host,.topin.km-nav-host,header.top.km-nav-host{height:auto !important;min-height:28px;flex-wrap:wrap;row-gap:4px;box-sizing:border-box}
+  .topbar.km-nav-host .km-nav,.topin.km-nav-host .km-nav,header.top.km-nav-host .km-nav{flex:1 1 auto;justify-content:center;margin-left:0}
+}
+body .botbar{flex-wrap:nowrap;white-space:nowrap;box-sizing:border-box;max-width:calc(100vw - 10px)}
+body .botbar > *{white-space:nowrap}
+@media (max-width:900px){
+  body .botbar{gap:.34em}
+  body .botbar #toc2,body .botbar a#store{flex:0 0 auto;font-size:.74em;height:2.2em;line-height:1;padding:0 .6em;display:inline-flex;align-items:center;justify-content:center}
+  body .botbar #pos{min-width:4.6em;font-size:.74em}
+}
+/* 2026-12-22 — 리더 하단 플로팅 바(.botbar)가 있는 화면에서는 우하단 ↑ 버튼이 바 오른쪽 끝과 겹치지 않게 그 위로 */
+@media (max-width:900px){
+  body:has(.botbar) .mz-top{bottom:84px !important}
+}
