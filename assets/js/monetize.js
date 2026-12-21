@@ -340,21 +340,24 @@
     ".mz-aff--bottom{margin:0;box-sizing:border-box;width:100%}",
     ".mz-gate-inline{box-sizing:border-box}",
     /* 추천 도구(하단 클릭형 제휴) — 차분하고 약한 서브 톤: 연한 배경·가는 테두리, 구매 CTA를 가리지 않게 */
-    ".mz-aff{margin:22px 0 6px;padding:12px 14px;border:2px solid #d97706;border-radius:12px;",
+    ".mz-aff{margin:8px 0 4px;padding:7px 9px;border:2px solid #d97706;border-radius:12px;",
     "  background:#fff7ed;",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
     "  font-size:12.5px;line-height:1.6;color:#5B574C}",
-    ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;font-size:13px;color:#57524A}",
+    ".mz-aff__h{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px;font-size:12.5px;color:#57524A}",
     ".mz-aff__badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;",
     "  background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;",
     "  letter-spacing:.04em;line-height:1.6;white-space:nowrap;border:1px solid #c2410c}",
     ".mz-aff__row{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}",
+    /* 2026-12-22 — 도구 버튼 1줄 3등분 정렬(모바일 390px 포함) */
+    ".mz-aff:not(.mz-aff--top) .mz-aff__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}",
+    ".mz-aff:not(.mz-aff--top) a.mz-aff__cta{display:flex;justify-content:center;align-items:center;gap:2px;min-width:0;width:100%;box-sizing:border-box;padding:4px 5px;font-size:12px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}",
     ".mz-aff a.mz-aff__cta{display:inline-flex;align-items:center;gap:3px;padding:4px 12px;border-radius:999px;",
     "  background:#FFFFFF;color:#44506A !important;text-decoration:none !important;font-weight:700;font-size:12px;",
     "  line-height:1.55;border:1px solid #D5CFBF;white-space:nowrap;transition:background .12s,border-color .12s}",
     ".mz-aff a.mz-aff__cta:visited{color:#44506A !important}",
     ".mz-aff a.mz-aff__cta:hover{background:#EFEBE1;border-color:#BFB7A3;color:#2E3A52 !important}",
-    ".mz-aff__note{display:block;margin-top:5px;font-size:10.5px;color:#8D8674;font-weight:500}",
+    ".mz-aff__note{display:block;margin-top:3px;font-size:10px;line-height:1.4;color:#8D8674;font-weight:500}",
     "body.dark .mz-aff,[data-theme=\"dark\"] .mz-aff{background:#271c12;",
     "  border-color:#b45309;color:#F5E6D3}",
     "body.dark .mz-aff__h,[data-theme=\"dark\"] .mz-aff__h{color:#DDD7C8}",
@@ -372,24 +375,25 @@
     /* 무료 책 리더 — 상단 광고 포함 표기 + 간격 광고 */
     ".mz-readflag{max-width:780px;width:calc(100% - 24px);margin:10px auto 8px;padding:8px 12px;box-sizing:border-box;border:1px solid #BFD0E6;border-radius:10px;background:#EEF4FB;color:#1E3A5F;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:12.5px;font-weight:800;line-height:1.5;text-align:center}",
     ".mz-readflag--free{border-color:#A9CDBE;background:#EEF8F4;color:#12574A}",
-    ".mz-freead{max-width:780px;margin:14px auto 16px;padding:11px 12px 10px;box-sizing:border-box;text-align:center;line-height:1.45;background:#fff7ed;border:2px solid #ea580c;border-radius:14px;box-shadow:0 10px 26px -20px rgba(194,65,12,.55)}",
-    ".mz-freead::before{content:\"광고 · AD\";display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
+    ".mz-freead{max-width:780px;margin:8px auto 10px;padding:6px 10px 7px;box-sizing:border-box;text-align:center;line-height:1.4;background:#fff7ed;border:2px solid #ea580c;border-radius:12px;box-shadow:0 8px 20px -18px rgba(194,65,12,.55)}",
+    ".mz-freead::before{content:\"광고 · AD\";display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
     "html[lang^='en'] .mz-freead::before{content:\"ADVERTISEMENT · SPONSORED\"}",
     "html[lang^='ja'] .mz-freead::before{content:\"広告・おすすめ\"}",
     "html[lang^='zh'] .mz-freead::before{content:\"廣告・推薦\"}",
     "body.dark .mz-freead,[data-theme='dark'] .mz-freead{background:#271c12;border-color:#d97706}",
     "body.dark .mz-freead::before,[data-theme='dark'] .mz-freead::before{background:#f59e0b;color:#1a1207}",
     ".mz-freead ins{display:block}",
-    ".mz-freead .mz-ad__label{display:inline-block;width:auto;margin:0 auto 6px;padding:2px 9px;border-radius:999px;background:#f59e0b;color:#1a1207;line-height:1.5;font-size:10px;font-weight:900;letter-spacing:.08em}",
+    /* 2026-12-22 — .mz-freead 안 중복 가운데 노란 '광고' 뱃지 제거(상단 ::before '광고 · AD' 라벨 1개만 유지) */
+    ".mz-freead .mz-ad__label{display:none !important}",
     /* 무료 보기 3단 광고 — 노출형 AdSense → 피클 무료 시작(ZH 제외) → 나라별 제휴 추천 */
-    ".mz-freead--triple{text-align:left;line-height:1.45;padding:11px 12px 10px}",
-    ".mz-freead--triple::before{margin:0 0 8px}",
+    ".mz-freead--triple{text-align:left;line-height:1.4;padding:6px 10px 7px}",
+    ".mz-freead--triple::before{margin:0 0 4px}",
     ".mz-freead--triple .mz-freead__ad{text-align:center;line-height:0}",
-    ".mz-freead--triple .mz-pickle{max-width:none;margin:10px 0 0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}",
-    ".mz-freead--triple .mz-aff{margin:10px 0 0;max-width:none;border-width:1.5px}",
-    ".mz-freead--triple .mz-partner{margin:10px 0 0}",
+    ".mz-freead--triple .mz-pickle{max-width:none;margin:6px 0 0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}",
+    ".mz-freead--triple .mz-aff{margin:6px 0 0;max-width:none;border-width:1.5px}",
+    ".mz-freead--triple .mz-partner{margin:6px 0 0}",
     ".mz-freead--triple .mz-pickle__t{font-size:13px}",
-    ".mz-freead--triple .mz-aff__h{font-size:12.5px}",
+    ".mz-freead--triple .mz-aff__h{font-size:12px}",
     /* 무료 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
     ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
     ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
@@ -574,6 +578,12 @@
     ".mz-aff.mz-aff--pair{border-bottom:0;border-radius:14px 14px 0 0}",
     ".mz-aff.mz-aff .mz-aff__h{font-size:13px}",
     ".mz-aff.mz-aff a.mz-aff__cta{font-size:12.5px}",
+    /* 2026-12-22 — 도구 버튼 1줄 3등분 정렬(모바일 390px 포함) + .mz-freead 박스 콤팩트 */
+    ".mz-aff.mz-aff:not(.mz-aff--top){margin:6px 0 4px;padding:7px 9px}",
+    ".mz-aff.mz-aff:not(.mz-aff--top) .mz-aff__h{font-size:12px;margin:0 0 4px}",
+    ".mz-aff.mz-aff:not(.mz-aff--top) .mz-aff__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}",
+    ".mz-aff.mz-aff:not(.mz-aff--top) a.mz-aff__cta{display:flex;justify-content:center;align-items:center;gap:2px;min-width:0;width:100%;box-sizing:border-box;padding:4px 5px;font-size:12px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}",
+    ".mz-freead--triple .mz-aff.mz-aff{margin:6px 0 0}",
     ".mz-partner{max-width:970px;width:100%;margin:0 auto 16px;padding:12px 16px;box-sizing:border-box;border:2px solid #E8590C;border-radius:14px;background:#FFF4E8;font-size:13px;font-weight:800;line-height:1.55;color:#7A3410;box-shadow:0 0 0 2px rgba(232,89,12,.16)}",
     ".mz-partner.mz-partner--pair{margin-top:-1px;border-radius:0 0 14px 14px}",
     ".mz-partner a{color:#C2410C;font-weight:900;text-decoration:underline}",
@@ -1071,7 +1081,10 @@
     lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
     var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
     lbl.textContent = lmap[C.lang] || "AD";
-    host.appendChild(lbl);
+    /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
+    var inFreead = false;
+    try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
+    if (!inFreead) host.appendChild(lbl);
     var ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
@@ -3190,7 +3203,10 @@
     lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
     var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
     lbl.textContent = lmap[C.lang] || "AD";
-    host.appendChild(lbl);
+    /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
+    var inFreead = false;
+    try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
+    if (!inFreead) host.appendChild(lbl);
     var ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
