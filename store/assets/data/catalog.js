@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 295종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 297종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 295종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 297종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 295종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 297종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "295 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "297 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 295 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 297 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (295 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (297 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全295点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全297点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体295点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体297点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体295点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体297点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 295 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 297 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 295 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 297 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 295 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 297 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -31382,6 +31382,466 @@ window.STORE = {
     "big_jp": "assets/covers/housing-manager-kr-ko.webp",
     "cn": "assets/covers/housing-manager-kr-ko-card.webp",
     "big_cn": "assets/covers/housing-manager-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "cfa-l1-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 CFA Level I 완전 정복 100화면 정식 교재 (영어판) — 10개 주제 영역 · Ethics · Quant · FSA · Fixed Income · Derivatives · Portfolio Management · 12 Item-Set Cases · 핵심 60선 · 실전 100문항",
+    "en": "2027 CFA Level I Complete Mastery 100-Screen Textbook (10 Topic Areas · Ethics · Quantitative Methods · Economics · Corporate Issuers · Financial Statement Analysis · Equity Investments · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 Item-Set Cases · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 CFA レベルI 完全攻略 100画面 正統教材（英語版）— 10分野・倫理・数量・FSA・債券・デリバティブ・ポートフォリオ・12 Item-Set・核心60選・実戦100問",
+    "cn": "2027 CFA Level I 完整攻略 100 畫面 正統教材（英文版）— 10 大主題·倫理·數量·FSA·固定收益·衍生品·投資組合·12 Item-Set·核心 60 選·實戰 100 題"
+   },
+   "sub": {
+    "kr": "약 442쪽 (100화면) · 2027 CFA Level I 100화면 정식 교재 · CFA Institute 2026/2027 Level I Curriculum 10개 주제 영역 · 두 135분 세션(각 90문항)·180문항·3지선다·오답 감점 없음 · 2026/2027 가중치 병기 · Ethics & Professional Standards · Quantitative Methods · Economics · Corporate Issuers · Financial Statement Analysis (US GAAP vs IFRS) · Equity Investments · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12개 Item-Set 사례 · 핵심 60선(C01~C60) · 실전 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 303개 · 저장형 체크리스트 101개(601항목) · 표 85개 · 계산 카드 169개 · 비교 카드 20개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 442 pages (100 screens) · 2027 CFA Level I 100-screen textbook (English edition) · CFA Institute 2026/2027 Level I Curriculum — 10 topic areas · two 135-minute sessions of 90 · 180 multiple-choice questions · three answer choices · no penalty · 2026 & 2027 weights · Ethics & Professional Standards · Quantitative Methods · Economics · Corporate Issuers · Financial Statement Analysis (US GAAP vs IFRS) · Equity Investments · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 item-set cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 SVG figures · 101 saved checklists (601 items) · 85 tables · 169 calculation cards · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 442 ページ (100 画面) · 2027 CFA レベルI 正統教材（英語版）· CFA Institute 2026/2027 Level I · 10分野 · 135分×2セッション（各90問）· 180問·3択·誤答減点なし · 2026/2027 ウェイト併記 · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA（US GAAP vs IFRS）· Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 Item-Set 事例 · 核心60選(C01〜C60) · 実戦100問(Q01〜Q100)＋解説100(A01〜A100) · 図解303点 · 保存チェックリスト101個(601項目) · 表85点 · 計算カード169枚 · 比較カード20枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 442 頁 (100 畫面) · 2027 CFA Level I 正統教材（英文版）· CFA Institute 2026/2027 Level I · 10 大主題 · 兩場 135 分鐘（各 90 題）· 180 題·三選一·答錯不倒扣 · 2026/2027 權重並列 · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA（US GAAP vs IFRS）· Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 個 Item-Set 案例 · 核心 60 選(C01~C60) · 實戰 100 題(Q01~Q100)＋詳解 100(A01~A100) · 圖解 303 張 · 儲存型檢核表 101 個(601 項) · 表 85 個 · 計算卡 169 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "CFA Level I은 두 135분 세션에 90문항씩 총 180문항·3지선다·오답 감점 없음이며 합격선은 시험마다 설정됩니다 — 도표 303개와 12 Item-Set 사례, 실전 100문항·해설 100으로 10개 주제 영역을 100화면에 정리한 정식 교재.",
+    "en": "CFA Level I is 180 multiple-choice questions in two 135-minute sessions of 90, three answer choices, no penalty, and a minimum passing score set per exam — a 100-screen textbook with 303 figures, 12 item-set cases and 100 practice questions with 100 rationales across the ten topic areas.",
+    "jp": "CFA レベルI は 135分×2セッション各90問・計180問、3択、誤答減点なし、合格基準は試験ごとに設定 — 図解303点と12 Item-Set 事例、実戦100問・解説100で10分野を100画面に整理した正統教材。",
+    "cn": "CFA Level I 為兩場 135 分鐘各 90 題、共 180 題，三選一、答錯不倒扣，及格標準依每次考試設定 — 以圖解 303 張、12 個 Item-Set 案例與實戰 100 題＋詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 442쪽 (100화면) — 도표 303개 · 저장 체크리스트 101박스(601항목) · 표 85개 · 계산 카드 169개 · 비교 카드 20개 · 핵심 카드 100개 · 12 Item-Set 사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G",
+     "PART 1 Ethics & Professional Standards(p5~p12) · PART 2 Quantitative Methods(p13~p18) · PART 3 Economics(p19~p24) · PART 4 Corporate Issuers(p25~p29) · PART 5 Financial Statement Analysis(p30~p39)",
+     "PART 6 Equity Investments(p40~p46) · PART 7 Fixed Income(p47~p53) · PART 8 Derivatives(p54~p57) · PART 9 Alternative Investments(p58~p61) · PART 10 Portfolio Management(p62~p65)",
+     "PART 11 Item-Set & Vignette Calculation Lab 12사례(p66~p68) + PART 12 핵심 60선(C01~C60, p69~p78) + PART 13 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
+     "웹 리더 — korenart.kr/read/cfa-l1-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 101 saved checklists (601 items) · 85 tables · 169 calculation cards · 20 comparison cards · 100 key cards · 12 item-set cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Ethics & Professional Standards (p5–p12) · PART 2 Quantitative Methods (p13–p18) · PART 3 Economics (p19–p24) · PART 4 Corporate Issuers (p25–p29) · PART 5 Financial Statement Analysis (p30–p39)",
+     "PART 6 Equity Investments (p40–p46) · PART 7 Fixed Income (p47–p53) · PART 8 Derivatives (p54–p57) · PART 9 Alternative Investments (p58–p61) · PART 10 Portfolio Management (p62–p65)",
+     "PART 11 Item-Set & Vignette Calculation Lab — 12 Cases (p66–p68) · PART 12 60 Must-Knows (C01–C60, p69–p78) · PART 13 Practice Exam 100 Questions (Q01–Q100, p79–p88) + 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
+     "Web reader — korenart.kr/read/cfa-l1-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 442 ページ (100 画面) — 図解 303 点 · 保存チェックリスト 101 個(601 項目) · 表 85 点 · 計算カード 169 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 12 Item-Set 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
+     "PART 1 Ethics & Professional Standards (p5〜p12) · PART 2 Quantitative Methods (p13〜p18) · PART 3 Economics (p19〜p24) · PART 4 Corporate Issuers (p25〜p29) · PART 5 Financial Statement Analysis (p30〜p39)",
+     "PART 6 Equity Investments (p40〜p46) · PART 7 Fixed Income (p47〜p53) · PART 8 Derivatives (p54〜p57) · PART 9 Alternative Investments (p58〜p61) · PART 10 Portfolio Management (p62〜p65)",
+     "PART 11 Item-Set & Vignette Calculation Lab 12 事例 (p66〜p68) · PART 12 核心 60 選 (C01〜C60, p69〜p78) · PART 13 実戦 100 問 (Q01〜Q100, p79〜p88)＋解説 100 (A01〜A100, p89〜p93) · 付録 A〜G (p94〜p99)",
+     "ウェブリーダー — korenart.kr/read/cfa-l1-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 442 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 101 個(601 項) · 表 85 個 · 計算卡 169 張 · 比較卡 20 張 · 核心卡 100 張 · 12 個 Item-Set 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
+     "PART 1 Ethics & Professional Standards (p5~p12) · PART 2 Quantitative Methods (p13~p18) · PART 3 Economics (p19~p24) · PART 4 Corporate Issuers (p25~p29) · PART 5 Financial Statement Analysis (p30~p39)",
+     "PART 6 Equity Investments (p40~p46) · PART 7 Fixed Income (p47~p53) · PART 8 Derivatives (p54~p57) · PART 9 Alternative Investments (p58~p61) · PART 10 Portfolio Management (p62~p65)",
+     "PART 11 Item-Set & Vignette Calculation Lab 12 案例 (p66~p68) · PART 12 核心 60 選 (C01~C60, p69~p78) · PART 13 實戰 100 題 (Q01~Q100, p79~p88)＋詳解 100 (A01~A100, p89~p93) · 附錄 A~G (p94~p99)",
+     "網頁閱讀器 — korenart.kr/read/cfa-l1-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 442,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 442쪽)",
+    "en": "Web reader, 100 screens (approx. 442 pages)",
+    "jp": "ウェブリーダー100画面（約442ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 442 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "CFA Level I",
+     "CFA 2027",
+     "CFA Institute",
+     "재무분석",
+     "FSA",
+     "Fixed Income",
+     "Derivatives",
+     "Portfolio Management"
+    ],
+    "en": [
+     "CFA Level I",
+     "CFA Program Level I",
+     "CFA 2027",
+     "CFA Institute",
+     "CFA Level I textbook",
+     "CFA Level I practice exam",
+     "ethics and professional standards",
+     "quantitative methods",
+     "financial statement analysis",
+     "item set"
+    ],
+    "jp": [
+     "CFA レベルI",
+     "CFA 2027",
+     "CFA Institute",
+     "財務分析",
+     "債券",
+     "デリバティブ"
+    ],
+    "cn": [
+     "CFA Level I",
+     "CFA 2027",
+     "CFA Institute",
+     "財務分析",
+     "固定收益",
+     "衍生品"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 CFA Level I의 10개 주제 영역 전부를 100화면에 담고, PART 1~14 · 도표 303개 · 표 85개 · 저장형 체크리스트 101개(601항목) · 계산 카드 169개 · 비교 카드 20개 · 핵심 카드 100장 · Item-Set 12사례 · 핵심 60선(C01~C60) · 실전 100문항·해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All ten topic areas of the 2027 CFA Level I curriculum in 100 screens: Parts 1–14, 303 SVG figures, 85 tables, 101 saved checklists (601 items), 169 calculation cards, 20 comparison cards, 100 key cards, 12 item-set cases, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 CFA レベルI の10分野すべてを100画面に。PART 1〜14、図解303点、表85点、保存チェックリスト101個（601項目）、計算カード169枚、比較カード20枚、要点カード100枚、12 Item-Set 事例、核心60選、実戦100問・解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 CFA Level I 的 10 大主題完整收錄於 100 畫面：PART 1〜14、圖解 303 張、表 85 個、儲存型檢核表 101 個（601 項）、計算卡 169 張、比較卡 20 張、核心卡 100 張、12 個 Item-Set 案例、核心 60 選、實戰 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 CFA Level I을 준비하며 Ethics·Quant·Economics·Corporate Issuers·FSA·Equity·Fixed Income·Derivatives·Alternatives·Portfolio Management 10개 영역과 12 Item-Set 사례를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 CFA Level I exam who want all ten topic areas, 12 item-set cases, 60 must-knows and 100 practice questions with 100 rationales in one 100-screen volume.",
+    "jp": "2027 年 CFA レベルI に向けて、10分野と 12 Item-Set 事例を一冊で整理し、核心60選・実戦100問・解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年 CFA Level I，想以一冊整理 10 大主題與 12 個 Item-Set 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "CFA Level I 2027",
+     "약 442쪽 (100화면)",
+     "도표 303개",
+     "12 Item-Set",
+     "핵심 60선",
+     "실전 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "CFA Level I 2027",
+     "Approx. 442 pages (100 screens)",
+     "303 SVG figures",
+     "12 item-set cases",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "CFA レベルI 2027",
+     "約 442 ページ (100 画面)",
+     "図解 303 点",
+     "12 Item-Set",
+     "核心 60 選",
+     "実戦 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "CFA Level I 2027",
+     "約 442 頁 (100 畫面)",
+     "圖解 303 張",
+     "12 個 Item-Set",
+     "核心 60 選",
+     "實戰 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 CFA Level I 완전 정복 100화면 정식 교재（영어판）| 도표 303개 · 12 Item-Set · 핵심 60선 · 실전 100문항",
+    "en": "2027 CFA Level I Complete Mastery 100-Screen Textbook (10 Topic Areas · Ethics · Quantitative Methods · Economics · Corporate Issuers · Financial Statement Analysis · Equity Investments · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 Item-Set Cases · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–G)",
+    "jp": "2027 CFA レベルI 完全攻略 100画面 正統教材（英語版）| 図解 303点 · 12 Item-Set · 実戦 100問",
+    "cn": "2027 CFA Level I 完整攻略 100 畫面 正統教材（英文版）| 圖解 303 張 · 12 個 Item-Set · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 442쪽 (100 화면) · CFA Level I 2027 · 두 135분 세션(각 90문항)·180문항·3지선다·오답 감점 없음 · 2026/2027 가중치 · Ethics·Quant·Economics·Corporate Issuers·FSA·Equity·Fixed Income·Derivatives·Alternative Investments·Portfolio Management · 12 Item-Set 사례 · 핵심 60선(C01~C60) · 실전 100문항＋해설 100 · 도표 303개 · 표 85개 · 저장형 체크리스트 101개(601항목) · 계산 카드 169개 · 비교 카드 20개 · 부록 A~G · US$4.99.",
+    "en": "Approx. 442 pages (100 screens) · CFA Level I 2027 · two 135-minute sessions of 90 · 180 questions · three answer choices · no penalty · 2026 & 2027 weights · Ethics & Professional Standards · Quantitative Methods · Economics · Corporate Issuers · Financial Statement Analysis (US GAAP vs IFRS) · Equity Investments · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 item-set cases · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 85 tables · 101 saved checklists (601 items) · 169 calculation cards · Appendices A–G · US$4.99.",
+    "jp": "約 442 ページ (100 画面) · CFA レベルI 2027 · 135分×2セッション（各90問）· 180問 · 3択 · 誤答減点なし · 2026/2027 ウェイト · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA · Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 Item-Set 事例 · 核心 60 選 · 実戦 100 問·解説 100 · 図解 303 点 · 表 85 点 · 保存チェックリスト 101 個(601 項目) · 計算カード 169 枚 · 付録 A〜G · US$4.99.",
+    "cn": "約 442 頁 (100 畫面) · CFA Level I 2027 · 兩場 135 分鐘（各 90 題）· 180 題 · 三選一 · 答錯不倒扣 · 2026/2027 權重 · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA · Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 個 Item-Set 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 85 個 · 儲存型檢核表 101 個(601 項) · 計算卡 169 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/cfa-l1-en-en-card.webp",
+    "big_kr": "assets/covers/cfa-l1-en-en.webp",
+    "en": "assets/covers/cfa-l1-en-en-card.webp",
+    "big_en": "assets/covers/cfa-l1-en-en.webp",
+    "jp": "assets/covers/cfa-l1-en-en-card.webp",
+    "big_jp": "assets/covers/cfa-l1-en-en.webp",
+    "cn": "assets/covers/cfa-l1-en-en-card.webp",
+    "big_cn": "assets/covers/cfa-l1-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tour-guide-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 인솔자·가이드 국가시험 완전공략 정식 교재 (번체중국어판) — 觀光法規·民法旅遊·領隊實務·導遊實務·情境 12 題型·핵심 60선·실전 100題",
+    "en": "2027 Taiwan Tour Manager & Tour Guide National Exam — Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾 添乗員・ツアーガイド 國家考試 完全攻略 正統教材（繁体字中国語版）— 観光法規・民法旅遊・領隊実務・導遊実務・情境12類型・核心60選・実戦100題",
+    "cn": "2027 台灣領隊·導遊人員 國家考試 完全攻略 正統教材（觀光法規·台灣史地·國際禮儀·帶團實務危機處理·實戰100題）"
+   },
+   "sub": {
+    "kr": "약 416쪽 (100 畫面) · 2027 대만 領隊·導遊人員 國家考試 正統 교재 · 交通部觀光署 評量測驗 · 華語導遊 3과목·華語領隊 3과목·외국어 응시자는 외국어 1과목 추가 · 전공과목 50題/60분 · 외국어 80題/80분 · 4지선다 · 각 과목 평균 60점 합격 · 1과목 0점 불합격 · 외국어 응시자는 외국어 50점 이상 · 發展觀光條例·旅行業管理規則·民法旅遊專節與定型化契約·領隊實務·導遊實務·台灣史地·원주민·축제 문화·기념품·帶團實務情境 12 題型 · 考前核心條文與數字 60 選（C01–C60）· 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G",
+    "en": "Approx. 416 pages (100 screens) · 2027 Taiwan Tour Manager & Tour Guide National Exam textbook (Traditional Chinese edition) · Tourism Administration evaluation exam · Chinese Tour Guide 3 subjects · Chinese Tour Manager 3 subjects · foreign-language candidates add 1 foreign language · 50 questions / 60 minutes per professional subject · 80 questions / 80 minutes for the foreign language · four choices · pass with a 60 average · a zero in any subject fails · foreign language 50+ for foreign-language tracks · Travel Act · Travel Agency Management Rules · Civil Code travel section and standard travel contracts · Tour Manager Practice · Tour Guide Practice · Taiwan history and geography · indigenous peoples · festivals · souvenirs · 12 practical case types · 60 must-know provisions and numbers (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 72 tables · 99 saved checklists (516 items) · 29 calculation examples · 20 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 416 ページ (100 画面) · 2027 台湾 領隊・導遊人員 國家考試 正統教材（繁体字中国語版）· 交通部観光署 評量測驗 · 華語導遊 3科目・華語領隊 3科目・外国語類科は外国語1科目を追加 · 専門科目 50問/60分 · 外国語 80問/80分 · 4択 · 各科目平均60点で合格 · 1科目0点で不合格 · 外国語類科の外国語50点以上 · 發展觀光條例・旅行業管理規則・民法旅遊専節・定型化契約・領隊実務・導遊実務・台湾史地・先住民族・祭り・土産・帶團實務情境 12 類型 · 直前核心条文・数字 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)＋詳細解説 100(A01〜A100) · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 29 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 正統教材 · 交通部觀光署評量測驗 · 華語導遊 3 科（導遊執業實務·導遊執業法規·觀光資源概要）· 華語領隊 3 科（領隊執業實務·領隊執業法規·觀光資源概要）· 外語類科加考外國語 1 科 · 專業科目 50 題/60 分鐘 · 外國語 80 題/80 分鐘 · 四選一 · 各科平均 60 分及格 · 一科 0 分不予及格 · 外語類科外國語 ≥ 50 分 · 發展觀光條例·旅行業管理規則·民法旅遊專節與定型化契約·領隊實務·導遊實務·台灣史地·原住民族·節慶文化·伴手禮·帶團實務情境 12 題型 · 考前核心條文與數字 60 選（C01–C60）· 實戰模擬 100 題（Q01–Q100）＋詳解 100（A01–A100）· 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "대만 領隊·導遊는 2027년부터 交通部觀光署 評量測驗으로 치러지며 華語 3과목, 외국어 응시자는 4과목+외국어 구술이고 전공과목 50題·60분·4지선다, 각 과목 평균 60점 합격·1과목 0점 불합격입니다 — 도표 303개와 情境 12題型, 실전 100題·해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Taiwan's Tour Manager and Tour Guide exam is run by the Tourism Administration since 2024: three Chinese subjects, or four with a foreign language (plus an oral for foreign-language guides), 50 questions in 60 minutes per professional subject, a 60 average to pass and a zero in any subject fails — a 100-screen textbook with 303 figures, 12 case types, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "台湾の領隊・導遊人員は観光署の評量測驗で、華語3科目・外国語類科は4科目＋外国語口述、専門科目50問・60分・4択、各科目平均60点合格・1科目0点不合格 — 図表303枚、情境12類型、直前核心60選、実戦100題・解説100で100画面に整理した正統教材。",
+    "cn": "領隊·導遊人員評量測驗由交通部觀光署辦理，華語導遊·華語領隊考 3 科，外語類科加考外國語 1 科（外語導遊另有第二試口試）；專業科目 50 題·60 分鐘、四選一，各科平均 60 分及格，一科 0 分不予及格 — 以 100 畫面、圖表 303 張、情境 12 題型、考前核心 60 選與實戰 100 題＋詳解 100 整理成正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정규 교재급 웹 리더 약 416쪽 (100 畫面) — 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒（516 項）· 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 전체 목차 16링크 · 考前核心條文與數字 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "PART 1 觀光法規與發展觀光條例(p5~p18, 무료 미리보기 끝 p18) · PART 2 民法旅遊專節與定型化契約(p19~p28) · PART 3 領隊實務(p29~p44)",
+     "PART 4 導遊實務(p45~p60) · PART 5 帶團實務情境 12 題型(p61~p68)",
+     "PART 6 考前核心條文與數字 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "웹 리더 — korenart.kr/read/tour-guide-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 416 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 29 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and numbers (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "Part 1 Travel Act and Tourism Regulations (p5–p18, free preview ends at p18) · Part 2 Civil Code Travel Section and Standard Contracts (p19–p28) · Part 3 Tour Manager Practice (p29–p44)",
+     "Part 4 Tour Guide Practice (p45–p60) · Part 5 12 Practical Case Types (p61–p68)",
+     "Part 6 60 Must-Know Provisions and Numbers (C01–C60, p69–p78) · Part 7 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · Part 8 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/tour-guide-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 416 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 29 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心条文・数字 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
+     "PART 1 観光法規と発展観光条例（p5〜p18、無料プレビュー終了は p18）· PART 2 民法旅遊専節と定型化契約（p19〜p28）· PART 3 領隊実務（p29〜p44）",
+     "PART 4 導遊実務（p45〜p60）· PART 5 帶團実務情境 12 類型（p61〜p68）",
+     "PART 6 直前核心条文・数字 60 選(C01〜C60, p69〜p78) · PART 7 実戦模擬 100 題(Q01〜Q100, p79〜p88) · PART 8 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/tour-guide-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 416 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心條文與數字 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
+     "PART 1 觀光法規與發展觀光條例（p5~p18，免費試閱結束於 p18）· PART 2 民法旅遊專節與定型化契約（p19~p28）· PART 3 領隊實務（p29~p44）",
+     "PART 4 導遊實務（p45~p60）· PART 5 帶團實務情境 12 題型（p61~p68）",
+     "PART 6 考前核心條文與數字 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/tour-guide-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 416,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 416쪽)",
+    "en": "Web reader, 100 screens (approx. 416 pages)",
+    "jp": "ウェブリーダー100画面（約416ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 416 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "대만 인솔자",
+     "대만 가이드",
+     "領隊",
+     "導遊",
+     "대만 관광 자격증",
+     "交通部觀光署",
+     "發展觀光條例"
+    ],
+    "en": [
+     "Taiwan tour guide exam",
+     "Taiwan tour manager exam",
+     "Taiwan Tourism Administration",
+     "領隊",
+     "導遊"
+    ],
+    "jp": [
+     "台湾 添乗員",
+     "台湾 ガイド",
+     "領隊",
+     "導遊",
+     "観光署",
+     "國家考試"
+    ],
+    "cn": [
+     "領隊",
+     "導遊",
+     "導遊人員",
+     "領隊人員",
+     "評量測驗",
+     "交通部觀光署",
+     "發展觀光條例",
+     "旅行業管理規則",
+     "民法旅遊專節",
+     "定型化契約",
+     "台灣史",
+     "台灣地理",
+     "原住民族",
+     "世界遺產潛力點"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 대만 領隊·導遊 評量測驗의 觀光法規·民法旅遊·領隊實務·導遊實務를 100화면에 담고, 圖表 303 張 · 表 72 個 · 저장형 체크리스트 99 盒(516 項) · 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 考前核心條文與數字 60 選 · 實戰模擬 100 題·詳解 100 · 附錄 A~G로 정리했습니다.",
+    "en": "All four subjects of the 2027 Taiwan Tour Manager & Tour Guide exam in 100 screens: 303 figures, 72 tables, 99 saved checklists (516 items), 29 calculation examples, 20 comparison cards, 100 key cards, 60 must-know provisions and numbers, 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 台湾 領隊・導遊人員 國家考試の観光法規・民法旅遊・領隊実務・導遊実務を100画面に。図表303枚、表72個、保存チェックリスト99箱（516項目）、計算例29枚、比較カード20枚、要点カード100枚、直前核心条文・数字60選、実戦模擬100題・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 台灣領隊·導遊人員 國家考試的觀光法規、民法旅遊、領隊實務、導遊實務收錄於 100 畫面：圖表 303 張、表 72 個、儲存型檢核表 99 盒（516 項）、計算例 29 張、比較卡 20 張、核心卡 100 張、考前核心條文與數字 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 領隊·導遊人員 評量測驗(華語導遊·華語領隊·外語導遊·외국어 領隊)을 준비하며 觀光法規·民法旅遊·領隊實務·導遊實務를 한 권으로 정리하고, 實戰 100題와 詳解 100으로 마무리 점검을 하려는 대만 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Tour Manager and Tour Guide evaluation exam who want the regulations, travel contracts, tour manager and tour guide practice in one volume, finished with 100 practice questions and 100 rationales.",
+    "jp": "2027 台湾 領隊・導遊人員 評量測驗に向けて、観光法規・民法旅遊・領隊実務・導遊実務を一冊で整理し、実戦100題と詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年領隊·導遊人員評量測驗（華語導遊·華語領隊·外語導遊·外語領隊），想以一冊整理觀光法規、民法旅遊、領隊實務與導遊實務，並以實戰 100 題與詳解 100 總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "領隊·導遊 2027",
+     "약 416쪽 (100 畫面)",
+     "圖表 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Taiwan Tour Guide 2027",
+     "Approx. 416 pages (100 screens)",
+     "303 figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "領隊・導遊 2027",
+     "約 416 ページ (100 画面)",
+     "図表 303 枚",
+     "直前核心 60 選",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "領隊·導遊 2027",
+     "約 416 頁 (100 畫面)",
+     "圖表 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 인솔자·가이드 국가시험 완전공략 정식 교재（번체중국어판）| 100 畫面 · 圖表 303 張 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Tour Manager & Tour Guide National Exam — Complete Mastery Textbook (Traditional Chinese edition)",
+    "jp": "2027 台湾 領隊・導遊人員 國家考試 完全攻略 正統教材（繁体字中国語版）| 100 画面 · 図表 303 枚 · 実戦模擬 100 題",
+    "cn": "2027 台灣領隊·導遊人員 國家考試 完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 416쪽 (100 畫面) · 2027 대만 領隊·導遊 評量測驗 · 華語 3과목·외국어 4과목 · 전문과목 50題·60분 · 외국어 80題·80분 · 각 과목 평균 60점 합격 · 1과목 0점 불합격 · 發展觀光條例·民法旅遊專節與定型化契約·領隊實務·導遊實務 · 帶團實務情境 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒(516 項) · 附錄 A~G · US$4.99.",
+    "en": "Approx. 416 pages (100 screens) · 2027 Taiwan Tour Manager & Tour Guide exam · Chinese Tour Guide and Tour Manager 3 subjects · foreign language added for foreign-language tracks · 50 questions in 60 minutes per professional subject · 80 questions in 80 minutes for the foreign language · 60 average to pass · zero in any subject fails · Travel Act · Civil Code travel section and standard contracts · Tour Manager Practice · Tour Guide Practice · 12 practical case types · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
+    "jp": "約 416 ページ (100 画面) · 2027 台湾 領隊・導遊人員 評量測驗 · 華語 3科目·外国語 4科目 · 専門科目 50問·60分 · 外国語 80問·80分 · 各科目平均60点合格 · 1科目0点不合格 · 發展觀光條例 · 民法旅遊専節 · 領隊実務 · 導遊実務 · 帶團實務情境 12 類型 · 直前核心 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · US$4.99.",
+    "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 · 華語導遊·華語領隊 3 科 · 外語類科加考外國語 1 科 · 專業科目 50 題·60 分鐘 · 外國語 80 題·80 分鐘 · 各科平均 60 分及格 · 一科 0 分不予及格 · 發展觀光條例 · 民法旅遊專節與定型化契約 · 領隊實務 · 導遊實務 · 帶團實務情境 12 題型 · 考前核心條文與數字 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/tour-guide-zh-zh-card.webp",
+    "big_kr": "assets/covers/tour-guide-zh-zh.webp",
+    "en": "assets/covers/tour-guide-zh-zh-card.webp",
+    "big_en": "assets/covers/tour-guide-zh-zh.webp",
+    "jp": "assets/covers/tour-guide-zh-zh-card.webp",
+    "big_jp": "assets/covers/tour-guide-zh-zh.webp",
+    "cn": "assets/covers/tour-guide-zh-zh-card.webp",
+    "big_cn": "assets/covers/tour-guide-zh-zh.webp"
    },
    "previews": {
     "kr": [],
