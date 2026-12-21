@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 299종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 300종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 299종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 300종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 299종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 300종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "299 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "300 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 299 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 300 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (299 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (300 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全299点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全300点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体299点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体300点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体299点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体300点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 299 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 300 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 299 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 300 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 299 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 300 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -32295,6 +32295,233 @@ window.STORE = {
     "big_jp": "assets/covers/jlpt-n1-zh-zh.webp",
     "cn": "assets/covers/jlpt-n1-zh-zh-card.webp",
     "big_cn": "assets/covers/jlpt-n1-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tax-acct-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 전산회계 1급·전산세무 2급 완전정복 정식 교재 — 재무회계·원가회계·부가가치세·소득세(원천징수·연말정산)·케이랩(KcLep) 실기 12대 패턴·직전 핵심 60선·실전 모의 100문항·부록 A~G",
+    "en": "2027 Computer Accounting Level 1 & Computer Tax Level 2 Complete Mastery 100-Screen Textbook (Korean edition) — Financial Accounting·Cost Accounting·VAT·Income Tax (Withholding·Year-end Settlement)·KcLep 12 Practice Patterns·60 Must-Knows·100 Practice Questions·Appendices A–G",
+    "jp": "2027 電算会計1級・電算税務2級 完全攻略 100画面 正統教材（韓国語版）— 財務会計・原価会計・付加価値税・所得税（源泉徴収・年末精算）・KcLep 12大パターン・直前核心60選・実戦模擬100問・付録A〜G",
+    "cn": "2027 電算會計1級·電算稅務2級 完全攻略 100 畫面 正統教材（韓文版）— 財務會計·成本會計·加值型營業稅·所得稅（源泉扣繳·年末結算）·KcLep 12大實務模式·考前核心60選·實戰模擬100題·附錄A~G"
+   },
+   "sub": {
+    "kr": "약 336쪽 (100화면) · 2027 전산회계 1급·전산세무 2급 100화면 정식 교재 · 한국세무사회 국가공인 전산세무회계 · 전산회계 1급 60분(15:00~16:00)·전산세무 2급 90분(12:30~14:00) · 이론 30점(4지선다 15문항 × 2점)+실무 70점(케이랩 KcLep) · 100점 만점 70점 이상 합격·과락 없음 · 2027년 제130~135회 연 6회 토요일 시행 · 재무회계·원가회계·부가가치세·소득세(원천징수·연말정산)·케이랩 실기 12대 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 336 pages (100 screens) · 2027 Computer Accounting Level 1 & Computer Tax Level 2 textbook (Korean edition) · Korea Association of Tax Administrators national certified exam · Computer Accounting L1 60 min (15:00–16:00), Computer Tax L2 90 min (12:30–14:00) · Theory 30 pts (15 four-choice questions × 2) + Practice 70 pts (KcLep) · Pass 70/100, no per-subject minimum · 2027 rounds 130–135, six Saturdays a year · Financial Accounting·Cost Accounting·VAT·Income Tax (withholding·year-end settlement)·KcLep 12 practice patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 336 ページ (100 画面) · 2027 電算会計1級・電算税務2級 正統教材（韓国語版）· 韓国税務士会 国家公認 電算税務会計 · 電算会計1級 60分(15:00〜16:00)・電算税務2級 90分(12:30〜14:00) · 理論30点(4択15問×2点)＋実務70点(KcLep) · 100点満点70点以上で合格・科目別足切りなし · 2027年第130〜135回 年6回土曜開催 · 財務会計・原価会計・付加価値税・所得税(源泉徴収・年末精算)・KcLep実務12大パターン · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 付録A〜G",
+    "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 正統教材（韓文版）· 韓國稅務士會 國家公認 電算稅務會計 · 電算會計1級 60分鐘(15:00~16:00)·電算稅務2級 90分鐘(12:30~14:00) · 理論30分(4選1 15題×2分)＋實務70分(KcLep) · 滿分100分 70分以上合格·無單科門檻 · 2027年第130~135回 每年6次週六舉行 · 財務會計·成本會計·加值型營業稅·所得稅(源泉扣繳·年末結算)·KcLep 12大實務模式 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)＋詳解100(A01~A100) · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "전산회계 1급·전산세무 2급은 한국세무사회 국가공인 시험으로 이론 30점(4지선다 15문항)+실무 70점(케이랩 KcLep) 합산 100점 만점 70점 이상이면 합격(과락 없음) — 도표 304개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Computer Accounting Level 1 and Computer Tax Level 2 are national certified exams by the Korea Association of Tax Administrators: theory 30 points (15 four-choice questions) plus practice 70 points (KcLep) — 70 of 100 to pass, with no per-subject minimum. A 100-screen textbook with 304 figures, 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "電算会計1級・電算税務2級は韓国税務士会の国家公認試験。理論30点(4択15問)＋実務70点(ケイラップ KcLep)の合計100点満点中70点以上で合格(科目別足切りなし) — 図解304点、直前核心60選、実戦模擬100問・詳細解説100を100画面に整理した正統教材。",
+    "cn": "電算會計1級·電算稅務2級為韓國稅務士會國家公認考試：理論30分(4選1 15題)＋實務70分(KcLep)，滿分100分達70分即合格（無單科門檻）— 以圖解304張、考前核心60選、實戰模擬100題＋詳解100整理成100畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 336쪽 (100화면) — 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 재무회계(p5~p18) · PART 2 원가회계(p19~p27) · PART 3 부가가치세(p28~p38) · PART 4 소득세(p39~p49) · PART 5 케이랩(KcLep) 실기(p50~p62)",
+     "PART 6 직전 핵심 60선(C01~C60, p63~p72) · PART 7 실전 모의 100문항(Q01~Q100, p73~p82) · PART 8 상세 해설 100(A01~A100, p83~p87)",
+     "PART 9 부록 A~G(p88~p97: 숫자 50·공식·분개 40·비교 카드 20·빈출 함정 50·시험 직전 10분·16주 체크리스트·키워드 60·서식 항목 60) · 최종 점검(p98) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/tax-acct-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 336 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
+     "PART 1 Financial Accounting (p5–p18) · PART 2 Cost Accounting (p19–p27) · PART 3 VAT (p28–p38) · PART 4 Income Tax (p39–p49) · PART 5 KcLep Practice (p50–p62)",
+     "PART 6 60 Must-Knows (C01–C60, p63–p72) · PART 7 100 Practice Questions (Q01–Q100, p73–p82) · PART 8 100 Rationales (A01–A100, p83–p87)",
+     "PART 9 Appendices A–G (p88–p97: numbers 50·formulas and journal entries 40·comparison cards 20·traps 50·last 10 minutes·16-week checklist·keywords 60·forms 60) · Final Check (p98) · Final Review (p99)",
+     "Web reader — korenart.kr/read/tax-acct-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 336 ページ (100 画面) — 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 全体目次100リンク · 直前核心60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録A〜G",
+     "PART 1 財務会計（p5〜p18）· PART 2 原価会計（p19〜p27）· PART 3 付加価値税（p28〜p38）· PART 4 所得税（p39〜p49）· PART 5 KcLep 実務（p50〜p62）",
+     "PART 6 直前核心60選（C01〜C60, p63〜p72）· PART 7 実戦模擬100問（Q01〜Q100, p73〜p82）· PART 8 詳細解説100（A01〜A100, p83〜p87）",
+     "PART 9 付録A〜G（p88〜p97：数字50・公式・仕訳40・比較カード20・頻出の落とし穴50・直前10分・16週チェックリスト・キーワード60・様式項目60）· 最終点検（p98）· 最終整理（p99）",
+     "ウェブリーダー — korenart.kr/read/tax-acct-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 336 頁 (100 畫面) — 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 完整目錄100連結 · 考前核心60選(C01~C60) · 實戰模擬100題·詳解100 · 附錄A~G",
+     "PART 1 財務會計（p5~p18）· PART 2 成本會計（p19~p27）· PART 3 加值型營業稅（p28~p38）· PART 4 所得稅（p39~p49）· PART 5 KcLep 實務（p50~p62）",
+     "PART 6 考前核心60選（C01~C60, p63~p72）· PART 7 實戰模擬100題（Q01~Q100, p73~p82）· PART 8 詳解100（A01~A100, p83~p87）",
+     "PART 9 附錄A~G（p88~p97：數字50·公式與分錄40·比較卡20·常考陷阱50·考前10分鐘·16週檢核表·關鍵字60·表單項目60）· 最終檢查（p98）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tax-acct-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 336,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 336쪽)",
+    "en": "Web reader, 100 screens (approx. 336 pages)",
+    "jp": "ウェブリーダー100画面（約336ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 336 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "전산회계 1급",
+     "전산세무 2급",
+     "전산세무회계",
+     "한국세무사회",
+     "케이랩",
+     "KcLep",
+     "재무회계",
+     "원가회계",
+     "부가가치세",
+     "소득세",
+     "원천징수",
+     "연말정산",
+     "전산회계 1급 시험",
+     "전산세무 2급 시험"
+    ],
+    "en": [
+     "Computer Accounting Level 1",
+     "Computer Tax Level 2",
+     "KcLep",
+     "Korean tax accounting exam",
+     "전산회계 1급",
+     "전산세무 2급"
+    ],
+    "jp": [
+     "電算会計1級",
+     "電算税務2級",
+     "전산회계 1급",
+     "전산세무 2급",
+     "KcLep"
+    ],
+    "cn": [
+     "電算會計1級",
+     "電算稅務2級",
+     "전산회계 1급",
+     "전산세무 2급",
+     "KcLep"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027 전산회계 1급·전산세무 2급 두 급수의 이론과 케이랩 실기를 100화면에 담고, 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "Both levels of the 2027 Computer Accounting Level 1 and Computer Tax Level 2 exams, theory and KcLep practice, in 100 screens: 304 figures, 72 tables, 99 saved checklists (506 items), 73 calculation cards, 32 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "2027 電算会計1級・電算税務2級の理論とケイラップ実務を100画面に。図解304点、表72点、保存チェックリスト99個（506項目）、計算カード73枚、比較カード32枚、要点カード100枚、直前核心60選、実戦模擬100問・詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 電算會計1級·電算稅務2級兩級的理論與 KcLep 實務收錄於 100 畫面：圖解 304 張、表 72 個、儲存型檢核表 99 個（506 項）、計算卡 73 張、比較卡 32 張、核心卡 100 張、考前核心 60 選、實戰模擬 100 題·詳解 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 전산회계 1급과 전산세무 2급을 한 번에 준비하며 재무회계·원가회계·부가가치세·소득세·케이랩 실기를 한 권으로 정리하고, 직전 핵심 60선·실전 모의 100문항·상세 해설 100으로 마무리 점검을 하려는 수험생.",
+    "en": "Candidates preparing for both the 2027 Computer Accounting Level 1 and Computer Tax Level 2 exams who want financial accounting, cost accounting, VAT, income tax and KcLep practice in one volume, finished with 60 must-knows and 100 practice questions with 100 rationales.",
+    "jp": "2027 電算会計1級と電算税務2級をまとめて準備し、財務会計・原価会計・付加価値税・所得税・KcLep実務を一冊で整理して、直前核心60選・実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "同時準備 2027 年電算會計1級與電算稅務2級，想以一冊整理財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務，並以考前核心60選、實戰模擬100題·詳解100總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "전산회계 1급 2027",
+     "약 336쪽 (100화면)",
+     "도표 304개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Computer Accounting 2027",
+     "Approx. 336 pages (100 screens)",
+     "304 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "電算会計1級 2027",
+     "約 336 ページ (100 画面)",
+     "図解 304 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "電算會計1級 2027",
+     "約 336 頁 (100 畫面)",
+     "圖解 304 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 전산회계 1급·전산세무 2급 완전정복 정식 교재 | 100화면 · 도표 304개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Computer Accounting Level 1 & Computer Tax Level 2 Complete Mastery 100-Screen Textbook (Korean edition)",
+    "jp": "2027 電算会計1級・電算税務2級 完全攻略 100画面 正統教材（韓国語版）| 100画面 · 図解 304点 · 実戦模擬 100問",
+    "cn": "2027 電算會計1級·電算稅務2級 完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 336쪽 (100화면) · 2027 전산회계 1급·전산세무 2급 · 한국세무사회 국가공인 · 전산회계 1급 60분·전산세무 2급 90분 · 이론 30점(4지선다 15문항)+실무 70점(케이랩) · 100점 만점 70점 이상 합격·과락 없음 · 재무회계·원가회계·부가가치세·소득세(원천징수·연말정산)·케이랩 실기 12대 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 부록 A~G · ₩4,900.",
+    "en": "Approx. 336 pages (100 screens) · 2027 Computer Accounting Level 1 & Computer Tax Level 2 · Korea Association of Tax Administrators · L1 60 min, L2 90 min · theory 30 + practice 70 (KcLep) · pass 70/100 · financial accounting·cost accounting·VAT·income tax·KcLep practice · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · Appendices A–G · ₩4,900.",
+    "jp": "約 336 ページ (100 画面) · 2027 電算会計1級・電算税務2級 · 韓国税務士会 国家公認 · 1級 60分・2級 90分 · 理論30点＋実務70点(KcLep) · 70点以上合格 · 財務会計・原価会計・付加価値税・所得税・KcLep実務 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 付録A〜G · ₩4,900.",
+    "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 · 韓國稅務士會 國家公認 · 1級60分鐘·2級90分鐘 · 理論30分＋實務70分(KcLep) · 70分以上合格 · 財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/tax-acct-kr-ko-card.webp",
+    "big_kr": "assets/covers/tax-acct-kr-ko.webp",
+    "en": "assets/covers/tax-acct-kr-ko-card.webp",
+    "big_en": "assets/covers/tax-acct-kr-ko.webp",
+    "jp": "assets/covers/tax-acct-kr-ko-card.webp",
+    "big_jp": "assets/covers/tax-acct-kr-ko.webp",
+    "cn": "assets/covers/tax-acct-kr-ko-card.webp",
+    "big_cn": "assets/covers/tax-acct-kr-ko.webp"
    },
    "previews": {
     "kr": [],
