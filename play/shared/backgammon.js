@@ -1,0 +1,197 @@
+/* GAMEOK v6(pack3) — 백개먼 (12칸 레이스 · 주사위 2개 · AI · 16단계) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP; if (!KP) return;
+  var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
+  var STAGES = [];
+  for (var i = 0; i < 16; i++) STAGES.push({ lv: AI_LV[i] });
+  var N = 12;
+  function newState() { var me = new Array(N).fill(0), ai = new Array(N).fill(0); me[11] = 2; me[10] = 3; ai[0] = 2; ai[1] = 3; return { me: me, ai: ai, offMe: 0, offAi: 0 }; }
+  function clone(s) { return { me: s.me.slice(), ai: s.ai.slice(), offMe: s.offMe, offAi: s.offAi }; }
+  function allHome(s, side) {
+    var arr = side === 'me' ? s.me : s.ai;
+    if (side === 'me') { for (var i = 6; i < N; i++) if (arr[i]) return false; return true; }
+    for (var j = 0; j < 6; j++) if (arr[j]) return false; return true;
+  }
+  function legalMoves(s, side, die) {
+    var arr = side === 'me' ? s.me : s.ai, opp = side === 'me' ? s.ai : s.me;
+    var out = [], home = allHome(s, side);
+    for (var i = 0; i < N; i++) {
+      if (!arr[i]) continue;
+      if (side === 'me') {
+        var t = i - die;
+        if (t >= 0) { if (opp[t] < 2) out.push({ from: i, to: t, die: die }); }
+        else if (home) {
+          if (die === i + 1) out.push({ from: i, to: -1, die: die });
+          else if (die > i + 1) {
+            var higher = false; for (var k = i + 1; k <= 5; k++) if (arr[k]) higher = true;
+            if (!higher) out.push({ from: i, to: -1, die: die });
+          }
+        }
+      } else {
+        var t2 = i + die;
+        if (t2 < N) { if (opp[t2] < 2) out.push({ from: i, to: t2, die: die }); }
+        else if (home) {
+          var need = N - i;
+          if (die === need) out.push({ from: i, to: N, die: die });
+          else if (die > need) {
+            var lower = false; for (var k2 = 6; k2 < i; k2++) if (arr[k2]) lower = true;
+            if (!lower) out.push({ from: i, to: N, die: die });
+          }
+        }
+      }
+    }
+    return out;
+  }
+  function applyMove(s, side, mv) {
+    var n = clone(s);
+    if (side === 'me') {
+      n.me[mv.from]--; if (mv.to < 0) n.offMe++; else n.me[mv.to]++;
+    } else {
+      n.ai[mv.from]--; if (mv.to >= N) n.offAi++; else n.ai[mv.to]++;
+    }
+    return n;
+  }
+  function pipCount(s, side) {
+    var arr = side === 'me' ? s.me : s.ai, sum = 0;
+    for (var i = 0; i < N; i++) if (arr[i]) sum += arr[i] * (side === 'me' ? (i + 1) : (N - i));
+    return sum;
+  }
+  function aiTurn(s, dice, lv, side) {
+    side = side || 'ai';
+    var sc = clone(s), left = dice.slice(), moves = [];
+    var guard = 0;
+    while (left.length && guard++ < 8) {
+      var best = null, bestVal = -1e9;
+      for (var d = 0; d < left.length; d++) {
+        var ms = legalMoves(sc, side, left[d]);
+        for (var m = 0; m < ms.length; m++) {
+          var t = applyMove(sc, side, ms[m]);
+          var val = -pipCount(t, side) * 2 + (side === 'ai' ? t.offAi : t.offMe) * 14;
+          if (lv <= 2) val += Math.random() * 6;
+          else if (lv <= 4) val += Math.random() * 2;
+          if (val > bestVal) { bestVal = val; best = { mv: ms[m], di: d }; }
+        }
+      }
+      if (!best) break;
+      sc = applyMove(sc, side, best.mv); left.splice(best.di, 1); moves.push(best.mv);
+    }
+    return { st: sc, moves: moves };
+  }
+  KP.logic = KP.logic || {};
+  KP.logic.backgammon = { STAGES: STAGES, newState: newState, clone: clone, legalMoves: legalMoves, applyMove: applyMove, pipCount: pipCount, aiTurn: aiTurn, allHome: allHome, N: N };
+
+  KP.register('backgammon', {
+    titleKey: 'g_backgammon', stages: STAGES,
+    render: function (root, ctx) {
+      var cfg = STAGES[ctx.stage], lv = cfg.lv;
+      var rnd = KP.rng(67000 + ctx.stage * 163 + 29);
+      var S = newState();
+      var dice = [], left = [], over = false, busy = false, turn = 'me';
+      var status = KP.h('div', { class: 'statusbar v6status', 'data-bg-status': '1' });
+      var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bg-chip': '1' });
+      var msg = KP.v6.msg();
+      var topRow = KP.h('div', { class: 'v6row', 'data-bg-ai': '1' });
+      var botRow = KP.h('div', { class: 'v6row', 'data-bg-me': '1' });
+      var diceRow = KP.h('div', { class: 'v6row', 'data-bg-dice': '1' });
+      var moveRow = KP.h('div', { class: 'v6row', 'data-bg-moves': '1' });
+      var rollBtn = KP.v6.btn(KP.t('bkg_roll'), 'btn--primary', { 'data-bg-roll': '1' }, function () { roll(); });
+      var doneBtn = KP.v6.btn(KP.t('bkg_done'), 'btn--ghost', { 'data-bg-done': '1' }, function () { endPlayerTurn(); });
+      var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-bkg-hint': '1' }, function () { hintMove(); });
+      var holder = KP.h('div');
+      var wrap = KP.h('div', { class: 'v6wrap' }, [topRow, diceRow, botRow, moveRow, KP.h('div', { class: 'v6row' }, [rollBtn, doneBtn, hintBtn]), msg, holder]);
+      root.appendChild(status); root.appendChild(chip); root.appendChild(wrap);
+      ctx.onCleanup(function () { over = true; });
+
+      function paintPts(row, side) {
+        row.innerHTML = '';
+        var arr = side === 'me' ? S.me : S.ai;
+        var order = [];
+        if (side === 'me') { for (var i = N - 1; i >= 0; i--) order.push(i); }
+        else { for (var j = 0; j < N; j++) order.push(j); }
+        order.forEach(function (i) {
+          var v = arr[i];
+          var b = KP.h('button', { class: 'v6cell' + (v && side === 'ai' ? ' is-dark' : (v ? ' is-done' : '')), type: 'button', 'data-bg-pt': side + i }, [KP.h('b', { text: v ? String(v) : '' }), KP.h('small', { text: side === 'me' ? (i + 1) : (N - i) })]);
+          b.style.width = '26px'; b.style.height = '34px'; b.style.aspectRatio = 'auto'; b.style.fontSize = '13px';
+          if (side === 'me' && v > 0 && turn === 'me' && !busy && !over) {
+            b.addEventListener('click', function () { pickFrom(i); });
+          }
+          row.appendChild(b);
+        });
+      }
+      function paint() {
+        chip.textContent = KP.t('bkg_chip', { me: pipCount(S, 'me') + S.offMe * 0, ai: pipCount(S, 'ai') }) + ' · off ' + S.offMe + ':' + S.offAi;
+        status.textContent = busy ? KP.t('v6_aiTurn') : KP.t('bkg_status', { d: left.join(', ') || '-' });
+        paintPts(topRow, 'ai'); paintPts(botRow, 'me');
+        diceRow.innerHTML = '';
+        dice.forEach(function (d) { var c = KP.h('div', { class: 'v6card', 'data-bg-die': String(d) }, String(d)); c.style.width = '34px'; c.style.height = '34px'; c.style.fontSize = '15px'; diceRow.appendChild(c); });
+        moveRow.innerHTML = '';
+        if (turn === 'me' && !busy && !over && left.length) {
+          var opts = [];
+          left.forEach(function (d, di) {
+            legalMoves(S, 'me', d).forEach(function (mv) { opts.push({ mv: mv, di: di }); });
+          });
+          if (!opts.length) { KP.v6.setMsg(msg, KP.t('bkg_noMove')); }
+          opts.slice(0, 12).forEach(function (o) {
+            var label = o.mv.to < 0 ? (KP.t('bkg_off') || 'OFF') : ((o.mv.from + 1) + '→' + (o.mv.to + 1));
+            moveRow.appendChild(KP.v6.btn(label + ' · ' + o.mv.die, 'v6btn btn--sm', { 'data-bg-mv': o.di + ':' + o.mv.from + ':' + o.mv.to }, function () { doPlayerMove(o.di, o.mv); }));
+          });
+        }
+        rollBtn.disabled = turn !== 'me' || busy || over || left.length > 0;
+        doneBtn.disabled = turn !== 'me' || busy || over || !left.length;
+      }
+      function roll() {
+        if (over || turn !== 'me' || busy || left.length) return;
+        var d1 = 1 + Math.floor(rnd() * 6), d2 = 1 + Math.floor(rnd() * 6);
+        dice = [d1, d2]; left = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
+        KP.v6.sfx('card');
+        var any = left.some(function (d) { return legalMoves(S, 'me', d).length > 0; });
+        KP.v6.setMsg(msg, any ? KP.t('bkg_pick') : KP.t('bkg_noMove'));
+        paint();
+        if (!any) setTimeout(endPlayerTurn, 600);
+      }
+      function pickFrom(i) { /* moves are chosen via option buttons */ }
+      function hintMove() {
+        if (over || turn !== 'me' || busy) return;
+        if (!left.length) {
+          var d1 = 1 + Math.floor(rnd() * 6), d2 = 1 + Math.floor(rnd() * 6);
+          dice = [d1, d2]; left = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
+        }
+        var res = KP.logic.backgammon.aiTurn(S, left.slice(), 8, 'me');
+        S = res.st; left = []; KP.v6.sfx('gogo'); paint();
+        if (S.offMe >= 5) { finish(true); return; }
+        setTimeout(endPlayerTurn, 220);
+      }
+      function doPlayerMove(di, mv) {
+        if (over || turn !== 'me' || busy) return;
+        S = applyMove(S, 'me', mv); left.splice(di, 1); KP.v6.sfx('piece'); paint();
+        if (S.offMe >= 5) { finish(true); return; }
+        if (!left.length) { setTimeout(endPlayerTurn, 350); return; }
+        var any = left.some(function (d) { return legalMoves(S, 'me', d).length > 0; });
+        if (!any) { setTimeout(endPlayerTurn, 450); }
+      }
+      function endPlayerTurn() {
+        if (over || turn !== 'me') return;
+        turn = 'ai'; left = []; busy = true; KP.v6.setMsg(msg, ''); paint();
+        setTimeout(aiTurnFn, 500);
+      }
+      function aiTurnFn() {
+        if (over) return;
+        var d1 = 1 + Math.floor(rnd() * 6), d2 = 1 + Math.floor(rnd() * 6);
+        var ds = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
+        dice = ds;
+        var res = KP.logic.backgammon.aiTurn(S, ds, lv);
+        S = res.st; KP.v6.sfx('piece'); paint();
+        if (S.offAi >= 5) { finish(false); return; }
+        turn = 'me'; busy = false; dice = []; left = []; paint();
+      }
+      function finish(win) {
+        over = true;
+        if (win) { status.textContent = KP.t('bkg_win'); KP.v6.win(holder, ctx, { title: KP.t('bkg_win'), subKey: 'bkg_winSub', vars: { lv: 'AI ' + lv }, speak: KP.t('bkg_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bkg_loseSub' }); }
+        KP.logic.backgammon.live = { win: !!win, offMe: S.offMe, offAi: S.offAi };
+      }
+      paint();
+    }
+  });
+})();

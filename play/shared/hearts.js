@@ -1,0 +1,241 @@
+/* GAMEOK v6(pack3) — 하트 카드 게임 (4인 트릭 · 3 AI · 달 쏘기 · 16단계) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP; if (!KP) return;
+  var GOALS = [20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 45, 45, 50, 55];
+  var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
+  var STAGES = [];
+  for (var i = 0; i < 16; i++) STAGES.push({ goal: GOALS[i], lv: AI_LV[i] });
+  var SUITS = ['♣', '♦', '♠', '♥'], RNAMES = ['', '', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+  function makeDeck(rnd) { var d = []; for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
+  function pts(c) { return c.s === 3 ? 1 : ((c.s === 2 && c.r === 12) ? 13 : 0); }
+  function newState() { return { hands: [[], [], [], []], scores: [0, 0, 0, 0], trick: [], led: -1, leader: 0, turn: 0, heartsBroken: false, phase: 'pass', passed: [], roundPts: [0, 0, 0, 0] }; }
+  function sortHand(h) { var so = [0, 1, 2, 3]; return h.slice().sort(function (a, b) { var d = so.indexOf(a.s) - so.indexOf(b.s); return d ? d : a.r - b.r; }); }
+  function legalCards(st, p) {
+    var h = st.hands[p]; if (!h.length) return [];
+    if (st.trick.length === 0) {
+      if (!st.heartsBroken) {
+        var nonH = h.filter(function (c) { return c.s !== 3; });
+        if (nonH.length) return nonH;
+      }
+      return h.slice();
+    }
+    var led = st.led, follow = h.filter(function (c) { return c.s === led; });
+    return follow.length ? follow : h.slice();
+  }
+  function aiPlay(st, p, lv) {
+    var legal = legalCards(st, p); if (!legal.length) return null;
+    var trick = st.trick;
+    function ptsOf(c) { return pts(c); }
+    var trickPts = 0, qsInTrick = false, maxLed = -1;
+    trick.forEach(function (t) { trickPts += ptsOf(t.c); if (t.c.s === 2 && t.c.r === 12) qsInTrick = true; if (t.c.s === st.led) maxLed = Math.max(maxLed, t.c.r); });
+    var pick = legal[0], bestVal = -1e9;
+    for (var i = 0; i < legal.length; i++) {
+      var c = legal[i], val;
+      var isQS = (c.s === 2 && c.r === 12), isHeart = (c.s === 3);
+      if (trick.length === 0) {
+        // 선(리드): 낮은 일반 카드 우선, 하트·Q스페이드 리드 꺼림
+        val = -c.r * 1.0 - (isHeart ? 8 : 0) - (isQS ? 14 : 0);
+      } else {
+        var wins = (c.s === st.led) && (c.r > maxLed);
+        if (wins) {
+          // 이 트릭을 가져감 → 걸린 벌점 전부 내 몫 (나쁨)
+          val = -(trickPts + ptsOf(c)) * 2.0 - c.r * 0.2;
+        } else {
+          // 남에게 벌점을 넘김 → 좋음
+          val = 0;
+          if (isQS && !wins) val += 16;
+          else if (isHeart) val += 3.5;
+          val -= c.r * 0.45; /* 높은 카드는 아껴요 */
+          if (isQS) val += (c.s === st.led ? 0 : 2);
+        }
+      }
+      if (lv <= 2) val += Math.random() * 14;
+      else if (lv <= 4) val += Math.random() * 7;
+      else if (lv <= 6) val += Math.random() * 3;
+      else val += Math.random() * 0.4;
+      if (val > bestVal) { bestVal = val; pick = c; }
+    }
+    return pick;
+  }
+  function removeCard(hand, card) { for (var i = 0; i < hand.length; i++) if (hand[i].s === card.s && hand[i].r === card.r) { hand.splice(i, 1); return true; } return false; }
+  KP.logic = KP.logic || {};
+  KP.logic.hearts = { STAGES: STAGES, makeDeck: makeDeck, pts: pts, newState: newState, legalCards: legalCards, aiPlay: aiPlay, removeCard: removeCard, sortHand: sortHand };
+
+  KP.register('hearts', {
+    titleKey: 'g_hearts', stages: STAGES,
+    render: function (root, ctx) {
+      var cfg = STAGES[ctx.stage], lv = cfg.lv, goal = cfg.goal;
+      var rnd = KP.rng(69000 + ctx.stage * 173 + 37);
+      var S = newState();
+      var over = false, busy = false, roundNo = 0;
+      var status = KP.h('div', { class: 'statusbar v6status', 'data-ht-status': '1' });
+      var chip = KP.h('div', { class: 'v5chip v6chip', 'data-ht-chip': '1' });
+      var msg = KP.v6.msg();
+      var aiRow = KP.h('div', { class: 'v6row', 'data-ht-ai': '1' });
+      var trickRow = KP.h('div', { class: 'v6hand', 'data-ht-trick': '1' });
+      var meRow = KP.h('div', { class: 'v6hand', 'data-ht-me': '1' });
+      var passBtn = KP.v6.btn(KP.t('ht_passBtn'), 'btn--primary', { 'data-ht-passbtn': '1' }, function () { doPass(); });
+      var holder = KP.h('div');
+      var wrap = KP.h('div', { class: 'v6wrap' }, [aiRow, trickRow, meRow, passBtn, msg]);
+      var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-ht-hint': '1' }, function () {
+        if (over || busy) return;
+        if (S.phase === 'pass') {
+          if (!S.passed.length) { pickAiPass(0).forEach(function (c) { S.passed.push(c); }); paint(); }
+          if (S.passed.length === 3) doPass();
+          return;
+        }
+        if (S.turn === 0 && S.phase === 'play' && S.trick.length < 4 && S.hands[0].length > 0) {
+          var c = aiPlay(S, 0, 8);
+          if (c) { KP.v6.sfx('gogo'); playCard(0, c); }
+        }
+      });
+      root.appendChild(status); root.appendChild(chip); root.appendChild(wrap); root.appendChild(KP.h('div', { class: 'v6row' }, [hintBtn, KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })])); root.appendChild(holder);
+      ctx.onCleanup(function () { over = true; });
+
+      function cardEl(c, opts) {
+        opts = opts || {};
+        var red = c.s === 1 || c.s === 3;
+        var el = KP.h('button', { class: 'v6card' + (red ? ' v6card--red' : '') + (opts.sel ? ' is-sel' : ''), type: 'button', 'data-ht-card': c.s + ':' + c.r, 'data-ht-ix': opts.ix != null ? String(opts.ix) : '' },
+          [KP.h('b', { text: RNAMES[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+        if (opts.onClick) el.addEventListener('click', opts.onClick);
+        if (opts.disabled) el.disabled = true;
+        return el;
+      }
+      function paint() {
+        chip.textContent = KP.t('ht_chip', { h: S.roundPts[0], s: S.scores[0], a: Math.max(S.scores[1], S.scores[2], S.scores[3]) });
+        aiRow.innerHTML = '';
+        for (var p = 1; p <= 3; p++) aiRow.appendChild(KP.h('div', { class: 'v6chip', text: 'P' + (p + 1) + ' · ' + S.scores[p] + ' · 🂠' + S.hands[p].length }));
+        trickRow.innerHTML = '';
+        S.trick.forEach(function (t) { var el = cardEl(t.c, { disabled: true }); el.appendChild(KP.h('small', { text: 'P' + (t.p + 1), style: 'display:block;font-size:9px' })); trickRow.appendChild(el); });
+        meRow.innerHTML = '';
+        var legal = (S.phase === 'play' && S.turn === 0 && !busy) ? legalCards(S, 0) : [];
+        var hand = sortHand(S.hands[0]);
+        hand.forEach(function (c, ix) {
+          var isSel = S.phase === 'pass' && S.passed.some(function (x) { return x.s === c.s && x.r === c.r; });
+          var canClick = (S.phase === 'pass' && !busy) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
+          var el = cardEl(c, { ix: ix, sel: isSel, disabled: !canClick, onClick: function () { clickCard(c); } });
+          meRow.appendChild(el);
+        });
+        if (S.phase === 'pass') {
+          status.textContent = KP.t('ht_pass');
+          passBtn.style.display = ''; passBtn.disabled = S.passed.length !== 3 || busy;
+          passBtn.textContent = KP.t('ht_passBtn') + ' (' + S.passed.length + '/3)';
+        } else {
+          passBtn.style.display = 'none';
+          status.textContent = busy ? KP.t('v6_aiTurn') : (S.turn === 0 ? KP.t('ht_status') : KP.t('v6_aiTurn'));
+        }
+      }
+      function newRound() {
+        if (over) return;
+        roundNo++;
+        var deck = makeDeck(KP.rng(69000 + ctx.stage * 173 + roundNo * 41 + 5));
+        for (var p = 0; p < 4; p++) S.hands[p] = sortHand(deck.slice(p * 13, p * 13 + 13));
+        S.trick = []; S.led = -1; S.heartsBroken = false; S.roundPts = [0, 0, 0, 0]; S.phase = 'pass'; S.passed = [];
+        S.leader = rnd() < 0.25 ? 0 : 1 + Math.floor(rnd() * 3);
+        S.turn = S.leader; busy = false;
+        KP.v6.setMsg(msg, '');
+        paint();
+      }
+      function clickCard(c) {
+        if (over || busy) return;
+        if (S.phase === 'pass') {
+          var at = -1;
+          S.passed.forEach(function (x, i) { if (x.s === c.s && x.r === c.r) at = i; });
+          if (at >= 0) S.passed.splice(at, 1);
+          else if (S.passed.length < 3) S.passed.push(c);
+          KP.v6.sfx('card'); paint(); return;
+        }
+        if (S.phase === 'play' && S.turn === 0) {
+          var legal = legalCards(S, 0);
+          if (!legal.some(function (x) { return x.s === c.s && x.r === c.r; })) {
+            KP.v6.setMsg(msg, S.trick.length === 0 && !S.heartsBroken ? KP.t('ht_cantLead') : KP.t('ht_follow'), true); return;
+          }
+          playCard(0, c); return;
+        }
+      }
+      function doPass() {
+        if (S.passed.length !== 3 || busy) return;
+        // pass to next player (0→1→2→3→0)
+        var passing = S.hands.map(function (h) { return h.slice(); });
+        for (var p = 0; p < 4; p++) {
+          var give = p === 0 ? S.passed.slice() : pickAiPass(p);
+          give.forEach(function (c) { removeCard(passing[p], c); passing[(p + 1) % 4].push(c); });
+        }
+        for (var q = 0; q < 4; q++) S.hands[q] = sortHand(passing[q]);
+        S.passed = []; S.phase = 'play'; KP.v6.sfx('card');
+        // leader: holder of 2♣ starts
+        var starter = 0;
+        for (var z = 0; z < 4; z++) if (S.hands[z].some(function (c) { return c.s === 0 && c.r === 2; })) starter = z;
+        S.leader = starter; S.turn = starter; paint();
+        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 160); }
+      }
+      function pickAiPass(p) {
+        var h = S.hands[p].slice().sort(function (a, b) { return (b.r + (b.s === 3 ? 30 : 0) + ((b.s === 2 && b.r === 12) ? 60 : 0)) - (a.r + (a.s === 3 ? 30 : 0) + ((a.s === 2 && a.r === 12) ? 60 : 0)); });
+        return h.slice(0, 3);
+      }
+      function playCard(p, c) {
+        if (over || S.trick.length >= 4) return;
+        removeCard(S.hands[p], c); S.trick.push({ p: p, c: c });
+        if (S.trick.length === 1) S.led = c.s;
+        if (c.s === 3) S.heartsBroken = true;
+        KP.v6.sfx('card');
+        paint();
+        if (S.trick.length === 4) { busy = true; paint(); setTimeout(resolveTrick, 200); return; }
+        S.turn = (p + 1) % 4;
+        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 120); }
+        else { busy = false; paint(); }
+      }
+      function aiStep() {
+        if (over) return;
+        if (S.turn === 0) { busy = false; paint(); return; }
+        var c = aiPlay(S, S.turn, lv);
+        if (!c) { S.turn = (S.turn + 1) % 4; setTimeout(aiStep, 250); return; }
+        playCard(S.turn, c);
+      }
+      function resolveTrick() {
+        var win = 0, best = -1;
+        S.trick.forEach(function (t) { if (t.c.s === S.led && t.c.r > best) { best = t.c.r; win = t.p; } });
+        var gained = 0; S.trick.forEach(function (t) { gained += pts(t.c); });
+        S.roundPts[win] += gained;
+        if (S.trick.some(function (t) { return pts(t.c) > 0; })) KP.v6.setMsg(msg, '+ ' + (win + 1) + 'P');
+        S.trick = []; S.led = -1; S.leader = win; S.turn = win;
+        paint();
+        if (S.hands[0].length === 0 && S.hands[1].length === 0) { setTimeout(endRound, 250); return; }
+        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 120); }
+        else { busy = false; paint(); }
+      }
+      function endRound() {
+        // shoot the moon
+        var shooter = -1;
+        for (var p = 0; p < 4; p++) if (S.roundPts[p] === 26) shooter = p;
+        if (shooter >= 0) {
+          for (var q = 0; q < 4; q++) S.scores[q] += (q === shooter ? 0 : 26);
+          if (shooter === 0) KP.v6.setMsg(msg, KP.t('ht_moon'));
+        } else {
+          for (var k = 0; k < 4; k++) S.scores[k] += S.roundPts[k];
+        }
+        paint();
+        var maxScore = Math.max.apply(null, S.scores);
+        if (maxScore >= goal) { finish(); return; }
+        setTimeout(newRound, 320);
+      }
+      function finish() {
+        over = true;
+        var mine = S.scores[0];
+        var others = S.scores.slice(1);
+        /* 꼴찌(점수가 가장 많은 사람)만 탈락 — 4인 중 최하점이 아니면 성공 */
+        var win = mine <= Math.max.apply(null, others);
+        if (win) {
+          status.textContent = KP.t('ht_win');
+          KP.v6.win(holder, ctx, { title: KP.t('ht_win'), subKey: 'ht_winSub', vars: { me: mine, ai: Math.max.apply(null, others) }, speak: KP.t('ht_win') });
+        } else {
+          status.textContent = KP.t('v6_loseTitle');
+          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'ht_loseSub', vars: { me: mine, ai: Math.max.apply(null, others) } });
+        }
+        KP.logic.hearts.live = { scores: S.scores.slice(), win: win };
+      }
+      newRound();
+    }
+  });
+})();

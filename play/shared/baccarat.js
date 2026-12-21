@@ -1,0 +1,98 @@
+/* GAMEOK v6(pack3) — 바카라 점수 승부 (플레이어·뱅커 선택 · 순수 점수제 · 16단계) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP; if (!KP) return;
+  var ROUNDS = [4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7];
+  var STAGES = [];
+  for (var i = 0; i < 16; i++) STAGES.push({ rounds: ROUNDS[i], lv: 1 + Math.floor(i / 2) });
+  function makeShoe(rnd) { var d = []; for (var k = 0; k < 8; k++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
+  function val(c) { return c.r >= 10 ? 0 : c.r; }
+  function total(cards) { var t = 0; cards.forEach(function (c) { t += val(c); }); return t % 10; }
+  KP.logic = KP.logic || {};
+  KP.logic.baccarat = { STAGES: STAGES, makeShoe: makeShoe, val: val, total: total };
+
+  KP.register('baccarat', {
+    titleKey: 'g_baccarat', stages: STAGES,
+    render: function (root, ctx) {
+      var cfg = STAGES[ctx.stage];
+      var salt = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+      var rnd = KP.rng(salt + ctx.stage * 149 + 17);
+      var shoe = makeShoe(rnd), si = 0;
+      var round = 0, me = 0, ai = 0, over = false, pick = null, phase = 'pick';
+      var pCards = [], bCards = [];
+      var status = KP.h('div', { class: 'statusbar v6status', 'data-bc-status': '1', text: KP.t('bc_status') });
+      var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bc-chip': '1' });
+      var table = KP.h('div', { class: 'v6wrap' });
+      var pRow = KP.h('div', { class: 'v6hand', 'data-bc-player': '1' });
+      var bRow = KP.h('div', { class: 'v6hand', 'data-bc-banker': '1' });
+      var msg = KP.v6.msg();
+      var btnRow = KP.h('div', { class: 'v6row' });
+      var pBtn = KP.v6.btn(KP.t('bc_player'), 'btn--blue', { 'data-bc-pick': 'player' }, function () { choose('player'); });
+      var bBtn = KP.v6.btn(KP.t('bc_banker'), 'btn--red', { 'data-bc-pick': 'banker' }, function () { choose('banker'); });
+      var tBtn = KP.v6.btn(KP.t('bc_tie'), 'btn--ghost', { 'data-bc-pick': 'tie' }, function () { choose('tie'); });
+      btnRow.appendChild(pBtn); btnRow.appendChild(bBtn); btnRow.appendChild(tBtn);
+      var holder = KP.h('div');
+      table.appendChild(KP.h('div', { class: 'v6status', text: KP.t('bc_player') })); table.appendChild(pRow);
+      table.appendChild(KP.h('div', { class: 'v6status', text: KP.t('bc_banker') })); table.appendChild(bRow);
+      table.appendChild(btnRow); table.appendChild(msg);
+      root.appendChild(status); root.appendChild(chip); root.appendChild(table); root.appendChild(holder);
+      ctx.onCleanup(function () { over = true; });
+
+      var SUITS = ['♠', '♥', '♦', '♣'], RN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+      function draw() { if (si >= shoe.length) { shoe = makeShoe(rnd); si = 0; } return shoe[si++]; }
+      function cardEl(c, hidden) {
+        if (hidden) return KP.h('div', { class: 'v6card v6card--back', 'data-bc-card': 'back' }, '?');
+        var red = c.s === 1 || c.s === 2;
+        return KP.h('div', { class: 'v6card' + (red ? ' v6card--red' : ''), 'data-bc-card': String(val(c)) }, [KP.h('b', { text: RN[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+      }
+      function paint() {
+        chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
+        pRow.innerHTML = ''; bRow.innerHTML = '';
+        pCards.forEach(function (c) { pRow.appendChild(cardEl(c, phase === 'pick')); });
+        bCards.forEach(function (c) { bRow.appendChild(cardEl(c, phase === 'pick')); });
+        pBtn.disabled = bBtn.disabled = tBtn.disabled = phase !== 'pick';
+      }
+      function nextRound() {
+        if (over) return;
+        pCards = [draw(), draw()]; bCards = [draw(), draw()];
+        pick = null; phase = 'pick';
+        KP.v6.setMsg(msg, KP.t('bc_status'));
+        paint();
+      }
+      function choose(side) {
+        if (phase !== 'pick' || over) return;
+        pick = side; phase = 'deal'; paint();
+        KP.v6.sfx('card');
+        var pt = total(pCards), bt = total(bCards);
+        // 간이 바카라 3번째 카드 규칙
+        if (pt < 8 && bt < 8) {
+          if (pt <= 5) { pCards.push(draw()); pt = total(pCards); }
+          if (bt <= 4 || (bt === 5 && pt >= 4) || (bt === 6 && pt >= 6)) { if (bt <= 5) { bCards.push(draw()); bt = total(bCards); } }
+        }
+        paint();
+        var winner = pt > bt ? 'player' : (bt > pt ? 'banker' : 'tie');
+        var gain = winner === 'tie' ? (pick === 'tie' ? 3 : -1) : (pick === winner ? 1 : -1);
+        if (gain > 0) { me += gain; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — +' + gain); }
+        else if (gain < 0) { ai += 1; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_aiWin'), true); }
+        else { KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_draw')); }
+        chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
+        round++;
+        var needMore = round < cfg.rounds || (me === ai && round >= cfg.rounds);
+        if (!needMore) { setTimeout(finish, 850); return; }
+        setTimeout(nextRound, 950);
+      }
+      function finish() {
+        over = true;
+        if (me > ai) {
+          status.textContent = KP.t('bc_win');
+          KP.v6.win(holder, ctx, { title: KP.t('bc_win'), subKey: 'bc_winSub', vars: { me: me, ai: ai }, speak: KP.t('bc_win') });
+        } else {
+          status.textContent = KP.t('v6_loseTitle');
+          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bc_loseSub', vars: { me: me, ai: ai } });
+        }
+        KP.logic.baccarat.live = { me: me, ai: ai };
+      }
+      nextRound();
+    }
+  });
+})();

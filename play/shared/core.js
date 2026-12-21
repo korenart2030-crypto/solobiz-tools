@@ -1070,6 +1070,86 @@
     try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
   }
 
+  /* ---------- 100종 허브 탐색: 카테고리·검색·정렬 (모바일 한눈에) ---------- */
+  var hubInited = false;
+  function initHubTools() {
+    if (hubInited) return;
+    var tools = document.getElementById('hub-tools'); if (!tools) return;
+    hubInited = true;
+    var gGrid = document.getElementById('hub-games-grid'), qGrid = document.getElementById('hub-quiz-grid');
+    var quizSec = document.getElementById('sec-quiz');
+    var search = document.getElementById('hub-search'), clear = document.getElementById('hub-search-clear');
+    var sortBtn = document.getElementById('hub-sort'), countEl = document.getElementById('hub-count'), empty = document.getElementById('hub-empty');
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-hub-cat]'));
+    var state = { cat: 'all', q: '', sort: 'pop' };
+    function allCards() { return Array.prototype.slice.call(document.querySelectorAll('#hub-games-grid .gcard, #hub-quiz-grid .gcard')); }
+    allCards().forEach(function (c, i) { c.setAttribute('data-pop', String(i)); });
+    function counts() {
+      var n = { all: 0, quiz: 0 };
+      allCards().forEach(function (c) { var cat = c.getAttribute('data-cat') || ''; if (cat === 'quiz') n.quiz++; else { n.all++; n[cat] = (n[cat] || 0) + 1; } });
+      return n;
+    }
+    function paintCounts() {
+      var n = counts();
+      var els = document.querySelectorAll('[data-cat-n]');
+      for (var i = 0; i < els.length; i++) { var k = els[i].getAttribute('data-cat-n'); els[i].textContent = String(k === 'all' ? (n.all + (n.quiz ? 1 : 0)) : (n[k] || 0)); }
+    }
+    function sortGrid(grid) {
+      if (!grid) return;
+      var ch = Array.prototype.slice.call(grid.children);
+      ch.sort(function (a, b) {
+        if (state.sort === 'name') {
+          var ta = (a.querySelector('.gcard__title') || a).textContent, tb = (b.querySelector('.gcard__title') || b).textContent;
+          try { return ta.localeCompare(tb, KP.lang); } catch (e) { return ta < tb ? -1 : 1; }
+        }
+        return (+a.getAttribute('data-pop') || 0) - (+b.getAttribute('data-pop') || 0);
+      });
+      ch.forEach(function (c) { grid.appendChild(c); });
+    }
+    function apply() {
+      var q = state.q.trim().toLowerCase();
+      sortGrid(gGrid); sortGrid(qGrid);
+      var list = allCards();
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i], cat = c.getAttribute('data-cat') || '';
+        var okCat = state.cat === 'all' || (state.cat === 'quiz' ? cat === 'quiz' : cat === state.cat);
+        var hay = (c.textContent || '').toLowerCase();
+        var okQ = !q || hay.indexOf(q) >= 0;
+        var show = okCat && okQ;
+        c.hidden = !show;
+      }
+      var qVis = false, qs = qGrid ? qGrid.querySelectorAll('.gcard') : [];
+      for (var j = 0; j < qs.length; j++) if (!qs[j].hidden) { qVis = true; break; }
+      if (quizSec) quizSec.hidden = !qVis;
+      var shown;
+      if (state.cat === 'quiz') { shown = 0; for (var k = 0; k < qs.length; k++) if (!qs[k].hidden) shown++; }
+      else {
+        shown = gGrid ? gGrid.querySelectorAll('.gcard:not([hidden])').length : 0;
+        var b = document.querySelector('#hub-quiz-grid .gcard[data-quiz="brain"]');
+        if (b && !b.hidden && state.cat === 'all') shown++;
+      }
+      if (countEl) countEl.textContent = KP.t('hubCount', { n: shown });
+      if (empty) empty.hidden = shown > 0 || (state.cat === 'all' && qVis);
+      if (clear) clear.hidden = !state.q;
+    }
+    catBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.cat = b.getAttribute('data-hub-cat') || 'all';
+        catBtns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        apply();
+      });
+    });
+    if (search) search.addEventListener('input', function () { state.q = search.value || ''; apply(); });
+    if (clear) clear.addEventListener('click', function () { if (search) { search.value = ''; state.q = ''; apply(); try { search.focus(); } catch (e) {} } });
+    if (sortBtn) sortBtn.addEventListener('click', function () {
+      state.sort = state.sort === 'pop' ? 'name' : 'pop';
+      sortBtn.setAttribute('data-hub-sort', state.sort);
+      sortBtn.textContent = KP.t(state.sort === 'pop' ? 'hubSortPop' : 'hubSortName');
+      apply();
+    });
+    paintCounts(); apply();
+  }
+
   /* ---------- 부트 ---------- */
   KP.boot = function () {
     try {
@@ -1113,6 +1193,7 @@
         if (KP.cur && KP.cur.def) { KP.renderAd(document.getElementById('gv-ad')); KP.nextAff(); KP.renderGame(); }
       };
     }
+    try { initHubTools(); } catch (e) {}
     try { if (window.KP.duel && KP.duel.boot) KP.duel.boot(); } catch (e) {}
     try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
     try { if (KP.nyang) KP.nyang.refresh(); } catch (e) {}

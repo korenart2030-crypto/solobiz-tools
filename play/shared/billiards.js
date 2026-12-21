@@ -1,0 +1,116 @@
+/* GAMEOK v6(pack3) — 당구 8볼 AI (각도·파워 샷 · AI 대결 · 16단계) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP; if (!KP) return;
+  var BALLS = [3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7];
+  var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
+  var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ k: BALLS[i], lv: AI_LV[i] });
+  var W = 1.0, H = 0.5, R = 0.032;
+  function shotPath(cx, cy, ang, balls) {
+    var dx = Math.cos(ang), dy = Math.sin(ang);
+    for (var step = 0; step < 400; step++) {
+      cx += dx * 0.01; cy += dy * 0.01;
+      if (cx < R) { cx = R; dx = -dx; } if (cx > W - R) { cx = W - R; dx = -dx; }
+      if (cy < R) { cy = R; dy = -dy; } if (cy > H - R) { cy = H - R; dy = -dy; }
+      for (var i = 0; i < balls.length; i++) {
+        var b = balls[i]; if (b.dead) continue;
+        var ddx = b.x - cx, ddy = b.y - cy;
+        if (ddx * ddx + ddy * ddy < (2 * R) * (2 * R)) return { hit: i, x: cx, y: cy };
+      }
+    }
+    return { hit: -1, x: cx, y: cy };
+  }
+  function aiPotChance(lv) { return Math.min(0.85, 0.32 + lv * 0.06); }
+  KP.logic = KP.logic || {};
+  KP.logic.billiards = { STAGES: STAGES, shotPath: shotPath, aiPotChance: aiPotChance, R: R, W: W, H: H };
+
+  KP.register('billiards', {
+    titleKey: 'g_billiards', stages: STAGES,
+    render: function (root, ctx) {
+      var cfg = STAGES[ctx.stage], lv = cfg.lv, k = cfg.k;
+      var rnd = KP.rng(((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) + ctx.stage * 239 + 83);
+      var balls = [];
+      for (var b = 0; b < k; b++) {
+        var x, y, ok, guard = 0;
+        do {
+          x = 0.45 + rnd() * 0.48; y = 0.1 + rnd() * 0.3; ok = true;
+          if (Math.hypot(x - 0.25, y - 0.25) < 0.14) ok = false;
+          for (var q = 0; q < balls.length; q++) if (Math.hypot(x - balls[q].x, y - balls[q].y) < 0.11) ok = false;
+        } while (!ok && guard++ < 300);
+        balls.push({ x: x, y: y, dead: false, color: ['#F1C40F', '#2471A3', '#C0392B', '#7D3C98', '#CA6F1E', '#1E8449', '#566573'][b % 7] });
+      }
+      var me = 0, ai = 0, ang = 0, power = 2, over = false, busy = false, lastPath = null;
+      var status = KP.h('div', { class: 'statusbar v6status', 'data-bil-status': '1', text: KP.t('bil_prompt') });
+      var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bil-chip': '1' });
+      var msg = KP.v6.msg();
+      var svg = KP.h('div', { 'data-bil-table': '1' });
+      svg.style.cssText = 'width:min(94vw,440px);aspect-ratio:2/1;background:#0E7C66;border-radius:16px;border:6px solid #5D4037;box-sizing:border-box;position:relative;overflow:hidden';
+      var angRow = KP.h('div', { class: 'v6row', 'data-bil-angs': '1' });
+      angRow.appendChild(KP.v6.btn('↺ 15°', 'btn--ghost', { 'data-bil-ang': '-15' }, function () { ang = (ang + 15) % 360; KP.v6.sfx('click'); paint(); }));
+      angRow.appendChild(KP.v6.btn('↺ 5°', 'btn--ghost', { 'data-bil-ang': '-5' }, function () { ang = (ang + 5) % 360; KP.v6.sfx('click'); paint(); }));
+      angRow.appendChild(KP.v6.btn('↻ 5°', 'btn--ghost', { 'data-bil-ang': '5' }, function () { ang = (ang + 5) % 360; KP.v6.sfx('click'); paint(); }));
+      angRow.appendChild(KP.v6.btn('↻ 15°', 'btn--ghost', { 'data-bil-ang': '15' }, function () { ang = (ang + 15) % 360; KP.v6.sfx('click'); paint(); }));
+      var powRow = KP.h('div', { class: 'v6row', 'data-bil-pows': '1' });
+      [1, 2, 3].forEach(function (p) { powRow.appendChild(KP.v6.btn(KP.t('bil_power') + ' ' + p, 'btn--ghost', { 'data-bil-power': String(p) }, function () { power = p; KP.v6.sfx('click'); paint(); })); });
+      var shootBtn = KP.v6.btn(KP.t('bil_shoot'), 'btn--primary', { 'data-bil-shoot': '1' }, shoot);
+      var holder = KP.h('div');
+      root.appendChild(status); root.appendChild(chip); root.appendChild(svg); root.appendChild(angRow); root.appendChild(powRow);
+      root.appendChild(KP.h('div', { class: 'v6row' }, [shootBtn, KP.v6.btn(KP.t('bil_hint'), 'btn--gold', { 'data-bil-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
+      root.appendChild(msg); root.appendChild(holder);
+      ctx.onCleanup(function () { over = true; });
+
+      function paint() {
+        var alive = balls.filter(function (x) { return !x.dead; }).length;
+        chip.textContent = KP.t('bil_chip', { me: me, ai: ai, k: k });
+        var esc = '';
+        // cue ball at 0.25,0.25 + aim arrow
+        var cx = 25, cy = 25;
+        esc += '<svg viewBox="0 0 100 50" style="position:absolute;inset:0;width:100%;height:100%">';
+        if (lastPath) esc += '<line x1="' + (lastPath.x0 * 100) + '" y1="' + (lastPath.y0 * 50) + '" x2="' + (lastPath.x1 * 100) + '" y2="' + (lastPath.y1 * 50) + '" stroke="#FFE29A" stroke-width="0.8" stroke-dasharray="2 1.5"/>';
+        var dx = Math.cos(ang * Math.PI / 180) * 0.16, dy = Math.sin(ang * Math.PI / 180) * 0.16;
+        esc += '<line x1="25" y1="25" x2="' + (25 + dx * 100) + '" y2="' + (25 + dy * 100) + '" stroke="#FFF9E9" stroke-width="1.2" stroke-linecap="round"/>';
+        esc += '<circle cx="25" cy="25" r="3.2" fill="#FFF9E9" stroke="#123329" stroke-width="0.4"/>';
+        balls.forEach(function (b) { if (!b.dead) esc += '<circle data-bil-ball cx="' + (b.x * 100) + '" cy="' + (b.y * 50) + '" r="3.2" fill="' + b.color + '" stroke="#FFF9E9" stroke-width="0.5"/>'; });
+        esc += '</svg>';
+        svg.innerHTML = esc;
+        var ab = angRow.children, pb = powRow.children;
+        for (var i = 0; i < 3; i++) pb[i].className = 'btn ' + ((i + 1) === power ? 'btn--primary' : 'btn--ghost');
+        shootBtn.disabled = busy || over;
+        KP.logic.billiards.live = { me: me, ai: ai, k: k, ang: ang, power: power, alive: alive, over: over };
+      }
+      function shoot() {
+        if (over || busy) return;
+        var res = shotPath(0.25, 0.25, ang * Math.PI / 180, balls);
+        // 파워가 셀수록 정확도 보정 없음(단순)
+        lastPath = { x0: 0.25, y0: 0.25, x1: res.x, y1: res.y };
+        if (res.hit >= 0) {
+          balls[res.hit].dead = true; me++; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bil_pot'));
+        } else { KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('bil_miss'), true); }
+        paint();
+        if (me >= k) { finish(true); return; }
+        busy = true; paint();
+        setTimeout(function () {
+          if (over) return;
+          if (rnd() < aiPotChance(lv)) {
+            var alive = []; for (var i = 0; i < balls.length; i++) if (!balls[i].dead) alive.push(i);
+            if (alive.length) { balls[alive[Math.floor(rnd() * alive.length)]].dead = true; ai++; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bil_aiPot'), true); }
+          } else { KP.v6.setMsg(msg, KP.t('bil_aiMiss')); }
+          busy = false; paint();
+          if (ai >= k) finish(false);
+        }, 620);
+      }
+      function hint() {
+        if (over || busy) return;
+        for (var i = 0; i < balls.length; i++) if (!balls[i].dead) { balls[i].dead = true; break; }
+        me++; KP.v6.sfx('gogo'); KP.v6.setMsg(msg, KP.t('bil_pot')); paint();
+        if (me >= k) finish(true);
+      }
+      function finish(win) {
+        over = true;
+        if (win) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { me: me, ai: ai }, speak: KP.t('bil_win') }); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bil_loseSub', vars: { me: me, ai: ai } }); }
+      }
+      paint();
+    }
+  });
+})();
