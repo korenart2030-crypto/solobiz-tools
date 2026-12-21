@@ -136,7 +136,9 @@
     '[data-big-bar]', '.roombar__note', '.nyangline', '.nyangbadge',
     '[data-pwa-reward]', '[data-ticket-grant]', '[data-ticket-flash]',
     '.ticketpwa', '.ticketchip', '.ticketbox', '.roommodal__vip', '.vipstrip', '.bookcta',
-    '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]'
+    '[data-duel-start]', '[data-duel-bar]', '.duelwait', '[data-duel-join]',
+    /* 🔮 사주·운세 진입점 — 운세 페이지의 외부 상담·스토어 링크가 Play 앱 모드에 노출되지 않게 숨김 */
+    '#hub-cat-fortune', '.fortune-slim', '[data-fortune-entry]'
   ];
   BLOCK_IDS.forEach(function (id) {
     HIDE_SEL.push('.gcard[data-game="' + id + '"]');
@@ -192,12 +194,13 @@
       for (var b = 0; b < bl.length; b++) { if (bl[b].parentNode) bl[b].parentNode.removeChild(bl[b]); }
 
       /* ② 외부 결제·구독·설치·열람권 요소 제거 */
-      var rem = ['hub-library', 'tktbtn', 'gv-library', 'gv-tickets', 'pwa-install-btn', 'kp-vip-banner', 'hub-reviews', 'gv-reviews'];
+      var rem = ['hub-library', 'tktbtn', 'gv-library', 'gv-tickets', 'pwa-install-btn', 'kp-vip-banner', 'hub-reviews', 'gv-reviews', 'hub-cat-fortune'];
       for (var i = 0; i < rem.length; i++) {
         var el = document.getElementById(rem[i]);
         if (el && el.parentNode) el.parentNode.removeChild(el);
       }
       var sel = [
+        '.fortune-slim', '[data-fortune-entry]',
         '.freemap__card--book', '.adfree', '.affslot', '.gd-link--lib', '.gd-tickets', '.gd-gcard--duel', '.gd-gcard--big',
         '.sf-adfree', '.sf-credit', '.sf-links a[href*="korenart.kr/store"]',
         '[data-vip-sub]', '[data-vip-badge]', '[data-vip-link]', '[data-hub-big]',

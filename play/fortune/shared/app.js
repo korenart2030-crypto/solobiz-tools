@@ -1,0 +1,684 @@
+/* =====================================================================
+   FortuneApp — 입력 폼 · 리포트 렌더링 · 동의(선택) 처리
+   - 동의 미체크: 아무것도 저장/전송하지 않음 (브라우저 계산만)
+   - 동의 체크: 이메일과 생년월일시를 Worker API로 전송 (apiUrl 설정 시)
+   ===================================================================== */
+(function (g) {
+  'use strict';
+  var E = g.FortuneEngine, B = g.FortuneBuilder, Dg = g.FortuneDiagrams;
+  var doc = document;
+  var LANG = (doc.documentElement.getAttribute('lang') || 'ko').slice(0, 2);
+  if (LANG === 'zh') LANG = 'zh';
+  var T = B.T(LANG);
+  var CFG = g.FORTUNE_CONFIG || {};
+  var state = { interests: [], report: null, consentState: 'none', counselorOffset: 0 };
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+
+  /* ---------- 폼 초기화 ---------- */
+  function addOpt(sel, val, text) { var o = doc.createElement('option'); o.value = String(val); o.textContent = text; sel.appendChild(o); }
+  function initForm() {
+    var ySel = $('#birth-year'), mSel = $('#birth-month'), dSel = $('#birth-day');
+    for (var y = 1919; y <= 2026; y++) addOpt(ySel, y, y + (LANG === 'ko' ? '년' : LANG === 'ja' || LANG === 'zh' ? '年' : ''));
+    ySel.value = '1980';
+    for (var m = 1; m <= 12; m++) addOpt(mSel, m, m + (LANG === 'ko' ? '월' : LANG === 'ja' || LANG === 'zh' ? '月' : ''));
+    /* 시간대 옵션 */
+    var tzSel = $('#birth-tz');
+    T.labels.tzOffsets.forEach(function (off, i) {
+      var o = el('option', '', esc(T.labels.tzNames[i])); o.value = String(off); tzSel.appendChild(o);
+    });
+    tzSel.value = '9';
+    /* 시진 빠른 선택 (드롭다운 — 기본 화면 접힘 안) */
+    var sijSel = $('#sijin-select');
+    if (sijSel) {
+      addOpt(sijSel, '', T.ui.sijinSelect || '—');
+      var quick = [30, 90, 210, 330, 450, 570, 690, 810, 930, 1050, 1170, 1290];
+      T.labels.sijinShort.forEach(function (s, i) {
+        addOpt(sijSel, String(i), T.labels.sijinNames[i] + ' ' + T.labels.hourRanges[i]);
+      });
+      sijSel.addEventListener('change', function () {
+        if (sijSel.value === '') return;
+        var idx = parseInt(sijSel.value, 10); if (isNaN(idx)) return;
+        var mins = quick[idx], hh = Math.floor(mins / 60) % 24, mm = mins % 60;
+        $('#birth-time').value = pad2(hh) + ':' + pad2(mm);
+        updateTimeLabel();
+      });
+    }
+    /* 관심 영역 칩 */
+    var chipBox = $('#interest-chips');
+    E.DOMAINS.forEach(function (d) {
+      var b = el('button', 'ichip', '<span class="ichip__ico" aria-hidden="true">' + T.domains[d].icon + '</span><span>' + esc(T.domains[d].short) + '</span><b class="ichip__ord" hidden></b>');
+      b.type = 'button'; b.setAttribute('data-interest', d); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var i = state.interests.indexOf(d);
+        if (i >= 0) state.interests.splice(i, 1);
+        else { if (state.interests.length >= 3) state.interests.shift(); state.interests.push(d); }
+        syncInterestChips();
+      });
+      chipBox.appendChild(b);
+    });
+    /* 달력·윤달 */
+    $$('input[name="cal"]').forEach(function (r) { r.addEventListener('change', function () { syncDaySelect(); syncLeap(); }); });
+    $('#birth-year').addEventListener('change', function () { syncDaySelect(); syncLeap(); });
+    $('#birth-month').addEventListener('change', function () { syncDaySelect(); syncLeap(); });
+    $('#birth-leap').addEventListener('change', function () { syncDaySelect(); });
+    /* 시간 모드 */
+    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); }); });
+    $('#birth-time').addEventListener('input', updateTimeLabel);
+    /* 제출 */
+    $('#fortune-form').addEventListener('submit', onSubmit);
+    var br = $('#btn-reset');
+    if (br) br.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeMode('known'); });
+    syncDaySelect(); syncLeap(); syncTimeMode();
+  }
+  function calMode() { var r = $('input[name="cal"]:checked'); return r ? r.value : 'solar'; }
+  function timeMode() { var r = $('input[name="tmode"]:checked'); return r ? r.value : 'unknown'; }
+  function setTimeMode(v) {
+    var r = $('input[name="tmode"][value="' + v + '"]'); if (r) { r.checked = true; syncTimeMode(); }
+  }
+  function syncTimeMode() {
+    var known = timeMode() === 'known';
+    $('#time-wrap').hidden = !known;
+    if (known && !$('#birth-time').value) $('#birth-time').value = '09:30';
+    updateTimeLabel();
+  }
+  function updateTimeLabel() {
+    var v = $('#birth-time').value, out = $('#time-label');
+    if (!v) { out.textContent = ''; return; }
+    var hh = parseInt(v.slice(0, 2), 10); if (isNaN(hh)) { out.textContent = ''; return; }
+    var b = Math.floor(((hh + 1) % 24) / 2);
+    out.textContent = T.labels.sijinNames[b] + ' · ' + T.labels.hourRanges[b];
+  }
+  function syncLeap() {
+    var lunar = calMode() === 'lunar';
+    $('#leap-wrap').hidden = !lunar;
+    if (!lunar) { $('#birth-leap').checked = false; return; }
+    var y = parseInt($('#birth-year').value, 10), m = parseInt($('#birth-month').value, 10);
+    var lp = E.lunarLeapMonth(y);
+    var ok = (lp === m);
+    $('#birth-leap').disabled = !ok;
+    if (!ok) $('#birth-leap').checked = false;
+    $('#leap-note').textContent = lp ? ('· ' + y + (LANG === 'ko' ? '년 윤' : LANG === 'ja' || LANG === 'zh' ? '年閏' : ' leap ') + lp + (LANG === 'ko' ? '월' : LANG === 'ja' || LANG === 'zh' ? '月' : '')) : '';
+  }
+  function syncDaySelect() {
+    var dSel = $('#birth-day'), cur = parseInt(dSel.value || '1', 10);
+    var y = parseInt($('#birth-year').value, 10), m = parseInt($('#birth-month').value, 10);
+    var max;
+    if (calMode() === 'lunar') {
+      max = E.lunarMonthDays(y, m, $('#birth-leap').checked) || 30;
+    } else {
+      max = new Date(y, m, 0).getDate();
+    }
+    if (max < 1) max = 30;
+    dSel.innerHTML = '';
+    for (var d = 1; d <= max; d++) addOpt(dSel, d, d + (LANG === 'ko' ? '일' : LANG === 'ja' || LANG === 'zh' ? '日' : ''));
+    dSel.value = String(Math.min(cur, max));
+  }
+  function syncInterestChips() {
+    $$('.ichip').forEach(function (b) {
+      var d = b.getAttribute('data-interest'), i = state.interests.indexOf(d);
+      b.classList.toggle('is-on', i >= 0);
+      b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false');
+      var o = $('.ichip__ord', b);
+      if (i >= 0) { o.hidden = false; o.textContent = String(i + 1); } else { o.hidden = true; o.textContent = ''; }
+    });
+  }
+
+  /* ---------- 제출 ---------- */
+  function showFormError(msg) {
+    var e = $('#form-error'); if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.hidden = false; e.textContent = msg;
+    e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function validate(input) {
+    if (input.y < 1919 || input.y > 2026) return T.ui.errYear;
+    var chk = E.computePillars({ y: input.y, m: input.m, d: input.d, hour: input.timeUnknown ? null : input.hour, minute: input.timeUnknown ? 0 : input.minute, tz: input.tz, calendar: input.calendar, leap: input.leap });
+    if (!chk.ok) return chk.error === 'bad_lunar' ? T.ui.errLunarDay : T.ui.errDate;
+    if (!input.timeUnknown && (input.hour === null || input.minute === null)) return T.ui.errTime;
+    return null;
+  }
+  function readInput() {
+    var cal = calMode(), known = timeMode() === 'known';
+    var tv = known ? $('#birth-time').value : '';
+    var hh = known && tv ? parseInt(tv.slice(0, 2), 10) : null, mm = known && tv ? parseInt(tv.slice(3, 5), 10) : null;
+    return {
+      y: parseInt($('#birth-year').value, 10), m: parseInt($('#birth-month').value, 10), d: parseInt($('#birth-day').value, 10),
+      calendar: cal, leap: cal === 'lunar' && $('#birth-leap').checked,
+      timeUnknown: !known, hour: hh, minute: mm,
+      tz: parseInt($('#birth-tz').value, 10),
+      gender: ($('input[name="gender"]:checked') || {}).value || 'male',
+      interests: state.interests.slice()
+    };
+  }
+  function onSubmit(ev) {
+    ev.preventDefault();
+    showFormError('');
+    var input = readInput();
+    var err = validate(input);
+    if (err) { showFormError(err); return; }
+
+    /* 동의 체크 검증 (동의했으면 이메일 필수) */
+    var consent = $('#consent').checked, email = ($('#email').value || '').trim();
+    if (consent) {
+      if (!email) { showConsentNotice('error', T.ui.errEmail); showFormError(T.ui.errEmail); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showConsentNotice('error', T.ui.errEmailBad); showFormError(T.ui.errEmailBad); return; }
+    }
+    /* 리포트 생성 (서버 통신 없음 — 브라우저 계산만) */
+    var nowParam = CFG.nowOverride || null;
+    var report = B.buildReport(LANG, input, { now: nowParam });
+    if (!report.ok) { showFormError(T.ui.errDate); return; }
+    state.report = report;
+    g.__fortuneReport = report; /* 검증용(메모리만) */
+    renderReport(report);
+    handleConsent(consent, email, input, report);
+    var rEl = $('#report');
+    rEl.hidden = false;
+    rEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- 동의 처리 (선택) ---------- */
+  function buildPayload(email, input, report) {
+    var solar = report.chart.solar;
+    var birthDate = solar.y + '-' + pad2(solar.m) + '-' + pad2(solar.d);
+    var birthTime = report.chart.unknownTime ? null : (pad2(report.chart.hour) + ':' + pad2(report.chart.minute));
+    var age = 2027 - solar.y;
+    var band = age >= 70 ? '70s+' : age >= 60 ? '60s' : age >= 50 ? '50s' : age >= 40 ? '40s' : age >= 30 ? '30s' : age >= 20 ? '20s' : '10s';
+    return {
+      email: email,
+      birth_date: birthDate,
+      birth_time: birthTime,
+      birth_unknown: !!report.chart.unknownTime,
+      gender: input.gender,
+      lang: LANG,
+      interest_top: report.topDomain,
+      age_group: band,
+      consent_fortune_newsletter: true,
+      /* 확장 필드 (PRIVACY_AND_DB_SPEC.md 참고) */
+      birth_calendar: input.calendar,
+      birth_leap: !!input.leap,
+      birth_tz: input.tz,
+      interests: input.interests.slice(0, 3),
+      source: 'fortune-4lang',
+      consent_version: CFG.consentVersion || '2026-12-21',
+      consent_at: new Date().toISOString()
+    };
+  }
+  function showConsentNotice(kind, msg) {
+    var box = $('#consent-notice');
+    state.consentState = kind;
+    box.hidden = false;
+    box.setAttribute('data-state', kind);
+    var title = '', body = '';
+    if (kind === 'posted') { title = T.ui.consentOkTitle; body = T.ui.consentOkBody; }
+    else if (kind === 'preview') { title = T.ui.consentPreviewTitle; body = T.ui.consentPreviewBody; }
+    else if (kind === 'error') { title = T.ui.consentFailTitle; body = msg || T.ui.consentFailBody; }
+    box.innerHTML = '<b class="notice__t">' + esc(title) + '</b><span class="notice__b">' + esc(body) + '</span>';
+  }
+  function handleConsent(consent, email, input, report) {
+    var box = $('#consent-notice');
+    if (!consent) {
+      /* 미동의: 아무것도 저장·전송하지 않음 */
+      state.consentState = 'unchecked';
+      box.hidden = false;
+      box.setAttribute('data-state', 'unchecked');
+      box.innerHTML = '<b class="notice__t">' + esc(T.ui.consentUnchecked) + '</b><span class="notice__b">' + esc(T.ui.consentNote) + '</span>';
+      g.__lastFortunePayload = null;
+      return;
+    }
+    var payload = buildPayload(email, input, report);
+    g.__lastFortunePayload = payload; /* 메모리만 — 저장 아님 */
+    var apiUrl = g.FORTUNE_API_URL || CFG.apiUrl || '';
+    if (!apiUrl) { showConsentNotice('preview'); return; }
+    showConsentNotice('preview'); /* 전송 중 임시 표시 */
+    fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json().catch(function () { return {}; }); })
+      .then(function () { showConsentNotice('posted'); })
+      .catch(function () { showConsentNotice('error'); });
+  }
+
+  /* ---------- 리포트 렌더링 ---------- */
+  function renderReport(r) {
+    var root = $('#report');
+    var cp = r.chartPart;
+    var html = '<div id="consent-notice" class="consent-notice" hidden></div>';
+    /* 상단 요약 카드 */
+    html += '<section class="sec report-head" id="sec-chart">';
+    html += '<div class="rhead">';
+    html += '<div class="rhead__top"><span class="mode-badge ' + (cp.isFour ? 'is-four' : 'is-three') + '" id="report-mode-badge" data-mode="' + cp.mode + '">' + esc(cp.isFour ? T.fourBadge : T.threeBadge) + '</span>';
+    html += '<span class="rhead__birth" id="birth-line">' + esc(r.birthLine) + '</span></div>';
+    html += '<h2 class="sec__h" id="summary-title">' + esc(T.sections.summaryTitle) + '</h2>';
+    html += '<div class="dm-hero"><div class="dm-hero__main"><span class="dm-hero__tag">' + esc(T.labels.daymaster) + '</span><b class="dm-hero__name">' + esc(cp.summary.dmTitle) + '</b><span class="dm-hero__pillar">' + esc(cp.dayPillar60.name + ' ' + T.labels.dayPillarWord + ' · ' + cp.dayPillar60.title) + '</span></div>';
+    html += '<p class="dm-hero__trait">' + esc(cp.summary.dmTrait) + '</p><p class="dm-hero__line">' + esc(cp.dayPillar60.line) + '</p>';
+    html += '<div class="kw-row"><span class="kw">' + esc(cp.summary.dmKeyword) + '</span><span class="kw kw--gold">' + esc(cp.summary.strengthName) + '</span><span class="kw kw--em">' + esc(T.yong.title) + ' · ' + esc(cp.summary.yongShort) + '</span></div>';
+    html += '</div>';
+    html += '<p class="note ' + (cp.isFour ? 'note--ok' : 'note--warn') + '" id="mode-note">' + esc(cp.isFour ? T.fourNote : T.threeNote) + '</p>';
+    if (r.chart.termDay) html += '<p class="note note--warn">' + esc(T.termDayNote) + '</p>';
+    html += '</div></section>';
+
+    /* 0-2) 직설 주의점 — 좋은 말만 하지 않는 냉정 진단 */
+    html += renderBluntSection(r.blunt);
+
+    /* 1) 원국 명식 도면 */
+    html += '<section class="sec" id="sec-board">';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.chartTitle) + '</h2>';
+    html += '<p class="sec__lead">' + esc(B.fill(T.sections.chartSub, { pillars: cp.isFour ? (LANG === 'ko' ? '사주 4기둥 8글자' : LANG === 'ja' ? '四柱8文字' : LANG === 'zh' ? '四柱八字' : 'Four Pillars · 8 characters') : (LANG === 'ko' ? '삼주 3기둥 6글자' : LANG === 'ja' ? '三柱6文字' : LANG === 'zh' ? '三柱六字' : 'Three Pillars · 6 characters') })) + '</p>';
+    html += '<div class="board-wrap" id="board-wrap">' + Dg.chartBoard(cp, T, LANG) + '</div>';
+    html += '<ul class="pillar-legend">';
+    cp.pillars.forEach(function (p) {
+      if (p.unknown) { html += '<li class="pl pl--locked"><b>' + esc(p.label) + '</b><span>' + esc(p.title) + ' — ' + esc(p.sub) + '</span></li>'; return; }
+      html += '<li class="pl"><b>' + esc(p.label) + '</b><span><em>' + esc(p.main) + '</em> ' + esc(p.sub) + ' · ' + esc(p.stemGodFull) + ' / ' + esc(p.branchGodFull) + ' · ' + esc(p.stageName) + ' · ' + esc(p.hidden.map(function (h) { return h.full; }).join(' ')) + '</span></li>';
+    });
+    html += '</ul>';
+    if (cp.relations && cp.relations.length) {
+      var pshort = T.labels.pillarShort;
+      html += '<div class="rel-chips" aria-label="relations">';
+      cp.relations.forEach(function (r) {
+        if (r.type === 'same') return;
+        var rname = (T.why.relShort && T.why.relShort[r.type]) ? T.why.relShort[r.type] : String(r.text || '').replace(/^[,\s、，]+/, '');
+        if (!rname) return;
+        html += '<span class="rel-chip rel-chip--' + r.type + '">' + esc(pshort[['year', 'month', 'day', 'hour'][r.a]] + '·' + pshort[['year', 'month', 'day', 'hour'][r.b]]) + ' ' + esc(rname) + '</span>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
+
+    /* 2) 오행 균형 */
+    html += '<section class="sec" id="sec-elem">';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.elemTitle) + '</h2>';
+    html += '<p class="sec__lead">' + esc(T.sections.elemSub) + '</p>';
+    html += '<div class="elem-grid"><div class="radar-wrap">' + Dg.radar(cp.elements, T, LANG) + '</div><div class="bars" id="elem-bars">';
+    for (var i = 0; i < 5; i++) {
+      var pct = cp.elements.pct[i], w = Math.max(0, Math.min(100, pct));
+      var tag = i === cp.elements.yongIdx ? '<span class="b-tag b-tag--yong">' + esc(T.yong.title) + '</span>' : (i === cp.elements.hisinIdx ? '<span class="b-tag">' + esc(T.yong.hisin) + '</span>' : (i === cp.elements.gisinIdx ? '<span class="b-tag b-tag--gis">' + esc(T.yong.gisin) + '</span>' : ''));
+      html += '<div class="bar-row" data-el="' + E.ELEM[i] + '" data-pct="' + pct + '"><span class="bar-lbl">' + esc(cp.elements.shorts[i]) + '</span><span class="bar-track"><i class="bar-fill el-bg-' + E.ELEM[i] + '" style="width:' + w + '%"></i></span><b class="bar-num">' + pct + '%</b>' + tag + '</div>';
+    }
+    html += '</div></div>';
+    /* 신강/신약 게이지 */
+    var st = cp.strength;
+    html += '<div class="gauge-card" id="strength-card" data-strength="' + st.key + '" data-index="' + st.index + '"><div class="gauge-head"><b>' + esc(T.sections.strengthTitle) + '</b><span class="gauge-num">' + st.index + '<small>/100</small></span><span class="chip chip--gold">' + esc(cp.summary.strengthName) + '</span></div>';
+    html += '<div class="gauge"><i style="width:' + Math.max(0, Math.min(100, st.index)) + '%"></i></div><p class="gauge-line">' + esc(cp.summary.strengthLine) + '</p></div>';
+    /* 용신·희신·기신 */
+    html += '<div class="yong-grid" id="yong-grid">';
+    html += yongCard(T.yong.title, cp.summary.yongName, T.yong.yongHint, cp.elements.hex[cp.elements.yongIdx], 'yong');
+    html += yongCard(T.yong.hisin, cp.summary.hisinName, T.yong.hisinHint, cp.elements.hex[cp.elements.hisinIdx], 'hisin');
+    html += yongCard(T.yong.gisin, cp.summary.gisinName, T.yong.gisinHint, cp.elements.hex[cp.elements.gisinIdx], 'gisin');
+    html += '</div>';
+    html += '<p class="yong-rule">' + esc(cp.summary.yongRule) + (cp.summary.johooName ? ' ' + esc(cp.summary.johooLine) : '') + '</p></section>';
+    html += '<div class="ad-slot" id="ad-mid"></div>';
+
+    /* 3) 목차 앵커 + 1페이지 연속 리포트 (탭 클릭 없이 오늘→올해→2027→평생→도표) */
+    html += '<nav class="toc" id="report-toc" aria-label="' + esc(T.ui.tocLabel || '') + '">';
+    [['#panel-today', T.nav.today], ['#panel-y2026', T.nav.thisYear], ['#panel-y2027', T.nav.nextYear], ['#panel-life', T.nav.life], ['#sec-zodiac', T.nav.zodiac]].forEach(function (x) {
+      html += '<a class="toc__btn" href="' + x[0] + '">' + esc(x[1]) + '</a>';
+    });
+    if (r.affiliate) html += '<a class="toc__btn toc__btn--gold" href="#sec-partner">' + esc(T.nav.partner) + '</a>';
+    html += '</nav>';
+
+    html += renderPeriodPanel('today', r.today, r, 1);
+    html += renderPeriodPanel('y2026', r.thisYear, r, 2);
+    html += renderPeriodPanel('y2027', r.nextYear, r, 3);
+    html += renderPeriodPanel('life', r.life, r, 4);
+
+    /* 4) 별자리 + 휠 */
+    html += '<section class="sec" id="sec-zodiac">';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.zodiacTitle) + '</h2>';
+    html += '<p class="sec__lead">' + esc(T.sections.zodiacSub) + '</p>';
+    html += '<div class="zodiac-grid"><div class="zodiac-txt"><b class="z-name">' + esc(cp.zodiac.name) + '</b><p>' + esc(cp.zodiac.line) + '</p><p class="z-2027">' + esc(cp.zodiac.y2027) + '</p></div><div class="wheel-wrap"><b class="viz-t wheel-cap">' + esc(T.sections.wheelTitle) + '</b><p class="viz-sub">' + esc(T.sections.wheelSub) + '</p>' + Dg.wheel(cp, T, LANG) + '</div></div></section>';
+
+    /* 5) 관련 책 / 놀이터 */
+    html += '<section class="sec" id="sec-related">';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.relatedTitle) + '</h2>';
+    html += '<p class="sec__lead">' + esc(T.sections.relatedSub) + '</p>';
+    html += '<div class="rel-grid">';
+    r.related.forEach(function (x) {
+      html += '<a class="rel-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="rel-card__tag">' + esc(T.domains[r.topDomain].icon + ' ' + T.domains[r.topDomain].short) + '</span><b>' + esc(x.title) + '</b><span class="rel-card__go">korenart.kr →</span></a>';
+    });
+    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">korenart.kr/store →</span></a>';
+    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/guides/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📖 ' + esc(T.related.guidesName) + '</span><b>' + esc(T.related.guidesDesc) + '</b><span class="rel-card__go">guides →</span></a>';
+    html += '<a class="rel-card rel-card--play" href="https://gameok.net/" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
+    html += '</div>';
+    html += '</section>';
+    /* 6) 기준 · 고지 */
+    html += '<section class="sec sec--method" id="sec-method"><h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.methodTitle) + '</h2><p class="method-body">' + esc(T.sections.methodBody) + '</p><p class="disclaimer">' + esc(T.sections.disclaimer) + '</p></section>';
+
+    /* 7) 제휴 파트너 섹션 — 결과 맨 하단 (승인된 파트너가 있을 때만) */
+    if (r.affiliate) html += renderPartner(r.affiliate);
+
+    html += '<div class="report-foot"><button type="button" class="btn btn--ghost" id="btn-again">' + esc(T.ui.runAgain) + '</button></div>';
+
+    root.innerHTML = html;
+    state.counselorOffset = 0;
+    var pSlot = $('#partner-counselor-slot');
+    if (pSlot && r.affiliate) mountCounselorPanel(pSlot, r.affiliate);
+    bindReportEvents(r);
+    renderAds();
+  }
+  function yongCard(label, name, hint, hex, kind) {
+    return '<div class="ycard ycard--' + kind + '"><span class="ycard__k">' + esc(label) + '</span><span class="ycard__sw" style="background:' + esc(hex) + '"></span><b class="ycard__n">' + esc(name) + '</b><small class="ycard__h">' + esc(hint) + '</small></div>';
+  }
+
+  /* ============ 직설 주의점 (냉정하게 짚는 약점·흔들리는 시기) ============ */
+  function renderBluntSection(b) {
+    if (!b || !b.items || !b.items.length) return '';
+    var h = '';
+    h += '<section class="sec blunt-sec" id="sec-blunt" data-blunt="1">';
+    h += '<h2 class="sec__h"><span class="dot dot--warn"></span>' + esc(b.title) + '</h2>';
+    h += '<p class="sec__lead">' + esc(b.sub) + '</p>';
+    h += '<ul class="blunt-list">';
+    b.items.forEach(function (it) {
+      h += '<li class="blunt-item" data-bkey="' + esc(it.key) + '"><span class="blunt-item__ico" aria-hidden="true">' + esc(it.icon || '⚠') + '</span><div class="blunt-item__body"><span class="blunt-item__tag">' + esc(it.tag) + '</span><b class="blunt-item__t">' + esc(it.title) + '</b><p>' + esc(it.body) + '</p></div></li>';
+    });
+    h += '</ul>';
+    h += '<p class="blunt-nudge">' + esc(b.consult) + '</p>';
+    h += '</section>';
+    return h;
+  }
+  function renderBluntBox(boxTitle, list) {
+    if (!list || !list.length) return '';
+    var h = '<div class="blunt-box"><b class="blunt-box__t"><span aria-hidden="true">⚠</span> ' + esc(boxTitle) + '</b><ul>';
+    list.forEach(function (x) { h += '<li data-bkey="' + esc(x.key) + '">' + esc(x.text) + '</li>'; });
+    h += '</ul></div>';
+    return h;
+  }
+
+  /* ============ 상담사 카드 그리드 + 새로고침/페이지네이션 (해외 제휴 실제 프로필 전용) ============
+     · 모바일 2열×4줄(8명), PC 4열×2줄(8명) — CSS .counselor-grid
+     · 모든 카드 CTA · 전체보기 버튼은 제휴 공식 트래킹 링크(c.ctaUrl / aff.counselorsUrl / aff.url)만 사용 */
+  function counselorCardHtml(aff, c) {
+    var cta = c.ctaUrl || aff.url;
+    return '<article class="counselor-card" data-cid="' + esc(c.id || c.name) + '">' +
+      '<div class="counselor-photo"><img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '" loading="lazy" width="160" height="160"></div>' +
+      '<div class="counselor-info"><b class="counselor-name">' + esc(c.name) + '</b>' + (c.rating ? '<span class="counselor-rating">★ ' + esc(c.rating) + '</span>' : '') +
+      '<div class="counselor-spec">' + (c.specialties || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      (c.note ? '<p class="counselor-note">' + esc(c.note) + '</p>' : '') +
+      '<a class="btn btn--gold counselor-cta" href="' + esc(cta) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(c.ctaLabel || aff.counselorCta || (T.partnerUi && T.partnerUi.ctaDefault) || aff.cta) + '</a>' +
+      '</div></article>';
+  }
+  function counselorPageSlice(aff, offset) {
+    var cs = aff.counselors || [], n = cs.length, size = 8, out = [];
+    if (!n) return out;
+    var count = n > size ? size : n;
+    for (var i = 0; i < count; i++) out.push(cs[(offset + i) % n]);
+    return out;
+  }
+  function mountCounselorPanel(host, aff) {
+    if (!host || !aff || !aff.counselors || !aff.counselors.length) return null;
+    var PU = T.partnerUi || {};
+    var size = 8, n = aff.counselors.length;
+    var pageSize = Math.min(size, n);
+    if (n > size ? state.counselorOffset >= n : state.counselorOffset >= n) state.counselorOffset = 0;
+    function paint() {
+      var list = counselorPageSlice(aff, state.counselorOffset);
+      var grid = $('.counselor-grid', host);
+      if (grid) grid.innerHTML = list.map(function (c) { return counselorCardHtml(aff, c); }).join('');
+      var cnt = $('.counselor-count', host);
+      if (cnt) cnt.textContent = (PU.count || '').replace('{n}', String(n)).replace('{a}', '1').replace('{b}', String(pageSize));
+    }
+    host.innerHTML = '';
+    var wrap = el('div', 'counselor-panel');
+    wrap.id = 'counselor-panel';
+    wrap.setAttribute('data-total', String(n));
+    wrap.setAttribute('data-page-size', String(size));
+    wrap.setAttribute('data-paint', '0');
+    wrap.innerHTML = '<div class="counselor-head"><b class="counselor-title">' + esc(PU.title || '') + '</b><span class="counselor-count"></span></div>' +
+      '<div class="counselor-grid" id="counselor-grid" data-cols-mobile="2" data-cols-pc="4"></div>' +
+      '<div class="counselor-actions">' +
+      '<button type="button" class="btn btn--ghost" id="counselor-more">' + esc(PU.more || '') + '</button>' +
+      '<a class="btn btn--gold" id="counselor-all" href="' + esc(aff.counselorsUrl || aff.url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(PU.all || '') + '</a>' +
+      '</div>';
+    host.appendChild(wrap);
+    paint();
+    var more = $('#counselor-more', host);
+    if (more) more.addEventListener('click', function () {
+      if (n > size) state.counselorOffset = (state.counselorOffset + size) % n;
+      else state.counselorOffset = (state.counselorOffset + 1) % n;
+      paint();
+      wrap.setAttribute('data-paint', String((parseInt(wrap.getAttribute('data-paint') || '0', 10) + 1)));
+    });
+    return wrap;
+  }
+
+  /* 제휴 파트너 카드 섹션 — 승인된 파트너의 실제 서비스만 표시(가짜 인물·AI 얼굴·임의 이름 금지) */
+  function renderPartner(aff) {
+    var h = '';
+    h += '<section class="sec partner-sec" id="sec-partner" data-partner="' + esc(aff.id) + '">';
+    h += '<div class="partner-head"><span class="partner-tag">' + esc(aff.tag) + '</span><h2 class="sec__h"><span class="dot"></span>' + esc(aff.headline) + '</h2><p class="sec__lead">' + esc(aff.intro) + '</p></div>';
+    h += '<div class="partner-card" id="aff-card">';
+    h += '<div class="partner-id"><span class="partner-mark" aria-hidden="true">命</span><div class="partner-id__t"><b class="partner-name">' + esc(aff.name) + '</b><span class="partner-latin">' + esc(aff.latin) + '</span>' + (aff.operator ? '<span class="partner-op">' + esc(aff.operator) + '</span>' : '') + '</div></div>';
+    if (aff.trustLine) h += '<p class="partner-trust"><span aria-hidden="true">✓</span> ' + esc(aff.trustLine) + '</p>';
+    if (aff.services && aff.services.length) {
+      h += '<div class="p-services" id="aff-services">';
+      aff.services.forEach(function (s) {
+        h += '<div class="p-svc"><span class="p-svc__ico" aria-hidden="true">' + esc(s.icon || '✨') + '</span><div class="p-svc__body"><div class="p-svc__t"><b>' + esc(s.title) + '</b>' + (s.badge ? '<span class="p-svc__badge">' + esc(s.badge) + '</span>' : '') + '</div><p class="p-svc__d">' + esc(s.desc) + '</p></div></div>';
+      });
+      h += '</div>';
+    }
+    /* 상담사 카드 그리드 — 승인된 해외 제휴사의 "실제" 프로필이 있을 때만 마운트(없으면 빈 슬롯 안 그림) */
+    if (aff.counselors && aff.counselors.length) {
+      h += '<div class="partner-counselor-slot" id="partner-counselor-slot"></div>';
+    }
+    h += '<a class="btn btn--gold aff-card__cta" id="aff-cta" href="' + esc(aff.url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(aff.cta) + '</a>';
+    if (aff.priceNote) h += '<p class="aff-price">' + esc(aff.priceNote) + '</p>';
+    h += '<p class="aff-disclosure">' + esc(aff.disclosure) + '</p>';
+    h += '</div></section>';
+    return h;
+  }
+
+  function renderPeriodPanel(key, p, r, idx) {
+    var h = '';
+    h += '<section class="sec ppanel" id="panel-' + key + '" data-period="' + key + '">';
+    h += '<span class="panel-idx" aria-hidden="true">' + esc(String(idx || '')) + '</span>';
+    /* 헤더 */
+    h += '<div class="phead"><div class="phead__l"><span class="phead__k">' + esc(T.periods[key].name) + '</span>';
+    if (key === 'today') h += '<b class="phead__pillar">' + esc(p.dateStr + ' · ' + p.pillarGz + T.labels.dayWord) + '</b>';
+    else if (key === 'life') h += '<b class="phead__pillar">' + esc(r.chartPart.pillars[2].main + ' ' + T.labels.dayPillarWord + ' · ' + r.chartPart.dayPillar60.title) + '</b>';
+    else h += '<b class="phead__pillar">' + esc(p.pillarGz + T.labels.yearGzWord + ' (' + p.pillarHanja + ')') + '</b>';
+    if (p.note) h += '<p class="phead__note">' + esc(p.note) + '</p>';
+    if (key === 'today' && r.chart.termDay) h += '<p class="phead__note">' + esc(T.termDayNote) + '</p>';
+    h += '</div><div class="phead__score"><span class="pscore">' + p.overallScore + '</span><span class="phead__tier t' + p.overallTier + '">' + esc(T.tierNames[p.overallTier]) + '</span><small>' + esc(T.sections.overallLabel || '') + '</small></div></div>';
+
+    /* 직설 — 이 기간에 조심할 점 */
+    h += renderBluntBox((T.blunt && T.blunt.boxTitle) || '', p.blunt);
+
+    /* 8대 분야 점수 스코어보드 */
+    h += '<div class="scoreboard" data-scoreboard="' + key + '"><b class="sb-title">' + esc(T.sections.scoreboardTitle) + '</b>';
+    p.domains.forEach(function (d, idx) {
+      var w = Math.max(0, Math.min(100, d.score));
+      h += '<div class="sb-row' + (idx === 0 && r.interests.length ? ' is-first' : '') + '" data-domain="' + d.key + '" data-score="' + d.score + '"><span class="sb-ic" aria-hidden="true">' + d.icon + '</span><span class="sb-nm">' + esc(d.short) + '</span><span class="sb-track"><i class="sb-fill t' + d.tier + '" style="width:' + w + '%"></i></span><b class="sb-num">' + d.score + '</b></div>';
+    });
+    h += '</div>';
+
+    /* 기간별 특화 도식 */
+    if (key === 'today') {
+      h += '<div class="today-grid">';
+      h += '<div class="viz-card" id="compass-card"><b class="viz-t">' + esc(T.sections.compassTitle) + '</b>' + Dg.compass(p.yongEl, T, LANG) + '</div>';
+      h += '<div class="viz-card viz-card--clock" id="clock-card"><b class="viz-t">' + esc(T.sections.luckyHoursTitle) + '</b>' + Dg.clock(p, T, LANG) + '<p class="viz-sub">' + esc(r.chartPart.isFour ? T.lucky.fourHourNote : T.lucky.threeHourNote) + '</p></div>';
+      h += '</div>';
+      h += '<div class="lucky-row">';
+      h += '<div class="lucky-box"><span class="lucky-k">' + esc(T.lucky.luckyHours) + '</span><b>' + p.topHours.map(function (x) { return esc(x.label) + ' (' + esc(x.range) + ')'; }).join(' · ') + '</b></div>';
+      h += '<div class="lucky-box lucky-box--bad"><span class="lucky-k">' + esc(T.lucky.careHours) + '</span><b>' + esc(p.lowHour.label) + ' (' + esc(p.lowHour.range) + ')</b></div>';
+      h += '</div>';
+      /* 조심할 날 */
+      h += '<div class="avoid-box"><b class="avoid-t">' + esc(T.sections.avoidTitle) + '</b>';
+      if (!p.avoid.length) h += '<p class="avoid-none">' + esc(T.lucky.avoidNone) + '</p>';
+      else {
+        h += '<ul class="avoid-list">';
+        p.avoid.forEach(function (a) {
+          h += '<li class="avoid-it avoid-it--' + a.kind + '"><b>' + esc(a.dateStr) + ' (' + esc(a.weekday) + ') ' + esc(a.gz) + '일</b><span>' + esc(a.kind === 'clash' ? T.lucky.avoidWhyClash : T.lucky.avoidWhyWeak) + '</span></li>';
+        });
+        h += '</ul>';
+      }
+      h += '</div>';
+    } else if (key === 'y2026' || key === 'y2027') {
+      h += '<div class="viz-card viz-card--month"><b class="viz-t">' + esc(B.fill(T.sections.monthsTitle, { year: p.year })) + '</b><p class="viz-sub">' + esc(T.sections.monthsSub) + '</p>' + Dg.monthly(p, T, LANG) + '';
+      h += '<div class="month-chips"><span class="mchip mchip--best">' + esc(T.annual.bestMonths) + ': ' + esc(p.bestMonths.map(function (m) { return m.label; }).join(' · ')) + '</span><span class="mchip mchip--care">' + esc(T.annual.careMonths) + ': ' + esc(p.careMonths.map(function (m) { return m.label; }).join(' · ')) + '</span></div>';
+      if (p.curMonth) h += '<p class="cur-month">' + esc(p.curMonth.label + ' (' + p.curMonth.gz + ') — ' + p.curMonth.score + T.tierSeparator + T.tierNames[p.curMonth.tier]) + '</p>';
+      h += '<p class="viz-sub">' + esc(T.annual.monthNote) + '</p></div>';
+    } else if (key === 'life') {
+      h += '<div class="viz-card viz-card--dae"><b class="viz-t">' + esc(T.sections.daewoonTitle) + '</b><p class="viz-sub">' + esc(T.sections.daewoonSub) + '</p>' + Dg.daewoon(p, T, LANG) + '';
+      h += '<p class="viz-sub">' + esc(T.life.daewoonNote) + '</p></div>';
+      h += '<div class="chapter-grid">';
+      ['early', 'mid', 'prime', 'late'].forEach(function (k) {
+        var c = p.chapters[k];
+        h += '<div class="chapter chapter--t' + c.tier + '" data-chapter="' + k + '" data-avg="' + c.avg + '"><span class="chapter__k">' + esc(c.name) + '</span><b class="chapter__avg">' + c.avg + '</b><p>' + esc(c.line) + '</p></div>';
+      });
+      h += '</div>';
+      h += '<div class="child-box' + (p.child.locked ? ' is-locked' : '') + '" id="child-box" data-locked="' + (p.child.locked ? '1' : '0') + '"><b class="child-t">' + esc(T.sections.childTitle) + '</b>';
+      if (p.child.locked) {
+        h += '<p>' + esc(p.child.why) + '</p><p class="locked-desc">' + esc(T.sections.lockedDesc) + '</p><button type="button" class="btn btn--gold btn-lock" id="btn-lock">' + esc(T.sections.btnLock) + '</button>';
+      } else {
+        h += '<p>' + esc(p.child.why) + '</p><ul class="child-details">' + p.child.details.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      }
+      h += '</div>';
+      h += '<div class="daewoon-list">';
+      p.daewoonItems.forEach(function (it) {
+        h += '<div class="dw-item" data-n="' + it.n + '" data-score="' + it.score + '" data-gz="' + esc(it.gz) + '"><b class="dw-item__age">' + it.startAgeR + '–' + it.endAgeR + '</b><span class="dw-item__gz el-bg-' + E.GAN_ELEM[it.stem] + '">' + esc(it.gz) + '</span><span class="dw-item__s">' + esc(it.sipsongName + ' · ' + it.stageName) + '</span><b class="dw-item__sc">' + it.score + '</b></div>';
+      });
+      h += '</div>';
+    }
+
+    /* 분야 카드 8개 */
+    h += '<div class="domain-cards" data-cards="' + key + '">';
+    p.domains.forEach(function (d, idx) {
+      var focus = r.interests.length && idx === 0;
+      h += '<article class="dcard t' + d.tier + (focus ? ' is-focus' : '') + '" data-domain="' + d.key + '" data-score="' + d.score + '" data-tier="' + d.tier + '" data-rank="' + (idx + 1) + '">';
+      h += '<header class="dcard__h"><span class="dcard__ico" aria-hidden="true">' + d.icon + '</span><div class="dcard__t"><b>' + esc(d.name) + '</b>' + (focus ? '<span class="focus-tag">' + esc(T.sections.focusTag || '') + '</span>' : '') + '<small>' + esc(d.q || d.tierHint) + '</small></div><span class="dcard__score"><b>' + d.score + '</b><small>' + esc(d.tierName) + '</small></span></header>';
+      h += '<p class="dcard__one">' + esc(d.oneLine) + '</p>';
+      h += '<p class="dcard__why">' + esc(d.why) + '</p>';
+      h += '<ul class="dcard__tips">' + d.tips.map(function (tp) { return '<li>' + esc(tp) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="dcard__foot"><div class="badges"><span class="badge"><i class="badge__dot" style="background:' + esc(d.badges.colorHex) + '"></i>' + esc(T.lucky.color) + ' ' + esc(d.badges.color) + '</span><span class="badge">' + esc(T.lucky.number) + ' ' + esc(d.badges.number) + '</span><span class="badge">' + esc(T.lucky.direction) + ' ' + esc(d.badges.direction) + '</span></div><span class="dcard__caution">⚠ ' + esc(d.caution) + '</span></div>';
+      h += '</article>';
+    });
+    h += '</div></section>';
+    return h;
+  }
+
+  function bindReportEvents(r) {
+    var lock = $('#btn-lock');
+    if (lock) lock.addEventListener('click', function () {
+      var det = $('#opt-time'); if (det) det.open = true;
+      setTimeMode('known');
+      var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { var t = $('#birth-time'); if (t) t.focus(); }, 350);
+    });
+    var again = $('#btn-again');
+    if (again) again.addEventListener('click', function () {
+      var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    /* 목차 앵커 — 부드러운 이동 */
+    $$('#report-toc a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var target = $(a.getAttribute('href'));
+        if (!target) return;
+        ev.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (history.replaceState) { try { history.replaceState(null, '', a.getAttribute('href')); } catch (e) { } }
+      });
+    });
+  }
+
+  /* ---------- 광고 (AdSense · 타이머 자동 새로고침 없음) ---------- */
+  function renderAds() {
+    var cfgAds = CFG.adsense || {};
+    if (!cfgAds.client || !cfgAds.slot) return;
+    if (g.FORTUNE_NO_ADS) return;
+    $$('.ad-slot').forEach(function (host) {
+      if (host.getAttribute('data-ad-done') === '1') return;
+      try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return; } catch (e) { }
+      host.setAttribute('data-ad-done', '1');
+      var lbl = el('span', 'adlbl', esc(T.sections.adLabel)); lbl.setAttribute('aria-hidden', 'true');
+      var ins = doc.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', cfgAds.client);
+      ins.setAttribute('data-ad-slot', cfgAds.slot);
+      ins.setAttribute('data-ad-format', 'horizontal');
+      ins.setAttribute('data-full-width-responsive', 'false');
+      host.appendChild(lbl); host.appendChild(ins);
+      if (!doc.querySelector('script[data-fa-ads="1"]')) {
+        var s = doc.createElement('script'); s.async = true; s.setAttribute('data-fa-ads', '1');
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfgAds.client);
+        s.crossOrigin = 'anonymous'; doc.head.appendChild(s);
+      }
+      try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) { }
+    });
+  }
+
+  /* ---------- 테마 · 언어 · 전화(tel:) PC/모바일 분기 ---------- */
+  function isLikelyMobile() {
+    try {
+      if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')) return true;
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    } catch (e) { }
+    return (window.innerWidth || 1024) <= 820;
+  }
+  function showToast(msg) {
+    var box = doc.getElementById('pc-toast');
+    if (!box) {
+      box = el('div', 'pc-toast'); box.id = 'pc-toast'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-modal', 'true');
+      box.addEventListener('click', function (ev) { if (ev.target === box || (ev.target && ev.target.getAttribute('data-close') === '1')) box.hidden = true; });
+      doc.body.appendChild(box);
+    }
+    box.innerHTML = '<div class="pc-toast__box"><span class="pc-toast__ico" aria-hidden="true">📱</span><p class="pc-toast__msg">' + esc(msg) + '</p><button type="button" class="btn btn--ghost pc-toast__ok" data-close="1">' + esc(T.ui.toastClose || 'OK') + '</button></div>';
+    box.hidden = false;
+  }
+  function initTelBranch() {
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var a = t.closest('a[href^="tel:"]');
+      if (!a) return;
+      if (!isLikelyMobile()) {
+        ev.preventDefault();
+        showToast(T.ui.telDesktopNotice || '모바일 기기에서 이용해 주세요.');
+      }
+    });
+  }
+  function initChrome() {
+    initTelBranch();
+    var tb = $('#themebtn');
+    if (tb) tb.addEventListener('click', function () {
+      var root = doc.documentElement;
+      var cur = root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    });
+    var tt = $('#toTop');
+    if (tt) tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    /* Enter 제출 등 폼 이벤트는 initForm 에서 */
+  }
+
+  function keyOf(t, path) {
+    return String(path || '').split('.').reduce(function (o, k) { return (o && o[k] !== undefined) ? o[k] : undefined; }, t);
+  }
+  function applyStaticTexts() {
+    $$('[data-i18n]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v; });
+    $$('[data-i18n-ph]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n-ph')); if (typeof v === 'string') el.setAttribute('placeholder', v); });
+    $$('[data-i18n-aria]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n-aria')); if (typeof v === 'string') el.setAttribute('aria-label', v); });
+    if (T.meta) {
+      doc.title = T.meta.title;
+      var md = doc.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', T.meta.desc);
+      var ot = doc.querySelector('meta[property="og:title"]'); if (ot) ot.setAttribute('content', T.meta.title);
+      var od = doc.querySelector('meta[property="og:description"]'); if (od) od.setAttribute('content', T.meta.desc);
+    }
+    if (T.brand) {
+      var h1 = $('#hero-h1'); if (h1) h1.textContent = T.brand.heroTitle;
+      var hs = $('#hero-sub'); if (hs) hs.textContent = T.brand.heroSub;
+      var bn = $('#brand-name'); if (bn) bn.textContent = T.brand.name;
+      var bs = $('#brand-sub'); if (bs) bs.textContent = T.brand.sub;
+      var tbl = $('#topbar-brand'); if (tbl) tbl.textContent = T.brand.name;
+      var chips = $('#hero-chips');
+      if (chips && T.heroChips) chips.innerHTML = T.heroChips.map(function (c) { return '<span class="hero__chip">' + esc(c) + '</span>'; }).join('');
+    }
+  }
+
+  doc.addEventListener('DOMContentLoaded', function () {
+    applyStaticTexts();
+    initChrome();
+    initForm();
+  });
+
+  g.FortuneApp = { state: state, buildPayload: buildPayload, isLikelyMobile: isLikelyMobile, showToast: showToast, mountCounselorPanel: mountCounselorPanel, counselorCardHtml: counselorCardHtml, counselorPageSlice: counselorPageSlice };
+})(typeof window !== 'undefined' ? window : globalThis);

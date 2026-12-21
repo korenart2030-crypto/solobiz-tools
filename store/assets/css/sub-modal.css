@@ -1,0 +1,226 @@
+/* ============================================================
+   KORENART PRESS — 공용 최상단 얇은 바 + 구독/구독관리 모달 (sub-modal.css · 2026-12-21)
+   클래스 접두어 ksm- (Korenart Sub Modal) — 기존 사이트 CSS와 충돌 없음
+   ============================================================ */
+
+.ksm-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9990;
+  width: 100%;
+  background: linear-gradient(90deg, #0c4238 0%, #12574A 50%, #0c4238 100%);
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Hiragino Sans", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-size: 12.5px;
+  line-height: 1;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ksm-bar * { box-sizing: border-box; }
+.ksm-bar__in {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 34px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ksm-bar__btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 4px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 8px rgba(255, 235, 150, 0.25);
+  animation: ksm-glow 3s ease-in-out infinite;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ksm-bar__btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+.ksm-bar__btn:active { transform: translateY(0); }
+.ksm-bar__btn:focus-visible { outline: 2px solid #FFE9A8; outline-offset: 2px; }
+.ksm-bar__btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: ksm-shimmer 3.6s linear infinite;
+  pointer-events: none;
+}
+.ksm-bar--sub .ksm-bar__btn {
+  background: #FFFDF6;
+  color: #12574A;
+  animation: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+.ksm-bar--sub .ksm-bar__btn::after { display: none; }
+
+@keyframes ksm-shimmer {
+  0% { background-position: 190% 0; }
+  100% { background-position: -90% 0; }
+}
+@keyframes ksm-glow {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 6px rgba(255, 235, 150, 0.25); }
+  50% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 15px rgba(255, 235, 150, 0.7); }
+}
+
+/* ---------- overlay & dialog ---------- */
+.ksm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  background: rgba(12, 22, 19, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Hiragino Sans", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+.ksm-overlay[hidden] { display: none; }
+.ksm-dialog {
+  width: min(580px, 100%);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  background: #FFFDF6;
+  color: #15170F;
+  border: 1px solid #E2DAC7;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  padding: 18px 18px 14px;
+  line-height: 1.6;
+  font-size: 14.5px;
+  box-sizing: border-box;
+}
+.ksm-dialog * { box-sizing: border-box; }
+.ksm-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.ksm-dialog__title { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; }
+.ksm-close {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  border: 0; border-radius: 50%;
+  background: #EFEAD9; color: #43463D;
+  font-size: 22px; line-height: 1;
+  cursor: pointer;
+}
+.ksm-close:hover { background: #E2DAC7; }
+.ksm-close:focus-visible { outline: 2px solid #12574A; outline-offset: 2px; }
+
+.ksm-sub { margin: 6px 0 14px; color: #4B4E45; font-size: 13.5px; }
+
+/* ---------- plans ---------- */
+.ksm-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 12px; }
+.ksm-plan {
+  position: relative;
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1.5px solid #E2DAC7;
+  border-radius: 14px;
+  padding: 14px 12px 12px;
+  background: #FFFFFF;
+}
+.ksm-plan--annual { border-color: #12574A; background: linear-gradient(180deg, #F2FBF7 0%, #FFFFFF 70%); box-shadow: 0 6px 18px rgba(18, 87, 74, 0.12); }
+.ksm-plan__kicker { font-size: 12.5px; font-weight: 800; color: #12574A; letter-spacing: 0.02em; }
+.ksm-plan__badge {
+  position: absolute; top: -10px; right: 10px;
+  background: #C7401C; color: #fff;
+  font-size: 11px; font-weight: 800;
+  padding: 3px 9px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(199, 64, 28, 0.35);
+  white-space: nowrap;
+}
+.ksm-plan__price { display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap; }
+.ksm-plan__num { font-size: 23px; font-weight: 900; letter-spacing: -0.02em; }
+.ksm-plan__per { font-size: 12.5px; color: #62655C; font-weight: 600; }
+.ksm-plan__note { font-size: 12px; color: #5C6056; min-height: 18px; }
+.ksm-plan .ksm-btn { margin-top: auto; }
+
+/* ---------- buttons ---------- */
+.ksm-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1.5px solid #12574A;
+  font: inherit; font-size: 13.5px; font-weight: 800;
+  text-decoration: none; cursor: pointer;
+  text-align: center;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.ksm-btn:hover { filter: brightness(1.05); }
+.ksm-btn:active { transform: translateY(1px); }
+.ksm-btn:focus-visible { outline: 2px solid #12574A; outline-offset: 2px; }
+.ksm-btn--primary { background: #12574A; color: #FFFFFF; }
+.ksm-btn--ghost { background: #FFFFFF; color: #12574A; }
+.ksm-btn[disabled] { opacity: 0.55; cursor: default; }
+
+.ksm-feats { margin: 8px 0 10px; padding: 0 0 0 2px; list-style: none; display: grid; gap: 5px; }
+.ksm-feats li { position: relative; padding-left: 20px; font-size: 13px; color: #33362E; }
+.ksm-feats li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #12574A; font-weight: 900; }
+.ksm-pay { margin: 8px 0 2px; font-size: 12.5px; color: #33362E; font-weight: 700; }
+.ksm-small { margin: 4px 0; font-size: 12px; color: #6B6E63; }
+.ksm-msg { margin: 8px 0; font-size: 12.5px; font-weight: 700; }
+.ksm-msg--warn { color: #9A3216; }
+
+/* ---------- manage ---------- */
+.ksm-dl { margin: 8px 0 10px; border: 1px solid #E2DAC7; border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+.ksm-dl__row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-bottom: 1px solid #EFEAD9; font-size: 13px; }
+.ksm-dl__row:last-child { border-bottom: 0; }
+.ksm-dl dt { color: #6B6E63; flex: 0 0 auto; }
+.ksm-dl dd { margin: 0; font-weight: 700; text-align: right; word-break: break-word; }
+.ksm-actions { display: grid; gap: 6px; margin: 8px 0; }
+.ksm-cancel { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #D9D2BE; display: grid; gap: 4px; }
+.ksm-cancel .ksm-btn--ghost { border-color: #C7401C; color: #C7401C; }
+
+/* ---------- retention / gift ---------- */
+.ksm-retention {
+  margin: 8px 0 10px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFF8E1 0%, #FFFDF6 100%);
+  border: 1.5px solid #F0D58A;
+  text-align: center;
+}
+.ksm-retention--ok { background: linear-gradient(180deg, #EAF8F1 0%, #FFFDF6 100%); border-color: #9FD5BE; }
+.ksm-retention__icon { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+.ksm-retention__title { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; color: #8A3A00; line-height: 1.4; }
+.ksm-retention--ok .ksm-retention__title { color: #12574A; }
+.ksm-retention__body { margin: 0 0 6px; font-size: 13.5px; color: #33362E; }
+
+/* ---------- footer ---------- */
+.ksm-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.ksm-foot .ksm-btn { width: auto; flex: 1 1 140px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 520px) {
+  .ksm-overlay { align-items: flex-end; padding: 0; }
+  .ksm-dialog { width: 100%; max-height: 92dvh; border-radius: 18px 18px 0 0; padding: 16px 14px 14px; }
+  .ksm-plans { grid-template-columns: 1fr; }
+  .ksm-plan__num { font-size: 22px; }
+  .ksm-dialog__title { font-size: 18px; }
+  .ksm-foot .ksm-btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ksm-bar__btn, .ksm-bar__btn::after { animation: none; }
+}
+
+/* ---------- KORENART live override (2026-12-21) ----------
+   korenart.kr 모든 페이지의 자체 상단바(.topbar / header.top)가 position:sticky; top:0 이라
+   ksm-bar 가 sticky 로 남으면 스크롤할 때 사이트 상단바를 덮습니다.
+   문서 맨 위 최상단 자리는 그대로 두고, 페이지와 함께 흐르는 normal flow 로 둡니다. */
+.ksm-bar { position: relative; }

@@ -1,0 +1,61 @@
+/* ============================================================
+   KORENART PRESS — 사주·운세 컴팩트 카드 (2026-12-21)
+   · 리더: 첫 화면 상단 + 20화면마다(무료 열람자에게만 / 유료·구독자는 JS가 제거)
+   · 스토어 메인·상세: 하단 관련 추천 아래 컴팩트 카드 1칸
+   클래스 접두어 fc- (Fortune Card) — 기존 사이트 CSS와 충돌 없음
+   ============================================================ */
+.fc-card{
+  box-sizing:border-box;width:100%;max-width:760px;margin:14px auto 18px;
+  padding:12px 14px 13px;border-radius:14px;
+  border:1px solid #E6CE8E;
+  background:linear-gradient(160deg,#FFF8E4 0%,#FFFDF7 62%,#F3FAF6 100%);
+  color:#2E2A1C;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Hiragino Sans","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;
+  font-size:14px;line-height:1.58;letter-spacing:-.01em;
+  box-shadow:0 8px 20px -16px rgba(94,70,12,.55);
+  text-align:left;
+}
+.fc-card *{box-sizing:border-box}
+.fc-head{display:flex;align-items:flex-start;gap:7px;margin:0 0 4px}
+.fc-ico{flex:0 0 auto;font-size:18px;line-height:1.25}
+.fc-title{font-size:15px;font-weight:900;line-height:1.35;color:#4A3407;letter-spacing:-.015em}
+.fc-desc{margin:0 0 6px;font-size:13.5px;line-height:1.58;color:#3B3626;word-break:keep-all;overflow-wrap:break-word}
+.fc-desc b{color:#5A3E08}
+.fc-partner{margin:0 0 9px;font-size:12.5px;line-height:1.55;color:#4A4433;word-break:keep-all;overflow-wrap:break-word}
+.fc-partner b{color:#5A3E08}
+.fc-cta{
+  display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border-radius:11px;
+  background:linear-gradient(135deg,#12574A,#1B7A63);color:#FFFDF4 !important;font-weight:900;font-size:14px;line-height:1.3;
+  text-decoration:none !important;text-align:center;box-shadow:0 5px 14px -10px rgba(12,66,56,.9);
+}
+.fc-cta:hover{filter:brightness(1.06)}
+.fc-cta:focus-visible{outline:2px solid #12574A;outline-offset:2px}
+
+/* 다크 모드 리더(body.dark / data-theme=dark / 웹툰 리더 상시 다크) */
+body.dark .fc-card,[data-theme="dark"] .fc-card,.fc-card--dark{
+  background:linear-gradient(160deg,#2C2515 0%,#231F16 62%,#16241F 100%);
+  border-color:#6E5A29;color:#F3E9CE;
+  box-shadow:0 8px 22px -16px rgba(0,0,0,.85);
+}
+body.dark .fc-title,[data-theme="dark"] .fc-title,.fc-card--dark .fc-title{color:#FFE7A8}
+body.dark .fc-desc,[data-theme="dark"] .fc-desc,.fc-card--dark .fc-desc{color:#E9DFC6}
+body.dark .fc-desc b,[data-theme="dark"] .fc-desc b,.fc-card--dark .fc-desc b{color:#FFE29A}
+body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{color:#D6CBAE}
+body.dark .fc-partner b,[data-theme="dark"] .fc-partner b,.fc-card--dark .fc-partner b{color:#FFE29A}
+body.dark .fc-cta,[data-theme="dark"] .fc-cta,.fc-card--dark .fc-cta{
+  background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;
+}
+
+/* 스토어 메인·상세 하단 카드 1칸 */
+.fc-store-sec{padding:8px 0 44px}
+.fc-card--store{max-width:100%;margin:0}
+
+@media (max-width:520px){
+  .fc-card{padding:11px 12px 12px;border-radius:13px}
+  .fc-title{font-size:14.5px}
+  .fc-desc{font-size:13px}
+  .fc-partner{font-size:12px}
+  .fc-cta{font-size:13.5px}
+}
+html.fc-paid [data-fortune-card],html.fc-paid .fc-card{display:none !important}
+@media print{.fc-card{display:none !important}}

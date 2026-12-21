@@ -1451,6 +1451,14 @@
 
   /* ---------- 100종 허브 탐색: 카테고리·검색·정렬 (모바일 한눈에) ---------- */
   /* ---------- 100종 허브 탐색: 분류별 대표 요약 + [이 분류 모두 보기] + 검색·정렬 (r4) ---------- */
+  /* 🔮 사주·운세 슬림 체험 배너 문구 (4개국 현지어) */
+  var FORTUNE_PROMO = {
+    ko: '사주·운세 — 무료 사주팔자·2027 신수 보기',
+    en: 'Tarot & Psychic — free Four Pillars birth chart & 2027 fortune',
+    ja: '占い・開運 — 無料の四柱推命・2027年運',
+    zh: '命理・占卜 — 免費八字命盤・2027 流年運勢'
+  };
+  var FORTUNE_PROMO_GO = { ko: '보기 →', en: 'Open →', ja: '見る →', zh: '去看看 →' };
   var hubInited = false;
   var HUB_L10N = {
     ko: { countAll: '전체 {n}종', countCat: '{c} · {n}종', countSearch: '검색 결과 {n}종', more: '이 분류 모두 보기 →', moreAria: '{c} 모두 보기', countN: '{n}종' },
@@ -1543,7 +1551,17 @@
       head.appendChild(tw); head.appendChild(more);
       var grid = document.createElement('div'); grid.className = 'grid hcat__grid'; grid.setAttribute('data-hcat-grid', cat.id);
       list.forEach(function (c) { grid.appendChild(c); });
-      sec.appendChild(head); sec.appendChild(grid);
+      sec.appendChild(head);
+      /* 🔮 사주·운세 슬림 체험 배너 — 각 게임 분류 상단 (일반 웹만 / 앱 모드 ?app=store 에서는 숨김) */
+      if (!APP_MODE) {
+        var promo = document.createElement('a');
+        promo.className = 'fortune-slim';
+        promo.setAttribute('data-fortune-entry', '1');
+        promo.href = '../fortune/' + (KP.lang || 'ko') + '/';
+        promo.innerHTML = '<span class="fortune-slim__ico" aria-hidden="true">🔮</span><span class="fortune-slim__txt">' + (FORTUNE_PROMO[KP.lang] || FORTUNE_PROMO.ko) + '</span><span class="fortune-slim__go">' + (FORTUNE_PROMO_GO[KP.lang] || FORTUNE_PROMO_GO.ko) + '</span>';
+        sec.appendChild(promo);
+      }
+      sec.appendChild(grid);
       gGrid.appendChild(sec);
       var S = { id: cat.id, label: cat.label, sec: sec, grid: grid, more: more, count: cnt, total: list.length };
       sections[cat.id] = S; sectionList.push(S);
