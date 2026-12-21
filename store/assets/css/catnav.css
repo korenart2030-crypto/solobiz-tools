@@ -65,3 +65,8 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + 12px)}
    앵커·해시 이동도 같은 오프셋을 쓰도록 --hdr·--mtabs-h·--cgenre-h 를 합쳐 둔다. */
 main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + var(--cgenre-h,0px) + 12px)}
 .catnav{position:sticky;top:var(--hdr,60px);z-index:39}
+
+/* 2026-12-22 어르신 가독성 — 대분류 바 글씨 한 단계 확대 */
+.catnav__btn{font-size:13.2px;padding:7px 13px}
+.catnav__btn em{font-size:11.8px}
+@media (max-width:720px){ .catnav__btn{font-size:13px;padding:6px 11px} .catnav__btn em{font-size:11.6px} }

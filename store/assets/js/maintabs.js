@@ -208,6 +208,12 @@
     var cur = "all";
     var genre = "all";
     var q = "";
+    /* 2026-12-22 모바일(≤720px) 분류 바 1줄 접힘/펼침 — 맨 오른쪽 ▾/▴ 버튼, 분류 클릭 이동 후 자동 접힘 */
+    var narrowMq = window.matchMedia ? window.matchMedia("(max-width:720px)") : null;
+    var tabsExpanded = false;
+
+    function isNarrow() { return narrowMq ? narrowMq.matches : (window.innerWidth <= 720); }
+    function tabButtons() { return Array.prototype.slice.call(nav.querySelectorAll("button[data-tab]")); }
 
     function buildNav() {
       var html = ORDER.map(function (k) {
@@ -215,8 +221,59 @@
         return '<button type="button" class="mtab" role="tab" data-tab="' + k + '" aria-selected="' +
           (cur === k ? "true" : "false") + '">' + T.tabs[k] + "<em>" + counts[k] + "</em></button>";
       }).join("");
+      html += '<button type="button" class="mtabs__toggle" data-mtabs-toggle="1" aria-expanded="false" aria-controls="maintabs">▾</button>';
       nav.innerHTML = html;
+      var tg = nav.querySelector(".mtabs__toggle");
+      if (tg) {
+        tg.setAttribute("aria-label", (lang === "ko" ? "분류 더보기" : lang === "ja" ? "カテゴリを広げる" : lang === "zh" ? "展開分類" : "More categories"));
+      }
     }
+
+    function layoutTabs() {
+      var btns = tabButtons();
+      var toggle = nav.querySelector(".mtabs__toggle");
+      if (!toggle) return;
+      if (isNarrow()) {
+        toggle.style.display = "";
+        toggle.textContent = tabsExpanded ? "▴" : "▾";
+        toggle.setAttribute("aria-expanded", tabsExpanded ? "true" : "false");
+      } else {
+        toggle.style.display = "none";
+        btns.forEach(function (b) { b.classList.remove("mtab--off"); });
+        nav.classList.remove("is-collapsed", "is-open");
+        return;
+      }
+      if (tabsExpanded) {
+        nav.classList.remove("is-collapsed"); nav.classList.add("is-open");
+        btns.forEach(function (b) { b.classList.remove("mtab--off"); });
+        return;
+      }
+      nav.classList.remove("is-open"); nav.classList.add("is-collapsed");
+      btns.forEach(function (b) { b.classList.remove("mtab--off"); });
+      /* 한 줄에 들어가는 만큼만 노출 (토글 버튼 자리 제외) — 활성 탭은 항상 보이게 */
+      var cs = window.getComputedStyle(nav);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 6;
+      var avail = nav.clientWidth - toggle.offsetWidth - gap - 2;
+      var widths = btns.map(function (b) { return b.getBoundingClientRect().width; });
+      var visible = [], used = 0;
+      for (var i = 0; i < btns.length; i++) {
+        var add = (visible.length ? gap : 0) + widths[i];
+        if (used + add > avail) break;
+        visible.push(i); used += add;
+      }
+      var active = nav.querySelector('button[data-tab][aria-selected="true"]');
+      var ai = active ? btns.indexOf(active) : -1;
+      if (ai >= 0 && visible.indexOf(ai) === -1) {
+        while (visible.length > 1 && used + gap + widths[ai] > avail) {
+          var d = visible.pop();
+          used -= widths[d] + (visible.length ? gap : 0);
+        }
+        if (used + (visible.length ? gap : 0) + widths[ai] <= avail) { visible.push(ai); visible.sort(function (a, b) { return a - b; }); }
+      }
+      btns.forEach(function (b, idx) { if (visible.indexOf(idx) === -1) b.classList.add("mtab--off"); });
+    }
+
+    function collapseTabs() { tabsExpanded = false; layoutTabs(); }
 
     function buildGenres() {
       var G = T.genres || L.ko.genres;
@@ -355,9 +412,13 @@
     }
 
     nav.addEventListener("click", function (e) {
+      var tg = e.target && e.target.closest ? e.target.closest("button[data-mtabs-toggle]") : null;
+      if (tg) { tabsExpanded = !tabsExpanded; layoutTabs(); syncHdr(); return; }
       var b = e.target && e.target.closest ? e.target.closest("button[data-tab]") : null;
       if (!b) return;
       setTab(b.getAttribute("data-tab"), true);
+      /* 분류 클릭으로 이동하면 모바일 분류 바는 다시 1줄 접힘 */
+      collapseTabs(); syncHdr();
       scrollToFirst(true);
     });
 
@@ -367,6 +428,7 @@
       genre = b.getAttribute("data-genre") || "all";
       syncGenreBar();
       apply(true);
+      collapseTabs(); syncHdr();
     });
 
     showcase.addEventListener("click", function (e) {
@@ -375,6 +437,7 @@
       var k = b.getAttribute("data-tab-open");
       if (ORDER.indexOf(k) === -1) return;
       setTab(k, true);
+      collapseTabs(); syncHdr();
       scrollToFirst(true);
     });
 
@@ -423,8 +486,13 @@
     syncGenreBar();
     apply(false);
     syncHdr();
-    window.addEventListener("resize", syncHdr);
-    window.addEventListener("load", syncHdr);
+    layoutTabs();
+    if (narrowMq) {
+      if (narrowMq.addEventListener) narrowMq.addEventListener("change", function () { layoutTabs(); syncHdr(); });
+      else if (narrowMq.addListener) narrowMq.addListener(function () { layoutTabs(); syncHdr(); });
+    }
+    window.addEventListener("resize", function () { layoutTabs(); syncHdr(); });
+    window.addEventListener("load", function () { layoutTabs(); syncHdr(); });
     window.addEventListener("hashchange", function () { goHash(location.hash); });
     if (location.hash.length > 1) {
       var mapped = goHash(location.hash);

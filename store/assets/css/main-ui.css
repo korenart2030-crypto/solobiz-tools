@@ -196,3 +196,27 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
 .uxblk .btn+.btn{margin-top:0}
 .uxblk .btn{margin-top:2px;align-self:stretch;text-align:center}
 @media (max-width:640px){.uxhub{grid-template-columns:1fr}}
+
+/* ── 2026-12-22 모바일 분류 바 1줄 접힘/펼침(▾/▴) + 어르신 가독성 확대 ───────── */
+.mtabs__toggle{display:none}
+@media (max-width:720px){
+  .mtabs{flex-wrap:nowrap;overflow:hidden;align-items:center}
+  .mtabs.is-open{flex-wrap:wrap;overflow:visible;row-gap:6px}
+  .mtabs .mtab--off{display:none!important}
+  .mtabs__toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:auto;min-width:36px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);font-size:16px;font-weight:900;line-height:1;cursor:pointer}
+  .mtab{padding:7px 12px;font-size:13.2px;gap:5px}
+  .mtab em{font-size:11.8px;padding:1px 5px;min-width:17px}
+  .cgenre{padding:7px 12px;font-size:13.2px}
+  .cgenre em{font-size:11.6px}
+  .subbar__link{font-size:13.2px;gap:4px 8px}
+  .subbar__item{font-size:12.8px}
+  .subbar__c{padding:3px 10px;font-size:12.4px}
+  .catshow__note{font-size:13.2px}
+  .catshow__more span{font-size:12.8px}
+  #store .storewide{font-size:13.2px;line-height:1.55}
+  #chips .chip{padding:8px 12px;font-size:13.2px;line-height:1.25}
+  #chips .chip em{font-size:12px}
+  .hero--slim .hero__kicker{font-size:13.4px}
+  .hero--slim .hero__lede{font-size:14.4px}
+  .hero--slim .stats li{font-size:13.4px;padding:5px 11px}
+}
