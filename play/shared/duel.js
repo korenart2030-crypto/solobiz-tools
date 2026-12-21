@@ -7,7 +7,7 @@
   var KP = window.KP; if (!KP) return;
   var API = window.KORENART_DUEL_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/duel';
   var MEMBER_API = window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
-  var DUEL_GAMES = ['gomoku', 'go', 'janggi', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers', 'hwatu'];
+  var DUEL_GAMES = ['gomoku', 'go', 'janggi', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers'];
   /* 🔥 실전 큰판 — 각 나라 대표 정통 승부 종목 전체에 적용 (언어별 대표 종목 우선) */
   var BIG_BY_LANG = {
     ko: ['hwatu', 'janggi', 'go', 'gomoku', 'shogi', 'xiangqi', 'chess', 'othello', 'connect4', 'checkers', 'hanafuda'],
@@ -207,7 +207,7 @@
       else KP.openGame(gameId);
       KP.toast(KP.t('bigTitle'));
     }
-    function exitBig() { big = null; KP.showHub(); }
+    function exitBig() { big = null; KP.exitGame(); }
     function clearBig() { big = null; }
     function openAllIn(gameId, stage, mode) {
       closeAllIn();
@@ -278,13 +278,17 @@
     }
     function toggleLeaveAfter() { setLeaveAfter(!leaveAfter); }
     function afterRoundCheck(ctx) {
-      /* [이번 판 치고 나가기 예약] — 현재 판이 끝나면 자동 퇴장 */
+      /* [이번 판 치고 나가기] — 현재 판이 끝나면 결과 확인 후 자동으로 팝업을 닫고 허브로 돌아간다 */
       if (!leaveAfter || !ctx) return;
       if (big && big.gameId === ctx.id) {
         KP.toast(KP.t('duelLeftAfter'));
-        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.showHub(); } }, 1700);
+        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(); } }, 1700);
       } else if (KP.duel && KP.duel.waitingNow && KP.duel.waitingNow() && KP.duel.waitingGame() === ctx.id) {
-        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.showHub(); } }, 1500);
+        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.exitGame(); } }, 1500);
+      } else {
+        /* 일반 1인 플레이: 결과를 확인한 뒤(약 1.8초) 자동으로 모달을 닫는다 */
+        KP.toast(KP.t('duelLeftAfter'));
+        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(); } }, 1800);
       }
     }
     function vipStripEl() {
@@ -319,8 +323,12 @@
         if (KP.duel && KP.duel.active && KP.duel.active()) { host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
         if (!gameId) { host.hidden = true; return; }
         var canDuel = DUEL_GAMES.indexOf(gameId) >= 0, canBig = bigAllowed(gameId);
-        if (!canDuel && !canBig) { host.hidden = true; return; }
         host.hidden = false;
+        if (!canDuel && !canBig) {
+          /* 모든 게임 공통: 상단바에 [이번 판 치고 나가기] 버튼을 둔다 */
+          host.appendChild(KP.h('div', { class: 'roombar roombar--solo', 'data-solo-bar': '1' }, [leaveAfterToggleBtn()]));
+          return;
+        }
         if (big && big.gameId === gameId) {
           host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, [
             KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' }),
@@ -519,7 +527,7 @@
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
         KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
         KP.h('button', { class: 'btn btn--sm roombar__toggle' + (KP.room.leaveAfter() ? ' is-armed' : ''), type: 'button', 'data-leave-after': KP.room.leaveAfter() ? '1' : '0', onclick: function () { KP.room.toggleLeaveAfter(); } }, KP.room.leaveAfter() ? KP.t('duelLeaveAfterOn') : KP.t('duelLeaveAfter')),
-        KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.showHub(); } }, KP.t('duelHome'))
+        KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
       ]);
       return cb;
     }
@@ -555,7 +563,7 @@
         box.appendChild(KP.room.vipStripEl());
         box.appendChild(KP.h('div', { class: 'ctrls' }, [
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-again': '1', onclick: function () { var g = gameId; leave(true); start(g); } }, KP.t('duelAgain')),
-          KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-duel-home': '1', onclick: function () { leave(); KP.showHub(); } }, KP.t('duelHome'))
+          KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-duel-home': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
         ]));
         if (KP.cur && KP.cur.def) {
           var holder = document.getElementById('gv-body');

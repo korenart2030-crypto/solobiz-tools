@@ -318,7 +318,8 @@
      ===================================================================== */
   var JANGGI_HAN = { R: '車', H: '馬', E: '象', A: '士', C: '包' };
   A.janggiPiece = function (p, side) {
-    /* p: 'R','H','E','A','K','C','P' 대문자 여부와 side('p'|'a')로 초/한 구분 */
+    /* p: 'R','H','E','A','K','C','P' 대문자 여부와 side('p'|'a')로 초/한 구분
+       — 실제 팔각 나무알: 두께(측면)·나뭇결·상단 하이라이트·양각(음각) 글자 */
     var up = String(p).toUpperCase();
     var isPlayer = side === 'p';
     var glyph;
@@ -326,16 +327,33 @@
     else if (up === 'P') glyph = isPlayer ? '卒' : '兵';
     else glyph = JANGGI_HAN[up] || p;
     var size = (up === 'K' || up === 'R' || up === 'C' || up === 'H') ? 0.96 : (up === 'P' ? 0.78 : 0.88);
-    var col = isPlayer ? '#17694A' : '#B42318';      /* 초(楚)=진한 초록 / 한(漢)=붉은 */
-    var bg1 = isPlayer ? '#F6E3B4' : '#F8E6C2';
-    var bg2 = isPlayer ? '#E2BE7C' : '#E6C583';
+    var col = isPlayer ? '#0F5A3C' : '#A81C12';      /* 초(楚)=진한 초록 / 한(漢)=붉은 */
+    var bg1 = isPlayer ? '#F9E6B6' : '#FBE9C6';
+    var bg2 = isPlayer ? '#D9B271' : '#DDB878';
     var gid = 'jg' + (isPlayer ? 'p' : 'a') + up;
+    var oct = '32,4 68,4 96,32 96,68 68,96 32,96 4,68 4,32';
+    var octIn = '35,11 65,11 89,35 89,65 65,89 35,89 11,65 11,35';
     var s = '<span class="jp jp--' + (isPlayer ? 'p' : 'a') + (up === 'K' ? ' jp--k' : '') + ' jp--' + up + '" style="width:' + Math.round(size * 100) + '%">' +
       '<svg viewBox="0 0 100 100" class="jp-svg" aria-hidden="true">' +
-      '<defs><radialGradient id="' + gid + '" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6DE"/><stop offset=".55" stop-color="' + bg1 + '"/><stop offset="1" stop-color="' + bg2 + '"/></radialGradient></defs>' +
-      '<polygon points="32,6 68,6 94,32 94,68 68,94 32,94 6,68 6,32" fill="url(#' + gid + ')" stroke="#6B4A1E" stroke-width="3.4"/>' +
-      '<polygon points="35,13 65,13 87,35 87,65 65,87 35,87 13,65 13,35" fill="none" stroke="' + col + '" stroke-width="1.8" opacity=".7"/>' +
-      '<text x="50" y="69" text-anchor="middle" font-size="' + (up === 'K' ? 50 : 48) + '" font-weight="900" fill="' + col + '" class="glyph-trad" style="font-family:\'Batang\',\'Noto Serif KR\',\'Nanum Myeongjo\',serif">' + glyph + '</text>' +
+      '<defs>' +
+      '<radialGradient id="' + gid + '" cx="34%" cy="28%" r="82%"><stop offset="0" stop-color="#FFF9E8"/><stop offset=".42" stop-color="' + bg1 + '"/><stop offset=".82" stop-color="' + bg2 + '"/><stop offset="1" stop-color="#B98A48"/></radialGradient>' +
+      '<linearGradient id="' + gid + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6763A"/><stop offset="1" stop-color="#5E3E14"/></linearGradient>' +
+      '<linearGradient id="' + gid + 'H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      /* 나무알 두께(아래쪽 측면) */
+      '<polygon points="32,8 68,8 96,36 96,72 68,100 32,100 4,72 4,36" fill="url(#' + gid + 'S)"/>' +
+      /* 팔각 윗면 */
+      '<polygon points="32,4 68,4 96,32 96,68 68,96 32,96 4,68 4,32" fill="url(#' + gid + ')" stroke="#6B4A1E" stroke-width="2.6"/>' +
+      /* 나뭇결 */
+      '<g fill="none" stroke="#B88748" stroke-width=".8" opacity=".5"><path d="M12 34 Q30 28 50 34 T88 34"/><path d="M10 50 Q34 44 52 50 T90 50"/><path d="M12 66 Q30 60 50 66 T88 66"/><path d="M20 24 Q32 20 44 24"/></g>' +
+      /* 베벨 하이라이트 */
+      '<path d="M8 32 L32 8 L52 8" fill="none" stroke="url(#' + gid + 'H)" stroke-width="3" stroke-linecap="round"/>' +
+      /* 음각 테두리 */
+      '<polygon points="' + octIn + '" fill="none" stroke="' + col + '" stroke-width="1.9" opacity=".72"/>' +
+      '<polygon points="34,9 66,9 91,34 91,66 66,91 34,91 9,66 9,34" fill="none" stroke="#8A5E22" stroke-width=".8" opacity=".45"/>' +
+      /* 양각 글자(그림자 + 본 글자) */
+      '<text x="50.8" y="70.2" text-anchor="middle" font-size="' + (up === 'K' ? 49 : 47) + '" font-weight="900" fill="#FFFFFF" opacity=".65" style="font-family:\'Batang\',\'Noto Serif KR\',\'Nanum Myeongjo\',serif">' + glyph + '</text>' +
+      '<text x="50" y="69" text-anchor="middle" font-size="' + (up === 'K' ? 49 : 47) + '" font-weight="900" fill="' + col + '" stroke="#4A2E0A" stroke-width=".6" class="glyph-trad" style="font-family:\'Batang\',\'Noto Serif KR\',\'Nanum Myeongjo\',serif">' + glyph + '</text>' +
       '</svg></span>';
     return s;
   };
@@ -357,15 +375,32 @@
   };
 
   /* =====================================================================
-     3) 일본 쇼기 — 오각 나무말 (駒)
+     3) 일본 쇼기 — 오각 나무말 (駒) · 두께·나뭇결·양각 글자 실물 질감 (2026-12-21 고도화)
      ===================================================================== */
+  var __uid = 0;
   A.shogiPiece = function (glyph, gote, promoted) {
+    var u = 'sp' + (++__uid);
     var s = '<span class="spiece ' + (gote ? 'spiece--g' : 'spiece--s') + (promoted ? ' spiece--promo' : '') + '">' +
       '<svg viewBox="0 0 100 110" class="spiece-svg" aria-hidden="true">' +
-      '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE7B4"/><stop offset="1" stop-color="#E3B96A"/></linearGradient></defs>' +
-      '<polygon points="50,3 88,26 88,104 12,104 12,26" fill="url(#sk)" stroke="#7A5A2A" stroke-width="3.2"/>' +
-      '<polygon points="50,11 81,31 81,97 19,97 19,31" fill="none" stroke="#A87E3C" stroke-width="1.2" opacity=".7"/>' +
-      '<text x="50" y="80" text-anchor="middle" font-size="50" font-weight="900" fill="' + (promoted ? '#C42B20' : '#221A0C') + '" class="glyph-trad" style="font-family:\'Hiragino Mincho ProN\',\'Yu Mincho\',\'Noto Serif JP\',serif">' + glyph + '</text>' +
+      '<defs>' +
+      '<linearGradient id="' + u + 'F" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset=".45" stop-color="#F6DCA0"/><stop offset="1" stop-color="#D9AD5C"/></linearGradient>' +
+      '<linearGradient id="' + u + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98840"/><stop offset="1" stop-color="#6B4214"/></linearGradient>' +
+      '<linearGradient id="' + u + 'H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      /* 나무말 두께(오른쪽·아래 옆면) */
+      '<polygon points="50,8 93,31 93,107 17,107 17,31" fill="url(#' + u + 'S)" stroke="#5A3A12" stroke-width="2"/>' +
+      /* 앞면(오각) */
+      '<polygon points="50,3 88,26 88,102 12,102 12,26" fill="url(#' + u + 'F)" stroke="#6B4A1E" stroke-width="2.8" stroke-linejoin="round"/>' +
+      /* 나뭇결 */
+      '<g fill="none" stroke="#C0914A" stroke-width=".8" opacity=".5"><path d="M20 42 Q36 38 50 42 T82 42"/><path d="M19 60 Q38 55 52 60 T83 60"/><path d="M20 78 Q36 74 50 78 T82 78"/><path d="M24 32 Q36 28 48 32"/></g>' +
+      /* 베벨 하이라이트 */
+      '<path d="M16 28 L48 8" stroke="url(#' + u + 'H)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      /* 음각 테두리 */
+      '<polygon points="50,12 81,31 81,96 19,96 19,31" fill="none" stroke="#9A6E2E" stroke-width="1.3" opacity=".65"/>' +
+      '<polygon points="50,15 78,33 78,93 22,93 22,33" fill="none" stroke="#FFF6DC" stroke-width=".8" opacity=".5"/>' +
+      /* 양각 글자(그림자 + 본 글자) */
+      '<text x="51.4" y="81.2" text-anchor="middle" font-size="50" font-weight="900" fill="#FFFFFF" opacity=".6" class="glyph-trad" style="font-family:\'Hiragino Mincho ProN\',\'Yu Mincho\',\'Noto Serif JP\',serif">' + glyph + '</text>' +
+      '<text x="50" y="80" text-anchor="middle" font-size="50" font-weight="900" fill="' + (promoted ? '#C42B20' : '#1E160A') + '" stroke="#5A3A12" stroke-width=".5" class="glyph-trad" style="font-family:\'Hiragino Mincho ProN\',\'Yu Mincho\',\'Noto Serif JP\',serif">' + glyph + '</text>' +
       '</svg></span>';
     return s;
   };
@@ -375,201 +410,417 @@
      ===================================================================== */
   A.xiangqiPiece = function (glyph, isRed) {
     var col = isRed ? '#C42B20' : '#1B1B1F';
+    var u = 'xq' + (++__uid);
     return '<span class="xpiece ' + (isRed ? 'xpiece--r' : 'xpiece--b') + '">' +
       '<svg viewBox="0 0 100 100" class="xpiece-svg" aria-hidden="true">' +
-      '<defs><radialGradient id="xq' + (isRed ? 'r' : 'b') + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".6" stop-color="#F3DDB0"/><stop offset="1" stop-color="#D9B77A"/></radialGradient></defs>' +
-      '<circle cx="50" cy="50" r="46" fill="url(#xq' + (isRed ? 'r' : 'b') + ')" stroke="#7A5A2A" stroke-width="3"/>' +
-      '<circle cx="50" cy="50" r="38" fill="none" stroke="' + col + '" stroke-width="2.4"/>' +
-      '<text x="50" y="68" text-anchor="middle" font-size="50" font-weight="900" fill="' + col + '" class="glyph-trad" style="font-family:\'KaiTi\',\'BiauKai\',\'DFKai-SB\',\'Noto Serif TC\',serif">' + glyph + '</text>' +
+      '<defs>' +
+      '<radialGradient id="' + u + '" cx="34%" cy="28%" r="82%"><stop offset="0" stop-color="#FFFBF0"/><stop offset=".45" stop-color="#F8E2B6"/><stop offset=".85" stop-color="#D9B074"/><stop offset="1" stop-color="#A87A42"/></radialGradient>' +
+      '<linearGradient id="' + u + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6A32"/><stop offset="1" stop-color="#4A2A0E"/></linearGradient>' +
+      '<linearGradient id="' + u + 'H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      /* 나무알 두께(아래 옆면) */
+      '<circle cx="50" cy="55" r="45" fill="url(#' + u + 'S)" stroke="#3E2408" stroke-width="2"/>' +
+      /* 앞면 */
+      '<circle cx="50" cy="49" r="45" fill="url(#' + u + ')" stroke="#6B4A1E" stroke-width="2.6"/>' +
+      /* 나뭇결 */
+      '<g fill="none" stroke="#B98848" stroke-width=".8" opacity=".45"><path d="M12 44 Q50 36 88 44"/><path d="M10 56 Q50 48 90 56"/><path d="M16 68 Q50 61 84 68"/></g>' +
+      /* 베벨 하이라이트 */
+      '<path d="M13 42 A39 39 0 0 1 44 10" fill="none" stroke="url(#' + u + 'H)" stroke-width="3.4" stroke-linecap="round"/>' +
+      /* 음각 이중 테 · 양각 글자 */
+      '<circle cx="50" cy="49" r="39.5" fill="none" stroke="' + col + '" stroke-width="2.4" opacity=".8"/>' +
+      '<circle cx="50" cy="49" r="35.5" fill="none" stroke="' + col + '" stroke-width=".9" opacity=".45"/>' +
+      '<text x="51.6" y="67.6" text-anchor="middle" font-size="47" font-weight="900" fill="#FFFFFF" opacity=".62" class="glyph-trad" style="font-family:\'KaiTi\',\'BiauKai\',\'DFKai-SB\',\'Noto Serif TC\',serif">' + glyph + '</text>' +
+      '<text x="50" y="66" text-anchor="middle" font-size="47" font-weight="900" fill="' + col + '" stroke="#3E2408" stroke-width=".5" class="glyph-trad" style="font-family:\'KaiTi\',\'BiauKai\',\'DFKai-SB\',\'Noto Serif TC\',serif">' + glyph + '</text>' +
       '</svg></span>';
   };
   A.xiangqiBoardBg = function () {
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" preserveAspectRatio="none">' +
-      '<rect width="900" height="1000" fill="#F4DCA8"/>' +
-      '<g stroke="#DDBF83" stroke-width="3" opacity=".55"><path d="M0 150 Q300 130 900 170"/><path d="M0 420 Q400 390 900 440"/><path d="M0 700 Q300 680 900 720"/><path d="M0 900 Q400 880 900 910"/></g>' +
-      '<rect x="0" y="440" width="900" height="120" fill="#F9EBC8" opacity=".7"/>' +
+      '<defs>' +
+      '<linearGradient id="xqb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E4B4"/><stop offset=".5" stop-color="#EFD199"/><stop offset="1" stop-color="#DDB878"/></linearGradient>' +
+      '<radialGradient id="xqv" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5A3A10" stop-opacity=".34"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="900" height="1000" fill="url(#xqb)"/>' +
+      '<g stroke="#D0A55E" stroke-width="3" opacity=".55"><path d="M0 90 Q300 74 900 104"/><path d="M0 210 Q400 190 900 224"/><path d="M0 330 Q300 314 900 344"/><path d="M0 700 Q300 680 900 720"/><path d="M0 840 Q400 820 900 856"/><path d="M0 950 Q300 934 900 964"/></g>' +
+      '<rect x="0" y="440" width="900" height="120" fill="#FBF0D2" opacity=".78"/>' +
       '<text x="220" y="520" text-anchor="middle" font-size="62" font-weight="900" fill="#B4552A" opacity=".85" class="glyph-trad" style="font-family:\'KaiTi\',\'DFKai-SB\',serif">楚 河</text>' +
       '<text x="680" y="520" text-anchor="middle" font-size="62" font-weight="900" fill="#B4552A" opacity=".85" class="glyph-trad" style="font-family:\'KaiTi\',\'DFKai-SB\',serif">漢 界</text>' +
+      /* 궁성 대각선(위·아래 3×3) */
+      '<g stroke="#8A5A22" stroke-width="4" fill="none" opacity=".85">' +
+      '<line x1="300" y1="0" x2="600" y2="300"/><line x1="600" y1="0" x2="300" y2="300"/>' +
+      '<line x1="300" y1="700" x2="600" y2="1000"/><line x1="600" y1="700" x2="300" y2="1000"/></g>' +
+      /* 네 모서리 장식 */
       '<g stroke="#8A5A22" stroke-width="5" fill="none">' +
       '<line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/>' +
       '<line x1="800" y1="0" x2="900" y2="100"/><line x1="900" y1="0" x2="800" y2="100"/>' +
       '<line x1="0" y1="900" x2="100" y2="1000"/><line x1="100" y1="900" x2="0" y2="1000"/>' +
       '<line x1="800" y1="900" x2="900" y2="1000"/><line x1="900" y1="900" x2="800" y2="1000"/></g>' +
+      '<rect width="900" height="1000" fill="url(#xqv)"/>' +
+      '<rect x="14" y="14" width="872" height="972" fill="none" stroke="#6B3E12" stroke-width="6" opacity=".55" rx="16"/>' +
       '</svg>';
     return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) + '")';
   };
   A.shogiBoardBg = function () {
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" preserveAspectRatio="none">' +
-      '<rect width="900" height="1000" fill="#F3D9A2"/>' +
-      '<g stroke="#DDBF83" stroke-width="3" opacity=".6"><path d="M0 130 Q300 110 900 150"/><path d="M0 380 Q400 350 900 400"/><path d="M0 630 Q300 610 900 650"/><path d="M0 860 Q400 840 900 870"/></g>' +
-      '<g fill="#6B4A1E"><circle cx="300" cy="333" r="9"/><circle cx="600" cy="333" r="9"/><circle cx="300" cy="667" r="9"/><circle cx="600" cy="667" r="9"/></g>' +
+      '<defs>' +
+      '<linearGradient id="shb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE6B8"/><stop offset=".5" stop-color="#F0D092"/><stop offset="1" stop-color="#D8B06A"/></linearGradient>' +
+      '<radialGradient id="shv" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5A3A10" stop-opacity=".32"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="900" height="1000" fill="url(#shb)"/>' +
+      '<g stroke="#D2A55E" stroke-width="3" opacity=".55"><path d="M0 80 Q300 64 900 94"/><path d="M0 210 Q400 190 900 224"/><path d="M0 370 Q300 354 900 384"/><path d="M0 540 Q400 520 900 554"/><path d="M0 700 Q300 684 900 714"/><path d="M0 860 Q400 840 900 874"/><path d="M0 950 Q300 934 900 964"/></g>' +
+      /* 星(별) 자리 — 쇼기판 전통 은별 */
+      '<g fill="#5A3A12"><circle cx="300" cy="333" r="10"/><circle cx="600" cy="333" r="10"/><circle cx="300" cy="667" r="10"/><circle cx="600" cy="667" r="10"/></g>' +
+      '<g fill="#FFF3CE" opacity=".65"><circle cx="297" cy="330" r="3"/><circle cx="597" cy="330" r="3"/><circle cx="297" cy="664" r="3"/><circle cx="597" cy="664" r="3"/></g>' +
+      '<rect width="900" height="1000" fill="url(#shv)"/>' +
+      '<rect x="14" y="14" width="872" height="972" fill="none" stroke="#6B3E12" stroke-width="6" opacity=".55" rx="16"/>' +
       '</svg>';
     return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) + '")';
   };
 
   /* =====================================================================
-     5) 체스 — 스타운턴 기물 실루엣
+     5) 체스 — 스타운턴 기물 (대리석·상아/흑단 광택 + 입체 음영·조각 디테일) 2026-12-21 고도화
      ===================================================================== */
   A.chessPiece = function (p) {
     var lower = String(p).toLowerCase();
     var white = p === String(p).toUpperCase();
-    var fill = white ? 'url(#cw)' : 'url(#cb)';
-    var stroke = white ? '#2B2B33' : '#0E0F12';
-    var gid = white ? 'cw' : 'cb';
-    var body = '';
+    var stroke = white ? '#5A4A32' : '#050607';
+    var u = 'ch' + (++__uid);
+    var fill = 'url(#' + u + 'B)', side = 'url(#' + u + 'S)', hi = 'url(#' + u + 'H)', shade = 'url(#' + u + 'D)';
+    var body = '', hl = '', det = '';
     if (lower === 'p') {
-      body = '<circle cx="50" cy="34" r="14"/><path d="M36 48 Q50 42 64 48 L70 76 Q50 86 30 76 Z"/><rect x="24" y="78" width="52" height="12" rx="4"/>';
+      det = '<circle cx="50" cy="31" r="12"/><ellipse cx="50" cy="44.5" rx="14" ry="4.4"/><path d="M37 48 Q41 62 31 79 L69 79 Q59 62 63 48 Z"/>';
+      hl = '<path d="M40.5 29 Q42 22 49 21" stroke="#FFFFFF" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/><path d="M39 50 Q37 64 33 76" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>';
     } else if (lower === 'r') {
-      body = '<path d="M28 24 L36 24 L36 34 L44 34 L44 24 L56 24 L56 34 L64 34 L64 24 L72 24 L72 44 L64 52 L66 78 L78 84 L78 92 L22 92 L22 84 L34 78 L36 52 L28 44 Z"/>';
+      det = '<path d="M28 19 L37 19 L37 28 L44.5 28 L44.5 19 L55.5 19 L55.5 28 L63 28 L63 19 L72 19 L72 34 L65 40 L61 44 L64 72 L70 78 L70 86 L30 86 L30 78 L36 72 L39 44 L35 40 L28 34 Z"/>';
+      hl = '<path d="M31 22 L31 32" stroke="#FFFFFF" stroke-width="2.4" opacity=".55" stroke-linecap="round"/><path d="M40 46 L44 74" stroke="#FFFFFF" stroke-width="2.2" opacity=".4" stroke-linecap="round"/>';
+      body = '<path d="M36 24 L36 32" stroke="' + stroke + '" stroke-width="2.2" opacity=".55"/><path d="M64 24 L64 32" stroke="' + stroke + '" stroke-width="2.2" opacity=".55"/><path d="M38 46 L62 46" stroke="' + stroke + '" stroke-width="2" opacity=".4"/>';
     } else if (lower === 'n') {
-      body = '<path d="M34 92 L32 76 Q30 60 42 48 L38 40 Q48 34 58 40 Q72 44 74 60 Q76 76 68 84 L70 92 Z"/><path d="M44 46 Q52 40 60 46" fill="none" stroke="' + stroke + '" stroke-width="2"/>';
+      det = '<path d="M33 79 L32 70 Q29 59 35 49 Q40 41 47 38 L43 28 Q48 27 52 31 L48 37 Q50 38 54 37 Q67 41 70 55 Q72 66 64 73 L66 79 Z"/><path d="M43 28 L46 19 Q51 23 52 31 Z"/>';
+      hl = '<path d="M41 43 Q46 36 53 35" stroke="#FFFFFF" stroke-width="2.6" fill="none" opacity=".6" stroke-linecap="round"/><path d="M37 66 Q37 56 41 50" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>';
+      body = '<circle cx="56" cy="45" r="1.9" fill="' + stroke + '"/><path d="M60 57 Q63 58 64 60" stroke="' + stroke + '" stroke-width="1.6" fill="none" opacity=".65"/><path d="M48 32 Q55 34 58 41" stroke="' + stroke + '" stroke-width="1.8" fill="none" opacity=".5"/>';
     } else if (lower === 'b') {
-      body = '<path d="M50 14 Q62 26 62 40 Q62 52 54 58 L62 78 L74 84 L74 92 L26 92 L26 84 L38 78 L46 58 Q38 52 38 40 Q38 26 50 14 Z"/><circle cx="50" cy="16" r="5"/><path d="M44 72 L56 72" stroke="' + stroke + '" stroke-width="4"/>';
+      det = '<circle cx="50" cy="14" r="5"/><path d="M50 19 Q65 30 63 45 Q61 55 55 59 L37 79 L63 79 Q59 60 56 59 Z"/><path d="M45 59 Q39 55 37 45 Q35 30 50 19 Z"/>';
+      hl = '<path d="M44 28 Q40 36 41 45" stroke="#FFFFFF" stroke-width="2.6" fill="none" opacity=".65" stroke-linecap="round"/><path d="M48 62 Q44 70 41 77" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>';
+      body = '<path d="M52 28 L46 42" stroke="' + stroke + '" stroke-width="2.4" stroke-linecap="round"/><path d="M42 60 L58 60" stroke="' + stroke + '" stroke-width="2.6" opacity=".7"/>';
     } else if (lower === 'q') {
-      body = '<path d="M24 34 L32 56 L40 30 L50 54 L60 30 L68 56 L76 34 L72 64 L62 80 L68 88 L68 93 L32 93 L32 88 L38 80 L28 64 Z"/><circle cx="24" cy="30" r="5"/><circle cx="40" cy="26" r="5"/><circle cx="60" cy="26" r="5"/><circle cx="76" cy="30" r="5"/><circle cx="50" cy="22" r="5"/>';
+      det = '<path d="M26 35 L34 52 L39 31 L47 50 L50 25 L53 50 L61 31 L66 52 L74 35 L71 60 L64 79 L36 79 L29 60 Z"/><circle cx="26" cy="31" r="4.4"/><circle cx="39" cy="27" r="4.4"/><circle cx="50" cy="22" r="5"/><circle cx="61" cy="27" r="4.4"/><circle cx="74" cy="31" r="4.4"/>';
+      hl = '<path d="M31 37 L35 51" stroke="#FFFFFF" stroke-width="2.2" opacity=".55" stroke-linecap="round"/><path d="M44 28 Q47 24 50 24" stroke="#FFFFFF" stroke-width="2.2" opacity=".65" stroke-linecap="round"/><path d="M38 62 L41 76" stroke="#FFFFFF" stroke-width="2" opacity=".4" stroke-linecap="round"/>';
+      body = '<path d="M30 60 L70 60" stroke="' + stroke + '" stroke-width="2.2" opacity=".6"/><path d="M36 64 L64 64" stroke="' + stroke + '" stroke-width="1.4" opacity=".45"/><path d="M34 52 L40 36 M66 52 L60 36" stroke="' + stroke + '" stroke-width="1.5" opacity=".4"/>';
     } else if (lower === 'k') {
-      body = '<rect x="46" y="8" width="8" height="20" rx="2"/><rect x="40" y="14" width="20" height="7" rx="2"/><path d="M30 44 Q44 58 56 42 Q64 36 70 44 L74 64 L62 80 L68 88 L68 93 L32 93 L32 88 L38 80 L26 64 Z"/>';
+      det = '<rect x="47" y="6" width="6" height="18" rx="2"/><rect x="41.5" y="11" width="17" height="5.5" rx="2"/><path d="M30 36 Q42 44 50 32 Q58 44 70 36 L72 58 L64 79 L36 79 L28 58 Z"/>';
+      hl = '<path d="M32 40 Q40 45 46 39" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/><path d="M33 60 L36 75" stroke="#FFFFFF" stroke-width="2" opacity=".4" stroke-linecap="round"/>';
+      body = '<path d="M48.5 8 L48.5 21" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/><path d="M30 58 L70 58" stroke="' + stroke + '" stroke-width="2.2" opacity=".6"/><path d="M34 62 L66 62" stroke="' + stroke + '" stroke-width="1.4" opacity=".45"/><path d="M50 36 L50 52" stroke="' + stroke + '" stroke-width="1.8" opacity=".45"/>';
     }
+    var base = '<ellipse cx="50" cy="89" rx="30" ry="6.5" fill="url(#' + u + 'S)" stroke="' + stroke + '" stroke-width="1.6"/>' +
+      '<rect x="20" y="78" width="60" height="10" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<ellipse cx="50" cy="78" rx="30" ry="6.4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      '<path d="M25 76 Q34 71 47 72" stroke="#FFFFFF" stroke-width="2.2" fill="none" opacity=".55" stroke-linecap="round"/>';
     return '<span class="piece ' + (white ? 'piece--w' : 'piece--b') + '">' +
       '<svg viewBox="0 0 100 100" class="piece-svg" aria-hidden="true">' +
       '<defs>' +
-      '<linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF8"/><stop offset=".55" stop-color="#F3ECDC"/><stop offset="1" stop-color="#CDBFA0"/></linearGradient>' +
-      '<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A5F6A"/><stop offset=".5" stop-color="#2C3038"/><stop offset="1" stop-color="#101216"/></linearGradient>' +
+      '<linearGradient id="' + u + 'B" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + (white ? '#FFFDF6' : '#7C8494') + '"/><stop offset=".38" stop-color="' + (white ? '#F7F0DF' : '#4E5562') + '"/><stop offset=".78" stop-color="' + (white ? '#DFD1B2' : '#23272F') + '"/><stop offset="1" stop-color="' + (white ? '#B59E72' : '#0A0C10') + '"/></linearGradient>' +
+      '<linearGradient id="' + u + 'S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (white ? '#B49E72' : '#1B1E24') + '"/><stop offset="1" stop-color="' + (white ? '#6B5636' : '#000000') + '"/></linearGradient>' +
+      '<linearGradient id="' + u + 'H" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="' + u + 'D" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".38"/></linearGradient>' +
       '</defs>' +
-      '<g fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round">' + body + '</g>' +
+      '<ellipse cx="50" cy="91" rx="31" ry="5.6" fill="#000000" opacity=".26"/>' +
+      base +
+      '<g fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round">' + det + '</g>' +
+      /* 오른쪽 그늘 · 왼쪽 하이라이트 · 조각 디테일 */
+      '<path d="' + (lower === 'p' ? 'M50 19 A12 12 0 0 1 62 31 Q64 40 62 45 Q66 60 69 78 L50 78 Z' : (lower === 'n' ? 'M54 37 Q67 41 70 55 Q72 66 64 73 L66 79 L52 79 L52 40 Z' : (lower === 'r' ? 'M50 19 L55.5 19 L55.5 28 L63 28 L63 19 L72 19 L72 34 L65 40 L61 44 L64 72 L70 78 L70 86 L50 86 Z' : (lower === 'b' ? 'M50 19 Q65 30 63 45 Q61 55 56 59 L63 79 L50 79 Z' : (lower === 'q' ? 'M50 22 L53 50 L61 31 L66 52 L74 35 L71 60 L64 79 L50 79 Z' : 'M50 6 L53 6 L53 24 L58.5 24 L58.5 36 Q58 44 50 44 Z'))))) + '" fill="' + shade + '"/>' +
+      hl + body +
       '</svg></span>';
   };
 
   /* =====================================================================
-     6) 마작패 — 상아색 입체 패 (萬·筒·索·風牌·三元牌 + 花牌)
+     5-b) 상아빛 3D 입체 주사위 (야추·백개먼 공용) — 6면 큐브 + 무광 음각 핍
+     ===================================================================== */
+  A.DIE_PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [0, 2], [2, 0], [2, 2]], 5: [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]], 6: [[0, 0], [0, 2], [1, 0], [1, 2], [2, 0], [2, 2]] };
+  A.dieFace = function (v) {
+    var pos = A.DIE_PIPS[v] || [];
+    var red = (v === 1 || v === 4);
+    var s = '<span class="dieface__pips' + (red ? ' dieface__pips--red' : '') + '">';
+    for (var i = 0; i < pos.length; i++) {
+      if (v === 1) s += '<i class="diepip diepip--big"></i>';
+      else s += '<i class="diepip" style="grid-area:' + (pos[i][0] + 1) + '/' + (pos[i][1] + 1) + '"></i>';
+    }
+    return s + '</span>';
+  };
+  /* 큐브 6면: front=1, back=6, right=3, left=4, top=2, bottom=5 (마주보는 면의 합 7) */
+  A.dieCube = function () {
+    return '<span class="die3d__cube">' +
+      '<span class="dieface dieface--front" data-face="1">' + A.dieFace(1) + '</span>' +
+      '<span class="dieface dieface--back" data-face="6">' + A.dieFace(6) + '</span>' +
+      '<span class="dieface dieface--right" data-face="3">' + A.dieFace(3) + '</span>' +
+      '<span class="dieface dieface--left" data-face="4">' + A.dieFace(4) + '</span>' +
+      '<span class="dieface dieface--top" data-face="2">' + A.dieFace(2) + '</span>' +
+      '<span class="dieface dieface--bottom" data-face="5">' + A.dieFace(5) + '</span>' +
+      '</span>';
+  };
+  /* 값 v가 앞을 보도록 하는 큐브 회전각(deg) */
+  A.dieRot = function (v) {
+    return ({ 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] })[v] || [0, 0];
+  };
+  A.die3DHTML = function (v, extraCls) {
+    var r = A.dieRot(v);
+    return '<span class="die3d ' + (extraCls || '') + '"><span class="die3d__cube" style="transform:rotateX(' + r[0] + 'deg) rotateY(' + r[1] + 'deg)">' + A.dieCube().replace('<span class="die3d__cube">', '').replace(/<\/span>$/, '') + '</span></span>';
+  };
+
+  /* =====================================================================
+     6) 마작패 — 상아색 두꺼운 입체 패 (3D 베벨 · 초록/파랑 뒷면 · 萬·筒·索·風牌·三元牌 + 花牌)
      ===================================================================== */
   var MAHJONG_HONOR = ['東', '南', '西', '北', '中', '發', '白'];
   var MAHJONG_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
-  var PIN_COL = { 1: '#2E5FA3', 2: '#1E7A4B', 3: '#C8372D', 4: '#2E5FA3', 5: '#1E7A4B', 6: '#C8372D', 7: '#2E5FA3', 8: '#1E7A4B', 9: '#C8372D' };
+  var PIN_COL = { 1: '#1B6E45', 2: '#1B6E45', 3: '#C8372D', 4: '#1E5A9E', 5: '#1B6E45', 6: '#C8372D', 7: '#1E5A9E', 8: '#1B6E45', 9: '#C8372D' };
+  var MJ_SERIF = "font-family:'Songti SC','SimSun','Noto Serif TC','PMingLiU','Batang',serif";
+  function mjDot(x, y, r, c) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.64).toFixed(2) + '" fill="#FFFDF2"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.3).toFixed(2) + '" fill="' + c + '"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.11).toFixed(2) + '" fill="#FFFDF2"/>';
+  }
+  function mjBam(x, y, c) {
+    return '<g>' +
+      '<rect x="' + (x - 3.5) + '" y="' + (y - 8.5) + '" width="7" height="17" rx="3.4" fill="' + c + '"/>' +
+      '<rect x="' + (x - 3.5) + '" y="' + (y - 1) + '" width="7" height="2" fill="#FFF8E0" opacity=".92"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 8.2) + '" rx="3.4" ry="1.3" fill="#FFF8E0" opacity=".55"/>' +
+      '<rect x="' + (x - 1.2) + '" y="' + (y - 7) + '" width="2.4" height="12" rx="1.2" fill="#FFFFFF" opacity=".3"/>' +
+      '</g>';
+  }
   A.mahjongFace = function (t) {
     /* t: 0..8 萬 / 9..17 筒 / 18..26 索 / 27..33 字牌 / 34..41 花牌 */
     var face = '';
-    if (t < 9) {
-      face = '<text x="30" y="38" text-anchor="middle" font-size="26" font-weight="900" fill="#1B3A6B" class="glyph-trad">' + MAHJONG_NUM[t] + '</text>' +
-        '<text x="30" y="70" text-anchor="middle" font-size="27" font-weight="900" fill="#C42B20" class="glyph-trad">萬</text>';
-    } else if (t < 18) {
-      var n = t - 8, col = PIN_COL[n];
-      if (n === 1) face = '<circle cx="30" cy="42" r="17" fill="none" stroke="#1E7A4B" stroke-width="5"/><circle cx="30" cy="42" r="7" fill="#C8372D"/>';
-      else {
-        var pos = [[30, 58], [16, 26], [44, 26], [16, 62], [44, 62], [16, 20], [44, 20], [16, 42], [44, 42]];
-        if (n === 2) pos = [[30, 24], [30, 60]];
-        else if (n === 3) pos = [[18, 20], [30, 42], [42, 64]];
-        else if (n === 4) pos = [[18, 24], [42, 24], [18, 60], [42, 60]];
-        else if (n === 5) pos = [[16, 20], [44, 20], [30, 42], [16, 64], [44, 64]];
-        for (var i = 0; i < n; i++) face += '<circle cx="' + pos[i][0] + '" cy="' + pos[i][1] + '" r="6" fill="' + col + '"/><circle cx="' + pos[i][0] + '" cy="' + pos[i][1] + '" r="2.4" fill="#FFF6D8"/>';
-      }
-    } else if (t < 27) {
-      var m = t - 17;
-      if (m === 1) {
-        face = '<path d="M30 16 Q40 24 38 40 Q46 46 42 64 Q34 72 30 80 Q26 72 18 64 Q14 46 22 40 Q20 24 30 16 Z" fill="#1E7A4B"/>' +
-          '<path d="M30 26 L30 74" stroke="#FFF6D8" stroke-width="2.4"/>' +
-          '<path d="M14 44 Q22 38 30 44 M46 44 Q38 38 30 44" stroke="#C8372D" stroke-width="3" fill="none"/>';
+    if (t < 9) { /* 萬子 */
+      face = '<text x="30" y="35" text-anchor="middle" font-size="25" font-weight="900" fill="#16305E" class="glyph-trad" style="' + MJ_SERIF + '">' + MAHJONG_NUM[t] + '</text>' +
+        '<text x="30" y="69" text-anchor="middle" font-size="29" font-weight="900" fill="#C0241A" class="glyph-trad" style="' + MJ_SERIF + '">萬</text>';
+    } else if (t < 18) { /* 筒子 — 동심원(핀즈) */
+      var n = t - 8;
+      if (n === 1) {
+        face = '<circle cx="30" cy="42" r="19" fill="#1B6E45"/>' +
+          '<circle cx="30" cy="42" r="15.5" fill="#FFFDF2"/>' +
+          '<circle cx="30" cy="42" r="11.5" fill="#C8372D"/>' +
+          '<circle cx="30" cy="42" r="7.2" fill="#FFFDF2"/>' +
+          '<circle cx="30" cy="42" r="3.6" fill="#1B6E45"/>' +
+          '<circle cx="24.5" cy="36.5" r="2" fill="#FFFFFF" opacity=".7"/>';
       } else {
-        var cols = m === 6 ? ['#1E7A4B', '#C8372D'] : (m === 9 ? ['#2E5FA3', '#C8372D', '#1E7A4B'] : ['#2E5FA3', '#1E7A4B']);
-        var rows = m <= 3 ? m : (m === 9 ? 3 : Math.ceil(m / 2));
-        var colsN = m === 9 ? 3 : (m === 1 ? 1 : 2);
-        var idx = 0;
-        for (var r = 0; r < rows; r++) for (var c = 0; c < colsN; c++) {
-          if (idx >= m) break;
-          var bx = 30 + (c - (colsN - 1) / 2) * 17, by = 22 + r * (44 / Math.max(1, rows - 1 || 1)) * (rows > 1 ? 1 : 0.5) + (rows === 1 ? 12 : 0);
-          if (m === 3) { bx = [20, 40, 30][idx]; by = [20, 26, 44][idx]; }
-          if (m === 4) { bx = [18, 42, 18, 42][idx]; by = [22, 22, 58, 58][idx]; }
-          if (m === 5) { bx = [16, 44, 30, 16, 44][idx]; by = [20, 20, 42, 64, 64][idx]; }
-          if (m === 6) { bx = [17, 43, 17, 43, 17, 43][idx]; by = [20, 20, 42, 42, 64, 64][idx]; }
-          if (m === 7) { bx = [16, 44, 16, 44, 30, 30, 30][idx]; by = [18, 18, 38, 38, 28, 50, 70][idx]; }
-          if (m === 8) { bx = [16, 44, 16, 44, 16, 44, 16, 44][idx]; by = [18, 18, 36, 36, 54, 54, 72, 72][idx]; }
-          face += '<rect x="' + (bx - 3.4) + '" y="' + (by - 7) + '" width="6.8" height="14" rx="3" fill="' + cols[idx % cols.length] + '"/>' +
-            '<rect x="' + (bx - 3.4) + '" y="' + (by - 1) + '" width="6.8" height="2.4" fill="#FFF6D8" opacity=".8"/>';
-          idx++;
-        }
+        var col = PIN_COL[n];
+        var pos = [[16, 22], [44, 22], [16, 42], [44, 42], [16, 62], [44, 62]];
+        if (n === 2) pos = [[30, 25], [30, 59]];
+        else if (n === 3) pos = [[17, 21], [30, 42], [43, 63]];
+        else if (n === 5) pos = [[16, 22], [44, 22], [30, 42], [16, 62], [44, 62]];
+        else if (n === 6) pos = [[16, 20], [44, 20], [16, 42], [44, 42], [16, 64], [44, 64]];
+        else if (n === 7) pos = [[16, 18], [44, 18], [30, 30], [16, 44], [44, 44], [16, 66], [44, 66]];
+        else if (n === 9) pos = [[16, 20], [30, 20], [44, 20], [16, 42], [30, 42], [44, 42], [16, 64], [30, 64], [44, 64]];
+        var rr = n >= 7 ? 6.4 : (n >= 4 ? 7 : 8.2);
+        for (var i = 0; i < pos.length; i++) face += mjDot(pos[i][0], pos[i][1], rr, col);
       }
-    } else if (t < 34) {
+    } else if (t < 27) { /* 索子 — 대나무 */
+      var m = t - 17;
+      if (m === 1) { /* 一索 = 새(참새) 전통 도안 */
+        face = '<path d="M30 13 Q40 19 36 32 Q48 36 44 52 Q38 66 30 72 Q22 66 16 52 Q12 36 24 32 Q20 19 30 13 Z" fill="#1B6E45"/>' +
+          '<path d="M30 17 Q33 27 30 39 Q27 27 30 17 Z" fill="#C8372D"/>' +
+          '<path d="M22 34 Q18 42 16 52 M38 34 Q42 42 44 52" stroke="#0E4D2E" stroke-width="2.4" fill="none"/>' +
+          '<circle cx="30" cy="27" r="2.2" fill="#FFFDF2"/><circle cx="30" cy="27" r="1" fill="#1B2430"/>' +
+          '<path d="M30 29 L26 33 L34 33 Z" fill="#E8A020"/>' +
+          '<path d="M30 46 L30 68" stroke="#FFF8E0" stroke-width="1.8" opacity=".8"/>';
+      } else {
+        var bcol = m === 6 ? ['#1B6E45', '#C8372D'] : (m === 9 ? ['#1E5A9E', '#C8372D', '#1B6E45'] : ['#1E5A9E', '#1B6E45']);
+        var bpos = [];
+        if (m === 2) bpos = [[30, 26], [30, 58]];
+        else if (m === 3) bpos = [[18, 22], [30, 42], [42, 62]];
+        else if (m === 4) bpos = [[18, 22], [42, 22], [18, 60], [42, 60]];
+        else if (m === 5) bpos = [[16, 21], [44, 21], [30, 42], [16, 63], [44, 63]];
+        else if (m === 6) bpos = [[17, 20], [43, 20], [17, 42], [43, 42], [17, 64], [43, 64]];
+        else if (m === 7) bpos = [[16, 18], [44, 18], [30, 30], [16, 44], [44, 44], [16, 66], [44, 66]];
+        else if (m === 8) bpos = [[16, 18], [44, 18], [16, 36], [44, 36], [16, 54], [44, 54], [16, 72], [44, 72]];
+        else if (m === 9) bpos = [[16, 20], [30, 20], [44, 20], [16, 42], [30, 42], [44, 42], [16, 64], [30, 64], [44, 64]];
+        for (var j = 0; j < bpos.length; j++) face += mjBam(bpos[j][0], bpos[j][1], bcol[j % bcol.length]);
+      }
+    } else if (t < 34) { /* 字牌 */
       var h = t - 27;
-      var hc = h === 4 ? '#C42B20' : (h === 5 ? '#1E7A4B' : (h === 6 ? '#2E5FA3' : '#1B3A6B'));
-      if (h === 6) face = '<rect x="12" y="14" width="36" height="56" rx="4" fill="none" stroke="#2E5FA3" stroke-width="4"/>';
-      else face = '<text x="30" y="58" text-anchor="middle" font-size="40" font-weight="900" fill="' + hc + '" class="glyph-trad">' + MAHJONG_HONOR[h] + '</text>';
-    } else {
+      var hc = h === 4 ? '#C0241A' : (h === 5 ? '#1B6E45' : (h === 6 ? '#1E5A9E' : '#16305E'));
+      if (h === 6) { /* 白板: 파란 이중 테두리 */
+        face = '<rect x="11" y="14" width="38" height="58" rx="5" fill="none" stroke="#1E5A9E" stroke-width="3.6"/>' +
+          '<rect x="16.5" y="19.5" width="27" height="47" rx="3" fill="none" stroke="#1E5A9E" stroke-width="1.4" opacity=".8"/>' +
+          '<path d="M16.5 32 L24 19.5 M43.5 32 L36 19.5 M16.5 54 L24 66.5 M43.5 54 L36 66.5" stroke="#1E5A9E" stroke-width="1.2" opacity=".55"/>';
+      } else {
+        face = '<text x="30" y="59" text-anchor="middle" font-size="42" font-weight="900" fill="' + hc + '" class="glyph-trad" style="' + MJ_SERIF + '">' + MAHJONG_HONOR[h] + '</text>';
+      }
+    } else { /* 花牌 */
       var f = t - 34;
       var fl = ['春', '夏', '秋', '冬', '梅', '蘭', '菊', '竹'][f % 8];
-      var fc = f < 4 ? '#C8372D' : '#1E7A4B';
-      face = '<text x="30" y="58" text-anchor="middle" font-size="38" font-weight="900" fill="' + fc + '" class="glyph-trad">' + fl + '</text>';
+      var fc = f < 4 ? '#C0241A' : '#1B6E45';
+      face = '<text x="30" y="47" text-anchor="middle" font-size="31" font-weight="900" fill="' + fc + '" class="glyph-trad" style="' + MJ_SERIF + '">' + fl + '</text>' +
+        '<text x="30" y="69" text-anchor="middle" font-size="12" font-weight="900" fill="#B08A2A">' + (f < 4 ? ['春', '夏', '秋', '冬'][f % 4] : ['梅', '蘭', '菊', '竹'][(f - 4) % 4]) + '</text>';
     }
-    return '<svg viewBox="0 0 60 84" class="mj-svg" aria-hidden="true">' +
-      '<defs><linearGradient id="mji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF7"/><stop offset=".62" stop-color="#F6EFDA"/><stop offset="1" stop-color="#DFD3B2"/></linearGradient></defs>' +
-      '<rect x="1.5" y="4" width="57" height="79" rx="7" fill="#B8A573"/>' +
-      '<rect x="1.5" y="1" width="57" height="78" rx="7" fill="url(#mji)" stroke="#C9B991" stroke-width="1.6"/>' +
-      '<rect x="5" y="5" width="50" height="70" rx="4" fill="none" stroke="rgba(140,120,70,.35)" stroke-width="1"/>' +
+    return '<svg viewBox="0 0 60 86" class="mj-svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<defs>' +
+      '<linearGradient id="mjFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF9"/><stop offset=".5" stop-color="#F8F2E0"/><stop offset="1" stop-color="#E7DCBC"/></linearGradient>' +
+      '<linearGradient id="mjRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8A62"/><stop offset="1" stop-color="#145A3E"/></linearGradient>' +
+      '</defs>' +
+      /* 두꺼운 패의 옆면(아래 초록 면) */
+      '<rect x="3" y="7" width="55" height="77" rx="7" fill="url(#mjRim)"/>' +
+      '<rect x="3" y="4.5" width="55" height="77" rx="7" fill="#E6D9B7"/>' +
+      /* 상아색 앞면 */
+      '<rect x="2" y="1" width="56" height="78" rx="7" fill="url(#mjFront)" stroke="#CBBE99" stroke-width="1.3"/>' +
+      /* 베벨 하이라이트 */
+      '<path d="M5.5 71 L5.5 8 Q5.5 4.5 9 4.5 L51 4.5" stroke="#FFFFFF" stroke-width="1.8" fill="none" opacity=".95" stroke-linecap="round"/>' +
+      '<path d="M54.5 6 L54.5 72" stroke="#B7A676" stroke-width="1" opacity=".55"/>' +
+      /* 함몰 음각 테 */
+      '<rect x="6" y="5" width="48" height="70" rx="4.5" fill="none" stroke="rgba(120,100,55,.35)" stroke-width="1"/>' +
+      '<rect x="7.2" y="6.2" width="45.6" height="67.6" rx="3.8" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".8"/>' +
       face + '</svg>';
   };
+  A.mahjongBack = function (variant) {
+    var blue = variant === 'blue';
+    var id = blue ? 'mjBkBlue' : 'mjBkGreen';
+    var c1 = blue ? '#3E86C8' : '#2E9A6C', c2 = blue ? '#14406C' : '#0F4D35';
+    return '<svg viewBox="0 0 60 86" class="mj-svg mj-svg--back" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+      '<pattern id="' + id + 'P" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.5 L4.5 0 L9 4.5 L4.5 9 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/></pattern></defs>' +
+      '<rect x="3" y="7" width="55" height="77" rx="7" fill="#0B3A2A"/>' +
+      '<rect x="2" y="1" width="56" height="78" rx="7" fill="url(#' + id + ')"/>' +
+      '<rect x="4.5" y="3.5" width="51" height="73" rx="5" fill="url(#' + id + 'P)"/>' +
+      '<rect x="6" y="5" width="48" height="70" rx="4.5" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.3"/>' +
+      '<circle cx="30" cy="40" r="12" fill="none" stroke="#FFE29A" stroke-width="1.6" opacity=".9"/>' +
+      '<circle cx="30" cy="40" r="6.5" fill="#FFE29A" opacity=".9"/>' +
+      '<path d="M30 4 L30 76 M4 40 L56 40" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>' +
+      '</svg>';
+  };
   A.mahjongFaceHTML = function (t, cls) {
-    var nm = t < 9 ? '萬' : '';
     return '<span class="mjface ' + (cls || '') + '" data-tile="' + t + '">' + A.mahjongFace(t) + '</span>';
   };
 
   /* =====================================================================
-     7) 트럼프 52장 — J/Q/K 궁정 도안 + 핍 배치
+     7) 트럼프 52장 — 실제 카지노 플레잉 카드 (선명한 ♠♥♦♣ 인덱스 · 궁정 코트 카드 · 격자 뒷면)
      ===================================================================== */
   var SUIT_CH = ['♠', '♥', '♦', '♣'];
   var RANK_CH = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   var PIP_LAYOUT = {
-    1: [[50, 50, 1.5]],
-    2: [[50, 28], [50, 72]],
-    3: [[50, 26], [50, 50], [50, 74]],
-    4: [[32, 28], [68, 28], [32, 72], [68, 72]],
-    5: [[32, 28], [68, 28], [50, 50], [32, 72], [68, 72]],
-    6: [[32, 26], [68, 26], [32, 50], [68, 50], [32, 74], [68, 74]],
-    7: [[32, 24], [68, 24], [50, 37], [32, 50], [68, 50], [32, 74], [68, 74]],
-    8: [[32, 24], [68, 24], [50, 37], [32, 50], [68, 50], [50, 62], [32, 75], [68, 75]],
-    9: [[32, 22], [68, 22], [32, 43], [68, 43], [50, 32], [50, 54], [32, 65], [68, 65], [50, 76]],
-    10: [[32, 22], [68, 22], [50, 33], [32, 44], [68, 44], [32, 56], [68, 56], [50, 67], [32, 76], [68, 76]]
+    1: [[50, 70, 1]],
+    2: [[50, 40], [50, 100]],
+    3: [[50, 36], [50, 70], [50, 104]],
+    4: [[34, 40], [66, 40], [34, 100], [66, 100]],
+    5: [[34, 40], [66, 40], [50, 70], [34, 100], [66, 100]],
+    6: [[34, 36], [66, 36], [34, 70], [66, 70], [34, 104], [66, 104]],
+    7: [[34, 36], [66, 36], [50, 53], [34, 70], [66, 70], [34, 104], [66, 104]],
+    8: [[34, 36], [66, 36], [50, 53], [34, 70], [66, 70], [50, 87], [34, 104], [66, 104]],
+    9: [[34, 34], [66, 34], [34, 58], [66, 58], [50, 46], [50, 70], [34, 94], [66, 94], [50, 106]],
+    10: [[34, 32], [66, 32], [50, 43], [34, 54], [66, 54], [34, 86], [66, 86], [50, 97], [34, 108], [66, 108]]
   };
+  var CARD_SERIF = "font-family:Georgia,'Times New Roman','Noto Serif',serif";
+  function courtHalf(rank, col) {
+    /* 한쪽(위) 궁정 코트 도안: 영역 x 24..76, y 18..70 (아래쪽은 180° 회전 대칭) */
+    var robe = rank === 12 ? '#B3231C' : (rank === 11 ? '#1E4F8C' : '#5B3A8C');
+    var robe2 = rank === 12 ? '#8E1A14' : (rank === 11 ? '#153A6B' : '#452A70');
+    var trim = '#D9A63A';
+    var hair = rank === 11 ? '#D9A63A' : (rank === 12 ? '#4A3116' : '#6B3A1E');
+    var s = '';
+    /* 패널 */
+    s += '<rect x="24" y="19" width="52" height="51" rx="3" fill="#FCF4DC" stroke="' + trim + '" stroke-width="1.5"/>';
+    s += '<rect x="27" y="22" width="46" height="45" rx="2" fill="none" stroke="' + col + '" stroke-width=".7" opacity=".45"/>';
+    /* 어깨·예복 */
+    s += '<path d="M26 70 L31 55 Q38 46 44 50 L50 58 L56 50 Q62 46 69 55 L74 70 Z" fill="' + robe + '"/>';
+    s += '<path d="M31 55 Q38 46 44 50 L50 58 L56 50 Q62 46 69 55" fill="none" stroke="' + trim + '" stroke-width="1.6"/>';
+    s += '<path d="M36 62 L42 62 M50 64 L50 70 M58 62 L64 62" stroke="' + trim + '" stroke-width="1.2" opacity=".8"/>';
+    s += '<circle cx="50" cy="66" r="2" fill="' + trim + '"/><circle cx="40" cy="66" r="1.5" fill="' + trim + '"/><circle cx="60" cy="66" r="1.5" fill="' + trim + '"/>';
+    /* 옷깃 */
+    s += '<path d="M43 51 L50 62 L57 51 L53 47 L47 47 Z" fill="#FFFDF4" stroke="' + trim + '" stroke-width="1.2"/>';
+    /* 목·얼굴 */
+    s += '<rect x="46" y="42" width="8" height="8" fill="#E8C39B"/>';
+    s += '<ellipse cx="50" cy="35" rx="9.5" ry="11" fill="#F3D2AC" stroke="#7A5A32" stroke-width="1.2"/>';
+    /* 머리카락 */
+    s += '<path d="M40 35 Q39 22 50 21 Q61 22 60 35 Q58 27 50 26 Q42 27 40 35 Z" fill="' + hair + '"/>';
+    /* 눈·입 */
+    s += '<circle cx="46" cy="36" r="1.3" fill="#2A2118"/><circle cx="54" cy="36" r="1.3" fill="#2A2118"/>';
+    s += '<path d="M47 41 Q50 43.5 53 41" stroke="#9A3A2A" stroke-width="1.1" fill="none" stroke-linecap="round"/>';
+    /* 왕관 — K: 높은 십자관 / Q: 뾰족 보석관 / J: 깃털 모자 */
+    if (rank === 12) {
+      s += '<path d="M39 25 L41 16 L46 21 L50 13 L54 21 L59 16 L61 25 Z" fill="#E8B836" stroke="#7A4E0E" stroke-width="1.2"/>';
+      s += '<rect x="48.6" y="9" width="2.8" height="7" fill="#E8B836" stroke="#7A4E0E" stroke-width=".8"/><rect x="46.5" y="11" width="7" height="2.6" fill="#E8B836" stroke="#7A4E0E" stroke-width=".8"/>';
+      s += '<circle cx="50" cy="20" r="1.8" fill="#C0241A"/><circle cx="44" cy="22" r="1.3" fill="#1E5A9E"/><circle cx="56" cy="22" r="1.3" fill="#1B6E45"/>';
+      /* 수염 */
+      s += '<path d="M45 44 Q50 52 55 44 Q53 48 50 49 Q47 48 45 44 Z" fill="#4A3116"/>';
+      /* 검 */
+      s += '<path d="M70 24 L76 36" stroke="#9AA3AD" stroke-width="2.4" stroke-linecap="round"/><path d="M68 36 L74 33" stroke="' + trim + '" stroke-width="2"/>';
+    } else if (rank === 11) {
+      s += '<path d="M38 26 L42 17 L47 23 L50 15 L53 23 L58 17 L62 26 Z" fill="#E8B836" stroke="#7A4E0E" stroke-width="1.2"/>';
+      s += '<circle cx="50" cy="21" r="2" fill="#C0241A"/><circle cx="43" cy="23" r="1.3" fill="#1E5A9E"/><circle cx="57" cy="23" r="1.3" fill="#1B6E45"/>';
+      /* 부채·꽃 */
+      s += '<path d="M68 46 Q74 32 76 26 Q70 36 64 44 Z" fill="#F2A8C0" stroke="#A85A78" stroke-width=".8"/><circle cx="67" cy="45" r="2.2" fill="#F6D743"/>';
+      s += '<path d="M40 24 Q34 28 34 36" stroke="' + hair + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    } else {
+      s += '<path d="M36 25 Q50 15 64 25 L60 27 Q50 21 40 27 Z" fill="#2E6B4E" stroke="#18402E" stroke-width="1.1"/>';
+      s += '<path d="M62 24 Q72 14 74 20 Q70 22 66 27 Z" fill="#E8A020" stroke="#8A5A10" stroke-width=".9"/>';
+      s += '<circle cx="50" cy="23" r="2.2" fill="' + trim + '"/>';
+      /* 도끼 · 홀 */
+      s += '<path d="M69 20 L71 50" stroke="#8A5A22" stroke-width="2"/><path d="M66 24 Q73 22 75 28 L68 30 Z" fill="#9AA3AD" stroke="#4F5964" stroke-width=".8"/>';
+    }
+    /* 가슴의 슈트 문양 */
+    s += '<text x="50" y="86" text-anchor="middle" font-size="10" fill="#FFFDF4" opacity=".95">' + col + '</text>';
+    return s;
+  }
   A.playingCard = function (rank, suit) {
     /* rank 0..12 (A..K), suit 0..3 (♠♥♦♣) */
     var red = suit === 1 || suit === 2;
-    var col = red ? '#C8202A' : '#1B2430';
+    var col = red ? '#C41E28' : '#161D26';
     var ch = RANK_CH[rank], sc = SUIT_CH[suit];
-    var s = '<svg viewBox="0 0 100 140" class="pc-svg" aria-hidden="true">' +
-      '<rect x="1" y="1" width="98" height="138" rx="8" fill="#FFFEF8" stroke="#B9AE93" stroke-width="2"/>' +
-      '<text x="11" y="20" font-size="19" font-weight="900" fill="' + col + '" style="font-family:Georgia,\'Times New Roman\',serif">' + ch + '</text>' +
-      '<text x="11" y="35" font-size="14" fill="' + col + '">' + sc + '</text>' +
-      '<g transform="translate(100,140) rotate(180)"><text x="11" y="20" font-size="19" font-weight="900" fill="' + col + '" style="font-family:Georgia,\'Times New Roman\',serif">' + ch + '</text>' +
-      '<text x="11" y="35" font-size="14" fill="' + col + '">' + sc + '</text></g>';
-    if (rank >= 10) { /* J / Q / K 궁정 도안 */
-      var royal = rank === 12 ? '#B8860B' : (rank === 11 ? '#2E5FA3' : '#8A3FA0');
-      s += '<rect x="22" y="26" width="56" height="88" rx="5" fill="#FBF0CC" stroke="' + royal + '" stroke-width="2.4"/>' +
-        '<path d="M26 98 Q50 84 74 98 L74 110 L26 110 Z" fill="' + royal + '" opacity=".85"/>' +
-        '<path d="M34 92 L50 62 L66 92 Z" fill="' + (rank === 12 ? '#C8372D' : (rank === 11 ? '#1E7A4B' : '#C8202A')) + '"/>' +
-        '<circle cx="50" cy="52" r="13" fill="#F6D9B8" stroke="#6B4A1E" stroke-width="1.6"/>' +
-        '<path d="M36 44 L42 30 L50 40 L58 30 L64 44 Z" fill="' + royal + '" stroke="#5A3A00" stroke-width="1.4"/>' +
-        '<circle cx="50" cy="31" r="3" fill="#F6D743"/><circle cx="44" cy="50" r="1.6" fill="#221A0C"/><circle cx="56" cy="50" r="1.6" fill="#221A0C"/>' +
-        '<path d="M46 58 Q50 62 54 58" stroke="#8A3D2A" stroke-width="1.6" fill="none"/>' +
-        '<text x="50" y="78" text-anchor="middle" font-size="14" font-weight="900" fill="#FFF6D8">' + ch + '</text>' +
-        '<text x="50" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="' + col + '">' + sc + '</text>';
-    } else if (rank === 0) {
-      s += '<text x="50" y="92" text-anchor="middle" font-size="58" fill="' + col + '">' + sc + '</text>' +
-        '<circle cx="50" cy="70" r="12" fill="none" stroke="' + col + '" stroke-width="2" opacity=".5"/>';
+    var s = '<svg viewBox="0 0 100 140" class="pc-svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<defs>' +
+      '<linearGradient id="pcPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FDFBF3"/><stop offset="1" stop-color="#F0EBDC"/></linearGradient>' +
+      '<linearGradient id="pcSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<rect x="0.8" y="0.8" width="98.4" height="138.4" rx="8.5" fill="url(#pcPaper)" stroke="#B7AE99" stroke-width="1.6"/>' +
+      '<rect x="4" y="4" width="92" height="132" rx="5.5" fill="none" stroke="rgba(150,140,110,.28)" stroke-width=".8"/>' +
+      '<path d="M3 30 L3 9 Q3 3 9 3 L30 3" stroke="url(#pcSheen)" stroke-width="2.4" fill="none" opacity=".8"/>';
+    /* 좌상단 인덱스 */
+    s += '<text x="11" y="22" text-anchor="middle" font-size="' + (ch.length > 1 ? 15 : 19) + '" font-weight="900" fill="' + col + '" style="' + CARD_SERIF + '">' + ch + '</text>' +
+      '<text x="11" y="35" text-anchor="middle" font-size="13" fill="' + col + '">' + sc + '</text>';
+    /* 우하단 인덱스(180° 회전) */
+    s += '<g transform="translate(100,140) rotate(180)"><text x="11" y="22" text-anchor="middle" font-size="' + (ch.length > 1 ? 15 : 19) + '" font-weight="900" fill="' + col + '" style="' + CARD_SERIF + '">' + ch + '</text>' +
+      '<text x="11" y="35" text-anchor="middle" font-size="13" fill="' + col + '">' + sc + '</text></g>';
+    if (rank >= 10) { /* J / Q / K 궁정 코트 카드 — 상하 180° 대칭 2인 도안 */
+      s += '<g>' + courtHalf(rank, col) + '</g>';
+      s += '<g transform="translate(100,140) rotate(180)">' + courtHalf(rank, col) + '</g>';
+      s += '<line x1="24" y1="69.5" x2="76" y2="69.5" stroke="#D9A63A" stroke-width="1.2"/>';
+      s += '<line x1="24" y1="70.5" x2="76" y2="70.5" stroke="#D9A63A" stroke-width="1.2"/>';
+    } else if (rank === 0) { /* A — 큰 슈트 + 화려한 링 */
+      s += '<circle cx="50" cy="70" r="24" fill="none" stroke="' + col + '" stroke-width="1.2" opacity=".35"/>' +
+        '<circle cx="50" cy="70" r="20" fill="none" stroke="' + col + '" stroke-width=".7" opacity=".35"/>' +
+        '<text x="50" y="90" text-anchor="middle" font-size="54" fill="' + col + '">' + sc + '</text>';
     } else {
       var lay = PIP_LAYOUT[rank + 1] || [];
       for (var i = 0; i < lay.length; i++) {
-        var big = lay[i][2];
-        s += '<text x="' + lay[i][0] + '" y="' + (lay[i][1] + (big ? 20 : 6)) + '" text-anchor="middle" font-size="' + (big ? 44 : 19) + '" fill="' + col + '">' + sc + '</text>';
+        var px = lay[i][0], py = lay[i][1];
+        var rot = py > 70 ? ' transform="rotate(180 ' + px + ' ' + py + ')"' : '';
+        s += '<text x="' + px + '" y="' + (py + 6.5) + '" text-anchor="middle" font-size="19.5" fill="' + col + '"' + rot + '>' + sc + '</text>';
       }
     }
     s += '</svg>';
     return s;
   };
-  A.cardBack = function () {
-    return '<svg viewBox="0 0 100 140" class="pc-svg" aria-hidden="true">' +
-      '<rect x="1" y="1" width="98" height="138" rx="8" fill="#1B5A8C" stroke="#0F3D63" stroke-width="2"/>' +
-      '<rect x="6" y="6" width="88" height="128" rx="5" fill="none" stroke="#9AD4F2" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-      '<path d="M50 24 L70 44 L70 70 Q50 98 30 70 L30 44 Z" fill="#2E86C8" stroke="#BFE6FA" stroke-width="1.8"/>' +
-      '<circle cx="50" cy="58" r="9" fill="#FFE29A"/>' +
-      '<g fill="#B8E4FA" opacity=".85"><circle cx="20" cy="20" r="3"/><circle cx="80" cy="20" r="3"/><circle cx="20" cy="120" r="3"/><circle cx="80" cy="120" r="3"/></g></svg>';
+  A.cardBack = function (kind) {
+    var red = kind === 'red';
+    var id = red ? 'cbRed' : 'cbBlue';
+    var cBg = red ? '#8E1826' : '#164582', cBase = red ? '#B42A3A' : '#2A63AE', cHi = red ? '#F0A6A6' : '#9CCCF4';
+    return '<svg viewBox="0 0 100 140" class="pc-svg pc-svg--back" aria-hidden="true" preserveAspectRatio="xMidYMid meet">' +
+      '<defs>' +
+      '<linearGradient id="' + id + 'G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + cBase + '"/><stop offset="1" stop-color="' + cBg + '"/></linearGradient>' +
+      '<pattern id="' + id + 'P" width="12" height="12" patternUnits="userSpaceOnUse">' +
+      '<path d="M0 0 L12 12 M12 0 L0 12" stroke="' + cHi + '" stroke-width="1.4" opacity=".55"/>' +
+      '<path d="M6 0 L12 6 L6 12 L0 6 Z" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".55"/>' +
+      '<circle cx="6" cy="6" r="1.2" fill="#FFFFFF" opacity=".65"/></pattern>' +
+      '</defs>' +
+      '<rect x="0.8" y="0.8" width="98.4" height="138.4" rx="8.5" fill="#FFFFFF" stroke="#B7AE99" stroke-width="1.6"/>' +
+      '<rect x="4.5" y="4.5" width="91" height="131" rx="5.5" fill="url(#' + id + 'G)"/>' +
+      '<rect x="4.5" y="4.5" width="91" height="131" rx="5.5" fill="url(#' + id + 'P)"/>' +
+      '<rect x="4.5" y="4.5" width="91" height="131" rx="5.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".9"/>' +
+      '<rect x="8.5" y="8.5" width="83" height="123" rx="3.5" fill="none" stroke="' + cHi + '" stroke-width="1" opacity=".85"/>' +
+      '<ellipse cx="50" cy="70" rx="21" ry="27" fill="' + cBg + '" stroke="#FFE29A" stroke-width="1.7"/>' +
+      '<ellipse cx="50" cy="70" rx="15.5" ry="21" fill="none" stroke="#FFE29A" stroke-width="1" opacity=".75"/>' +
+      '<path d="M50 51 L59 66 L55 86 L45 86 L41 66 Z" fill="#FFE29A"/>' +
+      '<circle cx="50" cy="70" r="4.6" fill="' + cBg + '"/><circle cx="50" cy="70" r="2" fill="#FFE29A"/>' +
+      '<g fill="#FFE29A" opacity=".9"><circle cx="14" cy="14" r="1.6"/><circle cx="86" cy="14" r="1.6"/><circle cx="14" cy="126" r="1.6"/><circle cx="86" cy="126" r="1.6"/></g>' +
+      '</svg>';
   };
 
   /* 공통 래퍼 — 보드 배경 적용 헬퍼 */

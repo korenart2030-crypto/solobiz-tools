@@ -23,7 +23,7 @@
   try {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {}); } catch (e) {}
+        try { navigator.serviceWorker.register('../sw.js', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e1) {} }).catch(function () {}); } catch (e) {}
       });
     }
   } catch (e) {}

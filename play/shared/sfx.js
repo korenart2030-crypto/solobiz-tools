@@ -10,6 +10,63 @@
   try { enabled = localStorage.getItem(KEY) !== '0'; } catch (e) {}
   var ac = null, master = null;
 
+  /* ---------- 실제 사람 목소리 추임새 클립 (2026-12-21 · speech CLI 생성 mp3 · shared/sfx/*.mp3) ----------
+     · 브라우저 speechSynthesis 기계음보다 먼저 실제 목소리 mp3를 재생하고, 로드/재생 실패 시에만 기존 합성음으로 폴백. */
+  var BASE = '';
+  try { var _cs = document.currentScript; if (_cs && _cs.src) BASE = _cs.src.replace(/[^\/]*$/, ''); } catch (e) {}
+  var VOICE_CLIPS = ['assa', 'jjak', 'jjok', 'ttadak', 'godori', 'cheongdan', 'hongdan', 'chodan', 'pansweep', 'poktan', 'ppeok', 'hundeul', 'won-go', 'tu-go', 'sseu-ri-go', 'po-go', 'stop', 'pibak', 'gwangbak', 'gobak', 'hanpan', 'sseuksseuk', 'ssaetda'];
+  var VOICE_ALIAS = {
+    '아싸': 'assa', '짝': 'jjak', '쪽': 'jjok', '따닥': 'ttadak', '고도리': 'godori',
+    '청단': 'cheongdan', '홍단': 'hongdan', '초단': 'chodan',
+    '판쓸이': 'pansweep', '싹쓸이': 'pansweep', '폭탄': 'poktan', '뻑': 'ppeok', '흔들': 'hundeul',
+    '원고': 'won-go', '투고': 'tu-go', '쓰리고': 'sseu-ri-go', '포고': 'po-go', '스톱': 'stop',
+    '피박': 'pibak', '광박': 'gwangbak', '고박': 'gobak', '한판': 'hanpan', '쓱쓱': 'sseuksseuk', '쌌다': 'ssaetda'
+  };
+  var voiceEls = {};
+  function voiceKeyOf(text) {
+    var t = String(text == null ? '' : text).replace(/[\s!~.,?]+/g, '');
+    if (!t) return '';
+    if (VOICE_ALIAS[t]) return VOICE_ALIAS[t];
+    var keys = Object.keys(VOICE_ALIAS);
+    for (var i = 0; i < keys.length; i++) { if (t.indexOf(keys[i]) >= 0) return VOICE_ALIAS[keys[i]]; }
+    return '';
+  }
+  function clipUrl(file) {
+    if (BASE) return BASE + 'sfx/' + file + '.mp3';
+    return (window.KP_CLIP_BASE || '../shared/sfx/') + file + '.mp3';
+  }
+  function playVoice(key, vol, fallbackText, fallbackLang) {
+    if (!enabled || !key) return false;
+    if (VOICE_CLIPS.indexOf(key) < 0) return false;
+    try {
+      var a = voiceEls[key];
+      if (!a) {
+        a = new Audio(clipUrl(key));
+        a.preload = 'auto';
+        a.setAttribute('data-kp-voice', key);
+        voiceEls[key] = a;
+      }
+      a.volume = vol == null ? 0.95 : vol;
+      try { a.currentTime = 0; } catch (e) {}
+      var p = a.play();
+      if (p && p.catch) {
+        p.catch(function () { /* 자동재생 제한·파일 없음 → 기존 합성음으로 폴백 */
+          if (fallbackText && enabled) speakSynth(fallbackText, fallbackLang);
+        });
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function warmVoices() {
+    for (var i = 0; i < VOICE_CLIPS.length; i++) {
+      var k = VOICE_CLIPS[i];
+      if (!voiceEls[k]) { try { var a = new Audio(); a.preload = 'auto'; a.src = clipUrl(k); voiceEls[k] = a; } catch (e) {} }
+    }
+  }
+  try {
+    window.addEventListener('pointerdown', function once() { window.removeEventListener('pointerdown', once); warmVoices(); }, { passive: true, once: true });
+  } catch (e) {}
+
   function getCtx() {
     if (ac) return ac;
     try {
@@ -56,34 +113,89 @@
     } catch (e) {}
   }
 
+  function noiseSweep(c, dur, f0, f1, q, vol, when) {
+    try {
+      var t0 = c.currentTime + (when || 0);
+      var len = Math.max(1, Math.floor(c.sampleRate * dur));
+      var buf = c.createBuffer(1, len, c.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) { data[i] = (Math.random() * 2 - 1) * (1 - i / len); }
+      var src = c.createBufferSource(); src.buffer = buf;
+      var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q || 1.2;
+      f.frequency.setValueAtTime(f0 || 600, t0);
+      f.frequency.exponentialRampToValueAtTime(Math.max(80, f1 || 2400), t0 + dur);
+      var g = c.createGain(); g.gain.setValueAtTime(vol || 0.28, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+
+  /* 물리 계열 리얼 효과음 — 나무·돌·종이·패·주사위·윷 (다층 노이즈 + 공명음 합성) */
+  function woodBody(c, f, dur, vol, when) { tone(c, f, dur, 'triangle', vol, when || 0, f * 0.5); tone(c, f * 0.62, dur * 1.25, 'sine', vol * 0.55, (when || 0) + 0.006, f * 0.3); }
   var SOUNDS = {
     click: function (c) { tone(c, 660, 0.05, 'triangle', 0.10, 0, 420); },
-    stone: function (c) { /* 바둑·오목 돌이 나무판에 맑게 '딱!' */
-      noise(c, 0.035, 2600, 1.4, 0.42);
-      tone(c, 1500, 0.05, 'triangle', 0.26, 0, 620);
-      tone(c, 520, 0.07, 'sine', 0.16, 0.004, 260);
+    stone: function (c) { /* 바둑·오목 — 맑고 경쾌한 바둑돌 '탁!' (딱딱한 유리·자갈이 나무판에) */
+      noise(c, 0.018, 3600, 2.8, 0.44);
+      tone(c, 1720, 0.032, 'triangle', 0.30, 0, 1150);
+      tone(c, 860, 0.05, 'sine', 0.18, 0.002, 520);
+      noise(c, 0.05, 2200, 1.5, 0.22, 0.005);
+      woodBody(c, 430, 0.075, 0.14, 0.006);
+      noise(c, 0.018, 4300, 3.0, 0.10, 0.042);
     },
-    piece: function (c) { /* 장기·체스·쇼기·상치 묵직한 나무 기물 '탁!' */
-      noise(c, 0.05, 700, 1.1, 0.36);
-      tone(c, 280, 0.11, 'triangle', 0.32, 0, 130);
-      tone(c, 190, 0.13, 'sine', 0.2, 0.01, 95);
+    piece: function (c) { /* 장기 팔각 나무알 — 묵직한 나무판 위 '딱!' */
+      noise(c, 0.026, 420, 1.6, 0.5);
+      woodBody(c, 180, 0.11, 0.42, 0);
+      tone(c, 350, 0.045, 'square', 0.13, 0.002, 180);
+      noise(c, 0.045, 1400, 2.2, 0.24, 0.004);
+      noise(c, 0.03, 2400, 2.8, 0.14, 0.018);
+      tone(c, 540, 0.03, 'sine', 0.10, 0.02, 300);
+      noise(c, 0.032, 900, 1.8, 0.10, 0.078);
     },
-    card: function (c) { /* 화투·트럼프 패 '짝!' */
-      noise(c, 0.045, 3200, 1.6, 0.5);
-      noise(c, 0.03, 1400, 1.0, 0.22, 0.02);
-      tone(c, 2400, 0.03, 'triangle', 0.12, 0, 1200);
+    card: function (c) { /* 종이 카드 '슥— 착!' */
+      noise(c, 0.075, 2500, 0.7, 0.18, 0, 'highpass');
+      noise(c, 0.05, 4800, 1.1, 0.20, 0.012);
+      noise(c, 0.024, 3200, 2.4, 0.36, 0.056);
+      tone(c, 2150, 0.022, 'triangle', 0.10, 0.056, 1300);
+      noise(c, 0.032, 1500, 1.2, 0.12, 0.07);
     },
-    tile: function (c) { /* 마작·사천성 패 '찰칵' */
-      noise(c, 0.022, 3600, 2.0, 0.42);
-      noise(c, 0.02, 1900, 1.6, 0.3, 0.035);
-      tone(c, 1900, 0.045, 'square', 0.08, 0, 900);
+    slap: function (c) { /* 화투패 '딱!' 내려치는 묵직한 타격음 — 노이즈 버스트 + 우드 공명(대역 통과) + 로우 바디 */
+      noise(c, 0.05, 2600, 1.5, 0.58, 0);
+      noise(c, 0.03, 950, 2.4, 0.52, 0.004, 'bandpass');
+      noise(c, 0.1, 330, 0.9, 0.46, 0.012, 'lowpass');
+      tone(c, 185, 0.17, 'sine', 0.42, 0, 78);
+      tone(c, 315, 0.1, 'triangle', 0.3, 0, 150);
+      tone(c, 1350, 0.035, 'triangle', 0.14, 0, 760);
     },
-    flip: function (c) { noise(c, 0.03, 2200, 1.2, 0.24); tone(c, 900, 0.04, 'triangle', 0.1, 0, 520); },
+    sweep: function (c) { /* 먹은 패를 쓱쓱 쓸어 담는 소리 */
+      noiseSweep(c, 0.16, 420, 2400, 1.1, 0.38, 0);
+      noiseSweep(c, 0.15, 600, 3000, 1.3, 0.34, 0.14);
+      noiseSweep(c, 0.13, 520, 1800, 1.1, 0.24, 0.29);
+    },
+    deal: function (c) { /* 패를 휙 뒤집어 내는 소리 */
+      noiseSweep(c, 0.12, 700, 2600, 1.4, 0.24, 0);
+      noise(c, 0.022, 3200, 1.8, 0.2, 0.1);
+    },
+    tile: function (c) { /* 마작 두꺼운 상아 패 '찰칵!' */
+      noise(c, 0.015, 4300, 3.0, 0.48);
+      tone(c, 2100, 0.032, 'square', 0.10, 0, 1300);
+      noise(c, 0.02, 2600, 2.2, 0.42, 0.028);
+      tone(c, 1380, 0.05, 'triangle', 0.20, 0.03, 820);
+      woodBody(c, 310, 0.09, 0.16, 0.032);
+      noise(c, 0.05, 800, 1.4, 0.14, 0.036);
+    },
+    flip: function (c) { noise(c, 0.045, 2400, 1.0, 0.24); noise(c, 0.022, 3400, 2.2, 0.2, 0.03); tone(c, 900, 0.04, 'triangle', 0.1, 0, 520); },
     jump: function (c) { tone(c, 520, 0.07, 'triangle', 0.2, 0, 880); },
-    win: function (c) { /* 경쾌한 팡파르 */
-      tone(c, 523, 0.12, 'triangle', 0.26, 0.00); tone(c, 659, 0.12, 'triangle', 0.26, 0.11);
-      tone(c, 784, 0.12, 'triangle', 0.26, 0.22); tone(c, 1047, 0.30, 'triangle', 0.32, 0.33);
-      tone(c, 523, 0.30, 'sine', 0.14, 0.33); tone(c, 659, 0.30, 'sine', 0.12, 0.33);
+    win: function (c) { /* 화려한 팡파레 — 트럼펫 아르페지오 + 화음 + 심벌 + 팀파니 (2026-12-21 고도화) */
+      var m = [523, 659, 784, 1047, 1319];
+      for (var i = 0; i < m.length; i++) { tone(c, m[i], 0.13, 'triangle', 0.26, i * 0.085); tone(c, m[i] * 2, 0.07, 'sine', 0.07, i * 0.085); }
+      var t0 = m.length * 0.085 + 0.02;
+      tone(c, 1047, 0.42, 'triangle', 0.27, t0); tone(c, 1319, 0.42, 'triangle', 0.21, t0);
+      tone(c, 1568, 0.42, 'sine', 0.19, t0); tone(c, 784, 0.42, 'triangle', 0.17, t0);
+      tone(c, 523, 0.46, 'sine', 0.15, t0);
+      noise(c, 0.5, 7000, 0.9, 0.13, t0, 'highpass');
+      for (var k = 0; k < 5; k++) tone(c, 130, 0.08, 'sine', 0.2, t0 + k * 0.07, 80);
+      tone(c, 1568, 0.28, 'triangle', 0.17, t0 + 0.4); tone(c, 2093, 0.36, 'triangle', 0.17, t0 + 0.48);
     },
     lose: function (c) {
       tone(c, 392, 0.14, 'triangle', 0.24, 0.0); tone(c, 330, 0.14, 'triangle', 0.22, 0.13);
@@ -92,15 +204,135 @@
     bad: function (c) { tone(c, 180, 0.12, 'square', 0.14, 0, 120); noise(c, 0.06, 400, 0.8, 0.18); },
     gogo: function (c) { tone(c, 660, 0.1, 'triangle', 0.22, 0, 990); tone(c, 990, 0.16, 'triangle', 0.24, 0.09, 1320); },
     stop: function (c) { tone(c, 880, 0.1, 'triangle', 0.24, 0); tone(c, 1174, 0.2, 'triangle', 0.26, 0.09); },
-    shuffle: function (c) { for (var i = 0; i < 4; i++) noise(c, 0.04, 2000 + i * 300, 1.4, 0.2, i * 0.05); },
+    shuffle: function (c) { for (var i = 0; i < 7; i++) noise(c, 0.05, 2000 + (i % 3) * 500, 1.0, 0.22, i * 0.045, 'highpass'); noise(c, 0.05, 1200, 1.2, 0.24, 0.34); },
+    dice: function (c) { /* 주사위 — 여러 번 튀며 굴러가다 톡톡 착지 */
+      var gaps = [0, 0.05, 0.11, 0.19, 0.29, 0.41, 0.55];
+      for (var i = 0; i < gaps.length; i++) {
+        noise(c, 0.02, 1900 + (i % 3) * 560, 2.4, 0.34 - i * 0.03, gaps[i]);
+        tone(c, 460 + (i % 4) * 75, 0.032, 'square', 0.075, gaps[i], 250);
+        tone(c, 195, 0.05, 'sine', 0.11, gaps[i], 120);
+      }
+      noise(c, 0.04, 1350, 1.5, 0.4, 0.72); tone(c, 290, 0.07, 'triangle', 0.26, 0.72, 140);
+      noise(c, 0.03, 1700, 1.9, 0.22, 0.8); tone(c, 330, 0.05, 'triangle', 0.14, 0.8, 170);
+    },
+    yut: function (c) { /* 윷가락 4개가 공중에서 돌다 딱딱딱 연달아 떨어지는 소리 */
+      for (var i = 0; i < 9; i++) {
+        var w = 0.02 + i * 0.045;
+        noise(c, 0.02, 2900 - i * 90, 2.6, 0.27 - i * 0.015, w);
+        tone(c, 1520 - i * 70, 0.03, 'triangle', 0.12, w, 760);
+        if (i % 2 === 0) tone(c, 225, 0.045, 'sine', 0.11, w, 140);
+      }
+      for (var j = 0; j < 4; j++) {
+        var t2 = 0.5 + j * 0.058;
+        noise(c, 0.03, 1500, 1.6, 0.36, t2); woodBody(c, 300 - j * 24, 0.06, 0.2, t2);
+      }
+      noise(c, 0.05, 1000, 1.2, 0.24, 0.76);
+    },
+    capture: function (c) { /* 따낸 돌이 쓸려 나가는 소리 */ noise(c, 0.09, 1500, 0.8, 0.26, 0, 'highpass'); noise(c, 0.05, 2600, 1.6, 0.18, 0.03); tone(c, 760, 0.09, 'triangle', 0.16, 0, 420); },
+    select: function (c) { tone(c, 880, 0.04, 'triangle', 0.14, 0, 1100); },
+    check: function (c) { /* 장군! 두 음 경보 */ tone(c, 988, 0.09, 'square', 0.16, 0); tone(c, 1319, 0.14, 'square', 0.18, 0.1); noise(c, 0.04, 3000, 1.6, 0.24, 0.02); },
     bounce: function (c) { tone(c, 880, 0.045, 'square', 0.12, 0, 660); },
     tick: function (c) { /* 타임어택 마지막 5초 째깍 */ tone(c, 1250, 0.04, 'square', 0.17, 0, 1050); noise(c, 0.016, 4200, 2.4, 0.22); },
-    timeup: function (c) { /* 시간 초과 */ tone(c, 660, 0.14, 'triangle', 0.28, 0); tone(c, 520, 0.14, 'triangle', 0.25, 0.14); tone(c, 330, 0.36, 'sawtooth', 0.2, 0.28, 140); }
+    timeup: function (c) { /* 시간 초과 */ tone(c, 660, 0.14, 'triangle', 0.28, 0); tone(c, 520, 0.14, 'triangle', 0.25, 0.14); tone(c, 330, 0.36, 'sawtooth', 0.2, 0.28, 140); },
+    /* ---- 2026-12-21 polish: 리얼 키·종이·주사위 컵·윷·팡파레 · 박수 ---- */
+    key: function (c) { /* 기계식 키보드 '딸깍' */
+      noise(c, 0.01, 3200, 3.2, 0.32);
+      tone(c, 1500, 0.022, 'square', 0.10, 0, 820);
+      tone(c, 210, 0.04, 'sine', 0.16, 0.001, 120);
+      noise(c, 0.018, 900, 1.4, 0.16, 0.006);
+    },
+    paper: function (c) { /* 종이 넘기기 '사각' */
+      noise(c, 0.08, 2800, 0.7, 0.20, 0, 'highpass');
+      noise(c, 0.035, 4600, 1.2, 0.22, 0.02);
+      noise(c, 0.02, 3000, 2.2, 0.18, 0.065);
+    },
+    ok: function (c) { /* 정답 반짝임 (E6→B6) */
+      tone(c, 1318, 0.07, 'triangle', 0.20, 0, 1318);
+      tone(c, 1976, 0.14, 'triangle', 0.22, 0.06);
+      tone(c, 2637, 0.12, 'sine', 0.10, 0.06);
+    },
+    combo: function (c) { /* 콤보 상승 아르페지오 */
+      var n = [1047, 1319, 1568, 2093];
+      for (var i = 0; i < n.length; i++) tone(c, n[i], 0.08, 'triangle', 0.18, i * 0.05);
+      noise(c, 0.05, 6000, 1.0, 0.10, 0.02, 'highpass');
+    },
+    pop: function (c) { tone(c, 620, 0.04, 'sine', 0.2, 0, 1040); noise(c, 0.012, 3600, 2.4, 0.18, 0.004); },
+    boom: function (c) { /* 지뢰 폭발 */
+      noise(c, 0.32, 140, 0.6, 0.6, 0, 'lowpass');
+      noise(c, 0.18, 900, 0.8, 0.42, 0.01);
+      tone(c, 90, 0.34, 'sawtooth', 0.4, 0, 40);
+      tone(c, 240, 0.12, 'square', 0.16, 0, 60);
+      noise(c, 0.4, 300, 0.5, 0.2, 0.08, 'lowpass');
+    },
+    whoosh: function (c) { noise(c, 0.18, 700, 0.9, 0.24, 0, 'bandpass'); noise(c, 0.12, 1600, 1.1, 0.14, 0.05, 'bandpass'); },
+    slide: function (c) { /* 타일 미끄러짐 */
+      noise(c, 0.1, 1100, 1.0, 0.2, 0, 'bandpass'); tone(c, 330, 0.07, 'sine', 0.12, 0, 440);
+    },
+    merge: function (c) { /* 2048 합치기 '뽁' */
+      tone(c, 520, 0.05, 'triangle', 0.22, 0, 880); tone(c, 880, 0.09, 'triangle', 0.2, 0.045, 1320); noise(c, 0.02, 3000, 2.0, 0.2, 0.01);
+    },
+    cup: function (c) { /* 주사위 컵 흔들기 — 찰랑찰랑 다중 타격 */
+      for (var i = 0; i < 14; i++) {
+        var w = i * 0.032 + (i % 3) * 0.004;
+        noise(c, 0.02, 1500 + (i % 4) * 420, 2.4, 0.30 - i * 0.008, w);
+        tone(c, 340 + (i % 5) * 70, 0.03, 'square', 0.06, w, 220);
+        if (i % 2 === 0) tone(c, 180, 0.04, 'sine', 0.10, w, 110);
+      }
+      noise(c, 0.12, 800, 0.8, 0.18, 0.46, 'bandpass');
+    },
+    diceLand: function (c) { /* 상아 주사위 하나 착지 '톡' */
+      noise(c, 0.02, 2400, 2.6, 0.38);
+      tone(c, 560, 0.03, 'triangle', 0.18, 0, 300);
+      tone(c, 230, 0.05, 'sine', 0.16, 0.002, 130);
+      noise(c, 0.028, 1200, 1.6, 0.2, 0.03);
+    },
+    yutThrow: function (c) { /* 윷가락 네 개를 힘껏 던지는 휙— */
+      noise(c, 0.28, 600, 0.8, 0.26, 0, 'bandpass');
+      noise(c, 0.2, 1400, 1.0, 0.16, 0.06, 'highpass');
+      for (var i = 0; i < 4; i++) tone(c, 420 + i * 90, 0.06, 'triangle', 0.08, 0.04 + i * 0.05, 700 + i * 80);
+    },
+    yutLand: function (c) { /* 윷가락이 멍석에 딱딱딱 떨어지는 타격 */
+      for (var j = 0; j < 4; j++) {
+        var t = j * 0.045;
+        noise(c, 0.03, 1300 + j * 120, 1.8, 0.4, t);
+        woodBody(c, 260 - j * 22, 0.07, 0.24, t);
+      }
+      noise(c, 0.1, 500, 0.9, 0.22, 0.02, 'lowpass');
+    },
+    clap: function (c) { /* 박수 갈채 */
+      for (var k = 0; k < 22; k++) {
+        var tt = k * 0.045 + (k % 3) * 0.006;
+        noise(c, 0.035, 1700 + (k % 5) * 240, 1.6, 0.18 - k * 0.003, tt);
+      }
+    }
   };
+  /* 게임별 별칭 — 기존 호출과 호환 */
+  SOUNDS.janggi = SOUNDS.piece; SOUNDS.baduk = SOUNDS.stone; SOUNDS.gomoku = SOUNDS.stone;
+  SOUNDS.mahjong = SOUNDS.tile; SOUNDS.cardflip = SOUNDS.card; SOUNDS.carddeal = SOUNDS.card; SOUNDS.roll = SOUNDS.dice;
 
+  /* ---------- 사람 목소리 클립(mp3) — 장기 장군!/멍군!/외통수! · 윷놀이 추임새 ---------- */
+  var CLIPS = { jcheck: 'janggi-check', jmungun: 'janggi-mungun', jouitongsu: 'janggi-ouitongsu', check: 'janggi-check', mungun: 'janggi-mungun', ouitongsu: 'janggi-ouitongsu',
+    yyut: 'yut-yut', ymo: 'yut-mo', ygeol: 'yut-geol', ygae: 'yut-gae', ydo: 'yut-do', yback: 'yut-back', ycatch: 'yut-catch', yup: 'yut-up', ybonus: 'yut-bonus', yfinish: 'yut-finish' };
+  var clipCache = {};
+  /* clipUrl(file) 은 위 사람 목소리 클립 블록의 공용 함수(현재 스크립트 위치 기준 shared/sfx/)를 그대로 쓴다 */
+  function speakClip(name) {
+    if (!enabled) return false;
+    var file = CLIPS[name] || name;
+    if (!file) return false;
+    try {
+      var a = clipCache[file];
+      if (!a) { a = new Audio(); a.preload = 'auto'; a.src = clipUrl(file); clipCache[file] = a; }
+      try { a.currentTime = 0; } catch (e1) {}
+      a.volume = 1;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
   var lastPlay = { n: '', t: 0 };
   function play(name) {
     if (!enabled) return;
+    if (CLIPS[name]) { speakClip(name); return; }
     try { var now = Date.now(); if (now - lastPlay.t < 180 && (name === 'win' || name === 'lose' || name === lastPlay.n)) return; lastPlay = { n: name, t: now }; } catch (e) {}
     try {
       var c = getCtx(); if (!c) return;
@@ -112,10 +344,19 @@
 
   /* ---------- 현지어 음성 (speechSynthesis, 미지원·실패 시 조용히 무시) ---------- */
   var VOICE_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW' };
-  function speak(text, lang) {
+  function speakMelody(text) {
+    /* speechSynthesis 미지원·실패 시 폴백: 글자 수에 맞춘 짧은 멜로디 */
+    try {
+      var c = getCtx(); if (!c) return; resume();
+      var hash = 0; for (var i = 0; i < String(text).length; i++) hash = (hash * 31 + String(text).charCodeAt(i)) & 0xffff;
+      var scale = [523, 587, 659, 784, 880, 988, 1047];
+      for (var k = 0; k < 4; k++) tone(c, scale[(hash >> (k * 3)) % scale.length], 0.09, 'triangle', 0.2, k * 0.09);
+    } catch (e) {}
+  }
+  function speakSynth(text, lang) {
     if (!enabled || !text) return;
     try {
-      if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
+      if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) { speakMelody(text); return; }
       var syn = window.speechSynthesis;
       try { syn.cancel(); } catch (e) {}
       var u = new window.SpeechSynthesisUtterance(String(text));
@@ -124,6 +365,16 @@
       u.rate = 1.05; u.pitch = 1.05; u.volume = 0.95;
       syn.speak(u);
     } catch (e) {}
+  }
+
+  function speak(text, lang) {
+    if (!enabled || !text) return;
+    var lg = lang || (window.KP && KP.lang) || 'ko';
+    if (lg === 'ko') {
+      var key = voiceKeyOf(text);
+      if (key && playVoice(key, 0.95, text, lang)) return;
+    }
+    speakSynth(text, lang);
   }
 
   function setEnabled(v) {
@@ -155,7 +406,8 @@
       var ms = opts.ms || 1150;
       setTimeout(function () { try { if (el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, ms);
       if (opts.sfx) play(opts.sfx);
-      if (opts.speak) speak(opts.speak);
+      if (opts.voice) playVoice(opts.voice, 0.98, opts.speak || '', opts.lang || 'ko');
+      else if (opts.speak) speak(opts.speak);
     } catch (e) {}
   }
 
@@ -186,6 +438,6 @@
   }
   try { bind(); document.addEventListener('DOMContentLoaded', bind); } catch (e) {}
 
-  KP.sfx = { play: play, speak: speak, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind };
+  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speakSynth, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind };
   KP.act = { show: actShow };
 })();

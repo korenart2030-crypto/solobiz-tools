@@ -32,7 +32,7 @@
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], L = cfg.len;
       var sec = secret(ctx.stage, 21700 + ctx.stage * 37);
-      var entry = [], tries = cfg.tries, hintsLeft = cfg.hints, over = false, revealed = {};
+      var entry = [], tries = cfg.tries, hintsLeft = cfg.hints, over = false, revealed = {}, streak = 0;
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var disp = KP.h('div', { class: 'bldisp' });
       var hist = KP.h('div', { class: 'blhist' });
@@ -64,28 +64,40 @@
       function onDigit(d) {
         if (over || entry.length >= L) return;
         if (entry.indexOf(d) >= 0) { ctx.toast(KP.t('bl_dup')); if (KP.sfx) KP.sfx.play('bad'); return; }
-        entry.push(d); if (KP.sfx) KP.sfx.play('click'); paint();
+        entry.push(d); if (KP.sfx) KP.sfx.play('key'); paint();
+        try { var last = disp.lastElementChild; if (last) { last.classList.remove('is-pop'); void last.offsetWidth; last.classList.add('is-pop'); } } catch (e) {}
       }
-      function erase() { if (over) return; entry.pop(); paint(); }
+      function erase() { if (over) return; if (entry.length) { entry.pop(); if (KP.sfx) KP.sfx.play('paper'); } paint(); }
       function submit() {
         if (over) return;
         if (entry.length < L) { ctx.toast(KP.t('bl_need')); if (KP.sfx) KP.sfx.play('bad'); return; }
         var g = entry.slice(), j = judge(sec, g);
         tries--;
         var resTxt = j.s === L ? KP.t('bl_win') : (j.out ? KP.t('bl_out') : KP.t('bl_sb', { s: j.s, b: j.b }));
-        hist.insertBefore(KP.h('div', { class: 'blhist__row' + (j.s === L ? ' is-win' : ''), 'data-bl-res': j.s + 'S' + j.b + 'B' }, [
+        var row = KP.h('div', { class: 'blhist__row' + (j.s === L ? ' is-win' : (j.out ? ' is-out' : ' is-strike')) + (j.s === L ? '' : ''), 'data-bl-res': j.s + 'S' + j.b + 'B' }, [
           KP.h('b', { text: g.join(' ') }), KP.h('span', { text: '→ ' }),
           KP.h('span', { text: j.out ? KP.t('bl_out') : KP.t('bl_sb', { s: j.s, b: j.b }) })
-        ]), hist.firstChild);
+        ]);
+        hist.insertBefore(row, hist.firstChild);
         entry = [];
+        try { disp.classList.remove('is-pop'); void disp.offsetWidth; disp.classList.add('is-pop'); } catch (e0) {}
         if (j.s === L) {
           over = true; paint();
+          wrap.classList.add('is-win');
           status.textContent = KP.t('bl_win');
           if (KP.sfx) KP.sfx.play('win');
           holder.appendChild(ctx.clearStage({ title: KP.t('bl_win'), sub: KP.t('bl_winSub', { n: sec.join(''), t: cfg.tries - tries }), stars: '★★★' }));
           return;
         }
-        if (KP.sfx) KP.sfx.play(j.out ? 'bad' : 'tile');
+        if (j.out) {
+          streak = 0;
+          if (KP.sfx) KP.sfx.play('bad');
+          wrap.classList.remove('is-shake'); void wrap.offsetWidth; wrap.classList.add('is-shake');
+        } else {
+          streak++;
+          if (KP.sfx) KP.sfx.play(streak >= 2 ? 'combo' : 'tile');
+          if (KP.act && KP.act.show) KP.act.show('⚾', j.s + 'S ' + j.b + 'B', { ms: 950, sub: streak >= 2 ? '🔥 ×' + streak : '' });
+        }
         if (tries <= 0) {
           over = true; paint();
           status.textContent = KP.t('loseTitle');
@@ -103,7 +115,7 @@
         var pos = cand[Math.floor(KP.rng(900 + ctx.stage * 7 + hintsLeft)() * cand.length)];
         revealed[pos] = sec[pos]; hintsLeft--;
         ctx.toast(KP.t('bl_hint', { p: pos + 1, d: sec[pos] }));
-        if (KP.sfx) KP.sfx.play('click');
+        if (KP.sfx) KP.sfx.play('ok');
         paint();
       }
       paint();

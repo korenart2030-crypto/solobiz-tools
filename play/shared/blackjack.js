@@ -22,7 +22,7 @@
       var salt = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
       var rnd = KP.rng(salt + ctx.stage * 139 + 13);
       var shoe = makeShoe(rnd), si = 0;
-      var handNo = 0, me = 0, ai = 0, over = false, phase = 'player';
+      var handNo = 0, me = 0, ai = 0, over = false, phase = 'player', dealAnim = true, dealSeq = 0;
       var myCards = [], dealerCards = [];
       var status = KP.h('div', { class: 'statusbar v6status', 'data-bj-status': '1' });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bj-chip': '1' });
@@ -43,21 +43,31 @@
 
       function draw() { if (si >= shoe.length) { shoe = makeShoe(rnd); si = 0; } return shoe[si++]; }
       function cardEl(c, hidden) {
-        if (hidden) return KP.h('div', { class: 'v6card v6card--back', 'data-bj-card': 'back' }, '?');
+        if (hidden) {
+          var bk = KP.h('div', { class: 'v6card v6card--art v6card--back', 'data-bj-card': 'back', 'aria-label': 'card back' });
+          bk.innerHTML = (KP.art && KP.art.cardBack) ? KP.art.cardBack('red') : '?';
+          return bk;
+        }
         var red = c.s === 1 || c.s === 2;
-        return KP.h('div', { class: 'v6card' + (red ? ' v6card--red' : ''), 'data-bj-card': String(c.r) }, [KP.h('b', { text: RNAMES[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+        var el = KP.h('div', { class: 'v6card v6card--art' + (red ? ' v6card--red' : ''), 'data-bj-card': String(c.r), 'aria-label': RNAMES[c.r] + SUITS[c.s] });
+        el.innerHTML = (KP.art && KP.art.playingCard) ? KP.art.playingCard(c.r - 1, c.s) : ('<b>' + RNAMES[c.r] + '</b><small>' + SUITS[c.s] + '</small>');
+        return el;
       }
       function paint() {
         chip.textContent = KP.t('bj_chip', { me: me, ai: ai });
         myRow.innerHTML = ''; dlRow.innerHTML = '';
-        myCards.forEach(function (c) { myRow.appendChild(cardEl(c, false)); });
-        dealerCards.forEach(function (c, i) { dlRow.appendChild(cardEl(c, phase === 'player' && i === 1)); });
+        dealSeq = 0;
+        function mark(el) { if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 55) + 'ms'); } return el; }
+        myCards.forEach(function (c) { myRow.appendChild(mark(cardEl(c, false))); });
+        dealerCards.forEach(function (c, i) { dlRow.appendChild(mark(cardEl(c, phase === 'player' && i === 1))); });
+        if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
+        dealAnim = false;
         hitBtn.disabled = phase !== 'player'; standBtn.disabled = phase !== 'player';
       }
       function dealHand() {
         if (over) return;
         myCards = [draw(), draw()]; dealerCards = [draw(), draw()];
-        phase = 'player';
+        phase = 'player'; dealAnim = true;
         KP.v6.setMsg(msg, '');
         status.textContent = KP.t('bj_status', { s: total(myCards) });
         paint();
@@ -65,7 +75,7 @@
       }
       function hit() {
         if (phase !== 'player' || over) return;
-        myCards.push(draw()); KP.v6.sfx('card');
+        myCards.push(draw()); dealAnim = true; KP.v6.sfx('card');
         var t = total(myCards);
         status.textContent = KP.t('bj_status', { s: t });
         paint();
@@ -77,7 +87,7 @@
       }
       function stand() {
         if (phase !== 'player' || over) return;
-        phase = 'dealer'; paint();
+        phase = 'dealer'; dealAnim = true; paint();
         var lv = cfg.lv;
         // 딜러 AI: 단계가 낮으면 18/19에서 멈추는 실수를, 높으면 17에서 최적으로
         var standAt = lv <= 2 ? 19 : (lv <= 4 ? 18 : (lv <= 6 ? 17 : 17));

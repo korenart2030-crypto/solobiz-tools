@@ -281,12 +281,9 @@
       function paint() {
         for (var i = 0; i < w * h; i++) {
           var cell = board.cells[Math.floor(i / w)][i % w];
-          KP.clear(cell);
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last');
           var code = state.board[i];
-          if (code) {
-            cell.innerHTML = (KP.art && KP.art.shogiPiece) ? KP.art.shogiPiece(GLYPH[Math.abs(code)], code < 0, Math.abs(code) >= 9) : GLYPH[Math.abs(code)];
-          }
+          KP.fx.setCell(cell, code ? ((KP.art && KP.art.shogiPiece) ? KP.art.shogiPiece(GLYPH[Math.abs(code)], code < 0, Math.abs(code) >= 9) : GLYPH[Math.abs(code)]) : '');
         }
         if (lastTo >= 0) board.cells[Math.floor(lastTo / w)][lastTo % w].classList.add('is-last');
         if (sel >= 0) board.cells[Math.floor(sel / w)][sel % w].classList.add('is-sel');
@@ -341,23 +338,32 @@
         statusText(winner === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
         D.finish(winner === mySide ? 'win' : 'loss', {});
       }
+      function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / w)][mv.to % w], Math.floor(mv.from / w), mv.from % w, Math.floor(mv.to / w), mv.to % w); } catch (e) {} }
+      function dropFx(mv) {
+        try { if (mv && mv.drop) { var dc = board.cells[Math.floor(mv.to / w)][mv.to % w]; if (dc) { dc.classList.remove('is-drop'); void dc.offsetWidth; dc.classList.add('is-drop'); setTimeout(function () { dc.classList.remove('is-drop'); }, 420); } } } catch (e) {}
+      }
+      function capFx(to, capHtml) {
+        try { if (capHtml && KP.fx && KP.fx.captureGhost) { var cc = board.cells[Math.floor(to / w)][to % w]; if (cc) KP.fx.captureGhost(cc, capHtml, 'shogi'); } } catch (e) {}
+      }
       function play(mv) {
         KP.clear(promoBox);
+        var capHtml = '';
+        if (!mv.drop && state.board[mv.to]) { var cc0 = board.cells[Math.floor(mv.to / w)][mv.to % w]; capHtml = cc0 ? cc0.innerHTML : ''; }
         state = applyMove(state, mv, w, h);
         lastTo = mv.to; sel = -1; selDrop = 0; legal = [];
-        if (KP.sfx) KP.sfx.play('piece');
+        if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
         if (mv.promo && KP.act) KP.act.show('⬆️', '成り!', { sfx: 'gogo', speak: '成り!' });
         if (D) {
           var opp = -mySide;
           if (inCheck(state, w, h, opp) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
-          paint();
+          paint(); capFx(mv.to, capHtml); fly(mv); dropFx(mv);
           if (!hasKing(state.board, opp) || !legalMoves(state, w, h, opp).length) { duelFinish(mySide); return; }
           statusText();
           D.send({ from: mv.from, to: mv.to, promo: mv.promo ? 1 : 0, drop: mv.drop || 0 }); applied++;
           return;
         }
         if (inCheck(state, w, h, -1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
-        paint();
+        paint(); capFx(mv.to, capHtml); fly(mv); dropFx(mv);
         if (!hasKing(state.board, -1)) { winGame(); return; }
         var opLegal = legalMoves(state, w, h, -1);
         if (!opLegal.length) { winGame(); return; }
@@ -366,11 +372,13 @@
           var ai = aiMove(state, w, h, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
+          var capAi = '';
+          if (!ai.drop && state.board[ai.to]) { var ca = board.cells[Math.floor(ai.to / w)][ai.to % w]; capAi = ca ? ca.innerHTML : ''; }
           state = applyMove(state, ai, w, h);
           lastTo = ai.to;
-          if (KP.sfx) KP.sfx.play('piece');
+          if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
           if (inCheck(state, w, h, 1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
-          paint();
+          paint(); capFx(ai.to, capAi); fly(ai); dropFx(ai);
           if (!hasKing(state.board, 1)) { loseGame(); return; }
           if (!legalMoves(state, w, h, 1).length) { loseGame(); return; }
           statusText();

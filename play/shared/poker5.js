@@ -81,7 +81,7 @@
       var salt = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
       var rnd = KP.rng(salt + ctx.stage * 137 + 11);
       var deck = [], di = 0;
-      var round = 0, me = 0, ai = 0, over = false, phase = 'pick';
+      var round = 0, me = 0, ai = 0, over = false, phase = 'pick', dealAnim = true, dealSeq = 0;
       var myHand = [], aiHand = [], sel = {};
       var status = KP.h('div', { class: 'statusbar v6status', 'data-pk-status': '1', text: KP.t('pk_status') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-pk-chip': '1' });
@@ -102,9 +102,15 @@
 
       function drawCard() { if (di >= deck.length) deck = KP.shuffle(makeDeck(rnd), rnd), di = 0; return deck[di++]; }
       function cardEl(c, back, ix) {
-        if (back) return KP.h('div', { class: 'v6card v6card--back', 'data-pk-card': 'back' }, '?');
+        if (back) {
+          var bk = KP.h('div', { class: 'v6card v6card--art v6card--back', 'data-pk-card': 'back', 'aria-label': 'card back' });
+          bk.innerHTML = (KP.art && KP.art.cardBack) ? KP.art.cardBack() : '?';
+          return bk;
+        }
         var red = c.s === 1 || c.s === 2;
-        var el = KP.h('button', { class: 'v6card' + (red ? ' v6card--red' : '') + (ix != null && sel[ix] ? ' is-sel' : ''), type: 'button', 'data-pk-card': String(c.r), 'data-pk-ix': ix != null ? String(ix) : '', 'aria-label': RNAMES[c.r] + SUITS[c.s] }, [KP.h('b', { text: RNAMES[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+        var el = KP.h('button', { class: 'v6card v6card--art' + (red ? ' v6card--red' : '') + (ix != null && sel[ix] ? ' is-sel' : ''), type: 'button', 'data-pk-card': String(c.r), 'data-pk-ix': ix != null ? String(ix) : '', 'aria-label': RNAMES[c.r] + SUITS[c.s] });
+        if (KP.art && KP.art.playingCard) el.innerHTML = KP.art.playingCard(c.r === 14 ? 0 : c.r - 1, c.s);
+        else el.innerHTML = '<b>' + RNAMES[c.r] + '</b><small>' + SUITS[c.s] + '</small>';
         if (ix != null) el.addEventListener('click', function () { toggle(ix); });
         return el;
       }
@@ -112,8 +118,12 @@
         KP.logic.poker5.live = { myHand: myHand.slice(), aiHand: aiHand.slice(), phase: phase, round: round, over: over };
         chip.textContent = KP.t('pk_chip', { me: me, ai: ai });
         myRow.innerHTML = ''; aiRow.innerHTML = '';
-        myHand.forEach(function (c, i) { myRow.appendChild(cardEl(c, false, i)); });
-        aiHand.forEach(function (c) { aiRow.appendChild(cardEl(c, phase === 'pick')); });
+        dealSeq = 0;
+        function mark(el) { if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 45) + 'ms'); } return el; }
+        myHand.forEach(function (c, i) { myRow.appendChild(mark(cardEl(c, false, i))); });
+        aiHand.forEach(function (c) { aiRow.appendChild(mark(cardEl(c, phase === 'pick'))); });
+        if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
+        dealAnim = false;
         drawBtn.disabled = phase !== 'pick'; standBtn.disabled = phase !== 'pick';
       }
       function toggle(i) {
@@ -129,7 +139,7 @@
         if (deck.length < 12) { deck = KP.shuffle(makeDeck(rnd), rnd); di = 0; }
         myHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
         aiHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
-        sel = {}; phase = 'pick';
+        sel = {}; phase = 'pick'; dealAnim = true;
         KP.v6.setMsg(msg, KP.t('pk_status'));
         paint();
       }

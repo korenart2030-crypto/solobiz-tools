@@ -184,7 +184,9 @@
         bd[r * b + c] = p;
         var cell = board.cells[r][c];
         KP.clear(cell);
-        cell.appendChild(KP.h('span', { class: 'stone ' + (p === 1 ? 'stone--b' : 'stone--w') }));
+        cell.appendChild(KP.h('span', { class: 'stone stone--' + (p === 1 ? 'b' : 'w') + ' is-drop' }));
+        cell.classList.remove('is-placed'); void cell.offsetWidth; cell.classList.add('is-placed');
+        (function (cl) { setTimeout(function () { try { cl.classList.remove('is-placed'); } catch (e) {} }, 620); })(cell);
         history.push([r, c]);
         markLast(r, c);
         if (!quiet && KP.sfx) KP.sfx.play('stone');

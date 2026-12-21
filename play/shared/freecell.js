@@ -162,7 +162,7 @@
     stages: STAGES,
     render: function (root, ctx) {
       var seed = STAGE_SEEDS[ctx.stage];
-      var st = makeDeal(seed), sel = null, over = false, hist = [];
+      var st = makeDeal(seed), sel = null, over = false, hist = [], dealAnim = true;
       var status = KP.h('div', { class: 'statusbar', 'data-fc-status': '1', 'aria-live': 'polite' });
       var chip = KP.h('div', { class: 'v5chip', 'data-fc-chip': '1' });
       var top = KP.h('div', { class: 'fc-top' });
@@ -212,6 +212,12 @@
           }
           colEl.addEventListener('click', (function (cl) { return function () { tapCol(cl); }; })(col));
           tab.appendChild(colEl);
+        }
+        if (dealAnim) {
+          var dcs = root.querySelectorAll('.solcard');
+          for (var dz = 0; dz < dcs.length; dz++) { dcs[dz].classList.add('is-deal'); dcs[dz].style.setProperty('--d', Math.min(dz, 16) * 24 + 'ms'); }
+          dealAnim = false;
+          if (KP.sfx) KP.sfx.play('shuffle');
         }
         KP.logic.freecell.live = { st: st, sel: sel, over: over };
       }

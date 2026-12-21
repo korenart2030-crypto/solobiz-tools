@@ -15,9 +15,10 @@
   function clone(st) { return { n: st.n, grid: st.grid.slice(), score: st.score, moves: st.moves }; }
   function emptyCells(g) { var o = []; for (var i = 0; i < g.length; i++) if (g[i] === 0) o.push(i); return o; }
   function addTile(st, rnd) {
-    var e = emptyCells(st.grid); if (!e.length) return false;
+    var e = emptyCells(st.grid); if (!e.length) { st.lastAdded = -1; return false; }
     var idx = e[Math.floor(rnd() * e.length)];
     st.grid[idx] = rnd() < 0.9 ? 2 : 4;
+    st.lastAdded = idx;
     return true;
   }
   function init(stage, seed) {
@@ -38,19 +39,19 @@
     addTile(st, rnd); addTile(st, rnd);
     return st;
   }
-  function slideLine(vals, outScore) {
+  function slideLine(vals, outScore, onMerge) {
     /* vals: 숫자 배열(0 빈칸). 왼쪽으로 밀어 합치기 */
     var arr = vals.filter(function (v) { return v > 0; });
     var res = [], i = 0;
     while (i < arr.length) {
-      if (i + 1 < arr.length && arr[i] === arr[i + 1]) { res.push(arr[i] * 2); outScore(vals, arr[i] * 2); i += 2; }
+      if (i + 1 < arr.length && arr[i] === arr[i + 1]) { res.push(arr[i] * 2); outScore(vals, arr[i] * 2); if (onMerge) onMerge(res.length - 1, arr[i] * 2); i += 2; }
       else { res.push(arr[i]); i++; }
     }
     while (res.length < vals.length) res.push(0);
     return res;
   }
   function move(st, dir) {
-    var n = st.n, g = st.grid, moved = false, gained = 0;
+    var n = st.n, g = st.grid, moved = false, gained = 0, merges = [];
     var ng = g.slice();
     var score = function (_, v) { gained += v; };
     for (var line = 0; line < n; line++) {
@@ -77,7 +78,8 @@
         }
         if (isBlock || s === n) {
           var seg = vals.slice(segStart, s);
-          var merged = slideLine(seg, score);
+          var mergeQ = {};
+          var merged = slideLine(seg, score, function (qi) { mergeQ[qi] = 1; });
           for (var q = 0; q < seg.length; q++) {
             var rr, cc;
             if (dir === 3) { rr = line; cc = segStart + q; }
@@ -85,13 +87,14 @@
             else if (dir === 0) { rr = segStart + q; cc = line; }
             else { rr = n - 1 - (segStart + q); cc = line; }
             ng[rr * n + cc] = merged[q];
+            if (mergeQ[q]) merges.push(rr * n + cc);
           }
           segStart = s + 1;
         }
       }
     }
     for (var i = 0; i < ng.length; i++) if (ng[i] !== g[i]) { moved = true; break; }
-    if (moved) { st.grid = ng; st.score += gained; st.moves++; }
+    if (moved) { st.grid = ng; st.score += gained; st.moves++; st.lastMerged = merges; } else st.lastMerged = [];
     return moved;
   }
   function maxTile(g) { var m = 0; for (var i = 0; i < g.length; i++) if (g[i] > m) m = g[i]; return m; }
@@ -181,7 +184,7 @@
       var seed = 20480 + ctx.stage * 97;
       var rnd = KP.rng(seed);
       var st = init(ctx.stage, seed);
-      var over = false;
+      var over = false, combo = 0;
       KP.logic.g2048.live = st;
 
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', text: KP.t('t2_status', { b: n, n: target }) });
@@ -213,11 +216,32 @@
       }
       function doMove(dir) {
         if (over) return;
+        var prevScore = st.score;
         var ok = move(st, dir);
         if (!ok) { if (KP.sfx) KP.sfx.play('click'); return; }
+        var mergedIdx = (st.lastMerged || []).slice();
         addTile(st, rnd);
+        var gained = st.score - prevScore;
+        var newIdx = st.lastAdded;
         paint();
-        if (KP.sfx) KP.sfx.play('bounce');
+        for (var mk = 0; mk < mergedIdx.length; mk++) {
+          var el2 = cells[mergedIdx[mk]];
+          if (!el2) continue;
+          el2.classList.remove('is-merged'); void el2.offsetWidth; el2.classList.add('is-merged');
+        }
+        if (newIdx != null && newIdx >= 0) { var el3 = cells[newIdx]; el3.classList.remove('is-new'); void el3.offsetWidth; el3.classList.add('is-new'); }
+        try { gridEl.classList.remove('is-hit'); void gridEl.offsetWidth; gridEl.classList.add('is-hit'); } catch (e1) {}
+        if (gained > 0) {
+          combo++;
+          var pop = KP.h('span', { class: 'g2pop', 'aria-hidden': 'true', text: '+' + gained });
+          gridEl.appendChild(pop);
+          setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 700);
+          if (KP.sfx) { KP.sfx.play('merge'); KP.sfx.play('bounce'); }
+          if (combo >= 2) { if (KP.sfx) KP.sfx.play('combo'); if (KP.act && KP.act.show) KP.act.show('🔥', '×' + combo, { ms: 750 }); }
+        } else {
+          combo = 0;
+          if (KP.sfx) KP.sfx.play('slide');
+        }
         if (maxTile(st.grid) >= target) { finish(true); return; }
         if (!movesAvailable(st)) { finish(false); return; }
       }
@@ -225,6 +249,7 @@
         over = true;
         if (win) {
           status.textContent = KP.t('t2_win', { n: target });
+          gridEl.classList.add('is-win');
           holder.appendChild(ctx.clearStage({ title: KP.t('t2_win', { n: target }), sub: KP.t('t2_winSub', { s: st.score, m: st.moves }), stars: '★★★' }));
         } else {
           status.textContent = KP.t('t2_loseTitle');

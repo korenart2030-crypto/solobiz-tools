@@ -245,10 +245,9 @@
       function paint() {
         for (var i = 0; i < W * H; i++) {
           var cell = board.cells[Math.floor(i / W)][i % W];
-          KP.clear(cell);
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
           var p = bd[i];
-          if (p) cell.innerHTML = (KP.art && KP.art.xiangqiPiece) ? KP.art.xiangqiPiece(GLYPH[p], sideOf(p) === 'r') : GLYPH[p];
+          KP.fx.setCell(cell, p ? ((KP.art && KP.art.xiangqiPiece) ? KP.art.xiangqiPiece(GLYPH[p], sideOf(p) === 'r') : GLYPH[p]) : '');
         }
         if (lastMv) {
           board.cells[Math.floor(lastMv.from / W)][lastMv.from % W].classList.add('is-sel');
@@ -297,11 +296,17 @@
         statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
         D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
+      function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / W)][mv.to % W], Math.floor(mv.from / W), mv.from % W, Math.floor(mv.to / W), mv.to % W); } catch (e) {} }
+      function capFx(to, capHtml) {
+        try { if (capHtml && KP.fx && KP.fx.captureGhost) { var cc = board.cells[Math.floor(to / W)][to % W]; if (cc) KP.fx.captureGhost(cc, capHtml, 'xiangqi'); } } catch (e) {}
+      }
       function play(mv) {
         snaps.push({ bd: bd, lastMv: lastMv });
+        var capHtml = '';
+        if (bd[mv.to]) { var cc0 = board.cells[Math.floor(mv.to / W)][mv.to % W]; capHtml = cc0 ? cc0.innerHTML : ''; }
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
-        if (KP.sfx) KP.sfx.play('piece');
-        paint();
+        if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
+        paint(); capFx(mv.to, capHtml); fly(mv);
         if (D) {
           var oth = mySide === 'r' ? 'b' : 'r';
           if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
@@ -318,8 +323,11 @@
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
-          bd = applyMove(bd, ai); lastMv = ai; paint();
-          if (KP.sfx) KP.sfx.play('piece');
+          var capAi = '';
+          if (bd[ai.to]) { var ca = board.cells[Math.floor(ai.to / W)][ai.to % W]; capAi = ca ? ca.innerHTML : ''; }
+          bd = applyMove(bd, ai); lastMv = ai;
+          if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
+          paint(); capFx(ai.to, capAi); fly(ai);
           if (inCheck(bd, 'r') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
           var mine = legalMoves(bd, 'r');
           if (!mine.length) {

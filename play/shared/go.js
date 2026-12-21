@@ -1,14 +1,14 @@
-/* KORENART PLAY — 바둑 (18급~1급 → 아마 1단~5단 · 22단계 · 정석/사활/끝내기 패턴 + 몬테카를로 수읽기) 2026-12-21 */
+/* KORENART PLAY — 바둑 (18급~1급 → 아마 1단~5단 · 22단계 · 전 단계 정식 19×19 판 · 몬테카를로 수읽기 · 자동 계가/승리 축하) 2026-12-21 */
 (function () {
   'use strict';
   var KP = window.KP;
-  /* 22단계: 초급 18급~12급(5×5·9×9) → 중급 10급~5급(9×9·13×13) → 고급 4급~1급(13×13·19×19) → 최고난도 아마 1단~5단(19×19) */
+  /* 22단계: 18급~아마 5단 — 초급부터 최고난도까지 모두 정식 19×19 바둑판에서 대국 */
   var STAGES = [
-    { b: 5, lv: 0, ro: 0, ms: 0 }, { b: 5, lv: 0, ro: 0, ms: 0 }, { b: 5, lv: 1, ro: 0, ms: 0 },
-    { b: 9, lv: 1, ro: 0, ms: 0 }, { b: 9, lv: 1, ro: 0, ms: 0 }, { b: 9, lv: 2, ro: 0, ms: 0 }, { b: 9, lv: 2, ro: 0, ms: 0 },
-    { b: 9, lv: 3, ro: 2, ms: 0 }, { b: 9, lv: 3, ro: 4, ms: 0 }, { b: 9, lv: 4, ro: 6, ms: 0 },
-    { b: 13, lv: 4, ro: 8, ms: 0 }, { b: 13, lv: 5, ro: 10, ms: 0 }, { b: 13, lv: 5, ro: 12, ms: 0 },
-    { b: 13, lv: 6, ro: 14, ms: 0 }, { b: 13, lv: 6, ro: 16, ms: 0 },
+    { b: 19, lv: 0, ro: 0, ms: 0 }, { b: 19, lv: 0, ro: 0, ms: 0 }, { b: 19, lv: 1, ro: 0, ms: 0 },
+    { b: 19, lv: 1, ro: 0, ms: 0 }, { b: 19, lv: 1, ro: 0, ms: 0 }, { b: 19, lv: 2, ro: 0, ms: 0 }, { b: 19, lv: 2, ro: 0, ms: 0 },
+    { b: 19, lv: 3, ro: 2, ms: 0 }, { b: 19, lv: 3, ro: 4, ms: 0 }, { b: 19, lv: 4, ro: 6, ms: 0 },
+    { b: 19, lv: 4, ro: 8, ms: 0 }, { b: 19, lv: 5, ro: 10, ms: 0 }, { b: 19, lv: 5, ro: 12, ms: 0 },
+    { b: 19, lv: 6, ro: 14, ms: 0 }, { b: 19, lv: 6, ro: 16, ms: 0 },
     { b: 19, lv: 7, ro: 20, ms: 100 }, { b: 19, lv: 7, ro: 24, ms: 120 },
     { b: 19, lv: 8, ro: 28, ms: 140 }, { b: 19, lv: 8, ro: 32, ms: 160 },
     { b: 19, lv: 9, ro: 38, ms: 180 }, { b: 19, lv: 9, ro: 44, ms: 200 },
@@ -44,6 +44,7 @@
     return s;
   }
   function simulate(bd, b, r, c, p) {
+    if (r < 0 || c < 0 || r >= b || c >= b) return null;
     if (bd[r * b + c]) return null;
     var nb = bd.slice();
     nb[r * b + c] = p;
@@ -68,9 +69,10 @@
     var out = [], any = false, i;
     for (i = 0; i < b * b; i++) if (bd[i]) { any = true; break; }
     if (!any) {
+      if (b === 19) return [[3, 3], [3, 15], [15, 3], [15, 15], [3, 9], [9, 3], [9, 15], [15, 9], [9, 9], [5, 5], [5, 13], [13, 5], [13, 13], [7, 7], [7, 11], [11, 7], [11, 11]];
       if (b === 5) return [[2, 2], [1, 1], [1, 3], [3, 1], [3, 3]];
       if (b === 9) return [[4, 4], [2, 2], [2, 6], [6, 2], [6, 6], [2, 4], [4, 2], [6, 4], [4, 6]];
-      return [[3, 3], [3, 15], [15, 3], [15, 15], [3, 9], [9, 3], [9, 15], [15, 9], [9, 9], [6, 6], [6, 12], [12, 6], [12, 12]];
+      return [[3, 3], [3, b - 4], [b - 4, 3], [b - 4, b - 4], [3, (b - 1) >> 1], [(b - 1) >> 1, 3], [(b - 1) >> 1, b - 4], [b - 4, (b - 1) >> 1], [(b - 1) >> 1, (b - 1) >> 1]];
     }
     for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
       if (bd[r * b + c]) continue;
@@ -97,7 +99,7 @@
   }
   /* 정석(귀 3-3·3-4·4-4)·사활(단수 구제/포위)·끝내기(경계 다메) 패턴 점수 */
   function cornerPatternScore(b, r, c, moveNum) {
-    if (moveNum >= 12) return 0;
+    if (moveNum >= 14) return 0;
     var e1 = Math.min(r, b - 1 - r), e2 = Math.min(c, b - 1 - c);
     if (e1 < 2 || e2 < 2) return -4;
     if (e1 <= 4 && e2 <= 4) return 9;           /* 3-3 · 3-4 · 4-4 정석 자리 */
@@ -159,7 +161,7 @@
   }
   /* 몬테카를로 플레이아웃: 고속 휴리스틱 정책으로 끝까지 두어 승패를 셈 (AI = 백(2), 덤 포함) */
   function playout(bd, b, komi, rnd, maxMoves) {
-    var nb = bd.slice(), turn = 1, passes = 0, r;
+    var nb = bd.slice(), turn = 1, passes = 0;
     for (var m = 0; m < maxMoves; m++) {
       var cs = candidatePoints(nb, b);
       if (!cs.length) break;
@@ -202,7 +204,7 @@
       var topK = Math.min(list.length, lv >= 8 ? 6 : 4), bestNet = -Infinity, pick5 = best;
       for (var t = 0; t < topK; t++) {
         var cand = list[t];
-        var threat = lv >= 8 ? oppThreat(cand.nb, b) : oppThreat(cand.nb, b);
+        var threat = oppThreat(cand.nb, b);
         var net = cand.score - threat * (lv >= 8 ? 0.9 : 0.75);
         if (net > bestNet) { bestNet = net; pick5 = cand; }
       }
@@ -228,18 +230,25 @@
         if (val > mBestV) { mBestV = val; mBest = cd; }
       }
       best = mBest;
-    } else if (lv === 0) {
+      return { r: best.r, c: best.c };
+    }
+    /* 저단계 AI: 같은 후보의 r·c를 한 쌍으로 골라야 한다(이전 버그: r과 c를 서로 다른 후보에서 뽑아 AI가 못 두던 문제 수정) */
+    if (lv === 0) {
       var n0 = Math.min(list.length, 5 + Math.floor(rnd() * 5));
-      return { r: list[Math.floor(rnd() * n0)].r, c: list[Math.floor(rnd() * n0)].c };
+      var p0 = list[Math.floor(rnd() * n0)];
+      return { r: p0.r, c: p0.c };
     } else if (lv === 1) {
       var n1 = Math.min(list.length, 2 + Math.floor(rnd() * 3));
-      return { r: list[Math.floor(rnd() * n1)].r, c: list[Math.floor(rnd() * n1)].c };
+      var p1 = list[Math.floor(rnd() * n1)];
+      return { r: p1.r, c: p1.c };
     } else if (lv === 2) {
       var n2 = Math.min(list.length, 1 + Math.floor(rnd() * 2));
-      return { r: list[Math.floor(rnd() * n2)].r, c: list[Math.floor(rnd() * n2)].c };
+      var p2 = list[Math.floor(rnd() * n2)];
+      return { r: p2.r, c: p2.c };
     } else if (lv <= 4) {
       var n3 = Math.min(list.length, 1 + Math.floor(rnd() * 2));
-      return { r: list[Math.floor(rnd() * n3)].r, c: list[Math.floor(rnd() * n3)].c };
+      var p3 = list[Math.floor(rnd() * n3)];
+      return { r: p3.r, c: p3.c };
     }
     return { r: best.r, c: best.c };
   }
@@ -277,34 +286,56 @@
     stages: STAGES,
     render: function (root, ctx) {
       var D = ctx.duel || null;
-      var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
+      var st = STAGES[ctx.stage] || STAGES[0], b = 19, lv = st.lv;
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('go'));
       if (big) { lv = 9; st = Object.assign({}, st, { lv: 9, ro: Math.max(st.ro || 0, 18), ms: Math.max(st.ms || 0, 120) }); }
       var mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0;
-      var komi = b === 9 ? 5.5 : (b === 13 ? 6.5 : 7.5);
+      var komi = 7.5;
       var rnd = KP.rng(7103 + ctx.stage * 97);
       var bd = []; for (var z = 0; z < b * b; z++) bd.push(0);
-      var turn = 1, over = false, busy = false, moveNum = 0, passes = 0;
+      var turn = 1, over = false, busy = false, moveNum = 0, passes = 0, aiPassStreak = 0;
       var hashes = [hashOf(bd)];
       var snaps = [];
       var stName = D ? KP.t('duelNote') : (KP.stageLabel('go', ctx.stage) || KP.t('lv' + lv));
+      var autoNote = (KP.u && KP.u('goAutoNote')) || '';
 
-      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
-      var holder = KP.h('div');
+      var status = KP.h('div', { class: 'statusbar go-status', 'aria-live': 'polite', 'data-go-status': '1' });
+      var holder = KP.h('div', { class: 'go-holder' });
       var board = KP.intersectBoard({ cols: b, cls: 'board--go', onCell: onCell });
-      var ctrls = KP.h('div', { class: 'ctrls' }, [
+      var zoomBtn = KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-zoom': '1', onclick: toggleZoom, text: '🔍 ' + ((KP.u && KP.u('goZoom')) || '') });
+      var ctrls = KP.h('div', { class: 'ctrls go-ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-pass': '1', onclick: humanPass, text: KP.t('goPass') }),
-        KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-kn-score': '1', onclick: endGame, text: KP.t('goScoreBtn') }),
+        KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-kn-score': '1', onclick: function () { endGame(false, 'manual'); }, text: KP.t('goScoreBtn') }),
+        zoomBtn,
         D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ].filter(Boolean));
+      var strip = KP.h('div', { class: 'go-strip', 'data-go-strip': '1' });
+      try { if (ctx.onCleanup) ctx.onCleanup(function () { closeWinPop(); }); } catch (e0) {}
       root.appendChild(status);
+      root.appendChild(strip);
       root.appendChild(board.wrap);
       root.appendChild(ctrls);
       root.appendChild(holder);
       paint();
       updateStatus();
+      updateStrip();
 
+      function updateStrip() {
+        var sb = 0, sw = 0;
+        for (var i = 0; i < bd.length; i++) { if (bd[i] === 1) sb++; else if (bd[i] === 2) sw++; }
+        KP.clear(strip);
+        strip.appendChild(KP.h('span', { class: 'go-chip go-chip--b', text: '● ' + sb }));
+        strip.appendChild(KP.h('span', { class: 'go-chip go-chip--w', text: '○ ' + sw }));
+        strip.appendChild(KP.h('span', { class: 'go-chip go-chip--n', text: (moveNum + 1) + ' ' + ((KP.u && KP.u('goMoveUnit')) || '') }));
+        strip.appendChild(KP.h('span', { class: 'go-chip go-chip--k', text: '19×19 · ' + stName }));
+      }
+      function toggleZoom() {
+        var on = board.wrap.classList.toggle('is-zoomed');
+        zoomBtn.textContent = (on ? '🔍− ' : '🔍 + ') + ((KP.u && KP.u('goZoom')) || '');
+        zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      function closeWinPop() { try { var o = document.getElementById('go-winpop'); if (o && o.parentNode) o.parentNode.removeChild(o); } catch (e) {} }
       function paint() {
         for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
           var cell = board.cells[r][c], v = bd[r * b + c];
@@ -312,6 +343,7 @@
           if (v === 1) cell.appendChild(KP.h('span', { class: 'stone stone--b' }));
           else if (v === 2) cell.appendChild(KP.h('span', { class: 'stone stone--w' }));
         }
+        updateStrip();
       }
       function updateStatus(extra) {
         if (over) { status.textContent = extra || ''; return; }
@@ -326,20 +358,43 @@
         var scoreTxt = KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi });
         status.textContent = winnerSeat === mySeat ? KP.t('goWin') : KP.t('loseTitle');
         D.finish(winnerSeat === mySeat ? 'win' : 'loss', {});
-        var holder2 = holder;
-        holder2.appendChild(KP.h('p', { class: 'v5hint', text: scoreTxt }));
+        holder.appendChild(KP.h('p', { class: 'v5hint', text: scoreTxt }));
       }
       function snap() {
-        snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes });
+        snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes, aiPassStreak: aiPassStreak });
         if (snaps.length > 60) snaps.shift();
       }
       function doMove(r, c, p) {
         var sim = simulate(bd, b, r, c, p);
         if (!sim) return false;
+        if (p === 1 && hashes.length >= 2 && sim.hash === hashes[hashes.length - 2]) return false; /* 패(ko) 금지 */
         bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0;
         if (KP.sfx) KP.sfx.play('stone');
         paint();
+        var pc = board.cells[r][c]; if (pc) { pc.classList.remove('is-placed'); void pc.offsetWidth; pc.classList.add('is-placed'); }
+        /* 따낸 돌이 사라지는 모션 */
+        if (sim.captured && sim.capStones && sim.capStones.length) {
+          for (var gi = 0; gi < sim.capStones.length; gi++) {
+            var cs = sim.capStones[gi], cc = board.cells[cs[0]][cs[1]];
+            if (cc) { var gs = KP.h('span', { class: 'stone is-captured stone--' + (p === 1 ? 'w' : 'b'), 'aria-hidden': 'true' }); cc.appendChild(gs); }
+          }
+          try { if (KP.sfx) KP.sfx.play('capture'); } catch (e) {}
+          setTimeout(function () { try { var g = document.querySelectorAll('.iboard .stone.is-captured'); for (var k = 0; k < g.length; k++) if (g[k].parentNode) g[k].parentNode.removeChild(g[k]); } catch (e) {} }, 380);
+        }
         return true;
+      }
+      function countColor(p) { var n = 0; for (var i = 0; i < bd.length; i++) if (bd[i] === p) n++; return n; }
+      /* 자동 종국 판정 — ① 상대(AI) 전멸 ② 압도적 점수차 ③ AI가 연속으로 유효한 수를 찾지 못함 */
+      function checkAutoEnd() {
+        if (over || D) return false;
+        var sc = areaScore(bd, b), w = sc.white + komi, lead = sc.black - w;
+        var sb = countColor(1), sw = countColor(2);
+        if (sw === 0 && sb >= 4) { endGame(true, 'wipe'); return true; }
+        var minMoves = Math.max(16, Math.round(b * 1.1));
+        var needLead = Math.max(14, Math.round(b * b * 0.055));
+        if (moveNum >= minMoves && lead >= needLead && sb > sw) { endGame(true, 'lead'); return true; }
+        if (aiPassStreak >= 2) { endGame(true, 'nopass'); return true; }
+        return false;
       }
       function onCell(r, c) {
         if (over || busy) return;
@@ -354,8 +409,10 @@
           return;
         }
         snap();
-        doMove(r, c, 1);
-        turn = 2; busy = true; updateStatus();
+        if (!doMove(r, c, 1)) { ctx.toast(KP.t('goIllegal')); return; }
+        turn = 2; busy = true;
+        if (checkAutoEnd()) return;        /* 내 돌로 상대 전멸·압도적 승세면 즉시 자동 계가 */
+        updateStatus();
         setTimeout(aiTurn, 220);
       }
       function humanPass() {
@@ -370,42 +427,86 @@
         if (turn !== 1) return;
         snap();
         passes++; turn = 2; busy = true; updateStatus();
-        if (passes >= 2) { endGame(); return; }
+        if (passes >= 2) { endGame(true, 'pass'); return; }
         setTimeout(aiTurn, 180);
       }
       function aiTurn() {
         if (over) return;
-        var mv = aiMove(bd, b, lv, rnd, hashes[hashes.length - 2] || null, moveNum, passes > 0, st);
-        busy = false;
-        if (mv.pass) {
-          passes++;
-          if (passes >= 2) { endGame(); return; }
-          turn = 1; updateStatus(KP.t('goAiPassed')); return;
+        if (turn !== 2) return;            /* AI 차례일 때만 둔다 */
+        var mv = null;
+        try { mv = aiMove(bd, b, lv, rnd, hashes[hashes.length - 2] || null, moveNum, passes > 0, st); } catch (e) { mv = null; }
+        if (!mv || mv.pass) {
+          aiPassStreak++; passes++; busy = false;
+          if (passes >= 2 || aiPassStreak >= 2) { endGame(true, 'pass'); return; }
+          turn = 1; updateStatus(KP.t('goAiPassed'));
+          return;
         }
-        doMove(mv.r, mv.c, 2);
-        turn = 1; updateStatus();
+        var ok = doMove(mv.r, mv.c, 2);
+        if (!ok) {
+          /* 후보 좌표가 유효하지 않으면 합법 수를 훑어 반드시 한 수 둔다 */
+          var cands = candidatePoints(bd, b);
+          for (var i = 0; i < cands.length && !ok; i++) {
+            var sim2 = simulate(bd, b, cands[i][0], cands[i][1], 2);
+            if (sim2 && !(hashes.length >= 2 && sim2.hash === hashes[hashes.length - 2])) ok = doMove(cands[i][0], cands[i][1], 2);
+          }
+        }
+        if (!ok) {
+          aiPassStreak++; passes++; busy = false;
+          if (passes >= 2 || aiPassStreak >= 2) { endGame(true, 'nopass'); return; }
+          turn = 1; updateStatus(KP.t('goAiPassed'));
+          return;
+        }
+        aiPassStreak = 0; busy = false; turn = 1;
+        updateStatus();
+        checkAutoEnd();                     /* AI가 둔 뒤에도 압도적 승세·전멸이면 자동 계가 */
       }
       function undo() {
         if (busy || over || !snaps.length) return;
         var s = snaps.pop();
-        bd = s.bd; hashes = s.hashes; moveNum = s.moveNum; passes = s.passes;
+        bd = s.bd; hashes = s.hashes; moveNum = s.moveNum; passes = s.passes; aiPassStreak = s.aiPassStreak || 0;
         turn = 1; paint(); updateStatus();
       }
-      function endGame() {
+      function showWinPop(title, scoreTxt, reason) {
+        try {
+          closeWinPop();
+          var gv = document.getElementById('gameview');
+          if (!gv) return;
+          function close() { closeWinPop(); }
+          var pop = KP.h('div', { id: 'go-winpop', class: 'gowinpop', role: 'dialog', 'aria-modal': 'true', 'data-go-winpop': '1', 'data-go-reason': reason || 'manual' }, [
+            KP.h('button', { class: 'gowinpop__x', type: 'button', 'aria-label': 'close', onclick: close }, '✕'),
+            KP.h('div', { class: 'gowinpop__emoji', 'aria-hidden': 'true', text: '🎉' }),
+            KP.h('h2', { class: 'gowinpop__title', 'data-go-win-title': '1', text: title }),
+            KP.h('p', { class: 'gowinpop__sub', text: scoreTxt }),
+            autoNote ? KP.h('p', { class: 'gowinpop__note', text: autoNote }) : null,
+            KP.h('div', { class: 'gowinpop__btns' }, [
+              (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-go-next': '1', onclick: function () { close(); ctx.nextStage(); } }, KP.t('nextRound')) : null,
+              KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-go-again': '1', onclick: function () { close(); ctx.restart(); } }, KP.t('again'))
+            ].filter(Boolean))
+          ]);
+          gv.appendChild(pop);
+        } catch (e) {}
+      }
+      function endGame(auto, reason) {
         if (over) return;
-        if (D) { var sc0 = areaScore(bd, b), w0 = sc0.white + komi, win0 = sc0.black > w0 ? 1 : 2;
+        if (D) {
+          var sc0 = areaScore(bd, b), w0 = sc0.white + komi, win0 = sc0.black > w0 ? 1 : 2;
           over = true; busy = false; status.textContent = win0 === mySeat ? KP.t('goWin') : KP.t('loseTitle');
           holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc0.black, w: w0.toFixed(1), k: komi }) }));
-          D.finish(win0 === mySeat ? 'win' : 'loss', {}); D.send({ score: 1 }); applied++; return; }
-        over = true; busy = false;
+          D.finish(win0 === mySeat ? 'win' : 'loss', {}); D.send({ score: 1 }); applied++; return;
+        }
+        over = true; busy = false; turn = 0;
         var sc = areaScore(bd, b), w = sc.white + komi;
         var iWin = sc.black > w;
         var scoreTxt = KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi });
         if (iWin) {
-          updateStatus(KP.t('goWin'));
-          holder.appendChild(ctx.clearStage({ title: KP.t('goWin'), sub: scoreTxt, stars: '★★★' }));
+          var title = (KP.u && KP.u('goWinCeleb')) || KP.t('goWin');
+          updateStatus(title);
+          if (KP.sfx) KP.sfx.play('win');
+          holder.appendChild(ctx.clearStage({ title: title, sub: scoreTxt, stars: '★★★' }));
+          showWinPop(title, scoreTxt, reason || (auto ? 'auto' : 'manual'));
         } else {
           updateStatus(KP.t('loseTitle'));
+          if (KP.sfx) KP.sfx.play('lose');
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt }));
         }
       }

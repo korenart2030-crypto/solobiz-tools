@@ -215,6 +215,44 @@
   KP.logic = KP.logic || {};
   KP.logic.janggi = { initBoard: initBoard, genPseudo: genPseudo, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, evalBoard: evalBoard, aiMove: aiMove, STAGES: STAGES, W: W, H: H };
 
+  /* ---------- 장기판: 9줄×10줄 교차점 + 초/한 궁성 사선 X + 팔각 나무 장기알 ---------- */
+  var JX0 = 100, JY0 = 100, JSTEP_X = 87.5, JSTEP_Y = 88.8889; /* viewBox 900×1000 */
+  function janggiBoardSvg() {
+    var s = '<svg viewBox="0 0 900 1000" class="jgboard__svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+    s += '<defs><linearGradient id="jgwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D6A0"/><stop offset=".5" stop-color="#E7C385"/><stop offset="1" stop-color="#D6AB68"/></linearGradient></defs>';
+    s += '<rect x="0" y="0" width="900" height="1000" rx="26" fill="url(#jgwood)"/>';
+    s += '<g stroke="#C99A55" stroke-width="3" opacity=".55" fill="none">' +
+      '<path d="M0 150 Q260 120 520 160 T900 140"/><path d="M0 360 Q300 330 560 370 T900 350"/>' +
+      '<path d="M0 590 Q240 560 520 600 T900 580"/><path d="M0 800 Q320 770 600 810 T900 790"/>' +
+      '<path d="M40 0 Q20 300 50 600 T30 1000" opacity=".5"/><path d="M860 0 Q880 260 850 560 T870 1000" opacity=".5"/></g>';
+    /* 바깥 테두리 */
+    s += '<rect x="66" y="66" width="768" height="868" rx="8" fill="none" stroke="#7A4E1E" stroke-width="7"/>';
+    s += '<rect x="80" y="80" width="740" height="840" rx="4" fill="none" stroke="#9A6A2E" stroke-width="2.5"/>';
+    /* 세로선 9줄 */
+    s += '<g stroke="#5E3D16" stroke-linecap="square">';
+    for (var c = 0; c < 9; c++) {
+      var x = JX0 + c * JSTEP_X;
+      s += '<line x1="' + x + '" y1="' + JY0 + '" x2="' + x + '" y2="' + (JY0 + 9 * JSTEP_Y) + '" stroke-width="' + ((c === 0 || c === 8) ? 5.5 : 3.6) + '"/>';
+    }
+    for (var r = 0; r < 10; r++) {
+      var y = JY0 + r * JSTEP_Y;
+      s += '<line x1="' + JX0 + '" y1="' + y + '" x2="' + (JX0 + 8 * JSTEP_X) + '" y2="' + y + '" stroke-width="' + ((r === 0 || r === 9) ? 5.5 : 3.6) + '"/>';
+    }
+    s += '</g>';
+    /* 궁성 사선 X (위: 0~2행, 아래: 7~9행, 3~5열) */
+    var p = function (cc, rr) { return (JX0 + cc * JSTEP_X) + ',' + (JY0 + rr * JSTEP_Y); };
+    s += '<g stroke="#8A3A16" stroke-width="4" opacity=".85">' +
+      '<line x1="' + (JX0 + 3 * JSTEP_X) + '" y1="' + (JY0 + 0 * JSTEP_Y) + '" x2="' + (JX0 + 5 * JSTEP_X) + '" y2="' + (JY0 + 2 * JSTEP_Y) + '"/>' +
+      '<line x1="' + (JX0 + 5 * JSTEP_X) + '" y1="' + (JY0 + 0 * JSTEP_Y) + '" x2="' + (JX0 + 3 * JSTEP_X) + '" y2="' + (JY0 + 2 * JSTEP_Y) + '"/>' +
+      '<line x1="' + (JX0 + 3 * JSTEP_X) + '" y1="' + (JY0 + 7 * JSTEP_Y) + '" x2="' + (JX0 + 5 * JSTEP_X) + '" y2="' + (JY0 + 9 * JSTEP_Y) + '"/>' +
+      '<line x1="' + (JX0 + 5 * JSTEP_X) + '" y1="' + (JY0 + 7 * JSTEP_Y) + '" x2="' + (JX0 + 3 * JSTEP_X) + '" y2="' + (JY0 + 9 * JSTEP_Y) + '"/></g>';
+    /* 초(楚)·한(漢) 표시 */
+    s += '<text x="846" y="150" font-size="42" font-weight="900" fill="#7A4E1E" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">楚</text>';
+    s += '<text x="846" y="900" font-size="42" font-weight="900" fill="#9A2A18" opacity=".8" style="font-family:\'Batang\',\'Noto Serif KR\',serif">漢</text>';
+    s += '</svg>';
+    return s;
+  }
+
   KP.register('janggi', {
     titleKey: 'g_janggi',
     stages: STAGES,
@@ -225,37 +263,50 @@
       var mySide = D ? (D.seat === 1 ? 'p' : 'a') : 'p', applied = D ? (D.moves || []).length : 0;
       var stName = D ? KP.t('duelNote') : (KP.stageName('janggi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(6701 + ctx.stage * 53);
-      var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [];
-      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
+      var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [], lastTo = -1;
+      var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', 'data-jg-status': '1' });
       var holder = KP.h('div');
-      var board = KP.board({ cols: W, rows: H, cls: 'board--janggi', onCell: onCell });
-      if (KP.art && KP.art.applyBoardBg) KP.art.applyBoardBg(board.el, 'janggi');
-      for (var rr = 0; rr < H; rr++) for (var cc = 0; cc < W; cc++) {
-        var cell = board.cells[rr][cc];
-        cell.classList.add('jgcell');
-        if (rr === 4 || rr === 5) cell.classList.add('jgcell--river');
+      var boardEl = KP.h('div', { class: 'jgboard', 'data-jg-board': '1', role: 'grid', 'aria-label': '장기판 9줄 × 10줄 교차점' });
+      boardEl.innerHTML = janggiBoardSvg();
+      var pts = [];
+      for (var r0 = 0; r0 < H; r0++) {
+        var row = [];
+        for (var c0 = 0; c0 < W; c0++) {
+          var sq0 = r0 * W + c0;
+          var b = KP.h('button', { type: 'button', class: 'jgpt', 'data-r': String(r0), 'data-c': String(c0), 'data-jg-sq': String(sq0),
+            'data-jg-x': (JX0 + c0 * JSTEP_X).toFixed(1), 'data-jg-y': (JY0 + r0 * JSTEP_Y).toFixed(1),
+            'aria-label': (r0 + 1) + '행 ' + (c0 + 1) + '열 교차점' });
+          b.style.left = ((JX0 + c0 * JSTEP_X) / 900 * 100).toFixed(4) + '%';
+          b.style.top = ((JY0 + r0 * JSTEP_Y) / 1000 * 100).toFixed(4) + '%';
+          b.addEventListener('click', (function (rr, cc) { return function () { onCell(rr, cc); }; })(r0, c0));
+          boardEl.appendChild(b);
+          row.push(b);
+        }
+        pts.push(row);
       }
+      var boardWrap = KP.h('div', { class: 'boardwrap jgwrap' }, [boardEl]);
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
       ]);
       root.appendChild(status);
-      root.appendChild(board.wrap);
+      root.appendChild(boardWrap);
       root.appendChild(ctrls);
       root.appendChild(holder);
       paint(); statusText();
 
       function paint() {
         for (var i = 0; i < W * H; i++) {
-          var r = Math.floor(i / W), c = i % W, cell = board.cells[r][c], p = bd[i];
+          var r = Math.floor(i / W), c = i % W, cell = pts[r][c], p = bd[i];
           KP.clear(cell);
-          cell.classList.remove('is-sel', 'is-move', 'is-cap');
+          cell.className = 'jgpt';
           if (p) cell.innerHTML = (KP.art && KP.art.janggiPiece) ? KP.art.janggiPiece(p, sideOf(p) === 'p' ? 'p' : 'a') : (GLYPH[p] || p);
+          if (i === lastTo) cell.classList.add('is-last');
         }
         if (sel >= 0) {
-          var s = board.cells[Math.floor(sel / W)][sel % W]; if (s) s.classList.add('is-sel');
+          var s = pts[Math.floor(sel / W)][sel % W]; if (s) s.classList.add('is-sel');
           for (var j = 0; j < myMoves.length; j++) {
             if (myMoves[j].from !== sel) continue;
-            var tgt = myMoves[j].to, tc = board.cells[Math.floor(tgt / W)][tgt % W];
+            var tgt = myMoves[j].to, tc = pts[Math.floor(tgt / W)][tgt % W];
             tc.classList.add(bd[tgt] ? 'is-cap' : 'is-move');
           }
         }
@@ -295,30 +346,41 @@
         statusText(winner === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
         D.finish(winner === mySide ? 'win' : 'loss', {});
       }
+      /* 장군! / 멍군! / 외통수! — 실제 사람 목소리(mp3 · ../shared/sfx/) 우선 재생 */
+      function jvoice(kind, emoji, text) {
+        try { if (KP.sfx && KP.sfx.speakClip) KP.sfx.speakClip(kind); } catch (e) {}
+        if (KP.act) KP.act.show(emoji, text, { sfx: kind === 'jcheck' ? 'check' : 'click' });
+      }
+      function fly(ms) { try { if (ms && ms.from != null) KP.flyMove(pts[Math.floor(ms.to / W)][ms.to % W], Math.floor(ms.from / W), ms.from % W, Math.floor(ms.to / W), ms.to % W); } catch (e) {} }
       function play(mv) {
-        bd = applyMove(bd, mv); sel = -1; myMoves = [];
+        var wasCheckMe = inCheck(bd, 'p');   /* 이번 수 전에 내가 장군을 받고 있었는지 */
+        bd = applyMove(bd, mv); lastTo = mv.to; sel = -1; myMoves = [];
         if (KP.sfx) KP.sfx.play('piece');
-        paint();
+        paint(); fly(mv);
         if (D) {
           var o = other(mySide);
-          if (inCheck(bd, o) && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+          if (inCheck(bd, o)) jvoice('jcheck', '☝️', '장군!');
+          else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!');
           var oppM = legalMoves(bd, o);
-          if (!oppM.length || kingSq(bd, o) < 0) { duelFinish(mySide); return; }
+          if (!oppM.length || kingSq(bd, o) < 0) { jvoice('jouitongsu', '👑', '외통수!'); duelFinish(mySide); return; }
           turn = o; statusText();
           D.send({ from: mv.from, to: mv.to }); applied++;
           return;
         }
-        if (inCheck(bd, 'a') && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+        if (inCheck(bd, 'a')) jvoice('jcheck', '☝️', '장군!');
+        else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!');
         var opp = legalMoves(bd, 'a');
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
         turn = 'a'; busy = true; statusText();
         setTimeout(function () {
+          var wasCheckA = inCheck(bd, 'a');   /* AI가 장군을 피하는 수인지 */
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
-          bd = applyMove(bd, ai); paint();
+          bd = applyMove(bd, ai); lastTo = ai.to; paint(); fly(ai);
           if (KP.sfx) KP.sfx.play('piece');
-          if (inCheck(bd, 'p') && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+          if (inCheck(bd, 'p')) jvoice('jcheck', '☝️', '장군!');
+          else if (wasCheckA) jvoice('jmungun', '🛡️', '멍군!');
           var mine = legalMoves(bd, 'p');
           if (!mine.length || kingSq(bd, 'p') < 0) { loseGame(); return; }
           turn = 'p'; statusText();
@@ -326,14 +388,16 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('jgWin'));
+        jvoice('jouitongsu', '👑', '외통수!');
         holder.appendChild(ctx.clearStage({ title: KP.t('jgWin'), sub: KP.t('jgWinSub', { lv: stName }), stars: '★★★' }));
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('jgLoseTitle'));
+        jvoice('jouitongsu', '😵', '외통수!');
         holder.appendChild(ctx.loseStage({ title: KP.t('jgLoseTitle'), sub: KP.t('jgLoseSub') }));
       }
       if (D) {
-        (D.moves || []).forEach(function (it, i) {
+        (D.moves || []).forEach(function (it) {
           var mv = it.m; if (!mv) return;
           bd = applyMove(bd, { from: mv.from, to: mv.to });
         });
@@ -343,10 +407,11 @@
           while (applied < moves.length) {
             var mv = moves[applied].m; applied++;
             if (!mv) continue;
-            bd = applyMove(bd, { from: mv.from, to: mv.to });
+            bd = applyMove(bd, { from: mv.from, to: mv.to }); lastTo = mv.to;
+            fly(mv);
             if (KP.sfx) KP.sfx.play('piece');
             var pSide = applied % 2 === 0 ? 'p' : 'a';
-            if (inCheck(bd, other(pSide)) && KP.act) KP.act.show('☝️', '장군!', { sfx: 'gogo', speak: '장군!' });
+            if (inCheck(bd, other(pSide))) jvoice('jcheck', '☝️', '장군!');
             var nm = legalMoves(bd, other(pSide));
             paint();
             if (!nm.length || kingSq(bd, other(pSide)) < 0) { sel = -1; myMoves = []; duelFinish(pSide); return; }

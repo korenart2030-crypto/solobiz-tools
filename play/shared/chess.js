@@ -274,10 +274,9 @@
       function paint() {
         for (var i = 0; i < 64; i++) {
           var cell = board.cells[i >> 3][i & 7];
-          KP.clear(cell);
           cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check');
           var p = pos.board[i];
-          if (p) cell.innerHTML = (KP.art && KP.art.chessPiece) ? KP.art.chessPiece(p) : GLYPH[p];
+          KP.fx.setCell(cell, p ? ((KP.art && KP.art.chessPiece) ? KP.art.chessPiece(p) : GLYPH[p]) : '');
         }
         if (lastMv) {
           board.cells[lastMv.from >> 3][lastMv.from & 7].classList.add('is-sel');
@@ -314,12 +313,29 @@
           paint();
         } else { sel = -1; legal = []; paint(); }
       }
+      function capInfo(mv, bd) {
+        var sq = -1;
+        if (mv.ep) sq = colorOf(mv.piece) === 'w' ? mv.to + 8 : mv.to - 8;
+        else if (bd[mv.to]) sq = mv.to;
+        if (sq < 0) return null;
+        var cell = board.cells[sq >> 3][sq & 7];
+        return { sq: sq, html: cell ? cell.innerHTML : '' };
+      }
+      function afterMoveFx(mv, cap) {
+        if (KP.sfx) KP.sfx.play(cap ? 'capture' : 'piece');
+        if (cap && KP.fx && KP.fx.captureGhost) {
+          var cc = board.cells[cap.sq >> 3][cap.sq & 7];
+          if (cc) KP.fx.captureGhost(cc, cap.html, 'chess');
+        }
+        paint();
+        KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7);
+      }
       function play(mv) {
         snaps.push({ pos: pos, lastMv: lastMv });
+        var cap = capInfo(mv, pos.board);
         pos = applyMove(pos, mv);
         lastMv = mv; sel = -1; legal = [];
-        if (KP.sfx) KP.sfx.play('piece');
-        paint();
+        afterMoveFx(mv, cap);
         if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
         if (D) { D.send({ from: mv.from, to: mv.to, promo: mv.promo || '' }); applied++; }
         var moves = legalMoves(pos);
@@ -334,9 +350,9 @@
           var ai = aiMove(pos, lv, rnd);
           busy = false;
           if (!ai) { endGame(false); return; }
+          var capAi = capInfo(ai, pos.board);
           pos = applyMove(pos, ai); lastMv = ai;
-          if (KP.sfx) KP.sfx.play('piece');
-          paint();
+          afterMoveFx(ai, capAi);
           if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
           var mv2 = legalMoves(pos);
           if (!mv2.length) {
@@ -388,8 +404,10 @@
             if (!m) continue;
             var mv = legalMoves(pos).filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
             if (!mv) continue;
+            var capD = capInfo(mv, pos.board);
             pos = applyMove(pos, mv); lastMv = mv;
-            if (KP.sfx) KP.sfx.play('piece');
+            if (capD && KP.fx && KP.fx.captureGhost) { var dc = board.cells[capD.sq >> 3][capD.sq & 7]; if (dc) KP.fx.captureGhost(dc, capD.html, 'chess'); }
+            if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'piece');
             var nm = legalMoves(pos);
             paint();
             if (!nm.length) { if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b'); else endDraw(KP.t('chessStalemate')); return; }

@@ -1,39 +1,47 @@
-/* GAMEOK+ Service Worker — 4개국 놀이터 오프라인 캐시 (2026-12-21)
-   · 범위(scope): 이 파일이 있는 폴더(/play/ 또는 gameok.net 루트의 /play/) 전체
-   · 같은 출처의 GET 정적 파일만 캐시. GA4·AdSense·Worker API 등 외부 요청은 건드리지 않는다. */
-var CACHE = 'gameok-pwa-v6-20261221';
+/* GAMEOK v7 Service Worker — 4개국 놀이터 오프라인 캐시 (2026-12-21)
+   · v7: 캐시 이름 갱신 + 정적 자산은 네트워크 우선(실패 시 캐시) — 옛 v6 CSS/JS(네모 칸 바둑판 등)가 남지 않게 한다. */
+var CACHE = 'gameok-pwa-v7-20261221-r3';
 var CORE = [
   './', './index.html', './ko/index.html', './en/index.html', './ja/index.html', './zh/index.html',
-  './shared/play.css', './shared/core.js', './shared/share.js', './shared/daily.js',
-  './shared/hwatu.js', './shared/hanafuda.js', './shared/solitaire.js', './shared/twmahjong.js',
+  './shared/play.css', './shared/lang.js', './shared/core.js', './shared/art.js', './shared/art_real.js', './shared/sfx.js', './shared/share.js', './shared/daily.js',
+  './shared/hwatuart.js', './shared/hwatuart_real.js', './shared/hwatu.js', './shared/hanafuda.js', './shared/solitaire.js', './shared/twmahjong.js',
   './shared/gomoku.js', './shared/go.js', './shared/janggi.js', './shared/chess.js',
   './shared/checkers.js', './shared/shogi.js', './shared/xiangqi.js', './shared/mahjong.js',
   './shared/crossword.js', './shared/sudoku.js', './shared/wordle.js', './shared/quiz.js',
-  './shared/reviews.js', './shared/pwa.js',
-  './shared/duel.js', './shared/art.js', './shared/sfx.js', './shared/g2048.js', './shared/othello.js', './shared/connect2.js', './shared/memory.js', './shared/minesweeper.js', './shared/blockpuzzle.js', './shared/connect4.js', './shared/slide15.js', './shared/bulls.js', './shared/pipes.js', './shared/flow.js', './shared/hanoi.js', './shared/nonogram.js', './shared/peg.js', './shared/mathsprint.js', './shared/brick.js',
-  './shared/whack.js', './shared/stroop.js', './shared/oddone.js', './shared/flashmem.js', './shared/wordmatch.js', './shared/trivia.js', './shared/tetris.js', './shared/snake.js', './shared/ballsort.js', './shared/hex.js', './shared/freecell.js', './shared/spider.js', './shared/numrummy.js', './shared/yacht.js', './shared/bingo.js', './shared/sudokux.js', './shared/wordscramble.js', './shared/maze.js',
-  './shared/v6util.js',
-'./shared/seotda.js', './shared/poker5.js', './shared/blackjack.js', './shared/baccarat.js', './shared/battleship.js', './shared/backgammon.js', './shared/mancala.js', './shared/morris9.js', './shared/hearts.js', './shared/chinesecheckers.js', './shared/reversix.js', './shared/kenken.js', './shared/kakuro.js', './shared/slitherlink.js', './shared/hitori.js', './shared/nurikabe.js', './shared/futoshiki.js', './shared/takuzu.js', './shared/magicsq.js', './shared/game24.js', './shared/eqmaker.js', './shared/primes.js', './shared/fracscale.js', './shared/dominoes.js', './shared/tetravex.js', './shared/hangman.js', './shared/wordsearch.js', './shared/chosung.js', './shared/busu.js', './shared/engquiz.js', './shared/idiommatch.js', './shared/wordfill.js', './shared/wordchain.js', './shared/typing.js', './shared/colorguide.js', './shared/simon.js', './shared/hex2048.js', './shared/bubbles.js', './shared/pacmaze.js', './shared/spacedef.js', './shared/rhythmwhack.js', './shared/billiards.js', './shared/bowling.js', './shared/darts.js', './shared/curling.js', './shared/pentomino.js', './shared/rotmatch.js', './shared/hexmines.js', './shared/pipesrot.js', './shared/towerdef.js',
+  './shared/reviews.js', './shared/pwa.js', './shared/duel.js', './shared/yutnori.js', './shared/v6util.js',
+  './shared/yacht.js', './shared/g2048.js', './shared/minesweeper.js', './shared/bulls.js',
+  './shared/sfx/assa.mp3', './shared/sfx/cheongdan.mp3', './shared/sfx/chodan.mp3', './shared/sfx/gobak.mp3', './shared/sfx/godori.mp3', './shared/sfx/gwangbak.mp3', './shared/sfx/hanpan.mp3', './shared/sfx/hongdan.mp3', './shared/sfx/hundeul.mp3', './shared/sfx/janggi-check.mp3', './shared/sfx/janggi-mungun.mp3', './shared/sfx/janggi-ouitongsu.mp3', './shared/sfx/jjak.mp3', './shared/sfx/jjok.mp3', './shared/sfx/pansweep.mp3', './shared/sfx/pibak.mp3', './shared/sfx/po-go.mp3', './shared/sfx/poktan.mp3', './shared/sfx/ppeok.mp3', './shared/sfx/ssaetda.mp3', './shared/sfx/sseu-ri-go.mp3', './shared/sfx/sseuksseuk.mp3', './shared/sfx/stop.mp3', './shared/sfx/ttadak.mp3', './shared/sfx/tu-go.mp3', './shared/sfx/won-go.mp3', './shared/sfx/yut-back.mp3', './shared/sfx/yut-bonus.mp3', './shared/sfx/yut-catch.mp3', './shared/sfx/yut-do.mp3', './shared/sfx/yut-finish.mp3', './shared/sfx/yut-gae.mp3', './shared/sfx/yut-geol.mp3', './shared/sfx/yut-mo.mp3', './shared/sfx/yut-up.mp3', './shared/sfx/yut-yut.mp3',
   './shared/icons/icon.svg', './shared/icons/icon-192.png', './shared/icons/icon-512.png',
   './shared/icons/icon-maskable-512.png', './shared/icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (e) {
+  /* 새 서비스 워커는 곧바로 대기 상태를 건너뛰고 활성화한다(구버전 캐시 고착 방지) */
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       return Promise.all(CORE.map(function (u) {
         return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
       }));
-    }).then(function () { return self.skipWaiting(); })
+    }).then(function () { return self.skipWaiting(); }).catch(function () { return self.skipWaiting(); })
   );
 });
 
 self.addEventListener('activate', function (e) {
+  /* 현재 버전(CACHE)만 남기고 모든 구버전 캐시(gameok-pwa-* 포함 전부)를 즉시 삭제하고 클라이언트를 장악한다 */
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE && k.indexOf('gameok-pwa-') === 0; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k).catch(function () {}); }));
     }).then(function () { return self.clients.claim(); })
   );
+});
+
+self.addEventListener('message', function (e) {
+  try {
+    if (e.data === 'SKIP_WAITING' || (e.data && e.data.type === 'SKIP_WAITING')) self.skipWaiting();
+    if (e.data === 'CLEAR_CACHES' || (e.data && e.data.type === 'CLEAR_CACHES')) {
+      e.waitUntil(caches.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }));
+    }
+  } catch (err) {}
 });
 
 self.addEventListener('fetch', function (e) {
@@ -45,6 +53,7 @@ self.addEventListener('fetch', function (e) {
   var scopePath = new URL('./', self.location.href).pathname;
   if (url.pathname.indexOf(scopePath) !== 0) return;
   if (req.mode === 'navigate') {
+    /* 페이지(HTML): 네트워크 우선 → 최신 언어 선택기·리다이렉트 스크립트 보장, 오프라인 시 캐시 */
     e.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
@@ -55,13 +64,13 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
+  /* 정적 자산(JS/CSS): 네트워크 우선 + 성공 시 캐시 갱신 → 구버전 자산 잔존 방지 */
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-        return res;
-      });
+    fetch(req).then(function (res) {
+      if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) { return hit || caches.match(req, { ignoreSearch: true }); });
     })
   );
 });

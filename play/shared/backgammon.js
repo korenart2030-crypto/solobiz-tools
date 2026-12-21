@@ -124,7 +124,12 @@
         status.textContent = busy ? KP.t('v6_aiTurn') : KP.t('bkg_status', { d: left.join(', ') || '-' });
         paintPts(topRow, 'ai'); paintPts(botRow, 'me');
         diceRow.innerHTML = '';
-        dice.forEach(function (d) { var c = KP.h('div', { class: 'v6card', 'data-bg-die': String(d) }, String(d)); c.style.width = '34px'; c.style.height = '34px'; c.style.fontSize = '15px'; diceRow.appendChild(c); });
+        dice.forEach(function (d) {
+          var c = KP.h('div', { class: 'v6card bgdiecard', 'data-bg-die': String(d) });
+          if (KP.art && KP.art.die3DHTML) c.innerHTML = KP.art.die3DHTML(d, 'die3d--sm');
+          else c.textContent = String(d);
+          diceRow.appendChild(c);
+        });
         moveRow.innerHTML = '';
         if (turn === 'me' && !busy && !over && left.length) {
           var opts = [];
@@ -144,7 +149,8 @@
         if (over || turn !== 'me' || busy || left.length) return;
         var d1 = 1 + Math.floor(rnd() * 6), d2 = 1 + Math.floor(rnd() * 6);
         dice = [d1, d2]; left = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
-        KP.v6.sfx('card');
+        KP.v6.sfx('dice');
+        if (KP.sfx) KP.sfx.play('cup');
         var any = left.some(function (d) { return legalMoves(S, 'me', d).length > 0; });
         KP.v6.setMsg(msg, any ? KP.t('bkg_pick') : KP.t('bkg_noMove'));
         paint();

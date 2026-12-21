@@ -18,7 +18,7 @@
       var salt = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
       var rnd = KP.rng(salt + ctx.stage * 149 + 17);
       var shoe = makeShoe(rnd), si = 0;
-      var round = 0, me = 0, ai = 0, over = false, pick = null, phase = 'pick';
+      var round = 0, me = 0, ai = 0, over = false, pick = null, phase = 'pick', dealAnim = true, dealSeq = 0;
       var pCards = [], bCards = [];
       var status = KP.h('div', { class: 'statusbar v6status', 'data-bc-status': '1', text: KP.t('bc_status') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bc-chip': '1' });
@@ -41,27 +41,37 @@
       var SUITS = ['♠', '♥', '♦', '♣'], RN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
       function draw() { if (si >= shoe.length) { shoe = makeShoe(rnd); si = 0; } return shoe[si++]; }
       function cardEl(c, hidden) {
-        if (hidden) return KP.h('div', { class: 'v6card v6card--back', 'data-bc-card': 'back' }, '?');
+        if (hidden) {
+          var bk = KP.h('div', { class: 'v6card v6card--art v6card--back', 'data-bc-card': 'back', 'aria-label': 'card back' });
+          bk.innerHTML = (KP.art && KP.art.cardBack) ? KP.art.cardBack('red') : '?';
+          return bk;
+        }
         var red = c.s === 1 || c.s === 2;
-        return KP.h('div', { class: 'v6card' + (red ? ' v6card--red' : ''), 'data-bc-card': String(val(c)) }, [KP.h('b', { text: RN[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+        var el = KP.h('div', { class: 'v6card v6card--art' + (red ? ' v6card--red' : ''), 'data-bc-card': String(val(c)), 'aria-label': RN[c.r] + SUITS[c.s] });
+        el.innerHTML = (KP.art && KP.art.playingCard) ? KP.art.playingCard(c.r - 1, c.s) : ('<b>' + RN[c.r] + '</b><small>' + SUITS[c.s] + '</small>');
+        return el;
       }
       function paint() {
         chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
         pRow.innerHTML = ''; bRow.innerHTML = '';
-        pCards.forEach(function (c) { pRow.appendChild(cardEl(c, phase === 'pick')); });
-        bCards.forEach(function (c) { bRow.appendChild(cardEl(c, phase === 'pick')); });
+        dealSeq = 0;
+        function mark(el) { if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 55) + 'ms'); } return el; }
+        pCards.forEach(function (c) { pRow.appendChild(mark(cardEl(c, phase === 'pick'))); });
+        bCards.forEach(function (c) { bRow.appendChild(mark(cardEl(c, phase === 'pick'))); });
+        if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
+        dealAnim = false;
         pBtn.disabled = bBtn.disabled = tBtn.disabled = phase !== 'pick';
       }
       function nextRound() {
         if (over) return;
         pCards = [draw(), draw()]; bCards = [draw(), draw()];
-        pick = null; phase = 'pick';
+        pick = null; phase = 'pick'; dealAnim = true;
         KP.v6.setMsg(msg, KP.t('bc_status'));
         paint();
       }
       function choose(side) {
         if (phase !== 'pick' || over) return;
-        pick = side; phase = 'deal'; paint();
+        pick = side; phase = 'deal'; dealAnim = true; paint();
         KP.v6.sfx('card');
         var pt = total(pCards), bt = total(bCards);
         // 간이 바카라 3번째 카드 규칙

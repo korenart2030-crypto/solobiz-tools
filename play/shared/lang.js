@@ -1,0 +1,155 @@
+/* GAMEOK v7 — 4개국 언어 선택·자동 감지·유지 + 맨 위로 버튼 (2026-12-21)
+   우선순위: ?lang= 파라미터 > 사용자가 직접 누른 저장 선택(localStorage knplay_lang_v1) > 자동 감지(국가 힌트 → 브라우저 언어 → 시간대) > en
+   자동 감지: navigator.languages / country hint(?cc=, window.KN_COUNTRY, meta[name=kn-country], cookie cf-ipcountry·kn_country) / Intl timeZone */
+(function () {
+  'use strict';
+  var KP = window.KP = window.KP || {};
+  var VALID = { ko: 1, en: 1, ja: 1, zh: 1 };
+  var KEY = 'knplay_lang_v1';
+  function normLang(v) {
+    if (!v) return '';
+    v = String(v).toLowerCase().replace('_', '-');
+    if (VALID[v]) return v;
+    if (/^(kr|ko)/.test(v)) return 'ko';
+    if (/^(jp|ja)/.test(v)) return 'ja';
+    if (/^(tw|hk|mo|zh-tw|zh-hk|zh-hant|zh-mo)/.test(v)) return 'zh';
+    if (/^zh$/.test(v)) return 'zh';
+    if (/^en/.test(v)) return 'en';
+    return '';
+  }
+  function getParam(name) {
+    try { return new URLSearchParams(location.search).get(name) || ''; } catch (e) { return ''; }
+  }
+  function stored() {
+    try { var v = localStorage.getItem(KEY); return VALID[v] ? v : ''; } catch (e) { return ''; }
+  }
+  function countryHint() {
+    var cc = (getParam('cc') || '').toUpperCase();
+    if (!cc) { try { cc = String(window.KN_COUNTRY || '').toUpperCase(); } catch (e) {} }
+    if (!cc) { try { var m = document.querySelector('meta[name="kn-country"]'); if (m && m.content) cc = m.content.toUpperCase(); } catch (e) {} }
+    if (!cc) {
+      try {
+        var ck = document.cookie || '';
+        var m1 = ck.match(/(?:^|;\s*)(?:cf-ipcountry|kn_country)=([A-Za-z]{2})/);
+        if (m1) cc = m1[1].toUpperCase();
+      } catch (e) {}
+    }
+    return cc;
+  }
+  function detectAuto() {
+    /* 1) 브라우저 언어 목록 (navigator.languages → navigator.language) */
+    var langs = [];
+    try { if (navigator.languages && navigator.languages.length) langs = Array.prototype.slice.call(navigator.languages); } catch (e) {}
+    try { if (navigator.language) langs.push(navigator.language); } catch (e) {}
+    for (var i = 0; i < langs.length; i++) {
+      var t = String(langs[i] || '').toLowerCase().replace('_', '-');
+      if (/^ko(\b|-)/.test(t)) return 'ko';
+      if (/^ja(\b|-)/.test(t)) return 'ja';
+      if (/^zh-(tw|hk|mo|hant)(\b|-)/.test(t) || t === 'zh') return 'zh';
+      if (/^en(\b|-)/.test(t)) return 'en';
+      /* 그 외 언어(fr, de 등)는 다음 단계(국가·시간대)로 */
+    }
+    /* 2) 국가 힌트 (Cloudflare/Workers CF-IPCountry 연동용) */
+    var cc = countryHint();
+    if (cc) {
+      if (cc === 'KR') return 'ko';
+      if (cc === 'JP') return 'ja';
+      if (cc === 'TW' || cc === 'HK' || cc === 'MO') return 'zh';
+      return 'en';
+    }
+    /* 3) 시간대 */
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/Seoul|Pyongyang/.test(tz)) return 'ko';
+    if (/Tokyo/.test(tz)) return 'ja';
+    if (/Taipei|Hong_Kong|Macau/.test(tz)) return 'zh';
+    return 'en';
+  }
+  function resolve() {
+    var p = normLang(getParam('lang'));
+    if (p) return { lang: p, source: 'url' };
+    var s = stored();
+    if (s) return { lang: s, source: 'stored' };
+    return { lang: detectAuto(), source: 'auto' };
+  }
+  function currentLang() {
+    var p = location.pathname.replace(/\\/g, '/');
+    var m = p.match(/\/(ko|en|ja|zh)\/(?:index\.html)?$/);
+    if (m) return m[1];
+    var h = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
+    return normLang(h) || 'ko';
+  }
+  function urlFor(code, keepLangParam) {
+    var u = new URL(location.href);
+    var isRoot = !/\/(ko|en|ja|zh)\/(?:index\.html)?$/.test(u.pathname);
+    var base = isRoot ? u.pathname.replace(/[^\/]*$/, '') : u.pathname.replace(/\/(ko|en|ja|zh)\/(?:index\.html)?$/, '/');
+    u.pathname = base + code + '/';
+    if (keepLangParam) u.searchParams.set('lang', code); else u.searchParams.delete('lang');
+    return u.pathname + u.search + u.hash;
+  }
+  function setManual(code) {
+    if (!VALID[code]) return;
+    try { localStorage.setItem(KEY, code); } catch (e) {}
+  }
+  function markActive(code) {
+    var btns = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-set-lang') === code;
+      btns[i].classList.toggle('is-on', on);
+      if (on) btns[i].setAttribute('aria-current', 'true'); else btns[i].removeAttribute('aria-current');
+    }
+  }
+  function bindSwitchers() {
+    var cur = currentLang();
+    markActive(cur);
+    var btns = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < btns.length; i++) {
+      (function (el) {
+        el.addEventListener('click', function (ev) {
+          var code = el.getAttribute('data-set-lang');
+          if (!VALID[code]) return;
+          ev.preventDefault();
+          setManual(code);
+          markActive(code);
+          if (code === cur) {
+            /* 같은 언어를 눌러도 URL 상태(?lang=)를 즉시 반영 */
+            try {
+              var u = new URL(location.href); u.searchParams.set('lang', code);
+              history.replaceState(null, '', u.pathname + u.search + u.hash);
+            } catch (e) {}
+            return;
+          }
+          location.href = urlFor(code, true);
+        });
+      })(btns[i]);
+    }
+  }
+  /* 오른쪽 아래 ↑ 맨 위로 버튼 (하던 게임 복귀 뱃지와 겹치지 않게 아래쪽 고정) */
+  function initTopBtn() {
+    if (document.getElementById('kn-top')) return;
+    var b = document.createElement('button');
+    b.id = 'kn-top'; b.className = 'kn-top'; b.type = 'button';
+    b.setAttribute('aria-label', 'Top');
+    b.setAttribute('data-kn-top', '1');
+    b.textContent = '↑';
+    b.addEventListener('click', function () {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    document.body.appendChild(b);
+    function upd() {
+      var show = (window.scrollY || document.documentElement.scrollTop || 0) > 240 && !document.body.classList.contains('playing');
+      b.classList.toggle('is-on', !!show);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+  KP.lang = {
+    KEY: KEY, resolve: resolve, detectAuto: detectAuto, currentLang: currentLang, urlFor: urlFor,
+    setManual: setManual, bind: bindSwitchers, initTopBtn: initTopBtn, normLang: normLang, countryHint: countryHint
+  };
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  ready(function () {
+    try { bindSwitchers(); } catch (e) {}
+    try { initTopBtn(); } catch (e) {}
+  });
+})();

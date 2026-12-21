@@ -292,7 +292,7 @@
     render: function (root, ctx) {
       var seed = STAGE_SEEDS[Math.min(ctx.stage, STAGE_SEEDS.length - 1)];      /* 검증된 탐욕 승리 시드 (1~8판 draw1 / 9~16판 draw3) */
       var st = makeDeal(seed, ctx.stage < 8 ? 1 : 3);
-      var sel = null, hint = null, over = false, alive = true;
+      var sel = null, hint = null, over = false, alive = true, dealAnim = true;
       ctx.onCleanup(function () { alive = false; });
 
       var bar = KP.h('div', { class: 'sol__bar' });
@@ -485,7 +485,7 @@
         KP.clear(topRow);
         var stockBtn = KP.h('button', { class: 'solpile solpile--stock' + (hint && (hint.type === 'draw' || hint.type === 'recycle') ? ' is-hint' : ''), type: 'button', 'data-sol-stock': '1', 'aria-label': L('stockLabel') });
         if (hint && (hint.type === 'draw' || hint.type === 'recycle')) stockBtn.setAttribute('data-hint', '1');
-        if (st.stock.length) stockBtn.appendChild(KP.h('span', { class: 'solcard solcard--back' }));
+        if (st.stock.length) { var sbk = KP.h('span', { class: 'solcard solcard--back' }); if (KP.art && KP.art.cardBack) sbk.innerHTML = KP.art.cardBack(); stockBtn.appendChild(sbk); }
         else stockBtn.appendChild(KP.h('span', { class: 'solpile__recycle', text: st.waste.length ? '↻' : '—' }));
         stockBtn.addEventListener('click', onStock);
         topRow.appendChild(stockBtn);
@@ -557,6 +557,12 @@
         if (hint && hint.to && hint.to.k === 'tab') {
           var dstEl = tabRow.querySelector('[data-sol-pile="' + hint.to.i + '"]');
           if (dstEl) { dstEl.classList.add('is-hint'); dstEl.setAttribute('data-hint', '1'); }
+        }
+        if (dealAnim) {
+          var dcs = root.querySelectorAll('.solcard');
+          for (var dz = 0; dz < dcs.length; dz++) { dcs[dz].classList.add('is-deal'); dcs[dz].style.setProperty('--d', Math.min(dz, 16) * 24 + 'ms'); }
+          dealAnim = false;
+          if (KP.sfx) KP.sfx.play('shuffle');
         }
         wrap.setAttribute('data-sol-over', over ? '1' : '0');
         wrap.setAttribute('data-sol-home', String(homeCount(st)));

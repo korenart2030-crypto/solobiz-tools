@@ -93,7 +93,7 @@
       var val = puzzle.slice();
       var given = puzzle.map(function (v) { return !!v; });
       var fixed = puzzle.map(function (v) { return !!v; });
-      var sel = -1, solved = false;
+      var sel = -1, solved = false, combo = 0, prevCorrect = false, prevIdx = -1;
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', text: KP.t('sudPrompt', { s: s }) });
       var gridEl = KP.h('div', { class: 'sudgrid' });
       gridEl.style.gridTemplateColumns = 'repeat(' + s + ', 1fr)';
@@ -107,6 +107,7 @@
         if (c === s - 1) cls += ' br-last';
         if (r === s - 1) cls += ' bb-last';
         var b = KP.h('button', { class: cls, type: 'button', 'data-idx': String(idx) }, '');
+        b.style.setProperty('--i', String(idx));
         b.addEventListener('click', (function (ii) { return function () { onCell(ii); }; })(idx));
         gridEl.appendChild(b); cells.push(b);
       }
@@ -146,22 +147,46 @@
       }
       function paint() {
         var bad = conflicts();
+        var selVal = (sel >= 0) ? val[sel] : 0;
+        var sr = sel >= 0 ? Math.floor(sel / s) : -1, sc = sel >= 0 ? sel % s : -1;
         for (var i = 0; i < s * s; i++) {
           var b = cells[i];
           b.textContent = val[i] ? ('' + val[i]) : '';
           b.classList.toggle('is-given', given[i] || fixed[i]);
           b.classList.toggle('is-sel', i === sel);
           b.classList.toggle('is-bad', !!bad[i]);
+          var r = Math.floor(i / s), c = i % s;
+          var sameBox = sel >= 0 && Math.floor(r / br) === Math.floor(sr / br) && Math.floor(c / bc) === Math.floor(sc / bc);
+          b.classList.toggle('is-peer', sel >= 0 && i !== sel && (r === sr || c === sc || sameBox));
+          b.classList.toggle('is-same', selVal > 0 && i !== sel && val[i] === selVal);
+          if (!given[i] && !fixed[i]) {
+            b.classList.toggle('is-correct', !!val[i] && val[i] === sol[i]);
+            b.classList.toggle('is-wrong', !!val[i] && val[i] !== sol[i]);
+          } else { b.classList.remove('is-wrong', 'is-correct'); b.classList.toggle('is-hint', fixed[i] && !given[i]); }
         }
       }
       function onCell(idx) {
         if (solved) return;
+        if (KP.sfx) KP.sfx.play('click');
         sel = idx; paint();
       }
       function input(d) {
         if (solved) return;
-        if (sel < 0 || given[sel] || fixed[sel]) { status.textContent = KP.t('sudPick'); return; }
+        if (sel < 0 || given[sel] || fixed[sel]) { status.textContent = KP.t('sudPick'); if (KP.sfx) KP.sfx.play('bad'); return; }
+        if (KP.sfx) KP.sfx.play('key');
         val[sel] = d;
+        var b = cells[sel];
+        b.classList.remove('is-pop'); void b.offsetWidth; if (d) b.classList.add('is-pop');
+        if (d === 0) { combo = 0; prevCorrect = false; if (KP.sfx) KP.sfx.play('paper'); }
+        else if (d === sol[sel]) {
+          combo = (prevCorrect && prevIdx !== sel) ? combo + 1 : 1;
+          prevIdx = sel; prevCorrect = true;
+          if (KP.sfx) KP.sfx.play(combo >= 2 ? 'combo' : 'ok');
+          if (combo >= 2 && KP.act && KP.act.show) KP.act.show('🔥', '×' + combo, { ms: 800 });
+        } else {
+          combo = 0; prevCorrect = false; prevIdx = sel;
+          if (KP.sfx) KP.sfx.play('bad');
+        }
         paint();
         checkDone();
       }
@@ -169,6 +194,7 @@
         for (var i = 0; i < s * s; i++) if (!val[i] || val[i] !== sol[i]) return;
         solved = true;
         status.textContent = KP.t('sudSolved');
+        gridEl.classList.add('is-solved');
         KP.track('puzzle_solved', { game_id: 'sudoku', stage: ctx.stage + 1 });
         holder.appendChild(ctx.clearStage({ title: KP.t('sudSolved'), sub: KP.t('sudSolvedSub', { s: s }), stars: '★★★' }));
       }
@@ -177,9 +203,11 @@
         var target = (sel >= 0 && !given[sel] && !fixed[sel] && val[sel] !== sol[sel]) ? sel : -1;
         if (target < 0) { for (var i = 0; i < s * s; i++) if (val[i] !== sol[i]) { target = i; break; } }
         if (target < 0) return;
+        if (KP.sfx) KP.sfx.play('ok');
         val[target] = sol[target];
         fixed[target] = true;
         sel = target;
+        var hb = cells[target]; if (hb) { hb.classList.remove('is-pop'); void hb.offsetWidth; hb.classList.add('is-pop', 'is-hint'); }
         paint(); checkDone();
       }
     }

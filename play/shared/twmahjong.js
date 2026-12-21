@@ -449,10 +449,16 @@
         KP.clear(aiRow);
         for (var p = 1; p < 4; p++) {
           var pl = st.players[p];
+          var backRow = KP.h('div', { class: 'tmj__aibacks', 'aria-hidden': 'true' });
+          if (KP.art && KP.art.mahjongBack) {
+            var nb = Math.min(5, pl.hand.length);
+            for (var bk = 0; bk < nb; bk++) { var bkt = KP.h('span', { class: 'tmjback' }); bkt.innerHTML = KP.art.mahjongBack(p % 2 ? 'blue' : 'green'); backRow.appendChild(bkt); }
+            if (pl.hand.length > nb) backRow.appendChild(KP.h('span', { class: 'tmjback__more', text: '+' + (pl.hand.length - nb) }));
+          }
           var box = KP.h('div', { class: 'tmj__ai' + (st.turn === p && !st.over ? ' is-turn' : ''), 'data-tmj-ai': String(p) }, [
             KP.h('div', { class: 'tmj__ainame' }, [KP.h('b', { text: pName(p) }), KP.h('span', { class: 'tmj__aicount', text: ' ' + Lf('tileCount', { n: pl.hand.length }) })]),
-            KP.h('div', { class: 'tmj__aimeld' }, pl.melds.length ? pl.melds.map(meldEl) : [KP.h('span', { class: 'tmj__aif', text: '花 ' + pl.flowers.length + ' · 捨 ' + pl.discards.length + (pl.discards.length ? ' · ' + tileName(pl.discards[pl.discards.length - 1]) : '') })]),
-            KP.h('div', { class: 'tmj__aif' })
+            backRow,
+            KP.h('div', { class: 'tmj__aimeld' }, pl.melds.length ? pl.melds.map(meldEl) : [KP.h('span', { class: 'tmj__aif', text: '花 ' + pl.flowers.length + ' · 捨 ' + pl.discards.length + (pl.discards.length ? ' · ' + tileName(pl.discards[pl.discards.length - 1]) : '') })])
           ]);
           aiRow.appendChild(box);
         }

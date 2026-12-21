@@ -68,7 +68,7 @@
       var cfg = STAGES[ctx.stage], lv = cfg.lv, goal = cfg.goal;
       var rnd = KP.rng(69000 + ctx.stage * 173 + 37);
       var S = newState();
-      var over = false, busy = false, roundNo = 0;
+      var over = false, busy = false, roundNo = 0, dealAnim = true, dealSeq = 0, trickAnim = false;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-ht-status': '1' });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-ht-chip': '1' });
       var msg = KP.v6.msg();
@@ -93,11 +93,13 @@
       root.appendChild(status); root.appendChild(chip); root.appendChild(wrap); root.appendChild(KP.h('div', { class: 'v6row' }, [hintBtn, KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })])); root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
 
+      var HT_SUIT_MAP = [3, 2, 0, 1]; /* ♣♦♠♥ → art(♠♥♦♣) */
       function cardEl(c, opts) {
         opts = opts || {};
         var red = c.s === 1 || c.s === 3;
-        var el = KP.h('button', { class: 'v6card' + (red ? ' v6card--red' : '') + (opts.sel ? ' is-sel' : ''), type: 'button', 'data-ht-card': c.s + ':' + c.r, 'data-ht-ix': opts.ix != null ? String(opts.ix) : '' },
-          [KP.h('b', { text: RNAMES[c.r] }), KP.h('small', { text: SUITS[c.s] })]);
+        var el = KP.h('button', { class: 'v6card v6card--art' + (red ? ' v6card--red' : '') + (opts.sel ? ' is-sel' : ''), type: 'button', 'data-ht-card': c.s + ':' + c.r, 'data-ht-ix': opts.ix != null ? String(opts.ix) : '', 'aria-label': RNAMES[c.r] + SUITS[c.s] });
+        if (KP.art && KP.art.playingCard) el.innerHTML = KP.art.playingCard(c.r === 14 ? 0 : c.r - 1, HT_SUIT_MAP[c.s]);
+        else el.innerHTML = '<b>' + RNAMES[c.r] + '</b><small>' + SUITS[c.s] + '</small>';
         if (opts.onClick) el.addEventListener('click', opts.onClick);
         if (opts.disabled) el.disabled = true;
         return el;
@@ -107,14 +109,16 @@
         aiRow.innerHTML = '';
         for (var p = 1; p <= 3; p++) aiRow.appendChild(KP.h('div', { class: 'v6chip', text: 'P' + (p + 1) + ' · ' + S.scores[p] + ' · 🂠' + S.hands[p].length }));
         trickRow.innerHTML = '';
-        S.trick.forEach(function (t) { var el = cardEl(t.c, { disabled: true }); el.appendChild(KP.h('small', { text: 'P' + (t.p + 1), style: 'display:block;font-size:9px' })); trickRow.appendChild(el); });
-        meRow.innerHTML = '';
+        S.trick.forEach(function (t, ti) { var el = cardEl(t.c, { disabled: true }); if (trickAnim && ti === S.trick.length - 1) el.classList.add('is-deal'); el.appendChild(KP.h('small', { text: 'P' + (t.p + 1), style: 'display:block;font-size:9px' })); trickRow.appendChild(el); });
+        trickAnim = false;
+        meRow.innerHTML = ''; dealSeq = 0;
         var legal = (S.phase === 'play' && S.turn === 0 && !busy) ? legalCards(S, 0) : [];
         var hand = sortHand(S.hands[0]);
         hand.forEach(function (c, ix) {
           var isSel = S.phase === 'pass' && S.passed.some(function (x) { return x.s === c.s && x.r === c.r; });
           var canClick = (S.phase === 'pass' && !busy) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
           var el = cardEl(c, { ix: ix, sel: isSel, disabled: !canClick, onClick: function () { clickCard(c); } });
+          if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 32) + 'ms'); }
           meRow.appendChild(el);
         });
         if (S.phase === 'pass') {
@@ -125,13 +129,15 @@
           passBtn.style.display = 'none';
           status.textContent = busy ? KP.t('v6_aiTurn') : (S.turn === 0 ? KP.t('ht_status') : KP.t('v6_aiTurn'));
         }
+        if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
+        dealAnim = false;
       }
       function newRound() {
         if (over) return;
         roundNo++;
         var deck = makeDeck(KP.rng(69000 + ctx.stage * 173 + roundNo * 41 + 5));
         for (var p = 0; p < 4; p++) S.hands[p] = sortHand(deck.slice(p * 13, p * 13 + 13));
-        S.trick = []; S.led = -1; S.heartsBroken = false; S.roundPts = [0, 0, 0, 0]; S.phase = 'pass'; S.passed = [];
+        S.trick = []; S.led = -1; S.heartsBroken = false; S.roundPts = [0, 0, 0, 0]; S.phase = 'pass'; S.passed = []; dealAnim = true;
         S.leader = rnd() < 0.25 ? 0 : 1 + Math.floor(rnd() * 3);
         S.turn = S.leader; busy = false;
         KP.v6.setMsg(msg, '');
@@ -176,7 +182,7 @@
       }
       function playCard(p, c) {
         if (over || S.trick.length >= 4) return;
-        removeCard(S.hands[p], c); S.trick.push({ p: p, c: c });
+        removeCard(S.hands[p], c); S.trick.push({ p: p, c: c }); trickAnim = true;
         if (S.trick.length === 1) S.led = c.s;
         if (c.s === 3) S.heartsBroken = true;
         KP.v6.sfx('card');

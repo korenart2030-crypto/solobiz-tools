@@ -44,6 +44,9 @@
       var letters = new Array(R * C); for (var z = 0; z < R * C; z++) letters[z] = '';
       var fixed = new Array(R * C); for (var z2 = 0; z2 < R * C; z2++) fixed[z2] = false;
       var cur = -1, curEntry = -1, solved = false, hintsUsed = 0;
+      var combo = 0, prevCorrect = false;
+      var expect = {};
+      entries.forEach(function (e) { e.cells.forEach(function (ci, k) { expect[ci] = e.answer[k]; }); e._wasDone = false; });
       var rnd = KP.rng(1200 + ctx.stage * 71);
       var bankCache = {};
 
@@ -67,6 +70,7 @@
           n ? KP.h('span', { class: 'cwnum', text: '' + n }) : null,
           KP.h('span', { class: 'cwch' })
         ]);
+        b.style.setProperty('--i', String(idx));
         b.addEventListener('click', (function (ii) { return function () { onCell(ii); }; })(idx));
         gridEl.appendChild(b);
         cells.push(b);
@@ -151,8 +155,20 @@
             if (!letters[ci] && !fixed[ci]) { target = ci; break; }
           }
         }
-        if (target < 0) { status.textContent = KP.t('cwFullRow'); return; }
+        if (target < 0) { status.textContent = KP.t('cwFullRow'); if (KP.sfx) KP.sfx.play('bad'); return; }
+        var ok = ch === expect[target];
         letters[target] = ch;
+        if (KP.sfx) KP.sfx.play('key');
+        var tb = cells[target];
+        if (tb) { tb.classList.remove('is-pop'); void tb.offsetWidth; tb.classList.add('is-pop'); }
+        if (ok) {
+          combo = (prevCorrect && target !== cur) ? combo + 1 : 1; prevCorrect = true;
+          if (KP.sfx) KP.sfx.play(combo >= 2 ? 'combo' : 'ok');
+          if (combo >= 2 && KP.act && KP.act.show) KP.act.show('✏️', '×' + combo, { ms: 800 });
+        } else {
+          combo = 0; prevCorrect = false;
+          if (KP.sfx) KP.sfx.play('bad');
+        }
         status.textContent = KP.t('cwPlaced');
         cur = target;
         paint();
@@ -169,10 +185,20 @@
           b.classList.remove('is-cur', 'is-word', 'is-bad', 'is-ok');
           b.querySelector('.cwch').textContent = letters[i] || '';
           if (i === cur) b.classList.add('is-cur');
+          if (letters[i]) {
+            b.classList.toggle('is-correct', letters[i] === expect[i]);
+            b.classList.toggle('is-wrong', letters[i] !== expect[i]);
+          } else b.classList.remove('is-correct', 'is-wrong');
         }
         if (curEntry >= 0) entries[curEntry].cells.forEach(function (ci) { if (cells[ci]) cells[ci].classList.add('is-word'); });
         entries.forEach(function (e) {
-          if (entryDone(e)) { e.cells.forEach(function (ci) { if (cells[ci]) cells[ci].classList.add('is-ok'); }); e.chip.classList.add('is-done'); }
+          var done = entryDone(e);
+          if (done && e._wasDone === false) {
+            if (KP.sfx) KP.sfx.play('ok');
+            e.cells.forEach(function (ci) { if (cells[ci]) { cells[ci].classList.remove('is-wave'); void cells[ci].offsetWidth; cells[ci].classList.add('is-wave'); } });
+          }
+          e._wasDone = done;
+          if (done) { e.cells.forEach(function (ci) { if (cells[ci]) cells[ci].classList.add('is-ok'); }); e.chip.classList.add('is-done'); }
           else e.chip.classList.remove('is-done');
           e.chip.classList.toggle('is-on', entries[curEntry] === e);
         });
@@ -204,6 +230,7 @@
         if (allOk) {
           solved = true;
           status.textContent = KP.t('cwSolved');
+          gridEl.classList.add('is-solved');
           KP.track('puzzle_solved', { game_id: 'crossword', stage: ctx.stage + 1, hints: hintsUsed });
           holder.appendChild(ctx.clearStage({ title: KP.t('cwSolved'), sub: KP.t('cwSolvedSub', { n: entries.length }), stars: hintsUsed === 0 ? '★★★' : '★★☆' }));
         } else if (manual) {
@@ -219,10 +246,12 @@
         if (!empt.length) return;
         var pick = empt[Math.floor(rnd() * empt.length)];
         var ci = e.cells[pick];
+        if (KP.sfx) KP.sfx.play('ok');
         letters[ci] = e.answer[pick];
         fixed[ci] = true;
         hintsUsed++;
         cur = ci;
+        var hb = cells[ci]; if (hb) { hb.classList.remove('is-pop'); void hb.offsetWidth; hb.classList.add('is-pop'); }
         paint();
         if (allFilled()) check(false);
       }

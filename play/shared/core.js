@@ -7,6 +7,75 @@
   KP.data = window.KP_DATA || {};
   KP.games = {};
 
+  /* ---------- v7 UX 현지어 문구(4개국) — 급수 선택 화면 · 게임 팝업 최소 바 · 바둑 자동 계가 ---------- */
+  var UXT = {
+    ko: {
+      exit: '✕ 나가기', lobby: '← 놀이터', selectTitle: '급수 선택', entry: '🎮 게임 입장', picked: '선택한 급수',
+      guideTitle: '모드 안내', guideAiTitle: '🤖 1인 AI 대전',
+      guideAi: '내 차례에 바로 두고, 이기면 다음 급수로 차근차근 올라가요. 전부 100% 무료예요.',
+      guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
+      guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
+      guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 나가기]를 누르면 이 급수 선택 화면으로 돌아와 다른 급수로 다시 도전할 수 있어요.',
+      guideLock: '초급은 전 단계 무료로 열려 있고, 중급은 앞 3단계까지 무료예요. 고급·최고난도는 무료 가입(이메일 1회 등록 또는 AI 무료 가입) 후 열려요.',
+      curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
+    },
+    en: {
+      exit: '✕ Exit', lobby: '← Lobby', selectTitle: 'Choose your level', entry: '🎮 Enter game', picked: 'Selected level',
+      guideTitle: 'Game modes', guideAiTitle: '🤖 Solo vs AI',
+      guideAi: 'Play right away on your turn. Win and climb to the next level — 100% free.',
+      guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
+      guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
+      guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Exit] during play to come back to this level-select screen and try another level.',
+      guideLock: 'Beginner levels are all free; intermediate levels 1–3 are free. Advanced and Master levels open after a free sign-up (one email registration or free AI sign-up).',
+      curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
+    },
+    ja: {
+      exit: '✕ やめる', lobby: '← ロビー', selectTitle: '級を選ぶ', entry: '🎮 ゲーム開始', picked: '選択した級',
+      guideTitle: 'モード案内', guideAiTitle: '🤖 1人AI対戦',
+      guideAi: '自分の番にすぐ打てます。勝てば次の級へ少しずつ上がります。すべて100%無料です。',
+      guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
+      guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
+      guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[✕ やめる]を押すと、この級選択画面に戻って別の級に挑戦できます。',
+      guideLock: '初級は全ステージ無料で開放、中級は前の3ステージまで無料です。上級・最高難度は無料登録(メール1回またはAI無料登録)後に開放されます。',
+      curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
+    },
+    zh: {
+      exit: '✕ 離開', lobby: '← 大廳', selectTitle: '選擇等級', entry: '🎮 進入遊戲', picked: '已選等級',
+      guideTitle: '模式說明', guideAiTitle: '🤖 單人 AI 對戰',
+      guideAi: '輪到你就直接落子，贏了再一步步升到下一等級。全部 100% 免費。',
+      guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「兩」遊戲幣和高手對決的專用房。',
+      guideBigTitle: '🔥 高手大局', guideBig: '用「兩」遊戲幣和高手對決的專用房。1,000 萬兩 = 圖書券 1 張。',
+      guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[✕ 離開]即可回到這個選等級畫面，再選其他等級重新挑戰。',
+      guideLock: '初級全部關卡免費開放，中級前面 3 關免費。高級與最高難度需免費註冊（登記一次電郵或免費登記 AI）後開放。',
+      curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
+    }
+  };
+  KP.u = function (k, vars) {
+    var d = UXT[KP.lang] || UXT.ko;
+    var s = (d[k] != null) ? d[k] : (UXT.ko[k] != null ? UXT.ko[k] : k);
+    if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]);
+    return s;
+  };
+  /* 바둑은 초급부터 전 단계 정식 19×19 판 — 급수표 부제와 허브 카드 문구도 19×19 기준으로 맞춘다 */
+  var GO_CARD = {
+    ko: { desc: '18급부터 아마 5단까지 실제 급수·단 체계. 초급부터 최고난도까지 모두 정식 19×19 바둑판에서 수읽기·사활·끝내기 AI와 대국.', meta: '18급 → 아마 5단 · 22단계 · 19×19' },
+    en: { desc: 'Real kyu/dan ranks from 18 kyu to amateur 5 dan. Every level, beginner included, is played on a full 19×19 Go board against a reading, life-and-death, and endgame AI.', meta: '18 kyu → Amateur 5 dan · 22 levels · 19×19' },
+    ja: { desc: '18級からアマ5段まで本物の級・段位体系。初級から最高難度まですべて正式な19×19碁盤で、読み・死活・ヨセAIと対局。', meta: '18級 → アマ5段 · 22ステージ · 19×19' },
+    zh: { desc: '從18級到業餘5段，採用真實級位・段位體系。從初級到最高難度全部在正式19×19棋盤上，與擅長讀棋、死活、官子的AI對弈。', meta: '18級 → 業餘5段 · 22關卡 · 19×19' }
+  };
+  function applyGoData() {
+    try {
+      var sm = (KP.data.stageMeta || {}).go;
+      if (sm && sm.stages) for (var i = 0; i < sm.stages.length; i++) if (sm.stages[i].sub !== '19×19') sm.stages[i].sub = '19×19';
+      var g = GO_CARD[KP.lang] || GO_CARD.ko;
+      var card = document.querySelector('#hub-games-grid [data-game="go"]');
+      if (card) {
+        var d = card.querySelector('.gcard__desc'); if (d) d.textContent = g.desc;
+        var m = card.querySelector('.gcard__meta'); if (m) m.textContent = g.meta;
+      }
+    } catch (e) {}
+  }
+
   /* ---------- 기본 유틸 ---------- */
   KP.t = function (k, vars) {
     var s = (KP.T[k] != null) ? KP.T[k] : k;
@@ -60,6 +129,80 @@
     return el;
   };
   KP.clear = function (node) { while (node && node.firstChild) node.removeChild(node.firstChild); return node; };
+
+  /* ---------- 2026-12-21 polish — 잡힌 기물이 튕겨 나가는 모션(체스·쇼기·상치 공용) ---------- */
+  KP.fx = KP.fx || {};
+  /* 셀 내용 교체(잡힌 기물 고스트·충격 링은 유지 — AI가 바로 다시 그려도 모션이 끊기지 않게) */
+  KP.fx.setCell = function (cell, html) {
+    if (!cell) return;
+    var g = cell.querySelector('.cap-ghost'), r = cell.querySelector('.cap-ring');
+    while (cell.firstChild) cell.removeChild(cell.firstChild);
+    if (html) cell.innerHTML = html;
+    if (g) cell.appendChild(g);
+    if (r) cell.appendChild(r);
+  };
+  KP.fx.captureGhost = function (cell, html, kind) {
+    if (!cell || !html) return;
+    try {
+      var old = cell.querySelector('.cap-ghost'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var oldRing = cell.querySelector('.cap-ring'); if (oldRing && oldRing.parentNode) oldRing.parentNode.removeChild(oldRing);
+      var g = document.createElement('span');
+      g.className = 'cap-ghost cap-ghost--' + (kind || 'piece');
+      g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = html;
+      var dist = 52 + Math.random() * 26, dirx = Math.random() < 0.5 ? -1 : 1;
+      g.style.setProperty('--gx', (dirx * (26 + Math.random() * 26)).toFixed(1) + 'px');
+      g.style.setProperty('--gy', (-dist).toFixed(1) + 'px');
+      g.style.setProperty('--gr', (dirx * (240 + Math.random() * 220)) + 'deg');
+      var ring = document.createElement('span');
+      ring.className = 'cap-ring';
+      ring.setAttribute('aria-hidden', 'true');
+      cell.appendChild(ring);
+      cell.appendChild(g);
+      setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 460);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 540);
+    } catch (e) {}
+  };
+
+  /* ---------- 클리어 축하 — 색종이 폭발 + 트로피 배지 (pointer-events:none · 2.4초 뒤 자동 제거) ---------- */
+  KP.celebrate = function (opts) {
+    opts = opts || {};
+    try {
+      var old = document.getElementById('kp-celebrate'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var el = document.createElement('div');
+      el.id = 'kp-celebrate';
+      el.className = 'celebrate';
+      el.setAttribute('aria-hidden', 'true');
+      var html = '<div class="celebrate__burst"></div><div class="celebrate__badge"><span class="celebrate__trophy">🏆</span><span class="celebrate__stars">★★★</span><span class="celebrate__spark">✨</span></div>';
+      var cols = ['#F6C93A', '#E0492B', '#0E7C66', '#2E86C8', '#B02AA0', '#FF8A3D', '#FFD75E', '#38C79A'];
+      for (var i = 0; i < 36; i++) {
+        var left = (Math.random() * 100).toFixed(1), delay = (Math.random() * 0.28).toFixed(2), dur = (1.1 + Math.random() * 0.95).toFixed(2);
+        var rot = Math.round(Math.random() * 720 - 360), dx = Math.round(Math.random() * 180 - 90);
+        var w = 6 + Math.round(Math.random() * 8), h = 8 + Math.round(Math.random() * 10);
+        var round = Math.random() < 0.35 ? '50%' : '2px';
+        html += '<i class="confetti" style="left:' + left + '%;background:' + cols[i % cols.length] + ';width:' + w + 'px;height:' + h + 'px;border-radius:' + round + ';--cd:' + delay + 's;--ct:' + dur + 's;--cr:' + rot + 'deg;--cx:' + dx + 'px"></i>';
+      }
+      el.innerHTML = html;
+      document.body.appendChild(el);
+      if (opts.sfx !== false && KP.sfx) { try { KP.sfx.play('clap'); } catch (e1) {} }
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2500);
+    } catch (e) {}
+  };
+
+  /* ---------- 말이 이전 칸에서 새 칸으로 날아가 착수하는 모션(장기·체스·쇼기·상치·체커) ---------- */
+  KP.flyMove = function (cell, fromR, fromC, toR, toC) {
+    try {
+      if (!cell) return;
+      var inner = cell.querySelector('.jp, .piece, .spiece, .xpiece, .checker') || cell.firstElementChild;
+      if (!inner) return;
+      inner.style.setProperty('--fx', ((fromC - toC) * 100) + '%');
+      inner.style.setProperty('--fy', ((fromR - toR) * 100) + '%');
+      inner.classList.remove('is-fly');
+      void inner.offsetWidth;
+      inner.classList.add('is-fly');
+      setTimeout(function () { try { inner.classList.remove('is-fly'); } catch (e) {} }, 520);
+    } catch (e) {}
+  };
 
   /* ---------- 진행 저장 ---------- */
   KP.progress = {
@@ -360,9 +503,33 @@
     function isGameUnlocked(id) { return isAi() || unlockedGames().indexOf(id) >= 0; }
     function passLeft() { try { var o = JSON.parse(g(K_PASS) || '{}'); return Math.max(0, Number(o.left) || 0); } catch (e) { return 0; } }
     function usePass() { var n = passLeft(); if (n <= 0) return 0; n--; s(K_PASS, JSON.stringify({ left: n, at: Date.now() })); return n; }
-    function isStageLocked(id, idx) { return idx >= FREE && !isGameUnlocked(id) && passLeft() <= 0; }
+    /* 2026-12-21 v7 단계 잠금 규칙 (모든 게임 공통):
+       · 초급(g=0): 전 단계 무료 오픈
+       · 중급(g=1): 앞 3개 단계만 무료 오픈, 4번째부터 잠금
+       · 고급(g=2)·최고난도(g=3): 전 단계 잠금 (AI 연결/해제 또는 프리패스로 열림) */
+    var INTER_FREE = 3;
+    function stageGroup(id, idx) {
+      try {
+        var sm = KP.data && KP.data.stageMeta && KP.data.stageMeta[id];
+        if (sm && sm.stages && sm.stages[idx] && sm.stages[idx].g != null) return Number(sm.stages[idx].g) || 0;
+      } catch (e) {}
+      return idx <= 2 ? 0 : (idx <= 4 ? 1 : 2);
+    }
+    function stagePosInGroup(id, idx) {
+      var g = stageGroup(id, idx), pos = 0;
+      for (var i = 0; i < idx; i++) if (stageGroup(id, i) === g) pos++;
+      return pos;
+    }
+    function stageLockBase(id, idx) {
+      var g = stageGroup(id, idx);
+      if (g === 0) return false;
+      if (g === 1) return stagePosInGroup(id, idx) >= INTER_FREE;
+      return true;
+    }
+    function isStageLocked(id, idx) { return !isGameUnlocked(id) && stageLockBase(id, idx) && passLeft() <= 0; }
+    function stageUnlocked(id, idx) { return !isStageLocked(id, idx); }
     function consumePass(id, idx) {
-      if (idx >= FREE && !isGameUnlocked(id) && passLeft() > 0) {
+      if (!isGameUnlocked(id) && stageLockBase(id, idx) && passLeft() > 0) {
         var n = usePass();
         KP.toast(KP.t('passUsed', { n: n }));
         KP.track('pass_used', { game_id: id, stage: idx + 1, left: n });
@@ -578,7 +745,7 @@
       KP.track('keep_modal_view', { method: 'email' });
       try { input.focus(); } catch (e) {}
     }
-    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass };
+    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass };
   })();
 
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */
@@ -725,13 +892,18 @@
   /* ---------- 뷰 전환 ---------- */
   function hubEl() { return document.getElementById('hub'); }
   function gvEl() { return document.getElementById('gameview'); }
+  function closeWinPop() { try { var o = document.getElementById('go-winpop'); if (o && o.parentNode) o.parentNode.removeChild(o); } catch (e) {} }
   KP.showHub = function () {
     if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
     if (KP.room && KP.room.clearBig) { try { KP.room.clearBig(); } catch (e) {} }
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
     stopPlayAff();
+    closeWinPop();
     KP.cur = null;
+    detail = null;
     document.body.classList.remove('playing');
+    document.body.classList.remove('detail-open');
+    var de = document.getElementById('gamedetail'); if (de) de.hidden = true;
     gvEl().hidden = true;
     hubEl().hidden = false;
     try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
@@ -743,8 +915,172 @@
   function enterGameView() {
     document.body.classList.add('playing');
     hubEl().hidden = true;
-    gvEl().hidden = false;
+    var gv = gvEl();
+    gv.hidden = false;
+    try { gv.scrollTop = 0; } catch (e) {}
     try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  /* 게임 팝업 닫기 → 바로 뒤의 급수 선택 화면으로 복귀(없으면 허브로) */
+  KP.exitGame = function () {
+    if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
+    if (KP.room && KP.room.clearBig) { try { KP.room.clearBig(); } catch (e) {} }
+    if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
+    stopPlayAff();
+    closeWinPop();
+    KP.cur = null;
+    document.body.classList.remove('playing');
+    var gv = gvEl(); if (gv) gv.hidden = true;
+    if (detail && detail.id && KP.games[detail.id]) {
+      renderDetail();
+      try { window.scrollTo(0, 0); } catch (e) {}
+    } else {
+      KP.showHub();
+    }
+  };
+
+  /* ---------- v7 급수 선택(게임 상세) 화면 — 게임 팝업 뒤에 깔리는 배경 화면 ---------- */
+  var detail = null; /* { id, stage } */
+  function detailEl() {
+    var el = document.getElementById('gamedetail');
+    if (!el) {
+      el = KP.h('div', { id: 'gamedetail', 'data-gamedetail': '1', hidden: '' });
+      var gv = gvEl();
+      if (gv && gv.parentNode) gv.parentNode.insertBefore(el, gv); else document.body.appendChild(el);
+    }
+    return el;
+  }
+  function detailLangbarHTML() {
+    var L = [['ko', '한국어', 'ko'], ['en', 'English', 'en'], ['ja', '日本語', 'ja'], ['zh', '繁體中文', 'zh-Hant']];
+    var h = '<nav class="langbar langbar--detail" data-langbar="1" aria-label="Language">';
+    for (var i = 0; i < L.length; i++) {
+      var on = KP.lang === L[i][0];
+      h += '<a class="langbar__btn' + (on ? ' is-on' : '') + '" href="../' + L[i][0] + '/?lang=' + L[i][0] + '" data-set-lang="' + L[i][0] + '" lang="' + L[i][2] + '" hreflang="' + L[i][0] + '"' + (on ? ' aria-current="true"' : '') + '>' + L[i][1] + '</a>';
+    }
+    return h + '</nav>';
+  }
+  function buildDetailShell() {
+    var host = detailEl();
+    if (host.getAttribute('data-gd-shell')) return host;
+    host.setAttribute('data-gd-shell', '1');
+    var storeUrl = 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
+    var top = KP.h('div', { class: 'gd-top' });
+    var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.showHub(); } }, KP.u('lobby'));
+    var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
+    var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary'));
+    var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, target: '_blank', rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
+    top.appendChild(back); top.appendChild(title); top.appendChild(lib); top.appendChild(tkt);
+    var sheet = KP.h('div', { class: 'gd-sheet' }, [
+      top,
+      KP.h('div', { class: 'gd-langrow', html: detailLangbarHTML() }),
+      KP.h('div', { class: 'gd-body', id: 'gd-body' })
+    ]);
+    host.appendChild(sheet);
+    try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(); } catch (e) {}
+    return host;
+  }
+  function pickDetailStage(idx) {
+    if (!detail) return;
+    if (KP.gate && KP.gate.isStageLocked(detail.id, idx)) {
+      KP.gate.open(detail.id, idx, function () { detail.stage = idx; renderDetail(); });
+      return;
+    }
+    detail.stage = idx;
+    if (KP.sfx) KP.sfx.play('select');
+    renderDetail();
+  }
+  function enterFromDetail() {
+    if (!detail) return;
+    if (KP.gate && KP.gate.isStageLocked(detail.id, detail.stage)) { KP.gate.open(detail.id, detail.stage, function () { KP.openGame(detail.id, detail.stage); }); return; }
+    KP.openGame(detail.id, detail.stage);
+  }
+  function renderDetail() {
+    if (!detail) return;
+    var def = KP.games[detail.id]; if (!def) return;
+    var host = buildDetailShell();
+    host.hidden = false;
+    var card = document.querySelector('#hub-games-grid [data-game="' + detail.id + '"]');
+    var icoEl = card ? card.querySelector('.gcard__ico') : null;
+    var descEl = card ? card.querySelector('.gcard__desc') : null;
+    var metaEl = card ? card.querySelector('.gcard__meta') : null;
+    var ico = (icoEl && icoEl.textContent) || def.icon || '🎮';
+    var desc = (descEl && descEl.textContent) || '';
+    var meta = (metaEl && metaEl.textContent) || '';
+    var title = KP.t(def.titleKey);
+    var tEl = document.getElementById('gd-title'); if (tEl) tEl.textContent = title;
+    var body = KP.clear(document.getElementById('gd-body'));
+    /* 게임 소개 */
+    body.appendChild(KP.h('div', { class: 'gd-hero' }, [
+      KP.h('span', { class: 'gd-hero__ico', 'aria-hidden': 'true', text: ico }),
+      KP.h('div', { class: 'gd-hero__txt' }, [
+        KP.h('h1', { class: 'gd-hero__title', text: title }),
+        desc ? KP.h('p', { class: 'gd-hero__desc', text: desc }) : null,
+        meta ? KP.h('span', { class: 'gd-hero__meta', text: meta }) : null
+      ])
+    ]));
+    /* 모드 안내 */
+    var gc = KP.h('div', { class: 'gd-guide__cards' });
+    gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--ai' }, [KP.h('b', { text: KP.u('guideAiTitle') }), KP.h('span', { text: KP.u('guideAi') })]));
+    var canDuel = !!(window.KP.duel && KP.duel.DUEL_GAMES && KP.duel.DUEL_GAMES.indexOf(detail.id) >= 0);
+    if (canDuel) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--duel' }, [KP.h('b', { text: KP.u('guideDuelTitle') }), KP.h('span', { text: KP.u('guideDuel') })]));
+    if (KP.room && KP.room.bigAllowed && KP.room.bigAllowed(detail.id)) gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--big' }, [KP.h('b', { text: KP.u('guideBigTitle') }), KP.h('span', { text: KP.u('guideBig') })]));
+    body.appendChild(KP.h('section', { class: 'gd-guide', 'aria-label': KP.u('guideTitle') }, [
+      KP.h('h2', { class: 'gd-h2', text: '🎮 ' + KP.u('guideTitle') }),
+      gc,
+      KP.h('p', { class: 'gd-guide__flow', text: KP.u('guideFlow') }),
+      KP.h('p', { class: 'gd-guide__lock', text: KP.u('guideLock') })
+    ]));
+    /* 급수·난이도 표 (모바일에서도 항상 펼쳐진 선택 표) */
+    var cleared = KP.progress.get(detail.id);
+    var table = KP.stageTable(detail.id, detail.stage, function (idx) { pickDetailStage(idx); }, cleared - 1, { open: true });
+    body.appendChild(KP.h('section', { class: 'gd-stages', 'aria-label': KP.u('selectTitle') }, [
+      KP.h('h2', { class: 'gd-h2', text: '🏅 ' + KP.u('selectTitle') }),
+      table
+    ]));
+    /* 선택한 급수 + [게임 입장] */
+    var picked = KP.stageName(detail.id, detail.stage) || KP.stageLabel(detail.id, detail.stage) || '';
+    body.appendChild(KP.h('div', { class: 'gd-enterbar', 'data-gd-enterbar': '1' }, [
+      KP.h('div', { class: 'gd-picked' }, [KP.h('small', { text: KP.u('picked') }), KP.h('b', { id: 'gd-picked-label', 'data-gd-picked': '1', text: picked })]),
+      KP.h('button', { class: 'btn btn--primary gd-enterbtn', type: 'button', 'data-gd-enter': '1', onclick: enterFromDetail }, KP.u('entry'))
+    ]));
+    try { if (KP.stats && KP.stats.refresh) KP.stats.refresh(); } catch (e) {}
+  }
+  KP.openDetail = function (id, stageOpt) {
+    var def = KP.games[id]; if (!def) return;
+    applyGoData();
+    if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
+    if (KP.room && KP.room.clearBig) { try { KP.room.clearBig(); } catch (e) {} }
+    if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
+    stopPlayAff(); closeWinPop(); KP.cur = null;
+    document.body.classList.remove('playing');
+    var gv = gvEl(); if (gv) gv.hidden = true;
+    var total = def.stages.length, saved = KP.progress.get(id);
+    var st = (stageOpt != null) ? stageOpt : Math.min(saved, total - 1);
+    if (st < 0 || st >= total) st = 0;
+    if (KP.gate && KP.gate.isStageLocked(id, st)) st = 0;
+    detail = { id: id, stage: st };
+    document.body.classList.add('detail-open');
+    hubEl().hidden = true;
+    renderDetail();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { KP.track('game_detail_open', { game_id: id }); } catch (e) {}
+  };
+  /* 게임 팝업 안 최소 상단 바(core 생성): ✕ 나가기 · 제목 · 현재 급수 */
+  function setupGameView() {
+    try {
+      var gv = gvEl(); if (!gv) return;
+      var top = gv.querySelector('.gv-top');
+      if (top && !top.getAttribute('data-minbar')) {
+        top.setAttribute('data-minbar', '1');
+        var back = document.getElementById('gv-back');
+        if (back) { back.classList.add('gv-exit'); back.textContent = KP.u('exit'); }
+        var title = document.getElementById('gv-title');
+        if (title && !document.getElementById('gv-nowstage')) {
+          var now = KP.h('span', { id: 'gv-nowstage', class: 'gv-nowstage', 'data-gv-stage': '1' });
+          title.parentNode.insertBefore(now, title.nextSibling);
+        }
+      }
+      var sb = document.getElementById('gv-stagebar'); if (sb) sb.hidden = true;
+    } catch (e) {}
   }
 
   /* ---------- 게임(보드·퍼즐) 스테이지 프레임 ---------- */
@@ -777,11 +1113,21 @@
   KP.openGame = function (id, stageOpt) {
     var def = KP.games[id];
     if (!def) return;
+    applyGoData();
     var saved = KP.progress.get(id);
     var total = def.stages.length;
     var st = (stageOpt != null) ? stageOpt : Math.min(saved, total - 1);
     if (st < 0 || st >= total) st = 0;
-    if (KP.gate && KP.gate.isStageLocked(id, st)) st = Math.min(st, KP.gate.freeStages() - 1);
+    if (KP.gate && KP.gate.isStageLocked(id, st)) st = 0;
+    /* 팝업 뒤(배경)에 급수 선택 화면을 항상 깔아 둔다 — [✕ 나가기]로 닫으면 이 화면으로 복귀 */
+    if (!detail || detail.id !== id) {
+      detail = { id: id, stage: st };
+      document.body.classList.add('detail-open');
+      hubEl().hidden = true;
+      renderDetail();
+    } else {
+      detail.stage = st;
+    }
     KP.cur = { id: id, def: def, stage: st, cleanup: null };
     enterGameView();
     KP.renderAd(document.getElementById('gv-ad'));
@@ -803,7 +1149,7 @@
   };
 
   /* 난이도 그룹 테이블(초급·중급·고급·최고난도) + 단계별 실시간 도전/성공/실패 카운터 */
-  KP.stageTable = function (gameId, curStage, onPick, clearedMax) {
+  KP.stageTable = function (gameId, curStage, onPick, clearedMax, opts) {
     var meta = KP.stageMeta(gameId);
     var host = KP.h('div', { class: 'stagetable', 'data-stage-table': gameId });
     if (!meta) return host;
@@ -844,29 +1190,29 @@
       body.appendChild(grp);
     });
     host.appendChild(body);
-    /* 모바일에서는 단계 표를 접어 두어 게임판이 첫 화면에 바로 보이게 한다 */
-    try { if (typeof window !== 'undefined' && window.innerWidth < 700) { body.hidden = true; toggle.textContent = KP.t('stageTableShow'); toggle.setAttribute('aria-expanded', 'false'); } } catch (e) {}
+    /* 모바일에서는 단계 표를 접어 두어 게임판이 첫 화면에 바로 보이게 한다 (급수 선택 화면은 opts.open으로 항상 펼침) */
+    if (!(opts && opts.open)) {
+      try { if (typeof window !== 'undefined' && window.innerWidth < 700) { body.hidden = true; toggle.textContent = KP.t('stageTableShow'); toggle.setAttribute('aria-expanded', 'false'); } } catch (e) {}
+    }
     return host;
   };
 
   function stageBar() {
-    var c = KP.cur, def = c.def, bar = KP.clear(document.getElementById('gv-stagebar'));
+    /* v7: 게임 팝업 안에는 급수표를 넣지 않는다 — 순수 게임 화면만. (1:1 대결 중 상태 줄만 표시) */
+    var c = KP.cur, bar = KP.clear(document.getElementById('gv-stagebar'));
     if (!bar) return;
-    if (window.KP.duel && KP.duel.active && KP.duel.active()) { bar.appendChild(KP.duel.statusEl()); return; }
-    if (def.showStages !== false) {
-      var meta = KP.stageMeta(c.id);
-      var total = (meta && meta.stages.length) || def.stages.length;
-      if (total > 1) {
-        var cleared = KP.progress.get(c.id);
-        bar.appendChild(KP.stageTable(c.id, c.stage, function (idx) { KP.setStage(idx); }, cleared - 1));
-      }
-    }
+    bar.hidden = true;
+    if (window.KP.duel && KP.duel.active && KP.duel.active()) { bar.hidden = false; bar.appendChild(KP.duel.statusEl()); }
   }
 
   KP.renderGame = function () {
     var c = KP.cur; if (!c || !c.def) return;
     if (c.cleanup) { try { c.cleanup(); } catch (e) {} c.cleanup = null; }
+    closeWinPop();
     document.getElementById('gv-title').textContent = KP.t(c.def.titleKey);
+    var nowEl = document.getElementById('gv-nowstage');
+    if (nowEl) { var sn = KP.stageName(c.id, c.stage) || KP.stageLabel(c.id, c.stage) || ''; nowEl.textContent = KP.u('curLevel') + (sn ? ' · ' + sn : ''); }
+    document.getElementById('gameview').classList.toggle('gv--art', false);
     stageBar();
     var body = KP.clear(document.getElementById('gv-body'));
     var ctx = {
@@ -923,10 +1269,11 @@
     var ticketGrant = null;
     try { if (KP.tickets) ticketGrant = KP.tickets.checkGroup(ctx.id, ctx.stage); } catch (e) {}
     if (KP.sfx) KP.sfx.play('win');
+    try { if (!info.noCelebrate) KP.celebrate({ title: info.title }); } catch (eC) {}
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
     var last = ctx.stage >= total - 1;
-    var box = KP.h('div', { class: 'result', role: 'status' }, [
+    var box = KP.h('div', { class: 'result result--celebrate', role: 'status' }, [
       info.stars ? KP.h('div', { class: 'stars', text: info.stars }) : null,
       KP.h('h3', { text: info.title || KP.t('winTitle') }),
       info.sub ? KP.h('p', { html: info.sub }) : null,
@@ -1015,7 +1362,7 @@
     }
     KP.starPoints(n).forEach(function (sp) {
       var x = (pad + sp[1] * step).toFixed(3), y = (pad + sp[0] * step).toFixed(3);
-      svg += '<circle cx="' + x + '" cy="' + y + '" r="1.15" fill="#6B4A1E"/>';
+      svg += '<circle class="iboard__star" data-star="1" cx="' + x + '" cy="' + y + '" r="1.25" fill="#5B3E16"/>';
     });
     svg += '</svg>';
     el.innerHTML = svg;
@@ -1024,9 +1371,10 @@
     for (var r = 0; r < n; r++) {
       var row = [];
       for (var c = 0; c < n; c++) {
-        var b = KP.h('button', { type: 'button', class: 'cell', 'data-r': String(r), 'data-c': String(c), 'aria-label': (r + 1) + ',' + (c + 1) });
-        b.style.left = (pad + c * step) + '%';
-        b.style.top = (pad + r * step) + '%';
+        var ix = +(pad + c * step).toFixed(3), iy = +(pad + r * step).toFixed(3);
+        var b = KP.h('button', { type: 'button', class: 'cell', 'data-r': String(r), 'data-c': String(c), 'data-ix': String(ix), 'data-iy': String(iy), 'data-is-intersect': '1', 'aria-label': (r + 1) + ',' + (c + 1) });
+        b.style.left = ix + '%';
+        b.style.top = iy + '%';
         b.style.width = size + '%';
         b.style.height = size + '%';
         if (opts.onCell) b.addEventListener('click', (function (rr, cc) { return function () { opts.onCell(rr, cc); }; })(r, c));
@@ -1042,6 +1390,9 @@
   KP.enterView = function (title, options) {
     options = options || {};
     stopPlayAff();
+    detail = null;
+    document.body.classList.remove('detail-open');
+    var de = document.getElementById('gamedetail'); if (de) de.hidden = true;
     enterGameView();
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} }
     KP.cur = { id: options.id || 'view', def: null, stage: 0, cleanup: null };
@@ -1150,6 +1501,34 @@
     paintCounts(); apply();
   }
 
+  /* ---------- 서비스 워커 구버전 캐시 고착 방지: updateViaCache none · reg.update() · controllerchange 1회 자동 새로고침 ---------- */
+  function initSWUpdate() {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    var K_RL = 'knplay_sw_reload_at';
+    var canReload = function () {
+      try { var t = Number(sessionStorage.getItem(K_RL) || 0); if (t && (Date.now() - t) < 20000) return false; sessionStorage.setItem(K_RL, String(Date.now())); return true; } catch (e) { return true; }
+    };
+    try {
+      navigator.serviceWorker.register('../sw.js', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
+        try {
+          setInterval(function () { if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} } }, 30 * 60 * 1000);
+        } catch (e) {}
+      }).catch(function () {});
+      try {
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!canReload()) return;
+          try { if (window.KP && KP.track) KP.track('sw_controllerchange_reload', {}); } catch (e) {}
+          try { location.reload(); } catch (e) {}
+        });
+      } catch (e) {}
+      try {
+        navigator.serviceWorker.ready.then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+      } catch (e) {}
+    } catch (e) {}
+  }
+
   /* ---------- 부트 ---------- */
   KP.boot = function () {
     try {
@@ -1162,8 +1541,14 @@
       tb.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark'); });
     }
     try { if (KP.tickets) KP.tickets.refreshHeader(); } catch (e) {}
+    setupGameView();
+    applyGoData();
+    buildDetailShell();
     document.querySelectorAll('[data-game]').forEach(function (b) {
-      b.addEventListener('click', function () { KP.openGame(b.getAttribute('data-game')); });
+      b.addEventListener('click', function () { KP.openDetail(b.getAttribute('data-game')); });
+    });
+    document.querySelectorAll('[data-ai-open]').forEach(function (b) {
+      b.addEventListener('click', function () { KP.openDetail(b.getAttribute('data-ai-open'), 0); });
     });
     document.querySelectorAll('[data-quiz]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1173,7 +1558,7 @@
       });
     });
     var back = document.getElementById('gv-back');
-    if (back) back.addEventListener('click', function () { KP.showHub(); });
+    if (back) back.addEventListener('click', function () { KP.exitGame(); });
     KP.renderAff();
     if (KP.stats) KP.stats.load();
     KP.renderAd(document.getElementById('hub-ad'));
@@ -1197,6 +1582,7 @@
     try { if (window.KP.duel && KP.duel.boot) KP.duel.boot(); } catch (e) {}
     try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
     try { if (KP.nyang) KP.nyang.refresh(); } catch (e) {}
+    try { initSWUpdate(); } catch (e) {}
   };
   KP.refreshKeepBar = function () { try { renderKeepBar(); renderUnlockBar(); } catch (e) {} };
   var GAME_SLUG = { gomoku: 'omok', go: 'baduk', chess: 'chess', checkers: 'checkers', wordle: 'wordle', shogi: 'shogi', xiangqi: 'xiangqi', mahjong: 'mahjong', crossword: 'crossword', sudoku: 'sudoku' };

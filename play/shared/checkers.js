@@ -201,10 +201,11 @@
         statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
         D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
+      function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7); } catch (e) {} }
       function play(mv) {
         if (KP.sfx) KP.sfx.play('piece');
         bd = mv.board; sel = -1; myMoves = [];
-        paint();
+        paint(); fly(mv);
         if (D) {
           var oth = -mySide;
           if (!genMoves(bd, oth).length) { duelFinish(mySide); return; }
@@ -219,7 +220,7 @@
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
-          bd = ai.board; paint();
+          bd = ai.board; paint(); fly(ai);
           var mine = genMoves(bd, 1);
           if (!mine.length) { loseGame(); return; }
           side = 1; statusText();
@@ -253,7 +254,7 @@
             if (!m) continue;
             var sd = applied % 2 === 1 ? 1 : -1, mv = findMove(bd, sd, m);
             if (mv) { bd = mv.board; if (KP.sfx) KP.sfx.play('piece'); }
-            paint();
+            paint(); fly(mv);
             var oth = -sd;
             if (!genMoves(bd, oth).length) { sel = -1; myMoves = []; duelFinish(sd); return; }
           }

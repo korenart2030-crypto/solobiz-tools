@@ -43,7 +43,7 @@
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], c = cfg.c, r = cfg.r, m = cfg.m, n = c * r;
       var seed = 13100 + ctx.stage * 211;
-      var mine = null, adj = null, open = new Array(n), flag = new Array(n), started = false, over = false, opened = 0, flags = 0, flagMode = false;
+      var mine = null, adj = null, open = new Array(n), flag = new Array(n), started = false, over = false, opened = 0, flags = 0, flagMode = false, combo = 0;
       for (var i = 0; i < n; i++) { open[i] = false; flag[i] = false; }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var flagBtn = KP.h('button', { class: 'btn btn--ghost btn--sm msflagbtn', type: 'button', 'data-ms-flagbtn': '1', onclick: function () { flagMode = !flagMode; flagBtn.classList.toggle('is-on', flagMode); flagBtn.textContent = KP.t('ms_flag') + (flagMode ? ' ✓' : ''); paint(); } }, KP.t('ms_flag'));
@@ -72,11 +72,11 @@
         status.textContent = KP.t('ms_status', { m: m - flags, n: (r * c - m) - opened });
       }
       function flood(idx) {
-        var st = [idx];
+        var st = [idx], newly = [];
         while (st.length) {
           var q = st.pop();
           if (open[q] || flag[q]) continue;
-          open[q] = true; opened++;
+          open[q] = true; opened++; newly.push(q);
           if (adj[q] === 0) {
             var r2 = Math.floor(q / c), c2 = q % c;
             for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
@@ -88,6 +88,7 @@
             }
           }
         }
+        return newly;
       }
       function onCell(idx) {
         if (over) return;
@@ -102,17 +103,29 @@
           over = true;
           for (var q = 0; q < n; q++) if (mine[q]) open[q] = true;
           paint();
-          if (KP.sfx) KP.sfx.play('lose');
+          cells[idx].classList.add('is-explode');
+          gridEl.classList.remove('is-shake'); void gridEl.offsetWidth; gridEl.classList.add('is-shake');
+          if (KP.sfx) KP.sfx.play('boom');
           status.textContent = KP.t('ms_mineTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('ms_mineTitle'), sub: KP.t('ms_loseSub', { n: opened }) }));
           return;
         }
-        flood(idx);
-        if (KP.sfx) KP.sfx.play('click');
+        var newly = flood(idx);
+        combo++;
+        if (KP.sfx) KP.sfx.play(newly.length >= 3 ? 'slide' : 'pop');
+        if (combo >= 3) { if (KP.sfx) KP.sfx.play('combo'); if (KP.act && KP.act.show) KP.act.show('🧹', '×' + combo, { ms: 750 }); }
         paint();
+        /* 열림 파도 — paint 후에 클래스를 붙여야 지워지지 않는다 */
+        for (var k = 0; k < newly.length; k++) {
+          var cel = cells[newly[k]];
+          cel.classList.remove('is-revealed'); void cel.offsetWidth;
+          cel.style.setProperty('--d', Math.min(22, k) * 14 + 'ms');
+          cel.classList.add('is-revealed');
+        }
         if (opened >= n - m) {
           over = true;
           status.textContent = KP.t('ms_win');
+          gridEl.classList.add('is-solved');
           if (KP.sfx) KP.sfx.play('win');
           holder.appendChild(ctx.clearStage({ title: KP.t('ms_win'), sub: KP.t('ms_winSub', { m: m, n: opened }), stars: '★★★' }));
         }
