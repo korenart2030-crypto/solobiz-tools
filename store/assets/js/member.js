@@ -761,10 +761,10 @@
   }
   function shareMember(lang) {
     var m = state.member;
-    if (!m || !m.referral_link) return;
+    if (!m || !m.referral_link) return false;
     var ui = UI(lang);
     var text = m.referral_share_text || String(ui.share_text || "").replace("{link}", m.referral_link);
-    nativeShareOrCopy(text, m.referral_link, lang);
+    return nativeShareOrCopy(text, m.referral_link, lang);
   }
   /* 나라별 메신저·SNS 세트 — monetize.js 국민 앱 공유 바와 같은 모양·같은 URL 인코딩 방식 */
   var SHARE_LOCAL = {
@@ -773,12 +773,14 @@
     ja: [["line", "LINE"], ["x", "X"]],
     zh: [["line", "LINE"], ["fb", "Facebook"], ["threads", "Threads"]]
   };
+  /* 반환값: 외부 공유 창(navigator.share)을 실제로 열었으면 true, 지원 안 해 링크만 복사했으면 false */
   function nativeShareOrCopy(text, url, lang) {
     var ui = UI(lang);
     if (navigator.share) {
-      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: url }).catch(function () {}); return; } catch (e) {}
+      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: url }).catch(function () {}); return true; } catch (e) {}
     }
     copyText(text && text.indexOf(url) >= 0 ? text : ((text || "") + " " + url), function () { toast(ui.copied || "copied"); });
+    return false;
   }
   /* 공통(🔗 링크 복사 · 📱 공유하기 · 💬 문자 SMS) + 나라별 메신저·SNS 버튼 세트 HTML */
   function shareSetHtml(lang, link, text) {
@@ -1422,6 +1424,33 @@
       if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); }
     });
   }
+  /* 2026-12-21 — 공유 보상 5초 규칙: 공유 창을 연 시각을 기록하고, 외부 공유 창/앱에서 최소 5초(5,000ms) 이상
+     머물렀다가 페이지로 복귀(visibilitychange visible 또는 focus)했을 때만 grantShareReward()를 1회 호출한다.
+     5초 미만으로 바로 돌아오면 지급하지 않고 짧은 안내 토스트만 남긴다. 링크 복사(추천 링크 복사 포함)는 지급 없음. */
+  var SHARE_MIN_MS = 5000;
+  var sharePending = null;
+  var SHARE_SHORT_TXT = {
+    ko: "⏱️ 공유 창에 5초 이상 머문 뒤 돌아오면 무료 열람권 +1장이 지급됩니다",
+    en: "⏱️ Stay in the share window for at least 5 seconds, then come back to get +1 free book",
+    ja: "⏱️ シェア画面に5秒以上とどまってから戻ると、無料閲覧券が＋1枚もらえます",
+    zh: "⏱️ 在分享視窗停留至少 5 秒後再回來，即可獲得 +1 張免費閱覽券"
+  };
+  function armShareReward(lang, kind) {
+    if (!isLoggedIn() || !state.member) return;
+    sharePending = { at: Date.now(), lang: normLang(lang || currentLang()), kind: kind || "" };
+  }
+  function cancelShareReward() { sharePending = null; }
+  function settleShareReward() {
+    if (!sharePending) return;
+    try { if (document.visibilityState === "hidden") return; } catch (e) {}
+    var p = sharePending;
+    sharePending = null;
+    if ((Date.now() - p.at) >= SHARE_MIN_MS) {
+      try { grantShareReward(p.lang); } catch (e) {}
+    } else {
+      try { toast(SHARE_SHORT_TXT[p.lang] || SHARE_SHORT_TXT.ko, 3200); } catch (e) {}
+    }
+  }
   var CREDIT_USED_PICKLE = {
     ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
     en: "🎁 Free book pass used — the book is unlocked ({N} left)",
@@ -1458,8 +1487,7 @@
     var m = state.member || {};
     if (!isLoggedIn() || !m.referral_link) { openModal("signup", { lang: lang, from: "copy-link" }); return false; }
     copyText(m.referral_link, function () { toast(x("copied_done", lang), 3200); });
-    /* 2026-12-20 — 친구 초대 2단계 ①: 초대 링크 복사 즉시 +1장(계정·브라우저당 1회) */
-    try { grantShareReward(lang); } catch (e) {}
+    /* 2026-12-21 — 추천 링크 복사는 순수 복사만 수행한다(공유 보상 지급 없음). 보상은 외부 공유 5초 이상만. */
     return true;
   }
   function memberCreditCount() { return (isLoggedIn() && state.member) ? Math.max(0, Number(state.member.free_credits) || 0) : 0; }
@@ -1606,32 +1634,75 @@
       b.hidden = true;
     }
   }
+  /* 2026-12-21 — 상세 페이지 메인 버튼(.pdp-hero__cta--free) 자체를 상태에 따라 전환한다.
+     ① 열람권 1장 이상 + 미해제(잠금 해제 가능한 책): '열람권으로 책 전체 무료 보기' → 클릭 시 doCreditCta(1장 차감·즉시 해제 후 리더로)
+     ② 이미 잠금 해제된 책(done): '책 전체 바로 보기' → 바로 전체 열람
+     ③ 열람권 0장 + 미해제: 원래의 '앞 20%(30%) 무료로 보기' 그대로 (원문 복원)
+     중복되는 별도 상단 배너(#km-credit-cta-top)는 두지 않는다. */
+  var PDP_CTA_TXT = {
+    credit: {
+      ko: { t: "📖 열람권으로 책 전체 무료 보기", s: "보유 열람권 {N}장 · 클릭 즉시 전체 열람" },
+      en: { t: "📖 Read the whole book free with your pass", s: "{N} free pass(es) left · click to read it all now" },
+      ja: { t: "📖 閲覧券で本をまるごと無料で読む", s: "残り閲覧券{N}枚・クリックですぐ全文閲覧" },
+      zh: { t: "📖 用閱覽券免費閱讀整本書", s: "剩餘 {N} 張閱覽券・點擊立即解鎖全文" }
+    },
+    done: {
+      ko: { t: "📖 책 전체 바로 보기", s: "잠금 해제 완료 · 전체 열람 가능" },
+      en: { t: "📖 Read the full book now", s: "Unlocked · the whole book is available" },
+      ja: { t: "📖 本をまるごとすぐ読む", s: "ロック解除済み・全文閲覧できます" },
+      zh: { t: "📖 立即閱讀整本書", s: "已解鎖・可閱讀全文" }
+    }
+  };
+  function patchPdpFreeCta(mode, n, slug, lang) {
+    var a = document.querySelector(".pdp-hero__cta--free");
+    if (!a) return;
+    var b = a.querySelector("b"), sm = a.querySelector("small");
+    if (!b || !sm) return;
+    if (a.getAttribute("data-km-orig-b") === null) {
+      a.setAttribute("data-km-orig-b", b.textContent);
+      a.setAttribute("data-km-orig-s", sm.textContent);
+      if (a.getAttribute("href")) a.setAttribute("data-km-orig-href", a.getAttribute("href"));
+    }
+    if (mode === "credit" || mode === "done") {
+      var table = PDP_CTA_TXT[mode] || PDP_CTA_TXT.credit;
+      var tx = table[lang] || table.ko;
+      b.textContent = tx.t;
+      sm.textContent = nfmt(tx.s, n);
+      a.setAttribute("data-km-cta-mode", mode);
+      if (mode === "credit") {
+        /* 클릭 → onClick 의 credit-cta → doCreditCta: 열람권 1장 차감·즉시 잠금 해제 후 /read/{slug}/ */
+        a.setAttribute("data-km-act", "credit-cta");
+        a.setAttribute("data-km-slug", slug);
+        a.setAttribute("data-km-pdp-credit", "1");
+        a.setAttribute("href", "/read/" + slug + "/");
+      } else {
+        a.removeAttribute("data-km-act");
+        a.removeAttribute("data-km-slug");
+        a.removeAttribute("data-km-pdp-credit");
+        if (a.getAttribute("data-km-orig-href")) a.setAttribute("href", a.getAttribute("data-km-orig-href"));
+      }
+    } else {
+      /* 열람권 0장 등 → 원래 '앞 20%/30% 무료로 보기' 원문·링크 그대로 복원 */
+      b.textContent = a.getAttribute("data-km-orig-b");
+      sm.textContent = a.getAttribute("data-km-orig-s");
+      a.removeAttribute("data-km-act");
+      a.removeAttribute("data-km-slug");
+      a.removeAttribute("data-km-pdp-credit");
+      a.removeAttribute("data-km-cta-mode");
+      if (a.getAttribute("data-km-orig-href")) a.setAttribute("href", a.getAttribute("data-km-orig-href"));
+    }
+    try { a.classList.toggle("is-km-credit-cta", mode === "credit"); } catch (e) {}
+  }
   function mountProductCta() {
     var pi = pathInfo();
     if (pi.type !== "product") return;
     var old = document.getElementById("km-credit-cta-top");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
     var n = totalFreeLeft();
     var fl = bookFlags(pi.slug, pi.lang);
     var done = (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug);
-    if (n < 1 || done || !fl.redeemable) {
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-      return;
-    }
-    if (!old) {
-      old = document.createElement("div");
-      old.id = "km-credit-cta-top";
-      old.className = "km-credit-cta-top";
-      /* 2026-12-20 — 사용자가 '앞 30% 무료 보기'·'바로 구매하기' CTA를 보는 시선 자리(.pdp-hero__top) 바로 위에 꽂는다 */
-      var acts = document.querySelector(".pdp-hero__top") || document.querySelector(".pd__acts, .pdone__acts, .pd__actions");
-      if (acts && acts.parentNode) {
-        acts.parentNode.insertBefore(old, acts);
-      } else {
-        var wrap = document.querySelector("main .wrap") || document.querySelector("main") || document.body;
-        wrap.insertBefore(old, wrap.firstChild);
-      }
-    }
-    var lang = currentLang();
-    old.innerHTML = '<button type="button" class="km-credit-cta" data-km-act="credit-cta" data-km-slug="' + esc(pi.slug) + '">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, n)) + "</button>" + creditSubHtml(lang);
+    var mode = done ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
+    patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
   function doCreditCta(el) {
     var lang = currentLang();
@@ -1659,7 +1730,13 @@
       return;
     }
     /* ③ 없으면 회원 무료 열람권 차감·즉시 해제 */
-    if (memberCreditCount() >= 1) { claimBook(slug, { reader: pi.type === "reader" }); return; }
+    if (memberCreditCount() >= 1) {
+      claimBook(slug, { reader: pi.type === "reader" }).then(function () {
+        /* 리더로 이동하지 못한 경우에도 버튼을 최신 상태(done 또는 0장 → 원문 복원)로 즉시 갱신 */
+        try { refreshGates(); mountProductCta(); } catch (e) {}
+      }, function () {});
+      return;
+    }
     renderGateCreditCta(); mountProductCta();
   }
 
@@ -2693,20 +2770,27 @@
       /* 2026-12-20 04:50 — 비로그인 상태에서는 어떤 URL 도 복사하지 않고 이메일 등록/로그인 모달로 유도 */
       if (!isLoggedIn() || !txt) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; }
       copyText(txt, function () { toast(el.getAttribute("data-km-copied") || UI(currentLang()).copied || "copied"); });
-      /* 2026-12-20 — 친구 초대 2단계 ①: 초대 링크 복사 즉시 +1장(계정·브라우저당 1회) */
-      try { grantShareReward(currentLang()); } catch (e) {}
+      /* 2026-12-21 — 링크 복사는 지급 없음(공유 보상은 외부 공유 5초 이상만) */
       return;
     }
-    if (act === "share") { e.preventDefault(); shareMember(modalLang()); return; }
+    if (act === "share") {
+      e.preventDefault();
+      var shl = modalLang();
+      if (shareMember(shl)) armShareReward(shl, "share");
+      return;
+    }
     if (act === "shset") {
       e.preventDefault();
       var sk = el.getAttribute("data-km-kind") || "";
       var su = el.getAttribute("data-km-url") || "";
       var st = el.getAttribute("data-km-text") || su;
       var sl = el.getAttribute("data-km-lang") || modalLang();
-      if (isLoggedIn() && su) { try { grantShareReward(sl); } catch (e) {} }
       if (sk === "copy") { if (!isLoggedIn() || !su) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; } copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
-      if (sk === "share" || sk === "kakao") { nativeShareOrCopy(st, su, sl); return; }
+      if (sk === "share" || sk === "kakao") {
+        /* 2026-12-21 — 즉시 지급하지 않고 공유 창을 연 시각만 기록 → 5초 이상 머물다 복귀하면 지급 */
+        if (isLoggedIn() && su && nativeShareOrCopy(st, su, sl)) armShareReward(sl, sk);
+        return;
+      }
       return;
     }
     if (act === "privacy" || act === "terms") {
@@ -2794,6 +2878,7 @@
     renderProductBox();
     refreshGates();
     refreshInlineGates();
+    try { mountProductCta(); } catch (e) {}
     mountReaderShare(pathInfo());
     try { fillReferralBlocks(); } catch (e) {}
     var rw = document.getElementById("km-refwelcome");
@@ -2864,14 +2949,19 @@
     var pi = pathInfo();
     ensureOverlay();
     document.addEventListener("click", onClick);
-    /* 2026-12-20 — 친구 초대 2단계 ①: 카카오톡·LINE·WhatsApp·문자·X 공유 링크 클릭도 즉시 +1장 */
+    /* 2026-12-21 — 공유 보상 5초 규칙: 외부 공유 링크(카카오톡·LINE·WhatsApp·문자·X)는 누른 시각만 기록하고,
+       외부 공유 창/앱에서 5초 이상 머물다 페이지로 돌아오면(visibilitychange visible · focus) 1회 지급한다. */
     document.addEventListener("click", function (e) {
       var t = e.target;
       var a = t && t.closest ? t.closest("a[data-km-gkind]") : null;
       if (!a) return;
       if (!isLoggedIn() || !state.member || !state.member.referral_link) return;
-      try { grantShareReward(normalizeGateLang(htmlLang())); } catch (err) {}
+      try { armShareReward(normalizeGateLang(htmlLang()), a.getAttribute("data-km-gkind") || ""); } catch (err) {}
     });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") { try { settleShareReward(); } catch (err) {} }
+    });
+    window.addEventListener("focus", function () { try { settleShareReward(); } catch (err) {} });
     document.addEventListener("submit", function (e) {
       var f = e.target && e.target.closest ? e.target.closest("[data-km-hero-form] form, [data-km-ref-form] form, #km-refwelcome-form") : null;
       if (f) { e.preventDefault(); doHeroSignup(f); }
@@ -2904,7 +2994,15 @@
     document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
     /* 2026-12-20 07:18 — 매직 링크·다른 탭에서 로그인하고 뒤로 돌아오면(bfcache) 상단 배지·쿠폰·열람 책 즉시 반영 */
     window.addEventListener("pageshow", function (ev) {
-      if (ev && ev.persisted) { try { refreshAll(); } catch (e) {} }
+      if (ev && ev.persisted) {
+        try { refreshAll(); } catch (e) {}
+        /* 열람권을 쓰고 돌아온 경우 등: 서버의 최신 회원 정보(남은 열람권·잠금 해제 목록)를 다시 받아 버튼을 즉시 전환 */
+        if (state.token && hasApi()) {
+          apiPost("me", { token: state.token }).then(function (d) {
+            if (d && d.member) { setSession(state.token, d.member); try { refreshAll(); } catch (e) {} }
+          }).catch(function () {});
+        }
+      }
     });
     /* monetize.js 인라인 게이트가 늦게 붙어도 1클릭 열람 버튼·공유를 자동 장식 */
     try {
