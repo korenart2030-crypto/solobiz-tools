@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 302종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 304종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 302종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 304종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 302종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 304종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "302 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "304 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 302 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 304 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (302 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (304 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全302点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全304点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体302点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体304点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体302点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体304点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 302 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 304 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 302 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 304 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 302 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 304 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -32985,6 +32985,468 @@ window.STORE = {
     "big_jp": "assets/covers/boki3-jp-ja.webp",
     "cn": "assets/covers/boki3-jp-ja-card.webp",
     "big_cn": "assets/covers/boki3-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tw-trust-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 신탁업무인원(信託業業務人員) 신탁업무 전문시험 100화면 완전공략 정식 교재 (번체중국어판) — 신탁법규·신탁실무·신탁세제 · 고빈도 60선 · 실전 모의 100문항·해설 100 · 부록 A~G",
+    "en": "2027 Taiwan Trust Business Personnel (信託業業務人員) Professional Trust Exam 100-Screen Complete Textbook (Traditional Chinese edition) — Trust Regulations · Trust Practice · Trust Taxation · 60 Must-Knows · 100 Mock Questions + 100 Rationales · Appendices A–G",
+    "jp": "2027 台湾・信託業務人員（信託業務専門試験）100画面 完全攻略 正統教材（繁体字中国語版）— 信託法規・信託実務・信託税制・考前高頻60選・実戦模擬100題・付録A〜G",
+    "cn": "2027 信託業業務人員 信託業務專業測驗 100 畫面完全攻略 正統教材（信託法規·信託實務·信託稅制·考前高頻 60 選·實戰模擬 100 題與詳解·附錄 A~G）"
+   },
+   "sub": {
+    "kr": "約 470 頁 (100 畫面) · 2027 台灣 信託業業務人員 100화면 정식 교재 (번체중국어판) · 台灣金融研訓院受託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分・任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託·不動產信託與 REITs/REATs·金融資產證券化·公益信託·安養信託·家族與保險金信託·信託監察人 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳細解析 100(A01–A100) · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 附錄 A~G",
+    "en": "Approx. 470 pages (100 screens) · 2027 Taiwan Trust Business Personnel 100-screen textbook (Traditional Chinese edition) · Taiwan Academy of Banking and Finance, commissioned by the Trust Association of R.O.C. · Trust Regulations 50 questions / 60 minutes + Trust Practice 80 questions / 90 minutes (single choice) · total 140 to pass, no subject below 60 · Trust Act · Trust Enterprise Act · trust taxation · specific money trusts · offshore and onshore structured products · KYC · collective management accounts · common trust funds · securities trusts · custodian banks · employee stock ownership and welfare trusts · real estate trusts and REITs/REATs · financial asset securitization · charitable trusts · elder-care trusts · family and insurance trusts · trust supervisors · 60 Must-Knows (C01–C60) · 100 mock questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 470 ページ (100 画面) · 2027 台湾・信託業務人員 100画面 正統教材（繁体字中国語版）· 台湾金融研訓院（信託業商業同業公会の委託）· 信託法規 50 題/60 分＋信託実務 80 題/90 分（四択）· 二科合計 140 点・いずれの科目も 60 点未満は不合格 · 信託法・信託業法・信託税制 · 特定金銭信託・域内外の仕組商品・KYC・集合管理運用・共同信託基金・有価証券信託・保管銀行・従業員持株・福利信託・不動産信託と REITs/REATs・金融資産証券化・公益信託・安養信託・家族・保険金信託・信託監督人 · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)＋詳細解析 100(A01〜A100) · 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 470 頁 (100 畫面) · 2027 信託業業務人員 信託業務專業測驗 100 畫面完全攻略 正統教材（繁體中文版）· 台灣金融研訓院受中華民國信託業商業同業公會委託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分、任何一科不得低於 60 分 · 信託法（第 1–85 條）·信託業法（第 1–58 條）·信託稅制 · 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託·不動產信託與 REITs/REATs·金融資產證券化·公益信託·安養信託·家族與保險金信託·信託監察人 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳細解析 100(A01–A100) · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "信託業業務人員은 信託法規 50題/60분＋信託實務 80題/90분, 二科總分 140分·各科 60分 이상이 합격 — 信託法·信託業法·信託稅制と 14개 실무 영역을 圖表 303張·核心 60選·實戰 100題로 100화면에 정리한 정식 교재.",
+    "en": "The Taiwan Trust Business Personnel exam is Trust Regulations (50 questions / 60 minutes) plus Trust Practice (80 questions / 90 minutes) — 140 in total to pass, with no subject under 60 — a 100-screen textbook with 303 figures, 60 must-knows and 100 mock questions with 100 rationales.",
+    "jp": "台湾・信託業務人員は信託法規 50 題/60 分＋信託実務 80 題/90 分、二科合計 140 点・各科目 60 点以上で合格 — 信託法・信託業法・信託税制と 14 の実務領域を図表 303 点・核心 60 選・実戦 100 題で 100 画面に整理した正統教材。",
+    "cn": "信託業業務人員考的是信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘，二科總分 140 分且任何一科不得低於 60 分 — 以圖表 303 張、考前高頻 60 選、實戰模擬 100 題與詳解 100 整理成 100 畫面的正統教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 470쪽 (100 화면) — 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 信託法規(p5~p18) — 信託法（第 1–85 條）· 信託業法（第 1–58 條）· 信託稅制（所得稅·遺產贈與稅·土地增值稅·地價稅·契稅·房屋稅）",
+     "第二篇 信託實務(p19~p64) — 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託",
+     "不動產信託與 REITs/REATs · 金融資產證券化 · 公益信託 · 安養信託與信託 2.0 · 家族與保險金信託 · 信託監察人 · 綜合比較與計算題型",
+     "考前高頻 60 選(C01–C60, p65~p74) · 實戰模擬 100 題(Q01–Q100, p75~p84) · 詳細解析 100(A01–A100, p85~p89) · 附錄 A~G(p90~p98) · 最終整理(p99)",
+     "웹 리더 — korenart.kr/read/tw-trust-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 圖表 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 470 pages (100 screens) — 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Trust Regulations (p5–p18) — Trust Act (Arts. 1–85) · Trust Enterprise Act (Arts. 1–58) · trust taxation (income tax, estate and gift tax, land value increment tax, land value tax, deed tax, house tax)",
+     "Part 2 Trust Practice (p19–p64) — specific money trusts · offshore and onshore structured products · KYC · collective management accounts · common trust funds · securities trusts · custodian banks · employee stock ownership and welfare trusts",
+     "Real estate trusts and REITs/REATs · financial asset securitization · charitable trusts · elder-care trusts and Trust 2.0 · family and insurance trusts · trust supervisors · comparisons and calculation drills",
+     "60 Must-Knows (C01–C60, p65–p74) · 100 mock questions (Q01–Q100, p75–p84) · 100 rationales (A01–A100, p85–p89) · Appendices A–G (p90–p98) · Final review (p99)",
+     "Web reader — korenart.kr/read/tw-trust-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 470 ページ (100 画面) — 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)·詳細解析 100(A01〜A100) · 付録 A〜G",
+     "第1篇 信託法規（p5〜p18）— 信託法（第 1–85 条）· 信託業法（第 1–58 条）· 信託税制（所得税·遺産贈与税·土地増値税·地価税·契税·家屋税）",
+     "第2篇 信託実務（p19〜p64）— 特定金銭信託·域内外の仕組商品·KYC·集合管理運用·共同信託基金·有価証券信託·保管銀行·従業員持株・福利信託",
+     "不動産信託と REITs/REATs · 金融資産証券化 · 公益信託 · 安養信託と信託 2.0 · 家族・保険金信託 · 信託監督人 · 総合比較と計算問題",
+     "考前高頻 60 選（C01〜C60, p65〜p74）· 実戦模擬 100 題（Q01〜Q100, p75〜p84）· 詳細解析 100（A01〜A100, p85〜p89）· 付録 A〜G（p90〜p98）· 最終整理（p99）",
+     "ウェブリーダー — korenart.kr/read/tw-trust-zh · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 470 頁 (100 畫面) — 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 信託法規（p5~p18）— 信託法（第 1–85 條）· 信託業法（第 1–58 條）· 信託稅制（所得稅·遺產贈與稅·土地增值稅·地價稅·契稅·房屋稅）",
+     "第二篇 信託實務（p19~p64）— 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託",
+     "不動產信託與 REITs/REATs · 金融資產證券化 · 公益信託 · 安養信託與信託 2.0 · 家族信託與保險金信託 · 信託監察人 · 綜合比較與計算題型",
+     "考前高頻 60 選（C01–C60, p65~p74）· 實戰模擬 100 題（Q01–Q100, p75~p84）· 詳細解析 100（A01–A100, p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tw-trust-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 470,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 470 頁）",
+    "en": "Web reader, 100 screens (approx. 470 pages)",
+    "jp": "ウェブリーダー100画面（約470ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 470 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "信託業業務人員",
+     "信託業務專業測驗",
+     "대만 신탁업무인원",
+     "신탁법규",
+     "신탁실무",
+     "신탁세제",
+     "특정금전신탁"
+    ],
+    "en": [
+     "Taiwan trust exam",
+     "Trust Business Personnel",
+     "信託業業務人員",
+     "trust regulations",
+     "trust practice",
+     "specific money trust"
+    ],
+    "jp": [
+     "信託業務人員",
+     "台湾 信託",
+     "信託法規",
+     "信託実務",
+     "信託税制",
+     "特定金銭信託"
+    ],
+    "cn": [
+     "信託業業務人員",
+     "信託業務專業測驗",
+     "信託證照",
+     "信託法規",
+     "信託實務",
+     "信託法",
+     "信託業法",
+     "特定金錢信託",
+     "不動產信託",
+     "安養信託"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "信託業業務人員 兩科(信託法規 14화면＋信託實務 46화면)를 100화면에 담고, 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題＋詳細解析 100 · 附錄 A~G로 정리했습니다.",
+    "en": "Both subjects of the Taiwan Trust Business Personnel exam in 100 screens: 14 screens of Trust Regulations and 46 of Trust Practice, with 303 figures, 69 tables, 99 saved checklists (516 items), 54 calculation cards, 35 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 mock questions with 100 rationales and Appendices A–G.",
+    "jp": "台湾・信託業務人員の2科目（信託法規14画面＋信託実務46画面）を100画面に。図表303点、表69点、保存チェックリスト99箱（516項目）、計算カード54枚、比較カード35枚、要点カード100枚、考前高頻60選、実戦模擬100題・詳細解析100、付録A〜Gで整理しました。",
+    "cn": "將 信託業業務人員 兩科（信託法規 14 畫面＋信託實務 46 畫面）收錄於 100 畫面：圖表 303 張、表 69 個、儲存型檢核表 99 盒（516 項）、計算卡 54 張、比較卡 35 張、核心卡 100 張、考前高頻 60 選(C01–C60)、實戰模擬 100 題＋詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 信託業業務人員(信託業務專業測驗)을 준비하며 信託法·信託業法·信託稅制와 特定金錢信託·有價證券信託·不動產信託·保管銀行·金融資產證券化 등 실무 과목을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Trust Business Personnel exam who want the Trust Act, Trust Enterprise Act, trust taxation and the practical areas — money trusts, securities trusts, real estate trusts, custodian banks and securitization — in one 100-screen volume.",
+    "jp": "2027 年 台湾・信託業務人員に向けて、信託法・信託業法・信託税制と特定金銭信託・有価証券信託・不動産信託・保管銀行・金融資産証券化を一冊で整理したい受験生。",
+    "cn": "準備 2027 信託業業務人員（信託業務專業測驗），想把 信託法·信託業法·信託稅制 與 特定金錢信託·有價證券信託·不動產信託·保管銀行·金融資產證券化 等實務科目一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "信託業業務人員 2027",
+     "約 470 頁 (100 畫面)",
+     "圖表 303 張",
+     "考前高頻 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Taiwan trust exam 2027",
+     "Approx. 470 pages (100 screens)",
+     "303 figures",
+     "60 must-knows",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "信託業務人員 2027",
+     "約 470 ページ (100 画面)",
+     "図表 303 点",
+     "考前高頻 60 選",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "信託業業務人員 2027",
+     "約 470 頁 (100 畫面)",
+     "圖表 303 張",
+     "考前高頻 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 信託業業務人員(信託業務專業測驗) 100화면 완전공략 정식 교재（번체중국어판）| 圖表 303 張 · 考前高頻 60 選 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Trust Business Personnel 100-Screen Complete Textbook (Traditional Chinese edition) | 303 figures · 60 must-knows · 100 mock questions",
+    "jp": "2027 台湾・信託業務人員 100画面 完全攻略 正統教材（繁体字中国語版）| 図表 303 点 · 考前高頻 60 選 · 実戦模擬 100 題",
+    "cn": "2027 信託業業務人員 信託業務專業測驗 100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 考前高頻 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 470 頁 (100 畫面) · 2027 台灣 信託業業務人員 · 台灣金融研訓院受託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分・任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 470 pages (100 screens) · Taiwan Trust Business Personnel · Trust Regulations 50 questions / 60 minutes + Trust Practice 80 questions / 90 minutes · total 140 to pass, no subject below 60 · Trust Act · Trust Enterprise Act · trust taxation · specific money trusts · structured products · KYC · collective management · common trust funds · securities trusts · custodian banks · employee welfare trusts · real estate trusts and REITs/REATs · securitization · charitable and elder-care trusts · 60 must-knows · 100 mock questions + 100 rationales · 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · Appendices A–G · US$4.99.",
+    "jp": "約 470 ページ (100 画面) · 台湾・信託業務人員 · 信託法規 50 題/60 分＋信託実務 80 題/90 分 · 二科合計 140 点・各科目 60 点以上 · 信託法・信託業法・信託税制 · 特定金銭信託・仕組商品・KYC・集合管理運用・共同信託基金・有価証券信託・保管銀行・従業員福利信託・不動産信託と REITs/REATs・金融資産証券化・公益安養信託 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解析 100 · 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 付録 A〜G · US$4.99.",
+    "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. SoloBiz Tools."
+   },
+   "cover": {
+    "kr": "assets/covers/tw-trust-zh-zh-card.webp",
+    "big_kr": "assets/covers/tw-trust-zh-zh.webp",
+    "en": "assets/covers/tw-trust-zh-zh-card.webp",
+    "big_en": "assets/covers/tw-trust-zh-zh.webp",
+    "jp": "assets/covers/tw-trust-zh-zh-card.webp",
+    "big_jp": "assets/covers/tw-trust-zh-zh.webp",
+    "cn": "assets/covers/tw-trust-zh-zh-card.webp",
+    "big_cn": "assets/covers/tw-trust-zh-zh.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "sqld-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "kr"
+   ],
+   "title": {
+    "kr": "2027 SQLD(SQL 개발자) 100화면 완전정복 정식 교재 — 데이터 모델링의 이해 · SQL 기본 및 활용 · 고득점 12대 함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항과 상세 해설 · 부록 A~G",
+    "en": "2027 SQLD (SQL Developer) 100-Screen Complete Textbook (Korean edition) — Data Modeling · SQL Basics & Utilization · 12 High-Score Trap Patterns · 60 Must-Knows · 100 Mock Questions with Rationales · Appendices A–G",
+    "jp": "2027 SQLD（SQL 開発者）100画面 完全制覇 正規教材（韓国語版）— データモデリング・SQL 基本と活用・高得点12大罠パターン・直前核心60選・実戦模擬100問と詳解・付録A〜G",
+    "cn": "2027 SQLD（SQL 開發者）100 畫面 完全征服 正規教材（韓文版）— 資料建模·SQL 基本與活用·高分 12 大陷阱模式·考前核心 60 選·實戰模擬 100 題與詳解·附錄 A~G"
+   },
+   "sub": {
+    "kr": "약 414쪽 (100화면) · 2027 SQLD(SQL 개발자) 100화면 정식 교재 · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터 모델링의 이해 10문항 20점＋제2과목 SQL 기본 및 활용 40문항 80점 · 총점 60점 이상·과목별 40% 이상 · 데이터 모델링(엔터티·속성·관계·식별자·ERD·NULL·정규화·반정규화·트랜잭션) · SQL 기본(SELECT·WHERE·함수·GROUP BY·HAVING·ORDER BY·조인·DML·TCL·DDL·DCL) · SQL 활용(서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server) · 고득점 12대 함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100, 4지선다 ①~④ 각 25문항)＋상세 해설 100(A01~A100) · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 부록 A~G",
+    "en": "Approx. 414 pages (100 screens) · 2027 SQLD (SQL Developer) textbook (Korean edition) · Korea Data Agency (Kdata) Data Qualification · written test 50 multiple-choice questions in 90 minutes, 2 points each · Subject 1 Data Modeling 10 questions (20 points) + Subject 2 SQL Basics & Utilization 40 questions (80 points) · total 60+ and at least 40% in each subject · data modeling (entities, attributes, relationships, identifiers, ERD, NULL, normalization, denormalization, transactions) · SQL basics (SELECT, WHERE, functions, GROUP BY, HAVING, ORDER BY, joins, DML, TCL, DDL, DCL) · SQL utilization (subqueries, set operators, group functions, window functions, Top N, hierarchical queries, PIVOT/UNPIVOT, regular expressions, Oracle vs SQL Server) · 12 high-score trap patterns · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100, answers ①–④ 25 each) + 100 rationales (A01–A100) · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 414 ページ (100 画面) · 2027 SQLD（SQL 開発者）正規教材（韓国語版）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 データモデリングの理解 10 問 20 点＋第2科目 SQL 基本と活用 40 問 80 点 · 合計 60 点以上・科目別 40% 以上 · データモデリング（エンティティ·属性·関係·識別子·ERD·NULL·正規化·非正規化·トランザクション）· SQL 基本（SELECT·WHERE·関数·GROUP BY·HAVING·ORDER BY·結合·DML·TCL·DDL·DCL）· SQL 活用（サブクエリ·集合演算子·グループ関数·ウィンドウ関数·Top N·階層クエリ·PIVOT/UNPIVOT·正規表現·Oracle vs SQL Server）· 高得点 12 大罠パターン · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100, ①〜④ 各 25 問)＋詳細解説 100(A01〜A100) · 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 要点カード 100 枚 · 付録 A〜G",
+    "cn": "約 414 頁 (100 畫面) · 2027 SQLD（SQL 開發者）正規教材（韓文版）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 資料建模的理解 10 題 20 分＋第2科目 SQL 基本與活用 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模（實體·屬性·關係·識別子·ERD·NULL·正規化·反正規化·交易）· SQL 基本（SELECT·WHERE·函數·GROUP BY·HAVING·ORDER BY·結合·DML·TCL·DDL·DCL）· SQL 活用（子查詢·集合運算子·群組函數·視窗函數·Top N·階層查詢·PIVOT/UNPIVOT·正規表現式·Oracle vs SQL Server）· 高分 12 大陷阱模式 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100, ①~④ 各 25 題)＋詳細解析 100(A01~A100) · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 重點卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "SQLD는 필기 50문항 90분, 총점 60점 이상이면서 과목별 40% 이상 — 논리적 실행 순서·NULL·조인 결과·윈도우 함수·계층형 질의를 도표 304개와 고득점 12대 함정 패턴, 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "SQLD is one 50-question, 90-minute written test: total 60+ with at least 40% in each subject — a 100-screen textbook that lays out execution order, NULL, join results, window functions and hierarchical queries with 304 figures, 12 trap patterns, 60 must-knows and 100 mock questions with rationales.",
+    "jp": "SQLD は筆記 50 問・90 分、合計 60 点以上かつ科目別 40% 以上 — 実行順序・NULL・結合結果・ウィンドウ関数・階層クエリを図表 304 点、高得点 12 大罠パターン、直前核心 60 選、実戦模擬 100 問・詳細解説 100 で 100 画面に整理した正規教材。",
+    "cn": "SQLD 為筆試 50 題·90 分鐘，總分 60 分以上且各科 40% 以上 — 以圖表 304 張、高分 12 大陷阱模式、考前核心 60 選、實戰模擬 100 題＋詳細解析 100 整理成 100 畫面的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 414쪽 (100화면) — 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 전체 목차 100링크 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 데이터 모델링의 이해(p5~p18, 14화면) — 엔터티·속성·관계·관계 표기법(IE·Barker)·식별자·ERD·NULL 속성·정규화 ①·②·관계와 조인·모델과 성능",
+     "PART 2 SQL 기본(p19~p34, 16화면) — 관계형 데이터베이스·SELECT·WHERE·함수·GROUP BY와 HAVING·ORDER BY·조인·표준 조인·관리 구문(DML·TCL·DDL·DCL)",
+     "PART 3 SQL 활용(p35~p53, 19화면) — 서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server·실전 함정",
+     "PART 4~5 실전 정리·고득점 12대 함정 패턴(p54~p62, 9화면) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
+     "웹 리더 — korenart.kr/read/sqld-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 414 pages (100 screens) — 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Data Modeling (p5–p18, 14 screens) — entities, attributes, relationships, IE/Barker notation, identifiers, ERD, NULL attributes, normalization ①·②, relationships & joins, model & performance",
+     "Part 2 SQL Basics (p19–p34, 16 screens) — relational databases, SELECT, WHERE, functions, GROUP BY & HAVING, ORDER BY, joins, standard joins, DML·TCL·DDL·DCL",
+     "Part 3 SQL Utilization (p35–p53, 19 screens) — subqueries, set operators, group functions, window functions, Top N, hierarchical queries, PIVOT/UNPIVOT, regular expressions, Oracle vs SQL Server, exam traps",
+     "Parts 4–5 review and 12 high-score trap patterns (p54–p62, 9 screens) · 60 must-knows (p63–p72) · 100 mock questions (p73–p82) · 100 rationales (p83–p87) · Appendices A–G (p88–p97) · final review (p98–p99)",
+     "Web reader — korenart.kr/read/sqld-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 414 ページ (100 画面) — 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
+     "PART 1 データモデリングの理解（p5〜p18, 14画面）— エンティティ·属性·関係·関係表記(IE·Barker)·識別子·ERD·NULL 属性·正規化 ①·②·関係と結合·モデルと性能",
+     "PART 2 SQL 基本（p19〜p34, 16画面）— 関係型データベース·SELECT·WHERE·関数·GROUP BY と HAVING·ORDER BY·結合·標準結合·管理構文(DML·TCL·DDL·DCL)",
+     "PART 3 SQL 活用（p35〜p53, 19画面）— サブクエリ·集合演算子·グループ関数·ウィンドウ関数·Top N·階層クエリ·PIVOT/UNPIVOT·正規表現·Oracle vs SQL Server·実戦の罠",
+     "PART 4〜5 実戦整理·高得点 12 大罠パターン（p54〜p62, 9画面）· 直前核心 60 選(p63〜p72) · 実戦模擬 100 問(p73〜p82) · 詳細解説 100(p83〜p87) · 付録 A〜G(p88〜p97) · 最終点検·整理(p98〜p99)",
+     "ウェブリーダー — korenart.kr/read/sqld-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 414 頁 (100 畫面) — 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 重點卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳細解析 100(A01~A100) · 附錄 A~G",
+     "PART 1 資料建模的理解（p5~p18, 14 畫面）— 實體·屬性·關係·關係標記(IE·Barker)·識別子·ERD·NULL 屬性·正規化 ①·②·關係與結合·模型與效能",
+     "PART 2 SQL 基本（p19~p34, 16 畫面）— 關聯式資料庫·SELECT·WHERE·函數·GROUP BY 與 HAVING·ORDER BY·結合·標準結合·管理語法(DML·TCL·DDL·DCL)",
+     "PART 3 SQL 活用（p35~p53, 19 畫面）— 子查詢·集合運算子·群組函數·視窗函數·Top N·階層查詢·PIVOT/UNPIVOT·正規表現式·Oracle vs SQL Server·實戰陷阱",
+     "PART 4~5 實戰整理·高分 12 大陷阱模式（p54~p62, 9 畫面）· 考前核心 60 選(p63~p72) · 實戰模擬 100 題(p73~p82) · 詳細解析 100(p83~p87) · 附錄 A~G(p88~p97) · 最終點檢·整理(p98~p99)",
+     "網頁閱讀器 — korenart.kr/read/sqld-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 414,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 414쪽)",
+    "en": "Web reader, 100 screens (approx. 414 pages)",
+    "jp": "ウェブリーダー100画面（約414ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 414 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "SQLD",
+     "SQL 개발자",
+     "SQLD 필기",
+     "한국데이터산업진흥원",
+     "데이터자격검정",
+     "데이터 모델링",
+     "SQL 기본 및 활용",
+     "윈도우 함수",
+     "계층형 질의"
+    ],
+    "en": [
+     "SQLD",
+     "SQL Developer Korea",
+     "SQLD exam",
+     "Kdata SQLD",
+     "data modeling",
+     "SQL basics",
+     "SQL utilization",
+     "window functions"
+    ],
+    "jp": [
+     "SQLD",
+     "SQL 開発者",
+     "韓国 SQLD",
+     "データモデリング",
+     "SQL 基本",
+     "SQL 活用",
+     "ウィンドウ関数"
+    ],
+    "cn": [
+     "SQLD",
+     "SQL 開發者",
+     "韓國 SQLD",
+     "資料建模",
+     "SQL 基本",
+     "SQL 活用",
+     "視窗函數"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "SQLD 필기 50문항(제1과목 10문항＋제2과목 40문항)의 전 범위를 100화면에 담고, 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 고득점 12대 함정 패턴 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "The full SQLD written syllabus in 100 screens: 304 figures, 72 tables, 99 saved checklists (506 items), 73 calculation cards, 32 comparison cards, 100 key cards, 12 trap patterns, 60 must-knows (C01–C60), 100 mock questions with 100 rationales, and Appendices A–G.",
+    "jp": "SQLD 筆記 50 問（第1科目 10 問＋第2科目 40 問）の全範囲を 100 画面に。図表 304 点、表 72 点、保存チェックリスト 99 個(506 項目)、計算カード 73 枚、比較カード 32 枚、要点カード 100 枚、高得点 12 大罠パターン、直前核心 60 選(C01〜C60)、実戦模擬 100 問·詳細解説 100、付録 A〜G で整理しました。",
+    "cn": "將 SQLD 筆試 50 題（第1科目 10 題＋第2科目 40 題）的全部範圍收錄於 100 畫面：圖表 304 張、表 72 個、儲存型檢核表 99 個(506 項)、計算卡 73 張、比較卡 32 張、重點卡 100 張、高分 12 大陷阱模式、考前核心 60 選(C01~C60)、實戰模擬 100 題·詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 SQLD(SQL 개발자)를 준비하며 데이터 모델링·SQL 기본·SQL 활용·관리 구문과 고득점 12대 함정 패턴, 직전 핵심 60선·실전 모의 100문항을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 SQLD exam who want data modeling, SQL basics and utilization, administration statements, 12 trap patterns, 60 must-knows and 100 mock questions in one volume.",
+    "jp": "2027 年 SQLD（SQL 開発者）に向けて、データモデリング·SQL 基本·SQL 活用·管理構文と高得点 12 大罠パターン、直前核心 60 選·実戦模擬 100 問を一冊で整理したい受験生。",
+    "cn": "準備 2027 年 SQLD（SQL 開發者），想把資料建模·SQL 基本·SQL 活用·管理語法與高分 12 大陷阱模式、考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "SQLD 2027",
+     "약 414쪽 (100화면)",
+     "도표 304개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "SQLD 2027",
+     "Approx. 414 pages (100 screens)",
+     "304 figures",
+     "60 must-knows",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "SQLD 2027",
+     "約 414 ページ (100 画面)",
+     "図表 304 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "SQLD 2027",
+     "約 414 頁 (100 畫面)",
+     "圖表 304 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 SQLD(SQL 개발자) 100화면 완전정복 정식 교재 | 100화면 · 도표 304개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 SQLD (SQL Developer) 100-Screen Complete Textbook (Korean edition) | 304 figures · 60 must-knows · 100 mock questions",
+    "jp": "2027 SQLD（SQL 開発者）100画面 完全制覇 正規教材（韓国語版）| 図表 304 点 · 直前核心 60 選 · 実戦模擬 100 問",
+    "cn": "2027 SQLD（SQL 開發者）100 畫面 完全征服 正規教材（韓文版）| 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "약 414쪽 (100화면) · 2027 SQLD(SQL 개발자) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터 모델링의 이해 10문항 20점＋제2과목 SQL 기본 및 활용 40문항 80점 · 총점 60점 이상·과목별 40% 이상 · 데이터 모델링(엔터티·속성·관계·식별자·ERD·NULL·정규화·반정규화·트랜잭션) · SQL 기본(SELECT·WHERE·함수·GROUP BY·HAVING·ORDER BY·조인·DML·TCL·DDL·DCL) · SQL 활용(서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server) · 고득점 12대 함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 부록 A~G · ₩4,900.",
+    "en": "Approx. 414 pages (100 screens) · SQLD (SQL Developer) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Modeling 10 questions (20 points) + Subject 2 SQL Basics & Utilization 40 questions (80 points) · total 60+ and at least 40% in each subject · data modeling · SQL basics · SQL utilization · window functions · hierarchical queries · 12 trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · Appendices A–G · ₩4,900.",
+    "jp": "約 414 ページ (100 画面) · SQLD（SQL 開発者）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 40 問 80 点 · 合計 60 点以上·科目別 40% 以上 · データモデリング·SQL 基本·SQL 活用·ウィンドウ関数·階層クエリ · 高得点 12 大罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 付録 A〜G · ₩4,900.",
+    "cn": "約 414 頁 (100 畫面) · SQLD（SQL 開發者）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模·SQL 基本·SQL 活用·視窗函數·階層查詢 · 高分 12 大陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/sqld-kr-ko-card.webp",
+    "big_kr": "assets/covers/sqld-kr-ko.webp",
+    "en": "assets/covers/sqld-kr-ko-card.webp",
+    "big_en": "assets/covers/sqld-kr-ko.webp",
+    "jp": "assets/covers/sqld-kr-ko-card.webp",
+    "big_jp": "assets/covers/sqld-kr-ko.webp",
+    "cn": "assets/covers/sqld-kr-ko-card.webp",
+    "big_cn": "assets/covers/sqld-kr-ko.webp"
    },
    "previews": {
     "kr": [],
