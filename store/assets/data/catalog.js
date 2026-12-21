@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 283종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 284종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 283종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 284종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 283종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 284종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "283 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "284 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 283 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 284 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (283 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (284 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全283点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全284点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体283点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体284点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体283点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体284点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 283 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 284 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 283 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 284 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 283 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 284 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -28774,6 +28774,217 @@ window.STORE = {
     "big_jp": "assets/covers/nursing-rn-kr-ko.webp",
     "cn": "assets/covers/nursing-rn-kr-ko-card.webp",
     "big_cn": "assets/covers/nursing-rn-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "social-worker-kr",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "ko"
+   ],
+   "title": {
+    "kr": "2027 사회복지사 1급 8과목 완전정복 정식 교재 — 인간행동과 사회환경·조사론·실천론·실천기술론·지역사회·정책론·행정론·법제론",
+    "en": "2027 Korean Social Worker Level 1 — Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国・社会福祉士1級 完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國社會福利士1級 完全征服 正規教材（韓文版）"
+   },
+   "sub": {
+    "kr": "약 328쪽 (100화면) · 2027 사회복지사 1급 100화면 정식 교재 · 3교시 8영역 200문항(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) · 고난도 사례형 12유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)＋상세 해설 100(A01~A100) · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 16개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 100링크 · 부록 A~G",
+    "en": "Approx. 328 pages (100 screens) · 2027 Korean Social Worker Level 1 textbook (Korean edition) · 3 sessions, 8 subjects, 200 questions (Human Behavior & the Social Environment · Social Welfare Research · Social Work Practice · Practice Skills · Community Welfare · Social Welfare Policy · Social Welfare Administration · Social Welfare Law) · 12 high-difficulty case types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 16 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · Appendices A–G",
+    "jp": "約 328 ページ (100 画面) · 2027 韓国・社会福祉士1級 100画面正規教材 · 3時限8領域200問（人間行動と社会環境・社会福祉調査論・社会福祉実践論・実践技術論・地域社会福祉論・社会福祉政策論・社会福祉行政論・社会福祉法制論）· 高難度事例型12類型 · 直前核心60選（C01–C60）· 実戦模擬100問＋詳細解説100 · 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 計算カード16枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 付録A〜G",
+    "cn": "約 328 頁 (100 畫面) · 2027 韓國社會福利士1級 100畫面正規教材 · 3節次8領域200題（人類行為與社會環境·社會福利調查論·社會福利實踐論·實踐技術論·地域社會福利論·社會福利政策論·社會福利行政論·社會福利法制論）· 高難度案例型12類型 · 考前核心60選（C01–C60）· 實戰模擬100題＋詳細解析100 · 圖解303張 · 表72個 · 儲存型檢核表99盒(506項) · 計算卡16張 · 比較卡30張 · 要點卡100張 · 完整目錄100連結 · 附錄A~G"
+   },
+   "hook": {
+    "kr": "2027년도 제25회 사회복지사 1급 국가시험은 1월 16일(토), 3교시 8영역 200문항(객관식 5지선다)으로 치르며 매 과목(교시) 40% 이상과 총점 60%(120점) 이상을 모두 넘어야 합격 — 도표 303개와 직전 핵심 60선, 실전 모의 100문항·상세 해설 100으로 100화면에 정리한 정식 교재.",
+    "en": "Korea's 25th Social Worker Level 1 National Exam (16 January 2027) has 200 questions across 8 subjects in 3 sessions (five-choice); you must score at least 40% in every session and 60% overall (120) — a 100-screen textbook with 303 figures, 60 must-knows and 100 practice questions with 100 explanations.",
+    "jp": "2027年 第25回 社会福祉士1級国家試験は1月16日、3時限8領域200問（五肢択一）で実施。各時限40%以上と総点60%（120点）以上の両方を満たす必要があり、図解303点・直前核心60選・実戦模擬100問＋詳細解説100を100画面に整理した正規教材。",
+    "cn": "2027 年第 25 屆社會福利士 1 級國家考試於 1 月 16 日舉行，3 節次 8 領域 200 題（五選一），須每節次 40% 以上且總分 60%（120 分）以上 — 以圖解 303 張、考前核心 60 選、實戰模擬 100 題＋詳解 100 整理成 100 畫面的正規教材。"
+   },
+   "inside": {
+    "kr": [
+     "정식 교재급 웹 리더 약 328쪽 (100화면) — 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 16개 · 비교 카드 30개 · 핵심 카드 100장 · 전체 목차 100링크 · 고난도 사례형 12유형 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항(Q01~Q100)·상세 해설 100(A01~A100) · 부록 A~G",
+     "PART 1 인간행동과 사회환경(p5~p12, 8화면) — 총론·발달의 기초·정신역동(프로이트·에릭슨·아들러·융)·행동주의·사회학습·인지발달·인본주의·성격이론·생태체계·방어기제·사회체계와 생애주기",
+     "PART 2 사회복지조사론(p13~p20) · PART 3 사회복지실천론(p21~p27) · PART 4 사회복지실천기술론(p28~p34) · PART 5 지역사회복지론(p35~p40) · PART 6 사회복지정책론(p41~p47) · PART 7 사회복지행정론(p48~p53) · PART 8 사회복지법제론(p54~p62)",
+     "PART 9 고난도 사례형 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, Q01~Q50 5지선다＋Q51~Q100 4지선다) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p99) · 최종 정리(p99)",
+     "웹 리더 — korenart.kr/read/social-worker-kr · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 328 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (506 items) · 16 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 12 high-difficulty case types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
+     "Part 1 Human Behavior & the Social Environment (p5–p12, 8 screens) — introduction · developmental foundations · psychodynamics (Freud · Erikson · Adler · Jung) · behaviorism · social learning · cognitive development · humanism · personality theories · ecological systems · defense mechanisms · social systems and the life cycle",
+     "Part 2 Social Welfare Research (p13–p20) · Part 3 Social Work Practice (p21–p27) · Part 4 Practice Skills (p28–p34) · Part 5 Community Welfare (p35–p40) · Part 6 Social Welfare Policy (p41–p47) · Part 7 Social Welfare Administration (p48–p53) · Part 8 Social Welfare Law (p54–p62)",
+     "Part 9 12 high-difficulty case types (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100 practice questions (p79–p88, Q01–Q50 five-choice + Q51–Q100 four-choice) · Part 12 100 explanations (p89–p93, A01–A100) · Appendices A–G (p94–p99) · final review (p99)",
+     "Web reader — korenart.kr/read/social-worker-kr · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 328 ページ (100 画面) — 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 計算カード16枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 高難度事例型12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)・詳細解説100(A01〜A100) · 付録A〜G",
+     "PART 1 人間行動と社会環境(p5〜p12, 8画面) — 総論·発達の基礎·精神力学(フロイト·エリクソン·アドラー·ユング)·行動主義·社会学習·認知発達·人間性心理学·性格理論·生態体系·防衛機制·社会体系とライフサイクル",
+     "PART 2 社会福祉調査論(p13〜p20) · PART 3 社会福祉実践論(p21〜p27) · PART 4 実践技術論(p28〜p34) · PART 5 地域社会福祉論(p35〜p40) · PART 6 社会福祉政策論(p41〜p47) · PART 7 社会福祉行政論(p48〜p53) · PART 8 社会福祉法制論(p54〜p62)",
+     "PART 9 高難度事例型12類型(p63〜p68) · PART 10 直前核心60選(C01〜C60, p69〜p78) · PART 11 実戦模擬100問(p79〜p88, 五肢択一50＋四択50) · PART 12 詳細解説(p89〜p93, A01〜A100) · 付録A〜G(p94〜p99) · 最終整理(p99)",
+     "ウェブリーダー — korenart.kr/read/social-worker-kr · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 328 頁 (100 畫面) — 圖解303張 · 表72個 · 儲存型檢核表99盒(506項) · 計算卡16張 · 比較卡30張 · 要點卡100張 · 完整目錄100連結 · 高難度案例型12類型 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)·詳細解析100(A01~A100) · 附錄A~G",
+     "PART 1 人類行為與社會環境(p5~p12, 8畫面) — 總論·發展基礎·精神動力(佛洛伊德·艾瑞克森·阿德勒·榮格)·行為主義·社會學習·認知發展·人本主義·人格理論·生態體系·防衛機制·社會體系與生命週期",
+     "PART 2 社會福利調查論(p13~p20) · PART 3 社會福利實踐論(p21~p27) · PART 4 實踐技術論(p28~p34) · PART 5 地域社會福利論(p35~p40) · PART 6 社會福利政策論(p41~p47) · PART 7 社會福利行政論(p48~p53) · PART 8 社會福利法制論(p54~p62)",
+     "PART 9 高難度案例型12類型(p63~p68) · PART 10 考前核心60選(C01~C60, p69~p78) · PART 11 實戰模擬100題(p79~p88, 五選一50＋四選一50) · PART 12 詳細解析(p89~p93, A01~A100) · 附錄A~G(p94~p99) · 最終整理(p99)",
+     "網頁閱讀器 — korenart.kr/read/social-worker-kr · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
+    ]
+   },
+   "price": {
+    "kr": "₩4,900",
+    "en": "₩4,900",
+    "jp": "₩4,900",
+    "cn": "₩4,900"
+   },
+   "price_note": {
+    "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 328,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 328쪽)",
+    "en": "Web reader, 100 screens (approx. 328 pages)",
+    "jp": "ウェブリーダー100画面（約328ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 328 頁）"
+   },
+   "list_price": {
+    "kr": "₩19,000",
+    "en": "₩19,000",
+    "jp": "₩19,000",
+    "cn": "₩19,000"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "사회복지사 1급",
+     "사회복지사 1급 시험",
+     "사회복지사 국가시험",
+     "제25회 사회복지사 1급",
+     "사회복지사 1급 2027"
+    ],
+    "en": [
+     "Korean social worker exam",
+     "Social Worker Level 1 Korea",
+     "Korean social welfare certification"
+    ],
+    "jp": [
+     "韓国 社会福祉士1級",
+     "社会福祉士1級",
+     "社会福祉士"
+    ],
+    "cn": [
+     "韓國 社會福利士1級",
+     "社會福利士1級",
+     "社會福利士"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "2027년도 제25회 사회복지사 1급 국가시험 3교시 8영역 200문항을 100화면에 담고, 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 16개 · 비교 카드 30개 · 핵심 카드 100장 · 고난도 사례형 12유형 · 직전 핵심 60선 · 실전 모의 100문항·상세 해설 100 · 부록 A~G로 정리했습니다.",
+    "en": "All 8 subjects and 200 questions of the 2027 (25th) Korean Social Worker Level 1 National Exam in 100 screens: 303 figures, 72 tables, 99 saved checklists (506 items), 16 calculation cards, 30 comparison cards, 100 key cards, 12 high-difficulty case types, 60 must-knows, 100 practice questions with 100 explanations and Appendices A–G.",
+    "jp": "2027年 第25回 社会福祉士1級国家試験の8領域200問を100画面に。図解303点、表72個、保存チェックリスト99個（506項目）、計算カード16枚、比較カード30枚、要点カード100枚、高難度事例型12類型、直前核心60選、実戦模擬100問、詳細解説100、付録A〜Gで整理しました。",
+    "cn": "將 2027 年第 25 屆社會福利士 1 級國家考試 8 領域 200 題收錄於 100 畫面：圖解 303 張、表 72 個、儲存型檢核表 99 盒（506 項）、計算卡 16 張、比較卡 30 張、要點卡 100 張、高難度案例型 12 類型、考前核心 60 選、實戰模擬 100 題、詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년도 제25회 사회복지사 1급 국가시험을 준비하며 8영역 이론과 고난도 사례형 판독을 한 권으로 정리하고, 교시별 40% 과락 방어와 실전 모의 100문항·해설 100으로 마무리 점검을 하려는 사회복지사 수험생.",
+    "en": "Social work candidates preparing for the 2027 (25th) Korean Social Worker Level 1 National Exam who want all 8 subjects and high-difficulty cases in one volume, finished with 100 practice questions and 100 explanations.",
+    "jp": "2027年度（第25回）韓国・社会福祉士1級国家試験に向けて8領域の理論と高難度事例の判読を一冊で整理し、実戦模擬100問・詳細解説100で総仕上げをしたい受験生。",
+    "cn": "準備 2027 年（第 25 屆）韓國社會福利士 1 級國家考試、想以一冊整理 8 領域理論與高難度案例，並以 100 題實戰與 100 題詳解總複習的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "사회복지사 1급 2027",
+     "약 328쪽 (100화면)",
+     "도표 303개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Korean social worker exam 2027",
+     "Approx. 328 pages (100 screens)",
+     "303 SVG figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "社会福祉士1級 2027",
+     "約 328 ページ (100 画面)",
+     "図解 303 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "社會福利士1級 2027",
+     "約 328 頁 (100 畫面)",
+     "圖解 303 張",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 사회복지사 1급 8과목 완전정복 정식 교재 | 100화면 · 도표 303개 · 직전 핵심 60선 · 실전 모의 100문항",
+    "en": "2027 Korean Social Worker Level 1 — Complete Mastery Textbook (Korean edition)",
+    "jp": "2027 韓国・社会福祉士1級 完全征服 正規教材（韓国語版）",
+    "cn": "2027 韓國社會福利士1級 完全征服 正規教材（韓文版）"
+   },
+   "seoDesc": {
+    "kr": "약 328쪽 (100화면) · 3교시 8영역 200문항 · 고난도 사례형 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
+    "en": "Approx. 328 pages (100 screens) · 3 sessions, 8 subjects, 200 questions · 12 high-difficulty case types · 60 must-knows · 100 practice questions with 100 explanations · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
+    "jp": "約 328 ページ (100 画面) · 3時限8領域200問 · 高難度事例型12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
+    "cn": "約 328 頁 (100 畫面) · 3 節次 8 領域 200 題 · 高難度案例型 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
+   },
+   "cover": {
+    "kr": "assets/covers/social-worker-kr-ko-card.webp",
+    "big_kr": "assets/covers/social-worker-kr-ko.webp",
+    "en": "assets/covers/social-worker-kr-ko-card.webp",
+    "big_en": "assets/covers/social-worker-kr-ko.webp",
+    "jp": "assets/covers/social-worker-kr-ko-card.webp",
+    "big_jp": "assets/covers/social-worker-kr-ko.webp",
+    "cn": "assets/covers/social-worker-kr-ko-card.webp",
+    "big_cn": "assets/covers/social-worker-kr-ko.webp"
    },
    "previews": {
     "kr": [],
