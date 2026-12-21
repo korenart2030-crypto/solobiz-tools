@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 309종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 313종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -65,7 +65,7 @@ window.STORE = {
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 309종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 313종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 309종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 313종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "309 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "313 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -150,7 +150,7 @@ window.STORE = {
    "free_paid_title": "After this sample — the paid editions",
    "free_zero": "$0",
    "top_title": "🔥 Top Sellers · Launch Prices",
-   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 309 products in all.",
+   "top_lede": "The five most-requested titles, one line each — tap a row to open it. All 180 paid titles are at launch prices from US$2.99 — up to 60% off the list price. Same checkout you already use. 313 products in all.",
    "top_cta": "See the launch deals",
    "launch_badge": "🔥 Launch price",
    "launch_was": "List",
@@ -158,7 +158,7 @@ window.STORE = {
    "sample_note": "The first 15 seconds of the real studio recording — check the voice and pronunciation before you buy.",
    "sample_all": "All samples",
    "launch_section_note": "Limited launch period · final amount shown at checkout",
-   "storewide_note": "🔥 All 180 paid titles (309 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
+   "storewide_note": "🔥 All 180 paid titles (313 in all) at launch prices — US$2.99 to US$4.99 · limited period, final amount shown at checkout",
    "buy_on_whop": "Get it with the Whop annual pass",
    "buy_note_whop": "Annual all-access · USD · includes this title",
    "view_now": "Open on the web (no unzip)",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全309点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全313点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -235,7 +235,7 @@ window.STORE = {
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体309点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体313点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体309点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体313点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 309 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 313 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -320,7 +320,7 @@ window.STORE = {
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 309 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 313 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 309 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 313 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -34723,6 +34723,863 @@ window.STORE = {
     "big_jp": "assets/covers/driver-license-kr-ko.webp",
     "cn": "assets/covers/driver-license-kr-ko-card.webp",
     "big_cn": "assets/covers/driver-license-kr-ko.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "aws-clf-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 AWS Certified Cloud Practitioner (CLF-C02) 완전 정복 100화면 정식 교재 (영어판) — 클라우드 개념·보안과 컴플라이언스·클라우드 기술과 서비스·청구와 지원 · 12 시나리오 패턴 · 필수 60선 · 실전 100문항＋해설 100 · 부록 A–H",
+    "en": "2027 AWS Certified Cloud Practitioner (CLF-C02) Complete Mastery 100-Screen Textbook (Cloud Concepts · Security & Compliance · Cloud Technology & Services · Billing, Pricing & Support · 12 Scenario Patterns · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–H)",
+    "jp": "2027 米国 AWS Certified Cloud Practitioner (CLF-C02) 完全攻略 100画面正統教材（英語版）— クラウド概念・セキュリティとコンプライアンス・クラウド技術とサービス・請求とサポート・頻出シナリオ12・重要事項60・実戦100問＋解説100・付録A〜H",
+    "cn": "2027 美國 AWS Certified Cloud Practitioner (CLF-C02) 100 畫面完全攻略 正統教材（英文版）— 雲端概念·安全與合規·雲端技術與服務·計費與支援·12 大情境題型·必備重點 60·實戰 100 題＋詳解 100·附錄 A–H"
+   },
+   "sub": {
+    "kr": "Approx. 444 pages (100 screens) · 2027 AWS Certified Cloud Practitioner (CLF-C02) 100-screen textbook · 65 questions · 90 minutes · pass 700 on the 1,000-point scale · USD 100 · valid 3 years · Cloud Concepts 24% · Security and Compliance 30% · Cloud Technology and Services 34% · Billing, Pricing and Support 12% · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · Appendices A–H",
+    "en": "Approx. 444 pages (100 screens) · 2027 AWS Certified Cloud Practitioner (CLF-C02) 100-screen textbook · 65 questions · 90 minutes · pass 700 on the 1,000-point scale · USD 100 · valid 3 years · Cloud Concepts 24% · Security and Compliance 30% · Cloud Technology and Services 34% · Billing, Pricing and Support 12% · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · Appendices A–H",
+    "jp": "約444ページ (100画面) · AWS Certified Cloud Practitioner (CLF-C02) · 65問・90分・1000点満点中700点合格・受験料USD 100・有効3年 · Cloud Concepts 24% · Security and Compliance 30% · Cloud Technology and Services 34% · Billing, Pricing and Support 12% · 頻出シナリオ12パターン · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 図解350点 · 保存チェックリスト101ボックス（601項目） · 表81点 · 計算カード45点 · 比較カード25点 · 要点カード100枚 · 付録A〜H",
+    "cn": "約 444 頁 (100 畫面) · AWS Certified Cloud Practitioner (CLF-C02) · 65 題·90 分鐘·滿分 1,000 分中 700 分及格·報名費 USD 100·有效 3 年 · Cloud Concepts 24% · Security and Compliance 30% · Cloud Technology and Services 34% · Billing, Pricing and Support 12% · 12 大高頻題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 附錄 A~H"
+   },
+   "hook": {
+    "kr": "CLF-C02는 암기가 아니라 폭(breadth) 시험입니다 — 4개 도메인 100화면 교재, 12개 시나리오 패턴, 필수 60선(C01–C60), 해설 포함 실전 100문항.",
+    "en": "CLF-C02 is not a trivia test — it is a breadth test. 100 screens for the four domains, 12 scenario patterns, 60 must-knows (C01–C60) and 100 practice questions with full rationales.",
+    "jp": "CLF-C02は暗記ではなく「広さ」の試験 — 4ドメイン100画面、頻出シナリオ12、重要事項60（C01–C60）、詳細解説付き実戦100問。",
+    "cn": "CLF-C02 不是死記硬背，而是廣度考試 — 4 大領域 100 畫面、12 大情境題型、必備重點 60（C01–C60）與含詳解的 100 題實戰。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 444 pages (100 screens) — 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
+     "PART 1 Domain 1 Cloud Concepts (24%) · PART 2 Domain 2 Security and Compliance (30%) · PART 3 Domain 3 Cloud Technology and Services (34%) · PART 4 Domain 4 Billing, Pricing and Support (12%) — Regions & AZs, Well-Architected 6 pillars, Shared Responsibility, IAM, Organizations, KMS, S3 security, WAF & Shield, EC2, Lambda, S3 storage classes, RDS & Aurora, DynamoDB, VPC, Route 53, CloudFront, SQS & SNS, Bedrock, Cost Explorer, Support plans",
+     "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 AWS facts & numbers · 40 one-line service facts · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 80 key acronyms · AWS Service Selector 100)",
+     "Web reader — korenart.kr/read/aws-clf-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 444 pages (100 screens) — 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
+     "PART 1 Domain 1 Cloud Concepts (24%) · PART 2 Domain 2 Security and Compliance (30%) · PART 3 Domain 3 Cloud Technology and Services (34%) · PART 4 Domain 4 Billing, Pricing and Support (12%) — Regions & AZs, Well-Architected 6 pillars, Shared Responsibility, IAM, Organizations, KMS, S3 security, WAF & Shield, EC2, Lambda, S3 storage classes, RDS & Aurora, DynamoDB, VPC, Route 53, CloudFront, SQS & SNS, Bedrock, Cost Explorer, Support plans",
+     "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 AWS facts & numbers · 40 one-line service facts · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 80 key acronyms · AWS Service Selector 100)",
+     "Web reader — korenart.kr/read/aws-clf-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約444ページ (100画面) — 図解350点 · 保存チェックリスト101ボックス（601項目） · 表81点 · 計算カード45点 · 比較カード25点 · 要点カード100枚 · 頻出シナリオ12 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜H",
+     "PART 1 Domain 1 Cloud Concepts（24%）· PART 2 Domain 2 Security and Compliance（30%）· PART 3 Domain 3 Cloud Technology and Services（34%）· PART 4 Domain 4 Billing, Pricing and Support（12%）— リージョン・AZ・Well-Architected 6本柱・責任共有モデル・IAM・Organizations・KMS・S3セキュリティ・WAF＆Shield・EC2・Lambda・RDS・Aurora・DynamoDB・VPC・Route 53・CloudFront・SQS＆SNS・Bedrock・Cost Explorer・サポートプラン",
+     "PART 5 頻出シナリオ12 · PART 6 重要事項60（C01–C60） · PART 7 実戦模擬100問（Q01–Q100） · PART 8 詳細解説（A01–A100） · 付録A〜H（AWSの数値50・サービス一行事実40・比較カード25・試験の罠50・直前10分・16週間チェックリスト・略語80・AWS Service Selector 100）",
+     "ウェブリーダー — korenart.kr/read/aws-clf-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 444 頁 (100 畫面) — 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 12 大情境題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~H",
+     "PART 1 Domain 1 Cloud Concepts（24%）· PART 2 Domain 2 Security and Compliance（30%）· PART 3 Domain 3 Cloud Technology and Services（34%）· PART 4 Domain 4 Billing, Pricing and Support（12%）— 區域與可用區·Well-Architected 六大支柱·責任共用模型·IAM·Organizations·KMS·S3 安全·WAF 與 Shield·EC2·Lambda·RDS 與 Aurora·DynamoDB·VPC·Route 53·CloudFront·SQS 與 SNS·Bedrock·Cost Explorer·支援方案",
+     "PART 5 12 大情境題型 · PART 6 必備重點 60（C01–C60） · PART 7 實戰模擬 100 題（Q01–Q100） · PART 8 詳細解析（A01–A100） · 附錄 A~H（AWS 數字 50·服務一句話 40·比較卡 25·考試陷阱 50·考前 10 分鐘·16 週清單·縮寫 80·AWS Service Selector 100）",
+     "網頁閱讀器 — korenart.kr/read/aws-clf-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 444,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 444 pages)",
+    "en": "Web reader, 100 screens (approx. 444 pages)",
+    "jp": "ウェブリーダー100画面（約444ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 444 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "AWS CLF-C02",
+     "AWS Cloud Practitioner",
+     "CLF-C02 2027",
+     "AWS 자격증"
+    ],
+    "en": [
+     "AWS CLF-C02",
+     "AWS Certified Cloud Practitioner",
+     "CLF-C02 2027",
+     "AWS certification",
+     "cloud practitioner exam"
+    ],
+    "jp": [
+     "AWS CLF-C02",
+     "AWS Certified Cloud Practitioner",
+     "CLF-C02 2027"
+    ],
+    "cn": [
+     "AWS CLF-C02",
+     "AWS Certified Cloud Practitioner",
+     "CLF-C02 2027"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "100화면 정식 교재에 도표 350개 · 저장형 체크리스트 101박스(601항목) · 표 81개 · 계산 카드 45개 · 비교 카드 25개 · 핵심 카드 100개 · 12개 시나리오 패턴 · 직전 핵심 60선(C01–C60) · 실전 100문항＋해설 100 · 부록 A–H를 담았습니다.",
+    "en": "A 100-screen textbook: 350 SVG figures, 81 tables, 101 saved checklists (601 items), 45 calculation cards, 25 comparison cards, 100 key cards, 12 scenario patterns, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–H.",
+    "jp": "100画面の正規教材に図解350点・保存チェックリスト101ボックス（601項目）・表81点・計算カード45点・比較カード25点・要点カード100枚・シナリオパターン12・重要事項60（C01–C60）・実戦100問＋解説100・付録A〜Hを収録。",
+    "cn": "100 畫面正規教材：圖表 350 張、表格 81 個、儲存型檢核表 101 盒（601 項）、計算卡 45 張、比較卡 25 張、重點卡 100 張、12 大情境題型、必備重點 60（C01–C60）、實戰 100 題＋詳解 100、附錄 A~H。"
+   },
+   "who": {
+    "kr": "AWS Certified Cloud Practitioner(CLF-C02) 시험을 준비하며 4대 도메인을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the AWS Certified Cloud Practitioner (CLF-C02) exam who want all four domains organized screen by screen with 100 practice questions.",
+    "jp": "AWS Certified Cloud Practitioner（CLF-C02）試験に向けて4ドメインを体系的に整理したい受験生。",
+    "cn": "準備 AWS Certified Cloud Practitioner（CLF-C02）考試、想系統整理四大領域的考生。"
+   },
+   "offer": {
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "AWS CLF-C02 2027",
+     "약 444쪽 (100 화면)",
+     "도표 350개",
+     "실전 100문항＋해설 100",
+     "직전 핵심 60선",
+     "부록 A–H"
+    ],
+    "en": [
+     "AWS CLF-C02 2027",
+     "Approx. 444 pages (100 screens)",
+     "350 SVG figures",
+     "100 practice questions + 100 rationales",
+     "60 must-knows (C01–C60)",
+     "Appendices A–H"
+    ],
+    "jp": [
+     "AWS CLF-C02 2027",
+     "約 444 ページ (100 画面)",
+     "図解 350 点",
+     "実戦 100 問＋解説 100",
+     "重要事項 60（C01–C60）",
+     "付録 A〜H"
+    ],
+    "cn": [
+     "AWS CLF-C02 2027",
+     "約 444 頁 (100 畫面)",
+     "圖表 350 張",
+     "實戰 100 題＋詳解 100",
+     "必備重點 60（C01–C60）",
+     "附錄 A~H"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 AWS Certified Cloud Practitioner (CLF-C02) 완전 정복 100화면 정식 교재（영어판）| 도표 350개 · 직전 핵심 60선 · 실전 100문항",
+    "en": "2027 AWS Certified Cloud Practitioner (CLF-C02) Complete Mastery 100-Screen Textbook | 100 screens · 350 figures · 100 questions",
+    "jp": "2027 米国 AWS Certified Cloud Practitioner (CLF-C02) 完全攻略 正統教材（英語版）| 100画面 · 図解 350点 · 実戦100問",
+    "cn": "2027 美國 AWS Certified Cloud Practitioner (CLF-C02) 100 畫面完全攻略 正統教材（英文版）| 圖表 350 張 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "Approx. 444 pages (100 screens) · 100% US English edition · 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–H · US$4.99. KORENART PRESS.",
+    "en": "Approx. 444 pages (100 screens) · 100% US English edition · 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–H · US$4.99. KORENART PRESS.",
+    "jp": "約 444 ページ (100 画面) · 図解 350 点 · 保存チェックリスト 101 ボックス（601 項目） · 表 81 点 · 計算カード 45 点 · 比較カード 25 点 · 要点カード 100 枚 · 重要事項 60（C01–C60） · 実戦 100 問＋解説 100 · 付録 A〜H · US$4.99.",
+    "cn": "約 444 頁 (100 畫面) · 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/aws-clf-en-en-card.webp",
+    "big_kr": "assets/covers/aws-clf-en-en.webp",
+    "en": "assets/covers/aws-clf-en-en-card.webp",
+    "big_en": "assets/covers/aws-clf-en-en.webp",
+    "jp": "assets/covers/aws-clf-en-en-card.webp",
+    "big_jp": "assets/covers/aws-clf-en-en.webp",
+    "cn": "assets/covers/aws-clf-en-en-card.webp",
+    "big_cn": "assets/covers/aws-clf-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "finra-sie-en",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "en"
+   ],
+   "title": {
+    "kr": "2027 미국 FINRA SIE (Securities Industry Essentials) 완전 정복 100화면 정식 교재 (영어판) — 자본시장·상품과 위험·거래와 고객계좌와 금지행위·규제 체계 · 12 시나리오 패턴 · 필수 60선 · 실전 100문항＋해설 100 · 부록 A–H",
+    "en": "2027 FINRA SIE (Securities Industry Essentials) Complete Mastery 100-Screen Textbook (Capital Markets · Products & Risks · Trading, Customer Accounts & Prohibited Activities · Regulatory Framework · 12 Scenario Patterns · 60 Must-Knows (C01–C60) · 100 Practice Questions (Q01–Q100) · Detailed Rationales (A01–A100) · Appendices A–H)",
+    "jp": "2027 米国 FINRA SIE（Securities Industry Essentials）完全攻略 100画面正統教材（英語版）— 資本市場・商品とリスク・取引と顧客口座・禁止行為・規制の枠組み・頻出シナリオ12・重要事項60・実戦100問＋解説100・付録A〜H",
+    "cn": "2027 美國 FINRA SIE（Securities Industry Essentials）100 畫面完全攻略 正統教材（英文版）— 資本市場·產品與風險·交易與客戶帳戶及禁止行為·法規架構·12 大情境題型·必備重點 60·實戰 100 題＋詳解 100·附錄 A–H"
+   },
+   "sub": {
+    "kr": "Approx. 446 pages (100 screens) · 2027 FINRA SIE (Securities Industry Essentials) 100-screen textbook · 75 scored questions plus unscored pretest items · 105 minutes · pass 70 · $100 · age 18+ · valid 4 years · Knowledge of Capital Markets 16% · Understanding Products and Their Risks 44% · Trading, Customer Accounts and Prohibited Activities 31% · Regulatory Framework 9% · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · Appendices A–H",
+    "en": "Approx. 446 pages (100 screens) · 2027 FINRA SIE (Securities Industry Essentials) 100-screen textbook · 75 scored questions plus unscored pretest items · 105 minutes · pass 70 · $100 · age 18+ · valid 4 years · Knowledge of Capital Markets 16% · Understanding Products and Their Risks 44% · Trading, Customer Accounts and Prohibited Activities 31% · Regulatory Framework 9% · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · Appendices A–H",
+    "jp": "約446ページ (100画面) · FINRA SIE（Securities Industry Essentials）· 75問採点＋予備問題・105分・70点合格・受験料$100・18歳以上・有効4年 · Capital Markets 16% · Products and Risks 44% · Trading, Customer Accounts and Prohibited Activities 31% · Regulatory Framework 9% · 頻出シナリオ12パターン · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 図解356点 · 保存チェックリスト101ボックス（606項目） · 表82点 · 計算カード81点 · 比較カード25点 · 要点カード100枚 · 付録A〜H",
+    "cn": "約 446 頁 (100 畫面) · FINRA SIE（Securities Industry Essentials）· 75 題計分＋不計分前測題·105 分鐘·70 分及格·報名費 $100·18 歲以上·有效 4 年 · Capital Markets 16% · Products and Risks 44% · Trading, Customer Accounts and Prohibited Activities 31% · Regulatory Framework 9% · 12 大高頻題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 附錄 A~H"
+   },
+   "hook": {
+    "kr": "FINRA SIE는 상품 판매 시험이 아니라 기초(foundation) 시험입니다 — 4개 섹션 100화면 교재, 12개 시나리오 패턴, 필수 60선(C01–C60), 해설 포함 실전 100문항.",
+    "en": "The SIE is not a product-sales test — it is a foundation test. 100 screens for the four sections, 12 scenario patterns, 60 must-knows (C01–C60) and 100 practice questions with full rationales.",
+    "jp": "SIEは販売実務ではなく「基礎」の試験 — 4セクション100画面、頻出シナリオ12、重要事項60（C01–C60）、詳細解説付き実戦100問。",
+    "cn": "SIE 不是銷售考試，而是基礎測驗 — 4 大章節 100 畫面、12 大情境題型、必備重點 60（C01–C60）與含詳解的 100 題實戰。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 446 pages (100 screens) — 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
+     "PART 1 Section 1 Knowledge of Capital Markets (16%) · PART 2 Section 2 Understanding Products and Their Risks (44%) · PART 3 Section 3 Understanding Trading, Customer Accounts and Prohibited Activities (31%) · PART 4 Section 4 Overview of the Regulatory Framework (9%) — SEC, FINRA, MSRB, SIPC, FDIC, IPOs & underwriting, Reg D, Rule 144/144A, Fed and fiscal policy, yields & duration, mutual funds A/B/C, ETFs, annuities, options, margin Reg T, T+1, AML, Form U4",
+     "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 SIE numbers & limits · 40 one-line product & rule facts · 25 comparison cards · 50 exam traps · last 10 minutes · 12-week checklist · 80 key acronyms · Formula Vault 24 + Calculation Lab 20 + Numbers Wall 40 + Glossary 80)",
+     "Web reader — korenart.kr/read/finra-sie-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 446 pages (100 screens) — 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
+     "PART 1 Section 1 Knowledge of Capital Markets (16%) · PART 2 Section 2 Understanding Products and Their Risks (44%) · PART 3 Section 3 Understanding Trading, Customer Accounts and Prohibited Activities (31%) · PART 4 Section 4 Overview of the Regulatory Framework (9%) — SEC, FINRA, MSRB, SIPC, FDIC, IPOs & underwriting, Reg D, Rule 144/144A, Fed and fiscal policy, yields & duration, mutual funds A/B/C, ETFs, annuities, options, margin Reg T, T+1, AML, Form U4",
+     "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 SIE numbers & limits · 40 one-line product & rule facts · 25 comparison cards · 50 exam traps · last 10 minutes · 12-week checklist · 80 key acronyms · Formula Vault 24 + Calculation Lab 20 + Numbers Wall 40 + Glossary 80)",
+     "Web reader — korenart.kr/read/finra-sie-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約446ページ (100画面) — 図解356点 · 保存チェックリスト101ボックス（606項目） · 表82点 · 計算カード81点 · 比較カード25点 · 要点カード100枚 · 頻出シナリオ12 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜H",
+     "PART 1 Section 1 Knowledge of Capital Markets（16%）· PART 2 Products and Their Risks（44%）· PART 3 Trading, Customer Accounts and Prohibited Activities（31%）· PART 4 Regulatory Framework（9%）— SEC・FINRA・MSRB・SIPC・FDIC・IPO・引受・Reg D・Rule 144A・FRB・債券利回りとデュレーション・投資信託A/B/C・ETF・年金・オプション・信用取引・T+1・AML・Form U4",
+     "PART 5 頻出シナリオ12 · PART 6 重要事項60（C01–C60） · PART 7 実戦模擬100問（Q01–Q100） · PART 8 詳細解説（A01–A100） · 付録A〜H（SIE数値50・商品ルール一行40・比較カード25・試験の罠50・直前10分・12週間チェックリスト・略語80・Formula Vault 24＋計算ラボ20＋数値ウォール40＋用語80）",
+     "ウェブリーダー — korenart.kr/read/finra-sie-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 446 頁 (100 畫面) — 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 12 大情境題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~H",
+     "PART 1 Section 1 Knowledge of Capital Markets（16%）· PART 2 Products and Their Risks（44%）· PART 3 Trading, Customer Accounts and Prohibited Activities（31%）· PART 4 Regulatory Framework（9%）— SEC·FINRA·MSRB·SIPC·FDIC·IPO 與承銷·Reg D·Rule 144A·Fed·債券殖利率與存續期間·共同基金 A/B/C·ETF·年金·選擇權·融資 Reg T·T+1·AML·Form U4",
+     "PART 5 12 大情境題型 · PART 6 必備重點 60（C01–C60） · PART 7 實戰模擬 100 題（Q01–Q100） · PART 8 詳細解析（A01–A100） · 附錄 A~H（SIE 數字 50·商品規則一句話 40·比較卡 25·考試陷阱 50·考前 10 分鐘·12 週清單·縮寫 80·Formula Vault 24＋計算實驗 20＋數值牆 40＋詞彙 80）",
+     "網頁閱讀器 — korenart.kr/read/finra-sie-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "Launch price, limited period — final amount shown at checkout",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 446,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "Web reader, 100 screens (approx. 446 pages)",
+    "en": "Web reader, 100 screens (approx. 446 pages)",
+    "jp": "ウェブリーダー100画面（約446ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 446 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "FINRA SIE",
+     "증권산업기초",
+     "SIE 2027",
+     "미국 증권 자격증"
+    ],
+    "en": [
+     "FINRA SIE",
+     "Securities Industry Essentials",
+     "SIE 2027",
+     "FINRA exam",
+     "SIE textbook"
+    ],
+    "jp": [
+     "FINRA SIE",
+     "Securities Industry Essentials",
+     "SIE 2027"
+    ],
+    "cn": [
+     "FINRA SIE",
+     "Securities Industry Essentials",
+     "SIE 2027"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "100화면 정식 교재에 도표 356개 · 저장형 체크리스트 101박스(606항목) · 표 82개 · 계산 카드 81개 · 비교 카드 25개 · 핵심 카드 100개 · 12개 시나리오 패턴 · 직전 핵심 60선(C01–C60) · 실전 100문항＋해설 100 · 부록 A–H를 담았습니다.",
+    "en": "A 100-screen textbook: 356 SVG figures, 82 tables, 101 saved checklists (606 items), 81 calculation cards, 25 comparison cards, 100 key cards, 12 scenario patterns, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–H.",
+    "jp": "100画面の正規教材に図解356点・保存チェックリスト101ボックス（606項目）・表82点・計算カード81点・比較カード25点・要点カード100枚・シナリオパターン12・重要事項60（C01–C60）・実戦100問＋解説100・付録A〜Hを収録。",
+    "cn": "100 畫面正規教材：圖表 356 張、表格 82 個、儲存型檢核表 101 盒（606 項）、計算卡 81 張、比較卡 25 張、重點卡 100 張、12 大情境題型、必備重點 60（C01–C60）、實戰 100 題＋詳解 100、附錄 A~H。"
+   },
+   "who": {
+    "kr": "FINRA SIE 시험을 준비하며 4개 섹션을 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the FINRA SIE exam who want all four sections organized screen by screen with 100 practice questions.",
+    "jp": "FINRA SIE 試験に向けて4セクションを体系的に整理したい受験生。",
+    "cn": "準備 FINRA SIE 考試、想系統整理四大章節的考生。"
+   },
+   "offer": {
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "FINRA SIE 2027",
+     "약 446쪽 (100 화면)",
+     "도표 356개",
+     "실전 100문항＋해설 100",
+     "직전 핵심 60선",
+     "부록 A–H"
+    ],
+    "en": [
+     "FINRA SIE 2027",
+     "Approx. 446 pages (100 screens)",
+     "356 SVG figures",
+     "100 practice questions + 100 rationales",
+     "60 must-knows (C01–C60)",
+     "Appendices A–H"
+    ],
+    "jp": [
+     "FINRA SIE 2027",
+     "約 446 ページ (100 画面)",
+     "図解 356 点",
+     "実戦 100 問＋解説 100",
+     "重要事項 60（C01–C60）",
+     "付録 A〜H"
+    ],
+    "cn": [
+     "FINRA SIE 2027",
+     "約 446 頁 (100 畫面)",
+     "圖表 356 張",
+     "實戰 100 題＋詳解 100",
+     "必備重點 60（C01–C60）",
+     "附錄 A~H"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 미국 FINRA SIE (Securities Industry Essentials) 완전 정복 100화면 정식 교재（영어판）| 도표 356개 · 직전 핵심 60선 · 실전 100문항",
+    "en": "2027 FINRA SIE (Securities Industry Essentials) Complete Mastery 100-Screen Textbook | 100 screens · 356 figures · 100 questions",
+    "jp": "2027 米国 FINRA SIE (Securities Industry Essentials) 完全攻略 正統教材（英語版）| 100画面 · 図解 356点 · 実戦100問",
+    "cn": "2027 美國 FINRA SIE (Securities Industry Essentials) 100 畫面完全攻略 正統教材（英文版）| 圖表 356 張 · 實戰 100 題"
+   },
+   "seoDesc": {
+    "kr": "Approx. 446 pages (100 screens) · 100% US English edition · 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–H · US$4.99. KORENART PRESS.",
+    "en": "Approx. 446 pages (100 screens) · 100% US English edition · 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–H · US$4.99. KORENART PRESS.",
+    "jp": "約 446 ページ (100 画面) · 図解 356 点 · 保存チェックリスト 101 ボックス（606 項目） · 表 82 点 · 計算カード 81 点 · 比較カード 25 点 · 要点カード 100 枚 · 重要事項 60（C01–C60） · 実戦 100 問＋解説 100 · 付録 A〜H · US$4.99.",
+    "cn": "約 446 頁 (100 畫面) · 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/finra-sie-en-en-card.webp",
+    "big_kr": "assets/covers/finra-sie-en-en.webp",
+    "en": "assets/covers/finra-sie-en-en-card.webp",
+    "big_en": "assets/covers/finra-sie-en-en.webp",
+    "jp": "assets/covers/finra-sie-en-en-card.webp",
+    "big_jp": "assets/covers/finra-sie-en-en.webp",
+    "cn": "assets/covers/finra-sie-en-en-card.webp",
+    "big_cn": "assets/covers/finra-sie-en-en.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "eisei-jp",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "jp"
+   ],
+   "title": {
+    "kr": "2027 일본 第一種・第二種 衛生管理者 100화면 완전공략 정식 교재 (일본어판) — 관계법령(공통·유해)·노동위생(공통·유해)·노동생리 · 제1종 44문항 400점/제2종 30문항 300점 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 부록 A~G",
+    "en": "2027 Japan First-Class & Second-Class Health Supervisor (衛生管理者) 100-Screen Complete Textbook (Japanese edition) — Labor Regulations (Common & Hazardous) · Occupational Health (Common & Hazardous) · Labor Physiology · Class 1: 44 questions / 400 points, Class 2: 30 questions / 300 points · 60 Must-Knows · 100 Practice Questions + 100 Rationales · Appendices A–G",
+    "jp": "第一種・第二種 衛生管理者 100画面完全攻略 正統教材（関係法令（共通・有害）・労働衛生（共通・有害）・労働生理・第一種44問400点/第二種30問300点・直前核心60選・実戦模擬100問・詳細解説100・付録A〜G）",
+    "cn": "2027 日本 第一種・第二種 衛生管理者 100 畫面完全攻略 正統教材（日文版）— 関係法令（共通·有害）·労働衛生（共通·有害）·労働生理 · 第1種 44 題 400 分／第2種 30 題 300 分 · 必備核心 60 選 · 實戰模擬 100 題＋詳解 100 · 附錄 A~G"
+   },
+   "sub": {
+    "kr": "約 220 ページ (100 画面) · 第一種・第二種 衛生管理者 100画面完全攻略 正統教材 · 第一種 44問400点／第二種 30問300点・3時間・8,800円・合格 各範囲40%以上・合計60%以上 · 6Part構成 · 図解 367点 · 表 104点 · 保存チェックリスト 100箱（572項目）· 計算カード 245枚 · 比較カード 40枚 · 要点カード 100枚 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 付録 A〜G",
+    "en": "Approx. 220 pages (100 screens) · First-Class & Second-Class Health Supervisor (衛生管理者) 100-screen textbook · Class 1: 44 questions / 400 points, Class 2: 30 questions / 300 points · 3 hours · 8,800 yen · pass each section 40%+ and total 60%+ · 6 parts · 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+    "jp": "約 220 ページ (100 画面) · 第一種・第二種 衛生管理者 100画面完全攻略 正統教材 · 第一種 44問400点／第二種 30問300点・3時間・8,800円・合格 各範囲40%以上・合計60%以上 · 6Part構成 · 図解 367点 · 表 104点 · 保存チェックリスト 100箱（572項目）· 計算カード 245枚 · 比較カード 40枚 · 要点カード 100枚 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 付録 A〜G",
+    "cn": "約 220 頁 (100 畫面) · 第一種・第二種 衛生管理者 100 畫面完全攻略 正統教材 · 第1種 44 題 400 分／第2種 30 題 300 分·3 小時·8,800 日圓·各範圍 40% 以上且合計 60% 以上及格 · 6Part 構成 · 圖解 367 點 · 表 104 點 · 儲存型檢核表 100 盒（572 項）· 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳細解析 100(A01~A100) · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "衛生管理者는 암기가 아니라 숫자와 범위의 시험입니다 — 6Part 100화면 정식 교재, 직전 핵심 60선(C01~C60), 해설 포함 실전 100문항.",
+    "en": "The Health Supervisor exam is not memorization — it is a numbers-and-scope test. 100 screens across 6 parts, 60 must-knows (C01–C60) and 100 practice questions with full rationales.",
+    "jp": "衛生管理者試験は暗記ではなく「数字と範囲」の試験 — 6Part・100画面の正統教材、直前核心60選（C01〜C60）、詳細解説付き実戦100問。",
+    "cn": "衛生管理者考試不是死背，而是數字與範圍的測驗 — 6Part·100 畫面正統教材、考前核心 60 選（C01~C60）與含詳解的 100 題實戰。"
+   },
+   "inside": {
+    "kr": [
+     "Textbook-grade web reader, approx. 220 pages (100 screens) — 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 6 parts · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "PART 1 関係法令① 共通 (p5–p18) · PART 2 関係法令② 有害 (p19–p28) · PART 3 労働衛生① 共通 (p29–p40) · PART 4 労働衛生② 有害 (p41–p54) · PART 5 労働生理① (p55–p60) · PART 6 労働生理② (p61–p66) — 50/100/300/1,000人, 産業医, 事務所衛生基準, 有機則, 特化則, 粉じん則, 電離則, 酸欠則, WBGT, 照度, 換気量, 騒音, VDT, 血液, 循環, 呼吸, 代謝, 内分泌",
+     "PART 7 直前核心60選 (p67–p76, C01–C60) · PART 8 実戦模擬100問 (p77–p86, Q01–Q100, 五肢択一 ①〜⑤ 各20問) · PART 9 詳細解説 (p87–p91, A01–A100) · Appendices A–G (p92–p98: 重要数値・計算公式50 · 制度・化学物質パターン40 · 比較カード30 · ひっかけ罠50 · 直前10分 · 16週間チェックリスト · 衛生管理者用語60) · 総復習 (p99)",
+     "Web reader — korenart.kr/read/eisei-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 220 pages (100 screens) — 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 6 parts · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
+     "PART 1 Labor Regulations ① Common (p5–p18) · PART 2 Labor Regulations ② Hazardous (p19–p28) · PART 3 Occupational Health ① Common (p29–p40) · PART 4 Occupational Health ② Hazardous (p41–p54) · PART 5 Labor Physiology ① (p55–p60) · PART 6 Labor Physiology ② (p61–p66)",
+     "PART 7 60 Must-Knows (p67–p76, C01–C60) · PART 8 100 Practice Questions (p77–p86, Q01–Q100) · PART 9 Detailed Rationales (p87–p91, A01–A100) · Appendices A–G (p92–p98) · Final review (p99)",
+     "Web reader — korenart.kr/read/eisei-jp · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約220ページ (100画面) — 図解367点 · 表104点 · 保存チェックリスト100箱（572項目） · 計算カード245枚 · 比較カード40枚 · 要点カード100枚 · 直前核心60選（C01〜C60） · 実戦模擬100問（Q01〜Q100）＋詳細解説100（A01〜A100） · 付録A〜G",
+     "PART 1 関係法令①共通（p5〜p18）· PART 2 関係法令②有害（p19〜p28）· PART 3 労働衛生①共通（p29〜p40）· PART 4 労働衛生②有害（p41〜p54）· PART 5 労働生理①（p55〜p60）· PART 6 労働生理②（p61〜p66）— 選任基準50/100/300/1,000人・産業医・事務所衛生基準・作業環境測定・健康診断・有機則・特化則・粉じん則・電離則・酸欠則・WBGT・照度・換気量・騒音・VDT・血液・循環・呼吸・代謝・内分泌",
+     "PART 7 直前核心60選（p67〜p76・C01〜C60）· PART 8 実戦模擬100問（p77〜p86・Q01〜Q100・五肢択一①〜⑤各20問）· PART 9 詳細解説（p87〜p91・A01〜A100）· 付録A〜G（p92〜p98：重要数値・計算公式50・制度・化学物質パターン40・比較カード30・ひっかけ罠50・直前10分・16週間チェックリスト・衛生管理者用語60）· 総復習（p99）",
+     "ウェブリーダー — korenart.kr/read/eisei-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 220 頁 (100 畫面) — 圖解 367 點 · 表 104 點 · 儲存型檢核表 100 盒（572 項） · 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選（C01~C60） · 實戰模擬 100 題（Q01~Q100）＋詳細解析 100（A01~A100） · 附錄 A~G",
+     "PART 1 關係法令①共通（p5~p18）· PART 2 關係法令②有害（p19~p28）· PART 3 勞動衛生①共通（p29~p40）· PART 4 勞動衛生②有害（p41~p54）· PART 5 勞動生理①（p55~p60）· PART 6 勞動生理②（p61~p66）",
+     "PART 7 考前核心 60 選（p67~p76·C01~C60）· PART 8 實戰模擬 100 題（p77~p86·Q01~Q100）· PART 9 詳細解析（p87~p91·A01~A100）· 附錄 A~G（p92~p98）· 總復習（p99）",
+     "網頁閱讀器 — korenart.kr/read/eisei-jp · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+    ]
+   },
+   "price": {
+    "kr": "¥490",
+    "en": "¥490",
+    "jp": "¥490",
+    "cn": "¥490"
+   },
+   "price_note": {
+    "kr": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 220,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "웹 리더 100화면 (약 220쪽)",
+    "en": "Web reader, 100 screens (approx. 220 pages)",
+    "jp": "ウェブリーダー100画面（約220ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 220 頁）"
+   },
+   "list_price": {
+    "kr": "¥1,980",
+    "en": "¥1,980",
+    "jp": "¥1,980",
+    "cn": "¥1,980"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "衛生管理者",
+     "위생관리자",
+     "제1종 위생관리자",
+     "제2종 위생관리자",
+     "산업의학",
+     "노동위생",
+     "노동생리"
+    ],
+    "en": [
+     "Health Supervisor Japan",
+     "First-Class Health Supervisor",
+     "Second-Class Health Supervisor",
+     "衛生管理者",
+     "industrial health"
+    ],
+    "jp": [
+     "衛生管理者",
+     "第一種衛生管理者",
+     "第二種衛生管理者",
+     "衛生管理者試験",
+     "関係法令",
+     "労働衛生",
+     "労働生理",
+     "産業医",
+     "有機則",
+     "特化則"
+    ],
+    "cn": [
+     "衛生管理者",
+     "第一種衛生管理者",
+     "第二種衛生管理者",
+     "日本 衛生管理者 證照",
+     "労働衛生"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "6Part 100화면 정식 교재에 도해 367개 · 저장형 체크리스트 100박스(572항목) · 표 104개 · 계산 카드 245개 · 비교 카드 40개 · 핵심 카드 100개 · 직전 핵심 60선(C01~C60) · 실전 모의 100문항＋상세 해설 100 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook in 6 parts: 367 figures, 104 tables, 100 saved checklists (572 items), 245 calculation cards, 40 comparison cards, 100 key cards, 60 must-knows (C01–C60), 100 practice questions with 100 rationales and Appendices A–G.",
+    "jp": "6Part・100画面の正規教材に図解367点・表104点・保存チェックリスト100箱（572項目）・計算カード245枚・比較カード40枚・要点カード100枚・直前核心60選（C01〜C60）・実戦模擬100問＋詳細解説100・付録A〜Gを収録。",
+    "cn": "6Part·100 畫面正規教材：圖解 367 點、表 104 點、儲存型檢核表 100 盒（572 項）、計算卡 245 張、比較卡 40 張、核心卡 100 張、考前核心 60 選（C01~C60）、實戰模擬 100 題＋詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 일본 第一種・第二種 衛生管理者 시험을 준비하며 3편 6Part를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Japan First-Class & Second-Class Health Supervisor exam who want all three subjects organized in one 100-screen volume.",
+    "jp": "2027年の第一種・第二種 衛生管理者試験に向けて、関係法令・労働衛生・労働生理を100画面で一冊に整理したい受験生。",
+    "cn": "準備 2027 日本 第一種・第二種 衛生管理者 考試，想把關係法令·勞動衛生·勞動生理一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "衛生管理者 2027",
+     "약 220쪽 (100 화면)",
+     "도해 367개",
+     "직전 핵심 60선",
+     "실전 모의 100문항",
+     "부록 A~G"
+    ],
+    "en": [
+     "Health Supervisor 2027",
+     "Approx. 220 pages (100 screens)",
+     "367 figures",
+     "60 must-knows",
+     "100 practice questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "衛生管理者 2027",
+     "約 220 ページ (100 画面)",
+     "図解 367 点",
+     "直前核心 60 選",
+     "実戦模擬 100 問",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "衛生管理者 2027",
+     "約 220 頁 (100 畫面)",
+     "圖解 367 點",
+     "考前核心 60 選",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 일본 第一種・第二種 衛生管理者 100화면 완전공략 정식 교재（일본어판）| 도해 367개 · 직전 핵심 60선 · 실전 100문항",
+    "en": "2027 Japan First-Class & Second-Class Health Supervisor 100-Screen Complete Textbook (Japanese edition) | 367 figures · 60 must-knows · 100 questions",
+    "jp": "第一種・第二種 衛生管理者 100画面完全攻略 正統教材 | 100画面 · 図解 367点 · 実戦模擬100問",
+    "cn": "2027 日本 第一種・第二種 衛生管理者 100 畫面完全攻略 正統教材（日文版）| 圖解 367 點 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 220 ページ (100 画面) · 図解 367 点 · 保存チェックリスト 100 箱（572 項目） · 表 104 点 · 計算カード 245 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 直前核心 60 選（C01〜C60） · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G · ¥490.",
+    "en": "Approx. 220 pages (100 screens) · 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 60 must-knows (C01–C60) · 100 practice questions + 100 rationales · Appendices A–G · ¥490.",
+    "jp": "約 220 ページ (100 画面) · 図解 367 点 · 保存チェックリスト 100 箱（572 項目） · 表 104 点 · 計算カード 245 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 直前核心 60 選（C01〜C60） · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G · ¥490.",
+    "cn": "約 220 頁 (100 畫面) · 圖解 367 點 · 儲存型檢核表 100 盒（572 項） · 表 104 點 · 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選（C01~C60） · 實戰模擬 100 題＋詳細解析 100 · 附錄 A~G · ¥490."
+   },
+   "cover": {
+    "kr": "assets/covers/eisei-jp-ja-card.webp",
+    "big_kr": "assets/covers/eisei-jp-ja.webp",
+    "en": "assets/covers/eisei-jp-ja-card.webp",
+    "big_en": "assets/covers/eisei-jp-ja.webp",
+    "jp": "assets/covers/eisei-jp-ja-card.webp",
+    "big_jp": "assets/covers/eisei-jp-ja.webp",
+    "cn": "assets/covers/eisei-jp-ja-card.webp",
+    "big_cn": "assets/covers/eisei-jp-ja.webp"
+   },
+   "previews": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "catLabel": {
+    "kr": "신작 베스트",
+    "en": "New & Bestselling",
+    "jp": "新作ベスト",
+    "cn": "新品·暢銷"
+   },
+   "tabs": [
+    "cert"
+   ]
+  },
+  {
+   "id": "tw-life-ins-zh",
+   "cat": "new",
+   "kind": "book",
+   "langs": [
+    "cn"
+   ],
+   "title": {
+    "kr": "2027 대만 人身保險業務員(壽險證照) 100화면 완전공략 정식 교재 (번체중국어판) — 보험법규·보험실무·보험료 계산·실전 사례 12대 함정 · 고빈도 60선 · 실전 모의 100문항＋해설 100 · 부록 A~G",
+    "en": "2027 Taiwan Life Insurance Salesperson (人身保險業務員) 100-Screen Complete Textbook (Traditional Chinese edition) — Insurance Law · Insurance Practice · Premium Calculation · 12 Practical Traps · 60 Must-Knows · 100 Mock Questions + 100 Rationales · Appendices A–G",
+    "jp": "2027 台湾・人身保険業務員（壽險證照）100画面 完全攻略 正統教材（繁体字中国語版）— 保険法規・保険実務・保険料計算・実戦事例12大罠・考前高頻60選・実戦模擬100題・付録A〜G",
+    "cn": "2027 人身保險業務員（壽險證照）100 畫面完全攻略 正統教材（保險法規·保險實務·保費計算·實戰案例 12 大陷阱·考前高頻 60 選·實戰模擬 100 題與詳解·附錄 A~G）"
+   },
+   "sub": {
+    "kr": "約 420 頁 (100 畫面) · 2027 人身保險業務員（壽險證照）100 畫面完全攻略 正統教材（繁體中文版）· 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 筆試 NT$600＋共同科目 NT$300 · 保險法·業務員管理規則·洗錢防制法·個資法·金保法 · 壽險·年金·健康·傷害·保費計算·稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳細解析 100(A01–A100) · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 比較卡 35 張 · 核心卡 100 張 · 附錄 A~G",
+    "en": "Approx. 420 pages (100 screens) · 2027 Taiwan Life Insurance Salesperson 100-screen textbook (Traditional Chinese edition) · 保險法規 100 questions in 80 minutes + 保險實務 50 questions in 60 minutes · total 140+ with each subject ≥60 · written test NT$600 + common subject NT$300 · Insurance Act, salesperson rules, AML Act, privacy Act, FSC Act · life, annuity, health, accident insurance, premium calculation, tax · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) + 100 rationales (A01–A100) · 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · 35 comparison cards · 100 key cards · Appendices A–G",
+    "jp": "約 420 ページ (100 画面) · 2027 台湾・人身保険業務員（壽險證照）100画面 正統教材（繁体字中国語版）· 保険法規 100 題（80 分）＋保険実務 50 題（60 分）· 合計 140 点以上かつ各科目 60 点以上 · 筆記試験 NT$600＋共通科目 NT$300 · 保険法・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法 · 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 考前高頻 60 選(C01–C60) · 実戦模擬 100 題＋詳細解析 100 · 付録 A~G",
+    "cn": "約 420 頁 (100 畫面) · 2027 人身保險業務員（壽險證照）100 畫面完全攻略 正統教材（繁體中文版）· 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 筆試 NT$600＋共同科目 NT$300 · 保險法·業務員管理規則·洗錢防制法·個資法·金融消費者保護法 · 壽險·年金·健康·傷害·保費計算·稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳細解析 100(A01–A100) · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 比較卡 35 張 · 核心卡 100 張 · 附錄 A~G"
+   },
+   "hook": {
+    "kr": "人身保險業務員은 條文數字與期限의 시험입니다 — 兩篇 100 畫面 정식 교재, 考前高頻 60 選(C01–C60), 해설 포함 實戰模擬 100 題.",
+    "en": "The Taiwan Life Insurance Salesperson exam is a test of article numbers and deadlines — 100 screens across two parts, 60 must-knows (C01–C60) and 100 mock questions with rationales.",
+    "jp": "人身保険業務員は条文の数字と期限の試験 — 2篇100画面の正統教材、考前高頻60選（C01–C60）、詳細解説付き実戦模擬100題。",
+    "cn": "人身保險業務員考的是條文數字與期限 — 兩篇 100 畫面的正統教材、考前高頻 60 選(C01–C60)、含詳解的實戰模擬 100 題。"
+   },
+   "inside": {
+    "kr": [
+     "正規教材級網頁閱讀器 約 420 頁 (100 畫面) — 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 保險法規（p5~p18, 14 畫面）— 保險法總則·保險契約（第1–124條）·人壽/健康/傷害/年金保險（第125–135-4條）· 保險金信託（第138-2·16-1條）· 業務員管理規則（第3–19-1條）· 洗錢防制法·個人資料保護法·金融消費者保護法",
+     "第二篇 保險實務（p19~p64, 46 畫面）— 分類·壽險·年金·健康保險與實支實付新制（2024/7/1 損害填補·正本理賠）· 癌症與重大疾病·長期照顧·傷害保險與失能等級 11 級 80 項· 保費計算·責任準備金·保單借款·核保理賠·稅務（所得稅 24,000 元·遺產稅 1,333 萬·贈與稅 244 萬·實質課稅 8 特徵）· 保險金信託·外幣保單·團體與微型保險",
+     "實戰案例 12 大陷阱 · 考前高頻 60 選（p65~p74）· 實戰模擬 100 題（p75~p84）· 詳細解析 100（p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tw-life-ins-zh · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ],
+    "en": [
+     "Textbook-grade web reader, approx. 420 pages (100 screens) — 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
+     "Part 1 Insurance Law (p5–p18, 14 screens) — Insurance Act general provisions and contract (Arts. 1–124), life/health/accident/annuity insurance (Arts. 125–135-4), insurance trust (Arts. 138-2, 16-1), salesperson rules (Arts. 3–19-1), AML Act, privacy Act, FSC Act",
+     "Part 2 Insurance Practice (p19–p64, 46 screens) — classification, life, annuity, health and the 2024/7/1 reimbursement reform, critical illness, long-term care, accident and disability grades 11 levels 80 items, premium calculation, reserves, policy loans, underwriting and claims, tax (income deduction 24,000, estate 13.33M / gift 2.44M, 8 substance-over-form features), insurance trust, foreign-currency policies, group and micro insurance",
+     "12 practical traps · 60 must-knows (p65–p74) · 100 mock questions (p75–p84) · 100 rationales (p85–p89) · Appendices A–G (p90–p98) · final review (p99)",
+     "Web reader — korenart.kr/read/tw-life-ins-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+    ],
+    "jp": [
+     "正規教材級ウェブリーダー 約 420 ページ (100 画面) — 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 実戦事例 12 大罠 · 考前高頻 60 選(C01–C60) · 実戦模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 付録 A~G",
+     "第一篇 保険法規（p5〜p18, 14 画面）— 保険法総則・保険契約（第1–124条）・生命/健康/傷害/年金保険（第125–135-4条）・保険金信託・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法",
+     "第二篇 保険実務（p19〜p64, 46 画面）— 分類・終身・年金・健康保険と実額払い新制（2024/7/1）・がんと重大疾病・長期介護・傷害保険と障害等級 11 級 80 項目・保険料計算・責任準備金・貸付・引受と請求・税務・保険金信託・外貨保険",
+     "実戦事例 12 大罠 · 考前高頻 60 選（p65〜p74）· 実戦模擬 100 題（p75〜p84）· 詳細解析 100（p85〜p89）· 付録 A~G（p90〜p98）· 最終整理（p99）",
+     "ウェブリーダー — korenart.kr/read/tw-life-ins-zh · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+    ],
+    "cn": [
+     "正規教材級網頁閱讀器 約 420 頁 (100 畫面) — 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
+     "第一篇 保險法規（p5~p18, 14 畫面）— 保險法總則·保險契約（第1–124條）·人壽/健康/傷害/年金保險（第125–135-4條）· 保險金信託（第138-2·16-1條）· 業務員管理規則（第3–19-1條）· 洗錢防制法·個人資料保護法·金融消費者保護法",
+     "第二篇 保險實務（p19~p64, 46 畫面）— 分類·壽險·年金·健康保險與實支實付新制（2024/7/1 損害填補·正本理賠）· 癌症與重大疾病·長期照顧·傷害保險與失能等級 11 級 80 項· 保費計算·責任準備金·保單借款·核保理賠·稅務（所得稅 24,000 元·遺產稅 1,333 萬·贈與稅 244 萬·實質課稅 8 特徵）· 保險金信託·外幣保單·團體與微型保險",
+     "實戰案例 12 大陷阱 · 考前高頻 60 選（p65~p74）· 實戰模擬 100 題（p75~p84）· 詳細解析 100（p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
+     "網頁閱讀器 — korenart.kr/read/tw-life-ins-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+    ]
+   },
+   "price": {
+    "kr": "US$4.99",
+    "en": "US$4.99",
+    "jp": "US$4.99",
+    "cn": "US$4.99"
+   },
+   "price_note": {
+    "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
+    "en": "Launch price, limited period — final amount shown at checkout",
+    "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
+    "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
+   },
+   "buy": {},
+   "facts": {
+    "pages": 420,
+    "chapters": 100
+   },
+   "spec": {
+    "kr": "網頁閱讀器 100 畫面（約 420 頁）",
+    "en": "Web reader, 100 screens (approx. 420 pages)",
+    "jp": "ウェブリーダー100画面（約420ページ）",
+    "cn": "網頁閱讀器 100 畫面（約 420 頁）"
+   },
+   "list_price": {
+    "kr": "US$19.99",
+    "en": "US$19.99",
+    "jp": "US$19.99",
+    "cn": "US$19.99"
+   },
+   "launch_all": true,
+   "rawKw": {
+    "kr": [
+     "人身保險業務員",
+     "생명보험업무원",
+     "대만 생명보험 자격증",
+     "보험법규",
+     "보험실무",
+     "실질과세"
+    ],
+    "en": [
+     "Taiwan life insurance exam",
+     "Life Insurance Salesperson",
+     "人身保險業務員",
+     "insurance law",
+     "insurance practice"
+    ],
+    "jp": [
+     "人身保険業務員",
+     "台湾 保険 資格",
+     "保険法規",
+     "保険実務",
+     "保険金信託"
+    ],
+    "cn": [
+     "人身保險業務員",
+     "壽險證照",
+     "人身保險業務員資格測驗",
+     "保險法規",
+     "保險實務",
+     "實支實付",
+     "失能等級",
+     "保險金信託"
+    ]
+   },
+   "catKw": {
+    "kr": [],
+    "en": [],
+    "jp": [],
+    "cn": []
+   },
+   "why": {
+    "kr": "兩篇 100 畫面 정식 교재에 도표 303개 · 저장형 체크리스트 99박스(516항목) · 표 70개 · 계산 카드 85개 · 비교 카드 35개 · 핵심 카드 100개 · 실전 사례 12대 함정 · 고빈도 60선(C01–C60) · 실전 모의 100문항＋해설 100 · 부록 A~G를 담았습니다.",
+    "en": "A 100-screen textbook: 303 figures, 70 tables, 99 saved checklists (516 items), 85 calculation cards, 35 comparison cards, 100 key cards, 12 practical traps, 60 must-knows (C01–C60), 100 mock questions with 100 rationales and Appendices A–G.",
+    "jp": "2篇100画面の正規教材に図表303点・表70点・保存チェックリスト99個（516項目）・計算カード85枚・比較カード35枚・要点カード100枚・実戦事例12大罠・考前高頻60選（C01–C60）・実戦模擬100題＋詳細解析100・付録A~Gを収録。",
+    "cn": "兩篇 100 畫面正規教材：圖表 303 張、表 70 個、儲存型檢核表 99 盒（516 項）、計算卡 85 張、比較卡 35 張、核心卡 100 張、實戰案例 12 大陷阱、考前高頻 60 選(C01–C60)、實戰模擬 100 題＋詳細解析 100、附錄 A~G。"
+   },
+   "who": {
+    "kr": "2027년 대만 人身保險業務員(壽險證照) 자격시험을 준비하며 保險法規·保險實務를 한 권으로 정리하려는 수험생.",
+    "en": "Candidates preparing for the 2027 Taiwan Life Insurance Salesperson exam who want insurance law and practice in one 100-screen volume.",
+    "jp": "2027 年の台湾・人身保険業務員の資格試験に向けて、保険法規・保険実務を一冊で整理したい受験生。",
+    "cn": "準備 2027 人身保險業務員資格測驗，想把保險法規·保險實務一次整理起來的考生。"
+   },
+   "offer": {
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、無需註冊，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+   },
+   "editionNote": {
+    "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
+    "en": "Sold in: {langs}. It is not yet available in the language you are reading.",
+    "jp": "販売言語：{langs}。表示中の言語版はまだありません。",
+    "cn": "銷售語言：{langs}。目前還沒有你正在閱讀的該語言版本。"
+   },
+   "kw": {
+    "kr": [
+     "人身保險業務員 2027",
+     "約 420 頁 (100 畫面)",
+     "圖表 303 張",
+     "實戰案例 12 大陷阱",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ],
+    "en": [
+     "Taiwan life insurance exam 2027",
+     "Approx. 420 pages (100 screens)",
+     "303 figures",
+     "12 practical traps",
+     "100 mock questions",
+     "Appendices A–G"
+    ],
+    "jp": [
+     "人身保険業務員 2027",
+     "約 420 ページ (100 画面)",
+     "図表 303 点",
+     "実戦事例 12 大罠",
+     "実戦模擬 100 題",
+     "付録 A〜G"
+    ],
+    "cn": [
+     "人身保險業務員 2027",
+     "約 420 頁 (100 畫面)",
+     "圖表 303 張",
+     "實戰案例 12 大陷阱",
+     "實戰模擬 100 題",
+     "附錄 A~G"
+    ]
+   },
+   "seoTitle": {
+    "kr": "2027 대만 人身保險業務員(壽險證照) 100화면 완전공략 정식 교재（번체중국어판）| 圖表 303 張 · 考前高頻 60 選 · 實戰模擬 100 題",
+    "en": "2027 Taiwan Life Insurance Salesperson 100-Screen Complete Textbook (Traditional Chinese edition) | 303 figures · 60 must-knows · 100 mock questions",
+    "jp": "2027 台湾・人身保険業務員 100画面 完全攻略 正統教材（繁体字中国語版）| 図表 303 点 · 考前高頻 60 選 · 実戦模擬 100 題",
+    "cn": "2027 人身保險業務員（壽險證照）100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰案例 12 大陷阱 · 實戰模擬 100 題"
+   },
+   "seoDesc": {
+    "kr": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法·業務員管理規則·洗錢防制法·個資法·金保法 · 壽險·年金·健康·傷害·稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99.",
+    "en": "Approx. 420 pages (100 screens) · Taiwan Life Insurance Salesperson · 保險法規 100 questions in 80 minutes + 保險實務 50 questions in 60 minutes · total 140+ with each subject ≥60 · Insurance Act · salesperson rules · AML Act · privacy Act · FSC Act · life, annuity, health, accident insurance · tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · Appendices A–G · US$4.99.",
+    "jp": "約 420 ページ (100 画面) · 台湾・人身保険業務員 · 保険法規 100 題（80 分）＋保険実務 50 題（60 分）· 合計 140 点以上かつ各科目 60 点以上 · 保険法・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法 · 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 付録 A~G · US$4.99.",
+    "cn": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法 · 業務員管理規則 · 洗錢防制法 · 個資法 · 金融消費者保護法 · 壽險 · 年金 · 健康 · 傷害 · 稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99."
+   },
+   "cover": {
+    "kr": "assets/covers/tw-life-ins-zh-zh-card.webp",
+    "big_kr": "assets/covers/tw-life-ins-zh-zh.webp",
+    "en": "assets/covers/tw-life-ins-zh-zh-card.webp",
+    "big_en": "assets/covers/tw-life-ins-zh-zh.webp",
+    "jp": "assets/covers/tw-life-ins-zh-zh-card.webp",
+    "big_jp": "assets/covers/tw-life-ins-zh-zh.webp",
+    "cn": "assets/covers/tw-life-ins-zh-zh-card.webp",
+    "big_cn": "assets/covers/tw-life-ins-zh-zh.webp"
    },
    "previews": {
     "kr": [],
