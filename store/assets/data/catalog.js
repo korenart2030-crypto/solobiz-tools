@@ -22797,14 +22797,14 @@ window.STORE = {
     "cn": "約 336 頁 (100 畫面) · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/cert-civil-admin-ko-card.webp",
-    "big_kr": "assets/covers/cert-civil-admin-ko.webp",
-    "en": "assets/covers/cert-civil-admin-ko-card.webp",
-    "big_en": "assets/covers/cert-civil-admin-ko.webp",
-    "jp": "assets/covers/cert-civil-admin-ko-card.webp",
-    "big_jp": "assets/covers/cert-civil-admin-ko.webp",
-    "cn": "assets/covers/cert-civil-admin-ko-card.webp",
-    "big_cn": "assets/covers/cert-civil-admin-ko.webp"
+    "kr": "assets/covers/cert-civil-admin-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-civil-admin-ko-v2.webp",
+    "en": "assets/covers/cert-civil-admin-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-civil-admin-ko-v2.webp",
+    "jp": "assets/covers/cert-civil-admin-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-civil-admin-ko-v2.webp",
+    "cn": "assets/covers/cert-civil-admin-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-civil-admin-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -23004,14 +23004,14 @@ window.STORE = {
     "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_kr": "assets/covers/math-csat-kr-ko.webp",
-    "en": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_en": "assets/covers/math-csat-kr-ko.webp",
-    "jp": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_jp": "assets/covers/math-csat-kr-ko.webp",
-    "cn": "assets/covers/math-csat-kr-ko-card.webp",
-    "big_cn": "assets/covers/math-csat-kr-ko.webp"
+    "kr": "assets/covers/math-csat-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/math-csat-kr-ko-v2.webp",
+    "en": "assets/covers/math-csat-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/math-csat-kr-ko-v2.webp",
+    "jp": "assets/covers/math-csat-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/math-csat-kr-ko-v2.webp",
+    "cn": "assets/covers/math-csat-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/math-csat-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -23210,14 +23210,14 @@ window.STORE = {
     "cn": "約 464 頁 (100 畫面) · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/bigdata-analyst-kr-ko-card.webp",
-    "big_kr": "assets/covers/bigdata-analyst-kr-ko.webp",
-    "en": "assets/covers/bigdata-analyst-kr-ko-card.webp",
-    "big_en": "assets/covers/bigdata-analyst-kr-ko.webp",
-    "jp": "assets/covers/bigdata-analyst-kr-ko-card.webp",
-    "big_jp": "assets/covers/bigdata-analyst-kr-ko.webp",
-    "cn": "assets/covers/bigdata-analyst-kr-ko-card.webp",
-    "big_cn": "assets/covers/bigdata-analyst-kr-ko.webp"
+    "kr": "assets/covers/bigdata-analyst-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/bigdata-analyst-kr-ko-v2.webp",
+    "en": "assets/covers/bigdata-analyst-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/bigdata-analyst-kr-ko-v2.webp",
+    "jp": "assets/covers/bigdata-analyst-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/bigdata-analyst-kr-ko-v2.webp",
+    "cn": "assets/covers/bigdata-analyst-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/bigdata-analyst-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -23422,14 +23422,14 @@ window.STORE = {
     "cn": "約 880 頁 (100 畫面) · 英文原版 · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sat-math-en-en-card.webp",
-    "big_kr": "assets/covers/sat-math-en-en.webp",
-    "en": "assets/covers/sat-math-en-en-card.webp",
-    "big_en": "assets/covers/sat-math-en-en.webp",
-    "jp": "assets/covers/sat-math-en-en-card.webp",
-    "big_jp": "assets/covers/sat-math-en-en.webp",
-    "cn": "assets/covers/sat-math-en-en-card.webp",
-    "big_cn": "assets/covers/sat-math-en-en.webp"
+    "kr": "assets/covers/sat-math-en-en-card-v2.webp",
+    "big_kr": "assets/covers/sat-math-en-en-v2.webp",
+    "en": "assets/covers/sat-math-en-en-card-v2.webp",
+    "big_en": "assets/covers/sat-math-en-en-v2.webp",
+    "jp": "assets/covers/sat-math-en-en-card-v2.webp",
+    "big_jp": "assets/covers/sat-math-en-en-v2.webp",
+    "cn": "assets/covers/sat-math-en-en-card-v2.webp",
+    "big_cn": "assets/covers/sat-math-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -23634,14 +23634,14 @@ window.STORE = {
     "cn": "約 908 頁 (100 畫面) · 英文原版 · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sat-rw-en-en-card.webp",
-    "big_kr": "assets/covers/sat-rw-en-en.webp",
-    "en": "assets/covers/sat-rw-en-en-card.webp",
-    "big_en": "assets/covers/sat-rw-en-en.webp",
-    "jp": "assets/covers/sat-rw-en-en-card.webp",
-    "big_jp": "assets/covers/sat-rw-en-en.webp",
-    "cn": "assets/covers/sat-rw-en-en-card.webp",
-    "big_cn": "assets/covers/sat-rw-en-en.webp"
+    "kr": "assets/covers/sat-rw-en-en-card-v2.webp",
+    "big_kr": "assets/covers/sat-rw-en-en-v2.webp",
+    "en": "assets/covers/sat-rw-en-en-card-v2.webp",
+    "big_en": "assets/covers/sat-rw-en-en-v2.webp",
+    "jp": "assets/covers/sat-rw-en-en-card-v2.webp",
+    "big_jp": "assets/covers/sat-rw-en-en-v2.webp",
+    "cn": "assets/covers/sat-rw-en-en-card-v2.webp",
+    "big_cn": "assets/covers/sat-rw-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -23842,14 +23842,14 @@ window.STORE = {
     "cn": "約 538 頁 (100 畫面) · 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/aws-saa-en-en-card.webp",
-    "big_kr": "assets/covers/aws-saa-en-en.webp",
-    "en": "assets/covers/aws-saa-en-en-card.webp",
-    "big_en": "assets/covers/aws-saa-en-en.webp",
-    "jp": "assets/covers/aws-saa-en-en-card.webp",
-    "big_jp": "assets/covers/aws-saa-en-en.webp",
-    "cn": "assets/covers/aws-saa-en-en-card.webp",
-    "big_cn": "assets/covers/aws-saa-en-en.webp"
+    "kr": "assets/covers/aws-saa-en-en-card-v2.webp",
+    "big_kr": "assets/covers/aws-saa-en-en-v2.webp",
+    "en": "assets/covers/aws-saa-en-en-card-v2.webp",
+    "big_en": "assets/covers/aws-saa-en-en-v2.webp",
+    "jp": "assets/covers/aws-saa-en-en-card-v2.webp",
+    "big_jp": "assets/covers/aws-saa-en-en-v2.webp",
+    "cn": "assets/covers/aws-saa-en-en-card-v2.webp",
+    "big_cn": "assets/covers/aws-saa-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -24051,14 +24051,14 @@ window.STORE = {
     "cn": "約 170 頁 (100 畫面) · 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/takken-jp-ja-card.webp",
-    "big_kr": "assets/covers/takken-jp-ja.webp",
-    "en": "assets/covers/takken-jp-ja-card.webp",
-    "big_en": "assets/covers/takken-jp-ja.webp",
-    "jp": "assets/covers/takken-jp-ja-card.webp",
-    "big_jp": "assets/covers/takken-jp-ja.webp",
-    "cn": "assets/covers/takken-jp-ja-card.webp",
-    "big_cn": "assets/covers/takken-jp-ja.webp"
+    "kr": "assets/covers/takken-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/takken-jp-ja-v2.webp",
+    "en": "assets/covers/takken-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/takken-jp-ja-v2.webp",
+    "jp": "assets/covers/takken-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/takken-jp-ja-v2.webp",
+    "cn": "assets/covers/takken-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/takken-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -24260,14 +24260,14 @@ window.STORE = {
     "cn": "約 162 頁 (100 畫面) · 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/boki2-jp-ja-card.webp",
-    "big_kr": "assets/covers/boki2-jp-ja.webp",
-    "en": "assets/covers/boki2-jp-ja-card.webp",
-    "big_en": "assets/covers/boki2-jp-ja.webp",
-    "jp": "assets/covers/boki2-jp-ja-card.webp",
-    "big_jp": "assets/covers/boki2-jp-ja.webp",
-    "cn": "assets/covers/boki2-jp-ja-card.webp",
-    "big_cn": "assets/covers/boki2-jp-ja.webp"
+    "kr": "assets/covers/boki2-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/boki2-jp-ja-v2.webp",
+    "en": "assets/covers/boki2-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/boki2-jp-ja-v2.webp",
+    "jp": "assets/covers/boki2-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/boki2-jp-ja-v2.webp",
+    "cn": "assets/covers/boki2-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/boki2-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -24478,14 +24478,14 @@ window.STORE = {
     "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-chinese-zh-zh-card.webp",
-    "big_kr": "assets/covers/gsat-chinese-zh-zh.webp",
-    "en": "assets/covers/gsat-chinese-zh-zh-card.webp",
-    "big_en": "assets/covers/gsat-chinese-zh-zh.webp",
-    "jp": "assets/covers/gsat-chinese-zh-zh-card.webp",
-    "big_jp": "assets/covers/gsat-chinese-zh-zh.webp",
-    "cn": "assets/covers/gsat-chinese-zh-zh-card.webp",
-    "big_cn": "assets/covers/gsat-chinese-zh-zh.webp"
+    "kr": "assets/covers/gsat-chinese-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/gsat-chinese-zh-zh-v2.webp",
+    "en": "assets/covers/gsat-chinese-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/gsat-chinese-zh-zh-v2.webp",
+    "jp": "assets/covers/gsat-chinese-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/gsat-chinese-zh-zh-v2.webp",
+    "cn": "assets/covers/gsat-chinese-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/gsat-chinese-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -24685,14 +24685,14 @@ window.STORE = {
     "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-english-zh-zh-card.webp",
-    "big_kr": "assets/covers/gsat-english-zh-zh.webp",
-    "en": "assets/covers/gsat-english-zh-zh-card.webp",
-    "big_en": "assets/covers/gsat-english-zh-zh.webp",
-    "jp": "assets/covers/gsat-english-zh-zh-card.webp",
-    "big_jp": "assets/covers/gsat-english-zh-zh.webp",
-    "cn": "assets/covers/gsat-english-zh-zh-card.webp",
-    "big_cn": "assets/covers/gsat-english-zh-zh.webp"
+    "kr": "assets/covers/gsat-english-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/gsat-english-zh-zh-v2.webp",
+    "en": "assets/covers/gsat-english-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/gsat-english-zh-zh-v2.webp",
+    "jp": "assets/covers/gsat-english-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/gsat-english-zh-zh-v2.webp",
+    "cn": "assets/covers/gsat-english-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/gsat-english-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -24899,14 +24899,14 @@ window.STORE = {
     "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-math-zh-zh-card.webp",
-    "big_kr": "assets/covers/gsat-math-zh-zh.webp",
-    "en": "assets/covers/gsat-math-zh-zh-card.webp",
-    "big_en": "assets/covers/gsat-math-zh-zh.webp",
-    "jp": "assets/covers/gsat-math-zh-zh-card.webp",
-    "big_jp": "assets/covers/gsat-math-zh-zh.webp",
-    "cn": "assets/covers/gsat-math-zh-zh-card.webp",
-    "big_cn": "assets/covers/gsat-math-zh-zh.webp"
+    "kr": "assets/covers/gsat-math-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/gsat-math-zh-zh-v2.webp",
+    "en": "assets/covers/gsat-math-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/gsat-math-zh-zh-v2.webp",
+    "jp": "assets/covers/gsat-math-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/gsat-math-zh-zh-v2.webp",
+    "cn": "assets/covers/gsat-math-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/gsat-math-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -25106,14 +25106,14 @@ window.STORE = {
     "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tw-realtor-zh-zh-card.webp",
-    "big_kr": "assets/covers/tw-realtor-zh-zh.webp",
-    "en": "assets/covers/tw-realtor-zh-zh-card.webp",
-    "big_en": "assets/covers/tw-realtor-zh-zh.webp",
-    "jp": "assets/covers/tw-realtor-zh-zh-card.webp",
-    "big_jp": "assets/covers/tw-realtor-zh-zh.webp",
-    "cn": "assets/covers/tw-realtor-zh-zh-card.webp",
-    "big_cn": "assets/covers/tw-realtor-zh-zh.webp"
+    "kr": "assets/covers/tw-realtor-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tw-realtor-zh-zh-v2.webp",
+    "en": "assets/covers/tw-realtor-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tw-realtor-zh-zh-v2.webp",
+    "jp": "assets/covers/tw-realtor-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tw-realtor-zh-zh-v2.webp",
+    "cn": "assets/covers/tw-realtor-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tw-realtor-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -25314,14 +25314,14 @@ window.STORE = {
     "cn": "約 454 頁 (100 畫面) · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 判例 60 選 · 實戰 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-realestate2-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-realestate2-kr-ko.webp",
-    "en": "assets/covers/cert-realestate2-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-realestate2-kr-ko.webp",
-    "jp": "assets/covers/cert-realestate2-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-realestate2-kr-ko.webp",
-    "cn": "assets/covers/cert-realestate2-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-realestate2-kr-ko.webp"
+    "kr": "assets/covers/cert-realestate2-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-realestate2-kr-ko-v2.webp",
+    "en": "assets/covers/cert-realestate2-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-realestate2-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-realestate2-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-realestate2-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-realestate2-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-realestate2-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -25527,14 +25527,14 @@ window.STORE = {
     "cn": "約 178 頁 (100 畫面) · 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/fp2-jp-ja-card.webp",
-    "big_kr": "assets/covers/fp2-jp-ja.webp",
-    "en": "assets/covers/fp2-jp-ja-card.webp",
-    "big_en": "assets/covers/fp2-jp-ja.webp",
-    "jp": "assets/covers/fp2-jp-ja-card.webp",
-    "big_jp": "assets/covers/fp2-jp-ja.webp",
-    "cn": "assets/covers/fp2-jp-ja-card.webp",
-    "big_cn": "assets/covers/fp2-jp-ja.webp"
+    "kr": "assets/covers/fp2-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/fp2-jp-ja-v2.webp",
+    "en": "assets/covers/fp2-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/fp2-jp-ja-v2.webp",
+    "jp": "assets/covers/fp2-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/fp2-jp-ja-v2.webp",
+    "cn": "assets/covers/fp2-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/fp2-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -25736,14 +25736,14 @@ window.STORE = {
     "cn": "約 546 頁 (100 畫面) · 圖表·圖解 436 張 · 儲存型檢核表 99 盒（603 項） · 實技核心動作 60 選 · 實戰 CBT 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/care-worker-kr-ko-card.webp",
-    "big_kr": "assets/covers/care-worker-kr-ko.webp",
-    "en": "assets/covers/care-worker-kr-ko-card.webp",
-    "big_en": "assets/covers/care-worker-kr-ko.webp",
-    "jp": "assets/covers/care-worker-kr-ko-card.webp",
-    "big_jp": "assets/covers/care-worker-kr-ko.webp",
-    "cn": "assets/covers/care-worker-kr-ko-card.webp",
-    "big_cn": "assets/covers/care-worker-kr-ko.webp"
+    "kr": "assets/covers/care-worker-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/care-worker-kr-ko-v2.webp",
+    "en": "assets/covers/care-worker-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/care-worker-kr-ko-v2.webp",
+    "jp": "assets/covers/care-worker-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/care-worker-kr-ko-v2.webp",
+    "cn": "assets/covers/care-worker-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/care-worker-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -25944,14 +25944,14 @@ window.STORE = {
     "cn": "約 192 頁 (100 畫面) · 圖解 308 點 · 儲存型檢核表 100 盒（511 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心背誦·實務 60 選 · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
-    "big_kr": "assets/covers/kaigo-fukushi-jp-ja.webp",
-    "en": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
-    "big_en": "assets/covers/kaigo-fukushi-jp-ja.webp",
-    "jp": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
-    "big_jp": "assets/covers/kaigo-fukushi-jp-ja.webp",
-    "cn": "assets/covers/kaigo-fukushi-jp-ja-card.webp",
-    "big_cn": "assets/covers/kaigo-fukushi-jp-ja.webp"
+    "kr": "assets/covers/kaigo-fukushi-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/kaigo-fukushi-jp-ja-v2.webp",
+    "en": "assets/covers/kaigo-fukushi-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/kaigo-fukushi-jp-ja-v2.webp",
+    "jp": "assets/covers/kaigo-fukushi-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/kaigo-fukushi-jp-ja-v2.webp",
+    "cn": "assets/covers/kaigo-fukushi-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/kaigo-fukushi-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -26157,14 +26157,14 @@ window.STORE = {
     "cn": "約 344 頁 (100 畫面) · 圖解 304 張 · 儲存型檢核表 99 盒（589 項） · 25 項臨床技能 · 臨床重點 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cna-care-en-en-card.webp",
-    "big_kr": "assets/covers/cna-care-en-en.webp",
-    "en": "assets/covers/cna-care-en-en-card.webp",
-    "big_en": "assets/covers/cna-care-en-en.webp",
-    "jp": "assets/covers/cna-care-en-en-card.webp",
-    "big_jp": "assets/covers/cna-care-en-en.webp",
-    "cn": "assets/covers/cna-care-en-en-card.webp",
-    "big_cn": "assets/covers/cna-care-en-en.webp"
+    "kr": "assets/covers/cna-care-en-en-card-v2.webp",
+    "big_kr": "assets/covers/cna-care-en-en-v2.webp",
+    "en": "assets/covers/cna-care-en-en-card-v2.webp",
+    "big_en": "assets/covers/cna-care-en-en-v2.webp",
+    "jp": "assets/covers/cna-care-en-en-card-v2.webp",
+    "big_jp": "assets/covers/cna-care-en-en-v2.webp",
+    "cn": "assets/covers/cna-care-en-en-card-v2.webp",
+    "big_cn": "assets/covers/cna-care-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -26366,14 +26366,14 @@ window.STORE = {
     "cn": "約 376 頁 (100 畫面) · 圖解 306 張 · 儲存型檢核表 99 盒（604 項） · 術科 7 大項目 · 實戰 100 題＋解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/care-worker-zh-zh-card.webp",
-    "big_kr": "assets/covers/care-worker-zh-zh.webp",
-    "en": "assets/covers/care-worker-zh-zh-card.webp",
-    "big_en": "assets/covers/care-worker-zh-zh.webp",
-    "jp": "assets/covers/care-worker-zh-zh-card.webp",
-    "big_jp": "assets/covers/care-worker-zh-zh.webp",
-    "cn": "assets/covers/care-worker-zh-zh-card.webp",
-    "big_cn": "assets/covers/care-worker-zh-zh.webp"
+    "kr": "assets/covers/care-worker-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/care-worker-zh-zh-v2.webp",
+    "en": "assets/covers/care-worker-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/care-worker-zh-zh-v2.webp",
+    "jp": "assets/covers/care-worker-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/care-worker-zh-zh-v2.webp",
+    "cn": "assets/covers/care-worker-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/care-worker-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -26581,14 +26581,14 @@ window.STORE = {
     "cn": "約 378 頁 (100 畫面) · 圖解 303 張 · 儲存型檢核表 99 盒（600 項） · PBQ 15 個 · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-sec-en-en-card.webp",
-    "big_kr": "assets/covers/comptia-sec-en-en.webp",
-    "en": "assets/covers/comptia-sec-en-en-card.webp",
-    "big_en": "assets/covers/comptia-sec-en-en.webp",
-    "jp": "assets/covers/comptia-sec-en-en-card.webp",
-    "big_jp": "assets/covers/comptia-sec-en-en.webp",
-    "cn": "assets/covers/comptia-sec-en-en-card.webp",
-    "big_cn": "assets/covers/comptia-sec-en-en.webp"
+    "kr": "assets/covers/comptia-sec-en-en-card-v2.webp",
+    "big_kr": "assets/covers/comptia-sec-en-en-v2.webp",
+    "en": "assets/covers/comptia-sec-en-en-card-v2.webp",
+    "big_en": "assets/covers/comptia-sec-en-en-v2.webp",
+    "jp": "assets/covers/comptia-sec-en-en-card-v2.webp",
+    "big_jp": "assets/covers/comptia-sec-en-en-v2.webp",
+    "cn": "assets/covers/comptia-sec-en-en-card-v2.webp",
+    "big_cn": "assets/covers/comptia-sec-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -26796,14 +26796,14 @@ window.STORE = {
     "cn": "約 166 頁 (100 畫面) · 圖解 326 點 · 儲存型檢核表 99 盒（635 項） · 核心背誦·實務 60 選 · 實戰模擬 100 問·解析 100 · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/cert-fe-jp-ja-card.webp",
-    "big_kr": "assets/covers/cert-fe-jp-ja.webp",
-    "en": "assets/covers/cert-fe-jp-ja-card.webp",
-    "big_en": "assets/covers/cert-fe-jp-ja.webp",
-    "jp": "assets/covers/cert-fe-jp-ja-card.webp",
-    "big_jp": "assets/covers/cert-fe-jp-ja.webp",
-    "cn": "assets/covers/cert-fe-jp-ja-card.webp",
-    "big_cn": "assets/covers/cert-fe-jp-ja.webp"
+    "kr": "assets/covers/cert-fe-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/cert-fe-jp-ja-v2.webp",
+    "en": "assets/covers/cert-fe-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/cert-fe-jp-ja-v2.webp",
+    "jp": "assets/covers/cert-fe-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/cert-fe-jp-ja-v2.webp",
+    "cn": "assets/covers/cert-fe-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/cert-fe-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -27004,14 +27004,14 @@ window.STORE = {
     "cn": "約 536 頁 (100 畫面) · 圖表·圖解 307 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 實戰·略述型 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-info-proc-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-info-proc-kr-ko.webp",
-    "en": "assets/covers/cert-info-proc-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-info-proc-kr-ko.webp",
-    "jp": "assets/covers/cert-info-proc-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-info-proc-kr-ko.webp",
-    "cn": "assets/covers/cert-info-proc-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-info-proc-kr-ko.webp"
+    "kr": "assets/covers/cert-info-proc-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-info-proc-kr-ko-v2.webp",
+    "en": "assets/covers/cert-info-proc-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-info-proc-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-info-proc-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-info-proc-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-info-proc-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-info-proc-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -27213,14 +27213,14 @@ window.STORE = {
     "cn": "約 488 頁 (100 畫面) · 圖表·圖解 345 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 公式·KEC 記憶 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-elec-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-elec-kr-ko.webp",
-    "en": "assets/covers/cert-elec-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-elec-kr-ko.webp",
-    "jp": "assets/covers/cert-elec-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-elec-kr-ko.webp",
-    "cn": "assets/covers/cert-elec-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-elec-kr-ko.webp"
+    "kr": "assets/covers/cert-elec-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-elec-kr-ko-v2.webp",
+    "en": "assets/covers/cert-elec-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-elec-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-elec-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-elec-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-elec-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-elec-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -27429,14 +27429,14 @@ window.STORE = {
     "cn": "約 396 頁 (100 畫面) · 圖解 327 張 · 儲存型檢核表 99 盒（604 項） · 8 個情境 · EVM · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cert-pmp-en-en-card.webp",
-    "big_kr": "assets/covers/cert-pmp-en-en.webp",
-    "en": "assets/covers/cert-pmp-en-en-card.webp",
-    "big_en": "assets/covers/cert-pmp-en-en.webp",
-    "jp": "assets/covers/cert-pmp-en-en-card.webp",
-    "big_jp": "assets/covers/cert-pmp-en-en.webp",
-    "cn": "assets/covers/cert-pmp-en-en-card.webp",
-    "big_cn": "assets/covers/cert-pmp-en-en.webp"
+    "kr": "assets/covers/cert-pmp-en-en-card-v2.webp",
+    "big_kr": "assets/covers/cert-pmp-en-en-v2.webp",
+    "en": "assets/covers/cert-pmp-en-en-card-v2.webp",
+    "big_en": "assets/covers/cert-pmp-en-en-v2.webp",
+    "jp": "assets/covers/cert-pmp-en-en-card-v2.webp",
+    "big_jp": "assets/covers/cert-pmp-en-en-v2.webp",
+    "cn": "assets/covers/cert-pmp-en-en-card-v2.webp",
+    "big_cn": "assets/covers/cert-pmp-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -27641,14 +27641,14 @@ window.STORE = {
     "cn": "約 384 頁 (100 畫面) · Part 1~7 題型全解 · 高頻商務核心句型 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-zh-zh-card.webp",
-    "big_kr": "assets/covers/toeic-900-zh-zh.webp",
-    "en": "assets/covers/toeic-900-zh-zh-card.webp",
-    "big_en": "assets/covers/toeic-900-zh-zh.webp",
-    "jp": "assets/covers/toeic-900-zh-zh-card.webp",
-    "big_jp": "assets/covers/toeic-900-zh-zh.webp",
-    "cn": "assets/covers/toeic-900-zh-zh-card.webp",
-    "big_cn": "assets/covers/toeic-900-zh-zh.webp"
+    "kr": "assets/covers/toeic-900-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/toeic-900-zh-zh-v2.webp",
+    "en": "assets/covers/toeic-900-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/toeic-900-zh-zh-v2.webp",
+    "jp": "assets/covers/toeic-900-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/toeic-900-zh-zh-v2.webp",
+    "cn": "assets/covers/toeic-900-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/toeic-900-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -27851,14 +27851,14 @@ window.STORE = {
     "cn": "約 192 頁 (100 畫面) · Part 1~7 完全攻略 · 商務核心表現·搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 309 點 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-jp-ja-card.webp",
-    "big_kr": "assets/covers/toeic-900-jp-ja.webp",
-    "en": "assets/covers/toeic-900-jp-ja-card.webp",
-    "big_en": "assets/covers/toeic-900-jp-ja.webp",
-    "jp": "assets/covers/toeic-900-jp-ja-card.webp",
-    "big_jp": "assets/covers/toeic-900-jp-ja.webp",
-    "cn": "assets/covers/toeic-900-jp-ja-card.webp",
-    "big_cn": "assets/covers/toeic-900-jp-ja.webp"
+    "kr": "assets/covers/toeic-900-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/toeic-900-jp-ja-v2.webp",
+    "en": "assets/covers/toeic-900-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/toeic-900-jp-ja-v2.webp",
+    "jp": "assets/covers/toeic-900-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/toeic-900-jp-ja-v2.webp",
+    "cn": "assets/covers/toeic-900-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/toeic-900-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -28060,14 +28060,14 @@ window.STORE = {
     "cn": "約 416 頁 (100 畫面) · Part 1~7 完全攻略 · 高頻商務核心表現與搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 305 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-kr-ko-card.webp",
-    "big_kr": "assets/covers/toeic-900-kr-ko.webp",
-    "en": "assets/covers/toeic-900-kr-ko-card.webp",
-    "big_en": "assets/covers/toeic-900-kr-ko.webp",
-    "jp": "assets/covers/toeic-900-kr-ko-card.webp",
-    "big_jp": "assets/covers/toeic-900-kr-ko.webp",
-    "cn": "assets/covers/toeic-900-kr-ko-card.webp",
-    "big_cn": "assets/covers/toeic-900-kr-ko.webp"
+    "kr": "assets/covers/toeic-900-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/toeic-900-kr-ko-v2.webp",
+    "en": "assets/covers/toeic-900-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/toeic-900-kr-ko-v2.webp",
+    "jp": "assets/covers/toeic-900-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/toeic-900-kr-ko-v2.webp",
+    "cn": "assets/covers/toeic-900-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/toeic-900-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -28270,14 +28270,14 @@ window.STORE = {
     "cn": "約 410 頁 (100 畫面) · 2026 NCLEX-RN 測驗大綱 · Next Generation NCLEX · 臨床判斷 6 步驟 · 圖解 304 張 · 儲存型檢核表 99 盒（603 項） · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/nclex-rn-en-en-card.webp",
-    "big_kr": "assets/covers/nclex-rn-en-en.webp",
-    "en": "assets/covers/nclex-rn-en-en-card.webp",
-    "big_en": "assets/covers/nclex-rn-en-en.webp",
-    "jp": "assets/covers/nclex-rn-en-en-card.webp",
-    "big_jp": "assets/covers/nclex-rn-en-en.webp",
-    "cn": "assets/covers/nclex-rn-en-en-card.webp",
-    "big_cn": "assets/covers/nclex-rn-en-en.webp"
+    "kr": "assets/covers/nclex-rn-en-en-card-v2.webp",
+    "big_kr": "assets/covers/nclex-rn-en-en-v2.webp",
+    "en": "assets/covers/nclex-rn-en-en-card-v2.webp",
+    "big_en": "assets/covers/nclex-rn-en-en-v2.webp",
+    "jp": "assets/covers/nclex-rn-en-en-card-v2.webp",
+    "big_jp": "assets/covers/nclex-rn-en-en-v2.webp",
+    "cn": "assets/covers/nclex-rn-en-en-card-v2.webp",
+    "big_cn": "assets/covers/nclex-rn-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -28479,14 +28479,14 @@ window.STORE = {
     "cn": "約 170 頁 (100 畫面) · 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 重要判例·條文核心 60 選 · 實戰模擬 100 問·詳細解析 100 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/gyoseishoshi-jp-ja-card.webp",
-    "big_kr": "assets/covers/gyoseishoshi-jp-ja.webp",
-    "en": "assets/covers/gyoseishoshi-jp-ja-card.webp",
-    "big_en": "assets/covers/gyoseishoshi-jp-ja.webp",
-    "jp": "assets/covers/gyoseishoshi-jp-ja-card.webp",
-    "big_jp": "assets/covers/gyoseishoshi-jp-ja.webp",
-    "cn": "assets/covers/gyoseishoshi-jp-ja-card.webp",
-    "big_cn": "assets/covers/gyoseishoshi-jp-ja.webp"
+    "kr": "assets/covers/gyoseishoshi-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/gyoseishoshi-jp-ja-v2.webp",
+    "en": "assets/covers/gyoseishoshi-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/gyoseishoshi-jp-ja-v2.webp",
+    "jp": "assets/covers/gyoseishoshi-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/gyoseishoshi-jp-ja-v2.webp",
+    "cn": "assets/covers/gyoseishoshi-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/gyoseishoshi-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -28690,14 +28690,14 @@ window.STORE = {
     "cn": "約 360 頁 (100 畫面) · 5 大考科 · 高分臨床情境判讀 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 304 張 · 儲存型檢核表 99 盒（532 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-zh-zh-card.webp",
-    "big_kr": "assets/covers/nursing-rn-zh-zh.webp",
-    "en": "assets/covers/nursing-rn-zh-zh-card.webp",
-    "big_en": "assets/covers/nursing-rn-zh-zh.webp",
-    "jp": "assets/covers/nursing-rn-zh-zh-card.webp",
-    "big_jp": "assets/covers/nursing-rn-zh-zh.webp",
-    "cn": "assets/covers/nursing-rn-zh-zh-card.webp",
-    "big_cn": "assets/covers/nursing-rn-zh-zh.webp"
+    "kr": "assets/covers/nursing-rn-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/nursing-rn-zh-zh-v2.webp",
+    "en": "assets/covers/nursing-rn-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/nursing-rn-zh-zh-v2.webp",
+    "jp": "assets/covers/nursing-rn-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/nursing-rn-zh-zh-v2.webp",
+    "cn": "assets/covers/nursing-rn-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/nursing-rn-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -28900,14 +28900,14 @@ window.STORE = {
     "cn": "約 270 頁 (100 畫面) · 出題基準 11 科目 · 狀況設定問題 12 題型 · 考前必修·重要項目 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 點 · 儲存型檢核表 99 盒（506 項） · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-jp-ja-card.webp",
-    "big_kr": "assets/covers/nursing-rn-jp-ja.webp",
-    "en": "assets/covers/nursing-rn-jp-ja-card.webp",
-    "big_en": "assets/covers/nursing-rn-jp-ja.webp",
-    "jp": "assets/covers/nursing-rn-jp-ja-card.webp",
-    "big_jp": "assets/covers/nursing-rn-jp-ja.webp",
-    "cn": "assets/covers/nursing-rn-jp-ja-card.webp",
-    "big_cn": "assets/covers/nursing-rn-jp-ja.webp"
+    "kr": "assets/covers/nursing-rn-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/nursing-rn-jp-ja-v2.webp",
+    "en": "assets/covers/nursing-rn-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/nursing-rn-jp-ja-v2.webp",
+    "jp": "assets/covers/nursing-rn-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/nursing-rn-jp-ja-v2.webp",
+    "cn": "assets/covers/nursing-rn-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/nursing-rn-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -29111,14 +29111,14 @@ window.STORE = {
     "cn": "約 420 頁 (100 畫面) · 8 科目 295 題 · 臨床統合案例 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 317 張 · 表 115 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-kr-ko-card.webp",
-    "big_kr": "assets/covers/nursing-rn-kr-ko.webp",
-    "en": "assets/covers/nursing-rn-kr-ko-card.webp",
-    "big_en": "assets/covers/nursing-rn-kr-ko.webp",
-    "jp": "assets/covers/nursing-rn-kr-ko-card.webp",
-    "big_jp": "assets/covers/nursing-rn-kr-ko.webp",
-    "cn": "assets/covers/nursing-rn-kr-ko-card.webp",
-    "big_cn": "assets/covers/nursing-rn-kr-ko.webp"
+    "kr": "assets/covers/nursing-rn-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/nursing-rn-kr-ko-v2.webp",
+    "en": "assets/covers/nursing-rn-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/nursing-rn-kr-ko-v2.webp",
+    "jp": "assets/covers/nursing-rn-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/nursing-rn-kr-ko-v2.webp",
+    "cn": "assets/covers/nursing-rn-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/nursing-rn-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -29322,14 +29322,14 @@ window.STORE = {
     "cn": "約 328 頁 (100 畫面) · 3 節次 8 領域 200 題 · 高難度案例型 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/social-worker-kr-ko-card.webp",
-    "big_kr": "assets/covers/social-worker-kr-ko.webp",
-    "en": "assets/covers/social-worker-kr-ko-card.webp",
-    "big_en": "assets/covers/social-worker-kr-ko.webp",
-    "jp": "assets/covers/social-worker-kr-ko-card.webp",
-    "big_jp": "assets/covers/social-worker-kr-ko.webp",
-    "cn": "assets/covers/social-worker-kr-ko-card.webp",
-    "big_cn": "assets/covers/social-worker-kr-ko.webp"
+    "kr": "assets/covers/social-worker-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/social-worker-kr-ko-v2.webp",
+    "en": "assets/covers/social-worker-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/social-worker-kr-ko-v2.webp",
+    "jp": "assets/covers/social-worker-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/social-worker-kr-ko-v2.webp",
+    "cn": "assets/covers/social-worker-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/social-worker-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -29531,14 +29531,14 @@ window.STORE = {
     "cn": "約 360 頁 (100 畫面) · 2027 美國房地產執照考試 · 10 大領域 · 實戰 12 案例 · 核心 60 選 · 實戰 100 題·解析 100 · 圖解 303 張 · 表 96 個 · 儲存型檢核表 99 盒（605 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/us-realtor-en-en-card.webp",
-    "big_kr": "assets/covers/us-realtor-en-en.webp",
-    "en": "assets/covers/us-realtor-en-en-card.webp",
-    "big_en": "assets/covers/us-realtor-en-en.webp",
-    "jp": "assets/covers/us-realtor-en-en-card.webp",
-    "big_jp": "assets/covers/us-realtor-en-en.webp",
-    "cn": "assets/covers/us-realtor-en-en-card.webp",
-    "big_cn": "assets/covers/us-realtor-en-en.webp"
+    "kr": "assets/covers/us-realtor-en-en-card-v2.webp",
+    "big_kr": "assets/covers/us-realtor-en-en-v2.webp",
+    "en": "assets/covers/us-realtor-en-en-card-v2.webp",
+    "big_en": "assets/covers/us-realtor-en-en-v2.webp",
+    "jp": "assets/covers/us-realtor-en-en-card-v2.webp",
+    "big_jp": "assets/covers/us-realtor-en-en-v2.webp",
+    "cn": "assets/covers/us-realtor-en-en-card-v2.webp",
+    "big_cn": "assets/covers/us-realtor-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -29740,14 +29740,14 @@ window.STORE = {
     "cn": "約 150 頁 (100 畫面) · 圖解 331 點 · 儲存型檢核表 99 盒（516 項） · 條文核心 60 選 · 實戰模擬 100 問·詳細解說 100 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/sharoushi-jp-ja-card.webp",
-    "big_kr": "assets/covers/sharoushi-jp-ja.webp",
-    "en": "assets/covers/sharoushi-jp-ja-card.webp",
-    "big_en": "assets/covers/sharoushi-jp-ja.webp",
-    "jp": "assets/covers/sharoushi-jp-ja-card.webp",
-    "big_jp": "assets/covers/sharoushi-jp-ja.webp",
-    "cn": "assets/covers/sharoushi-jp-ja-card.webp",
-    "big_cn": "assets/covers/sharoushi-jp-ja.webp"
+    "kr": "assets/covers/sharoushi-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/sharoushi-jp-ja-v2.webp",
+    "en": "assets/covers/sharoushi-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/sharoushi-jp-ja-v2.webp",
+    "jp": "assets/covers/sharoushi-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/sharoushi-jp-ja-v2.webp",
+    "cn": "assets/covers/sharoushi-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/sharoushi-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -29949,14 +29949,14 @@ window.STORE = {
     "cn": "約 352 頁 (100 畫面) · 四大專業科目 · 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/bookkeeper-zh-zh-card.webp",
-    "big_kr": "assets/covers/bookkeeper-zh-zh.webp",
-    "en": "assets/covers/bookkeeper-zh-zh-card.webp",
-    "big_en": "assets/covers/bookkeeper-zh-zh.webp",
-    "jp": "assets/covers/bookkeeper-zh-zh-card.webp",
-    "big_jp": "assets/covers/bookkeeper-zh-zh.webp",
-    "cn": "assets/covers/bookkeeper-zh-zh-card.webp",
-    "big_cn": "assets/covers/bookkeeper-zh-zh.webp"
+    "kr": "assets/covers/bookkeeper-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/bookkeeper-zh-zh-v2.webp",
+    "en": "assets/covers/bookkeeper-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/bookkeeper-zh-zh-v2.webp",
+    "jp": "assets/covers/bookkeeper-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/bookkeeper-zh-zh-v2.webp",
+    "cn": "assets/covers/bookkeeper-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/bookkeeper-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -30166,14 +30166,14 @@ window.STORE = {
     "cn": "約 430 頁 (100 畫面) · 筆試 3 科目 · 實技 Excel·Access 12 題型 · Windows 11·Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-comskill-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-comskill-kr-ko.webp",
-    "en": "assets/covers/cert-comskill-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-comskill-kr-ko.webp",
-    "jp": "assets/covers/cert-comskill-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-comskill-kr-ko.webp",
-    "cn": "assets/covers/cert-comskill-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-comskill-kr-ko.webp"
+    "kr": "assets/covers/cert-comskill-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-comskill-kr-ko-v2.webp",
+    "en": "assets/covers/cert-comskill-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-comskill-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-comskill-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-comskill-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-comskill-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-comskill-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -30387,14 +30387,14 @@ window.STORE = {
     "cn": "約 442 頁 (100 畫面) · AICPA CPA Evolution FAR Core（4 小時·50 MCQ＋7 TBS·75 分）· PART 1〜13 · TBS 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cpa-far-en-en-card.webp",
-    "big_kr": "assets/covers/cpa-far-en-en.webp",
-    "en": "assets/covers/cpa-far-en-en-card.webp",
-    "big_en": "assets/covers/cpa-far-en-en.webp",
-    "jp": "assets/covers/cpa-far-en-en-card.webp",
-    "big_jp": "assets/covers/cpa-far-en-en.webp",
-    "cn": "assets/covers/cpa-far-en-en-card.webp",
-    "big_cn": "assets/covers/cpa-far-en-en.webp"
+    "kr": "assets/covers/cpa-far-en-en-card-v2.webp",
+    "big_kr": "assets/covers/cpa-far-en-en-v2.webp",
+    "en": "assets/covers/cpa-far-en-en-card-v2.webp",
+    "big_en": "assets/covers/cpa-far-en-en-v2.webp",
+    "jp": "assets/covers/cpa-far-en-en-card-v2.webp",
+    "big_jp": "assets/covers/cpa-far-en-en-v2.webp",
+    "cn": "assets/covers/cpa-far-en-en-card-v2.webp",
+    "big_cn": "assets/covers/cpa-far-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -30606,14 +30606,14 @@ window.STORE = {
     "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）· 50 題・80 分 · 1 級 80 分・2 級 70 分・3 級 60 分 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-khistory-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-khistory-kr-ko.webp",
-    "en": "assets/covers/cert-khistory-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-khistory-kr-ko.webp",
-    "jp": "assets/covers/cert-khistory-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-khistory-kr-ko.webp",
-    "cn": "assets/covers/cert-khistory-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-khistory-kr-ko.webp"
+    "kr": "assets/covers/cert-khistory-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-khistory-kr-ko-v2.webp",
+    "en": "assets/covers/cert-khistory-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-khistory-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-khistory-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-khistory-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-khistory-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-khistory-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -30832,14 +30832,14 @@ window.STORE = {
     "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 四大科目 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-civil-admin-zh-zh-card.webp",
-    "big_kr": "assets/covers/tw-civil-admin-zh-zh.webp",
-    "en": "assets/covers/tw-civil-admin-zh-zh-card.webp",
-    "big_en": "assets/covers/tw-civil-admin-zh-zh.webp",
-    "jp": "assets/covers/tw-civil-admin-zh-zh-card.webp",
-    "big_jp": "assets/covers/tw-civil-admin-zh-zh.webp",
-    "cn": "assets/covers/tw-civil-admin-zh-zh-card.webp",
-    "big_cn": "assets/covers/tw-civil-admin-zh-zh.webp"
+    "kr": "assets/covers/tw-civil-admin-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tw-civil-admin-zh-zh-v2.webp",
+    "en": "assets/covers/tw-civil-admin-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tw-civil-admin-zh-zh-v2.webp",
+    "jp": "assets/covers/tw-civil-admin-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tw-civil-admin-zh-zh-v2.webp",
+    "cn": "assets/covers/tw-civil-admin-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tw-civil-admin-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -31059,14 +31059,14 @@ window.STORE = {
     "cn": "約 402 頁 (100 畫面) · CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）· 每科最多 90 題·90 分鐘 · 100–900 分制 · 及格 675/700 · PBQ 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 327 張 · 表 88 個 · 儲存型檢核表 101 個(612 項) · 計算卡 26 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-aplus-en-en-card.webp",
-    "big_kr": "assets/covers/comptia-aplus-en-en.webp",
-    "en": "assets/covers/comptia-aplus-en-en-card.webp",
-    "big_en": "assets/covers/comptia-aplus-en-en.webp",
-    "jp": "assets/covers/comptia-aplus-en-en-card.webp",
-    "big_jp": "assets/covers/comptia-aplus-en-en.webp",
-    "cn": "assets/covers/comptia-aplus-en-en-card.webp",
-    "big_cn": "assets/covers/comptia-aplus-en-en.webp"
+    "kr": "assets/covers/comptia-aplus-en-en-card-v2.webp",
+    "big_kr": "assets/covers/comptia-aplus-en-en-v2.webp",
+    "en": "assets/covers/comptia-aplus-en-en-card-v2.webp",
+    "big_en": "assets/covers/comptia-aplus-en-en-v2.webp",
+    "jp": "assets/covers/comptia-aplus-en-en-card-v2.webp",
+    "big_jp": "assets/covers/comptia-aplus-en-en-v2.webp",
+    "cn": "assets/covers/comptia-aplus-en-en-card-v2.webp",
+    "big_cn": "assets/covers/comptia-aplus-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -31277,14 +31277,14 @@ window.STORE = {
     "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 · 筆試5科100題·150分 · 實技筆答式150分·60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-job-counselor-kr-ko-card.webp",
-    "big_kr": "assets/covers/cert-job-counselor-kr-ko.webp",
-    "en": "assets/covers/cert-job-counselor-kr-ko-card.webp",
-    "big_en": "assets/covers/cert-job-counselor-kr-ko.webp",
-    "jp": "assets/covers/cert-job-counselor-kr-ko-card.webp",
-    "big_jp": "assets/covers/cert-job-counselor-kr-ko.webp",
-    "cn": "assets/covers/cert-job-counselor-kr-ko-card.webp",
-    "big_cn": "assets/covers/cert-job-counselor-kr-ko.webp"
+    "kr": "assets/covers/cert-job-counselor-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/cert-job-counselor-kr-ko-v2.webp",
+    "en": "assets/covers/cert-job-counselor-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/cert-job-counselor-kr-ko-v2.webp",
+    "jp": "assets/covers/cert-job-counselor-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/cert-job-counselor-kr-ko-v2.webp",
+    "cn": "assets/covers/cert-job-counselor-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/cert-job-counselor-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -31499,14 +31499,14 @@ window.STORE = {
     "cn": "約 142 頁 (100 畫面) · 2027 證券外務員 一種·二種 · 一種 100 題·160 分·440 分滿分（7成 308 分）· 二種 70 題·120 分·300 分滿分（7成 210 分）· 12 類型 · 考前重要數字·條文 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
-    "big_kr": "assets/covers/shoken-gaimuin-jp-ja.webp",
-    "en": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
-    "big_en": "assets/covers/shoken-gaimuin-jp-ja.webp",
-    "jp": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
-    "big_jp": "assets/covers/shoken-gaimuin-jp-ja.webp",
-    "cn": "assets/covers/shoken-gaimuin-jp-ja-card.webp",
-    "big_cn": "assets/covers/shoken-gaimuin-jp-ja.webp"
+    "kr": "assets/covers/shoken-gaimuin-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/shoken-gaimuin-jp-ja-v2.webp",
+    "en": "assets/covers/shoken-gaimuin-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/shoken-gaimuin-jp-ja-v2.webp",
+    "jp": "assets/covers/shoken-gaimuin-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/shoken-gaimuin-jp-ja-v2.webp",
+    "cn": "assets/covers/shoken-gaimuin-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/shoken-gaimuin-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -31719,14 +31719,14 @@ window.STORE = {
     "cn": "約 392 頁 (100 畫面) · 2027 住宅管理士（補）· 1次 120題·150分 · 2次 80題·100分 · 全科目40分以上＋平均60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/housing-manager-kr-ko-card.webp",
-    "big_kr": "assets/covers/housing-manager-kr-ko.webp",
-    "en": "assets/covers/housing-manager-kr-ko-card.webp",
-    "big_en": "assets/covers/housing-manager-kr-ko.webp",
-    "jp": "assets/covers/housing-manager-kr-ko-card.webp",
-    "big_jp": "assets/covers/housing-manager-kr-ko.webp",
-    "cn": "assets/covers/housing-manager-kr-ko-card.webp",
-    "big_cn": "assets/covers/housing-manager-kr-ko.webp"
+    "kr": "assets/covers/housing-manager-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/housing-manager-kr-ko-v2.webp",
+    "en": "assets/covers/housing-manager-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/housing-manager-kr-ko-v2.webp",
+    "jp": "assets/covers/housing-manager-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/housing-manager-kr-ko-v2.webp",
+    "cn": "assets/covers/housing-manager-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/housing-manager-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -31950,14 +31950,14 @@ window.STORE = {
     "cn": "約 442 頁 (100 畫面) · CFA Level I 2027 · 兩場 135 分鐘（各 90 題）· 180 題 · 三選一 · 答錯不倒扣 · 2026/2027 權重 · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA · Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 個 Item-Set 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 85 個 · 儲存型檢核表 101 個(601 項) · 計算卡 169 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cfa-l1-en-en-card.webp",
-    "big_kr": "assets/covers/cfa-l1-en-en.webp",
-    "en": "assets/covers/cfa-l1-en-en-card.webp",
-    "big_en": "assets/covers/cfa-l1-en-en.webp",
-    "jp": "assets/covers/cfa-l1-en-en-card.webp",
-    "big_jp": "assets/covers/cfa-l1-en-en.webp",
-    "cn": "assets/covers/cfa-l1-en-en-card.webp",
-    "big_cn": "assets/covers/cfa-l1-en-en.webp"
+    "kr": "assets/covers/cfa-l1-en-en-card-v2.webp",
+    "big_kr": "assets/covers/cfa-l1-en-en-v2.webp",
+    "en": "assets/covers/cfa-l1-en-en-card-v2.webp",
+    "big_en": "assets/covers/cfa-l1-en-en-v2.webp",
+    "jp": "assets/covers/cfa-l1-en-en-card-v2.webp",
+    "big_jp": "assets/covers/cfa-l1-en-en-v2.webp",
+    "cn": "assets/covers/cfa-l1-en-en-card-v2.webp",
+    "big_cn": "assets/covers/cfa-l1-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -32179,14 +32179,14 @@ window.STORE = {
     "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 · 華語導遊·華語領隊 3 科 · 外語類科加考外國語 1 科 · 專業科目 50 題·60 分鐘 · 外國語 80 題·80 分鐘 · 各科平均 60 分及格 · 一科 0 分不予及格 · 發展觀光條例 · 民法旅遊專節與定型化契約 · 領隊實務 · 導遊實務 · 帶團實務情境 12 題型 · 考前核心條文與數字 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tour-guide-zh-zh-card.webp",
-    "big_kr": "assets/covers/tour-guide-zh-zh.webp",
-    "en": "assets/covers/tour-guide-zh-zh-card.webp",
-    "big_en": "assets/covers/tour-guide-zh-zh.webp",
-    "jp": "assets/covers/tour-guide-zh-zh-card.webp",
-    "big_jp": "assets/covers/tour-guide-zh-zh.webp",
-    "cn": "assets/covers/tour-guide-zh-zh-card.webp",
-    "big_cn": "assets/covers/tour-guide-zh-zh.webp"
+    "kr": "assets/covers/tour-guide-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tour-guide-zh-zh-v2.webp",
+    "en": "assets/covers/tour-guide-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tour-guide-zh-zh-v2.webp",
+    "jp": "assets/covers/tour-guide-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tour-guide-zh-zh-v2.webp",
+    "cn": "assets/covers/tour-guide-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tour-guide-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -32401,14 +32401,14 @@ window.STORE = {
     "cn": "約 138 頁 (100 畫面) · 日本 危險物取扱者 乙種第4類（乙4）· 五選一 35 題·2 小時 · 各科目 60% 以上 · 報名費 5,300 日圓 · 指定數量與倍數·保安距離·保有空地·第4類 7 品名 · 直前重要用語·計算 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/otsu4-jp-ja-card.webp",
-    "big_kr": "assets/covers/otsu4-jp-ja.webp",
-    "en": "assets/covers/otsu4-jp-ja-card.webp",
-    "big_en": "assets/covers/otsu4-jp-ja.webp",
-    "jp": "assets/covers/otsu4-jp-ja-card.webp",
-    "big_jp": "assets/covers/otsu4-jp-ja.webp",
-    "cn": "assets/covers/otsu4-jp-ja-card.webp",
-    "big_cn": "assets/covers/otsu4-jp-ja.webp"
+    "kr": "assets/covers/otsu4-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/otsu4-jp-ja-v2.webp",
+    "en": "assets/covers/otsu4-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/otsu4-jp-ja-v2.webp",
+    "jp": "assets/covers/otsu4-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/otsu4-jp-ja-v2.webp",
+    "cn": "assets/covers/otsu4-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/otsu4-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -32632,14 +32632,14 @@ window.STORE = {
     "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題 · 三區分各 60 分·總分 180 分中合格 100 分·各區分 19 分以上 · 文字·語彙·文法·讀解·聽解 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/jlpt-n1-zh-zh-card.webp",
-    "big_kr": "assets/covers/jlpt-n1-zh-zh.webp",
-    "en": "assets/covers/jlpt-n1-zh-zh-card.webp",
-    "big_en": "assets/covers/jlpt-n1-zh-zh.webp",
-    "jp": "assets/covers/jlpt-n1-zh-zh-card.webp",
-    "big_jp": "assets/covers/jlpt-n1-zh-zh.webp",
-    "cn": "assets/covers/jlpt-n1-zh-zh-card.webp",
-    "big_cn": "assets/covers/jlpt-n1-zh-zh.webp"
+    "kr": "assets/covers/jlpt-n1-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/jlpt-n1-zh-zh-v2.webp",
+    "en": "assets/covers/jlpt-n1-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/jlpt-n1-zh-zh-v2.webp",
+    "jp": "assets/covers/jlpt-n1-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/jlpt-n1-zh-zh-v2.webp",
+    "cn": "assets/covers/jlpt-n1-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/jlpt-n1-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -32859,14 +32859,14 @@ window.STORE = {
     "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 · 韓國稅務士會 國家公認 · 1級60分鐘·2級90分鐘 · 理論30分＋實務70分(KcLep) · 70分以上合格 · 財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/tax-acct-kr-ko-card.webp",
-    "big_kr": "assets/covers/tax-acct-kr-ko.webp",
-    "en": "assets/covers/tax-acct-kr-ko-card.webp",
-    "big_en": "assets/covers/tax-acct-kr-ko.webp",
-    "jp": "assets/covers/tax-acct-kr-ko-card.webp",
-    "big_jp": "assets/covers/tax-acct-kr-ko.webp",
-    "cn": "assets/covers/tax-acct-kr-ko-card.webp",
-    "big_cn": "assets/covers/tax-acct-kr-ko.webp"
+    "kr": "assets/covers/tax-acct-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/tax-acct-kr-ko-v2.webp",
+    "en": "assets/covers/tax-acct-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/tax-acct-kr-ko-v2.webp",
+    "jp": "assets/covers/tax-acct-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/tax-acct-kr-ko-v2.webp",
+    "cn": "assets/covers/tax-acct-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/tax-acct-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -33093,14 +33093,14 @@ window.STORE = {
     "cn": "約 422 頁 (100 畫面) · CompTIA Network+ N10-009（V9）· 單一考試·最多 90 題·90 分鐘·選擇題＋PBQ · 100–900 分·合格 720 · Networking Concepts 23%·Network Implementation 20%·Network Operations 19%·Network Security 14%·Network Troubleshooting 24% · OSI·TCP/IP·19 埠·子網路·VLSM·IPv6·路由·VLAN·STP·無線·WPA3·SNMP·DHCP·DNS·NTP·VPN·防火牆·PKI·零信任 · 12 個 PBQ 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-net-en-en-card.webp",
-    "big_kr": "assets/covers/comptia-net-en-en.webp",
-    "en": "assets/covers/comptia-net-en-en-card.webp",
-    "big_en": "assets/covers/comptia-net-en-en.webp",
-    "jp": "assets/covers/comptia-net-en-en-card.webp",
-    "big_jp": "assets/covers/comptia-net-en-en.webp",
-    "cn": "assets/covers/comptia-net-en-en-card.webp",
-    "big_cn": "assets/covers/comptia-net-en-en.webp"
+    "kr": "assets/covers/comptia-net-en-en-card-v2.webp",
+    "big_kr": "assets/covers/comptia-net-en-en-v2.webp",
+    "en": "assets/covers/comptia-net-en-en-card-v2.webp",
+    "big_en": "assets/covers/comptia-net-en-en-v2.webp",
+    "jp": "assets/covers/comptia-net-en-en-card-v2.webp",
+    "big_jp": "assets/covers/comptia-net-en-en-v2.webp",
+    "cn": "assets/covers/comptia-net-en-en-card-v2.webp",
+    "big_cn": "assets/covers/comptia-net-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -33322,14 +33322,14 @@ window.STORE = {
     "cn": "約 152 頁 (100 畫面) · 日商簿記3級 · 商業簿記 1 科 · 60 分鐘·100 分·70 分以上合格 · 第1問分錄 45 分·第2問補助簿 20 分·第3問決算 35 分（2027 年 4 月起 45·25·30）· CBT 隨時·統一年 3 次 · 報名費 3,300 日圓 · 簿記基礎·5 要素·現金存款·商品買賣·票據·電子記錄債權·固定資產·租稅公課·股票·試算表·8 大決算整理·精算表·財務報表 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 48 張 · 比較卡 28 張 · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/boki3-jp-ja-card.webp",
-    "big_kr": "assets/covers/boki3-jp-ja.webp",
-    "en": "assets/covers/boki3-jp-ja-card.webp",
-    "big_en": "assets/covers/boki3-jp-ja.webp",
-    "jp": "assets/covers/boki3-jp-ja-card.webp",
-    "big_jp": "assets/covers/boki3-jp-ja.webp",
-    "cn": "assets/covers/boki3-jp-ja-card.webp",
-    "big_cn": "assets/covers/boki3-jp-ja.webp"
+    "kr": "assets/covers/boki3-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/boki3-jp-ja-v2.webp",
+    "en": "assets/covers/boki3-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/boki3-jp-ja-v2.webp",
+    "jp": "assets/covers/boki3-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/boki3-jp-ja-v2.webp",
+    "cn": "assets/covers/boki3-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/boki3-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -33552,14 +33552,14 @@ window.STORE = {
     "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tw-trust-zh-zh-card.webp",
-    "big_kr": "assets/covers/tw-trust-zh-zh.webp",
-    "en": "assets/covers/tw-trust-zh-zh-card.webp",
-    "big_en": "assets/covers/tw-trust-zh-zh.webp",
-    "jp": "assets/covers/tw-trust-zh-zh-card.webp",
-    "big_jp": "assets/covers/tw-trust-zh-zh.webp",
-    "cn": "assets/covers/tw-trust-zh-zh-card.webp",
-    "big_cn": "assets/covers/tw-trust-zh-zh.webp"
+    "kr": "assets/covers/tw-trust-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tw-trust-zh-zh-v2.webp",
+    "en": "assets/covers/tw-trust-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tw-trust-zh-zh-v2.webp",
+    "jp": "assets/covers/tw-trust-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tw-trust-zh-zh-v2.webp",
+    "cn": "assets/covers/tw-trust-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tw-trust-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -33784,14 +33784,14 @@ window.STORE = {
     "cn": "約 414 頁 (100 畫面) · SQLD（SQL 開發者）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模·SQL 基本·SQL 活用·視窗函數·階層查詢 · 高分 12 大陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/sqld-kr-ko-card.webp",
-    "big_kr": "assets/covers/sqld-kr-ko.webp",
-    "en": "assets/covers/sqld-kr-ko-card.webp",
-    "big_en": "assets/covers/sqld-kr-ko.webp",
-    "jp": "assets/covers/sqld-kr-ko-card.webp",
-    "big_jp": "assets/covers/sqld-kr-ko.webp",
-    "cn": "assets/covers/sqld-kr-ko-card.webp",
-    "big_cn": "assets/covers/sqld-kr-ko.webp"
+    "kr": "assets/covers/sqld-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/sqld-kr-ko-v2.webp",
+    "en": "assets/covers/sqld-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/sqld-kr-ko-v2.webp",
+    "jp": "assets/covers/sqld-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/sqld-kr-ko-v2.webp",
+    "cn": "assets/covers/sqld-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/sqld-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -34018,14 +34018,14 @@ window.STORE = {
     "cn": "約 466 頁 (100 畫面) · Microsoft AZ-104: Microsoft Azure Administrator · 100 分鐘·約 40–60 題·1000 分制 700 分合格 · Manage Azure Identities and Governance 20–25%·Implement and Manage Storage 15–20%·Deploy and Manage Azure Compute Resources 20–25%·Implement and Manage Virtual Networking 15–20%·Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID·Azure RBAC·Azure Policy·資源鎖定·儲存體帳戶·LRS·ZRS·GRS·GZRS·RA-GRS·SAS·Blob·Azure Files·VM·VMSS·ARM·Bicep·App Service·容器·VNet·NSG·負載平衡·VPN Gateway·ExpressRoute·私人端點·Azure Monitor·KQL·Backup·Site Recovery · 12 Scenario Patterns · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/azure-az104-en-en-card.webp",
-    "big_kr": "assets/covers/azure-az104-en-en.webp",
-    "en": "assets/covers/azure-az104-en-en-card.webp",
-    "big_en": "assets/covers/azure-az104-en-en.webp",
-    "jp": "assets/covers/azure-az104-en-en-card.webp",
-    "big_jp": "assets/covers/azure-az104-en-en.webp",
-    "cn": "assets/covers/azure-az104-en-en-card.webp",
-    "big_cn": "assets/covers/azure-az104-en-en.webp"
+    "kr": "assets/covers/azure-az104-en-en-card-v2.webp",
+    "big_kr": "assets/covers/azure-az104-en-en-v2.webp",
+    "en": "assets/covers/azure-az104-en-en-card-v2.webp",
+    "big_en": "assets/covers/azure-az104-en-en-v2.webp",
+    "jp": "assets/covers/azure-az104-en-en-card-v2.webp",
+    "big_jp": "assets/covers/azure-az104-en-en-v2.webp",
+    "cn": "assets/covers/azure-az104-en-en-card-v2.webp",
+    "big_cn": "assets/covers/azure-az104-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -34256,14 +34256,14 @@ window.STORE = {
     "cn": "約 374 頁 (100 畫面) · ADSP（資料分析準專家）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 10 題 20 分＋第3科目 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解·資料分析規劃·資料分析·統計分析·資料探勘 · 高分 12 大計算與陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/adsp-kr-ko-card.webp",
-    "big_kr": "assets/covers/adsp-kr-ko.webp",
-    "en": "assets/covers/adsp-kr-ko-card.webp",
-    "big_en": "assets/covers/adsp-kr-ko.webp",
-    "jp": "assets/covers/adsp-kr-ko-card.webp",
-    "big_jp": "assets/covers/adsp-kr-ko.webp",
-    "cn": "assets/covers/adsp-kr-ko-card.webp",
-    "big_cn": "assets/covers/adsp-kr-ko.webp"
+    "kr": "assets/covers/adsp-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/adsp-kr-ko-v2.webp",
+    "en": "assets/covers/adsp-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/adsp-kr-ko-v2.webp",
+    "jp": "assets/covers/adsp-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/adsp-kr-ko-v2.webp",
+    "cn": "assets/covers/adsp-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/adsp-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -34469,14 +34469,14 @@ window.STORE = {
     "cn": "約 152 頁 (100 畫面) · FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）· 2026 年度 CBT 方式 · 学科 60 題 90 分·36 分以上（60 分滿分）／實技 20 題 60 分·60 分以上（100 分滿分）· 受檢費 學科 4,000 円·實技 4,000 円 · 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 實戰模擬 100 問 · 詳細解析 100 · 考前核心 60 選 · 附錄 A〜G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/fp3-jp-ja-card.webp",
-    "big_kr": "assets/covers/fp3-jp-ja.webp",
-    "en": "assets/covers/fp3-jp-ja-card.webp",
-    "big_en": "assets/covers/fp3-jp-ja.webp",
-    "jp": "assets/covers/fp3-jp-ja-card.webp",
-    "big_jp": "assets/covers/fp3-jp-ja.webp",
-    "cn": "assets/covers/fp3-jp-ja-card.webp",
-    "big_cn": "assets/covers/fp3-jp-ja.webp"
+    "kr": "assets/covers/fp3-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/fp3-jp-ja-v2.webp",
+    "en": "assets/covers/fp3-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/fp3-jp-ja-v2.webp",
+    "jp": "assets/covers/fp3-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/fp3-jp-ja-v2.webp",
+    "cn": "assets/covers/fp3-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/fp3-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -34699,14 +34699,14 @@ window.STORE = {
     "cn": "約 394 頁 (100 畫面) · 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例 · 民法 · 土地法 · 公寓大廈管理條例 · 消費者保護法 · 公平交易法 · 平均地權條例 2.0 · 實價登錄 2.0 · 房地合一稅 2.0 · 土地增值稅 · 契稅 · 房屋稅 2.0 · 地價稅 · 贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-re-agent-zh-zh-card.webp",
-    "big_kr": "assets/covers/tw-re-agent-zh-zh.webp",
-    "en": "assets/covers/tw-re-agent-zh-zh-card.webp",
-    "big_en": "assets/covers/tw-re-agent-zh-zh.webp",
-    "jp": "assets/covers/tw-re-agent-zh-zh-card.webp",
-    "big_jp": "assets/covers/tw-re-agent-zh-zh.webp",
-    "cn": "assets/covers/tw-re-agent-zh-zh-card.webp",
-    "big_cn": "assets/covers/tw-re-agent-zh-zh.webp"
+    "kr": "assets/covers/tw-re-agent-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tw-re-agent-zh-zh-v2.webp",
+    "en": "assets/covers/tw-re-agent-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tw-re-agent-zh-zh-v2.webp",
+    "jp": "assets/covers/tw-re-agent-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tw-re-agent-zh-zh-v2.webp",
+    "cn": "assets/covers/tw-re-agent-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tw-re-agent-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -34934,14 +34934,14 @@ window.STORE = {
     "cn": "約 384 頁 (100 畫面) · 2027 韓國駕照筆試（1種·2種普通）· 韓國道路交通公團 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕·事故處理·記點·行政處分 · 高分 12 大混淆陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/driver-license-kr-ko-card.webp",
-    "big_kr": "assets/covers/driver-license-kr-ko.webp",
-    "en": "assets/covers/driver-license-kr-ko-card.webp",
-    "big_en": "assets/covers/driver-license-kr-ko.webp",
-    "jp": "assets/covers/driver-license-kr-ko-card.webp",
-    "big_jp": "assets/covers/driver-license-kr-ko.webp",
-    "cn": "assets/covers/driver-license-kr-ko-card.webp",
-    "big_cn": "assets/covers/driver-license-kr-ko.webp"
+    "kr": "assets/covers/driver-license-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/driver-license-kr-ko-v2.webp",
+    "en": "assets/covers/driver-license-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/driver-license-kr-ko-v2.webp",
+    "jp": "assets/covers/driver-license-kr-ko-card-v2.webp",
+    "big_jp": "assets/covers/driver-license-kr-ko-v2.webp",
+    "cn": "assets/covers/driver-license-kr-ko-card-v2.webp",
+    "big_cn": "assets/covers/driver-license-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -35142,14 +35142,14 @@ window.STORE = {
     "cn": "約 444 頁 (100 畫面) · 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/aws-clf-en-en-card.webp",
-    "big_kr": "assets/covers/aws-clf-en-en.webp",
-    "en": "assets/covers/aws-clf-en-en-card.webp",
-    "big_en": "assets/covers/aws-clf-en-en.webp",
-    "jp": "assets/covers/aws-clf-en-en-card.webp",
-    "big_jp": "assets/covers/aws-clf-en-en.webp",
-    "cn": "assets/covers/aws-clf-en-en-card.webp",
-    "big_cn": "assets/covers/aws-clf-en-en.webp"
+    "kr": "assets/covers/aws-clf-en-en-card-v2.webp",
+    "big_kr": "assets/covers/aws-clf-en-en-v2.webp",
+    "en": "assets/covers/aws-clf-en-en-card-v2.webp",
+    "big_en": "assets/covers/aws-clf-en-en-v2.webp",
+    "jp": "assets/covers/aws-clf-en-en-card-v2.webp",
+    "big_jp": "assets/covers/aws-clf-en-en-v2.webp",
+    "cn": "assets/covers/aws-clf-en-en-card-v2.webp",
+    "big_cn": "assets/covers/aws-clf-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -35350,14 +35350,14 @@ window.STORE = {
     "cn": "約 446 頁 (100 畫面) · 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/finra-sie-en-en-card.webp",
-    "big_kr": "assets/covers/finra-sie-en-en.webp",
-    "en": "assets/covers/finra-sie-en-en-card.webp",
-    "big_en": "assets/covers/finra-sie-en-en.webp",
-    "jp": "assets/covers/finra-sie-en-en-card.webp",
-    "big_jp": "assets/covers/finra-sie-en-en.webp",
-    "cn": "assets/covers/finra-sie-en-en-card.webp",
-    "big_cn": "assets/covers/finra-sie-en-en.webp"
+    "kr": "assets/covers/finra-sie-en-en-card-v2.webp",
+    "big_kr": "assets/covers/finra-sie-en-en-v2.webp",
+    "en": "assets/covers/finra-sie-en-en-card-v2.webp",
+    "big_en": "assets/covers/finra-sie-en-en-v2.webp",
+    "jp": "assets/covers/finra-sie-en-en-card-v2.webp",
+    "big_jp": "assets/covers/finra-sie-en-en-v2.webp",
+    "cn": "assets/covers/finra-sie-en-en-card-v2.webp",
+    "big_cn": "assets/covers/finra-sie-en-en-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -35570,14 +35570,14 @@ window.STORE = {
     "cn": "約 220 頁 (100 畫面) · 圖解 367 點 · 儲存型檢核表 100 盒（572 項） · 表 104 點 · 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選（C01~C60） · 實戰模擬 100 題＋詳細解析 100 · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/eisei-jp-ja-card.webp",
-    "big_kr": "assets/covers/eisei-jp-ja.webp",
-    "en": "assets/covers/eisei-jp-ja-card.webp",
-    "big_en": "assets/covers/eisei-jp-ja.webp",
-    "jp": "assets/covers/eisei-jp-ja-card.webp",
-    "big_jp": "assets/covers/eisei-jp-ja.webp",
-    "cn": "assets/covers/eisei-jp-ja-card.webp",
-    "big_cn": "assets/covers/eisei-jp-ja.webp"
+    "kr": "assets/covers/eisei-jp-ja-card-v2.webp",
+    "big_kr": "assets/covers/eisei-jp-ja-v2.webp",
+    "en": "assets/covers/eisei-jp-ja-card-v2.webp",
+    "big_en": "assets/covers/eisei-jp-ja-v2.webp",
+    "jp": "assets/covers/eisei-jp-ja-card-v2.webp",
+    "big_jp": "assets/covers/eisei-jp-ja-v2.webp",
+    "cn": "assets/covers/eisei-jp-ja-card-v2.webp",
+    "big_cn": "assets/covers/eisei-jp-ja-v2.webp"
    },
    "previews": {
     "kr": [],
@@ -35791,14 +35791,14 @@ window.STORE = {
     "cn": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法 · 業務員管理規則 · 洗錢防制法 · 個資法 · 金融消費者保護法 · 壽險 · 年金 · 健康 · 傷害 · 稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-life-ins-zh-zh-card.webp",
-    "big_kr": "assets/covers/tw-life-ins-zh-zh.webp",
-    "en": "assets/covers/tw-life-ins-zh-zh-card.webp",
-    "big_en": "assets/covers/tw-life-ins-zh-zh.webp",
-    "jp": "assets/covers/tw-life-ins-zh-zh-card.webp",
-    "big_jp": "assets/covers/tw-life-ins-zh-zh.webp",
-    "cn": "assets/covers/tw-life-ins-zh-zh-card.webp",
-    "big_cn": "assets/covers/tw-life-ins-zh-zh.webp"
+    "kr": "assets/covers/tw-life-ins-zh-zh-card-v2.webp",
+    "big_kr": "assets/covers/tw-life-ins-zh-zh-v2.webp",
+    "en": "assets/covers/tw-life-ins-zh-zh-card-v2.webp",
+    "big_en": "assets/covers/tw-life-ins-zh-zh-v2.webp",
+    "jp": "assets/covers/tw-life-ins-zh-zh-card-v2.webp",
+    "big_jp": "assets/covers/tw-life-ins-zh-zh-v2.webp",
+    "cn": "assets/covers/tw-life-ins-zh-zh-card-v2.webp",
+    "big_cn": "assets/covers/tw-life-ins-zh-zh-v2.webp"
    },
    "previews": {
     "kr": [],
