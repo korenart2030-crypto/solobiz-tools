@@ -3,13 +3,13 @@
    · HTML(페이지)은 네트워크 우선 → 실패 시 캐시 → 그래도 없으면 언어별 스토어 홈.
    · 정적 자산(js/css/아이콘/매니페스트)은 캐시 우선 + 백그라운드 갱신.
    · 캐시 판을 올리면(아래 CACHE 문자열) 기존 캐시를 모두 삭제한다. */
-var CACHE = 'korenart-pwa-v1-20261222cj2';
+var CACHE = 'korenart-pwa-v1-20261222fixloop1';
 var CORE = [
   '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
   '/assets/favicon.svg',
   '/store/assets/css/sub-modal.css?v=20261222ub1',
   '/store/assets/css/master-frame.css?v=20261222ub1',
-  '/store/assets/js/master-frame.mf3.js?v=20261222mf3',
+  '/store/assets/js/master-frame.mf5.js?v=20261222fixloop1',
   '/__app-start-sync.html',
   '/store/assets/js/sub-modal.ub1.js?v=20261222ub1',
   '/store/assets/data/checkout-links.json',

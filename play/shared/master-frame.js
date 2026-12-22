@@ -234,6 +234,7 @@
       for (var i = 0; i < els.length; i++) ensureBlankRel(els[i]);
     } catch (e) {}
   }
+  var kpExtOpening = 0;   /* 2026-12-22 P0 재진입 가드 */
   function onGlobalDocClick(ev) {
     try {
       if (!ev || ev.defaultPrevented) return;
@@ -245,9 +246,15 @@
       if (!ext) return;
       if (!inStandaloneOrAppMode()) return;   /* 일반 브라우저 탭에서는 기본 동작(새 탭) 유지 */
       ev.preventDefault();
-      var w = null;
-      try { w = window.open(ext, '_blank', 'noopener,noreferrer'); } catch (e0) { w = null; }
-      if (!w) { try { var f = document.createElement('a'); f.href = ext; f.target = '_blank'; f.rel = 'noopener noreferrer'; f.style.display = 'none'; document.body.appendChild(f); f.click(); setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 800); } catch (e1) {} }
+      /* 2026-12-22 P0: 'noopener' 로 window.open() 하면 스펙상 반환이 항상 null 이라 예전 if(!w) 대체 경로(합성 <a> f.click())가
+         캡처 리스너로 다시 들어와 무한 재귀(끝없는 새 탭 → 브라우저 크래시)를 일으켰다. 대체 경로를 완전히 제거하고 1회만 연다. */
+      if (kpExtOpening) return;                  /* 재진입(합성 클릭·연타) 시 중복 창 열기 차단 */
+      if (a.getAttribute && a.getAttribute('data-kp-ext-opened') === '1') return;
+      try { a.setAttribute('data-kp-ext-opened', '1'); } catch (e1) {}
+      kpExtOpening = 1;
+      try { window.open(ext, '_blank', 'noopener,noreferrer'); } catch (e0) {}
+      setTimeout(function () { kpExtOpening = 0; }, 150);
+      setTimeout(function () { try { a.removeAttribute('data-kp-ext-opened'); } catch (e2) {} }, 800);
     } catch (e) {}
   }
   try { document.addEventListener('click', onGlobalDocClick, true); } catch (e) {}
