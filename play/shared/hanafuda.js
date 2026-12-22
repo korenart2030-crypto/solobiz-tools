@@ -155,7 +155,7 @@
       if (ctx && ctx.duel) root.appendChild(KP.h('div', { class: 'statusbar', text: '1:1 対戦は準備中です — まずはAIとお楽しみください。' }));
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('hanafuda'));
       var stageNo = big ? 15 : (ctx.stage || 0);
-      var seed = big ? (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) : (8300 + stageNo * 137);
+      var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff) ^ (stageNo * 2654435761)) >>> 0) || 1;
       var st = newRound(seed, stageNo);
       var alive = true, timer = 0, phase = 'p_turn'; /* p_turn | modal_choice | modal_koikoi | a_turn | over */
       try { document.getElementById('gameview').classList.add('gv--hanafuda'); } catch (e) {}

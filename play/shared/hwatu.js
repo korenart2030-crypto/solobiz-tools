@@ -222,7 +222,7 @@
       if (ctx && ctx.duel) root.appendChild(KP.h('div', { class: 'statusbar', text: '1:1 친선 대결은 준비 중이에요 — 혼자 AI와 먼저 즐겨 보세요!' }));
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('hwatu'));
       var stageNo = big ? 15 : (ctx.stage || 0);
-      var seed = big ? (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) : (7100 + stageNo * 97);
+      var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff) ^ (stageNo * 2654435761)) >>> 0) || 1;
       var st = detectDecl(newRound(seed, stageNo));
       var alive = true, timer = 0, phase = 'p_turn'; /* p_turn | modal_choice | modal_gostop | busy | a_turn | over */
       var pendingChoice = null, prevFlags = {};

@@ -204,7 +204,7 @@
     titleKey: 'g_twmahjong',
     stages: STAGES,
     render: function (root, ctx) {
-      var seed = 9400 + ctx.stage * 131;
+      var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff) ^ ((ctx.stage || 0) * 2654435761)) >>> 0) || 1;
       var st = newRound(ctx.stage, seed);
       var alive = true, timer = 0;
       ctx.onCleanup(function () { alive = false; clearTimeout(timer); });
