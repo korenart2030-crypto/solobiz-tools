@@ -23,6 +23,17 @@
     return { average_rating: Math.round((s / list.length) * 10) / 10, review_count: list.length };
   }
   var cur = { slug: '', box: null, list: [], summary: { average_rating: 0, review_count: 0 }, offset: 0, hasMore: false, rating: 0, loading: false, submitting: false };
+  /* 2026-12-22 — 리뷰란 제목 옆에 '출판과 개발에 반영' 안내 (7개국) */
+  var RV_TITLE = {
+    ko: '리뷰 (출판과 개발에 반영하겠습니다)',
+    en: 'Reviews (Used to improve our books & games)',
+    ja: 'レビュー（出版・開発の改善に反映します）',
+    zh: '評論（將反映於出版與開發改進）',
+    de: 'Bewertungen (Fließt in Bücher & Spiele ein)',
+    fr: 'Avis (Pris en compte pour nos livres et jeux)',
+    es: 'Reseñas (Lo aplicamos en libros y juegos)'
+  };
+  function rvTitle() { return RV_TITLE[String(KP.lang || 'ko').toLowerCase()] || KP.t('rvTitle'); }
 
   function safeHtml(s) { return String(s == null ? '' : s).replace(/</g, '&lt;'); }
   function starsText(n) { var t = ''; for (var i = 1; i <= 5; i++) t += i <= Math.round(n) ? '★' : '☆'; return t; }
@@ -58,11 +69,11 @@
 
   function render(host, slug) {
     KP.clear(host);
-    var box = KP.h('section', { class: 'rvbox', 'data-rv-slug': slug, 'data-rv-state': 'loading', 'aria-label': KP.t('rvTitle') });
+    var box = KP.h('section', { class: 'rvbox', 'data-rv-slug': slug, 'data-rv-state': 'loading', 'aria-label': rvTitle() });
     cur.box = box;
     var sum = KP.h('div', { class: 'rvbox__summary', 'data-rv-summary': '1' });
     box.appendChild(KP.h('div', { class: 'rvbox__head' }, [
-      KP.h('b', { class: 'rvbox__title', text: KP.t('rvTitle') }),
+      KP.h('b', { class: 'rvbox__title', text: rvTitle() }),
       KP.h('span', { class: 'rvbox__sub', text: KP.t('rvSub') })
     ]));
     box.appendChild(sum);

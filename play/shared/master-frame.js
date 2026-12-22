@@ -11,6 +11,16 @@
    ============================================================ */
 (function () {
   'use strict';
+  /* 2026-12-22 — 설치 프롬프트(beforeinstallprompt)를 놓치지 않도록 스크립트 최상단에서 즉시 리스너 등록.
+     어느 스크립트(pwa.js 등)보다 먼저 걸려도 window.__kpDeferredPrompt 에 보관해 설치 버튼에서 바로 prompt() 한다. */
+  try {
+    if (!('__kpDeferredPrompt' in window)) window.__kpDeferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try { e.preventDefault(); } catch (e1) {}
+      window.__kpDeferredPrompt = e;
+    });
+    window.addEventListener('appinstalled', function () { window.__kpDeferredPrompt = null; });
+  } catch (e0) {}
   if (window.KORENART_MASTER_FRAME) return;
   try {
     if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) return;
@@ -26,7 +36,13 @@
   var GK = 'https://' + 'gameok' + '.net';
   var K_START = 'korenart_start_screen_v1';
   var K_FROMAPP = 'korenart_from_app_v1';
-  var VERSION = '2026-12-22mf2';
+  var VERSION = '2026-12-22mf3';
+  /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
+  var UA = '';
+  try { UA = navigator.userAgent || ''; } catch (e0) {}
+  var IS_ANDROID = /Android/i.test(UA);
+  var IS_INAPP_UA = /SamsungBrowser|NAVER|KAKAOTALK|Daum|Instagram|FBAN|FBAV|Line|wv\)/i.test(UA);
+  var IS_ANDROID_NONCHROME = IS_ANDROID && (!/Chrome\/\d+/i.test(UA) || IS_INAPP_UA);
   /* 2026-12-22 — 단일 도메인(korenart.kr) 무주소창 통합 PWA: ?install=1 로 들어오면 설치 모달을 바로 연다 */
   var INSTALL_INTENT = /(?:[?&])install=1(?:&|$)/.test(location.search || '');
   function normStartVal(v) { return v === 'game' ? 'play' : v; }
@@ -259,11 +275,16 @@
   var MODAL = { ov: null, open: false, saved: '' };
   var deferredInstall = null;
   try {
-    window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e1) {} deferredInstall = e; });
+    window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e1) {} deferredInstall = e; window.__kpDeferredPrompt = e; });
   } catch (e) {}
   try {
-    window.addEventListener('appinstalled', function () { deferredInstall = null; applyInstallVisibility(); });
+    window.addEventListener('appinstalled', function () { deferredInstall = null; window.__kpDeferredPrompt = null; applyInstallVisibility(); });
   } catch (e) {}
+  function getDeferredPrompt() {
+    try { if (window.__kpDeferredPrompt && typeof window.__kpDeferredPrompt.prompt === 'function') return window.__kpDeferredPrompt; } catch (e0) {}
+    if (deferredInstall && typeof deferredInstall.prompt === 'function') return deferredInstall;
+    return null;
+  }
 
   function openStart() {
     ensureModal();
@@ -343,24 +364,101 @@
     if (ib) ib.hidden = !!hide;
     if (note) note.hidden = !!hide;
   }
-  function onInstallClick() {
-    /* 2026-12-22 — 어디서 설치하든 korenart.kr 단일 도메인 통합 PWA(scope "/") 하나로:
-       gameok.net 에서는 그 자리에서 설치하지 않고 korenart.kr 설치 화면으로 이동한다. */
-    if (IS_GAMEOK) {
-      /* 2026-12-22 — 설치 버튼을 누르면 모달에서 고른(또는 저장된) 시작 화면 설정을 그대로 korenart.kr 설치 화면으로 넘긴다 */
-      var stPick = curScreen();
-      if (stPick !== 'store' && stPick !== 'play' && stPick !== 'fortune') stPick = 'play';
-      try { location.href = KA + '/?install=1&start=' + encodeURIComponent(stPick) + '&lang=' + encodeURIComponent(LANG); } catch (e) {}
-      return;
-    }
+  function installPickStart() {
+    var v = curScreen();
+    if (v !== 'store' && v !== 'play' && v !== 'fortune') v = IS_GAMEOK ? 'play' : 'store';
+    return v;
+  }
+  /* 안드로이드에서 크롬이 아닌 브라우저(네이버·카톡·다음·인스타·삼성인터넷 등) → 크롬 앱을 즉시 자동 실행하는 intent://
+     크롬에서 ?install=1 이 열리면 마스터 프레임이 시작 화면 모달을 자동으로 띄우고, 그 안의 설치 버튼이 네이티브 설치 창을 연다. */
+  function installIntentUrl() {
+    var hostName = IS_GAMEOK ? 'korenart.kr' : String(location.host || '');
+    var st = installPickStart();
+    return 'intent://' + hostName + '/?install=1&start=' + encodeURIComponent(st) + '&lang=' + encodeURIComponent(LANG) +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  function installBtnEl() { return MODAL.ov && MODAL.ov.querySelector('[data-mpf="install"]'); }
+  function setInstallBtnLabel(txt) {
+    var ib = installBtnEl();
+    if (!ib) return;
+    if (!ib.getAttribute('data-label0')) ib.setAttribute('data-label0', ib.textContent || '');
+    ib.textContent = txt || ib.getAttribute('data-label0');
+  }
+  /* 마지막 수단 안내 — 모달 안에서 눈에 띄는 강조 카드로 바로 보이게 (scrollIntoView) */
+  function showInstallGuide(msg) {
     var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
-    if (deferredInstall && typeof deferredInstall.prompt === 'function') {
-      try { deferredInstall.prompt(); } catch (e) {}
-      deferredInstall = null;
+    if (!g) return;
+    g.hidden = false;
+    g.style.cssText = 'display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF4D6;border:2px solid #C2410C;box-shadow:0 6px 18px rgba(194,65,12,.18);font-size:13.5px;line-height:1.5;color:#5A3A0B;font-weight:800';
+    if (msg) g.textContent = msg;
+    try { g.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { g.scrollIntoView(true); } catch (e1) {} }
+  }
+  function hideInstallGuide() {
+    var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
+    if (g) g.hidden = true;
+  }
+  function runNativePrompt(dp) {
+    try {
+      setInstallBtnLabel('⏳ 설치 창 여는 중…');
+      var p = dp.prompt();
+      function clearPrompt() { window.__kpDeferredPrompt = null; deferredInstall = null; setInstallBtnLabel(); }
+      if (dp.userChoice && dp.userChoice.then) {
+        dp.userChoice.then(clearPrompt).catch(clearPrompt);
+      } else {
+        clearPrompt();
+      }
+      if (p && p.catch) p.catch(function () { setInstallBtnLabel(); });
+    } catch (e) {
+      setInstallBtnLabel();
+      showInstallGuide();
+    }
+  }
+  function onInstallClick() {
+    hideInstallGuide();
+    /* 1) 안드로이드에서 크롬이 아닌 모든 브라우저 → 안내글 없이 즉시 크롬 앱 자동 실행(intent://) */
+    if (IS_ANDROID_NONCHROME) {
+      var intent = installIntentUrl();
+      try { location.href = intent; } catch (e) {}
+      /* 크롬이 열리지 않고 페이지가 그대로 남은 경우에만 1.4초 뒤 최소 안내 */
+      setTimeout(function () { try { if (document.visibilityState !== 'hidden') showInstallGuide(); } catch (e) {} }, 1400);
       return;
     }
-    /* 네이버앱·카톡 등 인앱브라우저 → 크롬으로 열기 안내 */
-    if (g) g.hidden = false;
+    /* 2) gameok.net — 통합 PWA 설치 화면(korenart.kr/?install=1)으로 이동 */
+    if (IS_GAMEOK) {
+      try { location.href = KA + '/?install=1&start=' + encodeURIComponent(installPickStart()) + '&lang=' + encodeURIComponent(LANG); } catch (e) {}
+      return;
+    }
+    /* 3) 크롬 — beforeinstallprompt 를 잡았으면 즉시 네이티브 설치 팝업 */
+    var dp = getDeferredPrompt();
+    if (dp) { runNativePrompt(dp); return; }
+    /* 4) 아직 안 잡힌 크롬 — SW ready 후 최대 400ms 기다려 늦게 오는 beforeinstallprompt 도 잡아 prompt() 실행 */
+    setInstallBtnLabel('⏳ 설치 창 준비 중…');
+    var settled = false, started = Date.now();
+    function onLate(e) { try { e.preventDefault(); } catch (e0) {} window.__kpDeferredPrompt = e; deferredInstall = e; }
+    try { window.addEventListener('beforeinstallprompt', onLate); } catch (e) {}
+    function finishWait() {
+      if (settled) return;
+      settled = true;
+      try { window.removeEventListener('beforeinstallprompt', onLate); } catch (e) {}
+      var late = getDeferredPrompt();
+      if (late) { runNativePrompt(late); return; }
+      setInstallBtnLabel();
+      /* 정말 크롬 정책상 prompt() 가 막힌 상태(이미 설치됨 등)일 때만 눈에 띄는 안내 */
+      showInstallGuide();
+    }
+    function pollPrompt() {
+      if (settled) return;
+      if (getDeferredPrompt() || Date.now() - started >= 400) { finishWait(); return; }
+      setTimeout(pollPrompt, 60);
+    }
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready && navigator.serviceWorker.ready.then) {
+        navigator.serviceWorker.ready.then(function () { setTimeout(pollPrompt, 0); }).catch(function () { pollPrompt(); });
+        setTimeout(pollPrompt, 80);
+      } else {
+        pollPrompt();
+      }
+    } catch (e) { pollPrompt(); }
   }
   function setStartScreen(v) {
     if (v !== 'store' && v !== 'play' && v !== 'fortune') return;
@@ -565,13 +663,38 @@
       if (INSTALL_INTENT && !INAPP) {
         try { setTimeout(function () { try { if (!MODAL.open) openStart(); } catch (e) {} }, 260); } catch (e) {}
       }
+      /* 카드 표지 위 캡슐이 배지 옆에서 너무 좁아지면(56px 미만) 숨긴다 — 탭·검색 전환 뒤에도 다시 계산 */
+      try {
+        fitCardCats();
+        setTimeout(fitCardCats, 500);
+        window.addEventListener('resize', function () { try { fitCardCats(); } catch (e) {} });
+        document.addEventListener('click', function () { setTimeout(fitCardCats, 60); }, true);
+        document.addEventListener('input', function () { setTimeout(fitCardCats, 60); }, true);
+      } catch (e) {}
     } catch (e) { if (window.console && console.warn) console.warn('master-frame:', e); }
+  }
+
+  function fitCardCats() {
+    try {
+      var medias = document.querySelectorAll('.card__media');
+      for (var i = 0; i < medias.length; i++) {
+        var m = medias[i];
+        var cat = m.querySelector('.card__cat');
+        if (!cat) continue;
+        if (m.className.indexOf('mpf-cat-tight') >= 0) m.classList.remove('mpf-cat-tight');
+        if (!m.querySelector('.badge-launch,.badge-free')) continue;
+        var w = cat.clientWidth;
+        if (w <= 0) continue;   /* 화면에 숨겨진 카드(미선택 탭·검색 제외) */
+        if (w < 56) m.classList.add('mpf-cat-tight');
+      }
+    } catch (e) {}
   }
 
   window.KORENART_MASTER_FRAME = {
     version: VERSION, lang: LANG, page: PAGE, active: ACTIVE, inApp: INAPP, standalone: STANDALONE,
     openStart: openStart, closeStart: closeStart, getStartScreen: getStartScreen, curScreen: curScreen,
-    setStartScreen: setStartScreen, refresh: refresh
+    setStartScreen: setStartScreen, refresh: refresh,
+    installIntentUrl: installIntentUrl, onInstallClick: onInstallClick, fitCardCats: fitCardCats
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);

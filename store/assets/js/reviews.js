@@ -20,7 +20,7 @@
   var I18N = {
     ko: {
       kicker: 'READER REVIEWS · 독자 솔직 후기',
-      title: '솔직한 리뷰를 남겨주세요!',
+      title: '리뷰 (출판과 개발에 반영하겠습니다)',
       sub: '칭찬이든 건의사항이든 솔직한 리뷰를 남겨 주세요. 남겨 주신 의견은 책 내용과 운영에 바로 반영하겠습니다!',
       jump: '★ 평점 · 리뷰 보기 ↓',
       avgUnit: '/ 5',
@@ -55,7 +55,7 @@
     },
     en: {
       kicker: 'READER REVIEWS · HONEST FEEDBACK',
-      title: 'Please leave an honest review!',
+      title: 'Reviews (Used to improve our books & games)',
       sub: 'Praise or suggestions—leave an honest review. Your feedback goes straight into improving our books and store!',
       jump: '★ Rating · Read reviews ↓',
       avgUnit: '/ 5',
@@ -90,7 +90,7 @@
     },
     ja: {
       kicker: 'READER REVIEWS · 読者の率直な感想',
-      title: '率直なレビューを残してください！',
+      title: 'レビュー（出版・開発の改善に反映します）',
       sub: 'ご感想でもご要望でも、ぜひ率直なレビューをお寄せください。いただいたご意見は本の内容や運営にすぐ反映します！',
       jump: '★ 評価・レビューを見る ↓',
       avgUnit: '/ 5',
@@ -125,7 +125,7 @@
     },
     zh: {
       kicker: 'READER REVIEWS · 讀者真實評價',
-      title: '請留下真實的評價！',
+      title: '評論（將反映於出版與開發改進）',
       sub: '無論是稱讚還是建議，都歡迎留下真實評價。您的意見會直接反映在書籍內容與網站改進上！',
       jump: '★ 評分・查看評價 ↓',
       avgUnit: '/ 5',
@@ -157,13 +157,118 @@
       errGeneric: '評價發佈失敗，請稍後再試。',
       pointsSuffix: '分',
       dateLocale: 'zh-TW'
+    },
+    de: {
+      kicker: 'READER REVIEWS · EHRLICHE BEWERTUNGEN',
+      title: 'Bewertungen (Fließt in Bücher & Spiele ein)',
+      sub: 'Lob oder Verbesserungsvorschlag – schreiben Sie eine ehrliche Bewertung. Ihr Feedback fließt direkt in unsere Bücher und Spiele ein!',
+      jump: '★ Bewertung · Rezensionen lesen ↓',
+      avgUnit: '/ 5',
+      countUnit: 'Bewertungen',
+      noReviews: 'Noch keine Bewertungen. Schreiben Sie die erste ehrliche Bewertung!',
+      ratingLabel: 'Sterne (1–5)',
+      starNames: ['Mangelhaft', 'Geht besser', 'Okay', 'Gut', 'Ausgezeichnet'],
+      starAria: '{n} Sterne',
+      nicknameLabel: 'Spitzname (optional)',
+      nicknamePlaceholder: 'Leer lassen für anonym',
+      commentLabel: 'Ihre ehrliche Bewertung',
+      commentPlaceholder: 'Was hat gefallen? Was kann besser werden? (mind. 2 Zeichen)',
+      submit: 'Bewertung senden',
+      submitting: 'Wird gesendet…',
+      thanks: 'Danke für Ihre ehrliche Bewertung! Wir setzen sie sofort zur Verbesserung ein.',
+      listTitle: 'Neueste Bewertungen',
+      memberBadge: 'Mitglied',
+      more: 'Mehr Bewertungen',
+      loading: 'Wird geladen…',
+      offlineNote: 'Bewertungen werden gleich angezeigt.',
+      errRating: 'Bitte 1 bis 5 Sterne wählen.',
+      errCommentShort: 'Bitte mindestens 2 Zeichen schreiben.',
+      errCommentLong: 'Bitte höchstens 1.500 Zeichen schreiben.',
+      errSpamUrl: 'Bewertungen mit Links oder Kontaktdaten können nicht gesendet werden.',
+      errProfanity: 'Bewertungen mit Beleidigungen können nicht gesendet werden.',
+      errSpam: 'Das sieht nach Spam aus. Bitte schreiben Sie eine echte Bewertung.',
+      errRate: 'Bitte warten Sie einen Moment, bevor Sie erneut senden.',
+      errNetwork: 'Der Bewertungsserver ist gerade nicht erreichbar. Bitte später erneut versuchen.',
+      errGeneric: 'Bewertung konnte nicht gesendet werden. Bitte gleich noch einmal versuchen.',
+      pointsSuffix: '',
+      dateLocale: 'de-DE'
+    },
+    fr: {
+      kicker: 'READER REVIEWS · AVIS HONNÊTES',
+      title: 'Avis (Pris en compte pour nos livres et jeux)',
+      sub: 'Un compliment ou une suggestion ? Laissez un avis honnête. Vos retours servent directement à améliorer nos livres et nos jeux !',
+      jump: '★ Note · Voir les avis ↓',
+      avgUnit: '/ 5',
+      countUnit: 'avis',
+      noReviews: 'Pas encore d’avis. Soyez le premier à donner votre avis honnête !',
+      ratingLabel: 'Note (1 à 5 étoiles)',
+      starNames: ['Insuffisant', 'Peut mieux faire', 'Correct', 'Bien', 'Excellent'],
+      starAria: '{n} étoile(s)',
+      nicknameLabel: 'Pseudo (facultatif)',
+      nicknamePlaceholder: 'Vide = lecteur anonyme',
+      commentLabel: 'Votre avis honnête',
+      commentPlaceholder: 'Ce qui vous a plu, ce qui peut être amélioré (2 caractères min.)',
+      submit: 'Publier l’avis',
+      submitting: 'Envoi…',
+      thanks: 'Merci pour votre avis honnête ! Nous l’utilisons tout de suite pour améliorer.',
+      listTitle: 'Derniers avis',
+      memberBadge: 'Membre',
+      more: 'Voir plus d’avis',
+      loading: 'Chargement…',
+      offlineNote: 'Les avis s’afficheront dans un instant.',
+      errRating: 'Choisissez de 1 à 5 étoiles.',
+      errCommentShort: 'Écrivez au moins 2 caractères.',
+      errCommentLong: 'Limitez votre avis à 1 500 caractères.',
+      errSpamUrl: 'Les avis avec liens ou coordonnées ne peuvent pas être publiés.',
+      errProfanity: 'Les avis injurieux ne peuvent pas être publiés.',
+      errSpam: 'Cela ressemble à du spam. Écrivez un vrai avis.',
+      errRate: 'Patientez un instant avant de publier à nouveau.',
+      errNetwork: 'Serveur d’avis injoignable pour le moment. Réessayez plus tard.',
+      errGeneric: 'L’avis n’a pas pu être publié. Réessayez dans un instant.',
+      pointsSuffix: '',
+      dateLocale: 'fr-FR'
+    },
+    es: {
+      kicker: 'READER REVIEWS · OPINIONES HONESTAS',
+      title: 'Reseñas (Lo aplicamos en libros y juegos)',
+      sub: '¿Un elogio o una sugerencia? Deje una reseña honesta. Su opinión se aplica directamente en nuestros libros y juegos.',
+      jump: '★ Valoración · Ver reseñas ↓',
+      avgUnit: '/ 5',
+      countUnit: 'reseñas',
+      noReviews: 'Aún no hay reseñas. ¡Sea el primero en dejar una reseña honesta!',
+      ratingLabel: 'Valoración (1–5 estrellas)',
+      starNames: ['Malo', 'Mejorable', 'Aceptable', 'Bueno', 'Excelente'],
+      starAria: '{n} estrella(s)',
+      nicknameLabel: 'Apodo (opcional)',
+      nicknamePlaceholder: 'Vacío = lector anónimo',
+      commentLabel: 'Su reseña honesta',
+      commentPlaceholder: '¿Qué le gustó? ¿Qué se puede mejorar? (mín. 2 caracteres)',
+      submit: 'Publicar reseña',
+      submitting: 'Enviando…',
+      thanks: '¡Gracias por su reseña honesta! La aplicamos de inmediato para mejorar.',
+      listTitle: 'Últimas reseñas',
+      memberBadge: 'Miembro',
+      more: 'Ver más reseñas',
+      loading: 'Cargando…',
+      offlineNote: 'Las reseñas aparecerán en un momento.',
+      errRating: 'Elija de 1 a 5 estrellas.',
+      errCommentShort: 'Escriba al menos 2 caracteres.',
+      errCommentLong: 'Limite la reseña a 1.500 caracteres.',
+      errSpamUrl: 'No se pueden publicar reseñas con enlaces o datos de contacto.',
+      errProfanity: 'No se pueden publicar reseñas con insultos.',
+      errSpam: 'Esto parece spam. Escriba una reseña real.',
+      errRate: 'Espere un momento antes de publicar otra vez.',
+      errNetwork: 'El servidor de reseñas no responde ahora. Inténtelo en un momento.',
+      errGeneric: 'No se pudo publicar la reseña. Inténtelo en un momento.',
+      pointsSuffix: '',
+      dateLocale: 'es-ES'
     }
   };
 
   function detectContext() {
     var path = '';
     try { path = location.pathname || ''; } catch (e) {}
-    var m = /\/p\/(ko|en|ja|zh)\/([^\/?#]+)\.html(?:[?#]|$)/i.exec(path);
+    var m = /\/p\/(ko|en|ja|zh|de|fr|es)\/([^\/?#]+)\.html(?:[?#]|$)/i.exec(path);
     var lang = m ? m[1].toLowerCase() : '';
     var slug = m ? decodeURIComponent(m[2]) : '';
     var mount = document.getElementById('korenart-reviews');
@@ -186,13 +291,16 @@
       else if (hl.indexOf('en') === 0) lang = 'en';
       else if (hl.indexOf('ja') === 0 || hl.indexOf('jp') === 0) lang = 'ja';
       else if (hl.indexOf('zh') === 0) lang = 'zh';
+      else if (hl.indexOf('de') === 0) lang = 'de';
+      else if (hl.indexOf('fr') === 0) lang = 'fr';
+      else if (hl.indexOf('es') === 0) lang = 'es';
       else lang = 'ko';
     }
     lang = lang.toLowerCase();
     if (lang === 'kr') lang = 'ko';
     if (lang === 'jp') lang = 'ja';
     if (lang === 'cn' || lang === 'tw') lang = 'zh';
-    if (['ko', 'en', 'ja', 'zh'].indexOf(lang) < 0) lang = 'ko';
+    if (['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'].indexOf(lang) < 0) lang = 'ko';
     return { lang: lang, slug: slug || '' };
   }
 

@@ -28,16 +28,32 @@
   NODES[26] = [133.33, 226.67]; NODES[27] = [86.67, 273.33];
   NODES[28] = [180, 180];
   var START = 0, CENTER = 28, FINISH = 99;
-  /* 진행 규칙: from → [next...] (지름길은 모서리 5·10에서 자동) */
-  function nextNode(n, entry) {
-    /* entry: 'a' (5→중앙→15 대각선) | 'b' (10→중앙→0 대각선) | null */
-    if (n === 5 && entry !== 'out') return { n: 20, entry: 'a' };
-    if (n === 10 && entry !== 'out') return { n: 24, entry: 'b' };
+  /* 진행 규칙: from → next
+     nextNode(n, entry, isStartStep)
+     · isStartStep === true : 이전 이동에서 이 칸에 '정확히 멈춘 말'이 새 이동의 첫 칸(i===0)으로 출발한다.
+         - 모서리 5 → 20('a') / 10 → 24('b') : 지름길 진입
+         - 중앙 28 → 26('b') : 90도 꺾어 최단 코스(26→27→도착/FINISH)
+     · isStartStep === false: 이동 도중(i>0)에 지나가는 경우
+         - 5 → 6, 10 → 11 : 외곽 직각으로 직진
+         - 28 → entry 방향 유지('a'→22→23→15, 'b'→26→27→도착, 없으면 19) */
+  function nextNode(n, entry, isStartStep) {
+    /* entry: 'a' (5→중앙→15 대각선) | 'b' (10→중앙→도착 대각선) | null */
+    if (n === 5) {
+      if (isStartStep && entry !== 'out') return { n: 20, entry: 'a' };
+      return { n: 6, entry: null };
+    }
+    if (n === 10) {
+      if (isStartStep && entry !== 'out') return { n: 24, entry: 'b' };
+      return { n: 11, entry: null };
+    }
     if (n === 20) return { n: 21, entry: 'a' };
     if (n === 21) return { n: 28, entry: 'a' };
     if (n === 24) return { n: 25, entry: 'b' };
     if (n === 25) return { n: 28, entry: 'b' };
-    if (n === 28) return entry === 'a' ? { n: 22, entry: 'a' } : (entry === 'b' ? { n: 26, entry: 'b' } : { n: 19, entry: null });
+    if (n === 28) {
+      if (isStartStep) return { n: 26, entry: 'b' };
+      return entry === 'a' ? { n: 22, entry: 'a' } : (entry === 'b' ? { n: 26, entry: 'b' } : { n: 19, entry: null });
+    }
     if (n === 22) return { n: 23, entry: 'a' };
     if (n === 23) return { n: 15, entry: null };
     if (n === 26) return { n: 27, entry: 'b' };
@@ -51,7 +67,7 @@
     if (cur === FINISH) return { pos: FINISH, entry: null };
     if (count > 0) {
       for (var i = 0; i < count; i++) {
-        var nx = nextNode(cur, e);
+        var nx = nextNode(cur, e, i === 0);
         cur = nx.n; e = nx.entry;
         if (cur === FINISH) return { pos: FINISH, entry: null };
       }

@@ -784,3 +784,17 @@ body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a341
   .pdone__body .section p{font-size:16.2px}
   .pdone__body .inside li{font-size:15.6px}
 }
+
+/* ══ 2026-12-22 송중화 님 폰 스크린샷 교정: ① 카드 표지 위 캡슐·NEW 배지 겹침 0 ② 캡슐이 표지 맨 윗줄 제목을 가리지 않게 ══
+   · 카드 표지(.card__media)를 flex 한 줄 띠로 바꿔 캡슐(왼쪽)과 NEW/무료 배지(오른쪽)가 절대 겹치지 않게 한다.
+   · 이미지는 position:absolute 로 표지 칸을 꽉 채우되(무크롭 contain) z-index:0 — 캡슐·배지·광고없음 배지(z-index:2)가 위에 뜬다.
+   · 캡슐은 한 줄(nowrap)·줄임(ellipsis)·높이 ~20px 라서 표지 첫 제목 줄(약 34px 아래)을 가리지 않는다.
+   · 배지가 있으면 캡슐 최대 폭을 배지 자리(NEW 51px+여백)만큼 비워 두고, 공간이 모자라면 flex 가 캡슐만 줄인다. */
+.card__media{display:flex;flex-wrap:nowrap;align-content:flex-start;align-items:flex-start;gap:6px;padding:8px}
+.card__media img,.card--wide .card__media img{position:absolute;left:0;top:0;width:100%;height:100%;aspect-ratio:5/8;object-fit:contain;object-position:center center;display:block;padding:0;background:#0d1626;z-index:0}
+.card__cat{position:static;left:auto;top:auto;flex:0 1 auto;min-width:0;max-width:calc(100% - 62px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;padding:3px 9px;z-index:2}
+.card__media:not(:has(.badge-launch,.badge-free)) .card__cat{max-width:100%}
+.badge-launch,.badge-free{position:static;right:auto;top:auto;flex:0 0 auto;margin-left:auto;z-index:2}
+.card__adflag{left:8px;bottom:8px;z-index:2}
+/* 배지가 길어 캡슐에 읽을 자리가 56px 미만일 때만 master-frame.js 가 .mpf-cat-tight 를 붙여 캡슐을 숨긴다 */
+.card__media.mpf-cat-tight .card__cat{display:none}
