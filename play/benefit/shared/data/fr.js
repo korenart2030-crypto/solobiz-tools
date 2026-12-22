@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Emplacement publicitaire — une annonce s’affichera ici après validation d’AdSense.',
-    spiderLabel: 'GRATUIT · RECOMMANDATION',
+    spiderLabel: 'GRATUIT RECOMMANDÉ',
     spiderTitle: 'Contenus gratuits à voir ensuite',
-    spiderSub: 'Ces trois services sont recommandés par l’éditeur. Cette zone de recommandation est séparée de votre résultat.',
+    spiderSub: 'Ces trois services gratuits sont recommandés par l’éditeur. Cette zone de recommandation est séparée de votre résultat.',
     spiderRank: 'Recommandé {n}',
     spiderGo: 'Ouvrir',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: '33 fuites d’argent silencieuses',
-      desc: 'Guide pratique sur les abonnements, les charges fixes et les dépenses cachées. Commencez par l’extrait gratuit.',
-      url: 'https://korenart.kr/store/p/en/money-leaks.html'
+      title: 'Aides CAF Famille 2026 : APL, allocations, prime d’activité',
+      desc: 'Barèmes 2026 : allocations familiales, PAJE, CMG garde d’enfant, APL, prime d’activité — les aides à réclamer, expliquées simplement.',
+      url: 'https://korenart.kr/store/p/fr/caf-aides-famille-fr.html'
     },
     {
       title: 'GAMEOK jeux et casse-tête gratuits',

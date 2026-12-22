@@ -746,7 +746,7 @@ window.WESTERN_CONTENT.fr = {
   "note": "Les Quatre Piliers orientaux sont montrés en bonus par curiosité. Lisez-les avec votre thème occidental — deux langages pour le même moment de naissance."
  },
  "cj": {
-  "label": "PUBLICITÉ · OFFRES PARTENAIRES",
+  "label": "SERVICE PARTENAIRE",
   "title": "Nos recommandations du quotidien",
   "sub": "Ces liens sont des liens partenaires (publicité). Si vous achetez par leur intermédiaire, nous recevons une petite commission — pour vous, le prix ne change pas.",
   "note": "Publicité · commission possible en cas d’achat qualifié. Offres et prix affichés par le partenaire.",

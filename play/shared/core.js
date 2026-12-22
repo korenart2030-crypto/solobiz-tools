@@ -1211,7 +1211,7 @@
     /* 2026-12-22 — 7개국(de/fr/es 포함) 메일 링크: /play/<lang>/?magic=TOKEN · ?claim=TOKEN · ?ref=CODE
        · magic → action=magic  → 같은 회원 토큰 키(korenart_member_token_v1) 저장 + 이메일 저장
        · claim → action=claim  → 이메일 인증 + 무료 열람권 +1 + 자동 로그인
-       · ref   → 추천 코드 기억 → 이메일 등록(signup) 때 referred_by 로 전달 (친구 등록 시 추천인 +10장)
+       · ref   → 추천 코드 기억 → 이메일 등록(signup) 때 referred_by 로 전달 (친구 등록 시 추천인 +3장)
        worker 의 claimLinkFor/memberMagicLink/referralLinkOf 가 de/fr/es 를 /play/<lang>/ 로 보내므로 여기서 받는다. */
     function consumeMailLink() {
       try {
@@ -1390,7 +1390,7 @@
   }
   function affCard(item) {
     return KP.h('div', { class: 'affbox' }, [
-      KP.h('span', { class: 'affbox__tag', text: KP.t('adLabel') }),
+      KP.h('span', { class: 'affbox__tag', text: (function () { var v = KP.t('partnerLabel'); if (v !== 'partnerLabel') return v; var D = { ko: '제휴 서비스', en: 'PARTNER SERVICE', ja: '提携サービス', zh: '合作服務', de: 'PARTNERSERVICE', fr: 'SERVICE PARTENAIRE', es: 'SERVICIO ASOCIADO' }; return D[KP.lang] || D.en; })() }),
       KP.h('a', { href: affUrl(item), target: '_blank', rel: 'sponsored nofollow noopener', 'data-kn-aff': item.id || '1' }, [
         KP.h('b', { text: item.label }),
         KP.h('span', { text: item.note }),

@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "上級の脳ゲームに挑戦する →",
     note: "任意 · 登録不要・無料"
   },
-  ad: { topLabel: "AD · 広告", recLabel: "無料 · おすすめ", topPh: "広告の枠" },
+  ad: { topLabel: "AD · 広告", recLabel: "無料おすすめサービス", topPh: "広告の枠" },
   rec: {
     title: "次に見てみる",
     ranks: ["1位", "2位", "3位"],

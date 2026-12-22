@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: '広告スペース — AdSense 承認後、ここに広告が表示されます。',
-    spiderLabel: '無料 · おすすめ',
+    spiderLabel: '無料おすすめサービス',
     spiderTitle: 'あわせて見ておきたい無料コンテンツ',
-    spiderSub: '下の3つは運営者がおすすめする別サービスです。診断結果とは切り離した広告・おすすめ枠です。',
+    spiderSub: '下の3つは運営者がおすすめする別の無料サービスです。診断結果とは切り離したおすすめ枠です。',
     spiderRank: 'おすすめ {n}',
     spiderGo: '見てみる',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: 'お金が漏れる穴 33',
-      desc: 'サブスク・固定費・隠れ支出を見直す実用書。無料の試し読みからどうぞ。',
-      url: 'https://korenart.kr/store/p/ja/money-leaks.html'
+      title: '新NISA・固定費カット 15分節税チェックリスト',
+      desc: '通信費・サブスク・保険・税金の漏れ25項目を15分で点検。2027年 新NISA・iDeCo・ふるさと納税の節税チェックとオフライン計算機付き。',
+      url: 'https://korenart.kr/store/p/ja/quick-save-200-jp.html'
     },
     {
       title: 'GAMEOK 無料ゲーム・パズル',

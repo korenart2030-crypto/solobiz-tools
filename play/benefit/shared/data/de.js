@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Werbeplatz — hier erscheint nach der AdSense-Freigabe eine Anzeige.',
-    spiderLabel: 'GRATIS · EMPFEHLUNG',
+    spiderLabel: 'KOSTENLOS EMPFOHLEN',
     spiderTitle: 'Kostenlose Inhalte, die sich als Nächstes lohnen',
-    spiderSub: 'Die drei Punkte sind andere Dienste des Betreibers. Dieser Empfehlungsbereich ist von Ihrem Ergebnis getrennt.',
+    spiderSub: 'Die drei Punkte sind andere kostenlose Dienste des Betreibers. Dieser Empfehlungsbereich ist von Ihrem Ergebnis getrennt.',
     spiderRank: 'Empfehlung {n}',
     spiderGo: 'Ansehen',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: '33 stille Geldlecks',
-      desc: 'Praktischer Ratgeber zu Abos, Fixkosten und versteckten Ausgaben. Mit kostenloser Leseprobe.',
-      url: 'https://korenart.kr/store/p/en/money-leaks.html'
+      title: 'Steuer-Check 2026: Steuererklärung & Belege',
+      desc: 'Werbungskosten, Homeoffice-Pauschale, Pendlerpauschale, EÜR und ELSTER — Steuern sparen für Angestellte und Freelancer. 12 Bildschirme, 13 Abbildungen.',
+      url: 'https://korenart.kr/store/p/de/steuer-check-de.html'
     },
     {
       title: 'GAMEOK kostenlose Spiele & Rätsel',

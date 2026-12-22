@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: 'Sigue — puesto 1 → 2 → 3', sectionSub: 'Primero lo que encaja exacto, luego algo parecido y después una curiosidad nueva, para que no te quedes en una sola página.',
-      adLabel: 'GRATIS · RECOMENDADO', affiliateLabel: 'AD · Socio', subscribeBtn: '✨ Sin publicidad',
+      adLabel: 'GRATIS RECOMENDADO', affiliateLabel: 'SERVICIO ASOCIADO', subscribeBtn: '✨ Sin publicidad',
       rankLabels: ['#1 · Mejor encaje', '#2 · Opción parecida', '#3 · Curiosidad nueva'],
       pool: {
         fortune: { icon: '🔮', title: 'Tu horóscopo de Cuatro Pilares gratis', desc: 'Pon tu fecha de nacimiento y obtén la suerte de hoy, 2026–2027 y de toda la vida, más tu carta natal — gratis.', cta: 'Ver mi horóscopo →' },

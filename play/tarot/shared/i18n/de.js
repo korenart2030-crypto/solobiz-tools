@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: 'Weiter — Rang 1 → 2 → 3', sectionSub: 'Zuerst der genaue Treffer, dann etwas Ähnliches, dann eine neue Neugier – damit Sie nicht auf einer Seite stehen bleiben.',
-      adLabel: 'GRATIS · EMPFOHLEN', affiliateLabel: 'AD · Partner', subscribeBtn: '✨ Ohne Werbung',
+      adLabel: 'KOSTENLOS EMPFOHLEN', affiliateLabel: 'PARTNERSERVICE', subscribeBtn: '✨ Ohne Werbung',
       rankLabels: ['#1 · Bester Treffer', '#2 · Ähnliche Wahl', '#3 · Neue Neugier'],
       pool: {
         fortune: { icon: '🔮', title: 'Ihr kostenloses Vier-Säulen-Horoskop', desc: 'Geburtsdatum eingeben und Horoskop für heute, 2026–2027 und das ganze Leben samt Geburtsdiagramm kostenlos erhalten.', cta: 'Horoskop ansehen →' },

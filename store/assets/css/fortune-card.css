@@ -15,11 +15,14 @@
   box-shadow:0 10px 26px -18px rgba(194,65,12,.6);
   text-align:left;
 }
-/* 2026-12-21 — 광고·추천 박스임을 1초에 구분: 상단 AD 뱃지(현지어) */
-.fc-card::before{content:"AD · 추천";display:inline-block;margin:0 0 7px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}
-html[lang^="en"] .fc-card::before{content:"SPONSORED · AD"}
-html[lang^="ja"] .fc-card::before{content:"AD・おすすめ"}
-html[lang^="zh"] .fc-card::before{content:"AD・推薦"}
+/* 2026-12-23 — 3단 라벨 분리: Tier 1(우리 자체 무료 서비스)은 AD 표기 없이 '무료 추천 서비스' 뱃지(7개국) */
+.fc-card::before{content:"무료 추천 서비스";display:inline-block;margin:0 0 7px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}
+html[lang^="en"] .fc-card::before{content:"FREE RECOMMENDED"}
+html[lang^="ja"] .fc-card::before{content:"無料おすすめサービス"}
+html[lang^="zh"] .fc-card::before{content:"免費推薦服務"}
+html[lang^="de"] .fc-card::before{content:"KOSTENLOS EMPFOHLEN"}
+html[lang^="fr"] .fc-card::before{content:"GRATUIT RECOMMANDÉ"}
+html[lang^="es"] .fc-card::before{content:"GRATIS RECOMENDADO"}
 .fc-card *{box-sizing:border-box}
 .fc-head{display:flex;align-items:flex-start;gap:7px;margin:0 0 4px}
 .fc-ico{flex:0 0 auto;font-size:18px;line-height:1.25}

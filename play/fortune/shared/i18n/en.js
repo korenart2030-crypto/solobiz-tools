@@ -404,9 +404,9 @@
     wheel: { center: 'MY CHART', dayMaster: 'Day Master', elements: 'Elements' },
     /* 2026-12-22 P2-1: shared orange ad/recommendation box + 1-2-3 ranked rotating spider */
     spider: {
-      label: 'FREE · RECOMMENDED',
+      label: 'FREE RECOMMENDED',
       title: 'Free reads & tools to explore next',
-      sub: 'The three links below are other free services recommended by the operator — an ad/recommendation area kept separate from your reading.',
+      sub: 'The three links below are other free services recommended by the operator — a recommendation area kept separate from your reading.',
       ranks: ['#1', '#2', '#3'],
       go: 'Open now',
       items: [

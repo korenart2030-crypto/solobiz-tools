@@ -411,9 +411,9 @@
     wheel: { center: 'MI CARTA', dayMaster: 'Amo del Día', elements: 'Elementos' },
     /* 2026-12-22 — caja naranja de publicidad/recomendación + rotación 1-2-3 */
     spider: {
-      label: 'GRATIS · RECOMENDADO',
+      label: 'GRATIS RECOMENDADO',
       title: 'Lecturas y herramientas gratis para explorar luego',
-      sub: 'Los tres enlaces de abajo son otros servicios gratuitos recomendados por el operador: un espacio de publicidad/recomendación separado de tu lectura.',
+      sub: 'Los tres enlaces de abajo son otros servicios gratuitos recomendados por el operador: un espacio de recomendación separado de tu lectura.',
       ranks: ['N.º 1', 'N.º 2', 'N.º 3'],
       go: 'Abrir ahora',
       items: [
@@ -426,7 +426,7 @@
     subFree: '✨ Sin publicidad desde 2,99 €/mes',
     /* 2026-12-22 — ofertas de socios CJ (publicidad) para es */
     cj: {
-      label: 'PUBLICIDAD · OFERTAS DE SOCIOS',
+      label: 'SERVICIO ASOCIADO',
       title: 'Recomendaciones para el día a día',
       sub: 'Estos enlaces son enlaces de socio (publicidad). Si compras a través de ellos recibimos una pequeña comisión; para ti el precio no cambia.',
       note: 'Publicidad · comisión posible por compra válida. Ofertas y precios según los muestra el socio.',

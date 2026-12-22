@@ -746,7 +746,7 @@ window.WESTERN_CONTENT.es = {
   "note": "Los Cuatro Pilares orientales se muestran como bonus por curiosidad. Léelos junto a tu carta occidental — dos lenguajes para el mismo momento de nacimiento."
  },
  "cj": {
-  "label": "PUBLICIDAD · OFERTAS DE SOCIOS",
+  "label": "SERVICIO ASOCIADO",
   "title": "Recomendaciones para el día a día",
   "sub": "Estos enlaces son enlaces de socio (publicidad). Si compras a través de ellos recibimos una pequeña comisión; para ti el precio no cambia.",
   "note": "Publicidad · comisión posible por compra válida. Ofertas y precios según los muestra el socio.",

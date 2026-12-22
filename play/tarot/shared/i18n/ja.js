@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: '続けて見る — 1 → 2 → 3位', sectionSub: '今見た運勢にぴったり合うものから、似たもの、新しい好奇心まで順番につながります。',
-      adLabel: '無料 · おすすめ', affiliateLabel: 'AD · 提携', subscribeBtn: '✨ 広告なしで視聴',
+      adLabel: '無料おすすめサービス', affiliateLabel: '提携サービス', subscribeBtn: '✨ 広告なしで視聴',
       rankLabels: ['1位 · ぴったり', '2位 · 似た内容', '3位 · 新しい発見'],
       pool: {
         fortune: { icon: '🔮', title: '無料の本格四柱推命リーディング', desc: '生年月日を入れるだけで、今日の運勢・2026・2027・一生運と命式チャートを無料で鑑定します。', cta: '四柱推命を見る →' },

@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: '廣告版位 — AdSense 審核通過後會顯示在這裡。',
-    spiderLabel: '免費 · 推薦',
+    spiderLabel: '免費推薦服務',
     spiderTitle: '延伸看這些免費內容',
-    spiderSub: '下面三項是營運者推薦的其他服務，與檢查結果分開的廣告·推薦區塊。',
+    spiderSub: '下面三項是營運者推薦的其他免費服務，與檢查結果分開的推薦區塊。',
     spiderRank: '推薦 {n}',
     spiderGo: '去看看',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: '錢漏掉的 33 個洞',
-      desc: '檢查訂閱、固定支出與隱形花費的實用理財書，先看免費試閱。',
-      url: 'https://korenart.kr/store/p/zh/money-leaks.html'
+      title: '台灣勞保·ETF股利·綜所稅 15分鐘省稅健檢清單',
+      desc: '勞保勞退、ETF 股利、115 年度綜合所得稅與固定費共 25 項漏財檢查，附離線省稅計算機。',
+      url: 'https://korenart.kr/store/p/zh/quick-save-099-zh.html'
     },
     {
       title: 'GAMEOK 免費遊戲與益智',

@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Ad space — this spot will show an ad once AdSense is approved.',
-    spiderLabel: 'FREE · RECOMMENDATION',
+    spiderLabel: 'FREE RECOMMENDED',
     spiderTitle: 'Free content worth a look next',
-    spiderSub: 'These three are other services recommended by the operator. This is a sponsored recommendation area, separate from your result.',
+    spiderSub: 'These three are other free services recommended by the operator. This is a recommendation area, separate from your result.',
     spiderRank: 'Rank {n}',
     spiderGo: 'Open',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: '33 Silent Money Leaks',
-      desc: 'A practical money book on subscriptions, fixed costs and hidden charges. Start with the free sample.',
-      url: 'https://korenart.kr/store/p/en/money-leaks.html'
+      title: 'US Credit, 1099 Tax & Subscription Leak Audit',
+      desc: 'A 15-minute, 25-point audit — FICO statement closing, subscription and bank fees, 1099/W-2 missed deductions — with an offline leak calculator.',
+      url: 'https://korenart.kr/store/p/en/quick-save-099.html'
     },
     {
       title: 'GAMEOK free games & puzzles',

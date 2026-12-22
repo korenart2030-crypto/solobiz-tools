@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: 'Next — ranked 1 → 2 → 3', sectionSub: 'An exact match first, then something similar, then a fresh curiosity — so you do not stop at one page.',
-      adLabel: 'FREE · RECOMMENDED', affiliateLabel: 'AD · Partner', subscribeBtn: '✨ Go ad-free',
+      adLabel: 'FREE RECOMMENDED', affiliateLabel: 'PARTNER SERVICE', subscribeBtn: '✨ Go ad-free',
       rankLabels: ['#1 · Best match', '#2 · Similar pick', '#3 · Fresh curiosity'],
       pool: {
         fortune: { icon: '🔮', title: 'Your free Four Pillars chart', desc: 'Enter your birth date for today’s luck, 2026–2027 and lifetime readings plus your birth chart — free.', cta: 'See my chart →' },

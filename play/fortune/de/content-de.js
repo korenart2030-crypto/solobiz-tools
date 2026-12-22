@@ -746,7 +746,7 @@ window.WESTERN_CONTENT.de = {
   "note": "Die Östlichen Vier Säulen werden als Bonus aus Neugier gezeigt. Lies sie neben deinem westlichen Horoskop — zwei Sprachen für denselben Geburtsmoment."
  },
  "cj": {
-  "label": "ANZEIGE · PARTNERANGEBOTE",
+  "label": "PARTNERSERVICE",
   "title": "Empfehlungen für jeden Tag",
   "sub": "Diese Links sind Partnerlinks (Werbung). Wenn Sie darüber einkaufen, erhalten wir eine kleine Provision — für Sie ändert sich der Preis nicht.",
   "note": "Anzeige · Provision bei qualifiziertem Kauf möglich. Angebote und Preise gelten wie beim Anbieter angezeigt.",

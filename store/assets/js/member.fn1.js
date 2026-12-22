@@ -118,9 +118,10 @@
   function shareCapLeft() { return Math.max(0, 2 - (Number(shareDayInfo().n) || 0)); }
   function markShareUsedLocal() { var o = shareDayInfo(); o.n = Math.min(2, (Number(o.n) || 0) + 1); lsSet("ktl_share_day_v1", JSON.stringify(o)); }
 
-  /* 관심 분야 전체 분류(14) → 서버가 저장하는 5개 분류(money/estate/exam/ai/living)로 매핑.
-     (서버 v5 는 5개 분류만 허용하므로, 화면에는 전체 분류를 보여 주고 전송할 때만 묶어 보낸다.) */
-  var LEGACY_INTERESTS = ["money", "estate", "exam", "ai", "living"];
+  /* 관심 분야 전체 분류(19) → 서버가 저장하는 분류로 매핑.
+     기존 14개는 서버 v5의 5개 분류(money/estate/exam/ai/living)로 묶어 보내고,
+     2026-12-23 추가한 생태계 5개(game/fortune/benefit/shopping/community)는 자기 키 그대로 보낸다(워커 화이트리스트 확장). */
+  var LEGACY_INTERESTS = ["money", "estate", "exam", "ai", "living", "game", "fortune", "benefit", "shopping", "community"];
   function toServerInterests(keys) {
     var map = (typeof D !== "undefined" && D.interest_map) || {};
     var out = [], seen = {};
@@ -952,7 +953,7 @@
     en: ["wa", "sms", "x"],
     zh: ["line", "sms", "wa"]
   };
-  /* 2026-12-22 — 남아 있는 모든 추천 링크 복사 바 위에 붙는 혜택 헤드라인(+1장 · +10장) — 4개국 통일 문구 */
+  /* 2026-12-23 — 추천 링크 복사 바 위 혜택 헤드라인(+1장(하루 최대 2장) · 친구 가입 +3장) — 4개국 통일 문구 */
   var REF_HEADLINE = {
     ko: "💌 친구에게 전하기만 해도 +1장(하루 최대 2장) · 친구가 가입하면 +3장!",
     en: "💌 Share with a friend for +1 free book (max 2 a day) · +3 more when they sign up!",
@@ -1113,14 +1114,28 @@
   }
 
   /* ------------------------------------------------ views */
+  /* 2026-12-23 — 관심 분야 개편: 상위 5개(2줄)만 기본 표시 + 빨간 [분류 더보기 ▾]/[접기 ▴] 토글 */
+  var INTEREST_TOP_N = 5;
+  function interestChipBtn(k, selected, ui) {
+    var on = selected.indexOf(k) >= 0;
+    return '<button type="button" class="km-chip" data-km-act="interest" data-km-interest="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ui["interest_" + k] || k) + "</button>";
+  }
   function interestChipsHtml(selected, lang) {
     var ui = UI(lang);
-    var keys = D.interests && D.interests.length ? D.interests : ["money", "estate", "exam", "ai", "living"];
+    var keys = D.interests && D.interests.length ? D.interests : ["money", "game", "fortune", "ai", "benefit"];
     selected = selected || [];
-    return keys.map(function (k) {
-      var on = selected.indexOf(k) >= 0;
-      return '<button type="button" class="km-chip" data-km-act="interest" data-km-interest="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ui["interest_" + k] || k) + "</button>";
-    }).join("");
+    var top = keys.slice(0, INTEREST_TOP_N);
+    var rest = keys.slice(INTEREST_TOP_N);
+    var moreSel = false;
+    rest.forEach(function (k) { if (selected.indexOf(k) >= 0) moreSel = true; });
+    var h = top.map(function (k) { return interestChipBtn(k, selected, ui); }).join("");
+    if (!rest.length) return h;
+    var moreLbl = ui.interests_more || "More categories ▾";
+    var lessLbl = ui.interests_less || "Show less ▴";
+    h += '<div class="km-chips__more" data-km-chips-more' + (moreSel ? "" : " hidden") + ">" +
+      rest.map(function (k) { return interestChipBtn(k, selected, ui); }).join("") + "</div>";
+    h += '<button type="button" class="km-chip-more" data-km-act="interest-more" data-km-label-more="' + esc(moreLbl) + '" data-km-label-less="' + esc(lessLbl) + '" aria-expanded="' + (moreSel ? "true" : "false") + '">' + esc(moreSel ? lessLbl : moreLbl) + "</button>";
+    return h;
   }
 
   function viewSignup(ctx, lang) {
@@ -3289,6 +3304,18 @@
       e.preventDefault();
       var on = el.getAttribute("aria-pressed") === "true";
       el.setAttribute("aria-pressed", on ? "false" : "true");
+      return;
+    }
+    if (act === "interest-more") {
+      e.preventDefault();
+      var box = el.closest ? el.closest(".km-chips") : null;
+      var more = box ? box.querySelector(".km-chips__more") : null;
+      if (!more) return;
+      var opening = more.hasAttribute("hidden");
+      if (opening) more.removeAttribute("hidden"); else more.setAttribute("hidden", "");
+      el.setAttribute("aria-expanded", opening ? "true" : "false");
+      var lbl = opening ? el.getAttribute("data-km-label-less") : el.getAttribute("data-km-label-more");
+      if (lbl) el.textContent = lbl;
       return;
     }
     if (act === "signup") {

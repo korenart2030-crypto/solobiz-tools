@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "Essayer les jeux cérébraux avancés →",
     note: "Facultatif · gratuit, sans inscription"
   },
-  ad: { topLabel: "AD · Publicité", recLabel: "GRATUIT · RECOMMANDÉ", topPh: "Espace publicitaire" },
+  ad: { topLabel: "AD · Publicité", recLabel: "GRATUIT RECOMMANDÉ", topPh: "Espace publicitaire" },
   rec: {
     title: "À voir ensuite",
     ranks: ["Choix n°1", "N°2", "N°3"],

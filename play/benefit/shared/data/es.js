@@ -68,9 +68,9 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Espacio publicitario — aquí se mostrará un anuncio cuando AdSense lo apruebe.',
-    spiderLabel: 'GRATIS · RECOMENDACIÓN',
+    spiderLabel: 'GRATIS RECOMENDADO',
     spiderTitle: 'Contenido gratuito que quizá le interese',
-    spiderSub: 'Estos tres son otros servicios recomendados por el operador. Es una zona de recomendación separada de su resultado.',
+    spiderSub: 'Estos tres son otros servicios gratuitos recomendados por el operador. Es una zona de recomendación separada de su resultado.',
     spiderRank: 'Recomendado {n}',
     spiderGo: 'Abrir',
 
@@ -153,9 +153,9 @@ window.BENEFIT_DATA = {
 
   spider: [
     {
-      title: 'Los 33 agujeros por donde se va el dinero',
-      desc: 'Libro práctico sobre suscripciones, gastos fijos y cargos ocultos. Empiece con la muestra gratis.',
-      url: 'https://korenart.kr/store/p/en/money-leaks.html'
+      title: 'Ayudas para la familia 2026: IMV, guardería y deducciones',
+      desc: 'Ingreso Mínimo Vital, complemento de ayuda a la infancia, permisos de nacimiento y deducciones — cuánto le corresponde y cómo pedirlo.',
+      url: 'https://korenart.kr/store/p/es/ayuda-familia-es.html'
     },
     {
       title: 'GAMEOK juegos y pasatiempos gratis',

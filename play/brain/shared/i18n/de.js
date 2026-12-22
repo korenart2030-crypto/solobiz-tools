@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "Erweiterte Gehirnspiele spielen →",
     note: "Freiwillig · kostenlos, keine Anmeldung"
   },
-  ad: { topLabel: "AD · Anzeige", recLabel: "GRATIS · EMPFEHLUNG", topPh: "Anzeigenfläche" },
+  ad: { topLabel: "AD · Anzeige", recLabel: "KOSTENLOS EMPFOHLEN", topPh: "Anzeigenfläche" },
   rec: {
     title: "Als Nächstes interessant",
     ranks: ["Platz 1", "Platz 2", "Platz 3"],

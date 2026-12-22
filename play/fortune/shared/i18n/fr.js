@@ -411,9 +411,9 @@
     wheel: { center: 'MON THÈME', dayMaster: 'Maître du Jour', elements: 'Éléments' },
     /* 2026-12-22 — encadré publicité/recommandation orange + rotation 1-2-3 */
     spider: {
-      label: 'GRATUIT · RECOMMANDÉ',
+      label: 'GRATUIT RECOMMANDÉ',
       title: 'Lectures et outils gratuits à explorer ensuite',
-      sub: 'Les trois liens ci-dessous sont d’autres services gratuits recommandés par l’éditeur — un espace publicité/recommandation séparé de votre lecture.',
+      sub: 'Les trois liens ci-dessous sont d’autres services gratuits recommandés par l’éditeur — un espace de recommandation séparé de votre lecture.',
       ranks: ['N° 1', 'N° 2', 'N° 3'],
       go: 'Ouvrir maintenant',
       items: [
@@ -426,7 +426,7 @@
     subFree: '✨ Sans publicité dès 2,99 €/mois',
     /* 2026-12-22 — offres partenaires CJ (publicité) pour fr */
     cj: {
-      label: 'PUBLICITÉ · OFFRES PARTENAIRES',
+      label: 'SERVICE PARTENAIRE',
       title: 'Nos recommandations du quotidien',
       sub: 'Ces liens sont des liens partenaires (publicité). Si vous achetez par leur intermédiaire, nous recevons une petite commission — pour vous, le prix ne change pas.',
       note: 'Publicité · commission possible en cas d’achat qualifié. Offres et prix affichés par le partenaire.',

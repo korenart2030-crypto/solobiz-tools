@@ -411,9 +411,9 @@
     wheel: { center: 'MEIN CHART', dayMaster: 'Tagesmeister', elements: 'Elemente' },
     /* 2026-12-22 — oranger Werbe-/Empfehlungskasten + 1-2-3-Rotation */
     spider: {
-      label: 'GRATIS · EMPFOHLEN',
+      label: 'KOSTENLOS EMPFOHLEN',
       title: 'Kostenlose Lektüren & Tools zum Weiterstöbern',
-      sub: 'Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Werbe-/Empfehlungsbereich, getrennt von Ihrer Lesung.',
+      sub: 'Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Empfehlungsbereich, getrennt von Ihrer Lesung.',
       ranks: ['Nr. 1', 'Nr. 2', 'Nr. 3'],
       go: 'Jetzt öffnen',
       items: [
@@ -426,7 +426,7 @@
     subFree: '✨ Werbefrei ab 2,99 €/Monat',
     /* 2026-12-22 — CJ-Partnerangebote (Anzeige) für de */
     cj: {
-      label: 'ANZEIGE · PARTNERANGEBOTE',
+      label: 'PARTNERSERVICE',
       title: 'Empfehlungen für jeden Tag',
       sub: 'Diese Links sind Partnerlinks (Werbung). Wenn Sie darüber einkaufen, erhalten wir eine kleine Provision — für Sie ändert sich der Preis nicht.',
       note: 'Anzeige · Provision bei qualifiziertem Kauf möglich. Angebote und Preise gelten wie beim Anbieter angezeigt.',
