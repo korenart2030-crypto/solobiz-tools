@@ -1730,6 +1730,222 @@
         "currency": "usd",
         "price": 2.99
       }
+    },
+    "jeonse-d30": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "dpT8sY",
+        "url": "https://www.groble.im/products/dpT8sY",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "comic-money-escape": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "3eGQ5d",
+        "url": "https://www.groble.im/products/3eGQ5d",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-audit-whistleblower": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "xwLycK",
+        "url": "https://www.groble.im/products/xwLycK",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-contract-atelier-ceo": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "eXkfiv",
+        "url": "https://www.groble.im/products/eXkfiv",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-coward-coach-champion": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "YMPxAz",
+        "url": "https://www.groble.im/products/YMPxAz",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-regression-ledger": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "STzFy5",
+        "url": "https://www.groble.im/products/STzFy5",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-secret-stake-51": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "v9ZwHN",
+        "url": "https://www.groble.im/products/v9ZwHN",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-vip-ward-director": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "Rt4PzG",
+        "url": "https://www.groble.im/products/Rt4PzG",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-returned-heiress-ceo": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "axKypJ",
+        "url": "https://www.groble.im/products/axKypJ",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-driver-tycoon-wife-fall": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "8NYG7f",
+        "url": "https://www.groble.im/products/8NYG7f",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-janitor-creditor-chairman": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "kvQ7Fx",
+        "url": "https://www.groble.im/products/kvQ7Fx",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-midnight-penthouse-owner": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "uagSdR",
+        "url": "https://www.groble.im/products/uagSdR",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "us-billionaire-clause": {
+      "en": {
+        "provider": "polar",
+        "product_id": "c48478e2-226b-4841-bb72-6f94408b8076",
+        "url": "https://buy.polar.sh/polar_cl_muIfLvy0kUoAgZpVR4jeWA1AKXLuIUKfdIP3z1Ff4uS",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-billionaire-mechanic-ex-bride": {
+      "en": {
+        "provider": "polar",
+        "product_id": "b0f719a6-0300-420b-8ed2-7e71da0a03f2",
+        "url": "https://buy.polar.sh/polar_cl_38X3YuunHKXHk0xXsAyrEcOzJrE2JdTo0d87X2F0mpq",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-forgotten-veteran-tech-founder": {
+      "en": {
+        "provider": "polar",
+        "product_id": "3becd8a1-c431-4b37-882a-d461fc36150b",
+        "url": "https://buy.polar.sh/polar_cl_tpGO2ogVENJK386ecVKK42yntryVgmqq42mlU2nXqez",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-janitor-bought-bank": {
+      "en": {
+        "provider": "polar",
+        "product_id": "d0ec2f7f-5331-4f9d-9eb5-f1a8a91dfd84",
+        "url": "https://buy.polar.sh/polar_cl_yt1hK6U5JS7fyHeZwSNKfIvAw70rxjvOpMRh80pU5UD",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "jp-appraiser-awakening": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "6ec4be3f-b90e-4ab3-92bf-f456615cc823",
+        "url": "https://buy.polar.sh/polar_cl_woyOVtEZFALTj4iMWF18PkBrwJ8OGyXQ4Tkqm0tD8OU",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-divine-blacksmith-exile": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "d3212643-5344-4adb-9188-8c0d67582d60",
+        "url": "https://buy.polar.sh/polar_cl_vTUnSYTSsYois96hHAHG6IAZOY9rFQ7liQWPs44xYyK",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-expelled-master-dyer-kimono": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "2da6553a-870e-41ee-bcc4-3b526fc0a4f9",
+        "url": "https://buy.polar.sh/polar_cl_IvtctpwSJLFGvKIhOmmMq8SMQAc6EcxrlVpxN2WAV7s",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-original-sage-exile": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "725de2fc-b5eb-4ef9-b3c1-25e7cc350877",
+        "url": "https://buy.polar.sh/polar_cl_EM0OiqgoUxH4BuP1kmT6JxYzPQeDoRtRbZq7I2wGVSp",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "tw-broken-meridian-sword-sect-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "535ba2c1-c21d-4f70-8cd8-04a3f23769e6",
+        "url": "https://buy.polar.sh/polar_cl_aSSPnzN4i85eMIPHK1r8OOJ4Pi8DfQJxJrgrD39Q5ST",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-empire-counter-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "3f253560-1fe1-4d2d-9551-0abd495cfb28",
+        "url": "https://buy.polar.sh/polar_cl_Re1TQOrbLgsc3kNWPNc98hx0f7kt8BGI5CUz30yR9YT",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-hidden-master-tea-empire-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "35141615-52a9-4ca7-a74d-f25a7eaae0cc",
+        "url": "https://buy.polar.sh/polar_cl_J1WhbIvpnpWvUMBTkAgWNdBzqsBgpuw0nm8EK3UiM8j",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-reborn-heiress-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "da00caec-6455-4a79-a4e4-d0cf6870705f",
+        "url": "https://buy.polar.sh/polar_cl_8JiO0iAb9FaCAsnkDRZJJrNbLUiynZiutZSzr087OtE",
+        "currency": "usd",
+        "price": 2.99
+      }
     }
   }
 }
