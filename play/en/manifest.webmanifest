@@ -1,5 +1,5 @@
 {
-  "name": "Forever Arcade — GAMEOK Free Games & Puzzles",
+  "name": "Forever Arcade",
   "short_name": "Forever Arcade",
   "description": "Play 100% free with no sign-up: Klondike Solitaire (draw 1 or 3, undo, hints), chess, checkers, a 5-letter word puzzle and sudoku, plus a new Daily Challenge question every midnight and 1-minute mini quizzes. Easy stages from Stage 1, right in your phone browser.",
   "lang": "en",
@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "../shared/icons/icon-192.png?v=20261222r1",
+      "src": "../shared/icons/icon-v2-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../shared/icons/icon-512.png?v=20261222r1",
+      "src": "../shared/icons/icon-v2-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../shared/icons/icon-maskable-512.png?v=20261222r1",
+      "src": "../shared/icons/icon-v2-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "../shared/icons/icon.svg?v=20261222r1",
+      "src": "../shared/icons/icon-v2-512.png",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

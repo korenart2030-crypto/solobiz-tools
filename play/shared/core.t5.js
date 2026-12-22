@@ -783,7 +783,7 @@
       }
     }
     function shareRef() {
-      var url = 'https://gameok.net/' + (KP.lang || 'de') + '/?ref=friend';
+      var url = 'https://korenart.kr/play/' + (KP.lang || 'de') + '/?ref=friend';
       var text = t('gateM2ShareText');
       try {
         if (navigator.share) { navigator.share({ title: 'gameok.net', text: text, url: url }).catch(function () {}); }
@@ -1542,6 +1542,59 @@
     }
     return host;
   };
+  /* ---------- 결과(승/패/무) 모달 공통 닫기 — ✕ 버튼·하단 닫기·바깥 어두운 배경 클릭·Escape ---------- */
+  function ensureResultCloseStyle() {
+    try {
+      if (document.getElementById('kp-result-x-style')) return;
+      var st = document.createElement('style'); st.id = 'kp-result-x-style';
+      st.textContent = '.result{position:relative}' +
+        '.result--modal h3,.result--celebrate h3{padding-right:46px}' +
+        '.result__x{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:2px solid #14342B;background:#fff;color:#14342B;font-size:20px;font-weight:900;line-height:1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;padding:0}' +
+        '.result__x:hover,.result__x:focus{background:#14342B;color:#fff}' +
+        '.result__close{white-space:nowrap}' +
+        '.result-backdrop{position:fixed;inset:0;z-index:288;background:rgba(8,20,16,.55)}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function attachResultClose(box) {
+    if (!box || box.__kpResClose) return box;
+    box.__kpResClose = true;
+    ensureResultCloseStyle();
+    var label = (KP.t && (KP.t('gateClose') || '')) || '닫기';
+    function close(ev) {
+      try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {}
+      try { if (box.__kpResBeforeClose) box.__kpResBeforeClose(); } catch (e2) {}
+      try { if (box.__kpResCleanup) box.__kpResCleanup(); } catch (e3) {}
+      if (box.parentNode) box.parentNode.removeChild(box);
+    }
+    box.__kpResCloseFn = close;
+    /* 1) 우측 상단 큰 ✕ */
+    var x = KP.h('button', { class: 'result__x', type: 'button', 'data-result-close': '1', 'aria-label': label, title: label }, '✕');
+    x.addEventListener('click', close);
+    box.insertBefore(x, box.firstChild);
+    /* 2) 하단 버튼줄에 닫기(판 계속 보기) 보조 버튼 — 기존 다시 하기·다음 단계는 그대로 */
+    var ctrls = box.querySelector('.ctrls');
+    var cb = KP.h('button', { class: 'btn btn--ghost result__close', type: 'button', 'data-result-close': '2', onclick: close }, '✕ ' + label);
+    if (ctrls) ctrls.appendChild(cb); else box.appendChild(cb);
+    /* 3) 어두운 배경 클릭·Escape */
+    setTimeout(function () {
+      if (!box.parentNode) return;
+      var onDocClick = function (ev) {
+        if (!box.parentNode) { cleanup(); return; }
+        if (ev.target === box || (box.contains && box.contains(ev.target))) return;
+        close();
+      };
+      var onKey = function (ev) { if (ev && (ev.key === 'Escape' || ev.key === 'Esc')) close(ev); };
+      function cleanup() {
+        try { document.removeEventListener('click', onDocClick, true); } catch (e) {}
+        try { document.removeEventListener('keydown', onKey, true); } catch (e2) {}
+      }
+      box.__kpResCleanup = cleanup;
+      document.addEventListener('click', onDocClick, true);
+      document.addEventListener('keydown', onKey, true);
+    }, 80);
+    return box;
+  }
 
   function stageBar() {
     /* v7: 게임 팝업 안에는 급수표를 넣지 않는다 — 순수 게임 화면만. (1:1 대결 중 상태 줄만 표시) */
@@ -1589,6 +1642,7 @@
           (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
         ].filter(Boolean)));
         var loseBox = KP.h('div', { class: 'result result--modal' }, kids);
+        attachResultClose(loseBox);
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'loss', info, loseBox); } catch (e1) {}
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, loseBox, 'loss'); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
@@ -1636,8 +1690,9 @@
     if (ticketGrant && KP.tickets) box.insertBefore(KP.tickets.banner(ticketGrant), box.querySelector('.resultstats') || box.querySelector('.ctrls'));
     if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
     try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
-    try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
-    try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
+    try { if (KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
+    try { if (KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
+    attachResultClose(box);
     try { KP.renderAd(document.getElementById('gv-ad')); } catch (e) {}
     return box;
   };

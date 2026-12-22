@@ -19,7 +19,7 @@
       try { e.preventDefault(); } catch (e1) {}
       window.__kpDeferredPrompt = e;
     });
-    window.addEventListener('appinstalled', function () { window.__kpDeferredPrompt = null; });
+    window.addEventListener('appinstalled', function () { window.__kpDeferredPrompt = null; try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e2) {} try { if (typeof window.__mpfApplyInstall === 'function') window.__mpfApplyInstall(); } catch (e3) {} });
   } catch (e0) {}
   if (window.KORENART_MASTER_FRAME) return;
   try {
@@ -36,7 +36,7 @@
   var GK = 'https://' + 'gameok' + '.net';
   var K_START = 'korenart_start_screen_v1';
   var K_FROMAPP = 'korenart_from_app_v1';
-  var VERSION = '2026-12-22mf3';
+  var VERSION = '2026-12-22mf4';
   /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
   var UA = '';
   try { UA = navigator.userAgent || ''; } catch (e0) {}
@@ -57,7 +57,7 @@
       openNow: '지금 바로 열기 →', setThis: '이걸로 설정', current: '✓ 지금 설정됨',
       saved: '✓ 저장되었습니다 — 다음에 앱을 열 때 이 화면으로 시작합니다.', note: '앱(홈 화면 바로가기)을 새로 열 때 적용됩니다. 지금 열려 있는 화면은 그대로예요.',
       install: '📲 바탕화면에 바로가기 추가', installNote: '바탕화면에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
-      guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기' },
+      guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
     en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
       tickets: '🎫 {N} passes', start: '📱 Start Screen Settings', installGo: 'Opening the korenart.kr app install screen…',
       tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Fortune'], tabsAria: ['Books & webtoons', 'Games', 'Fortune & tarot'],
@@ -66,7 +66,7 @@
       openNow: 'Open now →', setThis: 'Use this', current: '✓ Currently set',
       saved: '✓ Saved — the app will open on this screen next time.', note: 'Applies next time you open the home-screen app. Your current screen stays as it is.',
       install: '📲 Add shortcut to Home screen', installNote: 'Add it to your Home screen for a wider view without the address bar. If already added, this button is hidden.',
-      guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close' },
+      guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
       tickets: '🎫 閲覧券 {N}枚', start: '📱 起動画面の設定', installGo: 'korenart.kr 統合アプリのインストール画面へ移動します。',
       tabs: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
@@ -75,7 +75,7 @@
       openNow: '今すぐ開く →', setThis: 'これに設定', current: '✓ 現在の設定',
       saved: '✓ 保存しました — 次にアプリを開くとこの画面から始まります。', note: 'ホーム画面のアプリを次に開いたときから適用されます。今表示中の画面はそのままです。',
       install: '📲 ホーム画面にショートカットを追加', installNote: 'ホーム画面に追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
-      guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる' },
+      guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
     zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
       tickets: '🎫 閱覽券 {N} 張', start: '📱 啟動畫面設定', installGo: '正在前往 korenart.kr 整合應用程式安裝畫面…',
       tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢'],
@@ -84,7 +84,7 @@
       openNow: '立即開啟 →', setThis: '設為這個', current: '✓ 目前設定',
       saved: '✓ 已儲存 — 下次開啟應用程式時會從這個畫面開始。', note: '從下次開啟主畫面應用程式起生效。目前畫面不會改變。',
       install: '📲 加到主畫面捷徑', installNote: '加到主畫面後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
-      guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉' },
+      guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
       tickets: '🎫 {N} Lesepässe', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der korenart.kr App weitergeleitet …',
       tabs: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Horoskop'], tabsAria: ['Bücher & Webtoons', 'Spiele', 'Horoskop'],
@@ -93,7 +93,7 @@
       openNow: 'Jetzt öffnen →', setThis: 'So einstellen', current: '✓ Aktuell eingestellt',
       saved: '✓ Gespeichert — die App startet nächstes Mal mit diesem Bildschirm.', note: 'Gilt beim nächsten Öffnen der Homescreen-App. Der aktuelle Bildschirm bleibt unverändert.',
       install: '📲 Zum Startbildschirm hinzufügen', installNote: 'Als Startbildschirm-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
-      guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen' },
+      guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
     fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
       tickets: '🎫 {N} crédits', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app korenart.kr…",
       tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Divination'], tabsAria: ['Livres & webtoons', 'Jeux', 'Divination'],
@@ -102,7 +102,7 @@
       openNow: 'Ouvrir maintenant →', setThis: 'Choisir', current: '✓ Défini actuellement',
       saved: "✓ Enregistré — l'app s'ouvrira sur cet écran la prochaine fois.", note: "S'applique à la prochaine ouverture de l'app depuis l'écran d'accueil. L'écran actuel ne change pas.",
       install: "📲 Ajouter à l'écran d'accueil", installNote: "Ajoutez-le à l'écran d'accueil pour profiter d'un écran plus large, sans barre d'adresse. S'il est déjà ajouté, ce bouton reste masqué.",
-      guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer' },
+      guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
       tickets: '🎫 {N} pases', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app korenart.kr…',
       tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Adivinación'], tabsAria: ['Libros & webtoons', 'Juegos', 'Adivinación'],
@@ -111,7 +111,7 @@
       openNow: 'Abrir ahora →', setThis: 'Usar esta', current: '✓ Configurado ahora',
       saved: '✓ Guardado — la app se abrirá en esta pantalla la próxima vez.', note: 'Se aplica la próxima vez que abra la app desde la pantalla principal. La pantalla actual no cambia.',
       install: '📲 Añadir a pantalla de inicio', installNote: 'Añádalo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
-      guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar' }
+      guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
   };
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var MAIN4 = ['ko', 'en', 'ja', 'zh'];
@@ -272,14 +272,42 @@
   }
 
   /* ---------- 헤더 마운트 ---------- */
-  var MODAL = { ov: null, open: false, saved: '' };
+  var MODAL = { ov: null, open: false, saved: '', bypassInstalled: false };
+  var RELATED_INSTALLED = false;
   var deferredInstall = null;
   try {
     window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e1) {} deferredInstall = e; window.__kpDeferredPrompt = e; });
   } catch (e) {}
   try {
-    window.addEventListener('appinstalled', function () { deferredInstall = null; window.__kpDeferredPrompt = null; applyInstallVisibility(); });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null; window.__kpDeferredPrompt = null;
+      MODAL.bypassInstalled = false;
+      try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e0) {}
+      applyInstallVisibility();
+    });
   } catch (e) {}
+  /* 설치 감지: localStorage 기록 또는 navigator.getInstalledRelatedApps() */
+  function checkRelatedApps() {
+    try {
+      if (!navigator.getInstalledRelatedApps || typeof navigator.getInstalledRelatedApps !== 'function') return;
+      var pr = navigator.getInstalledRelatedApps();
+      if (pr && typeof pr.then === 'function') {
+        pr.then(function (apps) {
+          if (apps && apps.length > 0) {
+            RELATED_INSTALLED = true;
+            try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e0) {}
+            applyInstallVisibility();
+          }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  var __mpfUl = false;
+  function isInstalledFlag() {
+    if (MODAL.bypassInstalled) return false;
+    if (lsGet('kp_pwa_installed_v1') === '1') return true;
+    return RELATED_INSTALLED;
+  }
   function getDeferredPrompt() {
     try { if (window.__kpDeferredPrompt && typeof window.__kpDeferredPrompt.prompt === 'function') return window.__kpDeferredPrompt; } catch (e0) {}
     if (deferredInstall && typeof deferredInstall.prompt === 'function') return deferredInstall;
@@ -352,18 +380,38 @@
     dlg.appendChild(ig);
     var g = el('div', { class: 'mpf-guide', 'data-mpf': 'install-guide', hidden: 'hidden' }, T.guide);
     dlg.appendChild(g);
+    /* 설치됨으로 숨어 있을 때만 보이는 아주 작은 보조 링크 — 아이콘을 지운 사용자가 다시 설치할 길 (standalone 앱 모드에서는 완전 숨김) */
+    var rl = el('button', { type: 'button', class: 'mpf-reinstall', 'data-mpf': 'reinstall', hidden: 'hidden' }, T.reinstallHint || 'Reinstall');
+    rl.addEventListener('click', function () { MODAL.bypassInstalled = true; applyInstallVisibility(); onInstallClick(); });
+    dlg.appendChild(rl);
     MODAL.ov.appendChild(dlg);
     if (MODAL.saved) { msg.hidden = false; }
     applyInstallVisibility();
   }
+  function ensureInstallStyle() {
+    try {
+      if (document.getElementById('mpf-install-style')) return;
+      var st = document.createElement('style'); st.id = 'mpf-install-style';
+      st.textContent = '.mpf-reinstall{display:block;margin:10px auto 0;padding:2px 6px;background:none;border:0;color:#8a8f8a;font-size:11.5px;line-height:1.4;text-decoration:underline;cursor:pointer;text-align:center;font-weight:500}' +
+        '.mpf-reinstall[hidden]{display:none!important}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
   function applyInstallVisibility() {
     if (!MODAL.ov) return;
+    ensureInstallStyle();
     var ib = MODAL.ov.querySelector('[data-mpf="install"]');
     var note = MODAL.ov.querySelector('[data-mpf="install-note"]');
-    var hide = STANDALONE || INAPP || window.GAMEOK_APP_MODE === true;
+    var rl = MODAL.ov.querySelector('[data-mpf="reinstall"]');
+    var hardHide = STANDALONE || INAPP || window.GAMEOK_APP_MODE === true;   /* standalone 앱 모드: 버튼·보조 링크 모두 숨김 */
+    var installed = !hardHide && isInstalledFlag();
+    var hide = hardHide || installed;
     if (ib) ib.hidden = !!hide;
     if (note) note.hidden = !!hide;
+    if (rl) rl.hidden = !(installed && !hardHide);
   }
+  try { window.__mpfApplyInstall = applyInstallVisibility; } catch (e) {}
+  checkRelatedApps();
   function installPickStart() {
     var v = curScreen();
     if (v !== 'store' && v !== 'play' && v !== 'fortune') v = IS_GAMEOK ? 'play' : 'store';

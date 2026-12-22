@@ -513,18 +513,28 @@
           closeWinPop();
           var gv = document.getElementById('gameview');
           if (!gv) return;
-          function close() { closeWinPop(); }
+          var escHandler = null;
+          function close() {
+            try { if (escHandler) document.removeEventListener('keydown', escHandler, true); } catch (e0) {}
+            closeWinPop();
+          }
+          var closeLabel = (KP.t && (KP.t('gateClose') || '')) || '닫기';
           var pop = KP.h('div', { id: 'go-winpop', class: 'gowinpop', role: 'dialog', 'aria-modal': 'true', 'data-go-winpop': '1', 'data-go-reason': reason || 'manual' }, [
-            KP.h('button', { class: 'gowinpop__x', type: 'button', 'aria-label': 'close', onclick: close }, '✕'),
+            KP.h('button', { class: 'gowinpop__x', type: 'button', 'aria-label': closeLabel, title: closeLabel, onclick: close }, '✕'),
             KP.h('div', { class: 'gowinpop__emoji', 'aria-hidden': 'true', text: '🎉' }),
             KP.h('h2', { class: 'gowinpop__title', 'data-go-win-title': '1', text: title }),
             KP.h('p', { class: 'gowinpop__sub', text: scoreTxt }),
             autoNote ? KP.h('p', { class: 'gowinpop__note', text: autoNote }) : null,
             KP.h('div', { class: 'gowinpop__btns' }, [
               (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-go-next': '1', onclick: function () { close(); ctx.nextStage(); } }, KP.t('nextRound')) : null,
-              KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-go-again': '1', onclick: function () { close(); ctx.restart(); } }, KP.t('again'))
+              KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-go-again': '1', onclick: function () { close(); ctx.restart(); } }, KP.t('again')),
+              KP.h('button', { class: 'btn btn--ghost gowinpop__close', type: 'button', 'data-go-close': '1', onclick: close }, '✕ ' + closeLabel)
             ].filter(Boolean))
           ]);
+          /* 어두운 배경(팝 자체의 빈 차앙) 클릭·Escape로 닫기 */
+          pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+          escHandler = function (ev) { if (ev && (ev.key === 'Escape' || ev.key === 'Esc')) close(); };
+          document.addEventListener('keydown', escHandler, true);
           gv.appendChild(pop);
         } catch (e) {}
       }
