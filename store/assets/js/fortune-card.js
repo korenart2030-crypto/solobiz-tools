@@ -48,25 +48,35 @@
     return n.length;
   }
 
-  /* 웹툰 리더 주입용 카드 (책 리더의 정적 카드와 같은 문구·같은 클래스) */
+  /* 웹툰 리더 주입용 카드 (책 리더의 정적 카드와 같은 문구·같은 클래스)
+     2026-12-22 — 광고·제휴 박스(.fc-card, AD 뱃지) 안에는 안내 문구만 두고, 행동 버튼(.fc-cta--outside)은
+     박스 바깥·바로 아래에 독립 버튼으로 둔다(광고로 오인해 못 누르는 문제 수정). */
   var CARD = {
-    ko: '<aside class="fc-card fc-card--dark" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ko" aria-label="사주·운세 무료 보기">' +
+    ko: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ko">' +
+      '<aside class="fc-card fc-card--dark" aria-label="사주·운세 무료 보기">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">사주·운세 — 무료 사주팔자·2027 신수</strong></div>' +
       '<p class="fc-desc">생년월일(시)만 넣으면 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운과 출생차트를 무료로 풀어 드립니다.</p>' +
       '<p class="fc-partner"><b>더 깊은 분석은 제휴 서비스 육공사주(60saju.com)</b> — 무료 「나 사용법」(사주×MBTI)·궁합·재회운·2027 띠별 신년운세 / 유료 2027 연간운세·재물운 리포트는 공식 결제 화면에서 금액을 확인하세요.</p>' +
-      '<a class="fc-cta" href="https://gameok.net/fortune/ko/" target="_blank" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></aside>',
-    en: '<aside class="fc-card fc-card--dark" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en" aria-label="Free Four Pillars birth chart">' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/ko/" target="_blank" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',
+    en: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en">' +
+      '<aside class="fc-card fc-card--dark" aria-label="Free Four Pillars birth chart">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Tarot &amp; Psychic — Free Four Pillars Birth Chart</strong></div>' +
       '<p class="fc-desc">Enter your birth date (time optional) for a real Four Pillars (Saju) chart blended with your Western zodiac: five-element balance, today\'s horoscope, 2026, 2027 and a lifetime reading across 8 life areas.</p>' +
-      '<a class="fc-cta" href="https://gameok.net/fortune/en/" target="_blank" rel="noopener">🔮 Open my free birth chart →</a></aside>',
-    ja: '<aside class="fc-card fc-card--dark" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ja" aria-label="無料の四柱推命・出生図">' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/en/" target="_blank" rel="noopener">🔮 Open my free birth chart →</a></div>',
+    ja: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ja">' +
+      '<aside class="fc-card fc-card--dark" aria-label="無料の四柱推命・出生図">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">占い・開運 — 無料の四柱推命・出生図</strong></div>' +
       '<p class="fc-desc">生年月日（出生時刻は任意）だけで、本格的な四柱推命の命式と西洋の星座・出生図を無料鑑定。今日の運勢・2026年運・2027年運・一生運を、財運・仕事・恋愛・健康など8分野でやさしく。</p>' +
-      '<a class="fc-cta" href="https://gameok.net/fortune/ja/" target="_blank" rel="noopener">🔮 無料の鑑定書を先に見る →</a></aside>',
-    zh: '<aside class="fc-card fc-card--dark" data-fortune-card="1" data-fc-reader="1" data-fc-lang="zh" aria-label="免費八字命盤">' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/ja/" target="_blank" rel="noopener">🔮 無料の鑑定書を先に見る →</a></div>',
+    zh: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="zh">' +
+      '<aside class="fc-card fc-card--dark" aria-label="免費八字命盤">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">命理・占卜 — 免費八字命盤</strong></div>' +
       '<p class="fc-desc">只要輸入出生年月日（時辰可不填），就能免費排出正統八字命盤並結合西洋星座：五行平衡、今日運勢、2026、2027 流年與一生大運，財運、事業、感情、健康等 8 大領域一次看懂。</p>' +
-      '<a class="fc-cta" href="https://gameok.net/fortune/zh/" target="_blank" rel="noopener">🔮 先看免費命盤報告 →</a></aside>'
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/zh/" target="_blank" rel="noopener">🔮 先看免費命盤報告 →</a></div>'
   };
   function detectLang() {
     var l = String((document.documentElement && document.documentElement.getAttribute('lang')) || '').toLowerCase();

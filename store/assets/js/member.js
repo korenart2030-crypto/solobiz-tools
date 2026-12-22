@@ -923,10 +923,23 @@
     }
     return guestInviteShareHtml(lang);
   }
-  /* 광고 블록(.mz-freead 등) 안의 [data-km-refslot] 를 현재 로그인 상태로 채운다 */
+  /* 광고 블록(.mz-adslot 등)의 [data-km-refslot] 를 현재 로그인 상태로 채운다
+     2026-12-22 — '🔗 내 추천 링크 복사하기' 가 광고 박스(.mz-freead·.mz-ad) 안에 있으면
+     박스 바깥·바로 아래로 옮겨 독립 버튼으로 둔다(광고로 오인해 못 누르는 문제 수정).
+     ※ 2026-12-22 monetize.js tripleAdUnit 는 이미 .mz-freead 광고 박스 밖(호스트 .mz-adslot 안 박스 다음 형제)에 슬롯을 둔다. */
+  function liftReferralSlot(el) {
+    if (!el || !el.closest) return;
+    var box = null;
+    try { box = el.closest(".mz-freead,.mz-ad,[data-mz-ad]"); } catch (e) { box = null; }
+    if (!box || !box.parentNode) return;
+    if (box.getAttribute("data-mz-freead-box") === "1") return;   /* 정상 구조: 이미 광고 박스 밖 */
+    box.parentNode.insertBefore(el, box.nextSibling);
+    el.setAttribute("data-km-refslot-out", "1");
+  }
   function fillReferralBlocks() {
     var lang = normalizeGateLang(htmlLang());
     $$("[data-km-refslot]").forEach(function (el) {
+      try { liftReferralSlot(el); } catch (e) {}
       el.innerHTML = referralBlockHtml(lang);
     });
   }

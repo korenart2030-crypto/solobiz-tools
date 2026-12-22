@@ -377,7 +377,10 @@
     /* 무료 책 리더 — 상단 광고 포함 표기 + 간격 광고 */
     ".mz-readflag{max-width:780px;width:calc(100% - 24px);margin:10px auto 8px;padding:8px 12px;box-sizing:border-box;border:1px solid #BFD0E6;border-radius:10px;background:#EEF4FB;color:#1E3A5F;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:12.5px;font-weight:800;line-height:1.5;text-align:center}",
     ".mz-readflag--free{border-color:#A9CDBE;background:#EEF8F4;color:#12574A}",
-    ".mz-freead{max-width:780px;margin:8px auto 10px;padding:6px 10px 7px;box-sizing:border-box;text-align:center;line-height:1.4;background:#fff7ed;border:2px solid #ea580c;border-radius:12px;box-shadow:0 8px 20px -18px rgba(194,65,12,.55)}",
+    /* 2026-12-22 — .mz-adslot(바깥 호스트) 안에 광고 박스(.mz-freead, AD 뱃지·주황 테두리) + 그 아래 바깥에 '내 추천 링크 복사하기' 버튼(.km-refslot). */
+    ".mz-adslot{max-width:780px;width:100%;margin:8px auto 10px;box-sizing:border-box;text-align:center;line-height:1.4}",
+    ".mz-adslot>.mz-freead{max-width:none;width:100%;margin:0}",
+    ".mz-freead{width:100%;padding:6px 10px 7px;box-sizing:border-box;text-align:center;line-height:1.4;background:#fff7ed;border:2px solid #ea580c;border-radius:12px;box-shadow:0 8px 20px -18px rgba(194,65,12,.55)}",
     ".mz-freead::before{content:\"광고 · AD\";display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
     "html[lang^='en'] .mz-freead::before{content:\"ADVERTISEMENT · SPONSORED\"}",
     "html[lang^='ja'] .mz-freead::before{content:\"広告・おすすめ\"}",
@@ -416,7 +419,7 @@
     ".mz-gate a.mz-gate__pass:hover{background:#DFEAFF}",
     ".mz-gate-inline a.mz-gate__pass{display:block;max-width:360px;margin:10px auto 0;padding:9px 14px;border-radius:11px;border:1.5px solid #1D4ED8;background:#EEF4FF;color:#1E3A5F !important;font-weight:900;font-size:13px;text-decoration:none !important}",
     "body.dark .mz-gate a.mz-gate__pass,[data-theme='dark'] .mz-gate a.mz-gate__pass,body.dark .mz-gate-inline a.mz-gate__pass,[data-theme='dark'] .mz-gate-inline a.mz-gate__pass{background:#1B2A44;color:#CFE0FF !important;border-color:#7FA8F0}",
-    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead,.mz-progress,.mz-top{display:none !important}}",
+    "@media print{.mz-ad,.mz-aff,.mz-pickle,.mz-partner,.mz-trialnote,.mz-endnote,.mz-share,.mz-gate,.mz-gate-inline,.mz-readflag,.mz-freead,.mz-adslot,.mz-progress,.mz-top{display:none !important}}",
     "@media (max-width:520px){.mz-pickle{font-size:12.5px;padding:10px 12px;gap:6px 10px}.mz-pickle a.mz-pickle__cta{font-size:12.5px;padding:6px 12px}.mz-trialnote{font-size:12px;padding:9px 11px}.mz-partner{font-size:11.5px}}",
     "@media (max-width:520px){.mz-aff{font-size:12px;padding:10px 12px}",
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
@@ -635,7 +638,7 @@
     ".mz-gate-inline .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
     ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}",
     /* ===== 2026-12-21 UX 대정리 — 무광고 구독(ad_free) 숨김 + 잠금 창·인라인 게이트 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터) ===== */
-    "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad]{display:none !important}",
+    "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-adslot,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad]{display:none !important}",
     ".mz-gate__head{text-align:center;margin:0 0 12px}",
     ".mz-gate__bhead{margin:0 0 8px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#12352C;text-align:left;line-height:1.3}",
     ".mz-gate__block{margin:0 0 10px;padding:11px 11px 12px;border-radius:14px;border:1.5px solid #D9D2C2;background:#FFFDF7;text-align:left}",
@@ -2677,7 +2680,7 @@
       if (!img) continue;
       var fig = img.closest("figure") || img;
       if (!fig.parentNode) continue;
-      var h = text("div", "mz-freead");
+      var h = text("div", "mz-adslot");
       h.setAttribute("data-mz-free-ad", "1");
       h.setAttribute("data-mz-rest-ad", String(i));
       h.setAttribute("data-mz-ad-after", String(i));
@@ -3209,7 +3212,7 @@
         if (!img) continue;
         var fig = img.closest("figure") || img;
         if (!fig.parentNode) continue;
-        var h = text("div", "mz-freead");
+        var h = text("div", "mz-adslot");
         h.setAttribute("data-mz-free-ad", "1");
         h.setAttribute("data-mz-preview-ad", "1");
         h.setAttribute("data-mz-ad-after", String(wi));
@@ -3464,19 +3467,25 @@
     if (!host) return;
     host.style.display = "";
     while (host.firstChild) host.removeChild(host.firstChild);
-    host.className = (host.className || "").replace(/\s*mz-freead--triple/g, "") + " mz-freead--triple";
+    /* 2026-12-22 — 광고 박스와 행동 버튼 분리: 호스트(.mz-adslot) 안에
+       ① AdSense + ② 제휴 도구를 담은 광고 박스(.mz-freead.mz-freead--triple, AD 뱃지·주황 테두리)를 두고,
+       ③ '🔗 내 추천 링크 복사하기' 버튼(.km-refslot)은 그 박스 밖·바로 아래에 둔다(광고로 오인 방지). */
+    host.className = ((host.className || "").replace(/\s*mz-freead--triple/g, "").replace(/\bmz-freead\b/g, "").replace(/\bmz-adslot\b/g, "") + " mz-adslot").replace(/^\s+/, "").replace(/\s+/g, " ");
     host.setAttribute("data-mz-state", "loading");
+    var fbox = text("div", "mz-freead mz-freead--triple");
+    fbox.setAttribute("data-mz-freead-box", "1");
+    host.appendChild(fbox);
     /* ① 슬림 AdSense 노출 광고 */
     var adSlot = text("div", "mz-freead__ad");
-    host.appendChild(adSlot);
+    fbox.appendChild(adSlot);
     freeAdUnit(adSlot);
     /* ② 나라별 제휴 추천 — ZH(번체중문)는 40% 파트너 없이 AdSense → Amazon Associates 도구 3종 + 고지 */
     if (C.affAllowed !== false) {
       var am = null;
       try { am = affMiniFor(); } catch (e) { am = null; }
-      if (am) host.appendChild(am);
+      if (am) fbox.appendChild(am);
     }
-    /* ③ 내 추천 링크 복사하기 (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) */
+    /* ③ 내 추천 링크 복사하기 (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) — 광고 박스 바깥·바로 아래 */
     try { appendReferralSlot(host); } catch (e) {}
   }
 
@@ -3515,7 +3524,7 @@
       var target = total * f, acc = 0, pick = null;
       for (var k = 0; k < kids.length; k++) { acc += kids[k].offsetHeight; if (acc >= target) { pick = kids[k]; break; } }
       if (!pick || !pick.parentNode) return;
-      var hh = text("div", "mz-freead");
+      var hh = text("div", "mz-adslot");
       hh.setAttribute("data-mz-free-ad", "1");
       hh.setAttribute("data-mz-inpage-ad", "1");
       if (lockedPreview) hh.setAttribute("data-mz-preview-ad", "1");
@@ -3528,7 +3537,7 @@
   function ensureToggleAd(kind, units) {
     TOGGLE_AD.kind = kind; TOGGLE_AD.units = units;
     if (!TOGGLE_AD.host) {
-      var host = text("div", "mz-freead");
+      var host = text("div", "mz-adslot");
       host.setAttribute("data-mz-free-ad", "1");
       host.setAttribute("data-mz-toggle-ad", "1");
       TOGGLE_AD.host = host;
@@ -3621,7 +3630,7 @@
       var fhIdx = 0;
       units.forEach(function (u, i) {
         if (i > 0 && i % every === 0 && i < limitPreview) {
-          var h = text("div", "mz-freead");
+          var h = text("div", "mz-adslot");
           h.setAttribute("data-mz-free-ad", "1");
           h.setAttribute("data-mz-scroll-ad", "1");
           if (previewOnly) h.setAttribute("data-mz-preview-ad", "1");
@@ -3656,7 +3665,7 @@
 
     /* 3) 그 밖의 단일 화면 리더(도구형): 아래쪽에 광고 자리 1개 */
     [].slice.call(document.querySelectorAll('[data-mz-free-ad][data-mz-single-ad="1"]')).forEach(function (old) { if (old.parentNode) old.parentNode.removeChild(old); });
-    var single = text("div", "mz-freead");
+    var single = text("div", "mz-adslot");
     single.setAttribute("data-mz-free-ad", "1");
     single.setAttribute("data-mz-single-ad", "1");
     if (previewOnly) single.setAttribute("data-mz-preview-ad", "1");
