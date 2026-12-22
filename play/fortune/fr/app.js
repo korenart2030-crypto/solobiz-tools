@@ -592,7 +592,7 @@
     html += '<section class="tarot-cross" id="tarot-cross" aria-label="' + esc(u.tarot.label) + '">' +
       '<div class="tarot-cross__txt"><span class="tarot-cross__eyebrow">🔮 ' + esc(u.tarot.label) + '</span>' +
       '<h2>' + esc(u.tarot.title) + '</h2><p>' + esc(u.tarot.sub) + '</p></div>' +
-      '<a class="btn tarot-cross__cta" href="../tarot/' + esc(LANG) + '/">' + esc(u.tarot.cta) + '</a></section>';
+      '<a class="btn tarot-cross__cta" href="' + (location.pathname.indexOf('/play/') === 0 ? '../../tarot/' : '../tarot/') + esc(LANG) + '/">' + esc(u.tarot.cta) + '</a></section>';
 
     // reviews
     html += '<section class="sec revbox" id="reviews" data-slug="fortune-' + esc(LANG) + '" aria-label="' + esc(u.reviews.title) + '">' +
