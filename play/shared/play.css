@@ -3644,3 +3644,7 @@ body.kp-cd-on #gameview .hnd__scorebar,
 body.kp-cd-on #gameview .go-strip,
 body.kp-cd-on #gameview .v6chip.v6chip,
 body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
+@media (max-width:759px){
+  body.kp-cd-on #gameview .mtg__scorebar,
+  body.kp-cd-on #gameview .hnd__scorebar{padding-right:84px;}
+}
