@@ -1081,15 +1081,6 @@
         "price": 4.99
       }
     },
-    "money-leaks": {
-      "zh": {
-        "provider": "polar",
-        "product_id": "1e67fe72-426d-4254-8993-8526e92d3cb1",
-        "url": "https://buy.polar.sh/polar_cl_Abps34FOz8b8kErpMAiZ6rLzvRNrRC7brnQya1gtk9P",
-        "currency": "usd",
-        "price": 3.99
-      }
-    },
     "camping-car": {
       "ko": {
         "provider": "groble",
@@ -1270,15 +1261,6 @@
         "price": 400
       }
     },
-    "multi-lang-flashcard": {
-      "zh": {
-        "provider": "polar",
-        "product_id": "d0a30964-fb18-4ede-ac6c-3df627910127",
-        "url": "https://buy.polar.sh/polar_cl_HpQ88EdHifrhLaagM58i9NAn7rWPlL4QBvN752WQlSW",
-        "currency": "usd",
-        "price": 3.99
-      }
-    },
     "study-exam-kit": {
       "zh": {
         "provider": "polar",
@@ -1295,15 +1277,6 @@
         "url": "https://buy.polar.sh/polar_cl_XWvzqozfPpuLwWkPREhGROlYQZrj89V6dYFPR1QvLxz",
         "currency": "usd",
         "price": 4.49
-      }
-    },
-    "small-team-hr-kit": {
-      "zh": {
-        "provider": "polar",
-        "product_id": "06937df2-9c9b-4f72-89e3-7ec4257c5671",
-        "url": "https://buy.polar.sh/polar_cl_XGWLZDbEvu99aHri4mc6ik4ElNBQjobDsXllH3XnlJh",
-        "currency": "usd",
-        "price": 4.99
       }
     },
     "cert-accounting": {
