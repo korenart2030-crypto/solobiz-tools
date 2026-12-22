@@ -102,6 +102,8 @@
   var THROW_LABEL = { do: '도', gae: '개', geol: '걸', yut: '윷', mo: '모', back: '백도' };
   var THROW_STEPS = { do: 1, gae: 2, geol: 3, yut: 4, mo: 5, back: -1 };
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
+  /* 2026-12-22 — 찰진 음성(voice/ko) 키 + 피아 위치 배지(나=아래·상대=위) */
+  var CALL_BY_KIND = { do: 'do', gae: 'gae', geol: 'geol', yut: 'yut', mo: 'mo' };
   var BADGE_BY_KIND = { do: '도!', gae: '개!', geol: '걸!', yut: '윷이요!', mo: '모야!', back: '백도!' };
   function rollThrow(rnd) {
     var r = Math.floor((rnd ? rnd() : Math.random()) * 16);
@@ -448,11 +450,16 @@
           resultChip.classList.remove('is-pop'); void resultChip.offsetWidth; resultChip.classList.add('is-pop');
           if (KP.sfx && KP.sfx.play) KP.sfx.play(kind === 'yut' || kind === 'mo' ? 'ok' : 'click');
           say(VOICE_BY_KIND[kind] || 'ydo');
-          if (kind === 'yut' || kind === 'mo') {
-            bonusTimer = setTimeout(function () { if (alive) say('ybonus'); }, 560);
+          if (CALL_BY_KIND[kind] && KP.voice && KP.voice.callout) {
+            KP.voice.callout(CALL_BY_KIND[kind], who === 'me' ? 'me' : 'opp', { text: BADGE_BY_KIND[kind], sub: (kind === 'yut' || kind === 'mo') ? L('bonusMsg') : '', ms: 1400, ko: true });
+            try { resultChip.setAttribute('data-yut-voice', CALL_BY_KIND[kind]); } catch (e3) {}
+          } else if (kind === 'yut' || kind === 'mo') {
             KP.act && KP.act.show(kind === 'mo' ? '🌕' : '🥢', BADGE_BY_KIND[kind], { ms: 950, sub: L('bonusMsg') });
           } else {
             KP.act && KP.act.show(kind === 'back' ? '↩️' : '🥢', BADGE_BY_KIND[kind], { ms: 850 });
+          }
+          if (kind === 'yut' || kind === 'mo') {
+            bonusTimer = setTimeout(function () { if (alive) say('ybonus'); }, 560);
           }
           if (who === 'me') {
             var opts = movableNodes(gm, 'me', gm.cur);
@@ -512,8 +519,13 @@
         if (res.capture) {
           msg = Lf('captureMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI', n: res.capture });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('capture');
-          say('ycatch');
-          KP.act && KP.act.show('💥', '잡았다!', { ms: 1200, sub: who === 'me' ? '🙋' : '🤖' });
+          if (KP.voice && KP.voice.callout) {
+            KP.voice.callout('japatta', who === 'me' ? 'me' : 'opp', { text: '잡았다!', ms: 1450, ko: true });
+            try { resultChip.setAttribute('data-yut-voice', 'japatta'); } catch (e4) {}
+          } else {
+            say('ycatch');
+            KP.act && KP.act.show('💥', '잡았다!', { ms: 1200, sub: who === 'me' ? '🙋' : '🤖' });
+          }
         } else if (res.finished) {
           msg = Lf('finishMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI', n: res.finished });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('win');

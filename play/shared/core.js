@@ -282,20 +282,24 @@
   }
   KP.praiseWin = function (opts) {
     opts = opts || {};
+    var voiced = false;
+    try { if (KP.voice && KP.voice.callout) voiced = !!KP.voice.callout('win', 'me', { text: KP.t('calloutWin') }); } catch (eV) {}
     try {
       if (KP.sfx) {
         KP.sfx.play('win');
         /* 승리 축하음 뒤에 실제 박수 '짝짝짝짝' + 현지어 축하 안내 */
         setTimeout(function () { try { KP.sfx.play('clap'); } catch (e) {} }, 480);
-        setTimeout(function () { try { KP.sfx.speak(resultLine('win')); } catch (e) {} }, 380);
+        if (!voiced) setTimeout(function () { try { KP.sfx.speak(resultLine('win')); } catch (e) {} }, 380);
       }
     } catch (e) {}
   };
   KP.praiseLose = function () {
+    var voiced = false;
+    try { if (KP.voice && KP.voice.callout) voiced = !!KP.voice.callout('lose', 'opp', { text: KP.t('calloutLose') }); } catch (eV) {}
     try {
       if (KP.sfx) {
         KP.sfx.play('lose');
-        setTimeout(function () { try { KP.sfx.speak(resultLine('lose')); } catch (e) {} }, 420);
+        if (!voiced) setTimeout(function () { try { KP.sfx.speak(resultLine('lose')); } catch (e) {} }, 420);
       }
     } catch (e) {}
   };
@@ -1331,6 +1335,8 @@
     KP.renderAff();
     renderKeepBar(); renderUnlockBar();
     if (KP.reviews && KP.reviews.set) KP.reviews.set('gameok-hub');
+    /* 게임 중 보류된 서비스워커 새로고침이 있으면 게임을 나온 지금 반영한다(게임 중 튕김 방지) */
+    try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload('hub'); } catch (e) {}
   };
   function enterGameView() {
     document.body.classList.add('playing');
@@ -1356,6 +1362,7 @@
     } else {
       KP.showHub();
     }
+    try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload('exit'); } catch (e) {}
   };
 
   /* ---------- v7 급수 선택(게임 상세) 화면 — 게임 팝업 뒤에 깔리는 배경 화면 ---------- */
@@ -2231,12 +2238,27 @@
     paintCounts(); apply();
   }
 
-  /* ---------- 서비스 워커 구버전 캐시 고착 방지: updateViaCache none · reg.update() · controllerchange 1회 자동 새로고침 ---------- */
+  /* ---------- 서비스 워커 구버전 캐시 고착 방지: updateViaCache none · reg.update() · controllerchange 자동 새로고침
+     · 2026-12-22: 게임 플레이 중(body.playing)에 SW가 교체돼도 절대 새로고침(튕김)하지 않는다!
+       → window.__kpSwReloadPending = true 로 보류하고, 게임을 나가 허브로 돌아올 때(KP.showHub) 또는 다음 방문에 반영. ---------- */
   function initSWUpdate() {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-    var K_RL = 'knplay_sw_reload_at';
-    var canReload = function () {
+    var K_RL = 'knplay_sw_reload_at', K_PEND = 'knplay_sw_reload_pending';
+    function isPlaying() { try { return !!(document.body && document.body.classList && document.body.classList.contains('playing')); } catch (e) { return false; } }
+    function canReload() {
       try { var t = Number(sessionStorage.getItem(K_RL) || 0); if (t && (Date.now() - t) < 20000) return false; sessionStorage.setItem(K_RL, String(Date.now())); return true; } catch (e) { return true; }
+    }
+    function clearPending() { try { window.__kpSwReloadPending = false; } catch (e) {} try { sessionStorage.removeItem(K_PEND); } catch (e2) {} }
+    KP.__kpSwFlushReload = function (reason) {
+      var pending = false;
+      try { pending = !!(window.__kpSwReloadPending || sessionStorage.getItem(K_PEND) === '1'); } catch (e) { pending = !!window.__kpSwReloadPending; }
+      if (!pending) return false;
+      if (isPlaying()) return false;   /* 아직 게임 중이면 계속 보류 — 절대 게임 중 튕기지 않는다 */
+      clearPending();
+      if (!canReload()) return false;
+      try { if (window.KP && KP.track) KP.track('sw_controllerchange_reload', { reason: reason || 'deferred' }); } catch (e3) {}
+      try { location.reload(); } catch (e4) {}
+      return true;
     };
     try {
       navigator.serviceWorker.register('../sw.js', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
@@ -2248,14 +2270,22 @@
       }).catch(function () {});
       try {
         navigator.serviceWorker.addEventListener('controllerchange', function () {
+          /* 게임 중 튕김 방지: 플레이 중이면 새로고침하지 않고 보류 플래그만 세운다 */
+          if (isPlaying()) {
+            try { window.__kpSwReloadPending = true; sessionStorage.setItem(K_PEND, '1'); } catch (e) {}
+            try { if (window.KP && KP.track) KP.track('sw_controllerchange_deferred', {}); } catch (e) {}
+            return;
+          }
           if (!canReload()) return;
-          try { if (window.KP && KP.track) KP.track('sw_controllerchange_reload', {}); } catch (e) {}
+          try { if (window.KP && KP.track) KP.track('sw_controllerchange_reload', { reason: 'controllerchange' }); } catch (e) {}
           try { location.reload(); } catch (e) {}
         });
       } catch (e) {}
       try {
         navigator.serviceWorker.ready.then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
       } catch (e) {}
+      /* 다음 방문: 게임 중이 아니면 새 SW가 이미 이 페이지를 제어하고 있으므로 보류 플래그만 정리한다 */
+      try { setTimeout(function () { try { if (!isPlaying()) clearPending(); } catch (e) {} }, 0); } catch (e) {}
     } catch (e) {}
   }
 

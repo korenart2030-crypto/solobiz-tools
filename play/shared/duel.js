@@ -209,6 +209,65 @@
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
+      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+    }
+    function closeResultBox(box) {
+      try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); return; } } catch (e) {}
+      try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e2) {}
+    }
+    /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·열람권·닫기 선택 ---------- */
+    function fillBrokeBox(box, gameId, stage, mode) {
+      if (!box) return null;
+      if (box.getAttribute && box.getAttribute('data-allin-defeat') === '1') return box.querySelector('[data-allin-defeat-panel]');
+      try { box.setAttribute('data-allin-defeat', '1'); } catch (e0) {}
+      var bal = KP.nyang.bal(), tks = KP.nyang.tickets();
+      var ctrls = box.querySelector('.ctrls');
+      /* 잔고 부족 상태에서는 [다시 시작]·[다음 판]을 숨김 — 충전 없이 버티지진 못하게 */
+      if (ctrls) {
+        var olds = ctrls.querySelectorAll('button, a');
+        for (var i = 0; i < olds.length; i++) {
+          var ob = olds[i];
+          if (ob.getAttribute('data-result-close') || ob.getAttribute('data-allin-ticket') || ob.getAttribute('data-allin-books')) continue;
+          ob.hidden = true;
+          try { ob.style.display = 'none'; } catch (eS) {}
+          try { ob.setAttribute('data-allin-hidden', '1'); } catch (eS2) {}
+        }
+      }
+      var panel = KP.h('div', { class: 'allinbox', 'data-allin-defeat-panel': '1', role: 'alert' });
+      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: '🪙 ' + KP.t('calloutAllin') }));
+      panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('allInDefeatTitle') }));
+      panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: KP.t('allInDefeatSub', { n: KP.nyang.fmt(bal) }) }));
+      panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(bal) }) }));
+      var btns = KP.h('div', { class: 'allinbox__btns' });
+      /* ① 열람권 1장 → 1,000만 냥 충전 */
+      var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
+      tBtn.addEventListener('click', function () {
+        if (KP.nyang.exchangeTicket()) {
+          KP.toast(KP.t('nyangExchangeOk'));
+          KP.nyang.refresh();
+          try { if (KP.flashTickets) KP.flashTickets(); } catch (e1) {}
+          closeResultBox(box);
+          try { if (big && big.gameId === gameId) KP.renderGame(); } catch (e2) {}
+        } else {
+          KP.toast(KP.t('nyangNoTicket'));
+          try { panel.setAttribute('data-allin-nope', '1'); } catch (e3) {}
+        }
+      });
+      /* ② 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
+      var bBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book') + ' allinbox__btn', type: 'button', 'data-allin-books': '1' }, KP.t('allInBooks'));
+      bBtn.addEventListener('click', function () {
+        saveReturn(gameId, stage || 0, mode || 'big');
+        KP.toast(KP.t('allInBooksSaved'));
+        try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e1) {}
+        setTimeout(function () { location.href = booksUrl(gameId); }, 350);
+      });
+      btns.appendChild(tBtn); btns.appendChild(bBtn);
+      panel.appendChild(btns);
+      if (ctrls) box.insertBefore(panel, ctrls); else box.appendChild(panel);
+      /* 찰진 '올인' 외침 + 내 쪽(아래) 배지 */
+      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { KP.track && KP.track('allin_defeat_shown', { game_id: gameId || '', bal: bal }); } catch (eT) {}
+      return panel;
     }
     function settleBig(ctx, outcome, info, box) {
       if (!big || big.gameId !== ctx.id) return false;
@@ -229,8 +288,10 @@
       if (info && info.nyang && info.nyang.mult > 1) line.appendChild(KP.h('span', { class: 'nyang-mult', text: ' ' + KP.t('nyangMult', { m: info.nyang.mult }) }));
       if (box) { var ctr = box.querySelector('.ctrls'); if (ctr) { box.insertBefore(line, ctr); box.insertBefore(vipStripEl(), ctr); } else box.appendChild(line); }
       KP.nyang.refresh();
+      /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
       if (KP.nyang.bal() < minStake(ctx.id)) {
-        setTimeout(function () { openAllIn(ctx.id, ctx.stage, 'big'); }, 500);
+        if (box) fillBrokeBox(box, ctx.id, ctx.stage, 'big');
+        else setTimeout(function () { openAllIn(ctx.id, ctx.stage, 'big'); }, 500);
       }
       return true;
     }
@@ -336,7 +397,7 @@
     }
     KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
     return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
-      settleBig: settleBig, openAllIn: openAllIn, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
+      settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
       setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake,
       saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE };
   })();
@@ -558,7 +619,7 @@
           var holder = document.getElementById('gv-body');
           if (holder) holder.appendChild(box);
         }
-        if (KP.nyang.bal() < KP.room.minStake(gameId)) setTimeout(function () { KP.room.openAllIn(gameId, stage, 'duel'); }, 500);
+        if (KP.nyang.bal() < KP.room.minStake(gameId)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
         KP.nyang.refresh();
         room = null; handler = null; enteredShown = false;
         KP.room.afterRoundCheck({ id: gameId, stage: stage });

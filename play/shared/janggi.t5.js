@@ -489,10 +489,17 @@
         statusText(winner === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
         D.finish(winner === mySide ? 'win' : 'loss', {});
       }
-      /* 장군! / 멍군! / 외통수! — 실제 사람 목소리(mp3 · ../shared/sfx/) 우선 재생 */
-      function jvoice(kind, emoji, text) {
-        try { if (KP.sfx && KP.sfx.speakClip) KP.sfx.speakClip(kind); } catch (e) {}
-        if (KP.act) KP.act.show(emoji, text, { sfx: kind === 'jcheck' ? 'check' : 'click' });
+      /* 장군! / 멍군! / 외통수! — 2026-12-22 찰진 한국어 음성 + 피아 위치 배지(나=아래·상대=위) */
+      var JV_KEY = { jcheck: 'janggun', jmungun: 'meonggun', jouitongsu: 'oetongsu' };
+      function jvoice(kind, emoji, text, side) {
+        var vk = JV_KEY[kind] || '';
+        var who = (side === 'opp') ? 'opp' : 'me';
+        var voiced = false;
+        try { if (KP.voice && KP.voice.callout && vk) voiced = KP.voice.callout(vk, who, { text: text, ms: 1450, ko: true }); } catch (eV) {}
+        if (!voiced) {
+          try { if (KP.sfx && KP.sfx.speakClip) KP.sfx.speakClip(kind); } catch (e) {}
+          if (KP.act) KP.act.show(emoji, text, { sfx: kind === 'jcheck' ? 'check' : 'click' });
+        }
         /* 2026-12-22 장군·멍군·외통수 — 판 전체가 붉게 번쩍이며 흔들리는 시각 강조 */
         try {
           var jb = root.querySelector('.jgboard') || document.querySelector('.jgboard');
@@ -513,16 +520,16 @@
         if (capP) capFx(mv.to, capPhtml, capP);
         if (D) {
           var o = other(mySide);
-          if (inCheck(bd, o)) jvoice('jcheck', '☝️', '장군!');
-          else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!');
+          if (inCheck(bd, o)) jvoice('jcheck', '☝️', '장군!', 'me');
+          else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!', 'me');
           var oppM = legalMoves(bd, o);
-          if (!oppM.length || kingSq(bd, o) < 0) { jvoice('jouitongsu', '👑', '외통수!'); duelFinish(mySide); return; }
+          if (!oppM.length || kingSq(bd, o) < 0) { jvoice('jouitongsu', '👑', '외통수!', 'me'); duelFinish(mySide); return; }
           turn = o; statusText();
           D.send({ from: mv.from, to: mv.to }); applied++;
           return;
         }
-        if (inCheck(bd, 'a')) jvoice('jcheck', '☝️', '장군!');
-        else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!');
+        if (inCheck(bd, 'a')) jvoice('jcheck', '☝️', '장군!', 'me');
+        else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!', 'me');
         var opp = legalMoves(bd, 'a');
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
         if (notePos(!!capP)) return;   /* 반복 3회·120수 무진전 → 무승부 */
@@ -538,8 +545,8 @@
           if (KP.sfx) KP.sfx.play(capA ? 'capture' : 'piece');
           paint(); fly(ai);
           if (capA) capFx(ai.to, capAhtml, capA);
-          if (inCheck(bd, 'p')) jvoice('jcheck', '☝️', '장군!');
-          else if (wasCheckA) jvoice('jmungun', '🛡️', '멍군!');
+          if (inCheck(bd, 'p')) jvoice('jcheck', '☝️', '장군!', 'opp');
+          else if (wasCheckA) jvoice('jmungun', '🛡️', '멍군!', 'opp');
           var mine = legalMoves(bd, 'p');
           if (!mine.length || kingSq(bd, 'p') < 0) { loseGame(); return; }
           if (notePos(!!capA)) return;   /* 반복 3회·120수 무진전 → 무승부 */
@@ -548,12 +555,12 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('jgWin'));
-        jvoice('jouitongsu', '👑', '외통수!');
+        jvoice('jouitongsu', '👑', '외통수!', 'me');
         holder.appendChild(ctx.clearStage({ title: KP.t('jgWin'), sub: KP.t('jgWinSub', { lv: stName }), stars: '★★★' }));
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('jgLoseTitle'));
-        jvoice('jouitongsu', '😵', '외통수!');
+        jvoice('jouitongsu', '😵', '외통수!', 'opp');
         holder.appendChild(ctx.loseStage({ title: KP.t('jgLoseTitle'), sub: KP.t('jgLoseSub') }));
       }
       if (D) {
@@ -575,7 +582,7 @@
             fly(mv);
             if (capD) capFx(mv.to, capDhtml, capD);
             var pSide = applied % 2 === 0 ? 'p' : 'a';
-            if (inCheck(bd, other(pSide))) jvoice('jcheck', '☝️', '장군!');
+            if (inCheck(bd, other(pSide))) jvoice('jcheck', '☝️', '장군!', pSide === mySide ? 'me' : 'opp');
             var nm = legalMoves(bd, other(pSide));
             paint();
             if (!nm.length || kingSq(bd, other(pSide)) < 0) { sel = -1; myMoves = []; duelFinish(pSide); return; }

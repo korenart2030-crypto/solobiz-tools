@@ -318,6 +318,15 @@
       }
 
       var lastStockCount = -1;
+      /* 2026-12-22 — 바닥줄 수(모바일 5열 · 760px 이상 6열) */
+      function fieldColCount() {
+        try {
+          var gtc = window.getComputedStyle ? String(window.getComputedStyle(fieldEl).gridTemplateColumns || '') : '';
+          var n = gtc.split(' ').filter(function (x) { return x && x !== 'none'; }).length;
+          if (n >= 2) return n;
+        } catch (e) {}
+        try { return (window.innerWidth >= 760) ? 6 : 5; } catch (e2) { return 5; }
+      }
       function paint() {
         if (!alive) return;
         var p = scoreOf(st.pGot), a = scoreOf(st.aGot);
@@ -344,18 +353,59 @@
         stockEl.setAttribute('data-mtg-stock', String(st.stock.length));
         stockEl.classList.toggle('is-empty', st.stock.length === 0);
         KP.clear(fieldEl);
-        st.field.forEach(function (c, idx) {
-          fieldEl.appendChild(cardEl(c, 'mtgcard--field' + (c.locked ? ' is-locked' : ''), 'div', { 'data-mtg-field-idx': String(idx) }));
+        /* 2026-12-22 — 어르신도 한눈에: 내 차례에 손패와 같은 '월'의 바닥패를 골드빛 테두리로 강조 */
+        var hwTurn = !st.over && phase === 'p_turn';
+        var handMonth = {}, fieldMonth = {};
+        if (hwTurn) { st.pHand.forEach(function (c) { handMonth[c.m] = 1; }); }
+        /* 2026-12-22 — 바닥 자리 고정(슬롯): 빈 자리가 생겨도 다른 패가 밀려오지 않고, 최소 2줄 높이를 항상 유지한다 */
+        var fcols = fieldColCount();
+        var frows = Math.max(2, Math.ceil(st.field.length / fcols));
+        var needSlots = fcols * frows;
+        var usedSlots = {};
+        st.field.forEach(function (c) { if (c._slot != null && c._slot < needSlots && !usedSlots[c._slot]) usedSlots[c._slot] = true; else c._slot = null; });
+        st.field.forEach(function (c) {
+          if (c._slot == null) { for (var s0 = 0; s0 < needSlots; s0++) { if (!usedSlots[s0]) { c._slot = s0; usedSlots[s0] = true; break; } } if (c._slot == null) c._slot = 0; }
         });
+        var bySlot = {};
+        st.field.forEach(function (c, idx) { if (bySlot[c._slot] == null) bySlot[c._slot] = { c: c, idx: idx }; });
+        for (var sl = 0; sl < needSlots; sl++) {
+          var ent = bySlot[sl];
+          if (ent) {
+            var c = ent.c, idx = ent.idx;
+            var hit = hwTurn && !!handMonth[c.m];
+            if (hit) fieldMonth[c.m] = 1;
+            var fe = cardEl(c, 'mtgcard--field' + (c.locked ? ' is-locked' : '') + (hit ? ' hw-match-hint' : ''), 'div', { 'data-mtg-field-idx': String(idx), 'data-mtg-slot': String(sl) });
+            if (hit) fe.setAttribute('data-hw-match-hint', '1');
+            fieldEl.appendChild(fe);
+          } else {
+            fieldEl.appendChild(KP.h('i', { class: 'mtgcard mtgcard--field mtgslot', 'aria-hidden': 'true', 'data-mtg-slot-empty': String(sl) }));
+          }
+        }
         if (!st.field.length) fieldEl.appendChild(KP.h('span', { class: 'mtg__empty', text: L('nothing') }));
         /* 내 먹은 패 4구역 + 내 손패 10장 */
         gotZonesHtml(myGot, p, 'p');
         KP.clear(handEl);
         var canPlay = !st.over && phase === 'p_turn';
         st.pHand.forEach(function (c, idx) {
-          var b = cardEl(c, 'mtgcard--hand', 'button', { 'data-mtg-hand': String(idx), type: 'button' });
+          var selfHit = hwTurn && !!fieldMonth[c.m];
+          var b = cardEl(c, 'mtgcard--hand' + (selfHit ? ' hw-match-self' : ''), 'button', { 'data-mtg-hand': String(idx), type: 'button' });
           b.disabled = !canPlay;
           b.addEventListener('click', function () { humanPlay(idx); });
+          if (selfHit) {
+            b.setAttribute('data-hw-match-self', '1');
+            /* 선택·호버·포커스 시 짝이 되는 바닥패와 이 손패가 더 밝게 빛난다 */
+            var strong = function (on) {
+              try {
+                var list = fieldEl.querySelectorAll('.hw-match-hint[data-mtg-month="' + c.m + '"]');
+                for (var q = 0; q < list.length; q++) list[q].classList.toggle('is-match-strong', !!on);
+                b.classList.toggle('is-match-strong', !!on);
+              } catch (e2) {}
+            };
+            b.addEventListener('pointerenter', function () { strong(true); });
+            b.addEventListener('pointerleave', function () { strong(false); });
+            b.addEventListener('focus', function () { strong(true); });
+            b.addEventListener('blur', function () { strong(false); });
+          }
           handEl.appendChild(b);
         });
         if (!st.pHand.length) handEl.appendChild(KP.h('span', { class: 'mtg__empty', text: '손패를 모두 냈어요' }));
@@ -413,7 +463,8 @@
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
       /* 2026-12-21 고도화: 패 겹침(짝! 딱! 소리) → 약 430ms 정지 → 먹은 구역으로 쓱쓱 쓸어가기
          · 사람 턴과 AI 턴 모두 동일. 뒤집기 패는 휙 뒤집히며 날아간다. */
-      var PAIR_HOLD_MS = 400, FLY_MS = 270, SWEEP_MS = 300;
+      /* 2026-12-22 — 패가 어디서 와서 어디로 가는지 눈으로 따라갈 수 있게 비행·쓸기·겹침을 천천히(약 560~600ms) */
+      var PAIR_HOLD_MS = 560, FLY_MS = 580, SWEEP_MS = 580;
       var flyHost = null;
       function getFlyHost() {
         if (!flyHost || !flyHost.parentNode) {
@@ -467,9 +518,17 @@
           { transform: 'translate(' + (tcx - w / 2) + 'px,' + (tcy - h / 2) + 'px) scale(' + s + ') rotate(' + r1 + 'deg)' }
         ];
         if (!el.animate) { el.style.transform = 'translate(' + (tcx - w / 2) + 'px,' + (tcy - h / 2) + 'px) scale(' + s + ')'; return null; }
-        return el.animate(frames, { duration: dur, easing: opts.easing || 'cubic-bezier(.3,.72,.3,1)', fill: 'forwards' });
+        return el.animate(frames, { duration: dur, easing: opts.easing || 'cubic-bezier(.42,0,.25,1)', fill: 'forwards' });
       }
       function nextFieldSlotRect(card) {
+        /* 2026-12-22 — 빈 슬롯(플레이스홀더) 위치를 그대로 측정해 새 패가 들어갈 자리를 정확히 계산 */
+        try {
+          var empties = fieldEl.querySelectorAll('[data-mtg-slot-empty]');
+          for (var ei = 0; ei < empties.length; ei++) {
+            var er = empties[ei].getBoundingClientRect();
+            if (er.width > 10) return { left: er.left, top: er.top, width: er.width, height: er.height };
+          }
+        } catch (e0) {}
         var ghost = document.createElement('div');
         ghost.className = 'mtgcard mtgcard--field mtg__ghost';
         ghost.innerHTML = cardSvg(card);
@@ -529,9 +588,9 @@
           var el = makeFlyCard(card, false, fromRect);
           el.classList.add('is-pi-steal');
           el.style.zIndex = '99992';
-          animateFly(el, fromRect, toRect, 620, { arcY: -40, arcX: who === 'p' ? -20 : 20, r0: 0, r1: who === 'p' ? 10 : -10, easing: 'cubic-bezier(.35,.1,.2,1)' });
+          animateFly(el, fromRect, toRect, 640, { arcY: -40, arcX: who === 'p' ? -20 : 20, r0: 0, r1: who === 'p' ? 10 : -10, easing: 'cubic-bezier(.42,0,.25,1)' });
           soundPlay('deal');
-          setTimeout(function () { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, 660);
+          setTimeout(function () { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, 700);
         } catch (e) {}
       }
       function tableShake() {
@@ -665,7 +724,7 @@
             stockCard.locked = true; st.field.push(stockCard);
             paint();
             done(false);
-          }, 520);
+          }, 650);
         }, FLY_MS);
       }
 
@@ -695,7 +754,7 @@
             g.push(c2); g.push(stockCard);
             clearFly(); paint();
             done();
-          }, 420);
+          }, 640);
         }, FLY_MS);
       }
 
@@ -823,6 +882,8 @@
             animateDropToField(who, stockCard, stockRect, null, { flip: true }, function () { finishEvents(false, stockCard); });
           }
         }
+        /* 2026-12-22 — 이벤트 배너 종류 → 찰진 음성 클립(voice/ko) 키. 여기 없는 이벤트는 기존 중앙 팝업 유지 */
+        var HW_VOICE = { 'is-jjok': 'jjok', 'is-ppeok': 'ppeok', 'is-bomb': 'poktan', 'is-godori': 'godori', 'is-hong': 'hongdan', 'is-cheong': 'cheongdan', 'is-cho': 'chodan' };
         function finishEvents(tookStock, stockCard, opts) {
           opts = opts || {};
           if (!alive || st.over) return;
@@ -862,20 +923,33 @@
           if (events.length) {
             var evTitle = events.map(function (e) { return e[0]; }).join(' ');
             var evSub = FX_SUB[events[0][2]] || '';
-            fxShow(evTitle, events[0][2], evSub);
+            /* 2026-12-22 — 🔊 찰진 음성 + 피아 위치 배지: 누가 땄는지(나=아래·상대=위)가 한눈에 보이게 */
+            var evSide = (who === 'p') ? 'me' : 'opp';
+            var spokenEv = false;
             events.forEach(function (e, i) {
-              setTimeout(function () {
-                if (!alive) return;
-                if (KP.act && KP.act.show) {
-                  var key = KP.sfx && KP.sfx.voiceKeyOf ? KP.sfx.voiceKeyOf(e[3]) : '';
-                  KP.act.show(e[1], e[0], key ? { voice: key, ms: 1150 } : { speak: e[3], ms: 1150 });
-                }
-              }, i * 300);
+              var vk = HW_VOICE[e[2]];
+              if (vk) {
+                spokenEv = true;
+                setTimeout(function () {
+                  if (!alive) return;
+                  if (KP.voice && KP.voice.callout) KP.voice.callout(vk, evSide, { text: e[0], sub: FX_SUB[e[2]] || '', ms: 1450, ko: true });
+                  else if (KP.act && KP.act.show) KP.act.show(e[1], e[0], { voice: vk, ms: 1150 });
+                }, i * 340);
+              } else {
+                setTimeout(function () {
+                  if (!alive) return;
+                  if (KP.act && KP.act.show) {
+                    var key = KP.sfx && KP.sfx.voiceKeyOf ? KP.sfx.voiceKeyOf(e[3]) : '';
+                    KP.act.show(e[1], e[0], key ? { voice: key, ms: 1150 } : { speak: e[3], ms: 1150 });
+                  }
+                }, i * 340);
+              }
             });
+            if (!spokenEv) fxShow(evTitle, events[0][2], evSub);
             if (stoleCards.length) {
               if (!isBomb) soundPlay('deal');
               stoleCards.forEach(function (sc2, idx) {
-                setTimeout(function () { if (alive) flyPiSteal(who, sc2); }, (isBomb ? 360 : 180) + idx * 130);
+                setTimeout(function () { if (alive) flyPiSteal(who, sc2); }, (isBomb ? 460 : 300) + idx * 160);
               });
             }
             if (isBomb) { try { paint(); } catch (e) {} }
@@ -883,13 +957,13 @@
           /* 3뻑 · 3흔들 = 총통 */
           var chong = !!(st.ppeokN && st.ppeokN[who] >= 3) || !!(st.decl && st.decl[who] && st.decl[who].length >= 3);
           if (chong) {
-            timer = setTimeout(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, who, 'chongtong') }); }, events.length ? 950 : 500);
+            timer = setTimeout(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, who, 'chongtong') }); }, events.length ? 1600 : 640);
             return;
           }
           timer = setTimeout(function () {
             if (!alive || st.over) return;
             afterTurnResolved(who);
-          }, events.length ? 900 : 420);
+          }, events.length ? 1450 : 560);
         }
         if (step1Took) {
           animatePlayToMatch(who, card, fi, srcRect, srcEl, { flip: false }, function () { afterStep1(); });
@@ -920,29 +994,37 @@
             var shouldStop = aiShouldStop(sc.total);
             if (shouldStop) {
               st.log.push(L('aiStop'));
-              actShow('🛑', '스톱!', 'stop');
+              if (KP.voice && KP.voice.callout) KP.voice.callout('stop', 'opp', { text: '스톱!', ms: 1450, ko: true });
+              else actShow('🛑', '스톱!', 'stop');
               finishRound({ draw: false, settle: settle(st, 'a', 'stop') });
               return;
             }
             st.goBy.push('a'); st.goA++;
             st.log.push(L('aiGo'));
             var nGo = st.goBy.filter(function (x) { return x === 'a'; }).length;
-            goBanner(nGo);
+            goBanner(nGo, 'a');
           }
         }
         nextTurn(who);
       }
 
       var GO_SPEAK = ['', '원고!', '투고!', '쓰리고!', '포고!', '파이브고!', '식스고!', '세븐고!'];
-      function goBanner(n) {
+      var GO_VOICE = { 1: 'wongo', 2: 'tugo', 3: 'sseurigo' };
+      function goBanner(n, who) {
         var k = Math.min(7, n);
-        var names = ['', '1고!', '2고!', '3고!', '4고!', '5고!', '6고!', '7고!'];
-        var emoji = ['', '☝️', '✌️', '🤟', '🖖', '🖐️', '🤙', '💪'];
-        var nm = names[k], sp = GO_SPEAK[k];
+        var nm = namesFromGo[k], sp = GO_SPEAK[k];
+        var side = (who === 'a') ? 'opp' : 'me';
+        /* 2026-12-22 — 원고/투고/쓰리고는 찰진 음성 + 피아 위치 배지(누가 고를 외쳤는지) */
+        if (GO_VOICE[k] && KP.voice && KP.voice.callout) {
+          KP.voice.callout(GO_VOICE[k], side, { text: nm + ' ' + sp, ms: 1450, ko: true });
+          return;
+        }
         var key = (KP.sfx && KP.sfx.voiceKeyOf) ? KP.sfx.voiceKeyOf(sp) : '';
-        if (KP.act && KP.act.show) KP.act.show(emoji[k], nm + ' ' + sp, key ? { voice: key, num: k, ms: 1200 } : { sfx: 'gogo', speak: sp, num: k, ms: 1200 });
+        if (KP.act && KP.act.show) KP.act.show(emojiFromGo[k], nm + ' ' + sp, key ? { voice: key, num: k, ms: 1200 } : { sfx: 'gogo', speak: sp, num: k, ms: 1200 });
         fxShow(nm + ' ' + sp, 'is-go');
       }
+      var namesFromGo = ['', '1고!', '2고!', '3고!', '4고!', '5고!', '6고!', '7고!'];
+      var emojiFromGo = ['', '☝️', '✌️', '🤟', '🖖', '🖐️', '🤙', '💪'];
 
       function nextTurn(prev) {
         if (!alive || st.over) return;
@@ -989,14 +1071,15 @@
         st.goCount = st.goBy.length;
         KP.clear(modalHost);
         logLine(L('youGo') || '고! — 한 판 더 갑니다');
-        goBanner(st.goBy.filter(function (x) { return x === 'p'; }).length);
+        goBanner(st.goBy.filter(function (x) { return x === 'p'; }).length, 'p');
         paint();
         nextTurn('p');
       }
       function doStop() {
         if (!alive || st.over || phase !== 'modal_gostop') return;
         KP.clear(modalHost);
-        actShow('🛑', '스톱!', 'stop');
+        if (KP.voice && KP.voice.callout) KP.voice.callout('stop', 'me', { text: '스톱!', ms: 1450, ko: true });
+        else actShow('🛑', '스톱!', 'stop');
         finishRound({ draw: false, settle: settle(st, 'p', 'stop') });
       }
 
@@ -1061,9 +1144,20 @@
         }
         var res = res0.settle, win = res.winner === 'p';
         var _pb = res.flags.indexOf('pibak') >= 0, _gb = res.flags.indexOf('gwangbak') >= 0;
-        if (_pb && _gb) fxShow('피박 · 광박!', 'is-pibak', '상대 피 7장 이하 · 광 0장 → 점수 ×4!');
-        else if (_pb) fxShow('피박!', 'is-pibak', FX_SUB['is-pibak']);
-        else if (_gb) fxShow('광박!', 'is-gwangbak', FX_SUB['is-gwangbak']);
+        var sideWin = win ? 'me' : 'opp';
+        /* 2026-12-22 — 박(피박·광박)도 누가 걸었는지 위치 배지로: 이긴 쪽(나=아래·상대=위)에서 외친다 */
+        if (_pb && _gb) {
+          if (KP.voice && KP.voice.callout) {
+            KP.voice.callout('pibak', sideWin, { text: '피박 · 광박!', sub: '상대 피 7장 이하 · 광 0장 → 점수 ×4!', ms: 1500, ko: true });
+            setTimeout(function () { if (alive && KP.voice && KP.voice.callout) KP.voice.callout('gwangbak', sideWin, { text: '광박!', sub: FX_SUB['is-gwangbak'], ms: 1500, ko: true }); }, 760);
+          } else fxShow('피박 · 광박!', 'is-pibak', '상대 피 7장 이하 · 광 0장 → 점수 ×4!');
+        } else if (_pb) {
+          if (KP.voice && KP.voice.callout) KP.voice.callout('pibak', sideWin, { text: '피박!', sub: FX_SUB['is-pibak'], ms: 1500, ko: true });
+          else fxShow('피박!', 'is-pibak', FX_SUB['is-pibak']);
+        } else if (_gb) {
+          if (KP.voice && KP.voice.callout) KP.voice.callout('gwangbak', sideWin, { text: '광박!', sub: FX_SUB['is-gwangbak'], ms: 1500, ko: true });
+          else fxShow('광박!', 'is-gwangbak', FX_SUB['is-gwangbak']);
+        }
         if (win) {
           var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           cleared.setAttribute('data-mtg-result', 'win');
@@ -1085,8 +1179,7 @@
         /* 결과 추임새: 아싸! / 광박! 피박! 고박! 흔들! (사람 목소리 클립) */
         var seq = [];
         if (win) seq.push(['🎉', '아싸!', 'assa']);
-        if (res.flags.indexOf('gwangbak') >= 0) seq.push(['🃏', '광박!', 'gwangbak']);
-        if (res.flags.indexOf('pibak') >= 0) seq.push(['🃏', '피박!', 'pibak']);
+        /* 피박·광박은 위의 위치 배지+찰진 음성 콜아웃으로 뱉는다(중복 팝업 제거) */
         if (res.flags.indexOf('gobak') >= 0) seq.push(['🃏', '고박!', 'gobak']);
         if (res.flags.indexOf('hundeul') >= 0 || res.flags.indexOf('hundeulHit') >= 0) seq.push(['🫨', '흔들!', 'hundeul']);
         seq.forEach(function (q, i) {

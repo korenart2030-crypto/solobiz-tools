@@ -366,7 +366,7 @@ body.playing main#hub{display:none}
 .sitefoot .sf-links a{font-weight:700; min-height:32px; display:inline-flex; align-items:center}
 .toast{
   position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:rgba(16,50,43,.95); color:#FFF6DD;
-  padding:9px 16px; border-radius:999px; font-weight:800; font-size:16.5px; z-index:99; box-shadow:0 8px 20px rgba(0,0,0,.35);
+  padding:9px 16px; border-radius:999px; font-weight:800; font-size:16.5px; z-index:100000; box-shadow:0 8px 20px rgba(0,0,0,.35);
   max-width:92vw; text-align:center;
 }
 @media print{ .ad-slot,.affslot,.themebtn{display:none} }
@@ -3255,3 +3255,68 @@ html{touch-action:manipulation;}
    #mpf 헤더·대분류 탭이 게임뷰 상단 [← 뒤로]·[✕ 닫기]와 룸바를 덮어, 게임 중에는 대분류 탭만
    보이던 문제를 없앤다. (게임을 닫으면 몸통 클래스가 빠지며 #mpf 가 바로 다시 보인다) */
 body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:none!important; }
+
+/* ============================================================================
+   2026-12-22 — 🔊 찰진 음성 피아 식별 콜아웃 배지 + 🪙 올인 패배 박스
+   · .kp-callout--me  : 플레이어(나) 이벤트 → 화면 아래 · 에메랄드/골드 테두리 · "나" 배지
+   · .kp-callout--opp : 상대(AI) 이벤트    → 화면 위   · 코랄/레드 테두리   · "상대" 배지
+   ============================================================================ */
+.kp-callout{position:fixed;left:50%;z-index:295;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  max-width:calc(100vw - 24px);box-sizing:border-box;padding:7px 16px 7px 9px;border-radius:999px;
+  font-weight:900;font-size:clamp(19px,5.2vw,26px);line-height:1.12;letter-spacing:-.02em;
+  white-space:nowrap;pointer-events:none;animation:kpCalloutIn .26s cubic-bezier(.2,1.5,.4,1) both;
+  transition:opacity .2s ease, transform .2s ease}
+.kp-callout.is-out{opacity:0;transform:translateX(-50%) translateY(var(--kp-co-out,6px)) scale(.96)}
+.kp-callout--me{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12%);border:3px solid #0E7C66;
+  background:linear-gradient(160deg,#F4FFF9,#CDEFD9);color:#0B4F3A;--kp-co-out:-6px;
+  box-shadow:0 0 0 2px #F6C93A inset,0 12px 28px -10px rgba(0,0,0,.5)}
+.kp-callout--opp{top:calc(env(safe-area-inset-top,0px) + 9%);bottom:auto;border:3px solid #E0492B;
+  background:linear-gradient(160deg,#FFF4EF,#FFD5C8);color:#7A1F14;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.45)}
+.kp-callout__who{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 10px;
+  border-radius:999px;font-size:.62em;font-weight:900;letter-spacing:-.01em;flex:0 0 auto}
+.kp-callout--me .kp-callout__who{background:#0E7C66;color:#FFF8DC;border:2px solid #F6C93A}
+.kp-callout--opp .kp-callout__who{background:#D63A22;color:#FFF3EC;border:2px solid #FFD5C8}
+.kp-callout__body{display:flex;flex-direction:column;min-width:0}
+.kp-callout__txt{overflow:hidden;text-overflow:ellipsis}
+.kp-callout__sub{font-size:.56em;font-weight:800;letter-spacing:0;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+@keyframes kpCalloutIn{0%{opacity:0;transform:translateX(-50%) translateY(var(--kp-co-out,6px)) scale(.82)}
+  100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.kp-callout{animation:none!important}}
+
+.allinbox{margin:8px 0 4px;padding:10px 12px 12px;border-radius:16px;border:2.5px solid #E0492B;
+  background:linear-gradient(165deg,#FFF6F0,#FFE1D6);text-align:center;color:#5B170D}
+.allinbox__tag{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;
+  background:#C8372D;color:#FFF7EE;font-size:15px;font-weight:900;letter-spacing:.02em}
+.allinbox__title{margin:6px 0 2px;font-size:clamp(20px,5vw,25px);font-weight:900;letter-spacing:-.02em}
+.allinbox__sub{margin:0 0 6px;font-size:16px;font-weight:800;color:#7A1F14}
+.allinbox__bal{display:inline-flex;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#FFE29A,#FFC94F);
+  color:#3A2700;font-weight:900;font-size:16px;border:1px solid #E0A526}
+.allinbox__btns{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.allinbox__btn{width:100%;min-height:46px;font-size:16.5px;font-weight:900}
+
+/* 2026-12-22 — 고스톱(맞고) 바닥패 짝 힌트: 내 차례에 손패와 같은 '월' 바닥패를 은은한 골드 빛 테두리로 강조
+   (outline/box-shadow 만 사용 → 레이아웃·히트박스 변화 0) */
+.mtgcard.hw-match-hint{outline:3px solid #F5B935;outline-offset:-1px;
+  box-shadow:0 0 0 3px #F5B935,0 0 12px rgba(245,185,53,.7);z-index:2;animation:hwMatchPulse 1.5s ease-in-out infinite}
+.mtgcard.hw-match-hint.is-match-strong, .mtgcard.hw-match-hint:hover{box-shadow:0 0 0 4px #FFD45E,0 0 18px rgba(245,185,53,.95)}
+.mtg__hand .mtgcard.hw-match-self{outline:3px solid #F5B935;outline-offset:1px;box-shadow:0 0 0 2px rgba(245,185,53,.55),0 0 10px rgba(245,185,53,.55)}
+.mtg__hand .mtgcard.hw-match-self.is-match-strong{box-shadow:0 0 0 4px #FFD45E,0 0 16px rgba(245,185,53,.9)}
+@keyframes hwMatchPulse{0%,100%{box-shadow:0 0 0 3px #F5B935,0 0 8px rgba(245,185,53,.55)}50%{box-shadow:0 0 0 3px #F5B935,0 0 15px rgba(245,185,53,.85)}}
+@media (prefers-reduced-motion:reduce){.mtgcard.hw-match-hint{animation:none!important}}
+
+/* 2026-12-22 — 섯다 테이블 높이 고정(라운드 중 카드 2장 자리 항상 확보 → 위아래 흔들림 0) */
+.sdt__cards{min-height:calc(min(30vw,104px) * 1.5);align-items:center}
+@media (max-width:759px){ #gameview .sdt__cards{min-height:calc(min(38vw,17.55dvh,148px) * 1.5);} }
+
+/* 2026-12-22 — 화투(맞고) 바닥 고정 슬롯: 빈 슬롯 플레이스홀더(투명)로 2줄 높이 유지 · "패 없음" 안내는 겹침 표시(높이 영향 0) */
+.mtg__table .mtg__field{position:relative}
+.mtg__table .mtg__field .mtgslot{visibility:hidden;pointer-events:none}
+.mtg__table .mtg__field .mtg__empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+
+/* 2026-12-22 — 열람권 0장 경고 박스: 교환 모달 '안' 교환 버튼 바로 아래에 또렷하게 표시(모달 뒤 토스트 가림 문제 해결) */
+.roommodal__err{display:none}
+.roommodal__err.is-on{display:block;margin:2px 0;padding:9px 12px;border-radius:12px;border:2px solid #D63A22;
+  background:linear-gradient(165deg,#FFF4EF,#FFD9CF);color:#7A1F14;font-size:15.5px;font-weight:900;line-height:1.35;text-align:center}
+.roommodal__err.is-nope{animation:kpErrShake .34s ease}
+@keyframes kpErrShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}

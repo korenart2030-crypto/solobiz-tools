@@ -269,7 +269,12 @@
         if (over) return;
         round++;
         if (winner && roundState) {
-          KP.v6.act(winner === 'p' ? '🎉' : '😅', winner === 'p' ? '이번 판 승리!' : '이번 판 패배', { sfx: winner === 'p' ? 'win' : 'lose' });
+          /* 2026-12-22 — 피아 위치 배지 콜아웃(나=아래·상대=위) + 찰진 음성(한국어 페이지) */
+          var side = winner === 'p' ? 'me' : 'opp';
+          var usedCallout = false;
+          try { if (KP.voice && KP.voice.callout) { KP.voice.callout(winner === 'p' ? 'win' : 'lose', side, { text: KP.t(winner === 'p' ? 'calloutWin' : 'calloutLose'), ms: 1400 }); usedCallout = true; } } catch (eV) {}
+          if (!usedCallout) KP.v6.act(winner === 'p' ? '🎉' : '😅', winner === 'p' ? '이번 판 승리!' : '이번 판 패배', { sfx: winner === 'p' ? 'win' : 'lose' });
+          else { try { KP.v6.sfx(winner === 'p' ? 'win' : 'lose'); } catch (eS) {} }
         }
         roundState = null;
         paint();
