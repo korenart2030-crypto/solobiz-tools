@@ -1514,6 +1514,222 @@
         "currency": "usd",
         "price": 2.99
       }
+    },
+    "coaching-class-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "U7E5xn",
+        "url": "https://www.groble.im/products/U7E5xn",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "focus-pomodoro-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "5iG3tU",
+        "url": "https://www.groble.im/products/5iG3tU",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "goal-sprint-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "2yM2QE",
+        "url": "https://www.groble.im/products/2yM2QE",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "home-reno-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "FHnAYD",
+        "url": "https://www.groble.im/products/FHnAYD",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "moving-house-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "ZrpghC",
+        "url": "https://www.groble.im/products/ZrpghC",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "pet-care-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "uagRdR",
+        "url": "https://www.groble.im/products/uagRdR",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "realestate-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "gKtBTv",
+        "url": "https://www.groble.im/products/gKtBTv",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "resale-margin-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "95r5Rh",
+        "url": "https://www.groble.im/products/95r5Rh",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "startup-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "fB5Kge",
+        "url": "https://www.groble.im/products/fB5Kge",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "travel-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "pcDi39",
+        "url": "https://www.groble.im/products/pcDi39",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "video-prod-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "mGxVrA",
+        "url": "https://www.groble.im/products/mGxVrA",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "wedding-event-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "ibFn85",
+        "url": "https://www.groble.im/products/ibFn85",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "us-deposit-2x-reverse": {
+      "en": {
+        "provider": "polar",
+        "product_id": "46a9f5d8-f75c-421a-ab25-7ec9a144878f",
+        "url": "https://buy.polar.sh/polar_cl_0KIlAUtcTaqQheUrrYsCTUUtJhSL8aZO7p1de2K5JoX",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-midnight-heiress": {
+      "en": {
+        "provider": "polar",
+        "product_id": "71d8dedc-56e7-49c8-959d-de1a32aac7ee",
+        "url": "https://buy.polar.sh/polar_cl_ZNHWn942vhtS7z9Mi8VH98TEpOOBtcyOkTZPS4b9369",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-secret-chef-empire": {
+      "en": {
+        "provider": "polar",
+        "product_id": "df86bcaa-ba15-4eea-9523-f9fb76780f82",
+        "url": "https://buy.polar.sh/polar_cl_Nn3CdKD6wniEzW9fnCfgOz5NXH4YUrHQ7dS1J2A0XmK",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-stolen-patent-direct": {
+      "en": {
+        "provider": "polar",
+        "product_id": "5485f82a-9b63-4485-b384-e522f9e922f0",
+        "url": "https://buy.polar.sh/polar_cl_Ud7k6EpCTVoO1UfnoUeB5oZAgO51cdLf7glJb2q0B5w",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "jp-shadow-bank-heiress": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "a82b0119-2be5-4dd3-aa0d-ea4d1a4f8333",
+        "url": "https://buy.polar.sh/polar_cl_8QFuuhq4uBRW931EGLzi31dV60MbTRqFA9MDH27K410",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-villainess-awake": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "6abb7bc1-2e06-4f18-b559-547a4076a1d4",
+        "url": "https://buy.polar.sh/polar_cl_16BMML0T76NcpJPncJY1lJHGBwsiugA0qnXt21WaWxy",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-banished-head-chef-ryotei": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "af21245e-3d99-4a88-9910-683b58fe3bd6",
+        "url": "https://buy.polar.sh/polar_cl_b8bwKn7SQdWsc1tZHfYGRP2SmvHE11UgdICgQ2ZH6Qs",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-expelled-hanabi-master-fireworks": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "45efb48a-9cdf-4069-a527-c402ffaa104c",
+        "url": "https://buy.polar.sh/polar_cl_dciJ69lvAmOTrNU00KNnNN55Mscvx9rjdbB393Hll7o",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "tw-hidden-heir-board-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "a9634403-7247-47bc-bf95-6ce91142d5be",
+        "url": "https://buy.polar.sh/polar_cl_XVVOYH3HC3dwe8G4R9nl283CJSLgPHkuwb45B4EXUZ1",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-golden-lion-return-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "a73d68d4-e5f2-4a93-abd3-eeb717294681",
+        "url": "https://buy.polar.sh/polar_cl_mOdfj1IdC6EDrrmon2kxP8pmK8XrOBLKgVIa32r3LVt",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-stunt-king-return-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "b8def7f6-f20f-4b6e-a524-d3ea2416284c",
+        "url": "https://buy.polar.sh/polar_cl_xNqXE7fjEPcBLHAb2Q0bqiCoY4wRA3CWTYhkE2m0cGr",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-mountain-god-porter-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "f7b2d5dc-509d-4aad-b328-18b77a987236",
+        "url": "https://buy.polar.sh/polar_cl_gkMvMMRti0y9asB5SfoUFildIXdibcQwwAYoN1u8dEj",
+        "currency": "usd",
+        "price": 2.99
+      }
     }
   }
 }
