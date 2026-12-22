@@ -5,6 +5,7 @@
   if (!KP) return;
   /* 2026-12-22 — 어디서 설치하든 korenart.kr 단일 도메인 통합 PWA(scope "/") 하나로: gameok.net 에서는 korenart.kr 설치 화면으로 보낸다 */
   var IS_GAMEOK_HOST = /(^|\.)gameok\.net$/i.test(location.hostname || '');
+  var IS_KORENART_HOST = /(^|\.)korenart\.kr$/i.test(location.hostname || '');
   var K_CNT = 'knplay_rounds_v1', K_COOLDOWN = 'knplay_install_cooldown_v1', K_INSTALLED = 'knplay_installed_v1';
   var K_REWARD = 'knplay_install_reward_v1', K_BOOKVIEW = 'knplay_bookviews_v1', K_BOOKOFFER = 'knplay_book_offer_v1';
   var K_PICKLE = 'korenart_pickle_bonus_v1';          /* korenart.kr 스토어와 공용: {remaining, at} (30일 보존) */
@@ -341,8 +342,8 @@
   function doInstallPromo() {
     if (promoShown || alreadyInstalled()) return;
     /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
-       여기서는 설치 모달을 띄우거나 URL 쿼리를 지우지 않는다. */
-    if (window.KORENART_MASTER_FRAME) { wantInstall = false; return; }
+       여기서는 설치 모달을 띄우거나 URL 쿼리를 지우지 않는다(스크립트 로드 순서와 무관하게 호스트로 판단). */
+    if (IS_KORENART_HOST || window.KORENART_MASTER_FRAME) { wantInstall = false; return; }
     promoShown = true; wantInstall = false;
     var b = document.getElementById('pwa-install-btn');
     if (b) { b.hidden = false; b.classList.add('pwa-install-glow'); }
@@ -350,6 +351,7 @@
     if (!modal && !rewardModal) openModal(deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
   }
   try { wantInstall = /(?:[?&])install=1(?:&|$)/.test(location.search || ''); } catch (e) {}
+  if (IS_KORENART_HOST) wantInstall = false;   /* korenart.kr 의 ?install=1 은 마스터 프레임 설치 모달이 담당 */
   /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
      여기서는 같은 URL 의 install=1 을 가로채지 않는다 (URL 쿼리 유지 · 중복 모달 방지). */
   if (wantInstall) {
