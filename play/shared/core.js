@@ -1944,7 +1944,11 @@
     yutnori: { url: 'https://korenart.kr/read/yutnori-guide-kr/',
       ko: '📖 그림 공략서 무료 보기 · 실물 윷판 29칸', en: '📖 Free illustrated guide · real 29-space board',
       ja: '📖 図解攻略本を無料で読む · 実物29マス盤', zh: '📖 免費看圖解攻略書 · 實物29格棋盤',
-      de: '📖 Illustrierter Leitfaden – gratis · echtes 29-Felder-Brett', fr: '📖 Guide illustré gratuit · plateau réel de 29 cases', es: '📖 Guía ilustrada gratis · tablero real de 29 casillas' }
+      de: '📖 Illustrierter Leitfaden – gratis · echtes 29-Felder-Brett', fr: '📖 Guide illustré gratuit · plateau réel de 29 cases', es: '📖 Guía ilustrada gratis · tablero real de 29 casillas' },
+    janggi: { url: 'https://korenart.kr/read/janggi-guide-kr/',
+      ko: '📖 그림 공략서 무료 보기 · 실물 장기판·기물 32개', en: '📖 Free illustrated guide · real board & 32 pieces',
+      ja: '📖 図解攻略本を無料で読む · 実物盤と32駒', zh: '📖 免費看圖解攻略書 · 實物棋盤與32棋子',
+      de: '📖 Illustrierter Leitfaden – gratis · echtes Brett & 32 Steine', fr: '📖 Guide illustré gratuit · plateau réel et 32 pièces', es: '📖 Guía ilustrada gratis · tablero real y 32 piezas' }
   };
   function guideBook(gameId) {
     var g = GUIDE_BOOKS[gameId]; if (!g) return null;

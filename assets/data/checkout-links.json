@@ -5183,6 +5183,14 @@
    "store": "https://korenart.kr/store/p/ko/yutnori-guide-kr.html",
    "price": "",
    "in_store": true
+  },
+  "janggi-guide-kr": {
+   "slug": "janggi-guide-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/janggi-guide-kr.html",
+   "price": "",
+   "in_store": true
   }
  }
 }

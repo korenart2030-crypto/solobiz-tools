@@ -349,10 +349,20 @@
         if (posCount[k] >= 3 || quietMoves >= 120) { drawGame(); return true; }
         return false;
       }
+      function addGuideBtn(box) {
+        try {
+          var g = (KP.guideBookLink && KP.guideBookLink('janggi', 'gd-guidebook--result'));
+          if (!g || !box) return;
+          var cs = box.querySelector('.ctrls') || null;
+          if (cs) box.insertBefore(g, cs); else box.appendChild(g);
+        } catch (e) {}
+      }
       function drawGame() {
         over = true; busy = false;
         statusText(KP.t('drawTitle'));
-        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+        var dbox = ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') });
+        addGuideBtn(dbox);
+        holder.appendChild(dbox);
       }
       var capMine = [], capOpp = [];   /* 내가 잡은 상대 기물(아래 트레이) · 상대가 잡은 내 기물(위 트레이) */
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', 'data-jg-status': '1' });
@@ -556,12 +566,16 @@
       function winGame() {
         over = true; busy = false; statusText(KP.t('jgWin'));
         jvoice('jouitongsu', '👑', '외통수!', 'me');
-        holder.appendChild(ctx.clearStage({ title: KP.t('jgWin'), sub: KP.t('jgWinSub', { lv: stName }), stars: '★★★' }));
+        var wbox = ctx.clearStage({ title: KP.t('jgWin'), sub: KP.t('jgWinSub', { lv: stName }), stars: '★★★' });
+        addGuideBtn(wbox);
+        holder.appendChild(wbox);
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('jgLoseTitle'));
         jvoice('jouitongsu', '😵', '외통수!', 'opp');
-        holder.appendChild(ctx.loseStage({ title: KP.t('jgLoseTitle'), sub: KP.t('jgLoseSub') }));
+        var lbox = ctx.loseStage({ title: KP.t('jgLoseTitle'), sub: KP.t('jgLoseSub') });
+        addGuideBtn(lbox);
+        holder.appendChild(lbox);
       }
       if (D) {
         (D.moves || []).forEach(function (it) {
