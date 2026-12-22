@@ -186,7 +186,8 @@
       } catch (e) { return ''; }
     }
     var m = h.match(/\/(store|shop|community|fortune|tarot|brain|benefit)\//);
-    return m ? m[1] : '';
+    if (!m) return '';
+    return m[1] === 'store' ? 'books' : m[1];
   }
   function upAttr(el, attr) {
     while (el && el.nodeType === 1) {
