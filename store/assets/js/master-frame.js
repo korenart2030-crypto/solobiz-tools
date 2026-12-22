@@ -190,6 +190,79 @@
 
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- 외부(광고·제휴·AI) 링크 안전 처리 — 2026-12-22 PWA 버그 수정
+     standalone 앱(바탕화면 설치)에서 외부 링크를 누르면 앱 창 자체가 외부 페이지로 바뀌고 닫으면 앱이 통째로 꺼지던 문제.
+     STANDALONE 또는 ?app=1 모드에서는 외부 도메인(http/https, 현재 호스트·korenart.kr·gameok.net 이외) 링크를
+     반드시 preventDefault + window.open(..., '_blank', 'noopener,noreferrer') 로 별도 창(외부 브라우저)에서 연다. */
+  function isExternalHttpHref(a) {
+    try {
+      var raw = (a && a.getAttribute && (a.getAttribute('href') || '')) || '';
+      if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|sms:|javascript:|intent:)/i.test(raw)) return '';
+      var u = new URL(raw, location.href);
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      var h = String(u.hostname || '').toLowerCase();
+      var cur = String(location.hostname || '').toLowerCase();
+      if (h === cur) return '';
+      if (/(^|\.)korenart\.kr$/.test(h) || /(^|\.)gameok\.net$/.test(h)) return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  function inStandaloneOrAppMode() {
+    try {
+      if (STANDALONE || INAPP || window.GAMEOK_APP_MODE === true) return true;
+      if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
+      if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
+    } catch (e) {}
+    return false;
+  }
+  var BLANK_SEL = 'a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]';
+  function ensureBlankRel(a) {
+    try {
+      if (!a || !a.setAttribute) return;
+      a.setAttribute('target', '_blank');
+      var rel = String(a.getAttribute('rel') || '');
+      if (!/(^|\s)noopener(\s|$)/i.test(rel)) rel = (rel ? rel + ' ' : '') + 'noopener';
+      if (!/(^|\s)noreferrer(\s|$)/i.test(rel)) rel = (rel ? rel + ' ' : '') + 'noreferrer';
+      a.setAttribute('rel', rel);
+    } catch (e) {}
+  }
+  function hardenBlankLinks(root) {
+    try {
+      var scope = root && root.querySelectorAll ? root : document;
+      var els = scope.querySelectorAll(BLANK_SEL);
+      for (var i = 0; i < els.length; i++) ensureBlankRel(els[i]);
+    } catch (e) {}
+  }
+  function onGlobalDocClick(ev) {
+    try {
+      if (!ev || ev.defaultPrevented) return;
+      var t = ev.target;
+      var a = (t && t.closest) ? t.closest('a[href]') : null;
+      if (!a) return;
+      if (a.matches && a.matches(BLANK_SEL)) ensureBlankRel(a);
+      var ext = isExternalHttpHref(a);
+      if (!ext) return;
+      if (!inStandaloneOrAppMode()) return;   /* 일반 브라우저 탭에서는 기본 동작(새 탭) 유지 */
+      ev.preventDefault();
+      var w = null;
+      try { w = window.open(ext, '_blank', 'noopener,noreferrer'); } catch (e0) { w = null; }
+      if (!w) { try { var f = document.createElement('a'); f.href = ext; f.target = '_blank'; f.rel = 'noopener noreferrer'; f.style.display = 'none'; document.body.appendChild(f); f.click(); setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 800); } catch (e1) {} }
+    } catch (e) {}
+  }
+  try { document.addEventListener('click', onGlobalDocClick, true); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hardenBlankLinks(); });
+    else hardenBlankLinks();
+    if (window.MutationObserver) {
+      var moT = null;
+      var mo = new MutationObserver(function (muts) {
+        if (moT) return;
+        moT = setTimeout(function () { moT = null; hardenBlankLinks(); }, 250);
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  } catch (e) {}
   function getStartScreen() { var v = lsGet(K_START); return (v === 'store' || v === 'play' || v === 'fortune') ? v : ''; }
   function defaultScreen() { return IS_GAMEOK ? 'play' : 'store'; }
   function curScreen() { return getStartScreen() || defaultScreen(); }

@@ -1,0 +1,823 @@
+/* ============================================================
+   KORENART PRESS · GAMEOK — 통합 마스터 프레임 (공용 헤더) 2026-12-22
+   korenart.kr · gameok.net · korenart.kr/play/ 1픽셀 쌍둥이 헤더
+     Row1  KP 배지 + KORENART PRESS  |  한국어 · English · 日本語 · 中文 · 🌐 기타 ▾ (Deutsch·Français·Español)
+     Row2  [ 📚 책·웹툰 ] [ 🎮 게임 ] [ 🔮 사주·운세 ]  (머무는 탭만 코랄레드 #e11d48 + 흰 굵은 글씨)
+     Row3  비로그인: 로그인 · 무료 등록 · 📱 시작 화면  /  로그인: 🎫 열람권 N장 · 내 구독/계정 · 로그아웃 · 📱 시작 화면
+   · 📱 시작 화면 팝업: 📚 책·웹툰 먼저 열기 / 🎮 게임 먼저 열기 / 🔮 사주·운세 먼저 열기 + 📲 바탕화면에 바로가기 추가
+     (standalone 앱이면 '바탕화면에 바로가기 추가' 자동 숨김)
+   · 시작 화면 선택은 localStorage(korenart_start_screen_v1) + URL ?start= + 도메인 간 동기화(iframe) 로 통일
+   · 책 리더(/read/)에는 마운트하지 않는다 (본문 화면 내부 제외)
+   ============================================================ */
+(function () {
+  'use strict';
+  /* 2026-12-22 — 설치 프롬프트(beforeinstallprompt)를 놓치지 않도록 스크립트 최상단에서 즉시 리스너 등록.
+     어느 스크립트(pwa.js 등)보다 먼저 걸려도 window.__kpDeferredPrompt 에 보관해 설치 버튼에서 바로 prompt() 한다. */
+  try {
+    if (!('__kpDeferredPrompt' in window)) window.__kpDeferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try { e.preventDefault(); } catch (e1) {}
+      window.__kpDeferredPrompt = e;
+    });
+    window.addEventListener('appinstalled', function () { window.__kpDeferredPrompt = null; try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e2) {} try { if (typeof window.__mpfApplyInstall === 'function') window.__mpfApplyInstall(); } catch (e3) {} });
+  } catch (e0) {}
+  if (window.KORENART_MASTER_FRAME) return;
+  try {
+    if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) return;
+  } catch (e) {}
+  var path = String(location.pathname || '/');
+  if (/^\/read(\/|$)/.test(path)) return;
+  if (window.__mpfSkip === true) return;
+
+  var HOST = String(location.hostname || '').toLowerCase();
+  var IS_GAMEOK = /(^|\.)gameok\.net$/.test(HOST);
+  var IS_PLAY = /^\/play(\/|$)/.test(path);
+  var KA = 'https://' + 'korenart' + '.kr';
+  var GK = 'https://' + 'gameok' + '.net';
+  var K_START = 'korenart_start_screen_v1';
+  var K_FROMAPP = 'korenart_from_app_v1';
+  var VERSION = '2026-12-22mf4';
+  /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
+  var UA = '';
+  try { UA = navigator.userAgent || ''; } catch (e0) {}
+  var IS_ANDROID = /Android/i.test(UA);
+  var IS_INAPP_UA = /SamsungBrowser|NAVER|KAKAOTALK|Daum|Instagram|FBAN|FBAV|Line|wv\)/i.test(UA);
+  var IS_ANDROID_NONCHROME = IS_ANDROID && (!/Chrome\/\d+/i.test(UA) || IS_INAPP_UA);
+  /* 2026-12-22 — 단일 도메인(korenart.kr) 무주소창 통합 PWA: ?install=1 로 들어오면 설치 모달을 바로 연다 */
+  var INSTALL_INTENT = /(?:[?&])install=1(?:&|$)/.test(location.search || '');
+  function normStartVal(v) { return v === 'game' ? 'play' : v; }
+
+  /* ---------- i18n (7개국) ---------- */
+  var L = {
+    ko: { more: '🌐 기타', login: '로그인', signup: '무료 등록', logout: '로그아웃', myacct: '내 구독/계정',
+      tickets: '🎫 열람권 {N}장', start: '📱 시작 화면 설정', installGo: '잠시 후 korenart.kr 통합 앱 설치 화면으로 이동합니다.',
+      tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기'],
+      startTitle: '📱 앱 시작 화면 설정', startSub: '홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.',
+      optStore: ['📚 책·웹툰 먼저 열기', '전자책·수험서·웹툰·웹툴'], optPlay: ['🎮 게임 먼저 열기', '무료 게임 100종 놀이터'], optFortune: ['🔮 사주·운세 먼저 열기', '사주·타로·두뇌 나이·지원금'],
+      openNow: '지금 바로 열기 →', setThis: '이걸로 설정', current: '✓ 지금 설정됨',
+      saved: '✓ 저장되었습니다 — 다음에 앱을 열 때 이 화면으로 시작합니다.', note: '앱(홈 화면 바로가기)을 새로 열 때 적용됩니다. 지금 열려 있는 화면은 그대로예요.',
+      install: '📲 바탕화면에 바로가기 추가', installNote: '바탕화면에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
+      guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
+    en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
+      tickets: '🎫 {N} passes', start: '📱 Start Screen Settings', installGo: 'Opening the korenart.kr app install screen…',
+      tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Fortune'], tabsAria: ['Books & webtoons', 'Games', 'Fortune & tarot'],
+      startTitle: '📱 App start screen', startSub: 'Choose which screen opens first when you launch the home-screen app. You can change it anytime.',
+      optStore: ['📚 Books & webtoons first', 'E-books, exam prep, webtoons, web tools'], optPlay: ['🎮 Games first', '100 free games playground'], optFortune: ['🔮 Fortune first', 'Saju, tarot, brain age, benefits'],
+      openNow: 'Open now →', setThis: 'Use this', current: '✓ Currently set',
+      saved: '✓ Saved — the app will open on this screen next time.', note: 'Applies next time you open the home-screen app. Your current screen stays as it is.',
+      install: '📲 Add shortcut to Home screen', installNote: 'Add it to your Home screen for a wider view without the address bar. If already added, this button is hidden.',
+      guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
+    ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
+      tickets: '🎫 閲覧券 {N}枚', start: '📱 起動画面の設定', installGo: 'korenart.kr 統合アプリのインストール画面へ移動します。',
+      tabs: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
+      startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
+      optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
+      openNow: '今すぐ開く →', setThis: 'これに設定', current: '✓ 現在の設定',
+      saved: '✓ 保存しました — 次にアプリを開くとこの画面から始まります。', note: 'ホーム画面のアプリを次に開いたときから適用されます。今表示中の画面はそのままです。',
+      install: '📲 ホーム画面にショートカットを追加', installNote: 'ホーム画面に追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
+      guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
+    zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
+      tickets: '🎫 閱覽券 {N} 張', start: '📱 啟動畫面設定', installGo: '正在前往 korenart.kr 整合應用程式安裝畫面…',
+      tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢'],
+      startTitle: '📱 應用程式啟動畫面', startSub: '選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。',
+      optStore: ['📚 先開書籍・條漫', '電子書・考試教材・條漫・網頁工具'], optPlay: ['🎮 先開遊戲', '100 款免費遊戲樂園'], optFortune: ['🔮 先開命理・運勢', '四柱・塔羅・腦齡・補助金'],
+      openNow: '立即開啟 →', setThis: '設為這個', current: '✓ 目前設定',
+      saved: '✓ 已儲存 — 下次開啟應用程式時會從這個畫面開始。', note: '從下次開啟主畫面應用程式起生效。目前畫面不會改變。',
+      install: '📲 加到主畫面捷徑', installNote: '加到主畫面後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
+      guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
+    de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
+      tickets: '🎫 {N} Lesepässe', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der korenart.kr App weitergeleitet …',
+      tabs: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Horoskop'], tabsAria: ['Bücher & Webtoons', 'Spiele', 'Horoskop'],
+      startTitle: '📱 Startbildschirm der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
+      optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Horoskop', 'Saju, Tarot, Gehirnalter, Förderungen'],
+      openNow: 'Jetzt öffnen →', setThis: 'So einstellen', current: '✓ Aktuell eingestellt',
+      saved: '✓ Gespeichert — die App startet nächstes Mal mit diesem Bildschirm.', note: 'Gilt beim nächsten Öffnen der Homescreen-App. Der aktuelle Bildschirm bleibt unverändert.',
+      install: '📲 Zum Startbildschirm hinzufügen', installNote: 'Als Startbildschirm-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
+      guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
+    fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
+      tickets: '🎫 {N} crédits', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app korenart.kr…",
+      tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Divination'], tabsAria: ['Livres & webtoons', 'Jeux', 'Divination'],
+      startTitle: "📱 Écran de démarrage de l'app", startSub: "Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.",
+      optStore: ["📚 Livres et webtoons d'abord", 'ebooks, préparation d’examens, webtoons, outils web'], optPlay: ['🎮 Jeux d’abord', '100 jeux gratuits'], optFortune: ['🔮 Divination d’abord', 'Saju, tarot, âge cérébral, aides'],
+      openNow: 'Ouvrir maintenant →', setThis: 'Choisir', current: '✓ Défini actuellement',
+      saved: "✓ Enregistré — l'app s'ouvrira sur cet écran la prochaine fois.", note: "S'applique à la prochaine ouverture de l'app depuis l'écran d'accueil. L'écran actuel ne change pas.",
+      install: "📲 Ajouter à l'écran d'accueil", installNote: "Ajoutez-le à l'écran d'accueil pour profiter d'un écran plus large, sans barre d'adresse. S'il est déjà ajouté, ce bouton reste masqué.",
+      guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
+    es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
+      tickets: '🎫 {N} pases', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app korenart.kr…',
+      tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Adivinación'], tabsAria: ['Libros & webtoons', 'Juegos', 'Adivinación'],
+      startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elija qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puede cambiarla cuando quiera.',
+      optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero adivinación', 'Saju, tarot, edad cerebral, ayudas'],
+      openNow: 'Abrir ahora →', setThis: 'Usar esta', current: '✓ Configurado ahora',
+      saved: '✓ Guardado — la app se abrirá en esta pantalla la próxima vez.', note: 'Se aplica la próxima vez que abra la app desde la pantalla principal. La pantalla actual no cambia.',
+      install: '📲 Añadir a pantalla de inicio', installNote: 'Añádalo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
+      guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
+  };
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
+  var MAIN4 = ['ko', 'en', 'ja', 'zh'];
+  var NATIVE = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', de: 'Deutsch', fr: 'Français', es: 'Español' };
+
+  function normLang(v) {
+    v = String(v || '').toLowerCase().replace(/_/g, '-');
+    if (!v) return '';
+    if (/^ko|^kr/.test(v)) return 'ko';
+    if (/^ja|^jp/.test(v)) return 'ja';
+    if (/^zh|^tw|^hk|^cn/.test(v)) return 'zh';
+    if (/^en/.test(v)) return 'en';
+    if (/^de/.test(v)) return 'de';
+    if (/^fr/.test(v)) return 'fr';
+    if (/^es/.test(v)) return 'es';
+    return '';
+  }
+  function detectLang() {
+    var q = '';
+    try { q = normLang(new URLSearchParams(location.search).get('lang')); } catch (e) {}
+    if (q) return q;
+    var p = path.replace(/^\/play(?=\/)/, '');
+    var m = p.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
+    if (m) return normLang(m[1]);
+    var h = '';
+    try { h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang')); } catch (e) {}
+    if (h) return h;
+    return 'en';
+  }
+  var LANG = detectLang();
+  var T = L[LANG] || L.en;
+  var S4 = MAIN4.indexOf(LANG) >= 0 ? LANG : 'en';
+
+  /* ---------- 페이지 종류 / 활성 탭 ---------- */
+  var PAGE = 'store';
+  var ACTIVE = 'books';
+  (function () {
+    var p = path.replace(/^\/play(?=\/)/, '');
+    if (IS_GAMEOK || IS_PLAY) {
+      if (/^\/(fortune|tarot|brain|benefit)(\/|$)/.test(p)) {
+        PAGE = p.split('/')[1]; ACTIVE = 'fortune';
+      } else {
+        PAGE = 'hub'; ACTIVE = 'games';
+      }
+    } else {
+      if (/^\/store\/p\//.test(path)) PAGE = 'pdp';
+      else if (/^\/store\/member/.test(path)) PAGE = 'member';
+      else if (/^\/store\/guides/.test(path)) PAGE = 'guide';
+      else if (/^\/store\/free/.test(path)) PAGE = 'free';
+      else if (/^\/store\/samples/.test(path)) PAGE = 'samples';
+      else if (/^\/store\//.test(path)) PAGE = 'store';
+      else PAGE = 'store';
+      ACTIVE = 'books';
+    }
+  })();
+
+  function isStandalone() {
+    try {
+      var mq = window.matchMedia;
+      if (mq && (mq('(display-mode: standalone)').matches || mq('(display-mode: fullscreen)').matches || mq('(display-mode: minimal-ui)').matches || mq('(display-mode: window-controls-overlay)').matches)) return true;
+    } catch (e) {}
+    try { if (navigator.standalone === true) return true; } catch (e) {}
+    return false;
+  }
+  function fromAppUrl() {
+    try {
+      if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
+      if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
+    } catch (e) {}
+    return false;
+  }
+  var STANDALONE = isStandalone();
+  var INAPP = STANDALONE || fromAppUrl();
+  if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} }
+  try { if (sessionStorage.getItem(K_FROMAPP) === '1' || sessionStorage.getItem('knplay_from_app_v1') === '1') INAPP = true; } catch (e) {}
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- 외부(광고·제휴·AI) 링크 안전 처리 — 2026-12-22 PWA 버그 수정
+     standalone 앱(바탕화면 설치)에서 외부 링크를 누르면 앱 창 자체가 외부 페이지로 바뀌고 닫으면 앱이 통째로 꺼지던 문제.
+     STANDALONE 또는 ?app=1 모드에서는 외부 도메인(http/https, 현재 호스트·korenart.kr·gameok.net 이외) 링크를
+     반드시 preventDefault + window.open(..., '_blank', 'noopener,noreferrer') 로 별도 창(외부 브라우저)에서 연다. */
+  function isExternalHttpHref(a) {
+    try {
+      var raw = (a && a.getAttribute && (a.getAttribute('href') || '')) || '';
+      if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|sms:|javascript:|intent:)/i.test(raw)) return '';
+      var u = new URL(raw, location.href);
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      var h = String(u.hostname || '').toLowerCase();
+      var cur = String(location.hostname || '').toLowerCase();
+      if (h === cur) return '';
+      if (/(^|\.)korenart\.kr$/.test(h) || /(^|\.)gameok\.net$/.test(h)) return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  function inStandaloneOrAppMode() {
+    try {
+      if (STANDALONE || INAPP || window.GAMEOK_APP_MODE === true) return true;
+      if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
+      if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
+    } catch (e) {}
+    return false;
+  }
+  var BLANK_SEL = 'a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]';
+  function ensureBlankRel(a) {
+    try {
+      if (!a || !a.setAttribute) return;
+      a.setAttribute('target', '_blank');
+      var rel = String(a.getAttribute('rel') || '');
+      if (!/(^|\s)noopener(\s|$)/i.test(rel)) rel = (rel ? rel + ' ' : '') + 'noopener';
+      if (!/(^|\s)noreferrer(\s|$)/i.test(rel)) rel = (rel ? rel + ' ' : '') + 'noreferrer';
+      a.setAttribute('rel', rel);
+    } catch (e) {}
+  }
+  function hardenBlankLinks(root) {
+    try {
+      var scope = root && root.querySelectorAll ? root : document;
+      var els = scope.querySelectorAll(BLANK_SEL);
+      for (var i = 0; i < els.length; i++) ensureBlankRel(els[i]);
+    } catch (e) {}
+  }
+  function onGlobalDocClick(ev) {
+    try {
+      if (!ev || ev.defaultPrevented) return;
+      var t = ev.target;
+      var a = (t && t.closest) ? t.closest('a[href]') : null;
+      if (!a) return;
+      if (a.matches && a.matches(BLANK_SEL)) ensureBlankRel(a);
+      var ext = isExternalHttpHref(a);
+      if (!ext) return;
+      if (!inStandaloneOrAppMode()) return;   /* 일반 브라우저 탭에서는 기본 동작(새 탭) 유지 */
+      ev.preventDefault();
+      var w = null;
+      try { w = window.open(ext, '_blank', 'noopener,noreferrer'); } catch (e0) { w = null; }
+      if (!w) { try { var f = document.createElement('a'); f.href = ext; f.target = '_blank'; f.rel = 'noopener noreferrer'; f.style.display = 'none'; document.body.appendChild(f); f.click(); setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 800); } catch (e1) {} }
+    } catch (e) {}
+  }
+  try { document.addEventListener('click', onGlobalDocClick, true); } catch (e) {}
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hardenBlankLinks(); });
+    else hardenBlankLinks();
+    if (window.MutationObserver) {
+      var moT = null;
+      var mo = new MutationObserver(function (muts) {
+        if (moT) return;
+        moT = setTimeout(function () { moT = null; hardenBlankLinks(); }, 250);
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  } catch (e) {}
+  function getStartScreen() { var v = lsGet(K_START); return (v === 'store' || v === 'play' || v === 'fortune') ? v : ''; }
+  function defaultScreen() { return IS_GAMEOK ? 'play' : 'store'; }
+  function curScreen() { return getStartScreen() || defaultScreen(); }
+
+  /* URL ?start= 동기화 (도메인 간 링크에 실려 온 값; start=game 은 play 와 같은 뜻) */
+  try {
+    var sp0 = normStartVal(new URLSearchParams(location.search).get('start'));
+    if (sp0 === 'store' || sp0 === 'play' || sp0 === 'fortune') lsSet(K_START, sp0);
+  } catch (e) {}
+
+  /* ---------- 앱(홈 화면 아이콘)으로 새로 열린 순간: 시작 화면 설정을 따른다 ---------- */
+  (function () {
+    if (!INAPP) return;
+    var nt = 'navigate';
+    try { var ne = performance.getEntriesByType && performance.getEntriesByType('navigation'); nt = (ne && ne[0] && ne[0].type) || 'navigate'; } catch (e) {}
+    var isLaunch = (nt === 'navigate') && !document.referrer;
+    if (!isLaunch) return;
+    var pref = getStartScreen();
+    if (!pref) return;
+    /* gameok.net 허브가 첫 화면이면: 책·웹툰/사주·운세 시작 선택 시 korenart.kr 해당 화면으로 */
+    if (IS_GAMEOK && /^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(path)) {
+      if (pref === 'store') { location.replace(KA + '/store/' + S4 + '/?app=1&start=store'); return; }
+      if (pref === 'fortune') { location.replace(GK + '/fortune/' + S4 + '/?app=1&start=fortune'); return; }
+    }
+  })();
+
+  /* ---------- URL helpers ---------- */
+  function appQuery(base) {
+    var q = [];
+    if (INAPP) q.push('app=1');
+    var pref = getStartScreen();
+    if (pref && INAPP) q.push('start=' + pref);
+    if (!q.length) return base;
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.join('&');
+  }
+  /* 2026-12-22 — 앱 안(standalone/?app=1)에서는 3탭 모두 korenart.kr 내부 경로만 (주소창 0px 유지).
+     일반 웹 브라우저에서 gameok.net 은 기존처럼 gameok.net 경로를 그대로 쓴다. */
+  function storeHome() { return IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/'); }
+  function gamesHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/'); }
+  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + S4 + '/') : ('/fortune/' + S4 + '/')) : ('/play/fortune/' + S4 + '/'); }
+  function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
+
+  function langHref(t) {
+    var main = MAIN4.indexOf(t) >= 0;
+    if (IS_GAMEOK) {
+      var p = path.replace(/^\/play(?=\/)/, '');
+      var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
+      if (m) {
+        var tool = m[1];
+        if (tool === 'fortune' && !main) return '/' + t + '/';
+        return '/' + tool + '/' + t + '/';
+      }
+      return '/' + t + '/';
+    }
+    if (IS_PLAY) {
+      var p2 = path.replace(/^\/play(?=\/)/, '');
+      var m2 = p2.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
+      if (m2) {
+        var tool2 = m2[1];
+        if (tool2 === 'fortune' && !main) return '/play/' + t + '/';
+        return '/play/' + tool2 + '/' + t + '/';
+      }
+      return '/play/' + t + '/';
+    }
+    if (PAGE === 'member') return '/store/member/?lang=' + t;
+    return '/store/' + (main ? t : 'en') + '/';
+  }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+      if (k === 'class') n.className = attrs[k];
+      else if (k === 'text') n.textContent = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  /* ---------- 헤더 마운트 ---------- */
+  var MODAL = { ov: null, open: false, saved: '', bypassInstalled: false };
+  var RELATED_INSTALLED = false;
+  var deferredInstall = null;
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e1) {} deferredInstall = e; window.__kpDeferredPrompt = e; });
+  } catch (e) {}
+  try {
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null; window.__kpDeferredPrompt = null;
+      MODAL.bypassInstalled = false;
+      try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e0) {}
+      applyInstallVisibility();
+    });
+  } catch (e) {}
+  /* 설치 감지: localStorage 기록 또는 navigator.getInstalledRelatedApps() */
+  function checkRelatedApps() {
+    try {
+      if (!navigator.getInstalledRelatedApps || typeof navigator.getInstalledRelatedApps !== 'function') return;
+      var pr = navigator.getInstalledRelatedApps();
+      if (pr && typeof pr.then === 'function') {
+        pr.then(function (apps) {
+          if (apps && apps.length > 0) {
+            RELATED_INSTALLED = true;
+            try { localStorage.setItem('kp_pwa_installed_v1', '1'); } catch (e0) {}
+            applyInstallVisibility();
+          }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  var __mpfUl = false;
+  function isInstalledFlag() {
+    if (MODAL.bypassInstalled) return false;
+    if (lsGet('kp_pwa_installed_v1') === '1') return true;
+    return RELATED_INSTALLED;
+  }
+  function getDeferredPrompt() {
+    try { if (window.__kpDeferredPrompt && typeof window.__kpDeferredPrompt.prompt === 'function') return window.__kpDeferredPrompt; } catch (e0) {}
+    if (deferredInstall && typeof deferredInstall.prompt === 'function') return deferredInstall;
+    return null;
+  }
+
+  function openStart() {
+    ensureModal();
+    MODAL.saved = '';
+    renderModal();
+    MODAL.ov.hidden = false;
+    MODAL.open = true;
+    document.documentElement.style.overflow = 'hidden';
+    try { var x = MODAL.ov.querySelector('.mpf-dlg__x'); if (x) x.focus(); } catch (e) {}
+  }
+  function closeStart() {
+    if (!MODAL.ov) return;
+    MODAL.ov.hidden = true;
+    MODAL.open = false;
+    document.documentElement.style.overflow = '';
+  }
+  function ensureModal() {
+    if (MODAL.ov && MODAL.ov.parentNode) return;
+    var ov = el('div', { class: 'mpf-ov', id: 'mpf-start-ov', 'data-mpf': 'start-ov', hidden: 'hidden' });
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) closeStart(); });
+    document.body.appendChild(ov);
+    MODAL.ov = ov;
+  }
+  function optionRow(key, title, sub, href) {
+    var cur = curScreen() === key;
+    var card = el('div', { class: 'mpf-opt' + (cur ? ' is-on' : ''), 'data-mpf': 'opt-' + key, 'data-on': cur ? '1' : '0' });
+    card.appendChild(el('div', { class: 'mpf-opt__t' }, title));
+    card.appendChild(el('div', { class: 'mpf-opt__s' }, sub));
+    var row = el('div', { class: 'mpf-opt__row' });
+    if (cur) row.appendChild(el('span', { class: 'mpf-opt__now', 'data-mpf': 'now-' + key }, T.current));
+    else {
+      var sb = el('button', { type: 'button', class: 'mpf-ubtn mpf-ubtn--signup mpf-ubtn--sm', 'data-mpf': 'set-' + key }, T.setThis);
+      sb.addEventListener('click', function () { setStartScreen(key); });
+      row.appendChild(sb);
+    }
+    var a = el('a', { class: 'mpf-ubtn mpf-ubtn--sm', href: appQuery(href), 'data-mpf': 'open-' + key }, T.openNow);
+    a.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(href)); } });
+    row.appendChild(a);
+    card.appendChild(row);
+    return card;
+  }
+  function renderModal() {
+    if (!MODAL.ov) return;
+    MODAL.ov.innerHTML = '';
+    var dlg = el('div', { class: 'mpf-dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mpf-start-title' });
+    var x = el('button', { type: 'button', class: 'mpf-dlg__x', 'data-mpf': 'start-close', 'aria-label': T.close }, '×');
+    x.addEventListener('click', closeStart);
+    dlg.appendChild(x);
+    dlg.appendChild(el('h2', { class: 'mpf-dlg__title', id: 'mpf-start-title' }, T.startTitle));
+    dlg.appendChild(el('p', { class: 'mpf-dlg__sub' }, T.startSub));
+    var opts = el('div', { class: 'mpf-opts' });
+    opts.appendChild(optionRow('store', T.optStore[0], T.optStore[1], storeHome()));
+    opts.appendChild(optionRow('play', T.optPlay[0], T.optPlay[1], gamesHome()));
+    opts.appendChild(optionRow('fortune', T.optFortune[0], T.optFortune[1], fortuneHome()));
+    dlg.appendChild(opts);
+    var msg = el('p', { class: 'mpf-msg', 'data-mpf': 'start-saved', hidden: 'hidden' }, T.saved);
+    dlg.appendChild(msg);
+    dlg.appendChild(el('p', { class: 'mpf-note', 'data-mpf': 'start-note' }, T.note));
+    var ib = el('button', { type: 'button', class: 'mpf-install', 'data-mpf': 'install' }, T.install);
+    ib.addEventListener('click', onInstallClick);
+    dlg.appendChild(ib);
+    dlg.appendChild(el('p', { class: 'mpf-note', 'data-mpf': 'install-note' }, T.installNote));
+    var ig = el('p', { class: 'mpf-note', 'data-mpf': 'install-go' }, T.installGo);
+    if (!IS_GAMEOK) ig.hidden = true;
+    dlg.appendChild(ig);
+    var g = el('div', { class: 'mpf-guide', 'data-mpf': 'install-guide', hidden: 'hidden' }, T.guide);
+    dlg.appendChild(g);
+    /* 설치됨으로 숨어 있을 때만 보이는 아주 작은 보조 링크 — 아이콘을 지운 사용자가 다시 설치할 길 (standalone 앱 모드에서는 완전 숨김) */
+    var rl = el('button', { type: 'button', class: 'mpf-reinstall', 'data-mpf': 'reinstall', hidden: 'hidden' }, T.reinstallHint || 'Reinstall');
+    rl.addEventListener('click', function () { MODAL.bypassInstalled = true; applyInstallVisibility(); onInstallClick(); });
+    dlg.appendChild(rl);
+    MODAL.ov.appendChild(dlg);
+    if (MODAL.saved) { msg.hidden = false; }
+    applyInstallVisibility();
+  }
+  function ensureInstallStyle() {
+    try {
+      if (document.getElementById('mpf-install-style')) return;
+      var st = document.createElement('style'); st.id = 'mpf-install-style';
+      st.textContent = '.mpf-reinstall{display:block;margin:10px auto 0;padding:2px 6px;background:none;border:0;color:#8a8f8a;font-size:11.5px;line-height:1.4;text-decoration:underline;cursor:pointer;text-align:center;font-weight:500}' +
+        '.mpf-reinstall[hidden]{display:none!important}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function applyInstallVisibility() {
+    if (!MODAL.ov) return;
+    ensureInstallStyle();
+    var ib = MODAL.ov.querySelector('[data-mpf="install"]');
+    var note = MODAL.ov.querySelector('[data-mpf="install-note"]');
+    var rl = MODAL.ov.querySelector('[data-mpf="reinstall"]');
+    var hardHide = STANDALONE || INAPP || window.GAMEOK_APP_MODE === true;   /* standalone 앱 모드: 버튼·보조 링크 모두 숨김 */
+    var installed = !hardHide && isInstalledFlag();
+    var hide = hardHide || installed;
+    if (ib) ib.hidden = !!hide;
+    if (note) note.hidden = !!hide;
+    if (rl) rl.hidden = !(installed && !hardHide);
+  }
+  try { window.__mpfApplyInstall = applyInstallVisibility; } catch (e) {}
+  checkRelatedApps();
+  function installPickStart() {
+    var v = curScreen();
+    if (v !== 'store' && v !== 'play' && v !== 'fortune') v = IS_GAMEOK ? 'play' : 'store';
+    return v;
+  }
+  /* 안드로이드에서 크롬이 아닌 브라우저(네이버·카톡·다음·인스타·삼성인터넷 등) → 크롬 앱을 즉시 자동 실행하는 intent://
+     크롬에서 ?install=1 이 열리면 마스터 프레임이 시작 화면 모달을 자동으로 띄우고, 그 안의 설치 버튼이 네이티브 설치 창을 연다. */
+  function installIntentUrl() {
+    var hostName = IS_GAMEOK ? 'korenart.kr' : String(location.host || '');
+    var st = installPickStart();
+    return 'intent://' + hostName + '/?install=1&start=' + encodeURIComponent(st) + '&lang=' + encodeURIComponent(LANG) +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+  function installBtnEl() { return MODAL.ov && MODAL.ov.querySelector('[data-mpf="install"]'); }
+  function setInstallBtnLabel(txt) {
+    var ib = installBtnEl();
+    if (!ib) return;
+    if (!ib.getAttribute('data-label0')) ib.setAttribute('data-label0', ib.textContent || '');
+    ib.textContent = txt || ib.getAttribute('data-label0');
+  }
+  /* 마지막 수단 안내 — 모달 안에서 눈에 띄는 강조 카드로 바로 보이게 (scrollIntoView) */
+  function showInstallGuide(msg) {
+    var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
+    if (!g) return;
+    g.hidden = false;
+    g.style.cssText = 'display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF4D6;border:2px solid #C2410C;box-shadow:0 6px 18px rgba(194,65,12,.18);font-size:13.5px;line-height:1.5;color:#5A3A0B;font-weight:800';
+    if (msg) g.textContent = msg;
+    try { g.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { g.scrollIntoView(true); } catch (e1) {} }
+  }
+  function hideInstallGuide() {
+    var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
+    if (g) g.hidden = true;
+  }
+  function runNativePrompt(dp) {
+    try {
+      setInstallBtnLabel('⏳ 설치 창 여는 중…');
+      var p = dp.prompt();
+      function clearPrompt() { window.__kpDeferredPrompt = null; deferredInstall = null; setInstallBtnLabel(); }
+      if (dp.userChoice && dp.userChoice.then) {
+        dp.userChoice.then(clearPrompt).catch(clearPrompt);
+      } else {
+        clearPrompt();
+      }
+      if (p && p.catch) p.catch(function () { setInstallBtnLabel(); });
+    } catch (e) {
+      setInstallBtnLabel();
+      showInstallGuide();
+    }
+  }
+  function onInstallClick() {
+    hideInstallGuide();
+    /* 1) 안드로이드에서 크롬이 아닌 모든 브라우저 → 안내글 없이 즉시 크롬 앱 자동 실행(intent://) */
+    if (IS_ANDROID_NONCHROME) {
+      var intent = installIntentUrl();
+      try { location.href = intent; } catch (e) {}
+      /* 크롬이 열리지 않고 페이지가 그대로 남은 경우에만 1.4초 뒤 최소 안내 */
+      setTimeout(function () { try { if (document.visibilityState !== 'hidden') showInstallGuide(); } catch (e) {} }, 1400);
+      return;
+    }
+    /* 2) gameok.net — 통합 PWA 설치 화면(korenart.kr/?install=1)으로 이동 */
+    if (IS_GAMEOK) {
+      try { location.href = KA + '/?install=1&start=' + encodeURIComponent(installPickStart()) + '&lang=' + encodeURIComponent(LANG); } catch (e) {}
+      return;
+    }
+    /* 3) 크롬 — beforeinstallprompt 를 잡았으면 즉시 네이티브 설치 팝업 */
+    var dp = getDeferredPrompt();
+    if (dp) { runNativePrompt(dp); return; }
+    /* 4) 아직 안 잡힌 크롬 — SW ready 후 최대 400ms 기다려 늦게 오는 beforeinstallprompt 도 잡아 prompt() 실행 */
+    setInstallBtnLabel('⏳ 설치 창 준비 중…');
+    var settled = false, started = Date.now();
+    function onLate(e) { try { e.preventDefault(); } catch (e0) {} window.__kpDeferredPrompt = e; deferredInstall = e; }
+    try { window.addEventListener('beforeinstallprompt', onLate); } catch (e) {}
+    function finishWait() {
+      if (settled) return;
+      settled = true;
+      try { window.removeEventListener('beforeinstallprompt', onLate); } catch (e) {}
+      var late = getDeferredPrompt();
+      if (late) { runNativePrompt(late); return; }
+      setInstallBtnLabel();
+      /* 정말 크롬 정책상 prompt() 가 막힌 상태(이미 설치됨 등)일 때만 눈에 띄는 안내 */
+      showInstallGuide();
+    }
+    function pollPrompt() {
+      if (settled) return;
+      if (getDeferredPrompt() || Date.now() - started >= 400) { finishWait(); return; }
+      setTimeout(pollPrompt, 60);
+    }
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready && navigator.serviceWorker.ready.then) {
+        navigator.serviceWorker.ready.then(function () { setTimeout(pollPrompt, 0); }).catch(function () { pollPrompt(); });
+        setTimeout(pollPrompt, 80);
+      } else {
+        pollPrompt();
+      }
+    } catch (e) { pollPrompt(); }
+  }
+  function setStartScreen(v) {
+    if (v !== 'store' && v !== 'play' && v !== 'fortune') return;
+    lsSet(K_START, v);
+    syncSibling(v);
+    MODAL.saved = v;
+    renderModal();
+    refresh();
+  }
+  /* 도메인 간 시작 화면 동기화: 반대쪽 도메인의 __app-start-sync.html 을 숨은 iframe 으로 호출 */
+  function syncSibling(v) {
+    try {
+      var sibling = IS_GAMEOK ? KA : GK;
+      var url = sibling + '/__app-start-sync.html?v=' + encodeURIComponent(v) + '&t=' + Date.now();
+      var f = document.createElement('iframe');
+      f.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;border:0;opacity:0';
+      f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1');
+      f.src = url;
+      document.body.appendChild(f);
+      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 2600);
+    } catch (e) {}
+  }
+
+  /* ---------- 로그인 상태 / 열람권 ---------- */
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function memberState() {
+    var token = '', member = null, email = '';
+    token = lsGet('korenart_member_token_v1');
+    try { var raw = lsGet('korenart_member_v1'); if (raw) member = JSON.parse(raw); } catch (e) {}
+    email = lsGet('knplay_member_email_v1');
+    var logged = !!(token || email);
+    try { if (window.KorenartMember && typeof window.KorenartMember.getState === 'function' && window.KorenartMember.getState().loggedIn) logged = true; } catch (e) {}
+    var credits = 0;
+    if (member) credits += Math.max(0, num(member.free_credits));
+    try {
+      var pb = JSON.parse(lsGet('korenart_pickle_bonus_v1') || 'null');
+      if (pb) {
+        var rem = (typeof pb === 'number') ? pb : num(pb.remaining);
+        if (pb.at && (Date.now() - num(pb.at)) > 30 * 24 * 3600 * 1000) rem = 0;
+        credits += Math.max(0, rem);
+      }
+    } catch (e) {}
+    try {
+      var wc = JSON.parse(lsGet('korenart_welcome_credit_v1') || 'null');
+      if (wc && !wc.used && !(wc.at && (Date.now() - num(wc.at)) > 90 * 24 * 3600 * 1000)) credits += Math.max(0, num(wc.n));
+    } catch (e) {}
+    try { if (window.KP && window.KP.tickets && typeof window.KP.tickets.total === 'function') credits = Math.max(credits, num(window.KP.tickets.total())); } catch (e) {}
+    try { var tk = JSON.parse(lsGet('knplay_tickets_v1') || 'null'); if (tk && tk.count) credits = Math.max(credits, num(tk.count)); } catch (e) {}
+    return { logged: logged, credits: credits };
+  }
+  function fmtTickets(n) { return String(T.tickets).replace('{N}', String(n)); }
+
+  var utilEl = null;
+  function renderUtil() {
+    if (!utilEl) return;
+    var st = memberState();
+    utilEl.innerHTML = '';
+    function addBtn(cls, label, attrs) {
+      var b = el('button', Object.assign({ type: 'button', class: 'mpf-ubtn ' + (cls || '') }, attrs || {}), label);
+      utilEl.appendChild(b);
+      return b;
+    }
+    function addLink(cls, label, href, attrs) {
+      var a = el('a', Object.assign({ class: 'mpf-ubtn ' + (cls || ''), href: href }, attrs || {}), label);
+      utilEl.appendChild(a);
+      return a;
+    }
+    if (st.logged) {
+      /* 🎫 열람권 N장 */
+      addLink('mpf-ubtn--ticket', fmtTickets(st.credits), memberHome(), { 'data-mpf': 'tickets', 'data-ticket-count': '1' });
+      /* 내 구독/계정 */
+      addLink('', T.myacct, memberHome(), { 'data-mpf': 'account' });
+      /* 로그아웃 */
+      if (IS_GAMEOK) {
+        var lo = addBtn('', T.logout, { 'data-mpf': 'logout' });
+        lo.addEventListener('click', function () { doLogout(); });
+      } else {
+        addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' });
+      }
+    } else {
+      if (!IS_GAMEOK) {
+        /* korenart.kr: member.js 모달(이메일 로그인 / 무료 등록) */
+        addBtn('', T.login, { 'data-km-act': 'find', 'data-mpf': 'login' });
+        addBtn('mpf-ubtn--signup', T.signup, { 'data-km-act': 'signup', 'data-mpf': 'signup' });
+      } else {
+        addLink('', T.login, KA + '/store/member/?lang=' + S4 + '&open=find', { 'data-mpf': 'login' });
+        addLink('mpf-ubtn--signup', T.signup, KA + '/store/member/?lang=' + S4, { 'data-mpf': 'signup' });
+      }
+    }
+    var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' });
+    sb.addEventListener('click', openStart);
+    if (INAPP) {
+      /* 앱 안에서는 반대 도메인 링크도 history 를 쌓지 않고 교체 이동 */
+      utilEl.querySelectorAll('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        var cross = (IS_GAMEOK && /korenart\.kr/.test(h)) || (!IS_GAMEOK && /gameok\.net/.test(h));
+        if (cross) {
+          a.setAttribute('href', appQuery(h));
+          a.addEventListener('click', function (ev) { ev.preventDefault(); location.replace(a.getAttribute('href')); });
+        }
+      });
+    }
+  }
+  function doLogout() {
+    try {
+      var tk = lsGet('korenart_member_token_v1');
+      if (tk) {
+        fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member?action=logout', {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'logout', token: tk }) }).catch(function () {});
+      }
+    } catch (e) {}
+    try { localStorage.removeItem('korenart_member_token_v1'); localStorage.removeItem('korenart_member_v1'); localStorage.removeItem('knplay_member_email_v1'); localStorage.removeItem('knplay_token_v1'); } catch (e) {}
+    try { try { document.cookie = 'korenart_member_token_v1=; Path=/; Max-Age=0; SameSite=Lax'; } catch (e0) {} } catch (e) {}
+    try { location.reload(); } catch (e) {}
+  }
+  function refresh() { try { renderUtil(); } catch (e) {} }
+
+  function mount() {
+    try {
+      if (document.getElementById('mpf')) return;
+      /* 구 헤더 흔적 정리 (혹시 먼저 마운트된 경우) */
+      var oldTabs = document.querySelectorAll('nav.kptabs[data-kp-tabs], .ksm-bar');
+      for (var i = 0; i < oldTabs.length; i++) {
+        if (oldTabs[i].parentNode) oldTabs[i].parentNode.removeChild(oldTabs[i]);
+      }
+      document.documentElement.classList.add('mpf-on');
+      try { document.documentElement.setAttribute('data-mpf-page', PAGE); } catch (e) {}
+
+      var root = el('div', { id: 'mpf', 'data-mpf': 'root', 'data-mpf-page': PAGE, 'data-mpf-lang': LANG });
+
+      /* Row 1 */
+      var r1 = el('div', { class: 'mpf-row1', 'data-mpf': 'row1' });
+      var brand = el('a', { class: 'mpf-brand', href: appQuery(storeHome()), 'aria-label': 'KORENART PRESS' });
+      brand.appendChild(el('span', { class: 'mpf-kp', 'aria-hidden': 'true' }, 'KP'));
+      brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART PRESS'));
+      brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
+      r1.appendChild(brand);
+      var lang = el('div', { class: 'mpf-lang', 'data-mpf': 'lang', role: 'navigation', 'aria-label': 'Language' });
+      MAIN4.forEach(function (t) {
+        var a = el('a', { class: 'mpf-lang__a' + (t === LANG ? ' is-on' : ''), href: langHref(t), hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
+        if (t === LANG) a.setAttribute('aria-current', 'true');
+        lang.appendChild(a);
+      });
+      var moreWrap = el('span', { style: 'position:relative;display:inline-flex' });
+      var moreBtn = el('button', { type: 'button', class: 'mpf-lang__more', 'data-mpf': 'lang-more', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-lang-menu' }, (MAIN4.indexOf(LANG) < 0 ? ('🌐 ' + NATIVE[LANG]) : T.more) + ' ▾');
+      var menu = el('span', { class: 'mpf-lang__menu', id: 'mpf-lang-menu', role: 'menu', hidden: 'hidden' });
+      ['de', 'fr', 'es'].forEach(function (t) {
+        var a = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
+        menu.appendChild(a);
+      });
+      moreBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var open = menu.hidden;
+        menu.hidden = !open;
+        moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () { if (!menu.hidden) { menu.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !menu.hidden) { menu.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); } if (ev.key === 'Escape' && MODAL.open) closeStart(); });
+      moreWrap.appendChild(moreBtn); moreWrap.appendChild(menu);
+      lang.appendChild(moreWrap);
+      r1.appendChild(lang);
+      root.appendChild(r1);
+
+      /* Row 2 — 3탭 */
+      var nav = el('nav', { class: 'kptabs', id: 'mpf-tabs', 'data-kp-tabs': '1', 'data-mpf': 'tabs', 'aria-label': 'KORENART PRESS · GAMEOK' });
+      var track = el('div', { class: 'kptabs__track' });
+      function addTab(key, href, label, aria, on) {
+        var a = el('a', { class: 'kptab' + (on ? ' kptab--on' : ''), 'data-kptab': key, href: appQuery(href), 'aria-label': aria }, label);
+        if (on) a.setAttribute('aria-current', 'page');
+        if (INAPP) a.addEventListener('click', function (ev) { ev.preventDefault(); location.replace(appQuery(href)); });
+        track.appendChild(a);
+      }
+      addTab('books', storeHome(), T.tabs[0], T.tabsAria[0], ACTIVE === 'books');
+      addTab('games', gamesHome(), T.tabs[1], T.tabsAria[1], ACTIVE === 'games');
+      addTab('fortune', fortuneHome(), T.tabs[2], T.tabsAria[2], ACTIVE === 'fortune');
+      nav.appendChild(track);
+      root.appendChild(nav);
+
+      /* Row 3 — 유틸 바 */
+      utilEl = el('div', { class: 'mpf-util', 'data-mpf': 'util' });
+      root.appendChild(utilEl);
+
+      var host = document.body || document.documentElement;
+      host.insertBefore(root, host.firstChild);
+      renderUtil();
+
+      /* 로그인 상태·열람권 갱신 */
+      document.addEventListener('km:member', function () { refresh(); });
+      window.addEventListener('storage', function (ev) { if (ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1' || ev.key === 'korenart_pickle_bonus_v1') refresh(); });
+      window.addEventListener('pageshow', function () { refresh(); });
+      setInterval(refresh, 2500);
+
+      /* 2026-12-22 — korenart.kr(및 /play/ 미러)에서는 scope "/" 루트 서비스워커를 항상 등록해
+         어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
+      try {
+        if (!IS_GAMEOK && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+        }
+      } catch (e) {}
+      /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */
+      if (INSTALL_INTENT && !INAPP) {
+        try { setTimeout(function () { try { if (!MODAL.open) openStart(); } catch (e) {} }, 260); } catch (e) {}
+      }
+      /* 카드 표지 위 캡슐이 배지 옆에서 너무 좁아지면(56px 미만) 숨긴다 — 탭·검색 전환 뒤에도 다시 계산 */
+      try {
+        fitCardCats();
+        setTimeout(fitCardCats, 500);
+        window.addEventListener('resize', function () { try { fitCardCats(); } catch (e) {} });
+        document.addEventListener('click', function () { setTimeout(fitCardCats, 60); }, true);
+        document.addEventListener('input', function () { setTimeout(fitCardCats, 60); }, true);
+      } catch (e) {}
+    } catch (e) { if (window.console && console.warn) console.warn('master-frame:', e); }
+  }
+
+  function fitCardCats() {
+    try {
+      var medias = document.querySelectorAll('.card__media');
+      for (var i = 0; i < medias.length; i++) {
+        var m = medias[i];
+        var cat = m.querySelector('.card__cat');
+        if (!cat) continue;
+        if (m.className.indexOf('mpf-cat-tight') >= 0) m.classList.remove('mpf-cat-tight');
+        if (!m.querySelector('.badge-launch,.badge-free')) continue;
+        var w = cat.clientWidth;
+        if (w <= 0) continue;   /* 화면에 숨겨진 카드(미선택 탭·검색 제외) */
+        if (w < 56) m.classList.add('mpf-cat-tight');
+      }
+    } catch (e) {}
+  }
+
+  window.KORENART_MASTER_FRAME = {
+    version: VERSION, lang: LANG, page: PAGE, active: ACTIVE, inApp: INAPP, standalone: STANDALONE,
+    openStart: openStart, closeStart: closeStart, getStartScreen: getStartScreen, curScreen: curScreen,
+    setStartScreen: setStartScreen, refresh: refresh,
+    installIntentUrl: installIntentUrl, onInstallClick: onInstallClick, fitCardCats: fitCardCats
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
