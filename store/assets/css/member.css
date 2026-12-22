@@ -344,6 +344,12 @@
 .km-chip-more{border:1.5px solid #C62828;background:#C62828;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:900;cursor:pointer;line-height:1.2;white-space:nowrap}
 .km-chip-more:hover{background:#A61E1E;border-color:#A61E1E}
 .km-chip-more:focus-visible{outline:2px solid #12574A;outline-offset:2px}
+/* 모바일 390 — 가입 모달의 상위 5개 칩도 2줄 안에 들어오도록 축소 */
+@media (max-width:480px){
+  .km-chips .km-chip{padding:5px 8px;font-size:11.4px}
+  .km-chips .km-chip-more{padding:5px 8px;font-size:11.4px}
+  .km-chips__more{gap:5px}
+}
 
 /* ── 2026-12-20 03:52·03:54 초대 공유 통일 — 내 초대 링크 + 독립 [🔗 내 추천(초대) 링크 복사] + 메신저 줄 ── */
 .km-ginv .km-glink{margin:4px 0 8px}
@@ -358,9 +364,9 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
   .km-signup-hero h1{margin:0 0 4px;font-size:19.5px;line-height:1.28}
   .km-signup-hero .km-lede{margin:0 0 7px;font-size:11.9px;line-height:1.4}
   .km-signup-hero .km-label{margin:8px 0 4px;font-size:12.2px}
-  .km-signup-hero .km-chips{gap:5px;margin:3px 0 2px}
-  .km-signup-hero .km-chip{padding:5px 9px;font-size:11.6px}
-  .km-signup-hero .km-chip-more{padding:5px 9px;font-size:11.6px}
+  .km-signup-hero .km-chips{gap:4px;margin:3px 0 2px}
+  .km-signup-hero .km-chip{padding:4px 7px;font-size:11px}
+  .km-signup-hero .km-chip-more{padding:4px 7px;font-size:11px}
   .km-signup-hero .km-hint{font-size:10.8px;margin:3px 0 5px;line-height:1.38}
   .km-signup-hero .km-check{margin:5px 0 0;font-size:11.2px;line-height:1.38;gap:6px}
   .km-signup-hero .km-check input{width:16px;height:16px;margin-top:0}
