@@ -2,7 +2,7 @@
   "id": "/?app=1&lang=es",
   "name": "JuegoVital",
   "short_name": "JuegoVital",
-  "description": "313 e-books, exam guides, webtoons and web tools plus 100 free games, saju, tarot, brain age and benefits — in one app. Choose books or games as your start screen.",
+  "description": "313 e-books, guías de examen, webtoons y herramientas web, además de 100 juegos gratis, horóscopo, tarot, edad cerebral y ayudas — en una sola app. Elige la pantalla de inicio: libros o juegos.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/?app=1&lang=es",
@@ -44,14 +44,14 @@
   ],
   "shortcuts": [
     {
-      "name": "📚 Books & webtoons first",
-      "short_name": "Books",
-      "url": "/store/en/?app=1"
+      "name": "📚 Primero libros y webtoons",
+      "short_name": "Libros",
+      "url": "/store/es/?app=1"
     },
     {
-      "name": "🎮 Games & fortune first",
-      "short_name": "Games",
-      "url": "/play/en/?app=1"
+      "name": "🎮 Primero juegos y horóscopo",
+      "short_name": "Juegos",
+      "url": "/play/es/?app=1"
     }
   ]
 }

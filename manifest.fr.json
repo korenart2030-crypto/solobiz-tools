@@ -2,7 +2,7 @@
   "id": "/?app=1&lang=fr",
   "name": "JeuxÀVie",
   "short_name": "JeuxÀVie",
-  "description": "313 e-books, exam guides, webtoons and web tools plus 100 free games, saju, tarot, brain age and benefits — in one app. Choose books or games as your start screen.",
+  "description": "313 e-books, fiches de révision, webtoons et outils web, plus 100 jeux gratuits, horoscope, tarot, âge du cerveau et aides — dans une seule app. Choisissez l’écran d’accueil : livres ou jeux.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/?app=1&lang=fr",
@@ -44,14 +44,14 @@
   ],
   "shortcuts": [
     {
-      "name": "📚 Books & webtoons first",
-      "short_name": "Books",
-      "url": "/store/en/?app=1"
+      "name": "📚 D’abord livres & webtoons",
+      "short_name": "Livres",
+      "url": "/store/fr/?app=1"
     },
     {
-      "name": "🎮 Games & fortune first",
-      "short_name": "Games",
-      "url": "/play/en/?app=1"
+      "name": "🎮 D’abord jeux & horoscope",
+      "short_name": "Jeux",
+      "url": "/play/fr/?app=1"
     }
   ]
 }
