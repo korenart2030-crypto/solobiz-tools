@@ -26,6 +26,35 @@
   var PVAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
   var GLYPH = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙', k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 
+  /* 2026-12-23 (#16) — 승격 선택 버튼 라벨 7개국 현지어 (기존 한국어 하드코딩 제거) */
+  var PROMO_LABELS = {
+    ko: { Q: '♕ 퀸', R: '♖ 룩', B: '♗ 비숍', N: '♘ 나이트' },
+    en: { Q: '♕ Queen', R: '♖ Rook', B: '♗ Bishop', N: '♘ Knight' },
+    ja: { Q: '♕ クイーン', R: '♖ ルーク', B: '♗ ビショップ', N: '♘ ナイト' },
+    zh: { Q: '♕ 皇后', R: '♖ 城堡', B: '♗ 主教', N: '♘ 騎士' },
+    de: { Q: '♕ Dame', R: '♖ Turm', B: '♗ Läufer', N: '♘ Springer' },
+    fr: { Q: '♕ Dame', R: '♖ Tour', B: '♗ Fou', N: '♘ Cavalier' },
+    es: { Q: '♕ Dama', R: '♖ Torre', B: '♗ Alfil', N: '♘ Caballo' }
+  };
+  function promoLabel(code) {
+    var L = PROMO_LABELS[KP.lang] || PROMO_LABELS.ko;
+    return L[code] || code;
+  }
+  /* 2026-12-23 (#16) — 무승부 사유 7개국 현지어 */
+  var DRAW_MSG = {
+    ko: { mat: '기물 부족 무승부', m50: '50수 규칙 무승부', rep: '3회 반복 무승부' },
+    en: { mat: 'Insufficient material — draw', m50: '50-move rule — draw', rep: 'Threefold repetition — draw' },
+    ja: { mat: '駒不足による引き分け', m50: '50手ルールによる引き分け', rep: '同一局面3回で引き分け' },
+    zh: { mat: '子力不足，和棋', m50: '50回合規則，和棋', rep: '三次重複，和棋' },
+    de: { mat: 'Unzureichendes Material – Remis', m50: '50-Züge-Regel – Remis', rep: 'Dreifache Stellungswiederholung – Remis' },
+    fr: { mat: 'Matériel insuffisant – nulle', m50: 'Règle des 50 coups – nulle', rep: 'Triple répétition – nulle' },
+    es: { mat: 'Material insuficiente – tablas', m50: 'Regla de los 50 movimientos – tablas', rep: 'Triple repetición – tablas' }
+  };
+  function drawMsg(k) {
+    var D = DRAW_MSG[KP.lang] || DRAW_MSG.ko;
+    return D[k] || DRAW_MSG.ko[k];
+  }
+
   function isW(p) { return p && p === p.toUpperCase(); }
   function colorOf(p) { return p ? (isW(p) ? 'w' : 'b') : null; }
   function idx(r, c) { return r * 8 + c; }
@@ -312,10 +341,10 @@
       /* 프로모션 기물 선택(Q/R/B/N) */
       function showPromoPicker(cands) {
         KP.clear(promoBox);
-        [['Q', '♕ 퀸'], ['R', '♖ 룩'], ['B', '♗ 비숍'], ['N', '♘ 나이트']].forEach(function (it) {
+        [['Q', promoLabel('Q')], ['R', promoLabel('R')], ['B', promoLabel('B')], ['N', promoLabel('N')]].forEach(function (it) {
           var m = cands.filter(function (x) { return x.promo === it[0]; })[0];
           if (!m) return;
-          var b = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-chess-promo': it[0], 'aria-label': it[0], onclick: function () { KP.clear(promoBox); play(m); } }, it[1]);
+          var b = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-chess-promo': it[0], 'aria-label': it[1], onclick: function () { KP.clear(promoBox); play(m); } }, it[1]);
           promoBox.appendChild(b);
         });
       }
@@ -323,9 +352,9 @@
       function notePosition(mv, cap) {
         halfMove = (cap || /^[Pp]$/.test(mv.piece || '')) ? 0 : halfMove + 1;
         var k = positionKey(pos); posCount[k] = (posCount[k] || 0) + 1;
-        if (insufficientMaterial(pos.board)) { endDraw('기물 부족 무승부 · insufficient material'); return true; }
-        if (halfMove >= 100) { endDraw('50수 규칙 무승부 · 50-move rule'); return true; }
-        if (posCount[k] >= 3) { endDraw('3회 반복 무승부 · threefold repetition'); return true; }
+        if (insufficientMaterial(pos.board)) { endDraw(drawMsg('mat')); return true; }
+        if (halfMove >= 100) { endDraw(drawMsg('m50')); return true; }
+        if (posCount[k] >= 3) { endDraw(drawMsg('rep')); return true; }
         return false;
       }
 

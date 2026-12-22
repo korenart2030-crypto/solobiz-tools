@@ -208,30 +208,75 @@
 
   function safeHtml(s) { return String(s == null ? '' : s).replace(/</g, '&lt;'); }
   function starsText(n) { var t = ''; for (var i = 1; i <= 5; i++) t += i <= Math.round(n) ? '★' : '☆'; return t; }
+  /* 2026-12-23 HOTFIX(#22) — 실제로 화면에 보이는 요소인지 판정.
+     #gameview #gv-reviews 는 play.css 슬림 1화면 규칙으로 display:none!important 라 그곳에 scrollIntoView 해도 아무 일도 없다. */
+  function elShown(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    try {
+      if (el.hidden) return false;
+      var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return false;
+      var r = el.getBoundingClientRect();
+      if (!r || (r.width === 0 && r.height === 0)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
   function hostFor(slug) {
     if (slug === 'gameok-hub') return document.getElementById('hub-reviews');
-    /* 게임뷰가 열려 있으면 gv-reviews · 상세(급수 선택) 화면이면 gd-reviews(상세 안 리뷰 목록) */
+    /* 게임뷰가 열려 있고 그 리뷰 칸이 실제로 보일 때만 gv-reviews · 아니면 상세(급수 선택) 화면의 gd-reviews */
     var gv = document.getElementById('gameview');
-    if (gv && !gv.hidden) {
-      var gvr = document.getElementById('gv-reviews');
-      if (gvr) return gvr;
-    }
+    var gvr = document.getElementById('gv-reviews');
+    if (gv && !gv.hidden && elShown(gvr)) return gvr;
     var gd = document.getElementById('gd-reviews');
     if (gd) return gd;
-    return document.getElementById('gv-reviews');
+    return gvr;
   }
-  /* 리뷰 보기 → : 해당 슬러그 리뷰 목록(rvbox)으로 스크롤 이동 */
+  /* 리뷰 보기 → : 해당 슬러그 리뷰 목록(rvbox)으로 스크롤 이동.
+     2026-12-23 HOTFIX(#22): 대상이 숨김(display:none)이면 게임뷰를 닫고 상세 화면(#gd-reviews, 보임)으로 돌아간 뒤 스크롤한다. */
   function goReviews(slug) {
     try {
       if (appMode()) return false;
       var gv = document.getElementById('gameview');
+      var gvr = document.getElementById('gv-reviews');
+      var gdr = document.getElementById('gd-reviews');
+      /* ① 게임뷰가 열려 있는데 gv-reviews 가 display:none 이면(슬림 1화면 규칙) → 게임뷰를 닫고 상세 화면으로 */
+      if (gv && !gv.hidden && !elShown(gvr)) {
+        if (typeof KP.exitGame === 'function') { try { KP.exitGame(); } catch (eEX) {} }
+        else {
+          try { gv.hidden = true; } catch (eH) {}
+          var de = document.getElementById('gamedetail'); if (de) de.hidden = false;
+        }
+        /* exitGame → renderDetail 이 상세 화면을 새로 그리며 #gd-reviews 를 새 요소로 만든다 → 다시 찾는다 */
+        gvr = document.getElementById('gv-reviews');
+        gdr = document.getElementById('gd-reviews');
+      }
+      var gvOpen = !!(gv && !gv.hidden);
+      /* ② 실제로 보이는 리뷰 칸을 고른다: gv-reviews(보임) → gd-reviews → (set 후 다시 판정) */
       var host = null;
-      if (gv && !gv.hidden) host = document.getElementById('gv-reviews');
-      if (!host) host = document.getElementById('gd-reviews');
-      if (!host) host = document.getElementById('gv-reviews');
+      if (gvOpen && elShown(gvr)) host = gvr;
+      if (!host) host = gdr || gvr;
       if (!host) return false;
       if (KP.reviews && KP.reviews.set) KP.reviews.set(slug);
-      try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (eS) { host.scrollIntoView(); }
+      if (!elShown(host)) {
+        if (gvOpen && gvr && elShown(gvr)) host = gvr;
+        else if (gdr && elShown(gdr)) host = gdr;
+      }
+      function doScroll() {
+        if (!elShown(host)) return false;
+        try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (eS) { try { host.scrollIntoView(); } catch (eS2) { return false; } }
+        return true;
+      }
+      if (!doScroll()) {   /* 상세 화면 렌더 직후 레이아웃이 늦게 잡히면 다음 프레임에 한 번 더 */
+        try { setTimeout(doScroll, 60); } catch (eT1) {}
+        try { setTimeout(doScroll, 260); } catch (eT2) {}
+      }
+      try {
+        var prev = document.querySelectorAll('[data-rv-go-target]');
+        for (var pi = 0; pi < prev.length; pi++) prev[pi].removeAttribute('data-rv-go-target');
+        host.setAttribute('data-rv-go-target', '1');
+        host.setAttribute('data-rv-go-visible', elShown(host) ? '1' : '0');
+      } catch (eA) {}
       return true;
     } catch (e) { return false; }
   }

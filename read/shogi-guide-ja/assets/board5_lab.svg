@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<title>GAMEOK 将棋 5×5 の木の盤</title>
+<defs><linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D49C"/><stop offset=".5" stop-color="#E6C07C"/><stop offset="1" stop-color="#D3A55E"/></linearGradient><linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4843E"/><stop offset="1" stop-color="#7A5220"/></linearGradient></defs>
+<rect x="0.4" y="0.4" width="99.2" height="99.2" rx="2.4" fill="url(#fr)"/>
+<rect x="6.50" y="6.50" width="87.00" height="87.00" rx="1" fill="url(#bd)"/>
+<g fill="none" stroke="#C2924B" stroke-width=".35" opacity=".45"><path d="M7.40 17.62 Q32.96 16.52 50.00 17.62 T92.60 18.12"/><path d="M7.40 50.00 Q32.96 48.90 50.00 50.00 T92.60 50.50"/></g>
+<line x1="7.40" y1="7.40" x2="7.40" y2="92.60" stroke="#3E2A0E" stroke-width="0.75"/>
+<line x1="7.40" y1="7.40" x2="92.60" y2="7.40" stroke="#3E2A0E" stroke-width="0.75"/>
+<line x1="24.44" y1="7.40" x2="24.44" y2="92.60" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="7.40" y1="24.44" x2="92.60" y2="24.44" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="41.48" y1="7.40" x2="41.48" y2="92.60" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="7.40" y1="41.48" x2="92.60" y2="41.48" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="58.52" y1="7.40" x2="58.52" y2="92.60" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="7.40" y1="58.52" x2="92.60" y2="58.52" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="75.56" y1="7.40" x2="75.56" y2="92.60" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="7.40" y1="75.56" x2="92.60" y2="75.56" stroke="#3E2A0E" stroke-width="0.36"/>
+<line x1="92.60" y1="7.40" x2="92.60" y2="92.60" stroke="#3E2A0E" stroke-width="0.75"/>
+<line x1="7.40" y1="92.60" x2="92.60" y2="92.60" stroke="#3E2A0E" stroke-width="0.75"/>
+<circle cx="41.48" cy="41.48" r="1.28" fill="#2E1F08"/>
+<text x="15.92" y="5.60" text-anchor="middle" font-size="4.1" font-weight="900" fill="#3A2A12" font-family="'Inter','Segoe UI',Arial,sans-serif,sans-serif">5</text>
+<text x="32.96" y="5.60" text-anchor="middle" font-size="4.1" font-weight="900" fill="#3A2A12" font-family="'Inter','Segoe UI',Arial,sans-serif,sans-serif">4</text>
+<text x="50.00" y="5.60" text-anchor="middle" font-size="4.1" font-weight="900" fill="#3A2A12" font-family="'Inter','Segoe UI',Arial,sans-serif,sans-serif">3</text>
+<text x="67.04" y="5.60" text-anchor="middle" font-size="4.1" font-weight="900" fill="#3A2A12" font-family="'Inter','Segoe UI',Arial,sans-serif,sans-serif">2</text>
+<text x="84.08" y="5.60" text-anchor="middle" font-size="4.1" font-weight="900" fill="#3A2A12" font-family="'Inter','Segoe UI',Arial,sans-serif,sans-serif">1</text>
+<text x="96.80" y="17.42" text-anchor="middle" font-size="4.3" font-weight="900" fill="#3A2A12" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP','Noto Serif CJK KR','Noto Sans CJK JP','IPAGothic',serif">一</text>
+<text x="96.80" y="34.46" text-anchor="middle" font-size="4.3" font-weight="900" fill="#3A2A12" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP','Noto Serif CJK KR','Noto Sans CJK JP','IPAGothic',serif">二</text>
+<text x="96.80" y="51.50" text-anchor="middle" font-size="4.3" font-weight="900" fill="#3A2A12" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP','Noto Serif CJK KR','Noto Sans CJK JP','IPAGothic',serif">三</text>
+<text x="96.80" y="68.54" text-anchor="middle" font-size="4.3" font-weight="900" fill="#3A2A12" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP','Noto Serif CJK KR','Noto Sans CJK JP','IPAGothic',serif">四</text>
+<text x="96.80" y="85.58" text-anchor="middle" font-size="4.3" font-weight="900" fill="#3A2A12" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP','Noto Serif CJK KR','Noto Sans CJK JP','IPAGothic',serif">五</text>
+</svg>

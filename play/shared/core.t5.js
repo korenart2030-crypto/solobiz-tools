@@ -1660,6 +1660,8 @@
     try {
       if (KP.reviews && typeof KP.reviews.badge === 'function') {
         var gdBadge = KP.reviews.badge(revSlug0, { onGo: function (rl) {
+          /* 2026-12-23 HOTFIX(#22) — 숨김(display:none) 대상에게 스크롤하지 않도록 reviews.js 의 공통 go() 에 위임 */
+          try { if (KP.reviews && typeof KP.reviews.go === 'function' && KP.reviews.go(rl)) return; } catch (eGO1) {}
           try {
             var gdHost = document.getElementById('gd-reviews');
             if (gdHost) {
@@ -2128,7 +2130,9 @@
     ]);
   };
 
-  /* ---------- 게임 그림 공략서 직통 버튼 (실물 그림 1:1 공략서 — GAMEOK 1:1 직통) ---------- */
+  /* ---------- 게임 그림 공략서 직통 버튼 (실물 그림 1:1 공략서 — GAMEOK 1:1 직통) ----------
+     2026-12-23 공략서 6종 라이브 연결: 체스(en/de/fr/es) · 쇼기(ja) · 대만마작(zh)은 언어별 URL(urls)을 갖는다.
+     그 언어에 공략서가 없으면 버튼을 띄우지 않는다(단일언어 원칙 — 다른 언어 책으로 보내지 않음). */
   var GUIDE_BOOKS = {
     hwatu: { url: 'https://korenart.kr/read/gostop-guide-kr/',
       ko: '📖 그림 공략서 무료 보기 · 실물 화투 48장', en: '📖 Free illustrated guide · 48 real Hwatu cards',
@@ -2145,11 +2149,28 @@
     go: { url: 'https://korenart.kr/read/baduk-guide-kr/',
       ko: '📖 그림 공략서 무료 보기 · 실물 바둑판 19×19·흑백 돌', en: '📖 Free illustrated guide · real 19×19 board & stones',
       ja: '📖 図解攻略本を無料で読む · 実物19路盤と黒白の石', zh: '📖 免費看圖解攻略書 · 實物19路棋盤與黑白棋子',
-      de: '📖 Illustrierter Leitfaden – gratis · echtes 19×19-Brett & Steine', fr: '📖 Guide illustré gratuit · vrai plateau 19×19 et pierres', es: '📖 Guía ilustrada gratis · tablero real 19×19 y piedras' }
+      de: '📖 Illustrierter Leitfaden – gratis · echtes 19×19-Brett & Steine', fr: '📖 Guide illustré gratuit · vrai plateau 19×19 et pierres', es: '📖 Guía ilustrada gratis · tablero real 19×19 y piedras' },
+    chess: { urls: {
+        en: 'https://korenart.kr/read/chess-guide-en/', de: 'https://korenart.kr/read/chess-guide-de/',
+        fr: 'https://korenart.kr/read/chess-guide-fr/', es: 'https://korenart.kr/read/chess-guide-es/' },
+      en: '📖 Free illustrated guide · real 8×8 board & Staunton pieces',
+      de: '📖 Illustrierter Leitfaden – gratis · echtes 8×8-Brett & Staunton-Figuren',
+      fr: '📖 Guide illustré gratuit · vrai plateau 8×8 et pièces Staunton',
+      es: '📖 Guía ilustrada gratis · tablero real 8×8 y piezas Staunton' },
+    shogi: { urls: { ja: 'https://korenart.kr/read/shogi-guide-ja/' },
+      ja: '📖 図解攻略本を無料で読む · 実物9×9盤と木の駒' },
+    twmahjong: { urls: { zh: 'https://korenart.kr/read/mahjong-guide-zh/' },
+      zh: '📖 免費看圖解攻略書 · 實物144張台灣麻將牌' }
   };
+  function guideBookUrl(g) {
+    if (!g) return null;
+    if (g.urls) return g.urls[KP.lang] || null;
+    return g.url || null;
+  }
   function guideBook(gameId) {
     var g = GUIDE_BOOKS[gameId]; if (!g) return null;
-    return { url: g.url, label: g[KP.lang] || g.ko };
+    var u = guideBookUrl(g); if (!u) return null;
+    return { url: u, label: g[KP.lang] || g.ko || '' };
   }
   function guideBookLink(gameId, cls) {
     if (APP_MODE) return null;   /* 앱 모드(?app=store): 외부 스토어 CTA 숨김 */
@@ -2282,7 +2303,7 @@
       var id = cards[i].getAttribute('data-game');
       if (!id || seen[id] || !KP.games[id]) continue;
       seen[id] = 1;
-      if (GUIDE_BOOKS[id] && !APP_MODE) guides.push(id); else others.push(id);
+      if (!APP_MODE && guideBook(id)) guides.push(id); else others.push(id);
     }
     return guides.concat(others);
   }
@@ -2303,7 +2324,7 @@
       var idx = (recDailyIndex(pool.length) + recOff) % pool.length;
       var id = pool[idx];
       var info = cardInfo(id);
-      var g = (!APP_MODE && GUIDE_BOOKS[id]) ? GUIDE_BOOKS[id] : null;
+      var g = (!APP_MODE) ? guideBook(id) : null;
       KP.clear(host); host.hidden = false;
       host.appendChild(KP.h('div', { class: 'recbar__head' }, [
         KP.h('b', { class: 'recbar__title', text: L.recTitle }),
@@ -2392,7 +2413,7 @@
   KP.closeRulesSheet = closeRulesSheet;
   function learnEasyButton(gameId) {
     var L = uxf();
-    var g = (!APP_MODE && GUIDE_BOOKS[gameId]) ? GUIDE_BOOKS[gameId] : null;
+    var g = (!APP_MODE) ? guideBook(gameId) : null;
     if (g) {
       return KP.h('a', { class: 'gd-learneasy', 'data-learn-easy': gameId, 'data-guide-live': '1', href: g.url, rel: 'noopener',
         onclick: function () { favAdd(gameId); try { KP.track('guide_book_click', { game_id: gameId }); } catch (e) {} } }, '📖 ' + L.learnEasy);

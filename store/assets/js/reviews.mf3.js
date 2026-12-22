@@ -698,7 +698,18 @@
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
         var t = document.getElementById('korenart-reviews');
-        if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!t) return;
+        /* 2026-12-23 HOTFIX(#22) — 숨김(display:none) 대상에게 스크롤하면 아무 일도 없다: 보이게 한 뒤 이동 */
+        try {
+          var cs = window.getComputedStyle ? window.getComputedStyle(t) : null;
+          var r = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+          if (t.hidden || (cs && (cs.display === 'none' || cs.visibility === 'hidden')) || !r || (r.width === 0 && r.height === 0)) {
+            t.hidden = false;
+            try { t.style.display = ''; t.style.visibility = ''; } catch (eSt) {}
+          }
+        } catch (eVis) {}
+        try { if (t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (eS) { try { t.scrollIntoView(); } catch (eS2) {} }
         try { history.replaceState(null, '', '#korenart-reviews'); } catch (e) {}
       });
       h1.parentNode.insertBefore(a, h1.nextSibling);

@@ -5199,6 +5199,54 @@
    "store": "https://korenart.kr/store/p/ko/baduk-guide-kr.html",
    "price": "",
    "in_store": true
+  },
+  "chess-guide-en": {
+   "slug": "chess-guide-en",
+   "lang": "en",
+   "url": null,
+   "store": "https://korenart.kr/store/p/en/chess-guide-en.html",
+   "price": "",
+   "in_store": true
+  },
+  "chess-guide-de": {
+   "slug": "chess-guide-de",
+   "lang": "de",
+   "url": null,
+   "store": "https://korenart.kr/store/p/de/chess-guide-de.html",
+   "price": "",
+   "in_store": true
+  },
+  "chess-guide-fr": {
+   "slug": "chess-guide-fr",
+   "lang": "fr",
+   "url": null,
+   "store": "https://korenart.kr/store/p/fr/chess-guide-fr.html",
+   "price": "",
+   "in_store": true
+  },
+  "chess-guide-es": {
+   "slug": "chess-guide-es",
+   "lang": "es",
+   "url": null,
+   "store": "https://korenart.kr/store/p/es/chess-guide-es.html",
+   "price": "",
+   "in_store": true
+  },
+  "shogi-guide-ja": {
+   "slug": "shogi-guide-ja",
+   "lang": "ja",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ja/shogi-guide-ja.html",
+   "price": "",
+   "in_store": true
+  },
+  "mahjong-guide-zh": {
+   "slug": "mahjong-guide-zh",
+   "lang": "zh",
+   "url": null,
+   "store": "https://korenart.kr/store/p/zh/mahjong-guide-zh.html",
+   "price": "",
+   "in_store": true
   }
  }
 }
