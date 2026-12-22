@@ -47,11 +47,14 @@
   function fmtDate(d, t, lang) {
     if (lang === 'en') return (t.monthNamesLong ? t.monthNamesLong[d.m - 1] : d.m) + ' ' + d.d + ', ' + d.y;
     if (lang === 'ko') return d.y + '년 ' + d.m + '월 ' + d.d + '일';
+    /* de/fr/es — local date pattern from the dictionary (e.g. de: '{d}. {month} {y}') */
+    if (t.dateFormat) return String(t.dateFormat).replace('{d}', d.d).replace('{month}', (t.monthNamesLong ? t.monthNamesLong[d.m - 1] : d.m)).replace('{y}', d.y);
     return d.y + '年' + d.m + '月' + d.d + '日';
   }
   function fmtMonthDay(d, t, lang) {
     if (lang === 'en') return (t.monthNamesShort ? t.monthNamesShort[d.m - 1] : d.m) + ' ' + d.d;
     if (lang === 'ko') return d.m + '월 ' + d.d + '일';
+    if (t.dateFormatShort) return String(t.dateFormatShort).replace('{d}', d.d).replace('{month}', (t.monthNamesShort ? t.monthNamesShort[d.m - 1] : d.m));
     return d.m + '月' + d.d + '日';
   }
   function weekdayOf(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
@@ -227,7 +230,7 @@
       var sc = E.scorePillar(analysis, chart, hs, b, topDom).score;
       hours.push({
         branch: b, stem: hs, score: sc, gz: gzMain(t, lang, hs, b),
-        label: t.labels.sijinShort[b] + '시', full: t.labels.sijinNames[b], range: t.labels.hourRanges[b]
+        label: t.labels.sijinShort[b] + (t.labels.sijinSuffix !== undefined ? t.labels.sijinSuffix : '시'), full: t.labels.sijinNames[b], range: t.labels.hourRanges[b]
       });
     }
     var sorted = hours.slice().sort(function (a, c) { return c.score - a.score; });
@@ -539,8 +542,10 @@
     addSlugs(topDom);
     E.DOMAINS.forEach(addSlugs);
     relSlugs = relSlugs.slice(0, 5);
+    /* de/fr/es: the store currently has product pages only in ko/en/ja/zh — link the English edition instead of a 404 */
+    var SLANG = (lang === 'de' || lang === 'fr' || lang === 'es') ? 'en' : lang;
     var related = relSlugs.map(function (s) {
-      return { slug: s, title: t.related.titles[s] || s, url: 'https://korenart.kr/store/p/' + lang + '/' + s + '.html' };
+      return { slug: s, title: t.related.titles[s] || s, url: 'https://korenart.kr/store/p/' + SLANG + '/' + s + '.html' };
     });
     /* 제휴 파트너 (shared/partners.js — 승인된 파트너·실제 서비스만. 미승인 국가는 null) */
     var affiliate = (g.FORTUNE_PARTNERS && g.FORTUNE_PARTNERS[lang]) ? g.FORTUNE_PARTNERS[lang] : null;

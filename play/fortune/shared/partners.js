@@ -54,5 +54,8 @@ window.FORTUNE_PARTNERS = {
   },
   en: null,
   ja: null,
-  zh: null
+  zh: null,
+  de: null,
+  fr: null,
+  es: null
 };

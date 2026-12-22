@@ -39,19 +39,19 @@ window.BRAIN_CONFIG = {
     de: {
       play: 'https://korenart.kr/play/de/',
       book: 'https://korenart.kr/store/p/en/health-aging.html',
-      fortune: 'https://korenart.kr/play/fortune/en/',
+      fortune: 'https://korenart.kr/play/fortune/de/',
       money: 'https://korenart.kr/store/p/en/us-retirement-401k.html'
     },
     fr: {
       play: 'https://korenart.kr/play/fr/',
       book: 'https://korenart.kr/store/p/en/health-aging.html',
-      fortune: 'https://korenart.kr/play/fortune/en/',
+      fortune: 'https://korenart.kr/play/fortune/fr/',
       money: 'https://korenart.kr/store/p/en/us-retirement-401k.html'
     },
     es: {
       play: 'https://korenart.kr/play/es/',
       book: 'https://korenart.kr/store/p/en/health-aging.html',
-      fortune: 'https://korenart.kr/play/fortune/en/',
+      fortune: 'https://korenart.kr/play/fortune/es/',
       money: 'https://korenart.kr/store/p/en/us-retirement-401k.html'
     }
   }

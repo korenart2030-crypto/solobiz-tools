@@ -7,21 +7,23 @@
 <title>운세명리당 — 정통 사주 · 출생차트 무료 운세</title>
 <script>
 (function(){
-  var V={ko:1,en:1,ja:1,zh:1},t='';
+  var V={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1},t='';
   try{var q=new URLSearchParams(location.search);t=q.get('lang')||'';}catch(e){}
   if(!V[t]){t='';
     var ls=[];try{ls=Array.prototype.slice.call(navigator.languages||[]);}catch(e){}try{ls.push(navigator.language||'');}catch(e){}
     for(var i=0;i<ls.length;i++){var x=String(ls[i]||'').toLowerCase();
       if(/^ko/.test(x)){t='ko';break;}if(/^ja/.test(x)){t='ja';break;}
-      if(/^zh-(tw|hk|mo|hant)/.test(x)||x==='zh'){t='zh';break;}if(/^en/.test(x)){t='en';break;}}
+      if(/^zh-(tw|hk|mo|hant)/.test(x)||x==='zh'){t='zh';break;}
+      if(/^de/.test(x)){t='de';break;}if(/^fr/.test(x)){t='fr';break;}if(/^es/.test(x)){t='es';break;}
+      if(/^en/.test(x)){t='en';break;}}
     if(!t){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-      t=/Seoul|Pyongyang/.test(tz)?'ko':/Tokyo/.test(tz)?'ja':/Taipei|Hong_Kong|Macau/.test(tz)?'zh':'en';}
+      t=/Seoul|Pyongyang/.test(tz)?'ko':/Tokyo/.test(tz)?'ja':/Taipei|Hong_Kong|Macau/.test(tz)?'zh':/Berlin|Vienna|Zurich|Amsterdam|Brussels|Prague|Warsaw|Stockholm|Oslo|Copenhagen|Helsinki|Budapest/.test(tz)?'de':/Paris|Lyon|Marseille|Geneva|Montreal|Luxembourg|Brussels/.test(tz)?'fr':/Madrid|Barcelona|Mexico|Bogota|Buenos_Aires|Santiago|Lima|Caracas|Montevideo/.test(tz)?'es':'en';}
   }
   location.replace('./'+t+'/');
 })();
 </script>
 </head>
 <body style="background:#F5F1E8;color:#16232C;font-family:system-ui,sans-serif;text-align:center;padding:40px 16px">
-<p><a href="./ko/">한국어</a> · <a href="./en/">English</a> · <a href="./ja/">日本語</a> · <a href="./zh/">繁體中文</a></p>
+<p><a href="./ko/">한국어</a> · <a href="./en/">English</a> · <a href="./ja/">日本語</a> · <a href="./zh/">繁體中文</a> · <a href="./de/">Deutsch</a> · <a href="./fr/">Français</a> · <a href="./es/">Español</a></p>
 </body>
 </html>

@@ -103,7 +103,7 @@
     ads: { label: 'AD', note: 'Publicité' },
     links: {
       gameok: 'https://korenart.kr/play/fr/',
-      fortune: 'https://korenart.kr/play/fortune/en/',
+      fortune: 'https://korenart.kr/play/fortune/fr/',
       storeHome: 'https://korenart.kr/store/en/',
       storeDetail: 'https://korenart.kr/store/p/en/{slug}.html'
     },

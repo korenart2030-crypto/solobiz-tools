@@ -4,4 +4,7 @@
   <url><loc>https://korenart.kr/play/fortune/en/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://korenart.kr/play/fortune/ja/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://korenart.kr/play/fortune/zh/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://korenart.kr/play/fortune/de/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://korenart.kr/play/fortune/fr/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://korenart.kr/play/fortune/es/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
 </urlset>

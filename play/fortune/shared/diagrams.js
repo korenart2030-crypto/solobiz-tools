@@ -166,7 +166,7 @@
       var a = i * 45, p1 = polar(cx, cy, R, a), p2 = polar(cx, cy, R - (i % 2 === 0 ? 12 : 7), a);
       out.push('<line x1="' + r1(p1[0]) + '" y1="' + r1(p1[1]) + '" x2="' + r1(p2[0]) + '" y2="' + r1(p2[1]) + '" stroke="var(--line2)" stroke-width="1.2"/>');
     }
-    var dirs = lang === 'ko' ? ['북', '북동', '동', '남동', '남', '남서', '서', '북서'] : lang === 'ja' ? ['北', '北東', '東', '南東', '南', '南西', '西', '北西'] : lang === 'zh' ? ['北', '東北', '東', '東南', '南', '西南', '西', '西北'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    var dirs = (t.labels && t.labels.compassDirs) ? t.labels.compassDirs : (lang === 'ko' ? ['북', '북동', '동', '남동', '남', '남서', '서', '북서'] : lang === 'ja' ? ['北', '北東', '東', '南東', '南', '南西', '西', '北西'] : lang === 'zh' ? ['北', '東北', '東', '東南', '南', '西南', '西', '西北'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']);
     for (i = 0; i < 8; i++) {
       var lp = polar(cx, cy, R - 20, i * 45);
       out.push('<text x="' + r1(lp[0]) + '" y="' + r1(lp[1] + 3.5) + '" text-anchor="middle" class="cp-dir' + (i * 45 === ang ? ' is-on' : '') + '">' + dirs[i] + '</text>');

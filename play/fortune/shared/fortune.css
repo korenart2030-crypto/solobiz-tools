@@ -564,3 +564,29 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 .ad-box .sp-name { font-size:20px; font-weight: 900; line-height: 1.35; }
 .ad-box .sp-desc { font-size:15.5px; color: #3d4a52; line-height: 1.6; }
 .ad-box .sp-go { margin-top: 8px; font-size:16px; font-weight: 900; color: #b45309; }
+
+
+/* ---------- CJ 제휴 추천 박스 (de/fr/es) ---------- */
+.cj-box { position: relative; border: 2px solid var(--gold2); background: var(--panel); border-radius: 18px; padding: 22px 14px 14px; margin: 20px 0 18px; box-shadow: var(--shadow); }
+.cj-box .cj-label { position: absolute; top: -13px; left: 14px; background: var(--gold); color: #FFFFFF; font-size: 12.5px; font-weight: 900; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; }
+.cj-box .cj-title { margin: 4px 0 0; font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.35; }
+.cj-box .cj-sub { margin: 4px 0 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
+.cj-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 820px) { .cj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cj-card { display: flex; gap: 10px; align-items: flex-start; background: var(--soft); border: 1.5px solid var(--line2); border-radius: 14px; padding: 12px 12px 10px; color: var(--ink); text-decoration: none; min-width: 0; }
+.cj-card:hover { border-color: var(--gold); }
+.cj-ico { font-size: 24px; line-height: 1.2; flex: 0 0 auto; }
+.cj-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cj-name { font-size: 16.5px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.cj-desc { font-size: 14px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.cj-cta { font-size: 15px; font-weight: 900; color: var(--gold); }
+.cj-note { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+@media print { .cj-box { display: none; } }
+
+/* ---------- EU footer "Werbefrei ab 2,99 €/Monat" link (opens shared sub-modal) ---------- */
+.site-foot__sub { margin: 8px 0 0; }
+.sub-open-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--gold2); background: var(--gold-soft); color: #4A3714; font-size: 14.5px; font-weight: 900; cursor: pointer; line-height: 1.3; }
+:root[data-theme="dark"] .sub-open-btn { background: var(--gold-soft); color: #F3E7C6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sub-open-btn { background: var(--gold-soft); color: #F3E7C6; } }
+.sub-open-btn:hover { border-color: var(--gold); }
+@media print { .site-foot__sub { display: none; } }

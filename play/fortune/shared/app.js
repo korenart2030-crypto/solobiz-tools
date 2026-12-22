@@ -16,6 +16,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 2026-12-22 — consent strings live under T.sections in the dictionaries; fall back so the notice is never blank */
+  function uiGet(k) { if (T.ui && T.ui[k] !== undefined && T.ui[k] !== null) return T.ui[k]; if (T.sections && T.sections[k] !== undefined) return T.sections[k]; return ''; }
+  function uiGetOr(k, dflt) { var v = uiGet(k); return v || dflt; }
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
   /* ---------- 폼 초기화 ---------- */
@@ -30,7 +33,8 @@
     T.labels.tzOffsets.forEach(function (off, i) {
       var o = el('option', '', esc(T.labels.tzNames[i])); o.value = String(off); tzSel.appendChild(o);
     });
-    tzSel.value = '9';
+    /* de/fr/es — Central European Time (UTC+1) as the default birthplace timezone */
+    tzSel.value = (LANG === 'de' || LANG === 'fr' || LANG === 'es') ? '1' : '9';
     /* 시진 빠른 선택 (드롭다운 — 기본 화면 접힘 안) */
     var sijSel = $('#sijin-select');
     if (sijSel) {
@@ -101,7 +105,14 @@
     var ok = (lp === m);
     $('#birth-leap').disabled = !ok;
     if (!ok) $('#birth-leap').checked = false;
-    $('#leap-note').textContent = lp ? ('· ' + y + (LANG === 'ko' ? '년 윤' : LANG === 'ja' || LANG === 'zh' ? '年閏' : ' leap ') + lp + (LANG === 'ko' ? '월' : LANG === 'ja' || LANG === 'zh' ? '月' : '')) : '';
+    var leapTxt = '';
+    if (lp) {
+      if (LANG === 'ko') leapTxt = y + '년 윤' + lp + '월';
+      else if (LANG === 'ja' || LANG === 'zh') leapTxt = y + '年閏' + lp + '月';
+      else if (T.labels.leapFormat) leapTxt = String(T.labels.leapFormat).replace('{y}', y).replace('{m}', lp);
+      else leapTxt = y + ' leap ' + lp;
+    }
+    $('#leap-note').textContent = lp ? ('· ' + leapTxt) : '';
   }
   function syncDaySelect() {
     var dSel = $('#birth-day'), cur = parseInt(dSel.value || '1', 10);
@@ -212,9 +223,9 @@
     box.hidden = false;
     box.setAttribute('data-state', kind);
     var title = '', body = '';
-    if (kind === 'posted') { title = T.ui.consentOkTitle; body = T.ui.consentOkBody; }
-    else if (kind === 'preview') { title = T.ui.consentPreviewTitle; body = T.ui.consentPreviewBody; }
-    else if (kind === 'error') { title = T.ui.consentFailTitle; body = msg || T.ui.consentFailBody; }
+    if (kind === 'posted') { title = uiGet('consentOkTitle'); body = uiGet('consentOkBody'); }
+    else if (kind === 'preview') { title = uiGet('consentPreviewTitle'); body = uiGet('consentPreviewBody'); }
+    else if (kind === 'error') { title = uiGet('consentFailTitle'); body = msg || uiGet('consentFailBody'); }
     box.innerHTML = '<b class="notice__t">' + esc(title) + '</b><span class="notice__b">' + esc(body) + '</span>';
   }
   function handleConsent(consent, email, input, report) {
@@ -224,7 +235,7 @@
       state.consentState = 'unchecked';
       box.hidden = false;
       box.setAttribute('data-state', 'unchecked');
-      box.innerHTML = '<b class="notice__t">' + esc(T.ui.consentUnchecked) + '</b><span class="notice__b">' + esc(T.ui.consentNote) + '</span>';
+      box.innerHTML = '<b class="notice__t">' + esc(uiGet('consentUnchecked')) + '</b><span class="notice__b">' + esc(T.ui.consentNote) + '</span>';
       g.__lastFortunePayload = null;
       return;
     }
@@ -291,7 +302,7 @@
     /* 1) 원국 명식 도면 */
     html += '<section class="sec" id="sec-board">';
     html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.chartTitle) + '</h2>';
-    html += '<p class="sec__lead">' + esc(B.fill(T.sections.chartSub, { pillars: cp.isFour ? (LANG === 'ko' ? '사주 4기둥 8글자' : LANG === 'ja' ? '四柱8文字' : LANG === 'zh' ? '四柱八字' : 'Four Pillars · 8 characters') : (LANG === 'ko' ? '삼주 3기둥 6글자' : LANG === 'ja' ? '三柱6文字' : LANG === 'zh' ? '三柱六字' : 'Three Pillars · 6 characters') })) + '</p>';
+    html += '<p class="sec__lead">' + esc(B.fill(T.sections.chartSub, { pillars: cp.isFour ? (LANG === 'ko' ? '사주 4기둥 8글자' : LANG === 'ja' ? '四柱8文字' : LANG === 'zh' ? '四柱八字' : (T.labels.fourLabel || 'Four Pillars · 8 characters')) : (LANG === 'ko' ? '삼주 3기둥 6글자' : LANG === 'ja' ? '三柱6文字' : LANG === 'zh' ? '三柱六字' : (T.labels.threeLabel || 'Three Pillars · 6 characters')) })) + '</p>';
     html += '<div class="board-wrap" id="board-wrap">' + Dg.chartBoard(cp, T, LANG) + '</div>';
     html += '<ul class="pillar-legend">';
     cp.pillars.forEach(function (p) {
@@ -363,9 +374,12 @@
     r.related.forEach(function (x) {
       html += '<a class="rel-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="rel-card__tag">' + esc(T.domains[r.topDomain].icon + ' ' + T.domains[r.topDomain].short) + '</span><b>' + esc(x.title) + '</b><span class="rel-card__go">korenart.kr →</span></a>';
     });
-    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">korenart.kr/store →</span></a>';
-    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/guides/' + LANG + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📖 ' + esc(T.related.guidesName) + '</span><b>' + esc(T.related.guidesDesc) + '</b><span class="rel-card__go">guides →</span></a>';
-    html += '<a class="rel-card rel-card--play" href="https://korenart.kr/play/" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
+    var EU = (LANG === 'de' || LANG === 'fr' || LANG === 'es');
+    var SL = EU ? 'en' : LANG;  /* de/fr/es: bookstore & guides exist in en only for now — no 404 */
+    var PLAY_HOME = EU ? ('https://korenart.kr/play/' + LANG + '/') : 'https://korenart.kr/play/';
+    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + SL + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">korenart.kr/store →</span></a>';
+    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/guides/' + SL + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📖 ' + esc(T.related.guidesName) + '</span><b>' + esc(T.related.guidesDesc) + '</b><span class="rel-card__go">' + esc(T.related.guidesGo || 'guides →') + '</span></a>';
+    html += '<a class="rel-card rel-card--play" href="' + PLAY_HOME + '" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
     html += '</div>';
     html += '</section>';
     /* 5-2) 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (brain·benefit·tarot와 동일 장치) */
@@ -536,7 +550,8 @@
       else {
         h += '<ul class="avoid-list">';
         p.avoid.forEach(function (a) {
-          h += '<li class="avoid-it avoid-it--' + a.kind + '"><b>' + esc(a.dateStr) + ' (' + esc(a.weekday) + ') ' + esc(a.gz) + '일</b><span>' + esc(a.kind === 'clash' ? T.lucky.avoidWhyClash : T.lucky.avoidWhyWeak) + '</span></li>';
+          var avoidTail = (T.labels.avoidDaySuffix !== undefined) ? T.labels.avoidDaySuffix : '일';
+          h += '<li class="avoid-it avoid-it--' + a.kind + '"><b>' + esc(a.dateStr) + ' (' + esc(a.weekday) + ') ' + esc(a.gz) + esc(avoidTail) + '</b><span>' + esc(a.kind === 'clash' ? T.lucky.avoidWhyClash : T.lucky.avoidWhyWeak) + '</span></li>';
         });
         h += '</ul>';
       }
@@ -651,7 +666,7 @@
       box.addEventListener('click', function (ev) { if (ev.target === box || (ev.target && ev.target.getAttribute('data-close') === '1')) box.hidden = true; });
       doc.body.appendChild(box);
     }
-    box.innerHTML = '<div class="pc-toast__box"><span class="pc-toast__ico" aria-hidden="true">📱</span><p class="pc-toast__msg">' + esc(msg) + '</p><button type="button" class="btn btn--ghost pc-toast__ok" data-close="1">' + esc(T.ui.toastClose || 'OK') + '</button></div>';
+    box.innerHTML = '<div class="pc-toast__box"><span class="pc-toast__ico" aria-hidden="true">📱</span><p class="pc-toast__msg">' + esc(msg) + '</p><button type="button" class="btn btn--ghost pc-toast__ok" data-close="1">' + esc(uiGetOr('toastClose', 'OK')) + '</button></div>';
     box.hidden = false;
   }
   function initTelBranch() {
@@ -662,12 +677,17 @@
       if (!a) return;
       if (!isLikelyMobile()) {
         ev.preventDefault();
-        showToast(T.ui.telDesktopNotice || '모바일 기기에서 이용해 주세요.');
+        showToast(uiGetOr('telDesktopNotice', '모바일 기기에서 이용해 주세요.'));
       }
     });
   }
   function initChrome() {
     initTelBranch();
+    /* 2026-12-22 EU — "Werbefrei ab 2,99 €/Monat" footer link opens the shared subscription modal (sub-modal.ub2.js) */
+    var sob = doc.querySelector('[data-sub-open]');
+    if (sob) sob.addEventListener('click', function () {
+      try { if (window.KORENART_SUB_MODAL && window.KORENART_SUB_MODAL.open) window.KORENART_SUB_MODAL.open(); } catch (e) {}
+    });
     var tb = $('#themebtn');
     if (tb) tb.addEventListener('click', function () {
       var root = doc.documentElement;
@@ -683,7 +703,11 @@
     return String(path || '').split('.').reduce(function (o, k) { return (o && o[k] !== undefined) ? o[k] : undefined; }, t);
   }
   function applyStaticTexts() {
-    $$('[data-i18n]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v; });
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n'), v = keyOf(T, k);
+      if (typeof v !== 'string' && k.indexOf('ui.') === 0) v = keyOf(T, 'sections.' + k.slice(3));
+      if (typeof v === 'string') el.textContent = v;
+    });
     $$('[data-i18n-ph]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n-ph')); if (typeof v === 'string') el.setAttribute('placeholder', v); });
     $$('[data-i18n-aria]').forEach(function (el) { var v = keyOf(T, el.getAttribute('data-i18n-aria')); if (typeof v === 'string') el.setAttribute('aria-label', v); });
     if (T.meta) {
@@ -703,10 +727,44 @@
     }
   }
 
+  /* ---------- CJ 제휴 추천 박스 (de/fr/es 전용 — T.cj 가 있는 사전에서만 렌더) ---------- */
+  function renderCjOffers() {
+    var cj = T.cj;
+    if (!cj || !cj.items || !cj.items.length) return;
+    if (doc.getElementById('cj-offers')) return;
+    var isGk = /(^|\.)gameok\.net$/i.test(location.hostname || '');
+    var pid = isGk ? '101966187' : '101966186';
+    function urlOf(it) {
+      var u = (isGk && it.urlGameok) ? it.urlGameok : it.url;
+      return String(u || '').replace(/\{PID\}/g, pid);
+    }
+    var host = doc.createElement('section');
+    host.className = 'cj-box';
+    host.id = 'cj-offers';
+    host.setAttribute('data-cj', '1');
+    host.setAttribute('aria-label', cj.label || 'AD');
+    var h = '<span class="cj-label">' + esc(cj.label || '') + '</span>' +
+      '<h2 class="cj-title">' + esc(cj.title || '') + '</h2>' +
+      '<p class="cj-sub">' + esc(cj.sub || '') + '</p><div class="cj-grid">';
+    cj.items.forEach(function (it) {
+      h += '<a class="cj-card" href="' + esc(urlOf(it)) + '" target="_blank" rel="sponsored nofollow noopener" data-cj-id="' + esc(it.id || '') + '">' +
+        '<span class="cj-ico" aria-hidden="true">' + esc(it.icon || '✨') + '</span>' +
+        '<span class="cj-body"><b class="cj-name">' + esc(it.title || '') + '</b>' +
+        '<span class="cj-desc">' + esc(it.desc || '') + '</span>' +
+        '<span class="cj-cta">' + esc(it.cta || '') + '</span></span></a>';
+    });
+    h += '</div><p class="cj-note">' + esc(cj.note || '') + '</p>';
+    host.innerHTML = h;
+    var anchor = $('#ad-top');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+    else { var mainEl = doc.querySelector('main') || doc.body; mainEl.appendChild(host); }
+  }
+
   doc.addEventListener('DOMContentLoaded', function () {
     applyStaticTexts();
     initChrome();
     initForm();
+    renderCjOffers();
   });
 
   g.FortuneApp = { state: state, buildPayload: buildPayload, isLikelyMobile: isLikelyMobile, showToast: showToast, mountCounselorPanel: mountCounselorPanel, counselorCardHtml: counselorCardHtml, counselorPageSlice: counselorPageSlice };

@@ -292,7 +292,7 @@
     /* gameok.net 허브가 첫 화면이면: 책·웹툰/사주·운세 시작 선택 시 korenart.kr 해당 화면으로 */
     if (IS_GAMEOK && /^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(path)) {
       if (pref === 'store') { location.replace(KA + '/store/' + S4 + '/?app=1&start=store'); return; }
-      if (pref === 'fortune') { location.replace(GK + '/fortune/' + S4 + '/?app=1&start=fortune'); return; }
+      if (pref === 'fortune') { location.replace(GK + '/fortune/' + LANG + '/?app=1&start=fortune'); return; }
     }
   })();
 
@@ -309,7 +309,8 @@
      일반 웹 브라우저에서 gameok.net 은 기존처럼 gameok.net 경로를 그대로 쓴다. */
   function storeHome() { return IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/'); }
   function gamesHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/'); }
-  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + S4 + '/') : ('/fortune/' + S4 + '/')) : ('/play/fortune/' + S4 + '/'); }
+  /* 2026-12-22 EU — fortune/{de,fr,es}/ now exists → every language keeps its own fortune page */
+  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/'); }
   function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
 
   /* 2026-12-22 — 언어 전환 링크에는 ?lang=<t> 를 반드시 붙인다.
@@ -323,14 +324,14 @@
       var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m) {
         var tool = m[1];
-        base = (tool === 'fortune' && !main) ? ('/' + t + '/') : ('/' + tool + '/' + t + '/');
+        base = '/' + tool + '/' + t + '/';
       } else base = '/' + t + '/';
     } else if (IS_PLAY) {
       var p2 = path.replace(/^\/play(?=\/)/, '');
       var m2 = p2.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m2) {
         var tool2 = m2[1];
-        base = (tool2 === 'fortune' && !main) ? ('/play/' + t + '/') : ('/play/' + tool2 + '/' + t + '/');
+        base = '/play/' + tool2 + '/' + t + '/';
       } else base = '/play/' + t + '/';
     } else if (PAGE === 'member') {
       base = '/store/member/?lang=' + t;
