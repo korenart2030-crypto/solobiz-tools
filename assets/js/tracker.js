@@ -94,6 +94,14 @@
   var DEVICE = detectDevice();
   var SID = getSessionId();
   var BASE = { session_id: SID, lang: LANG, path: path, book_slug: SLUG, device: DEVICE };
+  /* 내부·테스트 접속 하드 제외 플래그 (2026-12-23) — 서버 /api/track 이 이 이벤트를 저장하지 않는다(드롭) */
+  var QA_EXCLUDE = false;
+  try {
+    if (navigator.webdriver === true) QA_EXCLUDE = true;
+    if (/(?:^|[?&])qa=1(?:&|#|$)/i.test(location.search || "")) QA_EXCLUDE = true;
+    if (localStorage.getItem("kp_qa_exclude") === "1") QA_EXCLUDE = true;
+  } catch (e) {}
+  if (QA_EXCLUDE) { BASE.qa = 1; if (navigator.webdriver === true) BASE.webdriver = true; }
   var IS_READER = /^\/read\/[a-z0-9-]+\/(?:index\.html)?$/.test(path);
 
   /* ---------- 전송 ---------- */

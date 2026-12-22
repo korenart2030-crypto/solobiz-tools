@@ -327,6 +327,32 @@ table.src-tbl a:hover{text-decoration:underline}
 .hd-err{font-size:11.5px;font-weight:800;color:var(--bad);flex:1 1 100%;margin:0}
 @media (max-width:560px){.hd-btn{flex:1 1 100%}.hd-meta{flex:1 1 100%;white-space:normal}}
 
+/* ══ 2026-12-23 추가: 🚫 내부·테스트 접속 제외 (실수요만 집계 · 하드 제외 · 토글 없음) ══ */
+.xip-card{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#FFF7ED,#FDF3E3);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 12px;min-width:0}
+.xip-ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--orange);color:#FFF8E7;display:flex;align-items:center;justify-content:center;font-size:19px}
+.xip-body{flex:1 1 260px;min-width:0}
+.xip-title{font-size:14px;font-weight:900;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xip-title small{font-size:11px;font-weight:800;color:#9A3412;background:#FFEDD5;border:1px solid #FDBA74;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.xip-sub{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.5;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.xip-now{font-size:12px;font-weight:800;color:var(--ink2);margin-top:4px}
+.xip-now b{color:var(--navy);font-family:ui-monospace,Menlo,Consolas,monospace}
+.xip-state-ok{color:var(--ok);font-weight:900}
+.xip-state-no{color:var(--muted);font-weight:800}
+.xip-btn{flex:0 0 auto;border:none;border-radius:11px;background:var(--navy);color:#FFF8E7;font-weight:900;font-size:13px;padding:11px 15px;cursor:pointer;white-space:nowrap;font-family:inherit;min-height:44px}
+.xip-btn:hover{background:var(--navy2)}
+.xip-btn:disabled{opacity:.45;cursor:not-allowed}
+.xip-list{flex:1 1 100%;margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.xip-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FFFDF7;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px}
+.xip-ip{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;color:var(--navy)}
+.xip-note{color:var(--ink2);font-weight:700}
+.xip-date{color:var(--muted);font-weight:700;margin-left:auto}
+.xip-del{border:1px solid #FCA5A5;background:#FEF2F2;color:#991B1B;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit}
+.xip-del:disabled{opacity:.5;cursor:wait}
+.xip-empty{font-size:12px;color:var(--muted);font-weight:700}
+.xip-since{flex:1 1 100%;font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 0 0;line-height:1.5;word-break:keep-all}
+.xip-err{font-size:11.5px;font-weight:800;color:var(--bad);flex:1 1 100%;margin:0}
+@media (max-width:560px){.xip-btn{flex:1 1 100%}.xip-date{margin-left:0;flex:1 1 100%}}
+
 /* ══ 2026-12-22 추가: 🔗 사이트별 링크 디렉토리 ══ */
 .lk-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .lk-search{flex:1 1 240px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;background:#FDFCF8;color:var(--ink);outline:none}
@@ -434,6 +460,20 @@ table.src-tbl a:hover{text-decoration:underline}
       <div class="hd-meta" id="handoffUpdated">갱신 시각 확인 중…</div>
       <button type="button" class="hd-btn" id="handoffBtn" disabled>📄 최신 마스터 개발서 다운로드 (.md)</button>
       <p class="hd-err" id="handoffErr" role="alert" hidden></p>
+    </section>
+
+    <!-- 🚫 내부·테스트 접속 제외 (하드 제외 · 토글 없음) -->
+    <section class="xip-card" id="excludeCard" aria-label="내부·테스트 접속 제외">
+      <div class="xip-ico" aria-hidden="true">🚫</div>
+      <div class="xip-body">
+        <div class="xip-title">내부·테스트 접속 제외 (실수요만 집계) <small>하드 제외 · 토글 없음</small></div>
+        <div class="xip-sub">관리자 본인 접속과 자동 QA 브라우저 접속은 통계(analytics_events)에 <b>아예 저장되지 않습니다</b>. HeadlessChrome · <code>?qa=1</code> · <code>localStorage.kp_qa_exclude=1</code> · <code>X-KP-QA: 1</code> · <code>navigator.webdriver</code> 는 자동 제외.</div>
+        <div class="xip-now">내 현재 접속 IP: <b id="xipMyIp">확인 중…</b> <span id="xipMyState"></span></div>
+      </div>
+      <button type="button" class="xip-btn" id="xipAddBtn" disabled>🚫 내 현재 접속 IP 제외 추가</button>
+      <ul class="xip-list" id="xipList" aria-live="polite"></ul>
+      <div class="xip-since">※ 2026-12-23 이전 관리자·테스트 세션은 IP가 남지 않아 구분할 수 없습니다(기존 수치 예: 64명에 그대로 포함). <b>2026-12-23부터는 실수요만 집계</b>됩니다.</div>
+      <p class="xip-err" id="xipErr" role="alert" hidden></p>
     </section>
 
     <!-- 메인 요약 (첫 화면) -->
@@ -652,6 +692,7 @@ table.src-tbl a:hover{text-decoration:underline}
     renderSources();     /* 로그인 후에만 수익원·정산 총괄표를 렌더링 */
     renderLinkDir();     /* 로그인 후 사이트별 링크 갱신 */
     loadHandoffMeta();   /* 📄 마스터 개발서 갱신 시각·버튼 상태 */
+    loadExcludedIps();   /* 🚫 내부·테스트 접속 제외 IP 목록·내 IP */
   }
   function logoutLocal(msg) {
     state.token = ""; state.email = "";
@@ -787,6 +828,65 @@ table.src-tbl a:hover{text-decoration:underline}
   (function () {
     var hb = $("handoffBtn");
     if (hb) hb.addEventListener("click", downloadHandoffDoc);
+  })();
+
+  /* ── 🚫 내부·테스트 접속 제외 (D1 admin_excluded_ips · admin 세션 인증 · 하드 제외 · 토글 없음) ── */
+  var xipItems = [], xipMyIp = "";
+  function setXipErr(msg) {
+    var el = $("xipErr");
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+  function renderExcludedIps(j) {
+    var box = $("xipList"); if (!box) return;
+    j = j || {};
+    xipItems = j.items || [];
+    xipMyIp = j.my_ip || xipMyIp || "";
+    var excluded = false;
+    for (var i = 0; i < xipItems.length; i++) { if (xipItems[i].ip === xipMyIp) { excluded = true; break; } }
+    var my = $("xipMyIp"); if (my) my.textContent = xipMyIp || "확인 불가";
+    var st = $("xipMyState");
+    if (st) st.innerHTML = excluded ? '<span class="xip-state-ok">✓ 제외됨</span>' : '<span class="xip-state-no">제외 안 됨</span>';
+    var btn = $("xipAddBtn");
+    if (btn) { btn.disabled = !xipMyIp || excluded; btn.textContent = excluded ? "✓ 이 IP는 제외됨" : "🚫 내 현재 접속 IP 제외 추가"; }
+    if (!xipItems.length) { box.innerHTML = '<li class="xip-empty">제외된 IP가 아직 없습니다. 위 버튼 한 번으로 현재 접속 IP를 제외하세요.</li>'; return; }
+    box.innerHTML = xipItems.map(function (it) {
+      return '<li class="xip-item"><span class="xip-ip">' + esc(it.ip) + '</span><span class="xip-note">' + esc(it.note || "") + '</span><span class="xip-date">' + esc(fmtKstFromIso(it.created_at)) + '</span><button type="button" class="xip-del" data-ip="' + esc(it.ip) + '">삭제</button></li>';
+    }).join("");
+  }
+  function loadExcludedIps() {
+    if (!$("excludeCard")) return Promise.resolve();
+    setXipErr("");
+    return api("/api/admin/excluded-ips").then(function (j) {
+      renderExcludedIps(j);
+    }).catch(function (e) {
+      if (e && e.status === 401) return;
+      var my = $("xipMyIp"); if (my) my.textContent = "확인 실패";
+      setXipErr("제외 IP 목록을 불러오지 못했습니다: " + (e && e.message ? e.message : e));
+    });
+  }
+  (function () {
+    var ab = $("xipAddBtn");
+    if (ab) ab.addEventListener("click", function () {
+      if (!state.token) { showLogin("다시 로그인해 주세요."); return; }
+      ab.disabled = true; setXipErr("");
+      api("/api/admin/excluded-ips", { method: "POST", body: { note: "관리자 현재 접속 IP" } })
+        .then(function (j) { renderExcludedIps(j); })
+        .catch(function (e) { setXipErr("제외 IP 추가 실패: " + (e && e.message ? e.message : e)); })
+        .then(function () { ab.disabled = false; });
+    });
+    var lb = $("xipList");
+    if (lb) lb.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest(".xip-del") : null;
+      if (!b) return;
+      var ip = b.getAttribute("data-ip") || "";
+      if (!ip) return;
+      b.disabled = true; setXipErr("");
+      api("/api/admin/excluded-ips?ip=" + encodeURIComponent(ip), { method: "DELETE" })
+        .then(function (j) { renderExcludedIps(j); })
+        .catch(function (e) { setXipErr("제외 IP 삭제 실패: " + (e && e.message ? e.message : e)); if (b) b.disabled = false; });
+    });
   })();
 
   /* ── 공통 조각 ── */
