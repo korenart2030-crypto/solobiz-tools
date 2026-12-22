@@ -782,9 +782,97 @@
     $$('a[data-mpf-lang-btn="zh"], .langbar__btn[hreflang="zh-Hant"]').forEach(function (a) { if (a.textContent !== m.zh) a.textContent = m.zh; });
   }
 
+
+  /* ---------- 2026-12-23 #13 — 12별자리(Sun sign) 칩: 탭하면 Sun 특성 미리보기 모달 → 출생정보 입력으로 유도 ---------- */
+  var ZS_UI = {
+    en: { title: '12 Zodiac Signs — tap yours for a free preview', sub: 'A 10-second look at your Sun sign. Want the full Big 3 (Sun · Moon · Rising) and your 2026–2027 outlook? Enter your birth date below.',
+      sunLabel: '{name} Sun', dots: 'Mar 21 – Apr 19|Apr 20 – May 20|May 21 – Jun 20|Jun 21 – Jul 22|Jul 23 – Aug 22|Aug 23 – Sep 22|Sep 23 – Oct 22|Oct 23 – Nov 21|Nov 22 – Dec 21|Dec 22 – Jan 19|Jan 20 – Feb 18|Feb 19 – Mar 20',
+      cta: 'Get my full Big 3 chart →', close: 'Close', hint: 'Tap below to pick your birth date — free, no sign-up.', aria: '12 zodiac signs' },
+    de: { title: 'Die 12 Sternzeichen — tippe auf deins für eine Gratis-Vorschau', sub: 'Ein 10-Sekunden-Blick auf dein Sonnenzeichen. Lust auf die vollen Big 3 (Sonne · Mond · Aszendent) und deinen Ausblick 2026–2027? Gib unten dein Geburtsdatum ein.',
+      sunLabel: '{name}-Sonne', dots: '21.3. – 19.4.|20.4. – 20.5.|21.5. – 20.6.|21.6. – 22.7.|23.7. – 22.8.|23.8. – 22.9.|23.9. – 22.10.|23.10. – 21.11.|22.11. – 21.12.|22.12. – 19.1.|20.1. – 18.2.|19.2. – 20.3.',
+      cta: 'Meine vollen Big 3 berechnen →', close: 'Schließen', hint: 'Tippe unten auf dein Geburtsdatum — kostenlos, ohne Anmeldung.', aria: '12 Sternzeichen' },
+    fr: { title: 'Les 12 signes du zodiaque — touchez le vôtre pour un aperçu gratuit', sub: 'Un aperçu en 10 secondes de votre signe solaire. Envie des trois piliers complets (Soleil · Lune · Ascendant) et de votre perspective 2026–2027 ? Saisissez votre date de naissance ci-dessous.',
+      sunLabel: 'Soleil en {name}', dots: '21 mars – 19 avr.|20 avr. – 20 mai|21 mai – 20 juin|21 juin – 22 juil.|23 juil. – 22 août|23 août – 22 sept.|23 sept. – 22 oct.|23 oct. – 21 nov.|22 nov. – 21 déc.|22 déc. – 19 janv.|20 janv. – 18 févr.|19 févr. – 20 mars',
+      cta: 'Obtenir mon thème complet →', close: 'Fermer', hint: 'Touchez ci-dessous pour choisir votre date de naissance — gratuit, sans inscription.', aria: '12 signes du zodiaque' },
+    es: { title: 'Los 12 signos del zodiaco — toca el tuyo para una vista gratuita', sub: 'Un vistazo de 10 segundos a tu signo solar. ¿Quieres tus Big 3 completos (Sol · Luna · Ascendente) y tu panorama 2026–2027? Introduce tu fecha de nacimiento abajo.',
+      sunLabel: 'Sol en {name}', dots: '21 mar – 19 abr|20 abr – 20 may|21 may – 20 jun|21 jun – 22 jul|23 jul – 22 ago|23 ago – 22 sep|23 sep – 22 oct|23 oct – 21 nov|22 nov – 21 dic|22 dic – 19 ene|20 ene – 18 feb|19 feb – 20 mar',
+      cta: 'Ver mi carta completa →', close: 'Cerrar', hint: 'Toca abajo para elegir tu fecha de nacimiento — gratis, sin registro.', aria: '12 signos del zodiaco' }
+  };
+  function zsUi() { return ZS_UI[LANG] || ZS_UI.en; }
+  var zsLastFocus = null;
+  function closeZsignModal() {
+    var ov = doc.getElementById('zs-modal');
+    if (!ov) return;
+    try { ov.parentNode.removeChild(ov); } catch (e) {}
+    try { if (zsLastFocus && zsLastFocus.focus) zsLastFocus.focus(); } catch (e2) {}
+    zsLastFocus = null;
+  }
+  function openZsignModal(idx) {
+    var C2 = g.WESTERN_CONTENT && g.WESTERN_CONTENT[LANG];
+    if (!C2 || !C2.signs || !C2.signs[idx]) return;
+    var sg = C2.signs[idx], Z = zsUi();
+    var dots = String(Z.dots || '').split('|');
+    closeZsignModal();
+    zsLastFocus = doc.activeElement;
+    var ov = el('div', 'zs-ov'); ov.id = 'zs-modal'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'zs-title');
+    var box = el('div', 'zs-box');
+    var x = el('button', 'zs-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', Z.close);
+    x.addEventListener('click', closeZsignModal);
+    var sym = el('div', 'zs-sym', sg.symbol); sym.setAttribute('aria-hidden', 'true');
+    var h = el('h3', 'zs-name', sg.name); h.id = 'zs-title';
+    var dr = el('div', 'zs-date', dots[idx] || '');
+    var kws = el('div', 'zs-kws');
+    (sg.keywords || []).forEach(function (k) { kws.appendChild(el('span', 'zs-kw', cap(k))); });
+    var sunH = el('div', 'zs-sunh', String(Z.sunLabel).replace('{name}', sg.name));
+    var sunP = el('p', 'zs-sun', sg.sun);
+    var cta = el('button', 'zs-cta', Z.cta); cta.type = 'button';
+    cta.addEventListener('click', function () {
+      closeZsignModal();
+      try {
+        var card = doc.getElementById('form-card');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var y = doc.getElementById('birth-year'); if (y && y.focus) setTimeout(function () { try { y.focus({ preventScroll: true }); } catch (e) {} }, 350);
+      } catch (e) {}
+    });
+    var hint = el('p', 'zs-hint', Z.hint);
+    [x, sym, h, dr, kws, sunH, sunP, cta, hint].forEach(function (n) { box.appendChild(n); });
+    ov.appendChild(box);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) closeZsignModal(); });
+    doc.body.appendChild(ov);
+    try { cta.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function renderZodiacShelf() {
+    try {
+      var C2 = g.WESTERN_CONTENT && g.WESTERN_CONTENT[LANG];
+      if (!C2 || !C2.signs || !C2.signs.length) return;
+      if (doc.getElementById('zsign-card')) return;
+      var Z = zsUi();
+      var sec = el('section', 'card zsign-card'); sec.id = 'zsign-card';
+      sec.setAttribute('aria-label', Z.aria);
+      var ttl = el('h2', 'zsign-title', Z.title);
+      var sub = el('p', 'zsign-sub', Z.sub);
+      var grid = el('div', 'zsign-grid'); grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', Z.aria);
+      C2.signs.forEach(function (sg, i) {
+        var b = el('button', 'zsign-chip'); b.type = 'button';
+        b.setAttribute('data-zsign', String(i));
+        b.setAttribute('aria-label', sg.name + ' — ' + (String(Z.sunLabel).replace('{name}', sg.name)));
+        b.appendChild(el('span', 'zsign-sym', sg.symbol));
+        b.appendChild(el('span', 'zsign-nm', sg.name));
+        b.addEventListener('click', function () { openZsignModal(i); });
+        grid.appendChild(b);
+      });
+      sec.appendChild(ttl); sec.appendChild(sub); sec.appendChild(grid);
+      var anchor = doc.getElementById('form-card');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
+      else { var mainEl = doc.querySelector('main') || doc.body; mainEl.insertBefore(sec, mainEl.firstChild); }
+    } catch (e) {}
+  }
+  doc.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && doc.getElementById('zs-modal')) closeZsignModal(); });
+
   doc.addEventListener('DOMContentLoaded', function () {
     initForm();
     initChrome();
+    renderZodiacShelf();
     renderCjOffers();
     renderAds();
     sanitizeLangLinks();

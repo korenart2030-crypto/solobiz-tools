@@ -616,7 +616,7 @@
       return KP.h('div', { class: 'ticketbox', 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-stage': String(grant.stage) }, [
         KP.h('b', { class: 'ticketbox__title', text: title }),
         KP.h('span', { class: 'ticketbox__total', 'data-ticket-total': '1', text: '🎫 ' + KP.t('tkGrantTotal', { n: total() }) }),
-        KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-ticket-cta': '1',
+        KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), rel: 'noopener', 'data-ticket-cta': '1',
           onclick: function () { try { if (KP.track) KP.track('ticket_cta_click', { game_id: grant.gameId, stage: grant.stage + 1 }); } catch (e) {} } }, KP.t('tkGrantCta')),
         KP.h('small', { class: 'ticketbox__note', text: KP.t('tkGrantNote') }),
         pwaBlock(grant.gameId)
@@ -1610,8 +1610,8 @@
     var top = KP.h('div', { class: 'gd-top' });
     var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.showHub(); } }, KP.u('lobby'));
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
-    var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
-    var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, target: '_blank', rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
+    var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
+    var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
     top.appendChild(back); top.appendChild(title);
     if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 2026-12-23 UX 감사 — de·fr·es 도 현지 스토어 링크 노출 */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
@@ -2123,7 +2123,7 @@
       KP.h('p', { text: book.desc }),
       KP.h('div', { class: 'bookcta__btns' }, [
         KP.h('a', { class: 'btn btn--book', href: book.url, target: '_blank', rel: 'noopener', 'data-book-key': book.key || 'book', onclick: function () { KP.track('book_click', { book_id: book.key || 'book', from: opts.from || 'result' }); } }, KP.t('bookOpen')),
-        KP.h('a', { class: 'btn btn--ghost', href: memberUrl, target: '_blank', rel: 'noopener', 'data-book-key': (book.key || 'book') + '_ticket', onclick: function () { KP.track('book_click', { book_id: (book.key || 'book') + '_ticket', from: opts.from || 'result' }); } }, KP.t('bookTicket'))
+        KP.h('a', { class: 'btn btn--ghost', href: memberUrl, rel: 'noopener', 'data-book-key': (book.key || 'book') + '_ticket', onclick: function () { KP.track('book_click', { book_id: (book.key || 'book') + '_ticket', from: opts.from || 'result' }); } }, KP.t('bookTicket'))
       ])
     ]);
   };
@@ -2155,7 +2155,7 @@
     if (APP_MODE) return null;   /* 앱 모드(?app=store): 외부 스토어 CTA 숨김 */
     var g = guideBook(gameId); if (!g) return null;
     return KP.h('a', {
-      class: 'gd-guidebook' + (cls ? ' ' + cls : ''), href: g.url, target: '_blank', rel: 'noopener',
+      class: 'gd-guidebook' + (cls ? ' ' + cls : ''), href: g.url, rel: 'noopener',
       'data-guide-book': gameId,
       onclick: function () { try { KP.track('guide_book_click', { game_id: gameId }); } catch (e) {} }
     }, g.label);
@@ -2313,7 +2313,7 @@
       ]));
       var learnEl;
       if (g) {
-        learnEl = KP.h('a', { class: 'recbar__learn', href: g.url, target: '_blank', rel: 'noopener', 'data-rec-learn': id, 'data-guide-live': '1',
+        learnEl = KP.h('a', { class: 'recbar__learn', href: g.url, rel: 'noopener', 'data-rec-learn': id, 'data-guide-live': '1',
           onclick: function () { favAdd(id); try { KP.track('guide_book_click', { game_id: id }); } catch (e) {} } }, L.recLearn);
       } else {
         learnEl = KP.h('button', { class: 'recbar__learn', type: 'button', 'data-rec-learn': id,
@@ -2394,7 +2394,7 @@
     var L = uxf();
     var g = (!APP_MODE && GUIDE_BOOKS[gameId]) ? GUIDE_BOOKS[gameId] : null;
     if (g) {
-      return KP.h('a', { class: 'gd-learneasy', 'data-learn-easy': gameId, 'data-guide-live': '1', href: g.url, target: '_blank', rel: 'noopener',
+      return KP.h('a', { class: 'gd-learneasy', 'data-learn-easy': gameId, 'data-guide-live': '1', href: g.url, rel: 'noopener',
         onclick: function () { favAdd(gameId); try { KP.track('guide_book_click', { game_id: gameId }); } catch (e) {} } }, '📖 ' + L.learnEasy);
     }
     return KP.h('button', { class: 'gd-learneasy', type: 'button', 'data-learn-easy': gameId,

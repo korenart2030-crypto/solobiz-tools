@@ -435,7 +435,7 @@
       try { msgEl.setAttribute('id', 'kp-nyx-msg'); } catch (eI) {}
       row.appendChild(msgEl);
       if (retBtn) row.appendChild(retBtn);
-      row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-nyang-books': '1', onclick: function () { markNeedCharge(); } }, KP.t('allInBooks')));
+      row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), rel: 'noopener', 'data-nyang-books': '1', onclick: function () { markNeedCharge(); } }, KP.t('allInBooks')));
       box.appendChild(row);
       /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
       try { box.appendChild(funnelCard()); } catch (eF) {}

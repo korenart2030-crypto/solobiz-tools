@@ -146,28 +146,48 @@
   /* 2026-12-23 UX 감사 ①-4 — /store/{de,fr,es}/ 도 각자 있으므로 de·fr·es 를 en 으로 떨어뜨리지 않는다 (책 탭·브랜드·회원 링크·앱 시작 모두 현지 언어 유지) */
   var S4 = LANG;
 
-  /* ---------- 페이지 종류 / 활성 탭 ---------- */
-  var PAGE = 'store';
-  var ACTIVE = 'books';
-  (function () {
-    var p = path.replace(/^\/play(?=\/)/, '');
-    if (IS_GAMEOK || IS_PLAY) {
+  /* ---------- 페이지 종류 / 활성 탭 (2026-12-23 — pageshow·bfcache 복귀·popstate 때마다 location.pathname 기준으로 다시 계산) ---------- */
+  function computePageInfo() {
+    var pathNow = String(location.pathname || '/');
+    var isPlayNow = /^\/play(\/|$)/.test(pathNow);
+    var page = 'store', active = 'books';
+    if (IS_GAMEOK || isPlayNow) {
+      var p = pathNow.replace(/^\/play(?=\/)/, '');
       if (/^\/(fortune|tarot|brain|benefit)(\/|$)/.test(p)) {
-        PAGE = p.split('/')[1]; ACTIVE = 'fortune';
+        page = p.split('/')[1]; active = 'fortune';
       } else {
-        PAGE = 'hub'; ACTIVE = 'games';
+        page = 'hub'; active = 'games';
       }
     } else {
-      if (/^\/store\/p\//.test(path)) PAGE = 'pdp';
-      else if (/^\/store\/member/.test(path)) PAGE = 'member';
-      else if (/^\/store\/guides/.test(path)) PAGE = 'guide';
-      else if (/^\/store\/free/.test(path)) PAGE = 'free';
-      else if (/^\/store\/samples/.test(path)) PAGE = 'samples';
-      else if (/^\/store\//.test(path)) PAGE = 'store';
-      else PAGE = 'store';
-      ACTIVE = 'books';
+      if (/^\/store\/p\//.test(pathNow)) page = 'pdp';
+      else if (/^\/store\/member/.test(pathNow)) page = 'member';
+      else if (/^\/store\/guides/.test(pathNow)) page = 'guide';
+      else if (/^\/store\/free/.test(pathNow)) page = 'free';
+      else if (/^\/store\/samples/.test(pathNow)) page = 'samples';
+      else if (/^\/store\//.test(pathNow)) page = 'store';
+      else page = 'store';
+      active = 'books';
     }
-  })();
+    return { page: page, active: active };
+  }
+  var PAGE_INFO = computePageInfo();
+  var PAGE = PAGE_INFO.page;
+  var ACTIVE = PAGE_INFO.active;
+  /* location.pathname 으로 3탭 활성 빨간불을 다시 맞춘다 — pageshow(bfcache 포함)·popstate에서 호출 */
+  function syncActiveTabs() {
+    var inf = computePageInfo();
+    PAGE = inf.page; ACTIVE = inf.active;
+    try { document.documentElement.setAttribute('data-mpf-page', PAGE); } catch (e) {}
+    var root = document.getElementById('mpf');
+    if (root) { try { root.setAttribute('data-mpf-page', PAGE); } catch (e) {} }
+    var tabs = document.querySelectorAll('#mpf-tabs .kptab[data-kptab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-kptab') === ACTIVE;
+      if (on) tabs[i].classList.add('kptab--on'); else tabs[i].classList.remove('kptab--on');
+      if (on) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current');
+    }
+    try { if (window.KORENART_MASTER_FRAME) { window.KORENART_MASTER_FRAME.active = ACTIVE; window.KORENART_MASTER_FRAME.page = PAGE; } } catch (e) {}
+  }
 
   function isStandalone() {
     try {
@@ -217,6 +237,31 @@
     } catch (e) {}
     return false;
   }
+  /* 2026-12-23 #5 — 설치 앱(PWA)에서 자사(korenart.kr · gameok.net) 링크가 target="_blank" 로 새 창(앱 탭)을
+     쌓아 '종료'를 눌러도 아래 창이 또 보이던 문제. 내부 링크는 항상 같은 창에서 이동한다(외부 제휴·결제·SNS만 _blank 유지). */
+  function internalHrefOf(a) {
+    try {
+      var raw = (a && a.getAttribute && (a.getAttribute('href') || '')) || '';
+      if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|sms:|javascript:|intent:)/i.test(raw)) return '';
+      var u = new URL(raw, location.href);
+      if (!/^https?:$/i.test(u.protocol)) return '';
+      var h = String(u.hostname || '').toLowerCase();
+      if (/(^|\.)korenart\.kr$/.test(h) || /(^|\.)gameok\.net$/.test(h)) return u.href;
+    } catch (e) {}
+    return '';
+  }
+  function stripInternalBlankTargets(root) {
+    try {
+      var scope = root && root.querySelectorAll ? root : document;
+      var els = scope.querySelectorAll('a[href][target]');
+      for (var i = 0; i < els.length; i++) {
+        var a = els[i];
+        var tgt = String(a.getAttribute('target') || '').toLowerCase();
+        if (tgt !== '_blank') continue;
+        if (internalHrefOf(a)) a.removeAttribute('target');
+      }
+    } catch (e) {}
+  }
   var BLANK_SEL = 'a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]';
   function ensureBlankRel(a) {
     try {
@@ -233,6 +278,7 @@
       var scope = root && root.querySelectorAll ? root : document;
       var els = scope.querySelectorAll(BLANK_SEL);
       for (var i = 0; i < els.length; i++) ensureBlankRel(els[i]);
+      stripInternalBlankTargets(scope);
     } catch (e) {}
   }
   var kpExtOpening = 0;   /* 2026-12-22 P0 재진입 가드 */
@@ -243,6 +289,12 @@
       var a = (t && t.closest) ? t.closest('a[href]') : null;
       if (!a) return;
       if (a.matches && a.matches(BLANK_SEL)) ensureBlankRel(a);
+      /* 내부 링크에 남은 target=_blank 는 같은 창에서 이동시킨다 */
+      if (String(a.getAttribute('target') || '').toLowerCase() === '_blank' && internalHrefOf(a)) {
+        a.removeAttribute('target');
+        var iu = internalHrefOf(a);
+        if (iu) { ev.preventDefault(); location.assign(iu); return; }
+      }
       var ext = isExternalHttpHref(a);
       if (!ext) return;
       if (!inStandaloneOrAppMode()) return;   /* 일반 브라우저 탭에서는 기본 동작(새 탭) 유지 */
@@ -786,12 +838,14 @@
 
       var host = document.body || document.documentElement;
       host.insertBefore(root, host.firstChild);
+      try { syncActiveTabs(); } catch (e) {}
       renderUtil();
 
       /* 로그인 상태·열람권 갱신 */
       document.addEventListener('km:member', function () { refresh(); });
       window.addEventListener('storage', function (ev) { if (ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1' || ev.key === 'korenart_pickle_bonus_v1' || ev.key === 'knplay_tickets_v1' || ev.key === 'ktl_share_day_v1') refresh(); });
-      window.addEventListener('pageshow', function () { refresh(); });
+      window.addEventListener('pageshow', function () { try { syncActiveTabs(); } catch (e) {} refresh(); });
+      window.addEventListener('popstate', function () { try { syncActiveTabs(); } catch (e) {} });
       setInterval(refresh, 2500);
 
       /* 2026-12-22 — korenart.kr(및 /play/ 미러)에서는 scope "/" 루트 서비스워커를 항상 등록해

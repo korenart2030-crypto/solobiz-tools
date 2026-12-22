@@ -1102,7 +1102,7 @@ table.src-tbl a:hover{text-decoration:underline}
         var ok = /^https?:\/\//i.test(u.url || "");
         var title = ok ? u.url : "직접 유입 · 레퍼러 없음 (주소창 입력 · 북마크 · 앱 내 이동)";
         html += '<div class="ref-link">' +
-          (ok ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + "</a>" : '<span class="no-url">' + esc(title) + "</span>") +
+          (ok ? '<a href="' + esc(u.url) + '" rel="noopener noreferrer">' + esc(title) + "</a>" : '<span class="no-url">' + esc(title) + "</span>") +
           '<span class="ref-meta">조회 ' + fmtNum(u.pv) + " · 세션 " + fmtNum(u.sessions) + " · 클릭 " + fmtNum(u.clicks) + " · 평균 체류 " + fmtDur(u.avg_stay_sec) + "</span></div>";
       });
       html += "</div></td></tr>";
@@ -1191,7 +1191,7 @@ table.src-tbl a:hover{text-decoration:underline}
       html += '<div class="ch-card yt">' +
         '<div class="ch-flag">' + ri.flag + " " + esc(ri.name) + "</div>" +
         '<div class="ch-name">' + esc(c.label || ("YouTube " + (c.region || ""))) + "</div>" +
-        '<a class="ch-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
+        '<a class="ch-link" href="' + esc(c.url) + '" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
         '<div class="ch-stats">' + chStat(fmtNum(c.total_views), "총 조회수") + chStat(fmtNum(c.subscribers), "구독자") + chStat(fmtNum(c.content_count), "영상") + "</div>" +
         '<div class="ch-note">' + esc(c.metric_note || "") + "</div>" +
         '<div class="ch-date">집계일 ' + esc(c.snapshot_date || "") + "</div></div>";
@@ -1203,7 +1203,7 @@ table.src-tbl a:hover{text-decoration:underline}
       var hasViews = c.platform === "youtube" || ["littly", "note", "gumroad", "payhip"].indexOf(c.platform) >= 0;
       html += '<div class="ch-card">' +
         '<div class="ch-name">' + esc(c.label || c.platform) + "</div>" +
-        '<a class="ch-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
+        '<a class="ch-link" href="' + esc(c.url) + '" rel="noopener noreferrer">' + esc(c.handle || c.url) + " ↗</a>" +
         '<div class="ch-stats">' + chStat(c.total_views ? fmtNum(c.total_views) : "—", "조회·방문") + chStat(c.subscribers ? fmtNum(c.subscribers) : "—", "구독·팔로워") + chStat(c.content_count ? fmtNum(c.content_count) : "—", "콘텐츠") + "</div>" +
         '<div class="ch-note">' + esc(c.metric_note || "") + "</div>" +
         '<div class="ch-date">집계일 ' + esc(c.snapshot_date || "") + "</div></div>";
@@ -1400,7 +1400,7 @@ table.src-tbl a:hover{text-decoration:underline}
       if (r.auto.indexOf("auto") >= 0) tags += '<span class="src-tag tag-auto">자동 입금</span>';
       if (r.auto.indexOf("manual") >= 0) tags += '<span class="src-tag tag-manual">수동 출금</span>';
       tags += r.pp ? '<span class="src-tag tag-pp">PayPal 경유</span>' : '<span class="src-tag tag-na">PayPal 아님</span>';
-      var url = /^https:\/\//.test(r.url) ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url.replace(/^https:\/\//, "")) + ' ↗</a>' : esc(r.url);
+      var url = /^https:\/\//.test(r.url) ? '<a href="' + esc(r.url) + '" rel="noopener noreferrer">' + esc(r.url.replace(/^https:\/\//, "")) + ' ↗</a>' : esc(r.url);
       html += '<tr>' +
         '<td class="nm">' + esc(r.n) + '<small>' + esc(r.s) + '</small></td>' +
         '<td>' + url + '</td>' +
@@ -1438,7 +1438,7 @@ table.src-tbl a:hover{text-decoration:underline}
       '<div class="lk-head"><div class="lk-name">' + esc(it.n) + '</div><span class="lk-badge ' + esc(it.t) + '">' + esc(it.s) + '</span></div>' +
       '<div class="lk-meta"><span class="lk-flag">' + esc(it.m) + '</span></div>' +
       '<div class="lk-urlrow">' +
-        '<a class="lk-url" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" title="새 탭에서 열기">' + esc(shown) + ' ↗</a>' +
+        '<a class="lk-url" href="' + esc(it.u) + '" rel="noopener noreferrer" title="새 탭에서 열기">' + esc(shown) + ' ↗</a>' +
         '<button type="button" class="lk-copy" data-url="' + esc(it.u) + '" aria-label="주소 복사">📋 복사</button>' +
       '</div>' +
       (it.d ? '<div class="lk-note">' + esc(it.d) + '</div>' : '') +

@@ -216,12 +216,12 @@ function render(d){
   });
   if(!(d.titles&&d.titles.length)){ return; }
   const f=document.createElement("div"); f.className="group";
-  f.innerHTML=`<p class="hint">${lang==="ko"?"전체 폴더로 보기":lang==="ja"?"フォルダで見る":lang==="zh"?"打开文件夹":"Open the folder"} — <a href="${d.folder}" target="_blank" rel="noopener">Google Drive</a></p>`;
+  f.innerHTML=`<p class="hint">${lang==="ko"?"전체 폴더로 보기":lang==="ja"?"フォルダで見る":lang==="zh"?"打开文件夹":"Open the folder"} — <a href="${d.folder}" rel="noopener">Google Drive</a></p>`;
   wrap.appendChild(f);
 }
 paint();
 </script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
-<script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261223tl1" defer></script>
+<script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261223uxh1" defer></script>
 </body>
 </html>

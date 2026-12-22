@@ -270,9 +270,14 @@
       var lb = PLAT_TABS[lg] || PLAT_TABS.ko;
       var s4 = startLang4(lg);
       var nav = el('nav', { class: 'kptabs', 'data-kp-tabs': '1', 'aria-label': 'KORENART PRESS · GAMEOK' });
-      var a1 = el('a', { class: 'kptab kptab--on', 'data-kptab': 'books', 'aria-current': 'page', href: '/store/' + s4 + '/' }, lb[0]);
-      var a2 = el('a', { class: 'kptab', 'data-kptab': 'games', href: '/play/' + lg + '/' }, lb[1]);
-      var a3 = el('a', { class: 'kptab', 'data-kptab': 'fortune', href: 'https://gameok.net/fortune/' + lg + '/' }, lb[2]);
+      /* 2026-12-23 #12 — 현재 location.pathname 기준으로 활성 탭을 맞춘다 (게임 허브=games · fortune/tarot/brain/benefit=fortune · store=books) */
+      var pthNow = String(location.pathname || '/');
+      var pNow = pthNow.replace(/^\/play(?=\/)/, '');
+      var actKey = /^\/(fortune|tarot|brain|benefit)(\/|$)/.test(pNow) ? 'fortune' : (/^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(pNow) || /^\/play(\/|$)/.test(pthNow) ? 'games' : (/^\/store\//.test(pthNow) ? 'books' : 'games'));
+      var a1 = el('a', { class: 'kptab' + (actKey === 'books' ? ' kptab--on' : ''), 'data-kptab': 'books', href: '/store/' + s4 + '/' }, lb[0]);
+      var a2 = el('a', { class: 'kptab' + (actKey === 'games' ? ' kptab--on' : ''), 'data-kptab': 'games', href: '/play/' + lg + '/' }, lb[1]);
+      var a3 = el('a', { class: 'kptab' + (actKey === 'fortune' ? ' kptab--on' : ''), 'data-kptab': 'fortune', href: 'https://gameok.net/fortune/' + lg + '/' }, lb[2]);
+      if (actKey === 'books') a1.setAttribute('aria-current', 'page');
       nav.appendChild(a1); nav.appendChild(a2); nav.appendChild(a3);
       var host = document.body;
       if (!host) return;
@@ -1324,6 +1329,22 @@
     var K_STACK = 'korenart_app_stack_v1';
     var G = { modal: null, modalOpen: false, exiting: false, activated: false, guard: false, depth: 0, lastFocus: null, disabled: false };
 
+    /* 2026-12-23 — exit-guard.js 가 단일 뒤로가기 가드로 동작하면 이 옛 가드는 아예 켜지 않는다(중복 popstate 깜박임 방지).
+       exit-guard.js 가 먼저 실행되면 전역 플래그(__GAMEOK_EXIT_GUARD_ACTIVE)로, 옛 가드가 먼저 켜진 경우엔 disable() 로 꺼진다. */
+    if (window.__GAMEOK_EXIT_GUARD_ACTIVE || (window.__gameokExitGuard && window.__gameokExitGuard.active)) G.disabled = true;
+    if (G.disabled) {
+      window.__korenartExitGuard = {
+        active: false, disabled: true, standalone: standalone, lang: gLang, text: T,
+        isModalOpen: function () { return false; }, isGuardPushed: function () { return false; },
+        depth: function () { return 0; }, stackLen: function () { return 0; },
+        isActivated: function () { return false; }, isExiting: function () { return false; },
+        isDisabled: function () { return true; },
+        showModal: function () {}, hideModal: function () {}, cancel: function () {}, exit: function () {},
+        disable: function () {}
+      };
+      return;
+    }
+
     function readStack() {
       try { var a = JSON.parse(sessionStorage.getItem(K_STACK) || '[]'); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; }
       catch (e) { return []; }
@@ -1378,9 +1399,13 @@
         if (!rsk.length) { rsk.push({ doc: DOC, url: location.pathname + location.search }); writeStack(rsk); }
       }
     } else {
-      stack.push({ doc: DOC, url: location.pathname + location.search });
+      var last0 = stack.length ? stack[stack.length - 1] : null;
+      if (last0 && last0.url === (location.pathname + location.search)) { last0.doc = DOC; }
+      else stack.push({ doc: DOC, url: location.pathname + location.search });
       writeStack(stack);
     }
+    /* 2026-12-23 — 다른 페이지에서 back 으로 돌아온 도착(back_forward)이면 곧바로 가드를 재무장한다 */
+    if (nt === 'back_forward') { try { pushGuard(); } catch (e) {} }
     /* 로드 직후에는 가드를 밀어 넣지 않는다 — 첫 사용자 제스처 때 딱 1개만 푸시한다 */
 
     function injectCss() {
@@ -1505,6 +1530,7 @@
         G.depth = layered ? 1 : 0;
         try { syncStackForDoc(); } catch (e) {}
         try { markAppLinks(); } catch (e) {}
+        if (!layered) { try { pushGuard(); } catch (e) {} }   /* 2026-12-23 — 다른 페이지에서 돌아온 뒤에도 가드 엔트리 재무장(다음 뒤로가기에서 종료 확인) */
         return;
       }
       if (layered) {

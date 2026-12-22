@@ -2656,7 +2656,7 @@
       '<p class="km-uxhub__title">' + esc(t.title) + '</p>' + status +
       '<ul class="km-uxhub__list"><li>' + esc(t.l1) + '</li><li>' + esc(t.l2) + '</li><li>' + esc(t.l3) + '</li></ul>' +
       '<div class="km-uxhub__row">' + shareBtn +
-      '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" target="_blank" rel="noopener">' + esc(t.play) + ' →</a></div>';
+      '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" rel="noopener">' + esc(t.play) + ' →</a></div>';
     var anchorEl = body.querySelector(".pd__buynote");
     if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
     else {

@@ -20,14 +20,26 @@
   try { appStore = new URLSearchParams(location.search).get('app') === 'store'; } catch (e) {}
   var active = !!(standalone || appStore);
   if (!active) return;
-  /* 2026-12-23 — 같은 페이지에 sub-modal.ub2.js 의 옛 종료 가드(kp-exit-guard)가 함께 살아 있으면
-     뒤로가기 때 두 가드가 동시에 popstate 를 처리해 "앱을 종료하시겠습니까?" 모달이 번쩍이고 사라지는 버그가 있었다.
-     → 이 파일(exit-guard.js)을 단일 가드로 두고, 옛 가드는 끈다. */
+  /* 2026-12-23 — 이 파일(exit-guard.js)을 유일한 뒤로가기 가드로 통일한다.
+     · 같은 페이지에 sub-modal*.js 의 옛 종료 가드(kp-exit-guard)가 함께 살아 있으면
+       뒤로가기 때 두 가드가 동시에 popstate 를 처리해 "앱을 종료하시겠습니까?" 모달이 번쩍이고 사라지는(깜빡임) 버그가 있었다.
+     · exit-guard.js 가 먼저 실행되는 페이지(뒤에 defer 로 sub-modal 이 로드)에서도 옛 가드가 아예 켜지지 않도록
+       이 플래그를 전역에 세운다. sub-modal 쪽은 이 플래그를 보고 자기 가드를 바로 끈다.
+     · 반대 순서(옛 가드가 먼저 켜진 경우)도 disable() 로 끈다. */
+  window.__GAMEOK_EXIT_GUARD_ACTIVE = true;
+  function disableOldGuard() {
+    try {
+      if (window.__korenartExitGuard && typeof window.__korenartExitGuard.disable === 'function') {
+        window.__korenartExitGuard.disable();
+      }
+    } catch (eDis) {}
+  }
+  disableOldGuard();
   try {
-    if (window.__korenartExitGuard && typeof window.__korenartExitGuard.disable === 'function') {
-      window.__korenartExitGuard.disable();
-    }
-  } catch (eDis) {}
+    document.addEventListener('DOMContentLoaded', disableOldGuard);
+    window.addEventListener('load', disableOldGuard);
+    window.addEventListener('pageshow', disableOldGuard);
+  } catch (eDis2) {}
 
   var TXT = {
     ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
@@ -69,6 +81,57 @@
     shownAt: 0,
     lastFocus: null
   };
+
+  /* ---------- 문서 스택(같은 앱 안에서 몇 번째 페이지인지) ----------
+     뒤로가기가 '앱 종료'인지 '이전 인앱 페이지로 돌아가기'인지 구분한다.
+     · sub-modal*.js 의 옛 가드와 같은 저장소 키(korenart_app_stack_v1 · korenart_left_doc_v1)를 쓴다.
+       (스토어 페이지는 exit-guard 를 로드하지 않으므로 그쪽은 옛 가드가 그대로 같은 스택을 관리) */
+  var K_STACK = 'korenart_app_stack_v1';
+  var K_LEFT = 'korenart_left_doc_v1';
+  var DOC = 'g' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  function readStack() { try { var a = JSON.parse(sessionStorage.getItem(K_STACK) || '[]'); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; } catch (e) { return []; } }
+  function writeStack(a) { try { sessionStorage.setItem(K_STACK, JSON.stringify(a)); } catch (e) {} }
+  function navType() { try { var e = performance.getEntriesByType && performance.getEntriesByType('navigation'); return (e && e[0] && e[0].type) || 'navigate'; } catch (e) { return 'navigate'; } }
+  function syncStackForDoc() {
+    var sk = readStack(), idx = -1;
+    for (var i = 0; i < sk.length; i++) if (sk[i] && sk[i].doc === DOC) idx = i;
+    if (idx >= 0) sk = sk.slice(0, idx + 1);
+    else sk.push({ doc: DOC, url: location.pathname + location.search });
+    writeStack(sk);
+    return sk;
+  }
+  (function initDocStack() {
+    try { sessionStorage.removeItem(K_LEFT); } catch (e) {}
+    var st0 = null; try { st0 = history.state; } catch (e) {}
+    if (st0 && st0.gkDoc) DOC = st0.gkDoc;
+    var nt = navType();
+    var url0 = location.pathname + location.search;
+    if (nt === 'back_forward') {
+      if (st0 && st0.gkDoc) { syncStackForDoc(); }
+      else {
+        /* 2026-12-23 — 뒤로 돌아온 도착: 같은 URL 항목이 스택에 이미 있으면 거기까지 자르고(중복 누적 방지),
+           없으면(이전 페이지가 popstate 없이 문서째 되돌아간 경우) 마지막 항목을 현재 문서로 교체한다 */
+        var sk = readStack(), hit = -1;
+        for (var bi = sk.length - 1; bi >= 0; bi--) if (sk[bi] && sk[bi].url === url0) { hit = bi; break; }
+        if (hit >= 0) { sk = sk.slice(0, hit + 1); sk[hit].doc = DOC; }
+        else if (sk.length) sk[sk.length - 1] = { doc: DOC, url: url0 };
+        else sk.push({ doc: DOC, url: url0 });
+        writeStack(sk);
+      }
+    } else if (nt === 'reload') {
+      if (!(st0 && st0.gkDoc)) {
+        var rs = readStack();
+        if (!rs.length) { rs.push({ doc: DOC, url: url0 }); writeStack(rs); }
+      }
+    } else {
+      var s0 = readStack();
+      var last0 = s0.length ? s0[s0.length - 1] : null;
+      /* 2026-12-23 — 같은 URL 로 되돌아온 경우(뒤로가기 뒤 재로드 등) 스택에 같은 항목을 또 쌓지 않는다(중복 → 뒤로가기 1칸 소실) */
+      if (last0 && last0.url === url0) { last0.doc = DOC; }
+      else s0.push({ doc: DOC, url: url0 });
+      writeStack(s0);
+    }
+  })();
 
   function injectCss() {
     if (document.getElementById('gk-exit-guard-css')) return;
@@ -156,12 +219,13 @@
     try { document.dispatchEvent(new CustomEvent('gkexit:close')); } catch (e) {}
   }
 
-  /* history.pushState 가드 — 중복 푸시 방지 */
+  /* history.pushState 가드 — 같은 문서에 가드 엔트리를 두 겹 이상 쌓지 않는다 (중복 엔트리 → 뒤로가기 깜빡임 원인) */
   function pushGuard(force) {
     if (S.exiting) return false;
     if (S.guard && !force) return false;
+    if (stateHasGuard()) { S.guard = true; if (!S.depth) S.depth = 1; return false; }
     try {
-      history.pushState({ gkExitGuard: 1, pwaGuard: 1, t: Date.now() }, '', location.href);
+      history.pushState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, t: Date.now() }, '', location.href);
       S.guard = true;
       S.depth = (S.depth || 0) + 1;
       return true;
@@ -184,8 +248,13 @@
     var has = stateHasGuard();
     if (!S.activated) {
       S.activated = true;
-      S.guard = has;                     /* 지금 state가 가드든 아니든, 활성화 가드를 새로 하나 쌓는다 */
-      pushGuard(true);
+      S.guard = has;
+      if (has) {
+        /* 이미 가드 엔트리 위에 있다 — 새 엔트리를 또 쌓지 않고(깜빡임 원인) 지금 엔트리를 활성화된 가드로 교체만 한다 */
+        try { history.replaceState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, t: Date.now() }, '', location.href); } catch (e) {}
+      } else {
+        pushGuard(true);
+      }
       return;
     }
     if (!has || !S.guard) { S.guard = false; pushGuard(true); }
@@ -194,6 +263,12 @@
   /* pageshow(bfcache 복귀 e.persisted 포함) — 다른 페이지에서 back으로 돌아온 직후 가드 살아 있게 */
   function onPageShow() {
     if (S.exiting || S.modalOpen) return;
+    try {
+      if ((sessionStorage.getItem(K_LEFT) || '') === DOC) {
+        sessionStorage.removeItem(K_LEFT);
+        syncStackForDoc();            /* 다른 페이지에서 이 문서로 돌아온 도착 — 종료 의사가 아니다 */
+      }
+    } catch (e) {}
     if (!stateHasGuard()) { S.guard = false; pushGuard(true); }
     else S.guard = true;
   }
@@ -381,8 +456,19 @@
 
   function onPopState() {
     if (S.exiting) { scheduleExitStep(); return; }   /* 종료 진행 중: 가드 엔트리가 남아 있으면 계속 되감는다(reload 후 depth 불일치 대비) */
+    /* 다른 페이지에서 back 으로 이 문서에 돌아온 도착 순간 — 종료 의사가 아니다 */
+    var leftFlag = '';
+    try { leftFlag = sessionStorage.getItem(K_LEFT) || ''; } catch (e) {}
+    if (leftFlag === DOC) {
+      try { sessionStorage.removeItem(K_LEFT); } catch (e) {}
+      syncStackForDoc();
+      S.guard = stateHasGuard();
+      S.depth = S.guard ? 1 : 0;
+      if (!stateHasGuard()) pushGuard(true);
+      return;
+    }
     S.guard = false;
-    S.depth = Math.max(0, (S.depth || 0) - 1);
+    S.depth = 0;
     /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름)
        · 모달이 막 뜬 직후 350ms 안의 연속 popstate 는 같은 뒤로가기 버튼의 중복 이벤트로 보고 무시한다 (깜박임 방지) */
     if (S.modalOpen) {
@@ -392,6 +478,13 @@
     var handled = false;
     try { handled = handleOpenUi(); } catch (e) { handled = false; }
     if (handled) { pushGuard(); return; }
+    /* 이전 인앱 페이지(문서)가 스택에 남아 있으면 → 앱 종료 모달 대신 그 화면으로 돌아간다 */
+    var sk = syncStackForDoc();
+    if (sk.length > 1) {
+      sk.pop(); writeStack(sk);
+      setTimeout(function () { try { history.back(); } catch (e) {} }, 10);
+      return;
+    }
     /* 메인 첫 화면 → 종료 확인 모달 + 가드 복원 (뒤로가기를 또 누르면 취소로 처리) */
     showModal();
     pushGuard();
@@ -401,6 +494,11 @@
     document.documentElement.setAttribute('data-gk-exit-guard', standalone ? 'standalone' : 'app');
   } catch (e) {}
 
+  try {
+    window.addEventListener('pagehide', function () {
+      try { if (!S.exiting) sessionStorage.setItem(K_LEFT, DOC); } catch (e) {}
+    });
+  } catch (e) {}
   window.addEventListener('popstate', onPopState);
   window.addEventListener('pageshow', onPageShow);
   /* 첫 제스처·이후 제스처 모두 가드 재무장(포인터·터치·키·마우스) */
@@ -422,6 +520,8 @@
     isActivated: function () { return !!S.activated; },
     depth: function () { return S.depth || 0; },
     hasGuardState: stateHasGuard,
+    doc: function () { return DOC; },
+    stackLen: function () { return readStack().length; },
     rearm: ensureGuardFromGesture,
     onPageShow: onPageShow,
     isModalOpen: function () { return !!S.modalOpen; },

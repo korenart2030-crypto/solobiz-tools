@@ -307,6 +307,17 @@
     } else {
       b.classList.add('ktl-badge--float');
       document.body.appendChild(b);
+      /* 2026-12-23 #10 — master-frame 이 조금 늦게 인라인 헤더 배지를 심으면 중복 플로팅 배지를 즉시 제거 */
+      try {
+        var mo = new MutationObserver(function () {
+          if (document.getElementById('mpf') || document.querySelector('[data-ktl-badge]:not(.ktl-badge--float)')) {
+            if (b.parentNode) b.parentNode.removeChild(b);
+            mo.disconnect();
+          }
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+        setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 8000);
+      } catch (e) {}
     }
   }
   function bumpBadges() {
@@ -351,7 +362,8 @@
       '.ktl-badge--inline{padding:4px 8px;font-size:12px;flex:none}' +
       '.topbar:has(.ktl-badge) .mz-homebtn{display:none!important}' +   /* 리더 상단바: 중복 홈 버튼 숨겨 390px 가로 넘침 0 유지 */
       '@media (max-width:430px){.ktl-badge--inline{padding:3px 6px;font-size:11.5px}}' +
-      '.ktl-badge--float{position:fixed;top:6px;right:8px;z-index:65;font-size:12px;padding:6px 9px}' +
+      /* 2026-12-23 #10 — 🎫 배지는 sticky 헤더 + 분류 바 바로 아래에 붙어 빨간 '더보기' 버튼을 절대 가리지 않는다 */
+      '.ktl-badge--float{position:fixed;top:calc(var(--hdr, 60px) + var(--catnav-h, 0px) + 6px);right:8px;z-index:65;font-size:12px;padding:6px 9px}' +
       '.ktl-bump{animation:ktlBump .55s ease-out}' +
       '@keyframes ktlShimmer{0%{left:-60%}55%{left:120%}100%{left:120%}}' +
       '@keyframes ktlBump{0%{transform:scale(1)}35%{transform:scale(1.22)}70%{transform:scale(.96)}100%{transform:scale(1)}}' +
@@ -566,7 +578,7 @@
     var b = document.createElement('b'); b.textContent = iconTitle; r.appendChild(b);
     var s = document.createElement('small'); s.textContent = sub; r.appendChild(s);
     var btn;
-    if (btnHref) { btn = document.createElement('a'); btn.href = btnHref; btn.target = '_blank'; btn.rel = 'noopener'; }
+    if (btnHref) { btn = document.createElement('a'); btn.href = btnHref; /* 2026-12-23 #5 — 내부 링크(회원·구독)는 같은 창에서 이동해 앱 창 중첩 방지 */ }
     else { btn = document.createElement('button'); btn.type = 'button'; }
     btn.className = 'ktl-btn ktl-btn--gold' + (btnHref ? '' : '');
     btn.textContent = btnLabel;
@@ -693,7 +705,10 @@
     }, true);
   } catch (e) {}
 
+  var booted = false;
   function boot() {
+    if (booted) return;
+    booted = true;
     try {
       ensureCss();
       injectReadBadge();
@@ -701,8 +716,11 @@
       setInterval(function () { refreshBadges(false); }, 2500);
     } catch (e) {}
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* 2026-12-23 #10 — defer 스크립트 실행 시점(readyState=interactive)에는 아직 master-frame 이 mount 되기 전이라
+     플로팅 배지가 먼저 생기고 인라인 배지가 중복됐다. DOMContentLoaded(모든 defer 실행·mount 직후) 뒤로 미룬다. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
+  else if (document.readyState === 'interactive') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
+  else setTimeout(boot, 0);
 
   window.KTlLoop = {
     lang: LANG, t: t, TX: TX,

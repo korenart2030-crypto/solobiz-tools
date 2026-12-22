@@ -644,7 +644,7 @@
 
     if (p.view) {
       var vu = p.view[lang] || p.view.en || p.view.kr;
-      if (vu) buyHtml = '<a class="buylink buylink--main" target="_blank" rel="noopener" href="' + esc(vu) + '">' +
+      if (vu) buyHtml = '<a class="buylink buylink--main" rel="noopener" href="' + esc(vu) + '">' +
         '<span class="buylink__store"><b>' + esc(t("view_now")) + "</b><small>" + esc(t("view_note")) +
         "</small></span><span class=\"buylink__price\">" + esc(t("free_badge")) + "</span></a>" + buyHtml;
     }

@@ -103,7 +103,7 @@
     return '<nav class="webstrip" aria-label="' + F.aria + '">' +
       '<span class="webstrip__badge">' + F.badge + '</span>' +
       '<a class="webstrip__a" href="' + F.play + '">' + F.game + '</a>' +
-      '<a class="webstrip__a" href="' + F.fortune + '" target="_blank" rel="noopener">' + F.luck + '</a>' +
+      '<a class="webstrip__a" href="' + F.fortune + '" rel="noopener">' + F.luck + '</a>' +
       '<a class="webstrip__a" href="#catalog">' + F.book + '</a>' +
       '</nav>';
   }
