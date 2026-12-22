@@ -279,6 +279,37 @@ table.src-tbl a:hover{text-decoration:underline}
   .drill__body{padding:0 12px 4px}
 }
 
+/* ══ 2026-12-22 추가: 📚 전체 누적 스트립 · 차트 탭 · 월/연 구독자 ══ */
+.summary-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sumcard.s-sub::before{background:#0E7490}
+.alltime-strip{display:flex;align-items:stretch;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 4px;margin:0 0 12px;min-width:0}
+.alltime-strip .at-t{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--navy);padding:4px 12px;border-right:1.5px solid var(--line)}
+.alltime-strip .at-t small{font-weight:700;color:var(--muted);font-size:11px}
+.at-item{flex:1 1 130px;min-width:0;padding:3px 12px;border-right:1px dashed #E7E1D4}
+.at-item:last-child{border-right:none}
+.at-l{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at-v{font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at-v small{font-size:.55em;font-weight:800;color:var(--muted);margin-left:2px}
+.at-v .at-m{color:var(--teal)}
+.at-v .at-y{color:var(--gold)}
+.chart-tabs{display:flex;gap:6px;flex-wrap:wrap;background:#E9E4D8;padding:4px;border-radius:12px;width:fit-content;max-width:100%;margin:2px 0 10px}
+.chart-tab{border:none;background:transparent;color:var(--ink2);padding:7px 13px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chart-tab:hover{background:rgba(255,255,255,.55)}
+.chart-tab.on{background:var(--navy);color:#FFF8E7;box-shadow:0 2px 8px rgba(12,38,54,.25)}
+.chart-panel[hidden]{display:none !important}
+@media (max-width:980px){
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-grid .sumcard.s-sub{grid-column:1 / -1}
+}
+@media (max-width:560px){
+  .alltime-strip{padding:8px 2px}
+  .alltime-strip .at-t{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line);padding:2px 10px 7px}
+  .at-item{flex:1 1 44%;padding:6px 10px;border-right:none}
+  .at-v{font-size:18px}
+  .chart-tabs{width:100%;justify-content:space-between}
+  .chart-tab{flex:1 1 auto;text-align:center;padding:7px 6px;font-size:12.5px}
+}
+
 /* ══ 2026-12-22 추가: 🔗 사이트별 링크 디렉토리 ══ */
 .lk-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .lk-search{flex:1 1 240px;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;background:#FDFCF8;color:var(--ink);outline:none}
@@ -373,6 +404,9 @@ table.src-tbl a:hover{text-decoration:underline}
     </div>
     <div class="err-banner" id="errBanner" hidden></div>
 
+    <!-- 📚 전체 누적 (기간 필터와 무관) -->
+    <section class="alltime-strip" id="alltime" aria-label="전체 누적 요약"></section>
+
     <!-- 메인 요약 (첫 화면) -->
     <section class="summary-grid" id="summary" aria-label="메인 요약"></section>
 
@@ -398,20 +432,34 @@ table.src-tbl a:hover{text-decoration:underline}
       </section>
 
       <details class="drill">
-        <summary>📊 핵심 지표 상세 8종 · 일별·시간대 추이 <small>기존 상세 대시보드 펼치기</small></summary>
+        <summary>📊 핵심 지표 상세 8종 · 시간대·일·월·연도별 추이 <small>기존 상세 대시보드 펼치기</small></summary>
         <div class="drill__body">
           <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
 
           <section class="panel">
-            <h2>일별 추이 <small>조회수 · 광고 유효 노출 · 클릭</small></h2>
-            <div class="legend" id="legendDaily"></div>
-            <div class="chart-scroll" id="chartDaily"></div>
-          </section>
-
-          <section class="panel">
-            <h2>시간대별 추이 <small>0~23시 (KST) · 조회수 · 광고 유효 노출 · 클릭</small></h2>
-            <div class="legend" id="legendHourly"></div>
-            <div class="chart-scroll" id="chartHourly"></div>
+            <h2>📈 기간별 추이 <small>방문자 · 조회수 · 이메일 등록 — 탭으로 시간대별 / 일별 / 월별 / 연도별 전환</small></h2>
+            <div class="chart-tabs" id="chartTabs" role="tablist" aria-label="차트 기간 전환">
+              <button type="button" class="chart-tab" data-chart="hourly" role="tab" aria-selected="false">시간대별</button>
+              <button type="button" class="chart-tab on" data-chart="daily" role="tab" aria-selected="true">일별</button>
+              <button type="button" class="chart-tab" data-chart="monthly" role="tab" aria-selected="false">월별</button>
+              <button type="button" class="chart-tab" data-chart="yearly" role="tab" aria-selected="false">연도별</button>
+            </div>
+            <div class="chart-panel" data-chart="hourly" hidden>
+              <div class="legend" id="legendHourly"></div>
+              <div class="chart-scroll" id="chartHourly"></div>
+            </div>
+            <div class="chart-panel" data-chart="daily">
+              <div class="legend" id="legendDaily"></div>
+              <div class="chart-scroll" id="chartDaily"></div>
+            </div>
+            <div class="chart-panel" data-chart="monthly" hidden>
+              <div class="legend" id="legendMonthly"></div>
+              <div class="chart-scroll" id="chartMonthly"></div>
+            </div>
+            <div class="chart-panel" data-chart="yearly" hidden>
+              <div class="legend" id="legendYearly"></div>
+              <div class="chart-scroll" id="chartYearly"></div>
+            </div>
           </section>
 
           <div class="grid2">
@@ -499,7 +547,7 @@ table.src-tbl a:hover{text-decoration:underline}
 (function () {
   "use strict";
   var API = "https://korenart-reviews-api.korenart2030.workers.dev";
-  var TOKEN_KEY = "korenart_admin_token_v1", EMAIL_KEY = "korenart_admin_email_v1", RANGE_KEY = "korenart_admin_range_v1";
+  var TOKEN_KEY = "korenart_admin_token_v1", EMAIL_KEY = "korenart_admin_email_v1", RANGE_KEY = "korenart_admin_range_v1", CHART_KEY = "korenart_admin_chart_v1";
   var RANGES = [
     { k: "today", l: "오늘" }, { k: "yesterday", l: "어제" }, { k: "7d", l: "최근 7일" }, { k: "30d", l: "최근 30일" }, { k: "all", l: "전체" }
   ];
@@ -509,6 +557,7 @@ table.src-tbl a:hover{text-decoration:underline}
     token: (function () { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } })(),
     email: (function () { try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } })(),
     view: (function () { try { return localStorage.getItem("korenart_admin_view_v1") || "traffic"; } catch (e) { return "traffic"; } })(),
+    chartTab: (function () { try { var v = localStorage.getItem(CHART_KEY) || "daily"; return ["hourly", "daily", "monthly", "yearly"].indexOf(v) >= 0 ? v : "daily"; } catch (e) { return "daily"; } })(),
     data: null, loading: false
   };
 
@@ -705,11 +754,38 @@ table.src-tbl a:hover{text-decoration:underline}
     return out;
   }
 
+  /* ── 차트 탭 (시간대별 / 일별 / 월별 / 연도별) ── */
+  function applyChartTab() {
+    var tabs = document.querySelectorAll("#chartTabs .chart-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-chart") === state.chartTab;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    var panels = document.querySelectorAll(".chart-panel");
+    for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute("data-chart") !== state.chartTab;
+  }
+  (function () {
+    var bar = $("chartTabs");
+    if (!bar) return;
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".chart-tab") : null;
+      if (!b) return;
+      var v = b.getAttribute("data-chart");
+      if (!v || v === state.chartTab) return;
+      state.chartTab = v;
+      try { localStorage.setItem(CHART_KEY, v); } catch (e) {}
+      applyChartTab();
+    });
+  })();
+
   /* ── 렌더 ── */
   function renderAll(d) {
     renderRangeBar();
+    applyChartTab();
     var rangeLabel = (RANGES.filter(function (r) { return r.k === d.range; })[0] || { l: d.range }).l;
     $("updatedAt").innerHTML = "기간 <b>" + esc(rangeLabel) + "</b> (" + esc(d.date_from || "전체") + (d.date_to && d.date_to !== d.date_from ? " ~ " + esc(d.date_to) : "") + ") · 갱신 " + esc((d.generated_at || "").replace("T", " ").slice(0, 16)) + " UTC · KST 기준";
+    renderAlltime(d);
     renderSummary(d);
     renderDropoff(d);
     renderChannelPerf(d);
@@ -757,6 +833,26 @@ table.src-tbl a:hover{text-decoration:underline}
       return { label: x.hour + "시", short: (x.hour % 3 === 0) ? (x.hour + "시") : "", values: [x.pv || 0, x.ad_viewable || 0, x.clicks || 0] };
     });
     $("chartHourly").innerHTML = svgLineChart(ptsHour, { title: "시간대별 추이 (KST)", series: series, every: 3, empty: "이 기간에는 아직 기록이 없습니다" });
+
+    /* 월별 · 연도별 추이 (전체 누적 시계열 · 조회수 · 방문자 · 이메일 등록) */
+    var seriesLong = [
+      { name: "조회수", color: SERIES_COLORS[0] },
+      { name: "방문자", color: SERIES_COLORS[1] },
+      { name: "이메일 등록", color: SERIES_COLORS[2] }
+    ];
+    $("legendMonthly").innerHTML = legendHtml(seriesLong);
+    $("legendYearly").innerHTML = legendHtml(seriesLong);
+    var monthly = (d.series && d.series.monthly) || [];
+    var ptsMonth = monthly.map(function (x) {
+      var mk = String(x.month || "");
+      return { label: mk + " 월", short: mk.slice(2).replace("-", "."), values: [x.pv || 0, x.visitors || 0, x.email_joined || 0] };
+    });
+    $("chartMonthly").innerHTML = svgLineChart(ptsMonth, { title: "월별 추이", series: seriesLong, every: (ptsMonth.length > 12 ? 2 : 1), empty: "월별 기록이 아직 없습니다" });
+    var yearly = (d.series && d.series.yearly) || [];
+    var ptsYear = yearly.map(function (x) {
+      return { label: String(x.year || "") + "년", short: String(x.year || ""), values: [x.pv || 0, x.visitors || 0, x.email_joined || 0] };
+    });
+    $("chartYearly").innerHTML = svgLineChart(ptsYear, { title: "연도별 추이", series: seriesLong, every: 1, empty: "연도별 기록이 아직 없습니다" });
   }
 
   function renderFunnel(d) {
@@ -962,8 +1058,25 @@ table.src-tbl a:hover{text-decoration:underline}
     return Math.max(0, Math.round((goalUtc - todayUtc) / 86400000));
   }
 
+  function renderAlltime(d) {
+    var box = $("alltime"); if (!box) return;
+    var a = d.kpi_alltime || {}, s = d.subs || {};
+    var vis = Number(a.visitors != null ? a.visitors : 0);
+    var pv = Number(a.page_views != null ? a.page_views : 0);
+    var em = Number(a.email_total != null ? a.email_total : ((d.extras || {}).email_total || 0));
+    var act = Number(a.active_subs != null ? a.active_subs : (s.active_total || 0));
+    var mo = Number(a.monthly_subs != null ? a.monthly_subs : (s.monthly_active || 0));
+    var ye = Number(a.yearly_subs != null ? a.yearly_subs : (s.yearly_active || 0));
+    box.innerHTML =
+      '<div class="at-t">📚 전체 누적 <small>기간 필터와 무관 · 봇 제외</small></div>' +
+      '<div class="at-item"><div class="at-l">👥 방문자</div><div class="at-v">' + fmtNum(vis) + '<small>명</small></div></div>' +
+      '<div class="at-item"><div class="at-l">👁 페이지뷰</div><div class="at-v">' + fmtNum(pv) + '</div></div>' +
+      '<div class="at-item"><div class="at-l">📩 이메일 등록</div><div class="at-v">' + fmtNum(em) + '<small>명</small></div></div>' +
+      '<div class="at-item"><div class="at-l">💳 활성 구독</div><div class="at-v">' + fmtNum(act) + '<small>명</small> <small class="at-m">월 ' + fmtNum(mo) + '</small> <small class="at-y">연 ' + fmtNum(ye) + '</small></div></div>';
+  }
+
   function renderSummary(d) {
-    var k = d.kpi || {}, ex = d.extras || {};
+    var k = d.kpi || {}, ex = d.extras || {}, subs = d.subs || {};
     var total = Number(ex.email_active_total || 0);
     var pct = total > 0 ? Math.min(100, (total / GOAL_TOTAL) * 100) : 0;
     var pctTxt = pct > 0 ? String(Math.round(pct * 100) / 100) : "0";
@@ -980,6 +1093,9 @@ table.src-tbl a:hover{text-decoration:underline}
     html += '<div class="sumcard s-mail"><div class="sl">📩 이메일 순증</div><div class="sv">' + netTxt + '</div><div class="ss">신규 <b>' + fmtNum(ex.email_joined || 0) + '</b> · 해지 <b>' + fmtNum(ex.email_optout || 0) + '</b> · 누적 활성 <b>' + fmtNum(total) + '명</b></div></div>';
     html += '<div class="sumcard s-conv"><div class="sl">🎯 전환율 <small style="font-weight:600;color:var(--muted)">방문 → 이메일 등록·열람권</small></div><div class="sv">' + pctStr(ex.conversion_rate || 0) + '</div><div class="ss">이메일/열람권 CTA <b>' + fmtNum(emailCta) + '</b>세션 · 구매·제휴 전환율 <b>' + pctStr(ex.buy_conversion_rate || 0) + '</b></div></div>';
     html += '<div class="sumcard s-goal"><div class="sl">🏁 100만 이메일 목표 <span class="chip">' + GOAL_DATE + '</span></div><div class="sv">' + pctTxt + '<small>%</small></div><div class="goalbar" role="img" aria-label="100만 목표 진척률 ' + pctTxt + '%"><i style="width:' + pct.toFixed(3) + '%"></i></div><div class="ss">누적 <b>' + fmtNum(total) + '</b> / 1,000,000명 · 남은 <b>' + days + '일</b> · 하루 약 <b>' + fmtShort(pace) + '명</b> 페이스</div></div>';
+    var mAct = Number(subs.monthly_active || 0), yAct = Number(subs.yearly_active || 0), oAct = Number(subs.other_active || 0);
+    var sAct = Number(subs.active_total || (mAct + yAct + oAct));
+    html += '<div class="sumcard s-sub"><div class="sl">💳 활성 구독자 <span class="chip chip-real">실측</span></div><div class="sv">' + fmtNum(sAct) + '<small>명</small></div><div class="ss">월 구독 <b>' + fmtNum(mAct) + '명</b> · 연 구독 <b>' + fmtNum(yAct) + '명</b> · 기타 <b>' + fmtNum(oAct) + '명</b></div></div>';
     $("summary").innerHTML = html;
   }
 
@@ -1026,6 +1142,7 @@ table.src-tbl a:hover{text-decoration:underline}
     var mrrKrw = Number(subs.mrr_krw || 0), mrrUsd = Number(subs.mrr_usd || 0), mrrJpy = Number(subs.mrr_jpy || 0);
     var mrrRef = Math.round(mrrKrw + mrrUsd * FX.usdKrw + mrrJpy * FX.jpyKrw);
     var active = Number(subs.active_total || 0);
+    var monthlyAct = Number(subs.monthly_active || 0), yearlyAct = Number(subs.yearly_active || 0), otherAct = Number(subs.other_active || 0);
     var emailTotal = Number(ex.email_total || 0);
     var rate = Number(subs.rate_pct || 0);
     var sc = subs.status_counts || {};
@@ -1042,11 +1159,12 @@ table.src-tbl a:hover{text-decoration:underline}
     var html = "";
     html += '<div class="rev-sec"><div class="rev-h">① 실측 — 무광고 구독 수익 <span class="chip chip-real">실측 · D1 회원 DB</span><small>sub_status=\'active\' 기준 · 기간과 무관한 현재 누적</small></div>';
     html += '<div class="rev-big">' +
-      '<div class="rev-card real"><div class="rev-k">활성 구독자</div><div class="rev-v">' + fmtNum(active) + '<small>명</small></div><div class="rev-s">그로블 <b>' + fmtNum(groble) + '</b> · Polar <b>' + fmtNum(polar) + '</b> · Creem <b>' + fmtNum(creem) + '</b></div></div>' +
+      '<div class="rev-card real"><div class="rev-k">활성 구독자</div><div class="rev-v">' + fmtNum(active) + '<small>명</small></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '</b>명 · 연 구독 <b>' + fmtNum(yearlyAct) + '</b>명 · 기타 <b>' + fmtNum(otherAct) + '</b>명<br>그로블 <b>' + fmtNum(groble) + '</b> · Polar <b>' + fmtNum(polar) + '</b> · Creem <b>' + fmtNum(creem) + '</b></div></div>' +
       '<div class="rev-card real"><div class="rev-k">구독률</div><div class="rev-v">' + pctStr(rate) + '</div><div class="rev-s">활성 구독자 ÷ 전체 이메일 회원 <b>' + fmtNum(emailTotal) + '명</b></div></div>' +
       '<div class="rev-card real"><div class="rev-k">월 반복 수익(MRR) 참고</div><div class="rev-v">' + fmtKrw(mrrRef) + '</div><div class="rev-s">₩' + fmtNum(mrrKrw) + ' + US$' + (Math.round(mrrUsd * 100) / 100).toFixed(2) + ' + ¥' + fmtNum(mrrJpy) + ' 환산</div></div>' +
       '</div>';
     html += '<div class="rev-grid">' +
+      '<div class="rev-card real"><div class="rev-k">구독 유형 분리 <span class="chip chip-real">실측</span></div><div class="rev-v">월 구독 ' + fmtNum(monthlyAct) + '<small>명</small> · 연 구독 ' + fmtNum(yearlyAct) + '<small>명</small></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '명</b> · 연 구독 <b>' + fmtNum(yearlyAct) + '명</b> · 기타 <b>' + fmtNum(otherAct) + '명</b> (활성 회원 sub_plan 상품명 기준)</div></div>' +
       '<div class="rev-card real"><div class="rev-k">그로블 (KO) <span class="chip chip-real">실측</span></div><div class="rev-v">' + fmtKrw(Number(md.groble_krw || 0)) + '<small>/월</small></div><div class="rev-s">' + fmtNum(groble) + '명 × 월 ₩2,900 · 앱카드·간편결제</div></div>' +
       '<div class="rev-card real"><div class="rev-k">Polar (EN·ZH·JA) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.polar_usd || 0)).toFixed(2) + ' <small>· ¥' + fmtNum(Number(md.polar_jpy || 0)) + '</small></div><div class="rev-s">' + fmtNum(polar) + '명 · JA ¥390/월 · EN·ZH $2.99/월 · Apple Pay·Google Pay</div></div>' +
       '<div class="rev-card real"><div class="rev-k">Creem (USD 보조) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.creem_usd || 0)).toFixed(2) + '<small>/월</small></div><div class="rev-s">' + fmtNum(creem) + '명 · $2.99/월 · 달러 결제 백업 경로</div></div>' +
@@ -1068,7 +1186,7 @@ table.src-tbl a:hover{text-decoration:underline}
   function renderRevNotes() {
     var box = $("revNotes"); if (!box) return;
     box.innerHTML =
-      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>lang</code>을 집계한 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원.</p>' +
+      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>sub_plan</code>·<code>lang</code>을 집계한 값입니다. 월 구독 / 연 구독 분리는 활성 회원의 <code>sub_plan</code>(그로블·Polar 상품명)에 연간·연 구독·annual·yearly·12개월 이 있으면 연 구독, 월·월간·monthly가 있으면 월 구독, 둘 다 없으면 기타로 나눈 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원.</p>' +
       '<p class="formula">• <b>추정</b>은 직접 연동 전 가정입니다 — 광고: 유효 노출 1,000회당 ₩' + fmtNum(EST.adRpmKrw) + ' · 제휴: 클릭당 ₩' + fmtNum(EST.affPerClickKrw) + ' · 도서: 구매 클릭 × 전환 ' + EST.bookConvPct + '% × 평균 ₩' + fmtNum(EST.bookPriceKrw) + '. 실제 입금액은 각 플랫폼 대시보드(수익원·정산 총괄표 탭 참고)에서 확인하세요.</p>' +
       '<p class="formula">• 참고 환율: 1 USD = ₩' + fmtNum(FX.usdKrw) + ' · 100 JPY = ₩' + fmtNum(Math.round(FX.jpyKrw * 100)) + '. 표시용 환산이며 실제 정산 환율과 다릅니다.</p>';
   }
