@@ -143,7 +143,8 @@
   }
   var LANG = detectLang();
   var T = L[LANG] || L.en;
-  var S4 = MAIN4.indexOf(LANG) >= 0 ? LANG : 'en';
+  /* 2026-12-23 UX 감사 ①-4 — /store/{de,fr,es}/ 도 각자 있으므로 de·fr·es 를 en 으로 떨어뜨리지 않는다 (책 탭·브랜드·회원 링크·앱 시작 모두 현지 언어 유지) */
+  var S4 = LANG;
 
   /* ---------- 페이지 종류 / 활성 탭 ---------- */
   var PAGE = 'store';
@@ -336,7 +337,7 @@
     } else if (PAGE === 'member') {
       base = '/store/member/?lang=' + t;
     } else {
-      base = '/store/' + (main ? t : 'en') + '/';
+      base = '/store/' + t + '/';
     }
     if (base.indexOf('lang=') < 0) base += (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + t;
     return appQuery(base);

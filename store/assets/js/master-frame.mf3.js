@@ -335,7 +335,7 @@
     } else if (PAGE === 'member') {
       base = '/store/member/?lang=' + t;
     } else {
-      base = '/store/' + (main ? t : 'en') + '/';
+      base = '/store/' + t + '/';
     }
     if (base.indexOf('lang=') < 0) base += (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + t;
     return appQuery(base);
