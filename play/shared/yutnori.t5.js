@@ -569,6 +569,14 @@
         startThrow('me');
       });
 
+      function addGuideBtn(box) {
+        try {
+          var g = (KP.guideBookLink && KP.guideBookLink('yutnori', 'gd-guidebook--result'));
+          if (!g || !box) return;
+          var cs = box.querySelector('.ctrls') || null;
+          if (cs) box.insertBefore(g, cs); else box.appendChild(g);
+        } catch (e) {}
+      }
       function finish(winner) {
         gm.phase = 'over';
         paint();
@@ -576,10 +584,12 @@
         if (winner === 'me') {
           var box = ctx.clearStage({ title: L('winTitle'), sub: L('winSub') });
           box.setAttribute('data-yut-result-box', 'win');
+          addGuideBtn(box);
           slot.appendChild(box);
         } else {
           var box2 = ctx.loseStage({ title: L('loseTitle'), sub: L('loseSub') });
           box2.setAttribute('data-yut-result-box', 'lose');
+          addGuideBtn(box2);
           slot.appendChild(box2);
         }
       }

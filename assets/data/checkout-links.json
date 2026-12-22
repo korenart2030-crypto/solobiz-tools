@@ -5167,6 +5167,22 @@
    "store": "https://korenart.kr/store/p/zh/tw-life-ins-zh.html",
    "price": "US$4.99",
    "in_store": true
+  },
+  "gostop-guide-kr": {
+   "slug": "gostop-guide-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/gostop-guide-kr.html",
+   "price": "",
+   "in_store": true
+  },
+  "yutnori-guide-kr": {
+   "slug": "yutnori-guide-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/yutnori-guide-kr.html",
+   "price": "",
+   "in_store": true
   }
  }
 }

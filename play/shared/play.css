@@ -3381,3 +3381,9 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
   #gameview .hnd__got .hnzone__cards{max-height:62px; overflow:hidden;}
   #gameview .tmj__center{min-height:66px;}
 }
+
+/* 2026-12-22 — GAMEOK 1:1 직통 그림 공략서 버튼 (화투·윷놀이) */
+.gd-guidebook{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;min-height:46px;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#FFF3D6,#FFE3A8);border:1.5px solid #D9A94A;color:#3A2A00 !important;font-weight:900;font-size:15.5px;text-decoration:none !important;line-height:1.3;text-align:center;font-family:inherit}
+.gd-guidebook:hover{filter:brightness(1.03)}
+.gd-guidebook:active{transform:translateY(1px)}
+.result .gd-guidebook{margin:8px 0 0}

@@ -1530,6 +1530,7 @@
       KP.h('p', { class: 'gd-guide__flow', text: KP.u('guideFlow') }),
       KP.h('p', { class: 'gd-guide__lock', text: KP.u('guideLock') })
     ]));
+    try { var __gbl = guideBookLink(detail.id); if (__gbl) intro.appendChild(__gbl); } catch (eG) {}
     body.appendChild(introToggle);
     body.appendChild(intro);
     paintIntroToggle(false);
@@ -1885,6 +1886,33 @@
       ])
     ]);
   };
+
+  /* ---------- 게임 그림 공략서 직통 버튼 (실물 그림 1:1 공략서 — GAMEOK 1:1 직통) ---------- */
+  var GUIDE_BOOKS = {
+    hwatu: { url: 'https://korenart.kr/read/gostop-guide-kr/',
+      ko: '📖 그림 공략서 무료 보기 · 실물 화투 48장', en: '📖 Free illustrated guide · 48 real Hwatu cards',
+      ja: '📖 図解攻略本を無料で読む · 実物花札48枚', zh: '📖 免費看圖解攻略書 · 實物花牌48張',
+      de: '📖 Illustrierter Leitfaden – gratis · 48 echte Hanafuda-Karten', fr: '📖 Guide illustré gratuit · 48 cartes Hanafuda réelles', es: '📖 Guía ilustrada gratis · 48 cartas Hanafuda reales' },
+    yutnori: { url: 'https://korenart.kr/read/yutnori-guide-kr/',
+      ko: '📖 그림 공략서 무료 보기 · 실물 윷판 29칸', en: '📖 Free illustrated guide · real 29-space board',
+      ja: '📖 図解攻略本を無料で読む · 実物29マス盤', zh: '📖 免費看圖解攻略書 · 實物29格棋盤',
+      de: '📖 Illustrierter Leitfaden – gratis · echtes 29-Felder-Brett', fr: '📖 Guide illustré gratuit · plateau réel de 29 cases', es: '📖 Guía ilustrada gratis · tablero real de 29 casillas' }
+  };
+  function guideBook(gameId) {
+    var g = GUIDE_BOOKS[gameId]; if (!g) return null;
+    return { url: g.url, label: g[KP.lang] || g.ko };
+  }
+  function guideBookLink(gameId, cls) {
+    if (APP_MODE) return null;   /* 앱 모드(?app=store): 외부 스토어 CTA 숨김 */
+    var g = guideBook(gameId); if (!g) return null;
+    return KP.h('a', {
+      class: 'gd-guidebook' + (cls ? ' ' + cls : ''), href: g.url, target: '_blank', rel: 'noopener',
+      'data-guide-book': gameId,
+      onclick: function () { try { KP.track('guide_book_click', { game_id: gameId }); } catch (e) {} }
+    }, g.label);
+  }
+  KP.guideBook = guideBook;
+  KP.guideBookLink = guideBookLink;
 
   /* ---------- 보드 그리드 공용 헬퍼 ---------- */
   KP.board = function (opts) {

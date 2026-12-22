@@ -1,0 +1,13 @@
+<svg viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="화투 패 뒷면">
+<rect x="0" y="0" width="120" height="180" rx="10" fill="#B3201B"/>
+<rect x="2.6" y="2.6" width="114.8" height="174.8" rx="8" fill="#B3201B" stroke="#111" stroke-width="5.2"/>
+<rect x="9" y="9" width="102" height="162" rx="5" fill="none" stroke="#FFD45C" stroke-width="2" stroke-dasharray="6 4"/>
+<g transform="translate(60,90)"><circle cx="0" cy="0" r="31" fill="#8E1010" stroke="#FFD45C" stroke-width="2.4"/>
+<g transform="translate(0.0,-15.0) rotate(0)"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#D51E1A" stroke="#FFD45C" stroke-width="1.8"/></g>
+<g transform="translate(14.3,-4.6) rotate(72)"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#D51E1A" stroke="#FFD45C" stroke-width="1.8"/></g>
+<g transform="translate(8.8,12.1) rotate(144)"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#D51E1A" stroke="#FFD45C" stroke-width="1.8"/></g>
+<g transform="translate(-8.8,12.1) rotate(216)"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#D51E1A" stroke="#FFD45C" stroke-width="1.8"/></g>
+<g transform="translate(-14.3,-4.6) rotate(288)"><ellipse cx="0" cy="-8" rx="8" ry="11" fill="#D51E1A" stroke="#FFD45C" stroke-width="1.8"/></g>
+<circle cx="0" cy="0" r="9" fill="#FFD45C" stroke="#111" stroke-width="1.8"/><circle cx="0" cy="0" r="4" fill="#B3201B"/></g>
+<g fill="#FFD45C" opacity=".9"><circle cx="22" cy="22" r="2.4"/><circle cx="98" cy="22" r="2.4"/><circle cx="22" cy="158" r="2.4"/><circle cx="98" cy="158" r="2.4"/></g>
+</svg>

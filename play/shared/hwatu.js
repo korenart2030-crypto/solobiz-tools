@@ -1105,6 +1105,15 @@
         return parts.join(' · ') + ' = ' + s.total + '점';
       }
 
+      function addGuideBtn(box) {
+        try {
+          var g = (KP.guideBookLink && KP.guideBookLink('hwatu', 'gd-guidebook--result'));
+          if (!g || !box) return;
+          var cs = box.querySelector('.ctrls') || null;
+          if (cs) box.insertBefore(g, cs); else box.appendChild(g);
+        } catch (e) {}
+      }
+
       function breakdownEl(res) {
         var bd = KP.h('div', { class: 'mtg__bd', 'data-mtg-breakdown': '1' });
         bd.appendChild(KP.h('div', { class: 'mtg__bdrow' }, [KP.h('b', { text: L('myResultLabel') + ' ' }), KP.h('span', { text: breakdownText(res.winner === 'p' ? res.base : res.lose) })]));
@@ -1138,6 +1147,7 @@
         if (res0.draw) {
           var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-mtg-result', 'draw');
+          addGuideBtn(dbox);
           slot.appendChild(dbox);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
@@ -1164,6 +1174,7 @@
           cleared.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls = cleared.querySelector('.ctrls') || cleared.querySelector('.resultstats') || null;
           if (ctrls) cleared.insertBefore(breakdownEl(res), ctrls); else cleared.appendChild(breakdownEl(res));
+          addGuideBtn(cleared);
           slot.appendChild(cleared);
         } else {
           var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
@@ -1171,6 +1182,7 @@
           box.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls2 = box.querySelector('.resultstats') || box.querySelector('.ctrls') || null;
           if (ctrls2) box.insertBefore(breakdownEl(res), ctrls2); else box.appendChild(breakdownEl(res));
+          addGuideBtn(box);
           slot.appendChild(box);
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }

@@ -3426,6 +3426,163 @@
     }
   }
 
+  /* ------------------------------------------------ 0-pass 스마트 펀널 (리더 게이트)
+     2026-12-22 — GAMEOK `0-pass` 스마트 펀널 미러:
+     열람권 0장(아직 못 연 상태)일 때 리더 잠금 창은 '다음 할 일' 한 단계만 보여 준다.
+     ① 이메일(미등록) → ② 무료 미션(AI 20초) → ③ 친구 초대·공유(무제한).
+     이미 마친 단계는 숨기고, 방금 보던 책 표지 + [방금 보던 책 · 계속하기 →] 미니카드를 띄운다.
+     · 서버·다른 페이지에 영향 없음(비파괴): 게이트가 열려 있을 때 DOM만 정리.
+     · 열람권 ≥1장·잠금 해제·광고 없음 구독자는 기존 화면 그대로(펀널 끔). */
+  var KMF_CSS = '' +
+    '#mz-gate[data-km-funnel="on"] #mz-gate-invite-head,' +
+    '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
+    '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-pickle-aux,' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail,' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-friend{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail,' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-friend{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-offer-mail,' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-pickle-aux{display:none!important}' +
+    '.kmf{border:1.5px solid #D9A94A;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);border-radius:14px;padding:12px 12px 10px;margin:0 0 10px;box-sizing:border-box}' +
+    '.kmf__steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;font-weight:800;color:#6B6558;margin-bottom:7px;line-height:1.3}' +
+    '.kmf__step{padding:3px 8px;border-radius:999px;border:1px solid #D9C99B;background:#fff;white-space:nowrap}' +
+    '.kmf__step.is-done{background:#E8F5EE;border-color:#9FD6C2;color:#0E6B4E}' +
+    '.kmf__step.is-on{background:#1D4ED8;border-color:#1D4ED8;color:#fff}' +
+    '.kmf__h{display:block;font-size:17px;font-weight:900;color:#15202B;line-height:1.35;letter-spacing:-.01em}' +
+    '.kmf__sub{margin:4px 0 8px;font-size:13.5px;line-height:1.5;color:#3F4A57;font-weight:600;word-break:keep-all}' +
+    '.kmf__btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:none;background:linear-gradient(180deg,#FFD875,#F0B63A);color:#2B1C00;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;padding:10px 12px;line-height:1.3;font-family:inherit}' +
+    '.kmf__btn:active{transform:translateY(1px)}' +
+    '.kmf__link{display:block;margin:8px auto 0;text-align:center;font-size:13px;font-weight:800;color:#1D4ED8;background:none;border:none;cursor:pointer;width:100%;padding:4px 0;font-family:inherit}' +
+    '.kmf__ret{display:flex;align-items:center;gap:10px;margin-top:10px;border-top:1px dashed #D9C99B;padding-top:10px}' +
+    '.kmf__cover{width:46px;height:74px;object-fit:cover;border-radius:6px;border:1px solid #D9C99B;flex:none;background:#EFEADF;display:block}' +
+    '.kmf__retx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}' +
+    '.kmf__retx small{font-size:11.5px;font-weight:800;color:#8A5A2B}' +
+    '.kmf__retx b{font-size:14.5px;font-weight:900;line-height:1.3;color:#15202B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.kmf__cont{flex:none;background:#0E7C66;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}' +
+    '.kmf__cont:active{transform:translateY(1px)}';
+  var KMF_T = {
+    ko: { label: '열람권 0장 · 다음 할 일', s1: '① 이메일', s2: '② 미션', s3: '③ 친구 초대·공유',
+          h1: '① 이메일 1초 등록 → 무료 열람권 1장', s1sub: '이메일을 넣으면 그 자리에서 무료 열람권 1장이 지급되고, 지금 보던 이 책을 바로 이어서 볼 수 있어요.',
+          b1: '📩 이메일 등록하고 무료 열람권 받기 →', l1: '이미 등록하셨나요? 이메일로 로그인',
+          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +3장', s2sub: '아래 미션 버튼을 누르고 20초 머물다 돌아오면 열람권 3장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
+          h3: '③ 친구 초대·공유 → 무제한 열람권 +1장씩', s3sub: '공유할 때마다 +1장(횟수 제한 없음). 친구가 이메일로 등록하면 +10장을 더 드려요.',
+          ret: '방금 보던 책', cont: '계속하기 →', contAria: '방금 보던 책 · 계속하기' },
+    en: { label: '0 passes · next step', s1: '① Email', s2: '② Mission', s3: '③ Invite/share',
+          h1: '① Enter your email — 1 free book pass in 1 second', s1sub: 'Your 1 free book pass is added on the spot and you can continue reading this book right away.',
+          b1: '📩 Enter email & get 1 free pass →', l1: 'Already registered? Sign in with email',
+          h2: '② One free mission → 3 book passes', s2sub: 'Tap the mission button below, stay 20 seconds and come back — 3 passes are added. Open this book right away.',
+          h3: '③ Share / invite a friend → +1 pass each, unlimited', s3sub: 'Every share adds +1 pass (no limit). When a friend signs up by email, you get 10 more.',
+          ret: 'Just reading', cont: 'Continue →', contAria: 'Just reading · Continue' },
+    ja: { label: '閲覧券0枚 · 次にすること', s1: '① メール', s2: '② ミッション', s3: '③ 友人招待・共有',
+          h1: '① メール登録1秒 → 無料閲覧券1枚', s1sub: 'メールを入れるとその場で無料閲覧券1枚が付与され、今読んでいたこの本をすぐ続けて読めます。',
+          b1: '📩 メール登録して無料閲覧券をもらう →', l1: '登録済みですか？メールでログイン',
+          h2: '② 無料ミッション1回 → 好きな本の閲覧券+3枚', s2sub: '下のミッションボタンを押して20秒ほどで戻ると、閲覧券3枚が付与されます。今読んでいた本をすぐ開けます。',
+          h3: '③ 友だちに共有・招待 → 無制限に+1枚ずつ', s3sub: '共有するたびに+1枚（回数無制限）。友だちがメール登録するとさらに+10冊。',
+          ret: 'さっき読んでいた本', cont: '続きを読む →', contAria: 'さっき読んでいた本 · 続きを読む' },
+    zh: { label: '閱覽券 0 張 · 下一步', s1: '① 信箱', s2: '② 任務', s3: '③ 好友邀請·分享',
+          h1: '① 填信箱 1 秒 → 免費閱覽券 1 張', s1sub: '填寫信箱後立刻贈送免費閱覽券 1 張，剛剛看的這本書可以馬上接著看。',
+          b1: '📩 填信箱領免費閱覽券 →', l1: '已經註冊過？用信箱登入',
+          h2: '② 免費任務一次 → 想看書的閱覽券 +3 張', s2sub: '點下面的任務按鈕，停留 20 秒回來就送 3 張閱覽券，剛剛看的書可以馬上打開。',
+          h3: '③ 邀請·分享好友 → 每次 +1 張，無限次', s3sub: '每分享一次 +1 張（次數不限）。好友用信箱註冊再送 10 本。',
+          ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' }
+  };
+  function kmfCss() {
+    if (document.getElementById('km-funnel-css')) return;
+    var s = document.createElement('style'); s.id = 'km-funnel-css'; s.textContent = KMF_CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function kmfState() {
+    var slug = state.readerSlug || (pathInfo() && pathInfo().slug) || '';
+    var logged = isLoggedIn() || !!(state.member && (state.member.email || state.member.member_id || state.member.id));
+    var mission = false;
+    try { mission = missionAiDone() || pickleBonusLeft() >= 1; } catch (e1) {}
+    try { if (state.member && (state.member.play_all === true || state.member.play_all === 1 || state.member.play_all === '1' || state.member.ai_done === true || state.member.ai_done === 1)) mission = true; } catch (e2) {}
+    var hasPass = false;
+    try { hasPass = totalFreeLeft() >= 1 || window.__kmReaderUnlocked === true || pickleUnlockedSlug(slug); } catch (e3) {}
+    try { if (typeof isAdFree === 'function' && isAdFree()) hasPass = true; } catch (e4) {}
+    return { on: !hasPass, step: !logged ? 1 : (!mission ? 2 : 3), logged: logged, mission: mission, slug: slug, lang: normalizeGateLang(htmlLang()) };
+  }
+  function kmfBookInfo() {
+    function meta(sel) { try { var m = document.querySelector(sel); return m ? String(m.getAttribute('content') || '') : ''; } catch (e) { return ''; } }
+    var title = meta('meta[property="og:title"]') || meta('meta[name="twitter:title"]') || String(document.title || '');
+    var cover = meta('meta[property="og:image"]') || '';
+    var shortT = title.split(' — ')[0].trim() || title;
+    return { title: shortT, cover: cover };
+  }
+  function kmfEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function applyGateFunnel() {
+    try {
+      var g = document.getElementById('mz-gate');
+      if (!g) return;
+      kmfCss();
+      var st = kmfState();
+      if (!st.on) {
+        if (g.getAttribute('data-km-funnel') === 'on') {
+          g.setAttribute('data-km-funnel', 'off'); g.removeAttribute('data-km-funnel-step');
+        }
+        return;
+      }
+      g.setAttribute('data-km-funnel', 'on');
+      g.setAttribute('data-km-funnel-step', String(st.step));
+      var host = g.querySelector('#mz-gate-invite');
+      if (!host) return;
+      var box = document.getElementById('km-gate-funnel');
+      if (!box || box.parentNode !== host) {
+        box = document.createElement('div');
+        box.id = 'km-gate-funnel'; box.className = 'kmf'; box.setAttribute('data-km-gate-funnel', '1');
+        box.setAttribute('role', 'region');
+        host.insertBefore(box, host.firstChild);
+      }
+      box.style.display = '';
+      var bi = kmfBookInfo();
+      var sig = [st.step, st.lang, st.slug, bi.title, bi.cover].join('|');
+      if (box.getAttribute('data-kmf-sig') === sig) return;
+      box.setAttribute('data-kmf-sig', sig);
+      var T = KMF_T[st.lang] || KMF_T.ko;
+      function chip(n, cls) { return '<span class="kmf__step ' + cls + '" data-kmf-step="' + n + '">' + kmfEsc(T['s' + n]) + '</span>'; }
+      var chips = chip(1, st.step === 1 ? 'is-on' : 'is-done') + '<span aria-hidden="true">→</span>' +
+                  chip(2, st.step === 2 ? 'is-on' : (st.step > 2 ? 'is-done' : '')) + '<span aria-hidden="true">→</span>' +
+                  chip(3, st.step === 3 ? 'is-on' : '');
+      var body = '';
+      if (st.step === 1) {
+        body = '<b class="kmf__h">' + kmfEsc(T.h1) + '</b><p class="kmf__sub">' + kmfEsc(T.s1sub) + '</p>' +
+               '<button type="button" class="kmf__btn" data-km-act="signup" data-km-lang="' + kmfEsc(st.lang) + '" data-km-slug="' + kmfEsc(st.slug) + '">' + kmfEsc(T.b1) + '</button>' +
+               '<button type="button" class="kmf__link" data-km-act="find">' + kmfEsc(T.l1) + '</button>';
+      } else if (st.step === 2) {
+        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>';
+      } else {
+        body = '<b class="kmf__h">' + kmfEsc(T.h3) + '</b><p class="kmf__sub">' + kmfEsc(T.s3sub) + '</p>';
+      }
+      var ret = '<div class="kmf__ret" data-kmf-return="1">' +
+        (bi.cover ? '<img class="kmf__cover" src="' + kmfEsc(bi.cover) + '" alt="">' : '') +
+        '<div class="kmf__retx"><small>' + kmfEsc(T.ret) + '</small><b>' + kmfEsc(bi.title) + '</b></div>' +
+        '<button type="button" class="kmf__cont" data-km-funnel-cont="1" aria-label="' + kmfEsc(T.contAria) + '">' + kmfEsc(T.cont) + '</button>' +
+        '</div>';
+      box.innerHTML = '<div class="kmf__steps" aria-label="' + kmfEsc(T.label) + '">' + chips + '</div>' + body + ret;
+      box.setAttribute('data-km-funnel-step', String(st.step));
+    } catch (e) {}
+  }
+  function initGateFunnel() {
+    try {
+      if (window.__kmGateFunnelInit) return;
+      window.__kmGateFunnelInit = true;
+      document.addEventListener('km:member', function () { setTimeout(applyGateFunnel, 60); });
+      document.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-km-funnel-cont]') : null;
+        if (!b) return;
+        ev.preventDefault();
+        var g = document.getElementById('mz-gate');
+        if (!g) return;
+        var x = g.querySelector('.mz-gate__x');
+        if (x) { try { x.click(); } catch (e1) {} }
+        try { window.scrollTo(0, 0); } catch (e2) {}
+      }, true);
+      setInterval(applyGateFunnel, 700);
+      applyGateFunnel();
+    } catch (e) {}
+  }
+
   /* 공개 API */
   window.KorenartMember = {
     openModal: function (view, ctx) { openModal(view, Object.assign({ lang: currentLang() }, ctx || {})); },
@@ -3455,6 +3612,8 @@
     clearSession: clearSession,
     apiBase: apiBase,
     hasApi: hasApi,
+    gateFunnel: function () { return kmfState(); },
+    applyGateFunnel: applyGateFunnel,
     version: D.version
   };
 
@@ -3469,4 +3628,5 @@
   } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+  try { initGateFunnel(); } catch (e) {}
 })();
