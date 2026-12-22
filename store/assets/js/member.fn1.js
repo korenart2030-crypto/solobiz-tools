@@ -150,12 +150,18 @@
 
   /* ------------------------------------------------ language */
   function normLang(l) {
-    l = String(l || "").toLowerCase();
+    l = String(l || "").toLowerCase().replace(/_/g, "-");
     if (l.indexOf("zh") === 0) return "zh";
     if (l.indexOf("ja") === 0 || l === "jp") return "ja";
     if (l.indexOf("en") === 0) return "en";
+    /* 2026-12-22 — 7개국 확장: de/fr/es 도 버리지 않고 그대로 API 로 전달한다 (서버 메일·오류 문구가 현지어로 나오게) */
+    if (l === "de" || l.indexOf("de-") === 0 || l === "deutsch") return "de";
+    if (l === "fr" || l.indexOf("fr-") === 0 || l === "français" || l === "francais") return "fr";
+    if (l === "es" || l.indexOf("es-") === 0 || l === "español" || l === "espanol") return "es";
     return "ko";
   }
+  /* UI 문구 표(D.langs·X·ERR 등)는 아직 4개국뿐 — de/fr/es 는 한국어 대신 영어 표로 폴백한다 */
+  function fallbackLang(lang) { return (lang === "de" || lang === "fr" || lang === "es") ? "en" : "ko"; }
   function htmlLang() { return normLang(document.documentElement.getAttribute("lang")); }
   function pathInfo() {
     var path = location.pathname;
@@ -182,9 +188,9 @@
     return htmlLang();
   }
 
-  function T(lang) { return D.langs[lang] || D.langs.ko || { ui: {} }; }
+  function T(lang) { return D.langs[lang] || D.langs[fallbackLang(lang)] || D.langs.ko || { ui: {} }; }
   function UI(lang) { return T(lang).ui || {}; }
-  function bannerFor(lang) { return (D.banner && (D.banner[lang] || D.banner.ko)) || ""; }
+  function bannerFor(lang) { return (D.banner && (D.banner[lang] || D.banner[fallbackLang(lang)] || D.banner.ko)) || ""; }
 
   /* ------------------------------------------------ extra copy (4개국어) */
   var X = {
@@ -430,7 +436,7 @@
       zh: "魔術連結已過期或不正確，請重新以電子郵件取得。"
     }
   };
-  function x(key, lang) { return (X[key] && (X[key][lang] || X[key].ko)) || ""; }
+  function x(key, lang) { return (X[key] && (X[key][lang] || X[key][fallbackLang(lang)] || X[key].ko)) || ""; }
 
   /* v5 원클릭 인증/열람 문구 — member-data.js 의 D.claim[lang] 에서 읽는다(없으면 X 표로 폴백) */
   var XFALL = {
@@ -473,10 +479,12 @@
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
-    var c = D.claim && (D.claim[lang] || D.claim.ko);
+    var c = D.claim && (D.claim[lang] || D.claim[fallbackLang(lang)] || D.claim.ko);
     if (c && c[key] != null && c[key] !== "") return String(c[key]);
+    var cf = D.claim && D.claim[fallbackLang(lang)];
+    if (cf && cf[key] != null && cf[key] !== "") return String(cf[key]);
     if (D.claim && D.claim.ko && D.claim.ko[key] != null) return String(D.claim.ko[key]);
-    if (XFALL[key]) return XFALL[key][lang] || XFALL[key].ko || "";
+    if (XFALL[key]) return XFALL[key][lang] || XFALL[key][fallbackLang(lang)] || XFALL[key].ko || "";
     return x(key, lang);
   }
   function nfmt(str, n) { return String(str || "").replace(/\{N\}/g, String(n == null ? 0 : n)); }
@@ -568,7 +576,7 @@
     if (code === "TIMEOUT") return x("timeout_error", lang);
     if (typeof code === "string" && err && err.message) return String(err.message);
     if (/aborted/i.test(String((err && err.message) || ""))) return x("timeout_error", lang);
-    var table = ERR[lang] || ERR.ko;
+    var table = ERR[lang] || ERR[fallbackLang(lang)] || ERR.ko;
     return table[code] || table.SERVER_ERROR;
   }
 
@@ -1078,7 +1086,7 @@
     lang = normLang(lang);
     var cfg = aiMissionCfg(lang);
     if (!cfg) return "";
-    var t = AIM_TXT[lang] || AIM_TXT.ko;
+    var t = AIM_TXT[lang] || AIM_TXT[fallbackLang(lang)] || AIM_TXT.ko;
     var done = missionAiDone();
     var of = cfg.offer || null;
     var title = (of && of.mTitle) ? String(of.mTitle).replace("{partner}", cfg.partner) : String(t.title).replace("{partner}", cfg.partner);
@@ -1191,7 +1199,7 @@
     } catch (e) {}
   }
   function aimAuxLabelHtml(lang) {
-    var t = AIM_TXT[normLang(lang)] || AIM_TXT.ko;
+    var t = AIM_TXT[normLang(lang)] || AIM_TXT[fallbackLang(normLang(lang))] || AIM_TXT.ko;
     return '<p class="km-aimis__aux" data-km-aim-aux="1">' + esc(t.aux) + '</p>';
   }
   /* 회원 페이지에서 AI 미션 링크를 누르고 20초 이상 머물렀다 돌아오면(monetize.js 가 없는 페이지) 3장 지급 */
@@ -1416,7 +1424,7 @@
     var lang = modalLang();
     var errEl = document.getElementById("km-su-err");
     var email = (($("#km-su-email") || {}).value || "").trim();
-    var selLang = (($("#km-su-lang") || {}).value || lang);
+    var selLang = normLang((($("#km-su-lang") || {}).value || lang));
     var ref = getRef();   /* 화면 입력칸 없음 — ?ref= 초대 링크로 들어온 값만 백그라운드로 사용 */
     var interests = $$("#km-su-interests .km-chip[aria-pressed='true']").map(function (b) { return b.getAttribute("data-km-interest"); });
     var consNews = !!($("#km-su-news") && $("#km-su-news").checked);
@@ -1499,7 +1507,7 @@
     if (input) input.removeAttribute("aria-invalid");
     if (!hasApi()) { openModal("signup", { email: email, lang: lang, ref: getRef() }); return; }
     var interests = toServerInterests((D.interests && D.interests.length) ? D.interests.slice() : ["money"]);
-    var payload = { email: email, lang: lang, interests: interests, consent_newsletter: true, consent_privacy: true };
+    var payload = { email: email, lang: normLang(lang), interests: interests, consent_newsletter: true, consent_privacy: true };
     var ref = getRef();
     if (ref) payload.referred_by = ref;
     busy = true;
@@ -2034,7 +2042,7 @@
     var errEl = document.getElementById("km-mp-signup-err");
     var btn = document.getElementById("km-mp-signup-submit");
     var email = (($("#km-mp-email") || {}).value || "").trim();
-    var selLang = (($("#km-mp-lang") || {}).value || lang);
+    var selLang = normLang((($("#km-mp-lang") || {}).value || lang));
     var ref = getRef();   /* 화면 입력칸 없음 — ?ref= 초대 링크로 들어온 값만 백그라운드로 사용 */
     var picks = $$("#km-mp-interests-new .km-chip[aria-pressed='true']").map(function (b) { return b.getAttribute("data-km-interest"); });
     var consNews = !!($("#km-mp-news-signup") && $("#km-mp-news-signup").checked);
@@ -2087,7 +2095,7 @@
     if (!hasApi()) { err(x("service_pending", lang)); return; }
     var btn = inline ? $("#km-mp-find-submit") : $("#km-find-submit");
     if (btn) { btn.disabled = true; btn.textContent = UI(lang).magic_working || "…"; }
-    apiPost("request_magic_link", { email: email, lang: lang }).then(function (data) {
+    apiPost("request_magic_link", { email: email, lang: normLang(lang) }).then(function (data) {
       if (inline) {
         var box = document.getElementById("km-mp-find-done");
         if (box) box.innerHTML = '<p class="km-ok">' + esc((data && data.message) || UI(lang).magic_sent || "") + "</p>";
@@ -2122,7 +2130,7 @@
     if (!hasApi()) { err(x("service_pending", lang)); return; }
     var btn = inline ? $("[data-km-act='mp-coupon-apply']") : $("#km-coupon-apply");
     if (btn) { btn.disabled = true; btn.textContent = x("coupon_working", lang); }
-    apiPost("redeem_coupon", { coupon_code: code, slug: slug }).then(function (data) {
+    apiPost("redeem_coupon", { coupon_code: code, slug: slug, lang: normLang(lang) }).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("coupon_apply", lang); }
       if (!data || data.unlocked_slug !== slug) { err(errText({ code: "SERVER_ERROR" }, lang)); return; }
       lsDel(K.coupon);
@@ -2614,10 +2622,13 @@
     renderGateCreditCta();
   }
   function normalizeGateLang(l) {
-    l = String(l || "").toLowerCase();
+    l = String(l || "").toLowerCase().replace(/_/g, "-");
     if (l.indexOf("zh") === 0) return "zh";
     if (l.indexOf("ja") === 0) return "ja";
     if (l.indexOf("en") === 0) return "en";
+    if (l === "de" || l.indexOf("de-") === 0) return "de";
+    if (l === "fr" || l.indexOf("fr-") === 0) return "fr";
+    if (l === "es" || l.indexOf("es-") === 0) return "es";
     return "ko";
   }
   function mountGate(el, opts) {
@@ -3052,7 +3063,7 @@
     if (claimTok) {
       removeUrlParam("claim");
       if (!hasApi()) { state.magicError = "offline"; renderMemberPage(); return; }
-      apiPost("claim", { claim: claimTok, lang: state.memberLang || currentLang() }).then(function (data) {
+      apiPost("claim", { claim: claimTok, lang: normLang(state.memberLang || currentLang()) }).then(function (data) {
         if (data && data.token) setSession(data.token, data.member);
         if (data && data.member && data.member.lang) state.memberLang = normLang(data.member.lang);
         var n = Number((state.member || {}).free_credits) || 0;
@@ -3073,7 +3084,7 @@
     if (magic) {
       removeUrlParam("magic");
       if (!hasApi()) { state.magicError = "offline"; renderMemberPage(); return; }
-      apiPost("magic", { m: magic }).then(function (data) {
+      apiPost("magic", { m: magic, lang: normLang(state.memberLang || currentLang()) }).then(function (data) {
         if (data && data.token) setSession(data.token, data.member);
         renderMemberPage();
       }).catch(function (err) {
@@ -3293,7 +3304,7 @@
       removeUrlParam("magic");
       var mlang = currentLang();
       if (!hasApi()) { toast(x("service_pending", mlang)); return true; }
-      apiPost("magic", { m: magicTok, lang: mlang }).then(function (data) {
+      apiPost("magic", { m: magicTok, lang: normLang(mlang) }).then(function (data) {
         if (data && data.token) setSession(data.token, data.member);
         var l2 = currentLang();
         toast(x("magic_login_ok", l2), 6000);
@@ -3309,7 +3320,7 @@
     removeUrlParam("claim");
     var lang = currentLang();
     if (!hasApi()) { toast(x("service_pending", lang)); return true; }
-    apiPost("claim", { claim: tok, lang: lang }).then(function (data) {
+    apiPost("claim", { claim: tok, lang: normLang(lang) }).then(function (data) {
       if (data && data.token) setSession(data.token, data.member);
       var l2 = currentLang();
       var n = Number((state.member || {}).free_credits) || 0;

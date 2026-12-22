@@ -650,7 +650,7 @@
   KP.gate = (function () {
     var FREE = 2;
     var SUB_DEFAULT = 'https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH';
-    var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1';
+    var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1', K_REF = 'korenart_ref_code_v1';
     var K_GAMES = 'knplay_unlocked_games_v1', K_AI = 'knplay_ai_unlocked_v1', K_WAIT = 'knplay_ai_wait_v1';
     var K_PASS = 'knplay_allgames_pass_v1';   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
     var K_REFS = 'knplay_ref_shared_v1', K_AIDONE = 'knplay_ai_done_v1';
@@ -850,10 +850,14 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('gateEmailBad'); input.setAttribute('aria-invalid', 'true'); try { input.focus(); } catch (e) {} return; }
         input.removeAttribute('aria-invalid');
         btn.disabled = true; btn.textContent = KP.t('gateSending');
-        apiPost('signup', { email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true })
+        var sbody = { email: em, lang: KP.lang, interests: ['living'], consent_newsletter: true, consent_privacy: true };
+        var refc = g(K_REF);
+        if (refc && refc !== 'friend') sbody.referred_by = refc;
+        apiPost('signup', sbody)
           .then(function (data) {
             if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
             s(K_EMAIL, em);
+            try { if (g(K_REF)) localStorage.removeItem(K_REF); } catch (e0) {}
             var gid = pending ? pending.id : '';
             if (gid) unlockGame(gid);
             persist('email', gid);
@@ -1096,6 +1100,50 @@
           var qs = q.toString();
           try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
         }
+      } catch (e) {}
+      consumeMailLink();
+    }
+    /* 2026-12-22 — 7개국(de/fr/es 포함) 메일 링크: /play/<lang>/?magic=TOKEN · ?claim=TOKEN · ?ref=CODE
+       · magic → action=magic  → 같은 회원 토큰 키(korenart_member_token_v1) 저장 + 이메일 저장
+       · claim → action=claim  → 이메일 인증 + 무료 열람권 +1 + 자동 로그인
+       · ref   → 추천 코드 기억 → 이메일 등록(signup) 때 referred_by 로 전달 (친구 등록 시 추천인 +10장)
+       worker 의 claimLinkFor/memberMagicLink/referralLinkOf 가 de/fr/es 를 /play/<lang>/ 로 보내므로 여기서 받는다. */
+    function consumeMailLink() {
+      try {
+        var q = new URLSearchParams(location.search);
+        var magic = q.get('magic') || '';
+        var claim = q.get('claim') || '';
+        var ref = q.get('ref') || '';
+        if (ref && !magic && !claim) {
+          if (ref !== 'friend') { try { s(K_REF, String(ref).trim().toUpperCase()); } catch (e) {} }
+          q.delete('ref');
+          var qsr = q.toString();
+          try { history.replaceState(null, '', location.pathname + (qsr ? '?' + qsr : '') + location.hash); } catch (e) {}
+          return;
+        }
+        if (!magic && !claim) return;
+        q.delete('magic'); q.delete('claim');
+        var qs = q.toString();
+        try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
+        var action = magic ? 'magic' : 'claim';
+        var payload = magic ? { m: magic, lang: KP.lang } : { claim: claim, lang: KP.lang };
+        apiPost(action, payload).then(function (data) {
+          if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
+          var m = data && data.member;
+          if (m) {
+            if (m.email) s(K_EMAIL, m.email);
+            try { localStorage.setItem('korenart_member_v1', JSON.stringify(m)); } catch (e) {}
+            if (m.play_all === true || m.play_all === 1) unlockAll();
+            if (m.play_games) {
+              var list = Array.isArray(m.play_games) ? m.play_games : String(m.play_games).split(',');
+              list.forEach(function (x) { if (x) unlockGame(String(x).trim()); });
+            }
+          }
+          try { KP.toast(KP.t('gateEmailOk')); } catch (e) {}
+          try { renderKeepBar(); renderUnlockBar(); } catch (e) {}
+        }).catch(function () {
+          try { KP.toast(KP.t('gateEmailErr')); } catch (e) {}
+        });
       } catch (e) {}
     }
     function checkReturn() {
