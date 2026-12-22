@@ -1140,6 +1140,10 @@ table.src-tbl a:hover{text-decoration:underline}
     var box = $("revenue"); if (!box) return;
     var k = d.kpi || {}, ex = d.extras || {}, subs = d.subs || {};
     var by = subs.by_source || {}, md = subs.mrr_detail || {};
+    var ybs = subs.yearly_by_source || {}, mbs = subs.monthly_by_source || {};
+    var gY = Number(ybs.groble || 0), pY = Number(ybs.polar || 0), cY = Number(ybs.creem || 0);
+    var gM = Number(mbs.groble || 0), pM = Number(mbs.polar || 0), cM = Number(mbs.creem || 0);
+    var gO = Math.max(0, Number(by.groble || 0) - gY - gM), pO = Math.max(0, Number(by.polar || 0) - pY - pM), cO = Math.max(0, Number(by.creem || 0) - cY - cM);
     var groble = Number(by.groble || 0), polar = Number(by.polar || 0), creem = Number(by.creem || 0);
     var mrrKrw = Number(subs.mrr_krw || 0), mrrUsd = Number(subs.mrr_usd || 0), mrrJpy = Number(subs.mrr_jpy || 0);
     var mrrRef = Math.round(mrrKrw + mrrUsd * FX.usdKrw + mrrJpy * FX.jpyKrw);
@@ -1163,13 +1167,13 @@ table.src-tbl a:hover{text-decoration:underline}
     html += '<div class="rev-big">' +
       '<div class="rev-card real"><div class="rev-k">활성 구독자</div><div class="rev-v">' + fmtNum(active) + '<small>명</small></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '</b>명 · 연 구독 <b>' + fmtNum(yearlyAct) + '</b>명 · 기타 <b>' + fmtNum(otherAct) + '</b>명<br>그로블 <b>' + fmtNum(groble) + '</b> · Polar <b>' + fmtNum(polar) + '</b> · Creem <b>' + fmtNum(creem) + '</b></div></div>' +
       '<div class="rev-card real"><div class="rev-k">구독률</div><div class="rev-v">' + pctStr(rate) + '</div><div class="rev-s">활성 구독자 ÷ 전체 이메일 회원 <b>' + fmtNum(emailTotal) + '명</b></div></div>' +
-      '<div class="rev-card real"><div class="rev-k">월 반복 수익(MRR) 참고</div><div class="rev-v">' + fmtKrw(mrrRef) + '</div><div class="rev-s">₩' + fmtNum(mrrKrw) + ' + US$' + (Math.round(mrrUsd * 100) / 100).toFixed(2) + ' + ¥' + fmtNum(mrrJpy) + ' 환산</div></div>' +
+      '<div class="rev-card real"><div class="rev-k">월 반복 수익(MRR) 참고</div><div class="rev-v">' + fmtKrw(mrrRef) + '</div><div class="rev-s">₩' + fmtNum(mrrKrw) + ' + US$' + (Math.round(mrrUsd * 100) / 100).toFixed(2) + ' + ¥' + fmtNum(mrrJpy) + ' 환산<br>연 구독은 연 요금 ÷ 12 월 환산</div></div>' +
       '</div>';
     html += '<div class="rev-grid">' +
       '<div class="rev-card real"><div class="rev-k">구독 유형 분리 <span class="chip chip-real">실측</span></div><div class="rev-v rev-v-split"><span class="nb">월 구독 ' + fmtNum(monthlyAct) + '<small>명</small></span> · <span class="nb">연 구독 ' + fmtNum(yearlyAct) + '<small>명</small></span></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '명</b> · 연 구독 <b>' + fmtNum(yearlyAct) + '명</b> · 기타 <b>' + fmtNum(otherAct) + '명</b> (활성 회원 sub_plan 상품명 기준)</div></div>' +
-      '<div class="rev-card real"><div class="rev-k">그로블 (KO) <span class="chip chip-real">실측</span></div><div class="rev-v">' + fmtKrw(Number(md.groble_krw || 0)) + '<small>/월</small></div><div class="rev-s">' + fmtNum(groble) + '명 × 월 ₩2,900 · 앱카드·간편결제</div></div>' +
-      '<div class="rev-card real"><div class="rev-k">Polar (EN·ZH·JA) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.polar_usd || 0)).toFixed(2) + ' <small>· ¥' + fmtNum(Number(md.polar_jpy || 0)) + '</small></div><div class="rev-s">' + fmtNum(polar) + '명 · JA ¥390/월 · EN·ZH $2.99/월 · Apple Pay·Google Pay</div></div>' +
-      '<div class="rev-card real"><div class="rev-k">Creem (USD 보조) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.creem_usd || 0)).toFixed(2) + '<small>/월</small></div><div class="rev-s">' + fmtNum(creem) + '명 · $2.99/월 · 달러 결제 백업 경로</div></div>' +
+      '<div class="rev-card real"><div class="rev-k">그로블 (KO) <span class="chip chip-real">실측</span></div><div class="rev-v">' + fmtKrw(Number(md.groble_krw || 0)) + '<small>/월</small></div><div class="rev-s">월 ' + fmtNum(gM) + '명 × ₩2,900' + (gY ? ' · 연 ' + fmtNum(gY) + '명 × ₩24,300÷12(₩2,025)' : '') + (gO ? ' · 기타 ' + fmtNum(gO) + '명' : '') + ' · 앱카드·간편결제</div></div>' +
+      '<div class="rev-card real"><div class="rev-k">Polar (EN·ZH·JA) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.polar_usd || 0)).toFixed(2) + ' <small>· ¥' + fmtNum(Number(md.polar_jpy || 0)) + '</small></div><div class="rev-s">월 ' + fmtNum(pM) + '명 · JA ¥390/월 · EN·ZH $2.99/월' + (pY ? ' · 연 ' + fmtNum(pY) + '명 ÷12($24.99·¥3,290)' : '') + (pO ? ' · 기타 ' + fmtNum(pO) + '명' : '') + ' · Apple Pay·Google Pay</div></div>' +
+      '<div class="rev-card real"><div class="rev-k">Creem (USD 보조) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.creem_usd || 0)).toFixed(2) + '<small>/월</small></div><div class="rev-s">월 ' + fmtNum(cM) + '명 · $2.99/월' + (cY ? ' · 연 ' + fmtNum(cY) + '명 ÷12($24.99)' : '') + (cO ? ' · 기타 ' + fmtNum(cO) + '명' : '') + ' · 달러 결제 백업 경로</div></div>' +
       '<div class="rev-card real"><div class="rev-k">광고 없이 이용 중</div><div class="rev-v">' + fmtNum(subs.ad_free_active || 0) + '<small>명</small></div><div class="rev-s">ad_free_until 유효(구독·일회권 포함)</div></div>' +
       '</div>';
     if (statusHtml) html += '<div class="rev-status"><span class="rev-s" style="font-weight:800">구독 상태 분포</span>' + statusHtml + '</div>';
@@ -1188,7 +1192,7 @@ table.src-tbl a:hover{text-decoration:underline}
   function renderRevNotes() {
     var box = $("revNotes"); if (!box) return;
     box.innerHTML =
-      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>sub_plan</code>·<code>lang</code>을 집계한 값입니다. 월 구독 / 연 구독 분리는 활성 회원의 <code>sub_plan</code>(그로블·Polar 상품명)에 연간·연 구독·annual·yearly·12개월이 있으면 연 구독, 월·월간·monthly가 있으면 월 구독, 기간 표기가 없는 무광고 구독 상품(그로블 기본 월 구독)은 월 구독, 그 외는 기타로 나눈 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원.</p>' +
+      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>sub_plan</code>·<code>lang</code>을 집계한 값입니다. 월 구독 / 연 구독 분리는 활성 회원의 <code>sub_plan</code>(그로블·Polar 상품명)에 연간·연 구독·annual·yearly·12개월이 있으면 연 구독, 월·월간·monthly가 있으면 월 구독, 기간 표기가 없는 무광고 구독 상품(그로블 기본 월 구독)은 월 구독, 그 외는 기타로 나눈 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원. MRR은 월 구독은 월 요금, 연 구독은 연 요금 ÷ 12(그로블 ₩24,300÷12=₩2,025 · Polar $24.99÷12=$2.0825 · ¥3,290÷12≈¥274.17 · Creem $24.99÷12)로 월 환산해 합산합니다.</p>' +
       '<p class="formula">• <b>추정</b>은 직접 연동 전 가정입니다 — 광고: 유효 노출 1,000회당 ₩' + fmtNum(EST.adRpmKrw) + ' · 제휴: 클릭당 ₩' + fmtNum(EST.affPerClickKrw) + ' · 도서: 구매 클릭 × 전환 ' + EST.bookConvPct + '% × 평균 ₩' + fmtNum(EST.bookPriceKrw) + '. 실제 입금액은 각 플랫폼 대시보드(수익원·정산 총괄표 탭 참고)에서 확인하세요.</p>' +
       '<p class="formula">• 참고 환율: 1 USD = ₩' + fmtNum(FX.usdKrw) + ' · 100 JPY = ₩' + fmtNum(Math.round(FX.jpyKrw * 100)) + '. 표시용 환산이며 실제 정산 환율과 다릅니다.</p>';
   }
