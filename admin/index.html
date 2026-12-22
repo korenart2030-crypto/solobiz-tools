@@ -241,6 +241,8 @@ details.drill>summary small{font-size:12px;font-weight:600;color:var(--muted)}
 .rev-card{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#FDFCF8;min-width:0}
 .rev-card.real{border-color:#A7D8C0;background:linear-gradient(180deg,#F7FDF9,#F1FAF4)}
 .rev-card.est{border-color:#EFD9A6;background:linear-gradient(180deg,#FFFCF2,#FBF6E6)}
+.rev-v.rev-v-split{font-size:clamp(17px,1.6vw,20px);line-height:1.4}
+.rev-v .nb{white-space:nowrap}
 .rev-k{font-size:12px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .rev-v{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin:4px 0 2px;overflow-wrap:anywhere}
 .rev-v small{font-size:.52em;font-weight:800;color:var(--muted)}
@@ -1164,7 +1166,7 @@ table.src-tbl a:hover{text-decoration:underline}
       '<div class="rev-card real"><div class="rev-k">월 반복 수익(MRR) 참고</div><div class="rev-v">' + fmtKrw(mrrRef) + '</div><div class="rev-s">₩' + fmtNum(mrrKrw) + ' + US$' + (Math.round(mrrUsd * 100) / 100).toFixed(2) + ' + ¥' + fmtNum(mrrJpy) + ' 환산</div></div>' +
       '</div>';
     html += '<div class="rev-grid">' +
-      '<div class="rev-card real"><div class="rev-k">구독 유형 분리 <span class="chip chip-real">실측</span></div><div class="rev-v">월 구독 ' + fmtNum(monthlyAct) + '<small>명</small> · 연 구독 ' + fmtNum(yearlyAct) + '<small>명</small></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '명</b> · 연 구독 <b>' + fmtNum(yearlyAct) + '명</b> · 기타 <b>' + fmtNum(otherAct) + '명</b> (활성 회원 sub_plan 상품명 기준)</div></div>' +
+      '<div class="rev-card real"><div class="rev-k">구독 유형 분리 <span class="chip chip-real">실측</span></div><div class="rev-v rev-v-split"><span class="nb">월 구독 ' + fmtNum(monthlyAct) + '<small>명</small></span> · <span class="nb">연 구독 ' + fmtNum(yearlyAct) + '<small>명</small></span></div><div class="rev-s">월 구독 <b>' + fmtNum(monthlyAct) + '명</b> · 연 구독 <b>' + fmtNum(yearlyAct) + '명</b> · 기타 <b>' + fmtNum(otherAct) + '명</b> (활성 회원 sub_plan 상품명 기준)</div></div>' +
       '<div class="rev-card real"><div class="rev-k">그로블 (KO) <span class="chip chip-real">실측</span></div><div class="rev-v">' + fmtKrw(Number(md.groble_krw || 0)) + '<small>/월</small></div><div class="rev-s">' + fmtNum(groble) + '명 × 월 ₩2,900 · 앱카드·간편결제</div></div>' +
       '<div class="rev-card real"><div class="rev-k">Polar (EN·ZH·JA) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.polar_usd || 0)).toFixed(2) + ' <small>· ¥' + fmtNum(Number(md.polar_jpy || 0)) + '</small></div><div class="rev-s">' + fmtNum(polar) + '명 · JA ¥390/월 · EN·ZH $2.99/월 · Apple Pay·Google Pay</div></div>' +
       '<div class="rev-card real"><div class="rev-k">Creem (USD 보조) <span class="chip chip-real">실측</span></div><div class="rev-v">US$' + (Number(md.creem_usd || 0)).toFixed(2) + '<small>/월</small></div><div class="rev-s">' + fmtNum(creem) + '명 · $2.99/월 · 달러 결제 백업 경로</div></div>' +
