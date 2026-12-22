@@ -571,6 +571,15 @@
         bd = s.bd; hashes = s.hashes; moveNum = s.moveNum; passes = s.passes; aiPassStreak = s.aiPassStreak || 0; capB = s.capB || 0; capW = s.capW || 0;
         turn = 1; paint(); updateStatus();
       }
+      function addGuideBtn(box, sel) {
+        try {
+          var g = (KP.guideBookLink && KP.guideBookLink('go', 'gd-guidebook--result'));
+          if (!g || !box) return;
+          if (sel) { try { g.style.maxWidth = '380px'; g.style.margin = '8px auto 0'; } catch (eS) {} }
+          var cs = box.querySelector(sel || '.ctrls') || null;
+          if (cs) box.insertBefore(g, cs); else box.appendChild(g);
+        } catch (e) {}
+      }
       function showWinPop(title, scoreTxt, reason) {
         try {
           closeWinPop();
@@ -598,6 +607,7 @@
           pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
           escHandler = function (ev) { if (ev && (ev.key === 'Escape' || ev.key === 'Esc')) close(); };
           document.addEventListener('keydown', escHandler, true);
+          addGuideBtn(pop, '.gowinpop__btns');
           gv.appendChild(pop);
         } catch (e) {}
       }
@@ -618,13 +628,17 @@
           var title = (KP.u && KP.u('goWinCeleb')) || KP.t('goWin');
           updateStatus(title);
           if (KP.sfx) KP.sfx.play('win');
-          holder.appendChild(ctx.clearStage({ title: title, sub: scoreTxt, stars: '★★★' }));
+          var wbox = ctx.clearStage({ title: title, sub: scoreTxt, stars: '★★★' });
+          addGuideBtn(wbox);
+          holder.appendChild(wbox);
           vc('me', 'win', '', { ms: 1500 });
           showWinPop(title, scoreTxt, reason || (auto ? 'auto' : 'manual'));
         } else {
           updateStatus(KP.t('loseTitle'));
           if (KP.sfx) KP.sfx.play('lose');
-          holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt }));
+          var lbox = ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt });
+          addGuideBtn(lbox);
+          holder.appendChild(lbox);
           vc('opp', 'lose', '', { ms: 1500 });
         }
       }

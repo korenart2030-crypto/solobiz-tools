@@ -5191,6 +5191,14 @@
    "store": "https://korenart.kr/store/p/ko/janggi-guide-kr.html",
    "price": "",
    "in_store": true
+  },
+  "baduk-guide-kr": {
+   "slug": "baduk-guide-kr",
+   "lang": "ko",
+   "url": null,
+   "store": "https://korenart.kr/store/p/ko/baduk-guide-kr.html",
+   "price": "",
+   "in_store": true
   }
  }
 }
