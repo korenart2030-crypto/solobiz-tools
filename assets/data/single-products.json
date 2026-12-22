@@ -1082,6 +1082,222 @@
         "currency": "usd",
         "price": 3.99
       }
+    },
+    "camping-car": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "FH2qYD",
+        "url": "https://www.groble.im/products/FH2qYD",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-civil9-english": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "EYwQVv",
+        "url": "https://www.groble.im/products/EYwQVv",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "go-baduk-kr": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "4ExbBV",
+        "url": "https://www.groble.im/products/4ExbBV",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "golf-90-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "VAjZLk",
+        "url": "https://www.groble.im/products/VAjZLk",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "janggi-kr": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "CF7ZEY",
+        "url": "https://www.groble.im/products/CF7ZEY",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "music-hobby": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "L6XTJS",
+        "url": "https://www.groble.im/products/L6XTJS",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "ncs-core": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "kvNBFx",
+        "url": "https://www.groble.im/products/kvNBFx",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "parenting-teen-guide": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "MzZFub",
+        "url": "https://www.groble.im/products/MzZFub",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "pet-care-guide": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "RtmHzG",
+        "url": "https://www.groble.im/products/RtmHzG",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "plant-care-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "U7C3xn",
+        "url": "https://www.groble.im/products/U7C3xn",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "product-photo-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "2yHNQE",
+        "url": "https://www.groble.im/products/2yHNQE",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "running-posture": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "FH2FYD",
+        "url": "https://www.groble.im/products/FH2FYD",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "chess-en": {
+      "en": {
+        "provider": "polar",
+        "product_id": "f5862073-4898-464b-80fb-9ba2233c127f",
+        "url": "https://buy.polar.sh/polar_cl_e4jAxBcwIOQvaoilqGq0mEwePO8gPP7HxTSrM0nR5qz",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "shortform-ops": {
+      "en": {
+        "provider": "polar",
+        "product_id": "7c66994e-13c1-4558-81f2-d44959ac8160",
+        "url": "https://buy.polar.sh/polar_cl_tNb34zxQIwTqaq9zFcjiAfCWNoVHFm6nCeyUq0vn7va",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "two-hour-focus": {
+      "en": {
+        "provider": "polar",
+        "product_id": "1c42db5a-247e-42c7-8c09-acbdfda53eb2",
+        "url": "https://buy.polar.sh/polar_cl_ToCJLTpmHnY6EI93f309UFBwgSwxt3jdSg3FD0ZBHEN",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "zero-ad-regulars": {
+      "en": {
+        "provider": "polar",
+        "product_id": "91440850-0fde-43f3-b302-4af69c84bd47",
+        "url": "https://buy.polar.sh/polar_cl_yMXGxWs7PA66qdAnkdFLGjcEAUsqxJ92jM4Yl1w3mmO",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "cafe-cost-kit": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "78d74769-2409-43a0-8963-417c994eb99c",
+        "url": "https://buy.polar.sh/polar_cl_ysXyY2FiIJTVWRxsLmZQrZXNqPUcLGiViTnqz25Zm8A",
+        "currency": "jpy",
+        "price": 500
+      }
+    },
+    "lang-daily-conversations": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "0ff228e7-efea-4505-8bc9-e2bb9554dbc7",
+        "url": "https://buy.polar.sh/polar_cl_kXrGVY9FMG2ImcXbcIu3MoOXu0oxc1LJhCmP12534WY",
+        "currency": "jpy",
+        "price": 500
+      }
+    },
+    "one-line-biz": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "eaef1d41-60c5-4ea6-a44d-1fc479eec733",
+        "url": "https://buy.polar.sh/polar_cl_OIMjirYw8uEESAIr68DjSFfyiRWgCUDD5aFcv2NbOxM",
+        "currency": "jpy",
+        "price": 400
+      }
+    },
+    "quiet-closer": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "8165a652-9003-4d5d-b4f9-fce4f3cd9b8b",
+        "url": "https://buy.polar.sh/polar_cl_cHiEA5KosqlySlqSwbZNdyulOrZ6Qk7YqAqud4H3qCS",
+        "currency": "jpy",
+        "price": 400
+      }
+    },
+    "multi-lang-flashcard": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "d0a30964-fb18-4ede-ac6c-3df627910127",
+        "url": "https://buy.polar.sh/polar_cl_HpQ88EdHifrhLaagM58i9NAn7rWPlL4QBvN752WQlSW",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "study-exam-kit": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "0f5f6c86-8cd1-4b8f-b7e3-874858a2872b",
+        "url": "https://buy.polar.sh/polar_cl_1wZg5qeTFQUK3o975sEkkqs36VL17uFgCJcJb1tA2kY",
+        "currency": "usd",
+        "price": 3.99
+      }
+    },
+    "medical-claim-kit": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "db0f6355-401d-432b-a1d1-c680663cceb5",
+        "url": "https://buy.polar.sh/polar_cl_XWvzqozfPpuLwWkPREhGROlYQZrj89V6dYFPR1QvLxz",
+        "currency": "usd",
+        "price": 4.49
+      }
+    },
+    "small-team-hr-kit": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "06937df2-9c9b-4f72-89e3-7ec4257c5671",
+        "url": "https://buy.polar.sh/polar_cl_XGWLZDbEvu99aHri4mc6ik4ElNBQjobDsXllH3XnlJh",
+        "currency": "usd",
+        "price": 4.99
+      }
     }
   }
 }
