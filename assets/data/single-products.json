@@ -1057,6 +1057,13 @@
       }
     },
     "food-western": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "MzfAub",
+        "url": "https://www.groble.im/products/MzfAub",
+        "currency": "krw",
+        "price": 4900
+      },
       "zh": {
         "provider": "polar",
         "product_id": "a754d1d8-2430-414e-92e0-799f230d38fd",
@@ -1408,6 +1415,13 @@
       }
     },
     "bizcalc-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "4Ee2BV",
+        "url": "https://www.groble.im/products/4Ee2BV",
+        "currency": "krw",
+        "price": 2900
+      },
       "en": {
         "provider": "polar",
         "product_id": "6ab80f98-7b3e-47b6-a12e-d34c63055a01",
@@ -1417,6 +1431,13 @@
       }
     },
     "contract-check-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "CFjfEY",
+        "url": "https://www.groble.im/products/CFjfEY",
+        "currency": "krw",
+        "price": 2900
+      },
       "en": {
         "provider": "polar",
         "product_id": "26f4b6e9-1071-48a9-a2be-298d544bfe6e",
@@ -1426,6 +1447,13 @@
       }
     },
     "prompt-workbench-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "kvQDFx",
+        "url": "https://www.groble.im/products/kvQDFx",
+        "currency": "krw",
+        "price": 2900
+      },
       "en": {
         "provider": "polar",
         "product_id": "99abc530-0445-4d5a-ad52-5682a2e92c7f",
@@ -1435,6 +1463,13 @@
       }
     },
     "job-interview-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "BViZKG",
+        "url": "https://www.groble.im/products/BViZKG",
+        "currency": "krw",
+        "price": 2900
+      },
       "en": {
         "provider": "polar",
         "product_id": "096a41cc-7bdc-411c-b16b-09b5299c0f08",
@@ -1444,6 +1479,13 @@
       }
     },
     "client-ops-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "qgReSP",
+        "url": "https://www.groble.im/products/qgReSP",
+        "currency": "krw",
+        "price": 2900
+      },
       "ja": {
         "provider": "polar",
         "product_id": "1d4e9f3f-3c1f-4e4d-9d88-d2a25f39d7d7",
@@ -1453,6 +1495,13 @@
       }
     },
     "content-seo-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "JW2mkR",
+        "url": "https://www.groble.im/products/JW2mkR",
+        "currency": "krw",
+        "price": 2900
+      },
       "ja": {
         "provider": "polar",
         "product_id": "29c95340-57b2-4717-b920-46278ab8e03f",
@@ -1462,6 +1511,13 @@
       }
     },
     "creator-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "L6NrJS",
+        "url": "https://www.groble.im/products/L6NrJS",
+        "currency": "krw",
+        "price": 2900
+      },
       "ja": {
         "provider": "polar",
         "product_id": "737c2369-e66b-437f-8d7f-90a067ab4b10",
@@ -1471,6 +1527,13 @@
       }
     },
     "meeting-notes-kit": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "zUBMad",
+        "url": "https://www.groble.im/products/zUBMad",
+        "currency": "krw",
+        "price": 2900
+      },
       "ja": {
         "provider": "polar",
         "product_id": "31a89b7b-9095-4026-b969-fe961e97cebb",
@@ -1943,6 +2006,141 @@
         "provider": "polar",
         "product_id": "da00caec-6455-4a79-a4e4-d0cf6870705f",
         "url": "https://buy.polar.sh/polar_cl_8JiO0iAb9FaCAsnkDRZJJrNbLUiynZiutZSzr087OtE",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "kr-adopted-son-hidden-heir": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "Pf9zqp",
+        "url": "https://www.groble.im/products/Pf9zqp",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-coachman-god-queen-fall": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "95rKRh",
+        "url": "https://www.groble.im/products/95rKRh",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "kr-f-rank-hunter-chronicle": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "KL8QDL",
+        "url": "https://www.groble.im/products/KL8QDL",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "us-probono-majority-shareholder": {
+      "en": {
+        "provider": "polar",
+        "product_id": "14250fd8-4c2e-40ab-823e-a2bbe4e95c22",
+        "url": "https://buy.polar.sh/polar_cl_KOnjtR5W3GwuuaauhNcXz2oz07BRzrncmP8Sw0ccWv3",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-rented-throat-master-tape": {
+      "en": {
+        "provider": "polar",
+        "product_id": "7334103a-7bc8-46a1-b1c0-fc8622277e29",
+        "url": "https://buy.polar.sh/polar_cl_N2pqEdg3y1Vmbqadqbo2M7xG4NQnTC8AnPHkP01Klhl",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-rival-editors-fake-fiance": {
+      "en": {
+        "provider": "polar",
+        "product_id": "bf352abb-a989-4566-b060-bd5f8fb717e0",
+        "url": "https://buy.polar.sh/polar_cl_oLj43kxThJhWz2G7dexQ5spjFVpV7hZrPYYKm4U2i7C",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "us-silent-alibi-courtroom": {
+      "en": {
+        "provider": "polar",
+        "product_id": "60956150-9e80-4d1f-992b-f1050a9cf76e",
+        "url": "https://buy.polar.sh/polar_cl_heoo62jr7MvAldxWfqQgmPmUVmytT8Uwsvq4D1y0Jei",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "jp-driver-hidden-zaibatsu": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "d4b43a64-e570-439e-a39e-5637809a6d1c",
+        "url": "https://buy.polar.sh/polar_cl_Urp9YhmZ2dnUswU95EqEQgVceCXlPSev6wJ3j3s7K5P",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-porter-dragon-knight": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "c7e5e3ce-48f6-401d-870e-b2e6cfb2b3f2",
+        "url": "https://buy.polar.sh/polar_cl_AmGPauroReL6eED2KT51GAUp3VKEKUIIK9ouE2P3VVG",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-rainy-station-architect-love": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "21e564c2-864e-43eb-a3fa-a4e6a7c75589",
+        "url": "https://buy.polar.sh/polar_cl_KR6tifTv43wyTeE1UEmAoSHRA1yNOnJuwMAeS1zXgqf",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "taikyo-38": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "1d767629-eb8a-4294-bc37-35724726613c",
+        "url": "https://buy.polar.sh/polar_cl_pZPCWQ3CLbGsYNWmR1F5EaSiUxq6sKVHbobZj1wJvcP",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "tw-silent-surgeon-heir-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "6781b2bd-6a4b-4f99-a25d-b9c863185e31",
+        "url": "https://buy.polar.sh/polar_cl_4FtpWFOF10XiMoNhteiamYbey7fCjQvWTuxSF2fPVm7",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-stolen-jade-heiress-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "3f427a3d-1f50-4a2a-8d86-2a1064a56d6e",
+        "url": "https://buy.polar.sh/polar_cl_OmepiP22UNRca0BhzZhcHAqEe57w1YjORFm0V3HUSc5",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "fairy-snow-white": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "e3010875-9466-4bf5-a80e-ef7f3cfd88ca",
+        "url": "https://buy.polar.sh/polar_cl_UqTpwUS6c8occk67CEmzUD4MkzMtsbs64vV6B3yIBEl",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "fairy-cinderella": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "398b96b9-2772-429f-a5e4-9e3cc83e1801",
+        "url": "https://buy.polar.sh/polar_cl_Wuk8qZio1RkBHozm2tBQ67WVjSKx6nIW8rSve4M14VL",
         "currency": "usd",
         "price": 2.99
       }
